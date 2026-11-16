@@ -17,7 +17,7 @@
       "tor": "bestaetigungRepository.antwort",
       "torOrt": "src/modules/bestaetigung/repository.js:303",
       "eingabe": {
-        "mitarbeiter": "M10 Tobias Reim",
+        "mitarbeiter": "M10 Mitarbeiter 10",
         "baustelle": "VT2609-B02 Mannheim",
         "schicht": "26.11.2026 13:00-19:00",
         "funktion": "100 SI",
@@ -27,7 +27,7 @@
       },
       "erwartet": {
         "ergebnis": "refus",
-        "motif": "Ablehnungsgrund ist Pflicht - ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen",
+        "motif": "ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen",
         "werte": [
           {
             "was": "Schicht M10 B02 26.11",
@@ -71,7 +71,17 @@
         "familie": "schicht-ablehnen-ohne-grund",
         "anker": [
           "bestaetigung.nein"
-        ]
+        ],
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": ".mcard:has-text(\"VT2609-B02 Mannheim\"):has-text(\"13:00-19:00\") [data-anker=\"bestaetigung.nein\"]"
+          },
+          {
+            "klick": ".mcard:has-text(\"VT2609-B02 Mannheim\"):has-text(\"13:00-19:00\") .bst-form button.bst-nein.solid"
+          }
+        ],
+        "anmerkung": "05.11.2026 (gate-sweep, FAIL d'écran du 26.11 instruit) : « ✕ Ablehnen » (SchichtBestaetigung.jsx:151, data-anker bestaetigung.nein) N'ÉCRIT PAS, il ouvre le formulaire du motif (setAblehnenOffen). L'action interdite est le bouton d'envoi du formulaire (.bst-form button.bst-nein.solid, :170-172), DÉSACTIVÉ tant que le motif est vide, avec l'indice « Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen » (:175). La recette d'avant n'avait que l'ancre qui ouvre : le joueur la cliquait, ne voyait aucun refus et concluait « angenommen ». Carte .mcard de la Schicht : App.jsx:20900-20902 (baustelle en <b>, uhrzeit en .mc-time)."
       }
     },
     {
@@ -88,7 +98,7 @@
       "tor": "bestaetigungRepository.antwort",
       "torOrt": "src/modules/bestaetigung/repository.js:303",
       "eingabe": {
-        "mitarbeiter": "M10 Tobias Reim",
+        "mitarbeiter": "M10 Mitarbeiter 10",
         "baustelle": "VT2609-B02 Mannheim",
         "schicht": "26.11.2026 13:00-19:00",
         "funktion": "100 SI",
@@ -114,7 +124,7 @@
           "profil": "einsatzleiter",
           "schirm": "unbest",
           "anker": "einsatzleiter-unbest-board-lecture",
-          "wert": "Tobias Reim · abgelehnt · Arzttermin am Nachmittag",
+          "wert": "Mitarbeiter 10 · abgelehnt · Arzttermin am Nachmittag",
           "zustand": "abgelehnt"
         },
         {
@@ -203,7 +213,7 @@
           "profil": "einsatzleiter",
           "schirm": "lage",
           "anker": "schale-glocke-panel",
-          "wert": "Tobias Reim · abgelehnt · Arzttermin am Nachmittag",
+          "wert": "Mitarbeiter 10 · abgelehnt · Arzttermin am Nachmittag",
           "zustand": "ungelesen"
         }
       ],
@@ -324,8 +334,8 @@
         {
           "profil": "teamleiter",
           "schirm": "unbest",
-          "anker": "teamleiter-unbest-board",
-          "wert": "Tobias Reim · abgelehnt",
+          "anker": "einsatzleiter-unbest-board-lecture",
+          "wert": "Mitarbeiter 10 · abgelehnt",
           "zustand": "abgelehnt"
         }
       ],
@@ -370,7 +380,7 @@
       "tor": "bestaetigungRepository.zuruecknehmen",
       "torOrt": "src/modules/bestaetigung/repository.js:349",
       "eingabe": {
-        "mitarbeiter": "M10 Tobias Reim",
+        "mitarbeiter": "M10 Mitarbeiter 10",
         "baustelle": "VT2609-B02 Mannheim",
         "schicht": "26.11.2026 13:00-19:00",
         "funktion": "100 SI",
@@ -393,7 +403,7 @@
           "profil": "einsatzleiter",
           "schirm": "wa",
           "anker": "einsatzleiter-wa-rueckmeldung",
-          "wert": "Tobias Reim",
+          "wert": "Mitarbeiter 10",
           "zustand": "abgelehnt"
         }
       ],
@@ -447,7 +457,7 @@
       "tor": "bestaetigungRepository.zuruecknehmen",
       "torOrt": "src/modules/bestaetigung/repository.js:349",
       "eingabe": {
-        "mitarbeiter": "M10 Tobias Reim",
+        "mitarbeiter": "M10 Mitarbeiter 10",
         "baustelle": "VT2609-B02 Mannheim",
         "schicht": "26.11.2026 13:00-19:00",
         "funktion": "100 SI",
@@ -481,7 +491,7 @@
           "profil": "einsatzleiter",
           "schirm": "unbest",
           "anker": "einsatzleiter-unbest-board-lecture",
-          "wert": "Tobias Reim",
+          "wert": "Mitarbeiter 10",
           "zustand": "offen"
         }
       ],

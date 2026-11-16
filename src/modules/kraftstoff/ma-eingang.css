@@ -1,0 +1,95 @@
+/* ============================================================
+   HOTFIX-KRAFT-CSS (ordre du propriétaire, 11.11.2026 : « hotfix css grossier
+   dans le module Kraftstoff ») — le panneau « Neu von Mitarbeitern » du
+   Leitstand Kraftstoff, tel qu'il se lit au téléphone (412 px, capture) et au
+   bureau (1920 px).
+
+   PORTÉE : la coque du panneau SEULEMENT (`.kme`, posée sur la <section> du
+   panneau, et les classes `.kme-*` de ses morceaux). Les classes `.lnp-*` sont
+   celles de la MAISON — le LN-Postfach, Dateien, Projekte et le panneau commun
+   `gemeinsam/AusgabeRueckgabe` les portent aussi : AUCUNE règle d'ici ne sort
+   de `.kme`, donc aucun de ces écrans ne bouge. Le défilement interne de la
+   liste (hotfix précédent, « ici on doit pouvoir scrollen ») n'est pas touché :
+   il reste dans le composant (MA_EINGANG_HOEHE, overflow-y).
+
+   LES CINQ DÉFAUTS RELEVÉS SUR L'APP BÂTIE (412×915, mesure de
+   __tests__/hotfix-kraft-css-1111/outils/mess.mjs, avant) :
+   ① deux dispositions de carte pour une même liste. Le titre et la pastille
+      étaient sur UNE rangée qui se replie : titre court → la pastille flotte au
+      bout de la ligne (x=271) ; titre long → elle tombe sous le titre (x=34).
+      Ici : titre sur UNE ligne coupée par ellipsis, pastille TOUJOURS sous le
+      titre et alignée à gauche, puis la méta, puis « Tankbeleg eingereicht ».
+   ② 4 px entre deux groupes et 0 px entre l'en-tête de jour et sa première
+      carte : les jours se collaient. Ici 18 px avant chaque groupe, 6 px après
+      l'en-tête.
+   ③ l'en-tête de jour était plus gros ET plus lourd que les noms des cartes
+      (16 px / 800, encre pleine, contre 16 px / 700) ; au cran de police du
+      poste de la capture il montait à ~24 px. Ici : la taille et la ligne de
+      base du compteur « n Einträge » (--fs-md, 14 px à 100 %), semi-gras,
+      couleur secondaire. Le compteur ne bouge pas.
+   ④ l'écart des cartes dans un groupe : il valait déjà 8 px (--sp-2) et il est
+      JUSTE ; cette règle ne le change pas, elle l'écrit pour qu'il reste.
+   ⑤ les puces Tag / KW / Monat prenaient la hauteur de touche entière
+      (min-height:var(--tap), 44 px mesurés ; ~56 px au cran de la capture) à
+      côté d'un libellé de 13 px. Ici la PILULE PEINTE fait 38 px, et la BOÎTE
+      garde les 44 px de --tap : la cible au doigt ne bouge pas d'un pixel.
+   ============================================================ */
+
+/* ① UNE seule disposition de carte : titre, pastille, méta — en colonne. */
+.kme .kme-zeile>.lnp-kopf{flex-direction:column;align-items:flex-start;gap:var(--sp-1);width:100%}
+.kme .kme-zeile>.lnp-kopf>.lnp-titel{display:flex;width:100%;max-width:100%;min-width:0;
+ white-space:nowrap;overflow:hidden}
+/* HOTFIX-KRAFT-CSS ② : sur un nom long, c'était la PLAQUE qui se faisait couper
+   (« … · DA-AB… »). Elle compte plus que le nom de famille : c'est le NOM qui se
+   coupe par ellipsis, la plaque reste entière, sur la même ligne. */
+.kme .kme-titel>.kme-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* L'espace avant le « · » vient de la marge, pas du texte : nom et plaque sont deux
+   éléments d'une rangée flex, et une espace en tête d'élément y est avalée. */
+.kme .kme-titel>.kme-kz{flex:none;white-space:nowrap;margin-left:.33em}
+.kme .kme-zeile>.lnp-kopf>.wchip{align-self:flex-start;flex:none;white-space:nowrap;overflow-wrap:normal}
+
+/* ② l'air entre les jours, et sous l'en-tête du jour. Le padding (et non une
+   marge) tient le bandeau opaque de l'en-tête collant d'une seule pièce. */
+.kme .kme-gruppe+.kme-gruppe{margin-top:18px}
+.kme .kme-gruppe>.kme-tag{padding-bottom:6px}
+
+/* ③ l'en-tête de jour, discret, sur la ligne de base de son compteur. */
+.kme .kme-tag{align-items:baseline}
+.kme .kme-tag>b{font-size:var(--fs-md);font-weight:600;color:var(--tx-muted)}
+
+/* ④ l'écart des cartes d'un même jour. */
+.kme .kme-gruppe>.lnp-liste{gap:var(--sp-2)}
+
+/* ⑤ les puces Tag / KW / Monat : pilule de 38 px, cible de 44 px. */
+/* La BOÎTE de la puce garde la hauteur de touche de la maison (--tap, 44 px) : c'est elle
+   qui reçoit le doigt, et elle se mesure telle quelle. Seule la PILULE PEINTE descend à
+   38 px — un ::before qui reprend le dessin de `.chip-pick` (filet --linie, or
+   --hd-verlauf-prim pour l'état choisi, reprise sombre comprise : --linie et --akzent
+   valent EXACTEMENT les constantes de build de .chip-pick, en clair comme en sombre).
+   POURQUOI PAS une zone cliquable qui dépasse (::after, la deuxième voie de l'ordre) :
+   mesurée au CLIC RÉEL dans l'app bâtie, elle prend le clic à la souris (1920×1080) mais
+   PAS au doigt (412×915, isMobile + hasTouch) — elle ne tiendrait donc pas la règle là
+   où la plainte a été faite. La boîte de 44 px, elle, la tient des deux côtés. */
+.shell .main .kme .kme-ordnung .chip-pick{position:relative;z-index:0;line-height:1.2;
+ min-height:var(--tap,44px);padding-top:0;padding-bottom:0;background:none;border-color:transparent}
+.shell .main .kme .kme-ordnung .chip-pick::before{content:"";position:absolute;z-index:-1;
+ left:-1.5px;right:-1.5px;top:50%;height:38px;margin-top:-19px;
+ border:1.5px solid var(--linie);border-radius:999px}
+.shell .main .kme .kme-ordnung .chip-pick.on::before{border-color:transparent;background:var(--hd-verlauf-prim)}
+.shell .main .kme .kme-ordnung .chip-pick:hover:not(:disabled)::before{border-color:var(--akzent)}
+
+/* ============================================================
+   ZERO-RESPONSIVE (b) (11.11.2026, banc agenten-responsive-planung :
+   « aucun composant ne fixe une largeur ou une hauteur en px dans le JSX »).
+   Les styles en ligne de KraftstoffAusgabeRueckgabe.jsx et de KraftstoffMaEingang.jsx
+   passent ici, valeurs IDENTIQUES (rendu inchangé au bureau). Le panneau
+   Ausgabe/Rückgabe importe cette feuille ; ses classes sont `.kar-*` (hors `.kme`,
+   aucune classe de la maison n'est touchée).
+   La période garde un MINIMUM de 150 px et non `.w150` (width fixe) : son libellé
+   « KW 46 · 09.11.–15.11.2026 » mesure ~203 px et se casserait en deux lignes.
+   ============================================================ */
+.kme .lnp-titel.kme-titel{min-height:0}
+.lnp-gruppe.kar-spalte{min-width:0}
+.lnp-titel.kar-titel{min-height:0}
+.kar-periode{min-width:150px;text-align:center}
+.jw.kar-baustelle{min-width:200px}

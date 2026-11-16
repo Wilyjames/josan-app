@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // Tests de la logique pure Verwaltung (P5) — miroir des règles serveur de la
 // migration 20260718400000 : statut de document (J-30/J-7), blocage planbar
 // (Voraussetzung expirée), « nicht planbar » / « läuft demnächst ab », Urlaub
@@ -128,15 +129,37 @@ describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_
     expect(bloque.alleFunktionen, "rien n'est fermé au-delà de ce que le motif nomme").toBe(false);
   });
   it("n°75 tient pour un Pflicht : expiré, il ferme TOUTES les fonctions", () => {
-    const pflichtTyp = [{ id: "t-bahn", name: "Bahnarzt-Untersuchung", kategorie: "medizinisch",
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Proprietaire), mot pour mot : « La fonction SAS et
+    // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
+    // doit pas être un facteur bloquant pour ces trois fonctions-là. »
+    // Le Pflicht qui ferme tout est donc ici l'Aufenthaltstitel ; le Bahnarzt a son banc juste en dessous.
+    const pflichtTyp = [{ id: "t-auf", name: "Aufenthaltstitel und Arbeitserlaubnis", kategorie: "aufenthalt_arbeit",
       pflicht: true, warnungTage: [30, 7] }];
-    const docs = [{ id: "d1", typId: "t-bahn", ablaufAm: inTagen(-5) }];
-    for (const fn of [["100 SI"], ["375 HIB"], []])
+    const docs = [{ id: "d1", typId: "t-auf", ablaufAm: inTagen(-5) }];
+    for (const fn of [["100 SI"], ["375 HIB"], ["200 HELFER"], ["250 BAE"], ["300 SAS"], []])
       expect(maPlanbar(docs, pflichtTyp, fn, NOW).planbar,
-        `le Bahnarzt périmé ferme aussi ${JSON.stringify(fn)}`).toBe(false);
-    const p = maPlanbar(docs, pflichtTyp, ["100 SI"], NOW);
-    expect(p.gruende[0].funktionen, "un Pflicht ne nomme aucune fonction : il les ferme toutes").toEqual([]);
-    expect(p.alleFunktionen).toBe(true);
+        `l'Aufenthaltstitel périmé ferme aussi ${JSON.stringify(fn)}`).toBe(false);
+    for (const fn of [["100 SI"], ["200 HELFER"]]) {
+      const p = maPlanbar(docs, pflichtTyp, fn, NOW);
+      expect(p.gruende[0].funktionen, "un Pflicht ne nomme aucune fonction : il les ferme toutes").toEqual([]);
+      expect(p.alleFunktionen).toBe(true);
+    }
+  });
+  it("10.11.2026 : le Bahnarzt (et le Psycho) expiré ferme tout SAUF Helfer, Bahnerder et SAS — et nomme ce qu'il ferme", () => {
+    for (const name of ["Bahnarzt-Untersuchung", "Psychologische Untersuchung"]) {
+      const pflichtTyp = [{ id: "t-bahn", name, kategorie: "medizinisch", pflicht: true, warnungTage: [30, 7] }];
+      const docs = [{ id: "d1", typId: "t-bahn", ablaufAm: inTagen(-5) }];
+      for (const fn of [["100 SI"], ["375 HIB"], ["100 SI", "200 HELFER"], null, undefined])   // restes 2 A : `[]` (homme sans fonction = Helfer) est passé dans la liste « planbar »
+        expect(maPlanbar(docs, pflichtTyp, fn, NOW).planbar, `${name} périmé : fermé pour ${JSON.stringify(fn)}`).toBe(false);
+      for (const fn of [["200 HELFER"], ["200 ARB"], ["250 BAE"], ["300 SAS"], ["200 HELFER", "250 BAE", "300 SAS"], [], [""]])
+        expect(maPlanbar(docs, pflichtTyp, fn, NOW), `${name} périmé : ${JSON.stringify(fn)} reste planbar`)
+          .toEqual({ planbar: true, gruende: [], gesperrteFunktionen: [], alleFunktionen: false });
+      const p = maPlanbar(docs, pflichtTyp, ["100 SI", "200 HELFER"], NOW);
+      expect(p.gruende[0].funktionen, "le motif NOMME la fonction fermée").toEqual(["100"]);
+      expect([p.gesperrteFunktionen, p.alleFunktionen]).toEqual([["100"], false]);
+      const ohne = maPlanbar(docs, pflichtTyp, [], NOW);
+      expect([ohne.gruende, ohne.alleFunktionen, maPlanbar(docs, pflichtTyp, null, NOW).alleFunktionen], "restes 2 A : un homme sans fonction se lit Helfer — non dû ; sans liste (« pour quelqu'un ») : dû").toEqual([[], false, true]);
+    }
   });
   it("un doc sans Voraussetzung (Führerschein) expiré ne bloque jamais", () => {
     const docs = [{ id: "d1", typId: "t-fs", ablaufAm: inTagen(-10) }];
@@ -194,7 +217,7 @@ describe("Urlaub — Rest & Übertrag : remis à zéro LE 30.03 (Wortlaut, corri
     expect(urlaubRest({})).toBe(0);
   });
   it("date de remise à zéro = 30.03 du Jahr", () => {
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
   });
   it("Übertrag valable avant le 31.03, périmé après", () => {
     expect(uebertragGueltig({ uebertrag: 3, jahr: 2026 }, new Date("2026-02-01"))).toBe(true);

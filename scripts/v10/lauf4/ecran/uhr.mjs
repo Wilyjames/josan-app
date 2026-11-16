@@ -9,7 +9,8 @@
 //
 //  On reprend donc l'horloge de `scripts/v10/schirm/schirm.mjs` (uhrQuelle),
 //  instruction pour instruction : elle rend l'heure RÉELLE aux appels venus
-//  du morceau `/assets/supabase-*` ou du morceau d'entrée (où vit la
+//  du morceau `/assets/supabase-*`, de `/assets/vendor-start-*` (où vit la
+//  bibliothèque depuis le découpage du 30.10) ou du morceau d'entrée (où vit la
 //  bibliothèque depuis le découpage du 13.09), et l'heure du geste à tout le
 //  reste. Elle part dans la page par `context.addInitScript`, l'équivalent
 //  Playwright de `evaluateOnNewDocument`, donc dans chaque page et chaque
@@ -52,6 +53,7 @@ export const uhrQuelle = (offsetMs) => `(() => {
     if (!lignes.length) return false;
     const premiere = lignes[0];
     if (premiere.indexOf("/assets/supabase-") >= 0) return true;
+    if (premiere.indexOf("/assets/vendor-start-") >= 0) return true;
     const e = __josanEintrittUrl();
     return !!e && premiere.indexOf(e) >= 0;
   };
@@ -66,7 +68,7 @@ export const uhrQuelle = (offsetMs) => `(() => {
   Object.defineProperty(__josanUhrDate, "name", { value: "Date" });
   window.Date = __josanUhrDate;
   window.__josanUhr = {
-    setzen: (iso) => { offset = new RealDate(iso).getTime() - RealDate.now(); try { sessionStorage.setItem("__josanUhrZiel", iso); } catch (e) {} try { window.dispatchEvent(new Event("pointerdown")); } catch (e) {} return offset; },
+    setzen: (iso) => { const ziel = new RealDate(iso).getTime(); let t = RealDate.now() + offset; while (ziel - t > 1200000) { t += 1200000; offset = t - RealDate.now(); try { window.dispatchEvent(new Event("pointerdown")); } catch (e) {} } offset = ziel - RealDate.now(); try { sessionStorage.setItem("__josanUhrZiel", iso); } catch (e) {} try { window.dispatchEvent(new Event("pointerdown")); } catch (e) {} return offset; },
     offset: () => offset, echt: () => RealDate.now(), ziel: () => new RealDate(RealDate.now() + offset).toISOString(),
   };
 })();`;

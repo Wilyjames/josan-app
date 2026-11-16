@@ -1,5 +1,5 @@
 // ============================================================
-//  21.10.2026 · Wortlaut 555 · Wilfrid — UN MATÉRIEL, UN NOM ; UNE UNITÉ,
+//  21.10.2026 · Wortlaut 555 · Proprietaire — UN MATÉRIEL, UN NOM ; UNE UNITÉ,
 //  UNE FAMILLE.
 //
 //  « Uniformise egalement tout les mot qui se ressemble partout...she
@@ -19,7 +19,7 @@
 //  pluriel allemand courant tombe (Scheiben = Scheibe, Baken = Bake), et les
 //  sigles de la maison se rangent sous leur mot (EG = Erdungsgarnitur,
 //  Feste Absperrung = FA, GSM-R = GMSR, El6 Tafel = EL6 Signal : règle de
-//  Wilfrid du 16.10, `scripts/dispo/kw43-material-artikel.mjs`).
+//  Proprietaire du 16.10, `scripts/dispo/kw43-material-artikel.mjs`).
 //
 //  JAMAIS DEVINER. Un nom ne se rattache qu'à UN SEUL article : l'identifiant
 //  posé d'abord, le nom exact ensuite, puis la clé, puis le début de la clé
@@ -211,10 +211,23 @@ export const artikelEinheit = (artikel) => clean(artikel && artikel.einheit) || 
 //   · une ligne dont l'`artikelId` dit un article et le NOM un autre :
 //     `widerspruch`. La renommer d'après l'identifiant déplacerait un
 //     besoin d'un article vers un autre sans un mot.
+//
+//  24.10.2026 (relève KW44) — ET UN TROISIÈME, QUI NE SE DISAIT NULLE PART.
+//  Un nom qu'AUCUN article ne porte (zéro candidat, ou un seul début de clé
+//  trop court pour rattacher) sortait d'ici par un `return` muet : ni
+//  `gruppen`, ni `offen`, ni `widerspruch`. L'écran fait pour poser ces
+//  questions ne le montrait donc jamais, et la ligne ne vivait que comme un
+//  « nicht im Bestand » dans la mosaïque. C'est le cas des DEUX lignes de
+//  matériel COMPOSÉ de la KW44 (plusieurs articles dans une case : la clé est
+//  plus longue que celle de chaque article et n'est le préfixe d'aucun), et
+//  d'une faute d'orthographe qu'aucune règle ne rejoint. Elles forment
+//  `unbekannt` : à créer au Lager, à réécrire, ou à scinder — une main
+//  humaine, mais une main AVERTIE.
 // ------------------------------------------------------------
 export function namenVereinheitlichen(weeks, inventar = []) {
   const gruppen = new Map();
   const offen = new Map();
+  const unbekannt = new Map();
   const widerspruch = [];
   for (const w of weeks || []) {
     if (!w || !w.tag) continue;
@@ -227,10 +240,16 @@ export function namenVereinheitlichen(weeks, inventar = []) {
         const zeile = { tag: w.tag, bi, mi, datum: dd ? isoDay(dd) : "" };
         const treffer = artikelZuName(name, inventar, m.artikelId);
         if (!treffer.artikel) {
+          const k = materialSchluessel(materialBasis(name).basis) || name;
           if (treffer.kandidaten.length > 1) {
-            const k = materialSchluessel(materialBasis(name).basis) || name;
             if (!offen.has(k)) offen.set(k, { name, kandidaten: treffer.kandidaten.map((a) => clean(a.name)), zeilen: [] });
             offen.get(k).zeilen.push(zeile);
+          } else {
+            //  Aucun article ne porte ce nom. Ce n'est pas une hésitation
+            //  (`offen` garde celles-là, avec leurs candidats) : c'est un nom
+            //  SANS article, et il se dit à part.
+            if (!unbekannt.has(k)) unbekannt.set(k, { name, kandidaten: treffer.kandidaten.map((a) => clean(a.name)), zeilen: [] });
+            unbekannt.get(k).zeilen.push(zeile);
           }
           return;
         }
@@ -252,6 +271,53 @@ export function namenVereinheitlichen(weeks, inventar = []) {
     gruppen: [...gruppen.values()].map(mitWochen)
       .sort((a, b) => a.artikel.localeCompare(b.artikel) || b.zeilen.length - a.zeilen.length),
     offen: [...offen.values()].map(mitWochen),
+    unbekannt: [...unbekannt.values()].map(mitWochen),
     widerspruch,
   };
+}
+
+// ============================================================
+//  11.11.2026 · REVUE c-material §17.23 — LE MOT QUI S'AJOUTE À UN NOMBRE,
+//  EN UN SEUL ENDROIT.
+//
+//  Trois écrans écrivaient la même règle à la main (« le mot de l'unité, sauf
+//  pour la pièce ») : la carte du Mitarbeiter (§17.11), la planche des
+//  articles (§17.20) et la feuille d'Ausgabe par Baustelle, qui ne le disait
+//  pas du tout — « im Lager: 50 », 50 de quoi ? Trois copies d'une règle font
+//  trois règles : celle-ci vit ici, à côté de la table des familles, et les
+//  trois écrans la lisent (leçon du n°288 : « une règle, un texte »).
+//
+//  POURQUOI LA PIÈCE SE TAIT : « 12 Stück im Lager » n'apprend rien à
+//  personne — c'est le défaut du catalogue (`artikelEinheit`). « 50 Meter im
+//  Lager », si. On écrit ce qui informe, et la famille décide (donc « Stck »,
+//  « Stuck » et « pcs » se taisent aussi, §17.22).
+// ============================================================
+export function einheitZusatz(artikel) {
+  const e = clean(artikelEinheit(artikel));
+  return !e || einheitFamilie(e) === "stück" ? "" : ` ${e}`;
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · revue c-material §17.28 — P004-01 SE JUGE SUR UNE UNITÉ,
+//  PAS SUR UNE FICHE D'ARTICLE.
+//
+//  §17.22 a porté « une Stückzahl est un entier » aux quatre portes du
+//  magasin, avec un juge qui lit l'unité de l'ARTICLE (`stueckGanzFehler`,
+//  logic.js). Il manquait une CINQUIÈME porte, et elle ne peut pas être jugée
+//  ainsi : une ligne de Verbrauch porte SON unité, que la maison sait
+//  différente de celle de la fiche — c'est écrit en toutes lettres en fin de
+//  `bewegung.js` (« un Verbrauch peut porter "Stück" pour un article dont la
+//  fiche dit "m" »), et c'est la raison pour laquelle `offen` y vaut `null`
+//  quand deux unités se rencontrent.
+//
+//  La règle vit donc ici, où vit déjà la table des familles, et elle prend
+//  UNE UNITÉ. `stueckGanzFehler` (logic.js) en devient un lecteur : il lui
+//  passe l'unité de la fiche. `bewegung.js` en est l'autre : il lui passe
+//  celle de la ligne. Une seule phrase, un seul juge, deux lectures.
+// ------------------------------------------------------------
+export const STUECK_NICHT_GANZ = "Stückzahl muss eine ganze Zahl sein"; /* 37 (ba-21, tid4) : UN SEUL JUGE. Sous read_from["material:stueck_familien"] (stueckJuge.js l'enregistre), Paar et Set/Satz (P034-02) se comptent aussi entiers ici, aux cinq portes ; AUS = la prod d'aujourd'hui (Stück seul). Pur : sans enregistrement, AUS. */ let stueckFamilienLesen = () => false; export const stueckFamilienSchalterSetzen = (fn) => { stueckFamilienLesen = typeof fn === "function" ? fn : () => false; }; export const stueckFamilienAn = () => { try { return stueckFamilienLesen() === true; } catch { return false; } };
+export function stueckGanzFehlerEinheit(einheit, menge) {
+  const m = Number(menge);
+  if (!Number.isFinite(m) || m <= 0) return "";
+  const fam = einheitFamilie(clean(einheit) || "Stück"); return (fam === "stück" || (stueckFamilienAn() && (fam === "paar" || fam === "set"))) && !Number.isInteger(m) ? STUECK_NICHT_GANZ : "";
 }

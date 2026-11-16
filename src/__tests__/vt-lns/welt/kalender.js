@@ -228,7 +228,7 @@ export async function kalenderSpielen(bisDatum = "2026-10-31") {
         maId: b.maId, datum: b.datum, von: b.von, bis: b.bis,
         notiz: "Bürotag", akteur: AKTEURE.lohn.name,
       });
-      await bueroRepository.pruefen(eintrag.id, AKTEURE.lohn.name);
+      await bueroRepository.pruefen(eintrag.id, AKTEURE.lohn.name + " · Prüfung");   // QCM B6 : vier Augen — validiert wird von einer zweiten Person
     }
   });
 
@@ -333,7 +333,7 @@ export async function kalenderSpielen(bisDatum = "2026-10-31") {
         if (!tx) throw new Error("Kraftstoff: keine Transaktion zur Freigabe");
         vi.setSystemTime(D(`${abz.monat}-10`));
         await alsAkteur(AKTEURE.master, () => kraftstoffRepository.belegEinreichen({
-          maId: m.id, transaktionId: tx.id, belegBetrag: 100 - abz.betrag,
+          maId: m.id, transaktionId: tx.id, dateiId: "tankbeleg-" + tx.id, belegBetrag: 100 - abz.betrag,
           tankstelle: "Shell A5",
         }));
         const ueber2 = await kraftstoffRepository.uebersicht(m.id);

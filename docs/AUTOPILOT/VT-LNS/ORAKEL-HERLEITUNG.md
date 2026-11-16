@@ -123,6 +123,21 @@ NW02 (Vollzeit) 512,00 puis 384,00. NW03 est en **Teilzeit** : son Krank est
 documenté et **non payé** (n°64) — 243,20 € par mois, soit 16 h × 15,20 €
 (Urlaub + UP seulement).
 
+> **30.10.2026 · QCM B3** (Inhaber : « un mitarbeiter qui va au schulung est
+> payer que s il est vollzeit ») : la UP de NW03 (Teilzeit) n'est plus payée.
+> Il ne reste que l'Urlaub, **121,60 € par mois** (8 h × 15,20) ; le Brutto de
+> NW03 baisse de 121,60 € en septembre et en octobre (2.877,80 → 2.756,20 ;
+> 2.985,10 en octobre, plancher du 22.10 compris). La ligne 1001 quitte son
+> DATEV (6 → 5 lignes). Les valeurs relues dans le moteur sont dans
+> `ORAKEL.json` et `ORAKEL-LOHN.json` ; le tableau ci-dessus garde l'état du 05.09.
+>
+> **31.10.2026 · B-05 (K1E-16, `K1-ENTSCHEIDE-2026-10-31.md`)** : la règle ne
+> vaut qu'à partir du Stichtag `sd.upRegelAb` (standard 01.11.2026). Septembre
+> et octobre se calculent avec l'ancienne règle, même recalculés : la UP de
+> NW03 reste payée, **243,20 € par mois**, Brutto 2.877,80 € et 3.106,70 €,
+> DATEV 6 lignes (1001 comprise). `ORAKEL.json` et `ORAKEL-LOHN.json` sont
+> revenus aux valeurs du moteur sous ce Stichtag.
+
 *Les Abzüge* réduisent l'**Auszahlung**, jamais les Lohnkosten : les 18.000 €
 de chantier ne bougent pas d'un centime. NW01 porte **deux** lignes de Lohnart
 2000 distinctes, avec leurs deux motifs (S52) : `Vorschuss · Vorschuss August`
@@ -163,6 +178,24 @@ septembre devient **automatiquement** le Vormonat d'octobre.
 
 L'`ist` compte les Einsätze **plus** les catégories documentées, payées ou non
 (n°104) : un jour de maladie ne coûte pas des heures de compte à NW03.
+
+> **30.10.2026 · QCM W1I.5** (« Jours de formation crédités ? » — a) « Oui, si la
+> formation est du temps de travail payé ») : la UP **non payée** reste
+> documentée mais ne se crédite plus. NW03 : ist 09 190,50 → **182,50**, aufbau
+> 90,50 → 82,50, neu 09 96,50 → **88,50** ; ist 10 190,69 → 182,69, aufbau
+> 90,69 → 82,69, neu 10 187,19 → **171,19** (−8 h par mois, −16 h par la chaîne).
+> NW01 et NW02 (Vollzeit, UP payée) ne bougent pas.
+>
+> **31.10.2026 · B-05 (K1E-16)** : septembre et octobre sont avant le Stichtag
+> (01.11.2026) — toute UP y reste dans l'Ist. NW03 : ist 190,50 / 190,69, neu
+> 96,50 / **187,19**, comme avant le QCM. Un mois à partir du Stichtag suit W1I.5.
+>
+> **06.11.2026 · AUDIT L-B1 (décision A, 20261106T205849Z-A-B-7h5o, point 4)** : une heure
+> de catégorie NON payée comble le Soll (n°104) mais ne le dépasse plus — sinon elle devient
+> un Aufbau retenu en M et versé en M+1, et le Krank non payé finit payé. NW03 (Teilzeit,
+> 182,50 h payées en septembre ≫ Soll 100, 8 h de Krank non payé) : ist 09 190,50 →
+> **182,50**, aufbau 82,50, neu 09 **88,50** ; octobre (pas de Krank) ist 190,69,
+> aufbau 90,69, neu 10 **179,19**. NW01 et NW02 ne bougent pas.
 
 ---
 

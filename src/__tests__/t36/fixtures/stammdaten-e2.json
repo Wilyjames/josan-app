@@ -1,0 +1,34 @@
+{
+ "master-voll": {
+  "laenge": 422794,
+  "sha": "249a14ca07e36501198c6ee6da72f77d369d2a51ebd0e1742b669799f367b477"
+ },
+ "master-leer": {
+  "laenge": 404263,
+  "sha": "c398c8d27c9fb027b1aad71c8c2927d900b3500d2fa7e6a27356b762fdb564c6"
+ },
+ "master-demo": {
+  "laenge": 422894,
+  "sha": "07b814af190acac16293dc20664a08959f823401388bb31595b755047b74d358"
+ },
+ "qm-voll": {
+  "laenge": 54198,
+  "sha": "02a68a9c9630e8efb5945a51e4e20762b2b78584955fa952e1c902fe590730ad"
+ },
+ "lohn-voll": {
+  "laenge": 55760,
+  "sha": "2bf223db1a885be5e9d2ba1b1d7bde66e646bcb31453a90f92abc75047a30b1f"
+ },
+ "einsatzleiter-voll": {
+  "laenge": 35926,
+  "sha": "4b6dae8e3294f1695ca827689301030be56753dbec68286d9ba8cfba650d09b2"
+ },
+ "buero-voll": {
+  "laenge": 36774,
+  "sha": "9dfb4eeacebe24c8942a84e8473c18c4f998b50d18f41d781d11ecdfae9cdaa6"
+ },
+ "master-ziel": {
+  "laenge": 423113,
+  "sha": "2e5e4985e0a85a74f69296d5219113ff56874b3798f448891f0ee221a7e4aafa"
+ }
+}

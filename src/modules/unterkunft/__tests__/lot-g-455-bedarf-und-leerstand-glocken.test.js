@@ -139,7 +139,7 @@ describe("unterkunft_leerstand_warnung : la maison payee et vide, ou presque", (
     expect(l.lot.map((n) => n.an).sort()).toEqual(["dispo:unterkunft", "dispo:verwaltung"]);
     expect(l.lot[0].prioritaet).toBe("warnung");
     expect(l.lot[0].text).toContain("leer");
-    expect(l.lot[0].text).toContain("3000,00");
+    expect(l.lot[0].text).toContain("3.000,00");   // AUD-D17-301 (04.11.2026) : point de milliers de-DE
     expect(l.lot.every((n) => n.id.startsWith(UK_LEERSTAND_PRAEFIX) && n.typ === UK_LEERSTAND_TYP)).toBe(true);
   });
 

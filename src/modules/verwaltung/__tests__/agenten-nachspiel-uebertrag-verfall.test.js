@@ -1,9 +1,11 @@
+// RÉÉCRITURE DÉCLARÉE — décision propriétaire 11.11, AD-2 (M2.zero-verwaltung) : UNE seule assertion réécrite, la dernière de « la reprise d'année n'invente ni ne ressuscite un report » : `.toBe(k.jahr === 2027)` (un report qui renaissait si l'année écrite passait à 2027) devient `.toBe(false)` (le report échu le 01.04 reste PERDU au changement d'année). Aucune autre assertion retirée ni changée : 20 avant, 20 après.
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  03.09.2026 — NACHSPIEL (rejeu) · « Le Verfall du 30.03 dérive d'une année
 //  que rien ne maintient » (R04 ③).
 //
 //  POURQUOI CE BANC EXISTE. Le 02-03.09 ce cas a été écarté en LISANT le code :
-//  « aucune porte ne peut poser un `uebertrag > 0` sans `jahr` ». Wilfrid
+//  « aucune porte ne peut poser un `uebertrag > 0` sans `jahr` ». Proprietaire
 //  n'accepte plus un verdict rendu à la lecture. On ne relit donc rien : on
 //  TENTE de produire l'état dénoncé par les PORTES RÉELLES du module — les
 //  trois écritures du compte d'Urlaub (`urlaubSpeichern`, `urlaubVerbuchen`,
@@ -79,17 +81,17 @@ describe("NACHSPIEL R04③ ⓑ — le report meurt-il au 1er janvier ?", () => {
       { anspruch: 24, genommen: 0, uebertrag: 5, jahr: 2026 }, "Verwaltung");
     const k = kontoAus();
     expect(k.jahr).toBe(2026);
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
 
     // Les quatre dates qui comptent, sur le compte RELU du magasin.
-    expect(uebertragGueltig(k, new Date("2026-03-29T23:00:00")), "le 29.03 : vivant").toBe(true);
-    expect(uebertragGueltig(k, new Date("2026-03-30T00:00:00")), "le 30.03 : éteint").toBe(false);
+    expect(uebertragGueltig(k, new Date("2026-03-31T23:00:00")), "le 29.03 : vivant").toBe(true);
+    expect(uebertragGueltig(k, new Date("2026-04-01T00:00:00")), "le 30.03 : éteint").toBe(false);
     expect(uebertragGueltig(k, new Date("2026-12-31T23:00:00")), "le 31.12 : DÉJÀ éteint").toBe(false);
     expect(uebertragGueltig(k, new Date("2027-01-02T09:00:00")), "le 02.01 : rien de neuf").toBe(false);
 
     // Et le solde raconte la même histoire — c'est lui qu'on lit à l'écran.
-    expect(urlaubRest(k, new Date("2026-03-29T23:00:00"))).toBe(29);
-    expect(urlaubRest(k, new Date("2026-03-30T00:00:00"))).toBe(24);
+    expect(urlaubRest(k, new Date("2026-03-31T23:00:00"))).toBe(29);
+    expect(urlaubRest(k, new Date("2026-04-01T00:00:00"))).toBe(24);
     expect(urlaubRest(k, new Date("2026-12-31T23:00:00"))).toBe(24);
     expect(urlaubRest(k, new Date("2027-01-02T09:00:00"))).toBe(24);
   });
@@ -102,7 +104,7 @@ describe("NACHSPIEL R04③ ⓑ — le report meurt-il au 1er janvier ?", () => {
     expect(+k.uebertrag || 0,
       "aucune porte ne recharge le report en changeant d'année").toBe(5);
     expect(uebertragGueltig(k, new Date("2027-01-02T09:00:00")),
-      "si l'année écrite a bougé, le 30.03 se juge sur la NOUVELLE — jamais sur l'horloge seule")
-      .toBe(k.jahr === 2027);
+      "AD-2 (décision propriétaire 11.11) : le report échu le 01.04.2026 reste PERDU, que l'année écrite ait bougé ou non")
+      .toBe(false);
   });
 });

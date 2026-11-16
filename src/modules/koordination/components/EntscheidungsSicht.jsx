@@ -151,7 +151,7 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
                 : <Wert wert={e.tag ? tagText(e.tag) : ""} />}
             </Paar>
             <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
-            <Paar dt="Verantwortlich"><span className="d4-w">{rolleText(e.besitzer)}</span></Paar>
+            <Paar dt="Verantwortlich"><span className="d4-w">{rolleText(e.besitzer)}</span></Paar>{e.person ? <Paar dt="Person"><Wert wert={e.person} /></Paar> : null}   {/* P016-F4 : la carte dit QUI */}
             <Paar dt="Nachweis">
               {e.beleg && e.beleg.schicht
                 ? (

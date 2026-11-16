@@ -10,8 +10,8 @@
 //  Surface publique : deux écrans view-routés, hooks, repository, seed,
 //  logic pure.
 // ============================================================
-export { default as TeamleiterBereich } from "./components/TeamleiterBereich.jsx";
-export { default as GfCockpit } from "./components/GfCockpit.jsx";
+// 26.10.2026 · P20 : TeamleiterBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
+// 26.10.2026 · P20 : GfCockpit non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 // 29.09.2026 — MISSION D3 (update 6) : UN SEUL lecteur de Bericht, monté
 // dans les DEUX écrans (Geschäftsführung et Teamleiter). Il prend le rapport
 // et ses gestes en PROP ; il ne connaît aucun magasin.
@@ -49,7 +49,7 @@ export {
   // 04.09.2026 — l'archive d'un rapport, ses lecteurs, et leurs cloches.
   istArchiviert, archivierteBerichte, BERICHT_LESER, BERICHT_ZIEL,
   darfBerichtArchivieren, berichtGemeldetNotifs,
-  // 05.09.2026 (09 h 05), ordre de Wilfrid — LA BOÎTE DES BERICHTE REÇUS :
+  // 05.09.2026 (09 h 05), ordre de Proprietaire — LA BOÎTE DES BERICHTE REÇUS :
   // le droit qui la garde, son classement, l'accusé de réception et la
   // pièce jointe (archivée, jamais détruite).
   darfBerichteLesen, berichtLeser, sichtbareBerichte,
@@ -70,6 +70,10 @@ export {
   BERICHT_ANLAGE_MAX, BERICHT_ANLAGE_TYPEN, anlageFehler, darfAnlageNachreichen,
   berichtAnlageNachgereichtNotifs,
   berichtAufgabeVorlage, berichtAufgabeVerweis,
+  FRIST_PFLICHT_SCHALTER, fristPflichtFuerAuftrag,
+  // GF-21 · K23.7 : la répétition d'un fait de la file, et la tâche qui naît à sa place.
+  BEFUND_WIEDERKEHR_SCHALTER, befundWiederkehrAn, WIEDERKEHR_REF_TABELLE, WIEDERKEHR_MAL, WIEDERKEHR_TAGE,
+  wiederkehrTage, istWiederkehrend, wiederkehrendeFakten, wiederkehrAufgabe,   // GF-19 · K23.9 : la Frist obligatoire d'une tâche confiée à un autre service — la MÊME fonction que la porte
   LESER_BREITE_KEY, LESER_BREITE_MIN, LESER_BREITE_MAX, LESER_BREITE_STANDARD,
   leserBreiteKlemmen, leserBreiteLesen, leserBreiteSchreiben,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,

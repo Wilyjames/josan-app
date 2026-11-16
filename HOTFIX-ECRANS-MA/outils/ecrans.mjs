@@ -1,0 +1,183 @@
+// ============================================================
+//  HOTFIX-TEAM-CSS (11.11.2026) · l'INSTRUMENT DES ÉCRANS — Cockpit → Kommunikation → Team,
+//  les 7 onglets du rail, aux 4 tailles de l'ordre de Proprietaire (1900×980, 1440×900, 390×844, 360×740).
+//
+//  L'app BÂTIE (vite build, adresse Supabase factice https://bank.supabase.co) tourne sous
+//  http://bank.staging.localhost:<port> ; chaque appel Supabase est rendu par le double
+//  scripts/r33/boot-bank/pgrest.mjs sur PGlite (toutes les migrations, RLS par compte).
+//  Tout le reste que 127.0.0.1 est ABANDONNÉ et compté : rien n'atteint le staging ni la prod.
+//  Compte : p-rolle-einsatzleiter@bank.test (monde de banc, données inventées). TZ=UTC.
+//
+//    node HOTFIX-TEAM-CSS/outils/ecrans.mjs --dist <dir> --sortie <dir> [--tailles 1900x980,…]
+//        [--onglets chats,bell,…] [--marque avant|apres] [--json <fichier>]
+//
+//  Ne touche à AUCUN fichier de l'app : il lit, mesure, et écrit des PNG + un JSON.
+// ============================================================
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { chromium } from "playwright";
+import { weltBauen, KONTEN, PASSWORT } from "../../scripts/r33/boot-bank/welt.mjs";
+import { PgRest } from "../../scripts/r33/boot-bank/pgrest.mjs";
+
+const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
+const DIST = path.resolve(arg("dist", "/tmp/josan-bank-dist"));
+const SORTIE = path.resolve(arg("sortie", "/tmp/hotfix-team-ecrans"));
+const MARQUE = arg("marque", "");
+const FAKE = "https://bank.supabase.co";
+const TAILLES = String(arg("tailles", "1900x980,1440x900,390x844,360x740")).split(",").map((s) => { const [w, h] = s.split("x").map(Number); return { w, h }; });
+const ONGLETS = String(arg("onglets", "chats,bell,post,aufg,antr,outbox,anfr")).split(",");
+const ETATS = String(arg("etats", "vollbild,menue")).split(",");
+const NAMEN = { chats: "Chats", bell: "Meldungen", post: "Postfach", aufg: "Aufgaben", antr: "Antraege", outbox: "Anforderung", anfr: "Anfragen" };
+fs.mkdirSync(SORTIE, { recursive: true });
+
+const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf", ".wasm": "application/wasm" };
+const server = http.createServer((req, res) => {
+  const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  let f = path.join(DIST, p);
+  if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
+  res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream" });
+  fs.createReadStream(f).pipe(res);
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const PORT = server.address().port;
+const APP = `http://bank.staging.localhost:${PORT}/`;
+
+const { db } = await weltBauen({ groessen: {}, log: (s) => console.error("[welt] " + s) });
+const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
+const konto = KONTEN.find((k) => k.drole === "einsatzleiter");
+const fremd = [];
+
+// --- des tâches À PRENDRE pour l'Abteilung (données ERFUNDEN) : sans elles, Team › Aufgaben est vide
+//     et le bouton « Für meine Abteilung übernehmen » de l'ordre de Proprietaire n'existe pas à l'écran.
+//     Même forme que koordination/repository.js (state:koordination = { todos, … }).
+{
+  const iso = new Date().toISOString();
+  const T = (n, titel, x = {}) => ({ id: "hotfix-team-" + n, titel, beschreibung: "", status: "zugewiesen", prioritaet: "normal",
+    quelle: "zugewiesen", besitzerId: null, besitzerName: "", besitzerRolle: "einsatzleiter", zugewiesenVon: "teamleiter",
+    deadline: null, frist: null, dateien: [], statusVerlauf: [], erledigtAm: null, createdAt: iso, updatedAt: iso, ...x });
+  const todos = [
+    T(1, "Einsatzplan der kommenden Woche prüfen und freigeben"),
+    T(2, "Begehung der Baustelle vorbereiten und Unterlagen zusammenstellen", { status: "offen" }),
+    T(3, "Schon übernommen", { besitzerId: konto.id, besitzerName: "Disposition", status: "in_arbeit" }),
+  ];
+  const r = await db.query(`select value from public.app_state where key = 'state:koordination'`);
+  const alt = r.rows.length ? (typeof r.rows[0].value === "string" ? JSON.parse(r.rows[0].value) : r.rows[0].value) : null;
+  const neu = { todos: [], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [], ...(alt || {}) };
+  neu.todos = [...todos, ...(Array.isArray(neu.todos) ? neu.todos : [])];
+  await db.query(`insert into public.app_state (key, value, version) values ('state:koordination', $1, 9100)
+    on conflict (key) do update set value = excluded.value, version = excluded.version`, [JSON.stringify(neu)]);
+  console.error("[welt] state:koordination : " + neu.todos.length + " Aufgaben (3 erfunden, 2 zu übernehmen)");
+}
+
+/** Géométrie d'un élément, arrondie au pixel. */
+const MESS = `(el) => { if (!el) return null; const b = el.getBoundingClientRect();
+  return { x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height), r: Math.round(b.right), u: Math.round(b.bottom) }; }`;
+
+async function eineTaille({ w, h }) {
+  const tel = w < 700;
+  const rest = new PgRest(db, nutzer);
+  const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1`] });
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, serviceWorkers: "block", ...(tel ? { isMobile: true, hasTouch: true } : {}) });
+  const page = await ctx.newPage();
+  await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
+    const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
+    const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
+    if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
+    else if (event === "heartbeat" || event === "access_token" || event === "phx_leave") antwort({}); }); });
+  await ctx.route("**/*", async (route) => {
+    const r = route.request(); const url = r.url();
+    if (url.startsWith(`http://bank.staging.localhost:${PORT}`)) return route.continue();
+    if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 120)); return route.abort(); }
+    let a; try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); }
+    catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+    return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body });
+  });
+  await page.goto(APP, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("input[type=email]", { timeout: 90000 });
+  await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
+  await page.waitForTimeout(300);
+  await page.fill("input[type=email]", konto.email);
+  await page.fill("input[type=password]", PASSWORT);
+  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  await page.waitForSelector("nav.side-nav, .ma-nav, nav.tabbar", { timeout: 120000 });
+  await page.waitForTimeout(2500);
+
+  // --- Cockpit → Kommunikation ---
+  const hin = await page.evaluate(() => {
+    const el = document.querySelector('[data-view="showroom"]');
+    if (el) { el.click(); return "showroom"; }
+    const mehr = [...document.querySelectorAll("nav.tabbar button")].find((x) => /mehr/i.test(x.innerText || ""));
+    if (mehr) { mehr.click(); return "mehr"; }
+    return false;
+  });
+  if (hin === "mehr") { await page.waitForTimeout(1200);
+    await page.evaluate(() => { const el = document.querySelector('[data-view="showroom"]') || [...document.querySelectorAll("button, a")].find((x) => /^kommunikation$/i.test(((x.innerText || "").trim().split("\n")[0] || ""))); if (el) el.click(); }); }
+  await page.waitForTimeout(2500);
+  // --- la bande / la vitrine du Ressort Kommunikation → Team (première ligne du libellé = « Team ») ---
+  await page.evaluate(() => { const el = [...document.querySelectorAll(".zentrale-glied, .zentrale button, .km-seite button, button, a")]
+    .find((x) => /^team$/i.test(((x.innerText || "").trim().split("\n")[0] || "").trim())); if (el) el.click(); });
+  await page.waitForSelector("#komm-maquette.teamapp", { timeout: 90000 });
+  await page.waitForTimeout(2500);
+
+  const je = {};
+  // L'ordre de Proprietaire parle de la coque AUTOUR de Team (boutons ronds du haut à droite, « + Vollbild »
+  // collé au titre) : au bureau Team s'ouvre en plein écran et la coque est masquée. On regarde donc les
+  // DEUX états — plein écran, puis après « Zurück » (le seul état où la Kopfleiste est là).
+  for (const stand of ETATS) {
+  if (stand === "menue") {
+    await page.evaluate(() => { const b = document.querySelector('[data-anker="team.vollbild.zurueck"]'); if (b) b.click(); });
+    await page.waitForTimeout(1600);
+  }
+  for (const k of ONGLETS) {
+    const ok = await page.evaluate((kk) => { const el = document.querySelector(`[data-anker="team.rail.${kk}"]`); if (!el) return false; el.click(); return true; }, k);
+    await page.waitForTimeout(1800);
+    const m = await page.evaluate(({ MESSS, kk }) => {
+      const mess = eval(MESSS);
+      const q = (s) => mess(document.querySelector(s));
+      const alle = (s) => [...document.querySelectorAll(s)].map(mess);
+      const farbe = (s) => { const e = document.querySelector(s); if (!e) return null; const c = getComputedStyle(e);
+        return { fg: c.color, bg: c.backgroundColor, bord: c.borderColor, deckkraft: c.opacity }; };
+      const fensterF = (x, y) => { const e = document.elementFromPoint(x, y); let n = e, bg = "rgba(0, 0, 0, 0)";
+        while (n && (bg === "rgba(0, 0, 0, 0)" || bg === "transparent")) { bg = getComputedStyle(n).backgroundColor; n = n.parentElement; } return bg; };
+      const uebern = [...document.querySelectorAll('[data-anker^="team.aufgabe.uebernehmen."]')].map((btn) => {
+        const wrap = btn.parentElement, row = wrap && wrap.querySelector(".row");
+        return { btn: mess(btn), row: mess(row), body: mess(row && row.querySelector(".body")), wrap: mess(wrap) }; });
+      const voll = document.querySelector('[data-anker="team.vollbild"]');
+      const vollKnopf = document.querySelector('[data-anker="team.vollbild.an"], [data-anker="team.vollbild.zurueck"]');
+      const titel = document.querySelector("#left .lh h1, #left h1");
+      const mbts = [...document.querySelectorAll(".mainbar :is(.mbt,.nbell)")].map((e) => { const c = getComputedStyle(e);
+        return { g: mess(e), fg: c.color, bg: c.backgroundColor, bord: c.borderColor, hinter: fensterF(Math.round(e.getBoundingClientRect().left + e.getBoundingClientRect().width / 2), Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2)) }; });
+      return {
+        onglet: kk, voll_an: document.documentElement.hasAttribute("data-komm-voll"),
+        fenster: { w: window.innerWidth, h: window.innerHeight }, seite: { h: Math.round(document.documentElement.scrollHeight), b: Math.round(document.documentElement.scrollWidth) },
+        rahmen: q("#komm-maquette"), app: q("#komm-maquette .app"), rail: q("#komm-maquette #rail"),
+        left: q("#komm-maquette #left"), chat: q("#komm-maquette #chat"), rechts: q("#komm-maquette #right"),
+        welcome: q("#komm-maquette #chat .welcome"), welcome_text: (document.querySelector("#komm-maquette #chat .welcome") || {}).innerText || null,
+        chat_inhalt: (() => { const c = document.querySelector("#komm-maquette #chat"); if (!c) return null;
+          return { leer: !c.innerText.trim(), welcome: !!c.querySelector(".welcome"), faden: !!c.querySelector(".km-fk, .blase, .eingabe, .km-eingabe"), text: c.innerText.trim().slice(0, 60).replace(/\n/g, " / ") }; })(),
+        mainbar: q(".mainbar"), mainbar_farbe: farbe(".mainbar"), mbts,
+        voll: mess(voll), voll_knopf: mess(vollKnopf), voll_text: vollKnopf ? vollKnopf.innerText.trim() : null,
+        titel: mess(titel), titel_text: titel ? titel.innerText.trim() : null,
+        zeilen: alle("#komm-maquette #left .row").length, uebern,
+      };
+    }, { MESSS: MESS, kk: k });
+    je[stand + ":" + k] = { gefunden: ok, stand, ...m };
+    const nom = `team-${stand}-${NAMEN[k].toLowerCase()}-${w}x${h}${MARQUE ? "-" + MARQUE : ""}.png`;
+    await page.screenshot({ path: path.join(SORTIE, nom) });
+    je[stand + ":" + k].bild = nom;
+    console.error(`[${w}x${h}] ${stand} ${NAMEN[k]} : ${ok ? "ok" : "ONGLET INTROUVABLE"}${m.voll_an ? " · Vollbild" : ""} → ${nom}`);
+  }
+  }
+  await browser.close();
+  return je;
+}
+
+const aus = {};
+for (const t of TAILLES) aus[`${t.w}x${t.h}`] = await eineTaille(t);
+aus.__fremd = [...new Set(fremd)];
+const ziel = arg("json", path.join(SORTIE, "mesures" + (MARQUE ? "-" + MARQUE : "") + ".json"));
+fs.writeFileSync(ziel, JSON.stringify(aus, null, 1));
+console.error("mesures → " + ziel + " ; appels hors 127.0.0.1 : " + aus.__fremd.length);
+server.close();
+process.exit(0);

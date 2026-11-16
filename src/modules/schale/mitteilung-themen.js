@@ -58,7 +58,7 @@ export const INVITE_AN_MITARBEITER = "Mitteilung ({thema}) an den Mitarbeiter �
 export const INVITE_AN_DISPOSITION = "Mitteilung ({thema}) an die Disposition …";
 
 /** Ce que le salarié lit une fois son message parti. */
-export const GESENDET_AN_STELLE = "Gesendet ({thema}) — die zuständige Stelle sieht es sofort";
+export const GESENDET_AN_STELLE = "Gesendet ({thema}) — die zuständige Stelle sieht es sofort"; export const GESPEICHERT_OHNE_NETZ = "Gespeichert ({thema}) — wird gesendet, sobald wieder Netz da ist";   // P007-4 (11.11.2026) : hors ligne, « sieht es sofort » était faux
 
 /**
  * Une phrase du fil, dite dans la langue active, le thème dedans.

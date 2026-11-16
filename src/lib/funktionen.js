@@ -22,14 +22,14 @@
 //  (unpackWeek / weekEinsaetze). Une chaîne qui ne désigne AUCUNE fonction
 //  codée est effacée — rien sans code ne remonte au Lohn.
 // ============================================================
-import { clean } from "./format.js";
+import { clean } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js";
 
-const gross = (s) => clean(s).toUpperCase().replace(/\s+/g, " ");
+const GROSS_PUFFER = new Map(); const grossRoh = (s) => clean(s).normalize("NFC").toUpperCase().replace(/\s+/g, " "); const gross = (s) => { if (typeof s !== "string" || s.length > 256) return grossRoh(s); let r = GROSS_PUFFER.get(s); if (r === undefined) { r = grossRoh(s); if (GROSS_PUFFER.size >= 20000) GROSS_PUFFER.clear(); GROSS_PUFFER.set(s, r); } return r; };   // R3.3 P5b : profil Staging — funktionen.js:27 188 ms au boot ; même résultat, mis en mémoire (fonction pure de la chaîne)
 
 // ============================================================
 //  14.09.2026 — LE CATALOGUE S'ÉTEND DEPUIS LA MAISON, SANS DÉPLOIEMENT.
 //
-//  Ordre de Wilfrid, mot pour mot : « tu dois permettre qu on einstellen les
+//  Ordre de Proprietaire, mot pour mot : « tu dois permettre qu on einstellen les
 //  fonction dans l app ». Le motif est venu d'un fait : la Dispo de KW 37 et
 //  KW 38 porte « FLAPO », que ce fichier ne connaissait pas, et une fonction
 //  sans code est EFFACÉE (Wortlaut 04.08). Trois Schichten réelles auraient
@@ -57,7 +57,7 @@ const gross = (s) => clean(s).toUpperCase().replace(/\s+/g, " ");
 //  à celui qui ajoute, pour que personne ne le découvre sur un bulletin.
 // ============================================================
 /** Les treize lignes officielles du Nachweis. Elles ne se suppriment pas.
- *  07.10.2026, Wilfrid, mot pour mot : « BE ( Bahnerder ) doit etre BAE et
+ *  07.10.2026, Proprietaire, mot pour mot : « BE ( Bahnerder ) doit etre BAE et
  *  ATWS -B doit etre ATWS -BED ». Les CODES ne bougent pas (250, 400) : c'est
  *  le code qui porte la paie, les taux et le Nachweis ; seul le sigle change.
  *  Les anciens sigles restent lus (`ALTE_SCHREIBWEISEN`), et `normSd` réécrit
@@ -75,7 +75,7 @@ const EINGEBAUT = Object.freeze([
   { code: "225", kuerzel: "ARB W",   name: "Arbeiter Weiche" },
   { code: "250", kuerzel: "BAE",     name: "Bahnerder" },
   { code: "275", kuerzel: "MO LF",   name: "Monteur / Lokführer" },
-  { code: "300", kuerzel: "SAS",     name: "Schaltantragsteller" },   // 14.10.2026, Wilfrid : « SAS = Schaltantragsteller »
+  { code: "300", kuerzel: "SAS",     name: "Schaltantragsteller" },   // 14.10.2026, Proprietaire : « SAS = Schaltantragsteller »
   { code: "325", kuerzel: "BÜP",     name: "Bahnübergangsposten" },
   { code: "350", kuerzel: "HBÜP",    name: "Hilfs-Bahnübergangsposten" },
   { code: "375", kuerzel: "HIB",     name: "Hilfsbediener" },
@@ -136,6 +136,15 @@ export function eigeneFunktionGrund(f, sd) {
   if (basis.grund) return refus(basis.grund, basis.text);
   if (kombiCodesAktiv(sd).has(code))
     return refus("kombination", "Dieser Code gehört schon zu einer Kombination.");
+  // l-revue-b (11.11.2026) · P099-04 : un code, une fonction. La ligne de
+  // `sd.funktionen` qui vient APRÈS une ligne valable de même code ne devient
+  // pas une fonction (`setEigeneFunktionen` garde la première) — et le dit.
+  // Jugé par identité de la ligne : un brouillon hors liste n'est pas refusé.
+  if (Array.isArray(sd && sd.funktionen)) {
+    const erste = sd.funktionen.find((x) => { const w = eigeneFunktionBasis(x).wert; return !!w && w.code === code; });
+    if (erste && erste !== f && sd.funktionen.includes(f))
+      return refus("doppelt", "Dieser Code ist in der Liste schon vergeben.");
+  }
   return { ok: true, wert: basis.wert, grund: "", code, text: "" };
 }
 
@@ -157,11 +166,11 @@ function eigeneFunktionBasis(f) {
 
 /** Pose les fonctions de la maison. Appelé par `normSd`, et par personne
  *  d'autre : deux entrées auraient donné deux catalogues. */
-export function setEigeneFunktionen(liste) {
+export function setEigeneFunktionen(liste) { einsatzWeltGeaendert("funktionen", JSON.stringify(liste == null ? null : liste));
   const parCode = new Map();
   for (const f of Array.isArray(liste) ? liste : []) {
     const ok = eigeneFunktionBasis(f).wert;
-    if (ok) parCode.set(ok.code, ok);
+    if (ok && !parCode.has(ok.code)) parCode.set(ok.code, ok);   // P099-04 : « un code existant n'est jamais écrasé » — la première ligne garde le code
   }
   const alle = [...EINGEBAUT.map((f) => ({ ...f })), ...parCode.values()]
     .sort((a, b) => a.code.localeCompare(b.code));
@@ -255,6 +264,29 @@ export const funktionsName = (code) => {
  *  ne bouge jamais — quinze écrans la tiennent depuis leur premier rendu. */
 export const FUNKTIONEN = FUNKTIONS_KATALOG.map((f) => `${f.code} ${f.kuerzel}`);
 
+// ============================================================
+//  30.10.2026 — MELDUNG DES INHABERS NR. 10 : « Standardmäßig haben alle
+//  Mitarbeiter die Funktion Helfer. »
+//
+//  Une fiche NEUVE naît avec cette fonction (écran des Stammdaten, Dispo), et
+//  elle reste modifiable comme avant. Un homme dont la liste est VIDE se LIT
+//  comme Helfer (`funktionenVon`) — en lecture seulement : aucune fiche
+//  existante n'est réécrite, c'est au Inhaber d'en décider.
+//  Le CODE porte le standard, pas le sigle : un renommage (ARB → HELFER,
+//  Wortlaut 552) ne le déplace pas.
+// ============================================================
+export const STANDARD_FUNKTION_CODE = "200";
+export const standardFunktion = () => funktionsLabel(STANDARD_FUNKTION_CODE);
+/** Ce que les PORTES et les CALCULS lisent pour un homme : ses fonctions, ou
+ *  Helfer quand la liste est vide. `funktionenVon` (verwaltung/logic.js) garde
+ *  la donnée telle quelle — la Funktionsliste continue de compter « nicht
+ *  eingeordnet » (Wortlaut 259), et rien de dérivé ne s'écrit sur un Helfer
+ *  présumé. */
+export const mitStandardFunktion = (liste) => {
+  const l = Array.isArray(liste) ? liste.filter((x) => clean(x)) : [];
+  return l.length ? l : [standardFunktion()];
+};
+
 // ------------------------------------------------------------
 //  Les anciennes écritures — pour ne rien perdre du passé
 // ------------------------------------------------------------
@@ -263,7 +295,7 @@ export const FUNKTIONEN = FUNKTIONS_KATALOG.map((f) => `${f.code} ${f.kuerzel}`)
 //  quelle fonction elle portait.
 const ALTE_SCHREIBWEISEN = {
   "SIPO": "100", "SI": "100", "SICHERUNGSPOSTEN": "100",
-  // 16.09.2026, Wilfrid : « ASP c'est SIPO ». 81 lignes de la Dispo 2026
+  // 16.09.2026, Proprietaire : « ASP c'est SIPO ». 81 lignes de la Dispo 2026
   // portent cette écriture ; sans cette ligne elles perdraient leur fonction.
   "ASP": "100",
   "SA": "150", "SAKRA": "150",
@@ -285,7 +317,7 @@ const ALTE_SCHREIBWEISEN = {
   // rattachées à la ligne officielle la plus proche plutôt que jetées : les
   // Schichten qui les portent gardent un sens.
   "HELFER FA": "375", "SA-UV": "150", "SAUV": "150", "KOORDINATOR": "275",
-  // 29.09.2026, Wilfrid (Wortlaut 224 ①) : « Helfer » sans autre précision
+  // 29.09.2026, Proprietaire (Wortlaut 224 ①) : « Helfer » sans autre précision
   // vaut 200 Arbeiter. Les 38 fiches réelles de la Checkliste écrivent
   // « Helfer (9) » et la Dispo « HELFER/BAE » ; jusqu'ici le mot seul rendait
   // null et la ligne disparaissait. « HELFER FA » reste 375, comme avant.
@@ -323,7 +355,7 @@ export function funktionsCode(fn) {
 // ============================================================
 //  21.10.2026 — CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT QUAND UN SIGLE CHANGE.
 //
-//  Wilfrid, mot pour mot : « le änderung qui a ete fait ne doit pas pousser
+//  Proprietaire, mot pour mot : « le änderung qui a ete fait ne doit pas pousser
 //  les mitarbeiter a neue bestätigen...tt ce qui AVAI ETE BESTÄTIG T DOIS
 //  RESTER BESTÄTIGT », puis « LA ENCE MOMENT LA NOTIFICATION A ENVOYER AU
 //  MITARBEITER DE NEUE BESTÄTIGEN A CAUSE U CHANGEMNT ARB -> HELFER ».
@@ -361,7 +393,7 @@ export function normFunktion(fn) {
 }
 
 /** L'affichage d'une cellule à une OU deux fonctions : « 300 SAS / 250 BE ».
- *  Décision de Wilfrid du 17.09.2026 : une personne peut tenir deux fonctions
+ *  Décision de Proprietaire du 17.09.2026 : une personne peut tenir deux fonctions
  *  le même jour (la Dispo écrivait « SAS/BAE »). L'écran et le Nachweis
  *  montrent les deux ; la paie ne compte que la PREMIÈRE. Sans seconde
  *  fonction, l'écriture reste exactement celle d'avant. */
@@ -421,7 +453,7 @@ export const abrechnungsCode = (fn) => {
 };
 
 /** « SA/BE » — l'écriture COURTE d'une paire, celle de la Dispo, du menu du
- *  Wochenplan et de la carte de la mosaïque (Wilfrid, 17.09.2026 : « choisir la
+ *  Wochenplan et de la carte de la mosaïque (Proprietaire, 17.09.2026 : « choisir la
  *  seconde en bas ne me plaît pas, ça sort SA/BE »). Une fonction seule garde
  *  son écriture officielle ; le Nachweis garde la forme longue avec les codes. */
 export const funktionKurz = (funktion, zweitfunktion = "") => {
@@ -624,7 +656,7 @@ export function kombinationPruefen(k, sd) {
 /** Pose les combinaisons de la maison. Appelé par `normSd`, et par personne
  *  d'autre — comme `setEigeneFunktionen`, et APRÈS lui : une fonction maison
  *  déjà enregistrée bat une combinaison préréglée qui voudrait son code. */
-export function setKombinationen(liste) {
+export function setKombinationen(liste) { einsatzWeltGeaendert("kombinationen", JSON.stringify(liste == null ? null : liste));
   // Le STANDARD passe lui aussi par la liste stricte : si la maison a déjà une
   // fonction 302, la combinaison préréglée doit en sortir — sinon un même code
   // désignerait à la fois une fonction qui paie et une paire qui ne paie pas.
@@ -760,7 +792,7 @@ export function istSakra(fn) {
 // ============================================================
 //  21.10.2026 — WORTLAUT 552 : QUI REÇOIT TOUTE LA SCHICHT.
 //
-//  Wilfrid, mot pour mot : « ce n est que le Sakra , le SAS , et le Büp qui
+//  Proprietaire, mot pour mot : « ce n est que le Sakra , le SAS , et le Büp qui
 //  recoit tout les infos avec les ansprechpartner et tout les autres infos.
 //  mais tout les autres fonctions ne recois que sa fonctions dans le
 //  baustelle avec juste les noms des collegues ( et leur fnction) ».

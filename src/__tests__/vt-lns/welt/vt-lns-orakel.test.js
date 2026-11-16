@@ -1,3 +1,5 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  VT-LNS · LE MOTEUR REND L'ORACLE, AU CENTIME
 //
@@ -149,7 +151,7 @@ describe("① Lohn · le Lohn de CHANTIER par homme est celui du cahier §8, au 
   });
 
   it("le Brutto complet ajoute les absences PAYÉES — et le Teilzeit n'est pas payé malade (n°64)", () => {
-    // 22.10.2026, ordre de Wilfrid (« il doit par jour travailler 8 heures au
+    // 22.10.2026, ordre de Proprietaire (« il doit par jour travailler 8 heures au
     // moins ») : l'oracle d'octobre porte depuis le Stichtag le plancher
     // (Lohnart 1006) — relu dans le moteur, voir la note de l'ORAKEL.
     for (const [id, o] of Object.entries({ nw01: ORAKEL.lohn_brut_je_mitarbeiter.NW01,
@@ -173,7 +175,7 @@ describe("① Lohn · le Lohn de CHANTIER par homme est celui du cahier §8, au 
     expect(zeile(sept, "nw01").auszahlung).toBe(ORAKEL.auszahlung.NW01["2026-09"]);
     expect(zeile(sept, "nw02").abzuege).toBe(200);
     expect(zeile(sept, "nw03").abzuege).toBe(40);
-    // 06.09.2026 — RESSERRÉ PAR LA DÉCISION 2 DE WILFRID (« Lohnart 2000
+    // 06.09.2026 — RESSERRÉ PAR LA DÉCISION 2 DE PROPRIETAIRE (« Lohnart 2000
     // unique au DATEV — une ligne, doctrine n°113 tient ; le cahier se
     // corrige »). Ce pas exigeait les DEUX lignes 2000 décrites par le cahier
     // S52 ; la décision tranche pour le FICHIER, qui garde sa ligne unique et
@@ -208,8 +210,8 @@ describe("① Lohn · le Lohn de CHANTIER par homme est celui du cahier §8, au 
   it("le CSV du mois se referme : Brutto − Abzüge = Auszahlung", () => {
     const txt = csvMonat(W.monat["2026-09"], W.sd);
     for (const m of DATENSATZ.mitarbeiter) {
-      const c = txt.split("\n").find((l) => l.includes(m.name)).split(";");
-      expect(E2(+c[7] - +c[8] + +c[10]), m.name).toBe(+c[9]);
+      const c = txt.split(/\r?\n/).find((l) => l.includes(m.name)).split(";");
+      expect(E2(+c[7].replace(",", ".") - +c[8].replace(",", ".") + +c[10].replace(",", ".")), m.name).toBe(+c[9].replace(",", "."));
     }
   });
 
@@ -320,7 +322,7 @@ describe("② Nachweis · les cases du gabarit sont remplies, et le taux FZ se L
     // tombaient juste et laissait les trois autres à leurs BEFUNDE (LNS-002 et
     // LNS-004). Les deux défauts réparés, il n'y a plus de liste à tenir — le
     // critère ① du §20 vaut pour les six, ou il ne vaut pour aucun.
-    // 22.10.2026, ordre de Wilfrid : depuis le Stichtag, le Brutto porte AUSSI
+    // 22.10.2026, ordre de Proprietaire : depuis le Stichtag, le Brutto porte AUSSI
     // le plancher de 8 h (Lohnart 1006) — et le document le NOMME dans sa
     // propre ligne (`lohnkosten.mindest`). Le critère ① s'étend : imprimé
     // (stdUndZulagen + plancher) = versé, toujours pour les six.
@@ -558,7 +560,7 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
     // contre 3.367,55 € versés — l'écart naissait d'une ligne de code arrondie
     // sur des heures elles-mêmes déjà arrondies.
     expect(E2(nachweisKette("nw02")["2026-10"].lohnkosten.stdUndZulagen)).toBe(3367.55);
-    // 22.10, ordre de Wilfrid : depuis le Stichtag le versé porte EN PLUS le
+    // 22.10, ordre de Proprietaire : depuis le Stichtag le versé porte EN PLUS le
     // plancher de 8 h (+125,10 pour NW02 en octobre, Lohnart 1006) — le
     // centime de LNS-004, lui, reste réparé : 3.367,55 € imprimés AVANT plancher.
     const lkZ = nachweisKette("nw02")["2026-10"].lohnkosten;
@@ -569,7 +571,7 @@ describe("BEFUNDE — ce que le monde a mis au jour", () => {
   });
 
   // ============================================================
-  //  BEFUND LNS-005 — RÉPARÉ PAR UN CHOIX (ordre de Wilfrid, 05.09, 23 h 15 :
+  //  BEFUND LNS-005 — RÉPARÉ PAR UN CHOIX (ordre de Proprietaire, 05.09, 23 h 15 :
   //  « programme de telle sorte qu'on puisse choisir soit A soit B »).
   //
   //  CE QUI ÉTAIT MESURÉ : 910,00 € de Verpflegungsmehraufwand imprimés dans

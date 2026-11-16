@@ -42,6 +42,7 @@ import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liesDrehbuch, FENSTER, WINTERTAGE, PROFILE, QUELLEN, RACINE } from "./geste-schema.mjs";
+import { dekodieren } from "./liens-format.mjs";
 
 export const LAUF4_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
 export const GATE_SWEEP = join(RACINE, "src", "diagnose", "gate-sweep.json");
@@ -102,7 +103,7 @@ export const STATUTS = Object.freeze({
 });
 
 // ------------------------------------------------------------------
-//  Le texte : ni tiret long, ni ligne de liste à tiret (règle de Wilfrid).
+//  Le texte : ni tiret long, ni ligne de liste à tiret (règle de Proprietaire).
 // ------------------------------------------------------------------
 
 /** Rend un texte venu d'une source sur une ligne, sans tiret long, coupé à `max`. */
@@ -214,6 +215,12 @@ export function liesQuellen({ dir = LAUF4_DIR, drehbuchDir, tage = tageMitWinter
   const { gesten, fehler } = liesDrehbuch(drehbuchDir || join(dir, "drehbuch"));
   const parJour = (muster, leser) => Object.fromEntries(tage.map((t) => [t, leser(join(dir, muster.replace("<jour>", t)))]));
   const registre = (nom) => liesJsonErste([join(dir, nom), join(dirname(dir), nom)]);
+  // Le registre des liens est écrit en forme compacte (liens-format.mjs) : on rend la forme de toujours.
+  const registreLiens = (nom) => {
+    const q = registre(nom);
+    if (!q.inhalt) return q;
+    try { return { ...q, inhalt: dekodieren(q.inhalt) }; } catch (e) { return { fehler: e.message, datei: q.datei }; }
+  };
   return {
     dir,
     tage,
@@ -224,7 +231,7 @@ export function liesQuellen({ dir = LAUF4_DIR, drehbuchDir, tage = tageMitWinter
     vergleich: parJour("VERGLEICH-<jour>.json", liesJson),
     volumen: parJour("VOLUMEN-<jour>.json", liesJson),
     deckung: registre("DECKUNG-PLAN-LAUF-4.json"),
-    liens: registre("LIENS-LAUF-4.json"),
+    liens: registreLiens("LIENS-LAUF-4.json"),
     profile: registre("PROFILE-LAUF-4.json"),
     torModul: torModulKarte(liesJson(gateSweep)),
   };
@@ -945,7 +952,7 @@ function blockaden(modell, z, tage) {
   const og = ohneGeste(modell.quellen.deckung);
   if (tage.length > 1 && og && og.gesamt) b.push(`le plan de couverture compte ${plural(og.gesamt, "trou", "trous")}, élément${og.gesamt > 1 ? "s" : ""} sans geste jouable au banc ou à l'écran`);
   const nonSignees = ausschluesse(modell.quellen.deckung).filter((x) => !x.signiert).length;
-  if (tage.length > 1 && nonSignees) b.push(`${plural(nonSignees, "exclusion attend", "exclusions attendent")} la signature de Wilfrid`);
+  if (tage.length > 1 && nonSignees) b.push(`${plural(nonSignees, "exclusion attend", "exclusions attendent")} la signature de Proprietaire`);
   return b;
 }
 
@@ -1013,7 +1020,7 @@ function orakelZelle(o) {
   return `${o.gleich} sur ${o.geprueft}${prozent(o.gleich, o.geprueft)}${o.geschlossen ? ", fermé" : ", ouvert"}`;
 }
 
-/** Les dix lignes de tête : ce que Wilfrid doit savoir. */
+/** Les dix lignes de tête : ce que Proprietaire doit savoir. */
 function zehnZeilen(modell, z, tage) {
   const k = ketten(modell, tage);
   const kGruen = k.filter((x) => x.gruen).length;
@@ -1327,7 +1334,7 @@ export function bilanTagMd(modell, tag, { erzeugt = new Date() } = {}) {
   const L = [];
   L.push(`# LAUF 4 : bilan du ${jourLisible(tag)}`, "");
   L.push(`Rendu par \`scripts/v10/lauf4/bilan.mjs\` le ${erzeugt.toISOString().slice(0, 16).replace("T", " ")} (UTC). Forme : \`BILAN-VORLAGE.md\`. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.`, "");
-  L.push("## 1. Ce que Wilfrid doit savoir", "");
+  L.push("## 1. Ce que Proprietaire doit savoir", "");
   L.push(...zehnZeilen(modell, z, tage), "");
   L.push("## 2. La journée de chaque profil", "");
   const jp = journeesParProfil(z);
@@ -1368,7 +1375,7 @@ export function bilanLaufMd(modell, { erzeugt = new Date(), voll = false } = {})
   const L = [];
   L.push(`# LAUF 4 : ${titreLauf(tage)}`, "");
   L.push(`Rendu par \`scripts/v10/lauf4/bilan.mjs\` le ${erzeugt.toISOString().slice(0, 16).replace("T", " ")} (UTC). Forme : \`BILAN-VORLAGE.md\`. Chaque jour a son bilan, \`BILAN-<jour>.md\`, qui porte la journée entière de chaque profil. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.`, "");
-  L.push("## 1. Ce que Wilfrid doit savoir", "");
+  L.push("## 1. Ce que Proprietaire doit savoir", "");
   L.push(...zehnZeilen(modell, z, tage), "");
   L.push("## 2. Les trois semaines de chaque profil", "");
   const jp = journeesParProfil(z);

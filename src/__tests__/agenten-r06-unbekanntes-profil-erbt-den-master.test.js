@@ -41,7 +41,7 @@
 //  RÈGLE MÉTIER — ce banc ne décide PAS ce qu'un profil inconnu doit
 //  voir. Il mesure une seule chose, qui n'est pas une opinion : le repli
 //  d'un profil que la matrice ne connaît pas ne peut pas être le PLUS
-//  LARGE des droits. Wilfrid tranche entre « rien » et « le socle
+//  LARGE des droits. Proprietaire tranche entre « rien » et « le socle
 //  commun ».
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -61,7 +61,7 @@ const LOHNS = readFileSync(new URL("../lib/lohnsaetze.js", import.meta.url), "ut
 const ROLES = readFileSync(new URL("../lib/roles.js", import.meta.url), "utf8");
 
 /** Le menu que la Disposition construit vraiment, recopié de sa ligne.
- *  02.09.2026 — décision de Wilfrid, les 245 : le repli n'est plus
+ *  02.09.2026 — décision de Proprietaire, les 245 : le repli n'est plus
  *  `DISPO_ALLOW.master` mais RIEN — et la maison s'est donné une autorité
  *  unique pour le dire : `roles.js#ansichtenVon`. */
 const allowVon = (drole) => ansichtenVon(drole);
@@ -71,7 +71,7 @@ const VERALTET = "controlling";
 
 describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () => {
   it("la Disposition ne monte plus avec un repli littéral sur « master »", () => {
-    // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (a) de la vague 3) : LES REPLIS
     // LITTERAUX « master » DE LA PORTE D'ENTREE SONT PARTIS. Ce banc epinglait
     // l'ETAT D'AVANT, pour que la question reste mesurable ; la question est
     // tranchee, et un banc n'a pas le droit d'interdire ce qui l'a ete. La
@@ -86,7 +86,7 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
     expect(APP).not.toContain('drole={session?.drole||"master"}');
     expect(APP).toContain("drole={session?.drole||KEIN_PROFIL}");
   });
-  // 02.09.2026 — décision de Wilfrid, les 245 : « un profil inconnu ne reçoit
+  // 02.09.2026 — décision de Proprietaire, les 245 : « un profil inconnu ne reçoit
   // pas le trousseau de l'Administrator ». La Disposition repliait son menu
   // sur `DISPO_ALLOW.master` ; elle replie maintenant sur RIEN. L'ancienne
   // ligne est citée ici pour que l'histoire reste lisible — ne la cherchez
@@ -115,7 +115,8 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
     // le fond du filet, au mot près : le profil restant, sinon KEIN_PROFIL.
     expect(APP).toContain("const wirksam=gueltig?drole:(frisch[0]||KEIN_PROFIL);");
     expect(NOTIF).not.toContain("DISPO_ALLOW.master");
-    expect(NOTIF).toContain("DISPO_ALLOW[who.drole] || []");
+    // W4 · 27.10.2026 : la cloche lit le menu VIVANT (role_permissions) — même garde : un profil inconnu reçoit [] (ansichtenVon), jamais le menu du Master.
+    expect(NOTIF).toContain("ansichtenVon(who.drole).includes(z.view)");
   });
   // 02.09.2026 — la forme sûre a cessé d'être une FORME recopiée d'un fichier
   // à l'autre : elle est devenue une AUTORITÉ, `roles.js#ansichtenVon`
@@ -124,13 +125,14 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
   // désormais — un littéral recopié à trois endroits était justement la
   // divergence que ce banc dénonçait.
   it("SAIN — la forme sûre existe et vit ailleurs dans la maison", () => {
-    expect(ROLES).toContain("export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);");
+    // W4 · 27.10.2026 : la forme sûre reste la porte (istProfil d'abord), le menu vient de role_permissions (`ansicht.<vue>`) avec DISPO_ALLOW pour repli.
+    expect(ROLES).toContain("export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) : []);");
     expect(LOHNS).toContain("ansichtenVon(drole).includes(");
     expect(ansichtenVon("controlling")).toEqual([]);
   });
-  it("SAIN — « diagnose » reste la seule exception nommée : master et personne d'autre", () => {
+  it("SAIN — « diagnose » reste la seule exception nommée : master, et QM en lecture", () => {
     const porteurs = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"));
-    expect(porteurs).toEqual(["master"]);
+    expect(porteurs).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
   it("SAIN — « controlling » n'est vraiment plus un profil de la matrice", () => {
     expect(Object.keys(DISPO_ALLOW)).not.toContain(VERALTET);
@@ -139,7 +141,7 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
 });
 
 describe("R06 · le repli d'un profil inconnu", () => {
-  // ① et ② RÉPARÉS le 02.09.2026 (décision de Wilfrid, les 245) : la ligne
+  // ① et ② RÉPARÉS le 02.09.2026 (décision de Proprietaire, les 245) : la ligne
   // du menu de la Disposition (App.jsx, cluster « app ») replie sur RIEN.
   // ③ et ⑤ mesurent l'accueil (`roles.js#startAnsicht`) et la cloche
   // (`notifications/logic.js`) : deux autres modules, deux autres mains.
@@ -157,7 +159,7 @@ describe("R06 · le repli d'un profil inconnu", () => {
     expect(startAnsicht(VERALTET)).not.toBe(DROLE_START.master);
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : \`droleListe\` replie sur le
+  // 02.09.2026 — décision de Proprietaire, les 245 : \`droleListe\` replie sur le
   // profil VIDE. 03.09 : ③ et ⑤ sont réparées à leur tour — le repli du
   // MENU sur le Master a disparu de roles.js et de la cloche (Q06/Q41).
   it("④ un profil RENOMMÉ ne devient pas Administrator en silence", () => {

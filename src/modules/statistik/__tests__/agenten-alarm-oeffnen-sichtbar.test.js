@@ -1,4 +1,4 @@
-// 04.09.2026 (16 h 45), Wilfrid : « WIRTSCHAFTS-ALARME ▸ Öffnen ne marche pas ».
+// 04.09.2026 (16 h 45), Proprietaire : « WIRTSCHAFTS-ALARME ▸ Öffnen ne marche pas ».
 // Le bouton MARCHAIT : il ouvrait la ligne du Pilotage deux blocs plus bas, hors
 // de l'écran, sans un mot. Une ouverture qu'on ne voit pas n'est pas une
 // ouverture. Ce banc lit la source : l'ouverture défile jusqu'à la ligne, la
@@ -39,7 +39,7 @@ describe("WIRTSCHAFTS-ALARME ▸ Öffnen — une ouverture qui se voit", () => {
   });
 
   it("la ligne du Pilotage porte data-baustelle et se laisse focaliser (tabIndex -1)", () => {
-    expect(jsx).toMatch(/<tr key=\{r\.baustelle\} style=\{\{ cursor: "pointer" \}\} data-baustelle=\{r\.baustelle\} tabIndex=\{-1\}/);
+    expect(jsx).toMatch(/<tr (?:data-anker="[^"]*" )?key=\{r\.baustelle\} style=\{\{ cursor: "pointer" \}\} data-baustelle=\{r\.baustelle\} tabIndex=\{-1\}/);
   });
 
   it("le saut ne lit pas l'horloge pendant le rendu (compteur, jamais Date.now)", () => {

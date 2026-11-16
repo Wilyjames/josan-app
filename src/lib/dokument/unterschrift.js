@@ -38,12 +38,14 @@
 //    Le papier reste un chemin entier : la feuille, vierge ou à moitié
 //    signée, s'imprime, se signe à la main, et la pièce de retour se dépose.
 // ============================================================
-import { gleicherName } from "../format.js";
+import { gleicherName } from "../format.js"; import { gastgeberGleich, kontoStempel } from "./signaturKonto.js";   // T41 (12.11) : le signataire par son compte, read_from["ln:signatur_konto"], STANDARD AUS
 import { kombiAusText } from "../funktionen.js";
 import {
   normDokument, offenePflicht, refus, letzteFreigabe,
-  Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, UNTERSCHRIFT_MODUS_KUNDE,
+  Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, Z_GESENDET, Z_ZURUECK, UNTERSCHRIFT_MODUS_KUNDE,
 } from "./objekt.js";
+import { istLnwVorlage } from "../lnwVordruck.js";
+import { istStorniert } from "../istStorniert.js"; import { dokUnterschriftNachFreigabeAn } from "./lnL2Schalter.js";   /* P76 · QCM K10.6b */   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -53,7 +55,7 @@ export const RECHT_ART = Object.freeze({ FUNKTION: "funktion", PROFIL: "profil",
 //  08.10.2026 · Wortlaut 510 — LA LIGNE DU MITARBEITER EST UNE ZONE.
 //
 //  « On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas
-//  possible. Il ya pas d ecran » (Wilfrid, CEO, 14 h 56, capture d'un vrai
+//  possible. Il ya pas d ecran » (Proprietaire, CEO, 14 h 56, capture d'un vrai
 //  compte Mitarbeiter en production, sur un Tagesnachweis FSG).
 //
 //  LA CAUSE MESURÉE (banc wortlaut-510, l'état de la capture reproduit sur le
@@ -211,7 +213,18 @@ export function papierPflichten(gabarit, dokument = null) {
       const zeilen = Array.isArray(roh)
         ? roh.filter((r, i) => r && typeof r === "object" && r.leer !== true && !signiert.has(zeileZoneId(a.tabelle, i))).length
         : null;
-      if (Array.isArray(roh) && roh.length && zeilen === 0) continue;
+      //  l-revue-b (11.11.2026) — ET UNE FEUILLE SANS AUCUNE LIGNE.
+      //  La garde tenait derrière `roh.length` : une table LUE et VIDE passait
+      //  par le trou, et rendait une obligation manuscrite que personne ne
+      //  pouvait jamais servir (`zeilen: 0`), là où `[{ leer: true }]` — le
+      //  même fait — la disait servie. `lnwBlaetter` répond pourtant à un plan
+      //  sans ligne par UNE feuille vide (`leer()`), si bien qu'un FWD sans
+      //  Einsatz annonçait « Von Hand noch offen : … Unterschrift
+      //  Mitarbeiter » pour une feuille qui ne porte aucun salarié — à
+      //  l'écran, et dans le retour au LN-Manager (§3.6).
+      //  Une table ABSENTE garde la sienne (`zeilen: null`) : « on n'a pas lu
+      //  la table » n'est pas « la table est vide ».
+      if (Array.isArray(roh) && zeilen === 0) continue;
       out.push({
         id: `${txt(a.tabelle)}.${txt(c.feld)}`, label: txt(c.label).replace(/\n/g, " "),
         quelle: "spalte", wer, tabelle: txt(a.tabelle), spalte: txt(c.feld), zeilen,
@@ -242,7 +255,10 @@ export function personenMitCodes(einsaetze, codes) {
   const namen = new Map();
   for (const e of Array.isArray(einsaetze) ? einsaetze : []) {
     const name = txt(e && e.name);
-    if (!name || txt(e.status) === "Storniert") continue;
+    // l-revue-b (11.11.2026) · n°47 — le statut n'est jamais plié avant d'être
+    // rangé (woche.js l.576) : « storniert » nommait la personne d'une vacation
+    // annulée comme AYANT DROIT d'une zone. Un seul corps : `istStorniert`.
+    if (!name || istStorniert(e.status)) continue;
     if ([...codesDerZeile(e)].some((c) => gesucht.has(c)) && !namen.has(name.toLowerCase())) namen.set(name.toLowerCase(), name);
   }
   return [...namen.values()].sort((a, b) => a.localeCompare(b));
@@ -286,7 +302,7 @@ export function kundenModusGesteFehler(sitzung, { dokumentId = "", zone = null, 
   if (!istKunde || zid !== txt(sitzung.zone)) {
     return refus("kundenmodus_nur_kundenzone", { zone: zid || null, kundenzone: txt(sitzung.zone) || null });
   }
-  if (!gleicherName(txt(person && person.name), txt(sitzung.gastgeber))) {
+  if (!gastgeberGleich(person, sitzung)) {   // T41 : AUS = gleicherName du nom, comme hier ; AN = l'id du compte (signaturKonto.js)
     return refus("kundenmodus_anderer_gastgeber", { gastgeber: txt(sitzung.gastgeber) || null });
   }
   return null;
@@ -301,7 +317,8 @@ export function kundenModusGesteFehler(sitzung, { dokumentId = "", zone = null, 
  *    einsaetze les Einsätze des Schichten du document (weekEinsaetze)
  *    kundenName le nom tapé du client, pour la zone « kunde »
  */
-export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], { kundenName = "" } = {}) {
+export const LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN = false;   // AUD-D08-401 (04.11.2026) : VORSCHLAG, voir la garde plus bas
+export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], { kundenName = "", nurFreigegeben = LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN } = {}) {
   const d = normDokument(dokument);
   if (!d) return refus("unbekanntes_dokument");
   if (!zone || !txt(zone.id)) return refus("zone_unbekannt");
@@ -332,7 +349,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
       empfangAm: schon.empfangAm || null, name: schon.name || null,
     });
   }
-  // 02.10.2026 — DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // 02.10.2026 — DÉCISION DE PROPRIETAIRE : « tout ne doit pas être complet pour
   // aller faire signer… dès que le LN-Manager freigeben, ça doit être
   // considéré comme complet ». Une obligation encore ouverte bloque donc la
   // signature TANT QUE la version n'est pas libérée ; libérée, c'est le
@@ -340,7 +357,22 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   // La libération est celle de CETTE version : un brouillon modifié après
   // coup perd la sienne (ablage.js), et le blocage revient.
   const offen = offenePflicht(d);
-  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) });
+  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) }); if (dokUnterschriftNachFreigabeAn() && istLnwVorlage(d.vorlage) && !letzteFreigabe(d) && [RECHT_ART.ZEILE, RECHT_ART.FUNKTION].includes(zone && zone.recht && zone.recht.art)) return refus("freigabe_vor_unterschrift");   // P76 · QCM K10.6b (AN dokument:unterschrift_nach_freigabe ; retire un geste, donc AUS) : le MITARBEITER (zone ligne, zone Sakra) signe un LN seulement après la Freigabe du LN-Management ; Kunde et zones Büro comme hier
+  // 04.11.2026 · AUD-D08-401 (Business-Audit) — UN ENTWURF SE SIGNAIT. Mesuré
+  // sur Staging : deux LNW « Entwurf », jamais libérés ni envoyés, portaient la
+  // signature de la Sakra (anomalie « LNW — versions » de la simulation). Le
+  // concept (§5, flowchart ; §6.1) veut Préparer → Contrôler → LIBÉRER →
+  // Envoyer → Signer ; mais la décision écrite du 02.10 (ci-dessus) et
+  // Wortlaut 516 (planFolger.js : « un brouillon complet se signe sans
+  // elle ») la contredisent. Deux sources écrites opposées sur un parcours de
+  // signature en production : la garde existe, nommée et mesurée
+  // (`nicht_freigegeben`), et s'allume par UN mot
+  // (`LNW_UNTERSCHRIFT_NUR_FREIGEGEBEN`), à trancher par le propriétaire.
+  // Allumée, un Leistungsnachweis ne se signe que libéré (`letzteFreigabe`) ou
+  // parti (`gesendet`, `zurück erhalten`) ; Checkliste et Kontrolle jamais.
+  if (nurFreigegeben && istLnwVorlage(d.vorlage) && !nurZeile && ![Z_GESENDET, Z_ZURUECK].includes(d.zustand) && !letzteFreigabe(d)) {
+    return refus("nicht_freigegeben", { zustand: d.zustand });
+  }
   const name = txt(person && person.name);
   if (!name) return refus("ohne_person");
   const r = zone.recht || {};
@@ -570,7 +602,7 @@ export function unterschreiben(dokument, zonen, {
   const eintrag = {
     zone: z.id,
     name: kunde ? txt(kundenName) : txt(person.name),
-    maId: kunde ? null : (txt(person.maId) || null),
+    maId: kunde ? null : (txt(person.maId) || null), ...kontoStempel(person),   // T41 : AN = `konto` (auth.uid), contrôlé par le serveur (20261112402150) ; AUS = aucune clé de plus
     zeit: txt(zeit), bild: txt(bild),
     geraet: kunde ? `${GERAET_DES_SAKRA} ${txt(person.name)}` : null,
     von: kunde ? txt(person.name) : null,
@@ -593,6 +625,29 @@ export function unterschreiben(dokument, zonen, {
   const neu = normDokument({ ...d, unterschriften: [...d.unterschriften, eintrag], geaendertAm: txt(zeit) });
   const stand = unterschriftenStand(neu, zonen, { papier });
   if (!stand.vollstaendig) return { dokument: neu, vollstaendig: false, stand };
+  // ------------------------------------------------------------
+  //  l-revue-b (11.11.2026) — ON NE FIGE PAS DEUX FOIS.
+  //
+  //  S057-5 a rouvert, exprès, les zones de LIGNE d'un document déjà figé :
+  //  « un document signé n'est fermé QUE pour les zones du total », et le
+  //  Mitarbeiter arrivé après signe sa ligne dans l'app. Mais le total digital
+  //  est alors ENCORE atteint (`imApp` n'a jamais compté les lignes), et ce
+  //  chemin-ci reprenait son cours : il écrivait une SECONDE étape
+  //  « unterschrieben → unterschrieben · <le nom de la ligne> · In der App von
+  //  allen Zonen unterschrieben », au jour de cette signature-là, et une de
+  //  plus à chaque ligne signée ensuite.
+  //
+  //  Deux raisons de ne pas l'écrire. `DOKUMENT_UEBERGAENGE[Z_UNTERSCHRIEBEN]`
+  //  ne mène qu'à Z_ARCHIVIERT : aucune porte n'accorderait ce pas
+  //  (`zustandPruefen` → `kein_uebergang`). Et le Verlauf est ce que la maison
+  //  lit pour savoir QUI a figé la feuille et QUAND : l'étape de trop le dit
+  //  faux, en nommant le salarié de la ligne à la place de qui a fermé.
+  //
+  //  Le geste, lui, ne se perd pas : la signature de la ligne est dans
+  //  `neu`, et `vollstaendig` reste vrai — le total digital l'est, et le
+  //  dire autrement mentirait dans l'autre sens.
+  // ------------------------------------------------------------
+  if (neu.zustand === Z_UNTERSCHRIEBEN) return { dokument: neu, vollstaendig: true, stand };
   const schritt = { von: neu.zustand, nach: Z_UNTERSCHRIEBEN, am: txt(zeit), wer: eintrag.name,
     grund: "In der App von allen Zonen unterschrieben" };
   return {

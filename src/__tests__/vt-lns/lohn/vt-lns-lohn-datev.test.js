@@ -1,3 +1,5 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  VT-LNS · LOHN ④ — LE DATEV ET LE DÉPÔT (décisions 1, 27, 28, 29)
 //
@@ -139,13 +141,17 @@ describe("① DATEV · le fichier ne porte que le freigegeben, et il le dit", ()
 
   it("le CSV DATEV porte les deux colonnes de la décision 1", async () => {
     const istFrei = await istFreiFn("2026-09");
-    const txt = csvDatev(SEPT, Q.sd, await abschlussRepository.fuerMonat("2026-09"), { istFrei });
-    const kopf = txt.split("\n")[0];
+    // 28.10.2026 · EXT-06b (Koordinator #23) — le DATEV lit SEULEMENT `datevPersonalnr` (aucun repli
+    // sur `personalnr`). Le monde n'en porte pas : on pose le numéro DATEV de NW03 et on l'exige.
+    const nw = DATENSATZ.mitarbeiter[2];
+    const sdD = { ...Q.sd, mitarbeiter: Q.sd.mitarbeiter.map((m) => (m.id === nw.id ? { ...m, datevPersonalnr: "903" } : m)) };
+    const txt = csvDatev(SEPT, sdD, await abschlussRepository.fuerMonat("2026-09"), { istFrei });
+    const kopf = txt.split(/\r?\n/)[0];
     expect(kopf.endsWith(FREIGABE_SPALTEN), "« FreigabeGeprueft;OhneFreigabe » en queue").toBe(true);
-    const zeilen = txt.trim().split("\n").slice(1);
+    const zeilen = txt.trim().split(/\r?\n/).slice(1);
     expect(zeilen).toHaveLength(ORAKEL_LOHN.datev.zeilen);
     for (const l of zeilen) {
-      expect(l).toContain(DATENSATZ.mitarbeiter[2].personalnr);
+      expect(l.startsWith("903;")).toBe(true);   // EXT-06b 28.10 : datevPersonalnr
       expect(l.endsWith(ORAKEL_LOHN.datev.freigabe_felder),
         "« ja;2 » : la question a été posée, deux hommes sont restés dehors").toBe(true);
     }
@@ -172,13 +178,13 @@ describe("② Décision 27 · la ligne « Summe » se refait sur les seuls reten
   it("le CSV du mois écrit CE total et répète la mention sur chaque ligne", async () => {
     const istFrei = await istFreiFn("2026-09");
     const txt = csvMonat(SEPT, Q.sd, null, { istFrei });
-    const lignes = txt.trim().split("\n");
+    const lignes = txt.trim().split(/\r?\n/);
     expect(lignes[0].endsWith(";Freigabe"), "la colonne de la mention").toBe(true);
     expect(lignes).toHaveLength(3);            // en-tête + 1 homme + Summe
     const somme = lignes[2].split(";");
     expect(somme[0]).toBe('"Summe"');
-    expect(+somme[7], "Brutto de la Summe").toBe(ORAKEL_LOHN.datev.summe_gefiltert.brutto);
-    expect(+somme[9], "Auszahlung de la Summe").toBe(ORAKEL_LOHN.datev.summe_gefiltert.auszahlung);
+    expect(+somme[7].replace(",", "."), "Brutto de la Summe").toBe(ORAKEL_LOHN.datev.summe_gefiltert.brutto);
+    expect(+somme[9].replace(",", "."), "Auszahlung de la Summe").toBe(ORAKEL_LOHN.datev.summe_gefiltert.auszahlung);
     for (const l of lignes.slice(1)) expect(l).toContain(ORAKEL_LOHN.datev.vermerk);
   });
 
@@ -193,9 +199,9 @@ describe("② Décision 27 · la ligne « Summe » se refait sur les seuls reten
     expect(freigabeVermerk(aus), "rien quand ils le sont tous").toBe("");
     expect(aus.summe, "l'objet d'origine, intact").toBe(SEPT.summe);
     const txt = csvMonat(SEPT, Q.sd, null, { istFrei });
-    expect(txt.split("\n")[0].endsWith(";Freigabe"),
+    expect(txt.split(/\r?\n/)[0].endsWith(";Freigabe"),
       "et la colonne de la mention n'existe même pas").toBe(false);
-    expect(txt.trim().split("\n")).toHaveLength(5);   // en-tête + 3 + Summe
+    expect(txt.trim().split(/\r?\n/)).toHaveLength(5);   // en-tête + 3 + Summe
     // Le fichier entier redit l'euro versé, pour les trois.
     const z = datevZeilen(SEPT, Q.sd, { istFrei });
     for (const A of SEPT.rows) {
@@ -332,8 +338,8 @@ describe("④ Décision 29 · deux paies, deux fichiers, aucune fusion", () => {
     // Et son CSV porte les mêmes colonnes que celui du chantier (n°238).
     const txt = bueroCsvDatev(bueroLohnMonat(Q.buero, Q.sd, "2026-09", Q.bkonfig),
       Q.sd, "2026-09", null);
-    expect(txt.split("\n")[0]).toContain("MonatStatus");
-    expect(txt.trim().split("\n")).toHaveLength(4);
+    expect(txt.split(/\r?\n/)[0]).toContain("MonatStatus");
+    expect(txt.trim().split(/\r?\n/)).toHaveLength(4);
   });
 
 });

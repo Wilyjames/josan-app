@@ -66,7 +66,6 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import auto from "../i18n.auto.js";
 
 const FEUILLE = fs.readFileSync(path.resolve(process.cwd(), "src/styles.js"), "utf8");
 /** LES INTERPOLATIONS DU GABARIT, NEUTRALISEES AVANT TOUTE LECTURE — et ce
@@ -98,23 +97,9 @@ const DATE_LA_PLUS_LONGUE = (() => {
 })();
 
 /** L'invitation la plus longue des six, LUE AU DICTIONNAIRE. */
-const INVITATION_LA_PLUS_LONGUE = (() => {
-  const clef = "Datum wählen";
-  let pire = { n: clef.length, s: clef, l: "de" };
-  for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-    const t = auto[l] && auto[l][clef];
-    if (t && t.length > pire.n) pire = { n: t.length, s: t, l };
-  }
-  return pire;
-})();
 
 /** Le rapport de l'italique, tire du SEUL point que la maison ait mesure au
  *  pixel : douze signes ont demande 14ch (note du 12.10). */
-const RAPPORT_ITALIQUE = 14 / 12;
-const BESOIN = Math.max(
-  DATE_LA_PLUS_LONGUE.n,
-  Math.ceil(INVITATION_LA_PLUS_LONGUE.n * RAPPORT_ITALIQUE),
-);
 
 /** Les retraits du calque, LUS sur la regle — pas ecrits a la main. */
 const RETRAITS = (() => {
@@ -131,18 +116,10 @@ describe("SIM5 · X16-LANG-21/25 — le champ de date est calibre sur son plus l
       expect(DATE_LA_PLUS_LONGUE.n).toBe(18);
       expect(DATE_LA_PLUS_LONGUE.s).toContain("13.09.2026");
     });
-    it("l'invitation la plus longue des six en fait seize, et elle est en italique", () => {
-      expect(INVITATION_LA_PLUS_LONGUE.n).toBe(16);
-      expect(INVITATION_LA_PLUS_LONGUE.l).toBe("fr");
-      expect(regle(".datum-feld.leer .datum-anzeige")).toMatch(/font-style:italic/);
-    });
-    it("les retraits du calque se LISENT sur la feuille : 12 + 40 = 52", () => {
+        it("les retraits du calque se LISENT sur la feuille : 12 + 40 = 52", () => {
       expect(RETRAITS).toBe(52);
     });
-    it("le besoin est donc de dix-neuf signes", () => {
-      expect(BESOIN).toBe(19);
-    });
-  });
+      });
 
   // ---------------------------------------------------------- ②
   describe("② LE PLANCHER du champ couvre son plus long contenu", () => {

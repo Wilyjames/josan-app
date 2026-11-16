@@ -1,0 +1,150 @@
+{
+ "mutant": true,
+ "faelle": {
+  "dorian-hellmann-390-hell": {
+   "pille": [
+    "heute",
+    "plan",
+    "stunden",
+    "chat",
+    "tank",
+    "material"
+   ],
+   "fehler": [
+    "pilule Antrag sur heute",
+    "pilule Antrag sur plan",
+    "pilule Antrag sur stunden",
+    "pilule Antrag sur chat",
+    "pilule Antrag sur tank",
+    "pilule Antrag sur material"
+   ]
+  },
+  "dorian-hellmann-390-dunkel": {
+   "pille": [
+    "heute",
+    "plan",
+    "stunden",
+    "chat",
+    "tank",
+    "material"
+   ],
+   "fehler": [
+    "pilule Antrag sur heute",
+    "pilule Antrag sur plan",
+    "pilule Antrag sur stunden",
+    "pilule Antrag sur chat",
+    "pilule Antrag sur tank",
+    "pilule Antrag sur material"
+   ]
+  },
+  "dorian-hellmann-1440-hell": {
+   "pille": [
+    "heute",
+    "plan",
+    "stunden",
+    "chat",
+    "tank",
+    "material"
+   ],
+   "fehler": [
+    "pilule Antrag sur heute",
+    "pilule Antrag sur plan",
+    "pilule Antrag sur stunden",
+    "pilule Antrag sur chat",
+    "pilule Antrag sur tank",
+    "pilule Antrag sur material"
+   ]
+  },
+  "dorian-hellmann-1440-dunkel": {
+   "pille": [
+    "heute",
+    "plan",
+    "stunden",
+    "chat",
+    "tank",
+    "material"
+   ],
+   "fehler": [
+    "pilule Antrag sur heute",
+    "pilule Antrag sur plan",
+    "pilule Antrag sur stunden",
+    "pilule Antrag sur chat",
+    "pilule Antrag sur tank",
+    "pilule Antrag sur material"
+   ]
+  },
+  "milan-alder-390-hell": {
+   "pille": [
+    "heute",
+    "plan",
+    "stunden",
+    "chat",
+    "tank",
+    "material"
+   ],
+   "fehler": [
+    "pilule Antrag sur heute",
+    "pilule Antrag sur plan",
+    "pilule Antrag sur stunden",
+    "pilule Antrag sur chat",
+    "pilule Antrag sur tank",
+    "pilule Antrag sur material"
+   ]
+  },
+  "milan-alder-390-dunkel": {
+   "pille": [
+    "heute",
+    "plan",
+    "stunden",
+    "chat",
+    "tank",
+    "material"
+   ],
+   "fehler": [
+    "pilule Antrag sur heute",
+    "pilule Antrag sur plan",
+    "pilule Antrag sur stunden",
+    "pilule Antrag sur chat",
+    "pilule Antrag sur tank",
+    "pilule Antrag sur material"
+   ]
+  },
+  "milan-alder-1440-hell": {
+   "pille": [
+    "heute",
+    "plan",
+    "stunden",
+    "chat",
+    "tank",
+    "material"
+   ],
+   "fehler": [
+    "pilule Antrag sur heute",
+    "pilule Antrag sur plan",
+    "pilule Antrag sur stunden",
+    "pilule Antrag sur chat",
+    "pilule Antrag sur tank",
+    "pilule Antrag sur material"
+   ]
+  },
+  "milan-alder-1440-dunkel": {
+   "pille": [
+    "heute",
+    "plan",
+    "stunden",
+    "chat",
+    "tank",
+    "material"
+   ],
+   "fehler": [
+    "pilule Antrag sur heute",
+    "pilule Antrag sur plan",
+    "pilule Antrag sur stunden",
+    "pilule Antrag sur chat",
+    "pilule Antrag sur tank",
+    "pilule Antrag sur material"
+   ]
+  }
+ },
+ "rot": 48
+}

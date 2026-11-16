@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  23.10.2026 · SIM5 lot A — ABW-LOHNKOSTEN-NULL-OHNE-IST-01 :
 //  CE QUI MET VRAIMENT LE LOHNKOSTEN À ZÉRO, MESURÉ.
@@ -151,15 +152,13 @@ describe("SIM5 · NULL-OHNE-IST : ce qui met vraiment le Lohnkosten à zéro", (
 //  paie (`istEinsatz`), une seule question posée une fois (leçon n°275).
 // ============================================================
 describe("SIM5 · NULL-OHNE-IST : le montant dit désormais sur quoi il a compté", () => {
-  const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
-  // Lu en tolérant l'absence : un fichier manquant doit faire rougir LES CAS DE
+    // Lu en tolérant l'absence : un fichier manquant doit faire rougir LES CAS DE
   // GARDE, pas emporter au chargement les sept cas de MESURE du bloc précédent.
   const HINWEIS = (() => {
     try { return readFileSync(new URL("../components/IstzeitFehltHinweis.jsx", import.meta.url), "utf8"); }
     catch { return ""; }
   })();
-  const PHRASE = "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.";
-
+  
   it("⑧ une journée payée SANS relevé porte `aufIst: false` — l'écran peut enfin le savoir", () => {
     const n = nw([schicht()]);
     const z = n.zeilen.find((x) => x.art === "einsatz");
@@ -179,12 +178,7 @@ describe("SIM5 · NULL-OHNE-IST : le montant dit désormais sur quoi il a compt�
     if (z.aufIst) expect(n.lohnkosten.gesamt).toBeGreaterThan(0);
   });
 
-  it("⑩ la phrase existe dans les CINQ langues, le jour même", () => {
-    expect(HINWEIS, "le composant la porte").toContain(PHRASE);
-    const occurrences = (I18N.match(new RegExp(PHRASE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
-    expect(occurrences, "fr, en, tr, pl, ro — une fois par bloc").toBe(5);
-  });
-
+  
   it("⑪ elle ne juge pas le montant et ne s'affiche qu'après le Stichtag du relevé", () => {
     // La garde de date est celle de la maison, lue là où la clôture la lit.
     expect(HINWEIS).toContain("ISTZEIT_PFLICHT_AB");

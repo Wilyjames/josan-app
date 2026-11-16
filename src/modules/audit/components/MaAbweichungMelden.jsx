@@ -32,6 +32,11 @@
 import { useCallback, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
+import { schalterAn } from "../../../data/backendFlag.js";
+
+/** P104 (ORDRES-LOT-16 l.241-242) : en Nur-Ansicht, la porte d'écriture disparaît au lieu d'être grisée.
+ *  read_from["ma:nur_ansicht_ohne_tuer"] = "an" (data/backendFlag.js#schalterAn). Absent = AUS = l'écran d'aujourd'hui. */
+export const NUR_ANSICHT_OHNE_TUER = "ma:nur_ansicht_ohne_tuer";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { isoDay } from "../../../lib/dates.js";
 import { baustelleDesTages, baustellenListe } from "../maMeldung.js";
@@ -55,12 +60,16 @@ const txt = (v) => String(v == null ? "" : v).trim();
 
 export default function MaAbweichungMelden({
   me = null, weeks = null, toast = null, nurLesen = false, onFoto = null, jetzt = null,
+  // 08.11.2026 · MA-DESIGN (inventaire n°6 et n°34) : `palette` = monté dans la feuille « Abweichung melden » de l'app MA.
+  // Cette feuille porte déjà le titre : le formulaire s'ouvre directement, sans répéter le titre ni le bouton d'ouverture,
+  // avec les boutons de la palette (.mx-btn line / pri). Abbrechen, comme un envoi réussi, ferme la feuille (onZu).
+  palette = false, onZu = null,
 }) {
   const qc = useQueryClient();
   const name = txt(me && me.name);
   const heute = isoDay(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date());
 
-  const [offen, setOffen] = useState(false);
+  const [offen, setOffen] = useState(!!palette);
   const [titel, setTitel] = useState("");
   // `null` = il n a pas touche au champ, et la proposition du jour tient ;
   // une CHAINE VIDE = il l a efface expres. Les confondre rendait le champ
@@ -99,7 +108,8 @@ export default function MaAbweichungMelden({
   const schliessen = useCallback(() => {
     setOffen(false); setTitel(""); setOrt(null); setWann(heute);
     setBeschreibung(""); setFoto(null);
-  }, [heute]);
+    if (palette && typeof onZu === "function") onZu();
+  }, [heute, palette, onZu]);
 
   const senden = useCallback(async () => {
     if (!kannSenden || busy) return;
@@ -130,7 +140,11 @@ export default function MaAbweichungMelden({
         return;
       }
       await qc.invalidateQueries({ queryKey: NK_QK });
-      if (toast) toast(tt("Abweichung gemeldet. Die Qualitätsstelle sieht sie."));
+      // R3.3 (Inhaber, Etappe 2 point 5) : le meme fait etait deja signale —
+      // la Meldung le complete, elle n est pas perdue.
+      if (toast) toast(r && r.art === "ergaenzt"
+        ? tt("Diese Abweichung war schon gemeldet. Deine Angaben wurden ergänzt.")
+        : tt("Abweichung gemeldet. Die Qualitätsstelle sieht sie."));
       schliessen();
     } catch (e) {
       // S093-3 (BUGS-947) : il y avait un `try/finally` SANS `catch`. Si
@@ -149,18 +163,22 @@ export default function MaAbweichungMelden({
   return (
     <div className="mam" data-anker="ma.abweichung">
       <div className="mam-kopf">
-        <b className="mam-t">{tt("Abweichung melden")}</b>
-        <span className="mam-z" data-anker="ma.abweichung.zahl">{meine.length}</span>
+        <b className="mam-t">{palette ? tt("Gemeldet") : tt("Abweichung melden")}</b>
+        <span className="mam-z" data-anker="ma.abweichung.zahl">{gelesen ? meine.length : "–"}</span>{/* AUDIT2-1113 A2-outils-10 : pas lu = pas de zéro inventé */}
       </div>
       <p className="mam-s">
-        {tt("Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle bewertet, du musst nichts entscheiden.")}
+        {tt("Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle (QM) bewertet, du musst nichts entscheiden.")}
       </p>
 
+      {/* P104 : sous AN, une action impossible est ABSENTE (règle déjà en prod pour les boutons de Heute) ;
+          sous AUS, l'écran d'aujourd'hui, bouton grisé avec son motif. La liste des signalements déjà
+          faits se lit dans les deux cas : seul le geste d'écriture disparaît. */}
       {!offen
-        ? <button type="button" className="mam-btn mam-btn-stark" data-anker="ma.abweichung.oeffnen"
-          onClick={() => setOffen(true)} disabled={nurLesen}
-          title={nurLesen ? tt("Nur-Lese-Modus: nichts wird geschrieben.") : ""}>
-          {tt("Abweichung melden")}</button>
+        ? (nurLesen && schalterAn(NUR_ANSICHT_OHNE_TUER) ? null
+          : <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.oeffnen"
+            onClick={() => setOffen(true)} disabled={nurLesen}
+            title={nurLesen ? tt("Nur-Lese-Modus: nichts wird geschrieben.") : ""}>
+            {tt("Abweichung melden")}</button>)
         : (
           <div className="mam-panel" data-anker="ma.abweichung.panel">
             <label className="mam-feld" data-anker="ma.abweichung.was">
@@ -208,9 +226,9 @@ export default function MaAbweichungMelden({
               : null}
 
             <div className="mam-akt">
-              <button type="button" className="mam-btn" data-anker="ma.abweichung.abbrechen"
+              <button type="button" className={palette ? "mx-btn line" : "mam-btn"} data-anker="ma.abweichung.abbrechen"
                 onClick={schliessen} disabled={busy}>{tt("Abbrechen")}</button>
-              <button type="button" className="mam-btn mam-btn-stark" data-anker="ma.abweichung.senden"
+              <button type="button" className={palette ? "mx-btn pri" : "mam-btn mam-btn-stark"} data-anker="ma.abweichung.senden"
                 onClick={senden} disabled={busy || !kannSenden}
                 title={kannSenden ? "" : tt(grund)}>{tt("Melden")}</button>
             </div>

@@ -587,7 +587,7 @@ raison de le demander dans cet ordre) :
 
 ### LE REJEU DES 55 VERDICTS PRÉSUMÉS — **55 CONFIRMÉES, 0 INFIRMÉE** (15.10.2026)
 
-> **« Rejoue les 55 verdicts présumés. »** — Wilfrid, 15.10.2026.
+> **« Rejoue les 55 verdicts présumés. »** — Proprietaire, 15.10.2026.
 
 Cette file portait **55 causes marquées PRÉSUMÉ** — 49 sous `D-IDEM-CREATION`,
 6 sous `D-AVIS-SANS-IDENTITE-AUTRES` — classées **par lecture de source**, jamais
@@ -682,10 +682,10 @@ la chaîne du jour les tranche.
 > vu »**. C'est tout ce qu'il fait, et c'est pour cela qu'il fallait le faire :
 > D-IDEM va écrire du code sur ces lignes.
 
-### LA FORME DU CORRECTIF D'IDEMPOTENCE — **TRANCHÉE PAR WILFRID LE 15.10.2026**
+### LA FORME DU CORRECTIF D'IDEMPOTENCE — **TRANCHÉE PAR PROPRIETAIRE LE 15.10.2026**
 
 > **« Forme (a) : un `clientRequestId` par envoi, le second ignoré. Transmets-le
-> à D-IDEM pour les 12 + 1 portes. »** — Wilfrid, 15.10.2026, transmis par COORD.
+> à D-IDEM pour les 12 + 1 portes. »** — Proprietaire, 15.10.2026, transmis par COORD.
 
 C'est la recommandation de M4, retenue. **D-IDEM n'attend plus rien** : il a reçu
 la décision de COORD et peut poser, pour les **12 portes du patron** +
@@ -694,7 +694,7 @@ la décision de COORD et peut poser, pour les **12 portes du patron** +
 pas d'idiome neuf à inventer. **La règle du mandat tient entière : banc ROUGE
 d'abord, puis la correction, puis le banc vert.**
 
-La mention « en attente de Wilfrid » est retirée de cette page et de
+La mention « en attente de Proprietaire » est retirée de cette page et de
 `TABLEAU/M4.md`. Les deux autres formes, **(b)** fenêtre de dédoublonnage et
 **(c)** règle métier par porte, restent écrites dans
 `RAPPORTS/M4-DOUBLE-CLICK.md` ② comme **non retenues le 15.10.2026**.
@@ -709,7 +709,7 @@ La mention « en attente de Wilfrid » est retirée de cette page et de
 | **`D-LECTURE-NEGATION`** | **300** | **K2** · `leser.mjs:312-353` | une attente de lecture **NÉGATIVE** (« aucun avis de ce geste », 235 fois ; « l'état d'avant le passage », 35) est cherchée **comme un état à trouver** : `zeileSuchen` découpe l'attente en mots et exige que chaque mot soit dans la ligne. Une absence ne peut donc **jamais** être satisfaite. Le lecteur doit juger l'absence comme une absence. |
 | **`D-CONTROLE-SUR-REFUS`** | **153** | **K2** · `pruefer.mjs` | un contrôle rendu **FAIL** sur un geste que la porte a **REFUSÉ**. Un refus n'écrit rien : le contrôle juge le vide. **Mesuré sur les contrôles non-PASS portés par un geste refusé : 0 ligne au journal, 0 avis parti, 0 monde bougé.** La clause existe **déjà** pour GOOD ACTOR (`pruefer.mjs:259`) et manque aux autres. **169 au push précédent : 16 en sont sortis — voir `D-GOOD-ACTOR-SANS-ROLE` et `D-REGISTRE-BON-ACTEUR`, et la réserve ci-dessous.** |
 | **`D-GOOD-ACTOR-SANS-ROLE`** | **9** | **K2** · `objet-exposition.mjs` | la porte juge le rôle de son **ARGUMENT** — `darfSchreiben("material", clean(rolle), …)` (`material/repository.js:156`), `darfSchreiben("fuhrpark", clean(rolle), …)` (`fuhrpark/repository.js:1208`) — et l'appel n'en portait pas. `clean(undefined)` rend `""`, et le refus **NOMME le profil qui vient de jouer** : « Nur die Materialverwaltung darf… » sous le profil `material`. D'où une apparence de contradiction qui n'est qu'un appel à vide. **Quatre portes de `projekte` l'écrivent elles-mêmes : « (ohne Rolle) ».** |
-| **`D-REGISTRE-BON-ACTEUR`** | **7** | **K4** · le registre | le registre a déduit le **BON ACTEUR** du **module où vit la porte**, pas du **domaine que sa garde juge**, carte `je` appliquée — et la matrice confirme le refus. `kanalRepository.senden` vit dans `modules/ln/` et reçoit `lnb` ; sa garde juge `sakra` (standard : master, chefin, teamleiter, einsatzleiter). **Même racine que `D-TORBEREICH` : le banc et le registre DEVINENT un domaine au lieu de le lire.** Deux des sept portent en plus une question de fond, pour Wilfrid. |
+| **`D-REGISTRE-BON-ACTEUR`** | **7** | **K4** · le registre | le registre a déduit le **BON ACTEUR** du **module où vit la porte**, pas du **domaine que sa garde juge**, carte `je` appliquée — et la matrice confirme le refus. `kanalRepository.senden` vit dans `modules/ln/` et reçoit `lnb` ; sa garde juge `sakra` (standard : master, chefin, teamleiter, einsatzleiter). **Même racine que `D-TORBEREICH` : le banc et le registre DEVINENT un domaine au lieu de le lire.** Deux des sept portent en plus une question de fond, pour Proprietaire. |
 | **`D-LANGUE-D-ECRAN`** | **157** | **K2** · `aufrufer.mjs` | le banc appelle `sonstigeAntraegeRepository.checkinBuchen` en langue d'écran : sa clef d'idempotence n'arrive jamais. **L'app est innocente** (`RAPPORTS/M4-DOUBLE-CLICK.md` ③). |
 | **`D-AUDIT-FUSION`** | **145** | **K4** · le registre | `planungRepository.writeWeekZusammengefuehrt` ne trace que la **FUSION**, pas la pose. Le registre a le mot exact — **INJOUABLE** — et dit « gruen ». **62 % de la famille AUDIT.** |
 | **`D-AUDIT-LIBELLE`** | **78** | **K2** · `pruefer.mjs` | le contrôle compare un **libellé de compte** à un **nom de personne** : c'est le même homme, et l'app a raison. |
@@ -762,7 +762,7 @@ eux décrivent un métier, pas un défaut d'outil :
 2. **L'Einsatzleitung ne peut pas poser une Sofortmaßnahme.** Une mesure
    immédiate est le geste de celui qui est sur le chantier. **Ma recommandation :
    ici c'est la MATRICE qui mérite la question.** Elle n'est pas de mon lot, et
-   je ne la tranche pas. **Pour Wilfrid, par la coordination.**
+   je ne la tranche pas. **Pour Proprietaire, par la coordination.**
 
 ### ET LE VERROU TIENT — on sait maintenant POURQUOI
 
@@ -977,14 +977,63 @@ range chez D1, D2 ou D3 :
   banc PEUT faire, il les a faites, et elles sont jugées ici.
 - ~~**Les verdicts marqués PRÉSUMÉ**~~ — **il n'y en a plus.** Les 55 causes
   classées par lecture de source ont été **REJOUÉES une à une le 15.10** sur
-  ordre de Wilfrid : **55 CONFIRMÉES, 0 infirmée, 0 non atteinte**. Voir §LE
+  ordre de Proprietaire : **55 CONFIRMÉES, 0 infirmée, 0 non atteinte**. Voir §LE
   REJEU DES 55 VERDICTS PRÉSUMÉS et `BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl`.
 - **La garde de concurrence de l'app — 189 contrôles, 0 mesure.** Voir la §TROU.
   Ce n'est pas que la file ne la mesure pas : c'est que **le banc ne peut pas**
   (`setDemo(true)` contre `if(!DEMO && istTeamModus())`). C'est la seule famille
   de contrôle dont la couverture est NULLE, et elle a sa propre classe pour que
   ce zéro ne se lise jamais comme un vert.
-- **Deux questions de fond, pour Wilfrid** (§C, `D-REGISTRE-BON-ACTEUR`) : le
+- **Deux questions de fond, pour Proprietaire** (§C, `D-REGISTRE-BON-ACTEUR`) : le
   Qualitätsmanagement peut-il clore une non-conformité qu'il a évaluée ?
   l'Einsatzleitung peut-elle poser une Sofortmaßnahme ? Corriger le registre les
   ferait disparaître sans qu'elles aient été posées.
+
+---
+
+## KS. LES CELLULES SANS-SOURCE DE KRAFTSTOFF — 127 au registre, 122 au Drehbuch · **0 défaut d'app** (07.11.2026, base `39f14f7cc`)
+
+```
+node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/kraftstoff-sans-source.mjs   # code nu 0 : zéro cellule non rangée
+```
+
+Ce sont des cellules `BLOCKED` du registre, pas des gestes FAIL : elles n'entrent
+pas dans les 2 579 ci-dessus. Détail ligne à ligne, et la part de K4 :
+`RAPPORTS/M4-KRAFTSTOFF-SANS-SOURCE.md`. **Leur mesure est antérieure au
+résolveur S2** (course 10 sur `6088c0dc1` ; `gabarit-aufloesen.mjs` n'y est pas).
+
+| défaut | case | chez | fichier:ligne | ce qu'il est |
+|---|---|---|---|---|
+| **`INS-RESOLVEUR-BEWEGUNG-GRUND`** | instrument | S2 · résolveur | `scripts/v10/lauf4/gabarit-aufloesen.mjs:267` | la garde exige grund `vorschuss_fehlend`. La porte n'accepte que `storno_vorschuss` (`src/modules/kraftstoff/repository.js:2134`), et c'est ce que `vorschussFehlend` écrit (`:1516`). Résultat : jamais un candidat (`bewegungStornieren`, 11 + 1 cellules) |
+| **`INS-RESOLVEUR-RUECKZAHLUNG-GENEHMIGT`** | instrument | S2 · résolveur | `gabarit-aufloesen.mjs:243` | `rueckzahlungAnfordern` est gardée à `angenommen`, alors que l'écran l'offre dès `istGenehmigt` (`src/modules/kraftstoff/logic.js:1802`). La productrice ne passe pas, et `rueckzahlungErledigen`/`WiederOeffnen` (22 cellules) n'ont aucun objet. 0 Rückzahlung dans les 29 instantanés |
+| **`INS-RESOLVEUR-DATEIID`** | instrument | S2 · résolveur | à côté de `gabarit-aufloesen.mjs:675` | aucune règle pour la clef de fichier que l'écran frappe (`BaustellenPostfach.jsx:346`, `MeineAnfragen.jsx:70-73`). « {dateiId} » arrive tel quel, et le dédoublonnage par `dateiId` (`repository.js:861`) rend le Beleg du premier geste au suivant |
+| **`INS-BANC-PREMIER-RANG`** | instrument | K2 · banc | `scripts/v10/lauf4/banc/aufrufer.mjs:3951` | le banc ne résout pas un gabarit dans une liste (`einreichen`, `baustellen[0].schichtId`, 6 cellules au Drehbuch) |
+| **`DB-DOPPELVERSUCH-SANS-PRODUCTRICE`** | Drehbuch | **K4** | `gabarit-aufloesen.mjs:282-283` (la lecture existe) | aucun geste ne produit un « Tankbeleg abgewiesen », c'est-à-dire un dépôt refusé DOPPELBELEG (`repository.js:3395`). `doppelbelegFreigeben` et `doppelVersuchVerwerfen` (20 cellules) n'ont pas d'objet |
+| *(source trouvée)* | — | K2, au rejeu | `gabarit-aufloesen.mjs:239-262`, `:675`, `:684` | 67 cellules au registre et 68 au Drehbuch : le résolveur les lit au Leitstand. **À confirmer au rejeu unique** |
+
+---
+
+## R10. LES DIX GESTES QUE LA COURSE 10 LAISSAIT NON RANGÉS (07.11.2026)
+
+Sur la preuve en place (course 10, `6088c0dc1`), la file lisait **1 135** gestes
+FAIL et en laissait **10** non rangés, code 1. Les tableaux ci-dessus portent
+encore les chiffres de la preuve du 15.10 (2 579). Chacun des dix est relu à sa
+source ; six règles sont ajoutées à `outils/M4/file-des-defauts.mjs`.
+
+**1 135 lus · 1 135 rangés · 0 non rangé · code nu 0. Aucun défaut d'app.**
+
+| geste(s) | défaut | classe · chez | la preuve |
+|---|---|---|---|
+| 5 × `\|recht-entzogen\|` (`praesenzSetzen`, `praesenzVerlassen`, `aktualitaetPruefen`, `lohnkostenRepository.hinterlegen`, `uebertragVerfallBuchen`) | **`D-DREHBUCH-REFUS-SILENCIEUX`** (nouveau ; `D-DREHBUCH-RECHT-ENTZOGEN` reste à 15) | DB · K4 | attendu « Keine Berechtigung … nicht schreiben », obtenu `still`. Le droit est retiré (`rechte.mjs`) et ces portes refusent EN SE TAISANT, par contrat. LIVE RIGHT REMOVED PASSE sur les cinq. **L'attente juste est `still`, pas `ok`** (corrigé sur le verdict C.rel-m4 T1 : écrire « ok » ferait rougir le rejeu) |
+| `2026-11-26\|lnb\|ohne-r2\|lnDossierRepository.phaseSetzen` | `D-LECTEUR-COQUILLE-LN` | C · K2 · `scripts/v10/lauf4/banc/leser.mjs:1023-1024` | après `phaseZuruecknehmen`, le lecteur voit la clef `…\|3\|3`, c'est-à-dire la coquille `{}` gardée par dessein (`src/modules/ln/dossierRepository.js:148`). L'app la lit « pas de rec » (`lnRecMitInhalt`, `ln/dossier.js:332`, `ln/management.js:131`) ; le lecteur garde tout objet |
+| `2026-11-26\|gf\|ohne-r2\|sonstigeAntraegeRepository.antragBearbeiten` | `D-RUECKWEG-AUTRE-OBJET` (la règle EXIGE que l'id littéral de la recette diffère de l'id rendu par l'aller ; sinon non rangé) | DB · K4 | la recette d'inverse vise `vt2609-av-m12-vorschuss`, alors que l'aller a bougé `vt2609-av-m01-vorschuss` (`antraege[4]`) : « Antrag nicht gefunden » |
+| `2026-11-27\|mitarbeiter\|ohne-r2\|fuhrparkRepository.fahrzeugAnfrageStellen` | `D-RUECKWEG-SANS-AKTEUR` (la règle EXIGE que la recette ne nomme aucun `akteur` ; sinon non rangé) | DB · K4 | la recette `fahrzeugAnfrageErledigen` ne nomme pas son acteur. Elle se joue sous le Mitarbeiter : « Kein Schreibrecht „Fuhrpark“ ». `pruefer.mjs:1149` lit `kontrollParameter.RÜCKWEG.akteur` |
+| `2026-11-29\|einsatzleiter\|ohne-r2\|verwaltungRepository.einsatzFreigabeEntscheiden` | `D-RUECKWEG-DECISION-DEFINITIVE` | DB · K4 | l'inverse est la même porte, qui refuse une seconde décision (« Bereits entschieden », `src/modules/verwaltung/repository.js:2341`). Le geste attend lui-même ce refus : la cellule n'a pas d'inverse |
+| `2026-12-03\|unterkunft\|monat-zu\|unterkunftRepository.freigeben` | `D-MOTIF-FANTOME-MOIS-CLOS` | C · K2 · `scripts/v10/lauf4/banc/spieler.mjs:342-345` | le motif attendu est le libellé « refus introuvable dans la source ». Le joueur le lit toujours comme un essai de motif manquant, or la porte refuse à bon droit pour le mois clos. K4 peut aussi écrire la phrase de la source |
+
+**Après le verdict C.rel-m4 T1 (REJETÉ, 1 Majeur)** : les règles ② et ③ se
+prouvent dans la recette du geste (`kontrollParameter.RÜCKWEG`, lue au
+Drehbuch), et ne se déduisent plus du seul motif. Les mutants F1 et F2 du
+relecteur sont tués par le banc `src/__tests__/lauf4/m4-file-des-defauts-r10.test.js`.
+Ce banc est rouge sur `d0ef1248b` (4 sur 6) et vert après (6 sur 6). La course
+10 reste à **1 135 lus, 0 non rangé**.

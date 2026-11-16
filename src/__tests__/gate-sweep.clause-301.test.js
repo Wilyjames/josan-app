@@ -50,8 +50,15 @@ describe("GATE SWEEP · clause 301 — le balayage voit dokumentAblage", () => {
     const ablage = TORE.filter((t) => t.repository === "dokumentAblage");
     // 26 et 20 depuis la décision 26 : `archivieren` est la vingt-sixième
     // porte, la vingtième qui écrit (compté le 01.10 par B1b).
-    expect(ablage.length, "les portes de dokumentAblage ne sont pas balayées").toBe(26);
-    expect(ablage.filter((t) => t.schreibend).length).toBe(20);
+    // AUD-D08-403 (04.11.2026) : `akzeptanzZuruecknehmen` est la vingt-septième
+    // porte ; elle DÉLÈGUE à `korrekturAnfordern` (qui écrit et trace), donc le
+    // balayage ne la compte pas parmi les écrivantes — toujours vingt.
+    // 05.11.2026 · lot L1 (`schreibHuelle`) : le balayage traverse désormais
+    // cette délégation — `akzeptanzZuruecknehmen` écrit par
+    // `this.korrekturAnfordern(…)`, vingt et une écrivantes.
+    expect(ablage.length, "les portes de dokumentAblage ne sont pas balayées").toBe(27);
+    expect(ablage.some((t) => t.porte === "dokumentAblage.akzeptanzZuruecknehmen")).toBe(true);
+    expect(ablage.filter((t) => t.schreibend).length).toBe(21);
     // La garde de l'export est LUE : chaque porte gardée la cite.
     const akz = ablage.find((t) => t.porte === "dokumentAblage.akzeptieren");
     expect(akz.kontrollen["WRONG ACTOR"].stand).toBe("gruen");

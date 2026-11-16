@@ -1,0 +1,487 @@
+{
+  "quand": "2026-10-22T21:49:57.938Z",
+  "creneau": "#6 23h30 Berlin",
+  "navigation": {
+    "ok": true,
+    "grund": "déjà sur /material"
+  },
+  "charge_dans_les_15s": true,
+  "build_servi": "index-Bm9QYjqY.js",
+  "m02_avant": {
+    "gesamt": "10 Stück",
+    "draussen": "7",
+    "defekt": "–",
+    "verfuegbar": "3"
+  },
+  "clause_525_boutons_carte_artikel": [
+    "Ausgeben / Zurücknehmen",
+    "🖨 Einzeletikett"
+  ],
+  "clause_525_verdict": {
+    "recherche": false,
+    "attendu_depuis_grep_code": false,
+    "note": "Grep préalable (sans connexion) : zéro anchor miete/vermiet/leihen/ausleih dans src/modules/material/ ni src/legacy/App.jsx. Si 'recherche' est true ici, c'est une SURPRISE à documenter avant tout blanc — pas un blanc automatique."
+  },
+  "m02_bouton_actif": true,
+  "m02_ecriture": {
+    "ok": false,
+    "inFlight": null,
+    "versuche": 41
+  },
+  "m02_refus": null,
+  "m02_apres": {
+    "gesamt": "10 Stück",
+    "draussen": "8",
+    "defekt": "–",
+    "verfuegbar": "2"
+  },
+  "m02_delta_observe": 1,
+  "m02_delta_conforme": true,
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T21:50:06.973Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:07.454Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:07.478Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:07.594Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:07.595Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:07.973Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:07.973Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:07.976Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:07.976Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:09.089Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:11.177Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:11.353Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:11.537Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:11.738Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:12.238Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:12.410Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:13.099Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:13.254Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:13.771Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:13.936Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:14.494Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:14.704Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:14.863Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:15.374Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:15.531Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:16.019Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:16.197Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:16.701Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:16.872Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:17.572Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:17.732Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:18.243Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:18.415Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:18.916Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:19.082Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:19.587Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:19.749Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:20.232Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:20.419Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:20.916Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:21.086Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:21.578Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:21.738Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:22.229Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:22.408Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:22.917Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:23.073Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:23.569Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:23.728Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:24.251Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:24.445Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:24.985Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:25.183Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:25.698Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:25.869Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:26.386Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:26.551Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:27.074Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:27.246Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:27.784Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:27.942Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:28.379Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:28.597Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:28.735Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:29.391Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:29.559Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:31.045Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:31.586Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:31.757Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:34.791Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:35.296Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:35.455Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:36.137Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:50:37.512Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ],
+  "ok": true
+}

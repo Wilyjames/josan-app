@@ -189,8 +189,13 @@ describe("Q-B1 ⑦ — dokumentAblage, porte par porte", () => {
     return c.stand === "gruen" ? (k === "RÜCKWEG" ? c.beleg : "gruen") : c.grund;
   };
   it("vingt-six portes, vingt écritures, et le seul rouge est celui qui se mesure", () => {
-    expect(ablage).toHaveLength(26);
-    expect(ablage.filter((t) => t.schreibend)).toHaveLength(20);
+    // AUD-D08-403 (04.11.2026) : + `akzeptanzZuruecknehmen`, qui délègue à
+    // `korrekturAnfordern` (l'écrivante) — vingt-sept portes, toujours vingt écritures.
+    // 05.11.2026 · lot L1 (`schreibHuelle`) — VINGT ET UNE : le balayage
+    // traverse désormais la délégation, et `akzeptanzZuruecknehmen` écrit par
+    // `this.korrekturAnfordern(…)` (ablage.js:1611 → korrekturAnfordern).
+    expect(ablage).toHaveLength(27);
+    expect(ablage.filter((t) => t.schreibend)).toHaveLength(21);
     const rot = ablage.flatMap((t) => Object.entries(t.kontrollen).filter(([, c]) => c.stand === "rot").map(([k]) => t.porte + " · " + k));
     // ============================================================
     //  16.10.2026 · BUGS-947 · L15 — CETTE CLAUSE EXIGEAIT « aucun rouge », ET
@@ -214,8 +219,19 @@ describe("Q-B1 ⑦ — dokumentAblage, porte par porte", () => {
     //  nommé ci-dessus n'a donc plus d'objet. La clause garde sa forme
     //  d'origine, une LISTE : elle ne grandit toujours pas d'elle-même, et le
     //  jour où un rouge revient ici, il faudra l'écrire pour qu'elle passe.
+    //
+    //  05.11.2026 · lot L1 (`schreibHuelle`) — DEUX ROUGES REVIENNENT, ET ILS
+    //  SONT ÉCRITS. `akzeptanzZuruecknehmen` est désormais mesurée écrivante
+    //  (elle rend `this.korrekturAnfordern(…)`, ablage.js:1621). Son corpus,
+    //  lui, ne suit pas `this.` : la version relue (ablage.js:1143) et la
+    //  trace (`dokumentSpur`, :1146) vivent chez la déléguée, verte sur les
+    //  deux. Ces deux rouges disent donc ce que l'INSTRUMENT ne voit pas
+    //  encore, pas un défaut de la porte — nommés ici plutôt que repeints.
     // ============================================================
-    expect(rot).toEqual([]);
+    expect(rot).toEqual([
+      "dokumentAblage.akzeptanzZuruecknehmen · STALE VERSION/CAS",
+      "dokumentAblage.akzeptanzZuruecknehmen · AUDIT",
+    ]);
   });
   it("les vingt-trois rouges d'avant ont chacun le verdict que le rapport B1b nomme", () => {
     const S = "Symmetrisches Tor: ";

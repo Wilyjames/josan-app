@@ -1,0 +1,283 @@
+{
+ "chapitre": 13,
+ "sous_parties": [
+  "S065",
+  "S066"
+ ],
+ "source": "T15, 25.10.2026 — premier passage de ce lot sur le module Fahrgemeinschaft. Diagnostic préalable jetable (t15-chap13-diag.mjs) : rôle p-rolle-fahrgemeinschaft, vue unique /fahrgemeinschaft à cinq onglets (fg.reiter-{vorschlaege,fahrten,nichtoptimiert,probleme,statistik}) plus un champ « Tag » séparé ; 9 Probleme ouverts, 0 Vorschlag, 0 Fahrgemeinschaft décidée dans ce staging. Les listes de choix sont des JosanWahl (clause 459) : la feuille vit dans le corps du document (createPortal), lignes button.jw-zeile[data-wert] — un <select> natif n'existe pas sur cet écran. Scripts : t15-chap13-s065.mjs (pose du trajet, passagère, relecture, lecture chez les deux participants), t15-chap13-s066.mjs (Fahrt témoin du 03.11, contre-épreuve du permis, remplacement, correction Treffpunkt/Abfahrt/passagers, Probleme, lecture chez trois participants).",
+ "build_servi": {
+  "debut_s065": "index-BpVJWF4F.js",
+  "fin_s065": "index-BpVJWF4F.js",
+  "debut_s066": "index-BpVJWF4F.js",
+  "fin_s066": "index-BpVJWF4F.js",
+  "note": "relevé sur la page au début ET à la fin de chaque étape, conformément à l'avertissement de coordination sur le train 24 : identique des quatre côtés, aucun chapitre mixte ici. Le train 24 n'était pas encore posé à l'heure de cette mesure."
+ },
+ "precondition_tenue_sans_rien_creer": "Le conducteur d'une Fahrt doit avoir un Führerschein au dossier (règle 7 / Wortlaut 170, rejouée par anlegen ET par aendern). Dans ce staging, seuls Benoit Muster (M02) et Cem Muster (M03) en ont un — posés au chapitre 11, pas par cette passe. AUCUN nouveau permis n'a été créé ici pour faire passer une mesure : M02 joue le conducteur qui défaille, M03 le remplaçant, et M01/M04/M05 sont mesurés dans le seul rôle que leur état permet réellement, celui de passagers.",
+ "ABW-S065-S066-DEUX-REGISTRES-01": {
+  "id": "ABW-S065-S066-DEUX-REGISTRES-01",
+  "instance": "S065-M01, S065-M02, S066-M01, S066-M03, S066-M04",
+  "assertion": "S065.P02, S065.P03, S066.P01, S066.P05",
+  "soll": "Le texte source de S065 demande : « Enregistrez puis ouvrez LE MÊME TRAJET depuis les comptes du conducteur et des passagers. Ils répondent avec les gestes qui leur sont présentés. » Celui de S066 demande que le conducteur signale son indisponibilité depuis son compte, et que « le nouveau trajet soit lisible pour ceux qui le feront ».",
+  "ist": "Un trajet saisi à la main dans Fahrgemeinschaft → Fahrten n'atteint JAMAIS le compte des participants. Le panneau « MEINE FAHRGEMEINSCHAFT » de /ma/profil s'affiche, fonctionne, et rend « Aktuell bist du in keiner bestätigten Fahrgemeinschaft » — pour le conducteur d'origine (M02), pour le conducteur de remplacement (M03), et pour les deux passagères (M01, M04). Aucun geste n'est proposé : ni « Ich komme », ni « Problem melden », ni « Kann nicht mitfahren ». Le conducteur n'a donc aucun moyen de signaler son indisponibilité, et l'onglet Probleme du bureau porte 0 cas pour ce trajet.",
+  "impact": "Deux étapes du scénario perdent leur moitié salarié. Le bureau croit avoir organisé un trajet et le relit correctement ; les gens censés le faire ne le voient pas, et le changement de conducteur comme le déplacement du point de rendez-vous ne leur parviennent pas davantage.",
+  "bloquant": false,
+  "repro": [
+   "1. Ouvrir p-rolle-fahrgemeinschaft sur /fahrgemeinschaft, onglet « Fahrten ».",
+   "2. Porter le champ « Tag » au 02.11.2026 (un jour hors d'un mois clôturé).",
+   "3. Dans « + Neue Fahrt » : Ziel (Baustelle) au choix, Fahrer = un salarié ayant un Führerschein au dossier, Fahrzeug = Privatauto, Plätze = 3, Abfahrt = 06:15, Abfahrtsort au choix. Cliquer « Anlegen ».",
+   "4. Sur la carte créée, « + Mitfahrer », choisir un second salarié, « Einsteigen ».",
+   "5. Recharger la page, revenir à l'onglet Fahrten et au 02.11.2026 : la carte porte bien tous ses champs.",
+   "6. Ouvrir le compte du conducteur, puis celui du passager, sur /ma/profil, section « MEINE FAHRGEMEINSCHAFT ».",
+   "7. Relever ce que la section affiche et compter les boutons « Ich komme », « Problem melden », « Kann nicht mitfahren »."
+  ],
+  "ce_qui_reste_a_faire_avant_de_compter_ce_defaut": "CONSIGNES-SIM5.md §8 : reproduction exécutée et contre-vérification par un agent DISTINCT. La reproduction a été exécutée (deux étapes, cinq lectures de compte). La contre-vérification par un autre agent reste à faire. Par ailleurs ce staging ne porte AUCUNE Fahrgemeinschaft confirmée ni aucun Vorschlag : le cas positif — un trajet de l'autre registre, qui lui s'afficherait — n'a donc PAS pu être montré, et ce manque est nommé plutôt que comblé par une supposition.",
+  "ce_qui_a_ete_lu_dans_le_code_et_que_l_ecran_confirme": "Le module tient deux registres (repository.js:385) : FAHRG_KEY pour les Fahrten saisies à la main, FAHRGN_KEY pour les Fahrgemeinschaften traitées issues des Vorschläge. MaFahrgemeinschaftPanel (App.jsx:20246) ne lit que fahrgemeinschaftenRepository (FAHRGN_KEY) et filtre sur status === « Bestätigt » || « Problem ». « 🔁 Fahrer wechseln » (FgVorschlaege.jsx:510) et les trois appelants d'écran de fgProblemRepository.melden portent eux aussi sur ce seul registre. Cette lecture est l'EXPLICATION, pas la preuve : la preuve est l'écran, relevé ci-dessus."
+ },
+ "instances": [
+  {
+   "id": "S065-M01",
+   "statut": "FAILED",
+   "note": "Alice Muster, passagère. Fahrt d'exercice posée le 02.11.2026 (lundi KW45) par p-rolle-fahrgemeinschaft — octobre 2026 étant clos, le même verrou qu'aux chapitres 11 et 12 (repository.js:61) interdit d'écrire sur aujourd'hui, et le jour a donc été porté hors du mois fermé. CE QUI PASSE : P01 et P04. CE QUI NE PASSE PAS : P02 et P03, observés faux sur SON propre compte, ouvert séparément.",
+   "preuve": "evidence/S065/S065-M01-panneau-ma.png · scripts/sim5/_t15-chap13-s065-resultat.json",
+   "assertions": {
+    "S065.P01": {
+     "actual": true,
+     "note": "après rechargement, la carte porte Baustelle, 🕓 06:15, « Abfahrtsort: Sammelplatz Musterweg 1, Gelsenkirchen », « Fahrer: Benoit Muster », « 👷 Alice Muster » et « 2 Platz/Plätze frei »"
+    },
+    "S065.P02": {
+     "actual": false,
+     "note": "le trajet ne s'ouvre PAS chez ce participant : « Aktuell bist du in keiner bestätigten Fahrgemeinschaft »"
+    },
+    "S065.P03": {
+     "actual": false,
+     "note": "aucun geste n'est proposé : Ich komme 0, Problem melden 0, Kann nicht mitfahren 0"
+    },
+    "S065.P04": {
+     "actual": true,
+     "note": "le bureau relit qui est réellement prévu — conducteur et passagère nommés sur la carte après rechargement"
+    },
+    "S065.N01": {
+     "actual": null,
+     "note": "non observable sur cet objet : une Fahrt saisie à la main ne porte AUCUN état d'accord, ni à l'écran du bureau ni à celui du salarié — la garde « information partagée ≠ accord » ne peut être ni tenue ni mise en défaut"
+    },
+    "S065.N02": {
+     "actual": null,
+     "note": "non observable pour la même raison : aucune réponse de participant n'existe, donc rien ne peut la remplacer"
+    }
+   }
+  },
+  {
+   "id": "S065-M02",
+   "statut": "FAILED",
+   "note": "Benoit Muster, conducteur. Fahrt d'exercice posée le 02.11.2026 (lundi KW45) par p-rolle-fahrgemeinschaft — octobre 2026 étant clos, le même verrou qu'aux chapitres 11 et 12 (repository.js:61) interdit d'écrire sur aujourd'hui, et le jour a donc été porté hors du mois fermé. CE QUI PASSE : P01 et P04. CE QUI NE PASSE PAS : P02 et P03, observés faux sur SON propre compte, ouvert séparément.",
+   "preuve": "evidence/S065/S065-M02-panneau-ma.png · scripts/sim5/_t15-chap13-s065-resultat.json",
+   "assertions": {
+    "S065.P01": {
+     "actual": true,
+     "note": "après rechargement, la carte porte Baustelle, 🕓 06:15, « Abfahrtsort: Sammelplatz Musterweg 1, Gelsenkirchen », « Fahrer: Benoit Muster », « 👷 Alice Muster » et « 2 Platz/Plätze frei »"
+    },
+    "S065.P02": {
+     "actual": false,
+     "note": "le trajet ne s'ouvre PAS chez ce participant : « Aktuell bist du in keiner bestätigten Fahrgemeinschaft »"
+    },
+    "S065.P03": {
+     "actual": false,
+     "note": "aucun geste n'est proposé : Ich komme 0, Problem melden 0, Kann nicht mitfahren 0"
+    },
+    "S065.P04": {
+     "actual": true,
+     "note": "le bureau relit qui est réellement prévu — conducteur et passagère nommés sur la carte après rechargement"
+    },
+    "S065.N01": {
+     "actual": null,
+     "note": "non observable sur cet objet : une Fahrt saisie à la main ne porte AUCUN état d'accord, ni à l'écran du bureau ni à celui du salarié — la garde « information partagée ≠ accord » ne peut être ni tenue ni mise en défaut"
+    },
+    "S065.N02": {
+     "actual": null,
+     "note": "non observable pour la même raison : aucune réponse de participant n'existe, donc rien ne peut la remplacer"
+    }
+   }
+  },
+  {
+   "id": "S066-M01",
+   "statut": "FAILED",
+   "note": "Alice Muster, passagère d'origine du trajet corrigé. Correction jouée sur la Fahrt du 02.11.2026 par le chemin que le texte source nomme lui-même (« Fahrer wechseln OU l'édition du trajet ») : « ✎ Fahrt bearbeiten ». CE QUI PASSE : P02, P03, P04, N02. CE QUI NE PASSE PAS : P01 et P05. N01 non observable. ",
+   "preuve": "evidence/S066/S066-carte-apres-remplacement.png · scripts/sim5/_t15-chap13-s066-resultat.json",
+   "assertions": {
+    "S066.P01": {
+     "actual": false,
+     "note": "aucun signalement n'apparaît dans Probleme, et aucun ne PEUT y apparaître : son panneau salarié n'offre pas « Problem melden » pour ce trajet (compté à 0), et l'onglet Probleme du bureau porte 9 cas ouverts dont 0 pour notre Fahrt"
+    },
+    "S066.P02": {
+     "actual": true,
+     "note": "conducteur remplacé par l'édition du trajet : toast « Fahrt geändert ✓ », et après rechargement la carte porte « Fahrer: Cem Muster » là où elle portait « Fahrer: Benoit Muster »"
+    },
+    "S066.P03": {
+     "actual": true,
+     "note": "le permis EST relu au changement de conducteur — contre-épreuve jouée : Daria Muster, sans Führerschein au dossier, est refusée net (« Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170). »), puis Cem Muster, qui en a un, est accepté. Véhicule (Privatauto) et départ relus sur la carte"
+    },
+    "S066.P04": {
+     "actual": true,
+     "note": "Abfahrt 06:15 → 05:45 et Abfahrtsort « Sammelplatz Musterweg 1 » → « Sammelplatz Bahnhof 2, Gelsenkirchen » relus après rechargement ; passagers corrigés (Daria Muster ajoutée, « 1 Platz/Plätze frei » au lieu de 2). Le toast de l'Einsteigen n'a pas été capté, mais l'effet est confirmé après rechargement — c'est le fait qui compte, pas le toast"
+    },
+    "S066.P05": {
+     "actual": false,
+     "note": "son panneau « MEINE FAHRGEMEINSCHAFT » (/ma/profil) s'affiche correctement mais rend « Aktuell bist du in keiner bestätigten Fahrgemeinschaft » : ni le trajet, ni la nouvelle Abfahrt 05:45, ni aucun geste (Problem melden absent)"
+    },
+    "S066.N01": {
+     "actual": null,
+     "note": "non observable : aucun écran ne peut ouvrir un Problem sur une Fahrt saisie à la main (fgProblemRepository.melden n'a que des appelants portant sur l'autre registre), donc « geklärt » ne peut pas être exercé sur ce cas"
+    },
+    "S066.N02": {
+     "actual": true,
+     "note": "garde tenue : une Fahrt témoin du 03.11.2026, même chantier, est relue mot pour mot identique avant et après la correction du 02.11 (07:30, « Sammelplatz Témoin 3 », Fahrer Benoit Muster inchangés)"
+    }
+   }
+  },
+  {
+   "id": "S066-M02",
+   "statut": "FAILED",
+   "note": "Benoit Muster, le conducteur qui devient indisponible, puis est remplacé. Correction jouée sur la Fahrt du 02.11.2026 par le chemin que le texte source nomme lui-même (« Fahrer wechseln OU l'édition du trajet ») : « ✎ Fahrt bearbeiten ». CE QUI PASSE : P02, P03, P04, N02. CE QUI NE PASSE PAS : P01 et P05. N01 non observable. C'est SON remplacement qui a été joué : les trois assertions positives du geste portent sur ce cas.",
+   "preuve": "evidence/S066/S066-carte-apres-remplacement.png · scripts/sim5/_t15-chap13-s066-resultat.json",
+   "assertions": {
+    "S066.P01": {
+     "actual": false,
+     "note": "aucun signalement n'apparaît dans Probleme, et aucun ne PEUT y apparaître : son panneau salarié n'offre pas « Problem melden » pour ce trajet (compté à 0), et l'onglet Probleme du bureau porte 9 cas ouverts dont 0 pour notre Fahrt"
+    },
+    "S066.P02": {
+     "actual": true,
+     "note": "conducteur remplacé par l'édition du trajet : toast « Fahrt geändert ✓ », et après rechargement la carte porte « Fahrer: Cem Muster » là où elle portait « Fahrer: Benoit Muster »"
+    },
+    "S066.P03": {
+     "actual": true,
+     "note": "le permis EST relu au changement de conducteur — contre-épreuve jouée : Daria Muster, sans Führerschein au dossier, est refusée net (« Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170). »), puis Cem Muster, qui en a un, est accepté. Véhicule (Privatauto) et départ relus sur la carte"
+    },
+    "S066.P04": {
+     "actual": true,
+     "note": "Abfahrt 06:15 → 05:45 et Abfahrtsort « Sammelplatz Musterweg 1 » → « Sammelplatz Bahnhof 2, Gelsenkirchen » relus après rechargement ; passagers corrigés (Daria Muster ajoutée, « 1 Platz/Plätze frei » au lieu de 2). Le toast de l'Einsteigen n'a pas été capté, mais l'effet est confirmé après rechargement — c'est le fait qui compte, pas le toast"
+    },
+    "S066.P05": {
+     "actual": null,
+     "note": "non relu sur son compte APRÈS la correction : il n'est plus conducteur du trajet à ce moment-là. Son panneau avait déjà été lu sur le même objet avant la correction (S065-M02) et ne portait ni le trajet ni aucun geste — mais ce n'est pas une preuve de l'état d'après, et il n'est pas présenté comme tel"
+    },
+    "S066.N01": {
+     "actual": null,
+     "note": "non observable : aucun écran ne peut ouvrir un Problem sur une Fahrt saisie à la main (fgProblemRepository.melden n'a que des appelants portant sur l'autre registre), donc « geklärt » ne peut pas être exercé sur ce cas"
+    },
+    "S066.N02": {
+     "actual": true,
+     "note": "garde tenue : une Fahrt témoin du 03.11.2026, même chantier, est relue mot pour mot identique avant et après la correction du 02.11 (07:30, « Sammelplatz Témoin 3 », Fahrer Benoit Muster inchangés)"
+    }
+   }
+  },
+  {
+   "id": "S066-M03",
+   "statut": "FAILED",
+   "note": "Cem Muster, le conducteur de remplacement. Correction jouée sur la Fahrt du 02.11.2026 par le chemin que le texte source nomme lui-même (« Fahrer wechseln OU l'édition du trajet ») : « ✎ Fahrt bearbeiten ». CE QUI PASSE : P02, P03, P04, N02. CE QUI NE PASSE PAS : P01 et P05. N01 non observable. Il devient conducteur du trajet et ne le voit pas depuis son propre compte.",
+   "preuve": "evidence/S066/S066-carte-apres-remplacement.png · scripts/sim5/_t15-chap13-s066-resultat.json",
+   "assertions": {
+    "S066.P01": {
+     "actual": false,
+     "note": "aucun signalement n'apparaît dans Probleme, et aucun ne PEUT y apparaître : son panneau salarié n'offre pas « Problem melden » pour ce trajet (compté à 0), et l'onglet Probleme du bureau porte 9 cas ouverts dont 0 pour notre Fahrt"
+    },
+    "S066.P02": {
+     "actual": true,
+     "note": "conducteur remplacé par l'édition du trajet : toast « Fahrt geändert ✓ », et après rechargement la carte porte « Fahrer: Cem Muster » là où elle portait « Fahrer: Benoit Muster »"
+    },
+    "S066.P03": {
+     "actual": true,
+     "note": "le permis EST relu au changement de conducteur — contre-épreuve jouée : Daria Muster, sans Führerschein au dossier, est refusée net (« Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170). »), puis Cem Muster, qui en a un, est accepté. Véhicule (Privatauto) et départ relus sur la carte"
+    },
+    "S066.P04": {
+     "actual": true,
+     "note": "Abfahrt 06:15 → 05:45 et Abfahrtsort « Sammelplatz Musterweg 1 » → « Sammelplatz Bahnhof 2, Gelsenkirchen » relus après rechargement ; passagers corrigés (Daria Muster ajoutée, « 1 Platz/Plätze frei » au lieu de 2). Le toast de l'Einsteigen n'a pas été capté, mais l'effet est confirmé après rechargement — c'est le fait qui compte, pas le toast"
+    },
+    "S066.P05": {
+     "actual": false,
+     "note": "son panneau « MEINE FAHRGEMEINSCHAFT » (/ma/profil) s'affiche correctement mais rend « Aktuell bist du in keiner bestätigten Fahrgemeinschaft » : ni le trajet, ni la nouvelle Abfahrt 05:45, ni aucun geste (Problem melden absent)"
+    },
+    "S066.N01": {
+     "actual": null,
+     "note": "non observable : aucun écran ne peut ouvrir un Problem sur une Fahrt saisie à la main (fgProblemRepository.melden n'a que des appelants portant sur l'autre registre), donc « geklärt » ne peut pas être exercé sur ce cas"
+    },
+    "S066.N02": {
+     "actual": true,
+     "note": "garde tenue : une Fahrt témoin du 03.11.2026, même chantier, est relue mot pour mot identique avant et après la correction du 02.11 (07:30, « Sammelplatz Témoin 3 », Fahrer Benoit Muster inchangés)"
+    }
+   }
+  },
+  {
+   "id": "S066-M04",
+   "statut": "FAILED",
+   "note": "Daria Muster, passagère ajoutée, et sujet de la contre-épreuve du permis. Correction jouée sur la Fahrt du 02.11.2026 par le chemin que le texte source nomme lui-même (« Fahrer wechseln OU l'édition du trajet ») : « ✎ Fahrt bearbeiten ». CE QUI PASSE : P02, P03, P04, N02. CE QUI NE PASSE PAS : P01 et P05. N01 non observable. C'est son absence de Führerschein qui a servi à prouver P03, sans lui en créer un.",
+   "preuve": "evidence/S066/S066-carte-apres-remplacement.png · scripts/sim5/_t15-chap13-s066-resultat.json",
+   "assertions": {
+    "S066.P01": {
+     "actual": false,
+     "note": "aucun signalement n'apparaît dans Probleme, et aucun ne PEUT y apparaître : son panneau salarié n'offre pas « Problem melden » pour ce trajet (compté à 0), et l'onglet Probleme du bureau porte 9 cas ouverts dont 0 pour notre Fahrt"
+    },
+    "S066.P02": {
+     "actual": true,
+     "note": "conducteur remplacé par l'édition du trajet : toast « Fahrt geändert ✓ », et après rechargement la carte porte « Fahrer: Cem Muster » là où elle portait « Fahrer: Benoit Muster »"
+    },
+    "S066.P03": {
+     "actual": true,
+     "note": "le permis EST relu au changement de conducteur — contre-épreuve jouée : Daria Muster, sans Führerschein au dossier, est refusée net (« Kein Fahrer ohne Führerschein im Dossier — Führerschein fehlt. Im Fuhrpark ▸ Führerschein-Datenbank hinterlegen (Wortlaut 170). »), puis Cem Muster, qui en a un, est accepté. Véhicule (Privatauto) et départ relus sur la carte"
+    },
+    "S066.P04": {
+     "actual": true,
+     "note": "Abfahrt 06:15 → 05:45 et Abfahrtsort « Sammelplatz Musterweg 1 » → « Sammelplatz Bahnhof 2, Gelsenkirchen » relus après rechargement ; passagers corrigés (Daria Muster ajoutée, « 1 Platz/Plätze frei » au lieu de 2). Le toast de l'Einsteigen n'a pas été capté, mais l'effet est confirmé après rechargement — c'est le fait qui compte, pas le toast"
+    },
+    "S066.P05": {
+     "actual": false,
+     "note": "son panneau « MEINE FAHRGEMEINSCHAFT » (/ma/profil) s'affiche correctement mais rend « Aktuell bist du in keiner bestätigten Fahrgemeinschaft » : ni le trajet, ni la nouvelle Abfahrt 05:45, ni aucun geste (Problem melden absent)"
+    },
+    "S066.N01": {
+     "actual": null,
+     "note": "non observable : aucun écran ne peut ouvrir un Problem sur une Fahrt saisie à la main (fgProblemRepository.melden n'a que des appelants portant sur l'autre registre), donc « geklärt » ne peut pas être exercé sur ce cas"
+    },
+    "S066.N02": {
+     "actual": true,
+     "note": "garde tenue : une Fahrt témoin du 03.11.2026, même chantier, est relue mot pour mot identique avant et après la correction du 02.11 (07:30, « Sammelplatz Témoin 3 », Fahrer Benoit Muster inchangés)"
+    }
+   }
+  },
+  {
+   "id": "S066-M05",
+   "statut": "NOT_RUN",
+   "note": "Elena Beispiel n'a été placée dans aucun trajet de cette passe, ni comme conductrice (aucun Führerschein au dossier, et je n'en pose pas pour faire passer une mesure) ni comme passagère (le trajet d'exercice était déjà à 1 place libre après l'ajout de Daria). Son résultat serait prévisible au vu des quatre autres, mais une prévision n'est pas une preuve : l'instance reste ouverte et nommée.",
+   "preuve": null,
+   "assertions": {
+    "S066.P01": {
+     "actual": null,
+     "note": "instance non jouée dans cette passe"
+    },
+    "S066.P02": {
+     "actual": null,
+     "note": "instance non jouée dans cette passe"
+    },
+    "S066.P03": {
+     "actual": null,
+     "note": "instance non jouée dans cette passe"
+    },
+    "S066.P04": {
+     "actual": null,
+     "note": "instance non jouée dans cette passe"
+    },
+    "S066.P05": {
+     "actual": null,
+     "note": "instance non jouée dans cette passe"
+    },
+    "S066.N01": {
+     "actual": null,
+     "note": "instance non jouée dans cette passe"
+    },
+    "S066.N02": {
+     "actual": null,
+     "note": "instance non jouée dans cette passe"
+    }
+   }
+  }
+ ],
+ "a_refaire": "① S066-M05 : placer Elena Beispiel comme passagère d'un trajet d'exercice et relire son panneau, pour fermer la cinquième instance par une preuve propre plutôt que par extension. ② S066-M02.P05 : relire le panneau de Benoit Muster après une correction où il RESTE participant. ③ Le cas positif de l'écart ABW-S065-S066-DEUX-REGISTRES-01 : dès qu'une Fahrgemeinschaft confirmée existe dans ce staging (elle naît d'un Vorschlag, qui exige un Wochenplan — absent en KW45, voir chapitre 7), vérifier qu'un trajet de CE registre apparaît bien chez le salarié. C'est ce qui distinguerait « deux registres dont un seul remonte » d'« un panneau salarié hors service ». ④ S065.N01/N02 et S066.N01 : non observables tant que l'objet joué est une Fahrt saisie à la main ; à rejouer sur une Fahrgemeinschaft confirmée, qui porte un état d'accord."
+}

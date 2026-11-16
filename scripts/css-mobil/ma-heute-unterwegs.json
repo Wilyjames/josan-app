@@ -1,0 +1,150 @@
+{
+ "mutant": false,
+ "faelle": {
+  "ma-13-leer-390-hell": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": false,
+   "fehler": []
+  },
+  "ma-13-leer-390-dunkel": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": false,
+   "fehler": []
+  },
+  "ma-13-leer-1440-hell": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": false,
+   "fehler": []
+  },
+  "ma-13-leer-1440-dunkel": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": false,
+   "fehler": []
+  },
+  "ma-13-geste-390-hell": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": true,
+   "palette": true,
+   "geste": true,
+   "knopf": true,
+   "gelaufen": true,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-13-geste-390-dunkel": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": true,
+   "palette": true,
+   "geste": true,
+   "knopf": true,
+   "gelaufen": true,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-13-geste-1440-hell": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": true,
+   "palette": true,
+   "geste": true,
+   "knopf": true,
+   "gelaufen": true,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-13-geste-1440-dunkel": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": true,
+   "palette": true,
+   "geste": true,
+   "knopf": true,
+   "gelaufen": true,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-2-leer-390-hell": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": false,
+   "fehler": []
+  },
+  "ma-2-leer-390-dunkel": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": false,
+   "fehler": []
+  },
+  "ma-2-leer-1440-hell": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": false,
+   "fehler": []
+  },
+  "ma-2-leer-1440-dunkel": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": false,
+   "fehler": []
+  },
+  "ma-2-geste-390-hell": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": true,
+   "palette": true,
+   "geste": true,
+   "knopf": true,
+   "gelaufen": true,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-2-geste-390-dunkel": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": true,
+   "palette": true,
+   "geste": true,
+   "knopf": true,
+   "gelaufen": true,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-2-geste-1440-hell": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": true,
+   "palette": true,
+   "geste": true,
+   "knopf": true,
+   "gelaufen": true,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-2-geste-1440-dunkel": {
+   "syncGeladen": true,
+   "onlineSync": true,
+   "karte": true,
+   "palette": true,
+   "geste": true,
+   "knopf": true,
+   "gelaufen": true,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  }
+ },
+ "rot": 0
+}

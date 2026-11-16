@@ -1,0 +1,17 @@
+{
+  "konto": "p-rolle-lohn",
+  "quand": "2026-10-22T14:53:09.349Z",
+  "instance": "Balayage approfondi /loehne (16h30, demande coordinateur)",
+  "build_servi": "index-DDW1eYaE.js",
+  "navigation": {
+    "ok": true,
+    "grund": "écran /loehne"
+  },
+  "attente": {
+    "ok": false,
+    "n": 0,
+    "versuche": 46
+  },
+  "erreur_en_cours_de_route": "ecran non pose dans la fenetre d'attente",
+  "ecritures": []
+}

@@ -82,11 +82,19 @@
 //  (`roles.js`, jamais une seconde) et les trois couches de vérité
 //  (`herkunft.js`, F2).
 // ============================================================
-import { ansichtenVon, istProfil } from "./roles.js";
+import { ansichtenVon, istProfil } from "./roles.js"; import { vorStichtag } from "../modules/notifications/stichtag.js";   // 04.11. : die Menü-Pastillen zählen erst ab dem 01.11.2026
 import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
-import { DAYS } from "./dates.js";
+import { DAYS, berlinTag } from "./dates.js";
+// P030-3 · 11.11.2026 : une règle `nurRecht` ne va qu'aux profils qui portent
+// ce droit (la matrice existante, LUE seulement) — derrière le Schalter
+// read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
+// la file reste celle d'avant.
+import { rechtOderStandard } from "./rechteSpeicher.js";
+import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
+export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
+const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
 const text = (v) => String(v == null ? "" : v).trim();
 /** Une date, et pas un nombre qui lui ressemble (01.10.2026, clause 311).
@@ -184,7 +192,7 @@ export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
   // donner une vue de repli reviendrait à fabriquer une ancre, et un geste
   // qui ne mène nulle part est pire qu un geste absent. Le fait reste donc
   // hors de sa portée, nommé comme tel par le banc de son Écran, et l ouverture
-  // d un écran de lecture pour lui est une décision de Wilfrid.
+  // d un écran de lecture pour lui est une décision de Proprietaire.
 });
 
 /** 01.10.2026 · S2 — LA VORSCHAU D'UNE ÉCHÉANCE SE LIT À DEUX ENDROITS.
@@ -205,7 +213,7 @@ export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
   qm: "plan",
 });
 
-/** 01.10.2026 · QM3 (fenêtre 5, ordre de Wilfrid « corrige tt ») — LES SIX
+/** 01.10.2026 · QM3 (fenêtre 5, ordre de Proprietaire « corrige tt ») — LES SIX
  *  FAITS DU QUALITÄTSMANAGER QUI N ARRIVAIENT NULLE PART.
  *
  *  MESURE. Le §8 du concept donne au Qualitätsmanager six espaces. Deux
@@ -230,6 +238,9 @@ export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
  *  seul écran où il peut prendre le fait, et il n ordonne pas, il propose
  *  (clause 287). */
 export const QM_ZIEL = Object.freeze({ qm: "plan" });
+// P016-F1 (revue lib 11.11, TRANCHÉ par délégation — même choix que `nachweis_laeuft_ab`) : la Sperre d'un
+// planifié arrive aussi chez le Teamleiter et l'Einsatzleiter, sur `plan` (ils n'ont pas `dokumente`).
+export const SPERRE_ZIEL = Object.freeze({ ...QM_ZIEL, teamleiter: "plan", einsatzleiter: "plan" });
 export const QM_ZIEL_FILE = Object.freeze({ qm: "entscheidungen" });
 
 export const ENTSCHEIDUNG_REGELN = Object.freeze([
@@ -298,7 +309,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "ma_nicht_planbar", herkunft: "eskalationen",
     quellen: ["maNichtPlanbar"],
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
-    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
     ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
   },
@@ -495,6 +506,8 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     quellen: ["lohnAbrechnungUngesehen"],
     schwere: "orange", ic: "💶", impakt: "geld", schicht: "befund",
     ziel: "durchfuehrung", besitzer: "chefin",
+    // P030-3 : les trois regards de `gesehenFehler` (zeitbefund/logic.js) — même droit, même repli.
+    nurRecht: "sonder.korrektur_gesehen", nurFuer: ["chefin", "teamleiter", "master"],
     text: "Stunden vom Lohn-Manager abgerechnet — noch nicht angesehen",
     ursache: "Der Lohn-Manager ist von der Systemvorgabe abgewichen; Geschäftsführung, Teamleiter und Administrator haben die Abweichung noch nicht alle gesehen.",
   },
@@ -596,7 +609,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "pflicht_vor_einsatz", herkunft: "wortlaut-274",
     quellen: ["pflichtVorEinsatz"],
     schwere: "rot", ic: "🛡", impakt: "sicherheit", schicht: "plan",
-    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Pflicht nicht gedeckt vor dem Einsatz",
     ursache: "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.",
   },
@@ -779,7 +792,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
   //  déjà l'absurdité à éviter — « le profil le plus chargé de faits serait le
   //  seul sans un seul fait à lui, son filtre Meine rendant zéro pour
   //  toujours » — et c'est exactement ce que la mesure a trouvé le jour où
-  //  Wilfrid a demandé si tout avait été appliqué : zéro règle portait son nom.
+  //  Proprietaire a demandé si tout avait été appliqué : zéro règle portait son nom.
   //  CES DEUX FAITS SONT SA MATIÈRE, mot pour mot : l'Aufgabe 5 du concept est
   //  « Maßnahmenverfolgung und Wirksamkeitsprüfung ». Vérifier qu'une
   //  correction a AGI est son travail, pas celui de qui l'a déclarée.
@@ -858,7 +871,7 @@ const impaktVon = (r) => (IMPAKT.includes(r.impakt) ? r.impakt : "termin");
 
 /** La règle par son code — index construit une fois. */
 const REGEL_INDEX = new Map(ENTSCHEIDUNG_REGELN.map((r) => [r.regel, r]));
-export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || null;
+export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || schalterRegelVon(code) || null;   // SMART CH7 : + les règles à interrupteur (fin de fichier)
 
 // ------------------------------------------------------------
 //  LES ANCRES DU REGISTRE (section 4A, règle 4 : « la file, les cloches et la
@@ -886,6 +899,32 @@ export const ENTSCHEIDUNG_ANKER = Object.freeze({
   abwesenheit_offen: "verwaltung-abwesenheit-telefonisch",
   unterkunft_fehlt: "verwaltung-unterkunft-vertrag",
 });
+
+// ------------------------------------------------------------
+//  P032-3 · 11.11.2026 — L'ONGLET QUI PORTE LA TÂCHE (écran LN).
+//  L'écran LN a treize onglets ; l'ancre de `ln_fehlt` / `ln_abgelehnt`
+//  (`teamleiter-ln-anfordern`, ci-dessus) est au registre mais aucun élément
+//  ne la rend, et `ln_ruecklauf_zu_pruefen` n'en a pas : « Erledigen » depuis
+//  la bande de l'écran LN ne bougeait rien. Cette table dit, pour chaque
+//  règle dont la cible est `ln`, l'onglet où la tâche se traite — les noms
+//  sont ceux de `LN_BEREICHE[].segs` (modules/ln/lnBereiche.js), le banc les
+//  relit. Une règle absente vaut `null` : l'écran reste où il est.
+//  Rien n'est retiré : l'ancre et la vue restent celles d'avant.
+// ------------------------------------------------------------
+export const ENTSCHEIDUNG_REITER = Object.freeze({
+  ln_ruecklauf_zu_pruefen: "postfach",
+  ln_scan_ohne_zuordnung: "postfach",
+  ln_freigabe_ohne_empfaenger: "postfach",
+  ln_unterschrift_fehlt: "postfach",
+  ln_zuordnung_abweichung: "postfach",
+  ln_abgelehnt: "offen",
+  ln_fehlt: "zeitraum",
+});
+/** L'onglet de l'écran cible où la règle se traite, ou `null`. */
+export function reiterFuer(regel) {
+  const k = text(regel);
+  return Object.prototype.hasOwnProperty.call(ENTSCHEIDUNG_REITER, k) ? ENTSCHEIDUNG_REITER[k] : null;
+}
 
 // ------------------------------------------------------------
 //  LA LECTURE D'UN OBJET DE SOURCE.
@@ -950,7 +989,7 @@ function objektLesen(x) {
     //  qui ne les écrit pas produit exactement l'entrée d'hier.
     // ------------------------------------------------------------
     stand: text(x.stand),
-    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null,
+    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null, ...(Array.isArray(x.fuer) ? { fuer: x.fuer.map(text).filter(Boolean) } : null),   // SMART CH7 : `fuer` seulement si la source le nomme
   };
 }
 
@@ -1085,7 +1124,7 @@ export function entscheidungRang(e, jetzt) {
   // ③ LE RETARD sur la date limite.
   const frist = alsZeit(x.frist);
   if (now != null && frist != null && frist < now) {
-    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist) / TAG_MS) + 1);
+    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist + berlinVersatz(now) - berlinVersatz(frist)) / TAG_MS) + 1);   // N3 (mod-lib, 11.11) : des JOURS de Berlin, pas des tranches de 24 h — sinon ±1 jour une heure par jour après un changement d'heure
     rang += tage * RANG_VERZUG_JE_TAG;
   }
 
@@ -1188,7 +1227,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // liste vide dirait « rien n'est touché ».
     stand: (objekt && objekt.stand) || null,
     betroffen: (objekt && objekt.betroffen) || null,
-    nichtGemessen: !!nichtGemessen,
+    nichtGemessen: !!nichtGemessen, ...(objekt && Array.isArray(objekt.fuer) ? { fuer: objekt.fuer } : null),   // SMART CH7
   };
 }
 
@@ -1205,7 +1244,7 @@ function roheFile(welt) {
   const w = welt && typeof welt === "object" ? welt : {};
   const out = [];
 
-  for (const r of ENTSCHEIDUNG_REGELN) {
+  for (const r of regelnMitSchalter()) {   // SMART CH7 : la table d'avant, + les règles dont l'interrupteur est « an »
     // La première source qui a répondu gagne : la forme NOMMÉE passe devant
     // le simple compte, parce qu'elle sait dire de quelle Schicht il s'agit.
     let gelesen = { art: "stumm" };
@@ -1216,7 +1255,7 @@ function roheFile(welt) {
     }
     const regelMitQuelle = { ...r, quellenGelesen: quelleName || r.quellen[0] };
 
-    if (gelesen.art === "stumm") {
+    if (gelesen.art === "stumm") { if (r.nurWennGefragt && r.quellen.every((q) => w[q] === undefined)) continue;   // SMART CH7 : source pas demandée ici → la règle se tait ; `null` → « nicht gemessen »
       out.push(eintrag(regelMitQuelle, {
         schluessel: SCHLUESSEL_GESAMT, o: null, n: null, nichtGemessen: true,
       }));
@@ -1267,7 +1306,7 @@ export function entscheidungen(welt) {
   const akten = aktenIndex(w.akten);
 
   return roheFile(w)
-    .filter((e) => !akten.has(e.id))
+    .filter((e) => !akteSchliesst(akten, e, jetzt))
     .map((e) => ({ ...e, rang: entscheidungRang(e, jetzt) }))
     .sort((a, b) => (b.rang - a.rang)
       || (ENTSCHEIDUNG_SCHWERE.indexOf(a.schwere) - ENTSCHEIDUNG_SCHWERE.indexOf(b.schwere))
@@ -1289,7 +1328,7 @@ function aktenIndex(akten) {
   }
   return m;
 }
-export { aktenIndex as entscheidungsAktenIndex };
+export { aktenIndex as entscheidungsAktenIndex }; const wocheVon = (x) => { const t = berlinTag(x); return t ? Math.floor((Date.parse(`${t}T00:00:00Z`) / 864e5 + 3) / 7) : null; }; function akteSchliesst(akten, e, jetzt) { const a = akten.get(e.id); if (!a) return false; const k = e.id.slice(e.id.indexOf(":") + 1); if (e.sid || (k !== SCHLUESSEL_GESAMT && k !== norm(e.baustelle))) return true; const wa = wocheVon(a.zeit), wj = jetzt == null ? null : wocheVon(jetzt); return wa == null || wj == null || wa === wj; }   // A3-lib-06 (13.11) — UNE DÉCISION FERME LE FAIT TEL QU'IL ÉTAIT. Un fait qui a son identité (sid, identifiant propre) reste fermé par son akte. Un fait D'ENSEMBLE (`gesamt`) ou nommé par son chantier (`ln_fehlt:<chantier>`, sans sid) revient chaque semaine : son akte ne le ferme que la semaine (lundi, jour de Berlin) de la décision. Heure inconnue (akte ou monde) = comme avant, l'akte ferme.
 
 // ------------------------------------------------------------
 //  LA FILE D'UN PROFIL.
@@ -1310,7 +1349,14 @@ export function zielFuer(regel, profil) {
   return r.ziel;
 }
 
-export function entscheidungenFuer(profil, welt) {
+/** P030-3 — ce profil porte-t-il le droit que la règle exige ? Sans `nurRecht`,
+ *  ou Schalter AUS : oui, comme avant. */
+function regelDarf(r, p, ein) {
+  if (!ein || !r || !r.nurRecht) return true;
+  return rechtOderStandard(r.nurRecht, p, r.nurFuer);
+}
+
+export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
   const p = text(profil);
   const alle = entscheidungen(welt);
   if (!istProfil(p)) return [];
@@ -1320,7 +1366,20 @@ export function entscheidungenFuer(profil, welt) {
       const ziel = zielFuer(e.regel, p);
       return ziel === e.ziel ? e : { ...e, ziel };
     })
-    .filter((e) => erreichbar.has(e.ziel));
+    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin) && (!Array.isArray(e.fuer) || e.fuer.includes(p)));   // SMART CH7 : un fait nommé `fuer` ne va qu'à ces profils
+}
+
+/** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
+ *  sources ? Vrai si une règle qui la lit vise un écran que le profil ATTEINT
+ *  (la même porte que `entscheidungenFuer`). Sert à ne pas tirer au
+ *  démarrage une source que la file de ce profil jetterait (le catalogue des
+ *  documents pour le Postfach LN : 8 Mo au boot-bank). */
+export function brauchtQuelle(profil, quellen, nurRechtEin = nurRechtAn()) {
+  const p = text(profil);
+  if (!istProfil(p)) return false;
+  const gesucht = new Set(Array.isArray(quellen) ? quellen : []);
+  const erreichbar = new Set(ansichtenVon(p));
+  return ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && erreichbar.has(zielFuer(r.regel, p)) && regelDarf(r, p, nurRechtEin));
 }
 
 // ------------------------------------------------------------
@@ -1333,13 +1392,13 @@ export function entscheidungenFuer(profil, welt) {
 //  `zaehlerUnvollstaendig` nomme les modules dont le chiffre est incomplet :
 //  un compteur juste à moitié se dit, il ne se tait pas.
 // ------------------------------------------------------------
-export function zaehlerFuerMenue(profil, welt) {
+export function zaehlerFuerMenue(profil, welt, { abStichtag = false } = {}) {
   const liste = entscheidungenFuer(profil, welt);
   const zahl = new Map();
   const stumm = new Map();
   for (const e of liste) {
-    if (e.nichtGemessen) { stumm.set(e.ziel, (stumm.get(e.ziel) || 0) + 1); continue; }
-    // 01.10.2026 · Wortlaut 294 · Wilfrid : « les notifications sur les menus ne fonctionnent
+    if (e.nichtGemessen) { stumm.set(e.ziel, (stumm.get(e.ziel) || 0) + 1); continue; } if (abStichtag && vorStichtag(e.tag || e.frist)) continue;   // 04.11. (Inhaber, « commencer à zéro ») : ein Fall von vor dem 01.11. zählt in der Pastille nicht mehr — er bleibt im Modul sichtbar
+    // 01.10.2026 · Wortlaut 294 · Proprietaire : « les notifications sur les menus ne fonctionnent
     // plus ». LA PASTILLE COMPTE DES CAS, PAS DES LIGNES. Une source qui ne
     // rend qu'un compte (`bestaetigungOffen: 7`) fait UNE entrée qui porte
     // `anzahl: 7` ; compter les entrées écrivait « 1 » sur un menu qui avait
@@ -1434,7 +1493,7 @@ export function entscheidungAbgleich(vorherIds, welt) {
   const ids = Array.isArray(vorherIds) ? vorherIds.map(text).filter(Boolean) : [];
   const roh = roheFile(welt);
   const akten = aktenIndex(welt && welt.akten);
-  const offen = new Set(roh.filter((e) => !akten.has(e.id)).map((e) => e.id));
+  const offen = new Set(roh.filter((e) => !akteSchliesst(akten, e, welt && welt.jetzt != null ? welt.jetzt : null)).map((e) => e.id));   // A3-lib-06 : la même règle que la file
   // Quelles règles ont répondu ce tour-ci ? Une règle est « muette » quand sa
   // seule entrée est un « nicht gemessen ». On lit la file BRUTE : une
   // décision nommée sur l'entrée « nicht gemessen » ne rend pas la source
@@ -1443,7 +1502,7 @@ export function entscheidungAbgleich(vorherIds, welt) {
 
   const out = {};
   for (const id of ids) {
-    if (akten.has(id)) { out[id] = ABSCHLUSS.ENTSCHIEDEN; continue; }
+    if (akten.has(id) && !offen.has(id)) { out[id] = ABSCHLUSS.ENTSCHIEDEN; continue; }
     if (offen.has(id)) { out[id] = ABSCHLUSS.OFFEN; continue; }
     const regel = id.split(":")[0];
     out[id] = stumm.has(regel) || !regelVon(regel) ? ABSCHLUSS.UNKLAR : ABSCHLUSS.ERLEDIGT;
@@ -1465,3 +1524,67 @@ export const ENTSCHEIDUNG_AKTIONEN = Object.freeze({
   DELEGIERT: "entscheidung_delegiert",
   GESCHLOSSEN: "entscheidung_geschlossen",
 });
+
+// ------------------------------------------------------------
+//  SMART CH7 · 12.11.2026 — LES RÈGLES PORTÉES PAR UN INTERRUPTEUR.
+//  (docs/PLAN-SMART-1112.md CH7 ; code neuf EN FIN de fichier : les lignes
+//  au-dessus sont citées par numéro.)
+//  Hors de `ENTSCHEIDUNG_REGELN` : interrupteur AUS (aucune entrée), la file
+//  est celle d'avant, au bit près. `nurWennGefragt` : la source n'est livrée
+//  que par l'écran qui la lit (la Lage) ; ailleurs elle est `undefined` et la
+//  règle se tait au lieu d'écrire « nicht gemessen » partout.
+//  Interrupteur : read_from["smart.kette_kompass"] = "an" (docs/schalter/smart-kette-kompass.md).
+// ------------------------------------------------------------
+export const KETTE_KOMPASS_SCHALTER = "smart.kette_kompass";
+export const NK_BEWERTUNG_OFFEN_SCHALTER = "qm:nk_bewertung_offen";   // P84 (T41)
+export const SCHALTER_REGELN = Object.freeze([
+  {
+    // « Chaque étape d'une Kette nourrit le Kompass de son responsable »
+    // (concept V5 §3 ligne 6). Producteur : `kettenSchritteWartend`
+    // (lib/ketten/ketteKompass.js) ; un fait par chaîne, au seul profil qui
+    // doit agir (`fuer`), fermé quand l'étape est faite.
+    regel: "kette_schritt_wartet", herkunft: "smart-ch7",
+    schalter: KETTE_KOMPASS_SCHALTER, nurWennGefragt: true,
+    quellen: ["ketteSchritteWartend"],
+    schwere: "orange", ic: "🔗", impakt: "termin", schicht: "plan",
+    ziel: "lage", besitzer: "einsatzleiter",
+    text: "Kette wartet auf dich",
+    abschluss: "Der Schritt ist erledigt und seine angekündigte Bedingung ist erfüllt: die Kette geht zum nächsten Schritt.",
+    ursache: "Ein Schritt dieser Kette ist an der Reihe und wartet auf dich.",
+    textJeStand: {
+      freigabe: {
+        text: "Kette wartet auf dein Ja",
+        ursache: "Der nächste Schritt dieser Kette wartet auf deine Zustimmung. Ohne Ja geht die Kette nicht weiter.",
+      },
+      antwort: {
+        text: "Kette wartet auf deine Antwort",
+        ursache: "Die Kette hat dir eine Aufgabe gestellt. Sie geht weiter, sobald deine Aufgabe erledigt ist.",
+      },
+    },
+  },
+  // P84 (T41) · QCM E4 (Inhaber, 30.10.2026) : la liste de travail du QM pour les écarts neufs (Audit 24-5).
+  // Derrière read_from["qm:nk_bewertung_offen"] = "an" (docs/schalter/qm-nk-bewertung-offen.md) ; AUS = la file d'avant.
+  { regel: "nk_bewertung_offen", herkunft: "lücke", schalter: NK_BEWERTUNG_OFFEN_SCHALTER, abschluss: "Die Abweichung ist bewertet.", quellen: ["nkBewertungOffen"], schwere: "orange", ic: "🆕", impakt: "sicherheit", schicht: "befund", ziel: "abweichungen", besitzer: "qm", text: "Neue Abweichung — bewerten", ursache: "Eine Abweichung ist erfasst und noch nicht bewertet ; ohne Bewertung beginnen weder Sofortmaßnahme noch Ursachenanalyse." },
+]);
+
+/** Les règles actives : la table d'avant, plus celles dont l'interrupteur est
+ *  « an ». Interrupteur illisible = AUS. */
+function regelnMitSchalter() {
+  let karte = {};
+  try { karte = readFromKarte() || {}; } catch { karte = {}; }
+  const an = SCHALTER_REGELN.filter((r) => karte[r.schalter] === "an");
+  return an.length ? [...ENTSCHEIDUNG_REGELN, ...an] : ENTSCHEIDUNG_REGELN;
+}
+
+/** Une règle à interrupteur par son code (connue même AUS : rien ne la produit alors). */
+function schalterRegelVon(code) {
+  const c = String(code || "");
+  return SCHALTER_REGELN.find((r) => r.regel === c) || null;
+}
+
+/** Un interrupteur SMART lu sur la carte read_from : « an » seulement ; carte
+ *  illisible = AUS. Exporté pour lage.js (qui n'importe pas backendFlag.js
+ *  lui-même : la carte temps réel statique reste celle d'avant). */
+export function smartSchalterAn(name) {
+  try { return (readFromKarte() || {})[name] === "an"; } catch { return false; }
+}

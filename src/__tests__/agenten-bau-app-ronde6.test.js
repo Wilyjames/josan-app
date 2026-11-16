@@ -25,6 +25,7 @@
 //  source pour le câblage d'écran qu'un fichier de 11 700 lignes ne laisse
 //  pas monter dans un test. Le composant borné, lui, est RENDU.
 // ============================================================
+import { ansichtVerweigertText } from "../lib/navigation/adresse.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
@@ -93,7 +94,7 @@ describe("① S03 — la confirmation d'UN JOUR se retire, et elle laisse sa lig
   });
 
   it("le refus du MOIS CLOS : la question est posée avant d'écrire", async () => {
-    await abschlussRepository.schliessen({ monat: "2026-09", akteur: "Wilfrid", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: "2026-09", akteur: "Proprietaire", rolle: "master" });
     expect(await abschlussRepository.istGeschlossen("2026-09"), "septembre est verrouillé").toBe(true);
     expect(await abschlussRepository.istGeschlossen("2026-10")).toBe(false);
     // L'écran la pose — et il la pose AVANT la boîte de dialogue et l'écriture.
@@ -163,7 +164,10 @@ describe("② S86 — la file hors ligne se DIT, et « Abmelden » ne part plus 
 describe("③ S83 — un refus de navigation dit le profil ET laisse une ligne", () => {
   it("le code du refus est émis, nommé, et traduisible", () => {
     expect(APP).toContain('aktion:"zugriff_verweigert"');
-    expect(APP, "le profil refusé est nommé").toContain("(${tt(DROLE_LABEL[drole]||drole)})");
+    // LOT C 11.11 (P019-F6) : le texte du refus vit dans lib/navigation/adresse.js#ansichtVerweigertText — la coque lui passe
+    // le libellé de la vue ET le profil ; le texte rendu nomme toujours le profil entre parenthèses.
+    expect(APP, "le profil refusé est passé au texte").toContain("ansichtVerweigertText({label:nom&&tt(nom),profil:tt(DROLE_LABEL[drole]||(drole===KEIN_PROFIL?\"Kein Profil\":drole)),tt})");   // u-app1 : P037-F3, le compte sans profil se nomme aussi
+    expect(ansichtVerweigertText({ label: "Fahrzeugliste", profil: "Teamleiter" }), "le profil refusé est nommé").toBe("Fahrzeugliste — Diese Ansicht ist für dein Profil nicht freigegeben (Teamleiter)");
     expect(AKTION_LABEL.zugriff_verweigert).toBe("Zugriff verweigert");
     expect(aktionLabel("zugriff_verweigert", (s) => `[xx]${s}`)).toBe("[xx]Zugriff verweigert");
   });
@@ -183,7 +187,7 @@ describe("④ le Verlauf de son propre domaine — borné, en lecture seule", ()
     const i = APP.indexOf("export const EIGENE_VERLAUF_DOMAENEN={");
     expect(i).toBeGreaterThan(0);
     const tab = APP.slice(i, APP.indexOf("};", i));
-    expect(tab).toContain('verwaltung:["verwaltung","antraege","dateien"]');
+    expect(tab).toContain('verwaltung:["verwaltung","antraege","dateien","stammdaten"]');   // AV-18 (t41) : + le domaine stammdaten
     expect(tab, "on n'ouvre que ce que l'audit nomme").not.toContain("material:");
     expect(APP, "la vue globale garde sa garde `allow` (Admin / GF / Teamleiter)")
       .toContain('{view==="verlauf"&&<VerlaufView toast={props.toast}/>}');
@@ -203,7 +207,7 @@ describe("④ le Verlauf de son propre domaine — borné, en lecture seule", ()
     expect(typeof global).toBe("string");
     // La règle, lue à la source : la correction est retirée dès qu'on borne.
     const V = readFileSync(new URL("../modules/verlauf/components/VerlaufView.jsx", import.meta.url), "utf8");
-    expect(V).toContain("const darfKorrigieren = !erlaubt;");
+    expect(V).toContain("const darfKorrigieren = !erlaubt && (!lsm || richtigstellenErlaubt(drole));");   // F-080-1 (rev-verlauf, 32b : derrière verlauf:lohnsatz_maske) : borné = pas de bouton ; AN : qui ne peut pas écrire non plus — aussi strict
     expect(V, "le filtre est posé À LA SOURCE, avant compteurs et CSV")
       .toContain("setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);");
   });

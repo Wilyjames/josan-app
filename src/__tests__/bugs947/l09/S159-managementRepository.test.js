@@ -70,67 +70,78 @@ describe("S161-1 / S161-4 · le mois d'une clé LN (règle partagée)", () => {
   });
 });
 
-describe("S159-1 · le verrou du mois clos sur TOUTES les portes", () => {
-  it("DÉFAUT · akzeptieren refuse un mois clos, mois lu de la clé", async () => {
+// 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNGEN ANGEPASST, Inhaber-Entscheid
+// 28.10 11:40Z (Wortlaut, PR #19) : « on doit toujours pouvoir envoyer les
+// Leistungsnachweise à tout moment … mais un Lohn fermé est fermé ». Les six
+// portes qui DÉPOSENT et ACCEPTENT un LN ne refusent plus un mois clos : le LN
+// ne fait pas le Lohn. Elles le NOTENT (`lohnMonatZu`, Verlauf
+// `details.nachAbschluss`) — la règle EXT-05b de la facture. Les leçons
+// S159-1 restent mesurées : TOUTES les portes demandent, le mois se lit de la
+// clé, CHAQUE mois d'une période compte. Avant : `.rejects.toThrow(/<mois>/)`
+// et « rien n'est écrit ».
+describe("S159-1 · le mois clos est demandé sur TOUTES les portes (et noté, plus refusé)", () => {
+  it("DÉFAUT · akzeptieren demande un mois clos, mois lu de la clé", async () => {
     schliesse("2026-09");
     MEM[LN_KEY] = { [`${SEPT}|2|3`]: { st: "hochgeladen", fileId: "f1" } };
-    await expect(lnManagementRepository.akzeptieren({ key: `${SEPT}|2|3`,
-      rec: MEM[LN_KEY][`${SEPT}|2|3`], akteur: "Wilfrid", baustelle: "KL", wer: "Sakra" }))
-      .rejects.toThrow(/2026-09/);
-    expect(MEM[LN_KEY][`${SEPT}|2|3`].st).toBe("hochgeladen");
+    const r = await lnManagementRepository.akzeptieren({ key: `${SEPT}|2|3`,
+      rec: MEM[LN_KEY][`${SEPT}|2|3`], akteur: "Proprietaire", baustelle: "KL", wer: "Sakra" });
+    expect(r.lohnMonatZu).toBe("2026-09");
+    expect(MEM[LN_KEY][`${SEPT}|2|3`].st).toBe("geprueft");
   });
 
   it("DÉFAUT · alsErhalten aussi", async () => {
     schliesse("2026-09");
-    await expect(lnManagementRepository.alsErhalten({ key: `${SEPT}|2|3`,
-      rec: null, akteur: "Wilfrid", baustelle: "KL", wer: "Sakra" }))
-      .rejects.toThrow(/2026-09/);
+    const r = await lnManagementRepository.alsErhalten({ key: `${SEPT}|2|3`,
+      rec: null, akteur: "Proprietaire", baustelle: "KL", wer: "Sakra" });
+    expect(r.lohnMonatZu).toBe("2026-09");
   });
 
   it("DÉFAUT · lnHochladen aussi", async () => {
     schliesse("2026-09");
-    await expect(lnManagementRepository.lnHochladen({ key: `${SEPT}|2|3`,
-      fileId: "f9", fname: "ln.pdf", akteur: "Wilfrid", baustelle: "KL" }))
-      .rejects.toThrow(/2026-09/);
-    expect(MEM[LN_KEY]).toBeUndefined();
+    const r = await lnManagementRepository.lnHochladen({ key: `${SEPT}|2|3`,
+      fileId: "f9", fname: "ln.pdf", akteur: "Proprietaire", baustelle: "KL" });
+    expect(r.lohnMonatZu).toBe("2026-09");
+    expect(MEM[LN_KEY][`${SEPT}|2|3`].fileId).toBe("f9");
   });
 
   it("DÉFAUT · boxAkzeptieren regarde CHAQUE mois de la période", async () => {
     // La période court du 29.12.2026 au 04.01.2027 : décembre est clos,
     // janvier ouvert. Le premier jour n'est pas le seul à compter.
     schliesse("2026-12");
-    await expect(lnManagementRepository.boxAkzeptieren({ tag: JAHRESWECHSEL, bi: 0,
+    const r = await lnManagementRepository.boxAkzeptieren({ tag: JAHRESWECHSEL, bi: 0,
       von: "2026-12-29", bis: "2027-01-04", vonD: 0, bisD: 6, tage: [0, 1, 2, 3, 4, 5, 6],
-      baustelle: "KL", akteur: "Wilfrid" })).rejects.toThrow(/2026-12/);
+      baustelle: "KL", akteur: "Proprietaire" });
+    expect(r.lohnMonatZu).toBe("2026-12");
   });
 
   it("DÉFAUT · et quand c'est le mois de FIN qui est clos", async () => {
     schliesse("2027-01");
-    await expect(lnManagementRepository.boxManuellZuordnen({ tag: JAHRESWECHSEL, bi: 0,
+    const r = await lnManagementRepository.boxManuellZuordnen({ tag: JAHRESWECHSEL, bi: 0,
       von: "2026-12-29", bis: "2027-01-04", vonD: 0, bisD: 6, tage: [0, 1, 2, 3, 4, 5, 6],
-      baustelle: "KL", akteur: "Wilfrid" })).rejects.toThrow(/2027-01/);
+      baustelle: "KL", akteur: "Proprietaire" });
+    expect(r.lohnMonatZu).toBe("2027-01");
   });
 
   it("DÉFAUT · zeitraumAlleZuordnen aussi", async () => {
     schliesse("2027-01");
-    await expect(lnManagementRepository.zeitraumAlleZuordnen({ tag: JAHRESWECHSEL,
+    const r = await lnManagementRepository.zeitraumAlleZuordnen({ tag: JAHRESWECHSEL,
       von: "2026-12-29", bis: "2027-01-04",
       boxRecs: [{ key: `${JAHRESWECHSEL}|0|box`, rec: { typ: "manuell", bestaetigt: true } }],
-      baustellen: ["KL"], anzahlTage: 7, akteur: "Wilfrid" })).rejects.toThrow(/2027-01/);
-    expect(MEM[LN_KEY]).toBeUndefined();
+      baustellen: ["KL"], anzahlTage: 7, akteur: "Proprietaire" });
+    expect(r.lohnMonatZu).toBe("2027-01");
   });
 
   it("SAIN · un mois ouvert laisse tout passer", async () => {
     MEM[LN_KEY] = { [`${SEPT}|2|3`]: { st: "hochgeladen", fileId: "f1" } };
     const r = await lnManagementRepository.akzeptieren({ key: `${SEPT}|2|3`,
-      rec: MEM[LN_KEY][`${SEPT}|2|3`], akteur: "Wilfrid", baustelle: "KL", wer: "Sakra" });
+      rec: MEM[LN_KEY][`${SEPT}|2|3`], akteur: "Proprietaire", baustelle: "KL", wer: "Sakra" });
     expect(r.rec.st).toBe("geprueft");
   });
 
   it("SAIN · le doute ne refuse jamais : clé illisible, mois absent", async () => {
     schliesse("2026-09");
     const r = await lnManagementRepository.akzeptieren({ key: "kaputt",
-      rec: { st: "hochgeladen" }, akteur: "Wilfrid", baustelle: "KL", wer: "Sakra" });
+      rec: { st: "hochgeladen" }, akteur: "Proprietaire", baustelle: "KL", wer: "Sakra" });
     expect(r.rec.st).toBe("geprueft");
   });
 });
@@ -141,11 +152,20 @@ describe("S159-2 · le compteur de refus se lit au magasin", () => {
     MEM[LN_KEY] = { [KEY]: { st: "abgelehnt", grundId: "unleserlich", note: "",
       anzahlAblehnungen: 2, fileId: "f1" } };
     // L'écran, lui, parle encore de l'état d'AVANT le premier refus.
-    const r = await lnManagementRepository.ablehnen({ key: KEY,
+    // REV-LN 1111 · P062-1 (réécrit aussi strict) : un écran périmé ne juge plus
+    // du tout — « Inzwischen entschieden » — et le compte stocké reste 2 (avant
+    // le S159-2 : 1 ; entre S159-2 et P062-1 : un 3ᵉ refus fondé sur un écran
+    // qui n'avait pas vu les deux premiers).
+    await expect(lnManagementRepository.ablehnen({ key: KEY,
       rec: { st: "hochgeladen", fileId: "f1" },
-      grundId: "falsche_baustelle", note: "", akteur: "Wilfrid",
+      grundId: "falsche_baustelle", note: "", akteur: "Proprietaire",
+      baustelle: "KL", wer: "Sakra", maId: null, sprache: "de" })).rejects.toThrow(/Inzwischen entschieden/);
+    expect(MEM[LN_KEY][KEY].anzahlAblehnungen).toBe(2);
+    expect(MEM[LN_KEY][KEY].grundId).toBe("unleserlich");
+    // L'écran RAFRAÎCHI, lui, compte bien le 3ᵉ refus et escalade.
+    const r = await lnManagementRepository.ablehnen({ key: KEY, rec: { ...MEM[LN_KEY][KEY] },
+      grundId: "falsche_baustelle", note: "", akteur: "Proprietaire",
       baustelle: "KL", wer: "Sakra", maId: null, sprache: "de" });
-    // MESURE : avant, 1 — et le seuil d'escalade repartait de zéro.
     expect(r.rec.anzahlAblehnungen).toBe(3);
     expect(r.eskalation).toBe(true);
     expect(LN_ESKALATION_SCHWELLE).toBe(2);
@@ -155,7 +175,7 @@ describe("S159-2 · le compteur de refus se lit au magasin", () => {
     const KEY = `${SEPT}|2|3`;
     MEM[LN_KEY] = { [KEY]: { st: "hochgeladen", fileId: "f1" } };
     const r = await lnManagementRepository.ablehnen({ key: KEY, rec: MEM[LN_KEY][KEY],
-      grundId: "unleserlich", note: "", akteur: "Wilfrid", baustelle: "KL",
+      grundId: "unleserlich", note: "", akteur: "Proprietaire", baustelle: "KL",
       wer: "Sakra", maId: null, sprache: "de" });
     expect(r.rec.anzahlAblehnungen).toBe(1);
     expect(r.eskalation).toBe(false);
@@ -166,7 +186,7 @@ describe("S159-4 · une box sans rattachement ne se réaffecte pas", () => {
   it("DÉFAUT · sans box rec confirmé, la porte refuse au lieu d'inventer", async () => {
     await expect(lnManagementRepository.boxNeuZuordnen({
       vonBoxKey: `${SEPT}|0|box`, zielBoxKey: `${SEPT}|1|box`, rec: null,
-      akteur: "Wilfrid", vonBaustelle: "A", zielBaustelle: "B" }))
+      akteur: "Proprietaire", vonBaustelle: "A", zielBaustelle: "B" }))
       .rejects.toThrow(/Leistungszeitraum/);
     expect(MEM[LN_KEY]).toBeUndefined();
   });
@@ -175,7 +195,7 @@ describe("S159-4 · une box sans rattachement ne se réaffecte pas", () => {
     await expect(lnManagementRepository.boxNeuZuordnen({
       vonBoxKey: `${SEPT}|0|box`, zielBoxKey: `${SEPT}|1|box`,
       rec: { typ: "manuell", bestaetigt: false, tage: [1, 2] },
-      akteur: "Wilfrid", vonBaustelle: "A", zielBaustelle: "B" }))
+      akteur: "Proprietaire", vonBaustelle: "A", zielBaustelle: "B" }))
       .rejects.toThrow(/Leistungszeitraum/);
   });
 
@@ -183,7 +203,7 @@ describe("S159-4 · une box sans rattachement ne se réaffecte pas", () => {
     const r = await lnManagementRepository.boxNeuZuordnen({
       vonBoxKey: `${SEPT}|0|box`, zielBoxKey: `${SEPT}|1|box`,
       rec: { typ: "manuell", bestaetigt: true, von: "2026-09-01", bis: "2026-09-03" },
-      akteur: "Wilfrid", vonBaustelle: "A", zielBaustelle: "B" });
+      akteur: "Proprietaire", vonBaustelle: "A", zielBaustelle: "B" });
     // MESURE : avant, `tage` était absent — et `boxDeckt` lit une absence
     // comme « couvre TOUS les jours ».
     expect(Array.isArray(r.rec.tage)).toBe(true);
@@ -194,7 +214,7 @@ describe("S159-4 · une box sans rattachement ne se réaffecte pas", () => {
     const r = await lnManagementRepository.boxNeuZuordnen({
       vonBoxKey: `${SEPT}|0|box`, zielBoxKey: `${SEPT}|1|box`,
       rec: { typ: "manuell", bestaetigt: true, tage: [1, 2, 3] },
-      akteur: "Wilfrid", vonBaustelle: "A", zielBaustelle: "B" });
+      akteur: "Proprietaire", vonBaustelle: "A", zielBaustelle: "B" });
     expect(r.rec.tage).toEqual([1, 2, 3]);
   });
 });
@@ -203,11 +223,11 @@ describe("S159-5 · dateiLoeschen part de l'état STOCKÉ", () => {
   it("DÉFAUT · un écran périmé n'efface pas les champs plus récents", async () => {
     const KEY = `${SEPT}|2|3`;
     MEM[LN_KEY] = { [KEY]: { st: "abgelehnt", fileId: "f-neu", fname: "neu.pdf",
-      anzahlAblehnungen: 2, pruefer: "Wilfrid", grundId: "unleserlich" } };
+      anzahlAblehnungen: 2, pruefer: "Proprietaire", grundId: "unleserlich" } };
     const r = await lnManagementRepository.dateiLoeschen({ key: KEY,
       // le rec de l'écran : vieux de deux décisions
       rec: { st: "hochgeladen", fileId: "f-alt", fname: "alt.pdf" },
-      akteur: "Wilfrid", baustelle: "KL", grund: "falsche Seite" });
+      akteur: "Proprietaire", baustelle: "KL", grund: "falsche Seite" });
     // MESURE : avant, st retombait à « hochgeladen », le compteur de refus
     // disparaissait, et la corbeille nommait le MAUVAIS fichier.
     expect(r.rec.st).toBe("abgelehnt");
@@ -220,7 +240,7 @@ describe("S159-5 · dateiLoeschen part de l'état STOCKÉ", () => {
     const KEY = `${SEPT}|2|4`;
     const r = await lnManagementRepository.dateiLoeschen({ key: KEY,
       rec: { st: "hochgeladen", fileId: "f-alt", fname: "alt.pdf" },
-      akteur: "Wilfrid", baustelle: "KL", grund: "falsche Seite" });
+      akteur: "Proprietaire", baustelle: "KL", grund: "falsche Seite" });
     expect(r.rec.dateiPapierkorb.fileId).toBe("f-alt");
   });
 });
@@ -229,7 +249,7 @@ describe("S159-6 · un Tankbeleg introuvable se dit", () => {
   it("DÉFAUT · sans magasin Kraftstoff, la porte refuse au lieu de rendre ok", async () => {
     const avant = (await verlaufListe()).length;
     await expect(lnManagementRepository.tankbelegDateiLoeschen({ belegId: "b-inconnu",
-      dateiId: "d1", akteur: "Wilfrid", grund: "doppelt" })).rejects.toThrow(/nicht gefunden/);
+      dateiId: "d1", akteur: "Proprietaire", grund: "doppelt" })).rejects.toThrow(/nicht gefunden/);
     // MESURE : avant, `datei_geloescht` partait au registre pour un retrait
     // qui n'a pas eu lieu.
     expect((await verlaufListe()).length).toBe(avant);
@@ -238,13 +258,13 @@ describe("S159-6 · un Tankbeleg introuvable se dit", () => {
   it("DÉFAUT · un belegId absent de la liste non plus", async () => {
     MEM["state:fuelreq"] = { belege: [{ id: "b-autre", dateiId: "d9" }] };
     await expect(lnManagementRepository.tankbelegDateiLoeschen({ belegId: "b-inconnu",
-      dateiId: "d1", akteur: "Wilfrid", grund: "doppelt" })).rejects.toThrow(/nicht gefunden/);
+      dateiId: "d1", akteur: "Proprietaire", grund: "doppelt" })).rejects.toThrow(/nicht gefunden/);
   });
 
   it("SAIN · le Beleg trouvé part à la corbeille, et le registre le dit", async () => {
     MEM["state:fuelreq"] = { belege: [{ id: "b1", dateiId: "d1", dateiName: "beleg.jpg" }] };
     const r = await lnManagementRepository.tankbelegDateiLoeschen({ belegId: "b1",
-      dateiId: "d1", akteur: "Wilfrid", grund: "doppelt erfasst" });
+      dateiId: "d1", akteur: "Proprietaire", grund: "doppelt erfasst" });
     expect(r).toEqual({ ok: true, papierkorb: true });
     expect(MEM["state:fuelreq"].belege[0].dateiId).toBeNull();
     expect(MEM["state:fuelreq"].belege[0].dateiPapierkorb.fileId).toBe("d1");
@@ -255,17 +275,17 @@ describe("S159-7 · la note explicative survit à la libération", () => {
   it("DÉFAUT · la note du §94 n'est pas remplacée par « Freigegeben »", async () => {
     MEM[TANKBELEG_ZUORDNUNG_KEY] = { b1: { baustelleKey: "k1", baustelle: "KL",
       note: "Automatisch: gleiche A-Nummer, gleicher Tag", automatisch: true, status: "vorschlag" } };
-    const rec = await lnManagementRepository.tankbelegZuordnungFreigeben({ belegId: "b1", akteur: "Wilfrid" });
+    const rec = await lnManagementRepository.tankbelegZuordnungFreigeben({ belegId: "b1", akteur: "Proprietaire" });
     expect(rec.status).toBe("freigegeben");
     expect(rec.note).toBe("Automatisch: gleiche A-Nummer, gleicher Tag");
     expect(rec.noteVorher).toBe("Automatisch: gleiche A-Nummer, gleicher Tag");
-    expect(rec.freigegebenVon).toBe("Wilfrid");
+    expect(rec.freigegebenVon).toBe("Proprietaire");
   });
 
   it("SAIN · sans note d'avant, rien n'est inventé", async () => {
     MEM[TANKBELEG_ZUORDNUNG_KEY] = { b2: { baustelleKey: "k1", baustelle: "KL",
       automatisch: true, status: "vorschlag" } };
-    const rec = await lnManagementRepository.tankbelegZuordnungFreigeben({ belegId: "b2", akteur: "Wilfrid" });
+    const rec = await lnManagementRepository.tankbelegZuordnungFreigeben({ belegId: "b2", akteur: "Proprietaire" });
     expect(rec.noteVorher).toBeUndefined();
     expect(rec.status).toBe("freigegeben");
   });

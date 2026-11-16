@@ -170,7 +170,7 @@ function main() {
   const total = bilan.reduce((a, b) => a + b.dauer, 0);
   console.log(`\nCOURSE FINIE — ${bilan.length} jours joués, ${Math.round(total / 60)} min.`);
   console.log("Le registre ne le sait pas encore. Ensuite, et dans cet ordre :");
-  console.log("  TZ=Europe/Berlin npx vitest run src/__tests__/gate-sweep.test.js");
+  console.log("  ERZEUGEN=1 TZ=Europe/Berlin npx vitest run src/__tests__/gate-sweep.test.js");
   return 0;
 }
 

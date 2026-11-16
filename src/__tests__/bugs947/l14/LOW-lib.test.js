@@ -141,7 +141,7 @@ describe("S063-4 — les DEUX numeros sont confrontes au registre", () => {
 describe("S076-3 — une source muette n'affirme plus un blocage", () => {
   const PERSON = { art: "person", id: "ma-1", name: "Theo Muster" };
   const JETZT = new Date("2026-10-01T08:00:00Z");
-  const TYP = { id: "typ-1", name: "Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true };
+  const TYP = { id: "typ-1", name: "G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true };
 
   const dok = (quellen) => (pflichtenFuer({ objekt: PERSON, jetzt: JETZT, quellen }).pflichten || [])
     .find((p) => p.art === PFLICHT_ART.DOKUMENT) || null;

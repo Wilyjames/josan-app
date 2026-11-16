@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  30.09.2026 · PHASE E, MISSION E2 — UN AGRÉGATEUR, QUATRE ENTRÉES.
 //

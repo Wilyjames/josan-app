@@ -10,7 +10,7 @@
 //  vit maintenant dans le Datencenter, sur le MÊME sidecar
 //  (state:dateien_status) : les statuts déjà saisis restent valables.
 // ============================================================
-export { default as BaustellenPostfach } from "./components/BaustellenPostfach.jsx";
+// 26.10.2026 · P20 : BaustellenPostfach non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 // 29.09.2026 · F4 — L'APERÇU D'UN DOCUMENT QUI SORT DE LA MAISON.
 // Le document vit dans le Postfach (F4 : « jamais dans un stockage
 // parallèle ») ; son écran vit donc ici, avec lui. Il ne se branche nulle part

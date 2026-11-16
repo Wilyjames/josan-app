@@ -28,7 +28,7 @@ const WOERTER = {
   personen: ["Alain Nguemnang"], funktionen: ["SA", "BÜP"],
 };
 const JETZT = "2026-10-07T09:00:00.000Z";
-const AKTEUR = { name: "Wilfrid Nya", rolle: "chefin" };
+const AKTEUR = { name: "Proprietaire", rolle: "chefin" };
 const lire = (t) => lesen(t, { woerter: WOERTER, jetzt: new Date(JETZT) });
 
 /** Un appareil de banc : une mémoire, et rien d'autre. */
@@ -53,6 +53,8 @@ const tuerenMit = (namen, { faellt = null } = {}) => {
       return { id: `${n}-1` };
     };
   }
+  //  AUDIT-2 S3 : l'hôte traduit le nom en adresse ; sans elle, l'étape se refuse.
+  t.empfaengerFuer = async (name) => (name === "Alain Nguemnang" ? "ma:m1" : null);
   return { tueren: t, rufe };
 };
 
@@ -125,6 +127,7 @@ describe("UNITÉ · ② la boucle fermée : la trace porte la tâche résolue", 
     const tueren = {
       [TUER.SENDE]: async () => ({ id: "m-1" }),
       [TUER.LOG]: async (e) => { spuren.push(e); },
+      empfaengerFuer: async (name) => (name === "Alain Nguemnang" ? "ma:m1" : null),   // AUDIT-2 S3
     };
     const lauf = await auftragAusfuehren(r.auftrag, {
       akteur: AKTEUR, tueren, speicher: speicher(), frage: "Erinnere …", aufgabe: "todo-42", jetzt: JETZT,
@@ -133,7 +136,7 @@ describe("UNITÉ · ② la boucle fermée : la trace porte la tâche résolue", 
     const letzte = spuren[spuren.length - 1];
     expect(letzte.ref.aufgabe).toBe("todo-42");
     expect(letzte.ref.auftrag).toBe(lauf.auftragId);
-    expect(letzte.akteur).toBe("Wilfrid Nya");
+    expect(letzte.akteur).toBe("Proprietaire");
   });
 
   it("sans porte de journal, l'ordre passe mais la trace est dite absente", async () => {

@@ -72,7 +72,7 @@ describe("① planSchreiben — un jour d'un mois clos ne reçoit personne", () 
     expect(r.ok).toBe(true);
     expect(w.blocks[0].pers[0].perDay[1]).toMatchObject({ gemeldet: "Alain Nguemnang", maId: "m1" });
     expect(spuren.log.length).toBe(1);
-    expect(spuren.sende.length).toBe(1);
+    expect(spuren.sende.length).toBe(0);   // AUDIT-2 S1 : planification silencieuse jusqu'à « Plan senden »
   });
 });
 

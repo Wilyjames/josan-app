@@ -1,0 +1,106 @@
+/* B3 (C.rel-css) — feuille ÉCRITE À LA MAIN, pour ce que la palette MA (src/styles/ma-app.js, fichier fabriqué) ne dit pas.
+   Jetons seulement : échelle --sp-*, --mx-ziel, --mx-fs-* ; aucun px (les bornes de @media sont admises). */
+/* héros Material en 2×2 sous 390 px, titre de Übergabe qui passe à la ligne */
+@media (max-width:389px){.maapp .mx-mth .mx-hst.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:359px){.maapp .mx-hst.c3 button{padding-left:calc(var(--sp-1) * 1.5);padding-right:calc(var(--sp-1) * 1.5)}.maapp .mx-hst.c3 b{font-size:var(--mx-fs-xl)}}
+/* héros Material : les 4 tuiles tiennent sans coupe (« 4 offene Positionen » en 2 lignes, comme material.png) — 11, pas 12 ; jamais de césure */
+.maapp .mx-mth .mx-hst small{font-size:var(--mx-fs-3xs);overflow-wrap:break-word;hyphens:none}
+/* FIX-TANK 08.11 (R3) : au mot, jamais au milieu (« bes|tätigen » à 320 avec anywhere) ; un mot trop long seul casse encore (break-word) */
+.maapp .mx-sec-h.mx-wrap h3{white-space:normal;flex:1 1 auto;min-width:0;overflow-wrap:break-word;hyphens:manual}
+/* fx90 : « Meine Anfragen » 320–480 px — le titre finit par « … » au lieu d'être coupé net */
+.maapp .mx-tkc .mx-l1 b{text-overflow:ellipsis}
+/* Material au bureau (dk-material.png) : « Noch bei mir » tient « Kommunikation · 1 Stück » et « BS-014 · seit 02.11. » sur une ligne */
+@media (min-width:1024px){.maapp .mx-mtc{gap:calc(var(--sp-2) + var(--sp-1) / 2)}.maapp .mx-mtc-m{column-gap:var(--sp-2)}.maapp .mx-mtc .mx-tx small{letter-spacing:-.012em}}
+/* M20 : zone de clic invisible --mx-ziel pour le lien « Kraftstoff » (le visuel ne bouge pas) */
+.maapp .mx-lead b[role=button]{position:relative;cursor:pointer;white-space:nowrap}
+/* APRÈS-A 08.11 : sous ~375 px, le lien se coupait sur deux lignes (fragments de 38 et 29 px) et sa zone ::after se calait sur une boîte disloquée (287 × 35 à 360). Insécable : le mot passe entier à la ligne, la zone reste 61 × 44. À 390 et au bureau il tient déjà sur une ligne, rien ne bouge. */
+.maapp .mx-lead b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+/* Schließen-Knopf der B3-Feuilles : Zielgröße --mx-ziel (44), nicht 34 */
+.maapp .mx-sh-h .mx-x.mxb3-x{width:var(--mx-ziel);height:var(--mx-ziel)}
+/* B3-2 / B3-5 : unter 380 px nimmt der Titel der Anfrage-Karte die ganze Zeile, die Pille geht darunter ; Umbruch nur an Wortgrenzen (kein Bruch mitten im Wort) */
+@media (max-width:379px){.maapp .mx-tkc .mx-l1{flex-wrap:wrap;align-items:flex-start}.maapp .mx-tkc .mx-l1 b{flex:1 1 100%;white-space:normal;text-overflow:clip;overflow-wrap:break-word}}
+/* B3-6 : der Einzel-QR-Code (« M-2R8T5Z-007 ») hat die Einheitsnummer in einer eigenen Zeile, statt aus der Kachel zu treten ; die gewöhnlichen Codes bleiben eine Zeile */
+.maapp .mx-mtc-q small>span{display:block}
+/* R5 : « Chat Kraftstoff » (Fuß der Konto-Feuille) bleibt eine Zeile ; die zwei Knöpfe teilen sich die Breite zu gleichen Teilen */
+.maapp .mx-sh-f:has(>.mx-btn[data-a="chatOpen"]){display:grid;grid-template-columns:1fr 1fr}
+.maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]{white-space:nowrap;min-width:0;padding-inline:var(--sp-2)}
+/* HOTFIX 11.11 (Proprietaire, capture 14:33) : seul dans le pied (Anfrage abgelehnt ou sans Beleg ouvert, donc sans « Beleg senden »), « Nachrichten zum Tankbeleg » restait dans UNE des deux colonnes de la grille R5 et son texte sans retour débordait des deux côtés du bouton. Seul, il prend toute la largeur et peut passer à la ligne. */
+.maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]:only-child{grid-column:1/-1;white-space:normal}
+/* FIX-TANK 08.11 : le pied de tkDet (« Nachrichten zum Tankbeleg » + « Beleg senden ») ne tient pas sur deux colonnes sous 1024 px
+   (texte de 204 px dans 173 à 390, déborde de 320 à 480) : les deux boutons s'empilent, pleine largeur, l'action d'abord (comme .mx-sh-f.stk) */
+@media (max-width:1023px){.maapp .mx-sh-f:has(>.mx-btn[data-a="tkBeleg"]){display:flex;flex-direction:column-reverse}.maapp .mx-sh-f:has(>.mx-btn[data-a="tkBeleg"])>.mx-btn{width:100%;flex:none}}
+/* R3 : unter 380 px geht die Pille unter den Titel (Mein Verlauf), der Titel nimmt die ganze Breite ; keine Silbentrennung in der Übergabe-Karte (« Einsatzbe-/reit ») */
+@media (max-width:379px){.maapp #mt-verl .mx-row{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp-3);align-items:start}.maapp #mt-verl .mx-row .mx-ri{grid-row:1 / span 2}.maapp #mt-verl .mx-row .mx-mst{grid-column:2;justify-self:start;margin-top:var(--sp-1)}}
+@media (max-width:399px){.maapp .mx-mtu-g{grid-template-columns:1fr 1fr}.maapp .mx-mtu-g :is(small,b){hyphens:none;overflow-wrap:break-word}}
+/* B3-6 : die Codes der Kachel (« M-9P3W1X », 8 Zeichen) sind enger gesetzt und treten nicht aus den 76 px aus */
+.maapp .mx-mtc-q{padding-inline:var(--sp-1)}
+.maapp .mx-mtc-q small{letter-spacing:-.03em}
+/* FIX-TANK 08.11 (n°8) : feuille palette du Beleg — une ligne par fichier, nom et « entfernen » côte à côte */
+.maapp .mx-nk-sum>.mxb3-datei{flex-direction:row;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.maapp .mx-nk-sum>.mxb3-datei b{min-width:0;overflow-wrap:anywhere}
+.maapp .mx-sh-b .mx-fld input,.maapp .mx-sh-b .mx-fld textarea{width:100%;min-width:0;box-sizing:border-box}
+/* FIX-TANK 08.11 (n°9) : l'assistant KraftstoffAnfrage dans la feuille palette — sa peau, jetons palette seulement */
+.maapp .mxb3-nk .kfs{background:none;box-shadow:none;border:0;padding:0;color:var(--tinte)}
+.maapp .mxb3-nk .kfs-head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-1);background:none;border:0;box-shadow:none;padding:0}
+.maapp .mxb3-nk .kfs-dot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);background:none;border:0;box-shadow:none;color:var(--tx-muted);font-size:var(--mx-fs-xxs);font-weight:var(--fw-text);min-width:0}
+.maapp .mxb3-nk .kfs-dot i{width:calc(var(--sp-5) + var(--sp-1) / 2);height:calc(var(--sp-5) + var(--sp-1) / 2);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:var(--mx-fs-sm);background:var(--grund);box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);color:var(--tinte)}
+.maapp .mxb3-nk .kfs-dot.on{color:var(--tinte)}
+.maapp .mxb3-nk .kfs-dot.on i{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
+.maapp .mxb3-nk .kfs-dot.done i{background:var(--st-ok);color:var(--mx-auf-nacht);box-shadow:none}
+.maapp .mxb3-nk .kfs-bar{display:none}
+.maapp .mxb3-nk .kfs-body{background:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.maapp .mxb3-nk .kfs-t{font-size:var(--mx-fs-lg);font-weight:var(--mx-fw-stark);color:var(--tinte);margin:var(--sp-1) 0 0}
+.maapp .mxb3-nk .lbl{display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--mx-fs-md);color:var(--tx-muted);font-weight:500}
+.maapp .mxb3-nk .inp{width:100%;min-width:0;box-sizing:border-box;min-height:var(--mx-ziel);border-radius:var(--sp-3);border:0;box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);padding:0 var(--sp-3);font-size:var(--mx-fs-lg);color:var(--tinte);background:var(--flaeche)}
+.maapp .mxb3-nk .inp:focus{outline:none;box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--mx-gold)}
+.maapp .mxb3-nk .hint{color:var(--tx-muted);font-size:var(--mx-fs-sm);background:none;border:0;padding:0}
+.maapp .mxb3-nk .kfs-opt,.maapp .mxb3-nk .kfs-opts button{border-radius:var(--sp-3);background:var(--flaeche);border:0;box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);color:var(--tinte)}
+.maapp .mxb3-nk .kfs-opt.on,.maapp .mxb3-nk .kfs-opts button.on{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--mx-gold);background:var(--mx-hover)}
+.maapp .mxb3-nk .btn-prim{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--mx-gold);color:var(--auf-akzent);font-weight:var(--fw-text);font-size:var(--mx-fs-lg)}.maapp .mxb3-nk .btn-prim:disabled{opacity:.6;cursor:not-allowed;box-shadow:none;transform:none}/* HOTFIX TANK 13.11 : « Weiter › » fermé sous le refus (B) doit en avoir l'air */
+.maapp .mxb3-nk .btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:var(--sp-3);border:0;background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);color:var(--tinte);font-weight:var(--fw-text)}
+.maapp .mxb3-nk .linkbtn{color:var(--mx-gold-tief);font-weight:var(--fw-text);background:none;border:0}
+.maapp .mxb3-nk .kfs-nav{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-3);padding:0;background:none;border:0;position:static}
+.maapp .mxb3-nk .kfs-recap,.maapp .mxb3-nk .kfs-list{border-radius:var(--sp-4);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);border:0}
+.maapp .mxb3-nk .errbox{border-radius:var(--sp-3);background:var(--st-gefahr-fl);color:var(--st-gefahr);border:0}
+.maapp .mx-sh-b .mx-file .mx-tx b,.maapp .mx-sh-b .mx-file .mx-tx small{display:block}
+.maapp .mx-sh-b .mx-file .mx-tx small{color:var(--tx-muted)}
+.maapp .mxb3-nk .kfs-motive{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.maapp .mxb3-nk .kfs-motiv{min-height:var(--mx-ziel);padding:0 var(--sp-4);border-radius:999em;border:0;background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) * .375) var(--linie);font-size:var(--mx-fs-md);font-weight:500;color:var(--tinte)}
+.maapp .mxb3-nk .kfs-motiv.on{box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--mx-gold);background:var(--mx-hover)}
+.maapp .mxb3-nk .kfs-motive-t{font-size:var(--mx-fs-sm);font-weight:var(--mx-fw-stark);color:var(--tx-muted);letter-spacing:.06em;text-transform:uppercase}
+.maapp .mxb3-nk .kfs-list{display:flex;flex-direction:column;overflow:hidden}
+.maapp .mxb3-nk .kfs-schicht{display:flex;gap:var(--sp-3);align-items:flex-start;width:100%;text-align:left;padding:var(--sp-3);background:none;border:0;color:var(--tinte)}
+.maapp .mxb3-nk .kfs-schicht+.kfs-schicht{border-top:calc(var(--sp-1) / 4) solid var(--linie-weich)}
+.maapp .mxb3-nk .kfs-schicht.on{background:var(--mx-hover);box-shadow:inset calc(var(--sp-1) * .75) 0 0 var(--mx-gold)}
+.maapp .mxb3-nk .kfs-heute{border-radius:var(--sp-4);background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);border:0}
+/* FIX-TANK 08.11 (n°42) : « ✗ Ablehnen » de l'Übergabe en rouge pâle (material.png), au repos comme inerte — la classe était « no »,
+   que la palette ne connaît pas (.mx-mtu-a .mx-no) : le bouton restait gris neutre */
+.maapp .mx-mtu-a .mx-btn.mx-no{color:var(--st-gefahr);background:var(--st-gefahr-fl);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--st-gefahr) 35%,transparent)}
+/* FIX-TANK 08.11 : le même rouge pâle pour « Ja, komplett ablehnen » au pied de la feuille Übergabe (MaterialBlattUebergabe) */
+.maapp .mx-sh-f .mx-btn.mx-no{color:var(--st-gefahr);background:var(--st-gefahr-fl);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--st-gefahr) 35%,transparent)}
+/* FIX-TANK 08.11 (n°17) : MaterialMaBereich — l'icône au trait (secIkone) remplace 📦 / 📷 ; dans le sur-titre « Mein Material » elle reste en ligne */
+.maapp .ma-mat-eyebrow{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.maapp .ma-mat-eyebrow .sec-ic{display:inline-flex;width:auto;height:auto;background:none;box-shadow:none;margin:0}
+/* 09.11 MA-DESIGN-2c (Proprietaire en prod : « où sont les finitions ? ») — « Neue Kraftstoff-Anfrage », étape ① :
+   · le cadre d'aide « Keine anstehende Schicht gefunden … » : marge intérieure, rien de coupé (la liste rogne : overflow) ;
+   · la carte « Schicht » : l'icône dans sa tuile à gauche, titre et ligne alignés à gauche, toute la largeur ;
+   · les quatre motifs hors plan : une grille de deux colonnes égales, libellé centré. */
+.maapp .mxb3-nk .kfs-list>.hint{padding:var(--sp-3) var(--sp-4);line-height:1.45;color:var(--tx-muted)}
+.maapp .mxb3-nk .kfs-list>.hint .fns{margin-top:var(--sp-2);color:var(--tx-body);font-size:var(--mx-fs-sm);font-weight:400;line-height:1.45}
+.maapp .mxb3-nk .kfs-opts{display:grid;grid-template-columns:minmax(0,1fr)}
+.maapp .mxb3-nk .kfs-opts .kfs-opt{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:var(--sp-3);row-gap:calc(var(--sp-1) / 2);align-items:center;justify-items:start;text-align:start;width:100%;min-height:var(--mx-ziel);padding:var(--sp-3) var(--sp-4)}
+.maapp .mxb3-nk .kfs-opts .kfs-opt>:first-child{grid-row:1 / span 2;display:grid;place-items:center;width:calc(var(--sp-7) + var(--sp-1));height:calc(var(--sp-7) + var(--sp-1));border-radius:var(--sp-3);background:var(--mx-hover);color:var(--mx-gold-tief)}
+.maapp .mxb3-nk .kfs-opts .kfs-opt>b{font-size:var(--mx-fs-md)}
+.maapp .mxb3-nk .kfs-opts .kfs-opt>span{text-align:start;font-size:var(--mx-fs-sm);line-height:1.35}
+.maapp .mxb3-nk .kfs-motive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.maapp .mxb3-nk .kfs-motive-t{grid-column:1 / -1}
+.maapp .mxb3-nk .kfs-motiv{width:100%;justify-content:center;text-align:center}
+/* 09.11 MA-DESIGN-2c (Proprietaire en prod) — Material, « Noch bei mir (0) » : un état vide soigné (tuile, phrase, geste). */
+.maapp .mxb3-leer{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-1) var(--sp-4) var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--sp-4);background:var(--grund);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie-weich)}
+.maapp .mxb3-leer .mx-tic{flex:none;display:grid;place-items:center;width:calc(var(--sp-7) + var(--sp-1));height:calc(var(--sp-7) + var(--sp-1));border-radius:var(--sp-3);background:var(--mx-hover);color:var(--mx-gold-tief)}
+.maapp .mxb3-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
+.maapp .mxb3-leer-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .mxb3-leer-t small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.4}
+/* MOD-MAB3 11.11 : le même lien « Kraftstoff » au pied de la feuille Konto (.mx-nk-h) mesurait 63 × 16 — même zone invisible --mx-ziel que dans .mx-lead (M20), règle à part pour ne pas toucher celle-là */
+.maapp .mx-nk-h b[role=button]{position:relative;cursor:pointer;white-space:nowrap}
+.maapp .mx-nk-h b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}

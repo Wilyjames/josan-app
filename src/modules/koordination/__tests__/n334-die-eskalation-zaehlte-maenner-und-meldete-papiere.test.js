@@ -67,7 +67,7 @@ const MITARBEITER = Array.from({ length: 69 }, (_, i) => ({
 const DOKUMENTE = [{
   id: "d-unklar", mitarbeiterId: "ma-68", typId: "t-arb",
   ablaufAm: "2028-12-31", createdAt: "2026-08-22T09:11:00.000Z",
-  pruefung: { status: "unklar", von: "wilfried_r@yahoo.fr" },
+  pruefung: { status: "unklar", von: "ma-4@example.invalid" },
 }];
 
 describe("n°334 — l'escalade nomme des hommes, pas des papiers périmés", () => {
@@ -171,7 +171,7 @@ describe("n°334 — l'escalade nomme des hommes, pas des papiers périmés", ()
     const geprueft = (typId) => ({
       id: "d-" + typId, mitarbeiterId: "ma-0", typId,
       ablaufAm: "2028-12-31", createdAt: "2026-08-22T09:12:00.000Z",
-      pruefung: { status: "geprueft", von: "wilfried_r@yahoo.fr" },
+      pruefung: { status: "geprueft", von: "ma-4@example.invalid" },
     });
     const docs = [...DOKUMENTE, ...["t-bahn", "t-fit", "t-auf", "t-arb", "t-psy"].map(geprueft)];
     const npl = nichtPlanbar(MITARBEITER, docs, TYPEN, {}, HEUTE, STAMM);
@@ -200,7 +200,7 @@ describe("n°334 — l'escalade nomme des hommes, pas des papiers périmés", ()
     const docs = ["t-bahn", "t-fit", "t-auf", "t-arb", "t-psy"].map(deposeNonControle);
     expect(dokumentPruefung(docs[0])).toBe("ungeprueft");
     expect(istVoraussetzung(TYPEN[0])).toBe(true);
-    const p = maPlanbar(docs, TYPEN, [], HEUTE, STAMM);
+    const p = maPlanbar(docs, TYPEN, ["100 SI"], HEUTE, STAMM);   // restes 2 A (10.11.2026) : sans fonction = Helfer (Bahnarzt / Psycho non dus) — les cinq se mesurent sur un Sipo
     expect(p.planbar).toBe(false);
     expect(p.gruende).toHaveLength(5);
     expect(p.gruende.every((g) => g.pruef === "ungeprueft")).toBe(true);

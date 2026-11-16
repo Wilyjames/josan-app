@@ -2,14 +2,14 @@
 //  S46 — « DAS AUTO GEHT, DIE LEITER BLEIBT », LE RÉSIDU RENDU LE MATIN :
 //  LA « 1 DEMANDE DE VÉHICULE » N'ÉTAIT RATTACHABLE À AUCUN VÉHICULE.
 //
-//  LE TERRAIN : « Mer. 23.09, 10:15 — Wilfrid supprime P-FZ-HAN-JS-412. La
+//  LE TERRAIN : « Mer. 23.09, 10:15 — Proprietaire supprime P-FZ-HAN-JS-412. La
 //  boîte NOMME sa cible en clair et annonce CE QUE LA SUPPRESSION EMPORTE :
 //  1 protocole, 2 documents, 1 DEMANDE DE VÉHICULE OUVERTE. » Puis : « la
 //  cascade tourne : protocoles, documents et `fahrzeugAnfragen` du véhicule
 //  partent avec lui, AUCUN ORPHELIN. » Signature d'échec : « `protokolle`,
 //  `dokumente` ou `fahrzeugAnfragen` restent orphelins ».
 //
-//  CE QUI EMPÊCHAIT (46.fix.json, `offen` ①, question laissée à Wilfrid) :
+//  CE QUI EMPÊCHAIT (46.fix.json, `offen` ①, question laissée à Proprietaire) :
 //  une Fahrzeug-Anfrage s'écrivait `{ id, maId, maName, grund, status,
 //  createdAt }` — ZÉRO `fahrzeugId`. C'était la demande d'UN véhicule en
 //  général, jamais d'un véhicule donné : la boîte annonçait 2 postes sur 3 et
@@ -62,7 +62,7 @@ beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, kopie());
 });
 
@@ -102,10 +102,13 @@ describe("S46 · LA BOÎTE ANNONCE LA DEMANDE — dans SA phrase, jamais dans ce
     const u = fahrzeugKaskadeUmfang(S, "FZ-412");
     expect(u.protokolle).toBe(1);
     expect(u.dokumente).toBe(2);
-    expect(u.ereignisse).toBe(1);
+    // F1-2 (06.11.2026, audit-kosten) : l'argent (Kfz-Kosten, polices, Ereignisse chiffres) reste, le vehicule est archive.
+    expect(u.ereignisse).toBe(0);
+    expect(u.kostenBleiben).toBe(1);
     expect(u.offeneAnfragen, "LE TROISIÈME POSTE, qui manquait").toBe(1);
     const texte = fahrzeugKaskadeText(u, (s) => s);
-    expect(texte).toContain("Mit gelöscht werden: 1 Protokoll, 2 Dokumente und 1 Ereignis.");
+    expect(texte).toContain("Mit gelöscht werden: 1 Protokoll und 2 Dokumente.");
+    expect(texte).toContain("1 Kosten-Posten bleibt in der Statistik; das Fahrzeug wird archiviert.");
     expect(texte).toContain("1 offene Fahrzeug-Anfrage");
     expect(texte, "et la boîte dit ce qui lui arrive VRAIMENT")
       .toContain("wird mit dem Grund „Fahrzeug entfernt“ geschlossen.");
@@ -146,7 +149,7 @@ describe("S46 · LA CASCADE — fermée et nommée, jamais orpheline", () => {
   it("⑨ LE CŒUR : la suppression ferme la demande visée, avec son motif, et coupe le lien mort", async () => {
     const a = await fuhrparkRepository.fahrzeugAnfrageStellen({ maId: "P-MA-BRAUN",
       maName: "P-Kai Braun", grund: "Ersatz für den Crafter", fahrzeugId: "FZ-412" });
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.loeschen("FZ-412", "Proprietaire", { grund: "Banc: geprüfte Löschung" });
     const u = await uebersicht();
     const nach = u.fahrzeugAnfragen.find((x) => x.id === a.id);
     expect(nach, "la demande EXISTE encore — on ne détruit pas le cri d'un homme").toBeTruthy();
@@ -162,7 +165,7 @@ describe("S46 · LA CASCADE — fermée et nommée, jamais orpheline", () => {
       maName: "P-Zwei", grund: "Brauche ein Auto für Montag" });
     const nachbar = await fuhrparkRepository.fahrzeugAnfrageStellen({ maId: "P-MA-3",
       maName: "P-Drei", grund: "Für den Ersatzwagen", fahrzeugId: "FZ-88" });
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.loeschen("FZ-412", "Proprietaire", { grund: "Banc: geprüfte Löschung" });
     const A = (await uebersicht()).fahrzeugAnfragen;
     expect(A.find((x) => x.id === frei.id).status).toBe("offen");
     expect(A.find((x) => x.id === nachbar.id).status).toBe("offen");
@@ -172,7 +175,7 @@ describe("S46 · LA CASCADE — fermée et nommée, jamais orpheline", () => {
   it("⑪ la fermeture laisse sa ligne, et elle SIGNE (n°158 / n°129)", async () => {
     await fuhrparkRepository.fahrzeugAnfrageStellen({ maId: "P-MA-BRAUN", maName: "P-Kai Braun",
       grund: "Ersatz für den Crafter", fahrzeugId: "FZ-412" });
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.loeschen("FZ-412", "Proprietaire", { grund: "Banc: geprüfte Löschung" });
     const log = await verlaufListe();
     const zu = log.find((l) => l.aktion === "fahrzeug_anfrage_erledigt");
     expect(zu, "clore la demande d'un homme est une décision : elle se relit").toBeTruthy();
@@ -180,13 +183,13 @@ describe("S46 · LA CASCADE — fermée et nommée, jamais orpheline", () => {
     expect(zu.nachher).toBe("erledigt");
     expect(zu.grund).toBe(FZ_ANFRAGE_FAHRZEUG_ENTFERNT);
     expect(zu.details.kennzeichen).toBe("P-FZ-HAN-JS-412");
-    expect(zu.akteur, "et l'auteur de la suppression signe aussi la fermeture").toBe("Wilfrid");
+    expect(zu.akteur, "et l'auteur de la suppression signe aussi la fermeture").toBe("Proprietaire");
   });
 
   it("⑫ l'homme est PRÉVENU — il n'attend pas une réponse qui ne viendra jamais", async () => {
     await fuhrparkRepository.fahrzeugAnfrageStellen({ maId: "P-MA-BRAUN", maName: "P-Kai Braun",
       grund: "Ersatz für den Crafter", fahrzeugId: "FZ-412" });
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.loeschen("FZ-412", "Proprietaire", { grund: "Banc: geprüfte Löschung" });
     const beimMa = await notificationsRepository.list({ art: "ma", id: "P-MA-BRAUN" });
     const n = beimMa.filter((x) => x.typ === "fz_anfrage" && /beantwortet/i.test(x.titel || ""));
     expect(n, "1 réponse, et une seule").toHaveLength(1);
@@ -198,7 +201,7 @@ describe("S46 · LA CASCADE — fermée et nommée, jamais orpheline", () => {
     await fuhrparkRepository.fahrzeugAnfrageStellen({ maId: "P-MA-BRAUN", maName: "P-Kai Braun",
       grund: "Ersatz für den Crafter", fahrzeugId: "FZ-412" });
     const angekuendigt = fahrzeugKaskadeUmfang(await uebersicht(), "FZ-412");
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.loeschen("FZ-412", "Proprietaire", { grund: "Banc: geprüfte Löschung" });
     const g = ((await verlaufListe()).find((l) => l.aktion === "fahrzeug_geloescht").details || {}).geloescht;
     for (const art of FAHRZEUG_KASKADE_ARTEN)
       expect(g[art.schluessel], art.schluessel).toBe(angekuendigt[art.schluessel]);
@@ -209,8 +212,8 @@ describe("S46 · LA CASCADE — fermée et nommée, jamais orpheline", () => {
   it("⑭ BORD ① DU SCÉNARIO — double clic sur « löschen » : une seule cascade, pas deux", async () => {
     const a = await fuhrparkRepository.fahrzeugAnfrageStellen({ maId: "P-MA-BRAUN",
       maName: "P-Kai Braun", grund: "Ersatz für den Crafter", fahrzeugId: "FZ-412" });
-    await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
-    const zweite = await fuhrparkRepository.loeschen("FZ-412", "Wilfrid", { grund: "Banc: geprüfte Löschung" });
+    await fuhrparkRepository.loeschen("FZ-412", "Proprietaire", { grund: "Banc: geprüfte Löschung" });
+    const zweite = await fuhrparkRepository.loeschen("FZ-412", "Proprietaire", { grund: "Banc: geprüfte Löschung" });
     expect(zweite.geloescht, "le second clic ne trouve plus rien à supprimer").toBe(false);
     const zeilen = (await verlaufListe()).filter((l) => l.aktion === "fahrzeug_anfrage_erledigt");
     expect(zeilen, "et il ne re-ferme pas une demande déjà close").toHaveLength(1);

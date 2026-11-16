@@ -1,0 +1,205 @@
+{
+ "rot": 0,
+ "out": [
+  {
+   "thema": "hell",
+   "sel": ".ter-text small (autrui)",
+   "k": 13.61
+  },
+  {
+   "thema": "hell",
+   "sel": ".ter-text small (auteur)",
+   "k": 8.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".ter-titel (autrui)",
+   "k": 13.61
+  },
+  {
+   "thema": "hell",
+   "sel": ".ter-titel (auteur)",
+   "k": 8.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".ter-abgesagt (autrui)",
+   "k": 6.84
+  },
+  {
+   "thema": "hell",
+   "sel": ".ter-abgesagt (auteur)",
+   "k": 6.84
+  },
+  {
+   "thema": "hell",
+   "sel": ".umf-hinweis (autrui)",
+   "k": 4.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".umf-hinweis (auteur)",
+   "k": 8.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".umf-zahl (autrui)",
+   "k": 8.18
+  },
+  {
+   "thema": "hell",
+   "sel": ".umf-zahl (auteur)",
+   "k": 8.18
+  },
+  {
+   "thema": "hell",
+   "sel": ".umf-fuss (autrui)",
+   "k": 4.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".umf-fuss (auteur)",
+   "k": 8.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".spr-dauer (autrui)",
+   "k": 13.61
+  },
+  {
+   "thema": "hell",
+   "sel": ".spr-dauer (auteur)",
+   "k": 8.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".cst-puce (autrui)",
+   "k": 7.43
+  },
+  {
+   "thema": "hell",
+   "sel": ".cst-puce (auteur)",
+   "k": 7.43
+  },
+  {
+   "thema": "hell",
+   "sel": ".spr-abgelaufen (autrui)",
+   "k": 13.61
+  },
+  {
+   "thema": "hell",
+   "sel": ".spr-abgelaufen (auteur)",
+   "k": 8.82
+  },
+  {
+   "thema": "hell",
+   "sel": ".bub-t > em (autrui)",
+   "k": 13.61
+  },
+  {
+   "thema": "hell",
+   "sel": ".bub-t > em (auteur)",
+   "k": 8.82
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".ter-text small (autrui)",
+   "k": 11.65
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".ter-text small (auteur)",
+   "k": 10.87
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".ter-titel (autrui)",
+   "k": 11.65
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".ter-titel (auteur)",
+   "k": 10.71
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".ter-abgesagt (autrui)",
+   "k": 7.63
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".ter-abgesagt (auteur)",
+   "k": 7.63
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".umf-hinweis (autrui)",
+   "k": 4.87
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".umf-hinweis (auteur)",
+   "k": 10.87
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".umf-zahl (autrui)",
+   "k": 7.2
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".umf-zahl (auteur)",
+   "k": 7.2
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".umf-fuss (autrui)",
+   "k": 4.87
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".umf-fuss (auteur)",
+   "k": 10.87
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".spr-dauer (autrui)",
+   "k": 11.65
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".spr-dauer (auteur)",
+   "k": 10.87
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".cst-puce (autrui)",
+   "k": 6.33
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".cst-puce (auteur)",
+   "k": 6.33
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".spr-abgelaufen (autrui)",
+   "k": 11.65
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".spr-abgelaufen (auteur)",
+   "k": 10.71
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".bub-t > em (autrui)",
+   "k": 11.65
+  },
+  {
+   "thema": "dunkel",
+   "sel": ".bub-t > em (auteur)",
+   "k": 10.71
+  }
+ ]
+}

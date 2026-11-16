@@ -149,11 +149,13 @@ describe("S30 ⑫ — la porte qui DONNE l'accord juge le rôle que l'écran lui
     for (const r of zustaendigFuer("vorschuss"))
       expect(satz, `l'Abteilung « ${DROLE_LABEL[r]} » n'est pas nommée`).toContain(DROLE_LABEL[r]);
     expect(satz).toContain("Geschäftsführung");
-    expect(satz).toContain("Teamleiter");
+    expect(satz).toContain("Lohnbuchhaltung");          // 27.10.2026 — Inhaber §6.17 ① : GF et Lohn
+    expect(satz).not.toContain("Teamleiter");
   });
 
-  it("Lohnbuchhaltung et Verwaltung VOIENT le Vorschuss et ne le décident pas (n°96 : voir ≠ décider)", async () => {
-    for (const rolle of ["lohn", "verwaltung"]) {
+  // 27.10.2026 — Inhaber (§6.17 ①) : le Lohn décide désormais ; le Teamleiter VOIT.
+  it("Teamleiter et Verwaltung VOIENT le Vorschuss et ne le décident pas (voir ≠ décider)", async () => {
+    for (const rolle of ["teamleiter", "verwaltung"]) {
       const a = await vorschuss();
       expect(sichtbarTyp(rolle, "vorschuss"), "la visibilité n°96 a été retirée").toBe(true);
       const satz = await fange(() => repo.antragBearbeiten({ id: a.id, status: "genehmigt",
@@ -171,8 +173,8 @@ describe("S30 ⑫ — la porte qui DONNE l'accord juge le rôle que l'écran lui
     expect((await lies(a.id)).status).toBe("beantragt");
   });
 
-  it("Geschäftsführung, Teamleiter et Administrator accordent — et l'échéance du 15 se pose", async () => {
-    for (const rolle of ["chefin", "teamleiter", "master"]) {
+  it("Geschäftsführung, Lohn et Administrator accordent — et l'échéance du 15 se pose", async () => {
+    for (const rolle of ["chefin", "lohn", "master"]) {
       const a = await vorschuss();
       const g = await repo.antragBearbeiten({ id: a.id, status: "genehmigt",
         notiz: "2 Monatsraten", bearbeitetVon: rolle });

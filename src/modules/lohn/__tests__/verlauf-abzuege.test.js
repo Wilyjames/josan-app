@@ -1,7 +1,8 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  11.08 · n°73 — LES ABZÜGE DANS LE MODULE LOHN, PAS AILLEURS.
 //
-//  Wilfrid, en trois temps :
+//  Proprietaire, en trois temps :
 //    « on doit voir les Abzüge là concrètement … qu'on voie le montant SANS
 //      Abzüge, après le montant AVEC Abzüge … sehr sehr wichtig »
 //    « nn ça ne doit pas être là-bas — ça doit être toujours dans le module
@@ -121,21 +122,21 @@ describe("le CSV du Verlaufs porte les deux montants, et son en-tête les nomme"
     periode: "monat", abzuegeJeKey: (k) => (k === "2026-08" ? 50 : 0) });
 
   it("① l'en-tête annonce Abzuege et Auszahlung", () => {
-    const kopf = csvVerlauf(v).split("\n")[0];
+    const kopf = csvVerlauf(v).split(/\r?\n/)[0];
     expect(kopf).toContain("Abzuege");
     expect(kopf).toContain("Auszahlung");
   });
 
   it("② autant de colonnes à l'en-tête que dans CHAQUE ligne", () => {
-    const zeilen = csvVerlauf(v).trim().split("\n");
+    const zeilen = csvVerlauf(v).trim().split(/\r?\n/);
     const n = zeilen[0].split(";").length;
     for (const z of zeilen.slice(1))
       expect(z.split(";").length, z).toBe(n);
   });
 
   it("③ les montants exportés sont ceux de l'écran", () => {
-    const zeilen = csvVerlauf(v).trim().split("\n");
+    const zeilen = csvVerlauf(v).trim().split(/\r?\n/);
     const aout = zeilen.find((z) => z.includes("August"));
-    expect(aout).toContain("135.00;50.00;85.00");
+    expect(aout).toContain("135,00;50,00;85,00");
   });
 });

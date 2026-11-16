@@ -11,10 +11,10 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { darfSchreiben, schreibRechteAktuell, istProfil, DROLE_LABEL } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../lib/roles.js";
 import { notificationsRepository, postfachEingangNotif } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 
@@ -395,7 +395,7 @@ const _dateienRepositoryRoh = {
       von: alt ? alt.von : (foto.von || ""),
       ts: alt ? alt.ts : (foto.ts || new Date().toISOString()),
     };
-    const liste = alt ? alte.map((f) => (f.id === alt.id ? { ...f, ...eintrag } : f))
+    const liste = alt ? alte.map((f) => (f && f.id === alt.id ? { ...f, ...eintrag } : f))
       : [...alte, eintrag];
     const neu = { ...S, [baustelleKey]: liste };
     await sSet(BAUSTELLENFOTOS_KEY, neu);
@@ -467,7 +467,7 @@ const _dateienRepositoryRoh = {
     const weg = alte.find((f) => f && f.id === fotoId) || null;
     // Rien n'a été retiré ⇒ rien n'est écrit : une écriture sans objet créait
     // un dossier vide pour un Kasten qui n'a jamais eu de photo.
-    if (!weg) return S;
+    if (!weg) { await korbOhneFantome(S, fotoId); return S; }   // PR-verw-c-03 (11.11) : rejeu après un déplacement croisé — voir korbOhneFantome
     // 23.09.2026 (Gate Sweep ⑤) — LE MOTIF, EXIGÉ À LA PORTE ET PLUS
     // SEULEMENT À L'ÉCRAN. Le 04.09 l'avait laissé facultatif « pour les
     // appelants d'aujourd'hui » ; l'écran du Postfach le demande en Pflicht
@@ -477,14 +477,14 @@ const _dateienRepositoryRoh = {
     // pourquoi elle a quitté le dossier. Demandé quand une photo part
     // VRAIMENT : un retrait qui ne trouve rien n'efface rien et ne doit rien.
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    const liste = alte.filter((f) => f.id !== fotoId);
+    const liste = alte.filter((f) => f && f.id !== fotoId);
     const neu = { ...S, [baustelleKey]: liste };
-    await sSet(BAUSTELLENFOTOS_KEY, neu);
-    invalidateFotos();
+    const korbAlt = await sGet(FOTOS_PAPIERKORB_KEY, []); const korbListe = Array.isArray(korbAlt) ? korbAlt : [];   // REV-DATEIEN 4 : la corbeille D'ABORD (voir « ET LA PIÈCE VA À LA CORBEILLE » plus bas)
+    await sSet(FOTOS_PAPIERKORB_KEY, [...korbListe.filter((x) => !(x && x.id === fotoId && x.baustelleKey === baustelleKey)), { ...weg, baustelleKey, geloescht: true, deletedAt: new Date().toISOString(), geloeschtVon: clean(wer) || null, geloeschtGrund: clean(grund) || null }]); await sSet(BAUSTELLENFOTOS_KEY, neu); invalidateFotos();
     // n°158 : une écriture sans témoin est une faute. Le dépôt portait son
     // auteur (`von`) et son heure (`ts`) ; le RETRAIT ne disait personne —
     // quand une photo de chantier disparaissait, plus rien dans l'application
-    // ne nommait qui l'avait retirée (R21 A13, Q37 ; Wilfrid : « bug franc,
+    // ne nommait qui l'avait retirée (R21 A13, Q37 ; Proprietaire : « bug franc,
     // réparer comme la recommandation de la page des 59 »).
     // 16.10.2026 · BUGS-947 S102-1 — LE JOURNAL POUVAIT EMPORTER LA PHOTO
     // AVEC LUI. Cet appel etait le SEUL `logEreignis` nu de ce fichier : ses
@@ -529,19 +529,19 @@ const _dateienRepositoryRoh = {
     //  La photo quitte le dossier du Kasten (rien ne change pour les lecteurs :
     //  `fotosList` ne voit que `state:baustellenfotos`) et se range dans
     //  `state:baustellenfotos_papierkorb`, avec son Kasten d'origine, son
-    //  auteur, l'heure du retrait et le motif. Best-effort : si la corbeille
-    //  est hors de portée, le retrait déjà écrit ne s'annule pas — mais il se
-    //  DIT (console.warn), on ne perd pas une preuve en silence.
+    //  auteur, l'heure du retrait et le motif.
+    //  11.11.2026 · REV-DATEIEN 4 — L'ORDRE PERDAIT LA PREUVE. La corbeille
+    //  s'écrivait ICI, APRÈS le retrait du dossier, sous un `try` muet : quand
+    //  son écriture cédait (réseau coupé entre les deux, magasin plein), la
+    //  photo avait déjà quitté le dossier et n'arrivait nulle part — absente
+    //  du Kasten, absente de la corbeille, et l'écran disait « entfernt ».
+    //  Même doctrine que le n°436 des Tankbelege : la pièce entre D'ABORD à la
+    //  corbeille (là, elle a une porte de retour), le dossier ne la lâche
+    //  qu'ENSUITE (lignes du `const neu` plus haut). Un échec de la corbeille
+    //  arrête tout et remonte à l'écran : la photo reste au dossier. Un échec
+    //  du dossier après coup laisse la pièce aux DEUX endroits — visible, et
+    //  `fotoWiederherstellen` refuse alors le doublon (« bereits im Dossier »).
     // ------------------------------------------------------------
-    try {
-      const korb = await sGet(FOTOS_PAPIERKORB_KEY, []);
-      const liste2 = Array.isArray(korb) ? korb : [];
-      await sSet(FOTOS_PAPIERKORB_KEY, [
-        ...liste2.filter((x) => !(x && x.id === fotoId && x.baustelleKey === baustelleKey)),
-        { ...weg, baustelleKey, geloescht: true, deletedAt: new Date().toISOString(),
-          geloeschtVon: clean(wer) || null, geloeschtGrund: clean(grund) || null },
-      ]);
-    } catch (err) { console.warn("[dateien] Papierkorb der Fotos", err); }
     return neu;
   },
 
@@ -580,7 +580,22 @@ const _dateienRepositoryRoh = {
     if (!weg) throw new Error("Foto nicht im Papierkorb");
     const S = await sGet(BAUSTELLENFOTOS_KEY, {});
     const alte = S[baustelleKey] || [];
-    if (alte.some((f) => f && f.id === fotoId)) throw new Error("Foto ist bereits im Dossier");
+    // PR-verw-c-04 (11.11) : la photo est déjà revenue dans CE Kasten et sa
+    // ligne de corbeille est restée (écriture de la corbeille en collision,
+    // geste rejoué, ou retrait à moitié fait) — on FINIT le geste au lieu de
+    // lever : la ligne de corbeille part, le dossier ne change pas.
+    if (alte.some((f) => f && f.id === fotoId)) {
+      await sSet(FOTOS_PAPIERKORB_KEY, liste.filter((f) => !(f && f.id === fotoId && f.baustelleKey === baustelleKey)));
+      invalidateFotos();
+      return alte.find((f) => f && f.id === fotoId);
+    }
+    // PR-verw-c-03 (11.11) : la même pièce (même id) vit dans un AUTRE Kasten
+    // (déplacée pendant le retrait) — la remettre ici la compterait deux fois.
+    const ailleurs = fotoKastenVon(S, fotoId);
+    if (ailleurs) {
+      await korbOhneFantome(S, fotoId);
+      throw new Error(`Foto ist bereits im Dossier ${ailleurs}`);
+    }
     const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, baustelleKey: bk, ...rein } = weg;
     void geloescht; void geloeschtVon; void geloeschtGrund; void bk;
     const zurueck = { ...rein, wiederhergestelltVon: clean(wer) || null,
@@ -762,4 +777,27 @@ export async function seedeDemoDateien(weeks = []) {
     await sSet(DATEIEN_STATUS_KEY, neu);
     invalidateStatus();
   }
+}
+
+// ============================================================
+//  11.11.2026 · PR-verw-c-03 (bus …p-verw-c…0vm1) — LA CORBEILLE GARDAIT UN
+//  FANTÔME. B retire X du Kasten K1 pendant que A déplace X vers K2 : la
+//  corbeille de B est écrite, l'écriture du dossier tombe en collision, le
+//  geste rejoué ne trouve plus X dans K1 et sortait sans rien reprendre.
+//  Mesuré : X vivante dans K2 ET en corbeille de K1, puis « Wiederherstellen »
+//  la remettait dans K1 — une photo comptée deux fois.
+//  LA RÈGLE : une ligne de corbeille dont l'id vit dans un Kasten du dossier
+//  est un fantôme (une pièce garde son id d'un Kasten à l'autre, S56) ; elle
+//  part. Rien n'est écrit quand il n'y en a pas.
+// ============================================================
+function fotoKastenVon(S, fotoId) {
+  for (const [k, l] of Object.entries(S || {})) if (Array.isArray(l) && l.some((f) => f && f.id === fotoId)) return k;
+  return null;
+}
+async function korbOhneFantome(S, fotoId) {
+  if (!fotoKastenVon(S, fotoId)) return;
+  const korb = await sGet(FOTOS_PAPIERKORB_KEY, []);
+  const liste = Array.isArray(korb) ? korb : [];
+  const rest = liste.filter((f) => !(f && f.id === fotoId));
+  if (rest.length !== liste.length) { await sSet(FOTOS_PAPIERKORB_KEY, rest); invalidateFotos(); }
 }

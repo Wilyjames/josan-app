@@ -1,0 +1,594 @@
+{
+  "schema": "sim5-kapitel-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 15,
+  "chapitre_title": "Kraftstoff traite une demande jusqu’au justificatif",
+  "ligne": "TRAIN-Kraftstoff",
+  "mesure_le": "2026-10-22T07:05:26+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "divergence_comptage_contrat": "Aucune : PLAN-DE-JEU.json donne exactement 25 instances pour le chapitre 15 (S073 à S077, 5 sujets M01..M05 chacun), reverifie dans le fichier à cette passe.",
+  "resume": "0 PASS, 0 FAILED, 20 BLOCKED_ENV, 5 DELEGUE_MA sur 25 instances — REJOUE le 22.10 au matin, chaîne encore fermée. Premiers gestes de cette passe : git fetch, merge origin/sim5/kampagne (décisions de 07h30 : calendrier figé KW45, catalogue des fonctions, octobre clos) et origin/sim5/kap-06-planung (déjà fondue, aucun nouveau commit). Une première tentative de ce train avait été lancée puis arrêtée à 07:00 (incident des doubles démarrés par message, voir COORDINATION.md 22.10 07h05) : elle n'a duré que trois minutes, en lecture seule, rien à reprendre d'elle. REJOUÉ EN DIRECT (BROWSER_STAGING, node RUN/scripts/sim5/_kap15-preuve.mjs, p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand, build_servi index-DDW1eYaE.js) : le Leitstand Kraftstoff affiche désormais ANFRAGEN — FREIGABE (0 offen) — contre 9 offen hier soir, donc la file a été vidée entre-temps par un autre geste du staging — mais une recherche textuelle des 5 identités du jeu (Muster, Alice, Benoit, Cem, Daria, Elena, Beispiel) dans tout le texte de l'écran reste à 0 occurrence. Croisé avec origin/sim5/kap-ma (ist/demandes-ma.json, git fetch) : son dernier commit date de 06:27, AVANT la création des chantiers A/B/C (06:55) — S1-ma n'a donc à cette heure pas encore joué S073 pour M01/M03/M05 (il l'avait seulement classé PRET_A_JOUER). S073 (le geste du salarié, compte p-sim5-m0x réservé à S1) reste hors de portée de ce train : ses 5 instances restent DELEGUE_MA, déjà versées à DEMANDES-MA.jsonl de cette branche (entrées inchangées, relues et toujours valables). S074 à S077 (20 instances, compte p-rolle-kraftstoff) dépendent toutes de S073 : elles restent BLOCKED_ENV, nommées, avec le point de reprise exact. Aucun écart (ABW) : rien n'a pu être mesuré à l'écran sur le flux Kraftstoff lui-même faute d'objet de jeu existant, et cet objet n'est pas du ressort de ce compte (semeur uniquement sur SES comptes, jamais sur un compte salarié). Fin de passe : nouveau git fetch avant de conclure (origin/sim5/kap-ma et origin/sim5/kap-06-planung tous deux inchangés depuis la dernière lecture) ; RAM libre tombée sous 700 Mo après ce lot (359 948 Ko) — pas de nouveau contexte navigateur ouvert pour cette raison, la mesure déjà faite ce matin tient lieu de vérification de fin de passe puisque rien n'a bougé sur les branches amont entre les deux lectures.",
+  "instances": [
+    {
+      "id": "S073-M01",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S073.P01",
+        "S073.P02",
+        "S073.P03",
+        "S073.P04",
+        "S073.P05",
+        "S073.N01",
+        "S073.N02"
+      ],
+      "titre": "Le salarié prépare sa demande",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Geste salarié (profil mitarbeiter) : « Mitarbeiter → Anträge → Kraftstoff → Neue Anfrage » appartient aux comptes p-sim5-m0x, prêtés à S1 SEULE (CONSIGNES-SIM5.md §4, PERIMETRES-SIM5.md). Le train Kraftstoff n'ouvre que p-rolle-kraftstoff, jamais un compte salarié. Écrit dans DEMANDES-MA.jsonl de la branche sim5/kap-15-kraftstoff (entrée inchangée depuis hier : relue ce matin, toujours non jouée — origin/sim5/kap-ma au 22.10 06:27, avant la création des chantiers A/B/C).",
+        "ferme_quand": "S1 joue cette instance sous son propre compte p-sim5-m0x, dépose la preuve dans RUN/evidence/, et le train Kraftstoff relit la preuve (la demande doit réapparaître dans le Leitstand p-rolle-kraftstoff, ancre kraftstoff.leitstand) pour conclure le verdict de son kapitel."
+      }
+    },
+    {
+      "id": "S073-M02",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S073.P01",
+        "S073.P02",
+        "S073.P03",
+        "S073.P04",
+        "S073.P05",
+        "S073.N01",
+        "S073.N02"
+      ],
+      "titre": "Le salarié prépare sa demande",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Geste salarié (profil mitarbeiter) : « Mitarbeiter → Anträge → Kraftstoff → Neue Anfrage » appartient aux comptes p-sim5-m0x, prêtés à S1 SEULE (CONSIGNES-SIM5.md §4, PERIMETRES-SIM5.md). Le train Kraftstoff n'ouvre que p-rolle-kraftstoff, jamais un compte salarié. Écrit dans DEMANDES-MA.jsonl de la branche sim5/kap-15-kraftstoff (entrée inchangée depuis hier : relue ce matin, toujours non jouée — origin/sim5/kap-ma au 22.10 06:27, avant la création des chantiers A/B/C).",
+        "ferme_quand": "S1 joue cette instance sous son propre compte p-sim5-m0x, dépose la preuve dans RUN/evidence/, et le train Kraftstoff relit la preuve (la demande doit réapparaître dans le Leitstand p-rolle-kraftstoff, ancre kraftstoff.leitstand) pour conclure le verdict de son kapitel."
+      }
+    },
+    {
+      "id": "S073-M03",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S073.P01",
+        "S073.P02",
+        "S073.P03",
+        "S073.P04",
+        "S073.P05",
+        "S073.N01",
+        "S073.N02"
+      ],
+      "titre": "Le salarié prépare sa demande",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Geste salarié (profil mitarbeiter) : « Mitarbeiter → Anträge → Kraftstoff → Neue Anfrage » appartient aux comptes p-sim5-m0x, prêtés à S1 SEULE (CONSIGNES-SIM5.md §4, PERIMETRES-SIM5.md). Le train Kraftstoff n'ouvre que p-rolle-kraftstoff, jamais un compte salarié. Écrit dans DEMANDES-MA.jsonl de la branche sim5/kap-15-kraftstoff (entrée inchangée depuis hier : relue ce matin, toujours non jouée — origin/sim5/kap-ma au 22.10 06:27, avant la création des chantiers A/B/C).",
+        "ferme_quand": "S1 joue cette instance sous son propre compte p-sim5-m0x, dépose la preuve dans RUN/evidence/, et le train Kraftstoff relit la preuve (la demande doit réapparaître dans le Leitstand p-rolle-kraftstoff, ancre kraftstoff.leitstand) pour conclure le verdict de son kapitel."
+      }
+    },
+    {
+      "id": "S073-M04",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S073.P01",
+        "S073.P02",
+        "S073.P03",
+        "S073.P04",
+        "S073.P05",
+        "S073.N01",
+        "S073.N02"
+      ],
+      "titre": "Le salarié prépare sa demande",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Geste salarié (profil mitarbeiter) : « Mitarbeiter → Anträge → Kraftstoff → Neue Anfrage » appartient aux comptes p-sim5-m0x, prêtés à S1 SEULE (CONSIGNES-SIM5.md §4, PERIMETRES-SIM5.md). Le train Kraftstoff n'ouvre que p-rolle-kraftstoff, jamais un compte salarié. Écrit dans DEMANDES-MA.jsonl de la branche sim5/kap-15-kraftstoff (entrée inchangée depuis hier : relue ce matin, toujours non jouée — origin/sim5/kap-ma au 22.10 06:27, avant la création des chantiers A/B/C).",
+        "ferme_quand": "S1 joue cette instance sous son propre compte p-sim5-m0x, dépose la preuve dans RUN/evidence/, et le train Kraftstoff relit la preuve (la demande doit réapparaître dans le Leitstand p-rolle-kraftstoff, ancre kraftstoff.leitstand) pour conclure le verdict de son kapitel."
+      }
+    },
+    {
+      "id": "S073-M05",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "DELEGUE_MA",
+      "required_assertion_ids": [
+        "S073.P01",
+        "S073.P02",
+        "S073.P03",
+        "S073.P04",
+        "S073.P05",
+        "S073.N01",
+        "S073.N02"
+      ],
+      "titre": "Le salarié prépare sa demande",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Geste salarié (profil mitarbeiter) : « Mitarbeiter → Anträge → Kraftstoff → Neue Anfrage » appartient aux comptes p-sim5-m0x, prêtés à S1 SEULE (CONSIGNES-SIM5.md §4, PERIMETRES-SIM5.md). Le train Kraftstoff n'ouvre que p-rolle-kraftstoff, jamais un compte salarié. Écrit dans DEMANDES-MA.jsonl de la branche sim5/kap-15-kraftstoff (entrée inchangée depuis hier : relue ce matin, toujours non jouée — origin/sim5/kap-ma au 22.10 06:27, avant la création des chantiers A/B/C).",
+        "ferme_quand": "S1 joue cette instance sous son propre compte p-sim5-m0x, dépose la preuve dans RUN/evidence/, et le train Kraftstoff relit la preuve (la demande doit réapparaître dans le Leitstand p-rolle-kraftstoff, ancre kraftstoff.leitstand) pour conclure le verdict de son kapitel."
+      }
+    },
+    {
+      "id": "S074-M01",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S074.P01",
+        "S074.P02",
+        "S074.P03",
+        "S074.P04",
+        "S074.N01",
+        "S074.N02"
+      ],
+      "titre": "Le service examine puis décide",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m01, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Mission A (M01) : proposition attendue 28,00 EUR (2800 cts), versement consigne attendu 30,00 EUR (3000 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S074 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S074-M02",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S074.P01",
+        "S074.P02",
+        "S074.P03",
+        "S074.P04",
+        "S074.N01",
+        "S074.N02"
+      ],
+      "titre": "Le service examine puis décide",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m02, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Sujet sans montant chiffrable distinct dans ATTENDUS-PAR-INSTANCE.json (seules A/B/C = M01/M03/M05 portent un fuel_baseline) : se referer au texte source (02-SOLL-144-ETAPES.json) une fois la chaine ouverte.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S074 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S074-M03",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S074.P01",
+        "S074.P02",
+        "S074.P03",
+        "S074.P04",
+        "S074.N01",
+        "S074.N02"
+      ],
+      "titre": "Le service examine puis décide",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m03, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Mission B (M03) : proposition attendue 21,00 EUR (2100 cts), versement consigne attendu 25,00 EUR (2500 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S074 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S074-M04",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S074.P01",
+        "S074.P02",
+        "S074.P03",
+        "S074.P04",
+        "S074.N01",
+        "S074.N02"
+      ],
+      "titre": "Le service examine puis décide",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m04, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Sujet sans montant chiffrable distinct dans ATTENDUS-PAR-INSTANCE.json (seules A/B/C = M01/M03/M05 portent un fuel_baseline) : se referer au texte source (02-SOLL-144-ETAPES.json) une fois la chaine ouverte.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S074 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S074-M05",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S074.P01",
+        "S074.P02",
+        "S074.P03",
+        "S074.P04",
+        "S074.N01",
+        "S074.N02"
+      ],
+      "titre": "Le service examine puis décide",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m05, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Mission C (M05) : proposition attendue 35,00 EUR (3500 cts), versement consigne attendu 35,00 EUR (3500 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S074 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S075-M01",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S075.P01",
+        "S075.P02",
+        "S075.P03",
+        "S075.P04",
+        "S075.N01",
+        "S075.N02"
+      ],
+      "titre": "Le versement est consigné puis le Tankbeleg arrive",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m01, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S074 (décision Kraftstoff sur la proposition), non jouée pour la même raison. ATTENTION pour la reprise : S075 porte aussi un second geste mitarbeiter (« salarié → Meine Anfragen → dépôt du justificatif »), distinct de S073, qu'aucun compte du train Kraftstoff ne peut jouer — déjà annoncé à S1 dans DEMANDES-MA.jsonl pour quand la chaîne sera ouverte. Ne pas conclure PASS sur ce volet sans la preuve mitarbeiter correspondante. Mission A (M01) : proposition attendue 28,00 EUR (2800 cts), versement consigne attendu 30,00 EUR (3000 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S075 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S075-M02",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S075.P01",
+        "S075.P02",
+        "S075.P03",
+        "S075.P04",
+        "S075.N01",
+        "S075.N02"
+      ],
+      "titre": "Le versement est consigné puis le Tankbeleg arrive",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m02, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S074 (décision Kraftstoff sur la proposition), non jouée pour la même raison. ATTENTION pour la reprise : S075 porte aussi un second geste mitarbeiter (« salarié → Meine Anfragen → dépôt du justificatif »), distinct de S073, qu'aucun compte du train Kraftstoff ne peut jouer — déjà annoncé à S1 dans DEMANDES-MA.jsonl pour quand la chaîne sera ouverte. Ne pas conclure PASS sur ce volet sans la preuve mitarbeiter correspondante. Sujet sans montant chiffrable distinct dans ATTENDUS-PAR-INSTANCE.json (seules A/B/C = M01/M03/M05 portent un fuel_baseline) : se referer au texte source (02-SOLL-144-ETAPES.json) une fois la chaine ouverte.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S075 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S075-M03",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S075.P01",
+        "S075.P02",
+        "S075.P03",
+        "S075.P04",
+        "S075.N01",
+        "S075.N02"
+      ],
+      "titre": "Le versement est consigné puis le Tankbeleg arrive",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m03, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S074 (décision Kraftstoff sur la proposition), non jouée pour la même raison. ATTENTION pour la reprise : S075 porte aussi un second geste mitarbeiter (« salarié → Meine Anfragen → dépôt du justificatif »), distinct de S073, qu'aucun compte du train Kraftstoff ne peut jouer — déjà annoncé à S1 dans DEMANDES-MA.jsonl pour quand la chaîne sera ouverte. Ne pas conclure PASS sur ce volet sans la preuve mitarbeiter correspondante. Mission B (M03) : proposition attendue 21,00 EUR (2100 cts), versement consigne attendu 25,00 EUR (2500 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S075 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S075-M04",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S075.P01",
+        "S075.P02",
+        "S075.P03",
+        "S075.P04",
+        "S075.N01",
+        "S075.N02"
+      ],
+      "titre": "Le versement est consigné puis le Tankbeleg arrive",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m04, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S074 (décision Kraftstoff sur la proposition), non jouée pour la même raison. ATTENTION pour la reprise : S075 porte aussi un second geste mitarbeiter (« salarié → Meine Anfragen → dépôt du justificatif »), distinct de S073, qu'aucun compte du train Kraftstoff ne peut jouer — déjà annoncé à S1 dans DEMANDES-MA.jsonl pour quand la chaîne sera ouverte. Ne pas conclure PASS sur ce volet sans la preuve mitarbeiter correspondante. Sujet sans montant chiffrable distinct dans ATTENDUS-PAR-INSTANCE.json (seules A/B/C = M01/M03/M05 portent un fuel_baseline) : se referer au texte source (02-SOLL-144-ETAPES.json) une fois la chaine ouverte.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S075 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S075-M05",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S075.P01",
+        "S075.P02",
+        "S075.P03",
+        "S075.P04",
+        "S075.N01",
+        "S075.N02"
+      ],
+      "titre": "Le versement est consigné puis le Tankbeleg arrive",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m05, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S074 (décision Kraftstoff sur la proposition), non jouée pour la même raison. ATTENTION pour la reprise : S075 porte aussi un second geste mitarbeiter (« salarié → Meine Anfragen → dépôt du justificatif »), distinct de S073, qu'aucun compte du train Kraftstoff ne peut jouer — déjà annoncé à S1 dans DEMANDES-MA.jsonl pour quand la chaîne sera ouverte. Ne pas conclure PASS sur ce volet sans la preuve mitarbeiter correspondante. Mission C (M05) : proposition attendue 35,00 EUR (3500 cts), versement consigne attendu 35,00 EUR (3500 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S075 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S076-M01",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S076.P01",
+        "S076.P02",
+        "S076.P03",
+        "S076.P04",
+        "S076.P05",
+        "S076.N01",
+        "S076.N02",
+        "S076.N03"
+      ],
+      "titre": "Le service lit et reprend le justificatif",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m01, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 (versement consigné), non jouée pour la même raison. Mission A (M01) : proposition attendue 28,00 EUR (2800 cts), versement consigne attendu 30,00 EUR (3000 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S076 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S076-M02",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S076.P01",
+        "S076.P02",
+        "S076.P03",
+        "S076.P04",
+        "S076.P05",
+        "S076.N01",
+        "S076.N02",
+        "S076.N03"
+      ],
+      "titre": "Le service lit et reprend le justificatif",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m02, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 (versement consigné), non jouée pour la même raison. Sujet sans montant chiffrable distinct dans ATTENDUS-PAR-INSTANCE.json (seules A/B/C = M01/M03/M05 portent un fuel_baseline) : se referer au texte source (02-SOLL-144-ETAPES.json) une fois la chaine ouverte.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S076 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S076-M03",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S076.P01",
+        "S076.P02",
+        "S076.P03",
+        "S076.P04",
+        "S076.P05",
+        "S076.N01",
+        "S076.N02",
+        "S076.N03"
+      ],
+      "titre": "Le service lit et reprend le justificatif",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m03, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 (versement consigné), non jouée pour la même raison. Mission B (M03) : proposition attendue 21,00 EUR (2100 cts), versement consigne attendu 25,00 EUR (2500 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S076 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S076-M04",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S076.P01",
+        "S076.P02",
+        "S076.P03",
+        "S076.P04",
+        "S076.P05",
+        "S076.N01",
+        "S076.N02",
+        "S076.N03"
+      ],
+      "titre": "Le service lit et reprend le justificatif",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m04, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 (versement consigné), non jouée pour la même raison. Sujet sans montant chiffrable distinct dans ATTENDUS-PAR-INSTANCE.json (seules A/B/C = M01/M03/M05 portent un fuel_baseline) : se referer au texte source (02-SOLL-144-ETAPES.json) une fois la chaine ouverte.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S076 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S076-M05",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S076.P01",
+        "S076.P02",
+        "S076.P03",
+        "S076.P04",
+        "S076.P05",
+        "S076.N01",
+        "S076.N02",
+        "S076.N03"
+      ],
+      "titre": "Le service lit et reprend le justificatif",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m05, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 (versement consigné), non jouée pour la même raison. Mission C (M05) : proposition attendue 35,00 EUR (3500 cts), versement consigne attendu 35,00 EUR (3500 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S076 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S077-M01",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S077.P01",
+        "S077.P02",
+        "S077.P03",
+        "S077.P04",
+        "S077.P05",
+        "S077.N01",
+        "S077.N02"
+      ],
+      "titre": "Nous affectons le coût et suivons le reste",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m01, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 et S076, non jouées pour la même raison. Mission A (M01) : proposition attendue 28,00 EUR (2800 cts), versement consigne attendu 30,00 EUR (3000 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S077 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S077-M02",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S077.P01",
+        "S077.P02",
+        "S077.P03",
+        "S077.P04",
+        "S077.P05",
+        "S077.N01",
+        "S077.N02"
+      ],
+      "titre": "Nous affectons le coût et suivons le reste",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m02, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 et S076, non jouées pour la même raison. Sujet sans montant chiffrable distinct dans ATTENDUS-PAR-INSTANCE.json (seules A/B/C = M01/M03/M05 portent un fuel_baseline) : se referer au texte source (02-SOLL-144-ETAPES.json) une fois la chaine ouverte.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S077 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S077-M03",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S077.P01",
+        "S077.P02",
+        "S077.P03",
+        "S077.P04",
+        "S077.P05",
+        "S077.N01",
+        "S077.N02"
+      ],
+      "titre": "Nous affectons le coût et suivons le reste",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m03, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 et S076, non jouées pour la même raison. Mission B (M03) : proposition attendue 21,00 EUR (2100 cts), versement consigne attendu 25,00 EUR (2500 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S077 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S077-M04",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S077.P01",
+        "S077.P02",
+        "S077.P03",
+        "S077.P04",
+        "S077.P05",
+        "S077.N01",
+        "S077.N02"
+      ],
+      "titre": "Nous affectons le coût et suivons le reste",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m04, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 et S076, non jouées pour la même raison. Sujet sans montant chiffrable distinct dans ATTENDUS-PAR-INSTANCE.json (seules A/B/C = M01/M03/M05 portent un fuel_baseline) : se referer au texte source (02-SOLL-144-ETAPES.json) une fois la chaine ouverte.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S077 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    },
+    {
+      "id": "S077-M05",
+      "chapitre": 15,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S077.P01",
+        "S077.P02",
+        "S077.P03",
+        "S077.P04",
+        "S077.P05",
+        "S077.N01",
+        "S077.N02"
+      ],
+      "titre": "Nous affectons le coût et suivons le reste",
+      "expected_actor_mode": "ALLOW",
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S073 (cree par le salarie, compte p-sim5-m05, DELEGUE_MA — voir ci-dessus), qui n'a pas encore ete joue : reverifie EN DIRECT ce matin (BROWSER_STAGING, 2026-10-22T07:05:26+02:00, build_servi index-DDW1eYaE.js, apres git fetch + merge origin/sim5/kampagne [decisions de 07h30, KW45] et origin/sim5/kap-06-planung [deja fondue]) sur l'ecran reel du Leitstand Kraftstoff (p-rolle-kraftstoff, /fuel, ancre kraftstoff.leitstand) — ANFRAGEN — FREIGABE (0 offen, contre 9 offen hier soir : la file a ete traitee entre-temps par une autre ligne sans qu'aucune des 5 identites du jeu n'y figure), recherche des 5 identites du jeu (Muster, Alice, Benoit, Benoît, Cem, Daria, Elena, Beispiel) : 0 occurrence(s). origin/sim5/kap-ma (ist/demandes-ma.json) reste a son dernier commit de 06:27 (avant meme la creation des chantiers A/B/C a 06:55) : S1-ma n'a donc pas encore joue S073 a cette heure. Preuve : evidence/S074-S077-bloque/rapport.json, evidence/S074-S077-bloque/ks-ansicht-onglets.png. Dépend aussi de S075 et S076, non jouées pour la même raison. Mission C (M05) : proposition attendue 35,00 EUR (3500 cts), versement consigne attendu 35,00 EUR (3500 cts) — a mesurer une fois la chaine ouverte, jamais recopie ici tant que non observe.",
+        "ferme_quand": "S073 (et les etapes amont listees) jouees et visibles au Leitstand p-rolle-kraftstoff ; rejouer alors S077 sous ce meme compte, preuve BROWSER_STAGING a l'appui."
+      }
+    }
+  ],
+  "compteurs": {
+    "instances": 25,
+    "PASS": 0,
+    "FAILED": 0,
+    "BLOCKED_ENV": 20,
+    "NOT_RUN": 0,
+    "BLOCKED_CALENDAR": 0,
+    "SOLL_TO_DECIDE": 0,
+    "DELEGUE_MA": 5
+  }
+}

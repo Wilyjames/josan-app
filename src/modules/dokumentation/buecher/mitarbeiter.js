@@ -5,7 +5,7 @@
 //  Le livre que le salarié tirait lui-même (« Mein Buch », décision ⑬) est
 //  RETIRÉ le 12.09.2026 : « la documentation des Mitarbeiter ne doit pas être
 //  visible chez le Mitarbeiter, mais chez le Teamleiter, l'Admin (master) et
-//  la Geschäftsführerin » (Wilfrid).
+//  la Geschäftsführerin » (Proprietaire).
 //
 //  Un homme documente sa propre vie dans l'app et rien d'autre : ses
 //  Schichten (prévues, confirmées, faites), ses heures et sa paie, ses
@@ -16,7 +16,7 @@
 //  règle « Abgerechnet als » n'écarte rien : ses Schichten sont celles où il
 //  est gemeldet ou abgerechnet (vue « durchfuehrung », non stricte).
 // ============================================================
-import { neuesBuch, objekt, postenTabelle, clean } from "./_gemeinsam.js";
+import { neuesBuch, objekt, postenTabelle, clean, anlagenSammeln, untertitel } from "./_gemeinsam.js";
 
 // ============================================================
 //  DÉCISION ⑩ — LA MITARBEITER-CHRONIK POUR LA DIRECTION.
@@ -53,14 +53,22 @@ export function mitarbeiterChronik(welt, { spanne } = {}) {
     { label: "Kraftstoff freigegeben", wert: kz(ks, "Freigegeben") ?? "—" },
     { label: "Belege offen", wert: kz(ks, "Belege offen") ?? "—" },
   ];
-  buch.hinweise.push(`Mitarbeiter-Chronik — ${name}: alles, was diese Person in diesem Zeitraum in allen Abteilungen betrifft.`);
+  // R33 · 27.10.2026 — les livres que le profil n'a pas pu lire (`welt.fehlend`,
+  // repository.js) se NOMMENT : sous le profil Teamleiter, dix Abteilungen sur
+  // douze tombaient, et la chronique se disait pourtant complète.
+  const fehlend = (welt.fehlend || []).filter((f) => f && f.id && CHRONIK_REIHENFOLGE.includes(f.id));
+  if (fehlend.length) {
+    buch.hinweise.push(`Mitarbeiter-Chronik — ${name}: was diese Person in diesem Zeitraum in den lesbaren Abteilungen betrifft.`);
+    buch.hinweise.push(`Nicht enthalten: ${fehlend.map((f) => clean(f.label || labels[f.id] || f.id)).join(", ")}. `
+      + "Diese Abteilungen sind für dieses Profil nicht lesbar oder konnten nicht gelesen werden; ihre Angaben fehlen in dieser Chronik.");
+  } else buch.hinweise.push(`Mitarbeiter-Chronik — ${name}: alles, was diese Person in diesem Zeitraum in allen Abteilungen betrifft.`);
   buch.hinweise.push("Diese Chronik nennt Personen und Vorgänge. Sie gehört zur Personalakte und wird nicht weitergegeben.");
   const objekte = [], auff = [], offen = [], anlagen = [];
   for (const id of CHRONIK_REIHENFOLGE) {
     const b = B[id];
     if (!b || b.leer) continue;
     const bloecke = [postenTabelle(`Auf einen Blick — ${labels[id] || id}`, (b.kennzahlen || []).map((k) => [k.label, k.wert == null ? "—" : String(k.wert)]))];
-    for (const o of b.objekte || []) for (const bl of o.bloecke || []) bloecke.push(bl);
+    for (const o of b.objekte || []) { if (clean(o.titel)) bloecke.push(untertitel(o.titel, o.untertitel)); for (const bl of o.bloecke || []) bloecke.push(bl); }   // rev-dokumentation 5 · TRANCHÉ (délégation du 10.11) : chaque objet garde son titre (la Baustelle, le Fahrzeug…) — n°19 de l'audit
     objekte.push(objekt({ art: "abteilung", id, titel: labels[id] || id, bloecke }));
     for (const a of b.auffaelligkeiten || []) auff.push(a);
     for (const o of b.offen || []) offen.push(o);
@@ -71,6 +79,6 @@ export function mitarbeiterChronik(welt, { spanne } = {}) {
   buch.auffaelligkeiten = auff;
   buch.offen = offen;
   buch.korrekturen = [];
-  buch.anlagen = anlagen;
+  buch.anlagen = anlagenSammeln(anlagen);   // mod-dokumentation 1 (11.11.2026) : le même Beleg, porté par plusieurs livres, n'entre qu'une fois (table « Anlagen » et ZIP)
   return { buch, maskieren: [] };
 }

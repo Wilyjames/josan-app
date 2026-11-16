@@ -1,0 +1,15 @@
+{
+  "quand": "2026-10-23T03:38:15.767Z",
+  "compte": "p-rolle-einsatzleiter",
+  "sujet": "Alice Muster",
+  "champ": "Telefon",
+  "menu_charge": true,
+  "build_servi": "index-6_SYAMZ3.js",
+  "ligne_trouvee": true,
+  "champ_trouve": true,
+  "valeur_avant": "",
+  "motif_lisible": null,
+  "valeur_apres_reload_complet": "+49 170 000 0099",
+  "ecriture_a_persiste": true,
+  "verdict": "REGRESSION A SIGNALER D'URGENCE : l'ecriture einsatzleiter sur Stammdaten A PERSISTE (le refus lui-meme a disparu, pas seulement son motif) -- restaure, mais a remonter immediatement, ne pas attendre le prochain creneau."
+}

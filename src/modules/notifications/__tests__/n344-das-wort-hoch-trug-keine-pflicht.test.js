@@ -1,7 +1,7 @@
 // ============================================================
 //  n°344 — LE MOT `hoch` NE PORTAIT AUCUN DEVOIR.
 //
-//  Wortlaut 173 (réponse de Wilfrid à Q13, branche (a), 27.08.2026) :
+//  Wortlaut 173 (réponse de Proprietaire à Q13, branche (a), 27.08.2026) :
 //  « partout où la cloche et ses suites jugent une priorité, `hoch` est
 //  entendu comme `wichtig` — le devoir de traitement (`istOffen`), le
 //  classement (`hoch` se range comme `wichtig`, plus jamais après `info`),
@@ -33,6 +33,9 @@ import {
   zaehleUngelesen, aktionenFuer,
 } from "../logic.js";
 import { pushUrgency } from "../push.js";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import NotificationCenter from "../components/NotificationCenter.jsx";
 
 // --- vrais modules voisins (AMONT) ---
 import { laeuftAbListe, dokumentStatus } from "../../verwaltung/logic.js";
@@ -189,14 +192,46 @@ describe("n°344 KETTE AVAL — écran, push client, miroir serveur, porte de la
   it("⑨ l'écran : la section ET la classe `erledigt` sortent toutes deux de ce module", () => {
     const nc = src("src/modules/notifications/components/NotificationCenter.jsx");
     expect(nc).toMatch(/const offen = istOffen\(n\)/);
-    expect(nc).toMatch(/nc-item p-" \+ prioKlasse\(n\.prioritaet\) \+ \(offen \? "" : " erledigt"\)/);
-    expect(nc).toMatch(/const \{ zuErledigen, infos \} = gruppiere\(gefiltert\)/);
+    // P047-F4 (11.11.2026, réécrit avec l'accord de M2) : la classe `erledigt` sort TOUJOURS de ce module
+    // (`istOffen`), mais une `info` jamais lue n'est plus estompée — elle n'est pas « offen » (elle ne bloque
+    // rien) sans être close pour autant. L'épingle de texte suit l'expression nouvelle ; l'épingle de
+    // COMPORTEMENT (plus bas, ⑨bis) juge les deux cas à l'écran rendu : plus forte que l'ancienne.
+    expect(nc).toMatch(/const gedimmt = !offen && \(prioKlasse\(n\.prioritaet\) !== "info" \|\| !!n\.gelesen_am\)/);
+    expect(nc).toMatch(/nc-item p-" \+ prioKlasse\(n\.prioritaet\) \+ \(gedimmt \? " erledigt" : ""\)/);
+    // QCM 30.10.2026 · E3 (« Archiver les infos après 30 jours ») — l'écran
+    // prend maintenant un TROISIÈME abschnitt, et il le prend chez
+    // `gruppiereMitArchiv` (alter.js). La clause de ce banc ne bouge pas d'un
+    // mot pour autant : la section ne se calcule toujours PAS à l'écran, et
+    // l'autorité reste CE module — `gruppiereMitArchiv` appelle `gruppiere`
+    // d'ici, elle ne la recopie pas. On le vérifie, au lieu de le supposer.
+    expect(nc).toMatch(/const \{ zuErledigen, infos, archiv \} = gruppiereMitArchiv\(gefiltert, now\)/);
+    const alt = src("src/modules/notifications/alter.js");
+    expect(alt).toMatch(/import \{ gruppiere \} from "\.\/logic\.js"/);
+    expect(alt).toMatch(/const \{ zuErledigen, infos \} = gruppiere\(rest\)/);
     // donc, pour le cas mesuré à l'écran : plus de `erledigt` sur un hoch non lu.
     const h = notif({ prioritaet: "hoch", titel: "Dokument ABGELAUFEN" });
     expect(istOffen(h)).toBe(true);
     // et les gestes proposés ne changent PAS (ils lisaient déjà `!gelesen_am`).
     expect(aktionenFuer(h, { now: new Date("2026-08-27T10:00:00.000Z") })
       .some((a) => a.kind === "snooze")).toBe(true);
+  });
+
+  it("⑨bis l'écran rendu : estompé = clos OU info lue ; une info NON lue et un hoch non lu ne sont PAS estompés", () => {
+    const klassen = (n) => {
+      const html = renderToStaticMarkup(createElement(NotificationCenter, { list: [n], laedt: false, onOeffnen: () => {},
+        onAktion: () => {}, onAlleGelesen: () => {}, onClose: () => {}, toast: () => {} }));
+      const m = /<div[^>]*class="(nc-item[^"]*)"/.exec(html);
+      expect(m, "la ligne est rendue").not.toBeNull();
+      return m[1].split(/\s+/);
+    };
+    const jetzt = Date.now(), vor = (ms) => new Date(jetzt - ms).toISOString();
+    const basis = { kategorie: "baustelle", titel: "Hinweis", text: "erfunden", erstellt_am: vor(60000) };
+    expect(klassen({ ...basis, id: "n344-i1", prioritaet: "info" })).not.toContain("erledigt");
+    expect(klassen({ ...basis, id: "n344-i2", prioritaet: "info", gelesen_am: vor(30000) })).toContain("erledigt");
+    expect(klassen({ ...basis, id: "n344-h1", prioritaet: "hoch" })).not.toContain("erledigt");
+    expect(klassen({ ...basis, id: "n344-h2", prioritaet: "hoch", gelesen_am: vor(30000) })).toContain("erledigt");
+    expect(klassen({ ...basis, id: "n344-k1", prioritaet: "kritisch", gelesen_am: vor(30000) })).not.toContain("erledigt");
+    expect(klassen({ ...basis, id: "n344-k2", prioritaet: "kritisch", bestaetigt_am: vor(20000) })).toContain("erledigt");
   });
 
   it("⑩ le miroir serveur de push-dispatch rend le MÊME mot que le client, sur les six", () => {

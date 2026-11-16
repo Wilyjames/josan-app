@@ -59,7 +59,16 @@ export const AUFFAELLIGKEIT_TEXT = Object.freeze({
 export const KONTROLLE_SATZ = "Geschlossen, wenn die Neuberechnung die Auffälligkeit nicht mehr findet und die Quelle geantwortet hat.";
 
 const txt = (v) => String(v == null ? "" : v).trim();
-const klein = (v) => txt(v).toLowerCase();
+// l-revue-b (11.11.2026) — LE MÊME PLIAGE QUE LA RECHERCHE, et il compare ici
+// des noms de PERSONNES, de FOURNISSEURS et de FICHIERS : forme composée (un
+// nom venu de macOS/iOS est décomposé — « u » + tréma combinant), minuscules,
+// et « ß » = « ss ». Sans lui, la personne du plan ne se reconnaissait pas dans
+// celle du dépôt, et deux fois le MÊME Beleg n'était pas vu comme un doublon.
+// ÉCRIT À L'IDENTIQUE dans `suche.js` et `vorschlaege.js` — ces trois modules de logique
+// pure n'importent rien, et c'est ce qui les rend mesurables ; le banc
+// `l-revue-b-1111/nfd-ss-vorschlaege-veille` compare les trois expressions
+// caractère par caractère et rougit dès que l'une s'écarte.
+const klein = (v) => txt(v).normalize("NFC").toLowerCase().replace(/ß/g, "ss");
 const tag = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v).slice(0, 10) : null);
 
 function anomalie(art, schluessel, extra = {}) {
@@ -115,11 +124,22 @@ export function veille(eintraege, { objekte = null, ausgangsdokumente = null } =
     }
   }
   const exakt = new Set(out.filter((x) => x.art === AUFFAELLIGKEIT.DUBLETTE_EXAKT).map((x) => x.wurzeln.join("|")));
+  // l-revue-b (11.11.2026) : UNE PAIRE, UNE ANOMALIE. Deux pièces semblables
+  // sur les DEUX critères (Lieferant+Betrag+Tag et nom+Tag) sortaient deux fois
+  // sous le même `id` (clé React en double, deux faits identiques dans la file).
+  // `merkmal` reste le premier critère (lecteurs existants) ; `merkmale` les dit tous.
+  const jePaar = new Map();
   for (const [s, w] of jeIdentitaet.entries()) {
     const ws = [...w].sort();
     if (ws.length > 1 && !exakt.has(ws.join("|"))) {
-      out.push(anomalie(AUFFAELLIGKEIT.DUBLETTE_WAHRSCHEINLICH, ws.join("+"), { wurzeln: ws, werte: { merkmal: s.startsWith("b|") ? "lieferant_betrag_tag" : "name_tag" } }));
+      const k = ws.join("+"), m = s.startsWith("b|") ? "lieferant_betrag_tag" : "name_tag";
+      if (!jePaar.has(k)) jePaar.set(k, { ws, merkmale: [] });
+      if (!jePaar.get(k).merkmale.includes(m)) jePaar.get(k).merkmale.push(m);
     }
+  }
+  for (const [k, { ws, merkmale }] of jePaar.entries()) {
+    const sortiert = [...merkmale].sort();
+    out.push(anomalie(AUFFAELLIGKEIT.DUBLETTE_WAHRSCHEINLICH, k, { wurzeln: ws, werte: { merkmal: sortiert[0], merkmale: sortiert } }));
   }
 
   // ③ ④ LES ZEIGER : absents, ou vers rien.

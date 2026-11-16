@@ -71,7 +71,7 @@ describe("garde-fous : on ne doit jamais pouvoir verrouiller l'application", () 
 
 describe("validation à la saisie — l'erreur est dite AVANT d'enregistrer", () => {
   it("une liste correcte passe", () => {
-    // Q9 (03.09, Wilfrid) : les profils qui changent les droits restent dans la
+    // Q9 (03.09, Proprietaire) : les profils qui changent les droits restent dans la
     // liste la ou le standard les porte — une liste correcte les garde.
     expect(schreibRechteFehler("plan", [...unentziehbar("plan"), "einsatzleiter", "kraftstoff"])).toBeNull();
     expect(schreibRechteFehler("plan", ["einsatzleiter", "kraftstoff"])).toMatch(/behalten ihr Schreibrecht/);
@@ -89,7 +89,8 @@ describe("validation à la saisie — l'erreur est dite AVANT d'enregistrer", ()
 
 describe("qui a le droit de changer ces règles", () => {
   it("Administrator, GF et Teamleiter — personne d'autre (Wortlaut)", () => {
-    expect(DARF_RECHTE_AENDERN.sort()).toEqual(["chefin", "master", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect([...DARF_RECHTE_AENDERN].sort()).toEqual(["master"]);
     for (const d of ["kraftstoff", "lohn", "material", "lnb", "fuhrpark", "verwaltung", "statistiker"])
       expect(DARF_RECHTE_AENDERN).not.toContain(d);
   });

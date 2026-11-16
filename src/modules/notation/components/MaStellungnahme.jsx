@@ -28,7 +28,7 @@
 //  quelqu'un : le texte part avec la langue active, la Disposition la lit
 //  écrite à côté du texte (`SchuldZeile`), et personne ne réécrit ses mots.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 // `LANG` est une liaison VIVE du module i18n (réassignée par `setActiveLang`,
 // n°348) : la lire au moment de l'envoi donne la langue dans laquelle il vient
 // d'écrire, pas celle du chargement de l'écran.
@@ -40,14 +40,14 @@ import { useMeineStellungnahmen } from "../hooks.js";
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
 function Karte({ s, onAntwort, nurLesen }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(""); const bewertet = !s.beantwortet && s.bewertet === true; const zu = !s.beantwortet && !bewertet && s.status === "erledigt";   /* AUDIT2-1113 A2-gestes-13 : `bewertet` n'arrive que sous l'interrupteur notation:bewertet_schliesst */   // mod-notation 1111 ⑧ : affaire close sans réponse — la carte ne réclame plus, le champ reste
   return (
-    <div className={"kf-item " + (s.beantwortet ? "gruen" : "orange")}>
+    <div className={"kf-item " + (s.beantwortet ? "gruen" : (zu || bewertet) ? "grau" : "orange")}>
       <div className="kf-item-h">
         <b className="kf-item-t">{s.betreff}</b>
         <span className="grow" />
-        <span className={"kf-chip " + (s.beantwortet ? "gruen" : "orange")}>
-          {s.beantwortet ? "💬 " + tt("beantwortet") : "💬 " + tt("Antwort steht aus")}</span>
+        <span className={"kf-chip " + (s.beantwortet ? "gruen" : (zu || bewertet) ? "grau" : "orange")}>
+          {s.beantwortet ? "💬 " + tt("beantwortet") : bewertet ? "✓ " + tt("bewertet") : zu ? "✓ " + tt("erledigt") : "💬 " + tt("Antwort steht aus")}</span>
       </div>
       <div className="kf-item-z">
         {s.baustelle && <span className="kf-chip grau">{s.baustelle}</span>}
@@ -59,7 +59,7 @@ function Karte({ s, onAntwort, nurLesen }) {
           {s.antwort.sprache ? " · " + String(s.antwort.sprache).toUpperCase() : ""}</span>
         <div>{s.antwort.text}</div>
       </div>}
-      {!s.beantwortet && <div className="kf-item-g no-print">
+      {!s.beantwortet && !bewertet && <div className="kf-item-g no-print">
         <textarea className="inp ta" rows={3} value={text}
           aria-label={tt("Antwort")} placeholder={tt("Antwort")}
           disabled={nurLesen}
@@ -102,7 +102,7 @@ export default function MaStellungnahme({ me, toast, nurLesen = false }) {
   };
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">✍</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("✍")}</span>
         <span className="sec-t">{tt("Stellungnahme erbeten")} ({st.offen.length})</span></div>
       <div className="sec-b">
         <div className="kf-liste">

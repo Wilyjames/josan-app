@@ -97,7 +97,7 @@ const LESE_NAMEN = [
 // nommée, et on mesure le registre entier avant et après.
 const SCHREIB_MARKEN = /\bsSet\s*\(|\bsRemove\s*\(|\bsDel\s*\(|\bsSeriell\s*\(|\.setItem\s*\(|\blogEreignis\s*\(|\bsaveFile\s*\(|\bschreiben\s*\(/;
 // Les verbes qui FERMENT. Une porte qui les porte ne se tolère jamais au
-// motif « outil » ou « migration » (règle de Wilfrid, 04.09 : rien de
+// motif « outil » ou « migration » (règle de Proprietaire, 04.09 : rien de
 // terminal ne se range dans un tiroir).
 const ENDGUELTIG = /(loesch|entfern|reset|abschliess|schliess|sperr|freigab|freigeb|ablehn|storn|verwerf|bereinig|zuruecksetz|austritt)/i;
 
@@ -131,7 +131,7 @@ function sammleDateien(wurzel, endung, aus = []) {
  *  la vie ne s'arrête pas ») et « seulement » (kraftstoff:1538). Une
  *  garde qui invente des noms ne se relit pas deux fois. L'état du bloc
  *  se porte donc d'une ligne à l'autre. */
-//  11.09.2026 — ORDRE DE WILFRID : le Gate Sweep des portes (cahier §16,
+//  11.09.2026 — ORDRE DE PROPRIETAIRE : le Gate Sweep des portes (cahier §16,
 //  bloc BF) doit exister et se lire à l'écran. Son banc
 //  (src/__tests__/gate-sweep.test.js) a besoin des DEUX outils de lecture
 //  ci-dessous, déjà éprouvés ici depuis le 04.09 : `nacktAlle` (le code sans
@@ -150,16 +150,31 @@ export function nacktAlle(zeilen) {
       l = l.slice(ende + 2);
       imBlock = false;
     }
-    l = l
-      .replace(/\\./g, "")
-      .replace(/"(?:[^"\\]|\\.)*"/g, '""')
-      .replace(/'(?:[^'\\]|\\.)*'/g, "''")
-      .replace(/`(?:[^`\\]|\\.)*`/g, "``")
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/\/\/.*$/, "");
-    const auf = l.indexOf("/*");
-    if (auf >= 0) { imBlock = true; l = l.slice(0, auf); }
-    return l;
+    // 15.11.2026 (M6.DIAG, gel 41) — DE GAUCHE À DROITE, PAS PAR PASSES.
+    // Retirer d'abord les chaînes, puis les commentaires, laissait deux
+    // apostrophes françaises (l'une dans un `/* … */`, l'autre dans le `//`
+    // qui suit) former une « chaîne » qui avalait le `*/` : le code de la
+    // ligne et des suivantes passait pour du commentaire (VW-02, 204891c606,
+    // 109 verts perdus au Sweep). Le premier ouvrant rencontré gagne.
+    l = l.replace(/\\./g, "");
+    let raus = "";
+    for (let i = 0; i < l.length;) {
+      const c = l[i];
+      if (c === "/" && l[i + 1] === "/") break;
+      if (c === "/" && l[i + 1] === "*") {
+        const ende = l.indexOf("*/", i + 2);
+        if (ende < 0) { imBlock = true; break; }
+        i = ende + 2;
+        continue;
+      }
+      if (c === '"' || c === "'" || c === "`") {
+        const ende = l.indexOf(c, i + 1);
+        if (ende >= 0) { raus += c + c; i = ende + 1; continue; }
+      }
+      raus += c;
+      i++;
+    }
+    return raus;
   });
 }
 
@@ -175,19 +190,38 @@ export function methodenVonObjekt(zeilen, nz, startIdx) {
     const auf = (n.match(/\{/g) || []).length;
     const zu = (n.match(/\}/g) || []).length;
     const vorher = tiefe;
-    if (vorher === 1 && !laufend) {
-      const m = n.match(/^\s*(?:async\s+)?\*?\s*([A-Za-z_$][\w$]*)\s*\(/)
-        || n.match(/^\s*([A-Za-z_$][\w$]*)\s*:\s*(?:async\s*)?(?:function\s*)?\(/);
+    // 15.11.2026 (M6.DIAG, gel 41) — UNE MÉTHODE SUR LA LIGNE D'OUVERTURE.
+    // `const kv = {   async faktenGesehen(a) { … },` (GF-21, ee0ba7a072) :
+    // la méthode se lit après le premier `{` de la ligne qui ouvre l'objet.
+    const kopfRest = i === startIdx && n.indexOf("{") >= 0 ? n.slice(n.indexOf("{") + 1) : null;
+    if ((vorher === 1 || kopfRest !== null) && !laufend) {
+      const quelle = kopfRest !== null ? kopfRest : n;
+      const m = quelle.match(/^\s*(?:async\s+)?\*?\s*([A-Za-z_$][\w$]*)\s*\(/)
+        || quelle.match(/^\s*([A-Za-z_$][\w$]*)\s*:\s*(?:async\s*)?(?:function\s*)?\(/);
       if (m && !/^(if|for|while|switch|catch|return|await|const|let|var)$/.test(m[1])) {
-        laufend = { name: m[1], zeile: i + 1, koerper: [] };
+        laufend = { name: m[1], zeile: i + 1, koerper: [], klammern: 0 };
       }
     }
-    if (laufend) laufend.koerper.push(zeilen[i]);
+    if (laufend) {
+      laufend.koerper.push(zeilen[i]);
+      laufend.klammern += (n.match(/\(/g) || []).length - (n.match(/\)/g) || []).length;
+    }
     tiefe += auf - zu;
     if (auf > 0) begonnen = true;
-    if (laufend && tiefe <= 1) { raus.push(laufend); laufend = null; }
+    // 05.11.2026 · lot L1 — UNE SIGNATURE SUR DEUX LIGNES NE FERME PLUS LA
+    // MÉTHODE. `async fahrerWechseln(id, { fahrerId = null } = {},` équilibre
+    // ses accolades sur sa PREMIÈRE ligne : la profondeur retombait à 1 et la
+    // méthode se fermait là, son corps entier (sSet, logEreignis) hors de la
+    // mesure. On n'arrête donc une méthode que lorsque sa liste de paramètres
+    // est refermée (`klammern <= 0`).
+    if (laufend && tiefe <= 1 && laufend.klammern <= 0) {
+      delete laufend.klammern; raus.push(laufend); laufend = null;
+    }
     if (begonnen && tiefe <= 0) break;
   }
+  // Une liste de paramètres jamais refermée (texte tronqué) : la méthode est
+  // rendue telle quelle plutôt que perdue.
+  if (laufend) { delete laufend.klammern; raus.push(laufend); }
   return raus.map((m) => ({ ...m, koerper: m.koerper.join("\n") }));
 }
 

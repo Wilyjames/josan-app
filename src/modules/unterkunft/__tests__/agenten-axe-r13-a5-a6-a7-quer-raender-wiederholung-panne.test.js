@@ -187,8 +187,10 @@ describe("R13 · A6 — le geste rejoue", () => {
     // La boite d'encaissement ne propose plus AUCUN montant : le geste
     // double ne peut plus etre PROPOSE par l'ecran (defaut du 02.09, repare).
     expect(zahlungVorgabe(z)).toBe(0);
-    // Et si quelqu'un force la main, l'excedent est VISIBLE, jamais gomme.
-    await unterkunftZahlungRepository.erfassen(id, { betrag: 800 }, AKTEUR);
+    // PR-verw-c-05 : sans confirmation, l'échéance soldée refuse (deux postes, même loyer).
+    await expect(unterkunftZahlungRepository.erfassen(id, { betrag: 800 }, AKTEUR)).rejects.toThrow(/bereits bezahlt/);
+    // Et si quelqu'un force la main (confirmation nommée), l'excedent est VISIBLE, jamais gomme.
+    await unterkunftZahlungRepository.erfassen(id, { betrag: 800, ueberzahlungBestaetigt: true }, AKTEUR);
     z = (await unterkunftZahlungRepository.liste()).find((x) => x.id === id);
     expect(z.betragIst).toBe(1600);
     const spuren = (await verlaufListe("unterkunft")).filter((e) => e.aktion === "zahlung_erfasst");

@@ -2,7 +2,7 @@
 //  LE NACHFASSEN DU QM — pointer, sans ordonner.
 //
 //  LA LOI. Wortlaut 287 fixe la limite du profil : « il propose, il
-//  n'ordonne pas ». §0 bis l.280 (22.10.2026, 21 h 05 heure réelle), Wilfrid,
+//  n'ordonne pas ». §0 bis l.280 (22.10.2026, 21 h 05 heure réelle), Proprietaire,
 //  réponse à la question (1) d'O6 : « nn il ne decident rien mais il dois
 //  lire pour pouvoir voir ce qui n a pas ete vite repondu et pointer cela
 //  pour que ca soit rapidemnt fait ». Le Nachfassen EST cette limite rendue
@@ -102,6 +102,9 @@ export function nachfassMeldung(eingabe) {
     autor: String(e.autor || "").trim(),
     ts: e.ts || "",
     ref: { art, refId },
+    // R3.3 (27.10.2026, Inhaber, Etappe 2 point 4) : le rang de CETTE relance
+    // pour la demande (1, 2, 3 …). Il entre dans l'identité de la cloche.
+    nummer: Number.isInteger(e.nummer) && e.nummer > 1 ? e.nummer : 1,
   };
 }
 
@@ -135,8 +138,14 @@ export function nachfassGlocken(meldung) {
   const art = String((m.ref && m.ref.art) || "").trim();
   const view = NACHFASS_ZIEL[art];
   if (!m.id || !view) return [];
+  // R3.3 (27.10.2026, Inhaber, Etappe 2 point 4) : UNE IDENTITE PAR RELANCE.
+  //  L'id fixe par demande rendait la seconde relance identique a la premiere :
+  //  `sende` l'ecartait comme une reemission, et celui qui avait lu la
+  //  premiere ne voyait rien. La premiere garde l'id d'avant ; la n-ieme porte
+  //  « #n ». La precedente est retiree a l'envoi (nachfassGlockeLaeuten).
+  const nr = Number.isInteger(m.nummer) && m.nummer > 1 ? `#${m.nummer}` : "";
   return (m.rollen || []).filter(Boolean).map((rolle) => ({
-    id: `${m.id}:${rolle}`,
+    id: `${m.id}${nr}:${rolle}`,
     an: "dispo:" + rolle,
     typ: m.typ || "qm_nachfass",
     prioritaet: m.prioritaet || "normal",

@@ -84,7 +84,7 @@ const BUERO = readFileSync(new URL("../buero.js", import.meta.url), "utf8");
 
 describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
   it("MESURE — les sources du document passent par une seule requête", () => {
-    // 22.10.2026, ordre de Wilfrid (23 h) : les corrections manuelles de l'AZK
+    // 22.10.2026, ordre de Proprietaire (23 h) : les corrections manuelles de l'AZK
     // (state:azkkorrektur) sont la SIXIÈME source de l'écran — même requête,
     // même repli, même règle de panne que les cinq autres.
     for (const k of ["antraege:", "verwaltung:", "merk:", "buero:", "bkonfig:", "azkKorrekturen:"]) {
@@ -95,7 +95,7 @@ describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
 
   // ──────────────────────────────────────────────────────────
   //  02.09.2026 (vague 2, cluster lohn) — LES DEUX PREUVES DE LA PANNE
-  //  SONT RETOURNÉES. Wilfrid a tranché le 02.09 : « corrige les 245 ».
+  //  SONT RETOURNÉES. Proprietaire a tranché le 02.09 : « corrige les 245 ».
   //  Reprise une à une, la panne annoncée ne naît pas : `q.isError` est
   //  STRUCTURELLEMENT inatteignable. Les cinq sources passent toutes par
   //  `sGet` (`lib/storage.js`) — directement, ou par `bueroRepository.liste` /
@@ -107,11 +107,24 @@ describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
   //  Le code de l'écran n'est pas touché ; ce sont ces gardes-là qui doivent
   //  tenir, et ce sont elles que ce banc épingle désormais.
   it("SAIN — les cinq sources passent par des lectures qui ne rejettent jamais", () => {
-    for (const appel of ["await sGet(\"state:antraege\", [])", "await sGet(\"state:verwaltung\", {})",
-      "await sGet(NACHWEIS_KEY, {})", "await bueroRepository.liste()",
-      "await bueroRepository.konfigListe()"]) {
-      expect(VUE, `la requête lit ${appel}`).toContain(appel);
+    // R3.4 (Lohn-Perf) : les cinq lectures partent ensemble (`Promise.all`) ;
+    // c'est parce qu'aucune ne rejette que l'attente commune ne rejette pas.
+    // 04.11.2026 · AUD-D16-G5-016 : la requête de l'écran est `nachweisQuellenLesen`
+    // (lohn/nachweisQuellen.js) — les clés nues passent par `sGetViele`, qui ne
+    // rejette pas davantage : toute panne de la lecture groupée repart clé par
+    // clé par `sGet` (lib/storage.js, `einzeln`).
+    const QUELLEN = readFileSync("src/modules/lohn/nachweisQuellen.js", "utf8");
+    expect(VUE).toContain("queryFn: nachweisQuellenLesen,");
+    for (const appel of ["sGetViele([\"state:antraege\", \"state:verwaltung\", NACHWEIS_QUELLEN_KEY,", "bueroRepository.liste()",
+      "bueroRepository.konfigListe()"]) {
+      expect(QUELLEN, `la requête lit ${appel}`).toContain(appel);
     }
+    const STORE = readFileSync("src/lib/storage.js", "utf8");
+    // A.l-zero (11.11.2026) : le train 32 a glissé `gesteZurueck(echt,fremde);` (PR-dispo-c-08 : la lecture du geste
+    // redevient à faire) — synchrone, sur deux tableaux de même longueur : il ne rejette pas. Prouvé par
+    // src/lib/__tests__/l-zero-geste-version-bleibt-bei-gefallener-relesung.test.js ③ (rouge si gesteZurueck jette).
+    expect(STORE).toContain("catch(e){if(istSitzungTot(e))sitzungTotMelden();gesteZurueck(echt,fremde);await einzeln(teil);continue;}");
+    expect(STORE).toContain("function gesteZurueck(keys,fremde){keys.forEach((k,j)=>{const g=gesten.get(k);if(g&&fremde[j]===null)g.gelesen=false;});}");
     // Les deux portes Büro ne sont que des `sGet` habillés.
     expect(BUERO).toContain("const l = await sGet(BUERO_KEY, []);");
     expect(BUERO).toContain("const k = await sGet(BUERO_KONFIG_KEY, {});");

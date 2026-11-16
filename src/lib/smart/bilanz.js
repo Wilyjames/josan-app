@@ -47,7 +47,7 @@ export const DANACH = Object.freeze({
 /** Dans la période [von, bis] (jours ISO), bornes comprises. Sans période,
  *  tout compte ; une date illisible ne compte pas. */
 function imZeitraum(zeit, zeitraum) {
-  const z = txt(zeit).slice(0, 10);
+  const z = (txt(zeit).length > 10 ? berlinTag(txt(zeit)) : "") || txt(zeit).slice(0, 10);   // MOD-SMART 11.11 : un instant se range au jour de Berlin (celui de `von`/`bis`), pas au jour UTC
   if (!zeitraum) return true;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(z)) return false;
   const von = txt(zeitraum.von).slice(0, 10), bis = txt(zeitraum.bis).slice(0, 10);

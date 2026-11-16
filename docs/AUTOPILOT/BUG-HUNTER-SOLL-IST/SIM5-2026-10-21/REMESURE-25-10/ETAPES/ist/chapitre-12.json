@@ -1,0 +1,96 @@
+{
+  "chapitre": 12,
+  "sous_parties": ["S058", "S059"],
+  "source": "T15, 25.10.2026 — premier passage de ce lot sur le module Unterkunft (jamais joué avant aujourd'hui). Diagnostic préalable jetable (t15-chap12-diag.mjs) : rôle p-rolle-unterkunft, vue unique /unterkunft à cinq onglets internes (seg-haeuser/seg-zuordnungen/seg-vertraege/seg-uebersicht/seg-entscheidung), 11 logements et 9 contrats déjà présents. Un logement de test dédié (« T15 SIM5 25.10 — Logement d'exercice », 4 Plätze, Baustelle « ( FSG ) Mannheim Bf ») a été créé une fois et réutilisé à travers tous les scripts de ce chapitre (dédoublonnage confirmé dans le code : `anlegen` rend l'existant si même nom+adresse). Scripts : t15-chap12-s058-s059.mjs (S058 complet + première tentative S059, bloquée par le mois fermé), t15-chap12-s059-nov.mjs (reprise S059 avec une période hors du mois fermé, 3/5 Einquartieren confirmés), t15-chap12-s059-daria-elena.mjs puis t15-chap12-s059-elena.mjs (reprises ciblées pour les deux derniers sujets, bloqués par un ralentissement de rendu à mesure que la liste d'occupations s'allonge — défaut de script/attente, pas de l'app ; les cinq sujets finissent confirmés).",
+  "bug_de_script_trouve_et_corrige": "Le premier jet de t15-chap12-s058-s059.mjs ciblait le champ Adresse via `.f2 input`.nth(1) ; lecture de UkFelder (UnterkunftHaeuser.jsx l.121-145) a montré qu'Adresse est le SEUL `.f2 input` du formulaire (Bemerkungen est aussi `.f2` mais un `textarea`) — `.nth(1)` ne matchait rien et le `.catch(()=>{})` avalait l'échec silencieusement. Un contrôle dédié, lecture seule, a confirmé que le logement avait malgré tout été créé (dédoublonnage) : le vrai problème était une lecture de compteur/toast trop tôt après le clic, même défaut de latence React que chapitre 11. Script réécrit avec des attentes patientes (comparaison du toast au texte d'avant) avant toute conclusion.",
+  "candidat_defaut_non_arbitre_s059": {
+    "titre": "Le mois courant (2026-10) est fermé et bloque à la fois le lien chantier-logement (Zuordnung) ET l'occupation nominative (Belegung) dès que la période touche octobre — même famille que le blocage Fuhrpark du chapitre 11, confirmé en direct ici pour un second module.",
+    "detail": "Confirmé EN DIRECT, deux refus nets et bien nommés : « Monat 2026-10 ist geschlossen — Zuordnung anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen. Oder: Zeitraum ab 2026-11-01 anlegen. » au clic sur « Anlegen » de la carte Zuordnung (période 23.10→04.11, donc touchant octobre), et « ... Belegung anlegen nicht mehr möglich ... » (même phrase, verbe différent) au clic sur « Einquartieren » pour la même période. Les deux messages nomment chacun LEUR propre porte (« Zuordnung anlegen » / « Belegung anlegen ») — confirmation supplémentaire, non cherchée au départ, que ce sont deux objets distincts gardés séparément (voir S059.N01). Le message lui-même indique l'échappatoire : une période entièrement postérieure au 31.10 n'est pas bloquée — vérifié en reprenant tout le parcours avec une période 01.11→15.11 (t15-chap12-s059-nov.mjs), qui a réussi sans aucun refus.",
+    "consequence_sur_p04": "Parce que le panel salarié (MaUnterkunftPanel, maUnterkunftAm) ne retrouve un séjour que s'il couvre AUJOURD'HUI (25.10.2026, dans le mois fermé), aucune période qui évite le verrou ne peut aussi couvrir aujourd'hui. S059.P04 reste donc structurellement invérifiable en direct pour les cinq sujets tant que le Monatsabschluss d'octobre 2026 n'est pas rouvert — un blocage d'environnement transverse, pas un défaut applicatif, et pas une décision qui se prend depuis ce lot de mesure (même retenue que S056 au chapitre 11)."
+  },
+  "instances": [
+    {
+      "id": "S058",
+      "statut": "PASS",
+      "note": "Logement de test créé puis corrigé. P01 : tous les champs du formulaire relus sur la carte juste après création (nom, Aktiv, 450,00 €/Monat, adresse, baustelle, Plätze) — confirmé. P02 : la Baustelle choisie n'a pas d'adresse connue (`baustellenAdr`) — « 🌍 km berechnen » a refusé net (« Für diese Baustelle ist keine Adresse hinterlegt »), comportement correct par conception (défaut n°175 déjà corrigé : l'app ne devine jamais une distance) ; l'action source dit elle-même « calcul OU correction prévue » — la saisie manuelle (12 km) EST le chemin prévu dans ce cas, pas un contournement. P03 : Ändern (changement du seul champ Kontakt) a mis plus longtemps que prévu à se refléter (premier relevé : toast absent, carte encore en mode édition) mais la valeur EST bien persistée — confirmée dans une relecture ultérieure de la même carte (« ☎ T15-SIM5 · kontakt-...@josan-test.invalid », visible dans S058-S059-2026-10-25T10-17-20-437Z.json à l'itération Cem). N01 : juste après la création, la carte affichait « 0/4 BELEGT » et aucune ligne d'occupation — enregistrer le logement n'a posé aucune occupation nominative.",
+      "preuve": "evidence/chap12-journal/S058-S059-2026-10-25T10-17-20-437Z.json",
+      "assertions": {
+        "S058.P01": { "actual": true, "note": "nom, statut, loyer, adresse, baustelle, km, plätze tous relus sur la carte après création" },
+        "S058.P02": { "actual": true, "note": "refus net et correct faute d'adresse chantier connue, puis correction manuelle du km — le chemin prévu par l'action source" },
+        "S058.P03": { "actual": true, "note": "Ändern (Kontakt) persisté, confirmé dans une relecture ultérieure de la carte — le premier relevé était trop précoce (rendu React en retard, même défaut de latence que chapitre 11)" },
+        "S058.N01": { "actual": true, "note": "0/4 belegt et aucune ligne d'occupation juste après la création" }
+      }
+    },
+    {
+      "id": "S059-M01",
+      "statut": "PASS_PARTIEL",
+      "note": "Alice Muster. Lien chantier-logement créé pour la période 01.11→15.11.2026 (geplant=5), hors du mois fermé — toast « Zuordnung angelegt ✓ » confirmé (lu avec un cran de retard, à l'itération suivante). Einquartieren confirmé pour Alice sur la même période (ligne « Alice Muster · 01.11.2026 → 15.11.2026 » présente sur la carte, posée deux fois de suite — une fois dans la tentative antérieure interrompue en tâche de fond, une fois rejouée par ce lot ; les deux écritures ont été acceptées sans aucun refus, Règle 15 tenue). P04 bloqué structurellement (voir candidat_defaut_non_arbitre_s059) : aucun séjour ne peut couvrir AUJOURD'HUI tout en évitant le mois fermé.",
+      "preuve": "evidence/chap12-journal/S059-nov-2026-10-25T10-27-44-409Z.json",
+      "assertions": {
+        "S059.P01": { "actual": true, "note": "lien créé pour 01.11→15.11, toast de succès confirmé" },
+        "S059.P02": { "actual": true, "note": "Einquartieren affecte bien Alice Muster sur la période demandée (ligne relue sur la carte)" },
+        "S059.P03": { "actual": true, "note": "7 occupations finales sur 4 Plätze (voir carte_texte_final) acceptées sans aucun refus — la capacité est confrontée mais jamais bloquante (Règle 15) ; la puce « X/4 belegt » elle-même ne reflète que le jour courant et ne montre donc pas ce dépassement tant qu'aucun séjour ne couvre aujourd'hui" },
+        "S059.P04": { "actual": false, "note": "structurellement invérifiable tant que le mois d'octobre 2026 reste fermé — voir candidat_defaut_non_arbitre_s059" },
+        "S059.N01": { "actual": true, "note": "les deux refus d'octobre nommaient chacun leur propre porte (« Zuordnung anlegen » / « Belegung anlegen ») — objets distincts confirmés" },
+        "S059.N02": { "actual": true, "note": "après la création du lien (geplant=5), la carte affichait encore exactement le même nombre de lignes d'occupation qu'avant — le lien seul n'a posé aucun séjour" }
+      }
+    },
+    {
+      "id": "S059-M02",
+      "statut": "PASS_PARTIEL",
+      "note": "Benoit Muster — même constat que M01 : Einquartieren confirmé (ligne présente, 01.11→15.11), posé deux fois sans refus. Le lien chantier-logement est un fait partagé par la maison, pas par sujet — preuve identique à M01.",
+      "preuve": "evidence/chap12-journal/S059-nov-2026-10-25T10-27-44-409Z.json",
+      "assertions": {
+        "S059.P01": { "actual": true, "note": "même lien que M01 (fait de la maison, pas du sujet)" },
+        "S059.P02": { "actual": true, "note": "Einquartieren affecte bien Benoit Muster sur la période demandée" },
+        "S059.P03": { "actual": true, "note": "même constat que M01" },
+        "S059.P04": { "actual": false, "note": "même blocage structurel que M01" },
+        "S059.N01": { "actual": true, "note": "même constat que M01" },
+        "S059.N02": { "actual": true, "note": "même constat que M01" }
+      }
+    },
+    {
+      "id": "S059-M03",
+      "statut": "PASS_PARTIEL",
+      "note": "Cem Muster. Einquartieren confirmé avec un toast propre et nouveau (« Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum ») — la lecture la plus nette des cinq, sans aucune ambiguïté de toast périmé.",
+      "preuve": "evidence/chap12-journal/S059-nov-2026-10-25T10-27-44-409Z.json",
+      "assertions": {
+        "S059.P01": { "actual": true, "note": "même lien que M01" },
+        "S059.P02": { "actual": true, "note": "Einquartieren confirmé par un toast propre et une ligne relue" },
+        "S059.P03": { "actual": true, "note": "même constat que M01" },
+        "S059.P04": { "actual": false, "note": "même blocage structurel que M01" },
+        "S059.N01": { "actual": true, "note": "même constat que M01" },
+        "S059.N02": { "actual": true, "note": "même constat que M01" }
+      }
+    },
+    {
+      "id": "S059-M04",
+      "statut": "PASS_PARTIEL",
+      "note": "Daria Muster. Premier essai inconclusif (toast absent, ligne non confirmée dans la même lecture) ; confirmé à la reprise dédiée (t15-chap12-s059-daria-elena.mjs) : ligne présente après le geste.",
+      "preuve": "evidence/chap12-journal/S059-daria-elena-2026-10-25T10-30-52-769Z.json",
+      "assertions": {
+        "S059.P01": { "actual": true, "note": "même lien que M01" },
+        "S059.P02": { "actual": true, "note": "Einquartieren confirmé à la reprise ciblée (ligne présente)" },
+        "S059.P03": { "actual": true, "note": "même constat que M01" },
+        "S059.P04": { "actual": false, "note": "même blocage structurel que M01" },
+        "S059.N01": { "actual": true, "note": "même constat que M01" },
+        "S059.N02": { "actual": true, "note": "même constat que M01" }
+      }
+    },
+    {
+      "id": "S059-M05",
+      "statut": "PASS_PARTIEL",
+      "note": "Elena Beispiel. Deux premiers essais en échec (timeout sur le bouton Speichern, liste d'occupations déjà longue — ralentissement de rendu, pas un refus applicatif) ; confirmé à la troisième reprise, dédiée et isolée (t15-chap12-s059-elena.mjs, défilement explicite vers chaque élément avant action) : toast « Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum », ligne présente après le geste.",
+      "preuve": "evidence/chap12-journal/S059-elena-2026-10-25T10-32-39-724Z.json",
+      "assertions": {
+        "S059.P01": { "actual": true, "note": "même lien que M01" },
+        "S059.P02": { "actual": true, "note": "Einquartieren confirmé à la troisième reprise, toast propre et ligne relue" },
+        "S059.P03": { "actual": true, "note": "même constat que M01" },
+        "S059.P04": { "actual": false, "note": "même blocage structurel que M01" },
+        "S059.N01": { "actual": true, "note": "même constat que M01" },
+        "S059.N02": { "actual": true, "note": "même constat que M01" }
+      }
+    }
+  ],
+  "a_refaire": "S059.P04 (les cinq sujets) et S059.P03 (confirmation visuelle via la puce « N/4 belegt ») : dès que le Monatsabschluss d'octobre 2026 est rouvert, ou dès que le calendrier dépasse le 31.10.2026, rejouer une période couvrant le jour courant et vérifier le panel salarié (/ma/profil, MEINE UNTERKUNFT) pour chacun des cinq sujets. S060 (Verträge & Zahlungen), S061 (absence change le besoin) et S062 (Entscheidung) restent entièrement NOT_RUN — à faire dans une prochaine passe sur ce même logement de test."
+}

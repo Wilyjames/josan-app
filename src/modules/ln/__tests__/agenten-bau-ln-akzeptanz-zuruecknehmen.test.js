@@ -103,8 +103,8 @@ describe("la porte — akzeptanzZuruecknehmen", () => {
   it("rien n'est effacé : la reprise NOMME qui, quand, pourquoi — et qui avait accepté", async () => {
     const rec = await akzeptiert();
     const r = await lnManagementRepository.akzeptanzZuruecknehmen({
-      key: KEY, rec, grund: "Falsche Baustelle", akteur: "Wilfrid", rolle: "master" });
-    expect(r.rec.akzeptanzZurueck.von).toBe("Wilfrid");
+      key: KEY, rec, grund: "Falsche Baustelle", akteur: "Proprietaire", rolle: "master" });
+    expect(r.rec.akzeptanzZurueck.von).toBe("Proprietaire");
     expect(r.rec.akzeptanzZurueck.grund).toBe("Falsche Baustelle");
     expect(r.rec.akzeptanzZurueck.warPruefer, "qui avait accepté reste au dossier").toBe("Tobias");
     expect(r.rec.akzeptanzZurueck.ts).toBeTruthy();
@@ -143,19 +143,21 @@ describe("la porte — akzeptanzZuruecknehmen", () => {
     expect(r.rec.st).toBe("hochgeladen");
   });
 
-  it("MOIS CLOS : la porte refuse — une facture s'est peut-être appuyée dessus", async () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNG ANGEPASST, Inhaber-Entscheid
+  // 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung (Wortlaut PR #20,
+  // 6472256730, point 3). La reprise passe dans le mois clos, NOTE le mois
+  // (« nach Abschluss ») et la clôture reste intacte. Avant : `.rejects.
+  // toThrow(/geschlossen/)` puis la même reprise après réouverture.
+  it("MOIS CLOS : la porte passe et le NOTE — ohne Lohnwirkung", async () => {
     const rec = await akzeptiert();
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Wilfrid", rolle: "master",
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Proprietaire", rolle: "master",
       erzwungen: true, schnappschuss: null });
-    await expect(lnManagementRepository.akzeptanzZuruecknehmen({
-      key: KEY, rec, grund: "Eine Seite fehlte", akteur: "Tobias", rolle: "lnb", monat: MONAT }))
-      .rejects.toThrow(/geschlossen/);
-
-    await abschlussRepository.oeffnen({ monat: MONAT, grund: "LN neu prüfen",
-      akteur: "Wilfrid", rolle: "master" });
     const r = await lnManagementRepository.akzeptanzZuruecknehmen({
       key: KEY, rec, grund: "Eine Seite fehlte", akteur: "Tobias", rolle: "lnb", monat: MONAT });
     expect(r.rec.st).toBe("hochgeladen");
+    expect(r.lohnMonatZu).toBe(MONAT);
+    expect(r.nachAbschluss).toBe(true);
+    expect(await abschlussRepository.istGeschlossen(MONAT)).toBe(true);
   });
 
   it("un LN qui N'EST PAS accepté ne se reprend pas", async () => {

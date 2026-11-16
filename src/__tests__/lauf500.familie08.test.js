@@ -184,9 +184,14 @@ describe("S188 · présent mais NON confirmé", () => {
       statusMap: new Map(),
     });
     const b = p.punkte.find((x) => x.id === "bestaetigt");
-    expect(b.offen, "une heure non confirmée est une heure payée sans témoin").toBe(1);
-    expect(b.hinweis).toMatch(/ohne dass jemand sie bestätigt hat/);
+    // audit 10.11 Lohn m1 — verrou réécrit, aussi strict : avec « nur bestätigt » (défaut dès qu'il y a une statusMap),
+    // le Lohn-Monat EXCLUT l'heure non confirmée ; le point le dit au lieu d'annoncer qu'elle est payée.
+    expect(b.offen, "une heure non confirmée se compte à part").toBe(1);
+    expect(b.hinweis).toMatch(/werden nicht bezahlt, solange der Mitarbeiter sie nicht bestätigt hat/);
     expect(p.bereit).toBe(false);
+    const ohneGate = abschlussPruefung({ monat: "2026-08", nurBestaetigt: false,
+      einsaetze: [{ id: "e1", date: "2026-08-12", wirk: { zaehlt: true }, tag: 3, block: 0 }], statusMap: new Map() });
+    expect(ohneGate.punkte.find((x) => x.id === "bestaetigt").hinweis, "sans « nur bestätigt », elle est payée sans témoin").toMatch(/ohne dass jemand sie bestätigt hat/);
   });
 });
 

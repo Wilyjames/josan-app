@@ -110,7 +110,13 @@ describe("(A) les codes d'action de App.jsx sont en souligné ASCII", () => {
     // 03.09 (16 h) : codes en souligné, le balayage lit spur/pauseSpur.
     // Le plafond en dur (« au plus dix ») ne mesurait rien : il montait avec
     // la dette. La règle juste est une ÉGALITÉ — mort ⇔ déclaré historique.
-    const tot = Object.keys(AKTION_LABEL).filter((c) => !BALAYAGE.codes.includes(c)).sort();
+    // 04.11.2026 (AUD-D01-G1-009) : les gestes de compte sont tracés par le
+    // SERVEUR (supabase/functions/admin-accounts, KONTO_SPUR_AKTIONEN et
+    // zugang_deaktiviert) — ces codes sont vivants, émis hors de src/.
+    const EDGE = readFileSync(path.resolve(process.cwd(), "supabase/functions/admin-accounts/index.ts"), "utf8");
+    const serverCodes = new Set([...EDGE.matchAll(/["']([a-z]+(?:_[a-z]+)+)["']/g)].map((m) => m[1]));
+    const tot = Object.keys(AKTION_LABEL)
+      .filter((c) => !BALAYAGE.codes.includes(c) && !serverCodes.has(c)).sort();
     expect(tot, "un code meurt sans être déclaré historique, ou l'inverse")
       .toEqual([...AKTION_HISTORISCH].sort());
   });

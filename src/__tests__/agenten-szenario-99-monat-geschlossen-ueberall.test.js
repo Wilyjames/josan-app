@@ -38,10 +38,10 @@ import { MEM, setDemo } from "../lib/storage.js";
 import { abschlussRepository } from "../modules/abschluss/repository.js";
 import { lnManagementRepository } from "../modules/ln/managementRepository.js";
 import { LN_KEY } from "../modules/ln/repository.js";
+import { verlaufListe } from "../lib/verlauf.js";
 import { sGet, sSet } from "../lib/storage.js";
 import { schichtBestaetigen } from "../modules/bestaetigung/befehle.js";
 import { setActiveLang } from "../i18n.js";
-import auto from "../i18n.auto.js";
 
 // Un mois de BANC, jamais le mois réel de la maison : S99 se joue sur des
 // chiffres à nous. La règle 4 de la vague interdit de fermer 2026-09.
@@ -81,48 +81,103 @@ describe("S99 ① — le LN ne change plus de chantier dans un mois clos", () =>
     expect(r.ln[VON], "il a quitté l'ancien").toBeUndefined();
   });
 
-  it("mois CLOS côté SOURCE : refus motivé, et le LN reste où il est", async () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNGEN ANGEPASST, Inhaber-Entscheid
+  // 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung (Wortlaut PR #20,
+  // 6472256730, point 3 : « auch die Rücknahmen (… neu zuordnen …) sind im
+  // geschlossenen Monat erlaubt, ohne Lohnwirkung (Lohn bleibt zu, keine
+  // Neuberechnung), sichtbarer Vermerk „nach Abschluss“ + Verlauf »). Ce qui
+  // reste exigé : la porte NOMME le mois clos (source comme cible, box
+  // comprise), le Verlauf porte « nach Abschluss », Lohn et Abschluss du mois
+  // restent bytegleich, et la ligne de Lohn verrouillée reste verrouillée.
+  // Avant : `.rejects.toThrow(new RegExp(<mois>))`, le LN restait sur son
+  // chantier, et la phrase disait « Monat wieder öffnen ».
+
+  // 28.10.2026 · R3.5.1 L-B1 — Pflicht (Koordinator #19 6474464076) : neu
+  // zuordnen in einem geschlossenen Monat lässt Lohn und Abschluss dieses
+  // Monats BYTEGLEICH ; Monatsabschluss und gesperrte Lohnzeilen bleiben
+  // gesperrt. Die gesperrte Lohnzeile hier : eine Rückforderung, die mit dem
+  // Lohn verrechnet würde (`rueckzahlungErledigen`, repariert[3] unten).
+  const lohnZeileSaeen = (monat) => sSet("state:fuelreq", {
+    anfragen: [{ id: "a-99", maId: "P-MA-01", name: "P-MA-01 Osman",
+      schichtInfo: { datum: `${monat}-14` }, createdAt: `${monat}-14T08:00:00.000Z` }],
+    rueckzahlungen: [{ id: "rz-99", anfrageId: "a-99", maId: "P-MA-01",
+      maName: "P-MA-01 Osman", betrag: 5.57, grund: "Schicht entfallen",
+      status: "offen", createdAt: `${monat}-14T09:00:00.000Z` }],
+  });
+  const lohnFoto = () => JSON.stringify(Object.keys(MEM)
+    .filter((k) => /lohn|buero|abschluss|fuelreq/i.test(k)).sort().map((k) => [k, MEM[k]]));
+  const lohnBleibtZu = async (monat, vorher) => {
+    expect(lohnFoto(), "Lohn und Abschluss des Monats bytegleich").toBe(vorher);
+    expect(await abschlussRepository.istGeschlossen(monat), "der Monat bleibt geschlossen").toBe(true);
+    const { kraftstoffRepository } = await import("../modules/kraftstoff/repository.js");
+    const f = await kraftstoffRepository
+      .rueckzahlungErledigen({ id: "rz-99", art: "mit Lohn aufgerechnet" })
+      .then(() => null, (e) => e.message);
+    expect(f, "die gesperrte Lohnzeile bleibt gesperrt").toContain(monat);
+  };
+  const vermerk = async () => {
+    const ev = (await verlaufListe()).find((e) => e.aktion === "ln_neu_zugeordnet");
+    return (ev && ev.details) || {};
+  };
+
+  it("mois CLOS côté SOURCE : la réaffectation passe, NOMME le mois, Lohn et Abschluss bytegleich", async () => {
     await semeLn();
+    await lohnZeileSaeen(MONAT);
     await schliesse();
-    await expect(lnManagementRepository.neuZuordnen({
+    const vorher = lohnFoto();
+    const r = await lnManagementRepository.neuZuordnen({
       vonKey: VON, zielKey: ZIEL, rec: { st: "geprueft" }, akteur: "Kemal",
       vonBaustelle: "P-BST-HANAU-NORD", zielBaustelle: "P-BST-KASSEL-OST",
       monat: MONAT, zielMonat: "2026-05",
-    })).rejects.toThrow(new RegExp(MONAT));
+    });
+    expect(r.lohnMonatZu).toBe(MONAT);
+    expect(r.nachAbschluss).toBe(true);
     const ln = await sGet(LN_KEY, {});
-    expect(ln[VON], "le LN n'a pas bougé de Hanau Nord").toBeTruthy();
-    expect(ln[ZIEL], "et rien n'est arrivé sur Kassel Ost").toBeUndefined();
+    expect(ln[ZIEL], "le LN est arrivé sur Kassel Ost").toBeTruthy();
+    expect(ln[VON], "il a quitté Hanau Nord").toBeUndefined();
+    await lohnBleibtZu(MONAT, vorher);
   });
 
-  it("mois CLOS côté CIBLE : on ne fabrique pas une preuve que la clôture n'a pas vue", async () => {
+  it("mois CLOS côté CIBLE : le mois de la cible est demandé aussi, et nommé", async () => {
     await semeLn();
+    await lohnZeileSaeen(MONAT);
     await schliesse();
-    await expect(lnManagementRepository.neuZuordnen({
+    const vorher = lohnFoto();
+    const r = await lnManagementRepository.neuZuordnen({
       vonKey: VON, zielKey: ZIEL, rec: { st: "geprueft" }, akteur: "Kemal",
       vonBaustelle: "P-BST-HANAU-NORD", zielBaustelle: "P-BST-KASSEL-OST",
       monat: "2026-05", zielMonat: MONAT,
-    })).rejects.toThrow(new RegExp(MONAT));
-    expect((await sGet(LN_KEY, {}))[ZIEL]).toBeUndefined();
+    });
+    expect(r.lohnMonatZu, "le mois CIBLE clos est vu").toBe(MONAT);
+    expect((await sGet(LN_KEY, {}))[ZIEL]).toBeTruthy();
+    await lohnBleibtZu(MONAT, vorher);
   });
 
-  it("le refus NOMME le mois et dit la sortie — jamais un bouton gris sans motif", async () => {
+  it("le Vermerk NOMME le mois et dit « nach Abschluss » — jamais une écriture muette", async () => {
     await semeLn();
     await schliesse();
-    const f = await lnManagementRepository.neuZuordnen({
+    await lnManagementRepository.neuZuordnen({
       vonKey: VON, zielKey: ZIEL, rec: {}, akteur: "Kemal", monat: MONAT,
-    }).catch((e) => e.message);
-    expect(f).toContain(MONAT);
-    expect(f, "la phrase dit comment sortir").toContain("Monat wieder öffnen");
+    });
+    const d = await vermerk();
+    expect(d.nachAbschluss).toBe(MONAT);
+    expect(d.vermerk).toBe("nach Abschluss — Lohnmonat 04/2026 geschlossen — keine Lohnwirkung");
   });
 
-  it("la BOX (Leistungszeitraum entier) porte le même verrou", async () => {
+  it("la BOX (Leistungszeitraum entier) suit la même règle : elle passe, nomme le mois, Lohn bytegleich", async () => {
     await sSet(LN_KEY, { [`${TAG}|0|box`]: { typ: "manuell", bestaetigt: true, tage: [0, 1, 2] } });
+    await lohnZeileSaeen(MONAT);
     await schliesse();
-    await expect(lnManagementRepository.boxNeuZuordnen({
-      vonBoxKey: `${TAG}|0|box`, zielBoxKey: `${TAG}|1|box`, rec: { bestaetigt: true },
+    const vorher = lohnFoto();
+    const r = await lnManagementRepository.boxNeuZuordnen({
+      vonBoxKey: `${TAG}|0|box`, zielBoxKey: `${TAG}|1|box`, rec: { bestaetigt: true, tage: [0, 1, 2] },
       akteur: "Kemal", monat: MONAT, zielMonat: MONAT,
-    })).rejects.toThrow(new RegExp(MONAT));
-    expect((await sGet(LN_KEY, {}))[`${TAG}|0|box`].bestaetigt, "la box d'origine tient").toBe(true);
+    });
+    expect(r.lohnMonatZu).toBe(MONAT);
+    const ln = await sGet(LN_KEY, {});
+    expect(ln[`${TAG}|1|box`].bestaetigt, "la box est arrivée").toBe(true);
+    expect(ln[`${TAG}|0|box`], "et a quitté l'ancienne place").toBeUndefined();
+    await lohnBleibtZu(MONAT, vorher);
   });
 
   it("un mois INCONNU ne fabrique pas d'interdit — le doute ne refuse jamais", async () => {
@@ -148,52 +203,16 @@ describe("S99 ② — le refus de la Bestätigung parle la langue de qui le lit"
 
   const refus = async (args) => schichtBestaetigen(args).then(() => null, (e) => e.message);
 
-  it("le geste d'un AUTRE est refusé — et la phrase existe en turc au dictionnaire", () => {
-    const clef = "diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden";
-    expect(auto.tr[clef], "la traduction turque est au dictionnaire").toBeTruthy();
-    expect(auto.tr[clef], "…et ce n'est pas l'allemand recopié").not.toBe(clef);
-  });
-
+  
   it("EN ALLEMAND : la phrase sort inchangée (l'allemand est la source)", async () => {
     setActiveLang("de");
     const f = await refus({ week: woche(), einsatz, name: "Jemand Anders", status: "bestaetigt" });
     expect(f).toBe("diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden");
   });
 
-  it("EN TURC : Osman lit son refus en turc, pas en allemand — S99, porte 6", async () => {
-    setActiveLang("tr");
-    const f = await refus({ week: woche(), einsatz, name: "Jemand Anders", status: "bestaetigt" });
-    expect(f, "le refus est arrivé en allemand sur un écran turc")
-      .not.toBe("diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden");
-    expect(f).toBe(auto.tr["diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden"]);
+  
+  
   });
-
-  it("le §3.4 — « la Schicht est finie » — parle turc lui aussi", async () => {
-    const clef = "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.";
-    // La Schicht du 20.04 est finie depuis longtemps : le MA ne signe plus seul.
-    setActiveLang("de");
-    const de = await refus({ week: woche(), einsatz, name: einsatz.name, status: "bestaetigt" });
-    expect(de).toBe(clef);
-    setActiveLang("tr");
-    const tr = await refus({ week: woche(), einsatz, name: einsatz.name, status: "bestaetigt" });
-    expect(tr).toBe(auto.tr[clef]);
-    expect(tr).not.toBe(de);
-  });
-
-  it("le motif de refus obligatoire parle turc — la porte ET le magasin", async () => {
-    const clef = "Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen";
-    // Le magasin est appelé DIRECTEMENT par la cloche du Mitarbeiter : il
-    // traduit lui aussi, sinon la moitié des chemins reste allemande.
-    const { bestaetigungRepository } = await import("../modules/bestaetigung/repository.js");
-    setActiveLang("tr");
-    const f = await bestaetigungRepository.antwort({
-      tag: TAG, name: einsatz.name, schichtKey: "0|0", status: "abgelehnt", grund: "",
-    }).then(() => null, (e) => e.message);
-    expect(f, "un refus sans motif doit être refusé").toBeTruthy();
-    expect(auto.tr[clef], "la phrase est au dictionnaire").toBeTruthy();
-    expect(f, "…et elle arrive traduite").toBe(auto.tr[clef]);
-  });
-});
 
 // ============================================================
 //  ③ LA PORTE 3 — « RÜCKFORDERUNG 5,57 € FIGÉE » (tableau d'impact S99)

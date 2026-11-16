@@ -8,15 +8,16 @@
 //  Backend : 'kv' (sert aussi la démo, en mémoire). Realtime : topic Broadcast
 //  « anschlaege » → invalidation debouncée (§1.3).
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sGetViele, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-import { darfSchreiben, istProfil } from "../../lib/roles.js";
+import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "../../lib/verlauf.js";
+import { darfSchreiben, istProfil, schreibRechteAktuell } from "../../lib/roles.js";
 import { torWache } from "../../lib/torwache.js";
 import { dateienRepository } from "../dateien/repository.js";
-import { baueAnschlag, migriereBrett } from "./logic.js";
+import { baueAnschlag, migriereBrett, lesungGueltig, brettMigrationErlaubt, anschlagText, kurzTitel } from "./logic.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 
 export const ANSCHLAEGE_KEY = "state:anschlaege";
 export const LESUNGEN_KEY = "state:anschlag_lesungen";
@@ -24,6 +25,7 @@ export const ANSCHLAEGE_QK = ["anschlaege", "state"];
 export const LESUNGEN_QK = ["anschlaege", "lesungen"];
 export const ANSCHLAEGE_TOPIC = "anschlaege";
 const MAX = 200; // borne de rétention KV
+let migrationWartet = false;   // R3.4 : une seule attente du profil par page (migriereVomLegacy)
 
 function invalidate() {
   try {
@@ -65,7 +67,7 @@ function rollenSperre(vonRolle, schreibRechte = null) {
 }
 
 const _anschlaegeRepositoryRoh = {
-  async list() { return sGet(ANSCHLAEGE_KEY, { items: [] }); },
+  async list() { const kw = kommWelt(); return kw ? { items: kw.anschlaege } : sGet(ANSCHLAEGE_KEY, { items: [] }); },
   async lesungen() { return sGet(LESUNGEN_KEY, {}); },
 
   /** Créer une annonce. */
@@ -74,7 +76,7 @@ const _anschlaegeRepositoryRoh = {
     const sperre = rollenSperre(vonRolle, schreibRechte);   // S72 — la matrice, pas `allTopics`
     if (sperre) throw sperre;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN
     // DOUBLE ENVOI N'EST PAS DEUX ANNONCES. Mesure du banc rouge : deux
     // departs du meme clic posaient 2 annonces identiques, et ce n'est pas
     // seulement du bruit au tableau — chacune reclame sa Lesebestaetigung a
@@ -107,7 +109,7 @@ const _anschlaegeRepositoryRoh = {
     // NON PLUS. La clef reste le chemin fort (deux clefs = deux publications
     // voulues) ; mais un emetteur qui n'en frappe pas — rejeu hors ligne,
     // F5 pendant l'envoi — posait encore deux annonces identiques, et
-    // didem-19 le mesurait. La forme est celle que Wilfrid a tranchee pour
+    // didem-19 le mesurait. La forme est celle que Proprietaire a tranchee pour
     // buero (14-16.10) : l'egalite de contenu ENTIERE dans la minute, en
     // sautant les pieces a clef. Deux publications deliberees du meme texte
     // a plus d'une minute d'ecart restent deux annonces.
@@ -226,8 +228,10 @@ const _anschlaegeRepositoryRoh = {
     const beruehrt = titel !== undefined || text !== undefined;
     if (beruehrt && !clean(titel) && !clean(text)) throw new Error("Bitte Titel oder Text eingeben");
     const jetzt = new Date().toISOString();
-    const titelNeu = titel === undefined ? alt.titel : clean(titel) || alt.titel;
-    const textNeu = text === undefined ? alt.text : text;
+    const textNeu = text === undefined ? alt.text : anschlagText(text);   // 11.11 : même forme qu'à la création
+    // R3.3 — ein geleerter Titel wird wie beim Anlegen aus dem Text gebildet ;
+    // vorher kam der alte still zurück, während die Meldung « geändert » sagte.
+    const titelNeu = titel === undefined ? alt.titel : clean(titel) || kurzTitel(textNeu) || alt.titel;
     // ------------------------------------------------------------
     //  05.09.2026, S72 — LE FOND A-T-IL BOUGE ?
     //  « la modification remet-elle a zero les accuses de lecture ? Oui, quand
@@ -242,17 +246,17 @@ const _anschlaegeRepositoryRoh = {
     //  zero qu une fois — le second passage ne change plus le fond, donc
     //  `inhaltGeaendertAm` ne bouge pas et aucune signature neuve ne tombe.
     // ------------------------------------------------------------
-    const inhaltGeaendert = (alt.titel || "") !== (titelNeu || "") || (alt.text || "") !== (textNeu || "");
+    const inhaltGeaendert = (alt.titel || "") !== (titelNeu || "") || anschlagText(alt.text) !== anschlagText(textNeu);   // 11.11 : un blanc de fin de ligne n'est pas un changement de fond
     const neu = {
       ...alt,
       titel: titelNeu,
       text: textNeu,
-      zielgruppe: zielgruppe === undefined ? alt.zielgruppe : zielgruppe,
+      zielgruppe: zielgruppe === undefined ? alt.zielgruppe : baueAnschlag({ zielgruppe, id: id }).zielgruppe,   // 11.11 : même forme qu'à la création (« sakra » → ["sakra"])
       gueltigBis: gueltigBis === undefined ? alt.gueltigBis : (gueltigBis || null),
       dateiName: dateiName === undefined ? (alt.dateiName || null) : (dateiName || null),
       dateiId: dateiId === undefined ? (alt.dateiId || null) : (dateiId || null),
       geaendertAm: jetzt,
-      geaendertVon: von || null,
+      geaendertVon: von || null, geaendertVonRolle: vonRolle || null,   // AUD-D07-G2-008 : le profil, pour dire « Einsatzleitung » si le nom manque
       geaendertGrund: clean(grund),
       inhaltGeaendertAm: inhaltGeaendert ? jetzt : (alt.inhaltGeaendertAm || null),
     };
@@ -263,8 +267,8 @@ const _anschlaegeRepositoryRoh = {
     const unterschriften = Object.keys(fuer).length;
     // Ce que la correction rend CADUC (jamais ce qu'elle efface) : le journal
     // doit permettre de relire « 1/6 → 0/6 » sans ouvrir l'écran.
-    const entwertet = neu.inhaltGeaendertAm
-      ? Object.keys(fuer).filter((k) => !(String(fuer[k] || "") > String(neu.inhaltGeaendertAm))).length
+    const entwertet = inhaltGeaendert   // 11.11 : ce que CETTE correction rend caduc — pas ce qui l'était déjà
+      ? Object.keys(fuer).filter((k) => lesungGueltig(alt, fuer[k])).length
       : 0;
     await logEreignis({
       domaene: "anschlaege", aktion: "anschlag_geaendert", akteur: von || null,
@@ -273,7 +277,7 @@ const _anschlaegeRepositoryRoh = {
       details: { unterschriften, signaturenBehalten: true,
         zielgruppeVorher: alt.zielgruppe, zielgruppeNachher: neu.zielgruppe,
         gueltigBisVorher: alt.gueltigBis || null, gueltigBisNachher: neu.gueltigBis || null,
-        textGeaendert: (alt.text || "") !== (neu.text || ""),
+        textGeaendert: anschlagText(alt.text) !== anschlagText(neu.text),
         inhaltGeaendert, entwerteteUnterschriften: entwertet,
         anhangVorher: alt.dateiName || null, anhangNachher: neu.dateiName || null },
     });
@@ -313,7 +317,7 @@ const _anschlaegeRepositoryRoh = {
 
   /** Retirer une annonce du Brett — ses signatures RESTENT (voir ci-dessous). */
   // 04.09.2026 — `grund` optionnel dans la signature, obligatoire à l'écran
-  // (règle 1 de Wilfrid). Il n'est pas gardé par une exception ici : refuser
+  // (règle 1 de Proprietaire). Il n'est pas gardé par une exception ici : refuser
   // le geste des appelants techniques d'avant ce jour retirerait une trace au
   // lieu d'en ajouter une.
   async loeschen({ id, von, vonRolle, grund = null, schreibRechte = null, clientRequestId = null }) {
@@ -322,7 +326,7 @@ const _anschlaegeRepositoryRoh = {
     if (!id) return;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
     const alte = (store && store.items) || [];
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — LE MEME
     // RETRAIT REJOUE NE RETIRE PAS UNE SECONDE ANNONCE.
     //
     // CE QUE LA GARDE DU DESSOUS SAIT DEJA FAIRE, et ce banc le mesure en
@@ -342,7 +346,7 @@ const _anschlaegeRepositoryRoh = {
     const ruf = clean(clientRequestId) || null;
     const rufe = (store && store.rufe) || [];
     if (ruf && rufe.includes(ruf)) return { ok: true, schonGesehen: true };
-    const weg = alte.find((a) => a.id === id) || null;
+    const weg = alte.find((a) => a && a.id === id) || null;
     // 23.09.2026 (Gate Sweep ⑦) — UNE ANNONCE DÉJÀ PARTIE NE REPART PAS. Le
     // banc R16 tient la règle (« retirer une annonce inconnue n'écrit rien et
     // ne casse rien ») ; la porte, elle, réécrivait le Brett entier et posait
@@ -353,10 +357,10 @@ const _anschlaegeRepositoryRoh = {
     // Verlauf sans le réclamer, et un appel direct retirait une consigne de
     // sécurité du Brett sans un mot.
     if (!(typeof grund === "string" && grund.trim())) throw new Error("Grund ist Pflicht");
-    const items = alte.filter((a) => a.id !== id);
+    const items = alte.filter((a) => a && a.id !== id);
     await sSet(ANSCHLAEGE_KEY, { ...store, items,
       ...(ruf ? { rufe: [...rufe, ruf].slice(-MAX) } : {}) });
-    // 02.09.2026 — décision de Wilfrid, les 245 : retirer un Aushang GARDE ses
+    // 02.09.2026 — décision de Proprietaire, les 245 : retirer un Aushang GARDE ses
     // signatures (elles datent un fait) et écrit au Verlauf.
     //
     // ANCIENNE RÈGLE REMPLACÉE — l'en-tête disait « Supprimer une annonce
@@ -406,7 +410,7 @@ const _anschlaegeRepositoryRoh = {
   },
 
   /** Marquer une annonce lue par ce lecteur (idempotent). */
-  // 03.09.2026 — Q8, tranchée par Wilfrid : une LECTURE ne va pas au journal
+  // 03.09.2026 — Q8, tranchée par Proprietaire : une LECTURE ne va pas au journal
   // universel. Cet accusé est déjà daté par personne dans `state:anschlag_
   // lesungen` (c'est là que l'écran le lit, et que `loeschen` le compte) ;
   // le doubler au Verlauf écrirait une ligne par Aushang ouvert par chacun —
@@ -417,7 +421,15 @@ const _anschlaegeRepositoryRoh = {
     if (!id || !leserId) return;
     const les = await sGet(LESUNGEN_KEY, {});
     const fuer = (les && les[id]) || {};
-    if (fuer[leserId]) return { store: les };
+    // R3.3 — eine Signatur auf einem INZWISCHEN GEÄNDERTEN Text gilt nicht
+    // mehr (« Bitte erneut lesen ») : die neue Bestätigung ersetzt sie. Vorher
+    // kehrte die Porte bei jeder vorhandenen Signatur zurück, und der Knopf
+    // « gelesen & verstanden » blieb für immer wirkungslos.
+    if (fuer[leserId]) {
+      const st = await sGet(ANSCHLAEGE_KEY, { items: [] });
+      const anschlag = ((st && st.items) || []).find((a) => a && a.id === id);
+      if (!anschlag || lesungGueltig(anschlag, fuer[leserId])) return { store: les };
+    }
     const neu = { ...(les || {}), [id]: { ...fuer, [leserId]: wann || new Date().toISOString() } };
     await sSet(LESUNGEN_KEY, neu);
     invalidate();
@@ -427,11 +439,46 @@ const _anschlaegeRepositoryRoh = {
   /** Migration unique du legacy Schwarzes Brett vers les Anschläge (idempotent).
    *  Ne touche PAS state:brett/state:brettack (rétrocompat legacy). */
   async migriereVomLegacy() {
-    const brett = await sGet("state:brett", []);
-    const brettAck = await sGet("state:brettack", {});
+    // 27.10.2026 (Release 3.1) — LA BASCULE N'EST FAITE QUE PAR QUI PEUT ÉCRIRE
+    // les Aushänge : le Mitarbeiter n'a pas de règle pour state:anschlaege
+    // (trg_15) et un profil sans `anschlaege` est refusé par la base
+    // (20261027110000). La porte REFUSE donc (WRONG ACTOR, comme rollenSperre) ;
+    // le démarrage (App.jsx, bootVorab) pose la question AVANT, en silence
+    // (logic.js brettMigrationErlaubt) : la session suivante d'un ayant droit migre.
+    // Le refus a le texte de torWache (mêmes surcharges vivantes) ; le
+    // Mitarbeiter, que torWache laisse passer, est refusé ici.
+    const akteur = verlaufAkteur();
+    const drole = clean(akteur && akteur.drole);
+    // R3.4 (27.10.2026, banc Wächter sans Vorlauf) : au démarrage le profil n'est pas
+    // encore là — « acteur inconnu » laissait migrer TOUT le monde, le Mitarbeiter et
+    // les profils sans `anschlaege` compris (POST state:anschlaege refusé à chaque boot
+    // d'un monde non migré). Session annoncée sans profil : la bascule attend le profil
+    // (même régime que lohnsaetze.js#fichenNachDemProfil), puis juge le droit comme avant.
+    if (!drole && akteurWirdErwartet()) {
+      if (!migrationWartet) {
+        migrationWartet = true;
+        // Nach dem Profil dieselbe STILLE Frage wie App.jsx#bootVorab : ein Profil ohne
+        // `anschlaege` (lohn …) fragt die Porte nicht — sonst schreibt ihr Refus eine
+        // `zugriff_verweigert`-Zeile ins eventlog (Wächter ohne Vorlauf, 28.10.2026).
+        const ab = aufAkteur(() => { ab(); migrationWartet = false;
+          if (!brettMigrationErlaubt(verlaufAkteur())) return;
+          anschlaegeRepository.migriereVomLegacy().catch((e) => console.warn("[anschlaege] Migration nach dem Profil", e && e.message)); });
+      }
+      return { migriert: 0, wartet: true };
+    }
+    if (drole === "mitarbeiter")
+      throw new Error("Keine Berechtigung — das Mitarbeiterkonto verwaltet keine Aushänge");
+    if (istProfil(drole) && !darfSchreiben("anschlaege", drole, schreibRechteAktuell()))
+      throw new Error(torWache("anschlaege")("migriereVomLegacy") || "Diese Rolle darf keine Aushänge verwalten");
+    // R3.3 · Perf P1 (27.10.2026) : UNE lecture groupée, plus quatre en série —
+    // cette porte est sur le chemin critique du démarrage (bootVorab.mig) :
+    // banc scripts/r33/boot-bank, quatre allers-retours avant le menu.
+    const v = await sGetViele(["state:brett", "state:brettack", ANSCHLAEGE_KEY, LESUNGEN_KEY]);
+    const brett = v["state:brett"] ?? [];
+    const brettAck = v["state:brettack"] ?? {};
     if (!brett || !brett.length) return { migriert: 0 };
-    const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
-    const les = await sGet(LESUNGEN_KEY, {});
+    const store = v[ANSCHLAEGE_KEY] ?? { items: [] };
+    const les = v[LESUNGEN_KEY] ?? {};
     const r = migriereBrett(brett, brettAck, store, les);
     if (r.migriert > 0) {
       const vorherAnzahl = ((store && store.items) || []).length;
@@ -533,7 +580,7 @@ export const anschlaegeRepository = seriellesRepository(ANSCHLAEGE_KEY, _anschla
 export async function seedeDemoAnschlaege() {
   return sSeriell(ANSCHLAEGE_KEY, async () => {
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
-    if (store && Array.isArray(store.items) && store.items.some((a) => a.demo)) return store; // déjà semé
+    if (store && Array.isArray(store.items) && store.items.some((a) => a && a.demo)) return store; // déjà semé
     const t = (min) => new Date(Date.now() - min * 60000).toISOString();
     const inTagen = (d) => { const x = new Date(); x.setDate(x.getDate() + d); return isoDay(x); };
     const mk = (o) => ({ ...baueAnschlag(o), demo: true });

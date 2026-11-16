@@ -1,7 +1,7 @@
 // ============================================================
 //  LA PRÜFUNG DU LOGEMENT, HORS DE TOUT ÉCRAN — Wortlaut 322.
 //
-//  WILFRID, mot pour mot : « le unterkunft entscheidung doit se faire
+//  PROPRIETAIRE, mot pour mot : « le unterkunft entscheidung doit se faire
 //  automatiquement...le prüfung doit se faire tout seul...pas
 //  manuellement..u dois trouver une solution de tel en sorte que le prüfung
 //  se fasse automatiquement..en hintergrund ».
@@ -28,7 +28,7 @@
 //
 //  CE QU'IL NE FAIT PAS, ET CE N'EST PAS UN OUBLI. Il n'enregistre RIEN, il
 //  ne réserve RIEN, il ne décide RIEN. La Prüfung devient automatique ; l'acte
-//  qui engage l'argent reste à l'homme tant que Wilfrid ne dit pas le
+//  qui engage l'argent reste à l'homme tant que Proprietaire ne dit pas le
 //  contraire, et le fichier de la décision le porte écrit depuis sa naissance
 //  (« RIEN NE SE RÉSERVE ICI »). La question lui est posée ; elle n'est pas
 //  tranchée ici.
@@ -43,14 +43,14 @@ import { dayDate, isoDay, heuteIso } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 import { niemandVorOrt, ruheVerstoesse } from "../../lib/woche.js";
 import { bettFuerBaustelle, kapazitaetsBilanz, unterkunftStatus } from "./logic.js";
-import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter,
+import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter, tageInFolge,
   AUSWAHL_GRUENDE, auswahlGruendeVon, nieKandidatVon } from "./entscheidung.js";
 import { tankProTagAusVerlauf, kmEinfachAusAnfragen, tagesKosten, planSignal } from "./tankgeld.js";
 import { verbundSignal } from "./verbund.js";
 import { rolleAufTagen } from "../fahrgemeinschaft/logic.js";
 import { planungsDistanz, MATRIX_ART, darfRanken, distanzLage }
   from "../einsatzsteuerung/logic.js";
-import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { einsatzAdresse } from "./kwBelegung.js";
 
 /** Les jours planifiés par homme et par Baustelle, avec la nuit.
  *
@@ -73,9 +73,16 @@ function tageAusPlan(weeks) {
           const pd = p.perDay && p.perDay[d];
           const name = pd && (pd.abgerechnet || pd.gemeldet);
           if (!name) continue;
-          const schluessel = `${titel}\u0000${name}`;
+          // R33 — UN HOMME, UN CHANTIER, UN DOSSIER. La clé était le texte BRUT :
+          // « Alzey » / « Anton Muster » et « Alzey  » / « anton  muster » (deux
+          // saisies de la même semaine à l'autre) faisaient deux dossiers, deux
+          // séjours coupés en deux, deux candidats. La clé suit l'autorité des
+          // noms (`namensSchluessel`) et le titre nettoyé, sans casse — comme
+          // `planTageAufBaustelle` (tankgeld.js) ; l'affichage garde la première
+          // écriture vue.
+          const schluessel = `${clean(titel).toLowerCase()}\u0000${namensSchluessel(name)}`;
           const eintrag = je.get(schluessel)
-            || { baustelle: titel, name, tage: new Set(), nacht: null,
+            || { baustelle: clean(titel), name: clean(name), tage: new Set(), nacht: null,
               kastenAdr: "", kastenAdrTag: "" };
           eintrag.tage.add(iso);
           // L'ADRESSE DU KASTEN VOYAGE AVEC L'ENTRÉE (App.jsx l. 10282, et le
@@ -171,7 +178,7 @@ export function faelleAusPlan({
     // hinterlegt », parce que le nom arrive du plan par un champ libre.
     // `baustellenAdresse` est le seul passage autorisé, et elle ne se replie
     // jamais sur le nom du chantier.
-    const adr = clean(e.kastenAdr) || baustellenAdresse(adressBuch, e.baustelle);
+    const adr = einsatzAdresse(e.kastenAdr, adressBuch, e.baustelle);
     const tage = [...e.tage].sort();
     // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE (clause 269) : un lit sur
     // un AUTRE chantier n'est pas un lit ici, et le dossier sortait sinon en
@@ -292,7 +299,7 @@ export function praemissenLesen({ weeks = null, mitarbeiter = null, baustellenAd
 // ============================================================
 //  LA SÉLECTION AUTOMATIQUE DES CANDIDATS — Wortlaut 322, second temps.
 //
-//  WILFRID : « le prüfung se fait automatiquement et selectionne les
+//  PROPRIETAIRE : « le prüfung se fait automatiquement et selectionne les
 //  canditats.. ensuite un examen se fait humainement. »
 //
 //  Donc la Prüfung ne se contente pas de calculer dans le vide : elle INSCRIT
@@ -688,7 +695,7 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
         mitarbeiterName: clean(f.mitarbeiterName), baustelle: clean(f.baustelle),
         grund: durchAus ? "kriterium_aus" : uebergangenGrund(f),
       });
-      if (durchAus) durchRegel.add(kandidatSchluessel(periodeVon(f)));
+      if (durchAus) durchRegel.add(kandidatSchluessel(periodeVon(f))); else if (/_unbekannt$/.test(uebergangenGrund(f))) gewaehlt.add(kandidatSchluessel(periodeVon(f))); // MOD-1111 : pas jugeable ≠ disparu (cf. S199-4)
       continue;
     }
     const { von, bis } = periodeVon(f);
@@ -776,7 +783,12 @@ export function signalFuerFall({ fall = null, regeln = null } = {}) {
   const nurMitfahrer = !!(f.fgRolle && f.fgRolle.gemessen && f.fgRolle.nurMitfahrer);
   const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm,
     regeln, nurMitfahrer });
-  const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
+  // R33 — « TAGE IN FOLGE » SE COMPTE EN JOURS QUI SE SUIVENT. Le dossier
+  // passait TOUS ses jours planifiés (lundi, mercredi, vendredi sur deux
+  // semaines = « 6 Tage in Folge », famille « ruhe », stufe « hoch »), là où
+  // le repère du Wochenplan (`wochenplanSignal`) et le repli S200-1 comptent
+  // le BLOC. Même règle ici : le plus long bloc du séjour.
+  const signal = planSignal({ proTag: kosten.proTag, planTage: tageInFolge(f.tage || []).laenge,
     nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
     // Le lit d'un AUTRE chantier ne tait pas le signal : il dit seulement d'où
     // part la route.
@@ -864,7 +876,7 @@ export function pruefungLauf({ regeln = null, kandidaten = [], jetztIso = null, 
 //  LE CONCEPT LE DEMANDE depuis le 30.09 : la famille « Conduite et repos »
 //  comprend « Nachtschichten ou horaires laissant peu de temps pour
 //  récupérer ». Le document de rapprochement le portait « à compléter », et
-//  Wilfrid l'a redemandé le 01.10 : « il y a bcp de fonction que u n as pas
+//  Proprietaire l'a redemandé le 01.10 : « il y a bcp de fonction que u n as pas
 //  programmer..relis le concept ».
 //
 //  ET LA MAISON LE MESURE DÉJÀ. `ruheVerstoesse` (lib/woche.js) compte les
@@ -931,5 +943,10 @@ export function erholungGrund(fall) {
   if (!e || !e.gemessen || !e.anzahl || e.kleinsteStunden == null) return "";
   // Le nombre d'heures porte UNE décimale, comme la pastille du Wochenplan.
   const h = String(Math.round(e.kleinsteStunden * 10) / 10).replace(".", ",");
+  // R33 — UN REPOS NÉGATIF EST UN CHEVAUCHEMENT. `ruheVerstoesse` rend le
+  // `gap` tel quel quand deux Schichten du même homme se recouvrent (BUGS-947
+  // A.2) ; l'écran écrivait alors « Ruhezeit … nur -8 h ». Le fait se nomme.
+  if (e.kleinsteStunden < 0)
+    return `Zwei Schichten überschneiden sich um ${h.replace("-", "") === "0" ? "weniger als 0,1" : h.replace("-", "")} h (Doppeleinsatz)`;   // REV-1111 : jamais « um 0 h »
   return `Ruhezeit zwischen zwei Schichten nur ${h} h (ArbZG: 11 h)`;
 }

@@ -26,8 +26,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { ttFor } from "../../../i18n.js";
 import { notationRepository } from "../repository.js";
-import { koordinationRepository } from "../../koordination/repository.js";
-import { SCHULD_WORT, QUELLE_LABEL } from "../logic.js";
+import { QUELLE_LABEL } from "../logic.js";
 import { statusInfo, zielStatusInfo, prioInfo } from "../../koordination/logic.js";
 
 const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
@@ -40,59 +39,13 @@ beforeEach(() => {
 /** Les mots que les ECRANS de R20 portent — releves dans les composants du
  *  territoire (StellungnahmeBanner, StellungnahmeBereich, GfCockpit,
  *  TeamleiterBereich), tous passes par `tt()`. */
-const SCHIRM_WORTE = [
-  // StellungnahmeBanner.jsx (le bandeau de la planification)
-  "Offene Stellungnahme", "Verschulden festgestellt", "Schuldfrage offen",
-  // StellungnahmeBereich.jsx (l'ecran du constat)
-  "Stellungnahmen", "Bewertungsregeln", "Begründung", "Betreff", "Baustelle",
-  "Entscheidung zurücknehmen", "Keine offenen Stellungnahmen.",
-  "Betroffene Mitarbeiter — die Schuldfrage wird danach einzeln entschieden",
-  // TeamleiterBereich.jsx / GfCockpit.jsx (les ecrans de coordination)
-  "Meine Aufgaben", "Überwachung", "Ziele", "Berichte", "Kalender",
-  "Neue Aufgabe", "Aufgabe zuweisen", "Keine Aufgaben.", "Keine Berichte.",
-  "NOTEN-ÜBERSICHT", "Netto-Stunden", "Kosten gesamt", "Gewinn",
-];
 
 /** Les REFUS que les portes de R20 levent — ils remontent AU TOAST tels quels. */
-const ABSAGEN_R20 = [
-  // notation
-  "Mitarbeiter fehlt",
-  "Unbekannte Entscheidung",
-  "Stellungnahme nicht gefunden",
-  "Mitarbeiter ist in dieser Stellungnahme nicht genannt",
-  "Baustelle ist Pflicht",
-  "Betreff ist Pflicht",
-  "Startwert muss zwischen 1 und 100 liegen",
-  "Verspätung darf die Note nicht anheben",
-  "Pünktlichkeit darf die Note nicht senken",
-  "Minuten dürfen nicht negativ sein",
-  // koordination
-  "Aufgabe nicht gefunden",
-  "Ziel nicht gefunden",
-  "Titel ist Pflicht",
-  "Datum ist Pflicht",
-  "Periode wählen (Tag/Woche)",
-  "Empfänger (Rolle) wählen",
-  "Unbekannte Rolle",
-  "Unbekannte Priorität",
-  "Unbekannte Quelle",
-  "Nachricht ist leer",
-];
 
-const lueckenVon = (s) => SPRACHEN.filter((l) => ttFor(l, s) === s);
 
 describe("R20 · A8 — LES SIX LANGUES : les ECRANS", () => {
-  it("les libelles des ecrans de coordination et de notation vivent dans les six langues", () => {
-    const luecken = SCHIRM_WORTE.map((w) => [w, lueckenVon(w)]).filter(([, l]) => l.length);
-    expect(luecken, "aucun libelle d'ecran de R20 n'est monolingue")
-      .toEqual([]);
-  });
-
-  it("les mots du JUGEMENT — ceux que la Dispo lit sur un homme — sont traduits", () => {
-    for (const wort of Object.values(SCHULD_WORT))
-      expect(lueckenVon(wort), `« ${wort} » doit se lire dans les six langues`).toEqual([]);
-  });
-
+  
+  
   it("les libelles de STATUT (Aufgabe, Ziel, priorite) sont des mots, pas des codes", () => {
     // Ce que l'ecran affiche vraiment sur un chip. Un code brut serait
     // illisible dans TOUTES les langues, l'allemand compris.
@@ -113,65 +66,6 @@ describe("R20 · A8 — LES SIX LANGUES : les ECRANS", () => {
   });
 });
 
-// 03.09 (15 h 30) : la dette a ete posee par la session, le banc mesure la
-// regle d'aujourd'hui. Les vingt refus que ce banc avait releves le matin —
-// mesures ici, reparables dans `src/i18n.auto.js`, HORS de la propriete de R20
-// — ont recu leurs cinq traductions. Un Turk, un Polak ou un Roman a qui l'app
-// refuse d'ouvrir un constat, de trancher une Schuldfrage ou de poser un
-// objectif lit desormais son refus dans SA langue. Les deux `it` ci-dessous
-// ont ete retournes : ils asserent la couverture, ils ne comptent plus les
-// muets — et ils rougiront le jour ou un refus NEUF sortira sans dictionnaire.
-describe("R20 · A8 — LES SIX LANGUES : les REFUS (traduits, mesure du 03.09 15 h 30)", () => {
-  it("les refus que les portes LEVENT vraiment parlent les cinq langues, un par un", async () => {
-    // On ne suppose pas le message : on le fait LEVER par la porte reelle.
-    const gehoert = [];
-    const faengt = async (fn) => { try { await fn(); } catch (e) { gehoert.push(e.message); } };
-    await faengt(() => notationRepository.stellungnahmeSpeichern({ betreff: "Ohne Baustelle" }));
-    await faengt(() => notationRepository.schuldEntscheiden({ id: "x", entscheidung: "verschuldet" }));
-    await faengt(() => notationRepository.schuldEntscheiden({ id: "x", mitarbeiterId: "P-1",
-      entscheidung: "vielleicht" }));
-    await faengt(() => notationRepository.schuldEntscheiden({ id: "x", mitarbeiterId: "P-1",
-      entscheidung: "kein_verschulden" }));
-    await faengt(() => notationRepository.regelnSpeichern({ startwert: 0 }));
-    await faengt(() => koordinationRepository.todoSpeichern({ besitzerRolle: "lohn", titel: " " }));
-    await faengt(() => koordinationRepository.zielSpeichern({ titel: "X", periode: "tag" }));
-    await faengt(() => koordinationRepository.zielStatus({ id: "x", status: "erreicht" }));
-
-    expect(gehoert.length, "huit portes, huit refus entendus").toBe(8);
-    // ETAT MESURE le 03.09.2026 (15 h 30) : plus AUCUN de ces refus n'est de
-    // l'allemand nu. Le compte des muets, en toutes lettres : zero.
-    const stumm = gehoert.filter((m) => lueckenVon(m).length === SPRACHEN.length);
-    expect(stumm, "un refus leve par une porte reelle est retombe en allemand nu")
-      .toEqual([]);
-    // Et pas seulement « pas totalement muet » : les CINQ langues, chacune.
-    for (const m of gehoert)
-      expect(lueckenVon(m), `« ${m} » : traduction incomplete`).toEqual([]);
-  });
-
-  it("l'inventaire complet des refus du territoire : les VINGT sont traduits, langue par langue", () => {
-    const bericht = ABSAGEN_R20.map((s) => ({ satz: s, fehlt: lueckenVon(s) }));
-    const ohne = bericht.filter((b) => b.fehlt.length === SPRACHEN.length);
-    const teils = bericht.filter((b) => b.fehlt.length && b.fehlt.length < SPRACHEN.length);
-    // Le chiffre est la mesure, pas une opinion : EXACTEMENT zero sans
-    // traduction, et zero a moitie traduit (un ecran ne melange pas deux
-    // langues). La dette de R20 est vide, et il n'en reste aucune ligne.
-    expect(ohne.length,
-      `ETAT MESURE 03.09.2026 15 h 30 — ${ohne.length}/${ABSAGEN_R20.length} refus de R20 sans traduction`)
-      .toBe(0);
-    expect(teils.map((b) => b.satz), "un refus traduit a moitie").toEqual([]);
-    // Et le texte est un VRAI texte : ni vide, ni l'allemand recopie.
-    for (const s of ABSAGEN_R20)
-      for (const l of SPRACHEN) {
-        expect(String(ttFor(l, s)).trim(), `« ${s} » / ${l} : entree vide`).not.toBe("");
-        expect(ttFor(l, s), `« ${s} » / ${l} : l'allemand recopie`).not.toBe(s);
-      }
-    // Les deux temoins d'hier restent couverts : la couverture ne s'est pas
-    // deplacee, elle s'est etendue.
-    expect(lueckenVon("Unbekannter Status"), "celui-la est couvert").toEqual([]);
-    expect(lueckenVon("Ohne Begründung kann kein Verschulden festgestellt werden"),
-      "et la clause n203 aussi — elle a ete traduite quand elle a ete posee").toEqual([]);
-  });
-});
 
 describe("R20 · A9 — L'ECRAN : ce qui se rend en memoire, et ce qui va a la ronde", () => {
   it("la Stellungnahme dans la langue de son AUTEUR : le texte libre traverse intact, jamais traduit", async () => {

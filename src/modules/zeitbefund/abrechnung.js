@@ -2,7 +2,7 @@
 //  LE DÉCOMPTE DU LOHN-MANAGER — LA SECONDE VALEUR, ET SON ÉCART.
 //  30.09.2026 · update 16 du concept (Wortlaut 219), clauses 222 et 223.
 //
-//  CE QUE WILFRID A DIT, MOT POUR MOT.
+//  CE QUE PROPRIETAIRE A DIT, MOT POUR MOT.
 //   (222) « le lohn manager doit egalement avoir la possibilite de reajuster
 //   les heures de tout le monde. il doitavoir ce que le systeme propose et ce
 //   que lui il abrechnen aufinal..mais quand il s eloigne de ce que le systeme
@@ -42,8 +42,9 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { netMinutes } from "../../lib/lohn.js";
-import { minutenSeitBasis } from "../../lib/dates.js";
-import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN } from "./logic.js";
+import { minutenSeitBasis } from "../../lib/dates.js"; import { istTagVon } from "./zeitTag.js";   // audit 11.11 : le jour VÉCU de l'Ist
+import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN, gleicheUhrzeit } from "./logic.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
 //  ① LES QUATRE MOTIFS DE L'UPDATE 16.
@@ -143,7 +144,7 @@ export const NACHTRAG_MONAT_OFFEN =
 
 /** Ce qui empêche ce profil de poser un Nachtrag — "" quand il le peut. */
 export function nachtragRolleFehler(rolle) {
-  return NACHTRAG_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.zeit_nachtrag", clean(rolle).toLowerCase(), NACHTRAG_ROLLEN)
     ? "" : NACHTRAG_FALSCHE_ROLLE;
 }
 
@@ -216,7 +217,7 @@ export function belegOptionen(dokumente, { baustelle = "" } = {}) {
 
 /** Ce qui empêche ce profil de décompter — "" quand il le peut. */
 export function abrechnungRolleFehler(rolle) {
-  return ABRECHNUNG_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.zeit_abrechnen", clean(rolle).toLowerCase(), ABRECHNUNG_ROLLEN)
     ? "" : ABRECHNUNG_FALSCHE_ROLLE;
 }
 
@@ -233,7 +234,7 @@ export function abrechnungRolleFehler(rolle) {
 //  recopiait une valeur que personne n'avait jamais posée. Aucun écrivain
 //  n'a jamais écrit « ok ».
 //
-//  CE QUE CELA CASSAIT, ET QUE WILFRID A VU : la marque « geplant » ne
+//  CE QUE CELA CASSAIT, ET QUE PROPRIETAIRE A VU : la marque « geplant » ne
 //  tombait JAMAIS, donc AUCUN Leistungsnachweis ne pouvait partir au
 //  donneur d'ordre, quoi qu'on change. Changer le statut d'une Schicht n'y
 //  faisait rien, et c'est normal : le statut n'entre pas dans ce calcul.
@@ -241,7 +242,7 @@ export function abrechnungRolleFehler(rolle) {
 //  — der Nachweis nimmt die Planzeit » : l'état était prévu, le geste qui
 //  en sort ne l'était pas. La règle était juste, rien ne l'appelait.
 //
-//  QUI LIBÈRE, décision de Wilfrid du 02.10 : « le zeiterfassung est posé
+//  QUI LIBÈRE, décision de Proprietaire du 02.10 : « le zeiterfassung est posé
 //  par le LN manager et le Lohnmanager. L admin, Geschäftsführer. » La
 //  liste est donc celle du décompte PLUS le LN-Management, et elle est
 //  DÉRIVÉE d'elle au lieu d'être retapée : un quatrième nom écrit à la main
@@ -258,13 +259,13 @@ export const IST_FREIGABE_FALSCHE_ROLLE =
 
 /** Ce qui empêche ce profil de libérer une Ist-Zeit — "" quand il le peut. */
 export function istFreigabeRolleFehler(rolle) {
-  return IST_FREIGABE_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.ist_freigabe", clean(rolle).toLowerCase(), IST_FREIGABE_ROLLEN)
     ? "" : IST_FREIGABE_FALSCHE_ROLLE;
 }
 
 /** Ce qui empêche de poser le « gesehen » — "" quand ce profil le peut. */
 export function blickRolleFehler(rolle) {
-  return BLICK_ROLLEN.includes(clean(rolle).toLowerCase())
+  return rechtOderStandard("sonder.korrektur_gesehen", clean(rolle).toLowerCase(), BLICK_ROLLEN)
     ? "" : "Dieses Profil kann eine Korrektur nicht als gesehen markieren";
 }
 
@@ -278,7 +279,7 @@ export function blickRolleFehler(rolle) {
 //
 //  21.10.2026 · SOLL-X18-DST — CE PLAFOND N'EST PAS HAUSSÉ, IL EST CALCULÉ.
 //
-//  Décision de Wilfrid (CONSIGNES-SIM5.md §0 bis) : « la nuit du 25.10
+//  Décision de Proprietaire (CONSIGNES-SIM5.md §0 bis) : « la nuit du 25.10
 //  compte le temps réellement écoulé, pour le repos et la paie ».
 //
 //  CE QUE LE PLAFOND PROTÈGE, et qui ne bouge pas d'un cran : une saisie
@@ -365,6 +366,43 @@ export const IST_MARKE_OK = "ok";
  *  pas se confondre avec le `status` du plan (lib/lohn.js l. 586). */
 const istMarke = (r) => clean(r && r.abgleich != null ? r.abgleich : (r ? r.st : ""));
 
+/** R3.3 — LA MARQUE QU'UN ENREGISTREMENT D'IST GARDE. Des heures CHANGÉES ne
+ *  sont plus celles qu'on a libérées : la marque « ok » tombe, et l'écran le
+ *  disait déjà (« Erst die geänderte Ist-Zeit speichern, dann freigeben »).
+ *  Sans cela, un profil qui n'a pas le droit de libérer changeait 07–15 en
+ *  07–19 et la paie (`istEinsatz`) payait les quatre heures de plus. */
+export function abgleichBeimSpeichern(ist, von, bis, plan = null) {
+  // 06.11.2026 · ZF-04 — des heures NOUVELLES partaient sans marque (`null`) : ni « ok », ni « offen ».
+  // La clôture du Lohn ne compte que « offen », aucune cloche ne partait : l'Ist du Sakra 07–19 pour un
+  // plan 07–15 n'était jamais tranché. Des heures nouvelles qui s'écartent du plan (ou dont le plan est
+  // inconnu) sont désormais « offen » : à l'Einsatzleitung de les trancher. Égales au plan : rien à trancher.
+  const v = clean(von), b = clean(bis);
+  const gleich = !!ist && gleicheUhrzeit(v, ist.von) && gleicheUhrzeit(b, ist.bis);   // F11a : en minutes
+  if (gleich && ist.abgleich != null) return ist.abgleich;
+  if (!v || !b) return gleich ? (ist.abgleich ?? null) : null;
+  if (plan && gleicheUhrzeit(v, plan.von) && gleicheUhrzeit(b, plan.bis)) return null;   // F11a : Plan « 7:00 » = Ist « 07:00 »
+  return IST_MARKE_OFFEN;
+}
+export const IST_MARKE_OFFEN = "offen";
+
+/** R3.3 · F5 — LA MARQUE APRÈS UNE CORRECTION D'HEURE SUR LA PRÄSENZ-KONTROLLE
+ *  (Durchführung). L'écran posait `st: "ok"` à toute heure corrigée, donc la
+ *  libérait pour la paie sans le droit `sonder.ist_freigabe`. Désormais : un
+ *  profil qui libère pose « ok » ; les autres gardent la marque d'avant tant
+ *  que les heures n'ont pas bougé, et la perdent dès qu'elles bougent. */
+export function istMarkeNachKorrektur({ rolle, vorher = null, von, bis, plan = null } = {}) {
+  if (istFreigabeRolleFehler(rolle) === "") return IST_MARKE_OK;
+  const alt = vorher || {};
+  const gleich = gleicheUhrzeit(von, alt.von) && gleicheUhrzeit(bis, alt.bis);   // F11a : en minutes
+  if (gleich && clean(alt.st)) return clean(alt.st);
+  // 06.11.2026 · ZF-04 (contre-épreuve C 06b860a06) — la SECONDE porte d'écriture de l'Ist suit la règle de
+  // `abgleichBeimSpeichern` : des heures ≠ plan (ou plan inconnu) d'un profil sans Freigabe sont « offen ».
+  const v = clean(von), b = clean(bis);
+  if (!v || !b) return null;
+  if (plan && gleicheUhrzeit(v, plan.von) && gleicheUhrzeit(b, plan.bis)) return null;   // F11a
+  return IST_MARKE_OFFEN;
+}
+
 export function vorschlagVon(zb) {
   const leer = { minuten: null, herkunft: null, von: null, bis: null };
   if (!zb) return leer;
@@ -374,7 +412,7 @@ export function vorschlagVon(zb) {
   const tag = clean(zb.tag) || null;
   const ist = zb.ist || null;
   if (ist && istMarke(ist) === IST_MARKE_OK && clean(ist.von) && clean(ist.bis)) {
-    const n = netMinutes(ist.von, ist.bis, tag);
+    const n = netMinutes(ist.von, ist.bis, istTagVon(zb) || tag);   // audit 11.11 : au jour VÉCU de l'Ist, comme la paie (istEinsatz, ZF-01) — plan 22–06 le 24.10, Ist 00:30–06:30 : 390 min, pas 360
     if (n > 0) {
       return { minuten: n, herkunft: "ist",
         von: clean(ist.von), bis: clean(ist.bis) };
@@ -406,10 +444,10 @@ export function vorschlagVon(zb) {
 //  totaux différents selon l'ordre des lignes.
 // ------------------------------------------------------------
 export function abweichungVon({ vorschlagMinuten = null, abrechnungMinuten = null,
-  satzCentProStunde = null } = {}) {
-  const abr = minutenZahl(abrechnungMinuten);
+  satzCentProStunde = null, datum = null } = {}) {   // audit 11.11 : `datum` — le plafond du JOUR (1500 le 25.10), comme à la porte ; sans lui un décompte de 1441–1500 min n'avait AUCUN écart
+  const abr = minutenZahl(abrechnungMinuten, datum);
   if (abr == null) return null;
-  const vor = minutenZahl(vorschlagMinuten);
+  const vor = minutenZahl(vorschlagMinuten, datum);
   const satz = (typeof satzCentProStunde === "number" && Number.isFinite(satzCentProStunde)
     && satzCentProStunde >= 0) ? satzCentProStunde : null;
   const minuten = abr - (vor == null ? 0 : vor);
@@ -473,7 +511,7 @@ export function abrechnungVon(zb) {
     kategorie: clean(e.kategorie) || null,
     label: abrechnungKategorieLabel(e.kategorie) || null,
     text: clean(e.text) || null,
-    beleg: e.beleg || null,
+    beleg: e.beleg || null, ...(clean(e.mindestGrund) ? { mindestGrund: clean(e.mindestGrund) } : {}),   // 09.11.2026 · LN-OPTIMIERUNG ⑨
     akteur: clean(e.akteur) || null,
     rolle: clean(e.rolle) || null,
     ts: clean(e.ts) || null,
@@ -521,12 +559,20 @@ export function doppelwert(zb, { satzCentProStunde = null } = {}) {
       ? { minuten: abrechnung.minuten, quelle: "abrechnung" }
       : { minuten: vorschlag.minuten, quelle: vorschlag.herkunft },
     abweichung: abrechnung
-      ? abweichungVon({ vorschlagMinuten: vergleich,
+      ? abweichungVon({ vorschlagMinuten: vergleich, datum: clean(zb && zb.tag) || null,
         abrechnungMinuten: abrechnung.minuten, satzCentProStunde: satz })
       : null,
     blick: abrechnung ? blickStand(abrechnung) : null,
+    // 06.11.2026 · ZF-03 — la proposition a BOUGÉ depuis le décompte (Ist corrigé après coup) :
+    // la paie reste au décompte (222), mais l'écart comparé à la proposition enregistrée restait 0
+    // et rien ne le disait. Le drapeau le dit ; `vorschlagSeitAbrechnung` donne les minutes.
+    vorschlagGeaendert: vorschlagSeitAbrechnungVon(abrechnung, vorschlag) !== 0,
+    vorschlagSeitAbrechnung: vorschlagSeitAbrechnungVon(abrechnung, vorschlag),
   };
 }
+const vorschlagSeitAbrechnungVon = (abrechnung, vorschlag) =>
+  (abrechnung && abrechnung.vorschlagMinuten != null && vorschlag && Number.isFinite(vorschlag.minuten))
+    ? vorschlag.minuten - abrechnung.vorschlagMinuten : 0;
 
 // ------------------------------------------------------------
 //  ⑧ LES TROIS REGARDS.
@@ -601,8 +647,13 @@ export function ungeseheneAbrechnungen(zeitbefunde, { monat = "" } = {}) {
     const a = abrechnungVon(zb);
     if (!a) continue;
     const stand = blickStand(a);
-    if (stand.vollstaendig) continue;
     const d = doppelwert(zb);
+    // ZF-03 : un décompte vu par les trois regards REDEVIENT à voir quand l'Ist a été corrigé APRÈS lui
+    // (provenance de l'Ist plus récente que le décompte) et que la proposition a bougé depuis —
+    // jusqu'à ce que le Lohn-Manager décompte à nouveau.
+    const istWann = zb.ist && zb.ist.quelle && zb.ist.quelle.wann;
+    const istNachAbrechnung = d.vorschlagGeaendert && !!istWann && !!a.ts && String(istWann) > String(a.ts);
+    if (stand.vollstaendig && !istNachAbrechnung) continue;
     out.push({
       id: zb.id,
       abrechnungId: a.id,
@@ -615,6 +666,9 @@ export function ungeseheneAbrechnungen(zeitbefunde, { monat = "" } = {}) {
       label: a.label,
       text: a.text,
       abweichung: d.abweichung,
+      vorschlagGeaendert: d.vorschlagGeaendert,
+      istNachAbrechnung,
+      vorschlagSeitAbrechnung: d.vorschlagSeitAbrechnung,
       offen: stand.offen,
       gesehen: stand.gesehen,
     });
@@ -682,7 +736,7 @@ export function istAbweichungFuerLohn(zeitbefunde, { toleranz = null } = {}) {
     if (!ist || istMarke(ist) !== IST_MARKE_OK || !clean(ist.von) || !clean(ist.bis)) continue;
     // SOLL-X18-DST — le jour de la Schicht, quand il est là.
     const tag = clean(zb.tag) || null;
-    const istMin = netMinutes(ist.von, ist.bis, tag);
+    const istMin = netMinutes(ist.von, ist.bis, istTagVon(zb) || tag);   // audit 11.11 : idem, le jour vécu
     const planMin = minutenZahl(zb.plan && zb.plan.netto != null ? zb.plan.netto : ist.planNetto, tag);
     if (!(istMin > 0) || planMin == null) continue;
     const d = istMin - planMin;
@@ -731,4 +785,23 @@ export function istMitAbrechnung(ist, abrechnung) {
   basis.vorschlag = ist;
   basis.abrechnung = abrechnung;
   return basis;
+}
+
+// ------------------------------------------------------------
+//  AUDIT DU DOMAINE, 11.11.2026 — LES MINUTES D'UN DÉCOMPTE AU JOUR DU
+//  CHANGEMENT D'HEURE (SOLL-X18-DST, suite). Le plafond suit le jour depuis le
+//  21.10 à la PORTE ; deux endroits de l'écran le lisaient encore sans jour.
+// ------------------------------------------------------------
+/** Les minutes saisies sur une ligne, jugées AU JOUR de cette ligne — la même
+ *  règle que la porte. L'écran appelait `minutenZahl(minuten)` sans jour : le
+ *  25.10 (1500 min), 1441 à 1500 passaient le formulaire, repartaient `null`
+ *  et la porte répondait « Ohne abgerechnete Minuten ». */
+export const minutenAmTag = (v, zeile) => minutenZahl(v, (zeile && zeile.tag) || null);
+
+/** Le texte d'un refus de minutes avec la borne RÉELLE du jour (1500 le 25.10,
+ *  1380 le 29.03). Le texte arrive DÉJÀ traduit : seul le nombre change. */
+export function minutenGrenzeText(text, datum = null) {
+  const max = tagesMinutenMax(datum);
+  const t = String(text || "");
+  return max === MINUTEN_MAX ? t : t.replace(String(MINUTEN_MAX), String(max));
 }

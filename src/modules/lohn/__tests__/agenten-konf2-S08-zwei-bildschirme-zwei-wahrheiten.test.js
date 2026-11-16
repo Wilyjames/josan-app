@@ -112,8 +112,11 @@ describe("KONF2 · S08 ② SOURCE — les DEUX écrans du Lohn-Monat disent la m
   it("le menu VERWALTUNG porte bien DEUX entrées, et elles rendent deux vues différentes", () => {
     expect(APP).toMatch(/\["lohnauto","Lohn \(automatisch\)"/);
     expect(APP).toMatch(/\["lohnmonat","Lohn-Monat"/);
-    expect(APP).toMatch(/view==="lohnmonat"&&<LohnMonatView/);
-    expect(APP).toMatch(/view==="lohnauto"&&<LohnBereich/);
+    // 27.10.2026 (W4 A12, coordination) : le bandeau des montants précède la vue (même vue, mêmes props).
+    // 08.11.2026 (A) : B.r33 R3.3 (696b304854, jeton A) monte le dépôt des coûts salariaux entre le bandeau et la vue,
+    // même agrégat que Statistik ; la vue reste la même, le bandeau la précède toujours.
+    expect(APP).toMatch(/view==="lohnmonat"&&<><LohnBetragHinweis drole=\{drole\}\/>(?:<UrlaubArbeitHinweis antraege=\{props\.antraege\} data=\{data\}\/>)?<LohnkostenAblage \{\.\.\.props\} drole=\{drole\}\/><LohnMonatView/);   // audit 10.11 Urlaub B1 : l'avertissement « Arbeit geht vor » peut suivre le bandeau
+    expect(APP).toMatch(/view==="lohnauto"&&<><LohnBetragHinweis drole=\{drole\}\/>(?:<UrlaubArbeitHinweis antraege=\{props\.antraege\} data=\{data\}\/>)?<LohnBereich/);   // 27.10.2026 A12 : bandeau des montants devant
   });
 
   it("la vue « Lohn-Monat » (legacy) porte enfin la composition — même autorité que le module", () => {

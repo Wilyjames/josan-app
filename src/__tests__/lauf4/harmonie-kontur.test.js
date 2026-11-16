@@ -75,8 +75,9 @@ describe("Le chip sélectionné : contour au lieu d'aplat", () => {
     for (const [nom, v] of Object.entries(TOPIC)) {
       expect(kontrast(v, l.vorher.wert), `${nom} sur l'or plein`).toBeLessThan(AA_NON_TEXTE);
     }
-    // Le fond neuf est celui du repos : le charbon.
-    expect(l.nachher.wert).toBe("#1B222D");
+    // Le fond neuf est celui du repos : le charbon. La casse du littéral ne
+    // dit rien de la couleur (HEX-DIGUE l'écrit en minuscules dans son jeton).
+    expect(l.nachher.wert.toUpperCase()).toBe("#1B222D");
   });
 
   it("le contour SE VOIT dans les deux thèmes, et l'encre passe AA", async () => {
@@ -97,7 +98,7 @@ describe("Le chip sélectionné : contour au lieu d'aplat", () => {
     // contour repasse avant elle, le repos regagne et le contour disparaît.
     const css = await feuilleJetzt();
     const iRepos = css.indexOf("[data-theme=dark] .tchip{");
-    const iContour = css.indexOf(".tchip.on{border-color:var(--akzent)");
+    const iContour = css.indexOf(".tchip.on{border-color:var(--fokus)") /* palette canvas v32 validée par Proprietaire 05.11.2026 : le contour passe au jeton --fokus (or foncé en clair, 3:1 tenu) */;
     expect(iRepos).toBeGreaterThan(0);
     expect(iContour, "la règle du contour est revenue AVANT la reprise du repos")
       .toBeGreaterThan(iRepos);

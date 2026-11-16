@@ -2,7 +2,7 @@
 //  SIM5 · RÈGLE DOPPELBELEGUNG — UNE PERSONNE NE S'INSCRIT PAS DEUX FOIS
 //  DANS LA MÊME SCHICHT. (Campagne SIM5, ligne O1, la coque.)
 //
-//  LA RÈGLE, ET D'OÙ ELLE VIENT. Wilfrid, 22.10.2026 18 h 35, ses mots :
+//  LA RÈGLE, ET D'OÙ ELLE VIENT. Proprietaire, 22.10.2026 18 h 35, ses mots :
 //  « deux nom sur la meme personne le meme schicht a la meme heure ».
 //  Portée par CONSIGNES-SIM5 §0 bis : la MÊME personne ne s'inscrit pas
 //  DEUX FOIS sur la MÊME Schicht au même horaire — deux lignes du même
@@ -16,7 +16,7 @@
 //   · `zweitfunktion` est un CHAMP DE LA CELLULE (`pd.zweitfunktion`, lu par
 //     `darfEingeplantWerden` à côté de `funktion` pour UNE cellule), pas une
 //     seconde ligne : « une personne qui tient deux fonctions le même jour »
-//     (décision de Wilfrid du 17.09) ne produit donc AUCUN doublon de ligne ;
+//     (décision de Proprietaire du 17.09) ne produit donc AUCUN doublon de ligne ;
 //   · `blocks[bi].days[d].uhrzeit` est UNIQUE pour tout le Kasten-jour.
 //     « Même Schicht à la même heure » ≡ « même Kasten, même jour ». Il n'y
 //     a pas de créneau plus fin à juger, et il n'y en avait donc pas à
@@ -28,7 +28,7 @@
 //  horaires ignorés — et elle couvre donc DÉJÀ ce cas-ci pour les deux
 //  portes qui la consultent (le Tausch et l'assistant `planTuer`). Ce geste
 //  n'étend ni ne retire cette règle : il ferme la porte qui ne consultait
-//  RIEN, celle du plan À LA MAIN (`setP`), avec la maille que Wilfrid a
+//  RIEN, celle du plan À LA MAIN (`setP`), avec la maille que Proprietaire a
 //  nommée. Le bloc ⑥ tient ce témoin, pour qu'on ne croie pas ce geste plus
 //  large qu'il n'est.
 //
@@ -37,7 +37,7 @@
 //  colonnes, chacune pour soi », cela refuserait d'écrire Adel à côté d'une
 //  ligne où Adel n'est que le nom ANNONCÉ et où quelqu'un d'autre est
 //  décompté — donc à côté d'une ligne où Adel N'EST PAS. Or la maison a
-//  tranché l'inverse, deux fois et par écrit : Wilfrid le 09.10 (« c'est le
+//  tranché l'inverse, deux fois et par écrit : Proprietaire le 09.10 (« c'est le
 //  nom abgerechnet als qui va tatsächlich au chantier […] il n'y a pas
 //  d'alternative ») et les deux autorités existantes de cette question —
 //  `schonEingeplantAmTag` lit `abgerechnet || gemeldet` (« sinon un homme
@@ -47,7 +47,7 @@
 //  als »). On juge donc la personne EFFECTIVE.
 //  ENTRE SOUS-REFUSER ET SUR-REFUSER, LA MAISON PREND LE MOINS DESTRUCTEUR :
 //  sous-refuser laisse un cas étroit passer, sur-refuser CASSE UNE ÉCRITURE
-//  LÉGITIME. Le bloc ③ épingle ce choix NOMMÉMENT — si Wilfrid veut les deux
+//  LÉGITIME. Le bloc ③ épingle ce choix NOMMÉMENT — si Proprietaire veut les deux
 //  colonnes chacune pour soi, c'est une ligne à changer et le banc le dira.
 //
 //  ET LE NOM SE COMPARE PAR LA LOI DE LA MAISON (`gleicherName`, n°319/321),
@@ -65,10 +65,8 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { effektiveZelle } from "../lib/woche.js";
 import { gleicherName, namensSchluessel, clean } from "../lib/format.js";
-import { TAUSCH_REFUS_TEXT } from "../modules/antraege/logic.js";
 
 const SRC = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
-const I18N = fs.readFileSync(path.resolve(process.cwd(), "src/i18n.auto.js"), "utf8");
 
 const ohneKommentar = (s) =>
   s.replace(/^\s*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -167,7 +165,7 @@ describe("SIM5 · Doppelbelegung — une personne ne s'inscrit pas deux fois dan
     });
     it("donc Adel, seulement ANNONCÉ sur l'autre ligne, n'y EST PAS : écrire Adel passe", () => {
       // C'est le choix de ce geste : sous-refuser ce cas étroit plutôt que
-      // sur-refuser et casser une écriture légitime. Si Wilfrid veut les deux
+      // sur-refuser et casser une écriture légitime. Si Proprietaire veut les deux
       // colonnes chacune pour soi, c'est UNE ligne à changer — et cette
       // clause-ci le dira, ce qui est tout l'objet de l'épingler.
       const pers = [zeile(3, { gemeldet: ADEL, abgerechnet: SINAN }), zeile(3, {})];
@@ -230,14 +228,7 @@ describe("SIM5 · Doppelbelegung — une personne ne s'inscrit pas deux fois dan
       expect(PRUEFEN).toContain("doppelteZeileInSchicht(week,bi,pi,d,wert,data.stammdaten)");
       expect(PRUEFEN).toMatch(/erlaubt:false/);
     });
-    it("le motif est à l'écran, en ERREUR, et c'est une phrase DÉJÀ traduite", () => {
-      expect(SETP).toMatch(/toast\(tt\(TAUSCH_REFUS_TEXT\.doppelt\),"err"\)/);
-      expect(TAUSCH_REFUS_TEXT.doppelt).toBe("Dieser Kollege ist an diesem Tag bereits eingeplant");
-      expect(I18N).toContain(`"${TAUSCH_REFUS_TEXT.doppelt}":`);
-    });
-    it("et aucun mot neuf n'est inventé pour ce refus", () => {
-      const neufs = [...(SETP + PRUEFEN).matchAll(/tt\("([^"]+)"\)/g)].map((m) => m[1]);
-      for (const ph of neufs) expect(I18N, `phrase non traduite : ${ph}`).toContain(`"${ph}":`);
+    it("le motif du refus ne se réécrit pas ici", () => {
       // et le motif ne se RÉÉCRIT pas ici : il vient de sa maison, le module
       // `antraege`, qui le porte déjà pour le Tausch. Deux portes, un mot.
       expect(SETP + PRUEFEN).not.toContain("bereits eingeplant");

@@ -1,0 +1,19 @@
+/* t-mateam · TEAM POINT 3 (11.11) — feuille à part : team-b1.css garde sa borne (< 80 règles, banc team-ma-jetons ④).
+   Jetons MA seulement (banc team-ma-jetons ③) : le disque vert est celui de l'envoi des fils de Team (--mx-team-aktion-b, ma-app.js). */
+/* t-mateam · TEAM POINT 3 (11.11) — le vocal dans la saisie WhatsApp du fil de Team. Champ vide : le micro prend la place
+   et la forme du bouton d'envoi (disque vert de 48, à droite), l'envoi désactivé s'efface ; un texte ou une pièce : l'envoi revient.
+   Pendant la prise (.mx-team-spricht) : la barre du chat (🗑 · ● 0:12 · niveaux · max. 2:00 · ■ · ➤) sur UNE rangée, en 360 comme
+   au bureau ; ➤ est le disque vert ; l'erreur passe dessous. Preuve : werkzeug/sprache-team.cjs (390 / 820 / 1440). */
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp:has(>.spr-mikro)>.mx-sendb:disabled{display:none}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp>.spr-mikro{order:5;flex:0 0 auto;width:var(--sp-7);height:var(--sp-7);min-width:var(--sp-7);min-height:var(--sp-7);margin:0;padding:0;border:0;border-radius:50%;background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);font-size:var(--mx-fs-lg);line-height:1}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp:has(>.spr-fehler){flex-wrap:wrap}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-wa-comp>.spr-fehler{order:6;flex:1 1 100%}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-comp.mx-team-spricht{align-items:center}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht>:is(.spr-leiste,.spr-block){flex:1 1 auto;min-width:0}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-leiste{flex-wrap:nowrap;gap:var(--sp-2)}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-knopf{flex:0 0 auto;width:calc(var(--sp-6) + var(--sp-2));height:calc(var(--sp-6) + var(--sp-2));min-width:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--tx-muted)}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-senden{flex:0 0 auto;width:var(--sp-7);height:var(--sp-7);min-width:var(--sp-7);margin:0;padding:0;border:0;border-radius:50%;background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht)}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-pegel{flex:1 1 0;min-width:0}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-vorhoeren{flex:1 1 0;min-width:0}
+.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht :is(.spr-max,.spr-status){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:24.99em){.maapp.maapp.maapp.maapp.maapp .mx-team-fil .mx-team-spricht .spr-max{display:none}}

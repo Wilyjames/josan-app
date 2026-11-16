@@ -1,0 +1,16 @@
+{
+  "familie": "tor-koordinationRepository-berichtArchivieren",
+  "schirm": "berichte",
+  "braucht": [
+    "titel"
+  ],
+  "toren": [
+    "koordinationRepository.berichtArchivieren"
+  ],
+  "schritte": [
+    {
+      "klick": ".kf-item[data-id]:has(> .kf-item-h > .kf-item-t:has-text(\"${eingabe.titel}\")) [data-anker=\"chefin-bericht-archivieren\"]"
+    }
+  ],
+  "anmerkung": "Vue berichte (GF) : src/modules/koordination/components/GfCockpit.jsx:1206 case \"berichte\" → BerichteTab (:748). Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. La carte active : src/modules/koordination/components/GfCockpit.jsx:966, <div key={b.id} className=\"kf-item klickbar\" … data-id={b.id}>, titre :968 (<b className=\"kf-item-t\">📄 {b.titel}</b>). Le bouton : src/modules/koordination/components/GfCockpit.jsx:994, <button data-anker=\"chefin-bericht-archivieren\" onClick={(e) => { e.stopPropagation(); archivieren(b); }}> ; archivieren (:863-868) appelle ko.berichtArchivieren({ id: b.id, akteur: wer, rolle: akteur }) SANS boîte : un seul pas. [data-id] dans le sélecteur écarte les cartes de l’archive, qui n’en portent pas (:1022). BRAUCHT titel : l’id du geste est de la prose (« <id du … « … »> »), née le jour même, jamais écrivable d’avance — la forme de 732e86269 (berichtAlsGelesen). Tant que la table FAKTEN (kontrollen.mjs, lot K4) ne donne pas eingabe.titel à ces gestes, ils sont REFUSÉS, cause rezept, clef titel nommée — cause (ii), à K4. Le titre est déjà dans la prose de l’id."
+}

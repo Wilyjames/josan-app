@@ -88,10 +88,11 @@ import {
   notationRegelnMitStandard, NOTATION_REGELN_STANDARD,
 } from "../logic.js";
 import { darfEntfernen } from "../../../../scripts/v10/schirm/proben/_s21-stammdaten-lesen.mjs";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lis = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const ECRAN = lis("../components/StellungnahmeBereich.jsx");
-const APP = lis("../../../legacy/App.jsx");
+const APP = quelle();
 const SONDE_PORTE = lis("../../../../scripts/v10/schirm/proben/_s75-77-89-voie5-terrain-gemeinsam.mjs");
 const SONDE_TERRAIN = lis("../../../../scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs");
 const SONDE_MENAGE = lis("../../../../scripts/v10/schirm/proben/s73-75-77-konf2-voie5.schirm.mjs");
@@ -262,7 +263,7 @@ describe("S75/KONF2 ④ — le « × » de Stammdaten : le bouton était là, la
     // tableau « ([<tr …>, …]) ») : la première garde son `data-ma`.
     // 09.10.2026 : la recherche de Stammdaten filtre la ligne (`!maPasst(...)?null:`)
     // sans toucher à `data-ma`, qui reste posé à côté du champ.
-    expect(APP).toMatch(/<tbody>\{sd\.mitarbeiter\.map\(\(m,i\)=>(?:!maPasst\(m,maSuche\)\?null:)?\(\[?<tr key=\{m\.id\|\|i\} data-ma=\{m\.name\|\|""\}>/);
+    expect(APP).toMatch(/<tbody>\{sd\.mitarbeiter\.map\(\(m,i\)=>(?:!maPasst\(m,maSuche\)\?null:)?\(\[?<tr key=\{m\.id\|\|i\} data-ma=\{m\.name\|\|""\}/);
   });
 
   it("la porte partagée cherche par la VALEUR DU CHAMP, et porte la garde P-KETTE de S21", () => {

@@ -3,7 +3,7 @@
 //
 //  CE CODE N'EST PAS NEUF. Il vivait dans `GeoLauf.jsx`, à l'intérieur d'un
 //  composant, et il y était le seul endroit de la maison qui sache dire
-//  D'OÙ vient un kilomètre. Wilfrid ayant tranché que le relevé fait depuis
+//  D'OÙ vient un kilomètre. Proprietaire ayant tranché que le relevé fait depuis
 //  l'écran Unterkunft s'enregistre (clause 341), il fallait ce même savoir à
 //  un second endroit. Deux copies du même fait divergent au premier
 //  correctif : il déménage donc ici, et les deux écrans l'appellent.
@@ -76,7 +76,7 @@ export async function holenMitQuelle(strecke) {
     const r = await fetch("https://router.project-osrm.org/route/v1/driving/"
       + `${A.lon},${A.lat};${B.lon},${B.lat}?overview=false`);
     const j = await r.json();
-    if (j && j.routes && j.routes[0]) {
+    if (j && j.routes && j.routes[0] && Number.isFinite(j.routes[0].distance)) {
       return { km: Math.round(j.routes[0].distance / 100) / 10,
         quelle: DISTANZ_QUELLE.ROUTE, lage: DISTANZ_LAGE[DISTANZ_QUELLE.ROUTE] };
     }

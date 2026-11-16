@@ -1,0 +1,108 @@
+
+/* Hôte des feuilles Einreichen (écrit à la main, sans couleur) : la feuille est
+   rendue dans l'arbre de l'écran MA (.maapp), sans portail (n°301 : la liste
+   des portails est close) ; l'hôte fixe le cadre sur la fenêtre. */
+.maapp .ma-c2-hote .mx-sheet{padding-bottom:env(safe-area-inset-bottom,0px)}
+/* La règle globale de l'app (button{min-height:44px}) n'existe pas dans la palette. */
+.maapp .ma-c2-hote button{min-height:0}
+.maapp .ma-c2-hote [data-a="w-form"]:disabled{opacity:.5;cursor:not-allowed}
+/* Tuile « Häufig » : la palette prévoit une seule ligne de texte ; la conversion porte titre + destinataire. */
+.maapp .ma-c2-hote .mx-qt button small{display:block}
+/* L'attribut hidden doit gagner sur display:flex des composants (refus vide #wferr). */
+.maapp .ma-c2-hote [hidden]{display:none}
+/* Champ fichier : titre puis précision, l'un sous l'autre. */
+.maapp .ma-c2-hote .mx-file .mx-tx b,.maapp .ma-c2-hote .mx-file .mx-tx small{display:block}
+/* Tuiles « Häufig » : comme la palette (.mx-qt{repeat(4,1fr)}) dès 1024 px ; au téléphone, deux par ligne, pour que « Leistungsnachweis » ou
+   « Abwesenheit » ne soient jamais coupés (mineur m4, C.rel-k4). À 4 colonnes (113 px à 1440) le mot ne tient pas sur une ligne : il se coupe
+   alors à sa coupure douce (Leistungs&shy;nachweis → « Leistungs- / nachweis »), jamais n'importe où (hyphens:manual) — C.rel-css C2-3. */
+.maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(2,minmax(0,1fr))}
+.maapp .ma-c2-hote .mx-qt button{min-width:0}
+.maapp .ma-c2-hote .mx-qt button b{hyphens:manual}
+@media (min-width:1024px){.maapp .ma-c2-hote .mx-qt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Bandeau d'information : l'icône à distance du texte, comme sur les autres écrans (m2). */
+.maapp .ma-c2-hote .mx-info{display:flex;gap:var(--sp-2);align-items:flex-start}
+.maapp .ma-c2-hote .mx-info svg{flex:none;width:calc(var(--sp-4) + var(--sp-1)/2);height:calc(var(--sp-4) + var(--sp-1)/2);margin-top:calc(var(--sp-1)/2)}
+/* Feuille Suche : la ligne choisie au clavier (aria-selected) prend le survol de la palette. */
+.maapp .ma-c2-hote .mx-row[aria-selected="true"]{background:var(--mx-hover)}
+/* T1 M1/M2 (C.rel-css 1fch) : seul le formulaire défile ; le pied (Senden) reste
+   visible sous lui, et le champ actif garde sa place quand le clavier réduit la fenêtre. */
+.maapp .ma-c2-hote .mx-sheet>form.mx-sh-b{flex:1 1 auto;min-height:0}
+.maapp .ma-c2-hote .mx-sheet>.mx-info{margin:0 calc(var(--sp-4) + var(--sp-1)/2) var(--sp-2);flex:none}
+/* Fenêtre basse (clavier ouvert, paysage) : toute la feuille défile, le pied reste
+   collé en bas, et le défilement vers le champ actif réserve sa place (scroll-padding). */
+@media (max-height:480px){
+  .maapp .ma-c2-hote .mx-sheet:has(>form.mx-sh-b){max-height:100%;overflow-y:auto;scroll-padding-bottom:calc(var(--sp-7)*2 + var(--sp-2));scroll-padding-top:var(--sp-2)}
+  .maapp .ma-c2-hote .mx-sheet>form.mx-sh-b{flex:none;overflow:visible}
+  .maapp .ma-c2-hote .mx-sheet>.mx-sh-f{position:sticky;bottom:0;background:var(--flaeche)}
+}
+/* Cadre fixe de l'hôte (m2 0huc) : la feuille couvre la fenêtre, sans portail. */
+.ma-c2-fix{position:fixed;inset:0;z-index:1000}
+
+/* Jetons --c / --c-s par ton (ex-styles en ligne de MaC2Einreichen, MaC2ProblemWahl, MaC2Suche : décision B, 08.11) :
+   une classe par ton, posée sur l'élément qui portait le style. */
+.maapp .ma-c2-hote .mx-c2-info{--c:var(--st-info);--c-s:var(--mx-info-fl)}
+.maapp .ma-c2-hote .mx-c2-warn{--c:var(--st-warn);--c-s:var(--st-warn-fl)}
+.maapp .ma-c2-hote .mx-c2-gefahr{--c:var(--st-gefahr);--c-s:var(--st-gefahr-fl)}
+.maapp .ma-c2-hote .mx-c2-ok{--c:var(--st-ok);--c-s:var(--st-ok-fl)}
+.maapp .ma-c2-hote .mx-c2-lila{--c:var(--lila);--c-s:var(--lila-fl)}
+.maapp .ma-c2-hote .mx-c2-body{--c:var(--tx-body);--c-s:var(--grund)}
+
+/* Champ date (DatumFeld de la maison, calque TT.MM.JJJJ) dans un .mx-fld de la feuille Krankmeldung : la boîte de la palette passe sur
+   l'enveloppe, le natif (mm/dd/yyyy du navigateur) reste transparent sous le calque. Même geste que .mx-prof-dat du Profil. */
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date]{position:absolute;inset:0;width:100%;height:100%;padding:0 var(--sp-3);box-sizing:border-box;border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date]:focus{color:var(--tinte);box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--akzent)}
+.maapp .ma-c2-hote .mx-c2-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .ma-c2-hote .mx-c2-dat.leer .datum-anzeige{color:var(--tx-muted)}
+
+/* Sombre (constat k4 c1q) : la feuille ne flotte plus sur la page — voile plus dense par un jeton (--c2-scrim, part de --mx-nacht) et une
+   surface qui se détache (un peu de --tinte dans --flaeche) avec un filet et l'ombre de la maison. Clair : le voile de la palette (38 %), inchangé. */
+.maapp .ma-c2-hote{--c2-scrim:38%}
+[data-theme=dark] .maapp .ma-c2-hote{--c2-scrim:72%}
+.maapp .ma-c2-hote .mx-scrim{background:color-mix(in srgb,var(--mx-nacht) var(--c2-scrim),transparent)}
+[data-theme=dark] .maapp .ma-c2-hote .mx-sheet{background:color-mix(in srgb,var(--tinte) 7%,var(--flaeche));box-shadow:0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--tinte) 16%,transparent),var(--sh-2)}
+
+/* Cibles tactiles (C.rel-css C2-2) : la croix « Schließen » de la feuille passe de 34×34 à 44×44 (jeton de cible de la palette). */
+.maapp .ma-c2-hote .mx-sh-h .mx-x{width:var(--mx-ziel);height:var(--mx-ziel)}
+
+/* Erreur d'UN champ (charte premium, B 15:25Z) : aria-invalid posé par MaC2Antrag sur le champ refusé → anneau --st-gefahr (focus compris). Le refus
+   global (fichier, serveur) n'a pas de champ : #wferr seul. La date est une enveloppe (DatumFeld) : l'anneau passe sur elle via :has(). */
+.maapp .ma-c2-hote .mx-fld :is(input,textarea)[aria-invalid="true"]{box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
+.maapp .ma-c2-hote .mx-fld :is(input,textarea)[aria-invalid="true"]:focus{box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--st-gefahr)}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat:has(input[aria-invalid="true"]){box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
+.maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date][aria-invalid="true"]{box-shadow:none}
+/* FIX-TEAM 09.11 (Proprietaire, prod 390 : « l'en-tête est coupé en haut », « c'est ça ma maquette ? ») — team.html#ma (sh-h, sh-quick, qt) :
+   ① la feuille défile tout entière (contenu ≈ 1040 px pour ≈ 570 visibles) : l'en-tête « Anträge & Belege » + × reste COLLÉ en haut (sticky, comme .sh-h de la
+   maquette), il ne part plus sous le bord ; ② les tuiles « Häufig » sont les cartes teintées de la maquette (dégradé de leur couleur, icône pleine 44, texte à gauche). */
+.maapp .ma-c2-hote .mx-sh-b>.mx-sh-h{position:sticky;top:calc(var(--sp-1)*-1);z-index:1;background:inherit;padding-top:var(--sp-1)}
+.maapp .ma-c2-hote .mx-qt button{align-items:flex-start;justify-content:space-between;text-align:left;gap:var(--sp-3);padding:var(--sp-3) calc(var(--sp-3) + var(--sp-1)/2);border-radius:calc(var(--sp-4) + var(--sp-1));min-height:calc(var(--sp-7)*2 + var(--sp-4) + var(--sp-1)*1.5);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 15%,var(--flaeche)),color-mix(in srgb,var(--c) 5%,var(--flaeche)))}
+.maapp .ma-c2-hote .mx-qt .mx-tic{width:calc(var(--sp-7) - var(--sp-1));height:calc(var(--sp-7) - var(--sp-1));border-radius:calc(var(--sp-3) + var(--sp-1)/2);background:var(--c);color:var(--flaeche)}
+/* FIX-TEAM 09.11 (A, mesure contre team-app.html#ma à 412 : « chaque icône a SA couleur », « titres en encre foncée », en-tête serré) —
+   ③ les lignes « Schicht & Baustelle / Weitere Anträge » : la boîte d'icône prend la couleur de SON type (--c de mx-c2-*), teinte
+   dégradée + pictogramme coloré, comme .ar .ai de la maquette (plus l'or uniforme de .mx-ri) ; ④ l'en-tête : la poignée puis le
+   titre (20, encre), sans la case vide de la conversion ; ⑤ les tuiles : titre 16 encre, destinataire plus léger ; ⑥ la feuille à 90 %. */
+.maapp .ma-c2-hote .mx-rows .mx-row .mx-ri{width:calc(var(--sp-7) - var(--sp-1)*1.5);height:calc(var(--sp-7) - var(--sp-1)*1.5);border-radius:calc(var(--sp-3) + var(--sp-1)/4);color:var(--c);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 18%,var(--flaeche)),color-mix(in srgb,var(--c) 8%,var(--flaeche)));box-shadow:inset 0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--c) 20%,transparent)}
+.maapp .ma-c2-hote .mx-rows .mx-row .mx-ri svg{width:calc(var(--sp-5) - var(--sp-1)/2);height:calc(var(--sp-5) - var(--sp-1)/2)}
+.maapp .ma-c2-hote .mx-sh-b>div:first-child:empty{display:none}
+.maapp .ma-c2-hote .mx-sh-h b{font-size:calc(var(--sp-4) + var(--sp-1));font-weight:700;color:var(--tinte);letter-spacing:-.01em}
+.maapp .ma-c2-hote .mx-qt button b{font-size:var(--sp-4);font-weight:600;color:var(--tinte);letter-spacing:-.01em}
+.maapp .ma-c2-hote .mx-qt button small{font-size:var(--sp-3);font-weight:500;color:var(--tx-muted)}
+.maapp .ma-c2-hote .mx-sheet{max-height:90%}
+/* ⑦ un seul retrait latéral (celui de la feuille), comme la maquette : l'en-tête, l'intro et les intitulés ne rajoutent pas le leur. */
+.maapp .ma-c2-hote .mx-sh-b>.mx-sh-h,.maapp .ma-c2-hote .mx-sh-b>.mx-eg-h,.maapp .ma-c2-hote .mx-sh-b>div>.mx-eg-h{padding-left:0;padding-right:0}
+.maapp .ma-c2-hote .mx-sh-b>.mx-lead{margin-left:0;margin-right:0}
+/* Audit 11.11 — pièce jointe choisie : le bloc passe à l'état .ok de la palette, montre le NOM du fichier (une ligne, coupée par … s'il est long)
+   et une croix « Datei entfernen » à la taille de cible. Avant : rien ne changeait après le choix, on ne savait pas si la photo était jointe. */
+.maapp .ma-c2-hote .mx-file .mx-tx{flex:1 1 auto;min-width:0}
+.maapp .ma-c2-hote .mx-file.ok .mx-tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.maapp .ma-c2-hote .mx-file .mx-x{flex:none;width:var(--mx-ziel);height:var(--mx-ziel)}
+/* Audit 11.11 — Vorschuss : le champ Betrag prend toute la largeur, le « € » reste collé à sa droite (avant : champ étroit, « € » flottant à côté). */
+.maapp .ma-c2-hote .mx-fld>span:has(>#wf-betrag){display:flex;align-items:center;gap:var(--sp-2)}
+.maapp .ma-c2-hote .mx-fld>span:has(>#wf-betrag)>input{flex:1 1 auto;min-width:0}
+/* T40 (ajout M4) — « Änderung beantragen » dans la feuille Gesendet : le geste vient de
+   l'écran Anträge, où `.btn-ghost` a sa forme ; la palette MA ne connaît pas cette classe,
+   le bouton se lisait donc comme du texte nu collé au bord (capture nav37 p1-m5). Sa ligne
+   `.mx-sub` lui rend la marge de la carte ; ici il reprend la forme d'un bouton de la palette. */
+.maapp .ma-c2-hote .mx-sub-aenderung{flex-direction:column;gap:var(--sp-2)}
+.maapp .ma-c2-hote .mx-sub-aenderung .btn-ghost{align-self:flex-start;min-height:var(--mx-ziel);padding:0 var(--sp-4);border:calc(var(--sp-1)/4) solid var(--linie);border-radius:var(--sp-3);background:transparent;color:var(--tx-body)}
+.maapp .ma-c2-hote .mx-sub-aenderung .btn-ghost:disabled{opacity:.5}

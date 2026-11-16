@@ -48,7 +48,12 @@ describe("R22 · garde-fou du banc — la forme lue est bien celle qui est écri
     // qui REFUSE (rend null) sur un registre pas encore lu au lieu de
     // reecrire le magasin avec un seul element. L'objet ecrit, lui, est
     // inchange au caractere pres : c'est lui que ce garde-fou epingle.
-    expect(APP).toContain('setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));');
+    // 27.10.2026 (Dokumente & Befähigungen, décision du Inhaber) : ZertPflege
+    // n'ÉCRIT plus — la saisie a déménagé sous Personal → Dokumente &
+    // Befähigungen. Les entrées « von: Disposition » d'avant restent dans
+    // `state:qualis` (rien n'est effacé) : c'est leur forme que ce banc garde.
+    expect(APP).not.toContain('setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));');
+    expect(APP).toContain("werden jetzt unter Personal → Dokumente & Befähigungen erfasst");
     expect(qualisMit([], { id: "q1", maId: "m1", name: "Sehtest G25", ablauf: "", von: "Disposition" }))
       .toEqual([{ id: "q1", maId: "m1", name: "Sehtest G25", ablauf: "", von: "Disposition" }]);
     expect(qualisMit(null, { id: "q1" }), "un registre pas lu ne recoit pas d'ajout").toBeNull();
@@ -113,7 +118,7 @@ describe("R22 · A9 — la colonne « Wer » nomme quelqu'un", () => {
 //  s'il est encore valable.
 //
 //  ÉTAT DEPUIS LE 02.09.2026 — RÉPARÉ (logic.js § 8) :
-//  `datum: q.erstellt || q.ablauf` (Q40, décision de Wilfrid « bug franc »).
+//  `datum: q.erstellt || q.ablauf` (Q40, décision de Proprietaire « bug franc »).
 // ------------------------------------------------------------
 describe("R22 · A12 — un document du centre porte une date", () => {
   it("le Nachweis a une date", () => {
@@ -141,7 +146,7 @@ describe("R22 · A12 — un document du centre porte une date", () => {
 //  `qualis.filter(q=>q.maId===maId)` ; l. 8124 : le sélecteur est peuplé
 //  par `sd.mitarbeiter.map`).
 //
-//  SCÉNARIO, la sentinelle du n°168 rejouée sur une autre table : Wilfrid
+//  SCÉNARIO, la sentinelle du n°168 rejouée sur une autre table : Proprietaire
 //  retire un Mitarbeiter. Ses maDokumente sont archivés (n°430) et
 //  disparaissent du centre — c'est juste. Ses Nachweise, eux, restent :
 //  la pièce s'affiche toujours dans « Mitarbeiter-Dokumente », sa
@@ -189,7 +194,7 @@ describe("R22 · A10 — le retrait atteint TOUTES les tables qui portent l'homm
 
   // 02.09.2026 — réparé HORS de ce module : `verwaltungRepository`
   // (`mitarbeiterEntfernt`) archive désormais aussi les Nachweise, décision de
-  // Wilfrid « les 245 ». La preuve est retournée ici parce que le banc vit
+  // Proprietaire « les 245 ». La preuve est retournée ici parce que le banc vit
   // dans le Datencenter, mais le geste appartient à la Verwaltung.
   it("le retrait d'un homme atteint aussi ses Nachweise (state:qualis)", () => {
     expect(VERWALTUNG_REPO + APP, "aucun geste de retrait ne nomme state:qualis")

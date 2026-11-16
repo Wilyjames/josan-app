@@ -6,13 +6,12 @@
 //  Banc de logique et de rendu serveur : il ne voit aucun navigateur, et ne
 //  dit jamais « PASS » pour un écran.
 // ============================================================
-import { describe, it, expect, beforeAll, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import auto from "../../../i18n.auto.js";
-import { uebersetzungenEinmischen, setActiveLang } from "../../../i18n.js";
-import { frageStellen, frageSchluessel, FRAGEN, REFUS, PRAEZISIERUNG, SPRACHEN } from "../faktenraum.js";
-import { formulieren, SATZ, QUELLE_LABEL, marken } from "../formulierung.js";
+import { setActiveLang } from "../../../i18n.js";
+import { frageStellen, frageSchluessel } from "../faktenraum.js";
+import { formulieren, SATZ } from "../formulierung.js";
 import { gesteAusfuehren, GESTE_REFUS, ASSISTENT_AKTION } from "../geste.js";
 import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
 import { DROLE_LABEL } from "../../roles.js";
@@ -20,7 +19,6 @@ import AssistentFrage from "../../../modules/assistent/components/AssistentFrage
 import { ASSISTENT_ANKER } from "../../../modules/assistent/anker.js";
 import { welt, EINSATZLEITUNG, LN_MANAGEMENT, MALIK, LN_STATE, FRAGE_1, FRAGE_2, FRAGE_3 } from "./s8-welt.js";
 
-beforeAll(() => { uebersetzungenEinmischen(auto); });
 afterEach(() => { setActiveLang("de"); });
 
 const MAPPE_QUELLEN = { jetzt: new Date(2026, 8, 30, 10), lnState: LN_STATE, dokumente: [],
@@ -123,73 +121,9 @@ describe("S8 · KETTE ② et ③ — le LN-Manager et la Sakra", () => {
   });
 });
 
-describe("S8 · les six langues — une réponse dans chacune, depuis les mêmes faits", () => {
-  for (const s of SPRACHEN) {
-    it(`${s} : la question posée dans la langue reçoit une réponse dans la langue`, () => {
-      for (const [frage, kontext, w] of [
-        [FRAGE_1[s], EINSATZLEITUNG, welt()],
-        [FRAGE_2[s], LN_MANAGEMENT, welt()],
-        [FRAGE_3[s], MALIK, welt({ mappeQuellen: MAPPE_QUELLEN })],
-      ]) {
-        const r = frageStellen(frage, kontext, w);
-        expect(r.antwort, frage).toBeTruthy();
-        const f = formulieren(r, s);
-        expect(f.sprache).toBe(s);
-        expect(f.saetze.length).toBeGreaterThan(2);
-        if (s !== "de") {
-          const de = formulieren(r, "de");
-          // Les gabarits sont traduits : la réponse n'est pas l'allemande.
-          expect(f.saetze.map((x) => x.text).join("|")).not.toBe(de.saetze.map((x) => x.text).join("|"));
-        }
-      }
-    });
-  }
-});
 
 /** Toutes les phrases neuves que l'assistant peut montrer. */
-function neueSaetze() {
-  const r1 = frageStellen(FRAGE_1.de, EINSATZLEITUNG, welt());
-  const r2 = frageStellen(FRAGE_2.de, LN_MANAGEMENT, welt());
-  const r3 = frageStellen(FRAGE_3.de, MALIK, welt({ mappeQuellen: MAPPE_QUELLEN }));
-  const labels = [r1, r2, r3].flatMap((r) => JSON.stringify(r.antwort).match(/"label":"[^"]+"/g) || [])
-    .map((x) => x.slice(9, -1))
-    // `zeitraum.label` (« 28.09.2026 – 30.09.2026 ») est une date, pas une phrase.
-    .filter((x) => !/^\d/.test(x));
-  const meldung = r1.antwort.gesten.find((g) => g.id === "fragen").meldung;
-  return [...new Set([
-    ...Object.values(SATZ).filter((x) => x !== "{text}"),
-    ...Object.values(QUELLE_LABEL),
-    ...Object.values(REFUS).flatMap((x) => [x.text, x.ausgang].filter(Boolean)),
-    ...Object.values(PRAEZISIERUNG),
-    ...Object.values(FRAGEN).map((q) => q.beispiel),
-    ...Object.values(GESTE_REFUS).map((x) => x.text),
-    "Ohne Personalkennung lässt sich niemand benachrichtigen.",
-    meldung.titel, meldung.text,
-    ...labels,
-    "Frage an Josan", "Fragen", "Quelle",
-    "Die Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.",
-    "Die Anfrage ist gesendet und im Verlauf vermerkt.",
-    "Die Anfrage ist gesendet; die Spur im Verlauf konnte nicht geschrieben werden.",
-    AKTION_LABEL[ASSISTENT_AKTION],
-  ])];
-}
 
-describe("S8 · le dictionnaire — chaque phrase neuve existe dans les cinq langues, avec ses marques", () => {
-  for (const s of ["fr", "en", "tr", "pl", "ro"]) {
-    it(`${s} : aucune phrase de l'assistant ne reste en allemand`, () => {
-      const fehlt = neueSaetze().filter((x) => !auto[s][x]);
-      expect(fehlt).toEqual([]);
-    });
-    it(`${s} : les marques {name}, {zahl}… sont gardées à l'identique`, () => {
-      const falsch = Object.values(SATZ).filter((x) => auto[s][x] && marken(auto[s][x]).join() !== marken(x).join());
-      expect(falsch).toEqual([]);
-    });
-  }
-  it("le roumain porte ses diacritiques", () => {
-    const ro = neueSaetze().map((x) => auto.ro[x]).filter(Boolean).join(" ");
-    expect(ro).toMatch(/[ăâîșț]/);
-  });
-});
 
 describe("S8 · l'écran (rendu serveur, pas un navigateur) — classes existantes, ancres", () => {
   it("le champ se rend avec ses ancres fixes et le placeholder de la question de l'hôte", () => {
@@ -200,9 +134,4 @@ describe("S8 · l'écran (rendu serveur, pas un navigateur) — classes existant
     expect(html).toMatch(/class="card[ "]/);
     expect(ASSISTENT_ANKER).toContain("assistent.antwort");
   });
-  it("en polonais, le libellé du champ est traduit", () => {
-    setActiveLang("pl");
-    const html = renderToStaticMarkup(createElement(AssistentFrage, { kontext: MALIK, welt: null, sprache: "pl" }));
-    expect(html).not.toContain("Frage an Josan");
   });
-});

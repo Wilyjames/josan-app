@@ -63,7 +63,7 @@
 //  `gleicherName` est `clean` des deux côtés — donc SENSIBLE À LA CASSE. Une
 //  majuscule différente tapée au plan continue d'effacer l'homme ici.
 //  L'élargir inventerait une règle métier : c'est la question `Q15`, ouverte
-//  à Wilfrid, et `modules/kraftstoff/hooks.js` l.195 y répond déjà
+//  à Proprietaire, et `modules/kraftstoff/hooks.js` l.195 y répond déjà
 //  autrement (`toLowerCase`). Ce site-là NE BOUGE PAS, et ce banc VÉRIFIE
 //  qu'il ne bouge pas et que son gel reste documenté (⑯ ⑰).
 //
@@ -243,8 +243,11 @@ describe("n°320 · UNIT — un congé approuvé ne se perd plus sur une espace"
     expect(isAbsent(a2, KANON, j("2026-08-25"))).toBe("Abwesend");
   });
 
-  it("⑫ LA LIMITE : la casse reste distincte ici aussi", () => {
-    expect(isAbsent(abs, "t14-ma-b", j("2026-08-24"))).toBeUndefined();
+  it("⑫ LA LIMITE : la casse ne distingue pas deux hommes — Wortlaut 169 (n°345 ; l-woche 4, 11.11.2026), un autre nom reste un autre homme", () => {
+    // Avant le 11.11 ce banc figeait « la casse reste distincte ici aussi » ; 169 tranche l'inverse
+    // (« la casse ne distingue JAMAIS deux personnes ») et ⑦ de ce banc l'applique déjà au calendrier.
+    expect(isAbsent(abs, "t14-ma-b", j("2026-08-24"))).toBe("Abwesend");
+    expect(isAbsent(abs, "t14-ma-c", j("2026-08-24"))).toBeUndefined();
   });
 
   it("⑬ aucune régression : hors période, autre homme, sans date → rien", () => {
@@ -395,7 +398,7 @@ describe("n°320 · SOURCE — plus d'égalité stricte, et les définitions LOC
     // nommer la loi qui l'a remplacé, et importer l'autorité.
     expect(HOOKS, "la décision est écrite là où vivait le gel").toMatch(/Wortlaut 169|n°345/);
     expect(HOOKS, "le module lit l'autorité").toMatch(/import \{[^}]*gleicherName[^}]*\} from "\.\.\/\.\.\/lib\/format\.js"/);
-    const FRAGEN = readFileSync(new URL("../../../docs/TEST-ULTIME/FRAGEN-WILFRID.md", import.meta.url), "utf8");
-    expect(FRAGEN, "…et la question est TRANCHÉE chez Wilfrid").toMatch(/q15\)a|Wortlaut 169/);
+    const FRAGEN = readFileSync(new URL("../../../docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md", import.meta.url), "utf8");
+    expect(FRAGEN, "…et la question est TRANCHÉE chez Proprietaire").toMatch(/q15\)a|Wortlaut 169/);
   });
 });

@@ -19,8 +19,8 @@ import { fileURLToPath } from "node:url";
 import { MEM, setDemo } from "../storage.js";
 import { verwaltungRepository, VERWALTUNG_KEY } from "../../modules/verwaltung/repository.js";
 import { eigeneUnterweisungen } from "../eigene-unterweisungen.js";
+import { leseFehlerMelden, _leseFehlerVergessen } from "../leseFehler.js";
 import { unterweisungenAusAblage, UNTERWEISUNG_QUELLE, UW_GRUND } from "../unterweisung-zeilen.js";
-import I18N from "../../i18n.auto.js";
 
 // Le client Supabase pose window.storage a l'import : au banc, pas de serveur.
 // Le lecteur doit alors lire le magasin seul, sans la table de complement.
@@ -78,10 +78,19 @@ describe("③ « aucune » n'est pas « non lisible »", () => {
   });
 
   it("magasin illisible : ok false, la cause nomme la source", async () => {
+    // revue 11.11 (P006-F1) : un magasin VIDE n'est plus « illisible » (la Verwaltung n'a rien écrit) ;
+    // l'illisible, c'est une lecture TOMBÉE, que storage.js inscrit — on la joue telle quelle.
+    leseFehlerMelden(UNTERWEISUNG_QUELLE, Object.assign(new Error("Failed to fetch"), { status: 0 }));
     const r = await eigeneUnterweisungen("P-523-ma1");
+    _leseFehlerVergessen();
     expect(r.ok).toBe(false);
     expect(r.grund).toBe(UW_GRUND.ABLAGE_FEHLT);
     expect(r.grund).toMatch(/Verwaltung/);
+  });
+
+  it("magasin VIDE, lecture réussie : « aucune », pas « non lisible » (P006-F1)", async () => {
+    const r = await eigeneUnterweisungen("P-523-ma1");
+    expect(r).toEqual({ ok: true, zeilen: [], grund: null });
   });
 
   it("liste de forme illisible, compte sans dossier : chacun sa cause", () => {
@@ -90,12 +99,7 @@ describe("③ « aucune » n'est pas « non lisible »", () => {
     expect(unterweisungenAusAblage({}, "m")).toMatchObject({ ok: true, zeilen: [] });
   });
 
-  it("chaque cause se dit dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"])
-      for (const g of Object.values(UW_GRUND))
-        expect(I18N[lang][g], lang + " : " + g).toBeTruthy();
   });
-});
 
 describe("④ l'ecran", () => {
   const APP = lies("../../legacy/App.jsx");

@@ -12,9 +12,9 @@ import React from "react";
 /** Les `<option>` passés en enfants, lus comme des données. Exportée pour
  *  que le banc juge la lecture elle-même : c'est elle qui porte la promesse
  *  « exactement ce que prend un select ». */
-export function optionenVon(children) {
-  const aus = [];
+export function optionenVon(children, aus = []) {
   React.Children.forEach(children, (k) => {
+    if (k && typeof k === "object" && k.type === React.Fragment) { optionenVon(k.props.children, aus); return; }   // revue 11.11 : un Fragment est descendu, comme le fait un <select>
     if (!k || typeof k !== "object" || k.type !== "option") return;
     const p = k.props;   // un élément React porte toujours ses props
     const text = typeof p.children === "string" ? p.children
@@ -31,7 +31,7 @@ export function optionenVon(children) {
 
 // ============================================================
 //  WORTLAUT 511 (08.10.2026, 15 h 12) : « ici beuague je ne peux pas
-//  selectionner le chantier pour le LN-vorbereitung » (Wilfrid, CEO).
+//  selectionner le chantier pour le LN-vorbereitung » (Proprietaire, CEO).
 //
 //  MESURE, au bureau, 1280 x 900, avec les deux semaines de production de la
 //  clause 377 : la section .sec de l ecran porte overflow:hidden (styles.js,
@@ -39,7 +39,7 @@ export function optionenVon(children) {
 //  s y trouve coupee au bord bas : la section finissait a y = 804, la
 //  feuille allait de 620 a 1040. Les quatre premieres lignes se voyaient
 //  (le texte d attente et trois chantiers, exactement la capture de
-//  Wilfrid), les sept suivantes etaient dessinees nulle part ; un clic a
+//  Proprietaire), les sept suivantes etaient dessinees nulle part ; un clic a
 //  leur place tombait sur .content, que l ecouteur « clic a cote » lisait
 //  comme une fermeture. Le <select> natif n avait pas ce defaut : le
 //  systeme dessine sa liste PAR-DESSUS la page, hors de tout conteneur.
@@ -80,7 +80,7 @@ export function blattLage(knopf, fensterHoehe, telefon, fenster) {
 
 // ============================================================
 //  WORTLAUT 512 (08.10.2026, 16 h 25) : « regarde les erreur c est a
-//  corriger....il ya bcp d erreur comme ca dans l application » (Wilfrid,
+//  corriger....il ya bcp d erreur comme ca dans l application » (Proprietaire,
 //  CEO, avec deux captures : les semaines du Wochenplan en colonne de
 //  quelques pixels, les caracteres empiles ; puis la modale Sollbesetzung,
 //  « 175 · SA W » sur deux lignes, chaque ligne une carte de 60 px).
@@ -114,4 +114,18 @@ export function blattBreite(knopfBreite, inhaltBreite, fensterBreite) {
   const inhalt = inhaltBreite > 0 ? inhaltBreite + ZEILE_ZUGABE : 0;
   const wunsch = Math.max(knopfBreite || 0, inhalt);
   return Math.round(Math.min(wunsch, hoechstens));
+}
+
+// ============================================================
+//  AUDIT gemeinsam 11.11.2026 — LA LIGNE DANS LA VUE. Une longue liste (40 Baustellen) s ouvrait
+//  en haut : la ligne choisie et le curseur du clavier vivaient sous le bord de la feuille. Cette
+//  fonction amene la ligne `z` dans la partie visible de la feuille `n` — elle ne touche QUE le
+//  defilement de la feuille, jamais celui de la page (scrollIntoView ferait bouger l ecran derriere).
+// ============================================================
+export function zeileZeigen(n, z) {
+  if (!n || !z || typeof n.getBoundingClientRect !== "function" || typeof z.getBoundingClientRect !== "function") return;
+  const rn = n.getBoundingClientRect(), rz = z.getBoundingClientRect();
+  const oben = rn.top + (n.clientTop || 0), unten = oben + (n.clientHeight || rn.height);
+  if (rz.top < oben) n.scrollTop -= oben - rz.top;
+  else if (rz.bottom > unten) n.scrollTop += rz.bottom - unten;
 }

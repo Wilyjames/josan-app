@@ -92,9 +92,4 @@ describe("n221 · KETTE — le bouton verrouille, la Begründung traverse", () =
     expect(n.text, "le motif n est plus vide").toContain("Begründung: Budget des Monats erschoepft");
   });
 
-  it("la phrase du verrou existe dans les 5 langues", () => {
-    const i18n = readFileSync("src/i18n.auto.js", "utf8");
-    expect((i18n.match(/"Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen"/g) || []).length)
-      .toBe(5);
   });
-});

@@ -30,18 +30,24 @@ export function wochenFenster(idx, heute = today0(), { vorTage = 240, nachTage =
   const von = heute.getTime() - vorTage * 86400000;
   const bis = heute.getTime() + nachTage * 86400000;
   const sofort = [], spaeter = [];
+  // R4 (audit remontée, 06.11.2026) — UN TAG EN DOUBLE DANS plan:index (doublon de
+  // synchro) se lisait deux fois : la semaine était chargée deux fois, et la paie
+  // la comptait deux fois. Un tag ne vaut qu'une semaine : la première occurrence.
+  const vu = new Set();
   for (const tag of idx || []) {
+    if (vu.has(tag)) continue;
+    vu.add(tag);
     const e = tagEnde(tag);
     if (e && (e.getTime() < von || e.getTime() > bis)) spaeter.push(tag);
     else sofort.push(tag);
   }
-  return { sofort, spaeter };
+  ladeOffenSetzen(spaeter); return { sofort, spaeter };   // L-REFUS-8 · G23 : ce qui reste à charger est SU (planLaedtNoch)
 }
 
 /** Vagues de chargement — assez petites pour ne jamais bloquer l'écran. */
 export function inBloecken(arr, n = 20) {
   const out = [];
-  for (let i = 0; i < (arr || []).length; i += n) out.push(arr.slice(i, i + n));
+  for (let i = 0, k = Math.max(1, Math.floor(+n) || 20); i < (arr || []).length; i += k) out.push(arr.slice(i, i + k));   // audit 11.11 (mod-lib K4) : une taille 0 ou illisible ne boucle pas sans fin
   return out;
 }
 
@@ -54,11 +60,11 @@ export function ordneNachIndex(idx, weeks) {
   for (const w of weeks || []) {
     if (w && w.tag != null && !byTag.has(w.tag)) byTag.set(w.tag, w);
   }
-  return (idx || []).map((t) => byTag.get(t)).filter(Boolean);
+  const aus = [...new Set(idx || [])].map((t) => byTag.get(t)).filter(Boolean); ladeErledigt(aus); return aus;   // R4 : un tag en double dans l'index ne range pas deux fois la même semaine · L-REFUS-8 · G23 : les semaines rangées ne sont plus « en chargement »
 }
 
 // ============================================================
-//  05.09.2026 · DÉCISION 25 DE WILFRID — « Semaine courante absente du
+//  05.09.2026 · DÉCISION 25 DE PROPRIETAIRE — « Semaine courante absente du
 //  plan (S99/S100) : CRÉER LA SEMAINE COURANTE ET Y SAUTER. »
 //
 //  CE QUI ÉTAIT MESURÉ, et c'est un constat de code autant que d'écran. Le
@@ -206,3 +212,136 @@ export function indexMitWoche(idx, tag) {
   const pos = liste.findIndex((t) => { const e = tagEnde(t); return e && e.getTime() > ende.getTime(); });
   return pos < 0 ? [...liste, tag] : [...liste.slice(0, pos), tag, ...liste.slice(pos)];
 }
+
+// ============================================================
+//  26.10.2026 · W2 P17 — LES LECTURES INDÉPENDANTES DU DÉMARRAGE PARTENT
+//  ENSEMBLE. Le boot attendait en série : la fenêtre des semaines, PUIS les
+//  Stammdaten, puis (après la vague des 25 états) la migration du Brett, puis
+//  les deux clefs de paie — autant d'allers-retours de 150 à 400 ms empilés
+//  avant le premier écran métier. `bootVorab` les lance toutes au même
+//  instant ; chacune est ATTENDUE à sa place d'avant (l'ordre des setters et
+//  le moment de `setLoaded` ne bougent pas : aucune somme ne s'affiche sur des
+//  données incomplètes). Un échec n'est pas avalé : il est rendu, tel quel, à
+//  l'endroit où l'ancien `await` l'aurait levé — et il ne déclenche pas de
+//  « unhandledrejection » pendant qu'on attend les semaines.
+//    const vorab = bootVorab({ sd: () => lesen() }); … const sd = await vorab.sd();
+// ============================================================
+export function bootVorab(lesungen) {
+  const aus = {};
+  for (const [name, fn] of Object.entries(lesungen || {})) {
+    const p = Promise.resolve().then(fn).then((v) => () => v, (e) => () => { throw e; });
+    aus[name] = () => p.then((f) => f());
+  }
+  return aus;
+}
+
+// ============================================================
+//  27.10.2026 · R3.3 PERF P1 — LA VAGUE DES ÉTATS PART AVEC LES SEMAINES,
+//  EN UNE LECTURE GROUPÉE.
+//
+//  MESURÉ (banc scripts/r33/boot-bank, réseau Staging modélisé : http/1.1,
+//  six connexions) : le démarrage lisait vingt-cinq clefs `state:` UNE PAR
+//  UNE, et seulement APRÈS la fenêtre des semaines — vingt-cinq requêtes
+//  derrière cinquante autres, ≈ 1,3 s de file sur six connexions. La relecture
+//  du temps réel les groupait déjà (`leseBuendel(sGetViele)`, W2 P03) ; le
+//  démarrage, non.
+//
+//  CE QUI NE CHANGE PAS : chaque clef rend exactement ce que `sGet(clef, repli)`
+//  rendait — `sGetViele` pose, clef par clef, la même version (CAS), le même
+//  miroir daté, la saisie en file qui passe devant le serveur ; absente ou
+//  nulle → une COPIE neuve du repli. Les setters gardent leur ordre et
+//  `setLoaded` son moment. La liste est l'ordre de déstructuration de l'hôte.
+// ============================================================
+export const BOOT_ZUSTAND = Object.freeze([
+  ["state:antraege", []], ["state:hinweise", {}], ["state:conf", {}], ["state:conf2", {}],
+  ["state:wa", {}], ["state:msgs", []], ["state:lohn", []], ["state:finanzen", null],
+  ["state:fuelwk", {}], ["state:lohnabschluss", {}], ["state:abschluss", {}], ["state:qualis", null],
+  ["state:rechnreg", { stand: "", rows: [] }], ["state:ln", {}], ["state:ist", {}], ["state:verf", {}],
+  ["state:brett", []], ["state:brettack", {}], ["state:psaq", {}], ["state:anwesen", {}],
+  ["state:dispoprofiles", {}], ["state:dispomsgs", []], ["state:showroom", []], ["state:durchfuehrung", {}],
+  ["state:zeitbefunde", {}],   // ZEITBEFUND_KEY (modules/zeitbefund/logic.js) — le banc vérifie l'égalité
+]);
+
+const repli = (fb) => (fb == null || typeof fb !== "object" ? fb : JSON.parse(JSON.stringify(fb)));
+
+/** Lit `liste` ([clef, repli]…) par `leseViele` (= storage.sGetViele) et rend
+ *  les valeurs DANS L'ORDRE de la liste, chacune avec son repli. */
+export async function bootZustandLesen(leseViele, liste = BOOT_ZUSTAND) {
+  const werte = await leseViele(liste.map(([k]) => k));
+  return liste.map(([k, fb]) => { const v = werte ? werte[k] : undefined; return v == null ? repli(fb) : v; });
+}
+
+// ============================================================
+//  R3.5.5 · EXT-27 · H3 (28.10.2026) — DEMO-FLAGGE UND WOCHENINDEX IN EINER WELLE.
+//  Der Boot las `app:demoglobal`, wartete, und las dann den Index : eine
+//  Welle (RTT + Server) für eine Flagge, die fast nie wechselt. Hier starten
+//  beide zugleich. Ändert die Flagge die Welt (Wortlaut 42 : dann kommt jede
+//  Lesung aus der Parallelwelt), wird der Index NACH dem Setzen neu gelesen ;
+//  das spekulative Ergebnis zählt nur, wenn die Welt dieselbe blieb.
+//  Banc : src/__tests__/r355-flagge-index-parallel.test.js
+// ============================================================
+export async function flaggeUndIndex({ flagge, setzen, index, weltJetzt }) {
+  const vorher = !!weltJetzt();
+  const fang = () => Promise.resolve().then(index).then((v) => ({ v }), (e) => ({ e }));
+  const spekulativ = fang();
+  try { const gf = await flagge(); setzen(!!(gf && gf.aktiv)); } catch { /* boot : die Welt bleibt */ }
+  const r = !!weltJetzt() === vorher ? await spekulativ : await fang();
+  if (r.e) throw r.e;
+  return r.v;
+}
+
+// ============================================================
+//  L-REFUS-8 · G23 reste (12.11.2026 ; docs/AUDIT-1111/unterkunft-projekte.md:130).
+//  Au boot, seule la fenêtre (−240 j / +420 j, `wochenFenster`) se charge ; le
+//  reste arrive par vagues. Pendant ce temps, un écran qui somme le plan (l'Ist
+//  d'un projet commencé il y a un an) rendait un chiffre TROP PETIT, sans un mot.
+//  Le chargement est maintenant SU ici, sans rien changer à l'hôte :
+//   · `wochenFenster` note les semaines laissées pour plus tard ;
+//   · `ordneNachIndex` (chaque vague y range ses semaines) les retire.
+//  `planLaedtNoch(von, bis)` dit si une semaine de cette période n'est pas encore
+//  là (sans période : s'il en reste une) ; `aufPlanLadestand` prévient un écran
+//  quand ça change. Une semaine illisible ou laissée « auf Abruf » reste
+//  « pas là » : c'est vrai, et l'écran doit le dire (PLAN_LAEDT_TEXT).
+// ============================================================
+export const PLAN_LAEDT_TEXT = "Plan wird noch geladen — ältere Wochen fehlen noch, die Summe kann zu klein sein.";
+const LADE_OFFEN = new Set();
+const LADE_HOERER = new Set();
+const ladeMelden = () => { const s = planLadestand(); for (const f of LADE_HOERER) { try { f(s); } catch { /* un écran ne casse pas le chargement */ } } };
+function ladeOffenSetzen(tags) {
+  LADE_OFFEN.clear();
+  for (const t of tags || []) if (t != null) LADE_OFFEN.add(t);
+  ladeMelden();
+}
+function ladeErledigt(weeks) {
+  if (!LADE_OFFEN.size) return;
+  let n = 0;
+  for (const w of weeks || []) if (w && LADE_OFFEN.delete(w.tag)) n++;
+  if (n) ladeMelden();
+}
+/** `{ laedt, offen }` : reste-t-il des semaines de l'index à charger, et lesquelles. */
+export function planLadestand() { return { laedt: LADE_OFFEN.size > 0, offen: [...LADE_OFFEN] }; }
+/** S'abonne aux changements ; rend la fonction qui désabonne. */
+export function aufPlanLadestand(f) { LADE_HOERER.add(f); return () => LADE_HOERER.delete(f); }
+const tagOderDatum = (x) => {
+  if (x == null || x === "") return null;
+  if (x instanceof Date) return isNaN(x) ? null : x;
+  const d = revDate(x) || new Date(x);
+  return d && !isNaN(d) ? d : null;
+};
+/** Une semaine de [von, bis] manque-t-elle encore ? `von`/`bis` : Date, ISO ou
+ *  « JJ.MM.AAAA » ; absents = ouverts. Un tag illisible compte comme manquant. */
+export function planLaedtNoch(von = null, bis = null) {
+  if (!LADE_OFFEN.size) return false;
+  const a = tagOderDatum(von), b = tagOderDatum(bis);
+  for (const tag of LADE_OFFEN) {
+    const ende = tagEnde(tag);
+    if (!ende) return true;
+    const start = new Date(ende.getTime() - 6 * 86400000);
+    if (a && ende.getTime() < a.getTime() - 86400000) continue;
+    if (b && start.getTime() > b.getTime() + 86400000) continue;
+    return true;
+  }
+  return false;
+}
+/** Pour les bancs : rien en cours. */
+export function _planLadestandLeeren() { LADE_OFFEN.clear(); }

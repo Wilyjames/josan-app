@@ -1,0 +1,5744 @@
+{
+ "revision": "40211a70b",
+ "domaine": "LN (Leistungsnachweise)",
+ "erzeugtAm": "2026-11-05",
+ "perimetre": {
+  "dateien": "src/modules/ln/** (hors tests) ; src/modules/dateien/components/DokumentAnsicht.jsx ; src/components/DokumentLeser.jsx ; + toute ancre ailleurs (src/legacy/App.jsx, UnterwegsLeiste, BaustellenPostfach, SakraLnBereich...) dont le nom suit ^(ln$|ln[-.]|lnd-|lnw|lnb-|lnp-|dokument\\.|akte\\.ln|ma-ln-|bau-postfach-ln|kasten\\.leistungsnachweise) ; src/components/MaDokument.jsx (écran document LN côté MA, ajouté après critique) + sa porte App.jsx:19999 (ma-dokument-tor)",
+  "regleVorhanden": "statisch = data-anker littéral ; dynamisch = gabarit de code qui l'engendre ; aufgeloest = via ANKER-RESOLUTION-LAUF3.json ; data-geste ; literal = la chaîne n'existe qu'en littéral dans src (constante d'ancre) ; null = absente",
+  "src/lib/dokument": "aucun composant JSX, aucune data-anker (modules .js seulement)"
+ },
+ "anker": [
+  {
+   "anker": "dokument.leser-schliessen",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 378,
+   "element": "<button> ✕ [t(\"Schließen\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser-pad",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 385,
+   "element": "<div>",
+   "bedingung": "const padBox = pad ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 391,
+   "element": "<div> dle-rahmen [t(\"Dokument lesen\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-seiten": "\"0\""
+   }
+  },
+  {
+   "anker": "dokument.leser-ohne-original",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 394,
+   "element": "<p>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser-flaeche",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 407,
+   "element": "<div> ${t(",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser-blatt",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 409,
+   "element": "<div> ${t(",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser-feld",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 413,
+   "element": "<div>",
+   "bedingung": "feldHier &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 424,
+   "element": "<div> dle-rahmen [t(\"Dokument lesen\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-seite": "{idxSicher + 1}",
+    "data-seiten": "{liste.length}",
+    "data-skala": "{ansicht.s ? ansicht.s.toFixed(4) : \"0\"}",
+    "data-zoom": "{aktiv}",
+    "data-scharf": "{scharf}"
+   }
+  },
+  {
+   "anker": "dokument.leser-zoom-breite",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 431,
+   "element": "<button> dle-knopf [t(\"Das Blatt auf die Breite des Bildschirms: Zeile]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser-zoom-seite",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 435,
+   "element": "<button> [t(\"Das ganze Blatt auf einen Blick.\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser-zoom-plus",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 439,
+   "element": "<button> + [t(\"Vergrößern\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!kannGroesser}"
+  },
+  {
+   "anker": "dokument.leser-zoom-minus",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 442,
+   "element": "<button> − [t(\"Verkleinern\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!kannKleiner}"
+  },
+  {
+   "anker": "dokument.leser-seite",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 446,
+   "element": "<div>",
+   "bedingung": "liste.length > 1 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser-seite-zurueck",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 449,
+   "element": "<button> ‹ [t(\"Vorherige Seite\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{idxSicher === 0}"
+  },
+  {
+   "anker": "dokument.leser-seite-vor",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 453,
+   "element": "<button> › [t(\"Nächste Seite\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{idxSicher >= liste.length - 1}"
+  },
+  {
+   "anker": "dokument.leser-quer",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 457,
+   "element": "<p>",
+   "bedingung": "querVorschlag &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser-zone",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 468,
+   "element": "<span> :",
+   "bedingung": "feld && zoneLabel &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.leser-unterschreiben",
+   "datei": "src/components/DokumentLeser.jsx",
+   "zeile": 475,
+   "element": "<button> ✍ [unterschreibenNein ? t(unterschreibenNein) : t(\"De]",
+   "bedingung": "typeof onUnterschreiben === \"function\" &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!!unterschreibenNein}"
+  },
+  {
+   "anker": "ln-unterwegs-schicht",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 72,
+   "element": "<li> Baustelle",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-kontakt",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 79,
+   "element": "<span> · ${k.name || tt(",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-dokumente-ungelesen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 84,
+   "element": "<p> Die Dokumente dieser Schicht wurden nicht gelesen.",
+   "bedingung": "ids === null ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-dokumente-leer",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 86,
+   "element": "<p> Für diese Schicht liegt kein Dokument vor.",
+   "bedingung": ": ids.length === 0 ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-dokument",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 91,
+   "element": "<li> Version",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-dokument": "{id}"
+   }
+  },
+  {
+   "anker": "ln-unterwegs-dokument-oeffnen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 94,
+   "element": "<button> Öffnen",
+   "bedingung": "typeof onDokument === \"function\" && d ?",
+   "dynamisch": false,
+   "attribute": {
+    "data-dokument": "{id}"
+   }
+  },
+  {
+   "anker": "ln-unterwegs",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 232,
+   "element": "<section> Unterwegs",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-quelle": "{quelle || \"unbekannt\"}"
+   }
+  },
+  {
+   "anker": "ln-unterwegs-offen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 234,
+   "element": "<span> Mit Netz",
+   "bedingung": "offen ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-lesestand",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 239,
+   "element": "<p> Mit Netz",
+   "bedingung": "quelle === \"live\" &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-lesestand",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 243,
+   "element": "<p> Kein Netz",
+   "bedingung": "quelle === \"geraet\" &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-gelesen-am",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 245,
+   "element": "<span> gelesen am",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-nicht-gelesen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 248,
+   "element": "<p> nicht gelesen",
+   "bedingung": "quelle === \"keine\" &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-laedt",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 253,
+   "element": "<p> Wird geladen, noch nichts gelesen.",
+   "bedingung": "quelle === \"laedt\" &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-kopie",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 257,
+   "element": "<p> Für unterwegs auf diesem Gerät gespeichert",
+   "bedingung": "kopie && kopie.gespeichert &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-kopie-fehlt",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 261,
+   "element": "<p>",
+   "bedingung": "kopie && !kopie.gespeichert &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-schichten",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 267,
+   "element": "<ul>",
+   "bedingung": "(kopieMappe.schichten.length ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-schichten-leer",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 272,
+   "element": "<p> Für heute steht keine Schicht in deinem Plan.",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-gesten-unlesbar",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 276,
+   "element": "<p> Die Erfassungen auf diesem Gerät sind nicht lesbar. Es wird",
+   "bedingung": "sichtbar === null &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-gesten",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 279,
+   "element": "<ul> wchip ${CHIP_FARBE[g.status] ||",
+   "bedingung": "sichtbar && sichtbar.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-geste",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 281,
+   "element": "<li> wchip ${CHIP_FARBE[g.status] ||",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-status": "{g.status}",
+    "data-ereignis": "{g.ereignisId}"
+   }
+  },
+  {
+   "anker": "ln-unterwegs-status",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 282,
+   "element": "<span> ${tt(GESTE_ART_LABEL[g.art] || g.art)}",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-geste-zeit",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 287,
+   "element": "<span> · ${tt(",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-wartet",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 291,
+   "element": "<p>",
+   "bedingung": "g.status === GESTE_STATUS.AUSSTEHEND && g.wartet && sync && sync.WARTET_TEXT[g.wartet] &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-reexamen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 293,
+   "element": "<div>",
+   "bedingung": "g.status === GESTE_STATUS.REEXAMEN && sync &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-gemeldet",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 297,
+   "element": "<p> ${g.gemeldet} ${tt(",
+   "bedingung": "typeof g.gemeldet === \"number\" ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-abgelehnt",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 300,
+   "element": "<p>",
+   "bedingung": "g.status === GESTE_STATUS.ABGELEHNT && g.refus &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-verwerfen-grund",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 305,
+   "element": "<input> [tt(\"Grund\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-verwerfen-bestaetigen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 309,
+   "element": "<button> Verwerfen [String(verwerfen.grund).trim() ? tt(\"Die Erfassung]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!String(verwerfen.grund).trim()}"
+  },
+  {
+   "anker": "ln-unterwegs-verwerfen-abbrechen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 310,
+   "element": "<button> Abbrechen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-verwerfen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 313,
+   "element": "<button> Verwerfen [tt(\"Die Erfassung mit Grund verwerfen. Sie bleibt ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-bestaetigt",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 319,
+   "element": "<p> ${bestaetigt.length} ${tt(",
+   "bedingung": "bestaetigt.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-fremd",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 321,
+   "element": "<p> ${stand.fremd} ${tt(",
+   "bedingung": "typeof stand.fremd === \"number\" && stand.fremd > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-papierkorb",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 324,
+   "element": "<ul> ${tt(",
+   "bedingung": "stand.korb) && stand.korb.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-verworfen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 326,
+   "element": "<li> ${tt(",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-wiederherstellen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 329,
+   "element": "<button> Zurückholen",
+   "bedingung": "sync ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-uebertragen",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 336,
+   "element": "<button> Jetzt übertragen [laeuft ? tt(\"Wird übertragen …\") : !offen ? tt(\"Ke]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || !sync || !offen}"
+  },
+  {
+   "anker": "ln-unterwegs-ergebnis",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 342,
+   "element": "<p>",
+   "bedingung": "ergebnis && ergebnis.gelaufen === false && ergebnis.grund && sync &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-unterwegs-fehler",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "zeile": 343,
+   "element": "<p>",
+   "bedingung": "fehler &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-klassisch-dossier",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 14695,
+   "element": "<button> Im Dossier öffnen",
+   "bedingung": "typeof onDossier===\"function\" && | seg===\"woche\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-verlauf-dossier",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 14739,
+   "element": "<button> Im Dossier öffnen",
+   "bedingung": "typeof onDossier===\"function\" && | seg===\"verlauf\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ma-ln-monat-zu",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 21081,
+   "element": "<span> 🔒",
+   "bedingung": "lnZuGrund &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bau-postfach-ln",
+   "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+   "zeile": 1341,
+   "element": "<h4> LEISTUNGSNACHWEIS-POSTFACH",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.schirm",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 993,
+   "element": "<div> wchip",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dokument-ansicht\""
+   }
+  },
+  {
+   "anker": "dokument.kopf",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 994,
+   "element": "<div> wchip",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.schliessen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1029,
+   "element": "<button> × [tt(\"Schließen\")]",
+   "bedingung": "onSchliessen &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.refus",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1034,
+   "element": "<div>",
+   "bedingung": "refusText &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-refus\""
+   }
+  },
+  {
+   "anker": "dokument.system-erzeugt",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1041,
+   "element": "<p> ⚙️",
+   "bedingung": "d) &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-system-erzeugt\""
+   }
+  },
+  {
+   "anker": "dokument.unterschrift-leiste",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1056,
+   "element": "<div> Das Dokument in voller Größe lesen und danach unt",
+   "bedingung": "typeof onUnterschreiben === \"function\" || kundenDirekt) &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.pdf-ansicht.unterschreiben",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1060,
+   "element": "<button> ✍ [signSperre || tt(\"Das Dokument in voller Größe les]",
+   "bedingung": "typeof onUnterschreiben === \"function\" &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || !!signSperre}"
+  },
+  {
+   "anker": "dokument.pdf-ansicht.bauueberwacher",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1064,
+   "element": "<button> ✍ [bauueGrund || tt(\"Das Gerät dem Bauüberwacher gebe]",
+   "bedingung": "kundenDirekt &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-stand": "{!bauue.zone ? \"keine-zone\" : bauue.unterschrift ? \"unterschrieben\" : \"offen\"}"
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.pdf-ansicht.unterschreiben-grund",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1068,
+   "element": "<p>",
+   "bedingung": "meinRefus &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.pdf-ansicht.bauueberwacher-grund",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1070,
+   "element": "<p>",
+   "bedingung": "bauueRefus || bauueGrund) &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.aktionen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1075,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.bearbeiten",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1083,
+   "element": "<button> ✎ [korrekturNein ? tt(korrekturNein.text) : bearbeite]",
+   "bedingung": "korrekturOffen &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-bearbeiten\""
+   },
+   "disabled": "{laeuft || !kannKorrigieren}"
+  },
+  {
+   "anker": "dokument.freigeben",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1095,
+   "element": "<button> [freigabeGrund ? tt(freigabeGrund) : tt(\"Geprüft we]",
+   "bedingung": "freigabeOffen && !freigabe &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-freigeben\""
+   },
+   "disabled": "{laeuft || !kannFreigeben}"
+  },
+  {
+   "anker": "dokument.korrektur-anfordern",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1109,
+   "element": "<button> ⚑ [tt(\"Der Leistungsnachweis-Manager entscheidet über]",
+   "bedingung": "onKorrekturAnfordern && istLnw &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-korrektur-anfordern\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.pdf-ansehen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1116,
+   "element": "<button> 👁 [tt(\"Das PDF so ansehen, wie es heruntergeladen ode]",
+   "bedingung": "onAnsehen &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-pdf-ansehen\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.pdf",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1121,
+   "element": "<button> 📥",
+   "bedingung": "onHerunterladen ?",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-pdf\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.pdf",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1123,
+   "element": "<button> 📄",
+   "bedingung": ": onExport &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-pdf\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.drucken",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1126,
+   "element": "<button> 🖨",
+   "bedingung": "onDrucken &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-drucken\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.archivieren",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1130,
+   "element": "<button> 📦 [tt(\"Die Fassung verlässt die Mappe und die laufend]",
+   "bedingung": "onArchivieren && darfArchivieren && d.zustand !== \"archiviert\" &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-archivieren\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.whatsapp",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1134,
+   "element": "<button> 💬 [sperre ? sperreText : tt(\"Über die Teilen-Funktion]",
+   "bedingung": "onTeilen &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-whatsapp\""
+   },
+   "disabled": "{laeuft || !!sperre}"
+  },
+  {
+   "anker": "dokument.app-senden",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1140,
+   "element": "<button> 📨 [sperre ? sperreText : !gewaehlt.length ? tt(\"Keine]",
+   "bedingung": "onAppSenden && darfSenden &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-app-senden\""
+   },
+   "disabled": "{laeuft || !!sperre || !gewaehlt.length}"
+  },
+  {
+   "anker": "dokument.zurueck-an-manager",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1147,
+   "element": "<button> ↩ [rueckwegGrund ? tt(rueckwegGrund) : tt(\"Das unters]",
+   "bedingung": "rueckwegOffen &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-zurueck-manager\""
+   },
+   "disabled": "{laeuft || !!rueckwegGrund}"
+  },
+  {
+   "anker": "dokument.versenden",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1152,
+   "element": "<button> ✉ [sperre ? sperreText : tt(\"Für ein Dokument, das au]",
+   "bedingung": "darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-senden\""
+   },
+   "disabled": "{laeuft || !!sperre}"
+  },
+  {
+   "anker": "dokument.unterschrieben",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1157,
+   "element": "<button> ✓",
+   "bedingung": "darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-unterschrieben\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.abgelehnt",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1161,
+   "element": "<button> ✕",
+   "bedingung": "darfSchreiben && d.zustand === Z_GESENDET &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-abgelehnt\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.neue-version",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1165,
+   "element": "<button> ＋",
+   "bedingung": "darfSchreiben && eingefroren &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-neue-version\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.dimensionen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1189,
+   "element": "<section> Lage dieses Dokuments",
+   "bedingung": "dimensionen &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-dimensionen\""
+   }
+  },
+  {
+   "anker": "dokument.synthese",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1210,
+   "element": "<section> Zusammenfassung beim Öffnen",
+   "bedingung": "istLnw &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-synthese\""
+   }
+  },
+  {
+   "anker": "dokument.umlauf",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1267,
+   "element": "<section> Umlauf dieser Fassung",
+   "bedingung": "umlauf &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-umlauf\""
+   }
+  },
+  {
+   "anker": "dokument.korrekturanfragen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1296,
+   "element": "<section> Angeforderte Korrekturen",
+   "bedingung": "anfragen !== null && !!anfragen.length &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-korrekturanfragen\""
+   }
+  },
+  {
+   "anker": "dokument.pdf-ansicht",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1330,
+   "element": "<section> [tt(\"PDF-Ansicht\")]",
+   "bedingung": "ansicht &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.pdf-ansicht.herunterladen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1335,
+   "element": "<button> 📥",
+   "bedingung": "typeof ansicht.herunterladen === \"function\" &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.pdf-ansicht.lesen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1341,
+   "element": "<button> In voller Größe lesen [tt(\"Das Dokument in voller Größe lesen.\")]",
+   "bedingung": "ansicht.seiten) && ansicht.seiten.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.pdf-ansicht.schliessen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1348,
+   "element": "<button> Ansicht schließen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.pdf-ansicht.gekuerzt",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1350,
+   "element": "<div> Im Formular gekürzt",
+   "bedingung": "ansicht.gekuerzt) && ansicht.gekuerzt.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.empfaenger",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1368,
+   "element": "<section> Senden an",
+   "bedingung": "onAppSenden || onTeilen) &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.empfaenger-waehlen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1382,
+   "element": "<input>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.sammelverantwortlicher",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1410,
+   "element": "<div> Zuständig für das Einsammeln der Unterschriften",
+   "bedingung": "onAppSenden && darfSenden &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-sammel\""
+   }
+  },
+  {
+   "anker": "dokument.sammelverantwortlicher-waehlen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1422,
+   "element": "<JosanWahl> Noch nicht gewählt [tt(\"Zuständige Person\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.offen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1441,
+   "element": "<section> Noch zu ergänzen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.vorschau",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1460,
+   "element": "<section> Vorschau",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.unterschriften",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1585,
+   "element": "<section> Unterschriften",
+   "bedingung": "stand.gesamt > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.unterschrift-zone",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1592,
+   "element": "<li>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-zone": "{z.id}"
+   }
+  },
+  {
+   "anker": "dokument.kundenmodus-oeffnen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1608,
+   "element": "<button> ✍ [tt(\"Das Gerät an den Bauüberwacher geben: er sieht]",
+   "bedingung": "kannModus &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.unterschrift-lesen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1615,
+   "element": "<button> Ganz lesen und unterschreiben [tt(\"Das Dokument in voller Größe lesen und danach ]",
+   "bedingung": "kann && !hier && seitenDa &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.unterschrift-oeffnen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1620,
+   "element": "<button> ✍",
+   "bedingung": "kann && !hier &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.unterschrift-pad",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1624,
+   "element": "<div> Unterschrift",
+   "bedingung": "kann && hier &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.unterschrift-titel",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1624,
+   "element": "<p> Unterschrift",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.unterschrift-lesen-im-pad",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1627,
+   "element": "<button> Vor dem Unterschreiben ganz lesen [tt(\"Das Dokument in voller Größe lesen.\")]",
+   "bedingung": "seitenDa &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.blockschrift-hinweis",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1645,
+   "element": "<span> Bitte in Blockschrift schreiben, so verlangt es der Vordruck",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.unterschrift-speichern",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1668,
+   "element": "<button> Unterschrift speichern [laeuft ? tt(\"Wird gespeichert …\") : !zeichnen.bild]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || !zeichnen.bild || (kunde && !clean(zeichnen.kundenName))}"
+  },
+  {
+   "anker": "dokument.unterschrift-abbrechen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1670,
+   "element": "<button> Abbrechen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.unterschrift-fehler",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1674,
+   "element": "<div> Auch auf dem Papier: das PDF drucken, von Hand unterschreibe",
+   "bedingung": "zeichnen.fehler &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.rueckgabe",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1716,
+   "element": "<section> Unterschriebene Rückgabe",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.rueckgabe-waehlen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1732,
+   "element": "<button> 📎",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"dka-rueckgabe-waehlen\""
+   },
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "dokument.versionen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1743,
+   "element": "<section> Versionen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.version-oeffnen",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1749,
+   "element": "<button> Version",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "{\"dka-version-\" + v.version}"
+   }
+  },
+  {
+   "anker": "dokument.verlauf",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1762,
+   "element": "<section> Verlauf dieses Dokuments",
+   "bedingung": "d.verlauf || []).length &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.kunde-pad",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1797,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-zone": "{zone.id}"
+   }
+  },
+  {
+   "anker": "dokument.kunde-name",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1801,
+   "element": "<input> [tt(BAUUEBERWACHER_TEXT.name)]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-vorgeschlagen": "{vorgeschlagen ? \"ja\" : \"nein\"}"
+   }
+  },
+  {
+   "anker": "dokument.kunde-name-hinweis",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1803,
+   "element": "<small> Den Namen antippen, um ihn zu ändern.",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.kunde-angabe",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1810,
+   "element": "<input> [tt(KUNDEN_ANGABE_TEXT[f] || f)]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-feld": "{f}"
+   }
+  },
+  {
+   "anker": "dokument.kunde-fehler",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1813,
+   "element": "<p> Wird gespeichert …",
+   "bedingung": "fehler &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dokument.kunde-fertig",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "zeile": 1819,
+   "element": "<button> [laeuft ? tt(\"Wird gespeichert …\") : !bild ? tt(\"Zu]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || !bild || !nameDa}"
+  },
+  {
+   "anker": "erloes-schirm",
+   "datei": "src/modules/ln/components/ErloesSchirm.jsx",
+   "zeile": 82,
+   "element": "<section> ERLÖS JE SCHICHT — RECHNUNGSAUSGANG → SCHICHT, GELDEINGANG →",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "erloes-schicht-${s.key}",
+   "datei": "src/modules/ln/components/ErloesSchirm.jsx",
+   "zeile": 102,
+   "element": "<tr> ${DAYS_S[s.d] ||",
+   "bedingung": null,
+   "dynamisch": "erloes-schicht-${s.key}",
+   "attribute": {}
+  },
+  {
+   "anker": "erloes-geldeingang-je-baustelle",
+   "datei": "src/modules/ln/components/ErloesSchirm.jsx",
+   "zeile": 120,
+   "element": "<table> Baustelle",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw.ist-nach-ablage",
+   "datei": "src/modules/ln/components/IstNachAblageHinweis.jsx",
+   "zeile": 32,
+   "element": "<p>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lnwv-ist-nach-ablage\"",
+    "data-betroffen": "{r.betroffen}",
+    "data-tage": "{r.tage.join(\",\")}"
+   }
+  },
+  {
+   "anker": "ln-postfach.korrektur-feld",
+   "datei": "src/modules/ln/components/KorrekturGrundFeld.jsx",
+   "zeile": 27,
+   "element": "<div> Grund",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.korrektur-grund",
+   "datei": "src/modules/ln/components/KorrekturGrundFeld.jsx",
+   "zeile": 30,
+   "element": "<JosanWahl> Grund wählen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.korrektur-notiz",
+   "datei": "src/modules/ln/components/KorrekturGrundFeld.jsx",
+   "zeile": 38,
+   "element": "<input>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.korrektur-senden",
+   "datei": "src/modules/ln/components/KorrekturGrundFeld.jsx",
+   "zeile": 43,
+   "element": "<button> Korrektur anfordern [text ? tt(\"Die Korrektur mit diesem Grund anforder]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || !text}"
+  },
+  {
+   "anker": "ln-postfach.korrektur-abbrechen",
+   "datei": "src/modules/ln/components/KorrekturGrundFeld.jsx",
+   "zeile": 50,
+   "element": "<button> Abbrechen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.bereiche",
+   "datei": "src/modules/ln/components/LnBereiche.jsx",
+   "zeile": 14,
+   "element": "<nav> [tt(\"Bereiche des Moduls Leistungsnachweise\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.bereich-${b.id}",
+   "datei": "src/modules/ln/components/LnBereiche.jsx",
+   "zeile": 21,
+   "element": "<button> [reiter]",
+   "bedingung": null,
+   "dynamisch": "ln.bereich-${b.id}",
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-schirm",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 220,
+   "element": "<div> LN-Dossier",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-kopf",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 221,
+   "element": "<header> LN-Dossier",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-klassisch",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 229,
+   "element": "<button> Klassisch (nur lesen) [typeof onKlassischOeffnen !== \"function\" ? tt(\"Die]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{typeof onKlassischOeffnen !== \"function\"}"
+  },
+  {
+   "anker": "lnd-filter",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 242,
+   "element": "<div> lnd-f${filter === [tt(\"Filter\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-filter-alle",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 244,
+   "element": "<button> Alle [bilanz == null ? tt(\"Noch nicht gemessen — der Fil]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{bilanz == null}"
+  },
+  {
+   "anker": "lnd-filter-${s}",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 252,
+   "element": "<button> nicht gemessen [bilanz == null ? tt(\"Noch nicht gemessen — der Fil]",
+   "bedingung": null,
+   "dynamisch": "lnd-filter-${s}",
+   "attribute": {},
+   "disabled": "{bilanz == null}"
+  },
+  {
+   "anker": "lnd-filter-unbekannt",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 263,
+   "element": "<span> Unbekannter Status",
+   "bedingung": "bilanz && bilanz.unbekannt > 0 ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-leer-ungemessen",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 270,
+   "element": "<div> Noch nicht gemessen — weder Plan noch Nachweise wurden gelad",
+   "bedingung": "nichtGemessen ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-file",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 279,
+   "element": "<section> Kein Dossier in diesem Status. [tt(\"Warteschlange\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-file-leer",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 281,
+   "element": "<div> Kein Dossier in diesem Status.",
+   "bedingung": "gefiltert && !gefiltert.length ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-file-eintrag",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 292,
+   "element": "<button> Kein Leistungszeitraum",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-dossier",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 323,
+   "element": "<section> Kein Dossier gewählt — links eine Baustelle wählen. [tt(\"Dossier\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-dossier-leer",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 325,
+   "element": "<div> Kein Dossier gewählt — links eine Baustelle wählen.",
+   "bedingung": "!dossier ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-dossier-kopf",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 330,
+   "element": "<div> lnd-chip lnd-chip-${dossier.statusMeta ? dossier.statusMeta.",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-dossier-status",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 333,
+   "element": "<span> Ohne Tag",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-dossier-satz",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 338,
+   "element": "<p> Leistungszeitraum",
+   "bedingung": "dossier.statusMeta ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-dossier-felder",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 341,
+   "element": "<dl> Leistungszeitraum",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-gutschrift",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 366,
+   "element": "<div> Gutschrift",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-kunden-abweichung",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 381,
+   "element": "<p> Diese Baustelle trägt im Zeitraum mehr als einen Kunden — da",
+   "bedingung": "dossier.kundenAbweichung ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-checkliste",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 389,
+   "element": "<div> Fehler-Checkliste",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-check-${c.code}",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 396,
+   "element": "<li> lnd-chip lnd-chip-${c.schwere ===",
+   "bedingung": null,
+   "dynamisch": "lnd-check-${c.code}",
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-tage",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 413,
+   "element": "<div> Tage und Belege",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-tag",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 419,
+   "element": "<li> lnd-chip lnd-chip-${m.farbe}",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-tag-unbekannt",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 423,
+   "element": "<span>",
+   "bedingung": "t.status) ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-tag-planx",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 428,
+   "element": "<span> nur Plan-Haken",
+   "bedingung": "t.planXOhneEntscheidung ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-datei-oeffnen",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 437,
+   "element": "<button> Beleg [gelesenSet && gelesenSet.has(f.fileId) ? tt(\"Berei]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-versionen",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 453,
+   "element": "<div> Fassungen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-leser",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 472,
+   "element": "<div> lnd-zoom-${z.id}",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-zoom-${z.id}",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 475,
+   "element": "<button> lnd-f${vergleich ?",
+   "bedingung": null,
+   "dynamisch": "lnd-zoom-${z.id}",
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-vergleich",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 480,
+   "element": "<button> Plan neben Ist",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-pdf-fehler",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 485,
+   "element": "<p> Diese Datei ließ sich nicht lesen:",
+   "bedingung": "pdfFehler ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-pdf-ungelesen",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 490,
+   "element": "<p> Noch keine Datei geöffnet — nicht gemessen, nicht leer.",
+   "bedingung": "seiten == null ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-seite",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 496,
+   "element": "<img>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-entscheidung",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 508,
+   "element": "<div> Phase",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-phase-wahl",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 511,
+   "element": "<JosanWahl>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-grund",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 526,
+   "element": "<GeduldigesFeld>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "via": "prop ankerName= (GeduldigesFeld pose data-anker)"
+  },
+  {
+   "anker": "lnd-phase-setzen",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 533,
+   "element": "<button> Phase setzen [sperre ? tt(sperre) : ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!!sperre}"
+  },
+  {
+   "anker": "lnd-phase-zurueck",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 536,
+   "element": "<button> Phase zurücknehmen [ruecknahmeSperre ? tt(ruecknahmeSperre) : ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!!ruecknahmeSperre}"
+  },
+  {
+   "anker": "lnd-schritte",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 551,
+   "element": "<details> Schritte und Status",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-schritt",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 560,
+   "element": "<tr>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnd-schritte-ohne-tor",
+   "datei": "src/modules/ln/components/LnDossier.jsx",
+   "zeile": 572,
+   "element": "<p> Schritt(e) ohne Tor — erkannt, noch nicht geschrieben.",
+   "bedingung": "ohneTor.length ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnb-box-einreichungen",
+   "datei": "src/modules/ln/components/LnEinreichungen.jsx",
+   "zeile": 15,
+   "element": "<div> Neueste Einreichung",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box && box.key}"
+   }
+  },
+  {
+   "anker": "lnb-box-einreichung",
+   "datei": "src/modules/ln/components/LnEinreichungen.jsx",
+   "zeile": 18,
+   "element": "<div> Neueste Einreichung",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-quelle": "{e.quelle}"
+   }
+  },
+  {
+   "anker": "lnb-box-einreichung-oeffnen",
+   "datei": "src/modules/ln/components/LnEinreichungen.jsx",
+   "zeile": 23,
+   "element": "<button> 📄 [tt(\"PDF öffnen\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.kopf",
+   "datei": "src/modules/ln/components/LnKopf.jsx",
+   "zeile": 31,
+   "element": "<header> Leistungsnachweise",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.kopf-schritt",
+   "datei": "src/modules/ln/components/LnKopf.jsx",
+   "zeile": 47,
+   "element": "<button> Fehlende anmahnen",
+   "bedingung": "schritt &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.kopf-anmahnen",
+   "datei": "src/modules/ln/components/LnKopf.jsx",
+   "zeile": 48,
+   "element": "<button> Fehlende anmahnen",
+   "bedingung": "typeof onAnmahnen === \"function\" &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.zurueckgemeldet | ln.lnw-vorbereitung | ln.postfach",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 92,
+   "element": "<section>",
+   "bedingung": null,
+   "dynamisch": "${anker || undefined}",
+   "attribute": {},
+   "varianten": [
+    "ln.zurueckgemeldet",
+    "ln.lnw-vorbereitung",
+    "ln.postfach"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, ln.lnw-vorbereitung, ln.postfach"
+  },
+  {
+   "anker": "lnb-ouvrir-avant-decider",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 609,
+   "element": "<button> Nachweis ansehen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{d.fileId || e.key}"
+   }
+  },
+  {
+   "anker": "ln.ln-management.akzeptieren",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 624,
+   "element": "<button> ✓ [mussOeffnen(e) ? tt(\"zuerst öffnen\") : ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-ln-management-key": "{e.key}"
+   },
+   "disabled": "{mussOeffnen(e)}"
+  },
+  {
+   "anker": "lnb-ablehnen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 627,
+   "element": "<button> ✕ [mussOeffnen(e) ? tt(\"zuerst öffnen\") : ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{e.key}"
+   },
+   "disabled": "{mussOeffnen(e)}"
+  },
+  {
+   "anker": "lnb-box-neu-zuordnen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 629,
+   "element": "<button> ↔",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{e.key}"
+   }
+  },
+  {
+   "anker": "ln.ln-management.datei-loeschen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 630,
+   "element": "<button> 🗑",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-ln-management-key": "{e.key}"
+   }
+  },
+  {
+   "anker": "lnb-sakra-anschreiben",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 637,
+   "element": "<button> 📨 [zz.ziele.length ? empfLabel : tt(\"Niemand ist für ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{e.key}"
+   },
+   "disabled": "{!zz.ziele.length}"
+  },
+  {
+   "anker": "lnb-als-erhalten",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 642,
+   "element": "<button> 📱",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{e.key}"
+   }
+  },
+  {
+   "anker": "lnb-akzeptanz-zurueck",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 659,
+   "element": "<button> ↩",
+   "bedingung": "e.rec) &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{e.key}"
+   }
+  },
+  {
+   "anker": "lnb-klaerung-fragen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 677,
+   "element": "<button> ❓ [tt(\"Frage an die Einsatzleitung — Antwort und Ents]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{e.key}"
+   }
+  },
+  {
+   "anker": "lnb-klaerung-reponse-cloture",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 781,
+   "element": "<div> Finale Entscheidung …",
+   "bedingung": "k.status === \"abgeschlossen\" && darfEntscheidungZurueck && korrKlaer === k.id)) &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{k.id}"
+   }
+  },
+  {
+   "anker": "ln.kasten.abgeleitet",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 916,
+   "element": "<div> Leistungsnachweis abgeleitet",
+   "bedingung": "box.dokument &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.kasten.abgeleitet-oeffnen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 921,
+   "element": "<button> 📄",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnb-ln-anfordern",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 946,
+   "element": "<button> 📨",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box.key}"
+   }
+  },
+  {
+   "anker": "lnb-ln-hochladen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 948,
+   "element": "<button> 🗂",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box.key}"
+   }
+  },
+  {
+   "anker": "lnb-box-monat-zu",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 955,
+   "element": "<div> 🔒",
+   "bedingung": "box) &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box.key}"
+   }
+  },
+  {
+   "anker": "lnb-box-akzeptieren",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 960,
+   "element": "<button> Wird bestätigt … [((e) => (e ? `${tt(\"Akzeptiert diesen LN\")}: ${e.f]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box.key}"
+   },
+   "disabled": "{boxLaeuft === box.key}"
+  },
+  {
+   "anker": "lnb-box-manuell",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 963,
+   "element": "<button> 🗓",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box.key}"
+   }
+  },
+  {
+   "anker": "lnb-zeitraum-multi",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 964,
+   "element": "<button> 🗓",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box.key}"
+   }
+  },
+  {
+   "anker": "lnb-box-zuordnung-aufheben",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1097,
+   "element": "<button> ↩",
+   "bedingung": "box.bestaetigt && darfEntscheidungZurueck && zrZurueckZiel !== box.key &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box.key}"
+   }
+  },
+  {
+   "anker": "ln",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1146,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.zurueckgemeldet",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1183,
+   "element": "<Sec>",
+   "bedingung": "zurueck && zurueck.length > 0)) &&",
+   "dynamisch": false,
+   "attribute": {},
+   "via": "prop anker= (le composant pose data-anker)"
+  },
+  {
+   "anker": "ln.zurueckgemeldet.refus",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1186,
+   "element": "<div>",
+   "bedingung": "lnDossiers.fehler ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.zurueckgemeldet",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1187,
+   "element": "<LnNachweisListe>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "via": "prop anker= (le composant pose data-anker)"
+  },
+  {
+   "anker": "ln-volet-ausgabe-rueckgabe",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1199,
+   "element": "<button> ⇄",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-gruppe": "\"eingang\""
+   }
+  },
+  {
+   "anker": "ln-volet-praesenz",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1209,
+   "element": "<button> Präsenz",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-gruppe": "\"abrechnung\""
+   }
+  },
+  {
+   "anker": "ln-volet-postfach",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1226,
+   "element": "<button> Postfach",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-gruppe": "\"eingang\""
+   }
+  },
+  {
+   "anker": "ln-volet-dossier",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1237,
+   "element": "<button> LN-Dossier",
+   "bedingung": "dossier &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-gruppe": "\"zuordnung\""
+   }
+  },
+  {
+   "anker": "ln.ausgabe-rueckgabe",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1244,
+   "element": "<Sec>",
+   "bedingung": "seg === \"ar\" &&",
+   "dynamisch": false,
+   "attribute": {},
+   "via": "prop anker= (le composant pose data-anker)"
+  },
+  {
+   "anker": "ln.lnw-vorbereitung",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1262,
+   "element": "<Sec>",
+   "bedingung": "seg === \"lnw\" &&",
+   "dynamisch": false,
+   "attribute": {},
+   "via": "prop anker= (le composant pose data-anker)"
+  },
+  {
+   "anker": "ln.postfach",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1287,
+   "element": "<Sec>",
+   "bedingung": "seg === \"postfach\" &&",
+   "dynamisch": false,
+   "attribute": {},
+   "via": "prop anker= (le composant pose data-anker)"
+  },
+  {
+   "anker": "ln-praesenz-zeit",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1347,
+   "element": "<div>",
+   "bedingung": "seg === \"praesenz\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "teamleiter-sakra-kanal | lnb-sakra-kanal",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1408,
+   "element": "<div>",
+   "bedingung": "seg === \"kanal\" &&",
+   "dynamisch": "(drole || \"lnb\") === \"teamleiter\" ? \"teamleiter-sakra-kanal\" : \"lnb-sakra-kanal\"",
+   "attribute": {},
+   "varianten": [
+    "teamleiter-sakra-kanal",
+    "lnb-sakra-kanal"
+   ]
+  },
+  {
+   "anker": "lnb-sakra-qualitaet",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1426,
+   "element": "<tr> Sakra",
+   "bedingung": "seg === \"qualitaet\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{s.name}"
+   }
+  },
+  {
+   "anker": "ln.ln-management.datei-loeschen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1450,
+   "element": "<button> 🗑",
+   "bedingung": "seg === \"dateien\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {
+    "data-ln-management-key": "{e.key}"
+   }
+  },
+  {
+   "anker": "ln.dateien.abgeleitet",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1457,
+   "element": "<h4> Aus dem Wochenplan abgeleitete Leistungsnachweise",
+   "bedingung": "seg === \"dateien\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.ln-management.tankbeleg-datei-loeschen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1504,
+   "element": "<button> 🗑",
+   "bedingung": "seg === \"dateien\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {
+    "data-ln-management-key": "{b.belegId}"
+   }
+  },
+  {
+   "anker": "ln.ln-management.tankbeleg-karte",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1758,
+   "element": "<div> Zuordnung ändern",
+   "bedingung": "modus === \"anr\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {
+    "data-ln-management-key": "{b.belegId}"
+   }
+  },
+  {
+   "anker": "ln.ln-management.tankbeleg-aufheben",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1760,
+   "element": "<button> ✕",
+   "bedingung": "b.zugeordnet && | modus === \"anr\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {
+    "data-ln-management-key": "{b.belegId}"
+   }
+  },
+  {
+   "anker": "ln.ln-management.tankbeleg-datei-loeschen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1762,
+   "element": "<button> 🗑",
+   "bedingung": "modus === \"anr\" (bloc englobant)",
+   "dynamisch": false,
+   "attribute": {
+    "data-ln-management-key": "{b.belegId}"
+   }
+  },
+  {
+   "anker": "ln.ln-management.tankbeleg-zuordnung-freigeben",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1809,
+   "element": "<button> ✓",
+   "bedingung": "b.vorschlagOffen && darfFreigeben &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.ln-management.tankbeleg-zuordnung-verwerfen",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1811,
+   "element": "<button> ✕",
+   "bedingung": "b.vorschlagOffen && darfFreigeben &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.ln-management.tankbeleg-aufheben",
+   "datei": "src/modules/ln/components/LnManagementView.jsx",
+   "zeile": 1812,
+   "element": "<button> ✕",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kasten.leistungsnachweise",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 43,
+   "element": "<div> Leistungsnachweise dieser Baustelle",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kasten.leistungsnachweise.refus",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 47,
+   "element": "<div> Dieser Baustelle ist in dieser Woche kein vollständiger Leis",
+   "bedingung": "fehler ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kasten.leistungsnachweise.liste",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 48,
+   "element": "<LnNachweisListe>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "via": "prop anker= (le composant pose data-anker)"
+  },
+  {
+   "anker": "ln-nachweise",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 60,
+   "element": "<LnNachweisListe>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "via": "prop anker= (le composant pose data-anker)"
+  },
+  {
+   "anker": "ln.zurueckgemeldet.ungelesen | kasten.leistungsnachweise.liste.ungelesen",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 78,
+   "element": "<div> Wird geladen, noch nichts gelesen.",
+   "bedingung": null,
+   "dynamisch": "${anker}.ungelesen",
+   "attribute": {},
+   "varianten": [
+    "ln.zurueckgemeldet.ungelesen",
+    "kasten.leistungsnachweise.liste.ungelesen"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, kasten.leistungsnachweise.liste"
+  },
+  {
+   "anker": "ln.zurueckgemeldet.leer | kasten.leistungsnachweise.liste.leer",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 81,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": "${anker}.leer",
+   "attribute": {},
+   "varianten": [
+    "ln.zurueckgemeldet.leer",
+    "kasten.leistungsnachweise.liste.leer"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, kasten.leistungsnachweise.liste"
+  },
+  {
+   "anker": "ln.zurueckgemeldet | kasten.leistungsnachweise.liste",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 84,
+   "element": "<ul>",
+   "bedingung": null,
+   "dynamisch": "${anker}",
+   "attribute": {},
+   "varianten": [
+    "ln.zurueckgemeldet",
+    "kasten.leistungsnachweise.liste"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, kasten.leistungsnachweise.liste"
+  },
+  {
+   "anker": "ln.zurueckgemeldet.zeile | kasten.leistungsnachweise.liste.zeile",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 89,
+   "element": "<li> Ohne Baustelle",
+   "bedingung": null,
+   "dynamisch": "${anker}.zeile",
+   "attribute": {
+    "data-dokument": "{d.dokumentId || \"\"}"
+   },
+   "varianten": [
+    "ln.zurueckgemeldet.zeile",
+    "kasten.leistungsnachweise.liste.zeile"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, kasten.leistungsnachweise.liste"
+  },
+  {
+   "anker": "ln.zurueckgemeldet.unterschriften | kasten.leistungsnachweise.liste.unterschriften",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 103,
+   "element": "<div> ✍",
+   "bedingung": "d.nachweise.unterschriften) && d.nachweise.unterschriften.length > 0 &&",
+   "dynamisch": "${anker}.unterschriften",
+   "attribute": {},
+   "varianten": [
+    "ln.zurueckgemeldet.unterschriften",
+    "kasten.leistungsnachweise.liste.unterschriften"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, kasten.leistungsnachweise.liste"
+  },
+  {
+   "anker": "ln.zurueckgemeldet.ansehen | kasten.leistungsnachweise.liste.ansehen",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 109,
+   "element": "<button> 👁",
+   "bedingung": null,
+   "dynamisch": "${anker}.ansehen",
+   "attribute": {},
+   "varianten": [
+    "ln.zurueckgemeldet.ansehen",
+    "kasten.leistungsnachweise.liste.ansehen"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, kasten.leistungsnachweise.liste",
+   "disabled": "{laedt === d.id}"
+  },
+  {
+   "anker": "ln.zurueckgemeldet.herunterladen | kasten.leistungsnachweise.liste.herunterladen",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 111,
+   "element": "<button> 📥",
+   "bedingung": null,
+   "dynamisch": "${anker}.herunterladen",
+   "attribute": {},
+   "varianten": [
+    "ln.zurueckgemeldet.herunterladen",
+    "kasten.leistungsnachweise.liste.herunterladen"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, kasten.leistungsnachweise.liste",
+   "disabled": "{laedt === d.id}"
+  },
+  {
+   "anker": "ln.zurueckgemeldet.ohne-datei | kasten.leistungsnachweise.liste.ohne-datei",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 114,
+   "element": "<span>",
+   "bedingung": "!datei || fehlt[d.id]) &&",
+   "dynamisch": "${anker}.ohne-datei",
+   "attribute": {},
+   "varianten": [
+    "ln.zurueckgemeldet.ohne-datei",
+    "kasten.leistungsnachweise.liste.ohne-datei"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, kasten.leistungsnachweise.liste"
+  },
+  {
+   "anker": "ln.zurueckgemeldet.oeffnen | kasten.leistungsnachweise.liste.oeffnen",
+   "datei": "src/modules/ln/components/LnNachweisListe.jsx",
+   "zeile": 116,
+   "element": "<button> 📂 [tt(\"Den Leistungsnachweis öffnen\")]",
+   "bedingung": "d.dokumentId &&",
+   "dynamisch": "${anker}.oeffnen",
+   "attribute": {},
+   "varianten": [
+    "ln.zurueckgemeldet.oeffnen",
+    "kasten.leistungsnachweise.liste.oeffnen"
+   ],
+   "aufrufe": "valeurs de la prop anker aux sites d'appel : ln.zurueckgemeldet, kasten.leistungsnachweise.liste"
+  },
+  {
+   "anker": "ln-mgmt.plan-luecken",
+   "datei": "src/modules/ln/components/LnPlanLuecken.jsx",
+   "zeile": 24,
+   "element": "<div> 📋",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.zahlen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 532,
+   "element": "<div> Leistungsnachweise",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.zeile",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 555,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.waehlen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 557,
+   "element": "<button> Ohne Baustelle",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.herkunft",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 577,
+   "element": "<span> Herkunft",
+   "bedingung": "d) ?",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.lage",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 581,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.unterschriften",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 589,
+   "element": "<ul> unterschrieben",
+   "bedingung": "d.nachweise.unterschriften) && d.nachweise.unterschriften.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.unterschrift",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 591,
+   "element": "<li> unterschrieben",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-zone": "{u.zone}"
+   }
+  },
+  {
+   "anker": "ln-postfach.ausser-kategorie",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 601,
+   "element": "<p> Eine vom System erzeugte Fassung gehört nicht zu den Leistun",
+   "bedingung": "d.ausgabeAusserKategorie &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.aufgabe",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 614,
+   "element": "<div> wchip",
+   "bedingung": "a &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.prio",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 622,
+   "element": "<button> ⇅ [rechte.prioritaet.darf ? tt(\"Die Priorität mit Gru]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{a.id}"
+   },
+   "disabled": "{!rechte.prioritaet.darf || laeuft}"
+  },
+  {
+   "anker": "ln-postfach.prio-form",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 629,
+   "element": "<div> Priorität",
+   "bedingung": "prioFuer === a.id &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.prio-stufe",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 633,
+   "element": "<JosanWahl>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.prio-grund",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 640,
+   "element": "<input>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.prio-speichern",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 645,
+   "element": "<button> Priorität setzen [clean(prioGrund) ? tt(\"Die Priorität mit Grund änd]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || !clean(prioGrund)}"
+  },
+  {
+   "anker": "ln-postfach.oeffnen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 655,
+   "element": "<button> 📄 [d.dokumentId ? tt(\"Den Leistungsnachweis öffnen\") ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!d.dokumentId}"
+  },
+  {
+   "anker": "ln-postfach.zuordnen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 663,
+   "element": "<button> 🗂 [rechte.zuordnen.darf ? tt(\"Baustelle und Leistungs]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!rechte.zuordnen.darf || laeuft}"
+  },
+  {
+   "anker": "ln-postfach.freigeben",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 669,
+   "element": "<button> Bereit zur Unterschrift",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!rechte.freigeben.darf || laeuft || !!d.freigabe || d.herkunft === \"klassisch\" || d.vorla"
+  },
+  {
+   "anker": "ln-postfach.annehmen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 679,
+   "element": "<button> ✔ [!rechte.annehmen.darf ? rechtGrund(\"annehmen\") : !]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!rechte.annehmen.darf || laeuft || !d.dokumentId || (!d.nachweise.papier && !d.nachweise."
+  },
+  {
+   "anker": "ln-postfach.korrektur",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 692,
+   "element": "<button> ✎ [!rechte.korrektur.darf ? rechtGrund(\"korrektur\") :]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!rechte.korrektur.darf || laeuft || !d.dokumentId}"
+  },
+  {
+   "anker": "ln-postfach.annahme-zurueck",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 703,
+   "element": "<button> ↺ [rechte.korrektur.darf ? tt(ANNAHME_ZURUECK_TEXT) :]",
+   "bedingung": "d.dokumentId && d.kontrolle.stand === KONTROLLE_ANGENOMMEN &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!rechte.korrektur.darf || laeuft}"
+  },
+  {
+   "anker": "ln-postfach.archivieren",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 704,
+   "element": "<button> 🗄 [!rechte.archivieren.darf ? rechtGrund(\"archivieren]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!rechte.archivieren.darf || laeuft || (archiv.vorgeschlagen !== true && archiv.ohneZuordn"
+  },
+  {
+   "anker": "ln-postfach.zuordnen-form",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 716,
+   "element": "<div> Der geöffnete Kontext füllt den Vorschlag aus; er beweist ni",
+   "bedingung": "offen &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.zu-baustelle",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 729,
+   "element": "<JosanWahl> Plan nicht gelesen — keine Baustelle zur Auswahl",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.zu-von",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 742,
+   "element": "<DatumFeld>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.zu-bis",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 747,
+   "element": "<DatumFeld>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.zu-modell",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 752,
+   "element": "<JosanWahl> Vorlage unbekannt",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.zu-grund",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 760,
+   "element": "<input>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.zu-speichern",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 765,
+   "element": "<button> Zuordnung bestätigen [(!clean(zuBaustelle) && !(clean(zuVon) && clean(zu]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || (!clean(zuBaustelle) && !(clean(zuVon) && clean(zuBis)))}"
+  },
+  {
+   "anker": "ln-postfach.zu-abbrechen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 773,
+   "element": "<button> Abbrechen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.vorschlaege",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 799,
+   "element": "<div> Vorschläge",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.vorschlag-uebernehmen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 811,
+   "element": "<button> Übernehmen [tt(\"Den Vorschlag in das Formular übernehmen — die]",
+   "bedingung": "x.art === \"baustelle\" &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.referenz",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 827,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.referenz-waehlen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 829,
+   "element": "<button> Ohne Baustelle [tt(\"Der Nachweis liegt in der Gruppe seines Beginn]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 846,
+   "element": "<section> [tt(\"Leistungsnachweis-Postfach\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.sichten",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 848,
+   "element": "<div> Zu tun",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.sicht-zutun",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 850,
+   "element": "<button> Zu tun",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.sicht-zeitraum",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 853,
+   "element": "<button> Nach Zeitraum",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.sicht-deckung",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 856,
+   "element": "<button> Deckung",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.quellen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 863,
+   "element": "<p> Diese Lesung ist unvollständig",
+   "bedingung": "!lesung.gemessen || kaesten === null) &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.filter",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 872,
+   "element": "<div> Suchen",
+   "bedingung": "sicht !== SICHT_EINGANG &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.suche",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 873,
+   "element": "<input> [tt(\"Suchen\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.filter-modell",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 877,
+   "element": "<JosanWahl> Alle Vorlagen [tt(\"Vorlage\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.filter-traeger",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 883,
+   "element": "<JosanWahl> Digital und Papier [tt(\"Träger\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.filter-kontrolle",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 888,
+   "element": "<JosanWahl> Jede Prüfung [tt(\"Prüfung durch den Manager\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.filter-nicht-zugeordnet",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 894,
+   "element": "<label> Nur nicht zugeordnete",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.filter-von",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 900,
+   "element": "<DatumFeld> [tt(\"Zeitraum von\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.filter-bis",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 902,
+   "element": "<DatumFeld> [tt(\"Zeitraum bis\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.refus",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 905,
+   "element": "<div>",
+   "bedingung": "fehler &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.neu",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 908,
+   "element": "<div> Einen gescannten Leistungsnachweis als PDF-Datei erfassen, d",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.papier-anlegen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 909,
+   "element": "<button> ＋ [darfOrdnen ? tt(\"Einen gescannten Leistungsnachwei]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!darfOrdnen || laeuft}"
+  },
+  {
+   "anker": "ln-postfach.papier-form",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 919,
+   "element": "<div> Weder Nummer noch Zeitraum noch Unterschrift werden erfunden",
+   "bedingung": "neuOffen && darfOrdnen &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.papier-herkunft",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 926,
+   "element": "<input>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.papier-datei",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 932,
+   "element": "<input>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "ln-postfach.zutun",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 948,
+   "element": "<div> Eine Quelle dieses Postfachs hat nicht geantwortet — es wird",
+   "bedingung": "sicht === SICHT_ZUTUN &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.aufgabe-erwartung",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 961,
+   "element": "<div> wchip",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.uebergang",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 972,
+   "element": "<div> Klassischer Ablauf — Übernahme",
+   "bedingung": "uebergang && uebergang.abgleich.eintraege > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.achsen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 987,
+   "element": "<div> ln-postfach.achse-",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.achse-${a}",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 990,
+   "element": "<button>",
+   "bedingung": null,
+   "dynamisch": "ln-postfach.achse-${a}",
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.zeitraum",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 993,
+   "element": "<div> Kein Leistungsnachweis in diesem Bereich.",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.gruppe",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1005,
+   "element": "<div> Leistungsnachweise",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.fortsetzungen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1017,
+   "element": "<span> Verweise aus einer früheren Periode — nicht mitgezählt",
+   "bedingung": "g.fortsetzungen > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.ohne-zeitraum",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1024,
+   "element": "<div> Ohne Zeitraum und ohne Empfangsdatum",
+   "bedingung": "tri.ohneZeitraum.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.deckung",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1036,
+   "element": "<div> Diese Lesung vergleicht bestätigte Leistungen mit den Leistu",
+   "bedingung": "sicht === SICHT_DECKUNG &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.deckung-bestaetigt",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1046,
+   "element": "<span> bestätigte Leistungen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.deckung-unbestaetigt",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1047,
+   "element": "<span> unbestätigt — nicht gezählt",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.deckung-quote",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1048,
+   "element": "<span> Deckungsgrad",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.ueberschneidung",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1056,
+   "element": "<div> Zwei Leistungsnachweise beanspruchen dieselbe Leistung",
+   "bedingung": "deck.ueberschneidungen.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.erw-grund",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1064,
+   "element": "<input>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.erwartung",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1075,
+   "element": "<div> Ohne Baustelle",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{e.sid}"
+   }
+  },
+  {
+   "anker": "ln-postfach.erw-bestaetigen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1094,
+   "element": "<button> Erwartung bestätigen [sperre(\"erwartung\") || tt(\"Die Leistung bestätigen]",
+   "bedingung": "!e.bestaetigt &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || !!sperre(\"erwartung\")}"
+  },
+  {
+   "anker": "ln-postfach.erw-zuruecknehmen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1099,
+   "element": "<button> Bestätigung zurücknehmen [sperre(\"erwartung\") || tt(\"Die Bestätigung mit Gru]",
+   "bedingung": "manager &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || !!sperre(\"erwartung\")}"
+  },
+  {
+   "anker": "ln-postfach.ausnahme-setzen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1104,
+   "element": "<button> Ausnahme nennen [sperre(\"erwartung\") || tt(\"Eine Ausnahme mit Grund]",
+   "bedingung": "e.bestaetigt && !e.ausnahme && e.stand !== ERWARTUNG_STAND.GEDECKT &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{e.sid}"
+   },
+   "disabled": "{laeuft || !!sperre(\"erwartung\")}"
+  },
+  {
+   "anker": "ln-postfach.ausnahme-zuruecknehmen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1109,
+   "element": "<button> Ausnahme zurücknehmen [sperre(\"erwartung\") || tt(\"Die Ausnahme mit Grund ]",
+   "bedingung": "e.ausnahme &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{e.sid}"
+   },
+   "disabled": "{laeuft || !!sperre(\"erwartung\")}"
+  },
+  {
+   "anker": "ln-postfach.entfallen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1119,
+   "element": "<div> entf-",
+   "bedingung": "rechnung.erw && rechnung.erw.entfallen.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.nachpruefung",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1131,
+   "element": "<div> Nach dem Abschluss erneut zu prüfen",
+   "bedingung": "nachpruefung && nachpruefung.noetig &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.kw-oeffnen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1136,
+   "element": "<button> 🔓 [!rechte.abschluss.darf ? rechtGrund(\"abschluss\") :]",
+   "bedingung": "kwStand &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!rechte.abschluss.darf || laeuft || !clean(erwGrund)}"
+  },
+  {
+   "anker": "ln-postfach.kw-schliessen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1144,
+   "element": "<button> 🔒",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!rechte.abschluss.darf || laeuft || !schliessbar.moeglich || !kwDerAnsicht() || !!kwStand"
+  },
+  {
+   "anker": "ln-postfach.vorschau",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1172,
+   "element": "<aside> Ohne Baustelle [tt(\"Vorschau\")]",
+   "bedingung": "offenesDossier &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.vorschau-schliessen",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1176,
+   "element": "<button> Schließen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.vorschau-laden",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1185,
+   "element": "<button> ⬇",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.pruefen-hinweise",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1198,
+   "element": "<div> Zu prüfen",
+   "bedingung": "return p.gemessen && p.hinweise.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.anfrage",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1210,
+   "element": "<div> Anfrage vorbereiten",
+   "bedingung": "offenesDossier) &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.anfrage-text",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1212,
+   "element": "<textarea>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.anfrage-kopieren",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1216,
+   "element": "<button> ⧉ [tt(\"Den Text kopieren — gesendet wird er vom Zustä]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.anfrage-senden",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1220,
+   "element": "<button> 🔔 [!rechte.korrektur.darf ? rechtGrund(\"korrektur\") :]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{!rechte.korrektur.darf || laeuft || !offenesDossier.dokumentId}"
+  },
+  {
+   "anker": "ln-postfach.filter-ma",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1281,
+   "element": "<label> Von Mitarbeitern eingegangen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.filter-ma-status",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1287,
+   "element": "<JosanWahl> Jeder Status [tt(\"Status\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{zu}"
+  },
+  {
+   "anker": "ln-postfach.filter-ma-person",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1292,
+   "element": "<JosanWahl> Alle Mitarbeiter [tt(\"Mitarbeiter\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{zu}"
+  },
+  {
+   "anker": "ln-postfach.filter-ma-baustelle",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1297,
+   "element": "<JosanWahl> Alle Baustellen [tt(\"Baustelle\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{zu || eingebettet}"
+  },
+  {
+   "anker": "ln-postfach.filter-ma-hinweis",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1301,
+   "element": "<p> Die Baustelle ist durch dieses Postfach schon gewählt.",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.pruef-dialog",
+   "datei": "src/modules/ln/components/LnPruefDialog.jsx",
+   "zeile": 37,
+   "element": "<div> Vor der Annahme ist noch offen:",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-art": "\"annehmen\""
+   }
+  },
+  {
+   "anker": "ln-postfach.annehmen-bestaetigen",
+   "datei": "src/modules/ln/components/LnPruefDialog.jsx",
+   "zeile": 44,
+   "element": "<button> ✔",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "ln-postfach.pruef-abbrechen",
+   "datei": "src/modules/ln/components/LnPruefDialog.jsx",
+   "zeile": 48,
+   "element": "<button> Abbrechen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "ln-postfach.pruef-dialog",
+   "datei": "src/modules/ln/components/LnPruefDialog.jsx",
+   "zeile": 71,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-art": "\"korrektur\"",
+    "data-grundliste": "{grundListe ? \"an\" : undefined}"
+   }
+  },
+  {
+   "anker": "ln-postfach.korrektur-text",
+   "datei": "src/modules/ln/components/LnPruefDialog.jsx",
+   "zeile": 79,
+   "element": "<textarea> [tt(\"Mangel\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-postfach.korrektur-senden",
+   "datei": "src/modules/ln/components/LnPruefDialog.jsx",
+   "zeile": 84,
+   "element": "<button> ✎ [leer ? tt(KORREKTUR_OHNE_MANGEL) : ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || leer}"
+  },
+  {
+   "anker": "ln-postfach.pruef-abbrechen",
+   "datei": "src/modules/ln/components/LnPruefDialog.jsx",
+   "zeile": 88,
+   "element": "<button> Abbrechen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "ln.womit-anfangen",
+   "datei": "src/modules/ln/components/LnPruefPanel.jsx",
+   "zeile": 116,
+   "element": "<details> WOMIT ANFANGEN",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.zentrale",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 58,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.zentrale.kpi-${id}",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 73,
+   "element": "<KpiKachel>",
+   "bedingung": null,
+   "dynamisch": "ln.zentrale.kpi-${id}",
+   "attribute": {},
+   "via": "prop anker= (le composant pose data-anker)"
+  },
+  {
+   "anker": "ln.zentrale.menue-${m.id}",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 82,
+   "element": "<section>",
+   "bedingung": null,
+   "dynamisch": "ln.zentrale.menue-${m.id}",
+   "attribute": {}
+  },
+  {
+   "anker": "ln.zentrale.teil-${t.id}",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 92,
+   "element": "<button>",
+   "bedingung": null,
+   "dynamisch": "ln.zentrale.teil-${t.id}",
+   "attribute": {}
+  },
+  {
+   "anker": "ln.zentrale.zeile",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 110,
+   "element": "<article> Tage",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box.key}"
+   }
+  },
+  {
+   "anker": "ln.zentrale.details",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 118,
+   "element": "<button> Schließen",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{box.key}"
+   }
+  },
+  {
+   "anker": "ln.zentrale.dateien",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 129,
+   "element": "<div> Neueste Einreichung",
+   "bedingung": "art.einreichungen.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln.zentrale.datei-oeffnen",
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "zeile": 134,
+   "element": "<button> 📄",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw-bearbeiten.gesperrt",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 74,
+   "element": "<section> Leistungsnachweis bearbeiten",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lnw-bearbeiten-gesperrt\""
+   }
+  },
+  {
+   "anker": "lnw-bearbeiten.schliessen",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 78,
+   "element": "<button> Schließen",
+   "bedingung": "onFertig &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw-bearbeiten",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 174,
+   "element": "<section> Leistungsnachweis bearbeiten",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lnw-bearbeiten\""
+   }
+  },
+  {
+   "anker": "lnw-bearbeiten.refus",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 187,
+   "element": "<div> g-",
+   "bedingung": "refusText &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lnwb-refus\""
+   }
+  },
+  {
+   "anker": "lnw-bearbeiten.feld",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 204,
+   "element": "<input> [tt(f.label)]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "lnw-bearbeiten.feld-zuruecksetzen",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 208,
+   "element": "<button> ↺ [tt(\"Diese Angabe wieder auf „zu ergänzen“ setzen —]",
+   "bedingung": "f.feld))) &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "lnw-bearbeiten.tabelle-oeffnen",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 220,
+   "element": "<summary> ${t.zeilen.length} ${tt(",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw-bearbeiten.zeile",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 234,
+   "element": "<div> ${tt(",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw-bearbeiten.zelle",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 272,
+   "element": "<input> [`${tt(c.label)} · ${tt(\"Zeile\")} ${z.zeile + 1}`]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "lnw-bearbeiten.zelle-zuruecksetzen",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 276,
+   "element": "<button> ↺ [tt(\"Diese Zelle wieder auf „zu ergänzen“ setzen — ]",
+   "bedingung": "s)) &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "lnw-bearbeiten.speichern",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 291,
+   "element": "<button> Änderungen speichern [laeuft ? tt(\"Wird gespeichert …\") : typeof onKorri]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lnwb-speichern\""
+   },
+   "disabled": "{laeuft || !offeneZahl || typeof onKorrigieren !== \"function\"}"
+  },
+  {
+   "anker": "lnw-bearbeiten.verwerfen",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 299,
+   "element": "<button> Verwerfen [offeneZahl ? tt(\"Die offenen Änderungen verwerfen ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft || !offeneZahl}"
+  },
+  {
+   "anker": "lnw-bearbeiten.schliessen",
+   "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+   "zeile": 306,
+   "element": "<button> Schließen [offeneZahl ? tt(\"Es sind noch Änderungen offen — s]",
+   "bedingung": "onFertig &&",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{laeuft}"
+  },
+  {
+   "anker": "lnw.schirm",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "zeile": 397,
+   "element": "<section> Baustelle [tt(\"LNW-Vorbereitung\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw.wahl",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "zeile": 398,
+   "element": "<div> Baustelle",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw.baustelle-waehlen",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "zeile": 400,
+   "element": "<JosanWahl> — Baustelle wählen — [baustellen.length ? \"\" : tt(\"In dieser Woche gibt ]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw.leitfaden",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "zeile": 421,
+   "element": "<ol> Baustelle wählen [tt(\"So entsteht ein Leistungsnachweis\")]",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw.leer",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "zeile": 429,
+   "element": "<div> Wählen Sie die Baustelle, für die der Leistungsnachweis vorb",
+   "bedingung": "!gewaehlt &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw.leer",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "zeile": 442,
+   "element": "<div>",
+   "bedingung": "gewaehlt && !gruppe &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw.akte-fehlt",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "zeile": 460,
+   "element": "<div> Für diese Baustelle gibt es noch keine Akte.",
+   "bedingung": "gewaehlt && gruppe && aktenRegister && !akte &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw.akte-anlegen",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "zeile": 463,
+   "element": "<button> Akte anlegen [akteLaeuft ? tt(\"Die Akte wird angelegt.\") : tt(\"A]",
+   "bedingung": "kannAkteAnlegen ?",
+   "dynamisch": false,
+   "attribute": {},
+   "disabled": "{akteLaeuft}"
+  },
+  {
+   "anker": "erfahrung.wirt",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "zeile": 510,
+   "element": "<div>",
+   "bedingung": "gewaehlt && gruppe &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnwv.vorlage",
+   "datei": "src/modules/ln/components/LnwVorbereitung.jsx",
+   "zeile": 282,
+   "element": "<span> aus dem Kundennamen [vorlaeufig ? tt(\"Standard-Vorlage, vorläufig — LNW]",
+   "bedingung": "kunde && kunde.lnwTyp &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-quelle": "{entscheidung.quelle || (vorlaeufig ? vorlaeufig.vorgabe : \"\")}"
+   }
+  },
+  {
+   "anker": "lnw.vorlage-fehlt",
+   "datei": "src/modules/ln/components/LnwVorbereitung.jsx",
+   "zeile": 401,
+   "element": "<p> Blatt",
+   "bedingung": "st.ohneOriginal &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "{\"lnwv-vorlage-fehlt-\" + v.periode.von}"
+   }
+  },
+  {
+   "anker": "lnw.quelle-stand",
+   "datei": "src/modules/ln/components/LnwVorbereitung.jsx",
+   "zeile": 412,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "{\"lnwv-stand-\" + v.periode.von}",
+    "data-quelle": "{(st.stand && st.stand.quelle) || \"\"}",
+    "data-am": "{(st.stand && st.stand.am) || \"\"}"
+   }
+  },
+  {
+   "anker": "lnw.plan-ohne-datum",
+   "datei": "src/modules/ln/components/LnwVorbereitung.jsx",
+   "zeile": 422,
+   "element": "<span> ·",
+   "bedingung": "st.stand && st.stand.plan && !st.stand.plan.bekannt && schon &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnw.quelle-veraltet",
+   "datei": "src/modules/ln/components/LnwVorbereitung.jsx",
+   "zeile": 427,
+   "element": "<div>",
+   "bedingung": "st.stand && st.stand.veraltet && st.inhalt &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "{\"lnwv-veraltet-\" + v.periode.von}"
+   }
+  },
+  {
+   "anker": "lnw.planzeiten",
+   "datei": "src/modules/ln/components/LnwVorbereitung.jsx",
+   "zeile": 444,
+   "element": "<p>",
+   "bedingung": "v.zumKunden.warnung &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lnwv-geplant\"",
+    "data-betroffen": "{v.zumKunden.betroffen}"
+   }
+  },
+  {
+   "anker": "lnwv.unterschreitung",
+   "datei": "src/modules/ln/components/LnwVorbereitung.jsx",
+   "zeile": 461,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "{\"lnwv-unterschreitung-\" + v.periode.von}"
+   }
+  },
+  {
+   "anker": "lnw.pflicht-offen",
+   "datei": "src/modules/ln/components/PflichtOffen.jsx",
+   "zeile": 58,
+   "element": "<div> —",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lnwv-pflicht\"",
+    "data-anzahl": "{pflicht.length}"
+   }
+  },
+  {
+   "anker": "lnw.pflicht-quittiert",
+   "datei": "src/modules/ln/components/PflichtOffen.jsx",
+   "zeile": 75,
+   "element": "<div>",
+   "bedingung": "quittiert.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lnwv-quittiert\""
+   }
+  },
+  {
+   "anker": "lnb-rechnung-abgleich",
+   "datei": "src/modules/ln/components/RechnungAbgleich.jsx",
+   "zeile": 189,
+   "element": "<div>",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lnb-rechnung-schon-auf",
+   "datei": "src/modules/ln/components/RechnungAbgleich.jsx",
+   "zeile": 215,
+   "element": "<div> ⚠",
+   "bedingung": "schonAuf.length > 0 &&",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-sakra.einheit",
+   "datei": "src/modules/ln/components/SakraLnBereich.jsx",
+   "zeile": 167,
+   "element": "<p> Wird geladen …",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ln-sakra.periode",
+   "datei": "src/modules/ln/components/SakraLnBereich.jsx",
+   "zeile": 175,
+   "element": "<section> Schicht",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "akte.ln",
+   "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "zeile": 672,
+   "element": "<section> Leistungsnachweise",
+   "bedingung": null,
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ma-dokument-tor",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19999,
+   "element": "<div> (porte de l'écran document, enveloppe <MaDokument>)",
+   "bedingung": "tab===\"heute\" && maDokId",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "ma/heute › document (MaDokument)",
+   "hinweis": "porte visée par le registre des écrans (scripts/v10/register-schirme-p5.mjs)"
+  },
+  {
+   "anker": "ma-dokument",
+   "datei": "src/components/MaDokument.jsx",
+   "zeile": 71,
+   "element": "<div> (enveloppe de l'état vide Leer)",
+   "bedingung": "ouvert par App.jsx:19999 : tab===\"heute\" && maDokId (dans ma-dokument-tor) ; état vide : alle===null | !dokument | !gabarit",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "ma/heute › document (MaDokument)"
+  },
+  {
+   "anker": "ma-dokument-ungelesen | ma-dokument-weg | ma-dokument-ohne-vorlage",
+   "datei": "src/components/MaDokument.jsx",
+   "zeile": 72,
+   "element": "<div class=empty> (texte + grund + geste)",
+   "bedingung": "alle===null → ungelesen (l.273) ; !dokument → weg (l.278) ; !gabarit → ohne-vorlage (l.283)",
+   "dynamisch": "${anker}",
+   "gabarit": "${anker}",
+   "attribute": {},
+   "schirm": "ma/heute › document (MaDokument)",
+   "varianten": [
+    "ma-dokument-ungelesen",
+    "ma-dokument-weg",
+    "ma-dokument-ohne-vorlage"
+   ],
+   "aufrufe": "valeurs de la prop anker de Leer aux sites d'appel MaDokument.jsx:273/278/283"
+  },
+  {
+   "anker": "ma-dokument-zurueck",
+   "datei": "src/components/MaDokument.jsx",
+   "zeile": 77,
+   "element": "<button> Zurück",
+   "bedingung": "état vide && typeof onSchliessen === \"function\"",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "ma/heute › document (MaDokument)"
+  },
+  {
+   "anker": "ma-dokument (2e site, mode client)",
+   "datei": "src/components/MaDokument.jsx",
+   "zeile": 215,
+   "element": "<div> (enveloppe KundenModus)",
+   "bedingung": "kunde (mode client ouvert)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-dokument": "{k.sitzung.dokumentId}",
+    "data-kundenmodus": "offen"
+   },
+   "schirm": "ma/heute › document (MaDokument)"
+  },
+  {
+   "anker": "ma-dokument (3e site, document)",
+   "datei": "src/components/MaDokument.jsx",
+   "zeile": 470,
+   "element": "<div> (enveloppe DokumentAnsicht)",
+   "bedingung": "document et gabarit lus, hors mode client",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-dokument": "{dokument.id}"
+   },
+   "schirm": "ma/heute › document (MaDokument)",
+   "hinweis": "cible de la recette tor-dokumentAblage-geoeffnet ([data-anker=ma-dokument][data-dokument=id])"
+  },
+  {
+   "anker": "ma-dokument-ohne-netz",
+   "datei": "src/components/MaDokument.jsx",
+   "zeile": 475,
+   "element": "<p role=status> Kein Netz: Unterschriften werden auf diesem Gerät erfasst … · gelesen am",
+   "bedingung": "quelle === \"geraet\"",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "ma/heute › document (MaDokument)"
+  },
+  {
+   "anker": "ma-dokument-unterwegs",
+   "datei": "src/components/MaDokument.jsx",
+   "zeile": 480,
+   "element": "<ul class=sm-liste> (gestes en attente pour ce document)",
+   "bedingung": "eigeneGesten.length > 0",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "schirm": "ma/heute › document (MaDokument)"
+  },
+  {
+   "anker": "ma-dokument-unterwegs-geste",
+   "datei": "src/components/MaDokument.jsx",
+   "zeile": 482,
+   "element": "<li> chip statut · art · zone · erfasst am",
+   "bedingung": "une par geste en attente",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-status": "{g.status}"
+   },
+   "schirm": "ma/heute › document (MaDokument)"
+  }
+ ],
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-akzeptieren.json",
+   "familie": "tor-dokumentAblage-akzeptieren",
+   "schirm": "ln",
+   "toren": [
+    "dokumentAblage.akzeptieren"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-postfach",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ln-postfach.sichten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.sicht-zeitraum",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.suche",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.zeile",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.annehmen",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-anManagerZurueck.json",
+   "familie": "tor-dokumentAblage-anManagerZurueck",
+   "schirm": "ma/heute",
+   "toren": [
+    "dokumentAblage.anManagerZurueck"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "sakra-mappe-dokument-oeffnen",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "dokument.zurueck-an-manager",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-archivieren.json",
+   "familie": "tor-dokumentAblage-archivieren",
+   "schirm": "datencenter",
+   "toren": [
+    "dokumentAblage.archivieren"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "dokument.archivieren",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-freigeben.json",
+   "familie": "tor-dokumentAblage-freigeben",
+   "schirm": "ln",
+   "toren": [
+    "dokumentAblage.freigeben"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-postfach",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ln-postfach.sichten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.sicht-zeitraum",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.suche",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.zeile",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.freigeben",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-geoeffnet.json",
+   "familie": "tor-dokumentAblage-geoeffnet",
+   "schirm": "ma/heute",
+   "toren": [
+    "dokumentAblage.geoeffnet"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "sakra-mappe-dokument-oeffnen",
+     "vorhanden": "statisch",
+     "selektor": "[data-anker=\"sakra-mappe-dokument-oeffnen\"][data-dokument=\"${eingabe.id}\"]"
+    },
+    {
+     "art": "warte",
+     "anker": "ma-dokument",
+     "vorhanden": "statisch",
+     "selektor": "[data-anker=\"ma-dokument\"][data-dokument=\"${eingabe.id}\"]"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-korrekturAnfordern.json",
+   "familie": "tor-dokumentAblage-korrekturAnfordern",
+   "schirm": "ln",
+   "toren": [
+    "dokumentAblage.korrekturAnfordern"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-postfach",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ln-postfach.sichten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.sicht-zeitraum",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.suche",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.zeile",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.korrektur",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.pruef-dialog",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.korrektur-text",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.pruef-dialog",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.korrektur-senden",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-nachfuehren.json",
+   "familie": "tor-dokumentAblage-nachfuehren",
+   "schirm": "ln",
+   "toren": [
+    "dokumentAblage.nachfuehren"
+   ],
+   "anker": [
+    {
+     "art": "warte",
+     "anker": "lnw.schirm",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "waehle",
+     "anker": "lnw.baustelle-waehlen",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "lnw.schirm",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-papierLnAnlegen.json",
+   "familie": "tor-dokumentAblage-papierLnAnlegen",
+   "schirm": "ln",
+   "toren": [
+    "dokumentAblage.papierLnAnlegen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-postfach",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.papier-anlegen",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ln-postfach.papier-form",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.papier-herkunft",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "lade",
+     "anker": "ln-postfach.papier-datei",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-unterschreiben.json",
+   "familie": "tor-dokumentAblage-unterschreiben",
+   "schirm": "ma/heute",
+   "toren": [
+    "dokumentAblage.unterschreiben"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "sakra-mappe-dokument-oeffnen",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ma-dokument",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "dokument.unterschrift-zone",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "dokument.unterschrift-oeffnen",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "zeichne",
+     "anker": "dokument.unterschrift-zone",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "zeichne",
+     "anker": "vorlage-unterschrift",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "dokument.unterschrift-speichern",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-versionAnlegen.json",
+   "familie": "tor-dokumentAblage-versionAnlegen",
+   "schirm": "datencenter",
+   "toren": [
+    "dokumentAblage.versionAnlegen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "dokument.neue-version",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-zuordnen.json",
+   "familie": "tor-dokumentAblage-zuordnen",
+   "schirm": "ln",
+   "toren": [
+    "dokumentAblage.zuordnen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-postfach",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ln-postfach.sichten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.sicht-zeitraum",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.suche",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.zeile",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.zuordnen",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "waehle",
+     "anker": "ln-postfach.zuordnen-form",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "waehle",
+     "anker": "ln-postfach.zu-baustelle",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.zuordnen-form",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.zu-von",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.zu-bis",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.zu-grund",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.zuordnen-form",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.zu-speichern",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-kanalRepository-alsGelesen.json",
+   "familie": "tor-kanalRepository-alsGelesen",
+   "schirm": "ln",
+   "toren": [
+    "kanalRepository.alsGelesen"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-kanalRepository-senden.json",
+   "familie": "tor-kanalRepository-senden",
+   "schirm": "ln",
+   "toren": [
+    "kanalRepository.senden"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-klaerungRepository-fragen.json",
+   "familie": "tor-klaerungRepository-fragen",
+   "schirm": "ln",
+   "toren": [
+    "klaerungRepository.fragen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-praesenz",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lehrenRepository-lehreSchreiben.json",
+   "familie": "tor-lehrenRepository-lehreSchreiben",
+   "schirm": "ln",
+   "toren": [
+    "lehrenRepository.lehreSchreiben"
+   ],
+   "anker": [
+    {
+     "art": "warte",
+     "anker": "lnw.schirm",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "waehle",
+     "anker": "lnw.baustelle-waehlen",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "erfahrung.festhalten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "erfahrung.festhalten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "erfahrung.festhalten-text",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "waehle",
+     "anker": "erfahrung.festhalten-aktion",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "erfahrung.festhalten-speichern",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnAnfrageRepository-anfordern.json",
+   "familie": "tor-lnAnfrageRepository-anfordern",
+   "schirm": "ln",
+   "toren": [
+    "lnAnfrageRepository.anfordern"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-ablehnen.json",
+   "familie": "tor-lnManagementRepository-ablehnen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.ablehnen"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-akzeptanzZuruecknehmen.json",
+   "familie": "tor-lnManagementRepository-akzeptanzZuruecknehmen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.akzeptanzZuruecknehmen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "lnb-akzeptanz-zurueck",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-akzeptieren.json",
+   "familie": "tor-lnManagementRepository-akzeptieren",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.akzeptieren"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "lnb-ouvrir-avant-decider",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln.ln-management.akzeptieren",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-alsErhalten.json",
+   "familie": "tor-lnManagementRepository-alsErhalten",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.alsErhalten"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-boxAkzeptieren.json",
+   "familie": "tor-lnManagementRepository-boxAkzeptieren",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.boxAkzeptieren"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-boxManuellZuordnen.json",
+   "familie": "tor-lnManagementRepository-boxManuellZuordnen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.boxManuellZuordnen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "lnb-box-manuell",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "waehle",
+     "anker": "lnb-box-manuell",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-boxNeuZuordnen.json",
+   "familie": "tor-lnManagementRepository-boxNeuZuordnen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.boxNeuZuordnen"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-boxZuordnungAufheben.json",
+   "familie": "tor-lnManagementRepository-boxZuordnungAufheben",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.boxZuordnungAufheben"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "lnb-box-zuordnung-aufheben",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-dateiLoeschen.json",
+   "familie": "tor-lnManagementRepository-dateiLoeschen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.dateiLoeschen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln.ln-management.datei-loeschen",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-dateiWiederherstellen.json",
+   "familie": "tor-lnManagementRepository-dateiWiederherstellen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.dateiWiederherstellen"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-entkoppeln.json",
+   "familie": "tor-lnManagementRepository-entkoppeln",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.entkoppeln"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-neuZuordnen.json",
+   "familie": "tor-lnManagementRepository-neuZuordnen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.neuZuordnen"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegAufheben.json",
+   "familie": "tor-lnManagementRepository-tankbelegAufheben",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.tankbelegAufheben"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln.ln-management.tankbeleg-aufheben",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegDateiLoeschen.json",
+   "familie": "tor-lnManagementRepository-tankbelegDateiLoeschen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.tankbelegDateiLoeschen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln.ln-management.tankbeleg-datei-loeschen",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegZuordnen.json",
+   "familie": "tor-lnManagementRepository-tankbelegZuordnen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.tankbelegZuordnen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln.ln-management.tankbeleg-karte",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "waehle",
+     "anker": "ln.ln-management.tankbeleg-karte",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln.ln-management.tankbeleg-karte",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegZuordnungFreigeben.json",
+   "familie": "tor-lnManagementRepository-tankbelegZuordnungFreigeben",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.tankbelegZuordnungFreigeben"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln.ln-management.tankbeleg-zuordnung-freigeben",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-tankbelegZuordnungVerwerfen.json",
+   "familie": "tor-lnManagementRepository-tankbelegZuordnungVerwerfen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.tankbelegZuordnungVerwerfen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln.ln-management.tankbeleg-zuordnung-verwerfen",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnManagementRepository-zeitraumAlleZuordnen.json",
+   "familie": "tor-lnManagementRepository-zeitraumAlleZuordnen",
+   "schirm": "ln",
+   "toren": [
+    "lnManagementRepository.zeitraumAlleZuordnen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "lnb-zeitraum-multi",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": false,
+   "postRevision": {
+    "hinweis": "absente à 40211a70b : arrivée par le commit 1ecbc2a8b (non ancêtre de 40211a70b), lue au HEAD 7e186b12f du worktree ; ses ancres sont vérifiées contre le code de 40211a70b"
+   }
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnPostfachRepository-ausnahmeSetzen.json",
+   "familie": "tor-lnPostfachRepository-ausnahmeSetzen",
+   "schirm": "ln",
+   "toren": [
+    "lnPostfachRepository.ausnahmeSetzen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-postfach",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ln-postfach.sichten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.sicht-deckung",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.filter-von",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.filter-bis",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.erw-grund",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.ausnahme-setzen",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnPostfachRepository-ausnahmeZuruecknehmen.json",
+   "familie": "tor-lnPostfachRepository-ausnahmeZuruecknehmen",
+   "schirm": "ln",
+   "toren": [
+    "lnPostfachRepository.ausnahmeZuruecknehmen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-postfach",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ln-postfach.sichten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.sicht-deckung",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.filter-von",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.filter-bis",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.erw-grund",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.ausnahme-zuruecknehmen",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnPostfachRepository-erwartungBestaetigen.json",
+   "familie": "tor-lnPostfachRepository-erwartungBestaetigen",
+   "schirm": "ln",
+   "toren": [
+    "lnPostfachRepository.erwartungBestaetigen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-postfach",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ln-postfach.sichten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.sicht-deckung",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.filter-von",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.filter-bis",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.erw-grund",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.erw-bestaetigen",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lnPostfachRepository-erwartungZuruecknehmen.json",
+   "familie": "tor-lnPostfachRepository-erwartungZuruecknehmen",
+   "schirm": "ln",
+   "toren": [
+    "lnPostfachRepository.erwartungZuruecknehmen"
+   ],
+   "anker": [
+    {
+     "art": "klick",
+     "anker": "ln-volet-postfach",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "warte",
+     "anker": "ln-postfach.sichten",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.sicht-deckung",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.filter-von",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.filter-bis",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "fuelle",
+     "anker": "ln-postfach.erw-grund",
+     "vorhanden": "statisch"
+    },
+    {
+     "art": "klick",
+     "anker": "ln-postfach.erw-zuruecknehmen",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-rechnungRepository-ablehnen.json",
+   "familie": "tor-rechnungRepository-ablehnen",
+   "schirm": "ln",
+   "toren": [
+    "rechnungRepository.ablehnen"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-rechnungRepository-bestaetigen.json",
+   "familie": "tor-rechnungRepository-bestaetigen",
+   "schirm": "ln",
+   "toren": [
+    "rechnungRepository.bestaetigen"
+   ],
+   "anker": [
+    {
+     "art": "warte",
+     "anker": "lnb-rechnung-abgleich",
+     "vorhanden": "statisch"
+    }
+   ],
+   "alleVorhanden": true,
+   "anRevision": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-rechnungRepository-vorschlagWiederherstellen.json",
+   "familie": "tor-rechnungRepository-vorschlagWiederherstellen",
+   "schirm": "ln",
+   "toren": [
+    "rechnungRepository.vorschlagWiederherstellen"
+   ],
+   "anker": [],
+   "alleVorhanden": true,
+   "anRevision": true
+  }
+ ],
+ "drehbuchLesen": {
+  "dateien": 86,
+  "lesenGesamtAlleDomaenen": 13622,
+  "nombre": 678,
+  "anker": [
+   {
+    "anker": "lnb-tankbeleg",
+    "anzahl": 52,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-KONTROLLE-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln.ln-management.tankbeleg-karte"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnb-rechnung-abgleich",
+    "anzahl": 48,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "teamleiter-sakra-kanal",
+    "anzahl": 18,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-rechnung-manuel-zeitraum-anr",
+    "anzahl": 17,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-K7-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach.zuordnen-form"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnp-r7",
+    "anzahl": 17,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-KONTROLLE-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnb-akzeptieren",
+    "anzahl": 15,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-KONTROLLE-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln.ln-management.akzeptieren"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnb-datei-loeschen",
+    "anzahl": 15,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-KONTROLLE-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln.ln-management.datei-loeschen"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnp-r8",
+    "anzahl": 13,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-KONTROLLE-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "erloes-schirm",
+    "anzahl": 13,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.pdf",
+    "anzahl": 13,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-sakra-kanal",
+    "anzahl": 12,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln",
+    "anzahl": 11,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-volet-praesenz",
+    "anzahl": 11,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-ln-anfordern",
+    "anzahl": 11,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-klaerung-reponse-cloture",
+    "anzahl": 10,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-liste-travail",
+    "anzahl": 10,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach.sichten"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnb-box-akzeptieren",
+    "anzahl": 10,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.zurueck-an-manager",
+    "anzahl": 10,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw-vorbereitung-r3",
+    "anzahl": 9,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-KONTROLLE-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "lnw.schirm"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "ln-postfach.annehmen",
+    "anzahl": 9,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "bau-postfach-ln",
+    "anzahl": 9,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.freigeben",
+    "anzahl": 9,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.korrektur-anfordern",
+    "anzahl": 9,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.neue-version",
+    "anzahl": 9,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-klaerung-fragen",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnd-phase-setzen",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw.schirm",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.unterschrift-speichern",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnwb-r1",
+    "anzahl": 8,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "lnw-bearbeiten"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "ln-postfach.zu-speichern",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-neu-zuordnen",
+    "anzahl": 8,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-K7-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach.zeile"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnp-r5",
+    "anzahl": 8,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-KONTROLLE-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnb-ablehnen",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-akzeptanz-zurueck",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-entkoppeln",
+    "anzahl": 8,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-K7-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach.zeile"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "ln-postfach.kw-oeffnen",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.versenden",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-box-manuell",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-ln-hochladen",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw-bearbeiten.speichern",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-box-zuordnung-aufheben",
+    "anzahl": 8,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnd-phase-zurueck",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.papier-anlegen",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.ausnahme-setzen",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.ausnahme-zuruecknehmen",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.deckung",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.archivieren",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.rueckgabe-waehlen",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-als-erhalten",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-box-neu-zuordnen",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-zeitraum-multi",
+    "anzahl": 7,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw-vorbereitung-r1",
+    "anzahl": 6,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "lnw.schirm"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "dokument.whatsapp",
+    "anzahl": 6,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.app-senden",
+    "anzahl": 6,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-sakra-anschreiben",
+    "anzahl": 6,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.unterschriften",
+    "anzahl": 5,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw-vorbereitung-r2",
+    "anzahl": 4,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "lnw.schirm"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "dokument.kopf",
+    "anzahl": 4,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.zeile",
+    "anzahl": 4,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw-vorbereitung-r4",
+    "anzahl": 3,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "lnw.schirm"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnp-r1",
+    "anzahl": 3,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "dokument.umlauf",
+    "anzahl": 3,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.erwartung",
+    "anzahl": 3,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw.planzeiten",
+    "anzahl": 3,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "akte.ln",
+    "anzahl": 3,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnp-r2",
+    "anzahl": 2,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "dokument.versionen",
+    "anzahl": 2,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.empfaenger",
+    "anzahl": 2,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.synthese",
+    "anzahl": 2,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.sammelverantwortlicher",
+    "anzahl": 2,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw.quelle-stand",
+    "anzahl": 2,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw.baustelle-waehlen",
+    "anzahl": 2,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnwv.vorlage",
+    "anzahl": 2,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.zuordnen-form",
+    "anzahl": 2,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-ouvrir-avant-decider",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnp-r3",
+    "anzahl": 1,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnp-r4",
+    "anzahl": 1,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnp-r6",
+    "anzahl": 1,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnw-vorbereitung-r5",
+    "anzahl": 1,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "lnw.schirm"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnp-r9",
+    "anzahl": 1,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "ln-postfach"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "dokument.offen",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.vorschau",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.dimensionen",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.empfaenger-waehlen",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.aktionen",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.pdf-ansehen",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.korrekturanfragen",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnb-postfach-dokument",
+    "anzahl": 1,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "bau-postfach.foto-hochladen"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnb-sakra-qualitaet",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.bearbeiten",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnwb-r2",
+    "anzahl": 1,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "lnw-bearbeiten"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "lnwb-r3",
+    "anzahl": 1,
+    "vorhanden": "lecteur-resolu",
+    "lecteur": {
+     "tabelle": "ANKER-LECTEUR-V3-TABLE.json",
+     "proposition": "resolu",
+     "anker": [
+      "lnw-bearbeiten"
+     ],
+     "zielVorhanden": true
+    }
+   },
+   {
+    "anker": "ln-unterwegs-kopie",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-unterwegs-gelesen-am",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-unterwegs-geste",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-unterwegs-bestaetigt",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-unterwegs-reexamen",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "dokument.schirm",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.deckung-quote",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.zutun",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.anfrage",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "lnw.wahl",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.unterschrift",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.neu",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.unterschriften",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.zeitraum",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.gruppe",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   },
+   {
+    "anker": "ln-postfach.lage",
+    "anzahl": 1,
+    "vorhanden": "statisch"
+   }
+  ]
+ },
+ "fehlend": [],
+ "horsPerimetre": [
+  {
+   "was": "sakra-mappe-dokument-oeffnen",
+   "datei": "src/components/SakraMappe.jsx",
+   "zeile": 430,
+   "raison": "bouton d'entrée de la Sakra-Mappe (accueil MA, domaine MA/Sakra) ; seulement cité comme premier pas des recettes ma/heute — présent (statisch) à 40211a70b"
+  }
+ ],
+ "rezepteZaehlung": {
+  "gesamt": 41,
+  "anRevision": 27,
+  "postRevision": 14,
+  "postRevisionFamilien": [
+   "tor-dokumentAblage-akzeptieren",
+   "tor-dokumentAblage-freigeben",
+   "tor-dokumentAblage-korrekturAnfordern",
+   "tor-dokumentAblage-unterschreiben",
+   "tor-dokumentAblage-zuordnen",
+   "tor-lnManagementRepository-akzeptieren",
+   "tor-lnManagementRepository-boxManuellZuordnen",
+   "tor-lnManagementRepository-dateiLoeschen",
+   "tor-lnManagementRepository-tankbelegAufheben",
+   "tor-lnManagementRepository-tankbelegDateiLoeschen",
+   "tor-lnManagementRepository-tankbelegZuordnen",
+   "tor-lnManagementRepository-tankbelegZuordnungFreigeben",
+   "tor-lnManagementRepository-tankbelegZuordnungVerwerfen",
+   "tor-lnManagementRepository-zeitraumAlleZuordnen"
+  ],
+  "ankerSchritte": 109
+ }
+}

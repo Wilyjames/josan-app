@@ -71,8 +71,14 @@ describe("n°176 · UNIT — le geste de correction existe", () => {
     const i = OHNE_KOMMENTAR.indexOf("function UkFelder");
     expect(i, "le jeu de champs partagé doit exister").toBeGreaterThan(0);
     const corps = OHNE_KOMMENTAR.slice(i, OHNE_KOMMENTAR.indexOf("const felderVon"));
-    for (const f of FELDER)
+    // Lecture datée 15.11.2026 (M6.DIAG) : UK-06 (0806d98f5f, ordre du propriétaire du 24.10)
+    // retire le menu « Typ » de la saisie, À DESSEIN. La création ne le propose plus, la
+    // correction non plus — le jeu partagé reste LE MÊME, c'est ce que ce banc garde.
+    // `typ` reste dans le magasin et dans felderVon (③) : rien d'écrit n'est effacé.
+    const SAISIE = FELDER.filter((f) => f !== "typ");
+    for (const f of SAISIE)
       expect(corps.includes(`werte.${f}`), `champ absent du jeu partagé : ${f}`).toBe(true);
+    expect(corps.includes("werte.typ"), "UK-06 : le Typ ne se saisit plus, ni à la création ni à la correction").toBe(false);
   });
 
   it("③ les douze champs sont pré-remplis depuis le logement", () => {

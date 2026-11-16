@@ -1,0 +1,29 @@
+// ============================================================
+//  08.11.2026 · MA-DESIGN (A 10:06Z, inventaire MA 11ff5159df) — « NEU IN TEAM » pour la carte de la palette
+//  (dk-heute.png, colonne de droite au bureau). Les MÊMES sources et les MÊMES portes que NeuInTeamQuellen.jsx
+//  (Disposition : ses messages ; Baustellen : les fils de SES Schichten, sous la clé du cache Team ; Abteilungen :
+//  ses fils), lues seulement — aucun `alsGelesen`. Rend les props de NeuInTeamKarte, ou null sans sources.
+// ============================================================
+import { useMemo } from "react";
+import { useQueries } from "@tanstack/react-query";
+import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../chat/hooks.js";
+import { chatRepository, chatQK } from "../chat/repository.js";
+import { neuInTeamGemischt, teamUngelesenSumme } from "../maHeute/logic.js";
+
+const MAX_FAEDEN = 6;
+
+export function useNeuInTeamDaten(q, name) {
+  const data = q ? q.data : null;
+  const me = q ? q.me : null;
+  const michId = (me && me.id) || null;
+  const baustellen = useMaBaustellen(data, name);
+  const offen = useMemo(() => (baustellen || []).filter((b) => !b.archiviert).slice(0, MAX_FAEDEN), [baustellen]);
+  const qs = useQueries({ queries: offen.map((b) => ({ queryKey: chatQK(b.id), queryFn: () => chatRepository.nachrichten(b.id) })) });
+  const unread = useSchichtUnread(offen.map((b) => b.id), michId);
+  const abt = useMeineAbteilungsFaeden(name, michId, 0);
+  if (!q) return null;
+  const eintraege = neuInTeamGemischt({ dispoMsgs: q.msgs || [], maId: michId || "", michId, name, abteilungen: abt, jetzt: new Date(),
+    baustellen: offen.map((b, i) => ({ konvId: b.id, baustelle: b.baustelle, messages: (qs[i] && qs[i].data) || [] })) });
+  return { eintraege, ungelesen: teamUngelesenSumme({ dispo: q.teamUngelesen || 0, schichten: unread, abteilungen: abt }),
+    onTeam: q.onTab ? () => q.onTab("chat") : null };
+}

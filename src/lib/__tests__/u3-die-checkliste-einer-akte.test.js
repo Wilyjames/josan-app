@@ -10,7 +10,7 @@
 //  29.09.2026 · Wortlaut 246 — LA SECTION EST CELLE DE L'AUFTRAG. Ce banc
 //  épinglait la règle d'avant : un article du catalogue en A, un jour
 //  « fremd » en B, ligne par ligne, si bien qu'une fiche remplissait les
-//  deux sections. Wilfrid l'a remplacée : « si le auftrag est de josan tu
+//  deux sections. Proprietaire l'a remplacée : « si le auftrag est de josan tu
 //  remplis le A … si le auftrag est d'une fremdfirma c'est le B ». Le
 //  chantier d'essai est une mesure ÉTRANGÈRE : c'est B qui se remplit, A
 //  dit « entfällt ». La grappe restreinte à une A-Nummer, la Betra et le nom
@@ -242,7 +242,7 @@ describe("U3 · trois semaines, un seul dossier", () => {
   it("la propriété de la mesure se consolide, et la firme étrangère est nommée", () => {
     const b = bund();
     expect(b.eigentum.massnahme).toBe("fremd");
-    // 01.10.2026 · Wilfrid : « si c est une fremdfirma tout es pour la
+    // 01.10.2026 · Proprietaire : « si c est une fremdfirma tout es pour la
     // fremdfirma ». Le personnel suit la Maßnahme, plus sa valeur de jour.
     expect(b.eigentum.personal).toBe("fremd");
     expect(b.eigentum.firmen).toContain(FREMDFIRMA);
@@ -336,7 +336,8 @@ describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
     expect(e.tabellen.b4.every((z) => z.ist === null), "la section qui s'applique : à compléter").toBe(true);
     expect(e.tabellen.a4.every((z) => z.ist === ENTFAELLT), "celle qui tombe : entfällt").toBe(true);
     const ist = e.zuErgaenzen.find((z) => z.feld === "ist");
-    expect(ist.grund).toContain("Update 12");
+    expect(ist.grund).toContain("bestätigten Verbrauch");
+    expect(ist.grund, "pas de jargon interne (Audit 14-M4)").not.toContain("Update 12");
     expect(ist.grund, "une sortie de stock n'est pas une consommation").toContain("Lagerausgabe");
   });
 
@@ -459,13 +460,19 @@ describe("U3 · le rapprochement se montre, il ne se tranche pas", () => {
     expect(r.akte, "un rapprochement ambigu ne choisit pas").toBeNull();
   });
 
-  it("« jamais consulté » et « consulté, rien trouvé » ne se confondent pas", () => {
+  // R35 · 27.10.2026 — INHABER-ENTSCHEID : « la checklist, c'est par Baustelle ». L'état
+  // « ohne_projekt » a disparu ; un projet n'est qu'une information en plus (checkliste.js ⑧).
+  it("R35 : sans projet, le rapprochement reste OK ; un projet trouvé s'ajoute, jamais exigé", () => {
     const k = akteKonsolidieren(normAktenRegister(null), { gruppe: grappe(), jahr: "2026" });
-    expect(checklisteAbgleich(k.register, grappe(), null).projektBekannt,
+    expect(checklisteAbgleich(k.register, grappe(), null).projekt,
       "null : la liste des projets n'a pas été donnée").toBeNull();
-    expect(checklisteAbgleich(k.register, grappe(), []).stand,
-      "[] : elle l'a été, et le projet n'y est pas").toBe(ABGLEICH.OHNE_PROJEKT);
-    expect(checklisteAbgleich(k.register, grappe(), [{ pnr: "", anrs: [ANR] }]).stand).toBe(ABGLEICH.OK);
+    const leer = checklisteAbgleich(k.register, grappe(), []);
+    expect(leer.stand, "[] : aucun projet, et la Baustelle a son Akte").toBe(ABGLEICH.OK);
+    expect(leer.projekt).toBeNull();
+    const mit = checklisteAbgleich(k.register, grappe(), [{ pnr: "", titel: "P-Projekt", anrs: [ANR] }]);
+    expect(mit.stand).toBe(ABGLEICH.OK);
+    expect(mit.projekt && mit.projekt.titel).toBe("P-Projekt");
+    expect(Object.values(ABGLEICH)).not.toContain("ohne_projekt");
   });
 });
 

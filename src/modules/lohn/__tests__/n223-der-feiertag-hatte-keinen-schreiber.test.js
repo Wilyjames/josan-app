@@ -12,7 +12,7 @@
 //  ⚠ RETRACTÉ CÔTÉ CHANTIER PAR LE n°272 (19.08.2026, Wortlaut 152).
 //  Le constat du n°223 — « rien ne faisait du férié une journée » — reste
 //  vrai, et sa place (le pont `kategorienAusDaten`) reste la bonne. Mais la
-//  journée qu'il écrivait était FAUSSE : Wilfrid a tranché que le férié ne se
+//  journée qu'il écrivait était FAUSSE : Proprietaire a tranché que le férié ne se
 //  paie qu'au travail RÉELLEMENT FAIT au chantier, le Büro gardant sa règle
 //  propre. Ce banc encodait la règle inverse ; il est RETOURNÉ ici, et la
 //  règle complète (les trois cas et leurs deux discriminants) est prouvée par
@@ -131,6 +131,7 @@ describe("n223 KETTE — des vraies sources jusqu'au vrai document", () => {
     expect(n.zaehler.kategorien.feiertag || 0).toBe(0);
     expect(n.lohnkosten.kategorien.feiertag).toBeUndefined();
     // 3 journées payées (UP + 2 Urlaub) × 8 h × 18 € — et pas la 4ᵉ du n°223.
+    // B-05 (K1E-16, 31.10.2026) : août 2026 est avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
     expect(n.lohnkosten.grundlohn.summe).toBe(3 * 8 * 18);
     expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
   });

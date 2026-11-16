@@ -3,7 +3,7 @@
 //  restent.
 //
 //  CE QUI S'EST PASSÉ. Le 04.09.2026 à 22 h 24, `reset-september.mjs --alles
-//  --anwenden` (le geste de Wilfrid) a balayé la base d'exploitation : les
+//  --anwenden` (le geste de Proprietaire) a balayé la base d'exploitation : les
 //  66 Mitarbeiter réels, les 44 véhicules, les 24 articles et la maison sont
 //  restés ; tout le reste — dont les 9 témoins de mesure de la V10
 //  (P-R01-VOLLZEIT, -TEILZEIT80, -TZ80-OHNE-Z, -GERING36, -WERKSTUDENT,
@@ -19,7 +19,7 @@
 //  Sans eux la Porte (P5/P7) n'est plus jamais verte, donc plus aucun
 //  déploiement.
 //
-//  DÉCISION DE WILFRID, 05.09.2026 (~03 h 40), sur recommandation :
+//  DÉCISION DE PROPRIETAIRE, 05.09.2026 (~03 h 40), sur recommandation :
 //  « Restaurer les 9 témoins, définitivement ». Ce sont des INSTRUMENTS DE
 //  MESURE, préfixés `P-`/`T<n>-`, exclus des comptes réels — pas des données.
 //
@@ -48,6 +48,7 @@
 //  Usage : node scripts/v10/balayage/zeugen-wiederherstellen.mjs [--pruefen]
 //          node scripts/v10/balayage/zeugen-wiederherstellen.mjs --anwenden
 // ============================================================
+import { historischGesperrt } from "../../lib/historisch.mjs";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
@@ -340,7 +341,7 @@ const main = async () => {
   const sol = a.includes("--sol");
   const jeton = jetonLesen(), ref = refLesen();
   console.log(`projet ${ref.slice(0, 4)}… · mode ${anwenden ? "--ANWENDEN (la base sera ECRITE)" : "--pruefen (aucune ecriture)"}`);
-  console.log("TEMOINS DE MESURE · RESTAURATION — decision de Wilfrid du 05.09.2026 : les 9 reviennent, et restent.");
+  console.log("TEMOINS DE MESURE · RESTAURATION — decision de Proprietaire du 05.09.2026 : les 9 reviennent, et restent.");
 
   // --sol : LE SOL CANONIQUE DES TAUX (schirm/semis-soll.mjs, n°431). La photo
   // du 04.09 19 h 30 a fige une SALISSURE d'instrument (une sonde coupee par
@@ -449,7 +450,7 @@ const main = async () => {
   if (log[EVENTLOG_KEY]) {
     const liste = jsonOderNull(log[EVENTLOG_KEY].value);
     const eintrag = verlaufEintrag({ aktion: "zeugen_wiederhergestellt", ref: "V10 · zeugen-wiederherstellen", jetzt,
-      details: `${P.zeugen.gefunden.length} temoins de mesure restaures dans ${n} clef(s) depuis ${BACKUP_PRAEFIX} — decision de Wilfrid du 05.09.2026`,
+      details: `${P.zeugen.gefunden.length} temoins de mesure restaures dans ${n} clef(s) depuis ${BACKUP_PRAEFIX} — decision de Proprietaire du 05.09.2026`,
       grund: "les sondes Lohn de la V10 lisent ces temoins ; sans eux la Porte n'est plus jamais verte" });
     const { neu } = eventlogAnhaengen(Array.isArray(liste) ? liste : [], eintrag);
     await schluesselSchreiben(jeton, ref, EVENTLOG_KEY, JSON.stringify(neu), log[EVENTLOG_KEY].version);
@@ -459,5 +460,6 @@ const main = async () => {
 };
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  historischGesperrt("zeugen-wiederherstellen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
   main().catch((e) => { console.error(`\nREFUS : ${e.message}`); process.exit(1); });
 }

@@ -58,3 +58,32 @@ export function darfNeuLaden({ zuletzt = 0, jetzt = 0, online = true } = {}) {
   if (online === false) return false;
   return jetzt - (+zuletzt || 0) > NEULADEN_ABSTAND_MS;
 }
+
+/** R3.4 · 27.10.2026 (U6) — un module à la demande qui arrive VIDE. Quand le
+ *  gestionnaire `vite:preloadError` a empêché l'erreur (il recharge la page),
+ *  Vite résout l'import à `undefined` : on le dit comme ce qu'il est — un
+ *  fichier périmé — au lieu de laisser React lire `undefined.default`. */
+export function modulGeliefert(m) {
+  if (m && typeof m === "object" && "default" in m) return m;
+  throw new Error("Failed to fetch dynamically imported module (vite:preloadError: Modul nicht geliefert)");
+}
+
+/** P100-06 / P070-05 · 11.11.2026 (A.l-perf) — DIRE LA VRAIE CAUSE.
+ *
+ *  Hors ligne, un écran pas encore en cache échoue exactement comme un
+ *  écran dont le fichier a changé de nom : même message du moteur. L'app
+ *  disait alors « Neue Version verfügbar » alors qu'il manquait le RÉSEAU.
+ *  Le mot juste n'est pas un détail : « Neu laden » hors ligne mène à la
+ *  page d'erreur du navigateur, tandis que l'écran s'ouvrira seul au retour
+ *  du réseau (planeNachholen).
+ *
+ *  Règle PURE, sans navigator ni React, pour qu'elle soit la même partout
+ *  (FaulerBildschirm.jsx, et tout autre repli à venir) :
+ *    "offline"  le fichier manque et le poste n'a pas de réseau ;
+ *    "veraltet" le fichier manque et le réseau est là → nouveau build ;
+ *    "fehler"   tout le reste : une vraie panne, on montre son message.
+ */
+export function chunkFehlerArt(fehler, { online = true } = {}) {
+  if (!istVeralteterChunk(fehler)) return "fehler";
+  return online === false ? "offline" : "veraltet";
+}

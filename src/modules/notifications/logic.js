@@ -12,14 +12,16 @@
 //            · { route } quand un module v2 existera) }
 // ============================================================
 import { tt } from "../../i18n.js";
-import { DISPO_ALLOW, startAnsicht } from "../../lib/roles.js";
+import { DISPO_ALLOW, ansichtenVon, startAnsicht } from "../../lib/roles.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
+import { stichtagAccuseKnopfAn } from "./stichtag.js";   // P100 b3-2 : l'accusé fabriqué par le compteur du 01.11
+import { schalterAn } from "../../data/backendFlag.js";   // P100 m-S3b : l'interrupteur glocke:erinnerung_homonym_refus ; et ⑥ sim5-postfach (41) : l'interrupteur du repli sous nurAnsicht (POSTFACH_OHNE_ZIEL_SCHALTER, plus bas)
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
 // ------------------------------------------------------------
 //  n°344 — LE MOT `hoch` PORTE LE DEVOIR D'UN `wichtig` (Wortlaut 173,
-//  réponse de Wilfrid à Q13 : branche (a)).
+//  réponse de Proprietaire à Q13 : branche (a)).
 //
 //  Mesuré à l'écran le 27.08 sur `index-YOTPyCnD.js`, cloche de
 //  l'Administrator, période « Alle » : CINQ « Dokument ABGELAUFEN »
@@ -30,7 +32,7 @@ export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 //
 //  Le n°313 avait donné à `hoch` son HABIT (`prioKlasse` → `p-wichtig`)
 //  et disait, à raison, qu'un habit n'est pas un rang : le DEVOIR est
-//  resté ouvert jusqu'à ce que Wilfrid le tranche. C'est fait.
+//  resté ouvert jusqu'à ce que Proprietaire le tranche. C'est fait.
 //
 //  On traduit à la LECTURE, pas à la source : les producteurs continuent
 //  d'écrire `hoch` (Wortlaut 173, « INCHANGÉ ») et le mot a désormais un
@@ -57,7 +59,7 @@ export function prioNorm(p) {
 //  0 avis sur 142 lui étaient adressés, et aucune diffusion `an:'dispo'` non
 //  plus. Sa cloche ne pouvait donc rien afficher, jamais.
 //
-//  Décision de Wilfrid (11.08) : l'Administrator VOIT TOUT. C'est cohérent avec
+//  Décision de Proprietaire (11.08) : l'Administrator VOIT TOUT. C'est cohérent avec
 //  ce qu'il est déjà — le seul profil qui a accès à tous les écrans. On ne
 //  l'adresse pas pour autant : aucun émetteur ne change, aucun autre profil ne
 //  perd quoi que ce soit. C'est une règle de LECTURE, pas d'émission.
@@ -85,7 +87,7 @@ export function istDispoZiel(an) {
 }
 
 // ------------------------------------------------------------
-//  03.09.2026 — WILFRID TRANCHE (Q21) : LA CLOCHE SAIT VISER UN COMPTE.
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q21) : LA CLOCHE SAIT VISER UN COMPTE.
 //
 //  LE FAIT MESURÉ, épinglé le 03.09 par le banc R06/A12 (preuve ③) :
 //  « `passtZuWho` ne connaît que 'dispo', 'dispo:<drole>', 'ma:*' et
@@ -163,7 +165,7 @@ export function zielErreichbar(n, who) {
   if (istKontoZiel(n.an) && z.view === "konto") return true;
   // Q06/Q41 (03.09) : un profil que la matrice ignore n hérite plus du menu du
   // Master — sans droits déclarés, la cloche ne lui ouvre rien.
-  return (DISPO_ALLOW[who.drole] || []).includes(z.view);
+  return ansichtenVon(who.drole).includes(z.view);   // W4 · 27.10.2026
 }
 
 /** A5 — livraison stricte : le destinataire matche `an` ET la notif le concerne.
@@ -180,13 +182,22 @@ export function zielErreichbar(n, who) {
  *     ciblage explicite d'UNE personne, donc toujours livré. La fenêtre de
  *     livraison ne peut pas être ce qui fait taire un avis qu'on a pris la
  *     peine d'adresser à quelqu'un en propre. */
+/** 06.11.2026 · Dispo-Team, Erinnerung : eine Glocke mit `sichtbarAb` in der
+ *  Zukunft bleibt aus der Glocke, bis ihre Zeit kommt (Spalte sichtbar_ab,
+ *  Migration 20261106140000 ; im Magasin und in `daten` heißt sie sichtbarAb). */
+export function nochGeplant(n, jetzt = Date.now()) {
+  const roh = n && (n.sichtbarAb || n.sichtbar_ab || (n.daten && n.daten.sichtbarAb));
+  const t = roh ? Date.parse(roh) : NaN;
+  return Number.isFinite(t) && t > jetzt;
+}
+
 export function wirdGeliefert(n, who) {
   if (!passtZuWho(n, who)) return false;
   // Q21 (03.09) : ciblage par compte = livraison garantie, comme dispo:<drole>.
   if (istKontoZiel(n && n.an)) return true;
-  if (who && who.art === "dispo" && n && n.an === "dispo") return zielErreichbar(n, who);
+  if (who && who.art === "dispo" && n && n.an === "dispo") return zielErreichbar(n, who) && !(DISPO_AUFGABE_TYPEN.includes(n.typ) && DISPO_AUFGABEN_OHNE_EMPFAENGER.includes(who.drole));
   return true;
-}
+} /** audit 10.11 Écrans m10 — DÉCISION A : la cloche de la Lohnbuchhaltung ne montre pas les tâches de la Disposition (Schicht unbesetzt, Ersatz prüfen, Bestätigungen, WhatsApp-Rückmeldung, Plan-Import) que le tronc commun diffuse. Filtre d'AFFICHAGE : aucun droit retiré, l'émetteur ne change pas, le profil garde l'écran. */ export const DISPO_AUFGABE_TYPEN = Object.freeze(["schicht_kritisch", "bestaetigung_offen", "antrag_krank", "whatsapp_rueckmeldung", "plan_import"]); export const DISPO_AUFGABEN_OHNE_EMPFAENGER = Object.freeze(["lohn"]);
 
 /** A5 — cible de clic garantie ouvrable : renvoie le `ziel` tel quel si la vue
  *  est autorisée, sinon un `ziel` replié sur un écran autorisé (jamais null si
@@ -202,7 +213,7 @@ export function sicheresZiel(n, who) {
   // seule la vue `konto` est concernée.
   if (istKontoZiel(n && n.an) && z.view === "konto") return z;
   // Q06/Q41 (03.09) : plus de repli sur le menu du Master pour un profil inconnu.
-  const allow = DISPO_ALLOW[who.drole] || [];
+  const allow = ansichtenVon(who.drole);   // W4 · 27.10.2026
   if (allow.includes(z.view)) return z;
   // n°156 : dernier recours = l'accueil DÉCLARÉ du profil (startAnsicht), plus
   // la première entrée d'une liste. STATS_BASE rend ce recours quasi théorique ;
@@ -371,9 +382,9 @@ export function schichtVergangen(n, now = new Date()) {
  *     — l'accusé de lecture obligatoire n'est jamais perdu ;
  *   - « Erinnerung » (snooze/repousse) sur toute notif encore à traiter ou non lue ;
  *   - n°191 : les actions à échéance tombent quand le jour est révolu. */
-export function aktionenFuer(n, opts) {
+/** K3-FIX-BEISEITE · 29.10.2026 — « Erinnerung » setzt die Frist AUF dem Eintrag (state:notifv2, `kv.erinnern`). Ein Mitarbeiter ändert dort nur seine eigenen (an ma:<id>, 20261027035900) : auf einem Rundruf (ma:*) oder einer Konto-Glocke sagte der Server 42501, und die Eingabe ging in den Papierkorb (Prod 28.10 14:14). Die Kopie, nie der Speicher, trägt `nichtErinnerbar` ; ohne Betrachter oder für die Disposition bleibt die Liste DIESELBE. */ export function erinnerungMarkieren(liste, who) { if (!Array.isArray(liste) || !who || who.art === "dispo") return liste; const eigen = "ma:" + String(who.id || ""); return liste.map((n) => (n && n.an !== eigen ? { ...n, nichtErinnerbar: true } : n)); } export function aktionenFuer(n, opts) {
   if (!n) return [];
-  let out = (AKTIONEN_REGISTRY[n.typ] || []).map((a) => ({ ...a }));
+  let out = registerAktionen(n);   // K11.8/K11.7 · 30.10.2026 : le registre suit le DESTINATAIRE et la CIBLE (registerTyp, registerAktionen, fin de fichier)
   // 477 : on ne répond qu'à une QUESTION — ni à une réponse (`ref.relais`),
   // ni à une question dont on ignore l'auteur (rien où renvoyer la réponse).
   if (out.some((a) => a.kind === "antworten") && ((n.ref && n.ref.relais) || !n.von))
@@ -386,10 +397,53 @@ export function aktionenFuer(n, opts) {
     out = out.filter((a) => !VERFALLENE_KINDS.includes(a.kind));
   if (!out.length && n.ziel && (n.ziel.view || n.ziel.tab))
     out.push({ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel });
-  if (n.prioritaet === "kritisch" && !n.bestaetigt_am && !out.some((a) => a.kind === "bestaetigen"))
+  // P100 b3-2 (14.11.2026) : un accusé posé par le COMPTEUR du 01.11 (stichtag.js,
+  // `stichtagAccuse`) n'a été donné par personne. Sous EIN, il ne vole plus l'accusé
+  // §5 d'une kritisch ; le chiffre, lui, ne bouge pas (istOffen lit toujours
+  // bestaetigt_am). Sous AUS : la ligne d'aujourd'hui, mot pour mot.
+  const accuseFehlt = !n.bestaetigt_am
+    || (!!n.stichtagAccuse && stichtagAccuseKnopfAn(opts && "stichtagAccuse" in opts ? { an: opts.stichtagAccuse } : undefined));
+  if (n.prioritaet === "kritisch" && accuseFehlt && !out.some((a) => a.kind === "bestaetigen"))
     out.unshift({ key: "ack", label: "Zur Kenntnis genommen", kind: "bestaetigen", prim: true });
-  if ((istOffen(n) || !n.gelesen_am) && !out.some((a) => a.kind === "snooze"))
+  if ((istOffen(n) || !n.gelesen_am) && !n.nichtErinnerbar && !String(n.id || "").startsWith("hinweis:") && !out.some((a) => a.kind === "snooze"))   // K3-FIX-BEISEITE 29.10 : `nichtErinnerbar` (erinnerungMarkieren, unten) — keine Frist auf einem fremden Eintrag
     out.push({ key: "snooze", label: "Erinnerung", kind: "snooze" });
+  // ------------------------------------------------------------
+  //  24.10.2026 — CONSULTATION PURE : ON N'OFFRE PAS CE QU'ON INTERDIT.
+  //
+  //  `nurAnsicht` est posé par la LECTURE d'un Postfach étranger
+  //  (notifications/postfach.js) sur la copie qu'elle rend — jamais sur un
+  //  avis du magasin, jamais écrit nulle part. Il dit : cet avis appartient à
+  //  quelqu'un d'autre, on le regarde.
+  //
+  //  Pourquoi ici et pas au seul clic : la barrière d'écriture du panneau
+  //  (NotificationBell, `if (!quittiert) return;`) suffirait à ce que rien ne
+  //  s'écrive, mais elle laisserait les boutons PEINTS. Or `aktionenFuer`
+  //  pousse un « ⏰ Erinnerung » sur tout avis non lu, et `gelesen_am` est ici
+  //  l'état lu du PROPRIÉTAIRE : l'Administrator qui ouvre la boîte de Dorian
+  //  verrait un geste offert sur chaque avis que Dorian n'a pas encore lu. La
+  //  doctrine de la maison est « sans handler, pas de bouton » (n°302, R6) —
+  //  un bouton qui ne peut rien faire est un mensonge d'écran.
+  //
+  //  `nav` reste : OUVRIR un écran est une lecture. Et si le repli « Öffnen »
+  //  n'a pas été posé plus haut (il ne l'est que sur une liste vide), on le
+  //  pose ici — on désarme, on n'enferme pas.
+  // ------------------------------------------------------------
+  if (n.nurAnsicht) {
+    //  14.11.2026 (décision M4, couloir RAPPELS) — le « Im Plan öffnen » de
+    //  REMPLACEMENT ne survit pas à la consultation. Il n'est pas la cible de
+    //  l'avis : c'est le REPLI posé plus haut parce que l'avis n'a AUCUN ziel
+    //  (SCHICHT_OHNE_ZIEL, fin de fichier), et son seul emploi est « va dans
+    //  le plan DONNER la Bestätigung » — un geste d'écriture. Dans la boîte
+    //  d'un autre, ce geste est précisément celui qu'on interdit : le bouton
+    //  mènerait à un écran où le lecteur ne peut rien faire pour cet avis. On
+    //  n'enferme personne pour autant : un avis qui porte SA cible garde son
+    //  ouverture (cas juste en dessous, et le banc sim5-postfach-profile).
+    const ersatzWeg = ohneZielKeinPlanAn(opts);   // AUS = l'écran d'hier, le repli reste
+    const nav = out.filter((a) => a.kind === "nav" && !(ersatzWeg && istErsatzNav(n, a)));
+    if (nav.length) return nav;
+    return n.ziel && (n.ziel.view || n.ziel.tab)
+      ? [{ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel }] : [];
+  }
   return out;
 }
 
@@ -420,7 +474,7 @@ export function zaehleUngelesen(list) {
 }
 
 /** Q32 — « le badge compte ce que son propre panneau cache » (02.09.2026,
- *  agents ; Wilfrid tranche : bug franc, on répare). La fenêtre de période
+ *  agents ; Proprietaire tranche : bug franc, on répare). La fenêtre de période
  *  range l'HISTOIRE ; elle n'a pas le droit de cacher ce que la cloche
  *  promet ENCORE. On rend donc la liste filtrée AUGMENTÉE des cloches que le
  *  badge compte et que la fenêtre a laissées dehors — un Baustellen-Hinweis
@@ -546,7 +600,7 @@ export function wendeStatusAn(list, status) {
 }
 
 // ============================================================
-//  24.09.2026 — LE LIEN DU PUSH (chaîne push, décision de Wilfrid).
+//  24.09.2026 — LE LIEN DU PUSH (chaîne push, décision de Proprietaire).
 //
 //  `public/sw.js` ouvre « /?notif=<id> » quand le doigt touche la
 //  notification du téléphone, et AUCUN code ne lisait ce paramètre : l'app
@@ -574,4 +628,186 @@ export function tieflinkLesen(href) {
   if (!id) return null;
   url.searchParams.delete(TIEFLINK_PARAM);
   return { id, adresse: url.pathname + url.search + url.hash };
+}
+
+/** 06.11.2026 · notif-bout-en-bout P6 — l'avis que le lien du push désigne,
+ *  dans la liste que la cloche montre (id = quelle_id || id, comme
+ *  push-dispatch l'écrit). `null` : rien à ouvrir, la cloche reste ouverte. */
+export function tieflinkMeldung(liste, id) {
+  if (!Array.isArray(liste) || id == null || id === "") return null;
+  const ziel = String(id);
+  return liste.find((n) => n && n.id != null && String(n.id) === ziel) || null;
+}
+
+/** 27.10.2026 · W2 (Glocke) — les ids présents AVANT une réécriture d'un bloc
+ *  de `state:notifv2` et absents APRÈS (backup.js, glockenNachziehen). */
+export function kvVerschwundeneIds(vorher, nachher) {
+  const ids = (l) => (Array.isArray(l) ? l : []).map((n) => n && n.id).filter(Boolean).map(String);
+  const bleibt = new Set(ids(nachher));
+  return [...new Set(ids(vorher))].filter((id) => !bleibt.has(id));
+}
+
+// ============================================================
+//  COCKPIT-TEST K11.8 · 30.10.2026 — LA RELANCE « Tankbeleg fehlt » CHEZ
+//  LE MITARBEITER OUVRAIT L'ÉCRAN DU BUREAU.
+//
+//  `kraftstoffRepository.erinnern` écrit à `ma:<id>` le type
+//  `tankbeleg_fehlt`, celui que la Disposition reçoit aussi. Le registre
+//  ne connaissait que la lecture du bureau : « Mitarbeiter erinnern »,
+//  `ziel {view:"fuel"}`, qui REMPLAÇAIT l'adresse de l'avis
+//  (`{tab:"antr"}`) au clic. L'homme lisait qu'il devait se relancer
+//  lui-même, et le doigt n'arrivait pas au Beleg.
+//
+//  Un avis adressé à un Mitarbeiter prend donc la ligne du Mitarbeiter
+//  pour ce même fait : `beleg_fehlt`, « Tankbeleg hochladen » →
+//  Anträge › Kraftstoff. Ni type, ni producteur, ni droit ne change.
+// ============================================================
+const MA_REGISTER = { tankbeleg_fehlt: "beleg_fehlt" };
+function registerTyp(n) {
+  const an = String((n && n.an) || "");
+  return (an.startsWith("ma:") && MA_REGISTER[n.typ]) || n.typ;
+}
+
+// ============================================================
+//  COCKPIT-TEST K11.7 · 30.10.2026 — UN « BESTÄTIGEN » SANS SCHICHT NE
+//  CONFIRME RIEN.
+//
+//  Le déclencheur serveur `trg_70_benachrichtigung` (migration
+//  20260717100002, l.117) écrit `schicht_zuweisung` « Neue Schicht am … »
+//  SANS `ziel`. Mesuré sur Staging le 30.10 (m01, lecture seule) : 21 de ces
+//  cloches, toutes nées le 29.10 à 22:10, dont des Schichten passées, à côté
+//  des 20 cloches de l'app qui portent `ziel`. Sans `ziel.block`/`ziel.tag`,
+//  l'hôte du Mitarbeiter (App.jsx `onEntscheidung`) ne trouve aucune
+//  Schicht et rend `true` : la cloche passait « erledigt », la Bestätigung
+//  n'était JAMAIS écrite, et le bureau voyait toujours « offen ».
+//  `schichtVergangen` ne pouvait pas non plus désarmer une Schicht passée.
+//
+//  On n'offre donc plus ce qu'on ne sait pas faire : sans cible de Schicht,
+//  ni « Bestätigen » ni « Ablehnen », seulement « Im Plan öffnen », où la
+//  vraie Bestätigung se donne. La source des cloches (le déclencheur, les
+//  anciennes lignes) attend la décision K4-E05 ; on n'y touche pas ici.
+// ============================================================
+const SCHICHT_OHNE_ZIEL = Object.freeze([
+  { key: "plan", label: "Im Plan öffnen", kind: "nav", prim: true, ziel: { tab: "plan" } },
+]);
+//  LARGEUR DE L'EXCEPTION — RESSERRÉE LE 14.11 (couloir RAPPELS, reprise du
+//  correctif sur le gel 39). La source (1db3e476be) écartait les gestes dès
+//  que `ziel.block` OU `ziel.tag` manquait. Joué sur le gel, ce libellé
+//  contredisait TROIS bancs déjà verts, qui tiennent le Wortlaut du 18.07 :
+//   · notifications/__tests__/logic.test.js l.282 et l.290 : une
+//     `schicht_zuweisung` / `schicht_aenderung` de ziel `{ tab: "plan" }`
+//     OFFRE « Bestätigen / Ablehnen » — c'est le registre du Wortlaut ;
+//   · __tests__/n191 ① : le TÉMOIN du défaut d'échéance — « un ciblage sans
+//     jour ne désarme rien » — sans lequel ② ne mesure plus rien ;
+//   · __tests__/bugs947/l11 S180-8 : ziel `{ view, weekTag, tag: null }`.
+//  Or la mesure de K11.7 (Staging, 30.10) ne porte que sur des cloches SANS
+//  ziel du tout : 21 cloches serveur `ziel = null`, contre 20 cloches d'app
+//  qui portent un ziel complet. L'exception est donc posée EXACTEMENT aussi
+//  large que la preuve : pas de ziel (absent, nul, ou objet vide) = pas de
+//  cible, donc pas de geste qu'on ne sait pas tenir. Un ziel PARTIEL garde
+//  ses gestes, comme le Wortlaut le dit, et aucune assertion n'est retirée.
+//  RESTE OUVERT (question à M4, 14.11) : un ziel partiel (`{ tab: "plan" }`
+//  sans block/tag) échoue aussi chez l'hôte. Aucune cloche de ce genre n'a
+//  été mesurée en prod ni sur le staging ; l'écarter demanderait de réécrire
+//  les trois bancs ci-dessus, dont deux hors de mon couloir. Non fait sans
+//  décision.
+//
+//  DÉCIDÉ LE 14.11.2026 (M4) — et ce n'est PAS la question ci-dessus, qui
+//  reste ouverte : sous `nurAnsicht`, ce repli n'est pas offert du tout. La
+//  raison est son emploi, pas sa forme : « Im Plan öffnen » sans cible ne
+//  sert qu'à aller DONNER la Bestätigung dans le plan, et dans la boîte d'un
+//  autre c'est l'écriture même qu'on interdit. Un avis qui porte SA cible
+//  garde son ouverture. Posé par `istErsatzNav`, lu par `aktionenFuer`.
+//
+//  ET DERRIÈRE UN INTERRUPTEUR, `POSTFACH_OHNE_ZIEL_SCHALTER` (14.11, 18:07Z).
+//  J'avais écrit que la clé était inutile « parce que rien ne monte cet écran ».
+//  C'ÉTAIT FAUX, et DIAG l'a mesuré : `src/legacy/App.jsx` monte
+//  `<NotificationBell>` (l.5580, l.19833) ; `NotificationBell.jsx` l.14 et l.60
+//  appelle `usePostfach` — qui vit DANS `postfach.js` (l.300), le fichier que
+//  mon grep avait exclu, d'où mon erreur ; `postfach.js:120` estampille
+//  `nurAnsicht` ; `NotificationCenter.jsx:231` appelle `aktionenFuer`. La chaîne
+//  est entière : c'est bien un comportement d'écran neuf, donc il a sa clé AUS.
+/** Aucune cible du tout : absente, nulle, ou objet vide. Un ziel PARTIEL n'est pas « sans cible ». */
+function ohneZielFuer(n) {
+  const z = (n && n.ziel) || null;
+  return !z || typeof z !== "object" || Object.keys(z).length === 0;
+}
+/** L'INTERRUPTEUR du retrait du repli sous `nurAnsicht` (décision M4 du 14.11.2026).
+ *  AUS (absent, ou toute autre valeur) = l'écran d'aujourd'hui, octet pour octet : le repli
+ *  « Im Plan öffnen » survit dans la boîte d'un autre. AN = la décision : il est retiré.
+ *  Clé PUREMENT CLIENT (aucune migration ne la lit) : elle n'entre pas dans ETAT-CIBLE.json.
+ *  Fiche : docs/schalter/notifications-postfach-ohne-ziel-kein-plan.md. */
+export const POSTFACH_OHNE_ZIEL_SCHALTER = "notifications:postfach_ohne_ziel_kein_plan";
+function ohneZielKeinPlanAn({ an } = {}) {
+  if (an !== undefined) return an === true;
+  try { return schalterAn(POSTFACH_OHNE_ZIEL_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
+}
+/** Vrai si cette action est le REPLI posé faute de cible (SCHICHT_OHNE_ZIEL), et non la cible de l'avis.
+ *  Lu par `aktionenFuer` sous `nurAnsicht` (décision M4 du 14.11.2026) : on ne propose pas, dans la boîte
+ *  d'un autre, un écran dont le seul emploi est d'y écrire. Nommé par la liste elle-même, jamais par une
+ *  copie de son contenu : si le repli change, ceci suit. */
+function istErsatzNav(n, a) {
+  return ohneZielFuer(n) && SCHICHT_OHNE_ZIEL.some((e) => e.key === a.key);
+}
+function registerAktionen(n) {
+  if (FRIST_TYPEN.includes(n.typ) && ohneZielFuer(n))
+    return SCHICHT_OHNE_ZIEL.map((a) => ({ ...a, ziel: { ...a.ziel } }));
+  return (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));
+}
+/** Parcours 087 (F6) : un Baustellen-Hinweis lu sans les semaines (« #1 — … ») nommé à l'affichage par sa Baustelle. */
+export function hinweisMitBaustelle(n, wochen) {
+  if (!n || n.typ !== "baustellen_hinweis" || !Array.isArray(wochen)) return n;
+  const [wi, block] = String(n.id || "").split(":").pop().split("_").map(Number);
+  const b = Number.isInteger(wi) && Number.isInteger(block) && wochen[wi] && wochen[wi].blocks && wochen[wi].blocks[block];
+  const name = b ? ((b.titles || []).find(Boolean) || b.addr) : null;
+  const praefix = `#${block + 1} — `;
+  if (!name || !String(n.text || "").startsWith(praefix)) return n;
+  return { ...n, text: `${name} — ${String(n.text).slice(praefix.length)}` };
+}
+
+// ============================================================
+//  P3 P100 · part m-S3b, 14.11.2026 — UN RAPPEL DE L'ASSISTANT PARTAIT CHEZ
+//  LE PREMIER HOMONYME, SANS UN MOT.
+//
+//  L'assistant adresse son rappel par un NOM : `empfaengerFuer(name)` doit
+//  rendre « ma:<id> » (lib/assistent/auftragLauf.js:196,
+//  modules/assistent/handeln.js:130). Cette porte est fabriquée à DEUX
+//  endroits dans src/legacy/App.jsx (l. 5977 et 6171), toutes deux avec
+//  `maByName` — un `find`, qui rend TOUJOURS le premier homonyme. Deux
+//  « Thomas Müller », et le rappel part chez l'autre, avec l'assurance d'un
+//  envoi réussi. C'est le défaut que l'en-tête d'einsatzsteuerung/logic.js
+//  nomme déjà pour le coût, le lit et la note.
+//
+//  JE NE TOUCHE PAS `maByName` : trois appelants en dépendent, dont deux
+//  portes d'argent (lohn.js:246 le matricule de la ligne de paie,
+//  modules/lohn/logic.js:179 qui a droit à ses majorations). La faire refuser
+//  casserait la paie pour corriger une cloche. La maison a déjà la bonne
+//  porte, `personDerZelle`, qui DIT quand un nom désigne deux personnes
+//  (`eindeutig: false`, « Mehrere Mitarbeiter mit diesem Namen »).
+//
+//  CETTE RÈGLE REÇOIT LA PERSONNE DÉJÀ RÉSOLUE, jamais les Stammdaten : c'est
+//  ce qui lui évite d'importer einsatzsteuerung depuis notifications, et ce
+//  qui la rend mesurable seule.
+//  SOUS AUS : l'adresse du premier homonyme, à l'octet près comme aujourd'hui
+//  (les deux portes comparent les noms de la même façon — `gleicherName` et
+//  `maSuchen` passent tous deux par clean+minuscules ; le banc le mesure).
+//  SOUS EIN : un nom qui ne désigne pas une personne ET UNE SEULE est REFUSÉ
+//  (null), et l'appelant le voit — pas une adresse vide.
+//  App.jsx est un fichier à JETON : les deux lignes partent en LIGNES, elles
+//  ne sont pas posées ici.
+//  Banc : src/__tests__/rappels-1114/p100-m-s3b-homonymes.test.js.
+//  Fiche : docs/schalter/glocke-erinnerung-homonym-refus.md.
+// ============================================================
+export const ERINNERUNG_HOMONYM_SCHALTER = "glocke:erinnerung_homonym_refus";
+function homonymRefusAn({ an } = {}) {
+  if (an !== undefined) return an === true;
+  try { return schalterAn(ERINNERUNG_HOMONYM_SCHALTER) === true; } catch { return false; }   // interrupteur illisible : AUS
+}
+/** L'adresse « ma:<id> » d'une personne résolue (`personDerZelle`), ou null. */
+export function empfaengerMaAdresse(person, opts) {
+  const p = person || {};
+  const id = p.ma && p.ma.id;
+  if (id == null || id === "") return null;
+  if (!homonymRefusAn(opts)) return "ma:" + id;   // AUS : le premier homonyme, comme aujourd'hui
+  return p.eindeutig === true ? "ma:" + id : null;
 }

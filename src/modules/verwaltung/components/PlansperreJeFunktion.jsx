@@ -1,0 +1,131 @@
+// ============================================================
+//  HOTFIX PLANSPERRE (11.11.2026) — L'ÉCRAN « PLANSPERRE — JE FUNKTION ».
+//
+//  Demande du propriétaire : « il doit avoir un ecran oú on peut einstellen
+//  les paramettre du sperre fonction par fonctions ». On choisit une Funktion
+//  (100 … 425, Helfer compris) ; la liste dit, pour chaque Dokumenttyp, ce
+//  qu'il fait à cette fonction, et chaque case se règle (aus / Hinweis /
+//  sperrt / sperrt auch wenn fehlt). La règle est celle de
+//  `plansperreFunktion.js` ; l'écriture passe par `vw.dokumentTypSpeichern`
+//  (le chemin du registre : journal, miroir serveur de la liste « sperrt »).
+//
+//  Interrupteur `plansperre.je_funktion` AUS : l'écran se LIT (c'est le
+//  diagnostic : on voit que Helfer n'a rien qui bloque), il ne s'écrit pas.
+// ============================================================
+import { useMemo, useRef, useState } from "react";
+import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native (src/__tests__/wortlaut-459-keine-nativen-listen.test.js)
+import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
+import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
+import { dokumentRegel } from "../logic.js";
+import { lageFuerFunktion } from "../plansperreLage.js";
+import { useSchreibWache } from "./schreibWache.js";
+import {
+  STUFE, STUFE_LABEL, stufeVon, waehlbareStufen, typMitStufe, plansperreJeFunktionAn, PLANSPERRE_SCHALTER,
+} from "../plansperreFunktion.js";
+
+const CHIP = { aus: "grau", hinweis: "blau", sperrt: "orange", streng: "rot", pflicht: "rot", ausgenommen: "grau" };
+
+export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [], toast, einstellungen = null, akteur }) {
+  const vw = vwRoh && typeof vwRoh === "object" ? vwRoh : {};   // rendu hors ligne (audit-schirm-rendu) : sans magasin, l'écran se peint vide
+  const an = plansperreJeFunktionAn();
+  const wacheFehler = useSchreibWache("verwaltung", "dokumentTypSpeichern");
+  const [code, setCode] = useState("200");
+  const laeuft = useRef(false);
+  const typen = useMemo(() => (Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : []), [vw.dokumentTypen]);
+  const regel = dokumentRegel(einstellungen);
+
+  const zaehler = useMemo(() => Object.fromEntries(FUNKTIONS_KATALOG.map((f) => {
+    const st = typen.map((t) => stufeVon(t, f.code));
+    return [f.code, { sperrt: st.filter((s) => s === STUFE.SPERRT || s === STUFE.STRENG || s === STUFE.PFLICHT).length,
+      hinweis: st.filter((s) => s === STUFE.HINWEIS).length }];
+  })), [typen]);
+
+  const lage = useMemo(() => lageFuerFunktion({ code, mitarbeiter, maDokumente: vw.maDokumente,
+    dokumentTypen: typen, maFunktionen: vw.maFunktionen, einstellungen }), [code, mitarbeiter, vw.maDokumente, typen, vw.maFunktionen, einstellungen]);
+
+  const f = FUNKTIONS_KATALOG.find((x) => x.code === code) || { code, kuerzel: "" };
+
+  const setzen = async (t, stufe) => {
+    if (!an || wacheFehler || laeuft.current || typeof vw.dokumentTypSpeichern !== "function") return;
+    let neu;
+    try { neu = typMitStufe(t, code, stufe); } catch (e) { toast && toast(tt(e.message), "err"); return; }
+    // Une case qui FERME plus qu'avant le dit avant d'écrire, avec le nombre de personnes touchées.
+    const vorher = lageFuerFunktion({ code, mitarbeiter, maDokumente: vw.maDokumente, dokumentTypen: typen, maFunktionen: vw.maFunktionen, einstellungen });
+    const nachher = lageFuerFunktion({ code, mitarbeiter, maDokumente: vw.maDokumente,
+      dokumentTypen: typen.map((x) => (x.id === t.id ? neu : x)), maFunktionen: vw.maFunktionen, einstellungen });
+    const neuGesperrt = nachher.gesperrt.filter((n) => !vorher.gesperrt.includes(n));
+    if (neuGesperrt.length) {
+      const a = await frage({ titel: tt("Sperre verschärfen?"),
+        text: `${f.code} ${f.kuerzel} · ${t.name} → ${tt(STUFE_LABEL[stufe])}`,
+        details: `${neuGesperrt.length} ${tt("Person(en) werden für diese Funktion gesperrt")}: ${neuGesperrt.slice(0, 12).join(", ")}${neuGesperrt.length > 12 ? " …" : ""}`,
+        gefahr: true, okLabel: tt("Sperre setzen") });
+      if (a !== true) return;   // `frage` sans saisie rend un booléen (lib/frage.js)
+    }
+    laeuft.current = true;
+    try {
+      await vw.dokumentTypSpeichern({ ...neu, akteur: akteur || tt("Verwaltung"), plansperreZelle: { funktion: code, stufe } });
+      toast && toast("✓ " + tt("Plansperre gespeichert"));
+    } catch (e) { toast && toast(tt(e.message), "err"); } finally { laeuft.current = false; }
+  };
+
+  return (
+    <section className="sec" data-anker="verwaltung.plansperre-je-funktion" data-testid="plansperre-je-funktion">
+      <div className="sec-h"><span className="sec-n">{secIkone("🚦")}</span>
+        <span className="sec-t">{tt("PLANSPERRE — JE FUNKTION")}</span></div>
+      <div className="sec-b">
+        {/* BA-06 (11.11.2026) : la phrase ne montre plus la clé de l'interrupteur au lecteur — elle reste dans title/data-schalter (diagnostic). */}
+        {!an && <div className="hint orange" role="status" data-testid="plansperre-schalter-aus" data-schalter={PLANSPERRE_SCHALTER} title={PLANSPERRE_SCHALTER}>
+          🔒 {tt("Diese Einstellung ist noch nicht freigeschaltet: nur lesbar — die Sperre arbeitet wie bisher.")}</div>}
+        {an && wacheFehler && <div className="hint orange" role="status">🔒 {wacheFehler}</div>}
+        <div className="hint">{tt("Je Funktion: welche Dokumente verlangt werden und ob sie sperren oder nur einen Hinweis geben.")}{" "}
+          {regel === "auch_fehlend"
+            ? tt("Hausregel: fehlende UND abgelaufene Nachweise sperren.")
+            : tt("Hausregel: nur abgelaufene Nachweise sperren — „sperrt auch wenn fehlt“ verschärft das für eine Funktion.")}</div>
+        <div className="reihe" style={{ flexWrap: "wrap", gap: 6, marginTop: 8 }} role="tablist">
+          {FUNKTIONS_KATALOG.map((x) => {
+            const z = zaehler[x.code] || { sperrt: 0, hinweis: 0 };
+            return (
+              <button key={x.code} type="button" role="tab" aria-selected={x.code === code}
+                className={"btn-ghost sm" + (x.code === code ? " fp-typ-on" : "")}
+                style={x.code === code ? { fontWeight: 700, borderColor: "currentColor", borderWidth: 2 } : undefined}
+                data-testid={"plansperre-fn-" + x.code} onClick={() => setCode(x.code)}>
+                {x.code} {x.kuerzel}{" "}
+                <span className={"kf-chip " + (z.sperrt ? "orange" : "rot")} title={tt("sperrende Dokumente")}>{z.sperrt ? "🔒" + z.sperrt : "⚠ 0"}</span>
+                {!!z.hinweis && <span className="kf-chip blau" style={{ marginLeft: 2 }}>ℹ{z.hinweis}</span>}
+              </button>);
+          })}
+        </div>
+        {!zaehler[code]?.sperrt && <div className="hint orange" style={{ marginTop: 8 }} data-testid="plansperre-ohne-filter">
+          ⚠ {f.code} {f.kuerzel}: {tt("kein Dokument sperrt diese Funktion — sie läuft durch keinen Filter.")}</div>}
+        <div className="fns" style={{ marginTop: 8 }} data-testid="plansperre-lage">
+          {f.code} {f.kuerzel}: {lage.gesperrt.length} {tt("gesperrt")} · {lage.hinweis.length} {tt("mit Hinweis")}</div>
+        <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
+          <table className="tbl tbl-karten vw-tbl"><thead><tr>
+            <th>{tt("Dokumenttyp")}</th><th>{tt("Für")} {f.code} {f.kuerzel}</th>
+          </tr></thead><tbody>
+            {typen.map((t) => {
+              const s = stufeVon(t, code);
+              const wahl = waehlbareStufen(t);
+              return (
+                <tr key={t.id} data-testid={"plansperre-zeile-" + t.id}>
+                  <td className="b" style={{ overflowWrap: "anywhere" }} data-lbl={tt("Dokumenttyp")}>📄 {t.name}</td>
+                  <td data-lbl={`${tt("Für")} ${f.code} ${f.kuerzel}`}>
+                    {wahl.length && an && !wacheFehler
+                      ? <JosanWahl className="inp" value={s} data-testid={"plansperre-stufe-" + t.id}
+                        aria-label={`${t.name} — ${f.code} ${f.kuerzel}`}
+                        onChange={(e) => setzen(t, e.target.value)}>
+                        {wahl.map((w) => <option key={w} value={w}>{tt(STUFE_LABEL[w])}</option>)}
+                      </JosanWahl>
+                      : <span className={"kf-chip " + CHIP[s]} data-testid={"plansperre-stufe-" + t.id}>{tt(STUFE_LABEL[s])}</span>}
+                  </td>
+                </tr>);
+            })}
+            {!typen.length && <tr><td colSpan={2} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
+          </tbody></table>
+        </div>
+      </div>
+    </section>
+  );
+}

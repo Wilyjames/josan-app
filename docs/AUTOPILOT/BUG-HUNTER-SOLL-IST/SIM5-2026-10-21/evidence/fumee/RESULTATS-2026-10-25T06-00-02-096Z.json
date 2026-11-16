@@ -1,0 +1,426 @@
+{
+  "quand": "2026-10-25T06:00:02.096Z",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resultats": [
+    {
+      "konto": "p-sim5-m01",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-sim5-m01/en-tete.png",
+      "texte_releve": "Guten Morgen, Alice 👋 GUTEN MORGEN Alice Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 Heute Plan Stunden Chat Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-25T05:58:10.869Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.870Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.874Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.879Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.882Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.886Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.890Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.891Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.896Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.897Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.897Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:10.901Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-sim5-m02",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-sim5-m02/en-tete.png",
+      "texte_releve": "B Guten Morgen, Benoit 👋 GUTEN MORGEN Benoit Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 BM Heute Plan Stunden Chat 2 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Ant",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-25T05:58:38.909Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.910Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.912Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.922Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.922Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.931Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.931Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.931Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.935Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.935Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.935Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:58:38.941Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-sim5-m03",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-sim5-m03/en-tete.png",
+      "texte_releve": "C Guten Morgen, Cem 👋 GUTEN MORGEN Cem Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 CM Heute Plan Stunden Chat 2 Material Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. urlaub Warum? Erledigen 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. ur",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-25T05:59:05.849Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.850Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.861Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.865Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.869Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.874Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.875Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.875Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.880Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.881Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.882Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:05.894Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-sim5-m04",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-sim5-m04/en-tete.png",
+      "texte_releve": "D Guten Morgen, Daria 👋 GUTEN MORGEN Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 DM Heute Plan Stunden Chat 2 Material 1 Anträge Profil JOSAN DENKT MIT 💬 ASSISTENT Ein Antrag von dir wartet noch auf eine Antwort. krank Warum? Erledigen DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen N",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-25T05:59:32.802Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.804Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.815Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.827Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.827Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.835Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.837Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.842Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.844Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.844Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.844Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:32.852Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    },
+    {
+      "konto": "p-sim5-m05",
+      "ok": true,
+      "grund": "profil ouvert, maison posée",
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/fumee-p-sim5-m05/en-tete.png",
+      "texte_releve": "E Guten Morgen, Elena 👋 GUTEN MORGEN Elena Beispiel Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 EB Heute Plan Stunden Chat 3 Material Anträge Profil DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🔭 Vorschau 0 💬 Assistent 0 🧭 Kompass 0 Heute 25.10.2026 Elena Beispiel",
+      "refus_lu": null,
+      "ecritures_de_chargement": [
+        {
+          "horodatage": "2026-10-25T05:59:59.956Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.958Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.969Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.969Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.969Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.976Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.976Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.981Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.981Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.982Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.982Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T05:59:59.982Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        }
+      ],
+      "gesteEchoue": false,
+      "abandons_garde": []
+    }
+  ]
+}

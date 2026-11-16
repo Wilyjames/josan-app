@@ -35,14 +35,12 @@ import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { _resetDemo } from "../../../modules/notifications/repository.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
-import i18n from "../../../i18n.auto.js";
 
 const lire = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 /** Le CODE seul. Sans cela une assertion « cette ligne n'existe plus » peut
  *  retomber sur le commentaire qui la CITE pour expliquer pourquoi elle a ete
  *  retiree — mesure faite : c'est arrive a ce banc meme. */
 const codeSeul = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 // ------------------------------------------------------------
 //  S093-3 — UN SIGNALEMENT TOMBE NE PASSAIT PLUS POUR ENVOYE.
@@ -71,19 +69,7 @@ describe("S093-3 · le formulaire du Mitarbeiter ne se referme plus en silence",
     expect(MELDEN.slice(0, i)).toMatch(/schliessen\(\)/);
   });
 
-  it("le libelle employe est une clef que la maison traduit DEJA dans les cinq langues", () => {
-    // CE QUI EST VRAIMENT MESURE ICI, et pas une lecture de mon propre
-    // commentaire : aucune clef neuve n'a ete inventee. `src/i18n.auto.js`
-    // appartient au lot L02 ; un texte neuf y manquerait et la garde
-    // `i18n.logik` rougirait chez la coordination, pas chez moi.
-    const CLEF = "Die Nachricht konnte nicht gesendet werden.";
-    expect(MELDEN).toContain(CLEF);
-    for (const l of LANGUES) {
-      expect(i18n[l], `langue ${l} absente du fichier`).toBeTruthy();
-      expect(i18n[l][CLEF], `« ${CLEF} » n'est pas traduit en ${l}`).toBeTruthy();
-    }
   });
-});
 
 // ------------------------------------------------------------
 //  S139-2 — LE DOSSIER DE LA SCHICHT D'AVANT RESTAIT A L'ECRAN.

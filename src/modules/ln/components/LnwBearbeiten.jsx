@@ -2,7 +2,7 @@
 //  LnwBearbeiten — 30.09.2026 · Wortlaut 263 ② : LE LEISTUNGSNACHWEIS
 //  VORBEREITET SE CORRIGE À LA MAIN, AVANT L'ENVOI.
 //
-//  CE QUE WILFRID A DIT : « apres le leistungsnachweis soit vorbeireiten dans
+//  CE QUE PROPRIETAIRE A DIT : « apres le leistungsnachweis soit vorbeireiten dans
 //  l application , le Leistungsnachweismanager avant l envoie au Sakra ( ou a
 //  qui de droit ) peut le modifier manuellement ou l ajuster selon la realite
 //  sur le terrain », et « le leistungsnachweis manager peut modifier
@@ -40,7 +40,7 @@
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()` (cinq langues).
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import { schliessenMitFrage } from "../lnwSchliessen.js";
 import { clean } from "../../../lib/format.js";
 import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 import {
@@ -305,7 +305,7 @@ export default function LnwBearbeiten({
           <button type="button" className="btn-ghost" disabled={laeuft}
             data-anker="lnw-bearbeiten.schliessen"
             title={offeneZahl ? tt("Es sind noch Änderungen offen — sie werden nicht gespeichert.") : tt("Schließen")}
-            onClick={() => onFertig()}>{tt("Schließen")}</button>}
+            onClick={() => schliessenMitFrage(offeneZahl, frage, onFertig)}>{tt("Schließen")}</button>}
       </div>
       <p className="lnwb-leer">
         {clean(akteur) ? `${tt("Korrigiert von")} ${clean(akteur)}` : tt("Jede Änderung wird im Verlauf festgehalten.")}

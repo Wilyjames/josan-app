@@ -1,0 +1,2105 @@
+{
+ "revision": "40211a70b",
+ "domaine": "coque",
+ "erzeugtAm": "2026-11-05",
+ "perimetre": [
+  "src/legacy/App.jsx (Dispo : tiroir .side, header.mainbar, NavFaden, GlobalSearch, Tastenblatt, ZentraleBand, tiroirs Dossier/Josan, mobbar ; MA : header.mahead, nav.tabbar)",
+  "src/modules/gemeinsam/{ModulKopf,ZentraleBand,ModulBereiche,ModulNavigation,JosanWahl}.jsx (ModulNavigation : 0 data-anker)",
+  "src/modules/navigation/{NavFaden,Tastenblatt}.jsx",
+  "src/components/GlobalSearch.jsx",
+  "src/modules/notifications/components/{NotificationBell,NotificationCenter}.jsx",
+  "src/modules/dispoteam/components/{DispoTeamKopf,DispoTeamPanel}.jsx",
+  "src/modules/tutorial-integriert/TutorialAnstoss.jsx",
+  "src/modules/smart/components/{JosanKnopf,JosanBand}.jsx (bouton J et bande josan-band-ende, Dispo et MA)",
+  "src/modules/einsatzsteuerung/components/DispoFalten.jsx (instance DispoFalte k=\"josan-kopf\" seulement)",
+  "src/components/SitzungsWache.jsx (pied de la barre latérale via WarteschlangeFuss, en-tête MA)",
+  "src/modules/schale/components/{Mobbar,SeitenGruppe,SchirmKopf}.jsx (DORMANTS : non montés à 40211a70b)"
+ ],
+ "horsPerimetre": [
+  {
+   "was": "ProfilWahl (pw-eigene-akte*, écran de départ), DispoTeamLeiste (Kommunikation), SeitenFuehrung (tutorial.seite-*), PushEinladung/PushOptIn, contenu du tiroir Josan (JosanTiroir/AssistentFrage) et du Dossier (DossierListe…), DateiVorschau, lage.tor & co. (écrans).",
+   "raison": "décision de périmètre initiale (domaines voisins)"
+  },
+  {
+   "was": "plan.zeitumstellung",
+   "datei": "src/modules/schale/components/ZeitumstellungHinweis.jsx",
+   "zeile": 41,
+   "raison": "indication d'écran (Wochenplan), pas de la coque, même si le fichier vit dans modules/schale"
+  },
+  {
+   "was": "dispo.falten",
+   "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+   "zeile": 58,
+   "raison": "rangée de dépliants de l'écran Dispo/plan ; josan-band-ende n'utilise que DispoFalte, pas DispoFalten"
+  },
+  {
+   "was": "autres instances de dispo.falte* (data-falte ≠ josan-kopf)",
+   "raison": "panneaux de l'écran plan (domaine DISPO)"
+  },
+  {
+   "was": "bouton « Lage öffnen » de josan-anderswo (JosanBand.jsx:177)",
+   "raison": "aucun data-anker : visé par texte seulement"
+  }
+ ],
+ "zaehlung": {
+  "ankerEintraege": 103,
+  "statisch": 80,
+  "dynamisch": 23,
+  "konkreteInstanzen": 425,
+  "dormantEintraege": 14,
+  "dormantStatisch": 2,
+  "dormantDynamisch": 12,
+  "ankerEintraegeMitDormant": 117
+ },
+ "anker": [
+  {
+   "anker": "menue-tutorial",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5267,
+   "element": "button.tut-tor « Tutorial »",
+   "bedingung": "toujours (tiroir .side ; ouvert par menuOpen sur téléphone)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "menue-favoriten",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5282,
+   "element": "div.side-grp.nav-fav « FAVORITEN »",
+   "bedingung": "merk.favoriten.length>0",
+   "dynamisch": false,
+   "attribute": {
+    "data-gruppe": "FAVORITEN"
+   }
+  },
+  {
+   "anker": "menue-favorit-{i}",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5286,
+   "element": "button « ★ <titre du favori> »",
+   "bedingung": "merk.favoriten.length>0 (une par favori)",
+   "dynamisch": "{\"menue-favorit-\"+i}",
+   "attribute": {},
+   "muster": "^menue-favorit-\\d+$"
+  },
+  {
+   "anker": "menue-favorit-hoch-{i}",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5289,
+   "element": "button.nav-fav-hoch « ▲ » aria « Nach oben »",
+   "bedingung": "i>0",
+   "dynamisch": "{\"menue-favorit-hoch-\"+i}",
+   "attribute": {},
+   "muster": "^menue-favorit-hoch-\\d+$"
+  },
+  {
+   "anker": "menue-gruppe-{grp}",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5298,
+   "element": "div.side-grp (groupe du menu)",
+   "bedingung": "groupe présent dans NAVS du profil (filtré par droits)",
+   "dynamisch": "{\"menue-gruppe-\"+grp}",
+   "attribute": {
+    "data-gruppe": "{grp}",
+    "data-einzeln": "ja|undefined"
+   },
+   "instanzen": [
+    "menue-gruppe-SMART",
+    "menue-gruppe-GESCHÄFTSFÜHRUNG",
+    "menue-gruppe-KOORDINATION",
+    "menue-gruppe-STEUERUNG",
+    "menue-gruppe-STATISTIK",
+    "menue-gruppe-PLANUNG",
+    "menue-gruppe-MATERIAL",
+    "menue-gruppe-KRAFTSTOFF",
+    "menue-gruppe-KOMMUNIKATION",
+    "menue-gruppe-MEINE AUFGABEN",
+    "menue-gruppe-UNTERKUNFT & FAHRTEN",
+    "menue-gruppe-FUHRPARK",
+    "menue-gruppe-PERSONAL & KOSTEN",
+    "menue-gruppe-LOHN",
+    "menue-gruppe-VERWALTUNG",
+    "menue-gruppe-PROJEKTMANAGEMENT",
+    "menue-gruppe-QUALITÄT",
+    "menue-gruppe-PROTOKOLL",
+    "menue-gruppe-SYSTEM",
+    "menue-gruppe-TEAM"
+   ]
+  },
+  {
+   "anker": "menue-gruppe-kopf-{grp}",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5310,
+   "element": "button.side-grp-h (en-tête du groupe, aria-expanded)",
+   "bedingung": "groupe présent dans NAVS",
+   "dynamisch": "{\"menue-gruppe-kopf-\"+grp}",
+   "attribute": {},
+   "instanzen": [
+    "menue-gruppe-kopf-SMART",
+    "menue-gruppe-kopf-GESCHÄFTSFÜHRUNG",
+    "menue-gruppe-kopf-KOORDINATION",
+    "menue-gruppe-kopf-STEUERUNG",
+    "menue-gruppe-kopf-STATISTIK",
+    "menue-gruppe-kopf-PLANUNG",
+    "menue-gruppe-kopf-MATERIAL",
+    "menue-gruppe-kopf-KRAFTSTOFF",
+    "menue-gruppe-kopf-KOMMUNIKATION",
+    "menue-gruppe-kopf-MEINE AUFGABEN",
+    "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+    "menue-gruppe-kopf-FUHRPARK",
+    "menue-gruppe-kopf-PERSONAL & KOSTEN",
+    "menue-gruppe-kopf-LOHN",
+    "menue-gruppe-kopf-VERWALTUNG",
+    "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+    "menue-gruppe-kopf-QUALITÄT",
+    "menue-gruppe-kopf-PROTOKOLL",
+    "menue-gruppe-kopf-SYSTEM",
+    "menue-gruppe-kopf-TEAM"
+   ]
+  },
+  {
+   "anker": "menue-gruppe-pin-{grp}",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5317,
+   "element": "button.side-grp-pin « ▸/▾ » (replier sur cet appareil)",
+   "bedingung": "groupe présent dans NAVS",
+   "dynamisch": "{\"menue-gruppe-pin-\"+grp}",
+   "attribute": {},
+   "instanzen": [
+    "menue-gruppe-pin-SMART",
+    "menue-gruppe-pin-GESCHÄFTSFÜHRUNG",
+    "menue-gruppe-pin-KOORDINATION",
+    "menue-gruppe-pin-STEUERUNG",
+    "menue-gruppe-pin-STATISTIK",
+    "menue-gruppe-pin-PLANUNG",
+    "menue-gruppe-pin-MATERIAL",
+    "menue-gruppe-pin-KRAFTSTOFF",
+    "menue-gruppe-pin-KOMMUNIKATION",
+    "menue-gruppe-pin-MEINE AUFGABEN",
+    "menue-gruppe-pin-UNTERKUNFT & FAHRTEN",
+    "menue-gruppe-pin-FUHRPARK",
+    "menue-gruppe-pin-PERSONAL & KOSTEN",
+    "menue-gruppe-pin-LOHN",
+    "menue-gruppe-pin-VERWALTUNG",
+    "menue-gruppe-pin-PROJEKTMANAGEMENT",
+    "menue-gruppe-pin-QUALITÄT",
+    "menue-gruppe-pin-PROTOKOLL",
+    "menue-gruppe-pin-SYSTEM",
+    "menue-gruppe-pin-TEAM"
+   ]
+  },
+  {
+   "anker": "menue-eintrag-{id}",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5358,
+   "element": "button (entrée de menu : icône + libellé tt(name))",
+   "bedingung": "vue présente dans NAVS du profil ; une entrée non-kopf d'un Ressort reste au DOM, repliée",
+   "dynamisch": "{\"menue-eintrag-\"+id}",
+   "attribute": {
+    "data-view": "{id}",
+    "data-zentrale": "{zentrale.id}|undefined",
+    "data-zentrale-kopf": "ja|undefined"
+   },
+   "instanzen": [
+    "menue-eintrag-lage",
+    "menue-eintrag-assistent",
+    "menue-eintrag-entscheidungen",
+    "menue-eintrag-gfcockpit",
+    "menue-eintrag-berichte",
+    "menue-eintrag-koord",
+    "menue-eintrag-todosall",
+    "menue-eintrag-ziele",
+    "menue-eintrag-ueberwachung",
+    "menue-eintrag-cockpit",
+    "menue-eintrag-monat",
+    "menue-eintrag-finanzen",
+    "menue-eintrag-rentab",
+    "menue-eintrag-statzuord",
+    "menue-eintrag-statkosten",
+    "menue-eintrag-defizit",
+    "menue-eintrag-plan",
+    "menue-eintrag-quartal",
+    "menue-eintrag-bilanz",
+    "menue-eintrag-postfach",
+    "menue-eintrag-datencenter",
+    "menue-eintrag-ln",
+    "menue-eintrag-notation",
+    "menue-eintrag-material",
+    "menue-eintrag-matverfolgung",
+    "menue-eintrag-fuel",
+    "menue-eintrag-wa",
+    "menue-eintrag-unbest",
+    "menue-eintrag-durchfuehrung",
+    "menue-eintrag-msgs",
+    "menue-eintrag-antr",
+    "menue-eintrag-abwesenheiten",
+    "menue-eintrag-todos",
+    "menue-eintrag-unterkunft",
+    "menue-eintrag-fahrgemeinschaft",
+    "menue-eintrag-fzliste",
+    "menue-eintrag-fzzuord",
+    "menue-eintrag-fzprotokoll",
+    "menue-eintrag-fzpostfach",
+    "menue-eintrag-fzfuehrerschein",
+    "menue-eintrag-fzadac",
+    "menue-eintrag-fzwartung",
+    "menue-eintrag-fzereignis",
+    "menue-eintrag-fzfahrten",
+    "menue-eintrag-fzversicherung",
+    "menue-eintrag-fzkosten",
+    "menue-eintrag-dokumente",
+    "menue-eintrag-schulungen",
+    "menue-eintrag-urlaubverw",
+    "menue-eintrag-bestaetigungen",
+    "menue-eintrag-kosten",
+    "menue-eintrag-psakleidung",
+    "menue-eintrag-medizinisch",
+    "menue-eintrag-lohnauto",
+    "menue-eintrag-lohn",
+    "menue-eintrag-lohnmonat",
+    "menue-eintrag-loehne",
+    "menue-eintrag-speicher",
+    "menue-eintrag-stamm",
+    "menue-eintrag-projekte",
+    "menue-eintrag-qmcockpit",
+    "menue-eintrag-abweichungen",
+    "menue-eintrag-auditmappe",
+    "menue-eintrag-dokumentation",
+    "menue-eintrag-verlauf",
+    "menue-eintrag-diagnose",
+    "menue-eintrag-konto",
+    "menue-eintrag-showroom"
+   ]
+  },
+  {
+   "anker": "menue-ordnung",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5369,
+   "element": "div.side-ordnung",
+   "bedingung": "toujours",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "menue-ordnung-schalter",
+   "schirm": "barre latérale (menu ☰, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5370,
+   "element": "button « ☐/☑ Nach Nutzung ordnen » (aria-pressed)",
+   "bedingung": "toujours",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "menue-oeffnen",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5510,
+   "element": "button.burger « ☰ » aria « Menü »",
+   "bedingung": "toujours (rendu ; sa visibilité selon la largeur dépend de la feuille de style)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-schirm-titel",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5524,
+   "element": "div.mainbar-t (titre de l'écran tt(label))",
+   "bedingung": "toujours",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-suche-oeffnen",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5582,
+   "element": "button.mbt (icône loupe) title « Suche in der ganzen App »",
+   "bedingung": "toujours",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-glocke",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/modules/notifications/components/NotificationBell.jsx",
+   "zeile": 235,
+   "element": "div.nbell-wrap (cloche)",
+   "bedingung": "Dispo : toujours ; MA : me (fiche trouvée)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-glocke-knopf",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/modules/notifications/components/NotificationBell.jsx",
+   "zeile": 246,
+   "element": "button.nbell aria « Benachrichtigungen (n) »",
+   "bedingung": "idem schale-glocke",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-glocke-ruf",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/modules/notifications/components/NotificationBell.jsx",
+   "zeile": 257,
+   "element": "div.nbell-ruf role=status « Neue Benachrichtigung »",
+   "bedingung": "ruf && !open (arrivée d'un avis)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-glocke-panel",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/modules/notifications/components/NotificationBell.jsx",
+   "zeile": 287,
+   "element": "div.nbell-panel (NotificationCenter)",
+   "bedingung": "open",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "glocke.entscheidung-aendern",
+   "schirm": "en-tête (mainbar, Dispo) › panneau cloche",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 80,
+   "element": "button « ↩ Entscheidung ändern »",
+   "bedingung": "avis lu ou confirmé (gelesen_am|bestaetigt_am), correction fermée",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{n.id}"
+   }
+  },
+  {
+   "anker": "glocke.korrektur-grund",
+   "schirm": "en-tête (mainbar, Dispo) › panneau cloche",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 88,
+   "element": "input placeholder « Grund (Pflicht) »",
+   "bedingung": "correction ouverte",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{n.id}"
+   }
+  },
+  {
+   "anker": "glocke.ablehnung-grund-korrigieren",
+   "schirm": "en-tête (mainbar, Dispo) › panneau cloche",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 123,
+   "element": "button « ✎ Grund der Ablehnung korrigieren »",
+   "bedingung": "correction ouverte && n.ablehnung_grund ; disabled si motif vide",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{n.id}"
+   }
+  },
+  {
+   "anker": "glocke.aktion-{kind}",
+   "schirm": "en-tête (mainbar, Dispo) › panneau cloche",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 256,
+   "element": "button.nc-akt (action de l'avis : tt(a.label))",
+   "bedingung": "aktionenFuer(n) non vide",
+   "dynamisch": "{\"glocke.aktion-\" + a.kind}",
+   "attribute": {
+    "data-id": "{n.id}",
+    "data-wert": "{a.stunden}"
+   },
+   "instanzen": [
+    "glocke.aktion-ablehnen",
+    "glocke.aktion-antworten",
+    "glocke.aktion-bestaetigen",
+    "glocke.aktion-nav",
+    "glocke.aktion-snooze"
+   ]
+  },
+  {
+   "anker": "glocke.aktion-snooze-24",
+   "schirm": "en-tête (mainbar, Dispo) › panneau cloche",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 268,
+   "element": "button « ⏰ 24 h » title « Auf morgen verschieben »",
+   "bedingung": "l'avis porte une action snooze",
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{n.id}",
+    "data-wert": "24"
+   }
+  },
+  {
+   "anker": "glocke.infos-mehr",
+   "schirm": "en-tête (mainbar, Dispo) › panneau cloche",
+   "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+   "zeile": 496,
+   "element": "button « Weitere Infos zeigen (n) »",
+   "bedingung": "infos.length > infosZahl",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dispoteam.kopf",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/modules/dispoteam/components/DispoTeamKopf.jsx",
+   "zeile": 43,
+   "element": "button.mbt.dt-kopf (icône équipe) aria « Dispo-Team · n online »",
+   "bedingung": "email du compte Dispo connu (sinon null)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dispoteam.fenster",
+   "schirm": "en-tête (mainbar, Dispo) › fenêtre Dispo-Team",
+   "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+   "zeile": 219,
+   "element": "div.modal.dt-panel role=dialog « Dispo-Team »",
+   "bedingung": "offen !== null (ouvert par dispoteam.kopf ou l'événement dispoteam:oeffnen)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dispoteam.kollege.{email}",
+   "schirm": "en-tête (mainbar, Dispo) › fenêtre Dispo-Team",
+   "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+   "zeile": 29,
+   "element": "button.dt-zeile (collègue)",
+   "bedingung": "fenêtre ouverte",
+   "dynamisch": "{\"dispoteam.kollege.\" + (k.email || k.kennung)}",
+   "attribute": {},
+   "muster": "^dispoteam\\.kollege\\..+$"
+  },
+  {
+   "anker": "dispoteam.nachricht.{id}",
+   "schirm": "en-tête (mainbar, Dispo) › fenêtre Dispo-Team",
+   "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+   "zeile": 69,
+   "element": "div.dt-msg (message)",
+   "bedingung": "fil d'un collègue ouvert",
+   "dynamisch": "{\"dispoteam.nachricht.\" + m.id}",
+   "attribute": {},
+   "muster": "^dispoteam\\.nachricht\\..+$"
+  },
+  {
+   "anker": "dispoteam.senden",
+   "schirm": "en-tête (mainbar, Dispo) › fenêtre Dispo-Team",
+   "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+   "zeile": 194,
+   "element": "button.dt-senden aria « Senden »",
+   "bedingung": "fil d'un collègue ouvert ; disabled pendant l'envoi",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "tutorial.anstoss",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/modules/tutorial-integriert/TutorialAnstoss.jsx",
+   "zeile": 96,
+   "element": "button.tut-anstoss aria « Diese Seite erklären »/« Erklärung fortsetzen »",
+   "bedingung": "drapeau tutoriel actif && kapitel de la vue (sinon null) ; Dispo et MA",
+   "dynamisch": false,
+   "attribute": {
+    "data-sicht": "{sicht}"
+   }
+  },
+  {
+   "anker": "tutorial.anstoss-fortsetzen",
+   "schirm": "en-tête (mainbar, Dispo)",
+   "datei": "src/modules/tutorial-integriert/TutorialAnstoss.jsx",
+   "zeile": 104,
+   "element": "span « Weiter »",
+   "bedingung": "reprise en attente pour ce profil et cette vue",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nav.faden",
+   "schirm": "fil d'Ariane (NavFaden, sous l'en-tête)",
+   "datei": "src/modules/navigation/NavFaden.jsx",
+   "zeile": 22,
+   "element": "nav.nav-faden aria « Brotkrumen »",
+   "bedingung": "teile.length >= 2",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nav.faden-{art}",
+   "schirm": "fil d'Ariane (NavFaden, sous l'en-tête)",
+   "datei": "src/modules/navigation/NavFaden.jsx",
+   "zeile": 23,
+   "element": "button.nav-faden-ahn (ancêtre) / button.nav-faden-teil (ligne 35)",
+   "bedingung": "ancêtres : teile.slice(0,-2) ; parties non courantes (!t.hier)",
+   "dynamisch": "{\"nav.faden-\" + t.art}",
+   "attribute": {},
+   "instanzen": [
+    "nav.faden-gruppe",
+    "nav.faden-schirm",
+    "nav.faden-woche",
+    "nav.faden-sache"
+   ]
+  },
+  {
+   "anker": "nav.faden-{art} (2e site)",
+   "schirm": "fil d'Ariane (NavFaden, sous l'en-tête)",
+   "datei": "src/modules/navigation/NavFaden.jsx",
+   "zeile": 35,
+   "element": "button.nav-faden-teil",
+   "bedingung": "!t.hier",
+   "dynamisch": "{\"nav.faden-\" + t.art}",
+   "attribute": {},
+   "instanzen": [
+    "nav.faden-gruppe",
+    "nav.faden-schirm",
+    "nav.faden-woche",
+    "nav.faden-sache"
+   ]
+  },
+  {
+   "anker": "nav.faden-zurueck",
+   "schirm": "fil d'Ariane (NavFaden, sous l'en-tête)",
+   "datei": "src/modules/navigation/NavFaden.jsx",
+   "zeile": 24,
+   "element": "button.nav-faden-zurueck « ‹ <parent> »",
+   "bedingung": "fadenEltern(teile) existe",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nav.favorit",
+   "schirm": "fil d'Ariane (NavFaden, sous l'en-tête)",
+   "datei": "src/modules/navigation/NavFaden.jsx",
+   "zeile": 41,
+   "element": "button.nav-faden-stern « ☆/★ » aria « Zu den Favoriten »",
+   "bedingung": "onFavorit fourni (Dispo : toujours)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nav.link-kopieren",
+   "schirm": "fil d'Ariane (NavFaden, sous l'en-tête)",
+   "datei": "src/modules/navigation/NavFaden.jsx",
+   "zeile": 48,
+   "element": "button.nav-faden-link « 🔗 Link kopieren »",
+   "bedingung": "onLink fourni (Dispo : toujours)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-suche",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 95,
+   "element": "div.modal.suche-modal « Suche in der ganzen App »",
+   "bedingung": "sucheOpen (ouverte par schale-suche-oeffnen)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-suche-schliessen",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 99,
+   "element": "button.m-x « × »",
+   "bedingung": "sucheOpen",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-suche-feld",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 101,
+   "element": "input.suche-feld role=combobox aria « Suche in der ganzen App »",
+   "bedingung": "sucheOpen",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-suche-leer",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 106,
+   "element": "div.hint « Nichts gefunden. »",
+   "bedingung": "query ≥ 2 car. && aucun résultat",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-suche-josan",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 110,
+   "element": "button « Josan fragen : <q> »",
+   "bedingung": "query ≥ 2 && aucun résultat && onFragen",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-suche-hinweis",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 115,
+   "element": "div.hint « Mindestens 2 Zeichen eingeben … »",
+   "bedingung": "query < 2",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-suche-{art}",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 121,
+   "element": "div.suche-merk (Favoriten / Zuletzt geöffnet)",
+   "bedingung": "query < 2 && onOrt && liste non vide",
+   "dynamisch": "{\"schale-suche-\" + art}",
+   "attribute": {},
+   "instanzen": [
+    "schale-suche-favoriten",
+    "schale-suche-zuletzt"
+   ]
+  },
+  {
+   "anker": "schale-suche-{art}-{i}",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 124,
+   "element": "button.suche-zeile (lieu mémorisé)",
+   "bedingung": "idem",
+   "dynamisch": "{\"schale-suche-\" + art + \"-\" + i}",
+   "attribute": {},
+   "muster": "^schale-suche-(favoriten|zuletzt)-\\d+$"
+  },
+  {
+   "anker": "schale-suche-treffer",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 136,
+   "element": "div role=listbox.suche-treffer",
+   "bedingung": "sucheOpen",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-suche-treffer-{i}",
+   "schirm": "recherche globale (GlobalSearch, modale)",
+   "datei": "src/components/GlobalSearch.jsx",
+   "zeile": 140,
+   "element": "button role=option (résultat) ; disabled si !r.view",
+   "bedingung": "results non vide",
+   "dynamisch": "{\"schale-suche-treffer-\" + i}",
+   "attribute": {},
+   "muster": "^schale-suche-treffer-\\d+$"
+  },
+  {
+   "anker": "nav.tasten",
+   "schirm": "feuille des raccourcis (Tastenblatt, modale)",
+   "datei": "src/modules/navigation/Tastenblatt.jsx",
+   "zeile": 26,
+   "element": "div.modal role=dialog « Tastenkürzel »",
+   "bedingung": "tastenBlatt (touche ?)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nav.tasten-schliessen",
+   "schirm": "feuille des raccourcis (Tastenblatt, modale)",
+   "datei": "src/modules/navigation/Tastenblatt.jsx",
+   "zeile": 28,
+   "element": "button.m-x « × » aria « Schließen »",
+   "bedingung": "tastenBlatt",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zentrale.{z.id}",
+   "schirm": "bandeau de Ressort (ZentraleBand)",
+   "datei": "src/modules/gemeinsam/ZentraleBand.jsx",
+   "zeile": 29,
+   "element": "section.zentrale aria tt(z.titel) « Ressort · n Module »",
+   "bedingung": "zentraleBand(view,nav) non null : vue d'un Ressort à plusieurs modules (ni einzeln ni band:false) ; ou KontoView (konto) ; rendu dans la coque App.jsx:5683 et KontoView App.jsx:17975",
+   "dynamisch": "{`zentrale.${z.id}`}",
+   "attribute": {
+    "data-kompakt": "ja si view ∈ EIGENER_KOPF (lage, msgs, ln, fuel, unterkunft, material, matverfolgung)"
+   },
+   "instanzen": [
+    "zentrale.fuhrpark",
+    "zentrale.planung",
+    "zentrale.protokoll",
+    "zentrale.lohn",
+    "zentrale.statistik",
+    "zentrale.koordination",
+    "zentrale.kommunikation",
+    "zentrale.qualitaet",
+    "zentrale.assistenz",
+    "zentrale.system",
+    "zentrale.personal",
+    "zentrale.konto"
+   ]
+  },
+  {
+   "anker": "zentrale.{z.id}.{g.view}",
+   "schirm": "bandeau de Ressort (ZentraleBand)",
+   "datei": "src/modules/gemeinsam/ZentraleBand.jsx",
+   "zeile": 41,
+   "element": "button.zentrale-glied (carte du module, aria-current si actif)",
+   "bedingung": "glieder visibles pour le profil (NAV filtré) ; konto : sections selon droits",
+   "dynamisch": "{`zentrale.${z.id}.${g.view}`}",
+   "attribute": {},
+   "instanzen": [
+    "zentrale.fuhrpark.fzliste",
+    "zentrale.fuhrpark.fzzuord",
+    "zentrale.fuhrpark.fzprotokoll",
+    "zentrale.fuhrpark.fzpostfach",
+    "zentrale.fuhrpark.fzfuehrerschein",
+    "zentrale.fuhrpark.fzadac",
+    "zentrale.fuhrpark.fzwartung",
+    "zentrale.fuhrpark.fzereignis",
+    "zentrale.fuhrpark.fzfahrten",
+    "zentrale.fuhrpark.fzversicherung",
+    "zentrale.fuhrpark.fzkosten",
+    "zentrale.planung.plan",
+    "zentrale.planung.quartal",
+    "zentrale.planung.bilanz",
+    "zentrale.planung.postfach",
+    "zentrale.planung.datencenter",
+    "zentrale.planung.notation",
+    "zentrale.planung.cockpit",
+    "zentrale.protokoll.dokumentation",
+    "zentrale.protokoll.verlauf",
+    "zentrale.protokoll.berichte",
+    "zentrale.protokoll.todos",
+    "zentrale.lohn.lohnauto",
+    "zentrale.lohn.lohnmonat",
+    "zentrale.lohn.lohn",
+    "zentrale.lohn.loehne",
+    "zentrale.statistik.rentab",
+    "zentrale.statistik.statzuord",
+    "zentrale.statistik.statkosten",
+    "zentrale.statistik.defizit",
+    "zentrale.statistik.monat",
+    "zentrale.statistik.finanzen",
+    "zentrale.koordination.koord",
+    "zentrale.koordination.todosall",
+    "zentrale.koordination.ziele",
+    "zentrale.koordination.ueberwachung",
+    "zentrale.koordination.gfcockpit",
+    "zentrale.koordination.berichte",
+    "zentrale.koordination.todos",
+    "zentrale.kommunikation.msgs",
+    "zentrale.kommunikation.wa",
+    "zentrale.kommunikation.unbest",
+    "zentrale.kommunikation.durchfuehrung",
+    "zentrale.kommunikation.antr",
+    "zentrale.kommunikation.abwesenheiten",
+    "zentrale.kommunikation.showroom",
+    "zentrale.qualitaet.qmcockpit",
+    "zentrale.qualitaet.abweichungen",
+    "zentrale.qualitaet.auditmappe",
+    "zentrale.assistenz.lage",
+    "zentrale.assistenz.assistent",
+    "zentrale.assistenz.entscheidungen",
+    "zentrale.system.stamm",
+    "zentrale.system.speicher",
+    "zentrale.system.diagnose",
+    "zentrale.personal.dokumente",
+    "zentrale.personal.schulungen",
+    "zentrale.personal.urlaubverw",
+    "zentrale.personal.bestaetigungen",
+    "zentrale.personal.kosten",
+    "zentrale.personal.psakleidung",
+    "zentrale.personal.medizinisch",
+    "zentrale.konto.zugang",
+    "zentrale.konto.benachrichtigungen",
+    "zentrale.konto.anzeige",
+    "zentrale.konto.team"
+   ]
+  },
+  {
+   "anker": "{anker}.kopf",
+   "schirm": "tête et onglets de module (ModulKopf / ModulBereiche)",
+   "datei": "src/modules/gemeinsam/ModulKopf.jsx",
+   "zeile": 12,
+   "element": "header.mod-kopf (sur-titre, h2 titre, phrase, anneau)",
+   "bedingung": "module rendu (prop anker)",
+   "dynamisch": "{`${anker}.kopf`}",
+   "attribute": {},
+   "instanzen": [
+    "material.kopf",
+    "material-qr.kopf",
+    "kraftstoff.kopf",
+    "fg.kopf",
+    "projekte.kopf",
+    "unterkunft.kopf",
+    "mitteilungen.kopf"
+   ]
+  },
+  {
+   "anker": "{a.anker} (gestes du ModulKopf)",
+   "schirm": "tête et onglets de module (ModulKopf / ModulBereiche)",
+   "datei": "src/modules/gemeinsam/ModulKopf.jsx",
+   "zeile": 27,
+   "element": "button (btn-prim|btn-dark|btn-ghost) a.text",
+   "bedingung": "aktionen.filter(Boolean) : chaque geste a sa condition chez l'appelant (ex. pruef>0)",
+   "dynamisch": "{a.anker}",
+   "attribute": {},
+   "instanzen": [
+    "material.kopf-rueckgaben",
+    "material.kopf-engpass",
+    "material.kopf-qr",
+    "material-qr.kopf-pruefung",
+    "material-qr.kopf-vorschlaege",
+    "kraftstoff.kopf-anfragen",
+    "kraftstoff.kopf-belege",
+    "kraftstoff.kopf-rueck",
+    "fg.kopf-fahrten",
+    "fg.kopf-probleme",
+    "fg.kopf-vorschlaege",
+    "projekte.kopf-neu",
+    "projekte.kopf-register",
+    "unterkunft.kopf-entscheiden",
+    "unterkunft.kopf-haeuser"
+   ]
+  },
+  {
+   "anker": "{anker}.bereiche",
+   "schirm": "tête et onglets de module (ModulKopf / ModulBereiche)",
+   "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+   "zeile": 18,
+   "element": "nav.mod-bereiche aria « Bereiche »",
+   "bedingung": "module rendu",
+   "dynamisch": "{`${anker}.bereiche`}",
+   "attribute": {},
+   "instanzen": [
+    "material.bereiche",
+    "material-qr.bereiche",
+    "kraftstoff.bereiche",
+    "fg.bereiche",
+    "projekte.bereiche",
+    "unterkunft.bereiche",
+    "mitteilungen.bereiche"
+   ]
+  },
+  {
+   "anker": "{anker}.bereich-{b.id}",
+   "schirm": "tête et onglets de module (ModulKopf / ModulBereiche)",
+   "datei": "src/modules/gemeinsam/ModulBereiche.jsx",
+   "zeile": 25,
+   "element": "button.mod-bereich (carte : icône, titre, phrase, pastille) aria-pressed",
+   "bedingung": "une par Bereich",
+   "dynamisch": "{`${anker}.bereich-${b.id}`}",
+   "attribute": {},
+   "instanzen": [
+    "material.bereich-planung",
+    "material.bereich-lager",
+    "material.bereich-analyse",
+    "material.bereich-verfolgung",
+    "material-qr.bereich-ueberblick",
+    "material-qr.bereich-pruefen",
+    "material-qr.bereich-archiv",
+    "kraftstoff.bereich-eingang",
+    "kraftstoff.bereich-belege",
+    "kraftstoff.bereich-analyse",
+    "kraftstoff.bereich-einstellungen",
+    "fg.bereich-planen",
+    "fg.bereich-fahrten",
+    "fg.bereich-probleme",
+    "fg.bereich-statistik",
+    "projekte.bereich-projekte",
+    "projekte.bereich-register",
+    "projekte.bereich-katalog",
+    "unterkunft.bereich-entscheiden",
+    "unterkunft.bereich-bestand",
+    "unterkunft.bereich-baustellen",
+    "unterkunft.bereich-vertraege",
+    "mitteilungen.bereich-anfragen",
+    "mitteilungen.bereich-nachrichten"
+   ]
+  },
+  {
+   "anker": "{data-anker}.blatt",
+   "schirm": "composant commun (JosanWahl)",
+   "datei": "src/modules/gemeinsam/JosanWahl.jsx",
+   "zeile": 212,
+   "element": "div.jw-blatt role=listbox (feuille de la liste déroulante maison)",
+   "bedingung": "offen && l'appelant passe un data-anker",
+   "dynamisch": "{anker ? anker + \".blatt\" : undefined}",
+   "attribute": {},
+   "muster": "\\.blatt$"
+  },
+  {
+   "anker": "dossier.tor",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5652,
+   "element": "aside.jd-tiroir aria « Dossier »",
+   "bedingung": "smartDossier",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dossier.link-kopieren",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5656,
+   "element": "button « 🔗 Link kopieren »",
+   "bedingung": "smartDossier",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dossier.zur-liste",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5657,
+   "element": "button « Alle Dossiers »",
+   "bedingung": "smartDossier",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dossier.schliessen",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5659,
+   "element": "button (fermer le dossier)",
+   "bedingung": "smartDossier",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dossiers.tor",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5670,
+   "element": "aside.jd-tiroir aria « Dossiers »",
+   "bedingung": "!smartDossier && dossierStapel",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "dossiers.schliessen",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 5673,
+   "element": "button « Zurück »",
+   "bedingung": "!smartDossier && dossierStapel",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-ende",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6140,
+   "element": "div.jd-band-ende (bande Josan repliée en bas de page)",
+   "bedingung": "toujours (Dispo)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-tiroir.tor",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6154,
+   "element": "div.jt-tor (bouton J + tiroir Josan)",
+   "bedingung": "allow.includes(\"assistent\")",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "mobbar-platz",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6201,
+   "element": "div.mobbar-platz aria-hidden (place réservée)",
+   "bedingung": "MOBBAR.length>0",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "mobbar",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6202,
+   "element": "nav.mobbar aria « Schnellzugriff »",
+   "bedingung": "MOBBAR.length>0 (visible au téléphone)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "mobbar-{id}",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6205,
+   "element": "button (raccourci : icône + libellé), aria-current si actif",
+   "bedingung": "id ∈ mobbarAnsichten(NAVS,nutzung)",
+   "dynamisch": "{\"mobbar-\"+id}",
+   "attribute": {
+    "data-view": "{id}"
+   },
+   "instanzen": [
+    "mobbar-lage",
+    "mobbar-assistent",
+    "mobbar-entscheidungen",
+    "mobbar-gfcockpit",
+    "mobbar-berichte",
+    "mobbar-koord",
+    "mobbar-todosall",
+    "mobbar-ziele",
+    "mobbar-ueberwachung",
+    "mobbar-cockpit",
+    "mobbar-monat",
+    "mobbar-finanzen",
+    "mobbar-rentab",
+    "mobbar-statzuord",
+    "mobbar-statkosten",
+    "mobbar-defizit",
+    "mobbar-plan",
+    "mobbar-quartal",
+    "mobbar-bilanz",
+    "mobbar-postfach",
+    "mobbar-datencenter",
+    "mobbar-ln",
+    "mobbar-notation",
+    "mobbar-material",
+    "mobbar-matverfolgung",
+    "mobbar-fuel",
+    "mobbar-wa",
+    "mobbar-unbest",
+    "mobbar-durchfuehrung",
+    "mobbar-msgs",
+    "mobbar-antr",
+    "mobbar-abwesenheiten",
+    "mobbar-todos",
+    "mobbar-unterkunft",
+    "mobbar-fahrgemeinschaft",
+    "mobbar-fzliste",
+    "mobbar-fzzuord",
+    "mobbar-fzprotokoll",
+    "mobbar-fzpostfach",
+    "mobbar-fzfuehrerschein",
+    "mobbar-fzadac",
+    "mobbar-fzwartung",
+    "mobbar-fzereignis",
+    "mobbar-fzfahrten",
+    "mobbar-fzversicherung",
+    "mobbar-fzkosten",
+    "mobbar-dokumente",
+    "mobbar-schulungen",
+    "mobbar-urlaubverw",
+    "mobbar-bestaetigungen",
+    "mobbar-kosten",
+    "mobbar-psakleidung",
+    "mobbar-medizinisch",
+    "mobbar-lohnauto",
+    "mobbar-lohn",
+    "mobbar-lohnmonat",
+    "mobbar-loehne",
+    "mobbar-speicher",
+    "mobbar-stamm",
+    "mobbar-projekte",
+    "mobbar-qmcockpit",
+    "mobbar-abweichungen",
+    "mobbar-auditmappe",
+    "mobbar-dokumentation",
+    "mobbar-verlauf",
+    "mobbar-diagnose",
+    "mobbar-konto",
+    "mobbar-showroom"
+   ]
+  },
+  {
+   "anker": "mobbar-mehr",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 6211,
+   "element": "button « ☰ Mehr » title « Das ganze Menü öffnen »",
+   "bedingung": "MOBBAR.length>0",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ma-gruss",
+   "schirm": "coque Mitarbeiter (mahead + tabbar)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19794,
+   "element": "div.ma-gruss « Guten Morgen/Hallo/… »",
+   "bedingung": "toujours (salut selon l'heure)",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ma-tutorial",
+   "schirm": "coque Mitarbeiter (mahead + tabbar)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19798,
+   "element": "button.iconbtn « 🎓 » aria « Tutorial »",
+   "bedingung": "toujours",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ma-tabbar",
+   "schirm": "coque Mitarbeiter (mahead + tabbar)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19914,
+   "element": "nav.tabbar",
+   "bedingung": "toujours",
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ma-tab-{id}",
+   "schirm": "coque Mitarbeiter (mahead + tabbar)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 19916,
+   "element": "button (onglet : icône + libellé ; badge chat/material)",
+   "bedingung": "toujours (7 onglets fixes)",
+   "dynamisch": "{\"ma-tab-\"+id}",
+   "attribute": {},
+   "instanzen": [
+    "ma-tab-heute",
+    "ma-tab-plan",
+    "ma-tab-stunden",
+    "ma-tab-chat",
+    "ma-tab-material",
+    "ma-tab-antr",
+    "ma-tab-profil"
+   ]
+  },
+  {
+   "anker": "josan-knopf",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/modules/smart/components/JosanKnopf.jsx",
+   "zeile": 54,
+   "element": "button.jd-knopf « J » aria « Josan öffnen » (pastille, fixe sur chaque écran)",
+   "bedingung": "onOeffnen fourni (sinon null) ; Dispo : dans josan-tiroir.tor (App.jsx:6155, allow.includes(\"assistent\")) ; MA : App.jsx:20076 (!maDokId, rolltWeg)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "aufrufe": [
+    "src/legacy/App.jsx:6155 (Dispo)",
+    "src/legacy/App.jsx:20076 (MA)"
+   ]
+  },
+  {
+   "anker": "josan-knopf-zahl",
+   "schirm": "tiroirs globaux de la coque (Dossier, Josan, barre du bas)",
+   "datei": "src/modules/smart/components/JosanKnopf.jsx",
+   "zeile": 58,
+   "element": "i.jd-zahl (pastille, « 99+ » au-delà)",
+   "bedingung": "z.gelesen && z.zahl>0 — jamais côté MA (zahl={null})",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-ende (2e site, MA)",
+   "schirm": "coque Mitarbeiter (mahead + tabbar)",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 20058,
+   "element": "div.jd-band-ende (bande Josan compacte en bas de l'onglet)",
+   "bedingung": "!maDokId",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "hinweis": "même nom que le site Dispo App.jsx:6140 ; contient maBand(true) = JosanBand kompakt"
+  },
+  {
+   "anker": "dispo.falte",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+   "zeile": 29,
+   "element": "details.dispo-falte (dépliant « Josan denkt mit »)",
+   "bedingung": "Dispo seulement ; DispoFalte k=\"josan-kopf\" telefon=bandGefaltet(telefonHoch,view)&&zahl — au bureau (telefon faux) aucun nœud, les enfants seuls",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-falte": "josan-kopf"
+   },
+   "hinweis": "composant partagé (aussi sur l'écran plan) : seule l'instance data-falte=josan-kopf est de la coque"
+  },
+  {
+   "anker": "dispo.falte.kopf",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+   "zeile": 30,
+   "element": "summary.dispo-falte-kopf « Josan denkt mit »",
+   "bedingung": "idem dispo.falte",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-falte (parent)": "josan-kopf"
+   }
+  },
+  {
+   "anker": "dispo.falte.zahl",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+   "zeile": 32,
+   "element": "span.dispo-falte-zahl (nombre de phrases + weitere)",
+   "bedingung": "idem && zahl != null && zahl !== \"\"",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "dispo.falte.koerper",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+   "zeile": 35,
+   "element": "div.dispo-falte-koerper (contient JosanBand)",
+   "bedingung": "idem dispo.falte",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 137,
+   "element": "section.jd-band.jd-band-zeile (bande compacte, une ligne)",
+   "bedingung": "kompakt && !auf && (!b.gelesen || b.saetze.length) ; Dispo : App.jsx:6140 (DispoFalte josan-kopf › JosanBand kompakt, si !bandUnten) ; MA : App.jsx:20058 (maBand(true), si !maDokId)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-zeile",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 138,
+   "element": "button.jd-zeile-knopf (ouvre la bande, aria-expanded=false)",
+   "bedingung": "idem josan-band (l.137)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-nicht-gelesen",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 139,
+   "element": "span.jd-zeile-text « Josan hat die Warteschlange noch nicht gelesen. »",
+   "bedingung": "idem l.137 && !b.gelesen (data-anker undefined si une phrase est lue)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-art",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 140,
+   "element": "span.jd-zeile-art (étiquette de la 1re phrase)",
+   "bedingung": "idem l.137 && s0.namen non vide",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-weitere",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 141,
+   "element": "span.sm-chip « +n »",
+   "bedingung": "idem l.137 && mehr>0",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-auf",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 126,
+   "element": "div.jd-band-auf (bande compacte dépliée)",
+   "bedingung": "kompakt && auf (après clic josan-band-zeile) ; rend la bande pleine à l'intérieur",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-einklappen",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 128,
+   "element": "button.jd-einklappen « Einklappen ‹ »",
+   "bedingung": "kompakt && auf",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band (2e site)",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 150,
+   "element": "section.jd-band.jd-band-stumm (non lue, bande pleine)",
+   "bedingung": "!b.gelesen hors compact (ex. dans josan-band-auf)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-kopf",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 151,
+   "element": "div.jd-kopf « Josan denkt mit »",
+   "bedingung": "!b.gelesen (bande pleine)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-nicht-gelesen (2e site)",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 152,
+   "element": "p.jd-leer « Josan hat die Warteschlange noch nicht gelesen. »",
+   "bedingung": "!b.gelesen (bande pleine)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band (3e site)",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 160,
+   "element": "section.jd-band (bande pleine lue)",
+   "bedingung": "b.gelesen && grund ∉ {KOMPASS_HIER, NICHTS} (dans josan-band-auf, ou kompakt lu sans phrase)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-kopf (2e site)",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 161,
+   "element": "div.jd-kopf « Josan denkt mit »",
+   "bedingung": "idem l.160",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-band-weitere (2e site)",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 163,
+   "element": "span.sm-chip « +n » title « Weitere Punkte auf diesem Bildschirm »",
+   "bedingung": "idem l.160 && b.weitere>0",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-satz",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 59,
+   "element": "li.jd-satz (une phrase de Josan)",
+   "bedingung": "bande pleine && b.saetze non vide (une par phrase)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-regel": "{s.regel}",
+    "data-dimension": "{s.dimension}",
+    "data-entscheidung": "{s.id}"
+   }
+  },
+  {
+   "anker": "josan-dimension",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 62,
+   "element": "span.jd-dim (icône + mot de la dimension)",
+   "bedingung": "par phrase",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-satz-anzahl",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 67,
+   "element": "span.sm-chip (nombre)",
+   "bedingung": "par phrase && s.anzahl != null",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-warum",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 71,
+   "element": "button.jd-g « Warum? » (aria-expanded)",
+   "bedingung": "par phrase",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-erledigen",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 74,
+   "element": "button.jd-g.jd-g-tun « Erledigen »",
+   "bedingung": "onGehZu && s.aktion.view (Dispo et MA)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-spaeter",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 78,
+   "element": "button.jd-g « Später »",
+   "bedingung": "onSpaeter — Dispo seulement (maBand n'en passe pas)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-warum-text",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 83,
+   "element": "div.jd-warum (cause, dimension, responsable, délai, clôture)",
+   "bedingung": "phrase dépliée (offen)",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-dossier",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 95,
+   "element": "button.jd-g.jd-g-tun « Dossier öffnen »",
+   "bedingung": "phrase dépliée && onDossier — Dispo seulement",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-anderswo",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 174,
+   "element": "p.jd-leer.jd-anderswo « Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. » (+ bouton « Lage öffnen » sans ancre)",
+   "bedingung": "bande pleine lue && grund===ANDERSWO && onLage — Dispo seulement",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "josan-anderswo-zahl",
+   "schirm": "tiroirs globaux de la coque › bande Josan (josan-band-ende)",
+   "datei": "src/modules/smart/components/JosanBand.jsx",
+   "zeile": 176,
+   "element": "span.sm-chip (nombre ailleurs)",
+   "bedingung": "idem josan-anderswo",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "sitzung.warnung",
+   "schirm": "bandeau de session (SitzungsWache)",
+   "datei": "src/components/SitzungsWache.jsx",
+   "zeile": 120,
+   "element": "div.sw-band role=status « Du wirst gleich abgemeldet … » + secondes restantes",
+   "bedingung": "aktiv && lage.lesbar && lage.warnt ; Dispo : WarteschlangeFuss (App.jsx:3929) au pied de la barre latérale (App.jsx:5494, tiroir toujours rendu) ; MA : App.jsx:19788",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "aufrufe": [
+    "src/legacy/App.jsx:3929 (WarteschlangeFuss, rendu App.jsx:5494)",
+    "src/legacy/App.jsx:19788 (MA)"
+   ]
+  },
+  {
+   "anker": "sitzung.bleiben",
+   "schirm": "bandeau de session (SitzungsWache)",
+   "datei": "src/components/SitzungsWache.jsx",
+   "zeile": 127,
+   "element": "button.sw-bleiben « Angemeldet bleiben »",
+   "bedingung": "idem sitzung.warnung",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {}
+  },
+  {
+   "anker": "schale-mobbar",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/Mobbar.jsx",
+   "zeile": 42,
+   "element": "nav.mobbar aria « Menü »",
+   "bedingung": "bar.eintraege non vide",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "schale-mobbar-{id}",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/Mobbar.jsx",
+   "zeile": 45,
+   "element": "button (raccourci) data-view={e.id}, aria-current si actif",
+   "bedingung": "une par entrée de mobbarBauen()",
+   "dynamisch": "{`schale-mobbar-${e.id}`}",
+   "gabarit": "schale-mobbar-${e.id}",
+   "attribute": {
+    "data-view": "{e.id}"
+   },
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "schale-mobbar-mehr",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/Mobbar.jsx",
+   "zeile": 55,
+   "element": "button.mobbar-mehr « ☰ Mehr » aria-haspopup=menu",
+   "bedingung": "bar.eintraege non vide",
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "schale-gruppe-{anker}",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SeitenGruppe.jsx",
+   "zeile": 72,
+   "element": "div.side-grp (groupe du menu)",
+   "bedingung": "anker = gruppenAnker(grp) (src/modules/schale/anker.js:28, « ohne-namen » si vide)",
+   "dynamisch": "{`schale-gruppe-${anker}`}",
+   "gabarit": "schale-gruppe-${anker}",
+   "attribute": {
+    "data-zaehler": "unbekannt|<n>|0"
+   },
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "schale-gruppe-{anker}-kopf",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SeitenGruppe.jsx",
+   "zeile": 80,
+   "element": "button.side-grp-h (aria-expanded, aria-controls)",
+   "bedingung": "anker = gruppenAnker(grp) (src/modules/schale/anker.js:28, « ohne-namen » si vide)",
+   "dynamisch": "{`schale-gruppe-${anker}-kopf`}",
+   "gabarit": "schale-gruppe-${anker}-kopf",
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "schale-gruppe-{anker}-zaehler",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SeitenGruppe.jsx",
+   "zeile": 86,
+   "element": "i.grp-alert (pastille du groupe)",
+   "bedingung": "pg.zeigen ; anker = gruppenAnker(grp) (src/modules/schale/anker.js:28, « ohne-namen » si vide)",
+   "dynamisch": "{`schale-gruppe-${anker}-zaehler`}",
+   "gabarit": "schale-gruppe-${anker}-zaehler",
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "schale-gruppe-{anker}-items",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SeitenGruppe.jsx",
+   "zeile": 95,
+   "element": "div.side-grp-items (liste des entrées)",
+   "bedingung": "anker = gruppenAnker(grp) (src/modules/schale/anker.js:28, « ohne-namen » si vide)",
+   "dynamisch": "{`schale-gruppe-${anker}-items`}",
+   "gabarit": "schale-gruppe-${anker}-items",
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "schale-eintrag-{id}",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SeitenGruppe.jsx",
+   "zeile": 101,
+   "element": "button (entrée de menu) data-view={id}, aria-current si actif",
+   "bedingung": "une par entrée du groupe",
+   "dynamisch": "{`schale-eintrag-${id}`}",
+   "gabarit": "schale-eintrag-${id}",
+   "attribute": {
+    "data-view": "{id}"
+   },
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "schale-schirm / schale-schirm-{anker}",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SchirmKopf.jsx",
+   "zeile": 44,
+   "element": "header.schirm-kopf",
+   "bedingung": "a = « schale-schirm » ou `schale-schirm-${anker}` si la prop anker est donnée",
+   "dynamisch": "{`${a}`}",
+   "gabarit": "${a}",
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "{a}-titel",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SchirmKopf.jsx",
+   "zeile": 46,
+   "element": "h2.schirm-lese (titre)",
+   "bedingung": "a = « schale-schirm » ou `schale-schirm-${anker}` si la prop anker est donnée ; homonyme du site monté schale-schirm-titel (App.jsx:5524) quand anker est absent",
+   "dynamisch": "{`${a}-titel`}",
+   "gabarit": "${a}-titel",
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "{a}-zaehler",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SchirmKopf.jsx",
+   "zeile": 49,
+   "element": "i.schirm-n (pastille)",
+   "bedingung": "p && p.zeigen",
+   "dynamisch": "{`${a}-zaehler`}",
+   "gabarit": "${a}-zaehler",
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "{a}-zaehler-unbekannt",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SchirmKopf.jsx",
+   "zeile": 54,
+   "element": "i.schirm-n.schirm-n-unbekannt « nicht gemessen »",
+   "bedingung": "p && p.unbekannt",
+   "dynamisch": "{`${a}-zaehler-unbekannt`}",
+   "gabarit": "${a}-zaehler-unbekannt",
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "{a}-sub",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SchirmKopf.jsx",
+   "zeile": 57,
+   "element": "p.schirm-sub (sous-titre)",
+   "bedingung": "sub",
+   "dynamisch": "{`${a}-sub`}",
+   "gabarit": "${a}-sub",
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  },
+  {
+   "anker": "{a}-aktionen",
+   "schirm": "composants de coque non montés (src/modules/schale/components, dormants)",
+   "datei": "src/modules/schale/components/SchirmKopf.jsx",
+   "zeile": 59,
+   "element": "div.schirm-akt (boutons de l'écran)",
+   "bedingung": "aktionen",
+   "dynamisch": "{`${a}-aktionen`}",
+   "gabarit": "${a}-aktionen",
+   "attribute": {},
+   "dormant": true,
+   "hinweis": "DORMANT : composant importé seulement par src/__tests__/p3.coque.test.js ; aucun montage dans src à 40211a70b → jamais au DOM"
+  }
+ ],
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-notificationsRepository-ablehnungGrundKorrigieren.json",
+   "familie": "tor-notificationsRepository-ablehnungGrundKorrigieren",
+   "schirm": "ma",
+   "anker": [
+    "glocke.ablehnung-grund-korrigieren",
+    "glocke.entscheidung-aendern",
+    "glocke.korrektur-grund",
+    "schale-glocke-knopf",
+    "schale-glocke-panel"
+   ],
+   "schritte": [
+    {
+     "klick": "schale-glocke-knopf"
+    },
+    {
+     "warte": "schale-glocke-panel"
+    },
+    {
+     "klick": "glocke.entscheidung-aendern"
+    },
+    {
+     "fuelle": "glocke.korrektur-grund"
+    },
+    {
+     "klick": "glocke.ablehnung-grund-korrigieren"
+    }
+   ],
+   "alleVorhanden": true,
+   "fehlend": []
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-notificationsRepository-erinnern.json",
+   "familie": "tor-notificationsRepository-erinnern",
+   "schirm": "ma",
+   "anker": [
+    "schale-glocke-knopf",
+    "schale-glocke-panel"
+   ],
+   "schritte": [
+    {
+     "klick": "schale-glocke-knopf"
+    },
+    {
+     "warte": "schale-glocke-panel"
+    }
+   ],
+   "alleVorhanden": true,
+   "fehlend": []
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-notificationsRepository-letzteLesemarkierungZuruecknehmen.json",
+   "familie": "tor-notificationsRepository-letzteLesemarkierungZuruecknehmen",
+   "schirm": "plan",
+   "anker": [
+    "schale-glocke-knopf",
+    "schale-glocke-panel"
+   ],
+   "schritte": [
+    {
+     "klick": "schale-glocke-knopf"
+    },
+    {
+     "warte": "schale-glocke-panel"
+    }
+   ],
+   "alleVorhanden": true,
+   "fehlend": []
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-notificationsRepository-markAlleGelesen.json",
+   "familie": "tor-notificationsRepository-markAlleGelesen",
+   "schirm": "plan",
+   "anker": [
+    "schale-glocke-knopf",
+    "schale-glocke-panel"
+   ],
+   "schritte": [
+    {
+     "klick": "schale-glocke-knopf"
+    },
+    {
+     "warte": "schale-glocke-panel"
+    }
+   ],
+   "alleVorhanden": true,
+   "fehlend": []
+  }
+ ],
+ "rezepteGehImplizit": {
+  "hinweis": "pas « geh » : l'arrivée passe par l'adresse ; à blanc, spielen.mjs:345 vérifie que la vue est au menu (menue-eintrag-<vue> / data-view) — dépendance implicite à la barre latérale",
+  "anzahl": 10,
+  "rezepte": [
+   "scripts/v10/lauf4/ecran/rezepte/rz-rechte-schreibrecht-setzen.json → stamm",
+   "scripts/v10/lauf4/ecran/rezepte/rz-verwaltung-dokumenttypen-montage.json → dokumente",
+   "scripts/v10/lauf4/ecran/rezepte/rz-verwaltung-personalakte-trennen.json → dokumente",
+   "scripts/v10/lauf4/ecran/rezepte/tor-bilanzRepository-wochenbildVormerken.json → lage",
+   "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-akzeptieren.json → ln",
+   "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-freigeben.json → ln",
+   "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-korrekturAnfordern.json → ln",
+   "scripts/v10/lauf4/ecran/rezepte/tor-dokumentAblage-zuordnen.json → ln",
+   "scripts/v10/lauf4/ecran/rezepte/tor-lohnkostenRepository-hinterlegen.json → rentab",
+   "scripts/v10/lauf4/ecran/rezepte/tor-planungRepository-praesenzVerlassen.json → datencenter"
+  ]
+ },
+ "drehbuchLesen": {
+  "gesamtLesenAlleDomaenen": 13622,
+  "anzahl": 1240,
+  "anker": [
+   {
+    "anker": "glocke",
+    "anzahl": 850,
+    "vorhanden": false,
+    "dateien": 15
+   },
+   {
+    "anker": "schale-glocke",
+    "anzahl": 203,
+    "vorhanden": true,
+    "dateien": 9
+   },
+   {
+    "anker": "schale-glocke-panel",
+    "anzahl": 96,
+    "vorhanden": true,
+    "dateien": 23
+   },
+   {
+    "anker": "dossier.tor",
+    "anzahl": 36,
+    "vorhanden": true,
+    "dateien": 4
+   },
+   {
+    "anker": "ma-tabbar",
+    "anzahl": 10,
+    "vorhanden": true,
+    "dateien": 2
+   },
+   {
+    "anker": "dispoteam.senden",
+    "anzahl": 6,
+    "vorhanden": true,
+    "dateien": 3
+   },
+   {
+    "anker": "menue-favoriten",
+    "anzahl": 4,
+    "vorhanden": true,
+    "dateien": 2
+   },
+   {
+    "anker": "ma-tab-profil",
+    "anzahl": 2,
+    "vorhanden": true,
+    "dateien": 2
+   },
+   {
+    "anker": "menue-r1",
+    "anzahl": 2,
+    "vorhanden": false,
+    "dateien": 2
+   },
+   {
+    "anker": "menue-r2",
+    "anzahl": 2,
+    "vorhanden": false,
+    "dateien": 2
+   },
+   {
+    "anker": "mobbar-r1",
+    "anzahl": 2,
+    "vorhanden": false,
+    "dateien": 2
+   },
+   {
+    "anker": "mobbar-r2",
+    "anzahl": 2,
+    "vorhanden": false,
+    "dateien": 2
+   },
+   {
+    "anker": "nav-r1",
+    "anzahl": 2,
+    "vorhanden": false,
+    "dateien": 2
+   },
+   {
+    "anker": "nav.faden",
+    "anzahl": 2,
+    "vorhanden": true,
+    "dateien": 2
+   },
+   {
+    "anker": "nav.link-kopieren",
+    "anzahl": 2,
+    "vorhanden": true,
+    "dateien": 2
+   },
+   {
+    "anker": "nav-r2",
+    "anzahl": 2,
+    "vorhanden": false,
+    "dateien": 2
+   },
+   {
+    "anker": "nav.tasten",
+    "anzahl": 2,
+    "vorhanden": true,
+    "dateien": 2
+   },
+   {
+    "anker": "schale-suche-treffer",
+    "anzahl": 2,
+    "vorhanden": true,
+    "dateien": 1
+   },
+   {
+    "anker": "ma-tutorial",
+    "anzahl": 2,
+    "vorhanden": true,
+    "dateien": 2
+   },
+   {
+    "anker": "menue-ordnung-schalter",
+    "anzahl": 1,
+    "vorhanden": true,
+    "dateien": 1
+   },
+   {
+    "anker": "nav.favorit",
+    "anzahl": 1,
+    "vorhanden": true,
+    "dateien": 1
+   },
+   {
+    "anker": "nav-fav-zeile",
+    "anzahl": 1,
+    "vorhanden": false,
+    "dateien": 1
+   },
+   {
+    "anker": "menue-tutorial",
+    "anzahl": 1,
+    "vorhanden": true,
+    "dateien": 1
+   },
+   {
+    "anker": "schale-suche-josan",
+    "anzahl": 1,
+    "vorhanden": true,
+    "dateien": 1
+   },
+   {
+    "anker": "nav.faden-schirm",
+    "anzahl": 1,
+    "vorhanden": true,
+    "dateien": 1
+   },
+   {
+    "anker": "nav.faden-zurueck",
+    "anzahl": 1,
+    "vorhanden": true,
+    "dateien": 1
+   },
+   {
+    "anker": "menue-oeffnen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "dateien": 1
+   },
+   {
+    "anker": "mobbar-n",
+    "anzahl": 1,
+    "vorhanden": false,
+    "dateien": 1
+   },
+   {
+    "anker": "ma-tab-chat",
+    "anzahl": 1,
+    "vorhanden": true,
+    "dateien": 1
+   },
+   {
+    "anker": "schale-mobbar",
+    "anzahl": 1,
+    "vorhanden": false,
+    "dateien": 1
+   }
+  ]
+ },
+ "fehlend": [
+  "glocke",
+  "menue-r1",
+  "menue-r2",
+  "mobbar-n",
+  "mobbar-r1",
+  "mobbar-r2",
+  "nav-fav-zeile",
+  "nav-r1",
+  "nav-r2",
+  "schale-mobbar"
+ ],
+ "fehlendDetail": [
+  {
+   "anker": "glocke",
+   "rezepte": [],
+   "lesen": 850,
+   "hinweis": "nom VIRTUEL de la cloche (schirm « glocke ») écrit par scripts/v10/lauf4/kontrollen.mjs ; aucun data-anker=\"glocke\" dans src à 40211a70b ; le lecteur le résout par SCHALE_NAMEN (schirmnamen.mjs:40) vers schale-glocke-knopf / schale-glocke-panel"
+  },
+  {
+   "anker": "menue-r1",
+   "rezepte": [],
+   "lesen": 2,
+   "hinweis": "nom de rang de la sonde u-menue/u-mobbar.schirm.mjs (rezept.familie) ; aucun data-anker de ce nom dans src"
+  },
+  {
+   "anker": "menue-r2",
+   "rezepte": [],
+   "lesen": 2,
+   "hinweis": "nom de rang de la sonde u-menue/u-mobbar.schirm.mjs (rezept.familie) ; aucun data-anker de ce nom dans src"
+  },
+  {
+   "anker": "mobbar-n",
+   "rezepte": [],
+   "lesen": 1,
+   "hinweis": "nom de rang de la sonde u-menue/u-mobbar.schirm.mjs (rezept.familie) ; aucun data-anker de ce nom dans src"
+  },
+  {
+   "anker": "mobbar-r1",
+   "rezepte": [],
+   "lesen": 2,
+   "hinweis": "nom de rang de la sonde u-menue/u-mobbar.schirm.mjs (rezept.familie) ; aucun data-anker de ce nom dans src"
+  },
+  {
+   "anker": "mobbar-r2",
+   "rezepte": [],
+   "lesen": 2,
+   "hinweis": "nom de rang de la sonde u-menue/u-mobbar.schirm.mjs (rezept.familie) ; aucun data-anker de ce nom dans src"
+  },
+  {
+   "anker": "nav-fav-zeile",
+   "rezepte": [],
+   "lesen": 1,
+   "hinweis": "c'est une className (div.nav-fav-zeile, App.jsx:5285), pas un data-anker ; l'ancre la plus proche est menue-favorit-{i}"
+  },
+  {
+   "anker": "nav-r1",
+   "rezepte": [],
+   "lesen": 2,
+   "hinweis": "nom de rang de la sonde u-menue/u-mobbar.schirm.mjs (rezept.familie) ; aucun data-anker de ce nom dans src"
+  },
+  {
+   "anker": "nav-r2",
+   "rezepte": [],
+   "lesen": 2,
+   "hinweis": "nom de rang de la sonde u-menue/u-mobbar.schirm.mjs (rezept.familie) ; aucun data-anker de ce nom dans src"
+  },
+  {
+   "anker": "schale-mobbar",
+   "rezepte": [],
+   "lesen": 1,
+   "hinweis": "présent dans src (data-anker=\"schale-mobbar\", src/modules/schale/components/Mobbar.jsx:42) mais DORMANT : Mobbar.jsx n'est monté nulle part (seul src/__tests__/p3.coque.test.js l'importe) → jamais au DOM à 40211a70b ; la barre rendue s'ancre « mobbar » (App.jsx:6202). Voir les entrées dormant:true de `anker`."
+  }
+ ]
+}

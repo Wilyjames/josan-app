@@ -1,7 +1,7 @@
 // ============================================================
 //  02.10.2026 — WORTLAUT 341 : CE QU'UN HOMME RELÈVE À L'ÉCRAN S'ENREGISTRE.
 //
-//  La question était restée ouverte le 02.10 au matin, et Wilfrid a répondu
+//  La question était restée ouverte le 02.10 au matin, et Proprietaire a répondu
 //  « oui » : le relevé fait par « Entfernung berechnen » ne vivait que dans
 //  l'état du composant, donc le veilleur d'arrière-plan — qui ne lit que des
 //  magasins — ne le voyait JAMAIS. Un homme lisait 78 km sur un dossier que
@@ -65,6 +65,7 @@ describe("Un relevé porte sa source", () => {
     vi.resetModules();
     vi.doMock("../../../lib/geo.js", () => ({
       geocode: async () => point,
+      geocodeMitGrund: async () => ({ punkt: point, grund: null, beantwortet: true }),   // F12d (M1.c-einsatz)
       hav: () => 100,
     }));
     globalThis.fetch = async () => ({ json: async () => ({ routes: [{ distance: 72500 }] }) });
@@ -80,6 +81,7 @@ describe("Un relevé porte sa source", () => {
     vi.resetModules();
     vi.doMock("../../../lib/geo.js", () => ({
       geocode: async () => point,
+      geocodeMitGrund: async () => ({ punkt: point, grund: null, beantwortet: true }),   // F12d (M1.c-einsatz)
       hav: () => 100,
     }));
     globalThis.fetch = async () => { throw new Error("OSRM stumm"); };
@@ -93,7 +95,7 @@ describe("Un relevé porte sa source", () => {
 
   it("une adresse introuvable rend `null` et DIT laquelle — jamais un zéro", async () => {
     vi.resetModules();
-    vi.doMock("../../../lib/geo.js", () => ({ geocode: async () => null, hav: () => 0 }));
+    vi.doMock("../../../lib/geo.js", () => ({ geocode: async () => null, geocodeMitGrund: async () => ({ punkt: null, grund: null, beantwortet: true }), hav: () => 0 }));
     const { holenMitQuelle } = await import("../../einsatzsteuerung/strecke-holen.js");
     const r = await holenMitQuelle({ von: START, nach: ZIEL });
     expect(r.km).toBe(null);

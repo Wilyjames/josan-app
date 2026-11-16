@@ -4,7 +4,7 @@
 // motif d'un refus. Un fichier à lui : un module de composants n'exporte que
 // des composants (rafraîchissement à chaud).
 //
-// 17.10.2026, Wilfrid : « le Leistungsnachweis a 2 possibilités — un qu'on
+// 17.10.2026, Proprietaire : « le Leistungsnachweis a 2 possibilités — un qu'on
 // peut signer sur papier, et un qu'on peut vorbereiten sur l'app et signer
 // digitalement … ce qui compte c'est le LN zugeordnet par le LN-Manager ».
 // Cette lecture passait `klassisch: null` (« sans le flux classique ») : le
@@ -14,18 +14,18 @@
 // Postfach ; trois états partout, `null` tant qu'une source n'est pas lue.
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
+import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";   // K3-SCHALTER-D2 : têtes sous tables
 import { lnRepository } from "./repository.js";
 import { postfachLesen } from "./postfach.js";
 import { kaestenAusWochen } from "./postfachAdapter.js";
 
 export function useLnDossiers(weeks) {
-  const q = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  const q = useQuery(dokumenteListeAbfrage());
   const lnQ = useQuery({ queryKey: ["ln", "state"], queryFn: () => lnRepository.list() });
   const kaesten = useMemo(() => kaestenAusWochen(weeks), [weeks]);
   const lesung = useMemo(() => (q.data === undefined || lnQ.data === undefined ? null
-    : postfachLesen({ dokumente: q.data || [], klassisch: lnQ.data || {}, kaesten })),
-  [q.data, lnQ.data, kaesten]);
+    : postfachLesen({ dokumente: q.data || [], klassisch: lnQ.data || {}, kaesten, weeks })),
+  [q.data, lnQ.data, kaesten, weeks]);
   const fehler = q.error ? String(q.error.message || q.error)
     : lnQ.error ? String(lnQ.error.message || lnQ.error) : "";
   return { lesung, fehler, kaesten };

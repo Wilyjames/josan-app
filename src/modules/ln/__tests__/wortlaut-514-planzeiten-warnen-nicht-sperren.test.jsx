@@ -4,7 +4,7 @@
 //  QUOI FAIRE.
 //
 //  « tjrs presque la meme notification a chaque fois... je ne comprend pas ce
-//  qe ca veut dire » puis « corrige ca blok bcp » (Wilfrid, CEO, 08.10.2026).
+//  qe ca veut dire » puis « corrige ca blok bcp » (Proprietaire, CEO, 08.10.2026).
 //
 //  Trois choses se mesurent, la porte pure ET l'écran rendu :
 //   ① la porte `lnwDarfZumKunden` rend « warnen » avec le compte pour un
@@ -35,7 +35,7 @@ const einsatz = (name, funktion, tag) => ({
   baustelle: "Musterstrecke 514", kunde: "InfraGO", anr: "A-MUSTER-514",
 });
 const EINSAETZE = [einsatz("Zora Musterfall", "150 SA", 0), einsatz("Milo Musterfall", "150 SA", 1)];
-const SD = { mitarbeiter: [{ id: "ma-1", name: "Zora Musterfall", tel: "" }, { id: "ma-2", name: "Milo Musterfall", tel: "" }] };
+const SD = { mitarbeiter: [{ id: "ma-1", name: "Zora Musterfall", tel: "" }, { id: "ma-2", name: "Milo Musterfall", tel: "" }], kundenStammdaten: [{ name: "InfraGO", lnwMitIstzeiten: true }] }; /* 26.10.2026 — la marque « geplant » n'existe que si le Kunde relie son LN à l'Ist (`lnwMitIstzeiten`) ; sans ce réglage les heures du plan SONT celles du LN. */
 const KOPF = { baustelle: "Musterstrecke 514" };
 const dokument = (erstelltAm) => ({
   id: "dok-514", vorlage: "LNW-INFRAGO", version: 1, zustand: "Entwurf", erstelltAm, erstelltVon: "LN Muster",

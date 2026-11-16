@@ -5,18 +5,18 @@
 //    useMeineSchichten(name)  : Schichten du MA via le repository
 //                               planung (étape ① du Stepper).
 // ============================================================
-import { useMemo } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { planungRepository } from "../../data/repositories/planung.js";
+import { planungRepository, wochenLesen } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
-import { clean, gleicherName } from "../../lib/format.js";
-import { kraftstoffRepository } from "./repository.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
-import { sGet } from "../../lib/storage.js";
+import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // Clauses 416 et 419 : l estimation de la semaine lit la matrice des
@@ -24,6 +24,11 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 import { distanzRepository, DISTANZ_QK } from "../einsatzsteuerung/repository.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../unterkunft/repository.js";
 import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
+// Ordre du 24.10 : la Weg-Toleranz s'applique aussi à l'estimation — même
+// règle lue (verbrauchRegeln), jamais un second chiffre.
+import { wegToleranzWert } from "./wegToleranz.js";
+import { wartendMerken, mitWartenden, wartendAbonnieren, wartendVersion } from "./offlineWartend.js";   // BA-05 E2E hors ligne
+import { istOffline } from "./freigabeQuittung.js";
 
 export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
 
@@ -36,13 +41,14 @@ export function useKraftstoff(me) {
     enabled: !!maId,
   });
   const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] };
+  const wartendN = useSyncExternalStore(wartendAbonnieren, wartendVersion, wartendVersion);   // BA-05 : une demande mise en file hors ligne redessine TOUTES les listes
 
   return useMemo(() => {
     const refresh = () =>
       queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
     return {
       laedt: q.isLoading,
-      anfragen: daten.anfragen,
+      anfragen: mitWartenden(maId, daten.anfragen),
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
       // Wortlaut 25.07 (25) : le fil du Tankbeleg doit être lisible ET répondable
@@ -55,14 +61,16 @@ export function useKraftstoff(me) {
         refresh();
         return r;
       },
-      einreichen: async (anfrage) => {
-        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId });
+      einreichen: async (anfrage, opt) => {   // R3.4 : `opt.geschrieben` — l'écran confirme dès l'écriture
+        const offline = istOffline();
+        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId }, mitRelesen(opt, refresh));
+        if (offline) wartendMerken(maId, anfrage);
         refresh();
         return r;
-      },
-      belegEinreichen: async (args) => {
-        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId });
-        refresh();
+      }, korrigieren: async ({ anfrageId, eingabe, akteur }) => { const r = await kraftstoffKorrektur.anfrageKorrigieren({ anfrageId, maId, eingabe, akteur }); refresh(); return r; },   // HOTFIX TANK (C) 13.11 : sa demande offen, sous kraftstoff:anfrage_korrektur
+      belegEinreichen: async (args, opt) => {   // R3.4 : même contrat que `einreichen`
+        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId, geschrieben: mitRelesen(opt, refresh).geschrieben });
+        refresh(); void tankbelegAnforderungSchliessen({ ergebnis: r, transaktionId: args && args.transaktionId });   // décision n° 15 : interrupteur AUS par défaut, best-effort, jamais attendu
         return r;
       },
       // 06.09.2026 · K029 — DÉCISION n°11, ② LA CLOCHE AU FUHRPARK. L'écran
@@ -93,10 +101,10 @@ export function useKraftstoff(me) {
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [maId, maName, q.data, q.isLoading]);
+  }, [maId, maName, q.data, q.isLoading, wartendN]);
 }
 
-export function useFahrzeuge() {
+function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond
   const q = useQuery({
     queryKey: ["kraftstoff", "fahrzeuge"],
     queryFn: () => kraftstoffRepository.fahrzeuge(),
@@ -132,14 +140,17 @@ export function useVerbrauchsWochen({ weeks = [], mitarbeiter = [], preisEurL = 
   const ukFertig = ukQ.isSuccess || ukQ.isError;
   const bereit = !!enabled && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && liste != null;
   const schwelleProzent = regelnQ.data ? regelnQ.data.schwelleProzent : null;
+  // Weg-Toleranz (ordre du 24.10) : `bereit` exige regelnQ.isSuccess, donc la
+  // règle est LUE quand on calcule — jamais un défaut d'écran à sa place.
+  const wegToleranzProzent = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
   const wochen = useMemo(() => {
     if (!bereit) return null;
     const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
     return (weeks || []).filter(Boolean).map((week) => wochenVerbrauch({
       week, mitarbeiter, unterkuenfte, matrix: distQ.data || {}, fahrzeuge: fz.fahrzeuge,
-      preisEurL, anfragen: liste, schwelleProzent,
+      preisEurL, anfragen: liste, schwelleProzent, wegToleranzProzent,
     }));
-  }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent]);
+  }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent, wegToleranzProzent]);
   return {
     // BUGS-947 S150-5 : l echec de la lecture du PARC compte comme les autres.
     // Sans lui, `laedt` restait vrai sans fin et l ecran n avait rien a dire.
@@ -167,7 +178,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
     };
     const aktion = (fn) => async (args) => {
-      const r = await fn({ bearbeiter, ...args });
+      let r; try { r = await fn({ bearbeiter, ...args }); } catch (e) { refresh(); throw e; }   // P063-F1 : après un refus (« bereits bearbeitet »), l'écran relit l'état réel
       refresh();
       return r;
     };
@@ -176,7 +187,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     // profil. Un écran qui cacherait le bouton ne suffit pas : le magasin doit
     // refuser (leçon de S050), et il ne peut refuser que ce qu'il reçoit.
     const revision = (fn) => async (args) => {
-      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
+      let r; try { r = await fn({ bearbeiter, rolle, schreibRechte, ...args }); } catch (e) { refresh(); throw e; }
       refresh();
       return r;
     };
@@ -187,7 +198,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     // quoi décider. Le tableau SCHREIBRECHTE des Stammdaten voyage désormais
     // jusqu'à la porte : le retrait mord sur la session vivante, sans reload.
     const entscheidung = (fn) => async (args) => {
-      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
+      let r; try { r = await fn({ bearbeiter, rolle, schreibRechte, ...args }); } catch (e) { refresh(); throw e; }
       refresh();
       return r;
     };
@@ -198,10 +209,10 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       konten: daten.konten,
       chats: daten.chats,
       refresh,
-      annehmen: entscheidung((a) => kraftstoffRepository.annehmen(a)),
-      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen(a)),
+      annehmen: entscheidung((a) => kraftstoffRepository.annehmen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),   // R3.4 : `geschrieben` voyage dans les arguments ; la relecture part à l'écriture
+      ablehnen: entscheidung((a) => kraftstoffRepository.ablehnen({ ...a, geschrieben: mitRelesen(a, refresh).geschrieben })),
       schreibRechte,
-      // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Wilfrid,
+      // « Wieder öffnen » et « Korrigieren » sur la carte TRANCHÉE (Proprietaire,
       // 04.09) — la porte de retour que le module n'avait pas.
       rolle,
       anfrageWiederOeffnen: revision((a) => kraftstoffRepository.anfrageWiederOeffnen(a)),
@@ -231,11 +242,22 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       bewegungStornieren: revision((a) => kraftstoffRepository.bewegungStornieren(a)),
       belegverlustZuruecknehmen: revision((a) => kraftstoffRepository.belegverlustZuruecknehmen(a)),
       rueckzahlungWiederOeffnen: revision((a) => kraftstoffRepository.rueckzahlungWiederOeffnen(a)),
-      aufrechnungFreischalten: aktion((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
+      // Zug r363.4s — DIE TÜR VERLANGT DAS RECHT, DAS RELAIS LIEFERTE ES NICHT.
+      // `fix/cockpit-k4-k13-aufrechnung-tor` (`d32c6633e`, Cockpit K13.14b) hat
+      // an der Tür `entscheidungsRechtFehler(rolle, schreibRechte)` gesät
+      // (repository.js:2253) ; das Relais hier blieb `aktion`, das NUR
+      // `bearbeiter` weitergibt. Die Tür konnte also nichts ablehnen, weil sie
+      // nichts zu entscheiden bekam — genau die Lücke, die diese Bank sucht.
+      // Sie rührt den LOHN an (sie meldet dem MA die Verrechnung), also trägt
+      // sie `entscheidung` wie die drei anderen Geldentscheide. `...args` steht
+      // im Relais zuletzt : der Aufrufer, der sein `rolle` schon selbst mitgibt
+      // (LeitstandBelege.jsx:584), behält die Hand. Kein neues Recht, kein
+      // Recht gelockert — nur das bestehende kommt jetzt immer an.
+      aufrechnungFreischalten: entscheidung((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
       rueckzahlungen: daten.rueckzahlungen || [],
-      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
+      rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)), rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffAusnahme.rueckzahlungAusnahmeGewaehren(a)),   // KS-04 : la troisième sortie de la créance, servie comme ses sœurs (rôle + surcharge jusqu'au magasin)
       rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).
@@ -250,7 +272,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       belegverlustErfassen: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.belegverlustErfassen(a, akteur, rolle)),
       // Coupure sur salaire (Wortlaut 25.07, 24) : le gestionnaire PROPOSE.
       lohnabzuege: daten.lohnabzuege || [],
-      lohnabzugVorschlagen: aktion((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),
+      lohnabzugVorschlagen: entscheidung((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),   // BA-05 · AB-60 : la porte demande le droit, le relais le porte
       // 04.09.2026 — LA CORBEILLE DU TANKBELEG. Une pièce comptable retirée
       // depuis le Baustellen-Postfach n'est plus détruite : elle attend ici, et
       // elle revient avec un motif. La liste voyage dans le modèle de lecture
@@ -270,7 +292,7 @@ export function useLeitstandBadge(enabled) {
     queryFn: () => kraftstoffRepository.leitstand(),
     enabled: !!enabled,
   });
-  const A = (q.data && q.data.anfragen) || [];
+  const A = (enabled && q.data && q.data.anfragen) || [];
   return A.filter((a) => a.status === "eingereicht"
     || (a.beleg && a.beleg.status === "eingereicht")).length;
 }
@@ -279,14 +301,14 @@ export function useLeitstandBadge(enabled) {
  *  adresse du Kasten > adresse Baustelle des Stammdaten > nom de la Baustelle. */
 export function zielAdresseVon(week, e, sd) {
   return clean(week && week.blocks[e.block] && week.blocks[e.block].addr)
-    || clean(sd && sd.baustellenAdr && sd.baustellenAdr[e.baustelle])
+    || baustellenAdresse(sd && sd.baustellenAdr, e.baustelle)   // K1 30.10 : die Lesefunktion (Name ohne Rücksicht auf NFC/NFD, Groß/klein, Leerzeichen)
     || e.baustelle;
 }
 
 /** Schichten à venir du MA (J-1 inclus), chargées via le repository planung —
  *  le Stepper ① ne dépend pas de l'état legacy. `sd` sert au repli d'adresse. */
 // ============================================================
-//  n°345 (Wortlaut 169, décision de Wilfrid du 26.08) — LE GEL Q15 EST
+//  n°345 (Wortlaut 169, décision de Proprietaire du 26.08) — LE GEL Q15 EST
 //  LEVÉ : « Hans Müller » et « hans müller » sont le MÊME homme, PARTOUT.
 //  La définition locale qui anticipait la bonne réponse disparaît ; ce
 //  module lit l'autorité unique `lib/format.js#gleicherName`, désormais
@@ -298,6 +320,8 @@ export function useMeineSchichten(name, sd) {
   const q = useQuery({
     queryKey: ["kraftstoff", "schichten", name || "?"],
     enabled: !!name,
+    // BA-05 E2E 11.11 : la confirmation vient d'être donnée dans le Plan → chaque ouverture de l'assistant la relit (staleTime global 30 s).
+    refetchOnMount: "always",
     queryFn: async () => {
       const tags = (await planungRepository.listWeeks()) || [];
       // Correctif 24.07 (« le schicht du mitarbeiter n'est pas automatiquement
@@ -320,8 +344,8 @@ export function useMeineSchichten(name, sd) {
       // 14.10.2026 · URGENCE (logic.js, `schichtWochenImFenster`) : seules les
       // semaines de la fenêtre, lues EN PARALLÈLE ; une semaine illisible est
       // ignorée sans emporter les autres.
-      const wochen = await Promise.all(schichtWochenImFenster(tags, ab)
-        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null)));
+      const wochen = await wochenLesen(schichtWochenImFenster(tags, ab), { basis: false }).catch(() => Promise.all(schichtWochenImFenster(tags, ab)   // HOTFIX 15.11 wochenplan-schnell ③ : les semaines de la fenêtre en UN plan_wochen_lesen (+ KV groupé) au lieu d'un plan_woche_lesen par semaine (prod 07:06:05Z : 6 dans la même ms)
+        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null))));   // repli : la lecture groupée a rejeté → semaine par semaine, comme avant ; même contrat (ordre des tags, null pour une semaine illisible) — lignes égales, le fichier est cité par numéro
       for (const week of wochen) {
         if (!week) continue;
         const bstMap = wochenStatus(week, conf, conf2);
@@ -331,7 +355,7 @@ export function useMeineSchichten(name, sd) {
           // vrai pour une Schicht normale/Erfolgreich (contrairement à .zaehlt qui
           // reste vrai pour « Ausfall bezahlt »).
           // Comparaison INSENSIBLE à la casse et aux espaces : « Fabian Nack »
-          // et « fabian  nami » sont la même personne. Une différence de frappe
+          // et « fabian  nack » sont la même personne. Une différence de frappe
           // dans le plan ne doit pas priver le MA de sa demande.
           //
           // n°243 — `wirk.fuel` répond à DEUX questions à la fois, et le Bloc 17
@@ -358,7 +382,7 @@ export function useMeineSchichten(name, sd) {
             // l'étape — la semaine et le bloc du plan, pas seulement un id.
             weekTag: week.tag, block: e.block,
             zielAdresse: zielAdresseVon(week, e, sd),
-            // Ordre de Wilfrid, 23.10 (A3) : le Treffpunkt de la cellule de
+            // Ordre de Proprietaire, 23.10 (A3) : le Treffpunkt de la cellule de
             // plan, lu ici (deja porte par weekEinsaetze), pour que
             // KraftstoffAnfrage.jsx puisse le PROPOSER (treffpunktVorschlag).
             tp: e.tp || "",
@@ -394,14 +418,12 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       liste,
       offen: liste.filter((l) => l.status === "vorgeschlagen"),
       bestaetigen: async (args) => {
-        const r = await kraftstoffRepository.lohnabzugBestaetigen({ bearbeiter, ...args });
-        refresh();
-        return r;
+        // P053-4 : un refus (« bereits bearbeitet ») relit aussi la liste — sinon l'onglet périmé garde ses boutons.
+        try { return await kraftstoffRepository.lohnabzugBestaetigen({ bearbeiter, ...args }); } finally { refresh(); }
       },
       ablehnen: async (args) => {
-        const r = await kraftstoffRepository.lohnabzugAblehnen({ bearbeiter, ...args });
-        refresh();
-        return r;
+        // P053-4 : un refus (« bereits bearbeitet ») relit aussi la liste — sinon l'onglet périmé garde ses boutons.
+        try { return await kraftstoffRepository.lohnabzugAblehnen({ bearbeiter, ...args }); } finally { refresh(); }
       },
       // 04.09.2026 — LA PORTE DE RETOUR DE L'ARGENT RETENU (rang 1 de l'audit).
       // Le bouton vit dans l'écran de la Lohnbuchhaltung (module `lohn`) ; la
@@ -409,11 +431,119 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       // vivent ici, prêts à être appelés en une ligne.
       bestaetigt: liste.filter((l) => l.status === "bestaetigt"),
       stornieren: async (args) => {
-        const r = await kraftstoffRepository.lohnabzugStornieren({ bearbeiter, rolle, ...args });
-        refresh();
-        return r;
+        // P053-4 : un refus (« bereits bearbeitet ») relit aussi la liste — sinon l'onglet périmé garde ses boutons.
+        try { return await kraftstoffRepository.lohnabzugStornieren({ bearbeiter, rolle, ...args }); } finally { refresh(); }
       },
       refresh,
     };
   }, [q.data, q.isLoading, bearbeiter, rolle]);
+}
+
+// ============================================================
+//  HOTFIX-FLOTTE K-PROGNOSE (11.11.2026) — la Wochenprognose et le livre
+//  de la semaine. Les liens de carte des Treffpunkte se résolvent ICI
+//  (kartenlink → point → adresse), les distances hors matrice aussi
+//  (geo.distanceKm) ; la logique pure ne voit que des résultats. En démo,
+//  AUCUN appel externe (V-13) : les liens restent non résolus, le repli
+//  « basis / geschätzt » le dit. Un échec réseau ne bloque rien.
+// ============================================================
+export const WOCHEN_BUCH_QK = ["kraftstoff", "wochenBuch"];
+const KEIN_LINK = Object.freeze({});
+
+export function useWochenBuch({ enabled = true } = {}) {
+  return useQuery({ queryKey: WOCHEN_BUCH_QK, queryFn: () => kraftstoffRepository.wochenBuch(), enabled: !!enabled });
+}
+
+/** Chaque (semaine, bloc, jour) qui porte un trajet : son lieu par LA fonction
+ *  centrale `baustellenOrt` (src/lib/baustellenOrt.js). En démo, aucun chemin
+ *  réseau n'est passé : un Treffpunkt en texte se lit, un lien reste
+ *  « ohne_wege » et le repli (base, puis geschätzt) le dit. */
+async function orteAufloesen(ziele) {
+  const out = {};
+  if (!ziele.length) return out;
+  const { baustellenOrt } = await import("../../lib/baustellenOrt.js");
+  let deps = {};
+  if (!DEMO) {
+    const [geo, kl] = await Promise.all([import("../../lib/geo.js"), import("../../lib/kartenlink.js")]);
+    deps = { adresseAusPunkt: geo.adresseAusPunkt, kurzLinkPunkt: kl.kurzLinkPunkt };
+  }
+  for (const z of ziele) {
+    try { out[z.schluessel] = await baustellenOrt(z.block, z.tag, deps); } catch { /* repli local */ }
+  }
+  return out;
+}
+
+async function distanzenErgaenzen(paare) {
+  const out = {};
+  if (DEMO || !paare.length) return out;
+  const geo = await import("../../lib/geo.js"); try { await geo.distanzenVorladen(paare); } catch { /* le chemin d'avant */ }   // 15.11 lenteur : adresses et routes connues lues en deux lectures groupées, plus 3 par trajet à la file
+  for (const [von, nach] of paare) {
+    try { const km = await geo.distanceKm(von, nach); if (+km > 0) out[kmSchluessel(von, nach)] = +km; } catch { /* nicht berechnet */ }
+  }
+  return out;
+}
+
+function prognosenRechnen(b, zusatzKm) {
+  const out = {};
+  for (const week of b.liste) out[week.tag] = wochenPrognose({ week, mitarbeiter: b.mitarbeiter, unterkuenfte: b.unterkuenfte,
+    matrix: b.matrix || {}, zusatzKm, fahrzeuge: b.fahrzeuge, preisEurL: b.preisEurL, wegToleranzProzent: b.wegToleranzProzent, orte: b.orte });
+  return out;
+}
+
+/** Les prévisions de PLUSIEURS semaines du plan (Treffpunkt résolu) — une
+ *  seule lecture des sources, une seule résolution des liens. Rend
+ *  `{ prognosen: { [weekTag]: prognose } | null, laedt, regeln, fehler }`. */
+export function useWochenPrognosen({ weeks = [], mitarbeiter = [], preisEurL = null, enabled = true } = {}) {
+  const liste = useMemo(() => (weeks || []).filter(Boolean), [weeks]);
+  const an = !!enabled && liste.length > 0;
+  const fz = useFahrzeuge();
+  const distQ = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen(), enabled: an });
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: an });
+  const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln(), enabled: !!enabled });
+  const ziele = useMemo(() => liste.flatMap((w) => zuLoesendeOrte(w)), [liste]);
+  const zielSig = useMemo(() => ziele.map((z) => z.sig).sort(), [ziele]);
+  const linkQ = useQuery({ queryKey: ["kraftstoff", "baustellenOrte", zielSig], queryFn: () => orteAufloesen(ziele),
+    enabled: an, staleTime: 6 * 3600 * 1000, retry: false });
+  const ukFertig = ukQ.isSuccess || ukQ.isError;
+  const basisBereit = an && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && (linkQ.isSuccess || linkQ.isError);
+  const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
+  const orte = linkQ.data || null;
+  const wegToleranzProzent = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
+  const basis = useMemo(() => ({ liste, mitarbeiter, unterkuenfte, matrix: distQ.data, fahrzeuge: fz.fahrzeuge, preisEurL, wegToleranzProzent, orte }),
+  [liste, mitarbeiter, unterkuenfte, distQ.data, fz.fahrzeuge, preisEurL, wegToleranzProzent, orte]);
+  const fehlendePaare = useMemo(() => {
+    if (!basisBereit) return [];
+    const s = new Map();
+    for (const p of Object.values(prognosenRechnen(basis, KEIN_LINK)))
+      for (const f of p.fahrten) if ((f.geschaetzt || f.km == null) && f.ort.quelle !== "geschätzt" && clean(f.von) && clean(f.nach)) s.set(kmSchluessel(f.von, f.nach), [f.von, f.nach]);
+    return [...s.entries()].sort((x, y) => x[0].localeCompare(y[0])).map((e) => e[1]);
+  }, [basisBereit, basis]);
+  const kmQ = useQuery({ queryKey: ["kraftstoff", "prognoseKm", fehlendePaare], queryFn: () => distanzenErgaenzen(fehlendePaare),
+    enabled: basisBereit && fehlendePaare.length > 0, staleTime: 6 * 3600 * 1000, retry: false });
+  const kmFertig = !fehlendePaare.length || kmQ.isSuccess || kmQ.isError;
+  const prognosen = useMemo(() => (basisBereit && kmFertig ? prognosenRechnen(basis, kmQ.data || KEIN_LINK) : null),
+    [basisBereit, kmFertig, basis, kmQ.data]);
+  return { prognosen, laedt: an && !prognosen, regeln: regelnQ.data || null,
+    fehler: distQ.isError || regelnQ.isError || fz.fehler };
+}
+
+/** La prévision d'une semaine du plan, Treffpunkt résolu. */
+export function useWochenPrognose({ week = null, mitarbeiter = [], preisEurL = null, enabled = true } = {}) {
+  const weeks = useMemo(() => (week ? [week] : []), [week]);
+  const r = useWochenPrognosen({ weeks, mitarbeiter, preisEurL, enabled });
+  return { prognose: week && r.prognosen ? r.prognosen[week.tag] || null : null, laedt: r.laedt,
+    regeln: r.regeln, fehler: r.fehler };
+}
+
+const aufrechnungAus = (d) => !!(d && d.aufrechnungFreigeschaltet);
+/** KS-08 · K3-FIX-WAECHTER-SERVER (Audit 10-K3) : l'Aufrechnung du MA est-elle ouverte ?
+ *  La MÊME requête que `useKraftstoff` (même clé, même porte) : aucune lecture de plus. */
+export function useAufrechnungFreigeschaltet(me) {
+  const maId = (me && me.id) || null;
+  const q = useQuery({
+    queryKey: ["kraftstoff", "uebersicht", maId || "?"],
+    queryFn: () => kraftstoffRepository.uebersicht(maId),
+    enabled: !!maId, select: aufrechnungAus,
+  });
+  return !!q.data;
 }

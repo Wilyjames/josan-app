@@ -4,21 +4,21 @@
 //  doit être REMBOURSÉ. Détection automatique depuis le plan + cycle
 //  anfordern (notif kritisch au MA) → zurückgezahlt / aufgerechnet.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
-// 05.09.2026 — DÉCISION n°7 DE WILFRID : l'écart d'un Beleg reste au
+// 05.09.2026 — DÉCISION n°7 DE PROPRIETAIRE : l'écart d'un Beleg reste au
 // Kraftstoff-Konto ET se lit ici. Cas DÉRIVÉS, jamais écrits (voir l'en-tête
 // de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
 // fois le même argent sur le salaire).
-import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen } from "../logic.js";
+import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID : la dette qui part en « fehlendes Geld »
+// 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
 import { frage } from "../../../lib/frage.js";
 // 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
-import RevisionKnopf from "./RevisionKnopf.jsx";
+import RevisionKnopf from "./RevisionKnopf.jsx"; import AusnahmeRegister, { AusnahmeKnopf } from "./RueckzahlungAusnahmen.jsx";   // KS-04 : l'exception du Tankmanager (AUS kraftstoff:rueckzahlung_ausnahme)
 
 export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   durchfuehrungNicht, wer = "", schreibRechte = null }) {
@@ -132,11 +132,11 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(f.anfrage.id); }
   };
-  const erledigen = async (r, art) => {
+  const erledigen = async (r, art, mitLohn = false) => {
     if (busy) return;
     nimm(r.id);
-    try { await lt.rueckzahlungErledigen({ id: r.id, art });
-      toast && toast("✓ " + tt("Rückzahlung verbucht"));
+    try { await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });
+      toast && toast("✓ " + tt(mitLohn ? "Im Lohn dieses Monats abgezogen" : "Rückzahlung verbucht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(r.id); }
   };
@@ -144,7 +144,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   return (
     <div className="kf-lt">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔎</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
           <span className="sec-t">{tt("ERKANNTE FÄLLE — GELD MUSS ZURÜCK")} ({faelle.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant.")}</div>
@@ -159,10 +159,10 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span className="kf-chip orange">{tt(f.grundLabel)}</span>
                 </div>
                 <div className="kf-item-z"><span>🚧 {f.anfrage.zielAdresse || f.anfrage.baustelle || "—"}</span>
-                  <span>📅 {f.anfrage.createdAt ? dateLabel(new Date(f.anfrage.createdAt)) : "—"}</span></div>
+                  <span>📅 {anfrageZeitpunkt(f.anfrage) ? dateLabel(new Date(anfrageZeitpunkt(f.anfrage))) : "—"}</span></div>
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-prim fp-einst-btn" disabled={!!busy}
-                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>
+                  {darfRevidieren && <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
+                    onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}<AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={f.anfrage.id} anfrageId={f.anfrage.id} maName={f.anfrage.name || f.anfrage.maId} betrag={f.betrag} forderungGrund={tt(f.grundLabel)} />
                 </div>
               </div>
             ))}
@@ -171,7 +171,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
       </section>
 
       {/* ============================================================
-          DÉCISION n°7 DE WILFRID (05.09.2026) — L'ÉCART DU BELEG SE LIT ICI
+          DÉCISION n°7 DE PROPRIETAIRE (05.09.2026) — L'ÉCART DU BELEG SE LIT ICI
           AUSSI. Il reste porté au Kraftstoff-Konto (c'est là que l'argent
           vit, et la retenue de salaire s'y sert) ; cette section le MONTRE,
           elle ne le réclame pas une seconde fois. D'où l'absence volontaire
@@ -191,8 +191,8 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
           lisibles sans qu'un seul euro ait à exister.
           ============================================================ */}
       <section className="sec" data-testid="kf-belegdifferenzen">
-        <div className="sec-h"><span className="sec-n">🧾</span>
-          <span className="sec-t">{tt("BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO")} ({offeneDifferenzen.length})</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧾")}</span>
+          <span className="sec-t">{tt("BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO")} ({offeneDifferenzen.length}{differenzen.length !== offeneDifferenzen.length ? ` ${tt("offen")} · ${differenzen.filter((d) => d.status === "ausgeglichen").length} ${tt("ausgeglichen")}${differenzen.some((d) => d.status === "verborgen") ? ` · ${differenzen.filter((d) => d.status === "verborgen").length} ${tt("verborgen")}` : ""}` : ""})</span>{/* AUD-D11-405 (04.11.2026) : « (0) » au-dessus de six différences listées — le titre compte les ouvertes ET dit les soldées */}</div>
         <div className="sec-b">
           <div className="hint">{tt("Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie über den Lohnabzug, damit derselbe Betrag nie zweimal einbehalten wird.")}</div>
           {!differenzen.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Belegdifferenz — kein Beleg liegt unter dem ausgezahlten Betrag.")}</span></div>}
@@ -204,8 +204,8 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span className="grow" />
                   <span className="kf-chip rot">{euro(d.betrag)}</span>
                   <span className="kf-chip grau">{tt(d.grund)}</span>
-                  <span className={"kf-chip " + (d.status === "offen" ? "orange" : "gruen")}>
-                    {tt(d.status === "offen" ? "offen" : "ausgeglichen")}</span>
+                  <span className={"kf-chip " + (d.status === "offen" ? "orange" : d.status === "verborgen" ? "" : "gruen")}>
+                    {tt(d.status === "offen" ? "offen" : d.status === "verborgen" ? "verborgen" : "ausgeglichen")}</span>
                   {d.lohnabzugStatus &&
                     <span className="kf-chip grau">⚖ {tt("Lohnabzug")} · {tt(d.lohnabzugStatus)}</span>}
                 </div>
@@ -224,7 +224,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
       </section>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⏳</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
           <span className="sec-t">{tt("OFFENE RÜCKZAHLUNGEN")} ({offene.length})</span></div>
         <div className="sec-b">
           {!offene.length && <div className="hint">{tt("Keine offene Rückzahlung.")}</div>}
@@ -239,17 +239,17 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span className="kf-chip grau">📅 {dateLabel(new Date(r.createdAt))}</span>
                 </div>
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-ghost sm" disabled={!!busy}
+                  <button className="btn-ghost sm" data-anker="kraftstoff-rueckzahlung-erledigen" data-wert="zurueckgezahlt" data-id={r.id} disabled={!!busy}
                     onClick={() => erledigen(r, tt("zurückgezahlt"))}>✓ {tt("Zurückgezahlt")}</button>
-                  <button className="btn-ghost sm" disabled={!!busy}
-                    onClick={() => erledigen(r, tt("mit Lohn aufgerechnet"))}>⚖ {tt("Mit Lohn aufgerechnet")}</button>
+                  <button className="btn-ghost sm" data-anker="kraftstoff-rueckzahlung-erledigen" data-wert="aufgerechnet" data-id={r.id} disabled={!!busy}
+                    onClick={() => erledigen(r, tt("mit Lohn aufgerechnet"), true)}>⚖ {tt("Mit Lohn aufgerechnet")}</button>
                   {/* BUGS-947 S147-5 : le MEME predicat que la porte du depot —
                       l ecran ne montre pas un bouton qui refusera, et ne cache
                       pas une porte que la maison a ouverte par surcharge. */}
                   {darfFehlendesGeldBuchen(drole, schreibRechte) &&
-                    <button className="btn-ghost sm" disabled={!!busy}
+                    <button className="btn-ghost sm" data-anker="kraftstoff-nicht-zurueckgezahlt" data-id={r.id} disabled={!!busy}
                       title={tt("Bloc 17: nicht zurückgezahlt → fehlendes Geld (Konto, getrennt vom Lohn)")}
-                      onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}
+                      onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}<AusnahmeKnopf lt={lt} drole={drole} busy={busy} nimm={nimm} gib={gib} toast={toast} schluessel={r.id} anfrageId={r.anfrageId} maName={r.maName || r.maId} betrag={r.betrag} forderungGrund={r.grund} />
                 </div>
               </div>
             ))}
@@ -258,7 +258,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
       </section>
 
       {erledigt.length > 0 && <section className="sec">
-        <div className="sec-h"><span className="sec-n">✓</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
           <span className="sec-t">{tt("ERLEDIGTE RÜCKZAHLUNGEN")} ({erledigt.length})</span></div>
         <div className="sec-b"><div className="kf-liste">
           {erledigt.map((r) => (
@@ -289,7 +289,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
             </div>
           ))}
         </div></div>
-      </section>}
+      </section>}<AusnahmeRegister lt={lt} drole={drole} />
     </div>
   );
 }

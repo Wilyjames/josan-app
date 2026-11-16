@@ -1,0 +1,21 @@
+-- =============================================================================
+-- M02 (Audit Welle 2, 26.10.2026) — event_log_partition_anlegen n'est plus
+-- exécutable par authenticated / anon
+-- =============================================================================
+-- Trouvé par le manifeste des droits effectifs (scripts/db-manifest.mjs) :
+-- 20260717000003 voulait cette fonction à service_role seul (« revoke … from
+-- public ; grant … to service_role »). Mais en juillet, les privilèges PAR
+-- DÉFAUT du projet Supabase donnaient EXECUTE à anon et authenticated à toute
+-- fonction neuve — le revoke from public ne les retire pas. Résultat mesuré
+-- sur Staging : exec=authenticated,service_role. Or c'est un SECURITY DEFINER
+-- SANS contrôle d'autorisation qui exécute du DDL (create table … partition
+-- of event_log) : tout compte pouvait créer des partitions pour n'importe quel
+-- mois. Sa sœur event_log_partitionen_vorbereiten a été fermée par A01
+-- (20261026100000) ; celle-ci avait échappé. Aucun appelant client (src/,
+-- functions/) ; les appels internes passent par le propriétaire.
+--
+-- ROLLBACK :
+--   grant execute on function public.event_log_partition_anlegen(date) to authenticated;
+-- =============================================================================
+revoke execute on function public.event_log_partition_anlegen(date) from public, anon, authenticated;
+grant execute on function public.event_log_partition_anlegen(date) to service_role;

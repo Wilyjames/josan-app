@@ -55,7 +55,7 @@ describe("PLAN · A10 — ce que la suppression d'un jour emporte, et ce qu'elle
 
   it("SAIN — la suppression d'un jour previent les personnes confirmees", () => {
     const del = DEL_AUSFUEHREN();
-    // 03.09.2026 — WILFRID TRANCHE (renvoi (b) de la vague 3) : ON PREVIENT
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (renvoi (b) de la vague 3) : ON PREVIENT
     // PAR IDENTIFIANT, PLUS PAR NOM. `meldeEntfernt` prend un 5e argument
     // (`altId`) et `maByName` n'est plus qu'un repli pour les cellules
     // historiques sans `maId`. Le banc epinglait la forme d'AVANT ; il
@@ -156,7 +156,7 @@ describe("PLAN · A10 — ce que la suppression d'un jour emporte, et ce qu'elle
   // decoche le jour. La confirmation nomme les personnes, le jour se vide,
   // et les trois lignes `tag:2` de `b.mat` restent. Deux chemins, le meme
   // orphelin : c'est la marque d'une regle qui n'a pas d'autorite unique.
-  // REPARE le 02.09.2026 — decision de Wilfrid, les 245 : « le materiel du
+  // REPARE le 02.09.2026 — decision de Proprietaire, les 245 : « le materiel du
   // jour desactive part avec lui ». Cela renverse la lecture qui excusait
   // l'oubli (« le materiel est un enfant du KASTEN, `tag` n'est qu'une
   // etiquette libre ») : cet etat reste normal quand un humain le pose, il ne
@@ -181,6 +181,6 @@ describe("PLAN · U0.2 — l'ecran et l'ecriture jugent bien sur le meme context
     expect(SRC).toContain("const tuerKontext=planKontext;");
     // 17.09.2026 : la seconde fonction (Zweitfunktion) part avec la première —
     // même porte, même contexte figé, un argument de plus.
-    expect(SRC).toContain("darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext)");
+    expect(SRC).toMatch(/darfEingeplantWerden\(ma,\{datum:dd,funktion,name,zweitfunktion(,bis)?\},tuerKontext\)/);   // 11.11 P026-1 : la fin de la Nacht (`bis`) part avec elle — même porte, même contexte, un argument de plus (part App : A.u-app2)
   });
 });

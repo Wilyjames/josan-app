@@ -33,8 +33,14 @@ describe("LAUF 4 · K9 · les ancres que l'app porte vraiment", () => {
     // statique l'avait manquée — c'est la réfutation qui a coûté deux de mes
     // sept candidats, et elle est tenue ici pour qu'elle ne se reperde pas.
     expect(ankerImCode("lnb-rechnung-abgleich")).toBe(true);
-    // celles-ci sont au dictionnaire des introuvables du relevé
-    expect(ankerImCode("mitarbeiter-vorschuss")).toBe(false);
+    // celles-ci sont au dictionnaire des introuvables du relevé. 05.11.2026 :
+    // « mitarbeiter-vorschuss » était le témoin, et la pose des ancres l'a
+    // posé (SonstigeAntraegeBereich.jsx) — un témoin sur un nom réel est
+    // l'otage de la prochaine pose : il est pris DANS les introuvables du jour.
+    const tabelle = ankrenImCode();
+    const zeuge = [...tabelle.introuvables].find((n) => !tabelle.ancres.has(n));
+    expect(zeuge, "plus aucun introuvable : la clause ne garderait rien").toBeTruthy();
+    expect(ankerImCode(zeuge)).toBe(false);
     expect(ankerImCode("master-mois-reouvrir")).toBe(false);
     // une ancre bâtie « préfixe + variable » est portée par son préfixe
     expect(ankerImCode("lnb-rechnung-abgleich.m03")).toBe(true);
@@ -42,5 +48,20 @@ describe("LAUF 4 · K9 · les ancres que l'app porte vraiment", () => {
     const vide = { ancres: new Set(), stellen: new Map(), introuvables: new Set(), da: false };
     expect(ankerImCode("quoi-que-ce-soit", vide)).toBe(null);
     expect(ankerImCode("", ankrenImCode())).toBe(null);
+  });
+});
+
+describe("26.11 · la fiche fgVorschlagRepository.speichern vise l'ancre que l'app pose", () => {
+  it("fg.analyse (FgVorschlaege.jsx:251), jamais l'ancien nom fg-analyse, dans les gestes du 26.11", async () => {
+    const { readFileSync } = await import("node:fs");
+    const racine = new URL("../../../", import.meta.url);
+    const jsx = readFileSync(new URL("src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx", racine), "utf8");
+    expect(jsx).toContain('data-anker="fg.analyse"');
+    expect(jsx).not.toContain('data-anker="fg-analyse"');
+    const d = JSON.parse(readFileSync(new URL("docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.kontrolle.json", racine), "utf8"));
+    const g = d.gesten.find((x) => x.id === "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.speichern#kontrolle");
+    const namen = [...(g.lesen || []).map((l) => l.anker), ...((g.rezept && g.rezept.anker) || [])];
+    expect(namen).toContain("fg.analyse");
+    expect(namen).not.toContain("fg-analyse");
   });
 });

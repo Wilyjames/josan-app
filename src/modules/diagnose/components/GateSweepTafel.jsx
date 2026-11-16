@@ -1,12 +1,12 @@
 // ============================================================
 //  GATE SWEEP ET SEITEN-ABDECKUNG — LES DEUX REGISTRES DU CAHIER, À L'ÉCRAN.
 //
-//  POURQUOI CET ÉCRAN EXISTE (ordre de Wilfrid, 11.09.2026). Le cahier V10
+//  POURQUOI CET ÉCRAN EXISTE (ordre de Proprietaire, 11.09.2026). Le cahier V10
 //  nomme deux registres au §16 : le Gate Sweep des portes de repository et
 //  leurs onze contrôles (bloc BF), et la couverture des 191 pages du PDF
 //  d'Abbildung (bloc BE). Tous deux n'existaient que dans une phrase du
 //  cahier : aucun banc ne les produisait, aucun écran ne les montrait, et la
-//  sonde du master rendait BLOCKED en le disant. Wilfrid a tranché : ils
+//  sonde du master rendait BLOCKED en le disant. Proprietaire a tranché : ils
 //  doivent EXISTER et se LIRE À L'ÉCRAN, dans l'app, par le Master.
 //
 //  WORTLAUT 541 (11.10.2026, LAUF 4) : « le test doit retester le gate sweep
@@ -31,7 +31,7 @@
 //
 //  DEUX DOSSIERS « diagnose », ET CE N'EST PAS UNE FAUTE DE FRAPPE : le
 //  MODULE de l'écran vit dans src/modules/diagnose/ ; les REGISTRES, eux,
-//  sont déposés dans src/diagnose/ — le chemin que l'ordre de Wilfrid nomme,
+//  sont déposés dans src/diagnose/ — le chemin que l'ordre de Proprietaire nomme,
 //  et celui que le banc écrit.
 //
 //  AUCUNE ÉCRITURE, AUCUN DROIT DE PLUS : comme <SystemLupe>, ces deux
@@ -46,18 +46,19 @@
 //  quand aucun contrôle n'est choisi. Les colonnes et les filtres du LAUF 4
 //  s'ajoutent APRÈS.
 // ============================================================
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // n°474 (12.10.2026, constat VT2609 n°81) — PAS `tsLabel` ICI. Il omet la
 // date quand le dépôt est du jour même, et « Erzeugt am 10:29 » se lit
-// comme un 29 octobre (Wilfrid l'a lu ainsi, relevé du 13.09 que la
+// comme un 29 octobre (Proprietaire l'a lu ainsi, relevé du 13.09 que la
 // Statistik avait déjà noté dans son coin). `berlinZeit` est l'autorité de
 // la maison pour un horodatage ENTIER : jour, mois, année, heure, fuseau de
 // Berlin, et « — » quand il n'y a rien à lire.
 import { berlinZeit } from "../../../lib/dates.js";
-import GATE from "../../../diagnose/gate-sweep.json";
-import ABDECKUNG from "../../../diagnose/seiten-abdeckung.json";
+// PERF 03.11.2026 : les deux registres (2,7 Mo + 1,8 Mo) ne sont plus dans le JavaScript de l'écran —
+// ils se lisent à la demande (../registerLaden.js) ; tant qu'ils manquent, chaque section le dit.
+import { registerJetzt, useRegister } from "../registerLaden.js";
 import {
   SYMBOL, FOLGEN_REIHE, staendeFuer, codeZustand, gespieltZustand, zellZustand,
   funktionZustand, folgeZustand, toreFiltern, funktionenFiltern, zaehleTore,
@@ -130,12 +131,31 @@ function gespieltText(c) {
     return [fremdText(b.statut), fremdText(b.grund), fremdText(beweisLang(b))].filter(Boolean).join(" · ");
   }
   // Non joué : l'état est déjà dit à côté ; seul un état inconnu ajoute un mot.
+  // 07.11.2026 (K12) — et le registre dit POURQUOI il n'est pas joué
+  // (`warum`, dérivé des preuves) : l'écran le montre, sans changer l'état.
+  if (r.z === "offen" && !r.unbekannt && c && c.warum) return warumText(c.warum);
   return zustandZusatz(r);
 }
 
-function Sec({ n, t, sub, children, kopf }) {
+/** Le motif d'un « nicht gespielt », en une ligne (register-spalten.mjs, warumOffen). */
+function warumText(w) {
+  const tage = Array.isArray(w.tage) && w.tage.length ? ` (${w.tage.join(", ")})` : "";
+  if (w.art === "nicht spielbar") {
+    return [`${tt("nicht spielbar")}: ${fremdText(w.grund)}`, fremdText(beweisLang(w.beweis))].filter(Boolean).join(" · ");
+  }
+  if (w.art === "veraltet") return [tt("Beweis veraltet: die Geste hat sich seither geändert"), fremdText(beweisLang(w.beweis))].filter(Boolean).join(" · ");
+  if (w.art === "kein Geste") return tt("keine Geste des Drehbuchs trägt sie");
+  if (w.art === "wartet") return (w.phase === "F" ? tt("wartet auf Phase F") : tt("Tag noch nicht gespielt")) + tage;
+  if (w.art === "ohne Zeile") {
+    const bsp = Array.isArray(w.beispiele) && w.beispiele.length ? ` · ${w.beispiele.map((x) => fremdText(x)).join(", ")}` : "";
+    return `${w.gesten} ${tt("Gesten ohne Beweiszeile")}${tage}${bsp}`;
+  }
+  return tt("Stand unbekannt");
+}
+
+function Sec({ n, t, sub, children, kopf, anker }) {
   return (
-    <section className="sec">
+    <section className="sec" data-anker={anker || undefined}>
       <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
         {kopf && <span className="sec-act">{kopf}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
@@ -173,7 +193,17 @@ function SpaltenZaehler({ spalte, z, quelle }) {
 // ------------------------------------------------------------
 //  ① GATE SWEEP — les portes et leurs onze contrôles (bloc BF), en trois colonnes.
 // ------------------------------------------------------------
-export function GateSweep({ gate = GATE, start = {} }) {
+/** Le registre pas encore lu : la section garde son titre et dit qu'elle charge. */
+function Laedt({ n, t }) {
+  return <Sec n={n} t={t}><div className="fns">{tt("Register wird geladen …")}</div></Sec>;
+}
+
+export function GateSweep({ gate = registerJetzt().gate, start = {} }) {
+  if (!gate) return <Laedt n="🚪" t="GATE SWEEP · REPOSITORY-TORE" />;
+  return <GateSweepInhalt gate={gate} start={start} />;
+}
+
+function GateSweepInhalt({ gate, start = {} }) {
   const [modul, setModul] = useState(start.modul || "");
   const [kontrolle, setKontrolle] = useState(start.kontrolle || "");
   const [spalte, setSpalte] = useState(start.spalte || "code");
@@ -192,7 +222,7 @@ export function GateSweep({ gate = GATE, start = {} }) {
   const neu = (f) => (e) => { f(e.target.value); setDetail(null); };
 
   return (
-    <Sec n="🚪" t="GATE SWEEP · REPOSITORY-TORE"
+    <Sec anker="gate-sweep" n="🚪" t="GATE SWEEP · REPOSITORY-TORE"
       sub="Alle Tore der Repositories und ihre elf Kontrollen, in drei Spalten: die Code-Lesung des Quelltexts, der Prüfstand des LAUF 4 und der Bildschirm des LAUF 4, jede mit ihrem Beweis. Dieser Bildschirm rechnet nichts, er zeigt nur an."
       kopf={<span className="fns">{tt("Erzeugt am")} {ts(gate.erzeugtAm)}</span>}>
       <div className="kf-item-z">
@@ -334,7 +364,12 @@ function KontrollZellen({ c, k, gruende }) {
 //  ② SEITEN-ABDECKUNG — une ligne par fonction des 191 pages (bloc BE),
 //  avec le banc et l'écran du LAUF 4.
 // ------------------------------------------------------------
-export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
+export function SeitenAbdeckung({ abdeckung = registerJetzt().abdeckung, start = {} }) {
+  if (!abdeckung) return <Laedt n="📘" t="SEITEN-ABDECKUNG · ZWEI QUELLEN" />;
+  return <SeitenAbdeckungInhalt abdeckung={abdeckung} start={start} />;
+}
+
+function SeitenAbdeckungInhalt({ abdeckung, start = {} }) {
   const [profil, setProfil] = useState(start.profil || "");
   const [ergebnis, setErgebnis] = useState(start.ergebnis || "");
   const [spalte, setSpalte] = useState(start.spalte || "banc");
@@ -456,7 +491,7 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
                   <span key={sp} data-spalte={sp} data-stand={r.z}>{SYMBOL[r.z]} {spaltenName(sp)}: {zustandWort(r.z)}
                     <span className="fns"> {r.z === "gruen" ? fremdText(beweisLang(c.beweis))
                       : r.z === "ohne" ? tt("nur lesende Tore")
-                      : r.z === "rot" ? (zustandZusatz(r) || [fremdText(c.beweis.statut) || tt("Status fehlt"), fremdText(beweisLang(c.beweis))].join(" · "))
+                      : r.z === "rot" ? (zustandZusatz(r) || [fremdText((c.beweis || {}).statut) || tt("Status fehlt"), fremdText(beweisLang(c.beweis))].filter(Boolean).join(" · "))
                         : (c && c.fehlt ? `${tt("fehlt")}: ${c.fehlt}` : "")}</span></span>
                 );
               })}
@@ -523,9 +558,10 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
   );
 }
 
-export default function GateSweepTafel() {
+export default function GateSweepTafel() { return <TafelGemerkt />; } const TafelGemerkt = memo(function TafelInhalt() {   // 05.11.2026 · PERF Diagnose : sans prop — la vue Diagnose se redessine à chaque source arrivée (≈ 10 fois à l'ouverture) ; les deux tableaux (memo) ne bougent qu'avec leurs registres
+  const { gate, abdeckung } = useRegister();
   return (<>
-    <GateSweep />
-    <SeitenAbdeckung />
+    <GateSweep gate={gate} />
+    <SeitenAbdeckung abdeckung={abdeckung} />
   </>);
-}
+});

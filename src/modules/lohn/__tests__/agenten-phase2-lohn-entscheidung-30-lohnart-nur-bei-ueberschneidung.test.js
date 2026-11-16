@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  05.09.2026 · DÉCISION 30 — LE NUMÉRO DE LOHNART NE SE DISPUTE QU'ENTRE
 //  RÈGLES EN VIGUEUR LE MÊME JOUR.

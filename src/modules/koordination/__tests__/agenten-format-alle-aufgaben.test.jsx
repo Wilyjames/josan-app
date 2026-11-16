@@ -1,5 +1,5 @@
 // ============================================================
-//  RONDE « FORMATAGE » · 04.09.2026 (18 h 15 / 18 h 20) — WILFRID, écran
+//  RONDE « FORMATAGE » · 04.09.2026 (18 h 15 / 18 h 20) — PROPRIETAIRE, écran
 //  master : « 📋 ALLE AUFGABEN — ALLE ABTEILUNGEN : redesign, c'est
 //  grossier », puis « là où il y a les dates, il y a trop d'espace — c'est
 //  trop large et grossier ».
@@ -108,7 +108,7 @@ const rendre = (props = {}, todos = TODOS) => renderToStaticMarkup(createElement
 describe("ALLE AUFGABEN · l'en-tête de la maison", () => {
   it("icône `.sec-n`, titre `.sec-t`, jeton de compte `.kf-chip`", () => {
     const html = rendre();
-    expect(html).toContain('<span class="sec-n">📋</span>');
+    expect(html).toContain('<span class="sec-n"><span class="sec-ic" aria-hidden="true"><svg class="linien-icon');
     expect(html).toContain('<span class="sec-t">ALLE AUFGABEN — ALLE ABTEILUNGEN</span>');
     // « 2 offen · 1 überfällig » : deux ouvertes (offen + in_arbeit), une en retard.
     expect(html).toMatch(/class="kf-chip rot">2 offen · 1 überfällig</);
@@ -142,7 +142,7 @@ describe("ALLE AUFGABEN · les filtres, étiquetés et serrés", () => {
       "six champs nommés + trois dates = neuf").toBeGreaterThanOrEqual(9);
   });
 
-  it("les six étiquettes de Wilfrid sont VISIBLES (`.lbl`), pas des placeholders", () => {
+  it("les six étiquettes de Proprietaire sont VISIBLES (`.lbl`), pas des placeholders", () => {
     const html = rendre();
     for (const l of ["Abteilung", "Status", "Quelle", "Priorität", "Mitarbeiter", "Suche"]) {
       expect(html, `l'étiquette « ${l} » manque`).toContain(`<span class="lbl">${l}</span>`);
@@ -208,8 +208,8 @@ describe("ALLE AUFGABEN · les quatre tuiles de tête", () => {
     expect(ouverture).toContain('tabindex="0"');
     expect(TERRITOIRE, "la forme unique de la maison, pas un onClick nu")
       .toContain("{...klickbar(() => kpiSchalten(k))}");
-    expect(TERRITOIRE, "aucun filtre inventé : status, prioritaet et fristBis existent déjà")
-      .toMatch(/feld: "status"[\s\S]{0,400}feld: "fristBis"[\s\S]{0,400}feld: "prioritaet"/);
+    expect(TERRITOIRE, "11.11.2026 (mod-koordination 12, TRANCHÉ) : überfällig ne pose plus « Frist bis = heute », il lit `istUeberfaellig` (nurUeberfaellige)")
+      .toMatch(/feld: "status"[\s\S]{0,400}feld: "ueberfaellig"[\s\S]{0,400}feld: "prioritaet"[\s\S]*nurUeberfaellige\(/);
   });
 });
 

@@ -308,7 +308,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
 
         {eich && <div className="hint" data-anker="projektierung-lageplan-massstab">
           {tt("Die Lage im Plan ist nur so genau wie die Eichung. Ein Bildpunkt entspricht etwa")}{" "}<b className="tnum">{`${massstabText} m`}</b>
-          {gerundet && gerundet.schrittM > 1 && <>{" · "}{tt("Kilometer aus dem Bild sind höchstens so genau")}{": "}<span className="tnum">{`${gerundet.schrittM} m`}</span></>}
+          {gerundet && gerundet.schrittM > 1 && <>{" · "}{tt("Kilometer aus dem Bild sind höchstens genau auf")}{" "}<span className="tnum">{`${gerundet.schrittM} m`}</span></>}
         </div>}
         {stand.objekte.some((o) => o.verschoben) && <div className="hint" data-anker="projektierung-lageplan-verschoben">
           {tt("Verschobene Objekte behalten ihren Kilometer: Die Verschiebung ist nur zeichnerisch. Die dünne Linie führt zum wirklichen Ort am Gleis.")}</div>}

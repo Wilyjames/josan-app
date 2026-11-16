@@ -9,19 +9,19 @@
 //  🏠 vit dans l'Einsatztabelle (App.jsx), le bloc « Meine Unterkunft »
 //  chez le Mitarbeiter (sans finances).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { unterkunftSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L3 */ import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { UK_BEREICHE, UK_REITER_LABEL } from "../ukBereiche.js"; import UnterkunftPostfach from "./UnterkunftPostfach.jsx"; import { ukPostfachAn } from "../unterkunftPostfach.js"; import { readFromKarte } from "../../../data/backendFlag.js"; // M2.reste-non-fait 12.11 : Wortlaut 525 Unterkunft-Postfach (collé)
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
-  unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK } from "../repository.js"; import { planFreigaben, sucheSichtbarFuer } from "../planFreigabe.js";
+  unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK, UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY, UNTERKUNFT_REGELN_KEY } from "../repository.js"; import { planFreigaben, sucheSichtbarFuer } from "../planFreigabe.js"; import { ortDesDossiers } from "../planFreigabe.js"; import { mitElBerechtigung } from "../elPrime.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js";
 // 01.10.2026 — `bettFuerBaustelle` remplace `maUnterkunftAm` NU : un lit
 // rattaché à un AUTRE chantier n'est pas un lit ici, et cet écran le prenait
 // pour tel (le dossier sortait en « Unterkunft vorhanden » sans comparaison).
-import { REGELN_STANDARD } from "../logic.js";
+import { REGELN_STANDARD } from "../logic.js"; import { ukSchreibRechte } from "../ukSchreibRechte.js";   /* UK-07 · 14.11.2026 : la surcharge des Stammdaten descend aux onglets (AUS unterkunft:schreibrechte) */
 import { niemandVorOrt } from "../../../lib/woche.js";
 import { gleicherName } from "../../../lib/format.js";
-import { heuteIso } from "../../../lib/dates.js";
+import { heuteIso } from "../../../lib/dates.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";
 // F2 (update 13, Wortlaut 219) : la Schicht de nuit se lit dans l'horaire du
 // plan, et pas ailleurs. La règle est pure, donc le banc la joue telle quelle.
 // WORTLAUT 269 — « le module unterkunft doit être également lié au
@@ -48,15 +48,15 @@ import { faelleAusPlan } from "../pruefung.js";
 // WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
 // lit la demande de carburant (KraftstoffAnfrage).
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
-import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
+import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx"; import UkProbleme from "./UkProbleme.jsx"; import { ukProblemFallAn } from "../problemFall.js"; import { UK_ENTSCHEIDUNG_ROH_QK, ukKandidatenAus, ukEntscheidungenAus } from "../entscheidungRoh.js";   // UK-08 (même ligne : le banc sim5-a15 ⑤ épingle les 362 lignes de ce fichier)   // M1.ba-01 12.11 : Gemeldete Probleme (même ligne : fichier tenu 1:1, sim5-a15)
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
-import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
-import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx";
+import UnterkunftVertraege from "./UnterkunftVertraege.jsx"; import UnterkunftBuchhaltung, { WochenBedarfTafel } from "./UnterkunftBuchhaltung.jsx";
+import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import UnterkunftWoche from "./UnterkunftWoche.jsx"; import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx"; import UnterkunftBedarf, { NeueAnfragen } from "./UnterkunftBedarf.jsx"; /* r363.6 K1-UNTERKUNFT-NAVI : Arbeitssicht Bedarf + Block « Neue Anfragen » */   /* K1 30.10 : KW für KW + zentrales Adressen-Panel */   // EXT-15 : Büro-Personal wohnt nicht auf Montage
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
-  kraftstoffStamm = null }) {
+  kraftstoffStamm = null, stammdaten = null, mutiereStammdaten = null, schreibRechte = null }) { const ukRechte = ukSchreibRechte(schreibRechte);   /* UK-07 (08-B7/B8) : AUS → null, l'onglet juge comme hier */
   // DÉCISION 51 du 01.10.2026 — L'ATTERRISSAGE SE FAIT SUR LA DÉCISION.
   // C'est le premier onglet, c'est l'objet du module, et l'Übersicht se
   // rejoint d'un clic. Une ligne, et le retour en arrière est la même ligne.
@@ -70,20 +70,20 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
     preisEurL: (kraftstoffStamm && kraftstoffStamm.preisEurL) || null,
   };
   // ============================================================
-  //  04.09.2026 · RÈGLE (2) DE WILFRID, audit C-10 — LA PORTE DES ALERTES.
+  //  04.09.2026 · RÈGLE (2) DE PROPRIETAIRE, audit C-10 — LA PORTE DES ALERTES.
   //  L'Übersicht nomme des maisons et des montants ; le cockpit est le seul
   //  qui sache où elles vivent. Il ouvre l'onglet « Unterkünfte » ET dit
   //  LAQUELLE — sans le second, on retombe sur une liste à parcourir.
   // ============================================================
   const [fokusHaus, setFokusHaus] = useState(null);
-  const oeffneHaus = (id) => { setFokusHaus(id); setSeg("haeuser"); };
+  const oeffneHaus = (id) => { setFokusHaus(id); setSeg("haeuser"); };   // SUCHE-MODULE L3 : la recherche ouvre une maison par la MÊME porte (beimZiel, plus bas)
 
   // Les cinq clés du module — invalidées ensemble par le préfixe "unterkunft".
   const qU = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"], queryFn: () => unterkunftZuordnungRepository.liste() });
   const qV = useQuery({ queryKey: ["unterkunft", "vertraege"], queryFn: () => unterkunftVertragRepository.liste() });
   const qZa = useQuery({ queryKey: ["unterkunft", "zahlungen"], queryFn: () => unterkunftZahlungRepository.liste() });
-  const qR = useQuery({ queryKey: ["unterkunft", "regeln"], queryFn: () => unterkunftRegelnRepository.lesen() }); const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() });
+  const qR = useQuery({ queryKey: ["unterkunft", "regeln"], queryFn: () => unterkunftRegelnRepository.lesen() }); const qEnt = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukEntscheidungenAus, queryFn: () => unterkunftEntscheidungRepository.beides() }); const qEl = useQuery({ queryKey: UK_EL_MARKE_QK, queryFn: () => unterkunftElMarkeRepository.liste() });
   const unterkuenfte = useMemo(() => qU.data || [], [qU.data]);
   const zuordnungen = useMemo(() => qZ.data || [], [qZ.data]);
   const vertraege = useMemo(() => qV.data || [], [qV.data]);
@@ -109,8 +109,8 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const fgVorschlaege = useMemo(() => (qFGV.data || []), [qFGV.data]);
   // Concept du 30.09, §3 : « Ajouter manuellement un candidat ». Ils vivent
   // dans la clé des décisions, et rejoignent les cas tirés du plan.
-  const qKand = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
-    queryFn: () => unterkunftEntscheidungRepository.kandidatenListe() });
+  const qKand = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, select: ukKandidatenAus,   // UK-08 : une seule lecture de la clé, partagée avec l'onglet et le veilleur
+    queryFn: () => unterkunftEntscheidungRepository.beides() });
   const kandidaten = useMemo(() => (qKand.data || []).filter((k) => k && !k.entfernt), [qKand.data]);
 
   // ============================================================
@@ -123,7 +123,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   //  (Ce drapeau est distinct de la prop `geladen` de l'Übersicht, qui garde
   //   l'ÉMISSION des avis — n°316 — et compte cinq sources différentes.)
   // ============================================================
-  const alleGeladen = qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess;
+  const suchQuellen = useMemo(() => unterkunftSuchQuellen({ unterkuenfte, zuordnungen, vertraege, oeffnen: (zielSeg, k, hausId) => zuSchirm("unterkunft", k, { extra: { seg: zielSeg, hausId }, aktuelleView: "unterkunft" }) }), [unterkuenfte, zuordnungen, vertraege]);   /* SUCHE-MODULE L3 */ const lese = leseZustand([qU, qZ, qV, qZa, qR]); const alleGeladen = lese.zustand === "bereit"; const ukQuellen = [UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY, UNTERKUNFT_REGELN_KEY]; const lf = useLeseFehler(ukQuellen); const ukErneut = () => Promise.all([quelleNeuLaden(ukQuellen), lese.erneut()]); // W1-j (08-B1): `isSuccess` allein liess das Skelett OHNE ENDE stehen; Fehler → Text und „Erneut versuchen“, offline → letzter Stand
 
   // §6 — qui est planifié où : l'Einsatzplanung nourrit le calcul du besoin.
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
@@ -176,7 +176,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // ============================================================
   //  WORTLAUT 322 — LA PRÜFUNG N'HABITE PLUS CE RENDU.
   //
-  //  Wilfrid : « le prüfung doit se faire tout seul...pas manuellement..en
+  //  Proprietaire : « le prüfung doit se faire tout seul...pas manuellement..en
   //  hintergrund ». Ces cent soixante lignes de calcul pur vivaient ICI, dans
   //  un `useMemo` : elles ne s'exécutaient donc que si quelqu'un OUVRAIT
   //  l'écran. Elles sont passées telles quelles dans `pruefung.js`, pour que
@@ -222,7 +222,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // ============================================================
   //  CE QU'UN HOMME RELÈVE ICI S'ENREGISTRE — Wortlaut 341.
   //
-  //  Wilfrid a répondu « oui » à la question que j'avais laissée ouverte le
+  //  Proprietaire a répondu « oui » à la question que j'avais laissée ouverte le
   //  02.10 : ce relevé ne vivait que dans l'état de ce composant, donc le
   //  veilleur d'arrière-plan — qui ne lit que des magasins — ne le voyait
   //  JAMAIS. Un homme pouvait lire 78 km à l'écran sur un dossier que la
@@ -287,31 +287,31 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
        aussi chez Lohn, Projekte et Statistik ; sans cette poignee, la matiere
        posee ici pour l'Unterkunft repeindrait leurs ecrans. Aucune classe
        existante ne bouge, aucune sonde ne perd sa prise. */
-    <div className="kf-lt stk uk-bereich">
-      <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
+    <div className="kf-lt stk uk-bereich rf-log rf-log-uk" data-uk-zentrale="ja" data-uk-gruppe={bereichVonSeg(UK_BEREICHE, seg, "entscheiden")}><ModulKopf anker="unterkunft" ueber={tt("Unterkunft")} titel="Unterkunft" satz={alleGeladen ? [`${unterkuenfte.length} ${tt(unterkuenfte.length === 1 ? "Unterkunft" : "Unterkünfte")}`, `${zuordnungen.filter((z) => z && !z.beendet).length} ${tt("Zuordnungen")}`, `${vertraege.length} ${tt("Verträge")}`].join(" · ") : tt("Wird geladen …")} kennzahl={alleGeladen ? { wert: faelleMitVerbund.length, label: "Bedarf" } : null} aktionen={[alleGeladen && faelleMitVerbund.length > 0 && { text: `${tt("Bedarf entscheiden")} →`, onClick: () => setSeg("entscheidung"), anker: "unterkunft.kopf-entscheiden" }, { text: tt("Unterkünfte"), art: "ghost", onClick: () => { setFokusHaus(null); setSeg("haeuser"); }, anker: "unterkunft.kopf-haeuser" }]} /><ModulBereiche anker="unterkunft" bereiche={UK_BEREICHE} aktiv={bereichVonSeg(UK_BEREICHE, seg, "entscheiden")} onWahl={(x) => { if (x === "haeuser") setFokusHaus(null); setSeg(x); }} reiterLabel={UK_REITER_LABEL} />{alleGeladen && <NeueAnfragen weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} onOeffnen={() => setSeg("bedarf")} />}
+      <SucheKopf modulId="unterkunft" quellen={suchQuellen} views={["unterkunft"]} view="unterkunft" beimZiel={(z) => { const x = (z && z.extra) || {}; if (x.hausId) oeffneHaus(x.hausId); else if (x.seg) setSeg(x.seg); }} label={tt("Unterkunft durchsuchen")} platzhalter={tt("Unterkunft, Adresse, Baustelle, Eigentümer oder Vertrag suchen")} kurz={tt("Unterkunft durchsuchen")} /><div className="seg2 wide no-print" data-reiter="uk" style={{ marginBottom: 12 }}>
         {/* F2 (update 13, Wortlaut 219) : « Unterkunft-Entscheidung entre dans
             Unterkunft comme premier onglet ». Il est PREMIER ; l'écran
-            d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché où
+            d'arrivée reste l'Übersicht tant que Proprietaire n'a pas tranché où
             l'on atterrit, parce que déplacer un atterrissage sans le dire
             ferait passer un choix pour une conséquence. */}
-        <button className={seg === "entscheidung" ? "on" : ""} data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
-        <button className={seg === "uebersicht" ? "on" : ""} data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
-        <button className={seg === "haeuser" ? "on" : ""} data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
-        <button className={seg === "zuordnungen" ? "on" : ""} data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
-        <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
+        <button className={seg === "entscheidung" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
+        <button className={seg === "uebersicht" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
+        <button className={seg === "haeuser" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
+        <button className={seg === "zuordnungen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
+        <button className={seg === "vertraege" ? "on" : ""} data-gruppe="vertraege" data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button> <button className={seg === "woche" ? "on" : ""} data-gruppe="bestand" data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>📅 {tt("Woche")}</button> <button className={seg === "adressen" ? "on" : ""} data-gruppe="baustellen" data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>📍 {tt("Baustellen-Adressen")}</button> <button className={seg === "bedarf" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-bedarf" onClick={() => setSeg("bedarf")}>🛏 {tt("Bedarf")}</button> {ukPostfachAn(readFromKarte()) && <button className={seg === "postfach" ? "on" : ""} data-gruppe="entscheiden" data-anker="unterkunft.seg-postfach" onClick={() => setSeg("postfach")}>📥 {tt("Postfach")}</button>}{/* K1 30.10 (Inhaber 22:55) : KW für KW + Baustellen-Adressen aus dem Modul ; 1:1 (sim5-a15 ⑤) */}
       </div>
 
-      {!alleGeladen &&
+      {lese.zustand === "fehler" && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Die Unterkünfte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />}{alleGeladen && (lese.veraltet || !!lf) && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Nicht alle Unterkunfts-Daten wurden gelesen — angezeigt wird der zuletzt bekannte Stand.")} />}{lese.zustand === "laedt" &&
         <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />
           <div className="skel skel-z kurz" />
         </div>}
 
-      {alleGeladen && seg === "entscheidung" &&
-        <UnterkunftEntscheidung faelle={faelleMitVerbund} unterkuenfte={unterkuenfte}
+      {seg === "postfach" && ukPostfachAn(readFromKarte()) && <UnterkunftPostfach qZahlungen={qZa} qVertraege={qV} qEntscheidungen={qEnt} unterkuenfte={unterkuenfte} onSeg={setSeg} />/* M2.reste-non-fait : Wortlaut 525, AUS postfach:unterkunft */}{ukProblemFallAn() && <UkProbleme toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte} />}{/* M1.ba-01 12.11 : signalements MA (interrupteur unterkunft:meldung_status) */}{alleGeladen && seg === "entscheidung" &&
+        <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
-          mitarbeiterNamen={(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
+          mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
           baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
           /* Wortlaut 271 : les adresses de BAUSTELLE (jamais un domicile) pour
              dire « près de », le Tank engagé et le plan pour le bilan. */
@@ -321,16 +321,16 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
              tableau vide : sinon la reevaluation dirait « la maison a disparu »
              alors qu elle n a rien lu. */
           zuordnungen={qZ.isSuccess ? zuordnungen : null}
-          kraftstoffWerte={kraftstoffWerte} />}
+          schreibRechte={ukRechte} kraftstoffWerte={kraftstoffWerte} drole={drole} />}
       {alleGeladen && seg === "uebersicht" &&
-        <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
-          vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} sucheAufgaben={sucheSichtbarFuer(drole) && qEnt.isSuccess && Array.isArray(qEnt.data) ? planFreigaben({ entscheidungen: qEnt.data, tt }).aufgaben : []}
+        <UnterkunftUebersicht schreibRechte={ukRechte} unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
+          vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} sucheAufgaben={sucheSichtbarFuer(drole) && qEnt.isSuccess && Array.isArray(qEnt.data) ? planFreigaben({ entscheidungen: qEnt.data, tt, ortVon: (e) => ortDesDossiers(e, { faelle, baustellenAdr }) }).aufgaben : []}
           // n°316 — le garde du n°266 est chez l'APPELANT : lui seul sait si
           // ses sources ont abouti. `isSuccess` et non `!isLoading` : une
           // requête en erreur ne charge plus non plus, et rendrait un balayage
           // sur du vide. `regeln` en fait partie — `vertragWarnTage` décide la
           // fenêtre d'alarme, donc la liste même que le retrait compare.
-          geladen={qU.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess}
+          geladen={qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess}
           /* 05.09.2026 · S98 — l'Übersicht ne faisait que LIRE ; la relance
              168 h s'y répond (`nachfassBestaetigen`). Le geste a besoin de
              qui parle (Verlauf) et sous quel rôle (garde de la porte), et
@@ -342,21 +342,21 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen} vertraege={vertraege}
           zahlungen={zahlungen}
           mitarbeiter={mitarbeiter} baustellen={baustellen} baustellenAdr={baustellenAdr}
-          toast={toast} akteur={akteur} drole={drole}
-          fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} />}
+          toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte}
+          fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} zuVertraegen={() => setSeg("vertraege")} />}
       {alleGeladen && seg === "zuordnungen" &&
         <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege}
           /* 04.09.2026, ronde ABC : la vue « beendete » et sa réouverture
              lisent la même matrice que les deux autres écrans. */
-          regeln={regeln} toast={toast} akteur={akteur} drole={drole} />}
+          regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={ukRechte} />}
       {alleGeladen && seg === "vertraege" &&
         <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege}
           zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}
           /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du
              versé, suppression d'une échéance, réouverture d'un contrat)
              consultent la même matrice que l'écran des maisons. */
-          drole={drole} />}
+          drole={drole} schreibRechte={ukRechte} />}{alleGeladen && seg === "vertraege" && <UnterkunftBuchhaltung unterkuenfte={unterkuenfte} vertraege={vertraege} zahlungen={zahlungen} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />} {alleGeladen && seg === "woche" && <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{seg === "adressen" && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}{alleGeladen && seg === "bedarf" && <WochenBedarfTafel weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{alleGeladen && seg === "bedarf" && <UnterkunftBedarf unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} drole={drole} schreibRechte={ukRechte} akteur={akteur} toast={toast} onHaus={oeffneHaus} onNeu={() => { setFokusHaus(null); setSeg("haeuser"); }} onAdressen={() => setSeg("adressen")} />}
     </div>
   );
 }

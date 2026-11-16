@@ -41,6 +41,7 @@ import { verwaltungRepository, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "../repos
 import { ABSCHLUSS_KEY } from "../../abschluss/repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+import { berlinTag } from "../../../lib/dates.js";
 
 const FREI = "p-a2-ma4";
 const FNAME = "g25-frei-2025.pdf";
@@ -187,7 +188,7 @@ describe("09:25 — la purge : ce que la corbeille ne savait pas faire", () => {
   it("⑤ le mois du RETRAIT est clos → refus, et le mois est NOMMÉ", async () => {
     const { t4 } = await inDenPapierkorb();
     const weg = state().maDokumente.find((d) => d.id === t4.id);
-    monatSchliessen(String(weg.deletedAt).slice(0, 7));
+    monatSchliessen(berlinTag(weg.deletedAt).slice(0, 7));   //  le mois de Berlin du retrait, comme le code (bancs datés)
     await expect(verwaltungRepository.dokumentEndgueltigLoeschen({
       id: t4.id, grund: "Antrag des Mitarbeiters", akteur: VW, drole: "verwaltung" }))
       .rejects.toThrow(/abgeschlossen/);

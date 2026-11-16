@@ -520,9 +520,9 @@
    "eingabe": {
     "geste": "An den Sakra senden",
     "empfaenger": [
-     "M11 Sarah Collins (Sakra B03)"
+     "M11 Mitarbeiter 11 (Sakra B03)"
     ],
-    "sammelverantwortlicher": "M11 Sarah Collins"
+    "sammelverantwortlicher": "M11 Mitarbeiter 11"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -694,12 +694,12 @@
     "schirm": "plan",
     "schritte": [
      {
-      "klick": "einsatzleiter-plan-kasten-nommer"
+      "klick": "kasten-adresse"
      }
     ],
     "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-nommer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 8 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; nommer le chantier et son adresse »",
     "ankerVorschlag": [
-     "einsatzleiter-plan-kasten-nommer"
+     "kasten-adresse"
     ]
    }
   },
@@ -817,7 +817,7 @@
     "WRONG ACTOR"
    ],
    "eingabe": {
-    "antrag": "Vorschuss M09 Mehmet Yıldız, 250 €",
+    "antrag": "Vorschuss M09 Mitarbeiter 9, 250 €",
     "status": "genehmigt",
     "bearbeitetVon": "lohn",
     "basis": {
@@ -900,7 +900,7 @@
     "NOTIFICATION"
    ],
    "eingabe": {
-    "antrag": "Vorschuss M09 Mehmet Yıldız, 250 €",
+    "antrag": "Vorschuss M09 Mitarbeiter 9, 250 €",
     "status": "genehmigt",
     "notiz": "Vorschuss genehmigt, Abzug mit dem Lohn Dezember",
     "bearbeitetVon": "chefin"
@@ -1348,25 +1348,25 @@
     "kasten": "VT2609-B08 Ludwigshafen",
     "zeilen": [
      {
-      "name": "M04 Oliver Grant",
+      "name": "M04 Mitarbeiter 4",
       "funktion": "250 BAE",
       "tage": "04.01 bis 08.01",
       "zeit": "06:00-18:00"
      },
      {
-      "name": "M06 Andrei Popescu",
+      "name": "M06 Mitarbeiter 6",
       "funktion": "250 BAE",
       "tage": "04.01 bis 08.01",
       "zeit": "06:00-18:00"
      },
      {
-      "name": "M09 Mehmet Yıldız",
+      "name": "M09 Mitarbeiter 9",
       "funktion": "250 BAE",
       "tage": "04.01 bis 08.01",
       "zeit": "06:00-18:00"
      },
      {
-      "name": "M10 Tobias Reim",
+      "name": "M10 Mitarbeiter 10",
       "funktion": "200 ARB",
       "tage": "04.01 bis 08.01",
       "zeit": "06:00-18:00"
@@ -1648,7 +1648,7 @@
     "tab": "Sakra-Mappe",
     "dokument": "Leistungsnachweis VT2609-B03 Karlsruhe 01.12 bis 10.12",
     "zone": "Unterschrift Sakra",
-    "person": "M11 Sarah Collins"
+    "person": "M11 Mitarbeiter 11"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2319,7 +2319,8 @@
    ],
    "nach": [
     "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3",
-    "2026-12-11|verwaltung|konto-einladen|M16#woche3"
+    "2026-12-11|verwaltung|konto-einladen|M16#woche3",
+    "2026-12-10|teamleiter|onboarding-aufgabe|M16-dokumente#woche3"
    ],
    "liens": [
     "koordination › verwaltung"
@@ -2459,7 +2460,7 @@
     "AUDIT"
    ],
    "eingabe": {
-    "mitarbeiterName": "Oliver Grant",
+    "mitarbeiterName": "Mitarbeiter 4",
     "baustelle": "VT2609-B08 Ludwigshafen",
     "von": "2027-01-04",
     "bis": "2027-01-08",
@@ -2483,13 +2484,13 @@
      "profil": "unterkunft",
      "schirm": "unterkunft › unterkunft-entscheidung",
      "anker": "unterkunft-entscheidung.fall",
-     "wert": "Oliver Grant · B08 · 04.01 bis 08.01.2027"
+     "wert": "Mitarbeiter 4 · B08 · 04.01 bis 08.01.2027"
     },
     {
      "profil": "verwaltung",
      "schirm": "unterkunft › unterkunft-entscheidung",
      "anker": "unterkunft-entscheidung.fall",
-     "wert": "Oliver Grant"
+     "wert": "Mitarbeiter 4"
     }
    ],
    "deckt": [
@@ -2511,7 +2512,7 @@
     "spielbar": false,
     "motif": "src/modules/unterkunft/components/UnterkunftWaechter.jsx ne porte aucun data-anker ; l inventaire n a pour cet ecran que des regles (ue-r1, ue-r2), qui ne se cliquent pas"
    },
-   "text": "M04 Oliver Grant vient de Francfort, le plus loin des quatre de B08 : l'Unterkunft l'inscrit à la main comme candidat, avec la raison"
+   "text": "M04 Mitarbeiter 4 vient de Francfort, le plus loin des quatre de B08 : l'Unterkunft l'inscrit à la main comme candidat, avec la raison"
   },
   {
    "id": "2026-12-11|lnb|ln-akzeptieren|B03-dezember#woche3",
@@ -2972,7 +2973,7 @@
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "kontrollen": [],
    "eingabe": {
-    "antrag": "Urlaub M05 Lukas Brandt, 21.12 bis 31.12",
+    "antrag": "Urlaub M05 Mitarbeiter 5, 21.12 bis 31.12",
     "status": "genehmigt"
    },
    "erwartet": {
@@ -3061,7 +3062,7 @@
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "kontrollen": [],
    "eingabe": {
-    "antrag": "Urlaub M13 Piotr Zieliński, 21.12 bis 31.12",
+    "antrag": "Urlaub M13 Mitarbeiter 13, 21.12 bis 31.12",
     "status": "genehmigt"
    },
    "erwartet": {
@@ -3170,7 +3171,7 @@
      },
      {
       "was": "MA-VT 2602",
-      "wert": "Fahrer M09 Mehmet Yıldız, inchangé"
+      "wert": "Fahrer M09 Mitarbeiter 9, inchangé"
      },
      {
       "was": "Kosten",
@@ -3194,7 +3195,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "wert": "kein Fahrzeug",
      "konto": "p-vt2609-m11"
     },
@@ -3336,7 +3337,7 @@
    ],
    "eingabe": {
     "fahrzeug": "vt2609-fz-02 MA-VT 2602 Kombi Mannheim",
-    "mitarbeiter": "M09 Mehmet Yıldız",
+    "mitarbeiter": "M09 Mitarbeiter 9",
     "von": "2027-01-04",
     "bis": "2027-01-08",
     "grund": "B08 Ludwigshafen (DB InfraGO · RB Südwest)"
@@ -3362,7 +3363,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "wert": "MA-VT 2602 (2027-01-04 – 2027-01-08)",
      "konto": "p-vt2609-m09"
     },
@@ -3541,7 +3542,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "wert": "MA-VT 2602 ab 04.01.2027",
      "konto": "p-vt2609-m11"
     },
@@ -4919,7 +4920,7 @@
    "eingabe": {
     "ansicht": "Fuhrpark › Auto ↔ Mitarbeiter",
     "fahrzeug": "MA-VT 2602",
-    "mitarbeiter": "M04 Oliver Grant",
+    "mitarbeiter": "M04 Mitarbeiter 4",
     "von": "2027-01-04",
     "bis": "2027-01-08",
     "weg": "appel sous la session Fahrgemeinschaft",
@@ -5716,7 +5717,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unterkunft",
-     "anker": "einsatzleiter-uk-vertraege",
+     "anker": "verwaltung-unterkunft-vertrag",
      "wert": "U03 Dezember bezahlt"
     }
    ],
@@ -5836,7 +5837,7 @@
     "schirm": "koord",
     "schritte": [
      {
-      "klick": "teamleiter-berichte-lesen"
+      "klick": "koordination.koordination.bericht-als-gelesen"
      }
     ],
     "quelle": "fiche BE|teamleiter|teamleiter-berichte-lesen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme"
@@ -6008,7 +6009,7 @@
     "schirm": "rentab",
     "schritte": [
      {
-      "klick": "teamleiter-entscheidung-umsetzen"
+      "klick": "entscheidung.status-weiter"
      }
     ],
     "quelle": "fiche BE|teamleiter|teamleiter-entscheidung-umsetzen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme"

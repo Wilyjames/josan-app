@@ -3,7 +3,7 @@
 //
 //  Périmètre : étendu par écrit à `src/data/repositories/planung.js`
 //  (CONSIGNES-SIM5.md §0 bis, 32711a067, 23.10 à 00 h 46, par délégation de
-//  Wilfrid), pour KASTEN-01 seulement, et après que j'aie refusé de le
+//  Proprietaire), pour KASTEN-01 seulement, et après que j'aie refusé de le
 //  prendre sur une simple relance (f0a35a5da). Vérifié à la source.
 //
 //  LE SIGNALEMENT : l'écran de `unterkunft` est vide alors que les tables
@@ -62,6 +62,7 @@ vi.mock("../../supabase.js", () => ({
 
 import { planungRepository, FLAG_KEY, leseSyncFehler } from "../repositories/planung.js";
 import { packWeek, emptyBlock } from "../../lib/woche.js";
+import { _abgleichFuerBank } from "../quellenRegister.js";   // R3.4 : le rapprochement à la lecture est COUPÉ en production ; ce banc garde la fonction elle-même sous son interrupteur
 
 const TAG = "19.10-25.10.26";
 const MONDAY = new Date(2026, 9, 19).toISOString();
@@ -108,6 +109,11 @@ beforeEach(() => {
 afterEach(() => { err.mockRestore(); delete globalThis.localStorage; });
 
 const schreibenGerufen = () => faux.aufrufe.filter((x) => x.nom === "plan_woche_schreiben");
+
+// R3.4 : ces cas jouent `tabellenAbgleichen` lui-même — interrupteur de banc allumé ;
+// le défaut de production (coupé) est tenu par src/data/__tests__/r34-plan-ohne-read-repair.test.js.
+beforeEach(() => { _abgleichFuerBank("planung", true); });
+afterEach(() => { _abgleichFuerBank("planung", undefined); });
 
 describe("KASTEN-01 · (b) une LECTURE ne doit pas appauvrir les tables — PRIORITÉ", () => {
   it("① 31 blocs dans les tables, 1 dans le KV : la lecture ne les écrase pas", async () => {

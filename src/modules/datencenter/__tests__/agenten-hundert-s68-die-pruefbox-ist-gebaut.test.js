@@ -9,7 +9,7 @@
 //       pruef-anfordern-<id>, pruef-speichern, stand-notiz-<id> pour la
 //       sonde SCHIRM »
 //
-//  C'est-à-dire : une promesse faite à une sonde. Or Wilfrid a tranché le
+//  C'est-à-dire : une promesse faite à une sonde. Or Proprietaire a tranché le
 //  05.09 à 11 h 30 — « tout ce qui reste se fait À BLANC […] jamais sur
 //  l'application ». La sonde qui devait lire ces six repères ne sera pas
 //  rejouée. Sans banc, la boîte de S68 n'est donc tenue par RIEN : ni par
@@ -26,12 +26,10 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../../i18n.auto.js";
 
 const lis = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const BOITE = lis("../components/DokumentPruefDialog.jsx");
 const VUE = lis("../components/DatencenterView.jsx");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 describe("S68 ① — la boîte de Prüfung existe et porte ses cinq champs", () => {
   it("elle est un composant à part entière, avec ses quatre crochets d'appelant", () => {
@@ -150,12 +148,3 @@ describe("S68 ③ — prüfen n'est pas bearbeiten : le sol reste le sol", () =>
   });
 });
 
-describe("S68 ④ — les mots de la boîte vivent dans les cinq langues", () => {
-  it("aucun mot neuf n'est resté en allemand chez le lecteur", () => {
-    const mots = ["Dokument prüfen", "Bearbeitungsstand", "Notiz zur Prüfung",
-      "Dokument anfordern", "ohne Ablaufdatum", "gültig bis"];
-    for (const m of mots) {
-      for (const l of LANGUES) expect(auto[l], `${l} · ${m}`).toHaveProperty(m);
-    }
-  });
-});

@@ -1,0 +1,129 @@
+{
+ "schema": "t15-objet-salarie-v1",
+ "role": "verwaltung",
+ "konto": "p-rolle-verwaltung",
+ "ligne": "S1",
+ "t0_berlin": "2026-10-25T05:45:31.622Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "resultats": [
+  {
+   "vue": "dokumente",
+   "pfad_demande": "/dokumente",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/dokumente",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 154201,
+   "salaries_trouves": [
+    {
+     "id": "M01",
+     "nom": "Alice Muster"
+    },
+    {
+     "id": "M02",
+     "nom": "Benoit Muster"
+    },
+    {
+     "id": "M03",
+     "nom": "Cem Muster"
+    },
+    {
+     "id": "M04",
+     "nom": "Daria Muster"
+    },
+    {
+     "id": "M05",
+     "nom": "Elena Beispiel"
+    }
+   ],
+   "extrait": "🎓 Tutorial PLANUNG 177 › ▾ «personne masquée» 177 Datencenter SMART › ▾ «personne masquée» STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 16 › ▾ Mitteilungen 1 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ Unterkunft FUHRPARK › ▾ «personne masquée» PERSONAL & KOSTEN › ▾ Dokumente & «personne masquée» PSA & «personne masquée». Unterlagen VERWALTUNG 11 › ▾ Stammdaten 11 QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen 🌙 100 % 🔑 Standard ▾ 1 Änderung wartet «personne masquée» & Scheine 🔎 🌙 Deutsch ▾ 🔑 PERSONAL & KOSTEN › Dokumente & Scheine ☆ 🔗 Link kopieren 🚫 WER IST NICHT PLANBAR (117) 👤 «personne masquée» GESPERRT 🔒 «personne masquée» (fehlt) · Bahnarzt-Untersuchung (fehlt) · Aufenthaltstitel und Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt) · Prüfungsschein 100 SI Sicherungsposten (fehlt) · Prüfungsschein 150 SA Sakra (fehlt) · Prüfungsschein 200 HELFER Helfer (fehlt) · Prüfungsschein 250 BAE Bahnerder (fehlt) · Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt) · Prüfungsschein 300 SAS Schaltantragsteller (fehlt) · Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt) · Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt) · Prüfungsschein 375 HIB Hilfsbediener (fehlt) · Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt) · Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt) · SIM5 — Pièce de jeu (exercice S010) (fehlt) — nicht planbar als SI 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 👤 «personne masquée» GESPERRT 🔒 Prüfungsschein 100 SI Sicherungsposten (abgelaufen 19.07.2026) · «personne masquée» (fehlt) · Bahnarzt-Untersuchung (fehlt) · Aufenthaltstitel und Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt) · Prüfungsschein 150 SA Sakra (fehlt) · Prüfungsschein 200 HELFER Helfer (fehlt) · Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt) · Prüfungsschein 300 SAS Schaltantragsteller (fehlt) · Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt) · Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt) · Prüfungsschein 375 HIB Hilfsbediener (fehlt) · Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt) · Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt) · SIM5 — Pièce de jeu (exercice S010) (fehlt) — nicht planbar als SI 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 👤 «personne masquée» GESPERRT 🔒 Aufenthaltstitel und Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt) · Prüfungsschein 150 SA Sakra (fehlt) · Prüfungsschein 200 HELFER Helfer (fehlt) · Prüfungsschein 250 BAE Bahnerder (fehlt) · Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt) · Prüfungsschein 300 SAS Schaltantragsteller (fehlt) · Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt) · Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt) · Prüfungsschein 375 HIB Hilfsbediener (fehlt) · Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt) · Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt) · SIM5 — Pièce de jeu (exercice S010) (fehlt) — nicht planbar als SI 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 👤 «personne masquée» GESPERRT 🔒 Prüfungsschein 100 SI Sicherungsposten (abgelaufen 09.10.2026) · Aufenthaltstitel und Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt) · Prüfungsschein 150 SA Sakra (fehlt) · Prüfungsschein 200 HELFER Helfer (fehlt) · Prüfungsschein 250 BAE Bahnerder (fehlt) · Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt) · Prüfungsschein 300 SAS Schaltantragsteller (fehlt) · Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt) · Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt) · Prüfungsschein 375 HIB Hilfsbediener (fehlt) · Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt) · Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt) · SIM5 — Pièce de jeu (exercice S010) (fehlt) — nicht planbar als SI 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 👤 «personne masquée» GESPERRT 🔒 Bahnarzt-Untersuchung (abgelaufen 10.10.2026) · Aufenthaltstitel und Arbeitserlaubnis (fehlt) · Prüfungsschein (fehlt) · Prüfungsschein 150 SA Sakra (fehlt) · Prüfungsschein 200 HELFER Helfer (fehlt) · Prüfungsschein 250 BAE Bahnerder (fehlt) · Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt) · Prüfungsschein 300 SAS Schaltantragsteller (fehlt) · Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt) · Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt) · Prüfungsschein 375 HIB Hilfsbediener (fehlt) · Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt) · Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt) · SIM5 — Pièce de jeu (exercice S010) (fehlt) — nicht planbar als SI 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfordern 📨 Dokument anfor"
+  },
+  {
+   "vue": "schulungen",
+   "pfad_demande": "/schulungen",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/schulungen",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 3199,
+   "salaries_trouves": [],
+   "extrait": "🎓 Tutorial PLANUNG 177 › ▾ «personne masquée» 177 Datencenter SMART › ▾ «personne masquée» STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 16 › ▾ Mitteilungen 1 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ Unterkunft FUHRPARK › ▾ «personne masquée» PERSONAL & KOSTEN › ▾ Dokumente & «personne masquée» PSA & «personne masquée». Unterlagen VERWALTUNG 11 › ▾ Stammdaten 11 QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen 🌙 100 % 🔑 Standard ▾ 2 Änderungen warten «personne masquée» 99+ 🔎 🌙 Deutsch ▾ 🔑 PERSONAL & KOSTEN › Schulungen ☆ 🔗 Link kopieren 🎓 AUSBILDUNG & SCHULUNGEN (17) 2 KOMMEND ＋ «personne masquée» gesamt: 0,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)davon allgemein: 0,00 € · davon Baustellen: 0,00 € Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. «personne masquée» zählen als UP im Nachweis. THEMA MITARBEITER ZEITRAUM (VON – BIS) STATUS KOSTEN BEZAHLT 🎓 VT2609 BE «personne masquée» 15.12.26 – 16.12.26 GEPLANT 0,00 € · allgemein ✓ BEZAHLT ✎ 🗑 🎓 VT2609 Jahresunterweisung (geplant) «personne masquée» 10.11.26 – 10.11.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 02.10.26 – 02.10.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 02.10.26 – 02.10.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 02.10.26 – 02.10.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 02.10.26 – 02.10.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 02.10.26 – 02.10.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 01.10.26 – 01.10.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 30.09.26 – 30.09.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 30.09.26 – 30.09.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 30.09.26 – 30.09.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 30.09.26 – 30.09.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 30.09.26 – 30.09.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 30.09.26 – 30.09.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 29.09.26 – 29.09.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 29.09.26 – 29.09.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h «personne masquée» 29.09.26 – 29.09.26 VORBEI 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 ⚠ STAGING · TEST"
+  },
+  {
+   "vue": "urlaubverw",
+   "pfad_demande": "/urlaubverw",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/urlaubverw",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 8278,
+   "salaries_trouves": [
+    {
+     "id": "M01",
+     "nom": "Alice Muster"
+    },
+    {
+     "id": "M02",
+     "nom": "Benoit Muster"
+    },
+    {
+     "id": "M03",
+     "nom": "Cem Muster"
+    },
+    {
+     "id": "M04",
+     "nom": "Daria Muster"
+    },
+    {
+     "id": "M05",
+     "nom": "Elena Beispiel"
+    }
+   ],
+   "extrait": "🎓 Tutorial PLANUNG 177 › ▾ «personne masquée» 177 Datencenter SMART › ▾ «personne masquée» STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 16 › ▾ Mitteilungen 1 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ Unterkunft FUHRPARK › ▾ «personne masquée» PERSONAL & KOSTEN › ▾ Dokumente & «personne masquée» PSA & «personne masquée». Unterlagen VERWALTUNG 11 › ▾ Stammdaten 11 QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen 🌙 100 % 🔑 Standard ▾ 2 Änderungen warten «personne masquée» 🔎 🌙 Deutsch ▾ 🔑 PERSONAL & KOSTEN › Urlaub ☆ 🔗 Link kopieren 🏖 URLAUB-VERWALTUNG 📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert. Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, «personne masquée» ▾ Anspruch: — Genommen: 0 Übertrag: — Rest: — Noch kein Urlaubsantrag dieses Mitarbeiters. MITARBEITER ANSPRUCH GENOMMEN ÜBERTRAG REST ÜBERTRAG VERFÄLLT 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 Alice Muster — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 BE-«personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 Benoit Muster — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 28 7 2VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 Cem Muster — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 Daria Muster — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 Elena Beispiel — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 14 6 1VERFALLEN 8 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 «personne masquée»´ane — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.2026 ✎ bearbeiten 🏖 «personne masquée» — 0 0 — 30.03.20"
+  },
+  {
+   "vue": "stamm",
+   "pfad_demande": "/stamm",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/stamm",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 63273,
+   "salaries_trouves": [
+    {
+     "id": "M01",
+     "nom": "Alice Muster"
+    },
+    {
+     "id": "M02",
+     "nom": "Benoit Muster"
+    },
+    {
+     "id": "M03",
+     "nom": "Cem Muster"
+    },
+    {
+     "id": "M04",
+     "nom": "Daria Muster"
+    },
+    {
+     "id": "M05",
+     "nom": "Elena Beispiel"
+    }
+   ],
+   "extrait": "🎓 Tutorial PLANUNG 177 › ▾ «personne masquée» 177 Datencenter SMART › ▾ «personne masquée» STEUERUNG › ▾ Monat & Statistik KOMMUNIKATION 16 › ▾ Mitteilungen 1 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ Unterkunft FUHRPARK › ▾ «personne masquée» PERSONAL & KOSTEN › ▾ Dokumente & «personne masquée» PSA & «personne masquée». Unterlagen VERWALTUNG 11 › ▾ Stammdaten 11 QUALITÄT › ▾ Abweichungen & Maßnahmen PROTOKOLL › ▾ Dokumentation TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen 🌙 100 % 🔑 Standard ▾ 1 Änderung wartet «personne masquée» 99+ 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Stammdaten ☆ 🔗 Link kopieren ⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren · Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle. Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt. € PARAMETER VERBRAUCH L/100 KM VERBRAUCH BUS L/100 KM KRAFTSTOFFPREIS €/L TELEFON CHEFIN (WHATSAPP-BERICHTE) ZIEL-STUNDEN/WOCHE (AUSLASTUNG) 📱 JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. FACEBOOK INSTAGRAM TIKTOK ⏸ PAUSENREGEL — FREI WÄHLBAR «personne masquée»: „ab X «personne masquée» → Y «personne masquée»\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60. ab Std → «personne masquée» × ab Std → «personne masquée» × ab Std → «personne masquée» × ＋ Stufe hinzufügen «personne masquée»: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort. 🤝 KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT «personne masquée» gilt je Kunde, mit welcher Version, welcher Periodizität und welchen Regeln für Ausfallschichten. Ein ungeregelter Kunde wird nicht geraten — er wird gefragt. Kunden ⓘ «personne masquée» LNW-Typ: 11 Für diese Kunden entsteht kein Leistungsnachweis, solange niemand den Typ wählt. «personne masquée» allein entscheidet nichts. DB «personne masquée» KUNDE-NORD (assume) KUNDE-OST (assume) KUNDE-SUED (assume) KUNDE-WEST (assume) «personne masquée» U310 Musterkunde ohne Typ AVG Karlsruhe INFRAGO — LEISTUNGSNACHWEIS DB Bahnbau ZU ERGÄNZEN DB InfraGO · RB Mitte INFRAGO — LEISTUNGSNACHWEIS DB InfraGO · RB Süd INFRAGO — LEISTUNGSNACHWEIS DB InfraGO · RB Südwest INFRAGO — LEISTUNGSNACHWEIS Fwd FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL · HEAG mobilo ANDERES MUSTER DES KUNDEN InfraGo INFRAGO — LEISTUNGSNACHWEIS · KUNDE-MUSTER FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL KUNDE-NORD (assume) ZU ERGÄNZEN KUNDE-OST (assume) ZU ERGÄNZEN KUNDE-SUED (assume) ZU ERGÄNZEN KUNDE-WEST (assume) ZU ERGÄNZEN «personne masquée» ZU ERGÄNZEN «personne masquée» FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL Sonstige ZU ERGÄNZEN Spitzke ZU ERGÄNZEN U310 Musterkunde FWD FWD — TAGESNACHWEIS/-PROTOKOLL PERSONAL U310 Musterkunde ohne Typ ZU ERGÄNZEN VT2609 FSG «personne masquée» FSG — TAGESNACHWEIS/-PROTOKOLL PERSONAL (FSG GMBH) 📋 NACHWEISE — SPERRREGEL FÜR DIE PLANUNG Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt. NUR ABGELAUFENE NACHWEISE SPERREN STANDARD: EINE UNVOLLSTÄNDIGE AKTE HÄLT DEN BETRIEB NICHT AN; NUR EIN ABGELAUFENER NACHWEIS SPERRT. FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN STRENG: OHNE HINTERLEGTEN NACHWEIS KEINE PLANUNG. SPERRT SOFORT ALLE MITARBEITER MIT UNVOLLSTÄNDIGER AKTE. Ein erneuerter Nachweis hebt die Sperre sofort auf — der alte, abgelaufene bleibt im Verlauf, bestraft aber nicht mehr. Vollständig: 8 · Offen: 117 · Aufenthaltstitel und Arbeitserlaubnis (110) 100 SI: 0/94 · 150 SA: 4/53 · 175 SA W: 4/6 · 200 HELFER: 4/6 · 225 ARB W: 3/5 · 250 BAE: 6/59 · 275 MO LF: 3/5 · 300 SAS: 1/22 · 325 BÜP: 4/25 · 350 HBÜP: 1/5 · 375 HIB: 3/25 · 400 ATWS BED: 3/31 · 425 WS HFE: 4/5 · BE-mu5jovug: 0/1 · ohne_funktion: 0/7 MA MITARBEITER (125) NAME STARTPUNKT TELEFON GEBURTSTAG E-MAIL SPRACHE / LANGUAGE URLAUB/J. SAP-NR. SHARE-ID Di., 01.03.1994 📅 DE ▾ Einladen 🔗 × So., 01.01.1995 📅 DE ▾ Einladen 🔗 × Fr., 08.11.1985 📅 DE ▾ Einladen 🔗 × So., 10.02.1991 📅 DE ▾ Einladen 🔗 × Fr., 23.08.1991 📅 DE ▾ Einladen 🔗 × Mo., 13.01.1975 📅 DE ▾ Einladen 🔗 × Di., 26.07.1994 📅 DE ▾ Einladen 🔗 × Datum wählen 📅 DE ▾ ✓ Aktiv 🔗 × Fr., 01.05.1998 📅 DE ▾ Einladen 🔗 × Sa., 01.04.1995 📅 DE ▾ Einladen 🔗 × Sa., 04.11.2006 📅 DE ▾ Einladen 🔗 × Datum wählen 📅 RO ▾ Einladen 🔗 × Di., 04.05.1982 📅 DE ▾ Einladen 🔗 × Mo., 02.04.1973 📅 DE ▾ Einladen 🔗 × Do., 15.12.1983 📅 DE ▾ Einladen 🔗 × Mo., 22.02.1993 📅 DE ▾ Einladen 🔗 × Sa., 03.05.1997 📅 DE ▾ Einladen 🔗 × Di., 28.01.2003 📅 DE ▾ Einladen 🔗 × Datum wählen 📅 DE ▾ Einladen 🔗 × Di., 01.01.2002 📅 DE ▾ Einladen 🔗 × Datum wählen 📅 DE ▾ ✓ Aktiv 🔗 × Sa., 07.09.2002 📅 DE ▾ Einladen 🔗 × So., 28.04.1991 📅 DE ▾ Einladen 🔗 × Do., 02.01.1997 📅 DE ▾ Einladen 🔗 × Datum wählen 📅 TR ▾ Einladen 🔗 × Mi., 06.02.1991 📅 DE ▾ Einladen 🔗 × Datum wählen 📅 FR ▾ Einladen 🔗 × Datum wählen 📅 DE ▾ ✓ Aktiv 🔗 × Mi., 03.01.1979 📅 DE ▾ Einladen 🔗 × Mi., 29.07.1998 📅 DE ▾ Einladen 🔗 × Di., 06.08.2002 📅 DE ▾ Einladen 🔗 × Datum wählen 📅 DE ▾ ✓ Aktiv 🔗 × Datum wählen 📅 DE ▾ Einladen 🔗 × Mo., 07.11.1994 📅 DE ▾ Einladen 🔗 × So., 19.02.1995 📅 DE ▾ Einladen 🔗 × Di., 15.08.1989 📅 DE ▾ Einladen 🔗 × Mo., 03.01.2000 📅 DE ▾ Einladen 🔗 × Do., 10.10.2002 📅 DE ▾ Einladen 🔗 × Datum wählen 📅 DE ▾ ✓ Aktiv 🔗 × Fr., 04.08.2000 📅 DE ▾ Einladen 🔗 × Datum wählen 📅 TR ▾ Einladen 🔗 × Mi., 17.06.1992 📅 DE ▾ Einladen 🔗 × Mo., 09.04.1979 📅 DE ▾ Einladen 🔗 × Mo., 18.09.1995 📅 DE ▾ Einladen 🔗 × Sa., 18.11.1995 📅 DE ▾ Einlade"
+  }
+ ]
+}

@@ -22,16 +22,16 @@ import { clean, euro } from "../../lib/format.js";
 // 05.09.2026 — et l'autorité du TEMPS DE LA MAISON pour ce module : le jour
 // et l'heure de Berlin se lisent là où `abzugFaelligkeit` les lit déjà
 // (logic.js), jamais dans une seconde lecture recopiée ici.
-import { antragOffen, berlinTag, berlinUhr, schichtBenannt } from "./logic.js";
+import { antragOffen, berlinTag, berlinUhr, schichtBenannt } from "./logic.js"; import { STATUS_WORT_ANTRAG } from "../gemeinsam/statusWort.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
-export const ANTRAG_TIMELINE_WORT = {
-  beantragt: "Eingereicht", kollege: "Wartet auf Kollegen", pruefung: "In Prüfung",
-  rueckfrage: "Rückfrage", genehmigt: "Genehmigt", abgelehnt: "Abgelehnt",
-  abgezogen: "Umgesetzt", umgesetzt: "Im Plan getauscht",
+export const ANTRAG_TIMELINE_WORT = {   // T27 (M2 13:00Z) : les mots viennent de LA table statusWort ; ni clé ni mot ne change
+  beantragt: STATUS_WORT_ANTRAG.beantragt, kollege: STATUS_WORT_ANTRAG.kollege, pruefung: STATUS_WORT_ANTRAG.pruefung,
+  rueckfrage: STATUS_WORT_ANTRAG.rueckfrage, genehmigt: STATUS_WORT_ANTRAG.genehmigt, abgelehnt: STATUS_WORT_ANTRAG.abgelehnt,
+  abgezogen: STATUS_WORT_ANTRAG.abgezogen, umgesetzt: STATUS_WORT_ANTRAG.umgesetzt,
   // 03.09.2026 — le mot de la fin non décidée (voir ANTRAG_STATUS, logic.js).
-  entfallen: "Entfallen",
+  entfallen: STATUS_WORT_ANTRAG.entfallen,
 };
 
 /** Le chemin autorisé. « Rückfrage » revient toujours au demandeur, et
@@ -39,7 +39,7 @@ export const ANTRAG_TIMELINE_WORT = {
  *
  *  11.08 — LE SCHICHTTAUSCH GAGNE SES DEUX ÉTAPES MANQUANTES.
  *
- *  Wilfrid : « lorsque c'est accepté, est-ce que ça se change automatiquement
+ *  Proprietaire : « lorsque c'est accepté, est-ce que ça se change automatiquement
  *  dans le tableau ? ou ça émet le Vorschlag et l'Einsatzleiter bestätigt ? »
  *  La réponse mesurée était : **ni l'un ni l'autre**. L'accord changeait un
  *  statut, prévenait le demandeur, et s'arrêtait là — le plan devait être
@@ -153,6 +153,9 @@ export function tauschUmsetzbarFehler(antrag) {
 export function antragTimeline(antrag = {}) {
   const status = clean(antrag.status) || "beantragt";
   const abgelehnt = status === "abgelehnt";
+  // A5 (audit komm, repris par M1.ba-09 11.11) : « entfallen » finit la demande comme un refus — sans lui, toutes les
+  // étapes sortaient « offen » et la carte montrait une demande en attente.
+  const entfallen = status === "entfallen", beendet = abgelehnt || entfallen;
   // 11.08 : le Tausch et le Vorschuss ne finissent pas au même endroit —
   // l'un est écrit dans le PLAN, l'autre coupé du SALAIRE. Chaque timeline
   // ne montre que les étapes qui la concernent, sinon le demandeur attend
@@ -162,7 +165,7 @@ export function antragTimeline(antrag = {}) {
     ? ["beantragt", "kollege", "pruefung", "rueckfrage", "genehmigt", "umgesetzt"]
     : ["beantragt", "pruefung", "rueckfrage", "genehmigt", "abgezogen"];
   const rang = { beantragt: 0, kollege: 1, pruefung: 1, rueckfrage: 1,
-    genehmigt: 2, abgezogen: 3, umgesetzt: 3, abgelehnt: 2 };
+    genehmigt: 2, abgezogen: 3, umgesetzt: 3, abgelehnt: 2, entfallen: 2 };
   const jetzt = rang[status] ?? 0;
   const out = schritte
     // la Rückfrage ne s'affiche que si elle a réellement eu lieu
@@ -173,10 +176,10 @@ export function antragTimeline(antrag = {}) {
     .map((s) => ({ schritt: s, wort: ANTRAG_TIMELINE_WORT[s],
       zustand: s === status ? "aktuell"
         : (rang[s] ?? 9) < jetzt ? "erledigt"
-          : abgelehnt ? "entfaellt" : "offen" }));
-  if (abgelehnt)
+          : beendet ? "entfaellt" : "offen" }));
+  if (beendet)
     out.splice(out.findIndex((x) => x.schritt === "genehmigt"), 0,
-      { schritt: "abgelehnt", wort: ANTRAG_TIMELINE_WORT.abgelehnt, zustand: "aktuell" });
+      { schritt: status, wort: ANTRAG_TIMELINE_WORT[status], zustand: "aktuell" });
   return out;
 }
 
@@ -196,6 +199,10 @@ export function vorschussAbzugFehler({ antrag, monat, schonAbgezogen = [],
   const a = antrag || {};
   if (a.typ !== "vorschuss") return "kein Vorschuss";
 
+  // PR-lohn-c-01 (décision M1 13:10Z) : déjà coupé — le second Lohnbüro (écran
+  // périmé) apprend que c'est FAIT, pas un refus de droit (« nicht genehmigt »).
+  if (a.status === "abgezogen")
+    return `bereits im Lohn ${a.abzugMonat || "?"} abgezogen (${euro(R2(+a.abzugBetrag || +a.betrag || 0))})`;
   // ① jamais sans approbation
   if (a.status !== "genehmigt")
     return `nicht genehmigt (${ANTRAG_TIMELINE_WORT[a.status] || a.status}) — ohne Genehmigung wird nichts abgezogen`;
@@ -279,10 +286,10 @@ export function vorschussRest(antrag, schonAbgezogen = []) {
 // ------------------------------------------------------------
 /** La fenêtre du geste répété.
  *
- *  05.09.2026 — DÉCISION 9 DE WILFRID (ENTSCHEIDUNGEN-26-2026-09-05.md,
+ *  05.09.2026 — DÉCISION 9 DE PROPRIETAIRE (ENTSCHEIDUNGEN-26-2026-09-05.md,
  *  « Fenêtre anti-doublon des Vorschüsse (S10) : UN PAR JOUR »). La borne
  *  posée par défaut le 05.09 valait dix minutes — le double clic et le retry
- *  réseau, rien de plus — et le correcteur de S10 l'avait rendue à Wilfrid
+ *  réseau, rien de plus — et le correcteur de S10 l'avait rendue à Proprietaire
  *  comme une règle d'ARGENT qu'il n'avait pas écrite (10.fix.json, offen ②).
  *  Il a tranché : la même demande (même homme, même montant, même motif,
  *  encore à décider) déposée DANS LA MÊME JOURNÉE est le même besoin.
@@ -386,7 +393,7 @@ export function offenerVorschussAmTag(antraege, neu, jetzt = new Date().toISOStr
  *  premier Vorschuss (montant, heure) se pose à côté par
  *  `vorschussHeuteSchonText` : un gabarit ne se traduit pas. */
 export const VORSCHUSS_HEUTE_SCHON =
-  "Heute läuft schon ein Vorschuss-Antrag — bitte diesen ändern statt einen zweiten zu stellen";
+  "Heute läuft schon ein Vorschuss-Antrag — warte auf die Entscheidung oder schreib der Lohnbuchhaltung";
 
 /** Le refus complet : le mot fixe, puis le premier Vorschuss nommé entre
  *  parenthèses — son montant et son heure de Berlin. La parenthèse survit à
@@ -406,7 +413,7 @@ export function vorschussHeuteSchonText(alt) {
  * Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €, et un
  * versement de **−116,84 €**. Arithmétiquement juste, pratiquement impossible.
  *
- * Décision de Wilfrid : *« refuse la coupe qui dépasse … reporte le reste au
+ * Décision de Proprietaire : *« refuse la coupe qui dépasse … reporte le reste au
  * mois suivant. »* On ne renonce donc à rien — on étale. Le Mitarbeiter doit
  * toujours la somme entière ; simplement, aucun mois ne le met à découvert.
  *

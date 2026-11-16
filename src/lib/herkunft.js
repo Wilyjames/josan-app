@@ -31,7 +31,7 @@ export function herkunft(rec) {
   for (const f of NAMENS_FELDER) {
     const v = rec[f];
     if (leer(v)) continue;
-    if (f === "von" && siehtNachDatumAus(v)) continue; // c'est un début de période
+    if (f === "von" && (siehtNachDatumAus(v) || siehtNachUhrzeitAus(v))) continue; // début de période, ou heure d'une Schicht (n°55, fin de fichier)
     name = String(v).trim();
     break;
   }
@@ -184,3 +184,30 @@ export function herkunftUeberschreibtNachUnten(alt, neu) {
   if (a < 0 || n < 0) return false;
   return n <= a;
 }
+
+// herkunft — garde du n°55 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37).
+// ------------------------------------------------------------
+//  l-revue-b (11.11.2026) · n°55 — `von` A UN TROISIÈME SENS, ET C'ÉTAIT UNE
+//  HEURE.
+//
+//  L'en-tête de ce fichier nomme déjà le piège : « `von` porte DEUX sens selon
+//  le domaine — l'auteur (Tankbeleg, Rechnung) ou le DÉBUT de période (box
+//  LN) ». Il en a un troisième, et c'est le plus répandu de la maison : une
+//  HEURE. Une ligne de Durchführung est bâtie par `{ ...e }` sur l'Einsatz du
+//  plan, et ses `von` / `bis` viennent de `splitUhrzeit(D.uhrzeit)`
+//  (`modules/durchfuehrung/abschluss.js` l.215-221) : « 06:00 ».
+//
+//  MESURÉ (sonde pure sur ce module) : `herkunftText({ von: "06:00", ts: … })`
+//  rend **« 06:00 · 24.07.26 »**, et l'écran du board écrit
+//  « Erfasst von 06:00 · 24.07.26 » (`DurchfuehrungBoard.jsx` l.547). Le cas
+//  normal est couvert — le constat pose `akteur`, qui passe AVANT `von` dans
+//  la liste des alias — mais un constat sans auteur (une fiche d'avant la
+//  règle : « recs écrits avant cette règle : on n'invente rien », trois lignes
+//  plus haut) montrait l'heure du plan comme la personne qui a saisi.
+//
+//  C'est « ein Unbekanntes als Tatsache zeigen » (n°449) : non pas un vide,
+//  mais un FAUX nom, et qui a l'air d'un fait. Une heure n'est pas un nom ;
+//  personne ne s'appelle « 06:00 ». La garde rejoint donc celle de la date :
+//  mêmes trois formes que la maison écrit (« 6:00 », « 06:00 », « 06:00:00 »).
+// ------------------------------------------------------------
+function siehtNachUhrzeitAus(v) { return /^\d{1,2}:\d{2}(:\d{2})?$/.test(String(v).trim()); }

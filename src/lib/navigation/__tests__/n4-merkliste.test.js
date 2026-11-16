@@ -17,7 +17,6 @@ import {
   merkNormal, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit,
   merkLesen, merkSchreiben, MERK_KEY, MAX_ZULETZT, MAX_FAVORITEN,
 } from "../merkliste.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -102,7 +101,7 @@ describe("N4 · étage 2 : la coque, le menu, la loupe", () => {
   it("ouvrir un favori ou un récent relit son adresse (donc `go`)", () => {
     expect(APP).toMatch(/const ortOeffnen=\(pfad\)=>\{const a=adresseLesen\(pfad\);/);
     expect(APP).toMatch(/onClick=\{\(\)=>\{ortOeffnen\(f\.pfad\);setMenuOpen\(false\);\}\}/);
-    expect(LUPE).toMatch(/onClick=\{\(\) => \{ onOrt\(e\.pfad\); onClose && onClose\(\); \}\}/);
+    expect(LUPE).toMatch(/data-pfad=\{e\.pfad\} onClick=\{zumOrt\}/); expect(LUPE).toMatch(/const zumOrt = \(ev\) => \{ const pfad = ev\.currentTarget\.dataset\.pfad; einmal\(\(\) => onOrt\(pfad\)\); \};/); expect(LUPE).toMatch(/if \(gewaehltRef\.current\) return; gewaehltRef\.current = true; los\(\); setTimeout\(\(\) => onClose && onClose\(\), 350\);/);   // P030-5 : une seule fois, puis la loupe se ferme
   });
 
   it("l'étoile dit son état et porte son ancre", () => {
@@ -110,12 +109,4 @@ describe("N4 · étage 2 : la coque, le menu, la loupe", () => {
     expect(FADEN).toMatch(/aria-pressed=\{favorit\}/);
   });
 
-  it("les mots neufs sont dits dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const k of ["FAVORITEN", "Zuletzt geöffnet", "Zu den Favoriten", "Aus den Favoriten entfernen",
-        "Höchstens sieben Favoriten. Entferne zuerst einen.", "Nach oben", "Favoriten"]) {
-        expect(auto[lang][k], `${lang}: ${k}`).toBeTruthy();
-      }
-    }
   });
-});

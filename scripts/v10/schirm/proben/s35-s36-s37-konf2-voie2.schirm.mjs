@@ -1,7 +1,7 @@
 // ============================================================
 //  MESUREUR KONF2 · VOIE 2 — CONFIRMATION A L'ECRAN DE S35 / S36 / S37.
 //
-//  Ordre de Wilfrid (05.09, 19h50) : ne PAS rejouer les scenarios, JUSTE
+//  Ordre de Proprietaire (05.09, 19h50) : ne PAS rejouer les scenarios, JUSTE
 //  confirmer a l'ecran les lignes repariert[] des .fix.json. Cette sonde
 //  construit, POUR CHAQUE LIGNE repariert, la situation MINIMALE qui la
 //  declenche, lit la surface, et consigne la valeur REELLEMENT LUE dans
@@ -86,7 +86,7 @@ async function frageAnnulieren(page) {
 export const probe = {
   nom: "s35-s36-s37-konf2-voie2",
   braucht: "sitzung",
-  origine: "KONF2 voie2 — confirmation a l'ecran des repariert[] de S35/S36/S37 (lot du mesureur, ordre de Wilfrid 19h50 : pas de rejeu de scenario)",
+  origine: "KONF2 voie2 — confirmation a l'ecran des repariert[] de S35/S36/S37 (lot du mesureur, ordre de Proprietaire 19h50 : pas de rejeu de scenario)",
   joue: async (page, o) => {
     const BILD = (n) => `docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/voie2-s3537-${n}.png`;
 
@@ -134,7 +134,7 @@ export const probe = {
       o.ok(rV.ok, `role Verwaltung actif${rV.ok ? "" : ` — ${rV.grund}`}`);
       if (rV.ok) {
         // Recherche du reglage sur les ecrans plausibles, dans l'ordre.
-        const candidats = [["VERWALTUNG", "Dokumente & Scheine"], ["PERSONAL & KOSTEN", "Dokumente & Scheine"], ["VERWALTUNG", "Stammdaten"], ["VERWALTUNG", "Einstellungen"]];
+        const candidats = [["VERWALTUNG", "Dokumente & Befähigungen"], ["PERSONAL & KOSTEN", "Dokumente & Befähigungen"], ["VERWALTUNG", "Stammdaten"], ["VERWALTUNG", "Einstellungen"]];
         let navOk = null;
         for (const [g, e] of candidats) {
           const n = await naviZu(page, o, g, e);
@@ -245,7 +245,7 @@ export const probe = {
     try {
       const rA = await profilWechseln(page, o, "Administrator");
       o.ok(rA.ok, `Administrator actif (retour)${rA.ok ? "" : ` — ${rA.grund}`}`);
-      const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(nav.ok, `Dokumente & Scheine atteint${nav.ok ? "" : ` — ${nav.grund}`}`);
       if (nav.ok) {
         await o.attendre(2200);

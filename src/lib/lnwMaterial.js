@@ -41,14 +41,14 @@
 //      · FWD et FSG : Betriebszeit MFW (h), Einschaltstellen, Handeinschalter,
 //        Baustellenlänge (m), Sh2-Scheiben, Warngeber.
 //      · InfraGO : GSM-R, EG, Sh2 — et RIEN d'autre. Les colonnes WGH et EB
-//        ont ete RETIREES par Wilfrid (clause 238 ③).
+//        ont ete RETIREES par Proprietaire (clause 238 ③).
 //
 //  ④ « GS/SR » N EXISTE PAS. La colonne InfraGO est « GSM-R », le terminal
 //     radio, compte en pieces (clause 233). La question ouverte que la clause
 //     230 portait sur cette colonne est CLOSE.
 //
 //  CE FICHIER PORTE Wortlaut 238 : le catalogue et la table des colonnes sont
-//  le Leistungsnachweis InfraGO tel que Wilfrid l a corrige — WGH et EB hors
+//  le Leistungsnachweis InfraGO tel que Proprietaire l a corrige — WGH et EB hors
 //  colonne, GSM-R jamais dans la remarque, la FA en remarque avec son nombre
 //  et ses metres, SVS et NK laissees vides.
 //
@@ -89,6 +89,8 @@
 //  meme frontiere que `lib/lnwVordruck.js`, et pour la meme raison.
 // ============================================================
 
+import { einheitFamilie } from "../modules/material/materialName.js"; import { lohnSchalterAn, LNW_BIS_2400 } from "./lohn.js";   // D14 L03 (clé AUS)
+
 // ------------------------------------------------------------
 //  LE VOCABULAIRE DU CONTRAT
 // ------------------------------------------------------------
@@ -128,7 +130,7 @@ export const MATERIAL_STATUS = Object.freeze({
 export const MATERIAL_STATI = Object.freeze(Object.values(MATERIAL_STATUS));
 
 /** 07.10.2026 · Wortlaut 419 : les statuts DE LA MAISON, proposés à l'écran à
- *  côté des quatre des manuels. « Nutzung » est le mot de Wilfrid (« plus
+ *  côté des quatre des manuels. « Nutzung » est le mot de Proprietaire (« plus
  *  nutzung ») : le matériel est là et sert, sans montage ni démontage ce
  *  jour-là. Ils s'écrivent dans la remarque comme les autres. */
 export const HAUS_STATI = Object.freeze(["Nutzung"]);
@@ -139,7 +141,7 @@ export const FESTE_STATI = Object.freeze([...MATERIAL_STATI, ...HAUS_STATI]);
 /**
  *  LE STATUT POSE POUR DIRE « PAS DE STATUT ICI ».
  *
- *  01.10.2026, Wilfrid : « laisse sur tout les materiaux..la ou on ne
+ *  01.10.2026, Proprietaire : « laisse sur tout les materiaux..la ou on ne
  *  souhaiterais pas mettre le statut on laissera vide ». La premiere moitie
  *  de la phrase est la regle des manuels, retrouvee. La seconde demandait
  *  quelque chose qui n existait pas : un materiel qui porte une periode
@@ -159,7 +161,7 @@ export const MATERIAL_STATUS_MAX = 40;
 /**
  *  Un statut posé, NORMALISÉ — ou « » quand il n'y a rien à poser.
  *
- *  01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir ajouter
+ *  01.10.2026, Proprietaire : « dans le schicht detail nous devons pouvoir ajouter
  *  nous meme les statuts que nous voulons..pas seulement choisir parmis une
  *  liste predefinie ».
  *
@@ -384,6 +386,7 @@ const objekt = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : nul
  *  n'est pas une quantite : il est refuse, pas rabote. */
 export function zahlVon(v) {
   if (v === true || v === false) return null;
+  if (typeof v === "number") return Number.isFinite(v) && v >= 0 ? v : null;   // K1-KLEIN 30.10 : un VRAI nombre n'est jamais relu comme texte allemand (5.625 → 5625)
   let s = txt(v);
   if (!s) return null;
   // DEFAUTS S071-3, S071-4 et S075-4 — LE POINT DES MILLIERS.
@@ -395,7 +398,7 @@ export function zahlVon(v) {
   //   · sinon, un groupage strict (1.000, 1.234, 1.000.000) → milliers ;
   //   · tout autre point (8.5, 0.1) reste une decimale.
   if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
-  else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  else if (/^-?[1-9]\d{0,2}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");   // audit 11.11 (mod-lib N1) : « 0.125 » reste un huitième (un groupe de milliers ne commence pas par 0 — règle de deZahl)
   const n = Number(s);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
@@ -431,6 +434,17 @@ export function artikelVon(id) {
   return ARTIKEL_KATALOG.find((a) => a.id === s) || null;
 }
 
+/** R35 · 27.10.2026 — L'UNITE PAR SA FAMILLE. Le selecteur du plan ecrit
+ *  « Meter » ; la regle des metres (`faMengen`, `unterschreitungenAmTag`,
+ *  `postenText`) lit « m ». Mesure en production : la Pflichtangabe
+ *  material.meter restait ouverte et le document imprimait « 100 x FA »
+ *  (cent barrieres) pour cent metres. Toute la famille metre de la maison
+ *  (`einheitFamilie`, materialName.js) se lit donc « m » ; une autre unite
+ *  reste telle qu'ecrite. */
+function einheitLesen(e) { const s = txt(e); return s && einheitFamilie(s) === "meter" ? "m" : s; }
+/** K4-FA-METER · l'unite du PLAN ne remplace le catalogue que s'il compte en pieces (FA « st » → « Meter ») ou dans sa famille : « 8 h MFW » ne devient jamais « 8 x MFW ». */
+export const planEinheit = (artikel, e) => { const s = txt(e), k = artikelVon(artikel), f = k && einheitFamilie(k.einheit); return !s || !f || f === "stück" || f === einheitFamilie(s) ? s : ""; };
+
 /** La lecture d'une ligne de commande, sans aucun repli. Rend `null` quand il
  *  n'y a rien a lire — `null` et `[]` ne se confondent pas. */
 export function bestellungLesen(z) {
@@ -442,7 +456,7 @@ export function bestellungLesen(z) {
     artikel,
     menge: zahlVon(o.menge),
     meter: zahlVon(o.meter),
-    einheit: txt(o.einheit) || (kat ? kat.einheit : ""),
+    einheit: einheitLesen(o.einheit) || (kat ? kat.einheit : ""),
     von: tagVon(o.von),
     bis: tagVon(o.bis),
     modus: MATERIAL_MODI.includes(txt(o.modus)) ? txt(o.modus) : "",
@@ -492,7 +506,7 @@ export function faMengen(z, { gemeldet = null, gemeldetMeter = null } = {}) {
 //  LES MATERIELS QUI PORTENT UN STATUT (Wortlaut 262, repris le 01.10).
 // ------------------------------------------------------------
 /**
- *  01.10.2026, Wilfrid : « ce nest que certain materiel qui doivent avoir les
+ *  01.10.2026, Proprietaire : « ce nest que certain materiel qui doivent avoir les
  *  statuts ». Le 30.09 il avait deja nomme lesquels, et ce sont ses mots qui
  *  font la liste, pas une deduction de ma part :
  *
@@ -529,7 +543,7 @@ function woerterVon(x) {
 /**
  *  `fuehrtStatus(bestellungOderName)` : ce materiel porte-t-il un statut ?
  *
- *  Rend `true` pour les six familles nommees par Wilfrid, `false` sinon. Une
+ *  Rend `true` pour les six familles nommees par Proprietaire, `false` sinon. Une
  *  commande entiere, un identifiant ou un nom libre entrent tous les trois :
  *  une ligne du plan porte « ATWS » dans son nom et rien dans l identifiant du
  *  catalogue.
@@ -583,7 +597,7 @@ export function materialStatusAmTag(bestellung, tag) {
     return b.statusProTag[t] === OHNE_STATUS ? null : b.statusProTag[t];
   }
   // 01.10.2026 : ICI, RIEN NE FILTRE, ET C EST UNE DECISION PAYEE AU BANC.
-  // Wilfrid a dit « ce nest que certain materiel qui doivent avoir les
+  // Proprietaire a dit « ce nest que certain materiel qui doivent avoir les
   // statuts », et le Wortlaut 262 nomme lesquels (voir `STATUS_MATERIALIEN`).
   // J ai d abord pose ce filtre ICI, dans le moteur qui ecrit le document.
   // Onze lectures ont rougi, et elles avaient raison : les trois manuels
@@ -592,7 +606,7 @@ export function materialStatusAmTag(bestellung, tag) {
   // Spalte, und alle zusammen mit dem Status in der Bemerkung », et leur
   // exemple porte « 2 x EG, 1 x WGH, Vorhaltung », deux materiels qui ne sont
   // PAS dans les six familles.
-  // La restriction de Wilfrid et les manuels ne disent donc pas la meme chose,
+  // La restriction de Proprietaire et les manuels ne disent donc pas la meme chose,
   // et ce n est pas a moi de trancher un document qui part chez le donneur
   // d ordre. `fuehrtStatus` reste declaree et disponible pour l ECRAN du
   // Schicht-Detail, ou la question est celle du geste a offrir. Le document,
@@ -654,7 +668,7 @@ export function mengeAmTag(bestellt, gemeldet) {
 export function zahlSchreiben(n) {
   const v = zahlVon(n);
   if (v == null) return "";
-  const s = Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100);
+  const s = Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000);   // K1-KLEIN 30.10 : jusqu'a TROIS decimales (5,625 m³), comme `sollText`
   return s.replace(".", ",");
 }
 
@@ -691,7 +705,7 @@ export function mengeUnterschreitung(bestellt, gemeldet) {
   const b = zahlVon(bestellt);
   const g = zahlVon(gemeldet);
   if (b == null || g == null || g >= b) return null;
-  return { bestellt: b, gemeldet: g, fehlt: Math.round((b - g) * 100) / 100 };
+  return { bestellt: b, gemeldet: g, fehlt: Math.round((b - g) * 1000) / 1000 };   // l-revue-c 11.11 : au millième, comme les quantités (N1/N2) — 5,625 − 5,5 = 0,125, pas 0,13
 }
 
 /**
@@ -755,9 +769,9 @@ export function gemeldetTabelle(gemeldet) {
     // donneur d ordre. Deux lignes du meme article sont deux quantites du
     // meme article : elles s additionnent, pour `menge` comme pour `meter`.
     const m = zahlVon(o.menge);
-    if (m != null) mengen.set(artikel, (mengen.get(artikel) || 0) + m);
+    if (m != null) mengen.set(artikel, Math.round(((mengen.get(artikel) || 0) + m) * 1000) / 1000);   // audit 11.11 (mod-lib N2) : au millième, la précision de `zahlSchreiben` — 1,1 + 2,2 = 3,3, pas 3,3000000000000003
     const mt = zahlVon(o.meter);
-    if (mt != null) meter.set(artikel, (meter.get(artikel) || 0) + mt);
+    if (mt != null) meter.set(artikel, Math.round(((meter.get(artikel) || 0) + mt) * 1000) / 1000);
   }
   return { mengen, meter };
 }
@@ -1037,7 +1051,7 @@ export function pauseMinuten(von, bis) {
     const m = /^(\d{1,2}):(\d{2})$/.exec(txt(s));
     if (!m) return null;
     const h = Number(m[1]), mi = Number(m[2]);
-    return (h >= 0 && h <= 23 && mi >= 0 && mi <= 59) ? h * 60 + mi : null;
+    return ((h >= 0 && h <= 23 && mi >= 0 && mi <= 59) || (h === 24 && mi === 0 && lohnSchalterAn(LNW_BIS_2400))) ? h * 60 + mi : null; /* audit-1111 L03 (clé lohn:lnw_bis_2400, AUS) : « 24:00 » = 1440, comme la paie (lohn.js echteUhrzeit) */
   };
   const a = lire(von), b = lire(bis);
   if (a == null || b == null) return null;

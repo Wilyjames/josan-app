@@ -168,7 +168,9 @@ describe("SIM5 · Schulung ① et ④ — l'écran", () => {
 
   it("⑪ LE 1:1 — les fichiers cités par ligne ne bougent toujours pas d'une ligne", () => {
     const n = (p) => lies(p).split("\n").length;
-    expect(n("../repository.js"), "verwaltung/repository.js (2605 citations)").toBe(3901);
+    // T11 (24.10.2026) : +26 lignes, toutes au meme endroit — la neuvieme
+    // branche de l'Austritt (les cloches du partant) et son pourquoi. — GS-0 · D3 (25.10.2026, ef7948fa1, posé au train 19) : +19 lignes, toutes au même endroit (l.2076, `zielErreicht` de urlaubSpeichern) — la garde du double clic qui ne fermait jamais, et son pourquoi. — VW-05 · part 3 (14.11.2026, train 42, l4c-d3 @19d69730c2) : +175 lignes, TOUTES EN FIN DE FICHIER (le journal d'intentions de la cascade de l'Austritt : KASKADE_ART_AUSTRITT, AUSTRITT_ZWEIGE, les quatre gestes et la reprise) ; dans le corps, 16 lignes s'allongent et pas une ne s'insère — les ancres citées de ces bancs sont toutes AU-DESSUS et n'ont pas bougé d'un caractère. Mesure 4122.
+    expect(n("../repository.js"), "verwaltung/repository.js (2605 citations)").toBe(4122);
     expect(n("../logic.js"), "verwaltung/logic.js (85)").toBe(1473);
     expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx (6291)").toBe(3114);
     expect(n("../components/RueckwegKnopf.jsx"), "RueckwegKnopf.jsx (18) — PAS TOUCHÉ").toBe(77);

@@ -41,21 +41,21 @@
         }
       ],
       "mesures": {
-        "s38_verlauf_extrait_large": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 3 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AA Azem Alija BB Bertan Bogazkaya BB Besjan Berisha CH Cemal Hüroglu CT Chris Tekoh DH Daniel Hebinger DE Diffo Eya´ane Lili Nidelle DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami GL Garcia Lontsi GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JJ Jimmy Jervremovic JF Job Franck Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LK Lilzim Krasnici L Lulic MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Mesut Akbas ME Mohamed El-Chafik MY Mohamed Yusuf MA Mustafa Al Baroodi NE Najim El Boutaibi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri RA Reza Ansari",
+        "s38_verlauf_extrait_large": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 3 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Mitarbeiter X AZ Artem Zuentin AA Azem Alija BB Bertil Bornemann BB Besjan Berisha CH Cemal Hüroglu CT Chris Tekoh DH Dorian Hellmann DE Diffo Eya´ane Lili Nidelle DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Fabian Nack GL Garcia Lontsi GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Hazir Aliaj HM Hiruy Mehari HN Honnore Nzoupet Kaptuemen IP Iljas Pirzada IG Ishaq Gran JJ Jimmy Jervremovic JF Job Fabian Njanwouo JM Jojo Marco Taguela Vougmo JK Juri Karavasileiadis Georgios KK Khodr Khodr KA Kolbasar Alparslan LK Lilzim Krasnici L Lulic MA Marc Aurel Tatchim Kamgne MB Mehmet Bozkurt MM Melih Müfettisoglu MA Milan Alder ME Mohamed El-Chafik MY Mohamed Yusuf MA Mustafa Al Baroodi NE Najim El Boutaibi NN Nazarius Ndong Njuhu NC Nietcho Callicles Merlo NM Nour Mieri RA Reza Ansari",
         "s38_verlauf_schreibrecht_ligne_v2": " geändert 👤 System Schreibrecht geändert → Schreibrecht geändert ✎ Diese Eintragung richtigstellen recht-geaendert:bestaetigung 05.09.2026, 21:26 • notifications Mitteilung geändert 👤 System Schreibrecht geändert → Schreibrecht geändert ✎ Diese Eintragung richtigstellen recht-g",
         "s38_teamleiter_etat_actuel": true,
         "s38_datalist_k2manames": [
           "Alain Pierre Nguemnang",
           "Alex Nguefack",
           "Annie Begue",
-          "Antoine Kamdem",
+          "Mitarbeiter X",
           "Artem Zuentin",
           "Azem Alija",
-          "Bertan Bogazkaya",
+          "Bertil Bornemann",
           "Besjan Berisha",
           "Cemal Hüroglu",
           "Chris Tekoh",
-          "Daniel Hebinger",
+          "Dorian Hellmann",
           "Diffo Eya´ane Lili Nidelle",
           "Dino Islamovic",
           "Edem Sleima",
@@ -63,7 +63,7 @@
           "Ephraim Okbai",
           "Fahad Ahmad",
           "Flaubert Patio",
-          "Franck Nami",
+          "Fabian Nack",
           "Garcia Lontsi",
           "Gökhan Boybeyi",
           "Hayreddin Öztürk",
@@ -73,7 +73,7 @@
           "Iljas Pirzada",
           "Ishaq Gran",
           "Jimmy Jervremovic",
-          "Job Franck Njanwouo",
+          "Job Fabian Njanwouo",
           "Jojo Marco Taguela Vougmo",
           "Juri Karavasileiadis Georgios",
           "Khodr Khodr",
@@ -83,7 +83,7 @@
           "Marc Aurel Tatchim Kamgne",
           "Mehmet Bozkurt",
           "Melih Müfettisoglu",
-          "Mesut Akbas",
+          "Milan Alder",
           "Mohamed El-Chafik",
           "Mohamed Yusuf",
           "Mustafa Al Baroodi",
@@ -96,7 +96,7 @@
           "Saad Mohammed",
           "Salim Hamdaoui",
           "Sebastian Piatek",
-          "Teddy Noumsi",
+          "Timon Neuber",
           "Thomas William Bassett",
           "Umut Vedat",
           "Wandji Nkami Marc",
@@ -138,7 +138,7 @@
           "P-MA-06 Ibrahim (Posten, tr)",
           "P-A2-MA1 (Adem Kılıç)",
           "P-A2-MA2 (Grzegorz Wójcik)",
-          "P-A2-MA4 (Daniel Frei)",
+          "P-A2-MA4 (Dorian Frei)",
           "T4-MA-STORNO",
           "T14-MA-B",
           "T14-MA-C",
@@ -249,7 +249,7 @@
           "🔒 Psychologische Untersuchung 👤 AYŞE DEMIR ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Bahnarzt-Untersuchung 👤 TOMASZ WÓJCIK ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Psychologische Untersuchung 👤 TOMASZ WÓJCIK ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
-          "🔒 Bahnarzt-Untersuchung 👤 P-A2-MA4 (DANIEL FREI) 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-A2-MA4 (DORIAN FREI) 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Bahnarzt-Untersuchung 👤 NEUER MITARBEITER 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Bahnarzt-Untersuchung 👤 P-KETTE-S15-K2 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Psychologische Untersuchung 👤 P-KETTE-S15-K2 🔓 Öffnen (protokolliert) 🗑"
@@ -300,7 +300,7 @@
           "🔒 Psychologische Untersuchung 👤 P-KETTE-S15-K2 🔓 Öffnen (protokolliert) 🗑"
         ],
         "s39_v2_verlauf_apres_suppr": {
-          "verlaufApresSuppr": "ge · angezeigt: 150 SAMSTAG · 05.09.2026 · 150 05.09.2026, 21:33 🗂️ Verwaltung Dokument gelöscht 👤 wilfried_r@yahoo.fr · Administrator — → — ✎ Diese Eintragung richtigstellen mitarbeiterId: jtoy2io · typId: 4053b387-34d7-4f17-868d-1bb8a5a094f3 · kategorie: medizinisch · #8ca8e9c2 05.09.2026, 21:28 • stammdaten Mitarbeiter entfernt 👤 wi",
+          "verlaufApresSuppr": "ge · angezeigt: 150 SAMSTAG · 05.09.2026 · 150 05.09.2026, 21:33 🗂️ Verwaltung Dokument gelöscht 👤 ma-4@example.invalid · Administrator — → — ✎ Diese Eintragung richtigstellen mitarbeiterId: jtoy2io · typId: 4053b387-34d7-4f17-868d-1bb8a5a094f3 · kategorie: medizinisch · #8ca8e9c2 05.09.2026, 21:28 • stammdaten Mitarbeiter entfernt 👤 wi",
           "acteurLu": false
         },
         "s39_v2_archive_ouverte": {
@@ -308,7 +308,7 @@
         },
         "s39_v2_clic_purge": {
           "ok": false,
-          "motif": "ligne archivee Daniel Frei introuvable"
+          "motif": "ligne archivee Dorian Frei introuvable"
         },
         "s39_v2_reponse_purge": null,
         "s39_v2_verlauf_apres_purge": {
@@ -318,11 +318,11 @@
         },
         "akte_s39_suivi": [
           {
-            "akt": "SUIVI SEMIS — un document Daniel Frei actif existait DEJA (semis anterieur d'aujourd'hui, reutilise)",
+            "akt": "SUIVI SEMIS — un document Dorian Frei actif existait DEJA (semis anterieur d'aujourd'hui, reutilise)",
             "bildschirm": "Medizin. Unterlagen",
             "knopf": "n/a — deja present",
-            "gelesen": "document actif Daniel Frei present: true",
-            "verdikt": "VERT — un document medical actif pour Daniel Frei est present, exploitable pour les lignes 1/2/3"
+            "gelesen": "document actif Dorian Frei present: true",
+            "verdikt": "VERT — un document medical actif pour Dorian Frei est present, exploitable pour les lignes 1/2/3"
           },
           {
             "akt": "Ligne 4 (fname a la saisie) — non testable ce passage : le document actif est un residu d'un semis anterieur (upload deja fait par une autre voie), pas un upload frais de cette sonde",
@@ -332,23 +332,23 @@
             "verdikt": "kein Bildschirm — pas de geste de saisie frais a observer cette passe (precondition deja consommee par une autre voie)"
           },
           {
-            "akt": "SUIVI — retour explicite sur Medizin. Unterlagen, clic 🗑 sur Daniel Frei, LÖSCHEN, OK — retrait REEL ; puis Verlauf",
+            "akt": "SUIVI — retour explicite sur Medizin. Unterlagen, clic 🗑 sur Dorian Frei, LÖSCHEN, OK — retrait REEL ; puis Verlauf",
             "bildschirm": "Medizin. Unterlagen → boite → Verlauf",
             "knopf": "🗑({\"ok\":true}) → LÖSCHEN → OK({\"ok\":true})",
-            "gelesen": "retire de la liste active: true ; Verlauf: \"ge · angezeigt: 150 SAMSTAG · 05.09.2026 · 150 05.09.2026, 21:33 🗂️ Verwaltung Dokument gelöscht 👤 wilfried_r@yahoo.fr · Administrator — → — ✎ Diese Eintragung richtigstellen mitarbeiterId: jtoy2io · typId: 4053b387-34d7-4f17-868d-1bb8a5a094f3 · kategorie: medizinisch · #8ca8e9c2 05.09.2026, 21:28 • stammdaten Mitarbeiter entfernt 👤 wi\" ; acteur nomme: false",
+            "gelesen": "retire de la liste active: true ; Verlauf: \"ge · angezeigt: 150 SAMSTAG · 05.09.2026 · 150 05.09.2026, 21:33 🗂️ Verwaltung Dokument gelöscht 👤 ma-4@example.invalid · Administrator — → — ✎ Diese Eintragung richtigstellen mitarbeiterId: jtoy2io · typId: 4053b387-34d7-4f17-868d-1bb8a5a094f3 · kategorie: medizinisch · #8ca8e9c2 05.09.2026, 21:28 • stammdaten Mitarbeiter entfernt 👤 wi\" ; acteur nomme: false",
             "verdikt": "ROUGE — retrait non confirme ou acteur non nomme au Verlauf"
           },
           {
-            "akt": "Recherche d'un ecran administrateur montrant la cloche recue par Daniel Frei (MA4) apres le retrait",
-            "bildschirm": "aucun trouve — Daniel Frei n'a pas de compte de connexion propre",
+            "akt": "Recherche d'un ecran administrateur montrant la cloche recue par Dorian Frei (MA4) apres le retrait",
+            "bildschirm": "aucun trouve — Dorian Frei n'a pas de compte de connexion propre",
             "knopf": "n/a",
             "gelesen": "doctrine S10/S19-21 : aucun ecran de supervision par mitarbeiter atteignable",
             "verdikt": "kein Bildschirm — la cloche existe cote fonction (melde(), verifiee au banc), aucune surface d'ecran administrateur ne la rend lisible sans compte propre au temoin"
           },
           {
-            "akt": "SUIVI — retour explicite sur Dokumente & Scheine, Daniel Frei, Archivierte Dokumente, « 🗑 Endgültig löschen », motif, OK — purge REELLE ; puis archive et Verlauf",
+            "akt": "SUIVI — retour explicite sur Dokumente & Scheine, Dorian Frei, Archivierte Dokumente, « 🗑 Endgültig löschen », motif, OK — purge REELLE ; puis archive et Verlauf",
             "bildschirm": "Dokumente & Scheine → boite → Verlauf",
-            "knopf": "🗑 Endgültig löschen({\"ok\":false,\"motif\":\"ligne archivee Daniel Frei introuvable\"}) → motif → OK(null)",
+            "knopf": "🗑 Endgültig löschen({\"ok\":false,\"motif\":\"ligne archivee Dorian Frei introuvable\"}) → motif → OK(null)",
             "gelesen": "archive apres purge: 🗃 Archivierte Dokumente (1) Entfernte Dokumente werden nicht gelöscht — sie liegen hier und können mit Grund zurückgeholt werden. 🗃 Bahnarzt-Untersuchung ENTFERNT · 05.09.2026, 21:33 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: — ; Verlauf: \"JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz B\"",
             "verdikt": "ROUGE — la purge n'a pas abouti comme attendu ou le nom subsiste"
           }

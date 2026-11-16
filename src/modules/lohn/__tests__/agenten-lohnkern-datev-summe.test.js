@@ -143,11 +143,15 @@ describe("LOHNKERN · la somme des Lohnarten et le Brutto", () => {
     // maintenant le resultat de cet appel pour le mois affiche. CE QUI EST
     // MESURE ICI NE CHANGE PAS : c'est la porte du Lohn, et le fait qu'elle
     // passe par `kategorienAusDaten` SANS source `buero`. Seul son nom a bouge.
-    const blocModul = fenster(SRC_LOHNBEREICH, "const kategorienJeMaFuer = useCallback(", 700);
+    // 04.11.2026 · AUD-D16-G5-012 : la carte vit dans lohn/lohnMonatQuelle.js,
+    // lue par LohnBereich ET par la sous-vue legacy (une seule porte au lieu de deux).
+    const SRC_QUELLE = quelle("src/modules/lohn/lohnMonatQuelle.js");
+    expect(SRC_LOHNBEREICH).toContain("export { kategorienJeMaBauer }");
+    const blocModul = fenster(SRC_QUELLE, "export function kategorienJeMaBauer(", 700);
     expect(blocModul, "le bloc kategorienJeMa du module est introuvable").toContain("kategorienAusDaten(");
     expect(blocModul).not.toContain("buero");
-    const blocLegacy = fenster(SRC_APP, "const kats=kategorienAusDaten({monat:mk,ma,", 300);
-    expect(blocLegacy, "le bloc kategorienAusDaten du legacy est introuvable").toContain("kategorienAusDaten(");
+    const blocLegacy = fenster(SRC_APP, "const lmq=useLohnMonatQuellen(", 600);
+    expect(blocLegacy, "la sous-vue legacy lit la carte du module").toContain("kategorienJeMaFuer:lmq.kategorienJeMaFuer");
     expect(blocLegacy).not.toContain("buero");
   });
 
@@ -178,7 +182,9 @@ describe("LOHNKERN · la somme des Lohnarten et le Brutto", () => {
   // ------------------------------------------------------------
   it("SAIN · `ma.vertrag` ne peut porter qu'un ID du catalogue — le libellé n'a aucun écrivain", () => {
     // (a) L'UNIQUE ÉCRIVAIN, dans la source : le `<select>` des Stammdaten.
-    const bloc = fenster(SRC_APP, "setMa(m.id,{vertrag:e.target.value", 400);
+    // 06.11.2026 · lot lohn-buero (L-B4, jeton A 20261106T215237Z) : l'écrivain passe par `vertragWechsel` (lib/vertrag.js), qui écrit
+    // `vertrag` = la valeur du <select> (un ID du catalogue) et la date du changement (`vertragVerlauf`) — la règle de ce banc tient.
+    const bloc = fenster(SRC_APP, "setMa(m.id,vertragWechsel(m,e.target.value", 400);
     expect(bloc, "l'écrivain de ma.vertrag est introuvable").toBeTruthy();
     expect(bloc).toContain("VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>");
     // (b) L'IMPORTATEUR de Mitarbeiter ne connaît pas le champ.

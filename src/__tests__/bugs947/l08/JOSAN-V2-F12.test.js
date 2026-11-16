@@ -85,7 +85,10 @@ describe("JOSAN-V2-F12 · les etapes qui manquent sont ECRITES au dossier", () =
     const dits = schritteTabelle(buch).zeilen.map((z) => z[0]);
     expect(dits).toContain("Ursachenanalyse fehlt");
     expect(dits).toContain("Wirksamkeit nicht geprüft");
-    expect(dits).toContain("nicht abgeschlossen");
+    // 28.10.2026 · EXT-03 — « nicht abgeschlossen » → « Noch nicht geschlossen » : le livre dit
+    // désormais le MOT DE L'ÉCRAN (NK_FEHLT_WORT, lu par NkRegister.jsx) ; « Inhalt = Bildschirm ».
+    // Même force : l'étape de clôture, en toutes lettres, présente.
+    expect(dits).toContain("Noch nicht geschlossen");
     expect(dits, "ce qui EST fait ne s'y trouve pas").not.toContain("Bewertung fehlt");
     expect(dits, "ni la clef nue de la source").not.toContain("ursache");
   });

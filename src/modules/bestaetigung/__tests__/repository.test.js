@@ -153,11 +153,11 @@ describe("seed démo — les 4 états visibles pour la recette", () => {
     expect(stVon("Milan Alder").every((s) => s === "abgelehnt")).toBe(true);
     expect(stVon("Fabian Nack")).toContain("geaendert");                    // ancienne version confirmée
     expect(stVon("Bertil Bornemann").every((s) => s === "offen")).toBe(true); // non répondu
-    // et le Wochenboard les colore vert / orange / rouge
+    // et le Wochenboard les colore vert / orange / rouge — « offen » est orange depuis QCM K07.12
     expect(farbeFuer(stVon("Dorian Hellmann")[0])).toBe("gruen");
     expect(farbeFuer(stVon("Timon Neuber")[0])).toBe("orange");
     expect(farbeFuer(stVon("Milan Alder")[0])).toBe("rot");
-    expect(farbeFuer(stVon("Bertil Bornemann")[0])).toBe("rot");
+    expect(farbeFuer(stVon("Bertil Bornemann")[0])).toBe("orange");   // offen (QCM K07.12)
     // le motif du refus est visible (carte MA + futur écran Dispo)
     const milan = weekEinsaetze(w).find((e) => e.name === "Milan Alder");
     expect(map.get(milan.id).grund).toBe("Bin krank — AU kommt");
@@ -189,7 +189,7 @@ describe("Bloc 2 — la Bestätigung écrit le Verlauf central", () => {
   });
 
   it("zurücknehmen (Dispo) : l'annulation est tracée avec le rôle Dispo", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "einsatzleiter" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "einsatzleiter" });
     const w = mkDemoWeek();
     const e = weekEinsaetze(w).find((x) => x.name === "Dorian Hellmann");
     await bestaetigungRepository.antwort({ tag: w.tag, name: e.name, schichtKey: sKey(e),

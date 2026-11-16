@@ -61,7 +61,7 @@ beforeEach(() => {
 describe("A · droits & rôles — la règle standard et ses exceptions", () => {
   it("A1 · le System-Health (Diagnose) n'appartient QU'AU Master", () => {
     const mitDiagnose = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"));
-    expect(mitDiagnose).toEqual(["master"]);
+    expect(mitDiagnose).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
   it("A2 · chaque rôle a SES menus — et le socle commun (plan)", () => {
     for (const r of ["lohn", "verwaltung", "kraftstoff", "fuhrpark", "material"]) {
@@ -232,10 +232,10 @@ describe("D · le Verlauf global — qui a fait quoi", () => {
     expect((await verlaufListe("material")).some((e) => e.aktion === "nur_planung")).toBe(false);
   });
   it("D3 · l'acteur de SESSION signe automatiquement", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "master" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "master" });
     await logEreignis({ domaene: "system", aktion: "einstellung_geaendert" });
     const [e] = await verlaufListe("system");
-    expect(e.akteur).toBe("Wilfrid");
+    expect(e.akteur).toBe("Proprietaire");
     expect(e.rolle).toBe("master");
   });
   it("D4 · sans acteur : la trace vit quand même — jamais muette", async () => {
@@ -265,7 +265,7 @@ describe("D · le Verlauf global — qui a fait quoi", () => {
   it("D8 · l'ARCHIVE est lisible : ce qui sort de la fenêtre vive reste consultable", async () => {
     const { verlaufArchiv, EVENTLOG_ARCHIV_KEY } = await import("../lib/verlauf.js");
     await sSet(EVENTLOG_ARCHIV_KEY, [
-      { id: "a1", ts: "2026-01-05T08:00:00.000Z", domaene: "planung", aktion: "alt_1", akteur: "Wilfrid" },
+      { id: "a1", ts: "2026-01-05T08:00:00.000Z", domaene: "planung", aktion: "alt_1", akteur: "Proprietaire" },
       { id: "a2", ts: "2026-01-06T08:00:00.000Z", domaene: "material", aktion: "alt_2", akteur: "Material" },
     ]);
     const arch = await verlaufArchiv();

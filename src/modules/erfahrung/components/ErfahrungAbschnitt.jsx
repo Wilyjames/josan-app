@@ -43,11 +43,11 @@
 //  composant qui porte son nom (`<ErfahrungAbschnitt`). Deux fichiers auraient
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { telHref } from "../../../lib/kontakt.js";
+import { telHref } from "../../../lib/kontakt.js"; import { berlinTag } from "../../../lib/dates.js";   // mod-erfahrung 2 : der Tag der Firma (Berlin), nicht der UTC-Tag
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben as darfBereich, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
@@ -57,12 +57,12 @@ import {
 import {
   GRENZE_TEXT, KEINE_AUSSAGE_TEXT, VERGLEICH,
 } from "../../../lib/erfahrung/statistik.js";
-import { quelleAufloesen, erfahrungFuer } from "../../../lib/erfahrung/lesen.js";
+import { quelleAufloesen, erfahrungFuer, archivNichtGeladen } from "../../../lib/erfahrung/lesen.js";
 import { lehrenRepository, LEHREN_BEREICH } from "../../../lib/erfahrung/repository.js";
-import { useErfahrungsQuellen } from "../hooks.js";
+import { quelleSchluessel, quelleAusAuswahl, festhaltenAntwort } from "../festhalten.js"; import { useErfahrungsQuellenAufKlickStand } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
 
 const datum = (iso) => {
-  const s = String(iso || "").slice(0, 10);
+  const roh = String(iso || ""), s = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : (roh ? berlinTag(roh) : "");   // ein Zeitstempel (Lehre, Verlauf, Schluss) gehört zu SEINEM Berliner Tag ; ein reiner Tag (Zeitraum) bleibt, wie er ist
   return /^\d{4}-\d{2}-\d{2}$/.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : "";
 };
 
@@ -130,15 +130,17 @@ function Statistik({ s }) {
   );
 }
 
-function QuellenListe({ lehre, verlauf }) {
-  const liste = quelleAufloesen(lehre, verlauf);
+function QuellenListe({ lehre, verlauf, archiv = null }) {
+  const liste = quelleAufloesen(lehre, verlauf, { archiv });
   return (
     <ul className="sm-liste" data-anker="erfahrung.lehre-quelle-liste">
       {liste.map((q, i) => (
         <li key={(q.verlaufId || q.dokumentId || "q") + i} className="sm-sub">
           {q.dokumentId
             ? <span>{tt("Dokument")} {q.dokumentId}{q.version ? ` · v${q.version}` : ""}</span>
-            : q.fehlt === null
+            : q.archiv === "nicht_geladen"
+              ? <span className="kp-fehlt">{tt("Älterer Eintrag — Archiv nicht geladen")}</span>
+              : q.fehlt === null
               ? <span className="kp-fehlt">{tt("Verlauf nicht gelesen")}</span>
               : q.fehlt
                 ? <span className="kp-fehlt">{tt("Nicht mehr im Verlauf")}</span>
@@ -164,7 +166,7 @@ function Kontakte({ kontakte }) {
   );
 }
 
-function Lehre({ l, verlauf, kontakte, aktionen, onSchliessen }) {
+function Lehre({ l, verlauf, archiv = null, kontakte, aktionen, onSchliessen }) {
   const [quelleAuf, setQuelleAuf] = useState(false);
   const [kontaktAuf, setKontaktAuf] = useState(false);
   const def = l.aktion ? LEHRE_AKTIONEN[l.aktion] : null;
@@ -191,10 +193,10 @@ function Lehre({ l, verlauf, kontakte, aktionen, onSchliessen }) {
         <dd><span className="sm-chip">{quellen}</span></dd>
       </dl>
       {kontaktAuf ? <Kontakte kontakte={kontakte} /> : null}
-      {quelleAuf ? <QuellenListe lehre={l} verlauf={verlauf} /> : null}
+      {quelleAuf ? <QuellenListe lehre={l} verlauf={verlauf} archiv={archiv} /> : null}
       <div className="aktionen-unten kp-akt">
         {aktionMoeglich
-          ? <button type="button" className="btn-prim" data-anker="erfahrung.lehre-aktion" data-lehre={l.id}
+          ? <button type="button" className="btn-prim" data-anker="erfahrung.lehre-aktion" data-lehre={l.id} aria-expanded={def.art === "kontakt" ? kontaktAuf : undefined}
             onClick={() => (def.art === "kontakt" ? setKontaktAuf((x) => !x) : aktionen[l.aktion](l))}>
             {tt(def.label)}</button>
           : null}
@@ -210,7 +212,7 @@ function Lehre({ l, verlauf, kontakte, aktionen, onSchliessen }) {
   );
 }
 
-function Festhalten({ erfahrung, onSchreiben }) {
+function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
   const kontext = erfahrung.kontext || {};
   const dims = GELTUNG_FELDER.filter((f) => String(kontext[f] || "").trim());
   const kandidaten = Array.isArray(erfahrung.quellenKandidaten) ? erfahrung.quellenKandidaten : [];
@@ -218,32 +220,35 @@ function Festhalten({ erfahrung, onSchreiben }) {
   const [text, setText] = useState("");
   const [geltung, setGeltung] = useState(() => Object.fromEntries(dims.map((f) => [f, true])));
   const [aktion, setAktion] = useState(aktionenHier.length ? aktionenHier[0][0] : "");
-  const [gewaehlt, setGewaehlt] = useState(() => Object.fromEntries(kandidaten.map((q, i) => [i, true])));
+  const [abgewaehlt, setAbgewaehlt] = useState({});   // mod-erfahrung 5 : was der Mensch AUSGESCHLOSSEN hat, nach Identität der Quelle (nicht nach Rang — die Liste wird neu gelesen und verschiebt sich)
   const [refus, setRefus] = useState("");
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false), uid = useId();   // mod-erfahrung 3 : mehrere Karten auf EINEM Schirm (ein Fall je Person) — jede mit eigenen ids
   const speichern = async () => {
     setLaeuft(true);
     try {
-      const auswahl = kandidaten.filter((q, i) => gewaehlt[i]);
+      const quelle = quelleAusAuswahl(kandidaten, abgewaehlt);
       const r = await onSchreiben({
         text, bereich: erfahrung.bereich,
         geltung: Object.fromEntries(dims.filter((f) => geltung[f]).map((f) => [f, kontext[f]])),
         aktion: aktion || null,
-        quelle: {
-          verlaufIds: auswahl.map((q) => q.verlaufId).filter(Boolean),
-          dokumente: auswahl.filter((q) => !q.verlaufId && q.dokumentId).map((q) => ({ id: q.dokumentId, version: q.version })),
-        },
+        // mod-erfahrung 5 : die Quelle kommt aus `festhalten.js` (rein, mit Bank) —
+        // jede Erfahrung der Liste, außer den ausgeschlossenen ; eine neu
+        // gelesene Zeile ist dabei, bis jemand sie abwählt.
+        quelle,
       });
       if (r && r.refus) { setRefus(r.refus.text || ""); return; }
       setRefus(""); setText("");
     } catch (e) { setRefus((e && e.message) || "Aktion fehlgeschlagen"); }
     finally { setLaeuft(false); }
   };
+  // r3638 · K1-BAU-MATUX : `eingebettet` — dasselbe Formular, ohne eigenes Aufklappen
+  // (die kompakte Zeile der Karte klappt es schon auf).
+  const Huelle = eingebettet ? "div" : "details";
   return (
-    <details className="kp-vertagt-box" data-anker="erfahrung.festhalten">
-      <summary>{tt("Lehre festhalten")}</summary>
-      <label className="lbl" htmlFor={"erf-text-" + erfahrung.bereich}>{tt("Was soll beim nächsten Mal anders laufen?")}</label>
-      <textarea id={"erf-text-" + erfahrung.bereich} className="inp" rows={3} value={text}
+    <Huelle className={eingebettet ? "kp-vertagt-box erf-k-form" : "kp-vertagt-box"} data-anker="erfahrung.festhalten">
+      {eingebettet ? null : <summary>{tt("Lehre festhalten")}</summary>}
+      <label className="lbl" htmlFor={"erf-text-" + erfahrung.bereich + uid}>{tt("Was soll beim nächsten Mal anders laufen?")}</label>
+      <textarea id={"erf-text-" + erfahrung.bereich + uid} className="inp" rows={3} value={text}
         data-anker="erfahrung.festhalten-text" onChange={(e) => setText(e.target.value)} />
       <span className="lbl">{tt("Gilt für")}</span>
       {dims.length
@@ -254,8 +259,8 @@ function Festhalten({ erfahrung, onSchreiben }) {
             <span>{tt(GELTUNG_TEXT[f])}: {kontext[f]}</span>
           </label>))
         : <p className="sm-leer">{tt("Diese Situation nennt weder Kunde noch Material noch Unterkunft — eine Lehre braucht einen Geltungsbereich.")}</p>}
-      <label className="lbl" htmlFor={"erf-aktion-" + erfahrung.bereich}>{tt("Vorgeschlagene Aktion")}</label>
-      <JosanWahl id={"erf-aktion-" + erfahrung.bereich} className="inp" value={aktion}
+      <label className="lbl" htmlFor={"erf-aktion-" + erfahrung.bereich + uid}>{tt("Vorgeschlagene Aktion")}</label>
+      <JosanWahl id={"erf-aktion-" + erfahrung.bereich + uid} className="inp" value={aktion}
         data-anker="erfahrung.festhalten-aktion" onChange={(e) => setAktion(e.target.value)}>
         <option value="">{tt("keine")}</option>
         {aktionenHier.map(([code, a]) => <option key={code} value={code}>{tt(a.label)}</option>)}
@@ -263,50 +268,43 @@ function Festhalten({ erfahrung, onSchreiben }) {
       <span className="lbl">{tt("Quelle")}</span>
       {kandidaten.length
         ? kandidaten.map((q, i) => (
-          <label key={(q.verlaufId || q.dokumentId || "q") + i} className="kp-a-kopf">
-            <input type="checkbox" checked={!!gewaehlt[i]} data-anker="erfahrung.festhalten-quelle"
-              onChange={(e) => setGewaehlt((g) => ({ ...g, [i]: e.target.checked }))} />
+          <label key={quelleSchluessel(q, i) + "#" + i} className="kp-a-kopf">
+            <input type="checkbox" checked={!abgewaehlt[quelleSchluessel(q, i)]} data-anker="erfahrung.festhalten-quelle" data-quelle={quelleSchluessel(q, i)}
+              onChange={(e) => setAbgewaehlt((g) => ({ ...g, [quelleSchluessel(q, i)]: !e.target.checked }))} />
             <span className="sm-sub">
               {datum(q.am)} · {q.motivLabel ? tt(q.motivLabel) : aktionLabel(q.aktion, tt)}
               {q.baustelle ? ` · ${q.baustelle}` : ""}{q.text ? ` — ${q.text}` : ""}
             </span>
           </label>))
-        : <p className="sm-leer">{tt("Keine Erfahrung aus dem Verlauf zu dieser Situation — ohne Quelle wird keine Lehre festgehalten.")}</p>}
+        : <p className="sm-leer">{tt("Keine Erfahrung aus dem Verlauf zu dieser Situation — ohne Quelle wird keine Lehre festgehalten.")}{archivNichtGeladen(erfahrung) ? ` (${tt("nur die letzten Wochen — Archiv nicht geladen")})` : ""}</p>}
       {refus ? <p className="sm-warn" role="alert" data-anker="erfahrung.refus">{tt(refus)}</p> : null}
       <div className="aktionen-unten kp-akt">
-        <button type="button" className="btn-prim" disabled={laeuft} data-anker="erfahrung.festhalten-speichern"
+        <button type="button" className="btn-prim" disabled={laeuft || !dims.length || !kandidaten.length /* FAUTE-A2-partiels-31 (13.11) : le formulaire dit lui-même qu'il manque le Geltungsbereich ou la Quelle — le bouton ne promet plus ce que la porte refuse (S38) */} title={!dims.length ? tt("Eine Lehre braucht einen Geltungsbereich.") : !kandidaten.length ? tt("Ohne Quelle wird keine Lehre festgehalten.") : undefined} data-anker="erfahrung.festhalten-speichern"
           onClick={speichern}>{tt("Lehre festhalten")}</button>
       </div>
-    </details>
+    </Huelle>
   );
 }
 
-export function ErfahrungKarte({
-  erfahrung = null, titel = "Erfahrung", kontakte = null, aktionen = null,
-  darfSchreiben = false, onSchreiben = null, onSchliessen = null, onWiederoeffnen = null,
-}) {
-  if (!erfahrung || erfahrung.gelesen !== true) {
-    return (
-      <section className="kp" data-anker="erfahrung.karte">
-        <h3 className="kp-h"><span>{tt(titel)}</span></h3>
-        <div className="sm-stumm" data-anker="erfahrung.ungelesen">
-          <span className="sm-stumm-t">{tt("Erfahrungsgedächtnis")}</span>
-          <em className="sm-stumm-w">{tt("Nicht gelesen — das ist nicht „keine Lehre“.")}</em>
-        </div>
-      </section>
-    );
-  }
-  const lehren = erfahrung.lehren;
-  const treffen = lehren ? lehren.treffen : [];
-  const schliessen = darfSchreiben && typeof onSchliessen === "function" ? onSchliessen : null;
-  return (
-    <section className="kp" data-anker="erfahrung.karte">
-      <h3 className="kp-h">
-        <span>{tt(titel)}</span>
-        {treffen.length ? <span className="sm-chip">{treffen.length}</span> : null}
-      </h3>
+/** Der Körper der Karte (Statistik, Archiv, Lehren, unklar, geschlossen,
+ *  Festhalten) — einmal geschrieben, von der vollen und der kompakten Karte
+ *  gelesen (r3638 K1-BAU-MATUX). */
+function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schliessen, darfSchreiben, onSchreiben, onWiederoeffnen, onArchivLaden, archivLaedt = false, archivFehler = false }) {
+  return (<>
 
       {erfahrung.bereich === "ln" ? <Statistik s={erfahrung.statistik} /> : null}
+
+      {/* r363.8 TEMPO-ARCH : ohne Archiv gelesen — gesagt, und der Klick holt es (nichts still weggelassen). */}
+      {archivNichtGeladen(erfahrung)
+        ? <div className="sm-stumm" data-archiv="nicht-geladen">
+          <span className="sm-stumm-t">{tt("Ältere Einträge (Archiv)")}</span>
+          <em className="sm-stumm-w" aria-live="polite">{archivLaedt ? tt("Archiv wird geladen …") : archivFehler ? tt("Archiv nicht geladen — keine Verbindung? Berücksichtigt sind nur die letzten Wochen.") : tt("Nicht geladen — berücksichtigt sind nur die letzten Wochen.")}</em>
+          {typeof onArchivLaden === "function"
+            ? <button type="button" className="btn-ghost" data-archiv-laden="1" disabled={archivLaedt} aria-busy={archivLaedt} onClick={onArchivLaden}>
+              {tt(archivFehler && !archivLaedt ? "Erneut versuchen" : "Archiv laden")}</button>
+            : null}
+        </div>
+        : null}
 
       {lehren == null
         ? <div className="sm-stumm" data-anker="erfahrung.lehren">
@@ -316,7 +314,7 @@ export function ErfahrungKarte({
         : treffen.length
           ? <ul className="kp-liste" data-anker="erfahrung.lehren">
             {treffen.map(({ lehre }) => (
-              <Lehre key={lehre.id} l={lehre} verlauf={erfahrung.verlauf} kontakte={kontakte}
+              <Lehre key={lehre.id} l={lehre} verlauf={erfahrung.verlauf} archiv={erfahrung.archiv || null} kontakte={kontakte}
                 aktionen={aktionen} onSchliessen={schliessen} />))}
           </ul>
           : <p className="sm-leer" data-anker="erfahrung.leer">{tt("Für diese Vorbereitung gibt es keine Lehre.")}</p>}
@@ -361,6 +359,84 @@ export function ErfahrungKarte({
         ? <Festhalten key={erfahrung.bereich + JSON.stringify(erfahrung.kontext || null)}
           erfahrung={erfahrung} onSchreiben={onSchreiben} />
         : null}
+  </>);
+}
+
+export function ErfahrungKarte({
+  erfahrung = null, titel = "Erfahrung", kontakte = null, aktionen = null,
+  darfSchreiben = false, onSchreiben = null, onSchliessen = null, onWiederoeffnen = null,
+  onArchivLaden = null, kompakt = false, archivLaedt = false, archivFehler = false,   // mod-erfahrung 4 · rev-erfahrung D2 : `archivFehler` = die Lesung kam ohne Archiv zurück : der Klick « Archiv laden » ist unterwegs
+}) {
+  // r3638 · K1-BAU-MATUX (Inhaber 01.11.) — `kompakt` (Karte des Radars) :
+  // leer = EINE dezente Zeile, eingeklappt (« + Lehre festhalten ») ; mit
+  // Inhalt = aufklappbar. Gleiche Funktion, gleiche Türen ; ohne `kompakt`
+  // (LN, Unterkunft) bleibt die Karte, wie sie ist.
+  if (kompakt && (!erfahrung || erfahrung.gelesen !== true)) {
+    return (
+      <section className="kp erf-kompakt" data-anker="erfahrung.karte">
+        <div className="erf-k-zeile" data-anker="erfahrung.ungelesen">
+          <span className="erf-k-titel">{tt(titel)}</span>
+          <span className="erf-k-leise">{tt("Nicht gelesen — das ist nicht „keine Lehre“.")}</span>
+        </div>
+      </section>
+    );
+  }
+  if (!erfahrung || erfahrung.gelesen !== true) {
+    return (
+      <section className="kp" data-anker="erfahrung.karte">
+        <h3 className="kp-h"><span>{tt(titel)}</span></h3>
+        <div className="sm-stumm" data-anker="erfahrung.ungelesen">
+          <span className="sm-stumm-t">{tt("Erfahrungsgedächtnis")}</span>
+          <em className="sm-stumm-w">{tt("Nicht gelesen — das ist nicht „keine Lehre“.")}</em>
+        </div>
+      </section>
+    );
+  }
+  const lehren = erfahrung.lehren;
+  const treffen = lehren ? lehren.treffen : [];
+  const schliessen = darfSchreiben && typeof onSchliessen === "function" ? onSchliessen : null;
+  const darfFesthalten = darfSchreiben && typeof onSchreiben === "function";
+  if (kompakt && lehren && !treffen.length && !lehren.unklar.length && !lehren.geschlossen.length && !archivNichtGeladen(erfahrung) && erfahrung.bereich !== "ln") {
+    const zeile = (<>
+      <span className="erf-k-titel">{tt(titel)}</span>
+      <span className="erf-k-leise" title={tt("Für diese Vorbereitung gibt es keine Lehre.")}>{tt("keine Lehre")}</span>
+      {darfFesthalten ? <span className="erf-k-plus">{tt("+ Lehre festhalten")}</span> : null}
+    </>);
+    return (
+      <section className="kp erf-kompakt" data-anker="erfahrung.karte">
+        {darfFesthalten
+          ? <details className="erf-k-auf" data-anker="erfahrung.kompakt">
+            <summary className="erf-k-zeile">{zeile}</summary>
+            <Festhalten key={erfahrung.bereich + JSON.stringify(erfahrung.kontext || null)} eingebettet
+              erfahrung={erfahrung} onSchreiben={onSchreiben} />
+          </details>
+          : <div className="erf-k-zeile">{zeile}</div>}
+      </section>
+    );
+  }
+  if (kompakt) {
+    return (
+      <section className="kp erf-kompakt" data-anker="erfahrung.karte">
+        <details className="erf-k-auf" data-anker="erfahrung.kompakt">
+          <summary className="erf-k-zeile">
+            <span className="erf-k-titel">{tt(titel)}</span>
+            {treffen.length ? <span className="sm-chip">{treffen.length}</span> : null}
+            <span className="erf-k-leise">{tt("Lehren ansehen")}</span>
+          </summary>
+          <ErfahrungInhalt erfahrung={erfahrung} lehren={lehren} treffen={treffen} kontakte={kontakte} aktionen={aktionen}
+            schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} archivFehler={archivFehler} />
+        </details>
+      </section>
+    );
+  }
+  return (
+    <section className="kp" data-anker="erfahrung.karte">
+      <h3 className="kp-h">
+        <span>{tt(titel)}</span>
+        {treffen.length ? <span className="sm-chip">{treffen.length}</span> : null}
+      </h3>
+      <ErfahrungInhalt erfahrung={erfahrung} lehren={lehren} treffen={treffen} kontakte={kontakte} aktionen={aktionen}
+        schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} archivFehler={archivFehler} />
     </section>
   );
 }
@@ -383,9 +459,10 @@ export function ErfahrungKarte({
 // ============================================================
 export default function ErfahrungAbschnitt({
   bereich, kontext = null, weeks = null, stammdaten = null,
-  kontakte = null, aktionen = null, titel = "Erfahrung", toast = null,
+  kontakte = null, aktionen = null, titel = "Erfahrung", toast = null, archiv = "sofort", kompakt = false,
 }) {
-  const quellen = useErfahrungsQuellen({ mitLn: bereich === "ln" });
+  const [archivGeklickt, setArchivGeklickt] = useState(false);
+  const { daten: quellen, laedt: archivLaedt, fehlgeschlagen: archivFehler, nochmal } = useErfahrungsQuellenAufKlickStand({ mitLn: bereich === "ln", archivAn: archiv !== "auf-klick" || archivGeklickt });   // rev-erfahrung D2
   const erfahrung = useMemo(
     () => erfahrungFuer({ quellen, bereich, kontext, weeks, stammdaten }),
     [quellen, bereich, kontext, weeks, stammdaten]);
@@ -408,7 +485,7 @@ export default function ErfahrungAbschnitt({
   };
 
   const onSchreiben = async (payload) => {
-    try { return melde(await lehrenRepository.lehreSchreiben(payload), "Lehre festgehalten"); }
+    try { const { antwort, ok } = festhaltenAntwort(await lehrenRepository.lehreSchreiben(payload)); return melde(antwort, ok); }   // mod-erfahrung 6 : « festgehalten » nur, wenn geschrieben wurde
     catch (e) { return { refus: { text: (e && e.message) || "Aktion fehlgeschlagen" } }; }
   };
   const onSchliessen = async (lehre) => {
@@ -427,6 +504,6 @@ export default function ErfahrungAbschnitt({
   return (
     <ErfahrungKarte erfahrung={erfahrung} titel={titel} kontakte={kontakte} aktionen={aktionen}
       darfSchreiben={darf} onSchreiben={onSchreiben} onSchliessen={onSchliessen}
-      onWiederoeffnen={onWiederoeffnen} />
+      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => (archivGeklickt ? nochmal() : setArchivGeklickt(true))} kompakt={kompakt} archivLaedt={archivGeklickt && archivLaedt} archivFehler={archivFehler} />
   );
 }

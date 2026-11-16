@@ -1,9 +1,13 @@
 {
   "herkunft": {
-    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
-    "kopfKurz": "f03beec06",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "5616c24eb22d72bdffc2ef5dda6b7ffe08217959",
+    "kopfKurz": "5616c24eb",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "scripts/v10/lauf4/ecran/uhr.mjs",
+      "scripts/v10/schirm/schirm.mjs",
+      "src/__tests__/lauf4/ecran-uhr.test.js"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-02T22:59:00.000Z"
@@ -11,10 +15,10 @@
   "tag": "2026-12-02",
   "erzeugt": "2026-12-02T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
-    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-02.jsonl",
-    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
-    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-02.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,15 +31,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 73,
+    "A": 71,
     "B": 0,
     "C": 0,
-    "K": 9,
+    "K": 7,
     "I": 0,
     "M": 16,
-    "OFFEN": 108
+    "OFFEN": 112
   },
-  "offen": 98,
+  "offen": 94,
   "ohneGeste": [],
   "gesten": [
     {
@@ -778,11 +782,11 @@
       "id": "2026-12-02|einsatzleiter|lage-lesen|material-nicht-bereit#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 205 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 20 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 197 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "205 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 20 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
+        "motif": "197 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : gelesen, ungelesen) ; 21 ligne(s) au cloche, aucune ne porte « Befund » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -944,11 +948,11 @@
       "id": "2026-12-02|material|glocke-zurueck-lesen|nicht-erhalten-B07#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 20 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 21 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "20 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
+        "motif": "21 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -968,11 +972,11 @@
       "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 205 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 197 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "205 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
+        "motif": "197 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -1048,22 +1052,20 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-privat|M03-B01#v3",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "kontrollen": [
-        "NOTIFICATION"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-bearbeiten|M03-B01#v3",
@@ -1437,10 +1439,10 @@
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M02#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande de Emre Kaya au registre des absences (12 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande de Emre Kaya au registre des absences (13 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande de Emre Kaya au registre des absences (12 en tout)"
+        "motif": "aucune demande de Emre Kaya au registre des absences (13 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1816,19 +1818,22 @@
     },
     {
       "id": "2026-12-02|unterkunft|auszug|U03#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Belegung nicht gefunden.)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "kontrollen": [
+        "NOTIFICATION"
+      ]
     },
     {
       "id": "2026-12-02|unterkunft|auszug-zuruecknehmen|U03#v3",
@@ -3270,13 +3275,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (207 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (207 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -3297,7 +3302,12 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
     },
     {
       "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.vorbereiten#kontrolle",
@@ -3638,13 +3648,13 @@
     },
     {
       "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -3666,8 +3676,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "NOTIFICATION"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -4167,11 +4179,11 @@
       "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittAusfuehren#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ohne Grund wird nichts zurückgenommen. · ohne_grund)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Kette ist abgebrochen. · kette_abgebrochen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ohne Grund wird nichts zurückgenommen. · ohne_grund"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Kette ist abgebrochen. · kette_abgebrochen"
       },
       "ecran": null,
       "orakel": {
@@ -4183,11 +4195,11 @@
       "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittWiederholen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ohne Grund wird nichts zurückgenommen. · ohne_grund)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ohne Grund wird nichts zurückgenommen. · ohne_grund"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen"
       },
       "ecran": null,
       "orakel": {
@@ -4197,22 +4209,20 @@
     },
     {
       "id": "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : RÜCKWEG",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (nichtkonformitaetenRepository.bewerten ne remet pas ce que l'écran relit : abweichungen \"erfasst\" avant, \"bewertet\" après)"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "kontrollen": [
-        "RÜCKWEG"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",

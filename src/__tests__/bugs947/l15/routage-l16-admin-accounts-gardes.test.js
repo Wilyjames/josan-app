@@ -60,7 +60,10 @@ describe("routage L16 — admin-accounts, les six gardes", () => {
   it("n°23 — la suppression ne rend plus ok quand elle echoue", () => {
     const loeschen = tranche("delete", null);
     expect(loeschen).toMatch(/const \{ error: profilFehler \}/);
-    expect(loeschen).toMatch(/if \(profilFehler\) return json\(/);
+    // AUD-D01-G1-006 (04.11.2026) : les deux erreurs sont toujours RENDUES ;
+    // l'ordre est devenu Auth → profil (preuve de comportement :
+    // src/__tests__/audit-g1/g1-admin-accounts.test.js).
+    expect(loeschen).toMatch(/if \(profilFehler\)\s*return json\(/);
     expect(loeschen).toMatch(/const \{ error: authFehler \}/);
     expect(loeschen).toMatch(/if \(authFehler\)/);
     // l'ancienne sequence « deux await, puis ok:true » n'existe plus
@@ -70,11 +73,12 @@ describe("routage L16 — admin-accounts, les six gardes", () => {
   it("n°24 — setRole ne promeut plus un Mitarbeiter en Disposition", () => {
     const setRole = tranche("setRole", "setDroles");
     // le role ACTUEL est lu avant d'etre ecrit
-    expect(setRole).toMatch(/\.select\("role,mitarbeiter_id"\)/);
+    // AUD-D01-G1-009 (04.11.2026) : la même lecture porte aussi l'état d'avant (drole, droles) pour la trace.
+    expect(setRole).toMatch(/\.select\("role,mitarbeiter_id[",]/);
     expect(setRole).toMatch(/ziel\.role !== "disposition"/);
     expect(setRole).toContain("kein_dispo_konto");
     // la lecture vient AVANT l'ecriture
-    expect(setRole.indexOf('.select("role,mitarbeiter_id")'))
+    expect(setRole.indexOf('.select("role,mitarbeiter_id'))
       .toBeLessThan(setRole.indexOf('.update({ role: "disposition"'));
   });
 
@@ -103,7 +107,7 @@ describe("routage L16 — admin-accounts, les six gardes", () => {
   it("ce qui N'A PAS ete tranche a l'aveugle est reste tel quel", () => {
     // L16 range « une Chefin peut creer un Master » dans « A TRANCHER, pas a
     // corriger a l'aveugle » : la passe 2 avait classe « chefin vs master »
-    // dans ses REJETEES (roles egaux par conception). Tant que Wilfrid n'a
+    // dans ses REJETEES (roles egaux par conception). Tant que Proprietaire n'a
     // pas tranche, `ALLOWED` garde `master` et `isAdmin` garde `chefin` — y
     // toucher serait decider a sa place.
     expect(SRC).toContain('"master", "chefin", "teamleiter"');

@@ -243,7 +243,8 @@ describe("② R06 · A12 — la session vivante perd le menu ET les domaines d'�
   it("SOURCE — TROU (1) : le menu latéral passe par `go()`, plus par `setView` nu", () => {
     // C'était la surface de navigation la plus empruntée de l'app, et elle
     // contournait la relecture des droits de Q20.
-    expect(APP).toContain('onClick={()=>{if(go(id))setMenuOpen(false);}}');
+    // AUDIT-2 G1 (07.11, jeton A ld37) : la tête comptée ouvre l'écran qui porte le compte (zentraleZiel) ; toujours par go(), le menu se ferme seulement si go() a ouvert.
+    expect(APP).toContain('onClick={()=>{if(go(zk?zentraleZiel(zk.glieder,zaehler,id):id))setMenuOpen(false);}}');
     expect(APP).not.toContain("onClick={()=>{setView(id);setMenuOpen(false);}}");
     // La garde de Q20 est toujours là, et c'est bien elle que `go` consulte.
     expect(APP).toContain("const rechtNochDa=()=>!Array.isArray(droleFrisch)||!droleFrisch.length||droleFrisch.includes(drole);");
@@ -277,9 +278,9 @@ describe("② R06 · A12 — la session vivante perd le menu ET les domaines d'�
 //  ③ R16 · A14 (garde du n°307) — L'ANNUAIRE DISPO SE RÉ-ÉCRIVAIT AU REPOS.
 // ============================================================
 describe("③ R16 · A14 — zéro écriture au repos sur `state:dispoprofiles`", () => {
-  const MICH = "wilfried_r@yahoo.fr";
+  const MICH = "ma-4@example.invalid";
   const ANNUAIRE = {
-    [MICH]: { email: MICH, drole: "master", name: "Wilfrid", tel: "", geburtstag: "" },
+    [MICH]: { email: MICH, drole: "master", name: "Proprietaire", tel: "", geburtstag: "" },
   };
   beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; });
 
@@ -322,7 +323,7 @@ describe("③ R16 · A14 — zéro écriture au repos sur `state:dispoprofiles`"
     for (let i = 0; i < 100; i++) await sitzung("master");
     expect(schreibt, "zéro ré-écriture au repos (n°307 · A14)").toBe(0);
     // Le contenu est intact, au nom près.
-    expect((await sGet("state:dispoprofiles", {}))[MICH].name).toBe("Wilfrid");
+    expect((await sGet("state:dispoprofiles", {}))[MICH].name).toBe("Proprietaire");
     // Un VRAI geste, lui, passe : « Mein Konto → Speichern » avec un tél.
     const p = await sGet("state:dispoprofiles", {});
     await setDispoProfiles({ ...p, [MICH]: { ...p[MICH], tel: "0176" } });

@@ -1,6 +1,6 @@
 // ============================================================
 //  TUTORIAL · L'INVENTAIRE DE L'EXISTANT, MESURÉ DANS LE CODE.
-//  (LAUF 4, lot K16, phase 1 ; ordre de Wilfrid du 12.10.2026 : les pages
+//  (LAUF 4, lot K16, phase 1 ; ordre de Proprietaire du 12.10.2026 : les pages
 //  Tutorial de chaque profil seront remplacées par un tutoriel interactif
 //  intégré à chaque écran. CE LOT NE SUPPRIME RIEN : il relève.)
 //
@@ -42,6 +42,28 @@ const lesen = (rel) => fs.readFileSync(path.join(WURZEL, rel), "utf8");
 function zeileVon(quelle, muster) {
   const i = quelle.indexOf(muster);
   return i < 0 ? null : quelle.slice(0, i).split("\n").length;
+}
+
+/** Où se tient l'entrée « Tutorial » du menu du bureau, relu à chaque course :
+ *  l'ordre du DOM (celui du clavier et des lecteurs d'écran) et l'ordre
+ *  affiché, que la coque de la refonte change par `order`. Sans la règle
+ *  d'ordre (la prod d'avant la refonte), la phrase redit « en tête du menu ». */
+function tutorialImMenue(app) {
+  const tut = app.lastIndexOf("<button", app.indexOf('data-anker="menue-tutorial"'));
+  const nav = app.indexOf('<nav className="side-nav"');
+  const suche = app.indexOf('data-anker="menue-suche"');
+  const davor = nav < 0 || nav > tut ? null : app.slice(app.indexOf(">", nav) + 1, tut).replace(/\{\/\*[\s\S]*?\*\/\}/g, "").trim();
+  const dom = (davor === "" ? "premier bouton du <nav class=\"side-nav\">" : "dans le <nav class=\"side-nav\">")
+    + (suche >= 0 && nav >= 0 && suche < nav ? ", juste après le bouton de recherche (menue-suche, App.jsx:" + zeileVon(app, 'data-anker="menue-suche"') + ")" : "");
+  const datei = "src/styles/refonte/side.js";
+  const seite = fs.existsSync(path.join(WURZEL, datei)) ? lesen(datei) : "";
+  const regel = seite.match(/\.side-nav>\.tut-tor\{order:(\d+)\}/);
+  if (!regel) return "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau : " + dom;
+  const ordnung = seite.match(/\.side-nav>\.side-ordnung[^{]*\{order:(\d+)\}/);
+  return "l'entrée « Tutorial » du menu latéral de chaque profil du bureau : dans le DOM et au clavier, " + dom
+    + " ; à l'écran, au bas de la liste, sous les groupes"
+    + (ordnung && Number(ordnung[1]) > Number(regel[1]) ? " et au-dessus de la surcharge locale (menue-ordnung)" : "")
+    + ", par order:" + regel[1] + " (" + datei + ":" + zeileVon(seite, regel[0]) + ")";
 }
 
 /** Tous les fichiers de src/ et scripts/ qui portent un des motifs donnés. */
@@ -117,7 +139,7 @@ async function main() {
     if (!sichten[k.sicht].profile.includes(k.profil)) sichten[k.sicht].profile.push(k.profil);
   }
 
-  // Module → chapitres (précision de Wilfrid du 12.10 : l'unité d'organisation).
+  // Module → chapitres (précision de Proprietaire du 12.10 : l'unité d'organisation).
   const module = {};
   for (const k of kapitel) {
     const m = k.modul || "(ohne Modul)";
@@ -150,7 +172,7 @@ async function main() {
   const basis = execSync("git rev-parse --short=9 HEAD", { cwd: WURZEL }).toString().trim();
 
   const inventar = {
-    _: "LAUF 4 · lot K16, phase 1 : l'inventaire de l'existant du Tutorial, mesuré dans le code (ordre de Wilfrid du 12.10.2026 : suppression des pages Tutorial de chaque profil, remplacement par un tutoriel interactif intégré à chaque écran ; précision du même jour : organisé par MODULE, animé, avec emplacement vidéo). Règle de la maison : un chapitre vit sur UNE seule vue (champ sicht du registre). Ce fichier se régénère par « node scripts/tutorial/inventar.mjs » ; rien n'y est écrit à la main.",
+    _: "LAUF 4 · lot K16, phase 1 : l'inventaire de l'existant du Tutorial, mesuré dans le code (ordre de Proprietaire du 12.10.2026 : suppression des pages Tutorial de chaque profil, remplacement par un tutoriel interactif intégré à chaque écran ; précision du même jour : organisé par MODULE, animé, avec emplacement vidéo). Règle de la maison : un chapitre vit sur UNE seule vue (champ sicht du registre). Ce fichier se régénère par « node scripts/tutorial/inventar.mjs » ; rien n'y est écrit à la main.",
     erzeugt: new Date().toISOString().slice(0, 10),
     basis: "origin/v2-socle " + basis,
     lot: "K16",
@@ -174,7 +196,7 @@ async function main() {
         { datei: "src/legacy/App.jsx", zeile: zeileVon(app, "tutAuftrag&&demoOn&&!session?<TutorialLeiste"), was: "le même bandeau sur les écrans de repli sans session (Wortlaut 357 : chaque écran porte la sortie)" },
       ],
       eingaenge: [
-        { datei: "src/legacy/App.jsx", zeile: zeileVon(app, 'data-anker="menue-tutorial"'), anker: "menue-tutorial", wo: "l'onglet « Tutorial » en tête du menu latéral de chaque profil du bureau" },
+        { datei: "src/legacy/App.jsx", zeile: zeileVon(app, 'data-anker="menue-tutorial"'), anker: "menue-tutorial", wo: tutorialImMenue(app) },
         { datei: "src/legacy/App.jsx", zeile: zeileVon(app, 'data-anker="ma-tutorial"'), anker: "ma-tutorial", wo: "le bouton d'icône 🎓 dans la tête de l'app Mitarbeiter" },
       ],
       oeffnungGeraete: "l'invitation de la première fois (TutorialHost, erstesMalHier) : une seule fois par appareil, seulement sur josan-cockpit.de ou ?tutorial=auto",

@@ -280,3 +280,50 @@ export async function schwesternRaeumen(basis, lot, avis) {
     return weg.length;
   } catch (e) { console.warn("[verwaltung] Schulung-Avis aufräumen", e); return 0; }
 }
+
+// ============================================================
+//  AUD-D03-G1-004 (04.11.2026) — L'ANNONCE PART AVEC LA FORMATION.
+//  Après la suppression d'une Schulung, la cloche du salarié portait encore
+//  « Schulung angelegt » (non lue) à côté de « Schulung abgesagt » : deux
+//  vérités pour un fait. L'annonce `schulung-angekuendigt:<id>` et ses sœurs
+//  nominatives d'un groupe (`…:<id>:<maId>`) sont retirées par la porte des
+//  sentinelles (`zurueckziehenAlle`). Jamais bloquant : un échec se dit au
+//  journal et rend 0 — l'annulation, elle, part quand même.
+// ============================================================
+export async function angekuendigtZurueckziehen(schulungId) {
+  const id = clean(schulungId);
+  if (!id) return 0;
+  try {
+    const istSchwester = schwesterVon(SCHULUNG_ANGEKUENDIGT_PRAEFIX + id); const istWieder = schwesterVon(SCHULUNG_WIEDER_PRAEFIX + id);   // r29c-02 : « wieder angesetzt » ne survit pas à une nouvelle annulation
+    const weg = ((await notificationsRepository.meldungenVomTyp([SCHULUNG_ANGEKUENDIGT_TYP, SCHULUNG_WIEDER_TYP])) || [])
+      .map((x) => x && x.id).filter((x) => istSchwester(x) || istWieder(x));
+    if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
+    return weg.length;
+  } catch (e) { console.warn("[verwaltung] Schulung-Ankündigung zurückziehen", e); return 0; }
+}
+import { SCHULUNG_ANGEKUENDIGT_PRAEFIX, SCHULUNG_ANGEKUENDIGT_TYP } from "../notifications/ereignisse.js";   // AUD-D03-G1-004
+import { SCHULUNG_ABGESAGT_PRAEFIX, SCHULUNG_ABGESAGT_TYP, SCHULUNG_WIEDER_PRAEFIX, SCHULUNG_WIEDER_TYP } from "./schulungAvis.js";   // r29c-02
+
+// ============================================================
+//  r29c-02 (11.11.2026) — L'ANNULATION PART AVEC LE RETOUR.
+//  Le miroir d'AUD-D03-G1-004. Une Schulung revenue du Papierkorb laissait
+//  « Schulung abgesagt » dans la cloche à côté de « Schulung wieder
+//  angesetzt » : deux vérités pour un fait. Et une SECONDE annulation avec le
+//  même motif était la même cloche (même id, même texte) : la garde de
+//  répétition de `sende` l'avalait, et l'homme lisait encore « wieder
+//  angesetzt ». Au retour, l'annulation (`schulung-abgesagt:<id>` et ses
+//  sœurs nominatives) est retirée ; à l'annulation, `angekuendigtZurueckziehen`
+//  retire aussi « wieder angesetzt ». `zurueckziehenAlle` oublie le mémo
+//  d'envoi : la cloche suivante repart. Jamais bloquant (rend 0).
+// ============================================================
+export async function abgesagtZurueckziehen(schulungId) {
+  const id = clean(schulungId);
+  if (!id) return 0;
+  try {
+    const istSchwester = schwesterVon(SCHULUNG_ABGESAGT_PRAEFIX + id);
+    const weg = ((await notificationsRepository.meldungenVomTyp([SCHULUNG_ABGESAGT_TYP])) || [])
+      .map((x) => x && x.id).filter((x) => istSchwester(x));
+    if (weg.length) await notificationsRepository.zurueckziehenAlle(weg);
+    return weg.length;
+  } catch (e) { console.warn("[verwaltung] Schulung-Absage zurückziehen", e); return 0; }
+}

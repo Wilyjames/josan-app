@@ -64,7 +64,7 @@ describe("① C1 · avant Krank — T02 tient le véhicule, la FG et le Fuel", (
 
   it("le monde tenait T02 comme Fahrer avant l'incident", async () => {
     await alsAkteur(AKT_FUHRPARK, () => fuhrparkRepository.zuordnen({
-      fahrzeugId: FZ.id, mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FUHRPARK.name,
+      fahrzeugId: FZ.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FUHRPARK.name,
     }));
     const f = await alsAkteur(AKT_EINSATZ, () => fahrgemeinschaftRepository.anlegen({
       datum: DATUM, baustelle: BAUSTELLE, abfahrtOrt: "VT10F-G4-C1 Betrieb",
@@ -106,7 +106,7 @@ describe("① C1 · avant Krank — T02 tient le véhicule, la FG et le Fuel", (
       const offenAvant = S0.zuordnungen.find((z) => z.fahrzeugId === FZ.id && !z.bis);
       expect(offenAvant.mitarbeiterId, "avant l'Ersatz, T02 tenait encore le véhicule").toBe(t02().id);
       await alsAkteur(AKT_FUHRPARK, () => fuhrparkRepository.zuordnen({
-        fahrzeugId: FZ.id, mitarbeiterId: ersatz().id, mitarbeiterName: ersatz().name,
+        fahrzeugId: FZ.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: ersatz().id, mitarbeiterName: ersatz().name,
         akteur: AKT_FUHRPARK.name, erwartetMaId: t02().id,
       }));
       const S = await fuhrparkRepository.uebersicht();

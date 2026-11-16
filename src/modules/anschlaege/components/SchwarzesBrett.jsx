@@ -6,7 +6,8 @@
 //  `darfVerwalten` : la personne peut créer/supprimer (direction) ; sinon vue
 //  lecture + accusé « gelesen ».
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { autorAnzeige } from "../autorAnzeige.js";   // AUD-D07-G2-008 : jamais l'adresse comme auteur
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -15,7 +16,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig } from "../logic.js";
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { ANSCHLAEGE_KEY } from "../repository.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { NUR_BESETZTE_ROLLEN_SCHALTER } from "../logic.js";   // AUDIT2-1113 A2-gestes-10 ; T28 (12.11) : la panne n'est pas « rien »
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -28,7 +29,7 @@ function revDatum(iso) {
 }
 
 export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesamtMitarbeiter = 0, toast,
-  empfaengerQuellen = null }) {
+  empfaengerQuellen: empfaengerQuellenRoh = null }) { const empfaengerQuellen = empfaengerQuellenRoh && (() => { try { return schalterAn(NUR_BESETZTE_ROLLEN_SCHALTER); } catch { return false; } })() ? { ...empfaengerQuellenRoh, nurBesetzteRollen: true } : empfaengerQuellenRoh;   // AUDIT2-1113 A2-gestes-10 (AUS = l'objet reçu, tel quel)
   // n°52 : l'écran qui publie fournit QUI existe (Mitarbeiter, profils de
   // bureau) — la règle du « qui est visé » reste, elle, dans la logique pure.
   const an = useAnschlaege(leser, { verwalten: darfVerwalten, empfaengerQuellen });
@@ -97,6 +98,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   //  04.09.2026 — R7 · une signature posée par erreur se retire (même geste,
   //  même mot et même motif obligatoire que côté Mitarbeiter,
   //  MaAnschlaege.jsx l.39). Elle n'existait que sur le téléphone.
+  // R3.3 — die Bestätigung, die die Porte ablehnt (Recht aus der Matrix
+  // genommen, Kollision erschöpft), sagt es : vorher lief der Fehler
+  // ungefangen ins Leere und der Knopf tat schlicht nichts.
+  const lesen = async (a) => {
+    try { await an.alsGelesen(a.id); }
+    catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+  };
   const zurueckziehen = async (a) => {
     const r = await frage({
       titel: tt("Lesebestätigung zurücknehmen?"), text: a && a.titel,
@@ -136,6 +144,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   //  réseau obligerait à tout retaper, alors que le geste est à reprendre.
   const erstellen = async () => {
     if (!titel.trim() && !text.trim()) { toast && toast(tt("Bitte Titel oder Text eingeben"), "warn"); return; }
+    // R3.3 (Koordinator-Entscheid) — ein « Gültig bis » in der Vergangenheit
+    // beim ANLEGEN : der Aushang ginge an alle hinaus und wäre sofort für alle
+    // Leser unsichtbar. Warnen und bestätigen lassen (Bearbeiten : wie bisher).
+    if (gueltigBisVorbei(gueltigBis) && !await frage({ gefahr: true,
+      titel: tt("„Gültig bis“ liegt in der Vergangenheit"), text: gueltigBis,
+      details: tt("Der Aushang wäre sofort für alle Leser unsichtbar. Trotzdem veröffentlichen?"),
+      okLabel: tt("Trotzdem veröffentlichen") })) return;
     setBusy(true);
     try {
       await an.erstellen({
@@ -153,19 +168,19 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
 
   const oeffnenDatei = async (a) => {
     if (!a.dateiId) return;
-    const f = await getFile(a.dateiId);
+    const f = await getFile(a.dateiId).catch(() => null);   // 11.11 : hors ligne → le mot, pas une promesse rejetée
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
     setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
   };
 
   // ============================================================
-  //  04.09.2026 — RÈGLE (1) DE WILFRID · EFFACER UN AUSHANG.
+  //  04.09.2026 — RÈGLE (1) DE PROPRIETAIRE · EFFACER UN AUSHANG.
   //  (audit A2-35 : « ni phrase, ni motif ».) La question existait mais
   //  réduite au titre : elle ne disait pas que l'annonce ne revient pas.
   //
   //  UN POINT DE L'AUDIT EST REFUSÉ ICI, PIÈCE EN MAIN. Il écrit « l'annonce
   //  et ses Lesebestätigungen partent ». Le dépôt dit l'inverse depuis la
-  //  décision de Wilfrid du 02.09 (les 245), et le code l'applique :
+  //  décision de Proprietaire du 02.09 (les 245), et le code l'applique :
   //  `anschlaegeRepository.loeschen` GARDE `state:anschlag_lesungen` et
   //  compte les signatures laissées debout dans son entrée de Verlauf
   //  (`signaturenBehalten: true`). Écrire dans la boîte que les signatures
@@ -216,13 +231,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   //  la cible a changé effacerait une preuve vraie.
   const [bearb, setBearb] = useState(null);   // { id, titel, text, zielgruppe, gueltigBis, grund }
   const bearbeitenStarten = (a) => setBearb({ id: a.id, titel: a.titel || "", text: a.text || "",
-    zielgruppe: Array.isArray(a.zielgruppe) ? (a.zielgruppe[0] || "alle") : (a.zielgruppe || "alle"),
-    gueltigBis: a.gueltigBis || "", grund: "",
+    zielgruppe: Array.isArray(a.zielgruppe) ? (a.zielgruppe[0] || "alle") : (a.zielgruppe || "alle"), zielMehrfach: Array.isArray(a.zielgruppe) && a.zielgruppe.length > 1 ? a.zielgruppe[0] : null,   // D2 : plusieurs cibles → le <select> n'en montre qu'une ; non touché, la cible reste ENTIÈRE
+    gueltigBis: gueltigBisTag(a.gueltigBis) || a.gueltigBis || "", grund: "",   // un horodatage complet (restauration) → le JOUR que le champ date sait lire
     // S72 — « Hanna y ajoute le plan des lits » : l'annexe se joint après coup.
     dateiName: a.dateiName || "", dateiId: a.dateiId || null });
   //  05.09.2026, S72 — joindre une pièce à un avis DÉJÀ publié. Même chemin
   //  que la création (`prepFile` → `saveFile`), même bouton, même mot.
-  const bearbDateiRef = useRef(null);
+  const bearbDateiRef = useRef(null); const bearbLaeuft = useRef(false);   // 11.11 : un double tap n'écrit pas deux corrections
   const bearbDateiWaehlen = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = "";
@@ -236,15 +251,15 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   };
   const bearbeitenSpeichern = async () => {
     if (!bearb || !bearb.grund.trim()) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
-    try {
-      await an.aendern(bearb.id,
-        { titel: bearb.titel, text: bearb.text, zielgruppe: bearb.zielgruppe,
+    if (bearbLaeuft.current) return; bearbLaeuft.current = true; try {
+      const r = await an.aendern(bearb.id,
+        { titel: bearb.titel, text: bearb.text, zielgruppe: bearb.zielMehrfach && bearb.zielgruppe === bearb.zielMehrfach ? undefined : bearb.zielgruppe,
           gueltigBis: bearb.gueltigBis || null,
           dateiName: bearb.dateiName || null, dateiId: bearb.dateiId || null },
         bearb.grund);
       setBearb(null);
-      toast && toast("✎ " + tt("Anschlag geändert — Unterschriften bleiben"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      toast && toast(r && r.inhaltGeaendert && r.entwertet > 0 ? "✎ " + tt("Anschlag geändert") + " — " + r.entwertet + " · " + tt("Bitte erneut lesen") : "✎ " + tt("Anschlag geändert — Unterschriften bleiben"));   // D1 : fond changé → combien doivent relire
+    } catch (e) { toast && toast(tt(e.message), "err"); } finally { bearbLaeuft.current = false; }
   };
 
   //  S62 — « 2/6 » ne dit pas QUI manque. On nomme, et on peut rappeler.
@@ -258,40 +273,66 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
+  const formular = (
+      <div className="an-form no-print">
+        <input className="inp" placeholder={tt("Titel des Anschlags")} value={titel} onChange={(e) => setTitel(e.target.value)} />
+        <textarea className="inp" rows={3} placeholder={tt("Text der Ankündigung …")} value={text} onChange={(e) => setText(e.target.value)} />
+        <div className="an-form-row">
+          <label className="an-lbl">{tt("Zielgruppe")}
+            <JosanWahl className="inp" value={Array.isArray(zielgruppe) ? zielgruppe[0] : zielgruppe} onChange={(e) => setZielgruppe(e.target.value)}>
+              {ZIELGRUPPEN.map((z) => <option key={z.id} value={z.id}>{tt(z.label)}</option>)}
+            </JosanWahl>
+          </label>
+          <label className="an-lbl">{tt("Gültig bis")}
+            <DatumFeld className="inp" value={gueltigBis} onChange={(e) => setGueltigBis(e.target.value)} />
+          </label>
+          <button className="btn-ghost sm" onClick={() => dateiRef.current && dateiRef.current.click()}>
+            📎 {dateiName ? dateiName : tt("Datei anhängen")}
+          </button>
+          <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
+          <span className="grow" />
+          <button className="btn-prim" data-anker="pm-aushang-veroeffentlichen" disabled={busy} onClick={erstellen}>{tt("Veröffentlichen")}</button>
+        </div>
+      </div>
+  );
+  //  04.11.2026 · Inhaber 04.11 (Profil LN, Mitteilungen) — « ce n'est pas
+  //  beau du tout cette fenêtre ». Ein LEERES Brett nahm eine ganze Karte ein
+  //  (Kopf, Untertitel, offenes Formular, « Noch keine Anschläge. »). Leer
+  //  wird es EINE Zeile ; wer veröffentlichen darf (`darfVerwalten`, die
+  //  Matrix — unverändert), klappt das Formular mit « + Aushang erstellen »
+  //  auf. Das Formular bleibt im DOM (details), nur eingeklappt.
+  if (an.liste.length === 0) {
+    const zeile = (
+      <>
+        <span className="an-kompakt-ic" aria-hidden="true">📌</span>
+        <b className="an-kompakt-t">{tt("Schwarzes Brett")}</b>
+        <span className="an-kompakt-s">{tt("Noch keine Anschläge.")}</span>
+      </>
+    );
+    return (
+      <section className="sec anschlaege an-kompakt">
+        {darfVerwalten ? (
+          <details className="an-kompakt-d">
+            <summary className="an-kompakt-z">{zeile}<span className="an-kompakt-knopf no-print">＋ {tt("Aushang erstellen")}</span></summary>
+            <div className="an-kompakt-form">{formular}</div>
+          </details>
+        ) : <div className="an-kompakt-z">{zeile}</div>}
+      </section>
+    );
+  }
   return (
     <section className="sec anschlaege">
       {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
-      <div className="sec-h"><span className="sec-n">📌</span><span className="sec-t">{tt("SCHWARZES BRETT")}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📌")}</span><span className="sec-t">{tt("SCHWARZES BRETT")}</span>
         {meineOffenen > 0 && <span className="sec-act"><span className="wchip red">{meineOffenen} {tt("neu")}</span></span>}</div>
       <div className="sec-sub">{tt("Aushänge & Ankündigungen für alle oder gezielte Gruppen — mit Lesebestätigung.")}</div>
       <div className="sec-b">
 
-        {darfVerwalten && (
-          <div className="an-form no-print">
-            <input className="inp" placeholder={tt("Titel des Anschlags")} value={titel} onChange={(e) => setTitel(e.target.value)} />
-            <textarea className="inp" rows={3} placeholder={tt("Text der Ankündigung …")} value={text} onChange={(e) => setText(e.target.value)} />
-            <div className="an-form-row">
-              <label className="an-lbl">{tt("Zielgruppe")}
-                <JosanWahl className="inp" value={Array.isArray(zielgruppe) ? zielgruppe[0] : zielgruppe} onChange={(e) => setZielgruppe(e.target.value)}>
-                  {ZIELGRUPPEN.map((z) => <option key={z.id} value={z.id}>{tt(z.label)}</option>)}
-                </JosanWahl>
-              </label>
-              <label className="an-lbl">{tt("Gültig bis")}
-                <DatumFeld className="inp" value={gueltigBis} onChange={(e) => setGueltigBis(e.target.value)} />
-              </label>
-              <button className="btn-ghost sm" onClick={() => dateiRef.current && dateiRef.current.click()}>
-                📎 {dateiName ? dateiName : tt("Datei anhängen")}
-              </button>
-              <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
-              <span className="grow" />
-              <button className="btn-prim" data-anker="pm-aushang-veroeffentlichen" disabled={busy} onClick={erstellen}>{tt("Veröffentlichen")}</button>
-            </div>
-          </div>
-        )}
+        {darfVerwalten && formular}
 
         <div className="an-liste">
           {an.liste.length === 0
-            ? <div className="empty">{tt("Noch keine Anschläge.")}</div>
+            ? <LeerOderFehlerSchalter quelle={ANSCHLAEGE_KEY}><div className="empty">{tt("Noch keine Anschläge.")}</div></LeerOderFehlerSchalter>
             : an.liste.map((a) => {
                 const gelesen = an.hatGelesen(a.id);
                 //  S62 — cet avis me vise-t-il, MOI, aujourd'hui ? (même règle
@@ -300,7 +341,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                 // Test final 11.08 · DÉFAUT n°61 — L'ACCUSÉ DE LECTURE NE
                 // POUVAIT PAS DIRE « SUR COMBIEN ».
                 //
-                // Wilfrid : « le Lesebestätigung est obsolète ». Il l'était.
+                // Proprietaire : « le Lesebestätigung est obsolète ». Il l'était.
                 // L'ancien calcul lisait `zielgruppe.includes("mitarbeiter")`
                 // — un test de TABLEAU — alors que le sélecteur produit une
                 // CHAÎNE. « Alle Mitarbeiter », le cas le plus courant,
@@ -333,21 +374,21 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                 // gestion : c'est là que la relance se décide.
                 const offene = darfVerwalten ? an.offeneLeser(a.id) : [];
                 return (
-                  <div key={a.id} className={"an-item" + (gelesen ? "" : " ungelesen")}>
+                  <div data-anker="teamleiter-schwarzes-brett" key={a.id} className={"an-item" + (gelesen ? "" : " ungelesen")}>
                     <div className="an-item-h">
                       <span className="an-item-titel">📌 {a.titel}</span>
                       <span className="wchip" title={tt("Zielgruppe")}>{zielgruppeLabel(a.zielgruppe)}</span>
-                      {a.gueltigBis && <span className="fns">{tt("bis")} {revDatum(a.gueltigBis)}</span>}
+                      {a.gueltigBis && <span className="fns">{tt("bis")} {revDatum(gueltigBisTag(a.gueltigBis) || a.gueltigBis)}</span>}
                       <span className="grow" />
-                      {darfVerwalten && <button className="btn-ghost sm" title={tt("Bearbeiten")}
+                      {darfVerwalten && <button data-anker="pm-aushang-suivi" className="btn-ghost sm" title={tt("Bearbeiten")}
                         onClick={() => bearbeitenStarten(a)}>✎</button>}
                       {darfVerwalten && <button className="edp-del" title={tt("Löschen")} onClick={() => loeschen(a)}>{tt("×")}</button>}
                     </div>
                     {/* Ce qui a été signé N'EST PAS ce qui est affiché : on le
                         dit, à côté du texte, et pas seulement au Verlauf. */}
                     {a.geaendertAm && (
-                      <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
-                        {a.geaendertVon ? " · " + a.geaendertVon : ""}
+                      <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(tagLokal(a.geaendertAm))}
+                        {a.geaendertVon ? " · " + autorAnzeige(a.geaendertVon, a.geaendertVonRolle || a.vonRolle) : ""}
                         {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
                         {/* ============================================================
                             05.09.2026, S72 — « GEÄNDERT AM … — BITTE ERNEUT LESEN ».
@@ -413,7 +454,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                       <button className="linkbtn" onClick={() => oeffnenDatei(a)}>📎 {a.dateiName}</button>
                     )}
                     <div className="an-item-f">
-                      <span className="fns">{a.von}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit" }) : ""}</span>
+                      <span className="fns">{autorAnzeige(a.von, a.vonRolle)}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit" }) : ""}</span>
                       <span className="grow" />
                       {/* n°54 : le ratio ne compte QUE les Mitarbeiter, comme
                           son total. Les lectures de la Disposition existent
@@ -427,8 +468,8 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                                 personne est du bruit — chaque public ne paraît
                                 que s'il est visé. Un avis sans destinataire du
                                 tout le dit en clair, au lieu d'un « 0 » muet. */}
-                            {gesamt ? `${b.gelesen}/${gesamt} ${tt("gelesen")}` : ""}
-                            {gesamtDispo ? `${gesamt ? " · " : ""}${b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
+                            {gesamt ? `${cibles && an.maGelesen ? an.maGelesen(a.id) : b.gelesen}/${gesamt} ${tt("gelesen")}` : ""}
+                            {gesamtDispo ? `${gesamt ? " · " : ""}${an.dispoGelesen ? an.dispoGelesen(a.id) : b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
                             {!gesamt && !gesamtDispo ? tt("Niemand angesprochen") : ""}</span>
                       )}
                       {/* S62 — ET SA PROPRE SIGNATURE, s'il est visé. Le bilan
@@ -444,7 +485,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                                 <button className="linkbtn" title={tt("Lesebestätigung zurücknehmen")}
                                   onClick={() => zurueckziehen(a)}>↩</button>
                               </>
-                            : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>)}
+                            : <button className="linkbtn" onClick={() => lesen(a)}>{tt("gelesen & verstanden ✓")}</button>)}
                     </div>
                     {/* ============================================================
                         04.09.2026 — R7 · ON NOMME CEUX QUI N'ONT PAS SIGNÉ.

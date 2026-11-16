@@ -1,7 +1,7 @@
 ﻿# ======================================================================
 #  JOSAN MARATHON v6 - MIGRATIONS SUPABASE ENTIEREMENT AUTOMATIQUES
 #
-#  Decision de Wilfrid (18.08.2026) : aucune intervention humaine, jamais.
+#  Decision de Proprietaire (18.08.2026) : aucune intervention humaine, jamais.
 #
 #  COMMENT, SANS MOT DE PASSE : le CLI Supabase a deja depose un jeton
 #  d'acces dans le gestionnaire d'identifiants Windows (`supabase login`).
@@ -219,7 +219,7 @@ function SqlOhneKommentare([string]$t) {
 # faux refus et en a fabrique un pire : le marqueur d'autorisation EST un
 # commentaire (« -- MARATHON-OK-DESTRUCTIF », porte 4 de l'en-tete), donc
 # SqlOhneKommentare l'effacait avec le reste. Mesure du 28.08 sur ces
-# memes lignes : une migration destructive PORTANT le marqueur de Wilfrid
+# memes lignes : une migration destructive PORTANT le marqueur de Proprietaire
 # sortait « DESTRUCTIF_REFUSE » exactement comme une migration nue. La
 # seule porte par laquelle un menage autorise pouvait passer etait soudee,
 # et le worker n'a pas le droit de poser le marqueur : plus personne ne
@@ -242,7 +242,7 @@ foreach ($f in $enAttente) {
 if ($dangereuses.Count -gt 0 -and -not $AutoriserDestructif) {
     $jeton = $null
     Note "REFUS : destructive(s) sans marqueur : $($dangereuses -join ', ')"
-    Note "Le worker n'a PAS le droit d'ajouter le marqueur lui-meme : cela remonte a Wilfrid."
+    Note "Le worker n'a PAS le droit d'ajouter le marqueur lui-meme : cela remonte a Proprietaire."
     Sortir "DESTRUCTIF_REFUSE" 5
 }
 

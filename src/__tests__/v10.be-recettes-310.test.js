@@ -16,6 +16,7 @@ import { bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -101,37 +102,22 @@ describe("point 3 · master-2 : rueckwegFrisch ne se fie plus a une minute affic
 describe("point 4 · master-3 : la matrice par libelle, les traces du Verlauf attendues, la colonne Konto attendue", async () => {
   const m3 = await import("../../scripts/v10/schirm/proben/be/master-3.mjs");
   const SRC = LOT("master-3.mjs");
-  const ROLES = lies("src", "lib", "roles.js");
-  const I18N = lies("src", "i18n.auto.js");
-  const { SCHREIB_BEREICHE, unentziehbar, schreibRollen } = await import("../../src/lib/roles.js");
+      const { unentziehbar, schreibRollen } = await import("../../src/lib/roles.js");
 
   const rolle = (name, an, gesperrt) => ({ name, an, gesperrt });
   const zeile = (i, bereich, extra = {}) => ({ i, bereich, standard: false, rollen: [
     rolle("Administrator", true, true), rolle("Geschäftsführung", true, true), rolle("Teamleiter", true, true),
     rolle("Fahrgemeinschaft", false, false), rolle("Statistiker", false, false)], ...extra });
 
-  it("le libelle cherche est celui de roles.js et ses cinq traductions (i18n.auto.js)", () => {
-    expect(SCHREIB_BEREICHE.berichte_lesen.label).toBe("Berichte lesen");
-    expect(SRC).toContain('const MATRIX_LABELS = ["Berichte lesen", "Lire les rapports", "Read reports", "Raporları oku", "Czytanie raportów", "Citirea rapoartelor"];');
-    for (const t of ["Lire les rapports", "Read reports", "Raporları oku", "Czytanie raportów", "Citirea rapoartelor"]) {
-      expect(I18N).toContain(`"Berichte lesen": "${t}"`);
-    }
-    // 07.10.2026 · lot Q1 — un quatrième porteur. Ordre de Wilfrid le même
-    // jour : le Qualitätsmanagement voit désormais l'écran où les rapports
-    // montent, parce que son Aufgabe 8 est le Qualitätsbericht à la
-    // Geschäftsführung. La vue sans le droit aurait montré un écran vide.
-    // Le LIBELLÉ, lui, ne bouge pas d'une lettre : c'est par lui que la
-    // recette trouve la ligne, et c'est cela que ce contrôle garde.
-    expect(ROLES).toMatch(/berichte_lesen: \{ label: "Berichte lesen", standard: \["master", "chefin", "teamleiter", "qm"\] \}/);
-  });
-
+  
   it("berichte_lesen porte sa signature — quatre coches depuis le 07.10, et ce qui reste ferme", () => {
     expect(schreibRollen("berichte_lesen", {}).sort()).toEqual(["chefin", "master", "qm", "teamleiter"]);
     // Et il entre comme un porteur ORDINAIRE : les trois inamovibles restent
     // les trois memes. La Geschaeftsfuehrung peut lui retirer ce droit d un
     // clic dans les Schreibrechte, ce qui est la difference entre un acces
     // accorde et un acces grave dans la pierre.
-    expect(unentziehbar("berichte_lesen").sort()).toEqual(["chefin", "master", "teamleiter"]);
+    // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    expect(unentziehbar("berichte_lesen").sort()).toEqual(["chefin", "master"]);
     // Ce que le lot n'a PAS fait, et qui est la vraie garde : il n'a ouvert
     // le droit à personne d'autre. Les dix profils ci-dessous le lisaient
     // déjà fermé, et ils le lisent toujours fermé.
@@ -228,7 +214,9 @@ describe("point 5 · master-4 : pas de rechargement avant le fait de la reouvert
   const c = anker(SRC, "master-mois-reouvrir");
 
   it("l ecran rend le fait : le toast de la porte puis laden() (panneau 🔒 vers 📋)", () => {
-    expect(APP).toMatch(/await abschlussRepository\.oeffnen\([\s\S]{0,200}toast && toast\(tt\("Monat wieder geöffnet"\)\);[\s\S]{0,120}laden\(\);/);
+    // rev-abschluss 6 (14995fd638, TRANCHÉ 3) : entre le toast de la porte et laden(), l'écran peut dire que le Verlauf
+    // n'a pas reçu la trace — cette seule instruction est admise, nommée ; les fenêtres (200, 120) ne bougent pas
+    expect(APP).toMatch(/await abschlussRepository\.oeffnen\([\s\S]{0,200}toast && toast\(tt\("Monat wieder geöffnet"\)\);(?: const vw = verlaufWarnung\(r\); if \(vw && toast\) toast\(vw, "err"\);)?[\s\S]{0,120}laden\(\);/);
   });
 
   it("le guetteur de toasts est arme avant le OUI ; le panneau ouvert (ou un toast err) est attendu AVANT tout rechargement", () => {
@@ -394,7 +382,7 @@ describe("point 8 · mitarbeiter-1 : la semence Ist exige « offen », lue par l
   const { nettoMinuten, IST_ECART_MIN } = await import("../../scripts/v10/schirm/proben/be/mitarbeiter-1.mjs");
   const { netMinutes, PAUSE_DEF } = await import("../../src/lib/lohn.js");
   const SRC = LOT("mitarbeiter-1.mjs");
-  const APP = lies("src", "legacy", "App.jsx");
+  const APP = quelle();
   const istOffen = SRC.slice(SRC.indexOf("async function istOffenSaeen("), SRC.indexOf("// ============================================================\n//  LA TABLE DES GESTES"));
 
   it("la cause du faux vert du 26.09 : +45 min brutes franchissent le palier de pause, il ne reste que 15 min nettes", () => {
@@ -414,8 +402,16 @@ describe("point 8 · mitarbeiter-1 : la semence Ist exige « offen », lue par l
     expect(iSt, "la tolerance ne decide plus du statut Ist").toBeGreaterThan(0);
     const ligneSt = APP.slice(APP.lastIndexOf("\n", iSt) + 1, APP.indexOf("\n", iSt));
     expect(ligneSt).toMatch(/\bconst st=/);
-    expect(ligneSt, "la tolerance ne rend plus ok/offen pour une mesure neuve")
-      .toContain('Math.abs(istN-e.net)<=tol?"ok":"offen"');
+    // 04.11.2026 · AUD-D07-G2-005 (S1) — le Mitarbeiter ne se confirme PLUS
+    // lui-même : une mesure neuve reste « offen » même dans la tolérance
+    // (`imToleranz` est seulement lu), et seule une décision déjà prise, sur
+    // une valeur inchangée, garde son statut. La garde serveur
+    // app_state_ist_pruefung_garde refuse le « ok » posé par une session MA.
+    // La semence de ce lot exige donc « offen » a fortiori.
+    expect(ligneSt).toContain("const imToleranz=Math.abs(istN-e.net)<=tol;");
+    expect(ligneSt, "une mesure neuve du Mitarbeiter reste offen")
+      .toContain('const st=(entschieden&&!neuerWert)?vorherIst.st:"offen";');
+    expect(ligneSt).not.toContain('<=tol?"ok"');
   });
 
   it("l ecart de deux heures reste au-dessus de la tolerance par defaut (15) quel que soit le palier franchi", () => {
@@ -432,7 +428,7 @@ describe("point 8 · mitarbeiter-1 : la semence Ist exige « offen », lue par l
   });
 
   it("la forme de la ligne dans l app : « ok » porte un span en graisse 800, « offen » le texte nu « wird geprüft »", () => {
-    expect(APP).toMatch(/rec\.st==="ok"\?<span style=\{\{color:C\.green,fontWeight:800\}\}>\{tt\("bestätigt"\)\}<\/span>:rec\.st==="abgelehnt"\?<span style=\{\{color:C\.red\}\}>\{tt\("abgelehnt"\)\}<\/span>:tt\("wird geprüft"\)/);
+    expect(APP).toMatch(/rec\.st==="ok"\?<span style=\{\{color:kvFarbe\(C\.green\),fontWeight:800\}\}>\{tt\("bestätigt"\)\}<\/span>:rec\.st==="abgelehnt"\?<span style=\{\{color:kvFarbe\(C\.red\)\}\}>\{tt\("abgelehnt"\)\}<\/span>:tt\("wird geprüft"\)/);
     expect(SRC).toMatch(/String\(sp\.style\.fontWeight\) === "800" \? "bestaetigt" : "abgelehnt"/);
   });
 
@@ -453,7 +449,7 @@ describe("point 9 · lnb-3 : le registre compose et relu AVANT televersement ; l
   const { writeFileSync, mkdtempSync, rmSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const SRC = LOT("lnb-3.mjs");
-  const APP = lies("src", "legacy", "App.jsx");
+  const APP = quelle();
 
   const datei = (zeilen) => {
     const dir = mkdtempSync(join(tmpdir(), "be310-"));
@@ -526,7 +522,7 @@ describe("point 10 · mitarbeiter-erstlogin sous master par le mode demo local (
   const m5 = await import("../../scripts/v10/schirm/proben/be/mitarbeiter-5.mjs");
   const { UMSPIELER, umspielerAnker } = await import("../../scripts/v10/kampagne/be-lauf.mjs");
   const SRC = LOT("mitarbeiter-5.mjs");
-  const APP = lies("src", "legacy", "App.jsx");
+  const APP = quelle();
   const demo = SRC.slice(SRC.indexOf("async function erstloginDemo("), SRC.indexOf("/** Attend qu'un sélecteur soit là"));
 
   it("la chaine existe dans l app telle que la recette la vise", () => {

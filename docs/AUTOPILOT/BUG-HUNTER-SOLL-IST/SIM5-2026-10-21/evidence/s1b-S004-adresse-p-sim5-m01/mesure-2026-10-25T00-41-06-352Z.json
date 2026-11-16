@@ -1,0 +1,196 @@
+{
+  "quand": "2026-10-25T00:40:53.143Z",
+  "compte": "p-sim5-m01",
+  "adresse": "Bahnhofstr. 5, 67346 Speyer",
+  "instance": "S004/S012 (profil, Startpunkt/Adresse)",
+  "build_servi": "index-BmqQyz9R.js",
+  "nav": {
+    "ok": true
+  },
+  "valeur_avant": "",
+  "toast": "Startpunkt aktualisiert — Stammdaten angepasst ✓",
+  "valeur_apres_reload": "Bahnhofstr. 5, 67346 Speyer",
+  "banniere_incomplet_encore_presente": false,
+  "ecritures": [
+    {
+      "horodatage": "2026-10-25T00:40:56.176Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.191Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.192Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.192Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.202Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.202Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.203Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.366Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.374Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.377Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.386Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:56.394Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:58.933Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:59.110Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/push_kette_bereit",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:40:59.568Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/stammdaten_fichen_lesen",
+      "statut": 403
+    },
+    {
+      "horodatage": "2026-10-25T00:40:59.779Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.705Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.719Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.719Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.724Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.725Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.726Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.732Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.734Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.743Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.744Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.832Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:02.920Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:04.673Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-25T00:41:04.707Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/push_kette_bereit",
+      "statut": 200
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026 · DÉCISION 9 DE WILFRID — « UN VORSCHUSS PAR JOUR ».
+//  05.09.2026 · DÉCISION 9 DE PROPRIETAIRE — « UN VORSCHUSS PAR JOUR ».
 //
 //  docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md, ligne 9 :
 //      « Fenêtre anti-doublon des Vorschüsse (S10) : UN PAR JOUR
@@ -9,7 +9,7 @@
 //  demande 300,00 € « Miete » à 19:40, l'écran tourne, il reclique à 19:41 —
 //  DEUX Vorschüsse arrivent chez la gestion. La réparation du matin a posé une
 //  fenêtre de DIX MINUTES : elle couvrait le double clic et le retry réseau,
-//  rien de plus. Le correcteur l'a rendue à Wilfrid comme ce qu'elle était —
+//  rien de plus. Le correcteur l'a rendue à Proprietaire comme ce qu'elle était —
 //  une règle d'ARGENT qu'il n'avait pas écrite (10.fix.json, offen ②). Il a
 //  tranché : la journée.
 //
@@ -17,7 +17,7 @@
 //  (agenten-szenario-s10-vorschuss-doppelt.test.js) mesure la fenêtre AVEC LA
 //  CONSTANTE : « juste avant `VORSCHUSS_WIEDERHOLUNG_MS` ça rapproche, juste
 //  après ça passe ». Cette clause reste vraie si quelqu'un remet 10 minutes —
-//  et la décision de Wilfrid disparaîtrait sans qu'un seul banc rougisse.
+//  et la décision de Proprietaire disparaîtrait sans qu'un seul banc rougisse.
 //  Celui-ci épingle le CHIFFRE, et il le nomme.
 //
 //  CE QU'IL NE TOUCHE PAS : les trois autres bornes de la règle (statut,
@@ -91,7 +91,7 @@ describe("DÉCISION 9 — la fenêtre anti-doublon d'un Vorschuss est LA JOURNÉ
   it("la journée n'efface pas les trois autres bornes — une décision rend le geste possible aussitôt", () => {
     // Contre-épreuve : si l'élargissement à 24 h avait été posé SANS elles, un
     // homme dont l'avance vient d'être refusée à 10 h ne pourrait plus rien
-    // redemander avant le lendemain. Ce n'est pas la décision de Wilfrid.
+    // redemander avant le lendemain. Ce n'est pas la décision de Proprietaire.
     for (const status of ["genehmigt", "abgelehnt", "abgezogen", "rueckfrage"]) {
       expect(wiederholterVorschuss([vorschuss({ status })], vorschuss({ id: undefined }),
         spaeter(2 * STUNDE)), `statut ${status}, deux heures plus tard`).toBeNull();
@@ -118,7 +118,7 @@ describe("DÉCISION 9 — la fenêtre anti-doublon d'un Vorschuss est LA JOURNÉ
   //  élargie n'était consultée que pour un appelant SANS `id`, la doctrine
   //  S10 posant que « deux id différents sont deux dépôts ». Or l'écran du
   //  Mitarbeiter porte l'id de son brouillon et en forge un NEUF après chaque
-  //  envoi réussi (`entwurfRef.current = uid()`). La décision de Wilfrid ne
+  //  envoi réussi (`entwurfRef.current = uid()`). La décision de Proprietaire ne
   //  retenait donc PERSONNE : le bilan des 100 l'a écrit noir sur blanc
   //  (SZENARIEN-100-BILANZ-FINAL, § 5, point 6 — « un second Vorschuss
   //  identique déposé deux heures plus tard passe encore »).
@@ -188,7 +188,7 @@ describe("DÉCISION 9 À LA PORTE — un Vorschuss par homme et par jour de Berl
     expect(message, "le second dépôt du jour est refusé").not.toBe("");
     expect(message, "et il nomme le montant déjà demandé").toContain("300,00");
     expect(message, "et l'heure de Berlin, celle que Hasan a vue").toContain("19:40");
-    expect(message, "et la sortie : modifier le premier").toContain("ändern");
+    expect(message, "et la sortie VRAIE (11.11.2026, P005-07 : le Mitarbeiter ne peut pas modifier son Vorschuss) : attendre la décision ou écrire à la Lohnbuchhaltung").toContain("warte auf die Entscheidung oder schreib der Lohnbuchhaltung"); expect(message, "plus de geste promis qui n'existe pas").not.toContain("ändern");
     const { antraege } = await repo.uebersicht();
     expect(antraege, "une seule ligne chez la gestion").toHaveLength(1);
     expect(antraege[0].id).toBe(erste.id);

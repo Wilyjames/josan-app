@@ -1,0 +1,72 @@
+{
+ "mutant": false,
+ "tailles": {
+  "320x568": {
+   "blaetter": [
+    "heute",
+    "menu"
+   ],
+   "befund": {
+    "heute": {
+     "gr": [
+      38,
+      44
+     ],
+     "R": [],
+     "zu": true
+    },
+    "menu": {
+     "gr": [
+      38,
+      44
+     ],
+     "R": [],
+     "zu": true
+    }
+   }
+  },
+  "390x844": {
+   "blaetter": [
+    "heute",
+    "menu"
+   ],
+   "befund": {
+    "heute": {
+     "gr": [
+      38,
+      44
+     ],
+     "R": [],
+     "zu": true
+    },
+    "menu": {
+     "gr": [
+      38,
+      44
+     ],
+     "R": [],
+     "zu": true
+    }
+   }
+  },
+  "1440x900": {
+   "blaetter": [
+    "heute"
+   ],
+   "befund": {
+    "heute": {
+     "gr": [
+      38,
+      38
+     ],
+     "R": [],
+     "zu": true
+    },
+    "menu": {
+     "desktop": "kein Menü ≥ 1024 (coque L1198)"
+    }
+   }
+  }
+ },
+ "rot": 0
+}

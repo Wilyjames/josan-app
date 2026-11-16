@@ -14,7 +14,7 @@
 //
 //  ② LA CORBEILLE DU TANKBELEG.
 //     `tankbelegDirektLoeschen` était un `filter` sec sur une pièce qui porte
-//     un MONTANT et la photo qui le prouve. Règle de la maison (Wilfrid,
+//     un MONTANT et la photo qui le prouve. Règle de la maison (Proprietaire,
 //     04.09) : « une suppression = corbeille + Papierkorb + wiederherstellen,
 //     jamais un filter sec sur une pièce qui porte de l'argent ou une
 //     preuve ». La porte de retour porte les cinq marques : rôle habilité,
@@ -36,7 +36,9 @@ import { verlaufListe } from "../../../lib/verlauf.js";
 import LeitstandBelege from "../components/LeitstandBelege.jsx";
 
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
-const MONAT = new Date().toISOString().slice(0, 7);
+import { berlinTag } from "../../../lib/dates.js";
+//  le mois de la maison (Berlin), comme le code : en UTC, la 1re heure du mois tombait le mois d'avant (A.q-waechter, bancs datés)
+const MONAT = berlinTag(new Date()).slice(0, 7);
 const MOTIF = "war kein Doppel — der Beleg gehört zur Baustelle 100 SI";
 const KF = { bearbeiter: "Kraftstoff-Manager", rolle: "kraftstoff" };
 

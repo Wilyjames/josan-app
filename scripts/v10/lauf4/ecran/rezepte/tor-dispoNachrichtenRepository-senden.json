@@ -1,0 +1,29 @@
+{
+  "familie": "tor-dispoNachrichtenRepository-senden",
+  "schirm": "msgs",
+  "braucht": [
+    "an",
+    "text"
+  ],
+  "toren": [
+    "dispoNachrichtenRepository.senden"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"dispoteam.kopf\"]",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"dispoteam.kollege.${eingabe.an.0}\"]",
+      "nav": true
+    },
+    {
+      "fuelle": ".dt-eingabe textarea.dt-ta",
+      "wert": "$eingabe.text"
+    },
+    {
+      "klick": "[data-anker=\"dispoteam.senden\"]"
+    }
+  ],
+  "anmerkung": "En-tête Dispo-Team › la fenêtre › le collègue › le composer. Lignes lues sur 39f14f7cc (train 24 déployé, schreibmatrix-dispomsgs-t24), CET 07.11.2026. ① src/modules/dispoteam/components/DispoTeamKopf.jsx:80, <button data-anker=\"dispoteam.kopf\" onClick={() => setOffen(\"\")}> ouvre la fenêtre (portail, :92-93) : navigation. ② src/modules/dispoteam/components/DispoTeamPanel.jsx:60, la ligne du collègue, data-anker={\"dispoteam.kollege.\" + (k.email || k.kennung)} — la clef est l’e-mail du destinataire, an[0] du geste. ③ le texte : src/modules/dispoteam/components/DispoTeamPanel.jsx:571, <textarea className=\"dt-ta\"> dans .dt-eingabe (:566), SANS ancre, visé par sa classe (règle 1). ④ src/modules/dispoteam/components/DispoTeamPanel.jsx:572, <button data-anker=\"dispoteam.senden\" onClick={senden}> → dispoNachrichtenRepository.senden (:386 par abschicken). L’id, von et vonName du geste ne sont pas dans braucht : l’écran les fabrique (neueId(), la session). L’art reste celle de l’onglet par défaut ; un geste d’une autre art (aufgabe, empfehlung) demanderait le pas dispoteam.art.<art> (:537), non posé ici parce que le geste nomme art « nachricht »."
+}

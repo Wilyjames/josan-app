@@ -1,0 +1,166 @@
+{
+  "quand_reel_utc": "2026-10-22T21:24:22.371Z",
+  "compte": "p-sim5-m01",
+  "etapes": {
+    "plan": {
+      "nav": {
+        "ok": true,
+        "attente_ms": 5634
+      },
+      "heure_reelle": "2026-10-22T21:24:30.592Z",
+      "texte_apercu": "‹\nKW 43 · 19.10-25.10.26\n▾\n›\n0 Einsätze · 0:00 h\n⏰ Wecker laden (.ics)\n3 Tage · 1 Tag · 2 Std vorher\n🔕 Push aufs Handy\nantippen\n🌿 Freie Tage:\nMo 19.10.26\nDi 20.10.26\nMi 21.10.26\nDo 22.10.26\nFr 23.10.26\nSa 24.10.26\nSo 25.10.26\nDiese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿\nDiese Woche keine Einsätze\n🚨 Notfall\n112\n📍 Meinen Standort senden",
+      "sap_share_vus": [],
+      "mots_wortlaut_vus": [],
+      "A4_materiel_cartes_trouvees": 0
+    },
+    "profil": {
+      "nav": {
+        "ok": true,
+        "attente_ms": 743
+      },
+      "heure_reelle": "2026-10-22T21:24:33.007Z",
+      "mots_wortlaut_vus": [],
+      "postfach_vu": false,
+      "S018_section_visible": true,
+      "S018_etat": "keine",
+      "S012_champ_visible": true,
+      "S012_toast": "Profilfoto gespeichert",
+      "S012_ligne_visible_sans_reload": true,
+      "S012_bouton_ansehen_present": false,
+      "S012_ligne_visible_apres_reload": true
+    },
+    "plan2": {
+      "nav": {
+        "ok": true,
+        "attente_ms": 707
+      },
+      "heure_reelle": "2026-10-22T21:24:44.217Z",
+      "S021_accordeon_present": false,
+      "S021_erreur": "aucun accordeon PSA & Kleidung trouve (pas de mission avec PSA cette semaine ?)"
+    }
+  },
+  "build_servi": "index-Bm9QYjqY.js",
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T21:24:25.651Z",
+      "methode": "POST",
+      "chemin": "/auth/v1/token",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.687Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.708Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.713Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.715Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.716Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.719Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.725Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.728Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.732Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.732Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:27.733Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:30.182Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/push_kette_bereit",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:32.566Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:32.578Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/push_kette_bereit",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:34.808Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/app_state",
+      "statut": 201
+    },
+    {
+      "horodatage": "2026-10-22T21:24:36.201Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:41.639Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/push_kette_bereit",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:41.654Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T21:24:43.801Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/push_kette_bereit",
+      "statut": 200
+    }
+  ],
+  "conclusion": "Passe combinee tour 2 : A4/554(1) releves (Plan), S018 lu (Profil), S012 et S021 ECRITURE REELLE tentee -- voir champs par etape pour le detail."
+}

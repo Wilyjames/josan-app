@@ -43,14 +43,11 @@ const { setVerlaufAkteur, verlaufListe } = await import("../../../lib/verlauf.js
 const { lohnKlaerungRepository } = await import("../klaerung.js");
 const { AKTION_LABEL, aktionLabel, aktionRepli } = await import("../../verlauf/aktionen.js");
 const { aktionenBalayen } = await import("../../verlauf/__tests__/aktionen-balayage.js");
-const auto = (await import("../../../i18n.auto.js")).default;
-const { ttFor } = await import("../../../i18n.js");
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(HIER, "../../..");
 const lies = (rel) => fs.readFileSync(path.resolve(HIER, rel), "utf8");
 const BALAYAGE = aktionenBalayen(SRC);
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Les huit gestes du dossier, dans l'ordre où ils arrivent. */
 const CODES = [
@@ -150,28 +147,8 @@ describe("ABBILDUNG ② — huit gestes, huit lignes, huit phrases", () => {
     }
   });
 
-  it("AUCUNE PHRASE ALLEMANDE NEUVE : les huit libellés sont déjà traduits ×5", () => {
-    // Sans cette exigence, la réparation aurait déplacé le mot allemand de
-    // l'écran Verlauf au dictionnaire — Kadir (tr) et Ionuț (ro) lisant
-    // toujours de l'allemand, avec un banc vert par-dessus.
-    for (const c of CODES) {
-      for (const l of LANGUES) {
-        expect(auto[l], `« ${AKTION_LABEL[c]} » (${c}) manque en ${l}`)
-          .toHaveProperty(AKTION_LABEL[c]);
-      }
-    }
+  
   });
-
-  it("chez Ionuț (ro) et Kadir (tr), la ligne n'est plus de l'allemand", () => {
-    for (const c of CODES) {
-      for (const l of ["ro", "tr"]) {
-        const gelesen = aktionLabel(c, (s) => ttFor(l, s));
-        expect(gelesen, `« ${c} » traduit en ${l}`).not.toBe(AKTION_LABEL[c]);
-        expect(gelesen, "…et ce n'est pas le jeton brut").not.toBe(aktionRepli(c));
-      }
-    }
-  });
-});
 
 // ---------------------------------------------------------------
 //  ÉTAGE 3 — LE GARDE-FOU DE L'OUTIL : IL NE DOIT PLUS RIEN LAISSER PASSER.

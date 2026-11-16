@@ -22,20 +22,21 @@
 //  lecture (mapStatus) ; aucune écriture ne renomme un champ v1.
 //  Fonctions pures, testables sans React.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagNachweisbar, tagZaehltAlsBaustellentag } from "../../lib/tagMarken.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden } from "./logic.js";
+import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
-// 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : la MÊME autorité
+// 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : la MÊME autorité
 // que le Statistik-Modul (statistik/sammler.js) pour « cette Zuordnung
 // compte-t-elle déjà, ou attend-elle encore une libération humaine ? »
 // (Wortlaut 25.07, §34). Une seconde lecture recopiée ici aurait fini par
 // diverger au premier champ ajouté au sidecar `state:tankbelegzuordnung`.
 import { istZuordnungFreigegeben } from "../kraftstoff/logic.js";
+import { istStorniert } from "../../lib/istStorniert.js";   // 13.11 · A3-lib-09 : « storniert » se lit plié, comme la paie
 
 // n°94 : désigner UNE personne pour une box — le Sakra d'abord, le BÜP à
 // défaut. Les deux portent le Nachweis (`traegtLn`) ; quand il faut n'en
@@ -69,7 +70,7 @@ export const grundLabel = (id) =>
 export function parseAnsprechpartner(roh) {
   const s = String(roh || "").trim();
   if (!s) return null;
-  const mail = (s.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [""])[0];
+  const mail = (s.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/) || [""])[0];   // MOD-LN 1111 · 9 : un tiret dans le domaine (strabag-rail.com) coupait l'adresse ; le point final de phrase n'en fait pas partie
   const tel = ((s.replace(mail, "")).match(/\+?\d[\d\s/().-]{5,}\d/) || [""])[0].trim();
   let name = s;
   if (mail) name = name.replace(mail, "");
@@ -118,7 +119,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
     }
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(tagGeplant(D))) continue;
+      if (!(tagZaehltAlsBaustellentag(b, d) || (tagNachweisbar(b, d) && (lnRecMitInhalt(lnState[lnKey(week.tag, bi, d)]) || deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: lnKey(week.tag, bi, d) }) || abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d)))))) continue;   // R35 W1-Rest : une personne posée, ou un LN/RE déjà là (plan, rec, Zeitraum, document)
       const team = eins.filter((e) => e.block === bi && e.tag === d);
       const sak = traegerVor(team);
       const sakM = sak && sd ? maByName(sd, sak.name) : null;
@@ -128,7 +129,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // le Nachweis d une autre journee de cette box dont la periode englobe
       // ce jour fait foi — sinon les deux ecrans se contredisent, ce qui est
       // le defaut que la correction repare.
-      const eigenRec = lnState[key] || null;
+      const eigenRec = lnRecMitInhalt(lnState[key]);
       const deckung = eigenRec ? null
         : deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key });
       const rec = eigenRec || (deckung && deckung.rec) || null;
@@ -176,7 +177,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       //  et gagne donc l'égalité.
       // ------------------------------------------------------------
       const boxTs = String((boxRec && boxRec.ts) || "");
-      const recTs = String((rec && rec.ts) || "");
+      const recTs = [rec && rec.ts, rec && rec.pruefTs].map((x) => String(x || "")).sort().pop();   // REV-LN 1111 · D8 : un refus porte l'heure de sa PRÜFUNG (pruefTs), pas celle du dépôt
       const boxNeuer = boxDeckt
         && (rec && rec.st === "abgelehnt" ? boxTs > recTs : boxTs >= recTs);
       // 516 : là où state:ln se tait (« angefordert »), le Leistungsnachweis
@@ -191,7 +192,11 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
       // 508/509 : le Nachweis (LN/RE) reste dû pour un Ausfallschicht (payé OU non) ;
       // SEUL un jour Storniert n'exige aucun Nachweis. (≠ zaehlt, qui exempte à tort
       // les Ausfall unbezahlt/offen.)
-      const nachweisPflichtig = clean(D.status) !== "Storniert";
+      // m-L1 (i), 07.11.2026 : règle du LN-MANAGER et de la FACTURATION
+      // (Wortlaut 55, 42) — volontairement ≠ `lnGrund` (règle du Sakra, qui
+      // exclut l'Ausfall, le futur et le non confirmé). Ne pas aligner : voir
+      // ln/logic.js au-dessus de lnGrund et ml1-zwei-listen.test.js.
+      const nachweisPflichtig = !istStorniert(D.status);   // A3-lib-09 : « storniert » plié (décision M4 …b7a2 / chef-39 …rblh) ; règle m-L1 inchangée
       out.push({
         bi, d, key,
         title: (b.titles && b.titles[d]) || fallback,
@@ -199,13 +204,13 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
         dd: dayDate(week.monday, d),
         statusLabel: wirk.label || D.status || "",
         zaehlt,
-        team: team.map((e) => e.name),
+        team: [...new Set(team.map((e) => e.name))],   // REV-LN 1111 · P062-8 : une personne sur deux fonctions est nommée UNE fois (teamFns garde les deux)
         teamFns: team.map((e) => ({ name: e.name, funktion: e.funktion })),
         sakra: sak ? sak.name : "",
         sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
         sakraMail: (sakM && sakM.email) || "",
         ap: parseAnsprechpartner(D.ap) || boxAp,
-        rec,
+        rec, gedecktVon: deckung ? deckung.key : null,   // MOD-LN 1111 · 3 : la clé du Nachweis qui couvre ce jour — les gestes de décision agissent sur LUI (comme sakraZielKey côté Sakra)
         // Provenance du LN (Wortlaut §92 : 3 sources — Sakra / Mitarbeiter /
         // upload direct par le LN-Manager). Vide tant qu'aucun LN n'est arrivé
         // (angefordert). Un rec v1 sans champ `quelle` = fourni par le Sakra.
@@ -240,7 +245,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
           || (clean(rec.baustelle) && clean(rec.baustelle).toLowerCase()
             !== clean((b.titles && b.titles[d]) || fallback).toLowerCase()))),
         nachweisPflichtig,
-        needsLn: nachweisPflichtig && !lnVorhanden(lnStatus),
+        needsLn: nachweisPflichtig && !lnVorhanden(lnStatus) && !(planX && lnStatus === "eingereicht"),   // REV-LN 1111 · P062 (TRANCHÉ) : un jour déjà coché au plan qui reçoit un dépôt À PRÜFEN n'est pas « Ohne LN » (il reste « zu prüfen »)
         needsRe: nachweisPflichtig && !reFlag,
         // 516 : la pièce dérivée, pour que l'onglet Dateien la liste.
         dokument: dokument ? dokument.dokument : null,
@@ -390,7 +395,7 @@ export const boxKey = (tag, bi) => `${tag}|${bi}|box`;
 //  08.10.2026 · WORTLAUT 516 — LE LEISTUNGSNACHWEIS DÉRIVÉ DU PLAN COMPTE.
 //
 //  « ouvre le server...tume montre comment unterschreiben..il ya pasl
-//  ecran....ce que u vois n est que pour la demo.. » (Wilfrid, CEO, 17 h 25).
+//  ecran....ce que u vois n est que pour la demo.. » (Proprietaire, CEO, 17 h 25).
 //  Mesuré sur la production : huit Leistungsnachweise dérivés (507) étaient
 //  rangés dans la Dokumentenablage, et l'écran comptait « 35 OHNE LN »,
 //  parce qu'il ne lisait que state:ln, le magasin des FICHIERS déposés.
@@ -414,16 +419,16 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
   const boxTs = boxRec && boxRec.ts ? Date.parse(boxRec.ts) : NaN;
   const spaeterAbgelehnt = recs.some((r) => {
     if (r.st !== "abgelehnt") return false;
-    const rt = r.ts ? Date.parse(r.ts) : NaN;
+    const rts = [r.ts, r.pruefTs].map((x) => (x ? Date.parse(x) : NaN)).filter(Number.isFinite), rt = rts.length ? Math.max(...rts) : NaN;   // REV-LN 1111 · D8 : l'heure du refus = sa Prüfung
     if (!Number.isFinite(boxTs) || !Number.isFinite(rt)) return true;
     return rt >= boxTs;
   });
   if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || alleGecoched))
-    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || "" };
+    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || ((neuesteZuerst(recs).find((r) => r.fileId) || {}).quelle) || "" }; // R35 N1 : la source de la pièce acceptée (la plus récente)
   // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
-  const eing = recs.find((r) => mapStatus(r) === "eingereicht");
+  const eing = neuesteZuerst(recs).find((r) => mapStatus(r) === "eingereicht"); // R35 N1 : la remise la PLUS RÉCENTE (un dépôt du LN-Management après la pièce du MA)
   if (eing) return { lnStatus: "eingereicht", boxRec, quelle: eing.quelle || "sakra" };
-  const abg = recs.find((r) => r.st === "abgelehnt");
+  const abg = neuesteZuerst(recs).find((r) => r.st === "abgelehnt");
   if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" };
   // 516 : la box dont CHAQUE jour qui compte a sa pièce dérivée l'a aussi.
   const tage = zaehlendTage.length ? zaehlendTage : aktiveTage;
@@ -448,14 +453,16 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
     const aktiveTage = [];
     for (let d = 0; d < 7; d++) {
-      const D = (b.days && b.days[d]) || {};
-      if (tagGeplant(D)) aktiveTage.push(d);
+      // REV-LN 1111 · D9 : variable morte retirée (eslint no-unused-vars), ligne gardée
+      if (tagNachweisbar(b, d)) aktiveTage.push(d);
     }
     if (!aktiveTage.length) return;
     // 508/509 : dans le contexte LN/RE, « les jours qui comptent » = ceux qui
     // exigent un Nachweis = tous SAUF Storniert (un Ausfallschicht payé OU non
     // reste dû ; seul Storniert n'exige aucun Nachweis/Zuordnung).
-    const zaehlendTage = aktiveTage.filter((d) => clean((b.days[d] || {}).status) !== "Storniert");
+    // m-L1 (i), 07.11.2026 : même règle que `nachweisPflichtig` (Wortlaut 55,
+    // 42 : l'Ausfall reste facturé), volontairement ≠ `lnGrund` du Sakra.
+    const zaehlendTage = aktiveTage.filter((d) => !istStorniert((b.days[d] || {}).status));   // A3-lib-09 : plié (M4 …b7a2) ; règle m-L1 inchangée
     const spanTage = zaehlendTage.length ? zaehlendTage : aktiveTage;
     const vonD = spanTage[0], bisD = spanTage[spanTage.length - 1];
     const von = dayDate(week.monday, vonD), bis = dayDate(week.monday, bisD);
@@ -494,7 +501,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = nul
     const tage = aktiveTage.map((d) => {
       const D = (b.days && b.days[d]) || {};
       const dK = lnKey(week.tag, bi, d);
-      const dEigen = lnState[dK] || null;
+      const dEigen = lnRecMitInhalt(lnState[dK]);
       const dDeck = dEigen ? null
         : deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: dK });
       const rec = dEigen || (dDeck && dDeck.rec) || null;
@@ -562,8 +569,8 @@ export function wochenTage(week) {
   const set = new Set();
   (week.blocks || []).forEach((b) => { if (!b) return;
     for (let d = 0; d < 7; d++) {
-      const D = (b.days && b.days[d]) || {};
-      if (tagGeplant(D)) set.add(d);
+      // REV-LN 1111 · D9 : variable morte retirée (eslint no-unused-vars), ligne gardée
+      if (tagNachweisbar(b, d)) set.add(d);
     }
   });
   return [...set].sort((a, b) => a - b).map((d) => ({ d, dd: dayDate(week.monday, d) }));
@@ -572,6 +579,30 @@ export function wochenTage(week) {
 /** n°61 (04.08) : les jours zählenden d'un bloc couverts par un Zeitraum ISO
  *  [von,bis] — la base de « le LN est zugeordnet au chantier dans tout son
  *  Zeitraum » quand le Sakra a saisi la période à l'upload. */
+/**
+ *  R3.3 — DIE TAGE, DEREN HAKEN EINE ZURÜCKGENOMMENE ENTSCHEIDUNG MITNIMMT.
+ *  `akzeptieren` setzt den LN-Haken auf jeden zählenden Tag des Zeitraums ;
+ *  Zurücknehmen, Entkoppeln und Ablehnen nahmen nur den Tag der Clé zurück —
+ *  Di–Fr blieben « X » und lasen sich später als « akzeptiert ». Hier : der
+ *  Tag der Clé und jeder Tag des Zeitraums, außer ein ANDERER akzeptierter
+ *  Nachweis desselben Kastens deckt ihn (eigene Clé oder eigener Zeitraum).
+ */
+export function hakenTageZurueck(week, bi, key, zeitraum, lnState) {
+  const eigen = Number(String(key || "").split("|")[2]);
+  const tage = new Set(Number.isInteger(eigen) ? [eigen] : []);
+  if (zeitraum && zeitraum.von && zeitraum.bis)
+    tageImZeitraum(week, bi, zeitraum.von, zeitraum.bis).forEach((d) => tage.add(d));
+  const andere = Object.entries(lnState || {}).filter(([k, rec]) => k !== key
+    && k.startsWith(`${week && week.tag}|${bi}|`) && LN_AKZEPTIERT_ST.includes(rec && rec.st));
+  const gedeckt = new Set();
+  for (const [k, rec] of andere) {
+    gedeckt.add(Number(k.split("|")[2]));
+    const zr = rec.zeitraum;
+    if (zr && zr.von && zr.bis) tageImZeitraum(week, bi, zr.von, zr.bis).forEach((d) => gedeckt.add(d));
+  }
+  return [...tage].filter((d) => !gedeckt.has(d)).sort((a, b) => a - b);
+}
+
 export function tageImZeitraum(week, bi, vonIso, bisIso) {
   if (!week || !week.blocks || !week.blocks[bi] || !vonIso || !bisIso) return [];
   const lo = vonIso <= bisIso ? vonIso : bisIso;
@@ -580,8 +611,8 @@ export function tageImZeitraum(week, bi, vonIso, bisIso) {
   const out = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    const aktiv = tagGeplant(D);
-    if (!aktiv || clean(D.status) === "Storniert") continue;
+    const aktiv = tagNachweisbar(b, d);
+    if (!aktiv || istStorniert(D.status)) continue;
     const dd = dayDate(week.monday, d);
     const iso = dd ? isoDay(dd) : null;
     if (iso && iso >= lo && iso <= hi) out.push(d);
@@ -623,8 +654,8 @@ export function reTageDesBlocks(week, bi, quellen = []) {
   const out = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    if (!(tagGeplant(D))) continue;
-    if (clean(D.status) === "Storniert") continue;
+    if (!(tagNachweisbar(b, d))) continue;
+    if (istStorniert(D.status)) continue;
     const dd = dayDate(week.monday, d);
     const t = dd ? isoDay(dd) : null;
     const gedeckt = quellen.some((q) => {
@@ -714,7 +745,7 @@ export function kaestenDerWoche(week) {
     const anrs = new Set();
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (tagGeplant(D)) tage.push(d);
+      if (tagNachweisbar(b, d)) tage.push(d);
       if (D.anr) anrs.add(clean(D.anr));
     }
     if (!tage.length) return;
@@ -840,10 +871,10 @@ export function reZuordnungZiele(week, current, lnState = {}, sd = null) {
 //  source pour un seul fait. Elle hérite au passage du n°94 : un BÜP qui porte
 //  le Nachweis entre dans la statistique, comme il entre dans le canal.
 // ============================================================
-export function sakraQualitaet(data, lnState = {}) {
-  const stat = new Map();
+/* MOD-LN 1111 · 11 */ function lnStateJeWoche(lnState) { const m = new Map(); for (const k of Object.keys(lnState || {})) { const t = k.split("|").slice(0, -2).join("|"); if (!m.has(t)) m.set(t, {}); m.get(t)[k] = lnState[k]; } return m; } export function sakraQualitaet(data, lnState = {}) {
+  const stat = new Map(); const jeWoche = lnStateJeWoche(lnState);   // MOD-LN 1111 · 11 : chaque semaine ne relit que SES clés (avant : toutes les clés × chaque jour × chaque semaine)
   (data && data.weeks || []).forEach((week) => {
-    for (const e of lnManagementListe(week, lnState, (data && data.stammdaten) || null)) {
+    for (const e of lnManagementListe(week, jeWoche.get(week && week.tag) || {}, (data && data.stammdaten) || null)) {
       if (!e.zaehlt || !e.sakra) continue;
       const s = stat.get(e.sakra) ||
         { name: e.sakra, gesamt: 0, akzeptiert: 0, abgelehnt: 0, eingereicht: 0, offen: 0 };
@@ -910,7 +941,7 @@ export function tankbelegDateien(fuelreq, sd = null, zuordnung = {}) {
         zrVon: z ? z.zr_von || null : null, zrBis: z ? z.zr_bis || null : null,
         anr: z ? z.anr || null : null,
         zugeordnet: ziele.length > 0,
-        // 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PORTE
+        // 24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA PORTE
         // MORTE. `tankbelegZuordnungFreigeben`/`tankbelegZuordnungVerwerfen`
         // existent (managementRepository.js), mais AUCUN écran ne les
         // appelait — ce mapping-ci ne rendait même pas `z.automatisch`/
@@ -997,7 +1028,7 @@ export const verlaufMeta = (aktion) =>
 //  MÊME A-NUMMER sur le Einsatzzeitraum programmé, lors de l'upload du
 //  Rechnung ou du LN, reçoivent le même LN ou le RE upload. »
 //
-//  Décisions actées avec Wilfrid : regroupement = NOM **ET** A-Nummer (les
+//  Décisions actées avec Proprietaire : regroupement = NOM **ET** A-Nummer (les
 //  deux) ; Einsatzzeitraum = DATES LIBRES von→bis.
 //
 //  Pourquoi une fonction à part : les attributions groupées existantes
@@ -1030,9 +1061,9 @@ export function boxenGleicherBaustelle(weeks, lnState, sd, { titel, anr, von, bi
     return d.getTime();
   };
   const lo = grenze(von, false), hi = grenze(bis, true);
-  const out = [];
+  const out = []; const jeWoche = lnStateJeWoche(lnState);   // MOD-LN 1111 · 11
   (weeks || []).forEach((w, wi) => {
-    lnBaustellenboxen(w, lnState, sd).forEach((box) => {
+    lnBaustellenboxen(w, jeWoche.get(w && w.tag) || {}, sd).forEach((box) => {
       if (!box.zaehlt) return;
       if (vergleichbar(box.title) !== T) return;
       const gedeckteTage = (box.zaehlendTage || []).filter((d) => {
@@ -1086,4 +1117,12 @@ export function verantwortlicheDerBox(week, bi, sd) {
       return { id: m ? m.id : null, name: x.name, funktion: x.funktion };
     }),
   };
+}
+
+/** R35 · 28.10.2026 (N1) — les recs d'une box, le plus récent d'abord (`ts`) ;
+ *  sans horodatage, après les datés, dans leur ordre. */
+function neuesteZuerst(recs) {
+  return (Array.isArray(recs) ? recs : []).map((r, i) => [r, i])
+    .sort(([a, i], [b, j]) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")) || i - j)
+    .map(([r]) => r);
 }

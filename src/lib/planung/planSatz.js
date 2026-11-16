@@ -67,7 +67,10 @@ export function postenAus(text) {
       if (!frei(ab, bis)) continue;
       belegt.push([ab, bis]);
       const vor = normalisieren(m[1] || "");
-      const zahl = /^\d+$/.test(vor) ? Number(vor) : ZAHLWORT[vor];
+      // revue 11.11 (l-revue-d PS1) : le chiffre qui FINIT une heure (« von 22 bis 6 SA », « 22-6 SA », « 7:30 SA ») ou un
+      // nombre à virgule (« 1,5 SA ») n'est pas un nombre de postes — le compte est alors SUPPOSÉ (1), et le brouillon le dit.
+      const istUhr = /^\d+$/.test(vor) && /(?:\bbis|\d\s*[-–]|\d[:.,])\s*$/iu.test(t.slice(0, m.index).replace(/\s+$/, " ").replace(/([:.,])\s+$/, "$1 "));
+      const zahl = istUhr ? 0 : /^\d+$/.test(vor) ? Number(vor) : ZAHLWORT[vor];
       treffer.push({ ab, funktion: `${f.code} ${f.k}`, anzahl: zahl > 0 ? zahl : 1, anzahlAngenommen: !(zahl > 0) });
     }
   }
@@ -81,7 +84,7 @@ export function baustelleAus(text) {
   const roh = m ? txt(m[1]) : "";
   if (!roh) return null;
   // Un sigle de fonction ou un nom de jour n'est pas un chantier.
-  if (wochentagAus(roh) != null) return null;
+  if (wochentagAus(roh) != null) { const ohneTag = roh.replace(/\s+(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)$/iu, ""); if (ohneTag === roh || !ohneTag || /^(?:am|an|den|fuer|für|von|ab|le|on)$/iu.test(ohneTag) || wochentagAus(ohneTag) != null) return null; return ohneTag; }   // 27.10.2026 : « Plane Hanau Montag … » (sans « am ») gardait le jour dans le nom et perdait le chantier
   const sigel = new Set(FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel).toUpperCase()));
   return sigel.has(roh.toUpperCase()) ? null : roh;
 }
@@ -103,7 +106,7 @@ export function planSatz(text, { week = null } = {}) {
 
   let d = wochentagAus(text);
   const dat = datumAus(text);
-  if (d == null && dat) {
+  if (dat) { const genannt = d;   // 27.10.2026 : un jour ET une date — la date décide, et un désaccord se nomme au lieu de ranger la Schicht sur le jour dit
     // Une date écrite : on cherche son jour dans la semaine affichée.
     d = null;
     if (week && week.monday) {
@@ -112,7 +115,7 @@ export function planSatz(text, { week = null } = {}) {
         if (x.getDate() === dat.tag && x.getMonth() + 1 === dat.monat && (dat.jahr == null || x.getFullYear() === dat.jahr)) { d = i; break; }
       }
     }
-    if (d == null) fehlend.push("tag_ausserhalb");
+    if (d == null) fehlend.push("tag_ausserhalb"); else if (genannt != null && genannt !== d) { fehlend.push("tag_widerspruch"); d = null; }
   } else if (d == null) fehlend.push("tag");
 
   const zeit = uhrzeitAus(text, dat ? dat.roh : "");

@@ -263,7 +263,10 @@ describe("le circuit du Nachtrag (repository)", () => {
     await expect(projekteRepository.nachtragStatus(n.id, "genehmigt", "PM"))
       .rejects.toThrow(/Geschäftsführung/);
     await projekteRepository.nachtragStatus(n.id, "genehmigt", "GF", "", { istGf: true });
-    const fertig = await projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM");
+    // audit 10.11 (ln M4) : « abgerechnet » nomme sa facture — sans Rechnungs-Nr. la porte refuse
+    await expect(projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM")).rejects.toThrow(/Rechnungs-Nr/);
+    const fertig = await projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM", "", { rechnungNr: "RE-9" });
+    expect(fertig.rechnungNr).toBe("RE-9");
     expect(fertig.status).toBe("abgerechnet");
     expect(fertig.verlauf).toHaveLength(4);
   });

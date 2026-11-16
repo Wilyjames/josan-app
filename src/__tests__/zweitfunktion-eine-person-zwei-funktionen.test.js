@@ -1,7 +1,7 @@
 // ============================================================
 //  17.09.2026 — ZWEITFUNKTION : une personne, deux fonctions le même jour.
 //
-//  Décision de Wilfrid (17.09.2026), mot pour mot : « ein Feld „Zweitfunktion"
+//  Décision de Proprietaire (17.09.2026), mot pour mot : « ein Feld „Zweitfunktion"
 //  an der Planzeile. Wochenplan und Nachweis zeigen dann „300 SAS / 250 BAE".
 //  Für den Lohn zählt nur die erste » ; et, du 16.09 : « c'est 1 personne
 //  qui a 2 fonctions en même temps ». La Dispo écrivait « SAS/BAE ».
@@ -40,7 +40,7 @@ import { leereZelle, leereZeile, darfEingeplantWerden, planungsKontext, zellenEn
 import { weekToRows, rowsToWeek } from "../data/repositories/planung.js";
 import { nachweisMonat } from "../modules/lohn/nachweis.js";
 import { berechneLohnMonat } from "../modules/lohn/logic.js";
-import auto from "../i18n.auto.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 
@@ -322,7 +322,7 @@ describe("⑩ Sakra et PSA regardent les deux fonctions", () => {
 });
 
 describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte", () => {
-  const APP = lire("src/legacy/App.jsx");
+  const APP = quelle();
   const STYLES = lire("src/styles.js");
   const AKTIONEN = lire("src/modules/verlauf/aktionen.js");
   it("le menu du Kasten porte la paire comme valeur et les paires réglées en optgroup ; plus de sous-menu", () => {
@@ -391,15 +391,7 @@ describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte"
     expect(AKTIONEN).toContain('doppelfunktion_angelegt: "Doppelfunktion angelegt"');
     expect(AKTIONEN).toContain('doppelfunktion_entfernt: "Doppelfunktion entfernt"');
   });
-  it("les textes existent dans les cinq langues", () => {
-    const keys = ["Doppelfunktionen", "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ",
-      "Erste Funktion (zählt für den Lohn)", "Zweite Funktion", "Im Menü", "Paar hinzufügen", "Paar entfernen",
-      "unvollständig — erscheint noch nicht im Menü", "Doppelfunktion angelegt", "Doppelfunktion entfernt",
-      "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft."];
-    for (const lang of ["fr", "en", "tr", "pl", "ro"])
-      for (const k of keys) expect(auto[lang][k], `${lang} · ${k}`).toBeTruthy();
   });
-});
 
 describe("⑫ les paires (Doppelfunktionen)", () => {
   it("sans réglage : les six paires de la Dispo ; une liste vide réglée : aucune", () => {

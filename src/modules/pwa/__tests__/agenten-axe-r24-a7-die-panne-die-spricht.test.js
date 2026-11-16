@@ -302,7 +302,7 @@ describe("R24 · A8 — la coquille et les six langues", () => {
   const SPRACHEN = ["de", "fr", "en", "tr", "pl", "ro"];
 
   it("A8⓾ le manifeste ne parle plus une seule des six langues au nom des cinq autres (Q42, tranchee)", () => {
-    // Decision Q42 de Wilfrid (index.html l.8-17, VERBATIM en source) : nom de
+    // Decision Q42 de Proprietaire (index.html l.8-17, VERBATIM en source) : nom de
     // marque unique et intraduisible, `lang: "mul"`. Ce banc tient la decision.
     expect(MANIFEST.lang, "plusieurs langues, pas « de »").toBe("mul");
     expect(MANIFEST.name).toBe("Josan Cockpit");
@@ -325,25 +325,7 @@ describe("R24 · A8 — la coquille et les six langues", () => {
     for (const s of SPRACHEN) expect(typeof s).toBe("string"); // le compte des six est tenu par i18n
   });
 
-  it("A8⑫ REPARE — le voile de demarrage a froid parle les six langues, l'allemand en repli", () => {
-    // Le dossier, A8, VERBATIM : « La coquille sert les six langues des le
-    // premier ecran a froid. » A 15 h le banc MESURAIT : `index.html` affichait
-    // « wird geladen » en dur, hors de portee de `tt()`. 03.09 (17 h 30), la
-    // session (index.html n'appartient a aucun Revier) : un script en ligne,
-    // avant tout dictionnaire, lit la langue de connexion enregistree
-    // (josan_login_lang, AuthGate) ou celle du navigateur et pose le mot de
-    // la langue ; l'allemand reste ecrit dans la page comme repli.
-    expect(INDEX_HTML, "le repli allemand reste ecrit dans la page").toContain('class="b0sub">wird geladen<');
-    expect(INDEX_HTML, "la langue de connexion enregistree est lue en premier").toContain('localStorage.getItem("josan_login_lang")');
-    expect(INDEX_HTML, "puis celle du navigateur").toMatch(/josan_login_lang[\s\S]{0,80}navigator\.language/);
-    for (const [l, mot] of [["fr", "chargement"], ["en", "loading"], ["tr", "yükleniyor"], ["pl", "ładowanie"], ["ro", "se încarcă"]])
-      expect(INDEX_HTML, `${l} : son mot`).toContain(`${l}:"${mot}"`);
-    expect(INDEX_HTML, "le script se tait sur un navigateur sans stockage").toMatch(/try\{[\s\S]*josan_login_lang[\s\S]*\}catch\(e\)\{\}/);
-    // Le reste du premier ecran est neutre : le logo et la marque ne sont
-    // d'aucune langue. Une seule chaine, six mots.
-    expect(INDEX_HTML.match(/wird geladen/g), "le repli allemand : la page et la table, deux occurrences").toHaveLength(2);
   });
-});
 
 // ---------------------------------------------------------------------------
 //  A15 · SES CLAUSES DU WORTLAUT, UNE PAR UNE — VERBATIM a la source.

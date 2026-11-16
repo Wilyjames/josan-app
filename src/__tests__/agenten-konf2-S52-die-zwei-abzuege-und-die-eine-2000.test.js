@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  06.09.2026 · CONFIRMATION KONF2 — ELEMENT S52
 //  « Rückzahlung, Lohnart 2000 und der geschlossene Monat »
@@ -15,9 +16,9 @@
 //
 //  CE QUE LA RELECTURE DES PORTES A TROUVE, ET QUE CE BANC EPINGLE :
 //
-//  ① LE FICHIER DATEV CONTREDISAIT UNE DECISION DE WILFRID. La passe du
+//  ① LE FICHIER DATEV CONTREDISAIT UNE DECISION DE PROPRIETAIRE. La passe du
 //    05.09 avait lu l'exigence de S52 (« 2 postes 2000 ») comme une exigence
-//    du fichier comptable et ouvert une ligne 2000 par retenue. Wilfrid avait
+//    du fichier comptable et ouvert une ligne 2000 par retenue. Proprietaire avait
 //    tranche la meme question le matin meme, sur S30 : « 2 · Lohnart 2000
 //    unique au DATEV — UNE LIGNE, doctrine n°113 tient ; le cahier se
 //    corrige » (ENTSCHEIDUNGEN-26-2026-09-05.md). Le correcteur de S30 l'avait
@@ -115,9 +116,9 @@ describe("KONF2 · S52 — la colonne Abzüge porte les deux motifs, le DATEV un
     expect(lignes[0].betrag).toBe(-139.37);
     expect(lignes[0].bezeichnung).toBe("Abzuege (Vorschuss/Kraftstoff)");
     const csv = csvDatev(lauf(), SD, null);
-    expect(csv).toContain("-139.37");
-    expect(csv, "les deux montants ne se dispersent pas dans le fichier").not.toContain("-111.00");
-    expect(csv).not.toContain("-28.37");
+    expect(csv).toContain("-139,37");
+    expect(csv, "les deux montants ne se dispersent pas dans le fichier").not.toContain("-111,00");
+    expect(csv).not.toContain("-28,37");
   });
 
   it("④ le motif d'un Vorschuss vient de la porte de la COUPE, pas de la DEMANDE", () => {

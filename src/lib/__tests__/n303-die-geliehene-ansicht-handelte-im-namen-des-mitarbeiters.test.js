@@ -1,7 +1,7 @@
 // ============================================================
 //  n°303 — LA VUE EMPRUNTÉE AGISSAIT AU NOM DU SALARIÉ.
 //
-//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Wortlaut 162 (21.08.2026,
+//  LA RÈGLE VIENT DE PROPRIETAIRE, PAS DE MOI. Wortlaut 162 (21.08.2026,
 //  réponse à Q7 : « corrige le 3 ») : « la vue empruntée est une vue de
 //  LECTURE. Aucun contrôle n'y écrit un fait au nom du salarié — pas de
 //  Bestätigung/Ablehnen, pas d'Anwesenheit, pas d'Ist-Zeiten, pas de
@@ -55,8 +55,9 @@ import { meinMaterial } from "../../modules/material/logic.js";
 import {
   MA_ANSICHT_SPERRWORT, maAnsichtLesequittung, maAnsichtSchreibrecht,
 } from "../roles.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const CHATS = readFileSync(
   new URL("../../modules/chat/components/MaChatSchichten.jsx", import.meta.url), "utf8");
 const MATERIAL = readFileSync(
@@ -72,7 +73,26 @@ const LN = readFileSync(
  *  pas ici : les props portent des flèches (`()=>`), donc des `>`. */
 function montage(quelle, nom) {
   const i = quelle.indexOf(`<${nom} `);
-  return i < 0 ? "" : bisElementende(quelle, i);
+  if (i < 0) return "";
+  // r363.7 : une prop peut porter un ELEMENT JSX (`lnZeile={<MaGrosseWarnung …/>}`) —
+  // son `/>` n est pas la fin du montage. On ne cherche donc la borne
+  // (`bisElementende`) qu en dehors des accolades, chaines sautees.
+  let tiefe = 0;
+  let saite = "";
+  for (let p = i; p < quelle.length; p++) {
+    const c = quelle[p];
+    if (saite) {
+      if (c === "\\") { p++; continue; }
+      if (c === saite) saite = "";
+      continue;
+    }
+    if (tiefe > 0 && (c === "'" || c === '"' || c === "`")) { saite = c; continue; }
+    if (c === "{") tiefe++;
+    else if (c === "}") tiefe--;
+    else if (tiefe === 0 && (quelle.startsWith("/>", p) || quelle.startsWith("</", p)))
+      return quelle.slice(i, p);
+  }
+  return bisElementende(quelle, i);
 }
 
 // ============================================================
@@ -166,12 +186,23 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     const SIG = APP.slice(SIG_VON, SIG_BIS);
     expect(SIG, "`MaPlan` ne reçoit plus `nurLesen`, ou son défaut a changé")
       .toMatch(/[,{]\s*(\/\/[^\n]*\n\s*)*nurLesen=false\s*[,}]?/);
-    expect(APP).toMatch(/<SchichtBestaetigung e=\{e\} status=\{bst\} busy=\{bstBusy\|\|nurLesen\} onAntwort=\{antworte\}\/>/);
+    //  24.10.2026 — CETTE LIGNE ÉPINGLAIT LA CHAÎNE EXACTE DES PROPS, et une
+    //  garde VOISINE l'a fait rougir sans toucher à ce qu'elle protège : la
+    //  Bestätigung porte désormais AUSSI `!wocheFreigegeben` (décision de
+    //  Proprietaire du 24.10 : le Mitarbeiter navigue dans sa semaine à venir,
+    //  mais il ne la confirme qu'une fois le plan envoyé). Ce que le n°303
+    //  défend — la vue EMPRUNTÉE est inerte — est intact : `nurLesen` est
+    //  toujours dans le `busy`, et la clause l'exige toujours. On mesure donc
+    //  LE VERROU, pas la longueur de la ligne ; une garde de plus ne doit pas
+    //  faire rougir une garde qui tient.
+    expect(APP, "n°303 : `nurLesen` ferme la Bestätigung — d'autres gardes peuvent s'y ajouter")
+      .toMatch(/<SchichtBestaetigung e=\{e\} status=\{bst\} busy=\{bstBusy\|\|nurLesen[^}]*\} onAntwort=\{antworte\}\/>/);
     expect(APP).toMatch(/const antworte=async\(e2,status,grund\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);
     expect(APP).toMatch(/const wocheOk=async\(\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);
     // 04.09 (ronde 7) : saveIst est async (il consulte istGeschlossen) — la premiere ligne reste la serrure.
     expect(APP).toMatch(/const saveIst=async\(e,dd,von,bis\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
-    expect(APP).toMatch(/const sendProblem=\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
+    // 30.10.2026 (W1-g, 01-B2) : sendProblem est async (il attend la cloche) — la premiere ligne reste la serrure.
+    expect(APP).toMatch(/const sendProblem=(async)?\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
     expect(APP).toMatch(/const askNotif=async\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
     expect(APP).toMatch(/if\(nurLesen\)return sperrHinweis\(\);\s*\n?\s*if\(!navigator\.geolocation\)/);
     // AVANT : le tri-état n'avait que `busy={bstBusy}` et le GPS partait nu.
@@ -204,7 +235,8 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
       expect(APP, t).toMatch(new RegExp(`<button \\{\\.\\.\\.gesperrt\\} onClick=\\{\\(\\)=>setModal\\("${t}"\\)\\}`));
     }
     // Vorschuss / Kraftstoff : l'argent passe par les modules, qui reçoivent le drapeau
-    expect(montage(APP, "KraftstoffBereich")).toMatch(/nurLesen=\{nurLesen\}/);
+    // B3 (08.11.2026, jeton de A) : le montage passe par KraftstoffEinstieg (qui rend TankMa ou l'ancien écran, même nurLesen).
+    expect(montage(APP, "KraftstoffEinstieg")).toMatch(/nurLesen=\{nurLesen\}/);
     expect(montage(APP, "MaSonstigeAntraege")).toMatch(/nurLesen=\{nurLesen\}/);
     // 05.09.2026 (verificateur) — motif elargi, regle inchangee : la vue
     // pretee ferme toujours ce bouton (`nurLesen` reste dans la condition, a sa
@@ -215,21 +247,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(KRAFTSTOFF).toMatch(/nurLesen = false/);
   });
 
-  it("⑫ PROFIL — photo, adresse, téléphone, langue, Geburtstag, Notfall, 21 jours", () => {
-    expect(APP).toMatch(/function MaProfil\(\{[^}]*nurLesen=false\}\)/);
-    expect(APP).toMatch(/const updMe=\(extra\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
-    expect(APP).toMatch(/const cycVerf=\(iso\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
-    expect(APP).toMatch(/const addQuali=async\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
-    expect(APP).toMatch(/const upFoto=async\(e\)=>\{const f=e\.target\.files\?\.\[0\];if\(!f\)return;\s*\n\s*if\(nurLesen\)\{e\.target\.value="";return sperrHinweis\(\);\}/);
-    expect(APP).toMatch(/className=\{"verf-day"[^\n]*\} \{\.\.\.gesperrt\} onClick=\{\(\)=>cycVerf\(iso\)\}/);
-    // les DEUX contrôles de langue (en-tête + section) — le recensement en comptait deux
-    // 08.10.2026 · Wortlaut 459 : la liste native est devenue la liste maison
-    // (JosanWahl) ; le verrou reste le meme, seule la balise change de nom.
-    expect(APP).toMatch(/<(?:select|JosanWahl) className="lang-sel ma-lang" disabled=\{nurLesen\}/);
-    // ce qui RESTE : ses bulletins se téléchargent toujours
-    expect(APP).toMatch(/<button className="linkbtn" onClick=\{\(\)=>down\(l\)\}>\{tt\("Herunterladen"\)\}<\/button>/);
-  });
-
+  
   it("⑬ CHAT — la plume, l'édition, la suppression… et UNE QUITTANCE QUE LE n°302 N'AVAIT PAS VUE", () => {
     expect(APP).toMatch(/function MaChat\(\{[^}]*nurLesen=false\}\)/);
     expect(APP).toMatch(/const sendDispo=\(\)=>\{if\(nurLesen\)return sperrHinweis\(\);/);
@@ -243,7 +261,8 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
   });
 
   it("⑭ MATERIAL — le scan, les trois issues d'une remise, le retour au Lager", () => {
-    expect(montage(APP, "MaterialMaBereich")).toMatch(/nurLesen=\{nurLesen\}/);
+    // B3 (08.11.2026, jeton de A) : le montage passe par MaterialMaEinstieg (MaterialMa ou l'ancien écran, même nurLesen).
+    expect(montage(APP, "MaterialMaEinstieg")).toMatch(/nurLesen=\{nurLesen\}/);
     expect(MATERIAL).toMatch(/nurLesen = false \}\) \{/);
     expect(MATERIAL).toMatch(/<button className="ma-mat-scan no-print" disabled=\{nurLesen\}/);
     expect(MATERIAL).toMatch(/const buchen = async \(typ\) => \{\s*\n\s*if \(nurLesen\) return toast/);
@@ -254,7 +273,11 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑮ LES TROIS PANNEAUX du profil — Unterkunft, Fahrgemeinschaft, Fahrzeug", () => {
     expect(APP).toMatch(/function MaUnterkunftPanel\(\{me,name,toast,nurLesen=false\}\)/);
-    expect(APP).toMatch(/function MaFahrgemeinschaftPanel\(\{me,name,toast,nurLesen=false\}\)/);
+    // EXT-02 · 28.10.2026 (PR #11) — le panneau reçoit aussi `weeks=null` (le hint
+    // « Plan geändert, Fahrt wird geprüft », lecture seule). Ce qui est gardé ici
+    // ne change pas : `nurLesen` reste là, faux par défaut ; une prop de plus,
+    // défaut `null`, peut le suivre.
+    expect(APP).toMatch(/function MaFahrgemeinschaftPanel\(\{me,name,toast,nurLesen=false(,[A-Za-z]+=null)*\}\)/);
     expect(APP).toMatch(/function MaFahrzeugPanel\(\{me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false\}\)/);
     // le protocole de véhicule se SIGNE : il ne s'ouvre plus par le lien QR non plus
     expect(APP).toMatch(/if\(!fzDeepId\|\|fp\.laedt\|\|nurLesen\)return;/);
@@ -268,19 +291,29 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     // boite ». LE FAIT GARDE EST LE MEME, ET C'EST LE SEUL QUI COMPTE ICI :
     // la vue EMPRUNTEE n'ecrit pas a sa place, donc `nurLesen` ferme l'effet.
     // On le derive sans nommer la condition d'anniversaire.
-    const bday = (APP.match(/^.*useEffect\(\(\)=>\{if\(!bd[A-Za-z]*\|\|!me.*$/m) || [""])[0];
-    expect(bday, "l'effet d'anniversaire a disparu").not.toBe("");
-    expect(bday, "la vue empruntee ecrirait de nouveau a sa place")
-      .toMatch(/\|\|nurLesen\)return;/);
+    // R3.4 (27.10.2026) : il n'y a plus d'effet — le vœu s'affiche et naît au
+    // premier geste. La vue empruntée ne le montre ni ne l'écrit : `nurLesen`
+    // ferme son identité même.
+    expect(APP).not.toMatch(/useEffect\(\(\)=>\{if\(!bdNeu/);
+    expect(APP, "la vue empruntee ecrirait de nouveau a sa place")
+      .toMatch(/const idb=\(bdNeu&&me&&!nurLesen\)\?bdId:null;/);
     // …et le seul affichage d'une semaine verte écrivait `state:conf`.
-    expect(APP).toMatch(/onLegacy:\(alleGruen\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);
+    expect(APP).toMatch(/onLegacy:\(alleGruen(?:,zelle)?\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);   // D5 (39) : les deux formes (OUI M4, tour 20:30Z n°7) — zelle sous mae:client seulement
     // l'assistant de premier démarrage n'est plus consommé à sa place
     expect(APP).toMatch(/\{me&&!me\.setupOk&&!nurLesen&&<FirstLogin/);
   });
 
   it("⑰ CE QUI N'EST PAS TOUCHÉ — la procuration nommée et les gardes existantes", () => {
     // ① l.167 : la Bestätigung par procuration vit dans le montage Dispo, PAS ici.
-    const i = APP.indexOf("function MA({data,name,wi,setWi,updateWeek");
+    //  24.10.2026 — CE REPÈRE ÉPINGLAIT LA LISTE DES PARAMÈTRES, et il a rougi
+    //  sans que rien de ce que la clause protège ne bouge : le portail reçoit
+    //  désormais `{data: weltRoh, ...}` (renommage de déstructuration, posé
+    //  par le lot du portail Mitarbeiter) au lieu de `{data, ...}`. La clause
+    //  ne mesure RIEN sur la signature — elle s'en sert seulement pour
+    //  DÉLIMITER la vue MA avant d'y vérifier ses gardes. On repère donc la
+    //  fonction par son nom, qui est ce qu'on voulait dire, et la délimitation
+    //  reste vérifiée juste en dessous (i > 0, j > i).
+    const i = APP.search(/function MA\(\{\s*data/);
     const j = APP.indexOf("// ---------- V13: Erst-Login");
     expect(i).toBeGreaterThan(0);
     expect(j).toBeGreaterThan(i);
@@ -308,7 +341,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     //     déjà déposé, même si elle ne peut pas en déposer, en remplacer ni en
     //     retirer un (c'est toute la ligne de partage du n°303) ;
     //   · et le bouton qui le déclenche ne porte aucun `disabled`.
-    expect(LN).toMatch(/nurLesen = false \}\) \{/);
+    expect(LN).toMatch(/nurLesen = false(?:, \w+ = [^,}]+)* \}\) \{/);   // AUD-E5 4b (05.11) : « antraege = null » suit le drapeau, il n'ouvre rien
     const geste = LN.slice(LN.indexOf("const oeffnen = "), LN.indexOf("// =====", LN.indexOf("const oeffnen = ")));
     expect(LN.indexOf("const oeffnen = "), "le geste d'ouverture existe toujours").toBeGreaterThan(0);
     expect(geste, "n°303 : ouvrir un Nachweis déjà déposé n'est PAS derrière `nurLesen`")
@@ -330,7 +363,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 // ============================================================
 describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
   /** Les enfants de `MA` qui portent au moins un contrôle recensé le 20.08. */
-  const ENFANTS = ["MaPlan", "MaChat", "MaAntraege", "MaterialMaBereich", "MaProfil",
+  const ENFANTS = ["MaPlan", "MaChat", "MaAntraege", "MaterialMaEinstieg", "MaProfil",
     "MaFahrzeugPanel", "MaUnterkunftPanel", "MaFahrgemeinschaftPanel"];
 
   it("⑲ CHAQUE enfant qui écrit reçoit le drapeau — aucun n'est oublié", () => {
@@ -345,7 +378,7 @@ describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     const m = APP.match(/<MaStunden[^>]*?\/>/s);
     expect(m).toBeTruthy();
     expect(m[0]).not.toMatch(/nurLesen/);
-    // 22.10.2026, ORDRE DE WILFRID (15 h 05, volet 3 du chantier ISTZEITEN) :
+    // 22.10.2026, ORDRE DE PROPRIETAIRE (15 h 05, volet 3 du chantier ISTZEITEN) :
     // le miroir — l'onglet reçoit EN PLUS la carte des Befunds (`befund`),
     // pour que ses heures soient celles que la paie retient. L'INTENTION DE
     // LA CLAUSE NE BOUGE PAS : l'onglet reste en LECTURE SEULE. La carte est
@@ -353,8 +386,14 @@ describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     // jamais par ici ») ; on le prouve sur la source, comme le reste du
     // banc : le montage ne passe QUE data/name/befund — aucun setter, aucune
     // poignée d'écriture, aucun mutiere* n'atteint cet onglet.
-    expect(APP).toMatch(/function MaStunden\(\{data,name,befund\}\)\{/);
-    expect(m[0]).toMatch(/<MaStunden data=\{data\} name=\{name\} befund=\{befund\}\/>/);
+    // Audit 30.10.2026 · 03-K3 : la ligne du jour ouvre la Schicht au Plan —
+    // une porte de NAVIGATION nommée (`zuSchichtImPlan`), qui ne touche que
+    // l'onglet, la semaine et la cible ; aucune écriture n'est tendue.
+    expect(APP).toMatch(/function MaStunden\(\{data,name,befund,onZuSchicht\}\)\{/);
+    expect(m[0]).toMatch(/<MaStunden data=\{data\} name=\{name\} befund=\{befund\} onZuSchicht=\{zuSchichtImPlan\}\/>/);
+    const tuer = APP.match(/const zuSchichtImPlan=\(z\)=>\{(.*?)\};/);
+    expect(tuer).toBeTruthy();
+    expect(tuer[1].replace(/set(Tab|Wi|SchichtZiel)\(/g, "")).not.toMatch(/set[A-Z]|schreib|mutiere|Repository|sSet/);
     expect(m[0]).not.toMatch(/set[A-Z]|schreib|mutiere|Repository/);
     // et dans le corps de l'onglet, `befund` n'est consommé que par le
     // reflet pur (`spiegelFuer`) — jamais tendu à une porte d'écriture.

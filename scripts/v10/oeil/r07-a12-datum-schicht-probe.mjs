@@ -192,7 +192,7 @@ async function lireStorage(page) {
 }
 
 async function allerDokumente(page) {
-  const ok = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Scheine", { p: page });
+  const ok = await klick("PERSONAL & KOSTEN", { p: page }) && await klick("Dokumente & Befähigungen", { p: page });
   if (!ok) throw new Error("navigation 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 }

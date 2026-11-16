@@ -1,0 +1,30 @@
+/* ZeitFeld — le champ d'heure de la maison (jumeau de .datum-feld, styles.js:5047).
+   Jetons : --tx-muted, --akzent, --crit, --fokus ; repli sur les valeurs de la palette.
+   44 px de haut, focus = anneau de la maison, erreur = bord crit, éteint = .55. */
+.zeit-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:min(100%,calc(9ch + 52px));cursor:pointer;box-sizing:border-box}
+.zeit-feld.inp{width:calc(9ch + 56px);max-width:100%;flex:0 0 auto;font-weight:400;text-transform:none}
+.zeit-feld.inp.voll,.zeit-feld.inp.grow{width:100%;flex:1 1 auto}
+.zeit-feld input[type=time]{color:transparent;caret-color:transparent;background:transparent;cursor:pointer;font-variant-numeric:tabular-nums;
+  border:0;outline:none;box-shadow:none;margin:0;font:inherit;appearance:none;-webkit-appearance:none;
+  position:absolute;inset:0;width:100%;height:100%;min-height:44px;min-width:0;padding:0;padding-inline:inherit;border-radius:inherit;box-sizing:border-box}
+.zeit-feld input[type=time]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer;position:absolute;inset:0;width:100%;height:100%;margin:0}
+.zeit-feld input[type=time]::-webkit-datetime-edit{color:transparent}
+.zeit-feld input[type=time]:focus{color:inherit;background:#fff}
+.zeit-feld input[type=time]:focus::-webkit-datetime-edit{color:inherit}
+.zeit-feld:focus-within{border-color:var(--fokus,#2F7377);box-shadow:var(--ring,0 0 0 3px rgba(47,115,119,.18))}
+.zeit-feld input:focus ~ .zeit-anzeige{opacity:0}
+.zeit-anzeige{position:absolute;left:12px;right:40px;pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink,#1A2230);font-size:var(--fs-md,15px)}
+.zeit-feld.leer .zeit-anzeige{color:var(--tx-muted,#5B6676);font-style:italic}
+.zeit-icon{position:absolute;right:12px;display:inline-flex;pointer-events:none;color:var(--tx-muted,#5B6676)}
+.zeit-feld:focus-within .zeit-icon{color:var(--akzent,#2F7377)}
+.zeit-feld.fehler{border-color:var(--crit,#B42318)}
+.zeit-feld.fehler .zeit-icon{color:var(--crit,#B42318)}
+.zeit-feld.aus{opacity:.55;cursor:not-allowed}
+.zeit-feld.aus input[type=time]{cursor:not-allowed}
+[data-theme=dark] .zeit-feld input[type=time]:focus{background:#1B222D}
+[data-theme=dark] .zeit-feld input[type=time]{color-scheme:dark}
+[data-theme=dark] .zeit-anzeige{color:#EEF1F5}
+[data-theme=dark] .zeit-feld.leer .zeit-anzeige{color:#9AA4B2}
+[data-theme=dark] .zeit-icon{color:#C9D1DC}
+[data-theme=dark] .zeit-feld.fehler{border-color:#F07A6E}
+[data-theme=dark] .zeit-feld.fehler .zeit-icon{color:#F07A6E}

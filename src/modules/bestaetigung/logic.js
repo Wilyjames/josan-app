@@ -24,8 +24,9 @@
 // ============================================================
 import { dayDate } from "../../lib/dates.js";
 import { parseHM, splitUhrzeit, gleicherName, namensSchluessel } from "../../lib/format.js";
-import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint } from "../../lib/woche.js";
+import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint, normZeit } from "../../lib/woche.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
+import { kopieVon, hatKopieInWoche, inhaltGleich, personInhalt } from "../../lib/planKopie.js"; import { planAm } from "../../lib/schichtStand.js";   // PLAN-MINEURS 07.11 · m1 PS-02
 
 // ============================================================
 //  21.08 · DÉFAUT n°323 — LA CLÉ DE SEMAINE PORTAIT LE NOM BRUT.
@@ -106,7 +107,7 @@ export function selbstAntwortErlaubt(e, monday, now = new Date()) {
 }
 
 // ------------------------------------------------------------
-//  02.09.2026 — décision de Wilfrid, les 245 : LE MÊME JUGE À LA PORTE DE LA
+//  02.09.2026 — décision de Proprietaire, les 245 : LE MÊME JUGE À LA PORTE DE LA
 //  SEMAINE.
 //
 //  Ce que cela remplace : « la règle rétroactive du §3.4 vit UNIQUEMENT dans
@@ -217,7 +218,32 @@ export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false)
       if (!gleicherFingerprint(fingerprint(neu), E.v))
         return { ...E, st: "geaendert", aenderungen: vergleicheSchnappschuss(E.snap, neu) };
     }
+    // R34 · B5 (réponse du propriétaire, 27.10) — l'ordre du 22.10 tient : une
+    // heure changée ne périme pas la confirmation. Mais elle se VOIT : le
+    // statut reste « bestätigt » et porte l'heure confirmée, que l'écran du
+    // Mitarbeiter et le Wochenboard marquent « Uhrzeit geändert ».
+    const uAlt = E.snap && E.snap.u;
+    if (uAlt && normZeit(uAlt) !== normZeit(e && e.uhrzeit))
+      return { ...E, st: "bestaetigt", uhrzeitAlt: uAlt, uhrzeitNeu: (e && e.uhrzeit) || "" };
     return { ...E, st: "bestaetigt" };
+  }
+  // ------------------------------------------------------------
+  //  07.11.2026 · PS-02 (audit plan-schicht) — UN REFUS VAUT POUR LA VERSION
+  //  REFUSÉE. Le refus (et le « pendeln ») porte désormais l'empreinte de la
+  //  Schicht qu'il refuse (kv.antwort). Si la Dispo la modifie ensuite, c'est
+  //  une NOUVELLE proposition (Wortlaut 558 ③ « ajoutées ou modifiées ») :
+  //  elle repart « offen » — demandée, renvoyée par « Plan senden », cloche.
+  //  Ici l'HEURE compte aussi : l'ordre du 22.10 (clause 553 et suivantes,
+  //  « ce qui a été bestätigt reste bestätigt ») protège une confirmation ;
+  //  un refus « zu früh » suivi d'un nouvel horaire est justement la question
+  //  à reposer. Un refus ancien sans empreinte reste un refus (on ne
+  //  re-sollicite pas un homme sur une version qu'on ne sait pas comparer).
+  // ------------------------------------------------------------
+  if ((E.st === "abgelehnt" || E.st === "pendeln") && E === eintrag && E.v != null && E.snap) {
+    const neu = schnappschuss(e, monday);
+    if (!gleicherFingerprint(fingerprint(neu), E.v) || normZeit(E.snap.u || "") !== normZeit(neu.u || ""))
+      return { st: "offen", ts: null, neueVersion: true, vorher: E.st, vorherTs: E.ts || null,
+        vorherGrund: E.grund || null, aenderungen: vergleicheSchnappschuss(E.snap, neu) };
   }
   return E; // pendeln / abgelehnt (avec grund éventuel)
 }
@@ -236,22 +262,81 @@ export function wochenStatus(week, conf, conf2) {
     const proSchicht = (wk && wk.schichten) || {};
     // clé exacte (kv, avec pers) puis clé sans pers (backend tables, P3)
     const eintrag = proSchicht[sKey(e)] || proSchicht[`b${e.block}:t${e.tag}`] || null;
-    map.set(e.id, statusFuer(e, week.monday, conf && conf[wKey(week.tag, e.name)], eintrag,
-      Object.keys(proSchicht).length > 0));
+    let st = statusFuer(e, week.monday, conf && conf[wKey(week.tag, e.name)], eintrag,
+      Object.keys(proSchicht).length > 0);
+    if (st && st === eintrag && altesNeinNeuGefragt(week, e, eintrag))
+      st = { st: "offen", ts: null, neueVersion: true, vorher: eintrag.st, vorherTs: eintrag.ts || null,
+        vorherGrund: eintrag.grund || null, aenderungen: [] };
+    map.set(e.id, st);
   }
   return map;
 }
 
 // ------------------------------------------------------------
+//  07.11.2026 · PLAN-MINEURS — m1 de PS-02 (C.aud-plan) : un refus (ou un
+//  pendeln) ANCIEN, écrit sans empreinte, restait un refus même quand la Dispo
+//  avait changé la Schicht depuis — la nouvelle proposition ne partait jamais
+//  (planSenden filtre les refus). Il repart « offen » quand on PROUVE une
+//  nouvelle proposition pour CET homme (juge par personne, lib/planKopie.js) :
+//   · une copie envoyée APRÈS son refus (elle ne part qu'à qui n'est plus
+//     « abgelehnt ») ;
+//   · ou sa case a changé depuis la copie qu'il avait reçue et refusée ;
+//   · sans copie (envoi d'avant le hotfix) : la date du planificateur
+//     (`stand`, planAm) postérieure au refus — la piste de C.
+//  Un refus avec empreinte suit la règle de PS-02 ci-dessus (statusFuer).
+// ------------------------------------------------------------
+function altesNeinNeuGefragt(week, e, E) {
+  if (!E || (E.st !== "abgelehnt" && E.st !== "pendeln") || (E.v != null && E.snap) || !E.ts) return false;
+  const b = (week.blocks || [])[e.block];
+  const D = b && (b.days || [])[e.tag];
+  if (!D) return false;
+  const k = namensSchluessel(e.name);
+  const kopie = kopieVon(D, k);
+  if (kopie) {
+    if (kopie.am > E.ts) return true;
+    return !inhaltGleich(kopie.i, personInhalt(b, e.tag, k));
+  }
+  if (hatKopieInWoche(week, k)) return false;
+  const am = planAm(D.stand);
+  return !!am && am > E.ts;
+}
+
+// ------------------------------------------------------------
 //  Agrégats / projections
 // ------------------------------------------------------------
-export const FARBE = { bestaetigt: "gruen", pendeln: "orange", geaendert: "orange", abgelehnt: "rot", offen: "rot" };
-export const farbeFuer = (st) => FARBE[st] || "rot";
+export const FARBE = { bestaetigt: "gruen", pendeln: "orange", geaendert: "orange", abgelehnt: "rot", offen: "orange" };   // QCM K07.12 : « orange, comme la description » — le rouge reste au refus
+export const farbeFuer = (st) => FARBE[st] || FARBE.offen;   // un état inconnu porte le MOT « offen » (UnbestaetigtBoard.jsx:737) — donc sa couleur
 
 // n°320 : ce que le salarié doit confirmer. Une espace surnuméraire et sa
 // semaine paraissait vide — donc « tout confirmé » sans qu'il ait rien vu.
+//  LAUF 4 · ma-erreichbarkeit · M3 (décision de la coordination, 06.11) — `wer`
+//  est un nom, ou { name, maId } : quand la cellule ET la session portent un
+//  maId, il décide seul (cellule au nom divergent, homonymes) ; sinon le nom.
+//  La CLÉ de conf2 reste celle de la cellule (`zellNamen`) : wKey(tag, e.name).
+export function gehoertZu(e, wer) {
+  if (!wer) return true;
+  if (typeof wer === "string") return gleicherName(e.name, wer);
+  const zelle = String((e && e.maId) || "").trim();
+  const sitzung = String(wer.maId || "").trim();
+  if (zelle && sitzung) return zelle === sitzung;
+  return gleicherName(e.name, wer.name);
+}
+/** Les noms de CELLULE distincts (par namensSchluessel) d'une liste d'Einsätze. */
+export function zellNamen(liste) {
+  const m = new Map();
+  for (const e of liste || []) { const k = namensSchluessel(e.name); if (k && !m.has(k)) m.set(k, e.name); }
+  return [...m.values()];
+}
+/** « Ganze Woche » : les Schichten à confirmer ({ name: nom de la CELLULE,
+ *  schichtKey, snap, maId }), groupées par nom de cellule — une écriture par
+ *  clé conf2 wKey(tag, nom de la cellule). Le nom ne voyage pas plus loin. */
+export function wochenAuftraege(eigene) {
+  return zellNamen(eigene).map((zelle) => ({ name: zelle,
+    faellige: eigene.filter((f) => namensSchluessel(f.name) === namensSchluessel(zelle))
+      .map((f) => ({ schichtKey: f.schichtKey, snap: f.snap, maId: f.maId || null })) }));
+}
 const zaehlende = (week, name) =>
-  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && (!name || gleicherName(e.name, name)));
+  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && (!name || gehoertZu(e, name)));
 
 /** Projection v1 : state:conf[TAG_Name] n'existe que si TOUS les Einsätze
  *  zählenden du MA sont verts (bestätigt à la version courante). */
@@ -263,11 +348,14 @@ export function legacyProjektion(week, name, statusMap) {
 /** Einsätze du MA encore à répondre (offen/pendeln) — « Ganze Woche
  *  bestätigen » ne prend QUE ceux-là (aligné sur la RPC woche_bestaetigen :
  *  un Schicht geändert se re-confirme individuellement, en connaissance). */
-export const offeneVon = (week, name, statusMap) =>
-  zaehlende(week, name).filter((e) => ["offen", "pendeln"].includes((statusMap.get(e.id) || { st: "offen" }).st));
+//  07.11.2026 (hotfix Proprietaire) : une Schicht visible en lecture seule (semaine
+//  passée non envoyée, ou datée depuis l'envoi) n'entre dans aucune liste du geste.
+const nurLesen = (week) => new Set((week && week.nurLesenIds) || []);
+export const offeneVon = (week, name, statusMap) => { const nl = nurLesen(week);
+  return zaehlende(week, name).filter((e) => !nl.has(e.id) && ["offen", "pendeln"].includes((statusMap.get(e.id) || { st: "offen" }).st)); };
 
-export const geaenderteVon = (week, name, statusMap) =>
-  zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "geaendert");
+export const geaenderteVon = (week, name, statusMap) => { const nl = nurLesen(week);
+  return zaehlende(week, name).filter((e) => !nl.has(e.id) && (statusMap.get(e.id) || {}).st === "geaendert"); };
 
 export const abgelehnteVon = (week, name, statusMap) =>
   zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "abgelehnt");
@@ -304,7 +392,7 @@ export function nichtBestaetigbareTage(
   const gesehen = new Set();
   const raus = [];
   for (const e of weekEinsaetze(week)) {
-    if (!gleicherName(e.name, name)) continue;   // n°320
+    if (!gehoertZu(e, name)) continue;   // n°320 ; LAUF 4 · M3 : maId d'abord
     const grund = !(e.wirk.zaehlt || e.unbestaetigt)
       ? "zaehlt_nicht"
       : (["offen", "pendeln"].includes((map.get(e.id) || { st: "offen" }).st)
@@ -329,6 +417,15 @@ export function nichtBestaetigbareTage(
  *  Rend { am, neue: [Einsatz] } — `neue` se limite à ce qui attend ENCORE une
  *  réponse : une fois répondu, il n'y a plus rien à signaler. */
 export function neueSeitBestaetigung(week, name, conf2, statusMap) {
+  // LAUF 4 · M3 : une personne par maId peut porter plusieurs noms de cellule —
+  // une clé conf2 par nom, la plus récente « gedeckt » donne `am`.
+  if (name && typeof name === "object") {
+    const teile = zellNamen(zaehlende(week, name)).map((n) =>
+      neueSeitBestaetigung(week, n, conf2, statusMap));
+    const eigene = new Set(zaehlende(week, name).map((e) => e.id));
+    const am = teile.map((t) => t.am).filter(Boolean).sort().pop() || null;
+    return { am, neue: teile.flatMap((t) => t.neue).filter((e) => eigene.has(e.id)) };
+  }
   const wk = week && conf2 && conf2[wKey(week.tag, name)];
   const g = wk && wk.gedeckt;
   if (!g || !g.am) return { am: null, neue: [] };
@@ -343,8 +440,12 @@ export function neueSeitBestaetigung(week, name, conf2, statusMap) {
 
 /** Tous les Einsätze zählenden du MA, prêts pour le repository
  *  (matérialisation d'une confirmation v1 / « Ganze Woche »). */
-export const alleSchichtenVon = (week, name) =>
-  zaehlende(week, name).map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+export const alleSchichtenVon = (week, name, maId = null) =>
+  zaehlende(week, name)
+    // LAUF 4 · M3 : sous la clé d'un nom de cellule, un homonyme d'un AUTRE maId
+    // n'entre pas dans ce que la personne couvre.
+    .filter((e) => !maId || !e.maId || String(e.maId).trim() === String(maId).trim())
+    .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
 
 /** Bilan Dispo de la semaine : MA tout-verts / MA planifiés + minutes
  *  bestätigt (règle verte : SEUL le vert compte dans les heures bestätigt —
@@ -423,7 +524,7 @@ export function zaehlungVon(week, name, statusMap) {
 export function standProPerson(week, statusMap) {
   const pro = new Map();
   for (const e of zaehlende(week)) {
-    if (!e.name) continue;
+    if (!e.name || istKeinName(e.name)) continue; // W3 : une remarque de la Dispo n'a pas de « Stand »
     const k = namensSchluessel(e.name);
     if (!pro.has(k)) pro.set(k, { name: e.name, schluessel: k, stati: [], n: 0, m: 0 });
     const p = pro.get(k);
@@ -435,8 +536,8 @@ export function standProPerson(week, statusMap) {
 
 /** LES MOTS des cinq états, là où vivent déjà leurs couleurs (`FARBE`).
  *  La Personalakte en tenait quatre à elle (`geaendert` manquait, et `offen`
- *  y était GRIS là où la maison le peint rouge) : un seul vocabulaire pour un
- *  seul fait. Chaque mot passe par `tt()` chez l'écran — ici, aucune i18n. */
+ *  y était GRIS là où la maison le peint orange depuis QCM K07.12) : un seul
+ *  vocabulaire pour un seul fait. Chaque mot passe par `tt()` chez l'écran — ici, aucune i18n. */
 export const STAND_WORT = {
   bestaetigt: "bestätigt",
   pendeln: "unsicher",
@@ -444,3 +545,60 @@ export const STAND_WORT = {
   abgelehnt: "abgelehnt",
   offen: "offen",
 };
+
+// ------------------------------------------------------------
+//  R34 · B4 (test d'écran 03.11) — LE CLIC SE VOIT TOUT DE SUITE.
+//  Après « ✓ Bestätigen », la vue MA restait sur « 0/1 · nicht bestätigt »
+//  jusqu'au rechargement : l'écran attendait le magasin. Cette projection
+//  PURE écrit dans les données en cache ce que `kv.antwort` va écrire —
+//  même entrée, même dépliage de la confirmation v1 à la première écriture.
+//  Le hook la pose avant l'appel et remet l'ancien cache si la porte refuse.
+// ------------------------------------------------------------
+export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt = new Date()) {
+  if (!daten || !week || !e) return daten;
+  const conf = daten.conf || {}, conf2 = daten.conf2 || {};
+  const k = wKey(week.tag, e.name);
+  const alt = conf2[k] || { schichten: {} };
+  const schichten = { ...(alt.schichten || {}) };
+  const legacy = leseLegacyConf(conf[k]);
+  if (legacy && !(k in conf2))
+    for (const s of alleSchichtenVon(week, e.name))
+      if (!schichten[s.schichtKey])
+        schichten[s.schichtKey] = { st: "bestaetigt", ts: legacy.ts, quelle: legacy.quelle,
+          v: fingerprint(s.snap), snap: s.snap };
+  const ts = jetzt.toISOString();
+  const eintrag = { st: status, ts, quelle: "app", optimistisch: true };
+  // PS-02 : comme kv.antwort — le refus et le « pendeln » portent la version qu'ils visent.
+  if (status === "bestaetigt" || status === "abgelehnt" || status === "pendeln") { const snap = schnappschuss(e, week.monday); eintrag.v = fingerprint(snap); eintrag.snap = snap; }
+  if (status === "abgelehnt" && grund) eintrag.grund = grund;
+  schichten[sKey(e)] = eintrag;
+  return { ...daten, conf2: { ...conf2, [k]: { ...alt, ts, schichten } } };
+}
+
+/** R34 · B5 — la marque « Uhrzeit geändert » d'une Schicht confirmée dont
+ *  seule l'heure a bougé depuis : `{ alt, neu, text, schluessel }` ou `null`.
+ *  `schluessel` nomme CE changement (Schicht + nouvelle heure) : la mémoire
+ *  « déjà vu » du Mitarbeiter s'y accroche, un changement suivant se remontre. */
+export function uhrzeitMarke(status, e) {
+  if (!status || status.st !== "bestaetigt" || !status.uhrzeitAlt) return null;
+  const alt = String(status.uhrzeitAlt), neu = String(status.uhrzeitNeu || "");
+  return { alt, neu, text: `Uhrzeit geändert: ${alt} → ${neu || "—"}`, // EXT-02b : la mémoire dit QUI a vu (appareil partagé, vue empruntée)
+    schluessel: `josan:bestaetigung:uz-gesehen:${namensSchluessel((e && e.name) || "")}:${(e && e.id) || ""}:${normZeit(neu)}` };
+}
+
+// ============================================================
+//  EXT-02b · B5 · 28.10.2026 — « DÉJÀ VU » NE S'ÉCRIT QU'AU GESTE.
+//  La carte posait la mémoire au MONTAGE : `MaPlan` monte toute la semaine à
+//  la connexion, la marque se consommait avant d'être lue. Lire ne pose rien ;
+//  « Verstanden » pose. `speicher` s'injecte (banc) ; fermé ou absent, la
+//  marque revient — sans dommage.
+// ============================================================
+const lokalerSpeicher = () => (typeof localStorage !== "undefined" ? localStorage : null);
+export function uhrzeitMarkeGesehen(marke, speicher = lokalerSpeicher()) {
+  if (!marke || !speicher) return false;
+  try { return speicher.getItem(marke.schluessel) === "1"; } catch { return false; }
+}
+export function uhrzeitMarkeQuittieren(marke, speicher = lokalerSpeicher()) {
+  if (!marke || !speicher) return false;
+  try { speicher.setItem(marke.schluessel, "1"); return true; } catch { return false; }
+}

@@ -1,0 +1,143 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc2c-octobre-confirmations-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:38:45.670Z",
+ "correction_que_je_porte_sur_mon_propre_blanc": "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01 affirme que « les Schichten de l'exercice n'existent dans AUCUNE semaine ». C'est FAUX : le Wochenplan en porte 38 en KW45 et 64 en KW44. Je l'avais conclu d'écrans qui ne montrent que le CONFIRMABLE (/unbest, /durchfuehrung) et du Lohn, jamais du Wochenplan — l'écran où une Schicht existe. Le blanc se reformule, il ne disparaît pas",
+ "mon_compte_ne_peut_pas_poser": "l'écran du Wochenplan porte « Nur Lesen » pour p-rolle-lohn ; S028 demande donc bien un compte qui n'est pas le mien",
+ "corroboration_independante": "KW44 porte le mot « Prüfungsschein » — le mur de qualifications nommé ce matin par la ligne sim5-kw45-deblocage (défaut de persistance ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10), retrouvé ici depuis une surface indépendante de la sienne",
+ "masquage": "les raisons d'incomplétude de la forme « <Nom> · Funktion fehlt » nommaient des TIERS : le nom est remplacé par « ‹un tiers› » et la raison conservée. Les raisons de la forme « 250 BAE · Name fehlt » désignent un POSTE, pas une personne, et restent telles quelles. Aucun nom de tiers, aucune Baustelle, aucun montant individuel n'est au dossier.",
+ "par_semaine": {
+  "kw40-2026": {
+   "nb_cartes": 56,
+   "cartes_SANS_personne": 0,
+   "cartes_AVEC_personne": 56,
+   "lignes_de_poste_offen": 8,
+   "lignes_de_poste_nommees": 84,
+   "raisons_d_incompletude": {
+    "Ansprechpartner": 56,
+    "Treffpunkt": 56,
+    "Material (oder „Kein Material nötig“)": 56,
+    "Fahrzeug (oder „Ohne Fahrzeug“)": 56,
+    "Kunde": 1,
+    "A-Nummer": 1,
+    "325 BÜP · Name fehlt": 2,
+    "200 HELFER · Name fehlt": 3,
+    "225 ARB W · Name fehlt": 1,
+    "250 BAE · Name fehlt": 1,
+    "150 SA · Name fehlt": 1
+   },
+   "confirmations_confd_sur_nommes": {
+    "0/1": 34,
+    "0/2": 16,
+    "0/3": 6
+   },
+   "statuts_des_cartes": {
+    "Erfolg": 52,
+    "— sans pastille de statut —": 4
+   },
+   "bandeau_incomplet": "⛔ 56 Schichten unvollständig",
+   "mots_de_refus": [
+    "Nur Lesen",
+    "Prüfungsschein"
+   ]
+  },
+  "kw41-2026": {
+   "nb_cartes": 50,
+   "cartes_SANS_personne": 20,
+   "cartes_AVEC_personne": 30,
+   "lignes_de_poste_offen": 6,
+   "lignes_de_poste_nommees": 35,
+   "raisons_d_incompletude": {
+    "Ansprechpartner": 50,
+    "Treffpunkt": 50,
+    "Material (oder „Kein Material nötig“)": 49,
+    "Fahrzeug (oder „Ohne Fahrzeug“)": 49,
+    "375 HIB · Name fehlt": 2,
+    "100 SI · Name fehlt": 2,
+    "200 HELFER · Name fehlt": 2,
+    "Kunde": 23,
+    "A-Nummer": 21,
+    "Personal": 20,
+    "Name der Baustelle": 8
+   },
+   "confirmations_confd_sur_nommes": {
+    "0/1": 28,
+    "0/2": 1,
+    "0/0": 20,
+    "0/5": 1
+   },
+   "statuts_des_cartes": {
+    "Erfolg": 26,
+    "— sans pastille de statut —": 24
+   },
+   "bandeau_incomplet": "⛔ 50 Schichten unvollständig",
+   "mots_de_refus": [
+    "Nur Lesen"
+   ]
+  },
+  "kw42-2026": {
+   "nb_cartes": 26,
+   "cartes_SANS_personne": 0,
+   "cartes_AVEC_personne": 26,
+   "lignes_de_poste_offen": 6,
+   "lignes_de_poste_nommees": 27,
+   "raisons_d_incompletude": {
+    "Ansprechpartner": 26,
+    "Treffpunkt": 26,
+    "Material (oder „Kein Material nötig“)": 25,
+    "Fahrzeug (oder „Ohne Fahrzeug“)": 25,
+    "375 HIB · Name fehlt": 2,
+    "200 HELFER · Name fehlt": 2,
+    "100 SI · Name fehlt": 2
+   },
+   "confirmations_confd_sur_nommes": {
+    "0/1": 25,
+    "0/2": 1
+   },
+   "statuts_des_cartes": {
+    "— sans pastille de statut —": 26
+   },
+   "bandeau_incomplet": "⛔ 26 Schichten unvollständig",
+   "mots_de_refus": [
+    "Nur Lesen"
+   ]
+  },
+  "kw43-2026": {
+   "nb_cartes": 26,
+   "cartes_SANS_personne": 0,
+   "cartes_AVEC_personne": 26,
+   "lignes_de_poste_offen": 6,
+   "lignes_de_poste_nommees": 27,
+   "raisons_d_incompletude": {
+    "Ansprechpartner": 26,
+    "Treffpunkt": 26,
+    "Material (oder „Kein Material nötig“)": 25,
+    "Fahrzeug (oder „Ohne Fahrzeug“)": 25,
+    "375 HIB · Name fehlt": 2,
+    "200 HELFER · Name fehlt": 2,
+    "100 SI · Name fehlt": 2
+   },
+   "confirmations_confd_sur_nommes": {
+    "0/1": 25,
+    "0/2": 1
+   },
+   "statuts_des_cartes": {
+    "— sans pastille de statut —": 26
+   },
+   "bandeau_incomplet": "⛔ 26 Schichten unvollständig",
+   "mots_de_refus": [
+    "Nur Lesen"
+   ]
+  }
+ },
+ "build_servi": "index-C6paDQ0l.js",
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

@@ -38,12 +38,13 @@ describe("S8 · la reconnaissance — trois questions, six langues, aucun modèl
     const r = frageStellen("Wie wird das Wetter morgen?", EINSATZLEITUNG, welt());
     expect(r.erkannt).toBe(false);
     expect(r.refus).toBe(REFUS.nicht_erkannt);
-    expect(r.refus.ausgang).toMatch(/fünf Fragen/);
+    expect(r.refus.ausgang).toMatch(/neun Fragen/);
     expect(r.antwort).toBeNull();
   });
-  it("le registre porte les cinq questions, chacune avec sa source et son droit", () => {
+  it("le registre porte les neuf questions, chacune avec sa source et son droit", () => {
     expect(Object.keys(FRAGEN).sort()).toEqual([FRAGE.LN_VORBEREITEN, FRAGE.TAGESLAGE,
-      FRAGE.WAS_FEHLT, FRAGE.WER_KANN, FRAGE.ABWEICHUNGEN].sort());
+      FRAGE.WAS_FEHLT, FRAGE.WER_KANN, FRAGE.ABWEICHUNGEN,
+      "vergleich", "simulation", "anomalie", "prozedur"].sort());
     for (const q of Object.values(FRAGEN)) {
       expect(typeof q.darf).toBe("function");
       expect(q.quelle).toBeTruthy();

@@ -42,7 +42,7 @@ import {
 const JETZT = new Date("2026-09-27T20:40:00");
 
 const T1 = { id: "P-G5-T1", name: "T1 Sicherheitsunterweisung", pflicht: true };
-const T2 = { id: "P-G5-T2", name: "T2 Bahnarzt", pflicht: true };
+const T2 = { id: "P-G5-T2", name: "T2 Aufenthaltstitel", pflicht: true }; /* restes 2 A (10.11.2026) : un homme sans fonction se lit Helfer — le décor porte donc un Pflicht NON exempté (le Bahnarzt ne le fermerait plus) */
 const T3 = { id: "P-G5-T3", name: "T3 Erste-Hilfe", pflicht: true };
 const TYPEN = [T1, T2, T3];
 

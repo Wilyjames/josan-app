@@ -18,7 +18,7 @@
 //      Fahrgemeinschaft — tous écrits avant elle. Refuser là, c'était laisser
 //      tout cela à moitié fait.
 //
-//  DÉCISION DE WILFRID, 23.10.2026 (« décide selon ton vorschlag », tranchée
+//  DÉCISION DE PROPRIETAIRE, 23.10.2026 (« décide selon ton vorschlag », tranchée
 //  par la coordination, campagne SIM5 lot T6-U, volet B) : le retrait d'un
 //  Mitarbeiter dont un séjour touche un mois clos est REFUSÉ avec son motif
 //  (le mois nommé), comme les portes ⑬⑭⑮ — « tout ou rien », « un refus
@@ -77,6 +77,7 @@ import { unterkunftRepository as U } from "../../unterkunft/repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { heuteIso } from "../../../lib/dates.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const AKTEUR = "SIM5-T6U-Kaskade-16";
 const monatPlus = (m, n) => {
@@ -209,7 +210,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
   });
 
   it("⑧ L'ÉCRAN : `del` demande la cascade dans le try du retrait, avant mitarbeiterSchreiben", () => {
-    const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const APP = quelle();
     const a = APP.indexOf("const del=async(i)=>{const m=sd.mitarbeiter[i];");
     expect(a, "la porte de l'écran existe").toBeGreaterThan(0);
     const del = APP.slice(a, APP.indexOf("// ---- Gestion des comptes", a));
@@ -225,13 +226,45 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
 
   it("⑨ LES FICHIERS CITÉS NE BOUGENT PAS", () => {
     const lignes = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8").split("\n");
-    expect(lignes("../../../legacy/App.jsx").length).toBe(22594);
+    expect(lignes("../../../legacy/App.jsx").length).toBe(22521);
     const V = lignes("../repository.js");
-    expect(V.length).toBe(3901);
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2272);
+    // T11 (24.10.2026) : +26 lignes, et elles sont TOUTES au même endroit — la
+    // neuvième branche de l'Austritt (les cloches du partant) et son pourquoi,
+    // posée après Material. Les deux ancres de ce banc tiennent : celle de
+    // l.1098 est AU-DESSUS de l'insertion et n'a pas bougé d'un caractère ;
+    // celle de la façade a glissé de 26 lignes, exactement, et de rien d'autre. — GS-0 · D3 (25.10.2026, ef7948fa1, posé au train 19) : +19 lignes, toutes au même endroit (l.2076, `zielErreicht` de urlaubSpeichern) — la garde du double clic qui ne fermait jamais, et son pourquoi. Mesuré le 26.10 : la façade a glissé de 19 lignes encore, exactement ; l.1098 est au-dessus et ne bouge pas. — VW-05 · part 3 (14.11.2026, train 42, l4c-d3 @19d69730c2) : +175 lignes, TOUTES EN FIN DE FICHIER (le journal d'intentions de la cascade de l'Austritt : KASKADE_ART_AUSTRITT, AUSTRITT_ZWEIGE, les quatre gestes et la reprise) ; dans le corps, 16 lignes s'allongent et pas une ne s'insère — les ancres citées de ces bancs sont toutes AU-DESSUS et n'ont pas bougé d'un caractère. Mesure 4122.
+    expect(V.length).toBe(4122);
+    // Train 12 (24.10 soir) : epingle recalee sur l'arbre fondu — 
+    // unterkunft/repository.js porte le fil rearme du 24.10 (fonte deux
+    // lignees, 2295 -> 2393), que la branche T11 n'avait pas ; mesure 2393.
+    // R33 (27.10.2026, Koordinator-Entscheid c) : +27 lignes, la porte « stornieren » des contrats avant leur début
+    // et ses deux gardes (beenden, planErzeugen refusent un contrat storniert) ; mesure 2420.
+    // 05.11.2026 (7aed5e9b6, hotfix W6) : +2 lignes, toutes dans `_zuordnungen.beenden` (l.1277-1278) — le commentaire et la garde du rejeu « Zuordnung beenden » à la même date. Mesure 2422. Changement voulu, rien ne glisse que le compte : les ancres de ce banc sont dans verwaltung/repository.js, que ce hotfix n'a pas touché.
+    // 06.11.2026 (lot unterkunft-f2, AUDIT-KOSTEN F2-2/3/4) : +45 lignes, toutes dans `_vertraege.aendern`/`beenden` (1 appel chacun) et `_zahlungenNeu` (planAbgleichen neuf, son appel dans planErzeugen, la branche « mois corrigé » de korrigieren). Mesure 2467 ; les ancres de ce banc sont dans verwaltung/repository.js, non touché.
+    // Même lot, AUDIT-KOSTEN K10/K10b : +11 lignes — la cloche de l'homme dans `belegungAendern` (2), dans `tagSetzen` (4 : la liste `mitKonto`, 2 poussées, son envoi ; la 3e poussée est sur la ligne `neuOhneKonto`, modifiée) et la fabrique `meldeBelegungMa` après `melde` (5). Mesure 2478.
+    // Même lot, AUDIT-KOSTEN K14 : +1 ligne — `kuenftig` dans `mitarbeiterEntfernt` (le séjour futur d'un homme retiré se retire) ; la signature citée l.839 ne bouge pas. Mesure 2479.
+    // Même lot, AUDIT-KOSTEN K17 : +1 ligne — la garde « Storniert nur über Stornieren » en tête de `_vertraege.aendern`. Mesure 2480.
+    // 11.11.2026 (M1.ba-06, épingle recalée sur origin/coord/train-ecrans-5 @c15b37dde7, ROUGE avant : 2507) : +27 lignes,
+    // trois commits de rev-unterkunft fondus au train — 08a474a9c0 (PR-verw-c-05/06 : +28 −2), ddcb0478e3 (P049-F1 : ±1),
+    // d71aae5401 (r28 train 32, monatSperrePruefen dans stornieren : +1). Changement voulu ; les ancres de ce banc
+    // sont dans verwaltung/repository.js, non touché. Mesure 2507.
+    // Même jour (M1.ba-06, reprise par fusion de a/rev-unterkunft-1111, jamais fondu) : +16 lignes — 6f1af09529
+    // (PR-dispo-c-09/10/11 : belegen refuse le doublon, ändern contre la photo, auszieht une fois : +16 −2) et 6cbd1a2355
+    // (selbstWarnung : +9 −7). Mesure 2523 (2507 + 16) ; ancres de ce banc non touchées.
+    // 12.11.2026 (M1.ba-06, AUDIT 1111 Unterkunft) : +9 lignes — aup-uk-04 et aup-uk-07 (Grund Pflicht + terme
+    // d'un bail/Zuordnung expiré gardé, 2 × 2 lignes dans les deux `beenden`) et aup-uk-05 (garde zuordnungDoppel dans
+    // `_zuordnungen.aendern`, +5). Ancres de ce banc non touchées. Mesure 2532.
+    // 13.11.2026 (R1, merge au train 38) : le 38 portait 2507 (mêmes trois commits fondus) ; les +25 de ba-06 s'y ajoutent, ligne du verrou monateSperrePruefenMit du 38 gardée. Mesure 2532.
+    // 15.11.2026 (M1.ba-18, UK-05/07/10 reposes sur la tete du 41 @b5361271a5) : le 41 portait 2642 lignes,
+    // mesure 2643 (recalage ASM ci-dessus). Mes cerises ajoutent +57 lignes, toutes dans ce meme fichier :
+    // UK-10 (+64 -6, l'echeance sans mois et la panne qui ne sonne qu'une fois) et UK-05 (+4 -2, le loyer
+    // au jour pres), moins la variable `soll` du plan devenue morte contre le S-CHANTIER uk-07 du 41.
+    // 2642 + 57 = 2699 lignes, mesure 2700. Les ancres de ce banc (verwaltung/repository.js l.1098 et
+    // l.3488, App.jsx) ne sont pas touchees.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2700);   // 15.11.2026 (ASM-41-42, VW-02 au 41, ordre M6.ctrl rdrl) : épingle recalée sur l'arbre fondu du 41, compte à l'identique (pas une borne relevée) : +67 cascade du 40 @e90755a8e5 (ca3330b8cc), +34 C8 UK-11+UK-06 (0806d98f5f), +10 C8 UK-08 (43dcda6438). Mesure 2643. Ancres de ce banc (verwaltung/repository.js l.1098, l.3488) non touchées.
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
-    expect(V[3441].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
-      "l.3442 la façade").toBe(true);
+    expect(V[3487].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
+      "l.3488 la façade (l.3442 + les 26 lignes de la neuvième branche + les 19 de GS-0 D3)").toBe(true);
   });
 });

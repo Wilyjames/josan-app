@@ -1,0 +1,122 @@
+{
+ "mutant": true,
+ "faelle": {
+  "ma-2-390-hell": {
+   "titel": "Noch bei mir (0)",
+   "karten": 0,
+   "liste": false,
+   "leer": {
+    "links": 0,
+    "rechts": 0,
+    "unten": 0,
+    "innen": 0,
+    "kachel": 52,
+    "kachelGrund": false,
+    "geste": false,
+    "gekappt": false
+   },
+   "fehler": [
+    "état vide collé au bord 0/0",
+    "état vide collé en bas 0",
+    "tuile collée 0",
+    "tuile sans fond ou trop petite 52",
+    "geste (QR-Code) absent"
+   ]
+  },
+  "ma-2-390-dunkel": {
+   "titel": "Noch bei mir (0)",
+   "karten": 0,
+   "liste": false,
+   "leer": {
+    "links": 0,
+    "rechts": 0,
+    "unten": 0,
+    "innen": 0,
+    "kachel": 52,
+    "kachelGrund": false,
+    "geste": false,
+    "gekappt": false
+   },
+   "fehler": [
+    "état vide collé au bord 0/0",
+    "état vide collé en bas 0",
+    "tuile collée 0",
+    "tuile sans fond ou trop petite 52",
+    "geste (QR-Code) absent"
+   ]
+  },
+  "ma-2-1440-hell": {
+   "titel": "Noch bei mir (0)",
+   "karten": 0,
+   "liste": false,
+   "leer": {
+    "links": 0,
+    "rechts": 0,
+    "unten": 0,
+    "innen": 0,
+    "kachel": 52,
+    "kachelGrund": false,
+    "geste": false,
+    "gekappt": false
+   },
+   "fehler": [
+    "état vide collé au bord 0/0",
+    "état vide collé en bas 0",
+    "tuile collée 0",
+    "tuile sans fond ou trop petite 52",
+    "geste (QR-Code) absent"
+   ]
+  },
+  "ma-2-1440-dunkel": {
+   "titel": "Noch bei mir (0)",
+   "karten": 0,
+   "liste": false,
+   "leer": {
+    "links": 0,
+    "rechts": 0,
+    "unten": 0,
+    "innen": 0,
+    "kachel": 52,
+    "kachelGrund": false,
+    "geste": false,
+    "gekappt": false
+   },
+   "fehler": [
+    "état vide collé au bord 0/0",
+    "état vide collé en bas 0",
+    "tuile collée 0",
+    "tuile sans fond ou trop petite 52",
+    "geste (QR-Code) absent"
+   ]
+  },
+  "ma-13-390-hell": {
+   "titel": "Noch bei mir (4)",
+   "karten": 4,
+   "liste": true,
+   "leer": null,
+   "fehler": []
+  },
+  "ma-13-390-dunkel": {
+   "titel": "Noch bei mir (4)",
+   "karten": 4,
+   "liste": true,
+   "leer": null,
+   "fehler": []
+  },
+  "ma-13-1440-hell": {
+   "titel": "Noch bei mir (4)",
+   "karten": 4,
+   "liste": true,
+   "leer": null,
+   "fehler": []
+  },
+  "ma-13-1440-dunkel": {
+   "titel": "Noch bei mir (4)",
+   "karten": 4,
+   "liste": true,
+   "leer": null,
+   "fehler": []
+  }
+ },
+ "rot": 20
+}

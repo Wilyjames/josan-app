@@ -3,7 +3,7 @@
 //  29.09.2026 · Wortlaut 248 : « tout les documents, leistungsnachweis qui
 //  sont vorbereitet par l'app, checkliste, baustelle kontrole doivent pouvoir
 //  être téléchargés par pdf .. ou envoyés par whatsapp ou par app aux
-//  concernées ». Et la réponse de Wilfrid du 29.09 (clause 250, point 7) :
+//  concernées ». Et la réponse de Proprietaire du 29.09 (clause 250, point 7) :
 //  WhatsApp, c'est le partage simple — la fenêtre de partage du téléphone, ou
 //  un lien wa.me — sans compte Business.
 //
@@ -37,6 +37,7 @@ import { waHref } from "../kontakt.js";
 import { sakrasDesTeams } from "../../modules/ln/logic.js";
 import { normDokument, feldText, offenePflicht, ZU_ERGAENZEN_TEXT } from "./objekt.js";
 import { normGabarit, dokumentDateiName } from "./pdf.js";
+import { istStorniert } from "../istStorniert.js";   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
 
 const txt = (v) => clean(v);
 
@@ -135,7 +136,10 @@ export function dokumentEmpfaenger(einsaetze, sd = null) {
     //  l'equipe (une Schicht sans Sakra fait repondre toute son equipe —
     //  sauf que celle-la en avait un, sur une Schicht qui n'a pas eu lieu).
     //  Meme forme que la regle de la maison, `checkliste.js` l.401 (n°116).
-    if (txt(e.status) === "Storniert") continue;
+    //  l-revue-b (11.11.2026) · n°47 — et la graphie comptait : « storniert »
+    //  passait la garde, donc le Sakra d'une Schicht annulée redevenait
+    //  destinataire. Le statut se lit PLIÉ, comme la paie le lit.
+    if (istStorniert(e.status)) continue;
     const k = `${txt(e.weekTag)}|${e.block}|${e.tag}`;
     if (!proSchicht.has(k)) proSchicht.set(k, []);
     proSchicht.get(k).push(e);
@@ -183,7 +187,7 @@ export function dokumentEmpfaenger(einsaetze, sd = null) {
  *  30.09.2026 · Wortlaut 263 ⑥ — LE RETOUR AU LEISTUNGSNACHWEIS-MANAGER.
  *
  *  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et egalement
- *  renvoyer par pdf au leistungsnachweis manager » (Wilfrid, 30.09).
+ *  renvoyer par pdf au leistungsnachweis manager » (Proprietaire, 30.09).
  *
  *  Une cloche par PROFIL qui tient le Leistungsnachweis — les profils dont le
  *  menu porte la vue « ln », lus à la matrice (`roles.js#profileMitAnsicht`)
@@ -246,7 +250,7 @@ export function managerMeldungen(dokument, gabarit, drolen, { dateiId = null, vo
 /**
  *  09.10.2026 · Wortlaut 526 ② — CHAQUE SIGNATURE D'UN LN SONNE, PAS SEULEMENT
  *  LA DERNIÈRE. « il y a des événements qui sont notifiés dans l'app et
- *  d'autres pas … tout ce qui me concerne » (Wilfrid, Administrator). Seule
+ *  d'autres pas … tout ce qui me concerne » (Proprietaire, Administrator). Seule
  *  la dernière signature rendait le LN au manager ; les précédentes (le
  *  Bauüberwacher sur le téléphone du Sakra, un Mitarbeiter) n'étaient dites à
  *  personne. Une cloche « info » par profil qui tient la vue « ln », au même

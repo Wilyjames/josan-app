@@ -233,8 +233,9 @@ describe("S104-2 / S104-3 — le badge et le rafraichissement", () => {
 // ------------------------------------------------------------
 describe("S102-x — ce que les ecrans du centre disent", () => {
   it("les trois champs du paquet effacent le resultat precedent (S102-3)", () => {
-    expect(PAKET.split("setPaket(null)").length - 1).toBe(3);
-    for (const anker of ["kasten", "von", "bis"]) {
+    // 15.11.2026 : le train 40 (d8cc63590a, P08-P14) a ajouté un QUATRIÈME champ au paquet, « ganze Baustelle » ; il efface le résultat précédent comme les trois autres. Même règle, un champ de plus.
+    expect(PAKET.split("setPaket(null)").length - 1).toBe(4);
+    for (const anker of ["kasten", "von", "bis", "ganze-baustelle"]) {
       const i = PAKET.indexOf(`datencenter.nachweis-paket.${anker}`);
       expect(i).toBeGreaterThan(0);
       expect(PAKET.slice(Math.max(0, i - 220), i)).toContain("setPaket(null)");
@@ -259,7 +260,9 @@ describe("S102-x — ce que les ecrans du centre disent", () => {
   it("la corbeille ne change plus le Stand d'une piece retiree (S102-7)", () => {
     const i = DC_VIEW.indexOf('data-anker={"datencenter.stand." + d.id}');
     expect(i).toBeGreaterThan(0);
-    expect(bisMarke(DC_VIEW, i, "/>")).toContain("disabled={!!dz.papierkorb}");
+    // R3.3 : le Papierkorb désactive TOUJOURS ; s'y ajoute le droit « dateien »
+    // (un profil qui ne l'a pas ne pose aucun Stand).
+    expect(bisMarke(DC_VIEW, i, "/>")).toMatch(/disabled=\{!!dz\.papierkorb(?: \|\| !darfDateien)?\}/);
   });
 
   it("la boite de Pruefung lit la liste du DROIT, pas celle de la recherche (S102-8)", () => {

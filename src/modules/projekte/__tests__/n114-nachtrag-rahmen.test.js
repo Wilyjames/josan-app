@@ -130,7 +130,7 @@ describe("n°114 · un avenant accordé élargit le cadre", () => {
 //  LES CONSÉQUENCES — ce qui LISAIT le mauvais cadre.
 // ------------------------------------------------------------
 describe("n°114 bis · plus personne ne réclame un avenant déjà signé", () => {
-  // n°116 (13.08, décision Wilfrid) : le budget a QUITTÉ la liste des
+  // n°116 (13.08, décision Proprietaire) : le budget a QUITTÉ la liste des
   // candidats. Ces trois cas gardent la frontière — l'alerte survit, le
   // bouton « Als Nachtrag erfassen » a disparu.
   it("⑧ le budget ne fabrique plus de candidat, élargi ou pas", () => {
@@ -143,8 +143,8 @@ describe("n°114 bis · plus personne ne réclame un avenant déjà signé", () 
   it("⑨ l'alerte de pilotage, elle, connaît le cadre élargi", () => {
     const h = budgetHinweis({ projekt: PROJEKT, ist: IST, nachtraege: GENEHMIGT });
     expect(h.stufe, "85 % du cadre : on surveille").toBe("warnung");
-    expect(h.text).toContain("2050,00 €");
-    expect(h.text, "et elle dit d'où vient le cadre").toContain("600,00 € + 1450,00 €");
+    expect(h.text).toContain("2.050,00 €");
+    expect(h.text, "et elle dit d'où vient le cadre").toContain("600,00 € + 1.450,00 €");
   });
 
   it("⑩ sans avenants, elle crie le vrai dépassement", () => {
@@ -186,3 +186,8 @@ describe("n°114 bis · plus personne ne réclame un avenant déjà signé", () 
     expect(f.budgetRestCt).toBe(-95000);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

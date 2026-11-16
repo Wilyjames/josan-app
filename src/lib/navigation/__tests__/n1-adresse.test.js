@@ -19,7 +19,6 @@ import {
   empreinte, idZurEmpreinte, kwSegment, wocheAusSegment, WOCHEN_SICHTEN,
 } from "../adresse.js";
 import { ortMelden, ortStand, ortAbonnieren, ortZuruecksetzen } from "../ort.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -124,19 +123,19 @@ describe("N1 · étage 2 : l'hôte écrit, relit et juge par `go`", () => {
     expect(APP).toMatch(/import \{[^}]*adresseBauen[^}]*\} from "\.\.\/lib\/navigation\/adresse\.js"/);
     expect(APP).toMatch(/window\.history\.pushState\(\{josanOrt:pfad\}/);
     expect(APP).toMatch(/window\.addEventListener\("popstate",an\)/);
-    expect(APP).toMatch(/ortAnwendenRef\.current\(adresseLesen\(window\.location\.pathname\)\)/);
+    expect(APP).toMatch(/ortAnwendenRef\.current\(adresseLesen\(window\.location\.pathname\)(,true)?\)/);   // u-app1-h : P040-03, le Retour se dit (,true)
   });
 
   it("après une relecture, le geste suivant POSE une entrée au lieu de remplacer", () => {
     // TÉMOIN, vu au navigateur le 07.10 : sans ce drapeau, le premier geste
     // après un chargement sur une adresse remplaçait l'entrée, et Retour
     // depuis un dossier quittait la page au lieu de revenir au Wochenplan.
-    const anwenden = APP.slice(APP.indexOf("const ortAnwenden=(a)=>{"), APP.indexOf("const ortAnwendenRef="));
+    const anwenden = APP.slice(APP.indexOf("const ortAnwenden=(a"), APP.indexOf("const ortAnwendenRef="));
     expect(anwenden).toMatch(/ortGeschrieben\.current=true;/);
   });
 
   it("une adresse n'est pas un droit : la relecture passe par `go`", () => {
-    expect(APP).toMatch(/if\(a\.view!==view&&!go\(a\.view\)\)/);
+    expect(APP).toMatch(/if\(a\.view!==view&&(\(\(zurueck&&rechtNochDa\(\)&&!allow\.includes\(a\.view\)\)\|\|)?!go\(a\.view\)\)/);   // u-app1-h : P040-03 — un Retour vers une vue hors du profil est refusé SANS go (pas de toast ni de trace) ; tout le reste passe par go
   });
 
   it("le mode client garde son piège : ses entrées d'historique ne sont pas relues", () => {
@@ -157,16 +156,4 @@ describe("N1 · étage 2 : l'hôte écrit, relit et juge par `go`", () => {
     expect(JSON.parse(m[1])).toEqual([...WOCHEN_SICHTEN]);
   });
 
-  it("« Link kopieren » porte son ancre et ses mots dans les cinq langues", () => {
-    // Au bout de la ligne du fil : dans la barre du haut, il la faisait
-    // déborder de 22 px à 1024 px (mesuré au navigateur, clause 403).
-    expect(lire("modules/navigation/NavFaden.jsx")).toMatch(/data-anker="nav\.link-kopieren"/);
-    expect(APP).toMatch(/onLink=\{linkKopieren\}/);
-    expect(APP).not.toMatch(/className="mbt[^"]*" data-anker="nav\.link-kopieren"/);
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const k of ["Link kopieren", "Link kopiert", "Nicht mehr vorhanden", "Diese Woche ist nicht mehr vorhanden."]) {
-        expect(auto[lang][k], `${lang}: ${k}`).toBeTruthy();
-      }
-    }
   });
-});

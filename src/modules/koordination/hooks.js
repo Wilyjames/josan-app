@@ -7,16 +7,16 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { koordinationRepository } from "./repository.js";
+import { koordinationRepository } from "./repository.js"; import { schalterAn } from "../../data/backendFlag.js";   // TRANCHÉ 11.11 : « seul le poseur efface », derrière un Schalter (Standard AUS)
 import { chatRepository } from "../chat/repository.js";
 
 // 29.09.2026 · D4 — le registre des décisions nommées (F5) voyage avec le
 // reste : sans lui, la file rouvrirait à chaque chargement un fait que
 // quelqu'un a fermé hier, avec son motif.
-const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [] };
+const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [] }; export const LOESCHEN_NUR_POSEUR = "koordination:loeschen_nur_poseur";   // docs/schalter/koordination-loeschen-nur-poseur.md
 
 // ------------------------------------------------------------
-//  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte reçus ne peuvent
+//  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « les Berichte reçus ne peuvent
 //  être lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
 //
 //  LE HOOK DIT QUI LIT. La porte ne juge pas un appelant qui ne se nomme pas
@@ -87,7 +87,7 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       entscheidungAufschuebe: q.data === undefined ? null : (daten.entscheidungAufschuebe || []),
       refresh,
       todoSpeichern: aktion((a) => koordinationRepository.todoSpeichern(a)),
-      // 07.10.2026 · Q5 — LE FIL D UN FAIT DELEGUE. Ordre de Wilfrid : « il
+      // 07.10.2026 · Q5 — LE FIL D UN FAIT DELEGUE. Ordre de Proprietaire : « il
       // doit pouvoir avoir un chat avec le gerant du profil concerné ». La
       // porte est ici, chez l integrateur, comme les trois autres : l ecran
       // ne connait aucun magasin. Elle ne RAFRAICHIT pas la Koordination —
@@ -96,21 +96,21 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       fadenEroeffnen: (ouverture) => chatRepository.dispoSenden(
         ouverture.konvId, ouverture.msg, { drole, schreibRechte }),
       todoStatus: aktion((a) => koordinationRepository.todoStatus(a)),
-      todoOrganisation: aktion((a) => koordinationRepository.todoOrganisation(a)),
+      todoOrganisation: aktion((a) => koordinationRepository.todoOrganisation(a)), faktenGesehen: aktion((a) => koordinationRepository.faktenGesehen(a)),   /* GF-21 · K23.7 : l'écran du Morgen-Digest note ce qu'il a VU ; au troisième jour, la porte pose la tâche au Teamleiter */
       todoOrganisationAkzeptieren: aktion((a) => koordinationRepository.todoOrganisationAkzeptieren(a)),
       // 04.09.2026 — R6 : les deux retours que l'audit a nommés.
       todoOrganisationZurueckziehen: aktion((a) => koordinationRepository.todoOrganisationZurueckziehen(a)),
       todoPruefungAufheben: aktion((a) => koordinationRepository.todoPruefungAufheben(a)),
       todoNachricht: aktion((a) => koordinationRepository.todoNachricht(a)),
-      todoLoeschen: aktion((a, grund) => koordinationRepository.todoLoeschen(a, grund)),
+      todoLoeschen: aktion((a, grund) => koordinationRepository.todoLoeschen(a, grund, (drole && (() => { try { return schalterAn(LOESCHEN_NUR_POSEUR); } catch { return false; } })()) ? { rolle: drole } : undefined)),   // TRANCHÉ 11.11 (BUGS-947 S144-4) : Schalter EIN → la porte reçoit le profil et seul le poseur (ou plus haut) jette ; AUS (Standard) → comme hier
       zielSpeichern: aktion((a) => koordinationRepository.zielSpeichern(a)),
-      // 04.09.2026 (19 h 55) — Wilfrid : « celui chez qui c'est fixé doit
+      // 04.09.2026 (19 h 55) — Proprietaire : « celui chez qui c'est fixé doit
       // pouvoir faire une Rückmeldung comme quoi le Ziel est erledigt ».
       zielRueckmelden: aktion((a) => koordinationRepository.zielRueckmelden(a)),
       zielStatus: aktion((a) => koordinationRepository.zielStatus(a)),
       zielLoeschen: aktion((a, grund) => koordinationRepository.zielLoeschen(a, grund)),
       berichtSpeichern: aktion((a) => koordinationRepository.berichtSpeichern(a)),
-      // 04.09.2026 (14 h 32) — Wilfrid : « le Bericht doit aussi être
+      // 04.09.2026 (14 h 32) — Proprietaire : « le Bericht doit aussi être
       // ARCHIVABLE ». Ranger n'efface rien, et le retour demande un motif.
       berichtArchivieren: aktion((a) => koordinationRepository.berichtArchivieren(a)),
       berichtWiederherstellen: aktion((a) => koordinationRepository.berichtWiederherstellen(a)),

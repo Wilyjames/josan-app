@@ -33,6 +33,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung } from "../../modules/abwesenheit/logic.js";
+import { siehtAltAntrag } from "../../modules/antraege/logic.js";   // 29.10.2026 · Koordinator #36 6493013719
 
 // Le texte de l'écran, commentaires ôtés — même lecture que le banc S26 :
 // un commentaire qui NOMME une règle ne prouve pas qu'elle est branchée.
@@ -118,14 +119,21 @@ describe("S37 · ce qui ne doit PAS bouger — et c'est la preuve", () => {
     // `sendAntrag` n'appelle que `notificationsRepository.sende` avec
     // `typ:"antrag_neu"` — le chat reste à 0 nouveau message (cellule
     // « Chat/Anschläge » du scénario).
-    const bloc = APP.match(/for\(const\[i,an\]of\(ANTRAG_ZIELE\[typ\][\s\S]*?ziel:\{view:"antr"\}\}\)/);
+    const bloc = APP.match(/for\(const an of new Set\(\[\.\.\.antragGlockenEmpfaenger\(typ\)\.map\(d=>"dispo:"\+d\),\.\.\.\(ANTRAG_ZIELE\[typ\][\s\S]*?ziel:\{view:"antr"\}\}\)/);   // 11.11.2026 (lot C, P005-02) : la boucle suit la règle de la maison, sans retirer un destinataire d avant
     expect(bloc, "la boucle des cloches").toBeTruthy();
     expect(bloc[0]).toMatch(/typ:"antrag_neu"/);
     expect(bloc[0], "aucun message de chat au dépôt").not.toMatch(/setMsgs/);
   });
 
   it("⑩ l'Einsatzleiter ne voit toujours que Urlaub et Krank — le « sonstige » est au Teamleiter", () => {
-    expect(APP).toMatch(/return limited\?\(a\.typ==="urlaub"\|\|a\.typ==="krank"\):true;/);
+    // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ geht vor) : seesAntrag und sees rufen beide siehtAltAntrag (antraege/logic.js), abgeleitet aus sonder.antrag_urlaub/_krank/_sonstige ; Standard wie vorher.
+    // 15.11.2026 (gel 41, M4 18lt, au 42) : d9c0e7cda9 (T05) fait passer Nachmeldung et Reklamation par
+    // darfZeitMeldungEntscheiden ; pour les autres types, dont « sonstige », c est toujours siehtAltAntrag.
+    expect(APP).toContain("return istZeitMeldung(a.typ)?darfZeitMeldungEntscheiden(drole,a.typ):siehtAltAntrag(drole,a.typ);");
+    expect(siehtAltAntrag("einsatzleiter", "sonstige")).toBe(false);
+    expect(siehtAltAntrag("einsatzleiter", "urlaub")).toBe(true);
+    expect(siehtAltAntrag("einsatzleiter", "krank")).toBe(true);
+    expect(siehtAltAntrag("teamleiter", "sonstige")).toBe(true);
   });
 });
 

@@ -20,7 +20,7 @@
 //   ③ « la modification remet-elle a zero les accuses de lecture ? Oui, quand
 //     la modification touche le fond » — `1/6` → `0/6`, et l ecran le dit
 //     (« Bitte erneut lesen »). Les signatures, elles, RESTENT au magasin :
-//     elles datent un fait (decision de Wilfrid du 02.09, doctrine R7 du
+//     elles datent un fait (decision de Proprietaire du 02.09, doctrine R7 du
 //     04.09). Garder n est pas compter.
 //   ④ la suppression exige une confirmation qui NOMME la cible, et la piece
 //     jointe ne meurt pas avec l avis : elle passe `archiviert`.
@@ -266,6 +266,10 @@ describe("S72 ③ · une signature ne vaut que pour le texte qu elle a signe", (
     const offen = offeneLeser(r.anschlag, les, {
       mitarbeiter: [{ id: "p-kette-ayse", name: "Ayşe Demir" }, { id: "p-kette-marek", name: "Marek Nowak" }],
       droles: [],
+      // L avis vaut jusqu au 31.10.2026 : on le lit PENDANT sa validite (le
+      // scenario se joue fin septembre). Sans `jetzt`, l horloge reelle passe
+      // le 31.10 et R3.3 (avis expire → personne a relancer) rend [].
+      jetzt: new Date("2026-09-28T12:00:00"),
     });
     expect(offen.map((p) => p.id).sort()).toEqual(["p-kette-ayse", "p-kette-marek"]);
   });

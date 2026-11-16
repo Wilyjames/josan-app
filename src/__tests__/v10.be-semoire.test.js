@@ -43,7 +43,7 @@ import {
   letzterVerdikt, registerDa,
 } from "../../scripts/v10/kampagne/be-lauf.mjs";
 // 24.09.2026 — le contrat des semences Kraftstoff qui PORTENT un justificatif
-// (decision de Wilfrid, 14 h). Module sans effet a l import : des fonctions
+// (decision de Proprietaire, 14 h). Module sans effet a l import : des fonctions
 // pures, et deux fonctions qui ne s executent que DANS la page.
 import {
   KS_SAAT_KETTEN, KS_SAAT_ENTSCHEIDER, KS_SAAT_VERBRAUCHER, ksSaatMarke, ksKetteToken, ksBelegEtikett,
@@ -689,7 +689,7 @@ describe("⑨ le consommateur d aufgabe-gestern lit la cloche DEPLIEE et ne touc
 // ============================================================
 //  ⑩ 24.09.2026, 14 h — LA SEMENCE KRAFTSTOFF PORTE SON JUSTIFICATIF.
 //
-//  DECISION DE WILFRID (reco n°⑨ de la fenetre Gate Sweep). Les semences du
+//  DECISION DE PROPRIETAIRE (reco n°⑨ de la fenetre Gate Sweep). Les semences du
 //  semoir `SAAT["kraftstoff-saat"]` partaient NUES. Sans piece jointe, la garde
 //  du Leitstand `dateiGeprueft` vaut `[].every(...)`, c est-a-dire VRAI : elle
 //  est levee D OFFICE, « ✓ Annehmen » et « ✕ Ablehnen » sont ouverts sans que
@@ -1192,11 +1192,15 @@ describe("⑩ la semence Kraftstoff porte son justificatif, et la garde est exig
     expect(STORAGE, "file: est hors miroir ET hors file")
       .toMatch(/const SPIEGEL_AUS=\(k\)=>k\.startsWith\("file:"\)/);
     expect(STORAGE, "la mise en file sort d office pour un binaire")
-      .toMatch(/function ausstandMerken\(key,json,grund="netz"\)\{[\s\S]{0,400}if\(SPIEGEL_AUS\(key\)\)return true;/);
+      .toMatch(/function ausstandMerken\(key,json,grund="netz"(?:,erwartung=undefined)?(?:,vorab=false)?\)\{[\s\S]{0,400}if\(SPIEGEL_AUS\(key\)\)return true;/);   // W2 P06 (26.10.2026) : l'attente entre dans le même dépôt
     expect(STORAGE, "et l echec d ecriture d un binaire JETTE au lieu d attendre")
       .toMatch(/if\(SPIEGEL_AUS\(key\)\)\{console\.warn\("\[storage\] Datei nicht gesendet[^)]*\);throw e;\}/);
+    // W2 P09 (26.10.2026) : la garde reste AU SERVEUR, mais sans rapatrier le
+    // binaire — le reçu (`sKopf` : une valeur non nulle sous la clef) d'abord,
+    // la relecture entière quand ce reçu manque. Le banc w2-dokumente-p05-p09
+    // joue les deux chemins et le refus.
     expect(FILES, "saveFile relit la piece AU SERVEUR avant d aller plus loin")
-      .toMatch(/const gespeichert=await sGet\("file:"\+id,null\);\s*\r?\n?\s*if\(!gespeichert\|\|!gespeichert\.data\)throw new Error/);
+      .toMatch(/const kopf=await sKopf\("file:"\+id\),gespeichert=kopf\?\(kopf\.da\?kopf:null\):await sGet\("file:"\+id,null\);[^\n]*\r?\n\s*if\(!gespeichert\|\|!\(kopf\?gespeichert\.da:gespeichert\.data\)\)throw new Error/);
     expect(FILES, "et l index, lui, est une clef state: ordinaire").toContain("await dateiIndexieren(id);");
     expect(FILEINDEX).toMatch(/export const FILEINDEX_KEY = "state:fileindex";/);
     const ANFRAGE = readFileSync(join(SRC, "KraftstoffAnfrage.jsx"), "utf8");

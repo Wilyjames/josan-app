@@ -1,3 +1,4 @@
+import "../../_ln-abgleich-aus.js";   // 04.11.2026 · LN-ABGLEICH : l oracle intermédiaire reste sur la rechnung calibrée (comme vt-lns, vt10f…) — voir _ln-abgleich-aus.js
 // ============================================================
 //  VT2609 · L'ORACLE INTERMÉDIAIRE — l'état du monde à une DATE, pas
 //  seulement au dernier jour.

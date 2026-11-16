@@ -15,11 +15,12 @@
 //  Cache mémoire best-effort, rafraîchi toutes les 5 minutes —
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
-import { DEMO } from "../lib/storage.js";
-import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
+import { DEMO, schreibQuittungTeamSetzen, offlineSensibelSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
+import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll, sitzungDa } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
+import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte); import { schalterLeserSetzen } from "../lib/schalterKarte.js"; schalterLeserSetzen(readFromKarte);   /* T40 B : la règle lit la MÊME carte par le lecteur pur */ import { setMenueSchalterLeser } from "../lib/rechteSpeicher.js"; setMenueSchalterLeser((d) => schalterAn(d) === true);   /* A2-droits-04 : rechte:menue_erst_nach_tabelle (AUS) */ import { perfStartLeserSetzen } from "../lib/imLeerlauf.js"; perfStartLeserSetzen((d) => schalterAn(d) === true);   /* H4 + H6 (41, PERF) : UN SEUL lecteur pour tous les interrupteurs perf:* (perf:start_nach_laden, perf:ma_heute_wartet) — fiches docs/schalter/perf-start-nach-laden.md et perf-ma-heute-wartet.md ; AUS tant que la carte ne dit pas « an » */   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
 
 let konfig = null;
-let geladen = false;
+let geladen = false; let konfigLesung = null; let ersteLesung = null;   // K4-WELLE 30.10 (Audit 34 Nr. 6) : la lecture groupée du démarrage, partagée avec la planung (appConfigZeilen)
 
 async function sb() {
   const m = await import("../supabase.js");
@@ -52,22 +53,28 @@ export async function edgeFehler(error, data) {
 function ladeKonfig() {
   if (geladen || DEMO || typeof window === "undefined" || !window.storage) return;
   geladen = true;
-  const lesen = async () => {
+  const lesen = async (darf) => {   // 30.10 K1-ABGEMELDET-POLL : `darf` (./sitzungsPoll.js) — sans session, pas de requête
     try {
-      const supabase = await sb();
+      const supabase = await sb(); if (darf && !(await darf(supabase.auth))) return "aus";
+      // R3.3 · Perf P2 : `kv_spiegel` vient dans la MÊME lecture — le
+      // rapprochement à la lecture suit l'état des copies serveur
+      // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
       const { data, error, status } = await supabase.from("app_config")
-        .select("value").eq("key", "read_from").maybeSingle();
+        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung"]);   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture ; 30.10 K3-GPT-S03 : + celui de la Schreib-Quittung
       // n°339 — BALAYAGE DE FAMILLE : `error` n'était même pas destructuré.
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
       // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
-      if (istSitzungTot(error, status)) sitzungTotMelden();
-      konfig = (data && data.value) || null;
+      const tot = istSitzungTot(error, status); if (tot) sitzungTotMelden();
+      if (error || !Array.isArray(data)) { if (!konfig) konfigSetzen(null); return tot; }   // L-REFUS-6 · T-03 (11.11) : une relecture TOMBÉE (réseau, 5xx) garde la carte déjà lue — sinon 5 min en « kv » en pleine session (lecture ET écriture changent de chemin)   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
+      const zeile = (k) => data.find((z) => z && z.key === k);
+      konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);   schalterMerken((zeile("read_from") && zeile("read_from").value) || null);   // off-l-03 ③ : la dernière valeur LUE des interrupteurs « hors ligne » reste sur l'appareil
+      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null); return data;   // Vereinigung (K3-QCM-2, Nachzug auf r363.3m) : der Schalter der Schreibquittung vom Train UND das `return data` der Welle — die Boot-Lesung gibt ihre Zeilen weiter (appConfigZeilen, R5)
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
-  lesen();
-  try { setInterval(lesen, 5 * 60 * 1000); } catch { /* hors navigateur */ }
-}
+  // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
+  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); if (!ersteLesung) ersteLesung = konfigLesung; lesungMerken(konfigLesung); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
+} /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
 //  PURGE du drapeau de recette (24.07) — CAUSE de « rien ne fonctionne plus ».
@@ -130,10 +137,44 @@ export function backendFuer(domain) {
   return konfig && konfig[domain] === "tables" ? "tables" : "kv";
 }
 
+/** P15 (26.10.2026) — le MODE d'un domaine qui connaît l'état intermédiaire :
+ *  'kv' | 'dual' | 'tables'. Seul le journal (`verlauf`) l'emploie : 'dual'
+ *  écrit KV ET table et lit les deux unis ; 'tables' n'écrit plus le KV mais
+ *  le lit encore (ancien format). Toute autre valeur = 'kv'. */
+export function modusFuer(domain) {
+  // 26.10.2026 · R2 : PAS de purgeRezeptFlag ici — le journal s'écrit au milieu d'une saisie du plan ; la purge y retirait `v2:read_from` (que planung.js honore) et la lecture suivante changeait de magasin (w2-zwei-planer ②④⑥bis).
+  ladeKonfig();
+  const w = konfig && konfig[domain];
+  return w === "tables" || w === "dual" ? w : "kv";
+}
+
+/** Plan KV, étape 3 (audit Welle 2, 26.10.2026) — un domaine DÉJÀ lu dans
+ *  ses tables cesse d'écrire sa copie au KV quand `read_from["<domaine>:kv"]`
+ *  vaut "aus". Hors `tables`, jamais : le KV reste alors la source. Absent =
+ *  la copie continue, comme aujourd'hui. Retour en arrière : retirer la
+ *  valeur (le cache se relit toutes les 5 minutes). */
+export function kvAus(domain) {
+  return backendFuer(domain) === "tables" && !!konfig && konfig[domain + ":kv"] === "aus";
+}
+
+/** K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A — UN INTERRUPTEUR QUI N'EST PAS UN
+ *  MODE DE LECTURE. `modusFuer` ne connaît que kv / dual / tables, et
+ *  `kvAus` exige d'être DÉJÀ en tables ; l'archive des versions dépassées
+ *  (`read_from["dokumente:archiv"] = "an"`) n'est ni l'un ni l'autre : la clé
+ *  reste la source, seule la CHAÎNE se recharge et seule la version dépassée
+ *  s'en va. Absent, ou toute autre valeur : ÉTEINT — c'est le Standard et
+ *  l'état de Prod. Retour en arrière : retirer la valeur (le cache se relit
+ *  toutes les 5 minutes, sans redéploiement).
+ *  La surcharge locale `v2:read_from` vaut ici comme partout (recette). */
+export function schalterAn(domain) {
+  ladeKonfig();
+  return !!konfig && konfig[domain] === "an";
+}
+
 /** System-Health : carte actuelle (lecture fraîche, pas le cache).
  *  app_config est lisible par tout compte connecté (policy select true). */
 export async function leseReadFrom() {
-  const supabase = await sb();
+  const supabase = await sb(); if (!(await sitzungDa(supabase.auth))) throw new Error("app_config: keine Sitzung");   // L-REFUS 11.11 : sans session, pas de requête (app_config sans GRANT anon → 42501)
   const { data, error } = await supabase.from("app_config")
     .select("value").eq("key", "read_from").maybeSingle();
   if (error) throw new Error("app_config: " + error.message);
@@ -198,6 +239,167 @@ export async function setzeReadFrom(domain, wert) {
     body: { action: "setzen", domain, wert },
   });
   if (error || (data && data.error)) throw new Error(await edgeFehler(error, data));
-  konfig = (data && data.read_from) || konfig; // effet immédiat sur CE navigateur
+  konfigSetzen((data && data.read_from) || konfig); // effet immédiat sur CE navigateur
   return konfig;
 }
+
+/** W2 Stufe D (27.10.2026) — où vivent les binaires `file:*`/`foto:*` :
+ *  'kv' | 'dual' | 'storage' (`read_from.dateien`, lib/dateienSpeicher.js).
+ *  Toute autre valeur, ou rien = 'kv' : le comportement d'aujourd'hui.
+ *  En fin de fichier : backendFlag.js est cité par numéro de ligne. */
+export function dateienModus(key) {
+  ladeKonfig();
+  // EXT-28 (28.10.2026) : avec une clé, `dateien_file` / `dateien_foto` priment
+  // pour leur famille (lib/dateienSpeicher.js dateienModusAus) ; sans clé, ou
+  // schalter absent/inconnu : `dateien`, comme avant.
+  const fam = typeof key === "string" ? (/^(demo:)?foto:/.test(key) ? "foto" : /^(demo:)?file:/.test(key) ? "file" : null) : null;
+  const f = fam && konfig ? konfig["dateien_" + fam] : undefined;
+  if (f === "kv" || f === "dual" || f === "storage") return f;
+  const w = konfig && konfig.dateien;
+  return w === "dual" || w === "storage" ? w : "kv";
+}
+// 28.10.2026 · EXT-33 A04 — toute nouvelle carte `read_from` passe ici : si elle diffère de la précédente, le cache TanStack est vidé (data/queryClient.js cacheQuelle).
+function konfigSetzen(neu) { konfig = neu; if (neu) letzteKarte = neu; cacheQuelle(neu); offlineSensibelSetzen(neu ? neu.offline_sensibel : null); }   // perf-0311 : la dernière carte LUE reste connue (konfigZuletzt)
+
+/** EXT-32 (28.10.2026, audit P10/P11) — le bilan des fils de chat (boîte des
+ *  Abteilungen, badge de non-lus) calculé au SERVEUR (rpc chat_faden_bilanz,
+ *  migration 20261030390200) au lieu de rapatrier les fils entiers. Interrupteur
+ *  `read_from["chat:bilanz"] = "server"`, ÉTEINT par défaut (Koordinator #20
+ *  6479167889, point 0) : la lecture groupée d'aujourd'hui rafraîchissait aussi
+ *  le miroir hors ligne de chaque fil lu ; le bilan ne le fait pas. Allumé sur
+ *  Staging pour le retest. */
+export function chatBilanzServer() {
+  ladeKonfig();
+  return !!konfig && konfig["chat:bilanz"] === "server";
+}
+
+/** EXT Domänen E (29.10.2026, K3-DOMAENEN, #20 6492572997 ②) — SCHREIBEN JE
+ *  EINTRAG für dossiers / praesenz / lohnsaetze (rpc kv_eintraege_setzen,
+ *  migration 20261031070100, Muster docs/MUSTER-CAS-JE-EINTRAG.md).
+ *  Interrupteur `read_from["<domaine>:cas"] = "eintrag"`, ÉTEINT par défaut :
+ *  absent ou autre valeur = la clé entière comme aujourd'hui. Le serveur
+ *  relit le même interrupteur (kv_eintrag_cas_modus). */
+export function casJeEintrag(domain) {
+  ladeKonfig();
+  return !!konfig && konfig[domain + ":cas"] === "eintrag";
+}
+/** Banc : poser la carte `read_from` de CE navigateur comme si elle venait
+ *  d'être lue (la relecture d'app_config ne repart que toutes les 5 minutes). */
+export function _readFromFuerBank(neu) { geladen = true; konfigSetzen(neu || null); }
+/** K4-KOLL-EVENTLOG (30.10.2026) — `read_from["verlauf:kv"] = "aus"`, lu SEULEMENT
+ *  en `read_from.verlauf = "dual"` : le journal cesse d'écrire son KV (insert seul
+ *  en table). Toute autre valeur, ou un autre mode : faux. Retour : retirer la
+ *  valeur (le cache se relit toutes les 5 minutes). */
+export function verlaufKvAus() {
+  return modusFuer("verlauf") === "dual" && !!konfig && konfig["verlauf:kv"] === "aus";
+}
+
+/** QCM F9 (30.10.2026) — DIE GELADENE KARTE, OHNE ABFRAGE.
+ *  `leseReadFrom()` fragt den Server und ist damit die Wahrheit; diese
+ *  Lesung hier gibt die Karte, die dieser Browser schon hat (dieselbe, die
+ *  `modusFuer`/`dateienModus` benutzen — Auffrischung alle fünf Minuten).
+ *  Sie dient der Sperre der globalen Demo als RÜCKFALL: scheitert die
+ *  Abfrage (kein Netz), bleibt die geladene Karte das Beste, was belegt
+ *  ist. Ein leeres Objekt heißt « nichts umgestellt », wie überall sonst.
+ *  Neuer Code steht am ENDE: diese Datei wird nach Zeilennummer zitiert
+ *  (siehe die Notiz bei `dateienModus`). */
+export function readFromKarte() {
+  ladeKonfig();
+  return konfig && typeof konfig === "object" ? karteKopie(konfig) : {};   // hotfix 15.11 : plus une copie de toutes les clés à chaque appel (fin du fichier)
+}
+
+/** K1-UMZUG-U1 · KERN (31.10.2026, Koordinator #43 6541892984) — DER SCHALTER
+ *  JE DOMÄNE « die Zeile statt des Blobs » : `read_from["schreib_zeile.<d>"] = "ein"`.
+ *  Absent, oder jeder andere Wert : AUS (der heutige Weg, byte-gleich). Der
+ *  Server liest denselben Schalter (`schreib_zeile_an`, 20261031161100).
+ *  Retour : retirer la valeur (le cache se relit toutes les 5 minutes). */
+export function schreibZeile(domain) {
+  ladeKonfig();
+  return !!konfig && konfig["schreib_zeile." + domain] === "ein";
+}
+
+/** K1-BAU-ZEILE-B (01.11.2026) — LESEN AUS DEN ZEILEN : `read_from["lies_zeile.<d>"] = "ein"`,
+ *  nur zusammen mit `schreib_zeile.<d>` = "ein" (ohne Schreiben je Zeile folgen die
+ *  Zeilen dem KV nicht). Absent, oder jeder andere Wert : AUS (der heutige Weg).
+ *  Der Server liest dieselbe Bedingung (`lies_zeile_an`, 20261101570000).
+ *  Retour : retirer la valeur (le cache se relit toutes les 5 minutes). */
+export function liesZeile(domain) {
+  ladeKonfig();
+  return !!konfig && konfig["lies_zeile." + domain] === "ein" && konfig["schreib_zeile." + domain] === "ein";
+}
+
+/** K1-BAU-ZEILE-B (01.11.2026, Befund Deploy, Prod nur lesend) — DIE ALTE WEICHE
+ *  `read_from[chat|kraftstoff|ln] = "tables"` liest die ALTEN relationalen Tabellen
+ *  (nachrichten/konversationen, kraftstoff_anfragen/tankbelege/kraftstoff_transaktionen,
+ *  leistungsnachweise) — in Prod leer, kein Spiegel schreibt sie : Umschalten =
+ *  leere Bildschirme (Falle wie 24.07). Veraltet, NICHT gelöscht : `backendFuer`
+ *  bleibt unverändert ; System-Health sperrt den Knopf « Tables » für diese drei.
+ *  Der Weg aus den Zeilen ist `lies_zeile.<d>` (oben). */
+export const TABLES_WEICHE_VERALTET = Object.freeze({
+  chat: "nachrichten, konversationen",
+  kraftstoff: "kraftstoff_anfragen, tankbelege, kraftstoff_transaktionen",
+  ln: "leistungsnachweise",
+});
+export function tablesWeicheVeraltet(domain) {
+  return Object.prototype.hasOwnProperty.call(TABLES_WEICHE_VERALTET, domain);
+}
+
+/** PERF-0311 (03.11.2026, audit collisions Prod) — LA PREMIÈRE LECTURE DE
+ *  read_from, ATTENDUE PAR LES ÉCRIVAINS. Avant elle, `backendFuer` rend « kv »
+ *  et `kvAus` faux : les sentinelles du démarrage (sende/sendeAlle/
+ *  zurueckziehen) réécrivaient `state:notifv2` — copie abandonnée sous kvAus —
+ *  depuis une lecture périmée (15 traces, 3 appareils, une entrée perdue le
+ *  28.10). La promesse rend dès que la première lecture a répondu (ou échoué), au plus
+ *  `maxMs` ; sans lecture en cours (DEMO, hors navigateur, banc, déjà lue) : null. */
+export function konfigWarten(maxMs = 4000) {
+  // ne LANCE rien (la première lecture KV du démarrage — modusFuer — l'a lancée) ; rien à attendre :
+  // null, SANS tick (l'appelant décide dans le même tour, comme avant)
+  if (!ersteLesung || konfig) return null;
+  let t = null;
+  return Promise.race([Promise.resolve(ersteLesung).catch(() => {}), new Promise((ok) => { t = setTimeout(ok, maxMs); })])
+    .finally(() => { if (t) clearTimeout(t); });
+}
+/** perf-0311 (03.11.2026, audit d'écriture Prod) — LA CARTE PAS ENCORE LUE.
+ *  Avant la première réponse de `app_config` (démarrage) ou après une relecture
+ *  tombée (`konfigSetzen(null)`), `modusFuer` rend « kv » : le journal partait
+ *  alors au KV (state:eventlog, ses tranches, l'archive, les compteurs) alors
+ *  que l'équipe est en tables — c'est la double écriture mesurée (archives
+ *  écrites encore le 01.11 et le 02.11, 125 entrées seulement au KV).
+ *  `konfigAusstehend()` : une lecture a été lancée et aucune carte n'est là ;
+ *  `konfigZuletzt()` : la dernière carte lue (null si jamais). Rien ne change pour un poste sans
+ *  lecture (démo, bancs, hors navigateur). */
+let lesungGestartet = false; let letzteKarte = null;
+function lesungMerken() { lesungGestartet = true; }
+export function konfigAusstehend() { return !konfig && lesungGestartet; }
+export function konfigZuletzt() { return letzteKarte; }
+
+// ============================================================
+//  off-l-03 ③ (M2.fautes-app, 12.11.2026) — UN INTERRUPTEUR QUI SERT HORS LIGNE DOIT SE LIRE HORS LIGNE.
+//  La carte ci-dessus ne vit qu'en mémoire : une page rouverte SANS réseau ne la relit pas (`ladeKonfig`,
+//  lecture tombée → `konfigSetzen(null)`), et tout interrupteur y vaut AUS. Mesuré par M2.chef-preuves
+//  (12.11 08:44Z, sonde off-l-03 sous piège) : le patch StartWache allumé par `start_wache_netz_tot`
+//  restait sans effet, réseau mort. Pour les SEULS interrupteurs de `GEMERKTE_SCHALTER`, la dernière
+//  valeur LUE au serveur est gardée sur l'appareil (localStorage `v2:schalter_gemerkt`) et
+//  `schalterAnGemerkt` la rend quand la carte n'a pas pu être lue. Le serveur reste la source : chaque
+//  lecture réussie réécrit (ou efface) la mémoire. Aucun autre interrupteur ne change de lecture.
+// ============================================================
+export const GEMERKTE_SCHALTER = Object.freeze(["start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall"]);   // C5 : lu sur l'ECRAN DE CONNEXION, avant toute carte du serveur
+const GEMERKT_KEY = "v2:schalter_gemerkt";
+export function schalterMerken(karte) {
+  try {
+    if (typeof localStorage === "undefined") return;
+    const o = {};
+    for (const k of GEMERKTE_SCHALTER) if (karte && karte[k] === "an") o[k] = "an";
+    if (Object.keys(o).length) localStorage.setItem(GEMERKT_KEY, JSON.stringify(o)); else localStorage.removeItem(GEMERKT_KEY);
+  } catch { /* stockage indisponible : on reste sur la carte en mémoire */ }
+}
+/** Comme `schalterAn`, mais pour un interrupteur de `GEMERKTE_SCHALTER`, sans carte lue (hors ligne) : la
+ *  dernière valeur lue au serveur sur cet appareil. Tout autre interrupteur : la carte seule (AUS sans elle). */
+export function schalterAnGemerkt(domain) {
+  ladeKonfig();
+  if (konfig) return konfig[domain] === "an";
+  if (!GEMERKTE_SCHALTER.includes(domain)) return false;
+  try { return typeof localStorage !== "undefined" && JSON.parse(localStorage.getItem(GEMERKT_KEY) || "{}")[domain] === "an"; } catch { return false; }
+} import { datesSchalterLeserSetzen } from "../lib/dates.js"; datesSchalterLeserSetzen(schalterAn); import { lohnEntscheideQuelle } from "../lib/lohnEntscheide1111.js"; lohnEntscheideQuelle(schalterAn);   import { netzTotSchalterSetzen } from "./netzTot.js"; netzTotSchalterSetzen((k) => schalterAnGemerkt(k));   import { speicherRaeumenSchalterSetzen } from "../lib/sitzungsmagazin.js"; speicherRaeumenSchalterSetzen((k) => schalterAnGemerkt(k));   import { ausstandVerfallSchalterSetzen } from "./ausstandVerfall.js"; ausstandVerfallSchalterSetzen((k) => schalterAnGemerkt(k));   // 11.11.2026 · ENTSCHEIDE DES INHABERS (m2/lohn-entscheide-1111) : die Schalter `lohn:entscheide_1111_*` (src/lib/lohnEntscheide1111.js, rein) lesen `read_from` über `schalterAn` — nur "an" schaltet EIN ; Fiche docs/schalter/lohn-entscheide-1111.md // G4 (PR-off-l-03 suite) : le signal « reseau mort » (src/data/netzTot.js) lit start_wache_netz_tot par la MEMOIRE DE L'APPAREIL — hors ligne la carte des interrupteurs ne se lit pas, et c'est la qu'il sert ; fiche docs/schalter/start_wache_netz_tot.md // C5 : le vide-miroirs du magasin de session lit anmeldung:speicher_voll_raeumen par la memoire de l'appareil (AUS par defaut) // G5 : les saisies hors ligne trop vieilles lisent offline:ausstand_verfall par la memoire de l'appareil (AUS par defaut)
+// HOTFIX 15.11.2026 (lenteur, profil CPU du Wochenplan : 363 ms sur 678 dans readFromKarte) — la copie de la carte se fait UNE fois par carte lue, pas à chaque question. Rendue GELÉE : personne ne peut modifier la carte d’un autre lecteur ; une nouvelle carte (konfigSetzen) donne une nouvelle copie.
+function karteKopie(k) { if (karteKopie.von !== k) { karteKopie.von = k; karteKopie.fest = Object.freeze({ ...k }); } return karteKopie.fest; }

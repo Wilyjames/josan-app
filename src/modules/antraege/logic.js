@@ -12,9 +12,13 @@
 // datalist, le côté Stammdaten est canonique — les comparer à l'octet près
 // laisserait passer un doublon pour un espace surnuméraire.
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName, euro } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
-import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
+import { isoDay, BERLIN_TZ, berlinTagPlus, berlinTeile } from "../../lib/dates.js"; import { deutscheFeiertage } from "../../lib/lohn.js";   // 11.11.2026 : X3 (Schicht de nuit) · P005-01 (fériés fédéraux par défaut)
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { geldSichtAn, vorschussBetragRecht } from "../../lib/geldSicht.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { ALLE_PROFILE, DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
+import { einreichenAbteilungLabel, einreichenEmpfaengerRollen } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
+import { abwesenheitUnentschieden } from "../abwesenheit/logic.js"; import { schalterAn } from "../../lib/schalterKarte.js";   // GF-25 (train 42) : lecteur PUR de la carte des interrupteurs — aucun import lourd, les bancs de ce fichier restent purs   // P055-F1 (11.11.2026) : « personne n'a tranché » pour state:antraege — la liste du module des absences, pas une copie
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -43,7 +47,7 @@ export function betragZahl(x) {
   if (typeof x === "number") return x;
   const t = clean(String(x == null ? "" : x));
   if (t === "") return NaN;
-  return +(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t);
+  return +(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : (/^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, "") : t));   // R3.3 : « 1.500 » (milliers allemands) valait 1,50 € ; un point suivi de TROIS chiffres groupés est un séparateur de milliers
 }
 
 export const ANTRAG_TYP = ["tausch", "vorschuss"];
@@ -91,7 +95,7 @@ export const ANTRAG_STATUS = ["beantragt", "kollege", "pruefung", "rueckfrage",
 //     (`vorschussAbziehen`).
 //  Mesuré en production : « SCHICHT-TAUSCH (0 offen) » alors que DEUX
 //  demandes attendaient un geste — l'une le collègue, l'autre l'Einsatzleitung.
-//  Wilfrid : « c'est une erreur ». Or ce panneau est précisément l'endroit où
+//  Proprietaire : « c'est une erreur ». Or ce panneau est précisément l'endroit où
 //  l'on vient voir ce qu'il reste à faire : un compteur à zéro y vaut
 //  « rien à faire », et il envoyait tout le monde se coucher.
 //
@@ -112,10 +116,18 @@ export const ANTRAG_ERLEDIGT = [
 /** Une demande attend-elle encore un geste ? */
 export const antragOffen = (status) => !ANTRAG_ERLEDIGT.includes(String(status || ""));
 
+// 04.11.2026 · AUD-D20-G5-005 (Business-Audit) — « OFFEN » N'EST PAS « WARTET AUF EINE ANTWORT ».
+// `antragOffen` dit qu'un geste reste dû À LA MAISON (n°69 : un Vorschuss genehmigt attend sa retenue, un Tausch genehmigt
+// son inscription). La bande du Mitarbeiter disait pourtant « Ein Antrag von dir wartet noch auf eine Antwort » de ses
+// demandes genehmigt (staging, m09 : krank et urlaub accordés). La réponse est donnée : seule une demande pas encore
+// DÉCIDÉE attend une réponse. Même doctrine que n°69 : on nomme ce qui est décidé, un état inconnu demain reste en attente.
+/** La demande attend-elle encore la décision (la « Antwort ») ? */
+export const antragWartetAufEntscheidung = (status) => antragOffen(status) && String(status || "") !== "genehmigt";
+
 // ------------------------------------------------------------
 //  « Le 15 tombe un jour trop tôt : l'échéance du Vorschuss se calcule sur
 //  le jour de Greenwich, pas sur celui de Berlin » — 02.09.2026, agents
-//  (R03/A4-A12, R18/A12). Wilfrid : bug franc, on répare.
+//  (R03/A4-A12, R18/A12). Proprietaire : bug franc, on répare.
 //
 //  Ce qu'on donne à `abzugFaelligkeit` n'est pas une date mais un
 //  horodatage UTC (`repository.js` : `abzugFaelligkeit(jetztIso)`).
@@ -232,7 +244,7 @@ export function abzugStand(antrag, heute = new Date()) {
 //  sans migration.
 // ============================================================
 /** Les quatre types d'un Urlaubsantrag, dans l'écriture que le magasin garde. */
-export const URLAUB_ARTEN = ["Urlaub", "Unbezahlt frei", "Fortbildung", "Sonstiges"];
+export const URLAUB_ARTEN = ["Urlaub", "Unbezahlt frei", "Fortbildung", "Sonstiges"]; /** audit 10.11 Urlaub m4 : le texte d'un detail se MONTRE avec ses dates à l'allemande (« Krank 2026-11-10 » → « Krank 10.11.2026 ») ; le magasin et antragDetailTeile le gardent mot pour mot. */ export const detailZumZeigen = (s) => String(s == null ? "" : s).replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, "$3.$2.$1");
 
 /** `{ art, text }` — `art` est une clef à traduire (ou `null`), `text` le
  *  reste mot pour mot, séparateur compris. Un Antrag sans `art` connu rend
@@ -257,7 +269,7 @@ export function typInfo(typ) {
 }
 
 // ------------------------------------------------------------
-//  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA PASTILLE
+//  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA PASTILLE
 //  N'AVAIT PAS DE CLÉ, SEULEMENT UNE COULEUR.
 //
 //  MESURÉ : `kollege`, `beantragt` et `rueckfrage` rendent TOUS LES TROIS
@@ -304,25 +316,94 @@ export function statusInfo(status) {
 }
 
 /** Abteilung(en) compétente(s) pour un type (Wortlaut : Tausch→Einsatzleiter,
- *  Vorschuss→GF/Teamleiter). master/teamleiter voient tout en plus. */
+ *  Vorschuss→GF/Lohn depuis le 27.10). master/teamleiter voient tout en plus. */
 // n°96 (06.08) : « c'est la Geschäftsführerin ou le Teamleiter qui tranche
 // pour les Urlaub ou Vorschuss » — le Lohn ne DÉCIDE plus le Vorschuss,
 // il le VOIT (comme la Verwaltung et l'Einsatzplanung).
+// 27.10.2026 — Inhaber (§6.17 ①) : le Vorschuss se décide par la GF et le Lohn
+export function nurUrlaubKrank(drole) { return !!(kannBearbeiten(drole, "urlaub") || kannBearbeiten(drole, "krank")) && !kannBearbeiten(drole, "sonstige") && !rechtOderStandard("schreiben.verwaltung", drole, ["master", "chefin", "verwaltung"]); }   /* QCM B7 (30.10) : la Verwaltung décide l Urlaub et garde toute sa liste (Personalakte : schreiben.verwaltung) — rien n est retiré */   // wer Urlaub/Krank entscheidet, aber keine sonstigen Anträge, sieht nur Urlaub/Krank (Standard: einsatzleiter, lohn) · seuls ; le Teamleiter le voit sans montant. Côté serveur :
+const ENTSCHEID_RECHT = { urlaub: ["sonder.antrag_urlaub", ["chefin", "teamleiter", "master", "lohn", "verwaltung"]], krank: ["sonder.antrag_krank", ["einsatzleiter", "chefin", "teamleiter", "master"]], sonstige: ["sonder.antrag_sonstige", ["chefin", "teamleiter", "master"]], gespraech: ["sonder.antrag_sonstige", ["chefin", "teamleiter", "master"]], vorschuss: ["antraege.vorschuss_entscheiden", ["master", "chefin", "lohn"]], tausch: ["sonder.antrag_tausch", ["einsatzleiter", "teamleiter", "chefin", "master"]] };   // antraege.vorschuss_entscheiden (trg_17, 20261027040785). — Typ → Recht, Koordinator #36 6493013719
 export function zustaendigFuer(typ) {
-  return typ === "vorschuss" ? ["chefin", "teamleiter"] : ["einsatzleiter"];
+  return typ === "vorschuss" ? ["chefin", "lohn"] : ["einsatzleiter"];
 }
 
+export function siehtAltAntrag(drole, typ) { return typ !== "tausch" && typ !== "vorschuss" && (!nurUrlaubKrank(drole) || typ === "urlaub" || typ === "krank"); }   // Liste = Zähler = Abzeichen (App.jsx seesAntrag/sees)
 /** Ce profil traite-t-il ce type d'Antrag ? */
 export function kannBearbeiten(drole, typ) {
-  if (drole === "master" || drole === "teamleiter" || drole === "chefin") return true;
+  const er = entscheidRecht(typ); if (er) return rechtOderStandard(er[0], drole, er[1]);   // GF-25 : la table se lit par entscheidRecht (interrupteur AUS `antraege:gespraech_teamleiter`) — droit nommé et Standard du serveur inchangés   // Koordinator #36 6493013719 (29.10) : urlaub/krank/sonstige/gespraech/vorschuss fragen das Recht, das der Server prüft — Standard wie vorher
+  if (rechtOderStandard("sonder.antrag_sonstige", drole, ["chefin", "teamleiter", "master"])) return true;   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M5) : ein unbekannter Typ fragt sonder.antrag_sonstige (Standard = die alte feste Liste). Tausch → sonder.antrag_tausch (Koordinator 6493588078, 20261031097000)
   return zustaendigFuer(typ).includes(drole);
 }
 
+// ============================================================
+//  30.10.2026 · QCM Q-144 (ABW.6) — DIE GLOCKEN DER DEMANDES FOLGEN DEM
+//  RECHTE-SCHIRM, FÜR JEDEN TYP.
+//
+//  Entscheid des Inhabers, Wortlaut: « Cloches des demandes selon l'écran
+//  Droits » → « a) Oui, lot suivant pour tous les types ».
+//
+//  DER BEFUND. Die Glocken des Kreislaufs trugen ihre Empfänger fest im Code
+//  (`repository.js`): die Verwaltung für jeden neuen Antrag, dazu Lohn und GF
+//  beim Vorschuss, die Einsatzleitung für „beide einverstanden“ und „jetzt
+//  eintragen“. `kannBearbeiten` fragt seit dem 29.10 das Recht, das auch der
+//  Server prüft — die Glocke tat es nicht. Wer entscheiden durfte, erfuhr
+//  nichts; wer nichts mehr durfte, läutete weiter. Ein Klick am Rechte-Schirm
+//  hatte auf die Glocke keine Wirkung.
+//
+//  DIE REGEL, EINE EINZIGE FRAGE: `kannBearbeiten(profil, typ)` — dieselbe,
+//  die der Knopf am Schirm stellt. Ein Typ, den der Code nicht kennt, fragt
+//  `sonder.antrag_sonstige`, wie überall sonst: „pour tous les types“ gilt
+//  also auch für den Typ von morgen, ohne eine Zeile Code.
+//
+//  DIE VERWALTUNG BLEIBT. n°96 gibt ihr die Sicht auf JEDE Demande; der
+//  Inhaber hat ihr nichts entzogen, und ohne Entscheid wird nichts entzogen.
+//
+//  EIN SCHLÜSSEL JE LESER. Zwei Empfänger unter EINEM Schlüssel überschreiben
+//  einander im Magazin — dieselbe Lehre wie `uk-bedarf:<leser>:<baustelle>`.
+//  Die drei Schlüssel, die es schon gibt (`antrag:<id>`, `…:lohn`, `…:gf`),
+//  bleiben bei ihren alten Lesern: eine Glocke, die hängt, soll beim nächsten
+//  Lauf nicht neben sich selbst stehen. Jeder weitere Leser bekommt `:p:<profil>`.
+// ============================================================
+/** Die Profile, die diesen Antragstyp nach dem Rechte-Schirm ENTSCHEIDEN. */
+export function antragEntscheider(typ) {
+  return ALLE_PROFILE.filter((d) => kannBearbeiten(d, typ)).sort();
+}
+
+/** n°96 — wer jede Demande sieht, ohne sie zu entscheiden. Nicht entzogen,
+ *  also unverändert (Inhaber-Regel R3: nichts entziehen ohne Entscheid). */
+export const ANTRAG_SICHT_FEST = Object.freeze(["verwaltung"]);
+
+/** Wer die Glocke einer Demande bekommt: Entscheider + feste Sicht + die Empfänger
+ *  des Routings (Proprietaire 09.11.2026 : Krank → Verwaltung + Lohn ; Gespräch/Sonstiges →
+ *  Verwaltung + Geschäftsführung + Einsatzleitung). Empfangen heißt nicht entscheiden. */
+export function antragGlockenEmpfaenger(typ) {
+  const art = { sonstige: "sonstiges", tausch: "schicht_tausch" }[String(typ || "")] || String(typ || "");
+  return [...new Set([...ANTRAG_SICHT_FEST, ...antragEntscheider(typ), ...einreichenEmpfaengerRollen(art)])].sort();
+}
+
+/** Die Schlüssel, die vor dem 30.10 schon im Magazin lagen, mit ihrem Leser. */
+const ANTRAG_ALT_SCHLUESSEL = Object.freeze({ verwaltung: "", lohn: ":lohn", chefin: ":gf" });
+/** Der Schlüssel der Antrags-Glocke dieses Lesers. */
+export const antragGlockenId = (antragId, drole) => "antrag:" + antragId
+  + (ANTRAG_ALT_SCHLUESSEL[drole] !== undefined ? ANTRAG_ALT_SCHLUESSEL[drole] : ":p:" + drole);
+/** Alle Schlüssel, die diese Demande bei IRGENDEINEM Profil haben kann — für
+ *  den Rückzug. Über alle Profile, nicht nur die von heute: ein Recht, das
+ *  gestern galt, hat gestern eine Glocke gehängt, und sie überlebt sonst. */
+export const antragGlockenIds = (antragId) => ALLE_PROFILE.map((d) => antragGlockenId(antragId, d));
+
+/** Die übrigen Glocken des Kreislaufs (`tausch-entscheiden:<id>`,
+ *  `tausch-umsetzen:<id>`, `antrag-entfallen:<id>:dispo`): der Leser, der sie
+ *  bisher allein bekam, behält den kurzen Schlüssel. */
+export const kreisGlockenId = (basis, drole, altLeser = null) =>
+  (drole === altLeser ? String(basis) : basis + ":p:" + drole);
+export const kreisGlockenIds = (basis, altLeser = null) =>
+  ALLE_PROFILE.map((d) => kreisGlockenId(basis, d, altLeser));
+
 // n°96 : « tout doit être visible par ces Abteilungen (Verwaltung,
 // Einsatzplanung, Lohn) » — la VISIBILITÉ est plus large que la décision.
-const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];
+const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];   /* audit 10.11 Écrans M2 — G40 (Proprietaire 09.11) : « l'Einsatzleitung ne voit EN AUCUN CAS les salaires ». Elle voit qu'un Vorschuss existe (n°96), JAMAIS son montant : carte, corbeille, recherche, boîte de décision et cloche le taisent. */ export const VORSCHUSS_BETRAG_NIE = ["einsatzleiter"]; export const vorschussBetragSichtbar = (drole) => !VORSCHUSS_BETRAG_NIE.includes(String(drole || "")) && (!geldSichtAn("vorschuss") || vorschussBetragRecht(String(drole || "")));   /* LOT J 11.11 : interrupteur geld_sicht.vorschuss EIN → le droit antraege.vorschuss_betrag_sehen décide (docs/schalter/geld-sicht.md) ; AUS → comme avant */
 export function sichtbarTyp(drole, typ) {
-  return SICHTBAR_ALLE.includes(drole) || kannBearbeiten(drole, typ);
+  return rechtOderStandard("sonder.antraege_alle_sehen", drole, SICHTBAR_ALLE) || kannBearbeiten(drole, typ);   // W4 · 27.10.2026 : `sonder.antraege_alle_sehen`
 }
 
 // ------------------------------------------------------------
@@ -407,7 +488,7 @@ export function antragFehler(a) {
   //  accepte est en amont, celle qui refuse est en aval, et l'homme apprenait
   //  des jours plus tard que sa demande ne pouvait rien produire.
   //
-  //  Wilfrid tranche : le dépôt s'ALIGNE sur l'exécution. Ce qui ne peut pas
+  //  Proprietaire tranche : le dépôt s'ALIGNE sur l'exécution. Ce qui ne peut pas
   //  s'écrire dans le plan n'entre plus au magasin. Les trois champs de
   //  l'exécution sont donc demandés ici : la Schicht visée (même forme,
   //  `schichtBenannt` — une seule autorité pour les deux portes), le collègue
@@ -521,11 +602,24 @@ export function berlinWandMs(tag, stunde = 0, minute = 0) {
 
 /** Retard d'un check-in vs début planifié : { minuten, stufe }. minuten<0 =
  *  en avance. stufe : puenktlich (≤5) / knapp (≤15) / spaet. */
+// 04.11.2026 · AUD-D07-G2-009 — un « vor Ort » 3 h 44 avant le début
+// (−224 min) recevait « pünktlich » et une proposition de note +1. Plus tôt
+// que la fenêtre d'arrivée, ce n'est pas de la ponctualité : stufe
+// « zu_frueh », sans note (le check-in reste écrit, il ne se refuse pas).
+export const CHECKIN_FRUEH_MIN = 60;
+// AUD-D15-006 (04.11.2026) — « Pünktlichkeit (Check-in) −5 · +1568′ » : 26 h de
+// « retard » pour un pointage d'un autre jour que la Schicht. L'écart n'avait
+// aucune borne. Au-delà de 12 h (en retard ; trop tôt : « zu_frueh », AUD-D07-G2-009), le pointage n'est pas un
+// retard de CETTE Schicht : il garde ses minutes (le Verlauf les dit), mais ne
+// propose aucun Notenpunkt (stufe « andere_schicht »). 12 h laisse passer la nuit
+// (Schicht 22:00, pointage 00:30 = 150′, retard réel).
+export const PUENKTLICH_GRENZE_MIN = 720;
 export function puenktlichkeit(checkinIso, startIso) {
   const c = new Date(checkinIso), s = new Date(startIso);
-  if (Number.isNaN(c.getTime()) || Number.isNaN(s.getTime())) return { minuten: 0, stufe: "puenktlich" };
+  if (Number.isNaN(c.getTime()) || Number.isNaN(s.getTime())) return { minuten: 0, stufe: "unbekannt" };   // H1 (11.11.2026) : sans heure lisible, la ponctualité est inconnue — pas « pünktlich »
   const minuten = Math.round((c.getTime() - s.getTime()) / 60000);
-  const stufe = minuten <= 5 ? "puenktlich" : minuten <= 15 ? "knapp" : "spaet";
+  if (minuten > PUENKTLICH_GRENZE_MIN) return { minuten, stufe: "andere_schicht" };   // AUD-D15-006
+  const stufe = minuten < -CHECKIN_FRUEH_MIN ? "zu_frueh" : minuten <= 5 ? "puenktlich" : minuten <= 15 ? "knapp" : "spaet";
   return { minuten, stufe };
 }
 
@@ -533,6 +627,8 @@ export function puenktlichkeitInfo(stufe) {
   switch (stufe) {
     case "spaet": return { label: "verspätet", farbe: "rot", ic: "🔴" };
     case "knapp": return { label: "knapp", farbe: "orange", ic: "🟠" };
+    case "zu_frueh": return { label: "zu früh", farbe: "grau", ic: "⚪" };   // AUD-D07-G2-009
+    case "andere_schicht": return { label: "anderer Tag — nicht gewertet", farbe: "grau", ic: "⚪" }; case "unbekannt": return { label: "ohne Startzeit — nicht gewertet", farbe: "grau", ic: "⚪" };   // AUD-D15-006 · H1 (11.11.2026)
     case "puenktlich":
     default:      return { label: "pünktlich", farbe: "gruen", ic: "🟢" };
   }
@@ -615,6 +711,9 @@ export const TAUSCH_REFUS = {
   // 05.09.2026 · S03 — le repreneur travaille DÉJÀ ce jour-là (voir
   // `schonEingeplantAmTag` plus bas).
   doppelt: "doppelt",
+  // R3.3 — la case ne porte plus le demandeur (ligne supprimée, réordonnée,
+  // ou redonnée à la main entre la demande et l'écriture).
+  anderer: "anderer",
 };
 
 /** n°71 — UN REFUS EXIGE SON MOTIF (décision du 09.08), et trois causes
@@ -630,6 +729,7 @@ export const TAUSCH_REFUS_TEXT = {
   // 05.09.2026 · S03 — le motif générique ; l'hôte NOMME l'homme et le
   // chantier quand il les tient (`wer` / `wo` du verdict).
   doppelt: "Dieser Kollege ist an diesem Tag bereits eingeplant",
+  anderer: "Auf dieser Schicht steht nicht mehr der Antragsteller — bitte den Plan prüfen",
 };
 
 // ============================================================
@@ -703,9 +803,11 @@ export function schonEingeplantAmTag(week, ref, name) {
  *
  *  `ref`  : { block, pi, tag } — la place exacte dans le plan
  *  `name` : le collègue qui reprend la Schicht
+ *  `wer`  : R3.3 — { maId } du repreneur, et { vonName, vonMaId } du demandeur
+ *           (facultatif ; quand il est là, la case doit encore le porter)
  *  → { ok: true } | { ok: false, grund, wer? }
  */
-export function tauschImPlan(week, ref, name) {
+export function tauschImPlan(week, ref, name, wer = null) {
   const r = ref || {};
   const b = ((week && week.blocks) || [])[r.block];
   if (!b) return { ok: false, grund: TAUSCH_REFUS.kein_block };
@@ -735,7 +837,20 @@ export function tauschImPlan(week, ref, name) {
   // Seul le NOM change de main. La fonction reste celle du poste, pas celle
   // de la personne.
   const vorher = String(zelle.gemeldet || "").trim();
+  const W = wer || {};
+  if (W.vonName || W.vonMaId) {
+    const zellId = clean(zelle.maId);
+    const traegt = zellId && W.vonMaId ? zellId === clean(W.vonMaId)
+      : !!vorher && gleicherName(vorher, W.vonName || "");
+    if (!traegt) return { ok: false, grund: TAUSCH_REFUS.anderer, wer: vorher };
+  }
   zelle.gemeldet = name;
+  // R3.3 : le nom ET l'identifiant changent de main ensemble (comme
+  // `namensPatch`) — sinon la case montrait le repreneur et chaque lecteur
+  // par identifiant (cloches, certificats, Unterkunft) voyait encore le demandeur.
+  // Sans identifiant fourni, l'ancien tombe : la case se lit alors par le nom.
+  if (wer) zelle.maId = clean(W.maId) || "";
+  else if (zelle.maId && !gleicherName(vorher, name)) zelle.maId = "";
   // n°70 : l'appelant doit pouvoir reporter la Zusage du nouveau porteur en
   // confirmation — il lui faut donc l'EMPREINTE de la Schicht, telle que le
   // plan la voit. La construire ailleurs, à partir du `schichtRef` figé au
@@ -748,7 +863,7 @@ export function tauschImPlan(week, ref, name) {
 }
 
 // ============================================================
-//  05.09.2026 · DÉCISION 15 (Wilfrid, matin, ~05 h 40) — L'ANTRAG QUI
+//  05.09.2026 · DÉCISION 15 (Proprietaire, matin, ~05 h 40) — L'ANTRAG QUI
 //  CHEVAUCHE UNE ABSENCE DÉJÀ EN VIGUEUR N'EST NI ACCORDÉ NI REFUSÉ :
 //  IL RETOURNE À L'HOMME.
 //
@@ -759,7 +874,7 @@ export function tauschImPlan(week, ref, name) {
 //  Mitarbeiter recevait « ✅ genehmigt » dans sa langue.
 //
 //  La première réparation (05.09, matin) REFUSAIT l'accord, sèchement. Le
-//  correcteur de S36 avait justement rendu la question à Wilfrid — « refuser
+//  correcteur de S36 avait justement rendu la question à Proprietaire — « refuser
 //  avec motif ? avertir et laisser passer ? renvoyer en Rückfrage ? »
 //  (36.fix.json, offen ②) — et il a tranché, DÉCISION 15 :
 //  « Rückfrage : décision suspendue, l'homme est interrogé. »
@@ -799,3 +914,197 @@ export function ueberschneidungVerdikt(zielStatus, konflikt) {
   if (!konflikt || !konflikt.inKraft) return null;
   return { status: "rueckfrage" };
 }
+
+// ------------------------------------------------------------
+//  R3.3 — LE « VOR ORT » SE DIT LE JOUR MÊME. Le bouton s'offrait pour toutes
+//  les Schichten de la semaine : un clic du lundi sur la Schicht du vendredi
+//  rendait « pünktlich » (−5 700 minutes) et faisait disparaître le bouton du
+//  vendredi ; un clic sur un jour passé fabriquait un retard de plusieurs
+//  jours dans la note. Le jour se lit à Berlin.
+// ------------------------------------------------------------
+export const CHECKIN_NUR_HEUTE = "Check-in nur am Tag der Schicht";
+export function checkinTagFehler(schichtTag, heute = new Date(), zeit = null) {   // 11.11.2026 · X3 : `zeit` = { von, bis } de la Schicht — celle de la VEILLE qui passe minuit et n'est pas finie pointe encore (voir `nachtLaeuftNoch`, fin de fichier)
+  const t = schichtTag instanceof Date ? isoDay(schichtTag) : String(schichtTag || "").slice(0, 10);
+  const h = berlinTag(heute);
+  if (!t || !h) return "";
+  return t === h || nachtLaeuftNoch(t, h, heute, zeit) ? "" : CHECKIN_NUR_HEUTE;
+}
+
+// ============================================================
+//  07.11.2026 · TEAM-CHAT T2-a ÉTAPE 3 (v31) — ce que le formulaire Antrag
+//  MONTRE, sans rien décider. Fonctions pures : le modal (App.jsx
+//  AntragModal) les lit, sa logique d'envoi ne change pas.
+//  · antragZiel : « Kommt an » se lit dans LA table de routage
+//    (einreichenAbteilungLabel, MJ-D1) ; « Entscheidet » dans
+//    ENTSCHEID_RECHT — les profils PAR DÉFAUT du droit nommé (la Matrix
+//    peut les changer : le serveur reste juge, c15-e21).
+//  · antragSpanne : jours civils et jours ouvrés (lun–ven) de von→bis.
+//    11.11.2026 (P005-01) : les Feiertage SONT retirés, comme le fait le
+//    compte du Urlaubskonto (abwesenheit, R3.2 ⑥) — un seul chiffre partout.
+// ============================================================
+const ANTRAG_EINREICHEN_ART = { sonstige: "sonstiges", tausch: "schicht_tausch" };
+export function antragZiel(typ) {
+  const t = String(typ || "");
+  const r = entscheidRecht(t); const kandidaten = [...new Set([...(r ? r[1] : []), ...ALLE_PROFILE])];   // audit 10.11 : qui décide VRAIMENT — le droit (kannBearbeiten, role_permissions) ET, pour Urlaub/Krank, la porte d'écriture `abwesenheit` (le Teamleiter l'a perdue le 24.10) ; Teamleiter compris là où il décide
+  return { kommtAn: einreichenAbteilungLabel(ANTRAG_EINREICHEN_ART[t] || t), entscheiden: t === "abwesend" ? antragZiel("urlaub").entscheiden.filter((d) => antragEntscheidetWirklich(d, "krank")) : r ? kandidaten.filter((d) => antragEntscheidetWirklich(d, t)) : [] };   // 075-2 (11.11.2026) : « abwesend » = motif masqué par le serveur — ceux qui décident Urlaub ET Krank, pour ne pas le trahir
+} /** Ce profil décide-t-il vraiment ce type ? Le droit, et pour Urlaub/Krank l'écriture des absences (la même règle que le bouton, App.jsx darfEntscheiden). */ export function antragEntscheidetWirklich(drole, typ) { return kannBearbeiten(drole, typ) && ((typ === "tausch" || typ === "vorschuss") || darfSchreiben("abwesenheit", drole, schreibRechteAktuell())); } /** « Geschäftsführung, Teamleiter oder Administrator » — les décideurs réels, dans les mots des profils. */ export function antragEntscheiderWort(typ) { const n = antragZiel(typ).entscheiden.map((d) => DROLE_LABEL[d] || d); return n.length <= 1 ? (n[0] || "") : n.slice(0, -1).join(", ") + " oder " + n[n.length - 1]; }
+const isoTag = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; };
+/** Index du jour de semaine, LUNDI = 0 (comme DAYS_S), ou -1 si la date ne se lit pas. */
+export function antragWochentag(iso) {
+  const d = isoTag(iso);
+  return d ? (d.getUTCDay() + 6) % 7 : -1;
+}
+/** { tage, arbeitstage } de von à bis (bis vide = un jour), ou null si rien ne se compte. */
+export function antragSpanne(von, bis, feiertage = null) {   // 11.11.2026 · P005-01 : un férié lun–ven n'est pas un Arbeitstag — `feiertage` = liste ISO de la maison (feiertageZeitraum) ; à défaut, les fériés fédéraux
+  const a = isoTag(von), b = isoTag(bis || von);
+  if (!a || !b || b < a) return null;
+  let tage = 0, arbeitstage = 0; const frei = antragFeiertage(feiertage, a, b);
+  for (let d = new Date(a); d <= b && tage < 1000; d.setUTCDate(d.getUTCDate() + 1)) {
+    tage++;
+    if (d.getUTCDay() % 6 !== 0 && !frei.has(d.toISOString().slice(0, 10))) arbeitstage++;
+  }
+  return { tage, arbeitstage };
+}
+/** Le mot précis du bouton d'envoi, par type (v31). Type inconnu → « Senden ». */
+export const ANTRAG_SENDEN = Object.freeze({
+  urlaub: "Urlaub beantragen", krank: "Krankmeldung senden", gespraech: "Gespräch anfragen",
+  sonstige: "Antrag senden", vorschuss: "Vorschuss beantragen", tausch: "Tausch anfragen",
+});
+
+// ============================================================
+//  07.11.2026 · LAUF 4 · fenêtre MA (relecture C.rel-k4) — LA CLÉ DU CHECK-IN, UNE FOIS.
+//  `<KW>:<block>:<tag>:<maId>` : l'onglet Anträge (MaSonstigeAntraege) et le
+//  héros de Heute (maHeute) l'appellent tous deux ; elle ne se construit plus
+//  en double, et un banc garde son ordre.
+// ============================================================
+export function checkinRef(week, e, maId) {
+  return `${week && week.tag}:${e && e.block}:${e && e.tag}:${maId}`;
+}
+
+
+// ============================================================
+//  11.11.2026 · CORRECTIFS ANTRAEGE — trois aides pures, posées EN FIN de
+//  fichier (des bancs citent les lignes du dessus par leur numéro).
+// ============================================================
+/** P005-01 — les fériés que `antragSpanne` retire : la liste passée (ISO,
+ *  celle de la maison) ; sinon les fériés fédéraux des années de von→bis.
+ *  Le formulaire et « Gesendet » disent ainsi le chiffre que le compte débite. */
+function antragFeiertage(feiertage, a, b) {
+  if (Array.isArray(feiertage)) return new Set(feiertage.map((x) => String(x == null ? "" : x).slice(0, 10)));
+  const out = new Set();
+  for (let j = a.getUTCFullYear(); j <= b.getUTCFullYear() && j - a.getUTCFullYear() < 5; j++)
+    for (const f of deutscheFeiertage(j)) out.add(f);
+  return out;
+}
+
+/** X3 — « HH:MM » ou « HH.MM » → minutes, ou null. */
+const hmMinuten = (x) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(x == null ? "" : x).trim()); return m ? +m[1] * 60 + +m[2] : null; };
+/** X3 — la Schicht du jour `t` court-elle encore à l'instant `heute` (jour de
+ *  Berlin `h`) ? Seulement si elle a commencé LA VEILLE, passe minuit
+ *  (fin ≤ début) et n'est pas finie. Sans horaire lisible : non. */
+function nachtLaeuftNoch(t, h, heute, zeit) {
+  if (!zeit || berlinTagPlus(t, 1) !== h) return false;
+  const v = hmMinuten(zeit.von), b0 = hmMinuten(zeit.bis);
+  if (v == null || b0 == null) return false;
+  const b = b0 % 1440, jetzt = berlinTeile(heute);
+  if (b > v || !jetzt) return false;                       // Schicht de jour : finie hier
+  return jetzt.stunde * 60 + jetzt.minute < b;
+}
+
+/** F15 — le NOM sous lequel `maId` est planifié dans cette Schicht (bloc,
+ *  jour) : la cellule qui porte son identifiant, gemeldet (`maId`) ou
+ *  abgerechnet (`abMaId`). "" si le plan ne le connaît pas par identifiant.
+ *  Un Antrag Urlaub/Krank ne porte que `name` : c'est par ce nom que la
+ *  porte du check-in retrouve l'absence accordée. */
+export function checkinPlanName(week, ort, maId) {
+  const id = clean(maId);
+  const block = week && ort && Array.isArray(week.blocks) ? week.blocks[ort.block] : null;
+  if (!id || !block || !Array.isArray(block.pers)) return "";
+  for (const p of block.pers) {
+    const z = (p && Array.isArray(p.perDay) && p.perDay[ort.tag]) || null;
+    if (!z) continue;
+    if (clean(z.abMaId) === id && clean(z.abgerechnet)) return clean(z.abgerechnet);
+    if (clean(z.maId) === id && clean(z.gemeldet)) return clean(z.gemeldet);
+  }
+  return "";
+}
+
+/** H1 — le mot d'un pointage dans la cloche de correction : « +12′ », « pünktlich », ou « ohne Startzeit » quand rien n'a pu être mesuré. */
+// A4 (audit komm, repris par M1.ba-09 11.11) : « zu früh » et « anderer Tag » ont leur mot — la cloche disait « pünktlich » / « +600′ ».
+export const checkinWort = (minuten, stufe) => (stufe === "unbekannt" ? "ohne Startzeit" : stufe === "zu_frueh" ? `${Math.abs(minuten)}′ zu früh`
+  : stufe === "andere_schicht" ? "anderer Tag" : minuten > 0 ? `+${minuten}′` : "pünktlich");
+
+/** P095-Q1 (11.11.2026) — les ANCIENS « tausch » / « vorschuss » restés dans state:antraege (le formulaire les y
+ *  écrivait avant le module Tausch/Vorschuss ; la liste héritée les exclut, `siehtAltAntrag`). Ceux que ce profil a
+ *  le droit de voir (`sichtbarTyp`, comme les cartes vivantes), non archivés, le plus récent d'abord. Lecture seule. */
+export function altTauschVorschuss(antraege, drole) {
+  if (!drole) return [];
+  return (Array.isArray(antraege) ? antraege : [])
+    .filter((a) => a && a.id && !a.deletedAt && (a.typ === "tausch" || a.typ === "vorschuss") && sichtbarTyp(drole, a.typ))
+    .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
+}
+
+// ============================================================
+//  P055-F1 (11.11.2026, parcours 055) — « ANTRÄGE ENTSCHEIDEN » COMPTE CE
+//  QUE LE PROFIL DÉCIDE.
+//  Le compteur de la Lage et la pastille du menu lisaient state:antraege
+//  filtré par « voir » : la Lohnbuchhaltung y voyait une Krankmeldung qu'elle
+//  ne peut pas trancher, et le Vorschuss qui l'attend (state:sonstige_antraege)
+//  n'était compté nulle part. Ici, les deux magasins, filtrés par « décider »
+//  (`kannBearbeiten`) et par « personne n'a encore tranché ». Fonction pure ;
+//  l'appel dans App.jsx (l. 4334 / 5683 / 4624) appartient à son propriétaire.
+// ============================================================
+export function antraegeZuEntscheiden({ antraege, sonstige, drole } = {}) {
+  const zaehlt = (a, wartet) => !!a && !a.deletedAt && wartet(a.status) && kannBearbeiten(drole, a.typ);
+  return (Array.isArray(antraege) ? antraege : []).filter((a) => zaehlt(a, abwesenheitUnentschieden)).length
+    + (Array.isArray(sonstige) ? sonstige : []).filter((a) => zaehlt(a, antragWartetAufEntscheidung)).length;
+}
+
+// ============================================================
+//  12.11.2026 · M1.ba-01 (faute terrain trouvée par M1.ba-03b) — « MEINE VORSCHÜSSE » DIT CE QUI EST RETENU, ET QUAND.
+//  Après une coupe partielle, la liste du Mitarbeiter disait « 300,00 € genehmigt » ; la cloche du même geste disait
+//  « 226,81 € … verrechnet. Offen bleiben 73,19 € ». Une ligne, bâtie sur `abzugStand` (la règle de la Verwaltung et du
+//  Lohn) : chaque coupe avec son mois, puis le reste et son échéance. Aucun chiffre ne change. Banc ba01-vorschuss-abzug-sichtbar.
+// ============================================================
+const monatKurz = (m) => { const x = /^(\d{4})-(\d{2})/.exec(String(m || "")); return x ? `${x[2]}.${x[1]}` : ""; };
+const tagDe = (d) => { const x = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || "")); return x ? `${x[3]}.${x[2]}.${x[1]}` : ""; };
+export function vorschussAbzugText(antrag, heute = new Date(), t = (w) => w) {   // `t` : la traduction des MOTS (tt chez l'écran) — ici, aucune i18n
+  const st = abzugStand(antrag, heute);
+  const abzuege = (Array.isArray(antrag && antrag.abzuege) ? antrag.abzuege : []).filter((z) => z && +z.betrag > 0);
+  if (!st || !abzuege.length) return null;
+  const teile = abzuege.map((z) => `${euro(+z.betrag)} ${t("abgezogen")}${monatKurz(z.monat) ? ` (${monatKurz(z.monat)})` : ""}`);
+  if (st.rest > 0) teile.push(`${euro(st.rest)} ${t("offen")}${st.faellig ? ` — ${t("fällig")} ${tagDe(st.faellig)}` : ""}`);
+  return teile.join(" · ");
+}
+
+// ============================================================
+//  GF-25 (train 42) · « LE TEAMLEITER NE DÉCIDE AUCUN ANTRAG »
+//  — INTERRUPTEUR AUS `read_from["antraege:gespraech_teamleiter"] = "an"`.
+//
+//  EN FIN DE FICHIER À DESSEIN : les numéros de lignes de ce fichier sont cités
+//  dans des docs et des bancs (logic.js:325, :386, :565, :949 …) ; rien n'est
+//  inséré plus haut, l'import de schalterAn tient sur une ligne existante.
+//
+//   · AUS (défaut — carte vide, aucune entrée) : ENTSCHEID_RECHT tel quel. Le
+//     Teamleiter décide encore Gespräch et Sonstiges, comme la prod aujourd'hui.
+//     RIEN NE BOUGE tant que la clé n'est pas posée.
+//   · EIN : le STANDARD de `gespraech` et de `sonstige` perd "teamleiter"
+//     (maquette kommunikation/p/team-app.html:1864 : « Urlaub, Mitarbeiter-
+//     gespräch et Sonstiges → Geschäftsführung ou Administrator » ; DECISIONS-
+//     1111.md:13 : l'ordre du 24.10, le plus récent, prime sur S30).
+//
+//  Le DROIT NOMMÉ ne change JAMAIS : `sonder.antrag_sonstige` des deux côtés.
+//  Un Teamleiter à qui la Matrix donne ce droit garde la main sous EIN comme
+//  sous AUS (règle de la maison : aucun droit retiré sans interrupteur AUS ;
+//  le serveur reste juge, c15-e21).
+//
+//  SOURCE UNIQUE : cette table. `antragZiel` / `antragEntscheiderWort` / le
+//  modal / App.jsx la lisent ici. `chat/einreichenZiel.js` ne dit QUE le fil
+//  d'arrivée d'une demande (« recevoir n'est pas décider », décision du 09.11)
+//  et ne bouge pas. Banc : __tests__/gf25-gespraech-teamleiter-schalter.test.js
+// ============================================================
+export const GESPRAECH_TEAMLEITER_SCHALTER = "antraege:gespraech_teamleiter";
+const OHNE_TEAMLEITER = (eintrag) => [eintrag[0], eintrag[1].filter((d) => d !== "teamleiter")];
+const ENTSCHEID_RECHT_EIN = { ...ENTSCHEID_RECHT, sonstige: OHNE_TEAMLEITER(ENTSCHEID_RECHT.sonstige), gespraech: OHNE_TEAMLEITER(ENTSCHEID_RECHT.gespraech) };
+/** [droit nommé, profils par défaut] de ce type, selon l'interrupteur ; undefined si le type est inconnu. */
+export function entscheidRecht(typ) { return (schalterAn(GESPRAECH_TEAMLEITER_SCHALTER) ? ENTSCHEID_RECHT_EIN : ENTSCHEID_RECHT)[typ]; }

@@ -1,0 +1,787 @@
+// ============================================================
+//  PROFIL DU MITARBEITER, TEL QUE LA PALETTE DE PROPRIETAIRE LE DESSINE.
+//
+//  Structure : la conversion brute de la maquette (scripts/maquette/extraire.mjs,
+//  commit 308b053f4f), classes passées à la palette « mx- » par
+//  scripts/maquette/mx-zuordnung.mjs. Style : palette seule (MA_APP_CSS,
+//  intégrée par A1), plus les 9 règles de mise en page du Profil que la palette
+//  n'a pas reprises (profilStil.js, classes mx-prof-*, jetons seulement — décidé par A).
+//
+//  Logique : REPRISE À L'IDENTIQUE de l'ancien écran (App.jsx MaProfil,
+//  MaFahrzeugPanel, MaUnterkunftPanel, MaFahrgemeinschaftPanel) — mêmes
+//  dépôts, mêmes RPC, mêmes gardes `nurLesen`. Sous une vue empruntée
+//  (`viewAs`), aucune lecture qui se referme sur la session (auth.uid()) :
+//  ni `meine_lohnabrechnungen`, ni la table `schulungen`, ni les cloches,
+//  ni Push, ni « Nicht stören », ni le mot de passe.
+//
+//  Bureau (≥ 1024 px) : 2 colonnes, comme la maquette (col. 1 : Foto … Unterweisungen
+//  puis Fahrzeug, Unterkunft, Fahrgemeinschaft ; col. 2 : Anzeige … Passwort, pied).
+// ============================================================
+import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { tt } from "../../i18n.js";
+import { supabase } from "../../supabase.js";
+import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
+import { nachweisPruefung, qualisDateiNachgereicht, NACHWEIS_OHNE_NETZ_TEXT, DATEI_NACHGEREICHT_TEXT, DATEI_NACHREICHEN_OHNE_NETZ_TEXT } from "./nachweisStand.js";
+import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
+import { frage } from "../../lib/frage.js";
+import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
+import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
+import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel, dateLabel } from "../../lib/dates.js";
+import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
+import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
+import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
+import { treffpunktTeile } from "../../lib/treffpunkt.js";
+import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js";
+import { meineDokumente } from "./meineDokumente.js";   // E7 433050 (K3 04-1) : SES pièces avec fichier, sous read_from[ma:meine_dokumente] AUS
+import { SCHRIFTEN, SCHRIFT_STUFEN, stufeVerschieben, normUi, lokaleAnzeigeLoeschen } from "../../lib/ui-schrift.js";
+import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../notifications/push.js";
+import { nichtStoerenLesen, nichtStoerenSetzen, nichtStoerenToast } from "../notifications/nichtStoeren.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { useFuhrpark } from "../fuhrpark/hooks.js";
+import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
+import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx";
+import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
+import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
+import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
+import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
+import DateiVorschau from "../../components/DateiVorschau.jsx";
+import DatumFeld from "../../components/DatumFeld.jsx";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
+import { BUERO_SPALTEN } from "./spalten.js";
+import { PROFIL_STIL } from "./profilStil.js"; import { fotosVorbereiten, fotosAblegen, panneQuittung } from "../fuhrpark/fotoAnhang.js"; import SchadenMelden from "../fuhrpark/components/SchadenMelden.jsx"; import { fuhrparkStempel, fuhrparkNichtGesendet } from "../fuhrpark/logic.js"; import { FUHRPARK_KEY } from "../fuhrpark/repository.js"; import { ausstehendeSchreibungen } from "../../lib/storage.js";   // BA-05 terrain (12.11, geste 2) : la photo de la panne
+import { NOTFALL_SICHT_TEXT } from "../verwaltung/notfallkontakt.js";   // VW-04 · K09.19
+
+const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x)); /** REV 1111 P006-F3/F4 : les cloches de l'homme, avec l'état LU de SA cloche (`list`) et le nom du type réclamé (jamais un type médical). */ function glockenMitStand(l, eigene, verw, meId) { const lu = Array.isArray(eigene) ? new Map(eigene.filter((n) => n && n.id).map((n) => [n.id, n])) : null; const typen = verw && Array.isArray(verw.dokumentTypen) ? verw.dokumentTypen : []; return (l || []).filter((n) => n && n.an === "ma:" + meId).map((n) => { const e = lu && lu.get(n.id), typId = n.typ === "dokument_angefordert" ? String(n.id || "").split(":").slice(2).join(":") : "", t = typId ? typen.find((x) => x && x.id === typId && !x.deletedAt) : null; return { ...n, gelesen_am: n.gelesen_am || (e && e.gelesen_am) || null, typName: t && t.name && t.kategorie !== "medizinisch" ? t.name : null }; }); }
+const VST = { frei: ["✓", "frei", "g"], plus: ["✚", "möchte gern zusätzlich arbeiten", "b"], nein: ["✕", "nicht verfügbar", "r"] };
+const BUERO = "(min-width:1024px)"; const NICHT_GESPEICHERT = "Nicht gespeichert — deine Eingabe bleibt stehen. Bitte noch einmal speichern.";
+
+/** Bureau ou téléphone : la maquette rend deux arbres différents (1 colonne / 2 colonnes). */
+function useBuero() {
+  const mq = typeof window !== "undefined" && window.matchMedia ? window.matchMedia(BUERO) : null;
+  const [an, setAn] = useState(() => !!(mq && mq.matches));
+  useEffect(() => {
+    if (!mq) return undefined;
+    const f = () => setAn(mq.matches);
+    if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f);
+    return () => { if (mq.removeEventListener) mq.removeEventListener("change", f); else if (mq.removeListener) mq.removeListener(f); };
+  }, [mq]);
+  return an;
+}
+
+// FIX-TANK 08.11 (n°13) : les pastilles de section en icônes au trait de la palette (comme Heute, Plan, Tank), plus en emojis
+// système mêlés de glyphes texte (☺ 📱 ≡ ☰ 🎓 🛡 🎨 🌐 📅 🔔 ✱ 🚗 🏠). `n` nomme l'icône. Banc : __tests__/fix-tank-profil-icons.test.js.
+const PFS_IC = {
+  foto: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  folgen: "M8 2.5h8A1.5 1.5 0 0 1 17.5 4v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5zM11 18.5h2",
+  lohn: "M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7",
+  daten: "M3 5h18v14H3zM7 10h4M7 14h6M15 10h3",
+  nachweis: "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z",
+  schutz: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z",
+  anzeige: "M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18",
+  geburtstag: "M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1",
+  kalender: "M4 5h16v15H4zM4 9h16M8 3v4M16 3v4",
+  glocke: "M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0",
+  schloss: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+  auto: "M5 16v-5l2-5h10l2 5v5M3 16h18v3H3zM7.5 19v1.5M16.5 19v1.5M5 11h14",
+  haus: "M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-5h4v5",
+  gruppe: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6",
+};
+/** REV 1111 D3 : la clé du magasin, prise au dépôt qui la lit (jamais écrite ici : ce fichier ne lit pas le magasin) ; un banc qui simule le dépôt sans elle → null. */ const kleKey = (mod, name) => { try { return mod[name] || null; } catch { return null; } }; const PfIc = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+const WARN = "M12 3 2 21h20zM12 10v5M12 18h.01";
+const PROTOKOLL = "M9 4h6v3H9zM7 5.5H5.5V21h13V5.5H17M8.5 12h7M8.5 16h5";
+const Kopf = ({ n, t, sub }) => (
+  <div className="mx-pfs-h">
+    <span className="mx-pfs-n">{PFS_IC[n] ? <PfIc d={PFS_IC[n]} /> : null}</span>
+    <span>
+      <h3>{t}</h3>
+      {sub ? <p>{sub}</p> : null}
+    </span>
+  </div>);
+
+export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, mutiereStammdaten = null, fotos = {} , aktionen = null, unterschriften = null}) {
+  const ui = uiRoh || {};
+  // Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE ({!nurLesen && …}), jamais « disabled » ; les champs restent lisibles
+  // (nurLesenFeld), les cases de Verfügbarkeit restent visibles en affichage seul (div, sans onClick ni tabIndex).
+  const nurLesenFeld = nurLesen ? { readOnly: true, disabled: true, title: tt(MA_ANSICHT_SPERRWORT) } : {};
+  // États d'erreur des champs (charte premium) : un champ obligatoire refusé reçoit aria-invalid (anneau --st-gefahr, profilStil.js) en plus du toast ;
+  // il s'efface dès qu'on le retape.
+  const [bad, setBad] = useState({});
+  const markBad = (id) => setBad((b) => ({ ...b, [id]: true }));
+  const klar = (id) => setBad((b) => (b[id] ? { ...b, [id]: false } : b));
+  const sperrHinweis = () => toast(tt(MA_ANSICHT_SPERRWORT), "warn");
+  const meId = me ? me.id : null;
+  const nm = (me && me.name) || name;
+  const buero = useBuero();
+  const [bump, setBump] = useState(0);
+  const [qn, setQn] = useState(""); const [qd, setQd] = useState(""); const [qf, setQf] = useState(null);
+  const [maVorschau, setMaVorschau] = useState(null);
+  const [p1, setP1] = useState(""); const [p2, setP2] = useState(""); const [showP, setShowP] = useState(false); const [busyPw, setBusyPw] = useState(false);
+  const [meineUw, setMeineUw] = useState(null);
+  const [vomServer, setVomServer] = useState(null);
+  const [meineDok, setMeineDok] = useState(null);   // E7 433050 : null = je ne sais pas, [] = rien (AUS compris)
+  const [push, setPush] = useState(null); const [pushBusy, setPushBusy] = useState(false);
+  const [ns, setNs] = useState(null);
+  const [glocken, setGlocken] = useState([]);
+  const [verwMa, setVerwMa] = useState(null); const [nachId, setNachId] = useState(null);   // TERRAIN documents (ba-04) : SES maDokumente (verdict du bureau) ; la ligne dont on nachreicht le fichier
+  const [gebV, setGebV] = useState(null);
+  const [ukText, setUkText] = useState(""); const [ukSendet, setUkSendet] = useState(false);
+  const [anfrage, setAnfrage] = useState(null);
+  const [sheetFz, setSheetFz] = useState(null);
+  const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null), refNach = useRef(null); const [panneFoto, setPanneFoto] = useState(null);   // BA-05 terrain (12.11, geste 2)
+  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), fgSendetRef = useRef(new Set()), pwSendetRef = useRef(false);
+  const qLaeuft = useRef(false);   // 006-F5 : verrou de « Speichern » (Nachweis)
+  const fp = useFuhrpark();
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
+  const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
+
+  // Unterweisungen : sous viewAs, le seul magasin (dossier du Mitarbeiter regardé),
+  // jamais la table que la politique `schulungen_eigene_select` rend à la SESSION.
+  useEffect(() => {
+    if (!meId) return undefined;
+    let vivant = true;
+    const lesen = viewAs
+      ? sGet(UNTERWEISUNG_QUELLE, null).catch(() => null).then((a) => unterweisungenAusAblage(a, meId))
+      : eigeneUnterweisungen(meId);
+    lesen.then((r) => { if (vivant) setMeineUw(r); });
+    return () => { vivant = false; };
+  }, [meId, viewAs]);
+  // Bulletins : la RPC se referme sur auth.uid() — sous viewAs, la liste du magasin.
+  useEffect(() => {
+    if (!meId || viewAs) return undefined;
+    let lebt = true;
+    meineLohnabrechnungen().then((r) => { if (lebt) setVomServer(r); }).catch(() => {});
+    meineDokumente().then((r) => { if (lebt) setMeineDok(r); }).catch(() => {});   // E7 433050 : la RPC se referme sur auth.uid() — jamais sous viewAs
+    return () => { lebt = false; };
+  }, [meId, viewAs]);
+  // Push, « Nicht stören », cloches (Dokument angefordert, Lohnabrechnung) : la session.
+  useEffect(() => {
+    if (viewAs || !meId) return undefined;
+    let lebt = true;
+    getPushStatus().then((s) => { if (lebt) setPush(s); }).catch(() => { if (lebt) setPush("unsupported"); });
+    nichtStoerenLesen().then((r) => { if (lebt) setNs(r); }, () => {});
+    Promise.all([notificationsRepository.meldungenVomTyp(["dokument_angefordert", "lohn_verfuegbar"]), typeof notificationsRepository.list === "function" ? Promise.resolve().then(() => notificationsRepository.list({ art: "ma", id: meId })).catch(() => null) : null, sGet(UNTERWEISUNG_QUELLE, null).catch(() => null)])   // REV 1111 P006-F3/F4 : l'état lu vient de SA cloche (list), le type réclamé du catalogue
+      .then(([l, eigene, verw]) => { if (lebt) { setGlocken(glockenMitStand(l, eigene, verw, meId)); setVerwMa(verw && typeof verw === "object" ? { verw, eigene: Array.isArray(eigene) ? eigene : [] } : null); } }, () => {});
+    return () => { lebt = false; };
+  }, [viewAs, meId]);
+  if (!me) return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;
+
+  // ---------- Stammdaten (NW-03, NW-05, NW-06) ----------
+  const updMe = (extra) => {
+    if (nurLesen) return sperrHinweis();
+    if (typeof mutiereStammdaten === "function") return mutiereStammdaten((roh) => ({ ...(roh || {}), mitarbeiter: ((roh && roh.mitarbeiter) || []).map((m) => (m && m.id === me.id ? { ...m, ...extra } : m)) })); return setStammdaten({ ...data.stammdaten, mitarbeiter: data.stammdaten.mitarbeiter.map((m) => (m.id === me.id ? { ...m, ...extra } : m)) });   // REV 1111 D2 : avec mutiereStammdaten (App), SA ligne rejouée sur la vérité fraîche — sans, l'ancien chemin
+  };
+  const speichern = (extra, ok) => {
+    if (nurLesen) return sperrHinweis();
+    rueckmeldung(updMe(extra), "app:stammdaten").then((r) => {
+      if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); else toast(tt(NICHT_GESPEICHERT), "warn");   // REV 1111 D1 : refusé → la saisie RESTE dans le champ, le refus se dit
+    }).catch((e) => toast(tt((e && e.message) || NICHT_GESPEICHERT), "err"));
+  };
+  const feld = (ref, v) => { try { if (ref.current) ref.current.value = v; } catch { /* démonté */ } };
+  const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || "")); };
+  // P010-3 : une saisie non vide qui n'est pas un numéro (6 à 15 chiffres, E.164) est refusée, rien n'est écrit ; vider reste possible.
+  const telUngueltig = (roh, v) => String(roh || "").trim() !== "" && (v.length < 6 || v.length > 15);
+  const saveTel = () => { const roh = refT.current ? refT.current.value : ""; const v = normTel(roh); if (telUngueltig(roh, v)) { markBad("pdT"); return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"), "warn"); } if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓", () => feld(refT, formatTel(me.tel))); };
+  const saveGeb = () => { const v = gebV == null ? (me.geburtstag || "") : gebV; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!", () => setGebV(null)); };
+  const saveNotfall = () => {
+    const rohT = refNfT.current ? refNfT.current.value : "";
+    const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(rohT);
+    if (telUngueltig(rohT, t)) { markBad("nfT"); return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"), "warn"); }
+    if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, me.notfallTel || ""); });
+  };
+  // ---------- Verfügbarkeit (AV-01) ----------
+  const cycVerf = (iso) => {
+    if (nurLesen) return sperrHinweis();
+    const my = { ...((verf || {})[me.id] || {}) };
+    const cur = my[iso]; const nx = cur === "plus" ? "nein" : cur === "nein" ? undefined : "plus";
+    if (nx) my[iso] = nx; else delete my[iso];
+    setVerf({ ...(verf || {}), [me.id]: my });
+  };
+  // ---------- Nachweise (NW-01, NW-02) ----------
+  const meineQ = qualisVon(qualis, me.id);
+  const addQuali = async () => {
+    if (nurLesen) return sperrHinweis();
+    if (qLaeuft.current) return;   // 006-F5 : le second tap n'écrit rien tant que le premier vole
+    const n = clean(qn); if (!n) { markBad("nwN"); return toast(tt("Bezeichnung angeben"), "warn"); }
+    if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
+    qLaeuft.current = true;
+    try {
+      let fileId, fname, ohneDatei = false;
+      // TERRAIN documents (ba-04, 12.11) : sans réseau la ligne part SANS le fichier (n°416, règle K1-OFFLINE) — nachweisStand.js ②
+      if (qf) { const pf = await prepFile(qf, 1400); const id = uid(); const a = await anhangOderOhneNetz(id, pf); if (a.gespeichert) { fileId = id; fname = pf.name; } else ohneDatei = true; }
+      const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: uid(), maId: me.id, name: n, ablauf: qd || "", fileId, fname, ...(ohneDatei ? { dateiNachreichen: true } : {}) })), "state:qualis");
+      if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
+      setQn(""); setQd(""); setQf(null); toast(ohneDatei ? tt(NACHWEIS_OHNE_NETZ_TEXT) : r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"), ohneDatei ? "warn" : undefined);
+    } catch (err) { toast(err.message, "err"); } finally { qLaeuft.current = false; }
+  }; const dateiNachreichen = async (f) => {   // TERRAIN documents (ba-04) : le fichier d'une ligne partie sans réseau
+    const id0 = nachId; setNachId(null);
+    if (nurLesen) return sperrHinweis();
+    if (!f || !id0 || qLaeuft.current) return;
+    if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
+    qLaeuft.current = true;
+    try {
+      const pf = await prepFile(f, 1400); const fileId = uid(); const a = await anhangOderOhneNetz(fileId, pf);
+      if (!a.gespeichert) return toast(tt(DATEI_NACHREICHEN_OHNE_NETZ_TEXT), "warn");
+      const r = await rueckmeldung(setQualis(qualisDateiNachgereicht(qualis, id0, fileId, pf.name)), "state:qualis");
+      if (!r.ok) { dateiEntfernen(fileId).catch(() => {}); return; }
+      toast(r.wartet ? tt(WARTET_TEXT) : tt(DATEI_NACHGEREICHT_TEXT));
+    } catch (err) { toast(err.message, "err"); } finally { qLaeuft.current = false; }
+  }; const nachweisEntfernen = async (q) => { if (nurLesen) return sperrHinweis(); if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); if (!await frage({ titel: tt("Nachweis entfernen?"), text: q.name || "", details: tt("Der Nachweis verschwindet aus deiner Liste und aus der Ablauf-Warnung der Disposition. Du kannst ihn jederzeit neu hinterlegen."), gefahr: true, okLabel: tt("Ja, entfernen") })) return; try { const r = await rueckmeldung(setQualis(qualisOhne(qualis, q.id)), "state:qualis"); if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); } };   // REV 1111 P006-F2 (TRANCHÉ : avec confirmation)
+  const angefordert = glocken.filter((n) => n.typ === "dokument_angefordert" && !n.gelesen_am);
+  // ---------- Lohnabrechnungen (ST-03) ----------
+  const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id));
+  const lohnNeu = glocken.some((n) => n.typ === "lohn_verfuegbar" && !n.gelesen_am);
+  const maAnsehen = async (fileId, nom) => { const f = await getFile(fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); setMaVorschau({ ...f, name: f.name || nom }); };
+  const down = async (l) => { const f = await getFile(l.fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); downloadDataUrl(f.name || `Lohn_${l.monat}.pdf`, f.data); };
+  // ---------- Foto (NW-04) ----------
+  const upFoto = async (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    if (nurLesen) { e.target.value = ""; return sperrHinweis(); }
+    try { const d = await compressImage(f, 256, 0.85); await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); }
+    catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); }
+    e.target.value = "";
+  };
+  const fotoWeg = async () => {
+    if (nurLesen) return sperrHinweis();
+    if (!await frage({ titel: tt("Profilfoto entfernen?"), text: me.name || "", details: tt("Das Bild wird endgültig gelöscht. Ein neues Foto kann jederzeit hochgeladen werden."), gefahr: true, okLabel: tt("Ja, entfernen") })) return;
+    try { await sSet("foto:" + me.id, null); delete fotos[me.id]; setBump((b) => b + 1); toast(tt("Profilfoto entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
+  };
+  // ---------- Passwort, Push, Nicht stören (NO-02) ----------
+  const savePassword = async () => {
+    if (viewAs) return sperrHinweis();
+    if (p1.length < 10) { markBad("pw1"); return toast(tt("Passwort: mindestens 10 Zeichen"), "warn"); }   // T-02b (M2.audit-transverse, 11.11) : le plancher de 10 d'AuthGate.jsx:974, aussi ici — M1.ba-01
+    if (p1 !== p2) { markBad("pw2"); return toast(tt("Passwörter stimmen nicht überein"), "warn"); }
+    if (pwSendetRef.current) return; pwSendetRef.current = true; setBusyPw(true); let error;   // AUDIT 1111 : un appel qui LÈVE ne laisse plus le bouton sur « … » ; double tap = un appel
+    try { ({ error } = await supabase.auth.updateUser({ password: p1 })); } catch (e) { error = e || {}; } finally { pwSendetRef.current = false; setBusyPw(false); }
+    if (error) return toast(error.message || tt("Speichern fehlgeschlagen"), "warn"); setP1(""); setP2(""); toast(tt("Passwort geändert"));
+  };
+  const pushUmschalten = async () => {
+    if (viewAs || pushBusy) return;
+    if (push !== "aktiv" && push !== "inaktiv") return toast(tt("Aktivierung fehlgeschlagen"), "warn");
+    setPushBusy(true);
+    try {
+      if (push === "aktiv") { await unsubscribeFromPush(); toast(tt("Benachrichtigungen ausgeschaltet")); }
+      else { const r = await subscribeToPush(); if (r.ok) toast(tt("Benachrichtigungen aktiviert ✓")); else toast(tt("Aktivierung fehlgeschlagen"), "warn"); }
+    } catch (err) { toast(String((err && err.message) || err), "err"); }
+    setPushBusy(false);
+    getPushStatus().then(setPush).catch(() => setPush("unsupported"));
+  };
+  // « Wie im Haus » pour les trois réglages : comme setUiWieImHaus (App) champ par
+  // champ — l'affichage reprend le standard de la maison, le choix de l'appareil s'efface.
+  const ANZEIGE_FELDER = ["theme", "fsProzent", "schrift"];
+  const wieImHaus = () => {
+    const std = {};
+    for (const k of ANZEIGE_FELDER) std[k] = (ui.standard && ui.standard[k] != null) ? ui.standard[k] : normUi({})[k];
+    setUi({ ...ui, ...std });
+    for (const k of ANZEIGE_FELDER) lokaleAnzeigeLoeschen(k);
+  };
+  const nsUmschalten = async () => {
+    if (viewAs || !ns) return;
+    const r = await Promise.resolve().then(() => nichtStoerenSetzen(!ns.an)).catch(() => ({ ok: false }));   // REV 1111 : une panne réseau se dit (plus de promesse rejetée sans écoute)
+    if (r.ok) { setNs({ ...ns, an: r.an }); toast(tt(nichtStoerenToast(r.an))); } else toast(tt("Speichern fehlgeschlagen"), "warn");
+  };
+  // ---------- Fahrzeug (FZ-01 … FZ-04), comme MaFahrzeugPanel ----------
+  const meins = (meinFahrzeug(fp, { id: me.id, name: me.name }) || {}).fahrzeug || null;
+  const ruf = (ref) => (ref.current = ref.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  const panneMelden = async (fz) => {
+    if (nurLesen) return sperrHinweis(); const foto = panneFoto;   // BA-05 terrain (12.11) : choisie AVANT le bouton, envoyée avec la panne
+    panneRufRef.current = null;
+    const a = await frage({ titel: tt("Panne melden"), gefahr: false,
+      text: `${fz.kennzeichen || ""}${fz.name ? " · " + fz.name : ""}`.trim() || undefined, details: maAdacText(fz, dateLabel) || undefined,
+      eingabe: { label: "Was ist kaputt / was ist passiert? (Pflicht — der Fuhrpark schätzt danach die Reparaturkosten)", pflicht: true, mehrzeilig: true },
+      okLabel: tt("Melden") });
+    if (!a.ok) return;
+    try {
+      const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })(); const fa = foto ? await fotosAblegen([foto], `Panne-${fz.kennzeichen || fz.id}`) : { ids: [], ohneNetz: false };
+      await fp.panneMelden({ fahrzeugId: fz.id, maId: me.id, maName: me.name, beschreibung: a.text, ...(fa.ids[0] ? { fotoId: fa.ids[0] } : {}), clientRequestId: ruf(panneRufRef) }); panneRufRef.current = null; setPanneFoto(null);
+      const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })(); const q = panneQuittung({ wartet, fotoOhneNetz: fa.ohneNetz, mitFoto: fa.ids.length > 0 }); toast(tt(q.text), q.art);
+    } catch (e) { toast(tt(e.message), "err"); }
+  };
+  const fahrzeugAnfragen = () => { if (nurLesen) return sperrHinweis(); anfrageRufRef.current = null; setAnfrage({ fahrzeugId: "", grund: "", busy: false }); };
+  const anfrageSenden = async () => {
+    if (!anfrage || anfrage.busy) return;
+    const g = (anfrage.grund || "").trim(); if (!g) return toast(tt("Bitte das Pflichtfeld ausfüllen"), "warn");
+    setAnfrage((x) => x && { ...x, busy: true });
+    try {
+      await fp.fahrzeugAnfrageStellen({ maId: me.id, maName: me.name, grund: g, fahrzeugId: anfrage.fahrzeugId || null, clientRequestId: ruf(anfrageRufRef) });
+      anfrageRufRef.current = null; setAnfrage(null);
+      toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));
+    } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(e.message), "err"); }
+  };
+  // ---------- Unterkunft (UK-01, UK-02), comme MaUnterkunftPanel ----------
+  const heute = isoDay(new Date()); const ukLeseFehler = () => !!(ukQ.isError || leseFehlerFuer(kleKey(ukRepo, "UNTERKUNFT_KEY")));   // REV 1111 D3 : lecture tombée ≠ « keine »
+  const uh = maUnterkunftAm(ukQ.data || [], me.id || nm, heute) || maUnterkunftAm(ukQ.data || [], nm, heute);
+  const problemMelden = async () => {
+    if (nurLesen) return sperrHinweis();
+    const text = clean(ukText); if (!text) { markBad("untTx"); return toast(tt("Bitte das Pflichtfeld ausfüllen"), "warn"); }
+    if (ukSendetRef.current) return;
+    ukSendetRef.current = true; setUkSendet(true);
+    try {
+      await unterkunftProblemMelden({ unterkunftId: uh ? uh.unterkunft.id : null, text: `${nm}: ${text}`, viewAs: nurLesen }, nm);
+      setUkText("");
+      toast("✓ " + tt("Gemeldet — informiert:") + " " + UNTERKUNFT_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
+    } catch (e) { toast(tt(e.message), "err"); }
+    finally { ukSendetRef.current = false; setUkSendet(false); }
+  };
+  // ---------- Fahrgemeinschaft (FG-01 … FG-05), comme MaFahrgemeinschaftPanel ----------
+  const ich = (x) => x && ((me.id && x.maId === me.id) || clean(x.name) === clean(nm));
+  const fgMeine = (fgQ.data || [])
+    .filter((f) => (f.status === "Bestätigt" || f.status === "Problem") && f.datum >= heute && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)))
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4); const fgLeseFehler = () => !!(fgQ.isError || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")));   // REV 1111 D3
+  const eigenerKey = (k) => !!k && (k === me.id || k === String(nm || "").trim().toLowerCase());
+  const eigen = (m) => (Object.entries(m || {}).find(([k]) => eigenerKey(k)) || [])[1] || null;
+  const fgMelden = async (f) => {
+    if (nurLesen) return sperrHinweis();
+    const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum ? tag(f.datum) : ""}`,
+      eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
+    if (!a.ok) return;
+    try {
+      await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text: `${nm} (${f.baustelle} ${f.datum}): ${a.text}` }, nm);
+      toast("✓ " + tt("Gemeldet — informiert:") + " " + FG_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
+    } catch (e) { toast(tt(e.message), "err"); }
+  };
+  const fgKomme = async (f) => {
+    if (nurLesen) return sperrHinweis();
+    if (fgSendetRef.current.has(f.id)) return; fgSendetRef.current.add(f.id); try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast("✓ " + tt("Bestätigt — gute Fahrt!")); }   // REV 1111 : double tap = un envoi
+    catch (e) { toast(tt((e && e.message) || "Fehler"), "err"); } finally { fgSendetRef.current.delete(f.id); }
+  };
+  const fgZurueck = async (f) => {
+    if (nurLesen) return sperrHinweis();
+    const a = await frage({ titel: tt("Zusage zurückziehen?"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum ? tag(f.datum) : ""}`,
+      details: tt("Der Fahrer erfährt sofort, dass er nicht mehr auf dich wartet. Deine Schicht bleibt davon unberührt."),
+      eingabe: { label: tt("Warum kannst du doch nicht mitfahren? (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Zurückziehen") });
+    if (!a || !a.ok) return;
+    try { await fahrgemeinschaftenRepository.empfangZurueckziehen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Zusage zurückgezogen — der Fahrer ist informiert.")); }
+    catch (e) { toast(tt((e && e.message) || "Fehler"), "err"); }
+  };
+  const fgAbsagen = async (f) => {
+    if (nurLesen) return sperrHinweis();
+    const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.baustelle || "—"} · ${f.datum ? tag(f.datum) : ""}`,
+      details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
+      eingabe: { label: "Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)", pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
+    if (!a.ok) return;
+    try { await fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id, { maId: me.id, name: nm }, a.text, nm); toast("✓ " + tt("Gemeldet — die Einsatzleitung organisiert neu")); }
+    catch (e) { toast(tt(e.message), "err"); }
+  };
+
+  const soc = (data.stammdaten && data.stammdaten.social) || {};
+  const href = (u) => (/^https?:\/\//i.test(u) ? u : "https://" + u);
+  const oeffnen = (u) => { if (typeof window !== "undefined") window.open(href(u), "_blank", "noopener,noreferrer"); };
+  const foto = fotos[me.id];
+  const t0 = today0();
+  const tage = Array.from({ length: 21 }, (_, i) => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i));
+  const meineVerf = (verf || {})[me.id] || {};
+  const vPlus = tage.filter((d) => meineVerf[isoDay(d)] === "plus").length, vNein = tage.filter((d) => meineVerf[isoDay(d)] === "nein").length;   // AUDIT 1111 : les 21 jours AFFICHÉS, pas les marques passées du magasin
+  const fs = ui.fsProzent || 100;
+
+  const sFoto = (
+    <section className="mx-card mx-pfs" id="pf-foto" key={"foto" + bump}>
+      <Kopf n="foto" t="PROFILFOTO" />
+      <div className="mx-pfs-b">
+        <div className="mx-prof-foto">
+          {foto ? <span className="mx-av xl img"><img src={foto} alt={"Profilfoto " + (me.name || "")} /></span> : <span className="mx-av xl">{initials(me.name || "")}</span>}
+          <div>
+            <div className="mx-prof-ac">
+              {!nurLesen && <label className="mx-btn line sm2">
+                <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
+                  <circle cx="12" cy="13" r="3.5" />
+                </svg>
+                {tt("Foto ändern")}
+                <input type="file" accept="image/*" id="pfFoto" hidden onChange={upFoto} />
+              </label>}
+              {foto && !nurLesen && <button className="mx-btn line sm2" onClick={fotoWeg}>{tt("🗑 Foto entfernen")}</button>}
+            </div>
+            <p className="mx-hint2">{tt("Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.")}</p>
+          </div>
+        </div>
+      </div>
+    </section>);
+  const sFolgen = (soc.facebook || soc.instagram || soc.tiktok) ? (
+    <section className="mx-card mx-pfs" id="pf-folgen" key="folgen">
+      <Kopf n="folgen" t={tt("JOSAN FOLGEN")} sub="Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr." />
+      <div className="mx-pfs-b">
+        <div className="mx-prof-soc">
+          {soc.facebook && <button className="mx-btn line" onClick={() => oeffnen(soc.facebook)}>Facebook</button>}
+          {soc.instagram && <button className="mx-btn line" onClick={() => oeffnen(soc.instagram)}>Instagram</button>}
+          {soc.tiktok && <button className="mx-btn line" onClick={() => oeffnen(soc.tiktok)}>TikTok</button>}
+        </div>
+      </div>
+    </section>) : null;
+  const sLohn = (
+    <section className="mx-card mx-pfs" id="pf-lohn" data-anker="mitarbeiter-lohnabrechnung" key="lohn">
+      <Kopf n="lohn" t="MEINE LOHNABRECHNUNGEN" />
+      <div className="mx-pfs-b">
+        {meine.length ? meine.map((l, k) => <div className="mx-mat" key={l.id || l.fileId}>
+          <span className="mx-ri">
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5" />
+            </svg>
+          </span>
+          <span className="mx-tx">
+            <b>{monthLabel(l.monat)}{k === 0 && lohnNeu ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
+            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>
+          </span>
+          {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
+          {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}
+        </div>) : <div className="mx-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
+      </div>
+    </section>);
+  // E7 433050 (K3 04-1) : « Meine Dokumente » — un bloc DANS la carte « Meine Nachweise » (pas de 15e pastille, inventaire n°13),
+  // SEULEMENT si le serveur rend au moins une pièce (AUS → [] → rien à l'écran) ; jamais sous viewAs.
+  const dokBlock = !viewAs && Array.isArray(meineDok) && meineDok.length ? (
+    <div id="pf-dok" data-anker="mitarbeiter-meine-dokumente">
+      <div className="mx-mat"><span className="mx-tx"><b>{tt("Meine Dokumente")}</b><small>{tt("von der Verwaltung hinterlegt")}</small></span></div>
+      {meineDok.map((d) => <div className="mx-mat" key={d.id}>
+        <span className="mx-tx">
+          <b>{d.name}</b>
+          <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt("gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>
+        </span>
+        {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("keine Datei")}</span>}
+      </div>)}
+    </div>) : null;
+  const sDaten = (
+    <section className="mx-card mx-pfs" id="pf-daten" data-anker="mitarbeiter-meine-daten" key="daten">
+      <Kopf n="daten" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung)." />
+      <div className="mx-pfs-b">
+        <div className="mx-prof-fr">
+          <label className="mx-fld">
+            {tt("Startpunkt / Adresse")}
+            <input id="pdA" ref={refA} defaultValue={me.start || ""} placeholder={tt("Straße Nr., PLZ Ort")} {...nurLesenFeld} />
+          </label>
+          {!nurLesen && <button className="mx-btn line sm2" onClick={saveStart}>{tt("Speichern")}</button>}
+        </div>
+        <div className="mx-prof-fr">
+          <label className="mx-fld">
+            {tt("Telefon")}
+            <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" aria-invalid={bad.pdT ? "true" : undefined} onInput={() => klar("pdT")} {...nurLesenFeld} />
+          </label>
+          {!nurLesen && <button className="mx-btn line sm2" onClick={saveTel}>{tt("Speichern")}</button>}
+        </div>
+      </div>
+    </section>);
+  const sNachw = (
+    <section className="mx-card mx-pfs" id="pf-nachw" key="nachw">
+      <Kopf n="nachweis" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)" sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt." />
+      <div className="mx-pfs-b">
+        {angefordert.map((n) => <div className="mx-sd-warn" key={n.id} data-anker="ma-profil-dokument-angefordert">
+          <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+            <path d="M12 9.5v4M12 17h.01" />
+          </svg>
+          <span>
+            <b>{tt("Dokument angefordert")}</b>
+            {(n.typName ? n.typName + " — " : "") + (n.text || "") + " · von der Verwaltung"}
+          </span>
+        </div>)}
+        {meineQ === null ? <div className="mx-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
+          const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
+          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
+          const pr = verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null;   // TERRAIN documents (ba-04) : le verdict du bureau — nachweisStand.js ①
+          return <div className="mx-mat" key={q.id}>
+            <span className="mx-tx">
+              <b>{q.name}</b>
+              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("kein Ablaufdatum hinterlegt")}</small>
+            </span>
+            <span className={"mx-mst " + c}>{lab}</span>
+            {pr && <span className={"mx-mst " + pr.c} data-anker="nachweis-pruefung">{tt(pr.lab)}</span>}
+            {pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}
+            {q.dateiNachreichen && !q.fileId && !nurLesen && <button type="button" className="mx-mini" onClick={() => { setNachId(q.id); if (refNach.current && typeof refNach.current.click === "function") refNach.current.click(); }}>{tt("Datei nachreichen")}</button>}
+            {q.fileId && <button type="button" className="mx-mini" onClick={() => maAnsehen(q.fileId, q.fname || q.name)}>{tt("ansehen")}</button>}
+            {!nurLesen && !q.ausDokument && <button type="button" className="mx-mini" aria-label={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
+          </div>;
+        }) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
+        <div className="mx-prof-add">
+          <label className="mx-fld">
+            {tt("Bezeichnung (z. B. Sehtest G25)")}
+            <input id="nwN" value={qn} aria-invalid={bad.nwN ? "true" : undefined} onChange={(e) => { setQn(e.target.value); klar("nwN"); }} {...nurLesenFeld} />
+          </label>
+          <label className="mx-fld">
+            {tt("Ablaufdatum")}
+            <DatumFeld id="nwD" className="mx-prof-dat" value={qd} onChange={(e) => setQd(e.target.value)} {...nurLesenFeld} />
+          </label>
+          {!nurLesen && <button className={"mx-file" + (qf ? " ok" : "")} onClick={() => { if (refDatei.current) refDatei.current.click(); }}>
+            <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15.5V3.5M7 8l5-5 5 5M4 15v3.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15" />
+            </svg>
+            <span className="mx-tx">
+              <b>{qf ? qf.name : tt("Datei (optional)")}</b>
+              <small className="mx-prof-sm mx-prof-sm-m">{qf ? tt("bereit") : tt("Foto oder PDF")}</small>
+            </span>
+          </button>}
+          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => { setQf(e.target.files?.[0] || null); e.target.value = ""; }} />}
+          {!nurLesen && Array.isArray(meineQ) && meineQ.some((q) => q && q.dateiNachreichen && !q.fileId) && <input type="file" accept="image/*,application/pdf" hidden ref={refNach} data-anker="nachweis-datei-nachreichen" onChange={(e) => { const f = e.target.files?.[0] || null; e.target.value = ""; return dateiNachreichen(f); }} />}
+          {!nurLesen && <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" onClick={addQuali}>{tt("Speichern")}</button>}
+        </div>
+        {dokBlock}
+      </div>
+    </section>);
+  const sSchul = (
+    <section className="mx-card mx-pfs" id="pf-schul" key="schul">
+      <Kopf n="schutz" t={"MEINE UNTERWEISUNGEN & SCHULUNGEN"} sub="Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12)." />
+      <div className="mx-pfs-b">
+        {meineUw === null ? <div className="mx-none">{tt("wird geladen …")}</div>
+          : !meineUw.ok ? <div className="mx-none" data-uw-stand="unlesbar">{tt("Zurzeit nicht abrufbar")} · {tt(meineUw.grund)}</div>
+          : !meineUw.zeilen.length ? <div className="mx-none" data-uw-stand="keine">{tt("Noch keine Unterweisung eingetragen.")}</div>
+          : meineUw.zeilen.map((z) => <div className="mx-mat mx-prof-u" key={z.id}>
+          <span className="mx-tx">
+            <b>{z.thema || tt("Unterweisung")}</b>
+            <small className="mx-prof-sm">{(z.datum ? tag(z.datum) : "—") + (z.bis && z.bis !== z.datum ? " – " + tag(z.bis) : "") + (z.notiz && z.notiz !== "Gruppenschulung" ? " · " + z.notiz : "")}</small>
+            <small className="mx-prof-sm">{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>
+          </span>
+        </div>)}
+        {/* B.finitions-ma 09.11 : les Lesebestätigungen du Team-Chat comme Nachweis (ex-MaGruppenNachweise) ; jamais sous viewAs : la RPC lit le compte connecté */}
+        {!viewAs && <ProfilTeamNachweise />}
+      </div>
+    </section>);
+  const sAnz = (
+    <section className="mx-card mx-pfs" id="pf-anz" key="anz">
+      <Kopf n="anzeige" t="ANZEIGE" sub="Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas." />
+      <div className="mx-pfs-b">
+        <div className="mx-prof-row">
+          <span>{tt("Hell oder dunkel")}</span>
+          <span className="mx-seg">
+            <button aria-pressed={ui.theme !== "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "hell" })}>Hell</button>
+            <button aria-pressed={ui.theme === "dunkel" ? "true" : "false"} onClick={() => setUi({ ...ui, theme: "dunkel" })}>Dunkel</button>
+          </span>
+        </div>
+        <div className="mx-prof-row">
+          <span>{tt("Schriftgröße")}</span>
+          <span className="mx-seg mx-prof-segf">
+            <button aria-label={tt("Schrift kleiner")} disabled={fs <= SCHRIFT_STUFEN[0]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, -1) })}>A−</button>
+            <button disabled title={tt("Schriftgröße")}>{fs + " %"}</button>
+            <button aria-label={tt("Schrift größer")} disabled={fs >= SCHRIFT_STUFEN[SCHRIFT_STUFEN.length - 1]} onClick={() => setUi({ ...ui, fsProzent: stufeVerschieben(ui.fsProzent, 1) })}>A+</button>
+          </span>
+        </div>
+        <div className="mx-prof-row">
+          <span>{tt("Schriftart")}</span>
+          <JosanWahl id="pfFont" className="mx-inp2 mx-prof-font" value={ui.schrift || "standard"} title={tt("Schriftart")} aria-label={tt("Schriftart")} onChange={(e) => setUi({ ...ui, schrift: e.target.value })}>
+            {SCHRIFTEN.map((s2) => <option key={s2.id} value={s2.id}>{tt(s2.label)}</option>)}
+          </JosanWahl>
+        </div>
+        <div className="mx-prof-row">
+          <small className="mx-hint2">{tt("Diese drei Einstellungen bleiben auf diesem Gerät.")}</small>
+          <button className="mx-btn line sm2" onClick={wieImHaus}>Wie im Haus</button>
+        </div>
+      </div>
+    </section>);
+  const sNotf = (
+    <section className="mx-card mx-pfs" id="pf-notf" data-anker="mitarbeiter-sprache-notfall" key="notf">
+      <Kopf n="geburtstag" t={"GEBURTSTAG & NOTFALLKONTAKT"} />
+      <div className="mx-pfs-b">
+        <div className="mx-prof-fr">
+          <label className="mx-fld">
+            {tt("Geburtstag")}
+            <DatumFeld id="pfGeb" className="mx-prof-dat" value={gebV == null ? (me.geburtstag || "") : gebV} onChange={(e) => setGebV(e.target.value)} {...nurLesenFeld} />
+          </label>
+          {!nurLesen && <button className="mx-btn line sm2" onClick={saveGeb}>{tt("Speichern")}</button>}
+        </div>
+        <label className="mx-fld">
+          {tt("Notfallkontakt — Name")}
+          <input id="nfN" ref={refNfN} defaultValue={me.notfallName || ""} placeholder={tt("z. B. Ehepartner, Eltern …")} {...nurLesenFeld} />
+        </label>
+        <label className="mx-fld">
+          {tt("Notfallkontakt — Telefon")}
+          <input id="nfT" ref={refNfT} defaultValue={formatTel(me.notfallTel)} placeholder={tt("+49 …")} inputMode="tel" aria-invalid={bad.nfT ? "true" : undefined} onInput={() => klar("nfT")} {...nurLesenFeld} />
+        </label>
+        {!nurLesen && <button className="mx-btn line full" onClick={saveNotfall}>{tt("Speichern")}</button>}
+        <p className="mx-hint2">{tt(NOTFALL_SICHT_TEXT)}</p>   {/* VW-04 · K09.19 : le texte vient de la RÈGLE du serveur (notfallkontakt.js), il n'est plus recopié — l'ancien nommait l'Einsatzleitung, qui n'a jamais eu le droit, et taisait Verwaltung et Teamleiter */}
+      </div>
+    </section>);
+  const sVerf = (
+    <section className="mx-card mx-pfs" id="pf-verf" key="verf">
+      <Kopf n="kalender" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN" sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung." />
+      <div className="mx-pfs-b">
+        <div className="mx-vgrid" data-anker="ma-verfuegbarkeit">
+          {tage.map((d) => {
+            const iso = isoDay(d), st = meineVerf[iso] || "frei", [sy, txt, c] = VST[st] || VST.frei, wd = WT[(d.getDay() + 6) % 7], k = d.getDate() + "." + (d.getMonth() + 1) + ".";
+            const zelle = (<>
+              <small>{wd}</small>
+              <b>{k}</b>
+              <i>{sy}</i>
+            </>);
+            return nurLesen
+              ? <div key={iso} className={"mx-vd " + c} role="img" aria-label={`${wd} ${k}: ${txt}`}>{zelle}</div>
+              : <button key={iso} className={"mx-vd " + c} aria-label={`${wd} ${k}: ${txt}`} onClick={() => cycVerf(iso)}>{zelle}</button>;
+          })}
+        </div>
+        <div className="mx-vleg">
+          <span className="mx-b"><i>✚</i>{vPlus} {vPlus === 1 ? tt("Tag möchte arbeiten") : tt("Tage möchte arbeiten")}</span>
+          <span className="mx-r"><i>✕</i>{vNein} {vNein === 1 ? tt("Tag nicht verfügbar") : tt("Tage nicht verfügbar")}</span>
+        </div>
+        <p className="mx-hint2">{tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}</p>
+      </div>
+    </section>);
+  const sPush = viewAs ? null : (
+    <section className="mx-card mx-pfs" id="pf-push" data-anker="ma-profil.benachrichtigungen" key="push">
+      <Kopf n="glocke" t={tt("BENACHRICHTIGUNGEN")} sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")} />
+      <div className="mx-pfs-b">
+        <button className="mx-tgl" role="switch" aria-checked={push === "aktiv" ? "true" : "false"} disabled={pushBusy || push === null} title={pushBusy || push === null ? tt("wird geladen …") : undefined} onClick={pushUmschalten}>
+          <span className="mx-grow"><b>{push === "aktiv" ? "Push ist aktiv" : "Push aufs Handy"}</b></span>
+          <span className="mx-switch" aria-hidden="true" aria-checked={push === "aktiv" ? "true" : "false"} />
+        </button>
+        {ns && ns.moeglich && <button className="mx-tgl" role="switch" aria-checked={ns.an ? "true" : "false"} onClick={nsUmschalten}>
+          <span className="mx-grow">
+            <b>🌙 {tt("Nicht stören außerhalb meiner Schichten")}</b>
+            <br />
+            <small>Kommt trotzdem sofort: Notfall, Änderungen an deiner Schicht von heute oder morgen, „Dringend“.</small>
+          </span>
+          <span className="mx-switch" aria-hidden="true" aria-checked={ns.an ? "true" : "false"} />
+        </button>}
+      </div>
+    </section>);
+  const sPw = viewAs ? null : (
+    <section className="mx-card mx-pfs" id="pf-pw" key="pw">
+      <Kopf n="schloss" t={"PASSWORT ÄNDERN"} />
+      <div className="mx-pfs-b">
+        <label className="mx-fld">
+          {tt("Neues Passwort")}
+          <input id="pw1" type={showP ? "text" : "password"} autoComplete="new-password" value={p1} aria-invalid={bad.pw1 ? "true" : undefined} onChange={(e) => { setP1(e.target.value); klar("pw1"); }} />
+        </label>
+        <label className="mx-fld">
+          {tt("Wiederholen")}
+          <input id="pw2" type={showP ? "text" : "password"} autoComplete="new-password" value={p2} aria-invalid={bad.pw2 ? "true" : undefined} onChange={(e) => { setP2(e.target.value); klar("pw2"); }} />
+        </label>
+        <div className="mx-prof-row">
+          <button className="mx-lnk" onClick={() => setShowP((s) => !s)}>{showP ? tt("verbergen") : tt("Passwort anzeigen")}</button>
+          <small className="mx-hint2">{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</small>
+        </div>
+        <button className="mx-btn pri full" disabled={busyPw} onClick={savePassword}>{busyPw ? "…" : tt("Passwort speichern")}</button>
+      </div>
+    </section>);
+  const tuev = meins ? maTuevChip(meins) : null;
+  const sFz = (
+    <section className="mx-card mx-pfs" id="pf-fz" data-anker="fuhrpark-qr-selfservice-ma" key="fz">
+      <Kopf n="auto" t={tt("MEIN FAHRZEUG")} />
+      <div className="mx-pfs-b">
+        {fp.fehler ? <div className="mx-none">{tt("Der Fuhrpark konnte nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div>
+          : fp.laedt ? <div className="mx-none">{tt("wird geladen …")}</div>
+          : meins ? <>
+            <div className="mx-kv">
+              <span>Bei mir</span>
+              <b>{[meins.name, meins.modell].filter(Boolean).join(" · ") || meins.kennzeichen}</b>
+              <span>Kennzeichen</span>
+              <b className="mx-plak">{meins.kennzeichen || "—"}</b>   {/* P104 (ORDRES-LOT-17 l.115) : une plaque ne se coupe pas au trait d'union */}
+              {tuev && <><span>{tt(tuev.text)}</span><b>{dateLabel(tuev.datum)}</b></>}
+            </div>
+            {maAdacText(meins, dateLabel) && <p className="mx-hint2" data-anker="ma-fz-adac">{maAdacText(meins, dateLabel)}</p>}
+            <div className="mx-fg-a">
+              {!nurLesen && <button className="mx-btn line" onClick={() => setSheetFz(meins)}><PfIc d={PROTOKOLL} />{tt("Rückgabe / Protokoll")}</button>}
+              {!nurLesen && <button className="mx-btn line" data-anker="fuhrpark-panne-melden-ma" onClick={() => panneMelden(meins)}><PfIc d={WARN} />{tt("Panne melden")}</button>} {!nurLesen && <label className="mx-btn line" data-anker="fuhrpark-panne-foto-ma">📷 {panneFoto ? tt("Foto gewählt") : tt("Foto zur Panne")} <input type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return; try { const [v] = await fotosVorbereiten([f]); setPanneFoto(v); } catch (x) { toast(tt(x.message), "err"); } }} /></label>}
+            </div>
+          </> : <>
+            <div className="mx-none">— kein Fahrzeug —</div>
+            {meineFahrzeugProtokolle(fp, { id: me.id, name: me.name }).length ? <p className="mx-hint2">{tt("Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.")}</p> : null}
+          </>}{!fp.laedt && !fp.fehler && <SchadenMelden fp={fp} fahrgemeinschaften={fgQ.data || []} me={{ id: me.id, name: me.name }} toast={toast} nurLesen={nurLesen} />}{/* T02 (12.11) : tout véhicule utilisé, rien sans l'interrupteur */}
+        {anfrage ? <div className="mx-prof-add">
+          <label className="mx-fld">
+            {tt("Welches Fahrzeug? (optional)")}
+            <JosanWahl id="faW" className="mx-inp2" value={anfrage.fahrzeugId} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, fahrzeugId: v }); }}>
+              <option value="">— egal —</option>
+              {(fp.fahrzeuge || []).slice().sort((a, b) => String(a.kennzeichen || "").localeCompare(String(b.kennzeichen || "")))
+                .map((f) => <option key={f.id} value={f.id}>{[f.kennzeichen, f.name, f.modell].filter(Boolean).join(" · ") || f.id}</option>)}
+            </JosanWahl>
+          </label>
+          <label className="mx-fld">
+            Grund (Pflicht)
+            <input id="faG" placeholder="z. B. Nachtschicht BS-040" value={anfrage.grund} disabled={anfrage.busy} onChange={(e) => { const v = e.target.value; setAnfrage((x) => x && { ...x, grund: v }); }} />
+          </label>
+          <div className="mx-fg-a">
+            <button className="mx-btn line" disabled={anfrage.busy} onClick={() => setAnfrage((x) => (x && x.busy ? x : null))}>{tt("Abbrechen")}</button>
+            <button className="mx-btn pri" disabled={anfrage.busy || !anfrage.grund.trim()} title={anfrage.grund.trim() ? undefined : tt("Bitte das Pflichtfeld ausfüllen")} onClick={anfrageSenden}>{anfrage.busy ? tt("Wird gesendet …") : tt("Anfrage senden")}</button>
+          </div>
+        </div> : (!nurLesen && <button className="mx-btn line full" data-anker="fuhrpark-anfrage-ma" onClick={fahrzeugAnfragen}>{tt("Fahrzeug anfragen")}</button>)}
+        <p className="mx-hint2">{tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}</p>
+      </div>
+    </section>);
+  const sUnterk = (
+    <section className="mx-card mx-pfs" id="pf-unterk" key="unterk">
+      <Kopf n="haus" t={tt("MEINE UNTERKUNFT")} />
+      <div className="mx-pfs-b" data-anker="mitarbeiter-unterkunft" data-wert={uh ? undefined : "keine"}>
+        {ukQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div>
+          : uh ? (() => { const u = uh.unterkunft, b = uh.belegung || {}; return <div className="mx-kv" data-id={u.id}>
+            <span>Unterkunft</span>
+            <b>{u.name}</b>
+            <span>📆</span>
+            <b>{(b.von ? tag(b.von) : "?") + " → " + (b.bis ? tag(b.bis) : tt("offen"))}</b>
+            {u.adresse && <><span>📍</span><b>{u.adresse}</b></>}
+            {u.kontakt && <><span>☎</span><b>{u.kontakt}</b></>}
+            {u.baustelle && <><span>🏗</span><b>{u.baustelle}</b></>}
+          </div>; })()
+          : ukLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Unterkunft konnte nicht geladen werden — ob dir eine zugeordnet ist, ist also offen.")}</div> : <div className="mx-none">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>}
+        <MaUnterkunftKommendListe unterkuenfte={ukQ.data || []} maId={me.id || ""} name={nm} />
+        <label className="mx-fld">
+          {tt("Problem in der Unterkunft melden")}
+          <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
+        </label>
+        {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
+      </div>
+    </section>);
+  const sFg = (
+    <section className="mx-card mx-pfs" id="pf-fg" data-anker="mitarbeiter-fahrgemeinschaft" key="fg">
+      <Kopf n="gruppe" t={tt("MEINE FAHRGEMEINSCHAFT")} sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")} />
+      <div className="mx-pfs-b">
+        {fgQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div> : fgMeine.length ? fgMeine.map((f) => {
+          const binFahrer = ich(f.fahrer), lebt = f.status === "Bestätigt" || f.status === "Problem";
+          const eigeneAbsage = eigen(f.absagen), eigenZurueck = eigen(f.empfangZurueckgezogen), planNeu = fgPlanGeaendert(f, { eintraege: planEintraegeAm(data && data.weeks, f.datum), nur: { maId: me.id, name: nm } }).length > 0;   // P009-01 : une liste vide n'est pas un changement
+          const empfangen = !!(f.empfangen || {})[me.id || clean(nm)];
+          const [mc, ml] = f.status === "Problem" ? ["r", tt("Problem")] : planNeu ? ["o", tt("Plan geändert, Fahrt wird geprüft")]
+            : eigeneAbsage ? ["r", tt("Du hast abgesagt")] : eigenZurueck ? ["r", tt("Du hast deine Zusage zurückgezogen")]
+            : binFahrer ? ["g", tt("du fährst")] : empfangen ? ["g", "✓ " + tt("Bestätigt — gute Fahrt!")] : ["o", tt("du fährst mit")];
+          const tp = f.treffpunkt ? treffpunktTeile(f.treffpunkt) : null;
+          // n°481 / EXT-02, comme l'ancien panneau : qui a sauté (le motif des AUTRES jamais), le sien à part.
+          const abgesprungen = [
+            ...Object.entries(f.absagen || {}).filter(([, x]) => x !== eigeneAbsage).map(([k, x]) => ({ ...x, eigen: ich({ maId: k, name: x && x.name }) })),
+            ...Object.entries(f.empfangZurueckgezogen || {}).filter(([, x]) => x !== eigenZurueck).map(([k, x]) => ({ ...x, eigen: ich({ maId: k, name: x && x.name }) })),
+          ].filter((x) => x && (x.name || x.grund));
+          return <div className="mx-prof-fg" key={f.id}>
+            <div className="mx-prof-fgh">
+              <b>{tag(f.datum) + " · " + (f.baustelle || "—")}</b>
+              <span className={"mx-mst " + mc}>{ml}</span>
+            </div>
+            <small>{[binFahrer ? tt("Mitfahrer") + ": " + ((f.mitfahrer || []).map((m) => m.name).join(", ") || "—") : tt("Fahrer") + ": " + ((f.fahrer || {}).name || "—"),
+              (f.abfahrtZeit || f.uhrzeit) ? tt("Abfahrt") + " " + (f.abfahrtZeit || f.uhrzeit) : null, tp ? tt("Treffpunkt") + " " + tp.text : null, f.kennzeichen || null].filter(Boolean).join(" · ")}</small>
+            {eigeneAbsage && <small>{"↩ " + tt("Du hast abgesagt") + (eigeneAbsage.grund ? ` (${eigeneAbsage.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
+            {!eigeneAbsage && eigenZurueck && <small>{"↩ " + tt("Du hast deine Zusage zurückgezogen") + (eigenZurueck.grund ? ` (${eigenZurueck.grund})` : "") + " — " + tt("Die Einsatzleitung organisiert neu.")}</small>}
+            {!!abgesprungen.length && <small data-anker="ma-fg-abgesprungen">{"↩ " + tt("Abgesagt") + ": " + abgesprungen.map((x) => `${x.name || "—"}${x.grund && x.eigen ? ` (${x.grund})` : ""}`).join(" · ") + " — " + tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</small>}
+            {!binFahrer && <div className="mx-fg-a">
+              {!nurLesen && !empfangen && lebt && !eigeneAbsage && <button className="mx-btn pri sm2" onClick={() => fgKomme(f)}>✓ {tt("Ich komme")}</button>}
+              {!nurLesen && empfangen && lebt && typeof fahrgemeinschaftenRepository.empfangZurueckziehen === "function" && <button className="mx-btn line sm2" onClick={() => fgZurueck(f)}>↩ {tt("Doch nicht mitfahren")}</button>}
+              {!nurLesen && !empfangen && !eigeneAbsage && <button className="mx-btn line sm2" onClick={() => fgAbsagen(f)}>✗ {tt("Kann nicht mitfahren")}</button>}
+              {!nurLesen && <button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button>}
+            </div>}
+            {binFahrer && !nurLesen && <div className="mx-fg-a"><button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
+          </div>;
+        }) : fgLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Fahrgemeinschaften konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div> : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+      </div>
+    </section>);
+  const fuss = (
+    <div className="mx-prof-foot" key="fuss">
+      {!viewAs && typeof onTutorial === "function" && <button className="mx-lnk" data-anker="ma-profil-tutorial" onClick={onTutorial}>{tt("Ersteinrichtung ansehen (erste Anmeldung)")}</button>}
+      {!viewAs && typeof onProfilwahl === "function" && <button className="mx-lnk" data-anker="ma-profilwahl" onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button>}
+      {typeof onAbmelden === "function" && <button className="mx-btn line full" onClick={onAbmelden}>{viewAs ? tt("Zurück zur Disposition") : tt("Abmelden")}</button>}
+    </div>);
+
+  // Naht der Bänke (test seam) : die Gesten samt ihren nurLesen-Wachen, damit eine Bank sie DIREKT aufrufen kann, ohne den (unter nurLesen
+  // abwesenden) Knopf. Callback-Ref der Wurzel : läuft beim Commit, nie im Render. Die App übergibt nichts → kein Effekt.
+  const aktRef = aktionen ? (el) => { if (el) aktionen({ updMe, speichern, cycVerf, addQuali, upFoto, fotoWeg, savePassword, panneMelden, fahrzeugAnfragen, problemMelden, fgMelden, fgKomme, fgZurueck, fgAbsagen }); } : undefined;
+  // FIX-TANK 08.11 (n°26) : « Meine Unterschriften » (montée par App.jsx, passée ici) est une carte du Profil, AVANT le pied (Abmelden) ;
+  // au bureau, en bas de la colonne de gauche (spalten.js). Elle venait après « Abmelden », seule et en pleine largeur.
+  const sUnters = unterschriften ? <div className="mx-prof-unters" id="pf-unters" key="unters">{unterschriften}</div> : null;
+  const A = [sFoto, sFolgen, sLohn, sDaten, sNachw, sSchul, sAnz, sNotf, sVerf, sPush, sPw], B = [sFz, sUnterk, sFg, sUnters];
+  const alle = { "pf-foto": sFoto, "pf-folgen": sFolgen, "pf-lohn": sLohn, "pf-daten": sDaten, "pf-nachw": sNachw, "pf-schul": sSchul, "pf-anz": sAnz, "pf-notf": sNotf, "pf-verf": sVerf, "pf-push": sPush, "pf-pw": sPw, "pf-fz": sFz, "pf-unterk": sUnterk, "pf-fg": sFg, "pf-unters": sUnters, fuss };
+  return (
+    <>
+      <style>{PROFIL_STIL}</style>
+      {buero
+        ? <div className="mx-page mx-prof-page" ref={aktRef}>{BUERO_SPALTEN.map((ids, i) => <div className="mx-col" key={i}>{ids.map((id) => alle[id])}</div>)}</div>
+        : <div className="mx-page mx-prof-page" ref={aktRef}>{A}{B}{fuss}<div className="mx-prof-end" /></div>}
+      {maVorschau && <DateiVorschau file={maVorschau} name={maVorschau.name} onClose={() => setMaVorschau(null)} />}
+      {sheetFz && <FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me.name || ""} selbst palette maVorgabe={{ id: me.id, name: me.name }} toast={toast} onClose={() => setSheetFz(null)} />}
+    </>
+  );
+}

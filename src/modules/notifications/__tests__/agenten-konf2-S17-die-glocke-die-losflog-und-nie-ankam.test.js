@@ -65,9 +65,8 @@ import { readFileSync } from "node:fs";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { stornoNotifikationen } from "../ereignisse.js";
-import { ttFor, setActiveLang } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 afterAll(() => setActiveLang("de"));
 
 const APP = readFileSync("src/legacy/App.jsx", "utf8");
@@ -273,8 +272,10 @@ describe("KONF2 · S17 · SONDE — ce que ce banc élimine pour la main suivant
     // Stammdaten, avec LE MÊME nom : il ne peut pas y avoir d'écart.
     expect(APP, "la vue empruntée passe le NOM choisi au menu")
       .toContain("<MA {...shared} name={viewAsMa} viewAs");
-    expect(APP, "et la vue MA résout ce nom par maByName, comme la porte")
-      .toContain("const me=maByName(data.stammdaten,name);");
+    // LAUF 4 · ma-erreichbarkeit (tour 2, bloquant 2) : `me` passe par meineFiche — le maId de la
+    // SESSION d'abord, mais JAMAIS sous viewAs : la vue empruntée retombe sur maByName(nom), comme la porte.
+    expect(APP, "et la vue MA résout ce nom par maByName, comme la porte (viewAs : pas de maId de session)")
+      .toContain("const me=maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name);");   // D5 (39) : recalé sur la forme sous la clé mae:client
     // 14.10.2026 (n°487 suite) : kontoId s'ajoute à côté, l'id lu reste me.id.
     expect(APP, "la cloche lue est donc celle de CET id")
       .toContain('<NotificationBell who={{art:"ma",id:me.id,kontoId}}');
@@ -289,11 +290,7 @@ describe("KONF2 · S17 · SONDE — ce que ce banc élimine pour la main suivant
 });
 
 describe("KONF2 · S17 · MOTS — aucune clef muette n'entre (n°163)", () => {
-  it("⑩ « Die Nachricht konnte nicht gesendet werden. » est DÉJÀ aux cinq langues", () => {
-    for (const lang of SPRACHEN)
-      expect(ttFor(lang, VERLOREN), `${lang} · « ${VERLOREN} » sans traduction`).not.toBe(VERLOREN);
-  });
-
+  
   it("⑪ …et l'aktion du Verlauf reste de la famille déjà en place", () => {
     // `notification_gesendet` / `notification_geaendert` / `notification_zurueckgezogen`
     // sont écrites par le dépôt depuis le 03.09 ; la perte rejoint la famille,

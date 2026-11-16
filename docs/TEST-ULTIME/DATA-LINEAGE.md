@@ -439,7 +439,7 @@ pas découper le mois à deux endroits différents.
 14.08 pour une Schicht du 15.02.27 compte dans août. C'est la convention constante de
 l'application (les deux surfaces mensuelles la partagent) et aucune clause du Wortlaut
 ne la contredit ; changer d'axe déplacerait de l'argent d'un mois à l'autre et serait
-une décision de Wilfrid, pas une correction.
+une décision de Proprietaire, pas une correction.
 
 ## 19.08 · n°268 — « qui porte encore quoi » : une seule autorité, deux lecteurs de plus
 
@@ -758,7 +758,7 @@ porte déjà une identité dans `app:stammdaten.zuschlaege.regeln` (son nom, son
 rang). Le fait « quelle Lohnart est-ce » a donc **un consommateur et aucun
 écrivain** — l'inverse exact d'une lignée saine. Les catégories, elles, ont
 leur table de constantes (`KATEGORIE_LOHNART`). **Non tranché ici** : le plan
-comptable appartient au Steuerberater — `Q3` dans `FRAGEN-WILFRID.md`, GELÉE.
+comptable appartient au Steuerberater — `Q3` dans `FRAGEN-PROPRIETAIRE.md`, GELÉE.
 
 ---
 
@@ -1220,12 +1220,12 @@ C'est vérifié mécaniquement par le banc ⑫ (les trois fichiers doivent citer
 | part de chaque porteur d'une position (article × Baustelle) | `material/logic.js#traegerAnteile` — **autorité unique**, rejeu chronologique des mouvements (`n°295`) | `bewegungBuchen` (ausgabe/rueckgabe/storno/transfer) | recalcul à chaque lecture (`useMemo` sur `mat.bewegungen`) | `#positionsTraeger` → **(1)** `MaterialVerfolgung ▸ RÜCKGABEN OFFEN` · **(2)** `MaterialVorschlaege` carte `rueckgabe_faellig` · **(3)** `#stornoReichweite` (portée du Storno) · **(4)** l'historique personnel (`n°296`) | **non** — un seul calcul, quatre lecteurs ; c'est la raison d'être de `positionsTraeger` (en-tête l.1440 : « quatre lecteurs, une seule vérité ») | **20.08, l.148 — les DEUX surfaces d'affichage mesurées le MÊME jour sur la MÊME position** : `RÜCKGABEN OFFEN` dit « 3 draußen · 👤 noch bei Azem Alija · 1 · 👤 noch bei Alain Pierre Nguemnang · 2 », la carte du radar dit « 👤 Noch bei: Azem Alija · 1 · 👤 Noch bei: Alain Pierre Nguemnang · 2 » — **mêmes noms, mêmes parts, même ordre** (le plus récemment servi d'abord). `1 + 2 = 3` = la quantité de la position | **SOURCE UNIQUE PROUVÉE** |
 | fin d'Einsatz d'une Baustelle (`ende` / drapeau `ueberfaellig`) | `material/logic.js#baustelleEnde` — **dernier jour planifié** de la Baustelle, tous `weeks` confondus, porté à **23:59:59** (et non au début du jour : sinon le matériel passe « überfällig » le matin du dernier jour, pendant que l'équipe travaille) | l'Einsatzplan lui-même (import Excel / Wochenplan) — **aucun écrivain propre à Material** | recalcul à la lecture | `#offeneRueckgaben` (`ueberfaellig`) → `#verfolgungKennzahlen` (KPI `ÜBERFÄLLIG`) · `#materialVorschlaege` (branche `rueckgabe_faellig`) · `legacy/App.jsx` l.6255 (`RÜCKGABE-RADAR`) | **oui, et c'est le sujet de `Q5`** : le `sub` du `RÜCKGABE-RADAR` décrit un **second** critère (« älter als 7 Tage ») qui n'est **implémenté nulle part** — un texte sans calcul, pas un second calcul | **20.08, l.148** : `Material ▸ KW 33` dit `T6-BAU-AUSFALL — Baustellen-Tage: Mo 10.08.26` ; la carte du radar dit `Einsatz laut Plan beendet (2026-08-10)`. **Même date, deux modules, deux écrans.** Et le même jour la divergence `Q5` est devenue **observable** : le radar liste une position « seit 20.08.26 » sous une section qui promet « älter als 7 Tage » | **AUTORITÉ PROUVÉE · texte d'écran divergent → `Q5` `OUVERT`** |
 
-| **niveau ADMINISTRATOR d'un profil Dispo** (« a-t-il les pouvoirs du Master ? ») | `lib/roles.js#istAdmin(drole)` — **autorité unique depuis le `n°304`** ; SOLL lisible dans `DROLE_DESC.chefin` (« voller Zugriff (wie Master) »), qui est la promesse faite à l'écran de choix de profil | aucune écriture : c'est une décision, pas un état stocké | à chaque rendu des 8 sites que le Wortlaut 161 nomme | `App.jsx` ×8 (dont les 2 montages de `MaterialVerfolgung` → prop `admin` → 5 pouvoirs) | **OUI, et c'était le défaut** : la question avait **HUIT** calculs indépendants, dont **deux** répondaient autrement. Fusionnés en une autorité ; le banc `n304` ⑧ interdit qu'un neuvième littéral réapparaisse | écran `chefin` avant/après (0 → 1/6/1/28/86/Audit 98) + banc 21/21 | **RÉSOLU — autorité unique** |
+| **niveau ADMINISTRATOR d'un profil Dispo** (« a-t-il les pouvoirs du Master ? ») | `lib/roles.js#istAdmin(drole)` — **autorité unique depuis le `n°304`** ; SOLL lisible dans `DROLE_DESC.chefin` (« voller Zugriff (wie Master) »), qui est la promesse faite à l'écran de choix de profil | aucune écriture : c'est une décision, pas un état stocké | à chaque rendu des 7 sites que le Wortlaut 161 nomme (8 avant le train r363.3 : merges `22050c0f1` et `252909b8c`) | `App.jsx` ×7 (dont les 2 montages de `MaterialVerfolgung` → prop `admin` → 5 pouvoirs) | **OUI, et c'était le défaut** : la question avait **HUIT** calculs indépendants, dont **deux** répondaient autrement. Fusionnés en une autorité ; le banc `n304` ⑧ interdit qu'un neuvième littéral réapparaisse | écran `chefin` avant/après (0 → 1/6/1/28/86/Audit 98) + banc 21/21 | **RÉSOLU — autorité unique** |
 | **accès à un ÉCRAN d'un profil Dispo** (« peut-il l'ouvrir ? ») | `lib/roles.js#DISPO_ALLOW` — matrice, distincte de la précédente | — | au montage du menu | menu latéral, routage des vues | **NON — et il ne faut PAS les confondre** : `teamleiter`/`einsatzleiter`/`material` ouvrent `matverfolgung` SANS les outils ; `chefin` n'ouvre pas `diagnose` du tout. Deux faits voisins, deux autorités, prouvé au banc ⑬ et à l'écran | `System-Health` 0 sous `chefin` / 1 sous `master` | **DISTINCT, DOCUMENTÉ** |
-| **nom porté par un acte administratif matériel** | `lib/roles.js#dispoName(email, dispoProfiles)` — l'annuaire des accès Dispo | `MaterialVerfolgung` le passe en `wer` à chaque appel du magasin | au clic | `audit`, `Verlauf`, `logEreignis#akteur` | non — une seule source, déjà établie | Audit : 6 lignes `wilfried_r@yahoo.fr`, jamais un libellé de rôle | **PROUVÉ** |
+| **nom porté par un acte administratif matériel** | `lib/roles.js#dispoName(email, dispoProfiles)` — l'annuaire des accès Dispo | `MaterialVerfolgung` le passe en `wer` à chaque appel du magasin | au clic | `audit`, `Verlauf`, `logEreignis#akteur` | non — une seule source, déjà établie | Audit : 6 lignes `ma-4@example.invalid`, jamais un libellé de rôle | **PROUVÉ** |
 | **« überfällig » d'une position de matériel** | `material/logic.js#offeneRueckgaben` — **UNE** autorité depuis le `n°305` (Wortlaut 160) : `ueberfaellig = einsatzVorbei \|\| zuLangeDraussen`, avec le motif `grund` | `bewegungBuchen` (quantité + `ts`) et le plan (`weeks` → `baustelleEnde`) | recalcul au montage (`useMemo`), aucun événement : c'est le **temps** ou le **plan** qui fait basculer | radar `Bestand & Radar` · KPI `ÜBERFÄLLIG` · puce `⏰` (Material-QR **et** Baustellen-Postfach) · puce Wochenplan · digest `GfCockpit` | **OUI, et il est nommé** : le `Zahlen-Cockpit` affiche une métrique du même nom calculée par `#rueckgabeRadar` (population du PLAN, âge de la **semaine**). Les deux rendent `0` le 21.08 — mesuré — mais ne peuvent pas rester d'accord | écran 21.08, `index-BysazaKA.js` : radar **(1)** avec motif, KPI **1**, aligné | **UNE AUTORITÉ POUR LES 6 ÉCRANS QR ; DETTE NOMMÉE ET ENFILÉE `P2` pour la Kachel GF** |
 | **« depuis quand une position est dehors » (`seit`)** | `material/logic.js#seitFuerMenge` — la sortie la plus ANCIENNE qui couvre encore la quantité dehors | `bewegungen` (`typ !== "rueckgabe"`, ni `storniert` ni `fehlgeschlagen`) | — | la ligne du radar et de `RÜCKGABEN OFFEN` (« seit … ») **et**, depuis le `n°305`, la condition ① elle-même | non — un seul calcul | `T12-C` : 11 sorties le 20.08 couvrent les 4 pièces dehors → `seit = 2026-08-20T10:44:37Z`, affiché « seit 20.08.2026 » | **COVERED — et c'est volontaire que la règle et la ligne lisent la MÊME valeur** |
-| **relance « bitte zurückbringen » / Vorschlag `rueckgabe_faellig`** | `offeneRueckgaben.einsatzVorbei` — **pas** l'union | `materialVorschlaege` · `rueckgabeFaelligNotifikationen` (via `MaterialWaechter`) | sentinelle au montage | `🤖 Vorschläge` · cloche `ma:<id>` | non | banc `n305` ⑬⑯⑰ | **RESERVE — `Q8` : étendre la relance à ① est une règle de métier, donc à Wilfrid. Sujet gelé** |
+| **relance « bitte zurückbringen » / Vorschlag `rueckgabe_faellig`** | `offeneRueckgaben.einsatzVorbei` — **pas** l'union | `materialVorschlaege` · `rueckgabeFaelligNotifikationen` (via `MaterialWaechter`) | sentinelle au montage | `🤖 Vorschläge` · cloche `ma:<id>` | non | banc `n305` ⑬⑯⑰ | **RESERVE — `Q8` : étendre la relance à ① est une règle de métier, donc à Proprietaire. Sujet gelé** |
 | **« qui détient encore une position » (article × Baustelle)** | `material/logic.js#traegerAnteile` — **UNE** autorité (n°265) : rejeu chronologique de la position, seuls les soldes > 0 subsistent | `material/repository.js#bewegungBuchen` (`empfaenger`, `empfaengerId`, `einheitNr`) et les mouvements compensatoires `#ausgabeStornieren` / `#ausgabeFehlgeschlagen` / `#uebergabeBestaetigen`, qui **déchargent** | recalcul au montage (`useMemo`) ; aucun événement — c'est le mouvement qui fait basculer | `#echtzeitUebersicht` (lignes de porteur) · `#positionsTraeger` → `RÜCKGABEN OFFEN` + contact `wa.me` · `#materialVorschlaege` (`empfaenger` du Vorschlag) · `MaterialWaechter` → `rueckgabeFaelligNotifikationen` (cloche `ma:<id>`) · `#meinMaterial` (« Noch bei mir ») · **et, depuis le `n°306`, `#materialPlanStatus`** → ligne « Plan (Mosaik) », Einsatztabelle, mosaïque du Wochenplan, volet Material du Baustellen-Postfach | **NON — plus depuis le `n°306`.** Il y avait un second calcul : le repli de `#materialPlanStatus` prenait la **dernière `ausgabe`** et son `empfaenger`, sans vérifier qu'il détenait encore. Une seule occurrence dans le dépôt, corrigée ; le banc SOURCE ⑩ interdit sa renaissance | écran 21.08, `index-BnxFKHir.js` : **trois** surfaces disent `Alex Nguefack` là où elles disaient `T14-MA-B` ; `ZUGEWIESEN 4 · Alex Nguefack` et `RÜCKGABEN OFFEN` « noch bei Alex Nguefack · 4 » inchangées ; le lien 💬 résout vers **son** numéro | **UNE AUTORITÉ, SIX LECTEURS — `SINGLE_SOURCE` PROUVÉ** |
 | **nom affiché quand PLUSIEURS porteurs détiennent une même position** | convention du module, écrite une fois (`#materialVorschlaege` l. 1526-1529, n°294) : le **porteur de tête**, le plus récemment servi parmi ceux qui détiennent encore | `#traegerAnteile` rend la liste déjà triée (`letzteJe` décroissant) | — | tout champ qui ne porte qu'**un** nom : `empfaenger` du Vorschlag, `standort` de `#materialPlanStatus` | non — les écrans qui peuvent en montrer PLUSIEURS le font (`#echtzeitUebersicht` dédouble par porteur, n°264 ; `RÜCKGABEN OFFEN` liste les porteurs, n°294). Deux formes du même fait, **documentées** | banc `n306` ⑤ : deux porteurs → `standort` = `traeger[0].name` | **DISTINCT, DOCUMENTÉ — convention, pas règle de métier** |
 
@@ -1240,7 +1240,7 @@ C'est vérifié mécaniquement par le banc ⑫ (les trois fichiers doivent citer
 
 | | |
 |---|---|
-| **autorité** | le compte lui-même : `konten.droles` (liste des profils autorisés, lue par `AuthGate.jsx` l.150) — c'est Wilfrid qui l'accorde |
+| **autorité** | le compte lui-même : `konten.droles` (liste des profils autorisés, lue par `AuthGate.jsx` l.150) — c'est Proprietaire qui l'accorde |
 | **fait de session** | `session.drole` — *le profil que CE navigateur affiche en ce moment* (choisi dans `ProfilWahl`, persisté en `sessionStorage`) |
 | **copie partagée** | `state:dispoprofiles[email].drole` — écrite par l'auto-inscription de l'écran Disposition |
 | **écrivains** | `App.jsx#Dispo` (auto-inscription, via `roles.js#dispoEintragFaellig`) · `App.jsx#KontoView` (l.7872, quand la personne enregistre son nom/tél/anniversaire) |
@@ -1253,7 +1253,7 @@ deux profils s'y écrasaient l'un l'autre **sans fin**. Le correctif ne fusionne
 niveaux — il empêche seulement une session de corriger le fait d'une autre. **Ce qui reste ouvert et
 n'appartient PAS au worker** : une personne qui détient plusieurs profils n'occupe, pour le Showroom,
 qu'**une** fonction à la fois — la dernière établie. Le rendre pluriel changerait **qui reçoit un
-message adressé à une fonction** : c'est une règle de métier, elle appartient à Wilfrid. **Aucune
+message adressé à une fonction** : c'est une règle de métier, elle appartient à Proprietaire. **Aucune
 question n'est ouverte à ce titre** : rien ne bloque, la sémantique d'aujourd'hui est conservée telle
 quelle.
 
@@ -1267,7 +1267,7 @@ stable : `Showroom` **6 personnes / 5 fonctions**, identique sous `chefin` et so
 « qui occupe quelle fonction » a donc **une** valeur lisible à un instant donné — *la dernière
 établie* — au lieu d'osciller une fois par cycle. **La dette, elle, n'a pas bougé d'un pouce** : les
 trois niveaux existent toujours, rien n'a été fusionné, et la question plurielle reste celle de
-Wilfrid. Aucune autorité dupliquée n'a été créée ni bénie ce tick.
+Proprietaire. Aucune autorité dupliquée n'a été créée ni bénie ce tick.
 
 - **FAIT : « pourquoi cette position est-elle en retard » (`grund`).** Autorité **unique** : `material/logic.js#offeneRueckgaben` (depuis le `n°305`). Écrivains : aucun (fait dérivé). Déclencheur : le temps + le plan + les mouvements. Consommateurs, depuis le `n°308` : `ueberfaelligGrundLabel` (radar, `MaterialVerfolgung`/`BaustellenPostfach`) **et** `vorschlagGrundText` (relance Disposition, `MaterialVorschlaege`). **SINGLE_SOURCE tenu** : deux formulations, un seul calcul — les deux fonctions d'étiquette vivent côte à côte dans `logic.js`, à dix lignes l'une de l'autre, précisément pour qu'on ne puisse pas en corriger une sans voir l'autre.
 - **FAIT : « depuis quand » (`seit`).** Autorité unique `#seitFuerMenge` (n°294) : la plus ancienne sortie **encore couverte** par ce qui est dehors. **Conséquence mesurée le 21.08, à écrire parce qu'elle borne les preuves d'écran** : une Ausgabe semée aujourd'hui est toujours la plus RÉCENTE et se couvre elle-même — elle ramène `seit` à aujourd'hui. La campagne **ne peut donc pas fabriquer** une position « > 7 jours » : il faut la semer et attendre. (`bewegungBuchen` écrit `ts: new Date().toISOString()`, sans champ date.)
@@ -1369,7 +1369,7 @@ rien à trancher ici.
 * **CONSOMMATEUR VOLONTAIREMENT NON RATTACHÉ** : `logic.js` l.210 — le statut de la
   **ligne de journal** (« Ausgabe in Prüfung ») répond à la question du **registre** et
   garde donc `uebergabeUnbeantwortet`. Motif écrit au corps du verdict : renommer une
-  issue de registre est une décision de vocabulaire, donc de Wilfrid.
+  issue de registre est une décision de vocabulaire, donc de Proprietaire.
 
 **PAS DE DOUBLE AUTORITÉ** : `unterwegsAnteile` ne recalcule pas « combien est dehors »
 — elle **lit** `artikelStand`. Le paramètre optionnel `draussen` est un raccourci de
@@ -1404,7 +1404,7 @@ calcul capable de diverger.
 
 ---
 
-## FAIT — « **à quel point cette notification est-elle urgente** » — ⚠ **DEUX AUTORITÉS, MESURÉES DIVERGENTES À L'ÉCRAN** (21.08.2026, file l.171, `FRAGEN-WILFRID` Q12)
+## FAIT — « **à quel point cette notification est-elle urgente** » — ⚠ **DEUX AUTORITÉS, MESURÉES DIVERGENTES À L'ÉCRAN** (21.08.2026, file l.171, `FRAGEN-PROPRIETAIRE` Q12)
 
 | | |
 |---|---|
@@ -1426,7 +1426,7 @@ Eskalation` porte un item `kritisch` (25 pts, **sous** le seuil de 40) sous un e
 que ces deux autorités doivent fusionner. Elles peuvent être **deux faits distincts** —
 « ce que le producteur a déclaré » et « ce que le contexte rend urgent aujourd'hui » — ou
 **un seul** dont l'une doit alimenter l'autre. Trancher, c'est choisir la teinte d'une
-alerte : **`FRAGEN-WILFRID` Q12**, sujet **gelé**. Cette entrée enregistre le lignage
+alerte : **`FRAGEN-PROPRIETAIRE` Q12**, sujet **gelé**. Cette entrée enregistre le lignage
 **tel qu'il est mesuré**, pas la règle qu'il devrait suivre.
 
 **INVARIANT `SINGLE_SOURCE` — ÉTAT : `OUVERT`, NON RÉSOLU.** C'est le seul lignage
@@ -1574,7 +1574,7 @@ Les deux autorités sont **documentées comme distinctes** — pas comme un doub
 **la minorité**. Les trois répondent à la MÊME question sur le MÊME fait —
 ce ne sont pas des concepts distincts (mesuré, § SZENARIEN l.188 ①).
 **L'unification n'est PAS faite** : elle décide « qui a droit à quoi » →
-**`Q15`**, chez Wilfrid. Mesure du 21.08 : la divergence de casse n'a
+**`Q15`**, chez Proprietaire. Mesure du 21.08 : la divergence de casse n'a
 **aucun porteur** en production (0 sur 6 noms de cellule, 69 Mitarbeiter).
 
 ---
@@ -1717,7 +1717,7 @@ trouve.
 **Fait critique A — « cet homme peut-il être planifié ce jour-là ? »**
 *Autorité* : `einsatzsteuerung#darfEingeplantWerden`, qui rend `{erlaubt, gruende}`.
 *Écrivains du fait amont* : `verwaltung` (les cinq `Pflicht` et le régime
-`auch_fehlend` — **décision de Wilfrid**), `abwesenheiten`, `schulungen`.
+`auch_fehlend` — **décision de Proprietaire**), `abwesenheiten`, `schulungen`.
 *Passerelle unique* : `planungsAssistent#tuerLage` (depuis le `n°325`), qui
 interroge la porte **une seule fois** et rend les deux moitiés.
 *Consommateurs mesurés à l'écran le 22.08* : ① le bouton `🧠 Assistent: 0 · ⛔ 69`
@@ -1874,7 +1874,7 @@ d'écart, donc pas de phrase — vérifié à l'écran, pas déduit.
 · **PREUVE QUE LES DEUX CONSOMMATEURS LISENT LA MÊME RÈGLE — SUR DONNÉES PRÉEXISTANTES, SANS RIEN ÉCRIRE** : trois maisons portaient un occupant **nommé** et une seule le comptait — `P-TEST49-Unterkunft` (occupations `2027-02-01 → 2027-03-31`) **0/4**, `P-TEST51-LEER-OHNE-BAUSTELLE` (`2026-08-19 → 2026-08-19`, révolue) **0/4**, `P-TEST51-TEILBELEGT` (`2026-08-01 → 2026-12-31`) **1/4**.
 
 **DEUX CALCULS QUI SE RESSEMBLENT ET QUI SONT BIEN DEUX FAITS DIFFÉRENTS — TRANCHÉ, PAS BÉNI.**
-`LEERSTAND (BEZAHLT, UNBEWOHNT)` (montant) et `% leer (heute)` (pourcentage) semblent dire la même vacance et donnent des réponses incompatibles (2900,00 € contre 88,24 % de 2900). **Ce ne sont pas deux calculs du même fait** : le **montant** vient de `#aufteilungJeBaustelle(...).leerstand.betrag` et couvre **LE MOIS** par imputation aux Baustellen (branche `anteil: 1` `logic.js` l. 825 quand aucune `Zuordnung` n'existe) ; le **pourcentage** vient de `#sollIstLeerstand` et décrit **AUJOURD'HUI** par capacité. La séparation est **délibérée et documentée** dans le code (`UnterkunftUebersicht.jsx` l. 99-103 : « deux chiffres d'argent pour la même vacance finiraient par diverger »). **Aucune double autorité, donc — mais un libellé (« UNBEWOHNT ») qui nomme l'occupation au-dessus d'un montant d'imputation.** Cette question de sens appartient à Wilfrid et se rejouera au **TEST 69**, avec des `Zuordnungen` réelles : c'est la seule configuration où les deux fenêtres peuvent être comparées à armes égales.
+`LEERSTAND (BEZAHLT, UNBEWOHNT)` (montant) et `% leer (heute)` (pourcentage) semblent dire la même vacance et donnent des réponses incompatibles (2900,00 € contre 88,24 % de 2900). **Ce ne sont pas deux calculs du même fait** : le **montant** vient de `#aufteilungJeBaustelle(...).leerstand.betrag` et couvre **LE MOIS** par imputation aux Baustellen (branche `anteil: 1` `logic.js` l. 825 quand aucune `Zuordnung` n'existe) ; le **pourcentage** vient de `#sollIstLeerstand` et décrit **AUJOURD'HUI** par capacité. La séparation est **délibérée et documentée** dans le code (`UnterkunftUebersicht.jsx` l. 99-103 : « deux chiffres d'argent pour la même vacance finiraient par diverger »). **Aucune double autorité, donc — mais un libellé (« UNBEWOHNT ») qui nomme l'occupation au-dessus d'un montant d'imputation.** Cette question de sens appartient à Proprietaire et se rejouera au **TEST 69**, avec des `Zuordnungen` réelles : c'est la seule configuration où les deux fenêtres peuvent être comparées à armes égales.
 ---
 
 ## TEST 68 — 22.08.2026 · où dort l'homme, et à quel chantier ce lit appartient
@@ -1926,7 +1926,7 @@ couvre, **au jour près**, et l'ancienne occupation **n'existe plus**.
 (`uhrzeit|kunde|anr|titles[d]`, qui **dessine** la carte) et le prédicat du
 geste (`uhrzeit|kunde|anr`). Elles ne sont **pas** le même fait aujourd'hui, et
 les rendre identiques changerait l'étendue de la suppression : **c'est une règle
-métier**, laissée à Wilfrid (`RETEST-QUEUE`, ligne `P2` du 22.08).
+métier**, laissée à Proprietaire (`RETEST-QUEUE`, ligne `P2` du 22.08).
 
 
 ---
@@ -2011,7 +2011,7 @@ montre —, plus l'**avis** « Unterkunft-Vertrag beendet » du dépôt.
  - écrivain unique : `fuhrparkRepository.fuehrerscheinSetzen(maId, daten)` — **il n'existe aucun effaceur** : une clé posée ne peut plus être retirée par l'application (constat, pas défaut ; c'est ce qui a laissé vivre les quatre orphelines)
  - interprète unique : `fuhrpark/logic.js#fuehrerscheinStatus(akte, now)` → `{status, label, farbe, fahrbereit, tage}` — **ne porte PAS `gueltigBis`**
  - consommateurs mesurés : `FuehrerscheinPanel` (tableau + compteur) · `ZuordnungKarte` (chip + options + refus) · `FahrzeugProtokollSheet` (ligne d'entrée + bouton) · `repository` ×3 (les trois portes) · `App.jsx` l.3449 (chip de l'assistant) · `fahrgemeinschaft/logic.js#fahrbereitAm` / `#fuehrerscheinPruefen` — **le seul consommateur qui juge le permis AU JOUR DU TRAJET** et non aujourd'hui (audit G04)
- - ⚠ **deux règles pour le même fait** : la Fahrgemeinschaft ne refuse que le périmé, le Fuhrpark refuse aussi l'absent. **Divergence NON tranchée** → `FRAGEN-WILFRID` `Q16` *(numérotée `Q10` jusqu'au 26.08, `n°340`)*.
+ - ⚠ **deux règles pour le même fait** : la Fahrgemeinschaft ne refuse que le périmé, le Fuhrpark refuse aussi l'absent. **Divergence NON tranchée** → `FRAGEN-PROPRIETAIRE` `Q16` *(numérotée `Q10` jusqu'au 26.08, `n°340`)*.
 
 ### Fait critique · « MITARBEITER NICHT PLANBAR » — 22.08.2026 (RETEST `P0`)
 

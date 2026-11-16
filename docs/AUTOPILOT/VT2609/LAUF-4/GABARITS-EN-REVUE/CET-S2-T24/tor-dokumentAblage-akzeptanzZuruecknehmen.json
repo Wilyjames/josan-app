@@ -1,0 +1,46 @@
+{
+  "familie": "tor-dokumentAblage-akzeptanzZuruecknehmen",
+  "schirm": "ln",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "dokumentAblage.akzeptanzZuruecknehmen"
+  ],
+  "schritte": [
+    {
+      "geh": "ln"
+    },
+    {
+      "klick": "ln.bereich-eingang",
+      "nav": true
+    },
+    {
+      "klick": "ln-volet-postfach",
+      "nav": true
+    },
+    {
+      "warte": "ln-postfach.sichten"
+    },
+    {
+      "klick": "ln-postfach.sicht-zeitraum",
+      "nav": true
+    },
+    {
+      "fuelle": "ln-postfach.suche",
+      "wert": "$eingabe.id"
+    },
+    {
+      "klick": "[data-anker=\"ln-postfach.zeile\"] [data-anker=\"ln-postfach.annahme-zurueck\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Même chemin d'accès que tor-dokumentAblage-akzeptieren / -korrekturAnfordern (vue ln, Bereich Eingang, onglet Postfach, vue « Nach Zeitraum » qui rend tous les dossiers, recherche par eingabe.id = wurzel du dossier : la ligne isolée est [data-anker=\"ln-postfach.zeile\"], LnPostfach.jsx:554-555, sans attribut d'id propre). Le bouton « ↺ Annahme zurücknehmen » (data-anker=\"ln-postfach.annahme-zurueck\", LnPostfach.jsx:703) n'est rendu que pour un dossier déjà accepté (d.kontrolle.stand === KONTROLLE_ANGENOMMEN) : onClick = annahmeZuruecknehmen(d) -> mitGrund('Annahme zurücknehmen', ...) = frage avec champ Grund Pflicht MEHRZEILIG (textarea.frage-voll) -> dokumentAblage.akzeptanzZuruecknehmen(d.dokumentId, {von: wer, grund}) (:502). Le grund du geste est celui saisi, tel quel. Si le dossier n'est pas accepté le bouton n'existe pas : échec franc, rien n'est écrit. DOUTE : si eingabe.id n'est pas la wurzel du dossier (version ultérieure) la recherche ne rend rien, même échec franc."
+}

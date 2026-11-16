@@ -1,3 +1,4 @@
+import "./_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  05.09.2026 · SZENARIO S20 — « DIE SCHICHT AUF DER MONATSGRENZE »
 //  (30.09 21:00 -> 01.10 05:00). LE BANC DES DEUX ROUGES REPARES,
@@ -46,7 +47,7 @@
 //  de sa DATE, entiere, jamais coupee » (dossier R01/A12, garde armee au
 //  banc modules/lohn/__tests__/agenten-axe-r01-a2-a11-a12-kette-des-euros
 //  ⑨ : « septembre n'en recoit pas la moitie »). Le bloc ③ MESURAIT donc
-//  sans trancher, et le rendu S20.fix.json portait la question a Wilfrid.
+//  sans trancher, et le rendu S20.fix.json portait la question a Proprietaire.
 //
 //  « Nuit du 30.09 21 h → 01.10 05 h (S20) : LA MAISON — une Schicht
 //  appartient entiere au mois de sa date, jamais coupee (R01/A12) ; le

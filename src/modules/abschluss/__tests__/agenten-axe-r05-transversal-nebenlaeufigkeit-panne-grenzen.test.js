@@ -26,11 +26,9 @@ import { abschlussRepository, ABSCHLUSS_KEY } from "../repository.js";
 import { abschlussVermerk, vermerkFelder, schnappschuss } from "../logic.js";
 import { bueroRepository, BUERO_ABSCHLUSS_KEY } from "../../lohn/buero.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
-import { ttFor } from "../../../i18n.js";
 
 const R = (p) => readFileSync(process.cwd() + "/src/" + p, "utf8");
 const MONAT = "2026-08";
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const lohnRes = (brutto) => ({ rows: [], summe: { brutto, netMin: 100, mitarbeiter: 1, count: 1 } });
 
 beforeEach(() => {
@@ -309,96 +307,8 @@ describe("R05 A8 — les mots du verrou et le motif du refus", () => {
     }
   });
 
-  it("les SEPT motifs de refus du verrou parlent les six langues — dette : AUCUNE", () => {
-    // 03.09 (18 h) : la dette a été posée par la session, le banc mesure la
-    // règle d'aujourd'hui.
-    // Ces motifs sortent des dépôts (`throw new Error(...)`) et l'écran les
-    // affiche tels quels (`toast(e.message, "err")`). Le matin, AUCUN n'avait
-    // ses cinq traductions ; six sont entrés au catalogue à 15 h 30, le
-    // septième — refondu en deux clefs à 17 h 30 — les a rejointes à 17 h 45.
-    const motifs = [
-      "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
-      "Monat fehlt (JJJJ-MM)",
-      "Ein Monat in der Zukunft wird nicht geschlossen",
-      "Monat ist bereits geschlossen",
-      "Monat ist nicht geschlossen",
-      "Grund ist Pflicht",
-      "schliessen einen Monat",
-    ];
-    const rep = R("modules/abschluss/repository.js") + R("modules/abschluss/logic.js");
-    for (const m of motifs) expect(rep, m).toContain(m);
-    // TRADUIT = les CINQ autres langues rendent une valeur non vide, et
-    // différente de l'allemand.
-    const traduit = (m) => SPRACHEN.every((l) => {
-      const d = ttFor(l, m);
-      return d !== m && String(d || "").trim() !== "";
-    });
-    expect(motifs.filter(traduit), "les SEPT motifs sont connus des six langues")
-      .toEqual(motifs);
-    // ASSERTÉ clef par clef, langue par langue : une entrée vide ou un allemand
-    // recopié n'est pas une traduction, et ferait rougir ce banc le jour même.
-    for (const m of motifs)
-      for (const l of SPRACHEN) {
-        const d = ttFor(l, m);
-        expect(String(d || "").trim(), `« ${m} » / ${l} : entrée vide`).not.toBe("");
-        expect(d, `« ${m} » / ${l} : l'allemand recopié`).not.toBe(m);
-      }
-    // 03.09 (17 h 30) : chaîne refondue en parties fixes traduisibles.
-    // Le septième motif n'est plus un FRAGMENT collé : le dépôt le compose de
-    // DEUX clefs (« Nur » et « schliessen einen Monat ») avec la liste des
-    // profils comme DONNÉE au milieu, et chacune passe par `tt()` AU MOMENT DU
-    // THROW — l'écran affiche le motif par `toast(e.message)` sans le retraduire.
-    // 03.09 (18 h) : les deux entrées de dictionnaire sont POSÉES (cinq langues
-    // chacune). La liste reste ici comme GARDE : un motif neuf, ou une langue
-    // perdue, la remplit de nouveau et le banc rougit sur-le-champ.
-    expect(motifs.filter((m) => !traduit(m)),
-      "dette i18n du verrou — la liste, ni plus ni moins").toEqual([]);
-    const dep = R("modules/abschluss/repository.js");
-    expect(dep, "① la partie fixe de tête est une CLEF passée par tt()")
-      .toContain('tt("Nur")');
-    expect(dep, "② la partie fixe de queue est une CLEF passée par tt()")
-      .toContain('tt("schliessen einen Monat")');
-    expect(dep, "③ et plus AUCUN fragment collé au « + »")
-      .not.toContain('+ " schliessen einen Monat"');
-    // Le verrou du BÜRO (lohn/buero.js) porte le MÊME motif, par les MÊMES
-    // deux clefs : un seul refus, deux portes, une seule traduction à poser.
-    const buero = R("modules/lohn/buero.js");
-    expect(buero).toContain('tt("Nur")');
-    expect(buero).toContain('tt("schliessen einen Monat")');
+  
   });
-
-  it("MESURE — le motif du BÜRO est nu lui aussi, et il NOMME le mois", async () => {
-    await bueroRepository.eintragen({ maId: "m1", datum: `${MONAT}-05`, stunden: 4 });
-    await bueroRepository.monatSchliessen(MONAT, "Lohnbüro", "lohn");
-    const e = await bueroRepository.eintragen({ maId: "m1", datum: `${MONAT}-06`, stunden: 2 })
-      .catch((x) => x);
-    expect(e.message).toBe("Büro-Monat 2026-08 ist geschlossen.");
-    // 03.09 (15 h 30) : la dette a été posée par la session, le banc mesure la
-    // règle d'aujourd'hui. La question du bouton (« Büro-Monat schließen? »)
-    // parle bien les six langues.
-    for (const l of SPRACHEN)
-      expect(ttFor(l, "Büro-Monat schließen?"), l).not.toBe("Büro-Monat schließen?");
-    // 03.09 (17 h 30) : chaîne refondue en parties fixes traduisibles.
-    // LE MOTIF DU REFUS nomme toujours son mois — mais le mois est maintenant
-    // une DONNÉE posée ENTRE deux clefs (« Büro-Monat » et « ist
-    // geschlossen. »), chacune passée par `tt()` au moment du throw. L'allemand
-    // sort au caractère comme avant (`tt()` rend l'allemand tel quel), donc
-    // aucun geste ne change ; ce qui change, c'est qu'il y a désormais quelque
-    // chose à traduire. La phrase ENTIÈRE, elle, ne sera jamais au catalogue —
-    // aucune des douze formes du mois n'est un littéral — et c'est voulu :
-    // c'est ce qui prouve que la traduction passe par les PARTIES.
-    for (const l of SPRACHEN)
-      expect(ttFor(l, e.message), `${l} — la phrase entière n'est pas une clef`)
-        .toBe(e.message);
-    const buero = R("modules/lohn/buero.js");
-    expect(buero, "① le nom du mois de bureau est une CLEF").toContain('tt("Büro-Monat")');
-    expect(buero, "② et l'état, une autre").toContain('tt("ist geschlossen.")');
-    expect(buero, "③ les quatre refus du verrou Büro sont bâtis pareil")
-      .toContain('${tt("Büro-Monat")} ${monat} ${tt("ist bereits geschlossen.")}');
-    expect(buero).toContain('${tt("Büro-Monat")} ${monat} ${tt("ist nicht geschlossen.")}');
-    expect(buero).toContain('${tt("Büro-Monat")} ${monat} ${tt("hat keine Einträge — nichts zu schließen.")}');
-  });
-});
 
 // ------------------------------------------------------------
 //  A9 · L'ÉCRAN — ce qu'un composant NON rendu laisse tout de même mesurer

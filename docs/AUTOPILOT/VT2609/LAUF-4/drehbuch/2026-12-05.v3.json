@@ -14,7 +14,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/0",
    "prosa": "Schicht M01 · VT2609-B05 Darmstadt · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M01 (Jonas Weber) sur VT2609-B05 Darmstadt, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M01 (Mitarbeiter 1) sur VT2609-B05 Darmstadt, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -25,7 +25,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Mitarbeiter 1"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -70,35 +72,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B05 Darmstadt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Jonas Weber"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -119,7 +93,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/1",
    "prosa": "Schicht M02 · VT2609-B05 Darmstadt · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2609-B05 Darmstadt, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M02 (Mitarbeiter 2) sur VT2609-B05 Darmstadt, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -130,7 +104,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B05 Darmstadt",
+    "maName": "Mitarbeiter 2"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -175,35 +151,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B05 Darmstadt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Emre Kaya"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -223,19 +171,21 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/2",
-   "prosa": "Schicht M03 · VT2609-B01 Frankfurt · 200 ARB · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M03 (Camille Perrin) sur VT2609-B01 Frankfurt, fonction 200 ARB, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "prosa": "Schicht M03 · VT2609-B01 Frankfurt · 200 HELFER · 06:00-18:00 · Samstag (kein SZ)",
+   "text": "L'Einsatzleitung planifie M03 (Mitarbeiter 3) sur VT2609-B01 Frankfurt, fonction 200 HELFER, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
    "eingabe": {
     "maId": "m03",
     "baustelle": "B01",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Mitarbeiter 3"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -280,35 +230,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B01 Frankfurt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Camille Perrin"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -329,7 +251,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/3",
    "prosa": "Schicht M04 · VT2609-B07 Kaiserslautern · 425 WS HFE · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M04 (Oliver Grant) sur VT2609-B07 Kaiserslautern, fonction 425 WS HFE, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M04 (Mitarbeiter 4) sur VT2609-B07 Kaiserslautern, fonction 425 WS HFE, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -340,7 +262,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B07 Kaiserslautern",
+    "maName": "Mitarbeiter 4"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -385,35 +309,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B07 Kaiserslautern"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Oliver Grant"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -434,7 +330,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/4",
    "prosa": "Schicht M05 · VT2609-B01 Frankfurt · 275 MO LF · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M05 (Lukas Brandt) sur VT2609-B01 Frankfurt, fonction 275 MO LF, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M05 (Mitarbeiter 5) sur VT2609-B01 Frankfurt, fonction 275 MO LF, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -445,7 +341,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B01 Frankfurt",
+    "maName": "Mitarbeiter 5"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -490,35 +388,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B01 Frankfurt"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Lukas Brandt"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -539,7 +409,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/5",
    "prosa": "Schicht M06 · VT2609-B02 Mannheim · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M06 (Andrei Popescu) sur VT2609-B02 Mannheim, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M06 (Mitarbeiter 6) sur VT2609-B02 Mannheim, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -550,7 +420,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Mitarbeiter 6"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -595,35 +467,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B02 Mannheim"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Andrei Popescu"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -644,7 +488,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/6",
    "prosa": "Schicht M07 · VT2609-B06 Nürnberg · 300 SAS · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M07 (Kamil Nowak) sur VT2609-B06 Nürnberg, fonction 300 SAS, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M07 (Mitarbeiter 7) sur VT2609-B06 Nürnberg, fonction 300 SAS, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -655,7 +499,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Mitarbeiter 7"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -700,35 +546,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B06 Nürnberg"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Kamil Nowak"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -749,7 +567,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/7",
    "prosa": "Schicht M08 · VT2609-B03 Karlsruhe · 275 MO LF · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M08 (Léa Martin) sur VT2609-B03 Karlsruhe, fonction 275 MO LF, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M08 (Mitarbeiter 8) sur VT2609-B03 Karlsruhe, fonction 275 MO LF, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -760,7 +578,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Mitarbeiter 8"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -805,35 +625,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B03 Karlsruhe"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Léa Martin"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -854,7 +646,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/8",
    "prosa": "Schicht M09 · VT2609-B02 Mannheim · 225 ARB W · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M09 (Mehmet Yıldız) sur VT2609-B02 Mannheim, fonction 225 ARB W, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M09 (Mitarbeiter 9) sur VT2609-B02 Mannheim, fonction 225 ARB W, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -865,7 +657,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B02 Mannheim",
+    "maName": "Mitarbeiter 9"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -910,35 +704,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B02 Mannheim"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Mehmet Yıldız"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -958,19 +724,21 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/9",
-   "prosa": "Schicht M10 · VT2609-B03 Karlsruhe · 200 ARB · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M10 (Tobias Reim) sur VT2609-B03 Karlsruhe, fonction 200 ARB, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "prosa": "Schicht M10 · VT2609-B03 Karlsruhe · 200 HELFER · 06:00-18:00 · Samstag (kein SZ)",
+   "text": "L'Einsatzleitung planifie M10 (Mitarbeiter 10) sur VT2609-B03 Karlsruhe, fonction 200 HELFER, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
    "eingabe": {
     "maId": "m10",
     "baustelle": "B03",
-    "funktion": "200 ARB",
+    "funktion": "200 HELFER",
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Mitarbeiter 10"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1015,35 +783,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B03 Karlsruhe"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Tobias Reim"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1064,7 +804,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/10",
    "prosa": "Schicht M11 · VT2609-B03 Karlsruhe · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M11 (Sarah Collins) sur VT2609-B03 Karlsruhe, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M11 (Mitarbeiter 11) sur VT2609-B03 Karlsruhe, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -1075,7 +815,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B03 Karlsruhe",
+    "maName": "Mitarbeiter 11"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1120,35 +862,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B03 Karlsruhe"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Sarah Collins"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1169,7 +883,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/11",
    "prosa": "Schicht M12 · VT2609-B04 Saarbrücken · 225 ARB W · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M12 (Ioana Dumitru) sur VT2609-B04 Saarbrücken, fonction 225 ARB W, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M12 (Mitarbeiter 12) sur VT2609-B04 Saarbrücken, fonction 225 ARB W, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -1180,7 +894,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Mitarbeiter 12"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1225,35 +941,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B04 Saarbrücken"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Ioana Dumitru"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1274,7 +962,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/12",
    "prosa": "Schicht M13 · VT2609-B04 Saarbrücken · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M13 (Piotr Zieliński) sur VT2609-B04 Saarbrücken, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M13 (Mitarbeiter 13) sur VT2609-B04 Saarbrücken, fonction 250 BAE, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -1285,7 +973,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B04 Saarbrücken",
+    "maName": "Mitarbeiter 13"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1330,35 +1020,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B04 Saarbrücken"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Piotr Zieliński"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1472,7 +1134,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/13",
    "prosa": "Schicht M14 · VT2609-B06 Nürnberg · 100 SI · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M14 (Stefan Huber) sur VT2609-B06 Nürnberg, fonction 100 SI, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M14 (Mitarbeiter 14) sur VT2609-B06 Nürnberg, fonction 100 SI, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -1483,7 +1145,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Mitarbeiter 14"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1528,35 +1192,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B06 Nürnberg"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Stefan Huber"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -1585,7 +1221,11 @@
     "nr": 30,
     "maId": "m09",
     "baustelle": "B02",
-    "fall": "confirmed shift obligatoire → refus"
+    "fall": "confirmed shift obligatoire → refus",
+    "ecranBaustelle": "VT2609-B02 Mannheim",
+    "ecranDatum": "2026-12-05",
+    "startAdresse": "Bahnhofstraße 1, 68161 Mannheim",
+    "zielAdresse": "Bahnhofstraße 1, 68161 Mannheim"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1615,41 +1255,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ],
-    "schritte": [
-     {
-      "geh": "ma:antr"
-     },
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs-weiter",
-      "nav": true
-     },
-     {
-      "klick": ".kfs .btn-prim:not(.kfs-weiter)"
-     }
-    ]
+    "schirm": "ma:antr"
    },
    "banc": {
     "spielbar": true
@@ -1762,7 +1368,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-05/einsatzleiter/14",
    "prosa": "Schicht M15 · VT2609-B06 Nürnberg · 150 SA · 06:00-18:00 · Samstag (kein SZ)",
-   "text": "L'Einsatzleitung planifie M15 (Burak Şahin) sur VT2609-B06 Nürnberg, fonction 150 SA, de 06:00 à 18:00 (Samstag (kein SZ))",
+   "text": "L'Einsatzleitung planifie M15 (Mitarbeiter 15) sur VT2609-B06 Nürnberg, fonction 150 SA, de 06:00 à 18:00 (Samstag (kein SZ))",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
    "torOrt": "src/data/repositories/planung.js:836",
    "knopf": "src/legacy/App.jsx:6777 « ＋ Baustelle » puis src/legacy/App.jsx:10644 « + Mitarbeiter » (Wochenplan)",
@@ -1773,7 +1379,9 @@
     "von": "06:00",
     "bis": "18:00",
     "datum": "2026-12-05",
-    "fall": "Samstag (kein SZ)"
+    "fall": "Samstag (kein SZ)",
+    "baustelleName": "VT2609-B06 Nürnberg",
+    "maName": "Mitarbeiter 15"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1818,35 +1426,7 @@
    ],
    "rezept": {
     "familie": "rz-el-schicht",
-    "anker": [
-     "wochenplan.besetzung"
-    ],
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": ".wm-zelle.wm-neu.today .wm-slot"
-     },
-     {
-      "fuelle": ".k2-name",
-      "wert": "VT2609-B06 Nürnberg"
-     },
-     {
-      "fuelle": "kasten-uhrzeit",
-      "wert": "06:00-18:00"
-     },
-     {
-      "klick": ".k2-day .btn-addp"
-     },
-     {
-      "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
-      "text": "$eingabe.funktion"
-     },
-     {
-      "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
-      "wert": "Burak Şahin"
-     }
-    ],
-    "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
+    "schirm": "plan"
    },
    "banc": {
     "spielbar": true
@@ -4299,7 +3879,11 @@
     "baustelle": "B06",
     "betrag": 500,
     "fall": "OCR correct",
-    "schicht": "06:00-18:00"
+    "schicht": "06:00-18:00",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-05",
+    "startAdresse": "Bahnhofstraße 1, 90443 Nürnberg",
+    "zielAdresse": "Bahnhofstraße 1, 90443 Nürnberg"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4341,38 +3925,7 @@
    ],
    "rezept": {
     "familie": "rz-ma-kraftstoff-anfrage",
-    "anker": [
-     "kraftstoff.meine-anfragen"
-    ],
-    "schirm": "ma-tab:antr",
-    "schritte": [
-     {
-      "klick": "ma-antrag-kraftstoff",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.motiv-schicht"
-     },
-     {
-      "klick": "kraftstoff.schicht-heute-uebernehmen"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": ".kfs-weiter"
-     },
-     {
-      "klick": "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
-     }
-    ],
-    "notiz": "Les étapes ② à ④ du stepper (Start, Umwege, Fahrzeug) partent des valeurs du brouillon et du monde ; un champ encore vide arrête « Weiter » et le dit."
+    "schirm": "ma:antr"
    },
    "nach": [
     "2026-12-05|mitarbeiter|schicht-bestaetigen|M15#v3"
@@ -6830,7 +6383,10 @@
     "nr": 24,
     "maId": "m15",
     "betrag": 500,
-    "notiz": "geprüft, Schicht bestätigt"
+    "notiz": "geprüft, Schicht bestätigt",
+    "ecranBaustelle": "VT2609-B06 Nürnberg",
+    "ecranDatum": "2026-12-05",
+    "betragFreigegeben": 500
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6879,27 +6435,7 @@
    ],
    "rezept": {
     "familie": "rz-ks-freigabe",
-    "anker": [
-     "kraftstoff.reiter-anfragen"
-    ],
-    "schirm": "fuel › Anfragen",
-    "schritte": [
-     {
-      "klick": "kraftstoff.leitstand",
-      "nav": true
-     },
-     {
-      "klick": "kraftstoff.anfrage.annehmen",
-      "nav": true
-     },
-     {
-      "fuelle": ".kf-lt-form textarea.inp.ta",
-      "wert": "$eingabe.notiz"
-     },
-     {
-      "klick": ".kf-lt-form .bst-ok"
-     }
-    ]
+    "schirm": "fuel"
    },
    "nach": [
     "2026-12-05|mitarbeiter|kraftstoff-anfrage|nr24#v3"
@@ -7755,7 +7291,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "uw-r1",
+     "anker": "ln-unterwegs-kopie",
      "ankerArt": "be"
     }
    ],
@@ -7801,7 +7337,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "uw-r2",
+     "anker": "ln-unterwegs-gelesen-am",
      "ankerArt": "be"
     }
    ],
@@ -7847,7 +7383,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "uw-r3",
+     "anker": "ln-unterwegs-geste",
      "ankerArt": "be"
     }
    ],
@@ -7893,7 +7429,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "uw-r4",
+     "anker": "ln-unterwegs-bestaetigt",
      "ankerArt": "be"
     }
    ],
@@ -7939,7 +7475,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "uw-r5",
+     "anker": "ln-unterwegs-reexamen",
      "ankerArt": "be"
     }
    ],
@@ -7985,8 +7521,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "uw-r6",
-     "ankerArt": "be"
+     "anker": "ln-unterwegs-papierkorb",
+     "ankerArt": "be",
+     "ankerQuelle": "src/components/UnterwegsLeiste.jsx:324"
     }
    ],
    "kontrollen": [],
@@ -7999,7 +7536,10 @@
    "ecran": {
     "spielbar": true
    },
-   "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme."
+   "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme.",
+   "ankerProsa": [
+    "uw-r6"
+   ]
   },
   {
    "id": "2026-12-05|statistiker|jalon-orakel-0512|B05-B07#v3",
@@ -8128,7 +7668,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8210,7 +7750,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8292,7 +7832,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8374,7 +7914,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8456,7 +7996,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8538,7 +8078,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8620,7 +8160,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8702,7 +8242,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8784,7 +8324,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8866,7 +8406,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -8948,7 +8488,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9030,7 +8570,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9112,7 +8652,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9194,7 +8734,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],
@@ -9276,7 +8816,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:plan",
-     "anker": "mitarbeiter-anwesenheit",
+     "anker": "ma-anwesenheit-",
      "ankerArt": "be"
     }
    ],

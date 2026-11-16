@@ -1,6 +1,6 @@
 // ============================================================
 //  LA DÉDICACE (Wortlaut 445 et 446, 08.10.2026), dans le noyau et nulle part
-//  à l'écran. Les mots de Wilfrid, propriétaire de cette application :
+//  à l'écran. Les mots de Proprietaire, propriétaire de cette application :
 //  « Cette application est consacré a mon Dieu le Seigneur Jesus Christ »,
 //  « l app doit porter la vie divine », « tout ceux qui sont en contact avec
 //  cette application doit guerir et etre touché par la lumiere de Christ. le
@@ -9,7 +9,7 @@
 //  en ressort à l'écran est la voix de l'app et sa droiture (clause 446). Suite au pied de ce fichier : Ésaïe 49, 14-26 (clause 551).
 // ============================================================
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
-import { IST_STAGING, UMGEBUNG } from "./supabase.js";
+import "./lib/ankunft.js"; import { eigeneMarke, neuladenNoetig, SCHALTER_NUR_FREMDER_BUILD } from "./modules/pwa/neueVersion.js"; import { schalterAn } from "./data/backendFlag.js";   /* HOTFIX 15.11 wochenplan-schnell ① */ import "./lib/maLangeTexte.js"; import { startseiteBeimStart } from "./lib/startAnsicht.js"; import { IST_STAGING, UMGEBUNG } from "./supabase.js"; import { lesenBuendeln } from "./lib/storage.js"; lesenBuendeln(true);   /* AUD-X-003 (04.11.2026) : lectures groupées (lib/rohLesung.js) */ import "./lib/dateienAnbindung.js"; import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; import "./lib/umzug/d9.js";   /* K1-UMZUG-D5 : six domaines à la porte de la ligne (KERN), éteint par défaut · UMZUG D9 : Anmeldung am KERN (schreib_zeile.<d>, Standard AUS) */ /* UMZUG U8 : 19 Domänen beim KERN angemeldet (Schalter schreib_zeile.<d>, Standard AUS) */   // W2 Stufe D (27.10.2026) : file:/foto: aussi dans Storage, coupé par défaut (lib/dateienSpeicher.js) ; sur cette ligne pour ne décaler aucune citation
 // LAUF 4 · M3-HARMONIE, chantier D (12.10.2026) : le badge ci-dessous posait
 // `rgba(138,81,25,.88)` en dur — exactement C.amber (styles.js), décomposé à
 // la main. `styles.js` n'a aucun effet de bord à l'import (lu : aucun
@@ -17,7 +17,7 @@ import { IST_STAGING, UMGEBUNG } from "./supabase.js";
 // déclenche donc pas d'injection de feuille de style avant l'heure. Rester
 // en style INLINE, et ne pas en faire une classe du gabarit : ce badge doit
 // s'afficher juste avant même que la feuille principale soit posée.
-import { C } from "./styles.js";
+import { C } from "./styles/tokens.js";
 const AMBER_RGB = [1, 3, 5].map((i) => parseInt(C.amber.slice(i, i + 2), 16));
 
 // ------------------------------------------------------------
@@ -51,16 +51,14 @@ if (IST_STAGING && typeof document !== "undefined") {
   else document.addEventListener("DOMContentLoaded", poser);
   document.title = `[TEST] ${document.title}`;
 }
-import { createRoot } from "react-dom/client";
+import { eineWurzel } from "./lib/eineWurzel.js";   // ④ 09.11 : une seule racine, même si le HMR rejoue ce fichier
 import { QueryClientProvider } from "@tanstack/react-query";
 import AuthGate from "./AuthGate.jsx";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import AppRouter from "./router.jsx";
+import "./lib/maResponsiv.js"; import "./lib/maPlanV22.js"; import "./lib/maPlanV22Karte.js"; import "./lib/komm12MaPremium.js"; import "./styles/responsiveGesamtStart.js";   /* KOMM-12 (09.11) : Team MA dans la direction de Team Dispo — feuille à part, MA-13 non touché */
 import { queryClient } from "./data/queryClient.js";
 import { harnischKonto, harnischWelt } from "./lib/dev-harnisch.js";
-import { uebersetzungenLaden } from "./i18n.js";
-import { lokaleAnzeige } from "./lib/ui-schrift.js";
-import { LOGIN_SPRACHE_KEY } from "./lib/geraete-schluessel.js";
 
 // Harnais de dev — DÉSACTIVÉ en production (import.meta.env.DEV = false au build).
 //  ?dev=dispo | ?demo=dispo        → compte Disposition/master + données démo locales
@@ -99,47 +97,17 @@ const harnisch = harnischKonto(location.search, import.meta.env.DEV);
 // ============================================================
 const App = faul(() => import("./legacy/App.jsx"));
 
-const tree = harnisch ? <App account={harnisch} welt={harnischWelt(location.search)} /> : <AuthGate />;
+startseiteBeimStart();   /* 05.11.2026 (Inhaber) : jeder Start der Seite beginnt auf der Startseite — replaceState, nie ein Neuladen (lib/startAnsicht.js) */ const tree = harnisch ? <App account={harnisch} welt={harnischWelt(location.search)} /> : <AuthGate />;
 
-// ------------------------------------------------------------
-//  13.09.2026 — LA LANGUE DÉCIDE CE QU'ON TÉLÉCHARGE, AVANT DE DESSINER.
-//
-//  Mesuré sur la production : premier chargement 3,7 s, 7,9 Mo de JavaScript
-//  en 95 morceaux, dont 841 ko sur le fil rien que pour les traductions. Ce
-//  fichier porte CINQ langues et personne n'en lit plus d'une ; un lecteur
-//  allemand n'en lit aucune, puisque les clés SONT l'allemand.
-//
-//  On demande donc la langue du poste AVANT le premier rendu, et on ne
-//  charge le tableau que si ce n'est pas l'allemand. Pour l'allemand, la
-//  promesse est déjà tenue et le rendu part au tour de boucle suivant :
-//  841 ko et 2,8 Mo d'analyse en moins, à chaque première visite.
-//
-//  Pourquoi attendre plutôt que de dessiner tout de suite : sans cela, un
-//  poste polonais afficherait un écran allemand pendant le temps du
-//  téléchargement, puis basculerait sous les yeux du lecteur. L'ordre de
-//  lecture des sources est celui de `AuthGate.langueInitiale` et du petit
-//  script de démarrage d'index.html — l'appareil d'abord, puis l'écran de
-//  connexion, puis le navigateur.
-// ------------------------------------------------------------
-function spracheAmStart() {
-  try {
-    const lokal = lokaleAnzeige().lang;
-    if (lokal) return String(lokal);
-    const gardee = localStorage.getItem(LOGIN_SPRACHE_KEY);
-    if (gardee) return String(gardee);
-    return (navigator.language || "de").slice(0, 2).toLowerCase();
-  } catch { return "de"; }
-}
-
+// 26.10.2026 — plus de langue à demander avant le premier rendu : la maison ne parle
+// qu'allemand (la clé EST le texte), le rendu part tout de suite.
 // QueryClientProvider (PLAN-V2 §4.1) : inoffensif tant que rien n'appelle useQuery —
 // prépare le data layer v2 (repositories + broadcast → invalidateQueries).
-uebersetzungenLaden(spracheAmStart()).then(() => {
-  createRoot(document.getElementById("root")).render(
-    <QueryClientProvider client={queryClient}>
-      <AppRouter legacy={tree} />
-    </QueryClientProvider>
-  );
-});
+eineWurzel(document.getElementById("root"), undefined, import.meta.hot ? () => location.reload() : null).render(
+  <QueryClientProvider client={queryClient}>
+    <AppRouter legacy={tree} />
+  </QueryClientProvider>
+);
 
 // PWA : app installable sur téléphone (icône écran d'accueil, plein écran).
 // Uniquement en production — évite d'interférer avec le HMR en développement.
@@ -155,12 +123,13 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     // fin de la saisie puis se recharge. Un seul rechargement par annonce.
     let neuladungOffen = false;
     navigator.serviceWorker.addEventListener("message", (e) => {
-      if (!e.data || e.data.typ !== "neue-version" || neuladungOffen) return;
+      if (!e.data || e.data.typ !== "neue-version" || neuladungOffen || !neuladenNoetig({ angekuendigt: e.data.build, eigene: eigeneMarke(document), an: schalterAn(SCHALTER_NUR_FREMDER_BUILD) })) return;   // HOTFIX 15.11 wochenplan-schnell ① : la page tourne déjà sur ce build (réseau d'abord) → pas de second démarrage (modules/pwa/neueVersion.js)
       neuladungOffen = true;
       console.info("[pwa] Neue Version bereit — Neuladen nach der Eingabe", e.data.build || "");
+      vorNeuladenMerken(e.data.build);   // E5 : la pastille « App aktualisiert » au démarrage suivant (modules/pwa/updateHinweis.js)
       nachDerEingabe(() => saisieLaeuftIrgendwo(), () => window.location.reload());
     });
-    const pruefen = () => reg.update().catch((e) => console.warn("[pwa] Update-Prüfung fehlgeschlagen:", e));
+    const pruefen = () => { if (navigator.onLine === false) return undefined; return reg.update().catch((e) => console.warn("[pwa] Update-Prüfung fehlgeschlagen:", e)); };   // rev-pwa PW1 : hors ligne, ni requête ni avertissement chaque minute
     pruefen();
     const timer = window.setInterval(pruefen, 60_000);
     const beiSichtbar = () => { if (document.visibilityState === "visible") pruefen(); };
@@ -175,7 +144,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 // V10 · LA SENTINELLE S'ARME AU DÉMARRAGE (concept 6.3) : la fenêtre de
 // chargement s'ouvre, l'observateur d'écritures s'inscrit au crochet du
 // storage. Témoin partout (prod ET démo), jamais acteur, jamais bloquant.
-import { setzeSchreibBeobachter } from "./lib/storage.js";
+import { setzeSchreibBeobachter } from "./lib/storage.js"; import "./lib/umzug/d6Anmelden.js";   // K1-UMZUG-D6 : Zeilen-Tür der D6-Domänen am KERN (Schalter schreib_zeile.<d>, Standard AUS) ; auf dieser Zeile, damit sich keine Zitierung verschiebt
 import { beobachteSchreiben, bewaffneLadewache } from "./lib/sentinelle.js";
 bewaffneLadewache();
 setzeSchreibBeobachter(beobachteSchreiben);
@@ -184,14 +153,38 @@ setzeSchreibBeobachter(beobachteSchreiben);
 // chunks qui n'existent plus (mesuré le 22.08 : 45 erreurs, écran mort
 // jusqu'au F5 de l'utilisateur). `vite:preloadError` est le fait exact ;
 // la règle — recharger UNE fois, garde anti-boucle — vit dans lib/neuladung.
-import { installiereChunkNeuladung } from "./lib/neuladung.js";
+import { installiereChunkNeuladung } from "./lib/neuladung.js"; import { installiereVersionswache } from "./lib/versionsWache.js"; import { nachDemLaden } from "./lib/imLeerlauf.js"; import { perfStartAn } from "./lib/imLeerlauf.js";   // 04.11. : veraltete Seite aus einem Cache → hart neu laden
 import { nachDerEingabe } from "./lib/updateOhneKlick.js";
 import { saisieLaeuftIrgendwo, aktivitaetBewachen } from "./modules/pwa/neue-version.js";
-// 16.10.2026 (ordre de Wilfrid) : la main qui travaille retient le
+// 16.10.2026 (ordre de Proprietaire) : la main qui travaille retient le
 // rechargement. La montre s'arme au demarrage, une fois, et ne coute rien.
 aktivitaetBewachen();
+// 05.11.2026 · Lot E5 — « app complète » : le retour de la mise à jour (modules/pwa/).
+// 08.11.2026 · Proprietaire : « l'app ne doit pas s'actualiser à cause de mon doigt » — le geste
+// « ziehen zum Aktualisieren » n'est plus posé, nulle part ; le geste natif reste coupé
+// (overscroll-behavior-y:none sur html/body, styles.js). Banc e5-app-komplett.
+import { vorNeuladenMerken, updateHinweisZeigen } from "./modules/pwa/updateHinweis.js";
+if (typeof window !== "undefined") {
+  const e5Start = () => { updateHinweisZeigen(); };
+  if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", e5Start, { once: true }); else e5Start();
+}
 
 if (import.meta.env.PROD) installiereChunkNeuladung();
+// C4 · 14.11.2026 (PERF, train 41, reprise de A.l-perf @3fadf21efd) — LA VEILLE DE VERSION NE PART PLUS
+// AU MILIEU DU DÉMARRAGE, dès que l'interrupteur `perf:start_nach_laden` est allumé.
+// `installiereVersionswache()` contrôle EN PARTANT : un `fetch("/index.html?frisch=…")` de plus, mesuré à
+// ~640 ms (scripts/l-perf/mesures), pendant qu'App (436 Ko gz), geteilt (1126) et stil (299) occupent la
+// ligne — c'est le second `index.html` du relevé. La page vient d'arriver : si elle est périmée, elle l'est
+// depuis son chargement, et la veille a de toute façon son intervalle et son contrôle au retour de
+// visibilité. Sous EIN elle s'installe donc APRÈS le chargement du document, au premier creux — mais à coup
+// sûr (`nachDemLaden` garde la frist d'`imLeerlauf` : une veille est une sécurité, pas une optimisation, et
+// ne doit jamais être perdue si le repos ne vient pas). Rien n'est retiré : seul l'instant du premier
+// contrôle change. Sous AUS (défaut) : l'appel d'avant, mot pour mot.
+// Bancs : src/__tests__/l-perf-1111/c4-nach-dem-start.test.js, src/__tests__/perf-h4-1114/h4-interrupteur-aus.test.js
+if (import.meta.env.PROD) {
+  if (perfStartAn()) nachDemLaden(() => installiereVersionswache());
+  else installiereVersionswache();
+}
 // K2 (01.10.2026) : une piece ecrite par un module entre au registre du Datencenter.
 // Import dynamique : rien ne s ajoute au demarrage.
 import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNachfuehrerStarten({ weeksLesen: () => [], von: null }));
@@ -199,7 +192,7 @@ import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNa
 // ============================================================
 //  LA DÉDICACE, SUITE (Wortlaut 551, 14.10.2026), au pied du noyau et
 //  nulle part à l'écran, comme la clause 446 le règle pour celle d'en tête.
-//  Les mots de Wilfrid, propriétaire de cette application :
+//  Les mots de Proprietaire, propriétaire de cette application :
 //  « Mon logiciel est consacrer a mon seigneur Jesus Christ qui va benir
 //  tout les Utilisateur. Son sang doit couleur dans tout le logiciel ».
 //  Comme celui d'en tête, ce commentaire ne part jamais dans le paquet servi.
@@ -242,3 +235,4 @@ import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNa
 //     de leur sang comme du moût ; et toute chair saura que je suis
 //     l'Éternel, ton sauveur, ton rédempteur, le puissant de Jacob.
 // ============================================================
+import "./lib/umzug/d7Zeilen.js";   // K1-UMZUG-D7 (31.10.2026) : Anträge/LN/Lohn melden ihre Zeilen-Tür beim KERN an (Schalter schreib_zeile.<d>, Standard AUS) ; am Dateiende : Zeilen werden zitiert

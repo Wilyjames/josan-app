@@ -164,7 +164,7 @@ const MAPPING_FWD = Object.freeze({
   "225": K("Keine Weichen-Variante auf dem FWD-Vordruck"),
   "250": S("M"),
   "275": K("FWD kennt nur „W = AWS-Monteur“ — das ist kein Lokführer"),
-  "300": S("O"),   // 14.10.2026, Wilfrid : « SAS = Schaltantragsteller » — « O » ist auf dem FWD genau das
+  "300": S("O"),   // 14.10.2026, Proprietaire : « SAS = Schaltantragsteller » — « O » ist auf dem FWD genau das
   "325": S("K"),
   "350": U("L", "FWD sagt „Hilfsposten“, ohne Bahnübergang — nicht belegt"),
   "375": U("G", "FWD sagt „Helfer im Bahnbetrieb“; InfraGO setzt dafür „F“ — zwei Kandidaten"),
@@ -208,7 +208,7 @@ const VERBOT_300_FWD = Object.freeze({
   grund: "„O“ bedeutet auf dem FWD-Vordruck „Schaltantragsteller“. Für 300 SAS wäre das eine falsche Berufsangabe gegenüber dem Auftraggeber.",
 });
 
-// 14.10.2026, Wilfrid : « SAS = Schaltantragsteller ». L'interdit du « O » sur
+// 14.10.2026, Proprietaire : « SAS = Schaltantragsteller ». L'interdit du « O » sur
 // FWD et FSG reposait sur le contraire ; il tombe. La porte (`ROLLEN_VERBOTEN`)
 // reste, vide, pour le jour où un autre contresens devra être tenu.
 void VERBOT_300_FWD;
@@ -225,7 +225,33 @@ export const KUNDEN_REFUS = {
   code_unbekannt: "Kein anerkannter Code für dieses Muster",
   kein_funktionscode: "Diese Funktion trägt keinen Code des Katalogs",
   name_doppelt: "Diesen Kunden gibt es in den Stammdaten schon",
+  uez_schwelle_ungueltig: "Die ÜZ-Schwelle ist eine Stundenzahl zwischen 0 und 24",
 };
+
+// ------------------------------------------------------------
+//  LN-ZUSCHLAG (Inhaber-Entscheid 30.10.2026, über Deploy) — DIE ÜZ-SCHWELLE
+//  DES LEISTUNGSNACHWEISES, JE KUNDE.
+//
+//  Die LNW-InfraGO-Vorbereitung füllt ÜZ mit den Nettostunden einer Schicht
+//  über dieser Schwelle. Standard 8 h; am Kunden einstellbar (`lnwUezAb`).
+//  Eine LN-REGEL: sie ist von der ÜZ-Regel der Lohnabrechnung getrennt und
+//  ändert nichts an ihr. Nicht gesetzt = der Standard, und die Fiche trägt
+//  dann kein Feld (bestehende Fiches bleiben Wort für Wort, wie sie waren).
+// ------------------------------------------------------------
+export const LNW_UEZ_AB_STANDARD = 8;
+/** Die Schwelle als Zahl, oder `null` (nicht gesetzt). « 9,5 » = 9.5. Was
+ *  keine Stundenzahl zwischen 0 und 24 ist, ergibt `NaN` (Refus beim Setzen). */
+export function normUezAb(v) {
+  if (v == null || txt(v) === "") return null;
+  const n = Number(txt(v).replace(",", "."));
+  return Number.isFinite(n) && n >= 0 && n <= 24 ? n : NaN;
+}
+/** Die Schwelle, die für diesen Kunden gilt: seine eigene, sonst 8 h. */
+export function lnwUezAbFuer(kunde) {
+  const n = normUezAb(kunde && kunde.lnwUezAb);
+  return n == null || Number.isNaN(n) ? LNW_UEZ_AB_STANDARD : n;
+}
+const uezFeld = (k) => { const n = normUezAb(k && k.lnwUezAb); return n == null || Number.isNaN(n) ? {} : { lnwUezAb: n }; };
 
 export const refusKunde = (code, extra) => ({
   code, text: KUNDEN_REFUS[code] || KUNDEN_REFUS.kein_kunde, ...(extra || {}),
@@ -269,7 +295,8 @@ export function normKunde(k) {
     periodizitaet: PERIODIZITAETEN.includes(per) ? per : null,
     ausfallRegel: AUSFALL_REGELN.includes(aus) ? aus : null,
     ausfallHinweis: txt(k.ausfallHinweis) || null,
-    rollenCodes: normRollenCodes(k.rollenCodes),
+    rollenCodes: normRollenCodes(k.rollenCodes), lnwMitIstzeiten: k.lnwMitIstzeiten === true, // 26.10.2026 : le LN suit le Wochenplan ; l'Ist seulement sur ce réglage
+    ...uezFeld(k), // LN-ZUSCHLAG 30.10.2026 : la ÜZ-Schwelle du LN, seulement si elle est posée
     bemerkung: txt(k.bemerkung) || null,
   };
 }
@@ -301,7 +328,8 @@ export function normKundenStamm(liste) {
       periodizitaet: txt(k.periodizitaet),
       ausfallRegel: txt(k.ausfallRegel),
       ausfallHinweis: txt(k.ausfallHinweis),
-      rollenCodes: normRollenCodes(k.rollenCodes),
+      rollenCodes: normRollenCodes(k.rollenCodes), lnwMitIstzeiten: k.lnwMitIstzeiten === true,
+      ...uezFeld(k),
       bemerkung: txt(k.bemerkung),
     });
   }
@@ -340,7 +368,7 @@ export function kundeFuer(sd, name) {
  *   · `refus` — nommé, jamais un `false` nu.
  */
 /**
- *  Wortlaut 257 (30.09.2026, Wilfrid) : « pour le type des leistungsnachweis .. quand
+ *  Wortlaut 257 (30.09.2026, Proprietaire) : « pour le type des leistungsnachweis .. quand
  *  c est infrago c est infrago leistungsnachweis , quand c est fwd c est fwd
  *  leistungsnachweis....quand c est fsg c est fasg leistungsnachweis.. pour le reste
  *  on doit pouvoir choisir entre 3 pour l instant ».
@@ -523,14 +551,44 @@ export const AUSFALL_ART_LABEL = {
   [AUSFALL_STORNIERT]: "Storniert",
 };
 
-/** La NATURE d'une journée, lue du statut de la Schicht tel que le plan
- *  l'écrit (`lib/lohn.js#statusWirkung` connaît les mêmes quatre chaînes). */
+/**
+ *  La NATURE d'une journée, lue du statut de la Schicht tel que le plan
+ *  l'écrit — ET LUE COMME LA PAIE LA LIT.
+ *
+ *  l-revue-b (11.11.2026) · n°46. Cette fonction comparait QUATRE chaînes,
+ *  caractère pour caractère, et promettait ici même que
+ *  `lib/lohn.js#statusWirkung` « connaît les mêmes quatre chaînes ». Il en
+ *  connaît CINQ, et il les lit PLIÉES (`statusSchluessel` : minuscules,
+ *  espaces repliés) — avec en tête de branche l'avertissement écrit :
+ *  « “Ausfallschicht nicht bezahlt” est la graphie des classeurs ; `excel.js`
+ *  la traduit à l'import, mais une donnée entrée par une AUTRE PORTE ne passe
+ *  pas par là, et “nicht bezahlt” ne doit JAMAIS tomber dans la branche
+ *  “bezahlt” ni dans la branche finale qui paie. »
+ *
+ *  Mesuré : « Ausfallschicht nicht bezahlt », « ausfallschicht unbezahlt »,
+ *  « Ausfallschicht  bezahlt » et « storniert » rendaient `regulaer`, donc
+ *  `zeiten: "echt"` — la même Schicht n'était pas payée au salarié et partait
+ *  au donneur d'ordre comme une journée prestée, avec ses heures. Le concept :
+ *  « jours annulés jamais convertis en heures prestées ».
+ *
+ *  POURQUOI LA RÈGLE EST RECOPIÉE, ET COMMENT ELLE NE DÉRIVE PLUS : ce fichier
+ *  est PUR et n'importe aucun module métier hors `funktionen.js` (en-tête), et
+ *  `statusSchluessel` n'est pas exporté. C'est donc un BANC qui tient l'accord
+ *  — `l-revue-b-ein-ausfall-bleibt-ein-ausfall-in-jeder-schreibweise`, cas ③ :
+ *  il joue les DEUX lectures sur toutes les graphies et rougit dès qu'elles
+ *  divergent. Même geste que `dokument.ablage-wache-doublon`.
+ */
+const statusGefaltet = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase();
+
 export function ausfallArt(status) {
-  const s = txt(status);
-  if (s === "Storniert") return AUSFALL_STORNIERT;
-  if (s === "Ausfallschicht bezahlt") return AUSFALL_BEZAHLT;
-  if (s === "Ausfallschicht unbezahlt") return AUSFALL_UNBEZAHLT;
-  if (s === "Ausfallschicht") return AUSFALL_OFFEN;
+  const s = statusGefaltet(status);
+  if (s === "storniert") return AUSFALL_STORNIERT;
+  if (s === "ausfallschicht bezahlt") return AUSFALL_BEZAHLT;
+  // Les deux graphies de l'unbezahlt, comme la paie : celle de l'app et celle
+  // des classeurs. Elles sont jugées AVANT rien d'autre qui contienne
+  // « bezahlt » — c'est l'ordre que `statusWirkung` tient aussi.
+  if (s === "ausfallschicht unbezahlt" || s === "ausfallschicht nicht bezahlt") return AUSFALL_UNBEZAHLT;
+  if (s === "ausfallschicht") return AUSFALL_OFFEN;
   return AUSFALL_REGULAER;
 }
 
@@ -599,6 +657,7 @@ export function kundeSetzen(liste, fiche) {
   if (per && !PERIODIZITAETEN.includes(per)) return { refus: refusKunde("unbekannte_periodizitaet", { periodizitaet: per }) };
   const aus = txt(fiche.ausfallRegel);
   if (aus && !AUSFALL_REGELN.includes(aus)) return { refus: refusKunde("unbekannte_ausfallregel", { ausfallRegel: aus }) };
+  if (Number.isNaN(normUezAb(fiche.lnwUezAb))) return { refus: refusKunde("uez_schwelle_ungueltig", { lnwUezAb: txt(fiche.lnwUezAb) }) };
   const basis = Array.isArray(liste) ? liste.slice() : [];
   const i = basis.findIndex((k) => gross(k && k.name) === gross(name));
   const eintrag = { ...fiche, name };

@@ -44,7 +44,7 @@
 //  laissant croire que la saisie a été comprise.
 //
 //  RÈGLE MÉTIER : non. Ce que la matrice réglable doit contenir appartient
-//  à Wilfrid ; qu'une clause du Wortlaut ait un MÉCANISME est la rubrique
+//  à Proprietaire ; qu'une clause du Wortlaut ait un MÉCANISME est la rubrique
 //  A4, et c'est ce que ce banc mesure.
 //
 //  ———————————————————————————————————————————————————————————
@@ -71,14 +71,14 @@
 //     juste, c'est le validateur qui mentait.
 //
 //  CE QUI RESTE HORS DE CE BANC : le CONTENU de la matrice (qui doit écrire
-//  où) reste la décision de Wilfrid ; ce banc ne mesure que l'existence du
+//  où) reste la décision de Proprietaire ; ce banc ne mesure que l'existence du
 //  mécanisme et l'accord entre le validateur et l'appliqueur.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { schreibRechteFehler, schreibRollen, darfSchreiben, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN } from "../lib/roles.js";
+import { schreibRechteFehler, schreibRollen, darfSchreiben, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
 
 const SRC = fileURLToPath(new URL("..", import.meta.url));
 
@@ -115,7 +115,9 @@ describe("ROLLEN · garde-fou du banc — on lit bien de vraies sources", () => 
   });
 
   it("SAIN — les trois profils du Wortlaut sont les seuls à pouvoir régler", () => {
-    expect(DARF_RECHTE_AENDERN).toEqual(["master", "chefin", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN).toEqual(["master"]);
+    expect(BETRIEBSREGELN_ROLLEN).toEqual(["master", "chefin", "teamleiter"]);
   });
 });
 
@@ -127,7 +129,7 @@ describe("ROLLEN · A4 — la clause du Wortlaut a son mécanisme", () => {
   it("① RÉPARÉ — le validateur de la saisie est appelé par l'écran", () => {
     const rufer = benutztVon("schreibRechteFehler");
     expect(rufer).not.toEqual([]);
-    expect(rufer.some((p) => p.endsWith(path.join("legacy", "App.jsx"))),
+    expect(rufer.some((p) => p.endsWith(path.join("modules", "stammdaten", "StammdatenSchirm.jsx"))),   // T36 : l'écran a quitté App.jsx
       "l'écran des Stammdaten doit valider AVANT d'enregistrer").toBe(true);
   });
 
@@ -144,7 +146,7 @@ describe("ROLLEN · A4 — la clause du Wortlaut a son mécanisme", () => {
       return /schreibrechte\s*[:=]/.test(t) || /schreibrechte["']?\s*\]?\s*=/.test(t);
     });
     expect(schreibt).not.toEqual([]);
-    expect(schreibt.some((p) => p.endsWith(path.join("legacy", "App.jsx"))),
+    expect(schreibt.some((p) => p.endsWith(path.join("modules", "stammdaten", "StammdatenSchirm.jsx"))),   // T36 : l'écran a quitté App.jsx
       "le chemin du geste humain vers stammdaten.schreibrechte") .toBe(true);
   });
 });

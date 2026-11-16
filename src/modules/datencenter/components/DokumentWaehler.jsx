@@ -9,10 +9,10 @@
 //  il n'écrit rien : c'est l'appelant qui décide quoi faire du choix.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
-import { useDatencenter } from "../hooks.js";
-import { katMeta, KATEGORIEN, sichtbareKategorien } from "../logic.js";
+import { useDatencenter } from "../hooks.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
+import { katMeta, KATEGORIEN, sichtbareKategorien, istAutoName } from "../logic.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { REGISTER_KEY } from "../registerRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -41,8 +41,10 @@ export default function DokumentWaehler({
   // Baustellen-Postfach n'appartient qu'au profil `lnb`, et « Mein Bereich »
   // aurait rendu la boite VIDE pour tous les autres. Elargir la vue ne donne
   // pas un droit : le voile tient des deux cotes (n°468).
-  const dz = useDatencenter(weeks || [], { drole, nurMeineStart: false });
   const [kat, setKat] = useState(kategorie);
+  // 26.10.2026 · W2 P13 — la boîte ouverte sur UNE catégorie ne lit que ses
+  // sources ; « toutes » (kat vide) relit le centre entier, comme avant.
+  const dz = useDatencenter(weeks || [], { drole, nurMeineStart: false, nurKategorie: kat || null });
   const [q, setQ] = useState(""); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.65). Pas de n°83 ici : cette boite LIT, ses deux champs sont des FILTRES, pas une saisie.
 
   // Le voile vaut AUSSI pour le choix des categories : une categorie proposee
@@ -63,11 +65,11 @@ export default function DokumentWaehler({
 
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onSchliessen && onSchliessen(); }}>
-      <div className="modal mittel">
+      <div className="modal mittel" {...dialogA11y(titel || tt("Aus dem Datencenter wählen"))}>
         <div className="modal-h">
           <span className="antrag-ic blau">🗄</span>
           <b>{titel || tt("Aus dem Datencenter wählen")}</b>
-          <button className="m-x" onClick={() => onSchliessen && onSchliessen()}>{tt("×")}</button>
+          <button className="m-x" aria-label={tt("Schließen")} onClick={() => onSchliessen && onSchliessen()}>{tt("×")}</button>
         </div>
         <div style={{ padding: "12px 18px 18px" }}>
           <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 6 }}>
@@ -75,9 +77,9 @@ export default function DokumentWaehler({
                 DatencenterView.jsx, donc même classe : `.inp.search`. Deux
                 fichiers voisins portaient deux largeurs différentes (260/240)
                 pour une recherche identique. */}
-            <input className="inp search" value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={tt("Suchen: Name, Zuordnung, Person …")} />
+            <FilterSuche label={tt("Suche")} wert={q}
+              setzen={setQ}
+              platzhalter={tt("Suchen: Name, Zuordnung, Person …")} />
             {/* Le filtre reste disponible même quand une catégorie est imposée :
                 on peut élargir si le document cherché a été re-classé. */}
             <JosanWahl className="inp w-kurz" value={kat || ""}
@@ -98,8 +100,8 @@ export default function DokumentWaehler({
               </div>
             </div>}
           {!dz.laedt && !liste.length &&
-            <div className="empty vw-leer"><span className="empty-ic">🗄</span>
-              {tt("Kein passendes Dokument im Datencenter.")}</div>}
+            <LeerOderFehlerSchalter quelle={REGISTER_KEY}><div className="empty vw-leer"><span className="empty-ic">🗄</span>
+              {tt("Kein passendes Dokument im Datencenter.")}</div></LeerOderFehlerSchalter>}
 
           {!!liste.length &&
             <div className="table-scroll tbl-karten" style={{ marginTop: 10, maxHeight: "50vh" }}>
@@ -110,7 +112,7 @@ export default function DokumentWaehler({
                 {liste.map((d) => (
                   <tr key={d.id}>
                     <td data-l={tt("Kategorie")}><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
-                    <td className="b" data-l={tt("Dokument")}>{d.name}</td>
+                    <td className="b" data-l={tt("Dokument")}>{istAutoName(d.name) ? tt(String(d.name).trim()) : d.name}</td>
                     <td data-l={tt("Zuordnung")}>{d.bezug || "—"}</td>
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
                     <td className="no-print" data-l={tt("Aktionen")}>

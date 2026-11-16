@@ -17,10 +17,12 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { tankbelegeLeitstand } from "../logic.js";
 import DateiLink from "./DateiLink.jsx";
+import { zuordnungVorwahl, ZUORDNUNG_WAEHLEN } from "../zuordnungVorwahl.js";   // BA-05 F-01
 
 const STATUS_META = {
   manuell:  { farbe: "gruen",  ic: "🛠", label: "manuell zugeordnet" },
   auto:     { farbe: "blau",   ic: "🔗", label: "automatisch (Schicht)" },
+  automatisch: { farbe: "blau", ic: "🔗", label: "automatisch zugeordnet" },   // R3.4 K3 : « manuell » seulement après un vrai geste
   pauschal: { farbe: "orange", ic: "Σ",  label: "pauschal (alle Baustellen)" },
   offen:    { farbe: "rot",    ic: "○",  label: "ohne Zuordnung" },
 };
@@ -54,7 +56,8 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
 
   const start = (t) => {
     setPickFor(t.belegId);
-    setPickKey(t.baustelleKey || t.autoKey || (kaesten[0] ? kaesten[0].key : ""));
+    // BA-05 F-01 : sans Zuordnung ni Vorschlag, aucun Kasten n'est choisi à la place du Manager.
+    setPickKey(zuordnungVorwahl(t));
     setNote(t.note || "");
   };
   const abbrechen = () => { setPickFor(null); setNote(""); };
@@ -99,6 +102,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <label className="kf-k">{tt("Baustellenkasten wählen")}</label>
       {kaesten.length
         ? <JosanWahl className="inp" value={pickKey} onChange={(e) => setPickKey(e.target.value)}>
+            <option value="">{tt(ZUORDNUNG_WAEHLEN)}</option>
             {kaesten.map((k) => <option key={k.key} value={k.key}>{k.title}</option>)}
           </JosanWahl>
         : <div className="hint">{tt("Keine Baustelle in den geladenen Wochen.")}</div>}
@@ -108,8 +112,8 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <div className="kf-lt-akt">
         {/* S38 (11.09.2026) — SOURCE UNIQUE : la phrase est celle du `hint`
             qui remplace déjà le sélecteur quand aucune Baustelle n'est là. */}
-        <button className="bst-ok" disabled={busy || !kaesten.length}
-          title={kaesten.length ? "" : tt("Keine Baustelle in den geladenen Wochen.")}
+        <button className="bst-ok" data-anker="kraftstoff-zuordnung-manuell" data-id={t.belegId} data-wert="zuordnen" disabled={busy || !kaesten.length || !pickKey}
+          title={!kaesten.length ? tt("Keine Baustelle in den geladenen Wochen.") : !pickKey ? tt("Zuerst einen Baustellenkasten wählen.") : ""}
           onClick={() => zuordnen(t)}>
           ✓ {tt("Zuordnen")}
         </button>
@@ -119,13 +123,16 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
   ));
 
   const Karte = (t) => {
-    const meta = STATUS_META[t.status] || STATUS_META.offen;
+    const meta = (t.automatisch && STATUS_META.automatisch) || STATUS_META[t.status] || STATUS_META.offen;
     return (
       <div key={t.belegId} className={"kf-item " + (t.status === "manuell" ? "gruen" : t.status === "pauschal" ? "orange" : t.status === "offen" ? "" : "blau")}>
         <div className="kf-item-h">
           <b className="kf-item-t">⛽ {t.maName}</b>
           <span className="kf-item-g" style={{ margin: 0 }}>
             {t.besonderheit ? "⭐ " : "🛠 "}{t.fahrt || tt("Fahrt")}
+            {/* R3.4 K2 : le jour qui compte est celui de la Schicht */}
+            {/^\d{4}-\d{2}-\d{2}/.test(String(t.datum || "")) && !t.besonderheit
+              && ` · 📅 ${String(t.datum).slice(8, 10)}.${String(t.datum).slice(5, 7)}.${String(t.datum).slice(2, 4)}`}
           </span>
           <span className={"kf-chip " + meta.farbe}>{meta.ic} {tt(meta.label)}</span>
           <span className="kf-item-d">{t.betrag != null ? euro(t.betrag) : "—"}</span>
@@ -145,16 +152,16 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
         </div>
         <div className="kf-lt-akt no-print">
           {t.status === "auto" &&
-            <button className="bst-ok" disabled={busy} onClick={() => autoUebernehmen(t)}>
+            <button className="bst-ok" data-anker="kraftstoff-zuordnung-auto" data-id={t.belegId} disabled={busy} onClick={() => autoUebernehmen(t)}>
               ✓ {tt("Vorschlag übernehmen")}
             </button>}
-          <button className="btn-ghost sm" disabled={busy} onClick={() => start(t)}>
+          <button className="btn-ghost sm" data-anker="kraftstoff-zuordnung-manuell" data-id={t.belegId} data-wert="waehlen" disabled={busy} onClick={() => start(t)}>
             {t.status === "manuell" ? "✎ " + tt("Zuordnung ändern")
               : t.status === "pauschal" ? "🛠 " + tt("Doch einer Baustelle zuordnen")
               : "🛠 " + tt("Andere Baustelle wählen")}
           </button>
           {t.status === "manuell" &&
-            <button className="linkbtn del" disabled={busy} onClick={() => aufheben(t)}>
+            <button className="linkbtn del" data-anker="kraftstoff-zuordnung-aufheben" data-id={t.belegId} disabled={busy} onClick={() => aufheben(t)}>
               ✕ {tt("Zuordnung aufheben")}
             </button>}
         </div>
@@ -185,15 +192,15 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <div className="kf-vt">Σ {tt("Pauschale Besondere Fahrten")}</div>
       <div className="kf-vv">{euro(pausch.summe)}</div>
       <div className="kf-vh">
-        {pausch.anzahl
-          ? `${pausch.anzahl} ${tt("nicht zuordenbare Tankbelege")} — ${tt("verteilt auf")} ${pausch.anzahlBaustellen} ${tt("Baustellen")} = ${euro(pausch.proBaustelle)} ${tt("je Baustelle")}`
+        {/* AUD-D11-403 (04.11.2026) : « verteilt auf 285 Baustellen » — 285 sont des Kästen (Baustelle × Woche × Block), la base compte 108 Baustellen. Le texte dit ce que le calcul fait ; le dénominateur (Wortlaut 18.07 « sur TOUS les Baustellenkästen ») reste la règle écrite. */}{pausch.anzahl
+          ? `${pausch.anzahl} ${tt(pausch.anzahl === 1 ? "nicht zuordenbarer Tankbeleg" : "nicht zuordenbare Tankbelege")} — ${tt("verteilt auf")} ${pausch.anzahlBaustellen} ${tt(pausch.anzahlBaustellen === 1 ? "Baustellenkasten" : "Baustellenkästen")} (${tt("Baustelle je Woche und Block")}) = ${euro(pausch.proBaustelle)} ${tt("je Kasten")}`
           : tt("Keine pauschalisierten Tankbelege — alles ist zugeordnet oder zuordenbar.")}
       </div>
     </div>
 
     {gruppen.auto.length > 0 && (
       <div className="kf-lt-akt no-print" style={{ marginBottom: 10 }}>
-        <button className="btn-prim" disabled={busy} onClick={alleAutoUebernehmen}>
+        <button className="btn-prim" data-anker="kraftstoff-zuordnung-auto" data-wert="alle" disabled={busy} onClick={alleAutoUebernehmen}>
           🔗 {tt("Alle automatischen Vorschläge übernehmen")} ({gruppen.auto.length})
         </button>
         <span className="hint" style={{ margin: 0 }}>

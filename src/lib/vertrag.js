@@ -1,3 +1,4 @@
+import { schalterAn as uovSchalterAn } from "./schalterKarte.js"; import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
 // ============================================================
 //  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
 //
@@ -37,12 +38,80 @@ export const vertragsart = (id) => VERTRAGSARTEN.find((v) => v.id === id) || nul
 export const istVollzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("vollzeit");
 export const istTeilzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("teilzeit");
 export const krankBezahlt = (ma) => istVollzeit(ma);
+// r33 · 27.10.2026 — LA COLONNE « Urlaub/J. » DES STAMMDATEN N'AVAIT AUCUN
+// EFFET. Elle écrit `ma.urlaubTage` (le droit annuel saisi pour CETTE
+// personne), et plus aucun écran ne le lisait depuis l'audit du 06.08 : la
+// Verwaltung tapait 30, l'Urlaubskonto et le salarié lisaient 24. Une valeur
+// saisie à la main pour la personne est la décision humaine que ce défaut
+// attend : elle passe avant le défaut du contrat. Vide = le contrat.
+// revue 11.11 (l-revue-d, K7) — INTERRUPTEUR `vertrag_komma`, AUS par défaut (docs/schalter/vertrag-komma.md).
+// Lire « 86,5 » comme 86,5 au lieu du défaut du contrat CHANGE un Soll, un droit à congés, un solde AZK :
+// règle de paie, donc AUS tant que A n'a pas basculé. AUS = la lecture d'hier, au caractère près.
+let KOMMA = String(import.meta.env?.VITE_VERTRAG_KOMMA || "").toLowerCase() === "an";
+export const vertragKommaSetzen = (an) => { KOMMA = !!an; };
+export const vertragKomma = () => KOMMA;
+const kommaZahl = (x) => (KOMMA && typeof x === "string" ? x.trim().replace(",", ".") : x);
+const eigenerAnspruch = (ma) => {
+  const v = ma && ma.urlaubTage;
+  if (v == null || v === "") return null;
+  const n = Number(kommaZahl(v));   // audit 11.11 (mod-lib K7, interrupteur vertrag_komma) : « 12,5 » est douze jours et demi, pas « illisible »
+  return Number.isFinite(n) && n >= 0 ? n : null;
+};
 export const urlaubsAnspruchStandard = (ma) =>
-  istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null;
+  eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null);
+/** Le défaut du CONTRAT seul (sans la saisie de la personne) — le gris du champ. */
+export const vertragsAnspruch = (ma) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null });
 
 /** Le contrat d'un Mitarbeiter — `null` si rien n'est réglé : l'AZK et la
  *  suppression de Zuschläge ne s'inventent pas sans décision humaine. */
 export const vertragVon = (ma) => vertragsart(ma && ma.vertrag);
+
+// ============================================================
+//  06.11.2026 · AUDIT L-B4 / L-M9 (AS-1, AS-1b ; décision A 20261106T205849Z-A-B-7h5o) —
+//  LA VERTRAGSART A UNE DATE.
+//  `ma.vertrag` était UN champ sans date : passer un Werkstudent à Vollzeit en novembre
+//  rejouait octobre (chaîne AZK, Nachweis, Lohn-Monat, DATEV) contre Soll 168 — les 600 €
+//  d'Aufbau retenus en octobre n'étaient jamais versés ; une nuit faite sous Vollzeit perdait
+//  son Nachtzuschlag quand le contrat passait à Teilzeit le 15.
+//  DEPUIS : `ma.vertragVerlauf` = [{ bis: "AAAA-MM-JJ", vertrag }] — les contrats PASSÉS, chacun
+//  jusqu'à son dernier jour ; `ma.vertrag` reste le contrat d'aujourd'hui (après le dernier `bis`).
+//  Sans Verlauf : exactement comme avant. L'écrivain est `vertragWechsel` (pur).
+// ============================================================
+const VERLAUF_TAG = /^\d{4}-\d{2}-\d{2}$/;
+const tagIso = (d) => {
+  if (d instanceof Date) return isNaN(d) ? "" : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const t = String(d == null ? "" : d).slice(0, 10); return VERLAUF_TAG.test(t) ? t : "";
+};
+const verlaufVon = (ma) => (Array.isArray(ma && ma.vertragVerlauf) ? ma.vertragVerlauf : [])
+  .filter((v) => v && VERLAUF_TAG.test(String(v.bis || ""))).slice().sort((a, b) => (a.bis < b.bis ? -1 : a.bis > b.bis ? 1 : 0));
+/** L'identifiant du contrat EN VIGUEUR le jour `datum` (Date ou « AAAA-MM-JJ… »). Sans date : celui d'aujourd'hui. */
+export function vertragAm(ma, datum) {
+  const t = tagIso(datum); const heute = String((ma && ma.vertrag) || "");
+  if (!t) return heute;
+  const v = verlaufVon(ma).find((e) => t <= e.bis);
+  return v ? String(v.vertrag || "") : heute;
+}
+/** La fiche vue le jour `datum` : même objet si rien ne change (aucun coût sans Verlauf). */
+export function maVertragAm(ma, datum) {
+  if (!ma || !Array.isArray(ma.vertragVerlauf) || !ma.vertragVerlauf.length) return ma;
+  const v = vertragAm(ma, datum);
+  return v === String(ma.vertrag || "") ? ma : { ...ma, vertrag: v || undefined };
+}
+/** L'écriture d'un changement de contrat qui vaut À PARTIR de `ab` : le patch `{ vertrag, vertragVerlauf }`.
+ *  L'ancien contrat est gardé jusqu'à la veille de `ab` ; un Verlauf qui finissait après est coupé
+ *  (on ne réécrit jamais deux fois le même jour). `ab` illisible = aucun Verlauf (comme avant). */
+export function vertragWechsel(ma, neu, ab) {
+  const alt = String((ma && ma.vertrag) || ""), nach = String(neu || "");
+  const t = tagIso(ab); const patch = { vertrag: nach || undefined };
+  if (!t || alt === nach) return patch;
+  const d = new Date(t + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); const bis = d.toISOString().slice(0, 10);
+  const vorher = verlaufVon(ma).filter((e) => e.bis < bis);
+  // A.rel-paie (L-B4-W, 06.11) : DEUX gestes le même jour (clic corrigé). L'entrée qui finit déjà la veille FAIT FOI
+  // — le contrat passé ne change pas ; si le nouveau contrat est le sien, le changement est annulé (entrée retirée).
+  const meme = verlaufVon(ma).find((e) => e.bis === bis);
+  const altW = vertragSchalterAn(VERTRAGWECHSEL_RUECKWIRKEND) ? vertragAm(ma, bis) : alt; const verlauf = meme ? (String(meme.vertrag || "") === nach ? vorher : [...vorher, meme]) : altW ? [...vorher, { bis, vertrag: altW }] : vorher;   // audit-1111 L20 (interrupteur AUS) : EIN = le contrat en vigueur la veille de `ab`
+  return verlauf.length ? { ...patch, vertragVerlauf: verlauf } : (ma && Array.isArray(ma.vertragVerlauf) && ma.vertragVerlauf.length ? { ...patch, vertragVerlauf: undefined } : patch);
+}
 
 /** Bloc 12 : « Tous les volumes doivent rester configurables. » Le catalogue
  *  ci-dessus donne les DÉFAUTS de la maison ; les Stundenlöhne peuvent régler
@@ -51,19 +120,42 @@ export const vertragVon = (ma) => vertragsart(ma && ma.vertrag);
 export function vertragMitVolumen(ma, sd) {
   const v = vertragVon(ma);
   if (!v) return null;
-  const eigen = sd && sd.vertragStunden ? Number(sd.vertragStunden[v.id]) : NaN;
+  const eigen = sd && sd.vertragStunden ? Number(kommaZahl(sd.vertragStunden[v.id])) : NaN;   // audit 11.11 (mod-lib K7, interrupteur vertrag_komma) : « 86,5 »
   return Number.isFinite(eigen) && eigen > 0 ? { ...v, stunden: eigen } : v;
 }
 
 /** Ce contrat calcule-t-il des Zuschläge ? Sans contrat réglé : OUI —
  *  le comportement historique de l'app ne change pas en douce. */
-export function zuschlaegeErlaubt(ma) {
+export function zuschlaegeErlaubt(ma, sd = null, datum = null) {
+  ma = maVertragAm(ma, datum);   // L-M9 : le contrat du jour
   const v = vertragVon(ma);
+  if (v && datum != null && datum !== "" && zuschlagVertragGesperrt(ma, sd, datum)) return false;   // LN-KONFORMITÄT
   return v ? v.zuschlaege !== false : true;
 }
 
+// ============================================================
+//  05.11.2026 · LN-KONFORMITÄT — WER ZUSCHLÄGE UND VMA BEKOMMT, NACH DEN LOHNNACHWEISEN.
+//  Rejeu aller Nachweise 2025/2026 : kein Blatt eines Geringfügig- oder Teilzeit-Vertrags trägt je
+//  ÜZ, NZ, SZ, FZ oder VMA (Nachtschichten 22:00–06:30, Sonntage : Spalten leer, Lohnkosten = Soll ×
+//  Grundlohn) ; Vollzeit und Werkstudent tragen sie. Ab `sd.zuschlagVertragAb` / `sd.vmaVertragAb`
+//  (sonst sd.lnAbgleichAb, Standard 01.09.2026 ; « aus » = nie). Ohne Vertrag : wie bisher.
+// ============================================================
+const vertragId = (ma) => String((ma && ma.vertrag) || "");
+const ohneZulagenVertrag = (ma) => /^(geringfuegig|teilzeit)/.test(vertragId(ma));
+export function zuschlagVertragGesperrt(ma, sd, datum) {
+  ma = maVertragAm(ma, datum);   // L-M9
+  return !!vertragVon(ma) && ((ohneZulagenVertrag(ma) && lnAbgleichGilt(sd, "zuschlagVertragAb", datum)) || werkstudentOhneZulagen(ma, sd, datum, vertragsart));   // LN-OPTIMIERUNG ⑥ : Werkstudent ab 01.12.2026
+}
+/** Bekommt dieser Vertrag an diesem Tag VMA ? Nur Vollzeit und Werkstudent (ab dem Stichtag). */
+export function vmaVertragErlaubt(ma, sd, datum) {
+  ma = maVertragAm(ma, datum);   // L-M9
+  if (!vertragVon(ma) || datum == null || datum === "") return true;
+  if (!lnAbgleichGilt(sd, "vmaVertragAb", datum)) return !werkstudentOhneZulagen(ma, sd, datum, vertragsart);
+  return /^(vollzeit|werkstudent)/.test(vertragId(ma)) && !werkstudentOhneZulagen(ma, sd, datum, vertragsart);   // LN-OPTIMIERUNG ⑥
+}
+
 // ---------- Überzeit — UNE seule règle, plus aucun réglage ----------
-//  DÉCISION DE WILFRID, 19.08.2026 (Wortlaut 154), verbatim :
+//  DÉCISION DE PROPRIETAIRE, 19.08.2026 (Wortlaut 154), verbatim :
 //      « les heures supplementaire vont au compteur »
 //      « et sont considerer le moi d apres »
 //
@@ -90,19 +182,48 @@ export function zuschlaegeErlaubt(ma) {
 //  « Noch keine AZK-Bewegung »). C'est exactement ce que la décision
 //  interdit. — défaut n°282.
 
+// ---------- B-05 · K1E-16 — LA RÈGLE UP À PARTIR D'UN STICHTAG ----------
+//  K1-Entscheide 31.10.2026, K1E-16 (b) : la règle UP de QCM B3/W1I.5
+//  (UP non payée hors Vollzeit, UP non payée hors AZK-Ist) ne vaut que pour
+//  les mois À PARTIR du Stichtag. Un mois d'avant se calcule avec l'ancienne
+//  règle (UP payée pour tous, toute UP dans l'AZK-Ist), même recalculé.
+//  Le Stichtag est un réglage des Stammdaten (`sd.upRegelAb`, "YYYY-MM-DD"),
+//  posé par le Lohn-Manager dans Lohn → Konditionen ; absent ou illisible =
+//  01.11.2026, le premier mois après la mise en service.
+//  Un mois suit la nouvelle règle si son PREMIER JOUR est au Stichtag ou
+//  après : un Stichtag en milieu de mois laisse ce mois entier à l'ancienne.
+export const UP_REGEL_AB_STANDARD = "2026-11-01";
+const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
+export function upRegelAb(sd) {
+  const v = sd && sd.upRegelAb;
+  return typeof v === "string" && ISO_TAG.test(v.trim()) ? v.trim() : UP_REGEL_AB_STANDARD;
+}
+export function upRegelNeu(sd, datum) {
+  let ym = "";
+  if (datum instanceof Date) { if (!isNaN(datum)) ym = `${datum.getFullYear()}-${String(datum.getMonth() + 1).padStart(2, "0")}`; }
+  else { const m = /^\s*(\d{4})-(\d{2})/.exec(String(datum == null ? "" : datum)); if (m) ym = `${m[1]}-${m[2]}`; }
+  if (!ym) return true;   // sans date : la règle en vigueur (grille de l'écran, standard affiché)
+  return `${ym}-01` >= upRegelAb(sd);
+}
+
 // ---------- Règles de paie des absences (n°104) ----------
 //  « on doit pouvoir einstellen flexiblement quand le urlaub est payer,
 //  quand le krankheit est payer » — une grille Vertragsart × catégorie.
 //  Le STANDARD reste le Wortlaut n°64 : Krank payé UNIQUEMENT en Vollzeit ;
-//  Urlaub/Feiertag/UP/Büro payés pour tous. sd.absenzRegeln =
+//  UP (Schulung) aussi depuis le QCM B3 ; Urlaub/Feiertag/Büro payés pour tous. sd.absenzRegeln =
 //  { [vertragsartId]: { [kategorieId]: true|false } } — une case réglée
 //  dévie du standard pour CE contrat ; case absente = standard.
-export function absenzBezahlt(sd, ma, kategorieId) {
+//  B-05 (K1E-16) : le standard UP de B3 ne vaut que pour les mois à partir du
+//  Stichtag `sd.upRegelAb` (`upRegelNeu`) ; un mois d'avant garde l'ancien
+//  standard (UP payée pour tous), même recalculé. `datum` = le jour de la
+//  catégorie (ISO) ; sans date, la règle en vigueur.
+export function absenzBezahlt(sd, ma, kategorieId, datum) {
+  ma = maVertragAm(ma, datum); if (kategorieId === "krank" && lohnMineurAn(LOHN_MINEURS.WARTEZEIT_KRANK) && krankInWartezeit(ma, datum)) return false;   // L-M9 : le Krank du jour suit le contrat du jour · EFZG §3 Abs. 3 : la loi passe avant la grille — D1 : sous lohn:wartezeit_krank_baustelle seulement
   const vertrag = String((ma && ma.vertrag) || "");
   const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];
   if (regel && regel[kategorieId] != null) return !!regel[kategorieId];
-  if (kategorieId === "krank") return krankBezahlt(ma);
-  return true;
+  if (kategorieId === "krank") return krankBezahlt(ma); if (kategorieId === "up") return upRegelNeu(sd, datum) ? istVollzeit(ma) : true;   // QCM B3 (Inhaber, 30.10.2026) : « un mitarbeiter qui va au schulung est payer que s il est vollzeit » — Standard, la grille reste réglable
+  if (kategorieId === "urlaub" && !vertrag.trim() && urlaubOhneVertragUnbezahlt()) return false; return true;   // L-REFUS-9b · BA06-B2 : sans Vertragsart, pas d'Urlaub payé (Wortlaut 153) — interrupteur lohn:urlaub_ohne_vertrag_unbezahlt, AUS
 }
 
 // ---------- Lohnsteuerklasse 1–6 (Bloc 2.5 + n°102) ----------
@@ -154,7 +275,7 @@ export function steuerklasseVon(ma) {
 const H2 = (h) => Math.round((+h || 0) * 100) / 100;
 
 export function azkMonat({ soll = 0, ist = 0, vormonat = 0 } = {}) {
-  const s = Math.max(0, +soll || 0), i = Math.max(0, +ist || 0), v = +vormonat || 0;
+  const z = (x) => +kommaZahl(x) || 0, s = Math.max(0, z(soll)), i = Math.max(0, z(ist)), v = z(vormonat);   // audit 11.11 (mod-lib K7, interrupteur vertrag_komma) : « 167,5 » h ne vaut pas 0
   const diff = i - s;
   const aufbau = H2(Math.max(0, diff));   // au-delà du contrat → versé au compte (−)
   const abbau = H2(Math.max(0, -diff));   // sous le contrat → repris du compte (+)
@@ -171,4 +292,36 @@ export function azkKette(monate = [], startSaldo = 0) {
     saldo = r.neu;
     return r;
   });
+}
+
+// 09.11.2026 · LN-OPTIMIERUNG ⑥ — ab 01.12.2026 rechnet ein Werkstudent ohne Zuschläge und ohne VMA (Nachweise : 11 von 15) ;
+// diese Vertragsart gibt sie ihm zurück (Feld `mitZulagen`). Am Ende angehängt : die Zeilen oben werden mit Nummer zitiert.
+VERTRAGSARTEN.push({ ...VERTRAG_WERKSTUDENT_MIT_ZULAGEN });
+
+// ---------- L-REFUS-9b · BA06-B2 (12.11.2026 ; M1.ba-03b, 64ai) ----------
+//  Un Urlaub était payé à un Mitarbeiter SANS Vertragsart, alors que son Krank ne l'est
+//  pas (Wortlaut 153 : seul le Vollzeit y a droit ; un contrat inconnu n'est pas un
+//  Vollzeit). RÈGLE DE PAIE → derrière l'interrupteur `lohn:urlaub_ohne_vertrag_unbezahlt`,
+//  AUS par défaut (docs/schalter/lohn-urlaub-ohne-vertrag-unbezahlt.md) : AUS, la paie
+//  d'aujourd'hui, mot pour mot ; AN, l'Urlaub d'un MA sans Vertragsart n'est pas payé.
+//  Une case réglée dans `sd.absenzRegeln` garde le dernier mot (lue avant). Lecture
+//  paresseuse (`var` + fonction) : sûre même pendant un import circulaire.
+//  Bascule (Q4, A 06:41Z) : app_config read_from["lohn:urlaub_ohne_vertrag_unbezahlt"] = "an",
+//  lu À CHAQUE CALCUL (carte relue toutes les 5 min) ; PAS de variable de build. Absent,
+//  autre valeur, carte illisible : AUS. Bancs : …Setzen(true|false) force, …Setzen(null) rend la carte.
+export const URLAUB_OHNE_VERTRAG_SCHALTER = "lohn:urlaub_ohne_vertrag_unbezahlt";
+var URLAUB_OHNE_VERTRAG_UNBEZAHLT;   // undefined = la carte app_config ; true/false = forcé par un banc
+export function urlaubOhneVertragUnbezahlt() {
+  if (URLAUB_OHNE_VERTRAG_UNBEZAHLT !== undefined) return URLAUB_OHNE_VERTRAG_UNBEZAHLT;
+  try { return uovSchalterAn(URLAUB_OHNE_VERTRAG_SCHALTER) === true; } catch { return false; }
+}
+export function urlaubOhneVertragUnbezahltSetzen(an) { URLAUB_OHNE_VERTRAG_UNBEZAHLT = an == null ? undefined : !!an; } export const VERTRAGWECHSEL_RUECKWIRKEND = "lohn:vertragwechsel_rueckwirkend"; let VERTRAG_SCHALTER = null; export function vertragSchalterLeserSetzen(fn) { VERTRAG_SCHALTER = typeof fn === "function" ? fn : null; } export function vertragSchalterAn(name) { try { return (VERTRAG_SCHALTER || uovSchalterAn)(name) === true; } catch { return false; } }   // audit-1111 L20 (interrupteur AUS, fiche docs/schalter/lohn-vertragwechsel-rueckwirkend.md) : lu par uovSchalterAn (déjà importé : aucun cycle backendFlag ↔ vertrag) ; le setter ne sert qu aux bancs
+// 07.11.2026 · MINEURS PAIE (AUDIT-lohn FIN) — EFZG §3 Abs. 3 : « Der Anspruch … entsteht nach vierwöchiger
+// ununterbrochener Dauer des Arbeitsverhältnisses ». Le Büro l'appliquait seul (L-B2) ; n°179 veut la même règle
+// des deux côtés. Eintritt 01.10 → droit le 29.10 (Eintritt + 28 jours). Sans Eintritt ou sans date : pas de Wartezeit.
+const _isoJour = (v) => { const s = String(v || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ""; };
+export function krankInWartezeit(ma, iso) {
+  const t = _isoJour(iso), ein = _isoJour(ma && ma.eintritt); if (!t || !ein) return false;
+  const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
+  return t < d.toISOString().slice(0, 10);
 }

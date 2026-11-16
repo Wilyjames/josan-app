@@ -36,7 +36,8 @@
 //  sont STABLES et se composent du jour et du Kasten quand il en faut un,
 //  pour qu'une recette puisse viser une carte precise.
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react"; import { useNachDemZeichnen } from "../../../lib/nachDemZeichnen.js";
+import { tapSperre } from "../tapSperre.js";   // Revue M1 11.11 : double tap = une seule écriture
 import { tt } from "../../../i18n.js";
 import { kandidatErklaerung, erklaerungSumme, gewichtsUebersicht, RICHTUNG } from "../../../lib/planungsErklaerung.js";
 import { VORSCHLAG_ART, HINDERNIS } from "../../../lib/planungsVorschlaege.js";
@@ -190,8 +191,8 @@ export default function AssistentPanel({
   //  lieu. Un objet dont `zeilen` vaut `null` est autre chose : les sources
   //  n ont pas repondu, l onglet paraît et il le DIT.
   // ------------------------------------------------------------
-  bedarf = null,
-}) {
+  bedarf: bedarfQuelle = null,
+}) { const bedarf = useNachDemZeichnen(bedarfQuelle);   // R3.4 : une FONCTION (le Wochenplan) se calcule après le premier dessin ; d'ici là `rechnet`
   const [offen, setOffen] = useState(offenStart);        // le candidat deplie
   const [sektion, setSektion] = useState(sektionStart);
   const breite = fensterBreite();
@@ -215,7 +216,9 @@ export default function AssistentPanel({
     ctx, tt, { dateLabel: erklaerungOpt && erklaerungOpt.dateLabel },
   );
 
-  const uebernehmen = (v) => { if (!lesen && typeof onUebernehmen === "function") onUebernehmen(v); };
+  // Revue M1 (11.11) : un double tap planifiait la personne visée ET la suivante, glissée sous le doigt.
+  const darfTippen = useRef(tapSperre()).current;
+  const uebernehmen = (v) => { if (!lesen && typeof onUebernehmen === "function" && darfTippen()) onUebernehmen(v); };
   const ablehnen = (v) => { if (typeof onAblehnen === "function") onAblehnen(v); };
 
   const vorschlagSperrText = (v) => {
@@ -294,7 +297,7 @@ export default function AssistentPanel({
           // S2 : l onglet n existe QUE si la prevision a ete passee. Son
           // compte est le nombre de lignes, et `null` quand les sources n ont
           // pas repondu — jamais un zero qui dirait « aucun besoin ».
-          ...(bedarf ? [["bedarf", "Bedarf", Array.isArray(bedarf.zeilen) ? bedarf.zeilen.length : null]] : []),
+          ...(bedarf ? [["bedarf", "Bedarf", bedarf.rechnet ? "…" : Array.isArray(bedarf.zeilen) ? bedarf.zeilen.length : null]] : []),
         ].map(([id, wort, n]) => (
             <button key={id} type="button" role="tab" aria-selected={sektion === id}
               className={"chip-pick" + (sektion === id ? " on" : "")}
@@ -462,7 +465,7 @@ export default function AssistentPanel({
                       title={kann
                         ? tt("Direkt einplanen — Zeile wird angelegt, Name gesetzt, Benachrichtigung geht raus")
                         : ((verdikt && verdikt.grund) || tt("Nur lesen"))}
-                      onClick={() => typeof onEinplanen === "function" && onEinplanen(n)}>
+                      onClick={() => typeof onEinplanen === "function" && darfTippen() && onEinplanen(n)}>
                       ＋ {tt("einplanen")}</button>
                   )}
                 </div>
@@ -520,7 +523,7 @@ export default function AssistentPanel({
           ============================================================ */}
       {sektion === "bedarf" && bedarf && (
         <div className="w4a-liste" data-anker="vorschau.bedarf">
-          {!Array.isArray(bedarf.zeilen)
+          {bedarf.rechnet ? <div className="empty" data-anker="vorschau.bedarf.rechnet" aria-busy="true">{tt("Bedarf wird berechnet…")}</div> : !Array.isArray(bedarf.zeilen)
             ? (
               <div className="empty" data-anker="vorschau.bedarf.ungelesen">
                 {tt("Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.")}

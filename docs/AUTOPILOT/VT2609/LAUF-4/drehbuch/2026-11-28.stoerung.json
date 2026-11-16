@@ -17,7 +17,7 @@
       "tor": "durchfuehrungRepository.setzen",
       "torOrt": "src/modules/durchfuehrung/repository.js:232",
       "eingabe": {
-        "mitarbeiter": "M01 Jonas Weber",
+        "mitarbeiter": "M01 Mitarbeiter 1",
         "baustelle": "VT2609-B05 Darmstadt",
         "schicht": "28.11.2026 06:00-17:38",
         "funktion": "250 BAE",
@@ -84,7 +84,7 @@
       "tor": "durchfuehrungRepository.setzen",
       "torOrt": "src/modules/durchfuehrung/repository.js:232",
       "eingabe": {
-        "mitarbeiter": "M01 Jonas Weber",
+        "mitarbeiter": "M01 Mitarbeiter 1",
         "baustelle": "VT2609-B05 Darmstadt",
         "schicht": "28.11.2026 06:00-17:38",
         "funktion": "250 BAE",
@@ -166,12 +166,12 @@
         "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-nicht-durchgefuehrt"
+            "klick": "df.nicht-durchgefuehrt"
           }
         ],
         "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Durchführung ; « Nicht durchgeführt » (Schicht non payée, motif obligatoire) »",
         "ankerVorschlag": [
-          "einsatzleiter-durch-nicht-durchgefuehrt"
+          "df.nicht-durchgefuehrt"
         ]
       }
     },
@@ -334,14 +334,14 @@
         {
           "profil": "gf",
           "schirm": "notation",
-          "anker": "hoch474-notation",
-          "wert": "Jonas Weber -5"
+          "anker": "notation",
+          "wert": "Mitarbeiter 1 -5"
         },
         {
           "profil": "teamleiter",
           "schirm": "notation",
-          "anker": "hoch474-notation",
-          "wert": "Jonas Weber -5"
+          "anker": "notation",
+          "wert": "Mitarbeiter 1 -5"
         }
       ],
       "kontrollen": [],
@@ -449,7 +449,7 @@
       "tor": "durchfuehrungRepository.setzen",
       "torOrt": "src/modules/durchfuehrung/repository.js:232",
       "eingabe": {
-        "mitarbeiter": "M01 Jonas Weber",
+        "mitarbeiter": "M01 Mitarbeiter 1",
         "baustelle": "VT2609-B05 Darmstadt",
         "schicht": "28.11.2026 06:00-17:38",
         "funktion": "250 BAE",
@@ -566,13 +566,13 @@
           "profil": "fahrgemeinschaft",
           "schirm": "fahrgemeinschaft",
           "anker": "fg.reiter-fahrten",
-          "wert": "Fahrer Jonas Weber"
+          "wert": "Fahrer Mitarbeiter 1"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "plan.fg-indikator",
-          "wert": "Fahrer Jonas Weber",
+          "wert": "Fahrer Mitarbeiter 1",
           "konto": "p-vt2609-m02"
         }
       ],
@@ -686,8 +686,8 @@
         {
           "profil": "gf",
           "schirm": "notation",
-          "anker": "hoch474-notation",
-          "wert": "Jonas Weber, aucune pénalité du 28.11"
+          "anker": "notation",
+          "wert": "Mitarbeiter 1, aucune pénalité du 28.11"
         }
       ],
       "kontrollen": [],

@@ -1,7 +1,7 @@
 // ============================================================
 //  R25 / R26 · LES QUATRE « RÉFUTÉS » DU 02.09 REJOUÉS SUR LE BANC DE LA MAISON.
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). Quatre graves ont
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Proprietaire). Quatre graves ont
 //  été écartés en LISANT le code, jamais en tentant de produire l'état :
 //   · R25 « le Werksreset se croit dans le réel : sa garde lit le drapeau
 //     SERVEUR, ses écritures suivent le drapeau LOCAL » — réfuté au motif
@@ -84,7 +84,7 @@ afterEach(() => { setzeSchreibBeobachter(null); setGlobalDemo(false); });
 //  derrière le mur `demo:`. Aucune donnée réelle n'est perdue. Ce qui reste
 //  — un compte-rendu de succès pour un acte qui n'a pas eu lieu là où le
 //  bouton l'annonce — est un mot à l'écran, pas une destruction : la
-//  DiagnoseView n'est pas de ce territoire et la décision revient à Wilfrid
+//  DiagnoseView n'est pas de ce territoire et la décision revient à Proprietaire
 //  (voir `offen`). Le banc voisin `src/modules/demo/__tests__/
 //  agenten-nachspiel-werksreset-zwei-fahnen.test.js` mesure la même porte ;
 //  on ne la referme pas à deux mains.
@@ -97,7 +97,7 @@ describe("R25 · le Werksreset, sa garde et ses écritures — le même mur ou d
     setGlobalDemo(true);
     expect(istGlobalDemo(), "l'écart est bien en place").toBe(true);
     // Ce que la page voit du réel avant le geste (elle lit `demo:` — vide).
-    const r = await werksReset("Wilfrid", "master");
+    const r = await werksReset("Proprietaire", "master");
     setGlobalDemo(false);
 
     // Le monde RÉEL est intact : rien de ce qui compte n'a été détruit.
@@ -117,12 +117,12 @@ describe("R25 · le Werksreset, sa garde et ses écritures — le même mur ou d
 
   it("② SAIN — drapeau SERVEUR levé : le refus d'origine tient toujours, mot pour mot", async () => {
     await sSet(GLOBAL_DEMO_KEY, { aktiv: true, von: "chef", ts: "2026-09-03T06:00:00Z" });
-    await expect(werksReset("Wilfrid", "master")).rejects.toThrow(/globale Demo/i);
+    await expect(werksReset("Proprietaire", "master")).rejects.toThrow(/globale Demo/i);
   });
 
   it("③ SAIN — les deux drapeaux baissés : le Werksreset fait bien son travail, dans le RÉEL", async () => {
     await sSet(GLOBAL_DEMO_KEY, { aktiv: false, von: "chef", ts: "2026-09-03T06:00:00Z" });
-    const r = await werksReset("Wilfrid", "master");
+    const r = await werksReset("Proprietaire", "master");
     expect(r && r.backup, "il rend la clef de sa photo").toBeTruthy();
     expect(await sGet("state:wa", null), "les saisies d'essai partent").toEqual({});
     const v = await sGet("state:verwaltung", {});
@@ -157,10 +157,15 @@ describe("R26 · la restauration, ses blobs et ses index", () => {
   });
 
   it("⑥ SAIN — coupée N'IMPORTE OÙ, la restauration ne laisse aucune référence morte", async () => {
-    // On rejoue la restauration une fois par point de coupure possible : à
-    // chaque tour, le magasin repart de la même ruine et l'on s'arrête un
-    // cran plus loin. Après CHAQUE arrêt, la porte de lecture de l'app
-    // (`getFile`) doit trouver tout ce que l'index annonce.
+    // UNE restauration, et l'on photographie le magasin APRÈS CHAQUE écriture :
+    // l'observateur d'écriture est appelé juste après `MEM[key] = val`
+    // (storage.js, sSet), et en démo `MEM` EST le magasin. Chaque photo est
+    // donc l'état exact d'une restauration coupée à cet endroit — l'état réel,
+    // et non plus reconstruit en rejouant tout puis en effaçant les clés
+    // écrites ensuite (244 restaurations complètes : ~10 s seul, et le banc
+    // passait les 20 s du testTimeout sous la charge d'une tranche).
+    // Après CHAQUE arrêt, la porte de lecture de l'app (`getFile`) doit
+    // trouver tout ce que l'index annonce.
     const photo = await sammleBackup();
     const vide = async () => {
       for (const k of Object.keys(MEM)) delete MEM[k];
@@ -168,20 +173,14 @@ describe("R26 · la restauration, ses blobs et ses index", () => {
       await sSet("state:chatindex", []);
     };
     await vide();
-    const ordre = [];
-    setzeSchreibBeobachter((k) => ordre.push(k));
-    await backupWiederherstellen(photo, { rolle: "master" });
-    setzeSchreibBeobachter(null);
+    const coupures = [];
+    setzeSchreibBeobachter(() => { coupures.push(structuredClone(MEM)); });
+    try { await backupWiederherstellen(photo, { rolle: "master" }); } finally { setzeSchreibBeobachter(null); }
+    expect(coupures.length).toBeGreaterThan(0);
 
-    for (let n = 1; n <= ordre.length; n++) {
-      await vide();
-      let ecrites = 0;
-      setzeSchreibBeobachter(() => { ecrites++; });
-      try { await backupWiederherstellen(photo, { rolle: "master" }); } finally { setzeSchreibBeobachter(null); }
-      // Le magasin porte maintenant TOUT ; on rejoue l'arrêt en retirant ce
-      // que les écritures suivantes auraient posé.
-      for (const k of ordre.slice(n)) await sSet(k, null);
-      expect(ecrites).toBeGreaterThan(0);
+    for (let n = 1; n <= coupures.length; n++) {
+      for (const k of Object.keys(MEM)) delete MEM[k];
+      Object.assign(MEM, structuredClone(coupures[n - 1]));
       for (const id of (await sGet("state:fileindex", [])) || []) {
         expect(await getFile(id), "coupure après " + n + " écritures — blob manquant : " + id).toBeTruthy();
       }
@@ -208,7 +207,7 @@ describe("R26 · la restauration, ses blobs et ses index", () => {
 // ============================================================
 describe("R26 · la remise à zéro des tableaux et ce qui se PARAMÈTRE", () => {
   it("⑧ SAIN — les qualifications, le droit à congé et les papiers survivent au bouton", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid Nya", grund: "Vor dem Echtstart" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Vor dem Echtstart" });
     expect(await sGet("state:qualis", null), "le catalogue des qualifications RESTE").toHaveLength(1);
     const v = await sGet("state:verwaltung", {});
     expect(v.maDokumente, "les papiers RESTENT").toHaveLength(1);
@@ -219,7 +218,7 @@ describe("R26 · la remise à zéro des tableaux et ce qui se PARAMÈTRE", () =>
   });
 
   it("⑨ SAIN — …et ce qui se SAISIT part bien : le geste sert toujours à quelque chose", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid Nya", grund: "Vor dem Echtstart" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Vor dem Echtstart" });
     expect(await sGet("state:wa", null)).toEqual({});
     const v = await sGet("state:verwaltung", {});
     expect(v.schulungen, "les formations d'essai partent").toEqual([]);
@@ -228,7 +227,7 @@ describe("R26 · la remise à zéro des tableaux et ce qui se PARAMÈTRE", () =>
 
   it("⑩ SAIN — un motif vide est refusé et n'écrit RIEN, blancs compris", async () => {
     for (const grund of ["", "   ", undefined]) {
-      await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid Nya", grund })).rejects.toThrow();
+      await expect(dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund })).rejects.toThrow();
     }
     expect(await sGet("state:wa", null), "aucune donnée touchée").toEqual({ "KW33|0|0": { gemeldet: "Anna" } });
     expect(await dashboardResetAudit(), "aucune trace d'un acte qui n'a pas eu lieu").toEqual([]);
@@ -242,10 +241,10 @@ describe("R26 · la remise à zéro des tableaux et ce qui se PARAMÈTRE", () =>
 // ============================================================
 describe("R26 · l'effacement des protocoles et ce qu'il laisse derrière lui", () => {
   it("⑪ SAIN — l'audit des remises à zéro SURVIT à l'effacement des protocoles", async () => {
-    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Wilfrid Nya", grund: "Vor dem Echtstart" });
+    await dashboardsZuruecksetzen({ rolle: "master",  wer: "Proprietaire", grund: "Vor dem Echtstart" });
     expect(await dashboardResetAudit(), "la trace existe avant").toHaveLength(1);
 
-    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid Nya", grund: "Protokolle der Testphase" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund: "Protokolle der Testphase" });
     const audit = await dashboardResetAudit();
     const actions = audit.map((e) => e.aktion);
     expect(actions, "la remise à zéro d'hier est toujours là").toContain("dashboards_zurueckgesetzt");
@@ -255,14 +254,14 @@ describe("R26 · l'effacement des protocoles et ce qu'il laisse derrière lui", 
   });
 
   it("⑫ SAIN — le journal vidé s'ouvre sur l'acte qui l'a vidé : il ne repart pas innocent", async () => {
-    await adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid Nya", grund: "Protokolle der Testphase" });
+    await adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund: "Protokolle der Testphase" });
     const journal = (await sGet("state:eventlog", [])) || [];
     expect(journal.length, "le journal neuf porte son acte fondateur").toBeGreaterThan(0);
-    expect(JSON.stringify(journal)).toMatch(/Wilfrid Nya/);
+    expect(JSON.stringify(journal)).toMatch(/Proprietaire/);
   });
 
   it("⑬ SAIN — un motif vide est refusé ici aussi, et rien n'est effacé", async () => {
-    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Wilfrid Nya", grund: "  " })).rejects.toThrow();
+    await expect(adminProtokolleLoeschen({ rolle: "master",  wer: "Proprietaire", grund: "  " })).rejects.toThrow();
     expect(await sGet("state:eventlog", null), "le journal est intact").toHaveLength(1);
   });
 });

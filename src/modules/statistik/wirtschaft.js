@@ -9,14 +9,14 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js";
+import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js"; import { anteilDerRechnung } from "../../lib/geld.js"; import { schalterAn as eingSchalterAn } from "../../lib/schalterKarte.js";   // M2 hotfix marge : la part d'une facture, une seule règle · ST-17 : lecteur statistik:eingang_gedeckelt
 // 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
 // viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
 // Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
-import { isoWeek } from "../../lib/dates.js";
-import { median } from "./logic.js";
+import { isoWeek } from "../../lib/dates.js"; import { schalterAn as wirtSchalterAn } from "../../lib/schalterKarte.js";   // ST-02 (train 41) : statistik.entscheidung_frist_pflicht
+import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -159,7 +159,7 @@ export const WIRTSCHAFT_REGELN_STANDARD = {
 export const wirtschaftRegelnMitStandard = (r) => ({ ...WIRTSCHAFT_REGELN_STANDARD, ...(r || {}) });
 
 export function baustellenStatus({ marge = null, prognoseMarge = null,
-  datenQualitaet = null, regeln = null } = {}) {
+  datenQualitaet = null, regeln = null, lohnVorlaeufig = 0 } = {}) {   // ba-07 F7 : `lohnVorlaeufig` = Schichten dont la paie ne compte pas encore le Lohn
   const R = wirtschaftRegelnMitStandard(regeln);
   const gruende = [];
   let stufe = "gruen";
@@ -172,8 +172,8 @@ export function baustellenStatus({ marge = null, prognoseMarge = null,
   } else if (prognoseMarge != null && prognoseMarge < R.margeGruen && stufe === "gruen") {
     stufe = "orange"; gruende.push(`Prognose ${prozent(prognoseMarge)} unter Ziel`);
   }
-  const provisorisch = datenQualitaet != null && datenQualitaet < R.qualitaetMin;
-  if (provisorisch) gruende.push(`Datenqualität ${prozent(datenQualitaet)} — Bild unvollständig`);
+  const provisorisch = (datenQualitaet != null && datenQualitaet < R.qualitaetMin) || lohnVorlaeufig > 0;   // ba-07 F7 : un Lohn inconnu n'est jamais 0 € (G15 GESAMT-K4)
+  if (datenQualitaet != null && datenQualitaet < R.qualitaetMin) gruende.push(`Datenqualität ${prozent(datenQualitaet)} — Bild unvollständig`); if (lohnVorlaeufig > 0) { if (stufe === "gruen") stufe = "unvollstaendig"; gruende.push(`${lohnVorlaeufig} Schichten nicht bestätigt — Lohn vorläufig`); }
   return { stufe, provisorisch, gruende };
 }
 
@@ -267,9 +267,16 @@ export function projektZeitraeume({ projekte = [], zeilen = [], heute = new Date
 
 export function prognoseRechnen({ erloesIst = 0, erloesOffen = 0, kostenIst = 0,
   restKosten = 0, tageGelaufen = 0, tageRest = 0 } = {}) {
-  const lauf = tageGelaufen > 0 && tageRest > 0 ? (kostenIst / tageGelaufen) * tageRest : 0;
+  // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, 2) : la Prognose est SYMÉTRIQUE.
+  // Le rythme couru se projette sur ce qui reste — pour les coûts ET pour les
+  // Erlöse (§G). Projeter les seuls coûts rougissait toute Baustelle à mi-course
+  // (100k Erlös / 80k Kosten à 50 % : −60 % au lieu de 20 %). Les montants connus
+  // une fois (Forderungen offen, Restkosten) restent chacun de leur côté.
+  const laeuft = tageGelaufen > 0 && tageRest > 0;
+  const lauf = laeuft ? (kostenIst / tageGelaufen) * tageRest : 0;
+  const laufErloes = laeuft ? (erloesIst / tageGelaufen) * tageRest : 0;
   const kostenEnde = R2(kostenIst + restKosten + lauf);
-  const erloesEnde = R2(erloesIst + erloesOffen);
+  const erloesEnde = R2(erloesIst + erloesOffen + laufErloes);
   const ergebnis = R2(erloesEnde - kostenEnde);
   return { erloesEnde, kostenEnde, ergebnis,
     marge: erloesEnde > 0 ? R2(ergebnis / erloesEnde * 100) : null,
@@ -347,16 +354,16 @@ export function datenQualitaet({ fehlend = [], basisGewicht = 20 } = {}) {
 //  mesure « prévu contre obtenu » qui dit si une décision MARCHE.
 // ------------------------------------------------------------
 export const ENTSCHEIDUNG_STATUS = ["Vorgeschlagen", "In Prüfung", "Entschieden",
-  "In Umsetzung", "Umgesetzt", "Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"];
+  "In Umsetzung", "Umgesetzt", "Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"]; export const ENTSCHEIDUNG_GESCHLOSSEN = ["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"];   // statistik W3 : UNE liste des statuts clos (Cockpit ET Wirtschaftsbuch)
 
 export function entscheidungFehler(e) {
   if (!clean(e && e.problem)) return "Problem ist Pflicht";
   if (!clean(e && e.massnahme)) return "Maßnahme (Entscheidung) ist Pflicht";
   if (!clean(e && e.verantwortlich)) return "Verantwortlicher ist Pflicht (Regel 14)";
   if (!clean(e && e.baustelle)) return "Baustelle ist Pflicht";
-  return null;
+  if (entscheidungFristPflichtAn() && !clean(e && e.frist)) return "Frist ist Pflicht (K20.15)"; return null;   // ST-02 (QCM K20.15, propriétaire : « échéance obligatoire, effet attendu facultatif ») : sous EIN, une mesure sans Frist n'entre pas (elle ne serait jamais überfällig) ; le potentiel reste facultatif
 }
-
+export const ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER = "statistik.entscheidung_frist_pflicht"; export function entscheidungFristPflichtAn() { try { return wirtSchalterAn(ENTSCHEIDUNG_FRIST_PFLICHT_SCHALTER); } catch { return false; } }
 /** La Wirkung : obtenu contre prévu — au moins 60 % du prévu = bestätigt. */
 export function wirkungBewerten({ geplant = 0, erreicht = null } = {}) {
   if (erreicht == null) return { urteil: "offen", quote: null };
@@ -390,7 +397,7 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
   };
   const offeneJeBaustelle = new Map();
   for (const e of entscheidungen || []) {
-    if (["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"].includes(e.status)) continue;
+    if (ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)) continue;
     const k = key(e.baustelle);
     if (!offeneJeBaustelle.has(k)) offeneJeBaustelle.set(k, { anzahl: 0, potenzial: 0 });
     const o = offeneJeBaustelle.get(k);
@@ -412,10 +419,10 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
     const prognoseAktiv = !!zeit || erloesOffen > 0 || restKosten > 0;
     const status = baustellenStatus({ marge: z.marge,
       prognoseMarge: prognoseAktiv ? prognose.marge : null,
-      datenQualitaet: qualitaet.prozent, regeln: R });
+      datenQualitaet: qualitaet.prozent, regeln: R, lohnVorlaeufig: (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0) }); const lohnVorlaeufig = (hol(fehlendBy, k, z.baustelle) || []).reduce((s, f) => s + (f && f.lohnVorlaeufig ? (+f.anzahl || 1) : 0), 0);   // ba-07 F7
     const offen = offeneJeBaustelle.get(k) || { anzahl: 0, potenzial: 0 };
     return { ...z, status, prognose: prognoseAktiv ? prognose : null,
-      erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl };
+      erloesOffen, qualitaet, potenzial: offen.potenzial, entscheidungenOffen: offen.anzahl, lohnVorlaeufig };   // ba-07 F7 : la ligne porte le compte, l'alarme le lit
   });
   const rang = { rot: 0, orange: 1, unvollstaendig: 2, gruen: 3 };
   rows.sort((a, b) => (rang[a.status.stufe] - rang[b.status.stufe])
@@ -467,7 +474,7 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
         text: `${r.baustelle}: ${euro(r.erloesOffen)} Erlöse noch nicht gesichert.` });
     if (r.qualitaet && r.qualitaet.prozent < R.qualitaetMin)
       alarme.push({ typ: "daten_unvollstaendig", baustelle: r.baustelle, prio: "info",
-        text: `${r.baustelle}: Datenqualität ${prozent(r.qualitaet.prozent)} — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` });
+        text: `${r.baustelle}: Datenqualität ${prozent(r.qualitaet.prozent)} — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` }); else if (r.lohnVorlaeufig > 0) alarme.push({ typ: "lohn_vorlaeufig", baustelle: r.baustelle, prio: "info", text: `${r.baustelle}: ${r.lohnVorlaeufig} Schichten nicht bestätigt — Lohn vorläufig.` });   // ba-07 F7 (rejeu M1) : un Lohn vorläufig alarme même quand la qualité reste au-dessus du seuil
   }
   if (nichtZugeordnet > 0)
     alarme.push({ typ: "nicht_zugeordnet", baustelle: null, prio: "wichtig",
@@ -516,7 +523,7 @@ export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "",
 //
 //  CE QUE LE 07.08 AVAIT DÉJÀ, ET CE QUI MANQUAIT. Le bloc du haut sait
 //  répartir, classer, prévoir et simuler. Il lui manquait la chose que
-//  Wilfrid demande d'abord : dire de quoi il PARLE quand il parle d'argent.
+//  Proprietaire demande d'abord : dire de quoi il PARLE quand il parle d'argent.
 //  Quatre manques mesurés sur la tête de branche, le 30.09 :
 //
 //   ① UN ZÉRO MUET. `row.erloes` vaut 0 aussi bien pour un chantier
@@ -539,7 +546,7 @@ export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "",
 //
 //   ④ LE MOT « DÉFICIT » ARRIVE AVANT LA COMPLÉTUDE. Rien n'empêche
 //      aujourd'hui d'appeler « defizit » un chantier dont la seule facture
-//      n'est pas encore rentrée. Wilfrid : « signaler le niveau de
+//      n'est pas encore rentrée. Proprietaire : « signaler le niveau de
 //      complétude avant d'appeler cela un déficit ».
 //
 //  CE BLOC RÉPOND AUX QUATRE, EN LOGIQUE PURE. Il ne lit aucun magasin, ne
@@ -731,7 +738,7 @@ export function erloesStufen({ rechnungen = [], erbracht = [] } = {}) {
 /* ------------------------------------------------------------
  *  ③ LA COMPLÉTUDE AVANT TOUT MOT DE DÉFICIT.
  *
- *  Wilfrid : « signaler le niveau de complétude avant d'appeler cela un
+ *  Proprietaire : « signaler le niveau de complétude avant d'appeler cela un
  *  déficit ». Trois lacunes SUFFISENT à retirer le mot : une facture qui
  *  manque, un montant inconnu, une donnée non affectée. Les autres pèsent
  *  sur le pourcentage sans interdire le mot.
@@ -834,9 +841,35 @@ export function reihenKey(iso, achse = "monat") {
   return `${jeudi.getFullYear()}-KW${String(isoWeek(d)).padStart(2, "0")}`;
 }
 
+/** 28.10.2026 · R3.4 S1 — les KOSTEN d'une ligne de Rentabilität comme
+ *  mouvements datés, lus sur `zeile.kostenJeTag` (le moteur range chaque
+ *  centime sous son jour). Le test d'écran mesurait 1,26 € dans la série pour
+ *  431,45 € de Kosten : la série ne lisait que les positions directes.
+ *  INVARIANT : Σ betrag = `zeile.kosten`, au centime. Ce que le moteur n'a pas
+ *  daté (clé "") et l'écart d'un Lohn posé après coup (agrégat serveur,
+ *  `mitLohnkosten`) partent SANS date — la série les compte « ohne Datum »,
+ *  jamais dans un mois inventé. */
+export function kostenBewegungen(zeile) {
+  if (!zeile) return [];
+  const out = [];
+  let summeCt = 0;
+  for (const [tag, betrag] of Object.entries(zeile.kostenJeTag || {})) {
+    const c = Math.round((+betrag || 0) * 100);
+    if (!c) continue;
+    summeCt += c;
+    out.push({ datum: tag || null, art: "kosten", betrag: c / 100,
+      id: tag ? `kosten:${tag}` : "kosten:ohne-tag", quelle: "rentabilitaet" });
+  }
+  const restCt = Math.round((+zeile.kosten || 0) * 100) - summeCt;
+  if (restCt) out.push({ datum: null, art: "kosten", betrag: restCt / 100,
+    id: "kosten:ohne-tagesbezug", label: "Kosten ohne Tagesbezug (z. B. Lohn-Agregat)",
+    quelle: "rentabilitaet" });
+  return out;
+}
+
 /** `bewegungen` : [{ datum, art, betrag?, id?, label?, quelle? }] où `art`
  *  vaut `erloes_fakturiert`, `erloes_eingegangen`, `erbracht` ou `kosten`. */
-export function reihen({ bewegungen = [], achse = "monat" } = {}) {
+export function reihen({ bewegungen = [], achse = "monat", kostenFenster = null } = {}) {   // mod-statistik 11 (11.11.2026) : `kostenFenster` {von, bis} — la fenêtre où les Kosten SONT mesurées (la période affichée)
   const gewaehlt = REIHEN_ACHSEN.includes(achse) ? achse : "monat";
   const je = new Map();
   const ohneDatum = [];
@@ -863,21 +896,32 @@ export function reihen({ bewegungen = [], achse = "monat" } = {}) {
       art: clean(b.quelle) || clean(b.art), id: b.id, label: b.label,
       quelle: clean(b.quelle) || null }));
   }
+  const kVon = kostenFenster ? reihenKey(kostenFenster.von, gewaehlt) : null, kBis = kostenFenster ? reihenKey(kostenFenster.bis, gewaehlt) : null;
   const punkte = [...je.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
     .map((p) => {
       const fakturiert = betragSumme(p.erloesFakturiert, { titel: "Erlöse fakturiert" });
       const eingegangen = betragSumme(p.erloesEingegangen, { titel: "Erlöse eingegangen" });
       const erbracht = betragSumme(p.erbracht, { titel: "Erbracht, nicht fakturiert" });
       const kosten = betragSumme(p.kosten, { titel: "Kosten" });
-      const rechenbar = fakturiert.fest && kosten.fest
+      // mod-statistik 11 : les factures viennent du registre ENTIER, les Kosten de la seule période affichée. Un
+      // point hors de cette fenêtre n'a pas « 0,00 € de Kosten » : il n'a pas de mesure (`kostenGemessen: false`).
+      const draussen = !!kostenFenster && ((kVon && p.key < kVon) || (kBis && p.key > kBis)) && kosten.teile.length === 0;
+      const rechenbar = !draussen && fakturiert.fest && kosten.fest
         && (fakturiert.teile.length > 0 || kosten.teile.length > 0);
-      return { key: p.key, achse: p.achse, fakturiert, eingegangen, erbracht, kosten,
+      return { key: p.key, achse: p.achse, fakturiert, eingegangen, erbracht, kosten, kostenGemessen: !draussen,
         // Pas de point de courbe sans base : `null` se DESSINE comme un trou.
         ergebnis: rechenbar ? R2(fakturiert.wert - kosten.wert) : null,
         fest: rechenbar };
     });
+  // 04.11.2026 · AUD-D17-005 — Σ des périodes + « ohne Tagesbezug » = total :
+  // la ligne sans date porte ses MONTANTS, plus seulement leur nombre (staging
+  // VT2609-B04 : 8876,91 € de Kosten que le tableau ne montrait nulle part).
+  const summeOhne = (art) => R2(ohneDatum.filter((b) => (art === "kosten"
+    ? !["erloes_fakturiert", "erloes_eingegangen", "erbracht"].includes(b.art) : b.art === art))
+    .reduce((s, b) => s + (+b.betrag || 0), 0));
   return { achse: gewaehlt, punkte, ohneDatum: ohneDatum.length,
-    ohneDatumBelege: ohneDatum.map((b) => clean(b.id) || clean(b.label) || "?") };
+    ohneDatumBelege: ohneDatum.map((b) => clean(b.id) || clean(b.label) || "?"),
+    ohneDatumSumme: { fakturiert: summeOhne("erloes_fakturiert"), kosten: summeOhne("kosten") } };
 }
 
 /* ------------------------------------------------------------
@@ -890,9 +934,9 @@ export function reihen({ bewegungen = [], achse = "monat" } = {}) {
 
 export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
   const norm = (x) => clean(x).toLowerCase();
-  const je = new Map();
+  const je = new Map(); const jeProjekt = new Map();   // mod-statistik 12 (11.11.2026) : les lignes que CHAQUE projet couvre
   for (const p of (Array.isArray(projekte) ? projekte : [])) {
-    if (!p) continue;
+    if (!p) continue; const meine = new Set(); jeProjekt.set(p, meine);
     const anrs = new Set((p.anrs || []).map(norm).filter(Boolean));
     const zugeordnet = new Set((p.baustellen || []).map(norm).filter(Boolean));
     const titel = norm(p.titel);
@@ -904,14 +948,14 @@ export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
       const trifft = zugeordnet.has(k)
         || (clean(z.anr) && anrs.has(norm(z.anr)))
         || (titel && k === titel);
-      if (!trifft) continue;
+      if (!trifft) continue; meine.add(k);
       // Deux projets sur la même Baustelle : on additionne les budgets et on
       // NOMME les deux. Écraser le premier ferait mentir l'écart.
       const schon = je.get(k);
-      if (!schon) je.set(k, { baustelle: z.baustelle, budget,
+      if (!schon) je.set(k, { baustelle: z.baustelle, budget, quellen: [p],
         projekte: [{ id: p.id || null, titel: clean(p.titel) || null, budget }] });
       else {
-        schon.projekte.push({ id: p.id || null, titel: clean(p.titel) || null, budget });
+        schon.projekte.push({ id: p.id || null, titel: clean(p.titel) || null, budget }); schon.quellen.push(p);
         schon.budget = (schon.budget == null && budget == null) ? null
           : R2((schon.budget || 0) + (budget || 0));
       }
@@ -921,16 +965,22 @@ export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
     const k = norm(z && z.baustelle);
     const treffer = je.get(k) || null;
     const budget = treffer ? treffer.budget : null;
-    const ist = z && z.kosten != null ? R2(z.kosten) : null;
+    // mod-statistik 12 : le budget vit sur le PROJET. Quand le projet couvre plusieurs lignes, l'Ist est la somme
+    // de leurs Kosten — comparer le budget entier à UNE Baustelle rendait « −70 % » vert sur un projet à +20 %.
+    const gruppe = new Set([k]); for (const p of (treffer ? treffer.quellen : [])) for (const x of jeProjekt.get(p) || []) gruppe.add(x);
+    const teile = (Array.isArray(zeilen) ? zeilen : []).filter((x) => gruppe.has(norm(x && x.baustelle)));
+    const istBaustelle = z && z.kosten != null ? R2(z.kosten) : null;
+    const ist = gruppe.size > 1 ? (teile.every((x) => x && x.kosten != null) ? R2(teile.reduce((s, x) => s + (+x.kosten || 0), 0)) : null) : istBaustelle;
+    const mehr = gruppe.size > 1 ? { istBaustelle, baustellenImBudget: teile.map((x) => x.baustelle) } : {};
     if (budget == null || ist == null)
-      return { baustelle: z && z.baustelle, budget: null, ist,
+      return { baustelle: z && z.baustelle, budget: null, ist, ...mehr,
         abweichung: null, abweichungProzent: null,
         projekte: treffer ? treffer.projekte : [],
         zustand: treffer ? "regel_fehlt" : "kein_projekt",
         grund: !treffer ? "Kein Projekt für diese Baustelle"
           : (budget == null ? "Regel fehlt: kein Budget im Projekt hinterlegt"
             : "Kosten unbekannt") };
-    return { baustelle: z.baustelle, budget, ist,
+    return { baustelle: z.baustelle, budget, ist, ...mehr,
       abweichung: R2(ist - budget),
       abweichungProzent: budget > 0 ? R2((ist - budget) / budget * 100) : null,
       projekte: treffer.projekte, zustand: "gemessen", grund: null };
@@ -1073,7 +1123,7 @@ export function beitragsRangliste({ luecke = null, beitraege = [] } = {}) {
 
 export const SZENARIO_ARTEN = ["hotel_statt_fahrten", "stundensatz", "fehlende_rechnung", "frei"];
 
-const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
+const zahl = (x) => (x == null || x === "" ? null : zahlAusDe(x));   // mod-statistik 3 (11.11.2026) : « 19,5 » et « 2.500,00 » sont des nombres (champs inputMode="decimal") ; « 2.500 » vaut 2500, plus 2,50
 
 /** Un scénario → une mesure chiffrée, ou un refus motivé. */
 export function szenarioSchritt(sz) {
@@ -1140,7 +1190,7 @@ export function szenarioRechnen({ erloes = 0, kosten = 0, szenarien = [],
 /* ------------------------------------------------------------
  *  ⑨ CAUSE CONFIRMÉE, HYPOTHÈSE, ET LA TÂCHE QUI EN SORT.
  *
- *  Wilfrid : « distinguer cause confirmée de hypothèse, sans déduire la
+ *  Proprietaire : « distinguer cause confirmée de hypothèse, sans déduire la
  *  causalité de la seule corrélation ». La règle est dure et tient en une
  *  ligne : ce qui vient d'une COMPARAISON est une hypothèse, toujours.
  *  Une cause confirmée exige au moins un acte NOMMÉ — une facture, un LN,
@@ -1255,20 +1305,43 @@ export function abschlussBild({ vorher = null, nachher = null } = {}) {
  *  « Erlöse fakturiert » est `zeile.erloes`, c'est-à-dire l'ENCAISSÉ : il
  *  devient la stufe 2, et la stufe 1 reçoit enfin son vrai contenu.
  * ---------------------------------------------------------- */
-export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbracht = [] } = {}) {
+// 27.10.2026 R3.3 INHABER-ENTSCHEID (Etappe 2, Punkt 6) — « fakturiert » mêlait
+// l'encaissé DE LA PÉRIODE et TOUTES les créances ouvertes, de n'importe quelle
+// date : une facture de juin, encore ouverte, gonflait « fakturiert » d'octobre.
+// Avec `periode`/`anker` : « fakturiert (in der Periode) » = encaissé de la
+// période + créances dont la facture (datum, sinon von) tombe dans la période ;
+// « offene Forderungen » reste à part : TOUTES, au jour (Stichtag).
+// Sans période : la lecture d'avant, inchangée.
+export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbracht = [], periode = null, anker = null } = {}) {
   const z = zeile || {};
+  const mitPeriode = !!periode && anker != null;
+  const rechnungsTag = (f) => String((f && (f.datum || f.von)) || "").slice(0, 10);
+  const inDerPeriode = (f) => { const t = rechnungsTag(f); return !!t && inPeriode(t, periode, anker); };
   const name = clean(z.baustelle);
   const eingPosten = [betragPosten({
     wert: z.erloes == null || z.erloes === "" ? null : +z.erloes,
     art: "rentabilitaet", id: name || null, quelle: "geld.erloes",
     label: "Zugeordnete Zahlungseingänge",
     grund: z.erloes == null ? "kein Erlös zugeordnet" : "" })];
-  const fordPosten = (Array.isArray(forderungen) ? forderungen : [])
-    .filter((f) => f && clean(f.baustelle).toLowerCase() === name.toLowerCase())
-    .map((f) => betragPosten({ wert: f.offen == null || f.offen === "" ? null : +f.offen,
+  // 04.11.2026 · AUD-D17-001 — la part d'une créance pour CETTE Baustelle vient
+  // de l'affectation de `buildGeld` (`f.anteile`, même base que l'encaissé) ;
+  // le texte `baustelle` du registre ne fait plus foi. Une créance que rien ne
+  // rapproche (`anteile === null`) ne compte pour aucune Baustelle : elle se
+  // NOMME « nicht zugeordnet », sur la Baustelle que son texte désigne.
+  // Sans `anteile` (lecteur ancien), la lecture d'avant, inchangée.
+  const gleich = (a) => clean(a).toLowerCase() === name.toLowerCase();
+  const anteilHier = (f) => rechnungsAnteil(f, name);
+  const alleForderungen = (Array.isArray(forderungen) ? forderungen : []).filter(Boolean);
+  const fordDerBaustelle = alleForderungen
+    .map((f) => ({ f, q: anteilHier(f) })).filter((x) => x.q > 0);
+  const fordOhneAbgleich = alleForderungen.filter((f) => ("anteile" in f) && !f.anteile && gleich(f.baustelle));
+  const alsPosten = (liste) => liste
+    .map(({ f, q }) => betragPosten({ wert: f.offen == null || f.offen === "" ? null : R2(+f.offen * q),
       art: "rechnung", id: clean(f.nr) || null, quelle: "rechnungsregister",
-      label: `${clean(f.nr) || "Rechnung"} offen`,
+      label: `${clean(f.nr) || "Rechnung"} offen${q < 1 ? ` (Anteil ${String(R2(q * 100)).replace(".", ",")} %)` : ""}`,
       grund: f.offen == null ? "Offener Betrag unbekannt" : "" }));
+  const fordPosten = alsPosten(fordDerBaustelle);
+  const fordPeriode = mitPeriode ? alsPosten(fordDerBaustelle.filter((x) => inDerPeriode(x.f))) : fordPosten;
   // Stufe 3 — ce qui est fait et pas encore facturé. Sans liste fournie, on
   // n'INVENTE pas : quand la ligne dit elle-même qu'aucun Erlös n'existe en
   // face de ses coûts (`erloesFehlt`), on pose UN état « facture en attente »
@@ -1287,16 +1360,62 @@ export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbrac
       label: "Leistung erbracht, keine Rechnung zugeordnet",
       grund: "Rechnung ausstehend — Betrag unbekannt" }));
   return {
-    fakturiert: betragSumme([...eingPosten, ...fordPosten], { titel: "Erlöse fakturiert",
-      formel: "zugeordnete Zahlungseingänge + offene Forderungen dieser Baustelle" }),
+    fakturiert: mitPeriode
+      ? betragSumme([...eingPosten, ...fordPeriode], { titel: "Erlöse fakturiert (in der Periode)",
+        formel: "Zahlungseingänge der Periode + offene Rechnungen mit Rechnungsdatum in der Periode" })
+      : betragSumme([...eingPosten, ...fordPosten], { titel: "Erlöse fakturiert",
+        formel: "zugeordnete Zahlungseingänge + offene Forderungen dieser Baustelle" }),
     eingegangen: betragSumme(eingPosten, { titel: "Erlöse eingegangen",
       formel: "was der Geld-Motor dieser Baustelle an Zahlungseingängen zugeordnet hat" }),
     erbrachtOffen: betragSumme(erbPosten, { titel: "Erbracht, noch nicht fakturiert",
       formel: "Leistungen ohne zugeordnete Rechnung — Schätzung, kein Erlös" }),
-    forderung: betragSumme(fordPosten, { titel: "Offene Forderungen",
+    forderung: betragSumme(fordPosten, { titel: mitPeriode ? "Offene Forderungen (alle, Stichtag)" : "Offene Forderungen",
       formel: "Summe der offenen Beträge im Rechnungsregister" }),
+    // AUD-D17-001 : ce que le registre nomme pour cette Baustelle sans que le
+    // Rechnungsabgleich l'ait rapproché — ni 0 muet, ni Erlös.
+    nichtZugeordnet: betragSumme(fordOhneAbgleich.map((f) => betragPosten({ zustand: "nicht_zugeordnet",
+      schaetzwert: f.offen == null || f.offen === "" ? null : +f.offen, art: "rechnung", id: clean(f.nr) || null,
+      quelle: "rechnungsregister", label: `${clean(f.nr) || "Rechnung"} offen`,
+      grund: "nicht zugeordnet — Rechnungsabgleich offen" })), { titel: "Rechnungen nicht zugeordnet",
+      formel: "offene Rechnungen dieser Baustelle, die der Rechnungsabgleich keinem Einsatz zuordnet" }),
   };
 }
+
+/** 04.11.2026 · AUD-D17-005 — la part d'une facture pour UNE Baustelle : celle
+ *  de l'affectation (`anteile`, buildGeld) ; sans elle (lecteur ancien), le
+ *  texte du registre. `null` = non rapprochée : 0 partout. */
+export function rechnungsAnteil(r, baustelle) {
+  // M2 hotfix marge (11.11.2026) : la règle vit dans `lib/geld.js`, là où `anteile` naît —
+  // la marge sur factures (`margeRechnungAnwenden`) lit la MÊME part que Wirtschaft.
+  return anteilDerRechnung(r, baustelle);
+}
+
+/** Les factures d'une série : le registre ENTIER (`geld.rechnungen`) quand le
+ *  moteur le fournit, sinon les seules créances (lecture d'avant). */
+export function serienRechnungen(geld, forderungen = []) {
+  if (geld && Array.isArray(geld.rechnungen)) return geld.rechnungen;
+  return (Array.isArray(forderungen) ? forderungen : []).filter(Boolean).map((f) => ({ ...f,
+    netto: f.netto != null ? +f.netto : (f.betrag != null ? +f.betrag : R2((+f.eingNetto || 0) + (+f.offen || 0))) }));
+}
+
+/** 04.11.2026 · AUD-D17-005 — les mouvements d'Erlös d'UNE Baustelle pour la
+ *  série : chaque facture du registre au jour de la facture (datum, sinon
+ *  von), pour la part que l'affectation lui donne. */
+export function erloesBewegungen(geld, forderungen = [], baustelle = "") {
+  const out = [];
+  for (const r of serienRechnungen(geld, forderungen)) {
+    const q = rechnungsAnteil(r, baustelle);
+    const datum = String(r.datum || r.von || "").slice(0, 10);
+    if (!(q > 0) || !datum) continue;
+    const fakturiert = R2((+r.netto || 0) * q);
+    if (fakturiert > 0)
+      out.push({ datum, art: "erloes_fakturiert", betrag: fakturiert, id: r.nr, quelle: "rechnungsregister" });
+    const eingegangen = R2((+r.eingNetto || 0) * q);
+    const eingBetrag = eingangGedeckeltAn() ? R2(Math.min(eingegangen, Math.max(0, fakturiert))) : eingegangen; if (eingBetrag > 0)   // ST-17 : EIN, l'encaissé ne dépasse jamais le facturé net d'avoirs (= l'Erlös de buildGeld)
+      out.push({ datum, art: "erloes_eingegangen", betrag: eingBetrag, id: r.nr, quelle: "rechnungsregister" });
+  }
+  return out;
+} export const EINGANG_GEDECKELT_SCHALTER = "statistik:eingang_gedeckelt"; export function eingangGedeckeltAn() { try { return eingSchalterAn(EINGANG_GEDECKELT_SCHALTER); } catch { return false; } }   // ST-17 (train 42), AUS par défaut
 
 /* ------------------------------------------------------------
  *  ⑬ LES LACUNES D'UNE LIGNE, NOMMÉES — l'entrée de la complétude.
@@ -1305,9 +1424,12 @@ export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbrac
  *  fabriquerait sa propre liste, et deux écrans donneraient deux verdicts
  *  sur le même chantier.
  * ---------------------------------------------------------- */
-export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = null } = {}) {
+export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = null, unbestaetigt = 0 } = {}) {   // P038-2 (11.11.2026) : `unbestaetigt` — les Schichten de la période que ni la Zusage ni la paie n'ont confirmées (einsatzKennzahlenJeBaustelle), comme le Cockpit les compte
   const z = zeile || {};
   const out = [];
+  if (+unbestaetigt > 0)   // P038-2 : LUECKE_ARTEN.stunden_offen existait, aucun producteur ne l'émettait — Wirtschaft disait « 83 % » quand le Controlling disait « 42 Schichten nicht bestätigt — Lohn vorläufig »
+    out.push({ art: "stunden_offen", ref: clean(z.baustelle) || null,
+      text: `${+unbestaetigt} ${+unbestaetigt === 1 ? "Schicht" : "Schichten"} nicht bestätigt — Lohn vorläufig` });
   const s = stufen || erloesStufenJeBaustelle({ zeile: z });
   if (s.erbrachtOffen.teile.length)
     out.push({ art: "rechnung_fehlt", ref: clean(z.baustelle) || null,
@@ -1322,4 +1444,88 @@ export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = nu
     out.push({ art: "regel_fehlt", ref: null,
       text: `Kein belastbarer Vergleich: ${vergleich.grund}` });
   return out;
+}
+
+// 27.10.2026 · ORDRE DE PROPRIETAIRE — « rien ne doit être redondant » : l'ancienne
+// Defizitanalyse (`DefizitTab`) quitte l'écran Wirtschaft qu'elle doublait.
+// La Baustelle que « Analysieren » de la Rentabilität a choisie était lue par
+// elle SEULE : la clé vit désormais ici, et l'écran Wirtschaft la lit.
+export const DEFIZIT_SEL = "statistik:defizit:baustelle";
+/** La Baustelle à ouvrir : celle que la Rentabilität a choisie si elle est
+ *  connue (ou si les lignes ne sont pas encore là), sinon le premier déficit. */
+export function startBaustelle(zeilen = [], gemerkt = "") {
+  if (gemerkt && (!zeilen.length || zeilen.some((r) => r.baustelle === gemerkt))) return gemerkt;
+  const defizit = zeilen.find((r) => r.defizit) || zeilen.find((r) => r.erloesFehlt);
+  return (defizit || zeilen[0] || { baustelle: "" }).baustelle;
+}
+
+// ============================================================
+//  R3.3 — LES HEURES ET LES SCHICHTEN NON CONFIRMÉES D'UNE PÉRIODE.
+//  Le cockpit divisait les coûts DE LA PÉRIODE par les heures de TOUS les
+//  temps (« Kosten je Mitarbeiterstunde »), et comptait les Schichten non
+//  confirmées d'autres mois. Les deux se lisent désormais sur la période
+//  affichée. Clé : le nom de Baustelle en minuscules (celle du cockpit).
+// ============================================================
+export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr", anker = new Date(), lohnZaehlt = null, netBy = null } = {}) {   // D9 stat-mineurs (C.aud-stat 07.11, fabec2574) : `netBy` = geld.netBy, les heures que le Lohn a payées (Ist, Zeitbefund) ; sans lui, les minutes du plan · ba-07 F7 (12.11.2026) : `lohnZaehlt(e)` = le juge de la PAIE ; une Schicht payable qu'elle refuse est un Lohn VORLÄUFIG
+  const stunden = Object.create(null);
+  const unbestaetigt = Object.create(null);
+  for (const e of einsaetze || []) {
+    if (!e || !inPeriode(e.date, periode, anker)) continue;
+    const k = clean(e.baustelle).toLowerCase();
+    if (!k) continue;
+    if (e.unbestaetigt || e.lohnZaehltNicht || (typeof lohnZaehlt === "function" && e.wirk && e.wirk.lohn && !lohnZaehlt(e))) unbestaetigt[k] = (unbestaetigt[k] || 0) + 1;   // P038-1 (11.11.2026) : aussi la Schicht que la porte de la paie ne paie pas encore (marquée par firmenkosten.js#lohnPforteMarkiert) · ba-07 F7 : ou refusée par le juge `lohnZaehlt` — union (train 33), une Schicht ne compte qu'une fois
+    const net = netBy ? +(netBy[e.id] || 0) : +e.net; if (e.wirk && e.wirk.zaehlt && net > 0) stunden[k] = (stunden[k] || 0) + net / 60;   // D9 : heures du Lohn si netBy
+  }
+  return { stunden, unbestaetigt };
+}
+
+/* ------------------------------------------------------------
+ *  mod-statistik 7..10 (11.11.2026) — QUATRE LECTURES DU COCKPIT, SORTIES DE
+ *  L'ÉCRAN POUR ÊTRE MESURÉES (WirtschaftCockpit.jsx les appelle).
+ * ---------------------------------------------------------- */
+
+/** mod-statistik 7 — les Forderungen ouvertes par Baustelle, par la MÊME règle que le détail
+ *  (`rechnungsAnteil` : les `anteile` de la facture, AUD-D17-001). Le tableau de pilotage lisait le TEXTE
+ *  `f.baustelle` du registre à 100 % : une facture rattachée à BAU-ECHT mais libellée « Sammel Kunde Nord »
+ *  donnait 0 € au tableau et 1.000 € dans le détail de la même ligne. Clé : nom en minuscules. */
+export function erloesOffenJeBaustelle(forderungen = [], zeilen = []) {
+  const by = Object.create(null);
+  for (const z of zeilen || []) {
+    const k = clean(z && z.baustelle).toLowerCase();
+    if (!k || k in by) continue;
+    const s = R2((forderungen || []).reduce((t, f) => t + (+((f && f.offen) || 0) || 0) * rechnungsAnteil(f, z.baustelle), 0));
+    if (s > 0) by[k] = s;
+  }
+  return by;
+}
+
+/** mod-statistik 8 — Regel 3 : des Verwaltungskosten RÉELS « déjà saisis DANS LA PÉRIODE » font taire la
+ *  Pauschale. L'écran cherchait dans TOUTE la liste, sans période : un seul coût « verwaltung » de 2025
+ *  éteignait la Pauschale de chaque Baustelle, pour toujours. Même fenêtre que le moteur
+ *  (`positionenDerPeriode` sur les récurrences dépliées jusqu'au horizon). */
+export function hatEchteVerwaltungInPeriode(alleKosten = [], periode, anker) {
+  const echt = (k) => !!k && k.kategorie === "verwaltung" && !k.pauschalisiert;
+  const kandidaten = (alleKosten || []).filter(echt);
+  if (!kandidaten.length) return false;
+  return positionenDerPeriode(expandRecurring(kandidaten, { bis: kostenHorizont(periode, anker) }), periode, anker).some(echt);
+}
+
+/** mod-statistik 10 — le refus du formulaire des règles, ou `null`. Un champ VIDÉ reste « vide » (les champs
+ *  ne passent plus par `+valeur`, qui faisait de "" un 0 enregistré sans un mot). */
+export function wirtschaftRegelnFormFehler(form) {
+  const f = form || {};
+  const felder = { margeGruen: "Grün ab Marge (%)", margeOrange: "Orange ab Marge (%)",
+    qualitaetMin: "Qualitäts-Schwelle (%)", verwaltungWert: "Verwaltungs-Wert" };
+  for (const [feld, wort] of Object.entries(felder)) {
+    const v = f[feld];
+    if (v == null || (typeof v === "string" && clean(v) === "") || zahlAusDe(v) == null) return { feld, wort };
+  }
+  if (zahlAusDe(f.margeOrange) > zahlAusDe(f.margeGruen)) return { feld: "margeOrange", ordnung: true };
+  return null;
+}
+/** Le formulaire en nombres (virgule allemande comprise) — ce que la porte reçoit. */
+export function wirtschaftRegelnAusForm(form) {
+  const f = form || {};
+  return { ...f, margeGruen: zahlAusDe(f.margeGruen), margeOrange: zahlAusDe(f.margeOrange),
+    qualitaetMin: zahlAusDe(f.qualitaetMin), verwaltungWert: zahlAusDe(f.verwaltungWert) };
 }

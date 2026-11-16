@@ -1,4 +1,4 @@
-// ============================================================
+// ============================================================ CODE NON MONTÉ (FAUTE-A2-modules-05, 13.11.2026) : aucun écran n'importe ce fichier ; ses bancs le jouent seul et ses promesses ne sont PAS tenues à l'écran par lui. Où vit le vrai code : la vraie barre du bas est `mobbarAnsichten` de lib/menue.js, rendue par App.jsx (nav.mobbar) ; la barre MA est modules/maTabbar/MaNav.jsx.
 //  P3 · LA COQUE — LA BARRE MOBILE, RENDUE.
 //  29.09.2026 — section 4A règle 5 : quatre entrées par profil, plus
 //  « Mehr ». Le choix des quatre et les compteurs vivent dans
@@ -54,7 +54,7 @@ export default function Mobbar({ drole, nav, file, view, onGo, onMehr }) {
       ))}
       <button type="button" className="mobbar-mehr" data-anker="schale-mobbar-mehr"
         title={mehr.pastille.unbekannt ? tt(mehr.pastille.titel) : tt("Das ganze Menü öffnen")}
-        aria-haspopup="menu" onClick={() => onMehr && onMehr()}>
+        onClick={() => onMehr && onMehr()}>
         <span className="mobbar-ic" aria-hidden="true">☰</span>
         <span>{tt("Mehr")}</span>
         {mehr.pastille.zeigen

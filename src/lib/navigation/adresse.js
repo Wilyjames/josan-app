@@ -34,7 +34,8 @@
 //  RÈGLE 1 : une adresse n'est pas un droit. Ce module ne fait que lire et
 //  écrire des chemins ; l'écran passe toujours par `go`, qui juge.
 // ============================================================
-import { isoWeek, revDate } from "../dates.js";
+import { MA_START_REITER } from "../maStartPlan.js";
+import { isoWeek, isoJahr, revDate } from "../dates.js";
 
 /** Les écrans qui portent une semaine (le sélecteur de semaine de la coque). */
 export const WOCHEN_SICHTEN = Object.freeze(["plan", "bilanz", "wa", "unbest", "fuel", "material", "ln", "durchfuehrung", "msgs"]);
@@ -42,12 +43,12 @@ export const WOCHEN_SICHTEN = Object.freeze(["plan", "bilanz", "wa", "unbest", "
 const SICHT_RE = /^[a-z][a-z0-9_]{0,40}$/;
 const KW_RE = /^kw(\d{1,2})-(\d{4})$/;
 
-/** L'année ISO d'un lundi : celle de son jeudi. Le 29.12.2025 est en KW 1 de 2026. */
-function isoJahr(montag) {
-  const d = new Date(montag.getTime());
-  d.setDate(d.getDate() + 3);
-  return d.getFullYear();
-}
+//  T-01 (audit transverse 11.11) — la copie privée d'`isoJahr` (champs LOCAUX) est
+//  retirée : à l'ouest de UTC, le lundi 29.12.2025 (KW 1 de 2026) donnait « kw1-2025 ».
+//  `isoJahr` vient désormais de `dates.js`, jumelle de `isoWeek` (calendrier de Berlin).
+//  Une règle, un fabricant. Six lignes pour six lignes : aucune ligne ne se décale.
+//  (Note complète en fin de fichier.)
+//
 
 /** « kw41-2026 » pour le lundi donné ; "" pour une date illisible. */
 export function kwSegment(montag) {
@@ -213,7 +214,15 @@ export function akteObjekt(weeks, baustelleKey) {
 //  retour du téléphone, le premier écran du Mitarbeiter, revienne à
 //  l'onglet d'avant au lieu de fermer l'app.
 // ============================================================
-export const MA_ADRESS_TABS = Object.freeze(["heute", "plan", "stunden", "chat", "material", "antr", "profil"]);
+export const MA_ADRESS_TABS = Object.freeze(["heute", "plan", "stunden", "chat", "tank", "material", "antr", "profil"]);   // 07.11 T2-a v20 : « tank » s ajoute ; « antr » et « profil » restent des adresses (hors barre : notifications, tutoriel, avatar)
+// r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : der Mitarbeiter landet
+// nach dem Login und beim Öffnen auf seinem PLAN. lib/maStartPlan.js (r363.2)
+// stellt dafür die Adresse auf /ma/plan, aber nur über AuthGate ; ohne diese
+// Adresse (anderer Einstieg, Adresse gesperrt) öffnete App.jsx « heute ». Jetzt
+// ist auch der Reiter OHNE Adresse der Plan. Eine Adresse `/ma/<reiter>`
+// (Zurück-Geste, Deep-Link) gewinnt weiterhin. Eine Quelle : MA_START_REITER ;
+// `ma/maSchale.js` (ohne Importe) trägt dieselbe Konstante, die Bank vergleicht.
+export const MA_START_TAB = MA_START_REITER;
 
 export function maAdresseBauen(tab) {
   return MA_ADRESS_TABS.includes(tab) ? `/ma/${tab}` : "/ma";
@@ -224,3 +233,55 @@ export function maAdresseLesen(pfad) {
   const m = /^\/ma\/([a-z]+)\/?$/.exec(String(pfad || "").split(/[?#]/)[0]);
   return m && MA_ADRESS_TABS.includes(m[1]) ? m[1] : null;
 }
+
+/** P019-F6 · 11.11.2026 — le refus d'une vue. Une adresse que AUCUN menu ne connaît (lien périmé, faute de frappe) n'est
+ *  pas un refus de profil : « Diese Seite gibt es nicht (mehr). ». Une vue connue garde le refus nommé (écran ET profil).
+ *  `label` = libellé du menu (NAVG) ou null ; `tt` optionnel traduit les morceaux fixes (App passe le sien). */
+export function ansichtVerweigertText({ label, profil, tt } = {}) {
+  const t = typeof tt === "function" ? tt : (s) => s;
+  const l = typeof label === "string" ? label.trim() : "";
+  if (!l) return t("Diese Seite gibt es nicht (mehr).");
+  return `${l} — ${t("Diese Ansicht ist für dein Profil nicht freigegeben")} (${String(profil == null ? "" : profil)})`;
+}
+
+// ============================================================
+//  11.11.2026 · « LINK KOPIEREN » (décision du propriétaire, bus …a6t4 ;
+//  020-F1, P070-02, P060-F6) — LES DEUX PORTES DU LIEN COPIÉ, PURES.
+//
+//  Depuis le 05.11 (lib/startAnsicht.js ①②), tout CHEMIN redevient
+//  l'accueil au démarrage et à la connexion : un rechargement repart de
+//  « / ». Un lien COPIÉ porte donc l'endroit dans la query, que la garde
+//  garde : `/?ort=/verlauf`. La coque le relit UNE fois au montage, l'efface
+//  de l'adresse, et l'ouvre PAR `go` (App.jsx, `ortAnwenden`) : sans le droit,
+//  `go` refuse, rien ne s'ouvre et l'adresse revient à l'accueil.
+//  App.jsx (l.4948 lecture, l.4961 lien) fait exactement ceci en ligne ;
+//  src/__tests__/m2-link-kopieren-1111/link-coque-gleich-adresse.test.js tient
+//  les deux écritures ensemble.
+// ============================================================
+/** Le lien qu'on copie pour un chemin d'endroit : l'accueil, l'endroit en query. */
+export function linkAdresse(pfad) {
+  return "/?ort=" + encodeURIComponent(String(pfad || "/"));
+}
+
+/** L'endroit qu'une arrivée demande : la marque `?ort=` d'un lien copié
+ *  (un chemin local, jamais `//hôte`), sinon le chemin. `null` = l'accueil. */
+export function ortAusAdresse(loc) {
+  const l = loc || {};
+  let ort = null;
+  try {
+    const q = new URLSearchParams(String(l.search || "")).get("ort");
+    if (q && /^\/(?!\/)/.test(q)) ort = q;
+  } catch { ort = null; }
+  return adresseLesen(ort || l.pathname);
+}
+// ------------------------------------------------------------
+//  T-01 (audit transverse 11.11, ancien constat RAPPORT-L04 « A ROUTER » n°15)
+//  — L'ANNÉE ISO SE LIT SUR LE MÊME CALENDRIER QUE LE NUMÉRO. Ce module avait
+//  sa copie privée d'`isoJahr`, écrite sur les champs LOCAUX (setDate puis
+//  getFullYear), alors que son voisin `isoWeek` lit déjà le calendrier de
+//  Berlin. À l'ouest de UTC, le lundi 29.12.2025 — KW 1 de 2026 — donnait
+//  l'adresse « kw1-2025 » : le lien ouvrait une semaine d'un an trop tôt.
+//  La copie est retirée ; c'est la jumelle de `isoWeek` dans `dates.js`
+//  (BUGS-947, 16.10.2026) qui répond, par la même autorité et le même
+//  calendrier. Une règle, un fabricant.
+// ------------------------------------------------------------

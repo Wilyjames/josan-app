@@ -35,6 +35,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { liesDrehbuch, pruefeGeste, DREHBUCH_DIR, RACINE, PROFILE, FENSTER } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { ansichtenVon, schreibRollen, SCHREIB_BEREICHE, DROLE_LABEL, ALLE_PROFILE } from "../../lib/roles.js";
+import { torWacheBereich } from "../../../scripts/v10/gardes/ohne-kommentare.mjs";
 
 const lies = (p) => readFileSync(join(RACINE, p), "utf8");
 const RELEVE = JSON.parse(lies("docs/AUTOPILOT/VT2609/LAUF-4/PROFILE-LAUF-4.json"));
@@ -101,19 +102,16 @@ function rechtVon(porte) {
     // porte plusieurs gardes (mesuré le 15.10 : les repositories cités n'en
     // portent qu'une seule, la fenêtre n'apportait donc rien — elle ne pouvait
     // que rater).
-    const txt = zeilen(t.datei).join("\n");
-    const toutes = [...txt.matchAll(/torWache\(/g)].map((m) => m.index);
-    const depart = txt.split("\n").slice(0, Math.max(0, wa.zeile - 1)).join("\n").length;
-    const i = toutes.length
-      ? toutes.reduce((a, b) => (Math.abs(b - depart) < Math.abs(a - depart) ? b : a))
-      : -1;
-    let d = 0, j = i + 8;
-    for (; j < txt.length; j++) { if (txt[j] === "(") d++; else if (txt[j] === ")" && --d === 0) break; }
-    const call = txt.slice(i, j + 1);
-    const ohne = (call.match(/ohneWache:\s*\[([^\]]*)\]/) || [null, ""])[1];
-    if ([...ohne.matchAll(/"([A-Za-z0-9_]+)"/g)].some((x) => x[1] === methode)) return null;
-    const je = Object.fromEntries([...((call.match(/je:\s*\{([^}]*)\}/) || [null, ""])[1]).matchAll(/"?([A-Za-z0-9_]+)"?\s*:\s*"([a-z_]+)"/g)].map((x) => [x[1], x[2]]));
-    return { bereich: je[methode] || (call.match(/torWache\(\s*"([a-z_]+)"/) || [])[1], wache: "torWache" };
+    //
+    // 11.11.2026 (M2.balayage, FAUTE …553w) — LE DÉPARTAGE N'ÉLIT PLUS UN
+    // COMMENTAIRE. Il cherchait `torWache(` dans le texte BRUT : un correctif
+    // qui fait glisser l'appel derrière le nom de la garde cité en prose
+    // faisait élire la prose (`bereich: undefined`, quinze motifs faux d'un
+    // coup). La recherche lit désormais le CODE seul — commentaires et
+    // chaînes blanchis à leur place (scripts/v10/gardes/ohne-kommentare.mjs).
+    const bereich = torWacheBereich(zeilen(t.datei).join("\n"), wa.zeile, methode);
+    if (bereich === null) return null;
+    return { bereich, wache: "torWache" };
   }
   const b = wa.beleg && wa.beleg.match(/darfSchreiben\(\s*"([a-z_]+)"/);
   if (b) return { bereich: b[1], wache: "darfSchreiben" };
@@ -196,7 +194,14 @@ describe("LAUF 4 · K10 · le travail de chaque profil (Wortlaut 545)", () => {
       if (!(e.v3 || []).length && !deck.length) leer.push(`${p} › ${e.view}`);
       for (const id of e.deckung || []) if (!DECKUNG_IDS.has(id)) leer.push(`${p} › ${e.view} : geste annoncé absent ${id}`);
     }
-    expect(leer).toEqual([]);
+    // r35 Q4 (28.10.2026) : QM sieht seit dem Inhaber-Entscheid vom 27.10 (20261028030300) alle Menüs
+    // NUR LESEND ; das K10-Relevé trägt diese 24 Einträge (« offen »), ein Geste je Paar fehlt noch.
+    // GENAU diese Liste — jede weitere Lücke bleibt rot, und ein gespielter Geste muss sie hier streichen.
+    const OFFEN_R35_Q4 = ["gfcockpit", "koord", "todosall", "ziele", "ueberwachung", "cockpit", "finanzen", "rentab",
+      "statzuord", "statkosten", "defizit", "matverfolgung", "notation", "wa", "unbest", "fzpostfach", "urlaubverw",
+      "kosten", "medizinisch", "lohn", "lohnmonat", "speicher", "stamm", "diagnose"].map((v) => `qm › ${v}`);
+    expect(leer.filter((x) => !OFFEN_R35_Q4.includes(x))).toEqual([]);
+    expect(OFFEN_R35_Q4.filter((x) => !leer.includes(x)), "un geste joué ferme une entrée : la retirer de OFFEN_R35_Q4").toEqual([]);
   });
 
   it("⑥ chaque tâche de métier relevée (jour, semaine, mois) a au moins un geste", () => {

@@ -25,7 +25,8 @@ import {
 import { rezeptFuerGeste, fehlendeWerte } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
-import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen, klicken, voletOeffnen, istAktAnker, AKT_VERBEN } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen, klicken, voletOeffnen, istAktAnker, AKT_VERBEN, glockeWert } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { familienAufloesen, familienWaehler, letzterSchreibIndex } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
 
 const ECRAN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "scripts", "v10", "lauf4", "ecran");
@@ -33,7 +34,7 @@ const el = (x = {}) => ({ text: "", wert: null, anzeige: null, sichtbar: true, z
 
 describe("LAUF 4 · K9 · les pas d'un geste", () => {
   it("① la forme d'un pas, et la faute nommée quand elle manque", () => {
-    expect(SCHRITT_ARTEN).toEqual(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
+    expect(SCHRITT_ARTEN).toEqual(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies", "miss"]);
     expect(schrittArt({ klick: "a" })).toBe("klick");
     expect(schrittArt({ inconnu: "a" })).toBe(null);
     expect(pruefeSchritte([{ geh: "plan" }, { klick: "a" }, { fuelle: "b", wert: "x" }, { waehle: "c", rang: 0 }, { taste: "Enter" }, { bestaetige: true }])).toEqual([]);
@@ -253,7 +254,7 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     // s'allonge, et le mauvais côté de la faute n'a pas changé : une option
     // nommée dans le README doit exister QUELQUE PART dans le code qu'on fait
     // taper.
-    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs", "pruefen.mjs", "leseplan.mjs"]
+    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs", "pruefen.mjs", "leseplan.mjs", "couverture-minimale.mjs"]
       .map((f) => readFileSync(join(ECRAN, f), "utf8")).join("\n");
     const imCode = new Set([...code.matchAll(/"(--[a-z][a-z-]+)"/g)].map((m) => m[1]));
     // LE COMPARATEUR LIT SES OPTIONS AUTREMENT, et le banc doit le lire comme
@@ -578,5 +579,127 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     // les trois attributs sont là, et dans cet ordre, pour toute ancre nommée
     const ordre = ankerSelektor("x-y", {}).split(",");
     expect(ordre.map((o) => o.replace(/[="].*/, ""))).toEqual(["[data-anker", "[data-testid", "#x-y", "[data-geste"]);
+  });
+});
+
+// ⑪ 05.11.2026 — LA CONDITION D'UN PAS (`wenn` / `wennNicht`), pour
+// « ouvre le Kasten du chantier s'il existe, sinon crée-le » (rz-el-schicht).
+describe("⓫ la condition d'un pas", () => {
+  it("se lit, se résout dans eingabe, et ses fautes se nomment", async () => {
+    const { bedingungVon, BEDINGUNGEN } = await import("../../../scripts/v10/lauf4/ecran/schritte.mjs");
+    expect(BEDINGUNGEN).toEqual(["wenn", "wennNicht"]);
+    expect(bedingungVon({ klick: "a", wenn: "z" })).toEqual({ anker: "z", da: true });
+    expect(bedingungVon({ klick: "a", wennNicht: "z" })).toEqual({ anker: "z", da: false });
+    expect(bedingungVon({ klick: "a" })).toBe(null);
+    const [s] = schritteAufloesen([{ klick: "x", wenn: '[title="${eingabe.n}"]' }], { n: "B05" });
+    expect(s.wenn).toBe('[title="B05"]');
+    expect(pruefeSchritte([{ klick: "a", wenn: "b", wennNicht: "c" }])).toEqual(["pas 0 : wenn et wennNicht à la fois"]);
+    expect(pruefeSchritte([{ klick: "a", wennNicht: " " }])).toEqual(["pas 0 : wennNicht sans ancre"]);
+    expect(pruefeSchritte([{ klick: "a", wenn: "${eingabe.fehlt}" }], {})[0]).toContain("wenn cite");
+  });
+
+  it("rz-el-schicht ne pose un Kasten neuf que si la ligne du chantier manque, et ne reclique jamais un jour actif", () => {
+    const r = JSON.parse(readFileSync(join(ECRAN, "rezepte", "rz-el-schicht.json"), "utf8"));
+    expect(pruefeSchritte(r.schritte)).toEqual([]);
+    const poser = r.schritte.find((x) => x.klick === "einsatzleiter-plan-kasten-poser");
+    const oeffnen = r.schritte.find((x) => x.nav && x.wenn);
+    expect(poser.wennNicht).toBe(oeffnen.wenn);
+    expect(oeffnen.klick).toContain('[data-anker="wochenplan.zeile"]');
+    const tag = r.schritte.find((x) => typeof x.klick === "string" && x.klick.includes("kasten.tag"));
+    expect(tag.klick).toContain(":not(.on)");
+    expect(tag.wenn).toBe(tag.klick);
+  });
+});
+
+// ⑫ 05.11.2026 — LA MESURE D'UN PAS (`miss`), pour lier rz-el-schicht à la
+// ligne qu'il ajoute dans un Kasten réutilisé (relecture de 38810b96e).
+describe("⓬ la mesure d'un pas", () => {
+  it("se cite après avoir été prise, se remplace au jeu, et ses fautes se nomment", async () => {
+    const { messEinsetzen, messSoll, messPfade, SCHRITT_ARTEN } = await import("../../../scripts/v10/lauf4/ecran/schritte.mjs");
+    expect(SCHRITT_ARTEN).toContain("miss");
+    expect(schreibt({ miss: "a", als: "n" })).toBe(false);          // lecture seule : jouée à blanc
+    expect(messPfade('[data-zeile="${mess.neu}"]')).toEqual(["neu"]);
+    expect(messPfade("$mess.n")).toEqual(["n"]);
+    expect(messEinsetzen({ waehle: '[data-zeile="${mess.neu}"]', text: "x" }, { neu: 3 }).waehle).toBe('[data-zeile="3"]');
+    expect(messEinsetzen({ miss: "a", soll: "$mess.n", plus: 1 }, { n: 2 }).soll).toBe(2);
+    expect(messSoll({ miss: "a", soll: 2, plus: 1 })).toBe(3);
+    expect(messSoll({ miss: "a", als: "n" })).toBe(null);
+    expect(() => messEinsetzen({ warte: '[data-zeile="${mess.neu}"]' }, {})).toThrow(/mesure introuvable/);
+    // une mesure citée AVANT d'être prise
+    expect(pruefeSchritte([{ warte: '[x="${mess.n}"]' }, { miss: "a", als: "n" }])).toEqual(["pas 0 : warte cite ${mess.n}, qu'aucun pas miss antérieur ne mesure"]);
+    expect(pruefeSchritte([{ miss: "a", als: "n" }, { warte: '[x="${mess.n}"]' }])).toEqual([]);
+    expect(pruefeSchritte([{ miss: "a" }])).toEqual(["pas 0 : miss sans als ni soll (une mesure que personne ne lit)"]);
+    expect(pruefeSchritte([{ miss: "a", als: "a.b" }])[0]).toMatch(/als n'est pas un nom simple/);
+    expect(pruefeSchritte([{ miss: "a", als: "n", plus: 1 }])).toEqual(["pas 0 : miss, plus sans soll"]);
+    expect(pruefeSchritte([{ miss: "a", als: "n" }, { miss: "a", soll: "$mess.n", plus: 1.5 }])).toEqual(["pas 1 : miss, plus n'est pas un entier"]);
+    expect(pruefeSchritte([{ miss: " ", als: "n" }])).toEqual(["pas 0 : miss sans ancre"]);
+  });
+
+  it("rz-el-schicht vise la ligne AJOUTÉE : compte avant « + », exactement une de plus après, data-zeile la plus grande", () => {
+    const r = JSON.parse(readFileSync(join(ECRAN, "rezepte", "rz-el-schicht.json"), "utf8"));
+    expect(pruefeSchritte(r.schritte)).toEqual([]);
+    const s = r.schritte;
+    const plus = s.findIndex((x) => typeof x.klick === "string" && x.klick.includes("kasten.mitarbeiter-plus"));
+    const vor = s.slice(0, plus), nach = s.slice(plus + 1);
+    // avant « + » : le nombre de lignes de la carte, et celui des lignes de cet homme sur ce chantier
+    expect(vor.find((x) => x.als === "zeilenVorher").miss).toMatch(/\.k2-day:has\(.*\) \[data-anker="k2-funktion"\]$/);
+    expect(vor.find((x) => x.als === "maVorher").miss).toContain('[data-ma="${eingabe.maId}"][data-baustelle="${eingabe.baustelleName}"]');
+    // après : exactement une ligne de plus, puis la ligne neuve = data-zeile la plus grande
+    expect(nach[0]).toMatchObject({ soll: "$mess.zeilenVorher", plus: 1 });
+    expect(nach[1]).toMatchObject({ attr: "data-zeile", als: "neueZeile" });
+    // AUCUN pas après « + » ne vise une ligne par data-ma="" seul, ni ne relit sans la ligne neuve
+    const zielen = nach.filter((x) => x.waehle || x.fuelle || x.warte);
+    expect(zielen.map((x) => Object.keys(x)[0])).toEqual(["waehle", "fuelle", "warte"]);
+    for (const x of zielen) expect(x.waehle || x.fuelle || x.warte).toContain('[data-zeile="${mess.neueZeile}"]');
+    expect(nach.find((x) => x.warte).warte).toContain('[data-ma="${eingabe.maId}"][data-baustelle="${eingabe.baustelleName}"]');
+    // et la relecture finale exige une ligne de cet homme DE PLUS qu'avant
+    expect(s[s.length - 1]).toMatchObject({ soll: "$mess.maVorher", plus: 1 });
+    expect(s[s.length - 1].miss).toBe(vor.find((x) => x.als === "maVorher").miss);
+  });
+});
+
+describe("26.11 · la famille d'un sélecteur à trou (essais interdits k10 #deckung)", () => {
+  it("réduit chaque sélecteur à ce qui ne désigne pas la ligne, et nomme les chemins manquants", () => {
+    const f = familienAufloesen([
+      { klick: '[data-testid="fnl-wahl-${eingabe.maId}-${eingabe.codes.0}"]' },
+      { klick: '[data-anker="nk.dossier"][data-nk="${eingabe.id}"] [data-anker="nk.geste.schliessen"]', nav: true },
+      { fuelle: '[data-anker="nk.panel.schliessen-text"] textarea', wert: "$eingabe.text" },
+      { klick: '.rg-card.vorschlag:has-text("${eingabe.baustelle}"):has-text("${eingabe.nr}") button' },
+      { klick: "mlv-storno-${eingabe.id}" },
+      { klick: '[data-x="${eingabe.da}"]' },
+    ], { da: 7 });
+    expect(f.schritte.map((s) => s.klick || s.fuelle)).toEqual([
+      '[data-testid^="fnl-wahl-"]',
+      '[data-anker="nk.dossier"][data-nk] [data-anker="nk.geste.schliessen"]',
+      '[data-anker="nk.panel.schliessen-text"] textarea',
+      ".rg-card.vorschlag button",
+      '[data-x="7"]',
+    ]);
+    expect(f.schritte[2]).toMatchObject({ luecke: true, wert: undefined });
+    expect(f.luecken.sort()).toEqual(["baustelle", "codes.0", "id", "maId", "nr", "text"]);
+    expect(familienWaehler("ohne-trou")).toBe("ohne-trou");
+  });
+  it("relecture E2 : un filtre de ligne sans préfixe littéral se réduit à sa famille d'attribut, jamais à l'ancre nue", () => {
+    // `[data-fuhrpark-key="${eingabe.id}"] [data-anker="…"]` rendait l'ancre NUE :
+    // son absence devenait « aktion-fehlt » (refus prouvé) sur une scène vide.
+    const f = familienAufloesen([{ klick: '[data-fuhrpark-key="${eingabe.id}"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]' }], {});
+    expect(f.schritte.map((s) => s.klick)).toEqual(['[data-fuhrpark-key] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]']);
+    expect(familienAufloesen([{ klick: '[data-falte="${eingabe.bereich}"] summary' }], {}).schritte[0].klick).toBe("[data-falte] summary");
+    expect(familienAufloesen([{ klick: '[data-anker="x"][data-id="${eingabe.id}"]' }], {}).schritte[0].klick).toBe('[data-anker="x"][data-id]');
+    // une pseudo-classe à trou qui, retirée, laisserait l'ancre nue : le pas tombe
+    expect(familienAufloesen([{ klick: '[data-anker="y"]:has-text("${eingabe.name}")' }], {}).schritte).toEqual([]);
+  });
+  it("le dernier pas qui écrit se compte sans les pas de navigation", () => {
+    expect(letzterSchreibIndex([{ klick: "a" }, { klick: "b" }, { klick: "c", nav: true }])).toBe(1);
+    expect(letzterSchreibIndex([{ klick: "c", nav: true }])).toBe(-1);
+  });
+});
+
+describe("26.11 · la cloche est une liste d'avis", () => {
+  it("une valeur en chaîne sur la cloche se lit « contenu dans » ; ailleurs, rien ne change", () => {
+    expect(wertPasst({ text: "3", wert: null, anzeige: null }, "Schreibrecht entzogen")).toBe(false);
+    expect(wertPasst({ text: "3 Schreibrecht entzogen Schwarzes Brett" }, glockeWert("glocke", "Schreibrecht entzogen"))).toBe(true);
+    expect(glockeWert("lohn.zeile", "x")).toBe("x");
+    expect(glockeWert("glocke", 3)).toBe(3);
   });
 });

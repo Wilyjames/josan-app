@@ -50,7 +50,7 @@ des deux bouts, et les bancs de domaine exigent les cinq cibles.
 | `lib/demoData.js` | 10 | 10 | donnees de demonstration par nom |
 | `chat/repository.js` | 5 | 5 | messages temoins du chat (semis) |
 | `ln/kanalRepository.js` | 3 | 4 | messages temoins du canal Sakra |
-| `notifications/repository.js` | 33 | 19 | bloc de semis (noms temoins : « Franck Nami », « Bf Bruchsal », chiffres en dur) |
+| `notifications/repository.js` | 33 | 19 | bloc de semis (noms temoins : « Fabian Nack », « Bf Bruchsal », chiffres en dur) |
 | `notifications/ereignisse.js` (partie) | ~3 | 2 | sondes `P-TEST17` de la campagne |
 | `koordination/repository.js` | 29 | 25 | todos du radar SEMES (« 3 Baustellen », chiffres en dur = demonstration) |
 | `bestaetigung/repository.js` | 3 | 3 | reponses temoins (« Bin krank — AU kommt ») |
@@ -90,7 +90,7 @@ tranche, pas ici.
 CONSTRUITS (« Klärung zur Schicht … », « Lohn-Klärung: … », « Antwort der
 Einsatzleitung — … », « Nachtrag eingereicht: … », « Stellungnahme: … »).
 Une clef tronquee ne se traduit pas ; ils attendent le mecanisme de l.253
-(clef a trous ou decoupage — decision de Wilfrid,
+(clef a trous ou decoupage — decision de Proprietaire,
 `RECENSEMENT-GABARITE-L253.md`). Ce n'est pas un oubli, c'est un renvoi.
 
 ## LE RESTE, MESURÉ LE 03.09 — 167 candidats
@@ -180,7 +180,7 @@ clefs qui y sont bien posees.
 
 <!-- 03.09.2026 — convention neuve, posee par la nuit des agents (245
      defauts mesures, 73 graves confirmes, registre K-1452..K-1524 ;
-     dossier des regles K-1525 clos par K-1542, Wilfrid a retenu toutes
+     dossier des regles K-1525 clos par K-1542, Proprietaire a retenu toutes
      les recommandations). Ce document doit la porter, sinon la prochaine
      tranche sera prouvee a l'ancienne. Bilan : AGENTEN-BILAN-2026-09-02.md. -->
 

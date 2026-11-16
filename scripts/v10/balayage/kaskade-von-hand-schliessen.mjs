@@ -1,7 +1,7 @@
 // ============================================================
 //  FERMER À LA MAIN UNE INTENTION DE CASCADE QUI NE PEUT PLUS SE FERMER.
 //
-//  24.09.2026 — ORDRE DE WILFRID (« décide tout selon ton vorschlag », 14 h,
+//  24.09.2026 — ORDRE DE PROPRIETAIRE (« décide tout selon ton vorschlag », 14 h,
 //  sur la recommandation : « fermer à la main, avec un motif, une fois la cause
 //  corrigée »). LE FAIT, mesuré par lecture SQL de la production : l'intention
 //  `baustelle_geloescht:alles` de `state:kaskade_journal` est OUVERTE depuis le
@@ -42,6 +42,7 @@
 //    node scripts/v10/balayage/kaskade-von-hand-schliessen.mjs --welt=prod --anwenden --id=baustelle_geloescht:alles --motif="…"
 //    node scripts/v10/balayage/kaskade-von-hand-schliessen.mjs --welt=prod --wiederherstellen=<ts>
 // ============================================================
+import { historischGesperrt } from "../../lib/historisch.mjs";
 import { randomUUID } from "node:crypto";
 import { sql } from "./sql-mondes.mjs";
 
@@ -56,7 +57,7 @@ const txt = (s) => `'${String(s == null ? "" : s).replace(/'/g, "''")}'`;
 function args(argv) {
   const get = (n) => { const x = argv.find((a) => a.startsWith(`--${n}=`)); return x ? x.slice(n.length + 3) : null; };
   const o = { anwenden: argv.includes("--anwenden"), welt: get("welt"), id: get("id"), motif: get("motif"),
-    wiederherstellen: get("wiederherstellen"), von: get("von") || "Wilfrid (Anweisung vom 24.09.2026, per SQL ausgeführt)" };
+    wiederherstellen: get("wiederherstellen"), von: get("von") || "Proprietaire (Anweisung vom 24.09.2026, per SQL ausgeführt)" };
   if (o.welt != null && !WELTEN[o.welt]) throw new Error(`--welt= accepte « prod » ou « staging » (lu : « ${o.welt} »)`);
   if ((o.anwenden || o.wiederherstellen) && !o.welt) throw new Error("--anwenden et --wiederherstellen exigent --welt=prod ou --welt=staging — aucun monde par défaut");
   if (o.anwenden && o.wiederherstellen) throw new Error("--anwenden et --wiederherstellen s'excluent");
@@ -135,7 +136,7 @@ async function main() {
   const log = await lesen(welt, EVENTLOG);
   const alle = log ? JSON.parse(log.value) : [];
   const ev = { id: randomUUID().replace(/-/g, "").slice(0, 12), ts: jetzt, domaene: "planung", aktion: AKTION,
-    akteur: "Wilfrid", rolle: "administrator", grund: o.motif, ref: o.id,
+    akteur: "Proprietaire", rolle: "administrator", grund: o.motif, ref: o.id,
     details: { von: o.von, photo: photoKey, branchenFertig: Object.keys(treffer[0].erledigt || {}), fehler: treffer[0].fehler || {} },
     demo: false };
   if (log) await cas(welt, EVENTLOG, JSON.stringify([...(Array.isArray(alle) ? alle : []), ev]), log.version);
@@ -148,4 +149,5 @@ async function main() {
   console.log(`\nRetour possible : node scripts/v10/balayage/kaskade-von-hand-schliessen.mjs --welt=${o.welt} --wiederherstellen=${ts}`);
 }
 
+historischGesperrt("kaskade-von-hand-schliessen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
 main().catch((e) => { console.error("ARRÊT :", e.message); process.exitCode = 1; });

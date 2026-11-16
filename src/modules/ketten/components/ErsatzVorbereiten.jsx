@@ -37,7 +37,7 @@
 //  LE STATUT EST DANS SA PASTILLE, jamais dans un pictogramme de bouton (le
 //  « faux vert du pictogramme » a déjà coûté une revue).
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { SchrittZurueckziehen } from "./KetteSteuerung.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { OHNE_TUER } from "../../../lib/ketten/kette.js";
 // `KETTEN_SCHRITT_ANKER` n'est PAS importé ici, et c'est voulu : le juge du
@@ -47,9 +47,9 @@ import { OHNE_TUER } from "../../../lib/ketten/kette.js";
 // préfixe changé d'un côté rougit l'autre.
 import { KETTEN_KANDIDAT_ANKER } from "../anker.js";
 import {
-  SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, STAND_FARBE,
+  SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, KETTE_STAND_WORT, STAND_FARBE,
   SICHTBAR_WORT, SICHTBAR_FARBE, VERFUEGBAR_WORT, VERFUEGBAR_FARBE,
-  QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT,
+  QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, fehlerText, TUER_WORT, BEREICH_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT,
 } from "../wortlaut.js";
 
 /** Le mot d'un code, ou le code lui-même quand la table ne le connaît pas. Un
@@ -100,15 +100,15 @@ export default function ErsatzVorbereiten({
         <div className="kf-item-h">
           <b className="kf-item-t">{tt(titel || SCHIRM_WORT.titel)}</b>
           {!!zaehler && (
-            <span className={"kf-chip " + (zaehler.fehlgeschlagen.anzahl ? "rot"
+            <span className={"kf-chip " + ((zaehler.fehlgeschlagen.anzahl || zaehler.stand === "abgebrochen") ? "rot"
               : zaehler.blockiert.anzahl ? "blau"
-                : zaehler.stand === "erledigt" ? "gruen" : "orange")}>
-              {tt(STAND_WORT[zaehler.stand] || zaehler.stand)}
+                : zaehler.stand === "erledigt" ? "gruen" : "orange")}>{/* FAUTE-A2-partiels-18 (13.11) : une chaîne interrompue est ROUGE */}
+              {tt(KETTE_STAND_WORT[zaehler.stand] || STAND_WORT[zaehler.stand] || zaehler.stand)}{/* FAUTE-A2-partiels-18 : le mot de la chaîne, pas son code */}
             </span>)}
         </div>
         {!!ktx && (
           <div className="kf-item-g">
-            {[ktx.abwesender, ktx.baustelle, ktx.datum, ktx.funktion]
+            {[ktx.abwesender, ktx.baustelle, datumAnzeige(ktx.datum), ktx.funktion]
               .filter(Boolean).join(" · ")}
           </div>)}
         {/* ④ LE REMPLAÇANT NON CONFIRMÉ RESTE VISIBLE COMME TEL, et l'écran dit
@@ -159,7 +159,7 @@ export default function ErsatzVorbereiten({
               {!!onErsatzWaehlen && (
                 <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
                   <button className="btn-ghost sm" onClick={() => onErsatzWaehlen(k.name)}>
-                    {tt(SCHIRM_WORT.kandidaten)}
+                    {tt(SCHIRM_WORT.waehlen)}
                   </button>
                 </div>)}
             </div>))}
@@ -175,7 +175,7 @@ export default function ErsatzVorbereiten({
             <span className="kf-chip blau">{kandidaten.gesperrt.anzahl}</span>
           </div>
           {Object.entries(kandidaten.gesperrt.nachCode || {}).map(([code, n]) => (
-            <div key={code} className="kf-item-g">{code} · {n}</div>))}
+            <div key={code} className="kf-item-g">{wort(GESPERRT_WORT, code)} · {n}</div>))}
         </div>)}
 
       {/* ── LA PRÉVISUALISATION : LES ÉTAPES, LEURS EFFETS, LES DROITS, LES
@@ -201,7 +201,7 @@ export default function ErsatzVorbereiten({
                 <div className="kf-item-g">{wort(WIRKUNG_WORT, s.wirkung)}</div>
                 {/* LA PORTE ET LE DOMAINE : l'autorisation nécessaire, nommée. */}
                 <div className="kf-item-g">
-                  {tt(SCHIRM_WORT.tor)}: {s.tor} · {s.bereich}
+                  {tt(SCHIRM_WORT.tor)}: {wort(TUER_WORT, s.tor)} · {wort(BEREICH_WORT, s.bereich)}
                   {s.darf === false ? " · " + tt(SCHIRM_WORT.ohneRecht) : ""}
                 </div>
                 {!!s.zielTor && (
@@ -210,7 +210,7 @@ export default function ErsatzVorbereiten({
                         traduite et marquée, jamais confondue avec une porte. */}
                     {tt(SCHIRM_WORT.zielTor)}: {s.zielTor === OHNE_TUER
                       ? <span className="kf-chip orange" data-anker="kette.ohne-tuer">{tt(OHNE_TUER)}</span>
-                      : s.zielTor}
+                      : wort(TUER_WORT, s.zielTor)}
                     {/* 02.10.2026 · le NOM du profil, pas son code (« unterkunft »
                         s affichait tel quel), et chacun des porteurs. */}
                     {s.traeger ? " · " + tt(SCHIRM_WORT.traeger) + ": "
@@ -226,17 +226,17 @@ export default function ErsatzVorbereiten({
                 {!!(st && st.freigabe) && (
                   <div className="kf-item-g">
                     {tt(SCHIRM_WORT.freigegebenVon)}: {st.freigabe.von}
-                    {st.freigabe.rolle ? " · " + st.freigabe.rolle : ""}
+                    {st.freigabe.rolle ? " · " + tt(DROLE_LABEL[st.freigabe.rolle] || st.freigabe.rolle) : ""}
                     {" · "}#{st.freigabe.rang}
                   </div>)}
                 {/* LE MOTIF D'UN REFUS OU D'UN ÉCHEC. Il vient de la porte,
                     déjà en allemand et déjà traduisible ; l'écran ne le
                     reformule pas. */}
-                {!!(st && st.refus && st.refus.text) && (
-                  <div className="kf-item-g">{tt(st.refus.text)}</div>)}
+                {!!(st && st.refus && fehlerText(st.refus)) && (
+                  <div className="kf-item-g">{tt(fehlerText(st.refus))}</div>)}
                 {!!(st && st.refus && Array.isArray(st.refus.ungelesen) && st.refus.ungelesen.length) && (
                   <div className="kf-item-g">
-                    {tt(SCHIRM_WORT.vorbedingung)}: {st.refus.ungelesen.join(" · ")}
+                    {tt(SCHIRM_WORT.vorbedingung)}: {st.refus.ungelesen.map((c) => wort(VORBEDINGUNG_WORT, c)).join(" · ")}
                   </div>)}
                 {/* LES GESTES. Aucun n'est posé sans son effet (S38), et
                     « Zurückziehen » n'apparaît que là où la porte est
@@ -246,15 +246,16 @@ export default function ErsatzVorbereiten({
                     <button className="btn-ghost sm" onClick={() => onJa(s.code)}>
                       {tt(SCHIRM_WORT.jaGeben)}
                     </button>)}
-                  {!!onSchrittAusfuehren && !!(st && st.freigabe) && stand !== "erledigt" && (
+                  {/* K3/fn-kette : l'étape EN ÉCHEC se reprend par « Schritt wiederholen » (KetteSteuerung, porte schrittWiederholen), pas ici. */}
+                  {!!onSchrittAusfuehren && !!(st && st.freigabe) && stand !== "erledigt" && stand !== "fehlgeschlagen" && (
                     <button className="btn-ghost sm" onClick={() => onSchrittAusfuehren(s.code)}>
                       {tt(stand === "fehlgeschlagen" || stand === "blockiert"
                         ? SCHIRM_WORT.wiederholen : SCHIRM_WORT.ausfuehren)}
                     </button>)}
                   {!!onSchrittZurueckziehen && stand === "erledigt" && s.umkehrbar && (
-                    <button className="btn-ghost sm" onClick={() => onSchrittZurueckziehen(s.code)}>
-                      {tt(SCHIRM_WORT.zurueckziehen)}
-                    </button>)}
+                    // D-2 (revue 11.11, TRANCHÉ) : la question et le motif obligatoire, comme « Kette abbrechen ».
+                    <SchrittZurueckziehen key={"zurueck-" + s.code} code={s.code} onZurueckziehen={onSchrittZurueckziehen} />
+                  )}
                 </div>
               </div>);
           })}
@@ -299,7 +300,8 @@ export default function ErsatzVorbereiten({
           inscrit le oui. Et la phrase en dessous dit exactement ce que ce oui
           couvre — sans quoi l'Einsatzleiter croirait avoir autorisé six gestes
           en cliquant une fois. ── */}
-      {!!onStart && (
+      {!!onStart && !schritte.length && <div className="kf-item blau"><div className="kf-item-g">{tt(SCHIRM_WORT.nichtBewertet)}</div></div>}
+      {!!onStart && !!schritte.length && (   /* revue 11.11 : pas de oui sans les étapes vues (§10) */
         <div className="kf-item" data-anker="kette.start">
           <div className="kf-lt-akt no-print">
             <button className="btn-prim" onClick={onStart}>
@@ -342,3 +344,5 @@ export default function ErsatzVorbereiten({
         </div>)}
     </div>);
 }
+// AUD-D06-G2-006 (04.11.2026) : la date du dossier est ISO (clef de la chaîne) ; l'écran la dit en allemand. EN FIN DE FICHIER : les lignes du haut sont citées par numéro (ANKER-LECTEUR-KONTROLLE, :193).
+function datumAnzeige(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; }

@@ -1,0 +1,24 @@
+{
+  "familie": "tor-koordinationRepository-zielRueckmelden",
+  "schirm": "todos",
+  "braucht": [
+    "titel",
+    "notiz"
+  ],
+  "toren": [
+    "koordinationRepository.zielRueckmelden"
+  ],
+  "schritte": [
+    {
+      "klick": ".kf-item.klickbar:has(> .kf-item-h > .kf-item-t:has-text(\"${eingabe.titel}\")) .kf-lt-akt button.btn-ghost:has-text(\"Erledigt melden\")"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.notiz"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Vue todos (Meine Aufgaben) › MeineZiele, src/modules/todo/components/TodoEcke.jsx:927 → src/modules/koordination/components/MeineZiele.jsx:246. Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. La carte : MeineZiele.jsx:174, <div key={z.id} className=\"kf-item klickbar\"> (cliquer la carte OUVRE la lecture, zielLesen — on ne clique donc pas la carte, on clique le bouton, qui fait stopPropagation :200) ; titre :176, <b className=\"kf-item-t\">{si.ic} {z.titel}</b> ; la carte NE SÉRIALISE PAS z.id. Le bouton : :198-201, <button className=\"btn-ghost sm\" onClick={… melden(z)}>✓ {tt(\"Erledigt melden\")}</button>, SANS ancre, affiché seulement si meldbar (:172, darfZielMelden et statut dans ZIEL_MELDBAR). La boîte zielMeldenFrage (:120-130) : gefahr false, note FACULTATIVE (eingabe mehrzeilig, réponse { ok, text }) → fuelle .frage-box .frage-voll avec eingabe.notiz, puis bestaetige ; l’appel :252, ko.zielRueckmelden({ id: z.id, wer: drole, notiz: antwort.text }). BRAUCHT titel : l’id du geste est en prose (« <id du Ziel … (Einsatzleitung)> »), donc la table FAKTEN doit donner eingabe.titel (cause ii, K4) ; autre issue, une ancre sur le bouton et data-id={z.id} sur la carte (cause iv, un lot ANC). Réserve m-3 : :has-text compare une sous-chaîne ; le titre est précédé de l’icône de statut, un texte exact n’est pas visable sans regex. Refus : un profil hors du service n’a pas le bouton (meldbar faux) — l’ancre est absente, le refus joué est celui de l’écran."
+}

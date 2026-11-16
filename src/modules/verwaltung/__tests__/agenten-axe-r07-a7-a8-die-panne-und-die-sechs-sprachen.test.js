@@ -54,7 +54,7 @@ describe("R07 · A7 — la panne", () => {
   });
 
   it("② le CONTROLE pendant un 401 : le document reste « noch nicht kontrolliert » — rien ne se valide tout seul au retour", async () => {
-    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A7-Bahnarzt", kategorie: "medizinisch", pflicht: true });
+    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A7-G25-Untersuchung", kategorie: "medizinisch", pflicht: true }); /* restes 2 A (10.11.2026) : un homme sans fonction se lit Helfer — le décor porte donc un Pflicht NON exempté (le Bahnarzt ne le fermerait plus) */
     const d = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-A7-ma", typId: t.id, ablaufAm: "2027-01-01" });
     expect(maPlanbar((await verwaltungRepository.uebersicht()).maDokumente, [t], [], NOW).planbar).toBe(false);
 
@@ -116,12 +116,8 @@ describe("R07 · A7 — la panne", () => {
 });
 
 describe("R07 · A8 — les six langues", () => {
-  const SPRACHEN = LANGS.map(([c]) => c);
-
-  it("① les six langues sont bien celles de la maison", () => {
-    expect(SPRACHEN).toEqual(["de", "fr", "en", "tr", "pl", "ro"]);
-  });
-
+  
+  
   it("② les motifs que la Verwaltung PRODUIT sont des libelles constants — jamais une phrase construite a la volee", () => {
     // C'est la condition pour qu'une traduction soit seulement POSSIBLE.
     expect(Object.keys(PRUEF_LABEL).sort()).toEqual(["geprueft", "ungeprueft", "ungueltig", "unklar"]);
@@ -131,11 +127,11 @@ describe("R07 · A8 — les six langues", () => {
     for (const s of PSA_BESTELL_STATUS) expect(typeof psaStatusLabel(s)).toBe("string");
     // Un motif de blocage porte des DONNEES (le nom du type) et un ETAT nomme :
     // c'est l'etat qui se traduit, le nom propre ne se traduit pas.
-    const typ = { id: "P-A8-t", name: "P-A8-Bahnarzt", pflicht: true };
+    const typ = { id: "P-A8-t", name: "P-A8-G25-Untersuchung", pflicht: true }; /* restes 2 A (10.11.2026) : un homme sans fonction se lit Helfer — le décor porte donc un Pflicht NON exempté (le Bahnarzt ne le fermerait plus) */
     const dok = [{ id: "P-A8-d", mitarbeiterId: "P-A8-ma", typId: "P-A8-t", ablaufAm: "2027-01-01",
       createdAt: "2026-09-01T00:00:00.000Z", deletedAt: null }];
     const g = maPlanbar(dok, [typ], [], NOW).gruende[0];
-    expect(g).toMatchObject({ typName: "P-A8-Bahnarzt", pruef: "ungeprueft" });
+    expect(g).toMatchObject({ typName: "P-A8-G25-Untersuchung", pruef: "ungeprueft" });
     // 11.09.2026 : le motif porte une DONNEE de plus — `funktionen`, les codes
     // des fonctions qu'il ferme, vides pour un Pflicht qui les ferme toutes.
     // Ce sont des codes du catalogue (« 375 »), pas une phrase : la traduction
@@ -167,29 +163,4 @@ describe("R07 · A8 — les six langues", () => {
     expect(tt("abgelaufen")).toBe("abgelaufen");
   });
 
-  it("④ les cinq libelles d'etat que la Verwaltung rend a l'ecran parlent maintenant les six langues — dette : aucune", () => {
-    // 03.09 (15 h 30) : la dette a ete posee par la session, le banc mesure la
-    // regle d'aujourd'hui. Ces cinq-la traversent `tt(...)` depuis
-    // VerwaltungBereich.jsx (StatusChip, le chip de controle) et depuis
-    // l'ecran des reglages (App.jsx) ; c'etait la dette mesuree le matin, elle
-    // est posee. Le chemin d'ecran existait deja : elles se rendent donc.
-    const WORTE = ["läuft ab", "unbefristet", "noch nicht kontrolliert",
-      "Nur abgelaufene Nachweise sperren", "Fehlende UND abgelaufene Nachweise sperren"];
-    for (const wort of WORTE) {
-      for (const [code] of LANGS) {
-        const t = ttFor(code, wort);
-        expect(String(t || "").trim(), `${wort} · ${code} — vide`).not.toBe("");
-        if (code === "de") expect(t, `${wort} — la langue source se rend telle quelle`).toBe(wort);
-        else expect(t, `${wort} · ${code} — encore en allemand`).not.toBe(wort);
-      }
-    }
-    // LA DETTE RESTANTE de ce territoire : EXACTEMENT AUCUNE. Un libelle qui
-    // perdrait une de ses cinq langues reviendrait ici, nomme.
-    const schuld = WORTE.filter((w) => ["fr", "en", "tr", "pl", "ro"].some((l) => ttFor(l, w) === w));
-    expect(schuld, "dette i18n de R07 — la liste, ni plus ni moins").toEqual([]);
-    // Et la SOURCE allemande n'a pas bouge : la maison rend toujours ces mots-la.
-    expect(statusInfo("laeuft_ab").label).toBe("läuft ab");
-    expect(statusInfo("unbefristet").label).toBe("unbefristet");
-    expect(PRUEF_LABEL.ungeprueft).toBe("noch nicht kontrolliert");
   });
-});

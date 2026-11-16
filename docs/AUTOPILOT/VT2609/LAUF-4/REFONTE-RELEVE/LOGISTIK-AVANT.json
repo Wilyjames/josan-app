@@ -1,0 +1,4947 @@
+{
+ "revision": "40211a70b",
+ "domaine": "logistik",
+ "erzeugtAm": "2026-11-05",
+ "dateien": [
+  "src/modules/unterkunft/anker.js",
+  "src/modules/unterkunft/anlegenMitVertrag.js",
+  "src/modules/unterkunft/aufenthaltEntfernen.js",
+  "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+  "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+  "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+  "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+  "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+  "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+  "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+  "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+  "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+  "src/modules/unterkunft/components/UnterkunftWaechter.jsx",
+  "src/modules/unterkunft/components/UnterkunftWoche.jsx",
+  "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+  "src/modules/unterkunft/elMarke.js",
+  "src/modules/unterkunft/elPrime.js",
+  "src/modules/unterkunft/entscheidung.js",
+  "src/modules/unterkunft/erfahrung.js",
+  "src/modules/unterkunft/fallListe.js",
+  "src/modules/unterkunft/glocken.js",
+  "src/modules/unterkunft/index.js",
+  "src/modules/unterkunft/kwBelegung.js",
+  "src/modules/unterkunft/logic.js",
+  "src/modules/unterkunft/menue.js",
+  "src/modules/unterkunft/monatsTore.js",
+  "src/modules/unterkunft/neubewertung.js",
+  "src/modules/unterkunft/parameterFormular.js",
+  "src/modules/unterkunft/planAnzeige.js",
+  "src/modules/unterkunft/planBedarf.js",
+  "src/modules/unterkunft/planFreigabe.js",
+  "src/modules/unterkunft/pruefung.js",
+  "src/modules/unterkunft/repository.js",
+  "src/modules/unterkunft/sucheUnterbringung.js",
+  "src/modules/unterkunft/tankgeld.js",
+  "src/modules/unterkunft/ukBedarf.js",
+  "src/modules/unterkunft/ukBereiche.js",
+  "src/modules/unterkunft/verbund.js",
+  "src/legacy/App.jsx:20087-20183 (MaUnterkunftPanel)"
+ ],
+ "perimetre": {
+  "module": [
+   "src/modules/unterkunft/** (hors __tests__)",
+   "aucun fichier src/modules/logistik* à 40211a70b"
+  ],
+  "app": [
+   "src/legacy/App.jsx MaUnterkunftPanel 20087-20183",
+   "App.jsx:3469 (menu « UNTERKUNFT & FAHRTEN » → view unterkunft)",
+   "App.jsx:678 (UnterkunftBereich chargé paresseusement)",
+   "App.jsx:6038-6041 (view==\"unterkunft\" → UnterkunftBereich)",
+   "App.jsx:5571 (UnterkunftWaechter dans la coque)",
+   "App.jsx:20177 (MaUnterkunftKommend dans la fiche MA)"
+  ],
+  "geteilteRenderer": [
+   "src/modules/gemeinsam/ModulKopf.jsx (anker=\"unterkunft\")",
+   "src/modules/gemeinsam/ModulBereiche.jsx (anker=\"unterkunft\", UK_BEREICHE)",
+   "src/modules/gemeinsam/JosanWahl.jsx (data-anker → « .blatt »)"
+  ],
+  "gaeste": [
+   "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
+   "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "src/modules/smart/components/Herkunft.jsx"
+  ],
+  "hinweis": "MaUnterkunftPanel (App.jsx) et MaUnterkunftKommend figurent aussi dans MAAPP-AVANT ; les ancres wochenplan.unterkunft-* (App.jsx Wochenplan) et kraftstoff.anfrage.unterkunft-* restent dans DISPO/FUHRPARK (voir angrenzend).",
+  "schirme": [
+   "ma-tab:plan / ma-tab:profil (Unterkunft)",
+   "ma-tab:profil (MaUnterkunftPanel)",
+   "unterkunft",
+   "unterkunft › bedarf",
+   "unterkunft › entscheidung",
+   "unterkunft › entscheidung (Parameter-Editor)",
+   "unterkunft › haeuser",
+   "unterkunft › uebersicht",
+   "unterkunft › uebersicht (Suche-Aufgaben)",
+   "unterkunft › vertraege",
+   "unterkunft › woche",
+   "unterkunft › zuordnungen"
+  ],
+  "regleExistence": "présente à 40211a70b = nom relevé par scripts/v10/lauf4/code-anker.mjs#codeAnker() exécuté sur un git archive de 40211a70b:src, ou nom du relevé du domaine (props rendus, gabarits développés, ancres invitées), ou gabarit dynamique du domaine, ou résolution ANKER-RESOLUTION-LAUF3.json, ou id=\"…\" littéral de src",
+  "bedingungHinweis": "garde de rendu calculée par un balayage JSX (&&, ?:, case, .map, if(...) return en tête de composant) ; heuristique, à relire au besoin dans le fichier:ligne"
+ },
+ "anker": [
+  {
+   "anker": "ma-unterkunft-problem",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 20149,
+   "schirm": "ma-tab:profil (MaUnterkunftPanel)",
+   "komponente": "MaUnterkunftPanel",
+   "element": "<button> {sendet?\"⏳ \"+tt(\"Wird gesendet …\"):\"⚠ \"+tt(\"Problem melden\"…",
+   "bedingung": [
+    "seg===\"alle\"",
+    "seg===\"verlauf\"",
+    "maMonat.length",
+    "tab===\"daten\"",
+    "disabled={sendet||!!gesperrt.disabled}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "ma-schicht-unterkunft",
+   "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+   "zeile": 26,
+   "schirm": "ma-tab:plan / ma-tab:profil (Unterkunft)",
+   "komponente": "SchichtUnterkunftAnzeige",
+   "element": "<div> 🏠 <b>{u.name}",
+   "bedingung": [
+    "!(!datum) (sonst return null)",
+    "!(!uh) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "ma-unterkunft-kommend",
+   "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+   "zeile": 43,
+   "schirm": "ma-tab:plan / ma-tab:profil (Unterkunft)",
+   "komponente": "MaUnterkunftKommendListe",
+   "element": "<div> <div className=\"hint\"><b>{tt(\"Meine Unterkünfte (kommend)\")}",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "ma-unterkunft-kommend.eintrag",
+   "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+   "zeile": 46,
+   "schirm": "ma-tab:plan / ma-tab:profil (Unterkunft)",
+   "komponente": "MaUnterkunftKommendListe",
+   "element": "<div> <span>🏠 {u.name}",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)",
+    "je Element von liste"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.legende",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 55,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "BedarfLegende",
+   "element": "<div> {Object.keys(BEDARF_STATUS).map((s) => <StatusChip key={s} …",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.neue-anfragen",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 72,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "NeueAnfragen",
+   "element": "<section> <div className=\"ukb-anfragen-kopf\"> <span className=\"ukb-an…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.neue-anfragen.n",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 74,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "NeueAnfragen",
+   "element": "<span> ({zahlDe(n)})",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.neue-anfragen.oeffnen",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 93,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "NeueAnfragen",
+   "element": "<button> {n > gezeigt.length ? `${tt(\"Alle\")} ${zahlDe(n)} ${tt(\"im …",
+   "bedingung": [
+    "!(n === 0)",
+    "onOeffnen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.naehe",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 106,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "HausVorschlaege",
+   "element": "<div> <div className=\"ukb-naehe-kopf\"> <span className=\"ukb-naehe…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.zuweisen",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 123,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "HausVorschlaege",
+   "element": "<button> {wahl.length ? `${zahlDe(wahl.length)} ${tt(\"zuweisen\")}` :…",
+   "bedingung": [
+    "!(vorschlaege.length === 0)",
+    "je Element von vorschlaege",
+    "darf",
+    "disabled={!wahl.length || laeuft}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.adressbuch",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 158,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "Adressbuch",
+   "element": "<details> <summary className=\"sec-h\"><span className=\"sec-n\">{secIkon…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.neu",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 162,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "Adressbuch",
+   "element": "<button> ＋ {tt(\"Neue Unterkunft anlegen\")}",
+   "bedingung": [
+    "onNeu"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.baustellen-adressen",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 163,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "Adressbuch",
+   "element": "<button> 📍 {tt(\"Baustellen-Adressen pflegen\")}",
+   "bedingung": [
+    "onAdressen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.schnittstellen",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 185,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "Schnittstellen",
+   "element": "<details> <summary className=\"sec-h\"><span className=\"sec-n\">{secIkon…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.geo-schalter",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 190,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "Schnittstellen",
+   "element": "<input> <span>{tt(\"Externe Geodienste (Geocoding, Buchungsportale) …",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 238,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "UnterkunftBedarf",
+   "element": "<div> <ModulNavigation nav={nav} suche={tt(\"Name, Baustelle, Ort,…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.summe",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 242,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "UnterkunftBedarf",
+   "element": "<div> <b data-anker=\"unterkunft.bedarf.kw\">{lage.label}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bedarf.kw",
+   "datei": "src/modules/unterkunft/components/UnterkunftBedarf.jsx",
+   "zeile": 243,
+   "schirm": "unterkunft › bedarf",
+   "komponente": "UnterkunftBedarf",
+   "element": "<b> {lage.label}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.bereich-baustellen",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 290,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, UK_BEREICHE)",
+   "bedingung": [
+    "je Element von UK_BEREICHE (id=baustellen)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "unterkunft.bereich-bestand",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 290,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, UK_BEREICHE)",
+   "bedingung": [
+    "je Element von UK_BEREICHE (id=bestand)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "unterkunft.bereich-entscheiden",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 290,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, UK_BEREICHE)",
+   "bedingung": [
+    "je Element von UK_BEREICHE (id=entscheiden)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "unterkunft.bereich-vertraege",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 290,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button ln-card mod-bereich> (ModulBereiche, UK_BEREICHE)",
+   "bedingung": [
+    "je Element von UK_BEREICHE (id=vertraege)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereich-${b.id}",
+   "attribute": {
+    "aria-pressed": "{an}"
+   },
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:25"
+  },
+  {
+   "anker": "unterkunft.bereiche",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 290,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<nav mod-bereiche> (ModulBereiche)",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": "${anker}.bereiche",
+   "attribute": {},
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulBereiche.jsx:18"
+  },
+  {
+   "anker": "unterkunft.kopf",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 290,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<header mod-kopf> (ModulKopf)",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": "${anker}.kopf",
+   "attribute": {},
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:12"
+  },
+  {
+   "anker": "unterkunft.kopf-entscheiden",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 290,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> (ModulKopf-Aktion) `${tt(\"Bedarf entscheiden\")} →`",
+   "bedingung": [
+    "alleGeladen && faelleMitVerbund.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "objekt-prop",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:27 (data-anker={a.anker})"
+  },
+  {
+   "anker": "unterkunft.kopf-haeuser",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 290,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> (ModulKopf-Aktion) tt(\"Unterkünfte\")",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "objekt-prop",
+   "rendu": "src/modules/gemeinsam/ModulKopf.jsx:27 (data-anker={a.anker})"
+  },
+  {
+   "anker": "unterkunft.seg-entscheidung",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 297,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> 🧭 {tt(\"Entscheidung\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "entscheiden"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.seg-uebersicht",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 298,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> 📊 {tt(\"Übersicht\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "bestand"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.seg-haeuser",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 299,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> 🏠 {tt(\"Unterkünfte\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "bestand"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.seg-zuordnungen",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 300,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> 🏗 {tt(\"Baustellen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "baustellen"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.seg-adressen",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 301,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> 📍 {tt(\"Baustellen-Adressen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "baustellen"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.seg-bedarf",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 301,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> 🛏 {tt(\"Bedarf\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "entscheiden"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.seg-vertraege",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 301,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> 📄 {tt(\"Verträge & Zahlungen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "vertraege"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.seg-woche",
+   "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+   "zeile": 301,
+   "schirm": "unterkunft",
+   "komponente": "UnterkunftBereich",
+   "element": "<button> 📅 {tt(\"Woche\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-gruppe": "bestand"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 285,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<article> <header className=\"uke-fall-kopf\"> <span className=\"uke-fal…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.stand",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 291,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<span> {tt(ORIENTIERUNG_TEXT[d.orientierung] || STAND_TEXT[d.stand…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.manuell",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 303,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<span> {tt(String(d.manuell.quelle || \"\") === \"automatisch\" ? \"Aut…",
+   "bedingung": [
+    "d.manuell"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.motiv",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 310,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<ul> {d.motiv.map((m) => <li key={m}>{ttSatz(m)}",
+   "bedingung": [
+    "d.motiv && d.motiv.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.aktion",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 315,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> {`${tt(\"Nächste Aktion\")}: ${tt(d.naechsteAktion)}`}",
+   "bedingung": [
+    "d.naechsteAktion && d.naechsteAktion !== \"keine\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.mehr",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 354,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<details> <summary className=\"uke-fall-mehr-auf\">{tt(\"Fakten und Ents…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.entfernung",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 358,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <dt>{tt(\"Entfernung (einfach)\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.verbund",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 387,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<span> {` (${tt(\"ein Einsatz über\")} ${d.verbund.baustellen.length…",
+   "bedingung": [
+    "d.verbund && d.verbund.baustellen.length > 1"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.start-unterkunft",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 394,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<span> {` (${tt(\"ab der Unterkunft\")} ${d.andereUnterkunft.name}` …",
+   "bedingung": [
+    "d.andereUnterkunft"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.messen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 401,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {tt(\"Entfernung berechnen\")}",
+   "bedingung": [
+    "typeof messen === \"function\" && !d.entfernung.km.bekannt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.fahrlast",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 410,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <dt>{tt(\"Fahrbelastung\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.naechte",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 427,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <dt>{tt(\"Nächte\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.fahrt",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 438,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <dt>{tt(\"Wiederholte Fahrten\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.tankgeld",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 451,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <dt>{tt(\"Tankgeld (Kraftstoff)\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.unterkunft",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 474,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <dt>{tt(\"Unterkunft\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.grenze",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 486,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<span> {`${tt(\"Wirtschaftlichkeitsgrenze\")}: ${euro(grenze.grenzeP…",
+   "bedingung": [
+    "grenze.bekannt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.ersparnis",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 500,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <dt>{tt(\"Ersparnis\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.dringlichkeit",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 511,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <dt>{tt(\"Dringlichkeit\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.suche",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 528,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <span className=\"uke-param-name\">{tt(\"Externe Suche\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.suche.${l.key}",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 542,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<a> {`${tt(\"Suchen bei\")} ${l.name}`}",
+   "bedingung": [
+    "je Element von links"
+   ],
+   "dynamisch": true,
+   "gabarit": "unterkunft-entscheidung.fall.suche.${l.key}",
+   "attribute": {},
+   "wie": "ausdruck",
+   "werte": [
+    "unterkunft-entscheidung.fall.suche.booking",
+    "unterkunft-entscheidung.fall.suche.airbnb"
+   ],
+   "werteQuelle": "src/modules/unterkunft/entscheidung.js (Links booking/airbnb, l. 755-784)"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.suche.fiche",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 555,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<details> {",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.bekannt",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 634,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <span className=\"uke-param-name\">{tt(\"Bekannte Unterkünfte …",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.bekannt.uebernehmen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 646,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {tt(\"Übernehmen (Preis neu prüfen)\")}",
+   "bedingung": [
+    "!eintrag",
+    "je Element von bekannt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.wirt",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 665,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <ErfahrungAbschnitt bereich=\"unterkunft\" toast={toast} arch…",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.haus",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 679,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Eigene Unterkunft\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.name",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 696,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Angebot\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.quelle",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 702,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Quelle\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.lien",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 708,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Link\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.kapazitaet",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 713,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Plätze\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.gesamt",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 718,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Preis gesamt\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.preis",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 723,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Preis pro Nacht\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.fix",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 729,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Fixkosten\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.lokal",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 734,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Lokale Fahrten\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.storno",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 739,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Stornokosten\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.storno-bedingungen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 744,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Stornobedingungen\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 749,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Geprüft am\")}",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.fahrt-grund",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 757,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(d.signalStark ? \"Grund der Entscheidung (Pflicht …",
+   "bedingung": [
+    "!eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.festgehalten",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 775,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <span className=\"wchip green\">{tt(WAHL_TEXT[eintrag.wahl] |…",
+   "bedingung": [
+    "eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.neubewertung",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 809,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <span className=\"wchip amber\">{tt(\"Neu bewerten\")}",
+   "bedingung": [
+    "eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.neubewertung.historie",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 822,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<span> {`${tt(\"Entschieden am\")} ${nb.historie.entschiedenAm}`} {n…",
+   "bedingung": [
+    "eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.neubewertung.ungeprueft",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 832,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<span> {`${tt(\"Nicht vergleichbar\")}: `} {nb.nichtVergleichbar.map…",
+   "bedingung": [
+    "eintrag",
+    "nb.nichtVergleichbar.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.schritt",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 841,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> {UNTERKUNFT_SCHRITTE.map((st, i) => ( <span key={st} classN…",
+   "bedingung": [
+    "eintrag",
+    "clean(eintrag.wahl) === \"unterkunft\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.bilanz",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 858,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<span> {b.text} {b.abweichungEuro != null ? ` · ${tt(\"Abweichung\")…",
+   "bedingung": [
+    "eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.rueckblick",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 870,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> <span className=\"uke-param-name\">{tt(\"Rückblick\")}",
+   "bedingung": [
+    "eintrag",
+    "clean(eintrag.wahl) === \"unterkunft\" && clean(eintrag.schritt) === \"beendet\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.rueckblick.${key}",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 878,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {tt(wert ? \"wieder buchen\" : \"nicht wieder\")}",
+   "bedingung": [
+    "eintrag",
+    "clean(eintrag.wahl) === \"unterkunft\" && clean(eintrag.schritt) === \"beendet\""
+   ],
+   "dynamisch": true,
+   "gabarit": "unterkunft-entscheidung.fall.rueckblick.${key}",
+   "attribute": {
+    "aria-pressed": "{r.wieder === wert ? \"true\" : \"false\"}"
+   },
+   "wie": "ausdruck",
+   "werte": [
+    "unterkunft-entscheidung.fall.rueckblick.wieder",
+    "unterkunft-entscheidung.fall.rueckblick.nicht-wieder"
+   ],
+   "werteQuelle": "UnterkunftEntscheidung.jsx (Liste im JSX)"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 894,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {tt(\"Rückblick speichern\")}",
+   "bedingung": [
+    "eintrag",
+    "clean(eintrag.wahl) === \"unterkunft\" && clean(eintrag.schritt) === \"beendet\"",
+    "darfIchSchreiben",
+    "disabled={r.wieder == null || (r.wieder === false && !clean(r.notiz))}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.grund",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 902,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<label> <span>{tt(\"Grund der Rücknahme\")}",
+   "bedingung": [
+    "eintrag"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.nur-lesen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 912,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<span> {tt(\"Nur Lesen — dieses Profil darf im Bereich Unterkunft n…",
+   "bedingung": [
+    "!darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.wahl.${w}",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 927,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {tt(WAHL_TEXT[w])}",
+   "bedingung": [
+    "darfIchSchreiben",
+    "!eintrag",
+    "je Element von ENTSCHEIDUNG_WAHL"
+   ],
+   "dynamisch": true,
+   "gabarit": "unterkunft-entscheidung.fall.wahl.${w}",
+   "attribute": {
+    "aria-pressed": "{wahl === w ? \"true\" : \"false\"}"
+   },
+   "wie": "ausdruck",
+   "werte": [
+    "unterkunft-entscheidung.fall.wahl.unterkunft",
+    "unterkunft-entscheidung.fall.wahl.fahrt",
+    "unterkunft-entscheidung.fall.wahl.offen"
+   ],
+   "werteQuelle": "src/modules/unterkunft/entscheidung.js ENTSCHEIDUNG_WAHL"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.festhalten",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 936,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {tt(\"Entscheidung festhalten\")}",
+   "bedingung": [
+    "darfIchSchreiben",
+    "!eintrag",
+    "disabled={!!warumNicht}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.schritt.weiter",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 941,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {`${tt(\"Nächster Schritt\")}: ${tt(SCHRITT_TEXT[naechsterSch…",
+   "bedingung": [
+    "darfIchSchreiben",
+    "!(!eintrag)",
+    "naechsterSchritt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.schritt.zurueck",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 947,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {`${tt(\"Schritt zurück\")}: ${tt(SCHRITT_TEXT[UNTERKUNFT_SCH…",
+   "bedingung": [
+    "darfIchSchreiben",
+    "!(!eintrag)",
+    "clean(eintrag.wahl) === \"unterkunft\" && schrittIndex > 0",
+    "disabled={!clean(schrittGruende[k])}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.zuordnen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 955,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {tt(\"Zuordnung anlegen\")}",
+   "bedingung": [
+    "darfIchSchreiben",
+    "!(!eintrag)",
+    "disabled={!zuordnungAusEntscheidung(eintrag)}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.zuruecknehmen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 963,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "darfIchSchreiben",
+    "!(!eintrag)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.fall.fehler",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 974,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UkeFall",
+   "element": "<div> {fehler[k]}",
+   "bedingung": [
+    "fehler[k]"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1309,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<div> <div className=\"uke-kopf\"> <h3 className=\"uke-titel\">{tt(\"U…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.pruefung-lauf",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1334,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<div> <span>{`${tt(\"Automatische Prüfung\")}: ${berlinZeit(letzter…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "letzterLauf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.pruefung-lauf.uebergangen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1341,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<span> {`${tt(\"Übergangen\")}: `} {letzterLauf.bericht .map((b) => …",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "letzterLauf",
+    "(letzterLauf.bericht || []).length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.parameter",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1360,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<section> <button type=\"button\" className=\"chip-pick uke-param-auf\" a…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.parameter.${m.feld}",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1369,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<li> <span className=\"uke-param-name\">{tt(PARAM_TEXT[m.feld] || …",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "paramOffen",
+    "je Element von marken"
+   ],
+   "dynamisch": true,
+   "gabarit": "unterkunft-entscheidung.parameter.${m.feld}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "unterkunft-entscheidung.parameter.bearbeiten",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1389,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<button> {tt(paramBearbeiten ? \"Bearbeitung schließen\" : \"Parameter …",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "darfIchSchreiben && paramOffen && qP.isSuccess"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.parameter.bestaetigen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1409,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<button> {tt(\"Von JOSAN bestätigen\")}",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "darfIchSchreiben && paramOffen && !stand.bestaetigt",
+    "disabled={!bestaetiger.ok || bestaetigtLaeuft}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.parameter.bestaetigen.grund",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1420,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<div> {tt(bestaetiger.grund)}",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "darfIchSchreiben && paramOffen && !stand.bestaetigt",
+    "!bestaetiger.ok"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "note"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.parameter.fehler",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1426,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<div> {paramFehler}",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "darfIchSchreiben && paramOffen && !stand.bestaetigt",
+    "paramFehler"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.bilanz",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1441,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<div> {g.unterkunft.anzahl > 0 && <span>{`${tt(\"Beendete Aufentha…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.regel-kraftstoff",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1454,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<div> {`${tt(\"Fahrtregel: Tankgeld mit den Werten aus Kraftstoff\"…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "regeln && regeln.regelQuelle === \"kraftstoff\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "note"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.regel-fehlt",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1459,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<div> {tt(\"Fahrtkostenregel fehlt (Parameter): ohne sie rechnet d…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "dossiers.some((d) => d.stand === \"regel_fehlt\")"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "note"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.filter.${o.replace(/_/g, \"-\")}",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1472,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<button> {tt(o === \"alle\" ? \"Alle\" : ORIENTIERUNG_TEXT[o])} · {n}",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)"
+   ],
+   "dynamisch": true,
+   "gabarit": "unterkunft-entscheidung.filter.${o.replace(/_/g, \"-\")}",
+   "attribute": {
+    "aria-pressed": "{filter === o ? \"true\" : \"false\"}"
+   },
+   "wie": "ausdruck",
+   "werte": [
+    "unterkunft-entscheidung.filter.alle",
+    "unterkunft-entscheidung.filter.kein-pruefbedarf",
+    "unterkunft-entscheidung.filter.unterkunft-pruefen",
+    "unterkunft-entscheidung.filter.unterkunft-vorhanden",
+    "unterkunft-entscheidung.filter.angaben-fehlen"
+   ],
+   "werteQuelle": "\"alle\" + src/modules/unterkunft/entscheidung.js ORIENTIERUNGEN (_ -> -)"
+  },
+  {
+   "anker": "unterkunft-entscheidung.kandidat-neu",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1481,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<details> <summary className=\"chip-pick\">{tt(\"Kandidat von Hand eintr…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1513,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<button> {tt(\"Kandidat eintragen\")}",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.leer",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1520,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<div> {tt(\"Kein geplanter Einsatz, für den eine Unterkunft zu prü…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "!dossiers.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.liste",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1525,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<div> {(() => { const sichtbar = dossiers.filter((d) => filter ==…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-entscheidung.mehr",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1538,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<button> {`${tt(\"Mehr anzeigen\")} (${sichtbar.length - n})`}",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "sichtbar.length > n"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.aendern.vertrag-gesperrt",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 140,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UkFelder",
+   "element": "<div> 🔒 {tt(\"Miete ändern → Verträge & Zahlungen (neuer Vertrag a…",
+   "bedingung": [
+    "vertragGesperrt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 406,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🏠…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.fokus",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 416,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<div> <span className=\"wchip blue\">{tt(\"Aus der Übersicht geöffne…",
+   "bedingung": [
+    "!!fokusTreffer.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-testid": "uk-fokus"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 438,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<div> <div className=\"uk-kopf\"> <b className=\"uk-name\">🏠 {u.name}…",
+   "bedingung": [
+    "je Element von gezeigt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.miete",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 470,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<span> {euro(miete)}/{tt(\"Monat\")} · {koepfeAm(u, heute(), zuordnu…",
+   "bedingung": [
+    "je Element von gezeigt",
+    "miete > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.miete",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 475,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<span> {euro(mieteKuenftig.betrag)}/{tt(\"Monat\")}{mieteKuenftig.ab…",
+   "bedingung": [
+    "je Element von gezeigt",
+    "!(miete > 0) && mieteKuenftig"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.belegung-vorlaeufig",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 574,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<span> ⏳ {tt(\"Wird gespeichert …\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "(u.belegungen || []).length > 0",
+    "je Element von u.belegungen",
+    "b.vorlaeufig"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 582,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> ✕ {tt(\"Aufenthalt entfernen\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "(u.belegungen || []).length > 0",
+    "je Element von u.belegungen",
+    "!(b.vorlaeufig)",
+    "darfIchSchreiben",
+    "!(!b.bis && !aufenthaltKuenftig(b, heute()))",
+    "aufenthaltKuenftig(b, heute())"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.aendern",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 653,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> ✏️ {tt(\"Ändern\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.einquartieren",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 657,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> + {tt(\"einquartieren\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.zahlung",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 667,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> 💶 {tt(\"Zahlung erfassen\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.km",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 680,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> 🌍 {tt(\"km berechnen\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.status",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 695,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<JosanWahl> {UNTERKUNFT_STATUS.map((s) => <option key={s} value={s}>{tt…",
+   "bedingung": [
+    "je Element von gezeigt",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.status.blatt",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 695,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<div jw-blatt> (JosanWahl, Auswahlblatt offen)",
+   "bedingung": [
+    "je Element von gezeigt",
+    "darfIchSchreiben",
+    "Auswahlblatt geöffnet"
+   ],
+   "dynamisch": false,
+   "gabarit": "${data-anker}.blatt",
+   "attribute": {},
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/JosanWahl.jsx:212"
+  },
+  {
+   "anker": "unterkunft.haeuser.karte.loeschen",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 705,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> 🗑 {tt(\"Löschen\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.aendern.speichern",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 750,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> {tt(\"Speichern\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "aendern && aendern.id === u.id"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.belegen.speichern",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 783,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> {tt(\"Einquartieren\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "beleg && beleg.unterkunftId === u.id"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.zahlung.speichern",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 821,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> {tt(\"Erfassen\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "zahlung && zahlung.unterkunftId === u.id"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.leer",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 831,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<div> <span className=\"empty-ic\" aria-hidden=\"true\">🏠",
+   "bedingung": [
+    "!unterkuenfte.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.neu",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 837,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<div> <div className=\"uk-kopf\"><b className=\"uk-name\">+ {tt(\"Neue…",
+   "bedingung": [
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.haeuser.neu.anlegen",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 843,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<button> {tt(\"Anlegen\")}",
+   "bedingung": [
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.feld.${feld}",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 70,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<label> <span className=\"upe-name\">{name(feld)}",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "unterkunft-parameter-editor.feld.${feld}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.feld.${feld}",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 84,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<label> <span className=\"upe-name\">{name(feld)}",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "unterkunft-parameter-editor.feld.${feld}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.feld.${feld}",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 92,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<label> <span className=\"upe-name\">{name(feld)}",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "unterkunft-parameter-editor.feld.${feld}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.feld.${feld}",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 100,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<label> <input type=\"checkbox\" checked={form.zimmerTeilenErlaubt ==…",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "unterkunft-parameter-editor.feld.${feld}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.grund.${g}",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 108,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<label> <input type=\"checkbox\" checked={form.auswahlGruende[g] !== …",
+   "bedingung": [
+    "je Element von AUSWAHL_GRUENDE"
+   ],
+   "dynamisch": true,
+   "gabarit": "unterkunft-parameter-editor.grund.${g}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.nie.entfernen",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 127,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<button> {tt(\"Entfernen\")}",
+   "bedingung": [
+    "form.nieKandidat.length",
+    "je Element von form.nieKandidat"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.nie.hinzufuegen",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 141,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<button> {tt(\"Ausschließen\")}",
+   "bedingung": [
+    "disabled={!neuName}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-parameter-editor",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 152,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<div> {PARAMETER_GRUPPEN.map((g) => ( <fieldset key={g.id} classN…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.gruppe.${g.id}",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 154,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<fieldset> <legend>{tt(g.titel)}",
+   "bedingung": [
+    "je Element von PARAMETER_GRUPPEN"
+   ],
+   "dynamisch": true,
+   "gabarit": "unterkunft-parameter-editor.gruppe.${g.id}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.speichern",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 161,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<button> {tt(\"Parameter speichern\")}",
+   "bedingung": [
+    "disabled={!wer.ok || laeuft}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-parameter-editor.fehler",
+   "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+   "zeile": 168,
+   "schirm": "unterkunft › entscheidung (Parameter-Editor)",
+   "komponente": "UnterkunftParameterEditor",
+   "element": "<div> {allgemein}",
+   "bedingung": [
+    "allgemein"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.kein-haus",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 57,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "HausZuordnen",
+   "element": "<span> {tt(\"Noch kein Haus angelegt — unter „Häuser“ anlegen.\")}",
+   "bedingung": [
+    "!(!suche || !suche.belegung || !darfSchreiben(\"unterkunft\", drole)) (sonst return null)",
+    "!aktive.length (früher return)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.haus",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 70,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "HausZuordnen",
+   "element": "<span> <JosanWahl className=\"inp sm\" aria-label={tt(\"Haus\")} value…",
+   "bedingung": [
+    "!(!suche || !suche.belegung || !darfSchreiben(\"unterkunft\", drole)) (sonst return null)",
+    "!(!aktive.length) (sonst return <…>)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.haus-wahl",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 72,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "HausZuordnen",
+   "element": "<JosanWahl> <option value=\"\">{tt(\"Haus wählen …\")}",
+   "bedingung": [
+    "!(!suche || !suche.belegung || !darfSchreiben(\"unterkunft\", drole)) (sonst return null)",
+    "!(!aktive.length) (sonst return <…>)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.haus-wahl.blatt",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 72,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "HausZuordnen",
+   "element": "<div jw-blatt> (JosanWahl, Auswahlblatt offen)",
+   "bedingung": [
+    "!(!suche || !suche.belegung || !darfSchreiben(\"unterkunft\", drole)) (sonst return null)",
+    "!(!aktive.length) (sonst return <…>)",
+    "Auswahlblatt geöffnet"
+   ],
+   "dynamisch": false,
+   "gabarit": "${data-anker}.blatt",
+   "attribute": {},
+   "wie": "prop-gabarit",
+   "rendu": "src/modules/gemeinsam/JosanWahl.jsx:212"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.schon-untergebracht",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 76,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "HausZuordnen",
+   "element": "<span> ⚠ {schonUntergebrachtText(schon)}",
+   "bedingung": [
+    "!(!suche || !suche.belegung || !darfSchreiben(\"unterkunft\", drole)) (sonst return null)",
+    "!(!aktive.length) (sonst return <…>)",
+    "schon.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.haus-zuordnen",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 79,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "HausZuordnen",
+   "element": "<button> 🏠 {schon.length && haus ? tt(\"trotzdem zuordnen\") : tt(\"Hau…",
+   "bedingung": [
+    "!(!suche || !suche.belegung || !darfSchreiben(\"unterkunft\", drole)) (sonst return null)",
+    "!(!aktive.length) (sonst return <…>)",
+    "disabled={!haus}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.start",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 88,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "SucheKoerper",
+   "element": "<div> <span className=\"uke-wert\">{suche.ziel || tt(\"unbekannt\")} …",
+   "bedingung": [
+    "!(!suche) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.fehlt-${suche.fehlt}",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 92,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "SucheKoerper",
+   "element": "<span> {tt(suche.fehltText)}",
+   "bedingung": [
+    "!(!suche) (sonst return null)",
+    "suche.fehlt"
+   ],
+   "dynamisch": true,
+   "gabarit": "unterkunft.uebersicht.suche.fehlt-${suche.fehlt}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.${l.key}",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 95,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "SucheKoerper",
+   "element": "<a> {`${tt(\"Suchen bei\")} ${l.name}`}",
+   "bedingung": [
+    "!(!suche) (sonst return null)",
+    "!(suche.fehlt)",
+    "je Element von suche.links"
+   ],
+   "dynamisch": true,
+   "gabarit": "unterkunft.uebersicht.suche.${l.key}",
+   "attribute": {},
+   "wie": "ausdruck",
+   "werte": [
+    "unterkunft.uebersicht.suche.booking",
+    "unterkunft.uebersicht.suche.airbnb"
+   ],
+   "werteQuelle": "src/modules/unterkunft/entscheidung.js (Links booking/airbnb, l. 755-784)"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.fiche",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 98,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "SucheKoerper",
+   "element": "<details> <summary className=\"uke-fiche-auf\">{tt(\"Suchfiche\")}",
+   "bedingung": [
+    "!(!suche) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 114,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "SucheAufgabenTafel",
+   "element": "<span> {tt(\"UNTERKUNFT SUCHEN\")} ({liste.length})",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.eintrag",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 125,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "SucheAufgabenTafel",
+   "element": "<details> <summary className=\"drow\" data-anker=\"unterkunft.uebersicht…",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)",
+    "je Element von liste"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.zeile",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 126,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "SucheAufgabenTafel",
+   "element": "<summary> <span className=\"w150\"><span className=\"wchip amber\">{tt(\"s…",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)",
+    "je Element von liste"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.suche.untergebracht",
+   "datei": "src/modules/unterkunft/components/UnterkunftSucheAufgaben.jsx",
+   "zeile": 129,
+   "schirm": "unterkunft › uebersicht (Suche-Aufgaben)",
+   "komponente": "SucheAufgabenTafel",
+   "element": "<span> {tt(\"untergebracht\")}",
+   "bedingung": [
+    "!(!liste.length) (sonst return null)",
+    "je Element von liste",
+    "a.suche && sucheUnterbringung(haeuser, a.suche.belegung).voll"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.kennzahlen",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 557,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <div className=\"kpi\"><div className=\"ka\" style={{ backgroun…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 568,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> {sagen.belegt}/{sagen.kapazitaet}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.kennzahl.miete",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 601,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> {euro(kosten.soll)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.kennzahl.leerstand",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 609,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> {euro(kosten.leerstand)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.kennzahl.fristen",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 613,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> {fristenZahl}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.optimierung",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 639,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<span> {tt(\"OPTIMIERUNG\")} ({zusammen.length + kuendigungen.length…",
+   "bedingung": [
+    "(zusammen.length > 0 || kuendigungen.length > 0 || scores.length > 0)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 647,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className={\"wchip \" + (k.verpa…",
+   "bedingung": [
+    "(zusammen.length > 0 || kuendigungen.length > 0 || scores.length > 0)",
+    "je Element von kuendigungen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 657,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className=\"wchip green\">{tt(\"z…",
+   "bedingung": [
+    "(zusammen.length > 0 || kuendigungen.length > 0 || scores.length > 0)",
+    "je Element von zusammen.slice(0, 5)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 670,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> { } <span className=\"w150\"><span className={\"wchip \" + (s.s…",
+   "bedingung": [
+    "(zusammen.length > 0 || kuendigungen.length > 0 || scores.length > 0)",
+    "je Element von scores"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.verluste",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 686,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<span> {tt(\"KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN\")} ({funde…",
+   "bedingung": [
+    "(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length…"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 689,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className=\"wchip amber\">{tt(\"S…",
+   "bedingung": [
+    "(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length…",
+    "je Element von statistikAbweichung"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 698,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className=\"wchip amber\">{tt(\"Z…",
+   "bedingung": [
+    "(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length…",
+    "je Element von ueberschneidungen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 706,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className=\"wchip red\">{tt(\"Zuo…",
+   "bedingung": [
+    "(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length…",
+    "je Element von zuordnungKopien"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 715,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className={\"wchip \" + (status …",
+   "bedingung": [
+    "(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length…",
+    "je Element von faelligkeiten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 723,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className={\"wchip \" + (a.tage …",
+   "bedingung": [
+    "(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length…",
+    "je Element von vertragsAlarm"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 733,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className=\"wchip red\">{tt(\"Mie…",
+   "bedingung": [
+    "(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length…",
+    "je Element von rueckstaende"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 740,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className={\"wchip \" + (f.typ =…",
+   "bedingung": [
+    "(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length…",
+    "je Element von funde"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.alarm",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 755,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"w150\"><span className=\"wchip red\"> {d.kuen…",
+   "bedingung": [
+    "(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0 || ueberschneidungen.length…",
+    "je Element von doppel"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.nachfassen",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 783,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<span> {tt(\"BELEGUNG NACHFASSEN\")} ({nachfassZahl})",
+   "bedingung": [
+    "nachfass.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.nachfassen.geste",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 805,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<button> ⏰ {tt(\"Noch aktuell\")}",
+   "bedingung": [
+    "nachfass.length > 0",
+    "je Element von nachfass",
+    "je Element von lage.scharf",
+    "disabled={nachfassLaeuft === z.belegungId}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.uebersicht.leer",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 826,
+   "schirm": "unterkunft › uebersicht",
+   "komponente": "UnterkunftUebersicht",
+   "element": "<div> <span className=\"empty-ic\" aria-hidden=\"true\">🏠",
+   "bedingung": [
+    "!unterkuenfte.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-unterkunft-vertrag-aus-hausdaten",
+   "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+   "zeile": 261,
+   "schirm": "unterkunft › vertraege",
+   "komponente": "UnterkunftVertraege",
+   "element": "<div> <div className=\"uk-kopf\"> <b className=\"uk-name\">🏠 {u.name …",
+   "bedingung": [
+    "je Element von ausHausdaten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{u.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-unterkunft-vertrag-uebernehmen",
+   "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+   "zeile": 268,
+   "schirm": "unterkunft › vertraege",
+   "komponente": "UnterkunftVertraege",
+   "element": "<button> {tt(\"Als Vertrag übernehmen\")}",
+   "bedingung": [
+    "je Element von ausHausdaten",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "verwaltung-unterkunft-vertrag",
+   "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+   "zeile": 282,
+   "schirm": "unterkunft › vertraege",
+   "komponente": "UnterkunftVertraege",
+   "element": "<div> <div className=\"uk-kopf\"> {",
+   "bedingung": [
+    "je Element von vertraege"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{v.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.vertrag.stornieren",
+   "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+   "zeile": 367,
+   "schirm": "unterkunft › vertraege",
+   "komponente": "UnterkunftVertraege",
+   "element": "<button> ✖ {tt(\"Vertrag stornieren\")}",
+   "bedingung": [
+    "je Element von vertraege",
+    "darfIchSchreiben && vorBeginn"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.woche",
+   "datei": "src/modules/unterkunft/components/UnterkunftWoche.jsx",
+   "zeile": 76,
+   "schirm": "unterkunft › woche",
+   "komponente": "UnterkunftWoche",
+   "element": "<div> <ModulNavigation nav={nav} suche={tt(\"Person, Unterkunft, B…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.woche.summe",
+   "datei": "src/modules/unterkunft/components/UnterkunftWoche.jsx",
+   "zeile": 80,
+   "schirm": "unterkunft › woche",
+   "komponente": "UnterkunftWoche",
+   "element": "<div> <b>{kwLabel(lage.kw)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.woche.konflikte",
+   "datei": "src/modules/unterkunft/components/UnterkunftWoche.jsx",
+   "zeile": 85,
+   "schirm": "unterkunft › woche",
+   "komponente": "UnterkunftWoche",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"⚠…",
+   "bedingung": [
+    "lage.konflikte.length > 0"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft.woche.bedarf",
+   "datei": "src/modules/unterkunft/components/UnterkunftWoche.jsx",
+   "zeile": 93,
+   "schirm": "unterkunft › woche",
+   "komponente": "UnterkunftWoche",
+   "element": "<section> <div className=\"sec-h\"><span className=\"sec-n\">{secIkone(\"🏗…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-zuordnung-beenden",
+   "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+   "zeile": 278,
+   "schirm": "unterkunft › zuordnungen",
+   "komponente": "UnterkunftZuordnungen",
+   "element": "<button> ⏹ {tt(\"beenden\")}",
+   "bedingung": [
+    "je Element von unterkuenfte",
+    "je Element von eigene",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{z.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-zuordnung-wieder-oeffnen",
+   "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+   "zeile": 312,
+   "schirm": "unterkunft › zuordnungen",
+   "komponente": "UnterkunftZuordnungen",
+   "element": "<button> ↺ {tt(\"wieder öffnen\")}",
+   "bedingung": [
+    "!!beendete.length",
+    "je Element von beendete",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-id": "{z.id}",
+    "data-testid": "{\"zuordnung-wieder-\" + z.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "unterkunft-zuordnung-anlegen",
+   "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+   "zeile": 349,
+   "schirm": "unterkunft › zuordnungen",
+   "komponente": "UnterkunftZuordnungen",
+   "element": "<button> {tt(\"Anlegen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  }
+ ],
+ "testidAnker": [
+  {
+   "anker": "uk-fokus",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 416,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<div> <span className=\"wchip blue\">{tt(\"Aus der Übersicht geöffne…",
+   "bedingung": [
+    "!!fokusTreffer.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-anker": "unterkunft.haeuser.fokus"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "uk-haus-zeile-${b.id}",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 541,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<td> {b.name || b.maId} {(() => { const hk = hausKonflikte(unter…",
+   "bedingung": [
+    "je Element von gezeigt",
+    "(u.belegungen || []).length > 0",
+    "je Element von u.belegungen"
+   ],
+   "dynamisch": true,
+   "gabarit": "uk-haus-zeile-${b.id}",
+   "attribute": {
+    "data-label": "{tt(\"Wer\")}"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "uk-bett-zeile-${b.id}",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 556,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<td> {b.bett ? (() => { const kf = bettKonflikte(u, b, { ausser:…",
+   "bedingung": [
+    "je Element von gezeigt",
+    "(u.belegungen || []).length > 0",
+    "je Element von u.belegungen"
+   ],
+   "dynamisch": true,
+   "gabarit": "uk-bett-zeile-${b.id}",
+   "attribute": {
+    "data-label": "{tt(\"Bett\")}"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "uk-bett-${u.id}",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 772,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<JosanWahl> <option value=\"\">{tt(\"— kein bestimmtes Bett —\")}",
+   "bedingung": [
+    "je Element von gezeigt",
+    "beleg && beleg.unterkunftId === u.id"
+   ],
+   "dynamisch": true,
+   "gabarit": "uk-bett-${u.id}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "zuordnungen-beendete",
+   "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+   "zeile": 291,
+   "schirm": "unterkunft › zuordnungen",
+   "komponente": "UnterkunftZuordnungen",
+   "element": "<summary> ⏹ {tt(\"Beendete Zuordnungen\")} ({beendete.length})",
+   "bedingung": [
+    "!!beendete.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "zuordnung-wieder-${z.id}",
+   "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+   "zeile": 312,
+   "schirm": "unterkunft › zuordnungen",
+   "komponente": "UnterkunftZuordnungen",
+   "element": "<button> ↺ {tt(\"wieder öffnen\")}",
+   "bedingung": [
+    "!!beendete.length",
+    "je Element von beendete",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": true,
+   "gabarit": "zuordnung-wieder-${z.id}",
+   "attribute": {
+    "data-anker": "unterkunft-zuordnung-wieder-oeffnen",
+    "data-id": "{z.id}"
+   },
+   "wie": "ausdruck"
+  }
+ ],
+ "gesteAnker": [],
+ "idAnker": [
+  {
+   "anker": "uke-ma-namen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1488,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<datalist> {(mitarbeiterNamen || []).map((m) => <option key={m} value=…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "uke-bs-namen",
+   "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+   "zeile": 1494,
+   "schirm": "unterkunft › entscheidung",
+   "komponente": "UnterkunftEntscheidung",
+   "element": "<datalist> {(baustellenNamen || []).map((b) => <option key={b} value={…",
+   "bedingung": [
+    "!(!geladen || !regeln || dossiers == null) (sonst return <…>)",
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "uk-baustellen-${id}",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 129,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UkFelder",
+   "element": "<datalist> {baustellen.map((b) => <option key={b} value={b} />)}",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "uk-baustellen-${id}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "uk-manames",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 411,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<datalist> {baustellenPersonal(mitarbeiter).map((m) => <option key={m.…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "{u.id}",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 744,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<UkFelder> <div className=\"fakt\"> {",
+   "bedingung": [
+    "je Element von gezeigt",
+    "aendern && aendern.id === u.id"
+   ],
+   "dynamisch": true,
+   "gabarit": "{u.id}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "neu",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "zeile": 841,
+   "schirm": "unterkunft › haeuser",
+   "komponente": "UnterkunftHaeuser",
+   "element": "<UkFelder> <div className=\"fakt\"> <button className=\"btn-prim fp-einst…",
+   "bedingung": [
+    "darfIchSchreiben"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "ukz-baustellen",
+   "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+   "zeile": 337,
+   "schirm": "unterkunft › zuordnungen",
+   "komponente": "UnterkunftZuordnungen",
+   "element": "<datalist> {baustellen.map((b) => <option key={b} value={b} />)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  }
+ ],
+ "gastAnker": [
+  {
+   "anker": "baustellen-adressen.koordinaten",
+   "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
+   "zeile": 58,
+   "schirm": "unterkunft › adressen (Gast: stammdaten)",
+   "komponente": "PruefZelle",
+   "element": "<span> {fmtKoord(f.lat)}, {fmtKoord(f.lon)}",
+   "bedingung": [
+    "!(!f.text) (sonst return <…>)",
+    "gemerkt"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "baustellen-adressen.panel",
+   "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
+   "zeile": 88,
+   "schirm": "unterkunft › adressen (Gast: stammdaten)",
+   "komponente": "BaustellenAdressenPanel",
+   "element": "<div> <div className=\"hint\" data-anker=\"baustellen-adressen.stand…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "baustellen-adressen.stand",
+   "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
+   "zeile": 89,
+   "schirm": "unterkunft › adressen (Gast: stammdaten)",
+   "komponente": "BaustellenAdressenPanel",
+   "element": "<div> {stand.vollstaendig}/{stand.gesamt} {tt(\"Adressen vollständ…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "baustellen-adressen.nur-lesen",
+   "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
+   "zeile": 95,
+   "schirm": "unterkunft › adressen (Gast: stammdaten)",
+   "komponente": "BaustellenAdressenPanel",
+   "element": "<div> 🔒 {tt(\"Nur lesen — das Recht „Baustellen-Adressen bearbeite…",
+   "bedingung": [
+    "!darf"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "note"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.statistik",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 81,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Statistik",
+   "element": "<div> <span className=\"sm-stumm-t\">{tt(\"Vergleichbare Dossiers\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.statistik",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 88,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Statistik",
+   "element": "<div> {s.aussage ? <p className=\"kp-a-kopf\" data-anker=\"erfahrung…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.statistik-aussage",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 90,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Statistik",
+   "element": "<p> <span className=\"kp-a-text\">{tt(\"Vergleichbare Dossiers\")}",
+   "bedingung": [
+    "s.aussage"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.statistik-keine-aussage",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 97,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Statistik",
+   "element": "<p> <span className=\"kp-a-text\">{tt(KEINE_AUSSAGE[s.grund] || K…",
+   "bedingung": [
+    "!(s.aussage)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.statistik-umfang",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 101,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Statistik",
+   "element": "<dl> <dt>{tt(\"Dossiers\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.statistik-definition",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 109,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Statistik",
+   "element": "<div> <span>{tt(\"Vergleichbar heißt\")}:",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.statistik-grenzen",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 121,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Statistik",
+   "element": "<ul> {s.grenzen.map((g) => ( <li key={g.code} className=\"sm-sub\"…",
+   "bedingung": [
+    "s.grenzen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.lehre-quelle-liste",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 136,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "QuellenListe",
+   "element": "<ul> {liste.map((q, i) => ( <li key={(q.verlaufId || q.dokumentI…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.kontakte",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 156,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Kontakte",
+   "element": "<ul> {kontakte.length ? kontakte.map((k, i) => ( <li key={(k.nam…",
+   "bedingung": [
+    "!(kontakte == null) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.lehre",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 179,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Lehre",
+   "element": "<li> <div className=\"kp-a-kopf\"> <span className=\"kp-ic\" aria-hi…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-lehre": "{l.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.lehre-aktion",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 199,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Lehre",
+   "element": "<button> {tt(def.label)}",
+   "bedingung": [
+    "aktionMoeglich"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-lehre": "{l.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.lehre-quelle",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 203,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Lehre",
+   "element": "<button> {tt(\"Quelle öffnen\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-lehre": "{l.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.lehre-schliessen",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 207,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Lehre",
+   "element": "<button> {tt(\"Mit Grund schließen\")}",
+   "bedingung": [
+    "typeof onSchliessen === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-lehre": "{l.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.festhalten",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 248,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Festhalten",
+   "element": "<Huelle> {eingebettet ? null : <summary>{tt(\"Lehre festhalten\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.festhalten-text",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 252,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Festhalten",
+   "element": "<textarea> <span className=\"lbl\">{tt(\"Gilt für\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.festhalten-geltung",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 257,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Festhalten",
+   "element": "<input> <span>{tt(GELTUNG_TEXT[f])}: {kontext[f]}",
+   "bedingung": [
+    "dims.length",
+    "je Element von dims"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.festhalten-aktion",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 264,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Festhalten",
+   "element": "<JosanWahl> <option value=\"\">{tt(\"keine\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.festhalten-quelle",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 272,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Festhalten",
+   "element": "<input> <span className=\"sm-sub\"> {datum(q.am)} · {q.motivLabel ? t…",
+   "bedingung": [
+    "kandidaten.length",
+    "je Element von kandidaten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.refus",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 280,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Festhalten",
+   "element": "<p> {tt(refus)}",
+   "bedingung": [
+    "refus"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "role": "alert"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.festhalten-speichern",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 282,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Festhalten",
+   "element": "<button> {tt(\"Lehre festhalten\")}",
+   "bedingung": [
+    "disabled={laeuft}"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.lehren",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 310,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungInhalt",
+   "element": "<div> <span className=\"sm-stumm-t\">{tt(\"Lehren\")}",
+   "bedingung": [
+    "lehren == null"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.lehren",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 315,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungInhalt",
+   "element": "<ul> {treffen.map(({ lehre }) => ( <Lehre key={lehre.id} l={lehr…",
+   "bedingung": [
+    "!(lehren == null)",
+    "treffen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.leer",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 320,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungInhalt",
+   "element": "<p> {tt(\"Für diese Vorbereitung gibt es keine Lehre.\")}",
+   "bedingung": [
+    "!(lehren == null)",
+    "!(treffen.length)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.unklar",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 323,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungInhalt",
+   "element": "<div> <span className=\"sm-stumm-t\">{tt(\"Geltung hier nicht prüfba…",
+   "bedingung": [
+    "lehren && lehren.unklar.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.geschlossen",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 333,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungInhalt",
+   "element": "<details> <summary> <span>{tt(\"Geschlossene Lehren\")}",
+   "bedingung": [
+    "lehren && lehren.geschlossen.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.lehre-wiederoeffnen",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 348,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungInhalt",
+   "element": "<button> {tt(\"Mit Grund wieder öffnen\")}",
+   "bedingung": [
+    "lehren && lehren.geschlossen.length",
+    "je Element von lehren.geschlossen",
+    "darfSchreiben && typeof onWiederoeffnen === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {
+    "data-lehre": "{lehre.id}"
+   },
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.karte",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 376,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungKarte",
+   "element": "<section> <div className=\"erf-k-zeile\" data-anker=\"erfahrung.ungelese…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.ungelesen",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 377,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungKarte",
+   "element": "<div> <span className=\"erf-k-titel\">{tt(titel)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.karte",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 386,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungKarte",
+   "element": "<section> <h3 className=\"kp-h\"><span>{tt(titel)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.ungelesen",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 388,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungKarte",
+   "element": "<div> <span className=\"sm-stumm-t\">{tt(\"Erfahrungsgedächtnis\")}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.karte",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 406,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungKarte",
+   "element": "<section> {darfFesthalten ? <details className=\"erf-k-auf\" data-anker…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.kompakt",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 408,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungKarte",
+   "element": "<details> <summary className=\"erf-k-zeile\">{zeile}",
+   "bedingung": [
+    "darfFesthalten"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.karte",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 419,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungKarte",
+   "element": "<section> <details className=\"erf-k-auf\" data-anker=\"erfahrung.kompak…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.kompakt",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 420,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungKarte",
+   "element": "<details> <summary className=\"erf-k-zeile\"> <span className=\"erf-k-ti…",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erfahrung.karte",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 433,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "ErfahrungKarte",
+   "element": "<section> <h3 className=\"kp-h\"> <span>{tt(titel)}",
+   "bedingung": [],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "herkunft.knopf",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 40,
+   "schirm": "unterkunft › entscheidung (Gast: smart/Herkunft)",
+   "komponente": "Herkunft",
+   "element": "<button> {tt(\"Warum?\")}",
+   "bedingung": [
+    "!(!herkunft) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "herkunft.blatt",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 47,
+   "schirm": "unterkunft › entscheidung (Gast: smart/Herkunft)",
+   "komponente": "Herkunft",
+   "element": "<div> <header className=\"hk-kopf\"> <span className=\"hk-titel\">{ti…",
+   "bedingung": [
+    "!(!herkunft) (sonst return null)",
+    "offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "herkunft.stand-${herkunft.stand}",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 50,
+   "schirm": "unterkunft › entscheidung (Gast: smart/Herkunft)",
+   "komponente": "Herkunft",
+   "element": "<span> {tt(STAND_WORT[herkunft.stand] || herkunft.stand)}",
+   "bedingung": [
+    "!(!herkunft) (sonst return null)",
+    "offen"
+   ],
+   "dynamisch": true,
+   "gabarit": "herkunft.stand-${herkunft.stand}",
+   "attribute": {},
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "herkunft.regel",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 56,
+   "schirm": "unterkunft › entscheidung (Gast: smart/Herkunft)",
+   "komponente": "Herkunft",
+   "element": "<p> {tt(herkunft.regel)}",
+   "bedingung": [
+    "!(!herkunft) (sonst return null)",
+    "offen",
+    "herkunft.regel"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "herkunft.grund",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 60,
+   "schirm": "unterkunft › entscheidung (Gast: smart/Herkunft)",
+   "komponente": "Herkunft",
+   "element": "<p> {tt(herkunft.grund)}",
+   "bedingung": [
+    "!(!herkunft) (sonst return null)",
+    "offen",
+    "herkunft.grund"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "herkunft.quellen",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 63,
+   "schirm": "unterkunft › entscheidung (Gast: smart/Herkunft)",
+   "komponente": "Herkunft",
+   "element": "<section> <h4 className=\"hk-h\">{tt(\"Quellen\")}",
+   "bedingung": [
+    "!(!herkunft) (sonst return null)",
+    "offen"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "herkunft.rechnung",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 79,
+   "schirm": "unterkunft › entscheidung (Gast: smart/Herkunft)",
+   "komponente": "Herkunft",
+   "element": "<section> <h4 className=\"hk-h\">{tt(\"Rechnung\")}",
+   "bedingung": [
+    "!(!herkunft) (sonst return null)",
+    "offen",
+    "herkunft.rechnung.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "herkunft.fehlt",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 93,
+   "schirm": "unterkunft › entscheidung (Gast: smart/Herkunft)",
+   "komponente": "Herkunft",
+   "element": "<p> {tt(\"Diese Zahl wäre vollständig, sobald das gelesen ist:\")…",
+   "bedingung": [
+    "!(!herkunft) (sonst return null)",
+    "offen",
+    "fehlt.length"
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "herkunft.simulation",
+   "datei": "src/modules/smart/components/Herkunft.jsx",
+   "zeile": 100,
+   "schirm": "unterkunft › entscheidung (Gast: smart/Herkunft)",
+   "komponente": "Herkunft",
+   "element": "<button> {tt(\"Was wäre, wenn …\")}",
+   "bedingung": [
+    "!(!herkunft) (sonst return null)",
+    "offen",
+    "typeof onSimulation === \"function\""
+   ],
+   "dynamisch": false,
+   "gabarit": null,
+   "attribute": {},
+   "wie": "attribut"
+  },
+  {
+   "anker": "erf-text-${erfahrung.bereich}",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 251,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Festhalten",
+   "element": "<textarea> <span className=\"lbl\">{tt(\"Gilt für\")}",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "erf-text-${erfahrung.bereich}",
+   "attribute": {
+    "data-anker": "erfahrung.festhalten-text"
+   },
+   "wie": "ausdruck"
+  },
+  {
+   "anker": "erf-aktion-${erfahrung.bereich}",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "zeile": 263,
+   "schirm": "unterkunft › entscheidung (Gast: erfahrung)",
+   "komponente": "Festhalten",
+   "element": "<JosanWahl> <option value=\"\">{tt(\"keine\")}",
+   "bedingung": [],
+   "dynamisch": true,
+   "gabarit": "erf-aktion-${erfahrung.bereich}",
+   "attribute": {
+    "data-anker": "erfahrung.festhalten-aktion"
+   },
+   "wie": "ausdruck"
+  }
+ ],
+ "registre": {
+  "quelle": "src/modules/unterkunft/anker.js",
+  "listen": {
+   "UNTERKUNFT_ENTSCHEIDUNG_ANKER": 67,
+   "UNTERKUNFT_ENTSCHEIDUNG_GABARIT": 5,
+   "UNTERKUNFT_UEBERSICHT_ANKER": 11,
+   "UNTERKUNFT_HAEUSER_ANKER": 18,
+   "UNTERKUNFT_SEG_ANKER": 8,
+   "UNTERKUNFT_GAST_ANKER": 1
+  },
+  "deklariertNichtGemalt": [],
+  "gemaltNichtDeklariert": [
+   "ma-schicht-unterkunft",
+   "unterkunft-parameter-editor",
+   "unterkunft-parameter-editor.fehler",
+   "unterkunft-parameter-editor.nie.entfernen",
+   "unterkunft-parameter-editor.nie.hinzufuegen",
+   "unterkunft-parameter-editor.speichern",
+   "unterkunft-zuordnung-anlegen",
+   "unterkunft-zuordnung-beenden",
+   "unterkunft-zuordnung-wieder-oeffnen",
+   "unterkunft.bedarf",
+   "unterkunft.bedarf.adressbuch",
+   "unterkunft.bedarf.baustellen-adressen",
+   "unterkunft.bedarf.geo-schalter",
+   "unterkunft.bedarf.kw",
+   "unterkunft.bedarf.legende",
+   "unterkunft.bedarf.naehe",
+   "unterkunft.bedarf.neu",
+   "unterkunft.bedarf.schnittstellen",
+   "unterkunft.bedarf.summe",
+   "unterkunft.bedarf.zuweisen",
+   "unterkunft.haeuser.aendern.vertrag-gesperrt",
+   "unterkunft.neue-anfragen",
+   "unterkunft.neue-anfragen.n",
+   "unterkunft.neue-anfragen.oeffnen",
+   "unterkunft.uebersicht.suche",
+   "unterkunft.uebersicht.suche.eintrag",
+   "unterkunft.uebersicht.suche.fiche",
+   "unterkunft.uebersicht.suche.haus",
+   "unterkunft.uebersicht.suche.haus-wahl",
+   "unterkunft.uebersicht.suche.haus-zuordnen",
+   "unterkunft.uebersicht.suche.kein-haus",
+   "unterkunft.uebersicht.suche.schon-untergebracht",
+   "unterkunft.uebersicht.suche.start",
+   "unterkunft.uebersicht.suche.untergebracht",
+   "unterkunft.uebersicht.suche.zeile",
+   "unterkunft.vertrag.stornieren",
+   "unterkunft.woche",
+   "unterkunft.woche.bedarf",
+   "unterkunft.woche.konflikte",
+   "unterkunft.woche.summe",
+   "verwaltung-unterkunft-vertrag",
+   "verwaltung-unterkunft-vertrag-aus-hausdaten",
+   "verwaltung-unterkunft-vertrag-uebernehmen"
+  ],
+  "gabaritPraefixe": [
+   "unterkunft-entscheidung.fall.rueckblick.",
+   "unterkunft-entscheidung.fall.suche.",
+   "unterkunft-entscheidung.fall.wahl.",
+   "unterkunft-entscheidung.filter.",
+   "unterkunft-entscheidung.parameter."
+  ]
+ },
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-unterkunft-problemMelden.json",
+   "familie": "tor-unterkunft-problemMelden",
+   "schirm": "ma/profil",
+   "warumDomaene": [
+    "familie",
+    "anker"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "ma-unterkunft-problem",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-unterkunftEntscheidungRegelnRepository-parameterSetzen.json",
+   "familie": "tor-unterkunftEntscheidungRegelnRepository-parameterSetzen",
+   "schirm": "unterkunft",
+   "warumDomaene": [
+    "schirm",
+    "familie",
+    "anker"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "unterkunft.seg-entscheidung",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "unterkunft-entscheidung.parameter.bearbeiten",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft-parameter-editor.feld.kandidatAbKm",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "unterkunft-parameter-editor.speichern",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-unterkunftEntscheidungRepository-kandidatHinzufuegen.json",
+   "familie": "tor-unterkunftEntscheidungRepository-kandidatHinzufuegen",
+   "schirm": "unterkunft",
+   "warumDomaene": [
+    "schirm",
+    "familie",
+    "anker"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "unterkunft.seg-entscheidung",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "unterkunft-entscheidung.kandidat-neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft-entscheidung.kandidat-neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft-entscheidung.kandidat-neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft-entscheidung.kandidat-neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft-entscheidung.kandidat-neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft-entscheidung.kandidat-neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-unterkunftRegelnRepository-setzen.json",
+   "familie": "tor-unterkunftRegelnRepository-setzen",
+   "schirm": "unterkunft",
+   "warumDomaene": [
+    "schirm",
+    "familie",
+    "anker"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "unterkunft.seg-vertraege",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-unterkunftRepository-anlegen.json",
+   "familie": "tor-unterkunftRepository-anlegen",
+   "schirm": "unterkunft",
+   "warumDomaene": [
+    "schirm",
+    "familie",
+    "anker"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "unterkunft.seg-haeuser",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "unterkunft.haeuser.neu",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "unterkunft.haeuser.neu.anlegen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-unterkunftVertragRepository-anlegen.json",
+   "familie": "tor-unterkunftVertragRepository-anlegen",
+   "schirm": "unterkunft",
+   "warumDomaene": [
+    "schirm",
+    "familie",
+    "anker"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "unterkunft.seg-vertraege",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 10,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-unterkunftZuordnungRepository-anlegen.json",
+   "familie": "tor-unterkunftZuordnungRepository-anlegen",
+   "schirm": "unterkunft",
+   "warumDomaene": [
+    "schirm",
+    "familie",
+    "anker"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "unterkunft.seg-zuordnungen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 7,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-unterkunftZuordnungRepository-beenden.json",
+   "familie": "tor-unterkunftZuordnungRepository-beenden",
+   "schirm": "unterkunft",
+   "warumDomaene": [
+    "schirm",
+    "familie",
+    "anker"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "unterkunft.seg-zuordnungen",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "unterkunft-zuordnung-beenden",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-unterkunftZuordnungRepository-wiederOeffnen.json",
+   "familie": "tor-unterkunftZuordnungRepository-wiederOeffnen",
+   "schirm": "unterkunft",
+   "warumDomaene": [
+    "schirm",
+    "familie",
+    "anker"
+   ],
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "unterkunft.seg-zuordnungen",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "zuordnungen-beendete",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "unterkunft-zuordnung-wieder-oeffnen",
+     "vorhanden": true,
+     "domaene": true,
+     "ausSelektor": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  }
+ ],
+ "drehbuchLesen": {
+  "total": 405,
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (/root/wt-gs), lesen[] dont l'écran contient « unterkunft » ou dont l'ancre est du domaine",
+  "aufDomaenenSchirm": 405,
+  "aufDomaenenAnker": 227,
+  "jeSchirm": {
+   "unterkunft": 295,
+   "unterkunft-uebersicht": 27,
+   "unterkunft › unterkunft-uebersicht": 23,
+   "unterkunft-haeuser": 16,
+   "unterkunft › Verträge": 12,
+   "unterkunft › unterkunft-haeuser": 12,
+   "Unterkunft": 7,
+   "unterkunft-entscheidung": 6,
+   "unterkunft › unterkunft-entscheidung": 5,
+   "unterkunft › Übersicht": 2
+  },
+  "jeDatei": {
+   "2026-11-26.v3.json": 11,
+   "2026-11-27.kontrolle.json": 5,
+   "2026-11-27.v3.json": 12,
+   "2026-11-28.kontrolle.json": 65,
+   "2026-11-28.v3.json": 12,
+   "2026-11-29.deckung.json": 1,
+   "2026-11-29.kontrolle.json": 4,
+   "2026-11-29.v3.json": 8,
+   "2026-11-30.kontrolle.json": 64,
+   "2026-11-30.v3.json": 13,
+   "2026-12-01.kontrolle.json": 22,
+   "2026-12-01.v3.json": 6,
+   "2026-12-02.v3.json": 5,
+   "2026-12-03.deckung.json": 1,
+   "2026-12-03.kontrolle.json": 23,
+   "2026-12-03.v3.json": 1,
+   "2026-12-04.deckung.json": 1,
+   "2026-12-04.kontrolle.json": 9,
+   "2026-12-04.v3.json": 1,
+   "2026-12-06.deckung.json": 1,
+   "2026-12-06.v3.json": 1,
+   "2026-12-07.deckung.json": 1,
+   "2026-12-07.kontrolle.json": 40,
+   "2026-12-07.v3.json": 7,
+   "2026-12-08.v3.json": 10,
+   "2026-12-09.v3.json": 1,
+   "2026-12-10.deckung.json": 1,
+   "2026-12-10.woche3.json": 9,
+   "2026-12-11.stoerung.json": 10,
+   "2026-12-11.woche3.json": 14,
+   "2026-12-12.deckung.json": 1,
+   "2026-12-12.woche3.json": 20,
+   "2026-12-13.deckung.json": 1,
+   "2026-12-14.deckung.json": 2,
+   "2026-12-14.woche3.json": 8,
+   "2026-12-15.deckung.json": 1,
+   "2026-12-15.woche3.json": 2,
+   "2026-12-16.deckung.json": 1,
+   "2026-12-16.woche3.json": 10
+  },
+  "parAnker": [
+   {
+    "anker": "unterkunft",
+    "anzahl": 40,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft.uebersicht.kennzahlen",
+    "anzahl": 29,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.haeuser.karte",
+    "anzahl": 24,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "verwaltung-unterkunft-vertrag",
+    "anzahl": 17,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-zahlung-erfassen-legacy",
+    "anzahl": 14,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft.seg-vertraege",
+    "anzahl": 14,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-einquartieren",
+    "anzahl": 10,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
+    "anzahl": 9,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.uebersicht.nachfassen.geste",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-auszieht-heute",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-vertrag-anlegen",
+    "anzahl": 8,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft.vertrag.stornieren",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-entscheidung.fall.schritt.weiter",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
+    "anzahl": 8,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-aendern",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-belegung-datum",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-zuordnung-anlegen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-zuordnung-beenden",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-auszug-zuruecknehmen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-loeschen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-zahlung-loeschen-legacy",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-zuordnung-wieder-oeffnen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-entscheidung.parameter.bestaetigen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-regeln",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-vertrag-beenden",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "objekt",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-entscheidung.fall.zuruecknehmen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-vertrag-wieder-oeffnen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-zahlung-korrigieren",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-faelligkeit-loeschen",
+    "anzahl": 7,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-entscheidung.fall",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
+    "anzahl": 7,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft-anlegen",
+    "anzahl": 6,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-entscheidung.fall.festhalten",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.uebersicht.verluste",
+    "anzahl": 6,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.uebersicht.kennzahl.miete",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.uebersicht.kennzahl.leerstand",
+    "anzahl": 5,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.haeuser.karte.status",
+    "anzahl": 4,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.uebersicht.nachfassen",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "hoch474-unterkunft",
+    "anzahl": 3,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft.uebersicht.alarm",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "schale-glocke-panel",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft.haeuser.karte.zahlung",
+    "anzahl": 3,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "uh-r3",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft.haeuser.fokus",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "ue-r2",
+    "anzahl": 2,
+    "vorhanden": false,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft-entscheidung.fall.festgehalten",
+    "anzahl": 2,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.haeuser.karte.km",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.haeuser.neu",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.haeuser.belegen.speichern",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "tutorial.leiste",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "tutorial.halo",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "tutorial.stand",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "tutorial.ende",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "schale-glocke",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": false
+   },
+   {
+    "anker": "unterkunft.haeuser.karte.einquartieren",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.seg-zuordnungen",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.uebersicht.leer",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   },
+   {
+    "anker": "unterkunft.haeuser",
+    "anzahl": 1,
+    "vorhanden": true,
+    "domaene": true
+   }
+  ]
+ },
+ "fehlend": [
+  {
+   "anker": "unterkunft",
+   "zitiertVon": {
+    "drehbuch": 40
+   },
+   "gesamt": 40
+  },
+  {
+   "anker": "unterkunft-zahlung-erfassen-legacy",
+   "zitiertVon": {
+    "drehbuch": 14
+   },
+   "gesamt": 14
+  },
+  {
+   "anker": "unterkunft-einquartieren",
+   "zitiertVon": {
+    "drehbuch": 10
+   },
+   "gesamt": 10
+  },
+  {
+   "anker": "unterkunft-auszieht-heute",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8
+  },
+  {
+   "anker": "unterkunft-vertrag-anlegen",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8
+  },
+  {
+   "anker": "objekt",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-aendern",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-auszug-zuruecknehmen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-belegung-datum",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-faelligkeit-loeschen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-loeschen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-regeln",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-vertrag-beenden",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-vertrag-wieder-oeffnen",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-zahlung-korrigieren",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-zahlung-loeschen-legacy",
+   "zitiertVon": {
+    "drehbuch": 7
+   },
+   "gesamt": 7
+  },
+  {
+   "anker": "unterkunft-anlegen",
+   "zitiertVon": {
+    "drehbuch": 6
+   },
+   "gesamt": 6
+  },
+  {
+   "anker": "hoch474-unterkunft",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "ue-r2",
+   "zitiertVon": {
+    "drehbuch": 2
+   },
+   "gesamt": 2
+  },
+  {
+   "anker": "uh-r3",
+   "zitiertVon": {
+    "drehbuch": 2
+   },
+   "gesamt": 2
+  }
+ ],
+ "angrenzend": [
+  {
+   "anker": "kraftstoff.anfrage.unterkunft-pruefung",
+   "ort": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:375"
+  },
+  {
+   "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
+   "ort": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:393"
+  },
+  {
+   "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
+   "ort": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:399"
+  },
+  {
+   "anker": "kraftstoff.anfrage.unterkunft-pruefung.wahl",
+   "ort": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:572"
+  },
+  {
+   "anker": "kraftstoff.anfragen.unterkunft-hinweise",
+   "ort": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:765"
+  },
+  {
+   "anker": "wochenplan.unterkunft-berechtigt",
+   "ort": "src/legacy/App.jsx:10850"
+  },
+  {
+   "anker": "wochenplan.unterkunft-pruefen",
+   "ort": "src/legacy/App.jsx:10929"
+  },
+  {
+   "anker": "wochenplan.unterkunft-pruefen-block",
+   "ort": "src/legacy/App.jsx:10927"
+  },
+  {
+   "anker": "wochenplan.unterkunft-pruefen.grund",
+   "ort": "src/legacy/App.jsx:10931"
+  }
+ ]
+}

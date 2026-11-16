@@ -1,0 +1,35 @@
+{
+  "familie": "tor-fuhrparkRepository-fuehrerscheinSetzen",
+  "schirm": "fzfuehrerschein",
+  "braucht": [
+    "maId",
+    "nummer",
+    "klasse",
+    "gueltigBis"
+  ],
+  "toren": [
+    "fuhrparkRepository.fuehrerscheinSetzen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"fuhrpark-fuehrerschein-datenbank\"][data-id=\"${eingabe.maId}\"] button.linkbtn",
+      "nav": true
+    },
+    {
+      "fuelle": "section.sec:has([data-anker=\"fuhrpark-fuehrerschein-datenbank\"]) .kf-item.blau .fp-form label.lbl:has-text(\"Führerschein-Nr.\") input.inp",
+      "wert": "$eingabe.nummer"
+    },
+    {
+      "waehle": "section.sec:has([data-anker=\"fuhrpark-fuehrerschein-datenbank\"]) .kf-item.blau .fp-form label.lbl:has-text(\"Klasse\") .jw-knopf",
+      "wert": "$eingabe.klasse"
+    },
+    {
+      "fuelle": "section.sec:has([data-anker=\"fuhrpark-fuehrerschein-datenbank\"]) .kf-item.blau .fp-form label.lbl:has-text(\"Gültig bis\") input[type=\"date\"]",
+      "wert": "$eingabe.gueltigBis"
+    },
+    {
+      "klick": "section.sec:has([data-anker=\"fuhrpark-fuehrerschein-datenbank\"]) .kf-item.blau .kf-lt-akt button.fp-einst-btn"
+    }
+  ],
+  "anmerkung": "Relu sur le commit DÉPLOYÉ 1b043f71b (git show 1b043f71b:src/modules/fuhrpark/components/FuhrparkBereich.jsx). Écran fzfuehrerschein = FuehrerscheinPanel (:2325, fonction :949). (1) La ligne du Mitarbeiter porte la clef : <tr key={m.id} data-anker=\"fuhrpark-fuehrerschein-datenbank\" data-id={m.id}> (:1008) — eingabe.maId (m10, m12) s'y interpole tel quel ; son seul button.linkbtn est le ✎ (:1019) dont l'onClick ne fait que setEdit({maId:m.id, nummer, klasse, gueltigBis, privatAuto}) : il ouvre le formulaire sans écrire, d'où nav. La liste n'est filtrée que par la recherche q, vide au départ (:950-952). (2) Le formulaire .kf-item.blau > .fp-form (:977-990), dans la même section.sec (:960) que le tableau : Führerschein-Nr. input.inp (:979) ; Klasse JosanWahl (:980-981, option value=k, data-wert : src/modules/gemeinsam/JosanWahl.jsx:217) ; Gültig bis DatumFeld (:982 ; input type=date, src/components/DatumFeld.jsx:115-116). (3) Speichern = button.btn-prim.fp-einst-btn de .kf-lt-akt (:988), onClick speichern (:955-957) → fp.fuehrerscheinSetzen(edit) (:956) : le clic qui appelle la porte. La case « Hat ein PRIVATES Auto » (:983-985) n'est PAS touchée : elle s'inverse au clic, son état part de la fiche (:1019, !!f?.privatAuto), et les quatre gestes de la porte portent privatAuto:false ; le monde VT2609 ne pose aucune fiche de permis (src/__tests__/vt2609/welt/datensatz.json : aucune clef fuehrerschein), donc la case part décochée. DOUTE NOMMÉ : si une fiche antérieure avait privatAuto vrai, la case resterait cochée. ÉCART NOMMÉ : geprueftVon n'est pas un champ d'écran — l'objet edit (:1019) ne le porte pas, la façade fp.fuehrerscheinSetzen (:2226) ne l'ajoute pas, et la porte écrit geprueftVon: clean(daten?.geprueftVon) || null (src/modules/fuhrpark/repository.js:1054) : joué à l'écran, le permis porte geprueftVon null et non l'« eingabe.geprueftVon » du geste ; nummer, klasse, gueltigBis, privatAuto concordent. Libellés allemands (tt) des profils de bureau fuhrpark/gf, comme tor-fuhrparkRepository-kfzKostenSpeichern."
+}

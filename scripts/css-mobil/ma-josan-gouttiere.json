@@ -1,0 +1,66 @@
+{
+ "mutant": false,
+ "faelle": {
+  "dorian-hellmann-412": {
+   "soll": [
+    16,
+    396
+   ],
+   "band": [
+    16,
+    396
+   ],
+   "feld": [
+    16,
+    396
+   ],
+   "fehler": []
+  },
+  "dorian-hellmann-1440": {
+   "soll": [
+    264,
+    1408
+   ],
+   "band": [
+    264,
+    1408
+   ],
+   "feld": [
+    264,
+    1408
+   ],
+   "fehler": []
+  },
+  "milan-alder-412": {
+   "soll": [
+    16,
+    396
+   ],
+   "band": [
+    16,
+    396
+   ],
+   "feld": [
+    16,
+    396
+   ],
+   "fehler": []
+  },
+  "milan-alder-1440": {
+   "soll": [
+    264,
+    1408
+   ],
+   "band": [
+    264,
+    1408
+   ],
+   "feld": [
+    264,
+    1408
+   ],
+   "fehler": []
+  }
+ },
+ "rot": 0
+}

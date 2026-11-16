@@ -1,0 +1,154 @@
+{
+  "quand": "2026-10-22T12:56:23.590Z",
+  "konto": "p-rolle-unterkunft",
+  "staging": true,
+  "etapes": [
+    {
+      "id": "H-A",
+      "site": "A",
+      "baustelle_resolue": null,
+      "erreur": "aucune option de datalist ne contient \"A\" : Baustelle A invisible depuis ce formulaire"
+    },
+    {
+      "id": "H-B",
+      "site": "B",
+      "baustelle_resolue": null,
+      "erreur": "aucune option de datalist ne contient \"B\" : Baustelle B invisible depuis ce formulaire"
+    },
+    {
+      "id": "H-C",
+      "site": "C",
+      "baustelle_resolue": null,
+      "erreur": "aucune option de datalist ne contient \"C\" : Baustelle C invisible depuis ce formulaire"
+    }
+  ],
+  "build_servi": "index-DDW1eYaE.js",
+  "selection_kw45": {
+    "ok": true,
+    "art": "hauswahl",
+    "treffer": "enthalten-alle",
+    "text": "KW 45 · 02.11-08.11.26",
+    "wert": "7"
+  },
+  "baustellen_visibles_sur_plan": [],
+  "logements_existants_avant": [],
+  "deja_presents": [],
+  "datalist_baustelle_options": [],
+  "logements_apres_creation": [],
+  "cartes_apres": [
+    {
+      "id": "H-A",
+      "present": false
+    },
+    {
+      "id": "H-B",
+      "present": false
+    },
+    {
+      "id": "H-C",
+      "present": false
+    }
+  ],
+  "aendern_ha": {
+    "tentee": false
+  },
+  "refus_final": [],
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T12:57:03.238Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:57:07.355Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:57:48.029Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:23.422Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:23.425Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:23.431Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:24.354Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:24.361Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:24.377Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:28.321Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:28.679Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:28.728Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:30.606Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:30.728Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:58:36.972Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_schreiben",
+      "statut": 403
+    },
+    {
+      "horodatage": "2026-10-22T12:59:28.622Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

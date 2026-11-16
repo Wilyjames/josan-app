@@ -19,13 +19,40 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
+import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
+import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
+import { sidVon } from "../../../lib/ketten/planErsatz.js";
+import { sGet } from "../../../lib/storage.js";
+import { gleicherName } from "../../../lib/format.js";
+import { FEHLER_WORT, fehlerText } from "../wortlaut.js"; import { zwillingWocheAn } from "../../einsatzsteuerung/zwillingWocheSchalter.js"; import { faul } from "../../../components/FaulerBildschirm.jsx"; const ErsatzSimulation = faul(() => import("./ErsatzSimulation.jsx"), { still: true });   // SMART CH9 (12.11.) : le remplaçant simulé sur le Zwilling avant le oui (AUS smart.zwilling_woche)
 
-const refusText = (r) => (r && r.refus && (r.refus.text || r.refus.code)) || "";
+// 11.11.2026 (audit du domaine) — UN ÉCHEC SE DIT AUSSI. La porte rend deux
+//  formes de « non » : `{ refus }`, et `{ art: "fehlgeschlagen", fehler }` quand
+//  l étape a buté sur SA porte (ou que le retour a été refusé). La seconde
+//  passait pour un succès : « Zurückziehen » refusé ne peignait rien du tout.
+const refusText = (r) => {
+  if (r && r.refus) return r.refus.text || r.refus.code || "";
+  if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt; if (r && Array.isArray(r.gegeben) && !r.gegeben.length && !(Array.isArray(r.schon) && r.schon.length) && ((Array.isArray(r.verweigert) && r.verweigert.length) || r.plan)) return (r.verweigert || []).some((v) => v && v.grund === "schon_erledigt") ? "Dieser Schritt ist schon erledigt." : "Nicht freigegeben — dieses Profil darf diesen Schritt nicht freigeben.";   // FAUTE-A2-partiels-12 (13.11) : « Ja geben » / « starten » sans droit — la porte rend `verweigert` sans `refus` : il se dit aussi
+  return "";
+};
+
+/** L identifiant du remplaçant choisi. L appelant qui le connaît le nomme
+ *  (`maIdVon`) ; sinon il se lit aux Stammdaten, par le nom, comme le
+ *  Wochenplan le fait (`maByName`). Introuvable : vide, jamais inventé. */
+async function ersatzKennung(name, maIdVon) {
+  const genannt = typeof maIdVon === "function" ? maIdVon(name) : null;
+  if (genannt) return String(genannt);
+  try {
+    const sd = await sGet("app:stammdaten", null);
+    const ids = [...new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && m.id && gleicherName(m.name, name)).map((m) => String(m.id)))];
+    return ids.length === 1 ? ids[0] : "";   // revue : deux homonymes = « nicht eindeutig », jamais le premier venu
+  } catch (e) { console.warn("[kette] Stammdaten nicht gelesen", e); return ""; }
+}
 
 export default function ErsatzKetteHost({
-  kontext, woche = null, befund = null, drole = null, von = null,
+  kontext: kontextVomAufrufer, woche = null, befund = null, drole = null, von = null,
   // 02.10.2026 · la MÊME porte sert la fin de chantier : seul le code change.
   ketteCode = KETTE_ABWESENHEIT, titel = null,
   // 07.10.2026 · clause 385 : le geste qui ouvre le dossier d une chaîne à
@@ -33,17 +60,40 @@ export default function ErsatzKetteHost({
   // de la fin de chantier, inchangé.
   oeffnenLabel = "Abschluss vorbereiten",
   darfEingeplant = null, onWoche = null, onSchliessen = null, toast = null,
+  // AUD-D06-G2-006 (04.11.2026) : les déclarations de disponibilité que le Planungsassistent lit
+  // déjà (state:verf) — sans elles chaque candidat restait « nicht bewertet · Quelle nicht gelesen ».
+  verfuegbarGelesen = false, meldung = null,
+  // 11.11.2026 : l identifiant du remplaçant, quand l appelant le connaît.
+  maIdVon = null,
+  // SMART CH9 (12.11.2026) : les sources du Zwilling { weeks, sd, verf, antraege, qualis } ; absentes = pas de simulation.
+  zwilling = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
-  const [kette, setKette] = useState(null);
-  const [dossier, setDossier] = useState(null);
+  const [ketteRoh, setKette] = useState(null);
+  const [dossierRoh, setDossier] = useState(null);
   const [fehler, setFehler] = useState("");
   // Les candidats sont ceux du Planungsassistent (`kandidatenBefund`), mis en
   // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
-  // La disponibilité déclarée n est pas lue ici : elle se dit non évaluée.
+  // La disponibilité déclarée vient de l hôte (AUD-D06-G2-006) ; sans elle, elle se dit non évaluée.
   const ende = ketteCode !== KETTE_ABWESENHEIT;
+  // ------------------------------------------------------------
+  //  11.11.2026 (audit du domaine) — LE CONTEXTE PORTE LE `sid` DE SA SCHICHT.
+  //
+  //  Le Wochenplan nomme la cellule par sa PLACE (semaine, bloc, jour, ligne),
+  //  sans `sid`. Or la base du oui (`basisSignatur`) se bâtit sur le contexte à
+  //  l ouverture, et se relit à l exécution sur le PLAN (`planLage`), qui, lui,
+  //  porte le `sid` du jour. Les deux signatures différaient donc TOUJOURS d un
+  //  champ, et l étape 1 était refusée à chaque essai : « Die Lage hat sich seit
+  //  der Zustimmung geändert », alors que rien n avait bougé. La chaîne ouverte
+  //  depuis le Wochenplan ne pouvait pas poser son remplaçant.
+  //  Le `sid` se lit là où le plan le range (`sidVon`), jamais deviné ; un
+  //  contexte qui le porte déjà, ou une semaine non lue, restent tels quels.
+  // ------------------------------------------------------------
+  const sid = ende || !woche || !kontextVomAufrufer || kontextVomAufrufer.sid ? "" : (sidVon(woche, kontextVomAufrufer) || "");
+  const kontextSchluessel = JSON.stringify(sid ? { ...kontextVomAufrufer, sid } : (kontextVomAufrufer || {}));
+  const kontext = useMemo(() => JSON.parse(kontextSchluessel), [kontextSchluessel]);
   // La fin de chantier n a pas de candidat : elle n en cherche aucun.
-  const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund)), [ende, befund]);
+  const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund, { verfuegbarGelesen, meldung })), [ende, befund, verfuegbarGelesen, meldung]);
 
   const sag = useCallback((r) => {
     const t = refusText(r);
@@ -55,12 +105,12 @@ export default function ErsatzKetteHost({
   const dossierLesen = useCallback(async (id) => {
     if (!id) { setDossier(null); return; }
     const d = await kettenRepository.dossierStand({ ketteId: id });
-    setDossier(d && !d.refus ? d : null);
-  }, []);
+    if (d && d.refus) sag(d); setDossier(d && !d.refus ? d : null);   // FAUTE-A2-partiels-19 (13.11) : un refus de dossierStand se DIT (contrat l.16), il ne vide plus le dossier en silence
+  }, [sag]);
 
   // Le contexte arrive comme un objet NEUF à chaque rendu de l hôte : l effet
-  // dépend de sa forme, sinon il relirait la porte sans fin.
-  const kontextSchluessel = JSON.stringify(kontext || {});
+  // dépend de sa forme (`kontextSchluessel`, plus haut), sinon il relirait la
+  // porte sans fin.
   // ------------------------------------------------------------
   //  S139-2 (BUGS-947) — LE DOSSIER DE LA SCHICHT D AVANT RESTAIT A L ECRAN,
   //  ET SON IDENTIFIANT PILOTAIT LES GESTES DE LA NOUVELLE.
@@ -100,13 +150,20 @@ export default function ErsatzKetteHost({
     setLageGesehen(dossierBereich);
     setKette(null); setDossier(null); setFehler("");
   }
+  // 11.11.2026 (audit du domaine) — ET LA RÉPONSE TARDIVE D UN AUTRE DOSSIER.
+  //  L oubli ci-dessus vide l écran AU changement de portée ; un geste ou une
+  //  lecture partis AVANT répondent APRÈS, et reposaient le dossier de l Akte
+  //  d avant sous la nouvelle (dont l id pilotait alors les gestes). Ce qui est
+  //  en main ne se montre et ne pilote que s il appartient à la portée courante.
+  const kette = ketteRoh && (ende ? ketteRoh.id === dossierBereich : String(ketteRoh.id).startsWith(dossierBereich)) ? ketteRoh : null;
+  const dossier = kette && dossierRoh && dossierRoh.kette && dossierRoh.kette.id === kette.id ? dossierRoh : null;
   // À l ouverture : la prévisualisation (le §10 en fait la condition du oui),
   // et le dossier déjà ouvert pour CETTE Schicht et CETTE personne absente.
   useEffect(() => {
     let lebt = true;
     (async () => {
-      const v = await kettenRepository.vorschau({ kette: ketteCode, drole });
-      if (lebt) setVorschau(v && !v.refus ? v : null);
+      const v = await kettenRepository.vorschau({ kette: ketteCode, drole, kontext: JSON.parse(kontextSchluessel) });   // PLAN SMART 12.11 · CH10 : l'aperçu montre aussi l'étape qu'une leçon exige (lue dans le contexte)
+      if (lebt) setVorschau(v && !v.refus ? (v.vorschau || v) : null);   // la porte rend { vorschau, sammelJaErlaubt } : l'écran lit .schritte
       const id = ketteId(ketteCode, JSON.parse(kontextSchluessel));
       const da = await kettenRepository.holen(id);
       if (!lebt) return;
@@ -122,7 +179,7 @@ export default function ErsatzKetteHost({
       //  portee courante et y a ete mis expres. Une lecture vide ne prouve pas
       //  qu il faut l effacer — seulement que le pere nomme la cellule
       //  autrement depuis que la chaine l a modifiee.
-    })().catch((e) => console.warn("[kette] Hôte", e));
+    })().catch((e) => { console.warn("[kette] Hôte", e); if (lebt) setFehler("Die Kette konnte nicht gelesen werden — die Bewertung fehlt. Bitte neu laden."); });   // FAUTE-A2-partiels-19 : une lecture ratée ne s'affiche plus « Nicht bewertet » sans un mot
     return () => { lebt = false; };
   }, [kontextSchluessel, ketteCode, drole, dossierLesen]);
 
@@ -131,20 +188,29 @@ export default function ErsatzKetteHost({
   //  second (les clefs d execution sont idempotentes), mais l ecran ne le
   //  retenait pas, et l utilisateur voyait passer un refus pour un geste qu il
   //  croyait unique. Un seul geste a la fois, et le bouton le dit par `busy`.
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const [verrou] = useState(() => ({ an: false })); // rev-ketten : `laeuft` ne change qu'au rendu SUIVANT ; deux taps du même rendu passaient tous deux
   const mitVerrou = (fn) => (fn ? async (...a) => {
-    if (laeuft) return;
-    setLaeuft(true);
-    try { await fn(...a); } finally { setLaeuft(false); }
+    if (laeuft || verrou.an) return false;
+    verrou.an = true; setLaeuft(true);
+    // Une exception de la porte se DIT (refus nommé) : jamais un `finally` muet.
+    try { return await fn(...a); }
+    catch (e) { return sag({ refus: { code: "tor_fehler", text: String((e && e.message) || e) } }); }
+    finally { verrou.an = false; setLaeuft(false); }
   } : null);
 
+  // Rend `true` si le geste est passé, `false` sur un refus (la boîte du geste
+  // reste alors ouverte, motif gardé).
   const nachGeste = async (r) => {
-    if (!sag(r)) { if (r && r.kette) setKette(r.kette); return; }
+    if (!sag(r)) { if (r && r.kette) setKette(r.kette); return false; }
     if (r && r.kette) { setKette(r.kette); await dossierLesen(r.kette.id); }
     if (r && r.woche && typeof onWoche === "function") onWoche(r.woche);
+    return true;
   };
 
-  const id = kette ? kette.id : null;
+  // 11.11.2026 : une chaîne INTERROMPUE ne reçoit plus aucun geste (la porte
+  //  les refuse tous, `kette_abgebrochen`) : on ne pose pas de bouton sans effet.
+  const beendet = !!(kette && kette.abgebrochen);
+  const id = kette && !beendet ? kette.id : null;
   return (
     <div className="kf-host" data-anker="kette.host">
       <div className="kf-item-h">
@@ -162,17 +228,27 @@ export default function ErsatzKetteHost({
             onClick={mitVerrou(async () => nachGeste(await kettenRepository.vorbereiten({
               kette: ketteCode, kontext, von, drole })))}>{tt(oeffnenLabel)}</button>
         </div>)}
+      {/* K3/fn-kette : arrêter la chaîne — confirmation + motif, Verlauf par la porte. */}
+      <KetteAbbrechen kette={kette} drole={drole} laeuft={laeuft}
+        onAbbrechen={id ? mitVerrou(async (grund) => nachGeste(await abbrechenGeste({
+          kette, grund, bestaetigt: true, von, drole }))) : null} />
+      <FehlgeschlageneSchritte kette={kette} drole={drole} laeuft={laeuft}
+        onWiederholen={id ? mitVerrou(async (code) => nachGeste(await wiederholenGeste({
+          kette, schritt: code, bestaetigt: true, von, drole, woche, darfEingeplant }))) : null} />
+      {!ende && zwilling && kette && !beendet && kette.kontext && kette.kontext.ersatz
+        && (((kette.schritte || []).find((s) => s && s.code === "plan_ersetzen") || {}).stand !== "erledigt")
+        && zwillingWocheAn() ? <ErsatzSimulation kontext={kette.kontext} woche={woche} zwilling={zwilling} /> : null}
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
-        onErsatzWaehlen={ende ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({
-          kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name }, von, drole })))}
+        onErsatzWaehlen={ende || beendet ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({
+          kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name, ersatzMaId: await ersatzKennung(name, maIdVon) }, von, drole })))}
         onStart={id && !ende ? mitVerrou(async () => nachGeste(await kettenRepository.starten({ ketteId: id, von, drole }))) : null}
         onJa={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole }))) : null}
         onSchrittAusfuehren={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
           ketteId: id, schritt: code, von, drole, woche, darfEingeplant }))) : null}
-        onSchrittZurueckziehen={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittZurueckziehen({
-          ketteId: id, schritt: code, grund: tt("Zurückgezogen"), von, drole, woche }))) : null}
+        onSchrittZurueckziehen={id ? mitVerrou(async (code, grund) => nachGeste(await kettenRepository.schrittZurueckziehen({
+          ketteId: id, schritt: code, grund: String(grund == null ? "" : grund).trim(), von, drole, woche }))) : null}
       />
     </div>
   );

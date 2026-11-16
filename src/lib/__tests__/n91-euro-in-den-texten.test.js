@@ -38,13 +38,46 @@ function quellen(dir = "src", out = []) {
 }
 
 describe("n°91 · aucun euro ne se compose à la main", () => {
-  it("① la règle, sur tout le moteur : plus un seul `${…} €` brut", () => {
+  // ============================================================
+  //  LA LACUNE DE CE BANC, MESURÉE (K3-FEHLER-49, DELTA #36 6537189424)
+  // ============================================================
+  //  L'exemption sortait de la liste des coupables TOUT `${euro(…)}`, sans
+  //  regarder ce qui SUIT l'accolade. Or `euro()` REND DÉJÀ SON €
+  //  (lib/format.js) : `${euro(x)} €` s'affiche donc « 12,50 € € », et ce
+  //  banc le déclarait vert. Il gardait une moitié de la règle (pas d'euro
+  //  composé à la main) en laissant passer l'autre (pas d'euro EN DOUBLE).
+  //
+  //  Les deux fautes se mesurent d'un seul motif : un `${…}` suivi d'un €,
+  //  avec ou sans l'espace. Le NOM de la faute diffère, parce que la main
+  //  qui corrige ne fait pas le même geste : l'une veut `euro(…)`, l'autre
+  //  veut qu'on RETIRE le second €.
+  //
+  //  L'espace insécable (\u00a0) compte comme l'espace : un montant suivi
+  //  d'un € à travers un insécable se lit « 12,50 € € » à l'écran, et
+  //  c'est l'écran qui juge. Le motif l'écrit en échappement, jamais en clair :
+  //  un insécable littéral dans la source est lui-même une faute (eslint,
+  //  no-irregular-whitespace).
+  // ============================================================
+  //  LA SECONDE BLINDSTELLE (K3-PRUEFER-W, GRUEN zu FEHLER 49/52, #43 6537462232) :
+  //  le banc ne regardait QUE le signe €. La mutation `${x} EUR` le laissait
+  //  vert — 6/6 — et 198 fichiers de paie verts avec lui. Or « EUR »,
+  //  « Euro » et « EURO » sont la MÊME faute : une monnaie écrite à la main
+  //  à côté d'un montant que `euro()` sait déjà rendre. Le motif les prend
+  //  toutes, et `\b` évite d'attraper « Europa » ou « europäisch ».
+  //  Mesuré sur le socle avant d'élargir : 0 occurrence des quatre formes.
+  it("① la règle, sur tout le moteur : aucune monnaie composée à la main, et aucune EN DOUBLE", () => {
     const coupables = [];
     for (const f of quellen()) {
       if (f.endsWith("lib/format.js")) continue;         // la définition d'euro()
       const src = readFileSync(f, "utf8");
-      for (const m of src.matchAll(/\$\{([^}]+)\} €/g))
-        if (!/^\s*euro\(/.test(m[1])) coupables.push(`${f} → ${m[0]}`);
+      for (const m of src.matchAll(/\$\{([^}]+)\}([ \u00a0]?)(€|(?:EUR|EURO|Euro|eur)\b)/g)) {
+        const [, ausdruck, raum, waehrung] = m;
+        if (/^\s*euro\(/.test(ausdruck)) {
+          coupables.push(`${f} → ${m[0]}   (euro() porte déjà son € : retirer le « ${waehrung} », sinon « 12,50 € ${waehrung} »)`);
+        } else {
+          coupables.push(`${f} → ${m[0]}   (monnaie composée à la main${raum ? "" : ", sans même l'espace"} : passer par euro(…))`);
+        }
+      }
     }
     expect(coupables, coupables.join("\n")).toEqual([]);
   });
@@ -71,7 +104,7 @@ describe("n°91 · aucun euro ne se compose à la main", () => {
   it("④ les alarmes portent le même format que les écrans", () => {
     const a = wirtschaftsAlarme({ rows: [], regeln: null, nichtZugeordnet: 1200 });
     const t = a.map((x) => x.text).join(" | ");
-    expect(t).toContain("1200,00 €");
+    expect(t).toContain("1.200,00 €");   // 04.11.2026 · AUD-D17-301 : point de milliers (de-DE)
     expect(t).not.toContain("1200 €");
   });
 

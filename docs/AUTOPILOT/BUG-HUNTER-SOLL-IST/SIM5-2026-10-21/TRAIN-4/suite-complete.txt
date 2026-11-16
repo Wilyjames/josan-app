@@ -1,0 +1,63 @@
+SUITE COMPLETE TRAIN 4 — ROUGE — tete sim5/train-4-compo 03b2d725e — serrure c018d8e19
+
+tete 03b2d725e serrure=1 debut 07:30:04
+netzsperre rc=0       Tests  5 passed (5)
+build rc=0 07:30:12 index-CGHMHvAt.js 
+shard 1/4 rc=1 07:46:46 |  Test Files 7 failed | 714 passed | 1 skipped (722) |  Tests 12 failed | 8879 passed | 2 skipped (8893)
+shard 2/4 rc=1 08:00:10 |  Test Files 7 failed | 714 passed (721) |  Tests 15 failed | 9476 passed | 2 skipped (9493)
+shard 3/4 rc=1 08:17:36 |  Test Files 6 failed | 715 passed (721) |  Tests 18 failed | 9467 passed | 4 skipped (9489)
+shard 4/4 rc=1 08:32:49 |  Test Files 3 failed | 718 passed (721) |  Tests 5 failed | 9693 passed | 2 skipped (9700)
+fin 08:32:49
+5
+
+50 tests rouges :
+- shard 1 · src/__tests__/audit-gesten-und-gardes.test.js > AUDIT · aucun garde-fou ne cache un manque > ③ tout champ replié sur {} ou [] est écrit quelque part
+- shard 1 · src/__tests__/sim5-x04-ein-nachweis-eines-abgeschlossenen-monats-bleibt-stehen.test.js > SIM5 · X04/LNView — un Nachweis d'un mois clos ne bouge plus > ③ la garde est posée là où une HUITIÈME écriture l'héritera > aucune écriture du haken ne reste sans garde du mois
+- shard 1 · src/__tests__/v10.be-semoirs-onglets-310.test.js > ② la suppression d une box attend la FIN de la cascade avant la pose suivante > l app ferme le detail APRES ses attentes : c est pour cela que la recette attend le toast de fin
+- shard 1 · src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ① un refus de la clef de paie ne se tait plus > la premisse etait bien fausse : spiegelSchreiben ne toaste QUE la collision
+- shard 1 · src/data/repositories/__tests__/kw42-lecteur-de-fond-deplace-la-base.test.js > KW 42 · une lecture de fond ne déplace pas la base de la fusion > ① rouge avant : la lecture qui déplace la base fait réécrire l'ancienne semaine
+- shard 1 · src/data/repositories/__tests__/kw42-lecteur-de-fond-deplace-la-base.test.js > KW 42 · une lecture de fond ne déplace pas la base de la fusion > ② la lecture de fond `{ basis: false }` : le classeur tient, la saisie aussi
+- shard 1 · src/data/repositories/__tests__/kw42-lecteur-de-fond-deplace-la-base.test.js > KW 42 · une lecture de fond ne déplace pas la base de la fusion > ③ l'écran qui ADOPTE la semaine lue la retient comme base (planBasisUebernehmen)
+- shard 1 · src/data/repositories/__tests__/wortlaut-410-der-plan-datiert-seine-schichten.test.js > 410 ① CHAÎNE — la date de la Schicht naît à la porte du plan > une heure changée : la Schicht porte l'heure de l'écriture et son auteur, dans le magasin ET à l'écran
+- shard 1 · src/data/repositories/__tests__/wortlaut-410-der-plan-datiert-seine-schichten.test.js > 410 ① CHAÎNE — la date de la Schicht naît à la porte du plan > une seconde écriture sans changement de cette Schicht garde sa date
+- shard 1 · src/data/repositories/__tests__/wortlaut-410-der-plan-datiert-seine-schichten.test.js > 410 ① CHAÎNE — la date de la Schicht naît à la porte du plan > deux planificateurs : les dates ne font jamais un conflit, chacun date SA Schicht
+- shard 1 · src/data/repositories/__tests__/wortlaut-410-der-plan-datiert-seine-schichten.test.js > 410 ① CHAÎNE — la date de la Schicht naît à la porte du plan > le compare-and-swap du n°428 tient toujours : une page périmée ne réécrit pas la semaine
+- shard 1 · src/modules/durchfuehrung/__tests__/agenten-06-09-praesenz-der-lohn-sieht-und-schreibt.test.jsx > ⑤ LE TROISIÈME ARGUMENT — le réglage de la Geschäftsführung est opposable > les trois écrans passent la surcharge à la porte
+- shard 2 · src/__tests__/design.klassen-existieren.test.js > chaque classe écrite en clair existe dans la feuille de style > aucun écran n'utilise une classe qui n'a jamais été définie
+- shard 2 · src/__tests__/sim5-plan-champs-perdus-die-sortie-die-nichts-schreibt.test.js > ABW-PLAN-CHAMPS-PERDUS-01 · la sortie qui n ecrit rien > ④ en backend non-« tables », la reconciliation des tables n est JAMAIS atteinte
+- shard 2 · src/__tests__/sim5-plan-champs-perdus-die-sortie-die-nichts-schreibt.test.js > ABW-PLAN-CHAMPS-PERDUS-01 · la sortie qui n ecrit rien > ⑤ ET UNE CAUSE QUI EXPLIQUE MIEUX LA TRACE : le drapeau du backend arrive APRES
+- shard 2 · src/lib/__tests__/n461-projektionen-schweigen-vestiges-schweigen.test.js > n°461 ÉCRAN — le câblage est dans App.jsx, pas dans ce banc > ⑩ le miroir passe par les deux modules purs, et la projection court-circuite le toast
+- shard 2 · src/lib/__tests__/sim5-x05-refus-der-paie-fuenf-sprachen.test.js > ② les cinq langues disent la phrase, et la disent juste > tr : la phrase ne retombe pas en allemand
+- shard 2 · src/lib/__tests__/sim5-x05-refus-der-paie-fuenf-sprachen.test.js > ② les cinq langues disent la phrase, et la disent juste > pl : la phrase ne retombe pas en allemand
+- shard 2 · src/lib/__tests__/sim5-x05-refus-der-paie-fuenf-sprachen.test.js > ② les cinq langues disent la phrase, et la disent juste > ro : la phrase ne retombe pas en allemand
+- shard 2 · src/modules/bestaetigung/__tests__/agenten-konf2-s02-zwei-tueren-ein-name.test.js > S02 ⑤ — LE PRÉALABLE : ce n'est pas la Funktion, c'est LA SEMAINE > l'écran ne montre qu'UNE semaine, et elle se CHOISIT : la sonde la lit et la repose
+- shard 2 · src/__tests__/bugs947/l01/ancres-cassees-mesure-de-remplacement.test.js > ③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes > les quatre reperes existent
+- shard 2 · src/__tests__/bugs947/l01/ancres-cassees-mesure-de-remplacement.test.js > ③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes > CE QUE LE BANC GARDAIT VRAIMENT TIENT : la porte juge AVANT le plan
+- shard 2 · src/__tests__/bugs947/l01/ancres-cassees-mesure-de-remplacement.test.js > ③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes > le plan ne s'ecrit qu'a UN endroit, donc l'ordre veut encore dire quelque chose
+- shard 2 · src/__tests__/bugs947/l01/ancres-cassees-mesure-de-remplacement.test.js > ③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes > CE QUI A CHANGE, ET POURQUOI : le plan attend que le magasin ait ecrit
+- shard 2 · src/__tests__/bugs947/l01/ancres-cassees-mesure-de-remplacement.test.js > ③ l'ordre du tausch — S028-5 inverse les DEUX DERNIERES etapes > LA QUESTION POUR LA COORDINATION est nommee, pas enterree
+- shard 2 · src/__tests__/bugs947/l01/lot8-index-et-fuites.test.js > S022-3 — l'ecriture se designe par le TAG, pas par un indice perime > updateWeek accepte un tag et resout l'indice DANS l'updateur
+- shard 2 · src/__tests__/bugs947/l01/lot8-index-et-fuites.test.js > S022-3 — l'ecriture se designe par le TAG, pas par un indice perime > et une cible introuvable ne jette plus : elle ne change rien
+- shard 3 · src/__tests__/audit-schirm-rendu.test.js > AUDIT · rendu hors ligne — bestaetigung > bestaetigung/BestaetigungsStand se peint sans poison
+- shard 3 · src/__tests__/audit-schirm-rendu.test.js > AUDIT · le même monde, sans les droits > aucun écran ne montre de poison NI ne tombe quand le lecteur n'a pas le droit
+- shard 3 · src/__tests__/sim5-x04-das-material-eines-abgeschlossenen-monats-zieht-nicht-um.test.js > SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas > ③ le branchement : la porte basse de l'écran juge le mois > et il refuse AVANT d'écrire, en ERREUR, au MOT du Wochenplan
+- shard 3 · src/lib/__tests__/n140-grenze-bleibt-zu.test.js > n°140 · le repli de geocode ne franchit plus la frontière > ③ la porte principale gardait déjà son filtre — on ne l'a pas touchée
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ① ROUGE-AVANT — le blob entier : l'un des deux planificateurs y passe > le second `writeWeek` est REFUSÉ — sans ce refus, il effacerait la saisie du premier
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ① les deux saisies tiennent, et personne n'est refusé
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ② un Kasten ajouté par chacun : les deux sont dans le magasin
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ③ le MÊME champ : le conflit est RENDU, la valeur enregistrée reste, rien n'est tranché
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ④ la réponse « meine behalten » s'exécute, et le Verlauf en porte la ligne
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ⑤ la réponse « die andere behalten » ne réécrit RIEN et se dit quand même
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ⑥ le refus du CAS est REJOUÉ sur l'état frais, et ce qu'un tiers a écrit survit
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ⑥ bis la semaine FUSIONNÉE est RENDUE, et la sauvegarde suivante ne défait pas le collègue
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ⑦ SANS BASE LUE, la porte retombe sur l'écriture d'avant — n°428 ne s'affaiblit pas
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ⑧ un enregistrement qui ne change rien ne consomme pas de version
+- shard 3 · src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js > W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte > ⑨ un profil sans droit sur le plan est refusé À LA PORTE, avec son motif
+- shard 3 · src/modules/ketten/__tests__/smart-s6-ersatz-kette-host.test.js > SMART §6 · l hôte de la chaîne de remplacement > l hôte reçoit les candidats et la porte du Kasten, il ne les recalcule pas
+- shard 3 · src/__tests__/bugs947/l01/S028-5.test.js > S028-5 · le plan changeait de main avant que la confirmation soit ecrite > il change APRES l ecriture, sur la meme instruction qui l attend
+- shard 3 · src/__tests__/bugs947/l01/S028-5.test.js > S028-5 · le plan changeait de main avant que la confirmation soit ecrite > l ordre reel dans le texte : antwort d abord, updateWeek ensuite
+- shard 4 · src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js > S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan > les quatre repères existent, une seule fois chacun
+- shard 4 · src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js > S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan > l'ordre est : verdict (pur) → porte → plan, et le plan attend le magasin
+- shard 4 · src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js > S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan > le `throw` du refus est bien AVANT le plan (juger ne suffit pas, il faut sortir)
+- shard 4 · src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js > I2 · E3 — le LN-Dossier est monté, et Klassisch est devenu une vue de lecture > LNView reçoit `nurLesen` : les SEPT écritures de Klassisch sont fermées
+- shard 4 · src/__tests__/schirme-nach-abbildung.test.js > REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT > chaque ancre littérale est POSÉE dans le fichier de son écran

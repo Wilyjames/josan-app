@@ -1,0 +1,30 @@
+{
+ "mutant": false,
+ "faelle": {
+  "milan-alder-390": {
+   "ruf": null,
+   "heute": true,
+   "glocke": true,
+   "fehler": []
+  },
+  "milan-alder-1440": {
+   "ruf": null,
+   "heute": true,
+   "glocke": true,
+   "fehler": []
+  },
+  "dorian-hellmann-390": {
+   "ruf": null,
+   "heute": true,
+   "glocke": true,
+   "fehler": []
+  },
+  "dorian-hellmann-1440": {
+   "ruf": null,
+   "heute": true,
+   "glocke": true,
+   "fehler": []
+  }
+ },
+ "rot": 0
+}

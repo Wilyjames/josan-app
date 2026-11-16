@@ -261,7 +261,7 @@ describe("Szenario 14B — entre Dispo : le chantier qui traverse six bureaux", 
     const fz = await fuhrparkRepository.speichern({
       kennzeichen: "GG-JS 1", typ: "auto", verbrauch: "7.5", tuevBis: inTagen(300),
     });
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision Proprietaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({
@@ -355,7 +355,8 @@ describe("Szenario 14C — entre Dispo : les frontières", () => {
     expect(darfSchreiben("material", "lohn"), "③ la paie n'a rien à y faire").toBe(false);
 
     // ④ seule la direction peut déplacer ces frontières
-    expect(DARF_RECHTE_AENDERN.sort()).toEqual(["chefin", "master", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect([...DARF_RECHTE_AENDERN].sort()).toEqual(["master"]);
     for (const d of ["kraftstoff", "lohn", "material", "lnb", "fuhrpark", "verwaltung", "statistiker"])
       expect(DARF_RECHTE_AENDERN, `${d} ne change pas les règles`).not.toContain(d);
 

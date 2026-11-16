@@ -31,8 +31,11 @@
 //     `naviZu`, et par la page de garde avant le choix du profil — toujours
 //     AVANT le premier acte de l instrument ;
 //   ⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont ete
-//     verifies (trois lignes) : un nouveau fera rougir ce banc, et il faudra
-//     reverifier que le fond reste neutre.
+//     verifies — la liste epinglee plus bas, QUATORZE fichiers au 14.11.2026 :
+//     un nouveau fera rougir ce banc, et il faudra reverifier que le fond
+//     reste neutre. (« trois lignes » datait de la premiere version ; la liste
+//     en comptait treize quand je l ai lue, et c est elle qui fait foi, pas ce
+//     nombre-ci : chaque entree porte sa date et son banc de fond neutre.)
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -543,10 +546,36 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
     expect(gefunden).toEqual({
       // Celui qu on veut declencher (la fenetre de chargement).
       "lib/sentinelle.js": ["pointerdown"],
+      // 05.11.2026 · hotfix démarrage : le clic du bouton « Abmelden » du bandeau StartWache, posé sur CE bouton
+      // seulement (pas sur window/document) ; il n arrête rien. Fond neutre relu.
+      "lib/startWache.js": ["click"],
+      // 05.11.2026 · AUD-E5 : tirer pour actualiser, seulement dans l app installée ; écouteurs { passive: true },
+      // aucun preventDefault, aucun stopPropagation : il LIT le toucher et n en arrête aucun. Fond neutre relu.
+      "modules/pwa/ziehenZumAktualisieren.js": ["touchend", "touchstart"],
+      // 11.11.2026 · MOD-PWA 3 : la garde d activité (`aktivitaetBewachen`, posée une fois au démarrage) LIT aussi le
+      // `click` sur un champ `type=file` — la prise de photo retient le rechargement d une nouvelle version. Capture
+      // passive sur window ; elle ne lit que `tagName`/`type` de la cible : aucun preventDefault, aucun stopPropagation.
+      // Fond neutre relu : src/__tests__/mod-pwa-1111/mod-pwa-3-kamera-ist-arbeit.test.js (dernier it).
+      "modules/pwa/neue-version.js": ["click"],
       // Pose seulement cloche ouverte ; le geste refuse quand `.nbell-panel` est la.
       "modules/notifications/components/NotificationBell.jsx": ["pointerdown"],
       // Poses seulement pendant le glisser de la poignee de la mosaique.
       "legacy/App.jsx": ["mousemove", "mouseup", "touchend"],
+      // 14.11.2026 · couloir RAPPELS, FEHLER 14 (K3-PRUEFER-G #36 6525197971) : la tour des
+      // Fristerinnerungen ecrivait AU MONTAGE (glocke_senden, state:aufgabenerinnerung, Verlauf),
+      // avant que personne n ait rien fait. Comme le cache geo de lib/geo.js ci-dessus, elle attend
+      // desormais la premiere vraie geste DANS le contenu (`aufErsteGeste`). Capture sur `document`,
+      // posee a la premiere mise en attente, RETIREE par `fristErinnerungGeste` des que la geste
+      // compte ; elle LIT `isTrusted` et `closest("main.main")` (le menu ne compte pas) et ne fait
+      // que liberer la file : aucun preventDefault, aucun stopPropagation, aucun stopImmediate.
+      // Bornee : posee UNE fois (la pose est gardee par `!gesteHoerer.size`), et si le dernier
+      // abonne part avant toute geste les ecouteurs restent VOLONTAIREMENT (une geste de cet
+      // intervalle doit compter pour la page) — une nouvelle pose passe la MEME fonction et la meme
+      // capture, que le DOM ignore : au pire un couple, jamais deux. Fond neutre relu ET MESURE :
+      // src/__tests__/rappels-1114/l4-g27-fristerinnerung-genau-einmal.test.js, dernier describe
+      // (8 clauses : capture, pose unique, pas de fuite, retrait a la geste, geste refusee,
+      // fond neutre, hors navigateur).
+      "modules/todo/erinnerungsWaechter.js": ["pointerdown"],
       // 02.10.2026 · Wortlaut 347 : pose seulement pendant qu un chapitre du
       // Tutorial joue, dans le monde d exercice ; il LIT le toucher (phase de
       // capture, aucun preventDefault, aucun stopPropagation) et n en arrete aucun.
@@ -555,6 +584,61 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // quand sa feuille est ouverte ; il LIT la cible du clic pour refermer la
       // feuille, aucun preventDefault, aucun stopPropagation. Fond neutre relu.
       "modules/gemeinsam/JosanWahl.jsx": ["mousedown"],
+      // 28.10.2026 · R3.5.1 : la barre hors ligne posait ici un `pointerdown` (la reprise
+      // des cascades attendait le premier geste). HOTFIX 06.11.2026 (incident staging) :
+      // RETIRÉ — un geste ne lance plus aucune reprise (lib/kaskadeNachholen.js inerte ;
+      // banc src/lib/__tests__/r351-kaskade-nachholen-geste.test.js ⑤ ⑥).
+      // 28.10.2026 · train-r355 (EXT-14) — R3.5.5 EXT-25 f4cbd1a9b : le cache geo
+      // n ecrit plus a l ouverture, il attend le premier vrai geste DANS le contenu
+      // (lib/geo.js `gesteHorchen`). Capture sur `document`, pose a la premiere mise
+      // en attente ; `geoCacheGeste` LIT `isTrusted` et `closest("main.main")` (le
+      // menu ne compte pas), vide la file d attente et n en arrete aucun : aucun
+      // preventDefault, aucun stopPropagation — relu ci-dessous. Fond neutre relu :
+      // src/__tests__/r355-geo-cache-erst-mit-geste.test.js.
+      "lib/geo.js": ["pointerdown"],
+      // 31.10.2026 · Hotfix 4 (#43), fix/signatur-pad-layout 2552117ad : la garde du pad
+      // de signature (`padImBlick`). Posee seulement pendant que le pad est ouvert
+      // (DokumentAnsicht.jsx:353), retiree par `stopp` ; `pointerdown` sur le PAD (pas
+      // global), `touchstart` en capture passive, `pointerup` n agit qu apres un trait
+      // commence dans `.signatur-wrap`. Elle ne fait que se taire ou reposer le champ
+      // dans la bande : aucun preventDefault, aucun stopPropagation — relu ci-dessous.
+      "components/padInSicht.js": ["pointerdown", "pointerup", "touchstart"],
+      // 07.11.2026 · Team-Chat, Reaktionen (useReaktionen) : la barre d emojis est une coque fixe ;
+      // un toucher ailleurs la ferme. Posé SEULEMENT pendant que la barre est ouverte (effet gardé par
+      // `offen`), retiré à la fermeture ; `weg` LIT `e.target` (`closest(".rk-leiste")`) et ne fait que
+      // fermer la barre : aucun preventDefault, aucun stopPropagation — relu ci-dessous.
+      "modules/chat/useReaktionen.js": ["pointerdown"],
+      // 10.11.2026 · KOMM-12 hotfix (2) d634317c92 : le menu d une bulle de Team (BlasenMenue) se ferme d un toucher
+      // dehors. Posé SEULEMENT pendant que le menu est monté (ouvert), retiré au démontage ; `dehors` LIT `e.target`
+      // (`contains`, `closest(".chev, .react-btn")`) et ne fait que fermer : aucun preventDefault, aucun stopPropagation.
+      "modules/dispoteam/komm/BlasenMenue.jsx": ["pointerdown"],
+      // 10.11.2026 · KOMM-12 hotfix (7) 4b21ef05ea : la grille d émojis de la saisie MA (WaEmoji). Posé SEULEMENT
+      // grille ouverte (effet gardé par `auf`), retiré à la fermeture ; `dehors` LIT `e.target` et ne fait que fermer.
+      "modules/chat/components/WaEmoji.jsx": ["pointerdown"],
     });
+    for (const rel of [["modules", "dispoteam", "komm", "BlasenMenue.jsx"], ["modules", "chat", "components", "WaEmoji.jsx"]]) {
+      const t = readFileSync(join(SRC, ...rel), "utf8");
+      const dehors = t.slice(t.indexOf("const dehors = "), t.indexOf("document.addEventListener(\"pointerdown\", dehors"));   // l écouteur de pointeur seul (la touche Échap a le sien)
+      expect(dehors.length, rel.join("/")).toBeGreaterThan(20);
+      expect(dehors, rel.join("/")).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+      expect(t, rel.join("/")).toMatch(/removeEventListener\("pointerdown", dehors, true\)/);
+    }
+    const rk = readFileSync(join(SRC, "modules", "chat", "useReaktionen.js"), "utf8");
+    const weg = rk.slice(rk.indexOf("const weg = "), rk.indexOf("document.addEventListener(\"pointerdown\", weg"));
+    expect(weg).toContain('closest(".rk-leiste")');
+    expect(weg).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    expect(rk.slice(rk.indexOf("if (!offen) return undefined;"))).toMatch(/removeEventListener\("pointerdown", weg, true\)/);
+    const pad = readFileSync(join(SRC, "components", "padInSicht.js"), "utf8");
+    const garde = pad.slice(pad.indexOf("export function padImBlick("));
+    expect(garde).toMatch(/addEventListener\("touchstart", beruehrt, \{ capture: true, passive: true \}\)/);
+    expect(garde).toMatch(/pad\.addEventListener\("pointerdown"/);
+    //  Ce qui rend le `pointerup` GLOBAL inoffensif : rien sans trait commence dans le champ.
+    expect(garde).toMatch(/if \(!zeichnet\) return;/);
+    expect(garde).toMatch(/closest\("\.signatur-wrap"\)/);
+    expect(pad, "tout le fichier, pas seulement la garde").not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+    const geo = readFileSync(join(SRC, "lib", "geo.js"), "utf8");
+    const geste = geo.slice(geo.indexOf("export function geoCacheGeste("), geo.indexOf("return l.length; }", geo.indexOf("export function geoCacheGeste(")));
+    expect(geste).toMatch(/ev\.isTrusted === false/);
+    expect(geste).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
   });
 });

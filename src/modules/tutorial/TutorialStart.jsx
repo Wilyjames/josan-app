@@ -14,8 +14,8 @@ import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { kapitelStand, profilStand } from "../../lib/tutorial/lauf.js";
 import { DROLE_IC } from "../../lib/roles.js";
-
-const STAND_WORT = { offen: "Neu", gesehen: "Gesehen", wiederholt: "Wiederholt" };
+import { escapeVerlaesst, fokusAuf } from "./tasten.js";
+const STAND_WORT = { offen: "Neu", gesehen: "Gesehen", wiederholt: "Wiederholt" };   const fokusBeimOeffnen = (el) => { fokusAuf(el); };   // le ✕ prend le focus à l'ouverture (tasten.js)
 
 // 02.10.2026 · Wortlaut 373 — « trop monotone ». Chaque module a son signe,
 // et les cartes alternent cinq teintes de la maison : une page de quinze
@@ -46,7 +46,34 @@ function Ring({ anteil }) {
     </span>);
 }
 
-export default function TutorialStart({ profil = "", profilText, kapitel, weitere = [], fortschritt, sicht = null, uebung = false, onKapitel, onSchliessen, onBeenden }) {
+/**
+ *  T46 · PHASE 2 — L'ANNEAU PAR MODULE. La page n'avait qu'un anneau, global.
+ *  `ringe` vient de `phase2.js` : ÉTEINT, il est vide et cette rangée ne rend
+ *  rien du tout — la page reste celle d'aujourd'hui, au caractère près.
+ *  Un module dont le progrès ne se lit pas sur cet appareil le DIT, au lieu de
+ *  montrer un anneau à zéro.
+ */
+export function ModulRingReihe({ ringe = [] }) {
+  const liste = Array.isArray(ringe) ? ringe.filter(Boolean) : [];
+  if (!liste.length) return null;
+  return (
+    <section className="tut-gruppe" data-anker="tutorial.modul-ringe">
+      <h3 className="tut-zwischen">{tt("Dein Stand je Modul")}</h3>
+      <div className="tut-kap-liste">
+        {liste.map((r) => (
+          <div className="tut-stand" key={r.modul} data-anker="tutorial.modul-ring" data-modul={r.modul}>
+            {r.gemessen ? <Ring anteil={r.anteil} /> : null}
+            <span className="tut-kap-modul">{tt(r.modul)}</span>
+            <span className="tut-chip">
+              {r.gemessen ? `${r.gesehen} / ${r.von} ${tt("Kapitel gesehen")}`
+                : tt("Dein Fortschritt lässt sich auf diesem Gerät nicht lesen.")}
+            </span>
+          </div>))}
+      </div>
+    </section>);
+}
+
+export default function TutorialStart({ profil = "", profilText, kapitel, weitere = [], fortschritt, ringe = [], sicht = null, uebung = false, onKapitel, onSchliessen, onBeenden }) {
   const liste = Array.isArray(kapitel) ? kapitel : [];
   // Wortlaut 360 : l'Administrator et la Geschäftsführung voient les chapitres
   // de TOUS les profils (ils en ont tous les droits) ; le compte porte sur tout
@@ -91,12 +118,12 @@ export default function TutorialStart({ profil = "", profilText, kapitel, weiter
   // C est le défaut du n°301 : un ancêtre à `transform` ou à `backdrop-filter`
   // devient le cadre d un `position: fixed` (Wortlaut 360).
   return createPortal(
-    <div className="tut-blatt" data-anker="tutorial.start" role="dialog" aria-modal="true" aria-label={tt("Tutorial")}>
+    <div className="tut-blatt rf-verwaltung-tutorial" data-anker="tutorial.start" role="dialog" aria-modal="true" aria-label={tt("Tutorial")}
+      onKeyDown={(e) => { if (escapeVerlaesst(e) && typeof onSchliessen === "function") { e.preventDefault(); onSchliessen(); } }}>
       <header className="tut-blatt-kopf">
         <div className="tut-blatt-zeile">
           <h2 className="tut-blatt-t">{tt("Tutorial")}</h2>
-          <button type="button" className="tut-zu" data-anker="tutorial.start-schliessen" aria-label={tt("Schließen")} title={tt("Schließen")}
-            onClick={onSchliessen}>✕</button>
+          <button type="button" className="tut-zu" data-anker="tutorial.start-schliessen" aria-label={tt("Schließen")} title={tt("Schließen")} ref={fokusBeimOeffnen} onClick={onSchliessen}>✕</button>
         </div>
         <div className="tut-held">
           <span className="tut-medaille" aria-hidden="true">{DROLE_IC[profil] || "🧑‍🔧"}</span>
@@ -124,6 +151,7 @@ export default function TutorialStart({ profil = "", profilText, kapitel, weiter
             {stand.gemessen ? `${stand.gesehen} / ${stand.von} ${tt("Kapitel gesehen")}`
               : tt("Dein Fortschritt lässt sich auf diesem Gerät nicht lesen.")}
           </p>) : null}
+        <ModulRingReihe ringe={ringe} />
         {hier ? (
           <section className="tut-gruppe">
             <h3 className="tut-zwischen">{tt("Diese Seite erklären")}</h3>

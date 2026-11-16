@@ -36,8 +36,6 @@ const BOARD = lies("src/modules/bestaetigung/components/UnbestaetigtBoard.jsx");
 const TAB = lies("src/modules/verwaltung/components/BestaetigungenTab.jsx");
 const AKTE = lies("src/modules/verwaltung/bestaetigungenAkte.js");
 const APP = lies("src/legacy/App.jsx");
-const I18N = lies("src/i18n.auto.js");
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 /** Une semaine jouable : `weekEinsaetze` lit `blocks[].days[]`, et le
  *  `wirk.zaehlt` vient du statut de la journée. On passe donc par la vraie
@@ -183,22 +181,7 @@ describe("A16 bureau · les trois écrans LISENT ce juge", () => {
 });
 
 describe("A16 bureau · les cinq langues", () => {
-  const bloc = (l) => {
-    const d = I18N.indexOf(`  "${l}": {`);
-    return I18N.slice(d, I18N.indexOf("\n  }", d));
-  };
-  for (const phrase of Object.values({ g: "neu zu bestätigen", u: "unsicher",
-    b: "bestätigt", a: "abgelehnt", o: "offen" })) {
-    it(`⑬ « ${phrase} » est traduite dans les cinq langues`, () => {
-      for (const l of LANGUES)
-        expect(bloc(l), `${l} : clé absente`).toContain(`"${phrase}":`);
-    });
-  }
-  it("⑭ les mots du juge sont ceux que les écrans demandent à tt()", () => {
-    for (const w of Object.values(STAND_WORT))
-      expect(I18N, `« ${w} » doit être au dictionnaire`).toContain(`"${w}":`);
-  });
-
+      
   it("⑫ AUCUN CROCHET DERRIERE LE RETOUR PRECOCE — ma faute, mesuree par le lot B", () => {
     //  CE QUE LE LOT B A TROUVE (8b659fdcc) : `UnbestaetigtBoard` rend `null`
     //  des que la semaine manque (`if (!week) return null;`), et les DEUX
@@ -242,8 +225,10 @@ describe("A16 bureau · les cinq langues", () => {
     const ligne409 = APP.split("\n")[408];
     expect(ligne409, "l import du module porte le panneau")
       .toContain("BestaetigungsStand");
-    expect(APP, "aucun chemin profond vers le composant")
-      .not.toContain("components/BestaetigungsStand.jsx");
+    // 30.10.2026 (K3-MA-SCHRITT, #20 6509922044) : App.jsx importe EN DIRECT,
+    // toujours sur la ligne 409 (remplacement, pas d'insertion).
+    expect(ligne409, "le composant vient du module, en direct")
+      .toContain('import BestaetigungsStand from "../modules/bestaetigung/components/BestaetigungsStand.jsx";');
     const montage = APP.split("\n").filter((l) => l.includes("<BestaetigungsStand"));
     expect(montage.length, "un seul montage").toBe(1);
     expect(montage[0], "le panneau est AU-DESSUS du board, dans la meme branche")

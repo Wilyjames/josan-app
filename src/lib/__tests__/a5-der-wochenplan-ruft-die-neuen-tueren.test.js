@@ -162,7 +162,21 @@ describe("CHAÎNE · le Wochenplan appelle les portes là où le fait arrive", (
     // Wortlaut 374 (07.10.2026) : la copie quitte la ligne de sa source
     // (`ausDerZeile`) — dupliquer un Kasten fait une nouvelle Baustelle, pas
     // une seconde Spur de la même ligne. Les identités neuves restent posées.
-    expect(APP).toContain("w.blocks.splice(bi+1,0,blockMitNeuenSids(ausDerZeile(cp)));");
+    // R3.3 (Koordinator-Entscheid a) : dahinter wie bisher — ans Ende nur,
+    // wenn ein LN/eine Checkliste mit Stand sonst umnummeriert würde.
+    // 29.10.2026 · K4-DUPLIKAT-KOLLISION — la copie n'est plus posée par un
+    // splice dans `mut` mais ÉCRITE d'abord (`duplikatAnlegen`, deux postes à
+    // la fois : un seul passe). Même propriété, deux ancres : la copie porte
+    // des identités neuves et quitte la ligne (kopieBauen), et elle tombe à
+    // `dupEnde ? fin : bi+1` — l'insertion elle-même vit dans duplikationFrisch.js.
+    expect(APP).toContain("return blockMitNeuenSids(ausDerZeile(cp));};");
+    expect(APP).toContain("await duplikatAnlegen(week,bi,dupEnde?week.blocks.length:bi+1,kopieBauen);");
+    const DF = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), "../duplikationFrisch.js"), "utf8");
+    expect(DF).toContain("kopie = kopieBauen(n.blocks[bi]);");
+    expect(DF).toContain("n.blocks.splice(pos, 0, kopie);");
+    // Absage → kein Nachziehen : dupB kehrt VOR der Reindexierung zurück.
+    expect(APP.indexOf("if(!dupErg.ok){toast(tt(dupErg.text)")).toBeGreaterThan(-1);
+    expect(APP.indexOf("if(!dupErg.ok){toast(tt(dupErg.text)")).toBeLessThan(APP.indexOf("const neu=nachDuplikationReindexieren("));
     expect(APP).toContain("nachDuplikationReindexieren(");
     // La liste passée à la porte retire `state:conf2`, et elle le retire en
     // FILTRANT la liste de A4 : une liste recopiée divergerait au premier

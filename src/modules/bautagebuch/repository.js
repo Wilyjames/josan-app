@@ -1,0 +1,139 @@
+// ============================================================
+//  T48 · BAUTAGEBUCH — LA PORTE CLIENT. Le serveur (20261113432760) porte tout : le schalter,
+//  qui écrit (Sakra de CETTE Schicht, ou bureau baustellen.write), la Baustelle (lue dans le plan),
+//  la forme, la correction gardée, la libération par élément. Ce fichier appelle les RPC.
+//
+//  HORS LIGNE — le modèle K1-OFFLINE déjà corrigé (Krankmeldung 02-H3, Nachweis ba-04) :
+//   · la saisie ne se perd pas : sans réseau, l'entrée reste sur l'appareil (brouillon par Schicht,
+//     le dernier remplace le précédent) et part à la reconnexion (`online`, ou au prochain montage) ;
+//   · le binaire n'attend pas (n°416) : une photo prise sans réseau n'est PAS mise en file ;
+//     l'écran dit « Fotos nachreichen » ;
+//   · un refus du serveur au rejeu n'est jamais avalé : l'entrée passe « abgelehnt » sur l'appareil,
+//     avec le motif du serveur, et l'écran le dit.
+//  La Meldung de chaque Behinderung (décision ③) part APRÈS l'accord du serveur, d'après ce que le
+//  serveur dit NOUVEAU (`neue_behinderungen`), avec un id fixe : un rejeu ne sonne pas deux fois.
+// ============================================================
+import { istNetzAusfall } from "../../lib/netzAusfall.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { OHNE_NETZ_TEXT, eintragFehler, behinderungMeldung } from "./logic.js";
+
+let bancClient = null;
+export function _bancClientSetzen(c) { bancClient = c || null; }
+
+async function rpc(name, args) {
+  const supabase = bancClient || (await import("../../supabase.js")).supabase;
+  let res;
+  try { res = await supabase.rpc(name, args); }
+  catch (e) { if (istNetzAusfall(e)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true }); throw e; }
+  const { data, error } = res || {};
+  if (error) {
+    if (istNetzAusfall(error)) throw Object.assign(new Error(OHNE_NETZ_TEXT), { ohneNetz: true, code: error.code || null });
+    throw Object.assign(new Error(error.message || "Nicht gespeichert"), { code: error.code || null });
+  }
+  return data;
+}
+
+// ---- le brouillon de l'appareil ----
+export const AUSSTEHEND_LAGER = "bautagebuch:ausstehend";
+export const ABGELEHNT_LAGER = "bautagebuch:abgelehnt";
+const hoerer = new Set();
+// Les deux magasins sont nommés par leur constante à chaque accès (le relevé des clés locales, praefixliste…, lit le code).
+function roh(k) { if (typeof localStorage === "undefined") return null; return k === ABGELEHNT_LAGER ? localStorage.getItem(ABGELEHNT_LAGER) : localStorage.getItem(AUSSTEHEND_LAGER); }
+function lesen(k) { try { const v = JSON.parse(roh(k) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } }
+function schreibenLager(k, l) { try { if (typeof localStorage !== "undefined") { if (k === ABGELEHNT_LAGER) localStorage.setItem(ABGELEHNT_LAGER, JSON.stringify(l)); else localStorage.setItem(AUSSTEHEND_LAGER, JSON.stringify(l)); } } catch { /* appareil plein : l'écran garde la saisie */ } for (const h of hoerer) { try { h(); } catch { /* un écran fermé */ } } }
+export const ortSchluessel = (o) => `${o.weekTag}|${o.block}|${o.tag}`;
+// FAUTE-BTB-01 (audit 12.11.2026) — LA FILE PORTE SON COMPTE (la règle R24 de la file « ausstand: ») :
+// l'appareil peut changer de compte. Chaque entrée porte le compte connecté à l'écriture ; seul ce
+// compte la voit, la rejoue ou la remplace ; celles d'un autre compte restent, ni envoyées ni effacées.
+function kontoJetzt() {
+  try { return (typeof window !== "undefined" && window.storage && typeof window.storage.kontoId === "function" && window.storage.kontoId()) || null; } catch { return null; }
+}
+const meins = (x) => !!x && (x.konto || null) === kontoJetzt();
+const alleAusstehend = () => lesen(AUSSTEHEND_LAGER);
+const alleAbgelehnt = () => lesen(ABGELEHNT_LAGER);
+export const ausstehend = () => alleAusstehend().filter(meins);
+export const abgelehnt = () => alleAbgelehnt().filter(meins);
+export function aufAenderung(fn) { hoerer.add(fn); return () => hoerer.delete(fn); }
+export function abgelehntVerstanden(schluessel) { schreibenLager(ABGELEHNT_LAGER, alleAbgelehnt().filter((x) => !(meins(x) && x.schluessel === schluessel))); }
+
+async function meldungenSenden(r) {
+  for (const b of (r && r.neue_behinderungen) || []) {
+    try { await notificationsRepository.sende(behinderungMeldung(r, b)); } catch (e) { console.warn("[bautagebuch] Meldung", e); }
+  }
+}
+
+async function einmalSenden(x) {
+  const r = await rpc("bautagebuch_schreiben", { p_id: x.id, p_week: x.weekTag, p_bi: x.block, p_d: x.tag, p_eintrag: x.eintrag });
+  await meldungenSenden(r);
+  return r;
+}
+
+export const bautagebuchRepository = Object.freeze({
+  /** Sakra ou bureau : écrire la journée de la Schicht `{ weekTag, block, tag }`.
+   *  → `{ gespeichert: true, eintrag }`, ou `{ gespeichert: false, wartet: true }` sans réseau. Un refus lève. */
+  async speichern({ id, weekTag, block, tag, eintrag }) {
+    const f = eintragFehler(eintrag);
+    if (f) throw new Error(f);
+    const x = { id, weekTag, block, tag, eintrag, ts: new Date().toISOString(), konto: kontoJetzt() };
+    const ortK = ortSchluessel(x);   // pas « k » : le relevé des clés locales (praefixliste…) lirait « k » de getItem(k) comme ce template
+    try {
+      const r = await einmalSenden(x);
+      schreibenLager(AUSSTEHEND_LAGER, alleAusstehend().filter((y) => !(meins(y) && ortSchluessel(y) === ortK)));
+      return { gespeichert: true, eintrag: r };
+    } catch (e) {
+      if (!e || !e.ohneNetz) throw e;
+      schreibenLager(AUSSTEHEND_LAGER, [...alleAusstehend().filter((y) => !(meins(y) && ortSchluessel(y) === ortK)), x]);
+      return { gespeichert: false, wartet: true };
+    }
+  },
+  /** Le rejeu : chaque brouillon part ; sans réseau on s'arrête ; un refus passe « abgelehnt ». */
+  async ausstehendeSenden() {
+    let gesendet = 0, abgelehntN = 0;
+    for (const x of ausstehend()) {
+      try {
+        await einmalSenden(x);
+        gesendet += 1;
+        schreibenLager(AUSSTEHEND_LAGER, alleAusstehend().filter((y) => !(meins(y) && ortSchluessel(y) === ortSchluessel(x) && y.ts === x.ts)));
+      } catch (e) {
+        if (e && e.ohneNetz) break;
+        abgelehntN += 1;
+        schreibenLager(AUSSTEHEND_LAGER, alleAusstehend().filter((y) => !(meins(y) && ortSchluessel(y) === ortSchluessel(x) && y.ts === x.ts)));
+        schreibenLager(ABGELEHNT_LAGER, [...alleAbgelehnt().filter((y) => !(meins(y) && y.schluessel === ortSchluessel(x))),
+          { schluessel: ortSchluessel(x), grund: (e && e.message) || "Nicht gespeichert", eintrag: x.eintrag, ts: x.ts, konto: x.konto || null }]);
+      }
+    }
+    return { gesendet, abgelehnt: abgelehntN, offen: ausstehend().length };
+  },
+  /** Sakra ou bureau : l'entrée du jour de cette Schicht (null s'il n'y en a pas encore). */
+  schichtLesen: ({ weekTag, block, tag }) => rpc("bautagebuch_schicht_lesen", { p_week: weekTag, p_bi: block, p_d: tag }),
+  /** Bureau : les entrées d'une période (ISO von/bis). */
+  liste: (von, bis) => rpc("bautagebuch_liste", { p_von: von, p_bis: bis }).then((l) => (Array.isArray(l) ? l : [])),
+  /** Bureau : libérer ou retirer un élément pour l'Auftraggeber. */
+  freigeben: (id, schluessel, frei) => rpc("bautagebuch_freigeben", { p_id: id, p_schluessel: schluessel, p_frei: !!frei }),
+});
+
+let wacheAn = false;
+/** Une fois par appareil : la reconnexion renvoie les brouillons. */
+export function wacheStarten() {
+  if (wacheAn || typeof window === "undefined" || !window.addEventListener) return;
+  wacheAn = true;
+  window.addEventListener("online", () => { bautagebuchRepository.ausstehendeSenden().catch((e) => console.warn("[bautagebuch] rejeu", e)); });
+  if (ausstehend().length && !(typeof navigator !== "undefined" && navigator.onLine === false))
+    bautagebuchRepository.ausstehendeSenden().catch((e) => console.warn("[bautagebuch] rejeu", e));
+}
+export function _wacheZuruecksetzen() { wacheAn = false; }
+
+/** Dokumentation › Einsatzleitung : les entrées de la période pour le livre. AUS → [] sans requête.
+ *  Un profil sans baustellen.write (Lohn, qui lit la Durchführung par le même lecteur) : [] — ce
+ *  livre-là ne porte pas le Bautagebuch. Toute autre chute (réseau) se DIT : pas de pièce
+ *  silencieusement vide (parcours 088-1). */
+export async function eintraegeFuerDoku(spanne, { an = null } = {}) {
+  const { schalterAn } = await import("../../data/backendFlag.js");
+  const { BAUTAGEBUCH_SCHALTER } = await import("./logic.js");
+  if (!(an == null ? schalterAn(BAUTAGEBUCH_SCHALTER) : an)) return [];
+  try { return await bautagebuchRepository.liste(String(spanne.von).slice(0, 10), String(spanne.bis).slice(0, 10)); }
+  catch (e) {
+    if (e && e.code === "42501") return [];
+    throw new Error(`Nicht gelesen: Bautagebuch — ${(e && e.message) || "ohne diese Daten wird keine Dokumentation erstellt"}`, { cause: e });
+  }
+}

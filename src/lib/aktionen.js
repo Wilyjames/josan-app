@@ -11,7 +11,7 @@
 //  Et la règle qui donne son sens au reste : la notification disparaît
 //  quand le problème est RÉSOLU — pas quand elle a été lue.
 // ============================================================
-import { clean, euro } from "../lib/format.js";
+import { clean, euro, anzahlText } from "../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -51,7 +51,7 @@ export function meldungenGruppieren(meldungen = [], { t = (s) => s } = {}) {
   const je = new Map();
   for (const m of meldungen || []) {
     if (!m || !clean(m.typ)) continue;
-    const k = norm(m.typ);
+    const k = norm(m.typ) + "\u0000" + norm(clean(m.titel));   // revue 11.11 (P027-7) : un paquet « n× Titel » ne compte que les avis de CE titre
     if (!je.has(k)) je.set(k, { typ: m.typ, meldungen: [] });
     je.get(k).meldungen.push(m);
   }
@@ -181,8 +181,8 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
     : heute);
   if (tag(m.faelligAm)) {
     const tage = Math.round((new Date(tag(m.faelligAm) + "T12:00:00") - new Date(h + "T12:00:00")) / 86400000);
-    if (tage < 0) { punkte += R.ueberfaelligPunkte; gruende.push(`${-tage} Tage überfällig`); }
-    else if (tage <= 2) { punkte += R.faelligBaldPunkte; gruende.push(`fällig in ${tage} Tag(en)`); }
+    if (tage < 0) { punkte += R.ueberfaelligPunkte; gruende.push(`${anzahlText(-tage, "Tag", "Tage")} überfällig`); }
+    else if (tage <= 2) { punkte += R.faelligBaldPunkte; gruende.push(tage === 0 ? "heute fällig" : tage === 1 ? "morgen fällig" : `fällig in ${tage} Tagen`); }   // revue 11.11 (P027-8)
   }
   if (tag(m.createdAt)) {
     const tage = Math.round((new Date(h + "T12:00:00") - new Date(tag(m.createdAt) + "T12:00:00")) / 86400000);
@@ -194,7 +194,7 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
 
   // ------------------------------------------------------------
   //  n°358 — LE SCORE ENTEND LE DÉCLARÉ (Wortlaut 167, décision de
-  //  Wilfrid du 26.08 : « q12) a) c) »).
+  //  Proprietaire du 26.08 : « q12) a) c) »).
   //
   //  MESURÉ le 21.08 (concordance 0/12) : les six critères dynamiques
   //  ignoraient le mot que l'ÉMETTEUR avait déclaré — un « kritisch »

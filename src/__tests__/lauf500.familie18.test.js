@@ -63,7 +63,9 @@ describe("S427→S435 · Schichten, LN, Tankbelege, coûts non attribués", () =
       statusMap: new Map() });
     const b = p.punkte.find((x) => x.id === "bestaetigt");
     expect(b.offen).toBe(2);
-    expect(b.hinweis).toMatch(/ohne dass jemand sie bestätigt hat/);
+    // audit 10.11 Lohn m1 — verrou réécrit, aussi strict : avec « nur bestätigt » (défaut dès qu'il y a une statusMap),
+    // ces heures sont EXCLUES du Lohn-Monat ; le point le dit (l'ancienne phrase reste pour nurBestaetigt:false, banc S188).
+    expect(b.hinweis).toMatch(/werden nicht bezahlt, solange der Mitarbeiter sie nicht bestätigt hat/);
     expect(p.bereit, "on ne ferme pas un mois là-dessus").toBe(false);
   });
   it("8 LN manquants, 12 Tankbelege : chaque manque garde SON chiffre", () => {
@@ -150,7 +152,9 @@ describe("S444 · qualité des données à 60 % — les valeurs PROVISOIRES", ()
     const p = prognoseRechnen({ erloesIst: 50000, erloesOffen: 10000, kostenIst: 40000,
       restKosten: 5000, tageGelaufen: 20, tageRest: 10 });
     expect(p.kostenEnde).toBe(65000);
-    expect(p.erloesEnde, "l'Erlös offen n'est pas encaissé, il est projeté").toBe(60000);
+    // 27.10.2026 R3.3 Inhaber-Entscheid (Etappe 2, 2): Prognose symmetrisch — der Erlös läuft im selben Tagesrhythmus weiter wie die Kosten.
+    // vorher 60000 ; jetzt 50000 + 10000 offen + (50000/20)×10 = 85000.
+    expect(p.erloesEnde, "l'Erlös offen n'est pas encaissé, il est projeté").toBe(85000);
   });
 });
 

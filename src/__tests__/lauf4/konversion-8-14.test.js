@@ -32,6 +32,21 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { pruefeGeste, liesDrehbuch, DREHBUCH_DIR, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
+// 05.11.2026 — L'ANCRE DE LA PROSE SURVIT AUSSI PAR SON REMAP. ca552a957 a
+//  remplacé, dans les champs d'écran, 261 noms de la prose par l'ancre que
+//  l'app rend (table ANKER-REMAP-LAUF-4.json, preuve fichier:ligne). Un
+//  lecteur peut aussi viser l'ancre par un SÉLECTEUR composé
+//  (« [data-anker="X"][data-baustelle=…].on ») : l'ancre X qu'il nomme compte.
+//  Une ancre calculée (« ma-anwesenheit- » + état) survit par son préfixe.
+const REMAP = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-REMAP-LAUF-4.json"), "utf8")).remaps;
+const imSelektor = (a) => [a, ...[...String(a || "").matchAll(/\[data-anker="([^"]+)"\]/g)].map((m) => m[1])];
+const ueberlebt = (a, anker) => {
+  if (anker.has(a)) return true;
+  const z = REMAP[a] && REMAP[a].nach;
+  if (!z) return false;
+  return anker.has(z) || (z.endsWith("-") && [...anker].some((x) => typeof x === "string" && x.startsWith(z)));
+};
+
 const lire = (...p) => JSON.parse(readFileSync(join(RACINE, ...p), "utf8"));
 
 export const TAGE = Object.freeze([
@@ -248,9 +263,9 @@ export function pruefeTreue(tag, alle, prosa = prosaGesten()) {
     const deckt = new Set(gs.flatMap((g) => g.deckt || []));
     for (const d of p.deckt || []) if (!deckt.has(d)) nenne(`élément couvert perdu : ${d}`);
     const anker = new Set(gs.flatMap((g) => [
-      ...(g.lesen || []).map((l) => l.anker), ...((g.rezept && g.rezept.anker) || []), ...(g.ankerProsa || []),
+      ...(g.lesen || []).flatMap((l) => imSelektor(l.anker)), ...((g.rezept && g.rezept.anker) || []), ...(g.ankerProsa || []),
     ]));
-    for (const a of [...(p.anker || []), ...(p.ankerVorschlag || [])]) if (!anker.has(a)) nenne(`ancre de la prose perdue : ${a}`);
+    for (const a of [...(p.anker || []), ...(p.ankerVorschlag || [])]) if (!ueberlebt(a, anker)) nenne(`ancre de la prose perdue : ${a}`);
     const daten = gs.map((g) => ({ eingabe: g.eingabe, erwartet: g.erwartet, lesen: g.lesen }));
     for (const z of zahlen(p.text)) if (!enthaeltZahl(daten, z)) nenne(`montant ${z} € absent des valeurs des gestes`);
     const nr = /\bnr (\d+)/.exec(p.text);

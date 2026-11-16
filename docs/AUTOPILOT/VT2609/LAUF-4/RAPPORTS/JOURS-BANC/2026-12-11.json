@@ -17,21 +17,21 @@
   },
   "gespielt": 129,
   "summe": {
-    "MONDE": 43,
-    "FAIL": 39,
-    "PASS": 36,
-    "NICHT_SPIELBAR": 9,
+    "MONDE": 41,
+    "FAIL": 38,
+    "PASS": 38,
+    "NICHT_SPIELBAR": 10,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 369,
-    "gesten_ms": 26148,
-    "gesamt_ms": 26517
+    "aufbau_ms": 533,
+    "gesten_ms": 74406,
+    "gesamt_ms": 74939
   },
   "klassen": {
-    "MONDE": 43,
-    "FAIL": 39,
-    "NICHT_SPIELBAR": 9,
+    "MONDE": 41,
+    "FAIL": 38,
+    "NICHT_SPIELBAR": 10,
     "FEHLER": 2
   },
   "ecarts": [
@@ -40,7 +40,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « 0 Schichten am 11.12 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « 0 Schichten am 11.12 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « kein Einsatz heute » (états vus : neu, offen)"
+      "zitat": "10 ligne(s) au cockpit de la GF, aucune ne porte « 0 Schichten am 11.12 » (états vus : gelesen, neu, offen, verfehlt) ; 14 ligne(s) au cockpit de la GF, aucune ne porte « 0 Schichten am 11.12 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 14 ligne(s) au cockpit de la GF, aucune ne porte « kein Einsatz heute » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt)"
     },
     {
       "id": "2026-12-11|master|diagnose-morgen|warnungen#woche3",
@@ -54,28 +54,28 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « Vorschuss M09 250 € offen » (aucun montant sur ces lignes)"
+      "zitat": "14 ligne(s) au cockpit de la GF, aucune ne porte « Vorschuss M09 250 € offen » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-11|lnb|postfach-morgen|B03#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen) ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember offen » (états vus : offen) ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen)"
+      "zitat": "19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen) ; 19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember offen » (états vus : offen) ; 19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen)"
     },
     {
       "id": "2026-12-11|kraftstoff|leitstand-morgen|belege-dezember#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 offene Belege » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « Dezember 65,00 € Lohnabzug » (aucun montant sur ces lignes) ; 0 ligne(s) au registre des Abzüge, aucune ne porte « Kraftstoff Dezember 65,00 € » (aucun montant sur ces lignes)"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 offene Belege » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « Dezember 65,00 € Lohnabzug » (aucun montant sur ces lignes) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « Kraftstoff Dezember 65,00 € » (montants vus : 30,00 €, 35,00 €, 300,00 €, 400,00 €, 200,00 €, 250,00 €)"
     },
     {
       "id": "2026-12-11|lnb|lnw-vorbereiten|B03-dezember#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen) ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Plan 07.12-13.12.26 » (états vus : offen) ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 10.12 06:00-12:00 » (états vus : offen)"
+      "zitat": "1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 01.12 bis 10.12 » (états vus : offen) ; 1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Plan 07.12-13.12.26 » (états vus : offen) ; 1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 10.12 06:00-12:00 » (états vus : offen)"
     },
     {
       "id": "2026-12-11|k10-mitarbeiter-refus-heute-dokumentablage-unterschreiben#deckung",
@@ -89,7 +89,7 @@
       "tor": "dokumentAblage.nachfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
+      "zitat": "relecture en échec : ln (1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember » (états vus : offen)) ; plan › akte (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B03 LN Dezember ») ; datencenter (0 ligne(s) au centre des documents, aucune ne porte « LN B03 noch nicht unterschrieben »)"
     },
     {
       "id": "2026-12-11|lnb|lnw-versenden|B03-dezember-M11#woche3",
@@ -131,14 +131,14 @@
       "tor": "verwaltungRepository.dokumentSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter wählen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dokumenttyp wählen"
     },
     {
       "id": "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des Abzüge, aucune ne porte « M09 250,00 € fällig 2026-12-15 » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « Vorschuss genehmigt »"
+      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « M09 250,00 € fällig 2026-12-15 » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-11|einsatzleiter|woche-vorschlagen|KW01-2027-B08#woche3",
@@ -152,7 +152,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au écran des Anträge, aucune ne porte « Vorschuss-Antrag genehmigt » (états vus : beantragt)"
+      "zitat": "3 ligne(s) au écran des Anträge, aucune ne porte « Vorschuss-Antrag genehmigt » (états vus : genehmigt, beantragt)"
     },
     {
       "id": "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3",
@@ -166,7 +166,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : neu, offen) ; 5 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : offen, erledigt)"
+      "zitat": "14 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 11 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : akzeptiert, offen, erledigt, geprueft)"
     },
     {
       "id": "2026-12-11|verwaltung|pflichten-deckung|M16#woche3",
@@ -187,14 +187,14 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « M05 Urlaub 21.12 bis 31.12 » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « M05 21.12 bis 31.12 » (états vus : beantragt))"
+      "zitat": "relecture en échec : ma:antr (4 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : genehmigt, beantragt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « M05 Urlaub 21.12 bis 31.12 » (états vus : genehmigt, beantragt)) ; abwesenheiten (4 ligne(s) au écran des absences, aucune ne porte « M05 21.12 bis 31.12 » (états vus : genehmigt, beantragt))"
     },
     {
       "id": "2026-12-11|mitarbeiter|urlaub-antrag|M13-2026-12-21#woche3",
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M13 Antrag 9 Tage ») ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « M13 21.12 bis 31.12 » (états vus : beantragt))"
+      "zitat": "relecture en échec : ma:antr (3 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « M13 Antrag 9 Tage » (états vus : 2026)) ; abwesenheiten (3 ligne(s) au écran des absences, aucune ne porte « M13 21.12 bis 31.12 » (états vus : beantragt))"
     },
     {
       "id": "2026-12-11|k10-mitarbeiter-refus-antr-notationrepository-stellungnahmeantworte#deckung",
@@ -234,9 +234,9 @@
     {
       "id": "2026-12-11|verwaltung|aufgabe-erledigt|onboarding-M16#woche3",
       "tor": "koordinationRepository.todoStatus",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Aufgabe « Eintritt M16: Dokumente und Konto (Teamleiter, 10. » au monde (5 au registre)"
+      "zitat": "relecture en échec : todosall (11 ligne(s) au boîte « zu erledigen », aucune ne porte « 5 Dokumente, Konto eingeladen » (états vus : erledigt, offen, geprueft)) ; status (lu \"Keine kritische Schicht unbestätigt\")"
     },
     {
       "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3",
@@ -250,14 +250,14 @@
       "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : unterkunft › unterkunft-entscheidung (3 ligne(s) au registre des logements, aucune ne porte « Oliver Grant · B08 · 04.01 bis 08.01.2027 » (états vus : frei)) ; unterkunft › unterkunft-entscheidung (3 ligne(s) au registre des logements, aucune ne porte « Oliver Grant » (états vus : frei))"
+      "zitat": "relecture en échec : unterkunft › unterkunft-entscheidung (4 ligne(s) au registre des logements, aucune ne porte « Oliver Grant · B08 · 04.01 bis 08.01.2027 » (états vus : frei)) ; unterkunft › unterkunft-entscheidung (4 ligne(s) au registre des logements, aucune ne porte « Oliver Grant » (états vus : frei))"
     },
     {
       "id": "2026-12-11|lnb|ln-akzeptieren|B03-dezember#woche3",
       "tor": "lnManagementRepository.akzeptieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember » (états vus : offen)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 LN vollständig » (états vus : Defizit)) ; datencenter (0 ligne(s) au centre des documents, aucune ne porte « LN B03 Dezember vorhanden »)"
+      "zitat": "relecture en échec : ln (19 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 Dezember » (états vus : offen)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 LN vollständig » (états vus : Gewinn)) ; datencenter (0 ligne(s) au centre des documents, aucune ne porte « LN B03 Dezember vorhanden »)"
     },
     {
       "id": "2026-12-11|unterkunft|unterkunft-entscheidung|team-B08#woche3",
@@ -271,7 +271,7 @@
       "tor": "lnManagementRepository.boxAkzeptieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 01.12 bis 10.12 » (états vus : offen)) ; plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B03 LN-Haken bis 10.12 ») ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 Leistungszeitraum bis 10.12 » (états vus : Defizit))"
+      "zitat": "relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 01.12 bis 10.12 » (états vus : offen)) ; plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B03 LN-Haken bis 10.12 ») ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 Leistungszeitraum bis 10.12 » (états vus : Gewinn))"
     },
     {
       "id": "2026-12-11|unterkunft|zuordnung-anlegen|U01-B08#woche3",
@@ -285,35 +285,35 @@
       "tor": "unterkunftRepository.belegen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (3 en tout)"
+      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (4 en tout)"
     },
     {
       "id": "2026-12-11|unterkunft|glocke-lesen|bett-doppelt#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des logements, aucune ne porte « Bett doppelt belegt: VT2609-U01 Mannheim » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « Bett doppelt belegt: VT2609-U01 Mannheim » (états vus : frei)"
     },
     {
       "id": "2026-12-11|einsatzleiter|uebersicht-lesen|U01#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
     },
     {
       "id": "2026-12-11|unterkunft|auszug-vor-beginn|U01-M10#stoerung",
       "tor": "unterkunftRepository.freigeben",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "refus attendu pour « Ende liegt vor dem Beginn. », obtenu « Belegung nicht gefunden. »"
+      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (4 en tout)"
     },
     {
       "id": "2026-12-11|unterkunft|auszug-anreisetag|U01-M10#stoerung",
       "tor": "unterkunftRepository.freigeben",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+      "zitat": "Unterkunft : aucun logement « VT2609-U01 Mannheim » au parc (4 en tout)"
     },
     {
       "id": "2026-12-11|mitarbeiter|plan-lesen|KW01-2027-M10#woche3",
@@ -327,49 +327,49 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 » (états vus : frei)"
     },
     {
       "id": "2026-12-11|gf|urlaub-entscheiden|M05#woche3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M05 +9 Tage ») ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M05 abwesend 21.12 bis 31.12 » (états vus : beantragt, genehmigt))"
+      "zitat": "relecture en échec : ma:antr (48 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M05 +9 Tage » (états vus : 2026)) ; abwesenheiten (39 ligne(s) au écran des absences, aucune ne porte « M05 abwesend 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt))"
     },
     {
       "id": "2026-12-11|statistiker|unterkunft-quelle-lesen|U01-B08#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 Unterkunft » (états vus : Defizit) ; 1 ligne(s) au pilotage du Statistiker, aucune ne porte « U01 » (états vus : summe)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 Unterkunft » (états vus : Gewinn) ; 2 ligne(s) au pilotage du Statistiker, aucune ne porte « U01 » (états vus : summe, kostenmodell)"
     },
     {
       "id": "2026-12-11|gf|urlaub-entscheiden|M13#woche3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M13 +9 Tage ») ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M13 Urlaub bezahlt 21.12 bis 31.12 » (états vus : beantragt, genehmigt))"
+      "zitat": "relecture en échec : ma:antr (48 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M13 +9 Tage » (états vus : 2026)) ; abwesenheiten (39 ligne(s) au écran des absences, aucune ne porte « M13 Urlaub bezahlt 21.12 bis 31.12 » (états vus : genehmigt, beantragt, abgelehnt))"
     },
     {
       "id": "2026-12-11|fuhrpark|fahrzeuge-freigeben|flotte#woche3",
       "tor": "fuhrparkRepository.zuordnen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
+      "zitat": "Fuhrpark : le geste ne nomme pas le véhicule, et la porte ne le devine pas"
     },
     {
       "id": "2026-12-11|mitarbeiter|urlaub-lesen|M05-2026-12-21#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au écran des Anträge, aucune ne porte « Urlaub 21.12 bis 31.12 » (états vus : beantragt, genehmigt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « Urlaubskonto genommen +9 »"
+      "zitat": "4 ligne(s) au écran des Anträge, aucune ne porte « Urlaub 21.12 bis 31.12 » (états vus : genehmigt, beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « Urlaubskonto genommen +9 »"
     },
     {
       "id": "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3",
       "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter wählen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrzeug nicht gefunden"
     },
     {
       "id": "2026-12-11|master|nachweis-paket|B03#woche3",
@@ -383,7 +383,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "9 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « MA-VT 2602 ab 04.01.2027 » (états vus : fuehrerschein, fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « Fahrzeug zugeordnet » (états vus : fuehrerschein, fahrgemeinschaft, stamm)"
+      "zitat": "10 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « MA-VT 2602 ab 04.01.2027 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 10 ligne(s) au profil de Mehmet Yıldız, aucune ne porte « Fahrzeug zugeordnet » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-11|kraftstoff|verbrauch-woche|KW01-2027#woche3",
@@ -397,14 +397,14 @@
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fzkosten (2 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : reparatur, sonstiges))"
+      "zitat": "relecture en échec : fzkosten (24 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : leasing, kfz_steuer, versicherung, sonstiges, reparatur))"
     },
     {
       "id": "2026-12-11|fuhrpark|kfz-kosten|KA-VT2603-2026-12-11#woche3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fzkosten (valeur lue 80, attendue \"80,00 € Innenreinigung\") ; statzuord (0 ligne(s) au registre des Zuordnungen, aucune ne porte « 80,00 € KA-VT 2603 »)"
+      "zitat": "relecture en échec : fzkosten (valeur lue 80, attendue \"80,00 € Innenreinigung\") ; statzuord (1 ligne(s) au registre des Zuordnungen, aucune ne porte « 80,00 € KA-VT 2603 » (états vus : abgelehnt))"
     },
     {
       "id": "2026-12-11|fuhrpark|tuev-radar|flotte#woche3",
@@ -425,7 +425,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « B08 Mo 04.01 · 8 Einheiten » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 34 ligne(s) au inventaire du matériel, aucune ne porte « leer » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 34 ligne(s) au inventaire du matériel, aucune ne porte « B08 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
+      "zitat": "33 ligne(s) au inventaire du matériel, aucune ne porte « B08 Mo 04.01 · 8 Einheiten » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 33 ligne(s) au inventaire du matériel, aucune ne porte « leer » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 33 ligne(s) au inventaire du matériel, aucune ne porte « B08 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
     },
     {
       "id": "2026-12-11|qm|praesenz-kontrolle-refus|B03-2026-12-10#woche3",
@@ -446,7 +446,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "34 ligne(s) au inventaire du matériel, aucune ne porte « B03 0 offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « B03 soldé »"
+      "zitat": "33 ligne(s) au inventaire du matériel, aucune ne porte « B03 0 offen » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 29 ligne(s) au journal du suivi QR, aucune ne porte « B03 soldé » (états vus : ausgabe, rueckgabe, verlust)"
     },
     {
       "id": "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-09#woche3",
@@ -467,7 +467,7 @@
       "tor": "dokumentAblage.nachfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:dokumente : [{\"akte\":\"<id>\",\"anr\":null,\"ausgabe\":null,\"baustelle\":\"30.11-06.12.26|0\",\"eingan → [{\"akte\":\"<id>\",\"anr\":null,\"ausgabe\":null,\"baustelle\":\"30.11-06.12.26|0\",\"eingan)"
+      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kontrollbogen B03 v1 ») ; plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Sicherungsaufsicht: keine eingeteilt ») ; plan › akte (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kontrollbogen B03 »)"
     },
     {
       "id": "2026-12-11|einsatzleiter|kontrollbogen-senden|B03-qm#woche3",
@@ -502,7 +502,7 @@
       "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fzzuord (0 ligne(s) au registre des affectations, aucune ne porte « MA-VT 2602 M09 »)"
+      "zitat": "relecture en échec : fzzuord (8 ligne(s) au registre des affectations, aucune ne porte « MA-VT 2602 M09 » (états vus : aktiv))"
     },
     {
       "id": "2026-12-11|statistiker|kostenzuordnung|KA-VT2603-ohne-baustelle#woche3",
@@ -516,14 +516,14 @@
       "tor": "entscheidungRepository.wirkungErfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : defizit (7 ligne(s) au chantiers en déficit, aucune ne porte « B04 Ergebnis −1 943,72 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €))"
+      "zitat": "relecture en échec : defizit (0 ligne(s) au chantiers en déficit, aucune ne porte « B04 Ergebnis −1 943,72 € » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-11|statistiker|defizit-lesen|B04#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au chantiers en déficit, aucune ne porte « B04 −1 943,72 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 18 500,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 20 443,72 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
+      "zitat": "0 ligne(s) au chantiers en déficit, aucune ne porte « B04 −1 943,72 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 18 500,00 € » (montants vus : 6.203,37 €, 12.028,30 €, 5.489,80 €, 0,00 €, 27,93 €, 5.824,93 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B04 20 443,72 € » (montants vus : 6.203,37 €, 12.028,30 €, 5.489,80 €, 0,00 €, 27,93 €, 5.824,93 €)"
     },
     {
       "id": "2026-12-11|qm|qm-freigabe|B03-abnahme#woche3",
@@ -540,13 +540,6 @@
       "zitat": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 2.0 freigegeben »)"
     },
     {
-      "id": "2026-12-11|k10-lnb-refus-sakra#deckung",
-      "tor": "kanalRepository.alsGelesen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-12-11|qm|abnahme-geprueft|sieben#woche3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "NICHT_SPIELBAR",
@@ -558,14 +551,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « Kontrollen B03 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « B03 ohne offene Abweichung » (états vus : neu, offen)"
+      "zitat": "14 ligne(s) au cockpit de la GF, aucune ne porte « Kontrollen B03 » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt) ; 14 ligne(s) au cockpit de la GF, aucune ne porte « B03 ohne offene Abweichung » (états vus : gelesen, in_bearbeitung, neu, offen, verfehlt)"
     },
     {
       "id": "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
       "tor": "unterkunftRepository.zahlungErfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Bettina Rau\",\"betrag\":100,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\" → [{\"akteur\":\"Bettina Rau\",\"betrag\":100,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Bettina Rau\",\"betrag\":100,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\" → [{\"akteur\":\"Bettina Rau\",\"betrag\":100,\"bezahltAm\":\"2026-11-28\",\"clientRequestId\")"
+      "zitat": "relecture en échec : unterkunft › unterkunft-haeuser (4 ligne(s) au registre des logements, aucune ne porte « U03 Dezember 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (4 ligne(s) au registre des logements, aucune ne porte « U03 700,00 € » (montants vus : 8,00 €, 0,00 €, 750,00 €, 6,00 €, 720,00 €, 10,00 €)) ; unterkunft (4 ligne(s) au registre des logements, aucune ne porte « U03 Dezember bezahlt » (états vus : frei))"
     },
     {
       "id": "2026-12-11|teamleiter|bericht-lesen|B03-abschluss#woche3",
@@ -573,13 +566,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bericht nicht gefunden"
-    },
-    {
-      "id": "2026-12-11|teamleiter|aufgabe-pruefen|onboarding-M16#woche3",
-      "tor": "koordinationRepository.todoStatus",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Aufgabe « Eintritt M16: Dokumente und Konto » au monde (5 au registre)"
     },
     {
       "id": "2026-12-11|teamleiter|wirkung-erfassen|B04#woche3",
@@ -593,7 +579,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)"
     },
     {
       "id": "2026-12-11|k10-einsatzleiter-refus-projekte#deckung",
@@ -607,28 +593,28 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Lohn-Monat 2026-12 (partiel), aucune ne porte « Dezember partiel » ; 120 ligne(s) au données de base, aucune ne porte « M16 40,80 € ab 14.12 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « Dezember » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "0 ligne(s) au Lohn-Monat 2026-12 (partiel), aucune ne porte « Dezember partiel » ; 121 ligne(s) au données de base, aucune ne porte « M16 40,80 € ab 14.12 » (aucun montant sur ces lignes) ; 121 ligne(s) au données de base, aucune ne porte « Dezember » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-11|gf|wochenbilanz|KW50#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "85 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 85 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 66 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
+      "zitat": "96 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 96 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 81 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-11|statistiker|rentab-lesen|B03#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 ohne Lücke » (états vus : Defizit)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : 6.203,37 €, 12.028,30 €, 5.489,80 €, 0,00 €, 27,93 €, 5.824,93 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 30 600,00 € » (montants vus : 6.203,37 €, 12.028,30 €, 5.489,80 €, 0,00 €, 27,93 €, 5.824,93 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 ohne Lücke » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-11|projektmanager|projekt-lesen|B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre des projets, aucune ne porte « Budget 14 500 € » (aucun montant sur ces lignes)"
+      "zitat": "2 ligne(s) au registre des projets, aucune ne porte « Budget 14 500 € » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-11|projektmanager|plan-refus|B08-M16#woche3",
@@ -649,14 +635,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)"
+      "zitat": "475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
     },
     {
       "id": "2026-12-11|mitarbeiter|vorschuss-lesen|abzug-dezember-M14#woche3",
       "tor": null,
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "1 ligne(s) au écran des Anträge, aucune ne porte « 400,00 € » (aucun montant sur ces lignes)"
+      "zitat": "relecture en échec : ma:antr (statut lu « genehmigt », attendu « abgezogen »)"
     },
     {
       "id": "2026-12-11|mitarbeiter|lohnabrechnung-lesen|2026-11-M02#woche3",
@@ -693,12 +679,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 37,
+    "A": 38,
     "B": 0,
     "C": 0,
-    "K": 2,
+    "K": 0,
     "I": 2,
-    "M": 43,
-    "OFFEN": 45
+    "M": 41,
+    "OFFEN": 48
   }
 }

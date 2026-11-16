@@ -102,6 +102,6 @@ describe("n°136 · l'écran ET l'export lisent la même règle", () => {
     // motif change : le scenario S18 a ajoute une colonne derriere elle (la
     // marque de la richtigstellung), donc `bezugText(e)` est desormais suivi
     // d'une virgule et non du crochet fermant.
-    expect(VUE).toMatch(/e\.grund,\n\s*\/\/ n°136[^\n]*\n\s*bezugText\(e\)[,\]]/);
+    expect(VUE).toMatch(/personText\(e\.grund\),\n\s*\/\/ n°136[^\n]*\n\s*bezugText\(e\)[,\]]/);   // mod-verlauf 11.11 : même place, même règle ; le motif passe par personText (il ne sort plus « [object Object] »)
   });
 });

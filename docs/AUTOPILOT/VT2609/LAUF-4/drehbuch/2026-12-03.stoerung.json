@@ -103,7 +103,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "fzkosten",
-     "anker": "fuhrpark-kfzkosten-loeschen",
+     "anker": "fuhrpark.fuhrpark.kfz-kosten-loeschen",
      "wert": "Kfz-Steuer · 50,00 €"
     }
    ],
@@ -138,7 +138,7 @@
    "rezept": {
     "familie": "kfzkosten-loeschen-refus",
     "anker": [
-     "fuhrpark-kfzkosten-loeschen"
+     "fuhrpark.fuhrpark.kfz-kosten-loeschen"
     ]
    }
   },
@@ -229,7 +229,7 @@
     {
      "profil": "gf",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "wert": "2026-11 geschlossen"
     },
     {
@@ -462,7 +462,7 @@
     {
      "profil": "master",
      "schirm": "lohnmonat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "wert": "2026-11 geschlossen"
     }
    ],

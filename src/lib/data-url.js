@@ -9,7 +9,7 @@
 //  n°441 la mesure au meme endroit qu'avant.
 // ============================================================
 // ---------------------------------------------------------------------------
-//  12.09.2026 — « corrige » (Wilfrid) : L'APERÇU DEMANDAIT AU RÉSEAU CE QU'IL
+//  12.09.2026 — « corrige » (Proprietaire) : L'APERÇU DEMANDAIT AU RÉSEAU CE QU'IL
 //  AVAIT DÉJÀ EN MAIN.
 //
 //  MESURÉ EN PRODUCTION (build CGclL3Mh, recette rz-fixed-im-rahmen) :
@@ -29,12 +29,12 @@
 /** Les octets d'une data-URL, décodés sur place. `null` si ce n'en est pas une
  *  ou si elle est illisible — l'appelant retombe alors sur son message d'attente
  *  plutôt que de monter un aperçu vide. */
-export function dataUrlZuBlob(dataUrl) {
+export function dataUrlZuBlob(dataUrl, erzwungenerTyp = "") {   // LOT L 11.11.2026 : `erzwungenerTyp` — der Aufrufer, der ein PDF zeigt, bekommt ein PDF, was auch immer die data-URL von sich behauptet
   const s = String(dataUrl || "");
   const komma = s.indexOf(",");
   if (!/^data:/i.test(s) || komma < 0) return null;
   const kopf = s.slice(5, komma);
-  const typ = (kopf.split(";")[0] || "application/octet-stream").trim() || "application/octet-stream";
+  const typ = String(erzwungenerTyp || "").trim() || (kopf.split(";")[0] || "application/octet-stream").trim() || "application/octet-stream";
   const roh = s.slice(komma + 1);
   try {
     if (/;base64/i.test(kopf)) {

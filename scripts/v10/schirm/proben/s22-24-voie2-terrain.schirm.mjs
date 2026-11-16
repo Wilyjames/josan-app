@@ -221,7 +221,7 @@ const T1_TYPE = "Prüfungsschein";        // doublure reelle de « T1 Sicherungs
 const T2_TYPE = "Ausbildungs- & FIT-Zertifikate"; // doublure reelle de « T2 BÜP-Schein »
 const ADEM = "P-A2-MA1 (Adem Kılıç)";
 const WOJCIK = "P-A2-MA2 (Grzegorz Wójcik)";
-const FREI = "P-A2-MA4 (Daniel Frei)";
+const FREI = "P-A2-MA4 (Dorian Frei)";
 const B01 = "P-A2-B01 (B-A2-01 Bahnhof Landau)";
 const B02 = "P-A2-B02 (B-A2-02 Güterbahnhof Karlsruhe)";
 const B03 = "P-A2-B03 (B-A2-03 Bahnübergang Wiesloch)";
@@ -285,7 +285,7 @@ export const probe = {
     const rV1 = await profilWechseln(page, o, "Verwaltung");
     o.ok(rV1.ok, `S22 : role Verwaltung actif${rV1.ok ? "" : ` — ${rV1.grund}`}`);
     if (rV1.ok) {
-      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navD.ok, `S22 : ecran Dokumente & Scheine atteint${navD.ok ? "" : ` — ${navD.grund}`}`);
       if (navD.ok) {
         await o.attendre(1200);
@@ -478,7 +478,7 @@ export const probe = {
     const rV3 = await profilWechseln(page, o, "Verwaltung");
     o.ok(rV3.ok, `S24 : role Verwaltung actif${rV3.ok ? "" : ` — ${rV3.grund}`}`);
     if (rV3.ok) {
-      const navD3 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navD3 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navD3.ok, `S24 : ecran Dokumente & Scheine atteint${navD3.ok ? "" : ` — ${navD3.grund}`}`);
       if (navD3.ok) {
         await o.attendre(1200);
@@ -487,14 +487,14 @@ export const probe = {
         const dejaDepose = ouvertFrei && await page.evaluate((typCible) => [...document.querySelectorAll(".kf-item")]
           .some((it) => (it.querySelector(".kf-item-t") || {}).innerText === "📄 " + typCible), T2_TYPE);
         if (ouvertFrei && dejaDepose) {
-          const eT2 = await lireEcranDokument(page, T2_TYPE, "Daniel Frei");
+          const eT2 = await lireEcranDokument(page, T2_TYPE, "Dorian Frei");
           o.mesure("s24_t2_perime_ecran_relance", eT2);
           o.ok(eT2.candidat_gesperrt, `S24 (relance) : ${FREI} apparait dans WER IST NICHT PLANBAR pour « ${T2_TYPE} » perime (motif : ${eT2.candidat_gesperrt_detail})`);
         } else if (ouvertFrei) {
           try {
             const PERIME = isoDansNJours(-30);
             await deposerDocument(page, T2_TYPE, PERIME, isoDansNJours(-900));
-            const eT2 = await lireEcranDokument(page, T2_TYPE, "Daniel Frei");
+            const eT2 = await lireEcranDokument(page, T2_TYPE, "Dorian Frei");
             o.mesure("s24_t2_perime_ecran", eT2);
             o.ok(eT2.candidat_gesperrt, `S24 : ${FREI} apparait dans WER IST NICHT PLANBAR pour « ${T2_TYPE} » perime (motif : ${eT2.candidat_gesperrt_detail})`);
             await screenshotSure(page, o, "s24-01-t2-perime-gesperrt");
@@ -516,9 +516,9 @@ export const probe = {
       const freiDansLohn = corpsL3.includes("Frei") && !/Freigabe|freigeben|freigegeben/i.test(corpsL3.match(/.{0,20}Frei.{0,20}/g)?.join(" ") || "Freigabe");
       o.mesure("s24_lohn_monat_corps", corpsL3.slice(0, 600));
       const ligneFreiPresente = (await page.evaluate(() => [...document.querySelectorAll("table.tbl tbody tr")]
-        .some((tr) => (tr.innerText || "").includes("Daniel Frei"))));
-      o.mesure("s24_ligne_daniel_frei_presente_dans_tableau", ligneFreiPresente);
-      o.ok(!ligneFreiPresente, `S24 : aucune ligne « Daniel Frei » dans le tableau Lohn-Monat 09/2026 — base sans Einsatz/Ist-Zeit reel ce mois pour lui (cadenas/Freigabe non mesurable EN VALEUR sans une ligne salariale : constate, pas suppose)`);
+        .some((tr) => (tr.innerText || "").includes("Dorian Frei"))));
+      o.mesure("s24_ligne_dorian_frei_presente_dans_tableau", ligneFreiPresente);
+      o.ok(!ligneFreiPresente, `S24 : aucune ligne « Dorian Frei » dans le tableau Lohn-Monat 09/2026 — base sans Einsatz/Ist-Zeit reel ce mois pour lui (cadenas/Freigabe non mesurable EN VALEUR sans une ligne salariale : constate, pas suppose)`);
       await screenshotSure(page, o, "s24-02-lohn-monat-sans-ligne-frei");
     }
 
@@ -527,7 +527,7 @@ export const probe = {
         + "pas une reconnaissance. Cellules non lues, nommees explicitement : S22/S23 pose Wochenplan (Schicht+Mitarbeiter "
         + "dans une cellule de Kasten — aucune sonde existante du depot ne documente ce clic, non devine) ; S23 cloches "
         + "par langue (les 66/91 Mitarbeiter n'ont pas de session propre, seul le role generique 'mitarbeiter' existe "
-        + "parmi les 11 comptes) ; S24 chaine Freigabe/Klärung complete (exige une ligne Lohn-Monat reelle pour Daniel "
+        + "parmi les 11 comptes) ; S24 chaine Freigabe/Klärung complete (exige une ligne Lohn-Monat reelle pour Dorian "
         + "Frei, donc un Einsatz+Durchführung reels ce mois — non seme dans le temps du lot).",
     });
   },

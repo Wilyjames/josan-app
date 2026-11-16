@@ -1,3 +1,4 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  ÜZ AU BANC — LA JOURNÉE DE 9 H 30 QUE LE JEU N'AVAIT PAS.
 //
@@ -6,10 +7,10 @@
 //  de plus de 8 h. Ce banc en fabrique une (Schicht et Istzeiten de la FORME
 //  RÉELLE, sujet M01 de la fixture de campagne) et ÉPINGLE ce que la paie en
 //  tire AUJOURD'HUI, selon les règles écrites :
-//   · ordre de Wilfrid 22.10, 15 h 05 (« on bezahlt tjr 8 stunden ») : le
+//   · ordre de Proprietaire 22.10, 15 h 05 (« on bezahlt tjr 8 stunden ») : le
 //     plancher est un PLANCHER, pas un plafond — une journée de 9 h 30 paie
 //     9 h 30, et la ligne Lohnart 1006 reste muette (rien à aufstocken) ;
-//   · n°282 (Wilfrid 19.08, Wortlaut 154) : AUCUNE majoration ÜZ n'est
+//   · n°282 (Proprietaire 19.08, Wortlaut 154) : AUCUNE majoration ÜZ n'est
 //     versée le mois même — l'excédent du mois part au COMPTEUR (AZK,
 //     Aufbau) et compte le mois d'après ;
 //   · ordre 15 h 12 (famille clause 553) : l'heure allongée ne périme pas la

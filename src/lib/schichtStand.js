@@ -1,7 +1,7 @@
 // ============================================================
 //  07.10.2026 · Wortlaut 410 ① — LA DATE DU DERNIER CHANGEMENT D'UNE SCHICHT.
 //
-//  CE QUE WILFRID A DIT : « le leistungsnachweisvorbereitung doit prendre le
+//  CE QUE PROPRIETAIRE A DIT : « le leistungsnachweisvorbereitung doit prendre le
 //  dernier etat modifier...(que ca soit modifier par le leistungsnachweis
 //  manager ou par un changement dans le wochenplannung)..c est le dernier etat
 //  modifier qui prime ».
@@ -23,7 +23,8 @@ const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:?\d
 export function amNormalisieren(x) {
   const s = typeof x === "string" ? x.trim() : "";
   if (!s || !ISO.test(s)) return null;
-  return Number.isNaN(Date.parse(s)) ? null : s;
+  const [y, m, d] = s.slice(0, 10).split("-").map(Number); const tag = new Date(Date.UTC(y, m - 1, d));   // D-3 (11.11.2026) : « 2026-02-30 » ne se reporte pas au 2 mars
+  return Number.isNaN(Date.parse(s)) || tag.getUTCMonth() !== m - 1 || tag.getUTCDate() !== d ? null : s;
 }
 
 /** La date du dernier changement d'une Schicht : `{ am, von }` ou `null`.
@@ -33,7 +34,21 @@ export function standNormalisieren(roh) {
   const am = amNormalisieren(roh.am);
   if (!am) return null;
   const v = typeof roh.von === "string" ? roh.von.trim() : "";
+  // 06.11.2026 · hotfix Schicht a) — « une écriture du MA ne doit jamais
+  // cacher sa propre Schicht ». Le tampon posé par un Mitarbeiter le dit
+  // (`ma: true`) et garde la date du dernier changement du planificateur
+  // (`plan`, ou null s'il n'y en a pas) : c'est elle seule que lisent la
+  // visibilité et « veraltet » (`planAm`). `am` reste le dernier état (410 ①).
+  if (roh.ma === true) return { am, von: v || null, ma: true, plan: amNormalisieren(roh.plan) };
   return { am, von: v || null };
+}
+
+/** La date du dernier changement fait par le PLANIFICATEUR : `am`, sauf
+ *  quand le tampon vient d'un Mitarbeiter (alors `plan`, ou null). */
+export function planAm(roh) {
+  const st = standNormalisieren(roh);
+  if (!st) return null;
+  return st.ma ? st.plan : st.am;
 }
 
 /** Deux heures ISO comparées sur le temps, pas sur le texte (un « Z » et un

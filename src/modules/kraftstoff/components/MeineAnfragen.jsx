@@ -5,23 +5,26 @@
 //  Les DEUX montants (Vorschlag / freigegeben) restent visibles.
 // ============================================================
 import { useRef, useState } from "react";
+import { WARTET_AUF_NETZ } from "../offlineWartend.js";   // BA-05 E2E hors ligne
 import { tt } from "../../../i18n.js";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
-// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// 23.10.2026 · Wortlaut de Proprietaire — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le geste d ouverture
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { statusInfo, belegFehlt, belegDifferenz, routenPunkte } from "../logic.js";
+import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js";
+import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
-import { useKraftstoff } from "../hooks.js";
-import TransaktionsChat from "./TransaktionsChat.jsx";
-
+import { useKraftstoff, useAufrechnungFreigeschaltet } from "../hooks.js";
+import TransaktionsChat from "./TransaktionsChat.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FUELREQ_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import AnfrageFrise from "./AnfrageFrise.jsx";   // 07.11 LAUF 4 MA : la frise de la maquette v22
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : « 23,05 » restait 2305 dans un champ numérique */ 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
@@ -38,7 +41,7 @@ const BEWEGUNG_LABEL = {
   auszahlung: "Auszahlung",
 };
 
-function BelegUpload({ anfrage, onEinreichen, toast }) {
+export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
   // Wortlaut 47.2 : PLUSIEURS tickets par demande (Multitank) — chaque
   // photo est lue par l'OCR, la somme fait le Vorschlag.
   const [fotos, setFotos] = useState([]);      // [{ name, type, data }]
@@ -48,6 +51,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
   const [ungelesen, setUngelesen] = useState([]); // fichiers dont AUCUN montant n'a pu être lu
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [gesendet, setGesendet] = useState(false);
   const ref = useRef();
   // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
   const ocrLauf = useRef(0);
@@ -83,6 +87,19 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
   const [trajekt, setTrajekt] = useState("");
   const [kmStand, setKmStand] = useState("");
 
+  // 11.11.2026 (M1.c-kraft, K2) : UNE lecture OCR, pour l'ajout COMME pour la suppression. La suppression relançait
+  // une lecture sans compteur : celle des trois tickets, plus lente, écrasait celle des deux restants.
+  // OCR en arrière-plan (tesseract.js + pdfjs lazy) — chaque fichier, chaque page, chaque ticket est lu (Bloc 16) ;
+  // la SOMME fait le Vorschlag, JAMAIS substituée à la saisie du MA. Seule la dernière lancée a le droit d'écrire.
+  const lesen = (liste) => {
+    const n = ++ocrLauf.current;
+    if (!liste.length) { setOcrLaeuft(false); return; }
+    setOcrLaeuft(true);
+    erkenneDateien(liste).then((r) => {
+      if (n !== ocrLauf.current) return;
+      setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
+  };
+
   const fotoWaehlen = async (ev) => {
     const files = [...(ev.target.files || [])];
     ev.target.value = "";
@@ -93,7 +110,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
       const alle = [...fotos, ...neue];
       // BUGS-947 S149-1 : d autres fichiers sont un autre envoi.
       dateiIdsRef.current = null;
-      setFotos(alle); setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(true);
+      setFotos(alle); setOcr(null); setTickets([]); setUngelesen([]);
       // ============================================================
       //  BUGS-947 S148-7 — LA LECTURE QUI REVIENT EN DERNIER GAGNAIT.
       //
@@ -106,20 +123,29 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
       //
       //  Un compteur de course : seule la derniere lancee a le droit d ecrire.
       // ============================================================
-      const n = ++ocrLauf.current;
-      // OCR en arrière-plan (tesseract.js + pdfjs lazy) — chaque fichier,
-      // chaque page, chaque ticket est lu (Bloc 16) ; la SOMME fait le
-      // Vorschlag, JAMAIS substituée à la saisie du MA.
-      erkenneDateien(alle).then((r) => {
-        if (n !== ocrLauf.current) return;
-        setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
+      lesen(alle);
     } catch (err) { toast && toast(err.message, "err"); }
   };
 
   const senden = async () => {
+    if (!fotos.length) { toast && toast(tt("Zuerst den Beleg anhängen"), "warn"); return; }   // Audit 10.11.2026 (tank-fuhrpark M1) : pas de Tankbeleg sans pièce
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     setBusy(true);
+    // R3.4 (Kraftstoff zu langsam) : ✓ dès que L'ÉCRITURE du Beleg a passé ;
+    // Zuordnung, cloches et Verlauf suivent sans retenir le bouton.
+    let quittiert = false;
+    const fertig = (r) => {
+      if (quittiert) return;
+      quittiert = true;
+      setGesendet(true);   // 11.11.2026 (K3) : le formulaire reste plein jusqu'à la relecture — le bouton ne se réarme pas
+      dateiIdsRef.current = null;
+      const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : anfrage.transaktion.betrag);
+      toast && toast(diff < 0
+        ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}`
+        : tt("Beleg gesendet — danke!"));
+      setBusy(false);
+    };
     try {
       // Tous les tickets sont sauvés — le premier porte l'id historique,
       // les suivants voyagent dans dateiIds (multi-PDF du Bloc 4.2).
@@ -136,29 +162,24 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
         // Beleg. Il ne servait qu'ici, à celui qui n'arbitre pas.
         ocrNichtGelesen: ungelesen,
         baustellen: belegOpt.filter((o) => served.has(o.schichtId)),
-        trajektReal: trajekt, kmStand,
-      });
-      dateiIdsRef.current = null;
-      const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.transaktion.betrag);
-      toast && toast(diff < 0
-        ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}`
-        : tt("Beleg gesendet — danke!"));
-    } catch (err) { toast && toast(err.message, "err"); }
-    setBusy(false);
+        trajektReal: trajekt, kmStand, clientRequestId: ids[0] ? "beleg-" + ids[0] : null,   // 27.10.2026 (R3.2) : la clef de CET envoi (les ids des fichiers, gardés jusqu au succès) — un double clic ou un essai rejoué rend le Beleg déjà posé
+      }, { geschrieben: fertig });
+      fertig(r);
+    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err); else toast && toast(err.message, "err"); }
+    if (!quittiert) setBusy(false);
   };
 
   return (
     <div className="kf-beleg no-print">
-      <div className="kf-beleg-h">🧾 <b>{tt("Tankbeleg fehlt")}</b> — {tt("bitte Foto + Betrag einreichen")}</div>
+      <div className="kf-beleg-h">🧾 <b>{faellig ? tt("Tankbeleg fehlt") : tt("Tankbeleg einreichen")}</b> — {tt("bitte Foto + Betrag einreichen")}</div>
       <div className="kf-beleg-row">
         {fotos.map((f, i) => (
           <span key={i} className="kfs-upok">📷 {f.name}
             <button className="linkbtn del" onClick={() => {
               const rest = fotos.filter((_, j) => j !== i);
+              dateiIdsRef.current = null;   // d'autres fichiers sont un autre envoi (S149-1)
               setFotos(rest); setOcr(null); setTickets([]); setUngelesen([]);
-              if (rest.length) { setOcrLaeuft(true);
-                erkenneDateien(rest).then((r2) => {
-                  setOcr(r2.summe); setTickets(r2.tickets); setUngelesen(r2.nichtGelesen || []); setOcrLaeuft(false); }); }
+              lesen(rest);
             }}>✕</button></span>))}
         <button className="btn-ghost sm" onClick={() => ref.current && ref.current.click()}>
           📷 {fotos.length ? tt("weiteren Beleg hinzufügen") : tt("Beleg oder PDF hinzufügen")}</button>
@@ -188,11 +209,11 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
             (R8) à la place d'un maxWidth de 160 px, et un vrai label.
             L'alignement à droite en chiffres tabulaires vient de R1. */}
         <label className="lbl">{tt("km-Stand")}
-          <input className="inp w-menge" type="number" inputMode="numeric" value={kmStand}
+          <ZahlFeld className="inp w-menge" nachkomma={0} value={kmStand}
             placeholder={tt("km-Stand (Tacho)")} onChange={(e) => setKmStand(e.target.value)} /></label>
       </div>
       <div className="kf-beleg-row">
-        <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+        <ZahlFeld className="inp kf-betrag" min="0" geld
           value={betrag} placeholder={tt("Betrag €")} onChange={(e) => setBetrag(e.target.value)} />
         {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
         {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""}</span>}
@@ -200,7 +221,8 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
              illisible se dit ici, sinon la somme passe pour complète. */}
         {!ocrLaeuft && ungelesen.length > 0 && (
           <span className="kf-ocr warn">⚠️ {ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span>)}
-        <button className="btn-prim kf-beleg-send" disabled={busy || !String(betrag).trim()} onClick={senden}>
+        <button className="btn-prim kf-beleg-send" disabled={sendeKnopfGesperrt({ busy, gesendet, fotos, betrag })}
+          title={!fotos.length ? tt("Zuerst den Beleg anhängen") : !String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : undefined} onClick={senden}>
           {busy ? tt("Wird gesendet …") : tt("Beleg senden")}
         </button>
       </div>
@@ -219,7 +241,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
               {t.betraege && t.betraege.length > 1 &&
                 <span> · {tt("mehrere Beträge")}: {t.betraege.map((x) => euro(x)).join(" / ")}</span>}
               {t.unsicher.length > 0 &&
-                <span style={{ color: "#B4530A" }}> · ⚠ {tt("unsicher — bitte manuell prüfen")}: {t.unsicher.join(", ")}</span>}
+                <span style={{ color: "var(--st-warn)" }}> · ⚠ {tt("unsicher — bitte manuell prüfen")}: {t.unsicher.join(", ")}</span>}
             </div>))}
         </div>
       )}
@@ -243,7 +265,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
 //  le gestionnaire n'a pas tranché, le nachreichen est ouvert ; après, le
 //  magasin le refuse avec son motif et renvoie au fil de discussion.
 // ============================================================
-function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
+export function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
   const [offen, setOffen] = useState(false);
   const [fotos, setFotos] = useState([]);
   const [betrag, setBetrag] = useState("");
@@ -321,7 +343,7 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
       for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
       const r = await onErgaenzen({
         transaktionId: anfrage.transaktion.id,
-        dateiId: ids[0], dateiIds: ids.slice(1),
+        dateiId: ids[0], dateiIds: ids.slice(1), clientRequestId: "ks-ergaenzen:" + ids.join("+"), // 27.10.2026 (défaut 2) : la clef d'envoi suit les ids gardés d'un essai à l'autre
         belegBetrag: b, ocrBetrag: ocr,
         ocrTickets: tickets, ocrNichtGelesen: ungelesen,
       });
@@ -358,7 +380,7 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
         <input ref={ref} type="file" accept="image/*,application/pdf" multiple style={{ display: "none" }} onChange={fotoWaehlen} />
       </div>
       <div className="kf-beleg-row">
-        <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+        <ZahlFeld className="inp kf-betrag" min="0" geld
           value={betrag} placeholder={tt("Betrag des Nachtrags €")} onChange={(e) => setBetrag(e.target.value)} />
         {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
         {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""}</span>}
@@ -388,10 +410,10 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
 //  salarié — de l'argent — ne se monte pas dans la vue empruntée.
 export default function MeineAnfragen({ me, toast, nurLesen = false }) {
   const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
-  //  23.10.2026 · Wortlaut de Wilfrid — le Beleg que l homme a envoye, il doit
+  //  23.10.2026 · Wortlaut de Proprietaire — le Beleg que l homme a envoye, il doit
   //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
   //  telechargement muet.
-  const ansicht = useDateiAnsicht({ toast });
+  const ansicht = useDateiAnsicht({ toast }); const aufrechnungFreigeschaltet = useAufrechnungFreigeschaltet(me);   // KS-08 · 10-K3 : la même requête, aucune lecture de plus
   const [verlaufOffen, setVerlaufOffen] = useState(false);
 
   return (
@@ -401,7 +423,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         <div className="kf-saldo-l">
           <span className="lbl" style={{ margin: 0 }}>{tt("Mein Kraftstoff-Konto")}</span>
           <b className="kf-saldo-v">{euro(saldo)}</b>
-          {saldo < 0 && <span className="kf-saldo-h">{tt("Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet.")}</span>}
+          {saldo < 0 && <span className="kf-saldo-h" data-aufrechnung={aufrechnungFreigeschaltet ? "an" : "aus"}>{aufrechnungFreigeschaltet ? tt("Offene Differenz — wird mit der nächsten Freigabe verrechnet.") : tt("Offene Differenz — bitte mit dem Kraftstoff-Manager klären; ein Lohnabzug ist möglich.")}</span>}{/* KS-08 · 10-K3 : le texte dit si l'Aufrechnung est ouverte pour LUI */}
         </div>
         {bewegungen.length > 0 &&
           <button className="linkbtn" onClick={() => setVerlaufOffen((v) => !v)}>
@@ -419,7 +441,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
       {(lohnabzuege || []).map((l) => (
         <div key={l.id} className={"kf-abzug " + (l.status === "bestaetigt" ? "ok" : "warn")}>
           {l.status === "bestaetigt"
-            ? <>✓ <b>{euro(l.betrag)}</b> {tt("wurden mit deinem Lohn verrechnet")} ({l.monat})
+            ? <>✓ <b>{euro(l.betrag)}</b> {tt("wurden mit deinem Lohn verrechnet")} ({monatDe(l.monat)})
               {l.bestaetigtVon ? <span className="kf-bew-n"> — {tt("bestätigt von")} {l.bestaetigtVon}</span> : null}
               {l.bestaetigtAm ? <span className="kf-bew-d"> {tsLabel(l.bestaetigtAm)}</span> : null}</>
             : l.status === "abgelehnt"
@@ -429,7 +451,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             ? <>↩ <b>{euro(l.betrag)}</b> — {tt("Storno")}: {l.stornoGrund || l.grund}
               {l.storniertVon ? <span className="kf-bew-n"> — {l.storniertVon}</span> : null}
               {l.storniertAm ? <span className="kf-bew-d"> {tsLabel(l.storniertAm)}</span> : null}</>
-            : <>⏳ <b>{euro(l.betrag)}</b> {tt("sollen mit deinem Lohn verrechnet werden")} ({l.monat}) — {tt("die Lohnbuchhaltung prüft noch.")}
+            : <>⏳ <b>{euro(l.betrag)}</b> {tt("sollen mit deinem Lohn verrechnet werden")} ({monatDe(l.monat)}) — {tt("die Lohnbuchhaltung prüft noch.")}
               {l.grund ? <span className="kf-bew-n"> {l.grund}</span> : null}</>}
         </div>
       ))}
@@ -451,14 +473,15 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
       </div>}
       {!laedt && !anfragen.length &&
-        <div className="empty">
+        <LeerOderFehlerSchalter quelle={FUELREQ_KEY}><div className="empty">
           <span className="empty-ic">⛽</span>
-          {tt("Noch keine Kraftstoff-Anfrage — starte oben deine erste.")}</div>}
+          {tt("Noch keine Kraftstoff-Anfrage — starte oben deine erste.")}</div></LeerOderFehlerSchalter>}
       {anfragen.map((a) => {
         const st = statusInfo(a.status);
         const fehlt = belegFehlt(a);
+        const tuer = belegTuerOffen(a);   // 11.11.2026 (K1) : la porte du dépôt n'est pas la relance (belegTuer.js)
         return (
-          <div key={a.id} className={"kf-item " + st.farbe} data-anker="mitarbeiter-kraftstoff-beleg" data-id={a.id}>
+          <div key={a.id} className={"kf-item " + st.farbe} data-anker="mitarbeiter-kraftstoff-beleg" data-id={a.id} data-baustelle={(a.schichtInfo && a.schichtInfo.baustelle) || ""} data-datum={String(anfrageZeitpunkt(a) || "").slice(0, 10)}>
             <div className="kf-item-h">
               <b className="kf-item-t">
                 {a.besonderheit
@@ -470,9 +493,11 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   eux ; `data-status` porte la clé de `statusInfo`, jamais le
                   mot traduit — aucun changement visuel. */}
               <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span>
+              {a.offlineWartend && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.wartet-auf-netz">⏳ {tt(WARTET_AUF_NETZ)}</span>}
               {fehlt && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
               <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
             </div>
+            <AnfrageFrise status={a.status} />
             {a.besonderheit && a.besonderheitGrund && <div className="kf-item-g">„{a.besonderheitGrund}“</div>}
             {!a.besonderheit && a.schichtInfo &&
               <div className="kf-item-g">{tt(a.schichtInfo.tagLabel || "")} {a.schichtInfo.datum || ""} · {a.schichtInfo.uhrzeit || ""}</div>}
@@ -488,14 +513,14 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
               {a.kmBerechnet != null && <span>≈ {String(a.kmBerechnet).replace(".", ",")} km{a.hinRueck ? " ⇄" : ""}</span>}
               {a.kmBerechnet == null && <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
               {a.betragVorschlag != null &&
-                <span>{tt("Vorschlag")}: <b>{euro(a.betragVorschlag)}</b></span>}
+                <span>{tt("Vorschlag")}: <b>{euro(a.betragVorschlag)}</b></span>}{fahrtenText(fahrtenDerAnfrage(a)) && <span data-testid="kf-fahrten-beantragt">{tt("Beantragt für")}: {fahrtenText(fahrtenDerAnfrage(a))}</span>}
               {a.betragFreigegeben != null &&
-                <span className="kf-frei">✓ {tt("Freigegeben")}: <b>{euro(a.betragFreigegeben)}</b></span>}
+                <span className="kf-frei">✓ {tt("Freigegeben")}: <b>{euro(a.betragFreigegeben)}</b>{fahrtenText(fahrtenDerAnfrage(a)) ? <> — {tt("für")} {fahrtenText(fahrtenFreigegebenDer(a), { immer: true }) || "—"}</> : null}</span>}
               {a.transaktion && <span>{tt("Gesendet")}: <b>{euro(a.transaktion.betrag)}</b></span>}
             </div>
             {a.status === "abgelehnt" && a.ablehnungsgrund &&
               <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
-            {fehlt && !nurLesen && <BelegUpload anfrage={a} onEinreichen={belegEinreichen} toast={toast} />}
+            {tuer && !nurLesen && <BelegUpload anfrage={a} faellig={fehlt} onEinreichen={belegEinreichen} toast={toast} />}
             {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt(MA_ANSICHT_SPERRWORT)}</div>}
             {/* Le fil du Tankbeleg — il n'existait que chez le gestionnaire.
                 Il s'ouvre tout seul quand il y a un message non lu de sa part. */}
@@ -520,8 +545,8 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                          DIT, il ne part pas dans le vide. */
                       onClick={() => ansicht.oeffnen(id, tt("Beleg") + " " + (i + 1))}>📎 {i + 1}</button>))}
                 {a.beleg.ocrBetrag != null && <span className="kf-ocr"> · 🔍 {tt("Erkannt:")} {euro(a.beleg.ocrBetrag)}</span>}
-                {belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet) < 0 &&
-                  <span className="kf-bew-b neg"> · {tt("Differenz")} {euro(belegDifferenz(a.beleg.belegBetrag, a.beleg.betragGesendet))}</span>}
+                {belegDifferenz(a.beleg.belegBetrag, belegBasis(a.beleg)) < 0 &&
+                  <span className="kf-bew-b neg"> · {tt("Differenz")} {euro(belegDifferenz(a.beleg.belegBetrag, belegBasis(a.beleg)))}</span>}
                 {/* 17.09.2026 — LA RÉOUVERTURE DU CONTRÔLE, CÔTÉ HOMME. La
                      fiche d'Abbildung de `pruefung-wieder-oeffnen` promet qu'il
                      revoit sa carte « avec sous elle l'historique ↩ Prüfung

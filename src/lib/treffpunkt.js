@@ -1,7 +1,7 @@
 // ------------------------------------------------------------
 //  Test final 11.08 · DÉFAUT n°64 — LE LIEN DE TREFFPUNKT DÉBORDAIT PARTOUT.
 //
-//  Wilfrid : « quand le Einsatzleiter met le lien pour le Treffpunkt, comme
+//  Proprietaire : « quand le Einsatzleiter met le lien pour le Treffpunkt, comme
 //  c'est très long, ça se montre partout de façon disharmonieuse ».
 //
 //  Le Treffpunkt est un champ LIBRE, affiché tel quel à six endroits (carte du
@@ -32,9 +32,19 @@ export function treffpunktTeile(tp) {
   const m = roh.match(URL_RE);
   if (!m) return { text: roh, url: null, host: "" };
   // Une parenthèse ou une ponctuation finale appartient à la phrase, pas au lien.
-  let url = m[0].replace(/[),.;]+$/, "");
-  const text = (roh.slice(0, m.index) + roh.slice(m.index + m[0].length))
-    .replace(/\s{2,}/g, " ").replace(/^[\s,;·-]+|[\s,;·-]+$/g, "").trim();
+  // revue 11.11 (l-revue-d R1) : la ponctuation de la PHRASE tombe, la parenthèse qui appartient à l'adresse
+  // (« …/Hbf_(Koeln) ») reste — une « ) » finale ne tombe que si l'adresse en ferme plus qu'elle n'en ouvre.
+  let url = m[0], zu = false;
+  for (;;) {
+    const kurz = url.replace(/[,.;!?:»"'”’>]+$/, "");   // A3-lib-15 (13.11) : un guillemet ou un « » » final appartient à la phrase, pas à l'adresse
+    if (kurz.endsWith(")") && (kurz.match(/\)/g) || []).length > (kurz.match(/\(/g) || []).length) { url = kurz.slice(0, -1); zu = true; continue; }
+    if (kurz === url) break;
+    url = kurz;
+  }
+  // revue 11.11 (l-revue-d R2) : le lien était ENTRE parenthèses → la « ( » qui l'ouvrait part avec lui, où qu'il soit dans le texte
+  const davor = roh.slice(0, m.index), klammer = zu && /\(\s*$/.test(davor), links = klammer ? davor.replace(/\(\s*$/, "") : davor; let rest = roh.slice(m.index + url.length); if (klammer) rest = rest.replace(/^\)/, ""); if (/^[,.;!?:»"'”’>]*\s*$/.test(rest)) rest = "";   // A3-lib-14 (13.11) : le reste se lit après l'ADRESSE (plus après le motif brut) — la « ) » et la virgule de la phrase restent ; seule la « ) » du lien entre parenthèses part avec sa « ( », et une ponctuation seule en fin tombe comme avant
+  const text = ((/^[),.;!?:]/.test(rest) ? links.replace(/\s+$/, "") : links) + rest)
+    .replace(/\s{2,}/g, " ").replace(/^[\s,;·-]+|[\s,;·(-]+$/g, "").trim();   // audit 11.11 (mod-lib T10) : « Tor (https://…). » ne laisse pas une parenthèse orpheline
   // Pas d'initialisation morte : le catch sort, donc `host` est
   // toujours affecté quand on le lit.
   let host;

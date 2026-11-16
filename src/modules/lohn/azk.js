@@ -1,6 +1,6 @@
 // ============================================================
 //  LE RÉGLAGE MANUEL DE L'AZK — LA PORTE DU LOHNMANAGER.
-//  22.10.2026 · ordre de Wilfrid (23 h, ses mots) : « le lohnmanager peut
+//  22.10.2026 · ordre de Proprietaire (23 h, ses mots) : « le lohnmanager peut
 //  pouvoir einstellen le Azk manuellement ». Répartition du coordinateur
 //  cloud (23 h 20) : une LIGNE DE CORRECTION motivée, visible, journalisée
 //  au Verlauf, JAMAIS d'effacement de l'historique ; le solde du compte de
@@ -23,7 +23,7 @@
 //  LA PORTE (la leçon de `sonderfall.aufheben`, prise AVANT la porte) :
 //  grund OBLIGATOIRE dans les DEUX sens, garde `torWache("lohn")` (le
 //  Bereich EXISTANT de la paie — le droit du Lohnmanager est ici le mot de
-//  Wilfrid, aucune seconde liste), mois clos refusé, Verlauf et cloche à
+//  Proprietaire, aucune seconde liste), mois clos refusé, Verlauf et cloche à
 //  chaque écriture.
 // ============================================================
 import { seriellesRepository, sGet, sSet } from "../../lib/storage.js";
@@ -52,7 +52,7 @@ const monatVon = (m) => {
  *  chaque ligne nomme le sien, « baustelle » quand l'appelant se tait. */
 const bereichVon = (b) => (clean(b) === "buero" ? "buero" : "baustelle");
 const akteurVon = (akteur) => clean(akteur)
-  || clean((verlaufAkteur() || {}).person) || "Lohnbüro";
+  || clean((verlaufAkteur() || {}).name) || "Lohnbüro";
 /** Le compte-temps se tient au centième d'heure, comme `azkMonat` (n°230). */
 const h2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -95,7 +95,7 @@ const _roh = {
       monat: m, stunden: st, grund: clean(grund), akteur: akteurVon(akteur),
       ts: new Date().toISOString(), zurueckgenommen: null,
     };
-    // La garde de contenu du train 4 (didem-19, forme tranchée par Wilfrid
+    // La garde de contenu du train 4 (didem-19, forme tranchée par Proprietaire
     // pour buero le 14-16.10) : un rejeu SANS clef — double clic, F5 pendant
     // l'envoi — ne pose pas deux lignes. L'égalité de contenu ENTIÈRE dans la
     // minute, reprises écartées ; deux corrections voulues du même contenu à
@@ -115,6 +115,16 @@ const _roh = {
       await logEreignis({ domaene: "lohn", aktion: "azk_korrektur_gesetzt",
         akteur: eintrag.akteur, ref: { maId: eintrag.maId, monat: m },
         vorher: null, nachher: `${hText(st)} — ${eintrag.grund}`,
+        // 25.10.2026 · LOT GATE-SWEEP-0 (D2) — LE MOTIF OBLIGATOIRE ENTRE DANS
+        // LA COLONNE DU MOTIF. Il était rangé dans `details.grund` et dans
+        // `nachher` ; la colonne `grund` de l'entrée — celle que `logEreignis`
+        // tient (`...(grund ? { grund } : {})`), que le Verlauf rend en ligne
+        // dédiée (`💬`, VerlaufView.jsx:574) et que l'export CSV sort sous
+        // « Grund » (csv.js:38) — restait VIDE, pour les deux gestes où le
+        // motif est précisément exigé (`AZK_GRUND_FEHLT`, les deux sens).
+        // Mesuré : 178 des 430 appels de `logEreignis` nomment cette colonne.
+        // Rien d'autre ne bouge ici — ni `nachher`, ni `details`, ni une garde.
+        grund: eintrag.grund,
         details: { monat: m, bereich: eintrag.bereich, stunden: st, grund: eintrag.grund } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     // L'homme dont le compte-temps bouge l'apprend par la cloche (rien en
@@ -146,6 +156,7 @@ const _roh = {
       await logEreignis({ domaene: "lohn", aktion: "azk_korrektur_zurueckgenommen",
         akteur: marke.akteur, ref: { maId: alt.maId, monat: alt.monat },
         vorher: `${hText(alt.stunden)} — ${alt.grund}`, nachher: marke.grund,
+        grund: marke.grund,
         details: { monat: alt.monat, bereich: alt.bereich, stunden: alt.stunden, grund: marke.grund } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     try {

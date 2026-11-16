@@ -27,7 +27,7 @@
 //     ne regardait que les objets et laissait passer « [object Object] » — la
 //     chaine meme qui fut mesuree DEUX FOIS en production (en-tete de
 //     verlauf.js) — ainsi qu'un identifiant brut (0c5fz6o).
-//     REPARE le 02.09.2026 (`akteurPerson`, Q10 tranchee par Wilfrid).
+//     REPARE le 02.09.2026 (`akteurPerson`, Q10 tranchee par Proprietaire).
 //
 //  Ce banc n'ecrit rien en production : KV en memoire (setDemo), aucun reseau.
 // ============================================================
@@ -45,13 +45,13 @@ const NETT = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 /** Une entree de journal deja formee, telle qu'elle vit dans le KV. */
 const eintrag = (i, extra = {}) => ({
   id: "e" + i, ts: "2026-0" + (1 + (i % 9)) + "-01T08:00:00.000Z",
-  domaene: "plan", aktion: "a" + i, akteur: "Wilfrid", rolle: "Administrator",
+  domaene: "plan", aktion: "a" + i, akteur: "Proprietaire", rolle: "Administrator",
   ref: null, details: null, demo: false, ...extra,
 });
 
@@ -90,7 +90,7 @@ describe("SPUR · A14 — le journal sous son propre poids", () => {
       "et l'ancienne clef unique n'a pas ete reecrite").toBe(0);
   });
 
-  // 02.09.2026 — decision de Wilfrid, les 245 : rien n'est jete en douce, au
+  // 02.09.2026 — decision de Proprietaire, les 245 : rien n'est jete en douce, au
   // second seuil comme au premier. Ce que cela remplace : le CHOIX documente
   // \`ARCHIV_MAX = 4000\` comme borne qui coupe par la tete — il devient un
   // SEUIL D'ALERTE, et le franchissement laisse sa propre entree.
@@ -176,19 +176,24 @@ describe("SPUR · A13 — la rectification et l'age du journal", () => {
   it("REPARE (KETTE) — la marque de rectification ouvre AUSSI les archives", () => {
     const SRC = NETT("../components/RichtigstellungMarke.jsx");
     // On lit le CODE, pas les commentaires : l'import nomme les deux sources…
+    // 26.10.2026 · W2 P16 : l'archive se lit CIBLÉE (`richtigstellungsArchivGezielt`,
+    // la même réduction que `richtigstellungsArchiv(verlaufArchiv())`, banc w2-p16).
     expect(SRC, "RichtigstellungMarke n'importe pas les deux sources")
-      .toMatch(/import\s*\{[^}]*\bverlaufListe\b[^}]*\bverlaufArchiv\b[^}]*\}\s*from\s*"\.\.\/lib\/verlauf\.js"/);
+      .toMatch(/import\s*\{[^}]*\bverlaufListe\b[^}]*\b(?:verlaufArchiv|richtigstellungsArchivGezielt)\b[^}]*\}\s*from\s*"\.\.\/lib\/verlauf\.js"/);
     // …l'archive est bien lue…
-    expect(SRC, "verlaufArchiv() n'est jamais appele").toMatch(/verlaufArchiv\(\)/);
+    expect(SRC, "verlaufArchiv() n'est jamais appele").toMatch(/verlaufArchiv\(\)|richtigstellungsArchivGezielt\(logHolen\(\)\)/);
     // …et elle arrive jusqu'a la jointure, en 3e argument.
     expect(SRC, "l'archive n'atteint pas richtigstellungenZu")
       .toMatch(/richtigstellungenZu\(log,[^;]*archiv\)/);
     // La marque ne devient pas une requete par panneau pour autant : une
     // lecture partagee, jetee a la premiere ecriture (bus aufSchreiben).
-    expect(SRC).toMatch(/ARCHIV_CACHE\s*=\s*Promise\.all\(/);
-    expect(SRC).toMatch(/aufSchreiben\(\(\)\s*=>\s*\{\s*ARCHIV_CACHE\s*=\s*null;?\s*\}\)/);
+    expect(SRC).toMatch(/ARCHIV_CACHE\s*=\s*(?:Promise\.all\(|richtigstellungsArchivGezielt\()/);
+    // 26.10.2026 · PERF WP3 : jetée à la première écriture DU JOURNAL (et non plus de n'importe
+    // quelle clé — présence, sentinelles et cloche écrivent sans cesse au repos).
+    expect(SRC).toMatch(/aufSchreiben\(\(key\)\s*=>\s*\{\s*if\s*\(journalSchluessel\(key\)\)\s*ARCHIV_CACHE\s*=\s*null;?\s*\}\)/);
     // …et la regle de reduction reste PURE, au module, eprouvee ci-dessous.
-    expect(SRC).toMatch(/richtigstellungsArchiv\(arch, log\)/);
+    // (W2 P16 : la réduction ciblée l'applique au module, `richtigstellungsArchivGezielt`.)
+    expect(SRC).toMatch(/richtigstellungsArchiv\(arch, log\)|richtigstellungsArchivGezielt\(logHolen\(\)\)/);
   });
 
   // 03.09.2026 — la reduction que l'ecran applique a l'archive avant la
@@ -259,7 +264,7 @@ describe("SPUR · A13 — qui a agi, et ce qui se fait passer pour quelqu'un", (
     expect(ev.akteur, "un objet mort passe pour quelqu'un").toBe("System");
   });
 
-  // 02.09.2026 — REPARE dans lib/verlauf.js (Q10, tranchee par Wilfrid :
+  // 02.09.2026 — REPARE dans lib/verlauf.js (Q10, tranchee par Proprietaire :
   // « bug franc »). Titre mis a jour le 03.09, la preuve etait deja retournee.
   it("REPARE — un identifiant brut ne passe plus pour une personne (0c5fz6o, mesure au n°159)", async () => {
     setVerlaufAkteur(null);

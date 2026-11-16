@@ -1,0 +1,85 @@
+{
+ "rot": 38,
+ "out": [
+  {
+   "w": 320,
+   "h": 568,
+   "v": "assistent",
+   "R": [
+    "span.nbell-ruf-k 2.58 « 9 neue Benachricht »",
+    "button.nbell-ruf-x 2.99 « ✕ »"
+   ]
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "v": "diagnose",
+   "R": [
+    "span.nbell-ruf-k 2.58 « 9 neue Benachricht »",
+    "button.nbell-ruf-x 2.99 « ✕ »",
+    "span.dg-gesamt-ic 1.10 « 🔴 »",
+    "div.dg-gesamt-t 1.84 « Kritische Punkte v »",
+    "div.dg-gesamt-s 2.03 « 2 Fehler · 1 kriti »",
+    "b. 2.03 « 1 kritisch »",
+    "span.dg-card-ic 1.17 « 💾 »",
+    "span.dg-card-t 1.17 « Supabase-Speicher »",
+    "span.dg-card-ic 1.17 « 🔄 »",
+    "span.dg-card-t 1.17 « Synchronisation /  »",
+    "div.kv 1.02 « 3 »",
+    "div.kv 1.91 « 2 »",
+    "div.kv 2.51 « 1 »",
+    "div.kv 2.76 « 18:13 »"
+   ]
+  },
+  {
+   "w": 320,
+   "h": 568,
+   "v": "ln",
+   "R": [
+    "span.nbell-ruf-k 2.58 « 9 neue Benachricht »",
+    "button.nbell-ruf-x 2.99 « ✕ »",
+    "button.btn-dark 1.89 « 5 Rückgaben prüfen »"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "v": "assistent",
+   "R": [
+    "span.nbell-ruf-k 2.58 « 9 neue Benachricht »",
+    "button.nbell-ruf-x 2.99 « ✕ »"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "v": "diagnose",
+   "R": [
+    "span.nbell-ruf-k 2.58 « 9 neue Benachricht »",
+    "button.nbell-ruf-x 2.99 « ✕ »",
+    "span.dg-gesamt-ic 1.10 « 🔴 »",
+    "div.dg-gesamt-t 1.84 « Kritische Punkte v »",
+    "div.dg-gesamt-s 2.03 « 2 Fehler · 1 kriti »",
+    "b. 2.03 « 1 kritisch »",
+    "span.dg-card-ic 1.17 « 💾 »",
+    "span.dg-card-t 1.17 « Supabase-Speicher »",
+    "span.dg-card-ic 1.17 « 🔄 »",
+    "span.dg-card-t 1.17 « Synchronisation /  »",
+    "div.kv 1.02 « 3 »",
+    "div.kv 1.91 « 2 »",
+    "div.kv 2.51 « 1 »",
+    "div.kv 2.76 « 18:13 »"
+   ]
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "v": "ln",
+   "R": [
+    "span.nbell-ruf-k 2.58 « 9 neue Benachricht »",
+    "button.nbell-ruf-x 2.99 « ✕ »",
+    "button.btn-dark 1.89 « 5 Rückgaben prüfen »"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC P2 · LES ANCRES DES SEPT ÉCRANS DE LA PHASE C — clause 232.
 //
-//  CE QUE WILFRID ORDONNE (29.09.2026) : « tout doit etre programmer de
+//  CE QUE PROPRIETAIRE ORDONNE (29.09.2026) : « tout doit etre programmer de
 //  telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% ».
 //  Le registre des 191 pages (F7) ne prend un écran que s'il porte des
 //  ANCRES STABLES et une RECETTE.
@@ -229,6 +229,16 @@ const PASSES = [
     weeks: WEEKS, gruppe: { baustelle: "Baustelle Musterstrecke Nord", namen: [], anrs: ["A-2091"], pnrs: ["P-2091"] },
     aktenRegister: null, projekte: [], dokumente: [DOKUMENT], darfSchreiben: true,
     onAkteAnlegen: RIEN, onEntwurfSpeichern: RIEN, onDokumentOeffnen: RIEN, onSchliessen: RIEN,
+  })],
+  // R35 · 27.10.2026 (Inhaber) : un Zeitraum choisi, qui recouvre la chaîne standard.
+  ["Checkliste · Zeitraum gewählt, überlappend", () => createElement(Checkliste, {
+    weeks: WEEKS, gruppe: { baustelle: "Baustelle Musterstrecke Nord", namen: [], anrs: ["A-2091"], pnrs: ["P-2091"],
+      zeitraum: { von: "2026-10-01", bis: "2026-10-31", art: "gewaehlt" } },
+    aktenRegister: null, projekte: [], dokumente: [], darfSchreiben: true, darfZeitraum: true, onZeitraum: RIEN,
+    ketten: [{ kennung: "", gewaehlt: false, tage: { von: "2026-09-01", bis: "2026-12-31" }, dokumente: [DOKUMENT] },
+      { kennung: "2026-10-01|2026-10-31", gewaehlt: true, tage: { von: "2026-10-01", bis: "2026-10-31" }, dokumente: [] }],
+    onAkteAnlegen: RIEN, onEntwurfSpeichern: RIEN, onDokumentOeffnen: RIEN, onSchliessen: RIEN,
+    onPunktGeprueft: RIEN,   // R35 C2 : sans Akte, les cases OK disent « Erst Akte anlegen » (checkliste.ok-ohne-akte)
   })],
   ["Kontrolle · déjà préparée", () => createElement(KontrolleVorbereiten, {
     week: SEMAINE, bi: 0, startTag: 0, sd: { kunden: [] }, akte: "2099/0001",

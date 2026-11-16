@@ -1,7 +1,7 @@
 // ============================================================
 //  L'ÉCRAN DE RÉCEPTION DE LA DISPOSITION — le courrier des Mitarbeiter.
 //
-//  ORDRE DE WILFRID (12.09.2026) : « le chat des Mitarbeiter doit pouvoir être
+//  ORDRE DE PROPRIETAIRE (12.09.2026) : « le chat des Mitarbeiter doit pouvoir être
 //  modernisé et écrire à toutes les Abteilungen, et il doit avoir un écran de
 //  réception au niveau de la Disposition. »
 //
@@ -11,16 +11,28 @@
 //  de métier ne voit que la sienne, parce qu'un message adressé au Kraftstoff
 //  ne regarde pas la Lohnbuchhaltung.
 //
+//  SIM5 (24.10.2026) — LE SECOND AXE : PAR MITARBEITER. « le Postfach général
+//  doit devenir des sous-Postfächer PAR PROFIL et PAR MITARBEITER. » L'axe par
+//  profil était là (la boîte est bornée au profil, et se filtre par Abteilung) ;
+//  celui par HOMME manquait — qui avait écrit à trois Abteilungen faisait trois
+//  lignes qu'aucune vue ne rassemblait. C'est une LECTURE de ce que chaque fil
+//  porte déjà (`wer`, `maId`) : `posteingangNachMitarbeiter` (logic.js) groupe,
+//  et rien d'autre ne bouge — aucune porte de données neuve, aucun droit élargi,
+//  le fil s'ouvre par le même chemin qu'hier. Un `select` et non une rangée de
+//  boutons : les hommes sont des centaines là où les Abteilungen sont dix
+//  (même motif que `PostfachWahl`, 24.10).
+//
 //  CE QU'IL NE FAIT PAS : ouvrir une adresse vers quelqu'un qui n'a pas de
-//  lien direct avec les hommes (correction de Wilfrid le même jour :
+//  lien direct avec les hommes (correction de Proprietaire le même jour :
 //  statistique, Teamleiter, Projektmanager n'y sont pas). La liste vit dans
 //  `logic.js#CHAT_ABTEILUNGEN`, une seule autorité pour les deux bouts.
 // ============================================================
-import { useState, useMemo } from "react";
-import { tt } from "../../../i18n.js";
+import { useState, useMemo, useEffect } from "react";
+import { tt, activeLocale } from "../../../i18n.js";
 import { useAbteilungPosteingang } from "../hooks.js";
 import { chatRepository } from "../repository.js";
-import { chatAbteilungenFuer } from "../logic.js";
+import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../logic.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DispoFaden } from "./DispoChatFaeden.jsx";
 
 function fmtWann(ts) {
@@ -30,17 +42,31 @@ function fmtWann(ts) {
   const heute = new Date();
   const gleicherTag = d.toDateString() === heute.toDateString();
   return gleicherTag
-    ? d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString(undefined, { day: "2-digit", month: "2-digit", year: "2-digit" });
+    ? d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" })
+    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
 }
 
-export default function DispoPosteingang({ data = null, drole = null, michId = null, michName = "", schreibRechte = null, toast = null, nurLesen = false }) {
+export default function DispoPosteingang({ data = null, drole = null, michId = null, michName = "", schreibRechte = null, toast = null, nurLesen = false, onFaden = null }) {
   const meine = useMemo(() => chatAbteilungenFuer(drole), [drole]);
   const [filter, setFilter] = useState("");
+  const [maFilter, setMaFilter] = useState("");   // SIM5 — le sous-Postfach d'UN homme
   const [offen, setOffen] = useState(null);      // le fil ouvert
   const [marke, setMarke] = useState(0);         // relire après avoir fermé un fil
   const [zeigeArchiv, setZeigeArchiv] = useState(false);
   const faeden = useAbteilungPosteingang(drole, michId, marke);
+  // r363.8 (01.11.2026) — LE FIL OUVERT EST DIT À L'ÉCRAN VOISIN. `MsgsView`
+  // (App.jsx) a sa propre zone d'écriture sous ce Posteingang ; elle visait
+  // d'office le PREMIER homme du registre, pas celui du fil ouvert ici, et la
+  // réponse partait chez un autre (Deploy WF5, Staging). Le fil se décrit par
+  // ce qu'il PORTE — son `konvId` et la fiche `maId` de l'homme qui a écrit —,
+  // jamais par un nom à rechercher. Fermer le fil (ou quitter l'écran) rend
+  // `null` : l'écran voisin retrouve son comportement d'hier.
+  const offenKonvId = offen ? offen.konvId : null;
+  useEffect(() => {
+    if (typeof onFaden !== "function") return undefined;
+    onFaden(offen ? { konvId: offen.konvId, maId: offen.maId || null, wer: offen.wer || "", abteilungId: offen.abteilungId || null } : null);
+    return () => onFaden(null);
+  }, [offenKonvId, onFaden]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!meine.length) {
     return <div className="hint">{tt("Für dieses Profil ist kein Posteingang hinterlegt.")}</div>;
@@ -55,7 +81,7 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
         faden={{
           id: offen.konvId,
           baustelle: `${offen.abteilung.ikone} ${tt(offen.abteilung.label)} · ${offen.wer}`,
-          team: offen.wer ? [{ name: offen.wer }] : [],
+          team: offen.wer ? [{ name: offen.wer, id: offen.maId || null }] : [],   // r363.8 : la cloche suit la fiche du fil, pas un homonyme
           archiviert: !!offen.archiviert,
           abteilungId: offen.abteilungId,
         }}
@@ -74,26 +100,35 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
   // 12.09.2026 — L'ARCHIVE : une affaire classée sort de la boîte sans être
   // perdue. Elle se relit ici, et elle revient toute seule si l'homme réécrit.
   const nachFilter = filter ? faeden.filter((f) => f.abteilungId === filter) : faeden;
-  const sichtbar = nachFilter.filter((f) => (zeigeArchiv ? f.archiviert : !f.archiviert));
-  const archivN = nachFilter.filter((f) => f.archiviert).length;
+  // SIM5 — les hommes qui ont écrit DANS CETTE VUE, chacun avec ses non-lus.
+  // Les options se calculent après le filtre d'Abteilung : on n'offre pas un
+  // homme dont la vue ouverte ne montre rien. Un choix qui disparaît ainsi
+  // retombe sur « tous » — jamais sur une boîte qui n'existe plus (n°302).
+  const nachMa = posteingangNachMitarbeiter(nachFilter);
+  const maGewaehlt = nachMa.some((g) => g.id === maFilter) ? maFilter : "";
+  const nachBeiden = maGewaehlt
+    ? nachFilter.filter((f) => (String(f.maId || "") || String(f.wer || "")) === maGewaehlt)
+    : nachFilter;
+  const sichtbar = nachBeiden.filter((f) => (zeigeArchiv ? f.archiviert : !f.archiviert));
+  const archivN = nachBeiden.filter((f) => f.archiviert).length;
   const offeneN = faeden.filter((f) => !f.archiviert).reduce((s, f) => s + (f.ungelesen || 0), 0);
   const archiviere = async (f) => {
     try {
       await chatRepository.archivieren(f.konvId, { akteur: michName, drole });
       setMarke((m) => m + 1);
       if (toast) toast(tt("Unterhaltung archiviert"));
-    } catch (e) { console.warn("[chat] archivieren", e); }
+    } catch (e) { console.warn("[chat] archivieren", e); if (toast) toast(tt("Archivieren fehlgeschlagen"), "err"); }   // audit2 F4 : le geste raté se dit (même phrase que Team)
   };
   const hole = async (f) => {
     try {
       await chatRepository.reaktivieren(f.konvId, { akteur: michName, drole });
       setMarke((m) => m + 1);
       if (toast) toast(tt("Unterhaltung wieder geöffnet"));
-    } catch (e) { console.warn("[chat] reaktivieren", e); }
+    } catch (e) { console.warn("[chat] reaktivieren", e); if (toast) toast(tt("Das hat nicht geklappt — bitte erneut versuchen."), "err"); }
   };
 
   return (
-    <div className="chatwrap">
+    <div className="chatwrap rf-komm rf-komm-msgs">
       <div className="chat-abt-h">
         <b>{tt("Posteingang der Mitarbeiter")}</b>
         <span className="fns">
@@ -129,8 +164,26 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
         </div>
       )}
 
+      {nachMa.length > 1 && (
+        <div className="nc-filter" style={{ marginBottom: 8 }}>
+          <label className="lbl" htmlFor="pf-ma-wahl">{tt("Mitarbeiter")}</label>
+          <JosanWahl id="pf-ma-wahl" value={maGewaehlt} aria-label={tt("Mitarbeiter")}
+            data-anker="postfach.ma-wahl" onChange={(e) => setMaFilter(e.target.value)}>
+            <option value="">{tt("Alle Mitarbeiter")}</option>
+            {nachMa.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.wer || g.id}{g.ungelesen > 0 ? ` (${g.ungelesen})` : ""}
+              </option>
+            ))}
+          </JosanWahl>
+        </div>
+      )}
+
       {sichtbar.length === 0 ? (
-        <div className="hint">{zeigeArchiv ? tt("Keine archivierte Unterhaltung.") : tt("Noch keine Nachricht von einem Mitarbeiter an deine Abteilung.")}</div>
+        <div className="hint">{zeigeArchiv
+          ? tt("Keine archivierte Unterhaltung.")
+          : (maGewaehlt ? tt("Von diesem Mitarbeiter liegt hier nichts Offenes.")
+            : tt("Noch keine Nachricht von einem Mitarbeiter an deine Abteilung."))}</div>
       ) : (
         <div className="chat-schichtliste">
           {sichtbar.map((f) => (

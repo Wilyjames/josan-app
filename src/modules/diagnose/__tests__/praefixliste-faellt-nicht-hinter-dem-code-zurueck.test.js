@@ -51,7 +51,7 @@ function quellDateien(dir, aus = []) {
  *  Cette expression cherchait « localStorage.setItem( », c'est à dire un
  *  NOM. Deux modules reçoivent leur magasin en PARAMÈTRE et écrivent
  *  « speicher.setItem(MERK_KEY, …) » ; ils étaient invisibles, et leurs
- *  clés sont ressorties sur l'écran de Wilfrid en « Schlüssel außerhalb
+ *  clés sont ressorties sur l'écran de Proprietaire en « Schlüssel außerhalb
  *  des Schemas ». Un garde qui surveille un nom se contourne sans le
  *  vouloir, par une bonne pratique : injecter son magasin rend un module
  *  testable, et le rendait muet ici.
@@ -184,8 +184,32 @@ const DYNAMISCHE_STELLEN = [
   //    les retirer en fin de session ; il n'en crée pas.
   "AuthGate.jsx  k",
   "legacy/App.jsx  droleKey",
-  "legacy/App.jsx  k",
   "lib/assistent/gedaechtnis.js  key",
+  // 28.10.2026 — R3.4 Perf (planFolgenAufGeraet) : « josan:planfolger:geraet:<wer> »,
+  //  préfixe admis, une signature par personne sur CET appareil — lu, sain.
+  "lib/dokument/planFolger.js  schluessel",
+  // 28.10.2026 (R35, Zeitraum de la Checkliste) : `zeitraumMerken` /
+  //  `zeitraumGemerkt` reçoivent la clé de `zeitraumMerkKey`, toujours sous
+  //  « josan:checkliste:zeitraum| » (préfixe admis « josan:checkliste: ») — lu, sain.
+  "lib/dokument/zeitraumKette.js  key",
+  // 02.11.2026 (r363.8, 33d658691 — Treffpunkt als Karten-Link) : `kurzLinkPunkt`
+  //  lit et pose `key = await cacheSchluessel("geolink:", u)`, toujours
+  //  « geolink:<empreinte> » (le lien lui-même n'entre jamais dans le nom, n°443),
+  //  valeur { lat, lon } — préfixe « geolink: » inscrit le même jour dans
+  //  ERLAUBTE_PREFIXE (sammler.js) — lu, sain.
+  "lib/kartenlink.js  key",
+  // 11.11.2026 (hotfix neu-laden) : `zuletztNeuGeladen` lit `lager.getItem(k)`
+  //  où `k` parcourt SEULEMENT NEULADEN_MARKEN du même fichier
+  //  (« diag:neuladen », « josan-chunk-neuladung »), deux marques de session
+  //  déjà posées par FaulerBildschirm.jsx et lib/neuladung.js, préfixes admis
+  //  « diag: » et « josan-chunk-neuladung » (sammler.js). Il lit, n'écrit rien,
+  //  n'invente aucun nom — lu, sain (et vérifié plus bas).
+  "lib/neuLadenNachDeploy.js  k",
+  // 28.10.2026 (EXT-31, Audit P06, Schalter `v2:outbox_idb`) : `hooks.key` vaut
+  //  AUSSTAND_KEY (« ausstand:schreiben »), `ziel` sa sauvegarde
+  //  « ausstand:schreiben:migriert[:<ms>] » — préfixe admis « ausstand: » — lu, sain.
+  "lib/outboxIdb.js  hooks.key",
+  "lib/outboxIdb.js  ziel",
   "lib/sitzungsmagazin.js  k",
   // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
   // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
@@ -204,10 +228,68 @@ const DYNAMISCHE_STELLEN = [
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
   // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
+  // 27.10.2026 (R34 · B5) : « Uhrzeit geändert » déjà vu, une marque par
+  //  changement (Schicht + nouvelle heure) sous « josan:bestaetigung: » — lu, sain.
+  //  28.10.2026 (EXT-02b · B5) : la MÊME clé, désormais lue et posée dans
+  //  bestaetigung/logic.js (uhrzeitMarkeGesehen / uhrzeitMarkeQuittieren, posée
+  //  au seul geste « Verstanden ») ; elle porte en plus le nom — relu, même préfixe.
+  "modules/bestaetigung/logic.js  marke.schluessel",
+  // 15.11.2026 · VERLAUF (M4 9c1a) — MÊME ACCÈS, AUTRE FICHIER : 5C-R1 a sorti
+  //  l écran Speicher d App.jsx vers src/modules/dateien/SpeicherView.jsx, et le
+  //  vidage du cache (`clearCache`) a déménagé avec lui. Relu à la main à sa
+  //  nouvelle ligne (SpeicherView.jsx:115) : `k` parcourt `Object.keys(localStorage)`,
+  //  c est-à-dire des clés DÉJÀ posées, et n en retire que celles que
+  //  `wirdVomCacheGeleert` (lib/geraete-schluessel.js) désigne. Il n invente aucun
+  //  magasin — exactement la même lecture qu au 13.09 pour « legacy/App.jsx  k »,
+  //  que cette ligne REMPLACE : une entrée pour une entrée, le compte ne bouge pas.
+  "modules/dateien/SpeicherView.jsx  k",
+  // 06.11.2026 (K3/wiedervorlage-t4) : `zurueckKey()` vaut « josan.datencenter.zurueckgestellt.<drole|ohne-profil> »,
+  //  et `lies(k)` ne reçoit que lui ou ZURUECK_KEY — préfixe admis « josan.datencenter. » — lu, sain.
+  // 15.11.2026 · VERLAUF (M4 46ss) — ARRIVÉ AVEC B5 DATENCENTER au 42 (@be0eb73f1f,
+  //  m4/t42-b5-1114@1163aaf437) ; son porteur n a pas de fenêtre ouverte, M4 m a
+  //  demandé de poser l entrée avec MA lecture. Lue à la main (planErledigt.js:36-40) :
+  //  `planErledigtKey()` rend « josan.datencenter.plan_erledigt.<profil> » — le profil
+  //  de l acteur, nettoyé ([^\\w-] → _), « ohne-profil » à défaut. La base est une
+  //  CONSTANTE du fichier, jamais une entrée de l utilisateur, et le préfixe
+  //  « josan.datencenter. » est déjà admis (sammler.js:136, posé pour zurueckstellung.js).
+  //  Elle n invente donc aucun magasin hors des préfixes admis — lue, saine.
+  "modules/datencenter/planErledigt.js  planErledigtKey(",
+  "modules/datencenter/zurueckstellung.js  k",
+  "modules/datencenter/zurueckstellung.js  zurueckKey(",
   "modules/diagnose/components/DiagnoseView.jsx  k",
   // 16.10.2026 (BUGS-947, L07) : la marque « lu » du fil d une transaction,
   //  par personne et par transaction, dans le localStorage — lu, sain.
   "modules/kraftstoff/components/TransaktionsChat.jsx  gelesenKey(von",
+  // 31.10.2026 (r363.6, FEHLER 128 · U4/MAT3) : `kontoSchluessel(basis)` vaut
+  //  « <basis>:<compte|ohne-konto> », et ses SEULS appelants (lsLesen /
+  //  lsSchreiben du même fichier) passent GESENDET_BASIS ou AUSSTAND_BASIS,
+  //  tous deux sous « material:rueckgaben: », admis (sammler.js) — lu, sain.
+  "modules/material/rueckgabeTuer.js  kontoSchluessel(basis",
+  // 07.11.2026 (dispoteam-modern ec72fab80 ; union t24) : `ruheKey` est une prop de
+  //  PushEinladung ; défaut EINLADUNG_RUHE_KEY (« josan.push.einladung. », admis). Depuis le
+  //  retrait du montage Team (arbitrage C 20261107T054201Z), plus aucun appelant ne passe une
+  //  autre clé ; « josan.push.dispoteam.spaeter » n'est plus écrite (clé résiduelle d'appareil,
+  //  préfixe gardé dans ERLAUBTE_PREFIXE). Valeur : un horodatage — lu, sain.
+  "modules/notifications/components/PushEinladung.jsx  ruheKey",
+  // 07.11.2026 (train 24, rappels-p2) : `lesen` / `schreiben` / `loeschen(k)` d'einladungRhythmus.js
+  //  reçoivent SEULEMENT les quatre constantes du même fichier (SPAETER_KEY, SPAETER_N_KEY,
+  //  TAG_KEY, VERWEIGERT_KEY), toutes sous « josan.push.einladung. », admis (sammler.js) — lu, sain.
+  "modules/notifications/einladungRhythmus.js  k",
+  // 12.11.2026 (SMART CH3, union smart-f1) : le magasin de l'Auftragsbuch par compte. `getItem/setItem(key)`
+  //  transmettent la clé de leur appelant (auftraege.js / aufschub.js : « josan:assistent:auftraege »,
+  //  AUFSCHUB_KEY) ; `kontoSchluessel(key, id)` et `lk` valent « <cette clé>@konto:<id> », SEULEMENT pour
+  //  les deux clés de KONTO_LISTEN — même préfixe admis — lu, sain.
+  "modules/smart/auftragRepository.js  key",
+  "modules/smart/auftragRepository.js  kontoSchluessel(key",
+  "modules/smart/auftragRepository.js  lk",
+  // 12.11.2026 (suite JOSAN G8, migration 431320) : la mémoire de Josan par compte. `getItem/setItem(key)`
+  //  transmettent la clé de leur appelant (gedaechtnis.js / veille.js : « josan:assistent:verlauf »,
+  //  « …:favoriten », « …:veilles ») ; `kontoSchluessel(key, id)` et `lk` valent « <cette clé>@konto:<id> »,
+  //  `basisSchluessel` « <cette clé>@basis:<id> », SEULEMENT pour les trois clés de GEDAECHTNIS_LISTEN,
+  //  et la marque GEDAECHTNIS_ERBE_KEY est « josan:assistent:gedaechtnis-erbe » — même préfixe admis — lu, sain.
+  "modules/smart/gedaechtnisRepository.js  key",
+  "modules/smart/gedaechtnisRepository.js  kontoSchluessel(key",
+  "modules/smart/gedaechtnisRepository.js  lk",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {
@@ -250,5 +332,27 @@ describe("Le contrôle des clés suit le code, pas une photo", () => {
     // nouveau. Les confondre enverrait migrer un réglage tout neuf.
     expect(LEGACY_PREFIXE.some((p) => UI_LOKAL_KEY.startsWith(p))).toBe(false);
     expect(diagnoseDaten({ schluessel: [UI_LOKAL_KEY] }).legacySchluessel).toEqual([]);
+  });
+
+  it("les marques du rechargement après déploiement tombent sous un préfixe admis (11.11)", async () => {
+    // hotfix neu-laden : `zuletztNeuGeladen` lit ses clés par une boucle sur
+    // NEULADEN_MARKEN ; c'est la liste elle-même, importée, qui dit les clés.
+    const { NEULADEN_MARKEN } = await import("../../../lib/neuLadenNachDeploy.js");
+    expect(NEULADEN_MARKEN.length).toBeGreaterThan(0);
+    for (const k of NEULADEN_MARKEN) expect(ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)), k).toBe(true);
+    const b = (diagnose(diagnoseDaten({ schluessel: [...NEULADEN_MARKEN] })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
+  });
+
+  it("les clés calculées des retours de matériel tombent elles aussi sous un préfixe admis (31.10)", () => {
+    // r363.6, FEHLER 128 : `kontoSchluessel(basis)` (U4/MAT3) échappe au relevé
+    // statique ; ce sont ses deux bases, lues dans le code, qui disent la clé.
+    const src = readFileSync(path.join(SRC, "modules/material/rueckgabeTuer.js"), "utf8");
+    const basen = [...src.matchAll(/export const (?:GESENDET|AUSSTAND)_BASIS = "([^"]+)"/g)].map((m) => m[1]);
+    expect(basen.length, "les deux bases de rueckgabeTuer.js doivent rester lisibles par ce banc").toBe(2);
+    const schluessel = [...basen.flatMap((b) => [`${b}:konto-1`, `${b}:ohne-konto`]), "josan:d6:plan_index_basis"];
+    for (const k of schluessel) expect(ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)), k).toBe(true);
+    const b = (diagnose(diagnoseDaten({ schluessel })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
   });
 });

@@ -4,7 +4,7 @@
 // ============================================================
 //  DOKUMENTATION — l'écran d'UNE Abteilung.
 //
-//  ORDRE DE WILFRID (11.09.2026) — Wortlaut n°189 : « Chaque Abteilung doit pouvoir
+//  ORDRE DE PROPRIETAIRE (11.09.2026) — Wortlaut n°189 : « Chaque Abteilung doit pouvoir
 //  télécharger une documentation de tout ce qui se fait dans son Abteilung,
 //  télécharger la documentation par jour, par mois ou par an. La documentation
 //  de chaque Abteilung doit pouvoir être envoyée à la Chefin, au Teamleiter ou
@@ -26,9 +26,9 @@
 //  fabrique une pièce à la demande. Il se rend donc hors ligne
 //  (react-dom/server) sans Provider — c'est ce que le banc mesure.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { clean } from "../../../lib/format.js";
@@ -42,28 +42,30 @@ import {
   LEER_TEXT,
 } from "../logic.js";
 import { dokumentationRepository, hatBuch } from "../repository.js";
-import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT } from "../logic.js";
+import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel, OHNE_NETZ_TEXT } from "../logic.js"; import { mitNetzWache } from "../netzWache.js";
 import { SCHWELLEN } from "../regeln.js";
+import { hatRecht } from "../../../lib/rechte.js"; import BautagebuchBuero from "../../bautagebuch/components/BautagebuchBuero.jsx";   // T48
 
 function Sec({ ic, t, sub, chip, children }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{ic}</span><span className="sec-t">{tt(t)}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
         {chip != null && <span className="sec-act">{chip}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
     </section>);
 }
 
-/** Les profils qui règlent les seuils (décision ⑥) — la même porte que le dépôt. */
-const REGELT_SCHWELLEN = ["master", "chefin"];
+/** Qui règle les seuils (décision ⑥) : le droit nommé `sonder.doku_schwellen`
+ *  (role_permissions, migration r33 20261029130000) — la même porte que le dépôt. */
+const DOKU_SCHWELLEN_RECHT = "sonder.doku_schwellen";
 
 /** 23.09.2026 (Gate Sweep ⑦) — la clef d'UN envoi (`clientRequestId`). */
 const neuerSendeRuf = () => "dok-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
 
 export default function DokumentationBereich({ drole = "", akteur = "",
   schreibRechte = null, toast = null, mitarbeiter = [] }) {
-  //  23.10.2026 · Wortlaut de Wilfrid — la piece d archive se REGARDE.
+  //  23.10.2026 · Wortlaut de Proprietaire — la piece d archive se REGARDE.
   const ansicht = useDateiAnsicht({ toast });
   const meine = useMemo(() => abteilungenFuer(drole, schreibRechte), [drole, schreibRechte]);
   const [abteilungId, setAbteilungId] = useState(() => (meine[0] ? meine[0].id : ""));
@@ -87,7 +89,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   const gewaehlt = meine.find((a) => a.id === abteilungId) || null;
   const dateiname = gewaehlt ? dokuDateiname({ abteilungId, spanne, fokus }) : "";
   const sagen = (txt, stil) => { if (toast) toast(stil ? tt(txt) : "✓ " + tt(txt), stil); };
-  const darfRegeln = REGELT_SCHWELLEN.includes(drole);
+  const darfRegeln = hatRecht(DOKU_SCHWELLEN_RECHT, drole);
   const kundenVariante = abteilungId === "einsatzleitung";
 
   useEffect(() => {
@@ -103,16 +105,16 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     schreibRechte: schreibRechte || null,
     fokus: clean(fokus), mitVerlauf, mitBildern,
   });
-  const zuruecksetzen = () => setVorschau(null);
+  const [lauf] = useState(() => ({ vorschau: letzteAnfrage(), archiv: letzteAnfrage() })); const zuruecksetzen = () => { lauf.vorschau.neu(); setVorschau(null); };   // rev-dokumentation 3 : changer le choix périme l'aperçu EN ROUTE
 
   const anzeigen = async () => {
-    if (!gewaehlt) return;
-    setBusy("vorschau");
+    if (!gewaehlt) return; if (typeof navigator !== "undefined" && navigator.onLine === false) { zuruecksetzen(); sagen(OHNE_NETZ_TEXT, "warn"); return; }   // rev-dokumentation 14 (parcours 088-1) : hors ligne, aucune pièce — elle « belegt » ce qui n'a pas été lu
+    setBusy("vorschau"); const meinLauf = lauf.vorschau.neu();
     try {
-      const r = await dokumentationRepository.zusammenstellen(gemeinsam());
+      const r = await mitNetzWache(() => dokumentationRepository.zusammenstellen(gemeinsam()));   // P038-3 (11.11) : le réseau tombe PENDANT la lecture → refus dit, boutons rendus (netzWache.js)
       // Wortlaut 191 : le document ENTIER (le même objet que le PDF) est montré,
       // et sa clé dit pour quel choix ; télécharger et envoyer s'ouvrent après.
-      setVorschau({
+      if (lauf.vorschau.gilt(meinLauf)) setVorschau({   // rev-dokumentation 3 : la réponse d'un choix quitté ne s'affiche plus
         schluessel: vorschauSchluessel(wahl()),
         // 23.09.2026 (Gate Sweep ⑦) — la clef de l'ENVOI de cette pièce,
         // frappée avec l'aperçu qui l'autorise (Wortlaut 191) : un second
@@ -135,7 +137,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         auffaelligkeiten: (r.buch && r.buch.auffaelligkeiten ? r.buch.auffaelligkeiten.length : 0),
         offen: (r.buch && r.buch.offen ? r.buch.offen.length : 0),
       });
-    } catch (e) { sagen(e.message, "err"); }
+    } catch (e) { if (lauf.vorschau.gilt(meinLauf)) sagen(e.message, "err"); }
     setBusy("");
   };
 
@@ -207,6 +209,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         variante: dokFuer !== r.dok ? "ohneBetraege" : "",
         akteur, drole, schreibRechte: schreibRechte || null,
         clientRequestId: (vorschau && vorschau.sendeRuf) || null,
+        betraege: dokFuer === r.dok && !!(r.varianten && r.varianten.ohneBetraege),   // R33
       });
       // L'envoi est parti : le suivant, s'il est voulu, est un NOUVEL envoi —
       // il reçoit sa propre clef (deux envois délibérés restent deux envois).
@@ -222,10 +225,10 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   };
 
   // 12.09.2026 (⑮) — l'archive de cette Abteilung : numéro, version, ce qui a changé.
-  const [archiv, setArchiv] = useState([]);
+  const [archiv, setArchiv] = useState([]); const [archivFehler, setArchivFehler] = useState(false);   // G6 / 21 F11 : une lecture tombée n'est pas une archive vide
   const ladeArchiv = () => {
     if (!abteilungId) return;
-    dokumentationRepository.archivListe({ abteilungIds: [abteilungId] }).then((l) => setArchiv(l || [])).catch(() => setArchiv([]));
+    const meinLauf = lauf.archiv.neu(); dokumentationRepository.archivListe({ abteilungIds: [abteilungId], drole }).then((l) => { if (!lauf.archiv.gilt(meinLauf)) return; setArchivFehler(false); setArchiv(l || []); }).catch(() => { if (!lauf.archiv.gilt(meinLauf)) return; setArchiv([]); setArchivFehler(true); });   // rev-dokumentation 3 : seule la DERNIÈRE lecture (l'Abteilung choisie) remplit le tableau
   };
   useEffect(() => { ladeArchiv(); }, [abteilungId]); // eslint-disable-line react-hooks/exhaustive-deps
   //  23.10.2026 — la piece d archive se REGARDE. Elle tombait dans le dossier
@@ -262,12 +265,12 @@ export default function DokumentationBereich({ drole = "", akteur = "",
      mais sur une enveloppe `.jt-tor`, la classe `display:contents` de la maison
      (`styles.js:20207`, comme `App.jsx:6174`) : aucune boîte, aucun pixel. */
   return (
-    <div className="jt-tor" data-anker="dokumentation">
+    <div className="jt-tor rf-qm-doku" data-anker="dokumentation"><ZentraleKopf anker="dokumentation-zentrale" titel="Dokumentation" />
     <Sec ic="📘" t="DOKUMENTATION DER ABTEILUNG"
       sub="Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege."
       chip={<span className="kf-chip grau">{tt(DROLE_LABEL[drole] || drole)}</span>}>
 
-      {/* 11.09.2026, 23 h — « formate mieux l'onglet Dokumentation » (Wilfrid) :
+      {/* 11.09.2026, 23 h — « formate mieux l'onglet Dokumentation » (Proprietaire) :
           trois pas lisibles, une feuille. Pas 1 le choix, pas 2 la lecture à
           l'écran, pas 3 la sortie (PDF ou envoi), qui ne s'ouvre qu'après le pas 2.
           08.10.2026 · Wortlaut 455 (inventaire des manques) : l'écran ne
@@ -296,7 +299,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           </JosanWahl></label>
         <label className="lbl">{tt("Datum")}
           <DatumFeld className="inp" value={datum} onChange={(e) => { setDatum(e.target.value); zuruecksetzen(); }} /></label>
-        {/* 12.09.2026, ordre de Wilfrid : « on peut sélectionner le Mitarbeiter
+        {/* 12.09.2026, ordre de Proprietaire : « on peut sélectionner le Mitarbeiter
             et on voit toute sa documentation par jour, par semaine, par mois,
             par an ». On CHOISIT dans la liste de la maison : un nom tapé à la
             main se trompe d'une lettre et rend un livre vide sans le dire. */}
@@ -371,9 +374,9 @@ export default function DokumentationBereich({ drole = "", akteur = "",
               <b className="kf-item-t">📘 {tt(vorschau.abteilung)} · {vorschau.zeitraum}</b>
               <span className="grow" />
               <span className={"kf-chip " + (vorschau.stand === "endgueltig" ? "gruen" : "grau")}>{vorschau.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</span>
-              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.auffaelligkeiten ? "orange" : "grau")}>{vorschau.auffaelligkeiten} {tt("Auffälligkeiten")}</span>}
-              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.offen ? "blau" : "grau")}>{vorschau.offen} {tt("offene Posten")}</span>}
-              {vorschau.anlagen.length > 0 && <span className="kf-chip grau">{vorschau.anlagen.length} {tt("Belege")}</span>}
+              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.auffaelligkeiten ? "orange" : "grau")}>{tt("Auffälligkeiten")}: {vorschau.auffaelligkeiten}</span>}
+              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.offen ? "blau" : "grau")}>{tt("Offene Posten")}: {vorschau.offen}</span>}
+              {vorschau.anlagen.length > 0 && <span className="kf-chip grau">{tt("Belege")}: {vorschau.anlagen.length}</span>}
               {mitVerlauf && <span className={"kf-chip " + (vorschau.vorgaenge ? "blau" : "grau")}>
                 {vorschau.vorgaenge} {tt("Vorgänge im Verlauf")}</span>}
               {vorschau.ausArchiv > 0 && mitVerlauf &&
@@ -387,8 +390,8 @@ export default function DokumentationBereich({ drole = "", akteur = "",
                 {sommaire.map((a) => <a key={a.anker} href={"#dok-" + a.anker}>{a.titel}</a>)}
               </div>
             </div>)}
-          {vorschau.abschnitte.map((a) => (
-            <div key={a.titel} className="kf-item">
+          {vorschau.abschnitte.map((a, i) => (
+            <div key={abschnittSchluessel(a, i)} className="kf-item">
               <div className="kf-item-h">
                 <b className="kf-item-t">{tt(a.titel)}</b>
                 <span className="grow" />
@@ -423,7 +426,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           onClick={senden}>
           📨 {busy === "senden" ? tt("…") : tt("Senden")}</button>
       </div>
-
+      {kundenVariante && <BautagebuchBuero spanne={spanne} />}{/* T48 : les entrées du Bautagebuch et leurs cases « an Auftraggeber freigeben » (AUS : rien) */}
       {/* 12.09.2026, décision ⑮ — chaque pièce produite est figée, numérotée,
           versionnée : l'archive de l'Abteilung se relit ici, et chaque pièce
           se rouvre telle qu'elle est partie. */}
@@ -452,7 +455,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
             Le compte de lignes ne bouge pas : le bloc parti en bas est
             remplace ligne pour ligne (LAUF 4 : remplacer, jamais inserer). */}
         {archiv.length === 0
-          ? <div className="hint">{tt("Keine archivierte Dokumentation für diese Abteilung.")}</div>
+          ? (archivFehler ? <LeseFehlerHinweis fehler onErneut={ladeArchiv} className="hint" text={tt("Das Archiv konnte nicht gelesen werden — es ist also nicht unbedingt leer.")} /> : <div className="hint">{tt("Keine archivierte Dokumentation für diese Abteilung.")}</div>)
           : <ArchivTabelle archiv={archiv} oeffnen={archivOeffnen} />}
       </details>
     </Sec>
@@ -512,7 +515,7 @@ export function PostfachDownload({ art = "baustelle", titel = "", stuecke = [],
 
 // ============================================================
 //  11.09.2026, 22 h 45 — WORTLAUT 191 : LE DOCUMENT LUI-MÊME, SUR LA PAGE.
-//  Wilfrid : « il faut qu'on puisse voir d'abord cette documentation sur la
+//  Proprietaire : « il faut qu'on puisse voir d'abord cette documentation sur la
 //  page […] elle n'est pas visible ». Cette vue rend le MÊME objet que le PDF
 //  (`dok` de buchZuDokument : titre, bornes, KPIs, remarques, les titres
 //  d'objets, les paragraphes, chaque table avec ses colonnes et ses lignes),
@@ -618,15 +621,15 @@ export function DokumentAnsicht({ dok }) {
 //  joue aucun. Le markup est celui d'avant, a la lettre.
 // ============================================================
 export function ArchivTabelle({ archiv = [], oeffnen = () => {} }) {
-  return (
+  const [alle, setAlle] = useState(false); return (   // rev-dokumentation 12 : au-delà de 40 pièces, le tableau le DIT et ouvre le reste
     <div className="tbl-wrap ts-karten"><table className="tbl tbl-karten">
       <thead><tr><th>{tt("Nummer")}</th><th>{tt("Version")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fassung")}</th><th>{tt("Erstellt am")}</th><th>{tt("Erstellt von")}</th><th>{tt("Stand")}</th><th>{tt("Geändert")}</th><th></th></tr></thead>
-      <tbody>{archiv.slice(0, 40).map((e) => (
+      <tbody>{archiv.slice(0, alle ? archiv.length : 40).map((e) => (
         <tr key={e.id}>
           <td className="tnum" data-lbl={tt("Nummer")}>{e.nummer}</td><td className="tnum" data-lbl={tt("Version")}>{e.version}</td>
           <td data-lbl={tt("Zeitraum")}>{tt(PERIODE_LABEL[e.art] || e.art)} {e.schluessel}{e.fokus ? " · " + e.fokus : ""}</td>
           <td data-lbl={tt("Fassung")}>{e.variante === "kunde" ? tt("für den Auftraggeber") : e.variante === "ohneBetraege" ? tt("Fassung ohne Beträge") : "—"}</td>
-          <td data-lbl={tt("Erstellt am")}>{tagLabel(String(e.erstelltAm || "").slice(0, 10))}</td><td data-lbl={tt("Erstellt von")}>{rolleWort(e.von)}</td>
+          <td data-lbl={tt("Erstellt am")}>{tagLabel(berlinTagVon(e.erstelltAm) || String(e.erstelltAm || "").slice(0, 10)) /* mod-dokumentation 9 : le jour de Berlin, pas celui d'UTC */}</td><td data-lbl={tt("Erstellt von")}>{rolleWort(e.von)}</td>
           <td data-lbl={tt("Stand")}>{e.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</td>
           <td className="fns" data-lbl={tt("Geändert")}>{(e.unterschied || []).join(" · ")}</td>
           {/* 16.10.2026 · BUGS-947 S117-5 — DEUX MANQUES DIFFERENTS DISAIENT
@@ -639,7 +642,7 @@ export function ArchivTabelle({ archiv = [], oeffnen = () => {} }) {
           <td>{e.dateiId
             ? <button className="btn-ghost sm" onClick={() => oeffnen(e)}>📄 {tt("Öffnen")}</button>
             : <span className="fns">{e.dateiFehler ? tt("Speichern fehlgeschlagen") : tt("Datei nicht mehr im Speicher")}</span>}</td>
-        </tr>))}</tbody>
+        </tr>))}</tbody>{!alle && archiv.length > 40 && <tfoot><tr><td colSpan={9} className="fns">{tt("Die neuesten 40 von")} {archiv.length} {tt("Dokumentationen")} · <button className="btn-ghost sm" onClick={() => setAlle(true)}>{tt("Alle anzeigen")}</button></td></tr></tfoot>}
     </table></div>
   );
 }

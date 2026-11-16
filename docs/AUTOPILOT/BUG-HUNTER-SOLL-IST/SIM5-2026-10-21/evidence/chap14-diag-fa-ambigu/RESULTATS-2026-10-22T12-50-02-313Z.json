@@ -1,0 +1,103 @@
+{
+  "quand": "2026-10-22T12:49:25.668Z",
+  "build_servi": "index-DDW1eYaE.js",
+  "baustelle_C_avant_ajout": {
+    "positions": 1,
+    "valeurs": [
+      {
+        "tag": "Fr\n▾",
+        "name": "Erdungsgarnitur",
+        "menge": "3"
+      }
+    ]
+  },
+  "baustelle_C_apres_ajout_avant_reload": 2,
+  "baustelle_C_apres_reload": {
+    "positions": 1,
+    "valeurs": [
+      {
+        "name": "Erdungsgarnitur",
+        "menge": "3"
+      }
+    ]
+  },
+  "abgleich_groupes_detail": [
+    {
+      "index": 0,
+      "texte_json": "\"FA Normal → FA Normal\""
+    }
+  ],
+  "abgleich_sans_article_detail": [
+    "VT2609 BE · Probe 20260917T060623\n2 SET\n🚧 VT2609-B04 Saarbrücken",
+    "ATWS Zollner Tandem\n1\n🚧 Musterstadt B - imprévus"
+  ],
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T12:49:39.758Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:49:41.721Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:49:44.349Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:49:48.152Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:49:59.189Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:49:59.709Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:50:01.219Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:50:01.228Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:50:01.292Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:50:01.539Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T12:50:01.539Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    }
+  ],
+  "ok": true
+}

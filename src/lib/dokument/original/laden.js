@@ -1,7 +1,7 @@
 // ============================================================
 //  01.10.2026 · Wortlaut 336 et 337 — ALLER CHERCHER L'ORIGINAL.
 //
-//  Les formulaires vierges de Wilfrid vivent dans `src/assets/vorlagen/` et
+//  Les formulaires vierges de Proprietaire vivent dans `src/assets/vorlagen/` et
 //  voyagent avec l'application : Vite les sert sous un nom haché, et ils ne se
 //  chargent qu'au moment d'une sortie PDF, jamais au démarrage.
 //
@@ -11,14 +11,14 @@
 //  doublure.
 //
 //  UN ORIGINAL QUI NE SE CHARGE PAS LÈVE. Il ne se remplace pas en silence par
-//  la feuille redessinée : l'ordre de Wilfrid est le formulaire original, et
+//  la feuille redessinée : l'ordre de Proprietaire est le formulaire original, et
 //  une sortie qui retomberait sur l'ancien dessin sans le dire serait un faux.
 // ============================================================
 const ADRESSEN = Object.freeze({
-  "baustellen-checkliste": () => import("../../../assets/vorlagen/baustellen-checkliste.pdf?url"),
-  "interne-baustellenkontrolle": () => import("../../../assets/vorlagen/interne-baustellenkontrolle.pdf?url"),
-  "lnw-fwd": () => import("../../../assets/vorlagen/lnw-fwd.pdf?url"),
-  "lnw-infrago": () => import("../../../assets/vorlagen/lnw-infrago.pdf?url"),
+  "baustellen-checkliste": () => ({ default: new URL("../../../assets/vorlagen/baustellen-checkliste.pdf", import.meta.url).href }),   // audit2 perf P1 (10.11.2026) : l'adresse est une constante du chunk, plus un fichier de 60 octets à aller chercher (4 assets de moins, un aller-retour de moins avant chaque PDF original)
+  "interne-baustellenkontrolle": () => ({ default: new URL("../../../assets/vorlagen/interne-baustellenkontrolle.pdf", import.meta.url).href }),
+  "lnw-fwd": () => ({ default: new URL("../../../assets/vorlagen/lnw-fwd.pdf", import.meta.url).href }),
+  "lnw-infrago": () => ({ default: new URL("../../../assets/vorlagen/lnw-infrago.pdf", import.meta.url).href }),
 });
 
 async function ausDemNetz(schluessel) {

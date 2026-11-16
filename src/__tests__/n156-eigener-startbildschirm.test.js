@@ -36,7 +36,7 @@ import { DISPO_ALLOW, DROLE_DESC, DROLE_LABEL, startAnsicht, metierAnsicht, LAGE
 // MÉTIER, celui que la fiche annonce en premier, se lit par `metierAnsicht`
 // et la Lage y mène. La règle du 15.08 (« on entre par la porte que la fiche
 // annonce ») reste vraie pour le métier ; l'arrivée, elle, est la décision
-// de Wilfrid du 07.10.
+// de Proprietaire du 07.10.
 // vrai voisin, pas un mock : c'est lui qui décide où atterrit un clic de cloche
 // dont la cible n'est pas permise — l'autre endroit où « allow[0] » servait de repli.
 import { sicheresZiel } from "../modules/notifications/logic.js";
@@ -62,6 +62,8 @@ const METIER = {
   // ecran est le Postfach lui meme : c est la carte du chantier qui porte les
   // trois portes de son travail, l AKTE, la Checkliste et la Kontrolle.
   postfach: /Postfach/i,
+  // 30.10.2026 · QCM C9 (Inhaber) : « écran QM comme écran métier » — la QM-Übersicht.
+  qmcockpit: /QM-(Ü|U)bersicht/i,
 };
 const PROFILE = Object.keys(DISPO_ALLOW);
 /** master n'a pas de fiche ; chefin en a une qui n'est pas une liste

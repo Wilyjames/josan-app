@@ -1,9 +1,9 @@
 // ============================================================
 //  01.10.2026 · Wortlaut 337 — LES LEISTUNGSNACHWEISE, ÉCRITS SUR LE FORMULAIRE
 //  OFFICIEL. « les leistungsnachweis font la meme chose...il nutilise pas le
-//  vorlage officiel..ca doit etre corriger » (Wilfrid).
+//  vorlage officiel..ca doit etre corriger » (Proprietaire).
 //
-//  DEUX FORMULAIRES VIERGES, REMIS PAR WILFRID LE 01.10.2026 :
+//  DEUX FORMULAIRES VIERGES, REMIS PAR PROPRIETAIRE LE 01.10.2026 :
 //   · FWD et FSG : `Tagesnachweis/Protokoll Personal`, FB B1-02-01, A4 paysage
 //     (docs/AUTOPILOT/V10/VORLAGEN/leer/Vorlage_LNW_FWD_LEER.pdf) ;
 //   · InfraGO : `Leistungsnachweis` au papier à en-tête Josan, A4 paysage
@@ -37,7 +37,7 @@
 //  LE VIERGE INFRAGO PORTAIT UN RÉSIDU : « Datum, Unterschrift: 112.03.2026 »
 //  dans la case de la Sakra, reste d'une ancienne saisie du classeur. Une
 //  date étrangère dans une zone de signature serait une date fabriquée sur
-//  chaque Nachweis. Sur ordre de Wilfrid (02.10.2026 : « efface cela toi mm
+//  chaque Nachweis. Sur ordre de Proprietaire (02.10.2026 : « efface cela toi mm
 //  fait attention aux lignes »), elle est RETIRÉE DU VIERGE lui-même, par
 //  `scripts/vorlagen/infrago-restdatum-entfernen.mjs` : les seuls glyphes de
 //  la date quittent le flux de dessin, aucun trait n'est touché, aucun cache
@@ -163,6 +163,13 @@ const INFRAGO_SPALTEN = Object.freeze([
   { feld: "gsmr", x: 401, max: 22, ausrichtung: "center" },
   { feld: "eg", x: 449, max: 22, ausrichtung: "center" },
   { feld: "sh2", x: 497, max: 22, ausrichtung: "center" },
+  // LN-ZUSCHLAG (30.10.2026) : SVS, ÜZ, NZ, FZ — mesurés sur le vierge (traits
+  // à 540,8 · 564,8 · 588 · 611,8 · 635,8 · 659,8 · 678 pt). NK, SZ et PKW/km
+  // n'ont pas d'entrée : le système n'y écrit jamais.
+  { feld: "svs", x: 541.8, max: 22, ausrichtung: "center" },
+  { feld: "uez", x: 589, max: 21.8, ausrichtung: "center" },
+  { feld: "nz", x: 612.8, max: 22, ausrichtung: "center" },
+  { feld: "fz", x: 660.8, max: 16.2, ausrichtung: "center" },
   { feld: "bemerkungen", x: 685, max: 120, zeilenMax: 2, size: 6.5, min: 4.5 },
 ]);
 

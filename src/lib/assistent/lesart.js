@@ -44,6 +44,8 @@ export const BLOCK_TITEL = Object.freeze({
   geschlossen: "Geschlossen",
   massnahme_ueberfaellig: "Überfällige Maßnahmen",
   wirksamkeit_offen: "Wirksamkeit zu prüfen",
+  auffaellig: "Auffällige Werte",
+  schritte: "Schritte",
   fakten: "Fakten",
 });
 
@@ -201,11 +203,15 @@ export const BERUF = Object.freeze({
 export const berufFuer = (drole) => BERUF[txt(drole)] || BERUF[""];
 
 /** La salutation selon l'heure de l'appareil. */
-export const GRUSS = Object.freeze({ morgen: "Guten Morgen", tag: "Guten Tag", abend: "Guten Abend" });
+export const GRUSS = Object.freeze({ nacht: "Schöne Nacht", morgen: "Guten Morgen", tag: "Guten Tag", abend: "Guten Abend" }); // W3 : la barre du haut dit « Schöne Nacht » avant 5 h (App.jsx:964) ; la Lage disait « Guten Morgen » à 00:36
 export function grussFuer(jetzt = new Date()) {
   const h = jetzt instanceof Date && !Number.isNaN(jetzt.getTime()) ? jetzt.getHours() : 12;
-  return h < 11 ? GRUSS.morgen : h < 18 ? GRUSS.tag : GRUSS.abend;
+  return h < 5 ? GRUSS.nacht : h < 11 ? GRUSS.morgen : h < 18 ? GRUSS.tag : GRUSS.abend;
 }
 
-/** Le prénom, pour saluer : le premier mot du nom, ou rien. */
-export const vorname = (name) => txt(name).split(/\s+/)[0] || "";
+/** Le prénom, pour saluer : le premier mot du nom, ou rien.
+ *  AUD-D19-G1-006 (04.11.2026) : quand le profil n'a pas de nom, l'hôte passe
+ *  l'adresse e-mail en repli, et la Lage saluait « Schöne Nacht,
+ *  p-rolle-verwaltung@josan-test.invalid ». Une adresse n'est pas un prénom :
+ *  rien plutôt qu'elle (la salutation reste « Schöne Nacht »). */
+export const vorname = (name) => { const w = txt(name).split(/\s+/)[0] || ""; return w.includes("@") ? "" : w; };

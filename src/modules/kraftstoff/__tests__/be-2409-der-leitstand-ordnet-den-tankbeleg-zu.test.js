@@ -1,6 +1,6 @@
 // ============================================================
 //  24.09.2026 (bloc BE, tour 6c) — LE KRAFTSTOFF POSE LA ZUORDNUNG QUE SON
-//  LEITSTAND LUI OFFRE. Decision de Wilfrid : « corrige et fait selon ton
+//  LEITSTAND LUI OFFRE. Decision de Proprietaire : « corrige et fait selon ton
 //  vorschlag » — ouvrir la porte, pas retirer les boutons.
 //
 //  Mesure a l ecran (ancre kraftstoff-zuordnung-manuell) : « ✓ Zuordnen »
@@ -19,7 +19,7 @@
 //  Grund — une proposition de la machine devient comptable sans Freigabe, une
 //  Zuordnung du LN-Management change de chantier. Le journal le dit depuis ce
 //  jour (`vorher`, `nachher`, `details.ersetzt`). Le refuser a un profil hors
-//  `ln` est une question de droit posee a Wilfrid, pas une regle de ce banc.
+//  `ln` est une question de droit posee a Proprietaire, pas une regle de ce banc.
 //
 //  DEUX ETAGES (n°303 : ni jsdom ni testing-library ici) :
 //   UNIT  — la vraie porte, sous l acteur de session de chaque profil.
@@ -32,7 +32,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import {
-  SCHREIB_BEREICHE, schreibRollen, darfSchreiben, unentziehbar, setSchreibRechteAktuell,
+  SCHREIB_BEREICHE, schreibRollen, darfSchreiben, unentziehbar, setSchreibRechteAktuell, ALLE_PROFILE,
 } from "../../../lib/roles.js";
 import { lnManagementRepository, TANKBELEG_ZUORDNUNG_KEY } from "../../ln/managementRepository.js";
 
@@ -212,7 +212,7 @@ describe("lnManagementRepository.tankbelegZuordnen · qui pose, qui est refuse",
   it("⑩e MESURE, PAS PROMESSE : la breche ne date pas de ce jour — `tankbelegMehrfachZuordnen` (domaine `dateien`) remplacait deja une proposition de la machine, pour l Einsatzleitung aussi, qui est refusee a `tankbelegZuordnen`", async () => {
     // Aucun ecran ne l offre sur un Beleg deja rattache (le Postfach ne
     // l appelle que sur un Beleg qu il vient de creer) : c est la porte seule
-    // qui le permet. La question posee a Wilfrid couvre donc DEUX portes.
+    // qui le permet. La question posee a Proprietaire couvre donc DEUX portes.
     await sSet(TANKBELEG_ZUORDNUNG_KEY, { [BELEG]: { ...KASTEN, automatisch: true, status: "vorschlag",
       note: "Vorschlag aus der Prüfung — bitte freigeben", von: "Kraftstoff", ts: "2026-09-24T06:05:00.000Z" } });
     als("einsatzleiter", "Nina");
@@ -281,9 +281,11 @@ describe("KETTE · le volet « 🛠 Zuordnung » du Leitstand jusqu a la porte",
   });
 
   it("⑮ chaque profil a qui le Leitstand s ouvre (`kann`) peut poser ET defaire a la porte — l ecran ne promet plus ce que la porte refuse", () => {
-    const m = /function KraftstoffFuelView\(props\)\{[\s\S]{0,200}?const kann=\[([^\]]*)\]\.includes\(drole\|\|""\);/.exec(APP);
-    expect(m, "la liste `kann` de KraftstoffFuelView est lisible").toBeTruthy();
-    const kann = m[1].split(",").map((s) => s.trim().replace(/^"|"$/g, ""));
+    // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
+    //  Chaque profil du STANDARD de `kann` tient les deux droits : poser ET défaire.
+    const m = new RegExp("function KraftstoffFuelView\\(props\\)\\{[\\s\\S]{0,200}?" + /const kann=darfSchreiben\("tankbeleg_zuordnung",drole\|\|"",null\)&&darfSchreiben\("dateien",drole\|\|"",null\);/.source).exec(APP);
+    expect(m, "`kann` de KraftstoffFuelView est lisible").toBeTruthy();
+    const kann = ALLE_PROFILE.filter((p) => darfSchreiben("tankbeleg_zuordnung", p, null) && darfSchreiben("dateien", p, null));
     expect(kann).toContain("kraftstoff");
     for (const p of kann) {
       expect(darfSchreiben("tankbeleg_zuordnung", p, null), `${p} pose`).toBe(true);

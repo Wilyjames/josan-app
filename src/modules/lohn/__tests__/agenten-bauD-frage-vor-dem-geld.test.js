@@ -1,7 +1,7 @@
 // ============================================================
 //  BAU-D · 04.09.2026 — « BIST DU SICHER ? » DEVANT L'ARGENT.
 //
-//  RÈGLE DE WILFRID (04.09.2026, 13 h 30), moitié 1 :
+//  RÈGLE DE PROPRIETAIRE (04.09.2026, 13 h 30), moitié 1 :
 //    « Avant d'effacer quelque chose, on doit pouvoir demander à la personne
 //      si elle est sûre ; avant un acte qui peut être très important, on doit
 //      demander si elle est sûre ET dire que c'est irréversible. »
@@ -123,7 +123,7 @@ describe("A1-4 · Abzug bestätigen — couper un salaire se demande", () => {
     expect(ABZUEGE).toContain('import { frage } from "../../../lib/frage.js";');
     const i = ABZUEGE.indexOf("const ok = async () => {");
     const boite = frageNach(ABZUEGE, i);
-    const porte = ABZUEGE.indexOf("await bestaetigen({", i);
+    const porte = ABZUEGE.indexOf("await abzugBestaetigenMitAusweg({ l, bestaetigen,", i);   // P053-1 (11.11.2026) : la porte se joint par ce chemin (mois clos → question, puis mois suivant) — même exigence : la boîte AVANT, `if (!ja) return;` entre les deux
     expect(boite).toBeGreaterThan(0);
     expect(boite).toBeLessThan(porte);
     expect(ABZUEGE.slice(boite, porte)).toContain("if (!ja) return;");

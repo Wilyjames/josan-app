@@ -2,27 +2,30 @@
 //  16.11.2026 · PROJEKTIERUNG · BANC DE L'INTERRUPTEUR ET DU MENU
 //
 //  Décision d'intégration : l'entrée de menu et l'écran passent derrière la
-//  clé `projektierung:modul`, livrée ÉTEINTE.
+//  clé `projektierung:modul` de la carte `read_from`, livrée ÉTEINTE.
 //  ① AUS : l'app d'avant, pour tous les profils — aucun menu, aucune route ;
 //  ② AN  : l'entrée pour les profils qui écrivent le Wochenplan, eux seuls ;
-//  ③ seule une valeur explicite allume ; éteindre rend le menu d'avant ;
+//  ③ seule la valeur "an" allume ; retirer la clé rend le menu d'avant ;
 //  ④ la coque : remplacements ligne pour ligne, la matrice n'est pas touchée ;
-//  ⑤ le groupe et l'entrée parlent les cinq langues.
+//  ⑤ la session de la coque, telle qu'elle tourne, éteinte puis allumée.
 // ============================================================
-import { describe, it, expect, afterEach, afterAll } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { ALLE_PROFILE, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, ansichtenVon, profileMitAnsicht, startAnsicht } from "../../../lib/roles.js";
-import { tt, setActiveLang } from "../../../i18n.js";
+import { ALLE_PROFILE, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, ansichtenVon, profileMitAnsicht, setSchreibRechteAktuell, startAnsicht } from "../../../lib/roles.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import {
-  MENUE_EINTRAG, MENUE_GRUPPE, PROJEKTIERUNG_ANSICHT, SCHALTER_KEY, projektierungMenue, projektierungModulAn, projektierungNav,
-  schalterAbonnieren, schalterAusKarte, schalterSetzen, schalterWert,
+  MENUE_EINTRAG, MENUE_GRUPPE, PROJEKTIERUNG_ANSICHT, SCHALTER_KEY, projektierungDarf, projektierungMenue, projektierungModulAn, projektierungNav,
 } from "../schalter.js";
 
 const lies = (...teile) => fs.readFileSync(path.resolve(process.cwd(), "src", ...teile), "utf8");
 const APP = lies("legacy", "App.jsx");
 const ROLES = lies("lib", "roles.js");
+
+/** La carte `read_from` que le navigateur a lue. */
+const karte = (k) => _readFromFuerBank(k);
+const AN = { planung: "tables", [SCHALTER_KEY]: "an" };
 
 /** Le menu peint pour un profil, comme la coque le calcule. */
 const NAVG = [["PLANUNG", [["plan", "Wochenplan", "i"]]], ["PROTOKOLL", [["verlauf", "Verlauf", "i"]]]];
@@ -33,8 +36,7 @@ function gemalt(profil) {
 }
 const hatEintrag = (nav) => nav.some(([, items]) => items.some((it) => it[0] === PROJEKTIERUNG_ANSICHT));
 
-afterEach(() => schalterSetzen(false));
-afterAll(() => setActiveLang("de"));
+afterEach(() => { karte(null); setSchreibRechteAktuell(null); });
 
 describe("① AUS : l'app d'avant, pour tous les profils", () => {
   it("livré éteint, sous la clé convenue", () => {
@@ -42,123 +44,131 @@ describe("① AUS : l'app d'avant, pour tous les profils", () => {
     expect(SCHALTER_KEY).toBe("projektierung:modul");
   });
 
-  it("chaque profil garde SA ligne de la matrice — le même tableau — et aucune entrée du module", () => {
-    expect(ALLE_PROFILE.length).toBeGreaterThanOrEqual(13);
-    for (const profil of ALLE_PROFILE) {
-      const { allow, nav } = gemalt(profil);
-      expect(allow, profil).toBe(DISPO_ALLOW[profil]);
-      expect(hatEintrag(nav), profil).toBe(false);
-      expect(nav.map((g) => g[0]), profil).not.toContain(MENUE_GRUPPE);
-    }
-  });
+  it.each([["sans carte", null], ["carte vide", {}], ["carte d'une équipe en tables, sans la clé", { planung: "tables", projekte: "tables" }]])(
+    "%s : chaque profil garde SON menu, et aucune entrée du module", (_nom, k) => {
+      karte(k);
+      expect(ALLE_PROFILE.length).toBeGreaterThanOrEqual(13);
+      for (const profil of ALLE_PROFILE) {
+        const { allow, nav } = gemalt(profil);
+        expect(allow, profil).toEqual(ansichtenVon(profil));
+        expect(allow, profil).not.toContain(PROJEKTIERUNG_ANSICHT);
+        expect(hatEintrag(nav), profil).toBe(false);
+        expect(nav.map((g) => g[0]), profil).not.toContain(MENUE_GRUPPE);
+      }
+    });
 
-  it("le menu peint n'est pas recopié : éteinte, la fonction rend ce qu'elle a reçu", () => {
+  it("éteinte, les deux fonctions rendent ce qu'elles ont reçu, sans le recopier", () => {
+    const menu = ansichtenVon("master");
+    expect(projektierungMenue(menu, "master")).toBe(menu);
     const nav = [["PLANUNG", []]];
-    expect(projektierungNav(nav, DISPO_ALLOW.master, "icon")).toBe(nav);
+    expect(projektierungNav(nav, menu, "icon")).toBe(nav);
     expect(projektierungMenue(undefined, "master")).toBeUndefined();
   });
 
   it("la vue n'est dans la matrice d'aucun profil, et n'est l'écran d'accueil de personne", () => {
     expect(profileMitAnsicht(PROJEKTIERUNG_ANSICHT)).toEqual([]);
-    for (const profil of ALLE_PROFILE) expect(startAnsicht(profil), profil).not.toBe(PROJEKTIERUNG_ANSICHT);
+    for (const profil of ALLE_PROFILE) {
+      expect(DISPO_ALLOW[profil], profil).not.toContain(PROJEKTIERUNG_ANSICHT);
+      expect(startAnsicht(profil), profil).not.toBe(PROJEKTIERUNG_ANSICHT);
+    }
   });
 });
 
 describe("② AN : l'entrée pour les bons profils seulement", () => {
   it("les profils qui écrivent le Wochenplan la voient, en dernier groupe de leur menu", () => {
-    schalterSetzen(true);
+    karte(AN);
+    expect(projektierungModulAn()).toBe(true);
     expect(DISPO_PLAN_SCHREIBT.length).toBeGreaterThan(0);
     for (const profil of DISPO_PLAN_SCHREIBT) {
       const { allow, nav } = gemalt(profil);
-      expect(allow, profil).toEqual([...DISPO_ALLOW[profil], PROJEKTIERUNG_ANSICHT]);
+      expect(allow, profil).toEqual([...ansichtenVon(profil), PROJEKTIERUNG_ANSICHT]);
       expect(nav.at(-1), profil).toEqual([MENUE_GRUPPE, [[PROJEKTIERUNG_ANSICHT, MENUE_EINTRAG, "icon"]]]);
     }
   });
 
   it("tous les autres profils gardent leur menu, inchangé — et ce qui n'est pas un profil ne voit rien", () => {
-    schalterSetzen(true);
+    karte(AN);
     const andere = ALLE_PROFILE.filter((p) => !DISPO_PLAN_SCHREIBT.includes(p));
     expect(andere.length).toBeGreaterThan(5);
     for (const profil of andere) {
       const { allow, nav } = gemalt(profil);
-      expect(allow, profil).toBe(DISPO_ALLOW[profil]);
+      expect(projektierungDarf(profil), profil).toBe(false);
+      expect(allow, profil).toEqual(ansichtenVon(profil));
       expect(hatEintrag(nav), profil).toBe(false);
     }
     expect(gemalt("mitarbeiter").allow).toEqual([]);
     expect(hatEintrag(gemalt("mitarbeiter").nav)).toBe(false);
   });
 
-  it("la matrice n'est jamais modifiée, et le menu allumé est le même tableau d'un rendu à l'autre", () => {
+  it("le droit suit la surcharge des Stammdaten : un profil qui reçoit l'écriture du plan voit le module, un profil qui la perd ne le voit plus", () => {
+    karte(AN);
+    const autre = ALLE_PROFILE.find((p) => !DISPO_PLAN_SCHREIBT.includes(p) && ansichtenVon(p).length > 0);
+    expect(hatEintrag(gemalt(autre).nav)).toBe(false);
+    setSchreibRechteAktuell({ plan: ["master", autre] });
+    expect(hatEintrag(gemalt(autre).nav)).toBe(true);
+    const perdant = DISPO_PLAN_SCHREIBT.find((p) => p !== "master");
+    expect(hatEintrag(gemalt(perdant).nav)).toBe(false);
+    expect(hatEintrag(gemalt("master").nav)).toBe(true);
+  });
+
+  it("la matrice n'est jamais modifiée, ni le menu reçu", () => {
     const avant = JSON.stringify(DISPO_ALLOW);
-    schalterSetzen(true);
-    expect(gemalt("teamleiter").allow).toBe(gemalt("teamleiter").allow);
+    karte(AN);
+    const menu = ansichtenVon("master");
+    const copie = [...menu];
+    const mit = projektierungMenue(menu, "master");
+    expect(mit).not.toBe(menu);
+    expect(menu).toEqual(copie);
+    expect(projektierungMenue(mit, "master")).toBe(mit);
     expect(JSON.stringify(DISPO_ALLOW)).toBe(avant);
-    expect(ansichtenVon("teamleiter")).toBe(DISPO_ALLOW.teamleiter);
   });
 });
 
 describe("③ la clé", () => {
-  it("la clé se lit dans la carte read_from : absente = éteint ; \"an\" = allumé ; \"tables\" et true n'allument pas", () => {
-    expect(schalterAusKarte({ planung: "tables" })).toBe(false);
-    expect(schalterAusKarte({})).toBe(false);
-    expect(schalterAusKarte(null)).toBe(false);
-    expect(schalterAusKarte({ planung: "kv", [SCHALTER_KEY]: "an" })).toBe(true);
-    // "tables" est la valeur des clés de lecture, pas celle d'un interrupteur d'écran.
-    expect(schalterAusKarte({ [SCHALTER_KEY]: "tables" })).toBe(false);
-    expect(schalterAusKarte({ [SCHALTER_KEY]: true })).toBe(false);
-    expect(schalterAusKarte({ [SCHALTER_KEY]: "kv" })).toBe(false);
-    for (const v of [undefined, null, false, true, "true", 1, {}, { an: true }, "kv", "tables", "AN", "aus"]) expect(schalterWert(v), JSON.stringify(v)).toBe(false);
-    expect(schalterWert("an")).toBe(true);
-  });
-
-  it("de la carte au menu : absente → caché, \"an\" → visible, \"tables\" → caché, true → caché", () => {
-    const menu = ansichtenVon("teamleiter");
-    const sichtbar = (karte) => { schalterSetzen(schalterAusKarte(karte)); return projektierungMenue(menu, "teamleiter").includes(PROJEKTIERUNG_ANSICHT); };
+  it("de la carte au menu : absente → caché ; \"an\" → visible ; \"tables\", true et le reste → caché", () => {
+    const sichtbar = (k) => { karte(k); return hatEintrag(gemalt("master").nav); };
     expect(sichtbar({})).toBe(false);
     expect(sichtbar({ [SCHALTER_KEY]: "an" })).toBe(true);
-    expect(sichtbar({ [SCHALTER_KEY]: "tables" })).toBe(false);
-    expect(sichtbar({ [SCHALTER_KEY]: true })).toBe(false);
+    // "tables" est la valeur des clés de lecture, pas celle d'un interrupteur d'écran.
+    for (const v of ["tables", true, "true", 1, "kv", "dual", "AN", "ein", "aus", null, {}, { an: true }]) expect(sichtbar({ [SCHALTER_KEY]: v }), JSON.stringify(v)).toBe(false);
+    expect(sichtbar({ "projektierung": "an", "projektierung:modul ": "an" })).toBe(false);
   });
 
-  it("le module lit la carte par son lecteur, et ne lit aucune ligne d'app_config à part", () => {
-    const quelle = lies("modules", "projektierung", "schalter.js");
-    expect(quelle).toMatch(/leseReadFrom\(\)/);
-    expect(quelle).toMatch(/data\/backendFlag\.js/);
-    expect(quelle).not.toMatch(/\.from\("app_config"\)/);
-    expect(quelle).not.toMatch(/supabase\.js/);
-  });
-
-  it("allumer prévient l'écran une fois ; éteindre rend le menu d'avant", () => {
-    let n = 0;
-    const ab = schalterAbonnieren(() => { n += 1; });
-    schalterSetzen(true);
-    schalterSetzen(true);
-    expect(n).toBe(1);
+  it("retirer la clé rend le menu d'avant", () => {
+    karte(AN);
     expect(hatEintrag(gemalt("master").nav)).toBe(true);
-    schalterSetzen(false);
-    expect(n).toBe(2);
-    expect(gemalt("master").allow).toBe(DISPO_ALLOW.master);
-    ab();
-    schalterSetzen(true);
-    expect(n).toBe(2);
+    karte({ planung: "tables" });
+    expect(gemalt("master").allow).toEqual(ansichtenVon("master"));
+    expect(hatEintrag(gemalt("master").nav)).toBe(false);
+  });
+
+  it("le module lit la carte par le lecteur de la maison, et ne fait aucune requête à lui", () => {
+    const quelle = lies("modules", "projektierung", "schalter.js");
+    expect(quelle).toMatch(/schalterAn\(SCHALTER_KEY\)/);
+    expect(quelle).toMatch(/data\/backendFlag\.js/);
+    expect(quelle).not.toMatch(/app_config"\)|supabase\.js|leseReadFrom|window\.storage|fetch\(/);
   });
 });
 
 describe("④ la coque", () => {
-  it("les trois appels et la route sont posés", () => {
-    // La session garde sa ligne d'autorité (`const menu=ansichtenVon(wirksam);`,
-    // gardée par le banc R06) : le module ne s'ajoute qu'à ce qu'elle REND.
+  it("les appels et la route sont posés, et les lignes d'autorité de la session restent mot pour mot", () => {
+    // La session garde ses lignes (`const menu=ansichtenVon(wirksam);`, et les
+    // deux lignes qui rendent `menu` et `ansicht`, citées par d'autres bancs) :
+    // le module ne s'ajoute qu'à ce qu'elle REND.
     expect(APP).toContain("const menu=ansichtenVon(wirksam);");
-    expect(APP).toContain("drole:wirksam,entzogen:!gueltig,menu:projektierungMenue(menu,wirksam),start,");
-    expect(APP).toContain("ansicht:ansicht&&projektierungMenue(menu,wirksam).includes(ansicht)?ansicht:start,");
+    expect(APP).toContain("    drole:wirksam,entzogen:!gueltig,menu,start,\n");
+    expect(APP).toContain("    ansicht:ansicht&&menu.includes(ansicht)?ansicht:start,\n");
+    expect(APP).toContain("  return((menu)=>({");
+    expect(APP).toContain("  }))(projektierungMenue(menu,wirksam));\n");
     expect(APP).toContain("useProjektierungSchalter();const sitzung=dispoSitzung(");
-    expect(APP).toContain("const NAV=projektierungNav(NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length),allow,I.doc);");
-    expect(APP).toContain('{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel}/>}');
+    expect(APP).toContain("const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(");
+    expect(APP).toContain(".filter(g=>g[1].length).concat(projektierungNav([],allow,I.doc));");
+    expect(APP).toContain('{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel} drole={drole} akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)}/>}');
     expect(APP).toContain('faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"))');
   });
 
-  it("loi du LAUF 4 : App.jsx n'a pas gagné une ligne", () => {
-    expect(APP.split("\n").length).toBe(22594);
+  it("le module n'est nommé dans la coque que sur ces lignes-là", () => {
+    expect(APP.split("\n").filter((z) => /rojektierung/.test(z)).length).toBe(6);
   });
 
   it("ni la matrice ni le menu statique ne nomment le module", () => {
@@ -167,11 +177,40 @@ describe("④ la coque", () => {
   });
 });
 
-describe("⑤ cinq langues", () => {
-  it.each(["fr", "en", "tr", "pl", "ro"])("%s : le groupe et l'entrée sont traduits", (sprache) => {
-    setActiveLang(sprache);
-    expect(tt(MENUE_GRUPPE)).not.toBe(MENUE_GRUPPE);
-    expect(tt(MENUE_EINTRAG)).not.toBe(MENUE_EINTRAG);
-    setActiveLang("de");
-  });
+describe("⑤ la session de la coque, telle qu'elle tourne", () => {
+  /** La coque se charge hors navigateur : les globales qu'elle touche à l'import, comme les autres bancs. */
+  async function coque() {
+    karte(null);   // la carte est tenue par le banc : aucune lecture réseau ne part
+    globalThis.window = globalThis.window || { addEventListener() {}, removeEventListener() {}, location: { href: "http://localhost/", search: "" } };
+    globalThis.document = globalThis.document || { addEventListener() {}, removeEventListener() {}, hidden: false, documentElement: { style: {}, classList: { add() {}, remove() {} } } };
+    globalThis.localStorage = globalThis.localStorage || { getItem: () => null, setItem() {}, removeItem() {}, key: () => null, length: 0 };
+    globalThis.sessionStorage = globalThis.sessionStorage || globalThis.localStorage;
+    return import("../../../legacy/App.jsx");
+  }
+
+  it("AUS : la session de chaque profil est celle d'avant, et l'écran du module retombe sur l'accueil", async () => {
+    const { dispoSitzung } = await coque();
+    for (const profil of ALLE_PROFILE) {
+      const s = dispoSitzung({ drole: profil, ansicht: PROJEKTIERUNG_ANSICHT });
+      expect(s.menu, profil).toEqual(ansichtenVon(profil));
+      expect(s.ansicht, profil).toBe(startAnsicht(profil));
+      expect(s.start, profil).toBe(startAnsicht(profil));
+    }
+  }, 120000);
+
+  it("AN : l'écran s'ouvre pour qui écrit le Wochenplan, et pour personne d'autre ; un profil retiré le perd dans le même rendu", async () => {
+    const { dispoSitzung } = await coque();
+    karte(AN);
+    for (const profil of ALLE_PROFILE) {
+      const s = dispoSitzung({ drole: profil, ansicht: PROJEKTIERUNG_ANSICHT });
+      const darf = DISPO_PLAN_SCHREIBT.includes(profil);
+      expect(s.ansicht === PROJEKTIERUNG_ANSICHT, profil).toBe(darf);
+      expect(s.menu.includes(PROJEKTIERUNG_ANSICHT), profil).toBe(darf);
+      expect(s.start, profil).toBe(startAnsicht(profil));
+    }
+    const autre = ALLE_PROFILE.find((p) => !DISPO_PLAN_SCHREIBT.includes(p));
+    const retire = dispoSitzung({ drole: "master", droleList: [autre], ansicht: PROJEKTIERUNG_ANSICHT });
+    expect(retire.entzogen).toBe(true);
+    expect(retire.ansicht).not.toBe(PROJEKTIERUNG_ANSICHT);
+  }, 120000);
 });

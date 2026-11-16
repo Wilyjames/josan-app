@@ -30,7 +30,7 @@ beforeEach(() => {
 
 describe("R07 · A3 — le cycle de vie, du depot au retrait", () => {
   it("① UN document traverse ses cinq etats, et chaque etat change ce que la maison en dit", async () => {
-    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A3-Bahnarzt", kategorie: "medizinisch", pflicht: true });
+    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-A3-G25-Untersuchung", kategorie: "medizinisch", pflicht: true }); /* restes 2 A (10.11.2026) : un homme sans fonction se lit Helfer — le décor porte donc un Pflicht NON exempté (le Bahnarzt ne le fermerait plus) */
 
     // (a) DEPOSE — valable sur le papier, mais pas encore contrôlé : il BLOQUE.
     const d = await verwaltungRepository.dokumentSpeichern({

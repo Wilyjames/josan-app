@@ -1,0 +1,38 @@
+{
+ "mutant": true,
+ "faelle": {
+  "412-hell": {
+   "felder": 6,
+   "nackt": 6,
+   "sichtbar": 6,
+   "fehler": [
+    "6 input[time] nu(s)"
+   ]
+  },
+  "412-dunkel": {
+   "felder": 6,
+   "nackt": 6,
+   "sichtbar": 6,
+   "fehler": [
+    "6 input[time] nu(s)"
+   ]
+  },
+  "1440-hell": {
+   "felder": 6,
+   "nackt": 6,
+   "sichtbar": 6,
+   "fehler": [
+    "6 input[time] nu(s)"
+   ]
+  },
+  "1440-dunkel": {
+   "felder": 6,
+   "nackt": 6,
+   "sichtbar": 6,
+   "fehler": [
+    "6 input[time] nu(s)"
+   ]
+  }
+ },
+ "rot": 4
+}

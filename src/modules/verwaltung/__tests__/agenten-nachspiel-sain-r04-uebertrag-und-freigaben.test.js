@@ -1,8 +1,9 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  R04 · REJEU DES « SAINS » — CE QUE LA LECTURE AVAIT CONCLU, LA MESURE
 //  LE REJOUE PAR LES PORTES REELLES.
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). Trois cas de R04
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Proprietaire). Trois cas de R04
 //  ont ete ecartes le 02-03.09 en LISANT le code : « scenario sans
 //  producteur », « premisse fausse », « le controle dit desormais l'inverse ».
 //  Un verdict rendu a la lecture n'est pas un verdict : chaque cas est ici
@@ -34,6 +35,11 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository } from "../repository.js";
 import { uebertragGueltig, urlaubRest, urlaubstage } from "../logic.js";
+import { vi as viHorloge, beforeAll as avantTout, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de 2026 ;
+//  sans horloge tenue il rougit dès le 01.01.2027 (rejeu daté). Même assertions, à date fixe.
+avantTout(() => { viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] }); });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -156,8 +162,8 @@ describe("R04 ③b · SAIN — le report perit le 30.03, le 1er janvier ne lui r
     await verwaltungRepository.urlaubSpeichern("P-SAIN-B", { anspruch: 24, genommen: 0, uebertrag: 5, jahr: 2026 });
     const k = await kontoImLager("P-SAIN-B");
     const rest = (iso) => urlaubRest(k, new Date(iso));
-    expect(rest("2026-03-29T23:00:00"), "la veille du terme : le report compte encore").toBe(29);
-    expect(rest("2026-03-30T00:00:00"), "son terme, a sa date — les 5 jours tombent").toBe(24);
+    expect(rest("2026-03-31T23:00:00"), "la veille du terme : le report compte encore").toBe(29);
+    expect(rest("2026-04-01T00:00:00"), "son terme, a sa date — les 5 jours tombent").toBe(24);
     expect(rest("2026-12-31T23:00:00"), "deja eteint AVANT le changement d'annee").toBe(24);
     expect(rest("2027-01-02T09:00:00"), "le 2 janvier ne retire donc RIEN de plus").toBe(24);
     // La perte est datee du 30 mars, jamais du 1er janvier : entre les deux
@@ -169,7 +175,7 @@ describe("R04 ③b · SAIN — le report perit le 30.03, le 1er janvier ne lui r
     await verwaltungRepository.urlaubSpeichern("P-SAIN-B2", { anspruch: 24, uebertrag: 5, jahr: 2027 });
     const k = await kontoImLager("P-SAIN-B2");
     expect(urlaubRest(k, new Date("2027-01-02T09:00:00")), "janvier 2027 : le report de 2027 est vivant").toBe(29);
-    expect(urlaubRest(k, new Date("2027-03-30T00:00:00")), "30.03.2027 : il tombe, et c'est la seule date").toBe(24);
+    expect(urlaubRest(k, new Date("2027-04-01T00:00:00")), "30.03.2027 : il tombe, et c'est la seule date").toBe(24);
   });
 });
 

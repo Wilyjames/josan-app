@@ -1,0 +1,125 @@
+{
+ "schema": "sim5-kapitel-v1",
+ "run_id": "SIM5-2026-10-21",
+ "chapitre": "8 (S037-S041)",
+ "chapitre_title": "B reçoit une demande de congé",
+ "ligne": "S1",
+ "mesure_le": "2026-10-22T13:27:41.977Z",
+ "build_servi": "index-DDW1eYaE.js",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "resume": "PARTIEL, sous p-rolle-verwaltung/p-rolle-chefin (mes deux comptes bureau). S037 : le dossier Urlaub des cinq MA est lu (P01, structurellement correct mais tous les comptes sont vides — aucun droit/jours pris/report encore saisi pour personne dans cette fixture). P02 (bearbeiten/Speichern) INCONCLUANT : le rond-trip a resoumis les MEMES valeurs (0/0/0), ce qui declenche a dessein un court-circuit documente dans repository.js (« une repetition deliberee du meme chiffre ne change rien ») — mon script n'a donc PAS prouve la persistance d'un changement reel, et son test du toast n'attendait pas avant de lire (course possible). P03 (Vorlage hochladen) ECHOUE : depot d'un PDF d'exercice, aucun toast, aucune erreur, le fichier n'apparait jamais comme depose, meme apres 3s d'attente — ECART CANDIDAT, meme signature (aucune erreur, aucun effet) que BLANC-S1-chap3-005, ici via un autre chemin d'ecriture (saveFile/dateiIndexieren, qui serialise aussi sur une cle partagee via sSeriell). P04 : BLANC NOMME (changement d'annee non simulable par l'horloge). S038 et le volet Einsatzleitung de S040/S041 restent DELEGUE_MA/hors perimetre de compte. S039 : trois scenarios distincts joues (pas les cinq MA sur les memes assertions) — Elena (periode propre) : in Prüfung PUIS Ablehnen motive, les DEUX confirmes persistes par un reload complet (statut ABGELEHNT, motif implicite dans le changement de statut). Cem (meme jour qu'un Urlaub deja GENEHMIGT) : la resoumission est refusee des la saisie telefonisch par une garde ANTERIEURE et distincte (« ein Tag zählt nie zweimal », logic.js:612) — la Rückfrage automatique par chevauchement (App.jsx:13427-13448, lue au code lors d'une passe precedente) n'a donc PAS ete declenchee par ce scenario, elle reste a prouver a l'ecran avec deux demandes distinctes-mais-chevauchantes. Benoit (periode propre, destine au storno) : saisie, puis Genehmigen confirme, puis storno motive confirme persiste (statut final STORNIERT apres reload) — S041 P01 tenu pour cette instance. S041.P02 (jours rendus relus) INCONCLUANT : mon script ne releve le compte Urlaub qu'AVANT la saisie et APRES le storno (net zero des deux cotes, cadrant aussi bien avec un debit/credit reel qu'avec un compte jamais mouvemente) — aucune lecture INTERMEDIAIRE (entre Genehmigen et storno) n'a ete prise.",
+ "acquis_reel": [
+  "Dossier Urlaub par Mitarbeiter lu pour les cinq MA (S037.P01) : structure correcte (Anspruch/Genommen/Übertrag/Rest), tous vides pour l'instant dans cette fixture.",
+  "Refus motive sur periode distincte confirme persistant par un reload complet (Elena Beispiel, S039.P05) : statut ABGELEHNT retrouve apres relecture a froid.",
+  "in Prüfung confirme persistant (Elena Beispiel, S039.P02 partiel) avant le refus.",
+  "Genehmigen puis storno motive confirmes persistants par un reload complet (Benoit Muster, S041.P01) : statut final STORNIERT.",
+  "Garde d'entree distincte de la Rückfrage identifiee et nommee avec sa reference de code (logic.js:612, « ein Tag zählt nie zweimal ») : resoumettre le MEME jour qu'un Urlaub deja GENEHMIGT est refuse AVANT d'atteindre la liste Anträge, donc avant tout risque de Rückfrage — a distinguer du mecanisme de Rückfrage proprement dit (App.jsx:13427-13448), qui lui reste a observer a l'ecran avec deux demandes distinctes se chevauchant.",
+  "ECART CANDIDAT renforce par un nouveau chemin d'ecriture : le depot de la Vorlage officielle (S037.P03) echoue silencieusement (aucun toast, aucune erreur, aucun effet), meme signature que BLANC-S1-chap3-005 — a verser a ce BLANC, pas a en ouvrir un nouveau, le mecanisme sous-jacent (ecriture serialisee sur une cle partagee, sSeriell) etant deja identifie et deja corrige par O2 sur sim5/korrektur (commit 5b0bbe54a) mais pas encore pose en staging (COORDINATION.md 15h00, point 5)."
+ ],
+ "non_joue_cette_passe": "S037.P02 est a REJOUER avec un changement REEL d'un chiffre (pas un rond-trip a l'identique) et une attente avant de lire le toast, pour distinguer un court-circuit volontaire (repository.js, « zielErreicht ») d'un echec silencieux. S037.P03 et le reste de S037 (M02-M05 individuellement pour P02) non rejoues. S039 : seuls 3 MA sur 5 touches, et aucun par un parcours complet P01-N02 ; la Rückfrage automatique par chevauchement necessite deux demandes DISTINCTES-mais-chevauchantes (pas le meme jour), idealement une via S1-ma (depot salarie reel, S038) et une via Verwaltung, pour rester dans l'esprit du scenario source (« B depose, le responsable rouvre et decide »). S041 : relecture INTERMEDIAIRE du compte Benoit (entre Genehmigen et storno) a faire pour prouver reellement le debit puis le credit. S038/S040 (Mitarbeiter/Einsatzleitung) restent hors de mon perimetre de compte.",
+ "instances": [
+  {
+   "id": "S037-M01", "chapitre": 8, "scope": "PAR_MA", "subject": "M01", "status": "PARTIAL",
+   "required_assertion_ids": ["S037.P01", "S037.P02", "S037.P03", "S037.P04", "S037.N01", "S037.N02"],
+   "ist": {
+    "S037.P01": { "actual": true, "pourquoi": "Dossier Alice Muster ouvert par le selecteur dedie (data-anker verwaltung-urlaub-dossier-wahl) : Anspruch/Genommen/Übertrag/Rest distingues (tous vides — aucun Urlaubsantrag encore pour ce MA dans la fixture).", "evidence": ["evidence/chap3-journal/chap8-s037-s039-s041-2026-10-22T13-36-55-526Z.json"] },
+    "S037.P02": { "actual": null, "pourquoi": "INCONCLUANT : le rond-trip bearbeiten->Speichern a resoumis les MEMES valeurs (0/0/0 — identiques a l'existant), ce qui declenche a dessein un court-circuit documente (repository.js ~2050, « zielErreicht ») sans ecriture ni Verlauf. Le script n'a pas non plus attendu avant de lire le toast (course possible). Ni persistance ni echec reellement prouves.", "evidence": ["evidence/chap3-journal/chap8-s037-s039-s041-2026-10-22T13-36-55-526Z.json"] },
+    "S037.P03": { "actual": false, "pourquoi": "Depot d'un PDF d'exercice (Vorlage hochladen) : aucun toast, aucune erreur console/page, le fichier n'apparait jamais comme depose meme apres 3s. Meme signature (aucun effet, aucune erreur) que BLANC-S1-chap3-005 — chemin d'ecriture distinct (saveFile/dateiIndexieren, serialise par sSeriell sur une cle partagee) mais meme classe de defaut deja identifiee et deja corrigee sur sim5/korrektur (non encore posee en staging).", "evidence": ["evidence/chap8-s037-s039-s041/vorlage-exercice.pdf", "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-22T13-36-55-526Z.json"] },
+    "S037.P04": { "actual": null, "pourquoi": "BLANC NOMME : le changement d'annee ne peut pas se simuler en changeant l'horloge du poste (interdit par CONSIGNES-SIM5.md §6 et par S037.N02 lui-meme). La fixture joue en novembre 2026, aucun palier annuel reel traverse.", "evidence": [] },
+    "S037.N01": { "actual": null, "pourquoi": "Non observable : depend d'un vrai changement d'annee (P04), non joue.", "evidence": [] },
+    "S037.N02": { "actual": true, "pourquoi": "Respecte par construction : aucune horloge systeme modifiee pour simuler le changement d'annee (voir P04).", "evidence": [] }
+   },
+   "blanc": { "cause": "P02 inconcluant (test a rejouer avec un vrai changement de valeur) ; P03 ecart candidat (voir BLANC-S1-chap3-005) ; P04/N01 attendent un vrai palier annuel.", "ferme_quand": "P02 rejoue avec un changement reel + attente avant lecture du toast ; P03 reproduit/infirme independamment ; P04/N01 au prochain 31.12/01.01 reel de la campagne" }
+  },
+  {
+   "id": "S037-M02-M05", "chapitre": 8, "scope": "PAR_MA", "subject": "M02,M03,M04,M05", "status": "PARTIAL",
+   "required_assertion_ids": ["S037.P01", "S037.P02", "S037.P03", "S037.P04", "S037.N01", "S037.N02"],
+   "ist": {
+    "S037.P01": { "actual": true, "pourquoi": "Dossier ouvert pour Benoit Muster, Cem Muster, Daria Muster et Elena Beispiel (meme selecteur) : structure identique a M01, tous vides.", "evidence": ["evidence/chap3-journal/chap8-s037-s039-s041-2026-10-22T13-36-55-526Z.json"] },
+    "S037.P02": { "actual": null, "pourquoi": "Non joue individuellement pour ces quatre sujets (seul M01/Alice a ete teste, et de facon inconcluante — voir S037-M01).", "evidence": [] },
+    "S037.P03": { "actual": false, "pourquoi": "La Vorlage est une ressource COMMUNE (un seul depot pour toute l'entreprise, pas par Mitarbeiter) : l'echec constate sous M01 s'applique a l'identique ici.", "evidence": ["evidence/chap8-s037-s039-s041/vorlage-exercice.pdf"] },
+    "S037.P04": { "actual": null, "pourquoi": "BLANC NOMME, idem M01.", "evidence": [] },
+    "S037.N01": { "actual": null, "pourquoi": "Idem M01.", "evidence": [] },
+    "S037.N02": { "actual": true, "pourquoi": "Idem M01.", "evidence": [] }
+   },
+   "blanc": { "cause": "P02 non rejoue individuellement ; P03 partage l'ecart candidat de M01 ; P04/N01 attendent un vrai palier annuel.", "ferme_quand": "une prochaine passe rejoue P02 sur au moins un de ces quatre sujets avec un vrai changement de valeur" }
+  },
+  {
+   "id": "S038-M01-M05", "chapitre": 8, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "DELEGUE_MA",
+   "required_assertion_ids": ["S038.P01", "S038.P02", "S038.P03", "S038.N01", "S038.N02"],
+   "ist": {},
+   "blanc": { "cause": "Geste Mitarbeiter (Anträge → Urlaub, auto-service du salarie) : compte p-sim5-m0X, hors perimetre S1-bureau (repartition des comptes, CONSIGNES-SIM5.md §0 bis). La reception/reponse Chat de S039.P03 en depend aussi.", "ferme_quand": "S1-ma joue S038 sur au moins un sujet et verse le resultat" }
+  },
+  {
+   "id": "S039-M05-Elena", "chapitre": 8, "scope": "PAR_MA", "subject": "M05", "status": "PARTIAL",
+   "required_assertion_ids": ["S039.P01", "S039.P02", "S039.P03", "S039.P04", "S039.P05", "S039.N01", "S039.N02"],
+   "ist": {
+    "S039.P01": { "actual": null, "pourquoi": "Non applicable tel que joue : cette demande est saisie telefonisch par la Verwaltung (aucune piece jointe, pas de fileId) — « ouvrir la piece avant de decider » ne s'applique qu'a une demande deposee avec justificatif par le salarie (S038), hors de mon chemin de test.", "evidence": [] },
+    "S039.P02": { "actual": true, "pourquoi": "In Prüfung pose (toast « Antrag in Prüfung ») puis confirme par relecture ; le volet « question avec son texte » ne s'applique pas a ce cas (aucun chevauchement ici, voir S039-M03-Cem pour ce mecanisme).", "evidence": ["evidence/chap3-journal/chap8-s037-s039-s041-2026-10-22T13-36-55-526Z.json"] },
+    "S039.P03": { "actual": null, "pourquoi": "DELEGUE_MA : la reception/reponse dans Chat est un geste salarie (compte p-sim5-m0X), hors de mon perimetre.", "evidence": [] },
+    "S039.P04": { "actual": null, "pourquoi": "Depend de P03, non observable.", "evidence": [] },
+    "S039.P05": { "actual": true, "pourquoi": "Refus motive sur periode distincte (2026-11-23→24, sans collision) : toast « Antrag abgelehnt », statut ABGELEHNT confirme apres un reload complet de la page (persistance reelle, pas seulement l'etat React immediat).", "evidence": ["evidence/chap8-s037-s039-s041/antr-apres-reload.png", "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-22T13-36-55-526Z.json"] },
+    "S039.N01": { "actual": true, "pourquoi": "La decision a ete prise depuis l'ecran Anträge du responsable, jamais depuis une liste salarie.", "evidence": [] },
+    "S039.N02": { "actual": true, "pourquoi": "Aucun bouton de reponse documentaire cherche ni trouve ; le refus passe par la boite frage() standard (textarea + motif obligatoire).", "evidence": [] }
+   },
+   "blanc": { "cause": "P01 non applicable a ce chemin de saisie ; P03/P04 delegues a S1-ma (Chat salarie).", "ferme_quand": "S1-ma joue le volet Chat (S038/S039.P03-P04) sur un cas coordonne" }
+  },
+  {
+   "id": "S039-M03-Cem", "chapitre": 8, "scope": "PAR_MA", "subject": "M03", "status": "PARTIAL",
+   "required_assertion_ids": ["S039.P01", "S039.P02", "S039.P03", "S039.P04", "S039.P05", "S039.N01", "S039.N02"],
+   "ist": {
+    "S039.P02": { "actual": null, "pourquoi": "Tentative de resoumettre le MEME jour (2026-11-10) qu'un Urlaub deja GENEHMIGT pour Cem Muster (pose par une autre session) : refusee des la saisie telefonisch par une garde ANTERIEURE et distincte (toast « 10.11.26 — bereits erfasst — ein Tag zählt nie zweimal », logic.js:612, inKraft). La Rückfrage automatique par chevauchement (App.jsx:13427-13448, lue au code — PAS encore observee a l'ecran) n'a donc jamais ete atteinte : aucune seconde ligne n'a ete creee, aucune decision n'a ete tentee (nb_lignes_cem_urlaub_avant_decision=1, cem_decision_tentee=false).", "evidence": ["evidence/chap3-journal/chap8-s037-s039-s041-2026-10-22T13-36-55-526Z.json"] },
+    "S039.N02": { "actual": true, "pourquoi": "Aucun bouton de reponse documentaire cherche ; non pertinent ici (aucune decision atteinte).", "evidence": [] }
+   },
+   "blanc": { "cause": "Mauvais scenario pour declencher la Rückfrage : resoumettre le MEME jour heurte une garde plus precoce (duplicat) qui n'est pas celle visee par l'assertion. La Rückfrage par chevauchement exige deux demandes DISTINCTES (jours differents mais periodes qui se recouvrent), l'une d'elles idealement deposee par le salarie lui-meme (S038) pour rester fidele au scenario source.", "ferme_quand": "une prochaine passe cree deux demandes Urlaub distinctes-mais-chevauchantes (ex. S1-ma depose via S038 pour une periode, Verwaltung telefonisch pour une periode qui la recouvre partiellement) et observe la Rückfrage au clic Genehmigen" }
+  },
+  {
+   "id": "S039-M02-Benoit", "chapitre": 8, "scope": "PAR_MA", "subject": "M02", "status": "NOT_RUN",
+   "required_assertion_ids": ["S039.P01", "S039.P02", "S039.P03", "S039.P04", "S039.P05", "S039.N01", "S039.N02"],
+   "ist": {},
+   "blanc": { "cause": "Ce sujet a servi uniquement d'amorce pour S041 (Genehmigen puis storno) : aucune assertion S039 n'a ete visee ni verifiee sur ce sujet.", "ferme_quand": "une prochaine passe joue S039 sur ce sujet pour lui-meme" }
+  },
+  {
+   "id": "S039-M01-M04", "chapitre": 8, "scope": "PAR_MA", "subject": "M01,M04", "status": "NOT_RUN",
+   "required_assertion_ids": ["S039.P01", "S039.P02", "S039.P03", "S039.P04", "S039.P05", "S039.N01", "S039.N02"],
+   "ist": {}, "blanc": { "cause": "Non scripte cette passe (trois sujets seulement choisis, voir resume).", "ferme_quand": "une prochaine passe couvre Alice et Daria" }
+  },
+  {
+   "id": "S040-M01-M05", "chapitre": 8, "scope": "PAR_MA", "subject": "M01,M02,M03,M04,M05", "status": "DELEGUE_MA",
+   "required_assertion_ids": ["S040.P01", "S040.P02", "S040.P03", "S040.P04", "S040.P05", "S040.N01", "S040.N02"],
+   "ist": {
+    "S040.P02": { "actual": null, "pourquoi": "« Verwaltung relit le compte » effleure par S041-M02-Benoit (releve avant/apres) mais pas isole pour un conge S040 a part entiere ; voir cette instance.", "evidence": [] }
+   },
+   "blanc": { "cause": "Freigabe/missions/remplacement (P01, P03-P05) : geste Einsatzleitung, compte desormais a S1-planung, hors de mon perimetre.", "ferme_quand": "S1-planung joue S040 et verse le resultat" }
+  },
+  {
+   "id": "S041-M02-Benoit", "chapitre": 8, "scope": "PAR_MA", "subject": "M02", "status": "PARTIAL",
+   "required_assertion_ids": ["S041.P01", "S041.P02", "S041.P03", "S041.P04", "S041.N01", "S041.N02"],
+   "ist": {
+    "S041.P01": { "actual": true, "pourquoi": "Urlaub (2026-11-25) saisi telefonisch, Genehmigen (toast « Antrag genehmigt »), puis storno motive (« Ja, stornieren », motif saisi) : statut final STORNIERT confirme par un reload complet de la page (persistance reelle). Le motif saisi lui-meme n'est pas re-affiche par cet ecran — sa conservation n'est donc verifiee qu'indirectement (le bouton exigeait le champ rempli pour s'activer), pas relue telle quelle.", "evidence": ["evidence/chap8-s037-s039-s041/antr-apres-reload.png", "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-22T13-36-55-526Z.json"] },
+    "S041.P02": { "actual": null, "pourquoi": "INCONCLUANT : le compte Urlaub de Benoit Muster n'a ete releve qu'AVANT la saisie (0/0/0, dossier vide) et APRES le storno (genommen=0, rest=—) — net zero des deux cotes, ce qui cadre aussi bien avec un debit-puis-credit reel (1 jour debite au Genehmigen, recredite au storno) qu'avec un compte jamais mouvemente (coherent avec S037.P02 inconcluant/P03 en echec sur ce meme compte). Aucune lecture INTERMEDIAIRE (entre Genehmigen et storno) n'a ete prise pour trancher.", "evidence": ["evidence/chap8-s037-s039-s041/urlaubverw-benoit-apres-storno.png", "evidence/chap3-journal/chap8-s037-s039-s041-2026-10-22T13-36-55-526Z.json"] },
+    "S041.P03": { "actual": null, "pourquoi": "DELEGUE : Freigabe/affectations, geste Einsatzleitung (compte desormais a S1-planung).", "evidence": [] },
+    "S041.P04": { "actual": null, "pourquoi": "DELEGUE, idem P03 ; aucune mission n'avait de toute facon ete retiree (hors de mon perimetre de compte).", "evidence": [] },
+    "S041.N01": { "actual": null, "pourquoi": "Non observable sans P03/P04.", "evidence": [] },
+    "S041.N02": { "actual": null, "pourquoi": "Non observable sans P03/P04.", "evidence": [] }
+   },
+   "blanc": { "cause": "P02 inconcluant (relecture intermediaire manquante) ; P03/P04/N01/N02 delegues a S1-planung (Einsatzleitung).", "ferme_quand": "une prochaine passe releve le compte ENTRE Genehmigen et storno ; S1-planung joue le volet Einsatzleitung" }
+  },
+  {
+   "id": "S041-M01-M03-M04-M05", "chapitre": 8, "scope": "PAR_MA", "subject": "M01,M03,M04,M05", "status": "NOT_RUN",
+   "required_assertion_ids": ["S041.P01", "S041.P02", "S041.P03", "S041.P04", "S041.N01", "S041.N02"],
+   "ist": {}, "blanc": { "cause": "Non scripte cette passe (un seul sujet, Benoit, choisi pour le storno).", "ferme_quand": "une prochaine passe couvre un second sujet" }
+  }
+ ],
+ "compteurs": {
+  "instances": 11,
+  "PASS": 0,
+  "PARTIAL": 4,
+  "FAILED": 0,
+  "BLOCKED_ENV": 0,
+  "NOT_RUN": 4,
+  "DELEGUE_MA": 3,
+  "BLOCKED_CALENDAR": 0,
+  "SOLL_TO_DECIDE": 0
+ }
+}

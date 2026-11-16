@@ -1,0 +1,16 @@
+{
+  "familie": "tor-verwaltungRepository-schulungSpeichern",
+  "schirm": "schulungen",
+  "braucht": ["mitarbeiterId", "thema", "von", "bis", "bezahlt"],
+  "toren": ["verwaltungRepository.schulungSpeichern"],
+  "schritte": [
+    { "klick": "section.sec:has(.sec-t:has-text(\"AUSBILDUNG & SCHULUNGEN\")) .sec-h button:has-text(\"Schulung\")" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"AUSBILDUNG & SCHULUNGEN\")) .fp-form label:has-text(\"Thema\") input", "wert": "$eingabe.thema" },
+    { "waehle": "section.sec:has(.sec-t:has-text(\"AUSBILDUNG & SCHULUNGEN\")) .fp-form label:has-text(\"Mitarbeiter (leer = alle)\")", "wert": "$eingabe.mitarbeiterId" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"AUSBILDUNG & SCHULUNGEN\")) .fp-form label:has-text(\"Von\") input", "wert": "$eingabe.von" },
+    { "fuelle": "section.sec:has(.sec-t:has-text(\"AUSBILDUNG & SCHULUNGEN\")) .fp-form label:has-text(\"Bis\") input", "wert": "$eingabe.bis" },
+    { "waehle": "section.sec:has(.sec-t:has-text(\"AUSBILDUNG & SCHULUNGEN\")) .fp-form label:has-text(\"Bezahlt?\")", "wert": "$eingabe.bezahlt" },
+    { "klick": "section.sec:has(.sec-t:has-text(\"AUSBILDUNG & SCHULUNGEN\")) .kf-lt-akt button.btn-prim:has-text(\"Speichern\")" }
+  ],
+  "anmerkung": "Lu dans le bundle déployé 1b043f71b, src/modules/verwaltung/components/VerwaltungBereich.jsx (SchulungenTab). Porte : speichern :1519-1522 → vw.schulungSpeichern({...form, kosten: zahl(form.kosten), clientRequestId}). Section .sec-t « AUSBILDUNG & SCHULUNGEN » :1563 ; bouton « ＋ Schulung » sans ancre dans .sec-h :1568-1569 (rendu si !form && !wacheFehler) ; formulaire .fp-form :1587-1631 : Thema input :1588-1589, Mitarbeiter JosanWahl :1590-1594 (option value=m.id → wert=$eingabe.mitarbeiterId), Von DatumFeld :1595-1596, Bis DatumFeld :1597-1598 (le champ voisin SchulungOrtFeld.jsx:26 « Ort (optional) » ne contient ni « Von » ni « Bis »), Bezahlt? JosanWahl offen/bezahlt :1624-1628 ; btn-prim « Speichern » :1635 dans .kf-lt-akt. L'ancre déclarée par les gestes, verwaltung-schulung-anlegen, est posée sur chaque LIGNE de la liste (<tr data-anker data-id={s.id}> :1669), pas sur la saisie : non utilisée. DOUTE : l'écran CRÉE une Schulung (id frappé par la porte, eingabe.id non saisissable) ; la variante gf|veraltet (même id, bezahlt=bezahlt, kosten 0) correspond au bouton « als bezahlt markieren » de la ligne (:1683, porte schulungSpeichern({...s, bezahlt:\"bezahlt\"})) et, jouée par ces pas, créerait une seconde Schulung."
+}

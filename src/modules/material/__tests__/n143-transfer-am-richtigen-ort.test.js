@@ -1,15 +1,15 @@
 // ============================================================
 //  14.08 · DÉFAUT n°143 — LE TRANSFERT ÉTAIT ENFERMÉ DANS UN RAPPORT.
 //
-//  Relevé par Wilfrid après le TEST 42 : « c'est une faute, pourquoi c'est à
+//  Relevé par Proprietaire après le TEST 42 : « c'est une faute, pourquoi c'est à
 //  Bericht ? »
 //
 //  Le seul geste qui déplace physiquement du matériel d'un chantier à l'autre
-//  vivait sous « BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung) » —
+//  vivait sous « Bericht je Baustelle (für Teamleitung & Geschäftsführung) » —
 //  un écran de LECTURE destiné à la direction — sous un « ⇄ » de deux pixels,
 //  sans libellé, collé à une puce de comptage (`P-TEST40-KEGEL: 4⇄`).
 //
-//  LA PREUVE QUE C'ÉTAIT UNE FAUTE : Wilfrid lui-même, qui a conçu l'app,
+//  LA PREUVE QUE C'ÉTAIT UNE FAUTE : Proprietaire lui-même, qui a conçu l'app,
 //  cherchait l'Umbuchung dans « Bedarf aus der Historie ». Et moi, avec le
 //  code sous les yeux, j'ai d'abord conclu qu'aucun bouton n'existait —
 //  `grep umbuch` ne rend rien, la fonction s'appelle `transferBuchen`. Quand

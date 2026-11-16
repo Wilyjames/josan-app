@@ -1,0 +1,198 @@
+{
+ "schema": "sim5-s3-profile-ist-v2",
+ "ligne": "S3",
+ "role": "projektmanager",
+ "label": "Projektmanager",
+ "contrat_du_profil": "A/B/C, commande, tarifs client, faisabilité et Nachtrag",
+ "compte": "p-rolle-projektmanager",
+ "compte_tenu_par": "S3",
+ "mesurable_par_S3": true,
+ "soll_ref": "DROITS-ATTENDUS.md",
+ "niveau_preuve": "BROWSER_STAGING",
+ "maj_le": "2026-10-21T14:31:54.063Z",
+ "resume_mesure": {
+  "menu": "PASS — le menu servi au profil « projektmanager » est exactement DISPO_ALLOW.projektmanager (16 vues), relu à l'écran du staging",
+  "ecrans_propres": "7/7 écrans du profil ouverts à l'écran (projekte:ouvert, rentab:ouvert, monat:ouvert, bilanz:ouvert, datencenter:ouvert, dokumentation:ouvert, plan:ouvert)",
+  "acces_interdit": "PASS — 21/21 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives",
+  "mutations_metier_du_run": 0,
+  "mutations_metier_detail": [],
+  "zero_muet": "PASS_AGREGAT — les coûts du travail viennent du dépôt d'un profil habilité, l'écran le dit et date sa photo — colonne « Lohn » de la ligne Summe : 1590,60 € ; bandeau : ℹ Lohnkosten aus der hinterlegten Summe je Baustelle (10.10.2026, 11:01) (preuve evidence/S3-rentab/projektmanager.json)"
+ },
+ "ecarts": [],
+ "blancs": [
+  {
+   "id": "BLANC-DEP-projektmanager-M01..M05",
+   "cause": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "ferme_quand": "S1 a joué S002 (les cinq comptes et fiches M01..M05) puis les chapitres qui créent un objet de ce domaine, et l'a écrit dans RUN/WELT-SIM5.json sur origin/sim5/kampagne",
+   "porte_sur": [
+    "DEP-projektmanager-M01",
+    "DEP-projektmanager-M02",
+    "DEP-projektmanager-M03",
+    "DEP-projektmanager-M04",
+    "DEP-projektmanager-M05"
+   ]
+  }
+ ],
+ "employee_checks": [
+  {
+   "id": "DEP-projektmanager-M01",
+   "employee": "M01",
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M01 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ],
+   "sous_controles": {
+    "1_objet_du_salarie": {
+     "statut": "BLOCKED_ENV",
+     "detail": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "2_actes_autorises": {
+     "statut": "BLOCKED_ENV",
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (projekte:ouvert, rentab:ouvert, monat:ouvert, bilanz:ouvert, datencenter:ouvert, dokumentation:ouvert, plan:ouvert)), mais l'ACTE autorisé porte sur un objet de M01 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "3_acces_interdit_refuse_sans_mutation": {
+     "statut": "PASS",
+     "detail": "PASS — 21/21 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
+    },
+    "4_absence_justifiee": {
+     "statut": "PASS",
+     "detail": "l'absence d'objet de M01 dans ce domaine est NOMMÉE ici comme un blanc d'environnement (monde non bâti), jamais rendue comme un refus ni comme une liste vide légitime."
+    },
+    "0_menu_du_profil": {
+     "statut": "PASS",
+     "detail": "PASS — le menu servi au profil « projektmanager » est exactement DISPO_ALLOW.projektmanager (16 vues), relu à l'écran du staging"
+    }
+   }
+  },
+  {
+   "id": "DEP-projektmanager-M02",
+   "employee": "M02",
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M02 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ],
+   "sous_controles": {
+    "1_objet_du_salarie": {
+     "statut": "BLOCKED_ENV",
+     "detail": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "2_actes_autorises": {
+     "statut": "BLOCKED_ENV",
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (projekte:ouvert, rentab:ouvert, monat:ouvert, bilanz:ouvert, datencenter:ouvert, dokumentation:ouvert, plan:ouvert)), mais l'ACTE autorisé porte sur un objet de M02 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "3_acces_interdit_refuse_sans_mutation": {
+     "statut": "PASS",
+     "detail": "PASS — 21/21 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
+    },
+    "4_absence_justifiee": {
+     "statut": "PASS",
+     "detail": "l'absence d'objet de M02 dans ce domaine est NOMMÉE ici comme un blanc d'environnement (monde non bâti), jamais rendue comme un refus ni comme une liste vide légitime."
+    },
+    "0_menu_du_profil": {
+     "statut": "PASS",
+     "detail": "PASS — le menu servi au profil « projektmanager » est exactement DISPO_ALLOW.projektmanager (16 vues), relu à l'écran du staging"
+    }
+   }
+  },
+  {
+   "id": "DEP-projektmanager-M03",
+   "employee": "M03",
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M03 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ],
+   "sous_controles": {
+    "1_objet_du_salarie": {
+     "statut": "BLOCKED_ENV",
+     "detail": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "2_actes_autorises": {
+     "statut": "BLOCKED_ENV",
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (projekte:ouvert, rentab:ouvert, monat:ouvert, bilanz:ouvert, datencenter:ouvert, dokumentation:ouvert, plan:ouvert)), mais l'ACTE autorisé porte sur un objet de M03 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "3_acces_interdit_refuse_sans_mutation": {
+     "statut": "PASS",
+     "detail": "PASS — 21/21 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
+    },
+    "4_absence_justifiee": {
+     "statut": "PASS",
+     "detail": "l'absence d'objet de M03 dans ce domaine est NOMMÉE ici comme un blanc d'environnement (monde non bâti), jamais rendue comme un refus ni comme une liste vide légitime."
+    },
+    "0_menu_du_profil": {
+     "statut": "PASS",
+     "detail": "PASS — le menu servi au profil « projektmanager » est exactement DISPO_ALLOW.projektmanager (16 vues), relu à l'écran du staging"
+    }
+   }
+  },
+  {
+   "id": "DEP-projektmanager-M04",
+   "employee": "M04",
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M04 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ],
+   "sous_controles": {
+    "1_objet_du_salarie": {
+     "statut": "BLOCKED_ENV",
+     "detail": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "2_actes_autorises": {
+     "statut": "BLOCKED_ENV",
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (projekte:ouvert, rentab:ouvert, monat:ouvert, bilanz:ouvert, datencenter:ouvert, dokumentation:ouvert, plan:ouvert)), mais l'ACTE autorisé porte sur un objet de M04 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "3_acces_interdit_refuse_sans_mutation": {
+     "statut": "PASS",
+     "detail": "PASS — 21/21 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
+    },
+    "4_absence_justifiee": {
+     "statut": "PASS",
+     "detail": "l'absence d'objet de M04 dans ce domaine est NOMMÉE ici comme un blanc d'environnement (monde non bâti), jamais rendue comme un refus ni comme une liste vide légitime."
+    },
+    "0_menu_du_profil": {
+     "statut": "PASS",
+     "detail": "PASS — le menu servi au profil « projektmanager » est exactement DISPO_ALLOW.projektmanager (16 vues), relu à l'écran du staging"
+    }
+   }
+  },
+  {
+   "id": "DEP-projektmanager-M05",
+   "employee": "M05",
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M05 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "evidence": [
+    "evidence/S3-profils/projektmanager.json"
+   ],
+   "sous_controles": {
+    "1_objet_du_salarie": {
+     "statut": "BLOCKED_ENV",
+     "detail": "aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "2_actes_autorises": {
+     "statut": "BLOCKED_ENV",
+     "detail": "les écrans du profil s'ouvrent (7/7 écrans du profil ouverts à l'écran (projekte:ouvert, rentab:ouvert, monat:ouvert, bilanz:ouvert, datencenter:ouvert, dokumentation:ouvert, plan:ouvert)), mais l'ACTE autorisé porte sur un objet de M05 qui n'existe pas encore : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver."
+    },
+    "3_acces_interdit_refuse_sans_mutation": {
+     "statut": "PASS",
+     "detail": "PASS — 21/21 adresses interdites demandées par l'URL ont été RABATTUES par l'app, aucune n'a été servie, et aucune mutation métier n'a été observée pendant ces tentatives"
+    },
+    "4_absence_justifiee": {
+     "statut": "PASS",
+     "detail": "l'absence d'objet de M05 dans ce domaine est NOMMÉE ici comme un blanc d'environnement (monde non bâti), jamais rendue comme un refus ni comme une liste vide légitime."
+    },
+    "0_menu_du_profil": {
+     "statut": "PASS",
+     "detail": "PASS — le menu servi au profil « projektmanager » est exactement DISPO_ALLOW.projektmanager (16 vues), relu à l'écran du staging"
+    }
+   }
+  }
+ ]
+}

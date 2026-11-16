@@ -29,8 +29,8 @@
 //  LA FACE SERVEUR SE JOUERA À L'ÉCRAN, en phase D/F du LAUF 4, contre le
 //  staging : ce banc ne prétend pas la remplacer, et il le dit.
 //
-//  CE BANC JOUE LE CONSTAT, IL NE LE RÉPARE PAS. Décision de Wilfrid du
-//  12.10.2026 : une migration appartient à Wilfrid, et toucher celle-ci
+//  CE BANC JOUE LE CONSTAT, IL NE LE RÉPARE PAS. Décision de Proprietaire du
+//  12.10.2026 : une migration appartient à Proprietaire, et toucher celle-ci
 //  change ce que l'app refuse sur de l'argent. Traité après le LAUF 4.
 //
 //  CLAUSE 546 — LA LIGNE D'AUJOURD'HUI. Le constat cite la ligne 411 : c'est
@@ -52,7 +52,7 @@ const S = await import("../../lib/storage.js");
 S.setDemo(true);
 const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/abschluss/repository.js");
-const { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY } = await import("../../modules/ln/rechnungRepository.js");
+const { rechnungRepository } = await import("../../modules/ln/rechnungRepository.js");
 
 const SQL = readFileSync(new URL(
   "../../../supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql", import.meta.url), "utf8");
@@ -75,7 +75,7 @@ const KORPER = (() => {
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 // ------------------------------------------------------------
@@ -140,26 +140,36 @@ describe("② n°467 · le serveur garde quatre choses, et pas le mois", () => {
 // ------------------------------------------------------------
 //  ③ LA PORTE CLIENT, JOUÉE — L'AUTRE MOITIÉ DE L'ÉCART
 // ------------------------------------------------------------
-describe("③ n°467 · le chemin KV, lui, refuse le mois clos", () => {
-  it("zeitraumZuordnen refuse une période qui commence dans le mois clos, avec son motif", async () => {
+// 28.10.2026 · EXT-05b — CLAUSE ADAPTÉE, datée. Inhaber-Entscheid du
+// 28.10.2026 (Koordinator PR #6) : « Eine Rechnung darf auch einem
+// abgeschlossenen Lohnmonat zugeordnet werden, denn die Rechnung ändert keinen
+// Lohn. Der Vorgang wird im Verlauf vermerkt. » Le chemin KV ne refuse donc
+// plus le mois clos : il ACCEPTE, comme la fonction serveur, et il NOTE le
+// mois. L'écart de classe C se ferme dans le sens de la décision — les deux
+// portes répondent la même chose. (La fonction serveur n'est appelée par
+// aucun module de l'app : le Vermerk vit sur le seul chemin joué.)
+// Avant : `rejects.toThrow(/Monat 2026-11 ist geschlossen/)`, sidecar vide.
+describe("③ n°467 · le chemin KV accepte le mois clos, comme le serveur — et il le note", () => {
+  it("zeitraumZuordnen écrit une période qui commence dans le mois clos, avec le Vermerk", async () => {
     await S.sSet(ABSCHLUSS_KEY, { [MONAT_ZU]: { monat: MONAT_ZU, status: "geschlossen",
-      von: "Wilfrid", ts: "2026-12-03T17:00:00.000Z" } });
+      von: "Proprietaire", ts: "2026-12-03T17:00:00.000Z" } });
     expect(await abschlussRepository.istGeschlossen(MONAT_ZU)).toBe(true);
-    await expect(rechnungRepository.zeitraumZuordnen({
+    const { zuordnung } = await rechnungRepository.zeitraumZuordnen({
       keys: [KASTEN_NOV], nr: NR, betrag: 4800,
       von: "2026-11-05", bis: "2026-11-30", akteur: "LN-Management",
       baustellen: ["B01 Mainz"],
-    })).rejects.toThrow(/Monat 2026-11 ist geschlossen/);
-    expect(Object.keys(await S.sGet(RECHNUNG_ZUORDNUNG_KEY, {}))).toHaveLength(0);
+    });
+    expect(zuordnung[KASTEN_NOV]).toMatchObject({ nr: NR, bestaetigt: true, nach_abschluss: [MONAT_ZU] });
   });
 
-  it("TÉMOIN CONTRAIRE : mois ouvert, la même porte écrit — le refus vient bien de la clôture", async () => {
+  it("TÉMOIN CONTRAIRE : mois ouvert, la même porte écrit — sans Vermerk", async () => {
     const { zuordnung } = await rechnungRepository.zeitraumZuordnen({
       keys: [KASTEN_NOV], nr: NR, betrag: 4800,
       von: "2026-11-05", bis: "2026-11-30", akteur: "LN-Management",
       baustellen: ["B01 Mainz"],
     });
     expect(zuordnung[KASTEN_NOV].nr).toBe(NR);
+    expect(zuordnung[KASTEN_NOV].nach_abschluss).toBeUndefined();
   });
 });
 

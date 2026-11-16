@@ -5,8 +5,8 @@
 //  le Bereich Sakra s'affiche EN PLUS et lit/écrit la même clé au
 //  format v1 (rétrocompatibilité stricte).
 // ============================================================
-export { default as SakraLnBereich } from "./components/SakraLnBereich.jsx";
-export { default as LnManagementView } from "./components/LnManagementView.jsx";
+// 26.10.2026 · P20 : SakraLnBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
+// 26.10.2026 · P20 : LnManagementView non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 export { default as RechnungAbgleich } from "./components/RechnungAbgleich.jsx";
 export { default as SakraKanal } from "./components/SakraKanal.jsx";
 // 29.09.2026 · update 5 — l'écran n°6 de la section 5 du concept. Il s'AJOUTE,

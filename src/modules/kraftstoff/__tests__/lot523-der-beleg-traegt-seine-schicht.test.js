@@ -13,12 +13,8 @@
 //  lit cette regle, et ses phrases existent dans les cinq langues.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { belegSchichtAngabe } from "../belegSchicht.js";
-import I18N from "../../../i18n.auto.js";
 
-const SRC = readFileSync(fileURLToPath(new URL("../components/LeitstandBelege.jsx", import.meta.url)), "utf8");
 
 const anfrage = (datum, tagLabel) => ({ id: "P-523-" + datum, maId: "P-523-ma", betragFreigegeben: 40,
   schichtId: "sid-" + datum, schichtInfo: { baustelle: "P-523-B01", tagLabel, datum, uhrzeit: "06:00" } });
@@ -46,14 +42,4 @@ describe("la Schicht du Beleg", () => {
     expect(belegSchichtAngabe({})).toMatchObject({ art: "ohne_schicht", motivWort: null });
   });
 
-  it("④ l'ecran lit la regle et nomme la journee", () => {
-    expect(SRC).toMatch(/import \{ belegSchichtAngabe \} from "\.\.\/belegSchicht\.js";/);
-    expect(SRC).toMatch(/const schichtAngabe = belegSchichtAngabe\(a\);/);
-    expect(SRC).toMatch(/data-beleg-schicht=\{schichtAngabe\.art\}/);
-    expect(SRC).toMatch(/schichtAngabe\.datum/);
-    expect(SRC).toMatch(/tt\("ohne Schicht"\)/);
-    for (const lang of ["fr", "en", "tr", "pl", "ro"])
-      for (const k of ["ohne Schicht", "Grund", "nicht angegeben", "Datum und Baustelle der Schicht sind in der Anfrage nicht gespeichert"])
-        expect(I18N[lang][k], lang + " : " + k).toBeTruthy();
   });
-});

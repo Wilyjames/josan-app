@@ -93,7 +93,7 @@ describe("R22 · A11/A6 — le rapprochement ÉCONOMIQUE des doublons est atteig
     expect(g[0].grund).toBe("gleicher Lieferant und gleiche Belegnummer");
     // Le groupe NOMME l'argent en jeu — c'est ce qui décide qu'on regarde.
     expect(g[0].betragCt).toBe(482050);
-    expect(g[0].text).toContain("4820,50");
+    expect(g[0].text).toContain("4.820,50");   // AUD-D17-301 (04.11.2026) : point de milliers de-DE
   });
 
   it("A6 · sans numéro de pièce, le rapprochement retombe sur le niveau ③ — même partie, même montant, même jour", () => {

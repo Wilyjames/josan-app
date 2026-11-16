@@ -18,7 +18,7 @@
 //  (« Woche vorschlagen »), et il est jeté dès que la semaine affichée change,
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
 import { tt } from "../../../i18n.js";
 import { wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
@@ -39,10 +39,14 @@ import { relaisVorschlagen, relaisAlsAuftrag } from "../../../lib/assistent/staf
 import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
 import { satzAbholen } from "../../../lib/planung/satzPost.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
+import { zwillingBlaseLesen } from "../zwillingBlase.js";
+import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
+// M1.ba-02 · F-BA02-01 : la Sollbesetzung manquante entre dans « Zu tun » (même règle que le rouge du plan).
+import { sollLueckenDerWoche, abgelehnteDerWoche } from "../sollZuTun.js";
 
 /** Ce que la phrase n'a pas dit, en mots. Des clés que `tt()` traduit. */
 const SATZ_FEHLT = {
-  baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche",
+  baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche", tag_widerspruch: "ein Datum, das zum Wochentag passt",
   uhrzeit: "die Uhrzeit (von … bis …)", posten: "mindestens eine Funktion",
 };
 
@@ -59,6 +63,9 @@ const isoAus = (week, d) => { try { return isoDay(dayDate(week.monday, d)); } ca
 export default function PlanungsPanel({
   week = null, ctxFuer = null, gewichte = null, stammdaten = null, tuerKontext = null,
   sprache = "de", nurLesen = false,
+  // F-BA02-02 (M1.ba-02) : le statut de confirmation de chaque Schicht
+  // (`useBestaetigung(week).statusVon` chez l'hôte). Absent : rien ne change.
+  statusVon = null,
   onUebernehmen = null, onZuruecknehmen = null,
   // Lot G : l'hôte ouvre sa saisie groupée des adresses. Sans ce fil, la file
   // se LIT et ne propose pas de geste : un bouton sans porte serait un geste mort.
@@ -73,7 +80,7 @@ export default function PlanungsPanel({
   // Wortlaut 455, lot F : ce que l'onglet Einstellungen lit et les portes
   // qu'il peut ouvrir. `null` : l'onglet dit ce qu'il ne lit pas.
   einstellungen = null,
-  //  16.10.2026, ordre de Wilfrid — LE ZWILLING : la grille appelle la porte
+  //  16.10.2026, ordre de Proprietaire — LE ZWILLING : la grille appelle la porte
   //  que ce panneau enregistre ici ({ bi, d|null, baustelle }). Meme brouillon,
   //  perimetre d une Baustelle ou d un jour d un Kasten ; rien ne s ecrit
   //  sans le oui. Un ref et pas un etat : l ordre est un GESTE, il se
@@ -86,8 +93,23 @@ export default function PlanungsPanel({
   // <DispoFalten> la lit, sur l'élément ; le panneau n'en fait rien.
   telefon = false,
 }) {
-  const [reiter, setReiter] = useState("zutun");
-  const [entwurf, setEntwurf] = useState(null);       // { tag, r } : le brouillon et la semaine qui l'a vu naître
+  //  06.11.2026 · ORDRE DE PROPRIETAIRE (hotfix) — « le Zwilling ne s'arrête QUE
+  //  quand on désactive la fonction ». Le panneau qui se remonte (retour d'un
+  //  autre écran, rechargement) RETROUVE le brouillon d'un Zwilling encore
+  //  actif sur cette semaine (zwillingBlase.js), au lieu de repartir vide.
+  const zwillingStart = () => {
+    const bl = zwillingBlaseLesen();
+    if (!bl || !week || bl.tag !== week.tag || typeof ctxFuer !== "function" || !Array.isArray(bl.kaesten) || !bl.kaesten.length) return null;
+    const bi = bl.kaesten[0];
+    const baustelle = ((((week.blocks || [])[bi]) || {}).titles || []).find(Boolean) || "";
+    const umfang = bl.d != null
+      ? { art: "schicht", tage: [bl.d], kaesten: [bi], d: bl.d, baustelle }
+      : { art: "baustelle", kaesten: bl.kaesten, baustelle };
+    return { tag: week.tag, umfang,
+      r: wochenVorschlag({ week, ctxFuer, gewichte, tage: umfang.tage || null, kaesten: umfang.kaesten || null }) };
+  };
+  const [entwurf, setEntwurf] = useState(zwillingStart);       // { tag, r } : le brouillon et la semaine qui l'a vu naître
+  const [reiter, setReiter] = useState(() => (entwurf ? "vorschlag" : "zutun"));
   const [stand, setStand] = useState({});             // par ligne : { name } posé, ou { abgelehnt:true }
   // Lot E : le remplaçant proposé pour une affectation, par ligne. Calculé au
   // clic ; jeté avec la semaine, comme le brouillon.
@@ -110,21 +132,31 @@ export default function PlanungsPanel({
   const wochenTag = week ? week.tag : null;
 
   // « Zu tun » se lit sur la semaine affichée : il suit chaque écriture.
-  const liste = useMemo(
-    () => zuTun({ week, stammdaten, tuerKontext, t: tt }),
-    [week, stammdaten, tuerKontext],
+  const medTakt = medizinStand(); const liste = useMemo(   // B2 tour 2 : la réponse du serveur (planbar_medizinisch) refait la liste
+    () => { void medTakt; const l = zuTun({ week, stammdaten, tuerKontext, t: tt });
+      // F-BA02-02 : la Schicht refusée attend son remplaçant ; une ligne déjà
+      // nommée par la porte (même bi|pi|d) n'est pas comptée deux fois.
+      const ab = l.gemessen ? abgelehnteDerWoche(week, statusVon, tt) : [];
+      if (!ab.length) return l;
+      const schon = new Set(l.punkte.map((x) => `${x.bi}|${x.pi}|${x.d}`));
+      const punkte = [...l.punkte, ...ab.filter((x) => !schon.has(`${x.bi}|${x.pi}|${x.d}`))]
+        .sort((a, b) => (a.d - b.d) || (a.bi - b.bi) || (a.pi - b.pi));
+      return { ...l, punkte, zahl: { ...(l.zahl || {}), tuer: punkte.filter((x) => x.art === ZU_TUN.TUER).length } }; },
+    [week, stammdaten, tuerKontext, medTakt, statusVon],
   );
+  // F-BA02-01 : sans elle, « 3 × 100 SI » avec un seul SI disait « nichts offen ».
+  const sollLuecken = useMemo(() => sollLueckenDerWoche(week), [week]);
 
   // Un brouillon né pour une autre semaine ne se montre pas.
   const r = entwurf && entwurf.tag === wochenTag ? entwurf.r : null;
 
   // Le même brouillon, sur la semaine, un jour, une Schicht ou une ligne.
   // `umfang` : { art:"woche"|"tag"|"schicht"|"baustelle", tage?, kaesten?, d?, baustelle? }.
-  const vorschlagen = (umfang = { art: "woche" }) => {
+  const vorschlagen = async (umfang = { art: "woche" }) => {   // B2 tour 2 ⑦ : sans les pièces médicales, on attend le oui / non du serveur (« wird geprüft »), puis on juge
     setStand({});
-    const u = umfang && umfang.art ? umfang : { art: "woche" };
-    setEntwurf({ tag: wochenTag, umfang: u,
-      r: wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null }) });
+    const u = umfang && umfang.art ? umfang : { art: "woche" }; const bauen = () => wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null });
+    if (medizinVerdeckt()) { setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: true }); setReiter("vorschlag"); setTiroir(true); } let fertig; try { fertig = await medizinVorab(bauen); } catch (e) { console.warn("[planung] vorschlag", e); setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: false, fehler: true }); return; } setEntwurf({ tag: wochenTag, umfang: u,   // revue 11.11 : un calcul qui lève ne laisse plus « wird geprüft » à l'écran
+      r: fertig });
     setReiter("vorschlag");
     setTiroir(true);
   };
@@ -141,7 +173,7 @@ export default function PlanungsPanel({
     const L = week ? zeilenBilden(week).find((x) => x.kaesten.some((k) => k.bi === bi)) : null;
     return L ? L.kaesten.map((k) => k.bi) : [bi];
   };
-  //  16.10.2026 · ORDRE DE WILFRID — LE ZWILLING DU KASTEN. Le bouton vit sur
+  //  16.10.2026 · ORDRE DE PROPRIETAIRE — LE ZWILLING DU KASTEN. Le bouton vit sur
   //  la ligne et sur la carte du jour (WochenboardGrid) ; la grille appelle la
   //  porte enregistrée ici, et c'est le MÊME brouillon que « Woche
   //  vorschlagen », sur le périmètre demandé : les autres chantiers ne sont
@@ -201,12 +233,19 @@ export default function PlanungsPanel({
   // lignes reprises serait celui des clics, pas celui des ecritures.
   const alleUebernehmen = async () => { for (const z of offeneZeilen) await uebernehmen(z, z.vorschlag); };
 
-  const zahlZuTun = liste.gemessen ? liste.punkte.length : null;
+  //  M1.ba-02 · 12.11 (33a) — UNE SEULE SOURCE DE COMPTE. Depuis L-REFUS-7 (F-BA02-01b),
+  //  `offenePosten` porte lui-même un poste virtuel PAR PLACE de Sollbesetzung manquante
+  //  (`soll_ohne_zeile`). Un manque déjà porté là ne se compte plus une seconde fois ici ; la
+  //  liste « Laut Sollbesetzung » reste affichée, pour information. Sans ces postes (base
+  //  sans L-REFUS-7), le manque compte comme avant.
+  const sollUngedeckt = sollLuecken.filter((l) => !liste.punkte.some((p) => p && p.bi === l.bi && p.d === l.d
+    && (p.virtuell || p.grund === "soll_ohne_zeile" || p.offenGrund === "soll_ohne_zeile")));
+  const zahlZuTun = liste.gemessen ? liste.punkte.length + sollUngedeckt.length : null;
 
   // ---- lot E : « Ersatz vorschlagen », là où le conflit se voit ----
   const ersatzZeilen = ersatz.tag === wochenTag ? ersatz.zeilen : {};
-  const ersatzSuchen = (p) => {
-    const e = ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p });
+  const ersatzSuchen = async (p) => {   // B2 tour 2 ⑦ : la porte juge après le oui / non du serveur
+    let e; try { e = await medizinVorab(() => ersatzVorschlag({ week, ctxFuer, gewichte, punkt: p })); } catch (err) { console.warn("[planung] ersatz", err); e = { gemessen: false }; }   // revue 11.11 : l'échec se dit (« ließ sich nicht berechnen »)
     setErsatz((alt) => ({ tag: wochenTag, zeilen: { ...(alt.tag === wochenTag ? alt.zeilen : null), [schluessel(p)]: e } }));
   };
   const ersetzen = async (p, name) => {
@@ -249,16 +288,17 @@ export default function PlanungsPanel({
   const relaisSchicken = async (g) => {
     if (!ein || !ein.relais || laeuftRelais) return;
     const { frage, fakten } = relaisFrage(g, wochenTag);
-    const v = relaisVorschlagen(null, { profil: ein.relais.profil, refus: { code: "kein_recht" }, ansicht: g.ansicht, frage, fakten });
+    const v = relaisVorschlagen(null, { profil: ein.relais.profil, konto: ein.relais.kontoId, refus: { code: "kein_recht" }, ansicht: g.ansicht, frage, fakten });   // 477-7.3 : la réponse au compte qui demande (L-REFUS-8)
     if (!v || !v.meldung) { setRelaisStand((s0) => ({ ...s0, [g.wer]: { ok: false, text: tt(v ? v.text : "Niemand kann das übernehmen.") } })); return; }
     setLaeuftRelais(true);
     try {
       const lauf = await auftragAusfuehren(relaisAlsAuftrag(v), { akteur: ein.relais.akteur, tueren: ein.relais.tueren, speicher: null, frage });
+      if (lauf.ok) relaisStellen(v.meldung);   // SMART CH4 (12.11) : la question rangée pour la Lage du profil cible (AUS : aucun appel)
       const gef = (lauf.bericht || []).find((b) => b.refus) || null;
       setRelaisStand((s0) => ({ ...s0, [g.wer]: lauf.ok
         ? { ok: true, text: `${tt("Gesendet an")}: ${(v.anLabel || []).map((x) => tt(x)).join(", ")}` }
         : { ok: false, text: tt((lauf.refus && lauf.refus.text) || (gef && gef.refus && gef.refus.text) || "Die Tür hat den Schritt abgelehnt.") } }));
-    } finally { setLaeuftRelais(false); }
+    } catch (e) { setRelaisStand((s0) => ({ ...s0, [g.wer]: { ok: false, text: tt((e && e.message) || "Die Tür hat den Schritt abgelehnt.") } })); } finally { setLaeuftRelais(false); }   // revue 11.11 : un relais qui lève le dit
   };
 
   // ---- lot G : les adresses qui manquent, comme une file ----
@@ -280,7 +320,7 @@ export default function PlanungsPanel({
         /* Wortlaut 474 : au téléphone, une ligne de la rangée (titre en petite
            capitale, compte à droite, chevron) ; elle ouvre le tiroir. */
         <header className="pa2-kopf">
-          <button type="button" className="pa2-btn pa2-griff dispo-falte-kopf" data-anker="planung.tiroir-oeffnen"
+          <button type="button" className="pa2-btn pa2-griff dispo-falte-kopf" data-anker="planung.tiroir-oeffnen" data-tut-tipp=""
             aria-expanded={tiroir} onClick={() => setTiroir(true)}>
             <span className="dispo-falte-titel">{tt("Planungsassistent")}</span>
             {zahlZuTun ? <span className="pa2-zahl dispo-falte-zahl">{zahlZuTun}</span> : null}
@@ -361,7 +401,7 @@ export default function PlanungsPanel({
       {reiter === "zutun" ? (
         <div className="pa2-liste" data-anker="planung.zutun">
           {!liste.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
-            : !liste.punkte.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
+            : !liste.punkte.length ? (sollLuecken.length ? null : <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>)
               : (() => {
                 const g = zuTunGruppieren(liste.punkte, { offenArt: ZU_TUN.OFFEN, filter: zuTunFilter });
                 // Wortlaut 490 (08.10.2026) : « par defaut tous les menus du
@@ -473,6 +513,21 @@ export default function PlanungsPanel({
                   })}
                 </>);
               })()}
+          {/* F-BA02-01 (M1.ba-02) — Wortlaut 374/375 : la fonction requise qui
+              manque se dit ici comme dans le plan. Le Vorschlag ne pose que dans
+              une ligne existante : la phrase dit le geste qui le rend possible. */}
+          {liste.gemessen && sollLuecken.length ? (
+            <section className="pa2-frei" data-anker="planung.zutun-soll">
+              <b>{tt("Laut Sollbesetzung fehlen noch Personen")}</b>
+              {sollLuecken.map((l) => (
+                <div key={l.bi + "|" + l.d + "|" + l.funktion} className="pa2-zeile">
+                  <span className="pa2-tag">{tagText(l.datum, sprache)}</span>
+                  <span className="pa2-was"><b>{l.baustelle || tt("ohne Titel")}</b> · {l.funktion} · {l.fehlt} {l.fehlt === 1 ? tt("fehlt") : tt("fehlen")}</span>
+                </div>
+              ))}
+              <span className="pa2-leer">{tt("Lege im Plan eine Zeile mit dieser Funktion an – dann schlägt der Assistent jemanden vor.")}</span>
+            </section>
+          ) : null}
           {liste.gemessen && !liste.tuerGemessen
             ? <p className="pa2-hinweis">{tt("Die Planungsregeln wurden hier nicht gelesen; gezeigt werden nur die offenen Posten.")}</p> : null}
           {/* §6.2 — la Schicht annulée libère ses hommes : ils sont nommés, et
@@ -517,7 +572,7 @@ export default function PlanungsPanel({
             </div>
           ) : null}
           {r && umfang ? <p className="pa2-hinweis" data-anker="planung.vorschlag-umfang">{tt("Vorschlag für")}: {umfangText(umfang)}</p> : null}
-          {!r ? <p className="pa2-stumm">{tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
+          {!r ? <p className="pa2-stumm">{entwurf && entwurf.prueft && entwurf.tag === wochenTag ? tt("Pflichtnachweise werden geprüft …") : entwurf && entwurf.fehler && entwurf.tag === wochenTag ? tt("Der Vorschlag ließ sich nicht berechnen.") : tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
             : !r.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
               : !r.zeilen.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
                 : (<>

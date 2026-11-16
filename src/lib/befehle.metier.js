@@ -27,8 +27,8 @@
 //  déclare, il ne se devine pas.
 // ============================================================
 import { befehlDefinieren, OHNE } from "./befehle.js";
-import { clean } from "./format.js";
-import { durchfuehrungRepository, korrekturKontext } from "../modules/durchfuehrung/repository.js";
+import { clean } from "./format.js"; import { rechtOderStandard } from "./rechteSpeicher.js";   // K3-FIX-BEISEITE 29.10 : Nachtrag genehmigen/ablehnen = nachtrag.entscheiden (RLS)
+import { durchfuehrungRepository, korrekturKontext } from "../modules/durchfuehrung/repository.js"; import { schalterAn } from "../data/backendFlag.js";   // FAUTE-A2-partiels-26 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 import { fahrgemeinschaftenRepository } from "../modules/fahrgemeinschaft/repository.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 import { materialRepository } from "../modules/material/repository.js";
@@ -71,7 +71,7 @@ export const schichtAendern = befehlDefinieren("schichtAendern", {
 export const durchfuehrungAbschliessen = befehlDefinieren("durchfuehrungAbschliessen", {
   bereich: "durchfuehrung",
   titel: "Durchführung feststellen",
-  rechte: ({ drole }, rechte) => rechte.fehler("durchfuehrung", drole),
+  rechte: ({ drole, overrides }, rechte) => rechte.fehler("durchfuehrung", drole, durchfuehrungUeberschreibungAn() ? overrides : undefined),   // FAUTE-A2-partiels-26 : sous EIN, les surcharges (Stammdaten › Schreibrechte) comme l'écran
   // §5.2 — le mois clos exige un motif ; la règle vit dans le repository
   // (elle doit tenir quel que soit l'appelant), on la consulte ici pour
   // refuser AVANT d'écrire plutôt qu'après.
@@ -221,8 +221,8 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
       return rechte.fehler("nachtrag_entscheiden", drole);
     return rechte.fehler("nachtrag", drole);
   },
-  pruefen: ({ nachtrag, status, drole, notiz }, ) => {
-    if (!nachtrag || !nachtrag.id) return "Nachtrag fehlt";
+  pruefen: async ({ nachtrag: schirm, status, drole, notiz, rechnungNr, mengenGenehmigt }, ) => { if (status === "genehmigt" && mengenGenehmigt != null && (typeof mengenGenehmigt !== "object" || Object.values(mengenGenehmigt).some((m) => !(Number(String(m).replace(",", ".")) >= 0)))) return "Menge genehmigt: eine Zahl ≥ 0";   // T51 W3 (M1.ba-15) : la Menge accordée, transmise à la porte (absente = la Menge demandée, E4)
+    if (!schirm || !schirm.id) return "Nachtrag fehlt"; let lager = []; try { lager = await projekteRepository.nachtraege(); } catch { /* illisible : l'écran, comme avant */ } const nachtrag = (Array.isArray(lager) && lager.find((x) => x && x.id === schirm.id)) || schirm;   // audit 11.11 (L5) : le pas se juge sur le statut du MAGASIN (celui que l'écriture jugera), pas sur celui d'un écran resté ouvert
     // ============================================================
     //  13.08 · DÉFAUT n°115 — UN REFUS SANS MOTIF.
     //
@@ -237,22 +237,27 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     //  producteur — le pendant exact des « valeurs sans consommateur » que
     //  ce test final trouve partout.
     //
-    //  Décision du 09.08, Wilfrid : « un refus exige son motif ». Elle vit
+    //  Décision du 09.08, Proprietaire : « un refus exige son motif ». Elle vit
     //  ICI, dans la commande, et pas seulement dans le formulaire : un
     //  garde-fou que l'écran est seul à tenir n'en est pas un (S-098).
     // ============================================================
-    if (status === "abgelehnt" && !String(notiz || "").trim())
-      return "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
-    return nachtragUebergangFehler(nachtrag.status, status,
-      { istGf: ["master", "chefin"].includes(drole) });
+    if ((status === "abgelehnt" || status === "storniert") && !String(notiz || "").trim())   // AUD-D14-005 (04.11.2026) : un storno porte son motif, comme un refus
+      return status === "storniert" ? "Eine Stornierung braucht ihren Grund — er steht im Verlauf des Nachtrags" : "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
+    const weg = nachtragUebergangFehler(nachtrag.status, status,
+      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]),
+        betrag: nachtrag.betrag != null ? nachtrag.betrag : 0, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
+    if (weg) return weg;
+    if (status === "abgerechnet" && nachtrag.status !== "abgerechnet" && !String(rechnungNr || "").trim())   // audit 10.11 (ln M4) : « abgerechnet » nomme sa facture
+      return "Rechnungs-Nr. angeben — ein abgerechneter Nachtrag nennt seine Rechnung";
+    return null;
   },
-  schreiben: ({ nachtrag, status, akteur, notiz, drole }) =>
+  schreiben: ({ nachtrag, status, akteur, notiz, drole, rechnungNr, mengenGenehmigt }) =>
     projekteRepository.nachtragStatus(nachtrag.id, status, akteur, notiz || "",
-      { istGf: ["master", "chefin"].includes(drole) }),
+      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]), rechnungNr: rechnungNr || "", ...(mengenGenehmigt ? { mengenGenehmigt } : {}) }),   // T51 W3
   // §9.3 : « Erlös seulement si genehmigt » — l'impact le dit à voix haute.
-  auswirkungen: ({ status, nachtrag }) => [
+  auswirkungen: ({ status, nachtrag, mengenGenehmigt }) => [
     { was: "erloes",
-      betrag: status === "genehmigt" || status === "abgerechnet" ? (+nachtrag.betrag || 0) : 0,
+      betrag: status === "genehmigt" || status === "abgerechnet" ? (status === "genehmigt" && mengenGenehmigt && typeof mengenGenehmigt === "object" && Array.isArray(nachtrag.positionen) && nachtrag.positionen.length ? Math.round(nachtrag.positionen.reduce((s, p) => s + (Number(p && p.preis) || 0) * (Number(String(mengenGenehmigt[String((p && p.nr) ?? "").trim()] ?? 0).replace(",", ".")) || 0), 0) * 100) / 100 : (+nachtrag.betrag || 0)) : 0,   // T51 W3 : Σ preis × Menge genehmigt quand des Mengen sont données
       text: status === "genehmigt" || status === "abgerechnet"
         ? "Der Betrag zählt jetzt als Erlös"
         : "Solange der Kunde nicht zugestimmt hat, ist das eine Forderung — kein Erlös" },
@@ -304,11 +309,17 @@ export const kostenZuordnen = befehlDefinieren("kostenZuordnen", {
   // règle vit dans `lib/lohn.js#lohnMonatSperrtKosten`.
   schreiben: ({ kostenId, status, baustelle, akteur, datum, drole, kategorie }) =>
     statistikRepository.zuordnungSetzen({ kostenId, status, baustelle, akteur, datum, drole, kategorie }),
-  auswirkungen: ({ baustelle }) => [
-    { was: "rentabilitaet", baustelle: baustelle || null,
-      text: baustelle ? `Die Rentabilität von ${baustelle} ändert sich`
-        : "Die Position verlässt die Rentabilität dieser Baustelle" },
-  ],
+  // 04.11.2026 · AUD-D17-003 — « Vorschlag annehmen » ne transporte que
+  // kostenId/status : sans Baustelle, le message disait « verlässt die
+  // Rentabilität » alors que la position Y ENTRAIT (simulation s.185). La
+  // Baustelle du Vorschlag voyage désormais (`vorschlagBaustelle`) ; seul un
+  // refus (pauschal) ou un Vorschlag sans chantier fait quitter la position.
+  auswirkungen: ({ baustelle, status, vorschlagBaustelle }) => {
+    const ziel = baustelle || (status !== "abgelehnt" ? vorschlagBaustelle : null) || null;
+    return [{ was: "rentabilitaet", baustelle: ziel,
+      text: ziel ? `Die Rentabilität von ${ziel} ändert sich`
+        : "Die Position verlässt die Rentabilität dieser Baustelle" }];
+  },
   verlauf: OHNE("écrit par le repository, avec l'affectation avant/après"),
   meldungen: OHNE("aucune : une affectation de coût n'attend personne"),
   invalidieren: () => [["statistik"]],
@@ -361,4 +372,4 @@ export const fahrgemeinschaftAblehnen = befehlDefinieren("fahrgemeinschaftAblehn
   verlauf: OHNE("écrit par le repository, avec le motif"),
   meldungen: OHNE("aucune : personne n'attendait ce covoiturage"),
   invalidieren: () => [["fahrgemeinschaft"]],
-});
+}); export const BEFEHL_UEBERSCHREIBUNGEN_SCHALTER = "durchfuehrung.befehl_ueberschreibungen"; export function durchfuehrungUeberschreibungAn() { try { return schalterAn(BEFEHL_UEBERSCHREIBUNGEN_SCHALTER); } catch { return false; } }   // FAUTE-A2-partiels-26 : interrupteur (fiche docs/schalter/) — ajouté sur la dernière ligne, les numéros de ce fichier sont cités

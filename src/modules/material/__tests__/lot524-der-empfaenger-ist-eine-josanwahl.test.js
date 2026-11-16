@@ -24,7 +24,7 @@ describe("Empfaenger als JosanWahl", () => {
   });
 
   it("② meme valeur, meme gestionnaire, meme classe, entree vide qui demande", () => {
-    expect(SRC).toMatch(/<JosanWahl className="inp" value=\{empfaenger\} onChange=\{\(e\) => setEmpfaenger\(e\.target\.value\)\}>\s*<option value="">\{tt\("Empfänger wählen"\)\}…<\/option>/);
+    expect(SRC).toMatch(/<JosanWahl className="inp"(?: data-anker="[^"]+")? value=\{empfaenger\} onChange=\{\(e\) => setEmpfaenger\(e\.target\.value\)\}>\s*<option value="">\{tt\("Empfänger wählen"\)\}…<\/option>/);
   });
 
   it("③ les en-tetes de groupe sont gesperrt et ne portent aucun nom", () => {

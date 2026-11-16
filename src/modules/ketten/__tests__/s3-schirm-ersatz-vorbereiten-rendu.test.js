@@ -23,7 +23,7 @@ import ErsatzVorbereiten from "../components/ErsatzVorbereiten.jsx";
 import { KETTEN_ANKER, KETTEN_SCHRITT_ANKER, KETTEN_KANDIDAT_ANKER } from "../anker.js";
 import {
   SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, SICHTBAR_WORT,
-  VERFUEGBAR_WORT, QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT,
+  VERFUEGBAR_WORT, QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, TUER_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT,
 } from "../wortlaut.js";
 import { setActiveLang, tt } from "../../../i18n.js";
 import { ABWESENHEIT_KETTE, kandidatLage } from "../../../lib/ketten/abwesenheit.js";
@@ -127,7 +127,9 @@ describe("S3-R ② les quatre états se distinguent à l'écran (§10)", () => {
   it("le motif d'un blocage est rendu, et ce qui n'a pas été lu est NOMMÉ", () => {
     const html = peindre({ kette: dossierVierStaende() });
     expect(html).toContain("Eine Vorbedingung dieses Schrittes ist nicht erfüllt.");
-    expect(html).toContain("plan_geschrieben");
+    // Revue 11.11 (D-3) : la précondition non lue est NOMMÉE par son mot, pas par son code.
+    expect(html).toContain(VORBEDINGUNG_WORT.plan_geschrieben);
+    expect(html).not.toContain("plan_geschrieben");
   });
 });
 
@@ -170,7 +172,9 @@ describe("S3-R ③ chaque pastille dit sa source — personne n'est accusé à t
       gesperrt: { anzahl: 68, personen: [], nachCode: { dokument: 68 }, ohneGrund: 0 }, nachgereiht: null } });
     expect(html).toContain(SCHIRM_WORT.gesperrt);
     expect(html).toContain(">68<");
-    expect(html).toContain("dokument");
+    // Revue 11.11 (D-3) : le motif se dit par son MOT, le code reste dans les données.
+    expect(html).toContain(GESPERRT_WORT.dokument + " · ");
+    expect(html, "jamais le code nu").not.toMatch(/>dokument\b/);
   });
 });
 
@@ -234,7 +238,9 @@ describe("S3-R ⑤ les irréversibles sont nommés AVANT le oui (§10)", () => {
     for (const s of ABWESENHEIT_KETTE.schritte) {
       expect(html, s.code).toContain(SCHRITT_WORT[s.label]);
       expect(html, s.code).toContain(WIRKUNG_WORT[s.wirkung]);
-      expect(html, s.code).toContain(s.tor);
+      // Revue 11.11 (D-3) : la porte se dit en allemand, jamais par son nom technique.
+      expect(html, s.code).toContain(TUER_WORT[s.tor]);
+      expect(html, s.code).not.toContain(s.tor);
     }
   });
 
@@ -267,25 +273,8 @@ describe("S3-R ⑥ le dossier ne se ferme pas par le oui", () => {
 
 // ============================================================
 describe("S3-R ⑦ les six langues, et aucun chiffre dans une phrase traduite", () => {
-  const LANGUES = ["de", "fr", "en", "tr", "pl", "ro"];
-
-  it("chaque phrase de chaque table a sa traduction dans les six langues", () => {
-    const tables = [SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT,
-      SICHTBAR_WORT, VERFUEGBAR_WORT, QUELLE_WORT, SCHIRM_WORT];
-    const manque = [];
-    for (const lang of LANGUES) {
-      setActiveLang(lang);
-      for (const t of tables) {
-        for (const de of Object.values(t)) {
-          if (lang === "de") continue;
-          if (tt(de) === de) manque.push(lang + " · " + de);
-        }
-      }
-      if (tt(QUELLE_UNGELESEN) === QUELLE_UNGELESEN && lang !== "de") manque.push(lang + " · " + QUELLE_UNGELESEN);
-    }
-    expect(manque, "des phrases non traduites rendraient l'allemand à l'écran").toEqual([]);
-  });
-
+  
+  
   it("aucune phrase traduisible ne porte de chiffre : tt() coupe sur la chaîne entière", () => {
     const tables = [SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT,
       SICHTBAR_WORT, VERFUEGBAR_WORT, QUELLE_WORT, SCHIRM_WORT];

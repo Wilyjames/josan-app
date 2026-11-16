@@ -54,7 +54,7 @@ import { FARBEN, FIRMA, LOGO_GOLD, rgb, exJetzt } from "../export/brand.js";
 import { ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, normDokument } from "./objekt.js";
 // 08.10.2026 · Wortlaut 451 : la Checkliste et la Baustellenkontrolle sortent sur
 // l'original seul, sans feuille annexe, et jamais sur la feuille de la maison.
-import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js";
+import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js"; import { winAnsiSchuetzen } from "../export/winansi.js";
 
 // Toutes les mesures en points (unité jsPDF « pt »), A4 = 595 × 842.
 export const RAND = 38;
@@ -212,6 +212,67 @@ function hoeheErsteKastenZeile(doc, zeilen, labelMax) {
   return Math.max(umbruch(doc, txt(z.label), labelMax, FS.wert).length, 1) * ZEILE + 6;
 }
 
+/**  l-revue-b (11.11.2026) — LA MESURE D'UNE LIGNE DE TABLE, EN UN SEUL
+ *  ENDROIT. Elle vivait dans la boucle, et la réservation de place qui
+ *  précède la table n'y avait donc pas accès : elle réservait une constante.
+ *  La recopier aurait mis deux exemplaires de la règle des cellules (la case
+ *  à cocher, la cellule « frei », la ligne vide, la graisse de `hervorheben`,
+ *  l'atténuation d'`entfaellt`) dans le même fichier — « deux copies d'une
+ *  règle finissent par différer ». Elle est donc UNE fonction, appelée deux
+ *  fois : une fois pour réserver, une fois pour poser.
+ *
+ *  Les débordements sont RENDUS, jamais poussés : la passe de réservation les
+ *  jette, la passe qui pose les garde. Sinon la même cellule serait signalée
+ *  deux fois.
+ *
+ *  @returns {{zellen: object[], hoehe: number, ueberlaeufe: object[]}}
+ */
+function tabellenZeileMessen(doc, spalten, breiten, r) {
+  const ueber = [];
+    const ganzLeer = !!(r && typeof r === "object" && r.leer);
+    const freiFelder = r && typeof r === "object" && Array.isArray(r.frei) ? r.frei.map(txt) : null;
+    const zellen = spalten.map((c, i) => {
+      // 29.09.2026 · UPDATE 3 — LA COLONNE « OK » EST UNE COLONNE DE CASES.
+      // La Checkliste D3 porte 29 lignes de contrôle et une case par ligne.
+      // Sans cette porte, la cellule vide se lisait comme une valeur
+      // manquante et le moteur imprimait « zu ergänzen » 29 fois — un
+      // manque annoncé là où le gabarit demande un carré vide que SEUL un
+      // humain remplit, à la main, hors de l'application. La case ne porte
+      // donc aucun texte, ne déborde jamais, et rien ne la coche.
+      if (txt(c.art) === "kasten") {
+        return { text: "", zeilen: [""], ausrichtung: "left", unbekannt: false, kasten: true };
+      }
+      const v = r && typeof r === "object" ? r[txt(c.feld)] : null;
+      // La troisième case, expliquée juste au-dessus : blanche, sans trait,
+      // et surtout sans « zu ergänzen ». Une LIGNE vide garde tout de même
+      // ce qu'elle porte vraiment — le formulaire InfraGO numérote ses dix
+      // rangs, et la ligne de séparation garde son numéro.
+      if (txt(c.art) === "frei"
+        || (freiFelder && freiFelder.includes(txt(c.feld)))
+        || (ganzLeer && (v == null || v === ""))) {
+        return { text: "", zeilen: [""], ausrichtung: txt(c.ausrichtung) || "left", unbekannt: false };
+      }
+      const s = v == null || v === "" ? ZU_ERGAENZEN_TEXT : String(v);
+      const max = breiten[i] - 8;
+      // 29.09.2026 · Wortlaut 246 — CE QUE LE PLAN APPORTE SE MET EN AVANT.
+      // Une colonne (`hervorheben: true`) ou une cellule nommée par sa ligne
+      // (`hervorheben: ["angabe"]`) s'imprime en gras — mais jamais un
+      // « zu ergänzen » : un manque mis en gras se lirait comme un fait. Une
+      // ligne qui tombe (`entfaellt`) s'imprime atténuée, et jamais en gras.
+      // La mesure prend la graisse réelle : un mot gras est plus large, et
+      // un débordement mesuré en maigre serait un débordement caché.
+      const gedaempft = !!(r && r.entfaellt === true);
+      const fett = !gedaempft && s !== ZU_ERGAENZEN_TEXT && (c.hervorheben === true
+        || (!!r && Array.isArray(r.hervorheben) && r.hervorheben.includes(txt(c.feld))));
+      const wortW = laengstesWort(doc, s, FS.wert, fett);
+      if (wortW > max) ueber.push({ ort: "tabelle", feld: txt(c.feld), label: txt(c.label), text: s, breite: wortW, maxBreite: max });
+      return { text: s, zeilen: umbruch(doc, s, max, FS.wert, fett), ausrichtung: txt(c.ausrichtung) || "left", unbekannt: s === ZU_ERGAENZEN_TEXT, fett, gedaempft };
+    });
+
+  const hoehe = Math.max(...zellen.map((z) => z.zeilen.length), 1) * ZEILE + 5;
+  return { zellen, hoehe, ueberlaeufe: ueber };
+}
+
 export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
   const G = normGabarit(gabarit);
   const D = normDokument(dokument);
@@ -221,7 +282,7 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
   const querformat = opt.querformat == null ? !!G.querformat : !!opt.querformat;
 
   const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ orientation: querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  const doc = winAnsiSchuetzen(new jsPDF({ orientation: querformat ? "landscape" : "portrait", unit: "pt", format: "a4" })); // R34 : WinAnsi
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
   const inhaltW = W - 2 * RAND;
@@ -352,19 +413,57 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
       y += 6;
     } else if (art === "tabelle") {
       const titelH = a.titel ? 20 : 0;
-      platz(titelH + 30);
-      if (a.titel) { bloecke.push({ art: "abschnittTitel", seite, y, titel: txt(a.titel) }); y += titelH; }
+      // ------------------------------------------------------------
+      //  l-revue-b (11.11.2026) — LE TITRE D'UNE TABLE RESTAIT SEUL EN BAS DE
+      //  PAGE. C'est le défaut S054-7, réparé pour les champs
+      //  (`hoeheErstesFeld`) et pour les cases (`hoeheErsteKastenZeile`), mais
+      //  resté entier dans cette branche-ci : la place réservée avant le titre
+      //  était la constante `30`, et non la hauteur RÉELLE de l'élément qui le
+      //  suit — son en-tête de colonnes.
+      //
+      //  Un en-tête vaut `lignes × 11 + 6` : 17 pt sur une ligne, mais 39 pt
+      //  sur trois et 61 pt sur cinq, ce que quinze colonnes atteignent sans
+      //  peine (la matrice FWD en porte quinze). Dès que `20 + kopfH` dépasse
+      //  les 50 pt réservés, il existe une fenêtre de `kopfH - 30` points où
+      //  le titre tient sur la page et son en-tête non : le titre reste seul
+      //  en bas, la table commence à la page suivante.
+      //
+      //  MESURÉ (gabarit de 15 colonnes, un rang) : paysage, 60 champs avant
+      //  la table — titre « DIE TABELLE » seul en bas de la page 2 (y=511,0),
+      //  en-tête page 3, kopfH=39, et ZÉRO débordement signalé ; portrait,
+      //  43 et 44 champs — même rupture, kopfH=61.
+      //
+      //  L'en-tête est donc mesuré AVANT la réservation, et la réservation le
+      //  porte. Rien d'autre ne bouge : les lignes de la table se mesurent où
+      //  elles se mesuraient.
+      // ------------------------------------------------------------
       const spalten = (a.spalten || []).filter(Boolean);
       const gesamtGewicht = spalten.reduce((s, c) => s + (Number(c.gewicht) > 0 ? Number(c.gewicht) : 1), 0) || 1;
       const breiten = spalten.map((c) => inhaltW * ((Number(c.gewicht) > 0 ? Number(c.gewicht) : 1) / gesamtGewicht));
+      const kopfZeilen = spalten.map((c, i) => umbruch(doc, txt(c.label), breiten[i] - 8, FS.feld, true));
+      const kopfH = Math.max(...kopfZeilen.map((z) => z.length), 1) * ZEILE + 6;
       // Les lignes viennent de `dok.tabellen[<clé>]` — `null` (jamais alimenté)
       // et `[]` (alimenté, rien dedans) ne disent pas la même chose, et le PDF
       // ne les confond pas : l'un s'imprime « zu ergänzen », l'autre « — ».
       const roh = D.tabellen ? D.tabellen[txt(a.tabelle)] : undefined;
       const nieGefuellt = roh == null;
       const zeilenRoh = Array.isArray(roh) ? roh : [];
-      const kopfZeilen = spalten.map((c, i) => umbruch(doc, txt(c.label), breiten[i] - 8, FS.feld, true));
-      const kopfH = Math.max(...kopfZeilen.map((z) => z.length), 1) * ZEILE + 6;
+      //  ET L'EN-TÊTE NE RESTE PAS SEUL NON PLUS. Mesuré de la même façon :
+      //  l'en-tête tombait en bas d'une page et sa première ligne passait à la
+      //  suivante. Le report de ligne RÉPÈTE l'en-tête (`wiederholt: true`) :
+      //  la page précédente gardait donc une bande d'en-tête sans rien
+      //  dessous, et une table VIDE (`tabelleLeer`, qui n'a pas ce report)
+      //  laissait son « zu ergänzen » tout seul, sans en-tête du tout.
+      //  MESURÉ (15 colonnes, un rang) : paysage 26, 27, 58 et 59 champs avant
+      //  la table, kopfH=39, zéro débordement signalé ; portrait 41 et 42,
+      //  kopfH=61. La réservation porte donc le titre, l'en-tête ET la
+      //  première ligne — dont la hauteur se MESURE, avec la seule copie de la
+      //  règle des cellules (`tabellenZeileMessen`).
+      const ersteZeileH = nieGefuellt || !zeilenRoh.length
+        ? ZEILE + 6
+        : tabellenZeileMessen(doc, spalten, breiten, zeilenRoh[0]).hoehe;
+      platz(titelH + kopfH + ersteZeileH);
+      if (a.titel) { bloecke.push({ art: "abschnittTitel", seite, y, titel: txt(a.titel) }); y += titelH; }
       platz(kopfH);
       //  BUGS-947/S058-2, S058-3 — LE BLOC NOMME SA TABLE. Sans elle,
       //  `freigabePapierPruefen` ne pouvait pas verifier que le plan place
@@ -408,46 +507,10 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
         // QUE si le gabarit l'a nommée (`art: "frei"` sur la colonne) ou si la
         // ligne l'a nommée (`frei: ["sh2", …]`, ou `leer: true` pour la ligne
         // entière). Tout ce qui n'est pas nommé reste un inconnu, et s'imprime.
-        const ganzLeer = !!(r && typeof r === "object" && r.leer);
-        const freiFelder = r && typeof r === "object" && Array.isArray(r.frei) ? r.frei.map(txt) : null;
-        const zellen = spalten.map((c, i) => {
-          // 29.09.2026 · UPDATE 3 — LA COLONNE « OK » EST UNE COLONNE DE CASES.
-          // La Checkliste D3 porte 29 lignes de contrôle et une case par ligne.
-          // Sans cette porte, la cellule vide se lisait comme une valeur
-          // manquante et le moteur imprimait « zu ergänzen » 29 fois — un
-          // manque annoncé là où le gabarit demande un carré vide que SEUL un
-          // humain remplit, à la main, hors de l'application. La case ne porte
-          // donc aucun texte, ne déborde jamais, et rien ne la coche.
-          if (txt(c.art) === "kasten") {
-            return { text: "", zeilen: [""], ausrichtung: "left", unbekannt: false, kasten: true };
-          }
-          const v = r && typeof r === "object" ? r[txt(c.feld)] : null;
-          // La troisième case, expliquée juste au-dessus : blanche, sans trait,
-          // et surtout sans « zu ergänzen ». Une LIGNE vide garde tout de même
-          // ce qu'elle porte vraiment — le formulaire InfraGO numérote ses dix
-          // rangs, et la ligne de séparation garde son numéro.
-          if (txt(c.art) === "frei"
-            || (freiFelder && freiFelder.includes(txt(c.feld)))
-            || (ganzLeer && (v == null || v === ""))) {
-            return { text: "", zeilen: [""], ausrichtung: txt(c.ausrichtung) || "left", unbekannt: false };
-          }
-          const s = v == null || v === "" ? ZU_ERGAENZEN_TEXT : String(v);
-          const max = breiten[i] - 8;
-          // 29.09.2026 · Wortlaut 246 — CE QUE LE PLAN APPORTE SE MET EN AVANT.
-          // Une colonne (`hervorheben: true`) ou une cellule nommée par sa ligne
-          // (`hervorheben: ["angabe"]`) s'imprime en gras — mais jamais un
-          // « zu ergänzen » : un manque mis en gras se lirait comme un fait. Une
-          // ligne qui tombe (`entfaellt`) s'imprime atténuée, et jamais en gras.
-          // La mesure prend la graisse réelle : un mot gras est plus large, et
-          // un débordement mesuré en maigre serait un débordement caché.
-          const gedaempft = !!(r && r.entfaellt === true);
-          const fett = !gedaempft && s !== ZU_ERGAENZEN_TEXT && (c.hervorheben === true
-            || (!!r && Array.isArray(r.hervorheben) && r.hervorheben.includes(txt(c.feld))));
-          const wortW = laengstesWort(doc, s, FS.wert, fett);
-          if (wortW > max) ueberlaeufe.push({ ort: "tabelle", feld: txt(c.feld), label: txt(c.label), text: s, breite: wortW, maxBreite: max });
-          return { text: s, zeilen: umbruch(doc, s, max, FS.wert, fett), ausrichtung: txt(c.ausrichtung) || "left", unbekannt: s === ZU_ERGAENZEN_TEXT, fett, gedaempft };
-        });
-        const h = Math.max(...zellen.map((z) => z.zeilen.length), 1) * ZEILE + 5;
+        const mass = tabellenZeileMessen(doc, spalten, breiten, r);
+        const zellen = mass.zellen;
+        for (const u of mass.ueberlaeufe) ueberlaeufe.push(u);
+        const h = mass.hoehe;
         // Une LIGNE de tableau ne se coupe jamais en deux pages : la même règle
         // que les images du moteur premium (« jamais coupée en deux »). Quand
         // elle change de page, l'en-tête du tableau la suit.
@@ -503,7 +566,41 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
     const n = G.unterschriften.length;
     const gap = 18;
     const zellW = (inhaltW - gap * (n - 1)) / n;
-    const h = 52;
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — LE LIBELLÉ SOUS LE TRAIT TENAIT SUR UNE LIGNE,
+    //  ET LA HAUTEUR DU BLOC ÉTAIT FIGÉE À 52.
+    //
+    //  Le tracé pose le libellé à `y + 45` avec `maxWidth: zellW` : jsPDF le
+    //  REPLIE, et sa deuxième ligne tombe à `y + 53` — hors du bloc, donc dans
+    //  le pied de page ou sur ce qui suit. Et la mesure ne le voyait pas :
+    //  elle ne compare que le MOT le plus large à la largeur de la case
+    //  (`laengstesWort`), jamais le nombre de lignes du replis. C'est le défaut
+    //  de BUGS-947/S054-8 (« seul le mot le plus LARGE était mesuré, jamais la
+    //  hauteur »), resté dans ce bloc-ci.
+    //
+    //  MESURÉ sur les deux modèles réels (A4 paysage, 4 cases, zellW 178 pt,
+    //  FS.klein 7) : « Nr. 12 · Sachlich richtig durch Auftraggeber — Datum,
+    //  Unterschrift » (InfraGO) et « Firmenintern geprüft; sachlich richtig —
+    //  Datum, Unterschrift » (FWD) se replient en DEUX lignes, dont la seconde
+    //  à y+53 — hors du bloc — et `ueberlaeufe` restait vide.
+    //
+    //  CE QUE CE DÉFAUT N'EST PAS, et je le dis parce que je l'ai cru d'abord :
+    //  la feuille LNW que le client signe ne SORT PAS d'ici. Les cinq gabarits
+    //  qui portent des signatures (`Baustellen-Checkliste`, `JOS-QM-FB-IBK-001`,
+    //  `LNW-FWD`, `LNW-FSG`, `LNW-INFRAGO`) ont tous un original
+    //  (`original/tabelle.js`), donc `dokumentPdfAusgabe` les remplit sur leur
+    //  formulaire, et la feuille annexe est bâtie avec `unterschriften: null`.
+    //  Le tracé de ce bloc-ci n'est donc atteint aujourd'hui par AUCUN gabarit
+    //  de la maison. Le défaut est dans le MOTEUR, et il est latent : un
+    //  gabarit sans original — que `dokumentPdfAusgabe` sait sortir — tomberait
+    //  dedans, et la mesure continuerait de dire que tout tient.
+    //
+    //  La hauteur suit donc le repli, et UNIQUEMENT quand il y en a un : un
+    //  libellé d'une seule ligne garde exactement les 52 pt d'avant, donc
+    //  aucune feuille existante ne bouge.
+    // ------------------------------------------------------------
+    const labelZeilen = G.unterschriften.map((u) => umbruch(doc, txt(u.label), zellW, FS.klein).length);
+    const h = 52 + (Math.max(...labelZeilen, 1) - 1) * (FS.klein * 1.15);
     platz(h + 10);
     const signiert = new Map(((D && D.unterschriften) || []).map((s) => [s.zone, s]));
     G.unterschriften.forEach((u, i) => {
@@ -635,7 +732,7 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
   plan.erstelltAm = txt(opt.erstelltAm) || exJetzt();
 
   const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ orientation: plan.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  const doc = winAnsiSchuetzen(new jsPDF({ orientation: plan.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" })); // R34 : WinAnsi
   for (let s = 2; s <= plan.seiten; s++) doc.addPage();
 
   let logoBild = null;
@@ -795,7 +892,7 @@ export function dokumentDateiName(gabarit, dokument) {
 //
 //  LE FAIT. Les quatre sorties ci-dessous traçaient TOUJOURS la feuille que la
 //  maison dessine (`baueDokumentPdf`) : mêmes rubriques que le formulaire de
-//  Wilfrid, autre mise en page, autre papier. La Baustellen-Checkliste, la
+//  Proprietaire, autre mise en page, autre papier. La Baustellen-Checkliste, la
 //  Baustellenkontrolle et les trois Leistungsnachweise sortaient donc sur un
 //  document qui RESSEMBLAIT à l'original sans l'être.
 //
@@ -804,7 +901,7 @@ export function dokumentDateiName(gabarit, dokument) {
 //  porter (la liste « Noch zu ergänzen », les annexes de la maison, un article
 //  sans ligne imprimée, un texte coupé faute de place) part sur une FEUILLE
 //  ANNEXE ajoutée après le formulaire et tracée par le moteur de la maison :
-//  rien n'est tu, et le formulaire reste celui de Wilfrid.
+//  rien n'est tu, et le formulaire reste celui de Proprietaire.
 //
 //  Un gabarit sans original sort comme avant. La MESURE (`messeDokumentPdf`)
 //  ne change pas : elle sert toujours l'aperçu et le jugement de l'écran.
@@ -838,14 +935,14 @@ export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
   }
   const { vorlageLaden } = await import("./original/laden.js");
   const vorlage = opt.vorlage || await vorlageLaden(schluessel);
-  const r = await fuelleOriginal({ gabarit, dokument, vorlage });
+  const r = await fuelleOriginal({ gabarit, dokument, vorlage, pruefungen: opt.pruefungen || null }); // R34 : les coches (Note 29) vont sur la Checkliste
 
   const G = normGabarit(gabarit);
   const D = normDokument(dokument);
   const abschnitte = r.beiblatt.abschnitte.slice();
   const tabellen = { ...D.tabellen, ...r.beiblatt.tabellen };
   if (r.protokoll.gekuerzt.length) {
-    tabellen.im_formular_gekuerzt = r.protokoll.gekuerzt.map((g) => ({ seite: String(g.seite), text: g.text }));
+    tabellen.im_formular_gekuerzt = r.protokoll.gekuerzt.map((g) => ({ seite: String(g.seite), text: (g.marke ? g.marke + " " : "") + g.text }));
     abschnitte.push({ art: "tabelle", titel: GEKUERZT_TITEL, tabelle: "im_formular_gekuerzt",
       spalten: [{ feld: "seite", label: "Seite", gewicht: 1 }, { feld: "text", label: "Wortlaut", gewicht: 9 }] });
   }
@@ -895,6 +992,7 @@ export async function dokumentPdfDatei(gabarit, dokument, opt = {}) {
       data: "data:application/pdf;base64," + base64(a.bytes),
     },
     seiten: a.seiten, original: a.original, formularSeiten: a.formularSeiten, beiblattSeiten: a.beiblattSeiten,
+    gekuerzt: (a.protokoll && a.protokoll.gekuerzt) || [], // R34 : ce qui est coupé sur le formulaire, pour l'écran
   };
 }
 

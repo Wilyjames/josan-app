@@ -11,12 +11,15 @@ import { LOGO } from "./logo.js";
 
 /** URL profonde encodée dans le QR d'un article (base = origine courante en
  *  prod/staging, repli sur le domaine de prod hors navigateur). */
-export function matDeepLink(artikelId, base, einheitNr = null) {
+export function matDeepLink(artikelId, base, einheitNr = null, kennung = "") {
   const origin = base
     || (typeof window !== "undefined" && window.location && window.location.origin)
     || "https://josan-cockpit.de";
   const unit = einheitNr == null ? "" : `&unit=${encodeURIComponent(einheitNr)}`;
-  return `${origin.replace(/\/$/, "")}/?mat=${encodeURIComponent(artikelId)}${unit}`;
+  // K4-QR-NEU : la Kennung en vigueur (`matQrKennung`) suit l'id après « ~ » ;
+  // un QR renouvelé rend l'ancien caduc (material/logic.js#matDeepZiel).
+  const k = kennung ? `~${kennung}` : "";
+  return `${origin.replace(/\/$/, "")}/?mat=${encodeURIComponent(artikelId + k)}${unit}`;
 }
 
 // Proportions du logo embarqué. `LOGO_RATIO` est la vraie proportion du
@@ -31,7 +34,7 @@ const LOGO_BREITE = 0.30;
 
 /** SVG (chaîne) d'un QR pour un texte donné — synchrone, sans réseau.
  *
- *  11.08 (Wilfrid) : « je veux qu'il y ait le logo de Josan en miniature sur
+ *  11.08 (Proprietaire) : « je veux qu'il y ait le logo de Josan en miniature sur
  *  tous les QR code produits par l'app ». Il est posé ICI, et non dans chaque
  *  écran : tous les QR de la maison — matériel, véhicules, étiquettes
  *  imprimées — descendent de cette fonction. Un logo ajouté écran par écran

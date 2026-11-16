@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  n°215 — QUATRE NOMBRES SUR UNE LIGNE, ET ILS NE S'ADDITIONNAIENT PAS.
 //
@@ -76,13 +77,13 @@ describe("n215 · UNIT — un solde sans droit connu ne s'invente pas", () => {
   });
 
   it("le Übertrag encore valable entre dans le solde, et se dit valable", () => {
-    const avant = new Date("2026-03-29T12:00:00");
+    const avant = new Date("2026-03-31T12:00:00");
     expect(urlaubRestAnzeige(konto({ uebertrag: 3 }), avant, 12).wert).toBe(10);
   });
 
   it("le 30.03 le Übertrag est déjà tombé — la date de la maison, pas une autre", () => {
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
-    const le30 = new Date("2026-03-30T00:00:00");
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
+    const le30 = new Date("2026-04-01T00:00:00");
     expect(urlaubRestAnzeige(konto({ uebertrag: 3 }), le30, 12).wert).toBe(7);
   });
 

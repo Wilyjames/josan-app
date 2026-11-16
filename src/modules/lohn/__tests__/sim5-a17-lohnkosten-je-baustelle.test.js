@@ -2,7 +2,7 @@
 //  A17 · exigence (2) — « TOUS LES COÛTS REMONTENT » : LA fonction du
 //  calcul central « coût salarial par Baustelle et période ».
 //
-//  Règle de Wilfrid, 22.10 21 h 12 (CONSIGNES-SIM5.md §0 bis l.280-282,
+//  Règle de Proprietaire, 22.10 21 h 12 (CONSIGNES-SIM5.md §0 bis l.280-282,
 //  sim5/kampagne) : « la somme des coûts par Baustelle = la somme des paies
 //  + frais sur la période (banc de rapprochement, rouge d'abord) » —
 //  correction nommée : « Istzeiten (calcul central) + O4 (lohn) + O5
@@ -24,6 +24,7 @@
 //  la main, 56/56), sur la fixture financière 03-FIXTURE-5-MA.json — les
 //  MÊMES fichiers que le banc d'O4 (3bc036eec). Un centime est un écart.
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { normSd, statusWirkung, geldLinie, netMinutes, grundlohnAm } from "../../../lib/lohn.js";
@@ -122,7 +123,7 @@ describe("A17 · ② le site B et la formation UP — l'attribution est NOMMÉE"
 describe("A17 · ③ le plancher 8 h sort dans son seau — jamais réparti en silence", () => {
   it("une journée courte après le Stichtag : l'Aufstockung est au seau, pas sur un chantier", () => {
     // décision du volet 4 (concept) : l'Aufstockung n'est PAS attribuée par
-    // Baustelle — la Statistik reste au réel tant que Wilfrid n'a pas tranché
+    // Baustelle — la Statistik reste au réel tant que Proprietaire n'a pas tranché
     // l'attribution. La fonction rend l'euro dans `ohneBaustelle.mindest`.
     const kurz = { ...schicht(FIXTURE.financial_shifts[0]), id: "a17k-kurz",
       von: "08:00", bis: "13:30", net: netMinutes("08:00", "13:30"),

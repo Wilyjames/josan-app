@@ -1,0 +1,243 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 29,
+  "lot": "T15-B",
+  "quand": "2026-10-25T09:03:40.258Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule : on navigue, on recharge, on revient, on retrecit la fenetre a 375 px, on ouvre la cloche. La langue d un compte n a PAS ete changee (ce serait modifier une donnee de compte).",
+  "fixture_langues": {
+    "M01": "de",
+    "M02": "fr",
+    "M03": "tr",
+    "M04": "pl",
+    "M05": "ro"
+  },
+  "constat_amont": "Les cinq comptes affichent de-DE. Les langues fr/tr/pl/ro de M02-M05 ne sont pas en place. Explication la plus simple : le semis n a jamais pose la preference de langue - lacune d amont, pas defaut d application. Ce qui trancherait : lire la preference stockee du compte (onglet Profil) ; si elle vaut bien fr/tr/pl/ro alors que l ecran reste allemand, ce serait un defaut d application a ouvrir. NON TRANCHE.",
+  "instances": [
+    {
+      "id": "S141-M01",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S141.P01": "VRAI : /ma/plan survit au rechargement (meme URL, session vivante) et le Retour navigateur ramene exactement a /ma/plan apres un detour par /ma/stunden",
+        "S141.P02": "INEPROUVABLE EN L ETAT : la langue assignee par la fixture n est pas en place sur le compte",
+        "S141.P03": "VRAI : a 375 px les sept onglets restent visibles, le contenu est rendu et il n y a aucun debordement horizontal",
+        "S141.N01": "ineprouvable : on ne peut verifier qu un texte libre reste dans sa langue d origine si l interface entiere est dans une seule langue",
+        "S141.N02": "NON MESUREE : la traversee d un lien copie d un profil vers un profil moins habilite n a pas ete jouee"
+      },
+      "langue": {
+        "attendue_fixture": "de",
+        "en_place": "de (drapeau DE, html lang de-DE)",
+        "temoins_trouves": "libelles allemands uniquement (Heute, Plan, Stunden, Antraege, Profil, Material) ; temoins Aujourd hui / Bugun / Dzisiaj / Astazi a 0 occurrence"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m01-telephone-375.png"
+      ]
+    },
+    {
+      "id": "S141-M02",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S141.P01": "VRAI : /ma/plan survit au rechargement (meme URL, session vivante) et le Retour navigateur ramene exactement a /ma/plan apres un detour par /ma/stunden",
+        "S141.P02": "INEPROUVABLE EN L ETAT : la langue assignee par la fixture n est pas en place sur le compte",
+        "S141.P03": "VRAI : a 375 px les sept onglets restent visibles, le contenu est rendu et il n y a aucun debordement horizontal",
+        "S141.N01": "ineprouvable : on ne peut verifier qu un texte libre reste dans sa langue d origine si l interface entiere est dans une seule langue",
+        "S141.N02": "NON MESUREE : la traversee d un lien copie d un profil vers un profil moins habilite n a pas ete jouee"
+      },
+      "langue": {
+        "attendue_fixture": "fr",
+        "en_place": "de (drapeau DE, html lang de-DE)",
+        "temoins_trouves": "libelles allemands uniquement (Heute, Plan, Stunden, Antraege, Profil, Material) ; temoins Aujourd hui / Bugun / Dzisiaj / Astazi a 0 occurrence"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m02-telephone-375.png"
+      ]
+    },
+    {
+      "id": "S141-M03",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S141.P01": "VRAI : /ma/plan survit au rechargement (meme URL, session vivante) et le Retour navigateur ramene exactement a /ma/plan apres un detour par /ma/stunden",
+        "S141.P02": "INEPROUVABLE EN L ETAT : la langue assignee par la fixture n est pas en place sur le compte",
+        "S141.P03": "VRAI : a 375 px les sept onglets restent visibles, le contenu est rendu et il n y a aucun debordement horizontal",
+        "S141.N01": "ineprouvable : on ne peut verifier qu un texte libre reste dans sa langue d origine si l interface entiere est dans une seule langue",
+        "S141.N02": "NON MESUREE : la traversee d un lien copie d un profil vers un profil moins habilite n a pas ete jouee"
+      },
+      "langue": {
+        "attendue_fixture": "tr",
+        "en_place": "de (drapeau DE, html lang de-DE)",
+        "temoins_trouves": "libelles allemands uniquement (Heute, Plan, Stunden, Antraege, Profil, Material) ; temoins Aujourd hui / Bugun / Dzisiaj / Astazi a 0 occurrence"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m03-telephone-375.png"
+      ]
+    },
+    {
+      "id": "S141-M04",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S141.P01": "VRAI : /ma/plan survit au rechargement (meme URL, session vivante) et le Retour navigateur ramene exactement a /ma/plan apres un detour par /ma/stunden",
+        "S141.P02": "INEPROUVABLE EN L ETAT : la langue assignee par la fixture n est pas en place sur le compte",
+        "S141.P03": "VRAI : a 375 px les sept onglets restent visibles, le contenu est rendu et il n y a aucun debordement horizontal",
+        "S141.N01": "ineprouvable : on ne peut verifier qu un texte libre reste dans sa langue d origine si l interface entiere est dans une seule langue",
+        "S141.N02": "NON MESUREE : la traversee d un lien copie d un profil vers un profil moins habilite n a pas ete jouee"
+      },
+      "langue": {
+        "attendue_fixture": "pl",
+        "en_place": "de (drapeau DE, html lang de-DE)",
+        "temoins_trouves": "libelles allemands uniquement (Heute, Plan, Stunden, Antraege, Profil, Material) ; temoins Aujourd hui / Bugun / Dzisiaj / Astazi a 0 occurrence"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m04-telephone-375.png"
+      ]
+    },
+    {
+      "id": "S141-M05",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S141.P01": "VRAI : /ma/plan survit au rechargement (meme URL, session vivante) et le Retour navigateur ramene exactement a /ma/plan apres un detour par /ma/stunden",
+        "S141.P02": "INEPROUVABLE EN L ETAT : la langue assignee par la fixture n est pas en place sur le compte",
+        "S141.P03": "VRAI : a 375 px les sept onglets restent visibles, le contenu est rendu et il n y a aucun debordement horizontal",
+        "S141.N01": "ineprouvable : on ne peut verifier qu un texte libre reste dans sa langue d origine si l interface entiere est dans une seule langue",
+        "S141.N02": "NON MESUREE : la traversee d un lien copie d un profil vers un profil moins habilite n a pas ete jouee"
+      },
+      "langue": {
+        "attendue_fixture": "ro",
+        "en_place": "de (drapeau DE, html lang de-DE)",
+        "temoins_trouves": "libelles allemands uniquement (Heute, Plan, Stunden, Antraege, Profil, Material) ; temoins Aujourd hui / Bugun / Dzisiaj / Astazi a 0 occurrence"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m05-telephone-375.png"
+      ]
+    },
+    {
+      "id": "S142-M01",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S142.P01": "moitie bon objet VRAIE : la cloche s ouvre et porte des avis reels nommant leur objet, chacun avec son geste (Oeffnen, Bestaetigen/Ablehnen, Erinnerung 24 h)",
+        "S142.P02": "non observee : demanderait de provoquer une coupure ou une expiration au milieu d une saisie",
+        "S142.P03": "non observee : demanderait de confirmer une saisie",
+        "S142.P04": "non observee : le push demande un appareil ou l autorisation a ete donnee, que ce lot n a pas",
+        "S142.N01": "non observee",
+        "S142.N02": "non observee"
+      },
+      "reprise_de_connexion": "VRAIE : le rechargement complet ne casse pas la session et ramene sur le meme ecran",
+      "cloche": {
+        "structure": "filtres Heute/Woche/Monat/Alle ; sections ALS NAECHSTES, ZU ERLEDIGEN (n), INFOS (n) ; par avis un rappel Erinnerung 24 h ; gestes d ensemble Alle als gelesen markieren, Alle-gelesen zuruecknehmen, Erledigte aufraeumen"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m01-cloche.png"
+      ]
+    },
+    {
+      "id": "S142-M02",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S142.P01": "moitie bon objet VRAIE : la cloche s ouvre et porte des avis reels nommant leur objet, chacun avec son geste (Oeffnen, Bestaetigen/Ablehnen, Erinnerung 24 h)",
+        "S142.P02": "non observee : demanderait de provoquer une coupure ou une expiration au milieu d une saisie",
+        "S142.P03": "non observee : demanderait de confirmer une saisie",
+        "S142.P04": "non observee : le push demande un appareil ou l autorisation a ete donnee, que ce lot n a pas",
+        "S142.N01": "non observee",
+        "S142.N02": "non observee"
+      },
+      "reprise_de_connexion": "VRAIE : le rechargement complet ne casse pas la session et ramene sur le meme ecran",
+      "cloche": {
+        "structure": "filtres Heute/Woche/Monat/Alle ; sections ALS NAECHSTES, ZU ERLEDIGEN (n), INFOS (n) ; par avis un rappel Erinnerung 24 h ; gestes d ensemble Alle als gelesen markieren, Alle-gelesen zuruecknehmen, Erledigte aufraeumen"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m02-cloche.png"
+      ]
+    },
+    {
+      "id": "S142-M03",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S142.P01": "moitie bon objet VRAIE : la cloche s ouvre et porte des avis reels nommant leur objet, chacun avec son geste (Oeffnen, Bestaetigen/Ablehnen, Erinnerung 24 h)",
+        "S142.P02": "non observee : demanderait de provoquer une coupure ou une expiration au milieu d une saisie",
+        "S142.P03": "non observee : demanderait de confirmer une saisie",
+        "S142.P04": "non observee : le push demande un appareil ou l autorisation a ete donnee, que ce lot n a pas",
+        "S142.N01": "non observee",
+        "S142.N02": "non observee"
+      },
+      "reprise_de_connexion": "VRAIE : le rechargement complet ne casse pas la session et ramene sur le meme ecran",
+      "cloche": {
+        "structure": "filtres Heute/Woche/Monat/Alle ; sections ALS NAECHSTES, ZU ERLEDIGEN (n), INFOS (n) ; par avis un rappel Erinnerung 24 h ; gestes d ensemble Alle als gelesen markieren, Alle-gelesen zuruecknehmen, Erledigte aufraeumen"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m03-cloche.png"
+      ]
+    },
+    {
+      "id": "S142-M04",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S142.P01": "moitie bon objet VRAIE : la cloche s ouvre et porte des avis reels nommant leur objet, chacun avec son geste (Oeffnen, Bestaetigen/Ablehnen, Erinnerung 24 h)",
+        "S142.P02": "non observee : demanderait de provoquer une coupure ou une expiration au milieu d une saisie",
+        "S142.P03": "non observee : demanderait de confirmer une saisie",
+        "S142.P04": "non observee : le push demande un appareil ou l autorisation a ete donnee, que ce lot n a pas",
+        "S142.N01": "non observee",
+        "S142.N02": "non observee"
+      },
+      "reprise_de_connexion": "VRAIE : le rechargement complet ne casse pas la session et ramene sur le meme ecran",
+      "cloche": {
+        "structure": "filtres Heute/Woche/Monat/Alle ; sections ALS NAECHSTES, ZU ERLEDIGEN (n), INFOS (n) ; par avis un rappel Erinnerung 24 h ; gestes d ensemble Alle als gelesen markieren, Alle-gelesen zuruecknehmen, Erledigte aufraeumen"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m04-cloche.png"
+      ]
+    },
+    {
+      "id": "S142-M05",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S142.P01": "moitie bon objet VRAIE : la cloche s ouvre et porte des avis reels nommant leur objet, chacun avec son geste (Oeffnen, Bestaetigen/Ablehnen, Erinnerung 24 h)",
+        "S142.P02": "non observee : demanderait de provoquer une coupure ou une expiration au milieu d une saisie",
+        "S142.P03": "non observee : demanderait de confirmer une saisie",
+        "S142.P04": "non observee : le push demande un appareil ou l autorisation a ete donnee, que ce lot n a pas",
+        "S142.N01": "non observee",
+        "S142.N02": "non observee"
+      },
+      "reprise_de_connexion": "VRAIE : le rechargement complet ne casse pas la session et ramene sur le meme ecran",
+      "cloche": {
+        "structure": "filtres Heute/Woche/Monat/Alle ; sections ALS NAECHSTES, ZU ERLEDIGEN (n), INFOS (n) ; par avis un rappel Erinnerung 24 h ; gestes d ensemble Alle als gelesen markieren, Alle-gelesen zuruecknehmen, Erledigte aufraeumen"
+      },
+      "preuve": [
+        "evidence/CH29/chap29.json",
+        "evidence/CH29/p-sim5-m05-cloche.png"
+      ]
+    }
+  ],
+  "bilan": {
+    "PASS": 0,
+    "PASS_PARTIEL": 10,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 0,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  },
+  "assertions_fermees_sur_les_cinq_comptes": [
+    "S141.P01",
+    "S141.P03",
+    "S142.P01 (moitie bon objet)",
+    "reprise de connexion"
+  ]
+}

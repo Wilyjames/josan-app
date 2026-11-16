@@ -41,11 +41,27 @@ export function auffaelligkeitenAusQuellen({ quellen = null, register = null, ze
   return auffaelligkeitenQuelle(veille(eintraege, { objekte, ausgangsdokumente: Array.isArray(quellen.ausgangsdokumente) ? quellen.ausgangsdokumente : null }));
 }
 
+/** Pur : la veille COMPLÈTE (art, wurzeln, werte, vorschlag) sur la lecture que le
+ *  Datencenter a déjà faite — pour l'AFFICHER, là où `auffaelligkeitenQuelle`
+ *  n'en garde que la file. `null` tant qu'une source n'est pas lue : la veille
+ *  ne dit « rien trouvé » que sur ce qu'elle a lu. */
+export function veilleAusLesung({ eintraege = null, stand = null, quellen = null } = {}) {
+  if (!Array.isArray(eintraege) || !quellen) return null;
+  if (!stand || !Array.isArray(stand.fehlendeQuellen) || stand.fehlendeQuellen.length) return null;
+  const fz = quellen.fuhrpark && Array.isArray(quellen.fuhrpark.fahrzeuge) ? quellen.fuhrpark.fahrzeuge : null;
+  const objekte = {
+    person: Array.isArray(quellen.mitarbeiter) ? new Set(quellen.mitarbeiter.map((m) => String(m.id))) : undefined,
+    fahrzeug: fz ? new Set(fz.map((f) => String(f.id))) : undefined,
+  };
+  const erg = veille(eintraege, { objekte, ausgangsdokumente: Array.isArray(quellen.ausgangsdokumente) ? quellen.ausgangsdokumente : null });
+  return Array.isArray(erg.anomalien) ? erg : null;
+}
+
 /** Le crochet du cockpit. */
-export function useDokumentAuffaelligkeiten(weeks = []) {
-  const q = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen() });
-  const r = useQuery({ queryKey: ["dokumentregister"], queryFn: () => registerRepository.liste() });
-  const z = useQuery({ queryKey: ["dokumentregister", "zeiger"], queryFn: () => registerRepository.zeiger() });
+export function useDokumentAuffaelligkeiten(weeks = [], { aktiv = true } = {}) {   // 11.11 rev (086 P086-1, TRANCHÉ voie 1) : la coque peut la MESURER pour les profils qui en ont besoin (`aktiv`) ; sans eux, aucune lecture
+  const q = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen(), enabled: !!aktiv });
+  const r = useQuery({ queryKey: ["dokumentregister"], queryFn: () => registerRepository.liste(), enabled: !!aktiv });
+  const z = useQuery({ queryKey: ["dokumentregister", "zeiger"], queryFn: () => registerRepository.zeiger(), enabled: !!aktiv });
   return useMemo(() => auffaelligkeitenAusQuellen({ quellen: q.data, register: r.data, zeiger: z.data, weeks }),
     [q.data, r.data, z.data, weeks]);
 }

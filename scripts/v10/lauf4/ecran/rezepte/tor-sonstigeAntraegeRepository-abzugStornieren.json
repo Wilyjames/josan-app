@@ -1,0 +1,13 @@
+{
+  "familie": "tor-sonstigeAntraegeRepository-abzugStornieren",
+  "schirm": "lohnauto",
+  "braucht": ["id", "abzugIndex", "grund"],
+  "toren": ["sonstigeAntraegeRepository.abzugStornieren"],
+  "schritte": [
+    { "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")", "nav": true },
+    { "klick": "[data-anker=\"lohn-abzuege.storno-oeffnen.${eingabe.id}.${eingabe.abzugIndex}\"]", "nav": true },
+    { "fuelle": "[data-anker=\"lohn-abzuege.vorschuss.${eingabe.id}\"] [data-anker=\"lohn-abzuege.storno-grund\"]", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"lohn-abzuege.vorschuss.${eingabe.id}\"] [data-anker=\"lohn-abzuege.storno-bestaetigen\"]" }
+  ],
+  "anmerkung": "Relu sur le commit déployé 1b043f71b. Vue « lohnauto » (LohnBereich.jsx:2764 data-anker=\"lohnauto\"), onglet « Abzüge » de la barre .lohn-bar .seg2 (:2769-2778, setSeg(\"abzuege\") → <LohnabzuegeTab> :2799) — même forme que tor-bueroRepository-konditionEntfernen. Table VORSCHÜSSE : chaque ligne est <tr data-anker={\"lohn-abzuege.vorschuss.\" + a.id} data-antrag-id={a.id}> (LohnabzuegeTab.jsx:488). Pour chaque coupe i de a.abzuege, le bouton « ↩ <montant> » porte data-anker={\"lohn-abzuege.storno-oeffnen.\" + a.id + \".\" + i} (:597) : ${eingabe.abzugIndex} (0) désigne exactement la coupe que la porte reçoit (stornieren(a, i), :607). Ce clic n'écrit rien (setStoFuer/setStoIndex, :597), d'où nav. Puis textarea data-anker=\"lohn-abzuege.storno-grund\" (:603) et bouton data-anker=\"lohn-abzuege.storno-bestaetigen\" (:607, disabled si motif vide — variante ohne-grund) → stornieren (:443-452) → sonstigeAntraegeRepository.abzugStornieren({ id: a.id, abzugIndex: i, grund: stoGrund, … }) (:446), sans frage(). Les deux ancres non indexées sont scopées par la ligne du Vorschuss (un seul formulaire ouvert à la fois, stoFuer). Sans le droit lohn_abzuege le ↩ n'est pas rendu (:590-592, darfAbzug) : le pas 2 y échoue sans écrire (recht-entzogen, falscher-akteur)."
+}

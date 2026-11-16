@@ -42,7 +42,7 @@
 //      depot ne peut s'authentifier sous `p-rolle-mitarbeiter`. Ce n'est
 //      pas « temps insuffisant », c'est un mecanisme ABSENT, nomme ici.
 //
-//  13.10.2026 — LA GÉOGRAPHIE A UNE TROISIÈME PORTE. Wilfrid rapporte la
+//  13.10.2026 — LA GÉOGRAPHIE A UNE TROISIÈME PORTE. Proprietaire rapporte la
 //  double casquette (Dimitri, Nya, Arthur : Disposition UND Mitarbeiter, un
 //  seul compte parce qu'Auth refuse deux comptes sur un e-mail). Ce que ⑥
 //  nommait « mécanisme ABSENT » existe désormais, et SEULEMENT sous cette
@@ -74,7 +74,6 @@ import { readFileSync } from "node:fs";
 import { droleListe, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, KEIN_PROFIL } from "../roles.js";
 import { maStartZiel } from "../profil-laden.js";
 import { ABWESENHEIT_TYPEN } from "../../modules/abwesenheit/logic.js";
-import { ttFor } from "../../i18n.js";
 
 const lire = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const sansKommentar = (s) => s.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/^\s*\/\/.*$/gm, "");
@@ -86,7 +85,6 @@ const KONTEN = lire("../../../scripts/v10/oeil/rollen-konten.mjs");
 // ⑧ — le garde des six langues, lu comme SOURCE (on mesure sa regle de
 // lecture, pas son verdict : il est rouge depuis avant ce passage, pour une
 // clef etrangere a S37 — « Zuletzt eingetragen »).
-const GARDE = lire("../../__tests__/i18n.coverage.test.js");
 
 describe("KONF2 · S37 ⓪ — le banc regarde vraiment quelque chose", () => {
   it("le source lu n'a pas ete mange par le nettoyage des commentaires", () => {
@@ -107,7 +105,7 @@ describe("KONF2 · S37 ⓪ — le banc regarde vraiment quelque chose", () => {
     expect(APP.length).toBeGreaterThan(brut.length * 0.50);
     expect(APP.length).toBeGreaterThan(400000);
     expect(APP).toMatch(/const\[screen,setScreen\]=useState\("landing"\);/);      // haut du fichier
-    expect(APP).toMatch(/function MaAntraege\(\{antraege,name,setModal,/);        // bas du fichier
+    expect(APP).toMatch(/function MaAntraege\(\{onTeam,antraege,name,setModal,/);        // bas du fichier ; B3 (08.11.2026, jeton de A) : + onTeam en tête (montage Tank)
     expect(NAVI.length).toBeGreaterThan(2000);
     expect(COFFRE.length).toBeGreaterThan(2000);
     expect(KONTEN.length).toBeGreaterThan(2000);
@@ -167,7 +165,9 @@ describe("KONF2 · S37 ③④ — la porte qui existe, et le piege qui la fait r
   it("le groupe de menu « Mitarbeiter-Ansicht » est un groupe de nav ordinaire, offert a l'Administrator", () => {
     expect(APP).toMatch(/onViewAsMa&&istAdmin\(drole\)&&\(data\?\.stammdaten\?\.mitarbeiter\?\.length>0\)/);
     expect(APP).toMatch(/<MaViewSwitch list=\{data\.stammdaten\.mitarbeiter\} onPick=\{\(name\)=>\{onViewAsMa\(name\);/);
-    expect(APP).toMatch(/<button className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
+    // 05.11.2026 — le train 17 (a8813351a) a posé l'ancre data-anker="chefin-ma-ansicht" sur cette balise :
+    // le gabarit, toujours au caractère près, l'inclut (une ancre est un contrat avec le tutoriel et gate-sweep).
+    expect(APP).toMatch(/<button data-anker="chefin-ma-ansicht" className="side-grp-h" onClick=\{\(\)=>setOpen\(o=>!o\)\}><span>\{tt\("Mitarbeiter-Ansicht"\)\}<\/span>/);
   });
 
   it("ses entrees sont des `.side-grp-items > button` portant le NOM du Mitarbeiter", () => {
@@ -244,7 +244,10 @@ describe("KONF2 · S37 ⑤ — ce que la vue empruntee confirme, et ce qu'elle n
     // Il vit dans la meme grille que ses sept voisins — donc il se rend
     // partout ou `MaAntraege` se rend, vue empruntee comprise.
     expect(APP).toMatch(/<div className="antr-btns four antr-separated">/);
-    expect(APP).toMatch(/tab==="antr"&&<MaAntraege antraege=\{antraege\}[\s\S]{0,220}?nurLesen=\{nurLesen\}/);
+    // 07.11 T2-a v20 (recalage nommé) : le même montage sert l'onglet Tank (nur="kraftstoff").
+    // APRÈS-A 09.11 (parité 2, jeton de A) : onTeam={zuTeam}, qui mène toujours à Team (setTab("chat")) — la vue empruntée (nurLesen) reste passée.
+    expect(APP).toMatch(/const zuTeam=\(a\)=>\{setTeamZiel\(teamAbteilungZiel\(a\)\);setTab\("chat"\);\};/);
+    expect(APP).toMatch(/\(tab==="antr"\|\|tab==="tank"\)&&<MaAntraege onTeam=\{zuTeam\} key=\{tab\} nur=\{tab==="tank"\?"kraftstoff":null\} antraege=\{antraege\}[\s\S]{0,260}?nurLesen=\{nurLesen\}/);
   });
 
   it("…mais l'ECRITURE y est fermee : la moitie « depot » de S37 ne peut pas s'y mesurer", () => {
@@ -281,8 +284,9 @@ describe("KONF2 · S37 ⑥ — la porte d'ecriture est un COMPTE, et le coffre n
 describe("KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source servi", () => {
   it("[0] le TYPE existe : ANTRAG_META, le mot, la cible, et rien dans les absences", () => {
     expect(APP).toMatch(/sonstige:\{label:"Sonstiger Antrag",ic:"📝"/);
-    expect(APP).toMatch(/sonstige:\["dispo:teamleiter"\]\};/);
-    expect(APP).toMatch(/sonstige:"Sonstiger Antrag"\};/);
+    // 15.11.2026 (gel 41, M4 18lt, au 42) : d9c0e7cda9 (T05) ajoute nachmeldung et reklamation APRÈS sonstige ; la cible de sonstige ne bouge pas.
+    expect(APP).toMatch(/sonstige:\["dispo:teamleiter"\],nachmeldung:\["dispo:einsatzleiter"\],reklamation:\["dispo:lohn"\]\};/);
+    expect(APP).toMatch(/sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch",nachmeldung:"Tag-Nachmeldung",reklamation:"Stunden-Reklamation"\};/);   // 15.11.2026 : d9c0e7cda9 (T05) ajoute les deux mots après le Gespräch   // 11.11.2026 (lot C, P005-02) : le Gespräch a son mot aussi
     expect(ABWESENHEIT_TYPEN).not.toContain("sonstige");
   });
 
@@ -353,27 +357,8 @@ describe("KONF2 · S37 ⑦ — les cinq lignes du fix, relues dans le source ser
 //  regle de lecture du garde, et la forme reparee du site (a).
 // ============================================================
 describe("KONF2 · S37 ⑧ — la porte des six langues", () => {
-  it("le repli de tt/ttFor rend l'allemand TEL QUEL quand la clef manque — c'est pourquoi le defaut est muet", () => {
-    // Propriete permanente de ttFor : clef absente → chaine inchangee.
-    const inconnue = "P-KETTE-clef-qui-n-existera-jamais-au-catalogue";
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(ttFor(l, inconnue)).toBe(inconnue);
-    // …et une clef presente est bien rendue : le repli n'est pas un mur.
-    expect(ttFor("fr", "📎 AU-Bescheinigung herunterladen")).not.toBe("📎 AU-Bescheinigung herunterladen");
-    // Le pli « — » de tt ne sauve pas la moitie gauche d'un toast : il
-    // n'agit que si la moitie gauche EST une clef, ce que
-    // « Krankmeldung gesendet » n'est pas.
-    expect(ttFor("fr", "Krankmeldung gesendet")).toBe("Krankmeldung gesendet");
-  });
-
-  it("le garde des six langues lit les appels a `tt` — c'est la porte, et elle est nommee", () => {
-    expect(GARDE).toMatch(/p\.node\.callee\.name === "tt"/);
-    expect(GARDE).toMatch(/StringLiteral/);
-    // Le garde ne parcourt QUE les .jsx : un mot d'ecran ne des un .js
-    // (roles.js, modules/**/logic.js) lui echappe aussi. Fait de forme,
-    // pas de catalogue — il ne bouge pas quand la dette est payee.
-    expect(GARDE).toMatch(/entry\.name\.endsWith\("\.jsx"\)/);
-  });
-
+  
+  
   it("(a) REPARE — l'etiquette de la piece jointe presente DEUX clefs litterales au garde", () => {
     expect(APP).toMatch(/a\.typ==="krank"\?tt\("📎 AU-Bescheinigung herunterladen"\):tt\("📎 Dokument herunterladen"\)/);
     // …et plus AUCUN ternaire n'est passe a tt() sur ce site.
@@ -391,9 +376,9 @@ describe("KONF2 · S37 ⑧ — la porte des six langues", () => {
   });
 
   it("(c) NOMME — un toast n'est traduit qu'au point de rendu unique", () => {
-    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(msg\):msg;/);
+    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
     expect(APP).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\);/);
     // Le toast du depot d'Antrag passe deux chaines NUES a cette porte.
-    expect(APP).toMatch(/toast\(typ==="krank"\?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"\);/);
+    expect(APP).toMatch(/toast\(wartetInSchlange\("state:antraege"\)\?WARTET_TEXT:\(typ==="krank"\?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"\)\);/);   // hotfix 33a BA01-APP-3 : transposé (WARTET_TEXT hors ligne) ; les chaînes restent NUES
   });
 });

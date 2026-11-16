@@ -73,6 +73,22 @@ export function fgProblemGlockenIds(p, rollen = null) {
     ids.push(fgMeldungGlockenId(p.id, r));
     if (p.fgId) ids.push(fgProblemGlockenId(p.fgId, typ, p.text, r));
   }
-  if (p.fgId && typ === "fahrzeug_problem") ids.push(fgFahrzeugGlockenId(p.fgId));
+  if (p.fgId && typ === "fahrzeug_problem") ids.push(fgFahrzeugGlockenId(p.fgId)); if (p.fgId && istStornoProblem(p)) for (const r of leser) ids.push(fgStornoGlockenId(p.fgId, r)); // 27.10.2026 · audit FG n°13
   return [...new Set(ids)];
 }
+
+/** 27.10.2026 · audit FG n°5 — « Fahrer fehlt » : un homme, UN JOUR. L id
+ *  par personne seule faisait du constat du mardi l ecraseur de celui du
+ *  lundi, et le retrait du lundi emportait le mardi. Le partage avec la
+ *  cascade « Mitarbeiter entfernt » (S63, bord 3) reste : meme jour, meme id. */
+export const fgFahrerFehltGlockenId = (maId, tag) =>
+  `fg-fahrer-fehlt:${maId}:${String(tag || "").slice(0, 10)}`;
+
+/** 27.10.2026 · audit FG n°13 — l avis « neu ordnen » de la cascade
+ *  d annulation (`stornoKaskade`, branche `pruefen`) : une FG, un lecteur.
+ *  Son cas est le probleme `sonstiges` que la cascade ouvre avec le meme
+ *  motif (« Schicht storniert — … ») ; le clarifier retire l avis. Un AUTRE
+ *  cas de la meme FG ne l emporte pas. */
+export const fgStornoGlockenId = (fgId, drole) => `fg-storno:${drole}:${fgId}`;
+export const istStornoProblem = (p) => !!p && String(p.typ || "sonstiges") === "sonstiges"
+  && String(p.text || "").trim().startsWith("Schicht storniert");

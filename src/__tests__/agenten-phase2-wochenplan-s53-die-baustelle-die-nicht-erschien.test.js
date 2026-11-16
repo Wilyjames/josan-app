@@ -27,7 +27,7 @@
 //      fenêtre de chargement, parce que `weekIndexForDate` rendait −1 et que
 //      `wi` restait à 0. C'est la lecture que S99 et S100 ont rendue deux
 //      fois (« Kasten semé puis introuvable »), et c'est la décision 25 de
-//      Wilfrid qui la tranche. La règle et ses bords se mesurent dans
+//      Proprietaire qui la tranche. La règle et ses bords se mesurent dans
 //      `src/lib/__tests__/agenten-phase2-wochenplan-e25-die-laufende-woche.test.js` ;
 //      ici on ne vérifie que le CÂBLAGE au démarrage.
 //
@@ -84,7 +84,10 @@ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit"
     expect(addBQuelle.indexOf("if(nurLesen)return;"))
       .toBeLessThan(addBQuelle.indexOf("addLaeuft.current"));
     // …et le bouton n'est même pas offert en lecture seule.
-    expect(APP).toContain("{!nurLesen&&<button className=\"btn-dark\" onClick={addB}>");
+    // 05.11.2026 — avec l'ancre data-anker="einsatzleiter-plan-kasten-poser" que le train 17 (a8813351a) y a posée :
+    // le gabarit, toujours au caractère près, l'inclut ; l'ancre est un contrat (la recette gate-sweep
+    // rz-el-schicht la clique en premier pas).
+    expect(APP).toContain("{!nurLesen&&<button data-anker=\"einsatzleiter-plan-kasten-poser\" className=\"btn-dark\" onClick={addB}>");
   });
 
   // Wortlaut 374 (07.10.2026) : la mosaïque est devenue la grille en lignes ;

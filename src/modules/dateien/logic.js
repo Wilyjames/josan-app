@@ -18,14 +18,17 @@
 //
 //  Fonctions pures et testables sans React.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant, tagNachweisbar } from "../../lib/tagMarken.js";
 import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
 import { sidFuer } from "../../lib/schichtId.js";
+import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js";
 import { dayDate } from "../../lib/dates.js";
+import { sichtBeobachten } from "../../lib/sichtBeobachten.js";   // REV 14
+import { lnRecMitInhalt, lnRecAkzeptiert } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
-import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js";
+import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2 · P016-F5
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
@@ -79,8 +82,8 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
   const out = [], storniert = [];
   (weeks || []).forEach((w, wi) => {
     const monday = w && w.monday ? new Date(w.monday) : null;
-    (w.blocks || []).forEach((b, bi) => {
-      const bTitle = (b.titles || []).find(Boolean) || "";
+    ((w && w.blocks) || []).forEach((b, bi) => {
+      if (!b) return; const bTitle = (b.titles || []).find(Boolean) || "";
       const bAnrs = new Set((b.days || []).map((D) => clean(D && D.anr)).filter(Boolean));
       if (nName && normTitle(bTitle) !== nName) return;
       if (nAnr && !bAnrs.has(nAnr)) return;
@@ -97,7 +100,7 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
         // devant un chantier qui est bien au plan. C'est exactement la
         // divergence qui avait fait le n°262, et le commentaire de
         // `postfachLn` la nomme dix lignes plus bas.
-        if (!D || !tagGeplant(D)) continue;
+        if (!D || !tagGeplant(D)) continue;   // R34 · W1 : une CIBLE de dépôt, pas un jour à prouver — tagGeplant reste la règle ici
         // 16.10.2026 · BUGS-947 S101-5 — UNE SEULE BORNE DESARMAIT LE FILTRE
         // ENTIER. `von && bis && monday` : avec un `von` sans `bis` (ou
         // l'inverse), la periode ne filtrait RIEN et tous les jours du
@@ -126,6 +129,24 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
 export function zielBaustellen(weeks, kriterien) {
   return zielBefund(weeks, kriterien).ziele;
 }
+
+// EXT-26 · 28.10.2026 — Inhaber-Entscheid 18:5xZ (#28 6477775685), option (a).
+// 19-FINAL reste : même nom + même A-Nr. + période = le même LN. Mais deux
+// Kästen de la MÊME semaine qui travaillent le MÊME jour (Original et Kopie
+// d'un « Duplizieren ») le reçoivent tous deux, et le dépôt doit le DIRE avant
+// le clic, avec leur nombre. Rend le plus grand nombre de cibles qui partagent
+// une semaine et un jour (0 quand aucune ne partage).
+export function gleicherTagZiele(ziele) {
+  const zahl = new Map();
+  for (const z of ziele || []) for (const d of (z && z.tage) || []) {
+    const k = `${z.weekTag}|${d}`;
+    zahl.set(k, (zahl.get(k) || 0) + 1);
+  }
+  const max = Math.max(0, ...zahl.values());
+  return max >= 2 ? max : 0;
+}
+export const GLEICHER_TAG_HINWEIS = (n, tt = (x) => x) =>
+  `${n} ${tt("Kästen am selben Tag: Original und Kopie erhalten dasselbe LN")}`;
 
 // ------------------------------------------------------------
 //  Cycle de vie d'un fichier reçu (PLAN-V2 §2.9). L'archivage ne déplace
@@ -167,7 +188,7 @@ export function postfachBaustellen(weeks) {
   for (const week of weeks || []) {
     if (!week || !week.blocks) continue;
     week.blocks.forEach((b, bi) => {
-      const tage = [];
+      const tage = []; if (!b) return;
       const anrs = new Set();
       // n°107 : les numéros de FACTURATION du Kasten — Projekt-Nr (tous les
       // clients), Share-ID + SAP-Nr (Projekte Fahrwegdienst/FWD).
@@ -180,7 +201,7 @@ export function postfachBaustellen(weeks) {
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
         if (tagStorniert(D)) continue;
-        if (tagGeplant(D)) tage.push(d);
+        if (tagNachweisbar(b, d)) tage.push(d);
         if (D.anr) anrs.add(clean(D.anr));
         if (D.pnr) pnrs.add(clean(D.pnr));
         if (D.shareId) shareIds.add(clean(D.shareId));
@@ -217,8 +238,8 @@ export function postfachLn(week, bi, lnState = {}, dokumente = null) {
   const tage = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    if (!(tagGeplant(D))) continue;
-    const rec = lnState[`${week.tag}|${bi}|${d}`] || null;
+    if (!(tagNachweisbar(b, d))) continue;
+    const rec = lnRecMitInhalt(lnState[`${week.tag}|${bi}|${d}`]);   // la coquille vide = pas de rec
     const abg = abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d));
     const lnVor = isX(D.ln) || (rec && (rec.st === "geprueft" || rec.st === "akzeptiert")) || !!abg;
     tage.push({
@@ -287,7 +308,7 @@ export function postfachKraftstoff(fuelreq, kasten, tbZuordnung = {}, verbrauch 
       dateien: (Array.isArray(b.dateien) && b.dateien.length
         ? b.dateien : [b.dateiId]).filter(Boolean),
       belegBetrag: b.belegBetrag != null ? b.belegBetrag : null,
-      maName: (anf && anf.name) || "", note: z.note || "",
+      maName: (anf && anf.name) || clean(b.erfasstVon) || "", note: z.note || "",   // AUDIT 1111 · aup-dt-01 (VT #124) : un Beleg déposé sans demande nomme qui l'a déposé
       fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",
       herkunft: herkunftText(z), // qui a rattaché ce Beleg au chantier, et quand
     });
@@ -352,7 +373,7 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
         // fourni par une autre société et Sh2 fourni par JOSAN »). Sans lui,
         // le rangement retombait sur le nom, donc sur une graphie.
         artikelId: clean(m.artikelId) || "",
-        //  16.10.2026 (ordre de Wilfrid) : la regle de la ligne voyage avec la
+        //  16.10.2026 (ordre de Proprietaire) : la regle de la ligne voyage avec la
         //  position — planBedarf ne doit pas deviner ce que l'Einsatzleiter a dit.
         regel: m.regel === "taeglich" ? "taeglich" : "",
         dayStatus, ohneAusgang,
@@ -365,7 +386,7 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
 
 /** Volet Ereignisse : timeline dérivée des statuts de Schicht + Stellungnahmen.
  *  `stellungnahmen` = liste déjà filtrée pour cette Baustelle (passée par l'UI). */
-export function postfachEreignisse(week, bi, stellungnahmen = []) {
+export function postfachEreignisse(week, bi, stellungnahmen = [], nks = []) {   // EXT-04 · PF2 : + les Abweichungen (NK) du chantier
   const b = week && week.blocks && week.blocks[bi];
   const out = [];
   if (b) {
@@ -388,7 +409,7 @@ export function postfachEreignisse(week, bi, stellungnahmen = []) {
     out.push({ dd: s.erstellt ? new Date(s.erstellt) : null, art: "warn",
       text: "Stellungnahme: " + (s.text || s.beschreibung || "").slice(0, 120) });
   }
-  return out.sort((a, b2) => ((b2.dd && b2.dd.getTime()) || 0) - ((a.dd && a.dd.getTime()) || 0));
+  return [...out, ...nkEreignisse(nks)].sort((a, b2) => ((b2.dd && b2.dd.getTime()) || 0) - ((a.dd && a.dd.getTime()) || 0));
 }
 
 /** Équipe (dédupliquée) de la Baustelle sur toute la semaine — pour la
@@ -400,4 +421,179 @@ export function postfachTeam(week, bi, einsaetze) {
     if (!seen.has(e.name)) seen.set(e.name, { name: e.name, funktion: e.funktion || "" });
   }
   return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// ------------------------------------------------------------
+//  EXT-04 · PF2 (28.10.2026) — LES ÉCARTS DU CHANTIER SONT DES ÉREIGNISSE.
+//  Écran-Test Staging : le Baustellen-Postfach montrait le statut des jours
+//  et les Stellungnahmen, jamais une Nichtkonformität (Abweichung) pourtant
+//  rangée sous ce chantier. `nks` = les dossiers du registre déjà filtrés
+//  par l'appelant (chantier + ce que le profil a le droit de voir). Un écart
+//  clos ou vérifié efficace se lit « ok », tout autre reste « warn ».
+//  Posé en FIN de fichier : les lignes citées au-dessus ne bougent pas.
+// ------------------------------------------------------------
+const NK_ERLEDIGT = ["geschlossen", "wirksamkeit_geprueft"];
+function nkEreignisse(nks) {
+  return (Array.isArray(nks) ? nks : []).filter((n) => n && n.id).map((n) => {
+    const t = Date.parse(n.erfasstAm || "");
+    const erledigt = NK_ERLEDIGT.includes(n.status);
+    return { dd: Number.isFinite(t) ? new Date(t) : null, art: erledigt ? "ok" : "warn", nk: n.id,
+      text: "Abweichung: " + String(n.titel || "").slice(0, 120) + (erledigt ? " · erledigt" : " · offen") };
+  });
+}
+
+/** Les dossiers NK de CE chantier que CE profil peut voir : la règle de
+ *  visibilité du registre (`nkSichtbarFuer`), puis le chantier
+ *  (`nkFuerBaustellen`, la même autorité que l'Audit-Probe de l'Akte). */
+export function postfachNks(alle, { titel = "", drole = "", person = null, schreibRechte = null } = {}) {
+  const sichtbar = nkSichtbarFuer(Array.isArray(alle) ? alle : [], { drole, person, schreibRechte });
+  const ids = new Set(nkFuerBaustellen(sichtbar, { namen: [titel] }).map((x) => x.id));
+  return sichtbar.filter((n) => n && ids.has(n.id));
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · MOD-DATEIEN 5 — LA CORBEILLE DES PHOTOS EST CELLE DU KASTEN
+//  OUVERT. L'écran la charge par un effet, sans annulation : en passant vite
+//  du Kasten A au Kasten B, la réponse lente de A arrivait après celle de B et
+//  la corbeille de A s'affichait sous B — « Wiederherstellen » répondait alors
+//  « Foto nicht im Papierkorb ». Chaque pièce de corbeille porte son Kasten
+//  (`baustelleKey`, écrit par `fotoLoeschen`) : l'écran ne montre que celles
+//  du Kasten ouvert, quelle que soit la réponse arrivée en dernier.
+// ------------------------------------------------------------
+export function fotoKorbVon(korb, kastenKey) {
+  if (!kastenKey) return [];
+  return (Array.isArray(korb) ? korb : []).filter((f) => f && f.baustelleKey === kastenKey);
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV-DATEIEN 1 — LA CORBEILLE D'UN KASTEN NE S'EFFACE PAS PAR
+//  CELLE D'UN AUTRE. `fotoKorbVon` (MOD-DATEIEN 5) filtre au rendu, mais l'état
+//  gardait la DERNIÈRE réponse arrivée : la réponse lente de A, arrivée après
+//  celle de B, remplaçait la liste de B — filtrée sous B, elle rendait une
+//  corbeille VIDE alors que B en a une. Chaque réponse ne remplace donc que les
+//  pièces de SON Kasten ; `fotoKorbVon` choisit ensuite celles du Kasten ouvert.
+// ------------------------------------------------------------
+export function fotoKorbMischen(alt, kastenKey, neu) {
+  const rest = (Array.isArray(alt) ? alt : []).filter((f) => f && f.baustelleKey !== kastenKey);
+  return [...rest, ...(Array.isArray(neu) ? neu : []).filter((f) => f && f.baustelleKey === kastenKey)];
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV-DATEIEN 2 — TRANCHÉ (D7 de l'audit) : UN ZEITRAUM SANS
+//  BORNE NE VISE PAS TOUT LE PASSÉ. Le panneau « Dokument hinzufügen » remet
+//  les dates du Kasten ouvert ; vider « von » (ou « bis ») laissait la borne
+//  ouverte, et `zielBefund` (qui la tolère, S101-5) visait alors TOUTES les
+//  semaines antérieures du chantier : un LN, une Rechnung ou un Tankbeleg
+//  partait sur des dizaines de Kästen. Le DÉPÔT exige les deux bornes ; la
+//  règle de `zielBefund` elle-même ne change pas pour ses autres appelants.
+// ------------------------------------------------------------
+export const ZEITRAUM_FEHLT = "Einsatzzeitraum unvollständig — „von“ und „bis“ angeben";
+export function ablageZiele(weeks, { name, anr, vonISO, bisISO } = {}) {
+  if (!clean(vonISO) || !clean(bisISO)) return { ziele: [], storniert: [], ohneZeitraum: true };
+  return zielBefund(weeks, { name, anr, vonISO, bisISO });
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV-DATEIEN 3 — TRANCHÉ (D8 de l'audit) : OUVRIR UNE PIÈCE NE
+//  JETTE PAS, ET HORS LIGNE NE DIT PAS « GELÖSCHT ». `getFile` pouvait rejeter
+//  (promesse sans `catch` dans la vignette et dans « öffnen ») ; et hors ligne
+//  la lecture rend `null`, que l'écran traduisait « Datei nicht gefunden (evtl.
+//  gelöscht) » — une pièce bien là, annoncée détruite. On distingue : hors
+//  ligne → le dire ; sinon le mot d'avant. Ne rejette jamais.
+// ------------------------------------------------------------
+export const DATEI_OFFLINE = "Offline — die Datei lässt sich gerade nicht laden. Mit Netz erneut öffnen.";
+export const DATEI_FEHLT = "Datei nicht gefunden (evtl. gelöscht)";
+export const DATEI_NICHT_LADBAR = "Die Datei lässt sich gerade nicht laden — bitte erneut öffnen.";
+export async function dateiLaden(laden, fileId, online = true) {
+  let datei = null, geworfen = false;
+  try { datei = await laden(fileId); } catch { geworfen = true; }
+  if (datei) return { datei, fehler: "" };
+  return { datei: null, fehler: online === false ? DATEI_OFFLINE : geworfen ? DATEI_NICHT_LADBAR : DATEI_FEHLT };
+}
+// ------------------------------------------------------------
+//  11.11.2026 · P016-F5 — UN DÉPÔT RÉUSSI NE CRIE PAS « KEINE BERECHTIGUNG ».
+//  Le dépôt d'un LN au Postfach pose aussi la marque `ln = "X"` sur les jours
+//  du plan. Le Teamleiter peut déposer (garde `dateien`) mais pas écrire le
+//  plan : `updateWeek` était refusé et l'écran affichait une erreur après un
+//  dépôt réussi. La marque n'est posée que si la porte du plan l'accepte ; le
+//  LN se lit de toute façon depuis state:ln (`postfachLn`). Aucun droit ne
+//  change : qui ne pouvait pas écrire le plan ne l'écrit toujours pas.
+// ------------------------------------------------------------
+export function lnPlanMarkeSetzen(updateWeek, z) {
+  if (typeof updateWeek !== "function" || !z || schreibWacheFehler("plan", "lnMarke")) return false;
+  updateWeek(z.wi, (ww) => {
+    const b = ww && ww.blocks && ww.blocks[z.bi]; if (!b) return;
+    (z.tage || []).forEach((d) => { if (b.days && b.days[d]) b.days[d].ln = "X"; });
+  });
+  return true;
+}
+
+// P016-F5, même famille : la facture rattachée (`rechnr`, croix RE) et les
+// retraits LN/RE touchent aussi le plan. Même garde : le registre fait foi,
+// le plan ne reçoit la marque que de qui peut l'écrire.
+export function planSchreiben(updateWeek, wi, fn) {
+  if (typeof updateWeek !== "function" || schreibWacheFehler("plan", "postfachMarke")) return false;
+  updateWeek(wi, fn);
+  return true;
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV 13 (P023-F4) — LA PHRASE NOMME CE QUI EST OFFERT.
+//  « Dokument hinzufügen » filtrait ses choix par les droits, mais la phrase
+//  restait fixe : l'Einsatzleitung, qui ne reçoit que « Foto », lisait
+//  « Leistungsnachweis, Rechnung, Tankbeleg oder Foto … mit Einsatzzeitraum ».
+//  La phrase suit maintenant les choix ; le Zeitraum n'est annoncé que si une
+//  pièce offerte en demande un (la photo va au dossier ouvert, sans Zeitraum).
+//  Les quatre pièces → la phrase d'avant, mot pour mot.
+// ------------------------------------------------------------
+const HINZUFUEGEN_WORT = { ln: "Leistungsnachweis", rechnung: "Rechnung", tankbeleg: "Tankbeleg", foto: "Foto" };
+export function hinzufuegenSatz(typen, tt = (x) => x) {
+  const da = Object.keys(HINZUFUEGEN_WORT).filter((k) => Array.isArray(typen) && typen.includes(k));
+  if (!da.length) return "";
+  const worte = da.map((k) => tt(HINZUFUEGEN_WORT[k]));
+  const liste = worte.length > 1 ? `${worte.slice(0, -1).join(", ")} ${tt("oder")} ${worte[worte.length - 1]}` : worte[0];
+  const zeitraum = da.some((k) => k !== "foto");
+  return `${liste} ${tt("zu dieser Baustelle hinzufügen")}${zeitraum ? ` — ${tt("mit Einsatzzeitraum")}.` : "."}`;
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV 14 — LA VIGNETTE NE LIT SON FICHIER QU'EN ENTRANT EN VUE.
+//  MESURÉ : `FotoThumb` lisait `file:<id>` (l'image entière) dès son montage.
+//  Un Kasten de 40 photos + 12 à la corbeille (repliée) lançait 52 lectures à
+//  l'ouverture du dossier, alors que FOTOS est sa dernière section. La règle
+//  de la maison (`sichtBeobachten`, marge 300 px) déclenche la lecture à
+//  l'entrée en vue ; un `<details>` fermé n'est jamais « en vue ». Sans
+//  IntersectionObserver, lecture immédiate comme hier. Rend le nettoyage :
+//  après lui, rien n'est lu ni rendu (composant démonté).
+// ------------------------------------------------------------
+export function fotoBeiSichtLaden(el, fileId, laden, onDatei, { IO, marge = "300px" } = {}) {
+  let lebt = true;
+  const opt = IO === undefined ? { marge } : { marge, IO };
+  const ab = sichtBeobachten(el, () => {
+    if (!lebt) return;
+    dateiLaden(laden, fileId).then((r) => { if (lebt && onDatei) onDatei(r.datei); });
+  }, opt);
+  return () => { lebt = false; ab(); };
+}
+// Le clic sur une vignette : la pièce déjà lue s'ouvre telle quelle ; sinon on
+// la lit maintenant (avant REV 14, un clic avant la fin du chargement — ou sur
+// une pièce illisible — ne faisait rien et ne disait rien).
+export async function fotoOeffnen(datei, fileId, laden, online = true) {
+  if (datei) return { datei, fehler: "" };
+  return dateiLaden(laden, fileId, online);
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · BA-06 T1 — UN JOUR DÉJÀ GEPRÜFT NE FAIT PLUS ÉCHOUER LE DÉPÔT.
+//  La porte `lnHochladen` (ln/managementRepository.js, rev-ln P092-3) refuse
+//  de remplacer un LN accepté sans `ersetzenBestaetigt`. Le Postfach dépose sur
+//  N cases : il sépare d'abord celles qui portent un LN accepté (à confirmer)
+//  des cases libres. La porte reste juge ; ceci ne fait que préparer la question.
+// ------------------------------------------------------------
+export const lnZielKey = (z) => `${z.weekTag}|${z.bi}|${(z.tage || [])[0]}`;
+export function lnZieleTeilen(ziele, lnState) {
+  const ln = lnState && typeof lnState === "object" ? lnState : {};
+  const geprueft = []; const frei = [];
+  for (const z of ziele || []) (lnRecAkzeptiert(ln[lnZielKey(z)]) ? geprueft : frei).push(z);
+  return { geprueft, frei };
 }

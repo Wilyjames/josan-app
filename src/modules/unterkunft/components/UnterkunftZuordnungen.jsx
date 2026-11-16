@@ -7,7 +7,7 @@
 //  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
 //  s'en charge.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
@@ -22,7 +22,7 @@ import { bedarfJeBaustelle, kapazitaetsBilanz,
 // 04.09.2026, ronde ABC — la matrice d'écriture : rouvrir une Zuordnung
 // ramène une part de loyer sur un chantier. Le bouton s'efface pour qui n'a
 // pas le droit d'écrire dans le domaine `unterkunft` — il ne se grise pas.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { UNTERKUNFT_ZUORDNUNG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const FORM_LEER = { unterkunftId: "", baustelle: "", von: "", bis: "", geplant: "", tatsaechlich: "" };
 
@@ -49,9 +49,24 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     zuordnungen, unterkuenfte, regeln,
   })).filter((r) => r.geplant > 0 || r.gedeckt > 0), [baustellen, planEintraege, baustellenAdr, zuordnungen, unterkuenfte, regeln]);
 
+  /** 25.10.2026 · GATE SWEEP ⓿ — LA CLEF DE L'ACTE, FRAPPÉE PAR L'ÉCRAN.
+   *  La garde du groupe ① vit dans la porte (`repository.js:1428` pour le bail,
+   *  `:1216` pour l'affectation) et ne s'exécute QUE si l'appelant lui donne sa
+   *  clef : sans elle, deux appels en vol écrivent deux enregistrements, et la
+   *  règle 13 (« un contrat ne se supprime pas ») interdit d'effacer le double.
+   *  Elle n'était frappée nulle part ici — mesuré par le rejeu du banc, cellules
+   *  DOUBLE CLICK et IDEMPOTENCE, avec `"clientRequestId":null` dans la pièce
+   *  écrite. Même idiome que `FuhrparkBereich.jsx:1073` : une clef par acte EN
+   *  ATTENTE, reposée à null quand l'acte a réussi — deux actes délibérés
+   *  gardent donc deux clefs (clause ⑬ de `gs1-rejeu-garde`). */
+  const neuRufRef = useRef(null);
+  // MOD-1111 : la clef est liée au CONTENU (schirmRegeln.js#rufFuerInhalt) — « geplant 3 » corrigé après un échec n'est plus avalé par « 2 ».
+  const neuRuf = () => rufFuerInhalt(neuRufRef, "ukz-neu-", form); const [neuZeichnen, setNeuZeichnen] = useState(0);
+
   const anlegen = async () => {
     try {
-      await unterkunftZuordnungRepository.anlegen(form, akteur);
+      await unterkunftZuordnungRepository.anlegen({ ...form, clientRequestId: neuRuf() }, akteur);
+      neuRufRef.current = null;
       setForm({ ...FORM_LEER, von: heute() });
       toast && toast(tt("Zuordnung angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
@@ -71,20 +86,20 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     const roh = String(wert == null ? "" : wert).trim();
     const n = roh === "" ? NaN : Number(roh);
     if (!Number.isFinite(n) || n < 0) {
-      toast && toast(tt("Bitte eine Zahl eintragen — ein leeres Feld ändert nichts."), "err");
+      toast && toast(tt("Bitte eine Zahl eintragen — ein leeres Feld ändert nichts."), "err"); setNeuZeichnen((x) => x + 1);   // MOD-1111 : la cellule reprend la valeur gardée
       return;
     }
     try {
       await unterkunftZuordnungRepository.aendern(z.id, { [feld]: n }, akteur);
       toast && toast(tt("Zuordnung angepasst ✓"));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(e.message, "err"); setNeuZeichnen((x) => x + 1); }
   };
   const beenden = async (z) => {
     // n°328, balayage de famille : une Zuordnung n'a pas de champ `name` non
     // plus — la boîte annonçait donc toujours un UUID. Elle nomme maintenant
     // la maison, le chantier et la période, comme la ligne du tableau.
     // ============================================================
-    //  04.09.2026, règle (1) de Wilfrid · audit A2-19 — LA QUESTION NE
+    //  04.09.2026, règle (1) de Proprietaire · audit A2-19 — LA QUESTION NE
     //  DISAIT PAS CE QU'ELLE COÛTE, ET N'EXIGEAIT RIEN.
     //
     //  Son voisin `wiederOeffnen` (vingt lignes plus bas) sait dire l'effet
@@ -130,14 +145,14 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     <>
       {/* ---------- §6 : le besoin, chantier par chantier ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🏗</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🏗")}</span>
           <span className="sec-t">{tt("BEDARF JE BAUSTELLE")} ({bedarf.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Wer weit von der Baustelle wohnt, braucht wahrscheinlich ein Bett — die Schwelle ist einstellbar (Regeln, Reiter Verträge). Das System zeigt, es entscheidet nicht: kein Mitarbeiter wird still ausgeschlossen, unklare Adressen stehen als Prüfen da.")}</div>
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
-          {!bedarf.length && <div className="empty uk-empty">
+          {!bedarf.length && <LeerOderFehlerSchalter quelle={UNTERKUNFT_ZUORDNUNG_KEY}><div className="empty uk-empty">
             <span className="empty-ic" aria-hidden="true">🏗</span>
-            {tt("Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div>}
+            {tt("Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div></LeerOderFehlerSchalter>}
           {/* 04.09.2026, ronde RESPONSIVE (loi L1/L3) — SEPT COLONNES DE
               LECTURE. Aucun champ, aucun bouton : sous 620 px `.tbl-karten`
               rend un chantier par carte, chaque nombre sur sa ligne avec son
@@ -176,7 +191,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
 
       {/* ---------- §5B : les Zuordnungen ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔗</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔗")}</span>
           <span className="sec-t">{tt("ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT")} ({zuordnungen.filter((z) => !z.beendet).length})</span></div>
         <div className="sec-b">
           {unterkuenfte.map((u) => {
@@ -214,7 +229,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                   {b.nichtGenutzt > 0 && <span className="wchip amber">{b.nichtGenutzt} {tt("reserviert, ungenutzt")}</span>}
                 </div>
                 <div className="table-scroll" style={{ marginTop: 8 }}>
-                  {/* 05.09.2026, ronde PREMIUM (loi L2 de Wilfrid) — SIX
+                  {/* 05.09.2026, ronde PREMIUM (loi L2 de Proprietaire) — SIX
                       COLONNES DONT DEUX CHAMPS DE NOMBRE. Sous 620 px la
                       Zuordnung devient une carte nommee (`.tbl-karten`,
                       `data-label`) ; au bureau le tableau ne bouge pas. */}
@@ -223,13 +238,13 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                     <th className="r">{tt("geplant")}</th><th className="r">{tt("tatsächlich")}</th><th className="no-print" />
                   </tr></thead><tbody>
                     {eigene.map((z) => (
-                      <tr key={z.id}>
+                      <tr key={z.id} data-such-key={"zuordnung:" + z.id}>
                         <td className="b" data-label={tt("Baustelle")}>{z.baustelle}
                           {/* n°101 : pourquoi cette ligne ne pèse pas encore
                               sur la capacité — dit, au lieu d'être caché. */}
                           {lage(z) === "bevorstehend" && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bevorstehend")}</span>}
                           {lage(z) === "abgelaufen" && <span className="wchip slate" style={{ marginLeft: 6 }}>{tt("abgelaufen")}</span>}</td>
-                        <td className="tnum" data-label={tt("von")}>{z.von}</td><td className="tnum" data-label={tt("bis")}>{z.bis || tt("offen")}</td>
+                        <td className="tnum" data-label={tt("von")}>{datumDe(z.von)}</td><td className="tnum" data-label={tt("bis")}>{z.bis ? datumDe(z.bis) : tt("offen")}</td>
                         {/* 04.09.2026, règle (3) · audit des champs : la
                             largeur nommée de la maison (`w-menge`, 6 ch)
                             remplace le 64 px réinventé ici. `.r` garde
@@ -250,12 +265,12 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                               va comme son frère.
                             ============================================================ */}
                         <td className="r" data-label={tt("geplant")}>{darfIchSchreiben
-                          ? <input className="inp cell r w-menge" type="number" min="0"
+                          ? <input className="inp cell r w-menge" type="number" min="0" key={`g:${z.geplant}:${neuZeichnen}`}
                             defaultValue={z.geplant}
                             onBlur={(e) => +e.target.value !== +z.geplant && zahlSetzen(z, "geplant", e.target.value)} />
                           : <span className="tnum">{z.geplant}</span>}</td>
                         <td className="r" data-label={tt("tatsächlich")}>{darfIchSchreiben
-                          ? <input className="inp cell r w-menge" type="number" min="0"
+                          ? <input className="inp cell r w-menge" type="number" min="0" key={`t:${z.tatsaechlich}:${neuZeichnen}`}
                             defaultValue={z.tatsaechlich}
                             onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} />
                           : <span className="tnum">{z.tatsaechlich}</span>}</td>
@@ -286,11 +301,11 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                   {beendete.map((z) => {
                     const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
                     return (
-                      <tr key={z.id}>
+                      <tr key={z.id} data-such-key={"zuordnung:" + z.id}>
                         <td className="b" data-label={tt("Unterkunft")}>🏠 {(haus && haus.name) || "—"}</td>
                         <td data-label={tt("Baustelle")}>{z.baustelle}</td>
-                        <td className="tnum" data-label={tt("von")}>{z.von}</td>
-                        <td className="tnum" data-label={tt("beendet zum")}>{z.bis || "—"}</td>
+                        <td className="tnum" data-label={tt("von")}>{datumDe(z.von)}</td>
+                        <td className="tnum" data-label={tt("beendet zum")}>{z.bis ? datumDe(z.bis) : "—"}</td>
                         <td className="r tnum" data-label={tt("geplant")}>{z.geplant}</td>
                         <td className="no-print uk-zplan-akt">
                           {darfIchSchreiben && (
@@ -307,7 +322,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
             </details>)}
 
           {/* ---- Neue Zuordnung ---- */}
-          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+          {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>   {/* P019-F4 : lecture seule = pas de formulaire */}
             <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Zuordnung")}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
               <label>{tt("Unterkunft")}
@@ -334,7 +349,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                 <button className="btn-prim fp-einst-btn" data-anker="unterkunft-zuordnung-anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       </section>
     </>

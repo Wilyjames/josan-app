@@ -51,7 +51,7 @@ import { gleicherName, clean } from "../format.js";
 import { entscheidungenFuer } from "../entscheidungen.js";
 import { betrifftPerson, betrifftSchicht } from "../kompass.js";
 import { fileGelesen } from "../../modules/koordination/sichten.js";
-import { maPlanbar } from "../../modules/verwaltung/logic.js";
+import { maPlanbar } from "../../modules/verwaltung/logic.js"; import { maIdVonName, maIdAusDocs } from "../../modules/verwaltung/medizinUrteil.js";
 import { nkFuerProbe } from "../audit/nichtkonformitaeten.js";
 import { lnWarteschlange, dossierMeta } from "../../modules/ln/dossier.js";
 import { wochenStatus } from "../../modules/bestaetigung/logic.js";
@@ -68,7 +68,7 @@ import { maFahrtAm } from "../../modules/fahrgemeinschaft/logic.js";
 import { DIMENSION_IDS } from "./dimensionen.js";
 import { matNormalisieren, matAnzeige } from "../atws.js";
 import { koepfeAm } from "../../modules/unterkunft/logic.js";
-import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js";
+import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js"; import { lehreKontextFuerBaustelle } from "../../modules/erfahrung/verbundenLehren.js";   // PLAN SMART 12.11 · CH10 : le client du chantier juge ses leçons (AUS smart.erfahrung_verbunden = { kunde: null }, comme hier)
 import { dayDate, isoDay, DAYS } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
@@ -169,7 +169,8 @@ function unterlagenDerPerson(welt, name) {
   const meine = (welt.maDokumente || []).filter((d) => d && gleicherName(d.maName || d.name, name));
   const funktionen = (welt.funktionenJePerson && welt.funktionenJePerson[name]) || [];
   const stand = maPlanbar(meine, welt.dokumentTypen, funktionen,
-    welt.jetzt ? new Date(welt.jetzt) : new Date(), welt.einstellungen || null);
+    welt.jetzt ? new Date(welt.jetzt) : new Date(), welt.einstellungen || null,
+    { maId: maIdVonName(welt.stammdaten, name) || maIdAusDocs(meine) });   // DROITS-FUITES B2 : la personne
   const eintraege = stand.gruende.map((g) => eintrag(
     g.fehlt ? "Voraussetzung fehlt"
       : g.ablaufAm ? "Nachweis abgelaufen"
@@ -877,7 +878,7 @@ function margeDerBaustelle(welt, name) {
     .find((z) => txt(z && z.baustelle).toLowerCase() === txt(name).toLowerCase());
   if (!zeile) return gruppe("Marge", "radar", []);
   const posten = [["Lohn", zeile.lohn], ["Kraftstoff", zeile.kraftstoff],
-    ["Material", zeile.material], ["Unterkunft", zeile.unterkunft], ["Kfz", zeile.kfz]];
+    ["Material", zeile.material], ["Unterkunft", zeile.unterkunft], ["Kfz", zeile.kfz], ["Pauschal-Umlage", zeile.pauschalUmlage]];   // 27.10.2026 : « sépare le Kfz »
   const eintraege = posten
     .filter(([, wert]) => Number.isFinite(+wert))
     .map(([posten_, wert]) => eintrag("Kostenposten", {
@@ -1225,7 +1226,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       auftragDerBaustelle(welt, name),
       unterkuenfteDerBaustelle(welt, name),
       margeDerBaustelle(welt, name),
-      lektionenFuer(welt, { kunde: null }),
+      lektionenFuer(welt, lehreKontextFuerBaustelle(welt, name)),
       auditProbeDerBaustelle(welt, name),
       maengelDerBaustelle(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle: name })),
@@ -1257,7 +1258,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
     return { objekt: { art, baustelle, weekTag }, gruppen: [
       personenDesLn(welt, baustelle, weekTag),
       standDesLn(welt, baustelle, weekTag),
-      lektionenFuer(welt, { kunde: null }),
+      lektionenFuer(welt, lehreKontextFuerBaustelle(welt, baustelle)),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle })),
       ...nochNicht("ln"),
     ] };

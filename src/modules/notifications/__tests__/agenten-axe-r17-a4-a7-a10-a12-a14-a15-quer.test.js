@@ -9,6 +9,7 @@
 //  n'est recite de memoire, le fichier est ouvert par le banc lui-meme.
 // ============================================================
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";   // R33 Etappe 2 : 🧹 verlangt ein Dispo-Profil mit Schreibrecht „meldungen“
 import process from "node:process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -40,7 +41,9 @@ const WHO = { art: "dispo", drole: "lohn" };
 const MA = { art: "ma", id: "dorian-hellmann" };
 const NOW = new Date("2026-09-03T10:00:00.000Z");
 
+afterEach(() => setVerlaufAkteur(null));
 beforeEach(() => {
+  setVerlaufAkteur({ name: "Test", drole: "master" });   // R33 Etappe 2 : Aufräumen nur mit Dispo-Sitzung
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false);
   _resetDemo && _resetDemo();
@@ -50,6 +53,16 @@ afterEach(() => { vi.restoreAllMocks(); });
 // ------------------------------------------------------------
 //  A4 — LES DECLENCHEURS
 // ------------------------------------------------------------
+// 11.11.2026 · P065-G1 — `antragBearbeiten` retire maintenant la cloche « Neuer …-Antrag » à la décision. Ces bancs
+// mesurent le BALAYAGE d'une cloche restée après un fait réglé : ils vérifient d'abord que la décision l'a retirée,
+// puis la reposent telle qu'un ancien poste (ou un retrait tombé) l'aurait laissée.
+async function glockeBleibtLiegen(a, who = { art: "dispo", drole: "verwaltung" }) {
+  expect((await notificationsRepository.list(who)).some((n) => n.id === "antrag:" + a.id), "la décision a retiré sa cloche").toBe(false);
+  await notificationsRepository.sende({ id: "antrag:" + a.id, an: "dispo:" + who.drole, typ: "antrag_neu", prioritaet: "wichtig",
+    titel: "Neuer Schichttausch-Antrag", text: a.name || "", ziel: { view: "antr" } });
+  expect((await notificationsRepository.list(who)).some((n) => n.id === "antrag:" + a.id), "la cloche restée est là").toBe(true);
+}
+
 describe("R17 · A4 — chaque producteur de notification est recense", () => {
   const fabriques = Object.entries(ereignisse)
     .filter(([nom, v]) => typeof v === "function" && /Notif$/.test(nom));
@@ -123,13 +136,32 @@ describe("R17 · A4 — chaque producteur de notification est recense", () => {
       .toBeGreaterThan(0);
   });
 
-  it("A4 ④ — un avis emis SANS adresse ne pretend pas etre livre", async () => {
+  it("A4 ④ — un avis emis SANS adresse ne pretend pas etre livre : il SE REFUSE", async () => {
+    // 15.10.2026 · LAUF 4, D1 — LA CLAIM DE CET ESSAI N'A PAS CHANGE, SON
+    // MECANISME SI, ET C'EST UN ARBITRAGE DU BOSS (commission COORD) : un
+    // objet qui n'est pas un avis SE REFUSE, avec motif nomme, AU LIEU DE
+    // S'ECRIRE. Avant, la porte rendait l'entree apres l'avoir RANGEE avec un
+    // id fabrique (`nx-…`) et un `console.warn` ; elle n'arrivait chez
+    // personne — ce que cet essai verifiait deja — mais elle restait dans le
+    // magasin et chaque remise du monde la reemettait.
+    //   Les deux assertions d'origine sont GARDEES telles quelles (l'emetteur
+    // est averti ; l'orphelin n'est dans la liste de personne). Ce qui
+    // s'ajoute : il n'est plus ecrit DU TOUT, et l'emetteur est averti par le
+    // MOTIF de son refus, ce qui est plus fort qu'un cri de console.
+    // Banc de la commission : src/__tests__/rappels-1114/p72-d1-24-un-non-avis-ne-s-ecrit-pas.test.js
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     // La porte PUBLIQUE (celle que les producteurs appellent) controle l'adresse.
-    await notificationsRepository.sende({ id: "a4-orphelin", typ: "x", titel: "Sans adresse" });
-    expect(warn, "l'emetteur est averti").toHaveBeenCalled();
+    let motif = null;
+    try {
+      await notificationsRepository.sende({ id: "a4-orphelin", typ: "x", titel: "Sans adresse" });
+    } catch (e) { motif = e && e.message; }
+    expect(motif, "l'emetteur est averti — par le motif de son refus").toMatch(/ohne Empfänger/);
     for (const who of [MA, WHO, { art: "dispo", drole: "master" }])
       expect((await _kvBackend.list(who)).map((n) => n.id)).not.toContain("a4-orphelin");
+    // ET IL N'EST PLUS ECRIT NULLE PART, pas meme hors des listes routees.
+    expect((await notificationsRepository.meldungenVomTyp(null)).map((n) => n.id))
+      .not.toContain("a4-orphelin");
+    warn.mockRestore();
   });
 });
 
@@ -166,6 +198,7 @@ describe("R17 · A7 — le push est un canal, la cloche est le registre", () => 
       id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
+    await glockeBleibtLiegen(a);   // 11.11.2026 (P065-G1) : la décision retire désormais SA cloche — le balayage garde son sujet : une cloche restée (ancien poste, retrait tombé)
     const meldungen = await notificationsRepository.list({ art: "dispo", drole: "verwaltung" });
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(notificationsRepository, "zurueckziehen")

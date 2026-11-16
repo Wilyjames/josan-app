@@ -1,0 +1,67 @@
+{
+  "maison_posee": true,
+  "pathname": "/plan/kw48-2026",
+  "semaine": "(99+) [TEST] JOSAN Cockpit — Einsatzplanung",
+  "lignes": [
+    {
+      "nom": "VT2609-B05 Darmstadt",
+      "meta": "A9001005"
+    },
+    {
+      "nom": "VT2609-B01 Frankfurt",
+      "meta": "A9001001"
+    },
+    {
+      "nom": "VT2609-B07 Kaiserslautern",
+      "meta": "A9001007"
+    },
+    {
+      "nom": "VT2609-B05 Darmstadt",
+      "meta": "HEAG mobilo · A9001005"
+    },
+    {
+      "nom": "VT2609-B01 Frankfurt",
+      "meta": "DB InfraGO · RB Mitte · A9001001"
+    },
+    {
+      "nom": "VT2609-B02 Mannheim",
+      "meta": "DB InfraGO · RB Südwest · A9001002"
+    },
+    {
+      "nom": "VT2609-B06 Nürnberg",
+      "meta": "DB InfraGO · RB Süd · A9001006"
+    },
+    {
+      "nom": "VT2609-B02 Mannheim",
+      "meta": "A9001002"
+    },
+    {
+      "nom": "VT2609-B03 Karlsruhe",
+      "meta": "A9001003"
+    },
+    {
+      "nom": "VT2609-B02 Mannheim",
+      "meta": "A9001002"
+    },
+    {
+      "nom": "VT2609-B02 Mannheim",
+      "meta": "A9001002"
+    },
+    {
+      "nom": "VT2609-B04 Saarbrücken",
+      "meta": "A9001004"
+    },
+    {
+      "nom": "VT2609-B06 Nürnberg",
+      "meta": "A9001006"
+    },
+    {
+      "nom": "Musterstadt A - déroulement nominal",
+      "meta": "KUNDE-MUSTER"
+    },
+    {
+      "nom": "(ohne Namen)",
+      "meta": ""
+    }
+  ]
+}

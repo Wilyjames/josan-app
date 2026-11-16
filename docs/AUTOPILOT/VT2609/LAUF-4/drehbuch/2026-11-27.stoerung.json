@@ -30,7 +30,7 @@
      "profil": "lohn",
      "schirm": "loehne",
      "anker": "kondition.version",
-     "wert": "Piotr Zieliński · vollzeit_168 · Steuerklasse 1",
+     "wert": "Mitarbeiter 13 · vollzeit_168 · Steuerklasse 1",
      "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299"
     }
    ],
@@ -71,7 +71,7 @@
    "tor": "lohnsaetze.stammdatenSchreiben",
    "torOrt": "src/lib/lohnsaetze.js:521",
    "eingabe": {
-    "mitarbeiter": "M13 Piotr Zieliński",
+    "mitarbeiter": "M13 Mitarbeiter 13",
     "feld": "Telefon",
     "neu": "0151 2604 1313",
     "quelle": "Personalbogen vom 26.11"
@@ -90,7 +90,7 @@
      "profil": "verwaltung",
      "schirm": "stamm",
      "anker": "stammdaten.mitarbeiter-suche",
-     "wert": "Piotr Zieliński · 0151 2604 1313"
+     "wert": "Mitarbeiter 13 · 0151 2604 1313"
     },
     {
      "profil": "master",
@@ -140,7 +140,7 @@
    "tor": "lohnsaetze.stammdatenSchreiben",
    "torOrt": "src/lib/lohnsaetze.js:521",
    "eingabe": {
-    "mitarbeiter": "M13 Piotr Zieliński",
+    "mitarbeiter": "M13 Mitarbeiter 13",
     "feld": "Steuerklasse",
     "alt": "1",
     "neu": "4",
@@ -360,14 +360,14 @@
      "profil": "teamleiter",
      "schirm": "verlauf",
      "anker": "verlauf.koerper",
-     "wert": "Piotr Zieliński",
+     "wert": "Mitarbeiter 13",
      "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     },
     {
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf.filter-person",
-     "wert": "Piotr Zieliński"
+     "wert": "Mitarbeiter 13"
     }
    ],
    "kontrollen": [],
@@ -423,7 +423,7 @@
      "profil": "gf",
      "schirm": "loehne",
      "anker": "kondition.version",
-     "wert": "Piotr Zieliński · Steuerklasse 1",
+     "wert": "Mitarbeiter 13 · Steuerklasse 1",
      "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299"
     }
    ],
@@ -479,7 +479,7 @@
      "profil": "master",
      "schirm": "stamm",
      "anker": "stammdaten.verbunden-oeffnen",
-     "wert": "Piotr Zieliński"
+     "wert": "Mitarbeiter 13"
     }
    ],
    "kontrollen": [],

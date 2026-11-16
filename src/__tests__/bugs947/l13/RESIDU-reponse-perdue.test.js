@@ -78,16 +78,27 @@ const zeileVon = async (id) => {
 // La correction apres une reponse perdue, telle que l'ecran la produit :
 // DEUX clefs differentes pour UN seul geste voulu. C'est exactement ce que
 // `zahlungRufRef.current = ""` dans les deux `onChange` fabrique.
+// PR-verw-c-05 (r28, 11.11.2026) : sur une echeance SOLDEE, le second versement est refuse
+// (`bereits_bezahlt`) ; l'ecran demande « Bereits bezahlt — trotzdem erfassen? » et ne cumule
+// qu'apres ce oui. Le cumul mesure ci-dessous est donc celui d'une surpaye CONFIRMEE.
 const zweiRufe = async (e) => {
   await unterkunftZahlungRepository.erfassen(e.id, { betrag: 900, clientRequestId: "r-perdu" }, "Banc");
-  await unterkunftZahlungRepository.erfassen(e.id, { betrag: 950, clientRequestId: "r-korrigiert" }, "Banc");
+  await unterkunftZahlungRepository.erfassen(e.id, { betrag: 950, clientRequestId: "r-korrigiert",
+    ueberzahlungBestaetigt: true }, "Banc");
 };
 
 describe("① LE PRIX DE LA BRANCHE CHOISIE — ou la trace est, et ou elle n'est PAS", () => {
   it("le cumul a lieu : 1850 € pour 900 dus (deux clefs, un seul geste voulu)", async () => {
     const u = await hausAnlegen();
     const e = await echeance(u);
-    await zweiRufe(e);
+    // PR-verw-c-05 : sans le oui, la correction est REFUSEE et rien ne cumule
+    await unterkunftZahlungRepository.erfassen(e.id, { betrag: 900, clientRequestId: "r-perdu" }, "Banc");
+    await expect(unterkunftZahlungRepository.erfassen(e.id, { betrag: 950, clientRequestId: "r-korrigiert" }, "Banc"))
+      .rejects.toMatchObject({ code: "bereits_bezahlt" });
+    expect((await zeileVon(e.id)).betragIst).toBe(900);
+    // avec le oui (la boite de l'ecran), le cumul a lieu
+    await unterkunftZahlungRepository.erfassen(e.id, { betrag: 950, clientRequestId: "r-korrigiert",
+      ueberzahlungBestaetigt: true }, "Banc");
     expect((await zeileVon(e.id)).betragIst).toBe(1850);
   });
 

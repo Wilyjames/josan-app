@@ -6,7 +6,7 @@
 //  des pages (src/diagnose/schirme-nach-abbildung.json) les LIT ici plutôt
 //  que d'en garder une seconde copie qui divergerait au premier renommage.
 //
-//  CE QUE WILFRID ORDONNE (29.09.2026) : « tout doit etre programmer de
+//  CE QUE PROPRIETAIRE ORDONNE (29.09.2026) : « tout doit etre programmer de
 //  telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% ».
 //  Le registre (F7) ne prend un écran que s'il porte des ANCRES STABLES et
 //  une RECETTE. Jusqu'ici, les sept écrans de la phase C n'en portaient
@@ -98,7 +98,7 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("akte.leer", "l'état vide : aucune Baustelle choisie"),
       nachGeste(zone("akte.fehler", "le refus d'une porte, dit en toutes lettres"), "akte.checkliste-oeffnen"),
       geste("akte.schliessen", "fermer le panneau"),
-      geste("akte.dokument-oeffnen", "ouvrir un document de la liste", false),
+      geste("akte.dokument-oeffnen", "ouvrir un document de la liste", false), geste("akte.dokumente-ordnen", "ranger les documents : nach KW, nach Typ ou la liste d'avant (K1-AUSGABE-RUECKGABE, 31.10.2026)", false),
       geste("akte.checkliste-oeffnen", "ouvrir la Baustellen-Checkliste de cette AKTE"),
       geste("akte.kontrolle-vorbereiten", "préparer une Baustellenkontrolle"),
       // 01.10.2026 · S5 — L'AUDIT-PROBE ET LE NACHWEIS-PAKET (concept concret
@@ -147,6 +147,7 @@ export const PHASEC_SCHIRME_ANKER = [
       // ============================================================
       zone("akte.audit-kette", "la chaîne de l Audit-Probe, montée dans l AKTE qui porte son objet"),
       zone("akte.verbunden-schirm", "la section « Verbunden » : tout ce qui est relié à ce chantier"),
+      geste("akte.verbunden-mehr", "lit AU CLIC les Unterkünfte et les Lektionen du volet Verbunden (AUD-D18-003, 04.11.2026)"),
       zone("akte.neuer-auftrag-schirm", "la section « Neue Baustelle aus dem Auftrag » et sa chaîne"),
     ],
     rezept: [
@@ -226,8 +227,8 @@ export const PHASEC_SCHIRME_ANKER = [
       "Lire dokument.empfaenger : les personnes des Schichten du document, sous leur nom « abgerechnet als » ; une personne sans fiche porte « ohne Zugang zur App » et n'a pas de case.",
       "Lire dokument.synthese : quatre lignes AVANT l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage ; une ligne non mesurée porte « nicht gemessen », jamais zéro.",
       "Lire dokument.dimensionen : les cinq dimensions avec leur situation et leur phrase, la synthèse en une ligne (« Kunde unterschrieben — interne Kontrolle fehlt »), et la prochaine action utile ; une situation non mesurée porte la pastille neutre, jamais la verte.",
-      // Wortlaut 473, lot H2 : premisse corrigee. Decision de Wilfrid du 02.10.2026 (« des que le LN-Manager freigeben, ca doit etre considere comme complet », vertrauen.js freigabePflichtPruefen) : une Pflichtangabe ouverte ne refuse plus la liberation.
-      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen ».",
+      // Wortlaut 473, lot H2 : premisse corrigee. Decision de Proprietaire du 02.10.2026 (« des que le LN-Manager freigeben, ca doit etre considere comme complet », vertrauen.js freigabePflichtPruefen) : une Pflichtangabe ouverte ne refuse plus la liberation.
+      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Proprietaire du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen ».",
       // 01.10.2026 — CETTE RECETTE NE VISAIT AUCUNE ANCRE D'ÉCRAN. Elle ne
       // nommait que `dokument.bearbeiten`, qui est une ancre de PORTE et non
       // de cet écran : le registre la déclarait sans cible, et la déclarer
@@ -255,6 +256,18 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("checkliste.kopf", "le titre, le chantier et la version du gabarit suivi"),
       nachGeste(zone("checkliste.fehler", "le refus d'un geste, dit en toutes lettres"), "checkliste.entwurf-speichern"),
       zone("checkliste.abgleich", "le rapprochement AKTE / Baustelle et son état"),
+      // R35 · 27.10.2026 (Inhaber) : la Projekt-Nr de la Baustelle (Akte, puis plan), un projet en plus.
+      zone("checkliste.projekt", "la Projekt-Nr de la Baustelle — un projet, s'il existe, passe devant"),
+      // R35 : une Checkliste par Baustelle ET par Zeitraum, réglable par qui écrit.
+      zone("checkliste.zeitraum", "le Zeitraum de cette Checkliste et les autres Checklisten de la Baustelle"),
+      geste("checkliste.zeitraum-kette", "rouvrir la Checkliste d'un autre Zeitraum", false),
+      zone("checkliste.zeitraum-setzen", "les champs von / bis du Zeitraum"),
+      geste("checkliste.zeitraum-von", "le premier jour du Zeitraum"),
+      geste("checkliste.zeitraum-bis", "le dernier jour du Zeitraum"),
+      geste("checkliste.zeitraum-uebernehmen", "prendre ce Zeitraum pour la Checkliste"),
+      geste("checkliste.zeitraum-standard", "revenir aux jours travaillés"),
+      zone("checkliste.zeitraum-ueberlappung", "l'avertissement : ce Zeitraum recouvre une autre Checkliste"),
+      zone("checkliste.ok-ohne-akte", "R35 C2 : sans Akte, les cases OK sont désactivées et cette phrase dit pourquoi"),
       // Wortlaut 246 : la section qui s'applique, et pourquoi — l'Auftrag de
       // JOSAN (A), d'une Fremdfirma (B), ou l'endroit où trancher.
       zone("checkliste.auftrag", "la section qui s'applique : A pour JOSAN, B pour une Fremdfirma, ou à trancher au Schicht-Detail"),
@@ -280,6 +293,7 @@ export const PHASEC_SCHIRME_ANKER = [
       "Lire checkliste.personal : une fonction dont le sigle n'a pas été reconnu porte la pastille « Kürzel roh » — jamais fondue en silence.",
       "Lire checkliste.offen : les manques obligatoires d'abord ; cliquer checkliste.alle-anzeigen déroule le reste et le bouton disparaît.",
       "Cliquer checkliste.entwurf-speichern : une version paraît dans checkliste.versionen ; une version signée n'est jamais réécrite.",
+      "R35 : poser checkliste.zeitraum-von et checkliste.zeitraum-bis, cliquer checkliste.zeitraum-uebernehmen : la fiche ne montre que ce Zeitraum ; checkliste.entwurf-speichern ouvre SA chaîne, et une chaîne dont le Zeitraum recouvre lui allume checkliste.zeitraum-ueberlappung.",
       "À 375 px : une colonne ; checkliste.aktionen colle au bas de l'écran, au-dessus de la zone sûre.",
     ],
   },
@@ -299,6 +313,10 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("kontrolle.schon-da", "les contrôles déjà préparés"),
       zone("kontrolle.aktionen", "le pied de gestes de l'écran"),
       zone("kontrolle.dokument", "le document préparé, monté dans cet écran"),
+      // R34 · 27.10.2026 (Inhaber : « on doit pouvoir choisir ») — la saisie
+      // « In der App ausfüllen » (KontrolleErfassung.jsx, montée ici).
+      zone("kontrolle.erfassung", "papier ou app : Bewertungen, Sicherungskräfte, Bemerkungen, Mängel"),
+      geste("kontrolle.erfassung-modus", "choisir « Auf Papier » ou « In der App ausfüllen »", false),
       geste("kontrolle.schliessen", "fermer le panneau"),
       geste("kontrolle.umfang-waehlen", "choisir l'étendue", false),
       geste("kontrolle.tag-waehlen", "choisir ou retirer un jour", false),

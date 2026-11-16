@@ -12,6 +12,8 @@
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
 import { mengeZahl } from "./logic.js";
+import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
+import { einheitFamilie, einheitWort } from "./materialName.js";   // §17.24 : la table des familles, une seule autorité
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -62,7 +64,55 @@ export function bestandsLage(positionen = []) {
   }
   const gebunden = MAT_LAGE.filter((l) => LAGE_GEBUNDEN[l]).reduce((s, l) => s + je[l], 0);
   const gesamt = MAT_LAGE.reduce((s, l) => s + je[l], 0);
-  return { ...je, gebunden, gesamt,
+  // ============================================================
+  //  11.11.2026 · REVUE c-material §17.24 — CES ONZE NOMBRES SONT DES SOMMES
+  //  DE TOUS LES ARTICLES (BUGS-947 · S169-4/6).
+  //
+  //  « BESTANDSLAGE · 77 Einheiten » peut être 20 Kegel, 50 Meter de câble et
+  //  7 Rollen : le mot « Einheiten » recouvre le mélange au lieu de le dire.
+  //  Chaque tuile des neuf états, `frei` et `gebunden` ont le même défaut.
+  //
+  //  CE QUE JE PEUX FAIRE ICI, ET CE QUE JE NE PEUX PAS. Les lignes que cet
+  //  écran reçoit (`positionen`, `bestand`) sont fabriquées par `App.jsx`
+  //  (l. 15766-15777) et NE PORTENT PAS l'unité de l'article — alors que
+  //  l'objet article est sous la main des deux côtés. `src/legacy/App.jsx`
+  //  n'est pas à moi (jeton) : la demande est partie, AVANT/APRÈS à la ligne.
+  //
+  //  Donc : ce juge prépare la vérité et ne l'invente pas. Quand les lignes
+  //  portent leur unité, il rend `einheiten` (par famille) et dit
+  //  `einheitenVollstaendig` ; tant qu'une seule ligne ne la porte pas, il le
+  //  dit AUSSI, et l'écran s'en tient au nombre d'aujourd'hui. « Inconnu se
+  //  dit, il ne se chiffre pas » — on ne signe pas « Stück » par défaut.
+  // ============================================================
+  const jeEinheit = {};
+  let ohneEinheit = 0;
+  for (const p of positionen || []) {
+    if (!p) continue;
+    const l = p.lage && MAT_LAGE.includes(p.lage) ? p.lage : lageVon(p.status);
+    const wort = clean(p.einheit);
+    const m = mengeZahl(p.menge) || 0;
+    if (!wort) { if (m) ohneEinheit += m; continue; }
+    const f = einheitFamilie(wort) || wort;
+    const topf = jeEinheit[l] || (jeEinheit[l] = new Map());
+    const v = topf.get(f) || { familie: f, einheit: einheitWort(f) || wort, menge: 0 };
+    v.menge = Math.round((v.menge + m) * 100) / 100;
+    topf.set(f, v);
+  }
+  const listeVon = (lagen) => {
+    const je2 = new Map();
+    for (const l of lagen) for (const v of (jeEinheit[l] || new Map()).values()) {
+      const alt = je2.get(v.familie) || { familie: v.familie, einheit: v.einheit, menge: 0 };
+      alt.menge = Math.round((alt.menge + v.menge) * 100) / 100;
+      je2.set(v.familie, alt);
+    }
+    return [...je2.values()].filter((v) => v.menge !== 0)
+      .sort((a2, b2) => b2.menge - a2.menge || String(a2.einheit).localeCompare(String(b2.einheit), "de"));
+  };
+  const einheiten = Object.fromEntries([...MAT_LAGE.map((l) => [l, listeVon([l])]),
+    ["gesamt", listeVon(MAT_LAGE)],
+    ["gebunden", listeVon(MAT_LAGE.filter((l) => LAGE_GEBUNDEN[l]))],
+    ["frei", listeVon(["verfuegbar"])]]);
+  return { ...je, gebunden, gesamt, einheiten, einheitenVollstaendig: ohneEinheit === 0, mengeOhneEinheit: ohneEinheit,
     // BUGS-947 · S168-5 — CE QUI N'EST PAS ENCORE RENTRE N'EST PAS LIBRE.
     //
     // `frei` valait `verfuegbar + zurueck`. Or la lage `zurueck` reunit
@@ -166,14 +216,17 @@ export function wiederverwendung(bedarf = {}, umfeld = {}) {
   // `benutzt === false` = quelqu'un a CONSTATÉ que rien n'a servi. Un champ
   // absent ne le prouve pas : on ne le compte pas comme une occasion sûre.
   const unbenutzt = (v) => v.lage === "geliefert" && v.benutzt === false;
+  // BA-05 · VT2609 material-7 — DÉCISION M1 (12.11.2026, option A) : « Team » = la MÊME BAUSTELLE que le
+  // besoin (`bedarf.baustelle`), définition simple. Un `team` posé par l'appelant reste lu tel quel.
+  const imTeam = (v) => !!v.team || (!!clean(b.baustelle) && norm(v.baustelle) === norm(b.baustelle));
   const rang = (v) => {
-    if (v.team) return 0;                       // déjà dans les mains de l'équipe
+    if (imTeam(v)) return 0;                    // déjà dans les mains de l'équipe (même Baustelle)
     if (v.storniert) return 1;                  // libéré par une annulation
     if (v.lage === "zurueck") return 2;         // en retour
     if (unbenutzt(v)) return 3;                 // sorti et constaté non utilisé
     return 4;                                   // sur un chantier voisin
   };
-  const grund = (v) => v.team ? "bereits beim Team"
+  const grund = (v) => imTeam(v) ? "bereits beim Team"
     : v.storniert ? "durch Stornierung frei geworden"
       : v.lage === "zurueck" ? "in Rückgabe"
         : unbenutzt(v) ? "ausgegeben, aber unbenutzt"
@@ -319,6 +372,25 @@ export function stornoKaskade(positionen = []) {
 //  6.6 L'ANALYSE — ce que le matériel coûte pour rien
 // ============================================================
 /**
+ * BA-05 · VT2609 material-6 — LA CONSOMMATION DES 30 DERNIERS JOURS, par article.
+ * `materialAnalyse` lit `bestand[].verbrauch30` ; la fiche du catalogue ne le
+ * porte jamais, donc le volet Überbestand ne se déclenchait pas. Source : le
+ * tiroir `verbrauch` du magasin, lignes non stornierten, jour Berlin de la
+ * Schicht (sinon `ts`), fenêtre [heute − 30, heute]. Map artikelId → menge.
+ */
+export function verbrauch30Je(verbrauch = [], { heute = berlinTag(new Date()) } = {}) {
+  const ab = berlinTagPlus(heute, -30);
+  const out = new Map();
+  for (const v of verbrauch || []) {
+    if (!v || v.storniert === true || !v.artikelId) continue;
+    const tag = String((v.schicht && v.schicht.tag) || (v.ts ? berlinTag(new Date(v.ts)) : "")).slice(0, 10);
+    if (!tag || tag < ab || tag > heute) continue;
+    out.set(v.artikelId, R2((out.get(v.artikelId) || 0) + (mengeZahl(v.menge) || 0)));
+  }
+  return out;
+}
+
+/**
  * « Pertes par Baustelle, dommages, articles rares, surstock, immobilisé,
  * réutilisation possible. » Chaque constat porte son chiffre ; sans
  * chiffre, ce n'est pas un constat, c'est une impression.
@@ -348,6 +420,9 @@ export function materialAnalyse(positionen = [], bestand = [], { immobilAbTagen 
     if ((l === "geliefert" || l === "vorbereitet") && +p.seitTagen >= immobilAbTagen) {
       immobilCt += wert(p);
       immobil.push({ name: clean(p.name), baustelle: clean(p.baustelle),
+        // §17.24 : l'unité voyage avec la quantité quand la ligne la porte —
+        // « 50× Kabel » promet des pièces ; « 50 Meter Kabel » dit le vrai.
+        einheit: clean(p.einheit) || "",
         menge: mengeZahl(p.menge), tage: +p.seitTagen, wertCt: wert(p) });
     }
   }
@@ -359,13 +434,13 @@ export function materialAnalyse(positionen = [], bestand = [], { immobilAbTagen 
     const min = +a.minMenge || 0;
     const v30 = +a.verbrauch30 || 0;
     if (min > 0 && m < min)
-      knapp.push({ name: clean(a.name), menge: m, minMenge: min, fehlt: min - m });
+      knapp.push({ name: clean(a.name), einheit: clean(a.einheit) || "", menge: m, minMenge: min, fehlt: min - m });
     // plus de six mois de consommation en rayon : de l'argent immobilisé
     if (v30 > 0 && m > v30 * 6)
-      ueberbestand.push({ name: clean(a.name), menge: m, verbrauch30: v30,
+      ueberbestand.push({ name: clean(a.name), einheit: clean(a.einheit) || "", menge: m, verbrauch30: v30,
         monate: R2(m / v30) });
     else if (v30 === 0 && m > 0 && a.verbrauch30 != null)
-      ueberbestand.push({ name: clean(a.name), menge: m, verbrauch30: 0, monate: null });
+      ueberbestand.push({ name: clean(a.name), einheit: clean(a.einheit) || "", menge: m, verbrauch30: 0, monate: null });
   }
 
   return {
@@ -381,4 +456,22 @@ export function materialAnalyse(positionen = [], bestand = [], { immobilAbTagen 
       knapp.length ? `${knapp.length} Artikel unter Mindestbestand` : "",
     ].filter(Boolean).join(" · ") || "nichts Auffälliges",
   };
+}
+
+// ============================================================
+//  EXT-02b · M2 · 28.10.2026 — LA PROPOSITION DIT LE STOCK.
+//  `bedarfPrognose` part de l'historique seul ; le volet du plan proposait
+//  donc « FA Normal » avec un disponible de 0. Chaque ligne reçoit le
+//  disponible du Lager (`verfuegbar`, sinon `bestand`), trouvé par id puis
+//  par nom. Inconnu du Lager : `bestand: null`, aucune conclusion.
+// ============================================================
+export function mitBestand(vorschlaege = [], inventar = []) {
+  const inv = Array.isArray(inventar) ? inventar : [];
+  return (Array.isArray(vorschlaege) ? vorschlaege : []).map((v) => {
+    const a = (v && v.artikelId && inv.find((x) => x && x.id === v.artikelId))
+      || inv.find((x) => x && norm(x.name) && norm(x.name) === norm(v && v.name)) || null;
+    const roh = a ? (a.verfuegbar ?? a.bestand) : null;
+    const bestand = roh == null || roh === "" || !Number.isFinite(+roh) ? null : +roh;
+    return { ...v, bestand, keinBestand: bestand != null && bestand <= 0 };
+  });
 }

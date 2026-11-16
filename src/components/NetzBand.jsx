@@ -40,7 +40,27 @@ function netzWeg() {
   try { return navigator.onLine === false; } catch { return false; }
 }
 
-export default function NetzBand() {
+// ============================================================
+//  QCM L3 (Inhaber-Entscheid 30.10.2026) — « Panne affichée deux fois :
+//  oui, le bandeau se tait. »
+//
+//  GEMESSEN. `AuthGate.sitzungStilleScreen` sagt die Störung schon selbst,
+//  in ganzer Schirmhöhe: 📡, « Keine Verbindung zum Server », dazu die
+//  Zeile « Bitte Internet prüfen » und « Erneut versuchen ». Darüber stand
+//  bisher ZUSÄTZLICH dieses Band mit « Kein Netz ». Dieselbe Panne, zweimal
+//  gesagt, einmal als Band und einmal als Schirm. Wer sie zweimal liest,
+//  sucht zwei Ursachen.
+//
+//  DER ENTSCHEID: das Band schweigt — nicht der Schirm. Der Schirm nennt
+//  den Grund genauer (Server statt Kabel) und trägt den Weg hinaus
+//  (« Erneut versuchen »); das Band trägt nur den Satz. Wer die Störung
+//  schon sagt, setzt `schonGesagt` und bekommt kein Band.
+//
+//  Wo nur « Lädt … » steht (`loadingScreen`) und an der Anmeldetür bleibt
+//  das Band: dort sagt NIEMAND sonst, dass das Kabel fehlt — das war der
+//  ganze Sinn des S85, und er wird hier nicht zurückgenommen.
+// ============================================================
+export default function NetzBand({ schonGesagt = false } = {}) {
   // Un rechargement DÉJÀ hors ligne n'émet AUCUN événement de transition : le
   // premier état vient donc de la LECTURE DIRECTE, ici, au premier rendu — et
   // c'est exactement le cas du S85 (le tunnel, la page rouverte à froid). Le
@@ -62,7 +82,8 @@ export default function NetzBand() {
 
   // Il ne paraît QUE hors ligne : un bandeau permanent finit par ne plus
   // être lu, et « tu es en ligne » n'apprend rien à personne.
-  if (!weg) return null;
+  // QCM L3 : wer die Panne schon sagt, sagt sie allein.
+  if (!weg || schonGesagt) return null;
 
   return (
     // 05.09.2026, coquille premium — LA MATIERE, PAS LE MOT. Trois defauts de

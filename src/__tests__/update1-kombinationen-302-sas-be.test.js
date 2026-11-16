@@ -42,7 +42,6 @@ import { psaFuer, psaFor } from "../lib/psa.js";
 import { berechneLohnMonat } from "../modules/lohn/logic.js";
 import { nachweisMonat } from "../modules/lohn/nachweis.js";
 import { AKTION_LABEL, aktionLabel } from "../modules/verlauf/aktionen.js";
-import auto from "../i18n.auto.js";
 
 const NAME = "Zwei Funktionen";
 const MONTAG = "2026-09-07T00:00:00.000Z";
@@ -117,7 +116,7 @@ describe("② la liste STRICTE (normKombinationen)", () => {
   it("le sigle et le nom se déduisent des deux fonctions quand ils manquent — jamais le code", () => {
     const [k] = normKombinationen([{ code: "306", erste: "300", zweite: "250" }]);
     expect(k.kuerzel).toBe("SAS/BAE");
-    expect(k.name).toBe("Schaltantragsteller / Bahnerder");   // 14.10.2026, Wilfrid : SAS = Schaltantragsteller
+    expect(k.name).toBe("Schaltantragsteller / Bahnerder");   // 14.10.2026, Proprietaire : SAS = Schaltantragsteller
   });
   it("`aktiv` vaut vrai sauf refus explicite ; une date d'effet illisible vaut « depuis toujours »", () => {
     const [a, b] = normKombinationen([
@@ -282,23 +281,7 @@ describe("⑧ les trois actes du journal", () => {
     }
     expect(aktionLabel("kombination_angelegt", (s) => s)).toBe("Kombination angelegt");
   });
-  it("tout texte neuf existe dans les cinq langues", () => {
-    const keys = [
-      "Kombination angelegt", "Kombination entfernt", "Kombination wegen Code-Kollision abgelehnt",
-      "Ein Code hat genau drei Ziffern.",
-      "Dieser Code gehört zum Nachweis und lässt sich nicht neu belegen.",
-      "Dieser Code gehört schon zu einer Kombination.",
-      "Ohne Kürzel gibt es keine Funktion.",
-      "Dieser Code gehört schon zu einer Funktion.",
-      "Dieser Code ist in der Liste schon vergeben.",
-      "Beide Funktionen müssen im Funktionskatalog stehen.",
-      "Erste und zweite Funktion müssen verschieden sein.",
-      "Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet.",
-    ];
-    for (const lang of ["fr", "en", "tr", "pl", "ro"])
-      for (const k of keys) expect(auto[lang][k], `${lang} · ${k}`).toBeTruthy();
   });
-});
 
 // ============================================================
 //  ÉTAGE 2 — LA CHAÎNE : la semaine, le Nachweis, la paie

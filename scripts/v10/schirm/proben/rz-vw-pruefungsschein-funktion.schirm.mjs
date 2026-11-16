@@ -28,9 +28,14 @@
 //      fait refuser dans une cellule « 375 HIB », le refus finissant par
 //      « nicht planbar als HIB ».
 //   5. CONTRE-ÉPREUVE PFLICHT : quand un document exigé de tout le monde
-//      (Bahnarzt-Untersuchung) cesse de compter, la fonction dont le Schein
-//      est pourtant valable se ferme AUSSI, et le motif ne nomme AUCUNE
-//      fonction.
+//      (Aufenthaltstitel und Arbeitserlaubnis — depuis le 10.11.2026, hotfix
+//      Sperre + restes 2 A : un Pflicht que la décision du propriétaire NE
+//      touche PAS) cesse de compter, la fonction dont le Schein est pourtant
+//      valable se ferme AUSSI, et le motif ne nomme AUCUNE fonction.
+//      P5c (10.11.2026) : la Bahnarzt-Untersuchung, elle, ne ferme plus
+//      Helfer, Bahnerder (BAE) ni SAS ; rendue « ungültig », elle ferme une
+//      autre fonction EN LA NOMMANT (« … — nicht planbar als SI »), et laisse
+//      « einsatzbereit » une fonction exemptée.
 //   6. le FORMULAIRE d'un type neuf, sans Pflicht et sans case cochée, dit
 //      lui-même « Keine Funktion angekreuzt: dieses Dokument sperrt niemanden. »
 //
@@ -139,8 +144,8 @@
 //
 //   ① profil verwaltung, étape « vw »        — preuves 1, 2, 3, 5 et 6, semis compris.
 //   ② profil einsatzleiter, étape « el »     — preuve 4.
-//   ③ profil verwaltung, « vw-pflicht »      — (facultatif) laisse la Bahnarzt
-//      marquée « ungültig » en place, pour que le plan la lise.
+//   ③ profil verwaltung, « vw-pflicht »      — (facultatif) laisse la pièce Pflicht
+//      (PFLICHT_TYP) marquée « ungültig » en place, pour que le plan la lise.
 //   ④ profil einsatzleiter, « el-pflicht »   — (facultatif) les deux cellules
 //      refusent, et la cellule dont le Schein propre est valable refuse SANS
 //      nommer de fonction.
@@ -272,7 +277,7 @@ export const KATALOG = [
   { code: "225", kuerzel: "ARB W", name: "Arbeiter Weiche" },
   { code: "250", kuerzel: "BAE", name: "Bahnerder" },
   { code: "275", kuerzel: "MO LF", name: "Monteur / Lokführer" },
-  { code: "300", kuerzel: "SAS", name: "Schaltantragsteller" },   // 14.10.2026, Wilfrid : SAS = Schaltantragsteller
+  { code: "300", kuerzel: "SAS", name: "Schaltantragsteller" },   // 14.10.2026, Proprietaire : SAS = Schaltantragsteller
   { code: "325", kuerzel: "BÜP", name: "Bahnübergangsposten" },
   { code: "350", kuerzel: "HBÜP", name: "Hilfs-Bahnübergangsposten" },
   { code: "375", kuerzel: "HIB", name: "Hilfsbediener" },
@@ -296,7 +301,7 @@ export const scheinName = (code) => {
 };
 // ------------------------------------------------------------
 //  LA TABLE DES FUSIONS, RECOPIÉE DE repository.js
-//  (PRUEFUNGSSCHEIN_FUSIONEN). Ordre de Wilfrid du 11.09.2026, 17 h 50 :
+//  (PRUEFUNGSSCHEIN_FUSIONEN). Ordre de Proprietaire du 11.09.2026, 17 h 50 :
 //  « fusionne SA / SA W également ARB et ARB W dans les Prüfungsscheine ».
 //  Treize FONCTIONS, onze PAPIERS : « 175 SA W » reste une fonction de la
 //  Schicht, mais son Prüfungsschein est celui du « 150 SA ». La copie est
@@ -329,8 +334,13 @@ const fnCode = (s) => {
 //  LES CONSTANTES DE LA PREUVE.
 // ------------------------------------------------------------
 /** Le type exigé de TOUT LE MONDE qui sert de contre-épreuve (repository.js
- *  DOKUMENT_TYPEN_BASIS : Pflicht, catégorie médicale). */
-export const PFLICHT_TYP = "Bahnarzt-Untersuchung";
+ *  DOKUMENT_TYPEN_BASIS : Pflicht). 10.11.2026 (hotfix Sperre, restes 2 A) : ce
+ *  n'est plus la Bahnarzt — elle ne ferme plus Helfer / BAE / SAS et NOMME ce
+ *  qu'elle ferme — mais un Pflicht que la décision ne touche pas. */
+export const PFLICHT_TYP = "Aufenthaltstitel und Arbeitserlaubnis";
+/** Le Pflicht EXEMPTÉ (pflichtAusnahme.js) : il ne ferme ni Helfer (200), ni Bahnerder (250), ni SAS (300). */
+export const AUSNAHME_TYP = "Bahnarzt-Untersuchung";
+export const AUSNAHME_FUNKTIONEN = ["200", "250", "300"];
 /** Le Schein valable : émis avant la campagne, valable bien au-delà. */
 export const SCHEIN_OK = { ausgestellt: "2026-09-01", ablauf: "2027-12-31" };
 /** Le Schein périmé : il meurt le 30.09.2026, donc avant l'horloge de test (fenêtre du 26.11). */
@@ -1057,7 +1067,7 @@ async function schrittBestimmen(page) {
       navDa: !!document.querySelector("nav.side-nav"),
       // `data-view` est le nom unique ; le LIBELLÉ reste un repli, pour un
       // build antérieur au 06.09 qui ne le porterait pas encore.
-      dokumente: btns.some((b) => b.getAttribute("data-view") === "dokumente" || /Dokumente & Scheine/.test(b.innerText || "")),
+      dokumente: btns.some((b) => b.getAttribute("data-view") === "dokumente" || /Dokumente & Befähigungen/.test(b.innerText || "")),
       plan: btns.some((b) => b.getAttribute("data-view") === "plan" || /Wochenplan/.test(b.innerText || "")),
       profilWahl: /Profil w[äa]hlen/i.test(txt),
       tuerText: /Profil w[äa]hlen/i.test(txt) ? txt.slice(0, 200) : "",
@@ -1095,7 +1105,7 @@ async function verwaltungSpielen(page, o, schritt, mann) {
     o.ok(da, `la barre de travail de la Verwaltung est là${da ? "" : " — " + (tuer.grund || "la porte de profil n'a pas été franchie")}`);
     if (!da) return;
   }
-  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine", { vue: "dokumente" });
+  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen", { vue: "dokumente" });
   o.mesure("vw_navi", nav);
   o.ok(nav.ok, `l'écran « Dokumente & Scheine » est atteint${nav.ok ? "" : " — " + (nav.grund || nav.aktiv)}`);
   if (!nav.ok) return;
@@ -1639,6 +1649,65 @@ async function verwaltungSpielen(page, o, schritt, mann) {
       } else if (markiert.ok) {
         o.mesure("p5_bleibt_ungueltig", true);
         o.ok(true, `P5 · étape « vw-pflicht » : la pièce Pflicht RESTE « ungültig » pour que la passe « el-pflicht » lise les deux cellules — à rendre par une passe « vw » ou par le ménage`);
+      }
+    }
+  }
+
+  // ---------- PREUVE 5c · LE PFLICHT EXEMPTÉ (10.11.2026) ----------
+  //  Décision du propriétaire : Bahnarzt et Psycho ne ferment ni Helfer, ni
+  //  Bahnerder, ni SAS. Rendue « ungültig », la Bahnarzt ferme donc une AUTRE
+  //  fonction en la NOMMANT, et laisse ouverte une fonction exemptée. Même
+  //  geste réversible que P5 ; elle ne se joue pas dans la passe « vw-pflicht »
+  //  (la pièce Pflicht y reste fermée et masquerait la mesure).
+  const ausnahmeKarte = schritt === "vw-pflicht" ? null
+    : (await dokumenteLesen(page)).karten.find((k) => gleichK(k.typName, AUSNAHME_TYP)) || null;
+  o.mesure("p5c_ausnahme_karte_vorher", ausnahmeKarte);
+  if (schritt !== "vw-pflicht" && !ausnahmeKarte) {
+    o.ok(false, `P5c · aucune pièce « ${AUSNAHME_TYP} » au dossier de ${mann.name} : la preuve du Pflicht exempté n'a pas d'objet`);
+  } else if (ausnahmeKarte) {
+    const frei = AUSNAHME_FUNKTIONEN.includes(String(mann.offen));
+    let markiert = { ok: false };
+    try {
+      const klick = await dokAktion(page, { typName: AUSNAHME_TYP, was: "ungueltig" });
+      o.mesure("p5c_klick_ungueltig", klick);
+      if (!klick.ok) throw new Error(klick.grund);
+      await o.attendre(900);
+      const bestaetigt = await modalBestaetigen(page, MOTIV);
+      o.mesure("p5c_modal_ok", bestaetigt);
+      if (!bestaetigt.ok) throw new Error(bestaetigt.grund);
+      markiert = { ok: true };
+      const soll = frei ? "einsatzbereit" : "gesperrt";
+      const zu = await bisFakt(() => lageLesen(page),
+        (l) => (l.karten || []).some((k) => gleichK(k.funktion, label(mann.offen)) && gleichK(k.pastille, soll)
+          && (frei || enthaelt(k.motiv, AUSNAHME_TYP))));
+      o.mesure("p5c_lage_mit_ausnahme", zu.lu);
+      const karte = ((zu.lu || {}).karten || []).find((k) => gleichK(k.funktion, label(mann.offen))) || null;
+      if (frei) {
+        o.ok(zu.ok && !!karte && !enthaelt(karte.motiv, AUSNAHME_TYP),
+          `P5c · « ${AUSNAHME_TYP} » ungültig NE FERME PAS « ${label(mann.offen)} » (Helfer, Bahnerder, SAS sont exemptés)`
+          + ` — lu pastille « ${(karte || {}).pastille || "(aucune)"} », motif « ${(karte || {}).motiv || "(aucun)"} »`);
+      } else {
+        o.ok(zu.ok, `P5c · « ${AUSNAHME_TYP} » ungültig ferme « ${label(mann.offen)} », qui n'est pas exemptée`
+          + ` — lu pastille « ${(karte || {}).pastille || "(aucune)"} » en ${zu.sekunden} s`);
+        o.ok(!!karte && enthaelt(karte.motiv, AUSNAHME_TYP) && enthaelt(karte.motiv, `nicht planbar als ${kuerzel(mann.offen)}`),
+          `P5c · et son motif NOMME la fonction fermée : « … — nicht planbar als ${kuerzel(mann.offen)} »`
+          + ` — lu « ${(karte || {}).motiv || "(aucun)"} »`);
+      }
+      // une fonction exemptée au registre de cet homme reste ouverte sous ce motif-là
+      const freie = ((zu.lu || {}).karten || []).filter((k) => AUSNAHME_FUNKTIONEN.some((c) => gleichK(k.funktion, label(c))));
+      o.mesure("p5c_freie_karten", freie);
+      o.ok(freie.every((k) => !enthaelt(k.motiv, AUSNAHME_TYP)),
+        `P5c · aucune carte Helfer / BAE / SAS ne porte le motif « ${AUSNAHME_TYP} » (${freie.length} carte(s) exemptée(s) au dossier)`);
+    } catch (e) {
+      o.ok(false, `P5c · la preuve du Pflicht exempté n'a pas pu se poser : ${String((e && e.message) || e).slice(0, 200)}`);
+    } finally {
+      if (markiert.ok) {
+        const zurueck = await dokAktion(page, { typName: AUSNAHME_TYP, was: "geprueft" });
+        o.mesure("p5c_zurueck", zurueck);
+        const wieder = await bisFakt(() => lageLesen(page),
+          (l) => (l.karten || []).some((k) => gleichK(k.funktion, label(mann.offen)) && gleichK(k.pastille, "einsatzbereit")));
+        o.mesure("p5c_lage_wieder", wieder.lu);
+        o.ok(wieder.ok, `P5c · la pièce est rendue à « ✓ geprüft » et « ${label(mann.offen)} » redevient « einsatzbereit » (${wieder.sekunden} s)`);
       }
     }
   }

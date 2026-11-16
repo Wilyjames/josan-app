@@ -13,7 +13,7 @@
 //      `status: "abgezogen"` et `abzugMonat` — un état que seule la porte
 //      sait produire, et qu'aucun test ne lui avait demandé de produire.
 //
-//  Wilfrid : « tout ce qui a été mis en faux positif doit être REJOUÉ et
+//  Proprietaire : « tout ce qui a été mis en faux positif doit être REJOUÉ et
 //  RE-ÉVALUÉ ». On rejoue donc le circuit entier de l'argent, sur le magasin
 //  en mémoire (`setDemo(true)`, MEM), par les portes que l'app emprunte :
 //
@@ -31,6 +31,7 @@
 //  de la maison (`abzugFaelligkeit`, n°115), pour que ce banc dise la même
 //  chose le 3 du mois et le 27.
 // ============================================================
+import "../../../__tests__/_ln-konformitaet-aus.js";   // LN-KONFORMITÄT 05.11.2026 : geeicht vor dem Rejeu der Nachweise (die sechs neuen Regeln aus)
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { stammdatenSchreiben, stammdatenLesen, lohnsaetzeVergessen } from "../../../lib/lohnsaetze.js";
@@ -82,7 +83,7 @@ let SD, KONFIG, EINS;
 
 /** Le stand de départ : un magasin vide, un homme, un taux, une journée
  *  planifiée dans le mois de la coupe. 7,5 h × 40,00 €/h = 300,00 € de Grundlohn,
- *  plus 20,00 € d'Aufstockung : depuis l'ordre de Wilfrid du 22.10 (15 h 05),
+ *  plus 20,00 € d'Aufstockung : depuis l'ordre de Proprietaire du 22.10 (15 h 05),
  *  une journée de 8 h ou moins se paie 8 h (MINDEST_PFLICHT_AB) — le mois de la
  *  coupe est toujours DEVANT nous, donc après le Stichtag. Brutto : 320,00 €. */
 beforeEach(async () => {

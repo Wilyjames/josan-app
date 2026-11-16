@@ -20,15 +20,15 @@ import { clean } from "../../lib/format.js";
  *  par place dans une liste, parce que la liste fraiche n a pas le meme ordre
  *  ni la meme longueur que celle qui etait a l ecran. Un champ vide ne touche
  *  a rien : effacer une adresse n est pas le geste de ce formulaire. */
-export const startadressenMutation = (werte) => (roh) => ({
+export const startadressenMutation = (werte) => { const f = (roh) => { let n = 0; const aus = ({   // REV-NAV 11.11 : `f.angewandt` = combien la DERNIERE verite fraiche a VRAIMENT recu
   ...(roh || {}),
   mitarbeiter: ((roh && roh.mitarbeiter) || []).map((m) => {
-    const v = clean(werte && werte[m && m.id]);
-    return m && v ? { ...m, start: v } : m;
+    const v = clean(werte && m && m.id != null ? werte[m.id] : "");
+    if (m && v) n++; return m && v ? { ...m, start: v } : m;
   }),
-});
+}); f.angewandt = n; return aus; }; f.angewandt = null; return f; };   // null tant que la mutation n a tourne sur aucune verite
 
-/** Combien de champs la saisie a REELLEMENT remplis — ce que le message de
- *  fin a le droit d annoncer, et rien de plus. */
-export const startadressenAnzahl = (werte) =>
-  Object.values(werte || {}).filter((v) => clean(v)).length;
+/** Combien de champs la saisie a REELLEMENT remplis — et, si l on passe la liste des salaries,
+ *  seulement ceux qui EXISTENT encore : un salarie archive entre-temps ne recoit rien et ne se compte pas. */
+export const startadressenAnzahl = (werte, mitarbeiter) => { const ids = Array.isArray(mitarbeiter) ? new Set(mitarbeiter.filter((m) => m && m.id != null).map((m) => String(m.id))) : null;
+  return Object.keys(werte || {}).filter((id) => clean(werte[id]) && (!ids || ids.has(id))).length; };

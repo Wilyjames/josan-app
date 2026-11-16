@@ -2,7 +2,7 @@ import { tagGeplant } from "./tagMarken.js";
 import * as XLSX from "xlsx";
 import { tt } from "../i18n.js";
 import { clean, isX, normTel, slug, fmtH } from "./format.js";
-import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso } from "./dates.js";
+import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso, montagVonWeekTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { emptyBlock, weekEinsaetze, zusatzNormalisieren } from "./woche.js";
 // S1 (29.09.2026, clause 231) : la porte unique du niveau Kasten et la lettre
@@ -45,7 +45,7 @@ export function zahlAusZelle(v){
 }
 /** Le meme lecteur, avec zero pour « illisible » — la forme que les colonnes
  *  d'argent du registre employaient deja (`+g(...)||0`). */
-const geldAusZelle=(v)=>{const x=zahlAusZelle(v);return Number.isFinite(x)?x:0;};
+// (F22b, 11.11.2026 : `geldAusZelle` n'avait plus aucun lecteur — retiré ; les colonnes d'argent lisent `zahlAusZelle`.)
 
 // ------------------------------------------------------------
 //  S062-8 — « 0000 » ETAIT UN MOT DE PASSE PUBLIC.
@@ -66,6 +66,7 @@ const geldAusZelle=(v)=>{const x=zahlAusZelle(v);return Number.isFinite(x)?x:0;}
 //  changement a la premiere ouverture. Sans cela, une fiche posee par un autre
 //  chemin garde l'ancien trou. C'est signale a la coordination.
 // ------------------------------------------------------------
+// 27.10.2026 (R3.2) : l'import ne l'appelle plus (plus aucun PIN posé) ; gardé pour son banc.
 export function neuePin(){
   const c=globalThis.crypto;
   if(c&&typeof c.getRandomValues==="function"){
@@ -82,7 +83,8 @@ export function pickVal(ws,b,r,label){
   for(let o=0;o<=8;o++){const x=vv(ws,b+o,r);if(x&&x!==label)return x;}
   return "";}
 export function parseWorkbook(wb){
-  const weeks=[];let stammdaten={mitarbeiter:[],verbrauch:8,preis:2,dispoPin:"2026",loehne:{},psa:{},rollen:{...ROLLEN_DEF}};
+  // 27.10.2026 (R3.2) : l'import ne pose plus de PIN (ni dispoPin « 2026 », ni PIN de fiche) — la connexion PIN est éteinte.
+  const weeks=[];let stammdaten={mitarbeiter:[],verbrauch:8,preis:2,loehne:{},psa:{},rollen:{...ROLLEN_DEF}};
   // 16.09.2026 : ce que le classeur a VRAIMENT fourni, distinct des défauts
   // ci-dessus — la fusion (stammdatenZusammenfuehren) ne remplace un réglage
   // de la maison que par une valeur lue dans une cellule.
@@ -95,8 +97,8 @@ export function parseWorkbook(wb){
   if(sd){const sdMax=Math.max(220,sheetMaxRow(sd));for(let r=4;r<=sdMax;r++){const name=clean(cellV(sd,`H${r}`));
     if(name){const tel=normTel(cellV(sd,`J${r}`));
       const gebRaw=cellV(sd,`T${r}`);
-      const geb=gebRaw instanceof Date?isoDay(gebRaw):(typeof gebRaw==="number"?isoDay(excelDate(gebRaw)):clean(gebRaw));
-      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,pin:tel.slice(-4)||neuePin(),
+      const geb=gebRaw instanceof Date?isoDay(gebRaw):(typeof gebRaw==="number"?isoDay(excelDate(gebRaw)):clean(gebRaw).replace(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/,(m,t,mo,j)=>`${j}-${mo.padStart(2,"0")}-${t.padStart(2,"0")}`));   // audit 11.11 (mod-lib T3) : un Geburtstag en texte allemand se range en ISO, comme les autres
+      stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,
         // 16.09.2026 : la langue reste VIDE quand la cellule l'est. Le « de » par
         // défaut se pose à la fusion, et seulement pour une fiche NOUVELLE —
         // sinon un classeur sans colonne U remettait chaque Mitarbeiter en allemand.
@@ -109,7 +111,7 @@ export function parseWorkbook(wb){
   const names=wb.SheetNames.filter(n=>/^\d\d\.\d\d-\d\d\.\d\d\.\d\d$/.test(n));
   for(const wn of names){const ws=wb.Sheets[wn];
     let monday=cellV(ws,"C4");if(typeof monday==="number")monday=excelDate(monday);
-    if(!(monday instanceof Date)||isNaN(monday)){const m=/^(\d\d)\.(\d\d)-\d\d\.\d\d\.(\d\d)$/.exec(wn);monday=m?new Date(2000+ +m[3],+m[2]-1,+m[1]):null;}
+    if(!(monday instanceof Date)||isNaN(monday)){monday=montagVonWeekTag(wn);}   // audit 11.11 (mod-lib T4) : « 28.12-03.01.27 » commence en 2026 — l'année écrite est celle du dimanche (n°191)
     const blocks=[];let cur=null;const maxRow=Math.max(520,sheetMaxRow(ws));
     for(let r=1;r<=maxRow;r++){const mk=clean(cellV(ws,`A${r}`));
       if(mk==="T"){if(cur)blocks.push(cur);cur=emptyBlock();
@@ -224,18 +226,19 @@ const ohneLeere=(o)=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v!=
 export function stammdatenZusammenfuehren(alt,neu,{blatt={},dateiName="Import",wochen=0,jetzt=new Date()}={}){
   const n=neu&&typeof neu==="object"?neu:{mitarbeiter:[]};
   const eintrag={name:dateiName,ts:jetzt.toISOString(),n:wochen};
-  const neueFiche=(m)=>({...m,sprache:clean(m&&m.sprache)||"de"});
-  if(!alt||typeof alt!=="object")return{...n,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};
+  // 27.10.2026 (R3.2) : un PIN venu du fichier n'entre pas (connexion PIN éteinte) ; celui d'une fiche connue reste jusqu'au script de retrait.
+  const ohnePin=(m)=>{const r={...(m||{})};delete r.pin;return r;};
+  const neueFiche=(m)=>({...ohnePin(m),sprache:clean(m&&m.sprache)||"de"});
+  if(!alt||typeof alt!=="object"){const nOhne={...n};delete nOhne.dispoPin;return{...nOhne,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};}
   const byId=new Map((alt.mitarbeiter||[]).map(m=>[m.id,m]));
   (n.mitarbeiter||[]).forEach(m=>{const o=byId.get(m.id);
-    byId.set(m.id,o?{...o,...ohneLeere(m),pin:o.pin||m.pin}:neueFiche(m));});
+    byId.set(m.id,o?{...o,...ohneLeere(ohnePin(m))}:neueFiche(m));});
   const prevImp=Array.isArray(alt.imports)?alt.imports:[];
   const b=blatt||{};
   return{...alt,
     mitarbeiter:[...byId.values()],
     verbrauch:b.verbrauch!=null?b.verbrauch:(alt.verbrauch!=null?alt.verbrauch:n.verbrauch),
     preis:b.preis!=null?b.preis:(alt.preis!=null?alt.preis:n.preis),
-    dispoPin:alt.dispoPin||n.dispoPin||"2026",
     rollen:{...ROLLEN_DEF,...(alt.rollen||{})},
     imports:[...prevImp.filter(x=>!x||x.name!==dateiName),eintrag]};}
 /** Les SEMAINES : on accumule (continuité annuelle). Une semaine ré-importée
@@ -250,13 +253,13 @@ export function wochenZusammenfuehren(alte,neue){
   return{weeks,ersetzt:[...impTags].filter(t=>alteTags.has(t)),neu:[...impTags].filter(t=>!alteTags.has(t))};}
 
 // ---------- Excel Export (mit A/R-Zeilen, roundtrip-fähig) ----------
-export function exportWorkbook(data){
+export function exportWorkbook(data,{notfallkontakt=false}={}){   // VW-04 · K26.7e : les deux colonnes du contact d'urgence sont VERROUILLÉES tant que personne ne prouve le droit — explication en fin de fichier
   const wb=XLSX.utils.book_new();
   const sd={};const set=(a,v)=>{sd[a]={v,t:typeof v==="number"?"n":"s"};};
   set("H3","MITARBEITER");set("I3","STARTPUNKT");set("J3","TELEFON");set("S7",data.stammdaten.verbrauch);set("S8",data.stammdaten.preis);
-  set("T3","GEBURTSTAG");set("U3","SPRACHE");set("V3","NOTFALLKONTAKT NAME");set("W3","NOTFALLKONTAKT TEL");
+  set("T3","GEBURTSTAG");set("U3","SPRACHE");if(notfallkontakt){set("V3","NOTFALLKONTAKT NAME");set("W3","NOTFALLKONTAKT TEL");}   // VW-04 · K26.7e : sans le droit, PAS de colonne — ni en-tête, ni cellule
   data.stammdaten.mitarbeiter.forEach((m,i)=>{set(`H${4+i}`,m.name);set(`I${4+i}`,m.start||"");set(`J${4+i}`,m.tel||"");
-    set(`T${4+i}`,m.geburtstag||"");set(`U${4+i}`,m.sprache||"");set(`V${4+i}`,m.notfallName||"");set(`W${4+i}`,m.notfallTel||"");});
+    set(`T${4+i}`,m.geburtstag||"");set(`U${4+i}`,m.sprache||"");if(notfallkontakt){set(`V${4+i}`,m.notfallName||"");set(`W${4+i}`,m.notfallTel||"");}});   // VW-04 · K26.7e : la cellule reste VIDE (pas de garniture) — `ohneLeere` (l.225) n'écrase alors rien au retour
   sd["!ref"]=`A1:W${Math.max(10,4+data.stammdaten.mitarbeiter.length)}`;
   XLSX.utils.book_append_sheet(wb,sd,"Stammdaten");
   data.weeks.forEach(w=>{const ws={};const S=(a,v)=>{if(v!==""&&v!=null)ws[a]={v,t:typeof v==="number"?"n":"s"};};
@@ -335,17 +338,17 @@ export function parseZeitraum(v){
   // donc ILLISIBLES : tronquer « 206 » en 2006 ou « 20226 » en 2022 serait
   // fabriquer une periode, et une periode fausse se croit quand une periode
   // vide se voit (c'est la lecon du 1er janvier, deux paragraphes plus bas).
-  const an=(y)=>y==null?null:(String(y).length===2?2000+Number(y):Number(y));
+  const an=(y)=>y==null?null:(String(y).length===2?2000+Number(y):Number(y));const tagD=(y,m,d)=>{const x=new Date(y,m-1,d);return m>=1&&d>=1&&x.getMonth()===m-1&&x.getDate()===d?x:null;};   // audit 11.11 (mod-lib T2) : « 31.02. » n'est pas le 3 mars — une date impossible n'est pas lue
   const PLAGE=/^(\d{1,2})(?:\.(\d{1,2}))?(?:\.(\d{2}|\d{4}))?\.?[-–](\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\.?$/;
   const SEUL=/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\.?$/;
   const p=PLAGE.exec(s);
   if(p){
     const anFin=an(p[6]),moFin=Number(p[5]);
-    const anDeb=an(p[3])??anFin,moDeb=p[2]?Number(p[2]):moFin;
-    return{von:new Date(anDeb,moDeb-1,Number(p[1])),bis:new Date(anFin,moFin-1,Number(p[4]))};
+    const moDeb=p[2]?Number(p[2]):moFin,anDeb=an(p[3])??(moDeb>moFin?anFin-1:anFin);   // audit 11.11 (mod-lib T1) : « 22.12.-04.01.2026 » commence en 2025 (règle de montagVonWeekTag, n°191)
+    const von=tagD(anDeb,moDeb,Number(p[1])),bis=tagD(anFin,moFin,Number(p[4]));if(von&&bis)return{von,bis};
   }
   const u=SEUL.exec(s);
-  if(u){const d=new Date(an(u[3]),Number(u[2])-1,Number(u[1]));return{von:d,bis:d};}
+  if(u){const d=tagD(an(u[3]),Number(u[2]),Number(u[1]));if(d)return{von:d,bis:d};}
   // SIM5 · A18 — UNE PERIODE FAUSSE EST PIRE QU'UNE PERIODE ABSENTE.
   // `revDate` fait `new Date(<chaine>)`, et V8 est indulgent : « Mai 2026 » n'y
   // lit que l'annee et rendait le 1er JANVIER 2026. Mesure : toute forme
@@ -392,7 +395,7 @@ function registerGeld(v){
   if(typeof v==="number")return Number.isFinite(v)?{wert:v,roh:null}:{wert:0,roh:String(v)};
   const roh=clean(String(v));
   if(!roh)return{wert:0,roh:null};
-  const x=zahlAusZelle(roh.replace(/eur/gi,""));
+  const x=zahlAusZelle(roh.replace(/euro?/gi,""));
   return Number.isFinite(x)?{wert:x,roh:null}:{wert:0,roh};
 }
 // SIM5 · ABW-RECHNUNGSAUSGANG-V3-IMPORT-01 — DEUX FAÇONS D'ENTRER UN FANTÔME.
@@ -474,7 +477,7 @@ export function parseRegister(wb){
       const zrFlagge=(zrRoh&&!z.von)
         ?{zelle:zrC==null?null:XLSX.utils.encode_cell({r,c:zrC}),zeile:r+1,roh:zrRoh}
         :null;
-      const dd=(v)=>{const d=v instanceof Date?v:revDate(v);return d&&!isNaN(d)?d.toISOString():null;};
+      const dd=(v)=>{const d=v instanceof Date?v:(typeof v==="string"&&/^\s*\d{1,2}\.\d{1,2}\.(\d{2}|\d{4})\.?\s*$/.test(v)?parseZeitraum(v).von:revDate(v));return d&&!isNaN(d)?d.toISOString():null;};   // audit 11.11 (mod-lib T3) : « 03.04.2026 » en texte est le 3 avril (new Date le lisait 4 mars)
       seen.add(vu);
       rows.push({nr,anr:clean(String(g("objekt")??"")),von:z.von?z.von.toISOString():null,bis:z.bis?z.bis.toISOString():null,
         netto,brutto,eingB,eingNetto,offen:geld("offen"),status,
@@ -554,3 +557,93 @@ export function zeitraumMeldung(rows,grenze=6){
   return tt("Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren")
     +" ("+stumm.length+"): "+stumm.slice(0,grenze)
       .map(r=>r.zeitraumNichtGelesen.zelle+" „"+r.zeitraumNichtGelesen.roh+"“").join(", ");}
+// ============================================================
+//  SIM5 · #10 — L'ARGENT QUE LA PORTE N'A PAS SU LIRE SE DIT.
+//
+//  `parseRegister` pose sur chaque ligne dont une cellule d'argent ne se lit
+//  pas un drapeau `geldNichtGelesen` : la colonne, la cellule, la ligne du
+//  classeur, le texte brut. La valeur reste 0 — on ne devine pas un montant.
+//  Mesure du 24.10 : ce drapeau n'avait AUCUN lecteur hors bancs. Celui qui
+//  importait le registre apprenait « N Rechnungen · Eingegangen netto gesamt
+//  X € » — un total qui compte ces cellules pour zero — et jamais « Netto E8
+//  « ca. 2974 » non lu ». Le zero n'etait plus muet dans la donnee ; il
+//  l'etait encore a l'ecran.
+//
+//  Suit le patron exact de `zeitraumMeldung` ci-dessus : pose APRES la
+//  derniere ligne du fichier (rien ne glisse d'un cran), et la coque ne garde
+//  que l'extension de deux lignes existantes. Deux differences avec son aine :
+//  le drapeau d'argent est une LISTE (netto, brutto, encaisse et ouvert
+//  peuvent manquer sur une meme facture), donc on compte les CELLULES, pas
+//  les lignes ; et la cellule est nommee avec sa FEUILLE, sinon « E8 » n'est
+//  pas trouvable dans un classeur a douze mois.
+//
+//  Rend "" quand il n'y a rien a dire : l'ecran se tait alors, au lieu
+//  d'annoncer zero probleme.
+// ============================================================
+export function geldMeldung(rows,grenze=6){
+  const zellen=[];
+  for(const r of rows||[]){
+    if(!r||!Array.isArray(r.geldNichtGelesen))continue;
+    for(const f of r.geldNichtGelesen){
+      if(!f)continue;
+      zellen.push((r.blatt?r.blatt+"!":"")+(f.zelle||"Z"+f.zeile)+" „"+f.roh+"“");}}
+  if(!zellen.length)return"";
+  return tt("Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren")
+    +" ("+zellen.length+"): "+zellen.slice(0,grenze).join(", ");}
+
+// ============================================================
+//  r35 (28.10.2026, Koordination, Inhaber-Entscheid) — L'E-MAIL D'UNE FICHE
+//  EST L'IDENTITÉ DU COMPTE (login, réinitialisation du mot de passe). Le
+//  Teamleiter garde l'import des Stammdaten (schreiben.stammdaten_import),
+//  mais l'e-mail ne change que par la Verwaltung : sans ce droit, l'import
+//  garde l'e-mail de la base (et n'en pose aucune sur une fiche nouvelle) et
+//  COMPTE ce qu'il n'a pas repris, pour que l'écran le dise. Le serveur fait
+//  la même chose de son côté (20261029181000, groupe « email »).
+// ============================================================
+export function importEmailBehalten(alt, neu, darfEmail) {
+  if (darfEmail || !neu || !Array.isArray(neu.mitarbeiter)) return { sd: neu, behalten: 0 };
+  const altMail = new Map((alt && Array.isArray(alt.mitarbeiter) ? alt.mitarbeiter : []).filter((m) => m && m.id).map((m) => [m.id, m.email]));
+  let behalten = 0;
+  const mitarbeiter = neu.mitarbeiter.map((m) => {
+    if (!m || !m.id) return m;
+    const a = altMail.get(m.id);
+    if ((m.email || "") === (a || "")) return m;
+    behalten++;
+    const rest = { ...m }; delete rest.email;
+    return a ? { ...rest, email: a } : rest;
+  });
+  return { sd: { ...neu, mitarbeiter }, behalten };
+}
+// ============================================================
+//  VW-04 · K26.7e (QCM du propriétaire, 30.10.2026) — « Contact d'urgence lu
+//  par les 15 profils bureau → a) Non : le limiter à la liste retenue en
+//  K09.19 (⚠ retrait) ».  Source : feat/qcm-pa1 @9642d99804.
+//
+//  CE QUI ÉTAIT MESURÉ. Les colonnes V et W de la feuille « Stammdaten »
+//  portaient NOTFALLKONTAKT NAME et NOTFALLKONTAKT TEL de chaque salarié —
+//  pour QUICONQUE appuyait sur « Excel exportieren ». Le serveur retient ces
+//  deux champs des fiches des AUTRES depuis le 27.10 (`app_state_eigen_spec`,
+//  en vigueur depuis 20261027040760) : la mappe sortait donc de la maison ce
+//  que l'écran, juste à côté, cachait. Un fichier qui quitte la machine est
+//  la seule sortie qu'on ne rattrape pas.
+//
+//  `notfallkontakt` est donc VERROUILLÉ tant que personne ne prouve le droit
+//  (`darfNotfallkontaktLesen`, modules/verwaltung/notfallkontakt.js — la MÊME
+//  règle que celle qui écrit la phrase sous le champ). Un appelant qui ne
+//  passe rien n'a PAS les deux colonnes : se tromper ici coûte le numéro de
+//  téléphone d'un proche, pas une colonne.
+//
+//  RETOUR INTACT : sans le droit, l'en-tête ET les cellules restent VIDES —
+//  elles ne sont pas garnies d'un marque-place. `stammdatenZusammenfuehren`
+//  fusionne par `ohneLeere` (l.225) : un champ vide n'écrase rien. Une mappe
+//  exportée sans le droit puis réimportée n'efface donc AUCUN contact
+//  d'urgence. C'est pourquoi la constante `NOTFALL_EXPORT_GESPERRT` de la
+//  source a été retirée chez elle et n'est pas portée ici : un marque-place
+//  dans ces deux colonnes détruirait exactement ce retour.
+//
+//  LE SEUL APPELANT est `src/legacy/App.jsx:3289`, un fichier que cette
+//  fenêtre ne pose pas : la ligne qui passe le droit est déposée dans
+//  `travail/M4/lignes/T42/VW-04-excel.txt`. Jusqu'à sa pose, l'export part
+//  SANS les deux colonnes pour tout le monde — c'est le côté fermé, voulu par
+//  la réponse a) (« ⚠ retrait »), et non un oubli.
+// ============================================================

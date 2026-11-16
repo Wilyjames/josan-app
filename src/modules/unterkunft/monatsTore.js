@@ -199,7 +199,7 @@ export function vertragPatchMonate({ alt = null, neu = null, patch = null, jetzt
   // Un status qui ne la traverse pas ne demande rien (pas de sur-appel,
   // leçon de la porte ⑤). Les jumelles `beenden`/`wiederOeffnen` demandent
   // déjà leurs mois ; le crayon demande désormais les siens.
-  const beendet = (p) => clean(p && p.status) === "Beendet";
+  const beendet = (p) => ["Beendet", "Storniert"].includes(clean(p && p.status)); // AUDIT-KOSTEN K17 : « Storniert » éteint aussi le loyer (vertragAktivAm)
   const statusGeaendert = patch.status !== undefined && beendet(neu) !== beendet(alt);
   if (geldGeaendert || statusGeaendert) {
     for (const p of [alt, neu])
@@ -462,7 +462,7 @@ export function loeschenMonate({ belegungen = [], jetzt = "", haus = null, vertr
   return [...monate].sort().reverse();
 }
 
-/** T6-U · porte ⑮ ÉTENDUE AU REPLI — DÉCISION DE WILFRID, 23.10.2026 (« décide
+/** T6-U · porte ⑮ ÉTENDUE AU REPLI — DÉCISION DE PROPRIETAIRE, 23.10.2026 (« décide
  *  selon ton vorschlag », tranchée par la coordination) : si la suppression
  *  change ce qu'un mois clos RELIRAIT, elle demande ses mois, séjour ou pas.
  *  L'esprit de la porte : le Soll d'un mois clos ne bouge pas en silence. La

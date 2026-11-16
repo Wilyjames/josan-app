@@ -56,7 +56,7 @@
 //  ouvrir un Fall, ou seulement rester un avertissement de cellule ? Le
 //  n°149 a tranché de NOMMER sans CONDAMNER (« un logement peut
 //  légitimement servir deux chantiers voisins »). Faire du fait un cas
-//  à traiter est une décision de sens — Wilfrid tranche. Ce qui se
+//  à traiter est une décision de sens — Proprietaire tranche. Ce qui se
 //  mesure ici sans supposer : le compteur qui prétend dire combien de
 //  cas de logement sont ouverts ne regarde qu'UNE des trois formes du
 //  manque.
@@ -93,7 +93,10 @@ describe("R13 · la bannière Unterkunft-Fälle et le lit d'un autre chantier", 
   });
 
   it("SAIN · KETTE — l'Einsatztabelle, elle, peint et nomme le fait", () => {
-    expect(APP).toContain('andere_baustelle:"#B0893C"');
+    // 29.10.2026 : la table HAUS_FARBE (ambre) n'était lue par aucun écran ;
+    // EXT-34 l'a retirée (22cd72876). Ce qui peint le fait dans l'Einsatztabelle,
+    // c'est son seau : `andere_baustelle` tombe dans « fall », comme `fehlt`.
+    expect(APP).toContain('(stufe==="fehlt"||stufe==="andere_baustelle")?"fall"');
     expect(APP).toContain('andere_baustelle:tt("Unterkunft gehört zu einer anderen Baustelle")');
     expect(APP).toContain('stufe==="andere_baustelle"');
   });

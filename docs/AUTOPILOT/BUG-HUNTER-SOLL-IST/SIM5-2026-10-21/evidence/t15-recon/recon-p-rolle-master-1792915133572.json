@@ -1,0 +1,1049 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T07:58:24.654Z",
+ "menu": [
+  {
+   "texte": "🎓\nTutorial",
+   "href": null
+  },
+  {
+   "texte": "SMART\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Lage",
+   "href": null
+  },
+  {
+   "texte": "Josan-Assistent",
+   "href": null
+  },
+  {
+   "texte": "Entscheidungen",
+   "href": null
+  },
+  {
+   "texte": "GESCHÄFTSFÜHRUNG\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Zahlen-Cockpit",
+   "href": null
+  },
+  {
+   "texte": "Berichte",
+   "href": null
+  },
+  {
+   "texte": "KOORDINATION\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Koordination",
+   "href": null
+  },
+  {
+   "texte": "Alle Aufgaben",
+   "href": null
+  },
+  {
+   "texte": "Ziele",
+   "href": null
+  },
+  {
+   "texte": "Überwachung",
+   "href": null
+  },
+  {
+   "texte": "STEUERUNG\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Cockpit",
+   "href": null
+  },
+  {
+   "texte": "Monat & Statistik",
+   "href": null
+  },
+  {
+   "texte": "Kosten & Erlöse",
+   "href": null
+  },
+  {
+   "texte": "STATISTIK\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Rentabilität je Baustelle",
+   "href": null
+  },
+  {
+   "texte": "Kosten-Zuordnung",
+   "href": null
+  },
+  {
+   "texte": "Kostenmodell",
+   "href": null
+  },
+  {
+   "texte": "Wirtschaft",
+   "href": null
+  },
+  {
+   "texte": "PLANUNG\n26\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Wochenplan",
+   "href": null
+  },
+  {
+   "texte": "Wochen-Übersicht",
+   "href": null
+  },
+  {
+   "texte": "Wochenbilanz",
+   "href": null
+  },
+  {
+   "texte": "Baustellen-Postfach",
+   "href": null
+  },
+  {
+   "texte": "Datencenter",
+   "href": null
+  },
+  {
+   "texte": "Kraftstoff",
+   "href": null
+  },
+  {
+   "texte": "Material",
+   "href": null
+  },
+  {
+   "texte": "Material-QR",
+   "href": null
+  },
+  {
+   "texte": "Leistungsnachweise\n26",
+   "href": null
+  },
+  {
+   "texte": "Notation & Stellungnahme",
+   "href": null
+  },
+  {
+   "texte": "KOMMUNIKATION\n31\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "WhatsApp",
+   "href": null
+  },
+  {
+   "texte": "Bestätigungen\n14",
+   "href": null
+  },
+  {
+   "texte": "Durchführung",
+   "href": null
+  },
+  {
+   "texte": "Mitteilungen\n2",
+   "href": null
+  },
+  {
+   "texte": "Anträge\n15",
+   "href": null
+  },
+  {
+   "texte": "Abwesenheiten",
+   "href": null
+  },
+  {
+   "texte": "MEINE AUFGABEN\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Meine Aufgaben",
+   "href": null
+  },
+  {
+   "texte": "UNTERKUNFT & FAHRTEN\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Unterkunft",
+   "href": null
+  },
+  {
+   "texte": "Fahrgemeinschaft",
+   "href": null
+  },
+  {
+   "texte": "FUHRPARK\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Fahrzeugliste",
+   "href": null
+  },
+  {
+   "texte": "Auto ↔ Mitarbeiter",
+   "href": null
+  },
+  {
+   "texte": "Übergabe-Protokolle",
+   "href": null
+  },
+  {
+   "texte": "Fahrzeugpostfach",
+   "href": null
+  },
+  {
+   "texte": "Führerscheine",
+   "href": null
+  },
+  {
+   "texte": "ADAC",
+   "href": null
+  },
+  {
+   "texte": "TÜV & Wartung",
+   "href": null
+  },
+  {
+   "texte": "Ereignisse",
+   "href": null
+  },
+  {
+   "texte": "Fahrten je Fahrzeug",
+   "href": null
+  },
+  {
+   "texte": "Versicherung",
+   "href": null
+  },
+  {
+   "texte": "Kfz-Kosten",
+   "href": null
+  },
+  {
+   "texte": "PERSONAL & KOSTEN\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Dokumente & Scheine",
+   "href": null
+  },
+  {
+   "texte": "Schulungen",
+   "href": null
+  },
+  {
+   "texte": "Urlaub",
+   "href": null
+  },
+  {
+   "texte": "Bestätigungen",
+   "href": null
+  },
+  {
+   "texte": "Kosten",
+   "href": null
+  },
+  {
+   "texte": "PSA & Kleidung",
+   "href": null
+  },
+  {
+   "texte": "Medizin. Unterlagen",
+   "href": null
+  },
+  {
+   "texte": "VERWALTUNG\n11\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Lohn",
+   "href": null
+  },
+  {
+   "texte": "Lohnabrechnungen",
+   "href": null
+  },
+  {
+   "texte": "Lohn-Monat",
+   "href": null
+  },
+  {
+   "texte": "Stundenlöhne",
+   "href": null
+  },
+  {
+   "texte": "Speicher",
+   "href": null
+  },
+  {
+   "texte": "Stammdaten\n11",
+   "href": null
+  },
+  {
+   "texte": "PROJEKTMANAGEMENT\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Projekte & Nachträge",
+   "href": null
+  },
+  {
+   "texte": "QUALITÄT\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "QM-Übersicht",
+   "href": null
+  },
+  {
+   "texte": "Abweichungen & Maßnahmen",
+   "href": null
+  },
+  {
+   "texte": "Audit-Mappe",
+   "href": null
+  },
+  {
+   "texte": "PROTOKOLL\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Dokumentation",
+   "href": null
+  },
+  {
+   "texte": "Verlauf",
+   "href": null
+  },
+  {
+   "texte": "SYSTEM\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "System-Health",
+   "href": null
+  },
+  {
+   "texte": "TEAM\n›",
+   "href": null
+  },
+  {
+   "texte": "▾",
+   "href": null
+  },
+  {
+   "texte": "Mein Konto",
+   "href": null
+  },
+  {
+   "texte": "Showroom",
+   "href": null
+  },
+  {
+   "texte": "☑\nNach Nutzung ordnen",
+   "href": null
+  },
+  {
+   "texte": "MITARBEITER-ANSICHT\n›",
+   "href": null
+  },
+  {
+   "texte": "AR\nTIERS-001",
+   "href": null
+  },
+  {
+   "texte": "AA\nTIERS-002",
+   "href": null
+  },
+  {
+   "texte": "AZ\nTIERS-003",
+   "href": null
+  },
+  {
+   "texte": "AC\nTIERS-004",
+   "href": null
+  },
+  {
+   "texte": "AM\nTIERS-005",
+   "href": null
+  },
+  {
+   "texte": "AP\nTIERS-006",
+   "href": null
+  },
+  {
+   "texte": "AB\nTIERS-007",
+   "href": null
+  },
+  {
+   "texte": "AM\nAlice Muster",
+   "href": null
+  },
+  {
+   "texte": "AK\nTIERS-008",
+   "href": null
+  },
+  {
+   "texte": "AB\nTIERS-009",
+   "href": null
+  },
+  {
+   "texte": "AR\nTIERS-010",
+   "href": null
+  },
+  {
+   "texte": "AP\nTIERS-011",
+   "href": null
+  },
+  {
+   "texte": "AF\nTIERS-012",
+   "href": null
+  },
+  {
+   "texte": "AT\nTIERS-013",
+   "href": null
+  },
+  {
+   "texte": "AZ\nTIERS-014",
+   "href": null
+  },
+  {
+   "texte": "AA\nTIERS-015",
+   "href": null
+  },
+  {
+   "texte": "AD\nTIERS-016",
+   "href": null
+  },
+  {
+   "texte": "BA\nTIERS-018",
+   "href": null
+  },
+  {
+   "texte": "BV\nTIERS-017",
+   "href": null
+  },
+  {
+   "texte": "BK\nTIERS-019",
+   "href": null
+  },
+  {
+   "texte": "BM\nBenoit Muster",
+   "href": null
+  },
+  {
+   "texte": "BB\nTIERS-020",
+   "href": null
+  },
+  {
+   "texte": "BB\nTIERS-021",
+   "href": null
+  },
+  {
+   "texte": "BT\nTIERS-022",
+   "href": null
+  },
+  {
+   "texte": "BŞ\nTIERS-023",
+   "href": null
+  },
+  {
+   "texte": "CM\nTIERS-024",
+   "href": null
+  },
+  {
+   "texte": "CP\nTIERS-025",
+   "href": null
+  },
+  {
+   "texte": "CM\nCem Muster",
+   "href": null
+  },
+  {
+   "texte": "CN\nTIERS-026",
+   "href": null
+  },
+  {
+   "texte": "CD\nTIERS-027",
+   "href": null
+  },
+  {
+   "texte": "DD\nTIERS-028",
+   "href": null
+  },
+  {
+   "texte": "DM\nDaria Muster",
+   "href": null
+  },
+  {
+   "texte": "DF\nTIERS-029",
+   "href": null
+  },
+  {
+   "texte": "DK\nTIERS-030",
+   "href": null
+  },
+  {
+   "texte": "DP\nTIERS-031",
+   "href": null
+  },
+  {
+   "texte": "DI\nTIERS-032",
+   "href": null
+  },
+  {
+   "texte": "ES\nTIERS-033",
+   "href": null
+  },
+  {
+   "texte": "EN\nTIERS-034",
+   "href": null
+  },
+  {
+   "texte": "EB\nElena Beispiel",
+   "href": null
+  },
+  {
+   "texte": "EB\nTIERS-035",
+   "href": null
+  },
+  {
+   "texte": "EK\nTIERS-036",
+   "href": null
+  },
+  {
+   "texte": "EM\nTIERS-037",
+   "href": null
+  },
+  {
+   "texte": "EO\nTIERS-038",
+   "href": null
+  },
+  {
+   "texte": "EV\nTIERS-039",
+   "href": null
+  },
+  {
+   "texte": "FA\nTIERS-040",
+   "href": null
+  },
+  {
+   "texte": "FB\nTIERS-041",
+   "href": null
+  },
+  {
+   "texte": "FN\nTIERS-042",
+   "href": null
+  },
+  {
+   "texte": "FN\nTIERS-043",
+   "href": null
+  },
+  {
+   "texte": "GL\nTIERS-044",
+   "href": null
+  },
+  {
+   "texte": "GN\nTIERS-045",
+   "href": null
+  },
+  {
+   "texte": "GK\nTIERS-046",
+   "href": null
+  },
+  {
+   "texte": "GB\nTIERS-047",
+   "href": null
+  },
+  {
+   "texte": "HK\nTIERS-048",
+   "href": null
+  },
+  {
+   "texte": "HÖ\nTIERS-049",
+   "href": null
+  },
+  {
+   "texte": "HM\nTIERS-050",
+   "href": null
+  },
+  {
+   "texte": "HK\nTIERS-051",
+   "href": null
+  },
+  {
+   "texte": "HK\nTIERS-052",
+   "href": null
+  },
+  {
+   "texte": "IP\nTIERS-053",
+   "href": null
+  },
+  {
+   "texte": "ID\nTIERS-054",
+   "href": null
+  },
+  {
+   "texte": "IG\nTIERS-055",
+   "href": null
+  },
+  {
+   "texte": "JR\nTIERS-056",
+   "href": null
+  },
+  {
+   "texte": "JJ\nTIERS-057",
+   "href": null
+  },
+  {
+   "texte": "JF\nTIERS-058",
+   "href": null
+  },
+  {
+   "texte": "JM\nTIERS-059",
+   "href": null
+  },
+  {
+   "texte": "JW\nTIERS-060",
+   "href": null
+  },
+  {
+   "texte": "JG\nTIERS-061",
+   "href": null
+  },
+  {
+   "texte": "KY\nTIERS-062",
+   "href": null
+  },
+  {
+   "texte": "KS\nTIERS-063",
+   "href": null
+  },
+  {
+   "texte": "KN\nTIERS-064",
+   "href": null
+  },
+  {
+   "texte": "LM\nTIERS-069",
+   "href": null
+  },
+  {
+   "texte": "LN\nTIERS-065",
+   "href": null
+  },
+  {
+   "texte": "LB\nTIERS-066",
+   "href": null
+  },
+  {
+   "texte": "LK\nTIERS-067",
+   "href": null
+  },
+  {
+   "texte": "LK\nTIERS-068",
+   "href": null
+  },
+  {
+   "texte": "MS\nTIERS-070",
+   "href": null
+  },
+  {
+   "texte": "MA\nTIERS-071",
+   "href": null
+  },
+  {
+   "texte": "MY\nTIERS-072",
+   "href": null
+  },
+  {
+   "texte": "MK\nTIERS-073",
+   "href": null
+  },
+  {
+   "texte": "MY\nTIERS-074",
+   "href": null
+  },
+  {
+   "texte": "MM\nTIERS-075",
+   "href": null
+  },
+  {
+   "texte": "MA\nTIERS-076",
+   "href": null
+  },
+  {
+   "texte": "MW\nTIERS-077",
+   "href": null
+  },
+  {
+   "texte": "ME\nTIERS-078",
+   "href": null
+  },
+  {
+   "texte": "MY\nTIERS-079",
+   "href": null
+  },
+  {
+   "texte": "MA\nTIERS-080",
+   "href": null
+  },
+  {
+   "texte": "MH\nTIERS-081",
+   "href": null
+  },
+  {
+   "texte": "MB\nTIERS-082",
+   "href": null
+  },
+  {
+   "texte": "MA\nTIERS-083",
+   "href": null
+  },
+  {
+   "texte": "NM\nTIERS-084",
+   "href": null
+  },
+  {
+   "texte": "NN\nTIERS-085",
+   "href": null
+  },
+  {
+   "texte": "NM\nTIERS-086",
+   "href": null
+  },
+  {
+   "texte": "NA\nTIERS-087",
+   "href": null
+  },
+  {
+   "texte": "OG\nTIERS-088",
+   "href": null
+  },
+  {
+   "texte": "PY\nTIERS-089",
+   "href": null
+  },
+  {
+   "texte": "PS\nTIERS-090",
+   "href": null
+  },
+  {
+   "texte": "PZ\nTIERS-091",
+   "href": null
+  },
+  {
+   "texte": "RA\nTIERS-092",
+   "href": null
+  },
+  {
+   "texte": "RM\nTIERS-093",
+   "href": null
+  },
+  {
+   "texte": "RS\nTIERS-094",
+   "href": null
+  },
+  {
+   "texte": "RW\nTIERS-095",
+   "href": null
+  },
+  {
+   "texte": "RD\nTIERS-096",
+   "href": null
+  },
+  {
+   "texte": "SM\nTIERS-097",
+   "href": null
+  },
+  {
+   "texte": "SA\nTIERS-098",
+   "href": null
+  },
+  {
+   "texte": "SM\nTIERS-099",
+   "href": null
+  },
+  {
+   "texte": "SH\nTIERS-100",
+   "href": null
+  },
+  {
+   "texte": "SC\nTIERS-101",
+   "href": null
+  },
+  {
+   "texte": "SA\nTIERS-102",
+   "href": null
+  },
+  {
+   "texte": "SN\nTIERS-103",
+   "href": null
+  },
+  {
+   "texte": "SB\nTIERS-104",
+   "href": null
+  },
+  {
+   "texte": "SH\nTIERS-105",
+   "href": null
+  },
+  {
+   "texte": "TK\nTIERS-106",
+   "href": null
+  },
+  {
+   "texte": "TR\nTIERS-107",
+   "href": null
+  },
+  {
+   "texte": "TF\nTIERS-108",
+   "href": null
+  },
+  {
+   "texte": "TK\nTIERS-109",
+   "href": null
+  },
+  {
+   "texte": "UP\nTIERS-110",
+   "href": null
+  },
+  {
+   "texte": "UP\nTIERS-111",
+   "href": null
+  },
+  {
+   "texte": "UD\nTIERS-112",
+   "href": null
+  },
+  {
+   "texte": "UV\nTIERS-113",
+   "href": null
+  },
+  {
+   "texte": "VN\nTIERS-114",
+   "href": null
+  },
+  {
+   "texte": "YF\nTIERS-115",
+   "href": null
+  },
+  {
+   "texte": "YY\nTIERS-116",
+   "href": null
+  },
+  {
+   "texte": "YB\nTIERS-117",
+   "href": null
+  },
+  {
+   "texte": "YT\nTIERS-118",
+   "href": null
+  },
+  {
+   "texte": "YF\nTIERS-119",
+   "href": null
+  },
+  {
+   "texte": "YM\nTIERS-120",
+   "href": null
+  }
+ ],
+ "build": "index-C6paDQ0l.js",
+ "ecrans": [
+  {
+   "demande": "/lohnauto",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /lohnauto"
+   },
+   "etat": {
+    "pfad": "/lohnauto",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR TIERS-001 AA TIERS-002 AZ TIERS-003 AC TIERS-004 AM TIERS-005 AP TIERS-006 AB TIERS-007 Alice Muster AK TIERS-008 AB TIERS-009 AR TIERS-010 AP TIERS-011 AF TIERS-012 AT TIERS-013 AZ TIERS-014 AA TIERS-015 AD TIERS-016 BA TIERS-018 BV TIERS-017 BK TIERS-019 BM Benoit Muster BB TIERS-020 BB TIERS-021 BT TIERS-022 BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/monat",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /monat"
+   },
+   "etat": {
+    "pfad": "/monat",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR TIERS-001 AA TIERS-002 AZ TIERS-003 AC TIERS-004 AM TIERS-005 AP TIERS-006 AB TIERS-007 Alice Muster AK TIERS-008 AB TIERS-009 AR TIERS-010 AP TIERS-011 AF TIERS-012 AT TIERS-013 AZ TIERS-014 AA TIERS-015 AD TIERS-016 BA TIERS-018 BV TIERS-017 BK TIERS-019 BM Benoit Muster BB TIERS-020 BB TIERS-021 BT TIERS-022 BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/statistik",
+   "navigation": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'adresse /statistik n'a pas tenu (l'app est sur /monat) : « statistik — Diese Ansicht ist für dein Profil nicht freigegeben (Administrator) » — rien par-dessus l'écran"
+   },
+   "etat": {
+    "pfad": "/monat",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR TIERS-001 AA TIERS-002 AZ TIERS-003 AC TIERS-004 AM TIERS-005 AP TIERS-006 AB TIERS-007 Alice Muster AK TIERS-008 AB TIERS-009 AR TIERS-010 AP TIERS-011 AF TIERS-012 AT TIERS-013 AZ TIERS-014 AA TIERS-015 AD TIERS-016 BA TIERS-018 BV TIERS-017 BK TIERS-019 BM Benoit Muster BB TIERS-020 BB TIERS-021 BT TIERS-022 BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/rentabilitaet",
+   "navigation": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'adresse /rentabilitaet n'a pas tenu (l'app est sur /monat) : « statistik — Diese Ansicht ist für dein Profil nicht freigegeben (Administrator) · rentabilitaet — Diese Ansicht ist für dein Profil nicht freigegeben (Administrator) » — rien par-dessus l'écran"
+   },
+   "etat": {
+    "pfad": "/monat",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR TIERS-001 AA TIERS-002 AZ TIERS-003 AC TIERS-004 AM TIERS-005 AP TIERS-006 AB TIERS-007 Alice Muster AK TIERS-008 AB TIERS-009 AR TIERS-010 AP TIERS-011 AF TIERS-012 AT TIERS-013 AZ TIERS-014 AA TIERS-015 AD TIERS-016 BA TIERS-018 BV TIERS-017 BK TIERS-019 BM Benoit Muster BB TIERS-020 BB TIERS-021 BT TIERS-022 BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/material",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /material"
+   },
+   "etat": {
+    "pfad": "/material/kw43-2026",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR TIERS-001 AA TIERS-002 AZ TIERS-003 AC TIERS-004 AM TIERS-005 AP TIERS-006 AB TIERS-007 Alice Muster AK TIERS-008 AB TIERS-009 AR TIERS-010 AP TIERS-011 AF TIERS-012 AT TIERS-013 AZ TIERS-014 AA TIERS-015 AD TIERS-016 BA TIERS-018 BV TIERS-017 BK TIERS-019 BM Benoit Muster BB TIERS-020 BB TIERS-021 BT TIERS-022 BŞ Bur",
+    "lignes": 1,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/kraftstoff",
+   "navigation": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'adresse /kraftstoff n'a pas tenu (l'app est sur /material/kw43-2026) : « kraftstoff — Diese Ansicht ist für dein Profil nicht freigegeben (Administrator) » — rien par-dessus l'écran"
+   },
+   "etat": {
+    "pfad": "/material/kw43-2026",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR TIERS-001 AA TIERS-002 AZ TIERS-003 AC TIERS-004 AM TIERS-005 AP TIERS-006 AB TIERS-007 Alice Muster AK TIERS-008 AB TIERS-009 AR TIERS-010 AP TIERS-011 AF TIERS-012 AT TIERS-013 AZ TIERS-014 AA TIERS-015 AD TIERS-016 BA TIERS-018 BV TIERS-017 BK TIERS-019 BM Benoit Muster BB TIERS-020 BB TIERS-021 BT TIERS-022 BŞ Bur",
+    "lignes": 1,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/fahrgemeinschaft",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /fahrgemeinschaft"
+   },
+   "etat": {
+    "pfad": "/fahrgemeinschaft",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR TIERS-001 AA TIERS-002 AZ TIERS-003 AC TIERS-004 AM TIERS-005 AP TIERS-006 AB TIERS-007 Alice Muster AK TIERS-008 AB TIERS-009 AR TIERS-010 AP TIERS-011 AF TIERS-012 AT TIERS-013 AZ TIERS-014 AA TIERS-015 AD TIERS-016 BA TIERS-018 BV TIERS-017 BK TIERS-019 BM Benoit Muster BB TIERS-020 BB TIERS-021 BT TIERS-022 BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  },
+  {
+   "demande": "/unterkunft",
+   "navigation": {
+    "ok": true,
+    "grund": "écran /unterkunft"
+   },
+   "etat": {
+    "pfad": "/unterkunft",
+    "titre": "",
+    "texte": "🎓 Tutorial PLANUNG 237 › ▾ Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach 177 Datencenter Kraftstoff 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Wirtschaft PERSONAL & KOSTEN › ▾ Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen SMART › ▾ Lage Josan-Assistent Entscheidungen GESCHÄFTSFÜHRUNG › ▾ Zahlen-Cockpit Berichte KOORDINATION › ▾ Koordination Alle Aufgaben Ziele Überwachung STEUERUNG › ▾ Cockpit Monat & Statistik Kosten & Erlöse KOMMUNIKATION 31 › ▾ WhatsApp Bestätigungen 14 Durchführung Mitteilungen 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ Meine Aufgaben UNTERKUNFT & FAHRTEN › ▾ Unterkunft Fahrgemeinschaft FUHRPARK › ▾ Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten VERWALTUNG 11 › ▾ Lohn Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-Übersicht Abweichungen & Maßnahmen Audit-Mappe PROTOKOLL › ▾ Dokumentation Verlauf SYSTEM › ▾ System-Health TEAM › ▾ Mein Konto Showroom ☑ Nach Nutzung ordnen MITARBEITER-ANSICHT › AR TIERS-001 AA TIERS-002 AZ TIERS-003 AC TIERS-004 AM TIERS-005 AP TIERS-006 AB TIERS-007 Alice Muster AK TIERS-008 AB TIERS-009 AR TIERS-010 AP TIERS-011 AF TIERS-012 AT TIERS-013 AZ TIERS-014 AA TIERS-015 AD TIERS-016 BA TIERS-018 BV TIERS-017 BK TIERS-019 BM Benoit Muster BB TIERS-020 BB TIERS-021 BT TIERS-022 BŞ Bur",
+    "lignes": 0,
+    "refus": null
+   }
+  }
+ ],
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ }
+}

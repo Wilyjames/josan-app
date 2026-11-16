@@ -1,0 +1,18 @@
+Material light 320  OVER H3|CLIP BUTTON. 75>59|CLIP DIV.mx-sec-h 331>288  
+Tank light 320  OVER CLIP B.neg 71>60  SMALL Kraftstoff 61x16
+Material light 360  OVER CLIP BUTTON. 75>69|CLIP DIV.mx-sec-h 331>328  
+Tank light 360  ok  SMALL Kraftstoff 287x35
+Material dark 320  OVER H3|CLIP BUTTON. 75>59|CLIP DIV.mx-sec-h 331>288  
+Tank dark 320  OVER CLIP B.neg 71>60  SMALL Kraftstoff 61x16
+Material dark 360  OVER CLIP BUTTON. 75>69|CLIP DIV.mx-sec-h 331>328  
+Tank dark 360  ok  SMALL Kraftstoff 287x35
+cas 8 mauvais 8
+Material light 320  OVER H3|CLIP BUTTON. 75>59|CLIP DIV.mx-sec-h 331>288  
+Tank light 320  OVER CLIP B.neg 71>60  SMALL Kraftstoff 61x16
+Material light 360  OVER CLIP BUTTON. 75>69|CLIP DIV.mx-sec-h 331>328  
+Tank light 360  ok  SMALL Kraftstoff 287x35
+Material dark 320  OVER H3|CLIP BUTTON. 75>59|CLIP DIV.mx-sec-h 331>288  
+Tank dark 320  OVER CLIP B.neg 71>60  SMALL Kraftstoff 61x16
+Material dark 360  OVER CLIP BUTTON. 75>69|CLIP DIV.mx-sec-h 331>328  
+Tank dark 360  ok  SMALL Kraftstoff 287x35
+FIN

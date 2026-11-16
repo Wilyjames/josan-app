@@ -1,5 +1,5 @@
 // ============================================================
-//  WORTLAUT 435 bis (07.10.2026, Wilfrid) : « on doit pouvoir löschen une
+//  WORTLAUT 435 bis (07.10.2026, Proprietaire) : « on doit pouvoir löschen une
 //  ligne.. » Seconde lecture : la LIGNE DE PERSONNE du Kasten ouvert.
 //  Le banc lit la source d App.jsx et garde : l ancre, le splice, la question
 //  avant l acte, meldeAenderung, la trace au Verlauf, l absence en nurLesen.
@@ -33,8 +33,12 @@ describe("Wortlaut 435 bis · effacer une ligne de personne", () => {
     expect(corps).toMatch(/if\(!zeileGrund\)return;/);
   });
   it("les confirmés reconfirment avant le retrait", () => {
-    expect(corps.indexOf("meldeAenderung(bi,d)")).toBeGreaterThan(0);
-    expect(corps.indexOf("meldeAenderung(bi,d)")).toBeLessThan(corps.indexOf("splice(pi,1)"));
+    // 27.10.2026 R3.3 (Befund Koordinator/Agent D) : die anderen Bestaetigten
+    // reconfirmieren weiter VOR dem Splice — die geloeschte Zeile selbst ist
+    // ausgenommen (`ohnePi`) und verliert ihre Glocken ueber meldeEntfernt.
+    expect(corps.indexOf("meldeAenderung(bi,d,null,pi)")).toBeGreaterThan(0);
+    expect(corps.indexOf("meldeAenderung(bi,d,null,pi)")).toBeLessThan(corps.indexOf("splice(pi,1)"));
+    expect(corps.indexOf("meldeEntfernt(bi,pi,d,")).toBeGreaterThan(0);
   });
   it("le splice retire la rangée pi du Kasten bi", () => {
     expect(corps).toContain("w.blocks[bi].pers.splice(pi,1)");

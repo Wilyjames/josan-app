@@ -1,7 +1,7 @@
 # Décision de coordination — les 128 gestes de `D-DREHBUCH-RECHT-ENTZOGEN`
 
 **15.10.2026, coordination (poseur unique). Socle de la mesure : `4da6ac23e`.**
-Réversible d'un mot de Wilfrid.
+Réversible d'un mot de Proprietaire.
 
 ## La question
 

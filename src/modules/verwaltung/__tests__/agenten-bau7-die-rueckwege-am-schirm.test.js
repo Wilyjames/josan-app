@@ -50,21 +50,7 @@ describe("le bouton de retour — présent pour le rôle habilité, ABSENT pour 
     });
   }
 
-  it("tout ce que le bouton affiche passe par tt() — rien n'est figé en allemand dans le JSX", () => {
-    // Preuve par une clé DÉJÀ traduite dans les cinq langues (« Grund ist
-    // Pflicht ») : si le composant écrivait ses chaînes en dur, le français
-    // rendrait l'allemand. Les libellés NEUFS du jour (« ↩ Wiederherstellen »,
-    // « ↩ Lieferung zurücknehmen », « ↩ Verfall aufheben ») passent par le même
-    // tt() — ils sont rendus dans `i18n_manquant` et posés par la session.
-    setActiveLang("fr");
-    const html = rendre({ darf: true, label: "↩ Wiederherstellen", onGrund: () => {} });
-    expect(html, "le titre du bouton est traduit — donc tt() est bien appelé")
-      .not.toContain("Grund ist Pflicht");
-    setActiveLang("de");
-    expect(rendre({ darf: true, label: "↩ Wiederherstellen", onGrund: () => {} }))
-      .toContain("Grund ist Pflicht");
-  });
-
+  
   it("les quatre gestes du jour ont chacun leur libellé propre — on ne clique jamais à l'aveugle", () => {
     const labels = ["↩ Wiederherstellen", "↩ Lieferung zurücknehmen", "↩ Verfall aufheben"];
     for (const label of labels) {

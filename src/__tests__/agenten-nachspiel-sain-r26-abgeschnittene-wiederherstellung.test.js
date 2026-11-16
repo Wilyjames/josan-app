@@ -2,7 +2,7 @@
 //  R26 ⒣ · REJEU — « UNE RESTAURATION INTERROMPUE APRES LES INDEX LAISSE
 //  DES REFERENCES MORTES »
 //
-//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Wilfrid). Le cas ⒣ a ete
+//  POURQUOI CE BANC EXISTE (03.09.2026, ordre de Proprietaire). Le cas ⒣ a ete
 //  ecarte le 03.09 avec un argument juste — `backupWiederherstellen` trie son
 //  plan (`schreibOrdnung`) — mais avec une preuve qui NE COUPAIT RIEN : elle
 //  captait l'ordre des ecritures, puis le REJOUAIT a la main sur une base vide
@@ -288,7 +288,11 @@ describe("R26 ⒣ · SAIN prouve par COUPURE — l'index ne tombe jamais avant s
     LAGER = new Map();
     for (const k of Object.keys(MEM)) delete MEM[k];
     versuche = [];
+    const { ohneSitzungZaehler } = await import("../lib/ohneSitzungWache.js"); const abgewiesenVorher = ohneSitzungZaehler();
     await backupWiederherstellen(photo, { rolle: "master" });
+    // PERF 03.11 (ohneSitzungWache) : sans jeton d'utilisateur, la requête est refusée LOCALEMENT, avant
+    // même `fetch` — garde plus forte encore : aucun socket. L'étage des tables est alors bien tenté (compteur).
+    if (versuche.length === 0) { expect(ohneSitzungZaehler(), "l'étage des tables est tenté et arrêté par la garde sans session").toBeGreaterThan(abgewiesenVorher); return; }
 
     // `backup.js` appelle bien l'etage des tables (`sb()`), sinon il n'y aurait
     // rien a intercepter et la garde serait creuse.

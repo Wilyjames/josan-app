@@ -9,8 +9,8 @@
 #  Ce crochet l'appelle a l'instant ou le fait devient durable : le commit.
 #
 #  n340 (26.08) : la meme regle n'avait JAMAIS ete appelee sur
-#  `docs/TEST-ULTIME/FRAGEN-WILFRID.md`, qui numerote pourtant lui aussi —
-#  et dont les numeros sont ce que Wilfrid CITE quand il tranche. Deux
+#  `docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md`, qui numerote pourtant lui aussi —
+#  et dont les numeros sont ce que Proprietaire CITE quand il tranche. Deux
 #  `Q10` et deux `Q12` s'y sont installes. Meme famille (iii) : la regle
 #  est ecrite, elle est correcte, rien ne l'appelle quand le fait arrive.
 #  Un garde arme sur UN registre n'est pas arme sur LES registres.
@@ -87,13 +87,13 @@ pruefe_registre() {
   return 1
 }
 
-# --- Registre du Wortlaut (n298) — le document de Wilfrid, lui seul le numerote.
+# --- Registre du Wortlaut (n298) — le document de Proprietaire, lui seul le numerote.
 pruefe_registre "docs/ANFORDERUNGEN-WORTLAUT.md" "wortlaut-registre.mjs" \
   "le registre du Wortlaut" \
-  "le Wortlaut est le document de Wilfrid, lui seul le numerote." || exit 1
+  "le Wortlaut est le document de Proprietaire, lui seul le numerote." || exit 1
 
-# --- Registre des questions (n340) — les numeros que Wilfrid cite pour trancher.
-pruefe_registre "docs/TEST-ULTIME/FRAGEN-WILFRID.md" "fragen-register.mjs" \
+# --- Registre des questions (n340) — les numeros que Proprietaire cite pour trancher.
+pruefe_registre "docs/TEST-ULTIME/FRAGEN-PROPRIETAIRE.md" "fragen-register.mjs" \
   "le registre des questions" \
   "la plus RECENTE bouge, jamais la plus ancienne, et ses citations la suivent." || exit 1
 
@@ -175,18 +175,18 @@ regeneriere_abdeckung
 
 
 # ============================================================
-#  LES FICHIERS DE WILFRID (29.08) — LA REGLE EXISTAIT, RIEN NE L'APPLIQUAIT.
+#  LES FICHIERS DE PROPRIETAIRE (29.08) — LA REGLE EXISTAIT, RIEN NE L'APPLIQUAIT.
 #
 #  L'interdit est ecrit depuis le premier jour au contrat des workers
 #  (PROMPT-MOTEUR.md, chapitre « LES INTERDITS »). Mesure du 29.08 :
 #  c'etait sa SEULE existence. Une phrase dans un texte lu par un modele
-#  n'est pas un garde, c'est un souhait. Or Wilfrid travaille dans le MEME
+#  n'est pas un garde, c'est un souhait. Or Proprietaire travaille dans le MEME
 #  arbre que le moteur et ces cinq fichiers y sont modifies en permanence :
 #  un worker qui en indexe un enverrait son travail en cours vers la
 #  PRODUCTION, par la porte de deploiement, sans que personne l'ait voulu.
 #
 #  QUI EST BLOQUE, ET QUI NE L'EST PAS : la serie marque ses workers d'un
-#  JOSAN_V10_TICK que ni Wilfrid ni un humain a son terminal ne portent. Le
+#  JOSAN_V10_TICK que ni Proprietaire ni un humain a son terminal ne portent. Le
 #  worker est arrete net ; l'humain est seulement AVERTI, et il passe. C'est
 #  la doctrine deja ecrite plus haut : un garde qui bloque celui qui a le
 #  droit d'agir apprend a se faire contourner.
@@ -197,7 +197,7 @@ SEINE=$(git diff --cached --name-only --diff-filter=ACMR \
 if [ -n "$SEINE" ]; then
   if [ -n "$JOSAN_V10_TICK" ]; then
     echo "------------------------------------------------------------" >&2
-    echo " COMMIT REFUSE : un worker du moteur touche aux fichiers de Wilfrid." >&2
+    echo " COMMIT REFUSE : un worker du moteur touche aux fichiers de Proprietaire." >&2
     echo "$SEINE" | sed 's/^/   /' >&2
     echo " Ces fichiers sont a lui. Il travaille dans le meme arbre que toi," >&2
     echo " et son travail en cours partirait en production par la porte." >&2
@@ -206,9 +206,24 @@ if [ -n "$SEINE" ]; then
     echo "------------------------------------------------------------" >&2
     exit 1
   fi
-  echo "note : ce commit contient des fichiers de Wilfrid. Un worker en serait" >&2
+  echo "note : ce commit contient des fichiers de Proprietaire. Un worker en serait" >&2
   echo "       empeche, toi non. Les voici :" >&2
   echo "$SEINE" | sed 's/^/         /' >&2
+fi
+
+# ============================================================
+#  30.10.2026 · Audit 19-H1 (W1-a Datenschutz) — KEINE PROD-SICHERUNG INS REPO.
+#  `.gitignore` hält neue Sicherungen draußen ; diese Wache fängt das
+#  `git add -f` und Sicherungen unter fremdem Namen (Inhalt welt=prod).
+#  Sie blockiert NUR bei einem echten Fund ; fehlt node, warnt sie.
+# ============================================================
+if command -v node >/dev/null 2>&1; then
+  TOP=$(git rev-parse --show-toplevel 2>/dev/null)
+  if [ -n "$TOP" ] && [ -f "$TOP/scripts/datenschutz/prod-sicherungen.mjs" ]; then
+    (cd "$TOP" && node scripts/datenschutz/prod-sicherungen.mjs --index) || exit 1
+  fi
+else
+  echo "prod-sicherungen : node absent du PATH — garde INACTIF sur ce commit." >&2
 fi
 
 exit 0

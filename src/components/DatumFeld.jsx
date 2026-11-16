@@ -29,7 +29,7 @@
 //
 //  Aucune dépendance neuve. Aucun appelant ne change de contrat.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx";
 import { tt, activeLocale } from "../i18n.js";
 
 // Une date ISO se lit à MIDI local, pas via `new Date("2026-09-04")` :
@@ -70,43 +70,57 @@ function datumAnzeige(iso) {
   // plus : la porte des absences refuse la forme et le modal nomme la valeur
   // (abwesenheit/logic.js · abwesenheitDatumFehler). CE QUE LE CALQUE DOIT
   // MONTRER dans ce cas — l'invitation, la valeur brute, ou une marque —
-  // appartient à Wilfrid : le banc voisin exige aujourd'hui l'invitation en
+  // appartient à Proprietaire : le banc voisin exige aujourd'hui l'invitation en
   // toutes lettres (src/__tests__/agenten-datumfeld.test.jsx, « une valeur
   // illisible retombe sur l'invitation »), et on ne désarme pas un garde
   // pour une question de forme. Rendu en `offen` avec ses chiffres.
   if (!d) return tt("Datum wählen");
+  // r3638 TEMPO-MAT (Deploy-Profil 01:29Z, DatumFeld.jsx:63 1,0 s auf master/Stammdaten) :
+  // `toLocaleDateString` baute je Aufruf (zweimal je Feld und Render) ein neues
+  // Intl-Format. Derselbe Text, aus dem Puffer je (Sprache, Tag) ; ein Fehler
+  // (unbekannte Sprache) wird nicht gepuffert und fällt wie bisher auf `iso`.
+  const loc = activeLocale();
+  const k = `${loc}\u0001${iso}`;
+  const alt = ANZEIGE.get(k);
+  if (alt !== undefined) return alt;
+  let text;
   try {
-    return d.toLocaleDateString(activeLocale(), {
+    text = d.toLocaleDateString(loc, {
       weekday: "short", day: "2-digit", month: "2-digit", year: "numeric",
     });
   } catch {
     return iso;
   }
+  if (ANZEIGE.size >= 5000) ANZEIGE.clear();
+  ANZEIGE.set(k, text);
+  return text;
 }
+const ANZEIGE = new Map();
 
 export default function DatumFeld({ value, onChange, className, style, disabled, ...rest }) {
   // Les appelants non contrôlés (`defaultValue`) n'ont pas de `value` à
   // relire : le calque suivrait une date vide à vie. On garde donc en
   // interne la dernière valeur VUE, sans jamais contrôler l'input.
   const [gesehen, setGesehen] = useState(value != null ? value : (rest.defaultValue || ""));
-  const gezeigt = value != null ? String(value) : gesehen;
+  const [war, setWar] = useState(value != null); if (value != null && !war) setWar(true); const gezeigt = value != null ? String(value) : war ? "" : gesehen;   // mod-components 3 : un champ qui a été contrôlé le reste — `value` redevenu null/undefined (formulaire vidé, autre fiche) vide le champ au lieu de laisser la date d'avant
 
   const klassen = ["datum-feld", className, gezeigt ? "" : "leer", disabled ? "aus" : ""]
     .filter(Boolean).join(" ");
 
+  const anzeige = datumAnzeige(gezeigt);   // r3638 TEMPO-MAT : einmal je Render (Titel und Calque lesen denselben Text)
   return (
     // Wortlaut 474 : dans une colonne étroite du téléphone, le calque de la
     // date s'ellipse ; le title de l'enveloppe la dit en entier.
-    <span className={klassen} style={style} title={datumAnzeige(gezeigt) || undefined}>
+    <span className={klassen} style={style} title={anzeige || undefined}>
       <input
         type="date"
         {...rest}
-        {...(value != null ? { value } : {})}
+        {...(value != null ? { value } : war ? { value: "" } : {})}
         disabled={disabled}
         onChange={(e) => { setGesehen(e.target.value); if (onChange) onChange(e); }}
       />
-      <span className="datum-anzeige" aria-hidden="true">{datumAnzeige(gezeigt)}</span>
-      <span className="datum-icon" aria-hidden="true">📅</span>
+      <span className="datum-anzeige" aria-hidden="true">{anzeige}</span>
+      <span className="datum-icon" aria-hidden="true"><LinienIcon name="plan" size={16} /></span>
     </span>
   );
 }

@@ -69,6 +69,7 @@
 import { NICHT_GEMESSEN } from "../entscheidungen.js";
 import { berlinTag } from "../dates.js";
 import { PFLICHT_ART, FAELLIG_NACHHER } from "./registre.js";
+import { scheinTitelPasst } from "./scheinTitel.js";
 import { ERWARTUNG_STAND } from "../../modules/ln/postfach.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -217,15 +218,16 @@ function passt(p, n, teil) {
     case PFLICHT_ART.DOKUMENT:
       return !!v.typId && txt(n.typId) === txt(v.typId);
     case PFLICHT_ART.QUALIFIKATION:
-      return Array.isArray(v.titel)
-        && v.titel.some((t) => gross(n.titel).includes(gross(t)));
+      return (Array.isArray(v.titel) && v.titel.some((t) => scheinTitelPasst(n.titel, t)))   // 11.11.2026 (H2) : un document qui NOMME ses fonctions
+        || (!!p.taetigkeit && !!txt(p.taetigkeit.code) && Array.isArray(n.fuerFunktionen) && n.fuerFunktionen.map(txt).includes(txt(p.taetigkeit.code)));   // (`fuerFunktionen`, règle du 27.10, `scheineFuer`) couvre sans mot-clé dans son nom
     case PFLICHT_ART.UNTERWEISUNG:
       return (!!v.id && txt(n.id) === txt(v.id))
         || (!!v.titel && gross(n.titel) === gross(v.titel));
     case PFLICHT_ART.LEISTUNGSNACHWEIS: {
       const deckt = n.deckt && typeof n.deckt === "object" ? n.deckt : null;
       const sids = deckt && Array.isArray(deckt.sids) ? deckt.sids.map(txt) : [];
-      const sid = Array.isArray(p.umfang.sids) ? txt(p.umfang.sids[0]) : "";
+      const um = p.umfang || {};   // 11.11.2026 (candidate 5) : une obligation venue d'ailleurs, sans umfang, ne fait pas lever
+      const sid = Array.isArray(um.sids) ? txt(um.sids[0]) : "";
       if (sid && sids.includes(sid)) return true;
       const tage = deckt && Array.isArray(deckt.tage) ? deckt.tage.map(iso) : [];
       return !!v.baustelleKey && txt(n.baustelleKey) === txt(v.baustelleKey)
@@ -251,7 +253,8 @@ function geltungDeckt(n, p, teil) {
   // posée sur l'obligation (`umfang.stichtag`). Sans aucune des deux, on ne
   // juge pas — mais le registre en pose toujours une, et c'est pour cela qu'un
   // « Non évalué » ici signale une obligation venue d'ailleurs.
-  const ziel = teil.tag || iso(p.umfang.stichtag) || iso(p.umfang.von) || iso(p.umfang.bis);
+  const um = p.umfang || {};   // 11.11.2026 (candidate 5) : sans umfang → « Non évalué » (null), pas une exception
+  const ziel = teil.tag || iso(um.stichtag) || iso(um.von) || iso(um.bis);
   if (!ziel) return null;          // rien à comparer : on ne juge pas
   if (von && ziel < von) return false;
   if (bis && ziel > bis) return false;
@@ -327,16 +330,16 @@ function teilVerdikt(p, teil, liste) {
 
   // Puis le contrôle. `geprueft` établit ; `unklar` et `ungeprueft` ouvrent
   // « À vérifier » ; une pièce sans champ de contrôle ne se juge pas dessus.
-  const geprueft = imZeitraum.filter((n) => n.pruefung === undefined
+  const geprueft = imZeitraum.filter((n) => n.pruefung === undefined   // `null` = acceptation INCONNUE (lib/dokument/leser.js) : « À vérifier », jamais un vert
     || txt(n.pruefung) === "geprueft");
   if (!geprueft.length) {
     for (const n of imZeitraum) gruende.push({ id: txt(n.id), grund: NICHT_ZULAESSIG.NICHT_GEPRUEFT });
     return { ergebnis: DECKUNG.ZU_PRUEFEN,
       nachweise: imZeitraum.map((n) => txt(n.id)), gruende };
   }
+  if (!bisEndeGedeckt(behalten.filter((n) => n.pruefung === undefined || txt(n.pruefung) === "geprueft"), p, teil)) return { ergebnis: DECKUNG.TEILWEISE, nachweise: geprueft.map((n) => txt(n.id)), gruende };   // D4 : expire au milieu de la période
   return { ergebnis: DECKUNG.GEDECKT, nachweise: geprueft.map((n) => txt(n.id)), gruende };
 }
-
 /** La traduction du verdict du Postfach (clause 266) dans les sept résultats.
  *  Le Postfach est l'AUTORITÉ de la couverture des LN : son état est repris,
  *  pas recalculé. Un état qu'on ne connaît pas rend « Non évalué ». */
@@ -429,7 +432,7 @@ export function deckungVon(pflicht, nachweise, { ausnahme = null } = {}) {
       ergebnis: e, wortlaut: DECKUNG_WORTLAUT[e], satz: DECKUNG_SATZ[e],
       erklaerung: "postfach:" + paket.lnStand,
       teile, nachweise: paket.liste.map((n) => txt(n.id)),
-      ausnahme: aus, gesteErlaubt: !!aus,
+      ausnahme: aus, gesteErlaubt: ausnahmeGilt(aus, pflicht),
       blockierend: pflicht.blockierend === true ? true
         : pflicht.blockierend === false ? false : null,
       nichtGemessen: e === DECKUNG.NICHT_BEWERTET ? NICHT_GEMESSEN : null,
@@ -458,7 +461,7 @@ export function deckungVon(pflicht, nachweise, { ausnahme = null } = {}) {
   if (!ergebnis) {
     const gedeckt = teile.filter((t) => t.ergebnis === DECKUNG.GEDECKT).length;
     ergebnis = gedeckt === teile.length ? DECKUNG.GEDECKT
-      : gedeckt > 0 ? DECKUNG.TEILWEISE : DECKUNG.FEHLT;
+      : gedeckt > 0 || teile.some((t) => t.ergebnis === DECKUNG.TEILWEISE) ? DECKUNG.TEILWEISE : DECKUNG.FEHLT;
   }
 
   const ids = [...new Set(teile.flatMap((t) => t.nachweise))].filter(Boolean);
@@ -472,7 +475,7 @@ export function deckungVon(pflicht, nachweise, { ausnahme = null } = {}) {
     //    pas au résultat : « elle ne transforme jamais une preuve absente en
     //    preuve reçue ».
     ausnahme: aus,
-    gesteErlaubt: !!aus,
+    gesteErlaubt: ausnahmeGilt(aus, pflicht),
     blockierend: pflicht.blockierend === true ? true
       : pflicht.blockierend === false ? false : null,
     nichtGemessen: ergebnis === DECKUNG.NICHT_BEWERTET ? NICHT_GEMESSEN : null,
@@ -673,7 +676,7 @@ export function pflichtenQuellen(deckungen, { jetzt = null } = {}) {
     // Une exception autorisée ouvre le geste : elle n'efface pas l'entrée (la
     // preuve manque toujours), mais elle le DIT dans le motif.
     out.push({
-      id: txt(p.id),
+      id: txt(p.id), title: (p.nachweisVerlangt ? (txt(p.nachweisVerlangt.typName) || txt(p.nachweisVerlangt.vorlage) || (Array.isArray(p.nachweisVerlangt.titel) ? p.nachweisVerlangt.titel.join(" / ") : txt(p.nachweisVerlangt.titel))) : "") || (p.objekt ? (txt(p.objekt.name) || txt(p.objekt.id)) : txt(p.art)),   // F35 : la carte nomme sa PIÈCE (`objektLesen` lit `title` d'abord)
       name: p.objekt ? (txt(p.objekt.name) || txt(p.objekt.id)) : txt(p.art),
       titel: p.nachweisVerlangt
         ? (txt(p.nachweisVerlangt.typName) || txt(p.nachweisVerlangt.vorlage)
@@ -695,4 +698,52 @@ export function pflichtenQuellen(deckungen, { jetzt = null } = {}) {
     });
   }
   return { pflichtVorEinsatz: out };
+}
+
+/** 11.11.2026 — UNE EXCEPTION ÉCHUE N'OUVRE PLUS LE GESTE. Le §5 lui fait
+ *  « conserver sa durée » : quand elle porte des bornes (`von`, `bis`) et que
+ *  le jour du jugement (`umfang.stichtag`, sinon le début du périmètre) tombe
+ *  dehors, elle reste AFFICHÉE avec ses quatre champs mais ne permet rien.
+ *  Sans borne lisible ou sans jour de jugement, on ne juge pas : comme avant. */
+function ausnahmeGilt(aus, pflicht) {
+  if (!aus) return false;
+  const u = pflicht && pflicht.umfang ? pflicht.umfang : null;
+  const tag = u ? (iso(u.stichtag) || iso(u.von)) : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tag)) return true;
+  if (aus.bis && tag > aus.bis) return false;
+  if (aus.von && tag < aus.von) return false;
+  return true;
+}
+
+/** 11.11.2026 — D4, TRANCHÉ (délégation de Proprietaire du 10.11) : UNE PIÈCE QUI
+ *  EXPIRE AU MILIEU DE LA PÉRIODE NE LA COUVRE PAS ENTIÈRE. Une obligation sur
+ *  une période (`umfang.von` → `umfang.bis`) sans découpe par jour se jugeait
+ *  au seul premier jour : un Schein échu le 15 couvrait tout le mois. Les
+ *  pièces retenues et contrôlées (renouvellements compris) doivent se
+ *  relayer sans trou jusqu'au dernier jour ; sinon « Partiellement couvert »
+ *  — orange, sans entrée d'alarme (`OEFFNET_ENTSCHEIDUNG`). Une partie par
+ *  jour, une période sans fin, ou un seul jour : rien ne change. */
+function bisEndeGedeckt(liste, p, teil) {
+  const u = p && p.umfang ? p.umfang : {};
+  const start = iso(u.stichtag) || iso(u.von);
+  const ende = iso(u.bis);
+  if (teil.tag || !/^\d{4}-\d{2}-\d{2}$/.test(ende) || !/^\d{4}-\d{2}-\d{2}$/.test(start) || ende <= start) return true;
+  const folgetag = (d) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10) + 1)).toISOString().slice(0, 10);
+  let bisher = null;   // couvert jusqu'à ce jour inclus
+  for (let runde = 0; runde <= liste.length; runde += 1) {
+    const ab = bisher === null ? start : folgetag(bisher);
+    let weiter = null;
+    for (const n of liste) {
+      const von = iso(n.gueltigVon);
+      const bis = iso(n.gueltigBis);
+      if (von && von > ab) continue;
+      if (bis && bis < ab) continue;
+      if (!bis) return true;
+      if (weiter === null || bis > weiter) weiter = bis;
+    }
+    if (weiter === null) return false;
+    if (weiter >= ende) return true;
+    bisher = weiter;
+  }
+  return false;
 }

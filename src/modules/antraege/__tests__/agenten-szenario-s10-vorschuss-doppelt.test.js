@@ -158,7 +158,7 @@ describe("S10 ② la porte : 19:40, l'écran tourne, 19:41", () => {
   //  et l'`id` l'emportait toujours sur elle. Le bilan des 100 l'a mesuré
   //  (SZENARIEN-100-BILANZ-FINAL, § 5, point 6) — « la fenêtre de 24 h ne
   //  juge que les appelants sans `id`, et l'écran du Mitarbeiter en porte
-  //  un » : la décision 9 de Wilfrid (« un Vorschuss par jour ») vivait dans
+  //  un » : la décision 9 de Proprietaire (« un Vorschuss par jour ») vivait dans
   //  une constante que la seule porte réelle ne consultait jamais.
   //
   //  Elle est désormais jugée À LA PORTE, par HOMME et par JOUR CIVIL DE
@@ -189,7 +189,7 @@ describe("S10 ② la porte : 19:40, l'écran tourne, 19:41", () => {
       name: "P-KETTE-S10 Hasan", betrag: 150, grund: "Miete" }).then(() => "", (e) => e.message);
     expect(message, "le montant déjà demandé").toContain("300,00");
     expect(message, "et l'heure de Berlin, celle de sa montre").toMatch(/um \d{2}:\d{2} Uhr/);
-    expect(message, "et la sortie : modifier, pas redéposer").toContain("ändern");
+    expect(message, "et la sortie VRAIE (11.11.2026, P005-07) : attendre ou écrire, pas redéposer").toContain("warte auf die Entscheidung oder schreib der Lohnbuchhaltung"); expect(message, "plus de geste promis qui n'existe pas").not.toContain("ändern");
   });
 
   it("un `id` EXPLICITE et distinct ne dispense plus de la règle du jour", async () => {

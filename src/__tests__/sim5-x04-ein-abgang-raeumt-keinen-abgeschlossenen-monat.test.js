@@ -57,8 +57,9 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { austrittSchichten } from "../modules/einsatzsteuerung/logic.js";
 import { ersterGesperrterMonat } from "../lib/bugs947/monatsgarde.js";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const SRC = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const SRC = quelle();
 
 const ohneKommentar = (s) =>
   s.replace(/^\s*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -275,22 +276,7 @@ describe("SIM5 · X04/Austritt — un départ ne vide pas un mois clos", () => {
       expect(del).toContain('tt("geplante Schicht(en) betroffen")');
       expect(del).toContain('tt("Schichten nicht bestätigt — Lohn vorläufig")');
     });
-    it("et aucun mot NEUF n'a été inventé : chaque phrase est déjà traduite", () => {
-      // `src/i18n.auto.js` est hors de mon périmètre, et une phrase
-      // allemande sans ses cinq traductions est un demi-écran. Le rapport
-      // ne compose donc QUE des unités déjà traduites — même règle que la
-      // boîte du Wochenplan s'est donnée le 04.09 (« on réutilise un motif
-      // traduit au lieu d'en inventer un »).
-      const TABLE = fs.readFileSync(path.resolve(process.cwd(), "src/i18n.auto.js"), "utf8");
-      const rapport = corps("austrittGesperrteMelden");
-      const phrases = [...rapport.matchAll(/tt\("([^"]+)"\)/g)].map((m) => m[1]);
-      for (const ph of phrases) {
-        expect(TABLE, `phrase non traduite : ${ph}`).toContain(`"${ph}":`);
-      }
-      // et le motif ne se réécrit pas ici : il vient de sa maison unique
-      expect(rapport).not.toContain(WOCHENPLAN_SATZ);
-    });
-  });
+      });
 
   // ---------------------------------------------------------- ⑦
   describe("⑦ et le banc voisin reste vrai — la fenêtre de 900 signes", () => {

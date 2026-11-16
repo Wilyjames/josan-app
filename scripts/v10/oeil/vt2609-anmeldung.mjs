@@ -39,6 +39,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { sitzungAmSchirm } from "../gemeinsam.mjs";
 import { geheimnisLesen } from "./vt2609-profile.mjs";
+import { ALLE_ROLLEN, VT2609_KONTEN } from "./rollen-konten.mjs";
 
 export const KAMPAGNE_COFFRE = join(homedir(), "JosanV10", "rollen-konten.credential.xml");
 
@@ -88,9 +89,75 @@ export function kampagneAnmeldungErlaubt({ profil = null, zustand = null, karte 
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// ============================================================
+//  25.10.2026 — L ONGLET N EST PLUS COSMETIQUE, ET CETTE PORTE L IGNORAIT.
+//
+//  LE FAIT, MESURE (lot postfach-profile, `oeil-logout-diagnose.mjs`) : la
+//  connexion d un compte de Disposition REUSSISSAIT (token 200), l app
+//  demarrait et lisait la base pendant sept secondes, puis elle appelait
+//  elle-meme `POST /auth/v1/logout?scope=local` et l ecran de connexion
+//  revenait. Les cinq 401 qui suivaient etaient les lectures en vol qui
+//  retombaient sans jeton : des consequences, prises pendant un temps pour la
+//  cause. Aucun `refresh_token` n est jamais parti, ce qui disculpe le chemin
+//  « session morte » de `supabase.js`.
+//
+//  LA CAUSE. Depuis le 14.10 (Wortlaut 550, AuthGate.jsx:330-337) l onglet du
+//  formulaire LIE la session a son monde, et « Mitarbeiter » est allume
+//  d avance. Cette porte-ci date du 14.09 : elle tapait l adresse et le
+//  secret sans jamais choisir d onglet. Un compte de Disposition entrait donc
+//  par la porte des Mitarbeiter, son monde etait refuse (`weltVerweigern`),
+//  et le refus SORT la session — exactement ce qu on observait.
+//
+//  LE REMEDE EST UN CLIC, et la contre-epreuve l a prouve avant qu il soit
+//  pose ici : meme machine, meme paquet fige, meme compte, un clic sur
+//  `[data-welt="disposition"]` et la session s ouvre, zero logout, zero 401.
+//
+//  POURQUOI LE MONDE SE DEDUIT ICI, ET DE CETTE SOURCE-LA. `rollen-konten.mjs`
+//  est l autorite des comptes de la campagne — c est elle qui les cree. On ne
+//  devine donc rien d un prefixe de nom : un compte y est soit un profil
+//  (`ALLE_ROLLEN` → Disposition), soit un homme (`VT2609_KONTEN` →
+//  Mitarbeiter). Un compte qu elle ne connait pas ne recoit AUCUN clic : la
+//  porte le DIT dans son resultat au lieu de choisir a l aveugle, parce qu un
+//  mauvais onglet est precisement le defaut qu on repare.
+// ============================================================
+const mailKurz = (m) => String(m || "").trim().toLowerCase().split("@")[0];
+
+/** Le monde de la porte pour ce compte : "disposition", "mitarbeiter", ou
+ *  `null` quand l autorite des comptes ne le connait pas. Fonction pure. */
+export function weltFuerKonto(konto) {
+  const k = mailKurz(konto);
+  if (!k) return null;
+  if (VT2609_KONTEN.some((c) => mailKurz(c.mail) === k)) return "mitarbeiter";
+  if (ALLE_ROLLEN.some((r) => mailKurz(r.mail) === k)) return "disposition";
+  return null;
+}
+
+/** Choisit l onglet DANS la page, et verifie qu il a pris. Rend un constat ;
+ *  il n y a pas d echec fatal ici : un paquet d avant le 14.10 n a pas
+ *  d onglets, et sur celui-la l ancienne conduite etait la bonne. */
+export async function weltWaehlenImFenster(page, welt) {
+  if (!welt) return { gewaehlt: null, grund: "monde inconnu pour ce compte : aucun onglet choisi (la porte n en invente pas un)" };
+  const wahl = `[data-welt="${welt}"]`;
+  try {
+    const da = await page.$(wahl);
+    if (!da) return { gewaehlt: null, grund: `l ecran ne porte pas d onglet ${welt} (paquet d avant le 14.10) : rien a choisir` };
+    await da.click();
+    await warten(120);
+    const an = await page.evaluate((s) => {
+      const b = document.querySelector(s);
+      return !!b && b.getAttribute("aria-pressed") === "true";
+    }, wahl);
+    return an
+      ? { gewaehlt: welt, grund: `onglet ${welt} choisi avant la frappe` }
+      : { gewaehlt: null, grund: `l onglet ${welt} n a pas pris le clic (aria-pressed reste faux)` };
+  } catch (e) {
+    return { gewaehlt: null, grund: `onglet ${welt} injouable : ${String((e && e.message) || e).slice(0, 80)}` };
+  }
+}
+
 /** Connecte le compte de la carte DANS la page donnee, et RELIT l ecran.
  *  Rend { lebt, zustand, geste, grund, sekunden } — jamais le secret. */
-export async function anmeldenVt2609ImFenster(page, { karte, sekunden = 30, aufProfilwahl = null } = {}) {
+export async function anmeldenVt2609ImFenster(page, { karte, sekunden = 30, aufProfilwahl = null, welt = undefined } = {}) {
   const depart = Date.now();
   const seit = () => Math.round((Date.now() - depart) / 100) / 10;
 
@@ -110,10 +177,17 @@ export async function anmeldenVt2609ImFenster(page, { karte, sekunden = 30, aufP
       grund: `le formulaire de connexion n'est pas celui attendu (mails=${forme.mails} pws=${forme.pws} knopf=${forme.knopf})` };
   }
 
+  // L ONGLET D ABORD : il lie la session a son monde, et il se choisit avant
+  // la frappe — le clic remet `err` a zero et re-rend le formulaire. `welt`
+  // explicite l emporte sur la deduction ; `null` demande expressement qu on
+  // ne clique pas (pour qui veut jouer l ancienne conduite).
+  const weltZiel = welt === undefined ? weltFuerKonto(karte && karte.konto) : welt;
+  const weltLage = await weltWaehlenImFenster(page, weltZiel);
+
   let pw = null;
   try { pw = geheimnisLesen(); } catch (e) {
     return { lebt: false, zustand: "anmeldeformular", geste: "nichts", sekunden: seit(),
-      grund: `le coffre des comptes de campagne n'a pas pu etre lu : ${String((e && e.message) || e).slice(0, 120)}` };
+      welt: weltLage, grund: `le coffre des comptes de campagne n'a pas pu etre lu : ${String((e && e.message) || e).slice(0, 120)}` };
   }
 
   let zeichen = { mail: 0, pw: 0 };
@@ -121,7 +195,7 @@ export async function anmeldenVt2609ImFenster(page, { karte, sekunden = 30, aufP
     await page.click("form input[type=email]", { clickCount: 3 });
     await page.type("form input[type=email]", karte.konto, { delay: 5 });
     await page.click("form input[type=password]", { clickCount: 3 });
-    await page.type("form input[type=password]", pw, { delay: 5 });
+    await page.fill("form input[type=password]", pw);   // 04.11.2026 : fill, pas type — le « Call log » de Playwright recopiait le texte tapé dans le message d'erreur
     // On compte les signes POSES, jamais leur contenu : un champ a zero signe
     // est un defaut d instrument (fenetre sans focus), pas un mauvais mot de
     // passe, et les deux se corrigent ailleurs.
@@ -129,11 +203,17 @@ export async function anmeldenVt2609ImFenster(page, { karte, sekunden = 30, aufP
       mail: (document.querySelector("form input[type=email]") || {}).value.length || 0,
       pw: (document.querySelector("form input[type=password]") || {}).value.length || 0,
     }));
+  } catch (e) {
+    // 04.11.2026 FUITE : une erreur de frappe portait le mot de passe dans son « Call log ».
+    // Le message ne sort que purgé : jamais le secret, jamais le journal d'appels.
+    const roh = String((e && e.message) || e);
+    const rein = (pw ? roh.split(pw).join("•••") : roh).split(/\n\s*Call log:/i)[0].slice(0, 160);
+    throw new Error(`saisie du formulaire impossible : ${rein}`);
   } finally { pw = null; }
 
   if (!zeichen.mail || !zeichen.pw) {
     return { lebt: false, zustand: "anmeldeformular", geste: "nichts", sekunden: seit(), zeichen,
-      grund: `un champ du formulaire est reste vide (adresse ${zeichen.mail} signes, mot de passe ${zeichen.pw}) : la fenetre n'a pas pris la frappe` };
+      welt: weltLage, grund: `un champ du formulaire est reste vide (adresse ${zeichen.mail} signes, mot de passe ${zeichen.pw}) : la fenetre n'a pas pris la frappe` };
   }
 
   // Le bouton est `disabled` pendant que la requete vole (AuthGate) : un clic
@@ -145,7 +225,7 @@ export async function anmeldenVt2609ImFenster(page, { karte, sekunden = 30, aufP
     return true;
   });
   if (!aus) return { lebt: false, zustand: "anmeldeformular", geste: "nichts", sekunden: seit(), zeichen,
-    grund: "le bouton de connexion etait desactive au moment du clic : rien n'a ete soumis" };
+      welt: weltLage, grund: "le bouton de connexion etait desactive au moment du clic : rien n'a ete soumis" };
 
   // ============================================================
   //  ON ATTEND QUE LE FORMULAIRE PARTE, ET ON LIT CE QU IL DIT S IL RESTE.
@@ -193,27 +273,27 @@ export async function anmeldenVt2609ImFenster(page, { karte, sekunden = 30, aufP
   }
   if (!e) {
     return { lebt: false, zustand: "unlesbar", geste: "angemeldet", sekunden: seit(), zeichen,
-      grund: "l'ecran n'a pas pu etre lu une seule fois apres la soumission : la page navigue sans se poser" };
+      welt: weltLage, grund: "l'ecran n'a pas pu etre lu une seule fois apres la soumission : la page navigue sans se poser" };
   }
   if (e.formular) {
-    return { lebt: false, zustand: "anmeldeformular", geste: "abgewiesen", sekunden: seit(), zeichen,
+    return { lebt: false, zustand: "anmeldeformular", geste: "abgewiesen", sekunden: seit(), zeichen, welt: weltLage,
       grund: e.fehler ? `l'ecran refuse la connexion : « ${e.fehler} »`
         : `le formulaire tient encore ${Math.round(seit())} s apres la soumission, sans message d'erreur (ecran : « ${e.text} »)` };
   }
   // La maison est ouverte : on le dit sans repasser par un garde qui
   // rechargerait la page. La barre laterale vue est une mesure, pas un indice.
   if (e.seitenleiste) {
-    return { lebt: true, zustand: "seitenleiste", geste: "angemeldet", sekunden: seit(), zeichen,
+    return { lebt: true, zustand: "seitenleiste", geste: "angemeldet", sekunden: seit(), zeichen, welt: weltLage,
       grund: `session ouverte pour ${karte.kurz || karte.konto} (barre laterale a l'ecran apres ${Math.round(seit())} s)` };
   }
   if (e && e.keineRolle) {
-    return { lebt: false, zustand: "keinZugang", geste: "angemeldet", sekunden: seit(), zeichen,
+    return { lebt: false, zustand: "keinZugang", geste: "angemeldet", sekunden: seit(), zeichen, welt: weltLage,
       grund: `le compte ${karte.kurz || karte.konto} est connecte mais n'est associe a AUCUN role` };
   }
 
   const apres = await sitzungAmSchirm(page, { sekunden: Math.max(sekunden, 45), jetonLebt: true, aufProfilwahl });
   return {
-    lebt: !!apres.lebt, zustand: apres.zustand, geste: "angemeldet", sekunden: seit(), zeichen,
+    lebt: !!apres.lebt, zustand: apres.zustand, geste: "angemeldet", sekunden: seit(), zeichen, welt: weltLage,
     grund: apres.lebt ? `session ouverte pour ${karte.kurz || karte.konto}` : `apres soumission, l'ecran dit « ${apres.zustand} » — ${apres.grund || "sans motif"}`,
   };
 }

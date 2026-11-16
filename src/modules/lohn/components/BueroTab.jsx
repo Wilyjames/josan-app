@@ -7,17 +7,17 @@
 //  Baustelle | Büro | Gesamt — trois colonnes, jamais fusionnées.
 //  Accessible : Lohn, GF, Admin — et Einsatzleitung en LECTURE (Bloc 15).
 // ============================================================
-import { Fragment, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { Fragment, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { euro } from "../../../lib/format.js";
+import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 // 30.09.2026 : un jour se lit « 28.09.2026 », comme ailleurs dans le Lohn
 // (KonditionenGueltigAb) — jamais « 2026-09-28 », la clé brute du magasin.
 import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import { lohnDateiname } from "../../../lib/export/brand.js";
-import { berechneLohnMonat } from "../logic.js";
+import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlungBuero } from "../useAzkAuszahlung.js";   // B-13 Folge r363.6
 // n°392 : qui peut LIRE les taux se lit à la source, jamais recopié ici.
 import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
 // R05/A1 (03.09.2026) : qui FERME le mois se lit dans la matrice, comme au
@@ -25,21 +25,21 @@ import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 // Q25 (03.09.2026) : qui SAISIT les heures de bureau se lit dans la même
 // matrice — domaine « buero », posé dans roles.js le même matin.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js";
 // 17.09.2026 (bloc BE) : qui fait SORTIR un fichier de paie de la maison se lit
 // au même domaine que les quatre exports du Lohn-Monat — `lohn_export`, via la
 // lecture qui tient quand la matrice ignore encore le domaine (rechte.js).
 import { darfLohn } from "../rechte.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 // 29.09.2026 — WORTLAUT 227 (update 17 bis). LA SECONDE OPTION, DANS LE MÊME
 // ONGLET. « une autre option doit pouvoir lui être proposée […] un panel
 // visuel » : le calendrier du mois vient À CÔTÉ de « Büro-Tag erfassen », il
 // ne le remplace pas. Les deux écrivent le même `state:buero` par la même
 // porte, et la validation du mois ne change pas d'un octet.
-import BueroKalender from "./BueroKalender.jsx";
-import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
+import BueroKalender from "./BueroKalender.jsx"; import { bueroRueckfragen, bueroOhneSatzPruefliste, bueroOhneSatzVerweigern, bueroUeberlappungGrenze } from "../bueroPlausi.js";   // W1-d (16-H1/H2/H3) : Rückfrage vor dem Speichern, Prüfliste vor DATEV
+import { bueroAusgleich, bueroMitAusgleich, bueroStandAlt } from "../bueroAusgleich.js"; import { datevZeilenOhnePnr, datevOhnePnrFragen } from "../datevOhnePnr.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { lohnMonatMitAusgleich } from "../lohnMonatQuelle.js"; import { vierAugenFehler, VIER_AUGEN_TEXT } from "../buero.js"; import { bueroRepository, bueroMonat, bueroLohnMonat, bueroFixAbzugHinweis, bueroSoll, ventilation, bueroCsvDatev, bueroDatevZeilen, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
-import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
+import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js"; import { bueroOhneNetzMelden } from "../bueroNetz.js"; import { useContext, useEffect } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js"; import { bueroExportVermerk, bueroExportOffenBestaetigt, datevVermerkMonatAn, bueroSatzEinOrtAn } from "../bueroExportVermerk.js"; import { bueroStundenlohnAnzeige } from "../bueroPersonal.js";   /* P28, P29, P31 (LE-a) */
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
 // `LohnBereich.jsx#exportSpur` (l.145) promet en toutes lettres : « UNE SEULE
 // PORTE […] les sept boutons d'export du module passent par ici, donc aucun ne
@@ -53,12 +53,12 @@ import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js"
 // `export_<art>` (souligné — R01/A13), `ref` qui NOMME le fichier. Le journal
 // n'est pas une porte : le `catch` est vide, un témoin qui échoue ne retient
 // jamais un fichier déjà parti.
-import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { werWort } from "../../datencenter/hausWorte.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { werWort } from "../../datencenter/hausWorte.js"; import BueroPersonal from "./BueroPersonal.jsx"; import { BueroHinweis } from "./EinsatzbereichFeld.jsx"; import { bueroZuerst, istBuero } from "../../../lib/einsatzbereich.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
-export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null }) {
-  const [monat, setMonat] = useState(monthKey(new Date()));
+export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null, sonderfaelle = undefined, onZiel = null, mutiereStammdaten = null }) {
+  const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonat] = useState(monthKey(new Date())); const [gmGesehen, setGmGesehen] = useState(null); if (gemeinsamerMonat && gemeinsamerMonat !== gmGesehen) { setGmGesehen(gemeinsamerMonat); if (gemeinsamerMonat !== monat) setMonat(gemeinsamerMonat); } useEffect(() => { if (onMonat && monat) onMonat(monat); }, [monat, onMonat]);   // P28 (16-M1, lohn:monat_geteilt) : l'état d'avant reste mot pour mot (épingle r05) ; le mois commun s'adopte au rendu et le choix y retourne par un effet ; AUS = {} → rien
   const [form, setForm] = useState({ maId: "", datum: "", von: "", bis: "", stunden: "", notiz: "" });
   // Wortlaut 227 : les DEUX options de saisie, dans le même onglet. « tag »
   // est celle d'hier et reste le défaut — personne ne perd son geste en
@@ -81,7 +81,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
   const schreibRechte = (sd && sd.schreibrechte) || null;
   // ============================================================
-  //  03.09.2026 — WILFRID TRANCHE (Q25). SAISIR LES HEURES DE BUREAU EST UN
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q25). SAISIR LES HEURES DE BUREAU EST UN
   //  DOMAINE, PAS UNE LISTE RECOPIÉE DANS L'ÉCRAN.
   //
   //  CE QUI EST REMPLACÉ, mot pour mot :
@@ -172,7 +172,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  jamais un faux montant.
   // ============================================================
   //  ------------------------------------------------------------
-  //  03.09.2026 — WILFRID TRANCHE (Q15 / Q16). LA PAIE SE LIT À DEUX ÉTAGES.
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q15 / Q16). LA PAIE SE LIT À DEUX ÉTAGES.
   //
   //  La question que le n°392 laissait ouverte en toutes lettres —
   //  « l'Einsatzleitung DOIT-ELLE voir ces euros ? » — est tranchée :
@@ -189,7 +189,19 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  ------------------------------------------------------------
   const saetzeLesbar = !drole || darfLohnsaetze(drole);
   // Le bandeau ne cite plus `lohn.select` : ce n'est plus lui qui coupe.
-  const N392_HINWEIS = tt("Stundensätze bleiben der Lohnbuchhaltung vorbehalten — die Euro-Spalten der Verfolgung bleiben lesbar.");
+  const N392_HINWEIS = tt("Stundensätze bleiben der Lohnbuchhaltung vorbehalten — Euro je Mitarbeiter sehen nur Geschäftsführung, Administration und Lohnbuchhaltung.");
+  // ------------------------------------------------------------
+  //  27.10.2026 — INHABER-QCM ERSETZT Q16. « Verdienst € » je Person sehen
+  //  NUR master / chefin / lohn (`LOHN_JE_PERSON`, roles.js) ; l'option
+  //  « Einsatzleiter » n'a PAS été choisie. Les deux colonnes € de la
+  //  ventilation se ferment donc à tout autre profil — Einsatzleitung et QM
+  //  compris, photo du mois clos (📷) comprise. Les HEURES restent : on masque
+  //  le prix, pas le travail. Sans profil (banc, montage) : AUCUN montant —
+  //  liste blanche (K4-QCM-LUECKEN 30.10.2026, Lücke 3).
+  // ------------------------------------------------------------
+  const euroJePerson = siehtLohnJePerson(drole);   // W4 → hatRecht('sonder.verdienst_je_person')
+  const NUR_LOHN_JE_PERSON = tt("Euro je Mitarbeiter: nur Geschäftsführung, Administration und Lohnbuchhaltung.");
+  const STRICH = <span className="fns" data-testid="buero-euro-gesperrt" title={NUR_LOHN_JE_PERSON}>—</span>;
   // CHOIX SECONDAIRE, LECTURE LA PLUS PRUDENTE (non tranché par Q16) : tant
   // que la migration n'a pas ouvert la lecture des montants à ce profil,
   // `rateFor` ne trouve aucun Grundlohn et rend 0. Écrire « 0,00 € » sur des
@@ -200,7 +212,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const BETRAG_UNBEKANNT = tt("Kein Betrag berechenbar — die Stunden stehen, der Stundensatz ist für dieses Profil nicht lesbar.");
   const betragZeigen = (betrag, stunden) => saetzeLesbar || +betrag > 0 || !(+stunden > 0);
   // ============================================================
-  //  03.09.2026 — WILFRID TRANCHE (Q15, LA MOITIÉ QUI RESTAIT).
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q15, LA MOITIÉ QUI RESTAIT).
   //  UN MONTANT DÉRIVÉ QU'ON NE PEUT PLUS CALCULER SE LIT SUR LA PHOTO.
   //
   //  Ce qui restait ouvert au-dessus (« CHOIX SECONDAIRE ») : l'Einsatzleitung
@@ -274,7 +286,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
     return t && t.brutto != null ? t.brutto : null;
   };
   // ------------------------------------------------------------
-  //  03.09.2026 — WILFRID TRANCHE (Q4). LE BULLETIN NE SE VÉRIFIE PAS À LA
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q4). LE BULLETIN NE SE VÉRIFIE PAS À LA
   //  CALCULETTE, ET IL DOIT LE DIRE.
   //
   //  MESURE (R02, ce matin, nachweis.js) : 06:45–15:20 moins 30 min de pause
@@ -290,14 +302,14 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   // d abord ; le libellé du profil seulement quand personne n est connu.
   const wer = akteurPerson(verlaufAkteur()) || (drole === "master" ? tt("Admin") : drole === "chefin" ? tt("Geschäftsführung") : tt("Lohnbüro"));
 
-  const q = useQuery({ queryKey: BUERO_QK, queryFn: async () => ({
-    liste: await bueroRepository.liste(),
+  const q = useQuery({ queryKey: BUERO_QK, queryFn: async () => { const [liste, papierkorb, bkonfig, abschluesse] = await Promise.all([
+    bueroRepository.liste(),
     // 04.09.2026 — la corbeille se LIT à l'écran : une pièce jetée qui ne
     // s'affiche nulle part est effacée pour de bon aux yeux de qui l'utilise.
-    papierkorb: await bueroRepository.papierkorb(),
-    bkonfig: await bueroRepository.konfigListe(),
-    abschluesse: await bueroRepository.abschluesse(),
-  }) });
+    bueroRepository.papierkorb(),
+    bueroRepository.konfigListe(),
+    bueroRepository.abschluesse()]);   // R3.4 Lohn-Perf : les quatre lectures ENSEMBLE (en file : 4 allers-retours, 1,35 s à RTT 250)
+    return { liste, papierkorb, bkonfig, abschluesse }; } });
   const liste = useMemo(() => (q.data && q.data.liste) || [], [q.data]);
   const bkonfig = useMemo(() => (q.data && q.data.bkonfig) || {}, [q.data]);
   // « Le verrou du Büro ne se lève jamais » (02.09.2026, agents) : depuis que
@@ -334,16 +346,18 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
   const eintraege = useMemo(() => liste.filter((e) => String(e.datum || "").slice(0, 7) === monat)
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum))), [liste, monat]);
+  // r35 W3 : les écritures du mois que personne n'a jugées — elles bloquent la clôture.
+  const offeneImMonat = useMemo(() => bueroOffeneEintraege(eintraege, monat).length, [eintraege, monat]);
   const korb = useMemo(() => ((q.data && q.data.papierkorb) || [])
     .filter((e) => String(e.datum || "").slice(0, 7) === monat), [q.data, monat]);
 
-  // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur.
-  const baustelle = useMemo(
-    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund }),
-    [einsaetze, sd, konfig, ist, monat, statusMap, befund]
-  );
+  const { fuer: azkAuszahlungFuer, kategorienJeMaFuer: bstKategorienFuer } = useAzkAuszahlungBuero({ sd, einsaetze, ist, befund }); const bstAusgleichFuer = useLohnAusgleich({ sd, einsaetze, konfig, ist, statusMap, kategorienJeMaFuer: bstKategorienFuer, befund, sonderfaelle, azkAuszahlungFuer });   /* LOT K 5 : l'Ausgleich d'un mois rouvert, du même bâtisseur que le Lohn-Monat */   // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur. · B-13 Folge r363.6 : + das AZK-Geld (Abbau bezahlt) aus DERSELBEN Quelle wie Lohn-Monat und DATEV (useAzkAuszahlung.js)
+  const baustelleOhneAusgleich = useMemo(
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, kategorienJeMa: bstKategorienFuer(monat), azkAuszahlungJeMa: azkAuszahlungFuer(monat) }),   // paie A3 : + les absences payées (Urlaub, Krank, Feiertag, UP) — sans elles « Baustelle € » restait sous le Brutto du Lohn-Monat
+    [einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, azkAuszahlungFuer, bstKategorienFuer]
+  ); const baustelle = useMemo(() => lohnMonatMitAusgleich(baustelleOhneAusgleich, { einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, kategorienJeMa: bstKategorienFuer(monat), azkAuszahlungJeMa: azkAuszahlungFuer(monat) }, bstAusgleichFuer), [baustelleOhneAusgleich, einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, azkAuszahlungFuer, bstKategorienFuer, bstAusgleichFuer]);   // LOT K 5 (11.11.2026) : « Baustelle € » = le Brutto que le Lohn-Monat paie, Ausgleich d'un mois rouvert compris — recalculé SEULEMENT quand ce mois en porte un
   // Bloc 15 : le Büro FOI — heures VALIDÉES (et salaire fixe si réglé).
-  const buero = useMemo(() => bueroLohnMonat(liste, sd, monat, bkonfig), [liste, sd, monat, bkonfig]);
+  const abwQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) }); const abwVwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); const bAusQ = { eintraege: liste, sd, konfig: bkonfig, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [] }; const bueroAus = useMemo(() => bueroAusgleich({ ...bAusQ, monat }), [liste, sd, bkonfig, abwQ.data, abwVwQ.data, monat]); const bueroAltStand = useMemo(() => bueroStandAlt({ ...bAusQ, monat }), [liste, sd, bkonfig, abwQ.data, abwVwQ.data, monat]); const buero = useMemo(() => bueroMitAusgleich(bueroMitFoto(bueroAbwesenheitDazu(bueroLohnMonat(liste, sd, monat, bkonfig), sd, monat, bueroKategorienJeMa({ sd, monat, eintraege: liste, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [], konfig: bkonfig })), bFoto), bFoto ? null : bueroAus, sd), [liste, sd, monat, bkonfig, abwQ.data, abwVwQ.data, bFoto, bueroAus]);   /* 05.11.2026 · LN-ABGLEICH : nur mit sd.bereitsAusgezahltAlt — der Büro-Ausgleich der alt ausgezahlten Vormonate (bueroAusgleich.js, Lohnart 1014) ; ein geschlossener Monat trägt ihn in seiner Photo */ const kontoJe = useMemo(() => Object.fromEntries(((sd && sd.mitarbeiter) || []).filter((m) => m && m.einsatzbereich === "buero").map((m) => [m.id, bueroStundenkonto({ sd, maId: m.id, bisMonat: monat, eintraege: liste, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [], konfig: bkonfig }).pop()]).filter(([, k]) => k)), [sd, monat, liste, abwQ.data, abwVwQ.data, bkonfig]);   // F0 (R354) : die bezahlten Abwesenheiten im Stundenlohn — dieselben Schlüssel wie LohnBereich (Q_ANTRAEGE, Q_VERWALTUNG)
   const erfasst = useMemo(() => bueroMonat(liste, sd, monat), [liste, sd, monat]);
 
   // ============================================================
@@ -384,7 +398,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
     for (const r of baustelle.rows) {
       const schluessel = r.maId || r.name;
       je.set(schluessel, { name: r.name, maId: r.maId,
-        bst: { stunden: r.netMin / 60, betrag: r.brutto } });
+        bst: { stunden: r.netMin / 60, betrag: r.brutto, azk: r.azkAuszahlung || 0 } });   // B-13 Folge : `azk` = der Teil von `brutto`, der AZK-Abbau bezahlt ist
       if (!r.maId && r.name) ohneId.set(r.name, schluessel);
     }
     // (a) les deux mondes du Büro : ce qui est VALIDÉ et ce qui est seulement
@@ -405,7 +419,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
       // reçoit, sinon le reste de l'écran (freigabe, jetons) ne saurait
       // toujours pas de qui il parle.
       if (!k.maId) k.maId = maId;
-      k.buero = { stunden: b.stunden, betrag: b.betrag };
+      k.buero = { stunden: b.stunden, betrag: b.betrag }; k.fixAbzug = bueroFixAbzugHinweis(b.fixAbzug);   // C.aud-lohn n°4 (07.11) : les jours retirés du Fixgehalt
       k.fix = b.fix; k.erfasst = (erfasst[maId] || {}).stunden || 0;
       // La ligne orpheline qu'on vient de rattacher change de clef : sans
       // cela elle resterait aussi sous son nom, et se compterait deux fois.
@@ -424,10 +438,10 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const rufRef = useRef(null);
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
-
+  const rueckfrageJa = async (fragen) => !fragen.length || !!(await frage({ titel: tt("Büro-Stunden prüfen"), text: tt("Bitte bestätigen:"), details: fragen.map((f) => f.text).join("\n"), okLabel: tt("Trotzdem speichern") }));   // W1-d (16-H1, 16-H2) : über 10 h, über Mitternacht, schon erfasster Tag, Überlappung — erst nach einem Ja ; die harte Grenze (12 h) hält die Porte
   const speichern = async () => {
-    try {
-      await bueroRepository.eintragen({ ...form, akteur: wer, clientRequestId: ruf() });
+    try { bueroUeberlappungGrenze(liste, form); if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, maId: form.maId, datum: form.datum, von: form.von, bis: form.bis, stunden: form.stunden, einsaetze, sd }))) return;   /* P1 P23 (AUS) : W1D.1 Überschneidung → gleich der Refus der Porte ; W1D.3 Baustelle am selben Tag */
+      bueroOhneNetzMelden(toast, tt); await bueroRepository.eintragen({ ...form, akteur: wer, clientRequestId: ruf() });   // P052-6 : hors ligne, l'écran le dit avant d'attendre la porte
       rufRef.current = null;
       setForm({ maId: form.maId, datum: form.datum, von: "", bis: "", stunden: "", notiz: "" });
       toast && toast(tt("Büro-Stunden erfasst ✓"));
@@ -490,9 +504,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   };
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt"><BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mutiereStammdaten} schreibRechte={schreibRechte} urlaubKonto={(abwVwQ.data && abwVwQ.data.urlaubKonto) || null} />{/* 12.11 · le compte Urlaub de la Verwaltung (abwVwQ, l.360 — aucune requête de plus) */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🏢</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🏢")}</span>
           <span className="sec-t">{tt("BÜRO-STUNDEN")} · {monthLabel(monat)}</span>
           {geschlossen && <span className="wchip green" style={{ marginLeft: 8 }}>{tt("Monat geschlossen")}</span>}
           <span className="grow" />
@@ -507,10 +521,10 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               // la même paire d'arguments (`abschluss`, Lohn Baustelle vivant).
               // Un magasin illisible ne bloque pas l'export : le vermerk reste
               // `null` et les trois colonnes sortent vides.
-              let vermerk = null;
-              try { vermerk = abschlussVermerk(await abschlussRepository.fuerMonat(monat), baustelle); }
+              if (datevVermerkMonatAn() && !(await bueroExportOffenBestaetigt({ geschlossen, monat, frage }))) return; let vermerk = null;   // P29 (16-M2, buero:datev_vermerk_monat) : Büro-Monat ouvert → une question avant le fichier ; AUS = rien
+              try { vermerk = datevVermerkMonatAn() ? bueroExportVermerk(bAbschluss) : abschlussVermerk(await abschlussRepository.fuerMonat(monat), baustelle); }   // P29 : sous AN le vermerk dit le BÜRO-Monat (state:bueroabschluss) ; AUS = celui du chantier, comme avant
               catch (e) { console.warn("[buero] Abschluss-Vermerk", e); }
-              const csv = bueroCsvDatev(buero, sd, monat, vermerk);
+              const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); const ohneSatz = bueroOhneSatzPruefliste(buero, liste, sd, monat); if (ohneSatz.length) return bueroOhneSatzVerweigern(ohneSatz, { frage, oeffne: onZiel, toast }); if (!(await datevOhnePnrFragen(datevZeilenOhnePnr(bueroDatevZeilen(buero, sd, monat)), { frage, toast }))) return;   /* LOT K 3 : jede Zeile ohne DATEV-Personalnummer wird vor dem Export genannt (Ausgleich ohne Betrag, ausgeschiedene Person) — die Datei bleibt möglich */   // W1-d (16-H3) : kein MA fehlt still   // EXT-06b : Prüfliste DATEV-Personalnummer
               const zeilen = csv.trim().split("\n").length - 1;
               if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");
               const a = document.createElement("a");
@@ -536,10 +550,10 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
             /* Le refus se LIT, il ne se devine pas — même phrase, déjà traduite,
                que les quatre exports du Lohn-Monat (LohnBereich.jsx). */
             : <span className="hint no-print">{tt("Export nur für die Lohnbuchhaltung")}</span>}
-          <input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />
+          <MonatFeld className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} aria-label={tt("Monat")} />
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div>
+          {bueroAus && bueroAus.summe.personen > 0 && <div className="hint" data-testid="buero-ausgleich-vormonat" style={{ fontWeight: 700 }}>↺ {tt("Büro-Ausgleich aus den nach der alten Regel ausgezahlten Monaten")} {bueroAus.monate.map(monthLabel).join(", ")}: {!euroJePerson ? `${bueroAus.summe.personen} ${tt("Personen")} · ${euro(bueroAus.summe.ausgleich)}` : Object.entries(bueroAus.jeMa).filter(([, z]) => z.ausgleich).map(([maId, z]) => `${((sd.mitarbeiter || []).find((m) => m.id === maId) || {}).name || maId} ${z.ausgleich > 0 ? "+" : ""}${euro(z.ausgleich)}${buero[maId] && buero[maId].ausgleichOffen ? ` (${tt("offen")} −${euro(buero[maId].ausgleichOffen)})` : ""}`).join(" · ")} — {tt("Lohnart")} 1014 ({tt("auch im DATEV Büro")}).</div>}{bueroAltStand && <div className="hint" data-testid="buero-bereits-ausgezahlt" style={{ fontWeight: 700 }}>💶 {monthLabel(monat)}: {tt("Büro bereits ausgezahlt (alte Regel)")} {euro(bueroAltStand.summe.bereitsAusgezahlt)} · {tt("neu")} {euro(bueroAltStand.summe.neu)} → {tt("Ausgleich im ersten nicht ausgezahlten Folgemonat")} {bueroAltStand.summe.differenz > 0 ? "+" : ""}{euro(bueroAltStand.summe.differenz)}. {tt("Dieser Monat ist schon nach der alten Regel ausgezahlt: hier nicht noch einmal auszahlen oder exportieren.")}</div>}<div className="hint">{tt("Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div><div className="hint" data-testid="abrechnung-buero-regel">🏢 {tt("Abrechnung Büro (Code 999): 08:00–16:30, Pause 0:30 = 8 h je Tag · Urlaub und Feiertag 8 h zum Grundlohn (Minijob ohne Feiertag) · keine Zuschläge, kein VMA, kein AZK-Geld. Der Nachweis Büro (Excel, Vorlage der Firma) steht unter Lohn › Nachweis.")}</div><BueroHinweis sd={sd} eintraege={liste} drole={drole} mutiere={mutiereStammdaten} toast={toast} />
 
           {/* ---------- Bloc 15 : Konditionen je Büro-Mitarbeiter ---------- */}
           {darfBuchen &&
@@ -549,29 +563,29 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 <label>{tt("Mitarbeiter")}
                   <JosanWahl className="inp" value={kForm.maId} onChange={(e) => kWahl(e.target.value)}>
                     <option value="">{tt("— Mitarbeiter —")}</option>
-                    {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}{bkonfig[m.id] ? " ⚙" : ""}</option>)}
+                    {bueroZuerst(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}{bkonfig[m.id] ? " ⚙" : ""}{istBuero(m) ? "" : ` · ${tt("Baustelle")}`}</option>)}
                   </JosanWahl></label>
                 <label>{tt("Modus")}
                   <JosanWahl className="inp" value={kForm.modus} onChange={(e) => setKForm({ ...kForm, modus: e.target.value })}>
                     <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
                     <option value="fix">{tt("Fixgehalt / Monat")}</option>
                   </JosanWahl></label>
-                <label>{tt("Fix €/Monat")}
-                  <input className="inp" type="number" step="50"
-                    value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} /></label>
+                {bueroSatzEinOrtAn() && kForm.modus !== "fix" ? <label data-testid="buero-kondition-stundenlohn">{tt("Stundenlohn")} <span className="fns">{tt("— wird in „Büro-Personal“ gesetzt (mit Gültig ab)")}</span>{/* P31 (16-K2, lohn:buero_satz_ein_ort) : le taux ne se pose qu'à UN endroit ; ici on le MONTRE, et seulement à qui voit les montants */}<input className="inp" readOnly value={kForm.maId && euroJePerson ? `${euro(bueroStundenlohnAnzeige(sd, kForm.maId).satz)} / h` : "—"} /></label> : <label>{tt("Fix €/Monat")}
+                  <ZahlFeld className="inp"
+                    value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} /></label>}{/* P31 : AUS = le champ Fix d'avant, toujours */}
                 <label>{tt("Soll/Tag")}
-                  <input className="inp" type="number" step="0.5"
+                  <ZahlFeld className="inp" punktIstDezimal
                     value={kForm.stundenTag} onChange={(e) => setKForm({ ...kForm, stundenTag: e.target.value })} /></label>
                 <label>{tt("Soll/Woche")}
-                  <input className="inp" type="number" step="0.5"
+                  <ZahlFeld className="inp" punktIstDezimal
                     value={kForm.stundenWoche} onChange={(e) => setKForm({ ...kForm, stundenWoche: e.target.value })} /></label>
                 <label>{tt("Soll/Monat")}
-                  <input className="inp" type="number" step="1"
+                  <ZahlFeld className="inp" punktIstDezimal
                     value={kForm.stundenMonat} onChange={(e) => setKForm({ ...kForm, stundenMonat: e.target.value })} /></label>
                 <label className="f2">{tt("Zahlungskonditionen / Notiz")}
                   <input className="inp" value={kForm.notiz} onChange={(e) => setKForm({ ...kForm, notiz: e.target.value })} /></label>
                 <div className="fakt">
-                  <button className="btn-mini" onClick={konditionSpeichern}>{tt("Speichern")}</button>
+                  <button data-anker="lohn-buero-konditionen" className="btn-mini" onClick={konditionSpeichern}>{tt("Speichern")}</button>
                   {/* 24.09.2026 (VT2609, BE|lohn|lohn-buero-konditionen) — ne se
                       rend que si une condition existe déjà pour cet homme : la
                       question porte sur ce qui EST posé, jamais sur du vide. */}
@@ -627,7 +641,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   <JosanWahl className="inp" value={form.maId}
                     onChange={(e) => setForm({ ...form, maId: e.target.value })}>
                     <option value="">{tt("— Mitarbeiter —")}</option>
-                    {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                    {bueroZuerst(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}{istBuero(m) ? "" : ` · ${tt("Baustelle")}`}</option>)}
                   </JosanWahl></label>
                 <label>{tt("Datum")}
                   <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
@@ -638,13 +652,13 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   <input className="inp" placeholder="17:00" value={form.bis}
                     onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
                 <label>{tt("oder Std.")}
-                  <input className="inp" type="number" step="0.25"
+                  <ZahlFeld className="inp" punktIstDezimal
                     value={form.stunden} onChange={(e) => setForm({ ...form, stunden: e.target.value })} /></label>
                 <label className="f2">{tt("Notiz")}
                   <input className="inp" value={form.notiz}
                     onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
                 <div className="fakt">
-                  <button className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Erfassen")}</button>
+                  <button data-anker="lohn-buero-eintragen" className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Erfassen")}</button>
                 </div>
               </div>
             </div>}
@@ -685,7 +699,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         ============================================================ */}
                     <td className="fns" data-lbl={tt("Validiert")}>{e.geprueft
                       ? <>
-                          <span className="wchip green" title={berlinZeit(e.geprueft.ts)}>✓ {e.geprueft.von}</span>
+                          <span className="wchip green" data-anker="lohn.buero.geprueft" data-ma={e.maId} data-datum={e.datum} title={berlinZeit(e.geprueft.ts)}>✓ {e.geprueft.von}</span>
                           {darfBuchen && !geschlossen && (aufhebenFuer !== e.id
                             ? <button className="linkbtn" style={{ marginLeft: 6 }}
                                 onClick={() => { setAufhebenFuer(e.id); setAufhebenGrund(""); }}>
@@ -707,7 +721,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                               </span>)}
                         </>
                       : darfBuchen && !geschlossen
-                        ? <button className="btn-mini" data-anker="lohn.buero.pruefen" data-buero-key={e.id} onClick={async () => {
+                        ? <button className="btn-mini" data-anker="lohn.buero.pruefen" data-buero-key={e.id} data-ma={e.maId} data-datum={e.datum} disabled={!!vierAugenFehler(e, wer)} title={vierAugenFehler(e, wer) ? tt(VIER_AUGEN_TEXT) : undefined} onClick={async () => {   /* audit 10.11 Lohn m5 : les quatre yeux se disent AVANT le clic (même règle que la porte, buero.js#vierAugenFehler) */
                             // BUGS-947 · S161-8 : la validation NOMME son profil,
                             // comme `pruefungAufheben` juste au-dessus. La porte
                             // juge quand l'ecran le nomme ; sans ce mot, elle se
@@ -716,7 +730,8 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                             try { await bueroRepository.pruefen(e.id, wer, drole || null, schreibRechte); toast && toast(tt("Validiert ✓")); }
                             catch (err) { toast && toast(err.message, "err"); }
                           }}>{tt("Validieren")}</button>
-                        : <span className="wchip red">{tt("offen")}</span>}</td>
+                        : <span className="wchip red" data-anker="lohn.buero.offen-nach-abschluss" title={geschlossen ? tt(BUERO_OFFEN_NACH_ABSCHLUSS) : undefined}>
+                            {geschlossen ? `${tt("offen")} — ${tt(BUERO_OFFEN_NACH_ABSCHLUSS)}` : tt("offen")}</span>}</td>
                     {/* ============================================================
                         04.09.2026 — LE « × » QUI DÉTRUISAIT DES HEURES PAYABLES.
                         Aucune confirmation, aucun motif, et un `filter` sec sur
@@ -769,7 +784,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                             <input className="inp" placeholder="17:00" value={korrForm.bis}
                               onChange={(ev) => setKorrForm({ ...korrForm, bis: ev.target.value })} /></label>
                           <label>{tt("oder Std.")}
-                            <input className="inp" type="number" step="0.25" value={korrForm.stunden}
+                            <ZahlFeld className="inp" punktIstDezimal value={korrForm.stunden}
                               onChange={(ev) => setKorrForm({ ...korrForm, stunden: ev.target.value })} /></label>
                           <label className="f2">{tt("Notiz")}
                             <input className="inp" value={korrForm.notiz}
@@ -784,7 +799,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                               title={korrGrund.trim() ? "" : tt("Grund ist Pflicht")}
                               onClick={async () => {
                                 try {
-                                  await bueroRepository.bearbeiten({ id: e.id, ...korrForm,
+                                  if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, ohneId: e.id, maId: e.maId, datum: (korrForm.datum && String(korrForm.datum).trim()) || e.datum, von: korrForm.von, bis: korrForm.bis, stunden: korrForm.stunden, einsaetze, sd }))) return; await bueroRepository.bearbeiten({ id: e.id, ...korrForm,
                                     grund: korrGrund, akteur: wer, rolle: drole || null, schreibRechte });
                                   setKorrFuer(null); setKorrGrund("");
                                   toast && toast(tt("Büro-Stunden korrigiert"));
@@ -838,7 +853,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               Büro se posait, et les heures de bureau du mois étaient perdues
               pour la paie. Le 02.09 a donné au dépôt son `monatOeffnen` (motif
               exigé, ligne au Verlauf) — mais AUCUN écran ne l'appelait. Du
-              fauteuil de Wilfrid, le défaut mesuré tenait entier : la chip
+              fauteuil de Proprietaire, le défaut mesuré tenait entier : la chip
               verte « Monat geschlossen » et rien d'autre.
 
               Même geste qu'au Monatsabschluss (MonatsAbschluss.jsx#oeffnen),
@@ -862,6 +877,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 <b className="uk-name">🔒 {tt("Monat geschlossen")} · {bAbschluss.von || "—"}
                   {bAbschluss.ts ? " · " + berlinZeit(bAbschluss.ts) : ""}</b>
               </div>
+              {/* r35 W3 : un mois fermé avant la règle peut porter des heures jamais
+                  jugées — elles ne comptent pas (photo = validé), et l'écran le DIT. */}
+              {offeneImMonat > 0 &&
+                <div className="wchip red" data-anker="lohn.buero.offen-nach-abschluss-summe" style={{ marginTop: 6 }}>
+                  ⚠ {offeneImMonat} {tt("Einträge")} {tt(BUERO_OFFEN_NACH_ABSCHLUSS)} — {tt("nicht im Monatslohn gezählt")}</div>}
               {darfSchliessen && !oeffnenOffen &&
                 <button className="linkbtn" onClick={() => setOeffnenOffen(true)}>
                   {tt("Monat wieder öffnen")}</button>}
@@ -874,7 +894,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     <textarea className="inp ta" rows={3} value={grund}
                       onChange={(e) => setGrund(e.target.value)} /></label>
                   <button className="btn-mini" disabled={!grund.trim()} onClick={async () => {
-                    try {
+                    if (!(await frage({ titel: tt("Büro-Monat wieder öffnen"), text: `${monat} · „${grund.trim()}“`, details: tt("Die Büro-Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf."), gefahr: true, okLabel: tt("Öffnen") }))) return; try {   // L29 (M1.ba-03b) : comme le mois chantier (MonatsAbschluss.jsx:231), une confirmation avant de rouvrir
                       await bueroRepository.monatOeffnen(monat, grund, wer, drole || null, schreibRechte);
                       setOeffnenOffen(false); setGrund("");
                       toast && toast(tt("Monat wieder geöffnet"));
@@ -892,13 +912,17 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           {/* ---------- Bloc 15 : Monat prüfen & schließen ---------- */}
           {darfBuchen && !geschlossen && !!eintraege.length &&
             <div className="rowbtns no-print" style={{ marginTop: 8, gap: 8 }}>
-              <button className="btn-mini" onClick={async () => {
+              <button className="btn-mini" data-anker="lohn-buero-pruefen" onClick={async () => {
                 try { const n = await bueroRepository.monatPruefen(monat, wer);
                   toast && toast(tt("Validiert") + `: ${n}`); }
                 catch (err) { toast && toast(err.message, "err"); }
               }}>✓ {tt("Alle Einträge des Monats validieren")}</button>
+              {darfSchliessen && offeneImMonat > 0 &&
+                <span className="wchip red" data-anker="lohn.buero.schliessen-offen">
+                  {offeneImMonat} {tt(BUERO_OFFEN_TEXT)}</span>}
               {darfSchliessen &&
-              <button className="btn-mini" onClick={async () => {
+              <button data-anker="lohn-buero-abschluss" className="btn-mini" disabled={offeneImMonat > 0}
+                title={offeneImMonat > 0 ? `${offeneImMonat} ${tt(BUERO_OFFEN_TEXT)}` : undefined} onClick={async () => {
                 // 03.09.2026, R05/A3 : l'en-tête disait « une clôture de mois ne
                 // se rouvre pas ». Elle se rouvre depuis le 02.09 — avec un
                 // motif, et la porte est juste au-dessus. Le mot reste exigé :
@@ -977,35 +1001,35 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                           ⚠ {tt("Unbekannt")} · {z.maId}</span>
                       : z.name}{z.fix && <span className="wchip blue" style={{ marginLeft: 4 }} title={tt("Fixgehalt / Monat")}>{tt("fix")}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Baustelle (h)")}>{fh(z.v.baustelle.stunden)}</td>
-                    {/* Q16 : plus de garde de RÔLE sur cette colonne. Q15 : la
+                    {/* 27.10.2026 : l'Inhaber-QCM remplace Q16 — garde de RÔLE `euroJePerson` en tête de cellule. Q15 : la
                         photo du mois clos (📷) prend le relais — jamais
                         confondue avec un euro d'aujourd'hui — quand
                         `bstOk` (= betragZeigen) dit non. */}
-                    <td className="r">{bstOk ? euro(z.v.baustelle.betrag)
+                    <td className="r" data-lbl={tt("Baustelle (€)")}>{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)
                       : bstFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bstFoto)} <span className="fns">📷</span></span>
-                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
+                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}{euroJePerson && bstOk && z.bst && z.bst.azk > 0 && <span className="wchip" data-testid="lohn-buero-azk-chip" style={{ marginLeft: 6 }} title={tt("Im Baustellen-Betrag enthalten — dieselbe Zahl wie Lohn-Monat und DATEV (Lohnart 1007)")}>{tt("AZK bez.")} {euro(z.bst.azk)}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Büro (h)")}>{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
                       {z.erfasst > (z.v.buero.stunden || 0) &&
-                        <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}</td>
+                        <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}{kontoJe[z.maId] && <span className="fns" data-anker="lohn.buero.konto" style={{ marginLeft: 4 }} title={`${tt("Stundenkonto (nur Anzeige)")} · Soll ${fh(kontoJe[z.maId].soll)} h · Ist ${fh(kontoJe[z.maId].ist)} h · ${tt("Vortrag")} ${fh(kontoJe[z.maId].vortrag)} h`}>{tt("Konto")} {kontoJe[z.maId].stand > 0 ? "+" : ""}{fh(kontoJe[z.maId].stand)} h</span>}</td>
                     {/* K-1675 (03.09) : la colonne Büro a désormais SA photo —
                         celle que `monatSchliessen` prend sur le verrou du
                         bureau. Même cascade qu'à gauche : le calculable
                         d'abord, la valeur figée ensuite, le tiret qui DIT
                         pourquoi en dernier. Photo du bureau ≠ photo du
                         chantier : deux verrous, deux clés, jamais mélangés.
-                        Le garde de cette cellule est `bueroOk` (= betragZeigen)
-                        — le même qu'à la colonne d'à côté, n°392. */}
-                    <td className="r">{bueroOk
+                        Même garde qu'à la colonne d'à côté (n°392), après
+                        celle du rôle : `bueroOk` (= betragZeigen). */}
+                    <td className="r" data-lbl={tt("Büro (€)")}>{!euroJePerson ? STRICH : bueroOk
                       ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
                       : bueroFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bueroFoto)} <span className="fns">📷</span></span>
-                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
-                    {/* Les deux colonnes « (€) » gardent leur forme EXACTE :
-                        `agenten-buero-foto-k1675` (③) et `n392` épinglent
-                        `<td className="r">{bueroOk` et la garde `betragZeigen`.
-                        On ne leur ajoute donc pas de `data-lbl` — la règle de
-                        ces bancs porte le FOND (le droit de lire un euro). */}
+                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}{euroJePerson && bueroOk && z.fixAbzug && <span className="wchip" data-testid="lohn-buero-fixabzug" style={{ marginLeft: 6 }} title={`${tt("Fixgehalt-Abzug")}: ${z.fixAbzug.n}/${z.fixAbzug.basis} ${tt("Arbeitstage")} (${z.fixAbzug.tage}) = ${euro(z.fixAbzug.betrag)}`}>−{z.fixAbzug.n} {tt("T.")} ({z.fixAbzug.tage})</span>}</td>
+                    {/* Les deux colonnes « (€) » : `agenten-buero-foto-k1675` (③) et
+                        `n392` épinglent la garde de rôle puis `betragZeigen` en
+                        tête de cellule — le FOND (le droit de lire un euro).
+                        P052-5 (11.11) : elles portent aussi leur `data-lbl`
+                        (lecture en cartes à 390 px), comme leurs voisines. */}
                     <td className="r fns tnum" data-lbl={tt("Büro-Soll")}>{soll.monat ? fh(soll.monat) : "—"}</td>
                   </tr>);
                 })}

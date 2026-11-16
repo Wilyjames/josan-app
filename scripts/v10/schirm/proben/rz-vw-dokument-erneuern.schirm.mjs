@@ -2,7 +2,7 @@
 //  VT2609 · LA VERWALTUNG RENOUVELLE L'EXAMEN MÉDICAL QUI EXPIRE.
 //
 //  POURQUOI CE GESTE EXISTE. REZEPTE §7, décision 21(1) du 11.09.2026, prise
-//  sur ordre de Wilfrid : « M06 et M12 : la Verwaltung renouvelle le document
+//  sur ordre de Proprietaire : « M06 et M12 : la Verwaltung renouvelle le document
 //  le jour de l'expiration (geste libre, §7.20), plan et oracle inchangés. »
 //  Le monde fait expirer, exprès, le document obligatoire n°1 de M06 le 30.09
 //  et le n°2 de M12 le 04.10 (`dokumente.ablaufend` : « expire au milieu de la
@@ -160,7 +160,7 @@ export const probe = {
       for (const g of gestes) gesteErgebnis(o, g, "BLOCKED", null, "session Verwaltung absente");
       return;
     }
-    const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.ok(nav.ok, `écran « Dokumente & Scheine » atteint${nav.ok ? "" : " — " + nav.grund}`);
     if (!nav.ok) {
       for (const g of gestes) gesteErgebnis(o, g, "BLOCKED", null, `écran « Dokumente & Scheine » non atteint — ${nav.grund}`);

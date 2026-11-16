@@ -23,7 +23,7 @@
 //  pendant l'envoi, rejeu de la file hors-ligne. Du point de vue de la porte,
 //  ces trois gestes sont le MÊME.
 //
-//  LA CORRECTION, forme (a) tranchée par Wilfrid le 14.10.2026. Et un détail
+//  LA CORRECTION, forme (a) tranchée par Proprietaire le 14.10.2026. Et un détail
 //  qui compte sur `abwesenheitEintragen` : la clef s'y relit DANS LA MÊME FILE
 //  que l'écriture (`sSeriell("state:antraege")`), donc deux appels simultanés
 //  ne peuvent pas lire tous les deux avant qu'aucun n'écrive.
@@ -49,7 +49,7 @@ const antraege = async () => (await sGet("state:antraege", [])) || [];
  *  `abschlussRepository.istGeschlossen` le lit. */
 const semerMoisClos = async () => {
   await sSet("state:monatsabschluss", { "2026-09": { monat: "2026-09", status: "geschlossen",
-    geschlossenVon: "Wilfrid", geschlossenAm: "2026-10-01T08:00:00.000Z", verlauf: [] } });
+    geschlossenVon: "Proprietaire", geschlossenAm: "2026-10-01T08:00:00.000Z", verlauf: [] } });
 };
 
 describe("LAUF 4 · D-IDEM ⑰ · zeitbefund — correction, absence, Nachtrag", () => {
@@ -93,11 +93,11 @@ describe("LAUF 4 · D-IDEM ⑰ · zeitbefund — correction, absence, Nachtrag",
   const ABSENCE = { person: PERSON, von: TAG, bis: TAG, art: "urlaub",
     grund: "Familienfeier", akteur: "Büro", rolle: "lohn", kanal: "lohn", maId: "ma-1" };
 
-  it("⑤ `abwesenheitEintragen` SANS CLEF : deux congés accordés pour un demandé", async () => {
-    await deuxFois(zeitbefundRepository.abwesenheitEintragen, { ...ABSENCE });
+  it("⑤ `abwesenheitEintragen` SANS CLEF : 27.10.2026, la règle de chevauchement de l'Antrag refuse le second envoi", async () => {
+    await expect(deuxFois(zeitbefundRepository.abwesenheitEintragen, { ...ABSENCE })).rejects.toThrow(/bereits erfasst/);
     const a = await antraege();
-    expect(a.length, `abwesenheitEintragen : sans clef, ${a.length} absence(s)`).toBe(2);
-    expect(a.every((x) => x.status === "genehmigt"), "et les deux sont ACCORDÉES").toBe(true);
+    expect(a.length, `abwesenheitEintragen : sans clef, ${a.length} absence(s)`).toBe(1);
+    expect(a.every((x) => x.status === "genehmigt"), "et la seule est ACCORDÉE").toBe(true);
   });
 
   it("⑥ `abwesenheitEintragen` AVEC SA CLEF : une seule absence", async () => {

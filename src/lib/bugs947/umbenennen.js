@@ -44,7 +44,7 @@
 //  par `maId`) et le DIT a l'appelant, qui le dit a l'homme. Un demi-geste
 //  annonce vaut mieux qu'un geste entier qui se trompe de personne.
 // ============================================================
-import { clean, namensSchluessel } from "../format.js";
+import { clean, namensSchluessel } from "../format.js"; import { waOhneKarteUmhaengen } from "../../modules/verwaltung/waOhneUmhaengen.js"; export { waOhneKarteUmhaengen };   // D5 (39) : state:wa_ohne suit le renommage (MJ1)
 
 /** La clef d'une carte par semaine et par personne — la MEME autorite que
  *  `wKey` (modules/bestaetigung/logic.js) et `dwKey`
@@ -123,17 +123,17 @@ export function wocheUmbenennen(woche, alt, neu, id) {
 
 /** TOUT le calcul d'un changement de nom, sans aucune ecriture.
  *  Rend ce qu'il faut ecrire, ce qui a ete refuse, et de quoi le dire. */
-export function umbenennenPlan({ mitarbeiter, weeks, conf, wa, durchfuehrung, antraege, id, alt, neu } = {}) {
+export function umbenennenPlan({ mitarbeiter, weeks, conf, wa, waOhne, durchfuehrung, antraege, id, alt, neu } = {}) {   // D5 (MJ1) : `waOhne` = state:wa_ohne (clefée comme state:wa) ; absente (appelant d'avant, ou mae:client AUS), rien ne change
   const a = namensSchluessel(alt), b = namensSchluessel(neu);
   // Une casse qui change, un espace en trop : aucune clef ne bouge.
-  if (!a || !b || a === b) return { nichts: true };
+  if (!a || !b || a === b) return b && nameGeteilt(mitarbeiter, neu, id) ? { nichts: true, geteilt: true, namensgleich: namensgleicheKollegen(mitarbeiter, neu, id) } : { nichts: true };   // L-REFUS-7 · E03 : une fiche neuve au nom d'un collègue le DIT
 
   // Les trois cartes sont clefees par le NOM : un homonyme des deux cotes
   // rend leur contenu ambigu. On n'y touche pas, et on le dit.
   const geteilt = nameGeteilt(mitarbeiter, alt, id) || nameGeteilt(mitarbeiter, neu, id);
 
   const c = geteilt ? { karte: conf, zahl: 0 } : karteUmhaengen(conf, alt, neu);
-  const w = geteilt ? { karte: wa, zahl: 0 } : karteUmhaengen(wa, alt, neu);
+  const w = geteilt ? { karte: wa, zahl: 0 } : karteUmhaengen(wa, alt, neu); const wo = geteilt ? { karte: waOhne, zahl: 0 } : waOhneKarteUmhaengen(waOhne, alt, neu, id);
   const d = geteilt ? { karte: durchfuehrung, zahl: 0 } : karteUmhaengen(durchfuehrung, alt, neu);
   const an = antraegeUmbenennen(antraege, alt, neu);
 
@@ -150,12 +150,28 @@ export function umbenennenPlan({ mitarbeiter, weeks, conf, wa, durchfuehrung, an
   const zahlen = {
     plan: wochen.reduce((s, x) => s + x.zahl, 0),
     wochen: wochen.length,
-    conf: c.zahl, wa: w.zahl, durchfuehrung: d.zahl, antraege: an.zahl,
+    conf: c.zahl, wa: w.zahl, ...(waOhne !== undefined ? { waOhne: wo.zahl } : {}), durchfuehrung: d.zahl, antraege: an.zahl,
   };
   return {
-    nichts: !(zahlen.plan || zahlen.conf || zahlen.wa || zahlen.durchfuehrung || zahlen.antraege) && !geteilt,
+    nichts: !(zahlen.plan || zahlen.conf || zahlen.wa || zahlen.waOhne || zahlen.durchfuehrung || zahlen.antraege) && !geteilt,
     geteilt,
-    conf: c.karte, wa: w.karte, durchfuehrung: d.karte, antraege: an.antraege,
+    conf: c.karte, wa: w.karte, ...(waOhne !== undefined ? { waOhne: wo.karte } : {}), durchfuehrung: d.karte, antraege: an.antraege,
     wochen, zahlen,
   };
+}
+
+// ------------------------------------------------------------
+//  L-REFUS-7 · E03 (12.11.2026) — UNE FICHE NEUVE AU NOM D'UN COLLÈGUE.
+//  Une fiche neuve n'a pas d'ancien nom : `umbenennenPlan` rendait
+//  `{ nichts: true }` sans regarder si le nom NEUF est déjà porté par un autre,
+//  et l'écran (qui avertit sur `geteilt`) se taisait. Les trois cartes clefées
+//  par le nom (Bestätigungen, WhatsApp, Zeitbefund) mêlent alors deux personnes.
+//  Rien n'est écrit de plus ; le plan rend `geteilt: true` et les fiches qui
+//  portent déjà ce nom (`namensgleich`, leurs ids et noms), pour que l'écran
+//  avertisse.
+// ------------------------------------------------------------
+export function namensgleicheKollegen(mitarbeiter, n, id) {
+  const k = namensSchluessel(n);
+  if (!k) return [];
+  return (mitarbeiter || []).filter((m) => m && m.id !== id && namensSchluessel(m.name) === k).map((m) => ({ id: m.id, name: m.name }));
 }

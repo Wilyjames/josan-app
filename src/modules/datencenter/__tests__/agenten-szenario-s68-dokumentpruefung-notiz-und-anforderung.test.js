@@ -157,7 +157,7 @@ describe("S68 ② · la DEMANDE au porteur de la pièce — ce qui manquait", ()
     // chez le lecteur, dans SA langue (S68 : la demande arrive à Ionuț en `ro`).
     // On n'écrit jamais du roumain figé dans un magasin.
     expect(m.text).toContain("Führerschein Klasse B");
-    expect(m.text).toContain("2026-10-05");
+    expect(m.text).toContain("gültig bis 05.10.2026");   // 11.11 : la date se lit JJ.MM.AAAA (l'ISO brut du magasin partait au téléphone) — même exigence, plus stricte
     expect(m.text).toContain("Verlängerung angefordert");
     expect(m.ziel && m.ziel.tab, "elle ouvre SA Personalakte, pas un écran du bureau").toBe("profil");
 

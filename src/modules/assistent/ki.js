@@ -1,0 +1,65 @@
+// ============================================================
+//  27.10.2026 — L'IA DU JOSAN-ASSISTENT : L'APPEL. Il vit HORS de
+//  lib/assistent, comme la voix (stimme.js) : le Faktenraum, la formulation
+//  et les gestes restent sans réseau (banc s8), et ce module-ci est le seul
+//  qui parle au serveur.
+//
+//  Il ne casse jamais l'assistant : sans serveur, sans clé, hors ligne, en
+//  démo, trop lent ou en erreur, il rend `null` et l'assistant répond comme
+//  avant. Un serveur qui dit « nicht eingerichtet » (503) éteint l'appel pour
+//  la session — on ne redemande pas à chaque phrase.
+// ============================================================
+import { pseudonymisieren, zuruecksetzen } from "../../lib/ki/pseudonym.js";
+import { kiAnfrage, kiAntwortLesen } from "../../lib/ki/kiVertrag.js";
+//  SMART CH13 · 12.11.2026 (PLAN-SMART-1112) — LA FRONTIÈRE DES DONNÉES.
+//  V5 §15 réponse 4 (07.10) dit « aucun modèle » ; cet appel date du 27.10.
+//  RIEN N'EST RETIRÉ avant la décision du propriétaire
+//  (docs/smart/CH13-FRONTIERE-DES-DONNEES.md). Le retrait est prêt derrière
+//  `read_from["smart.kein_modell"]` : « ein » = aucun appel, aucune
+//  pseudonymisation, `kiBereit()` faux ; absent (défaut) = comme aujourd'hui.
+import { smartSchalterAn, SMART_SCHALTER } from "../smart/schalter.js";
+const keinModell = () => smartSchalterAn(SMART_SCHALTER.KEIN_MODELL);
+
+export const KI_FUNKTION = "assistent-ki";
+export const KI_ZEITLIMIT_MS = 12000;
+
+let aus = false;
+/** Pour les bancs : rallume l'appel. */
+export function kiZuruecksetzen() { aus = false; }
+export const kiBereit = () => !aus && !keinModell();
+
+async function standardAufruf(body) {
+  const { supabase } = await import("../../supabase.js");
+  if (!supabase || !supabase.functions) return { error: { status: 0 } };
+  return supabase.functions.invoke(KI_FUNKTION, { body });
+}
+
+//  Audit 11.11.2026 : la minuterie se rend dès que l'appel a répondu (elle
+//  restait armée 12 s après chaque question, une par phrase non comprise).
+const mitZeitlimit = (p, ms) => {
+  let uhr = null;
+  const limit = new Promise((res) => { uhr = setTimeout(() => res({ error: { status: 408 } }), ms); });
+  return Promise.race([Promise.resolve(p).finally(() => clearTimeout(uhr)), limit]);
+};
+
+/**
+ *  « Comment la maison dirait-elle cela ? »
+ *  @returns `{ satz, gesendet }` — la phrase reformulée, noms rendus, et ce
+ *           qui est réellement parti (pour l'afficher) ; ou `null`.
+ */
+export async function kiUmschreiben(frage, { woerter = null, sprache = "de", heute = null,
+  aufruf = standardAufruf, zeitlimit = KI_ZEITLIMIT_MS } = {}) {
+  if (keinModell()) return null;   // CH13 : avant toute pseudonymisation et tout appel
+  if (aus) return null;
+  const { text, karte } = pseudonymisieren(frage, woerter);
+  const body = kiAnfrage({ frage: text, sprache, heute });
+  if (!body.frage) return null;
+  let r;
+  try { r = await mitZeitlimit(aufruf(body), zeitlimit); } catch { return null; }
+  const status = r && r.error ? (r.error.status || (r.error.context && r.error.context.status) || 0) : 200;
+  if (status === 503 || status === 404) { aus = true; return null; }
+  if (!r || r.error || !r.data) return null;
+  const a = kiAntwortLesen(r.data, text);
+  if (!a || a.art !== "umschreibung") return null;
+  return { satz: zuruecksetzen(a.satz, karte), gesendet: text };
+}

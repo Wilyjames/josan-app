@@ -7,15 +7,21 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
-import { berichtAggregat, anfragenImZeitraum, routenPunkte } from "../logic.js";
+import { berichtAggregat, anfragenImZeitraum, routenPunkte, auszahlungenOhneBeleg } from "../logic.js";
 import KraftstoffAbweichungen from "./KraftstoffAbweichungen.jsx";
+import KraftstoffBuchhaltung from "./KraftstoffBuchhaltung.jsx";
 
 const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["jahr", "Jahr"]];
 
 function Kpi({ l, v, sub, c }) {
   return (
-    <div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-      <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
+    <div className="kpi"><div className="ka" style={{ background: c || "var(--tinte)" }} />
+      {/* W9-CONTRASTE, famille 5 : plus de teinte en ligne sur le chiffre.
+          `c` vient de la palette CLAIRE et battait [data-theme=dark] :
+          mesure 2,29:1 sur la surface sombre. La feuille dit deja
+          `.kpi .kv{color:var(--tinte)}` ; le repere de couleur reste la
+          barre `.ka`, juste au-dessus. */}
+    <div className="kpi-row"><div className="kv">{v}</div></div>
       <div className="kl">{l}</div>
       {sub && <div className="kl" style={{ marginTop: 2 }}>{sub}</div>}
     </div>
@@ -67,11 +73,14 @@ function FahrtenDetail({ anfragen, periode, zeitKey }) {
   );
 }
 
-export default function LeitstandBericht({ lt }) {
+export default function LeitstandBericht({ lt, weeks = null, mitarbeiter = [], preisEurL = null }) {
   const [periode, setPeriode] = useState("woche");
   const [detailKey, setDetailKey] = useState(null);
   const { zeilen, summe } = useMemo(
     () => berichtAggregat(lt.anfragen, periode), [lt.anfragen, periode]);
+  // Q13c (04.11.2026, décision du propriétaire) : « chaque virement doit avoir son Tankbeleg » —
+  // le récapitulatif nomme les versements sans Beleg (même juge que le Leitstand) : ils ne sont pas réglés.
+  const ohneBeleg = useMemo(() => auszahlungenOhneBeleg(lt.anfragen), [lt.anfragen]);
 
   return (
     <>
@@ -89,12 +98,14 @@ export default function LeitstandBericht({ lt }) {
       </div>
 
       <div className="kpis" style={{ margin: "10px 0 14px" }}>
-        <Kpi l={"🛠 " + tt("Baustellen (mit Schicht)")} v={euro(summe.baustellen.freigegeben)} c={C.prim}
-          sub={`${summe.baustellen.n} ${tt("Anfragen")} · ${tt("Vorschlag")} ${euro(summe.baustellen.vorschlag)}`} />
+        <Kpi l={"🛠 " + tt("Baustellen (mit Schicht)")} v={euro(summe.baustellen.freigegeben)} c={C.primDeep}
+          sub={`${summe.baustellen.n} ${tt(summe.baustellen.n === 1 ? "Anfrage" : "Anfragen")} · ${tt("Vorschlag")} ${euro(summe.baustellen.vorschlag)}`} />
         <Kpi l={"⭐ " + tt("Besonderheiten")} v={euro(summe.besonderheiten.freigegeben)} c={C.amber}
-          sub={`${summe.besonderheiten.n} ${tt("Anfragen")} · ${tt("Vorschlag")} ${euro(summe.besonderheiten.vorschlag)}`} />
+          sub={`${summe.besonderheiten.n} ${tt(summe.besonderheiten.n === 1 ? "Anfrage" : "Anfragen")} · ${tt("Vorschlag")} ${euro(summe.besonderheiten.vorschlag)}`} />
         <Kpi l={"Σ " + tt("Freigegeben gesamt")} v={euro(summe.gesamtFreigegeben)} c={C.green}
           sub={`${(summe.baustellen.offen + summe.besonderheiten.offen) || 0} ${tt("noch ohne Freigabe")}`} />
+        {ohneBeleg && <Kpi l={"🧾 " + tt("Ausgezahlt ohne Tankbeleg")} v={euro(ohneBeleg.betrag)} c={ohneBeleg.n ? C.red : C.green}
+          sub={ohneBeleg.n ? `${ohneBeleg.n} ${tt(ohneBeleg.n === 1 ? "Auszahlung — nicht erledigt" : "Auszahlungen — nicht erledigt")}${ohneBeleg.nichtFaellig ? ` · ${tt("davon")} ${ohneBeleg.nichtFaellig} ${tt("Schicht noch nicht gefahren")}` : ""}` : tt("Jede Auszahlung hat ihren Tankbeleg.")} />}
       </div>
 
       <div className="table-scroll"><table className="tbl">
@@ -152,6 +163,7 @@ export default function LeitstandBericht({ lt }) {
       </div>
     </section>
     <KraftstoffAbweichungen />
+    {weeks && <KraftstoffBuchhaltung lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}
     </>
   );
 }

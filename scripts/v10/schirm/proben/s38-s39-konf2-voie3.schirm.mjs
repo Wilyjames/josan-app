@@ -1,5 +1,5 @@
 // ============================================================
-//  05.09.2026, 19h30-19h50 (ordre de Wilfrid) — voie3, KONF2 · CONFIRMATION
+//  05.09.2026, 19h30-19h50 (ordre de Proprietaire) — voie3, KONF2 · CONFIRMATION
 //  A L'ECRAN, PAS UN REJEU. Cette sonde ne rejoue PAS les scenarios S38/S39
 //  et ne relit PAS leur tableau d'impact entier : elle construit, pour
 //  CHAQUE ligne repariert[] de 38.fix.json et 39.fix.json (docs/AUTOPILOT/
@@ -18,7 +18,7 @@
 //  S39 (« Das Medizinische ist löschbar — und alles andere bleibt »,
 //  TERRAIN.md l.1514) — 4 lignes repariert, jouees POUR DE VRAI cette
 //  passe (le correcteur le demande explicitement : « le bouton est neuf et
-//  n'a jamais ete vu par un oeil ») sur Daniel Frei (P-A2-MA4, temoin deja
+//  n'a jamais ete vu par un oeil ») sur Dorian Frei (P-A2-MA4, temoin deja
 //  seme, PAS un des 66 reels) : (1) le Verlauf nomme l'acteur du retrait ;
 //  (2) une cloche part au porteur ; (3) la purge existe, motif obligatoire,
 //  fichier+nom disparaissent partout ; (4) le NOM du fichier ne fuit plus a
@@ -76,7 +76,7 @@ async function frageBox(page, o, { texte, confirmer }) {
 export const probe = {
   nom: "s38-s39-konf2-voie3",
   braucht: "sitzung",
-  origine: "KONF2 05.09 19h30/19h50 (ordre Wilfrid) — confirmation a l'ecran des repariert[] de 38.fix.json + 39.fix.json, lot voie3 (S38,S39 ; S40 confirme a part par replay de s40-jouer.schirm.mjs)",
+  origine: "KONF2 05.09 19h30/19h50 (ordre Proprietaire) — confirmation a l'ecran des repariert[] de 38.fix.json + 39.fix.json, lot voie3 (S38,S39 ; S40 confirme a part par replay de s40-jouer.schirm.mjs)",
   joue: async (page, o) => {
     const akteS38 = [];
     const akteS39 = [];
@@ -218,7 +218,7 @@ export const probe = {
         o.mesure("s38_seed_clic_ajouter_mitarbeiter", addOk);
         await o.attendre(1200);
 
-        const candidats = ["Yusuf Demir", "Daniel Frei"];
+        const candidats = ["Yusuf Demir", "Dorian Frei"];
         let poseOk = null;
         for (const nomCandidat of candidats) {
           const pose = await page.evaluate((nom) => {
@@ -490,7 +490,7 @@ export const probe = {
 
     // ============================================================
     //  S39 — 4 lignes repariert, JOUEES POUR DE VRAI (retrait + purge
-    //  executes, pas seulement la boite verifiee puis annulee) sur Daniel
+    //  executes, pas seulement la boite verifiee puis annulee) sur Dorian
     //  Frei (P-A2-MA4, temoin deja seme, PAS un des 66 reels). Upload
     //  D'UN VRAI FICHIER, nom distinctif P-KETTE, pour eprouver la ligne 4
     //  (fname a la SAISIE, pas seulement a l'ouverture).
@@ -502,14 +502,14 @@ export const probe = {
       if (!navM.ok) { o.mesure("akte_s39", akteS39); return; }
       await o.attendre(1500);
 
-      // ---- Semis : upload d'un document medical REEL pour Daniel Frei,
+      // ---- Semis : upload d'un document medical REEL pour Dorian Frei,
       // nom de fichier distinctif et tracable P-KETTE.
       const ouvertForm = await klickText(page, "Hochladen");
       o.mesure("s39_ouvre_form", ouvertForm);
       await o.attendre(1000);
       const rempli = await page.evaluate(() => {
         const sels = [...document.querySelectorAll("select.inp")];
-        const selMa = sels.find((s) => [...s.options].some((op) => /Daniel Frei/i.test(op.textContent || "")));
+        const selMa = sels.find((s) => [...s.options].some((op) => /Dorian Frei/i.test(op.textContent || "")));
         // FAUX ROUGE CORRIGE (correcteur KONF2, 05.09 22 h) — le repere
         // « G25 » venait du CAHIER de S39, pas de la maison : le catalogue
         // medical reel ne porte que « Bahnarzt-Untersuchung » et
@@ -525,7 +525,7 @@ export const probe = {
           nSelects: sels.length,
           optionen: sels.map((s) => [...s.options].map((op) => (op.textContent || "").trim()).join(" | ").slice(0, 240)) };
         const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-        const optMa = [...selMa.options].find((op) => /Daniel Frei/i.test(op.textContent || ""));
+        const optMa = [...selMa.options].find((op) => /Dorian Frei/i.test(op.textContent || ""));
         setter.call(selMa, optMa.value); selMa.dispatchEvent(new Event("change", { bubbles: true }));
         const optTyp = [...selTyp.options].find((op) => (op.value || "") !== "");
         setter.call(selTyp, optTyp.value); selTyp.dispatchEvent(new Event("change", { bubbles: true }));
@@ -584,10 +584,10 @@ export const probe = {
       } catch (e) { fuiteSaisie = `exception: ${String(e).slice(0, 150)}`; }
       o.mesure("s39_fuite_nom_fichier_a_la_saisie", fuiteSaisie);
       akteS39.push({
-        akt: `SEMIS REEL — Medizin. Unterlagen > ＋ Hochladen, Mitarbeiter=Daniel Frei, Dokumenttyp=G25-Untersuchung, fichier REEL joint (${NOM_FICHIER}), Speichern ; puis PROTOKOLL > Verlauf — recherche du nom du fichier dans la ligne dokument_erfasst`,
+        akt: `SEMIS REEL — Medizin. Unterlagen > ＋ Hochladen, Mitarbeiter=Dorian Frei, Dokumenttyp=G25-Untersuchung, fichier REEL joint (${NOM_FICHIER}), Speichern ; puis PROTOKOLL > Verlauf — recherche du nom du fichier dans la ligne dokument_erfasst`,
         bildschirm: "Medizin. Unterlagen (formulaire) puis Verlauf",
         knopf: `＋ Hochladen(${ouvertForm}) → upload(${JSON.stringify(uploadOk)}) → Speichern(${clicSpeichern})`,
-        gelesen: `document actif Daniel Frei present apres semis: ${freiDocPresent} ; nom du fichier « ${NOM_FICHIER} » trouve dans le Verlauf a la saisie: ${!!fuiteSaisie} (extrait: ${JSON.stringify(fuiteSaisie)})`,
+        gelesen: `document actif Dorian Frei present apres semis: ${freiDocPresent} ; nom du fichier « ${NOM_FICHIER} » trouve dans le Verlauf a la saisie: ${!!fuiteSaisie} (extrait: ${JSON.stringify(fuiteSaisie)})`,
         verdikt: (rempli.ok && clicSpeichern && freiDocPresent)
           ? (!fuiteSaisie ? "VERT — le document medical est bien depose ET le nom du fichier ne fuit pas au Verlauf a la SAISIE" : "ROUGE — le nom du fichier medical fuit au Verlauf des la saisie")
           : "ROUGE — le semis (upload) a echoue, impossible de lire la ligne 4",
@@ -599,7 +599,7 @@ export const probe = {
       const cliqueSuppr = await page.evaluate(() => {
         const item = [...document.querySelectorAll(".kf-item")].find((el) =>
           /frei/i.test(el.innerText || "") && !/nguemnang|marinescu|demir|wójcik|wojcik/i.test(el.innerText || ""));
-        if (!item) return { ok: false, motif: "kf-item Daniel Frei introuvable" };
+        if (!item) return { ok: false, motif: "kf-item Dorian Frei introuvable" };
         const btn = item.querySelector("button.linkbtn.del") || [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑");
         if (!btn) return { ok: false, motif: "bouton 🗑 introuvable" };
         btn.scrollIntoView({ block: "center" }); btn.click();
@@ -628,19 +628,19 @@ export const probe = {
       o.mesure("s39_verlauf_apres_suppr", verlaufApresSuppr);
       const acteurLu = verlaufApresSuppr && /durch\s+[A-ZÄÖÜ][\wÀ-ÿ]+(\s+[A-ZÄÖÜ][\wÀ-ÿ]+)?/i.test(verlaufApresSuppr);
       akteS39.push({
-        akt: "Administrator clique 🗑 sur la ligne « Daniel Frei », tape LÖSCHEN, clique OK — retrait REEL (le geste destructeur est joue, cible = temoin P-A2, pas un des 66 reels) ; puis Verlauf",
+        akt: "Administrator clique 🗑 sur la ligne « Dorian Frei », tape LÖSCHEN, clique OK — retrait REEL (le geste destructeur est joue, cible = temoin P-A2, pas un des 66 reels) ; puis Verlauf",
         bildschirm: "Medizin. Unterlagen → boite « Medizinisches Dokument löschen? » → Verlauf",
         knopf: `🗑(${JSON.stringify(cliqueSuppr)}) → LÖSCHEN → OK(${JSON.stringify(reponseSuppr && reponseSuppr.resultat)})`,
         gelesen: `document retire de la liste active: ${freiPartiDeLaListeActive} ; ligne Verlauf: ${JSON.stringify(verlaufApresSuppr)} ; un acteur (« durch <Nom> ») est nomme: ${!!acteurLu}`,
         verdikt: (cliqueSuppr.ok && freiPartiDeLaListeActive && acteurLu) ? "VERT — le retrait est reel, le document quitte la liste active, et le Verlauf NOMME l'acteur" : "ROUGE — retrait non confirme a l'ecran ou Verlauf sans acteur nomme",
       });
 
-      // Ligne 2 (cloche) — Daniel Frei n'a pas de compte de connexion propre
+      // Ligne 2 (cloche) — Dorian Frei n'a pas de compte de connexion propre
       // (doctrine S10/S19-21, deja mesuree par voie4 aujourd'hui) : cellule
       // non atteignable a l'ecran avec les comptes Dispo disponibles.
       akteS39.push({
-        akt: "Recherche d'un ecran administrateur montrant la cloche recue par Daniel Frei (MA4) apres le retrait de SA piece",
-        bildschirm: "aucun trouve — Daniel Frei n'a pas de compte de connexion propre (doctrine S10/S19-21, deja etablie aujourd'hui)",
+        akt: "Recherche d'un ecran administrateur montrant la cloche recue par Dorian Frei (MA4) apres le retrait de SA piece",
+        bildschirm: "aucun trouve — Dorian Frei n'a pas de compte de connexion propre (doctrine S10/S19-21, deja etablie aujourd'hui)",
         knopf: "n/a",
         gelesen: "aucun ecran de supervision des notifications par mitarbeiter localise avec les comptes Dispo disponibles",
         verdikt: "kein Bildschirm — la cloche existe cote fonction (melde(), verifiee au banc) mais aucune surface d'ecran administrateur ne la rend lisible sans un compte de connexion propre au temoin",
@@ -648,15 +648,15 @@ export const probe = {
 
       // ---- Ligne 3 : Dokumente & Scheine — Archivierte Dokumente, purge
       // REELLE (motif obligatoire), fichier+nom disparaissent partout.
-      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(navD.ok, `S39L3 : Dokumente & Scheine atteint${navD.ok ? "" : ` — ${navD.grund}`}`);
       let archiveOuverte = null, cliquePurge = null, reponsePurge = null;
       if (navD.ok) {
         await o.attendre(1500);
         await page.evaluate(() => {
-          const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((op) => /Daniel Frei/.test(op.textContent || "")));
+          const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((op) => /Dorian Frei/.test(op.textContent || "")));
           if (!sel) return;
-          const opt = [...sel.options].find((op) => /Daniel Frei/.test(op.textContent || ""));
+          const opt = [...sel.options].find((op) => /Dorian Frei/.test(op.textContent || ""));
           const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
           setter.call(sel, opt.value); sel.dispatchEvent(new Event("change", { bubbles: true }));
         });
@@ -676,7 +676,7 @@ export const probe = {
           cliquePurge = await page.evaluate(() => {
             const det = document.querySelector("details.vw-archiv");
             const item = [...det.querySelectorAll(".kf-item")].find((el) => /frei/i.test(el.innerText || "") && !/nguemnang|marinescu|demir|wójcik|wojcik/i.test(el.innerText || ""));
-            if (!item) return { ok: false, motif: "ligne archivee Daniel Frei introuvable" };
+            if (!item) return { ok: false, motif: "ligne archivee Dorian Frei introuvable" };
             const btn = [...item.querySelectorAll("button")].find((b) => /Endgültig löschen/i.test(b.innerText || ""));
             if (!btn) return { ok: false, motif: "bouton Endgültig löschen introuvable" };
             btn.scrollIntoView({ block: "center" }); btn.click();
@@ -711,7 +711,7 @@ export const probe = {
       o.mesure("s39_verlauf_apres_purge", { verlaufApresPurge, fuiteNomPurge });
 
       akteS39.push({
-        akt: `Dokumente & Scheine > Daniel Frei > Archivierte Dokumente > « 🗑 Endgültig löschen », motif obligatoire, confirmation OK — purge REELLE ; puis lecture de l'archive et du Verlauf pour verifier que « ${NOM_FICHIER} » a disparu PARTOUT`,
+        akt: `Dokumente & Scheine > Dorian Frei > Archivierte Dokumente > « 🗑 Endgültig löschen », motif obligatoire, confirmation OK — purge REELLE ; puis lecture de l'archive et du Verlauf pour verifier que « ${NOM_FICHIER} » a disparu PARTOUT`,
         bildschirm: "Dokumente & Scheine — Archivierte Dokumente → boite « Dokument endgültig löschen? » → Verlauf",
         knopf: cliquePurge ? `🗑 Endgültig löschen(${JSON.stringify(cliquePurge)}) → motif → OK(${JSON.stringify(reponsePurge && reponsePurge.resultat)})` : "condition prealable manquante (archive non atteinte)",
         gelesen: `archive apres purge: ${archiveTexteApres} ; nom du fichier absent de l'archive: ${nomDisparuArchive} ; Verlauf: ${JSON.stringify(verlaufApresPurge)} ; nom du fichier absent du Verlauf: ${!fuiteNomPurge}`,

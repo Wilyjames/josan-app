@@ -43,7 +43,7 @@ const ANNA = { id: "ma-anna", name: "Anna Muster" };
 const MONAT = "2026-08";
 
 const SD = {
-  mitarbeiter: [{ id: ANNA.id, name: ANNA.name, personalnr: "P-4711",
+  mitarbeiter: [{ id: ANNA.id, name: ANNA.name, personalnr: "P-4711", datevPersonalnr: "4711",   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     steuerklasse: 1, vertrag: "vollzeit_168" }],
   loehne: { [ANNA.id]: { std: 20 } },
 };
@@ -52,7 +52,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const journal = () => verlaufListe("kraftstoff");
@@ -152,7 +152,7 @@ describe("R03 · A2 — 10,00 EUR du ticket a la ligne 2000, sans jamais etre re
       expect(datev, "la ligne 2000 manque au fichier du Steuerberater").toHaveLength(1);
       expect(datev[0].betrag, "la retenue doit partir en NEGATIF").toBe(-10);
       expect(datev[0].bezeichnung).toBe("Abzuege (Vorschuss/Kraftstoff)");
-      expect(datev[0].personalnr).toBe("P-4711");
+      expect(datev[0].personalnr).toBe("4711");  // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     });
 
   it("A11 · pas de ligne 2000 quand rien n'a ete retenu — un fichier relu ne porte pas de zeros",
@@ -258,8 +258,8 @@ describe("R03 · A13 — les quatre portes d'argent du territoire laissent leur 
       const { tx } = await bisZurSchuld();
       const bw = await kraftstoffRepository.vorschussFehlend(
         { transaktionId: tx.id, grund: "Schicht storniert, Geld nicht zurueck" },
-        "Wilfrid", "kraftstoff");
-      expect(bw.betrag, "la dette doit etre NEGATIVE au compte de l'homme").toBe(-50);
+        "Proprietaire", "kraftstoff");
+      expect(bw.betrag, "la dette doit etre NEGATIVE au compte de l'homme").toBe(-40); // 27.10.2026 (audit défaut 1) : le Beleg de 40 € a déjà porté −10 € — seul le reste (−40) s'écrit, la dette totale vaut les 50 € reçus
       const e = await eintragVon("vorschuss_fehlend", tx.id);
       expect(e, "50,00 EUR portes au debit sans une ligne").toBeTruthy();
       expect(e.details.betrag).toBe(50);
@@ -270,10 +270,10 @@ describe("R03 · A13 — les quatre portes d'argent du territoire laissent leur 
     async () => {
       const { tx } = await bisZurSchuld();
       await expect(kraftstoffRepository.belegverlustErfassen(
-        { transaktionId: tx.id, grund: "" }, "Wilfrid", "kraftstoff"))
+        { transaktionId: tx.id, grund: "" }, "Proprietaire", "kraftstoff"))
         .rejects.toThrow(/Grund ist Pflicht/);
       const v = await kraftstoffRepository.belegverlustErfassen(
-        { transaktionId: tx.id, grund: "Bon im Regen zerstoert" }, "Wilfrid", "kraftstoff");
+        { transaktionId: tx.id, grund: "Bon im Regen zerstoert" }, "Proprietaire", "kraftstoff");
       const e = await eintragVon("belegverlust", tx.id);
       expect(e, "une perte reconnue sans ligne de journal").toBeTruthy();
       expect(e.grund).toBe("Bon im Regen zerstoert");

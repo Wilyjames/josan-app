@@ -128,7 +128,7 @@ describe("R15 · interrompre « n'efface rien », donc n'ecrit plus rien non plu
   it("une etape d'une chaine interrompue rend son refus sans etre reecrite", async () => {
     await K.vorbereiten({ kette: KETTE_ABWESENHEIT, kontext: KONTEXT });
     await K.freigeben({ ketteId: ID, schritte: ["plan_ersetzen"] });
-    const ab = await K.abbrechen({ ketteId: ID, grund: "Kunde hat die Schicht abgesagt." });
+    const ab = await K.abbrechen({ ketteId: ID, grund: "Kunde hat die Schicht abgesagt.", drole: "master" });
     expect(ab.art).toBe("abgebrochen");
     const vorher = schrittStand(ab.kette, "plan_ersetzen");
 
@@ -203,7 +203,7 @@ describe("S066-8 · une etape defaite ne garde pas son ancien oui", () => {
     //  evidente aurait re-valide la lage en silence. Je l avais donc mesure TEL
     //  QU IL ETAIT, en ecrivant : « le jour ou la maison change ce
     //  comportement, ce cas rougit et on vient le lire — c est voulu. »
-    //  **Wilfrid a tranche le 16.10.2026 : c est ce jour-la.** Les deux cas
+    //  **Proprietaire a tranche le 16.10.2026 : c est ce jour-la.** Les deux cas
     //  portent maintenant la regle.
     //
     //  LE CUL-DE-SAC : l aller reposait `kette.basis` sur la lage d APRES le
@@ -270,7 +270,7 @@ describe("S066-8 · schrittUmkehrbar refuse la chaine interrompue", () => {
     // refusaient deja `kette_abgebrochen` ; `schrittUmkehrbar` l'oubliait. Le
     // retour de l'etape 1 reecrivait donc la cellule d'une chaine interrompue.
     const premier = await etappeEinsErledigt();
-    const ab = await K.abbrechen({ ketteId: ID, grund: "Kunde hat die Schicht abgesagt." });
+    const ab = await K.abbrechen({ ketteId: ID, grund: "Kunde hat die Schicht abgesagt.", drole: "master" });
     expect(ab.art).toBe("abgebrochen");
 
     // La fonction PURE, d'abord : c'est la que la regle vit.

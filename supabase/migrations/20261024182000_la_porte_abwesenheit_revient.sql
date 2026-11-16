@@ -1,0 +1,48 @@
+-- ============================================================
+--  JE REMETS UNE PAIRE QUE J AI RETIREE A TORT CE SOIR.
+--
+--  CE QUE J AI FAIT, ET POURQUOI C ETAIT FAUX. 20261024180000 et 181000 ont
+--  aligne `app_state_schreibmatrix` sur ce que `matrixAusDemCode()` tirait du
+--  code : trois paires passaient de `abwesenheit` a `antraege`. DEUX etaient
+--  justes (`state:qualis`, `state:statistik` : elles venaient du domaine du
+--  FICHIER verwaltung/repository.js, qui a bien perdu `abwesenheit` quand
+--  einsatzFreigabeAnfordern a change de bereich). **LA TROISIEME NE L ETAIT
+--  PAS.**
+--
+--  `state:antraege` est declaree sous `abwesenheit` par la route EXACTE, celle
+--  que l extracteur nomme lui-meme « la seule source EXACTE » — la clef et son
+--  domaine dans le meme appel :
+--      abwesenheit/repository.js:156
+--      export const abwesenheitTor = seriellesRepository(ABWESENHEIT_KEY, kv, ...)
+--  L extracteur LA VOIT et la range dans `exakt` ; puis sa boucle de sortie ne
+--  lit `exakt` que pour les clefs de `keys`, et `keys` vient d une heuristique
+--  sur les ECRITURES du fichier. Ce module ecrit par l objet enveloppe : aucune
+--  primitive ne se declenche, `keys` sort vide, **et la declaration exacte est
+--  jetee**. Un seul cas dans tout le depot.
+--
+--  LA LECON, ET ELLE EST CHERE. Quand un registre et le code se contredisent,
+--  le troisieme suspect est L OUTIL QUI LES COMPARE — et c est toujours le
+--  dernier qu on interroge. Nous avons soupconne le registre (« il est en
+--  retard »), le code (« la porte a change de main »), le decor du banc, puis
+--  l ordre des migrations. L instrument etait le seul jamais soupconne, et il
+--  avait ecrit dans son propre commentaire qu il tenait la source exacte.
+--  Le banc disait vrai depuis le debut : « le semis du SQL ne peut pas DERIVER
+--  du code ». C est la DERIVATION qui etait fausse, pas le semis.
+--
+--  POURQUOI UNE TROISIEME MIGRATION. 180000 et 181000 sont inscrites aux deux
+--  registres : indexees sur la version, elles ne seraient pas rejouees. Une
+--  correction de migration est toujours une migration NEUVE — y compris quand
+--  c est sa propre erreur qu on repare. Troisieme fois ce soir.
+--
+--  CE QUE CA CHANGE POUR LES GENS : rien aujourd hui. La clef garde cinq
+--  paires et la policy accorde sur n importe laquelle — mesure faite dans
+--  PGlite avant et apres. Le risque etait DIFFERE : si les quatre autres
+--  paires bougeaient, la porte `abwesenheit` se retrouvait sans standard
+--  serveur. Et les sept lignes de `app_state_bereich_standard` redeviennent
+--  exactement ce que cette paire exige : on ne les a pas supprimees, et c est
+--  ce qui permet de reparer sans rien reconstruire.
+-- ============================================================
+
+insert into public.app_state_schreibmatrix (grundschluessel, bereich)
+values ('state:antraege', 'abwesenheit')
+on conflict do nothing;

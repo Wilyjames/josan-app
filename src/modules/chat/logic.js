@@ -22,14 +22,16 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay, DAYS_S, montagVonWeekTag } from "../../lib/dates.js";
-import { slug, clean, gleicherName } from "../../lib/format.js";
+import { slug, clean, gleicherName } from "../../lib/format.js"; /** D1 (rev-chat 11.11) : le jour où une Schicht FINIT — le lendemain si « 22:00-06:00 » passe minuit. */ export const schichtEndeTag = (datum, uhrzeit) => { const m = /(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/.exec(String(uhrzeit || "")); if (!datum || !m || +m[3] * 60 + +m[4] > +m[1] * 60 + +m[2]) return datum; const d = new Date(datum); d.setDate(d.getDate() + 1); return d; };
+import { spracheFeld } from "./sprache/vertrag.js";   // B.ma2 t-3
 import { maByName } from "../../lib/lohn.js";
 // 04.09.2026 — ronde ABC : le droit d'écrire sur un fil de chantier depuis la
 // Disposition (S61) vient de la MATRICE, jamais d'une liste recopiée ici.
 // 05.09.2026 — S61 : `dpAvatarId` est la clé d'identité D'UN ACCÈS Dispo
 // (roles.js l.69), déjà utilisée par la photo et le Showroom. On ne s'en
 // invente pas une seconde ici.
-import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId } from "../../lib/roles.js";
+import { SCHREIB_BEREICHE, darfSchreiben, schreibRollen, dpAvatarId, dispoName, personName } from "../../lib/roles.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
 //  Identités de conversation (stables, sûres pour clé KV / topic broadcast)
@@ -84,7 +86,7 @@ export function maSchichten(data, name, heute = todayMitternacht()) {
       gesehen.add(cle);
       const team = schichtTeam(week, e.block, e.tag);
       const datum = dayDate(week.monday, e.tag);
-      const archiviert = datum ? datum.getTime() < heute.getTime() : false;
+      const archiviert = datum ? schichtEndeTag(datum, e.uhrzeit).getTime() < heute.getTime() : false;   // D1 : une nuit 22–06 reste ouverte jusqu'au lendemain
       out.push({
         id: schichtKonvId(week.tag, e.block, e.tag),
         weekTag: week.tag,
@@ -336,7 +338,7 @@ export function maBaustellen(data, name, heute = todayMitternacht()) {
 //  avec l'équipe entière (personne n'est « moi »).
 // ------------------------------------------------------------
 // ============================================================
-//  11.09.2026, 23 h 15 — ORDRE DE WILFRID : « dans Mitteilungen, les chats qui
+//  11.09.2026, 23 h 15 — ORDRE DE PROPRIETAIRE : « dans Mitteilungen, les chats qui
 //  sont archiviert doivent être ganz unten : la plateforme de chat d'abord,
 //  ensuite tous les chats archiviert ». Les deux listes (les fils de la
 //  Disposition, les chantiers du Mitarbeiter) passent par ici en dernier :
@@ -369,7 +371,7 @@ export function wochenFaeden(week, heute = todayMitternacht()) {
       if (d) g.daten.push(d);
     }
     g.blocks.add(e.block);
-    if (e.uhrzeit) g.uhrzeiten.push(e.uhrzeit);
+    if (e.uhrzeit) g.uhrzeiten.push(e.uhrzeit); { const de = schichtEndeTag(dayDate(week.monday, e.tag), e.uhrzeit); if (de && (!g.ende || de > g.ende)) g.ende = de; }   // D1
     if ((!g.baustelle || g.baustelle === "—") && e.baustelle) g.baustelle = e.baustelle;
   }
   const out = [];
@@ -391,7 +393,7 @@ export function wochenFaeden(week, heute = todayMitternacht()) {
       team: [...g.teamMap.values()].sort((a, b) => a.name.localeCompare(b.name)),
       // Même règle que `maBaustellen` l.149 : archivé quand TOUTES ses
       // journées sont passées — donc lecture seule, des deux côtés du fil.
-      archiviert: bis ? bis.getTime() < heute.getTime() : false,
+      archiviert: bis ? (g.ende || bis).getTime() < heute.getTime() : false,   // D1 : la fin réelle du dernier jour (nuit → lendemain)
     });
   }
   return archivierteNachUnten(out.sort((a, b) => a.block - b.block));
@@ -400,7 +402,7 @@ export function wochenFaeden(week, heute = todayMitternacht()) {
 // ------------------------------------------------------------
 //  QUI ÉCRIT DEPUIS LA DISPOSITION — ET D'OÙ VIENT CE DROIT.
 //
-//  Wilfrid a nommé trois profils : einsatzleiter, material, teamleiter. Aucun
+//  Proprietaire a nommé trois profils : einsatzleiter, material, teamleiter. Aucun
 //  domaine `chat` n'existe dans SCHREIB_BEREICHE, et en inventer un ICI serait
 //  la faute que la maison paie depuis le n°319 : une seconde autorité sur la
 //  même question, invisible au tableau des droits.
@@ -445,7 +447,9 @@ export function darfDispoChatSchreiben(drole, schreibRechte) {
 //
 //  LE NOM N'EST JAMAIS UN LIBELLÉ DE RÔLE (Wortlaut 19.07, roles.js l.72-75 :
 //  « JAMAIS le libellé de rôle »). `dispoName` retomberait dessus quand le
-//  profil est vide ; ici on retombe sur l'E-MAIL, qui désigne une personne.
+//  profil est vide ; ici on retombait sur l'E-MAIL — 06.11.2026 (Inhaber :
+//  « qu'on ne voie plus les e-mails ») : sur le nom tiré de l'e-mail
+//  (nameAusEmail, « anna.meier » → « Anna Meier »), sinon « Kollege ».
 //  L'ID, lui, est celui de l'accès (`dpAvatarId`) : il ne peut pas entrer en
 //  collision avec un id de Mitarbeiter (préfixe `d:`), et il n'atteint jamais
 //  `empfaengerMaIds` — il ne sert qu'à SE reconnaître (bulle, quittance de
@@ -456,9 +460,18 @@ export function darfDispoChatSchreiben(drole, schreibRechte) {
 export function dispoIch(email, dispoProfiles) {
   const e = clean(email);
   if (!e) return null;
-  const p = (dispoProfiles || {})[e.toLowerCase()];
-  const name = clean(p && p.name);
-  return { id: dpAvatarId(e), name: name || e };
+  // 06.11 (relecture P2C, B1) : LA fonction des noms — jamais l'e-mail, jamais une adresse de fonction (« Gemeinsames Konto »).
+  return { id: dpAvatarId(e), name: personName(e, dispoProfiles) };
+}
+
+/** 06.11.2026 (relecture M2) : le nom d'un message ancien. Depuis S61 (05.09),
+ *  un accès Dispo sans nom signait de son E-MAIL (`vonName`). Il se lit
+ *  désormais par le registre, l'e-mail pour clé, puis par la chaîne
+ *  d'affichage — jamais l'adresse. Un nom sans @ reste tel quel. */
+export function vonNameAnzeige(vonName, dispoProfiles = null) {
+  const roh = typeof vonName === "string" ? vonName.trim() : "";
+  if (!roh.includes("@")) return roh;
+  return dispoName(roh, dispoProfiles || {});
 }
 
 /** Le canal de cloche d'un profil Dispo. `chatNachrichtNotifs` adresse l'avis
@@ -471,7 +484,7 @@ export function dispoKanal(drole) {
 }
 
 // ------------------------------------------------------------
-//  04.09.2026 (20 h 05) — WILFRID : « LES PROFILS NE REÇOIVENT PAS DE
+//  04.09.2026 (20 h 05) — PROPRIETAIRE : « LES PROFILS NE REÇOIVENT PAS DE
 //  NOTIFICATIONS CENTRALES QUAND ILS REÇOIVENT LES MESSAGES. »
 //
 //  LE FAIT MESURÉ. `dispoSenden` prévient l'équipe planifiée (typ
@@ -516,7 +529,7 @@ export function istBaustellenFaden(konvId) {
 // ------------------------------------------------------------
 //  12.09.2026 — LE MITARBEITER ÉCRIT À TOUTES LES ABTEILUNGEN.
 //
-//  ORDRE DE WILFRID : « le chat des Mitarbeiter doit pouvoir être modernisé et
+//  ORDRE DE PROPRIETAIRE : « le chat des Mitarbeiter doit pouvoir être modernisé et
 //  écrire à toutes les Abteilungen, et il doit avoir un écran de réception au
 //  niveau de la Disposition. »
 //
@@ -531,7 +544,7 @@ export function istBaustellenFaden(konvId) {
 //  La Geschäftsführung et l'Administrator lisent tout : ils portent déjà tous
 //  les droits, et un homme qui écrit « à la direction » doit être lu.
 // ------------------------------------------------------------
-//  QUI FIGURE DANS CETTE LISTE, ET QUI N'Y FIGURE PAS (correction de Wilfrid,
+//  QUI FIGURE DANS CETTE LISTE, ET QUI N'Y FIGURE PAS (correction de Proprietaire,
 //  12.09.2026) : « attention, ce n'est pas tous les profils que les
 //  Mitarbeiter doivent pouvoir écrire ; statistique, Teamleiter,
 //  Projektmanager n'ont par exemple pas de lien direct avec les Mitarbeiter. »
@@ -650,12 +663,61 @@ export function abteilungAusKonvId(konvId) {
 export function chatAbteilungenFuer(drole) {
   const r = clean(drole);
   if (!r) return [];
-  if (CHAT_ALLES_LESER.includes(r)) return [...CHAT_ABTEILUNGEN];
+  if (rechtOderStandard("sonder.chat_alle_abteilungen", r, CHAT_ALLES_LESER)) return [...CHAT_ABTEILUNGEN];   // W4 · 27.10.2026 : `sonder.chat_alle_abteilungen`
   return CHAT_ABTEILUNGEN.filter((a) => a.rollen.includes(r));
 }
 
+/** SIM5 (24.10.2026) — LE SECOND AXE DE LA BOÎTE : PAR MITARBEITER.
+ *
+ *  ORDRE DE PROPRIETAIRE : « le Postfach général doit devenir des sous-Postfächer
+ *  PAR PROFIL et PAR MITARBEITER ». L'axe par profil était posé des deux
+ *  côtés — la cloche a ses sous-Postfächer (`notifications/postfach.js`) et
+ *  cette boîte-ci est bornée au profil du lecteur depuis le n°440
+ *  (`chatAbteilungenFuer`), avec son filtre par Abteilung depuis le train 13.
+ *  L'axe par HOMME manquait : celui qui a écrit à trois Abteilungen faisait
+ *  trois lignes qu'aucune vue ne rassemblait.
+ *
+ *  C'EST UNE LECTURE, ET RIEN D'AUTRE. Chaque fil porte déjà son expéditeur
+ *  (`wer`, `maId` — `abteilungPosteingang`), donc ce groupement n'invente
+ *  aucune donnée, n'ouvre aucune boîte que le droit du profil fermait, et ne
+ *  touche pas la liste qu'il reçoit : il la rend groupée. Aucune table, aucune
+ *  migration.
+ *
+ *  L'IDENTITÉ D'UN HOMME est son `maId` quand le fil le porte, son nom sinon
+ *  — le courrier d'un homme qui a quitté la maison n'a plus d'id (n°442) et
+ *  reste dans la boîte. Les deux ne se mélangent pas : deux ids distincts font
+ *  deux hommes même sous un nom identique, parce que le registre les distingue
+ *  (S099-5) et qu'une vue n'a pas à les fondre une seconde fois.
+ *
+ *  LE COMPTE DES NON-LUS N'ADDITIONNE QUE L'OUVERT : une affaire archivée
+ *  n'attend pas de réponse (train 13), mais elle reste rangée sous son nom —
+ *  elle se relit, elle n'est pas perdue. L'ordre est celui du dernier mot
+ *  reçu, le plus récent d'abord : c'est ce qui dit à qui répondre, là où
+ *  l'alphabet ne dit rien. */
+export function posteingangNachMitarbeiter(faeden) {
+  const liste = Array.isArray(faeden) ? faeden.filter(Boolean) : [];
+  const nach = new Map();
+  for (const f of liste) {
+    const wer = clean(f.wer);
+    // Un fil sans id ET sans nom ne désigne personne : il ne fonde pas un
+    // groupe commun à tous les anonymes (même esprit que le slug vide, S099-5).
+    const id = clean(f.maId) || wer;
+    if (!id) continue;
+    let g = nach.get(id);
+    if (!g) { g = { id, wer, ungelesen: 0, letzteTs: null, faeden: [] }; nach.set(id, g); }
+    g.faeden.push(f);
+    if (!f.archiviert) g.ungelesen += Number(f.ungelesen) || 0;
+    const ts = String(f.letzteTs || "");
+    if (ts && ts > String(g.letzteTs || "")) g.letzteTs = f.letzteTs;
+    // Le nom se lit sur le fil le plus récent qui en porte un : le registre
+    // peut avoir changé d'orthographe, le dernier mot dit le nom d'aujourd'hui.
+    if (!g.wer && wer) g.wer = wer;
+  }
+  return [...nach.values()].sort((a, b) => String(b.letzteTs || "").localeCompare(String(a.letzteTs || "")));
+}
+
 /** CE profil peut-il écrire sur le fil de CETTE Abteilung ? « Vice versa »
- *  (Wilfrid, 12.09.2026) : celui qui reçoit le courrier d'un homme peut lui
+ *  (Proprietaire, 12.09.2026) : celui qui reçoit le courrier d'un homme peut lui
  *  répondre et lui écrire le premier — et personne d'autre. La matrice des
  *  droits ne tranche pas cela : elle dit qui documente et qui planifie, pas
  *  qui a un lien direct avec les hommes. */
@@ -687,11 +749,11 @@ export function abteilungEmpfaenger(konvId, vonRolle = null) {
 // ------------------------------------------------------------
 /** Fabrique un message de chat normalisé (groupe ou privé). `dateiId` référence
  *  une pièce jointe (photo d'accès, LN, défaut matériel) stockée via saveFile. */
-export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel } = {}) {
+export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt, sendeSchluessel, umfrageId, sprache, terminId } = {}) {
   // Q31 (« Un envoi rejoué après coupure fabrique un second message »,
   // 02.09.2026, agents) : l'id était fabriqué par le message LUI-MÊME
   // (Date.now + Math.random), donc l'appelant ne pouvait proposer aucune clé
-  // d'envoi stable et un rejeu posait un DEUXIÈME message. Wilfrid a tranché :
+  // d'envoi stable et un rejeu posait un DEUXIÈME message. Proprietaire a tranché :
   // bug franc. L'appelant peut désormais nommer son envoi ; l'id en découle,
   // si bien que le rejeu retombe sur le MÊME id au lieu d'en inventer un autre.
   const schluessel = clean(sendeSchluessel) || null;
@@ -709,6 +771,12 @@ export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, date
     dateiId: dateiId || null,
     gepinnt: !!gepinnt,
     gelesenVon: [],
+    // 07.11.2026 · B.ma2 t-2 : l'Umfrage (ma_chat_umfragen) que la bulle porte ; seulement si elle existe.
+    ...(clean(umfrageId) ? { umfrageId: clean(umfrageId) } : {}),
+    // 07.11.2026 · B.ma2 t-3 : la Sprachnachricht (ma_chat_sprachnachrichten) — id, durée, forme d'onde ; jamais le son.
+    ...(spracheFeld(sprache) ? { sprache: spracheFeld(sprache) } : {}),
+    // 07.11.2026 · B.ma2 t-4 : le Termin (ma_chat_termine) que la bulle porte.
+    ...(clean(terminId) ? { terminId: clean(terminId) } : {}),
   };
 }
 
@@ -738,7 +806,7 @@ export function chatBilanz(store, michId = null) {
 /** Q30 (« La lecture seule (vue empruntée R6, fil archivé) n'existe qu'à
  *  l'écran », 02.09.2026, agents) : la garde de `senden` de MaChatSchichten.jsx
  *  — `if (nurLesen || (!t && !anhang) || archiviert || busy) return;` — était le
- *  SEUL endroit de la maison où ces deux règles vivaient. Wilfrid a tranché :
+ *  SEUL endroit de la maison où ces deux règles vivaient. Proprietaire a tranché :
  *  bug franc. La règle descend ici, en PUR, et le repository l'applique : A1
  *  exige « écran ET réseau ».
  *  Rend { ok, grund } ; `grund` est le motif ('nurLesen' | 'archiviert'). */
@@ -755,7 +823,7 @@ export function darfSenden(lage, { nurLesen = false } = {}) {
  *  retrouver le lundi (montagVonWeekTag).
  *  Rend true/false, ou NULL quand l'id ne porte pas de semaine datable (fil de
  *  banc, id serveur) — on ne ferme que ce qu'on SAIT fermé. */
-export function konvArchiviert(konvId, heute = todayMitternacht()) {
+export function konvArchiviert(konvId, heute = todayMitternacht(), { nachtGnade = false } = {}) {
   const s = String(konvId || "");
   const d = s.match(/^d_([bs]_.+?_b\d+(?:_t\d+)?)_.+$/);
   const basis = d ? d[1] : s;
@@ -768,7 +836,7 @@ export function konvArchiviert(konvId, heute = todayMitternacht()) {
   if (!montag) return null;
   // Une Baustelle n'est archivée que quand TOUTES ses journées sont passées
   // (même règle que maBaustellen l.149) : on prend son dernier jour.
-  const letzter = dayDate(montag, sm ? Number(sm[2]) : 6);
+  const letzter = dayDate(montag, sm ? Number(sm[2]) : 6); if (letzter && nachtGnade) letzter.setDate(letzter.getDate() + 1);   // D1 : l'id ne dit pas l'heure — la porte d'écriture laisse le lendemain à une nuit
   return letzter ? letzter.getTime() < heute.getTime() : null;
 }
 
@@ -787,7 +855,7 @@ export function nachrichtLeer(msg) {
 // ------------------------------------------------------------
 /** ① LA CLÉ D'ENVOI ÉTAIT UNE GARDE MORTE.
  *
- *  Q31 (02.09.2026, tranchée par Wilfrid : bug franc) a donné au chat une
+ *  Q31 (02.09.2026, tranchée par Proprietaire : bug franc) a donné au chat une
  *  mémoire du rejeu : `sendeSchluessel` → `schonGesendet` (repository.js
  *  l.49-53, l.70, l.243). Mais AUCUN appelant de la maison n'en fabriquait :
  *  `grep sendeSchluessel src/` ne trouvait que le module lui-même. L'unique
@@ -897,7 +965,7 @@ export function todayMitternacht() {
 //  le repository ne portait AUCUN `.update()` / `.delete()` sur les messages,
 //  ni en kv ni en tables. Verdict de l'audit : IRRÉVERSIBLE.
 //
-//  WILFRID A TRANCHÉ (recommandation de la ronde 6) : on TIENT la promesse,
+//  PROPRIETAIRE A TRANCHÉ (recommandation de la ronde 6) : on TIENT la promesse,
 //  on ne retire pas la phrase. Un homme qui écrit « Treffpunkt 05:30 » au
 //  lieu de « 06:30 » doit pouvoir se corriger — sinon l'équipe entière suit
 //  une consigne fausse, et la seule issue est un second message que personne
@@ -942,4 +1010,13 @@ export function darfBearbeiten(msg, { michId = null, jetzt = Date.now(),
   if (alter == null || alter > BEARBEITEN_FENSTER_MIN)
     return { ok: false, grund: "fensterAbgelaufen" };
   return { ok: true, grund: null };
+}
+
+/** BA09-F2 (Wortlaut 203, tranché par M1 le 11.11.2026) — « statistique, teamleiter, projektmanager n'ont par exemple
+ *  pas de lien direct avec les mitarbeiter » : ces profils ne lisent pas le fil Disposition d'un Mitarbeiter
+ *  (`state:msgs`). Cela RÉDUIT ce qu'un profil voit : derrière l'interrupteur `read_from["komm:tl_ohne_dispo_faden"]`
+ *  (AUS par défaut, docs/schalter/komm-tl-ohne-dispo-faden.md, lu dans chat/schalter.js). `an` = valeur de l'interrupteur, passée par l'écran. */
+export const OHNE_MA_DIREKT = Object.freeze(["teamleiter", "statistiker", "projektmanager"]);
+export function maFadenSichtbar(drole, an = false) {
+  return !(an && OHNE_MA_DIREKT.includes(clean(drole)));
 }

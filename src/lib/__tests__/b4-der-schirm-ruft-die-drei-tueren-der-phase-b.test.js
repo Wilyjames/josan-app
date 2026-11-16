@@ -52,9 +52,10 @@ import { unbekannteZellen, darfBestaetigen, zellenSchluessel,
   hinweisSetzen } from "../../modules/einsatzsteuerung/zusatz.js";
 import ImportVorschau from "../../modules/einsatzsteuerung/components/ImportVorschau.jsx";
 import { AKTION_LABEL } from "../../modules/verlauf/aktionen.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const lire = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
-const APP = lire("src/legacy/App.jsx");
+const APP = quelle();
 
 // ------------------------------------------------------------
 //  Le classeur inventé — la grammaire de la Dispo, aucun vrai nom.
@@ -437,8 +438,10 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
     expect(corps).toContain("w.blocks[bi].mat[mi]=matNormalisieren(m);");
     // Le champ n'EXISTE que pour un ATWS — pas un « 0 » grisé ailleurs.
     const tabelle = APP.slice(i, APP.indexOf("</table>", i) + 9);
-    expect(tabelle).toContain('onChange={e=>setPlanMaterial(bi,mi,"boxen",e.target.value)}');
-    expect(tabelle).toContain("{istAtws(m)?<StabilesFeld");
+    // PERF 03.11 : le champ attend la fin de la saisie (GeduldigesFeld, envoi au blur/Entrée) ;
+    // la porte reste `setPlanMaterial`, une fois par saisie au lieu d'une fois par touche.
+    expect(tabelle).toContain('onCommit={v=>setPlanMaterial(bi,mi,"boxen",v)}');
+    expect(tabelle).toContain("{istAtws(m)?<GeduldigesFeld");
     expect(tabelle).toContain('<th>{tt("Box")}</th><th>{tt("Status")}</th>');
   });
 

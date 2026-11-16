@@ -61,7 +61,7 @@
 //  strictement inchangée (`clean`) : aucune règle métier inventée.
 //
 //  CE QU'IL NE FAIT PAS : la CASSE reste distincte. L'élargir serait une
-//  décision de Wilfrid — c'est la question `Q15`, ouverte et gelée. Ce banc
+//  décision de Proprietaire — c'est la question `Q15`, ouverte et gelée. Ce banc
 //  ASSERTE ce gel (⑬), comme le n°320 avant lui.
 //
 //  Invariants : TIME (onze semaines d'heures rendues invisibles), IDENTITY
@@ -84,7 +84,7 @@
 //          ⑪ Nachweis ↔ Lohn-Monat : le même homme, le même argent
 //          ⑫ verwaltung → lohn : le Krank qui déclasse l'Urlaub, bout à bout
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { computeWeek, weekAuslastung, allEinsaetze, weekEinsaetze, emptyBlock } from "../woche.js";
 import { arbzgMap } from "../planungsAssistent.js";
@@ -103,6 +103,10 @@ const ZELLE = "T14-MA-B";        // ce qui est écrit dans la cellule du plan
 const KANON = "T14-MA-B ";       // ce que portent les Stammdaten — UNE espace
 const DO = 3, SO = 6;
 const MONTAG = new Date(2026, 7, 17);              // KW 34 · 17.08.2026
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de 2026 ;
+//  sans horloge tenue il rougit dès le 01.01.2027. Tenue dès le chargement, rendue à la fin. Mêmes assertions.
+vi.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+afterAll(() => { vi.useRealTimers(); });
 const MONAT = "2026-08";
 
 // `T14-MA-B` n'a AUCUN taux en production (`2× OHNE SATZ`) : c'est pourquoi
@@ -149,7 +153,7 @@ const einsaetzeMitDatum = (zellName = ZELLE) =>
  *  (3 jours qui reprennent l'Urlaub). Ils portent le nom de la CELLULE. */
 const ANTRAEGE = [
   { id: "a1", name: ZELLE, typ: "urlaub", status: "genehmigt", von: "2026-08-24", bis: "2026-08-28" },
-  { id: "a2", name: ZELLE, typ: "krank", status: "genehmigt", von: "2026-08-25", bis: "2026-08-27" },
+  { id: "a2", name: ZELLE, typ: "krank", status: "genehmigt", fileId: "AU-a2" /* 27.10.2026 (R3.2) : Krank AVEC AU */, von: "2026-08-25", bis: "2026-08-27" },
 ];
 
 /** Le compte d'Urlaub tenu par la Verwaltung — 5 jours réservés. */
@@ -273,7 +277,7 @@ describe("n°321 · UNIT ⑤ — `Genommen` : le congé que personne n'a pris", 
   it("le contrôle interne de la production : l'homme dont le nom N'A PAS bougé garde tout", () => {
     const autre = { id: "qj97n7h", name: "T14-MA-C" };
     const belegt = belegteTageAusFakten({ ma: autre,
-      antraege: [{ name: "T14-MA-C", typ: "krank", status: "genehmigt", von: "2026-08-25", bis: "2026-08-27" }] });
+      antraege: [{ name: "T14-MA-C", typ: "krank", status: "genehmigt", fileId: "AU-C", von: "2026-08-25", bis: "2026-08-27" }] });
     expect(Object.keys(belegt)).toHaveLength(3);   // `T14-MA-C 🤒 5 KRANK` garde sa puce
   });
 });
@@ -333,7 +337,7 @@ describe("n°321 · UNIT ⑥⑦ — le Lohn-Monat : UNE ligne, et l'argent au ce
   });
 
   it("⑬ L'ANCIENNE LIMITE EST TOMBÉE : une casse, UN homme, UNE ligne de paie (n°345, Wortlaut 169)", () => {
-    // Ce cas assertait « la casse reste distincte ». Wilfrid a tranché le
+    // Ce cas assertait « la casse reste distincte ». Proprietaire a tranché le
     // 26.08 (Q15, branche a) : les deux écritures fusionnent en UNE ligne,
     // et l'argent ne se coupe plus en deux.
     expect(namensSchluessel("t14-ma-b"), "169 : même clé").toBe(namensSchluessel(KANON));

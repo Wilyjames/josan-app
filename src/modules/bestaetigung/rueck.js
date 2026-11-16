@@ -19,7 +19,7 @@
 //      planungs_fall décisionnel.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { istKeinName } from "../../lib/dispo/wocheErsetzenPlan.js";
 import { sKey, wKey, fingerprint, schichtEnde } from "./logic.js";
 import { BESTAETIGUNG_QUELLEN } from "./versionierung.js";
 
@@ -44,7 +44,7 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
     // a zaehlt:false. Filtrer sur zaehlt SEUL videait donc ce board exactement
     // quand il devait etre plein — le mecanisme rendait invisible la population
     // pour laquelle il existe.
-    if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
+    if ((!e.wirk.zaehlt && !e.unbestaetigt) || istKeinName(e.name)) continue; // W3 : « Kein Bestellung » est une remarque, pas un salarié à relancer
     const eintrag = statusMap.get(e.id) || { st: "offen" };
     const st = eintrag.st;
     // « Le board des non confirmés indexe par nom BRUT : un homme fait deux
@@ -66,7 +66,7 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
         abgelehntEntschieden: [], gesamt: 0 });
     const z = proName.get(nk);
     z.gesamt++;
-    // 12.10.2026 — Wilfrid : « la proposition traitée par l'Einsatzleiter ne
+    // 12.10.2026 — Proprietaire : « la proposition traitée par l'Einsatzleiter ne
     // doit pas paraître comme si elle était non traitée ». Un refus que
     // l'Einsatzleitung a ELLE-MÊME inscrit (`stellvertretend`, posé par
     // `wendeRueckAn` et par `antwort` en procuration) est une décision prise :
@@ -91,8 +91,8 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
     const k = wKey(week.tag, z.name);
     const gesendetAm = waState[k] || null;           // envoi du plan (state:wa, v1)
     const erinnert = erinnerungen[k] || [];
-    const deadline = gesendetAm
-      ? new Date(new Date(gesendetAm).getTime() + BESTAETIGUNG_FRIST_H * 3600000).toISOString()
+    const gesendetMs = gesendetAm ? new Date(gesendetAm).getTime() : NaN;   // audit 11.11 (M3) : un tampon illisible ne lève plus (toISOString d'une date invalide blanchissait la Dispo)
+    const deadline = Number.isFinite(gesendetMs) ? new Date(gesendetMs + BESTAETIGUNG_FRIST_H * 3600000).toISOString()
       : null;
     zeilen.push({
       ...z, wartend, gesendetAm, deadline,
@@ -107,7 +107,7 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
 /** « vor 5 min / vor 3 h / vor 2 T » — ancienneté compacte (Dispo). */
 export function vorZeit(iso, jetzt = new Date()) {
   if (!iso) return "";
-  const min = Math.max(0, Math.round((jetzt - new Date(iso)) / 60000));
+  const min = Math.max(0, Math.round((jetzt - new Date(iso)) / 60000)); if (!Number.isFinite(min)) return "";   // M3 : pas de « vor NaN T »
   if (min < 60) return "vor " + min + " min";
   const h = Math.round(min / 60);
   if (h < 48) return "vor " + h + " h";
@@ -214,6 +214,10 @@ export function wendeRueckAn(schichten, rueck, anwendungen) {
     // 12.10.2026 — la marque du retour qui a écrit l'entrée : le chemin retour
     // (`nimmRueckZurueck`) ne reprend que ce que CE retour a posé.
     if (rueck.id) eintrag.rueck_id = rueck.id;
+    // PR-gf-c-14 (11.11.2026) : l'entrée d'AVANT voyage dans `davor` — rejouée après une collision, la
+    // validation retrouve sa propre entrée (même rueck_id) et en reprend le vrai « avant », pas elle-même.
+    const davor = alt && rueck.id && alt.rueck_id === rueck.id ? (alt.davor || null) : (alt || null);
+    if (davor) { const flach = { ...davor }; delete flach.davor; eintrag.davor = flach; }
     neu[a.schichtKey] = eintrag;
     angewendet.push(a.schichtKey);
   }
@@ -221,7 +225,7 @@ export function wendeRueckAn(schichten, rueck, anwendungen) {
 }
 
 // ------------------------------------------------------------
-//  12.10.2026 — Wilfrid : « le chemin retour doit pouvoir se faire ».
+//  12.10.2026 — Proprietaire : « le chemin retour doit pouvoir se faire ».
 //  Une décision de l'Einsatzleitung se reprend : chaque Schicht qu'elle a
 //  écrite retrouve l'entrée d'AVANT (`rueck.vorher`, gardé à la validation),
 //  ou redevient « offen » si elle n'en avait pas. Une Schicht sur laquelle

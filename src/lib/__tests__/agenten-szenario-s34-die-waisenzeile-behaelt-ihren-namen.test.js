@@ -28,8 +28,9 @@ import { readFileSync } from "node:fs";
 import {
   mitarbeiterEntfernen, verwaisteLohnsaetze, austritte, austrittsDatum,
 } from "../stammdaten.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const LOHN = readFileSync(
   new URL("../../modules/lohn/components/LohnBereich.jsx", import.meta.url), "utf8");
 
@@ -61,7 +62,9 @@ describe("S34 ① — le départ inscrit son JOUR, et rien d'autre ne bouge", ()
     // pour que le moindre champ de plus, demain, refasse rougir ce banc.
     expect(austritte(neu)["p-a2-ma2"]).toEqual({
       name: "Grzegorz Wójcik", datum: "2026-09-21",
-      personalnr: "", steuerklasse: "", vertrag: "",
+      // 28.10.2026 · EXT-06b (Koordinator #23) : le champ de plus est VOULU — le numéro DATEV
+      // (`datevPersonalnr`, seul lu par le fichier) part avec l'homme, comme sa Personalnummer.
+      personalnr: "", datevPersonalnr: "", steuerklasse: "", vertrag: "",
       satz: { std: 16.2, zusaetze: { "150 SA": 2 } },
     });
   });

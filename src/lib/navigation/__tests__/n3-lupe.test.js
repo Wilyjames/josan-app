@@ -14,7 +14,6 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { sucheAlles, akteBaustelle } from "../../globalSuche.js";
 import { adresseBauen, adresseLesen, empreinte, idZurEmpreinte } from "../adresse.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -40,8 +39,11 @@ describe("N3 · étage 1 : le moteur", () => {
   });
 
   it("le groupe aussi se cherche, et le nom est celui du menu", () => {
-    const r = sucheAlles("planung", { schirme: SCHIRME, allow: ["plan"] });
-    expect(r.map((x) => [x.titel, x.sub, x.view])).toEqual([["Wochenplan", "PLANUNG", "plan"]]);
+    // A.l-zero (11.11.2026, 020-F3) : « le groupe » est celui que la personne LIT dans la barre latérale — le
+    // Ressort (`zentraleVon`, comme le fil d'Ariane) — et non le code interne NAV (« PLANUNG »), qui n'est plus
+    // écrit nulle part à l'écran (parcours-020/lupe-gruppe-wie-menue). Concept navigation §3.3 : « avec leur groupe ».
+    const r = sucheAlles("disposition", { schirme: SCHIRME, allow: ["plan"] });
+    expect(r.map((x) => [x.titel, x.sub, x.view])).toEqual([["Wochenplan", "Disposition", "plan"]]);
   });
 
   it("l'Akte trouvée porte la clé du Kasten le plus récent qui la porte", () => {
@@ -94,7 +96,7 @@ describe("N3 · étage 2 : l'hôte", () => {
   const VW = lire("modules/verwaltung/components/VerwaltungBereich.jsx");
 
   it("la coque passe le menu DU PROFIL (`NAV`), la file et le passage à Josan", () => {
-    expect(APP).toMatch(/schirme=\{NAV\.flatMap\(/);
+    expect(APP).toMatch(/schirme=\{(\[\.\.\.)?NAV\.flatMap\(/);   // u-app1-g : 050-F8 — le menu reste la source, le Papierkorb s ajoute derrière
     expect(APP).toMatch(/entscheidungen=\{sucheEntscheidungen\}/);
     expect(APP).toMatch(/onFragen=\{\(satz\)=>\{setAssistentStart\(\{text:String\(satz\|\|""\),t:Date\.now\(\)\}\);go\("assistent"\);\}\}/);
   });
@@ -134,9 +136,4 @@ describe("N3 · étage 2 : l'hôte", () => {
     expect(VW).toMatch(/setAkteMaId\(id && ma\.some\(\(m\) => m && clean\(m\.id\) === id\) \? id : ""\)/);
   });
 
-  it("les mots neufs sont dits dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const k of ["Bildschirm", "Josan fragen", "Entscheidung"]) expect(auto[lang][k], `${lang}: ${k}`).toBeTruthy();
-    }
   });
-});

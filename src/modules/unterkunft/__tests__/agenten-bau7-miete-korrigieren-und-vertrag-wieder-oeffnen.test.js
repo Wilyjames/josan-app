@@ -28,7 +28,7 @@
 //  Verlauf avant → après relue, et le bouton présent pour le rôle qui
 //  écrit, absent pour celui qui ne fait que lire.
 //
-//  RÈGLE APPLIQUÉE (Wilfrid, 04.09.2026) : « toute décision tranchée reste
+//  RÈGLE APPLIQUÉE (Proprietaire, 04.09.2026) : « toute décision tranchée reste
 //  RÉVISABLE par un rôle habilité, avec un MOTIF obligatoire, une ligne de
 //  Verlauf avant/après, la cloche au demandeur quand il y en a un, et le
 //  verrou du mois clos qui refuse. »
@@ -214,7 +214,7 @@ describe("R7 · ④ l'écran RENDU : le droit décide, la lecture ne change pas"
     expect(ohneRecht).not.toMatch(/Vertrag wieder öffnen/);
     // LA LECTURE NE CHANGE PAS.
     expect(ohneRecht, "le partenaire reste lisible").toMatch(/H\. Berger/);
-    expect(ohneRecht, "le mois de l'échéance reste lisible").toMatch(/2026-07/);
+    expect(ohneRecht, "le mois de l'échéance reste lisible").toMatch(/07\.2026/);   // 04.11.2026 · AUD-D12-005 : MM.JJJJ
   });
 
   it("le ↺ ne s'offre QUE sur un contrat beendet, et le ⏹ QUE sur un actif", () => {

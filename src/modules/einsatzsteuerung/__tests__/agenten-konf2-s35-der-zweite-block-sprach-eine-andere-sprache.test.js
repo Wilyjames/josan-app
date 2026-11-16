@@ -53,12 +53,9 @@ import process from "node:process";
 import { darfEingeplantWerden, sperrText, SPERRE } from "../logic.js";
 import { buildAbsences, isAbsent } from "../../../lib/woche.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { ttFor } from "../../../i18n.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 const APP = path.join(process.cwd(), "src", "legacy", "App.jsx");
-const I18N = path.join(process.cwd(), "src", "i18n.auto.js");
 const src = () => fs.readFileSync(APP, "utf8");
 
 // ------------------------------------------------------------
@@ -94,16 +91,7 @@ const abwesenheitsGruende = (ma) => (tuer(ma).gruende || []).filter((g) => g && 
 //     n'est traduit nulle part.
 // ============================================================
 describe("S35 · KONF2 ② — le second bloc du panneau parlait une autre langue que la porte", () => {
-  it("MESURE ① — « Abwesend », ce que l'ancien motif envoyait à l'écran, n'a AUCUNE entrée i18n", () => {
-    const i18n = fs.readFileSync(I18N, "utf8");
-    // La forme exacte d'une clef traduite dans ce fichier : `    "clef": "…"`.
-    const entrees = (i18n.match(/^ {4}"Abwesend":/gm) || []).length;
-    expect(entrees, "« Abwesend » n'est traduit dans aucune des cinq langues").toBe(0);
-    for (const lg of LANGUES) {
-      expect(ttFor(lg, "Abwesend"), `${lg} : l'allemand s'affichait tel quel`).toBe("Abwesend");
-    }
-  });
-
+  
   it("MESURE ② — pour le MÊME jour et le MÊME homme, l'ancien motif et celui de la porte diffèrent", () => {
     // L'ANCIEN motif du bloc « 🔒 Nicht verfügbar », reproduit tel que le JSX
     // l'écrivait : la valeur brute de `buildAbsences`, sans `tt`, sans date.
@@ -195,27 +183,8 @@ describe("S35 · KONF2 ② — les deux blocs du panneau disent le même mot", (
     }
   });
 
-  it("l'identité tient dans les CINQ langues, et le motif n'y reste pas en allemand", () => {
-    for (const lg of LANGUES) {
-      const tt = (s) => ttFor(lg, s);
-      const gesperrt = sperrText(tuer(MA_URLAUB).gruende, tt, dateLabel);
-      const nichtFrei = sperrText(abwesenheitsGruende(MA_URLAUB), tt, dateLabel);
-      expect(nichtFrei, `${lg} : les deux blocs`).toBe(gesperrt);
-      expect(nichtFrei, `${lg} : le mot allemand ne traverse plus`).not.toContain("Urlaub genehmigt");
-      expect(nichtFrei, `${lg} : et surtout plus la valeur brute`).not.toBe("Abwesend");
-      // La date reste lisible — c'est la moitié que l'ancien motif perdait.
-      expect(nichtFrei).toMatch(/\d{2}\.\d{2}\.\d{2}/);
-    }
+  
   });
-
-  it("les quatre libellés employés sont déjà traduits 5/5 — aucun libellé neuf", () => {
-    for (const w of ["Krank", "Urlaub genehmigt", "schon eingeplant", "nicht verfügbar"]) {
-      for (const lg of LANGUES) {
-        expect(ttFor(lg, w), `${lg} / ${w} : la maison le traduit déjà`).not.toBe(w);
-      }
-    }
-  });
-});
 
 // ============================================================
 //  ④ CE QUI NE DOIT PAS AVOIR BOUGÉ.

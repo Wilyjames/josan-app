@@ -1,7 +1,7 @@
 // ============================================================
 //  DOKUMENTATION — LES RÈGLES DES AUFFÄLLIGKEITEN (pur, sans I/O).
 //
-//  ORDRE DE WILFRID (12.09.2026, Wortlaut 197, décision ⑥) : « les seuils des
+//  ORDRE DE PROPRIETAIRE (12.09.2026, Wortlaut 197, décision ⑥) : « les seuils des
 //  Auffälligkeiten valent 7 jours pour un Leistungsnachweis, 14 pour un
 //  Tankbeleg, 30 pour un article chez un Mitarbeiter, 3 pour une Ausgabe in
 //  Prüfung, 30 pour l'échéance TÜV, réglables par la Geschäftsführung ».
@@ -48,7 +48,7 @@ export function schwellen(einstellungen = null) {
   const out = { ...SCHWELLEN_STANDARD };
   const roh = (einstellungen && typeof einstellungen === "object") ? einstellungen : {};
   for (const s of SCHWELLEN) {
-    const v = Number(roh[s.id]);
+    const r = roh[s.id]; const v = r == null || r === "" ? NaN : Number(r);   // rev-dokumentation 8 : vide/null = le standard (« Leer = Standardwert »), jamais 0 — la règle exacte de `_gemeinsam.js#schwelle`
     if (Number.isFinite(v) && v >= 0) out[s.id] = v;
   }
   return out;
@@ -60,7 +60,7 @@ export function schwellenFehler(patch = {}) {
     const s = SCHWELLEN.find((x) => x.id === k);
     if (!s) return `Unbekannte Schwelle: ${k}`;
     const n = Number(v);
-    if (!Number.isFinite(n) || n < 0) return `${s.label}: keine gültige Zahl`;
+    if (!Number.isFinite(n) || n < 0) return `${s.label}: keine gültige Zahl`; if (/Tage$/.test(s.id) && !Number.isInteger(n)) return `${s.label}: nur ganze Tage`;   // P068-F5 (11.11) : `tageZwischen` compte des jours entiers — « 5.5 » ne se comparait jamais comme on le croit ; l'Euro garde ses centimes
   }
   return null;
 }

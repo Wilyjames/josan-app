@@ -1,0 +1,4891 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "passe": "detail",
+  "erzeugtAm": "2026-10-25T08:11:35.804Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "build_servi": "index-C6paDQ0l",
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 24 s)",
+    "sekunden": 24.2
+  },
+  "abweichungen": {
+    "anzahl": 2,
+    "dossiers": [
+      {
+        "kopf": "SIM5 S108 (S1B remesure 25.10) — signalement reel autorise par d2 Erfasst Meldung einer Mi",
+        "namen": [
+          "Alice"
+        ]
+      },
+      {
+        "kopf": "SONDE A5 24.10 migration 20261018110000 Maßnahmen festgelegt Baustellenkontrolle VT2609-B0",
+        "namen": []
+      }
+    ],
+    "zeilen": [
+      "🎓",
+      "Tutorial",
+      "PLANUNG",
+      "232",
+      "›",
+      "▾",
+      "Wochenplan",
+      "14",
+      "Wochen-Übersicht",
+      "Wochenbilanz",
+      "Baustellen-Postfach",
+      "177",
+      "Datencenter",
+      "Kraftstoff",
+      "11",
+      "Material",
+      "19",
+      "Leistungsnachweise",
+      "11",
+      "SMART",
+      "›",
+      "▾",
+      "Lage",
+      "Josan-Assistent",
+      "Entscheidungen",
+      "GESCHÄFTSFÜHRUNG",
+      "›",
+      "▾",
+      "Berichte",
+      "STEUERUNG",
+      "›",
+      "▾",
+      "Monat & Statistik",
+      "KOMMUNIKATION",
+      "14",
+      "›",
+      "▾",
+      "Durchführung",
+      "Mitteilungen",
+      "1"
+    ],
+    "knoepfe": [
+      {
+        "anker": "menue-tutorial",
+        "text": "🎓Tutorial",
+        "klasse": "tut-tor no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "menue-gruppe-kopf-PLANUNG",
+        "text": "PLANUNG232›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PLANUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-PLANUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-plan",
+        "text": "Wochenplan14",
+        "klasse": "",
+        "aus": false,
+        "titel": "Teilweise gemessen — mindestens eine Quelle dieses Moduls ha"
+      },
+      {
+        "anker": "menue-eintrag-quartal",
+        "text": "Wochen-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochen-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-bilanz",
+        "text": "Wochenbilanz",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochenbilanz"
+      },
+      {
+        "anker": "menue-eintrag-postfach",
+        "text": "Baustellen-Postfach177",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-datencenter",
+        "text": "Datencenter",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fuel",
+        "text": "Kraftstoff11",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-material",
+        "text": "Material19",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-ln",
+        "text": "Leistungsnachweise11",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-SMART",
+        "text": "SMART›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "SMART"
+      },
+      {
+        "anker": "menue-gruppe-pin-SMART",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lage",
+        "text": "Lage",
+        "klasse": "",
+        "aus": false,
+        "titel": "Lage"
+      },
+      {
+        "anker": "menue-eintrag-assistent",
+        "text": "Josan-Assistent",
+        "klasse": "",
+        "aus": false,
+        "titel": "Josan-Assistent"
+      },
+      {
+        "anker": "menue-eintrag-entscheidungen",
+        "text": "Entscheidungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-GESCHÄFTSFÜHRUNG",
+        "text": "GESCHÄFTSFÜHRUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "GESCHÄFTSFÜHRUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-GESCHÄFTSFÜHRUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-berichte",
+        "text": "Berichte",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-STEUERUNG",
+        "text": "STEUERUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "STEUERUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-STEUERUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-monat",
+        "text": "Monat & Statistik",
+        "klasse": "",
+        "aus": false,
+        "titel": "Monat & Statistik"
+      },
+      {
+        "anker": "menue-gruppe-kopf-KOMMUNIKATION",
+        "text": "KOMMUNIKATION14›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "KOMMUNIKATION"
+      },
+      {
+        "anker": "menue-gruppe-pin-KOMMUNIKATION",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-durchfuehrung",
+        "text": "Durchführung",
+        "klasse": "",
+        "aus": false,
+        "titel": "Durchführung"
+      },
+      {
+        "anker": "menue-eintrag-msgs",
+        "text": "Mitteilungen1",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-antr",
+        "text": "Anträge13",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-abwesenheiten",
+        "text": "Abwesenheiten",
+        "klasse": "",
+        "aus": false,
+        "titel": "Abwesenheiten"
+      },
+      {
+        "anker": "menue-gruppe-kopf-MEINE AUFGABEN",
+        "text": "MEINE AUFGABEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "MEINE AUFGABEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-MEINE AUFGABEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-todos",
+        "text": "Meine Aufgaben",
+        "klasse": "",
+        "aus": false,
+        "titel": "Meine Aufgaben"
+      },
+      {
+        "anker": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+        "text": "UNTERKUNFT & FAHRTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "UNTERKUNFT & FAHRTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-UNTERKUNFT & FAHRTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-unterkunft",
+        "text": "Unterkunft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fahrgemeinschaft",
+        "text": "Fahrgemeinschaft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrgemeinschaft"
+      },
+      {
+        "anker": "menue-gruppe-kopf-FUHRPARK",
+        "text": "FUHRPARK›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "FUHRPARK"
+      },
+      {
+        "anker": "menue-gruppe-pin-FUHRPARK",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-fzliste",
+        "text": "Fahrzeugliste",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrzeugliste"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PERSONAL & KOSTEN",
+        "text": "PERSONAL & KOSTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PERSONAL & KOSTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-PERSONAL & KOSTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumente",
+        "text": "Dokumente & Scheine",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumente & Scheine"
+      },
+      {
+        "anker": "menue-eintrag-schulungen",
+        "text": "Schulungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Schulungen"
+      },
+      {
+        "anker": "menue-eintrag-bestaetigungen",
+        "text": "Bestätigungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Bestätigungen"
+      },
+      {
+        "anker": "menue-eintrag-psakleidung",
+        "text": "PSA & Kleidung",
+        "klasse": "",
+        "aus": false,
+        "titel": "PSA & Kleidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-VERWALTUNG",
+        "text": "VERWALTUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "VERWALTUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-VERWALTUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lohnauto",
+        "text": "Lohn",
+        "klasse": "",
+        "aus": false,
+        "titel": "automatisch"
+      },
+      {
+        "anker": "menue-eintrag-loehne",
+        "text": "Stundenlöhne",
+        "klasse": "",
+        "aus": false,
+        "titel": "Stundenlöhne"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+        "text": "PROJEKTMANAGEMENT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROJEKTMANAGEMENT"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROJEKTMANAGEMENT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-projekte",
+        "text": "Projekte & Nachträge",
+        "klasse": "",
+        "aus": false,
+        "titel": "Projekte & Nachträge"
+      },
+      {
+        "anker": "menue-gruppe-kopf-QUALITÄT",
+        "text": "QUALITÄT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "QUALITÄT"
+      },
+      {
+        "anker": "menue-gruppe-pin-QUALITÄT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-qmcockpit",
+        "text": "QM-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "QM-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-abweichungen",
+        "text": "Abweichungen & Maßnahmen",
+        "klasse": "on",
+        "aus": false,
+        "titel": "Abweichungen & Maßnahmen"
+      },
+      {
+        "anker": "menue-eintrag-auditmappe",
+        "text": "Audit-Mappe",
+        "klasse": "",
+        "aus": false,
+        "titel": "Audit-Mappe"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROTOKOLL",
+        "text": "PROTOKOLL›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROTOKOLL"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROTOKOLL",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumentation",
+        "text": "Dokumentation",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumentation"
+      },
+      {
+        "anker": "menue-eintrag-verlauf",
+        "text": "Verlauf",
+        "klasse": "",
+        "aus": false,
+        "titel": "wer hat was getan"
+      },
+      {
+        "anker": "menue-gruppe-kopf-TEAM",
+        "text": "TEAM›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "TEAM"
+      },
+      {
+        "anker": "menue-gruppe-pin-TEAM",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-konto",
+        "text": "Mein Konto",
+        "klasse": "",
+        "aus": false,
+        "titel": "Mein Konto"
+      },
+      {
+        "anker": "menue-eintrag-showroom",
+        "text": "Showroom",
+        "klasse": "",
+        "aus": false,
+        "titel": "Showroom"
+      },
+      {
+        "anker": "menue-ordnung-schalter",
+        "text": "☑Nach Nutzung ordnen",
+        "klasse": "side-ordnung-b",
+        "aus": false,
+        "titel": "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit "
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": null,
+        "text": "Standard▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Schriftart"
+      },
+      {
+        "anker": null,
+        "text": "Abmelden",
+        "klasse": "side-out",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "schale-glocke-knopf",
+        "text": "2",
+        "klasse": "nbell has",
+        "aus": false,
+        "titel": "Benachrichtigungen"
+      },
+      {
+        "anker": "schale-suche-oeffnen",
+        "text": "🔎",
+        "klasse": "mbt",
+        "aus": false,
+        "titel": "Suche in der ganzen App"
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "Deutsch▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Sprache / Language"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": "nav.faden-gruppe",
+        "text": "QUALITÄT",
+        "klasse": "nav-faden-teil",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nav.favorit",
+        "text": "☆",
+        "klasse": "nav-faden-stern",
+        "aus": false,
+        "titel": "Zu den Favoriten"
+      },
+      {
+        "anker": "nav.link-kopieren",
+        "text": "🔗Link kopieren",
+        "klasse": "nav-faden-link",
+        "aus": false,
+        "titel": "Link kopieren"
+      },
+      {
+        "anker": null,
+        "text": "Lage öffnen",
+        "klasse": "jd-g jd-g-tun",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nk.filter.offen",
+        "text": "Offen2",
+        "klasse": "nk-f nk-f-an",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nk.filter.wirksamkeit",
+        "text": "Wirksamkeit offen0",
+        "klasse": "nk-f",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nk.filter.nicht_wirksam",
+        "text": "Nicht wirksam0",
+        "klasse": "nk-f",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nk.filter.geschlossen",
+        "text": "Geschlossen0",
+        "klasse": "nk-f",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nk.filter.alle",
+        "text": "Alle2",
+        "klasse": "nk-f",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nk.geste.erfassen",
+        "text": "Abweichung erfassen",
+        "klasse": "nk-btn nk-btn-stark",
+        "aus": false,
+        "titel": "Eine Abweichung in das Register aufnehmen — aus einer Kontro"
+      },
+      {
+        "anker": "nk.geste.bewerten",
+        "text": "Bewerten",
+        "klasse": "nk-btn nk-btn-stark",
+        "aus": false,
+        "titel": "Schwere und Wesentlichkeit im Sinne des Auftraggebers festha"
+      },
+      {
+        "anker": "nk.geste.sofort",
+        "text": "Sofortmaßnahme",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Was wurde sofort getan, um den Zustand zu beenden?"
+      },
+      {
+        "anker": "nk.geste.ursache",
+        "text": "Ursachen festhalten",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Die fünf Warum, geschrieben. Eine Ursachenanalyse ohne Worte"
+      },
+      {
+        "anker": "nk.geste.erklaerung",
+        "text": "Erklärung anfordern",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Eine Person um ihre Erklärung bitten. Das ist keine Sanktion"
+      },
+      {
+        "anker": "nk.geste.massnahme",
+        "text": "Maßnahme hinzufügen",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Eine Korrektur oder Vorbeugung mit verantwortlicher Person u"
+      },
+      {
+        "anker": "nk.geste.schliessen",
+        "text": "Dossier schließen",
+        "klasse": "nk-btn",
+        "aus": true,
+        "titel": "Dein Profil darf in diesem Bereich nicht schreiben: Nichtkon"
+      },
+      {
+        "anker": "nk.geste.korrektur",
+        "text": "Erledigt melden",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Melden, dass diese Maßnahme durchgeführt wurde. Das schließt"
+      },
+      {
+        "anker": "nk.geste.zuruecknehmen",
+        "text": "Zurückziehen",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Diese Maßnahme zurückziehen — mit Grund."
+      },
+      {
+        "anker": "nk.geste.bewerten",
+        "text": "Bewerten",
+        "klasse": "nk-btn nk-btn-stark",
+        "aus": false,
+        "titel": "Schwere und Wesentlichkeit im Sinne des Auftraggebers festha"
+      },
+      {
+        "anker": "nk.geste.sofort",
+        "text": "Sofortmaßnahme",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Was wurde sofort getan, um den Zustand zu beenden?"
+      },
+      {
+        "anker": "nk.geste.ursache",
+        "text": "Ursachen festhalten",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Die fünf Warum, geschrieben. Eine Ursachenanalyse ohne Worte"
+      },
+      {
+        "anker": "nk.geste.erklaerung",
+        "text": "Erklärung anfordern",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Eine Person um ihre Erklärung bitten. Das ist keine Sanktion"
+      },
+      {
+        "anker": "nk.geste.massnahme",
+        "text": "Maßnahme hinzufügen",
+        "klasse": "nk-btn",
+        "aus": false,
+        "titel": "Eine Korrektur oder Vorbeugung mit verantwortlicher Person u"
+      },
+      {
+        "anker": "nk.geste.schliessen",
+        "text": "Dossier schließen",
+        "klasse": "nk-btn",
+        "aus": true,
+        "titel": "Dein Profil darf in diesem Bereich nicht schreiben: Nichtkon"
+      },
+      {
+        "anker": "josan-knopf",
+        "text": "",
+        "klasse": "jd-knopf no-print",
+        "aus": false,
+        "titel": "Dein Assistent für die Qualität · Auf anderen Schirmen warte"
+      }
+    ]
+  },
+  "antr": {
+    "knoepfe": [
+      {
+        "anker": "menue-tutorial",
+        "text": "🎓Tutorial",
+        "klasse": "tut-tor no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "menue-gruppe-kopf-PLANUNG",
+        "text": "PLANUNG232›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PLANUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-PLANUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-plan",
+        "text": "Wochenplan14",
+        "klasse": "",
+        "aus": false,
+        "titel": "Teilweise gemessen — mindestens eine Quelle dieses Moduls ha"
+      },
+      {
+        "anker": "menue-eintrag-quartal",
+        "text": "Wochen-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochen-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-bilanz",
+        "text": "Wochenbilanz",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochenbilanz"
+      },
+      {
+        "anker": "menue-eintrag-postfach",
+        "text": "Baustellen-Postfach177",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-datencenter",
+        "text": "Datencenter",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fuel",
+        "text": "Kraftstoff11",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-material",
+        "text": "Material19",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-ln",
+        "text": "Leistungsnachweise11",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-SMART",
+        "text": "SMART›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "SMART"
+      },
+      {
+        "anker": "menue-gruppe-pin-SMART",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lage",
+        "text": "Lage",
+        "klasse": "",
+        "aus": false,
+        "titel": "Lage"
+      },
+      {
+        "anker": "menue-eintrag-assistent",
+        "text": "Josan-Assistent",
+        "klasse": "",
+        "aus": false,
+        "titel": "Josan-Assistent"
+      },
+      {
+        "anker": "menue-eintrag-entscheidungen",
+        "text": "Entscheidungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-GESCHÄFTSFÜHRUNG",
+        "text": "GESCHÄFTSFÜHRUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "GESCHÄFTSFÜHRUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-GESCHÄFTSFÜHRUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-berichte",
+        "text": "Berichte",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-STEUERUNG",
+        "text": "STEUERUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "STEUERUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-STEUERUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-monat",
+        "text": "Monat & Statistik",
+        "klasse": "",
+        "aus": false,
+        "titel": "Monat & Statistik"
+      },
+      {
+        "anker": "menue-gruppe-kopf-KOMMUNIKATION",
+        "text": "KOMMUNIKATION14›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "KOMMUNIKATION"
+      },
+      {
+        "anker": "menue-gruppe-pin-KOMMUNIKATION",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-durchfuehrung",
+        "text": "Durchführung",
+        "klasse": "",
+        "aus": false,
+        "titel": "Durchführung"
+      },
+      {
+        "anker": "menue-eintrag-msgs",
+        "text": "Mitteilungen1",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-antr",
+        "text": "Anträge13",
+        "klasse": "on",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-abwesenheiten",
+        "text": "Abwesenheiten",
+        "klasse": "",
+        "aus": false,
+        "titel": "Abwesenheiten"
+      },
+      {
+        "anker": "menue-gruppe-kopf-MEINE AUFGABEN",
+        "text": "MEINE AUFGABEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "MEINE AUFGABEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-MEINE AUFGABEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-todos",
+        "text": "Meine Aufgaben",
+        "klasse": "",
+        "aus": false,
+        "titel": "Meine Aufgaben"
+      },
+      {
+        "anker": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+        "text": "UNTERKUNFT & FAHRTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "UNTERKUNFT & FAHRTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-UNTERKUNFT & FAHRTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-unterkunft",
+        "text": "Unterkunft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fahrgemeinschaft",
+        "text": "Fahrgemeinschaft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrgemeinschaft"
+      },
+      {
+        "anker": "menue-gruppe-kopf-FUHRPARK",
+        "text": "FUHRPARK›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "FUHRPARK"
+      },
+      {
+        "anker": "menue-gruppe-pin-FUHRPARK",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-fzliste",
+        "text": "Fahrzeugliste",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrzeugliste"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PERSONAL & KOSTEN",
+        "text": "PERSONAL & KOSTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PERSONAL & KOSTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-PERSONAL & KOSTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumente",
+        "text": "Dokumente & Scheine",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumente & Scheine"
+      },
+      {
+        "anker": "menue-eintrag-schulungen",
+        "text": "Schulungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Schulungen"
+      },
+      {
+        "anker": "menue-eintrag-bestaetigungen",
+        "text": "Bestätigungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Bestätigungen"
+      },
+      {
+        "anker": "menue-eintrag-psakleidung",
+        "text": "PSA & Kleidung",
+        "klasse": "",
+        "aus": false,
+        "titel": "PSA & Kleidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-VERWALTUNG",
+        "text": "VERWALTUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "VERWALTUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-VERWALTUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lohnauto",
+        "text": "Lohn",
+        "klasse": "",
+        "aus": false,
+        "titel": "automatisch"
+      },
+      {
+        "anker": "menue-eintrag-loehne",
+        "text": "Stundenlöhne",
+        "klasse": "",
+        "aus": false,
+        "titel": "Stundenlöhne"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+        "text": "PROJEKTMANAGEMENT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROJEKTMANAGEMENT"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROJEKTMANAGEMENT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-projekte",
+        "text": "Projekte & Nachträge",
+        "klasse": "",
+        "aus": false,
+        "titel": "Projekte & Nachträge"
+      },
+      {
+        "anker": "menue-gruppe-kopf-QUALITÄT",
+        "text": "QUALITÄT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "QUALITÄT"
+      },
+      {
+        "anker": "menue-gruppe-pin-QUALITÄT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-qmcockpit",
+        "text": "QM-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "QM-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-abweichungen",
+        "text": "Abweichungen & Maßnahmen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Abweichungen & Maßnahmen"
+      },
+      {
+        "anker": "menue-eintrag-auditmappe",
+        "text": "Audit-Mappe",
+        "klasse": "",
+        "aus": false,
+        "titel": "Audit-Mappe"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROTOKOLL",
+        "text": "PROTOKOLL›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROTOKOLL"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROTOKOLL",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumentation",
+        "text": "Dokumentation",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumentation"
+      },
+      {
+        "anker": "menue-eintrag-verlauf",
+        "text": "Verlauf",
+        "klasse": "",
+        "aus": false,
+        "titel": "wer hat was getan"
+      },
+      {
+        "anker": "menue-gruppe-kopf-TEAM",
+        "text": "TEAM›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "TEAM"
+      },
+      {
+        "anker": "menue-gruppe-pin-TEAM",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-konto",
+        "text": "Mein Konto",
+        "klasse": "",
+        "aus": false,
+        "titel": "Mein Konto"
+      },
+      {
+        "anker": "menue-eintrag-showroom",
+        "text": "Showroom",
+        "klasse": "",
+        "aus": false,
+        "titel": "Showroom"
+      },
+      {
+        "anker": "menue-ordnung-schalter",
+        "text": "☑Nach Nutzung ordnen",
+        "klasse": "side-ordnung-b",
+        "aus": false,
+        "titel": "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit "
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": null,
+        "text": "Standard▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Schriftart"
+      },
+      {
+        "anker": null,
+        "text": "Abmelden",
+        "klasse": "side-out",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "schale-glocke-knopf",
+        "text": "2",
+        "klasse": "nbell has",
+        "aus": false,
+        "titel": "Benachrichtigungen"
+      },
+      {
+        "anker": "schale-suche-oeffnen",
+        "text": "🔎",
+        "klasse": "mbt",
+        "aus": false,
+        "titel": "Suche in der ganzen App"
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "Deutsch▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Sprache / Language"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": "nav.faden-gruppe",
+        "text": "KOMMUNIKATION",
+        "klasse": "nav-faden-teil",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nav.favorit",
+        "text": "☆",
+        "klasse": "nav-faden-stern",
+        "aus": false,
+        "titel": "Zu den Favoriten"
+      },
+      {
+        "anker": "nav.link-kopieren",
+        "text": "🔗Link kopieren",
+        "klasse": "nav-faden-link",
+        "aus": false,
+        "titel": "Link kopieren"
+      },
+      {
+        "anker": null,
+        "text": "Lage öffnen",
+        "klasse": "jd-g jd-g-tun",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "☎ Abwesenheit erfassen",
+        "klasse": "btn-ghost",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "📎 AU-Bescheinigung herunterladen (be2609-au-bes",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "📎 AU-Bescheinigung herunterladen (au.png)",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "josan-knopf",
+        "text": "",
+        "klasse": "jd-knopf no-print",
+        "aus": false,
+        "titel": "Dein Assistent für die Qualität · Auf anderen Schirmen warte"
+      }
+    ],
+    "zeilen": [
+      "🎓",
+      "Tutorial",
+      "PLANUNG",
+      "232",
+      "›",
+      "▾",
+      "Wochenplan",
+      "14",
+      "Wochen-Übersicht",
+      "Wochenbilanz",
+      "Baustellen-Postfach",
+      "177",
+      "Datencenter",
+      "Kraftstoff",
+      "11",
+      "Material",
+      "19",
+      "Leistungsnachweise",
+      "11",
+      "SMART",
+      "›",
+      "▾",
+      "Lage",
+      "Josan-Assistent",
+      "Entscheidungen",
+      "GESCHÄFTSFÜHRUNG",
+      "›",
+      "▾",
+      "Berichte",
+      "STEUERUNG"
+    ]
+  },
+  "fuel": {
+    "knoepfe": [
+      {
+        "anker": "menue-tutorial",
+        "text": "🎓Tutorial",
+        "klasse": "tut-tor no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "menue-gruppe-kopf-PLANUNG",
+        "text": "PLANUNG232›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PLANUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-PLANUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-plan",
+        "text": "Wochenplan14",
+        "klasse": "",
+        "aus": false,
+        "titel": "Teilweise gemessen — mindestens eine Quelle dieses Moduls ha"
+      },
+      {
+        "anker": "menue-eintrag-quartal",
+        "text": "Wochen-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochen-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-bilanz",
+        "text": "Wochenbilanz",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochenbilanz"
+      },
+      {
+        "anker": "menue-eintrag-postfach",
+        "text": "Baustellen-Postfach177",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-datencenter",
+        "text": "Datencenter",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fuel",
+        "text": "Kraftstoff11",
+        "klasse": "on",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-material",
+        "text": "Material19",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-ln",
+        "text": "Leistungsnachweise11",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-SMART",
+        "text": "SMART›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "SMART"
+      },
+      {
+        "anker": "menue-gruppe-pin-SMART",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lage",
+        "text": "Lage",
+        "klasse": "",
+        "aus": false,
+        "titel": "Lage"
+      },
+      {
+        "anker": "menue-eintrag-assistent",
+        "text": "Josan-Assistent",
+        "klasse": "",
+        "aus": false,
+        "titel": "Josan-Assistent"
+      },
+      {
+        "anker": "menue-eintrag-entscheidungen",
+        "text": "Entscheidungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-GESCHÄFTSFÜHRUNG",
+        "text": "GESCHÄFTSFÜHRUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "GESCHÄFTSFÜHRUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-GESCHÄFTSFÜHRUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-berichte",
+        "text": "Berichte",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-STEUERUNG",
+        "text": "STEUERUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "STEUERUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-STEUERUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-monat",
+        "text": "Monat & Statistik",
+        "klasse": "",
+        "aus": false,
+        "titel": "Monat & Statistik"
+      },
+      {
+        "anker": "menue-gruppe-kopf-KOMMUNIKATION",
+        "text": "KOMMUNIKATION14›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "KOMMUNIKATION"
+      },
+      {
+        "anker": "menue-gruppe-pin-KOMMUNIKATION",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-durchfuehrung",
+        "text": "Durchführung",
+        "klasse": "",
+        "aus": false,
+        "titel": "Durchführung"
+      },
+      {
+        "anker": "menue-eintrag-msgs",
+        "text": "Mitteilungen1",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-antr",
+        "text": "Anträge13",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-abwesenheiten",
+        "text": "Abwesenheiten",
+        "klasse": "",
+        "aus": false,
+        "titel": "Abwesenheiten"
+      },
+      {
+        "anker": "menue-gruppe-kopf-MEINE AUFGABEN",
+        "text": "MEINE AUFGABEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "MEINE AUFGABEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-MEINE AUFGABEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-todos",
+        "text": "Meine Aufgaben",
+        "klasse": "",
+        "aus": false,
+        "titel": "Meine Aufgaben"
+      },
+      {
+        "anker": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+        "text": "UNTERKUNFT & FAHRTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "UNTERKUNFT & FAHRTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-UNTERKUNFT & FAHRTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-unterkunft",
+        "text": "Unterkunft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fahrgemeinschaft",
+        "text": "Fahrgemeinschaft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrgemeinschaft"
+      },
+      {
+        "anker": "menue-gruppe-kopf-FUHRPARK",
+        "text": "FUHRPARK›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "FUHRPARK"
+      },
+      {
+        "anker": "menue-gruppe-pin-FUHRPARK",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-fzliste",
+        "text": "Fahrzeugliste",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrzeugliste"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PERSONAL & KOSTEN",
+        "text": "PERSONAL & KOSTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PERSONAL & KOSTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-PERSONAL & KOSTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumente",
+        "text": "Dokumente & Scheine",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumente & Scheine"
+      },
+      {
+        "anker": "menue-eintrag-schulungen",
+        "text": "Schulungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Schulungen"
+      },
+      {
+        "anker": "menue-eintrag-bestaetigungen",
+        "text": "Bestätigungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Bestätigungen"
+      },
+      {
+        "anker": "menue-eintrag-psakleidung",
+        "text": "PSA & Kleidung",
+        "klasse": "",
+        "aus": false,
+        "titel": "PSA & Kleidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-VERWALTUNG",
+        "text": "VERWALTUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "VERWALTUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-VERWALTUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lohnauto",
+        "text": "Lohn",
+        "klasse": "",
+        "aus": false,
+        "titel": "automatisch"
+      },
+      {
+        "anker": "menue-eintrag-loehne",
+        "text": "Stundenlöhne",
+        "klasse": "",
+        "aus": false,
+        "titel": "Stundenlöhne"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+        "text": "PROJEKTMANAGEMENT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROJEKTMANAGEMENT"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROJEKTMANAGEMENT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-projekte",
+        "text": "Projekte & Nachträge",
+        "klasse": "",
+        "aus": false,
+        "titel": "Projekte & Nachträge"
+      },
+      {
+        "anker": "menue-gruppe-kopf-QUALITÄT",
+        "text": "QUALITÄT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "QUALITÄT"
+      },
+      {
+        "anker": "menue-gruppe-pin-QUALITÄT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-qmcockpit",
+        "text": "QM-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "QM-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-abweichungen",
+        "text": "Abweichungen & Maßnahmen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Abweichungen & Maßnahmen"
+      },
+      {
+        "anker": "menue-eintrag-auditmappe",
+        "text": "Audit-Mappe",
+        "klasse": "",
+        "aus": false,
+        "titel": "Audit-Mappe"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROTOKOLL",
+        "text": "PROTOKOLL›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROTOKOLL"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROTOKOLL",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumentation",
+        "text": "Dokumentation",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumentation"
+      },
+      {
+        "anker": "menue-eintrag-verlauf",
+        "text": "Verlauf",
+        "klasse": "",
+        "aus": false,
+        "titel": "wer hat was getan"
+      },
+      {
+        "anker": "menue-gruppe-kopf-TEAM",
+        "text": "TEAM›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "TEAM"
+      },
+      {
+        "anker": "menue-gruppe-pin-TEAM",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-konto",
+        "text": "Mein Konto",
+        "klasse": "",
+        "aus": false,
+        "titel": "Mein Konto"
+      },
+      {
+        "anker": "menue-eintrag-showroom",
+        "text": "Showroom",
+        "klasse": "",
+        "aus": false,
+        "titel": "Showroom"
+      },
+      {
+        "anker": "menue-ordnung-schalter",
+        "text": "☑Nach Nutzung ordnen",
+        "klasse": "side-ordnung-b",
+        "aus": false,
+        "titel": "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit "
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": null,
+        "text": "Standard▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Schriftart"
+      },
+      {
+        "anker": null,
+        "text": "Abmelden",
+        "klasse": "side-out",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "‹",
+        "klasse": "",
+        "aus": false,
+        "titel": "Vorherige Woche"
+      },
+      {
+        "anker": null,
+        "text": "KW 43 · 19.10-25.10.26▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Woche wählen"
+      },
+      {
+        "anker": null,
+        "text": "›",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nächste Woche"
+      },
+      {
+        "anker": "schale-glocke-knopf",
+        "text": "2",
+        "klasse": "nbell has",
+        "aus": false,
+        "titel": "Benachrichtigungen"
+      },
+      {
+        "anker": "schale-suche-oeffnen",
+        "text": "🔎",
+        "klasse": "mbt",
+        "aus": false,
+        "titel": "Suche in der ganzen App"
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "Deutsch▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Sprache / Language"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": "nav.faden-gruppe",
+        "text": "PLANUNG",
+        "klasse": "nav-faden-teil",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nav.faden-schirm",
+        "text": "Kraftstoff",
+        "klasse": "nav-faden-teil",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nav.favorit",
+        "text": "☆",
+        "klasse": "nav-faden-stern",
+        "aus": false,
+        "titel": "Zu den Favoriten"
+      },
+      {
+        "anker": "nav.link-kopieren",
+        "text": "🔗Link kopieren",
+        "klasse": "nav-faden-link",
+        "aus": false,
+        "titel": "Link kopieren"
+      },
+      {
+        "anker": "josan-warum",
+        "text": "Warum?",
+        "klasse": "jd-g",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "josan-erledigen",
+        "text": "Erledigen",
+        "klasse": "jd-g jd-g-tun",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "josan-spaeter",
+        "text": "Später",
+        "klasse": "jd-g",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "josan-warum",
+        "text": "Warum?",
+        "klasse": "jd-g",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "josan-erledigen",
+        "text": "Erledigen",
+        "klasse": "jd-g jd-g-tun",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "josan-spaeter",
+        "text": "Später",
+        "klasse": "jd-g",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.leitstand",
+        "text": "⛽ Leitstand (Anfragen & Belege)",
+        "klasse": "on",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "📊 Auswertung (Wochen-Tabelle)",
+        "klasse": "",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "→ Belege & Konten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.reiter-anfragen",
+        "text": "⛽ Anfragen9",
+        "klasse": "on",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.reiter-belege",
+        "text": "🧾 Belege & Konten4",
+        "klasse": "",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.reiter-rueck",
+        "text": "↩ Rückzahlungen",
+        "klasse": "",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.reiter-verbrauch",
+        "text": "📈 Verbrauch",
+        "klasse": "",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "Σ Bericht",
+        "klasse": "",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.reiter-einstellungen",
+        "text": "⚙ Einstellungen",
+        "klasse": "",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.anfrage.nachfassen",
+        "text": "🔔 Nachfassen",
+        "klasse": "btn-ghost sm no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.anfrage.nachfassen",
+        "text": "🔔 Nachfassen",
+        "klasse": "btn-ghost sm no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.anfrage.nachfassen",
+        "text": "🔔 Nachfassen",
+        "klasse": "btn-ghost sm no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.anfrage.nachfassen",
+        "text": "🔔 Nachfassen",
+        "klasse": "btn-ghost sm no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.anfrage.nachfassen",
+        "text": "🔔 Nachfassen",
+        "klasse": "btn-ghost sm no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "📎 be2609-ks1-R-beleg-1790315314799.png ▾",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.anfrage.nachfassen",
+        "text": "🔔 Nachfassen",
+        "klasse": "btn-ghost sm no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "📎 be2609-ks1-V-beleg-1790315342637.png ▾",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.anfrage.nachfassen",
+        "text": "🔔 Nachfassen",
+        "klasse": "btn-ghost sm no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "📎 be2609-ks1-GA-beleg-1790315377252.png ▾",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.anfrage.nachfassen",
+        "text": "🔔 Nachfassen",
+        "klasse": "btn-ghost sm no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "📎 be2609-ks1-GR-beleg-1790315400619.png ▾",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "kraftstoff.anfrage.nachfassen",
+        "text": "🔔 Nachfassen",
+        "klasse": "btn-ghost sm no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "📎 be2609-ks1-A-beleg-1790315289843.png ▾",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "josan-knopf",
+        "text": "2",
+        "klasse": "jd-knopf no-print",
+        "aus": false,
+        "titel": "Dein Assistent für die Qualität · Auf anderen Schirmen warte"
+      }
+    ],
+    "zeilen": [
+      "🎓",
+      "Tutorial",
+      "PLANUNG",
+      "232",
+      "›",
+      "▾",
+      "Wochenplan",
+      "14",
+      "Wochen-Übersicht",
+      "Wochenbilanz",
+      "Baustellen-Postfach",
+      "177",
+      "Datencenter",
+      "Kraftstoff",
+      "11",
+      "Material",
+      "19",
+      "Leistungsnachweise",
+      "11",
+      "SMART",
+      "›",
+      "▾",
+      "Lage",
+      "Josan-Assistent",
+      "Entscheidungen",
+      "GESCHÄFTSFÜHRUNG",
+      "›",
+      "▾",
+      "Berichte",
+      "STEUERUNG",
+      "›",
+      "▾",
+      "Monat & Statistik",
+      "KOMMUNIKATION",
+      "14",
+      "›",
+      "▾",
+      "Durchführung",
+      "Mitteilungen",
+      "1"
+    ],
+    "reiter": {
+      "kraftstoff.reiter-anfragen": {
+        "da": true,
+        "zeilen": [
+          "🎓",
+          "Tutorial",
+          "PLANUNG",
+          "232",
+          "›",
+          "▾",
+          "Wochenplan",
+          "14",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "177",
+          "Datencenter",
+          "Kraftstoff",
+          "11",
+          "Material",
+          "19",
+          "Leistungsnachweise",
+          "11",
+          "SMART",
+          "›",
+          "▾",
+          "Lage",
+          "Josan-Assistent",
+          "Entscheidungen"
+        ],
+        "knoepfe": [
+          {
+            "anker": "kraftstoff.leitstand",
+            "text": "⛽ Leitstand (Anfragen & Belege)",
+            "klasse": "on",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-anfragen",
+            "text": "⛽ Anfragen9",
+            "klasse": "on",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-belege",
+            "text": "🧾 Belege & Konten4",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-rueck",
+            "text": "↩ Rückzahlungen",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-verbrauch",
+            "text": "📈 Verbrauch",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-einstellungen",
+            "text": "⚙ Einstellungen",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.anfrage.nachfassen",
+            "text": "🔔 Nachfassen",
+            "klasse": "btn-ghost sm no-print",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.anfrage.nachfassen",
+            "text": "🔔 Nachfassen",
+            "klasse": "btn-ghost sm no-print",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.anfrage.nachfassen",
+            "text": "🔔 Nachfassen",
+            "klasse": "btn-ghost sm no-print",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.anfrage.nachfassen",
+            "text": "🔔 Nachfassen",
+            "klasse": "btn-ghost sm no-print",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.anfrage.nachfassen",
+            "text": "🔔 Nachfassen",
+            "klasse": "btn-ghost sm no-print",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.anfrage.nachfassen",
+            "text": "🔔 Nachfassen",
+            "klasse": "btn-ghost sm no-print",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.anfrage.nachfassen",
+            "text": "🔔 Nachfassen",
+            "klasse": "btn-ghost sm no-print",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.anfrage.nachfassen",
+            "text": "🔔 Nachfassen",
+            "klasse": "btn-ghost sm no-print",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.anfrage.nachfassen",
+            "text": "🔔 Nachfassen",
+            "klasse": "btn-ghost sm no-print",
+            "aus": false,
+            "titel": null
+          }
+        ],
+        "refus": null
+      },
+      "kraftstoff.reiter-belege": {
+        "da": true,
+        "zeilen": [
+          "🎓",
+          "Tutorial",
+          "PLANUNG",
+          "232",
+          "›",
+          "▾",
+          "Wochenplan",
+          "14",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "177",
+          "Datencenter",
+          "Kraftstoff",
+          "11",
+          "Material",
+          "19",
+          "Leistungsnachweise",
+          "11",
+          "SMART",
+          "›",
+          "▾",
+          "Lage",
+          "Josan-Assistent",
+          "Entscheidungen"
+        ],
+        "knoepfe": [
+          {
+            "anker": "kraftstoff.leitstand",
+            "text": "⛽ Leitstand (Anfragen & Belege)",
+            "klasse": "on",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-anfragen",
+            "text": "⛽ Anfragen9",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-belege",
+            "text": "🧾 Belege & Konten4",
+            "klasse": "on",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-rueck",
+            "text": "↩ Rückzahlungen",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-verbrauch",
+            "text": "📈 Verbrauch",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-einstellungen",
+            "text": "⚙ Einstellungen",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.beleg-erinnern",
+            "text": "🔔 Erinnern",
+            "klasse": "btn-ghost sm",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.beleg-erinnern",
+            "text": "🔔 Erinnern",
+            "klasse": "btn-ghost sm",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.beleg-erinnern",
+            "text": "🔔 Erinnern",
+            "klasse": "btn-ghost sm",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.beleg-uebernehmen",
+            "text": "✓ Eingabe behalten (0,00 €)",
+            "klasse": "bst-ok",
+            "aus": true,
+            "titel": "Keine Berechtigung"
+          }
+        ],
+        "refus": null
+      },
+      "kraftstoff.reiter-einstellungen": {
+        "da": true,
+        "zeilen": [
+          "🎓",
+          "Tutorial",
+          "PLANUNG",
+          "232",
+          "›",
+          "▾",
+          "Wochenplan",
+          "14",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "177",
+          "Datencenter",
+          "Kraftstoff",
+          "11",
+          "Material",
+          "19",
+          "Leistungsnachweise",
+          "11",
+          "SMART",
+          "›",
+          "▾",
+          "Lage",
+          "Josan-Assistent",
+          "Entscheidungen"
+        ],
+        "knoepfe": [
+          {
+            "anker": "kraftstoff.leitstand",
+            "text": "⛽ Leitstand (Anfragen & Belege)",
+            "klasse": "on",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-anfragen",
+            "text": "⛽ Anfragen9",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-belege",
+            "text": "🧾 Belege & Konten4",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-rueck",
+            "text": "↩ Rückzahlungen",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-verbrauch",
+            "text": "📈 Verbrauch",
+            "klasse": "",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.reiter-einstellungen",
+            "text": "⚙ Einstellungen",
+            "klasse": "on",
+            "aus": false,
+            "titel": null
+          },
+          {
+            "anker": "kraftstoff.einstellungen-toleranz-speichern",
+            "text": "Speichern",
+            "klasse": "btn-ghost sm",
+            "aus": true,
+            "titel": "Keine Berechtigung"
+          },
+          {
+            "anker": "kraftstoff.einstellungen-weg-toleranz-speichern",
+            "text": "Speichern",
+            "klasse": "btn-ghost sm",
+            "aus": true,
+            "titel": "Keine Berechtigung"
+          }
+        ],
+        "refus": null
+      }
+    }
+  },
+  "projekte": {
+    "knoepfe": [
+      {
+        "anker": "menue-tutorial",
+        "text": "🎓Tutorial",
+        "klasse": "tut-tor no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "menue-gruppe-kopf-PLANUNG",
+        "text": "PLANUNG232›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PLANUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-PLANUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-plan",
+        "text": "Wochenplan14",
+        "klasse": "",
+        "aus": false,
+        "titel": "Teilweise gemessen — mindestens eine Quelle dieses Moduls ha"
+      },
+      {
+        "anker": "menue-eintrag-quartal",
+        "text": "Wochen-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochen-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-bilanz",
+        "text": "Wochenbilanz",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochenbilanz"
+      },
+      {
+        "anker": "menue-eintrag-postfach",
+        "text": "Baustellen-Postfach177",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-datencenter",
+        "text": "Datencenter",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fuel",
+        "text": "Kraftstoff11",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-material",
+        "text": "Material19",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-ln",
+        "text": "Leistungsnachweise11",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-SMART",
+        "text": "SMART›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "SMART"
+      },
+      {
+        "anker": "menue-gruppe-pin-SMART",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lage",
+        "text": "Lage",
+        "klasse": "",
+        "aus": false,
+        "titel": "Lage"
+      },
+      {
+        "anker": "menue-eintrag-assistent",
+        "text": "Josan-Assistent",
+        "klasse": "",
+        "aus": false,
+        "titel": "Josan-Assistent"
+      },
+      {
+        "anker": "menue-eintrag-entscheidungen",
+        "text": "Entscheidungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-GESCHÄFTSFÜHRUNG",
+        "text": "GESCHÄFTSFÜHRUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "GESCHÄFTSFÜHRUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-GESCHÄFTSFÜHRUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-berichte",
+        "text": "Berichte",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-STEUERUNG",
+        "text": "STEUERUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "STEUERUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-STEUERUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-monat",
+        "text": "Monat & Statistik",
+        "klasse": "",
+        "aus": false,
+        "titel": "Monat & Statistik"
+      },
+      {
+        "anker": "menue-gruppe-kopf-KOMMUNIKATION",
+        "text": "KOMMUNIKATION14›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "KOMMUNIKATION"
+      },
+      {
+        "anker": "menue-gruppe-pin-KOMMUNIKATION",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-durchfuehrung",
+        "text": "Durchführung",
+        "klasse": "",
+        "aus": false,
+        "titel": "Durchführung"
+      },
+      {
+        "anker": "menue-eintrag-msgs",
+        "text": "Mitteilungen1",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-antr",
+        "text": "Anträge13",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-abwesenheiten",
+        "text": "Abwesenheiten",
+        "klasse": "",
+        "aus": false,
+        "titel": "Abwesenheiten"
+      },
+      {
+        "anker": "menue-gruppe-kopf-MEINE AUFGABEN",
+        "text": "MEINE AUFGABEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "MEINE AUFGABEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-MEINE AUFGABEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-todos",
+        "text": "Meine Aufgaben",
+        "klasse": "",
+        "aus": false,
+        "titel": "Meine Aufgaben"
+      },
+      {
+        "anker": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+        "text": "UNTERKUNFT & FAHRTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "UNTERKUNFT & FAHRTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-UNTERKUNFT & FAHRTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-unterkunft",
+        "text": "Unterkunft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fahrgemeinschaft",
+        "text": "Fahrgemeinschaft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrgemeinschaft"
+      },
+      {
+        "anker": "menue-gruppe-kopf-FUHRPARK",
+        "text": "FUHRPARK›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "FUHRPARK"
+      },
+      {
+        "anker": "menue-gruppe-pin-FUHRPARK",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-fzliste",
+        "text": "Fahrzeugliste",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrzeugliste"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PERSONAL & KOSTEN",
+        "text": "PERSONAL & KOSTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PERSONAL & KOSTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-PERSONAL & KOSTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumente",
+        "text": "Dokumente & Scheine",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumente & Scheine"
+      },
+      {
+        "anker": "menue-eintrag-schulungen",
+        "text": "Schulungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Schulungen"
+      },
+      {
+        "anker": "menue-eintrag-bestaetigungen",
+        "text": "Bestätigungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Bestätigungen"
+      },
+      {
+        "anker": "menue-eintrag-psakleidung",
+        "text": "PSA & Kleidung",
+        "klasse": "",
+        "aus": false,
+        "titel": "PSA & Kleidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-VERWALTUNG",
+        "text": "VERWALTUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "VERWALTUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-VERWALTUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lohnauto",
+        "text": "Lohn",
+        "klasse": "",
+        "aus": false,
+        "titel": "automatisch"
+      },
+      {
+        "anker": "menue-eintrag-loehne",
+        "text": "Stundenlöhne",
+        "klasse": "",
+        "aus": false,
+        "titel": "Stundenlöhne"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+        "text": "PROJEKTMANAGEMENT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROJEKTMANAGEMENT"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROJEKTMANAGEMENT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-projekte",
+        "text": "Projekte & Nachträge",
+        "klasse": "on",
+        "aus": false,
+        "titel": "Projekte & Nachträge"
+      },
+      {
+        "anker": "menue-gruppe-kopf-QUALITÄT",
+        "text": "QUALITÄT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "QUALITÄT"
+      },
+      {
+        "anker": "menue-gruppe-pin-QUALITÄT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-qmcockpit",
+        "text": "QM-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "QM-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-abweichungen",
+        "text": "Abweichungen & Maßnahmen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Abweichungen & Maßnahmen"
+      },
+      {
+        "anker": "menue-eintrag-auditmappe",
+        "text": "Audit-Mappe",
+        "klasse": "",
+        "aus": false,
+        "titel": "Audit-Mappe"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROTOKOLL",
+        "text": "PROTOKOLL›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROTOKOLL"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROTOKOLL",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumentation",
+        "text": "Dokumentation",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumentation"
+      },
+      {
+        "anker": "menue-eintrag-verlauf",
+        "text": "Verlauf",
+        "klasse": "",
+        "aus": false,
+        "titel": "wer hat was getan"
+      },
+      {
+        "anker": "menue-gruppe-kopf-TEAM",
+        "text": "TEAM›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "TEAM"
+      },
+      {
+        "anker": "menue-gruppe-pin-TEAM",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-konto",
+        "text": "Mein Konto",
+        "klasse": "",
+        "aus": false,
+        "titel": "Mein Konto"
+      },
+      {
+        "anker": "menue-eintrag-showroom",
+        "text": "Showroom",
+        "klasse": "",
+        "aus": false,
+        "titel": "Showroom"
+      },
+      {
+        "anker": "menue-ordnung-schalter",
+        "text": "☑Nach Nutzung ordnen",
+        "klasse": "side-ordnung-b",
+        "aus": false,
+        "titel": "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit "
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": null,
+        "text": "Standard▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Schriftart"
+      },
+      {
+        "anker": null,
+        "text": "Abmelden",
+        "klasse": "side-out",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "schale-glocke-knopf",
+        "text": "2",
+        "klasse": "nbell has",
+        "aus": false,
+        "titel": "Benachrichtigungen"
+      },
+      {
+        "anker": "schale-suche-oeffnen",
+        "text": "🔎",
+        "klasse": "mbt",
+        "aus": false,
+        "titel": "Suche in der ganzen App"
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "Deutsch▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Sprache / Language"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": "nav.faden-gruppe",
+        "text": "PROJEKTMANAGEMENT",
+        "klasse": "nav-faden-teil",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nav.favorit",
+        "text": "☆",
+        "klasse": "nav-faden-stern",
+        "aus": false,
+        "titel": "Zu den Favoriten"
+      },
+      {
+        "anker": "nav.link-kopieren",
+        "text": "🔗Link kopieren",
+        "klasse": "nav-faden-link",
+        "aus": false,
+        "titel": "Link kopieren"
+      },
+      {
+        "anker": null,
+        "text": "Lage öffnen",
+        "klasse": "jd-g jd-g-tun",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ — ohne Kunde — · 1 Baustelle(n) · 1 Schichten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ Arge Stölting · 1 Baustelle(n) · 12 Schichten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ AVG Karlsruhe · 1 Baustelle(n) · 35 Schichten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ DB InfraGO · RB Mitte · 1 Baustelle(n) · 42 Sc",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ DB InfraGO · RB Süd · 1 Baustelle(n) · 35 Schi",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ DB InfraGO · RB Südwest · 2 Baustelle(n) · 60 ",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ Fwd · 1 Baustelle(n) · 7 Schichten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ FWD · 1 Baustelle(n) · 29 Schichten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ HEAG mobilo · 1 Baustelle(n) · 26 Schichten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ Infrago · 11 Baustelle(n) · 79 Schichten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ Projekt · 1 Baustelle(n) · 33 Schichten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ Saarbahn GmbH · 1 Baustelle(n) · 36 Schichten",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "▸ U310 Musterkunde FWD · 2 Baustelle(n) · 6 Schi",
+        "klasse": "linkbtn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "josan-knopf",
+        "text": "",
+        "klasse": "jd-knopf no-print",
+        "aus": false,
+        "titel": "Dein Assistent für die Qualität · Auf anderen Schirmen warte"
+      }
+    ],
+    "zeilen": [
+      "🎓",
+      "Tutorial",
+      "PLANUNG",
+      "232",
+      "›",
+      "▾",
+      "Wochenplan",
+      "14",
+      "Wochen-Übersicht",
+      "Wochenbilanz",
+      "Baustellen-Postfach",
+      "177",
+      "Datencenter",
+      "Kraftstoff",
+      "11",
+      "Material",
+      "19",
+      "Leistungsnachweise",
+      "11",
+      "SMART",
+      "›",
+      "▾",
+      "Lage",
+      "Josan-Assistent",
+      "Entscheidungen",
+      "GESCHÄFTSFÜHRUNG",
+      "›",
+      "▾",
+      "Berichte",
+      "STEUERUNG"
+    ]
+  },
+  "checkliste": {
+    "erreicht": false,
+    "grund": "la fiche du projet ouverte sous QM n'offre aucun bouton « Checkliste »",
+    "nach_klick": {
+      "zeilen": [
+        "🎓",
+        "Tutorial",
+        "PLANUNG",
+        "232",
+        "›",
+        "▾",
+        "Wochenplan",
+        "14",
+        "Wochen-Übersicht",
+        "Wochenbilanz",
+        "Baustellen-Postfach",
+        "177",
+        "Datencenter",
+        "Kraftstoff",
+        "11",
+        "Material",
+        "19",
+        "Leistungsnachweise",
+        "11",
+        "SMART",
+        "›",
+        "▾",
+        "Lage",
+        "Josan-Assistent",
+        "Entscheidungen",
+        "GESCHÄFTSFÜHRUNG",
+        "›",
+        "▾",
+        "Berichte",
+        "STEUERUNG",
+        "›",
+        "▾",
+        "Monat & Statistik",
+        "KOMMUNIKATION",
+        "14"
+      ],
+      "knoepfe": [
+        {
+          "anker": "menue-tutorial",
+          "text": "🎓Tutorial",
+          "klasse": "tut-tor no-print",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": "menue-gruppe-kopf-PLANUNG",
+          "text": "PLANUNG232›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "PLANUNG"
+        },
+        {
+          "anker": "menue-gruppe-pin-PLANUNG",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-plan",
+          "text": "Wochenplan14",
+          "klasse": "",
+          "aus": false,
+          "titel": "Teilweise gemessen — mindestens eine Quelle dieses Moduls ha"
+        },
+        {
+          "anker": "menue-eintrag-quartal",
+          "text": "Wochen-Übersicht",
+          "klasse": "",
+          "aus": false,
+          "titel": "Wochen-Übersicht"
+        },
+        {
+          "anker": "menue-eintrag-bilanz",
+          "text": "Wochenbilanz",
+          "klasse": "",
+          "aus": false,
+          "titel": "Wochenbilanz"
+        },
+        {
+          "anker": "menue-eintrag-postfach",
+          "text": "Baustellen-Postfach177",
+          "klasse": "",
+          "aus": false,
+          "titel": "Wartet auf eine Entscheidung"
+        },
+        {
+          "anker": "menue-eintrag-datencenter",
+          "text": "Datencenter",
+          "klasse": "",
+          "aus": false,
+          "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+        },
+        {
+          "anker": "menue-eintrag-fuel",
+          "text": "Kraftstoff11",
+          "klasse": "",
+          "aus": false,
+          "titel": "Wartet auf eine Entscheidung"
+        },
+        {
+          "anker": "menue-eintrag-material",
+          "text": "Material19",
+          "klasse": "",
+          "aus": false,
+          "titel": "Wartet auf eine Entscheidung"
+        },
+        {
+          "anker": "menue-eintrag-ln",
+          "text": "Leistungsnachweise11",
+          "klasse": "",
+          "aus": false,
+          "titel": "Wartet auf eine Entscheidung"
+        },
+        {
+          "anker": "menue-gruppe-kopf-SMART",
+          "text": "SMART›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "SMART"
+        },
+        {
+          "anker": "menue-gruppe-pin-SMART",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-lage",
+          "text": "Lage",
+          "klasse": "",
+          "aus": false,
+          "titel": "Lage"
+        },
+        {
+          "anker": "menue-eintrag-assistent",
+          "text": "Josan-Assistent",
+          "klasse": "",
+          "aus": false,
+          "titel": "Josan-Assistent"
+        },
+        {
+          "anker": "menue-eintrag-entscheidungen",
+          "text": "Entscheidungen",
+          "klasse": "",
+          "aus": false,
+          "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+        },
+        {
+          "anker": "menue-gruppe-kopf-GESCHÄFTSFÜHRUNG",
+          "text": "GESCHÄFTSFÜHRUNG›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "GESCHÄFTSFÜHRUNG"
+        },
+        {
+          "anker": "menue-gruppe-pin-GESCHÄFTSFÜHRUNG",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-berichte",
+          "text": "Berichte",
+          "klasse": "",
+          "aus": false,
+          "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+        },
+        {
+          "anker": "menue-gruppe-kopf-STEUERUNG",
+          "text": "STEUERUNG›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "STEUERUNG"
+        },
+        {
+          "anker": "menue-gruppe-pin-STEUERUNG",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-monat",
+          "text": "Monat & Statistik",
+          "klasse": "",
+          "aus": false,
+          "titel": "Monat & Statistik"
+        },
+        {
+          "anker": "menue-gruppe-kopf-KOMMUNIKATION",
+          "text": "KOMMUNIKATION14›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "KOMMUNIKATION"
+        },
+        {
+          "anker": "menue-gruppe-pin-KOMMUNIKATION",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-durchfuehrung",
+          "text": "Durchführung",
+          "klasse": "",
+          "aus": false,
+          "titel": "Durchführung"
+        },
+        {
+          "anker": "menue-eintrag-msgs",
+          "text": "Mitteilungen1",
+          "klasse": "",
+          "aus": false,
+          "titel": "Wartet auf eine Entscheidung"
+        },
+        {
+          "anker": "menue-eintrag-antr",
+          "text": "Anträge13",
+          "klasse": "",
+          "aus": false,
+          "titel": "Wartet auf eine Entscheidung"
+        },
+        {
+          "anker": "menue-eintrag-abwesenheiten",
+          "text": "Abwesenheiten",
+          "klasse": "",
+          "aus": false,
+          "titel": "Abwesenheiten"
+        },
+        {
+          "anker": "menue-gruppe-kopf-MEINE AUFGABEN",
+          "text": "MEINE AUFGABEN›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "MEINE AUFGABEN"
+        },
+        {
+          "anker": "menue-gruppe-pin-MEINE AUFGABEN",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-todos",
+          "text": "Meine Aufgaben",
+          "klasse": "",
+          "aus": false,
+          "titel": "Meine Aufgaben"
+        },
+        {
+          "anker": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+          "text": "UNTERKUNFT & FAHRTEN›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "UNTERKUNFT & FAHRTEN"
+        },
+        {
+          "anker": "menue-gruppe-pin-UNTERKUNFT & FAHRTEN",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-unterkunft",
+          "text": "Unterkunft",
+          "klasse": "",
+          "aus": false,
+          "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+        },
+        {
+          "anker": "menue-eintrag-fahrgemeinschaft",
+          "text": "Fahrgemeinschaft",
+          "klasse": "",
+          "aus": false,
+          "titel": "Fahrgemeinschaft"
+        },
+        {
+          "anker": "menue-gruppe-kopf-FUHRPARK",
+          "text": "FUHRPARK›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "FUHRPARK"
+        },
+        {
+          "anker": "menue-gruppe-pin-FUHRPARK",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-fzliste",
+          "text": "Fahrzeugliste",
+          "klasse": "",
+          "aus": false,
+          "titel": "Fahrzeugliste"
+        },
+        {
+          "anker": "menue-gruppe-kopf-PERSONAL & KOSTEN",
+          "text": "PERSONAL & KOSTEN›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "PERSONAL & KOSTEN"
+        },
+        {
+          "anker": "menue-gruppe-pin-PERSONAL & KOSTEN",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-dokumente",
+          "text": "Dokumente & Scheine",
+          "klasse": "",
+          "aus": false,
+          "titel": "Dokumente & Scheine"
+        },
+        {
+          "anker": "menue-eintrag-schulungen",
+          "text": "Schulungen",
+          "klasse": "",
+          "aus": false,
+          "titel": "Schulungen"
+        },
+        {
+          "anker": "menue-eintrag-bestaetigungen",
+          "text": "Bestätigungen",
+          "klasse": "",
+          "aus": false,
+          "titel": "Bestätigungen"
+        },
+        {
+          "anker": "menue-eintrag-psakleidung",
+          "text": "PSA & Kleidung",
+          "klasse": "",
+          "aus": false,
+          "titel": "PSA & Kleidung"
+        },
+        {
+          "anker": "menue-gruppe-kopf-VERWALTUNG",
+          "text": "VERWALTUNG›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "VERWALTUNG"
+        },
+        {
+          "anker": "menue-gruppe-pin-VERWALTUNG",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-lohnauto",
+          "text": "Lohn",
+          "klasse": "",
+          "aus": false,
+          "titel": "automatisch"
+        },
+        {
+          "anker": "menue-eintrag-loehne",
+          "text": "Stundenlöhne",
+          "klasse": "",
+          "aus": false,
+          "titel": "Stundenlöhne"
+        },
+        {
+          "anker": "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+          "text": "PROJEKTMANAGEMENT›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "PROJEKTMANAGEMENT"
+        },
+        {
+          "anker": "menue-gruppe-pin-PROJEKTMANAGEMENT",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-projekte",
+          "text": "Projekte & Nachträge",
+          "klasse": "on",
+          "aus": false,
+          "titel": "Projekte & Nachträge"
+        },
+        {
+          "anker": "menue-gruppe-kopf-QUALITÄT",
+          "text": "QUALITÄT›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "QUALITÄT"
+        },
+        {
+          "anker": "menue-gruppe-pin-QUALITÄT",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-qmcockpit",
+          "text": "QM-Übersicht",
+          "klasse": "",
+          "aus": false,
+          "titel": "QM-Übersicht"
+        },
+        {
+          "anker": "menue-eintrag-abweichungen",
+          "text": "Abweichungen & Maßnahmen",
+          "klasse": "",
+          "aus": false,
+          "titel": "Abweichungen & Maßnahmen"
+        },
+        {
+          "anker": "menue-eintrag-auditmappe",
+          "text": "Audit-Mappe",
+          "klasse": "",
+          "aus": false,
+          "titel": "Audit-Mappe"
+        },
+        {
+          "anker": "menue-gruppe-kopf-PROTOKOLL",
+          "text": "PROTOKOLL›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "PROTOKOLL"
+        },
+        {
+          "anker": "menue-gruppe-pin-PROTOKOLL",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-dokumentation",
+          "text": "Dokumentation",
+          "klasse": "",
+          "aus": false,
+          "titel": "Dokumentation"
+        },
+        {
+          "anker": "menue-eintrag-verlauf",
+          "text": "Verlauf",
+          "klasse": "",
+          "aus": false,
+          "titel": "wer hat was getan"
+        },
+        {
+          "anker": "menue-gruppe-kopf-TEAM",
+          "text": "TEAM›",
+          "klasse": "side-grp-h",
+          "aus": false,
+          "titel": "TEAM"
+        },
+        {
+          "anker": "menue-gruppe-pin-TEAM",
+          "text": "▾",
+          "klasse": "side-grp-pin no-print",
+          "aus": false,
+          "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+        },
+        {
+          "anker": "menue-eintrag-konto",
+          "text": "Mein Konto",
+          "klasse": "",
+          "aus": false,
+          "titel": "Mein Konto"
+        },
+        {
+          "anker": "menue-eintrag-showroom",
+          "text": "Showroom",
+          "klasse": "",
+          "aus": false,
+          "titel": "Showroom"
+        },
+        {
+          "anker": "menue-ordnung-schalter",
+          "text": "☑Nach Nutzung ordnen",
+          "klasse": "side-ordnung-b",
+          "aus": false,
+          "titel": "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit "
+        },
+        {
+          "anker": null,
+          "text": "🌙",
+          "klasse": "ui-ic",
+          "aus": false,
+          "titel": "Hell / Dunkel"
+        },
+        {
+          "anker": null,
+          "text": "🔑",
+          "klasse": "ui-ic",
+          "aus": false,
+          "titel": "Passwort ändern"
+        },
+        {
+          "anker": null,
+          "text": "Standard▾",
+          "klasse": "jw-knopf",
+          "aus": false,
+          "titel": "Schriftart"
+        },
+        {
+          "anker": null,
+          "text": "Abmelden",
+          "klasse": "side-out",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": "schale-glocke-knopf",
+          "text": "2",
+          "klasse": "nbell has",
+          "aus": false,
+          "titel": "Benachrichtigungen"
+        },
+        {
+          "anker": "schale-suche-oeffnen",
+          "text": "🔎",
+          "klasse": "mbt",
+          "aus": false,
+          "titel": "Suche in der ganzen App"
+        },
+        {
+          "anker": null,
+          "text": "🌙",
+          "klasse": "mbt m-dup",
+          "aus": false,
+          "titel": "Hell / Dunkel"
+        },
+        {
+          "anker": null,
+          "text": "Deutsch▾",
+          "klasse": "jw-knopf",
+          "aus": false,
+          "titel": "Sprache / Language"
+        },
+        {
+          "anker": null,
+          "text": "🔑",
+          "klasse": "mbt m-dup",
+          "aus": false,
+          "titel": "Passwort ändern"
+        },
+        {
+          "anker": "nav.faden-gruppe",
+          "text": "PROJEKTMANAGEMENT",
+          "klasse": "nav-faden-teil",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": "nav.favorit",
+          "text": "☆",
+          "klasse": "nav-faden-stern",
+          "aus": false,
+          "titel": "Zu den Favoriten"
+        },
+        {
+          "anker": "nav.link-kopieren",
+          "text": "🔗Link kopieren",
+          "klasse": "nav-faden-link",
+          "aus": false,
+          "titel": "Link kopieren"
+        },
+        {
+          "anker": null,
+          "text": "Lage öffnen",
+          "klasse": "jd-g jd-g-tun",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "📄 PDF",
+          "klasse": "btn-ghost sm",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": "projekte.zurueck",
+          "text": "← Alle Projekte",
+          "klasse": "btn-ghost sm",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": "machbarkeit.funktion-0",
+          "text": "— wählen —▾",
+          "klasse": "jw-knopf",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "➕ Funktion",
+          "klasse": "btn-ghost sm",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": "machbarkeit.pruefen",
+          "text": "🧭 Machbarkeit prüfen",
+          "klasse": "btn-prim mbk-pruefen",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "KW",
+          "klasse": "on",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "Monat",
+          "klasse": "",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "Jahr",
+          "klasse": "",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "▸ 8 Baustellen",
+          "klasse": "linkbtn",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "▸ 6 Baustellen",
+          "klasse": "linkbtn",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "▸ 5 Baustellen",
+          "klasse": "linkbtn",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "▸ 5 Baustellen",
+          "klasse": "linkbtn",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "▸ 5 Baustellen",
+          "klasse": "linkbtn",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": null,
+          "text": "▸ 2 Baustellen",
+          "klasse": "linkbtn",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": "projekte.nachtrag-pdf",
+          "text": "📄 PDF (für den Kunden)",
+          "klasse": "btn-ghost sm",
+          "aus": false,
+          "titel": null
+        },
+        {
+          "anker": "josan-knopf",
+          "text": "",
+          "klasse": "jd-knopf no-print",
+          "aus": false,
+          "titel": "Dein Assistent für die Qualität · Auf anderen Schirmen warte"
+        }
+      ]
+    }
+  },
+  "qmcockpit": {
+    "zeilen": [
+      "🎓",
+      "Tutorial",
+      "PLANUNG",
+      "232",
+      "›",
+      "▾",
+      "Wochenplan",
+      "14",
+      "Wochen-Übersicht",
+      "Wochenbilanz",
+      "Baustellen-Postfach",
+      "177",
+      "Datencenter",
+      "Kraftstoff",
+      "11",
+      "Material",
+      "19",
+      "Leistungsnachweise",
+      "11",
+      "SMART",
+      "›",
+      "▾",
+      "Lage",
+      "Josan-Assistent",
+      "Entscheidungen",
+      "GESCHÄFTSFÜHRUNG",
+      "›",
+      "▾",
+      "Berichte",
+      "STEUERUNG",
+      "›",
+      "▾",
+      "Monat & Statistik",
+      "KOMMUNIKATION",
+      "14",
+      "›",
+      "▾",
+      "Durchführung",
+      "Mitteilungen",
+      "1",
+      "Anträge",
+      "13",
+      "Abwesenheiten",
+      "MEINE AUFGABEN",
+      "›"
+    ],
+    "knoepfe": [
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.fakt.oeffnen",
+        "text": "Öffnen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen-urlaub.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "qm.nachfassen-urlaub.knopf",
+        "text": "Nachfassen",
+        "klasse": "qmu-btn",
+        "aus": false,
+        "titel": null
+      }
+    ]
+  },
+  "auditmappe": {
+    "zeilen": [
+      "🎓",
+      "Tutorial",
+      "PLANUNG",
+      "232",
+      "›",
+      "▾",
+      "Wochenplan",
+      "14",
+      "Wochen-Übersicht",
+      "Wochenbilanz",
+      "Baustellen-Postfach",
+      "177",
+      "Datencenter",
+      "Kraftstoff",
+      "11",
+      "Material",
+      "19",
+      "Leistungsnachweise",
+      "11",
+      "SMART"
+    ],
+    "knoepfe": [
+      {
+        "anker": "menue-tutorial",
+        "text": "🎓Tutorial",
+        "klasse": "tut-tor no-print",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "menue-gruppe-kopf-PLANUNG",
+        "text": "PLANUNG232›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PLANUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-PLANUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-plan",
+        "text": "Wochenplan14",
+        "klasse": "",
+        "aus": false,
+        "titel": "Teilweise gemessen — mindestens eine Quelle dieses Moduls ha"
+      },
+      {
+        "anker": "menue-eintrag-quartal",
+        "text": "Wochen-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochen-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-bilanz",
+        "text": "Wochenbilanz",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wochenbilanz"
+      },
+      {
+        "anker": "menue-eintrag-postfach",
+        "text": "Baustellen-Postfach177",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-datencenter",
+        "text": "Datencenter",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fuel",
+        "text": "Kraftstoff11",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-material",
+        "text": "Material19",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-ln",
+        "text": "Leistungsnachweise11",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-SMART",
+        "text": "SMART›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "SMART"
+      },
+      {
+        "anker": "menue-gruppe-pin-SMART",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lage",
+        "text": "Lage",
+        "klasse": "",
+        "aus": false,
+        "titel": "Lage"
+      },
+      {
+        "anker": "menue-eintrag-assistent",
+        "text": "Josan-Assistent",
+        "klasse": "",
+        "aus": false,
+        "titel": "Josan-Assistent"
+      },
+      {
+        "anker": "menue-eintrag-entscheidungen",
+        "text": "Entscheidungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-GESCHÄFTSFÜHRUNG",
+        "text": "GESCHÄFTSFÜHRUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "GESCHÄFTSFÜHRUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-GESCHÄFTSFÜHRUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-berichte",
+        "text": "Berichte",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-gruppe-kopf-STEUERUNG",
+        "text": "STEUERUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "STEUERUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-STEUERUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-monat",
+        "text": "Monat & Statistik",
+        "klasse": "",
+        "aus": false,
+        "titel": "Monat & Statistik"
+      },
+      {
+        "anker": "menue-gruppe-kopf-KOMMUNIKATION",
+        "text": "KOMMUNIKATION14›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "KOMMUNIKATION"
+      },
+      {
+        "anker": "menue-gruppe-pin-KOMMUNIKATION",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-durchfuehrung",
+        "text": "Durchführung",
+        "klasse": "",
+        "aus": false,
+        "titel": "Durchführung"
+      },
+      {
+        "anker": "menue-eintrag-msgs",
+        "text": "Mitteilungen1",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-antr",
+        "text": "Anträge13",
+        "klasse": "",
+        "aus": false,
+        "titel": "Wartet auf eine Entscheidung"
+      },
+      {
+        "anker": "menue-eintrag-abwesenheiten",
+        "text": "Abwesenheiten",
+        "klasse": "",
+        "aus": false,
+        "titel": "Abwesenheiten"
+      },
+      {
+        "anker": "menue-gruppe-kopf-MEINE AUFGABEN",
+        "text": "MEINE AUFGABEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "MEINE AUFGABEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-MEINE AUFGABEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-todos",
+        "text": "Meine Aufgaben",
+        "klasse": "",
+        "aus": false,
+        "titel": "Meine Aufgaben"
+      },
+      {
+        "anker": "menue-gruppe-kopf-UNTERKUNFT & FAHRTEN",
+        "text": "UNTERKUNFT & FAHRTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "UNTERKUNFT & FAHRTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-UNTERKUNFT & FAHRTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-unterkunft",
+        "text": "Unterkunft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Mo"
+      },
+      {
+        "anker": "menue-eintrag-fahrgemeinschaft",
+        "text": "Fahrgemeinschaft",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrgemeinschaft"
+      },
+      {
+        "anker": "menue-gruppe-kopf-FUHRPARK",
+        "text": "FUHRPARK›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "FUHRPARK"
+      },
+      {
+        "anker": "menue-gruppe-pin-FUHRPARK",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-fzliste",
+        "text": "Fahrzeugliste",
+        "klasse": "",
+        "aus": false,
+        "titel": "Fahrzeugliste"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PERSONAL & KOSTEN",
+        "text": "PERSONAL & KOSTEN›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PERSONAL & KOSTEN"
+      },
+      {
+        "anker": "menue-gruppe-pin-PERSONAL & KOSTEN",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumente",
+        "text": "Dokumente & Scheine",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumente & Scheine"
+      },
+      {
+        "anker": "menue-eintrag-schulungen",
+        "text": "Schulungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Schulungen"
+      },
+      {
+        "anker": "menue-eintrag-bestaetigungen",
+        "text": "Bestätigungen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Bestätigungen"
+      },
+      {
+        "anker": "menue-eintrag-psakleidung",
+        "text": "PSA & Kleidung",
+        "klasse": "",
+        "aus": false,
+        "titel": "PSA & Kleidung"
+      },
+      {
+        "anker": "menue-gruppe-kopf-VERWALTUNG",
+        "text": "VERWALTUNG›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "VERWALTUNG"
+      },
+      {
+        "anker": "menue-gruppe-pin-VERWALTUNG",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-lohnauto",
+        "text": "Lohn",
+        "klasse": "",
+        "aus": false,
+        "titel": "automatisch"
+      },
+      {
+        "anker": "menue-eintrag-loehne",
+        "text": "Stundenlöhne",
+        "klasse": "",
+        "aus": false,
+        "titel": "Stundenlöhne"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROJEKTMANAGEMENT",
+        "text": "PROJEKTMANAGEMENT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROJEKTMANAGEMENT"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROJEKTMANAGEMENT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-projekte",
+        "text": "Projekte & Nachträge",
+        "klasse": "",
+        "aus": false,
+        "titel": "Projekte & Nachträge"
+      },
+      {
+        "anker": "menue-gruppe-kopf-QUALITÄT",
+        "text": "QUALITÄT›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "QUALITÄT"
+      },
+      {
+        "anker": "menue-gruppe-pin-QUALITÄT",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-qmcockpit",
+        "text": "QM-Übersicht",
+        "klasse": "",
+        "aus": false,
+        "titel": "QM-Übersicht"
+      },
+      {
+        "anker": "menue-eintrag-abweichungen",
+        "text": "Abweichungen & Maßnahmen",
+        "klasse": "",
+        "aus": false,
+        "titel": "Abweichungen & Maßnahmen"
+      },
+      {
+        "anker": "menue-eintrag-auditmappe",
+        "text": "Audit-Mappe",
+        "klasse": "on",
+        "aus": false,
+        "titel": "Audit-Mappe"
+      },
+      {
+        "anker": "menue-gruppe-kopf-PROTOKOLL",
+        "text": "PROTOKOLL›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "PROTOKOLL"
+      },
+      {
+        "anker": "menue-gruppe-pin-PROTOKOLL",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-dokumentation",
+        "text": "Dokumentation",
+        "klasse": "",
+        "aus": false,
+        "titel": "Dokumentation"
+      },
+      {
+        "anker": "menue-eintrag-verlauf",
+        "text": "Verlauf",
+        "klasse": "",
+        "aus": false,
+        "titel": "wer hat was getan"
+      },
+      {
+        "anker": "menue-gruppe-kopf-TEAM",
+        "text": "TEAM›",
+        "klasse": "side-grp-h",
+        "aus": false,
+        "titel": "TEAM"
+      },
+      {
+        "anker": "menue-gruppe-pin-TEAM",
+        "text": "▾",
+        "klasse": "side-grp-pin no-print",
+        "aus": false,
+        "titel": "Gruppe zugeklappt lassen — auf diesem Gerät"
+      },
+      {
+        "anker": "menue-eintrag-konto",
+        "text": "Mein Konto",
+        "klasse": "",
+        "aus": false,
+        "titel": "Mein Konto"
+      },
+      {
+        "anker": "menue-eintrag-showroom",
+        "text": "Showroom",
+        "klasse": "",
+        "aus": false,
+        "titel": "Showroom"
+      },
+      {
+        "anker": "menue-ordnung-schalter",
+        "text": "☑Nach Nutzung ordnen",
+        "klasse": "side-ordnung-b",
+        "aus": false,
+        "titel": "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit "
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "ui-ic",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": null,
+        "text": "Standard▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Schriftart"
+      },
+      {
+        "anker": null,
+        "text": "Abmelden",
+        "klasse": "side-out",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "schale-glocke-knopf",
+        "text": "2",
+        "klasse": "nbell has",
+        "aus": false,
+        "titel": "Benachrichtigungen"
+      },
+      {
+        "anker": "schale-suche-oeffnen",
+        "text": "🔎",
+        "klasse": "mbt",
+        "aus": false,
+        "titel": "Suche in der ganzen App"
+      },
+      {
+        "anker": null,
+        "text": "🌙",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Hell / Dunkel"
+      },
+      {
+        "anker": null,
+        "text": "Deutsch▾",
+        "klasse": "jw-knopf",
+        "aus": false,
+        "titel": "Sprache / Language"
+      },
+      {
+        "anker": null,
+        "text": "🔑",
+        "klasse": "mbt m-dup",
+        "aus": false,
+        "titel": "Passwort ändern"
+      },
+      {
+        "anker": "nav.faden-gruppe",
+        "text": "QUALITÄT",
+        "klasse": "nav-faden-teil",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": "nav.favorit",
+        "text": "☆",
+        "klasse": "nav-faden-stern",
+        "aus": false,
+        "titel": "Zu den Favoriten"
+      },
+      {
+        "anker": "nav.link-kopieren",
+        "text": "🔗Link kopieren",
+        "klasse": "nav-faden-link",
+        "aus": false,
+        "titel": "Link kopieren"
+      },
+      {
+        "anker": null,
+        "text": "Lage öffnen",
+        "klasse": "jd-g jd-g-tun",
+        "aus": false,
+        "titel": null
+      },
+      {
+        "anker": null,
+        "text": "Neue Audit-Mappe",
+        "klasse": "amp-btn",
+        "aus": true,
+        "titel": null
+      },
+      {
+        "anker": "josan-knopf",
+        "text": "",
+        "klasse": "jd-knopf no-print",
+        "aus": false,
+        "titel": "Dein Assistent für die Qualität · Auf anderen Schirmen warte"
+      }
+    ]
+  },
+  "abgewiesen": [
+    {
+      "anfrage": "POST sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/glocke_senden",
+      "mal": 121
+    },
+    {
+      "anfrage": "PATCH sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+      "mal": 50
+    }
+  ],
+  "fehler": [],
+  "schreibversuche_arretees": 171
+}

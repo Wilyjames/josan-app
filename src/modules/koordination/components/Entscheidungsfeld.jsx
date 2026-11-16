@@ -41,9 +41,10 @@
 //  existantes — `docs/DESIGN-PREMIUM.md` et ses jetons (P0) n'existent pas
 //  encore dans cette base.
 // ============================================================
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useInsertionEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
+import { quellenSchweigenText, quellenRohText, QUELLE_LABEL_SCHALTER } from "../quelleLabel.js";   /* BA07-F6 ; P24 : derrière le Schalter entscheidungen:quelle_label (Standard AUS) */ import { schalterAn } from "../../../data/backendFlag.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
@@ -55,8 +56,15 @@ import { faktFadenEroeffnung } from "../../chat/faktFaden.js";
 import { KOORD_UEBER } from "../logic.js";
 import {
   entscheidungenFuer, zaehlerUnvollstaendig, uebernahmeAufgabe,
-  aufgabeZurEntscheidung, NICHT_GEMESSEN,
+  NICHT_GEMESSEN,
 } from "../../../lib/entscheidungen.js";
+
+// R3.3 — la clef d'un Vorgang et la tâche OUVERTE d'un fait : voir sichten.js.
+import { offeneAufgabeZurEntscheidung, vorgangsSchluessel } from "../sichten.js";
+// M3.css-cibles-2 (12.11.2026, wagon W5c) : la zone de 44 px du « ⓘ » du titre, posée
+// dans <head> (aucun fichier de plus dans dist/assets). Ligne posée EN FIN de bloc, loin
+// de la ligne de M3.css-divers (entscheidungsfeldLesbar) : les deux branches ne se croisent pas.
+import { stilEinsetzen as entscheidungsfeldZielStil } from "./entscheidungsfeldZielStil.js";
 
 /** La pastille d'une sévérité. Le MOT y est écrit : une couleur seule ne se
  *  lit ni en noir et blanc ni par qui ne distingue pas l'ambre. */
@@ -244,7 +252,7 @@ function Zeile({
     // vues de cette file — de prouver que les trois endroits montrent bien le
     // MÊME fait, et non trois lignes qui se ressemblent.
     <li className={`ef-e ef-e-${e.schwere}${e.nichtGemessen ? " ef-e-stumm" : ""}`}
-      data-entscheidung={e.id} data-regel={e.regel}>
+      data-entscheidung={e.id} data-regel={e.regel} data-such-key={entSchluessel(e)}>
       {/* LE NOMBRE ET LES NOMS VIVENT HORS DE LA PHRASE (S74, 05.09) : la
           phrase reste une clé de dictionnaire, le compte tient dans sa
           pastille, et les noms se lisent tels quels — un chantier ne se
@@ -403,7 +411,7 @@ function Zeile({
             l'endroit où les faits se lisent un par un, n'y donnait pas accès.
 
             RIEN D'INVENTÉ ICI, ET C'EST VOULU : la clause 444 interdit de
-            poser un texte visible neuf sans le mot de Wilfrid sur sa forme.
+            poser un texte visible neuf sans le mot de Proprietaire sur sa forme.
             Le libellé, la clé de traduction et le geste sont ceux que
             `JosanBand` emploie déjà — on déplace une porte existante, on n'en
             dessine pas une nouvelle.
@@ -481,7 +489,7 @@ export default function Entscheidungsfeld({
   onGoto = () => {},
   onAufgabe = null,
   onEntscheidungSchliessen = null,
-  // 07.10.2026 · Q5 — LA PORTE DU FIL. Ordre de Wilfrid : « quand il delegue
+  // 07.10.2026 · Q5 — LA PORTE DU FIL. Ordre de Proprietaire : « quand il delegue
   // une tache par rapport a ce quil voit au niveau de entscheidungen il doit
   // pouvoir avoir un chat avec le gerant du profil concerné ». Comme les
   // trois autres, elle vit chez l intégrateur : cet écran ne connaît aucun
@@ -501,6 +509,7 @@ export default function Entscheidungsfeld({
   // ignorée : on n'ouvre pas sur un filtre qui n'existe pas.
   startFilter = "alle",
 }) {
+  useInsertionEffect(() => { entscheidungsfeldZielStil(); }, []);   // M3.css-cibles-2 (12.11.2026, wagon W5c) : posée avant la mise en page, une seule fois (patron de gemeinsam/ModulSuche.jsx)
   const [filter, setFilter] = useState(
     () => (FILTER.some((f) => f.code === startFilter) ? startFilter : "alle"));
   const [offenBox, setOffenBox] = useState("");
@@ -508,7 +517,7 @@ export default function Entscheidungsfeld({
   const [fehler, setFehler] = useState("");
 
   const liste = useMemo(() => entscheidungenFuer(profil, welt), [profil, welt]);
-  const unvollstaendig = useMemo(() => zaehlerUnvollstaendig(profil, welt), [profil, welt]);
+  const unvollstaendig = useMemo(() => zaehlerUnvollstaendig(profil, welt), [profil, welt]);   /* SUCHE-MODULE L5 : la recherche lit la file ENTIÈRE ; arrivée, elle ouvre le filtre où la carte vit. */ const suchQuellen = useMemo(() => entscheidungSuchQuellen({ faelle: liste, label: { text: tt, besitzer: (r) => tt(DROLE_LABEL[r] || r), schwere: (e) => (e.nichtGemessen ? tt("nicht gemessen") : e.schwere === "rot" ? tt("kritisch") : "") }, oeffnen: (k, e) => zuSchirm("entscheidungen", k, { extra: { stumm: !!e.nichtGemessen }, aktuelleView: "entscheidungen" }) }), [liste]);
 
   const zaehler = useMemo(() => ({
     alle: liste.filter((e) => !e.nichtGemessen).length,
@@ -559,6 +568,13 @@ export default function Entscheidungsfeld({
       return;
     }
     if (rolle) entwurf.besitzerRolle = rolle;
+    const offen = offeneAufgabeZurEntscheidung(todos, e.id);
+    if (offen) {
+      melden(tt("Diese Entscheidung hat bereits eine Aufgabe.") + " " + (clean(offen.titel) || ""));
+      return;
+    }
+    entwurf.clientRequestId = vorgangsSchluessel(todos, e.id);
+    const start = Date.now();
     setBusy(true);
     // BUGS-947 S140-3 — LA PHRASE DU FIL MANQUANT S'EFFACAIT TOUTE SEULE.
     // Sans `toast`, `melden` ecrit dans `fehler` ; le `setFehler("")` de la
@@ -568,7 +584,17 @@ export default function Entscheidungsfeld({
     // que quand il n'y a rien a dire.
     let fadenFehlt = false;
     try {
-      await onAufgabe(entwurf, e);
+      const ergebnis = await onAufgabe(entwurf, e);
+      // La porte a rendu une tâche DÉJÀ née (liste pas encore lue, autre
+      // onglet) : on le dit, et rien d'autre ne s'écrit à son nom.
+      const geboren = ergebnis && Date.parse(ergebnis.createdAt || "");
+      if (ergebnis && typeof ergebnis === "object"
+        && ((ergebnis.besitzerRolle && ergebnis.besitzerRolle !== entwurf.besitzerRolle)
+          || (Number.isFinite(geboren) && geboren < start - 2000))) {
+        melden(`${tt("Diese Entscheidung hat bereits eine Aufgabe.")} ${tt("Zuständig")}: ${clean(ergebnis.besitzerRolle) || "—"}`);
+        setOffenBox("");
+        return;
+      }
       // BUGS-947 S140-2 — LA TRACE NE DEFAIT PAS L'ACTE. `logEreignis` etait
       // attendu DANS le meme try que l'ecriture : un journal indisponible
       // faisait donc dire « Die Aufgabe wurde nicht gespeichert » pour une
@@ -608,7 +634,7 @@ export default function Entscheidungsfeld({
     } finally {
       setBusy(false);
     }
-  }, [onAufgabe, akteur, melden, onFadenEroeffnen, profil]);
+  }, [onAufgabe, akteur, melden, onFadenEroeffnen, profil, todos]);
 
   const schliessen = useCallback(async (e, grund) => {
     if (typeof onEntscheidungSchliessen !== "function") {
@@ -645,7 +671,7 @@ export default function Entscheidungsfeld({
   }, [onEntscheidungSchliessen, akteur, melden]);
 
   return (
-    <div className="ef">
+    <div className="ef"><SucheKopf modulId="entscheidungen" quellen={suchQuellen} views={["entscheidungen"]} view="entscheidungen" beimZiel={(z) => setFilter(z && z.extra && z.extra.stumm ? "stumm" : "alle")} label={tt("Entscheidungen durchsuchen")} platzhalter={tt("Fakt, Baustelle, Name oder Abteilung suchen")} kurz={tt("Entscheidungen durchsuchen")} />
       <header className="ef-kopf">
         {/* 01.10.2026 · clause 311 — CE QUI EXPLIQUE SORT DE LA VUE (étalon §1.2).
             Mesuré : cette phrase valait 32 px sur les 180 px de l'en-tête
@@ -691,7 +717,7 @@ export default function Entscheidungsfeld({
       {unvollstaendig.length
         ? (
           <div className="ef-hinweis ef-warn">
-            {`${tt("Unvollständig gezählt — mindestens eine Quelle schweigt:")} ${unvollstaendig.join(", ")}`}
+            {(() => { try { return schalterAn(QUELLE_LABEL_SCHALTER); } catch { return false; } })() ? quellenSchweigenText(unvollstaendig) : quellenRohText(unvollstaendig)}{/* BA07-F6 : la source par le libellé de son menu, plus la clé brute — P24 : seulement sous Schalter EIN ; AUS (Standard) = texte d'hier */}
           </div>
         )
         : null}
@@ -720,7 +746,7 @@ export default function Entscheidungsfeld({
                 key={e.id}
                 e={e}
                 erreichbar={!!istErreichbar(e.ziel)}
-                aufgabe={aufgabeZurEntscheidung(todos, e.id)}
+                aufgabe={offeneAufgabeZurEntscheidung(todos, e.id)}
                 rollen={abteilungen}
                 busy={busy}
                 offenBox={offenBox}

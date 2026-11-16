@@ -1,0 +1,61 @@
+{
+  "quand": "2026-10-22T14:34:39.383Z",
+  "konto": "p-rolle-unterkunft",
+  "staging": true,
+  "tag_vise": "02.11-08.11.26",
+  "build_servi": "index-BOLsSWdi.js",
+  "selection_kw45": {
+    "ok": false,
+    "art": null,
+    "grund": "liste .wp absente ou invisible"
+  },
+  "selection_kw45_second_essai": {
+    "ok": false,
+    "art": null,
+    "grund": "liste .wp absente ou invisible"
+  },
+  "url_apres_selection": "https://josan-app-staging.josan-cockpit.workers.dev/plan",
+  "bcard_count_dom": 0,
+  "k2_name_valeurs_dom": [],
+  "datalist_baustelle_options": [],
+  "releves_plan_woche_lesen_kw45": [],
+  "releves_plan_woche_schreiben": [],
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T14:36:26.187Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 500
+    },
+    {
+      "horodatage": "2026-10-22T14:36:26.188Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 500
+    },
+    {
+      "horodatage": "2026-10-22T14:36:27.214Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T14:36:27.216Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T14:36:35.011Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 500
+    },
+    {
+      "horodatage": "2026-10-22T14:36:36.117Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 500
+    }
+  ]
+}

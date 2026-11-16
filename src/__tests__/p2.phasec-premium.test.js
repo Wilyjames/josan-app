@@ -923,7 +923,13 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // laterale. Les deux reprises sombres qui posaient ces aplats (l or plein
     // du chip, le voile a 14 % de l item) n ont plus rien a dire et sont
     // parties, emportant leurs litteraux. Mesure du jour sur a828140a8 : 1746.
-    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1746);
+    // 03.11.2026 · DE 1746 A 1742 : la barre du haut s adoucit (Inhaber : « plus soft, plus
+    // premium ») — les boutons ronds perdent degrade et ombre, leurs litteraux partent.
+    // 06.11.2026 · DE 1742 A 1741 : le logo au trait (fenêtre design) — la pastille blanche
+    // de l écran de chargement (.boot-logo) part, son #fff avec elle.
+    // 08.11.2026 · DE 1741 A 1597 (HEX-DIGUE, LAUF 4) : #1b222d et #28323f, répétés dans les règles,
+    // deviennent --hd-nacht-1 et --hd-nacht-2, déclarés une fois au :root ; les déclarations de jetons gardent leur littéral.
+    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1595);   // 12.11 W9-CONTRASTE : 1597 → 1595, .ca-wa (#fff) et [data-theme=dark] .pk-leer (#6C7889) passent en jetons ; le plafond DESCEND, docs/DESIGN-PREMIUM.md suit
     // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui
@@ -936,7 +942,8 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // corrige a la racine, les deux marques n avaient plus rien a battre. Un
     // plafond qui descend ne s assouplit pas : il interdit deux cascades
     // forcees de plus que la veille.
-    expect((nu.match(/!important/g) || []).length, "!important").toBe(100);
+    // 03.11.2026 · DE 100 A 99 : les survols des boutons ronds de la barre du haut ne forcent plus leur ombre.
+    expect((nu.match(/!important/g) || []).length, "!important").toBe(99);
     // 08.10.2026 · DE 183 A 180, MEME OUBLI QUE CI-DESSUS, MEME AUTEUR. La
     // fonte des couches du menu (charte du menu, regle 2.1) a emporte trois
     // degrades MORTS, recouverts par l ecriture qui gagnait : deux dans
@@ -944,7 +951,10 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // Le document les a comptes un par un ; ce banc est reste a 183.
     // Le 183e etait --voile-fin (Wortlaut 443) et il vit toujours : ce n est
     // pas lui qui part, ce sont trois morts qui comptaient encore.
-    expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(180);
+    // 03.11.2026 · DE 180 A 178 : les deux degrades des boutons ronds de la barre du haut (clair, sombre) sont partis.
+    // 08.11.2026 · DE 178 (180 mesurés sur la coque) A 175 (HEX-DIGUE) : le dégradé doré du bouton, écrit huit fois,
+    // devient --hd-verlauf-prim, déclaré une fois ; .btn-prim et .btn-ics gardent leur littéral.
+    expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(175);
   });
 
   it("le bloc ne porte aucun accent grave — styles.js est un gabarit", () => {

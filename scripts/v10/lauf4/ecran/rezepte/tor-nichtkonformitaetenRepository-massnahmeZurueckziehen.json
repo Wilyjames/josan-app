@@ -1,0 +1,26 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-massnahmeZurueckziehen",
+  "schirm": "abweichungen",
+  "braucht": [
+    "id",
+    "massnahmeId",
+    "grund"
+  ],
+  "toren": [
+    "nichtkonformitaetenRepository.massnahmeZurueckziehen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"nk.dossier\"][data-nk=\"${eingabe.id}\"] [data-anker=\"nk.massnahme\"][data-massnahme=\"${eingabe.massnahmeId}\"] [data-anker=\"nk.geste.zuruecknehmen\"]",
+      "nav": true
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.ruecknahmegrund\"] textarea",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "nk.panel.senden"
+    }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx (lu à 1b043f71b) : dossier nk.dossier/data-nk (:321-322), mesure li data-anker=nk.massnahme data-massnahme={m.id} (:399) ; bouton nk.geste.zuruecknehmen (:413-421, rendu tant que !geschlossen) → onPanel({geste:\"zuruecknehmen\", massnahmeId: m.id}) → panel (:753-764) : textarea dans nk.panel.ruecknahmegrund (:759-761) ; nk.panel.senden (:570-572, kannSenden = grund non vide) → onPorte(\"massnahmeZurueckziehen\", {id, massnahmeId, grund: eins}) (:758). Un geste dont massnahmeId n'est pas un id réel (variante rueckweg : « (sans objet — voir zweifel) ») ne trouve aucune ligne et échoue nommément."
+}

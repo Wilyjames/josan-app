@@ -34,7 +34,7 @@
 //
 //   4. LES SEUILS SONT DES PROPOSITIONS TANT QUE JOSAN NE LES A PAS
 //      CONFIRMÉS (clause 224 du Wortlaut). 400 km, 3 h 00, deux jours,
-//      15 % : ce sont les valeurs que Wilfrid a corrigées le 29.09, et il a
+//      15 % : ce sont les valeurs que Proprietaire a corrigées le 29.09, et il a
 //      dit lui-même qu'elles entrent « comme réglages datés, marqués
 //      vorläufig jusqu'à confirmation explicite ». Chaque paramètre porte
 //      donc sa marque, et l'écran la montre.
@@ -49,10 +49,10 @@
 //  ET L'ADRESSE PRIVÉE NE SORT PAS. Le lien de recherche externe se
 //  construit avec la DESTINATION et les DATES, et `sucheVorlage` n'a même pas
 //  de paramètre pour le domicile : ce qui n'entre pas dans une fonction n'en
-//  sort jamais (Wilfrid, update 13 : « Ne pas exposer l'adresse privée du
+//  sort jamais (Proprietaire, update 13 : « Ne pas exposer l'adresse privée du
 //  salarié au destinataire d'un lien externe »).
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js";
 import { isoDay, revDate, heuteIso, berlinDatum } from "../../lib/dates.js";
 // DÉCISION 37 : la garde « qui confirme a un NOM » compare aux libellés de
 // rôle, et les lit de leur seule source. Un tableau recopié ici divergerait au
@@ -105,7 +105,7 @@ export const ENTSCHEIDUNG_PARAMETER_STANDARD = Object.freeze({
   // La confirmation de JOSAN, quand elle vient : une date ISO et un nom.
   bestaetigtAm: "",
   bestaetigtVon: "",
-  // 07.10.2026 — LA SÉLECTION SE RÈGLE EN PROFONDEUR. Wilfrid : « on doit
+  // 07.10.2026 — LA SÉLECTION SE RÈGLE EN PROFONDEUR. Proprietaire : « on doit
   // pouvoir paramétrer en profondeur les paramètres qui sélectionnent les
   // candidats ». Les DÉFAUTS reproduisent exactement la sélection d'avant :
   // les régler est un choix de la maison, ne pas les toucher ne change rien.
@@ -381,8 +381,8 @@ export function naechteRechnen({ tage = 0, nachtSchicht = false,
   const teile = [];
   const grund = nachtSchicht ? n : n - 1;
   teile.push({ was: nachtSchicht ? "Nachtschicht" : "Tagschicht",
-    formel: nachtSchicht ? `${n} Nächte (Nachtschicht: der Folgetag wird geschlafen)`
-      : `${n} Tage − 1 = ${n - 1} Nächte`, naechte: grund });
+    formel: nachtSchicht ? `${anzahlText(n, "Nacht", "Nächte")} (Nachtschicht: der Folgetag wird geschlafen)`
+      : `${anzahlText(n, "Tag", "Tage")} − 1 = ${anzahlText(n - 1, "Nacht", "Nächte")}`, naechte: grund });
   let summe = grund;
   if (anreiseVorabend) { teile.push({ was: "Anreise am Vorabend", formel: "+ 1 Nacht", naechte: 1 }); summe += 1; }
   if (abreiseFolgetag) { teile.push({ was: "Abreise am Folgetag", formel: "+ 1 Nacht", naechte: 1 }); summe += 1; }
@@ -446,7 +446,7 @@ export function fahrtRegelStand(regeln) {
   if (!(Number(P.preisEurL) > 0)) fehlt.push("preisEurL");
   return { regel: "tankgeld", bereit: !fehlt.length, fehlt,
     text: fehlt.length ? "Regel fehlt"
-      : `Tankgeld ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l` };
+      : `Tankgeld ${String(P.verbrauchL100).replace(".", ",")} l/100 km × ${euro(P.preisEurL)}/l` };
 }
 
 /** Le coût des trajets répétés, avec sa formule et ses hypothèses.
@@ -481,12 +481,21 @@ export function fahrtKosten({ distanzKm = null, fahrten = 0, regeln = null,
   // « Tankgeld OU coût kilométrique, jamais les deux » : UNE seule de ces
   // deux lignes produit le montant, et la formule dit laquelle.
   const nachKm = stand.regel === "km_satz";
+  // ORDRE DE PROPRIETAIRE (24.10, suite) : la Weg-Toleranz du Vorschlag s'applique
+  // AUSSI à ce comparatif — la règle Kraftstoff, INJECTÉE à la lecture des
+  // Regeln (unterkunft/repository.js#lesen), jamais stockée ici, jamais un
+  // second chiffre. Absente (ancien appel, test d'hier) : 0, la formule
+  // d'hier. La branche km_satz ne porte pas de Verbrauch : pas de tolérance.
+  const wegToleranz = +P.wegToleranzProzent > 0 ? +P.wegToleranzProzent : 0;
   const betrag = nachKm
     ? rund2(kmGesamt * Number(P.kmSatzEuro))
-    : betragVorschlag(kmGesamt, Number(P.verbrauchL100), Number(P.preisEurL));
+    : betragVorschlag(kmGesamt, Number(P.verbrauchL100), Number(P.preisEurL), wegToleranz);
+  // La formule ne ment pas : ce que le montant contient, elle le dit.
+  const tolText = !nachKm && wegToleranz > 0
+    ? ` × ${String(1 + wegToleranz / 100).replace(".", ",")} (Weg-Toleranz +${String(wegToleranz).replace(".", ",")} %)` : "";
   let formel = nachKm
-    ? `${kmGesamt} km × ${euro(P.kmSatzEuro)}/km`
-    : `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l`;
+    ? `${String(kmGesamt).replace(".", ",")} km × ${euro(P.kmSatzEuro)}/km`
+    : `${String(kmGesamt).replace(".", ",")} km × ${String(P.verbrauchL100).replace(".", ",")} l/100 km × ${euro(P.preisEurL)}/l${tolText}`;
   if (betrag == null)
     return { betrag: null, grund: "regel_fehlt", regel: stand.regel, formel: "Regel fehlt",
       annahmen, kmGesamt, fehlt: stand.fehlt };
@@ -614,20 +623,20 @@ export function kandidatPruefen({ entfernung = null, tageInFolge: tif = 0, regel
       tageReichen: tage >= Number(P.mindestTageInFolge) };
   const kmJa = km != null && km >= Number(P.kandidatAbKm);
   const minJa = min != null && min >= Number(P.kandidatAbMinuten);
-  if (kmJa) gruende.push(`${km} km ≥ ${P.kandidatAbKm} km (einfache Fahrt)`);
+  if (kmJa) gruende.push(`${String(km).replace(".", ",")} km ≥ ${String(P.kandidatAbKm).replace(".", ",")} km (einfache Fahrt)`);
   if (minJa) gruende.push(`${min} min ≥ ${P.kandidatAbMinuten} min (einfache Fahrt)`);
   const tageReichen = tage >= Number(P.mindestTageInFolge);
   if (!gruende.length)
     return { kandidat: false, stand: "kein_kandidat", tageReichen,
-      gruende: [`unter ${P.kandidatAbKm} km und unter ${P.kandidatAbMinuten} min`] };
+      gruende: [`unter ${String(P.kandidatAbKm).replace(".", ",")} km und unter ${P.kandidatAbMinuten} min`] };
   // 07.10.2026 — « UND » : les DEUX seuils sont exigés. Une valeur INCONNUE
   // ne se compte ni pour ni contre : on n'exige pas ce qu'on n'a pas mesuré,
   // et on ne le prend pas non plus pour atteint. La phrase dit laquelle manque.
   if (clean(P.kandidatVerknuepfung) === "und" && ((km != null && !kmJa) || (min != null && !minJa)))
     return { kandidat: false, stand: "kein_kandidat", tageReichen,
       gruende: [...gruende, !kmJa && km != null
-        ? `aber nur ${km} km, verlangt sind beide Schwellen (${P.kandidatAbKm} km und ${P.kandidatAbMinuten} min)`
-        : `aber nur ${min} min, verlangt sind beide Schwellen (${P.kandidatAbKm} km und ${P.kandidatAbMinuten} min)`] };
+        ? `aber nur ${String(km).replace(".", ",")} km, verlangt sind beide Schwellen (${String(P.kandidatAbKm).replace(".", ",")} km und ${P.kandidatAbMinuten} min)`
+        : `aber nur ${min} min, verlangt sind beide Schwellen (${String(P.kandidatAbKm).replace(".", ",")} km und ${P.kandidatAbMinuten} min)`] };
   if (!tageReichen)
     return { kandidat: false, stand: "kein_kandidat", tageReichen,
       gruende: [...gruende, `nur ${tage} Tag(e) in Folge, nötig sind ${P.mindestTageInFolge}`] };
@@ -664,12 +673,12 @@ export function dringlichkeit({ abfahrtDatum = "", heute = "", tageInFolge: tif 
   if (tage >= Number(P.mindestTageInFolge)) gruende.push(`${tage} Tage in Folge`);
   const e = entfernung || entfernungLesen({});
   const km = e.km && e.km.bekannt ? e.km.wert : null;
-  if (km != null && km >= Number(P.kandidatAbKm)) gruende.push(`${km} km einfache Fahrt`);
+  if (km != null && km >= Number(P.kandidatAbKm)) gruende.push(`${String(km).replace(".", ",")} km einfache Fahrt`);
   // `null` N'EST PAS `0`. Une capacité non mesurée ne prouve pas un manque de
   // place, et ne doit donc pas monter l'urgence.
   if (freiePlaetze === 0) gruende.push("kein freier Platz in den eigenen Unterkünften");
   const ers = ersparnis && ersparnis.empfehlung === "unterkunft" ? ersparnis : null;
-  if (ers) gruende.push(`Ersparnis ${euro(ers.ersparnisEuro)} (${ers.ersparnisProzent} %)`);
+  if (ers) gruende.push(`Ersparnis ${euro(ers.ersparnisEuro)} (${String(ers.ersparnisProzent).replace(".", ",")} %)`); // R33 : la virgule allemande
   const nah = tageBis <= vorlauf;
   const stufe = !gruende.length ? "keine"
     : (nah && gruende.length >= 3 ? "hoch" : (gruende.length >= 2 ? "mittel" : "niedrig"));
@@ -860,6 +869,7 @@ const FEHLT_TEXT = { entfernung: "Entfernung", preis_pro_nacht: "Preis pro Nacht
 
 /** L'orientation, le motif et la prochaine action d'un dossier. `signal`
  *  vient de `planSignal` (tankgeld.js) : { aktiv, stark, gruende }. */
+export const EL_MOTIV = "Einsatzleitung: Unterkunft nötig";
 export function orientierungVon(dossier, signal = null) {
   const d = dossier || {};
   const s = signal && signal.aktiv ? signal : null;
@@ -867,12 +877,18 @@ export function orientierungVon(dossier, signal = null) {
   if (d.stand === "vorhanden")
     return { orientierung: "unterkunft_vorhanden", motiv: [d.grundText].filter(Boolean),
       naechsteAktion: "Belegung prüfen: deckt sie den ganzen Einsatz?", signalStark: false };
-  if (d.stand === "kandidat" || s) {
-    const motiv = [...(d.stand === "kandidat" ? (d.kandidat && d.kandidat.gruende) || [] : []),
+  // R34 · U1 — LA CASE 🏠 DE L'EINSATZLEITUNG EST UN PRÜFBEDARF. Une source :
+  // `elBerechtigt` (elPrime.js — la marque OU le dossier du plan). Le cas
+  // apparaissait sous SUCHEN et ici en « Kein Prüfbedarf » : deux écrans, deux
+  // vérités. La décision de l'Einsatzleitung suffit à ouvrir l'examen.
+  const el = d.elBerechtigt === true;
+  if (d.stand === "kandidat" || s || el) {
+    const motiv = [...(el ? [EL_MOTIV] : []),
+      ...(d.stand === "kandidat" ? (d.kandidat && d.kandidat.gruende) || [] : []),
       ...signalGruende];
     return { orientierung: "unterkunft_pruefen", motiv,
       naechsteAktion: "Unterkunft suchen, oder tägliche Fahrt mit Grund festhalten",
-      signalStark: !!(s && s.stark) || d.stand === "kandidat" };
+      signalStark: !!(s && s.stark) || d.stand === "kandidat" || el };
   }
   // MESURÉ À L'ÉCRAN LE 30.09 (démo, 21 dossiers) : 17 tombaient en
   // « Angaben fehlen » pour la seule raison que la règle de trajet n'est pas
@@ -909,7 +925,7 @@ export function orientierungVon(dossier, signal = null) {
 
 export function entscheidungFuerMitarbeiter(args = {}) {
   const d = entscheidungKern(args);
-  const o = orientierungVon(d, args.signal || null);
+  const o = orientierungVon({ ...d, elBerechtigt: args.elBerechtigt === true }, args.signal || null);
   // Un candidat né du SIGNAL (et non de la distance) reçoit la même
   // recommandation chiffrée que les autres, dès que l'économie est connue.
   const empfehlung = o.orientierung === "unterkunft_pruefen" && d.stand === "kein_kandidat"
@@ -947,7 +963,7 @@ function entscheidungKern({
   regeln = null,
 } = {}) {
   const P = parameterMitStandard(regeln);
-  const folge = tageInFolge(tage);
+  const folge = ((alle) => { const h = clean(heute).slice(0, 10) || isoDay(new Date()); const offen = alle.bloecke.filter((b) => b.bis >= h); return !offen.length || offen.length === alle.bloecke.length ? alle : tageInFolge((Array.isArray(tage) ? tage : []).filter((t) => clean(t).slice(0, 10) >= offen[0].von)); })(tageInFolge(tage));   // P019-F3 : un bloc entièrement passé ne date pas le dossier
   const entfernung = entfernungLesen({ routeKm, routeMinuten, plzStufe });
   const naechte = naechteRechnen({ tage: folge.laenge, nachtSchicht, anreiseVorabend, abreiseFolgetag });
   const basis = {
@@ -1193,7 +1209,7 @@ export function entscheidungFehler(d) {
   //  GEWAEHLTE Angebot ist Pflicht » — l'offre CHOISIE, exigee au pas ou rien
   //  n'est choisi.
   //
-  //  Or c'est exactement l'etat que Wilfrid demande (21 h 00) : le manager
+  //  Or c'est exactement l'etat que Proprietaire demande (21 h 00) : le manager
   //  « voit qu il doit chercher le logement ». Sans lui, ni sa tache ni l'avis
   //  au MA ne peuvent exister.
   //

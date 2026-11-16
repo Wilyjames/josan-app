@@ -5,7 +5,7 @@
 //  Depuis le n°403 aucune porte d ecran n ecrit l ancien format : la
 //  migration `personalakteTrennen` rendait `{ verschoben: 0 }` partout, et la
 //  fonction « Personalakte trennen » n avait aucun temoin (PLAN-42 fiche 42).
-//  Decision de Wilfrid : une semence P- (saat.js, 6 bis ; panneau `?saat=1`)
+//  Decision de Proprietaire : une semence P- (saat.js, 6 bis ; panneau `?saat=1`)
 //  depose UNE piece a l ancien format pour une personne d essai, la migration
 //  la deplace, la purge la retire. L application ne change pas.
 //
@@ -172,6 +172,7 @@ describe("KETTE — semer, migrer par le vrai depot, purger", () => {
 
   it("⑦ l ecran Verwaltung lance la migration a son montage (le declencheur existe)", () => {
     const JSX = readFileSync(new URL("../../verwaltung/components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {});");
+    // H3 (06.11.2026) : le déclencheur reste ; son résultat est lu (un abandon pour lecture pas sûre se dit, montageMeldung.js).
+    expect(JSX).toContain("vw.personalakteTrennen && vw.personalakteTrennen().then(montageMelden(toast, tt), () => {});");
   });
 });

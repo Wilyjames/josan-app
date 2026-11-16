@@ -416,10 +416,10 @@ function alleAusTabelle(tabelle, n, sprache) {
 
 /** L'objet de la phrase quand elle en porte plusieurs : le plus précis gagne
  *  (`OBJEKT_RANG`). Les autres restent lisibles dans `objekte`. */
-function objektAus(n, sprache) {
-  const alle = alleAusTabelle(OBJEKTE, n, sprache);
+function objektAus(n, sprache, z = null) {   // G3 : `z` = tables avec un ajout (zusatzTabellen), sinon les tables d'hier
+  const alle = alleAusTabelle(z ? z.objekte : OBJEKTE, n, sprache);
   if (!alle.length) return { beste: null, alle };
-  const rang = (id) => { const i = OBJEKT_RANG.indexOf(id); return i < 0 ? OBJEKT_RANG.length : i; };
+  const R = z ? z.rang : OBJEKT_RANG; const rang = (id) => { const i = R.indexOf(id); return i < 0 ? R.length : i; };
   const beste = [...alle].sort((a, b) => rang(a.id) - rang(b.id))[0];
   return { beste, alle };
 }
@@ -479,7 +479,7 @@ export function lesen(text, optionen = {}) {
     return wert;
   };
 
-  const o = roh ? objektAus(n, sprache) : { beste: null, alle: [] };
+  const z = zusatzTabellen(optionen.zusatz); const o = roh ? objektAus(n, sprache, z) : { beste: null, alle: [] };   // G3 : sans `zusatz`, z = null et rien ne change
   // 07.10.2026 — DEUX RÈGLES DE LECTURE DU VERBE, mesurées sur « Je pose un
   // congé » et « Cere concediu » :
   //  ① un mot déjà lu comme OBJET n'est pas aussi un verbe — la racine
@@ -490,7 +490,7 @@ export function lesen(text, optionen = {}) {
   //    de la demande, pas la racine roumaine « ce » de la question.
   //  Hors de ces deux cas, l'ordre de la table décide comme avant.
   const objektWort = new Map(o.alle.map((x) => [x.text, x.id]));
-  const verbKandidaten = roh ? alleAusTabelle(VERBEN, n, sprache)
+  const verbKandidaten = roh ? alleAusTabelle(z ? z.verben : VERBEN, n, sprache)
     .filter((x) => !objektWort.has(x.text) || objektWort.get(x.text) === x.id) : [];
   const v = verbKandidaten.length
     ? verbKandidaten.filter((x) => x.text === verbKandidaten[0].text)
@@ -609,4 +609,55 @@ export function zuFrage(lesart) {
   if (!hatTag) fehlt.push("zeit");
   if (!l.objekt) fehlt.push("objekt");
   return { familie: null, fehlt };
+}
+
+// ============================================================
+//  G3 · 12.11.2026 — LES MOTS DE LA DEMANDE DU MITARBEITER : KRANK ET MATERIAL.
+//  (plan M2.smart-f4, GO M2 14:36Z ; interrupteur `josan.antrag_arten`, lu par l'hôte.)
+//
+//  Les tables d'hier ne changent PAS. Un ajout nommé ne vaut que si l'appelant le
+//  demande : `lesen(text, { zusatz: ["antrag"] })`. Sans `zusatz`, `lesen` lit
+//  exactement comme avant (mêmes verbes, mêmes objets, même rang).
+//  Les verbes ajoutés vont EN FIN de table : ceux d'avant gardent leur priorité
+//  (« Ich melde mich krank » : verbe `melde`, objet `krank`).
+// ============================================================
+export const ZUSATZ = Object.freeze({
+  antrag: Object.freeze({
+    verben: {
+      krank: { de: ["krank", "krankmeld", "krankschreib"], fr: ["malade"], en: ["sick", "ill"], tr: ["hasta"], pl: ["chory", "chora"], ro: ["bolnav"] },
+      brauche: { de: ["brauche", "brauchst", "benotige"], fr: ["besoin"], en: ["need"], tr: ["lazim", "ihtiyac"], pl: ["potrzeb"], ro: ["nevoie"] },
+    },
+    objekte: {
+      krank: { de: ["krank", "krankmeld", "krankschreib"], fr: ["malade"], en: ["sick", "ill"], tr: ["hasta"], pl: ["chory", "chora"], ro: ["bolnav"] },
+    },
+    //  Des racines de plus pour un objet qui existe : ce que le MA demande.
+    worte: {
+      material: { de: ["handschuh", "arbeitskleidung", "arbeitshose", "sicherheitsschuh", "warnweste", "helm", "werkzeug"], fr: ["gants", "outil"], en: ["gloves", "tool"] },
+    },
+    rangNach: { krank: "urlaub" },
+  }),
+});
+
+/** Les tables avec les ajouts nommés, ou `null` (= les tables d'hier). */
+function zusatzTabellen(namen) {
+  const liste = (Array.isArray(namen) ? namen : []).filter((x) => ZUSATZ[x]);
+  if (!liste.length) return null;
+  const verben = { ...VERBEN }; const objekte = { ...OBJEKTE }; const rang = [...OBJEKT_RANG];
+  for (const name of liste) {
+    const z = ZUSATZ[name];
+    for (const [id, e] of Object.entries(z.verben || {})) if (!verben[id]) verben[id] = e;
+    for (const [id, e] of Object.entries(z.objekte || {})) if (!objekte[id]) objekte[id] = e;
+    for (const [id, e] of Object.entries(z.worte || {})) {
+      if (!objekte[id]) continue;
+      const neu = { ...objekte[id] };
+      for (const [s, w] of Object.entries(e)) neu[s] = [...(neu[s] || []), ...w];
+      objekte[id] = neu;
+    }
+    for (const [id, nach] of Object.entries(z.rangNach || {})) {
+      if (rang.includes(id)) continue;
+      const i = rang.indexOf(nach);
+      rang.splice(i < 0 ? rang.length : i + 1, 0, id);
+    }
+  }
+  return { verben, objekte, rang };
 }

@@ -111,10 +111,15 @@ const ORDNUNG = [
     id: "veille-setzen",
     verben: ["sag_mir_wenn"],
     stufe: STUFE.VORBEREITEN,
-    titel: "Bescheid geben, wenn es eintrifft",
+    //  AUDIT-2 S5 (07.11) : aucun tour de garde ne relit les veilles en prod
+    //  (App.jsx n'importe que `wacheNeu`/`wacheMerken`) ; l'étape promettait
+    //  « meldet, sobald es eintrifft » et rendait « erledigt ». Elle dit ce
+    //  qu'elle fait : la veille est NOTÉE, la cloche n'existe pas encore.
+    titel: "Wache notieren",
     schritte: (l) => [
-      S(TUER.VEILLE, { text: l.roh, art: l.objekt || "frage", ziel: l.ort || l.kunde || null },
-        "Eine Wache setzen, die meldet, sobald es eintrifft"),
+      S(TUER.VEILLE, { text: l.roh, art: l.objekt || "frage",
+        ziel: l.ort ? { ort: l.ort } : (l.kunde ? { kunde: l.kunde } : null) },
+        "Die Wache auf diesem Gerät notieren — eine Meldung, wenn es eintrifft, gibt es noch nicht"),
     ],
   },
   {
@@ -155,7 +160,7 @@ const ORDNUNG = [
     stufe: STUFE.VORBEREITEN,
     titel: "Leistungsnachweise vorbereiten",
     schritte: (l) => [
-      S(TUER.GEH_ZU, { ziel: "ln", kw: l.zeit && l.zeit.kw != null ? l.zeit.kw : null, kunde: l.kunde || null },
+      S(TUER.GEH_ZU, { ziel: "ln", view: "ln", kw: l.zeit && l.zeit.kw != null ? l.zeit.kw : null, kunde: l.kunde || null },
         "Das LN-Management mit der Woche und dem Kunden öffnen"),
     ],
   },
@@ -166,7 +171,7 @@ const ORDNUNG = [
     stufe: STUFE.ZEIGEN,
     titel: "Den Monat prüfen",
     schritte: () => [
-      S(TUER.GEH_ZU, { ziel: "lohnmonat" }, "Den Lohn-Monat öffnen und den Prüfassistenten lesen"),
+      S(TUER.GEH_ZU, { ziel: "lohnmonat", view: "lohnmonat" }, "Den Lohn-Monat öffnen und den Prüfassistenten lesen"),
     ],
   },
   {
@@ -198,7 +203,7 @@ const ORDNUNG = [
     stufe: STUFE.ZEIGEN,
     titel: "Öffnen und zeigen",
     schritte: (l) => [
-      S(TUER.GEH_ZU, { ziel: zielVon(l) }, "Den Schirm öffnen, der das zeigt"),
+      S(TUER.GEH_ZU, { ziel: zielVon(l), view: zielVon(l) }, "Den Schirm öffnen, der das zeigt"),   // P028-1 (A.l-zero, 11.11) : la porte de l'hôte (`oeffneZiel`) n'ouvre que `z.view` — avec `ziel` seul, rien ne s'ouvrait et l'étape se disait « durchgeführt »
     ],
   },
 ];
@@ -210,6 +215,12 @@ function zielVon(l) {
     ln: "ln", dokument: "datencenter", fahrzeug: "fzliste", unterkunft: "unterkunft",
     monat: "lohnmonat", auftrag: "projekte", abweichung: "abweichungen", material: "material",
     posten: "plan", schicht: "plan", baustelle: "plan", person: "stamm", kette: "abwesenheiten",
+    //  11.11.2026 (revue P083, wagon 2) — « Zeig mir die Tankbelege » et « Zeig
+    //  mir den Urlaub » ouvraient le PLAN sous l'étape « Den Schirm öffnen, der
+    //  das zeigt » : le plan ne montre ni l'un ni l'autre. La grammaire lit ces
+    //  deux objets ; ils ont leur écran (le profil sans la vue reçoit le refus
+    //  de `go`, pas le plan à la place).
+    tankbeleg: "fuel", urlaub: "abwesenheiten", krank: "abwesenheiten",   // G3 : « krank » n'est lu que sous zusatz ["antrag"]
   };
   return nach[l.objekt] || "plan";
 }
@@ -239,7 +250,7 @@ export function zuAuftrag(lesart, opt = {}) {
   //  VERBE et son OBJET ; ce qui lui manque se dit ensuite, champ par champ.
   //  (Un seul ordre du catalogue porte un `braucht`, et son verbe n'est partagé
   //  avec aucun autre : la reconnaissance ne devient donc pas ambiguë.)
-  const treffer = ORDNUNG.find((o) => o.verben.includes(l.verb)
+  const treffer = [...ORDNUNG, ...ZUSATZ_ORDNUNG.filter((o) => (opt.zusatz || []).includes(o.zusatz))].find((o) => o.verben.includes(l.verb)   // G3 : les ordres ajoutés seulement sur demande
     && (!o.objekte || o.objekte.includes(l.objekt)));
   if (!treffer) return { auftrag: null, fehlt: ["auftrag"] };
 
@@ -274,3 +285,36 @@ export const auftragTitel = (id) => {
   const o = ORDNUNG.find((x) => x.id === txt(id));
   return o ? o.titel : null;
 };
+
+// ============================================================
+//  G3 · 12.11.2026 — DEUX DEMANDES DU MITARBEITER DE PLUS, SUR DEMANDE SEULEMENT.
+//  Même forme que `urlaub-beantragen` (niveau « zeigen », porte `gehZu` vers le
+//  formulaire de la maison ; la personne envoie elle-même). Elles ne sont lues
+//  que si l'appelant le demande (`zuAuftrag(l, { zusatz: ["antrag"] })`, avec
+//  `lesen(t, { zusatz: ["antrag"] })`) : sans cela, le catalogue est celui d'hier
+//  et `AUFTRAG_IDS` ne change pas. L'hôte le demande derrière `josan.antrag_arten`.
+// ============================================================
+export const ZUSATZ_ORDNUNG = Object.freeze([
+  {
+    id: "krank-melden", zusatz: "antrag",
+    verben: ["melde", "krank"],
+    objekte: ["krank"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Krankmeldung senden",
+    schritte: () => [
+      S(TUER.GEH_ZU, { tab: "antr", modal: "krank" },
+        "Die Krankmeldung öffnen; abgeschickt wird erst dort, mit deinem Ja"),
+    ],
+  },
+  {
+    id: "material-anfragen", zusatz: "antrag",
+    verben: ["brauche"],
+    objekte: ["material"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Material anfragen",
+    schritte: () => [
+      S(TUER.GEH_ZU, { tab: "antr", modal: "sonstige" },
+        "Einen Sonstigen Antrag für Material öffnen; abgeschickt wird erst dort, mit deinem Ja"),
+    ],
+  },
+]);

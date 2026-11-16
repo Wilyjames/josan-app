@@ -20,7 +20,7 @@ const repo = verwaltungRepository;
 const inTagen = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
 
 /** Type Pflicht + document (optionnellement geprüft) pour un MA. */
-async function pflichtDok({ ma = ANNA, ablaufAm = inTagen(300), geprueft = true, name = "Bahnärztliche Untersuchung" } = {}) {
+async function pflichtDok({ ma = ANNA, ablaufAm = inTagen(300), geprueft = true, name = "Aufenthaltstitel" } = {}) {   // restes 2 A (10.11.2026) : un Pflicht NON exempté — Anna n'a pas de fonction, donc se lit Helfer, que Bahnarzt / Psycho ne ferment plus
   const typ = await repo.dokumentTypSpeichern({ name, pflicht: true });
   const dok = await repo.dokumentSpeichern({ mitarbeiterId: ma.id, typId: typ.id, ablaufAm });
   if (geprueft) await repo.dokumentPruefen({ id: dok.id, status: "geprueft", akteur: "Verwaltung" });
@@ -110,7 +110,7 @@ describe("B · documents, Prüfung & verrou planbar (Bloc 9)", () => {
     const vw = await repo.uebersicht();
     const meine = dokumenteVon(vw.maDokumente, vw.dokumentTypen, ANNA.id);
     expect(meine).toHaveLength(1);
-    expect(meine[0].typName).toBe("Bahnärztliche Untersuchung");
+    expect(meine[0].typName).toBe("Aufenthaltstitel");
     expect(meine[0].tage).toBeLessThanOrEqual(15);
   });
   it("B2 · la Prüfung porte qui, quand, quoi", async () => {
@@ -162,7 +162,7 @@ describe("B · documents, Prüfung & verrou planbar (Bloc 9)", () => {
     const vw = await repo.uebersicht();
     const p = maPlanbar(vw.maDokumente.filter((d) => d.mitarbeiterId === ANNA.id), vw.dokumentTypen, []);
     expect(p.planbar).toBe(false);
-    expect(p.gruende[0].typName).toBe("Bahnärztliche Untersuchung");
+    expect(p.gruende[0].typName).toBe("Aufenthaltstitel");
   });
   it("B10 · régime STRICT : un type Pflicht sans AUCUN exemplaire bloque (fehlt)", async () => {
     await repo.dokumentTypSpeichern({ name: "Pflicht-Ohne-Dok", pflicht: true });

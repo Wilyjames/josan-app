@@ -1,0 +1,29 @@
+{
+  "quand": "2026-10-25T09:38:42.878Z",
+  "vehiculeId": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+  "fuehrerschein_benoit": {
+    "nom": "Benoit Muster",
+    "ligne_trouvee": true,
+    "toast": "fuhrpark — Diese Ansicht ist für dein Profil nicht freigegeben (Fuhrpark)",
+    "ligne_apres": "Benoit Muster\tT15-SIM5-B2\tB\t—\tGÜLTIG\t—\t✎"
+  },
+  "fuehrerschein_cem": {
+    "nom": "Cem Muster",
+    "ligne_trouvee": true,
+    "toast": "✓ Führerschein gespeichert",
+    "ligne_apres": "Cem Muster\tT15-SIM5-C2\tB\t31.12.2029\tGÜLTIG\t—\t✎"
+  },
+  "nb_protokolle_avant": 12,
+  "carte_trouvee": true,
+  "chip_avant": "👤 BENOIT MUSTER",
+  "option_benoit_visible": true,
+  "toast_sofort": "✓ Führerschein gespeichert",
+  "chip_apres_sofort": "👤 BENOIT MUSTER",
+  "option_cem_visible": true,
+  "periode_von": "2026-10-28",
+  "periode_bis": "2026-10-30",
+  "toast_periode": "✓ Zuordnung gespeichert",
+  "btn_historie_present": true,
+  "ligne_cem_trouvee": false,
+  "nb_protokolle_apres": 12
+}

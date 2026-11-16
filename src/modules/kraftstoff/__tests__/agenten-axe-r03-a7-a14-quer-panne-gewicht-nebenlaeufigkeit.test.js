@@ -69,7 +69,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 /** FRONTIERE R15 → R03 : le flux Kraftstoff FABRIQUE la difference ; c'est
@@ -282,20 +282,20 @@ describe("R03 · TRANSVERSAL/repetition — le solde double", () => {
   it("l'argent manquant porte au debit est IDEMPOTENT : deux clics, une seule dette", async () => {
     const { tx } = await schuldVonZehn();
     const a = await kraftstoffRepository.vorschussFehlend(
-      { transaktionId: tx.id, grund: "Schicht storniert" }, "Wilfrid", "kraftstoff");
+      { transaktionId: tx.id, grund: "Schicht storniert" }, "Proprietaire", "kraftstoff");
     const b = await kraftstoffRepository.vorschussFehlend(
-      { transaktionId: tx.id, grund: "Schicht storniert" }, "Wilfrid", "kraftstoff");
-    expect(a.betrag).toBe(-50);
+      { transaktionId: tx.id, grund: "Schicht storniert" }, "Proprietaire", "kraftstoff");
+    expect(a.betrag).toBe(-40); // 27.10.2026 (audit défaut 1) : −10 € déjà portés par le Beleg de 40 €, seul le reste s'écrit
     expect(b, "le second clic a fabrique une seconde dette").toBeNull();
-    expect(await konto(), "la dette ne doit etre comptee qu'une fois").toBe(-60);
+    expect(await konto(), "la dette ne doit etre comptee qu'une fois").toBe(-50); // 27.10.2026 (audit défaut 1) : −60 comptait l'écart du Beleg deux fois — 50 € reçus, 50 € dus
   });
 
   it("F5 en pleine RECONNAISSANCE DE PERTE : la limite du mois tient (TEST 58)", async () => {
     const { tx } = await schuldVonZehn();
     await kraftstoffRepository.belegverlustErfassen(
-      { transaktionId: tx.id, grund: "Bon verloren" }, "Wilfrid", "kraftstoff");
+      { transaktionId: tx.id, grund: "Bon verloren" }, "Proprietaire", "kraftstoff");
     await expect(kraftstoffRepository.belegverlustErfassen(
-      { transaktionId: tx.id, grund: "Bon verloren" }, "Wilfrid", "kraftstoff"))
+      { transaktionId: tx.id, grund: "Bon verloren" }, "Proprietaire", "kraftstoff"))
       .rejects.toThrow();
     const u = await kraftstoffRepository.leitstand();
     expect((u.belegverluste || []).filter((v) => v.maId === ANNA.id),

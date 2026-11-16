@@ -1,0 +1,168 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc3c-degat-verifie-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:50:04.614Z",
+ "ce_que_je_verifie": "si ma propre passe 3 b (première version) a SUPPRIMÉ une ligne de personne d'une Schicht de KW45, en cliquant `kasten.person-loeschen` par un sélecteur de repli qui cherchait « un bouton dans la cellule de nom »",
+ "le_sélecteur_fautif": "p.querySelector(\"button\") || p.closest(\"td\").querySelector(\"button.jw-knopf, button\") — or le <td> de la cellule de nom contient AUSSI le bouton 🗑 `k2-zeile-weg` / `kasten.person-loeschen` (App.jsx:10852), qui n'existe QUE si le compte peut écrire (`!nurLesen`). Avec p-rolle-lohn il est absent ; avec p-rolle-einsatzleiter il est là",
+ "l_indice": "entre mes deux passes, la carte n°0 de KW45 est passée de DEUX lignes de poste (150 SA en zeile 0, 100 SI en zeile 1) à UNE (100 SI, en zeile 0) — la forme d'une ligne supprimée et d'une liste réindexée",
+ "build_servi": "index-CYE75cJk.js",
+ "kw45_vue_d_ensemble": {
+  "nb_cartes": 38,
+  "postes_total": 3,
+  "postes_offen": 3,
+  "confirmations": {
+   "0/0": 38
+  },
+  "bandeau": "⛔ 38 Schichten unvollständig",
+  "nur_lesen": true
+ },
+ "carte_0": {
+  "fonctions_des_lignes": [
+   {
+    "valeur": "100 SI",
+    "zeile": "0",
+    "tag": "Mon Nov 02 2026"
+   }
+  ],
+  "champs_de_nom": [
+   {
+    "valeur": "",
+    "zeile": "0"
+   }
+  ],
+  "boutons_de_suppression_visibles_pour_moi": 0
+ },
+ "journal": {
+  "titres": [],
+  "nb_lignes_lues": 12,
+  "mots_presents": [
+   "Schicht",
+   "Wochenplan"
+  ],
+  "lignes_du_jour": [],
+  "lignes_parlant_de_suppression": []
+ },
+ "ecritures_reseau_de_ma_main": [
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  },
+  {
+   "methode": "PATCH",
+   "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state"
+  }
+ ],
+ "nb_ecritures": 28,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": []
+}

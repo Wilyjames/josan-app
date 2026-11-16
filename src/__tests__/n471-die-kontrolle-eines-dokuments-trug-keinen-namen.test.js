@@ -91,7 +91,7 @@ describe("n°471 · le contrôle d'un document porte un nom entier, ou aucun", (
     const jsx = lis("src/modules/verwaltung/components/VerwaltungBereich.jsx");
     expect(jsx, "le repli sur un rôle est parti")
       .not.toContain('akteur: (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung", notiz });');
-    expect(jsx).toContain("akteur: clean(unterzeichner) || null, notiz });");
+    expect(jsx).toContain("akteur: clean(unterzeichner) || null, notiz, maName: (ma && ma.name) || null });");   // AV-22 (VW-02, t41, 15.11.2026) : l'écran passe aussi le nom du MA de la pièce ; le signataire reste l'acteur.
     expect(jsx, "la date se montre même sans nom")
       .toContain('d.pruefung && d.pruefung.am');
     expect(jsx).toContain('${d.pruefung.wer || tt("ohne Namen")}');
@@ -107,6 +107,6 @@ describe("n°471 · le contrôle d'un document porte un nom entier, ou aucun", (
     const montage = app.slice(i, app.indexOf("/>", i));
     expect(montage).toContain("unterzeichner={unterzeichnerName(props.account?.email,props.dispoProfiles)}");
     // Wortlaut 260 : la ligne de l'acteur de session garde le prénom.
-    expect(app).toContain("setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||\"\"");
+    expect(app).toContain("setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||dispoName(account?.email,dispoProfiles,null)");
   });
 });

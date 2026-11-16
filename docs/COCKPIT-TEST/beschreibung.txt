@@ -1,0 +1,1645 @@
+JOSAN-BAHNBETRIEB
+
+
+
+
+Josan
+Cockpit
+Funktions- und Systembeschreibung
+
+Die gemeinsame Plattform für Einsatzplanung,
+Mitarbeiter, Nachweise, Ressourcen und
+wirtschaftliche Steuerung im Bahnbetrieb.
+
+
+
+
+BETRIEB                                   NACHWEISE                STEUERUNG
+
+Planung und Durchführung                  Dokumente und Qualität   Kosten und Verantwortung
+
+
+
+
+Ausführliche Beschreibung in deutscher Sprache
+
+Stand des lokalen Projekts: 29. Oktober 2026
+
+
+Erstellt aus Handbüchern, aktuellen Modulen und Rollenregeln.
+         JOSAN COCKPIT                                                                         FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+ORIENTIERUNG
+
+
+
+Inhalt und Lesehilfe
+Eine ausführliche Beschreibung für Menschen, die Josan Cockpit als Ganzes verstehen möchten:
+vom Mitarbeiter auf der Baustelle bis zur Geschäftsführung.
+
+03     Was Josan Cockpit ist                                   18   Lohnvorbereitung und Monatsabschluss
+
+04     Wie die Informationen zusammenhängen                    19   Rechnungen, Ausgaben und Erlöse
+
+05     Rollen, Zuständigkeiten und Rechte                      20   Controlling und Wirtschaftlichkeit
+
+06     Die Anwendung für Mitarbeiter                           21   Projekte, Soll/Ist und Nachträge
+
+07     Einsatzplanung und Wochensteuerung                      22   Qualitätsmanagement und Sicherheit
+
+08     Anwesenheit, Ist-Zeiten und Durchführung                23   Geschäftsführung und Teamkoordination
+
+09     Personalverwaltung und Qualifikationen                  24   Geräte, Installation und Bedienung
+
+10     Leistungsnachweise und Unterschriften                   25   Offline-Nutzung und technische Grundlage
+
+11     Kommunikation, Aufgaben und Assistent                   26   Datenschutz und verlässliche Interpretation
+
+12     Dokumente, Akten und Verlauf                            27   Interne Bewertung und Stellungnahmen
+
+13     Kraftstoff und Tankgeld                                 28   Einführung, Übung und Administration
+
+14     Fahrgemeinschaften und Wegeplanung                      29   Drei Abläufe aus der Praxis
+
+15     Fuhrpark und Fahrzeugverwaltung                         30   Begriffe auf einen Blick
+
+16     Material, Lager und Verbrauch                           31   Quellengrundlage und Einordnung
+
+17     Unterkünfte, Belegung und Verträge                      32   Weitere Quellen und Prüfhinweise
+
+
+
+
+     Wie diese Beschreibung zu lesen ist
+     Beschrieben wird der am 29. Oktober 2026 lokal vorliegende Projektstand. Grundlage sind die aktuelle
+     Anwendungslogik, Rollenregeln, integrierten Lernkapitel und ergänzend die Handbücher. Bei Abweichungen hat
+     die aktuelle Logik Vorrang. Die Beschreibung ist keine Bestätigung, dass jede Funktion in jeder produktiven
+     Konfiguration freigeschaltet ist.
+
+
+Wichtige Unterscheidung
+Planung, Rückmeldung, Prüfung, Freigabe, Versand, Kundenannahme und Zahlung sind unterschiedliche
+Vorgänge. Ein grüner Status in einem dieser Schritte bestätigt nicht automatisch die anderen Schritte. Genau diese
+Trennung macht den Zusammenhang der Anwendung verständlich.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                02 / 32
+Grundlage: Q1-Q20 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                              FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Was Josan Cockpit ist
+Josan Cockpit ist die zentrale Arbeits- und Steuerungsplattform für Josan-Bahnbetrieb. Sie
+verbindet den täglichen Bahnbetrieb und die Baustellensicherung mit den kaufmännischen und
+administrativen Abläufen des Unternehmens.
+
+Ein gemeinsamer Arbeitszusammenhang
+Im Mittelpunkt stehen Einsätze und Schichten: wer arbeitet wann, wo, in welcher Funktion und für welchen
+Auftrag? An diese Informationen knüpfen Bestätigung, Anwesenheit, tatsächliche Durchführung,
+Leistungsnachweise, Material, Fahrzeuge, Fahrten, Unterkünfte, Kosten und Erlöse an. Eine Baustelle wird
+dadurch sowohl als operativer Einsatzort als auch als wirtschaftlicher Vorgang sichtbar.
+
+
+          01                       02                        03          04           05                  06
+        Planen                 Bestätigen               Durchführen   Nachweisen   Abrechnen           Auswerten
+
+
+
+
+Für das Büro und für unterwegs
+Mitarbeiter sehen ihre eigenen Einsätze, Unterlagen, Stunden, Anträge und Nachrichten. Die Fachabteilungen
+bearbeiten die Vorgänge ihres Zuständigkeitsbereichs. Einsatzleitung und Geschäftsführung erkennen offene
+Entscheidungen, Engpässe und wirtschaftliche Risiken. Je nach Rolle sieht dieselbe Plattform deshalb sehr
+unterschiedlich aus.
+
+Der praktische Nutzen
+Informationen werden am fachlich passenden Ort erfasst und in anderen Bereichen weiterverwendet. Eine
+geänderte Schicht wirkt sich auf Bestätigungen und Folgevorgänge aus. Ein zugeordneter Beleg ergänzt die
+Baustellenakte. Ein anerkannter Leistungsnachweis unterstützt die Abrechnung. Eine wirtschaftliche Auffälligkeit
+kann zu einer Aufgabe oder Entscheidung werden.
+
+
+   Der Kern in einem Satz
+   Josan Cockpit hält Einsatzplanung, Durchführung, Nachweise, Ressourcen und wirtschaftliche Steuerung in einem
+   nachvollziehbaren Prozess zusammen.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                     03 / 32
+Grundlage: Q1, Q2, Q3 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                           FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Wie die Informationen zusammenhängen
+Die Anwendung lebt von Verbindungen zwischen Datensätzen. Eine einzelne Eingabe ist häufig die
+Grundlage für mehrere Abteilungen.
+
+
+  Bezug                                    Bedeutung im Gesamtsystem
+
+  Baustelle und Schicht                    Ort, Zeitraum, Team, Funktionen, Ansprechpartner, Material und Bearbeitungsstand
+                                           eines Einsatzes.
+
+  A-Nummer und Projekt                     Fachliche Zuordnung von Leistungen, Rechnungen und Kosten; mehrere Baustellen
+                                           können zu einem Projekt gehören.
+
+  Mitarbeiter                              Verfügbarkeit, persönliche Unterlagen, Qualifikationen, Einsatzzuordnung und eigene
+                                           Rückmeldungen.
+
+  Beleg und Dokument                       Nachweis zu einem fachlichen Objekt, zum Beispiel Schicht, Fahrzeug, Mitarbeiter
+                                           oder Kraftstoffanfrage.
+
+  Entscheidung und Verlauf                 Wer hat wann was geprüft, freigegeben, abgelehnt oder korrigiert, und aus welchem
+                                           Grund?
+
+
+
+Die A-Nummer als Verbindung
+Auftragsbezüge helfen, den Plan mit Leistungsnachweisen, Rechnungen und wirtschaftlichen Auswertungen zu
+verbinden. Dabei reicht eine ähnlich klingende Baustellenbezeichnung nicht aus: Zeitraum, Auftrag und tatsächlich
+abgedeckte Leistung müssen zusammenpassen. Vorschläge zur Zuordnung brauchen eine fachliche Prüfung.
+
+Quelle und Auswertung bleiben unterscheidbar
+Die Personalverwaltung pflegt Nachweise, der Fuhrpark seine Fahrzeugdaten, die Lohnbuchhaltung ihre Regeln
+und die Materialwirtschaft ihre Bewegungen. Das Controlling verwendet diese Informationen für Zuordnungen
+und Auswertungen. Eine Analyse ersetzt keine Korrektur am fachlichen Ursprung.
+
+
+   Beispiel einer Planänderung
+   Wird eine Schicht geändert oder storniert, sind Bestätigung, Ressourcen, Nachweisbedarf und kaufmännische
+   Folgen neu zu beurteilen. Bereits erfasste tatsächliche Vorgänge verschwinden dadurch nicht automatisch.
+   Beispielsweise bleibt eine gebuchte Materialbewegung erhalten, auch wenn die Reservierung entfällt.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                    04 / 32
+Grundlage: Q1, Q3, Q10, Q13 | Quellenverzeichnis am Ende des Dokuments
+           JOSAN COCKPIT                                                                          FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Rollen, Zuständigkeiten und Rechte
+Ein persönliches Konto bestimmt den erlaubten Zugriff. Mehrere Profile können zu einem Konto
+gehören. Die Auswahl eines Profils oder eines Anmelde-Reiters verleiht für sich allein keine
+zusätzlichen Rechte.
+
+
+  Profil                                      Hauptaufgabe
+
+  Mitarbeiter                                 Eigene Einsätze, Bestätigungen, Stunden, Unterlagen und Anträge.
+
+  Einsatzleitung                              Woche planen, Schichten besetzen, Ausfälle und Durchführung bearbeiten.
+
+  Teamleiter                                  Koordination, Entscheidungen, Aufgaben, Ziele und Nachverfolgung.
+
+  Geschäftsführung                            Gesamtüberblick, Prioritäten und übergreifende Entscheidungen.
+
+  Verwaltung                                  Personalakten, Nachweise, Fristen und administrative Bearbeitung.
+
+  Lohnbuchhaltung                             Stunden prüfen, Vergütungsregeln, Klärungen und Monatsabschluss.
+
+  LN-Management                               Leistungsnachweise vorbereiten, prüfen, zuordnen und verfolgen.
+
+  Kraftstoff                                  Tankgeldanfragen, Belege, Salden und Rückzahlungen.
+
+  Fuhrpark                                    Fahrzeuge, Zuordnungen, Übergaben, Fristen und Fahrzeugkosten.
+
+  Materialwirtschaft                          Bestände, Reservierungen, Ausgabe, Rückgabe und Verbrauch.
+
+  Unterkunft                                  Unterbringungsbedarf, Belegung, Verträge und Zahlungen.
+
+  Fahrgemeinschaft                            Fahrten zusammenstellen, Vorschläge prüfen und bestätigen.
+
+  Statistiker                                 Kostenzuordnung, Datenqualität und Wirtschaftlichkeitsanalyse.
+
+  Projektmanager                              Projektakte, Budget, Soll/Ist, Machbarkeit und Nachträge.
+
+  Qualitätsmanagement                         Abweichungen, Vorlagenfreigaben und Auditvorbereitung.
+
+  Administrator                               Konten, Rechte, Systemzustand und technische Verwaltung.
+
+
+Sakra ist zusätzlich ein Einsatzkontext
+Die für die Sicherungsaufsicht eingesetzte Person erhält schichtbezogene Aufgaben und eine entsprechende
+Mappe. Diese Verantwortung ist von einem allgemeinen Büroprofil zu unterscheiden.
+
+
+   Rechte hängen vom Bereich ab
+   Die aktuellen Standard-Schreibrechte des Plans liegen bei Administrator, Geschäftsführung und Einsatzleitung.
+   Der Teamleiter besitzt dadurch keine pauschale Schreibberechtigung für andere Abteilungen. Maßgeblich ist allein die
+   aktuelle Rollenmatrix: Rechte ergeben sich nur aus dem Profil, nicht aus Kontoeinstellungen.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                   05 / 32
+Grundlage: Q2, Q3, Q5 | Quellenverzeichnis am Ende des Dokuments
+           JOSAN COCKPIT                                                                        FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Die Anwendung für Mitarbeiter
+Die Mitarbeiteransicht konzentriert sich auf die eigene Arbeit. Sie macht Einsatzinformationen,
+Rückmeldungen und den Kontakt zum Büro direkt auf dem Handy zugänglich.
+
+Heute und die persönliche Schichtmappe
+Die Tagesansicht zeigt die eigene Schicht mit Beginn und Ende, Treffpunkt, Funktion, offenen Punkten und
+zugehörigen Dokumenten. Von hier aus lässt sich auch der Schichtchat öffnen. Offene oder nicht gemessene
+Angaben sind erkennbar und dürfen nicht als erledigt gelesen werden.
+
+Plan und Bestätigung
+Im Plan stehen kommende Einsätze mit Baustelle, Kunde, Zeitraum, Ansprechpartner und Team. Mitarbeiter
+bestätigen ihre Teilnahme oder lehnen mit Begründung ab. Eine wesentliche Änderung kann eine neue
+Bestätigung verlangen. Routenaufruf, Kontaktaktionen und Kalenderexport erleichtern die Vorbereitung.
+
+
+  Bereich                            Was Mitarbeiter dort erledigen
+
+  Stunden                            Eigene Netto-Stunden nach Tag, Woche oder Monat prüfen und das Urlaubskonto
+                                     einsehen.
+
+  Chat                               Mit den zugeordneten Kollegen und den zuständigen Bürobereichen kommunizieren.
+
+  Material                           Übernommenes Material, offene Rückgaben und schichtbezogene Angaben prüfen.
+
+  Anträge                            Zum Beispiel Urlaub, Krankheit, Kraftstoff oder weitere persönliche Anliegen einreichen
+                                     und deren Bearbeitungsstand verfolgen.
+
+  Profil                             Kontakt- und Startangaben, Sprache, Verfügbarkeit, Notfallkontakt und Darstellung pflegen.
+
+
+
+Verfügbarkeit ist keine Genehmigung
+Angaben wie arbeitsbereit oder nicht verfügbar helfen der Disposition. Sie sind von einem Urlaubsantrag und
+einer genehmigten Abwesenheit zu unterscheiden. Eine Krankmeldung, ein Problem auf der Baustelle oder eine
+nachträgliche Absage lösen jeweils ihren eigenen Vorgang aus.
+
+
+   Die eigene Sicht hat Grenzen
+   Die operative Stundenübersicht zeigt keine frei zugänglichen Lohnkalkulationen oder internen
+   Zuverlässigkeitsnoten. Zugriff auf sensible Informationen richtet sich nach dem jeweiligen Dokument- und
+   Berechtigungskontext.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                     06 / 32
+Grundlage: Q2, Q4, Q5 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Einsatzplanung und Wochensteuerung
+Die Einsatzleitung führt den Plan als gemeinsame Arbeitsgrundlage. Eine Schicht enthält deutlich
+mehr als einen Namen in einem Kalender.
+
+Was zu einer Schicht gehört
+Erfasst werden unter anderem Baustelle, Kunde und Auftragsbezug, Tage beziehungsweise Zeitraum, Uhrzeiten,
+Treffpunkt, Ansprechpartner, Team, Funktionen und Ressourcen. Mehrtägige Einsätze, Wochenübersichten und
+Detailkarten ermöglichen sowohl die schnelle Besetzung als auch die genaue Vorbereitung.
+
+Geeignete Personen auswählen
+Bei der Besetzung spielen Verfügbarkeit, Abwesenheit, Qualifikationen und andere Einsatzkonflikte zusammen.
+Die Anwendung unterscheidet zwischen allgemeinen Pflichtunterlagen und Nachweisen für eine bestimmte
+Funktion. Welche fehlenden oder abgelaufenen Dokumente blockieren, hängt von den hinterlegten Regeln ab.
+
+Bestätigungen gezielt verfolgen
+Offene Bestätigungen sind vom bestätigten oder abgelehnten Einsatz zu unterscheiden. In der aktuellen Planlogik
+steht Orange für offen, Grün für bestätigt und Rot für abgelehnt. Nach relevanten Änderungen muss geprüft
+werden, ob die bisherige Bestätigung noch gilt. So bleibt sichtbar, welche Zusage zu welchem Planstand gehört.
+
+Von der Planung zur Durchführung
+Kurzfristige Ausfälle, Rückmeldungen aus der Mannschaft und Probleme vor Ort werden an die zuständige
+Einsatzleitung weitergegeben. Der Plan ist die Vorgabe; die Durchführung und tatsächlichen Zeiten werden
+gesondert festgestellt. Erst diese Unterscheidung liefert eine verlässliche Grundlage für Nachweis und
+Abrechnung.
+
+
+   Prüfungen unterstützen die Disposition
+   Hinweise zu Zeitkonflikten, Qualifikationen oder Ressourcen sind eine Entscheidungsgrundlage. Aus einer
+   vorhandenen Warnfunktion folgt keine pauschale Bestätigung, dass jeder Einsatz arbeitsrechtlich oder betrieblich
+   zulässig ist. Konfiguration und fachliche Freigabe bleiben entscheidend.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                       07 / 32
+Grundlage: Q2, Q3, Q5, Q6 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                               FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Anwesenheit, Ist-Zeiten und Durchführung
+Josan Cockpit unterscheidet zwischen geplanter Arbeit, bestätigter Teilnahme, gemeldeter
+Anwesenheit und geprüfter tatsächlicher Leistung.
+
+Der Zeitbefund
+Für eine Person, eine Schicht und einen Tag kann ein Zeitbefund geführt werden. Er dokumentiert die Herkunft
+der Information, Anwesenheit und tatsächliche Zeiten beziehungsweise Stunden. Eine Übernahme von
+Planwerten in den Ist-Befund braucht einen ausdrücklichen Bestätigungsschritt. Ein Plan allein ist damit kein
+Beweis für geleistete Arbeit.
+
+Rückmeldung durch Mitarbeiter und Sakra
+Mitarbeiter können ihre Anwesenheit beziehungsweise abweichende Zeiten melden. Im passenden Einsatzkontext
+erfasst die Sicherungsaufsichtskraft (Sakra) die Angaben des eigenen Teams für den betreffenden Tag. Die
+Einsatzleitung ordnet Unklarheiten und Abwesenheitsgründe fachlich ein. Für die weitere Abrechnung existieren
+gesonderte Prüfrechte und Freigaben.
+
+
+  Vorgang                                          Aussage
+
+  Schicht bestätigt                                Die Person hat ihre Teilnahme am betreffenden Planstand zugesagt.
+
+  Ich bin vor Ort                                  Die Person hat eine Anwesenheitsmeldung mit Zeitpunkt ausgelöst.
+
+  Ist-Zeiten erfasst                               Es liegt eine Rückmeldung zur tatsächlich geleisteten Zeit vor.
+
+  Befund geprüft/freigegeben                       Ein berechtigter Bearbeiter hat den relevanten Sachverhalt für den nächsten
+                                                   Prozessschritt qualifiziert.
+
+
+
+Nachvollziehbare Korrekturen
+Abweichungen zwischen Soll und Ist werden sichtbar und können geklärt werden. Für die Lohnbuchhaltung zählt
+die qualifizierte Grundlage. Fehlende Angaben dürfen nicht stillschweigend als null Stunden oder als vollständig
+erledigte Schicht interpretiert werden.
+
+
+   Keine laufende GPS-Zeiterfassung
+   Der untersuchte Check-in speichert eine bewusst ausgelöste Anwesenheitsmeldung. Er belegt keine fortlaufende
+   Standortverfolgung. Die freiwillige Standortsendung im Notfall ist ein eigener Vorgang.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                       08 / 32
+Grundlage: Q4, Q6 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                  FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Personalverwaltung und Qualifikationen
+Die Verwaltung hält die personellen Voraussetzungen für den Einsatz aktuell. Der Status einer
+Personalakte wirkt sich auf die Planbarkeit aus.
+
+Personalakte und Fristen
+Die Anwendung bündelt personenbezogene Unterlagen, Gültigkeitszeiträume und administrative Informationen.
+Fristenübersichten helfen, bald ablaufende Nachweise rechtzeitig zu bearbeiten. Mitarbeiter können dafür
+vorgesehene Dokumente einreichen; die fachlich zuständige Stelle prüft und vervollständigt den Vorgang.
+
+Ein Upload ist noch kein geprüfter Nachweis
+Für wirksame Voraussetzungen unterscheidet die Logik zwischen vorhanden, gültig und geprüft. Ein
+hochgeladenes Bild mit ungeklärtem Inhalt ersetzt keinen fachlich anerkannten Nachweis. Ebenso ist ein Datum
+allein keine Bestätigung, dass das Dokument geprüft wurde.
+
+Funktionsbezogene Einsatzfähigkeit
+Eine abgelaufene oder fehlende Qualifikation kann eine bestimmte Funktion betreffen, ohne jede andere Tätigkeit
+zu sperren. Allgemeine Pflichtunterlagen wirken breiter. Im aktuellen Regelwerk lässt sich unterscheiden, ob nur
+abgelaufene oder auch fehlende Dokumente blockieren. Eine pauschale Aussage, jedes fehlende Dokument sperre
+immer jede Planung, wäre deshalb falsch.
+
+Schulungen, PSA und Abwesenheiten
+Schulungs- und Qualifikationsinformationen, persönliche Schutzausrüstung, Urlaub und weitere Abwesenheiten
+stehen im Zusammenhang mit dem Personalbestand und der Einsatzplanung. Die zuständigen Bearbeiter
+verfolgen offene Anträge und Unterlagen. Die Anwendung zeigt die hinterlegten betrieblichen Regeln; eine Frist in
+der Oberfläche ist nicht automatisch eine gesetzliche Vorgabe.
+
+
+   Sensible Personalunterlagen
+   Medizinische Dokumente gehören in einen besonders geschützten Zugriffsbereich. Ein berechtigter
+   Verwaltungszugriff ist von einer allgemeinen Einsicht in eine Baustelle oder einen Plan zu unterscheiden. Interne
+   Bewertungen und persönliche Notfallkontakte benötigen ebenfalls ihren eigenen Schutz.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                         09 / 32
+Grundlage: Q2, Q4, Q5, Q7 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                 FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Leistungsnachweise und Unterschriften
+Leistungsnachweise verbinden die vor Ort erbrachte Arbeit mit der prüfbaren Dokumentation für
+den Kunden und die Abrechnung.
+
+Ein gemeinsames LN-Postfach
+Das LN-Management führt eingehende Scans und digital vorbereitete Dokumente in einem gemeinsamen
+Arbeitsbereich. Unterstützte Vorlagen umfassen die Formate InfraGO, FWD und FSG. Dokumente werden einem
+Auftrag, einer Baustelle, einer Schicht und dem passenden Leistungszeitraum zugeordnet.
+
+
+          01                        02                       03             04          05                   06
+     Vorbereiten                  Prüfen                  Freigeben     Adressieren   Annahme            Abdeckung
+
+
+
+
+Vorbereitung und Unterschrift vor Ort
+Angaben aus dem Plan und dem qualifizierten Leistungskontext können in die Vorbereitung einfließen. Beteiligte
+lesen das betreffende Dokument und unterschreiben im vorgesehenen Ablauf selbst auf dem Gerät. Die
+Anwendung führt dabei Dokumentversion, Beteiligte und Bearbeitungsschritte zusammen. Eine vorbereitete Datei
+ist von einer unterschriebenen Fassung zu unterscheiden.
+
+Jeder weitere Schritt hat eine eigene Bedeutung
+Ein Upload bedeutet zunächst, dass eine Datei eingegangen ist. Eine interne Freigabe bestätigt die betreffende
+Bearbeitungsstufe. Ein Versand braucht den vorgesehenen Empfänger und Kanal. Die Kundenannahme sowie die
+Abdeckung eines bestimmten Leistungszeitraums werden gesondert beurteilt. Auch mehrere Unterlagen können
+nötig sein, um einen Zeitraum vollständig abzudecken.
+
+Ablehnen, korrigieren und erneut prüfen
+Fehlende oder unpassende Unterlagen werden begründet zurückgegeben. Eine Korrektur muss auf dem richtigen
+Dokumentstand beruhen. Ändert sich ein freigegebener Inhalt, sind die bisherigen Bestätigungen nicht ohne
+Prüfung auf die neue Fassung übertragbar.
+
+
+   Digitale Unterschrift richtig einordnen
+   Der Code belegt einen dokumentbezogenen Unterschriftsablauf und die zugehörige Nachverfolgung. Daraus wird
+   hier keine Aussage über eine qualifizierte elektronische Signatur oder die automatische rechtliche Anerkennung
+   jeder Datei abgeleitet.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                        10 / 32
+Grundlage: Q5, Q6, Q8, Q18 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Kommunikation, Aufgaben und Assistent
+Informationen sollen zur zuständigen Person und zur passenden Handlung führen. Dafür verbindet
+Josan Cockpit Chats, Benachrichtigungen, Aufgaben und geführte Unterstützung.
+
+Chat und Schwarzes Brett
+Schichtbezogene Chats dienen der Abstimmung des eingesetzten Teams. Gespräche mit den zuständigen
+Bürobereichen bilden einen weiteren Kanal. Aushänge auf dem Schwarzen Brett können gezielt veröffentlicht und
+mit Lesebestätigungen verbunden werden. Empfängerkreis und Zugriffsrechte richten sich nach dem jeweiligen
+Vorgang.
+
+Benachrichtigungen mit Ziel
+Die Benachrichtigungsübersicht sammelt unter anderem neue oder geänderte Schichten, offene Bestätigungen,
+fehlende Belege und anstehende Rückgaben. Prioritäten helfen bei der Reihenfolge. Eine Nachricht soll in den
+betreffenden fachlichen Vorgang führen, damit der Bearbeiter nicht erst die gesamte Anwendung durchsuchen
+muss.
+
+Aufgaben und Kompass
+Persönliche Aufgaben, zugewiesene Arbeit und vom System erkannte Auffälligkeiten lassen sich zusammenführen.
+Aus einem Hinweis wird erst durch bewusste Übernahme beziehungsweise Zuweisung eine verantwortete
+Aufgabe mit Termin. Rückfragen, Antworten und Fortschritt machen die Bearbeitung für die koordinierende Stelle
+sichtbar.
+
+Der Josan-Assistent
+Der untersuchte Assistent erkennt Fragen mit lokalen Erkennungsmustern in der App. Versteht er einen Satz nicht,
+formuliert eine KI ihn um (nur dieser Satz verlässt, pseudonymisiert, das Haus); die Antwort kommt weiterhin aus
+den Daten der App. Er unterstützt beim Verstehen, Finden und bei begrenzten geführten Aktionen. Bestimmte
+Planungsaufträge können nach Vorschau und ausdrücklichem Ja ausgeführt werden, wenn Rechte und Voraussetzungen passen. Der belegte Planungsweg
+besetzt eine vorhandene freie Zeile; er erzeugt nicht beliebig neue Schichten oder neue Planzeilen.
+
+
+   Spracheingabe hängt vom Gerät ab
+   Diktieren und Vorlesen nutzen die verfügbaren Browserfunktionen. Die Mikrofonfreigabe ist erforderlich. Die
+   Spracherkennung kann einen Dienst des Browseranbieters verwenden; aus der lokalen Assistentenlogik folgt
+   deshalb keine Zusage, dass diktiertes Audio stets auf dem Gerät bleibt.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                       11 / 32
+Grundlage: Q2, Q9, Q16 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                              FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Dokumente, Akten und Verlauf
+Dateien werden mit dem fachlichen Gegenstand verbunden. Dadurch entsteht eine Akte, die auch
+für andere berechtigte Bearbeiter auffindbar bleibt.
+
+Datencenter und fachliche Postfächer
+Leistungsnachweise, Tankbelege, Personalunterlagen, Baustellenfotos und andere Dateien erscheinen nach ihrem
+Zusammenhang geordnet. Das Datencenter ist der übergreifende Zugang; Baustellen- und Fahrzeugpostfächer
+zeigen die Unterlagen des jeweiligen Objekts. Bearbeitungsstände helfen, neue, offene, erledigte oder archivierte
+Vorgänge auseinanderzuhalten.
+
+Ein Dokument, mehrere Zugänge
+Die Datei bleibt ihrem Ursprung zugeordnet, auch wenn sie in mehreren Sichten erreichbar ist. Eine Bearbeitung
+oder Entfernung muss deshalb im fachlichen Zusammenhang beurteilt werden. Papierkorb- und
+Wiederherstellungsfunktionen sind von einer endgültigen Löschung zu unterscheiden. Nicht jedes Objekt besitzt
+denselben Lebenszyklus.
+
+Lesen vor Bestätigen
+Die Anwendung verwendet Dokumentleser und Vorschauen, damit relevante Unterlagen vor einer Unterschrift
+oder Entscheidung tatsächlich geöffnet werden können. Lesestand, Version und Entscheidung gehören
+zusammen. Wird eine alte Version ausgetauscht, muss geprüft werden, welche Bestätigungen noch gültig sind.
+
+Der Verlauf dokumentiert Entscheidungen
+Der globale Verlauf hält wesentliche Aktionen mit Bearbeiter, Rolle, Zeitpunkt und fachlichem Kontext fest.
+Gründe, Zustandsänderungen und Richtigstellungen machen spätere Rückfragen nachvollziehbar. Eine
+Richtigstellung ergänzt die Geschichte, statt die ursprüngliche Entscheidung unsichtbar umzuschreiben.
+
+
+   Nachvollziehbar ist nicht automatisch unveränderbar
+   Der Verlauf und die Nachweiskette unterstützen interne Kontrolle und Audits. Diese Beschreibung behauptet
+   damit weder eine externe Zertifizierung noch eine pauschale rechtssichere Archivierung aller Daten.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                     12 / 32
+Grundlage: Q1, Q2, Q8, Q17 | Quellenverzeichnis am Ende des Dokuments
+          JOSAN COCKPIT                                                                          FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Kraftstoff und Tankgeld
+Das Kraftstoffmodul verbindet den Einsatz, die zugehörige Fahrt, eine Anfrage, den Beleg und den
+finanziellen Ausgleich.
+
+Anfragen sachlich prüfen
+Eine Anfrage nennt Person, Anlass beziehungsweise Einsatz und die relevanten Fahrtdaten. Berechnungen können
+Strecke, Umwege, Startpunkt, Verbrauch und hinterlegte Preise berücksichtigen. Die Prüfung kann auch sichtbar
+machen, ob eine Unterkunft oder eine Fahrgemeinschaft als Alternative sinnvoll gewesen wäre. Die Entscheidung
+trifft der berechtigte Bearbeiter.
+
+Belege und OCR
+Fotos und PDF-Seiten können mit lokalem Tesseract-OCR verarbeitet werden. Das System versucht unter anderem
+Betrag, Liter und Datum zu lesen. Erkannte Werte, Abweichungen und Unsicherheiten sind Hilfen für die Prüfung.
+Mehrere Tickets und fehlgeschlagene Erkennungen dürfen nicht stillschweigend als vollständig geprüfter
+Gesamtbeleg gelten.
+
+
+  Stufe                                  Was dabei geklärt wird
+
+  Anfrage                                Ist der Anlass nachvollziehbar und richtig dem Einsatz zugeordnet?
+
+  Freigabe                               Welcher Betrag beziehungsweise Vorgang wurde tatsächlich genehmigt?
+
+  Belegprüfung                           Passen Bild, eingegebene Werte, erkannte Werte und Zuordnung zusammen?
+
+  Konto und Ausgleich                    Was wurde vorgestreckt, erstattet, zurückgezahlt oder zur Aufrechnung freigegeben?
+
+
+
+Salden und Rückzahlungen
+Die Mitarbeiterkonten stellen die beteiligten Beträge und ihre Richtung gegenüber. Ein offener Betrag braucht
+eine Erklärung; er ist nicht automatisch eine fehlerhafte Buchung. Eine für die Lohnbearbeitung vorgesehene
+Aufrechnung muss den dafür vorgesehenen Freigabeprozess durchlaufen.
+
+
+   Verbindung zur Wirtschaftlichkeit
+   Genehmigte und fachlich zugeordnete Kraftstoffdaten fließen in die Kostenbetrachtung ein. Eine Schätzung der
+   Fahrtkosten, ein vorhandener Tankbeleg und ein bestätigter Ausgleich sind unterschiedliche Informationen.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                  13 / 32
+Grundlage: Q10, Q11 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                             FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Fahrgemeinschaften und Wegeplanung
+Gemeinsame Fahrten werden aus dem Einsatzkontext heraus organisiert. Das Ziel sind weniger
+unnötige Fahrzeuge und nachvollziehbare Entscheidungen über Fahrer und Mitfahrer.
+
+Wie Vorschläge entstehen
+Das Modul betrachtet passende Schichten, zeitliche Nähe, Startpunkte, Fahrtrichtung, mögliche Umwege und
+verfügbare Plätze. Ein aktiver Unterkunftsort kann als Ausgangspunkt wichtiger sein als die Wohnadresse.
+Änderungen am Plan oder an einer Unterkunft können daher andere Fahrvorschläge ergeben.
+
+Die Entscheidung bleibt bewusst
+Ein Vorschlag zeigt seine Begründung und eine geschätzte Einsparung. Berechtigte Bearbeiter bestätigen ihn oder
+lehnen ihn mit Grund ab. Auch eine manuelle Zusammenstellung ist möglich. Erst eine bestätigte
+Zusammenstellung ist eine konkrete organisatorische Festlegung für die Fahrt.
+
+Nicht optimierte Fahrten erkennen
+Eigene Sichten helfen, doppelte Fahrten, leere Plätze, problematische Umwege oder Konflikte mit
+Kraftstoffanfragen zu erkennen. Fahrer, Fahrzeug, Plätze und Abfahrtsangaben müssen zusammenpassen. Eine
+rechnerisch günstige Variante ist ungeeignet, wenn die tatsächlichen Voraussetzungen fehlen.
+
+Anbindung an andere Bereiche
+Der Fuhrpark liefert Fahrzeugzustand und Platzangebot, die Einsatzplanung Team und Zeiten, die Unterbringung
+den aktuellen Startort. Kraftstoffdaten erlauben die wirtschaftliche Betrachtung. Für Mitarbeiter ist die eigene
+Fahrgemeinschaft sichtbar, ohne ihnen damit beliebig die Wohnadressen anderer Personen offenzulegen.
+
+
+   Einsparung ist eine Annahme mit Grundlage
+   Ausgewiesene Kilometer-, Liter- und Eurovorteile beruhen auf vorhandenen Daten und Rechenannahmen.
+   Vorgeschlagene und bestätigte Einsparungen sind getrennt zu lesen; daraus folgt noch kein gemessener
+   Verbrauch auf der Straße.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                    14 / 32
+Grundlage: Q2, Q10, Q11 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                              FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Fuhrpark und Fahrzeugverwaltung
+Der Fuhrpark bündelt Verfügbarkeit, Verantwortung, Nachweise und Kosten jedes Fahrzeugs. Er
+liefert damit eine wichtige Voraussetzung für die Einsatzplanung.
+
+Fahrzeugakte und Verfügbarkeit
+Stammdaten, Kennzeichen, technische Angaben, Verbrauch und aktueller Status beschreiben das Fahrzeug.
+Werkstattaufenthalte und andere Blockierungen beeinflussen die Nutzbarkeit. Die Zuordnung zu einem
+Mitarbeiter ist zeitbezogen und muss zur tatsächlichen Verantwortlichkeit passen.
+
+Übergabe und Rücknahme
+Übergabeprotokolle halten den Zustand bei einer Übernahme oder Rückgabe fest. Je nach Ablauf wird im Gerät
+unterschrieben oder eine vorhandene Papierfassung beigefügt. QR-Zugänge können die Identifikation des
+Fahrzeugs erleichtern. Der Fahrer- und Führerscheinkontext ist dabei gesondert zu prüfen.
+
+Fristen und Ereignisse
+Kontrollen, Wartungen und technische Fälligkeiten erscheinen in den dafür vorgesehenen Übersichten. Schäden,
+Pannen, Unfälle, Reparaturen und andere Ereignisse werden mit ihrem Fahrzeugbezug geführt. Versicherungs-
+und ADAC-Angaben enthalten die hinterlegten Vertrags- beziehungsweise Abdeckungsinformationen.
+
+Fahrzeugpostfach und Kosten
+Zum Fahrzeug gehören unter anderem Zulassungsunterlagen, Versicherungsdokumente, Prüfbelege, Rechnungen
+und Protokolle. Steuer, Leasing, Versicherung und Reparaturen ergänzen die Kostenbasis. Das Controlling kann
+diese Daten zur wirtschaftlichen Zuordnung verwenden, ohne dafür die Fahrzeugakte selbst zu ersetzen.
+
+
+   Rekonstruierte Fahrten richtig verstehen
+   Fahrten können aus Planzuordnungen und akzeptierten Kraftstoffvorgängen abgeleitet werden. Eine solche
+   Übersicht ist von einem GPS-Fahrtenbuch mit lückenlos aufgezeichneten realen Strecken zu unterscheiden.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                     15 / 32
+Grundlage: Q2, Q11 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                          FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Material, Lager und Verbrauch
+Die Materialwirtschaft verbindet den geplanten Bedarf mit dem tatsächlichen Warenfluss.
+Reservierung, Ausgabe, Rückgabe und Verbrauch sind getrennte Vorgänge.
+
+Der Bedarf entsteht an der Schicht
+In der Wochenansicht ist je Baustelle sichtbar, welches Material an welchem Tag benötigt wird. Positionen
+enthalten Artikel, Menge, Ort und Bearbeitungsstand. Wird vor Ort mehr benötigt als ursprünglich
+geplant, trägt die Disposition die Ergänzung im Kasten der Baustelle ein; Mitarbeiter haben dafür kein eigenes
+Formular.
+
+Bewegungen statt Vermutungen
+Ausgabe und Rücknahme werden gebucht. Mitarbeiter können ihren übernommenen Bestand und offene
+Rückgaben sehen; Rückmeldungen wie nicht erhalten führen zu Klärung. QR- beziehungsweise Scanabläufe
+unterstützen die Erfassung. Fehlende Mengen sind keine Nullwerte.
+
+
+  Begriff                               Bedeutung
+
+  Reserviert                            Für einen Einsatz vorgesehener Bedarf; noch kein Beweis einer Übergabe.
+
+  Ausgegeben                            Eine erfasste Bewegung aus dem Lager beziehungsweise an den Empfänger.
+
+  Zurückgegeben                         Eine erfasste Rückbewegung; nicht bloß die Annahme, dass der Einsatz beendet ist.
+
+  Verbraucht                            Ausdrücklich gebuchter Verbrauch mit Artikel und Menge.
+
+
+
+Bestand und Radare
+Das Inventar zeigt die Lagerlage. Ein Nachbestell-Radar weist auf knappe Mengen hin. Ein Rückgabe-Radar macht
+sichtbar, was noch draußen ist und welchen Wert diese Bestände haben. Die Materiallage einer Schicht stellt
+Reservierung und Bewegungen gegenüber.
+
+
+   Was eine Stornierung bedeutet
+   Eine stornierte Schicht hebt die zugehörige Reservierung auf. Bereits gebuchte Bewegungen bleiben bestehen.
+   Bestätigter Verbrauch wird ausdrücklich erfasst und nicht aus einer beliebigen Mengendifferenz geschätzt.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                  16 / 32
+Grundlage: Q3, Q12 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Unterkünfte, Belegung und Verträge
+Das Unterkunftsmodul hilft, entfernte Einsätze mit ausreichenden Schlafplätzen zu verbinden und
+unnötig bezahlten Leerstand zu erkennen.
+
+Häuser und Plätze
+Für Unterkünfte werden unter anderem Bezeichnung, Art, Adresse, Kapazität, Kosten und gegebenenfalls
+Baustellenbezug geführt. Personen erhalten eine Belegung für einen bestimmten Zeitraum. Daraus entsteht eine
+tagesbezogene Sicht auf freie und belegte Plätze.
+
+Bedarf aus dem Einsatz
+Der Plan und die Startangaben der Mitarbeiter liefern Hinweise auf einen möglichen Unterbringungsbedarf. Eine
+weit entfernte Schicht erzeugt zunächst einen zu prüfenden Bedarf. Sie bucht nicht automatisch ein Zimmer.
+Berechtigte Bearbeiter entscheiden, welche Unterkunft zugewiesen wird.
+
+Verträge und Zahlungen
+Vertragsdauer, Abrechnungszyklus, Fälligkeit und Kündigungskontext werden zusammen mit den Zahlungen
+verfolgt. Offene Mieten und anstehende Vertragsenden sind ebenso wichtig wie die Belegung. So lässt sich
+erkennen, ob eine Unterkunft über das Ende des tatsächlichen Bedarfs hinaus weiterläuft.
+
+Leerstand und Optimierung
+Übersichten zeigen Kapazität, Auslastung, Mietbelastung und bezahlten Leerstand. Vorschläge können auf
+Zusammenlegung, Unterbelegung oder eine nicht mehr benötigte Unterkunft hinweisen. Die Auswahl, eine
+Änderung oder eine Kündigung bleibt eine bewusste Entscheidung des zuständigen Bereichs.
+
+
+   Wirkung auf Fahrten und Kosten
+   Die aktive Unterkunft kann den Startpunkt für Fahrgemeinschaften und Kraftstoffbetrachtungen verändern.
+   Unterkunftskosten wirken zugleich auf die Wirtschaftlichkeit des betreuten Auftrags. Ein geänderter Plan kann
+   deshalb auch den Unterkunftsbedarf und die Kostenverteilung verändern.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                         17 / 32
+Grundlage: Q10, Q13 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                            FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Lohnvorbereitung und Monatsabschluss
+Josan Cockpit berechnet und prüft die betriebliche Lohngrundlage aus den hinterlegten Regeln
+und den qualifizierten Einsatzdaten.
+
+Die Grundlage der Berechnung
+Stunden, Funktionen, personenbezogene Ergänzungen, Pausenregeln und vertragliche Parameter bestimmen den
+Rechenweg. Hinterlegte Regeln für Nacht-, Wochenend- oder Feiertagszuschläge ergänzen die Basis. Entscheidend
+ist, welche Leistung und welcher Bearbeitungsstand für den jeweiligen Vorgang freigegeben sind.
+
+Unklare Fälle werden geklärt
+Plan, tatsächliche Durchführung und erfasste Zeiten können voneinander abweichen. Die Lohnbuchhaltung prüft
+die Zeilen und stellt fachliche Rückfragen, anstatt eine unklare Schicht selbst umzudeuten. Bürozeiten besitzen
+einen eigenen Erfassungs- und Prüfkontext. Vorschüsse, Abzüge und freigegebene Aufrechnungen werden
+gesondert behandelt.
+
+Nachweis und Abschluss
+Der Bearbeiter kann die Zusammensetzung der Monatsgrundlage nachvollziehen und auf offene Voraussetzungen
+achten. Ein Monatsabschluss bewahrt einen bestimmten Bearbeitungsstand. Nachträgliche Korrekturen dürfen
+nicht unbemerkt bereits abgeschlossene Perioden umschreiben.
+
+Monatsbuch beim Abschluss
+Beim Monatsabschluss erzeugt die Anwendung das Buch jeder Abteilung selbst und legt es im Archiv der
+Dokumentationen ab. Das Lohnbuch wird dabei immer mit der Rolle „master“ (Administrator) aufgebaut, also
+vollständig und mit Beträgen, gleichgültig wer den Monat schließt. Die Fassung mit Beträgen liegt im Datencenter
+unter „Lohnabrechnungen“ (vertraulich, sichtbar für Administrator, Geschäftsführung und Lohnbuchhaltung); daneben
+wird eine Fassung ohne Beträge für die übrigen Stellen archiviert.
+
+
+  Ausgabe                                       Einordnung
+
+  PDF, Excel und CSV                            Kontroll- und Übergabeunterlagen für berechtigte Bearbeiter.
+
+  DATEV-Lohnübersicht                           CSV-Übersicht mit Mitarbeiter-, Zeitraum-, Stunden- und Bruttobezug; die
+                                                konkrete Variante und ihre Spalten sind zu prüfen.
+
+  DATEV-Buchungsstapel                          Separater EXTF-Export für kaufmännische Buchungsdaten.
+
+
+
+   Klare Grenze
+   Die belegten Exporte sind keine Zusage einer vollständigen LODAS-Direktanbindung. Eine intern berechnete
+   Bruttogrundlage ist außerdem von einer abschließenden steuerlichen und sozialversicherungsrechtlichen
+   Entgeltabrechnung zu unterscheiden.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                   18 / 32
+Grundlage: Q2, Q6, Q14 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                           FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Rechnungen, Ausgaben und Erlöse
+Die kaufmännischen Funktionen ordnen Geldbeträge dem richtigen Auftrag und
+Leistungszeitraum zu. Dadurch wird erkennbar, ob geleistete Arbeit auch wirtschaftlich erfasst ist.
+
+Rechnungen dem Auftrag zuordnen
+Ausgangsrechnungen und importierte Rechnungsinformationen können mit Baustellen, A-Nummern, Kunden und
+Perioden verbunden werden. Das System unterstützt die Suche nach passenden Bezügen. Die fachliche Zuordnung
+bleibt zu prüfen, insbesondere wenn Rechnungen mehrere Leistungen oder verschobene Zeiträume betreffen.
+
+Leistung, Rechnung und Zahlung trennen
+Erbrachte Stunden sind noch kein Rechnungsbetrag. Eine vorhandene Rechnung ist noch kein Zahlungseingang.
+Ein Leistungsnachweis kann eine Voraussetzung für die Fakturierung liefern, ersetzt die Rechnung aber nicht.
+Diese Unterschiede sind für offene Vorgänge, Erlössicherheit und wirtschaftliche Interpretation entscheidend.
+
+Ausgaben mit Beleg und Herkunft
+Kosten stammen aus Lohn, Kraftstoff, Fuhrpark, Material, Unterkunft und Verwaltung oder werden in den dafür
+vorgesehenen Kostenbereichen ergänzt. Kategorien und Belege machen die Beträge erklärbar. Direkte Kosten
+gehören möglichst zum verursachenden Auftrag; gemeinsame Kosten benötigen eine nachvollziehbare Verteilung.
+
+Lücken früh erkennen
+Fehlende Nachweise, noch nicht zugeordnete Rechnungen oder ausgeführte Leistungen ohne passende
+Erlöszuordnung können das Bild verzerren. Die Anwendung bietet deshalb nicht nur Summen, sondern Hinweise
+auf die noch unvollständige Prozesskette. Eine rechnerische Unterdeckung kann eine echte Verlustursache oder
+eine noch offene Zuordnung anzeigen.
+
+
+   Kein automatischer Bankvorgang abgeleitet
+   Aus den vorhandenen Finanzübersichten wird hier keine automatische Überweisung, Bankanbindung oder
+   Zahlungsabstimmung behauptet. Für CAMT-Import, SEPA-Zahlungsdateien und elektronische
+   Rechnungsstandards wurde in den untersuchten aktuellen Modulen kein belastbarer Funktionsnachweis
+   gefunden.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                  19 / 32
+Grundlage: Q1, Q10, Q14 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                              FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Controlling und Wirtschaftlichkeit
+Das Controlling zeigt, welche Aufträge wirtschaftlich tragfähig sind, wo Kosten fehlen und welche
+Maßnahmen fachlich geprüft werden sollten.
+
+Kosten zuordnen und verteilen
+Der Statistiker prüft die aus den Fachbereichen kommenden Kosten. Je nach Kostenart erfolgt eine direkte
+Zuordnung oder eine Verteilung anhand hinterlegter Regeln. Eigene Kategorien und wiederkehrende Kosten
+können das Modell ergänzen. Fehler am Ursprungsbeleg werden mit dem zuständigen Fachbereich geklärt.
+
+Ergebnis und Marge verstehen
+Die grundlegende Betrachtung stellt zugeordnete Erlöse den berücksichtigten Kosten gegenüber. Ergebnis und
+Marge können nach Baustelle, Kunde oder Zeitraum ausgewertet werden. Details zeigen, welche Kostenart einen
+Fehlbetrag wesentlich verursacht. Die Aussagekraft hängt von der Vollständigkeit der verfügbaren Informationen
+ab.
+
+
+   Vereinfachtes Rechenbeispiel
+   12.000 EUR zugeordneter Erlös minus 8.000 EUR Lohn, 900 EUR Kraftstoff, 700 EUR Unterkunft und 600 EUR
+   weitere Kosten ergeben 1.800 EUR Ergebnis. Die rechnerische Marge beträgt 15 Prozent des Erlöses. Dieses
+   Beispiel erläutert das Prinzip und enthält keine Unternehmensdaten.
+
+
+Datenqualität gehört zum Ergebnis
+Ein grüner Auftrag mit fehlenden Kosten ist nur vorläufig positiv. Fehlende LN-Abdeckung oder unzugeordnete
+Erlöse machen Einnahmen unsicher. Das System stellt deshalb Datenqualität und wirtschaftliche Lage in
+Beziehung. Ein nicht gemessener Wert ist keine Null und kein unauffälliger Befund.
+
+Von der Analyse zur Entscheidung
+Ursachenanalysen, Vorschläge und Simulationen helfen, Handlungsoptionen zu vergleichen. Eine Maßnahme
+braucht Verantwortlichkeit, Frist und erwartete Wirkung. Die spätere Entwicklung zeigt, ob die Entscheidung
+geholfen hat. Eine Simulation ändert für sich allein keine realen Einsatz- oder Kostendaten.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                     20 / 32
+Grundlage: Q10, Q15 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                            FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Projekte, Soll/Ist und Nachträge
+Das Projektmanagement verbindet mehrere Baustellen oder Einsätze zu einer übergeordneten
+Maßnahme und verfolgt den Unterschied zwischen vereinbartem Rahmen und tatsächlicher
+Entwicklung.
+
+Projektakte und Zuordnung
+Ein Projekt wird mit Kunde, Nummer, Budget und weiteren Grundangaben angelegt. Die Verbindung kann über
+eine Projektnummer oder einen passenden Auftragsbezug erfolgen. Erkannte Nummern im Plan können zur
+Übernahme angeboten werden. Ein Vorschlag erzeugt noch kein fachlich beschlossenes Projekt.
+
+Budget und Soll/Ist
+Der zu Beginn definierte Rahmen wird den aus dem operativen Zusammenhang kommenden Daten
+gegenübergestellt. Wochen-, Monats- und Jahressichten helfen, Abweichungen früh zu erkennen. Dazu muss das
+Soll ausreichend genau beschrieben sein. Ein beliebiger Ausgangswert erzeugt später keine aussagekräftige
+Abweichung.
+
+Machbarkeit im Zusammenhang betrachten
+Die Projektarbeit kann geplanten Bedarf und verfügbare Voraussetzungen zusammenführen. Personal,
+Funktionen, Ressourcen und wirtschaftliche Annahmen müssen zueinander passen. Ein als Kandidat erkannter
+Engpass oder Nachtrag braucht eine fachliche Bewertung.
+
+Nachträge vom Anlass bis zur Abrechnung
+Mehrleistungen oder dauerhafte Abweichungen werden mit betroffenen Einsätzen und Nachweisen beschrieben.
+Ein Nachtrag kann erfasst, eingereicht, genehmigt, abgelehnt und schließlich als abgerechnet verfolgt werden. Der
+Projektmanager bereitet den Vorgang vor; eine interne Erfassung ersetzt keine Kundenzustimmung.
+
+
+   Warum der Nachweis entscheidend ist
+   Ein wirtschaftlicher Fehlbetrag kann auf tatsächlich zusätzlich geleisteter Arbeit beruhen. Erst eine
+   nachvollziehbare Dokumentation macht daraus einen prüfbaren Nachtragsvorgang. Auch nach einer
+   Genehmigung müssen die tatsächliche Rechnung und gegebenenfalls der Zahlungsvorgang gesondert betrachtet
+   werden.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                   21 / 32
+Grundlage: Q3, Q10, Q15 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Qualitätsmanagement und Sicherheit
+Das Qualitätsmanagement führt Abweichungen, Vorlagenfreigaben und Auditnachweise in einem
+nachvollziehbaren Bearbeitungsablauf zusammen.
+
+Eine Übersicht vor, auf und nach der Baustelle
+Die QM-Lage gliedert den Ablauf in drei Phasen und sechs Arbeitsbereiche: Einsatzbereitschaft,
+Baustellenkontrollen, Abweichungen und Maßnahmen, Qualifikationen und Entwicklung, Audits und Wirksamkeit
+sowie Datenqualität.
+
+Abweichungen systematisch bearbeiten
+Meldungen können aus verschiedenen betrieblichen Zusammenhängen entstehen. Das Register hält Ort, Titel,
+Beschreibung, Ursprung und Bewertung fest. Je nach Fall ergänzen Sofortmaßnahme, Ursachenanalyse,
+verantwortliche Person und Frist den Vorgang. Eine 5-Why-Betrachtung unterstützt die Suche nach Ursachen.
+
+
+          01                        02                       03            04           05                  06
+       Melden                   Bewerten                 Maßnahme       Korrektur   Wirksamkeit          Abschluss
+
+
+
+
+Eine Korrektur ist noch kein Abschluss
+Die Rückmeldung, eine Maßnahme sei umgesetzt, wird von der Prüfung ihrer Wirksamkeit getrennt. Erst der
+vorgesehene Abschlussprozess beendet den Fall. Das QM bereitet vor, überwacht und dokumentiert; die
+Durchführung einer operativen Maßnahme bleibt beim zuständigen Fachbereich. Abschlussrechte folgen der
+Rollenmatrix.
+
+Vorlagen und Auditpakete
+Eine QM-Freigabe bezieht sich auf eine Vorlage und deren Version. Sie ist keine pauschale Freigabe jeder
+Baustelle. In der Baustellenakte können Auditproben gezogen, Quellen betrachtet und Nachweispakete
+vorbereitet werden. Deckung und Lücken werden sichtbar. Eine Stichprobe beurteilt nur den tatsächlich
+untersuchten Ausschnitt.
+
+Sicherheit im Einsatz
+PSA-Hinweise, schichtbezogene Unterlagen, Checklisten und Problemmeldungen unterstützen die Vorbereitung.
+Im Notfall sind Kontaktaktionen und eine bewusst ausgelöste Standortsendung vorgesehen. Der einmalige
+Standortlink hilft der Einsatzleitung beim Einordnen einer Meldung.
+
+
+   Die belegte Sicherheitsfunktion hat Grenzen
+   Der untersuchte Stand belegt keinen durchgängigen Totmann- oder Alleinarbeiterschutz und keine automatische
+   Rettungskette. Eine Notfallfunktion in der App ist von einem zertifizierten Überwachungssystem zu
+   unterscheiden.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                       22 / 32
+Grundlage: Q2, Q4, Q5, Q17 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Geschäftsführung und Teamkoordination
+Die Führungssichten verdichten viele einzelne Vorgänge zu einer bearbeitbaren Lage: Was ist
+offen, wer handelt und welche Entscheidung fehlt?
+
+Das Zahlen-Cockpit
+Die Geschäftsführung sieht zentrale wirtschaftliche Größen und Fachbereichsübersichten. Erlöse, Kosten und
+Ergebnis werden mit offenen Vorgängen verknüpft. Eine Auffälligkeit soll von der Zusammenfassung zum
+Ursprung führen, damit aus der Zahl eine konkrete Handlung werden kann.
+
+Prioritäten statt bloßer Meldungsmenge
+Der Morgenüberblick bündelt zum Beispiel fehlende Bestätigungen, offene Nachweise, auslaufende Unterlagen,
+problematische Aufträge und verspätete Rückgaben. Nicht jeder Hinweis hat dieselbe Dringlichkeit. Ein immer
+wiederkehrender Punkt kann ein organisatorisches Problem anzeigen und braucht dann mehr als eine weitere
+Erinnerung.
+
+Aufgaben, Ziele und Nachverfolgung
+Der Teamleiter koordiniert zuständige Personen und Abteilungen, verfolgt Aufgaben und Entscheidungen und
+prüft die Entwicklung vereinbarter Ziele. Ein Auftrag zur Bearbeitung braucht einen Verantwortlichen und einen
+Termin. Antworten und vorgeschlagene Fristen halten die Rückkopplung zum ausführenden Bereich offen.
+
+Berichte und Eingriffe
+Fachbereiche können Informationen und Kennzahlen in Berichten zusammenfassen. Die Leitung kann dadurch
+verfolgen, wo sich Rückstände, Kosten oder Risiken aufbauen. Der Zugriff auf Übersichten ist jedoch von der
+Berechtigung zu unterscheiden, in allen Fachbereichen selbst Daten zu ändern.
+
+
+   Führung braucht auch die Lücken
+   Fehlende Quellen, nicht gemessene Werte, ungeklärte Sachverhalte und unvollständige Daten müssen in die
+   Beurteilung einfließen. Ein leerer Zähler ist keine Entwarnung, wenn die zugrunde liegende Messung gar nicht
+   vorliegt.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                        23 / 32
+Grundlage: Q2, Q3, Q15 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Geräte, Installation und Bedienung
+Josan Cockpit ist als Webanwendung für Handy und Computer ausgelegt. Persönliches Konto und
+fachliche Daten gehören zum System, während manche Darstellungsoptionen am Gerät
+gespeichert werden.
+
+Zugang auf verschiedenen Geräten
+Die Download- und Installationshilfe beschreibt iPhone/iPad, Android, Windows und Mac. Auf Mobilgeräten kann
+die Anwendung als Web-App zum Startbildschirm hinzugefügt werden. Für Android wird zusätzlich ein APK-Weg
+beschrieben. Unter Windows gibt es einen eigenen Starter beziehungsweise Installer sowie den Browserweg. Auf
+dem Mac stehen die unterstützten Web-App- beziehungsweise Dock-Verfahren zur Verfügung.
+
+Nur Deutsch
+Die Oberfläche der Anwendung ist seit dem 26. Oktober 2026 ausschließlich deutsch; eine Sprachwahl für Bedienung
+und geführte Texte gibt es nicht. Nur die Download- und Installationsseite ist in sechs Sprachen verfügbar: Deutsch,
+Französisch, Englisch, Türkisch, Polnisch und Rumänisch. Freie Eingaben anderer Personen werden nicht übersetzt.
+Lernkapitel und Hilfen erleichtern den Einstieg im jeweiligen Arbeitsprofil.
+
+Darstellung und Orientierung
+Helles und dunkles Thema, Schriftanpassungen, Zähler und Filter erleichtern die Arbeit im Büro und unterwegs.
+Die globale Suche durchsucht die für die Rolle zugänglichen Inhalte. Direkte Kontaktaktionen, Vorschauen und
+geführte Abläufe verkürzen häufige Arbeitsschritte.
+
+Benachrichtigungen brauchen Voraussetzungen
+Push-Hinweise hängen von Browser, Installation, Betriebssystem und erteilter Freigabe ab. Auf iPhone und iPad ist
+der Start über die installierte Web-App für den vorgesehenen Ablauf relevant. Die Benachrichtigungsübersicht
+innerhalb der Anwendung ist davon gesondert zu betrachten.
+
+
+   Installation und Aktualisierung
+   Der vorgesehene Einstieg ist die Installationsseite josan-cockpit.de/download. Die Dokumentation beschreibt
+   automatische Aktualisierungen. Gerätefunktionen wie Kamera, Mikrofon, Standort oder Benachrichtigungen
+   benötigen die jeweils passende Unterstützung und Berechtigung.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                       24 / 32
+Grundlage: Q4, Q16, Q19 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                            FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Offline-Nutzung und technische Grundlage
+Die technische Struktur unterstützt eine gemeinsame Anwendung auf mehreren Geräten. Für das
+Verständnis sind die Speicherwege und die Grenzen der Offline-Arbeit besonders wichtig.
+
+Die technische Basis
+Der vorliegende Quellstand verwendet React und Vite für die Oberfläche. Supabase übernimmt zentrale
+Backend-Funktionen; Cloudflare ist als Auslieferungsumgebung konfiguriert. Ein Web-App-Manifest und ein
+Service Worker unterstützen die installierbare Anwendung. Im Projekt liegt außerdem der Windows-Starter vor. Für iOS bestehen nur
+Konfiguration und Pakete (vorbereitet, nicht gebaut); ein iOS-Projekt gibt es nicht. Auf iPhone und iPad läuft die
+Anwendung als installierte Web-App.
+
+Vorbereitete Unterwegs-Mappe
+Für den betreffenden Tag können die vorgesehenen Schichtinformationen und Dokumente als Lesekopie
+bereitgestellt werden. Diese Mappe ist kein vollständiger Offline-Spiegel des Unternehmens. Die lokale Lesekopie
+besitzt einen zeitlich und kontobezogen begrenzten Lebenszyklus und wird etwa beim Kontowechsel oder
+Abmelden entfernt.
+
+Lokal erfasst heißt noch nicht bestätigt
+Bestimmte Antworten und Unterschriften können offline vorgemerkt werden. Bis zur erfolgreichen Übermittlung
+zeigt der Ablauf sinngemäß lokal erfasst, nicht bestätigt. Erst die Serverantwort bestätigt die Übernahme. Wird
+zwischenzeitlich eine Dokumentversion geändert, kann eine erneute Prüfung und Bestätigung nötig sein.
+
+Zusatzbausteine mit eigener Konfiguration
+Eine optionale SharePoint-/Microsoft-Graph-Anbindung kann Excel-Dateien lesend einbeziehen, wenn die
+notwendige Konfiguration und Anmeldung vorliegen. OCR wird im Browser über eigene Worker-Ressourcen
+ausgeführt. Diese Bausteine sind von der zentralen Datenhaltung und der Browser-Spracherkennung zu
+unterscheiden.
+
+
+   Keine pauschale Offline-Zusage
+   Welche Daten lesbar bleiben und welche Aktionen vorgemerkt werden können, hängt vom konkreten Modul, der
+   Vorbereitung und dem Gerätespeicher ab. Eine lokal gespeicherte Eingabe darf deshalb erst nach sichtbarer
+   Bestätigung als zentral übernommen betrachtet werden.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                   25 / 32
+Grundlage: Q18, Q19, Q20 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                                                FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Datenschutz und verlässliche Interpretation
+Josan Cockpit verarbeitet betriebliche und personenbezogene Informationen. Die Berechtigung
+zum Handeln ist deshalb ein eigener Teil des Systems.
+
+Persönliche Konten und Bereichsrechte
+Konten und zugewiesene Profile steuern den Zugang. Die Rollenmatrix unterscheidet unter anderem Planung,
+Material, Fuhrpark, Lohn, Personalunterlagen und QM. Eine sichtbare Übersicht und ein Schreibrecht sind
+unterschiedliche Berechtigungen. Prüfungen an der Oberfläche werden durch Backend-Regeln ergänzt; das ist
+jedoch keine unabhängige Sicherheitszertifizierung.
+
+Sensible Informationen brauchen den passenden Kontext
+Persönliche Dokumente, medizinische Unterlagen, interne Bewertungen, Vergütungsdaten und Notfallkontakte
+besitzen unterschiedliche Schutzbedürfnisse. Der Mitarbeiterzugang ist auf die eigene operative Arbeit
+zugeschnitten. Eine Schichtzuordnung soll keine allgemeine Einsicht in fremde Personalakten ermöglichen.
+
+Automatik hat verschiedene Bedeutungen
+Berechnungen können automatisch aktualisiert werden. Hinweise können automatisch entstehen. Eine Aufgabe
+kann aber erst nach Übernahme verantwortet sein, und eine fachliche Entscheidung braucht ihre Freigabe. OCR,
+Fahrvorschläge, wirtschaftliche Simulationen und der Assistent unterstützen jeweils auf unterschiedliche Weise.
+
+
+  Anzeige oder Vorgang                                  Was daraus nicht automatisch folgt
+
+  Nicht gemessen                                        Der Wert sei null oder der Zustand sei in Ordnung.
+
+  Datei hochgeladen                                     Der Inhalt sei geprüft, akzeptiert oder bereits versandt.
+
+  Grüne Wirtschaftlichkeit                              Alle Kosten und Erlöse seien vollständig erfasst.
+
+  Maßnahme gemeldet                                     Ihre Wirksamkeit sei nachgewiesen und der Fall abgeschlossen.
+
+
+
+   Umfang dieser Beschreibung
+   Die Funktionen wurden aus dem lokalen Projektstand beschrieben. Es wurden keine produktiven Konten bedient
+   und keine personenbezogenen Beispieldaten übernommen. Rechtliche Anerkennung, Zertifizierung und
+   tatsächlich aktive Produktivkonfiguration werden damit nicht bescheinigt.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                       26 / 32
+Grundlage: Q2, Q6, Q8, Q15, Q17, Q20 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                               FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Interne Bewertung und Stellungnahmen
+Josan Cockpit enthält eine interne Bewertung von Zuverlässigkeit sowie einen gesonderten Ablauf
+für Stellungnahmen. Diese Informationen sind von der persönlichen Mitarbeiteransicht getrennt.
+
+Ereignisse und Bewertungsregeln
+Die interne Zuverlässigkeitsnote liegt auf einer Skala von 0 bis 100. Sie wird aus einzelnen Ereignissen berechnet;
+daneben besteht eine manuelle Sternebewertung. Je nach aktivierten Regeln können Bestätigungsquote,
+verspätete Leistungsnachweise, fehlende Tankbelege und verspätete Dokumente automatisch berücksichtigt
+werden. Quellen und Gewichtung sind einstellbar.
+
+Historische Wirkung bleibt nachvollziehbar
+Ein gespeichertes Ereignis behält seine ursprüngliche Bewertungswirkung, wenn der Maßstab später geändert
+wird. Deshalb lassen sich Entwicklung und einzelne Ursachen nachvollziehen. Korrekturen und Rücknahmen
+besitzen eigene Berechtigungen; ihre Begründung gehört zum Vorgang.
+
+Pünktlichkeit als Vorschlag
+Beim Check-in entsteht aus der Abweichung zum geplanten Beginn zunächst ein Vorschlag. Erst die Entscheidung
+einer berechtigten Person übernimmt ihn in die Bewertung. Eine belastende Entscheidung verlangt eine
+Begründung. Die aktive Anwesenheitsmeldung allein führt in diesem Ablauf noch nicht zur endgültigen
+Bewertungsentscheidung.
+
+Stellungnahme vor Verschuldensentscheidung
+Die Nennung in einer Stellungnahme ist noch kein festgestelltes Verschulden. Die betroffene Person kann ihre
+eigene Darstellung am Telefon abgeben. Die Antwort bleibt in ihrer ursprünglichen Sprache dem Fall zugeordnet.
+Anschließend entscheidet eine zuständige Person begründet; die Entscheidung kann im vorgesehenen Verfahren
+zurückgenommen werden.
+
+
+   Persönlicher Zugang und interne Sicht
+   Mitarbeiter sehen angeforderte eigene Stellungnahmen und können sie beantworten. Diese Oberfläche lädt nicht
+   die allgemeine interne Note, den Bewertungsmaßstab oder sämtliche internen Verschuldensfragen. Berechtigte
+   Büroprofile verfolgen die zugehörigen Ereignisse und Entscheidungen.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                      27 / 32
+Grundlage: Q2, Q9 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                             FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+FUNKTIONEN UND ZUSAMMENHÄNGE
+
+
+
+Einführung, Übung und Administration
+Neben dem produktiven Arbeiten enthält das Projekt Hilfen zum Lernen und administrative
+Funktionen für einen kontrollierten Betriebsablauf.
+
+Rollenbezogene Lernkapitel
+Die integrierten Tutorials führen durch konkrete Aufgaben des jeweiligen Profils. Sie öffnen passende Bildschirme
+und markieren Bedienelemente. Kurze Schritte zeigen, was zu lesen oder anzuklicken ist. Die Einführung in die
+Bedienung ist von der Verwaltung beruflicher Schulungen und Qualifikationsnachweise zu unterscheiden.
+
+Eine lokale Übungswelt
+Die Tutorials verwenden eine lokale Demonstrationsumgebung. Die dort ausgeführten Übungsschritte schreiben
+nicht in die produktiven Serverdaten. Ein Kapitel kann mit einer frischen Übungswelt erneut begonnen werden.
+Beim Beenden kehrt der Nutzer in den vorherigen Modus zurück.
+
+Gemeinsamer Demonstrationsmodus
+Zusätzlich gibt es einen administrativen globalen Demonstrationsmodus. Dabei wird eine getrennte
+Demonstrationskopie bereitgestellt, in die verbundene Benutzer gemeinsam wechseln. Diese Funktion ist dem
+Administrator vorbehalten. Sie ist von der persönlichen lokalen Tutorial-Übung zu unterscheiden.
+
+Systemzustand und Datensicherung
+Der Administrator besitzt Zugänge für Konten, Rechte, technische Zustandsinformationen und vorgesehene
+Reparatur- beziehungsweise Verwaltungsabläufe. Eine Datensicherung kann als JSON-Datei heruntergeladen und
+im vorgesehenen Verfahren wiederhergestellt werden. Die Herkunft der Sicherung wird berücksichtigt; eine
+Demonstrationssicherung darf nicht in den realen Bestand eingespielt werden.
+
+
+   Eine Wiederherstellung hat einen Zeitpunkt
+   Ein Sicherungsstand bildet den damaligen Anwendungszustand ab. Spätere Änderungen und Löschungen müssen
+   nach einer Wiederherstellung erneut berücksichtigt werden. Die vorhandene Sicherungsfunktion belegt keine
+   garantierte automatische Cloud-Sicherung und keine zugesicherte Wiederherstellungszeit.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                    28 / 32
+Grundlage: Q2, Q3, Q20 | Quellenverzeichnis am Ende des Dokuments
+         JOSAN COCKPIT                                                               FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+ANWENDUNG IM ALLTAG
+
+
+
+Drei Abläufe aus der Praxis
+Die folgenden Beispiele zeigen, wie die einzelnen Bereiche ineinandergreifen. Sie sind schematisch
+und enthalten keine realen Mitarbeiter- oder Auftragsdaten.
+
+1. Ein neuer Baustelleneinsatz
+Die Einsatzleitung legt Auftrag, Zeiten, Treffpunkt und Team fest. Die Voraussetzungen der vorgesehenen
+Personen werden geprüft. Material und gegebenenfalls Fahrzeug, Fahrt und Unterkunft werden vorbereitet.
+Mitarbeiter bestätigen den relevanten Planstand und lesen ihre Unterlagen. Vor Ort werden Anwesenheit und
+tatsächliche Durchführung erfasst. Die Leistungsnachweise werden vorbereitet, unterschrieben und im
+vorgesehenen Verfahren weiterbearbeitet. Danach lassen sich Leistung, Kosten und Rechnung fachlich
+zusammenführen.
+
+2. Ein kurzfristiger Ausfall
+Ein Mitarbeiter meldet, dass er eine Schicht nicht wahrnehmen kann. Die zuständige Stelle erhält den Vorgang und
+klärt den Grund. Die Einsatzleitung sucht geeigneten Ersatz und passt den Plan an. Betroffene Bestätigungen und
+Ressourcen werden erneut betrachtet. Ein abweichender Zeitbefund wird fachlich eingeordnet, bevor er in Lohn
+oder Nachweis weiterverwendet wird. Bereits tatsächlich gebuchte Materialbewegungen bleiben dabei
+nachvollziehbar.
+
+3. Ein Auftrag erscheint defizitär
+Das Controlling prüft zunächst die Datenqualität: Sind Rechnung, Lohn, Kraftstoff, Unterkunft und sonstige Kosten
+richtig zugeordnet? Fehlen Erlöse oder Leistungsnachweise, wird die Lücke geklärt. Bleibt der Fehlbetrag
+bestehen, wird die Ursache untersucht. Eine Fahrgemeinschaft, geänderte Unterkunft oder ein belegter Nachtrag
+können als Optionen betrachtet werden. Die zuständige Führung entscheidet über die Maßnahme; Wirkung und
+offene Aufgaben werden anschließend verfolgt.
+
+
+   Was die Beispiele gemeinsam haben
+   Josan Cockpit verbindet die Beteiligten über denselben fachlichen Vorgang. Eine Rückmeldung bleibt einer Quelle
+   zugeordnet, eine Entscheidung einem Verantwortlichen und ein Nachweis seinem Auftrag. Genau daraus entsteht
+   der gemeinsame Überblick.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                      29 / 32
+Grundlage: Q1-Q18 | Quellenverzeichnis am Ende des Dokuments
+          JOSAN COCKPIT                                                                           FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+NACHSCHLAGEN
+
+
+
+Begriffe auf einen Blick
+Die wichtigsten Begriffe der Anwendung, in ihrem betrieblichen Zusammenhang erklärt.
+
+
+  Begriff                                    Bedeutung
+
+  Cockpit                                    Verdichtete Lage mit Kennzahlen, offenen Punkten und Zugängen zur Bearbeitung.
+
+  Disposition                                Die Büro-Seite der Anwendung: die Anmeldeart „Disposition“ (neben
+                                             „Mitarbeiter“) und jedes Profil mit Dispositions-Rolle, auch
+                                             Lohnbuchhaltung, Material oder Fuhrpark. Im engeren Sinn die Planung und
+                                             laufende organisatorische Steuerung der Einsätze.
+
+  Baustelle / Schicht                        Einsatzort beziehungsweise zeitlich und personell bestimmter Einsatz.
+
+  Kasten                                     Planungselement mit Einsatzangaben, Team und weiteren schichtbezogenen
+                                             Informationen.
+
+  A-Nummer                                   Auftragsbezug zur Verbindung von Planung, Nachweisen und kaufmännischen
+                                             Informationen.
+
+  Sakra                                      Im Einsatz verwendeter Kontext der Sicherungsaufsicht mit schichtbezogenen
+                                             Aufgaben.
+
+  LN / LNW                                   Leistungsnachweis; Dokumentation erbrachter Leistung für Prüfung und Abrechnung.
+
+  Zeitbefund                                 Herkunftsbezogene Feststellung zu Anwesenheit und tatsächlicher
+                                             Arbeitszeit. Am Schirm heißt sie „Zeiterfassung“, „Präsenz“ oder
+                                             „Feststellung“; das Wort „Zeitbefund“ erscheint nur in Meldungen und im
+                                             Verlauf (zum Beispiel „Zeitbefund korrigiert“).
+
+  PSA                                        Persönliche Schutzausrüstung; je nach Tätigkeit erforderliche Ausrüstung.
+
+  Datencenter                                Übergreifender Zugang zu Dateien mit fachlicher Zuordnung und Bearbeitungsstand.
+
+  Kompass                                    Geführte Übersicht für anstehende Handlungen und zu bearbeitende Vorgänge.
+
+  Soll / Ist                                 Vorgesehener Rahmen im Vergleich zu gemeldeten beziehungsweise qualifizierten
+                                             tatsächlichen Werten.
+
+  Nachtrag                                   Das Wort hat in der Anwendung drei Bedeutungen: (1) Vertragsnachtrag in
+                                             „Projekte & Nachträge“, eine gesondert zu begründende und zu verfolgende
+                                             zusätzliche Leistung beziehungsweise Vertragsänderung; (2) späte Korrektur
+                                             nach dem Monatsabschluss („Nachtrag nach Monatsabschluss“, der Monat bleibt
+                                             geschlossen); (3) Nachtrag zu einer Tankgeld-Anfrage („Betrag des Nachtrags
+                                             €“, nachgereichter Beleg).
+
+  Marge                                      Ergebnis im Verhältnis zum betrachteten Erlös; Aussagekraft hängt von den
+                                             einbezogenen Daten ab.
+
+  Abweichung / NK                            Mehrere Kontexte. Im QM ein geführter Fall, der Bewertung, Maßnahmen und
+                                             Wirksamkeitsprüfung verlangt. Daneben bezeichnet die Anwendung so den
+                                             Unterschied zwischen Plan und Ist (Ist-Zeiten) und zwischen einem
+                                             gesendeten Betrag und dem Vorschlag (Kraftstoff).
+
+  Freigabe                                   Berechtigte Bestätigung eines bestimmten Vorgangs oder einer Version.
+
+  PWA                                        Installierbare Webanwendung mit geräte- und browserspezifischen
+                                             Zusatzfunktionen.
+
+  OCR                                        Automatisches Lesen von Text aus Bildern oder PDF-Seiten als Unterstützung der
+                                             Belegprüfung.
+
+
+
+   Eine Bezeichnung, mehrere Kontexte
+   Freigabe kann eine Vorlage, einen Zeitbefund, einen Lohnschritt oder ein Dokument betreffen. Ebenso hat Nachtrag
+   drei Bedeutungen und Abweichung mehrere Kontexte (siehe oben). Entscheidend ist immer, welches Objekt, welche Version
+   und welcher nächste Prozessschritt gemeint sind.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                    30 / 32
+Grundlage: Q1-Q20 | Quellenverzeichnis am Ende des Dokuments
+          JOSAN COCKPIT                                                                                       FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+QUELLEN · TEIL 1
+
+
+
+Quellengrundlage und Einordnung
+Diese Beschreibung wurde aus dem lokalen Projekt Josan Cockpit erstellt. Die Verweise Q1 bis Q20
+beziehen sich auf die nachstehenden Dateien und Verzeichnisse.
+
+Q1 Übergreifendes Handbuch
+scripts/handbuch/inhalt/general.mjs; docs/handbuch/README.md
+Prozesskette, Navigation, gemeinsame Funktionen. Ältere Aussagen wurden mit aktueller Logik abgeglichen.
+
+Q2 Aktuelle Rollen und Rechte
+src/lib/roles.js
+Profile, fachliche Schreibbereiche und berechtigte Aktionen.
+
+Q3 Aktuelle Lernkapitel
+src/lib/tutorial/kapitel/index.js; einsatzleiter.js; teamleiter.js; chefin.js
+Rollenübersicht, Planungsablauf und Führungssichten. Alle genannten Kapitel liegen im selben Ordner.
+
+Q4 Mitarbeiteransicht und Einführung
+src/lib/tutorial/kapitel/mitarbeiter.js; scripts/handbuch/inhalt/einfuehrung/de.mjs; src/legacy/App.jsx
+Heute, Plan, Stunden, Profil und Notfallaktionen.
+
+Q5 Schichtmappe und Einsatzkontext
+src/components/SakraMappe.jsx; src/lib/tutorial/kapitel/einsatzleiter.js
+Schichtbezogene Unterlagen und Rückmeldungen.
+
+Q6 Zeitbefund und Anwesenheit
+src/modules/zeitbefund/logic.js; src/modules/zeitbefund/abrechnung.js; src/modules/antraege/repository.js
+Plan/Ist, Herkunft, Freigaben und bewusst ausgelöster Check-in.
+
+Q7 Verwaltung und Voraussetzungen
+src/modules/verwaltung/logic.js; src/lib/tutorial/kapitel/verwaltung.js
+Gültig und geprüft, funktionsbezogene Sperren, Regelvarianten.
+
+Q8 Leistungsnachweise
+src/modules/ln/postfach.js; src/lib/tutorial/kapitel/lnb.js
+Vorlagen, Postfach, Freigabe, Empfänger und Abdeckung.
+
+Q9 Kommunikation, Aufgaben und Bewertung
+src/modules/chat; src/modules/anschlaege; src/modules/notation; src/lib/tutorial/kapitel/gemeinsam.js
+Chats, Aushänge, Aufgaben, Kompass, interne Note und Stellungnahmen.
+
+Q10 Fachhandbücher und Kostenkontext
+scripts/handbuch/inhalt/p-kraftstoff.mjs; p-statistiker.mjs; p-projektmanager.mjs; p-geschaeftsfuehrung.mjs
+Fachlicher Zusammenhang; alle aufgeführten Dateien liegen im selben Ordner.
+
+
+
+    Quellstand und Aussagegrenze
+    Stand: 29.10.2026. Die Beschreibung ist eine funktionale Bestandsaufnahme des bereitgestellten Projekts. Sie
+    enthält keine Live-Prüfung des Produktivbetriebs. Historische Roadmaps wurden nicht als Nachweis bereits
+    verfügbarer Funktionen verwendet.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                               31 / 32
+Grundlage: Q1-Q10 | Quellenverzeichnis am Ende des Dokuments
+          JOSAN COCKPIT                                                                                        FUNKTIONS- UND SYSTEMBESCHREIBUNG
+
+
+
+
+QUELLEN · TEIL 2
+
+
+
+Weitere Quellen und Prüfhinweise
+Aktuelle Modulquellen und Rechteprüfungen wurden höher gewichtet als ältere Handbuchtexte
+oder frühere Planungen.
+
+Q11 Fahrten, Kraftstoff und Fuhrpark
+src/modules/kraftstoff; src/modules/fahrgemeinschaft; src/lib/tutorial/kapitel/fuhrpark.js
+Anfragen, OCR, Salden, Fahrvorschläge und Fahrzeugprozesse.
+
+Q12 Materialwirtschaft
+src/modules/material; src/lib/tutorial/kapitel/material.js
+Bestand, Bewegungen, Reservierung, Verbrauch und Stornierung.
+
+Q13 Unterkünfte
+scripts/handbuch/inhalt/m-unterkunft.mjs; src/lib/tutorial/kapitel/unterkunft.js
+Belegung, Bedarf, Verträge, Zahlungen und Optimierung.
+
+Q14 Lohn und DATEV
+src/lib/lohn.js; src/lib/export/datev.js; src/lib/tutorial/kapitel/lohn.js
+Berechnung, Perioden, Lohnübersicht und EXTF-Export.
+
+Q15 Controlling und Projekte
+src/modules/statistik; src/lib/tutorial/kapitel/statistiker.js; src/lib/tutorial/kapitel/projektmanager.js
+Wirtschaftlichkeit, Tabellen, Projektarbeit und Nachträge.
+
+Q16 Assistent und Sprache
+src/lib/assistent/grammatik.js; formulierung.js; planTuer.js; src/modules/assistent/stimme.js; ki.js
+Lokale Erkennung, KI-Umformulierung unverstandener Sätze, begrenzte Aktionen und Browser-Sprachfunktionen. Erste drei
+Dateien im selben Ordner.
+
+Q17 QM und Nachvollziehbarkeit
+src/modules/audit; src/modules/verlauf; src/lib/tutorial/kapitel/qm.js
+Abweichungen, Wirksamkeit, Auditproben und Verlauf.
+
+Q18 Offline-Mappe
+src/lib/unterwegs-mappe.js
+Vorbereitung, lokale Erfassung, Synchronisierung und Lebenszyklus.
+
+Q19 Installation und Plattform
+public/download/index.html; public/manifest.webmanifest; desktop/windows/JosanCockpit.cs; capacitor.config.json
+Installationswege und vorhandene Plattformbausteine.
+
+Q20 Technik, Anbindung und Administration
+package.json; wrangler.jsonc; src/supabase.js; src/sharepoint.js; src/lib/backup.js; src/modules/demo/global.js; src/lib/tutorial/welt.js
+Frameworks, Backend, Microsoft-Anbindung, Sicherung und getrennte Übungsumgebungen.
+
+
+
+   Erstellung dieses Dokuments
+   Das Projekt wurde ausschließlich gelesen. Für diese Beschreibung wurden keine Anwendungsdateien geändert,
+   keine Datenbankinhalte bearbeitet und keine Nachrichten versandt. Neu erstellt wurden nur dieses PDF und die
+   dafür benötigten lokalen Dokumentdateien.
+
+
+
+
+Projektstand 29.10.2026 | Deutsche Fassung                                                                                                  32 / 32
+Grundlage: Q11-Q20 | Quellenverzeichnis am Ende des Dokuments
+

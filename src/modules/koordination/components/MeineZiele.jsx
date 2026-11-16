@@ -2,7 +2,7 @@
 // ============================================================
 //  MeineZiele — L'ÉCRAN OÙ UNE ABTEILUNG LIT LES ZIELE QU'ON LUI A FIXÉS.
 //
-//  04.09.2026, 16 h 35 · WILFRID : « les Ziele fixés doivent être REÇUS par
+//  04.09.2026, 16 h 35 · PROPRIETAIRE : « les Ziele fixés doivent être REÇUS par
 //  les différentes Abteilungen ».
 //
 //  CE QUI MANQUAIT, ET IL MANQUAIT ENTIÈREMENT. Le Teamleiter pose un Ziel
@@ -25,7 +25,7 @@
 //  pointe sur cette même vue (`ZIEL_VIEW`, notifications/ereignisse.js).
 //
 //  UN SEUL GESTE D'ÉCRITURE, ET C'EST UNE DÉCISION — 04.09.2026, 19 h 55 ·
-//  WILFRID : « quand le Tagesziel est fixé, celui chez qui c'est fixé doit
+//  PROPRIETAIRE : « quand le Tagesziel est fixé, celui chez qui c'est fixé doit
 //  pouvoir faire une Rückmeldung comme quoi le Ziel est erledigt ; ensuite
 //  celui qui a fixé le Ziel doit pouvoir prüfen et complètement abschließen,
 //  ou dire que c'est insuffisant, avec les choses à compléter ».
@@ -52,12 +52,12 @@
 //  rien) et avec son `okLabel` — banc n°145 : une boîte sans libellé de
 //  bouton laisse l'utilisateur devant un « OK » qui ne dit pas ce qu'il fait.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { frage } from "../../../lib/frage.js";
-import { dateLabel } from "../../../lib/dates.js";
-import { useKoordination } from "../hooks.js";
+import { dateLabel } from "../../../lib/dates.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
+import { useKoordination } from "../hooks.js"; import { KOORD_KEY } from "../repository.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx";   // T28 (12.11) : la panne n'est pas « rien »
 import {
-  zieleDerPeriode, zielFortschritt, zielStatusInfo, klickbar,
+  zieleDerPeriode, zielFortschritt, zielStatusInfo, klickbar, zieleAusserhalbDerPeriode,
   // 04.09.2026 (19 h 55) — la règle PURE du droit de melden : l'écran refuse
   // ce que la porte refuse, et il ne le réécrit pas à sa façon (A1).
   darfZielMelden, ZIEL_MELDBAR,
@@ -74,7 +74,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
  *  propre : on ne l'affiche pas comme SON objectif. */
 export function zieleMeinerAbteilung(ziele, periode, drole, anker) {
   if (!drole) return [];
-  return zieleDerPeriode(ziele, periode, anker).filter((z) => z && z.rolle === drole);
+  return zieleDerPeriode(ziele, periode, anker).filter((z) => z && (z.rolle === drole || z.an === "dispo"));   // HOTFIX Nr. 3 : « Gesamtes Dispo-Personal » (an: "dispo") vise chaque profil Dispo
 }
 
 /** Le texte de la boîte de lecture — tout ce qu'un Ziel porte, sans troncature.
@@ -93,7 +93,7 @@ export function zielLesenText(z) {
     `${tt("Stand")}: ${tt(zielStatusInfo(x.status).label)}`,
   ];
   const wer = x.gesetztVon || x.autor || x.erstelltVon || null;
-  if (wer) zeilen.push(`${tt("Gesetzt von")}: ${wer}`);
+  if (wer) zeilen.push(`${tt("Gesetzt von")}: ${tt(DROLE_LABEL[wer] || wer)}`);   // 11.11.2026 (mod-koordination 05) : `gesetztVon` est un PROFIL — son libellé, pas la clé « chefin »
   // 04.09.2026 (19 h 55) — LE CYCLE SE LIT DANS LA BOÎTE, pas seulement sur la
   // tuile : ce qu'on a signalé, et ce qu'on nous demande de compléter. Une
   // consigne de nachbesserung tronquée serait une consigne perdue — rien
@@ -147,7 +147,7 @@ function ZielBlock({ titel, ziele, drole, melden }) {
   const p = zielFortschritt(ziele);
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🎯</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
         <span className="sec-t">{tt(titel)} ({ziele.length})</span>
         <span className="grow" />
         {p.quote != null &&
@@ -158,11 +158,11 @@ function ZielBlock({ titel, ziele, drole, melden }) {
         {/* 05.09.2026 — L'ÉTAT VIDE A UNE FORME (langue de design premium,
             §7) : bord tireté, icône estompée, texte centré. Le mot ne change
             pas d'une lettre — c'est la surface qui dit « rien ici ». */}
-        {!ziele.length &&
+        {!ziele.length && <LeerOderFehlerSchalter quelle={KOORD_KEY}>
           <div className="empty">
             <span className="empty-ic" aria-hidden="true">🎯</span>
             {tt("Keine Ziele für deine Abteilung in diesem Zeitraum.")}
-          </div>}
+          </div></LeerOderFehlerSchalter>}
         <div className="kf-liste">
           {ziele.map((z) => {
             const si = zielStatusInfo(z.status);
@@ -182,7 +182,7 @@ function ZielBlock({ titel, ziele, drole, melden }) {
                   {z.status === "gemeldet" &&
                     <span className="kf-chip blau">{tt("wartet auf Prüfung")}</span>}
                 </div>
-                {z.beschreibung && <div className="kf-item-g">{z.beschreibung}</div>}
+                {z.beschreibung && <div className="kf-item-g td-detail-text">{z.beschreibung}</div>}
                 {/* 04.09.2026 (19 h 55) — CE QUI RESTE À FAIRE, sur la tuile et
                     pas seulement dans la boîte : un objectif rendu sans sa
                     consigne renvoie le service à la devinette. */}
@@ -215,11 +215,15 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
   const heute = anker || new Date().toISOString();
   const tagZiele = zieleMeinerAbteilung(ziele, "tag", drole, heute);
   const wochenZiele = zieleMeinerAbteilung(ziele, "woche", drole, heute);
+  // R3.3 — un objectif rendu `unzureichend` hier, ou posé pour demain, reste
+  // lisible (et remeldable) au lieu de disparaître : voir logic.js.
+  const weitereZiele = drole
+    ? zieleAusserhalbDerPeriode(ziele, heute).filter((z) => z.rolle === drole || z.an === "dispo") : [];   // HOTFIX Nr. 3 : comme l.77
   const nichts = () => {};
   return (
     <>
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🎯</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
           <span className="sec-t">{tt("MEINE ZIELE")}</span>
         </div>
         <div className="sec-b">
@@ -230,6 +234,8 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
       </section>
       <ZielBlock titel="TAGESZIELE HEUTE" ziele={tagZiele} drole={drole} melden={melden || nichts} />
       <ZielBlock titel="WOCHENZIELE" ziele={wochenZiele} drole={drole} melden={melden || nichts} />
+      {weitereZiele.length > 0 &&
+        <ZielBlock titel="WEITERE OFFENE ZIELE (ANDERER ZEITRAUM)" ziele={weitereZiele} drole={drole} melden={melden || nichts} />}
     </>
   );
 }

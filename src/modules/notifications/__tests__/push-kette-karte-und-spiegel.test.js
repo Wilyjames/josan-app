@@ -2,7 +2,7 @@
 //  LA CHAINE PUSH, COTE APPLICATION : LA CARTE QUI NE MENT PLUS, ET LE
 //  MIROIR QUI NE REPOUSSE PAS.
 //
-//  24.09.2026, decision de Wilfrid (« Construire la chaine »). Deux etages.
+//  24.09.2026, decision de Proprietaire (« Construire la chaine »). Deux etages.
 //
 //  UNIT (push.js, le repository remplace par un faux qui retient chaque appel,
 //  le navigateur simule : service worker, PushManager, Notification) :
@@ -173,6 +173,23 @@ describe("UNIT · push.js — la carte ne dit « aktiv » que sur quatre faits",
     vi.doMock("../repository.js", () => ({ notificationsRepository: repoWirft }));
     const p2 = await import("../push.js");
     expect((await p2.pushAbgleich()).zustand).toBe("fehler");
+  });
+
+  it("② E5 · l abonnement PERDU d un appareil a CE compte se reprend sans question", async () => {
+    MEM["josan:push:inhaber"] = faux.session;
+    nav.sub = null;
+    const r = await push.pushAbgleich();
+    expect(r.zustand).toBe("aktiv");
+    expect(nav.subscribe).toBe(1);
+    expect(faux.appels.find((a) => a[0] === "abgleichen")[2]).toBe(true);
+  });
+
+  it("② E5 · un abonnement perdu sur l appareil d UN AUTRE compte (ou sans memoire) ne se reprend pas", async () => {
+    MEM["josan:push:inhaber"] = "22222222-2222-4222-8222-222222222222";
+    expect((await push.pushAbgleich()).zustand).toBe("kein_abo");
+    delete MEM["josan:push:inhaber"];
+    expect((await push.pushAbgleich()).zustand).toBe("kein_abo");
+    expect(nav.subscribe).toBe(0);
   });
 
   it("③ desactiver : le serveur d abord ; s il refuse, le navigateur reste abonne et l erreur remonte", async () => {

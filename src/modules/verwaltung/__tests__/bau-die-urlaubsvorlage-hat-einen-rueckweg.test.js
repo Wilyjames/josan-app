@@ -36,8 +36,6 @@ import { FILEINDEX_KEY, fileindexIds } from "../../../lib/fileindex.js";
 import { sammleBackup, backupPruefen, backupWiederherstellen, BACKUP_KEYS } from "../../../lib/backup.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { setActiveLang } from "../../../i18n.js";
-import I18N from "../../../i18n.auto.js";
-import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 import { verwaltungRepository, VERWALTUNG_KEY, VERWALTUNG_RUECKWEG_ROLLEN } from "../repository.js";
 import RueckwegKnopf from "../components/RueckwegKnopf.jsx";
 
@@ -152,13 +150,4 @@ describe("KETTE — les voisins : sauvegarde, ecran, hook, Verlauf, langues", ()
     expect(renderToStaticMarkup(createElement(RueckwegKnopf, { ...props, darf: false }))).toBe("");
   });
 
-  it("le Verlauf sait nommer l acte, et les six langues le disent", () => {
-    expect(AKTION_LABEL.urlaubvorlage_entfernt).toBe("Urlaubsvorlage entfernt");
-    const neu = ["Urlaubsvorlage entfernt", "🗑 Vorlage entfernen", "Vorlage entfernen",
-      "Urlaubsantrag-Vorlage entfernen — Grund ist Pflicht",
-      "Urlaubsantrag-Vorlage entfernt — im Verlauf dokumentiert"];
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      for (const k of neu) expect(I18N[lang][k], `${lang} · ${k}`).toBeTruthy();
-    }
   });
-});

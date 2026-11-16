@@ -96,7 +96,7 @@ const _bareme = {
     // DELIBERE du meme bareme EST un geste, et il se garde — a distance
     // humaine. Mais le meme contenu entier (bareme, auteur, date d'effet,
     // strategie), sans clef, dans la minute, c'est le meme doigt — double
-    // clic, F5, rejeu hors ligne. La forme est celle que Wilfrid a tranchee
+    // clic, F5, rejeu hors ligne. La forme est celle que Proprietaire a tranchee
     // pour buero (14-16.10) ; l'horodatage qu'elle exige est pose sur
     // l'eintrag juste dessous, et les lignes d'avant (sans ts) ne sont
     // jamais prises pour un doublon.
@@ -186,7 +186,7 @@ const _faelle = {
     // L'identite d'une reponse est la meme qu'au 23.09 : la main, le texte, le
     // jour et le domaine.
     const gleich = (x) => x && x.wer === neue.wer && x.text === neue.text
-      && x.am === neue.am && (x.bereich || "") === (neue.bereich || "");
+      && x.am === neue.am && (x.bereich || "") === (neue.bereich || "") && !x.zurueckgezogen; // 07.11.2026 · LAUF 4 D-IDEM ㉕ : une reponse RETIREE n est pas un double envoi — elle se redit (@rueckweg, l.219)
     if (bisher.findIndex(gleich) >= 0)
       return { ...r, fall: { ...r.fall, antwort: bisher }, schon: true };
     // 16.10.2026 · BUGS-947 S130-4 — LE FIL S'ECRIT SUR CE QUI EST RANGE,
@@ -374,14 +374,49 @@ const _roh = {
    *
    *  On ne recalcule rien : une case ABSENTE se redemande (`fehlendeStrecken`
    *  la remet dans la file). Une case FAUSSE, non — elle a l'air juste. */
-  async adresseGeaendert({ alt, neu }, akteur) {
+  // ------------------------------------------------------------
+  //  24.10.2026 · GS④ (Gate Sweep, AUDIT) — « stammdaten » N'EST PAS
+  //  QUELQU'UN.
+  //
+  //  Le second argument de cette porte ne porte PAS une personne : ses deux
+  //  seuls appelants lui passent le mot `"stammdaten"` en clair
+  //  (App.jsx:8801 et :18576, le champ d'adresse d'un Kasten) — l'ENDROIT
+  //  d'où le changement vient, pas la main qui l'a fait. Il arrivait tel quel
+  //  dans la colonne `akteur` du Verlauf : le journal disait « stammdaten a
+  //  périmé 4 distances », et on ne pouvait pas demander à quelqu'un
+  //  pourquoi. Mesuré au banc (BEWEIS-BANC-2026-11-28.jsonl:269, AUDIT) :
+  //  « aucune entrée au nom de "VT2609 Einsatzleitung · Marek Wolf"
+  //  (vus : stammdaten) ».
+  //
+  //  C'est le n°159 mot pour mot — « la personne d'abord ; un rôle passé par
+  //  l'appelant ne la remplace pas ». `akteurPerson` écarte déjà le cadavre
+  //  d'objet, l'identifiant nu et les mots de rôle ; un nom de MAGASIN ne
+  //  figure dans aucune de ces trois listes et franchissait la garde.
+  //
+  //  CE QUE `akteurPerson` NE POUVAIT PAS FAIRE SEUL, et c'est le point :
+  //  un nom de magasin ne se distingue pas d'un nom de personne. « stammdaten »
+  //  franchit la garde, mesuré. Le partage ne peut donc PAS se faire sur la
+  //  forme du mot ; il se fait sur le SENS du paramètre, et ce sens est connu
+  //  ici : le second argument de cette porte dit D'OÙ le changement vient, pas
+  //  QUI l'a fait — ses deux seuls appelants le prouvent, et aucun ne nomme
+  //  quelqu'un.
+  //
+  //  LA SIGNATURE NE BOUGE PAS (les deux appelants vivent dans App.jsx, qui se
+  //  prend par jeton) : l'origine descend dans `details.quelle`, où elle est à
+  //  sa place et où elle reste lisible, et la colonne de la personne revient à
+  //  l'acteur de session — ce que `logEreignis` fait de lui-même dès qu'on ne
+  //  la lui dicte pas. Le jour où un appelant voudra nommer une personne, il la
+  //  nommera dans sa session, comme toute la maison.
+  // ------------------------------------------------------------
+  async adresseGeaendert({ alt, neu }, quelle) {
     const vorher = await _roh.lesen();
     const r = adresseAktualisieren(vorher, { alt, neu });
     if (!r.geaendert || !r.entfernt.length) return 0;
     await sSet(DISTANZ_KEY, { eintraege: r.matrix });
     await logEreignis({ domaene: "einsatzsteuerung", aktion: "distanzen_veraltet",
-      akteur, ref: null,
-      details: { alt, neu, anzahl: r.entfernt.length } });
+      ref: null,
+      details: { alt, neu, anzahl: r.entfernt.length,
+        quelle: String(quelle == null ? "" : quelle).trim() || null } });
     invalidiere();
     return r.entfernt.length;
   },

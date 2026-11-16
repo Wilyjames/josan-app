@@ -140,7 +140,13 @@ describe("S03 KONF2 ② — le journal ne meurt plus avec la cloche", () => {
     // La dédup 1×/Schicht/session (Wortlaut 18.07) décide À QUI ON SONNE ;
     // elle n'a jamais eu vocation à effacer la deuxième correction du journal —
     // c'est justement l'enchaînement des corrections qu'on relit après coup.
+    // R34 · B5 (Inhaber, 27.10) — SAUF pour l'heure seule : elle ne se re-signe
+    // plus (ordre du 22.10) et chaque changement a SA cloche d'information,
+    // dédupliquée par son identifiant (Schicht + nouvelle heure), pas par la
+    // session. Le Treffpunkt garde la règle d'avant.
     expect(schichtAenderungsPlan({ fakt, bestaetigte: 4, schonGeglockt: true }))
+      .toEqual({ glocke: fakt.feld === "uhrzeit", verlauf: true });
+    expect(schichtAenderungsPlan({ fakt: { ...fakt, feld: "tp" }, bestaetigte: 4, schonGeglockt: true }))
       .toEqual({ glocke: false, verlauf: true });
     expect(schichtAenderungsPlan({ fakt, bestaetigte: 0, schonGeglockt: true }))
       .toEqual({ glocke: false, verlauf: true });

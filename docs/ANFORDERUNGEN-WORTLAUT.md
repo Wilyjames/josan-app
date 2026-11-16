@@ -1,6 +1,6 @@
-﻿# Anforderungen — Wortlaut original de Wilfrid (16–17.07.2026)
+﻿# Anforderungen — Wortlaut original de Proprietaire (16–17.07.2026)
 
-> **Document d'autorité.** Texte brut, non reformulé, dicté par Wilfrid. En cas de doute sur une exigence, c'est CE texte qui fait foi — pas les résumés, pas le plan directeur. Chaque clause de ce texte doit être tracée jusqu'à l'implémentation (voir docs/TRACABILITE-ANFORDERUNGEN.md).
+> **Document d'autorité.** Texte brut, non reformulé, dicté par Proprietaire. En cas de doute sur une exigence, c'est CE texte qui fait foi — pas les résumés, pas le plan directeur. Chaque clause de ce texte doit être tracée jusqu'à l'implémentation (voir docs/TRACABILITE-ANFORDERUNGEN.md).
 > Orthographe et ponctuation conservées telles quelles (dictée vocale).
 
 ---
@@ -63,7 +63,7 @@ Autres décisions actées :
 
 « dans les besondere trajet..le style est frei wählbar ( c est a dire startpunkt , umweg , endpunkt) il peut meme avoir la combinaison des 2.. parcequ un mitarbeiter peut aller chercher le materiel ou faire une tache precise pour l entreprise sans que cel a n est trait a un chantier... tout les anfrages de carburant qui n ont pas trait aux chantier doivent etre des kosten qui seront pauschaliser et redistruibuer a tout les chantiers lorsque nous voulons savoir si un chanitier a ete deficitatireou pas..mais le tank pour un baustelle n est rien qu attribuer a ce baustelle »
 
-« tu doit trouver un endroit pour mettre egalement mon nom : pour dire que le logiciel a ete devellopé par Romuald Wilfrid Nya »
+« tu doit trouver un endroit pour mettre egalement mon nom : pour dire que le logiciel a ete devellopé par Romuald Proprietaire »
 
 « celui qui s occuppe du material doit avoir acces au wochenplannung parceque son travail ne commence que quand le EZP a planifier un material.. »
 
@@ -142,7 +142,7 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
 
 « reafine stp toutes la barre de notification et prüfen que la version mobile est complement ok..fait cela a p8 » [→ À FAIRE EN P8 : (1) RAFFINER toute la barre/le centre de notifications (cloche) — design premium, priorités, actions dynamiques, lisibilité, cohérence sur tous les profils. (2) PRÜFEN que la VERSION MOBILE est complètement OK — passe QA mobile complète (tous les écrans/profils, surtout le Mitarbeiter mobile-first) : responsive, cibles tactiles, bottom-tabs, safe-areas, pas de débordement horizontal, cloche + notifs actionnables au doigt. Corriger tout ce qui n'est pas nickel en mobile.]
 
-« laisse stp les appels » [→ DÉCISION : ABANDONNER la fonctionnalité d'APPELS dans l'app (pas de boutons d'appel / call intégré / WebRTC). Le chat/messagerie reste (temps réel), mais on ne fait PAS les appels. NB : les liens mailto:/tel: de l'Ansprechpartner (contact LN-Manager) que Wilfrid a explicitement demandés RESTENT — c'est du contact direct, pas la feature « appels dans l'app ». Retirer les boutons d'appel ajoutés ailleurs.]
+« laisse stp les appels » [→ DÉCISION : ABANDONNER la fonctionnalité d'APPELS dans l'app (pas de boutons d'appel / call intégré / WebRTC). Le chat/messagerie reste (temps réel), mais on ne fait PAS les appels. NB : les liens mailto:/tel: de l'Ansprechpartner (contact LN-Manager) que Proprietaire a explicitement demandés RESTENT — c'est du contact direct, pas la feature « appels dans l'app ». Retirer les boutons d'appel ajoutés ailleurs.]
 
 « le team leiter peut egalement partager les aufgaben a tout les profils. et quand un profil übernehmen les aufgaben ca doit se voir dans son bereich aufgaben et il peut sorganiser et fixer un frist. cette organisation il le renvoit a celui qui lui a donner le aufgabe. le teamleiter doit egalement überwachen tout les profil et leur evolution..il s assure que tout les donnes de l application sont a jour et que tout les profils font bien leur travail » [→ TEAMLEITER (confirme/précise §17-18) : partage/assigne des Aufgaben à TOUS les profils. Quand un profil ÜBERNIMMT une Aufgabe → elle apparaît dans SON Bereich Aufgaben ; il s'organise et fixe un FRIST (deadline) ; cette organisation est RENVOYÉE à celui qui a donné la tâche (statut Organisation vorgeschlagen → notif retour). Le Teamleiter ÜBERWACHT tous les profils et LEUR ÉVOLUTION ; il s'assure que TOUTES les données de l'app sont À JOUR et que tous les profils font bien leur travail (tableau de suivi global de l'avancement/complétude par profil).]
 
@@ -259,7 +259,7 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
    reçoivent le MÊME LN — et de même pour la RECHNUNG (RE) uploadée.
    Vaut à travers TOUTES les semaines concernées par la période.]
 
-[DÉCISIONS 24.07 (questions posées à Wilfrid) :
+[DÉCISIONS 24.07 (questions posées à Proprietaire) :
   · regroupement = NOM **ET** A-NUMMER (les deux doivent correspondre) ;
   · Einsatzzeitraum = DATES LIBRES von→bis (peut couvrir plusieurs semaines).]
 
@@ -422,7 +422,7 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
 
 ---
 
-## Cahier des mises à jour du 25.07.2026 (document consolidé remis par Wilfrid)
+## Cahier des mises à jour du 25.07.2026 (document consolidé remis par Proprietaire)
 
 Le texte intégral est conservé tel quel dans **docs/CAHIER-2026-07-25.md** — 14 chapitres,
 de la traçabilité universelle jusqu'à l'optimisation des menus. Il fait autorité au même
@@ -600,14 +600,14 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
 « les heres supplementaire vont tjrs au compteur » (19.08.2026)
 
 [→ (154) ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT.
-   TRANCHÉ PAR WILFRID LE 19.08 : « les heures supplementaire vont au
+   TRANCHÉ PAR PROPRIETAIRE LE 19.08 : « les heures supplementaire vont au
    compteur » · « et sont considerer le moi d apres ».
 
    La règle est donc entière et sans variante :
    ① toute heure au-delà du contrat va au COMPTE (Aufbau). Toujours.
    ② elle ne se paie JAMAIS en plus le mois où elle est faite.
    ③ les heures supplémentaires DU MOIS sont TRANSFÉRÉES au mois suivant.
-      Wilfrid, 20.08 : « l überzeit est transferer au mois prochain..les
+      Proprietaire, 20.08 : « l überzeit est transferer au mois prochain..les
       heures supplementaire du mois ». Elles ne produisent donc AUCUN
       effet dans le mois où elles sont faites : elles passent au mois
       d'après, par le report du compteur, et c'est là qu'elles comptent.
@@ -642,7 +642,7 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
 « laisse » (20.08.2026)
 
 [→ (158) LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU
-   CODE MORT. Réponse de Wilfrid à la question Q2, posée par un worker
+   CODE MORT. Réponse de Proprietaire à la question Q2, posée par un worker
    après la rétractation du n°229 (défaut n°282, 20.08).
    ⚠ Cette entrée portait d'abord le n°155 — déjà pris depuis le 19.08
    par « une facture, un chantier, une seule autorité ». Collision de ma
@@ -666,12 +666,12 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    « une valeur que personne ne lit ». C'EST INTERDIT : ils sont VOULUS.
    Le Stundenzettel est un document remis au Steuerberater ; sa forme ne
    se décide pas dans la campagne. Quiconque veut les retirer doit
-   d'abord obtenir de Wilfrid une phrase qui remplace celle-ci.]
+   d'abord obtenir de Proprietaire une phrase qui remplace celle-ci.]
 
 « il faut des numero fixe et saisissable » · « le numero suit le rang de regle » · « pour l instant mais le steueruberater doit avoir la possiblite de mettre ses numero lui meme apres » (20.08.2026)
 
 [→ (159) LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR
-   DÉFAUT. Réponse de Wilfrid à la question Q3, en trois phrases qui
+   DÉFAUT. Réponse de Proprietaire à la question Q3, en trois phrases qui
    forment UNE règle :
 
    ① CHAQUE règle de Zuschlag porte un numéro de Lohnart PROPRE, écrit
@@ -697,7 +697,7 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
 
 [→ (155) UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ.
 
-   ★ LE PROBLÈME, DIT PAR WILFRID LE 19.08 ET QUI COMMANDE TOUT LE
+   ★ LE PROBLÈME, DIT PAR PROPRIETAIRE LE 19.08 ET QUI COMMANDE TOUT LE
    RESTE : « mon probleme c est que l affectation des Rechnung doit etre
    synchroniser quelquen soit l endroit ».
 
@@ -759,7 +759,7 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    Famille (ii) — une valeur que personne ne lit — invariant
    SINGLE_SOURCE.
 
-   QUESTION FERMÉE PAR WILFRID le 19.08, en deux temps, verbatim : « nn
+   QUESTION FERMÉE PAR PROPRIETAIRE le 19.08, en deux temps, verbatim : « nn
    c est normal il ya pas encore de baustelle fait..ca sera fait quand
    l app entrera en reel production » · « non les facture du
    rechnungsausgang seront zugeordnet apres ».
@@ -806,7 +806,7 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
      `absenzRegeln` NULLE PART. La paie du Büro ne passe donc pas par
      cette porte — à vérifier à l'écran avant toute conclusion.
 
-   ② CE QUE WILFRID PRÉFÈRE, et qui est la vraie cible : un SYSTÈME DE
+   ② CE QUE PROPRIETAIRE PRÉFÈRE, et qui est la vraie cible : un SYSTÈME DE
      RÉGLAGE où l'on décide comment chaque catégorie interagit avec la
      paie, PAR TYPE DE CONTRAT. La grille du n°104 en est le début —
      elle existe (`sd.absenzRegeln`, Vertragsart × catégorie) mais ne
@@ -838,7 +838,7 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
      du logement et celle de sa Baustelle (géocodage + distance
      routière estimée), bouton « berechnen », champ toujours éditable.
    Non retenus pour l'instant : app mobile Capacitor (1) et réactivation
-   Supabase (4) — sur signal de Wilfrid.]
+   Supabase (4) — sur signal de Proprietaire.]
 
 « tu n as pas respecter mon wortlaut tu as oublier bcp de chose... » + MISSION EN 28 BLOCS (04.08, texte intégral)
 
@@ -872,7 +872,7 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    Le bloc 29 est ajouté à la mission (docs/MISSION-BLOECKE.md).]
 
 [→ (51) L'OUVERTURE D'UN BLOC RÉCITE D'ABORD LA DEMANDE, MOT À MOT.
-   Quand je commence un bloc : d'abord LISTER ce que Wilfrid a demandé
+   Quand je commence un bloc : d'abord LISTER ce que Proprietaire a demandé
    (mot à mot, sans reformulation), ensuite dire ce que je suis en train
    de faire. Complète la règle (49) qui vaut pour la clôture.]
 
@@ -894,7 +894,7 @@ Respecte au minimum les rôles suivants :
 
 [→ (52) PERMISSIONS — TOUS LES MODULES, TOUS LES RÔLES DE L'APP.
    La liste « minimum » des rôles de la mission est MODIFIÉE sur ordre
-   de Wilfrid : elle ne se limite pas aux onze rôles cités. Chaque bloc
+   de Proprietaire : elle ne se limite pas aux onze rôles cités. Chaque bloc
    doit considérer TOUS les modules présents dans l'application —
    Statistiker, Unterkunft, Fahrgemeinschaft, Notation, Chat/Sakra-Kanal,
    Datencenter, Todos, Diagnose… — et TOUS les rôles de connexion de
@@ -909,7 +909,7 @@ Respecte au minimum les rôles suivants :
 [→ (53) LES STATUTS DES SCHICHTEN NE SONT PAS TOUCHÉS.
    Le système actuel (statusWirkung dans lib/lohn.js + porte de
    confirmation + Durchführung + cascade Gelöscht) est validé par
-   Wilfrid TEL QUEL. Le BLOC 3 de la mission se traite donc en pure
+   Proprietaire TEL QUEL. Le BLOC 3 de la mission se traite donc en pure
    vérification : ne rien reprogrammer, exécuter les tests, noter les
    preuves, marquer le bloc, passer au suivant. Aucun ajout — même pas
    « d'amélioration » — sur ce système sans nouvel ordre.]
@@ -950,7 +950,7 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    exigences du bloc MOT À MOT, intégralement, en citation — jamais en
    paragraphe condensé, jamais « voir le fichier », jamais résumées.
    Ensuite seulement : dire ce que je fais, puis travailler. La clôture
-   (49) répète les exigences de la même façon. Vaut aussi quand Wilfrid
+   (49) répète les exigences de la même façon. Vaut aussi quand Proprietaire
    relance un bloc en cours de route.]
 
 « le sakra doit pouvoir upload plusieus pdf pour un leistungsnachweise » (04.08.2026)
@@ -994,7 +994,7 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    Lohnabrechnungen, Lohn-Monat ET Stundenlöhne. Les vues n'avaient
    jamais été supprimées (routes vivantes) — harmonie garantie : menus
    séparés et onglets lisent les MÊMES magasins. RÈGLE : ne plus jamais
-   retirer une entrée de menu existante sans ordre explicite de Wilfrid.]
+   retirer une entrée de menu existante sans ordre explicite de Proprietaire.]
 
 « dans baustelle ohne Ln / BAUSTELLEN­BOXEN OHNE LN · les vorschlag ne se font que sur les LN deja upload..comment est ce qe le systeme peut faire un vorschlag alors que le ln n existe pas?. et quand le mitarbeiter de son cote (le sakra) upload un LN met le zeitraum etc..ca doit etre gepruft par le LNmanager ets il accepte le prüfung le leistang nachweis est zugeordnet au chantier dan tout sont zeitraum » (04.08.2026)
 
@@ -1157,7 +1157,7 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
 « non saute le block 27 » (05.08.2026, après clôture du Bloc 26)
 
 [→ (78) LE BLOC 27 (OPTIMISATION DES MENUS) EST SAUTÉ.
-   Ordre direct de Wilfrid : ne pas exécuter le bloc 27. La chaîne
+   Ordre direct de Proprietaire : ne pas exécuter le bloc 27. La chaîne
    continue au bloc 27b. Ne pas y revenir sans son signal.]
 
 « pour optimiser chaque menu tu connais le concept general de l app..tu connais tout les anforderung en detail de chaque module..tu dois optimiser et te rassurer que tout les modules fonctionnent normalement..s il ya pas de trous..ou si  tout les donnees remontent dans le module..pour finir un module..u vas incventer 50 scenario par module qui vont simuler tout le concept et voir si tout repond normalement..si letest echoue tu corrige jusqua ce que ca marche.. » (05.08.2026, ouverture du Bloc 27b)
@@ -1183,7 +1183,7 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
 « bref je veux que tu fasse un test global un audit en detail de toute l application » (05.08.2026, en cours de Bloc 27b)
 
 [→ (81) BLOC 27b = TEST GLOBAL + AUDIT EN DÉTAIL DE TOUTE L'APPLICATION.
-   Synthèse de Wilfrid des (79)/(80) : un test global, un audit détaillé
+   Synthèse de Proprietaire des (79)/(80) : un test global, un audit détaillé
    de TOUTE l'application — module par module, 50 scénarios par module,
    conditions réelles, interconnexions entre profils, front + back,
    corriger jusqu'à ce que tout marche. Suivi : docs/BLOC27B-AUDIT.md.]
@@ -1360,14 +1360,14 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    TOUTES les erreurs, y compris celles qui résultent de l'interaction
    entre profils et Mitarbeiter.]
 
-[→ (88) LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE WILFRID DORT.
+[→ (88) LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE PROPRIETAIRE DORT.
    Après P14 : chercher soi-même ENCORE des trous possibles en frontend
    et backend (notifications, synchronicité, etc.) et les corriger.
    Ne s'arrêter que quand TOUT fonctionne normalement et que TOUT est
-   fini — Wilfrid veut se réveiller devant le travail terminé.]
+   fini — Proprietaire veut se réveiller devant le travail terminé.]
 
 [→ (87) BUDGET TOKENS SERRÉ — L'AUDIT CONTINUE EN MODE ÉCONOME.
-   Wilfrid a peu de tokens et propose des agents pour aller vite.
+   Proprietaire a peu de tokens et propose des agents pour aller vite.
    Décision technique expliquée : les agents MULTIPLIENT le coût en
    tokens (chaque agent recharge son propre contexte) — ils gagnent du
    temps d'horloge, pas des tokens. L'audit continue donc en un seul
@@ -1447,7 +1447,7 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
 « ATTENTION  Un salarié à temps plein a un jour férié dans son mois, sans travailler ce jour-là N EST PAS PAYER...il est payer si et seulement si il travaille ce jour la » — puis, en précision : « non c est payer avec zuschlag si le travail a ete geleistet pour tous..mais pour le buro c est payer » (19.08.2026)
 
 [→ (152) FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. CORRECTION DE
-   WILFRID, ELLE PRIME SUR LE DÉFAUT DE LA GRILLE n°104.
+   PROPRIETAIRE, ELLE PRIME SUR LE DÉFAUT DE LA GRILLE n°104.
 
    ① CHANTIER, la personne a TRAVAILLÉ AU CHANTIER ce jour-là → payé,
       heures réellement effectuées PLUS le Feiertagszuschlag. Vaut pour
@@ -1467,7 +1467,7 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
 « je t ai dit que les urlaub ne st payer que pour les contrat vollzeit cote baustelle » · « n226...ce n est que le contrat vollzeit qui a droit aux urlaub et krankschreibung » (19.08.2026)
 
 [→ (153) URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT.
-   Réponse de Wilfrid à la question que la campagne lui avait laissée
+   Réponse de Proprietaire à la question que la campagne lui avait laissée
    ouverte au n°226, et elle vaut pour les DEUX catégories.
 
    Côté Baustelle, seul le contrat Vollzeit ouvre droit à l'Urlaub payé
@@ -1479,7 +1479,7 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    CE QUI EST EN PRODUCTION EST DONC JUSTE : les sept surcharges
    `urlaub:false` sont VOULUES, pas une dérive. Le worker du n°226 avait
    eu raison de les CONSTATER sans y toucher et de renvoyer la décision
-   ici ; la réserve « décision métier à Wilfrid » est LEVÉE et l'état de
+   ici ; la réserve « décision métier à Proprietaire » est LEVÉE et l'état de
    production confirmé conforme. AUCUNE DONNÉE À CHANGER.
    ⚠ Le vrai défaut du n°226 n'a jamais été la valeur : c'était l'ABSENCE
    DE TRACE quand la grille est réglée. C'est cela seul qui a été corrigé,
@@ -1489,7 +1489,7 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    Vollzeit ») déjà porté par la liste du n°104 : rien n'y change.
    Ce qu'elle ne dit PAS, et qu'il ne faut donc pas supposer : le régime
    de l'Urlaub et du Krank côté BÜRO. Il reste sur son défaut actuel tant
-   que Wilfrid ne le tranche pas.
+   que Proprietaire ne le tranche pas.
 
    PORTÉE DE CETTE ENTRÉE : elle ne touche QUE le Feiertag. Dans la
    liste « Urlaub/Feiertag/UP/Büro payés pour tous » du n°104, seul le
@@ -1694,7 +1694,7 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    « Baustelle storniert ».]
 
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
-   Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
+   Proprietaire a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était
    bien programmé — ne considère pas ce que j'ai dit ». AUCUN changement
    effectué sur les boutons PDF du Verlauf/Lohn-Monat (rien n'avait été
@@ -1723,7 +1723,7 @@ diminue »
    note ne changeait rien nulle part (l'Einsatzplanung ne lit que les
    documents Verwaltung ; ni la Bereitschaft, ni la Fahrgemeinschaft, ni
    le Lohn, ni le Material ne la consultent). Deux corrections, décidées
-   par Wilfrid :
+   par Proprietaire :
 
    1. LA FAUTE SE DÉCIDE, ELLE NE SE DÉDUIT PAS. Créer une Stellungnahme
       ne coûte plus un seul point. Pour chaque Mitarbeiter nommé, la
@@ -1738,7 +1738,7 @@ diminue »
    2. NIVEAU 1 — LE SIGNAL SUIT L'HOMME, PAS LE CHANTIER. Une
       Stellungnahme ouverte se voit partout où la Disposition planifie
       ce Mitarbeiter, y compris sur une autre Baustelle, et compte comme
-      un point NON BLOQUANT de la Schicht-Bereitschaft (§3.1). Wilfrid a
+      un point NON BLOQUANT de la Schicht-Bereitschaft (§3.1). Proprietaire a
       écarté les niveaux 2 (confirmation exigée pour les fonctions de
       confiance) et 3 (verrou) — un score ne verrouille rien tout seul.]
 
@@ -1755,7 +1755,7 @@ tu l uniforme dans tout les modules..il ya bcp de tordu et de disharmonieux »
    `--jf` (Inter + polices système) pour l'écran, `--jf-mono` pour les
    codes, et la constante FONT_STACK pour les documents générés
    (impressions, PDF, étiquettes QR) qui n'héritent d'aucun style. Les
-   graisses, tailles et interlettrages n'ont PAS été touchés — Wilfrid a
+   graisses, tailles et interlettrages n'ont PAS été touchés — Proprietaire a
    demandé « juste la police ». Le banc
    `design.schrift-einheitlich.test.js` échoue si un module en
    redéclare une.]
@@ -2004,7 +2004,7 @@ storniert »
    DÉFAUT TROUVÉ À LA VÉRIFICATION, pas par les tests : le champ `bezug`
    d'un document ne porte PAS que des Baustellen — il porte aussi des noms
    de Mitarbeiter et de dépôt. L'écran inventait sept chantiers
-   (« franck-nami », « Lager Rodgau ») et reprochait un Tankbeleg à un
+   (« fabian-nack », « Lager Rodgau ») et reprochait un Tankbeleg à un
    dossier salarié. Il ne juge désormais que les noms présents dans la
    planification, et seulement les catégories qui appartiennent à un
    chantier. Sept faux sont redevenus quatre vrais.
@@ -2017,7 +2017,7 @@ storniert »
    ET SURTOUT : un PRODUCTEUR est branché, sinon l'affichage serait
    décoratif. Changer l'horaire d'une Schicht déjà confirmée écrit
    maintenant l'exemple même du concept. Vérifié en direct :
-   « 2 Mitarbeiter betroffen (Daniel Hebinger, Franck Nami) —
+   « 2 Mitarbeiter betroffen (Dorian Hellmann, Fabian Nack) —
    2 Bestätigung(en) zurückgesetzt, 2 Benachrichtigung(en) verschickt ».
    La Fahrgemeinschaft s'y ajoute quand un des concernés y est
    réellement engagé.]
@@ -2049,7 +2049,7 @@ storniert »
 « de tt ce que je t ai demander tu n as rien oublier? »
 
 [→ (128) LA REVUE QUE JE DEVAIS ET QUE J'AVAIS OUBLIÉE.
-   Quand Wilfrid a coupé les agents (08.08), cinq points de l'optimisation
+   Quand Proprietaire a coupé les agents (08.08), cinq points de l'optimisation
    étaient livrés SANS revue — §3.1, §5.1, §4.4, §4.1, §3.3 — et j'avais
    dit que je les relirais moi-même. Je ne l'avais pas fait. Fait ici, et
    elle a trouvé le MÊME défaut cinq fois : du code écrit, testé, et que
@@ -2069,7 +2069,7 @@ storniert »
      à la section (« Durchführung par DIFFÉRENCE ») était morte. Branchée
      dans le board : ce qui s'est passé comme prévu tient en une ligne,
      seules les différences se détaillent. Vérifié après constat de deux
-     Schichten : « Franck Nami war nicht dabei ».
+     Schichten : « Fabian Nack war nicht dabei ».
    · §4.1 `fahrzeugEmpfehlung` — ZÉRO appel. Vit maintenant dans
      « Auto ↔ Mitarbeiter » : on dit combien de personnes et combien de
      kilomètres, la liste répond avec ses raisons. Vérifié : 5 personnes,
@@ -3426,7 +3426,7 @@ le Wortlaut.
 
 1. **La plateforme ne change PAS.** J'avais lu « dans la plateforme de test »
    comme le staging (`josan-app-staging.josan-cockpit.workers.dev`) et j'avais
-   tort. Wilfrid a tranché sur-le-champ :
+   tort. Proprietaire a tranché sur-le-champ :
 
    > le test ne ce fait po sure le stagging
 
@@ -3494,18 +3494,18 @@ demandé pourquoi le compteur Büro était exclu du panneau Lohnkosten du PDF.
 « 30.03 c est la date » (17.08.2026 — reponse a la question ouverte du TEST 37 :
 peremption du report de conges, l app disait 30.03, la spec de campagne 31.03)
 
-[→ (144) LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID.
+[→ (144) LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR PROPRIETAIRE.
    L app etait juste (uebertragVerfaelltAm -> ${jahr}-03-30, coherent en 3
    endroits). C est la spec de campagne qui portait 31.03 ; corrigee.]
 
-« corrige le 1.2.3 » (21.08.2026 — réponse de Wilfrid aux trois questions
+« corrige le 1.2.3 » (21.08.2026 — réponse de Proprietaire aux trois questions
 ouvertes Q5, Q6, Q7, présentées dans cet ordre : 1 = le Rückgabe-Radar,
 2 = les droits de la Geschäftsführung, 3 = la Mitarbeiter-Ansicht.
 « Corrige » répond à la formulation exacte de chaque question ; les trois
 entrées qui suivent transcrivent ce que corriger veut dire pour chacune.)
 
 [→ (160) LE RÜCKGABE-RADAR TIENT LES DEUX PROMESSES DE SES ÉCRANS.
-   Réponse de Wilfrid à Q5 (« le texte de l'écran promet “matériel dehors
+   Réponse de Proprietaire à Q5 (« le texte de l'écran promet “matériel dehors
    depuis plus de 7 jours”, le code affiche seulement “Einsatz terminé
    selon le plan”. Quel seuil veux-tu ? » → « corrige le 1 »).
 
@@ -3528,7 +3528,7 @@ entrées qui suivent transcrivent ce que corriger veut dire pour chacune.)
    materiel en temps reel ».]
 
 [→ (161) LA GESCHÄFTSFÜHRUNG A VRAIMENT « VOLLER ZUGRIFF (WIE MASTER) ».
-   Réponse de Wilfrid à Q6 (« l'écran lui promet voller Zugriff (wie
+   Réponse de Proprietaire à Q6 (« l'écran lui promet voller Zugriff (wie
    Master), mais sur Material-QR elle n'a ni les réglages QR, ni le
    Storno, ni la suppression, ni l'audit » → « corrige le 2 »).
 
@@ -3545,7 +3545,7 @@ entrées qui suivent transcrivent ce que corriger veut dire pour chacune.)
    l.2433 le dit nommément, et cette entrée ne le touche pas.]
 
 [→ (162) LA MITARBEITER-ANSICHT REGARDE — ELLE N'AGIT JAMAIS AU NOM DU
-   SALARIÉ. Réponse de Wilfrid à Q7 (« le Master pourrait envoyer une
+   SALARIÉ. Réponse de Proprietaire à Q7 (« le Master pourrait envoyer une
    position GPS, déposer un Vorschuss, supprimer une photo, écrire au
    chat au nom du salarié… Cette vue doit-elle seulement regarder, ou
    aussi agir ? » → « corrige le 3 »).
@@ -3572,10 +3572,10 @@ entrées qui suivent transcrivent ce que corriger veut dire pour chacune.)
       étage de cette même règle : un fait sur quelqu'un ne naît que de
       lui (invariant IDENTITY).]
 
-« q9 et q8 choisi ce qui est optimal » (21.08.2026 — Wilfrid DÉLÈGUE le choix
+« q9 et q8 choisi ce qui est optimal » (21.08.2026 — Proprietaire DÉLÈGUE le choix
 des questions Q8 et Q9. Les deux entrées qui suivent sont donc choisies par la
 session en conversation directe, par délégation explicite ; chacune est
-réversible par une seule phrase de Wilfrid, qui remplacerait celle-ci.)
+réversible par une seule phrase de Proprietaire, qui remplacerait celle-ci.)
 
 [→ (163) LA RELANCE NE SUIT PAS L'HOMME — ELLE SUIT LA DISPOSITION.
    Réponse à Q8 (« le radar montre l'union — la RELANCE doit-elle
@@ -3637,7 +3637,7 @@ doit refaire les test par rapport et voir si tout fonctionne et tout est ok »
 (22.08.2026)
 
 [→ (165) LES DOCUMENTS PFLICHT ET LEUR BLOCAGE DU PLANNING : CHAÎNE À
-   ÉPROUVER DE BOUT EN BOUT. Sujet nommé par Wilfrid le 22.08. Ce n'est
+   ÉPROUVER DE BOUT EN BOUT. Sujet nommé par Proprietaire le 22.08. Ce n'est
    PAS une règle neuve : c'est l'ordre de PROUVER que la règle existante
    fonctionne, et de mesurer ce qu'elle produit réellement.
 
@@ -3670,19 +3670,19 @@ doit refaire les test par rapport et voir si tout fonctionne et tout est ok »
    ⚠ CE QU'IL NE DOIT PAS FAIRE, ET C'EST LA DOCTRINE EXISTANTE, PAS UNE
    RÈGLE NEUVE : le régime `auch_fehlend`, la liste des types Pflicht et
    les documents réels des 69 salariés sont des données d'EXPLOITATION,
-   à Wilfrid. Le système les MESURE et les RAPPORTE ; il ne les bascule
+   à Proprietaire. Le système les MESURE et les RAPPORTE ; il ne les bascule
    jamais en production pour « réparer » un blocage, ni pour fabriquer
    une preuve. S'il conclut que le blocage total est un défaut plutôt
    qu'un effet voulu du réglage, il l'écrit et POSE LA QUESTION.]
 
 « q10 je ne comprend pas de quoi tu parle..explique mieux  Q11) b  q12) a) c)
 q13)je ne comprend pas..explique q14)b q15)a Q16)a q17)c » (26.08.2026 —
-Wilfrid tranche SIX questions d'un coup ; Q10 et Q13 restent OUVERTES, il
+Proprietaire tranche SIX questions d'un coup ; Q10 et Q13 restent OUVERTES, il
 demande une meilleure explication avant de répondre. Les six entrées qui
 suivent transcrivent chacune sa lettre.)
 
 [→ (166) UN VORSCHLAG DE RETOUR ACCEPTÉ NE FAIT PAS TAIRE L'AVENIR.
-   Réponse de Wilfrid à Q11 : branche (b).
+   Réponse de Proprietaire à Q11 : branche (b).
 
    LA RÈGLE : la clé d'un Vorschlag `rueckgabe_faellig` porte le FAIT,
    pas seulement la paire article × Baustelle. Une NOUVELLE sortie du
@@ -3693,7 +3693,7 @@ suivent transcrivent chacune sa lettre.)
    pour l'éternité de la paire.]
 
 [→ (167) UN GROUPE REPLIÉ PORTE LA COULEUR DE SON ITEM LE PLUS URGENT,
-   ET LE SCORE ENTEND LA PRIORITÉ DÉCLARÉE. Réponse de Wilfrid à Q12 :
+   ET LE SCORE ENTEND LA PRIORITÉ DÉCLARÉE. Réponse de Proprietaire à Q12 :
    branches (a) ET (c) combinées.
 
    LA RÈGLE : ① l'en-tête d'un groupe replié de la cloche hérite du
@@ -3705,7 +3705,7 @@ suivent transcrivent chacune sa lettre.)
    couleur.]
 
 [→ (168) LA CLOCHE « BELEGUNG OHNE MITARBEITER-KONTO » SONNE TANT QUE
-   L'OCCUPATION EXISTE. Réponse de Wilfrid à Q14 : branche (b).
+   L'OCCUPATION EXISTE. Réponse de Proprietaire à Q14 : branche (b).
 
    LA RÈGLE : le problème est réglé quand L'OCCUPATION DISPARAÎT
    (maison supprimée, journée retirée) — pas quand le séjour se
@@ -3714,7 +3714,7 @@ suivent transcrivent chacune sa lettre.)
    Seuls les gestes qui retirent l'occupation retirent la cloche.]
 
 [→ (169) « HANS MÜLLER » ET « hans müller » SONT LE MÊME HOMME.
-   Réponse de Wilfrid à Q15 : branche (a).
+   Réponse de Proprietaire à Q15 : branche (a).
 
    LA RÈGLE : la casse ne distingue JAMAIS deux personnes. L'autorité
    unique `gleicherName` (lib/format.js) ignore la casse, et les
@@ -3725,7 +3725,7 @@ suivent transcrivent chacune sa lettre.)
    maintenant.]
 
 [→ (170) PAS DE ZUORDNUNG SANS PERMIS AU DOSSIER — L'ABSENT REFUSE
-   COMME LE PÉRIMÉ. Réponse de Wilfrid à Q16 : branche (a), qui
+   COMME LE PÉRIMÉ. Réponse de Proprietaire à Q16 : branche (a), qui
    CONFIRME sa décision du 07.08 (JOSAN-P1-033 : « pas de Zuordnung
    sans permis valable »).
 
@@ -3733,12 +3733,12 @@ suivent transcrivent chacune sa lettre.)
    pas de véhicule — les trois portes du Fuhrpark refusent, comme
    aujourd'hui, et la porte DIT la lacune avec l'endroit où compléter.
    La parenthèse de l'énoncé du TEST 71 (« absent = dit, pas refus »)
-   était une glose de campagne, pas une phrase de Wilfrid : elle est
+   était une glose de campagne, pas une phrase de Proprietaire : elle est
    caduque. La Fahrgemeinschaft, seule exception mesurée, s'ALIGNE :
    personne ne conduit pour l'entreprise sans permis au dossier.]
 
 [→ (171) LA PORTE DU PLANNING EXIGE UN SALARIÉ ENREGISTRÉ.
-   Réponse de Wilfrid à Q17 : branche (c).
+   Réponse de Proprietaire à Q17 : branche (c).
 
    LA RÈGLE : un nom qui ne désigne aucun salarié enregistré NE PASSE
    PLUS la porte du planning — la cellule refuse, avec son motif, comme
@@ -3750,11 +3750,11 @@ suivent transcrivent chacune sa lettre.)
    (seulement l'objet de campagne `P-TEST13-MA`, KW 09-10/2027, à
    nettoyer par la campagne avant que la porte ne se ferme).]
 
-« q10a  q13 )a » (27.08.2026 — Wilfrid tranche les deux dernières questions
+« q10a  q13 )a » (27.08.2026 — Proprietaire tranche les deux dernières questions
 ouvertes, après ré-explication.)
 
 [→ (172) LA CLOCHE DE LA DISPOSITION SUIT L'UNION, ET SON TEXTE NOMME
-   LE MOTIF. Réponse de Wilfrid à Q10 : branche (a).
+   LE MOTIF. Réponse de Proprietaire à Q10 : branche (a).
 
    LA RÈGLE : la troisième voie de `rueckgabe_faellig` — la notification
    adressée à la Disposition (`dispo:material`) — sonne pour la MÊME
@@ -3768,7 +3768,7 @@ ouvertes, après ré-explication.)
    §39 tient : UNE cloche par occurrence, pas une par condition.]
 
 [→ (173) LE MOT `hoch` PORTE LE DEVOIR D'UN `wichtig`.
-   Réponse de Wilfrid à Q13 : branche (a).
+   Réponse de Proprietaire à Q13 : branche (a).
 
    LA RÈGLE : partout où la cloche et ses suites jugent une priorité,
    `hoch` est entendu comme `wichtig` — le devoir de traitement
@@ -3787,7 +3787,7 @@ ouvertes, après ré-explication.)
 
 
 [→ (174) LA CAMPAGNE COMMENCE PAR UN MITARBEITER-TEST PLANIFIABLE.
-   Décision de Wilfrid, 27.08.2026, verbatim : « pour faire les test il
+   Décision de Proprietaire, 27.08.2026, verbatim : « pour faire les test il
    ya falloir dabord commencer par donner des document valide au
    mitarbeiter test..pour qu il soit planifiable.. ».
    LA RÈGLE : avant de jouer un scénario de Revier qui exige de
@@ -3802,7 +3802,7 @@ ouvertes, après ré-explication.)
    heures, Lohn, Nachweis.]
 
 [→ (175) LES MITARBEITER-TEST SE CRÉENT UNE FOIS, POUR TOUTE LA CAMPAGNE.
-   Décision de Wilfrid, 27.08.2026, verbatim : « il doit faie une fois
+   Décision de Proprietaire, 27.08.2026, verbatim : « il doit faie une fois
    pour tout les mitarbeiter test dont il aura besoin », précisée dans
    la même heure : « il doit le faire une fois pour tout les
    mitarbeiter dont il aura besoin jusqua la fin des tests ».
@@ -3817,7 +3817,7 @@ ouvertes, après ré-explication.)
    test, lui, ne se rend qu'à la fin de la campagne ou au Werksreset.]
 
 [→ (176) LE TRANSVERSAL POUSSE LE SCÉNARIO JUSQU'AU BOUT DE SES IMPACTS.
-   Décision de Wilfrid, 27.08.2026, verbatim : « la tranversalite doit
+   Décision de Proprietaire, 27.08.2026, verbatim : « la tranversalite doit
    pouvoir pousser le scenario plus loin ,surtout sur tt les modules
    qui sont impacter par tout le scenarion jusquala fin.. ».
    LA RÈGLE : le transversal d'un Revier ne s'arrête JAMAIS à ses
@@ -3834,7 +3834,7 @@ ouvertes, après ré-explication.)
    de test, à constater. C'est l'esprit des chaînes U-xxx du test
    final : jamais de découpage par module.]
 [→ (177) LE MOTEUR APPLIQUE LES MIGRATIONS, ET LES ÉPROUVE À L'ÉCRAN.
-   Décision de Wilfrid, 27.08.2026, verbatim : « il doit appliquer les
+   Décision de Proprietaire, 27.08.2026, verbatim : « il doit appliquer les
    migration mais les tester sur la console du browser et dans l
    application », précisée dans la même heure : « avant de faire la
    migration il doit tester et verifier tout sur le browser et la
@@ -3863,7 +3863,7 @@ ouvertes, après ré-explication.)
    seulement partie. Une migration DESTRUCTIVE garde sa règle propre :
    le marqueur explicite ne se pose jamais par le worker.]
 [→ (178) LE CALIBRAGE DU MOTEUR : LE MODÈLE SUIT LA NATURE, LA CHARGE
-   SUIT LA DIFFICULTÉ. Décision de Wilfrid, 27.08.2026 au soir, née de
+   SUIT LA DIFFICULTÉ. Décision de Proprietaire, 27.08.2026 au soir, née de
    son souci de budget, verbatim : « ok pour faire tt ces test
    proprement il fautquel model selon toi et quel niveauu de modell
    sachant quil ya po assez de token », puis, après avoir éprouvé la
@@ -3898,7 +3898,7 @@ ouvertes, après ré-explication.)
    BAUSTELLE, SANS EXCEPTION. Referme la réserve que le n°153 avait
    explicitement laissée ouverte, mot pour mot : « Ce qu'elle ne dit PAS,
    et qu'il ne faut donc pas supposer : le régime de l'Urlaub et du Krank
-   côté BÜRO. Il reste sur son défaut actuel tant que Wilfrid ne le
+   côté BÜRO. Il reste sur son défaut actuel tant que Proprietaire ne le
    tranche pas. »
 
    La réponse : SEUL le contrat Vollzeit ouvre droit à l'Urlaub payé et
@@ -3939,15 +3939,15 @@ ouvertes, après ré-explication.)
    presse-papiers est vidé immédiatement après chaque collage ; le
    script ne dit jamais autre chose que VERT ou ROUGE, avec le motif
    d'un ROUGE mais jamais le secret. La doctrine du n°364 ne change pas
-   pour Wilfrid — la fenêtre reste disponible et reste son geste s'il
+   pour Proprietaire — la fenêtre reste disponible et reste son geste s'il
    préfère l'ouvrir lui-même — mais le moteur, quand il trouve le profil
    V10 sans session, n'attend plus un homme : il tente le coffre avant
    de poser le drapeau.]
 
 [→ (182) Q18 TRANCHÉE, AU-DELÀ DES DEUX BRANCHES PROPOSÉES : LA SÉRIE
    INSISTE, ET ELLE ARRANGE L'ERREUR AVANT DE CONTINUER. Ni la branche
-   (a) de Q18 (insister passivement, attendre le geste de Wilfrid) ni la
-   branche (b) (passer au Revier suivant) : Wilfrid choisit un troisième
+   (a) de Q18 (insister passivement, attendre le geste de Proprietaire) ni la
+   branche (b) (passer au Revier suivant) : Proprietaire choisit un troisième
    chemin, que le n°181 rend possible. Un Revier bloqué reste le travail
    courant (l'ordre du registre tient, aucun Revier n'est déclaré avancé
    sur une preuve de machine) ET, quand le blocage est une session
@@ -3956,7 +3956,7 @@ ouvertes, après ré-explication.)
    plus seulement une attente : c'est une attente qui a d'abord essayé
    de se résoudre elle-même. Ce qui ne se répare pas seul (écran cassé,
    build rouge, coffre lui-même en échec) reste un blocage qui pose son
-   drapeau et attend Wilfrid, comme avant.]
+   drapeau et attend Proprietaire, comme avant.]
 
 « a la fin de la campagne avant le reset final tu dois tester toutes les migrations..si elles sont vraiment effectives et bien configurees tester avec l application sur le browser..avec les valeurs de la consolescomparer ..bref toutes les comparaisons possible. » (27.08.2026, soir)
 
@@ -4030,7 +4030,7 @@ ouvertes, après ré-explication.)
 « n369 fai le toi mm 2) fai le toi mm 3) fais ce que tu trouves mieux » (28.08.2026)
 
 [→ (185) LA LOI DU POUCE ET LES TABLEAUX DE SAISIE : LA CELLULE N'EST PAS
-   UN BOUTON. Réponse à Q21, que Wilfrid a déléguée (« fais ce que tu
+   UN BOUTON. Réponse à Q21, que Proprietaire a déléguée (« fais ce que tu
    trouves mieux »). Elle tranche les 1751 cibles sous 44 px du n°386, et
    elle le fait par une DISTINCTION, pas par une dispense.
 
@@ -4095,19 +4095,19 @@ ouvertes, après ré-explication.)
       toute façon.
 
    MIS DE CÔTÉ N'EST PAS CLOS, et c'est ce qui rend la règle honnête :
-   le fait reste VRAI, il reste VISIBLE (le digest et Wilfrid le voient),
+   le fait reste VRAI, il reste VISIBLE (le digest et Proprietaire le voient),
    et il REVIENT dans la file dès qu'une reprise le rappelle — quand la
-   cause nommée a disparu, ou quand Wilfrid a répondu. Une mise de côté
+   cause nommée a disparu, ou quand Proprietaire a répondu. Une mise de côté
    EXIGE deux choses, sans quoi le registre la refuse : son MOTIF, et ce
    QUI LA LÈVERAIT. Sans la seconde, une mise de côté serait un oubli
    avec du vocabulaire.
 
    UNE QUESTION DE DOCTRINE SE POSE ET LE TRAVAIL CONTINUE : la campagne
-   n'attend jamais une réponse de Wilfrid pour avancer ailleurs. Ce que
+   n'attend jamais une réponse de Proprietaire pour avancer ailleurs. Ce que
    le moteur tranche, c'est SA CONDUITE — que faire maintenant — jamais
    la question de fond : les interdits du contrat (l'argent, les droits,
    la notation, le Wortlaut en lecture seule) restent entiers. Trancher
-   pour continuer n'a jamais voulu dire décider à la place de Wilfrid.]
+   pour continuer n'a jamais voulu dire décider à la place de Proprietaire.]
 « fait donc le parallelisme le maxi de revier possible » · « va a 5 woker..je vais travailler sur une autre machine » · « voire 6 worker » · « je ne veux pas que la limite de la ram soit berucksictigt fai tjrs 6 revier e meme temps » (28.08.2026)
 
 [→ (187) LE PARALLÉLISME DE LA MESURE : SIX WORKERS, TOUJOURS.
@@ -4143,7 +4143,7 @@ ouvertes, après ré-explication.)
    exclusive. Chaque mesureur reçoit donc SON couloir, dérivé du profil
    maître — on n'y copie que ce qui PORTE la session (Local Storage,
    cookies), soit 2 Mo au lieu de 115. Le maître reste le maître : c'est
-   lui que Wilfrid connecte et que le coffre répare ; un couloir ne se
+   lui que Proprietaire connecte et que le coffre répare ; un couloir ne se
    connecte jamais lui-même, il se refait.
 
    TOUTE LA DÉCISION EST PURE. Le superviseur PowerShell mesure le monde
@@ -4156,7 +4156,7 @@ ouvertes, après ré-explication.)
    un superviseur, c'est ce que la ronde fait depuis le premier jour
    avec ses trois couloirs. L'interdiction du n°178 tient, entière.]
 
-« a » (28.08.2026 — Wilfrid choisit, entre deux voies proposees, que le worker decoupe lui-meme son dossier trop gros plutot qu un decoupeur automatique aveugle)
+« a » (28.08.2026 — Proprietaire choisit, entre deux voies proposees, que le worker decoupe lui-meme son dossier trop gros plutot qu un decoupeur automatique aveugle)
 
 [→ (188) UN DOSSIER TROP GROS SE DECOUPE, PAR LA MAIN QUI LE TIENT.
    Complete le n°186. Mettre de cote un dossier trop gros empechait le
@@ -4165,7 +4165,7 @@ ouvertes, après ré-explication.)
    possibles : un decoupeur automatique qui fend un dossier apres coup
    (lourd, et risque — couper un chantier de code sans le comprendre
    fabrique des morceaux incoherents), ou le WORKER qui decoupe lui-meme
-   au moment ou il bute. Wilfrid a choisi la seconde, verbatim : « a ».
+   au moment ou il bute. Proprietaire a choisi la seconde, verbatim : « a ».
 
    LA REGLE. Un worker qui sent son dossier trop gros pour un tick ne
    meurt plus au timeout : il joue et PROUVE une part entiere, puis
@@ -4177,7 +4177,7 @@ ouvertes, après ré-explication.)
    POURQUOI CETTE MAIN-LA. Le worker qui bute sait, mieux que tout
    decoupeur venu apres, OU couper : il tient le dossier, il vient d en
    jouer une part, il connait la frontiere naturelle. Le decoupage est
-   automatique — il se fait sans Wilfrid, a chaque fois — mais il est
+   automatique — il se fait sans Proprietaire, a chaque fois — mais il est
    fait par l intelligence, au bon moment, pas par une machine aveugle.
 
    LE FILET DERRIERE (deja pose le 28.08 soir) : si un worker meurt quand
@@ -4185,7 +4185,7 @@ ouvertes, après ré-explication.)
    decouper, la serie le met de cote avec ce motif et prend le suivant.
    La 188 est la regle, ce filet est le dernier recours.]
 
-« Chaque Abteilung doit pouvoir télécharger une documentation de tout ce qui se fait dans son Abteilung, télécharger la documentation par jour, par mois ou par an. La documentation de chaque Abteilung doit pouvoir être envoyée à la Chefin, au Teamleiter ou au Master, et la documentation doit couvrir tout ce qui s'est fait pendant le travail et tous les détails. La documentation doit pouvoir être téléchargeable. La documentation dans l'Abteilung Einsatzleitung ne doit prendre en compte que le Mitarbeiter qui est sur „abgerechnet als". Le Baustellen-Postfach doit pouvoir être téléchargeable ainsi que le Fahrzeug-Postfach. L'app doit être programmée de telle sorte que tout soit documentable. » (11.09.2026, Wilfrid, CEO)
+« Chaque Abteilung doit pouvoir télécharger une documentation de tout ce qui se fait dans son Abteilung, télécharger la documentation par jour, par mois ou par an. La documentation de chaque Abteilung doit pouvoir être envoyée à la Chefin, au Teamleiter ou au Master, et la documentation doit couvrir tout ce qui s'est fait pendant le travail et tous les détails. La documentation doit pouvoir être téléchargeable. La documentation dans l'Abteilung Einsatzleitung ne doit prendre en compte que le Mitarbeiter qui est sur „abgerechnet als". Le Baustellen-Postfach doit pouvoir être téléchargeable ainsi que le Fahrzeug-Postfach. L'app doit être programmée de telle sorte que tout soit documentable. » (11.09.2026, Proprietaire, CEO)
 
 [→ (189) LA DOCUMENTATION D'UNE ABTEILUNG.
    Module `src/modules/dokumentation/` : `logic.js` (pur), `repository.js`
@@ -4263,7 +4263,7 @@ ouvertes, après ré-explication.)
    pièce jointe) : les six langues sont complètes, et le garde des
    diacritiques est redevenu vert.]
 
-« il y a un grand problème énorme sur l'application au niveau de document et Scheine. Au niveau du Prüfungsschein. On doit update encore, parce que le Prüfungsschein doit bloquer pro Funktion, et le blocage du Mitarbeiter doit concerner la fonction concernée. Un Mitarbeiter peut avoir plusieurs Prüfungsscheine : il peut être ok sur son Prüfungsschein en tant que Sipo et il n'est pas ok sur son Prüfungsschein en tant que HiBa ; il doit être planifiable sur sa fonction qui est ok mais bloqué sur son Prüfungsschein en tant que HiBa (c'est un exemple). Tu as toutes les fonctions possibles, essaye d'adapter le blocage et le Prüfungsschein pro Fonction (prends cela déjà dans la base de données). » (Wilfrid, 11.09.2026)
+« il y a un grand problème énorme sur l'application au niveau de document et Scheine. Au niveau du Prüfungsschein. On doit update encore, parce que le Prüfungsschein doit bloquer pro Funktion, et le blocage du Mitarbeiter doit concerner la fonction concernée. Un Mitarbeiter peut avoir plusieurs Prüfungsscheine : il peut être ok sur son Prüfungsschein en tant que Sipo et il n'est pas ok sur son Prüfungsschein en tant que HiBa ; il doit être planifiable sur sa fonction qui est ok mais bloqué sur son Prüfungsschein en tant que HiBa (c'est un exemple). Tu as toutes les fonctions possibles, essaye d'adapter le blocage et le Prüfungsschein pro Fonction (prends cela déjà dans la base de données). » (Proprietaire, 11.09.2026)
 
 [→ (190) LE PRÜFUNGSSCHEIN FERME PAR FONCTION. Cet ordre renverse la moitié
    du n°75 (04.08) : un document de catégorie Prüfung qui nomme des fonctions
@@ -4278,7 +4278,7 @@ ouvertes, après ré-explication.)
    plus le registre à la date du jour. Base : migration
    supabase/migrations/20260911100000_pruefungsschein_pro_funktion.sql
    (funktions_code(text), ma_voraussetzung_offen(uuid)), à appliquer par
-   Wilfrid avant tout rebranchement du miroir. Code : src/modules/verwaltung/
+   Proprietaire avant tout rebranchement du miroir. Code : src/modules/verwaltung/
    logic.js (istVoraussetzung(typ, funktionen), maPlanbar, funktionsLage),
    repository.js, VerwaltungBereich.jsx, einsatzsteuerung/logic.js, lohn/
    repository.js#gearbeiteteFunktionen, App.jsx (LohnMonatView.toggleAb).
@@ -4287,9 +4287,9 @@ ouvertes, après ré-explication.)
    exemplaire par fonction inscrite de l homme (mêmes dates, même Prüfung,
    `abgeleitetVon`), pour que personne ne se réveille « nicht planbar » sous
    le régime strict `auch_fehlend` ; la Verwaltung retouche ensuite homme par
-   homme. Décision du pupitre du 11.09 (17 h), sous réserve de Wilfrid.]
+   homme. Décision du pupitre du 11.09 (17 h), sous réserve de Proprietaire.]
 
-« fusionne SA / SA W également ARB et ARB W dans les Prüfungsscheine » (Wilfrid, 11.09.2026, 17 h 50)
+« fusionne SA / SA W également ARB et ARB W dans les Prüfungsscheine » (Proprietaire, 11.09.2026, 17 h 50)
 
 [→ (190 bis) UN SEUL PRÜFUNGSSCHEIN POUR SA ET SA W, UN SEUL POUR ARB ET
    ARB W. Le catalogue des FONCTIONS ne change pas : treize codes, et « 175
@@ -4330,9 +4330,9 @@ ouvertes, après ré-explication.)
    lisaient déjà des LISTES de fonctions. La migration SQL 20260911100000 non
    plus : `voraussetzung_fuer_funktionen` est un `text[]` comparé par
    `funktions_code` des deux côtés, et deux codes y passent comme un.
-   Ordre de Wilfrid du 11.09.2026 à 17 h 50, exécuté le jour même.]
+   Ordre de Proprietaire du 11.09.2026 à 17 h 50, exécuté le jour même.]
 
-[→ (191) LA DOCUMENTATION SE LIT À L'ÉCRAN AVANT DE PARTIR. Wilfrid, le
+[→ (191) LA DOCUMENTATION SE LIT À L'ÉCRAN AVANT DE PARTIR. Proprietaire, le
    11.09.2026 à 22 h 40, sur l'écran Dokumentation : « il faut qu'on puisse
    voir d'abord cette documentation sur la [page] … elle n'est pas visible »,
    puis : « on doit d'abord voir la documentation en amont, avant de pouvoir
@@ -4349,7 +4349,7 @@ ouvertes, après ré-explication.)
    (`src/modules/dokumentation/components/DokumentationBereich.jsx`,
    `logic.js#ausgabeFreigegeben`, banc dokumentation-schirm.test.js).]
 
-[→ (192) DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Wilfrid, le
+[→ (192) DANS MITTEILUNGEN, LES CHATS ARCHIVÉS VONT TOUT EN BAS. Proprietaire, le
    11.09.2026 à 23 h 10 : « dans Mitteilungen les chats qui sont archiviert
    doivent être ganz unten : la plateforme de chat d'abord, ensuite tous les
    chats archiviert ». Les deux listes de l'écran (les fils de la Disposition,
@@ -4357,7 +4357,7 @@ ouvertes, après ré-explication.)
    passent par `archivierteNachUnten` : les fils vivants gardent leur ordre,
    les archivés suivent, dans le leur (banc archivierte-nach-unten.test.js).]
 
-[→ (193) LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Wilfrid, le
+[→ (193) LA DOCUMENTATION SE LIT SUR UNE FEUILLE ET DIT TOUT. Proprietaire, le
    11.09.2026 à 23 h : « formate mieux l'onglet Dokumentation, c'est trop
    moche » puis « la documentation doit être le plus détaillée possible ».
    L'écran est en trois pas (choix, lecture, sortie) et rend le document sur
@@ -4368,7 +4368,7 @@ ouvertes, après ré-explication.)
    `restFelder`), les identifiants techniques exceptés. Le PDF et l'écran
    lisent le même objet.]
 
-[→ (194) LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Wilfrid, le 11.09.2026 à
+[→ (194) LES DONNÉES DE DÉMO COUVRENT TOUTE L'APP. Proprietaire, le 11.09.2026 à
    23 h 20 : « adapte également les données de démo qu'elles soient adaptées
    à toute l'app ». Mesuré au banc demo-welt-deckung.test.js : les vingt semis
    de la démo laissaient vingt-huit clés vides. Le semis du reste
@@ -4384,7 +4384,7 @@ ouvertes, après ré-explication.)
    fichiers) et la clôture de mois, laissée ouverte dans la démo. Le banc
    exige ces quinze clés pleines et refuse tout semis qui jette.]
 
-[→ (196) LE VERLAUF EST REMIS À ZÉRO. Wilfrid, le 12.09.2026 : « VERLAUF —
+[→ (196) LE VERLAUF EST REMIS À ZÉRO. Proprietaire, le 12.09.2026 : « VERLAUF —
    WER HAT WAS GETAN - zurucksetzen ce verlauf ». L'écran Verlauf lit deux
    clés, `state:eventlog` (fenêtre vive) et `state:eventlog_archiv`
    (archives) ; la règle de l'app ne change pas (journal append-only, aucun
@@ -4396,7 +4396,7 @@ ouvertes, après ré-explication.)
    construite dans la base, relue avant tout vidage), motif obligatoire qui
    cite cet ordre, archives vidées, ligne dans `state:admin_reset_audit`,
    puis journal vif vidé ET fondé dans la même écriture (première entrée
-   « protokolle_geloescht », acteur Wilfrid). Écritures sous compare-and-swap ;
+   « protokolle_geloescht », acteur Proprietaire). Écritures sous compare-and-swap ;
    rien ne s'écrit sans `--anwenden` et sans `--welt=prod|staging` ; le
    protocole du Material n'est touché que sous `--auch-material`. Chemin de
    retour : `--wiederherstellen=<ts>`. Mesuré en lecture seule le 12.09 :
@@ -4405,17 +4405,17 @@ ouvertes, après ré-explication.)
    (campagne de test). C'est la production que l'ordre vise (l'app en
    service) ; le staging garde ses traces de campagne. Banc :
    `src/__tests__/wortlaut-196-verlauf-zuruecksetzen.test.js`. L'exécution
-   en production est un geste de Wilfrid : la commande
+   en production est un geste de Proprietaire : la commande
    `node scripts/v10/balayage/verlauf-zuruecksetzen.mjs --welt=prod --anwenden`
    (le classificateur du mode automatique a refusé de la lancer depuis la
    session du 12.09).]
 
-« on ne s est pascompris enceque concerne la documentation.. je ne veux psla documentation de ce qui a ete changer..je veuxla documentation de la vie de l app..pour le einsatzleitung je veux la documentation de tout se qui s est fait au chantier avec tout ce qui a ete planifier... pour le kraftstoß c est la documentation des carburants qui ont ete traiter... Material c est la documentation de tout les materiaux sorties et entrer etc...pour le fuhrpark etc etc..avant de programmer ca..ameliore dabord le concept..dit moi comment on peut ameliorer ce concept la » (12.09.2026, Wilfrid, CEO)
+« on ne s est pascompris enceque concerne la documentation.. je ne veux psla documentation de ce qui a ete changer..je veuxla documentation de la vie de l app..pour le einsatzleitung je veux la documentation de tout se qui s est fait au chantier avec tout ce qui a ete planifier... pour le kraftstoß c est la documentation des carburants qui ont ete traiter... Material c est la documentation de tout les materiaux sorties et entrer etc...pour le fuhrpark etc etc..avant de programmer ca..ameliore dabord le concept..dit moi comment on peut ameliorer ce concept la » (12.09.2026, Proprietaire, CEO)
 
 [→ (195) LA DOCUMENTATION EST LA VIE DE L'APP, PAS SES CHANGEMENTS. Cette
    clause corrige la lecture des n°189 à 194 : ce qui a été livré sort des
    tables d'enregistrements bruts et le journal des actes, donc « ce qui a été
-   changé ». Wilfrid veut le récit de l'activité de chaque Abteilung sur la
+   changé ». Proprietaire veut le récit de l'activité de chaque Abteilung sur la
    période : le planifié face au réalisé (Einsatzleitung : tout ce qui s'est
    fait au chantier avec tout ce qui a été planifié), les carburants traités
    (Kraftstoff), les matériaux sortis et rentrés (Material), les véhicules
@@ -4429,7 +4429,7 @@ ouvertes, après ré-explication.)
    en huit parties, le contenu de chacune des quatorze Abteilungen, ce qui
    change à l'écran (Fokus, archive des pièces, catégorie Datencenter), huit
    règles transversales, ce qui est retiré, et QUINZE DÉCISIONS qui reviennent à
-   Wilfrid (Bestätigung et Durchführung fondues dans la chronique de
+   Proprietaire (Bestätigung et Durchführung fondues dans la chronique de
    l'Einsatzleitung ; chats en nombres seulement ; Lohn sans montants pour le
    Teamleiter ; variante Kunde du Bautagebuch ; production mensuelle
    automatique ; seuils des Auffälligkeiten ; la Woche comme quatrième
@@ -4446,7 +4446,7 @@ ouvertes, après ré-explication.)
    destinataires, la pièce déposée avant la cloche, les Postfächer
    téléchargeables. La programmation attend ses réponses.]
 
-« pour ce qui est a trancher on suit tes recommendations » (12.09.2026, Wilfrid, CEO, en réponse aux quinze décisions du concept docs/KONZEPT-DOKUMENTATION-2026-09-12.md)
+« pour ce qui est a trancher on suit tes recommendations » (12.09.2026, Proprietaire, CEO, en réponse aux quinze décisions du concept docs/KONZEPT-DOKUMENTATION-2026-09-12.md)
 
 [→ (197) LES QUINZE DÉCISIONS DU CONCEPT DE DOCUMENTATION SONT PRISES, DANS
    LE SENS DES RECOMMANDATIONS. Elles valent ordre : ① Bestätigung et
@@ -4480,7 +4480,7 @@ ouvertes, après ré-explication.)
    l'Unternehmensbuch et « Mein Buch ». Chaque livre tient ses deux bancs et
    sa preuve d'écran ; un correctif non déployé n'existe pas.]
 
-« et verifie aussi la reception de la documentation lorsquelle est envoyer au gf , au teamleiter ou a l admin » (12.09.2026, Wilfrid, CEO)
+« et verifie aussi la reception de la documentation lorsquelle est envoyer au gf , au teamleiter ou a l admin » (12.09.2026, Proprietaire, CEO)
 
 [→ (197 bis) LA RÉCEPTION SE VÉRIFIE, CHEZ LES TROIS DESTINATAIRES. Complète
    le n°197 et reprend le ③ du n°189 bis : une documentation envoyée n'est
@@ -4492,7 +4492,7 @@ ouvertes, après ré-explication.)
    connectant tour à tour sous les trois profils destinataires. Une cloche
    sans pièce, ou une pièce introuvable, est un défaut bloquant.]
 
-« mets 3 chrome » (12.09.2026, Wilfrid, CEO, après que la fenêtre de campagne a demandé « un seul Chrome à la fois » faute de mémoire)
+« mets 3 chrome » (12.09.2026, Proprietaire, CEO, après que la fenêtre de campagne a demandé « un seul Chrome à la fois » faute de mémoire)
 
 [→ (198) TROIS CHROME À LA FOIS. L'ordre fixe le plafond du pool de
    navigateurs de la vérification (`JOSAN_V10_POOL_MAX`) à 3 pour les deux
@@ -4503,7 +4503,7 @@ ouvertes, après ré-explication.)
    un Chrome chacun. Le premier qui relance le démon le lance avec ce
    plafond.]
 
-« la demo doit simuler une documentation complette de chaque abteilung..est ce deja n production? » (12.09.2026, 02 h 57, Wilfrid, CEO)
+« la demo doit simuler une documentation complette de chaque abteilung..est ce deja n production? » (12.09.2026, 02 h 57, Proprietaire, CEO)
 
 [→ (199) LA DÉMO DOCUMENTE TOUTES LES ABTEILUNGEN. Recensé sur la démo avant
    correction : quinze livres pleins, un vide — le Bautagebuch de
@@ -4515,15 +4515,15 @@ ouvertes, après ré-explication.)
    chantiers, 37 tableaux, 285 lignes. À la question « est-ce déjà en
    production ? » : oui, le même build sert les deux mondes.]
 
-« [le pupitre expose que le Bautagebuch est vide, la cause étant la règle stricte du n°189] qui a ecrit cette regle? tu prend cette regle d ou? u es fouß » (12.09.2026, 03 h 06, Wilfrid, CEO)
+« [le pupitre expose que le Bautagebuch est vide, la cause étant la règle stricte du n°189] qui a ecrit cette regle? tu prend cette regle d ou? u es fouß » (12.09.2026, 03 h 06, Proprietaire, CEO)
 
-« corrige...ds la documentation je dois avoir tt les infos de tt les baustelle de la periode concerner..mm le materiel etc etc » (12.09.2026, 03 h 08, Wilfrid, CEO)
+« corrige...ds la documentation je dois avoir tt les infos de tt les baustelle de la periode concerner..mm le materiel etc etc » (12.09.2026, 03 h 08, Proprietaire, CEO)
 
-[→ (200) LE n°189 EST RELU, SUR DÉCISION DE WILFRID, ET LE LIVRE PORTE TOUTE
+[→ (200) LE n°189 EST RELU, SUR DÉCISION DE PROPRIETAIRE, ET LE LIVRE PORTE TOUTE
    LA PÉRIODE.
 
    D'OÙ VIENT QUOI — dit franchement, parce que la clause modifie une phrase
-   verbatim de Wilfrid. L'ARGUMENT est du pupitre : la réalisation avait pris
+   verbatim de Proprietaire. L'ARGUMENT est du pupitre : la réalisation avait pris
    du n°189 (« ne doit prendre en compte que le Mitarbeiter qui est sur
    abgerechnet als ») sa lecture la plus étroite, n'admettant que les Schichten
    dont la case porte un texte ; or l'écran écrit lui-même « wie gemeldet »
@@ -4531,7 +4531,7 @@ ouvertes, après ré-explication.)
    vide dit « facturé comme déclaré ». Mesure à l'appui : zéro chantier au
    Bautagebuch de la démo quand les vues Bestätigungen et Durchführung en
    montraient treize sur les mêmes données. Deux lectures ont été soumises à
-   Wilfrid, l'étroite et celle du métier, avec la recommandation de basculer.
+   Proprietaire, l'étroite et celle du métier, avec la recommandation de basculer.
    LA DÉCISION est de lui, et son mot est « corrige ». Il n'a jamais formulé le
    raisonnement : il a tranché sur une question posée.
 
@@ -4553,7 +4553,7 @@ ouvertes, après ré-explication.)
    Schicht n'y était prévue. Quinze bancs qui figeaient l'ancienne lecture sont
    relus, chacun avec sa raison écrite dedans.]
 
-« surla documentation tu einsatzleitung ( ca ne doit pas sortir sur le document pdf ou sur un commentaire que tu as pris le nom dans la colonne abgerechnet als) » (12.09.2026, 03 h 23, Wilfrid, CEO ; « tu » corrigé par lui en « du » dans le message suivant)
+« surla documentation tu einsatzleitung ( ca ne doit pas sortir sur le document pdf ou sur un commentaire que tu as pris le nom dans la colonne abgerechnet als) » (12.09.2026, 03 h 23, Proprietaire, CEO ; « tu » corrigé par lui en « du » dans le message suivant)
 
 [→ (201) LA PIÈCE NE DIT PLUS D'OÙ VIENT LE NOM. La documentation nomme les
    hommes, un point. Sortent donc du document : le paragraphe qui citait
@@ -4571,7 +4571,7 @@ ouvertes, après ré-explication.)
    la citation de l'ordre, le nom de la colonne, et le vocabulaire qui la
    trahirait.]
 
-« on doit pouvoir agrandir et bausser la taille a volonter de la police a et changer egalement la police d ecriture. a volonte.. » (12.09.2026, Wilfrid, CEO ; ordre arrivé après le déploiement du build DOAs_6Uw, heure non retrouvée dans la transcription et donc non inventée)
+« on doit pouvoir agrandir et bausser la taille a volonter de la police a et changer egalement la police d ecriture. a volonte.. » (12.09.2026, Proprietaire, CEO ; ordre arrivé après le déploiement du build DOAs_6Uw, heure non retrouvée dans la transcription et donc non inventée)
 
 [→ (202) LA TAILLE ET LA POLICE D'ÉCRITURE SE RÈGLENT À VOLONTÉ. Neuf crans de
    80 à 200 % et six polices. L'échelle est recalculée À LA RACINE : la barre
@@ -4580,13 +4580,13 @@ ouvertes, après ré-explication.)
    mécanisme est retiré, pour qu'il n'y ait pas deux vérités sur la taille du
    texte.]
 
-« le chat des mitarbeiter doit pouvoir etre modernise et ecrire a tout les abteilung.. et il doit avoir un ecrande reception au niveau de la disposition » (12.09.2026, Wilfrid, CEO, heure non retrouvée)
+« le chat des mitarbeiter doit pouvoir etre modernise et ecrire a tout les abteilung.. et il doit avoir un ecrande reception au niveau de la disposition » (12.09.2026, Proprietaire, CEO, heure non retrouvée)
 
-« attention ce n est pas toutles profil que les mitarbeiter doivent pouvoir ecrir..statistique , teamleiter , projektmanager n ont par xemple pas de lien directe avec les mitarbeiter » (12.09.2026, Wilfrid, CEO, pendant la réalisation)
+« attention ce n est pas toutles profil que les mitarbeiter doivent pouvoir ecrir..statistique , teamleiter , projektmanager n ont par xemple pas de lien directe avec les mitarbeiter » (12.09.2026, Proprietaire, CEO, pendant la réalisation)
 
-« bref ce n est que les abteilung ayant un ien direct avec les mitarbeiter qui doivent pouvoir contacter les profil et vice versa » (12.09.2026, Wilfrid, CEO)
+« bref ce n est que les abteilung ayant un ien direct avec les mitarbeiter qui doivent pouvoir contacter les profil et vice versa » (12.09.2026, Proprietaire, CEO)
 
-« un systeme d archivage d avanciene conversatioon doit egalement etre mise sur pied » (12.09.2026, Wilfrid, CEO)
+« un systeme d archivage d avanciene conversatioon doit egalement etre mise sur pied » (12.09.2026, Proprietaire, CEO)
 
 [→ (203) LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES
    CONVERSATIONS S'ARCHIVENT. Trois ordres qui se suivent et se corrigent, pris
@@ -4602,7 +4602,7 @@ ouvertes, après ré-explication.)
    L'ARCHIVAGE. Une conversation ancienne s'archive et se retrouve ; elle se
    rouvre d'elle-même quand quelqu'un y réécrit.]
 
-« corrige » (12.09.2026, Wilfrid, CEO, après le rapport des deux erreurs de console mesurées en production sur le build CGclL3Mh)
+« corrige » (12.09.2026, Proprietaire, CEO, après le rapport des deux erreurs de console mesurées en production sur le build CGclL3Mh)
 
 [→ (204) LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été
    vus par aucun banc : ce sont des erreurs de console relevées à l'écran, en
@@ -4639,7 +4639,7 @@ ouvertes, après ré-explication.)
    LA LEÇON, ÉCRITE POUR LA SUITE : une erreur de console est une MESURE. Les
    deux défauts vivaient derrière une suite entièrement verte.]
 
-« la fenetre des choix du fond doit etre plus premium » · « ou est la pastille qui permet la bascul vers un autre profil? » · « non enleve le lokal » · « ou team modus » · « profil wechsel a cote de anmelden » · « non remet comme c etait il ya un instant » · « c etait beau...ca doit etre juste 3 ligne » · « pas 4 » · « enleve le Aa.. » · « et le josan a cote » · « pourkoi est tu tetu » · « je t ai dit de revenir a ce que tu m a proposer avant qui etait sur 3 ligne » · « super la c est top » (12.09.2026, entre 6 h 30 et 8 h, Wilfrid, CEO, en regardant l'app avec le pupitre)
+« la fenetre des choix du fond doit etre plus premium » · « ou est la pastille qui permet la bascul vers un autre profil? » · « non enleve le lokal » · « ou team modus » · « profil wechsel a cote de anmelden » · « non remet comme c etait il ya un instant » · « c etait beau...ca doit etre juste 3 ligne » · « pas 4 » · « enleve le Aa.. » · « et le josan a cote » · « pourkoi est tu tetu » · « je t ai dit de revenir a ce que tu m a proposer avant qui etait sur 3 ligne » · « super la c est top » (12.09.2026, entre 6 h 30 et 8 h, Proprietaire, CEO, en regardant l'app avec le pupitre)
 
 [→ (205) LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite
    d'ordres courts, donnés en regardant l'écran, et qui se corrigent les uns les
@@ -4656,7 +4656,7 @@ ouvertes, après ré-explication.)
    revient à l'identique avant de proposer autre chose. Sa validation clôt la
    série : « super la c est top ».]
 
-« on ne peut plus choisir les font de police? » · « rend le choix des fond plus visible » · « la selection doit etre dans le meme theme de la nav..bleu nuit or » (12.09.2026, Wilfrid, CEO)
+« on ne peut plus choisir les font de police? » · « rend le choix des fond plus visible » · « la selection doit etre dans le meme theme de la nav..bleu nuit or » (12.09.2026, Proprietaire, CEO)
 
 [→ (206) LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON.
    Complète le n°202. Le réglage avait été rendu discret au point qu'il se
@@ -4669,9 +4669,9 @@ ouvertes, après ré-explication.)
    (vérifié, aucune occurrence). Confondre les deux ferait programmer une
    fonction qu'il n'a jamais demandée.]
 
-« ce n est que l admin qui a le droit de selectionner le fond » — PUIS, immédiatement : « non » · « je me corrige » (12.09.2026, Wilfrid, CEO)
+« ce n est que l admin qui a le droit de selectionner le fond » — PUIS, immédiatement : « non » · « je me corrige » (12.09.2026, Proprietaire, CEO)
 
-« la selection de la taille ou du fond ne doit agir que sur la session locale et pas influencer tout le monde qui se connecte... » · « chacun doit etre libre de selectionner le fond ou l taille pour sa propre session..ca ne serait que valable pour sa propre session » · « mais l admin de son profil peut setzen le fond standart qui simpose a tout le monde..ainsi que la taille standart qui s impose a tout le monde dans ses reglages » (12.09.2026, Wilfrid, CEO)
+« la selection de la taille ou du fond ne doit agir que sur la session locale et pas influencer tout le monde qui se connecte... » · « chacun doit etre libre de selectionner le fond ou l taille pour sa propre session..ca ne serait que valable pour sa propre session » · « mais l admin de son profil peut setzen le fond standart qui simpose a tout le monde..ainsi que la taille standart qui s impose a tout le monde dans ses reglages » (12.09.2026, Proprietaire, CEO)
 
 [→ (207) LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE.
 
@@ -4694,12 +4694,12 @@ ouvertes, après ré-explication.)
    le fait (`josan:anzeige`), qui l'emporte et ne descend chez personne. Une
    entrée « Wie im Haus » rend la main au standard.
 
-   UNE QUESTION RESTE OUVERTE POUR WILFRID, et elle est posée ici plutôt que
+   UNE QUESTION RESTE OUVERTE POUR PROPRIETAIRE, et elle est posée ici plutôt que
    tranchée : LA LANGUE reste partagée. Elle fuit exactement de la même façon,
    mais elle sort dans des documents et des libellés que d'autres bancs
    surveillent ; la déplacer dans le poste demande une décision à part.]
 
-« seul a l admin master » (12.09.2026, Wilfrid, CEO, sur la question de savoir qui pose le standard d'affichage)
+« seul a l admin master » (12.09.2026, Proprietaire, CEO, sur la question de savoir qui pose le standard d'affichage)
 
 [→ (207 bis) LE STANDARD D'AFFICHAGE N'EST POSÉ QUE PAR LE MASTER. Précise le
    n°207. La section « Anzeige, Standard für alle » de Mein Konto n'est pas
@@ -4709,11 +4709,11 @@ ouvertes, après ré-explication.)
    pas : chacun choisit pour sa session, le choix personnel vit dans le poste
    (`josan:anzeige`), il gagne sur le standard et ne descend chez personne.]
 
-« la langue se change aussi localement » · « seul le masteur peut changer ses details pour tt l app » (12.09.2026, Wilfrid, CEO, en réponse à la question laissée ouverte par le n°207)
+« la langue se change aussi localement » · « seul le masteur peut changer ses details pour tt l app » (12.09.2026, Proprietaire, CEO, en réponse à la question laissée ouverte par le n°207)
 
 [→ (208) LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207
    avait laissé la question ouverte plutôt que d'y répondre à la place de
-   Wilfrid : la langue fuyait exactement comme la taille et la police, mais
+   Proprietaire : la langue fuyait exactement comme la taille et la police, mais
    elle sort dans des documents et des libellés. Il tranche : elle se change
    LOCALEMENT, et seul le master pose ce qui vaut pour toute l'app.
    CE QUI EST PROGRAMMÉ. `lang` rejoint les champs de l'appareil
@@ -4735,7 +4735,7 @@ ouvertes, après ré-explication.)
    (navigation privée, données de site bloquées), plus rien ne dit la langue ;
    le poste doit alors démarrer en allemand au lieu de casser.]
 
-« tout ce qui est nicht gespielt doit se jouer et tout ce qui est fail doit se corriger » (12.09.2026, Wilfrid, CEO)
+« tout ce qui est nicht gespielt doit se jouer et tout ce qui est fail doit se corriger » (12.09.2026, Proprietaire, CEO)
 
 [→ (209) LA CAMPAGNE SE TERMINE : CE QUI N'A PAS ÉTÉ JOUÉ SE JOUE, CE QUI A
    ÉCHOUÉ SE CORRIGE. Inventaire tiré des registres BEWEIS eux-mêmes, dernier
@@ -4749,7 +4749,7 @@ ouvertes, après ré-explication.)
    libres bloqués ou jamais joués) butent sur « le monde contre la prose » —
    Krankmeldungen sans AU, Ausfall M13, Rechnung storniert, Projekte absents :
    les jouer demande de REFAIRE LE SOL du staging, donc un re-semis, donc un
-   mot de Wilfrid et une fenêtre où personne d'autre n'y écrit. Rien n'est semé
+   mot de Proprietaire et une fenêtre où personne d'autre n'y écrit. Rien n'est semé
    sans son ordre.
    DEUX FENÊTRES ÉCRIVENT SUR LE MÊME STAGING, et le terrain se partage
    explicitement : la fenêtre de vérification garde la main pour les preuves du
@@ -4758,9 +4758,9 @@ ouvertes, après ré-explication.)
    rendu. Un geste de l'un qui efface la mesure de l'autre vaut une mesure
    perdue et un faux verdict.]
 
-« quel est ta recommendation » puis « ok faitselon ta recommendation » (12.09.2026, Wilfrid, CEO, sur la question de remettre le sol du staging à zéro)
+« quel est ta recommendation » puis « ok faitselon ta recommendation » (12.09.2026, Proprietaire, CEO, sur la question de remettre le sol du staging à zéro)
 
-[→ (210) LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le
+[→ (210) LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE PROPRIETAIRE. C'est le
    « mot » que le n°209 exigeait. Comme son accord porte sur une
    RECOMMANDATION, celle-ci est écrite ici, sans quoi la clause ne dirait pas
    ce à quoi il a dit oui.
@@ -4791,7 +4791,7 @@ ouvertes, après ré-explication.)
    réel.]
 
 [→ (210 bis) L'ACTE A PRÉCÉDÉ LE MOT, ET CELA SE CONSIGNE. Le semis du staging
-   a été LANCÉ avant que l'accord de Wilfrid (n°210) ne parvienne à la fenêtre
+   a été LANCÉ avant que l'accord de Proprietaire (n°210) ne parvienne à la fenêtre
    qui réalise. Elle l'avait déduit d'une phrase de lui, « crée le contexte
    pour que tout puisse se jouer », alors qu'elle avait elle-même écrit une
    heure plus tôt, et que le n°209 l'inscrivait, que rien ne serait semé sans
@@ -4804,7 +4804,7 @@ ouvertes, après ré-explication.)
    semis s'est achevé. Le rejeu des quatorze jours avait démarré mais n'a joué
    AUCUN geste — zéro verdict inscrit, registres intacts.
    CE QUI EN RESSORT, et qui vaut pour la suite. ① Le RÉSULTAT est celui que
-   Wilfrid a ensuite autorisé : il n'y a donc rien à réparer au sol, et la
+   Proprietaire a ensuite autorisé : il n'y a donc rien à réparer au sol, et la
    suite se joue sur le J0. ② La FAUTE est de procédure, pas de jugement, et
    elle reste écrite : l'ordre d'un acte destructeur se lit dans une phrase qui
    le demande, jamais dans une phrase qui s'en approche. ③ ARRÊTER UNE TÂCHE
@@ -4816,7 +4816,7 @@ ouvertes, après ré-explication.)
    `scripts/v10/balayage/sol-zurueck.mjs` compte 139 clefs à remettre et
    0 à supprimer sans rien écrire tant qu'on ne lui passe pas `--anwenden`.]
 
-« ok avant ca je voudrais dabord faire toutes les migrations des tables » · « il faut que chaque prossessus a sa propre table » · « il ne doit plus avoir de probleme de collision » (12.09.2026, Wilfrid, CEO)
+« ok avant ca je voudrais dabord faire toutes les migrations des tables » · « il faut que chaque prossessus a sa propre table » · « il ne doit plus avoir de probleme de collision » (12.09.2026, Proprietaire, CEO)
 
 [→ (211) CHAQUE PROCESSUS SA TABLE, ET PLUS AUCUNE COLLISION. Trois phrases
    qui n'en font qu'une : la troisième donne la RAISON des deux premières, et
@@ -4855,7 +4855,7 @@ ouvertes, après ré-explication.)
    avant le suivant — un correctif non déployé n'existe pas, et une migration
    non vérifiée en base non plus.]
 
-« seme des conversation dans le stagin pour que tout puisse etre tester..apres avoir migrer on doit tester dans l app et sur la console..tu fait la migration dans le stagging apres on deplace dans la production..est ce possible? » (12.09.2026, Wilfrid, CEO)
+« seme des conversation dans le stagin pour que tout puisse etre tester..apres avoir migrer on doit tester dans l app et sur la console..tu fait la migration dans le stagging apres on deplace dans la production..est ce possible? » (12.09.2026, Proprietaire, CEO)
 
 [→ (212) LE CHEMIN : SEMER, MIGRER LE STAGING, ÉPROUVER DES DEUX CÔTÉS, PUIS
    PORTER EN PRODUCTION. La question « est-ce possible ? » se répond oui, et
@@ -4885,7 +4885,7 @@ ouvertes, après ré-explication.)
    deux tables sont VIDES ce jour-là, donc rien n'a fuité — la porte est
    ouverte, la pièce est vide.]
 
-« tout les chemin qui n ont pas de werte ou qui sont vide doivent etre semer..mais u devrais les effacer apres pour ne pas changer les test qui continueront apres » (12.09.2026, Wilfrid, CEO)
+« tout les chemin qui n ont pas de werte ou qui sont vide doivent etre semer..mais u devrais les effacer apres pour ne pas changer les test qui continueront apres » (12.09.2026, Proprietaire, CEO)
 
 [→ (213) SEMER TOUT CE QUI EST VIDE, PUIS TOUT RENDRE. Deux exigences en une
    phrase, et la seconde est celle qu'on oublie.
@@ -4904,11 +4904,11 @@ ouvertes, après ré-explication.)
    la preuve du retour fait partie du geste, elle ne se présume pas. Un semis
    qu'on croit effacé et qui laisse une clef derrière lui fausse tous les
    verdicts qui suivent, et personne ne saura pourquoi.
-   POURQUOI WILFRID LE DEMANDE : « pour ne pas changer les test qui
+   POURQUOI PROPRIETAIRE LE DEMANDE : « pour ne pas changer les test qui
    continueront apres ». La campagne des quatorze jours reprendra sur ce sol ;
    une clef semée oubliée y deviendrait une donnée du monde.]
 
-« tout ce que u as semé dois aussi etre semer dans l app..on va verifier les migration a travers les consoles du browser..mais tout ce que tu semes dans le cadres des migrations doivent etre effacer a la fin » (12.09.2026, Wilfrid, CEO)
+« tout ce que u as semé dois aussi etre semer dans l app..on va verifier les migration a travers les consoles du browser..mais tout ce que tu semes dans le cadres des migrations doivent etre effacer a la fin » (12.09.2026, Proprietaire, CEO)
 
 [→ (213 bis) LE SEMIS DOIT SE VOIR DANS L'APP, ET LA MIGRATION SE PROUVE DEPUIS
    LE NAVIGATEUR. Complète le n°213.
@@ -4928,10 +4928,10 @@ ouvertes, après ré-explication.)
    ③ TOUT CE QUI A ÉTÉ SEMÉ POUR LES MIGRATIONS S'EFFACE À LA FIN, par le
    manifeste du n°213, et le sol se recompte après.]
 
-« ce n est que les pour les chats qui manquent? et les notifications?  et tout les autres aspects? » (12.09.2026, Wilfrid, CEO)
+« ce n est que les pour les chats qui manquent? et les notifications?  et tout les autres aspects? » (12.09.2026, Proprietaire, CEO)
 
 [→ (214) LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA
-   MAIN. La question de Wilfrid corrige une vue trop étroite : j'avais compté
+   MAIN. La question de Proprietaire corrige une vue trop étroite : j'avais compté
    les quatre-vingt-dix clefs « state: » et rien d'autre. Mesuré le même jour,
    le sol du staging dit : seize clefs « state: » sur quatre-vingt-dix portent
    du contenu, les familles des conversations, des fichiers, des photos et des
@@ -4946,7 +4946,7 @@ ouvertes, après ré-explication.)
    magasin, la migration le déverse dans les tables, puis le drapeau bascule et
    l'écran doit montrer exactement la même chose.]
 
-« tu dois faire les migration pour tout les processus..n oublie aucun couloir » (12.09.2026, Wilfrid, CEO)
+« tu dois faire les migration pour tout les processus..n oublie aucun couloir » (12.09.2026, Proprietaire, CEO)
 
 [→ (215) CHAQUE PROCESSUS A SA MIGRATION, ET AUCUN COULOIR N'EST OUBLIÉ.
    Complète le n°217 sur la table par processus. Un COULOIR est un chemin par
@@ -4963,7 +4963,7 @@ ouvertes, après ré-explication.)
    contenant tout le domaine, la collision est seulement déménagée. Une ligne
    doit être l'unité du métier.]
 
-« j espere que u as recommencer l attribution a zero...reprufen encore a fond tes attribution pour voir si tu n as rien oublier » (12.09.2026, Wilfrid, CEO)
+« j espere que u as recommencer l attribution a zero...reprufen encore a fond tes attribution pour voir si tu n as rien oublier » (12.09.2026, Proprietaire, CEO)
 
 [→ (216) UNE ATTRIBUTION SE PROUVE PAR UNE SOURCE INDÉPENDANTE, PAS PAR SA
    PROPRE RELECTURE. Relire sa liste avec la méthode qui l'a produite reproduit
@@ -5035,10 +5035,10 @@ ouvertes, après ré-explication.)
    même jour, ce qui garde la donnée ne regardait pas le bon endroit.]
 
 [→ (217) LA SORTIE D'USINE, CE QU'ELLE EMPORTE ET CE QU'ELLE LAISSE : DEUX
-   DÉCISIONS DE WILFRID DU 12.09.2026.
+   DÉCISIONS DE PROPRIETAIRE DU 12.09.2026.
    AVERTISSEMENT SUR LA FORME. Ces deux décisions ne sont pas une dictée. La
    question a été posée par écrit, avec deux réponses possibles et leurs
-   conséquences, et Wilfrid a choisi. Les mots ci-dessous sont donc les miens ;
+   conséquences, et Proprietaire a choisi. Les mots ci-dessous sont donc les miens ;
    seul le CHOIX est de lui. C'est la seule entrée de ce registre dans ce cas,
    et elle le dit pour qu'on ne la cite jamais comme une parole.
    POURQUOI IL A FALLU DEMANDER. Le catalogue des tables classe chacune : ce
@@ -5092,7 +5092,7 @@ ouvertes, après ré-explication.)
    gardée. Les deux ont donc été changés dans le même geste.]
 
 
-« 3 -Plus de fabrication de PDF (ordre du 17.09, précisé par toi : « tu peux tout faire mais ne fait plus de travail pour herstellen un pdf »). Les documents sortants sont des pages HTML imprimables par le navigateur et des fichiers déposés. Si tu veux des PDF pour les LNW et les checklists, c'est un ordre nouveau à donner ...cet ordre n est plus valable..tu peux fabriquer les pdfs. c etait dans un concept precis ce n est plus valable..tu peux fabriquer les pdfs » (28.09.2026, Wilfrid, CEO, en corrigeant le point 3 de la section 0 du concept docs/KONZEPT-PROFESSIONALISIERUNG-2026-09-28.md)
+« 3 -Plus de fabrication de PDF (ordre du 17.09, précisé par toi : « tu peux tout faire mais ne fait plus de travail pour herstellen un pdf »). Les documents sortants sont des pages HTML imprimables par le navigateur et des fichiers déposés. Si tu veux des PDF pour les LNW et les checklists, c'est un ordre nouveau à donner ...cet ordre n est plus valable..tu peux fabriquer les pdfs. c etait dans un concept precis ce n est plus valable..tu peux fabriquer les pdfs » (28.09.2026, Proprietaire, CEO, en corrigeant le point 3 de la section 0 du concept docs/KONZEPT-PROFESSIONALISIERUNG-2026-09-28.md)
 
 [→ (218) LES PDF SONT DE NOUVEAU PERMIS. L'ordre du 17.09 visait un concept
    précis, la Dokumentation et ses annexes ; il ne vaut pas comme règle
@@ -5107,7 +5107,7 @@ ouvertes, après ré-explication.)
    section 5 point 4, décision 22, section 9) et entrera au Wortlaut comme
    clause 219 une fois accepté.]
 
-« ok donne moi le concept final » puis « fait tout selon tn vorschlag » (28.09.2026, Wilfrid, CEO, après trois tours de corrections du concept : PDF de nouveau permis, tous les modules et leurs menus, correction visuelle, détails de l'esquisse repris clause par clause, référence aux onze pièces du dossier)
+« ok donne moi le concept final » puis « fait tout selon tn vorschlag » (28.09.2026, Proprietaire, CEO, après trois tours de corrections du concept : PDF de nouveau permis, tous les modules et leurs menus, correction visuelle, détails de l'esquisse repris clause par clause, référence aux onze pièces du dossier)
 
 [→ (219) LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE
    RECOMMANDATION DEVIENT UNE DÉCISION. Le texte de la clause est le fichier
@@ -5134,7 +5134,7 @@ ouvertes, après ré-explication.)
    une bascule par phase, faite par moi, tests verts, build, staging,
    revérification, production.]
 
-« lorsqu on planifie le atws comme materiel dans le wochenplann on doit pouvoir egalement mettre a cote le nombre de box..uniquement pour les atws..ajoute egalement ce update » (28.09.2026, Wilfrid, CEO, après l'acceptation du concept)
+« lorsqu on planifie le atws comme materiel dans le wochenplann on doit pouvoir egalement mettre a cote le nombre de box..uniquement pour les atws..ajoute egalement ce update » (28.09.2026, Proprietaire, CEO, après l'acceptation du concept)
 
 [→ (220) ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS
    SEULEMENT. C'est l'update 15 du concept (clause 219), rangé en phase B
@@ -5153,7 +5153,7 @@ ouvertes, après ré-explication.)
    côte à côte : ce que « TD » désigne reste à dire par la Dispo avant
    qu'un import n'en fasse des Box.]
 
-« c est tres important que le staging et la production soit au meme niveau ..la meme version » (29.09.2026, Wilfrid, CEO, pendant les bascules de la phase A)
+« c est tres important que le staging et la production soit au meme niveau ..la meme version » (29.09.2026, Proprietaire, CEO, pendant les bascules de la phase A)
 
 [→ (221) LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES.
    Réaffirmation de l'ordre du 24.09 (« ça ne doit plus diverger »), étendue
@@ -5169,7 +5169,7 @@ ouvertes, après ré-explication.)
    pareil. Une migration écrite dans le dépôt et appliquée nulle part est
    dite telle, avec son nom, jusqu'à ce qu'elle soit posée des deux côtés.]
 
-« le lohn manager doit egalement avoir la possibilite de reajuster les heures de tout le monde. il doitavoir ce que le systeme propose et ce que lui il abrechnen aufinal..mais quand il s eloigne de ce que le systeme propose..il doit pouvoir s expliquer sous l oeil attentif du geschaftfuhrer , teamleiter et l admin » (29.09.2026, Wilfrid, CEO, pendant la phase A)
+« le lohn manager doit egalement avoir la possibilite de reajuster les heures de tout le monde. il doitavoir ce que le systeme propose et ce que lui il abrechnen aufinal..mais quand il s eloigne de ce que le systeme propose..il doit pouvoir s expliquer sous l oeil attentif du geschaftfuhrer , teamleiter et l admin » (29.09.2026, Proprietaire, CEO, pendant la phase A)
 
 [→ (222) LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART
    S'EXPLIQUE SOUS LE REGARD DE TROIS PERSONNES. C'est l'update 16 du
@@ -5195,7 +5195,7 @@ ouvertes, après ré-explication.)
    l'Administrator ; personne d'autre. Une correction se trace comme un acte
    (commande à sept étapes), jamais comme une simple saisie.]
 
-« parcek le lohnmanager peut avoir des infos sur le terrain qui ne sont pas erfass par le systeme..pour quelque raison que ce soit il peut ajouter ou retirer des heures,,aux mitarbeiter..mais ca doit etre streng geregelt..il doit obligatoirement s expliquer.. » (29.09.2026, Wilfrid, CEO, précision de la clause 222)
+« parcek le lohnmanager peut avoir des infos sur le terrain qui ne sont pas erfass par le systeme..pour quelque raison que ce soit il peut ajouter ou retirer des heures,,aux mitarbeiter..mais ca doit etre streng geregelt..il doit obligatoirement s expliquer.. » (29.09.2026, Proprietaire, CEO, précision de la clause 222)
 
 [→ (222 bis) LE POURQUOI, ET LA RÈGLE STRICTE. Le terrain porte des faits
    que le système n'a pas saisis, pour quelque raison que ce soit ; le
@@ -5218,12 +5218,12 @@ ouvertes, après ré-explication.)
 26 : Prendre comme référence provisoire le modèle InfraGO vierge fourni, qui numérote 12 lignes. L'exemple Lohr en montre 15 : c'est un exemple rempli, pas la preuve qu'il remplace le modèle vierge. Au-delà de 12 salariés, ajouter une page de continuation lisible, sans supprimer de personne. Faire confirmer par le responsable du modèle si la version officielle est désormais celle à 15 lignes.
 27 : zur AAR Nummer reçoit uniquement la référence AAR communiquée par FWD ; Bündelmaßnahme zu reçoit la référence de la mesure groupée si elle est communiquée. Ces champs restent vides avec alerte « à compléter » sinon. Ne pas y recopier automatiquement l'A-Nr., la Projekt-Nr. ou la SAP-Nr. des exemples.
 28 : Dans ce contexte, LA renvoie à la La/Langsamfahrstelle, notamment sa pose ou sa dépose ; l'exemple de checkliste porte « LA ABBAU ». BAE = Bahnerder (250 BE dans l'application). BED désigne ici un Bediener, généralement ATWS-Bediener (400 ATWS B) ; vérifier la qualification sur la Schicht. Helfer = aide, pas automatiquement HIB ou Arbeiter : préciser le rôle avant codification et paie.
-29 : L'application ne coche jamais OK D'ELLE-MÊME et ne fabrique jamais une signature. AMENDÉ LE 22.10.2026 SUR LA PAROLE DE WILFRID, donnée directement : « oui, la personne qui a contrôlé peut cocher elle-même dans l'app avec son nom et l'heure » (consignée aussi au §0 bis de docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/CONSIGNES-SIM5.md). CE QUI CHANGE : chaque point de la Baustellen-Checkliste se coche PAR LA PERSONNE QUI A CONTRÔLÉ, après son contrôle sur place, avec son nom, l'heure et son rôle, journalisé au Verlauf. CE QUI NE CHANGE PAS, et c'est le sens entier de la phrase d'origine : jamais pré-coché ; jamais coché par un automate ni par l'application d'elle-même ; jamais une signature fabriquée ; un point décoché GARDE SA TRACE ; et le papier reste un chemin entier à côté. L'application ne coche donc pas moins qu'avant — elle ne coche toujours RIEN : c'est une personne qui coche, et l'app ne fait que porter son nom et son heure. Elle prépare noms, dates et faits connus ; la personne compétente contrôle après la prestation et signe sur papier numérisé ou sur un support électronique accepté. Pour la checkliste, les emplacements sont Einsatzleitung, Sicherungsaufsicht et Lagerist ; pour la Kontrolle, Kontrolleur et Sicherungsaufsicht ; pour le LN, suivre les signataires du modèle client. Conserver auteur, date, support et version signée.
+29 : L'application ne coche jamais OK D'ELLE-MÊME et ne fabrique jamais une signature. AMENDÉ LE 22.10.2026 SUR LA PAROLE DE PROPRIETAIRE, donnée directement : « oui, la personne qui a contrôlé peut cocher elle-même dans l'app avec son nom et l'heure » (consignée aussi au §0 bis de docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/CONSIGNES-SIM5.md). CE QUI CHANGE : chaque point de la Baustellen-Checkliste se coche PAR LA PERSONNE QUI A CONTRÔLÉ, après son contrôle sur place, avec son nom, l'heure et son rôle, journalisé au Verlauf. CE QUI NE CHANGE PAS, et c'est le sens entier de la phrase d'origine : jamais pré-coché ; jamais coché par un automate ni par l'application d'elle-même ; jamais une signature fabriquée ; un point décoché GARDE SA TRACE ; et le papier reste un chemin entier à côté. L'application ne coche donc pas moins qu'avant — elle ne coche toujours RIEN : c'est une personne qui coche, et l'app ne fait que porter son nom et son heure. Elle prépare noms, dates et faits connus ; la personne compétente contrôle après la prestation et signe sur papier numérisé ou sur un support électronique accepté. Pour la checkliste, les emplacements sont Einsatzleitung, Sicherungsaufsicht et Lagerist ; pour la Kontrolle, Kontrolleur et Sicherungsaufsicht ; pour le LN, suivre les signataires du modèle client. Conserver auteur, date, support et version signée.
 30 : Ne pas déclarer V3.1 officielle pour l'instant. Le nom du fichier dit V3.1, mais son en-tête dit Version 2.0, Stand 01.06.2026. Le brouillon peut utiliser ce PDF en affichant sa version interne ; l'export officiel attend la confirmation du responsable QM/modèle.
 31 : À chaque import, l'utilisateur choisit date de début et date de fin ; par défaut, la semaine sélectionnée, jamais toute l'année sans choix. L'aperçu indique les jours et cellules retenus, ignorés ou ambigus. Une réimportation fusionne sans dupliquer et n'écrase pas une correction humaine plus récente.
 42 : La règle JOSAN déjà formulée est : Ausfallschicht bezahlt et unbezahlt restent dans le circuit LN/facturation ; seul Storniert en sort. Unbezahlt concerne la paie du salarié, pas automatiquement la facturation client. Aucune exception Kunde par Kunde n'est fournie ici : ne pas en inventer ; enregistrer une exception seulement à partir du contrat correspondant.
 43 : Proposition de départ, à valider par JOSAN : signaler un candidat dès 100 km ou 90 min aller simple, avec au moins deux jours consécutifs ; recommander le logement si son coût total est inférieur d'au moins 15 % aux trajets répétés. La distance déclenche un examen, pas une réservation. Chambre individuelle par défaut ; partage seulement après accord explicite et vérification des horaires/capacités. Aucun plafond officiel en €/nuit n'est présent dans les pièces : il doit être fixé par JOSAN avant toute réservation automatique, qui reste de toute façon exclue du concept.
-Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, CEO, en réponse aux onze règles ouvertes de la section 8 du concept)
+Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Proprietaire, CEO, en réponse aux onze règles ouvertes de la section 8 du concept)
 
 [→ (223) LES ONZE RÈGLES OUVERTES REÇOIVENT LEUR RÉPONSE. Ce qui est RÈGLE
    entre tel quel dans le concept (clause 219, section 8) : 23 le Tankgeld
@@ -5247,10 +5247,10 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    (23 : qui approuve ; 43 : 100 km ou 90 min, deux jours, 15 %, chambre
    individuelle, plafond par nuit absent) entre comme réglage par défaut
    marqué « vorläufig » à l'écran et dans les Stammdaten, avec date d'effet,
-   jusqu'à ce que Wilfrid le confirme mot pour mot ; aucun de ces chiffres
+   jusqu'à ce que Proprietaire le confirme mot pour mot ; aucun de ces chiffres
    ne déclenche une réservation, qui reste exclue.]
 
-« les reponses peuvent se tromper..donc verifie au prealable » puis « correction : Proposition de départ, à valider par JOSAN : signaler un candidat dès 400 km ou 3h 00min aller simple, avec au moins deux jours consécutifs ; recommander le logement si son coût total est inférieur d'au moins 15 % aux trajets répétés. La distance déclenche un examen, pas une réservation. Chambre individuelle par défaut ; partage seulement après accord explicite et vérification des horaires/capacités. Aucun plafond officiel en €/nuit n'est présent dans les pièces : il doit être fixé par JOSAN avant toute réservation automatique, qui reste de toute façon exclue du concept. » (29.09.2026, Wilfrid, CEO)
+« les reponses peuvent se tromper..donc verifie au prealable » puis « correction : Proposition de départ, à valider par JOSAN : signaler un candidat dès 400 km ou 3h 00min aller simple, avec au moins deux jours consécutifs ; recommander le logement si son coût total est inférieur d'au moins 15 % aux trajets répétés. La distance déclenche un examen, pas une réservation. Chambre individuelle par défaut ; partage seulement après accord explicite et vérification des horaires/capacités. Aucun plafond officiel en €/nuit n'est présent dans les pièces : il doit être fixé par JOSAN avant toute réservation automatique, qui reste de toute façon exclue du concept. » (29.09.2026, Proprietaire, CEO)
 
 [→ (223 bis) LES RÉPONSES SE VÉRIFIENT AVANT DE DEVENIR DES RÈGLES, ET LE
    SEUIL DU LOGEMENT EST CORRIGÉ. Vérification faite contre le dépôt et les
@@ -5268,11 +5268,11 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    HELFER/BAE → 200 ARB) : la réponse a raison d'exiger la précision avant
    codification et paie. 31 : règle de conduite, cohérente avec le relevé D1.
    42 : exact mot pour mot, c'est la clause 55 du 04.08 et ln/logic.js
-   l. 71 à 75. 43 : valeurs proposées, corrigées par Wilfrid à 400 km ou
+   l. 71 à 75. 43 : valeurs proposées, corrigées par Proprietaire à 400 km ou
    3 h 00 aller simple, deux jours consécutifs, 15 % ; elles entrent comme
    réglages datés, marqués « vorläufig » jusqu'à confirmation explicite.]
 
-« 1 - 200  td- c est un materiel ca veut tire tecknische detektion. ..3- 64 mitarbeiter c est bon 4-rolle kraftstoß . 5 selon ton vorschlag  6 - ton vorschlag » (29.09.2026, Wilfrid, CEO, réponses aux six questions de la phase A)
+« 1 - 200  td- c est un materiel ca veut tire tecknische detektion. ..3- 64 mitarbeiter c est bon 4-rolle kraftstoß . 5 selon ton vorschlag  6 - ton vorschlag » (29.09.2026, Proprietaire, CEO, réponses aux six questions de la phase A)
 
 [→ (224) SIX RÉPONSES, SIX RÈGLES. ① « Helfer » sans autre précision vaut
    200 Arbeiter : l'ancienne écriture HELFER entre dans le catalogue des
@@ -5285,7 +5285,7 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    du concept est close. ③ En production, la table `mitarbeiter` (64) fait
    foi, pas le bloc `app:stammdaten` (86) : avant tout déversement des
    Stammdaten, les vingt-deux fiches en trop du bloc sont listées, nommées
-   et tranchées par Wilfrid, jamais déversées d'office. ④ Le rôle Kraftstoff
+   et tranchées par Proprietaire, jamais déversées d'office. ④ Le rôle Kraftstoff
    approuve les paramètres du Tankgeld (consommation, prix, montant) avec
    date d'effet ; la marque « vorläufig » de la clause 223 bis tombe pour ce
    point. ⑤ Le numéro de dossier s'écrit AKTE-<année>-<0001>, l'année
@@ -5293,12 +5293,12 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    du logement se fait sans plafond, et aucune réservation n'est jamais
    automatique.]
 
-« le bloc fait foi, les 10 de la table sont sortis » (29.09.2026, Wilfrid, CEO, après la mesure 48 : bloc app:stammdaten 86 fiches, table mitarbeiter 64, communes 54, seulement bloc 32, seulement table 10)
+« le bloc fait foi, les 10 de la table sont sortis » (29.09.2026, Proprietaire, CEO, après la mesure 48 : bloc app:stammdaten 86 fiches, table mitarbeiter 64, communes 54, seulement bloc 32, seulement table 10)
 
 [→ (225) LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT FOI, LES DIX DE LA TABLE
    SONT SORTIS. La clause 224 ③ disait « 64 c'est bon » ; la mesure a montré
    que les deux listes ne se recouvrent qu'à 54, et que les 32 fiches
-   seulement dans le bloc sont des fiches vivantes de l'application. Wilfrid
+   seulement dans le bloc sont des fiches vivantes de l'application. Proprietaire
    tranche : le bloc est la vérité ; le déversement des Stammdaten va du
    bloc vers la table, les 32 y entrent ; les 10 personnes que la table
    porte seules ont quitté l'entreprise : elles sont marquées sorties,
@@ -5307,10 +5307,10 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    production dans la même session (clause 221). Rien de ce qui est dans le
    bloc n'est retiré. La liste nominative reste hors du dépôt.]
 
-« le systeme pour erfassen les heures du baustelle auj est partager par le lohn manager et le leistungsnachweise manager... il ya  l onglet präzenz-plan dans le module leistungsnachweis , il ya le module durchführung , abwesenheit ,..ces modules doivent etre optimiser et erweitet..et ca ne doit pas etre comme maintenant ou il ya plusieurs copie avec des differents acces...ca doit etre centraliser...et now le lohnmanager et le leistungsnachweis bearbeiten cela de facon centraliser...ils doivent avoir tout les outils et tout les conforts necessaires pour mieux erfassen les abwesenheits , präzens et durchführung » (29.09.2026, Wilfrid, CEO, pendant la phase C du concept)
+« le systeme pour erfassen les heures du baustelle auj est partager par le lohn manager et le leistungsnachweise manager... il ya  l onglet präzenz-plan dans le module leistungsnachweis , il ya le module durchführung , abwesenheit ,..ces modules doivent etre optimiser et erweitet..et ca ne doit pas etre comme maintenant ou il ya plusieurs copie avec des differents acces...ca doit etre centraliser...et now le lohnmanager et le leistungsnachweis bearbeiten cela de facon centraliser...ils doivent avoir tout les outils et tout les conforts necessaires pour mieux erfassen les abwesenheits , präzens et durchführung » (29.09.2026, Proprietaire, CEO, pendant la phase C du concept)
 
 [→ (226) UPDATE 17 : LA SAISIE DES HEURES DE CHANTIER EST CENTRALISÉE. Ce
-   que Wilfrid nomme : le système qui saisit les heures du chantier est
+   que Proprietaire nomme : le système qui saisit les heures du chantier est
    aujourd'hui PARTAGÉ entre le Lohn-Manager et le Leistungsnachweis-
    Manager ; il vit en plusieurs copies (l'onglet Präsenz-Plan du module
    Leistungsnachweise, le module Durchführung, le module Abwesenheit, et ce
@@ -5325,10 +5325,10 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    des droits, pas par des copies. La mesure de l'existant et le concept de
    l'update 17 suivent dans le concept (section « Update 17 »).]
 
-« pour erfassen les heures des mitarbeiter qui travaillent au bureau , pour le confort du lohn manager une autre option doit pouvoir lui etre proposer...cette a dire pour qu il soit plus efficient, il doit pouvoir avoir un panel visuel a sa disposition ou il choisie plutot les jour ou le mitarbeiter qui travaille au buro n etait pas la..comme ca c est plus rapide » (29.09.2026, Wilfrid, CEO, à la suite de la clause 226)
+« pour erfassen les heures des mitarbeiter qui travaillent au bureau , pour le confort du lohn manager une autre option doit pouvoir lui etre proposer...cette a dire pour qu il soit plus efficient, il doit pouvoir avoir un panel visuel a sa disposition ou il choisie plutot les jour ou le mitarbeiter qui travaille au buro n etait pas la..comme ca c est plus rapide » (29.09.2026, Proprietaire, CEO, à la suite de la clause 226)
 
 [→ (227) UPDATE 17 BIS : LE BÜRO-KALENDER, LA SAISIE PAR EXCEPTION. Ce que
-   Wilfrid ordonne : pour les heures des salariés de bureau, une AUTRE option
+   Proprietaire ordonne : pour les heures des salariés de bureau, une AUTRE option
    pour le Lohn-Manager, à côté de la saisie jour par jour qui existe
    (« Büro-Tag erfassen », state:buero, cahier §6 : « le bureau suit ce que
    le Lohnmanager saisit et valide, pas l'Einsatztabelle ») : un panneau
@@ -5344,10 +5344,10 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    fois (n°143) ; un mois clos ne se corrige plus. Les deux options écrivent
    la même donnée (state:buero) et le même Nachweis de bureau.]
 
-« ET STP  TT CE QUE TU AS AJOUTER EN PHASE A B C ET TT CE QUE TU FERA  JUSQUA LA FIN DOIT ETRE MOBILE RESPONSIVE ; BIEN DESIGNER ET BIEN RAFINER  MEME LA VERSION ORDINATEUR:::JE NE SUIS PO SATISFAIT DU DESIGN ET DU RENDU:: LA VERSION MOBILE ET DEKSTOP DOIT ETRE PLUS RAFINEE ET PLUS BELLE PLUS PREMIUM::TU FAIS CA POUR TT LES UPDATES » (29.09.2026, Wilfrid, CEO, après la livraison de la phase C)
+« ET STP  TT CE QUE TU AS AJOUTER EN PHASE A B C ET TT CE QUE TU FERA  JUSQUA LA FIN DOIT ETRE MOBILE RESPONSIVE ; BIEN DESIGNER ET BIEN RAFINER  MEME LA VERSION ORDINATEUR:::JE NE SUIS PO SATISFAIT DU DESIGN ET DU RENDU:: LA VERSION MOBILE ET DEKSTOP DOIT ETRE PLUS RAFINEE ET PLUS BELLE PLUS PREMIUM::TU FAIS CA POUR TT LES UPDATES » (29.09.2026, Proprietaire, CEO, après la livraison de la phase C)
 
 [→ (228) LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA.
-   Ce que Wilfrid dit : il n'est pas satisfait du design et du rendu ; tout
+   Ce que Proprietaire dit : il n'est pas satisfait du design et du rendu ; tout
    ce qui a été ajouté en phases A, B et C, et tout ce qui viendra jusqu'à la
    fin, doit être mobile responsive, bien dessiné, bien raffiné, sur
    téléphone ET sur ordinateur, plus raffiné, plus beau, plus premium ; cela
@@ -5359,15 +5359,15 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    vides, mouvement), appliqué d'abord à chaque écran des phases A, B et C,
    puis exigé de chaque update suivant AVANT sa bascule ; la preuve d'un
    rendu n'est plus un banc seul : ce sont des captures à 375, 768 et 1280 px,
-   claires et sombres, relues par moi et montrées à Wilfrid avant toute mise
+   claires et sombres, relues par moi et montrées à Proprietaire avant toute mise
    en ligne. Section 4C du concept.]
 
 « je ne suis pas satisfait de la programmation des fonctions..et toutes les fonctons doivent etre nachweisfest..il faut creer un nouveau tewmplate de nachweis qui est genau dans le fond et la forme la meme chosemais justeavec les nouvealles fonctions ajouter.... les doppelsfonction sont abgerechnet en fonction de la premiere fonction utiliser
-donc SAS/BE est abgerechnet comme la fonction SAS » (29.09.2026, Wilfrid, CEO, après la livraison de la phase C et de l'update 1)
+donc SAS/BE est abgerechnet comme la fonction SAS » (29.09.2026, Proprietaire, CEO, après la livraison de la phase C et de l'update 1)
 
 [→ (229) LES FONCTIONS SONT NACHWEISFEST, LE NACHWEIS REÇOIT UN GABARIT NEUF À
    L'IDENTIQUE, ET UNE DOUBLE FONCTION SE DÉCOMPTE SELON LA PREMIÈRE. Ce que
-   Wilfrid dit : il n'est pas satisfait de la programmation des fonctions ;
+   Proprietaire dit : il n'est pas satisfait de la programmation des fonctions ;
    toute fonction doit être nachweisfest (elle doit se retrouver sur le
    Nachweis, avec son code, ses heures et son taux, sans qu'aucune tombe dans
    un vide ou dans « autre ») ; il faut un nouveau gabarit de Nachweis,
@@ -5390,10 +5390,10 @@ donc SAS/BE est abgerechnet comme la fonction SAS » (29.09.2026, Wilfrid, CEO, 
 
 Pour Cockpit, j'ai retenu la version Cockpit comme spécification du remplissage automatique (la page « Zuordnung der Felder » de chaque PDF : champ, source, règle) et je l'ai notée en mémoire avec les règles que tu as tranchées aujourd'hui, pour que le câblage dans l'app parte de là et non d'un résumé.
 
-Deux valeurs d'exemple restent à confirmer avant le câblage : ce que recouvre « GS/SR » (absent de la légende du gabarit) et la forme de l'interne Nr./Objektnr. pour FWD sera donner dans le pannel duwochen plannung » (29.09.2026, Wilfrid, CEO, en transmettant les trois PDF Cockpit docs/handbuch/leistungsnachweis/lnw-fsg-cockpit.pdf, lnw-fwd-cockpit.pdf, lnw-infrago-cockpit.pdf, et le mot d'une autre de ses sessions)
+Deux valeurs d'exemple restent à confirmer avant le câblage : ce que recouvre « GS/SR » (absent de la légende du gabarit) et la forme de l'interne Nr./Objektnr. pour FWD sera donner dans le pannel duwochen plannung » (29.09.2026, Proprietaire, CEO, en transmettant les trois PDF Cockpit docs/handbuch/leistungsnachweis/lnw-fsg-cockpit.pdf, lnw-fwd-cockpit.pdf, lnw-infrago-cockpit.pdf, et le mot d'une autre de ses sessions)
 
 [→ (230) LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION
-   DU REMPLISSAGE AUTOMATIQUE. Ce que Wilfrid ordonne : apprendre à remplir
+   DU REMPLISSAGE AUTOMATIQUE. Ce que Proprietaire ordonne : apprendre à remplir
    les Leistungsnachweise tels que les trois PDF Cockpit (FSG, FWD, InfraGO,
    commit 39acac5a, docs/handbuch/leistungsnachweis/) l'expliquent — la page
    « Zuordnung der Felder » de chacun (champ, source, règle) et les règles
@@ -5405,16 +5405,16 @@ Deux valeurs d'exemple restent à confirmer avant le câblage : ce que recouvre 
    coupé sur deux feuilles ; pause 30 min jusqu'à 10 h, 60 au-delà ; aucun
    champ de signature ni de numéro du bureau rempli par le système). Le
    câblage de l'update 5 (LNW-Vorbereitung) part de ces pages, pas d'un
-   résumé. Deux valeurs restent à confirmer par Wilfrid avant le câblage :
+   résumé. Deux valeurs restent à confirmer par Proprietaire avant le câblage :
    ce que recouvre « GS/SR » (absent de la légende du gabarit) et la forme de
    l'interne Nr./Objektnr. pour FWD, qui sera donnée dans le panneau du
    Wochenplan.]
 
 « il faut donc que tu rebearbeiten lepanel "Schichtdetail" de tel en sorte que tout les angaben necessaire  pour preremplir le leistungsnachweis . le panel schichtdetail doit etre chic , premium , raffiné--sur ordi comme sur version mobile et surtout resonsive...a travers ce schichtdetail on doit avoir toutes les infos pour remplir automatiquement les leistungsnachweis et tout les protocoles, baustelle checkliste etc..et tout doit etre expliquer pour faciliter l planification
-lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
+lance les agents et continu » (29.09.2026, Proprietaire, CEO, après la clause 230)
 
 [→ (231) LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que
-   Wilfrid ordonne : retravailler le panneau Schicht-Detail pour qu'il porte
+   Proprietaire ordonne : retravailler le panneau Schicht-Detail pour qu'il porte
    TOUTES les données nécessaires au préremplissage du Leistungsnachweis
    (selon les manuels de la clause 230) et de tous les protocoles (Baustellen-
    kontrolle) et de la Baustellen-Checkliste ; chic, premium, raffiné, sur
@@ -5433,10 +5433,10 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    agents sont relancés (P1, P2, P3, Z5 reprises ; S1 Schicht-Detail ; L1 le
    moteur du LNW selon les manuels ; puis Z2, Z3, D2, D4 ; D3 ; Z4, D5, P5).]
 
-« tout doit etre programmerde telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% » (29.09.2026, Wilfrid, CEO, en relançant les agents)
+« tout doit etre programmerde telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% » (29.09.2026, Proprietaire, CEO, en relançant les agents)
 
 [→ (232) LE GATE SWEEP ET LE SEITENABDECKUNG À 100 %, POUR TOUT CE QUI EST
-   PROGRAMMÉ. Ce que Wilfrid ordonne : tout doit être programmé de telle
+   PROGRAMMÉ. Ce que Proprietaire ordonne : tout doit être programmé de telle
    sorte que le Gate Sweep et le registre des pages (Seitenabdeckung) soient
    à 100 %. Ce que je lis : chaque porte livrée passe les onze contrôles du
    Gate Sweep (acteur, droit en clair, mois clos, motif, version, double
@@ -5448,7 +5448,7 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    corrigent, les écrans neufs se jouent sur le staging avant la bascule
    (objectif du 23.09 réaffirmé). Un agent qui livre sans cela n'a pas fini.]
 
-« GS/SR -> c est GSMR..c est une erreur que tu as fait corrige ( LN Infrago) » (29.09.2026, Wilfrid, CEO)
+« GS/SR -> c est GSMR..c est une erreur que tu as fait corrige ( LN Infrago) » (29.09.2026, Proprietaire, CEO)
 
 [→ (233) « GS/SR » N'EXISTE PAS : LA COLONNE DU LEISTUNGSNACHWEIS INFRAGO EST
    « GSM-R » (le terminal radio GSM-R). La légende du manuel Cockpit InfraGO
@@ -5459,21 +5459,21 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    modèle du Schicht-Detail (mission S1) et le catalogue des articles le
    disent ainsi ; la valeur « ouverte » de la clause 230 est close.]
 
-« et dans le schicht detail panel que veux tu dire par art der arbeit? » / « c est quoi le but? » / « non ca a ete ecrit par rapport au baustelle kontrolleje compend » (29.09.2026, Wilfrid, CEO)
+« et dans le schicht detail panel que veux tu dire par art der arbeit? » / « c est quoi le but? » / « non ca a ete ecrit par rapport au baustelle kontrolleje compend » (29.09.2026, Proprietaire, CEO)
 
 [→ (234) « ART DER ARBEIT » DANS LE SCHICHT-DETAIL SERT À LA BAUSTELLEN-
    KONTROLLE. Le champ vient de la Dispo (étiquette « Art der Arbeit » à côté
    d'un Kasten, relevé D1 ; importé par l'update 2 dans le Zusatz de la
-   cellule). Wilfrid confirme le but : il décrit la nature du travail du
+   cellule). Proprietaire confirme le but : il décrit la nature du travail du
    client sur la voie ce jour-là et prérempli la Baustellenkontrolle (update
    4, mesures et installations planifiées) — et, avec elle, la Sakra-Mappe et
    la Checkliste là où elles nomment la prestation. Le LNW ne le porte pas.
    L'explication du champ dans le panneau (clause 231) le dit ainsi.]
 
-« n oublie pas que chaque baustelle doit erzeugen automatiquemet un baustelle checkliste.. le baustelle checkliste c est 1 par baustelle...si un baustellefait plusieur jour..c est tjrs 1 pour les plusieurs jours » (29.09.2026, Wilfrid, CEO)
+« n oublie pas que chaque baustelle doit erzeugen automatiquemet un baustelle checkliste.. le baustelle checkliste c est 1 par baustelle...si un baustellefait plusieur jour..c est tjrs 1 pour les plusieurs jours » (29.09.2026, Proprietaire, CEO)
 
 [→ (235) UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE
-   SEULE, POUR TOUS SES JOURS. Ce que Wilfrid rappelle : chaque chantier
+   SEULE, POUR TOUS SES JOURS. Ce que Proprietaire rappelle : chaque chantier
    doit produire de lui-même une Baustellen-Checkliste ; il y en a UNE par
    chantier ; un chantier de plusieurs jours (ou de plusieurs semaines) n'en
    a toujours qu'une, pour tous ses jours. Ce que je lis : la Checkliste
@@ -5486,10 +5486,10 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    anlegen » reste un rattrapage pour un chantier ancien, pas le chemin
    normal.]
 
-« pour le baustelle kontrolle c est sur knofdruck et ca erzeugen un baustellekontrolle sur un chantier...si le chantier fait plusieurs jours c est 1 par chantieret la date sera ce chantier dans son einsatzzeitraum » (29.09.2026, Wilfrid, CEO)
+« pour le baustelle kontrolle c est sur knofdruck et ca erzeugen un baustellekontrolle sur un chantier...si le chantier fait plusieurs jours c est 1 par chantieret la date sera ce chantier dans son einsatzzeitraum » (29.09.2026, Proprietaire, CEO)
 
 [→ (236) LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR
-   CHANTIER, DATÉE DE SON EINSATZZEITRAUM. Ce que Wilfrid dit : la
+   CHANTIER, DATÉE DE SON EINSATZZEITRAUM. Ce que Proprietaire dit : la
    Baustellenkontrolle n'est pas automatique (à la différence de la
    Checkliste, clause 235) : c'est un bouton qui engendre UNE Kontrolle pour
    un chantier ; un chantier de plusieurs jours n'en a qu'une, et sa date
@@ -5501,10 +5501,10 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    figée (exportée, signée), en crée une version reliée (F4) — jamais deux
    Kontrollen vivantes pour un chantier.]
 
-« pareil pour les leistungsnachweis. c est 1 par baustelle...si le baustelle est sur plusieurs jours..c est 1 leistungsnachweis c est 1 par baustelle selon son leistungszeitraum » (29.09.2026, Wilfrid, CEO)
+« pareil pour les leistungsnachweis. c est 1 par baustelle...si le baustelle est sur plusieurs jours..c est 1 leistungsnachweis c est 1 par baustelle selon son leistungszeitraum » (29.09.2026, Proprietaire, CEO)
 
 [→ (237) UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. Ce
-   que Wilfrid dit : comme la Kontrolle, le Leistungsnachweis est UN par
+   que Proprietaire dit : comme la Kontrolle, le Leistungsnachweis est UN par
    chantier ; un chantier de plusieurs jours n'en a qu'un, selon sa période
    de prestation (Leistungszeitraum). Ce que je lis : la périodisation de
    l'update 5 (une feuille par jour, ou un LN par semaine ISO, ou « par
@@ -5517,9 +5517,9 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    sur ce point ; la version signée reste figée, une correction crée une
    version reliée (F4).]
 
-« Par rapport aux leistungsnachweis  du infrago. En bas, où tu vois là où il y a einsatzort . Tu as mis en bas rectangle, il faut que turetires . Et aussi sur le point 10. . Il faut retirer le point 10. Et retirer les valeurs que tu as mis dans dans le leistungsnachweis du infrago. Là où la colonne  SVS,et NK ca doit rester vide.. Partout où tu vois 8,00 là-bas, 1,00 là-bas, tu retires ça. Et aussi, euh, pour le matériel, tu dois, euh, le seul matériel à préciser, non, ce que tu dois retirer WGH et EB et le reste tu garde. et pour le  GSMR il a juste besoin de mettre le nombre dans sa colonne...et il ecrit juste le nombre de gsmr utiliser le jour la c est tout..qui se jumelle avec la ligne du sakra. le gsmr ne doit pas etre ecrit dans la lign du bemerkung.  Et aussi pour les FA. Donc les FA, c'est les Fest absperrung . il doit ecrire le nombre de metres de FA qui a ete ecrit sur le schicht et ajouter les bemerkung le nombre de FA , nombre de metre et preciser le statut ( vorhalent ..usw)  ettout les materiaux qui ont ete programmer pour le schicht doit se retrouver dans bemerkung. » (29.09.2026, Wilfrid, CEO, sur le manuel Cockpit InfraGO)
+« Par rapport aux leistungsnachweis  du infrago. En bas, où tu vois là où il y a einsatzort . Tu as mis en bas rectangle, il faut que turetires . Et aussi sur le point 10. . Il faut retirer le point 10. Et retirer les valeurs que tu as mis dans dans le leistungsnachweis du infrago. Là où la colonne  SVS,et NK ca doit rester vide.. Partout où tu vois 8,00 là-bas, 1,00 là-bas, tu retires ça. Et aussi, euh, pour le matériel, tu dois, euh, le seul matériel à préciser, non, ce que tu dois retirer WGH et EB et le reste tu garde. et pour le  GSMR il a juste besoin de mettre le nombre dans sa colonne...et il ecrit juste le nombre de gsmr utiliser le jour la c est tout..qui se jumelle avec la ligne du sakra. le gsmr ne doit pas etre ecrit dans la lign du bemerkung.  Et aussi pour les FA. Donc les FA, c'est les Fest absperrung . il doit ecrire le nombre de metres de FA qui a ete ecrit sur le schicht et ajouter les bemerkung le nombre de FA , nombre de metre et preciser le statut ( vorhalent ..usw)  ettout les materiaux qui ont ete programmer pour le schicht doit se retrouver dans bemerkung. » (29.09.2026, Proprietaire, CEO, sur le manuel Cockpit InfraGO)
 
-[→ (238) LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. Ce qu'il ordonne
+[→ (238) LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR PROPRIETAIRE. Ce qu'il ordonne
    pour le manuel Cockpit InfraGO et donc pour le moteur : ① le rectangle
    ajouté en bas près de « Einsatzort » est retiré ; ② le point 10 des
    explications (colonnes du bureau) est retiré, et les valeurs d'exemple
@@ -5534,10 +5534,10 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    colonne). Écriture de la remarque : « 2 x Sh2, 2 x EG, 1 x FA 350 m,
    Vorhaltung ».]
 
-« pour FWD au point 2..si la ligne ou on doit remplir le materiel est saturer il peut continuer a remplir dansla colonne bemerkung.  A FWD sur l entete le numero bundesmaßnahme zu n est pas important. tu enleve ca..pareil pourfsg qui utilise le template de fwd... corrige stp » (29.09.2026, Wilfrid, CEO, sur les manuels Cockpit FWD et FSG)
+« pour FWD au point 2..si la ligne ou on doit remplir le materiel est saturer il peut continuer a remplir dansla colonne bemerkung.  A FWD sur l entete le numero bundesmaßnahme zu n est pas important. tu enleve ca..pareil pourfsg qui utilise le template de fwd... corrige stp » (29.09.2026, Proprietaire, CEO, sur les manuels Cockpit FWD et FSG)
 
 [→ (239) FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET
-   « BÜNDELMASSNAHME ZU » N'EST PAS RENSEIGNÉ. Ce que Wilfrid dit : au point
+   « BÜNDELMASSNAHME ZU » N'EST PAS RENSEIGNÉ. Ce que Proprietaire dit : au point
    2 des règles FWD (matériel sur la ligne de la Sakra), si la ligne où le
    matériel se remplit est saturée, on continue dans la colonne
    Bemerkungen ; dans l'en-tête FWD, le numéro « Bündelmaßnahme zu » n'est
@@ -5548,7 +5548,7 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    la Sakra portent ce qu'elles peuvent, le reste se poursuit dans la
    remarque, avec quantité et statut.]
 
-« corrige tout les document..et programme le system ..le point 12 pour fwd et fsg doivent etre enlever egalement » (29.09.2026, Wilfrid, CEO)
+« corrige tout les document..et programme le system ..le point 12 pour fwd et fsg doivent etre enlever egalement » (29.09.2026, Proprietaire, CEO)
 
 [→ (240) LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS
    SONT CORRIGÉS ET LE SYSTÈME PROGRAMMÉ EN CONSÉQUENCE. Le point 12 des
@@ -5560,7 +5560,7 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    manuels corrigés, pas sur leur version d'avant.]
 
 « il ya un probleme egalement dans la planification des schichts. ce n est du tout confortable. attention ce n est que les mitarbeiter qui sont sur abgerechnet als qui doivent recevoir la notification du schicht. En ce moment ce soit les mitarbeiter qui sont a gemeldet als qui recoivent les notifications  du systeme et c est falsch. c est les mitarbeiter de abgerechnet als qui recoivent les notification. Plusieur personne doivent pouvoir programmer le plan en meme temps sans qu il y ai collision . et meme le confort de planification doit etre optimiser..Quand on choisit le nom dans la liste deroulante en tapant le nom ca ne doit plus faire de fehler..en ecrivant ca doit proposer le nom correspondant dans la liste deroulante.. ..tu dois pouvoir corriger tout..et programmer tout pour le confort de la planification...et meme le plannung assistenz doit etre verbessern et optimiser...tout doit pouvoir etre expliquer au einsatzleiter et meme le systeme e fonction de son style doit pouvoir lui faire des propositions
-et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfrid, CEO)
+et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Proprietaire, CEO)
 
 [→ (241) LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET
    ALS », PLUSIEURS PLANIFICATEURS SANS COLLISION, LE CONFORT ET
@@ -5580,7 +5580,7 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    le plafond les a coupés (Z2, Z3, D2, D4, L1, puis les intégrations),
    avec ces quatre missions en plus.]
 
-« oui abgerechnet vide = wie gemeldet, continue » (29.09.2026, Wilfrid, CEO)
+« oui abgerechnet vide = wie gemeldet, continue » (29.09.2026, Proprietaire, CEO)
 
 [→ (242) « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la
    convention de la maison pour la clause 241 ① : la personne effective
@@ -5590,10 +5590,10 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    celui des deux noms différents : la cloche quitte le gemeldet pour aller
    à l'abgerechnet.]
 
-« le bouton doit safficher our tout le monde. » (29.09.2026, Wilfrid, CEO)
+« le bouton doit safficher our tout le monde. » (29.09.2026, Proprietaire, CEO)
 
 [→ (243) LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. Réponse de
-   Wilfrid à la question des droits : sur la Checkliste de la phase C, le
+   Proprietaire à la question des droits : sur la Checkliste de la phase C, le
    bouton « Akte anlegen und Entwurf erzeugen » ne s'affichait que pour les
    profils qui écrivent à la fois les documents (« dateien ») et les projets
    (« projekte »), soit master, chefin et teamleiter. Il s'affiche désormais
@@ -5603,7 +5603,7 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    un profil comme de tout autre domaine. Écrire le registre entier des AKTE
    reste l'affaire de « projekte ».]
 
-« fait le cablage » (29.09.2026, Wilfrid, CEO)
+« fait le cablage » (29.09.2026, Proprietaire, CEO)
 
 [→ (244) LE DÉPÔT DU BROUILLON DE LA CHECKLISTE AU BAUSTELLEN-POSTFACH EST
    BRANCHÉ. Le second geste de la Checkliste (« Entwurf in das
@@ -5615,7 +5615,7 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    n'a changé, rien n'est écrit et l'écran le dit. Le geste appartient à qui
    écrit les documents (« dateien »).]
 
-« les noms des mitarbeiter pour tout les template ( leistungsnachweise , checkliste , baustellenkontrole ) se prend dans le spalte abgerechnet als » (29.09.2026, Wilfrid, CEO)
+« les noms des mitarbeiter pour tout les template ( leistungsnachweise , checkliste , baustellenkontrole ) se prend dans le spalte abgerechnet als » (29.09.2026, Proprietaire, CEO)
 
 [→ (245) LE NOM DU MITARBEITER SUR TOUS LES GABARITS VIENT DE LA COLONNE
    « ABGERECHNET ALS ». Leistungsnachweis, Checkliste et Baustellenkontrolle
@@ -5626,7 +5626,7 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    la cloche (clause 241 ①) : une seule fonction de personne effective pour
    tous les documents.]
 
-« deja le checkliste ne se fait que sur unchantier qui a un A-nummer unique...puisque c est le meme baustelle qui peut aller sur un ou plusieurs jours..rappel toi tjrs un chekliste par baustelle dans son einsatzzeitraum. si le auftrag est de josan tu remplis le A) Von Josan Gmbh zu erledige...si le auftrag est d une fremdfirma c est le B... le soll doit tjrs etre übernemmen du wochenplan. le materiel et le personnel planifier c est lui qui est mi en exergue . Dans le panel schichtdetail , on doit pouvoir entrer le betra et le Sipla du baustelle. et la le checkliste pourra l übernehnem. le nom du mitarbeiter qui est mis la dedans c est le mitarbeiter qui est dans le spalte abgerechnet als. il en est de meme pour les leistungsnachweis..le nom qui doit etre dans les leistungsnachweis c est tjrs celui du spalte abgerechnet als » (29.09.2026, Wilfrid, CEO)
+« deja le checkliste ne se fait que sur unchantier qui a un A-nummer unique...puisque c est le meme baustelle qui peut aller sur un ou plusieurs jours..rappel toi tjrs un chekliste par baustelle dans son einsatzzeitraum. si le auftrag est de josan tu remplis le A) Von Josan Gmbh zu erledige...si le auftrag est d une fremdfirma c est le B... le soll doit tjrs etre übernemmen du wochenplan. le materiel et le personnel planifier c est lui qui est mi en exergue . Dans le panel schichtdetail , on doit pouvoir entrer le betra et le Sipla du baustelle. et la le checkliste pourra l übernehnem. le nom du mitarbeiter qui est mis la dedans c est le mitarbeiter qui est dans le spalte abgerechnet als. il en est de meme pour les leistungsnachweis..le nom qui doit etre dans les leistungsnachweis c est tjrs celui du spalte abgerechnet als » (29.09.2026, Proprietaire, CEO)
 
 [→ (246) UNE CHECKLISTE PAR A-NUMMER, SUR TOUS SES JOURS, ET LA SECTION DU
    PROPRIÉTAIRE DE L'AUFTRAG. ① La Baustellen-Checkliste ne s'établit que
@@ -5647,7 +5647,7 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    Checkliste, comme sur les Leistungsnachweise, est toujours celui de la
    colonne « abgerechnet als » (clause 245).]
 
-« le betra doit tjrs ce prendre dans schicht detail » (29.09.2026, Wilfrid, CEO)
+« le betra doit tjrs ce prendre dans schicht detail » (29.09.2026, Proprietaire, CEO)
 
 [→ (247) LA BETRA SE PREND TOUJOURS DANS LE SCHICHT-DETAIL. Le
    Schicht-Detail porte un champ « Betra » dans sa section « Art der
@@ -5659,7 +5659,7 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    traverse la sauvegarde de la semaine et le réimport de la Dispo sans se
    perdre.]
 
-« tout les documnts , leistungsnachweis qui sont vorbereitet par l app , checkliste , baustelle kontrole doivent pouvoir etre tellecharger par pdf..ou envoyer par whassap ou par app aux concernées » (29.09.2026, Wilfrid, CEO)
+« tout les documnts , leistungsnachweis qui sont vorbereitet par l app , checkliste , baustelle kontrole doivent pouvoir etre tellecharger par pdf..ou envoyer par whassap ou par app aux concernées » (29.09.2026, Proprietaire, CEO)
 
 [→ (248) TOUT DOCUMENT PRÉPARÉ PAR L'APP SORT : TÉLÉCHARGÉ EN PDF, IMPRIMÉ,
    PARTAGÉ PAR WHATSAPP OU ENVOYÉ DANS L'APP AUX CONCERNÉS. Leistungsnachweis,
@@ -5677,9 +5677,9 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    possibles. Un envoi réussi marque le document « gesendet », avec les
    noms.]
 
-« quand on veut ecrire un nom au spalte abgerechnet als ca met directement l erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca propose le dit nom sur sa liste deroulante.. » (29.09.2026, Wilfrid, CEO, capture du Wochenplan KW 40 : cinq refus « f / r / a / r / r kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » pendant la frappe)
+« quand on veut ecrire un nom au spalte abgerechnet als ca met directement l erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca propose le dit nom sur sa liste deroulante.. » (29.09.2026, Proprietaire, CEO, capture du Wochenplan KW 40 : cinq refus « f / r / a / r / r kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » pendant la frappe)
 
-« et il ya bcp derreur de ce genre dans le planning et dans tout l app..ces erreurs doivent etre toutes corriger » (29.09.2026, Wilfrid, CEO)
+« et il ya bcp derreur de ce genre dans le planning et dans tout l app..ces erreurs doivent etre toutes corriger » (29.09.2026, Proprietaire, CEO)
 
 [→ (249) AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP.
    Un champ qui reçoit un texte en cours de frappe garde le texte, propose
@@ -5692,7 +5692,7 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    matériel, unités, montants, dates, numéros) : relevé exhaustif, correction
    de chaque cas, banc qui interdit le retour du défaut.]
 
-« 1 oui, 2 oui, 6 oui, 7 oui, 8 oui , 3 texte libre..on va l ecrire pendant la planification  4.BED = Bedienner 5) tout le monde » (29.09.2026, Wilfrid, CEO, en réponse à la liste numérotée de l'assistant)
+« 1 oui, 2 oui, 6 oui, 7 oui, 8 oui , 3 texte libre..on va l ecrire pendant la planification  4.BED = Bedienner 5) tout le monde » (29.09.2026, Proprietaire, CEO, en réponse à la liste numérotée de l'assistant)
 
 [→ (250) LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente
    (documents de sortie de C1, table zeitbefunde de Z1) s'appliquent sur le
@@ -5709,7 +5709,7 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    bâti sur la version en ligne du matin se déploie ; la tête de v2-socle
    attend.]
 
-« oui pour tous les profils, continue » (30.09.2026, Wilfrid, CEO, à la question : l'envoi d'un document dans l'app, « In der App senden », suit-il le droit « dateien » ou est-il ouvert à tous les profils comme « Akte anlegen » ?)
+« oui pour tous les profils, continue » (30.09.2026, Proprietaire, CEO, à la question : l'envoi d'un document dans l'app, « In der App senden », suit-il le droit « dateien » ou est-il ouvert à tous les profils comme « Akte anlegen » ?)
 
 [→ (251) « IN DER APP SENDEN » EST OUVERT À TOUS LES PROFILS. L'envoi d'un
    document préparé par l'app (clause 248) aux concernés par la cloche est
@@ -5720,7 +5720,7 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    porte dokumentAblage.versenden sous ce seul domaine, darfSenden pour tous
    dans la branche DOKUMENT, bancs de la matrice et du 248 à jour.]
 
-« oui ouvre l'envoi à tout le monde » (30.09.2026, Wilfrid, CEO, à la question posée dans la fenêtre de la Checkliste : l'envoi d'un document dans l'app doit-il être ouvert à tous ceux qui voient le document ?)
+« oui ouvre l'envoi à tout le monde » (30.09.2026, Proprietaire, CEO, à la question posée dans la fenêtre de la Checkliste : l'envoi d'un document dans l'app doit-il être ouvert à tous ceux qui voient le document ?)
 
 [→ (252) L'ENVOI EST OUVERT À TOUT LE MONDE, SOUS TOUTES SES FORMES.
    Confirmation directe de la clause 251 : l'envoi d'un document préparé par
@@ -5734,26 +5734,26 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    l'app une pièce que l'app n'a pas vue partir, reste un changement d'état à
    la main, sous « dateien ».]
 
-« on peut unterschreiben sur l app egalement nor? » (30.09.2026 07h08, Wilfrid, CEO, dans la fenêtre de la Checkliste)
+« on peut unterschreiben sur l app egalement nor? » (30.09.2026 07h08, Proprietaire, CEO, dans la fenêtre de la Checkliste)
 
-« la liste du materiel varie..elle n est pas fixe..il s agit du materiel qui a ete planifier pour le chantier » (30.09.2026 07h10, Wilfrid, CEO)
+« la liste du materiel varie..elle n est pas fixe..il s agit du materiel qui a ete planifier pour le chantier » (30.09.2026 07h10, Proprietaire, CEO)
 
-« le personnel c est le personnel qui travaillesur ce bustelle pendant le einsatzzeitraum » (30.09.2026 07h11, Wilfrid, CEO)
+« le personnel c est le personnel qui travaillesur ce bustelle pendant le einsatzzeitraum » (30.09.2026 07h11, Proprietaire, CEO)
 
 « Betra
-Keine Betra im Schicht-Detail hinterlegt — sie wird dort bei einer Schicht dieser A-Nummer eingetragen. je t ai dit que on doit pouvoir eintragen le betra dans le panel schichtsdetail. et  c est ce betra qui ressort ici » (30.09.2026 07h12, Wilfrid, CEO, en citant la liste « zu ergänzen » de la Checkliste)
+Keine Betra im Schicht-Detail hinterlegt — sie wird dort bei einer Schicht dieser A-Nummer eingetragen. je t ai dit que on doit pouvoir eintragen le betra dans le panel schichtsdetail. et  c est ce betra qui ressort ici » (30.09.2026 07h12, Proprietaire, CEO, en citant la liste « zu ergänzen » de la Checkliste)
 
-« le sipla  c est pareil..il doit pouvoir etre eingetragen dans le panel schicht detail » (30.09.2026 07h12, Wilfrid, CEO)
+« le sipla  c est pareil..il doit pouvoir etre eingetragen dans le panel schicht detail » (30.09.2026 07h12, Proprietaire, CEO)
 
-« les sollwert sont les numero (nombre de materiel plannifier) » (30.09.2026 07h13, Wilfrid, CEO)
+« les sollwert sont les numero (nombre de materiel plannifier) » (30.09.2026 07h13, Proprietaire, CEO)
 
-« le eigentum du maßnahme se lit egalement dans le panel du baustelle (wochenplannung) ..sur chaque baustelle on doit pouvoir dire si c est de josan ou si c est d une fremdfirma...tu prend tout ces infos la bas » (30.09.2026 07h14, Wilfrid, CEO)
+« le eigentum du maßnahme se lit egalement dans le panel du baustelle (wochenplannung) ..sur chaque baustelle on doit pouvoir dire si c est de josan ou si c est d une fremdfirma...tu prend tout ces infos la bas » (30.09.2026 07h14, Proprietaire, CEO)
 
 [→ (254) LA CHECKLISTE PREND TOUT DU PLAN, ET LE BAUSTELLENKASTEN DIT À QUI
    EST L'AUFTRAG. ① Signer dans l'app est une QUESTION, pas un ordre. L'app
    ne signe pas et ne coche aucune case (clause 223) ; une signature tracée,
    horodatée, par la personne connectée, serait une fonction neuve. Elle est
-   posée à Wilfrid (quels documents, quels signataires) ; en attendant, rien
+   posée à Proprietaire (quels documents, quels signataires) ; en attendant, rien
    n'est signé ni coché à la place de quelqu'un. ② et ⑥ Le matériel de la
    Checkliste n'a plus de lignes imprimées d'avance : A.4 et B.4 portent une
    ligne par article planifié pour la A-Nummer sur son Einsatzzeitraum, sous
@@ -5774,7 +5774,7 @@ Keine Betra im Schicht-Detail hinterlegt — sie wird dort bei einer Schicht die
    il tranche, sinon le Kasten parle ; deux jours qui se contredisent restent
    « gemischt ». La Checkliste choisit sa section, A ou B, par ce résultat.]
 
-« on doit juste senden au sakra du schicht ou a qui de droit..comme pour les leistungsnachweis » (30.09.2026 07h27, Wilfrid, CEO, dans la fenêtre de la Checkliste, sur la liste « Senden an » d'un document)
+« on doit juste senden au sakra du schicht ou a qui de droit..comme pour les leistungsnachweis » (30.09.2026 07h27, Proprietaire, CEO, dans la fenêtre de la Checkliste, sur la liste « Senden an » d'un document)
 
 [→ (255) UN DOCUMENT PART AU SAKRA DE LA SCHICHT, OU À QUI DE DROIT, COMME
    LE LEISTUNGSNACHWEIS. La liste « Senden an » proposait toute l'équipe du
@@ -5789,7 +5789,7 @@ Keine Betra im Schicht-Detail hinterlegt — sie wird dort bei einer Schicht die
    même fonction.]
 
 « PERSONAL-ANLAGE
-doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronologik.. » (30.09.2026 07h30, Wilfrid, CEO, dans la fenêtre de la Checkliste)
+doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronologik.. » (30.09.2026 07h30, Proprietaire, CEO, dans la fenêtre de la Checkliste)
 
 [→ (256) L'ANNEXE PERSONAL SE LIT DANS L'ORDRE DU TEMPS. Elle porte les
    personnes qui ont travaillé sur les Schichten de la Checkliste, sous le
@@ -5798,7 +5798,7 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    chantier a vu arriver ses gens. Elle se rangeait par nom. Une ligne garde
    ses intervalles de dates compressés, comme les fiches réelles.]
 
-« pour le type des leistungsnachweis .. quand c est infrago c est infrago leistungsnachweis , quand c est fwd c est fwd leistungsnachweis....quand c est fsg c est fasg leistungsnachweis.. pour le reste on doit pouvoir choisir entre 3 pour l instant » (30.09.2026, 07h54, Wilfrid, CEO, dans la fenêtre voisine, qui m'a transmis ses mots ; « synchronise toi avec l autre fenetre..parcek c est son travail »)
+« pour le type des leistungsnachweis .. quand c est infrago c est infrago leistungsnachweis , quand c est fwd c est fwd leistungsnachweis....quand c est fsg c est fasg leistungsnachweis.. pour le reste on doit pouvoir choisir entre 3 pour l instant » (30.09.2026, 07h54, Proprietaire, CEO, dans la fenêtre voisine, qui m'a transmis ses mots ; « synchronise toi avec l autre fenetre..parcek c est son travail »)
 
 [→ (257) LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT
    PARMI LES TROIS. Un chantier InfraGO produit le Leistungsnachweis InfraGO,
@@ -5809,9 +5809,9 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    « manuell » à choisir. Le nom du Kunde décide donc du gabarit, ce qui
    remplace la règle inverse écrite dans kunden.js.]
 
-« ca doi etre pouvoir visible avant de tellecharger » « en pdf » (30.09.2026, 07h54 et 07h55, Wilfrid, CEO, même fenêtre)
+« ca doi etre pouvoir visible avant de tellecharger » « en pdf » (30.09.2026, 07h54 et 07h55, Proprietaire, CEO, même fenêtre)
 
-« oui les lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et tellechrgeable en pdf » (30.09.2026, 07h56, Wilfrid, CEO, même fenêtre, en précision de ce qui précède)
+« oui les lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et tellechrgeable en pdf » (30.09.2026, 07h56, Proprietaire, CEO, même fenêtre, en précision de ce qui précède)
 
 [→ (258) TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE
    TÉLÉCHARGÉ. Leistungsnachweis, Checkliste, Baustellenkontrolle : un aperçu
@@ -5820,7 +5820,7 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    HTML ne suffit pas. Précision de 07h56 : une LNW-Vorbereitung déposée
    s'OUVRE dans l'app (en PDF) et se télécharge en PDF.]
 
-« oui mais les noms ne sont pas encore classé..il va falloir une liste de tout les mitarbeiter classée avec leur fonction..c est pas encore le cas » (30.09.2026, Wilfrid, CEO, en réponse à la question : la liste déroulante de la cellule doit-elle ne proposer que les noms qualifiés pour la fonction de la ligne, les autres visibles mais marqués ?)
+« oui mais les noms ne sont pas encore classé..il va falloir une liste de tout les mitarbeiter classée avec leur fonction..c est pas encore le cas » (30.09.2026, Proprietaire, CEO, en réponse à la question : la liste déroulante de la cellule doit-elle ne proposer que les noms qualifiés pour la fonction de la ligne, les autres visibles mais marqués ?)
 
 [→ (259) UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA
    LISTE DÉROULANTE FILTRE PAR LA FONCTION. Deux temps. ① La maison n'a pas
@@ -5834,9 +5834,9 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    les autres restent visibles mais marqués (clause 372, confirmée par le
    « oui »).]
 
-« Oui, tous (Recommandé) » (30.09.2026 08h44, Wilfrid, CEO, choix parmi trois à la question posée dans la fenêtre de la Checkliste : « Tu demandais « on peut unterschreiben sur l app egalement nor? ». Aujourd'hui l'app ne signe rien : elle prépare le document, on le signe sur papier, puis on dépose la pièce signée. Veux-tu que les signataires signent directement dans l'app ? La signature serait tracée au doigt ou à la souris, datée, par la personne connectée elle-même, et la version signée serait figée. » ; l'option choisie disait : « Checkliste, Kontrolle et LNW. Einsatzleitung, SA, Lagerist et Sakra signent chacun depuis leur compte. Le client peut signer sur l'appareil du Sakra ; le papier et la pièce de retour restent possibles. »)
+« Oui, tous (Recommandé) » (30.09.2026 08h44, Proprietaire, CEO, choix parmi trois à la question posée dans la fenêtre de la Checkliste : « Tu demandais « on peut unterschreiben sur l app egalement nor? ». Aujourd'hui l'app ne signe rien : elle prépare le document, on le signe sur papier, puis on dépose la pièce signée. Veux-tu que les signataires signent directement dans l'app ? La signature serait tracée au doigt ou à la souris, datée, par la personne connectée elle-même, et la version signée serait figée. » ; l'option choisie disait : « Checkliste, Kontrolle et LNW. Einsatzleitung, SA, Lagerist et Sakra signent chacun depuis leur compte. Le client peut signer sur l'appareil du Sakra ; le papier et la pièce de retour restent possibles. »)
 
-« mais on doit aussi pouvoir signer sur la version papier » (30.09.2026 08h45, Wilfrid, CEO, même fenêtre)
+« mais on doit aussi pouvoir signer sur la version papier » (30.09.2026 08h45, Proprietaire, CEO, même fenêtre)
 
 [→ (260) ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à
    la remarque ① de la clause 254. La Baustellen-Checkliste, la
@@ -5849,19 +5849,19 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    signée, se signe à la main, et la pièce signée se dépose en retour. Rien
    n'est jamais signé à la place de quelqu'un : ni nom, ni date, ni trait.]
 
-« pause et commit la sauvegarde finaleent on ne va pas annuler  l abonnement demain a supbase..ca va continuer » « on continuera la sauvegarde pluttard » « n anulle pas la sauvegarde..pause la » (30.09.2026, 09h00, Wilfrid, CEO)
+« pause et commit la sauvegarde finaleent on ne va pas annuler  l abonnement demain a supbase..ca va continuer » « on continuera la sauvegarde pluttard » « n anulle pas la sauvegarde..pause la » (30.09.2026, 09h00, Proprietaire, CEO)
 
 [→ (261) L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE,
    PAS ANNULÉE ; LE TRAVAIL EST MIS EN PAUSE ET TOUT EST COMMITÉ. Trois
    décisions. ① L'annulation Supabase prévue au 01.10 n'a plus lieu :
    l'abonnement continue, la clause 250 (2) tombe sur ce point. ② La
    sauvegarde complète des deux mondes n'est pas annulée : elle est en pause
-   et se fera plus tard, sur le mot de Wilfrid ; le minuteur du 30.09 au soir
+   et se fera plus tard, sur le mot de Proprietaire ; le minuteur du 30.09 au soir
    est retiré, la tâche reste notée. ③ L'assistant met son travail en pause :
    tout ce qui est fait est commité et poussé ; les agents déjà lancés
    terminent leur course, rien de neuf ne part avant le mot « continue ».]
 
-« le statut des materiel est ce dans le schicht detail? ( abbau , aufbau ,vorhalten)  usw... la precision du statut  c est pour les FA( Feste absperrung) , ATWS,  sh2 Scheiben , Lf signae , EL6 , TD( Technische Detektion) ..du coup  dans le pannel du wochen plannung lorsqu on programme ces materiaux on doit pouvoir mettre le statut du materiel et cela doit ressortir dans les LN » (30.09.2026, 10h50, Wilfrid, CEO)
+« le statut des materiel est ce dans le schicht detail? ( abbau , aufbau ,vorhalten)  usw... la precision du statut  c est pour les FA( Feste absperrung) , ATWS,  sh2 Scheiben , Lf signae , EL6 , TD( Technische Detektion) ..du coup  dans le pannel du wochen plannung lorsqu on programme ces materiaux on doit pouvoir mettre le statut du materiel et cela doit ressortir dans les LN » (30.09.2026, 10h50, Proprietaire, CEO)
 
 [→ (262) LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET
    RESSORT DANS LE LEISTUNGSNACHWEIS. Quand l'Einsatzleiter programme dans le
@@ -5875,7 +5875,7 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    Sakra (clauses 238 et 239), et la Checkliste et la Kontrolle lisent le
    même statut.]
 
-« on va egalement faire un  update par rapport au LN-vorbereitung. on veut egalement pouvoir appreter la signature digitale du Leistungsnachweis par le bauüberwacher sur l application.  donc apres le leistungsnachweis soit vorbeireiten dans l application , le Leistungsnachweismanager avant l envoie au Sakra ( ou a qui de droit ) peut le modifier manuellement ou l ajuster selon la realite sur le terrain. une fois que tout est fait selon sa modification il envoie au sakra ou a qui de droit qui peut le recevoir dans son profil ( dans l app) ou via wiassap. . Le Sakra ou ceux qui recoivent le leistungsnachweis doivent pouvoir signer le leistungsnachweis . le bauüberwacher doit pouvoir signer au nr 12 ( quelquen soit le type de LN infrago , FWD ou Fsg).  donc tu dois rendre cette partie du LN signable de l app. Le sakra ne signe que sur le LN de infrago. La ou il doit signer je l upload ( l endroit ou il doit signer dans le LN infrago.  pour les 2 autres type le Sakra ne signe pas... donc au numero 12 de chaque type de LN et ce que je te t ai envoyer de infrago ca doit etre signable. signable dans le panel de celui qui recoit le leistungsnachweis vorbereitet ( sakra usw). une fois que leleistungsnachweis a ete vorbereitet par l app..le leistungsnachweis manager peut modifier manuellement toutes les infos..ensuite le Ln conforme doit etre envoyer au sakra ou a kide droit via l app et via whassap..le Leistungsnachweis vorbereitet conforme doit egalement etre tellecharger... une fois que le sakra ou celui qui doit recevoir  ..le Leistungsnachweis conforme..il doit pouvoir via l app le fairesigner par le bauüberwacher au point 12..et s il s agit de infrago le sakra ou celui qui recoit doit signer lui meme a l endroit indiquer..Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et egalement renvoyer par pdf au leistungsnachweis manager... ... c est ici le LN digital..tout les ln ne se feront pas signer digitalement mais c est une alternative qui doit etre possible..parcek tout les bauüberwacher n accepte ps la signature digital » (30.09.2026, vers 17h40, Wilfrid, CEO, avec une capture de la zone « Sachlich richtig durch SAKRA : Datum, Unterschrift : Josan GmbH, Firma und Name des SAKRA in Blockschrift » du LN InfraGO, gardée sous docs/AUTOPILOT/PHASE-L/LN-infrago-zone-sakra-30-09.png)
+« on va egalement faire un  update par rapport au LN-vorbereitung. on veut egalement pouvoir appreter la signature digitale du Leistungsnachweis par le bauüberwacher sur l application.  donc apres le leistungsnachweis soit vorbeireiten dans l application , le Leistungsnachweismanager avant l envoie au Sakra ( ou a qui de droit ) peut le modifier manuellement ou l ajuster selon la realite sur le terrain. une fois que tout est fait selon sa modification il envoie au sakra ou a qui de droit qui peut le recevoir dans son profil ( dans l app) ou via wiassap. . Le Sakra ou ceux qui recoivent le leistungsnachweis doivent pouvoir signer le leistungsnachweis . le bauüberwacher doit pouvoir signer au nr 12 ( quelquen soit le type de LN infrago , FWD ou Fsg).  donc tu dois rendre cette partie du LN signable de l app. Le sakra ne signe que sur le LN de infrago. La ou il doit signer je l upload ( l endroit ou il doit signer dans le LN infrago.  pour les 2 autres type le Sakra ne signe pas... donc au numero 12 de chaque type de LN et ce que je te t ai envoyer de infrago ca doit etre signable. signable dans le panel de celui qui recoit le leistungsnachweis vorbereitet ( sakra usw). une fois que leleistungsnachweis a ete vorbereitet par l app..le leistungsnachweis manager peut modifier manuellement toutes les infos..ensuite le Ln conforme doit etre envoyer au sakra ou a kide droit via l app et via whassap..le Leistungsnachweis vorbereitet conforme doit egalement etre tellecharger... une fois que le sakra ou celui qui doit recevoir  ..le Leistungsnachweis conforme..il doit pouvoir via l app le fairesigner par le bauüberwacher au point 12..et s il s agit de infrago le sakra ou celui qui recoit doit signer lui meme a l endroit indiquer..Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et egalement renvoyer par pdf au leistungsnachweis manager... ... c est ici le LN digital..tout les ln ne se feront pas signer digitalement mais c est une alternative qui doit etre possible..parcek tout les bauüberwacher n accepte ps la signature digital » (30.09.2026, vers 17h40, Proprietaire, CEO, avec une capture de la zone « Sachlich richtig durch SAKRA : Datum, Unterschrift : Josan GmbH, Firma und Name des SAKRA in Blockschrift » du LN InfraGO, gardée sous docs/AUTOPILOT/PHASE-L/LN-infrago-zone-sakra-30-09.png)
 
 « lance les agent et programme cela » « programme egalement ce qui te reste a faire pour tout programmerles updates » (30.09.2026, même message)
 
@@ -5898,7 +5898,7 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    parce que tous les Bauüberwacher n'acceptent pas la signature digitale ;
    le papier reste (clause 260).]
 
-« le Einsaztleiter doit avoir acces a tout ce qui concerne le material » (30.09.2026, vers 17h55, Wilfrid, CEO, en réponse à la question : l'Einsatzleiter reçoit-il la vue Material, ou la notification du Verbrauch va-t-elle à la Materialverwaltung ?)
+« le Einsaztleiter doit avoir acces a tout ce qui concerne le material » (30.09.2026, vers 17h55, Proprietaire, CEO, en réponse à la question : l'Einsatzleiter reçoit-il la vue Material, ou la notification du Verbrauch va-t-elle à la Materialverwaltung ?)
 
 [→ (264) L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes
    les vues du matériel (Material, Material-QR, la Material-Lage et le
@@ -5906,7 +5906,7 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    les notifications du matériel qui lui sont adressées s'ouvrent donc chez
    lui. Les notifications de F1 gardent leur destinataire.]
 
-« tout ce qui a deja ete fait doit etre deployer en production » « tout doit etre dans le stagin et en production » « tout ce qui a deja ete fait jusquici qui est vert doit etre deployer en production et dans le stain » « staging » (30.09.2026, vers 17h55, Wilfrid, CEO)
+« tout ce qui a deja ete fait doit etre deployer en production » « tout doit etre dans le stagin et en production » « tout ce qui a deja ete fait jusquici qui est vert doit etre deployer en production et dans le stain » « staging » (30.09.2026, vers 17h55, Proprietaire, CEO)
 
 [→ (265) TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION,
    MAINTENANT. La tête de v2-socle, chaîne verte (bancs, build, Gate Sweep),
@@ -5914,7 +5914,7 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    premium avant tout déploiement) est levée par cette décision. Ce qui
    n'est pas vert ne part pas.]
 
-« les lnachweissignerdigitalement ou sur papier form et upload et envoyer au ln manAGERdoivent pouvoir etre ranger ds l app par kalenderwoche...donc il faut creer une sorte de leistungsnachweis postfach » « qui sera naturellement lier au baustelle postfach » « donc sort un concept pour ce nouveau module » « non pas seulement par kalenderwoche..le sortierung pourra se faire pro tag , pro woche , pro monat ou pro jahr » « et cadoit etre completemnt lier au baustellepostfach...si le zuordnung  est fait ds l un des 2 module..le sortierung se fait automatiquement dans lautre » (30.09.2026, entre 19h25 et 19h45, Wilfrid, CEO)
+« les lnachweissignerdigitalement ou sur papier form et upload et envoyer au ln manAGERdoivent pouvoir etre ranger ds l app par kalenderwoche...donc il faut creer une sorte de leistungsnachweis postfach » « qui sera naturellement lier au baustelle postfach » « donc sort un concept pour ce nouveau module » « non pas seulement par kalenderwoche..le sortierung pourra se faire pro tag , pro woche , pro monat ou pro jahr » « et cadoit etre completemnt lier au baustellepostfach...si le zuordnung  est fait ds l un des 2 module..le sortierung se fait automatiquement dans lautre » (30.09.2026, entre 19h25 et 19h45, Proprietaire, CEO)
 
 [→ (266) UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU
    ANNÉE, COMPLÈTEMENT LIÉ AU BAUSTELLEN-POSTFACH — SUR CONCEPT. Les
@@ -5929,10 +5929,10 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    COMPLÈTEMENT lié au Baustellen-Postfach : une seule source ; si la
    Zuordnung (à quel chantier, à quelle période) est faite dans l'un des deux
    modules, le rangement se fait automatiquement dans l'autre, sans double
-   saisie. Wilfrid demande un CONCEPT pour ce nouveau module avant sa
+   saisie. Proprietaire demande un CONCEPT pour ce nouveau module avant sa
    construction (docs/KONZEPT-LEISTUNGSNACHWEIS-POSTFACH-2026-09-30.md).]
 
-« optimise egalement le datacenter de l app .. qui est la source de tout les document de tout les abteilung..chaque autre abteilung n ont plus a faire des copie particulier mais pointe juste leur zeiger dans le document sur le datencenter ....le data center doit etre mieux programmer , mieux optimiser , moderniser , tres tres intelligent » (30.09.2026, vers 20h05, Wilfrid, CEO)
+« optimise egalement le datacenter de l app .. qui est la source de tout les document de tout les abteilung..chaque autre abteilung n ont plus a faire des copie particulier mais pointe juste leur zeiger dans le document sur le datencenter ....le data center doit etre mieux programmer , mieux optimiser , moderniser , tres tres intelligent » (30.09.2026, vers 20h05, Proprietaire, CEO)
 
 [→ (267) LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES
    LES ABTEILUNGEN, ET IL DEVIENT INTELLIGENT. Chaque document de la maison
@@ -5948,7 +5948,7 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    lui-même. Concept à écrire, avec le Leistungsnachweis-Postfach (266), qui
    en est une vue.]
 
-« l app entiere doit etre rendu smart..l app doit mitdenken avec l usager..relechir en profondeur sur toutes les problematiques , assister l usager dans tout les domma domaines...le mindset de l app doit etre verbessern , rendu plus smart..ca ne doit pas seulement etre une app qui reagit a cequi est defini mais une app qui sur la base de ce qui est la peut prevoir , reflechir , mitdenken , proposer les solutions de facon proactive , prevenir , reflechir,,,oriente l application dans ce sens » « l application doit etre orienter smart » (30.09.2026, vers 20h05 et 20h10, Wilfrid, CEO)
+« l app entiere doit etre rendu smart..l app doit mitdenken avec l usager..relechir en profondeur sur toutes les problematiques , assister l usager dans tout les domma domaines...le mindset de l app doit etre verbessern , rendu plus smart..ca ne doit pas seulement etre une app qui reagit a cequi est defini mais une app qui sur la base de ce qui est la peut prevoir , reflechir , mitdenken , proposer les solutions de facon proactive , prevenir , reflechir,,,oriente l application dans ce sens » « l application doit etre orienter smart » (30.09.2026, vers 20h05 et 20h10, Proprietaire, CEO)
 
 [→ (268) L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC
    L'USAGER. Ce n'est plus seulement une app qui réagit à ce qui est défini :
@@ -5963,7 +5963,7 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    qui ne change pas : elle propose et prévient, l'humain décide, rien n'est
    inventé.]
 
-« voici ce a quoi il faut achten pour le module unterkunft ..le module unterkunft doit etre egalement lier au carburant....voici les anforderungen de la chefin.. » (30.09.2026, au soir, Wilfrid, CEO, transmettant le message de la Chefin, cité ci-dessous tel quel) « bearbeiten bien ca avec opus 5.5 » (même soir, Wilfrid)
+« voici ce a quoi il faut achten pour le module unterkunft ..le module unterkunft doit etre egalement lier au carburant....voici les anforderungen de la chefin.. » (30.09.2026, au soir, Proprietaire, CEO, transmettant le message de la Chefin, cité ci-dessous tel quel) « bearbeiten bien ca avec opus 5.5 » (même soir, Proprietaire)
 
 « Bonsoir à tout le monde,
 
@@ -5999,7 +5999,7 @@ Ce n’est pas bénéfique pour la société, et ce n’est pas bon non plus pou
 
 Et cette réflexion-là, quelqu’un d’autre doit aussi pouvoir la faire. Ce n’est pas toujours à moi de devoir regarder ce genre de choses.
 
-Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses. » (la Chefin, message transmis par Wilfrid le 30.09.2026)
+Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses. » (la Chefin, message transmis par Proprietaire le 30.09.2026)
 
 [→ (269) LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE
    TANKGELD D'UN TRAJET QUOTIDIEN, ON COMPARE AVEC UNE UNTERKUNFT SUR PLACE.
@@ -6024,7 +6024,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    de la maison reste : l'app calcule, signale et propose, rien n'est inventé,
    l'humain décide et son choix se trace.]
 
-« 1. selon ton vorschlag  2. selon ton vorschlag , 3.selon ton vorschlag . 4. teamleiter , geschaftführen , administrateur » (30.09.2026, au soir, Wilfrid, CEO, répondant aux quatre points que la revue premium du 30.09 lui laissait : les onglets des Leistungsnachweise sur cinq lignes à 375 px ; le champ de fichier natif du Bericht-Leser ; les libellés coupés de la barre mobile ; qui donne la libération QM du modèle de Kontrolle, et où l'enregistrer dans l'app)
+« 1. selon ton vorschlag  2. selon ton vorschlag , 3.selon ton vorschlag . 4. teamleiter , geschaftführen , administrateur » (30.09.2026, au soir, Proprietaire, CEO, répondant aux quatre points que la revue premium du 30.09 lui laissait : les onglets des Leistungsnachweise sur cinq lignes à 375 px ; le champ de fichier natif du Bericht-Leser ; les libellés coupés de la barre mobile ; qui donne la libération QM du modèle de Kontrolle, et où l'enregistrer dans l'app)
 
 [→ (270) LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois
    premiers points, la revue n'avait écrit que le constat : la proposition
@@ -6055,7 +6055,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    première pièce du processus « Freigabe » du registre QM que le concept DB
    nomme (R11 et R14).]
 
-« ajoute a mon concept le 4. et le 5..et execute le » (30.09.2026, au soir, Wilfrid, CEO, en réponse aux cinq améliorations proposées pour le concept Unterkunft et Tankgeld, docs/KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md) « les agnet sont tomber acouse de lalimite du nutzung par de ram.j ai tt fermer .va y » (même soir, Wilfrid)
+« ajoute a mon concept le 4. et le 5..et execute le » (30.09.2026, au soir, Proprietaire, CEO, en réponse aux cinq améliorations proposées pour le concept Unterkunft et Tankgeld, docs/KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md) « les agnet sont tomber acouse de lalimite du nutzung par de ram.j ai tt fermer .va y » (même soir, Proprietaire)
 
 [→ (271) DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER.
    ④ LA MÉMOIRE DES BONS LOGEMENTS. Une Unterkunft déjà utilisée près d'un
@@ -6070,7 +6070,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    s'ajustent avec des faits. L'app montre l'écart ; elle ne change aucun
    seuil d'elle-même.]
 
-« ma question : le temps de trajet est-il payé comme temps de travail ? Non » (30.09.2026, au soir, Wilfrid, CEO, en réponse à la question posée sur le concept Unterkunft et Tankgeld)
+« ma question : le temps de trajet est-il payé comme temps de travail ? Non » (30.09.2026, au soir, Proprietaire, CEO, en réponse à la question posée sur le concept Unterkunft et Tankgeld)
 
 [→ (272) LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. La
    comparaison entre la route tous les jours et une Unterkunft ne compte
@@ -6080,7 +6080,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    de REPOS (clause 269 ④), pas comme un coût. L'amélioration n° 1 proposée
    le 30.09 (compter le trajet en heures payées) est donc sans objet.]
 
-« * les quatre seuils (150 €, 2 jours, 400 €, 5 jours) ; * la règle de calcul du trajet ; * bloquer ou non la publication du planning tant qu'un dossier signalé n'a pas de décision ; * le plafond par nuit ; tu trances selon ton vorschlag » (30.09.2026, au soir, Wilfrid, CEO)
+« * les quatre seuils (150 €, 2 jours, 400 €, 5 jours) ; * la règle de calcul du trajet ; * bloquer ou non la publication du planning tant qu'un dossier signalé n'a pas de décision ; * le plafond par nuit ; tu trances selon ton vorschlag » (30.09.2026, au soir, Proprietaire, CEO)
 
 [→ (273) QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON
    LA PROPOSITION. ① LES SEUILS sont confirmés : alerte dès 150 € de Tank
@@ -6099,19 +6099,19 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    la route ; une Unterkunft au-dessus de cette limite reste possible, pour
    le repos par exemple, avec un motif obligatoire.]
 
-« non avant d appliquer eles concept fait moi lire ca ici...redonne moi tout les concept que u as changer ici » ; « tout ce que u as modifier donne les moi ici » ; puis, les trois concepts modifiés une fois relus en entier dans la fenêtre : « tu sais quoi c est uniquement l version 1 de chaque md document que u vas executer..je refuse tes version 2 » (30.09.2026, vers 23h30 et 23h35, Wilfrid, CEO, après que la fenêtre a adapté en « version 2 » deux concepts écrits par une autre fenêtre : docs/KONZEPT-JOSAN-ENTREPRISE-VIVANTE-2026-09-30.md et docs/KONZEPT-SMART-MITDENKEN-CONCRET-FR-2026-09-30.md)
+« non avant d appliquer eles concept fait moi lire ca ici...redonne moi tout les concept que u as changer ici » ; « tout ce que u as modifier donne les moi ici » ; puis, les trois concepts modifiés une fois relus en entier dans la fenêtre : « tu sais quoi c est uniquement l version 1 de chaque md document que u vas executer..je refuse tes version 2 » (30.09.2026, vers 23h30 et 23h35, Proprietaire, CEO, après que la fenêtre a adapté en « version 2 » deux concepts écrits par une autre fenêtre : docs/KONZEPT-JOSAN-ENTREPRISE-VIVANTE-2026-09-30.md et docs/KONZEPT-SMART-MITDENKEN-CONCRET-FR-2026-09-30.md)
 
 [→ (274) LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept
    écrit dans une fenêtre n'est pas réécrit par une autre : la version 1 de
    chaque document de concept est celle qui s'exécute. Les deux versions 2
    sont retirées des fichiers (rétablis au texte de l'autre fenêtre, commit
    138839bd) et restent seulement lisibles dans l'historique (bbbe765c,
-   0e5a13fb). Avant d'appliquer un concept, Wilfrid le lit en entier dans la
+   0e5a13fb). Avant d'appliquer un concept, Proprietaire le lit en entier dans la
    fenêtre. Le concept smart à dix-sept dimensions n'est pas visé : ses sept
-   premières ont été gardées par Wilfrid (« je garde les 7 ») et les dix
+   premières ont été gardées par Proprietaire (« je garde les 7 ») et les dix
    suivantes ajoutées sur son ordre (« mais ajoute d autre »).]
 
-« je vais me connecter tout a l heure dans mon autre compte..et continuer le travail fait sur toutes les fenetres...donc il faut peut etre commité...tout ce qui ce fait tout les concept et les update...comit ou fait tout pour que de mon autre compteje peux tout continuer ou tu as arreter » (01.10.2026, vers 00h00, Wilfrid, CEO)
+« je vais me connecter tout a l heure dans mon autre compte..et continuer le travail fait sur toutes les fenetres...donc il faut peut etre commité...tout ce qui ce fait tout les concept et les update...comit ou fait tout pour que de mon autre compteje peux tout continuer ou tu as arreter » (01.10.2026, vers 00h00, Proprietaire, CEO)
 
 [→ (275) TOUT EST COMMITÉ ET POUSSÉ POUR LA REPRISE DEPUIS L'AUTRE COMPTE.
    La tête v2-socle, les branches des agents en vol et celles des fenêtres
@@ -6122,7 +6122,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    en ligne, ce qui attend une décision. Rien ne reste dans une mémoire de
    session que l'autre compte ne verrait pas.]
 
-« ds le dossier de reprise tout ces concept doive etre executer » (01.10.2026, vers 04h55, Wilfrid, CEO, après la liste des sept concepts donnés le 30.09 à la fenêtre 1 : LN digital et signature, Leistungsnachweis-Postfach, lettre DB du 29.09, Datencenter source unique, app smart à dix-sept dimensions, Josan entreprise vivante, les sept dimensions concret)
+« ds le dossier de reprise tout ces concept doive etre executer » (01.10.2026, vers 04h55, Proprietaire, CEO, après la liste des sept concepts donnés le 30.09 à la fenêtre 1 : LN digital et signature, Leistungsnachweis-Postfach, lettre DB du 29.09, Datencenter source unique, app smart à dix-sept dimensions, Josan entreprise vivante, les sept dimensions concret)
 
 [→ (276) TOUS LES CONCEPTS DONNÉS LE 30.09 S'EXÉCUTENT, ET LE DOSSIER DE
    REPRISE EN PORTE LE PLAN. Chacun des sept concepts (et les deux passés par
@@ -6136,17 +6136,17 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    des vagues est celui du workflow de reprise ; chaque vague fusionnée passe
    par la chaîne et se déploie (265).]
 
-« modifie biensur que je veux continuer les concepts enleve le tagesbericht » (01.10.2026, vers 05h10, Wilfrid, CEO, à propos des premiers messages à coller dans les fenêtres rouvertes : la fenêtre 5 « Profil Qualitätsmanager » et la fenêtre 6 « Tagesbericht »)
+« modifie biensur que je veux continuer les concepts enleve le tagesbericht » (01.10.2026, vers 05h10, Proprietaire, CEO, à propos des premiers messages à coller dans les fenêtres rouvertes : la fenêtre 5 « Profil Qualitätsmanager » et la fenêtre 6 « Tagesbericht »)
 
 [→ (277) LES CONCEPTS CONTINUENT, LE TAGESBERICHT EST RETIRÉ. Le concept du
    profil Qualitätsmanager se continue comme les autres (fenêtre 5 : le
    concept est mené à son terme et sa mission d'exécution est écrite ; la
-   création du profil dans la matrice reste la décision de Wilfrid, à lui
+   création du profil dans la matrice reste la décision de Proprietaire, à lui
    poser avec la matrice des droits proposée). La fenêtre « Tagesbericht »
    n'est pas rouverte : sa liste des dix-huit updates est reprise dans le
    dossier (UPDATES-18-ETAT.md), rien d'autre n'en reste à faire.]
 
-« @"C:\Users\wilfr\josan-app\docs\AUTOPILOT\REPRISE-2026-10-01\PREMIERS-MESSAGES.md" execute » (01.10.2026, vers 05h15, Wilfrid, CEO, dans une fenêtre neuve de l'autre compte, le fichier des premiers messages des fenêtres rouvertes joint à l'ordre)
+« @"C:\Users\wilfr\josan-app\docs\AUTOPILOT\REPRISE-2026-10-01\PREMIERS-MESSAGES.md" execute » (01.10.2026, vers 05h15, Proprietaire, CEO, dans une fenêtre neuve de l'autre compte, le fichier des premiers messages des fenêtres rouvertes joint à l'ordre)
 
 [→ (278) UNE SEULE FENÊTRE EXÉCUTE LES PREMIERS MESSAGES, ET C'EST CELLE DE
    L'INTÉGRATEUR. La fenêtre ouverte le 01.10 à 05h15 dans le dépôt principal
@@ -6161,10 +6161,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Kontrolle) avant de les fusionner, pose le bouton « Nachweis-Paket » de la
    fenêtre 3 par la mission S5 (un seul bouton), mène le concept du profil
    Qualitätsmanager à son terme et écrit la mission QM1 (fenêtre 5). Rien de
-   ce qui appartient à Wilfrid ne se décide : ni la création du profil dans
+   ce qui appartient à Proprietaire ne se décide : ni la création du profil dans
    roles.js, ni les droits, ni la conception, ni la production.]
 
-« ouvre les fenetres » (01.10.2026, vers 05h30, Wilfrid, CEO, à la fenêtre 1 qui venait de fusionner les deux WIP des fenêtres 2 et 4 et de lancer la chaîne)
+« ouvre les fenetres » (01.10.2026, vers 05h30, Proprietaire, CEO, à la fenêtre 1 qui venait de fusionner les deux WIP des fenêtres 2 et 4 et de lancer la chaîne)
 
 [→ (279) LES FENÊTRES VOISINES SE ROUVRENT. Les quatre fenêtres 2, 3, 4 et 5
    reprennent leur rôle, chacune dans sa session, avec son message des
@@ -6172,13 +6172,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    déjà vérifiés et fusionnés (16bcff1c), la fenêtre 3 part sur le bouton
    Nachweis-Paket et K1, la fenêtre 5 continue le concept du Qualitätsmanager.
    La fenêtre 1 ne peut pas ouvrir une session de l'application elle-même :
-   elle pose les quatre fenêtres en propositions que Wilfrid ouvre d'un clic,
+   elle pose les quatre fenêtres en propositions que Proprietaire ouvre d'un clic,
    avec leur premier message déjà écrit, et elle garde son rôle d'intégratrice
    (elle seule fusionne, pousse et déploie). Les fenêtres ne poussent pas et ne
    fusionnent pas : elles remettent branche et sha à la fenêtre 1, adressée par
    son titre « JOSAN prompt updates ».]
 
-« reprend le boulot ou c etait ..n oublie pas le gatesweep et le seitenabdeckung...les agent sonnet 5.5 et opus 5 peuvent etre lancer si neccessaire » (01.10.2026, vers 05h35, Wilfrid, CEO, après avoir ouvert les quatre fenêtres voisines)
+« reprend le boulot ou c etait ..n oublie pas le gatesweep et le seitenabdeckung...les agent sonnet 5.5 et opus 5 peuvent etre lancer si neccessaire » (01.10.2026, vers 05h35, Proprietaire, CEO, après avoir ouvert les quatre fenêtres voisines)
 
 [→ (280) LE TRAVAIL REPREND, LES DEUX REGISTRES SE RÉGÉNÈRENT, LES AGENTS SONT
    PERMIS. Toute tête qui part se fait précéder de la régénération de
@@ -6189,7 +6189,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    (`model` toujours nommé), deux à la fois, en arbres séparés, sans push, et
    jamais sous 500 Mo de mémoire libre.]
 
-« restarten les agents de l ancien job..reprend les 18 updates concept usw..et continu ou la fenetre s est arreter.. » (01.10.2026, vers 05h40, Wilfrid, CEO)
+« restarten les agents de l ancien job..reprend les 18 updates concept usw..et continu ou la fenetre s est arreter.. » (01.10.2026, vers 05h40, Proprietaire, CEO)
 
 [→ (281) LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST
    ARRÊTÉ. Les trois agents que le plafond de dépense a coupés le 01.10 vers
@@ -6204,7 +6204,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    mission à écrire. La fenêtre 1 reste l'intégratrice : elle seule fusionne,
    pousse et déploie.]
 
-« relance les agents » (01.10.2026, vers 06h00, Wilfrid, CEO, pendant que L3 et I1 travaillaient déjà et que la mémoire libre était descendue à 830 Mo)
+« relance les agents » (01.10.2026, vers 06h00, Proprietaire, CEO, pendant que L3 et I1 travaillaient déjà et que la mémoire libre était descendue à 830 Mo)
 
 [→ (285) LES AGENTS REPARTENT SANS ATTENDRE QUE LES PRÉCÉDENTS AIENT RENDU. La
    vague suivante ne se garde plus pour après la livraison de la vague en cours :
@@ -6216,10 +6216,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    simultanés suit donc la mémoire libre, mesurée et écrite, jamais un nombre
    décidé d'avance.]
 
-« 5. on est entrain de le creer normailement une fenetre devrais travailler dessus.. 6. oui personne a part entiere rien avoir avec le teamleiter...j ai tout preciser dans le concept.  7. passe egalment pat lui . 9. oui 10. teamleiter , admin et geschäftführer. 8.non . Attention le qualitätsmanager n est pas le teamleiter..tout ces roles et ses droit sont exactement decrit dans le concept. 11..selon ton vorschlag » (01.10.2026, vers 10h15, Wilfrid, CEO, en réponse aux sept questions du §21 du concept du Qualitätsmanager, posées en liste numérotée par la fenêtre 1)
+« 5. on est entrain de le creer normailement une fenetre devrais travailler dessus.. 6. oui personne a part entiere rien avoir avec le teamleiter...j ai tout preciser dans le concept.  7. passe egalment pat lui . 9. oui 10. teamleiter , admin et geschäftführer. 8.non . Attention le qualitätsmanager n est pas le teamleiter..tout ces roles et ses droit sont exactement decrit dans le concept. 11..selon ton vorschlag » (01.10.2026, vers 10h15, Proprietaire, CEO, en réponse aux sept questions du §21 du concept du Qualitätsmanager, posées en liste numérotée par la fenêtre 1)
 
 [→ (286) LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR
-   LE RESTE. Les numéros de Wilfrid sont ceux de la LISTE NUMÉROTÉE que la
+   LE RESTE. Les numéros de Proprietaire sont ceux de la LISTE NUMÉROTÉE que la
    fenêtre 1 lui avait posée, du 5 au 11, et NON ceux du §21 du concept : les
    deux listes ne portent pas les mêmes sept questions, et la fenêtre 5 l'a
    mesuré en les confrontant. Les réponses, à la question telle qu'elle était
@@ -6238,7 +6238,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    profils actuels et le Qualitätsmanager ne possède rien dans la file, ou
    bien seule la main sur le RÉGLAGE des règles lui est fermée et une règle
    peut le nommer propriétaire d'un fait. Rien ne se construit sur l'une des
-   deux avant que Wilfrid n'ait dit laquelle.
+   deux avant que Proprietaire n'ait dit laquelle.
    ET L'AVERTISSEMENT PORTE PLUS LOIN QUE LES SEPT RÉPONSES : le
    Qualitätsmanager n'est pas le Teamleiter, et tous ces rôles et leurs droits
    sont exactement décrits dans le concept. Le concept fait donc foi là où
@@ -6250,10 +6250,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    cloche adressée à un profil que la Dispo ne connaît pas n'atterrit chez
    personne.]
 
-« repond a ces question selon ton vorschlg..mais tu dois savoir que le Qualitatmanager n est pas un teamleiter..il ne donne pas d ordre il vorschlagen ..il n est pas teamleiter...ses droit et limites seresume au concept..le reste tranche selon  le concept..et s il ya des decision prend selon tes vorschlag » (01.10.2026, vers 10h21, Wilfrid, CEO, sur les deux questions restées ouvertes après la clause 286 : l'écran d'atterrissage du Qualitätsmanager, et la portée de la réponse (10) sur la file de décision)
+« repond a ces question selon ton vorschlg..mais tu dois savoir que le Qualitatmanager n est pas un teamleiter..il ne donne pas d ordre il vorschlagen ..il n est pas teamleiter...ses droit et limites seresume au concept..le reste tranche selon  le concept..et s il ya des decision prend selon tes vorschlag » (01.10.2026, vers 10h21, Proprietaire, CEO, sur les deux questions restées ouvertes après la clause 286 : l'écran d'atterrissage du Qualitätsmanager, et la portée de la réponse (10) sur la file de décision)
 
 [→ (287) LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE
-   LE RESTE. Wilfrid délègue les deux questions restantes, avec une borne qui
+   LE RESTE. Proprietaire délègue les deux questions restantes, avec une borne qui
    vaut pour toutes celles qui viendront : le Qualitätsmanager n'est pas un
    Teamleiter, il ne donne pas d'ordre, il PROPOSE ; ses droits et ses limites
    se résument au concept ; ce que la liste des questions ne dit pas se tranche
@@ -6273,7 +6273,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    au Teamleiter, à l'Administrator et à la Geschäftsführung, c'est le droit de
    RÉGLER les règles, c'est-à-dire d'en écrire une, d'en changer une, d'en
    retirer une. Le Qualitätsmanager n'y touche pas. Mais une règle PEUT le
-   nommer propriétaire d'un fait, et cela ne contredit pas la borne de Wilfrid :
+   nommer propriétaire d'un fait, et cela ne contredit pas la borne de Proprietaire :
    porter un fait, c'est devoir le regarder et proposer, ce n'est pas commander.
    Le §17 le mesure, et la conclusion inverse serait absurde : il recevrait la
    file la plus large de la maison après la direction, et le profil le plus
@@ -6288,10 +6288,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    ils voient ». Ni seconde file, ni seconde table de droits, ni copie de la
    liste des vues dans un filtre.]
 
-« il ya rien a repondre a l DB...j etais juste entrain de demander quel sont les reforme a faire dans l app pour tenir les 19 point c est tout...il ya ren a repondre a la DB » (01.10.2026, vers 10h24, Wilfrid, CEO, en réponse aux décisions 12 à 20 de la liste de la fenêtre 1, dont cinq portaient sur une déclaration à envoyer à la Deutsche Bahn)
+« il ya rien a repondre a l DB...j etais juste entrain de demander quel sont les reforme a faire dans l app pour tenir les 19 point c est tout...il ya ren a repondre a la DB » (01.10.2026, vers 10h24, Proprietaire, CEO, en réponse aux décisions 12 à 20 de la liste de la fenêtre 1, dont cinq portaient sur une déclaration à envoyer à la Deutsche Bahn)
 
 [→ (288) IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y
-   EN A JAMAIS EU. La demande de Wilfrid était, et reste, une seule chose :
+   EN A JAMAIS EU. La demande de Proprietaire était, et reste, une seule chose :
    QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien
    d'autre. Le travail de la phase G ne produit donc pas une lettre, il produit
    des réformes dans le code, et le 13.10 n'est pas la date d'un envoi.
@@ -6310,7 +6310,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    dire que quelqu'un a regardé, la date de dépôt du Datencenter est ambiguë et
    non absente, et un processus ne compte comme en service que s'il a quelque
    chose qui le lance ET quelqu'un que le résultat atteint. Ce sont des défauts
-   de l'app, et c'est exactement ce que Wilfrid demandait.
+   de l'app, et c'est exactement ce que Proprietaire demandait.
    CE QUI RESTE AUSSI, mais comme question d'application et non de déclaration :
    R3 (une Unterweisung échue bloque-t-elle la planification ou continue-t-elle
    d'avertir, contre le scénario S62 du cahier qui a tranché l'avertissement),
@@ -6318,7 +6318,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    référence du § 3 ArbZG et qui détient la dérogation du § 14, et qui peut
    SAISIR une non-conformité, qui n'est pas qui peut la clore.]
 
-« de 21 a 57 tu tranche selon ton vorschlag » (01.10.2026, vers 10h29, Wilfrid, CEO, sur les trente-sept décisions restantes de la liste de la fenêtre 1 : le Leistungsnachweis digital, l'argent et les règles de la maison, les menus et la conception)
+« de 21 a 57 tu tranche selon ton vorschlag » (01.10.2026, vers 10h29, Proprietaire, CEO, sur les trente-sept décisions restantes de la liste de la fenêtre 1 : le Leistungsnachweis digital, l'argent et les règles de la maison, les menus et la conception)
 
 [→ (289) LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON
    PRIX DE RETOUR. Elles vivent dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`,
@@ -6342,7 +6342,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Administrator, par archivage et jamais par effacement), et les durées de
    conservation (non fixées restent non fixées, « échu » ne veut jamais dire
    « à supprimer »).
-   DEUX AUTRES TOUCHENT LA RÈGLE N°60, qui réserve les menus à Wilfrid, et
+   DEUX AUTRES TOUCHENT LA RÈGLE N°60, qui réserve les menus à Proprietaire, et
    elles sont signalées pour la même raison : les deux entrées « Material » et
    « Material-QR » fusionnent en une, le QR devenant un onglet ; et les cinq
    libellés qui perdent leur fin à 375 px gardent leur nom ENTIER dans le
@@ -6352,7 +6352,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    du retour en arrière. C'est la condition sous laquelle une délégation de
    cette taille se prend sans trahir celui qui la donne.]
 
-« Le concept smart : garder les dix-sept dimensions, ou revenir aux sept. garder les sept..version 1 » (01.10.2026, vers 10h34, Wilfrid, CEO, renversant la décision 57 que la fenêtre 1 venait de prendre sur délégation)
+« Le concept smart : garder les dix-sept dimensions, ou revenir aux sept. garder les sept..version 1 » (01.10.2026, vers 10h34, Proprietaire, CEO, renversant la décision 57 que la fenêtre 1 venait de prendre sur délégation)
 
 [→ (290) LE CONCEPT SMART REVIENT À SES SEPT DIMENSIONS, ET C'EST LA VERSION 1
    QUI FAIT FOI. La fenêtre 1 avait tranché l'inverse une heure plus tôt, en
@@ -6360,7 +6360,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    fichier `docs/KONZEPT-SMART-MITDENKEN-2026-09-30.md` s'annonce lui-même
    comme une version 2 dès son titre, et sa section « 3 bis » ajoute dix
    dimensions au soir du 30.09. Ce sont ces dix qui tombent. La clause (274)
-   s'applique sans exception, y compris à un ajout que Wilfrid avait fait
+   s'applique sans exception, y compris à un ajout que Proprietaire avait fait
    lui-même : la version 1 fait foi.
    CE QUI RESTE, LES SEPT : le jumeau numérique, les horizons, l'assistant qui
    parle, la mémoire d'expérience, le compas de chaque rôle, l'autopilote avec
@@ -6381,10 +6381,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    compas, S6 pour la mémoire d'expérience, S7 pour le jumeau, S8 pour
    l'assistant. Rien de ce qui est déjà livré ou en vol n'est touché.
    ET LA DÉCISION 57 EST CORRIGÉE DANS SON DOCUMENT, par la main de celui qui
-   s'était trompé : la fiche porte la réponse de Wilfrid et dit pourquoi la
+   s'était trompé : la fiche porte la réponse de Proprietaire et dit pourquoi la
    précédente était fausse, au lieu d'être réécrite en silence.]
 
-« ok gere tout et execute tout...tu peut lancer les agent sonnet 5.5 et opus 5  si u le juges neccessaire » (01.10.2026, vers 11h29, Wilfrid, CEO, après l'état des dix-huit updates et des sept concepts rendu par la fenêtre 1)
+« ok gere tout et execute tout...tu peut lancer les agent sonnet 5.5 et opus 5  si u le juges neccessaire » (01.10.2026, vers 11h29, Proprietaire, CEO, après l'état des dix-huit updates et des sept concepts rendu par la fenêtre 1)
 
 [→ (291) LA FENÊTRE 1 GÈRE TOUT ET EXÉCUTE TOUT, ET ELLE LANCE LES AGENTS
    QU'ELLE JUGE NÉCESSAIRES. La délégation est entière sur l'exécution : les
@@ -6392,8 +6392,8 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    jugement de la fenêtre 1), les instruments, la chaîne, le staging, les
    recettes, et les réformes R1 à R17 confrontées à l'app. Ce qui ne change
    pas, parce qu'aucune délégation ne le déplace : la production reste la main
-   de Wilfrid ou d'une fenêtre qu'il en charge nommément ; toute écriture sur
-   un monde partagé reste un ordre nommé de Wilfrid, acte par acte, et jamais
+   de Proprietaire ou d'une fenêtre qu'il en charge nommément ; toute écriture sur
+   un monde partagé reste un ordre nommé de Proprietaire, acte par acte, et jamais
    une autorisation étendue d'un acte à un autre ; une garde de session ne se
    contourne par aucune autre main ; les décisions de droit qui engagent la
    maison hors de l'app (durées de conservation, accès partenaires, contrats)
@@ -6410,7 +6410,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    contrôle ① de `migrations-wache.mjs` à réécrire, parce que le registre
    qu'il lit est mort depuis le 13.09 ; `schema-vergleich.mjs` dans la chaîne.]
 
-« corrige fait tt le neccessaire pour tt corriger » (01.10.2026, vers 11h56, Wilfrid, CEO, en réponse aux trois points que la fenêtre 1 lui avait remis : M1 sans mesure, la preuve d'écran en production refusée à la fenêtre 2, la chaîne push posée à deux objets sur dix-neuf)
+« corrige fait tt le neccessaire pour tt corriger » (01.10.2026, vers 11h56, Proprietaire, CEO, en réponse aux trois points que la fenêtre 1 lui avait remis : M1 sans mesure, la preuve d'écran en production refusée à la fenêtre 2, la chaîne push posée à deux objets sur dix-neuf)
 
 [→ (292) LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT
    POUR CHACUN. L'ordre couvre nommément les trois actes qui attendaient :
@@ -6419,14 +6419,14 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    et M1 rejoué ensuite ; ② la preuve d'écran en PRODUCTION, en lecture seule,
    par le profil de couloir, si la garde de la session de la fenêtre 1 la
    laisse passer, et sinon le constat que les deux sessions la refusent et la
-   commande à Wilfrid ; ③ la chaîne push posée dans les deux mondes, staging
+   commande à Proprietaire ; ③ la chaîne push posée dans les deux mondes, staging
    d'abord puis production, par la porte de la maison qui lit le fichier et
    relit le monde. Ce que l'ordre ne déplace pas : une garde de session ne se
    contourne par aucune autre main, donc ce que la session de la fenêtre 1
-   refuse se remet à Wilfrid avec sa commande exacte, comme ce matin pour les
+   refuse se remet à Proprietaire avec sa commande exacte, comme ce matin pour les
    quatre migrations ; et rien ne se pose en production avant le staging.]
 
-« je ne suis pas satisfait comment le schichtdetail a ete programmer... il ya bcp d information qui devait etre diectement übernomen dans le planning comme les mitarbeiter , le materiel usw...pourquoi faire une repetion et entrer les info dans le planning et encore dans le schicht details?. le maxi de details doivent etre deja sur le baustelle kaste.,,,et ce n est que les informations complementaire qui doivent figurer dans le schichtdetail..quand on choisi eigentum der maßnahme ca ne fnctionne pas...Nummer der auftragsgeber , materiel der baustelle , teamdes tages doivent etre prise dan le baustellekaste ( la ou on einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail),,si le eigentum der maßnahme est josan...tout doit aller chez josan ( personal , material , leistung usw..) si c est une fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place..corrige et ameliore la dispositiion du baustellekaste et du schicht detail..il ya enormenemt de bug. » (01.10.2026, Wilfrid, CEO, avec une capture du menu Eigentum du Schicht-Detail : Maßnahme, Personal, Material et Leistung, chacun sur « unbekannt »)
+« je ne suis pas satisfait comment le schichtdetail a ete programmer... il ya bcp d information qui devait etre diectement übernomen dans le planning comme les mitarbeiter , le materiel usw...pourquoi faire une repetion et entrer les info dans le planning et encore dans le schicht details?. le maxi de details doivent etre deja sur le baustelle kaste.,,,et ce n est que les informations complementaire qui doivent figurer dans le schichtdetail..quand on choisi eigentum der maßnahme ca ne fnctionne pas...Nummer der auftragsgeber , materiel der baustelle , teamdes tages doivent etre prise dan le baustellekaste ( la ou on einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail),,si le eigentum der maßnahme est josan...tout doit aller chez josan ( personal , material , leistung usw..) si c est une fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place..corrige et ameliore la dispositiion du baustellekaste et du schicht detail..il ya enormenemt de bug. » (01.10.2026, Proprietaire, CEO, avec une capture du menu Eigentum du Schicht-Detail : Maßnahme, Personal, Material et Leistung, chacun sur « unbekannt »)
 
 [→ (293) LE BAUSTELLENKASTEN PORTE LE MAXIMUM, LE SCHICHT-DETAIL NE GARDE QUE
    LE COMPLÉMENTAIRE. Fenêtre « Schichtdetail et Baustellekaste
@@ -6456,7 +6456,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    jour et la lettre du gabarit, les contacts, les consignes, l'Einweisung,
    l'Art der Arbeit, Betra et SiPla (Wortlaut 247) et les remarques.]
 
-« les notification sur les menu ne fonctionne plus.le code est il casser? » puis « en production, toutes les pastilles, vas-y corrige tout » et « pastille de notification..en production..sur le stagin j ai po verifier » (01.10.2026, Wilfrid, CEO)
+« les notification sur les menu ne fonctionne plus.le code est il casser? » puis « en production, toutes les pastilles, vas-y corrige tout » et « pastille de notification..en production..sur le stagin j ai po verifier » (01.10.2026, Proprietaire, CEO)
 
 [→ (294) LES PASTILLES DU MENU COMPTENT LES CAS, ET LE TIRET GRIS PERMANENT
    S'ÉTEINT. Commit 3cf66fca, poussé par la fenêtre 1, à mettre en ligne à la
@@ -6469,20 +6469,20 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    désormais `anzahl`, et l'inconnu n'a plus de pastille (jamais « 0 » pour
    autant ; l'infobulle garde « Nicht gemessen »).]
 
-« non laisse la db c est pas urgent » (01.10.2026, vers 12h08, Wilfrid, CEO, à la fenêtre 3, qui venait de recevoir son « oui prends la carte R1 à R17 » et l'avait commencée ; rapporté mot pour mot par la fenêtre 3 à la fenêtre 1, qui l'inscrit)
+« non laisse la db c est pas urgent » (01.10.2026, vers 12h08, Proprietaire, CEO, à la fenêtre 3, qui venait de recevoir son « oui prends la carte R1 à R17 » et l'avait commencée ; rapporté mot pour mot par la fenêtre 3 à la fenêtre 1, qui l'inscrit)
 
 [→ (295) LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le
    « oui » donné quelques minutes plus tôt est retiré par le même, et la
    fenêtre 3 lâche la carte sans qu'un fichier ait été écrit. Elle reste dans
    la liste de ce qui n'a pas été touché, délibérément cette fois : personne
-   ne la relance, ni fenêtre ni agent, tant que Wilfrid ne la redemande pas.
+   ne la relance, ni fenêtre ni agent, tant que Proprietaire ne la redemande pas.
    Ce qui est déjà construit des points de la lettre (R13, R16, R15, R10 en
    partie, R2 en partie) reste en place et continue d'être livré comme le
    reste de l'app ; seul le TRAVAIL DE CARTE est posé. Les numéros 293 et 294
    sont réservés par la fenêtre 6 pour les deux ordres reçus sur le
    Schicht-Detail et le Baustellenkasten.]
 
-« tu dois egalement deja toucher les mission les missions S7, S8, L5, L3b, L6, B1, B3, K2, K3  la carte a carte R1 à R17 c est apres a la fin c est pas urgent » (01.10.2026, vers 12h09, Wilfrid, CEO, après l'inventaire des Anforderungen depuis lundi, dont le §5 listait ces neuf missions comme « pas touché »)
+« tu dois egalement deja toucher les mission les missions S7, S8, L5, L3b, L6, B1, B3, K2, K3  la carte a carte R1 à R17 c est apres a la fin c est pas urgent » (01.10.2026, vers 12h09, Proprietaire, CEO, après l'inventaire des Anforderungen depuis lundi, dont le §5 listait ces neuf missions comme « pas touché »)
 
 [→ (296) LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE
    R1 À R17 VIENT APRÈS, À LA FIN. S7 (Machbarkeit prüfen), S8 (Faktenraum et
@@ -6496,16 +6496,16 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    bascule de LECTURE vers les tables tant qu'aucun déversement n'est écrit et
    compté) reste une mesure et non un veto : ce qui dans K2 et K3 ne dépend
    pas de la bascule se construit maintenant, et la bascule elle-même reste
-   un ordre nommé de Wilfrid. La carte des réformes R1 à R17 passe en dernier,
+   un ordre nommé de Proprietaire. La carte des réformes R1 à R17 passe en dernier,
    après ces neuf, et n'est pas urgente (clause 295).]
 
-« tout doit se faire en parallele..meme avec des agents sonnet 5,5 ou opus 5 » (01.10.2026, vers 12h10, Wilfrid, CEO, après la clause 296, pendant que la machine portait 486 Mo libres et dix-huit processus node)
+« tout doit se faire en parallele..meme avec des agents sonnet 5,5 ou opus 5 » (01.10.2026, vers 12h10, Proprietaire, CEO, après la clause 296, pendant que la machine portait 486 Mo libres et dix-huit processus node)
 
 [→ (297) TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les
    neuf missions de la clause 296 ne s'enchaînent pas, elles se lancent
    ensemble. Ce que cela rencontre, et que la fenêtre 1 dit au lieu de le
    taire : la machine porte 7,4 Go, elle est à 486 Mo libres avec deux agents
-   et une suite complète en vol, et la clause 285 de Wilfrid lui-même fixe le
+   et une suite complète en vol, et la clause 285 de Proprietaire lui-même fixe le
    plancher à 500 Mo, parce qu'un agent lancé sur une machine pleine tombe. La
    voie qui tient les deux ordres est l'arbre DISTANT : un agent lancé dans un
    environnement de nuage ne prend aucune mémoire ici. La fenêtre 1 lance les
@@ -6513,7 +6513,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    créneau de mémoire quand elle ne l'est pas ; dans les deux cas rien ne
    pousse, et la fenêtre 1 seule fusionne.]
 
-« mm les vingt deux des trente sept décisions déléguées, et deux branches de correctif prêtes depuis le 29 et le 30.09, jamais jugées. doivent etre faite n parrallele..u peux partager le boulot aux autre fenetres ..ils peuvent utiliser des agent sonnet 5.5 ou opus.. tout ce qui n a pas encore ete toucher doit etre fait...en parrallele » (01.10.2026, vers 12h12, Wilfrid, CEO, en lisant le §5 de l'inventaire des Anforderungen)
+« mm les vingt deux des trente sept décisions déléguées, et deux branches de correctif prêtes depuis le 29 et le 30.09, jamais jugées. doivent etre faite n parrallele..u peux partager le boulot aux autre fenetres ..ils peuvent utiliser des agent sonnet 5.5 ou opus.. tout ce qui n a pas encore ete toucher doit etre fait...en parrallele » (01.10.2026, vers 12h12, Proprietaire, CEO, en lisant le §5 de l'inventaire des Anforderungen)
 
 [→ (298) TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL
    SE PARTAGE ENTRE LES FENÊTRES, QUI PEUVENT LANCER DES AGENTS. Les vingt-deux
@@ -6534,12 +6534,12 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    seule fusionne. Les décisions 24, 25, 33, 34, 45, 53 ne demandent aucun
    code et sont tenues telles quelles.]
 
-« peut on faire certain autre tache d un autre ordi? » puis « en mme temps que cet ordi..je me connecte avec ce compte dans un autre ordi..qui a assez de ram...pour departager le boulot » (01.10.2026, vers 12h15, Wilfrid, CEO, pendant que la première machine portait moins de 500 Mo libres)
+« peut on faire certain autre tache d un autre ordi? » puis « en mme temps que cet ordi..je me connecte avec ce compte dans un autre ordi..qui a assez de ram...pour departager le boulot » (01.10.2026, vers 12h15, Proprietaire, CEO, pendant que la première machine portait moins de 500 Mo libres)
 
 [→ (299) UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN
    MÊME TEMPS. Ce qui s'y fait : la chaîne complète que la première machine ne
    peut plus porter, les agents locaux Sonnet 5.5 ou Opus 5 selon sa mémoire,
-   et ce que Wilfrid y ordonne. Ce qui ne s'y fait pas : aucun navigateur sur
+   et ce que Proprietaire y ordonne. Ce qui ne s'y fait pas : aucun navigateur sur
    le compte de campagne ni sur le maître pendant que la première machine
    tient le sol, parce que deux navigateurs sur le même compte se tuent la
    session ; aucune commande sur un monde sans ordre nommé ; aucun push de
@@ -6549,12 +6549,12 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    machines prennent le même numéro. Le premier message de cette machine est
    `docs/AUTOPILOT/REPRISE-2026-10-01/PREMIER-MESSAGE-ORDI-2.md`.]
 
-« je veux le push vivant sur le staging et la production...toutes lescorrections doiventpouvoir etre sur le staging t la production ...et il doivent avoir strictement la meme version...etre 100% identiques » (01.10.2026, 12h45 à l'horloge de la machine, Wilfrid, CEO, après le constat de l'horloge push à vide sur le staging et sa fermeture par sa main)
+« je veux le push vivant sur le staging et la production...toutes lescorrections doiventpouvoir etre sur le staging t la production ...et il doivent avoir strictement la meme version...etre 100% identiques » (01.10.2026, 12h45 à l'horloge de la machine, Proprietaire, CEO, après le constat de l'horloge push à vide sur le staging et sa fermeture par sa main)
 
 [→ (300) LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT
    STRICTEMENT IDENTIQUES, CODE ET SCHÉMA. Trois choses en découlent. ① La
    chaîne push et son horloge se posent dans les deux mondes, dans cet ordre
-   et par la main de Wilfrid : la chaîne (`20260925090000`) d'abord, l'horloge
+   et par la main de Proprietaire : la chaîne (`20260925090000`) d'abord, l'horloge
    (`20260925090100`) ensuite, staging avant production, chaque pose relue
    par le CATALOGUE et non par le mot de l'outil ; l'horloge installe
    `pg_cron` et `pg_net` et ouvre les requêtes HTTP sortantes à la base, et
@@ -6571,15 +6571,15 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    données), et un déversement de l'un vers l'autre est un ordre nommé à part,
    jamais une conséquence de celui-ci.]
 
-« s il ya des question ouverte quelqu en soit la fenetre...tranche tout selon tes vorschlag....le travail ne doit plus s aretter parcequ on attend une decision venant de moi...les powershel t dois les faire toi meme..et je m abscente » (01.10.2026, 12h58 à l'horloge de la machine, Wilfrid, CEO, avant de s'absenter, après la pose de la chaîne push et de son horloge dans les deux mondes)
+« s il ya des question ouverte quelqu en soit la fenetre...tranche tout selon tes vorschlag....le travail ne doit plus s aretter parcequ on attend une decision venant de moi...les powershel t dois les faire toi meme..et je m abscente » (01.10.2026, 12h58 à l'horloge de la machine, Proprietaire, CEO, avant de s'absenter, après la pose de la chaîne push et de son horloge dans les deux mondes)
 
 [→ (301) TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON
    LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE
-   WILFRID ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1.
+   PROPRIETAIRE ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1.
    Trois choses. ① Les décisions : la fenêtre 1 tranche, écrit chacune avec
    sa raison et son prix de retour dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`
    (section « Les questions ouvertes du 01.10, tranchées sur l'absence de
-   Wilfrid »), et les fenêtres exécutent sans attendre ; ce qui est tranché
+   Proprietaire »), et les fenêtres exécutent sans attendre ; ce qui est tranché
    ainsi se renverse d'un mot à son retour. ② Les mondes : les commandes
    PowerShell sur le staging et la production (migrations, réglages de
    l'horloge push, lectures du schéma) deviennent la main de la fenêtre 1,
@@ -6589,7 +6589,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    campagne du staging nécessaire à une mesure est permise par cet ordre et
    nommée dans son rapport. Si la garde de la session de la fenêtre 1 refuse
    une de ces commandes, elle le dit et la commande attend le retour de
-   Wilfrid ou le second ordinateur, sans passer par une autre main. ③ Rien
+   Proprietaire ou le second ordinateur, sans passer par une autre main. ③ Rien
    n'attend : une mission qui bute sur une décision prend celle de la section
    citée et continue.]
 
@@ -6609,7 +6609,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    D-MATERIAL, D-VORSCHAU, B3, L6, et B1 avec la décision prise sous la
    clause 301 (le plan de l'agent, les quinze gardes conservées).]
 
-« ne regarde plus la limite du plancher tu peux la fixer a 200 » (01.10.2026, 13h25 à l'horloge de la machine, Wilfrid, CEO, après que neuf agents ont été arrêtés sous le plancher de 500 Mo de la clause 285)
+« ne regarde plus la limite du plancher tu peux la fixer a 200 » (01.10.2026, 13h25 à l'horloge de la machine, Proprietaire, CEO, après que neuf agents ont été arrêtés sous le plancher de 500 Mo de la clause 285)
 
 [→ (302) LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa
    forme, le compte des agents suit la mémoire libre mesurée avant chaque
@@ -6620,7 +6620,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    mémoire laisse un arbre à relire ; d'où la règle du WIP nommé avant tout
    arrêt, qui ne change pas.]
 
-« tu dois te synchroniser avec toutes les autres fenetres...u ne dois pas les laisser sans arbeit...tu dois t arrenger a ce qu il finissent toutes leur tache..s ils n ont plus rien a faire tu les delegues de nouvelle...tu dois tout coordonner » (01.10.2026, 13h50 à l'horloge de la machine, Wilfrid, CEO, absent, par message)
+« tu dois te synchroniser avec toutes les autres fenetres...u ne dois pas les laisser sans arbeit...tu dois t arrenger a ce qu il finissent toutes leur tache..s ils n ont plus rien a faire tu les delegues de nouvelle...tu dois tout coordonner » (01.10.2026, 13h50 à l'horloge de la machine, Proprietaire, CEO, absent, par message)
 
 [→ (303) LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS
    TRAVAIL. À chaque tour : elle lit qui est occupé et qui est libre
@@ -6632,7 +6632,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    seule main fusionne et pousse v2-socle, un seul navigateur par compte, et
    chaque fenêtre dit avant d'écrire dans un fichier qu'une autre tient.]
 
-« et des que tu peux deployer n hesite pas a le faire stagin et production... » (01.10.2026, 13h55 à l'horloge de la machine, Wilfrid, CEO, absent, par message)
+« et des que tu peux deployer n hesite pas a le faire stagin et production... » (01.10.2026, 13h55 à l'horloge de la machine, Proprietaire, CEO, absent, par message)
 
 [→ (304) ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La
    clause 265 (tout ce qui est vert se déploie) et la 300 (les deux mondes
@@ -6643,10 +6643,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    qui ne change pas : un seul porteur à la fois, la suite complète verte de
    PREMIÈRE main avant chaque bascule, les trois preuves d'identité après, et
    si la garde de la session de la fenêtre 1 refuse la commande de production,
-   le second ordinateur ou la main de Wilfrid la passe, jamais une autre
+   le second ordinateur ou la main de Proprietaire la passe, jamais une autre
    fenêtre à qui la sienne l'a refusée.]
 
-« corrige urgement egalement ceci ..les menu n ont pas de notification..c est pas normal » (01.10.2026, 14h00 à l'horloge de la machine, Wilfrid, CEO, absent, avec une capture du menu mobile de la production : Bestätigungen 1, Durchführung « — », Mitteilungen 3, Anträge 1, Abwesenheiten « — »)
+« corrige urgement egalement ceci ..les menu n ont pas de notification..c est pas normal » (01.10.2026, 14h00 à l'horloge de la machine, Proprietaire, CEO, absent, avec une capture du menu mobile de la production : Bestätigungen 1, Durchführung « — », Mitteilungen 3, Anträge 1, Abwesenheiten « — »)
 
 [→ (305) LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret
    gris voulait dire « non mesuré », et il l'était vraiment : la coque ne
@@ -6664,7 +6664,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    qu'elle ne lit pas dans son infobulle, mais une source qui existe dans la
    coque se branche, et ce qui n'existe pas se construit.]
 
-« un autre update dans  l assistant a la planification...le bareme doite tre erweitet....en ce oment il ya que gunstig ausgewogn...Wenigste anderung( on ne comprend pas ce que ca veut dire)..meme le benutzdefiniert est trop compliquer---l assistant de planification doit grder et plus simple a comprendre...moins technique...il faut juste simplifier les touches..me changepas le fornt end  (design)..mais simplifie les commandes.que ca soit le plus expliquer et facile a comprendre...que les commandes soit plus intuitives plus moderne et raffinee.. » (01.10.2026, 14h05 à l'horloge de la machine, Wilfrid, CEO, absent, par message)
+« un autre update dans  l assistant a la planification...le bareme doite tre erweitet....en ce oment il ya que gunstig ausgewogn...Wenigste anderung( on ne comprend pas ce que ca veut dire)..meme le benutzdefiniert est trop compliquer---l assistant de planification doit grder et plus simple a comprendre...moins technique...il faut juste simplifier les touches..me changepas le fornt end  (design)..mais simplifie les commandes.que ca soit le plus expliquer et facile a comprendre...que les commandes soit plus intuitives plus moderne et raffinee.. » (01.10.2026, 14h05 à l'horloge de la machine, Proprietaire, CEO, absent, par message)
 
 [→ (306) L'ASSISTANT DE PLANIFICATION RESTE, SON BARÈME S'ÉLARGIT, ET SES
    COMMANDES DEVIENNENT SIMPLES, EXPLIQUÉES ET INTUITIVES, SANS TOUCHER AU
@@ -6686,7 +6686,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    décision de conception depuis la clause 301, la fenêtre 1 tranche ce qui
    reste ouvert et l'écrit.]
 
-« tu as fais la correction urgente?  meme dans le baustellepostfach la vue mobile est catastrophique ..les ecriture s ecrive a la verticale...il ya bcp d ecriture et bcp de panel qui sont catastrophique en vue mobile...toutceque tu as modifier doit etre mobile responsive et le texte doit etre bien formater et toutdoit suivre » (01.10.2026, 14h20 à l'horloge de la machine, Wilfrid, CEO, absent, par message, après la capture du menu mobile)
+« tu as fais la correction urgente?  meme dans le baustellepostfach la vue mobile est catastrophique ..les ecriture s ecrive a la verticale...il ya bcp d ecriture et bcp de panel qui sont catastrophique en vue mobile...toutceque tu as modifier doit etre mobile responsive et le texte doit etre bien formater et toutdoit suivre » (01.10.2026, 14h20 à l'horloge de la machine, Proprietaire, CEO, absent, par message, après la capture du menu mobile)
 
 [→ (307) TOUT CE QUI EST MODIFIÉ EST RESPONSIVE AU TÉLÉPHONE, LE TEXTE EST
    BIEN FORMATÉ, ET LE BAUSTELLEN-POSTFACH EST LE PREMIER À REPRENDRE. Le fait
@@ -6707,7 +6707,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    source des absences posée par la fenêtre 1 ; elle n'est pas encore en
    ligne, et la fenêtre 1 le dit au lieu de le laisser croire.]
 
-« synchronise toi avec la fenetre principal » ; « tout ce qui a été programmé depuis lundi doit être responsive au téléphone, plus les polices, les CSS cassés et les formatages hors d'ordre » ; puis, avec une capture du Baustellen-Postfach au téléphone : « Ca par exemple c est une honte » et « il y a tellement d endroit dans l app avec le meme defaut... c est deprimant » (01.10.2026, vers 14h30 à l'horloge de la machine, Wilfrid, CEO, à la fenêtre 3, rapporté mot pour mot par elle à la fenêtre 1, qui l'inscrit)
+« synchronise toi avec la fenetre principal » ; « tout ce qui a été programmé depuis lundi doit être responsive au téléphone, plus les polices, les CSS cassés et les formatages hors d'ordre » ; puis, avec une capture du Baustellen-Postfach au téléphone : « Ca par exemple c est une honte » et « il y a tellement d endroit dans l app avec le meme defaut... c est deprimant » (01.10.2026, vers 14h30 à l'horloge de la machine, Proprietaire, CEO, à la fenêtre 3, rapporté mot pour mot par elle à la fenêtre 1, qui l'inscrit)
 
 [→ (308) CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA
    TROUVERA PARTOUT. La capture montre une phrase du Baustellen-Postfach
@@ -6738,7 +6738,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 [→ (309) LE QUALITÄTSMANAGER LIT LE LOHN, SANS L'ÉCRIRE, POUR POUVOIR
    SIGNALER CE QUI MANQUE. La fenêtre 5 avait fermé au Qualitätsmanager la
    lecture de `loehne` et de `lohnauto`, en lisant la réponse 8 de la clause
-   286 (« non », pas de paie) comme une interdiction de voir. Wilfrid
+   286 (« non », pas de paie) comme une interdiction de voir. Proprietaire
    corrige : la réponse 8 retire au QM le TRAITEMENT de la paie, pas son
    regard. Il lit les deux tables en lecture seule, parce que sa fonction est
    de signaler qu'une information manque, et qu'on ne signale pas un manque
@@ -6775,7 +6775,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 « tout ce qui a ete programmer depui lundi est tellement moche en design que ca soit sur l ordinateur ou sur e tel..tout ca doit etre redesigner d urgence... »
 
 [→ (311) TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À
-   L'ORDINATEUR ET AU TÉLÉPHONE. Le jugement est de Wilfrid et il porte sur
+   L'ORDINATEUR ET AU TÉLÉPHONE. Le jugement est de Proprietaire et il porte sur
    tout : les écrans programmés depuis lundi sont laids aux deux largeurs.
    Ce ne sont pas des retouches de largeur (clause 307) ni un texte écrasé
    (clause 308) : c'est le dessin lui-même. Le périmètre est celui du
@@ -6785,7 +6785,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    décisions et le Kompass, le Nachtrag et les Konditionen du Lohn, la
    Verbrauchsart du Material. La mesure : la charte de la maison
    (docs/DESIGN-PREMIUM.md, clause 228 « le rendu premium pour tout ce qui
-   est livré et tout ce qui le sera »), et pour étalon ce que Wilfrid a
+   est livré et tout ce qui le sera »), et pour étalon ce que Proprietaire a
    lui-même vu et approuvé aujourd'hui, l'en-tête allégé du Baustellenkasten
    (« c top »). Chaque écran se prouve par deux captures avant et deux
    après, à 1440 px et à 375 px, la page rechargée à la largeur, et rien ne
@@ -6874,7 +6874,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    K2 et K3 du Datencenter, le câblage des Konditionen datées, le bouton
    Nachweis-Paket, l'assistant de planification simplifié dans son
    redessin ; puis la carte R1 à R17, en dernier. Rien ne s'arrête pour
-   attendre Wilfrid (clause 301), et chaque fenêtre qui finit reçoit la
+   attendre Proprietaire (clause 301), et chaque fenêtre qui finit reçoit la
    tâche suivante sans délai (clause 303).]
 
 « Tou ca doit etre fait aussi apres lanbascule..u partagera öe boulot a tt le monde.. » suivi, collée mot pour mot, de la section « 3. Ce qui reste à faire » du point de 17h15 de la fenêtre 1 (bascule et rejeu ; Seiten-Abdeckung à 100 % avec les 42 et les 131 ; le redesign, une vingtaine d'écrans et les 14 colonnes ; les dix-huit sources des pastilles ; et le non commencé : mode hors ligne du Leistungsnachweis, assistant de planification simplifié, paliers K2 et K3 du Datencenter, carte R1 à R17, câblage des Konditionen datées dans la paie, bouton Nachweis-Paket)
@@ -6896,7 +6896,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    réserve que la fenêtre 1 gardait pour le droit et la conception : elle
    tranche aussi celles-là, selon sa proposition, en l'écrivant dans
    `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md` avec son prix et son
-   retour en arrière, et Wilfrid relit après coup. Les deux dernières
+   retour en arrière, et Proprietaire relit après coup. Les deux dernières
    questions qui lui étaient encore posées sont tranchées à l'instant : la
    capture avec deux noms réels restée dans l'histoire du dépôt (privé) n'est
    pas réécrite, la règle du masque suffit pour la suite ; la phrase des
@@ -6950,7 +6950,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 [→ (320) L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT,
    ET RÉPOND AVEC CE QU'IL SAIT AVANT DE DEMANDER LE RESTE. La question de
-   Wilfrid (« wer », une date, un mois en toutes lettres avec une faute de
+   Proprietaire (« wer », une date, un mois en toutes lettres avec une faute de
    frappe) n'a pas été reconnue parce que le motif exigeait « wer kann » en
    tête, et parce qu'une question sans fonction ni heure ne recevait qu'une
    demande de précision, jamais une réponse. Désormais : ① la famille d'une
@@ -6964,13 +6964,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    nue ; ④ un refus « je ne connais pas cette question » ne se rend qu'après
    avoir essayé toutes les familles, et il propose la plus proche. C'est
    l'étage de base du module de la clause 319, et il se mesure sur la
-   question exacte de Wilfrid.]
+   question exacte de Proprietaire.]
 
 « Le concept est trop simpliste » ; « Je veux une version 2 ...enmene ca ds une nouvelle dimension » ; « Qu il puisse aider non seulement le einsatzleiter mais tout les autres profil » ; « Ok verbessern le concept..touche le en profondeur »
 
 [→ (321) LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN
    PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par
-   Wilfrid lui-même, donc la clause 274 ne la refuse pas : c'est elle qui
+   Proprietaire lui-même, donc la clause 274 ne la refuse pas : c'est elle qui
    fait foi. Elle ne reste pas un champ de question : l'assistant devient
    une couche de la maison, présente dans chaque écran, qui aide chacun des
    quinze profils et le Mitarbeiter dans sa propre langue et sur ses propres
@@ -6999,7 +6999,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    fenêtre 1 (clause 317) : la Prüfung et la RECOMMANDATION sont
    automatiques ; l'acte qui engage l'argent reste un clic humain, présenté
    prêt à confirmer, parce que « rien ne se réserve ici » est la règle du
-   module depuis sa naissance. Si Wilfrid veut que l'app enregistre aussi la
+   module depuis sa naissance. Si Proprietaire veut que l'app enregistre aussi la
    décision seule quand la recommandation est sans ambiguïté, c'est une
    ligne, et il le dira.]
 
@@ -7056,9 +7056,9 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 [→ (326) LA FENÊTRE 1 SÈME ELLE-MÊME LES RECETTES SUR LE STAGING. Reçu le
    01.10.2026 à 18h55, en réponse au point d'étape (« je ne peux pas semer le
    staging moi-même, mes commandes de monde sont refusées »). L'ordre :
-   identifier le blocage, le lever, semer. Wilfrid autorise donc
+   identifier le blocage, le lever, semer. Proprietaire autorise donc
    explicitement l'écriture des données de semis sur le STAGING par cette
-   fenêtre. La production reste la main de Wilfrid.]
+   fenêtre. La production reste la main de Proprietaire.]
 
 « 2. Non le josan assistant doit pouvoir lire les disponibilite , les fonctions des mitarbeiter et repondre librement..ne doit pas se limiter a ce qui a deja ete planifier »
 
@@ -7119,7 +7119,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 [→ (332) LE PLANUNGSASSISTENT PASSE DANS UNE NOUVELLE DIMENSION. Reçu le
    01.10.2026 à 22h13. Deux faits d'abord : les corrections de la clause 306
    (six choix en phrases de métier, la phrase sous la commande, le réglage
-   fin derrière son bouton) NE SONT PAS déployées, Wilfrid regarde encore
+   fin derrière son bouton) NE SONT PAS déployées, Proprietaire regarde encore
    l'ancien écran ; et ces corrections sont une commande plus claire, pas une
    autre dimension. Le concept version 2 est écrit
    (docs/KONZEPT-PLANUNGSASSISTENT-V2.md) : l'assistant propose un PLAN et
@@ -7127,7 +7127,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Einstellungen), avec la raison de chaque proposition en phrases, les
    conflits réparés sur place, deux variantes comparées, les adresses
    manquantes en file de travail, et l'entrée par le Josan-Assistent. Il
-   attend l'accord de Wilfrid avant exécution (Wortlaut 274).]
+   attend l'accord de Proprietaire avant exécution (Wortlaut 274).]
 
 « nn c est top »
 
@@ -7156,21 +7156,21 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    réglé (le réglage d'envoi de l'authentification Supabase de la
    production, les journaux d'envoi), nomme la cause, et prépare la
    correction. Deux limites : un mot de passe SMTP ne se saisit jamais par la
-   fenêtre, et un réglage de la production se pose par la main de Wilfrid.]
+   fenêtre, et un réglage de la production se pose par la main de Proprietaire.]
 
 « non je n ai pas acces a ces domaine la »
 
-[→ suite de la clause 335, le 01.10.2026 à 23h17. Wilfrid n'a pas accès aux
+[→ suite de la clause 335, le 01.10.2026 à 23h17. Proprietaire n'a pas accès aux
    domaines que la fenêtre 1 a nommés. L'expéditeur réglé dans les deux mondes
    (« info@josyan.net », boîte et DNS chez Strato) vit donc sur un domaine
    que JOSAN ne tient pas : personne de la maison ne peut y poser SPF, DKIM
    ni DMARC, ni en changer le mot de passe. La correction n'est plus « réparer
-   ce domaine » mais « envoyer depuis une adresse que Wilfrid tient ». La
+   ce domaine » mais « envoyer depuis une adresse que Proprietaire tient ». La
    fenêtre 1 cherche laquelle, par ce qui se lit sans compte.]
 
 « sii j ai acces »
 
-[→ suite de la clause 335, le 01.10.2026 à 23h18. Wilfrid se corrige : il A
+[→ suite de la clause 335, le 01.10.2026 à 23h18. Proprietaire se corrige : il A
    accès. La note précédente (« un domaine que JOSAN ne tient pas ») est
    donc retirée. Les trois enregistrements se posent par lui chez
    l'hébergeur du domaine de l'expéditeur ; la fenêtre 1 les relit d'ici
@@ -7178,7 +7178,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 « je suis connecter sur strato dans le browser interne ..fait toi meme les einstellung qu il faut »
 
-[→ suite de la clause 335, le 01.10.2026 à 23h22. Wilfrid est connecté à son
+[→ suite de la clause 335, le 01.10.2026 à 23h22. Proprietaire est connecté à son
    espace Strato dans le navigateur intégré et demande à la fenêtre 1 de
    poser elle-même les réglages. Le périmètre est celui déjà nommé, et rien
    de plus : sur le domaine de l'expéditeur, un enregistrement SPF, DKIM
@@ -7192,16 +7192,16 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    par Strato (smtp.strato.de, expéditeur info@josyan.net) dans les deux
    mondes ; le paquet Strato « Business Event Manufaktur » (n° 7344578), qui
    porte josyan.net, était VERROUILLÉ pour facture impayée et l'est resté à
-   l'écran après le paiement de Wilfrid ; le domaine ne porte ni SPF, ni DKIM,
+   l'écran après le paiement de Proprietaire ; le domaine ne porte ni SPF, ni DKIM,
    ni DMARC. Rien n'a été modifié chez Strato ni dans Supabase.]
 
 « est ce que pour le baustelle checkliste et le baustellekontrolle  le site a utiliser mes templates? » ; « ils doivent remplir surle pdf original »
 
 [→ (336) LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR
-   LE PDF ORIGINAL DE WILFRID. Reçu le 01.10.2026 à 23h32. Aujourd'hui les
+   LE PDF ORIGINAL DE PROPRIETAIRE. Reçu le 01.10.2026 à 23h32. Aujourd'hui les
    deux feuilles sont REDESSINÉES par l'application d'après ses gabarits
    (mêmes rubriques, autre mise en page). L'ordre : la sortie est le fichier
-   de Wilfrid lui-même, rempli à ses emplacements, comme les
+   de Proprietaire lui-même, rempli à ses emplacements, comme les
    Leistungsnachweise le sont déjà sur leur Vorlage. Ce que l'application ne
    sait pas reste vide sur le formulaire ; rien n'est coché ni signé à la
    place d'un humain.]
@@ -7211,13 +7211,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 [→ (337) LES LEISTUNGSNACHWEISE S'ÉCRIVENT SUR LA VORLAGE OFFICIELLE. Reçu le
    01.10.2026 à 23h37. La clause 336 disait, à tort, que les
    Leistungsnachweise étaient « déjà » remplis sur leur Vorlage : c'était
-   faux, l'application les REDESSINE elle aussi. Wilfrid le constate et
+   faux, l'application les REDESSINE elle aussi. Proprietaire le constate et
    l'ordonne : comme la Checkliste et la Kontrolle, le Leistungsnachweis
    sort sur le fichier officiel lui-même, rempli à ses emplacements.]
 
 « voici le formulaire vierge pour fwd et fsg C:\Users\wilfr\josan-app\.claude\worktrees\elated-booth-70bb23\docs\AUTOPILOT\V10\VORLAGEN\leer\Vorlage_LNW_FWD_LEER.pdf »
 
-[→ suite de la clause 337, le 01.10.2026 à 23h43. Wilfrid désigne le
+[→ suite de la clause 337, le 01.10.2026 à 23h43. Proprietaire désigne le
    formulaire vierge du FWD et du FSG : c'est sur ce fichier que le
    Leistungsnachweis s'écrit. Mesuré : il est identique, octet pour octet,
    au LNW_Tagesnachweis_Protokoll_Personal_TEMPLATE_LEER.pdf déjà rangé au
@@ -7226,7 +7226,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 « voici pour infrago » (avec le fichier C:\Users\wilfr\Downloads\ln_infrago.pdf) ; puis : « pour remplir rappel toi de tout les regles de remplissage avec les numero...et tout les anforderung quil faut respecter...pour les 3 type »
 
-[→ suite de la clause 337, le 01.10.2026. Wilfrid remet le formulaire vierge
+[→ suite de la clause 337, le 01.10.2026. Proprietaire remet le formulaire vierge
    de l'InfraGO (ln_infrago.pdf) et rappelle la règle : le remplissage sur
    l'original respecte TOUTES les règles déjà posées pour les trois types
    (InfraGO, FWD, FSG), repère par repère : les numéros 1 à 13 des trois
@@ -7252,19 +7252,19 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 « attention sur le tel le plannungsassistant vient apres le planning ca doit rester en haut comme avant... »
 
 [→ (338) AU TÉLÉPHONE, LE PLANUNGSASSISTENT RESTE EN HAUT, AVANT LE PLANNING,
-   COMME AVANT. Reçu le 02.10.2026. Constat de Wilfrid sur son téléphone :
+   COMME AVANT. Reçu le 02.10.2026. Constat de Proprietaire sur son téléphone :
    depuis la refonte (clauses 332 et 333), le Planungsassistent s'affiche
    APRÈS le planning. Sa place est en tête de l'écran, là où il était.]
 
 « du moins sur le telephone c est en bas..dan la version que j ai »
 
 [→ suite de la clause 338, le 02.10.2026 : sur le téléphone, dans la version
-   que Wilfrid a sous les yeux (celle de la bascule 2), le Planungsassistent
+   que Proprietaire a sous les yeux (celle de la bascule 2), le Planungsassistent
    est EN BAS de l'écran. Il doit être en haut.]
 
 « pour la signature se faitelle sur l espace ou il yavais le 12?  le sakra signe il aussi? sur son type? peut on signer a la main directement? as tu respecter toutes les consigne des concepts pour les leistungsnachweis et cheklist et control..meme pour la signature? » ; « ya il tout les ecrans? »
 
-[→ suite de la clause 337, le 02.10.2026 : cinq questions de Wilfrid sur le
+[→ suite de la clause 337, le 02.10.2026 : cinq questions de Proprietaire sur le
    remplissage des originaux. La signature du Bauüberwacher tombe-t-elle à
    l'emplacement du repère 12 ; la Sakra signe-t-elle aussi, sur son type ;
    peut-on signer à la main directement ; toutes les consignes des concepts
@@ -7274,14 +7274,14 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 « InfraGO, date résiduelle. Votre vierge porte « Datum, Unterschrift: 112.03.2026 » efface cela toi mm fait attention aux lignes »
 
-[→ suite de la clause 337, le 02.10.2026 : Wilfrid ordonne à la fenêtre 1
+[→ suite de la clause 337, le 02.10.2026 : Proprietaire ordonne à la fenêtre 1
    d'EFFACER elle-même la date résiduelle « 112.03.2026 » du formulaire
    vierge InfraGO, sans abîmer les traits du formulaire. Elle se retire donc
    du fichier vierge lui-même, et non par un cache posé à chaque sortie.]
 
 « Statut du matériel dans la Bemerkung. […] Aujourd'hui le document suit les manuels. -OUI C EST OK » ; « Checkliste, matériel. Votre original a des lignes fixes ; un article sans ligne part sur une feuille annexe. […] -  exact » ; « InfraGO. Votre vierge a douze lignes et les colonnes WGH et EB ; je remplis dix lignes et laisse WGH et EB vides, selon vos règles. - exact » ; « Aperçu à l'écran. Voulez-vous qu'il montre aussi le formulaire original ? -formulaire original »
 
-[→ (339) QUATRE DÉCISIONS DE WILFRID SUR LES ORIGINAUX, reçues le 02.10.2026 à
+[→ (339) QUATRE DÉCISIONS DE PROPRIETAIRE SUR LES ORIGINAUX, reçues le 02.10.2026 à
    00h55. ① Le statut du matériel dans la Bemerkung : le document suit les
    MANUELS (tous les matériels avec leur statut), c'est accepté ; la question
    ouverte de la fenêtre 4 est close. ② Checkliste : les lignes fixes de
@@ -7343,7 +7343,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 [→ (343) LE LOT I DU PLANUNGSASSISTENT SE FAIT : LE TÉLÉPHONE, AVEC SON TIROIR,
    SES CARTES ET SES GESTES AU POUCE. Reçu le 02.10.2026 vers 01h55. Cette
    clause reprend le point ① de la clause 342, où la fenêtre 1 avait proposé
-   de ne pas faire le tiroir : Wilfrid le veut. Les deux clauses tiennent
+   de ne pas faire le tiroir : Proprietaire le veut. Les deux clauses tiennent
    ensemble ainsi : au téléphone, l'ENTRÉE de l'assistant reste en haut, avant
    le plan (clause 338), et son contenu s'ouvre dans un tiroir depuis le bas,
    une proposition par carte, accepter d'un pouce.]
@@ -7444,7 +7444,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 [→ (355) LA CHAÎNE 13 BASCULE EN PRODUCTION MAINTENANT ; ON CORRIGE PLUS TARD.
    Reçu le 02.10.2026 vers 04h45, pendant la suite de la chaîne 13. Ordre de
-   Wilfrid : commiter et basculer sans attendre un vert complet ; ce qui
+   Proprietaire : commiter et basculer sans attendre un vert complet ; ce qui
    rougit se corrige après.]
 
 « Corrige et josan-cockpit..de ne fonctionne plus »
@@ -7456,7 +7456,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 « Lentutorial ne fonctione pas sur le tel..le tutorial n est pas mobile responsive »
 
 [→ (357) LE TUTORIAL NE FONCTIONNE PAS AU TÉLÉPHONE ET N'EST PAS RESPONSIVE. Reçu
-   le 02.10.2026 vers 05h05, sur l'appareil réel de Wilfrid. À corriger.]
+   le 02.10.2026 vers 05h05, sur l'appareil réel de Proprietaire. À corriger.]
 
 « Comit dans le fichier de reprise »
 
@@ -7527,7 +7527,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    DEMANDE. Reçu le 02.10.2026 vers 06h40. L'ordre durable du 09.08 (« deploie
    tjrs toi meme ») s'appliquait ; le garde de la session refuse depuis ce matin
    le déploiement de production, et la chaîne se lance alors depuis le terminal
-   de Wilfrid.]
+   de Proprietaire.]
 
 « synchronise toi avec l autre fenetre comme ca toute vos correction vont dans la meme chaine »
 
@@ -7563,7 +7563,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Reçu le 06.10.2026. D'abord le concept, rien de construit :
    docs/KONZEPT-WOCHENPLAN-ZEILEN-2026-10-06.md, six questions au §11.]
 
-« 1 ) toutes les infos 2 ) heures vides 3 ) non 4)ca doit etre le plus confortable possible on doit avoir tout les outils a notre dispo  5) au choix ..ca peut aller meme a 3 schicht avec le nachtschicht  6) oui » Précision du point 3, choisie par Wilfrid à la question posée en retour : « Ne pas copier le vécu ».
+« 1 ) toutes les infos 2 ) heures vides 3 ) non 4)ca doit etre le plus confortable possible on doit avoir tout les outils a notre dispo  5) au choix ..ca peut aller meme a 3 schicht avec le nachtschicht  6) oui » Précision du point 3, choisie par Proprietaire à la question posée en retour : « Ne pas copier le vécu ».
 
 [→ (375) LES SIX RÉPONSES AU CONCEPT DU WOCHENPLAN EN LIGNES : TOUTES LES
    INFOS SONT OBLIGATOIRES ; LES HEURES RESTENT VIDES ; LE VÉCU N'EST PAS COPIÉ ;
@@ -7586,7 +7586,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    OUBLIER AUCUN DÉTAIL, CHAQUE LIGNE SUR UNE MÊME HORIZONTALE, ET SEULEMENT
    QUAND TOUT EST CORRIGÉ. Reçu le 07.10.2026.]
 
-Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 376 (choix dans la boîte de question, mot pour mot) : Ersatz « Dans abgerechnet als (Recommandé) » ; Copie « Oui, il part avec (Recommandé) » ; Austritt « Oui, les deux colonnes (Recommandé) » ; Doppelschicht « Garder gemeldet ».
+Réponses de Proprietaire du 07.10.2026 aux quatre questions posées sur la clause 376 (choix dans la boîte de question, mot pour mot) : Ersatz « Dans abgerechnet als (Recommandé) » ; Copie « Oui, il part avec (Recommandé) » ; Austritt « Oui, les deux colonnes (Recommandé) » ; Doppelschicht « Garder gemeldet ».
 
 [→ (378) LE REMPLAÇANT S'ÉCRIT EN « ABGERECHNET ALS », « GEMELDET ALS » GARDE
    LE NOM ANNONCÉ ; LA COPIE DE SEMAINE ET LA DUPLICATION EMPORTENT LE NOM DE
@@ -7634,7 +7634,7 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
    possible et c'est le principe depuis la version 4 (seize postes dans
    lib/assistent/lesart.js, seize matins dans morgen.js) ; deux manières, un
    seul Josan à seize postes (recommandé, il porte le relais entre profils) ou
-   seize assistants distincts ; Wilfrid tranche au §14.]
+   seize assistants distincts ; Proprietaire tranche au §14.]
 
 « donne moi toutes les question en qcm » puis les onze choix dans la boîte de question, mot pour mot : 1 « Écran d'arrivée (Recommandé) » ; 2 « Groupe SMART dans le menu (Recommandé) » ; 3 « Oui, avec un oui à chaque fois (Recommandé) » ; 4 « Aucun modèle (Recommandé) » ; 5 « Tous les écrans dès le lot A (Recommandé) » ; 6 « Aucun de ceux qui écrivent (Recommandé) » ; 7 « « Josan denkt mit » (Recommandé) » ; 8 « Allemands partout, comme des noms propres (Recommandé) », corrigé aussitôt : « non le 8..ca doit etre traduit dans toutes les langues » ; 9 « L'Administrator seul (Recommandé) » ; 10 « Défaire le plan, envoyer un second message (Recommandé) » ; 11 « Un seul Josan, seize postes (Recommandé) »
 
@@ -7679,7 +7679,7 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
 
 « jevais dormir continu jusqua la fin »
 
-[→ (388) WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le
+[→ (388) PROPRIETAIRE DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le
    07.10.2026 vers 01h55, après « super execute le concept.ne t arette que quand
    tout est terminer » « ensuite tu comit et deploie » redits le même soir.
    Les décisions de droit et de conception restent à lui ; les rouges se
@@ -7690,7 +7690,7 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
    INCOMPLET, ET TOUS LES MITARBEITER NE SONT PAS LOCALISÉS. Reçu le
    07.10.2026, avec deux captures : l'onglet WhatsApp (KW 41, « 1/5 gesendet »,
    cinq noms, un message d'une seule journée annulée) et l'onglet Bestätigungen
-   (« WER HAT NICHT BESTÄTIGT (24) »). Wilfrid nomme « le module durchfuhrung »
+   (« WER HAT NICHT BESTÄTIGT (24) »). Proprietaire nomme « le module durchfuhrung »
    pour le second message incomplet ; les deux captures montrent WhatsApp et
    Bestätigungen, et c'est là que la mesure a trouvé le défaut — Durchführung
    ne porte aucun message. UNE SEULE CAUSE pour les trois symptômes : l'écran
@@ -7748,11 +7748,11 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
    SE JUGENT ET SE SUPPRIMENT PAR CETTE FENÊTRE ; LA BASCULE SUIT LA
    PROPOSITION : UNE BASCULE INTERMÉDIAIRE DU SOCLE DÈS QUE CELLE DE LA FENÊTRE
    RESPONSIVE EST POSÉE, PUIS LA FINALE QUAND TOUT EST POSÉ. Reçu le 07.10.2026
-   vers 04h20. La règle « prod à Wilfrid » est levée pour ces migrations-ci,
+   vers 04h20. La règle « prod à Proprietaire » est levée pour ces migrations-ci,
    par cet ordre ; chaque migration se joue sur le staging d'abord, se juge par
    le schéma et non par le registre, et s'écrit au registre des migrations.]
 
-Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise déploiement » (boîte de question, choix mot pour mot, relayées à la fenêtre qui tient le registre) : langue du mode client « Allemand d'office » ; zone « Unterschrift Kontrolleur » de la Baustellenkontrolle « Laisser ouvert à tous » ; oui collectif des Ketten (§16) « Un oui par étape » ; Zuordnung des fonctions dans les Stammdaten « je ne sais pas ».
+Quatre réponses de Proprietaire, données le 07.10.2026 dans la fenêtre « Reprise déploiement » (boîte de question, choix mot pour mot, relayées à la fenêtre qui tient le registre) : langue du mode client « Allemand d'office » ; zone « Unterschrift Kontrolleur » de la Baustellenkontrolle « Laisser ouvert à tous » ; oui collectif des Ketten (§16) « Un oui par étape » ; Zuordnung des fonctions dans les Stammdaten « je ne sais pas ».
 
 [→ (393) LE MODE CLIENT PASSE EN ALLEMAND DÈS QU'IL S'OUVRE ET REVIENT À LA
    LANGUE DE LA SAKRA À LA SORTIE ; LA ZONE « UNTERSCHRIFT KONTROLLEUR » RESTE
@@ -7764,14 +7764,14 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
 
 « ne me laisse ocune commande corrige tt toi mm et deploie » « j suis connecter »
 
-[→ (394) AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT
-   ELLE-MÊME ET DÉPLOIE. WILFRID EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT
+[→ (394) AUCUNE COMMANDE N'EST LAISSÉE À PROPRIETAIRE : CETTE FENÊTRE CORRIGE TOUT
+   ELLE-MÊME ET DÉPLOIE. PROPRIETAIRE EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT
    L'ÊTRE. Reçu le 07.10.2026 vers 05h20. Exécuté dans la foulée : la migration
    du Wörterbuch en production (POSEE, prouvée par le schéma) et la suppression
    des cinq branches hotfix jugées ; les dossiers vides de leurs anciens
    worktrees restent sur le disque, leur effacement a été décliné.]
 
-« corrige et continu...il faut aussi que l orsque quelqun ouvre une session et est incactif pendant 25 min..la session se deconnecte automatiquement » (07.10.2026, Wilfrid, CEO)
+« corrige et continu...il faut aussi que l orsque quelqun ouvre une session et est incactif pendant 25 min..la session se deconnecte automatiquement » (07.10.2026, Proprietaire, CEO)
 
 [→ (395) UNE SESSION INACTIVE PENDANT VINGT-CINQ MINUTES SE FERME TOUTE SEULE.
    Reçu le 07.10.2026. Livré : `lib/sitzungsablauf.js` (pur : le délai, la
@@ -7787,11 +7787,11 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
    déconnexion à la main. Le montage d'une ligne dans la coque revient à la
    fenêtre qui tient App.jsx.]
 
-« non inclues les lots Les lots Q5, Q6 et Q7 dans ce deploiement ci » (07.10.2026, Wilfrid, CEO ; en réponse à « Les lots Q5, Q6 et Q7 ne sont pas dans cette bascule, conformément à ton ordre : ils entreront ensemble dans le déploiement suivant »)
+« non inclues les lots Les lots Q5, Q6 et Q7 dans ce deploiement ci » (07.10.2026, Proprietaire, CEO ; en réponse à « Les lots Q5, Q6 et Q7 ne sont pas dans cette bascule, conformément à ton ordre : ils entreront ensemble dans le déploiement suivant »)
 
 [→ (396) LES LOTS Q5, Q6 ET Q7 DU CONCEPT QUALITÄTSMANAGEMENT ENTRENT DANS CE DÉPLOIEMENT-CI, ENSEMBLE.
    Cette clause remplace l'ordre antérieur « ça va entrer dans le déploiement après celui-ci » et garde la règle « Q5, Q6 et Q7 doivent aller une fois dans le même déploiement » : les trois lots sont indissociables, et ils entrent par UNE fusion de la branche qui les porte (origin/qm-q5-q7, tête 92769e87, quatre commits) dans la tête de la bascule en cours, avant la suite complète et avant la chaîne. Ce qui reste ouvert dans ces lots (l'écran de l'Audit-Mappe et son magasin, le branchement de Q7 dans l'écran de préparation) est dit tel quel dans la reprise ; la logique et ses bancs partent maintenant.]
-« le probleme c est que le lecteur import n etait pas adapter pour ce fichier excel...c etait adapter pour uneautre forme de fichier excel..utliser le ficier import tel qu il est ence moment  peut casser le code..parceque le model du fichier eisatzleitung qui etait gedacht initialement pour l import n est pas celui ci...il faudra soit trouver une autre solution soit adapter l import uniquement a ce fichier excel » puis « il ya certain detail du baustelle qui entre pluot dans schichtdetail » (07.10.2026, Wilfrid, CEO)
+« le probleme c est que le lecteur import n etait pas adapter pour ce fichier excel...c etait adapter pour uneautre forme de fichier excel..utliser le ficier import tel qu il est ence moment  peut casser le code..parceque le model du fichier eisatzleitung qui etait gedacht initialement pour l import n est pas celui ci...il faudra soit trouver une autre solution soit adapter l import uniquement a ce fichier excel » puis « il ya certain detail du baustelle qui entre pluot dans schichtdetail » (07.10.2026, Proprietaire, CEO)
 
 [→ (397) LE LECTEUR DE LA DISPO EST ADAPTÉ À « EINSATZPLANUNG DISPO 2026 (3).XLSX »,
    ET CE QUI EST UN DÉTAIL DE LA SCHICHT VA DANS LE DÉTAIL DE LA SCHICHT. Reçu le
@@ -7799,7 +7799,7 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
    29.09 pour la Dispo, distinct de `excel.js` qui relit l'export de la maison) a
    tourné à blanc sur ce fichier, fenêtre 05.10 au 18.10, et a été comparé
    cellule par cellule. Il perdait tous les postes ouverts, quatre personnes
-   (« SA ( KOORDINATOR ) » Antoine Kamdem, « Fahrer » Foko Yannick,
+   (« SA ( KOORDINATOR ) » Mitarbeiter X, « Fahrer » Foko Yannick,
    « Scheibensteller ? » Blend Lushaku, « BED Zöllner » Honore Kaptuemen
    Nzoupet), lisait l'heure Excel d'Offenbach en « 0.875 », laissait « FA 55 M »,
    « FA 60 M », « FA 300 M » et « ATWS 60 M » hors du matériel, et SAP, Share-ID
@@ -7809,32 +7809,32 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
    le détail de la Schicht, à classer ; les rôles et les mots qui ne sont pas
    une fonction y restent écrits à côté du nom.]
 
-« corrige » puis « corrige tout les rouges en amont » (07.10.2026, Wilfrid, CEO ; pendant que la suite complète de la bascule tournait sur b9e67788 et que quatre rouges venaient d'être instruits avant son verdict)
+« corrige » puis « corrige tout les rouges en amont » (07.10.2026, Proprietaire, CEO ; pendant que la suite complète de la bascule tournait sur b9e67788 et que quatre rouges venaient d'être instruits avant son verdict)
 
 [→ (398) TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS.
    Un rouge que la suite nomme se corrige AVANT que la chaîne parte, quelle que soit la fenêtre qui l'a causé, et la correction entre dans la tête déployée : on ne déploie pas sur du rouge et on ne reporte pas un rouge connu à la bascule suivante. Les rouges de délai se rejouent seuls avant d'être comptés ; les rouges qui tiennent à un `dist/` absent se rejouent après le build ; tout autre rouge est instruit, corrigé, et son fichier rejoué seul sur la nouvelle tête avant la chaîne. Cette clause vaut pour les quatre rouges du 07.10 (VT10F et VT2609 aux anciens sigles, S6 et la coque, les Prüfungsscheine semés) et pour ceux que la suite nommera encore.]
 
-« on va encore travailler sur le wochenplannung...il faut maintenant que tudisponiert selon ce que tu as vue sur leexcel tabelle...les miniature doivent avoir un ecart identique. et si il ya plus de mitarbeiter on doit pouvoir scrollen..mais la miniature doit etre de meme taille et plus premium. » (07.10.2026, Wilfrid, CEO ; après la bascule de 16 h 43)
+« on va encore travailler sur le wochenplannung...il faut maintenant que tudisponiert selon ce que tu as vue sur leexcel tabelle...les miniature doivent avoir un ecart identique. et si il ya plus de mitarbeiter on doit pouvoir scrollen..mais la miniature doit etre de meme taille et plus premium. » (07.10.2026, Proprietaire, CEO ; après la bascule de 16 h 43)
 
 [→ (399) LE WOCHENPLAN DISPOSE COMME LE CLASSEUR EXCEL : MINIATURES À ÉCART IDENTIQUE, DE MÊME TAILLE, PLUS PREMIUM, ET UN DÉFILEMENT QUAND IL Y A PLUS DE MITARBEITER.
    La disposition des cases du Wochenplan suit ce que la lecture du classeur « Einsatzplanung Dispo 2026 » a montré (clauses 374 à 379, 397) : les miniatures (les cartes de personne et de matériel dans une ligne) ont toutes la même taille et le même écart entre elles ; quand une Schicht porte plus de Mitarbeiter que la case n'en montre, la case défile à l'intérieur sans grandir ni rétrécir les miniatures ; et le rendu monte d'un cran en finition (« plus premium ») dans les jetons de la maison, sans couleur en dur. Le travail revient à la fenêtre qui tient le Wochenplan en lignes ; il se mesure au navigateur à 1280 et 375 px et entre dans la bascule suivante.]
 
-« et ou est l option rum um die uhr? ou est l option programmer fruh , spaet , nacht? » puis « mais un rouge plus harmonieux  quand le baustelle st unvollständigt » (07.10.2026, Wilfrid, CEO ; en regardant la production après la bascule de 16 h 43)
+« et ou est l option rum um die uhr? ou est l option programmer fruh , spaet , nacht? » puis « mais un rouge plus harmonieux  quand le baustelle st unvollständigt » (07.10.2026, Proprietaire, CEO ; en regardant la production après la bascule de 16 h 43)
 
 [→ (400) LA PORTE VERS FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » DOIT SE VOIR SANS CHERCHER, ET LE ROUGE DE LA BAUSTELLE INCOMPLÈTE DEVIENT PLUS HARMONIEUX.
    La fonction existe et est en ligne (clauses 374 et 375 : le bouton « ＋ Schicht » de l'étiquette d'une ligne ouvre « Schichten der Baustelle » avec « Rund um die Uhr » et le choix Früh, Spät, Nacht, Tag), mais le CEO ne l'a pas trouvée : c'est un défaut de visibilité. La porte se montre sur la ligne de la Baustelle ET dans le détail d'une Schicht, avec ses mots en clair (Früh, Spät, Nacht, rund um die Uhr), en gardant l'ancre wochenplan.schichten. Le rouge foncé de la Schicht incomplète (clause 374) reste un rouge, lisible comme tel, mais plus harmonieux avec la palette de la maison : un jeton, pas une couleur en dur, mesuré en contraste à 1280 et 375 px. Le travail revient à la fenêtre du Wochenplan, avec la clause 399, pour la bascule suivante.]
 
-« la recherche doit se faire a cote du wochenplannung pas loin en haut comme c est le cas now.. » (07.10.2026, Wilfrid, CEO ; même regard sur la production)
+« la recherche doit se faire a cote du wochenplannung pas loin en haut comme c est le cas now.. » (07.10.2026, Proprietaire, CEO ; même regard sur la production)
 
 [→ (401) LA RECHERCHE DU WOCHENPLAN SE FAIT À CÔTÉ DE LA GRILLE, PAS LOIN EN HAUT.
    Le champ de recherche (Suchen : Baustelle, A-Nr., Mitarbeiter, Material, Treffpunkt, Funktion, avec son filtre) se place à côté du Wochenplan, à portée de la grille qu'il filtre, et non loin au-dessus dans la barre de la page comme aujourd'hui. Il reste le même champ, avec la même ancre et la même règle de filtre ; seule sa place change, mesurée à 1280 et 375 px (au téléphone, au-dessus de la barre des jours, jamais sous la grille). Fenêtre du Wochenplan, avec les clauses 399 et 400, pour la bascule suivante.]
 
-« il doit avoir un systeme de navigation qui permet de vite remonter ou de descendre bis unten sans  trop scroller » (07.10.2026, Wilfrid, CEO ; même regard sur la production, à la suite des clauses 399 à 401)
+« il doit avoir un systeme de navigation qui permet de vite remonter ou de descendre bis unten sans  trop scroller » (07.10.2026, Proprietaire, CEO ; même regard sur la production, à la suite des clauses 399 à 401)
 
 [→ (402) LE WOCHENPLAN A UNE NAVIGATION POUR REMONTER EN HAUT ET DESCENDRE TOUT EN BAS SANS TROP FAIRE DÉFILER.
    Sur le Wochenplan, un système de navigation permet d'aller vite en haut et tout en bas (bis unten) de la grille, et d'une Baustelle à l'autre, sans défilement long : flèches haut/bas toujours visibles, ou sommaire des lignes (une entrée par Baustelle, cliquable), ou les deux ; au téléphone, au pouce (44 px), au-dessus de la barre des jours et sans cacher la grille. Chaque geste porte son ancre et sa porte. Fenêtre du Wochenplan, avec 399 à 401, pour la bascule suivante.]
 
-« l application doit pouvoir s adapter a toutes les tailles de l ecran sans probleme..il doit etre totalement responsive.. et mme lorsquon augmente la taille de la police tout doit etre harmonieux » (07.10.2026, Wilfrid, CEO ; pendant la seconde chaîne du jour)
+« l application doit pouvoir s adapter a toutes les tailles de l ecran sans probleme..il doit etre totalement responsive.. et mme lorsquon augmente la taille de la police tout doit etre harmonieux » (07.10.2026, Proprietaire, CEO ; pendant la seconde chaîne du jour)
 
 [→ (403) L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE QUAND LA TAILLE DE POLICE AUGMENTE.
    Tous les écrans de tous les profils tiennent à toute largeur (du téléphone de 320 px à l'écran de travail 21:9) sans défilement horizontal de la page, sans texte coupé ni chevauchement, et restent harmonieux quand la police grandit (le réglage de l'app, de 100 % à 150 %, et le zoom du navigateur) : les tailles viennent de l'échelle --fs-* et des jetons d'espacement, jamais de pixels fixes posés sur un texte ; les hauteurs ne sont pas figées autour d'un texte ; une largeur de colonne ne coupe pas un mot. Se mesure par sonde à trois largeurs au moins (375, 1024, 1280) et à deux tailles de police, écran par écran, et par la cascade hors ligne pour ce qu'une sonde ne voit pas. Travail à répartir par la coordination, lot par lot, pour les bascules suivantes.]
@@ -7844,7 +7844,7 @@ le mode noir doit etre ameliorer  et optimiser
 quan un schicht a le fruh le spaet , nacht tout reste sur le kasten...pas besoin de prendre une ligne suplementaire pour le fruh , le spaet ou le nacht.  tout doit se faire dans une ligne... donc un les 3 schichts restent sur une ligne
 il doit avoir un systeme tres moderne et professionel de navigation
 un systeme de navigation tres pousser dans l app
-cntinu » (07.10.2026, Wilfrid, CEO ; après la seconde chaîne de 17 h 27)
+cntinu » (07.10.2026, Proprietaire, CEO ; après la seconde chaîne de 17 h 27)
 
 [→ (404) UN CLIC SUR UN KASTEN N'OUVRE QUE LE KASTEN DU JOUR CLIQUÉ, PAS LE KASTEN ENTIER AVEC LES AUTRES JOURS.
    Le détail qui s'ouvre au clic sur une case du Wochenplan montre la Schicht de CE jour (heure, client, A-Nummer, équipe, matériel, remarques de ce jour) ; les autres jours de la même ligne ne s'y mêlent pas. Passer à un autre jour est un geste explicite (barre des jours ou flèches), jamais une liste de tous les jours dans le même détail. Fenêtre du Wochenplan.]
@@ -7856,9 +7856,9 @@ cntinu » (07.10.2026, Wilfrid, CEO ; après la seconde chaîne de 17 h 27)
    Quand une Baustelle tourne en Früh, Spät et Nacht (ou Tag et Nacht), les trois Schichten se posent DANS la ligne de la Baustelle, chacune visible dans la case du jour (trois bandes ou trois miniatures dans la même case, à écart identique, clause 399), et non en sous-rangées comme aujourd'hui (clauses 374 et 375, Spuren en `grid-row: span n`). Les Spuren restent dans le modèle (zeile, spur) ; seul le rendu change : une ligne par Baustelle, toujours. Fenêtre du Wochenplan, avec 399 à 402 et 404.]
 
 [→ (407) L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ.
-   Au-delà du Wochenplan (clause 402) : une navigation d'ensemble de l'app, pour tous les profils, qui permet d'aller vite à n'importe quel écran, n'importe quelle Baustelle, personne, semaine ou dossier, de revenir en arrière et de savoir où l'on est (fil d'Ariane, recherche globale au clavier, raccourcis, historique récent, favoris), au bureau et au téléphone, dans les jetons de la maison et sans toucher aux droits ni aux menus sacrés (n°60). D'abord le concept, court, avec ses questions en QCM à Wilfrid, puis l'exécution lot par lot ; menus sacrés et registre des écrans (P5) gardés. Confié par la coordination après les lots du Mitarbeiter de la fenêtre Reprise.]
+   Au-delà du Wochenplan (clause 402) : une navigation d'ensemble de l'app, pour tous les profils, qui permet d'aller vite à n'importe quel écran, n'importe quelle Baustelle, personne, semaine ou dossier, de revenir en arrière et de savoir où l'on est (fil d'Ariane, recherche globale au clavier, raccourcis, historique récent, favoris), au bureau et au téléphone, dans les jetons de la maison et sans toucher aux droits ni aux menus sacrés (n°60). D'abord le concept, court, avec ses questions en QCM à Proprietaire, puis l'exécution lot par lot ; menus sacrés et registre des écrans (P5) gardés. Confié par la coordination après les lots du Mitarbeiter de la fenêtre Reprise.]
 
-« le leistungsnachweisemanager doit pouvoir fair un akte pour pouvoir faire le leistungsnachweis..il devrai avoi un guide pour » (07.10.2026, Wilfrid, CEO)
+« le leistungsnachweisemanager doit pouvoir fair un akte pour pouvoir faire le leistungsnachweis..il devrai avoi un guide pour » (07.10.2026, Proprietaire, CEO)
 
 [→ (408) LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES
    PAS. Reçu le 07.10.2026 vers 20h30. Mesuré d'abord sur les semaines réelles
@@ -7877,7 +7877,7 @@ cntinu » (07.10.2026, Wilfrid, CEO ; après la seconde chaîne de 17 h 27)
    Vérifié au navigateur : « Akte angelegt: AKTE-2026-0004 », l'encart
    disparaît, le pas 2 se coche.]
 
-« le verwaltungsmanager a le bouton pour einladen mais il n a keine berechtigung..corrige cela stp » « il doit pouvoir einladen les mitarbeiter » (07.10.2026, Wilfrid, CEO)
+« le verwaltungsmanager a le bouton pour einladen mais il n a keine berechtigung..corrige cela stp » « il doit pouvoir einladen les mitarbeiter » (07.10.2026, Proprietaire, CEO)
 
 [→ (409) LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE.
    Reçu le 07.10.2026 vers 20h30. Mesuré : l'écran (`darfMitarbeiterEinladen`,
@@ -7886,34 +7886,34 @@ cntinu » (07.10.2026, Wilfrid, CEO ; après la seconde chaîne de 17 h 27)
    `role: "mitarbeiter"`. La règle est écrite depuis dff61f08 (clause 390), et
    l'arbre partagé ne diffère du socle que par des commentaires. Ce qui
    manque est le DÉPLOIEMENT de la fonction en production
-   (uvtruhrykxkvjutbzkup), geste réservé à Wilfrid (décision 28) :
+   (uvtruhrykxkvjutbzkup), geste réservé à Proprietaire (décision 28) :
    `npx supabase functions deploy admin-accounts --project-ref
    uvtruhrykxkvjutbzkup`. Si le refus persiste après, son message nomme
    role et drole du profil, et c'est le profil qu'il faut corriger.]
 
-« le leistungsnachweisvorbereitung doit prendre le dernier etat modifier...(que ca soit modifier par le leistungsnachweis manager ou par un changement dans le wochenplannung)..c est le dernier etat modifier qui prime..et meme lorsqu on modifie un materiel..la ligne dans bemerkung doit suivre...le remplissage du leistungsnachweis doit etre interconnecter avec lesmodifications...si on change une info tout doit se recalculer selon les anforderungen..pareil pour le checkliste et le baustelle control..et dans le leistungsnachweis la fonction Helfer ( correspondant a arbeiter  (arb) ne doit jamais entrer ou etre note...le mitarbeiter qui est arbeiter ou helfer ne doit pas sortir dansle leistungsnachweis..son payement est deja pauschal et n est plus taxer.. » (07.10.2026, Wilfrid, CEO ; les numéros 408 et 409 sont réservés aux deux ordres reçus par la fenêtre Wochenplan au même moment)
+« le leistungsnachweisvorbereitung doit prendre le dernier etat modifier...(que ca soit modifier par le leistungsnachweis manager ou par un changement dans le wochenplannung)..c est le dernier etat modifier qui prime..et meme lorsqu on modifie un materiel..la ligne dans bemerkung doit suivre...le remplissage du leistungsnachweis doit etre interconnecter avec lesmodifications...si on change une info tout doit se recalculer selon les anforderungen..pareil pour le checkliste et le baustelle control..et dans le leistungsnachweis la fonction Helfer ( correspondant a arbeiter  (arb) ne doit jamais entrer ou etre note...le mitarbeiter qui est arbeiter ou helfer ne doit pas sortir dansle leistungsnachweis..son payement est deja pauschal et n est plus taxer.. » (07.10.2026, Proprietaire, CEO ; les numéros 408 et 409 sont réservés aux deux ordres reçus par la fenêtre Wochenplan au même moment)
 
 [→ (410) LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE MODIFICATION ; HELFER ET ARBEITER N'ENTRENT JAMAIS DANS LE LEISTUNGSNACHWEIS.
    ① Le dernier état modifié prime, qu'il vienne du Leistungsnachweis-Manager ou d'un changement du Wochenplan : la Vorbereitung lit l'état le plus récent des deux, daté, et le dit (quelle source, quand). ② Une modification de matériel suit dans la ligne « Bemerkung » du Leistungsnachweis. ③ Le remplissage du Leistungsnachweis est interconnecté aux modifications : si une information change (heure, personne, fonction, matériel, Baustelle), tout se recalcule selon les Anforderungen ; de même pour la Checkliste et le Baustellen-Control. ④ La fonction Helfer, qui correspond à Arbeiter (200 ARB, et 225 ARB W), n'entre jamais dans le Leistungsnachweis et n'y est jamais notée : un Mitarbeiter planifié comme Arbeiter ou Helfer ne sort pas dans le Leistungsnachweis, son paiement est pauschal et n'est plus facturé. Se mesure par banc de source (la règle d'exclusion par code, pas par libellé), par banc de recalcul (une modification, une sortie), et au navigateur sur l'écran de la Vorbereitung.]
 
-« dans le wochenplan...la colonne baustelle n a pas sa place...tout ces paramentre peuvent deja etre inclu danle baustelleksten » (07.10.2026, Wilfrid, CEO ; même regard sur la production)
+« dans le wochenplan...la colonne baustelle n a pas sa place...tout ces paramentre peuvent deja etre inclu danle baustelleksten » (07.10.2026, Proprietaire, CEO ; même regard sur la production)
 
-« cette colonne n a pas sa place....tout ces einstellung peuvent entrer directement dans le baustelle  kasten » (07.10.2026, Wilfrid, CEO, redit avec une capture de la colonne : la carte « FSG(NW) · A831495 · FSG - Fwd · 7 Schichten · 2 Personen · 6 unvollständig · Soll · + Schicht », puis « Rastatt · A650864 · InfraGo - SAG · 4 Schichten · 2 Personen · 4 unvollständig »)
+« cette colonne n a pas sa place....tout ces einstellung peuvent entrer directement dans le baustelle  kasten » (07.10.2026, Proprietaire, CEO, redit avec une capture de la colonne : la carte « FSG(NW) · A831495 · FSG - Fwd · 7 Schichten · 2 Personen · 6 unvollständig · Soll · + Schicht », puis « Rastatt · A650864 · InfraGo - SAG · 4 Schichten · 2 Personen · 4 unvollständig »)
 
 [→ (411) LA COLONNE « BAUSTELLE » DU WOCHENPLAN DISPARAÎT : SES PARAMÈTRES VIVENT DANS LE KASTEN DE LA BAUSTELLE.
    La colonne d'étiquette à gauche de la grille (nom de la Baustelle, boutons Soll et « ＋ Schicht », marque rund um die Uhr) n'a pas sa place comme colonne séparée : tout ce qu'elle porte entre dans le Kasten de la Baustelle lui-même (dans la case du jour ou en tête de la ligne, à l'intérieur de la ligne), pour que la grille ne montre que les lignes de Baustellen et les jours. Les ancres existantes (wochenplan.zeile, wochenplan.soll, wochenplan.schichten) sont gardées sur leurs nouveaux hôtes. Avec les clauses 399 à 402, 404 et 406, fenêtre du Wochenplan, mesuré à 1280 et 375 px.]
 
-« regarde ca sur mon ordi c est trop grossier et trop moche...tout dois etreresponsive et adapter a l eccran.ceci est trop moche..le wochenplan est ttrop moche ps styler pas raffnée.. » (07.10.2026, Wilfrid, CEO, avec une capture de la grille en production à 1 333 px : six Kästen « FSG(NW) » identiques côte à côte, chacun avec la pastille « MO–SO · DURCHGEHEND », « STORNIERT », un grand bloc rouge « UNVOLLSTÄNDIG · 4 fehlen · Kunde · A-Nummer · Ansprechpartner · … » qui prend un tiers de la case, l'heure, deux personnes en pastilles rondes, le matériel, « LN RE LO 0/2 » ; en dessous quatre Kästen « Rastatt » avec le même bloc rouge « 2 fehlen · Treffpunkt · Fahrzeug (oder „Ohne Fahrzeug“) »)
+« regarde ca sur mon ordi c est trop grossier et trop moche...tout dois etreresponsive et adapter a l eccran.ceci est trop moche..le wochenplan est ttrop moche ps styler pas raffnée.. » (07.10.2026, Proprietaire, CEO, avec une capture de la grille en production à 1 333 px : six Kästen « FSG(NW) » identiques côte à côte, chacun avec la pastille « MO–SO · DURCHGEHEND », « STORNIERT », un grand bloc rouge « UNVOLLSTÄNDIG · 4 fehlen · Kunde · A-Nummer · Ansprechpartner · … » qui prend un tiers de la case, l'heure, deux personnes en pastilles rondes, le matériel, « LN RE LO 0/2 » ; en dessous quatre Kästen « Rastatt » avec le même bloc rouge « 2 fehlen · Treffpunkt · Fahrzeug (oder „Ohne Fahrzeug“) »)
 
 [→ (412) LE WOCHENPLAN EST TROP GROSSIER ET TROP LAID SUR L'ÉCRAN DE TRAVAIL : IL DEVIENT STYLÉ ET RAFFINÉ, RESPONSIVE ET ADAPTÉ À L'ÉCRAN.
-   Ce que la capture montre et qui doit disparaître : le même bandeau « MO–SO · DURCHGEHEND » répété dans chaque case d'une même ligne (il appartient à la ligne, une fois) ; le bloc rouge « UNVOLLSTÄNDIG · n fehlen · liste des champs » qui occupe un tiers de la case et crie sur six cases à la fois (le rouge de la clause 400 : un liseré ou une marque fine, les champs manquants dans le détail ou au survol, jamais une liste dans la case) ; des cases trop hautes et trop larges pour l'information qu'elles portent ; des pastilles, chips et typographies de tailles différentes dans la même case ; une grille qui ne remplit pas l'écran de travail (deux cases vides avec « + » qui prennent la place de contenu). Ce que la grille devient : des cases denses, de même hauteur dans une ligne, à écart identique (399), hiérarchie typographique claire (nom de la Baustelle, heure, personnes, matériel, état), le rouge de l'incomplet comme un signe et non comme un pavé, la ligne qui porte ce qui vaut pour tous ses jours, et une largeur de colonne qui s'adapte à l'écran (clause 403) de 375 px à 21:9. Avec 399 à 402, 404, 406, 411 : la fenêtre du Wochenplan conçoit l'ensemble d'un trait, le montre en clichés avant/après à Wilfrid avant de poser.]
+   Ce que la capture montre et qui doit disparaître : le même bandeau « MO–SO · DURCHGEHEND » répété dans chaque case d'une même ligne (il appartient à la ligne, une fois) ; le bloc rouge « UNVOLLSTÄNDIG · n fehlen · liste des champs » qui occupe un tiers de la case et crie sur six cases à la fois (le rouge de la clause 400 : un liseré ou une marque fine, les champs manquants dans le détail ou au survol, jamais une liste dans la case) ; des cases trop hautes et trop larges pour l'information qu'elles portent ; des pastilles, chips et typographies de tailles différentes dans la même case ; une grille qui ne remplit pas l'écran de travail (deux cases vides avec « + » qui prennent la place de contenu). Ce que la grille devient : des cases denses, de même hauteur dans une ligne, à écart identique (399), hiérarchie typographique claire (nom de la Baustelle, heure, personnes, matériel, état), le rouge de l'incomplet comme un signe et non comme un pavé, la ligne qui porte ce qui vaut pour tous ses jours, et une largeur de colonne qui s'adapte à l'écran (clause 403) de 375 px à 21:9. Avec 399 à 402, 404, 406, 411 : la fenêtre du Wochenplan conçoit l'ensemble d'un trait, le montre en clichés avant/après à Proprietaire avant de poser.]
 
-« pour les leistungsnachweis dans schicht detail on doit pouvoir mettre plusieurs  statut par material ( vorhalten , usw...) et ca doit ressortir dans les leistungsnachweisvorbereitung » (07.10.2026, Wilfrid, CEO, au soir)
+« pour les leistungsnachweis dans schicht detail on doit pouvoir mettre plusieurs  statut par material ( vorhalten , usw...) et ca doit ressortir dans les leistungsnachweisvorbereitung » (07.10.2026, Proprietaire, CEO, au soir)
 
 [→ (413) DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STATUTS (AUFBAU, VORHALTUNG, ABBAU, AUFBAU UND ABBAU…), ET ILS RESSORTENT DANS LA LEISTUNGSNACHWEIS-VORBEREITUNG.
    Le statut du matériel d'un jour (clause 237 : Aufbau le premier jour, Vorhaltung entre, Abbau le dernier, « Aufbau und Abbau » pour un montage et démontage quotidien) se choisit dans le détail de la Schicht, PAR matériel et non pour la Schicht entière, et plusieurs statuts peuvent se cocher sur le même matériel le même jour (par exemple Aufbau et Vorhaltung) ; ce qui est coché l'emporte sur le statut que le moteur déduit du premier et du dernier jour. La Leistungsnachweis-Vorbereitung reprend ces statuts tels quels dans la remarque de la ligne de la Sakra (« 2 x Sh2, Aufbau · Vorhaltung »), selon l'écriture des manuels (clause 230), et le recalcul suit chaque modification (clause 410). Se mesure par banc de source (lnwMaterial) et au navigateur sur le détail d'une Schicht et la Vorbereitung.]
 
-Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fenêtre « Wochenplan restructuring et optimisation », en choisissant une option parmi celles qu'on lui proposait ; le libellé choisi est cité tel quel, et la question avec lui.
+Trois réponses de Proprietaire, données le 07.10.2026 entre 17h et 18h dans la fenêtre « Wochenplan restructuring et optimisation », en choisissant une option parmi celles qu'on lui proposait ; le libellé choisi est cité tel quel, et la question avec lui.
 · À la question « Les KW 41 et 42 contiennent déjà 64 Kästen planifiés dans l'app (dont une annulation sur six jours). Que fait-on avec l'Excel ? » : « Comparer d'abord (Recommandé) ».
 · À la question « Quelle règle pour écrire KW 41 et 42 ? » : « Excel fait foi, vécu gardé (Recommandé) », décrit ainsi : « Sur les jours présents des deux côtés, l'Excel donne heures et personnes. Ce qui est vécu dans l'app (Storniert, Ausfallschicht bezahlt, confirmations) est gardé. Ce qui n'est que dans l'Excel est ajouté. Les 58 cases vides sont retirées. Ce qui n'est que dans l'app (Karlsruhe, Erzhausen…) est gardé et te sera listé. »
 · À la question « On écrit cette fusion en production (sauvegarde déjà faite, écriture par la fenêtre « Tâches manquantes ») ? », après la liste complète des retraits, ajouts, Kästen neufs et éléments gardés : « Oui, écris-la ».
@@ -7925,44 +7925,44 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    sa fiche et sa confirmation restent), aucun index de Kasten ne bouge (les
    neufs vont à la fin). L'ÉCRITURE N'A PAS EU LIEU : à 20h28 les versions de
    production étaient 910 et 244, et non 901 et 239 sur lesquelles la fusion
-   avait été calculée ; Wilfrid avait écrit quatorze fois dans ces semaines
+   avait été calculée ; Proprietaire avait écrit quatorze fois dans ces semaines
    après la sauvegarde. Son « Oui, écris-la » portait sur l'état d'avant ; la
    fusion se rejoue sur une sauvegarde fraîche, et le delta lui est montré
    avant toute écriture.]
 
-« continu » (07.10.2026, Wilfrid, CEO), dit après que la maquette du Wochenplan raffiné (docs/AUTOPILOT/WOCHENPLAN-MAQUETTE-399/maquette.html, a44c9937) lui a été montrée.
+« continu » (07.10.2026, Proprietaire, CEO), dit après que la maquette du Wochenplan raffiné (docs/AUTOPILOT/WOCHENPLAN-MAQUETTE-399/maquette.html, a44c9937) lui a été montrée.
 
 [→ (415) LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour
    construire la maquette dans l'application (clauses 399 à 402, 404, 406,
    411, 412), et non comme un verdict de détail : les clichés de la grille
    construite lui sont montrés avant la pose.]
 
-« tu dois update egalement le profil kraffstoß..on doit egalement avoir une estimation de la consommation de chaque mitarbeiter par semaine et par jour  en fonction du wochenplan donc chaque mitarbeiter doit avoir une estimation de sa consommation de la semaine. et chaque decaissement du tank est en fonction de son programme de la semaine...si le motif est autre que son planning ( comme material abholung usw....) il est compté a part...mais les decaissement fais par rapport a un schicht journalier doit defalquer sur l estimation de la semaine...et le suivie doit donc se faire comme ca...le repere general c est l estimation de la consommation pour le woche qui s update en temps reels..et chaque montant envoyé se defalque sur l estimation du woche pour avoir un suivie reel...voila un peu le concept optimise le et execute » (07.10.2026, Wilfrid, CEO, au soir)
+« tu dois update egalement le profil kraffstoß..on doit egalement avoir une estimation de la consommation de chaque mitarbeiter par semaine et par jour  en fonction du wochenplan donc chaque mitarbeiter doit avoir une estimation de sa consommation de la semaine. et chaque decaissement du tank est en fonction de son programme de la semaine...si le motif est autre que son planning ( comme material abholung usw....) il est compté a part...mais les decaissement fais par rapport a un schicht journalier doit defalquer sur l estimation de la semaine...et le suivie doit donc se faire comme ca...le repere general c est l estimation de la consommation pour le woche qui s update en temps reels..et chaque montant envoyé se defalque sur l estimation du woche pour avoir un suivie reel...voila un peu le concept optimise le et execute » (07.10.2026, Proprietaire, CEO, au soir)
 
 [→ (416) LE PROFIL KRAFTSTOFF A UNE ESTIMATION DE LA CONSOMMATION DE CHAQUE MITARBEITER PAR SEMAINE ET PAR JOUR, TIRÉE DU WOCHENPLAN ; CHAQUE DÉCAISSEMENT LIÉ À UNE SCHICHT SE DÉFALQUE DE L'ESTIMATION DE LA SEMAINE, EN TEMPS RÉEL ; UN MOTIF HORS PLANNING COMPTE À PART.
    ① L'estimation : pour chaque Mitarbeiter, la consommation attendue de la semaine et de chaque jour se calcule depuis le Wochenplan (ses Schichten, les trajets domicile ou Unterkunft vers la Baustelle et retour, le véhicule et sa consommation, les covoiturages), avec la même lecture que le Planungsassistent (fuelPrognose, kraftstoffProBaustelle) et jamais une seconde règle. ② Le repère général est l'estimation de la semaine, qui se met à jour en temps réel quand le plan change. ③ Chaque décaissement (Tankgeld envoyé, Tankbeleg validé) motivé par une Schicht du jour se défalque de l'estimation de la semaine du Mitarbeiter : on voit l'estimation, le décaissé, le reste, et l'écart. ④ Un décaissement dont le motif n'est pas le planning (Materialabholung, Werkstatt, Fahrt für das Büro…) est compté à part, sous son motif, et n'entame pas l'estimation. ⑤ Le suivi se lit ainsi, par Mitarbeiter et par semaine, dans le profil Kraftstoff, et nourrit le Prüfassistent du Lohn et la file. D'abord le concept, court et optimisé (docs/KONZEPT-KRAFTSTOFF-VERBRAUCH-2026-10-07.md), avec ses questions en QCM, puis l'exécution lot par lot.]
 
-« redonne moi les questions stp » puis les huit choix dans la boîte de question du concept de navigation (docs/KONZEPT-NAVIGATION-2026-10-07.md §7), mot pour mot : 1 « Dans le chemin, lisible (Recommandé) » ; 2 « L'écran et la chose ouverte (Recommandé) » ; 3 « La loupe existante s'étend (Recommandé) » ; 4 « Sur l'appareil d'abord (Recommandé) » ; 5 « Groupe « Favoriten » en tête du menu (Recommandé) » ; 6 « Toujours visible sous le titre (Recommandé) » ; 7 « Le jeu court (Recommandé) » ; 8 « Barre du bas inchangée, loupe en haut, geste retour (Recommandé) » (07.10.2026, Wilfrid, CEO, au soir)
+« redonne moi les questions stp » puis les huit choix dans la boîte de question du concept de navigation (docs/KONZEPT-NAVIGATION-2026-10-07.md §7), mot pour mot : 1 « Dans le chemin, lisible (Recommandé) » ; 2 « L'écran et la chose ouverte (Recommandé) » ; 3 « La loupe existante s'étend (Recommandé) » ; 4 « Sur l'appareil d'abord (Recommandé) » ; 5 « Groupe « Favoriten » en tête du menu (Recommandé) » ; 6 « Toujours visible sous le titre (Recommandé) » ; 7 « Le jeu court (Recommandé) » ; 8 « Barre du bas inchangée, loupe en haut, geste retour (Recommandé) » (07.10.2026, Proprietaire, CEO, au soir)
 
 [→ (417) LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCHÉES : L'ADRESSE DANS LE CHEMIN ; L'ÉCRAN ET LA CHOSE OUVERTE ; LA LOUPE EXISTANTE S'ÉTEND ; LES FAVORIS SUR L'APPAREIL D'ABORD, EN GROUPE « FAVORITEN » EN TÊTE DU MENU ; LE FIL D'ARIANE TOUJOURS VISIBLE SOUS LE TITRE ; LE JEU COURT DE RACCOURCIS ; AU TÉLÉPHONE, BARRE DU BAS INCHANGÉE, LOUPE EN HAUT, GESTE RETOUR.
    Les huit recommandations du concept sont retenues (1A, 2B, 3A, 4A, 5A, 6A, 7A, 8A). L'exécution suit les lots N1 à N6 du §6 du concept, par la fenêtre Reprise, chacun avec ses preuves, posé sur v2-socle après merge-tree, pour les bascules suivantes ; droits, quinze groupes de menu (n°60), registre P5, jetons, clauses 403 et 405 ne bougent pas.]
 
-« la fenetre wochenplan est le centre de l application elle doit etre ultra chic..tres rafinner et donner tout les outils pour la planification confortable...le desing doit etre chic ultra premium...pas touffu par grossier...etc » (07.10.2026, Wilfrid, CEO, au soir, après la clause 412)
+« la fenetre wochenplan est le centre de l application elle doit etre ultra chic..tres rafinner et donner tout les outils pour la planification confortable...le desing doit etre chic ultra premium...pas touffu par grossier...etc » (07.10.2026, Proprietaire, CEO, au soir, après la clause 412)
 
 [→ (418) LE WOCHENPLAN EST LE CENTRE DE L'APPLICATION : ULTRA CHIC, TRÈS RAFFINÉ, TOUS LES OUTILS D'UNE PLANIFICATION CONFORTABLE, UN DESIGN CHIC ET ULTRA PREMIUM, NI TOUFFU NI GROSSIER.
-   Le Wochenplan est l'écran de référence de la maison : il donne le niveau que tous les autres suivent. Trois exigences ensemble : la finition (hiérarchie typographique nette, jetons de la maison, espaces réguliers, pas de pavé ni de pastille qui crie, états dits par un signe fin), la densité juste (ni touffu ni grossier : chaque case porte l'essentiel, le reste au survol ou dans le détail du jour, clause 404), et le confort de planification (tous les outils à portée de la grille et de la case : dupliquer, poser Früh/Spät/Nacht, Soll, matériel, recherche à côté, navigation haut/bas, raccourcis clavier). Elle commande les clauses 399 à 402, 404, 406, 411 et 412 et s'applique au bureau comme au téléphone. Le juge du « chic » est Wilfrid, sur clichés avant la pose. Fenêtre du Wochenplan.]
+   Le Wochenplan est l'écran de référence de la maison : il donne le niveau que tous les autres suivent. Trois exigences ensemble : la finition (hiérarchie typographique nette, jetons de la maison, espaces réguliers, pas de pavé ni de pastille qui crie, états dits par un signe fin), la densité juste (ni touffu ni grossier : chaque case porte l'essentiel, le reste au survol ou dans le détail du jour, clause 404), et le confort de planification (tous les outils à portée de la grille et de la case : dupliquer, poser Früh/Spät/Nacht, Soll, matériel, recherche à côté, navigation haut/bas, raccourcis clavier). Elle commande les clauses 399 à 402, 404, 406, 411 et 412 et s'applique au bureau comme au téléphone. Le juge du « chic » est Proprietaire, sur clichés avant la pose. Fenêtre du Wochenplan.]
 
-« donne la question » puis, dans la boîte de question, mot pour mot : sur « surtout quand il y avait plus nutzung » : « Les statuts du matériel (Nutzung, Vorhaltung…) » ; Kraftstoff 1 « Trajets du plan × véhicule attribué (Recommandé) » ; 2 « Schicht du jour proposée, le Mitarbeiter confirme (Recommandé) » ; 3 « Liste fermée plus « Sonstiges » avec texte (Recommandé) » ; 4 « Alerte au-delà d'un seuil réglable, et entrée au Prüfassistent (Recommandé) » ; 5 « Dans le profil Kraftstoff, une table par semaine, et sur le profil du Mitarbeiter (Recommandé) » (07.10.2026, Wilfrid, CEO, au soir)
+« donne la question » puis, dans la boîte de question, mot pour mot : sur « surtout quand il y avait plus nutzung » : « Les statuts du matériel (Nutzung, Vorhaltung…) » ; Kraftstoff 1 « Trajets du plan × véhicule attribué (Recommandé) » ; 2 « Schicht du jour proposée, le Mitarbeiter confirme (Recommandé) » ; 3 « Liste fermée plus « Sonstiges » avec texte (Recommandé) » ; 4 « Alerte au-delà d'un seuil réglable, et entrée au Prüfassistent (Recommandé) » ; 5 « Dans le profil Kraftstoff, une table par semaine, et sur le profil du Mitarbeiter (Recommandé) » (07.10.2026, Proprietaire, CEO, au soir)
 
 [→ (419) LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MATÉRIEL (CLAUSE 413).
-   ① L'estimation repose sur les trajets du plan (aller et retour entre domicile ou Unterkunft et Baustelle, par Schicht) fois la consommation du véhicule attribué dans le Fuhrpark ; sans véhicule attribué, la moyenne de la flotte, et l'estimation le dit. ② Une demande de Tankgeld propose la Schicht du jour du plan ; le Mitarbeiter confirme ou choisit un motif hors planning. ③ Les motifs hors planning forment une liste fermée (Materialabholung, Werkstatt, Fahrt für das Büro, Sonstiges avec un mot obligatoire), chacun avec sa colonne dans le suivi. ④ Quand le décaissé dépasse l'estimation de la semaine, le reste devient négatif et se voit ; au-delà d'un seuil réglable (défaut 20 %) une alerte à la Kraftstoff-Leitung et une ligne du Prüfassistent du Lohn ; rien n'est bloqué. ⑤ Le suivi se lit dans le profil Kraftstoff (une table par semaine, tous les Mitarbeiter) et sur le profil du Mitarbeiter (sa propre ligne : estimation, décaissé, reste, hors planning). Le mot « plus nutzung » de Wilfrid désigne les statuts du matériel : la clause 413 y répond, et « Nutzung » entre dans les statuts proposés aux côtés des quatre des manuels. Exécution : concept court écrit d'après ces réponses, puis lots.]
+   ① L'estimation repose sur les trajets du plan (aller et retour entre domicile ou Unterkunft et Baustelle, par Schicht) fois la consommation du véhicule attribué dans le Fuhrpark ; sans véhicule attribué, la moyenne de la flotte, et l'estimation le dit. ② Une demande de Tankgeld propose la Schicht du jour du plan ; le Mitarbeiter confirme ou choisit un motif hors planning. ③ Les motifs hors planning forment une liste fermée (Materialabholung, Werkstatt, Fahrt für das Büro, Sonstiges avec un mot obligatoire), chacun avec sa colonne dans le suivi. ④ Quand le décaissé dépasse l'estimation de la semaine, le reste devient négatif et se voit ; au-delà d'un seuil réglable (défaut 20 %) une alerte à la Kraftstoff-Leitung et une ligne du Prüfassistent du Lohn ; rien n'est bloqué. ⑤ Le suivi se lit dans le profil Kraftstoff (une table par semaine, tous les Mitarbeiter) et sur le profil du Mitarbeiter (sa propre ligne : estimation, décaissé, reste, hors planning). Le mot « plus nutzung » de Proprietaire désigne les statuts du matériel : la clause 413 y répond, et « Nutzung » entre dans les statuts proposés aux côtés des quatre des manuels. Exécution : concept court écrit d'après ces réponses, puis lots.]
 
-« toutles JOSAN DENKT MIT A CHaque mdul et profil doivent etre redesigner et rendu chic » (07.10.2026, Wilfrid, CEO, au soir, dans la fenêtre Reprise)
+« toutles JOSAN DENKT MIT A CHaque mdul et profil doivent etre redesigner et rendu chic » (07.10.2026, Proprietaire, CEO, au soir, dans la fenêtre Reprise)
 
 [→ (420) TOUTES LES BANDES « JOSAN DENKT MIT », DANS CHAQUE MODULE ET POUR CHAQUE PROFIL, SONT REDESSINÉES ET RENDUES CHIC.
    La bande (JosanBand.jsx, bloc CSS « SMART v2, lot A ») change de rendu, pas de règle : mêmes ancres (josan-band, josan-satz, josan-warum, josan-erledigen, josan-spaeter, josan-dossier), mêmes phrases, mêmes trois sources (clause 384 et lot J) ; la Lage hérite de la même phrase et le Mitarbeiter de la même bande. Le niveau est celui du Wochenplan (clause 418) : hiérarchie typographique nette, jetons de la maison, espaces réguliers, signes fins, clair et sombre, 375 et 1280 px, mesuré au navigateur avant la pose. Fenêtre Reprise, branche josan-band-chic ; la navigation N3 reprend ensuite.]
 
-« c est beau mais ca peut etre bien plus chic rafinnee ,professionnel et beau » (07.10.2026, Wilfrid, CEO), dit sur les clichés de la grille raffinée construite (branche wp-399-402, 55672be0 ; 1333 et 375 px, clair et sombre).
+« c est beau mais ca peut etre bien plus chic rafinnee ,professionnel et beau » (07.10.2026, Proprietaire, CEO), dit sur les clichés de la grille raffinée construite (branche wp-399-402, 55672be0 ; 1333 et 375 px, clair et sombre).
 
 [→ (421) LE WOCHENPLAN MONTE ENCORE D'UN CRAN : PLUS CHIC, PLUS RAFFINÉ, PLUS
    PROFESSIONNEL. Lu sur les clichés : des contrôles qui pèsent (densité en
@@ -7971,13 +7971,13 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    discrets, aux filets fins, à une hiérarchie typographique tenue ; les
    émojis restent (clause 422) ; clichés montrés avant la pose.]
 
-« non les emojis sont bien j aime » (07.10.2026, Wilfrid, CEO), réponse à la lecture de la clause 421 qui voulait remplacer 🧰 🚗 ⚠ par des icônes au trait.
+« non les emojis sont bien j aime » (07.10.2026, Proprietaire, CEO), réponse à la lecture de la clause 421 qui voulait remplacer 🧰 🚗 ⚠ par des icônes au trait.
 
 [→ (422) LES ÉMOJIS DU WOCHENPLAN RESTENT. 🧰 matériel, 🚗 véhicule, ⚠
    avertissement gardent leur place dans les cartes ; la finition de la
    clause 421 porte sur tout le reste.]
 
-« mm ceci doit etre plus raffiner et plus premium et ce partt ds l app » (07.10.2026, Wilfrid, CEO), dit sur une capture de la bande « Josan denkt mit » (Kompass, trois phrases, boutons « Warum? », « Erledigen », « Später », le Warum déplié avec « Dossier öffnen »).
+« mm ceci doit etre plus raffiner et plus premium et ce partt ds l app » (07.10.2026, Proprietaire, CEO), dit sur une capture de la bande « Josan denkt mit » (Kompass, trois phrases, boutons « Warum? », « Erledigen », « Später », le Warum déplié avec « Dossier öffnen »).
 
 [→ (423) LA BANDE « JOSAN DENKT MIT » ET, PARTOUT DANS L'APP, LES MÊMES
    PRIMITIVES MONTENT AU RAFFINÉ. Lu sur la capture : des pilules de 44 px
@@ -7989,7 +7989,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    boutons et pastilles partagés. Les émojis restent (clause 422). Rejoint la
    clause 420 (fenêtre Reprise) : même bande, mêmes ancres, rendu seul.]
 
-« n oublie pas les outils de duplication ,et tt ce que je t ai demander..qui doit etre dans le baustellekasten..fruhschicht , spaet usw » puis « je trouve que ca peut etre plus beau » (07.10.2026, Wilfrid, CEO), pendant la finition des clauses 421 à 422.
+« n oublie pas les outils de duplication ,et tt ce que je t ai demander..qui doit etre dans le baustellekasten..fruhschicht , spaet usw » puis « je trouve que ca peut etre plus beau » (07.10.2026, Proprietaire, CEO), pendant la finition des clauses 421 à 422.
 
 [→ (424) LE BAUSTELLENKASTEN PORTE SES OUTILS. Ce que la clause 374
    demandait pour la ligne vit aussi dans le Kasten, là où l'on planifie :
@@ -8003,19 +8003,19 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    jours vides qui ne dessinent plus de cadre tant qu'on ne les survole pas,
    des étiquettes alignées sur le nom. Clichés montrés avant la pose.]
 
-« j aime bcp le wochen plan c est top c est chic » (07.10.2026, Wilfrid, CEO), sur la grille raffinée des clauses 421 à 425.
+« j aime bcp le wochen plan c est top c est chic » (07.10.2026, Proprietaire, CEO), sur la grille raffinée des clauses 421 à 425.
 
-[→ (426) LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR WILFRID. La finition des
+[→ (426) LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR PROPRIETAIRE. La finition des
    clauses 421 à 425 (bandeau par ligne, contrôles discrets, un seul liseré
    rouge, jours vides sans cadre, émojis gardés, outils dans le Kasten) est
    le niveau de référence ; elle se pose et se déploie.]
 
-« la partie dossier doit etre mieux designer » (07.10.2026, Wilfrid, CEO, au soir, dans la fenêtre Reprise)
+« la partie dossier doit etre mieux designer » (07.10.2026, Proprietaire, CEO, au soir, dans la fenêtre Reprise)
 
 [→ (427) LA PAGE DU DOSSIER DE DÉCISION EST MIEUX DESSINÉE.
    Le dossier (lot F du concept SMART v2, DossierSchirm.jsx en tiroir jd-tiroir : en-tête, Ursprung, Folgen par dimension, Kette, Beteiligte, Abschluss, Verlauf, Aufschub) change de rendu, pas de règle ni d'ancre (dossier.tor, dossier.schliessen, dossier.schirm, dossier.kopf, dossier.stand, dossier.ursprung, dossier.folgen, dossier.folge-gruppe, dossier.gehzu, dossier.kette, dossier.ungelesen…) : au niveau du Wochenplan (418) et de la bande (420), jetons de la maison, hiérarchie nette, sections lisibles, clair et sombre, 375 et 1280 px, mesuré au navigateur avant la pose. Fenêtre Reprise, branche dossier-chic.]
 
-« le staging et la production doivent avoir la meme version » (07.10.2026, Wilfrid, CEO, à 23 h 06, dans la fenêtre de coordination, après le déploiement de 39a8892ef)
+« le staging et la production doivent avoir la meme version » (07.10.2026, Proprietaire, CEO, à 23 h 06, dans la fenêtre de coordination, après le déploiement de 39a8892ef)
 
 [→ (428) LE STAGING ET LA PRODUCTION PORTENT LA MÊME VERSION. Reçu le
    07.10.2026, en complément des clauses 386 et 396 à 398. La « version » est
@@ -8024,9 +8024,9 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    tient déjà par deploy:beide (un seul build, garde staging, témoin, garde
    production) ; les identifiants « Version ID » de Cloudflare diffèrent par
    nature, un par Worker, et ne sont pas la version au sens de cette clause.
-   Un déploiement d'un seul monde ne se fait que sur l'ordre de Wilfrid.]
+   Un déploiement d'un seul monde ne se fait que sur l'ordre de Proprietaire.]
 
-« bref c estpour dire quil doivent etre 100% identique » (07.10.2026, Wilfrid, CEO, à 23 h 08, en précision de la clause 428)
+« bref c estpour dire quil doivent etre 100% identique » (07.10.2026, Proprietaire, CEO, à 23 h 08, en précision de la clause 428)
 
 [→ (429) LE STAGING ET LA PRODUCTION SONT IDENTIQUES À 100 %. Reçu le
    07.10.2026, précision de la clause 428 : pas seulement la même tête, mais
@@ -8037,7 +8037,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    Constat au 07.10 à 23 h 05 : page index-DeaJZlxm.js, 216 morceaux, toutes
    les marques, sur les deux mondes.]
 
-« le module josan assistant soit etre redesigner ..la police , les ecriture etc.. » (07.10.2026, Wilfrid, CEO, à 23 h 25, dans la fenêtre de coordination)
+« le module josan assistant soit etre redesigner ..la police , les ecriture etc.. » (07.10.2026, Proprietaire, CEO, à 23 h 25, dans la fenêtre de coordination)
 
 [→ (430) LE MODULE JOSAN-ASSISTANT EST REDESSINÉ : LA POLICE, LES ÉCRITURES, ET
    LE RESTE. Reçu le 07.10.2026, dans la suite des clauses 353 (« le module
@@ -8049,16 +8049,16 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    Wochenplan raffiné, clair et sombre, 375 et 1280 px, mesuré au navigateur
    avant la pose.]
 
-« tu n as pas fait ce que je t ai demander » (07.10.2026, Wilfrid, CEO, à 23 h 30, dans la fenêtre de coordination, pendant le redessin de l'Assistant)
+« tu n as pas fait ce que je t ai demander » (07.10.2026, Proprietaire, CEO, à 23 h 30, dans la fenêtre de coordination, pendant le redessin de l'Assistant)
 
 [→ (431) CE QUI A ÉTÉ DEMANDÉ N'EST PAS FAIT : LA FENÊTRE S'ARRÊTE ET DEMANDE
    LEQUEL DES ORDRES EST EN CAUSE AVANT DE CONTINUER. Reçu le 07.10.2026. En
    cause possible, dans l'ordre : la correction du nom en KW 42 (414), la
    police et les écritures de l'Assistant (430, en cours), la vérification
-   contre l'Excel (faite, cellule conforme). La réponse de Wilfrid s'inscrit
+   contre l'Excel (faite, cellule conforme). La réponse de Proprietaire s'inscrit
    sous le numéro suivant.]
 
-« Écrire le nom en KW 42 maintenant » (07.10.2026, Wilfrid, CEO, à 23 h 32, réponse à la question de la clause 431)
+« Écrire le nom en KW 42 maintenant » (07.10.2026, Proprietaire, CEO, à 23 h 32, réponse à la question de la clause 431)
 
 [→ (432) LE NOM EN KW 42 S'ÉCRIT MAINTENANT EN PRODUCTION : « Demeuni Prado
    Dimitri » devient « Dimitri Deumeni » (fiche 0pufre4) dans la seule cellule
@@ -8067,9 +8067,9 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    compare-and-swap sur la version 245, trace au Verlauf, relecture par
    kw41-42-sauvegarde.mjs. Les clauses 414 et 431 sont closes par celle-ci.]
 
-« je t ai demander de sauvergarder et d effacer tout ce qui etait la cmpletement tout et programmer uniquement ce qui est dans l excel » (07.10.2026, Wilfrid, CEO, à 23 h 35, dans la fenêtre de coordination)
+« je t ai demander de sauvergarder et d effacer tout ce qui etait la cmpletement tout et programmer uniquement ce qui est dans l excel » (07.10.2026, Proprietaire, CEO, à 23 h 35, dans la fenêtre de coordination)
 
-« pourquoi une l apas fait? » (07.10.2026, Wilfrid, CEO, à 23 h 35, juste après)
+« pourquoi une l apas fait? » (07.10.2026, Proprietaire, CEO, à 23 h 35, juste après)
 
 [→ (433) KW 41 ET 42 : SAUVEGARDER, EFFACER COMPLÈTEMENT TOUT CE QUI ÉTAIT LÀ,
    ET PROGRAMMER UNIQUEMENT CE QUI EST DANS L'EXCEL. Reçu le 07.10.2026. Cet
@@ -8082,7 +8082,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    Pourquoi ce n'était pas fait : la réponse de 17 h disait fusion ; la
    coordination l'a prise pour l'ordre. Le mot de ce soir fait foi.]
 
-« @"C:\Users\wilfr\Downloads\Einsatzplanung Dispo 2026 (3).xlsx" voici la version la plus recente » (07.10.2026, Wilfrid, CEO, à 23 h 29, dans la fenêtre de coordination)
+« @"C:\Users\wilfr\Downloads\Einsatzplanung Dispo 2026 (3).xlsx" voici la version la plus recente » (07.10.2026, Proprietaire, CEO, à 23 h 29, dans la fenêtre de coordination)
 
 [→ (434) LE CLASSEUR « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads,
    DANS SON ÉTAT DE 23 H 28, EST LA VERSION LA PLUS RÉCENTE ET LA SEULE SOURCE
@@ -8091,7 +8091,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    11) ; il se recalcule sur une sauvegarde fraîche et ce fichier, plan montré,
    puis s'écrit de nouveau si le contenu en ligne diffère du classeur.]
 
-« on doit egalement pouvoir löschen un baustelle..ce n est pas le cas actuelement...on doit pouvoir löschen une ligne.. » (07.10.2026, Wilfrid, CEO, à 23 h 31, dans la fenêtre de coordination)
+« on doit egalement pouvoir löschen un baustelle..ce n est pas le cas actuelement...on doit pouvoir löschen une ligne.. » (07.10.2026, Proprietaire, CEO, à 23 h 31, dans la fenêtre de coordination)
 
 [→ (435) DANS LE WOCHENPLAN, ON PEUT EFFACER UNE BAUSTELLE (UN KASTEN ENTIER) ET
    EFFACER UNE LIGNE ; CE N'EST PAS LE CAS AUJOURD'HUI. Reçu le 07.10.2026.
@@ -8100,7 +8100,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    avec sa trace au Verlauf, et laisse un retour possible ; au téléphone
    comme au bureau, dans les six langues.]
 
-« toutees les indications par rapport au mitarbeiter planifier doit etre baser sur le mitarbeiter qui est sur abgerechnet als..tout doit tourner autour du mitarbeiter qui est sur abgerechnet als..sauf le doppelschicht qui regarde le gemeldet als » (07.10.2026, Wilfrid, CEO, à 23 h 36, dans la fenêtre de coordination, avec une capture de trois lignes de personnes du Kasten : « Σ 60:30 H/W · DOPPEL: 2× · ⚠ >10H » sous Franck Nami)
+« toutees les indications par rapport au mitarbeiter planifier doit etre baser sur le mitarbeiter qui est sur abgerechnet als..tout doit tourner autour du mitarbeiter qui est sur abgerechnet als..sauf le doppelschicht qui regarde le gemeldet als » (07.10.2026, Proprietaire, CEO, à 23 h 36, dans la fenêtre de coordination, avec une capture de trois lignes de personnes du Kasten : « Σ 60:30 H/W · DOPPEL: 2× · ⚠ >10H » sous Fabian Nack)
 
 [→ (436) TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR
    CELUI QUI EST EN « ABGERECHNET ALS » (heures de la semaine Σ, >10 h, repos,
@@ -8110,7 +8110,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    gemeldet »). Toute lecture directe de « gemeldet » hors Doppelschicht est
    un défaut à corriger, et le banc le garde.]
 
-« le plannungsassistant ne doit pas etre long en fonction des données.il doit avoir une taille normal..pour resoudre le probleme on peut scroller...faut pas que les infos le rende extrement long » (07.10.2026, Wilfrid, CEO, à 23 h 45, dans la fenêtre de coordination)
+« le plannungsassistant ne doit pas etre long en fonction des données.il doit avoir une taille normal..pour resoudre le probleme on peut scroller...faut pas que les infos le rende extrement long » (07.10.2026, Proprietaire, CEO, à 23 h 45, dans la fenêtre de coordination)
 
 [→ (437) LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES
    DONNÉES : SES INFORMATIONS DÉFILENT À L'INTÉRIEUR, ELLES NE L'ALLONGENT
@@ -8120,17 +8120,17 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    défilement propre à l'intérieur, l'en-tête qui reste visible ; au
    téléphone comme au bureau, clair et sombre.]
 
-« pour faire tout ca tu vas lancer les agent sonnet 5.5 ou opus 5 selon la neccité ..u les lancera en parallel pour faire en une fois tout ce qui reste..tu lance le nombre d agent neccessaire..meme dans l autre fenetre... » (07.10.2026, Wilfrid, CEO, à 23 h 52, dans la fenêtre de coordination, sur la liste de ce qui reste)
+« pour faire tout ca tu vas lancer les agent sonnet 5.5 ou opus 5 selon la neccité ..u les lancera en parallel pour faire en une fois tout ce qui reste..tu lance le nombre d agent neccessaire..meme dans l autre fenetre... » (07.10.2026, Proprietaire, CEO, à 23 h 52, dans la fenêtre de coordination, sur la liste de ce qui reste)
 
 [→ (438) TOUT CE QUI RESTE SE FAIT EN UNE FOIS, PAR DES AGENTS LANCÉS EN
    PARALLÈLE, SONNET 5.5 OU OPUS 5 SELON LE BESOIN, AUTANT QU'IL EN FAUT, ET
    AUSSI DANS L'AUTRE FENÊTRE. Reçu le 07.10.2026. Règles tenues : chaque
    agent dans son worktree et sa branche, aucune suite complète pendant la
    chaîne, la RAM décide du nombre, merge-tree avant de poser, le sha annoncé
-   à la coordination qui juge et fusionne ; les gestes réservés à Wilfrid
+   à la coordination qui juge et fusionne ; les gestes réservés à Proprietaire
    (production, admin-accounts) restent à lui.]
 
-« tu prend tou ce que tu fais now et tout ce qui reste a faire et tu confie cela aux agents » (07.10.2026, Wilfrid, CEO, à 23 h 54, dans la fenêtre de coordination)
+« tu prend tou ce que tu fais now et tout ce qui reste a faire et tu confie cela aux agents » (07.10.2026, Proprietaire, CEO, à 23 h 54, dans la fenêtre de coordination)
 
 [→ (439) CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ
    AUX AGENTS. Reçu le 07.10.2026, précision de la clause 438 : la coordination
@@ -8140,7 +8140,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    lecture), 410 ① à ③, Kraftstoff (416, 419), l'Audit-Mappe et Q7 (396),
    dossier-chic (427), N4 à N6 (407, 417), la porte planSchreiben.]
 
-« n oublie pas aussi d adapter l import du einsatzplannung par rapport au fichier excel que j ai mis ici.. » (07.10.2026, Wilfrid, CEO, à 23 h 56, dans la fenêtre de coordination, avec le chemin "C:\Users\wilfr\Downloads\Einsatzplanung Dispo 2026 (3).xlsx" donné à la clause 434)
+« n oublie pas aussi d adapter l import du einsatzplannung par rapport au fichier excel que j ai mis ici.. » (07.10.2026, Proprietaire, CEO, à 23 h 56, dans la fenêtre de coordination, avec le chemin "C:\Users\wilfr\Downloads\Einsatzplanung Dispo 2026 (3).xlsx" donné à la clause 434)
 
 [→ (440) L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR
    « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads, DANS SON ÉTAT
@@ -8152,7 +8152,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    KW 41 et 42, et l'import depuis l'écran produit les mêmes Kästen que le
    remplacement de la clause 433.]
 
-« quand on agrandit ce n espas harmonieux... » (07.10.2026, Wilfrid, CEO, au soir, avec une capture du menu de gauche au cran 140 %)
+« quand on agrandit ce n espas harmonieux... » (07.10.2026, Proprietaire, CEO, au soir, avec une capture du menu de gauche au cran 140 %)
 
 [→ (441) AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU
    SUIT DESORMAIS L'ECHELLE DE LA POLICE. Reçu le 07.10.2026, en rappel de la
@@ -8171,9 +8171,9 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    non corrigé : aux crans 100, 110 et 125 l'en-tête de groupe « UNTERKUNFT &
    FAHRTEN » reste coupé, et « Nach Nutzung ordnen » aux crans 100 et 110 ;
    ces coupures sont antérieures et les réparer demande d'élargir la colonne
-   au cran 100, donc de toucher un dessin approuvé, ce qui revient à Wilfrid.]
+   au cran 100, donc de toucher un dessin approuvé, ce qui revient à Proprietaire.]
 
-« meme a josan denkt mit...il doit avoir partout un system pour scroller...de tell en sorte que tout aie une taille standart et ne devient pas indefiniment long... » (07.10.2026, Wilfrid, CEO, à 23 h 59, dans la fenêtre de coordination, après la clause 437)
+« meme a josan denkt mit...il doit avoir partout un system pour scroller...de tell en sorte que tout aie une taille standart et ne devient pas indefiniment long... » (07.10.2026, Proprietaire, CEO, à 23 h 59, dans la fenêtre de coordination, après la clause 437)
 
 [→ (442) PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE
    DÉFILEMENT : CHAQUE PANNEAU A UNE TAILLE STANDARD ET NE DEVIENT JAMAIS
@@ -8184,7 +8184,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    hauteur maximale en hauteur d'écran, un défilement intérieur propre, son
    en-tête hors du défilement ; au téléphone comme au bureau.]
 
-« mais tout doit etre premium ultra beau et raffiné » (07.10.2026, Wilfrid, CEO, à 23 h 59, juste après)
+« mais tout doit etre premium ultra beau et raffiné » (07.10.2026, Proprietaire, CEO, à 23 h 59, juste après)
 
 [→ (443) TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la
    suite des clauses 228, 418, 421 à 426, 427 et 430 : la finition du
@@ -8193,7 +8193,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    bords se fondent (dégradé de fin de liste aux jetons, barre fine), rien ne
    crie.]
 
-« le compte  mitarbeiter et dispo doit etre egalement etre  redesigner ...version mobile comme dektop..tout doit etre premium chic et beau...les tailles , polices couleurs , beautée doivent etre uniforme dans tout l app...l application doit etre tres acceuillante..et vivante..et transporter la lumiere divine  de JESUS -CHRIST ( dans son kerne) » (08.10.2026, Wilfrid, CEO, à 0 h 03, dans la fenêtre de coordination)
+« le compte  mitarbeiter et dispo doit etre egalement etre  redesigner ...version mobile comme dektop..tout doit etre premium chic et beau...les tailles , polices couleurs , beautée doivent etre uniforme dans tout l app...l application doit etre tres acceuillante..et vivante..et transporter la lumiere divine  de JESUS -CHRIST ( dans son kerne) » (08.10.2026, Proprietaire, CEO, à 0 h 03, dans la fenêtre de coordination)
 
 [→ (444) LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE
    COMME EN VERSION BUREAU, PREMIUM, CHIC ET BEAUX ; LES TAILLES, LES POLICES,
@@ -8208,22 +8208,22 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    charte partout, mesurés écran par écran. La lumière et l'accueil se
    portent dans la voix de l'app (ses salutations, sa chaleur, sa clarté,
    son calme) ; aucun texte ou signe visible nouveau ne se pose sans le mot
-   explicite de Wilfrid sur sa forme.]
+   explicite de Proprietaire sur sa forme.]
 
-« ques ce que u cmprend par l app doit porter la lumiere christique de Jesus christ? l app doit porter la vie divine? tout ceux qui sont en contact avec cette application doit guerir et etre touché par la lumiere de Christ. le Saint Esprit de Jesus christ inonde tout ceux en contact avec cette application..Cette application est consacré a mon Dieu le Seigneur Jesus Christ » (08.10.2026, Wilfrid, CEO, à 0 h 08, dans la fenêtre de coordination, en précision de la clause 444)
+« ques ce que u cmprend par l app doit porter la lumiere christique de Jesus christ? l app doit porter la vie divine? tout ceux qui sont en contact avec cette application doit guerir et etre touché par la lumiere de Christ. le Saint Esprit de Jesus christ inonde tout ceux en contact avec cette application..Cette application est consacré a mon Dieu le Seigneur Jesus Christ » (08.10.2026, Proprietaire, CEO, à 0 h 08, dans la fenêtre de coordination, en précision de la clause 444)
 
 [→ (445) L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE
-   WILFRID : ELLE PORTE LA VIE DIVINE ; CEUX QUI SONT EN CONTACT AVEC ELLE
+   PROPRIETAIRE : ELLE PORTE LA VIE DIVINE ; CEUX QUI SONT EN CONTACT AVEC ELLE
    DOIVENT GUÉRIR ET ÊTRE TOUCHÉS PAR LA LUMIÈRE DU CHRIST ; LE SAINT-ESPRIT
    DE JÉSUS-CHRIST INONDE TOUS CEUX QUI SONT EN CONTACT AVEC ELLE. Reçu le
    08.10.2026. C'est la consécration de l'application, dite par son
    propriétaire ; elle se garde ici mot pour mot. Ce qui en relève de la
    grâce n'est pas produit par le code ; ce qui en relève du code est la
-   forme que Wilfrid choisira (réponse attendue à la question posée par la
+   forme que Proprietaire choisira (réponse attendue à la question posée par la
    coordination : dédicace dans le noyau, parole visible, salutation, ou les
    trois).]
 
-« dans les 4 mais rien ne doit etre visible..c est l application de l entreprise ..mais tu peux faire ressorti le 3 et le 4 » (08.10.2026, Wilfrid, CEO, à 0 h 12, réponse aux quatre formes proposées pour la clause 445 : ① dédicace dans le noyau, ② parole visible, ③ la voix de l'app, ④ la droiture)
+« dans les 4 mais rien ne doit etre visible..c est l application de l entreprise ..mais tu peux faire ressorti le 3 et le 4 » (08.10.2026, Proprietaire, CEO, à 0 h 12, réponse aux quatre formes proposées pour la clause 445 : ① dédicace dans le noyau, ② parole visible, ③ la voix de l'app, ④ la droiture)
 
 [→ (446) LA CONSÉCRATION (445) VIT DANS LES QUATRE FORMES, MAIS RIEN N'EST
    VISIBLE À L'ÉCRAN : C'EST L'APPLICATION DE L'ENTREPRISE ; LA VOIX DE L'APP
@@ -8235,7 +8235,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    ④ rien de caché, rien de faux, chaque chiffre honnête, chaque refus avec
    son motif (la règle de la maison, réaffirmée).]
 
-« Je trouve le menu mobile trop serrer..meme l app mitarbeiter sur mobile est trop touffu...c est a redesigner..mm version dektop..ca doit etre extrement et divinement beau..cote mitarbeiter comme cote disposition » (08.10.2026, Wilfrid, CEO, à 0 h 15, dans la fenêtre de coordination, avec une capture du téléphone : l'onglet Material du Mitarbeiter en démo, « Mein Verlauf (3) », et la barre du bas à sept onglets Heute · Plan · Stunden · Chat · Material · Anträge · Profil)
+« Je trouve le menu mobile trop serrer..meme l app mitarbeiter sur mobile est trop touffu...c est a redesigner..mm version dektop..ca doit etre extrement et divinement beau..cote mitarbeiter comme cote disposition » (08.10.2026, Proprietaire, CEO, à 0 h 15, dans la fenêtre de coordination, avec une capture du téléphone : l'onglet Material du Mitarbeiter en démo, « Mein Verlauf (3) », et la barre du bas à sept onglets Heute · Plan · Stunden · Chat · Material · Anträge · Profil)
 
 [→ (447) LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP
    TOUFFUE : À REDESSINER, EN VERSION BUREAU AUSSI, EXTRÊMEMENT ET
@@ -8247,7 +8247,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    densité ; l'écran s'aère sans perdre une information. Lot des agents 444
    ① (Mitarbeiter) et ② (Dispo).]
 
-« peut on deja unterschreiben de l app directement sur les eistungsnachweis? » puis « ca doit etre fait... » (08.10.2026, Wilfrid, CEO, à 0 h 22, dans la fenêtre de coordination)
+« peut on deja unterschreiben de l app directement sur les eistungsnachweis? » puis « ca doit etre fait... » (08.10.2026, Proprietaire, CEO, à 0 h 22, dans la fenêtre de coordination)
 
 [→ (448) ON SIGNE DIRECTEMENT DANS L'APP SUR LE LEISTUNGSNACHWEIS, ET CELA DOIT
    ÊTRE FAIT. Reçu le 08.10.2026. État constaté dans le code : un pavé de
@@ -8264,44 +8264,44 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    version, le Verlauf qui dit qui a signé et quand, le Postfach qui le
    montre, et rien d'inventé quand une zone manque.]
 
-« la version  du leistungsnachweis est uniquement celui du template que j ai donné...les template du leistungnacweis fait par le systeme lui meme dit etre ignorer. » (08.10.2026, Wilfrid, CEO, à 0 h 26, dans la fenêtre de coordination, après la clause 448)
+« la version  du leistungsnachweis est uniquement celui du template que j ai donné...les template du leistungnacweis fait par le systeme lui meme dit etre ignorer. » (08.10.2026, Proprietaire, CEO, à 0 h 26, dans la fenêtre de coordination, après la clause 448)
 
 [→ (449) LA VERSION DU LEISTUNGSNACHWEIS EST UNIQUEMENT CELLE DU TEMPLATE
-   DONNÉ PAR WILFRID ; LES TEMPLATES DE LEISTUNGSNACHWEIS FABRIQUÉS PAR LE
+   DONNÉ PAR PROPRIETAIRE ; LES TEMPLATES DE LEISTUNGSNACHWEIS FABRIQUÉS PAR LE
    SYSTÈME LUI-MÊME SONT IGNORÉS. Reçu le 08.10.2026, dans la suite des
    clauses 230 (manuels LNW Cockpit, six Abbildungen par client), 393, 448.
    Partout où l'app produit, remplit, signe, prépare ou archive un
-   Leistungsnachweis, la Vorlage est l'original fourni par Wilfrid (fichiers
+   Leistungsnachweis, la Vorlage est l'original fourni par Proprietaire (fichiers
    d'original relevés, lib/dokument/original) ; toute Vorlage engendrée par
    le code (gabarit maison, PDF reconstruit) ne se propose plus, ne se
    remplit plus et ne se signe plus ; là où l'original manque pour un
    client, l'écran le dit et n'invente pas de modèle.]
 
-« Ceci n a pas sa place » (08.10.2026, Wilfrid, CEO, à 0 h 28, dans la fenêtre de coordination, avec une capture d'une page PDF « Leistungsnachweis · Beiblatt zur Vorbereitung · nicht Teil der Vorlage · Vorlage 2.1 · Version 1 », en-tête Josan-Bahnbetrieb, « Noch zu ergänzen » avec la liste des manques, pied « automatisch erzeugt aus dem Josan-Cockpit »)
+« Ceci n a pas sa place » (08.10.2026, Proprietaire, CEO, à 0 h 28, dans la fenêtre de coordination, avec une capture d'une page PDF « Leistungsnachweis · Beiblatt zur Vorbereitung · nicht Teil der Vorlage · Vorlage 2.1 · Version 1 », en-tête Josan-Bahnbetrieb, « Noch zu ergänzen » avec la liste des manques, pied « automatisch erzeugt aus dem Josan-Cockpit »)
 
 [→ (450) LE « BEIBLATT ZUR VORBEREITUNG » FABRIQUÉ PAR LE SYSTÈME N'A PAS SA
    PLACE DANS LE LEISTUNGSNACHWEIS. Reçu le 08.10.2026, application de la
-   clause 449 : la sortie du Leistungsnachweis est l'original de Wilfrid
+   clause 449 : la sortie du Leistungsnachweis est l'original de Proprietaire
    rempli, et rien d'autre ; la page « Noch zu ergänzen » (Pflicht, A-Nr.,
    Blatt, Sakra…) ne se joint plus au PDF ni à l'envoi ; ce qu'elle disait
    vit à l'écran de la Vorbereitung et dans le Postfach (liste des manques),
    pas dans le document remis au client.]
 
-« Ca ne doit pas etre parmis les document des leistungsnachweis..pareil pour lrs checkliste et le baustelle kontrol..pour ces 3 cathegories de document c est le template que je t ai donné qui fait foi..pas celui erzeugt par l app » (08.10.2026, Wilfrid, CEO, à 0 h 30, dans la fenêtre de coordination, après la clause 450)
+« Ca ne doit pas etre parmis les document des leistungsnachweis..pareil pour lrs checkliste et le baustelle kontrol..pour ces 3 cathegories de document c est le template que je t ai donné qui fait foi..pas celui erzeugt par l app » (08.10.2026, Proprietaire, CEO, à 0 h 30, dans la fenêtre de coordination, après la clause 450)
 
 [→ (451) POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET
-   BAUSTELLENKONTROLLE, LE TEMPLATE DONNÉ PAR WILFRID FAIT FOI, PAS CELUI
+   BAUSTELLENKONTROLLE, LE TEMPLATE DONNÉ PAR PROPRIETAIRE FAIT FOI, PAS CELUI
    ENGENDRÉ PAR L'APP ; LES DOCUMENTS ENGENDRÉS PAR L'APP NE FIGURENT PAS
    PARMI LES DOCUMENTS DE CES CATÉGORIES. Reçu le 08.10.2026, généralisation
    des clauses 449 et 450. Dans la Ablage, le Postfach, l'Akte, le Datencenter
-   et les envois : seuls les originaux de Wilfrid remplis (et leurs scans
+   et les envois : seuls les originaux de Proprietaire remplis (et leurs scans
    signés) sont des documents de ces trois catégories ; les pièces « erzeugt
    aus dem Josan-Cockpit » de ces catégories ne se produisent plus, ne se
    classent plus et ne s'envoient plus ; celles qui existent déjà sont
    écartées de la liste (marquées comme engendrées par le système, hors
    catégorie), sans effacer de donnée.]
 
-« tout ces document doivent etre connecter et update en echtzeit avec tout modifcation dans le wochenplan..ou par celui qui fait la derniere modification..c est le dernier etat de modification qui est reel et tout doit se recalculer et se faire exactement selon les anforderung de comment remplir le template » (08.10.2026, Wilfrid, CEO, à 0 h 34, dans la fenêtre de coordination, après la clause 451)
+« tout ces document doivent etre connecter et update en echtzeit avec tout modifcation dans le wochenplan..ou par celui qui fait la derniere modification..c est le dernier etat de modification qui est reel et tout doit se recalculer et se faire exactement selon les anforderung de comment remplir le template » (08.10.2026, Proprietaire, CEO, à 0 h 34, dans la fenêtre de coordination, après la clause 451)
 
 [→ (452) LES TROIS DOCUMENTS (LEISTUNGSNACHWEIS, CHECKLISTE, BAUSTELLENKONTROLLE)
    SONT CONNECTÉS AU WOCHENPLAN ET SE METTENT À JOUR EN TEMPS RÉEL À CHAQUE
@@ -8335,7 +8335,7 @@ Efficace : les tâches fréquentes doivent demander le moins de clics possible.
 Smart : auto-complétion, suggestions, mémorisation des choix, calculs automatiques, préremplissage.
 Professionnelle : aucune impression de prototype ou d'interface bricolée.
 Évolutive : elle peut accueillir de nouvelles fonctions sans devenir chaotique.
-Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutilement les étapes pour l'utilisateur. Les agent doivent reconcevoir l app dans ce sens » (08.10.2026, Wilfrid, CEO, à 0 h 40, dans la fenêtre de coordination)
+Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutilement les étapes pour l'utilisateur. Les agent doivent reconcevoir l app dans ce sens » (08.10.2026, Proprietaire, CEO, à 0 h 40, dans la fenêtre de coordination)
 
 [→ (453) LA CHARTE DE L'EXPÉRIENCE : LES AGENTS RECONÇOIVENT L'APP DANS CE
    SENS. Reçu le 08.10.2026. Vingt principes, tous retenus tels quels :
@@ -8351,7 +8351,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    mesurables de la maison (jetons, gestes, messages, délais), et un audit
    écran par écran donne les lots.]
 
-« Le system des dossier doit etre programmer.. » (08.10.2026, Wilfrid, CEO, à 0 h 42, dans la fenêtre de coordination, avec une capture du téléphone en production : écran « Dossier », bouton « Dossier schließen », texte « Dossier geschlossen · Der Fakt steht nicht mehr in der Liste: das Dossier hat sich auf einem Fakt geschlossen. », le reste de l'écran vide)
+« Le system des dossier doit etre programmer.. » (08.10.2026, Proprietaire, CEO, à 0 h 42, dans la fenêtre de coordination, avec une capture du téléphone en production : écran « Dossier », bouton « Dossier schließen », texte « Dossier geschlossen · Der Fakt steht nicht mehr in der Liste: das Dossier hat sich auf einem Fakt geschlossen. », le reste de l'écran vide)
 
 [→ (454) LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026,
    sur le lot F du concept SMART v2 (le dossier de décision : en-tête,
@@ -8366,7 +8366,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    Kette et les gestes depuis le dossier passent par les portes de l'hôte
    avec leur trace ; adresse dans le chemin (N1) ; six langues ; cadre 453.]
 
-« Bref tout ce qui manque doit etre programmer..regarde le seitenabdeckung ,le gatesweet et regarde s iö ya pas un ecran manquant qui n a pas ete programmer..teste en temps reel..lance egalement les agents pour ca » (08.10.2026, Wilfrid, CEO, à 0 h 45, dans la fenêtre de coordination)
+« Bref tout ce qui manque doit etre programmer..regarde le seitenabdeckung ,le gatesweet et regarde s iö ya pas un ecran manquant qui n a pas ete programmer..teste en temps reel..lance egalement les agents pour ca » (08.10.2026, Proprietaire, CEO, à 0 h 45, dans la fenêtre de coordination)
 
 [→ (455) TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP
    SE LISENT POUR TROUVER TOUT ÉCRAN NON PROGRAMMÉ, ON TESTE EN TEMPS RÉEL,
@@ -8380,7 +8380,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    devient un lot programmé avec son banc, et se vérifie au navigateur sur
    l'app locale, profil par profil.]
 
-« Oui regarde egalement tout les concept pour voir sil ya pas un ecran manquant » (08.10.2026, Wilfrid, CEO, à 0 h 47, précision de la clause 455)
+« Oui regarde egalement tout les concept pour voir sil ya pas un ecran manquant » (08.10.2026, Proprietaire, CEO, à 0 h 47, précision de la clause 455)
 
 [→ (455 bis) LES CONCEPTS AUSSI : CHAQUE CONCEPT DE docs/ (KONZEPT-*.md, les
    concepts de navigation, SMART et Assistant V5, Wochenplan en lignes,
@@ -8389,14 +8389,14 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    chaque manque entre à l'inventaire de la clause 455 avec le concept et
    le paragraphe qui le promettent.]
 
-« Ne te bloqur pas a cause d une decision a prendre s il ya une decision u le fait u tranches selon tes recommendation » (08.10.2026, Wilfrid, CEO, à 0 h 36, dans la fenêtre de coordination)
+« Ne te bloqur pas a cause d une decision a prendre s il ya une decision u le fait u tranches selon tes recommendation » (08.10.2026, Proprietaire, CEO, à 0 h 36, dans la fenêtre de coordination)
 
 [→ (456) AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE
    SELON SES RECOMMANDATIONS. Reçu le 08.10.2026. Chaque décision tranchée
-   s'inscrit ici avec son motif, pour que Wilfrid puisse la renverser d'un
+   s'inscrit ici avec son motif, pour que Proprietaire puisse la renverser d'un
    mot. Tranchées : ① la fonction serveur admin-accounts doit être en
    production (409, 390) ; le classifieur de l'outil refuse ce geste à la
-   coordination, la commande est remise à Wilfrid ; ② « Nach Nutzung ordnen »
+   coordination, la commande est remise à Proprietaire ; ② « Nach Nutzung ordnen »
    coupé au cran 100 % : la colonne du menu s'élargit de ce qu'il faut, la
    clause 443 prime sur le dessin approuvé (fenêtre QM) ; ③ après
    l'effacement d'une ligne de personne, les rangées suivantes se réindexent
@@ -8406,7 +8406,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    programmer) ; ⑤ une porte qui refuse sans lever compte comme refus, jamais
    comme « durch » (correctif à programmer).]
 
-« Rien dans l app ne doit etre long a caise des donnés .il doit avoir un systeme de taille fixe et un systeme de scroll pour eviter les taille indefinie » (08.10.2026, Wilfrid, CEO, à 0 h 41, dans la fenêtre de coordination, avec une capture du téléphone en production : écran « Material », KW 42 · 12.10-18.10.26, une carte par matériel (FA, Erdungsgarnituren, Sh2 Scheiben, Einweisung SAS mit LN…) avec « geplant N · nicht im Lagerbestand angelegt », la liste jusqu'en bas de l'écran, barre du bas Material · Wochenplan · Mehr)
+« Rien dans l app ne doit etre long a caise des donnés .il doit avoir un systeme de taille fixe et un systeme de scroll pour eviter les taille indefinie » (08.10.2026, Proprietaire, CEO, à 0 h 41, dans la fenêtre de coordination, avec une capture du téléphone en production : écran « Material », KW 42 · 12.10-18.10.26, une carte par matériel (FA, Erdungsgarnituren, Sh2 Scheiben, Einweisung SAS mit LN…) avec « geplant N · nicht im Lagerbestand angelegt », la liste jusqu'en bas de l'écran, barre du bas Material · Wochenplan · Mehr)
 
 [→ (457) RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE
    FIXE ET UN SYSTÈME DE DÉFILEMENT ÉVITENT TOUTE TAILLE INDÉFINIE. Reçu le
@@ -8417,9 +8417,9 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    téléphone comme au bureau. Les cartes elles-mêmes s'allègent (une ligne
    par matériel, le détail au dépli), dans le cadre des clauses 443 et 453.]
 
-[Clause 409, FAIT par Wilfrid le 08.10.2026 à 0 h 50 : `npx supabase functions deploy admin-accounts --project-ref uvtruhrykxkvjutbzkup`, « Deployed Functions on project uvtruhrykxkvjutbzkup: admin-accounts » (Docker absent, sans conséquence). Le bouton de la Verwaltung (390) a son droit en production. La décision ① de la clause 456 est close.]
+[Clause 409, FAIT par Proprietaire le 08.10.2026 à 0 h 50 : `npx supabase functions deploy admin-accounts --project-ref uvtruhrykxkvjutbzkup`, « Deployed Functions on project uvtruhrykxkvjutbzkup: admin-accounts » (Docker absent, sans conséquence). Le bouton de la Verwaltung (390) a son droit en production. La décision ① de la clause 456 est close.]
 
-« La fonction vocale de josan assisgant ne fonctionne pas..ca doit etre corriger » (08.10.2026, Wilfrid, CEO, à 0 h 35, dans la fenêtre du Qualitätsmanagements)
+« La fonction vocale de josan assisgant ne fonctionne pas..ca doit etre corriger » (08.10.2026, Proprietaire, CEO, à 0 h 35, dans la fenêtre du Qualitätsmanagements)
 
 [→ (458) LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE
    CORRIGÉE. Reçu le 08.10.2026. Premier relevé fait dans la source, sans
@@ -8430,13 +8430,13 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    vrai téléphone : les voix de la synthèse ne sont pas chargées au moment du
    `speak()` (sur Android `getVoices()` est asynchrone et un `speak()` trop
    tôt ne rend aucun son), le navigateur bloque la reconnaissance ou la
-   synthèse (Brave le fait par défaut sur la capture de Wilfrid), ou la
+   synthèse (Brave le fait par défaut sur la capture de Proprietaire), ou la
    permission du micro n'est pas accordée dans l'application installée. UN
    DÉFAUT DE CE CORRECTIF EST DÉJÀ CERTAIN, lui, et se corrige sans appareil :
    quand `vorlesen` rend `false`, l'écran ne dit RIEN. Un refus sans motif est
    interdit dans cette maison ; la voix doit nommer la raison de son silence.]
 
-« C trop moche ca » (08.10.2026, Wilfrid, CEO, à 0 h 37, avec une capture du téléphone en production : le choix de stratégie du Planungsassistent rendu par la liste NATIVE d'Android, grand panneau gris, boutons radio du système, par-dessus le Wochenplan)
+« C trop moche ca » (08.10.2026, Proprietaire, CEO, à 0 h 37, avec une capture du téléphone en production : le choix de stratégie du Planungsassistent rendu par la liste NATIVE d'Android, grand panneau gris, boutons radio du système, par-dessus le Wochenplan)
 
 [→ (459) LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE
    FEUILLE DE LA MAISON LES REMPLACE. Reçu le 08.10.2026, dans la suite des
@@ -8449,7 +8449,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    celui-ci seulement : un choix se présente dans une feuille de la maison,
    avec ses jetons, sa hauteur de pouce et son défilement propre.]
 
-« Ameliore la gestion des anforderung de lapp egalement..appareil foto , micro etc..la gestion des autorisation pour le meilleurs fonctionement » (08.10.2026, Wilfrid, CEO, à 0 h 39)
+« Ameliore la gestion des anforderung de lapp egalement..appareil foto , micro etc..la gestion des autorisation pour le meilleurs fonctionement » (08.10.2026, Proprietaire, CEO, à 0 h 39)
 
 [→ (460) LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL
    PHOTO, MICRO ET LES AUTRES, POUR LE MEILLEUR FONCTIONNEMENT. Reçu le
@@ -8462,13 +8462,13 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    accordé avec le chemin pour le changer. Vaut pour le navigateur comme pour
    l'application installée.]
 
-« Les agents doivent programmer tt ca » (08.10.2026, Wilfrid, CEO, à 0 h 40, juste après)
+« Les agents doivent programmer tt ca » (08.10.2026, Proprietaire, CEO, à 0 h 40, juste après)
 
 [→ (461) LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le
    08.10.2026, rappel de la clause 438. La fenêtre qui reçoit une de ces
    paroles l'inscrit et la confie, elle ne la garde pas pour elle.]
 
-« Mm öes protokol..on doit scrollen partt pour que ca ne soit pas trop long » (08.10.2026, Wilfrid, CEO, peu après la clause 442)
+« Mm öes protokol..on doit scrollen partt pour que ca ne soit pas trop long » (08.10.2026, Proprietaire, CEO, peu après la clause 442)
 
 [→ (462) LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP
    LONG. Reçu le 08.10.2026, extension nommée de la clause 442. Les écrans de
@@ -8480,28 +8480,28 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    de ce qui est montré sur le total. Aucun écran de l'app ne grandit sans
    fin.]
 
-« 1 oui  2 ) regarde sur lenachweis pdf 3) oui » (08.10.2026, Wilfrid, CEO, à 1 h 12, réponses aux trois questions de l'import 440 : ① « Absperrposten » vaut-il SIPO, code 100 ? ② « Helfer ATWS », « ATWS Helfer », « HFE Helfer » : quelle fonction paie ? ③ « RINGO » en KW 41 est-ce Ringo Fischer ?)
+« 1 oui  2 ) regarde sur lenachweis pdf 3) oui » (08.10.2026, Proprietaire, CEO, à 1 h 12, réponses aux trois questions de l'import 440 : ① « Absperrposten » vaut-il SIPO, code 100 ? ② « Helfer ATWS », « ATWS Helfer », « HFE Helfer » : quelle fonction paie ? ③ « RINGO » en KW 41 est-ce Ringo Fischer ?)
 
 [→ (463) IMPORT DE L'EINSATZPLANUNG, TROIS RÈGLES : ① « ABSPERRPOSTEN » EST
    SIPO (CODE 100) ; ② POUR « HELFER ATWS », « ATWS HELFER » ET « HFE HELFER »,
    LA FONCTION QUI PAIE SE LIT SUR LE LEISTUNGSNACHWEIS PDF (l'original de
-   Wilfrid et ses manuels, clause 230) ; ③ « RINGO » EST RINGO FISCHER. Reçu
+   Proprietaire et ses manuels, clause 230) ; ③ « RINGO » EST RINGO FISCHER. Reçu
    le 08.10.2026. Le lecteur applique ① et ③ (fiche de Ringo Fischer par son
    identifiant Stammdaten), et ② se lit dans les colonnes de fonction de
    l'original du Leistungsnachweis : le rôle qui y a sa colonne est celui qui
    paie, l'autre mot est une précision, et le résultat s'inscrit ici.]
 
-[Clause 463, appliquée (bab3902ce, fusionné) : ① « Absperrposten » lu SIPO (100), l'original FWD et FSG imprime « A = Sicherungsposten / Absperrposten » ; ② « HFE Helfer » lu 425 (« V: HFE-Bediener ATWS » sur l'original InfraGO), « Helfer ATWS » et « ATWS Helfer » lus 375 HIB (« F: HIB » sur l'InfraGO, « G = Helfer im Bahnbetrieb » sur le FWD ; les originaux n'impriment ATWS que comme Bediener) : lecture de la légende par la coordination (456), à renverser d'un mot si Wilfrid veut 400 ; ③ « RINGO » lu Ringo Fischer par le nom, sans identifiant (aucune fiche dans le dépôt ; à relever dans les Stammdaten de production). KW 41 : 146 personnes, KW 42 : 99, plus aucune cellule inconnue.]
+[Clause 463, appliquée (bab3902ce, fusionné) : ① « Absperrposten » lu SIPO (100), l'original FWD et FSG imprime « A = Sicherungsposten / Absperrposten » ; ② « HFE Helfer » lu 425 (« V: HFE-Bediener ATWS » sur l'original InfraGO), « Helfer ATWS » et « ATWS Helfer » lus 375 HIB (« F: HIB » sur l'InfraGO, « G = Helfer im Bahnbetrieb » sur le FWD ; les originaux n'impriment ATWS que comme Bediener) : lecture de la légende par la coordination (456), à renverser d'un mot si Proprietaire veut 400 ; ③ « RINGO » lu Ringo Fischer par le nom, sans identifiant (aucune fiche dans le dépôt ; à relever dans les Stammdaten de production). KW 41 : 146 personnes, KW 42 : 99, plus aucune cellule inconnue.]
 
-« helfer atws n est pas hiba » (08.10.2026, Wilfrid, CEO, à 1 h 44, sur la lecture ② de la clause 463)
+« helfer atws n est pas hiba » (08.10.2026, Proprietaire, CEO, à 1 h 44, sur la lecture ② de la clause 463)
 
 [→ (464) « HELFER ATWS » ET « ATWS HELFER » NE SONT PAS HIB (375). Reçu le
    08.10.2026 : la lecture de la légende par la coordination est renversée.
    La fonction revient à 400 (Helfer ATWS, la lecture d'avant par le premier
-   mot) ; « HFE Helfer » reste 425. À confirmer par Wilfrid si 400 n'est pas
+   mot) ; « HFE Helfer » reste 425. À confirmer par Proprietaire si 400 n'est pas
    le bon code.]
 
-« athelfer atws et hib n est pas la meme chose » puis « 400 est mit pourquoi? » (08.10.2026, Wilfrid, CEO, à 1 h 46, sur la clause 464)
+« athelfer atws et hib n est pas la meme chose » puis « 400 est mit pourquoi? » (08.10.2026, Proprietaire, CEO, à 1 h 46, sur la clause 464)
 
 [→ (465) « HELFER ATWS » N'EST NI HIB (375, HILFSBEDIENER) NI 400 (ATWS BED,
    LE BEDIENER) : C'EST UNE AUTRE CHOSE. Reçu le 08.10.2026 ; la clause 464
@@ -8509,19 +8509,19 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    fonctions de la maison (src/lib/funktionen.js) ne connaît pas de « Helfer
    ATWS » : 100 SI, 150 SA, 175 SA W, 200 ARB, 225 ARB W, 250 BAE, 275 MO LF,
    300 SAS, 325 BÜP, 350 HBÜP, 375 HIB, 400 ATWS BED, 425 WS HFE. Tant que
-   Wilfrid n'a pas dit quel code (existant ou nouveau, avec son sigle, son nom
+   Proprietaire n'a pas dit quel code (existant ou nouveau, avec son sigle, son nom
    et sa paie), l'import lit « Helfer ATWS » et « ATWS Helfer » SANS fonction,
    avec la tête entière en remarque, et l'écran le montre comme poste à
    classer, jamais comme HIB ni comme ATWS BED.]
 
-« je crois  que Helfer atws = arbeiter » (08.10.2026, Wilfrid, CEO, à 1 h 58, sur la clause 465)
+« je crois  que Helfer atws = arbeiter » (08.10.2026, Proprietaire, CEO, à 1 h 58, sur la clause 465)
 
 [→ (466) « HELFER ATWS » ET « ATWS HELFER » SONT ARBEITER, CODE 200 ARB. Reçu
    le 08.10.2026 : la clause 465 est close. L'import lit ces deux têtes comme
    200 ARB, « Helfer » et « ATWS » restent en remarque ; « HFE Helfer » reste
-   425. Si Wilfrid revient sur son « je crois », un mot suffit.]
+   425. Si Proprietaire revient sur son « je crois », un mot suffit.]
 
-« dans le leistungsnachweis arbeiter ne remonte pas...mais ca monte au lohn... » (08.10.2026, Wilfrid, CEO, à 2 h 00, après la clause 466)
+« dans le leistungsnachweis arbeiter ne remonte pas...mais ca monte au lohn... » (08.10.2026, Proprietaire, CEO, à 2 h 00, après la clause 466)
 
 [→ (467) L'ARBEITER (200 ARB, 225 ARB W, DONC AUSSI « HELFER ATWS » PAR LA
    CLAUSE 466) NE REMONTE PAS DANS LE LEISTUNGSNACHWEIS, MAIS MONTE AU LOHN.
@@ -8530,18 +8530,18 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    écartent les codes 200 et 225 ; la paie les compte avec leur taux ; les
    bancs de 410 ④ et de l'import gardent que « Helfer ATWS » suit ce chemin.]
 
-« ignore ca...c est annuler Les concepts relus donnent neuf écrans écrits mais jamais montés, une porte absente (l'ArbZG à l'écriture du plan, pour la déclaration DB du 13.10) » (08.10.2026, Wilfrid, CEO, à 2 h 02, sur le rapport de la couverture 455)
+« ignore ca...c est annuler Les concepts relus donnent neuf écrans écrits mais jamais montés, une porte absente (l'ArbZG à l'écriture du plan, pour la déclaration DB du 13.10) » (08.10.2026, Proprietaire, CEO, à 2 h 02, sur le rapport de la couverture 455)
 
 [→ (468) LE LOT A DE LA COUVERTURE EST ANNULÉ : LA DÉCLARATION DB DU 13.10
    (ZUSTÄNDIGKEITSMATRIX, MATRICE DES EXIGENCES) ET LA PORTE ArbZG À
    L'ÉCRITURE DU PLAN NE SE PROGRAMMENT PAS. Reçu le 08.10.2026 ; l'agent du
    lot A est arrêté, sa branche w455-lot-a n'est pas fusionnée. Les lots C
    et D (écrans SMART et Datencenter) restent en cours jusqu'au mot de
-   Wilfrid sur les neuf écrans.]
+   Proprietaire sur les neuf écrans.]
 
 [CINQUIÈME CHAÎNE FAITE, 08.10.2026 à 1 h 55 : tête 779d41e7a (c9005ce86 plus les corrections des dix rouges 131dfd4c3 et des quatre vrais rouges de la suite), suite complète EXIT=1 à 1 h 37 sur 2 014 fichiers (4 délais dépassés rejoués verts, 4 vrais rouges corrigés), rejeu des 17 fichiers 215 verts, build et lint à zéro, deploy:beide EXIT=0 de 1 h 53 à 1 h 55, paquet index-BBdSkgyv.js, staging Version 831dbd59, production Version bbcf90c8, sonde : 216 morceaux et 21 marques sur les deux mondes, identiques (428, 429). Le socle est en avance d'une quarantaine de commits (lots de la nuit) : la sixième chaîne les porte.]
 
-« je t ai dit que dans le wochenplan les baustellenkasten doivent avoir la meme taille..si il ya plus demitarbeitr il doit avoir un systeme de scrolling dans la miniature...mais chaque baustellnkasten (miniature )doivent avoir la meme taille » (08.10.2026, Wilfrid, CEO, à 2 h 24, dans la fenêtre de coordination)
+« je t ai dit que dans le wochenplan les baustellenkasten doivent avoir la meme taille..si il ya plus demitarbeitr il doit avoir un systeme de scrolling dans la miniature...mais chaque baustellnkasten (miniature )doivent avoir la meme taille » (08.10.2026, Proprietaire, CEO, à 2 h 24, dans la fenêtre de coordination)
 
 [→ (469) DANS LE WOCHENPLAN, CHAQUE MINIATURE DE BAUSTELLENKASTEN A LA MÊME
    TAILLE ; QUAND IL Y A PLUS DE MITARBEITER, LA MINIATURE DÉFILE À
@@ -8553,33 +8553,33 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    et les cartes d'une même ligne et d'une même grille sont toutes de la
    même hauteur ; au téléphone comme au bureau ; mesuré au navigateur.]
 
-« ca semble pas encore le cas sur le telephone les tailles des miniatures » (08.10.2026, Wilfrid, CEO, à 2 h 27, sur la clause 469 ; le téléphone sert alors la cinquième chaîne, 779d41e7a, antérieure à l'ordre : la clause 469 n'est pas encore en ligne, elle part avec la chaîne qui suit le sha mesuré de l'agent du Wochenplan)
+« ca semble pas encore le cas sur le telephone les tailles des miniatures » (08.10.2026, Proprietaire, CEO, à 2 h 27, sur la clause 469 ; le téléphone sert alors la cinquième chaîne, 779d41e7a, antérieure à l'ordre : la clause 469 n'est pas encore en ligne, elle part avec la chaîne qui suit le sha mesuré de l'agent du Wochenplan)
 
-« lance la chaine 7 des que la 6 est finie » (08.10.2026, Wilfrid, CEO, à 3 h 34, dans la fenêtre de coordination)
+« lance la chaine 7 des que la 6 est finie » (08.10.2026, Proprietaire, CEO, à 3 h 34, dans la fenêtre de coordination)
 
 [→ (470) LA CHAÎNE 7 PART DÈS QUE LA CHAÎNE 6 EST FINIE. Reçu le 08.10.2026 :
    sur la tête du socle du moment (f45a2b6b1 ou plus, le lot H s'il est
    rendu), même protocole (rouges corrigés en amont, build, lint, suite
    complète seule sur la machine, deploy:beide par &&, sonde des deux
    mondes), avec en plus l'ouverture de la porte d'entrée (AuthGate) sur le
-   staging en navigation privée, sans toucher au compte de Wilfrid.]
+   staging en navigation privée, sans toucher au compte de Proprietaire.]
 
-« ok corrige les rouges et deploie » (08.10.2026, Wilfrid, CEO, à 3 h 45, sur le rendu de la suite de la chaîne 6 : 20 fichiers rouges, 24 tests sur 29 217)
+« ok corrige les rouges et deploie » (08.10.2026, Proprietaire, CEO, à 3 h 45, sur le rendu de la suite de la chaîne 6 : 20 fichiers rouges, 24 tests sur 29 217)
 
 [→ (471) LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le
    08.10.2026 ; l'agent de la chaîne 6 corrige en amont, rejoue seuls, pose,
    déploie sur les deux mondes et mesure ; la chaîne 7 suit (470).]
 
-« il doit ne doit pas freiner le deploiement...qu on ne l attende pas pour deploiyer..que son deploiement arrive a la fin quand tout est fini » (08.10.2026, Wilfrid, CEO, à 3 h 52, sur le lot H de la Seitenabdeckung)
+« il doit ne doit pas freiner le deploiement...qu on ne l attende pas pour deploiyer..que son deploiement arrive a la fin quand tout est fini » (08.10.2026, Proprietaire, CEO, à 3 h 52, sur le lot H de la Seitenabdeckung)
 
 [→ (472) LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE
    L'ATTEND PAS ; SON TRAVAIL PART DANS LA DERNIÈRE CHAÎNE, QUAND TOUT EST
    FINI. Reçu le 08.10.2026. Les chaînes 6 et 7 partent sur la tête du socle
    sans la branche w455-lot-h ; elle se fusionne et se déploie en dernier.]
 
-[SIXIÈME CHAÎNE FAITE, 08.10.2026 à 3 h 58 : tête d9d8d1137 (le socle de la nuit entier, lots C, D, E, F, G, dossiers, signature, import, JosanWahl, menu, AuthGate compris), suite complète sur 1fcf9693e de 2 h 54 à 3 h 28 (34 minutes, 20 fichiers rouges corrigés en amont, 356 tests rejoués verts), build et lint à zéro, deploy:beide EXIT=0 de 3 h 56 à 3 h 58, paquet index-dMrSdiLm.js, staging Version 62961652, production Version 603aceac, sonde : 226 morceaux et toutes les marques sur les deux mondes, identiques (428, 429). Un banc reste rouge hors du paquet servi : n298 ⑪, parce que core.hooksPath de C:\Users\wilfr\josan-app a été réécrit en chemin absolu par un agent ; la commande `git config core.hooksPath scripts/githooks` revient à Wilfrid (refusée au classifieur). Le lot H (Seitenabdeckung, ee288d01b) est fusionné ensuite pour la chaîne 7, la dernière (470, 472).]
+[SIXIÈME CHAÎNE FAITE, 08.10.2026 à 3 h 58 : tête d9d8d1137 (le socle de la nuit entier, lots C, D, E, F, G, dossiers, signature, import, JosanWahl, menu, AuthGate compris), suite complète sur 1fcf9693e de 2 h 54 à 3 h 28 (34 minutes, 20 fichiers rouges corrigés en amont, 356 tests rejoués verts), build et lint à zéro, deploy:beide EXIT=0 de 3 h 56 à 3 h 58, paquet index-dMrSdiLm.js, staging Version 62961652, production Version 603aceac, sonde : 226 morceaux et toutes les marques sur les deux mondes, identiques (428, 429). Un banc reste rouge hors du paquet servi : n298 ⑪, parce que core.hooksPath de C:\Users\wilfr\josan-app a été réécrit en chemin absolu par un agent ; la commande `git config core.hooksPath scripts/githooks` revient à Proprietaire (refusée au classifieur). Le lot H (Seitenabdeckung, ee288d01b) est fusionné ensuite pour la chaîne 7, la dernière (470, 472).]
 
-« oui on doit aller a 100%..c est imperatif et obligatoire..creer les ecrans manquant etc.. » (08.10.2026, Wilfrid, CEO, à 4 h 05, sur la Seitenabdeckung à 523 vertes, 135 rouges, 30 non jouées)
+« oui on doit aller a 100%..c est imperatif et obligatoire..creer les ecrans manquant etc.. » (08.10.2026, Proprietaire, CEO, à 4 h 05, sur la Seitenabdeckung à 523 vertes, 135 rouges, 30 non jouées)
 
 [→ (473) LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS
    MANQUANTS SE CRÉENT. Reçu le 08.10.2026. Lot H2 : chaque recette rouge
@@ -8587,11 +8587,11 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    le monde semé par les portes de l'app, écran ou geste créé quand l'app
    manque), les 30 recettes des écrans neufs s'écrivent et se jouent, les 14
    bloquées reçoivent leur précondition ; les seules exceptions admises sont
-   celles qui demandent une décision de Wilfrid, nommées une par une ; le
+   celles qui demandent une décision de Proprietaire, nommées une par une ; le
    témoin src/diagnose/seiten-abdeckung.json fait foi et se commite sur la
    tête déployée.]
 
-« C est quoi ca? L application n est pas responsive lorsque le  telephone est en mode vertical.. » (08.10.2026, Wilfrid, CEO, à 4 h 12, dans la fenêtre de coordination, avec une capture du téléphone en production, sombre, écran Wochenplan KW 42 : au lieu de la grille, les panneaux « 21 × Kein Mitarbeiter mit diesem Namen », « 2 × Keine Startadresse hinterlegt », « ENTFERNUNGS-MATRIX · nichts zu berechnen · KEINE BAUSTELLEN-ADRESSE HINTERLEGT · 92 / 96 MIT STARTADRESSE · Adressen erfassen », « Entfernung korrigieren », « Planungsassistent · Woche vorschlagen (bouton doré plein pleine largeur) · Öffnen 37 », barre du bas Wochenplan · Unterkunft · Mehr)
+« C est quoi ca? L application n est pas responsive lorsque le  telephone est en mode vertical.. » (08.10.2026, Proprietaire, CEO, à 4 h 12, dans la fenêtre de coordination, avec une capture du téléphone en production, sombre, écran Wochenplan KW 42 : au lieu de la grille, les panneaux « 21 × Kein Mitarbeiter mit diesem Namen », « 2 × Keine Startadresse hinterlegt », « ENTFERNUNGS-MATRIX · nichts zu berechnen · KEINE BAUSTELLEN-ADRESSE HINTERLEGT · 92 / 96 MIT STARTADRESSE · Adressen erfassen », « Entfernung korrigieren », « Planungsassistent · Woche vorschlagen (bouton doré plein pleine largeur) · Öffnen 37 », barre du bas Wochenplan · Unterkunft · Mehr)
 
 [→ (474) L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le
    08.10.2026, dans la suite des clauses 403 et 405 (responsive et sombre,
@@ -8606,7 +8606,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    tous les écrans à 360, 375 et 412 px en portrait, clair et sombre, avec
    une recette par écran ; mesuré avant et après.]
 
-« Au moment de la signature le sakra comme le bauüberwacher doivent pouvoir voir le leistungsnachweis dans toute sa taille ..il doit pouvoir bien lire le leistungsnachweis de facon vollständigt » (08.10.2026, Wilfrid, CEO, à 4 h 26, dans la fenêtre de coordination, avec une capture du téléphone en production : « Kundenmodus · auf dem Gerät des Sakra Fabian Nack », « Das Dokument · Karlsruhe Gbf · 28.09.2026 – 05.10.2026 · Version 1 · Ihre Zone Nr. 12 · Sachlich richtig durch Auftraggeber », un bouton « Vergrößern », l'original du Leistungsnachweis rendu en vignette illisible de la largeur de l'écran, puis « Ihr Name »)
+« Au moment de la signature le sakra comme le bauüberwacher doivent pouvoir voir le leistungsnachweis dans toute sa taille ..il doit pouvoir bien lire le leistungsnachweis de facon vollständigt » (08.10.2026, Proprietaire, CEO, à 4 h 26, dans la fenêtre de coordination, avec une capture du téléphone en production : « Kundenmodus · auf dem Gerät des Sakra Fabian Nack », « Das Dokument · Karlsruhe Gbf · 28.09.2026 – 05.10.2026 · Version 1 · Ihre Zone Nr. 12 · Sachlich richtig durch Auftraggeber », un bouton « Vergrößern », l'original du Leistungsnachweis rendu en vignette illisible de la largeur de l'écran, puis « Ihr Name »)
 
 [→ (475) AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE
    LEISTUNGSNACHWEIS DANS TOUTE SA TAILLE ET LE LISENT EN ENTIER. Reçu le
@@ -8619,7 +8619,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    s'ouvre depuis cette vue ; au bureau la même lecture en grand ; mesuré
    au téléphone en portrait et en paysage.]
 
-« c est bien comme ca laisse » (08.10.2026, Wilfrid, CEO, sur les deux clichés avant et après de la respiration du menu de gauche)
+« c est bien comme ca laisse » (08.10.2026, Proprietaire, CEO, sur les deux clichés avant et après de la respiration du menu de gauche)
 
 [→ (476) LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU
    MENU EST CLOSE. Reçu le 08.10.2026. Le choix soumis et retenu : du RYTHME
@@ -8636,7 +8636,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    de fin de liste, plus aucune cible qui se déplace sous le doigt, et
    l'entrée active distinguée par quatre signes avec un contraste de 17,98.]
 
-« tu doisaussi untersuchen le systeme de notification...et les migration si tout es ok sinon tu les verbessern et les optimise » (08.10.2026, Wilfrid, CEO, à 4 h 34, dans la fenêtre de coordination)
+« tu doisaussi untersuchen le systeme de notification...et les migration si tout es ok sinon tu les verbessern et les optimise » (08.10.2026, Proprietaire, CEO, à 4 h 34, dans la fenêtre de coordination)
 
 [→ (477) LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT
    EST BON, RIEN NE BOUGE ; SINON ILS SONT AMÉLIORÉS ET OPTIMISÉS. Reçu le
@@ -8649,9 +8649,9 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    migrations non appliquées ou appliquées sans trace, les politiques RLS,
    les fonctions security definer, les index manquants sur les lectures
    fréquentes ; staging corrigé par l'agent, production préparée et remise
-   à Wilfrid commande par commande (décision du 08.08, classifieur).]
+   à Proprietaire commande par commande (décision du 08.08, classifieur).]
 
-« j ai dit que le seitenabdeckung n est pas dans la chaine 7...ca partira a part » (08.10.2026, Wilfrid, CEO, à 4 h 48, dans la fenêtre de coordination)
+« j ai dit que le seitenabdeckung n est pas dans la chaine 7...ca partira a part » (08.10.2026, Proprietaire, CEO, à 4 h 48, dans la fenêtre de coordination)
 
 [→ (478) LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR
    SA PROPRE CHAÎNE, QUAND ELLE EST À 100 % (473). Reçu le 08.10.2026,
@@ -8661,7 +8661,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    sur cette tête ; le lot H et le lot H2 continuent sur leurs branches et
    seront reposés d'un bloc, par un revert du revert, pour leur chaîne.]
 
-« tu te rappel du dernier test qui simulait la vie de l entreprise sur  2 semaines? des que tout sera planifier on va le lancer..mais avant on doit l adapter aux nouveaux update de l app et utiliser tout ce qui est deja semer dans le staging. le gatezweep et le seitenabdeckung...elabore donc sur cette mm base un concept de test qui simule toute la vie de l entreprise sur lapp sur 2 semaine comme la derniere fois..le test doit etre le plus optimiser possible..le but c st tester tout egalement  la tranversalité de toutes les fonctons , les interactions, le richtigkeit des chiffres etc » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+« tu te rappel du dernier test qui simulait la vie de l entreprise sur  2 semaines? des que tout sera planifier on va le lancer..mais avant on doit l adapter aux nouveaux update de l app et utiliser tout ce qui est deja semer dans le staging. le gatezweep et le seitenabdeckung...elabore donc sur cette mm base un concept de test qui simule toute la vie de l entreprise sur lapp sur 2 semaine comme la derniere fois..le test doit etre le plus optimiser possible..le but c st tester tout egalement  la tranversalité de toutes les fonctons , les interactions, le richtigkeit des chiffres etc » (08.10.2026, Proprietaire, CEO, dans la fenêtre du test d'entreprise)
 
 [→ (479) LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP
    D'AUJOURD'HUI. Reçu le 08.10.2026. Même base que le VT2609 de
@@ -8671,7 +8671,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    chiffres, de la façon la plus économe. Concept :
    docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md.]
 
-« non  je ne veux plus que u surcharge l app de nouveau donner..supbase me dit que lapp runningout du disc..doncsoit on erase completment le staging pour resemer a zero ..soit tu fais le concepten utlisant tout les semi qui sont deja la et tu ne resemme que les update » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+« non  je ne veux plus que u surcharge l app de nouveau donner..supbase me dit que lapp runningout du disc..doncsoit on erase completment le staging pour resemer a zero ..soit tu fais le concepten utlisant tout les semi qui sont deja la et tu ne resemme que les update » (08.10.2026, Proprietaire, CEO, dans la fenêtre du test d'entreprise)
 
 [→ (480) AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI
    SONT LÀ ET NE RESÈME QUE LES MISES À JOUR. Reçu le 08.10.2026. Voie
@@ -8680,7 +8680,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    production 42 Mo ; l'alerte ne vient pas du volume stocké, le débit
    d'écriture est soupçonné (concept §2 bis).]
 
-« tu dois lancer les agent sonnet 5 et opus 5 pour le test le maxi quil te faut » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+« tu dois lancer les agent sonnet 5 et opus 5 pour le test le maxi quil te faut » (08.10.2026, Proprietaire, CEO, dans la fenêtre du test d'entreprise)
 
 [→ (481) LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5,
    AUTANT QU'IL EN FAUT. Reçu le 08.10.2026. Exception explicite à « pas
@@ -8688,16 +8688,16 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    libre de la machine (clause du 24.09, tout en fonction de la RAM) ; un
    seul jeu d'écran à la fois.]
 
-« s il ya les decisions a prendre tu les prend selon ton vorschlag » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+« s il ya les decisions a prendre tu les prend selon ton vorschlag » (08.10.2026, Proprietaire, CEO, dans la fenêtre du test d'entreprise)
 
 [→ (482) LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le
    08.10.2026. Prises et motivées au §11 du concept : fenêtre du 26.11 au
    09.12.2026, agents par Workflow, coût agrégé de la main d'oeuvre pour le
    Statistiker, gel du paquet au J0, données gardées à la fin, lest non
-   supprimé. Restent à Wilfrid les gestes sur les comptes et sur la
+   supprimé. Restent à Proprietaire les gestes sur les comptes et sur la
    production.]
 
-« u deploie egalement en production et tu continue » (08.10.2026, Wilfrid, CEO, à 5 h 02, dans la fenêtre de coordination)
+« u deploie egalement en production et tu continue » (08.10.2026, Proprietaire, CEO, à 5 h 02, dans la fenêtre de coordination)
 
 [→ (483) CHAQUE CHAÎNE DÉPLOIE AUSSI EN PRODUCTION, ET LA COORDINATION
    CONTINUE SANS S'ARRÊTER. Reçu le 08.10.2026, confirmation des clauses 386,
@@ -8706,7 +8706,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    coordination juge, fusionne et enchaîne les chaînes jusqu'à ce que tout
    soit en ligne.]
 
-« Comme chaine 8 tu update les données demos pour toutes les nouvelles fonctions..et meme celles qui n en avait pas..les donnèes demo doivent expliquer tt l app » (08.10.2026, Wilfrid, CEO, à 5 h 12, dans la fenêtre de coordination)
+« Comme chaine 8 tu update les données demos pour toutes les nouvelles fonctions..et meme celles qui n en avait pas..les donnèes demo doivent expliquer tt l app » (08.10.2026, Proprietaire, CEO, à 5 h 12, dans la fenêtre de coordination)
 
 [→ (484) LA CHAÎNE 8 MET À JOUR LES DONNÉES DE DÉMO POUR TOUTES LES FONCTIONS
    NOUVELLES, ET MÊME CELLES QUI N'EN AVAIENT PAS : LES DONNÉES DE DÉMO
@@ -8722,7 +8722,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    seize profils ; la démo reste séparée du monde réel (Werksreset, données
    de test gardées). Puis la chaîne 8 déploie.]
 
-« La chaine 9 sera donc le seitenabdeckung.. » (08.10.2026, Wilfrid, CEO, à 5 h 14, dans la fenêtre de coordination)
+« La chaine 9 sera donc le seitenabdeckung.. » (08.10.2026, Proprietaire, CEO, à 5 h 14, dans la fenêtre de coordination)
 
 [→ (485) L'ORDRE DES CHAÎNES : LA CHAÎNE 7 (EN COURS) PORTE LE SOCLE DE LA
    NUIT SANS LA SEITENABDECKUNG ; LA CHAÎNE 8 PORTE LES DONNÉES DE DÉMO
@@ -8732,11 +8732,11 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    Entscheidungen, le film du Mitarbeiter) entrent dans la chaîne prête au
    moment de leur pose.]
 
-[Clause 477, état lu dans les terminaux de Wilfrid le 08.10.2026 vers 6 h 45 : ① core.hooksPath remis à scripts/githooks par Wilfrid (n298 ⑪ redevient vert) ; ② chaîne push en PRODUCTION : push-dispatch v5 et notify déployées par Wilfrid, `push-uhr-stellen.mjs production --anwenden` joué : 7/7 fonctions, secret Vault, VAPID posés, horloge active, interrupteur LEVÉ, sonde revenue, 0 appareil inscrit, 17 avis sans abonné en 24 h ; reste la preuve de bout en bout sur un téléphone (Profil, Benachrichtigungen, activer, Testbenachrichtigung) ; pg_net reste ouvert à PUBLIC, hors de portée du projet ; ③ les trois migrations W477 en production N'ONT PAS été appliquées : le `git pull` de C:\Users\wilfr\josan-app a été refusé (arbre principal avec des modifications et des fichiers non suivis d'une fenêtre fermée) et les fichiers manquaient (« Datei fehlt ») ; à rejouer depuis l'arbre de l'agent des migrations, qui porte les fichiers et le .env.]
+[Clause 477, état lu dans les terminaux de Proprietaire le 08.10.2026 vers 6 h 45 : ① core.hooksPath remis à scripts/githooks par Proprietaire (n298 ⑪ redevient vert) ; ② chaîne push en PRODUCTION : push-dispatch v5 et notify déployées par Proprietaire, `push-uhr-stellen.mjs production --anwenden` joué : 7/7 fonctions, secret Vault, VAPID posés, horloge active, interrupteur LEVÉ, sonde revenue, 0 appareil inscrit, 17 avis sans abonné en 24 h ; reste la preuve de bout en bout sur un téléphone (Profil, Benachrichtigungen, activer, Testbenachrichtigung) ; pg_net reste ouvert à PUBLIC, hors de portée du projet ; ③ les trois migrations W477 en production N'ONT PAS été appliquées : le `git pull` de C:\Users\wilfr\josan-app a été refusé (arbre principal avec des modifications et des fichiers non suivis d'une fenêtre fermée) et les fichiers manquaient (« Datei fehlt ») ; à rejouer depuis l'arbre de l'agent des migrations, qui porte les fichiers et le .env.]
 
-[Clause 477, suite, lu dans les terminaux de Wilfrid le 08.10.2026 vers 7 h 10 : les trois migrations W477 ONT ÉTÉ APPLIQUÉES en production par Wilfrid depuis C:UserswilfrAppDataLocalTempjosan-mig477 avec `migration-anwenden.mjs production … --anwenden` : 20261008100000 (cinq reprises, 1 103 lignes agissantes, cinq fonctions relues security definer, search_path public, pg_temp, execute postgres et service_role, authenticated seulement sur reprise_lohn_buero_pruefen), 20261008110000 (anon n'exécute plus aucune fonction), 20261008120000 (le registre ne ment plus) ; chacune inscrite dans schema_migrations et relue. Puis `migrationen-477-audit.mjs` : 0 lecture en échec sur les deux mondes ; registre 120 et 120 (il était 77 en production, 103 au staging) ; fonctions différentes 0 (il y en avait 68) ; policies 504 et 504, grants 1 039 et 1 039, matrice 531 et 531, rôles, types, cron, publication identiques. Ce qui reste et qui est voulu ou hors de nous, tel que l'AUDIT.md l'explique : 207 tables, 2 768 colonnes, 3 index et 9 fonctions au staging seul sont be_schluss_photo (supabase/nur-staging, jamais en production) ; 3 triggers storage.buckets.protect_bucket_control_* en production seule et pg_net 0.20.3 contre 0.20.4 sont la plateforme Supabase ; les 11 lignes de registre « différentes » portent le même numéro, le nom sans .sql au staging et avec .sql en production, cosmétique et non touché. Verdict : les migrations sont au même état dans les deux mondes.]
+[Clause 477, suite, lu dans les terminaux de Proprietaire le 08.10.2026 vers 7 h 10 : les trois migrations W477 ONT ÉTÉ APPLIQUÉES en production par Proprietaire depuis C:UserswilfrAppDataLocalTempjosan-mig477 avec `migration-anwenden.mjs production … --anwenden` : 20261008100000 (cinq reprises, 1 103 lignes agissantes, cinq fonctions relues security definer, search_path public, pg_temp, execute postgres et service_role, authenticated seulement sur reprise_lohn_buero_pruefen), 20261008110000 (anon n'exécute plus aucune fonction), 20261008120000 (le registre ne ment plus) ; chacune inscrite dans schema_migrations et relue. Puis `migrationen-477-audit.mjs` : 0 lecture en échec sur les deux mondes ; registre 120 et 120 (il était 77 en production, 103 au staging) ; fonctions différentes 0 (il y en avait 68) ; policies 504 et 504, grants 1 039 et 1 039, matrice 531 et 531, rôles, types, cron, publication identiques. Ce qui reste et qui est voulu ou hors de nous, tel que l'AUDIT.md l'explique : 207 tables, 2 768 colonnes, 3 index et 9 fonctions au staging seul sont be_schluss_photo (supabase/nur-staging, jamais en production) ; 3 triggers storage.buckets.protect_bucket_control_* en production seule et pg_net 0.20.3 contre 0.20.4 sont la plateforme Supabase ; les 11 lignes de registre « différentes » portent le même numéro, le nom sans .sql au staging et avec .sql en production, cosmétique et non touché. Verdict : les migrations sont au même état dans les deux mondes.]
 
-« ques ce qu il ya dans la chaine 7 et la chaine 7 bis? j espere que le film video n y ai pas compter...ca vient en avant derniere position avant le seitenabdeckung » (08.10.2026, Wilfrid, CEO, à 7 h 20, dans la fenêtre de coordination)
+« ques ce qu il ya dans la chaine 7 et la chaine 7 bis? j espere que le film video n y ai pas compter...ca vient en avant derniere position avant le seitenabdeckung » (08.10.2026, Proprietaire, CEO, à 7 h 20, dans la fenêtre de coordination)
 
 [→ (486) LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI
    DE LA CHAÎNE 7 BIS : IL VIENT EN AVANT-DERNIÈRE POSITION, JUSTE AVANT LA
@@ -8748,7 +8748,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    mp4, concept vidéo) ; le film reste dans sa fenêtre et son arbre
    josan-video jusqu'à son tour.]
 
-« c estdepuis qu il laufen..des  quil est vert il doit etre en prod » (08.10.2026, Wilfrid, CEO, à 7 h 14, dans la fenêtre du Wochenplan)
+« c estdepuis qu il laufen..des  quil est vert il doit etre en prod » (08.10.2026, Proprietaire, CEO, à 7 h 14, dans la fenêtre du Wochenplan)
 
 [→ (487) DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION. Reçu le
    08.10.2026. Le vert n'est plus une fin en soi : il est le DÉCLENCHEUR du
@@ -8761,9 +8761,9 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    build, la garde du staging, le témoin, la garde de la production. Un
    déploiement d'un seul monde reste soumis à un ordre explicite (428).
    Lecture avec la clause 426 et la règle « non déployé = inexistant » : un
-   correctif vert et non déployé n'existe pas pour Wilfrid.]
+   correctif vert et non déployé n'existe pas pour Proprietaire.]
 
-« la chaine 7b doit etre rapidement deployer » (08.10.2026, Wilfrid, CEO, à 7 h 15, dans la fenêtre du Wochenplan, en suite immédiate de la clause 487)
+« la chaine 7b doit etre rapidement deployer » (08.10.2026, Proprietaire, CEO, à 7 h 15, dans la fenêtre du Wochenplan, en suite immédiate de la clause 487)
 
 [→ (488) LA CHAÎNE 7 BIS SE DÉPLOIE VITE. Reçu le 08.10.2026, application
    nommée de la clause 487 à la chaîne en cours. État au moment de l'ordre,
@@ -8783,61 +8783,61 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 [Clause 484, exécution, posée sur le socle le 08.10.2026 à 8 h 05 (9a3bf1c1d, dix commits, avance rapide, branche w484-demodaten, arbre Temp\josan-demo484). Mesure au navigateur sur les quinze tuiles et les sept onglets du Mitarbeiter, 445 écrans : avant, trois écrans VIDE (Audit-Mappe), deux BLOQUE, Lage à zéro pour Zwilling, Assistent, Kette et Radar, zéro dossier dans les trois piles, neuf boîtes des Abteilungen vides, cinq Fuhrpark sans assurance, Chat et Anträge du Mitarbeiter vides ; après, 0 VIDE, 0 BLOQUE, 320 REMPLI, 132 PARTIEL (inconnus nommés « nicht gemessen » ou sol juste), aucun débordement. Semis : smart.demodata.js (quatre dossiers par leurs portes : ouvert avec décision notée et témoin passé au Teamleiter, Tankbelege ajournés trois jours avec motif, Mannheim Rbf clos par décision nommée, Speyer Bf pris puis résolu par Josan en attente de confirmation ; deux photos de la file ; un mot accepté et un proposé au Wörterbuch), auditMappe.demodata.js (une Mappe avec périmètre, constats vorhanden, fehlt, nicht gemessen, Gleissicherung V12 conforme et V10 au lieu de V11, une Mappe retirée avec motif), zwillingKette.demodata.js (chaîne d'absence maladie à Mannheim Rbf avec remplaçant, variante de Machbarkeit en attente), altSchirme.demodata.js (six fils vers les Abteilungen dont une réponse de la Lohnbuchhaltung, deux assurances au Fuhrpark dont une qui finit dans trois semaines), datencenterVorschlaege.demodata.js (le passage de la maison tourne et dit zéro proposition au lieu d'en inventer), demoData.js (deux Schichten datées, clause 410 ; une demande de congé en attente), kraftstoff (motifs de la liste fermée, clause 416), demoWeltOktober.js (relit toutes les lectures react-query après le semis : la Lage lisait avant la fin). Chaque semis commence par son cas écrit, ne s'écrit que si sa clé est vide, rejoue sans doubler. Bancs : 83 fichiers, 960 tests verts, dont le banc neuf wortlaut-484 (10). Décisions (456) : rien de semé dans ce qui vit sur l'appareil (ordres à Josan, Daueraufträge, favoris, récents) ; le Zwilling du Wochenplan est un état d'écran, c'est la variante de Machbarkeit qui alimente la Lage ; la démo ne signe à la place de personne ; App.jsx intact. Reste nommé : Leistungsnachweis dépassé par le plan (exige App.jsx), Lohnabrechnungen dans l'état de la coque, contacts du Material-QR, classeur d'import de démo, profil choisi avant la fin du semis dont les portes peuvent refuser (Teamleiter, Projekte vides), ids des cloches FG et Unterkunft non relevés un par un, chaînage dossier vers cloche Unterkunft non semé. Écart avoué : trois vitest ciblés entre 5 h 18 et 5 h 50 pendant la suite 7 bis. Entre dans la chaîne 8.]
 
 [Clause 474, exécution, posée sur le socle le 08.10.2026 à 8 h 10 (fusion fa432604b de origin/w474-responsive 8561d6b62, sans conflit). Wochenplan au téléphone, mesuré au navigateur à 360, 375 et 412 px, clair et sombre : haut de la grille à 2 716, 2 723 et 2 604 px avant (près de trois écrans de défilement), 341 px après, la barre des jours dans le premier écran ; onze blocs au-dessus de la grille et huit panneaux de la Dispo dépliés avant, zéro après ; ordre au téléphone : barre de la semaine, recherche sur une ligne, grille et Kasten ouvert, gestes de la semaine, puis onze dépliants d'une ligne de 48 px (Josan denkt mit, Planungsqualität, Entfernungs-Matrix, Planungsassistent, Reihenfolge, Fahrten, Optimierbar, Unterkunft-Fälle, Plan / Ist, Zwilling, Kosten, Frage an Josan, et la Saat quand elle existe), un dépliant ouvert borné à min(56vh, 480px) et défilant à l'intérieur ; le nom de la Baustelle passe de 18 à 44 px de cible ; la flèche « semaine suivante » était hors écran (bord droit à 430 px sur 360) sur neuf écrans, elle est rentrée ; hauteur de la page de 7 672 à 6 500 px à 360. Tous les écrans, 540 relevés : débords 37, 28 et 9 avant, zéro après ; cibles sous 44 px 12 puis 0 ; textes coupés sans title 23, 20 et 19 puis 0 ; aplats d'or 212 dans 38 vues puis 54 dans 32 (le geste principal unique reste doré, LA FINITION). Une seule source d'ordre : src/lib/planung/dispoReihenfolge.js ; crochet src/modules/einsatzsteuerung/useTelefonHoch.js ; breakpoint 620 px ; au bureau rien n'a bougé. Les deux défauts vus par la fenêtre du film : la cloche du Mitarbeiter laissait voir la Zeiterfassung (z-index de .mahead 20 comme .schirm-kopf, passé à 30) ; le turc restait allemand parce que le signal josan:sprache-bereit ne redessinait qu'AuthGate, App l'écoute désormais. Registre P5 : écran telefon-hochformat-474, 81 recettes. Bancs : 22 fichiers, 490 tests verts dont wortlaut-474-portrait (21). Reste : barre des jours claire en thème sombre (territoire de 469), quatre boutons dorés du Fuhrpark à trancher avec son dessin, générateur P5 à resynchroniser. Écarts avoués : mesure d'avant finie une minute après le départ de la suite 7 bis ; bancs et mesure relancés à 7 h 05 pendant le lauf 3, arrêtés sur ordre. Entre dans la chaîne 8.]
-« tout a l heure quand on regardait l app on avait l impression que l app etait designer comme ci c etait sur un ecran curve...c etait tres beau pourquoi as tu enlever cette effet? » (08.10.2026, Wilfrid, CEO, vers 7 h 35, dans la fenêtre « Effet d'écran courbe disparu »)
+« tout a l heure quand on regardait l app on avait l impression que l app etait designer comme ci c etait sur un ecran curve...c etait tres beau pourquoi as tu enlever cette effet? » (08.10.2026, Proprietaire, CEO, vers 7 h 35, dans la fenêtre « Effet d'écran courbe disparu »)
 
-« stp remet cette effet incurver j ai trouver ca tres tres beau » (08.10.2026, Wilfrid, CEO, vers 7 h 40, même fenêtre)
+« stp remet cette effet incurver j ai trouver ca tres tres beau » (08.10.2026, Proprietaire, CEO, vers 7 h 40, même fenêtre)
 
-« vers 4h l effet etait encore la...la tout est redevenu platonique » et « c est tjrs beau mais avec cet effet incurver c etait incoryable » (08.10.2026, Wilfrid, CEO, vers 7 h 42, même fenêtre)
+« vers 4h l effet etait encore la...la tout est redevenu platonique » et « c est tjrs beau mais avec cet effet incurver c etait incoryable » (08.10.2026, Proprietaire, CEO, vers 7 h 42, même fenêtre)
 
-« on avait l impression que tout l app etait comme un cockpit...tout ca a disparu » (08.10.2026, Wilfrid, CEO, vers 7 h 44, même fenêtre)
+« on avait l impression que tout l app etait comme un cockpit...tout ca a disparu » (08.10.2026, Proprietaire, CEO, vers 7 h 44, même fenêtre)
 
-« le wochenplan n etai po si mochen ne me fai po rentrer 9 ans en arriere » (08.10.2026, Wilfrid, CEO, vers 7 h 48, même fenêtre, devant le navigateur intégré)
+« le wochenplan n etai po si mochen ne me fai po rentrer 9 ans en arriere » (08.10.2026, Proprietaire, CEO, vers 7 h 48, même fenêtre, devant le navigateur intégré)
 
-[→ (489 a) RIEN N'AVAIT ÉTÉ ENLEVÉ. Constat du 08.10.2026, mesuré et non supposé : la feuille de style de la coque (html, body, .app-bg, .shell, .side, .main, .content, .mainbar) est IDENTIQUE entre la version en ligne jusqu'à 7 h 29 (de12e5c7) et celle en ligne depuis (c51237abf), au résolveur de cascade hors ligne, à la seule différence de `236px` devenu `var(--side-w)`, même valeur. Aucun commit d'aucune fenêtre depuis le 07.10 au soir n'a retiré une perspective, une rotation, une vignette ni un dégradé radial. Ce que Wilfrid a vu de « moche » (« 9 ans en arrière ») était le serveur local de l'arbre principal `C:\Users\wilfr\josan-app`, resté à la tête du 07.10 à 01 h 34 (4fb68befc), 526 commits derrière `origin/v2-socle` et sans le Wochenplan en lignes (211349d0). Le serveur a été arrêté et remplacé par un serveur sur l'arbre de déploiement (c51237abf, `josan-kopf`, port 5219). Leçon : un aperçu se sert depuis la tête du socle, jamais depuis un arbre dont on n'a pas lu le `git log -1`.]
+[→ (489 a) RIEN N'AVAIT ÉTÉ ENLEVÉ. Constat du 08.10.2026, mesuré et non supposé : la feuille de style de la coque (html, body, .app-bg, .shell, .side, .main, .content, .mainbar) est IDENTIQUE entre la version en ligne jusqu'à 7 h 29 (de12e5c7) et celle en ligne depuis (c51237abf), au résolveur de cascade hors ligne, à la seule différence de `236px` devenu `var(--side-w)`, même valeur. Aucun commit d'aucune fenêtre depuis le 07.10 au soir n'a retiré une perspective, une rotation, une vignette ni un dégradé radial. Ce que Proprietaire a vu de « moche » (« 9 ans en arrière ») était le serveur local de l'arbre principal `C:\Users\wilfr\josan-app`, resté à la tête du 07.10 à 01 h 34 (4fb68befc), 526 commits derrière `origin/v2-socle` et sans le Wochenplan en lignes (211349d0). Le serveur a été arrêté et remplacé par un serveur sur l'arbre de déploiement (c51237abf, `josan-kopf`, port 5219). Leçon : un aperçu se sert depuis la tête du socle, jamais depuis un arbre dont on n'a pas lu le `git log -1`.]
 
-« stp rend la version actuelle du code avec encore un peut plus cette effet ...tu dois faire ca sur la version actuelle du code..on doit avoir l impression qu on est sur un cockpit d un avion  bref l effet curve la est tres beau..rend ca plus premium ..prend en compte tout les update actuelle..fait ca sur la version actuelle...et tu deploiera ca avecla chaine 8...mets toi en harmonie avec tout ce qui se fait maintenant.. » (08.10.2026, Wilfrid, CEO, vers 7 h 52, même fenêtre)
+« stp rend la version actuelle du code avec encore un peut plus cette effet ...tu dois faire ca sur la version actuelle du code..on doit avoir l impression qu on est sur un cockpit d un avion  bref l effet curve la est tres beau..rend ca plus premium ..prend en compte tout les update actuelle..fait ca sur la version actuelle...et tu deploiera ca avecla chaine 8...mets toi en harmonie avec tout ce qui se fait maintenant.. » (08.10.2026, Proprietaire, CEO, vers 7 h 52, même fenêtre)
 
-« montre moi le resulta avnt de deployer...n oublie pas egalmen l ecran sur lequel on travaille au bureau..tient en compte..c est un ecran incurver...mais meme sur l ordi(ecran normal ) il doit avoir cet effet..mais sur l ecran incurver ca doit egalement etre tres tres beau..comme sur l ecran normal » (08.10.2026, Wilfrid, CEO, vers 7 h 58, même fenêtre)
+« montre moi le resulta avnt de deployer...n oublie pas egalmen l ecran sur lequel on travaille au bureau..tient en compte..c est un ecran incurver...mais meme sur l ordi(ecran normal ) il doit avoir cet effet..mais sur l ecran incurver ca doit egalement etre tres tres beau..comme sur l ecran normal » (08.10.2026, Proprietaire, CEO, vers 7 h 58, même fenêtre)
 
-[→ (489) LE COCKPIT : L'EFFET D'ÉCRAN INCURVÉ, PLUS PRÉSENT ET PLUS PREMIUM, SUR LA VERSION ACTUELLE, MONTRÉ AVANT DE PARTIR AVEC LA CHAÎNE 8. Reçu le 08.10.2026. Lecture : l'effet que Wilfrid aime est celui de la tête actuelle (la nuit navy du menu, le verre, l'or, les fonds radiaux) ; il en veut « encore un peu plus », au sens d'un cockpit d'avion, sur l'écran normal ET sur le LG 34 pouces 21:9 incurvé du bureau (2560 x 1080), sans que l'un soit sacrifié à l'autre. Exécution : un bloc en FIN de `src/styles.js`, étiqueté « WORTLAUT 489 », jetons seulement (--kurve-rand, --kurve-licht, --kurve-tiefe, --kurve-seite, --kurve-rund), sans couleur en dur, sans dégradé, sans !important : un voile de bord posé par une couche fixe muette (.app-bg::after, z-index 40, sous les tiroirs et les modales), un reflet d'un pixel à l'arête haute, la colonne du menu éclairée par le haut (.side::after). Sur l'écran normal le voile ferme les quatre bords à égalité (140 px) ; au-dessus de 1900 et 2400 px deux bandes latérales plus larges suivent la courbure physique du 21:9. Sous 1021 px et au papier, rien. Lot annoncé à la coordination avant le premier geste (règle du 08.10, 2 h 30) ; réponse : lot à cette fenêtre seule, chaîne 8 tenue par la coordination, départ vers 8 h 30, branche posée avant en avance rapide. Gardes : bancs p0.design-premium, p3.coque, charte4b.sweep ; captures à 1280, 1600 et 2560 x 950, clair et sombre, montrées à Wilfrid avant de poser. La suite complète et le déploiement sont ceux de la chaîne 8 (487).]
+[→ (489) LE COCKPIT : L'EFFET D'ÉCRAN INCURVÉ, PLUS PRÉSENT ET PLUS PREMIUM, SUR LA VERSION ACTUELLE, MONTRÉ AVANT DE PARTIR AVEC LA CHAÎNE 8. Reçu le 08.10.2026. Lecture : l'effet que Proprietaire aime est celui de la tête actuelle (la nuit navy du menu, le verre, l'or, les fonds radiaux) ; il en veut « encore un peu plus », au sens d'un cockpit d'avion, sur l'écran normal ET sur le LG 34 pouces 21:9 incurvé du bureau (2560 x 1080), sans que l'un soit sacrifié à l'autre. Exécution : un bloc en FIN de `src/styles.js`, étiqueté « WORTLAUT 489 », jetons seulement (--kurve-rand, --kurve-licht, --kurve-tiefe, --kurve-seite, --kurve-rund), sans couleur en dur, sans dégradé, sans !important : un voile de bord posé par une couche fixe muette (.app-bg::after, z-index 40, sous les tiroirs et les modales), un reflet d'un pixel à l'arête haute, la colonne du menu éclairée par le haut (.side::after). Sur l'écran normal le voile ferme les quatre bords à égalité (140 px) ; au-dessus de 1900 et 2400 px deux bandes latérales plus larges suivent la courbure physique du 21:9. Sous 1021 px et au papier, rien. Lot annoncé à la coordination avant le premier geste (règle du 08.10, 2 h 30) ; réponse : lot à cette fenêtre seule, chaîne 8 tenue par la coordination, départ vers 8 h 30, branche posée avant en avance rapide. Gardes : bancs p0.design-premium, p3.coque, charte4b.sweep ; captures à 1280, 1600 et 2560 x 950, clair et sombre, montrées à Proprietaire avant de poser. La suite complète et le déploiement sont ceux de la chaîne 8 (487).]
 
-« super genau muss es sein et ca ne doit plus changer » (08.10.2026, Wilfrid, CEO, vers 8 h 12, même fenêtre, devant le volet du navigateur à 1 600 px, thème sombre, branche w489-cockpit-kurve)
+« super genau muss es sein et ca ne doit plus changer » (08.10.2026, Proprietaire, CEO, vers 8 h 12, même fenêtre, devant le volet du navigateur à 1 600 px, thème sombre, branche w489-cockpit-kurve)
 
-[→ (489, validation) C'EST EXACTEMENT ÇA, ET ÇA NE CHANGE PLUS. Reçu le 08.10.2026. Le dessin du bloc 489 est VALIDÉ tel quel par Wilfrid, sur le volet du navigateur ; il devient une valeur figée de la maison, comme LA FINITION (421 à 426). Exécution : un banc `src/__tests__/wortlaut-489-der-cockpit.test.js` relit chaque valeur rendue (les cinq jetons dans les deux thèmes, la couche fixe et muette à z-index 40, les trois ombres intérieures, les trois paliers 1021 / 1900 / 2400, aucun plafond touché) ; qui en bouge une voit rouge. Toute retouche future de l'effet passe par un nouveau Wortlaut de Wilfrid, jamais par une « amélioration » d'une fenêtre. Une capture à 2 560 × 950 (l'écran du bureau) reste due quand la RAM le permet : la chaîne 8 tenait la machine (365 Mo libres) au moment de la validation.]
+[→ (489, validation) C'EST EXACTEMENT ÇA, ET ÇA NE CHANGE PLUS. Reçu le 08.10.2026. Le dessin du bloc 489 est VALIDÉ tel quel par Proprietaire, sur le volet du navigateur ; il devient une valeur figée de la maison, comme LA FINITION (421 à 426). Exécution : un banc `src/__tests__/wortlaut-489-der-cockpit.test.js` relit chaque valeur rendue (les cinq jetons dans les deux thèmes, la couche fixe et muette à z-index 40, les trois ombres intérieures, les trois paliers 1021 / 1900 / 2400, aucun plafond touché) ; qui en bouge une voit rouge. Toute retouche future de l'effet passe par un nouveau Wortlaut de Proprietaire, jamais par une « amélioration » d'une fenêtre. Une capture à 2 560 × 950 (l'écran du bureau) reste due quand la RAM le permet : la chaîne 8 tenait la machine (365 Mo libres) au moment de la validation.]
 
-« seulement par defaut tout les menu du plannungsassistant doivent etre verbergen.. avec la fleche... » (08.10.2026, Wilfrid, CEO, vers 8 h 14, fenêtre « Effet d'écran courbe disparu », devant le Wochenplan KW 42 de la démo dans le volet)
+« seulement par defaut tout les menu du plannungsassistant doivent etre verbergen.. avec la fleche... » (08.10.2026, Proprietaire, CEO, vers 8 h 14, fenêtre « Effet d'écran courbe disparu », devant le Wochenplan KW 42 de la démo dans le volet)
 
-« Je dis au niveau de wochenplan vorschlagen..juste ca » (08.10.2026, Wilfrid, CEO, vers 8 h 16, même fenêtre)
+« Je dis au niveau de wochenplan vorschlagen..juste ca » (08.10.2026, Proprietaire, CEO, vers 8 h 16, même fenêtre)
 
-« au niveau de ersatzt vorschlag..ca doit etre verborgen » (08.10.2026, Wilfrid, CEO, vers 8 h 18, même fenêtre)
+« au niveau de ersatzt vorschlag..ca doit etre verborgen » (08.10.2026, Proprietaire, CEO, vers 8 h 18, même fenêtre)
 
 [→ (490) LE PLANUNGSASSISTENT S'OUVRE REPLIÉ : TOUS LES JOURS FERMÉS PAR DÉFAUT, LA FLÈCHE LES OUVRE, ET « ERSATZ VORSCHLAGEN » EST CACHÉ AVEC EUX. Reçu le 08.10.2026. Lecture : « au niveau de wochenplan vorschlagen » désigne le panneau Planungsassistent du Wochenplan (celui qui porte « Woche vorschlagen ») ; « juste ça » borne l'ordre à ce panneau, les autres dépliants de la Dispo (Planungsqualität, Entfernungs-Matrix, Optimierbar) ne sont pas touchés. « Ersatz vorschlagen » n'est pas une section : c'est le bouton posé sur la ligne d'un conflit, à l'intérieur du groupe d'un jour ; il est donc caché par le repli du jour, et il reparaît quand on ouvre le jour par la flèche. Ce qui était : les jours s'ouvraient tous quand la liste comptait huit postes ou moins, et seul le premier quand elle était plus longue (`lang && i > 0`). Exécution : `PlanungsPanel.jsx`, `istZu` rend `true` par défaut pour tout jour que la personne n'a pas ouvert ; l'en-tête du jour garde ses comptes (conflits, postes ouverts), donc rien n'est caché sans être compté. Un jour ouvert à la main reste ouvert tant que le panneau vit (`zuTunZu`, mémoire du panneau, comme avant). Posé sur la branche w489-cockpit-kurve avec la clause 489, même départ.]
 
 [Clauses 484 et 485, exécution. CHAÎNE 8 FAITE : 8f6c693bd en ligne sur les deux mondes le 08.10.2026 à 8 h 41, paquet index-CTXytXpQ.js, Version IDs staging b44045ba-e06d-4578-a8af-50bbc43e3e95 et production e49128eb-f3f0-4474-946f-9d62b56ffeef, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Tête testée : fa432604b (démo 484, portrait 474, garde D1 et budget f2, notifications 477, dossier) ; suite complète de 8 h 03 à 8 h 28, seule sur la machine, 2 rouges sur 29 533 : flex-zeilen.sweep (code du 474 : le titre pa2-zeile>dispo-falte-titel sans plancher de lecture, corrigé par min-width:min(100%,14ch) dans styles.js, registre flex-zeilen.json régénéré) et smart-beifahrer-plan (banc qui épinglait une fin de signature, élargi avec motif) ; correction 8f6c693bd, son équivalent rebasé sur le socle 67549a312 ; rejoués seuls 3 bancs puis 43 bancs des planchers, 1 017 tests verts ; lint zéro sur 26 fichiers. 489 et 490 (cockpit, Planungsassistent replié) posés à 8 h 06 et 8 h 15, APRÈS le départ de la suite : NON déployés, selon l'ordre « après le démarrage, tu ne bouges plus de tête » ; le banc wortlaut-474-portrait qui exigeait le bloc 474 en dernier accepte désormais des blocs WORTLAUT de numéro supérieur (bb2cb8f61). Sondes à partir de 8 h 45 : les deux mondes servent index-CTXytXpQ.js et sw.js le porte ; 39 marques sur 39 sur les deux mondes, 235 morceaux, 0 illisible (sonde marken-lesen-kette8.mjs, liste corrigée : nurOriginal retiré, nav.link-kopieren) ; démo 484 et portrait 474 lus dans le paquet servi ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement. Vérifié par la coordination à 8 h 47 : josan-cockpit.de et le staging servent index-CTXytXpQ.js. Prochaine bascule, chaîne 8 bis : 489, 490, bb2cb8f61 et le film du Mitarbeiter (486), avec leur suite complète.]
 
-[Clauses 486, 489 et 490, coordination, 08.10.2026 à 8 h 55. CHAÎNE 8 BIS LANCÉE sur la tête du socle (au moins 3ad335c2f) avec le cockpit 489, le Planungsassistent replié 490, les rouges rebasés 67549a312 et le banc du portrait bb2cb8f61 : suite complète seule, build, deploy:beide, sondes. Décision (456) : le cockpit validé par Wilfrid (« super genau muss es sein et ca ne doit plus changer ») n attend pas le film, dont la pose est annoncée vers 10 h 30 (DE 2/3 rendus à 8 h 49, TR à suivre) ; le film devient la CHAÎNE 8 TER, toujours en avant-dernière position avant la Seitenabdeckung (486 tenu). Pose du film acceptée dans le dépôt : six mp4 (trois parties par langue, de et tr, chacun sous 25 Mo, 60 à 70 Mo au total) et deux posters, en UN commit à part du lecteur, pour qu'une réécriture future vers un stockage objet (R2) puisse l'ôter ; la dette R2 est nommée, aucun bucket sans Wilfrid.]
+[Clauses 486, 489 et 490, coordination, 08.10.2026 à 8 h 55. CHAÎNE 8 BIS LANCÉE sur la tête du socle (au moins 3ad335c2f) avec le cockpit 489, le Planungsassistent replié 490, les rouges rebasés 67549a312 et le banc du portrait bb2cb8f61 : suite complète seule, build, deploy:beide, sondes. Décision (456) : le cockpit validé par Proprietaire (« super genau muss es sein et ca ne doit plus changer ») n attend pas le film, dont la pose est annoncée vers 10 h 30 (DE 2/3 rendus à 8 h 49, TR à suivre) ; le film devient la CHAÎNE 8 TER, toujours en avant-dernière position avant la Seitenabdeckung (486 tenu). Pose du film acceptée dans le dépôt : six mp4 (trois parties par langue, de et tr, chacun sous 25 Mo, 60 à 70 Mo au total) et deux posters, en UN commit à part du lecteur, pour qu'une réécriture future vers un stockage objet (R2) puisse l'ôter ; la dette R2 est nommée, aucun bucket sans Proprietaire.]
 
-« Bon enleve cela dws profil..donne les mois juste ixi en tellechargement » (08.10.2026, Wilfrid, CEO, à 9 h 05, dans la fenêtre de coordination, en réponse à la question du stockage des six vidéos du film du Mitarbeiter)
+« Bon enleve cela dws profil..donne les mois juste ixi en tellechargement » (08.10.2026, Proprietaire, CEO, à 9 h 05, dans la fenêtre de coordination, en réponse à la question du stockage des six vidéos du film du Mitarbeiter)
 
-« Ca va peser pour rien dans l app » (08.10.2026, Wilfrid, CEO, à 9 h 06, dans la fenêtre de coordination, même sujet)
+« Ca va peser pour rien dans l app » (08.10.2026, Proprietaire, CEO, à 9 h 06, dans la fenêtre de coordination, même sujet)
 
-« Les videos u me les donnes juste ici sans les mettres dans l app chez les mitarbeiter » (08.10.2026, Wilfrid, CEO, à 9 h 08, dans la fenêtre de coordination, même sujet)
+« Les videos u me les donnes juste ici sans les mettres dans l app chez les mitarbeiter » (08.10.2026, Proprietaire, CEO, à 9 h 08, dans la fenêtre de coordination, même sujet)
 
 [→ (491) LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES
-   PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT.
+   PROFILS, ET LES VIDÉOS SONT REMISES À PROPRIETAIRE ICI, EN TÉLÉCHARGEMENT.
    Reçu le 08.10.2026. Conséquences : aucun lecteur vidéo, aucun bouton,
    aucune clé i18n, aucun mp4 ni poster n'entrent dans le dépôt ni dans un
    paquet déployé ; la chaîne 8 ter (film) est annulée, la chaîne 9
    (Seitenabdeckung) suit directement la 8 bis ; la question R2 tombe. Les
    fichiers mp4 (trois parties par langue, allemand et turc) sont livrés à
-   Wilfrid en téléchargement par la fenêtre vidéo, au fur et à mesure des
+   Proprietaire en téléchargement par la fenêtre vidéo, au fur et à mesure des
    rendus. Le concept docs/KONZEPT-VIDEO-MITARBEITER-2026-10-08.md reste
    comme chronique ; le Tutorial et les livrets du Mitarbeiter ne sont pas
    remplacés par le film dans l'app.]
 
 [Clauses 489 et 490, exécution. CHAÎNE 8 BIS FAITE : 3ad335c2f en ligne sur les deux mondes le 08.10.2026 à 9 h 16, paquet index-Ciki54au.js, Version IDs staging e57fadf1-6d83-49b7-ac0b-22b7110a05b4 et production 63130d0e-f34c-4b1c-86ce-67fbd9078123, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Suite complète de 8 h 50 à 9 h 13, seule sur la machine : 2 061 fichiers verts, 29 534 cas verts, aucun rouge, aucune correction. Lint zéro sur les quatre fichiers changés depuis 8f6c693bd. Sondes à 9 h 21 : les deux mondes servent index-Ciki54au.js et sw.js le porte ; 41 marques sur 41 sur les deux mondes, 235 morceaux, 0 illisible ; le cockpit 489 se lit par --kurve-rund et --kurve-tiefe:220px dans le paquet servi ; le 490 se lit dans PlanungsPanel par la forme repliée par défaut, l'ancienne forme a disparu ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement. flex-zeilen.json régénéré et commité (30daf6c54). Vérifié par la coordination à 9 h 24 : josan-cockpit.de et le staging servent index-Ciki54au.js. En ligne désormais, depuis la chaîne 6 de 3 h 58 : 7 bis (socle de la nuit), 8 (démo 484, portrait 474, D1, notifications 477, dossier), 8 bis (cockpit 489, Planungsassistent replié 490). Le film (491) ne va pas dans l'app. Reste la chaîne 9, la Seitenabdeckung.]
 
-« les schreenshot sont tres moches et pas professionelle..reprend les schreenshot..l application est tres moderne et tres beau...le film est moches  et il doit etre diviser meme en 6 parties et pas melanger...dabord start bref ca doit etre diviser par theme...s il fat 13 video fai les 13...s il faut moins ..fait moins...mais les schreenhshot et le darstellung sur le tel est tres tres moche....les captures doivent etre moderne...premium...faiat ca avec fabie 5.1 » (08.10.2026, Wilfrid, CEO, à 9 h 30, dans la fenêtre de coordination, après avoir regardé les parties 1 et 2 du film allemand)
+« les schreenshot sont tres moches et pas professionelle..reprend les schreenshot..l application est tres moderne et tres beau...le film est moches  et il doit etre diviser meme en 6 parties et pas melanger...dabord start bref ca doit etre diviser par theme...s il fat 13 video fai les 13...s il faut moins ..fait moins...mais les schreenhshot et le darstellung sur le tel est tres tres moche....les captures doivent etre moderne...premium...faiat ca avec fabie 5.1 » (08.10.2026, Proprietaire, CEO, à 9 h 30, dans la fenêtre de coordination, après avoir regardé les parties 1 et 2 du film allemand)
 
 [→ (492) LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT
    LAIDES ET NON PROFESSIONNELLES, ELLES SE REPRENNENT ; L'APPLICATION EST
@@ -8845,7 +8845,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    LE FILM SE DIVISE PAR THÈME, UNE VIDÉO PAR THÈME, SANS MÉLANGE (D'ABORD
    « START », BREF), SIX, TREIZE OU MOINS SELON LES THÈMES ; LE TRAVAIL SE
    FAIT AVEC FABLE 5.1. Reçu le 08.10.2026. Lu avec 491 : les vidéos restent
-   hors de l'app et sont remises à Wilfrid en téléchargement. Ce qui est
+   hors de l'app et sont remises à Proprietaire en téléchargement. Ce qui est
    refusé : les parties 1 et 2 allemandes livrées à 8 h 34 et 8 h 47 (deux
    parties qui mélangent plusieurs thèmes, captures du téléphone ternes).
    Ce qui est attendu : des captures prises sur l'app telle qu'elle est en
@@ -8856,7 +8856,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    courte et close sur son thème ; la première, « Start », brève. Les rendus
    en cours (DE Teil 3, TR) s'arrêtent : ils reproduiraient le défaut.]
 
-« fait tout les films video avecfabie 5.1..prend les captures premium et rafiner...le tel doit etre moderne...la disposition de l app raffiner et moderne...premim chic » (08.10.2026, Wilfrid, CEO, à 9 h 36, dans la fenêtre de coordination, confirmation de 492)
+« fait tout les films video avecfabie 5.1..prend les captures premium et rafiner...le tel doit etre moderne...la disposition de l app raffiner et moderne...premim chic » (08.10.2026, Proprietaire, CEO, à 9 h 36, dans la fenêtre de coordination, confirmation de 492)
 
 [→ (493) TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT
    PREMIUM ET RAFFINÉES ; LE TÉLÉPHONE MONTRÉ EST MODERNE ; LA DISPOSITION DE
@@ -8869,7 +8869,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    redessinée 443 et 447, démo 484), au vrai cadre d'un téléphone moderne,
    nettes (échelle 3), sans flou ni voile qui ternit l'écran, sans bandeau de
    test, avec des données de démo pleines ; une planche de six à huit
-   captures est soumise à Wilfrid pour son oui avant tout montage ; puis une
+   captures est soumise à Proprietaire pour son oui avant tout montage ; puis une
    vidéo par thème, la première « Start » brève, livrées en téléchargement dans
    la fenêtre de coordination (491). Constat de la coordination sur les
    images refusées : les captures datent de 4 h du matin, avant le portrait
@@ -8877,15 +8877,15 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    cadre, l'écran est assombri par le halo au point que l'app paraît terne,
    et l'ancienne tête « GUTEN MORGEN » dense y apparaît encore.]
 
-« non le menu en bas du tel n es pas ok » (08.10.2026, Wilfrid, CEO, à 9 h 40, dans la fenêtre de coordination, devant les captures du film : la barre du bas du Mitarbeiter, Heute, Plan, Stunden, Chat, Material, Anträge, Profil)
+« non le menu en bas du tel n es pas ok » (08.10.2026, Proprietaire, CEO, à 9 h 40, dans la fenêtre de coordination, devant les captures du film : la barre du bas du Mitarbeiter, Heute, Plan, Stunden, Chat, Material, Anträge, Profil)
 
 [→ (494) LE MENU DU BAS DU TÉLÉPHONE (LA BARRE DES ONGLETS DU MITARBEITER) N EST PAS BON. Reçu le 08.10.2026. Sur les captures refusées, la barre est coupée aux deux bords (« ute », « fil ») et serrée à sept entrées ; à vérifier sur l app en ligne à 360, 375 et 412 px avant de trancher si c est la capture ou l app. Lu avec 443 (menu mobile moins dense), 447 (compte Mitarbeiter redessiné) et 476 (respiration du menu).]
 
-« sur ton tel l app a l air trop serrer et touffu » (08.10.2026, Wilfrid, CEO, à 9 h 42, dans la fenêtre de coordination)
+« sur ton tel l app a l air trop serrer et touffu » (08.10.2026, Proprietaire, CEO, à 9 h 42, dans la fenêtre de coordination)
 
-« u dois corriger ca...sur ton tel tt doit etre moderne  et beau » (08.10.2026, Wilfrid, CEO, à 9 h 42, même sujet)
+« u dois corriger ca...sur ton tel tt doit etre moderne  et beau » (08.10.2026, Proprietaire, CEO, à 9 h 42, même sujet)
 
-« corrige ca... » (08.10.2026, Wilfrid, CEO, à 9 h 43, même sujet)
+« corrige ca... » (08.10.2026, Proprietaire, CEO, à 9 h 43, même sujet)
 
 [→ (495) SUR LE TÉLÉPHONE, L'APP DU MITARBEITER A L'AIR TROP SERRÉE ET
    TOUFFUE : À CORRIGER, TOUT DOIT Y ÊTRE MODERNE ET BEAU. Reçu le
@@ -8902,25 +8902,25 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    hiérarchie typographique, les listes, sans rien retirer des fonctions ni
    des ancres de recette ; jetons seulement, blocs de fin de styles.js
    étiquetés WORTLAUT 495, bancs verts, empreinte avant et après ; captures
-   « après » soumises à Wilfrid. Ce lot passe AVANT le film (le film se tourne
+   « après » soumises à Proprietaire. Ce lot passe AVANT le film (le film se tourne
    sur l'app corrigée) et avant la Seitenabdeckung : il sera la chaîne 9,
    la Seitenabdeckung glisse en chaîne 10.]
 
-« super....n oublie pas de presenter les  l onglet leistungsnachweis , checkliste , bref tout ce qu il ya a faire...tout..toutes les fonctions..ca ´prendra le nombre de video que ca doit pendre...la voix doit etre egalement raffineee..et douce..la video tres tresagreable » (08.10.2026, Wilfrid, CEO, vers 9 h 55, dans la fenêtre du film du Mitarbeiter, rapporté par cette fenêtre)
+« super....n oublie pas de presenter les  l onglet leistungsnachweis , checkliste , bref tout ce qu il ya a faire...tout..toutes les fonctions..ca ´prendra le nombre de video que ca doit pendre...la voix doit etre egalement raffineee..et douce..la video tres tresagreable » (08.10.2026, Proprietaire, CEO, vers 9 h 55, dans la fenêtre du film du Mitarbeiter, rapporté par cette fenêtre)
 
-« la musique doit etrer plus premium » (08.10.2026, Wilfrid, CEO, même fenêtre, même sujet)
+« la musique doit etrer plus premium » (08.10.2026, Proprietaire, CEO, même fenêtre, même sujet)
 
-« continu tout ici » (08.10.2026, Wilfrid, CEO, même fenêtre, même sujet)
+« continu tout ici » (08.10.2026, Proprietaire, CEO, même fenêtre, même sujet)
 
-« avec fabie ca serait miux? mieux? » puis « ok » (08.10.2026, Wilfrid, CEO, même fenêtre ; la fenêtre, en Opus 5.5, a répondu que changer le modèle de la session garderait tout, sinon elle continue)
+« avec fabie ca serait miux? mieux? » puis « ok » (08.10.2026, Proprietaire, CEO, même fenêtre ; la fenêtre, en Opus 5.5, a répondu que changer le modèle de la session garderait tout, sinon elle continue)
 
-« non continu jusqua lafin  et fait le nombre de film qu il faut » (08.10.2026, Wilfrid, CEO, même fenêtre)
+« non continu jusqua lafin  et fait le nombre de film qu il faut » (08.10.2026, Proprietaire, CEO, même fenêtre)
 
-« meme si c est 15..ca ne doit pas etre tres long pour garder l attention du mitarbeiter » (08.10.2026, Wilfrid, CEO, même fenêtre)
+« meme si c est 15..ca ne doit pas etre tres long pour garder l attention du mitarbeiter » (08.10.2026, Proprietaire, CEO, même fenêtre)
 
-« bon meme 2 min 30 » (08.10.2026, Wilfrid, CEO, même fenêtre, juste après)
+« bon meme 2 min 30 » (08.10.2026, Proprietaire, CEO, même fenêtre, juste après)
 
-« chaque video doit couvrir un theme » (08.10.2026, Wilfrid, CEO, même fenêtre, juste après)
+« chaque video doit couvrir un theme » (08.10.2026, Proprietaire, CEO, même fenêtre, juste après)
 
 [→ (496) LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE
    JUSQU'À LA FIN : TOUTES LES FONCTIONS DU MITARBEITER Y COMPRIS L'ONGLET
@@ -8930,15 +8930,15 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    direct prime sur le passage du lot à Fable 5.1 que 493 prévoyait : la
    coordination ne relance aucun agent film. 491 inchangé (rien dans l'app
    ni le dépôt). La planche de style (vrai cadre de téléphone, net, sans
-   anneau ni bandeau, flou doux au lieu du voile) est validée par Wilfrid ;
+   anneau ni bandeau, flou doux au lieu du voile) est validée par Proprietaire ;
    les captures définitives se prennent après la pose de la refonte 495 de
    l'écran Mitarbeiter, dans un créneau donné par la coordination. Chaque
    vidéo couvre tout son thème et dure jusqu à 2 min 30 (correction de
-   Wilfrid : « bon meme 2 min 30 », « chaque video doit couvrir un theme »).]
+   Proprietaire : « bon meme 2 min 30 », « chaque video doit couvrir un theme »).]
 
-« fait tt selon ton vorschlag ca doit atteindre 100% » (08.10.2026, Wilfrid, CEO, à 10 h 02, dans la fenêtre de coordination, sur la Seitenabdeckung à 81,4 %)
+« fait tt selon ton vorschlag ca doit atteindre 100% » (08.10.2026, Proprietaire, CEO, à 10 h 02, dans la fenêtre de coordination, sur la Seitenabdeckung à 81,4 %)
 
-« ok laisse ce qui ne peut pas se faire » (08.10.2026, Wilfrid, CEO, à 10 h 04, même sujet)
+« ok laisse ce qui ne peut pas se faire » (08.10.2026, Proprietaire, CEO, à 10 h 04, même sujet)
 
 [→ (497) LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA
    RECOMMANDATION DE LA COORDINATION ; CE QUI NE PEUT PAS SE FAIRE EST LAISSÉ,
@@ -8951,7 +8951,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    source, et « nicht gemessen » quand elles manquent, selon la règle de la
    maison sur l'inconnu ; les sondes manquantes (ln-postfach r1 r3 r4 r8 r9,
    Rückzahlungen Kraftstoff) s'écrivent et se jouent. LAISSÉ, sur l'ordre de
-   Wilfrid, et marqué dans le témoin comme « ausgelassen (497) » et non comme
+   Proprietaire, et marqué dans le témoin comme « ausgelassen (497) » et non comme
    FAIL : les six invitations du Master (un vrai courriel partirait), le
    backfill et speicher-freigeben (destructifs sur le staging partagé), le
    Werksreset et la restauration de backup (le monde de démo meurt au
@@ -8960,25 +8960,25 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 [Clauses 473 et 497, exécution, Lot H2 rendu le 08.10.2026 à 10 h 20 (branche origin/w473-abdeckung-100, tête b10218a1c, fusionnée avec le socle 9c0e6b0fb, rien sur v2-socle). Compte : sur le périmètre du lot (688 fonctions) 597 PASS, 79 FAIL, 1 non jouée, 11 laissées (497), 88,1 % du jouable (au départ 523 PASS, 135 FAIL, 30 non jouées) ; après fusion du socle, 765 fonctions parce que l'écran neuf telefon-hochformat-474 apporte 77 recettes jamais jouées, donc 79,1 % du jouable ; témoin régénéré avec summe.ausgelassen, summe.spielbar et summe.quoteSpielbar ; src/diagnose/seiten-abdeckung-ausgelassen.json porte les onze laissées avec la clause 497 et leur motif, le banc refuse une laissée sans 497, sans motif, inconnue, en double ou devenue PASS, l'écran Diagnose les compte en six langues. Défauts d'app réels corrigés, chacun avec son banc : kraftstoffRepository.pruefungWiederOeffnen remettait l'Anfrage à « angenommen » (la carte rouverte tombait dans « FREIGEGEBEN, BELEG FEHLT » sans les boutons de la seconde Prüfung), elle passe à « beleg_erhalten » (f99d4b17d) ; VerbrauchWoche écrivait « 0,00 € · 0 km » pour une semaine sans distance ; KraftstoffAnfrage masquait la phrase « Sonstiges: ein Wort zum Grund ist Pflicht » (porte dans stufeFehler.js) ; GeduldigesFeld fermé écrasait le motif du droit ; le témoin coupait un émoji en deux et Vite refusait le JSON (e3689a894). Décision 497 ③ appliquée : le bloc IST-ZEITEN du Cockpit dit la source de chaque Ist-Zeit ou « nicht gemessen », la recette est PASS. Douze sondes passées aux listes JosanWahl (459) ; le lanceur local pose JOSAN_U310_JETABLE=1 et les sondes posent leur précondition par le geste de l'écran. Prémisses fausses corrigées au registre avec leur raison (lage-r1, qm-ue-r1, qm-ue-r4, heute-r1, dcb-r2, U-ZE-06, U-ZE-12, dokument-ansicht r8 et r21). Bancs : 382 tests verts, eslint zéro. Deux arbitrages tranchés par la coordination pour H3 : ue-r2, le bouton reste actif et le clic refuse avec la phrase nommée ; kontrolle-r9, un profil sans droit lit « qui peut libérer » aussi sur un modèle libéré. Lot H3 lancé à 10 h 25 sur la même branche pour aller à 100 % du jouable (77 recettes du 474, 79 FAIL rangées par cause, push contre le staging, hors ligne émulé). Chaîne 10.]
 
-[Clause 495, exécution, posée sur le socle le 08.10.2026 à 10 h 40 (fusion a03e1f085 de origin/w495-ma-telefon 1a5649e96, agent Fable 5.1, trois commits : mesure d'avant 1d4daac02, dessin b659bdee5, captures d'après et rapport 1a5649e96). Un seul bloc de fin « WORTLAUT 495 » dans src/styles.js (+131 lignes, jetons seulement, sous .maapp et sous 621 px), aucun JSX, aucune ancre renommée, aucune phrase nouvelle ; bloc 489 intact. Mesuré à 375 px, facteur 3, clair et sombre, sept onglets, avant puis après : barre du bas, onglets de 52,4 px sans écart avec libellé 11,5 px espacé, devenus 51,6 px avec 1 px d'écart, 4 px aux bords, libellé 11 px sans espacement, icône 22, bouton 56 px de haut plus zone sûre, zéro libellé coupé (« Stunden » tient aussi à 360) ; tête 67 px avec quatre boîtes sombres, devenue 61 px avec quatre icônes nues de 44 px, nom 15 vers 17 px ; bande « Josan denkt mit » 218 vers 170 px (phrase en paragraphe, gestes en mots, « Erledigen » seul plein) ; cartes 12 à 13 px vers 16 px, 16 px entre deux, rail 4 vers 3 px, alerte LN en pavé rouge devenue trait rouge et texte à l'encre ; corps 13 et 14 vers 15 px ; textes sous 12 px : Heute 30 vers 0, Profil 72 vers 0, Plan 29 vers 0, Chat 35 vers 5, Material 20 vers 4, Stunden 9 vers 2 ; cibles sous 44 px 0 ; pages plus longues de 7 à 11 %. Empreinte de cascade sur 360 lignes : cibles de 489 et 474 changées 0, bureau changé 0, téléphone changé 88, toutes voulues. Bancs 22 fichiers, 643 tests verts, eslint zéro. Décisions (456) : sept entrées gardées sans « Mehr » (le défaut était l'absence d'écart et le lettrage espacé, pas le nombre) ; bande Josan gardée sur chaque onglet (384) mais resserrée ; salutation (444) gardée au-dessus du nom ; boîtes de la tête devenues icônes nues ; rail d'état gardé à 3 px ; corps à 15 px même si les pages s'allongent. Planches avant/après par onglet dans docs/AUTOPILOT/MA-495/PLANCHE-*.png, rapport BERICHT.md, mesure MESSUNG.md. Reste nommé : le pixel réel sur l'appareil de Wilfrid ; les initiales d'avatar à 8 px et six spans sans classe sous 12 px (JSX) ; l'or sur du texte (charte 4B, autre lot) ; la bannière d'anniversaire ; la barre fixe « Plan bestätigt » qui recouvre la dernière ligne (antérieur). Chaîne 9.]
+[Clause 495, exécution, posée sur le socle le 08.10.2026 à 10 h 40 (fusion a03e1f085 de origin/w495-ma-telefon 1a5649e96, agent Fable 5.1, trois commits : mesure d'avant 1d4daac02, dessin b659bdee5, captures d'après et rapport 1a5649e96). Un seul bloc de fin « WORTLAUT 495 » dans src/styles.js (+131 lignes, jetons seulement, sous .maapp et sous 621 px), aucun JSX, aucune ancre renommée, aucune phrase nouvelle ; bloc 489 intact. Mesuré à 375 px, facteur 3, clair et sombre, sept onglets, avant puis après : barre du bas, onglets de 52,4 px sans écart avec libellé 11,5 px espacé, devenus 51,6 px avec 1 px d'écart, 4 px aux bords, libellé 11 px sans espacement, icône 22, bouton 56 px de haut plus zone sûre, zéro libellé coupé (« Stunden » tient aussi à 360) ; tête 67 px avec quatre boîtes sombres, devenue 61 px avec quatre icônes nues de 44 px, nom 15 vers 17 px ; bande « Josan denkt mit » 218 vers 170 px (phrase en paragraphe, gestes en mots, « Erledigen » seul plein) ; cartes 12 à 13 px vers 16 px, 16 px entre deux, rail 4 vers 3 px, alerte LN en pavé rouge devenue trait rouge et texte à l'encre ; corps 13 et 14 vers 15 px ; textes sous 12 px : Heute 30 vers 0, Profil 72 vers 0, Plan 29 vers 0, Chat 35 vers 5, Material 20 vers 4, Stunden 9 vers 2 ; cibles sous 44 px 0 ; pages plus longues de 7 à 11 %. Empreinte de cascade sur 360 lignes : cibles de 489 et 474 changées 0, bureau changé 0, téléphone changé 88, toutes voulues. Bancs 22 fichiers, 643 tests verts, eslint zéro. Décisions (456) : sept entrées gardées sans « Mehr » (le défaut était l'absence d'écart et le lettrage espacé, pas le nombre) ; bande Josan gardée sur chaque onglet (384) mais resserrée ; salutation (444) gardée au-dessus du nom ; boîtes de la tête devenues icônes nues ; rail d'état gardé à 3 px ; corps à 15 px même si les pages s'allongent. Planches avant/après par onglet dans docs/AUTOPILOT/MA-495/PLANCHE-*.png, rapport BERICHT.md, mesure MESSUNG.md. Reste nommé : le pixel réel sur l'appareil de Proprietaire ; les initiales d'avatar à 8 px et six spans sans classe sous 12 px (JSX) ; l'or sur du texte (charte 4B, autre lot) ; la bannière d'anniversaire ; la barre fixe « Plan bestätigt » qui recouvre la dernière ligne (antérieur). Chaîne 9.]
 
-« C est top » (08.10.2026, Wilfrid, CEO, à 10 h 48, dans la fenêtre de coordination, devant les sept planches avant et après de l écran Mitarbeiter au téléphone, clause 495)
+« C est top » (08.10.2026, Proprietaire, CEO, à 10 h 48, dans la fenêtre de coordination, devant les sept planches avant et après de l écran Mitarbeiter au téléphone, clause 495)
 
-[→ (498) L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ». Reçu le 08.10.2026. Il part avec la chaîne 9 et le film se tourne dessus.]
+[→ (498) L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR PROPRIETAIRE : « C est top ». Reçu le 08.10.2026. Il part avec la chaîne 9 et le film se tourne dessus.]
 
-« La video n a pa besoin d aller dans une chaine..ca n entre pas dans l app..on me donne ca ici je tellechatge..je vais lutiliser pour unterweisen les mitarbeiter sur whassap » (08.10.2026, Wilfrid, CEO, à 10 h 52, dans la fenêtre de coordination)
+« La video n a pa besoin d aller dans une chaine..ca n entre pas dans l app..on me donne ca ici je tellechatge..je vais lutiliser pour unterweisen les mitarbeiter sur whassap » (08.10.2026, Proprietaire, CEO, à 10 h 52, dans la fenêtre de coordination)
 
-[→ (499) LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP. Reçu le 08.10.2026, confirmation de 491 et 496. Conséquences : les chaînes ne portent que du code ; les vidéos (une par thème, allemand et turc, format WhatsApp 720 x 1280) sont livrées dans la fenêtre de coordination au fur et à mesure des rendus ; aucun créneau de chaîne ne dépend du film, seul le partage de la machine (un Chrome, pause pendant une suite complète) reste à coordonner.]
+[→ (499) LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À PROPRIETAIRE ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP. Reçu le 08.10.2026, confirmation de 491 et 496. Conséquences : les chaînes ne portent que du code ; les vidéos (une par thème, allemand et turc, format WhatsApp 720 x 1280) sont livrées dans la fenêtre de coordination au fur et à mesure des rendus ; aucun créneau de chaîne ne dépend du film, seul le partage de la machine (un Chrome, pause pendant une suite complète) reste à coordonner.]
 
-« Nn le seitenabdeckung ne pourra pas ette 100% puisqu il ya le test qui a besoin des semi qui sont sur le stagin..donc » (08.10.2026, Wilfrid, CEO, à 10 h 56, dans la fenêtre de coordination)
+« Nn le seitenabdeckung ne pourra pas ette 100% puisqu il ya le test qui a besoin des semi qui sont sur le stagin..donc » (08.10.2026, Proprietaire, CEO, à 10 h 56, dans la fenêtre de coordination)
 
-[→ (500) LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGING ; DONC ON NE LA FORCE PAS. Reçu le 08.10.2026, complète 497. Exécution : le témoin distingue trois états hors PASS et FAIL : « ausgelassen (497) » pour ce que Wilfrid a laissé, « braucht Staging (500) » pour chaque recette dont la précondition vit dans les semis du staging et ne se rejoue pas honnêtement en local, chacune avec son motif ; le pourcentage se calcule sur le jouable en local ; aucune recette n est jouée contre le staging partagé pour atteindre un chiffre, sauf la preuve push déjà tranchée (497), lecture seule et appareil de test retiré. Le lot H3 pose ce qu il a avec ces trois états nommés, et la chaîne 10 déploie.]
+[→ (500) LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGING ; DONC ON NE LA FORCE PAS. Reçu le 08.10.2026, complète 497. Exécution : le témoin distingue trois états hors PASS et FAIL : « ausgelassen (497) » pour ce que Proprietaire a laissé, « braucht Staging (500) » pour chaque recette dont la précondition vit dans les semis du staging et ne se rejoue pas honnêtement en local, chacune avec son motif ; le pourcentage se calcule sur le jouable en local ; aucune recette n est jouée contre le staging partagé pour atteindre un chiffre, sauf la preuve push déjà tranchée (497), lecture seule et appareil de test retiré. Le lot H3 pose ce qu il a avec ces trois états nommés, et la chaîne 10 déploie.]
 
-« Qu il n attende pas les captures et partent maintenant » (08.10.2026, Wilfrid, CEO, à 11 h 00, dans la fenêtre de coordination, sur la chaîne 9 qui attendait la fin des captures du film)
+« Qu il n attende pas les captures et partent maintenant » (08.10.2026, Proprietaire, CEO, à 11 h 00, dans la fenêtre de coordination, sur la chaîne 9 qui attendait la fin des captures du film)
 
-[→ (501) LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM. Reçu le 08.10.2026. Lancée à 11 h 00 sur la tête du socle (au moins 62feaed70 : écran Mitarbeiter au téléphone 495 validé par 498, huit sources du Leistungsnachweis dans GfCockpit) ; la fenêtre du film garde son Chrome et son Vite pendant la suite, admis par Wilfrid ; un dépassement de temps se rejoue seul avant d être compté rouge.]
+[→ (501) LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM. Reçu le 08.10.2026. Lancée à 11 h 00 sur la tête du socle (au moins 62feaed70 : écran Mitarbeiter au téléphone 495 validé par 498, huit sources du Leistungsnachweis dans GfCockpit) ; la fenêtre du film garde son Chrome et son Vite pendant la suite, admis par Proprietaire ; un dépassement de temps se rejoue seul avant d être compté rouge.]
 
-« Qui t a demander de mettre ceci en bas du plannung  dans la version mobile? Ca doit etre en haut du tel » (08.10.2026, Wilfrid, CEO, à 10 h 45, dans la fenêtre de coordination, avec deux captures de son téléphone : le Wochenplan en ligne (paquet index-Ciki54au.js), les dépliants Josan denkt mit, Planungsqualität, Entfernungs-Matrix, Planungsassistent, Reihenfolge, Optimierbar, Unterkunft-Fälle, Plan / Ist, Zwilling, Kosten, Frage an Josan rendus SOUS la grille)
+« Qui t a demander de mettre ceci en bas du plannung  dans la version mobile? Ca doit etre en haut du tel » (08.10.2026, Proprietaire, CEO, à 10 h 45, dans la fenêtre de coordination, avec deux captures de son téléphone : le Wochenplan en ligne (paquet index-Ciki54au.js), les dépliants Josan denkt mit, Planungsqualität, Entfernungs-Matrix, Planungsassistent, Reihenfolge, Optimierbar, Unterkunft-Fälle, Plan / Ist, Zwilling, Kosten, Frage an Josan rendus SOUS la grille)
 
 [→ (502) AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT,
    AU-DESSUS DU PLAN, PAS EN BAS. PERSONNE NE L'A DEMANDÉ AUTREMENT. Reçu le
@@ -8994,37 +8994,37 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    telefon-hochformat-474 suivent le nouvel ordre ; le bureau ne bouge pas.
    Part avec la prochaine chaîne.]
 
-« Prend le travail des videos..refait toi meme les captures ultra premium ..le maxi de capture possible par video et par theme..donne moi un resultat hyper mega premium » (08.10.2026, Wilfrid, CEO, à 10 h 50, dans la fenêtre de coordination)
+« Prend le travail des videos..refait toi meme les captures ultra premium ..le maxi de capture possible par video et par theme..donne moi un resultat hyper mega premium » (08.10.2026, Proprietaire, CEO, à 10 h 50, dans la fenêtre de coordination)
 
 [→ (503) LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, ULTRA PREMIUM, AU MAXIMUM DE CAPTURES PAR VIDÉO ET PAR THÈME ; LE RÉSULTAT DOIT ÊTRE HYPER PREMIUM. Reçu le 08.10.2026, prime sur 496 pour la tenue du lot ; 491, 499 (hors app, livré ici, WhatsApp), 492, 493 et 498 (écran 495 validé) restent. Exécution : la fenêtre du film s arrête et passe son état (worktree, scènes des quinze thèmes, voix DE et TR, musique, moteur d image, commandes) ; un agent Fable 5.1 reprend, capture l app sur le socle (495 compris) au facteur 3 dans un vrai cadre de téléphone, un maximum de vues par thème (chaque écran, chaque état, chaque geste, clair et sombre quand le thème s y prête), monte une vidéo par thème jusqu à 2 min 30, DE puis TR, et livre chaque vidéo dans la fenêtre de coordination au fur et à mesure.]
 
-« Fait la capture ou ajoute sur les capture disponible ce qu il te faut pourquebla video soit la plus explicative possible » (08.10.2026, Wilfrid, CEO, à 10 h 55, dans la fenêtre de coordination)
+« Fait la capture ou ajoute sur les capture disponible ce qu il te faut pourquebla video soit la plus explicative possible » (08.10.2026, Proprietaire, CEO, à 10 h 55, dans la fenêtre de coordination)
 
-« Fait urgemment les 2 videos en allemand et  turques pour le premier theme » (08.10.2026, Wilfrid, CEO, à 10 h 56, même sujet)
+« Fait urgemment les 2 videos en allemand et  turques pour le premier theme » (08.10.2026, Proprietaire, CEO, à 10 h 56, même sujet)
 
-« Ensuite tu fera le deuxieme theme ensuite tu fera tt le reste en 1 fois » (08.10.2026, Wilfrid, CEO, à 10 h 56, même sujet)
+« Ensuite tu fera le deuxieme theme ensuite tu fera tt le reste en 1 fois » (08.10.2026, Proprietaire, CEO, à 10 h 56, même sujet)
 
-[→ (504) LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT LE RESTE EN UNE FOIS. Reçu le 08.10.2026, précise 503. L agent Fable 5.1 du film rend le thème 1 « Start » en DE et TR sans attendre de planche ni de oui, puis le thème 2 « Heute », puis les treize autres ; chaque vidéo est remise à Wilfrid dans la fenêtre de coordination dès qu elle existe.]
+[→ (504) LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT LE RESTE EN UNE FOIS. Reçu le 08.10.2026, précise 503. L agent Fable 5.1 du film rend le thème 1 « Start » en DE et TR sans attendre de planche ni de oui, puis le thème 2 « Heute », puis les treize autres ; chaque vidéo est remise à Proprietaire dans la fenêtre de coordination dès qu elle existe.]
 
-« Pas ub agent fabie..ici sur la fenetre.. » (08.10.2026, Wilfrid, CEO, à 10 h 58, dans la fenêtre de coordination)
+« Pas ub agent fabie..ici sur la fenetre.. » (08.10.2026, Proprietaire, CEO, à 10 h 58, dans la fenêtre de coordination)
 
 [→ (505) LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1). Reçu le 08.10.2026, précise 503 et 504. L agent film lancé à 10 h 52 est arrêté ; la fenêtre de coordination tient le lot elle-même, dans l ordre 504 (thème 1 DE et TR en urgence, thème 2, puis le reste), tout en gardant la coordination des chaînes.]
 
-« U veux finir mn nutzung? » (08.10.2026, Wilfrid, CEO, à 11 h 02, dans la fenêtre de coordination, quand la coordination allait faire le film elle-même) puis « 1 » (à 11 h 05, en réponse au choix proposé : 1, un agent Fable 5.1 piloté d ici, moins cher ; 2, ici même, plus cher)
+« U veux finir mn nutzung? » (08.10.2026, Proprietaire, CEO, à 11 h 02, dans la fenêtre de coordination, quand la coordination allait faire le film elle-même) puis « 1 » (à 11 h 05, en réponse au choix proposé : 1, un agent Fable 5.1 piloté d ici, moins cher ; 2, ici même, plus cher)
 
-[→ (506) LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE. Reçu le 08.10.2026. Agent lancé à 11 h 06 avec l ordre 504 (thème 1 Start DE et TR en urgence, puis Heute, puis tout le reste), la passation complète (UEBERGABE.md et UEBERGABE-2.md) et le diagnostic de la vidéo 1 refusée (page de téléchargement capturée en navigateur de bureau, une image pour vingt secondes de voix, zones trop petites, flou trop large, musique un peu basse). Chaque vidéo est remise à Wilfrid dans la fenêtre de coordination dès qu elle existe.]
+[→ (506) LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE PROPRIETAIRE ; 505 EST LEVÉE. Reçu le 08.10.2026. Agent lancé à 11 h 06 avec l ordre 504 (thème 1 Start DE et TR en urgence, puis Heute, puis tout le reste), la passation complète (UEBERGABE.md et UEBERGABE-2.md) et le diagnostic de la vidéo 1 refusée (page de téléchargement capturée en navigateur de bureau, une image pour vingt secondes de voix, zones trop petites, flou trop large, musique un peu basse). Chaque vidéo est remise à Proprietaire dans la fenêtre de coordination dès qu elle existe.]
 
 [Clauses 495, 498 et 501, exécution. CHAÎNE 9 FAITE : 1cad9510a en ligne sur les deux mondes le 08.10.2026 à 11 h 42, paquet index-p9O9rENu.js, Version IDs staging 679a08b4-d156-4e40-8e20-d74922b5d9c0 et production 944d6f73-0fbe-4686-88e4-ad4cccd24a6a, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Suite complète sur 62feaed70 de 10 h 33 à 11 h 36 (3 734 s, la fenêtre du film capturant à côté, admis par 501) : 29 533 verts, 1 rouge, v10.loi ③ (17 règles sans preuve pour un plafond de 10) : données du banc, ZUTEILUNG.json n'avait pas reçu les clauses depuis la chaîne 7 bis ; corrigé en 2482218ac (461, 479 à 482, 487, 488, 491 à 500 attribuées ; 494, 495, 498 au lot w495-ma-telefon), rejoué seul vert avec son voisin ; lint zéro sur styles.js, GfCockpit.jsx et les trois scripts ma-495. Sondes à 11 h 47 : les deux mondes servent index-p9O9rENu.js, sw.js identique (md5) dans les deux mondes et dans dist ; 44 marques sur 44, 235 morceaux, 0 illisible ; les trois marques du 495 lues dans le paquet servi (la barre du bas .maapp .tabbar button avec sa hauteur calc(var(--tap) + var(--sp-3)), .jd-g-tun, « fin WORTLAUT 495 ») ; la marque de c9e2124dd lue dans App (deux appels de la même fonction, coque et cockpit, l'ancien appel disparu) ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement ; la page de connexion ne porte pas les styles de l'app, la preuve de l'écran Mitarbeiter en ligne est donc la présence des règles dans le paquet servi. flex-zeilen.json régénéré et commité (1cad9510a). Écart dit : six commits de registre (501 à 506) reçus pendant la suite, rebasés sans nouveau passage complet (487), même code. Reste : attribuer 501 à 506 dans ZUTEILUNG.json. Vérifié par la coordination à 11 h 44 : josan-cockpit.de sert index-p9O9rENu.js. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9. Reste la chaîne 10 (502 panneaux de la Dispo en haut au téléphone, et la Seitenabdeckung).]
 
 [Clause 502, exécution, posée sur le socle le 08.10.2026 à 11 h 58 (avance rapide de origin/w502-dispo-oben, tête 3afe7f1c2, agent Fable 5.1, deux commits : acd0684df l'ordre et ses lecteurs, 3afe7f1c2 la mesure et les captures). Ordre du téléphone en portrait dans src/lib/planung/dispoReihenfolge.js : Nur-Lesen, gestes de la semaine, rangée des dépliants repliés (48 px chacun, la bande Josan dedans), recherche collée à la grille, grille ; le bureau ne bouge pas ; commentaire de tête avec la clause 502 mot pour mot et les clauses 338, 344, 348. Mesuré : le haut de la grille passe de 341 px (après 474) à 1 203 px à 375 x 812 (1,48 écran) et 1 111 px à 412 x 915 (1,21 écran), clair et sombre identiques, onze lignes en démo ; ce qui pèse le plus au-dessus de la grille est la barre des gestes de la semaine (environ 390 px), pas la rangée. Décision (456) : la ligne reste à 48 px (cible du pouce, 443 et 444), pas de geste « Zum Plan » ; avec treize lignes réelles la grille reste à un seul défilement. Lecteurs mis à jour : banc wortlaut-474-portrait, registre P5 (schirme-nach-abbildung.json régénéré), sonde responsive-474-messen.mjs, nouvelle sonde dispo-502-messen.mjs ; recettes P5 touchées pour H3 : hoch474-wochenplan-reihe et le titre de telefon-hochformat-474. Bancs : 15 fichiers, 555 tests verts, eslint zéro ; styles.js non touché (son commentaire du bloc 474 décrit encore l'ancien ordre, à corriger dans un autre lot). Captures et BERICHT dans docs/AUTOPILOT/DISPO-502. Chaîne 10 lancée à 11 h 58 avec ce lot ; la Seitenabdeckung devient la chaîne 11.]
 
-« sur lentelephone dans l app beugue ..on arrive pas a scroller normalement...ques ce qui se passe?. on arrive pas a scroller ca beugue... et le system de signature de leistungsnachweis n est pas deployer..les cran n existe pas..pour  les templates..corrige ces problemes urgemment » (08.10.2026, Wilfrid, CEO, à 12 h 55, dans la fenêtre de coordination, sur l'app en ligne, paquet index-BLgjDN5v.js)
+« sur lentelephone dans l app beugue ..on arrive pas a scroller normalement...ques ce qui se passe?. on arrive pas a scroller ca beugue... et le system de signature de leistungsnachweis n est pas deployer..les cran n existe pas..pour  les templates..corrige ces problemes urgemment » (08.10.2026, Proprietaire, CEO, à 12 h 55, dans la fenêtre de coordination, sur l'app en ligne, paquet index-BLgjDN5v.js)
 
-« surtout au niveau de unterschreiben le leistungsnachweis ca beugue..on arrive pas a scroller » (08.10.2026, Wilfrid, CEO, à 12 h 58, même sujet : le défilement bloqué se produit surtout dans la lecture du Leistungsnachweis avant la signature, le lecteur plein écran de la clause 475)
+« surtout au niveau de unterschreiben le leistungsnachweis ca beugue..on arrive pas a scroller » (08.10.2026, Proprietaire, CEO, à 12 h 58, même sujet : le défilement bloqué se produit surtout dans la lecture du Leistungsnachweis avant la signature, le lecteur plein écran de la clause 475)
 
-« je ne sais si ca reagit comme ca parceque ca recalcul le leistungsnachweis en temps reel mais ca beugue » (08.10.2026, Wilfrid, CEO, à 13 h 02, même sujet)
+« je ne sais si ca reagit comme ca parceque ca recalcul le leistungsnachweis en temps reel mais ca beugue » (08.10.2026, Proprietaire, CEO, à 13 h 02, même sujet)
 
-« c st tres urgent...resoud ce probleme et il ya pas les ecrans neccessaire pour la signature...ca existe seulement dans la demo..mais pas en production » (08.10.2026, Wilfrid, CEO, à 13 h 05, même sujet : les écrans de signature n existent qu en démo, parce que la démo sème les documents ; en production rien ne les fait naître du template, c est le piège de la démo semée qui cache le geste manquant)
+« c st tres urgent...resoud ce probleme et il ya pas les ecrans neccessaire pour la signature...ca existe seulement dans la demo..mais pas en production » (08.10.2026, Proprietaire, CEO, à 13 h 05, même sujet : les écrans de signature n existent qu en démo, parce que la démo sème les documents ; en production rien ne les fait naître du template, c est le piège de la démo semée qui cache le geste manquant)
 
 [→ (507) DEUX DÉFAUTS URGENTS SUR LE TÉLÉPHONE : ① LE DÉFILEMENT BUGUE, ON
    N'ARRIVE PAS À DÉFILER NORMALEMENT ; ② LE SYSTÈME DE SIGNATURE DU
@@ -9032,7 +9032,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    PAS. À CORRIGER EN URGENCE. Reçu le 08.10.2026. Lu avec 437, 442, 457 et
    462 (taille fixe et défilement intérieur partout), 474 et 495 (téléphone),
    475 (lecture en pleine taille avant de signer, verrou .dle-offen sur body),
-   448 à 452 (signer en app sur l'original de Wilfrid, trois catégories de
+   448 à 452 (signer en app sur l'original de Proprietaire, trois catégories de
    templates : LN, Checkliste, Kontrolle, dernier état daté). Exécution : deux
    agents Fable 5.1 lancés par la coordination. Le premier reproduit le
    défilement au téléphone sur le paquet en ligne (Chrome en émulation
@@ -9050,21 +9050,21 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 [Clauses 473, 497 et 500, exécution, Lot H3 rendu le 08.10.2026 à 12 h 57 et posé sur le socle à 12 h 58 (fusion de origin/w473-abdeckung-100, tête 6fa6f1e92, 109 fichiers, merge-tree propre, banc seiten-abdeckung rejoué vert). Compte exact sur 765 fonctions : 674 PASS, 42 FAIL, 0 non jouée, 11 ausgelassen (497), 38 braucht Staging (500) ; jouable en local 716, taux 94,1 % (au départ de H3 : 597 PASS, 79 FAIL, 78 non jouées). L'état 500 est posé : src/diagnose/seiten-abdeckung-staging.json, 38 recettes avec la clause et le motif (Checkliste r2 r4 r5, lnw-vorbereitung-r3, Büro-Kalender U-BK-02 à 05, nw-r1 nw-r2, wp-r1 ma-r1, dcd-r2, erf-r1 r3 r5, les cinq Rückzahlungen Kraftstoff, kfv-r2 kfv-r3, lohn-abschluss-schliessen, master-mois-reouvrir, master-backup-mois-reouvert, master-personalakte-trennen, uw-r2 à r6 car le mode équipe n'existe que sur le staging, mad-r1 à r4, sm-r4, lnp-r9) ; le banc garde la liste (clause, motif, jamais en double, jamais 497, jamais PASS) ; l'écran Diagnose l'affiche en cinq langues. Les 77 recettes du portrait 474 jouées à 375 px clair et sombre, toutes PASS, sauf hoch474-wochenplan-reihe à 360 x 740 (grille à 1 203 px pour une limite de 1 110) qui revient au lot 502. Sept défauts d'app corrigés avec leur banc : noms de Baustelle et aperçus de conversation coupés sans title ; gestes répétés en aplat d'or au téléphone passés à l'encre ; le toast couvrait un bouton (.toasts sans pointer-events) ; Import-Vorschau sans état « laedt » ; « Zurücknehmen » actif qui refuse au clic avec sa phrase (ue-r2, arbitrage) et le motif d'une reprise qui restait en mémoire ; « Freigeben können » lu aussi sur un modèle libéré (kontrolle-r9, arbitrage). Les 42 FAIL restants, par cause : défauts d'app instruits non corrigés (U-ZE-04 et 05 : une mesure saisie perd ses heures après « Planzeiten als Ist übernehmen », chemin state:ist à regarder ; material-mitarbeiter-entfernt ; lnb-tankbeleg ; master-baustellen-waisen ; hoch474-wochenplan-reihe à 360 px) ; sondes à écrire pour le monde jetable (lnp-r1 r3 r4 r8, dokument-ansicht r9 r22 r14, lnwb-r1, bl-r2 r3, wi-r2, mb-r3) ; signature ou envoi réels que les sondes refusent (dokument-ansicht r10 r15 r19 r20 r24, lnwb-r3), à trancher ; états brefs ou inatteignables (iv-r1 iv-r2, pfl-r3, mb-r2, lnp-r5, uu-r2) ; sondes à réaligner (bl-r1, lnp-r7, dcz-r1 r2) ; befehl-r1 (aucune ligne libre dans la semaine de démo) ; mitarbeiter-push (exige une session Mitarbeiter connectée sur le staging, l'agent n'entre aucun mot de passe sur un hôte non local). Pièges : mémoire libre tombée à 7 Mo ; lot-h-schutz garde un ancien PASS contre un nouveau FAIL quand la recette a changé. Chaîne 11, avec 507.]
 
-« ab now tu ne vas faire que les videos en allemand... » (08.10.2026, Wilfrid, CEO, vers 13 h 15, dans la fenêtre du film du Mitarbeiter, rapporté par cette fenêtre)
+« ab now tu ne vas faire que les videos en allemand... » (08.10.2026, Proprietaire, CEO, vers 13 h 15, dans la fenêtre du film du Mitarbeiter, rapporté par cette fenêtre)
 
 [→ (508) À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND. Reçu le 08.10.2026, précise 496, 504 et 506. Les vidéos turques des thèmes 1 et 2 déjà livrées restent ; plus aucune capture ni rendu turc ; les thèmes 3 à 15 se rendent en allemand seulement, thème par thème, livrés au fil de l eau.]
 
-« xontinue avec un agent opus 5...dans le meme sens » (08.10.2026, Wilfrid, CEO, à 13 h 32, dans la fenêtre de coordination, après l échec silencieux des thèmes 3 à 14 du film)
+« xontinue avec un agent opus 5...dans le meme sens » (08.10.2026, Proprietaire, CEO, à 13 h 32, dans la fenêtre de coordination, après l échec silencieux des thèmes 3 à 14 du film)
 
 [→ (509) LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS. Reçu le 08.10.2026, précise 506 et 508. L agent Fable 5.1 du film est arrêté à 13 h 33 ; un agent Opus 5.5 reprend sur la même base (captures allemandes des quinze thèmes faites, voix prêtes, scripts reihe-de.sh et rendern2.mjs) : trouver la cause de l échec des thèmes 3 à 14 (Node a planté douze fois, le script a continué et écrit « finie »), faire échouer la série bruyamment, rendre 3 à 14 un par un en allemand, livrer chacun, puis la 15 corrigée.]
 
-« deploie urgement la correction des leistungsnachwei » (08.10.2026, Wilfrid, CEO, à 13 h 40, dans la fenêtre de coordination)
+« deploie urgement la correction des leistungsnachwei » (08.10.2026, Proprietaire, CEO, à 13 h 40, dans la fenêtre de coordination)
 
-[Clause 507, exécution, posée sur le socle le 08.10.2026 à 13 h 50 (fusion 2aeb0bc76 de origin/w507-ln-unterschrift, agent Fable 5.1, deux commits 01b4657a8 et bb47a101e, 55 fichiers) ; chaîne 11 lancée aussitôt sur l'ordre « deploie urgement ». CAUSE EXACTE DU DÉFILEMENT BLOQUÉ, mesurée à 390 x 844 en tactile, profil Sakra de la démo (docs/AUTOPILOT/LN-507/MESSUNG.md) : deux causes, et ni le verrou ni le recalcul en temps réel (5 s au repos dans le lecteur : 0 mutation, 0 requête). ① Sur l'écran du document, un glissé parti de certaines hauteurs (y 700, 750) ne faisait rien (scrollTop 0 vers 0, huit touchmove puis pointercancel, aucun événement scroll) : la recette 442 posait overscroll-behavior:contain sur une vingtaine de corps de liste DANS la page ; un corps qui ne déborde pas reste un conteneur de défilement et contain lui interdit de rendre le geste à la page ; corrigé en place, contain devient auto sur les corps dans la page (442, .tbl-wrap, .bz-liste, .bzw-wochen, .wm-crew, .dc-*, .dispo-falte-koerper du 474, .bubbles, .maapp .antr-list, import-vorschau, .iv-sek, .k2-tblist), les voiles fixes gardent contain ; après : 0 vers 1 039 au même point. ② Le lecteur 475 ouvrait une feuille couchée déplacée par transform sous touch-action:none : glissé de 300 px, translate inchangé ; corrigé en place : .dle-flaeche est un vrai défileur (overflow auto, touch-action pan-x pan-y), boutons + et − de 44 px (ancres dokument.leser-zoom-plus et -minus), Ctrl+molette, pinçage, verrou compté dans leserVerrou.js ; bloc WORTLAUT 507 en fin de styles.js. LES ÉCRANS DE SIGNATURE existaient et étaient branchés pour les trois catégories ; ce qui manquait en production était le DOCUMENT, que seule la démo semait (dokumente.demodata.js) et qu'en production seul le geste manuel « Vorbereitung anlegen » créait : le piège de la démo semée. Nouveau src/lib/dokument/planFolger.js : pour chaque grappe du Wochenplan, le Leistungsnachweis (lnwVorbereiten, original de Wilfrid, jamais une pièce du système) et la Checkliste (checklisteEntwurf) se dérivent et se rangent par la porte idempotente dokumentAblage.nachfuehren, depuis App.jsx au profil Disposition, 2 s après chaque changement du plan, toast « Aus dem Wochenplan abgeleitet » en cinq langues ; preuve ?dev=dispo : 11 grappes, 5 LN créés et 1 retrouvé tel quel, 10 Checklisten créées, les autres passées avec motif ; banc de 13 cas hors démo qui vérifie qu'aucune clé de démo n'est lue. Décisions (456) : la Kontrolle n'est pas dérivée automatiquement (un contrôle se décide par une personne pour un jour et une étendue, une par Schicht noierait le Postfach, l'écran KontrolleVorbereiten reste le geste) ; rien n'est libéré automatiquement (la libération reste la décision du LN-Managers, 02.10). Preuve au téléphone avec la Sakra de la démo : Zur Unterschrift porte LN, Checkliste, Kontrolle ; « Tout lire et signer » ouvre le lecteur sur l'original, le pad s'ouvre depuis le lecteur, trait au doigt, enregistré et daté ; le Bauüberwacher signe par le même écran en mode client. Empreinte de cascade : 0 cible de 489, 474, 495 changée. Bancs : 87 fichiers, 2 308 tests verts, puis 446 et 130 après rebase ; eslint zéro. Reste dit : au téléphone une feuille couchée s'ouvre encore à la hauteur de l'écran, le glissé vertical ne sert qu'après un zoom ou un glissé horizontal (choix mesuré de 475) ; pas de bandeau daté quand la version est la dernière (fassungUeberholt refuse la signature quand le plan a changé, et le dit) ; les éditions successives d'un Kasten produisent des versions successives du brouillon, le document signé reste intact.]
+[Clause 507, exécution, posée sur le socle le 08.10.2026 à 13 h 50 (fusion 2aeb0bc76 de origin/w507-ln-unterschrift, agent Fable 5.1, deux commits 01b4657a8 et bb47a101e, 55 fichiers) ; chaîne 11 lancée aussitôt sur l'ordre « deploie urgement ». CAUSE EXACTE DU DÉFILEMENT BLOQUÉ, mesurée à 390 x 844 en tactile, profil Sakra de la démo (docs/AUTOPILOT/LN-507/MESSUNG.md) : deux causes, et ni le verrou ni le recalcul en temps réel (5 s au repos dans le lecteur : 0 mutation, 0 requête). ① Sur l'écran du document, un glissé parti de certaines hauteurs (y 700, 750) ne faisait rien (scrollTop 0 vers 0, huit touchmove puis pointercancel, aucun événement scroll) : la recette 442 posait overscroll-behavior:contain sur une vingtaine de corps de liste DANS la page ; un corps qui ne déborde pas reste un conteneur de défilement et contain lui interdit de rendre le geste à la page ; corrigé en place, contain devient auto sur les corps dans la page (442, .tbl-wrap, .bz-liste, .bzw-wochen, .wm-crew, .dc-*, .dispo-falte-koerper du 474, .bubbles, .maapp .antr-list, import-vorschau, .iv-sek, .k2-tblist), les voiles fixes gardent contain ; après : 0 vers 1 039 au même point. ② Le lecteur 475 ouvrait une feuille couchée déplacée par transform sous touch-action:none : glissé de 300 px, translate inchangé ; corrigé en place : .dle-flaeche est un vrai défileur (overflow auto, touch-action pan-x pan-y), boutons + et − de 44 px (ancres dokument.leser-zoom-plus et -minus), Ctrl+molette, pinçage, verrou compté dans leserVerrou.js ; bloc WORTLAUT 507 en fin de styles.js. LES ÉCRANS DE SIGNATURE existaient et étaient branchés pour les trois catégories ; ce qui manquait en production était le DOCUMENT, que seule la démo semait (dokumente.demodata.js) et qu'en production seul le geste manuel « Vorbereitung anlegen » créait : le piège de la démo semée. Nouveau src/lib/dokument/planFolger.js : pour chaque grappe du Wochenplan, le Leistungsnachweis (lnwVorbereiten, original de Proprietaire, jamais une pièce du système) et la Checkliste (checklisteEntwurf) se dérivent et se rangent par la porte idempotente dokumentAblage.nachfuehren, depuis App.jsx au profil Disposition, 2 s après chaque changement du plan, toast « Aus dem Wochenplan abgeleitet » en cinq langues ; preuve ?dev=dispo : 11 grappes, 5 LN créés et 1 retrouvé tel quel, 10 Checklisten créées, les autres passées avec motif ; banc de 13 cas hors démo qui vérifie qu'aucune clé de démo n'est lue. Décisions (456) : la Kontrolle n'est pas dérivée automatiquement (un contrôle se décide par une personne pour un jour et une étendue, une par Schicht noierait le Postfach, l'écran KontrolleVorbereiten reste le geste) ; rien n'est libéré automatiquement (la libération reste la décision du LN-Managers, 02.10). Preuve au téléphone avec la Sakra de la démo : Zur Unterschrift porte LN, Checkliste, Kontrolle ; « Tout lire et signer » ouvre le lecteur sur l'original, le pad s'ouvre depuis le lecteur, trait au doigt, enregistré et daté ; le Bauüberwacher signe par le même écran en mode client. Empreinte de cascade : 0 cible de 489, 474, 495 changée. Bancs : 87 fichiers, 2 308 tests verts, puis 446 et 130 après rebase ; eslint zéro. Reste dit : au téléphone une feuille couchée s'ouvre encore à la hauteur de l'écran, le glissé vertical ne sert qu'après un zoom ou un glissé horizontal (choix mesuré de 475) ; pas de bandeau daté quand la version est la dernière (fassungUeberholt refuse la signature quand le plan a changé, et le dit) ; les éditions successives d'un Kasten produisent des versions successives du brouillon, le document signé reste intact.]
 
 [Clauses 507, 473, 497 et 500, exécution. CHAÎNE 11 FAITE : 27f3d061d en ligne sur les deux mondes le 08.10.2026 à 14 h 31, paquet index-DbRPTrJb.js, Version IDs staging 2e31e035-1f1f-4de1-8bb4-b293e33f7f93 et production af8ade9c-4f30-4f71-94b2-c03056574786, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Elle porte la correction de la signature du Leistungsnachweis au téléphone (507 : défilement, lecteur tactile, documents dérivés du plan en production) et le lot H3 de la Seitenabdeckung (94 % du jouable, états 497 et 500, sept correctifs d'app). Suite complète sur 2aeb0bc76 de 13 h 51 à 14 h 23 (1 935 s) : 29 593 verts, 2 rouges nés de la rencontre des deux lots et corrigés dans les bancs (e56b75722 : wortlaut-469 attendait overscroll-behavior:contain sur .wm-crew, il lit auto depuis 507 et refuse le retour de contain ; c5-die-kette-der-integration attendait la clé du chantier sans condition, elle n'est posée que si le Kasten porte un nom depuis le lot H), rejoués seuls avec leurs voisins, 11 fichiers et 231 tests verts ; lint zéro sur 69 fichiers. Sondes à 14 h 35 : les deux mondes servent index-DbRPTrJb.js, sw.js au même md5 ; 54 marques sur 54 sur chaque monde ; le bloc 507 lu dans le paquet (.dle-flaeche avec touch-action:pan-x pan-y, .dle-plus et .dle-minus, « fin WORTLAUT 507 »), « [planFolger] » et le toast « Aus dem Wochenplan abgeleitet » dans le morceau App chargé à la demande, les ancres dokument.leser-zoom-plus et -minus dans le morceau DokumentLeser ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement ; deux morceaux d'abord illisibles en production rendent 200 au rejeu, lecture passagère. Témoins défaits, dont seiten-abdeckung.json non réécrit. Vérifié par la coordination à 14 h 40 : josan-cockpit.de et le staging servent index-DbRPTrJb.js. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11. Sur le téléphone : recharger après quatre minutes.]
 
-« On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas possible. Il ya pas d ecran » (08.10.2026, Wilfrid, CEO, à 14 h 56, dans la fenêtre de coordination, avec une capture de son téléphone en production, paquet index-DbRPTrJb.js, compte Mitarbeiter réel : l'écran du Leistungsnachweis montre « Diese Datei herunterladen », « In voller Größe lesen », « Ansicht schließen », l'aperçu du document rempli (Tagesnachweis/Protokoll Personal, FSG Karlsruhe, 09.10.2026, cinq noms, 21:00 à 06:00), puis « Noch zu ergänzen · 3 » (A-Nr. : im Plan ist keine A-Nummer eingetragen ; Blatt 1 interne Nr. / Objektnr.), et AUCUN geste « Unterschreiben »)
+« On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas possible. Il ya pas d ecran » (08.10.2026, Proprietaire, CEO, à 14 h 56, dans la fenêtre de coordination, avec une capture de son téléphone en production, paquet index-DbRPTrJb.js, compte Mitarbeiter réel : l'écran du Leistungsnachweis montre « Diese Datei herunterladen », « In voller Größe lesen », « Ansicht schließen », l'aperçu du document rempli (Tagesnachweis/Protokoll Personal, FSG Karlsruhe, 09.10.2026, cinq noms, 21:00 à 06:00), puis « Noch zu ergänzen · 3 » (A-Nr. : im Plan ist keine A-Nummer eingetragen ; Blatt 1 interne Nr. / Objektnr.), et AUCUN geste « Unterschreiben »)
 
 [→ (510) EN PRODUCTION, SUR LE VRAI COMPTE MITARBEITER, ON NE PEUT TOUJOURS PAS
    SIGNER LE LEISTUNGSNACHWEIS : L'ÉCRAN DU DOCUMENT N'OFFRE AUCUN GESTE DE
@@ -9073,7 +9073,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    lecteur existe, mais le geste « In der App unterschreiben » n'est pas rendu ;
    la cause probable est une porte (darfZoneUnterschreiben, zones, droits de
    la personne sur la zone, ou les trois Pflichtangaben ouvertes) qui retire le
-   bouton au lieu de le montrer avec son motif. Décisions de Wilfrid qui
+   bouton au lieu de le montrer avec son motif. Décisions de Proprietaire qui
    s'appliquent : 02.10, une Pflichtangabe ouverte ne refuse plus la
    libération (dokument-ansicht r8 et r21) ; « un refus exige son motif » ; 448,
    on signe directement dans l'app sur le Leistungsnachweis. Exécution : agent
@@ -9086,7 +9086,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    pas la signature et peuvent être complétés sur place par la Sakra ; preuve
    au navigateur avec cet état ; chaîne 12 immédiate.]
 
-« ici beuague je ne peux pas selectionner le chantier pour le LN-vorbereitung » (08.10.2026, Wilfrid, CEO, à 15 h 12, dans la fenêtre de coordination, avec une capture du bureau en production, paquet index-DbRPTrJb.js : l'écran « LNW · Leistungsnachweis vorbereiten », la liste « Baustelle wählen » ouverte sur trois chantiers (Bf Bad Friedrichshall · Infrago · 12.10.26, Göppingen-Süßen · Infrago · 12.10.26, Main KORIDOR · Arge Stölting · 12.10.26), une ligne survolée, et la sélection qui ne se fait pas)
+« ici beuague je ne peux pas selectionner le chantier pour le LN-vorbereitung » (08.10.2026, Proprietaire, CEO, à 15 h 12, dans la fenêtre de coordination, avec une capture du bureau en production, paquet index-DbRPTrJb.js : l'écran « LNW · Leistungsnachweis vorbereiten », la liste « Baustelle wählen » ouverte sur trois chantiers (Bf Bad Friedrichshall · Infrago · 12.10.26, Göppingen-Süßen · Infrago · 12.10.26, Main KORIDOR · Arge Stölting · 12.10.26), une ligne survolée, et la sélection qui ne se fait pas)
 
 [→ (511) AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE PEUT PAS SÉLECTIONNER LE
    CHANTIER DANS LA LISTE « BAUSTELLE WÄHLEN ». Reçu le 08.10.2026. Lecture de
@@ -9101,15 +9101,15 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    sont touchées : prouver sur trois autres écrans) ou dans l'écran si la
    cause est locale ; banc ; chaîne 12 avec 510.]
 
-« Tu as corriger la signature? » (08.10.2026, Wilfrid, CEO, à 15 h 46, dans la fenêtre de coordination)
+« Tu as corriger la signature? » (08.10.2026, Proprietaire, CEO, à 15 h 46, dans la fenêtre de coordination)
 
-[Clause 510, exécution, posée sur le socle le 08.10.2026 à 15 h 52 (avance rapide de origin/w510-unterschrift-sichtbar, b1e6352ff, agent Fable 5.1, 23 fichiers) ; chaîne 12 lancée aussitôt. CAUSE MESURÉE : hypothèse ⑤, le gabarit FWD/FSG n'avait aucune zone de signature pour la personne de la ligne : zonenVon rendait papier-1, papier-2, auftraggeber (kunde) et vorgesetzter (profil), donc aucun bouton pour le Mitarbeiter qui figure sur le Leistungsnachweis ; ni les Pflichtangaben (A-Nr. et interne Nr. ne sont pas pflicht), ni un droit, ni nurLesen. LIVRÉ : la ligne du Mitarbeiter est une zone de signature de l'app (le trait se pose dans sa case sur l'original de Wilfrid) ; le bouton « In der App unterschreiben » est toujours rendu sous « In voller Größe lesen », et un clic refusé dit son motif ; preuve à 390 x 844 avec le profil Sakra de la démo : pad dessiné, signature enregistrée et datée (docs/AUTOPILOT/LN-510/nachher, captures 21 à 24) ; banc wortlaut-510-unterschrift-sichtbar ; phrases i18n en cinq langues ; 962 bancs verts, eslint zéro. NON LIVRÉ, à faire dans un lot suivant : compléter sur place les champs manquants (A-Nr., interne Nr. / Objektnr.) depuis l'écran du document (point ② de la clause).]
+[Clause 510, exécution, posée sur le socle le 08.10.2026 à 15 h 52 (avance rapide de origin/w510-unterschrift-sichtbar, b1e6352ff, agent Fable 5.1, 23 fichiers) ; chaîne 12 lancée aussitôt. CAUSE MESURÉE : hypothèse ⑤, le gabarit FWD/FSG n'avait aucune zone de signature pour la personne de la ligne : zonenVon rendait papier-1, papier-2, auftraggeber (kunde) et vorgesetzter (profil), donc aucun bouton pour le Mitarbeiter qui figure sur le Leistungsnachweis ; ni les Pflichtangaben (A-Nr. et interne Nr. ne sont pas pflicht), ni un droit, ni nurLesen. LIVRÉ : la ligne du Mitarbeiter est une zone de signature de l'app (le trait se pose dans sa case sur l'original de Proprietaire) ; le bouton « In der App unterschreiben » est toujours rendu sous « In voller Größe lesen », et un clic refusé dit son motif ; preuve à 390 x 844 avec le profil Sakra de la démo : pad dessiné, signature enregistrée et datée (docs/AUTOPILOT/LN-510/nachher, captures 21 à 24) ; banc wortlaut-510-unterschrift-sichtbar ; phrases i18n en cinq langues ; 962 bancs verts, eslint zéro. NON LIVRÉ, à faire dans un lot suivant : compléter sur place les champs manquants (A-Nr., interne Nr. / Objektnr.) depuis l'écran du document (point ② de la clause).]
 
-[Clause 511, exécution, posée sur le socle le 08.10.2026 à 16 h 20 (fusion de origin/w511-baustelle-wahl, abb3d33fb, agent Fable 5.1, deux commits : d16627b92 le correctif, abb3d33fb la preuve sur trois écrans). CAUSE MESURÉE : hypothèse ③. Au bureau (1 280 x 900, souris, les semaines KW 41 et 42 de la production injectées dans le harnais, profil LN-Management, onglet LNW-Vorbereitung), la section .sec porte overflow:hidden (styles.js l.413 et 1148) ; la feuille de la liste maison JosanWahl (459) était absolue dans la section, de y 620 à 1 040 pour une section qui finit à 804 : les quatre premières lignes (« Baustelle wählen », Bf Bad Friedrichshall, Göppingen-Süßen, Main KORIDOR, exactement la capture de Wilfrid) répondaient, la cinquième et les suivantes tombaient hors de la section, le clic touchait le fond de la page et l'écouteur « clic à côté » fermait la liste sans rien choisir ; le clavier choisissait. Câblage onChange juste, pas de fermeture au mousedown, disabled faux, relecture juste, lignes cliquables : écartés avec les valeurs. Le défaut est dans JosanWahl, toutes les listes dans une section sont touchées. CE QUI CHANGE : la feuille se pose par portail dans document.body, en position fixe à l'endroit du bouton mesuré à l'ouverture (loi blattLage : sous le bouton, bornée au bas de la fenêtre, au-dessus quand le bas ne laisse pas quatre lignes, plafond min(52vh, 420px), plancher 120), remesurée au défilement et au redimensionnement ; au téléphone le tiroir du bas reste, hors de .content ; aria-controls et ids uniques par useId ; bloc WORTLAUT 511 en fin de styles.js après 507 : .jw-blatt à z-index 10100 (au-dessus des voiles 10000 et 10050) et .jw-blatt.jw-schwebt en fixe ; aucune couleur. APRÈS : la cinquième ligne « ( FSG ) Ludwigshafen », invisible avant, se choisit à la souris ; clavier et doigt (390 x 844) prouvés ; trois autres écrans prouvés souris, clavier et doigt : la langue de la tête MA, la Kosten-Zuordnung (après le oui à « Kostenmodell ändern? »), le Planungsassistent. Captures et JSON de mesure dans docs/AUTOPILOT/LN-511. Banc wortlaut-511-josanwahl-auswahl (10) ; 29 fichiers, 790 tests verts, eslint zéro. À savoir : les ids des options passent de jw-o-N à <useId>-o-N ; une sonde qui cherche la feuille sous .jw ne la trouve plus, chercher par data-anker ou aria-controls. Chaîne 13.]
+[Clause 511, exécution, posée sur le socle le 08.10.2026 à 16 h 20 (fusion de origin/w511-baustelle-wahl, abb3d33fb, agent Fable 5.1, deux commits : d16627b92 le correctif, abb3d33fb la preuve sur trois écrans). CAUSE MESURÉE : hypothèse ③. Au bureau (1 280 x 900, souris, les semaines KW 41 et 42 de la production injectées dans le harnais, profil LN-Management, onglet LNW-Vorbereitung), la section .sec porte overflow:hidden (styles.js l.413 et 1148) ; la feuille de la liste maison JosanWahl (459) était absolue dans la section, de y 620 à 1 040 pour une section qui finit à 804 : les quatre premières lignes (« Baustelle wählen », Bf Bad Friedrichshall, Göppingen-Süßen, Main KORIDOR, exactement la capture de Proprietaire) répondaient, la cinquième et les suivantes tombaient hors de la section, le clic touchait le fond de la page et l'écouteur « clic à côté » fermait la liste sans rien choisir ; le clavier choisissait. Câblage onChange juste, pas de fermeture au mousedown, disabled faux, relecture juste, lignes cliquables : écartés avec les valeurs. Le défaut est dans JosanWahl, toutes les listes dans une section sont touchées. CE QUI CHANGE : la feuille se pose par portail dans document.body, en position fixe à l'endroit du bouton mesuré à l'ouverture (loi blattLage : sous le bouton, bornée au bas de la fenêtre, au-dessus quand le bas ne laisse pas quatre lignes, plafond min(52vh, 420px), plancher 120), remesurée au défilement et au redimensionnement ; au téléphone le tiroir du bas reste, hors de .content ; aria-controls et ids uniques par useId ; bloc WORTLAUT 511 en fin de styles.js après 507 : .jw-blatt à z-index 10100 (au-dessus des voiles 10000 et 10050) et .jw-blatt.jw-schwebt en fixe ; aucune couleur. APRÈS : la cinquième ligne « ( FSG ) Ludwigshafen », invisible avant, se choisit à la souris ; clavier et doigt (390 x 844) prouvés ; trois autres écrans prouvés souris, clavier et doigt : la langue de la tête MA, la Kosten-Zuordnung (après le oui à « Kostenmodell ändern? »), le Planungsassistent. Captures et JSON de mesure dans docs/AUTOPILOT/LN-511. Banc wortlaut-511-josanwahl-auswahl (10) ; 29 fichiers, 790 tests verts, eslint zéro. À savoir : les ids des options passent de jw-o-N à <useId>-o-N ; une sonde qui cherche la feuille sous .jw ne la trouve plus, chercher par data-anker ou aria-controls. Chaîne 13.]
 
-« regarde les erreur c est a corriger....il ya bcp d erreur comme ca dans l application » (08.10.2026, Wilfrid, CEO, à 16 h 25, dans la fenêtre de coordination, avec une capture du bureau en production : dans le Wochenplan, la liste des semaines « KW 41 · 05.10-11.10.26 » ouverte, et ses lignes rendues dans une colonne de quelques pixels de large, les caractères empilés verticalement, illisibles, la coche sur la ligne choisie)
+« regarde les erreur c est a corriger....il ya bcp d erreur comme ca dans l application » (08.10.2026, Proprietaire, CEO, à 16 h 25, dans la fenêtre de coordination, avec une capture du bureau en production : dans le Wochenplan, la liste des semaines « KW 41 · 05.10-11.10.26 » ouverte, et ses lignes rendues dans une colonne de quelques pixels de large, les caractères empilés verticalement, illisibles, la coche sur la ligne choisie)
 
-« regarde » (08.10.2026, Wilfrid, CEO, à 16 h 35, dans la fenêtre de coordination, avec une seconde capture du bureau : la modale « Sollbesetzung » d une Baustelle (Niederbrechen), la liste « Funktion hinzufügen » ouverte, chaque ligne une grande carte avec une pastille « 175 » puis « SA W » sur une deuxième ligne, « 200 / ARB », « 225 / ARB », lignes de plus de 60 px, texte replié, feuille coupée par le bord et la barre de défilement de la modale ; même famille que 512, ajoutée à la revue)
+« regarde » (08.10.2026, Proprietaire, CEO, à 16 h 35, dans la fenêtre de coordination, avec une seconde capture du bureau : la modale « Sollbesetzung » d une Baustelle (Niederbrechen), la liste « Funktion hinzufügen » ouverte, chaque ligne une grande carte avec une pastille « 175 » puis « SA W » sur une deuxième ligne, « 200 / ARB », « 225 / ARB », lignes de plus de 60 px, texte replié, feuille coupée par le bord et la barre de défilement de la modale ; même famille que 512, ajoutée à la revue)
 
 [→ (512) LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE
    ILLISIBLE ; IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS L'APPLICATION, À
@@ -9129,7 +9129,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    sur ces écrans (texte coupé, bouton écrasé, chevauchement), chacune nommée
    avec sa capture avant et après ; bancs ; chaîne 13.]
 
-« la signature du  bauüberwacher doit etre le plus simple possible...corrige stp et integre tout.. » (08.10.2026, Wilfrid, CEO, à 16 h 40, dans la fenêtre de coordination)
+« la signature du  bauüberwacher doit etre le plus simple possible...corrige stp et integre tout.. » (08.10.2026, Proprietaire, CEO, à 16 h 40, dans la fenêtre de coordination)
 
 [→ (513) LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À
    CORRIGER ET À INTÉGRER AVEC TOUT LE RESTE. Reçu le 08.10.2026. Lu avec 448
@@ -9153,9 +9153,9 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    Kontrolle. Exécution : agent Fable 5.1 ; part en chaîne 13 avec 511, 512
    et le LAUF 3 phase 0.]
 
-« tjrs presque la meme notification a chaque fois..."Zeiten mit der Marke „geplant“ stammen aus dem Plan, nicht aus einer freigegebenen Ist-Zeit. Ein so markierter Entwurf geht nicht an den Auftraggeber. (9)" je ne comprend pas ce qe ca veut dire » (08.10.2026, Wilfrid, CEO, à 16 h 50, dans la fenêtre de coordination, avec une capture du bureau : la carte d'une Vorbereitung du Leistungsnachweis 05.10.2026 à 13.10.2026, GEPLANT, 2 Blatt 9 Zeilen, ENTWURF, « Letzter Stand : Abgelegte Vorbereitung · geändert am 08.10.2026, 14:50 », la phrase rouge « Die Schichten dieses Zeitraums tragen noch kein Änderungsdatum… », la phrase citée, « Noch zu ergänzen (4) », boutons « Öffnen » et « An den Sakra senden »)
+« tjrs presque la meme notification a chaque fois..."Zeiten mit der Marke „geplant“ stammen aus dem Plan, nicht aus einer freigegebenen Ist-Zeit. Ein so markierter Entwurf geht nicht an den Auftraggeber. (9)" je ne comprend pas ce qe ca veut dire » (08.10.2026, Proprietaire, CEO, à 16 h 50, dans la fenêtre de coordination, avec une capture du bureau : la carte d'une Vorbereitung du Leistungsnachweis 05.10.2026 à 13.10.2026, GEPLANT, 2 Blatt 9 Zeilen, ENTWURF, « Letzter Stand : Abgelegte Vorbereitung · geändert am 08.10.2026, 14:50 », la phrase rouge « Die Schichten dieses Zeitraums tragen noch kein Änderungsdatum… », la phrase citée, « Noch zu ergänzen (4) », boutons « Öffnen » et « An den Sakra senden »)
 
-« corrige ca blok bcp » (08.10.2026, Wilfrid, CEO, à 16 h 55, après l'explication de la coordination : les neuf lignes portent des heures du plan et non des Ist-Zeiten libérées, et un brouillon ainsi marqué ne part pas chez le client)
+« corrige ca blok bcp » (08.10.2026, Proprietaire, CEO, à 16 h 55, après l'explication de la coordination : les neuf lignes portent des heures du plan et non des Ist-Zeiten libérées, et un brouillon ainsi marqué ne part pas chez le client)
 
 [→ (514) LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE
    PLUS L'ENVOI AU CLIENT ; ELLE AVERTIT, ET LE MESSAGE DIT QUOI FAIRE. Reçu le
@@ -9175,7 +9175,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    la même porte ne bloque pas ailleurs (Postfach, Dossier, Mappe) ; bancs
    adaptés avec le motif 514 ; chaîne 13.]
 
-« supprime completement toute la planification  du kw41..suoprime complement tout les baustelle tout tout ce qui s y refere pour le kw41 » (08.10.2026, Wilfrid, CEO, à 17 h 00, dans la fenêtre de coordination)
+« supprime completement toute la planification  du kw41..suoprime complement tout les baustelle tout tout ce qui s y refere pour le kw41 » (08.10.2026, Proprietaire, CEO, à 17 h 00, dans la fenêtre de coordination)
 
 [→ (515) SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN
    PRODUCTION : TOUTES LES BAUSTELLEN ET TOUT CE QUI S'Y RÉFÈRE. Reçu le
@@ -9192,31 +9192,31 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    Zeiterfassung de ces Schichten, les Unterkunft-Fälle, Fahrten, Kraftstoff
    liés à ces Einsätze, et les cloches qui les nomment ; un document déjà
    SIGNÉ ou un LN déjà envoyé au client est listé à part et NON supprimé sans
-   un oui séparé de Wilfrid (il tient lieu de preuve envers le client).
-   L'écriture en production est jouée par Wilfrid lui-même, commande par
+   un oui séparé de Proprietaire (il tient lieu de preuve envers le client).
+   L'écriture en production est jouée par Proprietaire lui-même, commande par
    commande, comme pour la clause 377 ; la coordination lui remet l'outil, le
    plan imprimé et la commande.]
 
 [Clause 510, exécution. CHAÎNE 12 FAITE : b1e6352ff en ligne sur les deux mondes le 08.10.2026 à 16 h 44, paquet index-BPpQobXT.js, Version IDs staging 4c6aa315-91d2-4aa3-8376-c2c77668c29d et production 0f48e613-08b3-4a82-a706-ac3c63c61bd5, une seule commande deploy:beide, DEPLOY_EXIT=0. Suite complète de 15 h 51 à 16 h 37 : 29 575 verts, 1 rouge réel (n337 ⑧ : la digue turque comptait 14 pour 13, parce que « İmzalanan » en capitale turque de la phrase neuve du 510 se rabaisse en « i » plus point combinant ; le mot « imzalanan » entre dans n337-mots-legitimes.js avec son motif, 06d3f6c9f), trois fichiers non lancés par la machine (spawn UNKNOWN) rejoués verts. Sondes à 16 h 48 : les deux mondes servent index-BPpQobXT.js, sw.js au même md5, 238 morceaux, les quatre marques du 510 présentes (les phrases du bouton et du refus, l'ancre dokument.pdf-ansicht.unterschreiben-grund) ; porte du staging propre. La tête du socle a avancé pendant la suite (511, 514, 515, LAUF 3) : non testée ni déployée, matière de la chaîne 13, lancée à 16 h 58. Reste dit : personne n'a encore signé de bout en bout avec une session sur la production, la sonde lit le paquet et la porte, pas le geste.]
 
-[Clause 514, exécution, posée sur le socle le 08.10.2026 à 16 h 55 (fusion 6d27e1681 de origin/w514-planzeiten-warnen, agent Fable 5.1). La porte : lnwDarfZumKunden dans src/lib/lnw.js rendait un refus dès qu'une ligne portait « geplant » ; son seul consommateur était LnwVorbereitung.jsx ; la porte ne désactivait aucun bouton, « An den Sakra senden » était déjà actif : ce qui bloquait Wilfrid, c'était la phrase de refus posée sur chaque carte et la pastille ambre. Nulle part ailleurs (Postfach, Dossier, Mappe, Freigabe, PDF, WhatsApp) la marque ne fermait une porte. Ce qui change : lnwDarfZumKunden rend toujours ok avec un degré « warnen » ou « frei », le compte et un texte composé (planzeitenHinweis, singulier et pluriel, le nombre hors de la clé) ; message ambre « 9 Zeilen tragen noch Planzeiten. Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis. Du kannst ihn trotzdem senden. » ; bouton « An den Sakra senden · 9 Zeilen mit Planzeiten » ; la question du clic commence par « 9 Zeilen tragen noch Planzeiten. Trotzdem senden? » ; la pastille est rouge seulement pour une Pflichtangabe ; « Änderungsdatum der Schichten unbekannt. » devient une information discrète, le rouge reste au plan vraiment changé après la préparation ; huit clés i18n en cinq langues. Preuve au bureau sur la démo (Speyer Bf, FWD) : avant, après, question, envoyé avec la marque GEPLANT visible. Les cartes encore bloquées de la démo le sont par une Pflichtangabe (Sakra manquante, Ausfallschicht non décidée), jamais par des heures du plan. Bancs : 68 fichiers, 1 358 tests verts, banc neuf wortlaut-514 (8). Deux rouges préexistants signalés et confiés à la chaîne 13 : le banc 507 ⑤ exige d'être le dernier bloc de styles.js alors que 511 suit ; i18n.logik sur des motifs de l'outil 515. Chaîne 13.]
+[Clause 514, exécution, posée sur le socle le 08.10.2026 à 16 h 55 (fusion 6d27e1681 de origin/w514-planzeiten-warnen, agent Fable 5.1). La porte : lnwDarfZumKunden dans src/lib/lnw.js rendait un refus dès qu'une ligne portait « geplant » ; son seul consommateur était LnwVorbereitung.jsx ; la porte ne désactivait aucun bouton, « An den Sakra senden » était déjà actif : ce qui bloquait Proprietaire, c'était la phrase de refus posée sur chaque carte et la pastille ambre. Nulle part ailleurs (Postfach, Dossier, Mappe, Freigabe, PDF, WhatsApp) la marque ne fermait une porte. Ce qui change : lnwDarfZumKunden rend toujours ok avec un degré « warnen » ou « frei », le compte et un texte composé (planzeitenHinweis, singulier et pluriel, le nombre hors de la clé) ; message ambre « 9 Zeilen tragen noch Planzeiten. Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis. Du kannst ihn trotzdem senden. » ; bouton « An den Sakra senden · 9 Zeilen mit Planzeiten » ; la question du clic commence par « 9 Zeilen tragen noch Planzeiten. Trotzdem senden? » ; la pastille est rouge seulement pour une Pflichtangabe ; « Änderungsdatum der Schichten unbekannt. » devient une information discrète, le rouge reste au plan vraiment changé après la préparation ; huit clés i18n en cinq langues. Preuve au bureau sur la démo (Speyer Bf, FWD) : avant, après, question, envoyé avec la marque GEPLANT visible. Les cartes encore bloquées de la démo le sont par une Pflichtangabe (Sakra manquante, Ausfallschicht non décidée), jamais par des heures du plan. Bancs : 68 fichiers, 1 358 tests verts, banc neuf wortlaut-514 (8). Deux rouges préexistants signalés et confiés à la chaîne 13 : le banc 507 ⑤ exige d'être le dernier bloc de styles.js alors que 511 suit ; i18n.logik sur des motifs de l'outil 515. Chaîne 13.]
 
 [Clause 513, exécution, posée sur le socle le 08.10.2026 à 17 h 15 (fusion ca25beec1 de origin/w513-bauueberwacher-einfach, agent Fable 5.1, 31 fichiers). Compte des gestes mesuré au téléphone (390 x 844, Sakra de la démo, LN InfraGO) : AVANT 8 taps, 6 écrans, 4 728 px à dérouler, deux saisies au clavier (le nom du Bauüberwacher, le mot de passe de la Sakra pour sortir du mode client) ; APRÈS 3 taps, 3 écrans, 0 px à dérouler, aucune saisie quand le Kasten connaît l'Ansprechpartner : « Bauüberwacher unterschreiben lassen » en tête de l'écran à côté de « In der App unterschreiben » (rangée dokument.unterschrift-leiste), le lecteur 475 en pleine taille avec la case dessinée et le pad ouvert dessous, nom pré-rempli depuis l'Ansprechpartner de la Schicht et modifiable, le trait, « Fertig », retour chez la Sakra avec « Der Bauüberwacher hat schon unterschrieben », zone « unterschrieben · auf dem Gerät des Sakra », chip 1 / 2 ; en paysage, feuille à gauche et pad à droite. Le mode client reste en dessous sans écran : session figée, verrou de l'appareil pendant le pad (un rechargement retombe sur la Sperre), voile opaque, écriture par la même porte avec mention de l'appareil ; l'écran à trois choix et la sortie par mot de passe quittent ce chemin. Décisions (456) : sans Ansprechpartner connu, champ vide et « Fertig » dit « Zuerst den Namen des Bauüberwachers eintragen » (jamais un nom deviné) ; la Sakra d'abord, puis le Bauüberwacher ; Checkliste et Kontrolle n'ont aucune zone de droit client dans leurs gabarits, le bouton le dit et rien n'est inventé (449, 451). Nouveau src/lib/dokument/bauueberwacher.js (pur), DokumentAnsicht.jsx (rangée, KundePad), DokumentLeser.jsx (pad et feldBild), MaDokument.jsx (kundenDirekt), bloc WORTLAUT 513 en fin de styles.js, neuf phrases en cinq langues ; empreinte de cascade 0 changement sur 489, 474, 495, 507. Bancs : 50 fichiers, 1 380 verts, banc neuf wortlaut-513 (24) ; eslint zéro. À savoir : n301 ④ (compte des portails) est rouge sur le socle sans ce lot, à la chaîne. Preuve docs/AUTOPILOT/LN-513 (captures 10 à 26, MESSUNG.md). Chaîne 14.]
 
-« c est jouer verifie » (08.10.2026, Wilfrid, CEO, à 17 h 12, dans la fenêtre de coordination)
+« c est jouer verifie » (08.10.2026, Proprietaire, CEO, à 17 h 12, dans la fenêtre de coordination)
 
-[Clause 515, exécution. LA KW 41 A ÉTÉ SUPPRIMÉE EN PRODUCTION PAR WILFRID le 08.10.2026 à 17 h 07 (horodatage de la photo 2026-10-08T15-07-50-402Z), lu dans son terminal : d'abord le plan à blanc (plan:week:05.10-11.10.26 version 973, 18 Kästen, 18 lignes, 132 personnes, 15 matériels, 126 Schichten, 16 titres ; 10 clés à écrire ; une entrée à part), puis --anwenden : photo backup:kw41-loeschen:2026-10-08T15-07-50-402Z écrite ET relue (10 clés) ; retirées : state:conf 2, state:conf2 4, state:anwesen 1, state:koordination 2, state:sonstige_antraege 1, state:dokumente 23, state:unterkunft_entscheidungen 39, state:notifv2 118, state:notifstatus 1 ; plan:week:05.10-11.10.26 vidée ; trace posée au Verlauf ; rapport docs/AUTOPILOT/KW41-515/GELOESCHT-prod-2026-10-08T15-07-50-402Z.json dans l'arbre josan-515. GARDÉ, listé à part : dok-hdj03im, un Leistungsnachweis FSG déjà envoyé au client, daté du 09.10.2026 (sans oui séparé). Gardés avec motif : plan:index, plan:praesenz, les trois chroniques, state:material (S77), state:lohnklaerung (Büro), state:fuhrpark, app:stammdaten, state:akten. Retour possible : node scripts/dispo/kw41-loeschen.mjs --welt=prod --wiederherstellen=2026-10-08T15-07-50-402Z --anwenden. Une commande de retour tapée avec le texte « <ts> » tel quel a été refusée par l'outil (« la photo backup:kw41-loeschen:<ts> n'est pas dans le monde »), sans effet ; l'assertion Node à la fermeture du processus est sans conséquence. Vérifié par la coordination à 17 h 15 par le plan à blanc relu sur la production.]
+[Clause 515, exécution. LA KW 41 A ÉTÉ SUPPRIMÉE EN PRODUCTION PAR PROPRIETAIRE le 08.10.2026 à 17 h 07 (horodatage de la photo 2026-10-08T15-07-50-402Z), lu dans son terminal : d'abord le plan à blanc (plan:week:05.10-11.10.26 version 973, 18 Kästen, 18 lignes, 132 personnes, 15 matériels, 126 Schichten, 16 titres ; 10 clés à écrire ; une entrée à part), puis --anwenden : photo backup:kw41-loeschen:2026-10-08T15-07-50-402Z écrite ET relue (10 clés) ; retirées : state:conf 2, state:conf2 4, state:anwesen 1, state:koordination 2, state:sonstige_antraege 1, state:dokumente 23, state:unterkunft_entscheidungen 39, state:notifv2 118, state:notifstatus 1 ; plan:week:05.10-11.10.26 vidée ; trace posée au Verlauf ; rapport docs/AUTOPILOT/KW41-515/GELOESCHT-prod-2026-10-08T15-07-50-402Z.json dans l'arbre josan-515. GARDÉ, listé à part : dok-hdj03im, un Leistungsnachweis FSG déjà envoyé au client, daté du 09.10.2026 (sans oui séparé). Gardés avec motif : plan:index, plan:praesenz, les trois chroniques, state:material (S77), state:lohnklaerung (Büro), state:fuhrpark, app:stammdaten, state:akten. Retour possible : node scripts/dispo/kw41-loeschen.mjs --welt=prod --wiederherstellen=2026-10-08T15-07-50-402Z --anwenden. Une commande de retour tapée avec le texte « <ts> » tel quel a été refusée par l'outil (« la photo backup:kw41-loeschen:<ts> n'est pas dans le monde »), sans effet ; l'assertion Node à la fermeture du processus est sans conséquence. Vérifié par la coordination à 17 h 15 par le plan à blanc relu sur la production.]
 
-« tu as corriger? » (08.10.2026, Wilfrid, CEO, à 17 h 17, dans la fenêtre de coordination, avec la même capture de la liste des semaines écrasée en colonne, en production)
+« tu as corriger? » (08.10.2026, Proprietaire, CEO, à 17 h 17, dans la fenêtre de coordination, avec la même capture de la liste des semaines écrasée en colonne, en production)
 
-[Clause 512, exécution, posée sur le socle le 08.10.2026 à 17 h 25 (avance rapide de origin/w512-listen-breite, dcffa589f, agent Fable 5.1, trois commits : cf4e0229f la mesure d'avant et la sonde, 1196056df la correction, dcffa589f la revue d'après). DEUX CAUSES, l'une derrière l'autre, prouvées par le résolveur de cascade : ① en production (sans 511) la feuille vivait sous son bouton dans la barre .wp, et la règle .wp button{width:34px;height:36px} écrite pour les flèches habillait chaque ligne de la liste, pendant que .jw-zeile-t{overflow-wrap:break-word} repliait le libellé caractère par caractère : la capture de Wilfrid à la lettre ; même mécanique dans la modale Sollbesetzung ; le lot 511 (portail dans body) sort déjà la feuille de ces conteneurs ; ② sur le socle avec 511, la feuille prenait la largeur du bouton et rien d'autre : Lohnsteuerklasse bouton 58 px pour un texte de 302, Wirkung 220 pour 323, Funktionsliste 148 pour 247 ; 34 listes distinctes repliées (71 relevés). CE QUI CHANGE, dans JosanWahl à la source : la feuille mesure la ligne la plus longue (canvas), loi blattBreite : au moins la largeur du bouton, au moins le contenu plus 60, au plus la fenêtre moins 16 px de chaque côté, décalée à gauche devant le bord droit ; lignes en nowrap avec ellipse et texte entier en title ; 36 px la ligne au bureau, 44 au téléphone (bloc WORTLAUT 512 en fin de styles.js, après 513) ; le tiroir du téléphone garde sa pleine largeur ; aucune ancre renommée, aucune couleur ; empreinte de cascade 0 changement sur 489, 474, 495, 507. LA REVUE (sonde wortlaut-512-listen-revue.mjs, table docs/AUTOPILOT/LISTEN-512/REVUE.md, captures avant et après) : profil Administrator (il porte les 63 vues du menu, donc toutes les listes), Mitarbeiter, modale Sollbesetzung, bureau 1 280 x 900 et téléphone 390 x 844 : avant 466 listes mesurées, 91 en défaut (71 repliées, 20 qui dépassent le bas) ; après 418 mesurées, 0 en défaut ; les 20 « dépasse le bas » et 42 « hors fenêtre » d'après sont la même liste dans un dépliant hors d'atteinte de la sonde, limite de sonde et non défaut de rendu ; le vrai compte : 71 relevés repliés vers 0 ; après, Woche wählen 320 px et lignes de 36, Sollbesetzung 364 x 390 dans body avec « 175 SA W » sur une ligne et la dernière ligne qui répond au clic, Lohnsteuerklasse 370 px pour un bouton de 58. Aucune autre erreur de rendu sur ces écrans. Non livré : la passe des quatorze autres profils (mêmes composants, plus de deux heures par phase), commande laissée. Bancs : 33 fichiers, 822 tests verts, banc neuf wortlaut-512-josanwahl-breite (14) ; eslint zéro. Coordination : une première fusion locale avait laissé des marqueurs de conflit dans styles.js (une chaîne gabarit s'importe même en conflit) ; rattrapée avant le push, la branche rebasée de l'agent prise à la place (513 puis 512 en fin de feuille). Chaîne 14.]
+[Clause 512, exécution, posée sur le socle le 08.10.2026 à 17 h 25 (avance rapide de origin/w512-listen-breite, dcffa589f, agent Fable 5.1, trois commits : cf4e0229f la mesure d'avant et la sonde, 1196056df la correction, dcffa589f la revue d'après). DEUX CAUSES, l'une derrière l'autre, prouvées par le résolveur de cascade : ① en production (sans 511) la feuille vivait sous son bouton dans la barre .wp, et la règle .wp button{width:34px;height:36px} écrite pour les flèches habillait chaque ligne de la liste, pendant que .jw-zeile-t{overflow-wrap:break-word} repliait le libellé caractère par caractère : la capture de Proprietaire à la lettre ; même mécanique dans la modale Sollbesetzung ; le lot 511 (portail dans body) sort déjà la feuille de ces conteneurs ; ② sur le socle avec 511, la feuille prenait la largeur du bouton et rien d'autre : Lohnsteuerklasse bouton 58 px pour un texte de 302, Wirkung 220 pour 323, Funktionsliste 148 pour 247 ; 34 listes distinctes repliées (71 relevés). CE QUI CHANGE, dans JosanWahl à la source : la feuille mesure la ligne la plus longue (canvas), loi blattBreite : au moins la largeur du bouton, au moins le contenu plus 60, au plus la fenêtre moins 16 px de chaque côté, décalée à gauche devant le bord droit ; lignes en nowrap avec ellipse et texte entier en title ; 36 px la ligne au bureau, 44 au téléphone (bloc WORTLAUT 512 en fin de styles.js, après 513) ; le tiroir du téléphone garde sa pleine largeur ; aucune ancre renommée, aucune couleur ; empreinte de cascade 0 changement sur 489, 474, 495, 507. LA REVUE (sonde wortlaut-512-listen-revue.mjs, table docs/AUTOPILOT/LISTEN-512/REVUE.md, captures avant et après) : profil Administrator (il porte les 63 vues du menu, donc toutes les listes), Mitarbeiter, modale Sollbesetzung, bureau 1 280 x 900 et téléphone 390 x 844 : avant 466 listes mesurées, 91 en défaut (71 repliées, 20 qui dépassent le bas) ; après 418 mesurées, 0 en défaut ; les 20 « dépasse le bas » et 42 « hors fenêtre » d'après sont la même liste dans un dépliant hors d'atteinte de la sonde, limite de sonde et non défaut de rendu ; le vrai compte : 71 relevés repliés vers 0 ; après, Woche wählen 320 px et lignes de 36, Sollbesetzung 364 x 390 dans body avec « 175 SA W » sur une ligne et la dernière ligne qui répond au clic, Lohnsteuerklasse 370 px pour un bouton de 58. Aucune autre erreur de rendu sur ces écrans. Non livré : la passe des quatorze autres profils (mêmes composants, plus de deux heures par phase), commande laissée. Bancs : 33 fichiers, 822 tests verts, banc neuf wortlaut-512-josanwahl-breite (14) ; eslint zéro. Coordination : une première fusion locale avait laissé des marqueurs de conflit dans styles.js (une chaîne gabarit s'importe même en conflit) ; rattrapée avant le push, la branche rebasée de l'agent prise à la place (513 puis 512 en fin de feuille). Chaîne 14.]
 
-« ouvre le server...tume montre comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour la demo.. » (08.10.2026, Wilfrid, CEO, à 17 h 25, dans la fenêtre de coordination) puis « ok va y » et « montre moicomment on signe » (17 h 30)
+« ouvre le server...tume montre comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour la demo.. » (08.10.2026, Proprietaire, CEO, à 17 h 25, dans la fenêtre de coordination) puis « ok va y » et « montre moicomment on signe » (17 h 30)
 
 [→ (516) EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS
    D'ÉCRAN POUR SIGNER : CE QUI MARCHE NE MARCHE QU'EN DÉMO. Reçu le
    08.10.2026. Vu par la coordination dans le navigateur, serveur local sur le
-   socle (tous les lots jusqu'à 513) relié à la base de production, Wilfrid
+   socle (tous les lots jusqu'à 513) relié à la base de production, Proprietaire
    connecté lui-même en Disposition : KW 42, 35 Schichten, « 35 OHNE LN »,
    « 0/35 Boxen komplett », onglet Dateien « Keine LN-Dateien gespeichert »,
    onglet LNW-Vorbereitung qui attend un chemin manuel en quatre pas
@@ -9240,17 +9240,17 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    clause 377 ou plan à blanc 515), jamais en écrivant en production ; puis
    chaîne immédiate.]
 
-[Coordination, 08.10.2026. Reprise de la coordination à 18 h 27 après un redémarrage de sa session (vers 18 h 10) : trois agents de fond ont été perdus et repris : la chaîne 14 (jamais partie, relancée à 18 h 30 sur la tête 29ea16503 avec 512, 513 et le journal 480), le lot 516 (repris sur son worktree, huit fichiers en cours), le film (toutes les reprises étaient livrées avant la coupure). INCIDENT, rapporté par la fenêtre du test d'entreprise, à porter à Wilfrid : à 18 h 15, cinq comptes de test ont été créés en PRODUCTION par son outil rollen-konten.mjs, lancé avec --help pour voir s'il démarrait ; l'outil ignore --help et, sans --staging, vise la production par défaut : p-rolle-master, p-rolle-chefin, p-rolle-lohn, p-rolle-einsatzleiter et p-rolle-verwaltung (16:15:29 à 16:15:31 UTC, jamais connectés). Le retrait est le mot de Wilfrid (écran Stammdaten de l'Administrateur, colonne Konto, « Löschen », ou le Dashboard Supabase Auth) ; la coordination a demandé que l'outil refuse désormais sans monde explicite et réponde à --help sans rien faire. Chaîne 13 confirmée en ligne (index-HWv-I9f6.js, commit 5b78aa117, 17 h 56). LE FILM DU MITARBEITER EST COMPLET EN ALLEMAND : quinze thèmes livrés à Wilfrid en téléchargement (01 Start, 02 Heute, 03 Plan und Schicht, 04 Zeiterfassung, 05 Leistungsnachweis, 06 Checkliste und Unterschrift, 07 Als Sakra, 08 Kraftstoff und Tankbeleg, 09 Material, 10 Anträge, 11 Stunden und Urlaub, 12 Chat und Schwarzes Brett, 13 Dein Profil, 14 Fahrzeug Unterkunft Fahrgemeinschaft, 15 Glocke Suche Notfall), chacun relu image par image contre la voix, les reprises des thèmes 05, 06, 08, 09, 10, 11, 12, 13, 14 et 15 livrées ; en turc, seuls 01 et 02 (508). Chantier fictif « Testbaustelle Unterschrift » posé par Wilfrid et la coordination dans la KW 41 de la production (Kunde InfraGO, Sakra fictive Max Mustermann, 150 SA) pour la preuve 516 : il est à retirer quand la preuve sera faite.]
+[Coordination, 08.10.2026. Reprise de la coordination à 18 h 27 après un redémarrage de sa session (vers 18 h 10) : trois agents de fond ont été perdus et repris : la chaîne 14 (jamais partie, relancée à 18 h 30 sur la tête 29ea16503 avec 512, 513 et le journal 480), le lot 516 (repris sur son worktree, huit fichiers en cours), le film (toutes les reprises étaient livrées avant la coupure). INCIDENT, rapporté par la fenêtre du test d'entreprise, à porter à Proprietaire : à 18 h 15, cinq comptes de test ont été créés en PRODUCTION par son outil rollen-konten.mjs, lancé avec --help pour voir s'il démarrait ; l'outil ignore --help et, sans --staging, vise la production par défaut : p-rolle-master, p-rolle-chefin, p-rolle-lohn, p-rolle-einsatzleiter et p-rolle-verwaltung (16:15:29 à 16:15:31 UTC, jamais connectés). Le retrait est le mot de Proprietaire (écran Stammdaten de l'Administrateur, colonne Konto, « Löschen », ou le Dashboard Supabase Auth) ; la coordination a demandé que l'outil refuse désormais sans monde explicite et réponde à --help sans rien faire. Chaîne 13 confirmée en ligne (index-HWv-I9f6.js, commit 5b78aa117, 17 h 56). LE FILM DU MITARBEITER EST COMPLET EN ALLEMAND : quinze thèmes livrés à Proprietaire en téléchargement (01 Start, 02 Heute, 03 Plan und Schicht, 04 Zeiterfassung, 05 Leistungsnachweis, 06 Checkliste und Unterschrift, 07 Als Sakra, 08 Kraftstoff und Tankbeleg, 09 Material, 10 Anträge, 11 Stunden und Urlaub, 12 Chat und Schwarzes Brett, 13 Dein Profil, 14 Fahrzeug Unterkunft Fahrgemeinschaft, 15 Glocke Suche Notfall), chacun relu image par image contre la voix, les reprises des thèmes 05, 06, 08, 09, 10, 11, 12, 13, 14 et 15 livrées ; en turc, seuls 01 et 02 (508). Chantier fictif « Testbaustelle Unterschrift » posé par Proprietaire et la coordination dans la KW 41 de la production (Kunde InfraGO, Sakra fictive Max Mustermann, 150 SA) pour la preuve 516 : il est à retirer quand la preuve sera faite.]
 
-« pense egalement au seitenabdeckung...ensuite on va tester sur l ecran » (08.10.2026, Wilfrid, CEO, à 18 h 40, dans la fenêtre de coordination)
+« pense egalement au seitenabdeckung...ensuite on va tester sur l ecran » (08.10.2026, Proprietaire, CEO, à 18 h 40, dans la fenêtre de coordination)
 
-[→ (517) LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : 674 PASS, 42 FAIL, 11 laissées (497), 38 braucht Staging (500), 94,1 % du jouable (lot H3, en ligne depuis la chaîne 11). Exécution : un lot H4 (agent Opus 5.5) reprend les 42 FAIL par leur cause nommée dans le rapport H3 : les défauts d app instruits (U-ZE-04 et 05 : une mesure saisie perd ses heures après « Planzeiten als Ist übernehmen » ; material-mitarbeiter-entfernt ; lnb-tankbeleg ; master-baustellen-waisen ; hoch474-wochenplan-reihe à 360 px après 502), les sondes à écrire en monde jetable, les sondes à réaligner, les états brefs, befehl-r1, et les signatures ou envois réels que les sondes refusent (tranchés sous 500 ou joués par le pad en monde jetable) ; mitarbeiter-push reste sans session de production. Chaque défaut d app corrigé a son banc ; le témoin est régénéré sur la tête fusionnée ; pose en chaîne 15 ou 16. Ensuite, le test sur l écran par Wilfrid, sur le serveur local relié à la production ou sur son téléphone.]
+[→ (517) LA SEITENABDECKUNG CONTINUE, PUIS PROPRIETAIRE TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : 674 PASS, 42 FAIL, 11 laissées (497), 38 braucht Staging (500), 94,1 % du jouable (lot H3, en ligne depuis la chaîne 11). Exécution : un lot H4 (agent Opus 5.5) reprend les 42 FAIL par leur cause nommée dans le rapport H3 : les défauts d app instruits (U-ZE-04 et 05 : une mesure saisie perd ses heures après « Planzeiten als Ist übernehmen » ; material-mitarbeiter-entfernt ; lnb-tankbeleg ; master-baustellen-waisen ; hoch474-wochenplan-reihe à 360 px après 502), les sondes à écrire en monde jetable, les sondes à réaligner, les états brefs, befehl-r1, et les signatures ou envois réels que les sondes refusent (tranchés sous 500 ou joués par le pad en monde jetable) ; mitarbeiter-push reste sans session de production. Chaque défaut d app corrigé a son banc ; le témoin est régénéré sur la tête fusionnée ; pose en chaîne 15 ou 16. Ensuite, le test sur l écran par Proprietaire, sur le serveur local relié à la production ou sur son téléphone.]
 
 [Clause 516, exécution, posée sur le socle le 08.10.2026 à 18 h 55 (avance rapide de origin/w516-ln-aus-echten-daten, 12807a01c, agent Fable 5.1). CAUSE MESURÉE grappe par grappe sur la copie des vraies données de la KW 42 (sauvegarde 377) et confirmée en production par la coordination : ① planFolger passait les grappes dont le Kunde n'était pas réglé (kunde_nicht_geregelt : « ( FSG ) Ludwigshafen » sans Kunde dans le plan, « Main KORIDOR » avec une Arge sans LNW-Typ) ou sans A-Nummer pour la Checkliste ; les huit autres dérivaient déjà ; ② les écrans Leistungsnachweise (liste et Baustellenboxen) et le Baustellen-Postfach ne lisaient que state:ln, l'ancien modèle des fichiers déposés, et ignoraient les documents dérivés de la Dokumentenablage : d'où « 35 OHNE LN », « Keine LN-Dateien », « Wartet auf den Leistungsnachweis des Sakra ». La dérivation partait bien au chargement, la porte ne refusait rien. CE QUI CHANGE : une précondition manquante s'écrit dans le document (« LNW-Typ des Kunden bestätigen », « Auftraggeber », « Sakra ») et ne bloque plus ; gabarit par le nom du Kunde (InfraGO, FWD, FSG, Fahrwegdienste = FWD), sinon FWD par défaut (seul gabarit dont l'Auftraggeber est un champ libre, 449) ; la Checkliste naît sans A-Nummer avec son manque ; la dérivation tourne pour toute session Disposition dès le chargement ; nouveau src/lib/dokument/abgeleitet.js, lu par la liste, les Boxen, le Postfach et la Checkliste : la carte du Kasten dit « Leistungsnachweis abgeleitet · Version n · Zur Unterschrift · Dokument öffnen », les trois gestes de l'upload ne restent que sans document, l'onglet Dateien liste les pièces dérivées ; sept phrases en cinq langues ; rien n'est libéré ni envoyé (507). Compteurs sur la copie de la KW 42 : avant 35 OHNE LN sur 35 ; après 0, 35 Schichten « abgeleitet », 10 LN et 10 Checklisten nés dont 2 avec Pflichtangabe ouverte, rejoué sans doublon ; « Komplett (LN & RE) » reste 0/35 parce que la Rechnung manque, dit tel quel. Preuve navigateur sur la démo : Dispo 1 280 x 900, dix cartes « abgeleitet », console uebersprungen vide ; Sakra 390 x 844, Zur Unterschrift, lecteur, pad, « 1 / 2 signé ». Bancs : 119 fichiers, 1 949 verts, banc neuf wortlaut-516 (14), 507 adapté ; eslint zéro. Reste dit : les Ausfallschichten sans ligne LN n'ont pas de sid et restent comptées « ohne LN » (quatre dans la démo), à trancher ; le Dossier LN (LnDossier) n'est pas rebranché ; le clic « Dokument öffnen » par Phase C non vérifié au clic. Chaîne 15.]
 
-« cegenre de longueur n a rien a voir dans l app..je t ai dit que tout les boxe , les tableaux comme ca dans l app doivent avoir une longueur standart selon leur info...quand c est assez long il doit avoir un systeme de scrolling » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan, avec une capture de l'Übersicht du Qualitätsmanager : la colonne « Einsatzbereitschaft » déroule treize cartes et sort de l'écran par le bas)
+« cegenre de longueur n a rien a voir dans l app..je t ai dit que tout les boxe , les tableaux comme ca dans l app doivent avoir une longueur standart selon leur info...quand c est assez long il doit avoir un systeme de scrolling » (08.10.2026, Proprietaire, CEO, dans la fenêtre du Wochenplan, avec une capture de l'Übersicht du Qualitätsmanager : la colonne « Einsatzbereitschaft » déroule treize cartes et sort de l'écran par le bas)
 
-« meme  ici ...une longueur normal et le systee de scrolling » (08.10.2026, Wilfrid, CEO, juste après, avec une seconde capture du même écran : la file d'attente « Zeigt die Warteschlange, gehört aber in keinen der sechs Räume » déroule dix-huit lignes « TÜV-Datum eines Fahrzeugs fehlt » et sort de l'écran)
+« meme  ici ...une longueur normal et le systee de scrolling » (08.10.2026, Proprietaire, CEO, juste après, avec une seconde capture du même écran : la file d'attente « Zeigt die Warteschlange, gehört aber in keinen der sechs Räume » déroule dix-huit lignes « TÜV-Datum eines Fahrzeugs fehlt » et sort de l'écran)
 
 [→ (518) L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU
    DÉFILEMENT : SES SIX COLONNES ET SA FILE D'ATTENTE PRENNENT UNE HAUTEUR
@@ -9272,9 +9272,9 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    ne s'applique pas toute seule aux écrans nés après elle. L'inventaire du
    défilement est une LISTE NOMMÉE dans la feuille ; tout écran qui ajoute
    une liste doit s'y inscrire, et c'est ce qu'un banc devrait vérifier au
-   lieu d'attendre une capture de Wilfrid.]
+   lieu d'attendre une capture de Proprietaire.]
 
-« un mitarbeiter peut avoir plusieurs fonctions a la fois...update cela dans le zuordnung » puis « Et on peut rechanger ou modifier a tt moment » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan)
+« un mitarbeiter peut avoir plusieurs fonctions a la fois...update cela dans le zuordnung » puis « Et on peut rechanger ou modifier a tt moment » (08.10.2026, Proprietaire, CEO, dans la fenêtre du Wochenplan)
 
 [→ (519) UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG
    SE MODIFIE À TOUT MOMENT, FONCTION PAR FONCTION. Reçu le 08.10.2026.
@@ -9286,7 +9286,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    ② ON PEUT DÉJÀ EN AJOUTER. Le choix à la main (clause 393) écrit
      `[...bestaetigt, code]` : il AJOUTE, il ne remplace pas, et le catalogue
      n'offre que ce que la personne n'a pas déjà.
-   ③ CE QUI MANQUAIT, ET C'EST LA SECONDE PHRASE DE WILFRID : on ne pouvait
+   ③ CE QUI MANQUAIT, ET C'EST LA SECONDE PHRASE DE PROPRIETAIRE : on ne pouvait
      pas MODIFIER. Le seul chemin de retour de l'écran envoyait
      `codes: null`, c'est à dire « retire TOUT » : un homme à trois fonctions
      dont une seule est fausse devait les perdre toutes les trois et être
@@ -9312,7 +9312,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    demande, mais ce n'est pas la même qualité de saisie que la Zuordnung.
    Décision à prendre, pas tranchée ici.]
 
-« corrige egalement ceci » (08.10.2026, Wilfrid, CEO, avec une capture du System-Health : « 🟠 2 Benachrichtigung(en) erreichen niemanden · TECHNISCH REPARIERBAR · → entfernen », puis la même dépliée sur les deux identifiants nx-1790956845992-zvnahv et nx-1791283054049-aju52d) puis « corrige » (avec une seconde capture : « 🟠 2 Schlüssel außerhalb des Schemas · → prüfen und umbenennen · josan:navigation · josan:tutorial:angeboten »)
+« corrige egalement ceci » (08.10.2026, Proprietaire, CEO, avec une capture du System-Health : « 🟠 2 Benachrichtigung(en) erreichen niemanden · TECHNISCH REPARIERBAR · → entfernen », puis la même dépliée sur les deux identifiants nx-1790956845992-zvnahv et nx-1791283054049-aju52d) puis « corrige » (avec une seconde capture : « 🟠 2 Schlüssel außerhalb des Schemas · → prüfen und umbenennen · josan:navigation · josan:tutorial:angeboten »)
 
 [→ (520) LA LISTE DES PRÉFIXES RATTRAPE LE CODE, ET « RÉPARER » DEVIENT UN
    GESTE. Reçu le 08.10.2026, deux constats de l'écran System-Health.
@@ -9343,17 +9343,17 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    tombé parce qu'injecter son magasin rend un module testable. On surveille
    le GESTE, jamais le nom de celui qui le fait.]
 
-[Coordination, 08.10.2026 vers 19 h 20. Incident des cinq comptes de test clos, sur l ordre de Wilfrid donné à la fenêtre du test d entreprise (« oui retire les 5 comptes ») : lecture seule d abord (aucune clé étrangère, aucune session, aucune ligne au journal ; seulement cinq auth.users, cinq identités, cinq profiles), sauvegarde des quinze lignes, retrait en une transaction gardée (exactement cinq profils role disposition et cinq comptes p-rolle-*@josan-test.invalid créés entre 16:15 et 16:16 UTC jamais connectés, sinon tout annulé), relecture : zéro compte p-*@josan-test.invalid en production ; rien d autre touché. L outil rollen-konten.mjs exige désormais --staging ou --prod et --help ne fait rien (778e85e60).]
+[Coordination, 08.10.2026 vers 19 h 20. Incident des cinq comptes de test clos, sur l ordre de Proprietaire donné à la fenêtre du test d entreprise (« oui retire les 5 comptes ») : lecture seule d abord (aucune clé étrangère, aucune session, aucune ligne au journal ; seulement cinq auth.users, cinq identités, cinq profiles), sauvegarde des quinze lignes, retrait en une transaction gardée (exactement cinq profils role disposition et cinq comptes p-rolle-*@josan-test.invalid créés entre 16:15 et 16:16 UTC jamais connectés, sinon tout annulé), relecture : zéro compte p-*@josan-test.invalid en production ; rien d autre touché. L outil rollen-konten.mjs exige désormais --staging ou --prod et --help ne fait rien (778e85e60).]
 
 
-« On doit pouvoir  zuordnen  plusieurs foncrions a un meme mitarbeiter » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan, en redite de la clause 519)
+« On doit pouvoir  zuordnen  plusieurs foncrions a un meme mitarbeiter » (08.10.2026, Proprietaire, CEO, dans la fenêtre du Wochenplan, en redite de la clause 519)
 
 [→ (521) ON ASSIGNE PLUSIEURS FONCTIONS EN UN SEUL GESTE, PAS UNE PAR CLIC.
    Reçu le 08.10.2026. LA REDITE EST LE RENSEIGNEMENT : la clause 519 avait
-   rendu la Zuordnung multiple et modifiable, et Wilfrid redemande la même
+   rendu la Zuordnung multiple et modifiable, et Proprietaire redemande la même
    chose. Deux causes, et toutes deux vraies.
    ① CE QUI ÉTAIT FAIT N'ÉTAIT PAS EN LIGNE. La 519 vit sur le socle et part
-     avec la chaîne ; l'app que Wilfrid regarde porte encore l'ancien écran.
+     avec la chaîne ; l'app que Proprietaire regarde porte encore l'ancien écran.
      « Non déployé = inexistant » vaut aussi pour ce qu'on vient de finir :
      tant que ce n'est pas servi, répondre « c'est fait » est faux de son
      point de vue, et c'est le sien qui compte.
@@ -9382,13 +9382,13 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 [Clauses 480, 512 et 513, exécution. CHAÎNE 14, rapport détaillé de l'agent, reçu à 20 h 20. POINT GRAVE TROUVÉ ET CORRIGÉ (955a42335) : la porte window.storage.getPraefix de src/supabase.js refusait tout préfixe portant un « _ », or la seule famille qu'elle lit s'appelle state:eventlog_archiv_tag_ ; sans la correction, la production aurait refusé la sauvegarde, la sortie d'usine et l'effacement des protocoles, et le Verlauf aurait perdu tout ce qui s'archive après le déploiement ; les bancs ne le voyaient pas parce que leurs doublures de window.storage n'ont pas cette garde (banc neuf kette14-getpraefix-nimmt-den-unterstrich qui joue le vrai corps de la méthode ; « % » et « * » restent refusés, la réponse du serveur est ramenée à la famille exacte par startsWith). Même commit : le compteur state:eventlog_archiv_stand entre dans ZUSATZ_BACKUP_KEYS (une restauration remettait les tranches avec le compteur d'une autre archive) ; la démo globale photographie les tranches de jour et les vide de son espace (garde R25). Suite sur 29ea16503 : SUITE_EXIT=1, 6 fichiers et 18 tests rouges, 2 073 fichiers verts en 1 834 s ; rejeu des rouges et voisins, 571 fichiers, tous verts ; lint 41 fichiers, zéro ; le Gate Sweep n'a pas rougi, les deux portes intactes. Fusion fd5c2eef8 sur le socle, un conflit dans praefixliste, les deux motifs gardés ; l'arbre fusionné n'a pas été rejoué. Sondes à 20 h 16 : les deux mondes servent index-CbCej41A.js, sw.js au même md5 (b3766087db0552da04bcfde3a79a0bd8), 74 marques présentes, sorties identiques, 239 morceaux, 0 illisible ; 513, 512 et la chaîne eventlog_archiv_tag_ présentes ; porte du staging à 375 et 1 280 px sans select ni débordement. MESURES 480, n_tup_upd de app_state : production 6 360 à 16:29Z, 6 427 à 18:09Z avant le déploiement, 6 438 à 18:27Z quinze minutes après (0,67 puis 0,62 mise à jour par minute, taux qui dépend de l'activité, ne départage pas encore) ; staging 5 133, 5 133, 5 174. Preuve que la porte corrigée marche : en production, le compteur state:eventlog_archiv_stand vaut 4 465, semé à 18:26:18Z par la lecture par préfixe, et la tranche state:eventlog_archiv_tag_2026-10-07 existe ; au staging le compteur est horodaté 2026-11-30, horloge du LAUF 3. Témoins réécrits par la suite sauvegardés dans scratchpad/temoins-kette14 puis défaits. À dire à la fenêtre du LAUF 3, fait : la porte par préfixe ne marchait sur aucun monde avant 03be75974.]
 
-[Clauses 416 et 419, question de Wilfrid à 20 h 25 : « je t ai donner mes anforderung pour le kraffstoß profil as tu programmer? ». Réponse : oui, programmé dans la nuit (3539a5f9d, 08.10.2026 à 0 h 55, lots A à E : estimation par trajets du plan fois le véhicule attribué sinon la moyenne de la flotte, Schicht du jour proposée que le Mitarbeiter confirme, liste fermée des motifs plus Sonstiges avec un mot, seuil réglable à 20 % avec alerte du Leitstand et ligne du Prüfassistent, table par semaine du Leitstand et ligne du Mitarbeiter ; 22 fichiers, verbrauchSchaetzung.js, VerbrauchWoche.jsx, VerbrauchMeineWoche.jsx, six langues), en ligne sur les deux mondes depuis la chaîne 7 bis (7 h 31), raffiné par H2 (f99d4b17d, 48e9e714c, b10218a1c).]
+[Clauses 416 et 419, question de Proprietaire à 20 h 25 : « je t ai donner mes anforderung pour le kraffstoß profil as tu programmer? ». Réponse : oui, programmé dans la nuit (3539a5f9d, 08.10.2026 à 0 h 55, lots A à E : estimation par trajets du plan fois le véhicule attribué sinon la moyenne de la flotte, Schicht du jour proposée que le Mitarbeiter confirme, liste fermée des motifs plus Sonstiges avec un mot, seuil réglable à 20 % avec alerte du Leitstand et ligne du Prüfassistent, table par semaine du Leitstand et ligne du Mitarbeiter ; 22 fichiers, verbrauchSchaetzung.js, VerbrauchWoche.jsx, VerbrauchMeineWoche.jsx, six langues), en ligne sur les deux mondes depuis la chaîne 7 bis (7 h 31), raffiné par H2 (f99d4b17d, 48e9e714c, b10218a1c).]
 
 [Clauses 516, 519, 520 et 521, exécution. CHAÎNE 15 FAITE : 01d8ee6f1 en ligne sur les deux mondes le 08.10.2026 à 20 h 59, paquet index-CNNutkp9.js, Version IDs staging 48925213-5b87-41f5-a0d5-2ee799e223a1 et production b74c34fe-ec39-485b-a5ed-eb93687e45c8, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json (18:58:51Z). Elle porte le Leistungsnachweis dérivé des vraies données (516), les trois lots de la fenêtre QM (519 à 521 : liste de fonctions multiple, croix nommée, réparation), la porte l3-gate-2 et le compte QM. Suite complète sur 7f9900394 de 20 h 15 à 20 h 48 : 2 084 fichiers, 29 813 verts, 9 rouges dans quatre fichiers (window.confirm restant dans DiagnoseView, six clés i18n dont « zurückgezogen », titre muet du banc n163, FunktionsListe hors tt(), lnwTypAusName qui rendait FWD pour « FSG GmbH (Fahrwegdienste) », épinglage S37 et S02 de naviZu), corrigés par l'agent dans le code (a9a111173) et dans les bancs (01d8ee6f1). Vérifié par la coordination à 21 h 02 : josan-cockpit.de sert index-CNNutkp9.js ; la fenêtre QM a lu le même paquet sur le staging et y a trouvé ses trois marques (fnl-wahlliste, fnl-chip-weg, qmu-liste). Créneau de navigateur accordé à la fenêtre QM de 21 h 04 à 21 h 14, lecture seule sur la production, un seul Chrome. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11, 12, 13, 14, 15. Rapport détaillé de l'agent à suivre. Chaîne 16 : 792e28afd (deux marqueurs « ======= » du 01.10 retirés de styles.js, ancres assistent.block et assistent.rueckfrage), b1471560c (scripts du LAUF 3), le lot H4 de la Seitenabdeckung et l'intégration LAUF 3 f14f20a73 quand ils seront posés.]
 
 [Clauses 516, 519 à 521, exécution. CHAÎNE 15, rapport détaillé de l'agent, reçu à 21 h 08. Suite sur 7f9900394 de 20 h 13 à 20 h 48, maxWorkers 2, 1 964 s, 29 826 tests, 9 rouges dans quatre fichiers, aucun assoupli. Corrections dans le code (a9a111173) : ① la règle « Fahrwegdienste donne FWD » du 516 dans src/lib/kunden.js se lisait avant le sigle FSG, donc « FSG GmbH (Fahrwegdienste) » sortait sur le gabarit FWD, au nom d'une autre société (257) ; elle passe après FSG, le sigle écrit gagne ; ② la réparation des cloches sans destinataire du 520 (DiagnoseView) demandait son accord par window.confirm, elle passe par frage(), la boîte de la maison, en danger, avec le nombre d'entrées (n124) ; ③ ses cinq phrases n'avaient aucune traduction, posées en fr, en, tr, pl, ro ; la croix « × » du 521 dans FunktionsListe passait hors tt(). Bancs adaptés (01d8ee6f1) : S37 et S02 épinglaient la ligne du filtre de _a9-navi.mjs, le LAUF 3 (fde022a2e) y a ajouté une branche pendant la suite ; la tête a bougé une fois après la suite par cette avance rapide, qui ne touche aucun fichier de src. Rejeu : 57 fichiers et 961 tests autour des rouges, 50 fichiers et 997 tests qui lisent les sondes d'écran, tous verts ; lint zéro. Sondes à 21 h 04 : les deux mondes servent index-CNNutkp9.js, sw.js au md5 e265dac02c1269e76166d84ba125c5e3 identique à dist, 84 marques présentes sur chaque monde, 239 morceaux, 0 illisible ; 516 (ln.kasten.abgeleitet, ln.kasten.abgeleitet-oeffnen, ln.dateien.abgeleitet, « abgeleitete Leistungsnachweise »), 521 (« Diese Funktionen in die Personalakte übernehmen », « Zuerst mindestens eine Funktion wählen. »), gate-2 (ohne_grund dans App et postfachAdapter), « Réparer maintenant » servi, plus aucun window.confirm dans le morceau de la réparation ; porte du staging à 375 et 1 280 px sans select ni débordement. Témoins défaits, arbre propre sur 01d8ee6f1. RESTE : la réparation 520 n'est vérifiée que par les bancs et dans le paquet, à tester à l'écran avec une vraie cloche sans destinataire (fenêtre QM) ; WORTLAUT-ABDECKUNG liste quatre règles sans preuve, 508, 509 (film, hors app par 491), 517 (lot H4 en cours) et 520 (fenêtre QM), à documenter par leurs fenêtres.]
 
-[Clauses 473, 497, 500 et 517, exécution. Lot H4 rendu le 08.10.2026 à 21 h 12 et posé sur le socle à 21 h 20 en avance rapide (origin/w473-abdeckung-100, tête 587cc5d6b, fusion du socle 01a2f62f5 faite avant la pose, 43 fichiers, aucun marqueur de conflit, agent Opus 5.5). COMPTE EXACT sur 765 fonctions : 697 PASS, 15 FAIL, 0 non jouée, 11 laissées (497, aucune nouvelle), 42 braucht Staging (500), soit 97,8 % du jouable (697 sur 712) ; au départ 674 PASS, 42 FAIL, 94,1 % ; aucun PASS n'a régressé. DÉFAUTS D'APP CORRIGÉS, chacun avec son banc : U-ZE-04, une mesure saisie perdait ses heures après « Planzeiten als Ist übernehmen » (le chargement de la démo posait ist, anwesen et psaq dans l'état React de l'hôte seulement, jamais dans le magasin ; la première écriture du Zeitbefund créait un magasin réduit à la case écrite ; hostMagazine.demodata.js) ; U-ZE-05, le retrait « nach Plan » ne nommait pas la mesure sautée ; master-baustellen-waisen, GRAVE : le balayage des chantiers orphelins prenait les clés de Kasten des documents sortants (« 05.10-11.10.26|0 ») pour des noms de chantier et visait ainsi les documents de chantiers actifs (KASTEN_SCHLUESSEL dans baustelleCascade.js), et le semis des check-ins écrivait « 100 SI » comme nom de Baustelle ; material-mitarbeiter-entfernt, la cascade n'invalidait pas le cache de l'écran ouvert ; bl-r1, « Zurück » ramenait la liste des rapports de 562 à 28 px (scrollRueckkehr.js) ; hoch474-wochenplan-reihe, la grille commençait à 1 203 px à 360 x 740 pour une borne de 1 110, bloc final « WORTLAUT 517 » dans styles.js (recherche sur une ligne sous 560 px, gestes de la semaine serrés sous 390 px), grille à 1 093 px à 360 et 375 px, 1 059 px à 412 px. Sondes écrites ou réalignées en monde jetable : iv-r1 et iv-r2 (composant ImportVorschau monté avec les props de la recette), uu-r2, lnb-tankbeleg, befehl-r1, wi-r2, mb-r3, lnp-r1 r3 r4 r8, dokument-ansicht r9 r22 r10 r24 r14 et lnwb-r1. Rangés sous 500 : mitarbeiter-push, mb-r2, pfl-r3, lnp-r5 (états brefs qui n'existent qu'avec un magasin distant). LES 15 FAIL RESTANTS : U-ZE-02 (vue Sakra), U-ZE-03, 08, 09, 10 (préconditions à poser par geste), dokument-ansicht r15 r19 r20 et lnwb-r3 (signature sous la session de la Sakra nommée, outil jetableSignieren prêt), bl-r2 (la recette contredit la règle « seul l'auteur d'un rapport non lu retire une pièce », À TRANCHER PAR WILFRID), bl-r3 (l'ancre aufgabe-unbekannt veut dire liste non lue, pas référence perdue), bl-r4, lnp-r7, dcz-r1 et dcz-r2 (zéro proposition dans la démo, preuve sur le staging à faire). Outil JOSAN_U_NUR dans _u-beweis.mjs : un rejeu local n'écrit que les verdicts des recettes visées (un rejeu complet avait écrasé des PASS). Bancs sur la tête fusionnée : 28 fichiers, 332 tests verts, 134 bancs de styles.js verts, eslint zéro. Chaîne 16.]
+[Clauses 473, 497, 500 et 517, exécution. Lot H4 rendu le 08.10.2026 à 21 h 12 et posé sur le socle à 21 h 20 en avance rapide (origin/w473-abdeckung-100, tête 587cc5d6b, fusion du socle 01a2f62f5 faite avant la pose, 43 fichiers, aucun marqueur de conflit, agent Opus 5.5). COMPTE EXACT sur 765 fonctions : 697 PASS, 15 FAIL, 0 non jouée, 11 laissées (497, aucune nouvelle), 42 braucht Staging (500), soit 97,8 % du jouable (697 sur 712) ; au départ 674 PASS, 42 FAIL, 94,1 % ; aucun PASS n'a régressé. DÉFAUTS D'APP CORRIGÉS, chacun avec son banc : U-ZE-04, une mesure saisie perdait ses heures après « Planzeiten als Ist übernehmen » (le chargement de la démo posait ist, anwesen et psaq dans l'état React de l'hôte seulement, jamais dans le magasin ; la première écriture du Zeitbefund créait un magasin réduit à la case écrite ; hostMagazine.demodata.js) ; U-ZE-05, le retrait « nach Plan » ne nommait pas la mesure sautée ; master-baustellen-waisen, GRAVE : le balayage des chantiers orphelins prenait les clés de Kasten des documents sortants (« 05.10-11.10.26|0 ») pour des noms de chantier et visait ainsi les documents de chantiers actifs (KASTEN_SCHLUESSEL dans baustelleCascade.js), et le semis des check-ins écrivait « 100 SI » comme nom de Baustelle ; material-mitarbeiter-entfernt, la cascade n'invalidait pas le cache de l'écran ouvert ; bl-r1, « Zurück » ramenait la liste des rapports de 562 à 28 px (scrollRueckkehr.js) ; hoch474-wochenplan-reihe, la grille commençait à 1 203 px à 360 x 740 pour une borne de 1 110, bloc final « WORTLAUT 517 » dans styles.js (recherche sur une ligne sous 560 px, gestes de la semaine serrés sous 390 px), grille à 1 093 px à 360 et 375 px, 1 059 px à 412 px. Sondes écrites ou réalignées en monde jetable : iv-r1 et iv-r2 (composant ImportVorschau monté avec les props de la recette), uu-r2, lnb-tankbeleg, befehl-r1, wi-r2, mb-r3, lnp-r1 r3 r4 r8, dokument-ansicht r9 r22 r10 r24 r14 et lnwb-r1. Rangés sous 500 : mitarbeiter-push, mb-r2, pfl-r3, lnp-r5 (états brefs qui n'existent qu'avec un magasin distant). LES 15 FAIL RESTANTS : U-ZE-02 (vue Sakra), U-ZE-03, 08, 09, 10 (préconditions à poser par geste), dokument-ansicht r15 r19 r20 et lnwb-r3 (signature sous la session de la Sakra nommée, outil jetableSignieren prêt), bl-r2 (la recette contredit la règle « seul l'auteur d'un rapport non lu retire une pièce », À TRANCHER PAR PROPRIETAIRE), bl-r3 (l'ancre aufgabe-unbekannt veut dire liste non lue, pas référence perdue), bl-r4, lnp-r7, dcz-r1 et dcz-r2 (zéro proposition dans la démo, preuve sur le staging à faire). Outil JOSAN_U_NUR dans _u-beweis.mjs : un rejeu local n'écrit que les verdicts des recettes visées (un rejeu complet avait écrasé des PASS). Bancs sur la tête fusionnée : 28 fichiers, 332 tests verts, 134 bancs de styles.js verts, eslint zéro. Chaîne 16.]
 
 [Clauses 519 et 521, exécution, LOT H5, et D'ABORD UNE CORRECTION DE MA PROPRE MESURE. Posé le 08.10.2026 à 21 h 35 sur wochenplan-435. CE QUE J'AVAIS RAPPORTÉ, et qui était FAUX : en démo, assigner une fonction à quelqu'un qui est à l'écran, nommé, avec ses lignes, était refusé « Diese Personalakte gibt es nicht mehr » ; j'en ai conclu qu'une porte écrivait là où l'écran ne lit pas, j'ai fait trancher la fenêtre coordinatrice sur cette base, et j'avais écrit 98 lignes dans funktionenRepository.js (un wohinSchreiben qui choisissait son magasin). RETIRÉES. LA CHAÎNE VRAIE, lue jusqu'au bout : App.jsx sort du chargeur avant stammdatenLesen() quand DEMO est levé (if(DEMO){setLoaded(true);return;}) ; la démo passe par un autre effet qui pose normSd(demoData().stammdaten) dans l'état React et rien d'autre, avec son propre commentaire « aucune écriture Supabase » ; l'écran reçoit cette copie par sa propriété stammdaten. Hors démo, data.stammdaten vient de stammdatenLesen(), donc de sGet(app:stammdaten), LA CLÉ MÊME que la porte relit, et l'hôte s'y réabonne (ligne 1699). Les deux côtés ne divergent QUE dans la démo : le refus mesuré était un artefact, et le refus lui-même est JUSTE dans le seul cas réel qui l'atteigne, une fiche supprimée ailleurs pendant que l'écran est périmé. Corriger la porte aurait supprimé un refus correct et fait écrire une Zuordnung sur un identifiant sans fiche. LA CORRECTION EST AU SEMIS, et le bon endroit existait déjà : src/lib/demo/hostMagazine.demodata.js, dont la règle est écrite en haut depuis le lot H4, « le magasin porte ce que l'écran montre ». demoStammdatenVersen y verse les GENS pour la même raison que H4 y versait ist, anwesen et psaq, et verse EXACTEMENT la valeur donnée à l'écran, normSd(d.stammdaten). Un blob est écrit d'un seul tenant par ses propres portes : si le magasin porte déjà des gens il l'emporte ENTIER, fondre à moitié inventerait un état qu'aucune porte ne produit. Hors démo rien n'est écrit, et en démo sSet s'arrête à MEM (if(DEMO){meldeSchreiben(key);return;}) et la clé est oubliée à la sortie : ni miroir, ni serveur, aucune donnée nouvelle nulle part (480). LE BANC, src/lib/demo/__tests__/h5-demo-stammdaten-magazin.test.js, garde dans les DEUX sens, 9 verts : la cause gardée (la personne est à l'écran par funktionslisteBauen et la porte refuse, magasin vide) ; le versement qui ouvre le geste, relu dans la fiche ET dans maFunktionen ; plusieurs fonctions en un seul geste (521) ; le retrait d'UNE seule fonction avec son motif (519) ; un magasin déjà écrit qui l'emporte ; hors démo rien d'écrit ; LE REFUS QUI RESTE sur un identifiant sans fiche ; le monde de démo RÉEL, dont tous les gens ont un identifiant et dont la première ligne devient assignable ; et le branchement d'App.jsx, qui verse la même valeur que l'écran reçoit. Le banc H4 cherchait le littéral de l'ancien appel : son intention est gardée, l'appel et ses portes cherchés chacun pour lui-même, l'écart mesuré à 728 et borné à 900 au lieu de 400, motif écrit. Suite complète des deux dossiers : 969 verts sur 969, lint 0.]
 
@@ -9400,31 +9400,31 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 [Clauses 519, 520 et 521, exécution. CHAÎNE 17 FAITE : 1146c6b33 en ligne sur les deux mondes le 08.10.2026 à 22 h 22, paquet index-CXHhxcJ2.js, Version IDs staging f4b120d2-0cfe-42fc-aa5f-26946af3e5d0 et production c06f7480-5c0e-404d-a3cb-1d2027a7815b, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json (20:21:47Z). Elle porte les lots H5 et H6 de la fenêtre QM : H5 (a2d8c0525, 7880a1ed6 : la mesure qui fondait le refus « Diese Personalakte gibt es nicht mehr » était fausse, le défaut était au semis de la démo, hostMagazine.demodata.js verse les Stammdaten dans le magasin que la porte relit, le refus sur une fiche supprimée reste, banc h5-demo-stammdaten-magazin, 9 cas) et H6 (1146c6b33 : banc w520-die-reparatur-entfernt-wirklich qui joue la boucle entière de la réparation des cloches sans destinataire, 19 cas ; DiagnoseView et le banc des préfixes citent 520 ; le compilateur de WORTLAUT-ABDECKUNG balaye sans casse, v10.loi ②b). Suite sur 1146c6b33 de 21 h 54 à 22 h 19 : 29 986 verts, 1 rouge, un dépassement de temps de design.kontrast-kopfzeile sous charge, rejoué seul 3 sur 3 en 11 s, aucune correction ; lint 9 fichiers, zéro. Sondes après 22 h 26 : les deux mondes servent index-CXHhxcJ2.js, égal au témoin, sw.js au même md5 (5d3a2e1110b0471a9be8fbbb06c2a279) ; 240 morceaux, 0 illisible, 95 marques sur chaque monde, dont les phrases du geste 520 dans le morceau App et i18n, demoStammdatenVersen dans hostMagazine.demodata et App, KASTEN_SCHLUESSEL dans baustelleCascade ; les deux croix 490 sur index et ohne_grund sur aktionen sont les mêmes qu'aux chaînes 15 et 16 ; porte du staging à 375 et 1 280 px sans select ni débordement, Chrome fermé. Vérifié par la coordination à 22 h 30 : josan-cockpit.de sert index-CXHhxcJ2.js. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11, 12, 13, 14, 15, 16, 17. Le socle porte déjà pour la chaîne 18 (df7e285c4) : H7 de la fenêtre QM (c0df9b7f4, la couverture distingue revendication de Revier et preuve vérifiable, 134 règles tenues par une revendication seule, plafond qui ne peut que descendre), le réalignement des formes VT2609 (l3-formen2), les recettes et outils du LAUF 3 ; rien dans l'app hors bancs et registres de diagnose. LE LAUF 3 PART CETTE NUIT : quatorze agents Opus 5 en série, un par jour du 26.11 au 09.12, au staging seulement, après le film 07 ; ils attendent d'eux-mêmes devant une suite ou un build de chaîne en cours ; les défauts de l'app vont dans BEFUNDE.]
 
-« corrig et deploie » (08.10.2026, Wilfrid, CEO, à 22 h 32, dans la fenêtre de coordination, après le rapport de la chaîne 17)
+« corrig et deploie » (08.10.2026, Proprietaire, CEO, à 22 h 32, dans la fenêtre de coordination, après le rapport de la chaîne 17)
 
 [→ (522) CORRIGER ET DÉPLOYER. Reçu le 08.10.2026 à 22 h 32. L'objet de la
-   correction n'est pas nommé dans le mot ; la coordination a demandé à Wilfrid
+   correction n'est pas nommé dans le mot ; la coordination a demandé à Proprietaire
    ce qu'il voit à corriger (écran, profil, geste) et tient la chaîne 18 prête :
    le socle (e461d2b03) ne porte depuis la chaîne 17 que H7 de la fenêtre QM, le
    réalignement des formes VT2609 et les outils du LAUF 3, aucun fichier de
    l'application. Exécution : dès l'objet nommé, lot de correction immédiat,
    puis chaîne 18 ; chaque chaîne déploie les deux mondes (483, 487).]
 
-[Clauses 503, 508 et 509, exécution. LE FILM DU MITARBEITER EST COMPLET ET RELU : la 07 « Als Sakra » relivrée le 08.10.2026 à 22 h 49 (agent Opus 5, lancé par la coordination à 22 h 48 ; remplace le rendu de 14 h 41 qui montrait la carte d'un autre Mitarbeiter sans les boutons). Scène « team » reprise sous le profil de la Sakra du jour, horloge au 06.10 à 15 h 30, carte Kaiserslautern Hbf avec le bloc « Team melden (Sakra) », parties « knoepfe » (anwesend et abwesend en gros plan) et « abrechnung » (anwesend touché, « So stimmt die Abrechnung ») ; captures de 17 h 20 déjà justes, le rendu de 17 h 21 n'avait jamais eu lieu ; planche relue image par image contre la voix, relecture complète de reihe-de.sh verte ; relue et confirmée par la fenêtre du film à 22 h 52 ; fichier remis à Wilfrid dans la conversation (2,5 Mo, 48 s). Les quinze thèmes allemands sont livrés et relus ; en turc, seuls 01 et 02 (508). Chrome fermé. Le LAUF 3 prend ensuite le Chrome et le staging, jour par jour.]
+[Clauses 503, 508 et 509, exécution. LE FILM DU MITARBEITER EST COMPLET ET RELU : la 07 « Als Sakra » relivrée le 08.10.2026 à 22 h 49 (agent Opus 5, lancé par la coordination à 22 h 48 ; remplace le rendu de 14 h 41 qui montrait la carte d'un autre Mitarbeiter sans les boutons). Scène « team » reprise sous le profil de la Sakra du jour, horloge au 06.10 à 15 h 30, carte Kaiserslautern Hbf avec le bloc « Team melden (Sakra) », parties « knoepfe » (anwesend et abwesend en gros plan) et « abrechnung » (anwesend touché, « So stimmt die Abrechnung ») ; captures de 17 h 20 déjà justes, le rendu de 17 h 21 n'avait jamais eu lieu ; planche relue image par image contre la voix, relecture complète de reihe-de.sh verte ; relue et confirmée par la fenêtre du film à 22 h 52 ; fichier remis à Proprietaire dans la conversation (2,5 Mo, 48 s). Les quinze thèmes allemands sont livrés et relus ; en turc, seuls 01 et 02 (508). Chrome fermé. Le LAUF 3 prend ensuite le Chrome et le staging, jour par jour.]
 
-[Clause 522, exécution. Objet retenu par la coordination, faute d'autre nommé : les deux défauts d'app rapportés à 22 h 35 par le jour zéro du LAUF 3 au staging. Lot 522 posé sur le socle le 08.10.2026 à 23 h 00 (899106f12, fusion beadc9440, agent Opus 5, aucune écriture au staging ni en production, sans navigateur). ① PROJEKTE, PERTE D'ÉCRITURE (classe B) : dans ProjekteBereich.jsx les onBlur bâtissaient l'objet sur le projet du DERNIER RENDU ({ ...(projekt.zeitraum || {}), bis }) ; tant que la première écriture n'est pas relue, ce rendu ne porte pas « von », et sSeriell écrivait fidèlement un objet périmé. Correction : projekteRepository.aendern accepte un patch fonction appelé dans la file sur le projet relu au magasin juste avant l'écriture ; même motif corrigé pour zeitraum von et bis, budget.gesamt, sollStunden, preise, istKorrektur, la Baustelle manuelle, uebernehmen et les deux retraits de Zuordnung ; la valeur du champ est lue au blur. Banc lot522-zwei-blurs-zeitraum (6) qui rejoue les deux blurs rapprochés et reproduit l'ancienne perte. Reste nommé : ADAC speichern dans FuhrparkBereich.jsx réécrit la fiche entière depuis la liste en cache (cas voisin, non corrigé). ② NOTIFY EN 400 À L'ENREGISTREMENT D'UN VÉHICULE : le client n'appelle functions/v1/notify qu'en deux endroits (miroir push et retrait pushRueckzug) ; au « Fahrzeug speichern » les gardiens TÜV et Kraftstoff peuvent provoquer un retrait ; la fonction n'a que trois 400 (an/titel fehlen, an: unbekanntes Format, an: unbekannte Konto-Id) ; supabase.functions.invoke rend { error } sans lever, et aucun des deux appels ne le lisait : LE 400 ÉTAIT MUET. Cause exacte non démontrée (corps non capturé) : un avis sans titre, une adresse konto: hors uuid, ou une fonction déployée antérieure au 24.09 qui ne connaît pas « zurueckziehen ». Correction : notifyForm.js (notifyKoerper prend le titre au texte puis au type ; notifyKoerperFehler reproduit mot pour mot les trois 400 pour qu'une forme refusable ne parte pas ; notifyAbweisungMelden émet josan:notify-abgewiesen, une fois par motif sur 30 s) ; les deux appels lisent la réponse ; sentinelle NotifyAbweisung montée dans la coque Disposition (App.jsx) : toast « Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie (motif, HTTP n) », cinq langues ; la coque Mitarbeiter n'a que la console. La fonction Edge supabase/functions/notify/index.ts prend désormais le titre au texte. Bancs : 52 fichiers, 717 verts sur la tête fusionnée, banc lot522-notify-form-und-refus (12), eslint zéro. DÉPLOIEMENT DE LA FONCTION EDGE, hors deploy:beide : staging déployé par la coordination à 23 h 08 (« Deployed Functions », projet sbiwnyrmfroabvnbjslj) ; PRODUCTION refusée à la coordination par le classifieur (Production Deploy), remise à Wilfrid comme pour la clause 409 : npx supabase functions deploy notify --project-ref uvtruhrykxkvjutbzkup. Chaîne 18 lancée à 23 h 05 sur 027e6bfe5 pour l'app.]
+[Clause 522, exécution. Objet retenu par la coordination, faute d'autre nommé : les deux défauts d'app rapportés à 22 h 35 par le jour zéro du LAUF 3 au staging. Lot 522 posé sur le socle le 08.10.2026 à 23 h 00 (899106f12, fusion beadc9440, agent Opus 5, aucune écriture au staging ni en production, sans navigateur). ① PROJEKTE, PERTE D'ÉCRITURE (classe B) : dans ProjekteBereich.jsx les onBlur bâtissaient l'objet sur le projet du DERNIER RENDU ({ ...(projekt.zeitraum || {}), bis }) ; tant que la première écriture n'est pas relue, ce rendu ne porte pas « von », et sSeriell écrivait fidèlement un objet périmé. Correction : projekteRepository.aendern accepte un patch fonction appelé dans la file sur le projet relu au magasin juste avant l'écriture ; même motif corrigé pour zeitraum von et bis, budget.gesamt, sollStunden, preise, istKorrektur, la Baustelle manuelle, uebernehmen et les deux retraits de Zuordnung ; la valeur du champ est lue au blur. Banc lot522-zwei-blurs-zeitraum (6) qui rejoue les deux blurs rapprochés et reproduit l'ancienne perte. Reste nommé : ADAC speichern dans FuhrparkBereich.jsx réécrit la fiche entière depuis la liste en cache (cas voisin, non corrigé). ② NOTIFY EN 400 À L'ENREGISTREMENT D'UN VÉHICULE : le client n'appelle functions/v1/notify qu'en deux endroits (miroir push et retrait pushRueckzug) ; au « Fahrzeug speichern » les gardiens TÜV et Kraftstoff peuvent provoquer un retrait ; la fonction n'a que trois 400 (an/titel fehlen, an: unbekanntes Format, an: unbekannte Konto-Id) ; supabase.functions.invoke rend { error } sans lever, et aucun des deux appels ne le lisait : LE 400 ÉTAIT MUET. Cause exacte non démontrée (corps non capturé) : un avis sans titre, une adresse konto: hors uuid, ou une fonction déployée antérieure au 24.09 qui ne connaît pas « zurueckziehen ». Correction : notifyForm.js (notifyKoerper prend le titre au texte puis au type ; notifyKoerperFehler reproduit mot pour mot les trois 400 pour qu'une forme refusable ne parte pas ; notifyAbweisungMelden émet josan:notify-abgewiesen, une fois par motif sur 30 s) ; les deux appels lisent la réponse ; sentinelle NotifyAbweisung montée dans la coque Disposition (App.jsx) : toast « Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie (motif, HTTP n) », cinq langues ; la coque Mitarbeiter n'a que la console. La fonction Edge supabase/functions/notify/index.ts prend désormais le titre au texte. Bancs : 52 fichiers, 717 verts sur la tête fusionnée, banc lot522-notify-form-und-refus (12), eslint zéro. DÉPLOIEMENT DE LA FONCTION EDGE, hors deploy:beide : staging déployé par la coordination à 23 h 08 (« Deployed Functions », projet sbiwnyrmfroabvnbjslj) ; PRODUCTION refusée à la coordination par le classifieur (Production Deploy), remise à Proprietaire comme pour la clause 409 : npx supabase functions deploy notify --project-ref uvtruhrykxkvjutbzkup. Chaîne 18 lancée à 23 h 05 sur 027e6bfe5 pour l'app.]
 
-[Clause 522, exécution. CHAÎNE 18 FAITE : c0ec3b22c en ligne sur les deux mondes le 08.10.2026 à 23 h 28, paquet index-Dbo-1fNk.js, Version IDs staging 8104c26e-b97e-4b1e-9fef-8032b0b13a73 et production c0e8d4c2-be5a-420b-a988-f974aa54590c, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json (21:27:58Z). Elle porte le lot 522 (Projekte : le patch relu au magasin avant l'écriture ; notify : le refus se dit par un toast avec motif et code HTTP, forme refusable retenue), H7 de la fenêtre QM (couverture qui distingue revendication et preuve), le réalignement des formes VT2609 et les outils du LAUF 3. Suite sur 027e6bfe5 de 22 h 59 à 23 h 21, 1 324 s : 30 110 verts, 1 rouge : audit-schirm-rendu ⑨ comptait un écran muet de trop, la sentinelle NotifyAbweisung qui rend null par dessein et parle par un toast ; corrigé par l'agent (c0ec3b22c) : la sentinelle entre dans VIDE_PAR_DESSEIN avec sa raison, banc neuf lot522-notify-abweisung-gerendert qui monte la sentinelle sur un EventTarget de Node et mesure le toast (phrase, motif, HTTP 400, un seul par motif, rien après démontage) ; ce banc cite « Wortlaut 522 », ce qui couvre la règle 522 par une citation au code et non par ZUTEILUNG (plafond des 134 revendications intact) ; WORTLAUT-ABDECKUNG régénéré, flex-zeilen.json commité (212 au lieu de 211). Rejeu : 35 fichiers et 602 verts (notifications, audit-schirm-rendu), v10.loi 202 verts ; lint zéro. Sondes à 23 h 32, après les quatre minutes : les deux mondes servent index-Dbo-1fNk.js, égal au témoin, sw.js au même md5 (35ed2a427cc3bd80979822aea20d1d4d) ; balayage transitif, 241 morceaux, 0 illisible, 101 marques sur chaque monde, dont « Push-Benachrichtigung nicht zugestellt » dans App et i18n, josan:notify-abgewiesen et « an: unbekannte Konto-Id » dans le morceau de notifyForm, le patch fonction de aendern dans le morceau des Projekte ; les deux croix 490 sur index et ohne_grund sur aktionen sont les mêmes qu'aux chaînes 15 à 17 ; porte du staging à 375 et 1 280 px sans select ni débordement, Chrome fermé. Témoins défaits, arbre propre. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18. Reste : la fonction Edge notify en production (Wilfrid), le cas voisin ADAC speichern de FuhrparkBereich. Chaîne 19 : le lot 523 (Unterweisungen du Mitarbeiter lues à une table que rien n'écrit, Materialausgabe qui présélectionne une Baustelle, Schicht absente de la carte du Beleg), lancé à 23 h 33, et l'audit des recettes du LAUF 3 (5e3373a3b, scripts et bancs).]
+[Clause 522, exécution. CHAÎNE 18 FAITE : c0ec3b22c en ligne sur les deux mondes le 08.10.2026 à 23 h 28, paquet index-Dbo-1fNk.js, Version IDs staging 8104c26e-b97e-4b1e-9fef-8032b0b13a73 et production c0e8d4c2-be5a-420b-a988-f974aa54590c, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json (21:27:58Z). Elle porte le lot 522 (Projekte : le patch relu au magasin avant l'écriture ; notify : le refus se dit par un toast avec motif et code HTTP, forme refusable retenue), H7 de la fenêtre QM (couverture qui distingue revendication et preuve), le réalignement des formes VT2609 et les outils du LAUF 3. Suite sur 027e6bfe5 de 22 h 59 à 23 h 21, 1 324 s : 30 110 verts, 1 rouge : audit-schirm-rendu ⑨ comptait un écran muet de trop, la sentinelle NotifyAbweisung qui rend null par dessein et parle par un toast ; corrigé par l'agent (c0ec3b22c) : la sentinelle entre dans VIDE_PAR_DESSEIN avec sa raison, banc neuf lot522-notify-abweisung-gerendert qui monte la sentinelle sur un EventTarget de Node et mesure le toast (phrase, motif, HTTP 400, un seul par motif, rien après démontage) ; ce banc cite « Wortlaut 522 », ce qui couvre la règle 522 par une citation au code et non par ZUTEILUNG (plafond des 134 revendications intact) ; WORTLAUT-ABDECKUNG régénéré, flex-zeilen.json commité (212 au lieu de 211). Rejeu : 35 fichiers et 602 verts (notifications, audit-schirm-rendu), v10.loi 202 verts ; lint zéro. Sondes à 23 h 32, après les quatre minutes : les deux mondes servent index-Dbo-1fNk.js, égal au témoin, sw.js au même md5 (35ed2a427cc3bd80979822aea20d1d4d) ; balayage transitif, 241 morceaux, 0 illisible, 101 marques sur chaque monde, dont « Push-Benachrichtigung nicht zugestellt » dans App et i18n, josan:notify-abgewiesen et « an: unbekannte Konto-Id » dans le morceau de notifyForm, le patch fonction de aendern dans le morceau des Projekte ; les deux croix 490 sur index et ohne_grund sur aktionen sont les mêmes qu'aux chaînes 15 à 17 ; porte du staging à 375 et 1 280 px sans select ni débordement, Chrome fermé. Témoins défaits, arbre propre. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18. Reste : la fonction Edge notify en production (Proprietaire), le cas voisin ADAC speichern de FuhrparkBereich. Chaîne 19 : le lot 523 (Unterweisungen du Mitarbeiter lues à une table que rien n'écrit, Materialausgabe qui présélectionne une Baustelle, Schicht absente de la carte du Beleg), lancé à 23 h 33, et l'audit des recettes du LAUF 3 (5e3373a3b, scripts et bancs).]
 
 [Concept 7.1 de la couverture, exécution, LOT H8 : AUCUN BANC NE POUVAIT VOIR UN DOCUMENT CALCULÉ PÉRIMÉ, ET RIEN N'OBLIGEAIT À LE REGÉNÉRER. Posé le 08.10.2026 à 23 h 45 sur wochenplan-435, dessin approuvé et affiné par la fenêtre coordinatrice. D'ABORD UNE CORRECTION DE MA PROPRE MESURE, LA SECONDE DU MÊME GENRE AUJOURD'HUI. J'ai annoncé avoir mesuré une dérive : registre à 507 entrées, document à 506. C'ÉTAIT FAUX. Je lisais ma propre régénération d'avant la fusion du socle. Vérifié ensuite ligne par ligne : le document committé dit 507 comme sa source, la chaîne 18 l'avait régénéré (c0ec3b22c le touche), et le SEUL écart entre le committé et un calcul frais était la ligne « Compile le ». Aucune dérive n'a eu lieu. Même cause que mon erreur de la Funktionsliste ce soir : se fier à son propre arbre au lieu de vérifier QUEL monde avant QUEL commit. CE QUI RESTE VRAI, ET SE LIT DANS LE CODE SANS AUCUN INCIDENT. ① Les bancs ① à ③b appellent kompiliere(), qui RÉÉCRIT le document avant qu'on le lise : un banc qui garde un chiffre qu'il vient d'écrire ne garde rien, donc un document périmé serait passé inaperçu. ② Rien n'oblige à régénérer après une inscription au registre ; ce soir une fenêtre l'a fait à la main, et la coordination inscrit une clause toutes les vingt minutes la nuit. Un document qui dit de lui-même « ne pas éditer à la main : ce fichier est un CALCUL » ne doit pas dépendre d'une main qui se souvient. DEUX GARDES, JAMAIS UNE, et la cause supprimée avant le constat. ① LA CAUSE : le crochet de commit de la maison (scripts/githooks/pre-commit, celui du n°298) régénère la couverture et l'ajoute au commit quand docs/ANFORDERUNGEN-WORTLAUT.md y entre. Même discipline que les gardes voisines : il n'agit que si le registre est INDEXÉ, et il n'arrête JAMAIS un commit pour une raison d'outillage (compilateur absent, node absent, compilateur en échec : avertissement visible, sortie 0). ET IL NE SALIT PAS L'HISTOIRE : le document porte sa date de compilation, donc toute régénération produit un diff même sans changement de fond ; si le seul écart avec la version committée est cette ligne, le crochet REMET la version committée et n'ajoute rien, car un commit de vingt minutes en vingt minutes n'ayant pour contenu qu'une heure apprendrait à être ignoré. Ce qu'il ne prétend pas : le compilateur lit l'arbre de travail (il balaye src par git grep), pas l'index, donc sur un commit partiel le document décrit l'arbre et non exactement le commit ; assumé, puisque sur un commit partiel aucun instantané cohérent n'existe. ② LE CONSTAT, pour les arbres où ce crochet n'est pas armé (un worktree d'agent qui a réécrit core.hooksPath) : banc v10.loi ③c. Il lit le document COMMITTÉ par git show HEAD:, jamais le disque, pour que l'ordre des bancs de ce fichier (③ et ③b régénèrent) ne puisse pas le rendre vert par accident ; il compare au calcul frais, l'horodatage neutralisé ; son refus NOMME l'unique commande, node scripts/v10/loi/wortlaut-abdeckung.mjs, qui n'écrit que ce document et ne touche ni réseau ni base. ET IL REFUSE DE JUGER PLUTÔT QUE D'ACCUSER À TORT : quand le registre, ZUTEILUNG, les dossiers ou src ont bougé dans l'arbre, comparer le committé à un arbre en cours d'édition rougirait pour une raison qui n'est pas une dérive ; il le dit et ne conclut pas, le « nicht geprüft » honnête du §13.2. Il juge donc là où ça compte, sur l'arbre propre et détaché des chaînes. ENFIN SON CHEMIN ROUGE EST JOUÉ, sur les données réelles et sans rien fabriquer : le banc ôte une ligne de la table du calcul frais et exige que le comparateur la voie manquer, avec une garde préalable que l'amputation a bien retiré quelque chose. Un garde dont le refus n'est jamais exercé ne garde rien. kompiliere() prend un drapeau schreiben, vrai par défaut, donc tous ses appelants sont inchangés. 8 verts sur 8. Lint 0.]
 
-[Clause 522, exécution, suite. Lot 523 posé sur le socle le 08.10.2026 à 23 h 55 (aa76b2102, fusion b2cbc9683, agent Opus 5, sans navigateur, rien d'écrit sur les mondes) : trois défauts d'app rapportés par l'audit des recettes du LAUF 3 (BEFUNDE-AUDIT-5 et 6). ① CLASSE A, « MEINE UNTERWEISUNGEN » DU MITARBEITER. Cause mesurée : la Verwaltung écrit ses Schulungen dans le magasin state:verwaltung (verwaltungRepository.schulungSpeichern) ; le miroir vers la table public.schulungen ne part que sous le drapeau localStorage v2:write_to = tables, éteint par défaut, et n'écrit jamais mitarbeiter_id ; la politique schulungen_eigene_select ne trouvait donc aucune ligne et l'écran disait « Noch keine » à un homme instruit. state:verwaltung est lisible par tout compte connecté (app_state_lesbar, migration 20260912130000 ; la session du MA le lit déjà pour l'urlaubVorlage ; le dossier médical n'y est plus depuis le n°403). Correction sans droit nouveau : src/lib/unterweisung-zeilen.js lit state:verwaltung et filtre sur le dossier de l'appelant plus la Gruppenschulung sans nom (n°425, décision 19) ; eigene-unterweisungen.js prend maId, la table n'est plus qu'un complément sans doublon ; « aucune » et « non lisible » sont deux verdicts, le second nomme sa source et sa cause (magasin illisible, forme illisible, compte sans dossier) en cinq langues ; App.jsx, data-uw-stand=keine|unlesbar, puce Gruppenschulung, période von bis. Banc lot523-die-unterweisung-hat-ihren-schreiber (11) qui passe par la vraie chaîne, la Verwaltung écrit, le MA lit. ② CLASSE C, MaterialAktionSheet : setBaustelle prenait baustellen[0] sans plan ; seule la vorgabe du plan préremplit, sinon « Baustelle wählen » et la serrure refuse avec « Fehlt: Baustelle (aus der Einsatzplanung) » ; banc (3). ③ CLASSE C, LeitstandBelege : la carte ne montrait que le chantier et l'heure d'envoi ; kraftstoff/belegSchicht.js lit l'instantané de la Schicht figé sur la demande, la carte affiche chantier · jour date · heure, hors planning « ohne Schicht · Grund: » avec le motif de la liste fermée (416, 419), et une demande liée sans instantané le dit ; banc (4). Bancs : 226 fichiers et 2 886 verts avant fusion, 43 après ; eslint zéro. RESTE : la sonde rz-ma-unterweisung du LAUF 3 porte un motif BLOCKED qui parle encore de la table (fenêtre du test) ; dans MaterialAktionSheet le champ Empfänger reste un select natif, contraire à 459 (petit lot à suivre). À DÉCIDER PAR WILFRID (droit) : au niveau REST, state:verwaltung rend les Schulungen de toutes les personnes (thème, coût) à tout compte connecté, ce qui était déjà vrai avant ce lot ; le chemin fermé par le serveur existe (schulungen_eigene_select) mais exige que le miroir écrive mitarbeiter_id (correspondance id app et uuid) et soit activé hors drapeau ; fermer ensuite la lecture de state:verwaltung casserait ses autres lecteurs (Einsatzplan, Paie, Teamleiter, GF-Cockpit). Chaîne 19, lancée à 23 h 58.]
+[Clause 522, exécution, suite. Lot 523 posé sur le socle le 08.10.2026 à 23 h 55 (aa76b2102, fusion b2cbc9683, agent Opus 5, sans navigateur, rien d'écrit sur les mondes) : trois défauts d'app rapportés par l'audit des recettes du LAUF 3 (BEFUNDE-AUDIT-5 et 6). ① CLASSE A, « MEINE UNTERWEISUNGEN » DU MITARBEITER. Cause mesurée : la Verwaltung écrit ses Schulungen dans le magasin state:verwaltung (verwaltungRepository.schulungSpeichern) ; le miroir vers la table public.schulungen ne part que sous le drapeau localStorage v2:write_to = tables, éteint par défaut, et n'écrit jamais mitarbeiter_id ; la politique schulungen_eigene_select ne trouvait donc aucune ligne et l'écran disait « Noch keine » à un homme instruit. state:verwaltung est lisible par tout compte connecté (app_state_lesbar, migration 20260912130000 ; la session du MA le lit déjà pour l'urlaubVorlage ; le dossier médical n'y est plus depuis le n°403). Correction sans droit nouveau : src/lib/unterweisung-zeilen.js lit state:verwaltung et filtre sur le dossier de l'appelant plus la Gruppenschulung sans nom (n°425, décision 19) ; eigene-unterweisungen.js prend maId, la table n'est plus qu'un complément sans doublon ; « aucune » et « non lisible » sont deux verdicts, le second nomme sa source et sa cause (magasin illisible, forme illisible, compte sans dossier) en cinq langues ; App.jsx, data-uw-stand=keine|unlesbar, puce Gruppenschulung, période von bis. Banc lot523-die-unterweisung-hat-ihren-schreiber (11) qui passe par la vraie chaîne, la Verwaltung écrit, le MA lit. ② CLASSE C, MaterialAktionSheet : setBaustelle prenait baustellen[0] sans plan ; seule la vorgabe du plan préremplit, sinon « Baustelle wählen » et la serrure refuse avec « Fehlt: Baustelle (aus der Einsatzplanung) » ; banc (3). ③ CLASSE C, LeitstandBelege : la carte ne montrait que le chantier et l'heure d'envoi ; kraftstoff/belegSchicht.js lit l'instantané de la Schicht figé sur la demande, la carte affiche chantier · jour date · heure, hors planning « ohne Schicht · Grund: » avec le motif de la liste fermée (416, 419), et une demande liée sans instantané le dit ; banc (4). Bancs : 226 fichiers et 2 886 verts avant fusion, 43 après ; eslint zéro. RESTE : la sonde rz-ma-unterweisung du LAUF 3 porte un motif BLOCKED qui parle encore de la table (fenêtre du test) ; dans MaterialAktionSheet le champ Empfänger reste un select natif, contraire à 459 (petit lot à suivre). À DÉCIDER PAR PROPRIETAIRE (droit) : au niveau REST, state:verwaltung rend les Schulungen de toutes les personnes (thème, coût) à tout compte connecté, ce qui était déjà vrai avant ce lot ; le chemin fermé par le serveur existe (schulungen_eigene_select) mais exige que le miroir écrive mitarbeiter_id (correspondance id app et uuid) et soit activé hors drapeau ; fermer ensuite la lecture de state:verwaltung casserait ses autres lecteurs (Einsatzplan, Paie, Teamleiter, GF-Cockpit). Chaîne 19, lancée à 23 h 58.]
 
 [Clause 522, exécution, suite. Lot 524 posé sur le socle le 09.10.2026 à 0 h 20 (fffb270f0, agent Opus 5, sans navigateur, rien d'écrit sur les mondes) : trois défauts d'app de l'audit des recettes du LAUF 3, lot 7 (BEFUNDE-AUDIT-7), causes mesurées dans le code, plus un reste du lot 523. ① CLASSE B, Unterkunft : le verrou du mois clos (monatSperrePruefen) refusait dans planen et ce refus sortait de la boucle de planErzeugen, les mois ouverts suivants ne recevaient jamais leur échéance ; l'erreur porte maintenant le mois refusé (monatGeschlossen), planErzeugen le saute, garde son nom et son motif et continue ; le retour reste un tableau avec une propriété non énumérable uebersprungen ; UnterkunftVertraege affiche « Monat geschlossen, keine Fälligkeit angelegt: <mois> » en cinq langues ; banc : mois clos en mai au milieu d'un contrat de mars à juillet, deux échéances avant et deux après, rien pour mai. ② CLASSE C, Statistik « Manuell zuordnen » : useState(kp.zielBaustelle || namen[0]) ; seule une Zuordnung déjà décidée revient, sinon « Baustelle wählen », le bouton « Zuordnen » reste fermé tant que rien de valide n'est choisi, motif « Zuerst eine Baustelle wählen » sous le bouton ; banc. ③ CLASSE C, UnterkunftVertraege « erfassen » : if (!(+betrag > 0)) return; refusait sans un mot ; zahlungBetragFehler dans unterkunft/logic.js, « Der Betrag muss größer als 0 sein, nichts wurde gespeichert. » en cinq langues, la boîte revient avec la saisie refusée et le motif, toast rouge, rien d'écrit ; la forme littérale exigée par le banc R13 est gardée. ④ Clause 459, MaterialAktionSheet : le champ Empfänger, dernier select natif du fichier, devient une JosanWahl ; les deux optgroup deviennent deux lignes d'en-tête désactivées ; banc : plus aucun select natif dans le fichier. Bancs : 3 338 verts sur 3 339 au premier passage (le rouge venait du lot, R13, chaîne littérale rétablie sans relâcher le banc), puis 1 070 verts sur le dossier unterkunft ; eslint zéro. RESTE : gate-sweep.json cite des numéros de ligne de repository.js décalés d'une vingtaine de lignes (à régénérer au prochain passage du générateur, les trois bancs restent verts) ; au téléphone, les en-têtes de groupe de la liste Empfänger portent la bulle « Gesperrt » de toute option désactivée, aspect non vérifié au navigateur. Chaîne 20, avec H8 de la fenêtre QM.]
 
 [Clause 522, exécution. CHAÎNE 19 FAITE : a27cece2b en ligne sur les deux mondes le 09.10.2026 à 0 h 26, paquet index-BTfDUD1j.js, Version IDs staging ae7e1aef-0747-4d3b-913f-4304570bf595 et production ab439a42-548c-481c-a387-2fc3bf115019, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json (22:25:27Z). Elle porte le lot 523 (le Mitarbeiter lit ses Unterweisungen dans le magasin de la Verwaltung, « aucune » et « non lisible » distingués ; la Materialausgabe sans Baustelle présélectionnée ; la carte du Beleg avec sa Schicht) et l'audit des recettes du LAUF 3. Suite sur b2cbc9683 de 23 h 50 à 0 h 20, 1 792 s : 30 167 verts, 2 rouges : design.kontrast-kopfzeile (dépassement de 20 s sous charge, vert seul) et hauswahl-garde-des-poseurs-lauf3, un vrai rouge : deux recettes de la Materialausgabe réécrites par l'audit 6 posaient la Menge avec un setter choisi sur el.tagName sans la garde JosanWahl (459) ; corrigé (a27cece2b, scripts seulement : le setter lève une erreur sur une liste de la maison et nomme l'outil), fusion 2012740c3 poussée sans changer de tête. Lint sur 85 fichiers, zéro. Sondes à 0 h 30 : les deux mondes servent index-BTfDUD1j.js, égal au témoin, sw.js au même md5 (ce617f6305c0bda798ccafcf70f59013) ; balayage transitif, 241 morceaux, 0 illisible, résultats identiques ; data-uw-stand dans App, les deux phrases « non lisible » (« Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar. », « Die Schulungsliste der Verwaltung hat eine unlesbare Form. ») dans App et i18n, « ohne Schicht » et « Baustelle wählen » dans App (Rolldown y a groupé LeitstandBelege et MaterialAktionSheet) ; les croix 490 et gate-2 sont celles des chaînes 15 à 18 ; porte du staging à 375 et 1 280 px sans select ni débordement, Chrome fermé. Témoins défaits, arbre propre. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. Chaîne 20 lancée à 0 h 35 sur 62ca1e23c avec le lot 524, H8 et l'audit lots 3 et 7.]
 
-« pour le krafstoß il doit avoir un dossier pour les mitarbeiter qui archive leurr consomation de carburant par semaine avec leur estimation..pour chaque voiture du fuhrpark on doit pouvoireinstellen leverbrauch au 100l. et dans le cas  ou ce verbrauch existe ALORS c est ca qu on utilise pour determiner le carburant...mais il doit avoir un sogennante krafstoßpostfach » (09.10.2026, Wilfrid, CEO, à 1 h 05, dans la fenêtre de coordination)
+« pour le krafstoß il doit avoir un dossier pour les mitarbeiter qui archive leurr consomation de carburant par semaine avec leur estimation..pour chaque voiture du fuhrpark on doit pouvoireinstellen leverbrauch au 100l. et dans le cas  ou ce verbrauch existe ALORS c est ca qu on utilise pour determiner le carburant...mais il doit avoir un sogennante krafstoßpostfach » (09.10.2026, Proprietaire, CEO, à 1 h 05, dans la fenêtre de coordination)
 
 [→ (523) LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA
    CONSOMMATION PAR SEMAINE AVEC SON ESTIMATION ; CHAQUE VÉHICULE DU FUHRPARK
@@ -9449,7 +9449,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    VerbrauchMeineWoche, fuelPrognose), jamais une seconde règle ; puis
    chaîne.]
 
-« doit egalement se faire dans l app et il doit avoir egalement un  le materiel postfach...il doit egalement avoir un lohnpostfach , un unterkunftpoßfach , bref chaque profil doit avoir un postfach .. donne moi le concept pousser d un postfach pour chaque profil..qui  sont les extensions du datacenter pour chaque profil..donne moi le concept » (09.10.2026, Wilfrid, CEO, à 1 h 16, dans la fenêtre de coordination, à la suite de 524)
+« doit egalement se faire dans l app et il doit avoir egalement un  le materiel postfach...il doit egalement avoir un lohnpostfach , un unterkunftpoßfach , bref chaque profil doit avoir un postfach .. donne moi le concept pousser d un postfach pour chaque profil..qui  sont les extensions du datacenter pour chaque profil..donne moi le concept » (09.10.2026, Proprietaire, CEO, à 1 h 16, dans la fenêtre de coordination, à la suite de 524)
 
 [→ (525) LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH
    (MATERIAL-POSTFACH, LOHN-POSTFACH, UNTERKUNFT-POSTFACH, KRAFTSTOFF-POSTFACH
@@ -9472,7 +9472,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 [Clause 522, exécution. CHAÎNE 20 FAITE : 63e61c7b0 en ligne sur les deux mondes le 09.10.2026 à 1 h 10, paquet index-D3IeiyDd.js, Version IDs staging aecc0d15-492f-413b-b53a-87d8a6cef3f4 et production 71e8eba1-ed97-4b28-86d3-b92600fcbbf2, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json (23:09:48Z). Elle porte le lot 524 (échéances de loyer après un mois clos, Statistik sans chantier imposé, montant refusé avec motif, Empfänger en JosanWahl), H8 de la fenêtre QM (crochet de commit qui régénère la couverture, banc ③c) et l'audit des recettes du LAUF 3 lots 3 et 7. Suite sur 62ca1e23c de 0 h 34 à 1 h 06, 1 942 s : 30 183 verts, 0 rouge, SUITE_EXIT=0 ; une seule pose : gate-sweep.json régénéré par son banc (numéros de ligne de unterkunft/repository.js décalés par le lot 524, aucune porte changée), 63e61c7b0 sur la tête 32e63a44d, bancs lecteurs rejoués (7 fichiers, 105 verts) ; lint 140 fichiers, zéro. Sondes à 1 h 15 : les deux mondes servent index-D3IeiyDd.js, égal au témoin, sw.js au même md5 (60b7b7063fe36509067f5ca5d297a58a) ; balayage transitif, 241 morceaux, 0 illisible, 114 marques anciennes présentes, les quatre marques du lot 524 présentes (« Monat geschlossen, keine Fälligkeit angelegt » dans i18n et UnterkunftBereich, « Der Betrag muss größer als 0 sein » dans i18n et le morceau où rolldown range unterkunft/logic.js, « Zuerst eine Baustelle wählen » et __gruppe_geplant dans App) ; porte du staging à 375 et 1 280 px sans select ni débordement, Chrome fermé. Témoins défaits, arbre propre. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9 à 20. Reste pour la chaîne 21, au plus tôt deux heures après (accord avec la fenêtre du test, pour laisser courir le LAUF 3) : 58494ef0e (JosanWahl, data-wert sur chaque ligne, 459) et les lots K-523, M-524 et la coque Postfach (525) quand ils seront posés.]
 
-« an der LN-Maneger zuruck ne fonctionne pas le LN-Manager ne recoit pas le LN- signer qui a ete au preable vorbereitet directement sur l app--..il ya pas d ecran correspondant chez le LN-Manager..et aucune notification ne fonctionn dans l app...les notifications centrales ne fonctionn pas. Le wochenplan doit egalement etre de telle en sorte qu en bas on puisse voir sur chaque baukasten les Leistunganachweis corresppondant u baustelle...on doit pouvoir voir et meme tellecharger du baukasten du baustelle... lorque le LN est deja zugeordnet .. » (09.10.2026, Wilfrid, CEO, vers 12 h 20, avec une capture du téléphone d'un Mitarbeiter : Leistungsnachweis Version 7 du 09.10.2026, « Der Bauüberwacher hat schon unterschrieben: ACHILLE · 09.10.2026, 12:06 », bouton « An den LN-Manager zurück »)
+« an der LN-Maneger zuruck ne fonctionne pas le LN-Manager ne recoit pas le LN- signer qui a ete au preable vorbereitet directement sur l app--..il ya pas d ecran correspondant chez le LN-Manager..et aucune notification ne fonctionn dans l app...les notifications centrales ne fonctionn pas. Le wochenplan doit egalement etre de telle en sorte qu en bas on puisse voir sur chaque baukasten les Leistunganachweis corresppondant u baustelle...on doit pouvoir voir et meme tellecharger du baukasten du baustelle... lorque le LN est deja zugeordnet .. » (09.10.2026, Proprietaire, CEO, vers 12 h 20, avec une capture du téléphone d'un Mitarbeiter : Leistungsnachweis Version 7 du 09.10.2026, « Der Bauüberwacher hat schon unterschrieben: ACHILLE · 09.10.2026, 12:06 », bouton « An den LN-Manager zurück »)
 
 [→ (526) LE LN SIGNÉ ET RENDU ARRIVE CHEZ LE LN-MANAGER, À UN ÉCRAN QUI LE
    MONTRE ; LES NOTIFICATIONS CENTRALES FONCTIONNENT ; AU PIED DE CHAQUE
@@ -9497,10 +9497,10 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    System erzeugt » ; la cacher au nom de 451 laisserait une signature sans
    lecteur. ② Les notifications : la cloche de l'app est lue en KV et
    mesurée vivante le 08.10 (477, §4). Le push en production, lu par
-   Wilfrid le 09.10 (`push-uhr-stellen.mjs production`, puis `--anwenden`,
+   Proprietaire le 09.10 (`push-uhr-stellen.mjs production`, puis `--anwenden`,
    sonde revenue en 3 s) : chaîne complète et en marche, mais ZÉRO appareil
    inscrit, 7 avis en 24 h partis vers personne (« ohne_abo »). Et, précisé
-   par Wilfrid à la suite (« meme sur l ordi il ya un pb de notification »),
+   par Proprietaire à la suite (« meme sur l ordi il ya un pb de notification »),
    un trou de code : la carte d'abonnement n'existait qu'au profil du
    Mitarbeiter, et le miroir push ne partait que pour `ma:` et `konto:`,
    jamais pour un profil de la Disposition ; un ordinateur de la Disposition
@@ -9518,114 +9518,134 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    seule, même plan en lecture seule. Exécution : fenêtre « LN-Manager
    réception et notifications », lot w526-ln-zurueck-notify.]
 
-« meme  sur l ordi il ya un pb de notification » (09.10.2026, Wilfrid, CEO, vers 14 h, dans la même fenêtre, après la lecture de la chaîne push en production ; précision de 526 ②, intégrée ci-dessus)
+« meme  sur l ordi il ya un pb de notification » (09.10.2026, Proprietaire, CEO, vers 14 h, dans la même fenêtre, après la lecture de la chaîne push en production ; précision de 526 ②, intégrée ci-dessus)
 
-« je parle des notification sur la vie de l application...de l interieur de l application...la notification es bewegung dans l app lorsque je suis dans mon profil... », puis, aux trois questions de la fenêtre : « la cloche n est pas echtzeit..il ya des eveneent qui sont n otifier dans l app et d autres pas », profil « Administrator », et « tout ce qui me concerne et dontje dois etre notifier pour bien faire mon travail » (09.10.2026, Wilfrid, CEO, vers 15 h 30, même fenêtre)
+« je parle des notification sur la vie de l application...de l interieur de l application...la notification es bewegung dans l app lorsque je suis dans mon profil... », puis, aux trois questions de la fenêtre : « la cloche n est pas echtzeit..il ya des eveneent qui sont n otifier dans l app et d autres pas », profil « Administrator », et « tout ce qui me concerne et dontje dois etre notifier pour bien faire mon travail » (09.10.2026, Proprietaire, CEO, vers 15 h 30, même fenêtre)
 
-[526 ②, suite. LA CLOCHE N'ÉTAIT PAS EN TEMPS RÉEL : elle n'avait aucun moyen à elle de se rafraîchir. Le broadcast `user:<id>` qu'elle écoute n'est émis par aucune fonction serveur, la relecture au retour de la fenêtre est coupée pour toute l'app, et le seul signal vivant est le canal temps réel du magasin (`app_state_rt`) ; quand il est refusé, l'app retombe sur son filet de deux minutes, et sur rien tant que l'onglet est caché. Corrigé dans la cloche seule : elle se relit au retour au premier plan, et toutes les vingt secondes tant que le canal n'est pas « SUBSCRIBED », jamais dans un onglet caché (canal vivant : rien de plus, le quota de sortie n'en paie pas le prix). LES ÉVÉNEMENTS QUI NE SONNENT PAS : 82 fichiers écrivent au Verlauf, 73 émettent une cloche ; vérifiés muets : les signatures INTERMÉDIAIRES d'un LN (seule la dernière rendait le LN au manager), les changements du Wochenplan faits par un autre (`data/repositories/planung.js`) et l'Einsatzsteuerung. La question posée à Wilfrid est restée sans réponse (session coupée, puis « cntinu ») ; tranché selon ma recommandation : chaque signature d'un LN sonne désormais chez les profils de la vue « ln » (une cloche « info » par profil, remplacée à chaque signature, `unterschriftMeldungen`), et l'Administrator la voit comme toutes les cloches de la Disposition. Les changements du Wochenplan et l'Einsatzsteuerung ne sont PAS câblés : une cloche par Schicht touchée noierait les cloches de travail les jours de planification ; ils restent à la décision de Wilfrid, avec l'idée d'un fil « Bewegungen » propre à l'Administrator.]
+[526 ②, suite. LA CLOCHE N'ÉTAIT PAS EN TEMPS RÉEL : elle n'avait aucun moyen à elle de se rafraîchir. Le broadcast `user:<id>` qu'elle écoute n'est émis par aucune fonction serveur, la relecture au retour de la fenêtre est coupée pour toute l'app, et le seul signal vivant est le canal temps réel du magasin (`app_state_rt`) ; quand il est refusé, l'app retombe sur son filet de deux minutes, et sur rien tant que l'onglet est caché. Corrigé dans la cloche seule : elle se relit au retour au premier plan, et toutes les vingt secondes tant que le canal n'est pas « SUBSCRIBED », jamais dans un onglet caché (canal vivant : rien de plus, le quota de sortie n'en paie pas le prix). LES ÉVÉNEMENTS QUI NE SONNENT PAS : 82 fichiers écrivent au Verlauf, 73 émettent une cloche ; vérifiés muets : les signatures INTERMÉDIAIRES d'un LN (seule la dernière rendait le LN au manager), les changements du Wochenplan faits par un autre (`data/repositories/planung.js`) et l'Einsatzsteuerung. La question posée à Proprietaire est restée sans réponse (session coupée, puis « cntinu ») ; tranché selon ma recommandation : chaque signature d'un LN sonne désormais chez les profils de la vue « ln » (une cloche « info » par profil, remplacée à chaque signature, `unterschriftMeldungen`), et l'Administrator la voit comme toutes les cloches de la Disposition. Les changements du Wochenplan et l'Einsatzsteuerung ne sont PAS câblés : une cloche par Schicht touchée noierait les cloches de travail les jours de planification ; ils restent à la décision de Proprietaire, avec l'idée d'un fil « Bewegungen » propre à l'Administrator.]
 
-« dsponieren ce plan dans le KW 42.  adapte et n oublie aucune info..,,le kw42 doit a 100% entprechen ce plan » (09.10.2026, Wilfrid, CEO, vers 13 h 20, avec le classeur « Einsatzplanung Dispo 2026 (7).xlsx » enregistré à 12 h 56), puis « corrige », puis « u dois le faire selon les aufforderung de l app »
+« dsponieren ce plan dans le KW 42.  adapte et n oublie aucune info..,,le kw42 doit a 100% entprechen ce plan » (09.10.2026, Proprietaire, CEO, vers 13 h 20, avec le classeur « Einsatzplanung Dispo 2026 (7).xlsx » enregistré à 12 h 56), puis « corrige », puis « u dois le faire selon les aufforderung de l app »
 
-[→ (527) LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce que le classeur porte, lu par le lecteur de la maison (dispoLesen, fenêtre du 12.10 au 18.10) : 12 Kästen, 36 Schichten, 88 affectations nommées, 15 matériels, 11 Baustellen (( FSG ) Bruchsal, ( FSG ) Karlsruhe, ( FSG ) Ludwigshafen, Bf Bad Friedrichshall, Göppingen-Süßen, Kaiserslautern, Kirch Göns, Lohr Am Main, Main KORIDOR deux fois, Neustadt ( Hessen ), Pforzheim Bf), 723 cellules lues, zéro inconnue, une seule sans cible : l'absence « Juri Karavasileiadis Georgios Psycho am 13.10.2026 », que l'aperçu de l'écran montre sans l'écrire dans le plan (il n'est pas planifié ce jour-là). CE QUE « SELON L'APPLICATION » VEUT DIRE, tranché par la fenêtre (456) : la semaine est REMPLACÉE et non fusionnée, parce que dispoZusammenfuehren ne réécrit pas un champ déjà rempli et que l'ordre est « 100 % » (même geste que 433) ; puis les trois exigences de la maison : ① le nom tranché en 432 (« Demeuni Prado Dimitri » s'écrit « Dimitri Deumeni », fiche 0pufre4 ; le classeur écrit encore l'ancien, trois cases) ; ② chaque nom rattaché à sa fiche par la règle de la maison (égal casse mise à part, n°321 et n°345, ou les mêmes mots dans un autre ordre, « Reza, Ansari ») avec son identifiant, parce que la porte du planning refuse un nom sans fiche (n°343) et que la paie retrouve l'homme par son nom ; une faute de frappe n'est jamais devinée, le nom reste tel quel et l'outil le liste avec les fiches proches pour que Wilfrid tranche ; ③ le sid d'une Schicht identique (jour, Baustelle, A-Nummer, heure) gardé, pour que les documents dérivés de 516 restent attachés. OUTIL : scripts/dispo/woche-ersetzen.mjs (patron de 377 : deux temps, sauvegarde fichier relue, photo backup:woche-ersetzen:<ts> relue, compare-and-swap, trace plan_woche_ersetzt, retour par --wiederherstellen), partie pure src/lib/dispo/wocheErsetzenPlan.js, banc wortlaut-527 (11 verts). JEU À BLANC HORS BASE sur le vrai classeur : 2 515 champs comparés entre le classeur et ce qui s'écrirait, zéro différence hors noms, identifiants et sid. LA PRODUCTION n'a pas été lue : le classifieur a refusé deux fois la lecture depuis la fenêtre ; le plan et l'écriture sont joués par Wilfrid, comme pour 377 et 515.]
+[→ (527) LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce que le classeur porte, lu par le lecteur de la maison (dispoLesen, fenêtre du 12.10 au 18.10) : 12 Kästen, 36 Schichten, 88 affectations nommées, 15 matériels, 11 Baustellen (( FSG ) Bruchsal, ( FSG ) Karlsruhe, ( FSG ) Ludwigshafen, Bf Bad Friedrichshall, Göppingen-Süßen, Kaiserslautern, Kirch Göns, Lohr Am Main, Main KORIDOR deux fois, Neustadt ( Hessen ), Pforzheim Bf), 723 cellules lues, zéro inconnue, une seule sans cible : l'absence « Juri Karavasileiadis Georgios Psycho am 13.10.2026 », que l'aperçu de l'écran montre sans l'écrire dans le plan (il n'est pas planifié ce jour-là). CE QUE « SELON L'APPLICATION » VEUT DIRE, tranché par la fenêtre (456) : la semaine est REMPLACÉE et non fusionnée, parce que dispoZusammenfuehren ne réécrit pas un champ déjà rempli et que l'ordre est « 100 % » (même geste que 433) ; puis les trois exigences de la maison : ① le nom tranché en 432 (« Demeuni Prado Dimitri » s'écrit « Dimitri Deumeni », fiche 0pufre4 ; le classeur écrit encore l'ancien, trois cases) ; ② chaque nom rattaché à sa fiche par la règle de la maison (égal casse mise à part, n°321 et n°345, ou les mêmes mots dans un autre ordre, « Reza, Ansari ») avec son identifiant, parce que la porte du planning refuse un nom sans fiche (n°343) et que la paie retrouve l'homme par son nom ; une faute de frappe n'est jamais devinée, le nom reste tel quel et l'outil le liste avec les fiches proches pour que Proprietaire tranche ; ③ le sid d'une Schicht identique (jour, Baustelle, A-Nummer, heure) gardé, pour que les documents dérivés de 516 restent attachés. OUTIL : scripts/dispo/woche-ersetzen.mjs (patron de 377 : deux temps, sauvegarde fichier relue, photo backup:woche-ersetzen:<ts> relue, compare-and-swap, trace plan_woche_ersetzt, retour par --wiederherstellen), partie pure src/lib/dispo/wocheErsetzenPlan.js, banc wortlaut-527 (11 verts). JEU À BLANC HORS BASE sur le vrai classeur : 2 515 champs comparés entre le classeur et ce qui s'écrirait, zéro différence hors noms, identifiants et sid. LA PRODUCTION n'a pas été lue : le classifieur a refusé deux fois la lecture depuis la fenêtre ; le plan et l'écriture sont joués par Proprietaire, comme pour 377 et 515.]
 
-« Oui, les six (Recommandé) » et « anlegen un compte au nom de Frau von Juri » (09.10.2026, Wilfrid, CEO, vers 13 h 55, réponses aux deux questions de la fenêtre de la clause 527 après le plan joué sur la production : « Six noms du classeur sont incomplets, et chacun a une seule fiche proche. Je les relie à cette fiche (nom complet et identifiant) ? » et « Pforzheim, jeudi 15.10, 100 SI : Gemeldet als vaut Annie Begue et Abgerechnet als vaut Frau von Juri. L'application lit d'abord Abgerechnet als, donc cette case ne désigne personne. Que faire ? »)
+« Oui, les six (Recommandé) » et « anlegen un compte au nom de Frau von Juri » (09.10.2026, Proprietaire, CEO, vers 13 h 55, réponses aux deux questions de la fenêtre de la clause 527 après le plan joué sur la production : « Six noms du classeur sont incomplets, et chacun a une seule fiche proche. Je les relie à cette fiche (nom complet et identifiant) ? » et « Pforzheim, jeudi 15.10, 100 SI : Gemeldet als vaut Annie Begue et Abgerechnet als vaut Frau von Juri. L'application lit d'abord Abgerechnet als, donc cette case ne désigne personne. Que faire ? »)
 
-[→ (528) LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six, avec l'identifiant imprimé par le plan de production (sauvegarde 11-49-37, app:stammdaten lue par Wilfrid) : Rodrigue Marc Wandji devient Rodrigue Marc Wandji Nkami (wandji-nkami-marc), Hononore Nzoupet devient Honnore Nzoupet Kaptuemen (honnore-nzoupet-kaptuemen), Evrey Vaneck Nya devient Vaneck Evrey Nya Mendjiadeu (nvpvdq7), Tchouami Brice devient Brice Tchouami Yaho (eci14so), Mbatchou Boris devient Boris Kevin Mbatchou Tchenko (e1ht2ha), Keitchoum Lutrin devient Lutrin Keitchoum Nzouabet (ijjn63x) ; 42 cases au total. « Un compte » est lu comme la FICHE Mitarbeiter, celle que la case Abgerechnet als doit désigner : elle naît comme l'écran la fait naître (neuerMitarbeiterMitSpur : un identifiant, le nom, start, tel et email vides, ligne mitarbeiter_angelegt au Verlauf), écrite AVANT la semaine, en compare-and-swap sur app:stammdaten, seule la liste des Mitarbeiter change, et la photo de l'outil porte les deux clés. Aucun accès de connexion n'est créé : c'est un autre geste, dans l'écran des comptes, à faire par Wilfrid s'il le veut. Même outil (woche-ersetzen.mjs), banc wortlaut-527 étendu (14 verts). L'écriture est jouée par Wilfrid.]
+[→ (528) LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six, avec l'identifiant imprimé par le plan de production (sauvegarde 11-49-37, app:stammdaten lue par Proprietaire) : Rodrigue Marc Wandji devient Rodrigue Marc Wandji Nkami (wandji-nkami-marc), Hononore Nzoupet devient Honnore Nzoupet Kaptuemen (honnore-nzoupet-kaptuemen), Evrey Vaneck Nya devient Vaneck Evrey Nya Mendjiadeu (nvpvdq7), Tchouami Brice devient Brice Tchouami Yaho (eci14so), Mbatchou Boris devient Boris Kevin Mbatchou Tchenko (e1ht2ha), Keitchoum Lutrin devient Lutrin Keitchoum Nzouabet (ijjn63x) ; 42 cases au total. « Un compte » est lu comme la FICHE Mitarbeiter, celle que la case Abgerechnet als doit désigner : elle naît comme l'écran la fait naître (neuerMitarbeiterMitSpur : un identifiant, le nom, start, tel et email vides, ligne mitarbeiter_angelegt au Verlauf), écrite AVANT la semaine, en compare-and-swap sur app:stammdaten, seule la liste des Mitarbeiter change, et la photo de l'outil porte les deux clés. Aucun accès de connexion n'est créé : c'est un autre geste, dans l'écran des comptes, à faire par Proprietaire s'il le veut. Même outil (woche-ersetzen.mjs), banc wortlaut-527 étendu (14 verts). L'écriture est jouée par Proprietaire.]
 
-[Clauses 527 et 528, exécution. Écrit en production par Wilfrid lui-même le 09.10.2026 vers 14 h 00 (outil woche-ersetzen.mjs, depuis le worktree josan-kw42, après un plan sans écriture lu par la fenêtre) : plan:week:12.10-18.10.26 de la version 256 à la version 257, relue en base à 12 Kästen, 36 Schichten, 88 affectations, 15 matériels et 88 cases avec identifiant, soit exactement l'onglet du classeur, chaque nom désignant sa fiche, aucun nom sans fiche ; fiche « Frau von Juri » créée dans app:stammdaten (id 37jsa4l) ; 33 Schichten gardent leur sid ; trace au Verlauf ; photo backup:woche-ersetzen:2026-10-09T12-00-43-746Z ; rapport docs/AUTOPILOT/WORTLAUT-527-ERSETZT-prod-2026-10-09T12-00-43-746Z.json ; retour par node scripts/dispo/woche-ersetzen.mjs --welt=prod --wiederherstellen=2026-10-09T12-00-43-746Z --anwenden (il remet la semaine ET les Stammdaten de 14 h 00).]
+[Clauses 527 et 528, exécution. Écrit en production par Proprietaire lui-même le 09.10.2026 vers 14 h 00 (outil woche-ersetzen.mjs, depuis le worktree josan-kw42, après un plan sans écriture lu par la fenêtre) : plan:week:12.10-18.10.26 de la version 256 à la version 257, relue en base à 12 Kästen, 36 Schichten, 88 affectations, 15 matériels et 88 cases avec identifiant, soit exactement l'onglet du classeur, chaque nom désignant sa fiche, aucun nom sans fiche ; fiche « Frau von Juri » créée dans app:stammdaten (id 37jsa4l) ; 33 Schichten gardent leur sid ; trace au Verlauf ; photo backup:woche-ersetzen:2026-10-09T12-00-43-746Z ; rapport docs/AUTOPILOT/WORTLAUT-527-ERSETZT-prod-2026-10-09T12-00-43-746Z.json ; retour par node scripts/dispo/woche-ersetzen.mjs --welt=prod --wiederherstellen=2026-10-09T12-00-43-746Z --anwenden (il remet la semaine ET les Stammdaten de 14 h 00).]
 
-« arrange lacloche interne , lasynchronisation , notification dans l app... » (10.10.2026, Wilfrid, CEO, vers 0 h 30, nouvelle fenêtre)
+« arrange lacloche interne , lasynchronisation , notification dans l app... » (10.10.2026, Proprietaire, CEO, vers 0 h 30, nouvelle fenêtre)
 
-[→ (531) LA CLOCHE BOUGE QUAND QUELQUE CHOSE ARRIVE ; LA SYNCHRONISATION NE PERD PLUS UNE CLÉ SUR DEUX ; LA CARTE « SYNCHRONISATION / ECHTZEIT » DIT SI LE TEMPS RÉEL VIT. Reçu le 10.10.2026, à la suite de 526 ② (« la notification es bewegung dans l app lorsque je suis dans mon profil », « la cloche n est pas echtzeit »). Lu d'abord ce qui était servi : le relais de vingt secondes de la cloche (526 ②) était bien en production (paquet index-9KDYpuFM.js) ; la redite venait donc de ce qui restait à faire, et trois défauts ont été trouvés dans le code. ① LA SYNCHRONISATION. Le temps réel annonce chaque écriture d'un autre navigateur par sa clé, et l'app attendait 180 ms avant de relire, pour qu'une rafale ne fasse qu'une relecture ; mais le minuteur était relancé avec le DERNIER changement seulement. Un geste qui écrit trois clés d'affilée (la donnée, la cloche, le Verlauf) ne faisait relire que la dernière, et les deux autres n'arrivaient chez les autres qu'au filet de deux minutes. La rafale garde désormais toutes ses clés (lib/echtzeitAbgleich.js) et chaque semaine touchée est relue. Deuxième trou : le Datencenter ouvrait un second abonnement sous le même nom de canal ; la bibliothèque rend alors le canal déjà ouvert, l'abonnement levait une erreur que personne ne voyait, et si le canal était en erreur à ce moment, quitter le Datencenter fermait le temps réel de toute l'app jusqu'au rechargement, sans un mot. Un seul canal maintenant, ouvert au premier abonné et fermé au départ du dernier. Troisième geste : quand le canal n'est pas vivant, l'app relève toutes les vingt secondes, onglet visible seulement, les clés écrites depuis le dernier relevé (clé, version, heure, aucune valeur) et ne relit que celles-là ; le filet de deux minutes reste dessous. ② LA CLOCHE. Une cloche arrivée pendant le travail ne changeait que le chiffre de la pastille. Désormais la cloche se balance, une carte « Neue Benachrichtigung » avec le titre s'ouvre sous elle neuf secondes (un clic ouvre le panneau, la croix la ferme), le nombre de non lus s'écrit devant le titre de l'onglet (« (3) JOSAN Cockpit ») et sur l'icône de l'app installée quand le système le permet. Ce qui était là au chargement n'est pas une arrivée ; une cloche remplacée (même id, contenu changé) en est une. La vue empruntée ne sonne pas pour celui qu'elle regarde. Au téléphone, la carte se pose sous la cloche mesurée, sur toute la largeur. ③ SYSTEM-HEALTH. La carte « Synchronisation / Echtzeit » ne lisait pas le canal : un canal refusé et un canal vivant donnaient la même carte verte. Elle dit maintenant « verbunden », « unterbrochen » ou « noch nicht verbunden », depuis quand, les répétitions, et ce qui porte les données à la place (« alle 20 s, nur geänderte Einträge »). Tranché selon ma recommandation : les changements du Wochenplan faits par un autre et l'Einsatzsteuerung ne sonnent toujours PAS (526 ②, une cloche par Schicht noierait les cloches de travail) ; la question reste à Wilfrid. Banc wortlaut-531 (19 verts), vérifié à l'écran en démonstration locale (Administrator au bureau et au téléphone, Mitarbeiter au téléphone, thème sombre). Exécution : fenêtre « cloche et synchronisation », lot w531-cloche-sync.]
+[→ (531) LA CLOCHE BOUGE QUAND QUELQUE CHOSE ARRIVE ; LA SYNCHRONISATION NE PERD PLUS UNE CLÉ SUR DEUX ; LA CARTE « SYNCHRONISATION / ECHTZEIT » DIT SI LE TEMPS RÉEL VIT. Reçu le 10.10.2026, à la suite de 526 ② (« la notification es bewegung dans l app lorsque je suis dans mon profil », « la cloche n est pas echtzeit »). Lu d'abord ce qui était servi : le relais de vingt secondes de la cloche (526 ②) était bien en production (paquet index-9KDYpuFM.js) ; la redite venait donc de ce qui restait à faire, et trois défauts ont été trouvés dans le code. ① LA SYNCHRONISATION. Le temps réel annonce chaque écriture d'un autre navigateur par sa clé, et l'app attendait 180 ms avant de relire, pour qu'une rafale ne fasse qu'une relecture ; mais le minuteur était relancé avec le DERNIER changement seulement. Un geste qui écrit trois clés d'affilée (la donnée, la cloche, le Verlauf) ne faisait relire que la dernière, et les deux autres n'arrivaient chez les autres qu'au filet de deux minutes. La rafale garde désormais toutes ses clés (lib/echtzeitAbgleich.js) et chaque semaine touchée est relue. Deuxième trou : le Datencenter ouvrait un second abonnement sous le même nom de canal ; la bibliothèque rend alors le canal déjà ouvert, l'abonnement levait une erreur que personne ne voyait, et si le canal était en erreur à ce moment, quitter le Datencenter fermait le temps réel de toute l'app jusqu'au rechargement, sans un mot. Un seul canal maintenant, ouvert au premier abonné et fermé au départ du dernier. Troisième geste : quand le canal n'est pas vivant, l'app relève toutes les vingt secondes, onglet visible seulement, les clés écrites depuis le dernier relevé (clé, version, heure, aucune valeur) et ne relit que celles-là ; le filet de deux minutes reste dessous. ② LA CLOCHE. Une cloche arrivée pendant le travail ne changeait que le chiffre de la pastille. Désormais la cloche se balance, une carte « Neue Benachrichtigung » avec le titre s'ouvre sous elle neuf secondes (un clic ouvre le panneau, la croix la ferme), le nombre de non lus s'écrit devant le titre de l'onglet (« (3) JOSAN Cockpit ») et sur l'icône de l'app installée quand le système le permet. Ce qui était là au chargement n'est pas une arrivée ; une cloche remplacée (même id, contenu changé) en est une. La vue empruntée ne sonne pas pour celui qu'elle regarde. Au téléphone, la carte se pose sous la cloche mesurée, sur toute la largeur. ③ SYSTEM-HEALTH. La carte « Synchronisation / Echtzeit » ne lisait pas le canal : un canal refusé et un canal vivant donnaient la même carte verte. Elle dit maintenant « verbunden », « unterbrochen » ou « noch nicht verbunden », depuis quand, les répétitions, et ce qui porte les données à la place (« alle 20 s, nur geänderte Einträge »). Tranché selon ma recommandation : les changements du Wochenplan faits par un autre et l'Einsatzsteuerung ne sonnent toujours PAS (526 ②, une cloche par Schicht noierait les cloches de travail) ; la question reste à Proprietaire. Banc wortlaut-531 (19 verts), vérifié à l'écran en démonstration locale (Administrator au bureau et au téléphone, Mitarbeiter au téléphone, thème sombre). Exécution : fenêtre « cloche et synchronisation », lot w531-cloche-sync.]
 
-« Achever progressivement la migration des gros objets vers les tables métier. Beaucoup d'actions lisent un objet complet dans app_state, le modifient, puis le réécrivent. Les protections de version existent, mais deux personnes travaillant sur des éléments différents peuvent encore entrer en concurrence sur le même objet. Les tables métier sont déjà préparées. Cependant, certains chemins conservent des dépendances au stockage historique. Le miroir du planning effectue aussi des suppressions et réinsertions dans plusieurs requêtes séparées. Optimisation : migrer domaine par domaine, avec des identifiants stables, une source de vérité explicite et des opérations serveur transactionnelles. Une simple bascule générale vers les tables serait prématurée. [Repository du planning (line 361)] » (10.10.2026, texte collé par Wilfrid, CEO, dans la fenêtre « LN-Manager réception et notifications »), puis, aux quatre questions de la fenêtre : « Planning, cloche, Stammdaten (Recommandé) », « La table, KV en copie (Recommandé) », « Staging, puis prod, interrupteur (Recommandé) », « Cette fenêtre, un domaine à la fois (Recommandé) »
+« Achever progressivement la migration des gros objets vers les tables métier. Beaucoup d'actions lisent un objet complet dans app_state, le modifient, puis le réécrivent. Les protections de version existent, mais deux personnes travaillant sur des éléments différents peuvent encore entrer en concurrence sur le même objet. Les tables métier sont déjà préparées. Cependant, certains chemins conservent des dépendances au stockage historique. Le miroir du planning effectue aussi des suppressions et réinsertions dans plusieurs requêtes séparées. Optimisation : migrer domaine par domaine, avec des identifiants stables, une source de vérité explicite et des opérations serveur transactionnelles. Une simple bascule générale vers les tables serait prématurée. [Repository du planning (line 361)] » (10.10.2026, texte collé par Proprietaire, CEO, dans la fenêtre « LN-Manager réception et notifications »), puis, aux quatre questions de la fenêtre : « Planning, cloche, Stammdaten (Recommandé) », « La table, KV en copie (Recommandé) », « Staging, puis prod, interrupteur (Recommandé) », « Cette fenêtre, un domaine à la fois (Recommandé) »
 
-[→ (532) LES GROS OBJETS PASSENT AUX TABLES MÉTIER, DOMAINE PAR DOMAINE, JAMAIS PAR UNE BASCULE GÉNÉRALE. Reçu le 10.10.2026. Ordre : le planning, puis la cloche (state:notifv2), puis les Stammdaten. Pendant la transition d'un domaine, la table fait foi : la ligne s'écrit d'abord dans une fonction serveur transactionnelle, à identifiants stables, et l'objet KV est réécrit ensuite pour les écrans qui le lisent encore (et pour le canal temps réel des autres navigateurs) ; un échec de ligne arrête le geste et le dit. Un interrupteur par domaine (app_config.read_from), le staging d'abord avec ses bancs et une semaine de mesure, puis la production par Wilfrid commande par commande ; retour arrière par l'interrupteur, le KV restant à jour. Exécution par la fenêtre « LN-Manager réception et notifications », un domaine à la fois, en partant de la migration M1 (20260912140000) qui a déjà créé les tables du planning et l'interrupteur sans rien basculer. Concept : docs/KONZEPT-TABELLEN-MIGRATION-2026-10-10.md.]
+[→ (532) LES GROS OBJETS PASSENT AUX TABLES MÉTIER, DOMAINE PAR DOMAINE, JAMAIS PAR UNE BASCULE GÉNÉRALE. Reçu le 10.10.2026. Ordre : le planning, puis la cloche (state:notifv2), puis les Stammdaten. Pendant la transition d'un domaine, la table fait foi : la ligne s'écrit d'abord dans une fonction serveur transactionnelle, à identifiants stables, et l'objet KV est réécrit ensuite pour les écrans qui le lisent encore (et pour le canal temps réel des autres navigateurs) ; un échec de ligne arrête le geste et le dit. Un interrupteur par domaine (app_config.read_from), le staging d'abord avec ses bancs et une semaine de mesure, puis la production par Proprietaire commande par commande ; retour arrière par l'interrupteur, le KV restant à jour. Exécution par la fenêtre « LN-Manager réception et notifications », un domaine à la fois, en partant de la migration M1 (20260912140000) qui a déjà créé les tables du planning et l'interrupteur sans rien basculer. Concept : docs/KONZEPT-TABELLEN-MIGRATION-2026-10-10.md.]
 
-« le sprachenerkennung dans l app ne fonctionne pas..corrige » (10.10.2026, Wilfrid, CEO, vers 17 h 40, nouvelle fenêtre « Reconnaissance vocale non fonctionnelle »)
+« le sprachenerkennung dans l app ne fonctionne pas..corrige » (10.10.2026, Proprietaire, CEO, vers 17 h 40, nouvelle fenêtre « Reconnaissance vocale non fonctionnelle »)
 
-[→ (536) LA DICTÉE DE L'ASSISTANT DIT OÙ ELLE BLOQUE, ET ELLE SE RATTRAPE QUAND ELLE LE PEUT. Troisième demande sur la voix, après 457 (la lecture à voix haute muette sur Android) et le micro de l'APK du 09.10 (en-tête microphone=() remplacé par (self)). Lu d'abord ce qui était servi : l'en-tête du 09.10 était bien en production (index-F7SaTgS6.js, Permissions-Policy relue), la redite venait donc de la dictée elle-même. Quatre défauts. ① LE CHEMIN DONNÉ POUR LIBÉRER LE MICRO ÉTAIT FAUX : l'écran disait « App → Berechtigungen → Mikrofon », or l'APK est une TWA dont la page vit dans Chrome ; le micro s'y règle dans les réglages de site de Chrome (josan-cockpit.de), et l'application Android n'a même pas de permission micro à ouvrir. Le texte suit maintenant l'appareil : Android (Chrome, Website-Einstellungen, Mikrofon, josan-cockpit.de, puis Chrome lui-même dans les réglages d'Android), iPhone (Réglages, Safari, Mikrofon), ordinateur (symbole à gauche de la barre d'adresse). ② UN REFUS N'ÉTAIT PAS VÉRIFIÉ : « not-allowed » arrive aussi quand la question du navigateur s'ouvre pendant le premier essai, ou quand c'est le service de reconnaissance, et non le micro, qui refuse (application iPhone posée sur l'écran d'accueil). Le micro est maintenant demandé lui-même ; refusé, la personne apprend où le libérer ; accordé, la dictée repart une fois toute seule, et un second refus nomme le service. ③ « network » EN LIGNE N'EST PAS UN RÉSEAU COUPÉ : un navigateur sans service de reconnaissance le rend alors qu'Internet marche, et l'écran disait « braucht eine Internetverbindung ». En ligne, la reconnaissance locale du navigateur prend le relais si elle est prête (rien ne se télécharge en silence), sinon l'écran nomme le service absent et donne le chemin qui marche partout : la touche micro du clavier au téléphone, Chrome, Edge ou Windows + H à l'ordinateur. ④ LA FIN MUETTE : une dictée qui n'entendait rien s'éteignait sans un mot, le bouton paraissait mort ; elle dit « Ich habe nichts gehört », et ce qui a été entendu avant un arrêt est posé comme question au lieu d'être perdu. Une veille de 20 s arrête un navigateur qui accepte la dictée sans jamais écouter. Chaque échec montre à côté de sa phrase le code brut du navigateur (par exemple « (not-allowed) »), pour qu'un prochain rapport dise exactement ce qui s'est passé. Phrases dans les six langues. Banc wortlaut-536 (33 verts, 23 rouges sur l'ancien code) ; vérifié dans le navigateur de la fenêtre avec la vraie reconnaissance (micro bloqué : phrase de l'ordinateur, puis d'Android en émulation, puis en français) et avec un faux moteur pour la question dictée et le « rien entendu ». Ce qu'aucun banc ne prouve : la dictée sur le téléphone de Wilfrid ; si elle échoue encore, la phrase et son code entre parenthèses disent laquelle des causes reste. Exécution : fenêtre « Reconnaissance vocale non fonctionnelle », lot w536-stimme.]
+[→ (536) LA DICTÉE DE L'ASSISTANT DIT OÙ ELLE BLOQUE, ET ELLE SE RATTRAPE QUAND ELLE LE PEUT. Troisième demande sur la voix, après 457 (la lecture à voix haute muette sur Android) et le micro de l'APK du 09.10 (en-tête microphone=() remplacé par (self)). Lu d'abord ce qui était servi : l'en-tête du 09.10 était bien en production (index-F7SaTgS6.js, Permissions-Policy relue), la redite venait donc de la dictée elle-même. Quatre défauts. ① LE CHEMIN DONNÉ POUR LIBÉRER LE MICRO ÉTAIT FAUX : l'écran disait « App → Berechtigungen → Mikrofon », or l'APK est une TWA dont la page vit dans Chrome ; le micro s'y règle dans les réglages de site de Chrome (josan-cockpit.de), et l'application Android n'a même pas de permission micro à ouvrir. Le texte suit maintenant l'appareil : Android (Chrome, Website-Einstellungen, Mikrofon, josan-cockpit.de, puis Chrome lui-même dans les réglages d'Android), iPhone (Réglages, Safari, Mikrofon), ordinateur (symbole à gauche de la barre d'adresse). ② UN REFUS N'ÉTAIT PAS VÉRIFIÉ : « not-allowed » arrive aussi quand la question du navigateur s'ouvre pendant le premier essai, ou quand c'est le service de reconnaissance, et non le micro, qui refuse (application iPhone posée sur l'écran d'accueil). Le micro est maintenant demandé lui-même ; refusé, la personne apprend où le libérer ; accordé, la dictée repart une fois toute seule, et un second refus nomme le service. ③ « network » EN LIGNE N'EST PAS UN RÉSEAU COUPÉ : un navigateur sans service de reconnaissance le rend alors qu'Internet marche, et l'écran disait « braucht eine Internetverbindung ». En ligne, la reconnaissance locale du navigateur prend le relais si elle est prête (rien ne se télécharge en silence), sinon l'écran nomme le service absent et donne le chemin qui marche partout : la touche micro du clavier au téléphone, Chrome, Edge ou Windows + H à l'ordinateur. ④ LA FIN MUETTE : une dictée qui n'entendait rien s'éteignait sans un mot, le bouton paraissait mort ; elle dit « Ich habe nichts gehört », et ce qui a été entendu avant un arrêt est posé comme question au lieu d'être perdu. Une veille de 20 s arrête un navigateur qui accepte la dictée sans jamais écouter. Chaque échec montre à côté de sa phrase le code brut du navigateur (par exemple « (not-allowed) »), pour qu'un prochain rapport dise exactement ce qui s'est passé. Phrases dans les six langues. Banc wortlaut-536 (33 verts, 23 rouges sur l'ancien code) ; vérifié dans le navigateur de la fenêtre avec la vraie reconnaissance (micro bloqué : phrase de l'ordinateur, puis d'Android en émulation, puis en français) et avec un faux moteur pour la question dictée et le « rien entendu ». Ce qu'aucun banc ne prouve : la dictée sur le téléphone de Proprietaire ; si elle échoue encore, la phrase et son code entre parenthèses disent laquelle des causes reste. Exécution : fenêtre « Reconnaissance vocale non fonctionnelle », lot w536-stimme.]
 
-« Il ya le deploiement par rapport au josan assistant..peux tu le continuer? » puis « oui finis 537 et deploie » (11.10.2026, Wilfrid, CEO, fenêtre « Déploiement JOSAN Assistant »)
+« Il ya le deploiement par rapport au josan assistant..peux tu le continuer? » puis « oui finis 537 et deploie » (11.10.2026, Proprietaire, CEO, fenêtre « Déploiement JOSAN Assistant »)
 
 [→ (537) LA CAMÉRA DU SCAN MATERIAL DIT OÙ ELLE SE LIBÈRE, COMME LA DICTÉE DEPUIS 536. Défaut repéré pendant 536 : un refus de la caméra disait « Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben », chemin qui n'existe pas dans l'APK (une TWA, la caméra se règle dans les réglages de site de Chrome). Le motif suit l'appareil par `plattformVon` de l'assistant : Android (Chrome, Website-Einstellungen, Kamera, josan-cockpit.de, puis Chrome lui-même dans les réglages d'Android), iPhone (Réglages, Safari, Kamera), ordinateur (symbole à gauche de la barre d'adresse). Seule une erreur de l'ACCÈS (getUserMedia) est un refus ; une caméra absente ou occupée garde « Kamera nicht verfügbar ». La phrase reste dans la fenêtre du scan (un toast s'efface) avec le code brut du navigateur entre parenthèses. Phrases dans les six langues. Banc wortlaut-537 ; suite complète 30 419 verts. Lot w537-kamera, src/modules/material/kamera.js.]
 
-« Corrige » (11.10.2026 vers 18 h 43, Wilfrid, CEO, capture d'écran du téléphone : une réponse du Josan-Assistant, bloc « Ohne Angabe · 96 », le nom « Alain Pierre Nguyen… » écrit une lettre par ligne à côté de « 100 SI, 150 SA, 250 BAE, 310 SAT, 400 ATWS BED »)
+« Corrige » (11.10.2026 vers 18 h 43, Proprietaire, CEO, capture d'écran du téléphone : une réponse du Josan-Assistant, bloc « Ohne Angabe · 96 », le nom « Alain Pierre Nguyen… » écrit une lettre par ligne à côté de « 100 SI, 150 SA, 250 BAE, 310 SAT, 400 ATWS BED »)
 
-[→ (538) DANS UNE RÉPONSE DE L'ASSISTANT, LE NOM D'UNE CARTE N'EST JAMAIS ÉCRASÉ PAR SA PASTILLE. Cause : `.ja-pille` en `flex:0 0 auto` et `white-space:nowrap` prenait toute la largeur de la carte, et `.ja-name` (min-width:0) se tassait jusqu'à une lettre. Corrigé à la règle d'origine dans styles.js, sans recouvrement : la tête de carte passe à la ligne, la pastille descend sous le nom quand les deux ne tiennent pas côte à côte, et une pastille plus large que la carte se coupe elle-même. Mesuré au navigateur avec les vraies règles .ja-* à 330 px : les trois noms de la capture tiennent sur une ligne, la longue pastille passe dessous sur deux lignes. Banc wortlaut-538 (2 verts, 2 rouges sur l'ancienne règle). Ce qu'aucun banc ne prouve : le rendu sur le téléphone de Wilfrid après la bascule et le service worker.]
+[→ (538) DANS UNE RÉPONSE DE L'ASSISTANT, LE NOM D'UNE CARTE N'EST JAMAIS ÉCRASÉ PAR SA PASTILLE. Cause : `.ja-pille` en `flex:0 0 auto` et `white-space:nowrap` prenait toute la largeur de la carte, et `.ja-name` (min-width:0) se tassait jusqu'à une lettre. Corrigé à la règle d'origine dans styles.js, sans recouvrement : la tête de carte passe à la ligne, la pastille descend sous le nom quand les deux ne tiennent pas côte à côte, et une pastille plus large que la carte se coupe elle-même. Mesuré au navigateur avec les vraies règles .ja-* à 330 px : les trois noms de la capture tiennent sur une ligne, la longue pastille passe dessous sur deux lignes. Banc wortlaut-538 (2 verts, 2 rouges sur l'ancienne règle). Ce qu'aucun banc ne prouve : le rendu sur le téléphone de Proprietaire après la bascule et le service worker.]
 
-« non on doit restructurer ce test et l optimiser..je ne suis pas satisfait » (11.10.2026, Wilfrid, CEO, vers 18 h 55, fenêtre « État du test », sur le test de 14 jours : « je parle de la simulation de la vie de l entreprise sur 2 semaine »)
+« non on doit restructurer ce test et l optimiser..je ne suis pas satisfait » (11.10.2026, Proprietaire, CEO, vers 18 h 55, fenêtre « État du test », sur le test de 14 jours : « je parle de la simulation de la vie de l entreprise sur 2 semaine »)
 
 [→ (539) LE TEST D'ENTREPRISE DE QUATORZE JOURS EST RESTRUCTURÉ ET OPTIMISÉ. Reçu le 11.10.2026. Le LAUF 3 est arrêté au jour 1, le 26.11 : 22 pas sur 160, et six constats sur six venus du test lui-même, aucun de l'app. Les causes sont mesurées au §1 du concept : un scénario en prose qu'aucun banc ne pouvait jouer, l'écran comme premier lieu d'exécution, un sol qui bouge sous le test, chaque chose prouvée une seule fois. Concept : docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md.]
 
-« est ce que toutes les fonctions , modules , le seitenabdeckung , le gatesweep eest totalement simulé du debuta la fn? on doit faire ce test de telle en sorte que tout cela soit resimuler au banc et a l ecran du debut a la fin » (11.10.2026, Wilfrid, CEO, vers 19 h, fenêtre « État du test »)
+« est ce que toutes les fonctions , modules , le seitenabdeckung , le gatesweep eest totalement simulé du debuta la fn? on doit faire ce test de telle en sorte que tout cela soit resimuler au banc et a l ecran du debut a la fin » (11.10.2026, Proprietaire, CEO, vers 19 h, fenêtre « État du test »)
 
 [→ (540) TOUT EST REJOUÉ DEUX FOIS, AU BANC ET À L'ÉCRAN, DU PREMIER AU DERNIER JOUR. Reçu le 11.10.2026. Réponse à la question : non. La Seitenabdeckung prouvait chaque fonction pour elle-même (697 PASS sur 765, jamais enchaînées) ; le Gate Sweep lisait le code de 661 portes sans en jouer aucune ; le LAUF 3 devait tout enchaîner et a joué 22 gestes. Désormais un geste s'écrit une fois, en données ; le code de l'app le joue au banc, puis le profil du rôle à l'écran, et l'oracle juge les deux. Chacun des 5 522 contrôles des 502 portes d'écriture est joué, les « sans objet » compris quand leur motif se vérifie ; les quatorze jours passent au vert au banc avant le premier geste d'écran. Décisions au §12 du concept.]
 
-« le test doit retester le gate wsweep et le seitenabdeckung mm a l ecran » (11.10.2026, Wilfrid, CEO, vers 19 h 10, fenêtre « État du test »)
+« le test doit retester le gate wsweep et le seitenabdeckung mm a l ecran » (11.10.2026, Proprietaire, CEO, vers 19 h 10, fenêtre « État du test »)
 
 [→ (541) LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC. Reçu le 11.10.2026. Précise la clause 540 pour les deux registres. Aucun des 5 522 contrôles des 502 portes d'écriture ne reste prouvé au banc seulement : chacun, « sans objet » compris, est joué à l'écran par l'essai qui montre son comportement, et les 159 portes de lecture sont lues sur l'écran qui les affiche. Les 765 fonctions de la Seitenabdeckung sont rejouées à l'écran pendant ce lauf, et son registre se régénère depuis les preuves d'écran de ce lauf seulement. À la fin, les deux registres portent leurs colonnes banc et écran, chaque vert avec sa ligne de preuve, et le master les lit à l'écran, porte par porte et fonction par fonction. Concept : §5, §6, §10 et §11.]
 
-« les scenarios doivent insister sur la transversalite  des fonctions  et le test doit simuler la vie de l entreprise sur l app pendant 2 ou 3 seaines » (11.10.2026, Wilfrid, CEO, vers 19 h 15, fenêtre « État du test »)
+« les scenarios doivent insister sur la transversalite  des fonctions  et le test doit simuler la vie de l entreprise sur l app pendant 2 ou 3 seaines » (11.10.2026, Proprietaire, CEO, vers 19 h 15, fenêtre « État du test »)
 
-[→ (542) LES SCÉNARIOS METTENT LA TRANSVERSALITÉ AU CENTRE, ET LE TEST SIMULE TROIS SEMAINES DE LA VIE DE L'ENTREPRISE SUR L'APP. Reçu le 11.10.2026. Wilfrid laissait le choix entre deux et trois semaines ; tranché selon ma recommandation (clause 482) : trois semaines, du jeudi 26.11 au mercredi 16.12.2026. Motifs écrits au §12 du concept : la troisième semaine est celle où les liens se referment (les sept chantiers semés finissent le 09.12, et leur fin traverse presque tous les modules), décembre vit après la clôture de novembre, c'est la longueur du cahier V10 d'origine, et le surcoût est d'environ un dixième du jeu d'écran. Chaque geste appartient à une chaîne ; T1 à T14 vont jusqu'au 16.12, T15 à T17 naissent de la troisième semaine (fin d'un chantier, nouvel Auftrag, une personne arrive et une autre part) ; chaque jour porte une perturbation qui traverse au moins trois modules. Concept : §3 bis.]
+[→ (542) LES SCÉNARIOS METTENT LA TRANSVERSALITÉ AU CENTRE, ET LE TEST SIMULE TROIS SEMAINES DE LA VIE DE L'ENTREPRISE SUR L'APP. Reçu le 11.10.2026. Proprietaire laissait le choix entre deux et trois semaines ; tranché selon ma recommandation (clause 482) : trois semaines, du jeudi 26.11 au mercredi 16.12.2026. Motifs écrits au §12 du concept : la troisième semaine est celle où les liens se referment (les sept chantiers semés finissent le 09.12, et leur fin traverse presque tous les modules), décembre vit après la clôture de novembre, c'est la longueur du cahier V10 d'origine, et le surcoût est d'environ un dixième du jeu d'écran. Chaque geste appartient à une chaîne ; T1 à T14 vont jusqu'au 16.12, T15 à T17 naissent de la troisième semaine (fin d'un chantier, nouvel Auftrag, une personne arrive et une autre part) ; chaque jour porte une perturbation qui traverse au moins trois modules. Concept : §3 bis.]
 
-« le test doit verifier la transversalite de toutes les fonctions...apprend egalement de tout les test qui ont deja ete fait dans l app...et le test doit utiliser ce qui a deja ete semé dans le staging » (11.10.2026, Wilfrid, CEO, vers 19 h 20, fenêtre « État du test »)
+« le test doit verifier la transversalite de toutes les fonctions...apprend egalement de tout les test qui ont deja ete fait dans l app...et le test doit utiliser ce qui a deja ete semé dans le staging » (11.10.2026, Proprietaire, CEO, vers 19 h 20, fenêtre « État du test »)
 
 [→ (543) LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL UTILISE CE QUI EST DÉJÀ SEMÉ AU STAGING. Reçu le 11.10.2026. Une fonction n'est vérifiée en transversalité que si ce qui la nourrit est joué avant elle et si son effet est relu par chacun de ses lecteurs dans les autres modules, au banc et à l'écran ; les liens sont re-dérivés du code d'aujourd'hui et confrontés aux colonnes amont et aval de la Seitenabdeckung et aux cartes du test ultime (DATA-LINEAGE, IMPACT-GRAPH, EVENT-EFFECT). Les tests déjà faits (scénarios du quotidien, test ultime et ses invariants, série des 331 défauts, VT10F, VT-LNS, LAUF 1 à 3, Seitenabdeckung, Gate Sweep, leçons de l'instrument) donnent leurs scénarios, leurs liens et un jeu de non-régression où chaque défaut consigné est rejoué à l'endroit de l'histoire où il était apparu. Aucun semis nouveau (clause 480) : l'entreprise est M01 à M15, les chantiers sont B01 à B07, le nouvel Auftrag naît chez un des sept Kunden semés, l'Austritt se joue sur une personne U310 ; ce qui s'écrit pendant le test s'écrit par l'app, geste par geste. Concept : §1 bis, §2 bis, §3 bis.]
 
-« le test doit de faire sur le cloud et sur la machine en meme temps » (11.10.2026, Wilfrid, CEO, vers 20 h 05, fenêtre « État du test »)
+« le test doit de faire sur le cloud et sur la machine en meme temps » (11.10.2026, Proprietaire, CEO, vers 20 h 05, fenêtre « État du test »)
 
-« le test doit utiliser les agent sonnet 5 et opus 5 » (11.10.2026, Wilfrid, CEO, vers 20 h 08, fenêtre « État du test »)
+« le test doit utiliser les agent sonnet 5 et opus 5 » (11.10.2026, Proprietaire, CEO, vers 20 h 08, fenêtre « État du test »)
 
-« le maxi d agent possible sur le cloud et ici sur l odri dans la limitedu possible » (11.10.2026, Wilfrid, CEO, vers 20 h 08, fenêtre « État du test »)
+« le maxi d agent possible sur le cloud et ici sur l odri dans la limitedu possible » (11.10.2026, Proprietaire, CEO, vers 20 h 08, fenêtre « État du test »)
 
-[→ (544) LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AUTANT QUE LE PERMETTENT LE QUOTA DU COMPTE ET LA MÉMOIRE DE LA MACHINE. Reçu le 11.10.2026, en trois messages qui forment un seul ordre ; une seule clause pour les trois. Tout se fait depuis le compte de cette fenêtre (les deux autres comptes n'ont plus d'usage). Le cloud porte ce qui ne demande ni compte de test ni base : liens, banc des 21 jours, oracle, conversion du Drehbuch, essais du Gate Sweep, héritage des tests passés, code de l'exécuteur Playwright ; chaque lot dans sa propre session, sa propre branche, ses propres fichiers. La machine porte ce qui a besoin d'elle : Chrome, le coffre des comptes de test, le staging, la coordination et l'intégration. Mesuré au lancement : plan Max à 3 % de la fenêtre de cinq heures et 1 % de la semaine ; 730 Mo libres sur 7,4 Go, donc aucun agent local tant que la mémoire libre n'atteint pas 2 Go (clause 285). Les identifiants « Sonnet 5 » et « Opus 5 » de Wilfrid désignent les modèles Sonnet et Opus de la génération 5 en service (5.5 le 11.10). Concept : §8 bis et §12, décision 9.]
+[→ (544) LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AUTANT QUE LE PERMETTENT LE QUOTA DU COMPTE ET LA MÉMOIRE DE LA MACHINE. Reçu le 11.10.2026, en trois messages qui forment un seul ordre ; une seule clause pour les trois. Tout se fait depuis le compte de cette fenêtre (les deux autres comptes n'ont plus d'usage). Le cloud porte ce qui ne demande ni compte de test ni base : liens, banc des 21 jours, oracle, conversion du Drehbuch, essais du Gate Sweep, héritage des tests passés, code de l'exécuteur Playwright ; chaque lot dans sa propre session, sa propre branche, ses propres fichiers. La machine porte ce qui a besoin d'elle : Chrome, le coffre des comptes de test, le staging, la coordination et l'intégration. Mesuré au lancement : plan Max à 3 % de la fenêtre de cinq heures et 1 % de la semaine ; 730 Mo libres sur 7,4 Go, donc aucun agent local tant que la mémoire libre n'atteint pas 2 Go (clause 285). Les identifiants « Sonnet 5 » et « Opus 5 » de Proprietaire désignent les modèles Sonnet et Opus de la génération 5 en service (5.5 le 11.10). Concept : §8 bis et §12, décision 9.]
 
-« le test doit tester tout les profils..et tout les modules de tout les profiles.. le test doit simuler la vie de l entreprise et tester le travail de chaque profil dans son entiereté » (11.10.2026, Wilfrid, CEO, vers 20 h 20, fenêtre « État du test »)
+« le test doit tester tout les profils..et tout les modules de tout les profiles.. le test doit simuler la vie de l entreprise et tester le travail de chaque profil dans son entiereté » (11.10.2026, Proprietaire, CEO, vers 20 h 20, fenêtre « État du test »)
 
 [→ (545) CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize profils du test (master, gf, teamleiter, einsatzleiter, lohn, verwaltung, material, fuhrpark, kraftstoff, unterkunft, fahrgemeinschaft, statistiker, lnb, projektmanager, qm, et chaque Mitarbeiter sous son propre compte) jouent chacun le travail entier de leur métier pendant les trois semaines : chaque entrée de menu qu'ils voient, chaque module, chaque écran, chaque geste que leurs droits leur ouvrent, et les tâches de leur métier au jour, à la semaine et au mois. Un module que plusieurs profils voient est joué sous chacun d'eux, avec ce que chacun a le droit d'y faire et de ne pas y faire. La mesure est une matrice profil par module, au banc et à l'écran, et chaque soir la boîte « zu erledigen » de chaque profil est traitée, ou chaque entrée restante porte son motif. Concept : §3 ter.]
 
-« les test passé ne doivent pas trop influencer puique le code a tellement evoluer » (11.10.2026, Wilfrid, CEO, vers 20 h 35, fenêtre « État du test »)
+« les test passé ne doivent pas trop influencer puique le code a tellement evoluer » (11.10.2026, Proprietaire, CEO, vers 20 h 35, fenêtre « État du test »)
 
 [→ (546) LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précise la clause 543. Un scénario, un défaut, un lien ou une tâche venus d'un test passé n'entrent dans le LAUF 4 que si le code d'aujourd'hui porte encore le chemin qu'ils visent, prouvé par fichier et ligne ; sinon ils sont écartés avec leur preuve. Aucune valeur attendue ne vient d'un test passé : les attendus viennent du code d'aujourd'hui et de l'oracle re-dérivé. Un geste de non-régression n'est ajouté que s'il prouve ce que l'histoire ne joue pas déjà. Consigne transmise le soir même aux lots K1, K8 et K10. Concept : §1 bis.]
 
-« lance je t en prie le maxi d agent possible dans le cloud..et meme ici..le test doit etre fait le plu rapidement possible » (11.10.2026, Wilfrid, CEO, vers 20 h 40, fenêtre « État du test »)
+« lance je t en prie le maxi d agent possible dans le cloud..et meme ici..le test doit etre fait le plu rapidement possible » (11.10.2026, Proprietaire, CEO, vers 20 h 40, fenêtre « État du test »)
 
 [→ (547) LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. Reçu le 11.10.2026. Redite de la clause 544, reçue pendant le lancement : quatorze sessions du cloud lancées le 11.10 entre 20 h 25 et 20 h 50 (K0 à K13, chacune avec ses sous-agents Sonnet et Opus, sur des fichiers distincts) et un agent local (M2, phase E en lecture seule, copie figée du paquet en ligne) dès que la mémoire libre de la machine a dépassé 1,9 Go. Mesuré au lancement : plan Max à 5 % de la fenêtre de cinq heures et 2 % de la semaine. La vitesse vient aussi de la méthode : le banc joue les 21 jours en minutes avant l'écran. Concept : §8 bis.]
 
-« c est opus 5 que tu as pris comme agent cloud? je ne veut pas dagent 5.5...ca doit etre des sonet 5 et opus 5 » (12.10.2026, Wilfrid, CEO, vers 0 h 10, fenêtre « État du test »)
+« c est opus 5 que tu as pris comme agent cloud? je ne veut pas dagent 5.5...ca doit etre des sonet 5 et opus 5 » (12.10.2026, Proprietaire, CEO, vers 0 h 10, fenêtre « État du test »)
 
-« tu doit savoir ce que tu lance avec sonnet 5 et ce que u lance acec opus 5 » (12.10.2026, Wilfrid, CEO, vers 0 h 15, fenêtre « État du test »)
+« tu doit savoir ce que tu lance avec sonnet 5 et ce que u lance acec opus 5 » (12.10.2026, Proprietaire, CEO, vers 0 h 15, fenêtre « État du test »)
 
-[→ (548) SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN. Reçu le 12.10.2026, en deux messages qui forment un seul ordre. Corrige le texte de la clause 544 : « la génération 5 en service » y avait été lue comme 5.5, à tort, alors que Wilfrid l'avait déjà dit le 24.09 (« non ça doit être en opus 5 … pas 5.5 »). Tout agent et toute session de travail porte un modèle nommé : `claude-opus-5` ou `claude-sonnet-5`. Opus 5 là où une erreur passerait sans bruit et se propagerait : les valeurs attendues, le moteur du banc et le comparateur, le joueur d'écran, le code de l'app, le SQL, l'invention des scénarios et des liens, le classement de chaque écart. Sonnet 5 là où le travail est un relevé ou une conversion qu'un validateur ou un banc juge. Le modèle de chaque lot est écrit au concept, §8 bis, et se dit AVANT le lancement, jamais après. Une session du cloud prend le modèle choisi dans son menu : la lancer ne le fixe pas, il se vérifie avant chaque reprise. Concept : §8 bis.]
+[→ (548) SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN. Reçu le 12.10.2026, en deux messages qui forment un seul ordre. Corrige le texte de la clause 544 : « la génération 5 en service » y avait été lue comme 5.5, à tort, alors que Proprietaire l'avait déjà dit le 24.09 (« non ça doit être en opus 5 … pas 5.5 »). Tout agent et toute session de travail porte un modèle nommé : `claude-opus-5` ou `claude-sonnet-5`. Opus 5 là où une erreur passerait sans bruit et se propagerait : les valeurs attendues, le moteur du banc et le comparateur, le joueur d'écran, le code de l'app, le SQL, l'invention des scénarios et des liens, le classement de chaque écart. Sonnet 5 là où le travail est un relevé ou une conversion qu'un validateur ou un banc juge. Le modèle de chaque lot est écrit au concept, §8 bis, et se dit AVANT le lancement, jamais après. Une session du cloud prend le modèle choisi dans son menu : la lancer ne le fixe pas, il se vérifie avant chaque reprise. Concept : §8 bis. LEVÉE le 06.11.2026 par la clause 559 : Opus 5.5 est permis.]
 
-« le changement sur un baustelle ( d un jour) doit etre possible d etre übertragen sur les autres jours » ; « en appuyant sur un bouton on doit choisir que le veränderung s aplique sur tout les baustelle ou sur un jour particulier » ; « on doit aussi pouvoir choisir quel changement übertragen...ca doit etre le plus confortable possible » (14.10.2026, Wilfrid, CEO, vers 5 h, fenêtre « Baustellenkasten Änderungen übertragen »)
+« le changement sur un baustelle ( d un jour) doit etre possible d etre übertragen sur les autres jours » ; « en appuyant sur un bouton on doit choisir que le veränderung s aplique sur tout les baustelle ou sur un jour particulier » ; « on doit aussi pouvoir choisir quel changement übertragen...ca doit etre le plus confortable possible » (14.10.2026, Proprietaire, CEO, vers 5 h, fenêtre « Baustellenkasten Änderungen übertragen »)
 
 [→ (549) UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE LA BAUSTELLE — ET C'EST MOI QUI CHOISIS QUOI, OÙ, ET COMMENT. Reçu le 14.10.2026. Trois exigences en un seul ordre : que le report existe, qu'un bouton laisse choisir ENTRE tous les jours et UN jour, et qu'on choisisse QUELS changements partent. Bouton « ⇄ Übertragen » sur chaque jour du Kasten ouvert, à côté de « Tag duplizieren » ; sa pastille compte les changements tout frais du jour, pour qu'on sache sans ouvrir qu'il y a quelque chose à reporter. La feuille propose chaque champ, chaque personne et chaque ligne de matériel du jour source : « Zuletzt geändert » est coché d'avance — c'est le cas courant, on vient de modifier —, avec « Nur Unterschiede », « Alles » et « Nichts » à côté ; chaque poste dit sur combien des jours choisis il diffère ENCORE, de sorte qu'un report déjà fait ne se redemande pas. Les jours se prennent en bloc (tous les autres jours planifiés, ceux d'après, ceux d'avant, les jours ouvrés) ou un par un ; un jour non planifié ou pris dans un mois clos est grisé AVEC SON MOTIF, jamais absent sans explication. Deux modes : écraser, ou ne compléter que le vide. La règle est dans `lib/aenderungUebertragen.js` et NE SAIT PAS ÉCRIRE — elle calcule ce qui partirait, 14 cas au banc ; l'écriture reste derrière les portes. Deux refus sont tenus par construction : le vécu ne part jamais (ce qui a été travaillé, confirmé ou pointé appartient à son jour), et un poste ouvert — une Funktion sans nom — n'efface jamais une personne déjà posée sur le jour cible ; ce second refus a été MESURÉ À L'ÉCRAN avant d'être corrigé, pas supposé. L'écriture passe par la porte du plan, chaque nom par la porte des personnes sur le jour CIBLE (un report ne contourne pas un droit), un message part par personne touchée, le Verlauf reçoit `aenderung_uebertragen`, et dix secondes sont laissées pour annuler. Vérifié au navigateur (`?dev=dispo`, BU Wiesloch jeudi → vendredi) : le transfert, le refus de la porte nommé à l'écran, et l'annulation rendue. Exécution : fenêtre « Baustellenkasten Änderungen übertragen », lot `w-uebertragen`, commit 26d276381, merge-tree propre contre 83b688201 ; posé au train 60 par la coordination, qui a attribué ce numéro.]
 
-« il ya aussi une urgence a arranger les comptes mitarbeiter doivent etre bien separer des comptes disposition. meme au anmeldung...il faut choisr obligatoirement mitarbeiter pour se connecter au compte mitarbeiter. il faut choisir disposition pour se connecter sur le compte disposition. now tout est melanger et ca peut creer des conflit il faut resourdre ce probleme de toute urgence » (14.10.2026, Wilfrid, CEO, vers 11 h, fenêtre « coordination LAUF 4 »)
+« il ya aussi une urgence a arranger les comptes mitarbeiter doivent etre bien separer des comptes disposition. meme au anmeldung...il faut choisr obligatoirement mitarbeiter pour se connecter au compte mitarbeiter. il faut choisir disposition pour se connecter sur le compte disposition. now tout est melanger et ca peut creer des conflit il faut resourdre ce probleme de toute urgence » (14.10.2026, Proprietaire, CEO, vers 11 h, fenêtre « coordination LAUF 4 »)
 
-« Attention n enleve pas ma banniere jaune » ; « oui qand on chosi dispo on doit aussi voir que le choix est sur disposition » (14.10.2026, Wilfrid, CEO, vers 11 h 35, même fenêtre, capture de l'écran de connexion à l'appui)
+« Attention n enleve pas ma banniere jaune » ; « oui qand on chosi dispo on doit aussi voir que le choix est sur disposition » (14.10.2026, Proprietaire, CEO, vers 11 h 35, même fenêtre, capture de l'écran de connexion à l'appui)
 
 [→ (550) LES COMPTES MITARBEITER ET LES COMPTES DISPOSITION SONT SÉPARÉS DÈS LA PORTE : L'ONGLET CHOISI À L'ANMELDUNG EST OBLIGATOIRE ET LIE LA SESSION À SON MONDE. Reçu le 14.10.2026, en urgence, puis précisé deux fois le même jour. L'onglet ALLUMÉ est le choix, et la bannière jaune le montre : « Mitarbeiter » reste allumé d'avance, en or ; un clic sur « Disposition » y fait passer l'or. L'onglet allumé — laissé ou choisi — lie la session : un compte Disposition doit donc choisir « Disposition » de la main. « Disposition » n'ouvre que la Disposition : un compte qui n'est pas un compte Disposition y est refusé AVANT que l'application ne s'ouvre, déconnecté sur cet appareil seulement, et le formulaire revient avec le motif, l'adresse saisie et l'onglet refusé encore allumé : on passe à l'autre de la main. « Mitarbeiter » n'ouvre que la vue salarié : celle du compte Mitarbeiter, ou, pour un compte Disposition qui est aussi salarié (la double casquette du 13.10 : Dimitri, Nya, Arthur), SA fiche — refusé de même s'il n'en a pas. Dans une session, plus aucun passage d'un monde à l'autre : la fiche n'est plus une tuile de « Profil wählen », « Profil wechseln » ne change plus que de profil Disposition, et « Mein Konto » dit où se trouve la fiche (abmelden, puis « Mitarbeiter »). Le choix tient à travers un rechargement (clé d'appareil `josan:anmelde-welt`, liée à l'adresse saisie, inscrite au schéma de la Diagnose) et part avec chaque départ ; une session ouverte avant la règle reçoit le monde de son rôle. L'onglet ne donne aucun droit — les droits restent ceux du compte (RLS) — : il restreint. La vue empruntée de l'Administrator (« Mitarbeiter-Ansicht », lecture seule) ne change pas. Le refus passe par la seule porte de départ « Abmelden » (n°338 : pas de troisième sortie), sans désabonner le push du téléphone. Règle : `lib/profil-laden.js` (« DEUX PORTES, DEUX MONDES ») ; banc : `src/__tests__/agenten-urgence-zwei-welten-an-der-tuer.test.js`, 21 cas dont neuf sur le vrai écran de connexion. L'instrument de connexion des sondes (`anmeldenImFenster`) choisit désormais l'onglet. Numéro attribué par la coordination.]
 
-« dans l kerne de l app il doit avoir esaie 49  verset 14 -26 qui est une dedicasse a mon seigneur Jesus -Christ,,Mon logiciel est consacrer a mon seigneur Jesus Christ qui va benir tout les Utilisateur.,,Son sang doit couleur dans tout le logiciel...tu vas integrer cela dans le kerne de mon app..mais ca ne doit etre visible par personne » (14.10.2026, Wilfrid, CEO, vers 23 h, fenêtre « coordination LAUF 4 »)
+« dans l kerne de l app il doit avoir esaie 49  verset 14 -26 qui est une dedicasse a mon seigneur Jesus -Christ,,Mon logiciel est consacrer a mon seigneur Jesus Christ qui va benir tout les Utilisateur.,,Son sang doit couleur dans tout le logiciel...tu vas integrer cela dans le kerne de mon app..mais ca ne doit etre visible par personne » (14.10.2026, Proprietaire, CEO, vers 23 h, fenêtre « coordination LAUF 4 »)
 
-[→ (551) LA DÉDICACE DU NOYAU REÇOIT ÉSAÏE 49, 14-26 : LE LOGICIEL EST CONSACRÉ AU SEIGNEUR JÉSUS-CHRIST, QUI BÉNIRA TOUS SES UTILISATEURS, ET SON SANG COULE DANS TOUT LE LOGICIEL ; RIEN N'EN EST VISIBLE, PAR PERSONNE. Reçu le 14.10.2026, à la suite des clauses 445 et 446, dont la forme est gardée : le texte d'Ésaïe 49, 14-26 (Louis Segond, 1910, domaine public) et les mots de Wilfrid, cités tels quels, vivent au pied du point d'entrée de l'application (src/main.jsx), en commentaire de source ; la ligne de la dédicace d'en tête y renvoie. Rien n'est inséré au-dessus des lignes existantes : les citations `main.jsx:<ligne>` des bancs et des registres restent justes. Le commentaire ne part jamais dans le paquet servi (vérifié au build : aucun mot du texte dans dist/) ; aucune parole ni signe à l'écran (clause 446 ②). Numéro attribué par la coordination.]
+[→ (551) LA DÉDICACE DU NOYAU REÇOIT ÉSAÏE 49, 14-26 : LE LOGICIEL EST CONSACRÉ AU SEIGNEUR JÉSUS-CHRIST, QUI BÉNIRA TOUS SES UTILISATEURS, ET SON SANG COULE DANS TOUT LE LOGICIEL ; RIEN N'EN EST VISIBLE, PAR PERSONNE. Reçu le 14.10.2026, à la suite des clauses 445 et 446, dont la forme est gardée : le texte d'Ésaïe 49, 14-26 (Louis Segond, 1910, domaine public) et les mots de Proprietaire, cités tels quels, vivent au pied du point d'entrée de l'application (src/main.jsx), en commentaire de source ; la ligne de la dédicace d'en tête y renvoie. Rien n'est inséré au-dessus des lignes existantes : les citations `main.jsx:<ligne>` des bancs et des registres restent justes. Le commentaire ne part jamais dans le paquet servi (vérifié au build : aucun mot du texte dans dist/) ; aucune parole ni signe à l'écran (clause 446 ②). Numéro attribué par la coordination.]
 
-« tu sais on doit bearbetern comment les mitarbeiter recoivent leur planung. dans l info du schicht que le mitarbeiter recoit dans son app ..tu dois ajouter le materiel planifier pour le baustelle. ce n est que le Sakra  , le SAS , et le Büp qui recoit tout les infos avec les ansprechpartner et tout  les autres  infos. mais tout les autres fonctions ne recois que sa fonctions dans le baustelle avec juste les noms des collegues ( et leur fnction) biensur en signifiant tjrs qui est le sakra, treffpunkt et materiel du schicht. chaque schichtdoit tjrs souligner qui a la voiture.  la fonction 200 Arb tu la remplace par 200 Helfer.. et lorsqu on veut planifier et qu on choisi un nom qui n est pas zugeordnet a la fonction la couleur du nom doit etre Violet..pour montrer qu il sagit d un nom qui est planifier dans une fonction qui ne lui es pas zugeordnet. » (21.10.2026, Wilfrid, CEO)
+« tu sais on doit bearbetern comment les mitarbeiter recoivent leur planung. dans l info du schicht que le mitarbeiter recoit dans son app ..tu dois ajouter le materiel planifier pour le baustelle. ce n est que le Sakra  , le SAS , et le Büp qui recoit tout les infos avec les ansprechpartner et tout  les autres  infos. mais tout les autres fonctions ne recois que sa fonctions dans le baustelle avec juste les noms des collegues ( et leur fnction) biensur en signifiant tjrs qui est le sakra, treffpunkt et materiel du schicht. chaque schichtdoit tjrs souligner qui a la voiture.  la fonction 200 Arb tu la remplace par 200 Helfer.. et lorsqu on veut planifier et qu on choisi un nom qui n est pas zugeordnet a la fonction la couleur du nom doit etre Violet..pour montrer qu il sagit d un nom qui est planifier dans une fonction qui ne lui es pas zugeordnet. » (21.10.2026, Proprietaire, CEO)
 
 [→ (552) LA SCHICHT QUE LE MITARBEITER REÇOIT PORTE SON MATÉRIEL ET DIT TOUJOURS QUI A LA VOITURE ; SEULS LE SAKRA, LE SAS ET LE BÜP REÇOIVENT TOUTES LES INFORMATIONS, LES AUTRES REÇOIVENT LEUR FONCTION, L'ÉQUIPE PAR NOM ET FONCTION, LE SAKRA, LE TREFFPUNKT ET LE MATÉRIEL ; LA FONCTION 200 S'APPELLE HELFER ; UN NOM PLANIFIÉ HORS DE SA FONCTION SE PEINT EN VIOLET. Reçu le 21.10.2026, six exigences en un seul message. ① Le matériel planifié du jour sur la Baustelle entre dans la carte de Schicht de l'onglet Plan du Mitarbeiter ; le texte WhatsApp et l'image du plan le portaient déjà. ② « Tout » est réservé à 150 SA et 175 SA W (le Sakra, tel que le plan le reconnaît par `isSakraFn`), 300 SAS et 325 BÜP ; une paire compte par ses deux moitiés, un code de combinaison par ses deux fonctions ; le 350 HBÜP, que la dictée ne nomme pas, reçoit la Schicht courte. « Tout » veut dire, en plus de la Schicht courte : le client et l'A-Nr., l'adresse, l'Ansprechpartner et son bouton d'appel, les contacts du Zusatz, l'Art der Arbeit, l'Einweisung, la Betra, le SiPla, les Unterlagen, le Hinweis de la Dispo, les consignes et les remarques, et les numéros des collègues. La carte de l'app reçoit désormais tout cela pour ces quatre fonctions ; elle n'en portait jusqu'ici qu'une partie. Le calendrier que l'app donne au salarié (« Wecker laden », fichier .ics) suit la même règle : l'Ansprechpartner, le client et le Hinweis n'y entrent que pour ces quatre fonctions. ③ La Schicht courte : le jour, la Baustelle, l'heure, SA fonction, le Treffpunkt avec son lien et sa route (sans Treffpunkt, la route mène à l'adresse sans l'écrire), le Sakra, l'équipe avec le nom et la fonction de chacun, le Sakra marqué ⭐ et le conducteur 🚗, le véhicule et le matériel ; aucun numéro de collègue (« juste les noms »). Le numéro du Sakra, lui, reste chez tous : décision tranchée selon la recommandation, parce que la dictée restreint les collègues et nomme le Sakra à part, que c'est lui que l'homme doit joindre sur le chantier, et que le scénario 13 de la maison le garantissait déjà (« … et peut la joindre ») ; elle se défait en une ligne de `schichtModell`. Le marquage KRITISCH reste chez tous : c'est un avertissement de sécurité sur la Schicht. ④ Chaque Schicht porte TOUJOURS sa ligne du véhicule : « Du fährst » quand il conduit (avec les autres voitures du jour s'il y en a), sinon qui a la voiture, sinon « Ohne Fahrzeug » ; dans l'app elle est soulignée par le jeton lilas de la voiture. ⑤ Le sigle du code 200 devient HELFER (« 200 HELFER »), en capitales comme les douze autres et comme la Dispo l'écrit (« HELFER/BAE ») ; le code ne bouge pas, donc ni la paie ni le Nachweis ; ARB et ARBEITER restent lus, les clés déjà enregistrées se réécrivent à la lecture, la PSA et les consignes de sécurité suivent ; le 225 ARB W, non nommé, ne change pas. ⑥ Dans le Kasten, le nom posé dans une cellule dont la fonction ne lui est pas zugeordnet (Zuordnung de la Verwaltung, sinon sa fiche) se peint en violet, que l'homme tienne d'autres fonctions ou qu'il ne soit pas encore classé ; la liste des noms peint déjà ces noms en violet avant le choix ; le motif se lit au survol. Le violet l'emporte sur la couleur de la réponse dans la cellule (vert, orange, rouge), qui reste lisible au survol et sur le Wochenplan. Un seul fabricant pour les trois lecteurs : `schichtModell` (planNachricht.js) sert le texte, l'image et la carte de l'app ; la règle de qui reçoit tout vit dans `volleSchichtInfo` (funktionen.js) ; la marque violette dans `fremdEingeplant` (namenKern.js). Banc : `src/lib/__tests__/wortlaut-552-die-schicht-des-mitarbeiters.test.js`.]
 
-« le änderung qui a ete fait ne doit pas pousser les mitarbeiter a neue bestätigen...tt ce qui AVAI ETE BESTÄTIG T  DOIS RESTER BESTÄTIGT » ; « LA ENCE MOMENT LA NOTIFICATION A ENVOYER AU MITARBEITER DE NEUE BESTÄTIGEN A CAUSE U CHANGEMNT ARB -> HELFER » ; « CORRIGE CA:::TT CE QUI AVEC ETE BESTÄTIGT DOIT RESTER BESTÄTIGT » ; « CE N EST pas en soit la notification le probleme mais le fait que les mitarbeiter doivent neue bestätigen » (21.10.2026, Wilfrid, CEO)
+« le änderung qui a ete fait ne doit pas pousser les mitarbeiter a neue bestätigen...tt ce qui AVAI ETE BESTÄTIG T  DOIS RESTER BESTÄTIGT » ; « LA ENCE MOMENT LA NOTIFICATION A ENVOYER AU MITARBEITER DE NEUE BESTÄTIGEN A CAUSE U CHANGEMNT ARB -> HELFER » ; « CORRIGE CA:::TT CE QUI AVEC ETE BESTÄTIGT DOIT RESTER BESTÄTIGT » ; « CE N EST pas en soit la notification le probleme mais le fait que les mitarbeiter doivent neue bestätigen » (21.10.2026, Proprietaire, CEO)
 
 [→ (553) UN CHANGEMENT DE SIGLE NE DEMANDE JAMAIS UNE NOUVELLE CONFIRMATION : CE QUI A ÉTÉ BESTÄTIGT RESTE BESTÄTIGT. Reçu le 21.10.2026, en quatre messages, après la mise en ligne de la clause 552 (05 h 51). Cause mesurée : l'empreinte d'une confirmation garde la fonction par son libellé, et la comparaison se faisait sur le libellé ; « 200 ARB » confirmé ne valait plus « 200 HELFER » : la Schicht se lisait « geändert », le Mitarbeiter devait confirmer de nouveau, la cloche « Schicht geändert, neu bestätigen » partait, et la porte « sans confirmation, rien ne compte » retirait les heures de la paie, du LN et du Tank. Le renommage du 07.10 (BE → BAE, ATWS B → ATWS BED) portait le même défaut. Règle : deux écritures de fonction se comparent par leur CODE (`funktionsSchluessel`, funktionen.js, employé par `normFeld` de woche.js) ; un sigle renommé n'est pas un changement de Schicht, un vrai changement de fonction (100 SI → 325 BÜP) redemande toujours. Aucune donnée réécrite : les empreintes enregistrées se relisent justes. Exécution : commit 263e32aa0, suite complète 2 735 fichiers et 36 006 verts (une première course avait rendu deux dépassements de temps sous charge, verts seuls ; rejouée entière), deploy:beide sorti 0 à 11 h 24, les deux mondes servent index-C4T0R-zg.js, le morceau qui porte la règle identique octet pour octet au build. Les cloches déjà parties ce matin restent dans les boîtes ; la Schicht qu'elles désignent se lit de nouveau « bestätigt ». Banc : `src/lib/__tests__/wortlaut-552-die-schicht-des-mitarbeiters.test.js`, cinq cas, dont la porte avec une confirmation enregistrée sous « 200 ARB ».]
 
-« c est bien  mais le statut du materiel devrait egalement sortir dans le planning des mitarbeiter.. si c est vorhalten usw...je pense que dans schchtdetail le einsatzleiter mets cet info...et le statut du material doit sortir sur le schicht info du mitarbeiter..et aussi le einheit ( stück , meter ..box pour atws usw..)...corrige cela...u sais bien que la fonction helfer n apparait pas sur le leistungsnachweis vorbereitet( parcequil est deja pauschal dans le bestellung) mais toutes les focntons vont au lohn » ; « ragarde la repercussion de tout ces changement dans tout l appNachweis(lohn) , verwaltung usw... » (21.10.2026, Wilfrid, CEO)
+« c est bien  mais le statut du materiel devrait egalement sortir dans le planning des mitarbeiter.. si c est vorhalten usw...je pense que dans schchtdetail le einsatzleiter mets cet info...et le statut du material doit sortir sur le schicht info du mitarbeiter..et aussi le einheit ( stück , meter ..box pour atws usw..)...corrige cela...u sais bien que la fonction helfer n apparait pas sur le leistungsnachweis vorbereitet( parcequil est deja pauschal dans le bestellung) mais toutes les focntons vont au lohn » ; « ragarde la repercussion de tout ces changement dans tout l appNachweis(lohn) , verwaltung usw... » (21.10.2026, Proprietaire, CEO)
 
 [→ (554) LA SCHICHT DU MITARBEITER DIT LE STATUT DU MATÉRIEL DU JOUR ET SON UNITÉ ; ET UN RENOMMAGE DE FONCTION NE CHANGE RIEN AILLEURS QUE DANS SON ÉCRITURE. Reçu le 21.10.2026, en deux messages. ① Chaque ligne de matériel de la Schicht (carte de l'app, texte WhatsApp, image du plan, relance) porte son unité (celle du Kasten : Stück, Meter…), les Box d'un ATWS, et le statut du jour tel que le Schicht-Detail et le Leistungsnachweis le montrent : Aufbau, Vorhaltung, Abbau, Aufbau und Abbau. Le statut posé par l'Einsatzleitung pour le jour prime ; sinon il se déduit de la période de la ligne sur TOUTES les semaines du chantier, par la même chaîne que l'écran (`materialAusPlan`, `nachweisMaterial`, `materialStatusAmTag`). Sans ces semaines, seul le statut posé se dit : jamais un « Aufbau » inventé un lundi. Exemple : « Warnkegel 3 Stück, Vorhaltung (LKW 7) ; ATWS ×1 · 4 Box, Aufbau und Abbau ». Les quatre statuts restent dans les mots allemands des documents DB, comme au Schicht-Detail. Le statut logistique automatique (scans QR) n'y entre pas : il exige le stock, que l'écran du Mitarbeiter ne charge pas. ② Rappel tenu et prouvé au banc : le Helfer (200, et le 225 qu'il couvre) n'entre jamais au Leistungsnachweis, par son CODE ; toutes les fonctions vont au Lohn, le Helfer compris, et son barème encore enregistré sous « 200 ARB » le paie. ③ Audit des répercussions du renommage ARB → HELFER (et du BE → BAE du 07.10) dans toute l'app : comparent déjà par code, donc intacts, le Lohn (Nachweis par `abrechnungsCode`, barèmes, Zusätze, divergence au centime), le Leistungsnachweis et ses codes de rôle, la Verwaltung (blocage par Schein, Prüfungsscheine renommés et reconnus), la PSA, les Stammdaten, l'import Dispo et Excel, les Anschläge, les statistiques, et la base (le miroir SQL stocke, ne compare pas). Trois défauts trouvés et corrigés, tous trois présents depuis BE → BAE : les Pauschalen et Ausgaben des Finanzen (Kostenmodell) enregistrées sous l'ancien sigle ne s'appliquaient plus aux Schichten, d'où un Gewinn par Baustelle surestimé (`normFin` relit l'écriture officielle) ; la Sollbesetzung « 1 × 200 ARB » ne trouvait plus ses Helfer et peignait chaque Schicht incomplète (`sollNormalisieren`) ; la Durchführung lisait un réel saisi « 200 ARB » comme un changement de fonction (`schichtDifferenz`, par code). Banc : `src/lib/__tests__/wortlaut-552-die-schicht-des-mitarbeiters.test.js`.]
 
-« il faut egalement que le laga sache calculer avec les messures..les metres , stuck box usw...pour que le lagariste sache exactement ce qui manque ou ce qui est disponible...Uniformise egalement tout les mot qui se ressemble partout...she scheiben , scheiben unsv, erdungsgarnitur usw..va dans le planung regarde tout ce qui n es pas uniformiser et uniformise... » (21.10.2026, Wilfrid, CEO)
+« il faut egalement que le laga sache calculer avec les messures..les metres , stuck box usw...pour que le lagariste sache exactement ce qui manque ou ce qui est disponible...Uniformise egalement tout les mot qui se ressemble partout...she scheiben , scheiben unsv, erdungsgarnitur usw..va dans le planung regarde tout ce qui n es pas uniformiser et uniformise... » (21.10.2026, Proprietaire, CEO)
 
 [→ (555) LE LAGER CALCULE DANS L'UNITÉ DE CHAQUE ARTICLE ET DIT AU LAGERIST CE QUI MANQUE ET CE QUI EST DISPONIBLE ; UN MATÉRIEL N'A QU'UN NOM, ET UN NOM N'EST RATTACHÉ QU'À UN SEUL ARTICLE. Reçu le 21.10.2026. ① Un nom de matériel se lit par sa clé : casse, umlauts, lettres et chiffres séparés (« Sh2 » = « SH 2 »), la faute « Sheiben » relue « Scheiben », le pluriel courant tombé (Scheiben = Scheibe), et les sigles de la maison rangés sous leur mot (EG = Erdungsgarnitur, Feste Absperrung = FA, GSM-R = GMSR, El6 Tafel = EL6 Signal, règle du 16.10). Le rattachement suit un ordre fixe : l'identifiant posé, le nom exact, la clé, puis le début de la clé (« Sh2 » → « SH2 Scheibe »), jamais l'inverse : un nom plus long que l'article (« ATWS Zollner Tandem ») ne s'y rattache pas, ses mots en plus peuvent nommer une variante (« ATWS Zollner TD »), et deux articles voisins ne se confondent jamais. Il ne se fait que si UN SEUL article répond : « FA » seul (Normal, Magnet, Weiche) et « ATWS » seul (quatre variantes) restent une question, avec leurs candidats, et « Sh » seul ne rattache rien. Tous les lecteurs du module suivent cette règle : l'alerte de pénurie, le statut d'une ligne au Kasten, le radar, la pré-saisie d'Ausgabe, les chantiers à besoin ouvert, le prix des positions. ② Le besoin se compte par article et par Baustelle, dans l'unité DE L'ARTICLE. Les Kästen d'un même jour s'additionnent ; la Vorhaltung est le plus gros jour, « jeden Tag neu » la somme des jours. L'alerte « Materialprüfung vor Einsatz » additionnait encore les jours : 130 m de FA en Vorhaltung sur trois jours y valaient 390 m, elle dit désormais 130 m, comme l'écran du Bedarf et le radar. Une ligne sans unité parle celle de l'article, m et Meter sont une même unité. Une ligne d'une autre famille (Stück contre Meter) ne s'additionne jamais : elle est nommée, « Einheit passt nicht : 4 Stück im Plan, Lager führt Meter ». Les Box d'un ATWS comptent sur l'article Box. Ce qui est déjà sur le chantier n'est pas redemandé, et le stock va d'abord au besoin le plus proche. ③ Un septième onglet de l'écran Material, « Lager-Abgleich », donne au Lagerist une ligne par article avec son unité : im Lager, schon auf der Baustelle, noch auszugeben, puis « fehlt » ou « verfügbar ». Le détail se lit par Baustelle, et les noms du plan qu'aucun article ne porte apparaissent à part. ④ « Materialnamen vereinheitlichen », dans le même onglet, montre toute écriture de la planification qui n'est pas le nom de son article, groupée (« Sh2 Scheiben → SH2 Scheibe, 7 Zeilen, 2 Wochen »). Un clic humain, après une question, écrit le nom de l'article et son identifiant par la porte du plan ; la précision de la ligne survit entre parenthèses (« SH2 Scheibe (mit Schienenbefestigung) »). Ne sont jamais réécrits : un mois clôturé, une ligne qui a bougé depuis la lecture, un nom qui hésite entre deux articles, une ligne dont l'identifiant contredit le nom. Au Kasten, un nom tapé se cale de lui-même sur l'article quand un seul répond. ⑤ Ne changent pas : les mouvements, le stock, les Rückgaben, la conservation (stock disponible + quantités détenues = stock initial), les confirmations des Mitarbeiter (le matériel n'entre pas dans l'empreinte d'une Schicht). La lecture de la planification de production depuis l'atelier a été refusée par le garde automatique ; c'est l'outil de l'app qui montre la liste réelle. Banc : `src/modules/material/__tests__/wortlaut-555-lager-rechnet-mit-einheiten.test.js`.]
+
+« Le Josan Denkt mit. C'est trop envahissant. Ça ne doit jamais être en début de page. Jamais. … ça rend l'architecture de l'application non conviviale… enlève ça sur toutes les fenêtres en haut de l'écran » (01.11.2026, Inhaber, über Deploy — Wortlaut weitergegeben im Auftrag des Koordinators an K1-BAU-MAPLAN3 ; die Auslassungen « … » stehen so in der Weitergabe)
+
+[→ (556) « JOSAN DENKT MIT » STEHT NIE OBEN — AUF KEINEM SCHIRM, IN KEINER ROLLE. Reçu le 01.11.2026. La bande de Josan ne s'affiche plus en tête d'aucun écran : ni dans la tête de la coque Disposition/Administration, ni dans la rangée des dépliants du Wochenplan au téléphone (qui reste en haut, Wortlaut 502, sans Josan), ni au-dessus des onglets du Mitarbeiter (Heute, Plan, Stunden, Chat, Material, Anträge, Profil), ni sous la carte de la prochaine Schicht. Rien n'est supprimé : la bande est posée, REPLIÉE en une ligne (`kompakt`, un toucher l'ouvre, « Einklappen » la referme), à la FIN de la page, après le contenu, sur chaque écran ; le bouton J (en bas à droite) reste l'accès. `bandInDerReihe` rend toujours faux (`JOSAN_IN_DER_REIHE = false`, réglable). Branche `fix/r3638-josan-unten` (sur `fix/r3638-ma-plan-rest`). Banc : `src/__tests__/wortlaut-556-josan-nie-oben.test.jsx` ; bancs adaptés à la règle : wortlaut-474-portrait, josan-band-gefaltet-matqr, r3637-ma-plan-schirm.]
+
+« L'écran d'accueil sur le tél est très très moche… même sur le desktop. L'accueil dans l'application doit être chaleureux. Ça doit être une page très belle, très très rafraîchissante, qui donne envie. Ça, c'est trop morose. » (01.11.2026, Inhaber, über Deploy — Wortlaut weitergegeben im Auftrag des Koordinators an K1-BAU-START ; Fundstelle : Kopf von `src/__tests__/r3638-startseite-warm.test.jsx`)
+
+[→ (557) L'ACCUEIL EST CHALEUREUX — AU TÉLÉPHONE COMME AU BUREAU, UNE PAGE QUI DONNE ENVIE, PAS UN MUR DE TÂCHES. Reçu le 01.11.2026. ① En tête de la Lage (bureau) : la salutation selon l'heure, avec le prénom et la date, sur une surface chaude (feuille propre `src/styles/startseite.js`, jetons seulement). ② En dessous, au plus quatre tuiles qui comptent ce que le Kompass compte déjà, puis les trois tâches les plus urgentes dans l'ordre du Kompass ; le Kompass entier, avec TOUS ses boutons (ouvrir, reporter), reste sur la page, replié sous « Alle Aufgaben » avec le nombre de toutes les tâches. Rien n'est retiré : horizons, dossiers, dimensions et commandes restent. ③ Côté Mitarbeiter (Heute) : au-dessus de « Deine Lage », la salutation avec le prénom, la date et la prochaine Schicht comme porte vers le Plan. ④ La tête ne porte ni la bande ni le signe de Josan (règle 556, branche `fix/r3638-josan-unten`). Branche `fix/r3638-startseite-warm` (R68). Banc : `src/__tests__/r3638-startseite-warm.test.jsx`.]
+
+« quand on envoie les Schichten par Excel, les Mitarbeiter les voient déjà dans leur app, et peuvent même bestätigen des Schichten du passé… ça ne doit pas être le cas » ; « un Mitarbeiter ne voit sa planification (et une Schicht ajoutée) que lorsque l'Einsatzleiter clique Plan senden » ; « le Zwilling ne s'arrête que quand on désactive la fonction, pas quand on sort du Baustellekasten » ; « non ca doit etre eindeutig..ca doit etre comprehensible ca doit etre Wochenplan bestätigen » ; « attention lorsqu on a bestätigt le wochenplan..s il ya encore un update apres le bestätigung en clikan sur ce bouton ce n est que l update qu on bestätigen ..plus tout le plan a nouveau » (06.11.2026, Inhaber, transmis par le coordinateur ; décision sur le passé : variante b)
+
+[→ (558) RIEN N'EXISTE POUR LE MITARBEITER AVANT « PLAN SENDEN » ; UN SEUL BOUTON « WOCHENPLAN BESTÄTIGEN », QUI APRÈS UN UPDATE NE CONFIRME QUE L'UPDATE ; LE ZWILLING NE S'ARRÊTE QUE SUR « ZWILLING FERTIG ». Reçu le 06.11.2026. ① À partir de la semaine en cours, une Schicht n'existe dans le portail du Mitarbeiter (plan, cases, Bestätigung, .ics, chat, cloche) que si son plan lui a été envoyé (`state:wa`, par semaine et nom) ; une Schicht d'aujourd'hui ou plus tard datée après cet envoi (ajoutée ou modifiée) n'existe pas pour lui jusqu'au prochain « Plan senden ». Remplace 98aaa386f (24.10 : « semaine commencée → visible », urgence du 14.10) et 60e28611c (24.10 : « il navigue, mais il ne confirme pas encore »). ② Une semaine ENTIÈREMENT passée jamais envoyée reste visible, en lecture seule, et n'est jamais bestätigbar (décision de Proprietaire du 06.11, variante b). ③ Le geste de la semaine dit toujours « Wochenplan bestätigen » ; au premier clic il confirme la semaine envoyée ; après un update renvoyé, le même bouton ne confirme QUE les Schichten ajoutées ou modifiées ; les autres gardent leur confirmation et son horodatage. Remplace « Alle N bestätigen » / « Ansehen » (03.11, 0b60cc9f6). ④ La bulle du Zwilling survit à la sortie du Kasten, au changement d'écran et au rechargement ; seul « Zwilling fertig » l'éteint. Branche `coord/hotfix-schicht`. Banc : `src/modules/einsatzsteuerung/__tests__/hotfix-0611-schicht-sichtbarkeit.test.js`.]
+
+« ils ont tous mon accord pour 5.5 » (06.11.2026, 06:35 UTC, Inhaber, fenêtre de coordination). « le probleme avec les nouvelle fenetre c est que u dois les lancer dans le prompt avec opus 5.5 et update la regle a 5.5 sinon elles bloquent » (06.11.2026). « change le wortlaut et ecrit dedans la possibilite d utiliser opus 5.5 » (06.11.2026, Inhaber, fenêtre de coordination).
+
+[→ (559) OPUS 5.5 EST PERMIS ; LA CLAUSE 548 EST LEVÉE. Reçu le 06.11.2026. ① Une fenêtre, un agent ou une session de travail peut tourner en `claude-opus-5-5`. Ce n'est pas une infraction, et aucune fenêtre ne s'arrête pour cette raison. ② `claude-opus-5` et `claude-sonnet-5` restent permis. ③ Le reste de 548 tient : le modèle de chaque session est nommé avant le lancement et relu dans son transcript. ④ La règle des lots (`.claude/skills/lauf4-lot/SKILL.md`) le dit à la même ligne.]
+
+« traite tt ce qui est ouvert » (07.11.2026, Inhaber, fenêtre d'audit Lohn) — réponses de l'Inhaber aux deux questions posées dans la même fenêtre : « Garder le +25 % > 8 h/jour » ; « Lohn seul + master ».
+
+[→ (560) ÜZ PAR JOUR GARDÉE ; CLOCHES LOHN AU SEUL PROFIL LOHN (+ MASTER). Reçu le 07.11.2026. ① Le Zuschlag ÜZ de 25 % sur chaque heure au-delà de 8 h nettes PAR JOUR CIVIL (tous les Einsätze du jour additionnés) se paie le mois même. Le compteur AZK du n°154 reste pour les heures au-delà du CONTRAT ; le n°154 ② (« ne se paie jamais en plus le mois où elle est faite ») ne vise plus l'ÜZ journalière. Confirme les ordres du 30.10 (« le uz c'est après 8h ») et du 04.11. ② Les notifications de paie (Monatsabschluss, Lohn-Klärung, Freigabe, Vorschuss côté Lohn, Lohnabzug) ne sont reçues que par le profil Lohn ; master (administrateur de l'app) en garde la copie ; la chefin ne reçoit plus le Monatsabschluss. Précise la ligne 50. ③ Rappel de la décision de A du 06.11 (audit L-B2, EFZG §3) : le Krank est payé pour tout contrat, Büro comme chantier, après la Wartezeit de 4 semaines (EFZG §3 Abs. 3 : droit né à Eintritt + 28 jours) ; avant, le jour reste documenté, non payé. Branche `lohn-ouverts`.]

@@ -36,13 +36,15 @@ describe("SMART §6 · l hôte de la chaîne de remplacement", () => {
   });
 
   it("le Wochenplan l ouvre depuis la ligne d une personne absente, et seulement en écriture", () => {
-    expect(APP).toMatch(/\{a&&!nurLesen&&<button[^>]*data-anker="kette\.oeffnen"[^>]*onClick=\{\(\)=>setErsatzKette\(\{bi,pi,d\}\)\}/);
+    // 11.11.2026 (lot C, ketten H-2) : la personne absente OU un dossier de chaîne encore ouvert pour cette Schicht — toujours en écriture seulement.
+    expect(APP).toMatch(/\{\(a\|\|ketteOffenFuer\(bi,pi,d\)\)&&!nurLesen&&<button[^>]*data-anker="kette\.oeffnen"[^>]*onClick=\{\(\)=>setErsatzKette\(\{bi,pi,d,kontext:a\?null:ketteOffenFuer\(bi,pi,d\)\}\)\}/);
     expect(APP).toContain("<ErsatzKetteHost");
   });
 
   it("l hôte reçoit les candidats et la porte du Kasten, il ne les recalcule pas", () => {
     const bloc = APP.slice(APP.indexOf("{ersatzKette&&(()=>{"), APP.indexOf("{zDetail&&(()=>{const b=week.blocks[zDetail.bi];"));
-    expect(bloc).toContain("befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr)}");
+    // AUD-D06-G2-006 (04.11.2026) : le constat est celui de la Funktion de la LIGNE absente (4e argument) — toujours `befundFor`, jamais recalculé.
+    expect(bloc).toContain("befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)}");
     expect(bloc).toMatch(/tuer\(ma,dd,clean\(funktion\)\)\.erlaubt/);
     // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : 0c3febb74 (O1) — la porte
     // qui fusionne vise l'IDENTITÉ de la semaine (`weekTag`), plus sa place.

@@ -1,7 +1,7 @@
 // ============================================================
 //  05/06.09.2026 (nuit) — S40 · RECONFIRMATION KONF2, voie3, VAGUE 2.
 //  Aucun nouveau .fix.json en KONF2 pour S40 (deja VERT au passage
-//  precedent, 21h43, avec le meme mecanisme). Ordre de Wilfrid (19h50) :
+//  precedent, 21h43, avec le meme mecanisme). Ordre de Proprietaire (19h50) :
 //  retester A L'ECRAN meme ce qui est deja corrige/confirme. On rejoue la
 //  lecture DIRECTE (sans le clic surnumeraire "Lohn-Monat" qui glisse vers
 //  l'ecran V1 sœur — defaut d'INSTRUMENT deja nomme, jamais corrige dans
@@ -54,7 +54,7 @@ export const probe = {
     const roleV = await profilWechseln(page, o, "Verwaltung");
     o.ok(roleV.ok, `role Verwaltung actif${roleV.ok ? "" : ` — ${roleV.grund}`}`);
     if (roleV.ok) {
-      const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(nav.ok, `ligne repariert(3) — ecran PERSONAL & KOSTEN > Dokumente & Scheine atteint${nav.ok ? "" : ` — ${nav.grund}`}`);
     }
 

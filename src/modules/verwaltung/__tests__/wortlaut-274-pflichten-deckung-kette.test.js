@@ -18,7 +18,7 @@
 //  CE QU'IL NE PROUVE PAS. Un banc n'est pas un navigateur : aucun clic, aucun
 //  pixel. La preuve d'écran de la ligne « Deckung » reste due.
 //
-//  LES FIXTURES SONT INVENTÉES : « P-S1 », « Bahnarzt Beispiel »,
+//  LES FIXTURES SONT INVENTÉES : « P-S1 », « G25-Untersuchung Beispiel » (restes 2 A, 10.11.2026 : un Pflicht NON exempté — l'homme du décor est sans fonction, donc lu Helfer),
 //  « Anna Muster ». Aucune donnée réelle n'entre ici.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
@@ -68,7 +68,7 @@ const unique = (D) => {
 describe("CHAÎNE · Wortlaut 274 — la couverture suit les vraies portes", () => {
   it("① un type Pflicht sans aucune pièce : l'obligation EXISTE avant toute réception (§4)", async () => {
     const t = await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-S1-Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true });
+      name: "P-S1-G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true });
     const { r, D } = await lire();
     expect(r.gemessen).toBe(true);
     expect(r.pflichten).toHaveLength(1);
@@ -81,7 +81,7 @@ describe("CHAÎNE · Wortlaut 274 — la couverture suit les vraies portes", () 
 
   it("② la pièce déposée par la vraie porte est « À vérifier », PAS « Couvert »", async () => {
     await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-S1-Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true });
+      name: "P-S1-G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true });
     const typ = (await verwaltungRepository.uebersicht()).dokumentTypen[0];
     const d = await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: MA_ID, typId: typ.id, ablaufAm: "2027-06-30" });
@@ -94,7 +94,7 @@ describe("CHAÎNE · Wortlaut 274 — la couverture suit les vraies portes", () 
 
   it("③ le contrôle par la vraie porte fait passer la MÊME obligation à « Couvert » (§15 critère 8)", async () => {
     await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-S1-Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true });
+      name: "P-S1-G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true });
     const typ = (await verwaltungRepository.uebersicht()).dokumentTypen[0];
     const d = await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: MA_ID, typId: typ.id, ablaufAm: "2027-06-30" });
@@ -119,7 +119,7 @@ describe("CHAÎNE · Wortlaut 274 — la couverture suit les vraies portes", () 
 
   it("④ « ungültig » par la vraie porte rend « Refusé ou en conflit », avec son motif exigé", async () => {
     await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-S1-Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true });
+      name: "P-S1-G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true });
     const typ = (await verwaltungRepository.uebersicht()).dokumentTypen[0];
     const d = await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: MA_ID, typId: typ.id, ablaufAm: "2027-06-30",
@@ -139,7 +139,7 @@ describe("CHAÎNE · Wortlaut 274 — la couverture suit les vraies portes", () 
 
   it("⑤ une pièce retirée par la vraie porte ne couvre plus, et l'archive ne la ressuscite pas", async () => {
     await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-S1-Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true });
+      name: "P-S1-G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true });
     const typ = (await verwaltungRepository.uebersicht()).dokumentTypen[0];
     const d = await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: MA_ID, typId: typ.id, ablaufAm: "2027-06-30",
@@ -155,7 +155,7 @@ describe("CHAÎNE · Wortlaut 274 — la couverture suit les vraies portes", () 
 
   it("⑥ le registre et `maPlanbar` ne se contredisent PAS : ils répondent à deux dates", async () => {
     await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-S1-Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true });
+      name: "P-S1-G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true });
     const typ = (await verwaltungRepository.uebersicht()).dokumentTypen[0];
     await verwaltungRepository.dokumentSpeichern({
       mitarbeiterId: MA_ID, typId: typ.id, ablaufAm: "2026-10-11",
@@ -178,7 +178,7 @@ describe("CHAÎNE · Wortlaut 274 — la couverture suit les vraies portes", () 
 
   it("⑦ le manque entre dans la file EXISTANTE, et n'ouvre aucune seconde file", async () => {
     await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-S1-Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true });
+      name: "P-S1-G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true });
     const futur = await lire({ von: "2026-10-12", bis: "2026-10-16" });
     const q = pflichtenQuellen(futur.D, { jetzt: JETZT });
     expect(q.pflichtVorEinsatz).toHaveLength(1);
@@ -200,7 +200,7 @@ describe("CHAÎNE · Wortlaut 274 — la couverture suit les vraies portes", () 
 
   it("⑧ le régime strict des réglages change la SPERRWIRKUNG, et le registre le lit", async () => {
     await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-S1-Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true });
+      name: "P-S1-G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true });
     const u = await verwaltungRepository.uebersicht();
     const commun = { objekt: PERSON, jetzt: JETZT };
     // Régime par défaut : une pièce JAMAIS déposée ne bloque pas.
@@ -222,7 +222,7 @@ describe("CHAÎNE · Wortlaut 274 — la couverture suit les vraies portes", () 
 
   it("⑨ une lecture du magasin qui n'a PAS eu lieu ne produit aucun manque", async () => {
     await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-S1-Bahnarzt Beispiel", kategorie: "medizinisch", pflicht: true });
+      name: "P-S1-G25-Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true });
     const { r } = await lire();
     // L'appelant déclare qu'il n'a pas pu chercher : « Non évalué », jamais
     // « Manquant ». C'est la phrase du §5, mesurée sur un vrai monde.

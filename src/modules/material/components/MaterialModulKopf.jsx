@@ -1,0 +1,67 @@
+// ============================================================
+//  03.11.2026 · Der Kopf des Moduls Material und seine vier Bereiche
+//  (matBereiche.js). Liest nur, was MaterialView schon gerechnet hat.
+// ============================================================
+import { tt } from "../../../i18n.js";
+import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
+import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx";
+import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js";
+import { MAT_BEREICHE, MAT_REITER_LABEL, rueckgabenInPruefung, artikelUnterMindest } from "../matBereiche.js";
+import { useMemo } from "react";
+import { DAYS_S } from "../../../lib/dates.js";
+// 09.11.2026 · SUCHE-MODULE L2b : la recherche du module, sous ses Bereiche (positions de la semaine, Artikel).
+import SucheKopf from "../../suche/SucheKopf.jsx";
+import MaterialWocheRecap from "./MaterialWocheRecap.jsx";   // 11.11 HOTFIX-FLOTTE point 4
+import MaterialPostfach from "./MaterialPostfach.jsx";   // BA-05 E-02
+import { zuSchirm } from "../../suche/ziel.js";
+import { materialSuchQuellen } from "../sucheQuellen.js";
+import { mieteHeute } from "../miete.js";
+import { mieteEndeLeser, mieteKennzahlenVoll } from "../mieteEnde.js";   // 11.11 · décision Mietmaterial (ii)/(iii) : le même leser que l'onglet
+// Das Mietmaterial-Schirm reist im Stück dieses Kopfs (App.jsx lädt ihn von hier) : kein eigenes Asset, die Grenze MAX_ASSETS (public/sw.js) bleibt.
+export { default as MaterialMiete } from "./MaterialMiete.jsx";   // 10.11.2026 · Mietmaterial : les retours dus comptent sur la carte du Bereich
+
+export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [], total = 0, wocheText = "", week = null, weeks = [], stammdaten = null, drole = "" }) {
+  const suchQuellen = useMemo(() => materialSuchQuellen({ week, inventar: mat.inventar, label: { tag: (i) => tt(DAYS_S[i] || "") },
+    oeffnen: (ziel, k) => { setSeg(ziel); zuSchirm("material", k, { aktuelleView: "material" }); } }), [week, mat.inventar, setSeg]);
+  const pruef = rueckgabenInPruefung(mat.rueckgaben);
+  const knapp = (engpass || []).length;
+  const unterMindest = artikelUnterMindest(mat.inventar, mat.bewegungen);   // BA-05 · C4 : le disponible, comme le tableau (lagerInventar(…, { bewegungen }))
+  const artikel = (mat.inventar || []).length;
+  // relecture C7 : le même juge que l'onglet (MaterialMiete) — « Baustelle beendet » compte aussi dans l'en-tête.
+  const mieteHeuteTag = mieteHeute();
+  const mieteEnde = useMemo(() => mieteEndeLeser(weeks, stammdaten, mieteHeuteTag), [weeks, stammdaten, mieteHeuteTag]);
+  const mieteFaellig = mieteKennzahlenVoll(mat.miete || [], mieteHeuteTag, mieteEnde).faellig;
+  const satz = [`${total} ${tt("Positionen")}`, knapp ? `${knapp} ${tt("Engpässe")}` : "", pruef ? `${pruef} ${tt(pruef === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "",
+    `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");
+  return (<>
+    <ModulKopf anker="material" ueber={`${tt("Material")}${wocheText ? ` · ${wocheText}` : ""}`} titel="Material" satz={satz}
+      kennzahl={{ wert: total, label: "Positionen" }}
+      aktionen={[
+        pruef > 0 && { text: `${pruef} ${tt(pruef === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setSeg("ar"), anker: "material.kopf-rueckgaben" },
+        knapp > 0 && { text: `${knapp} ${tt("Engpässe ansehen")}`, onClick: () => setSeg("woche"), art: pruef > 0 ? "ghost" : "dark", anker: "material.kopf-engpass" },
+        mieteFaellig > 0 && { text: `${mieteFaellig} ${tt(mieteFaellig === 1 ? "Mietrückgabe fällig" : "Mietrückgaben fällig")} →`, onClick: () => setSeg("miete"), art: "ghost", anker: "material.kopf-miete" },
+        { text: tt("QR-Verfolgung"), onClick: () => setSeg("verfolgung"), art: "ghost", anker: "material.kopf-qr" },
+      ]} />
+    <ModulBereiche anker="material" bereiche={MAT_BEREICHE} aktiv={bereichVonSeg(MAT_BEREICHE, seg, "planung")} onWahl={setSeg}
+      reiterLabel={MAT_REITER_LABEL} zahlen={{ planung: knapp + pruef, lager: unterMindest, miete: mieteFaellig }} />
+    <SucheKopf modulId="material" quellen={suchQuellen} views={["material"]} view="material" label={tt("Material durchsuchen")}
+      platzhalter={tt("Material, Baustelle, Standort oder Artikel suchen")} kurz={tt("Material durchsuchen")} />
+    {/* 11.11.2026 · HOTFIX-FLOTTE point 4 — LE RÉCAPITULATIF DE LA SEMAINE.
+        OU IL VIT, ET POURQUOI LÀ. Il mériterait son propre Reiter, mais un
+        Reiter neuf demande DEUX lignes hors de mes jetons : le bouton du
+        bandeau dans `src/legacy/App.jsx` (tenu par A.hotfix-bureau) et la
+        règle de masque `.mat-mod[data-mat-seg="…"]` de la feuille — le banc
+        `material-bereiche.test.js` exige les deux. Les lignes exactes sont
+        parties en FAUTE à A ; dès qu'elles sont posées, ce bloc se déplace
+        sous `seg === "wochenrecap"` et perd son pli.
+        En attendant il s'ouvre sur « Lage & Analyse » — le Bereich qui dit
+        déjà « was es kostet » —, REPLIÉ par défaut : l'écran existant garde
+        sa première impression, et personne n'attend le hotfix pour lire la
+        semaine. Ce composant est monté sur chaque page du module et porte
+        déjà `mat`, `weeks` et `week` : aucune ligne d'App.jsx n'est requise.
+        Lecture seule, montants derrière `mieteGeldSicht`. */}
+    {/* BA-05 E-02 (11.11.2026) — le Material-Postfach (Wortlaut 525), replié, sur chaque page du module : même voie que le Wochenrückblick, aucune ligne d'App.jsx. */}
+    <MaterialPostfach mat={mat} engpass={engpass} weeks={weeks} stammdaten={stammdaten} drole={drole} onOeffnen={setSeg} />
+    {seg === "lage" && <MaterialWocheRecap mat={mat} weeks={weeks} week={week} drole={drole} klappbar />}
+  </>);
+}

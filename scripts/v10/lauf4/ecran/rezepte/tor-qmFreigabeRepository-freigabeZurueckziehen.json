@@ -5,10 +5,10 @@
   "toren": ["qmFreigabeRepository.freigabeZurueckziehen"],
   "schritte": [
     { "waehle": ".plan-toolbar .jw-knopf", "rang": 1 },
-    { "klick": "button:has-text(\"Kontrolle vorbereiten\")", "nav": true },
+    { "klick": "bau-postfach.kontrolle", "nav": true },
     { "klick": "[data-anker=\"kontrolle.freigabe-zurueckziehen\"]" },
     { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
     { "bestaetige": true }
   ],
-  "anmerkung": "Même famille que freigabeErteilen (même constat : QM-Freigabe globale, pas de champ Baustelle dans eingabe, rang:1 pour ouvrir n'importe quel dossier). KontrolleVorbereiten.jsx:232-242/329-334 : bouton réel data-anker=\"kontrolle.freigabe-zurueckziehen\" (rendu seulement si déjà libéré) → frage({titel:\"QM-Freigabe zurückziehen?\", eingabe:{label:\"Grund\",pflicht:true}}) → qmFreigabeRepository.freigabeZurueckziehen({vorlage, grund, von:unterzeichner.name, drole}). Catalogue vérifié sans doublon."
+  "anmerkung": "Même famille que freigabeErteilen (même constat : QM-Freigabe globale, pas de champ Baustelle dans eingabe, rang:1 pour ouvrir n'importe quel dossier). KontrolleVorbereiten.jsx:232-242/329-334 : bouton réel data-anker=\"kontrolle.freigabe-zurueckziehen\" (rendu seulement si déjà libéré) → frage({titel:\"QM-Freigabe zurückziehen?\", eingabe:{label:\"Grund\",pflicht:true}}) → qmFreigabeRepository.freigabeZurueckziehen({vorlage, grund, von:unterzeichner.name, drole}). Catalogue vérifié sans doublon. — 06.11.2026 (écran LAUF 4, lot E3, journaux du 26.11 sur index-_QzisGY6 et index-DcAJKrTi) : LE BOUTON « Kontrolle vorbereiten » PORTE UNE ANCRE : data-anker=\"bau-postfach.kontrolle\" (src/modules/dateien/components/BaustellenPostfach.jsx:1270-1272, onClick phaseCTor(PHASEC_SCHIRME.KONTROLLE)). Le libellé allemand est remplacé par elle ; le bouton n'est désactivé que sans Baustelle (!kasten.key), jamais par un droit."
 }

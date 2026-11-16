@@ -86,7 +86,7 @@ export default function DossierListe({ liste, stapel = DOSSIER_STAND.OFFEN, onSt
       </div>
       {s === DOSSIER_STAND.OFFEN && l.zahlen && l.zahlen.loesungFestgestellt > 0 && (
         <p className="dl-hinweis">
-          <span className="ds-zahl">{l.zahlen.loesungFestgestellt}</span> {tt("Dossiers warten auf die Bestätigung ihrer Lösung.")}
+          <span className="ds-zahl">{l.zahlen.loesungFestgestellt}</span> {tt(l.zahlen.loesungFestgestellt === 1 ? "Dossier wartet auf die Bestätigung seiner Lösung." : "Dossiers warten auf die Bestätigung ihrer Lösung.")}
         </p>
       )}
       {zeilen.length ? (

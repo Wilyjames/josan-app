@@ -20,14 +20,14 @@
 //   · `leistungsnachweis`, un LN par Schicht, l'attente que le Postfach de
 //     la clause 266 tire du plan (`modules/ln/postfach.js`). Autorité : celle
 //     que la file nomme pour `ln_fehlt`. Son caractère BLOQUANT n'est décidé
-//     nulle part (§15 ⑤, décision de Wilfrid) : il sort `null`, avec son
+//     nulle part (§15 ⑤, décision de Proprietaire) : il sort `null`, avec son
 //     motif, et jamais `false` par commodité.
 //
 //  Les seuils de prévenance (J-30, J-7, `WARNUNG_STANDARD` ou le réglage)
 //  ne sont pas des exigences : ce sont des HORIZONS. Ils voyagent avec le
 //  catalogue, à part, pour que personne ne les compte comme une obligation.
 //
-//  Les exigences du concept DB (R1 à R17) n'entrent PAS : Wilfrid ne les a
+//  Les exigences du concept DB (R1 à R17) n'entrent PAS : Proprietaire ne les a
 //  pas arrêtées. Le jour où il le fera, elles entreront ici comme une famille
 //  de plus, avec leur source, et la version du catalogue changera d'elle-même.
 //
@@ -58,7 +58,7 @@
 import { normAnforderung, REGIME } from "./deckung.js";
 import { kanonisch } from "./nachweisPaket.js";
 import { regelVon } from "../entscheidungen.js";
-import { funktionsSchluessel, WARNUNG_STANDARD } from "../../modules/verwaltung/logic.js";
+import { funktionsSchluessel, WARNUNG_STANDARD } from "../../modules/verwaltung/logic.js"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME } from "../../modules/verwaltung/pflichtAusnahme.js";   // Hotfix Sperre 10.11.2026
 
 export const KATALOG_MODELL_VERSION = 1;
 
@@ -118,7 +118,7 @@ function exigence(roh) {
     gilt: norm ? norm.gilt : null,
     autoritaet: norm ? norm.autoritaet : null,
     kategorie: norm ? norm.kategorie : null,
-    quelle: norm ? norm.quelle : null,
+    quelle: norm ? norm.quelle : null, ...(norm && norm.ausser ? { ausser: [...norm.ausser].sort() } : {}),   // Hotfix Sperre 10.11.2026 : l'exemption (Helfer, BAE, SAS) FAIT la règle — elle entre dans son empreinte, pour ces types seulement
   };
   const regelVersion = fingerabdruck(definition);
   const a = normAnforderung({ ...roh, regelVersion });
@@ -175,7 +175,7 @@ export function katalogAusHaus({ dokumentTypen = null, einstellungen = null } = 
         // dit. Un champ `wirksamVon` / `wirksamBis` posé un jour dans le type
         // sera LU, pas inventé.
         gilt: { von: t.wirksamVon || null, bis: t.wirksamBis || null },
-        funktionen: pflicht ? [] : fuer,
+        funktionen: pflicht ? [] : fuer, ...(istPflichtAusnahmeTyp(t) ? { ausser: [...PFLICHT_AUSNAHME.funktionen] } : {}),   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS
         regime,
         // Une pièce périmée, refusée ou non contrôlée ferme toujours ; une pièce
         // absente seulement sous `auch_fehlend`, le moteur lit le régime.

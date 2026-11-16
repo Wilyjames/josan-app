@@ -440,7 +440,7 @@ async function gesteRadarNachErneuerung(page, o, g) {
         : `la phrase de ce geste ne nomme aucun Mitarbeiter (motif « M<nn> ») : « ${String((g && g.text) || "").slice(0, 110)} ». Ce geste lit le radar POUR des hommes nommés ; sans eux il n'y a rien à mesurer, et la recette n'en invente pas` };
   }
   const noms = fiches.map((x) => x.fiche.wahl.name);
-  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
   await warten(2600);
   if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionsTitel(page) }, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav.grund || nav.aktiv}` };
   const lu = { uhr: await page.evaluate(() => new Date().toISOString()) };
@@ -526,7 +526,7 @@ async function gesteAuStufe(page, o, g) {
   lu.au = String(gelesen || "").slice(0, 2400);
   lu.stufen = [...String(gelesen || "").matchAll(/ERINNERT · (\d+) TAGE/gi)].map((m) => Number(m[1]));
   lu.hoechste_stufe = lu.stufen.length ? Math.max(...lu.stufen) : null;
-  lu.zeilen = [...String(gelesen || "").matchAll(/(M\d\d [^·]+)· ([\d.]+ – [\d.]+|[\d.]+)[^·]*· (\d+) Tage ohne AU( ERINNERT · (\d+) TAGE)?/g)]
+  lu.zeilen = [...String(gelesen || "").matchAll(/(M\d\d [^·]+)· ([\d.]+ – [\d.]+|[\d.]+)[^·]*· (\d+) (?:(?<=(?:^|\D)1 )Tag|(?<!(?:^|\D)1 )Tage) ohne AU( ERINNERT · (\d+) TAGE)?/g)]
     .map((m) => ({ ma: m[1].trim(), tage: Number(m[3]), erinnert: m[5] ? Number(m[5]) : null })).slice(0, 16);
   const atteint = lu.hoechste_stufe != null && lu.hoechste_stufe >= cible;
   return { statut: atteint ? "PASS" : "FAIL", lu,
@@ -819,7 +819,7 @@ async function gesteDokumentAbgelaufen(page, o, g, homme) {
   await warten(3400);
 
   // ---------- ① l'homme n'est plus planbar, chez la Verwaltung ----------
-  const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
   await warten(2600);
   if (!nav1.ok) return { statut: "BLOCKED", lu, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav1.grund || nav1.aktiv}` };
   lu.uhr = await page.evaluate(() => new Date().toISOString());
@@ -890,7 +890,7 @@ async function gesteDokumentAbgelaufen(page, o, g, homme) {
  *    déclenche `verwaltungRepository.mitarbeiterEntfernt` : les Dokumente et
  *    les Nachweise de l'homme sont archivés, sa voiture rendue, son lit
  *    libéré, ses Ausgaben de Material marquées, ses cellules de plan touchées.
- *    L'homme retiré est l'un des QUINZE du monde de test, et Wilfrid a tranché
+ *    L'homme retiré est l'un des QUINZE du monde de test, et Proprietaire a tranché
  *    que les données de test ne s'effacent pas
  *    ([[donnees-de-test-ne-pas-effacer]]). Une sonde ne joue pas
  *    l'irréversible pour obtenir un verdict.
@@ -917,7 +917,7 @@ async function gesteAustritt(page, o, g, homme) {
   await page.reload({ waitUntil: "domcontentloaded" });
   await warten(3200);
 
-  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
   await warten(2600);
   if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav.grund || nav.aktiv}` };
 
@@ -966,7 +966,7 @@ async function gesteAustritt(page, o, g, homme) {
       : `Le sol ne porte AUCUN austritt sur ${homme.nom} (${homme.code}) : le départ n'est pas semé, et il n'est pas non plus joué ici. `}`
       + `Le seul chemin que l'app offre est « Mitarbeiter entfernen? » avec le mot LÖSCHEN à taper (App.jsx l.18045)`
       + `${lu.porte_du_retrait.da ? `, et il est bien présent sur cet écran (« ${lu.porte_du_retrait.texte} »)` : ", et il n'est pas offert à ce profil sur cet écran"} : `
-      + `il archive les Dokumente et les Nachweise, rend la voiture, libère le lit, marque les Ausgaben de Material et touche les cellules de plan de l'un des QUINZE hommes du monde de test. Wilfrid a tranché que les données de test ne s'effacent pas, et une sonde ne joue pas l'irréversible pour obtenir un verdict. `
+      + `il archive les Dokumente et les Nachweise, rend la voiture, libère le lit, marque les Ausgaben de Material et touche les cellules de plan de l'un des QUINZE hommes du monde de test. Proprietaire a tranché que les données de test ne s'effacent pas, et une sonde ne joue pas l'irréversible pour obtenir un verdict. `
       + `CE QUI A ÉTÉ RELU, et c'est un pas réel : ${homme.nom} est ${lu.encore_dans_la_matrice ? "encore présent" : "déjà absent"} dans la matrice des dossiers ; les cascades le nomment chez ${nommees.length ? nommees.join(", ") : "aucun de ses quatre écrans"}`
       + `${nonLues.length ? ` (et ${nonLues.join(", ")} n'ont pas pu être lus : ${nonLues.map((k) => `${k} — ${lu.cascades[k].grund}`).join(" ; ")})` : ""}. `
       + `Personalakte medizinisch / DSGVO, Archiv, Restore et Purge ne sont PAS des gestes de cet écran : ce sont les opérations de sauvegarde de l'Administrator (System-Health · Datensicherung), et un Purge efface définitivement. Ce geste ne les a donc pas joués, et il ne le prétend pas` };
@@ -1042,7 +1042,7 @@ export const probe = {
         await uhrSetzen(page, berlin(g.tag, (g.params || {}).stunde || "09:00"));
 
         // ---------- ① les dossiers des quinze ----------
-        const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+        const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
         if (!nav1.ok) { gesteErgebnis(o, g, "BLOCKED", null, `écran « Dokumente & Scheine » inatteignable : ${nav1.grund}`); continue; }
         await warten(2000);
         const matrix = await sektion(page, "ÜBERSICHT — ALLE MITARBEITER");

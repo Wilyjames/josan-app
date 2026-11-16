@@ -95,13 +95,13 @@ describe("S61 ① — le bureau a un nom", () => {
     expect(dispoIch("Nina.Brandt@Josan-Test.INVALID", PROFILE).name).toBe("Nina Brandt");
   });
 
-  it("SANS profil, le repli est l'E-MAIL — jamais le libellé de rôle", () => {
-    // Wortlaut 19.07 (roles.js) : « JAMAIS le libellé de rôle ». Un e-mail
-    // désigne une personne ; « Einsatzleitung » désigne une chaise.
+  it("SANS profil, le repli est le nom tiré de l'e-mail — jamais le libellé de rôle, jamais l'e-mail", () => {
+    // Wortlaut 19.07 (roles.js) : « JAMAIS le libellé de rôle ». 06.11.2026,
+    // Inhaber : « qu'on ne voie plus les e-mails » → nameAusEmail.
     const ich = dispoIch(NINA, {});
-    expect(ich.name).toBe(NINA);
-    expect(ich.name).not.toMatch(/einsatzleit/i);
-    expect(dispoIch(NINA, null).name).toBe(NINA);
+    expect(ich.name).toBe("Nina Brandt");
+    expect(ich.name).not.toMatch(/einsatzleit|@/i);
+    expect(dispoIch(NINA, null).name).toBe("Nina Brandt");
   });
 
   it("SANS e-mail, aucune identité n'est devinée", () => {

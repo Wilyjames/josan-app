@@ -1,0 +1,21 @@
+{
+  "konto": "p-sim5-m05",
+  "quand": "2026-10-24T18:05:50.941Z",
+  "semaines": [
+    {
+      "pas": 0,
+      "entete": null,
+      "resume": null
+    },
+    {
+      "pas": 1,
+      "entete": "KW 44 · 26.10-01.11.26",
+      "resume": "0 Einsätze · 0:00 h"
+    },
+    {
+      "pas": 2,
+      "entete": "KW 45 · 02.11-08.11.26",
+      "resume": "0 Einsätze · 0:00 h"
+    }
+  ]
+}

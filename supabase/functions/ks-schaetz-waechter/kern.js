@@ -1,0 +1,50 @@
+// ============================================================
+//  T40 · étape 5 (M3.t40e5, 13.11.2026) — LE NOYAU DU GARDIEN SERVEUR « ks-schaetz-waechter ».
+//  JS pur, SANS import : le même fichier est chargé par l'edge (Deno, index.ts) et par le banc (vitest + PGlite).
+//
+//  ① L'INTERRUPTEUR D'ABORD. `app_config.read_from` est lu AU MOMENT de l'exécution, et c'est la SEULE lecture
+//     tant que `read_from["kraftstoff:alarm_server"]` ne vaut pas exactement "an" (même contrat que
+//     backendFlag.schalterAn / schalterKarte.schalterAn : une carte illisible = {} = AUS). Sous AUS : rien d'autre
+//     n'est lu, rien n'est écrit, la réponse est { aus: true } — l'écran pose la cloche comme aujourd'hui.
+//  ② SOUS AN : les sources sont bâties par `quellenBauen({ karte, heuteIsoTag })` (chaque source relue selon le MÊME
+//     interrupteur de domaine que l'app, `karte` en main), puis `lauf` (= schaetzLauf.js, la colle de l'écran) et
+//     `fuehren` (= rpc public.ks_schaetz_glocken_fuehren, migration 20261112402140, qui relit l'interrupteur).
+//     Une source qui manque → AUCUNE écriture (comme l'écran : `bereit: false`).
+//  ÉTAT 13.11 : les 8 sources sont branchées (serverQuellen.js, OUI M4 …zv0x) ; planung=tables ne l'est pas (la source lève).
+//  Sans `quellenBauen`, sous AN, le gardien rend { aus: false, bereit: false } et n'écrit RIEN.
+//  Pas d'horloge, pas de HMAC ici : étape 6 (pg_cron + HMAC, migration réservée 20261113431430), pas commencée.
+// ============================================================
+export const SCHALTER = "kraftstoff:alarm_server";
+export const FUNKTION_VERSION = "ks-schaetz-waechter 2026-11-13.1 (8 sources ; planung=tables non branché)";
+
+/** La carte telle que l'app la voit : un objet, sinon {} (illisible = AUS). */
+export function karteNorm(k) {
+  return k && typeof k === "object" && !Array.isArray(k) ? k : {};
+}
+
+/** Même contrat que schalterAn(SCHALTER) dans l'app : vrai seulement si la carte dit « an ». */
+export function alarmServerAn(karte) {
+  return karteNorm(karte)[SCHALTER] === "an";
+}
+
+/** Un passage. `karteLesen` : () => carte (lecture de app_config.read_from). Le reste n'est appelé que sous AN. */
+export async function waechterLauf({ karteLesen, quellenBauen = null, lauf = null, fuehren = null, heuteIsoTag = "", leserSetzen = null } = {}) {
+  let karte;
+  try { karte = karteNorm(await karteLesen()); } catch { return { aus: true, grund: "read_from nicht lesbar" }; }
+  if (!alarmServerAn(karte)) return { aus: true };
+  if (typeof quellenBauen !== "function" || typeof lauf !== "function" || typeof fuehren !== "function") {
+    return { aus: false, bereit: false, grund: "T40 e5 : Quellen nicht angeschlossen" };
+  }
+  // ③ LES INTERRUPTEURS DE LA RÈGLE. La règle lit des interrupteurs PENDANT le calcul (schalterKarte.js : vertrag,
+  //    lohn ohne_pause_schicht, einsatzsteuerung…). Dans l'app, backendFlag pose son lecteur ; ici, c'est la carte lue
+  //    À CETTE exécution qui est posée (sinon tout serait AUS côté serveur et le calcul différerait de l'écran).
+  if (typeof leserSetzen === "function") leserSetzen(() => karte);
+  const r = await lauf({ quellen: quellenBauen({ karte, heuteIsoTag }), heuteIsoTag });
+  if (!r || !r.bereit) return { aus: false, bereit: false, fehlt: (r && r.fehlt) || null };
+  return { aus: false, bereit: true, wochen: r.wochen || [], ergebnis: await fuehren({ lot: r.lot, jeWoche: r.jeWoche }) };
+}
+
+/** Le jour de Berlin (AAAA-MM-JJ) d'un instant : la semaine du jour est celle de l'écran à Berlin. */
+export function berlinTag(jetzt = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(jetzt);
+}

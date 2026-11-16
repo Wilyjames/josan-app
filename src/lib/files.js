@@ -1,6 +1,9 @@
-import { sGet, sSet, sSeriell } from "./storage.js";
+import { DATEI_DATA_URL_MAX } from "./dateiGrenze.js";
+import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js";
+import * as Speicher from "./storage.js";   // F27 : `sGetStand` s'il existe (a/l-storage-1111), sans dépendre de l'ordre des wagons
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
-import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
+import { leseFehlerFuer } from "./leseFehler.js";   // F27 : la lecture tombée, déjà notée par sGet
+import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js"; import { schalterAn } from "../data/backendFlag.js";   // 01c (13.11) : interrupteur arbeitsunfall:unfall_ohne_fileindex (dateiIndexieren)
 
 export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
 // ---------- Dateien (Fotos, AU, Lohnabrechnungen) ----------
@@ -11,9 +14,13 @@ export async function compressImage(file,max=1600,q=0.82){const url=await readDa
   const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   return c.toDataURL("image/jpeg",q);}
-export async function prepFile(file,max=1600){
+export { DATEI_DATA_URL_MAX };   // la borne de prepFile (module feuille, 06.11 : partagée avec les Sprachnachrichten)
+// l-revue-b (11.11.2026) · P098-2 : `erlaubt` (facultatif) — la liste des types admis (« application/pdf », ou un préfixe « image/ »). Un type hors liste est refusé AVANT toute lecture ; sans `erlaubt`, rien ne change pour les autres appelants.
+export const DATEI_TYP_TEXT="Nur PDF oder Foto";
+export async function prepFile(file,max=1600,{erlaubt=null,erlaubtText=DATEI_TYP_TEXT}={}){
+  if(Array.isArray(erlaubt)){const typ=String((file&&file.type)||"");if(!erlaubt.some((t)=>typeof t==="string"&&t&&(t.endsWith("/")?typ.startsWith(t):typ===t)))throw new Error(erlaubtText);}
   let data=file.type&&file.type.startsWith("image/")?await compressImage(file,max):await readDataUrl(file);
-  if(data.length>3400000)throw new Error("Datei zu groß (max. ~2,5 MB)");
+  if(data.length>DATEI_DATA_URL_MAX)throw new Error("Datei zu groß (max. ~2,5 MB)");
   return{name:file.name,type:file.type||"application/octet-stream",data};}
 // 30.09.2026 · K0 du concept Datencenter (clause 267, constat C6) — L'EMPREINTE
 // NAÎT AVEC LE DÉPÔT. Le SHA-256 des octets est posé dans l'objet fichier au
@@ -21,15 +28,16 @@ export async function prepFile(file,max=1600){
 // `sha256` apportée par l'appelant n'est pas reprise, parce qu'une empreinte
 // qui n'a pas pesé ces octets-là ne prouve rien. Sans WebCrypto, le champ est
 // simplement absent (jamais une empreinte de repli déguisée).
-export async function saveFile(id,f){
+export async function saveFile(id,f,{einmal=false,nurIn=null}={}){
+  if(einmal)return dateiAblegen(id,f,{nurIn});   // perf-0311 : rend l'id sous laquelle le contenu est au magasin (voir dateiAblegen)
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
   const roh={...f};delete roh.sha256;
   const sha256=await sha256VonDatenUrl(roh.data);
-  await sSet("file:"+id,sha256?{...roh,sha256}:roh);
+  if(dateiOhneNetz()){await dateiWartet(id,sha256?{...roh,sha256}:roh);await dateiIndexieren(id);return id;} await sSet("file:"+id,sha256?{...roh,sha256}:roh);   // L-REFUS-7 · ba04-6 : HORS LIGNE, le binaire attend dans la file IndexedDB (même id, rejoué au retour du réseau) — fin du fichier
   // window.storage masque historiquement certaines erreurs réseau. Ne jamais
   // créer ensuite une pièce jointe dont le binaire n'a pas été enregistré.
-  const gespeichert=await sGet("file:"+id,null);
-  if(!gespeichert||!gespeichert.data)throw new Error("Datei konnte nicht gespeichert werden");
+  const kopf=await sKopf("file:"+id),gespeichert=kopf?(kopf.da?kopf:null):await sGet("file:"+id,null);   // W2 P09 (26.10.2026) : le serveur confirme une valeur NON NULLE sous cette clef (quelques octets) au lieu de rendre le binaire entier (jusqu'à 3,4 Mo) ; sans ce reçu (démo, poste seul, hôte ancien, lecture tombée), relecture entière comme avant
+  if(!gespeichert||!(kopf?gespeichert.da:gespeichert.data))throw new Error("Datei konnte nicht gespeichert werden");
   // Index incrémental pour le BACKUP (audit 23.07 : les file:* étaient perdus
   // à la restauration — pas d'API de listage de clés).
   // 03.09.2026, R21 (défauts ① et ②) — CE N'EST PLUS « best-effort ».
@@ -38,8 +46,70 @@ export async function saveFile(id,f){
   // ligne n'est pas écrite est un fichier DÉJÀ PERDU. Il ne s'annonce donc
   // plus « réussi ».
   await dateiIndexieren(id);
+  return id;
 }
-
+// ------------------------------------------------------------
+//  perf-0311 (03.11.2026, audit Prod) — LE MÊME FICHIER N'ENTRE QU'UNE FOIS.
+//
+//  MESURÉ : `file:` = 40,6 Mo dans app_state, dont 17 doublons = 22 Mo ; un
+//  PDF de 3 Mo (« Dokument.pdf ») déposé CINQ fois en cinq minutes, un scan
+//  trois fois en onze minutes — chaque fois sous une id neuve, la plupart sans
+//  aucune fiche qui les cite (envois répétés du même geste).
+//
+//  `saveFile(id, f, { einmal: true })` = `dateiAblegen(id, f)` rend l'id SOUS LAQUELLE le contenu est au magasin :
+//  ① un dépôt du même contenu (même SHA-256 des octets, même nom, même type)
+//    en cours ou fait dans cette session depuis moins de 15 min → son id, sans
+//    rien réécrire (le double envoi du même geste) ;
+//  ② sinon, parmi les 200 dernières pièces de l'index, une clé de même
+//    empreinte que l'utilisateur LIT (app_state_datei_meta, SECURITY INVOKER :
+//    la RLS de app_state décide, aucune clé illisible n'en sort) → son id ;
+//  ③ sinon `saveFile(id, f)`, comme avant.
+//  `nurIn` (doku-mineurs, réserve D-1, 07.11.2026) : la clé dont la valeur doit
+//    DÉJÀ désigner l'id reprise (« state:ln ») — le LN ne partage son binaire
+//    qu'avec un LN ; la garde de « Speicher freigeben » (ln/speicherFreigabe.js)
+//    ne voit que state:ln. ① et ② la respectent ; sans elle, rien ne change.
+//  Le partage d'un binaire entre deux fiches est déjà la règle du LN (S67 :
+//  « le MÊME REC, même fichier »). `saveFile` ne change pas : un appelant qui
+//  ne lit pas l'id rendue garde exactement l'ancien chemin. Rien n'est effacé.
+// ------------------------------------------------------------
+export const DEPOT_FRIST_MS=15*60*1000, DEPOT_SUCHE_MAX=200;
+const depotNachSha=new Map();   // `${sha}|${name}|${type}` → { id, at, lauf }
+const depotSchluessel=(sha,f,nurIn)=>sha+"|"+String(f.name||"")+"|"+String(f.type||"")+"|"+String(nurIn||"");
+async function vorhandeneMitSha(sha,f,nurIn=null){
+  let ids;
+  try{ids=fileindexIds(await sGet(FILEINDEX_KEY,[])||[]);}catch{return null;}
+  if(!Array.isArray(ids)||!ids.length)return null;
+  let keys=ids.slice(-DEPOT_SUCHE_MAX).map((x)=>"file:"+x);
+  if(nurIn){   // réserve D-1 : seulement une id que la clé `nurIn` désigne déjà
+    let text;try{const w=await sGet(nurIn,null);text=w==null?"":JSON.stringify(w);}catch{return null;}
+    keys=keys.filter((k)=>text.includes(JSON.stringify(k.slice(5))));
+    if(!keys.length)return null;
+  }
+  const meta=await sDateiMeta(keys);
+  if(!meta)return null;   // hôte sans métadonnées, démo, lecture tombée : pas de recherche, on dépose
+  for(let i=keys.length-1;i>=0;i--){const m=meta[keys[i]];
+    if(m&&m.sha256===sha&&(m.name??"")===String(f.name||"")&&(m.typ??"")===String(f.type||""))return keys[i].slice(5);}
+  return null;
+}
+export async function dateiAblegen(id,f,{suchen=true,nurIn=null}={}){
+  if(!id||!f||!f.data)throw new Error("Datei ist leer");
+  const sha=await sha256VonDatenUrl(f.data);
+  if(!sha)return saveFile(id,f).then(()=>id);   // sans empreinte, aucun rapprochement n'est sûr
+  const sk=depotSchluessel(sha,f,nurIn),jetzt=Date.now(),alt=depotNachSha.get(sk);
+  if(alt&&jetzt-alt.at<DEPOT_FRIST_MS)return alt.lauf;
+  const eintrag={id,at:jetzt,lauf:null};
+  eintrag.lauf=(async()=>{
+    const da=suchen?await vorhandeneMitSha(sha,f,nurIn):null;
+    if(da){eintrag.id=da;return da;}
+    await saveFile(id,f);return id;
+  })();
+  depotNachSha.set(sk,eintrag);
+  eintrag.lauf.catch(()=>{if(depotNachSha.get(sk)===eintrag)depotNachSha.delete(sk);});   // un dépôt ÉCHOUÉ n'est pas retenu : le suivant retente
+  return eintrag.lauf;
+}
+/** Pour les bancs : oublie les dépôts de la session. */
+export function dateiAblageVergessen(){depotNachSha.clear();}
+let indexStapel=null; export const UNFALL_OHNE_INDEX_SCHALTER="arbeitsunfall:unfall_ohne_fileindex"; export const UNFALL_PRAEFIX="unfall-"; function unfallOhneIndex(id){if(!String(id).startsWith(UNFALL_PRAEFIX))return false;try{return schalterAn(UNFALL_OHNE_INDEX_SCHALTER);}catch{return false;}}   // W2 P09 : le lot de dépôts qui attend sa passe d'index (dateiIndexieren)  · 01c : le préfixe d'abord — tout autre id ne lit même pas l'interrupteur (AUS = la prod)
 // ------------------------------------------------------------
 //  03.09.2026, R21 — L'ÉCRITURE DE L'INDEX, SÉRIALISÉE ET PARLANTE.
 //
@@ -64,21 +134,28 @@ export async function saveFile(id,f){
 // ------------------------------------------------------------
 export async function dateiIndexieren(id){
   const dateiId=String(id||"");
-  if(!dateiId)throw new Error("Datei ist leer");
-  return sSeriell(FILEINDEX_KEY,async()=>{
+  if(!dateiId)throw new Error("Datei ist leer");  if(unfallOhneIndex(dateiId))return false;   // FAUTE-ARBEITSUNFALL-01c (13.11, AUS par défaut) : sous AN, une pièce « unfall-… » (santé) n'entre pas dans state:fileindex, lu par les 15 Dispo ; rend false = non indexé EXPRÈS (pas null : dateiIndexNachholen continue). Fiche docs/schalter/arbeitsunfall-unfall-ohne-fileindex.md
+  if(!indexStapel){const st={ids:new Set()};indexStapel=st;st.lauf=sSeriell(FILEINDEX_KEY,async()=>{if(indexStapel===st)indexStapel=null;const ids=[...st.ids];   // W2 P09 (26.10.2026) : les dépôts arrivés pendant que la file tenait l'index partagent UNE lecture-écriture (import de cent pièces : 2 passes au lieu de cent) ; chacun reçoit le même verdict
     const roh=await sGet(FILEINDEX_KEY,[]);
+    // l-revue-b (11.11.2026) : UNE LECTURE TOMBÉE N'EST PAS UN INDEX VIDE. Hors
+    // ligne / 503, `sGet` rend le repli `[]` sans lever ; sur un appareil sans
+    // miroir de la clé, l'écriture qui suivait partait sans version et
+    // REMPLAÇAIT l'index du serveur par les seuls ids de ce dépôt. On ne
+    // réécrit pas ce qu'on n'a pas pu lire : le dépôt se dit non indexé (R21).
+    if(leseFehlerFuer(FILEINDEX_KEY)){if(ohneNetzJetzt()){indexNachholenMerken(ids);return null;}   // BA06-T2 (11.11.2026) : HORS LIGNE, la ligne est différée (dateiIndexNachholen, fin du fichier) — le binaire part déjà par la file ; en ligne, la lecture tombée se dit comme avant
+      throw new Error("Dateiindex gerade nicht lesbar — Datei nicht indexiert, bitte erneut versuchen: "+ids.join(", "));}
     if(roh!=null&&!Array.isArray(roh))
-      throw new Error("Dateiindex unlesbar — Datei nicht indexiert: "+dateiId);
+      throw new Error("Dateiindex unlesbar — Datei nicht indexiert: "+ids.join(", "));
     const idx=Array.isArray(roh)?roh:[];
     // L'index a porté des chaînes ET des objets `{id,name}` selon les époques
     // (cf. fileindex.js) : la comparaison passe par la même lecture, sinon un
     // fichier déjà indexé sous forme d'objet prendrait une SECONDE ligne.
-    if(fileindexIds(idx).includes(dateiId))return idx;
-    const neu=[...idx,dateiId];
+    const da=new Set(fileindexIds(idx)),fehlt=ids.filter((x)=>!da.has(x));if(!fehlt.length)return idx;
+    const neu=[...idx,...fehlt];
     await sSet(FILEINDEX_KEY,neu);
     return neu;
-  });
-}
+  });}
+  indexStapel.ids.add(dateiId);return indexStapel.lauf;}
 // ------------------------------------------------------------
 //  05.09.2026, S39 (confirmation KONF2) — LA PIÈCE PARTAIT, LE FICHIER
 //  RESTAIT.
@@ -109,8 +186,9 @@ export async function dateiIndexieren(id){
 export async function dateiEntfernen(id){
   const dateiId=String(id||"");
   if(!dateiId)return{datei:false,zeile:false};
-  const vorher=await sGet("file:"+dateiId,null);
+  const kopf=await sKopf("file:"+dateiId),vorher=kopf?null:await sGet("file:"+dateiId,null);   // K1-KLEIN 30.10 : le reçu (quelques octets) au lieu du binaire entier, comme `saveFile` (W2 P09) ; sans reçu, la relecture entière d'avant
   await sSet("file:"+dateiId,null);
+  for(const [k,e] of depotNachSha)if(e&&e.id===dateiId)depotNachSha.delete(k);   // l-revue-b (11.11.2026) : un fichier retiré n'est plus « déjà déposé » — sinon le même PDF redéposé dans le quart d'heure recevait l'id du binaire effacé
   const zeile=await sSeriell(FILEINDEX_KEY,async()=>{
     const roh=await sGet(FILEINDEX_KEY,[]);
     if(roh!=null&&!Array.isArray(roh)){
@@ -122,12 +200,35 @@ export async function dateiEntfernen(id){
     // objets `{id,name}` selon les époques, les deux formes s'effacent.
     const bleibt=idx.filter((z)=>fileindexIds([z])[0]!==dateiId);
     if(bleibt.length===idx.length)return false;
-    await sSet(FILEINDEX_KEY,bleibt);
+    try{await sSet(FILEINDEX_KEY,bleibt);}catch(err){console.warn("[files] Dateiindex-Zeile bleibt (Schreibrecht/Netz):",dateiId,err&&(err.code||err.status),err&&err.message);return false;}   // L-REFUS-2 · P002-5 (11.11) : le serveur n'autorise au Mitarbeiter que l'AJOUT à state:fileindex (forme « anhaengen » de app_state_eigen_schreiben → 42501 « bestehende Einträge werden nicht entfernt ») ; le binaire est déjà parti : la ligne restée seule se voit (fileindexZeilenPruefen) et se répare — l'effacement n'échoue pas pour elle (zeile:false), sinon l'entrée LN restait « hochgeladen ✓ » sur un fichier vide
     return true;
   });
-  return{datei:!!(vorher&&vorher.data),zeile};
+  return{datei:kopf?kopf.da:!!(vorher&&vorher.data),zeile};
 }
-export async function getFile(id){return await sGet("file:"+id,null);}
+export async function getFile(id){const w=await dateiAusWarteschlange(id);if(w)return w;return await sGet("file:"+id,null);}   // L-REFUS-7 · ba04-6 : un fichier déposé hors ligne se lit sur l'appareil avant l'envoi
+// l-revue-b (11.11.2026) · F27, côté lecteur — UNE LECTURE TOMBÉE N'EST PAS UN
+// FICHIER QUI MANQUE. Hors ligne (503, timeout), `sGet` rend son repli `null`
+// sans lever : `getFile` ne pouvait pas le savoir, et qui lisait « null »
+// concluait « la pièce n'existe pas ». `sGet` note pourtant la lecture tombée
+// (`leseFehlerMelden`, effacée à la lecture suivante réussie) : on la relit ici.
+// `stand` : « da » · « fehlt » (le serveur a répondu : rien) · « nicht_lesbar ».
+// `getFile` garde sa forme pour ses appelants.
+export async function getFileStand(id){
+  const key="file:"+String(id||"");
+  let datei;{const w=await dateiAusWarteschlange(id);if(w)return{datei:w,stand:"da"};}   // lint no-useless-assignment (11.11.2026) : chaque chemin l'affecte avant de le lire · L-REFUS-7 · ba04-6 : la file hors ligne d'abord
+  // Quand storage.js offre `sGetStand` (a/l-storage-1111 : la réponse de CETTE
+  // lecture, session morte comprise), c'est lui qui fait foi ; d'ici là, le
+  // registre des lectures tombées (réseau).
+  const lesenMitStand=Speicher["sGet"+"Stand"];   // nom composé : l'export n'existe pas encore sur toutes les branches (pas d'avertissement de build)
+  if(typeof lesenMitStand==="function"){
+    let r;try{r=await lesenMitStand(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
+    if(r&&r.wert!=null)return{datei:r.wert,stand:"da"};
+    return{datei:null,stand:(r&&r.gefallen)||leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};
+  }
+  try{datei=await sGet(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
+  if(datei!=null)return{datei,stand:"da"};
+  return{datei:null,stand:leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};
+}
 // 30.09.2026 · K0 (clause 267) — LE VERDICT D'INTÉGRITÉ D'UN FICHIER, SANS RIEN
 // ÉCRIRE. Relit le binaire et compare l'empreinte du dépôt à celle des octets
 // d'aujourd'hui (`empreinteBeurteilen`). Un fichier d'avant K0 reçoit une
@@ -136,10 +237,10 @@ export async function getFile(id){return await sGet("file:"+id,null);}
 export async function dateiEmpreinte(id){
   const dateiId=String(id||"");
   if(!dateiId)return{dateiId:"",sha256:null,gespeichert:null,stand:"datei_fehlt"};
-  let datei;
   // Une lecture qui échoue ne dit pas que le fichier manque : on ne sait pas.
-  try{datei=await sGet("file:"+dateiId,null);}
-  catch{return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};}
+  // F27 : `sGet` ne lève pas hors ligne — c'est `getFileStand` qui le sait.
+  const{datei,stand}=await getFileStand(dateiId);
+  if(stand==="nicht_lesbar")return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};
   return{dateiId,...(await empreinteBeurteilen(datei))};
 }
 export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}
@@ -157,4 +258,194 @@ export function demoPreviewDataUrl(titel="Dokument",untertitel="Vorschau",art="d
     <text x="480" y="505" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#9a7735">JOSAN COCKPIT · DEMO</text>
   </svg>`;
   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+// ------------------------------------------------------------
+//  26.10.2026 · W2 P08 — LES NOMS DES PIÈCES, EN LECTURES GROUPÉES.
+//
+//  `dossier zusammenstellen` (modules/dokumentation/repository.js) relisait
+//  chaque `file:<id>` EN SÉRIE pour n'en garder que `name` : quarante pièces,
+//  quarante allers-retours l'un après l'autre. Ici, quelques pièces par
+//  aller-retour (`sGetViele`, groupe borné pour tenir la mémoire : un binaire
+//  pèse jusqu'à 3,4 Mo), et une lecture groupée qui lève repasse pièce par
+//  pièce, comme avant. Une pièce introuvable n'a pas de nom : l'appelant garde
+//  son identifiant, l'indication de la pièce manquante reste. Pas de cache de
+//  noms : une pièce effacée ailleurs doit se lire manquante.
+//  SUITE NOMMÉE (pas cette vague) : les octets voyagent encore. Le catalogue
+//  de métadonnées côté serveur (nom/type/taille/empreinte, lu sans octets)
+//  vient avec le passage des binaires à Supabase Storage (migration de données).
+// ------------------------------------------------------------
+export const DATEI_NAMEN_GRUPPE=8;
+/** `{ [dateiId]: name }` pour les pièces dont le nom se trouve. `einzeln` : la lecture d'UNE pièce, en repli. */
+export async function dateiNamen(ids,einzeln=getFile){
+  let offen=[...new Set((Array.isArray(ids)?ids:[]).map((x)=>String(x==null?"":x)).filter(Boolean))];
+  const out={};
+  // EXT-32 (28.10.2026, audit P08) : d'abord les métadonnées SEULES (app_state_datei_meta), sans les octets ;
+  // ce que le serveur n'a pas rendu (refusé, inexistant, hôte sans meta) suit le chemin groupé ci-dessous, comme avant.
+  const meta=offen.length?await sDateiMeta(offen.map((id)=>"file:"+id)):null;
+  if(meta){for(const id of offen){const m=meta["file:"+id];if(m&&m.name)out[id]=m.name;}offen=offen.filter((id)=>!(id in out));}
+  for(let i=0;i<offen.length;i+=DATEI_NAMEN_GRUPPE){
+    const teil=offen.slice(i,i+DATEI_NAMEN_GRUPPE);
+    let gelesen;
+    try{gelesen=await sGetViele(teil.map((id)=>"file:"+id),null);}
+    catch{gelesen=null;/* la lecture groupée a levé : pièce par pièce */}
+    for(const id of teil){
+      let f=gelesen?gelesen["file:"+id]:undefined;
+      if(f===undefined){try{f=await einzeln(id);}catch{f=null;}}
+      if(f&&f.name)out[id]=f.name;
+    }
+  }
+  return out;
+}
+
+// ============================================================
+//  30.10.2026 · K1-OFFLINE — Audit 02-H3 (GESAMT Nr. 12) : LA KRANKMELDUNG
+//  AVEC PHOTO PART AUSSI DANS LE FUNKLOCH.
+//
+//  Mesuré par l'audit (App.jsx, dépôt du Mitarbeiter) : `saveFile` passe
+//  AVANT la demande ; hors ligne, le binaire ne peut pas attendre (n°416,
+//  storage.js) et lève — la demande n'était donc PAS écrite non plus, et le
+//  Mitarbeiter malade lisait `err.message` (« TypeError: Failed to fetch »).
+//  Sans photo, la même demande serait entrée dans la file.
+//
+//  La règle, et seulement pour la Krankmeldung : si la pièce jointe tombe
+//  parce qu'il n'y a PAS DE RÉSEAU (`istNetzAusfall`), la demande part sans
+//  elle (elle attend dans la file comme toute saisie) et l'écran le dit en
+//  allemand. Un refus du serveur (taille, droit, session) lève comme avant :
+//  rien n'est écrit, le motif est dit. Le binaire n'entre toujours PAS dans
+//  la file (n°416 inchangé).
+//  Banc : src/lib/__tests__/k1-offline-krank-foto-funkloch.test.js
+// ============================================================
+import { istNetzAusfall } from "./netzAusfall.js";
+export const KRANK_AU_OHNE_NETZ_TEXT = "Krankmeldung gespeichert — sie wird gesendet, sobald Netz da ist. Das AU-Foto konnte ohne Netz nicht hochgeladen werden: bitte die AU nachreichen.";
+export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (kein Netz)";
+/** La pièce jointe d'une Krankmeldung : `{ gespeichert: true }`, ou
+ *  `{ gespeichert: false, ohneNetz: true }` quand le réseau manque. Tout
+ *  autre échec lève, comme `saveFile`. */
+export async function anhangOderOhneNetz(id,f){
+  try{await saveFile(id,f);return{gespeichert:true};}
+  catch(e){if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}
+}
+// ============================================================
+//  11.11.2026 · P002-5 (parcours 002) — « LN entfernen » LAISSAIT UN NACHWEIS À MOITIÉ EFFACÉ.
+//  VU À L'ÉCRAN : un Mitarbeiter retire le LN qu'il vient de déposer. `dateiEntfernen` vide le binaire
+//  (file:<id> → null, accepté), puis la ligne de state:fileindex est refusée par le serveur (42501 : « das
+//  Mitarbeiterkonto ändert nur eigene Einträge … bestehende Einträge werden nicht entfernt »). L'exception
+//  remontait : le geste s'arrêtait, l'entrée restait « hochgeladen ✓ » sur un fichier vide, et le salarié ne
+//  pouvait plus redéposer.
+//  LA RÈGLE, la même que pour un index illisible (en-tête de `dateiEntfernen`) : ce qui compte est que le
+//  CONTENU disparaisse ; une ligne restée seule se voit (`fileindexZeilenPruefen`) et se répare. Un refus de
+//  DROIT sur la ligne se DIT (`zeile:false`) et ne jette plus : l'appelant retire son entrée, fichier et
+//  entrée partent ENSEMBLE. Toute autre erreur (réseau, collision épuisée) remonte comme avant.
+//  L'ORDRE NE CHANGE PAS (le binaire d'abord, décision DSGVO Art. 17 documentée plus haut) : la correction
+//  proposée « index d'abord, fichier ensuite » aurait laissé le contenu en place dès que l'index refuse —
+//  c'est-à-dire toujours, pour un Mitarbeiter.
+//  Banc : src/__tests__/lot-g-1111/p002-5-ln-entfernen.test.js
+// ============================================================
+function indexRechtRefus(e){
+  return !!e&&(String(e.code||"")==="42501"||Number(e.status)===403||/Keine Berechtigung|row-level security/i.test(String(e.message||"")));
+}
+
+// ------------------------------------------------------------
+//  BA06-T2 (11.11.2026, terrain M1.ba-06) — DÉPÔT HORS LIGNE.
+//  Hors ligne, la lecture de l'index tombe toujours : `dateiIndexieren` jetait
+//  et `saveFile` échouait APRÈS avoir posé `file:<id>` — tout LN, Beleg ou Foto
+//  déposé sans réseau échouait, rien ne repartait à la reconnexion. La garde
+//  (ne pas réécrire un index non lu) reste ; hors ligne la ligne est NOTÉE sur
+//  l'appareil et écrite à la reconnexion (événement « online ») ou au prochain
+//  démarrage en ligne, une seule fois (le Set de dateiIndexieren écarte le doublon).
+// ------------------------------------------------------------
+const INDEX_NACHHOLEN="dateiindex:nachholen";
+function ohneNetzJetzt(){return typeof navigator!=="undefined"&&navigator&&navigator.onLine===false;}
+function nachholenLesen(){try{const r=JSON.parse(globalThis.localStorage?.getItem(INDEX_NACHHOLEN)||"[]");return Array.isArray(r)?r.filter((x)=>typeof x==="string"&&x):[];}catch{return[];}}
+function indexNachholenMerken(ids){try{globalThis.localStorage?.setItem(INDEX_NACHHOLEN,JSON.stringify([...new Set([...nachholenLesen(),...ids])]));}catch{/* stockage privé : le dépôt reste non indexé, comme avant */}}
+let nachholenLauf=null;
+/** Écrit les lignes d'index notées hors ligne. Rend la liste restée en attente. */
+export function dateiIndexNachholen(){
+  if(nachholenLauf)return nachholenLauf;
+  const lauf=(async()=>{
+    for(const id of nachholenLesen()){
+      if(ohneNetzJetzt())break;
+      try{const r=await dateiIndexieren(id);if(r===null)break;}catch{break;}
+      try{globalThis.localStorage?.setItem(INDEX_NACHHOLEN,JSON.stringify(nachholenLesen().filter((x)=>x!==id)));}catch{/* */}
+    }
+    return nachholenLesen();
+  })();
+  nachholenLauf=lauf;
+  lauf.finally(()=>{if(nachholenLauf===lauf)nachholenLauf=null;}).catch(()=>{});   // libéré APRÈS l'affectation (une liste vide finit sans attendre)
+  return lauf;
+}
+if(typeof window!=="undefined"&&typeof window.addEventListener==="function"){
+  window.addEventListener("online",()=>{dateiIndexNachholen();});
+  if(!ohneNetzJetzt()&&nachholenLesen().length)setTimeout(()=>{dateiIndexNachholen();},0);
+}
+
+// ============================================================
+//  L-REFUS-7 · ba04-6 (11.11.2026, TERRAIN) — UNE PHOTO OU UNE PIÈCE DÉPOSÉE HORS LIGNE.
+//  `saveFile` posait `file:<id>` puis demandait le reçu `sKopf` : hors ligne, le binaire n'avait nulle part où
+//  attendre (les clés file: sont exclues du miroir local, storage.js SPIEGEL_AUS — quota ~5 Mo) et le reçu
+//  manquait → « Datei konnte nicht gespeichert werden ». BA06-T2 avait différé la ligne d'index ; le binaire
+//  restait le trou.
+//  Ici : en équipe et hors ligne, le binaire entre dans une file IndexedDB (une entrée par id, { wert, am }) ;
+//  `saveFile` rend l'id, la ligne d'index suit BA06-T2. `getFile`/`getFileStand` lisent d'abord la file (la
+//  photo se voit sur l'appareil). Au retour du réseau (« online », et au démarrage en ligne) : `sSet(file:<id>)`
+//  sous la MÊME id, puis le reçu ; l'entrée ne quitte la file qu'après le reçu — aucun doublon, rien de perdu
+//  si le réseau retombe. Sans IndexedDB (navigation privée, vieux navigateur) : le refus honnête, en clair.
+//  Démo / poste seul : rien ne change. Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+export const DATEI_OHNE_NETZ_TEXT = "Kein Netz — die Datei wird nicht gespeichert, bitte mit Netz erneut hochladen.";
+let warteLager = null;   // { get, set, del, keys } — IndexedDB native (dateiWarteIdb.js), ou une doublure (bancs)
+/** Pour les bancs : une file en mémoire. `null` = retour à IndexedDB. */
+export function _dateiWarteschlangeSetzen(lager) { warteLager = lager; }
+function dateiOhneNetz() {
+  try { return !Speicher.DEMO && typeof Speicher.istTeamModus === "function" && Speicher.istTeamModus() && typeof navigator !== "undefined" && navigator && navigator.onLine === false; }
+  catch { return false; }
+}
+async function lager() {
+  if (warteLager) return warteLager;
+  if (typeof indexedDB === "undefined" || !indexedDB) return null;
+  try {
+    const { dateiWarteIdb } = await import("./dateiWarteIdb.js");   // porte native : idb-keyval n'est pas une dépendance déclarée
+    const native = dateiWarteIdb(); if (!native) return null;
+    warteLager = native;
+    return warteLager;
+  } catch { return null; }
+}
+async function dateiWartet(id, wert) {
+  const l = await lager();
+  if (!l) throw Object.assign(new Error(DATEI_OHNE_NETZ_TEXT), { code: "datei_ohne_netz" });
+  try { await l.set(String(id), { wert, am: new Date().toISOString() }); }
+  catch { throw Object.assign(new Error(DATEI_OHNE_NETZ_TEXT), { code: "datei_ohne_netz" }); }
+}
+async function dateiAusWarteschlange(id) {
+  if (!id) return null;
+  try { const l = await lager(); if (!l) return null; const e = await l.get(String(id)); return e && e.wert ? e.wert : null; }
+  catch { return null; }
+}
+let warteLauf = null;
+/** Envoie les binaires en attente. Rend la liste des ids encore en attente. */
+export function dateiWarteschlangeNachholen() {
+  if (warteLauf) return warteLauf;
+  const lauf = (async () => {
+    const l = await lager(); if (!l) return [];
+    for (const id of (await l.keys().catch(() => [])) || []) {
+      if (dateiOhneNetz()) break;
+      const e = await l.get(id).catch(() => null);
+      if (!e || !e.wert) { await l.del(id).catch(() => {}); continue; }
+      try {
+        await sSet("file:" + id, e.wert);
+        const kopf = await sKopf("file:" + id), da = kopf ? kopf.da : !!((await sGet("file:" + id, null)) || {}).data;
+        if (!da) break;   // pas de reçu : on garde, on repassera
+        await l.del(id);
+      } catch { break; }
+    }
+    return ((await l.keys().catch(() => [])) || []).map(String);
+  })();
+  warteLauf = lauf;
+  lauf.finally(() => { if (warteLauf === lauf) warteLauf = null; }).catch(() => {});
+  return lauf;
+}
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("online", () => { dateiWarteschlangeNachholen(); });
+  if (typeof navigator !== "undefined" && navigator && navigator.onLine !== false && typeof indexedDB !== "undefined") setTimeout(() => { dateiWarteschlangeNachholen(); }, 0);
 }

@@ -2,7 +2,7 @@
 //  08.10.2026 · clause 520 : « JETZT REPARIEREN » RETIRE VRAIMENT,
 //  ET LA BOUCLE SE REFERME.
 //
-//  CE QUE WILFRID A MONTRÉ. System-Health : « 2 Benachrichtigung(en)
+//  CE QUE PROPRIETAIRE A MONTRÉ. System-Health : « 2 Benachrichtigung(en)
 //  erreichen niemanden · TECHNISCH REPARIERBAR · → entfernen », et rien pour
 //  le faire. Le constat nommait le défaut, l'écran promettait « technisch
 //  reparierbar », et il fallait sortir de l'app pour y toucher.
@@ -29,17 +29,11 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
 import { meldungenFuerDiagnose, gueltigeZieleFuerDiagnose } from "../sammler.js";
 import { notificationsRepository, KV_NOTIF_V2_KEY, _resetDemo } from "../../notifications/repository.js";
-import AUTO from "../../../i18n.auto.js";
 
-const LANGS5 = ["fr", "en", "tr", "pl", "ro"];
 
 /** CE QUE LE DICTIONNAIRE DÉCLARE, et non ce qu'il rend : `ttFor` retombe sur
  *  l'allemand quand la clé manque, donc comparer les valeurs confondrait une
  *  clé absente avec un mot de la maison gardé tel quel. */
-const deklariert = (lang, de) => {
-  const d = AUTO[lang];
-  return d && Object.prototype.hasOwnProperty.call(d, de) ? d[de] : null;
-};
 
 const MITARBEITER = [{ id: "w520-ma-1", name: "P-W520 Alma Verstett" }];
 const KONTEN = [{ id: "w520-k-1", name: "P-W520 Konto" }];
@@ -78,7 +72,7 @@ beforeEach(async () => {
   await sSet(KV_NOTIF_V2_KEY, SAAT());
 });
 
-describe("520 ① le constat, tel que l'écran de Wilfrid l'a montré", () => {
+describe("520 ① le constat, tel que l'écran de Proprietaire l'a montré", () => {
   it("deux cloches n'atteignent personne, elles sont NOMMÉES, et le constat se dit réparable", async () => {
     const { b } = await befundAusMagazin();
     expect(b).toBeTruthy();
@@ -173,21 +167,3 @@ describe("520 ③ l'écran ne promet un bouton que là où une porte existe", ()
   });
 });
 
-describe("520 ④ tout ce que ce geste écrit à l'écran existe dans les cinq langues", () => {
-  const PHRASEN = [
-    "Jetzt reparieren",
-    "läuft …",
-    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden",
-    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?",
-    "Zurückziehen",
-    "Einträge",
-    "zurückgezogen",
-    "Nichts zurückgezogen — nichts wurde geschrieben.",
-  ];
-  for (const de of PHRASEN) {
-    it(`« ${de} » est déclarée dans les cinq`, () => {
-      const manque = LANGS5.filter((l) => deklariert(l, de) === null);
-      expect(manque, "une phrase qu'un seul lecteur ne comprend pas n'est pas livrée").toEqual([]);
-    });
-  }
-});

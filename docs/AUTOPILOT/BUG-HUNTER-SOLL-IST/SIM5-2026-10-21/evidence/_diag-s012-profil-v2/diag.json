@@ -1,0 +1,129 @@
+{
+  "quand": "2026-10-22T03:57:35.305Z",
+  "url_initiale": "https://josan-app-staging.josan-cockpit.workers.dev/",
+  "onboarding_vu": false,
+  "polls": [
+    {
+      "t_s": 2,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 4,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 6,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 8,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 10,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 12,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 14,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 16,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 18,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 20,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 22,
+      "tabbar": 0,
+      "onboarding": 0
+    },
+    {
+      "t_s": 24,
+      "tabbar": 1,
+      "onboarding": 1
+    }
+  ],
+  "onboarding_vu_tard": true,
+  "url_apres": "https://josan-app-staging.josan-cockpit.workers.dev/ma/heute",
+  "tabbar_present": 1,
+  "ma_tab_profil_present": 1,
+  "toutes_data_anker": [
+    "ma-gruss",
+    "ma-tutorial",
+    "schale-glocke",
+    "schale-glocke-knopf",
+    "ma-tabbar",
+    "ma-tab-heute",
+    "ma-tab-plan",
+    "ma-tab-stunden",
+    "ma-tab-chat",
+    "ma-tab-material",
+    "ma-tab-antr",
+    "ma-tab-profil",
+    "lage-ma.tor",
+    "lage-ma",
+    "lage-ma-horizont",
+    "lage-ma-horizont",
+    "lage-ma-horizont",
+    "lage-ma-dimension",
+    "lage-ma-dimension",
+    "lage-ma-dimension-oeffnen",
+    "lage-ma-dimension",
+    "lage-ma-dimension-oeffnen",
+    "lage-ma-dimension",
+    "lage-ma-dimension",
+    "lage-ma-dimension-oeffnen",
+    "lage-ma-dimension",
+    "lage-ma-dimension",
+    "lage-ma-grund",
+    "sakra-mappe",
+    "sakra-mappe-kopf",
+    "sakra-mappe-datum",
+    "sakra-mappe-unterwegs-tor",
+    "ln-unterwegs",
+    "ln-unterwegs-lesestand",
+    "ln-unterwegs-kopie",
+    "ln-unterwegs-uebertragen",
+    "sakra-mappe-aushaenge",
+    "sakra-mappe-aushaenge-anzahl",
+    "sakra-mappe-aushang",
+    "sakra-mappe-aushang",
+    "sakra-mappe-aushang",
+    "sakra-mappe-aushaenge-oeffnen",
+    "sakra-mappe-frei",
+    "assistent.feld",
+    "assistent.faden",
+    "assistent.eingabe",
+    "assistent.mikro",
+    "assistent.fragen",
+    "heute.abweichung.tor",
+    "ma.abweichung",
+    "ma.abweichung.zahl",
+    "ma.abweichung.oeffnen",
+    "ma.abweichung.meine",
+    "ma.abweichung.keine",
+    "josan-knopf"
+  ],
+  "corps_texte": "GUTEN MORGEN\nAlice Muster\nJosan-Bahnbetrieb\n🎓\n🇩🇪 DE\n▾\n🔎\n4\nAM\nHeute\nPlan\nStunden\nChat\nMaterial\n1\nAnträge\nProfil\nDEINE LAGE\nHEUTE\nNichts offen\nNÄCHSTE 7 TAGE\nNichts offen\nNÄCHSTE 30 TAGE\nNichts offen\n🪞\nZwilling\nnicht gemessen\n🔭\nVorschau\n0\n💬\nAssistent\n0\n📚\nErfahrung\nnicht gemessen\n🧭\nKompass\n0\n⛓️\nKette\nnicht gemessen\n🛡️\nRadar\nnicht gemessen\n\nZwilling, Erfahrung, Kette, Radar · Für Mitarbeiter gibt es dafür noch keine Quelle.\n\nHeute\n22.10.2026\nAlice Muster\nUNTERWEGS\n\nMIT NETZ Vom Server gelesen.\n\nFür unterwegs auf diesem Gerät gespeichert · 22.10.2026, 05:58\n\nJetzt übertragen\nAushänge zu bestätigen\n3\nVT2609-BE-EL4 Anschlag\n·\nnoch nicht bestätigt\nSonde VT2609 — consigne de sécurité (test campagne)\n·\nnoch nicht bestätigt\nVT2609 Sicherheitsanweisung (Kampagne, 25.09)\n·\nnoch nicht bestätigt\nLesen und bestätigen\n🛌\nFür heute steht keine Schicht in deinem Plan.\nFRAGE AN JOSAN\n🎤\nFragen\n\nDie Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.\n\nAbweichung melden\n0\n\nEtwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle bewertet, du musst nichts entscheiden.\n\nAbweichung melden\n\nDu hast noch nichts gemeldet.\n\n⚠ STAGING · TEST"
+}

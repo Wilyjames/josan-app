@@ -180,6 +180,15 @@ export async function torAufloesen(name, { torDatei = null } = {}) {
     e.schlechterName = true;
     throw e;
   }
+  // 05.11.2026 — LA RECHTE-MATRIX N'A PAS DE PORTE AU MAGASIN : son geste vit
+  // dans l'écran Stammdaten. Le banc le joue par l'adaptateur qui refait les
+  // six pas de l'écran (rechte.mjs) — sinon aucun droit n'est jamais retiré et
+  // tous les « recht-entzogen » qui suivent rougissent pour rien.
+  if (name === "rechte.schreibrechtSetzen") {
+    const { schreibrechtSetzen, RECHTE_ORT } = await import("./rechte.mjs");
+    return { name, repository, methode, fn: schreibrechtSetzen, objekt: null, zeile: null,
+      datei: "scripts/v10/lauf4/banc/rechte.mjs", adaptiert: RECHTE_ORT };
+  }
   const zeile = torZeile(name);
   const datei = (zeile && zeile.datei) || torDatei;
   // Un `.jsx` est un composant : la porte y est une fonction de l'écran, pas

@@ -42,7 +42,7 @@
 //  vraie cause : les montants existent, ce profil n'a pas le droit de les
 //  lire.
 //
-//  CE QUE CE CORRECTIF NE TRANCHE PAS, et qui remonte à Wilfrid (FRAGEN) :
+//  CE QUE CE CORRECTIF NE TRANCHE PAS, et qui remonte à Proprietaire (FRAGEN) :
 //  l'Einsatzleitung DOIT-ELLE voir ces euros ? Le Wortlaut lui donne le
 //  suivi ; la serrure lui refuse les taux. Les réconcilier — lui ouvrir
 //  `lohn.select`, ou servir des totaux calculés côté serveur sans exposer
@@ -61,7 +61,8 @@ describe("n°392 · la ventilation ne rend pas 0,00 € quand elle n'a pas le dr
   it("① le fait qui a causé le défaut est toujours vrai : lohnauto sans les taux", () => {
     // Si un jour ce rôle reçoit les taux, ce test tombe — et c'est voulu :
     // il faudra alors relire le correctif, pas le contourner.
-    expect(DISPO_ALLOW.einsatzleiter).toContain("lohnauto");
+    // G40 (Proprietaire 09.11) : l Einsatzleitung n a même plus la vue lohnauto — le correctif reste vrai pour un profil qui verrait le suivi sans les taux.
+    expect(DISPO_ALLOW.einsatzleiter).not.toContain("lohnauto");
     expect(darfLohnsaetze("einsatzleiter")).toBe(false);
     // Les trois rôles qui règlent la paie les lisent, eux.
     for (const r of ["master", "chefin", "lohn"]) expect(darfLohnsaetze(r)).toBe(true);
@@ -73,9 +74,9 @@ describe("n°392 · la ventilation ne rend pas 0,00 € quand elle n'a pas le dr
   });
 
   // ============================================================
-  //  03.09.2026 — WILFRID TRANCHE (Q15 / Q16). CE BANC ÉPINGLAIT L'ÉTAT
+  //  03.09.2026 — PROPRIETAIRE TRANCHE (Q15 / Q16). CE BANC ÉPINGLAIT L'ÉTAT
   //  D'AVANT LA DÉCISION, et il le disait lui-même : « CE QUE CE CORRECTIF
-  //  NE TRANCHE PAS, et qui remonte à Wilfrid (FRAGEN) : l'Einsatzleitung
+  //  NE TRANCHE PAS, et qui remonte à Proprietaire (FRAGEN) : l'Einsatzleitung
   //  DOIT-ELLE voir ces euros ? » (en-tête ci-dessus, inchangé).
   //
   //  LA RÉPONSE : la paie se lit à DEUX étages. Les TAUX NOMINATIFS restent
@@ -84,9 +85,17 @@ describe("n°392 · la ventilation ne rend pas 0,00 € quand elle n'a pas le dr
   //  donne le suivi. ③ et ④ suivent la décision — ce que le n°392 défendait
   //  vraiment, « jamais un faux zéro », reste debout et se mesure en ③.
   // ============================================================
+  it("27.10.2026 — Inhaber-QCM ersetzt Q16 : les deux cellules € reprennent une garde de RÔLE (master/chefin/lohn)", () => {
+    // L'option « Einsatzleiter » n'a PAS été choisie : hors LOHN_JE_PERSON,
+    // la colonne dit « — », photo du mois clos comprise. Le garde du ZÉRO
+    // (③ ci-dessous) reste la marche suivante.
+    expect(VUE).toContain("const euroJePerson = siehtLohnJePerson(drole);");   // K4-QCM-LUECKEN 30.10 (Lücke 3) : ohne Profil kein €
+    expect((VUE.match(/\{!euroJePerson \? STRICH : /g) || []).length).toBe(2);
+  });
+
   it("③ un euro NUL sur des heures réelles ne s'affiche jamais sans le droit de lire le taux", () => {
-    // Q16 : le garde de RÔLE a quitté les deux cellules € — le suivi
-    // s'affiche. Ce qui reste gardé, c'est le ZÉRO du n°392 : un montant nul
+    // Q16 (03.09) avait retiré le garde de RÔLE ; depuis le 27.10.2026
+    // l'Inhaber-QCM le remet (test au-dessus). Ici, le zéro. Ce qui reste gardé, c'est le ZÉRO du n°392 : un montant nul
     // sur des heures travaillées, sans droit sur le taux, reste « — ».
     expect(VUE).toContain("const betragZeigen");
     expect(VUE).toMatch(/betragZeigen\s*=\s*\(betrag,\s*stunden\)\s*=>\s*saetzeLesbar/);

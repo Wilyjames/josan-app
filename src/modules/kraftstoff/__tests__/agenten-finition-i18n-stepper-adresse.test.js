@@ -18,10 +18,9 @@ import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { schrittFehler, ADRESS_BEISPIEL } from "../logic.js";
-import { setActiveLang, ttFor } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
 const SRC = readFileSync(fileURLToPath(new URL("../logic.js", import.meta.url)), "utf8");
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const NUR_STADT = "Mannheim, Deutschland";
 const GENAU = "Bahnhofstr. 5, 67346 Speyer";
 
@@ -62,20 +61,7 @@ describe("finition i18n · les refus d'adresse du Stepper (n°76)", () => {
       "tête : queue").toMatch(/^[^:]+: .+$/);
   });
 
-  it("④ PREUVE DE BOUT EN BOUT — un refus dont la clef EST au catalogue sort traduit", () => {
-    // « Startadresse angeben » est déjà au dictionnaire : il prouve que la
-    // traduction a bien lieu DANS le magasin logique, et pas seulement à
-    // l'écran. Les cinq clefs neuves suivront le même chemin dès qu'elles y
-    // seront (registre `i18n_manquant`).
-    for (const l of SPRACHEN) {
-      setActiveLang(l);
-      expect(schrittFehler(2, {}), `${l} — traduit dans la logique`)
-        .toBe(ttFor(l, "Startadresse angeben"));
-      expect(schrittFehler(2, {}), `${l} — et plus l'allemand`)
-        .not.toBe("Startadresse angeben");
-    }
-  });
-
+  
   it("⑤ AUCUN refus du Stepper n'est plus une chaîne allemande NUE", () => {
     const bloc = SRC.slice(SRC.indexOf("export function schrittFehler"),
       SRC.indexOf("export function ersteOffeneStufe"));

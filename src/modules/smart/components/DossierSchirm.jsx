@@ -47,6 +47,7 @@ import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten,
   dossierAufschubBis, dossierMorgen } from "../../../lib/smart/dossierBestand.js";
 import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import VerbundenKnopf from "./VerbundenKnopf.jsx"; import { dossierSichtbar as dossierSichtbarA2 } from "../../../lib/smart/dossierBestand.js"; import { readFromKarte as readFromKarteA2 } from "../../../data/backendFlag.js";   /* AUDIT2-1113 A2-outils-08 : posé sur une ligne existante */   // PLAN SMART 12.11 · CH5
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
  *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.
@@ -293,6 +294,10 @@ function Entscheidungen({ akte }) {
 export default function DossierSchirm({
   dossier, onGehZu = null, akte = null, onGeste = null, traeger = null,
   onListe = null, mitKette = false, jetzt = undefined,
+  // PLAN SMART 12.11 · CH5 — le monde de la file et le profil, pour le volet
+  // « Verbunden » du dossier (AUS smart.verbunden_alle). Sans monde, pas de
+  // bouton : un volet tout « nicht gelesen » n'apprend rien.
+  verbundenWelt = null, profil = "",
 }) {
   // Le dossier n'a pas pu être lu : la page le dit, et distingue le dossier
   // CLOS (la tâche a quitté la file, ce qui est la fin normale) du reste.
@@ -319,7 +324,7 @@ export default function DossierSchirm({
     );
   }
 
-  const { kopf, ursprung, folgen, kette, beteiligte, abschluss, verlauf, aufschub } = dossier;
+  if (dossierLinkGesperrt(akte, profil)) return <DossierGesperrt onListe={onListe} />;   const { kopf, ursprung, folgen, kette, beteiligte, abschluss, verlauf, aufschub } = dossier;   // AUDIT2-1113 A2-outils-08
   const stand = dossierStandLesen(dossier);
 
   return (
@@ -537,6 +542,35 @@ export default function DossierSchirm({
             </ol>
           ) : <div className="ds-leer">{tt("Noch kein Eintrag zu diesem Dossier.")}</div>}
       </Teil>
+      {verbundenWelt && !!dossier.id && (
+        <VerbundenKnopf objekt={{ art: "dossier", id: dossier.id }} welt={verbundenWelt} profil={profil} onGehZu={onGehZu} />
+      )}
+    </div>
+  );
+}
+
+// AUDIT2-1113 A2-outils-08 — posé en FIN de fichier (les lignes du haut sont citées par numéro).
+/** AUDIT2-1113 A2-outils-08 — interrupteur `read_from["smart:dossier_link_sicht"]` (AUS par défaut,
+ *  docs/schalter/smart-dossier-link-sicht.md). EIN : un dossier GARDÉ ouvert par lien ne se montre
+ *  qu'au profil que `dossierSichtbar` admet — la liste le filtrait déjà, le lien non. */
+export const DOSSIER_LINK_SCHALTER = "smart:dossier_link_sicht";
+export function dossierLinkGesperrt(akte, profil, karte = null) {
+  let an = false;
+  try { const k = karte || readFromKarteA2(); an = !!k && k[DOSSIER_LINK_SCHALTER] === "ein"; } catch { an = false; }
+  if (!an || !akte) return false;
+  return !dossierSichtbarA2(akte, profil);
+}
+function DossierGesperrt({ onListe }) {
+  return (
+    <div className="ds" data-anker="dossier.schirm">
+      <div className="ds-ungelesen" data-anker="dossier.nicht-freigegeben">
+        <span className="ds-ungelesen-wort">{tt("nicht freigegeben")}</span>
+        <span className="ds-grund">{tt("Dieses Dossier ist für dein Profil nicht freigegeben.")}</span>
+      </div>
+      {typeof onListe === "function" && (
+        <button type="button" className="ds-geh ds-zur-liste" data-anker="dossier.zur-liste"
+          onClick={() => onListe()}>{tt("Alle Dossiers")}</button>
+      )}
     </div>
   );
 }

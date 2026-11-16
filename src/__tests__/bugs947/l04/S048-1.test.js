@@ -32,7 +32,7 @@ describe("S048-1 · le montant des couts sans Baustelle garde ses centimes", () 
   });
 
   it("③ l'euro rond reste l'euro rond", () => {
-    expect(texte([{ id: "k1", betragCt: 100000, baustelle: "" }])).toContain("1000,00 €");
+    expect(texte([{ id: "k1", betragCt: 100000, baustelle: "" }])).toContain("1.000,00 €");
   });
 
   it("④ CE QUI NE CHANGE PAS : tout attribue reste un vert", () => {
@@ -42,3 +42,8 @@ describe("S048-1 · le montant des couts sans Baustelle garde ses centimes", () 
     expect(b.text).toBe("alle Kosten zugeordnet");
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

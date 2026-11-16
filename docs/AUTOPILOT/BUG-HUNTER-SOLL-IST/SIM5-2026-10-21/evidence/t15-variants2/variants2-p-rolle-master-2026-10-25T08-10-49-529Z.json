@@ -1,0 +1,119 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:10:29.984Z",
+ "build": "index-C6paDQ0l.js",
+ "cherche": [
+  "Alice Muster",
+  "Benoit Muster",
+  "Cem Muster",
+  "Daria Muster",
+  "Elena Beispiel",
+  "Vorschuss",
+  "AZK",
+  "Musterstadt"
+ ],
+ "ecrans": [
+  {
+   "voie": "menu",
+   "cible": "Anträge~",
+   "etat": {
+    "pfad": "/antr",
+    "titre": "",
+    "texte": "Anträge 99+ 🔎 🌙 Deutsch ▾ 🔑 KOMMUNIKATION › Anträge ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. ☎ Abwesenheit erfassen ! OFFEN (13) 📝 TIERS-060 · Sonstiger Antrag Sonstiger Antrag — test VT2609 (geste libre) 25.9.2026 → in Prüfung Genehmigen Ablehnen 🤒 TIERS-101 · Krankmeldung (AU) Krank 2026-09-26 26.9.2026 · 2026-09-26 → 2026-09-26 → in Prüfung Bestätigen Ablehnen 📝 TIERS-060 · Sonstiger Antrag Double-clic — test VT2609 1789330173957 30.9.2026 → in Prüfung Genehmigen Ablehnen 🤒 TIERS-066 · Krankmeldung (AU) Krank 2026-10-02 2.10.2026 · 2026-10-02 → 2026-10-02 → in Prüfung Bestätigen Ablehnen 🏖 TIERS-060 · Urlaub / Abwesenheit Urlaub – BE2609 mitarbeiter-urlaub · Kontrolle der Bildschirm-Rezepte 7.10.2026 · 2026-11-02 → 2026-11-02 → in Prüfung Genehmigen Ablehnen 🤒 TIERS-060 · Krankmeldung (AU) Krank 2026-11-23 · BE2609 mitarbeiter-krank · Kontrolle der Bildschirm-Rezepte 7.10.2026 · 2026-11-23 → 2026-11-23 📎 AU-Bescheinigung herunterladen (be2609-au-bescheinigung-1789626525496.png) 📎 zuerst öffnen → in Prüfung Bestätigen Ablehnen 💬 TIERS-060 · Mitarbeitergespräch BE2609 mitarbeiter-gespraech · Gespräch über den Einsatzbereich, gern Di/Mi 7.10.2026 → in Prüfung Genehmigen Ablehnen 📝 TIERS-060 · Sonstiger Antrag Arbeitshose Groesse 52 fehlt seit zwei Wochen BE-SONST-MU55FL4B 7.10.2026 → in Prüfung Genehmigen Ablehnen 📝 TIERS-060 · Sonstiger Antrag Arbeitshose Groesse 52 fehlt seit zwei Wochen BE-SONST-MU5G7G8I 7.10.2026 → in Prüfung Genehmigen Ablehnen 🤒 TIERS-023 · Krankmeldung (AU) telefonisch gemeldet — erfasst von Verwaltung · VT2609-BE verwaltung-abwesenheit-telefonisch 2026-11-16 7.10.2026 · 2026-11-16 → 2026-11-16 → in Prüfung Bestätigen Ablehnen 🏖 Alice Muster · Urlaub / Abwesenheit Urlaub – SIM5 S038 auto-service (S1B remesure 24.10) — depot par le salarie lui-meme, 2026-11-12->2026-11-12 24.10.2026 · 2026-11-12 → 2026-11-12 → in Prüfung Genehmigen Ablehnen 🤒 Benoit Muster · Krankmeldung (AU) Krank 2026-11-17 – 2026-11-18 · SIM5 S042 (S1B remesure 25.10) — signalement maladie par le salarie, 2026-11-17->2026-11-18 25.10.2026 · 2026-11-17 → 2026-11-18 📎 AU-Bescheinigung herunterladen (au.png) 📎 zuerst öffnen → in Prüfung Bestätigen Ablehnen 💬 Cem Muster · Mitarbeitergespräch SIM5 S050 (S1B remesure 25.10) — demande d'entretien, besoin de parler des horaires de la semaine FIN 25.10.2026 → in Prüfung Genehmigen Ablehnen · IN PRÜFUNG (0) Keine Einträge. · RÜCKFRAGE (0) Keine Einträge. · GENEHMIGT (40) 🤒 TIERS-107 · Krankmeldung (AU) Krank 2026-09-25 25.9.2026 · 2026-09-25 → 2026-09-25 GENEHMIGT → ablehnen → stornieren → offen 🤒 TIERS-011 · Krankmeldung (AU) Krank 2026-09-28 28.9.2026 · 2026-09-28 → 2026-09-28 GENEHMIGT → ablehnen → stornieren → offen 🏖 TIERS-023 · Urlaub / Abwesenheit Urlaub 28.9.2026 · 2026-09-28 → 2026-09-28 GENEHMIGT → ablehnen → stornieren → offen 🤒 TIERS-066 · Krankmeldung (AU) Krank 2026-09-29 29.9.2026 · 2026-09-29 → 2026-09-29 GENEHMIGT → ablehnen → stornieren → offen 🤒 TIERS-064 · Krankmeldung (AU) Krank 2026-09-29 29.9.2026 · 2026-09-29 → 2026-09-29 GENEHMIGT → ablehnen → stornieren → offen 🤒 TIERS-101 · Krankmeldung (AU) Krank 2026-09-29 29.9.2026 · 2026-09-29 → 2026-09-29 GENEHMIGT → ablehnen → stornieren → offen 🤒 TIERS-105 · Krankmeldung (AU) Krank 2026-09-29 29.9.2026 · 2026-09-29 → 2026-09-29 GENEHMIGT → ablehnen → stornieren → offen 🤒 TIERS-023 · Krankmeldung (AU) Krank 2026-09-29 29.9.2026 · 2026-09-29 → 2026-09-29 GENEHMIGT → ablehnen → stornieren → offen 🤒 TIERS-036 · Krankmeldung (AU) Krank 2026-09-30 30.9.2026 · 2026-09-30 → 2026-09-30 GENEHMI",
+    "trouve": {
+     "Alice Muster": true,
+     "Benoit Muster": true,
+     "Cem Muster": true,
+     "Daria Muster": true,
+     "Elena Beispiel": true,
+     "Vorschuss": true,
+     "AZK": false,
+     "Musterstadt": false
+    },
+    "refus": [],
+    "tableaux": [],
+    "onglets": [
+     "‹KOMMUNIKATION",
+     "KOMMUNIKATION",
+     "☆",
+     "🔗\nLink kopieren"
+    ]
+   }
+  },
+  {
+   "voie": "menu",
+   "cible": "Leistungsnachweise~",
+   "etat": {
+    "pfad": "/ln/kw43-2026",
+    "titre": "",
+    "texte": "Leistungsnachweise ‹ KW 43 · 19.10-25.10.26 ▾ › 99+ 🔎 🌙 Deutsch ▾ 🔑 PLANUNG › Leistungsnachweise › KW 43 ☆ 🔗 Link kopieren JOSAN DENKT MIT +8 🧭 KOMPASS 📥 Leistungsnachweis ohne Zuordnung kl:05.10-11.10.26|0#0 Warum? Erledigen Später 🧭 KOMPASS 📥 Leistungsnachweis ohne Zuordnung VT2609-B05 Darmstadt Warum? Erledigen Später 🧭 KOMPASS 📥 Leistungsnachweis ohne Zuordnung kl:05.10-11.10.26|17#2 Warum? Erledigen Später 🚨 15 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP). → Ohne LN (Zeitraum) 🚨 144 Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist. 21.09-27.09.26 · 28.09-04.10.26 · 05.10-11.10.26 · 12.10-18.10.26 🎯 WOMIT ANFANGEN Nicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe. GEARBEITET, ABER VON KEINEM LN GEDECKT Eine Schätzung aus den geleisteten Stunden — nie ein gesicherter Erlös. Sie sagt, wo nachzuhaken sich lohnt. 🚧 U310 Baustelle Muster A 0 H U310 Baustelle Muster A: 3 erfolgreiche Schicht(en), 0 h ohne LN 🚧 VT2609-B01 Frankfurt 0 H VT2609-B01 Frankfurt: 33 erfolgreiche Schicht(en), 0 h ohne LN 🚧 VT2609-B02 Mannheim 0 H VT2609-B02 Mannheim: 29 erfolgreiche Schicht(en), 0 h ohne LN 🚧 VT2609-B06 Nürnberg 0 H VT2609-B06 Nürnberg: 21 erfolgreiche Schicht(en), 0 h ohne LN 🚧 VT2609-B07 Kaiserslautern 0 H VT2609-B07 Kaiserslautern: 21 erfolgreiche Schicht(en), 0 h ohne LN 🚧 VT2609-B03 Karlsruhe 0 H VT2609-B03 Karlsruhe: 26 erfolgreiche Schicht(en), 0 h ohne LN 15 OHNE LN 26 OHNE RE 0 ZU PRÜFEN 0/26 KOMPLETT (LN & RE) Ohne LN (Zeitraum)15 Nach Tag Präsenz Rechnungen26 Tankbelege2 LNW-Vorbereitung Postfach Sakra-Kanal Sakra-Qualität Dateien Verlauf LN-Dossier Klassisch ⏰ Fehlende anmahnen 0/26 Boxen komplett 06 BAUSTELLEN­BOXEN OHNE LN · 19.10-25.10.26 Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — außer stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig. 🗓 19.10.26 🛠 VT2609-B01 Frankfurt 📄 ANGEFORDERT OHNE LN OHNE RE 13:00-19:00 · DB InfraGO · RB Mitte · A9001001 ⭐ TIERS-025 MO LN? ⏳ Wartet auf den Leistungsnachweis des Sakra Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet. ⭐ Sakra anschreiben 📨 LN anfordern 🗂 LN selbst hochladen 🗓 19.10.26 🛠 VT2609-B07 Kaiserslautern 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-10:40 · DB InfraGO · RB Südwest · A9001007 Kein Sakra — ganzes Team: TIERS-066 MO LN? ⏳ Wartet auf den Leistungsnachweis des Sakra Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet. 📨 Team anschreiben 📨 LN anfordern 🗂 LN selbst hochladen 🗓 20.10.26 🛠 VT2609-B01 Frankfurt 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-19:46 · DB InfraGO · RB Mitte · A9001001 Kein Sakra — ganzes Team: TIERS-060 DI LN? ⏳ Wartet auf den Leistungsnachweis des Sakra Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet. 📨 Team anschreiben 📨 LN anfordern 🗂 LN selbst hochladen 🗓 20.10.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraGO · RB Südwest · A9001002 Kein Sakra — ganzes Team: TIERS-011 DI LN? ⏳ Wartet auf den Leistungsnachweis des Sakra Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum ",
+    "trouve": {
+     "Alice Muster": false,
+     "Benoit Muster": false,
+     "Cem Muster": false,
+     "Daria Muster": false,
+     "Elena Beispiel": false,
+     "Vorschuss": false,
+     "AZK": false,
+     "Musterstadt": false
+    },
+    "refus": [
+     "🚨 15 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).\n→ Ohne LN (Zeitraum)",
+     "🚨 144 Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.\n21.09-27.09.26 · 28.09-04.10.26 · 05.10-11.10.26 · 12.10-18.10.26"
+    ],
+    "tableaux": [],
+    "onglets": [
+     "‹PLANUNG›",
+     "Leistungsnachweise",
+     "PLANUNG",
+     "Leistungsnachweise",
+     "☆",
+     "🔗\nLink kopieren"
+    ]
+   }
+  },
+  {
+   "voie": "menu",
+   "cible": "Kraftstoff~",
+   "etat": {
+    "pfad": "/fuel/kw43-2026",
+    "titre": "",
+    "texte": "Kraftstoff ‹ KW 43 · 19.10-25.10.26 ▾ › 99+ 🔎 🌙 Deutsch ▾ 🔑 PLANUNG › Kraftstoff › KW 43 ☆ 🔗 Link kopieren JOSAN DENKT MIT 🧭 KOMPASS 🧾 Tankbeleg fehlt 2 Warum? Erledigen Später 🧭 KOMPASS ⛽ Kraftstoff-Anfrage offen 9 Warum? Erledigen Später ⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚗 FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN (2) ⛽ VT2609-B04 Saarbrücken am 2026-09-24: Fahrgemeinschaft mit 1 Fahrzeug(en) bestätigt — aber 2 getrennte Kraftstoff-Anfragen ⛽ VT2609-B05 Darmstadt am 2026-09-24: Fahrgemeinschaft mit 1 Fahrzeug(en) bestätigt — aber 2 getrennte Kraftstoff-Anfragen 🚨 2 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: TIERS-060, TIERS-060 → Belege & Konten ⛽ Anfragen9 🧾 Belege & Konten4 🛠 Zuordnung ↩ Rückzahlungen 📈 Verbrauch Σ Bericht ⚙ Einstellungen ⛽ ANFRAGEN — FREIGABE (9 offen) 🏠 1 UNTERKUNFT PRÜFEN 2650,00 € bisher diesen Monat 3286,00 € hochgerechnet auf den Monat vt2609-fz-08 teuerstes Fahrzeug · 1650,00 € Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. TIERS-060 EINGEREICHT UNGEWÖHNLICH 24.09.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 0 km Diese Woche, gleiche Baustelle bereits freigegeben: 200,00 € ausgezahlt: 200,00 € VORSCHLAG 0,00 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen TIERS-105 EINGEREICHT UNGEWÖHNLICH 24.09.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … und zurück 🚐 Bus · N-VT 2606 · Sprinter Nürnberg ≈ 0 km Diese Woche, gleiche Baustelle bereits freigegeben: 900,00 € ausgezahlt: 900,00 € 🏠 Tankgeld oder Unterkunft prüfen DRINGEND Unterkunft vorhanden (VT2609-U04 Nürnberg), trotzdem Tank für 2 Tage: nur Hin und Zurück wären nötig Tank diese Woche: 900,00 € für 2 Tag(e) (3 Anfragen) bei 5 geplanten Tagen täglich pendeln ≈ 2250,00 € 5 × 450,00 € = 2250,00 € täglich pendeln ; mit Unterkunft nur Hin am Anfang und Zurück am Ende ≈ 450,00 € Nicht nur die Chefin: diese Prüfung macht, wer freigibt. Vergleich im Modul Unterkunft → Entscheidung. VORSCHLAG 0,00 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen TIERS-060 EINGEREICHT UNGEWÖHNLICH 01.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12 ● Bahnhofstraße 1, 64293 Darmstadt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 68,2 km Diese Woche, gleiche Baustelle bereits freigegeben: 300,00 € ausgezahlt: 300,00 € VORSCHLAG 13,37 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen TIERS-091 EINGEREICHT 01.10.2026 06:00 🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 01.10.26 · 13:00-19:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ↩ … und zurück 🚗 Auto · SB-VT 2604 · Kombi Saarbrücken ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen TIERS-064 EINGEREICHT UNGEWÖHNLICH 01.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 01.10.26 · 13:00-19:00 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … und zurück 🚗 Auto · AB-VT 2608 · Pritsche Aschaffenburg ≈ 0 km Diese Woche, gleiche Baustelle bereits freigegeben: 250,00 € ausgezahlt: 250,00 € VORSCHLAG 0,00 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen TIERS-060 EINGEREICHT 07.10.2026 10:00 ⭐ Besonderheit: „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R-BELEG“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-R-BELEG ◉ Rheinstr. 5, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 0 km 📎 be2609-ks1-R-beleg-1790315314799.png ▾ VOR DER ENTSCHEIDUNG ÖFFNEN VORSCHLAG 0,00 €",
+    "trouve": {
+     "Alice Muster": false,
+     "Benoit Muster": false,
+     "Cem Muster": false,
+     "Daria Muster": false,
+     "Elena Beispiel": false,
+     "Vorschuss": false,
+     "AZK": false,
+     "Musterstadt": false
+    },
+    "refus": [
+     "🚨 2 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: TIERS-060, TIERS-060\n→ Belege & Konten"
+    ],
+    "tableaux": [],
+    "onglets": [
+     "‹PLANUNG›",
+     "Kraftstoff",
+     "PLANUNG",
+     "Kraftstoff",
+     "☆",
+     "🔗\nLink kopieren",
+     "⛽ Anfragen9",
+     "🧾 Belege & Konten4",
+     "🛠 Zuordnung",
+     "↩ Rückzahlungen",
+     "📈 Verbrauch",
+     "Σ Bericht",
+     "⚙ Einstellungen"
+    ]
+   }
+  }
+ ],
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ }
+}

@@ -37,15 +37,31 @@ describe("R07 · A15 — les clauses, VERBATIM puis jouees", () => {
       .toContain("les document type  ou les register ne doivent pas etre je funktion.parceque si les voraussetzung ne sont pas respecter c est tout les fonctions qui sont bloqué");
     // JOUEE : un type Pflicht sans AUCUNE fonction nommee bloque un homme dont
     // la fonction n'est meme pas au registre.
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Proprietaire), mot pour mot : « La fonction SAS et
+    // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
+    // doit pas être un facteur bloquant pour ces trois fonctions-là. »
+    // La clause 75 se joue donc sur un Pflicht que la décision ne touche pas (l'Aufenthaltstitel) : il ferme TOUT,
+    // Helfer et SAS compris. Le Bahnarzt est jugé juste après, sur la règle nouvelle.
     const t = await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-A15-Bahnarzt", kategorie: "medizinisch", pflicht: true, voraussetzungFuerFunktionen: [] });
+      name: "P-A15-Aufenthaltstitel", kategorie: "aufenthalt_arbeit", pflicht: true, voraussetzungFuerFunktionen: [] });
     expect(istVoraussetzung(t)).toBe(true);
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-A15-ma", typId: t.id, ablaufAm: "2025-01-01",
       pruefung: { status: "geprueft", wer: "P-Verwaltung" } });
     const u = await verwaltungRepository.uebersicht();
-    for (const fn of [[], ["100 SI"], ["200 BÜP"], ["300 SAKRA"]])
+    for (const fn of [[], ["100 SI"], ["200 BÜP"], ["300 SAKRA"], ["200 HELFER"], ["250 BAE"], ["300 SAS"]])
       expect(maPlanbar(u.maDokumente, u.dokumentTypen, fn, NOW).planbar,
         `bloque aussi pour ${JSON.stringify(fn)}`).toBe(false);
+    // 10.11.2026 : un Pflicht nommé Bahnarzt ferme toujours le Sipo — plus Helfer, BAE, SAS, ni l'homme SANS fonction, qui se lit Helfer (restes 2 A).
+    const arzt = await verwaltungRepository.dokumentTypSpeichern({
+      name: "P-A15-Bahnarzt", kategorie: "medizinisch", pflicht: true, voraussetzungFuerFunktionen: [] });
+    expect(istVoraussetzung(arzt), "« peut-il bloquer quelqu'un ? » : oui, toujours").toBe(true);
+    const arztDok = [{ id: "P-A15-d2", mitarbeiterId: "P-A15-ma", typId: arzt.id, ablaufAm: "2025-01-01",
+      createdAt: "2025-01-01T08:00:00.000Z" }];
+    for (const fn of [["100 SI"], ["375 HIB"], ["100 SI", "200 HELFER"]])
+      expect(maPlanbar(arztDok, [arzt], fn, NOW).planbar, `Bahnarzt périmé : fermé pour ${JSON.stringify(fn)}`).toBe(false);
+    for (const fn of [[], ["200 HELFER"], ["250 BAE"], ["300 SAS"], ["200 HELFER", "250 BAE", "300 SAS"]])
+      expect(maPlanbar(arztDok, [arzt], fn, NOW).planbar, `Bahnarzt périmé : ouvert pour ${JSON.stringify(fn)}`).toBe(true);
+    expect(maPlanbar(arztDok, [arzt], ["100 SI", "200 HELFER"], NOW).gesperrteFunktionen, "Sipo seulement").toEqual(["100"]);
     // Et la precision du 04.08 : le type s'appelle « Prüfungsschein ».
     expect(WORTLAUT).toContain("sipo n est pas un schein le ducument typ c est prüfungsschein");
     await verwaltungRepository.standardTypenSicherstellen();
@@ -143,8 +159,14 @@ describe("R07 · A14 — le poids : 69 dossiers × 5 types Pflicht, au regime ST
     const u = await verwaltungRepository.uebersicht();
     const streng = { dokumentRegel: "auch_fehlend" };
     const t0 = Date.now();
-    const gesperrt = nichtPlanbar(mitarbeiter, u.maDokumente, u.dokumentTypen, u.maFunktionen, NOW, streng);
+    // restes 2 A (10.11.2026) : les 69 du relevé sont des Sipo — sans fonction ils se liraient Helfer, et Bahnarzt / Psycho ne les fermeraient plus.
+    const sipo = Object.fromEntries(mitarbeiter.map((m) => [m.id, ["100 SI"]]));
+    const gesperrt = nichtPlanbar(mitarbeiter, u.maDokumente, u.dokumentTypen, sipo, NOW, streng);
     const ms = Date.now() - t0;
+    const ohneFn = nichtPlanbar(mitarbeiter, u.maDokumente, u.dokumentTypen, u.maFunktionen, NOW, streng);
+    expect(ohneFn, "sans fonction (lus Helfer) : toujours 69, fermés par les TROIS autres Pflicht").toHaveLength(69);
+    expect(ohneFn.map((x) => x.gruende.map((g) => g.typName).sort().join("|")).filter((x, i, a) => a.indexOf(x) === i))
+      .toEqual(["P-Arbeitserlaubnis|P-Aufenthaltstitel|P-Ausbildungs-FIT"]);
 
     expect(gesperrt, "le releve du 22.08 : 69").toHaveLength(69);
     expect(gesperrt[1].gruende, "cinq motifs par homme").toHaveLength(5);

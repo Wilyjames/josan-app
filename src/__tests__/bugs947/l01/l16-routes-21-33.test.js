@@ -53,11 +53,11 @@ describe("n°21 — changer de semaine pendant un calcul de km", () => {
 
 describe("n°33 — le rapport hebdomadaire ne compare plus des chiffres mensuels", () => {
   it("l'indice du radar qui compare deux MOIS ne nait qu'en mode mois", () => {
-    expect(APP).toContain("if(i>0&&mode!==\"woche\"){const cur=proMonat[selM],prev=proMonat[vorMonatSchluessel(selM)]||null;");
+    expect(APP).toContain("if(i>0&&mode!==\"woche\"){   // n°6"); expect(APP).toContain("const m0=SV&&SV.marge!=null?"); expect(APP).toContain("anker:vorMonatSchluessel(selM)+\"-15\""); // 27.10.2026 liste des modules n°6 : les deux marges viennent de la Statistik (useFirmenErgebnisse), le mois précédent reste le mois civil précédent
   });
 
   it("et le radar se recalcule quand on change de mode", () => {
-    expect(APP).toContain("return out;},[proMonat,selM,G,KM,ausGedeckt,mode]);");
+    expect(APP).toContain("return out;},[proMonat,selM,G,KM,ausGedeckt,mode,SE,SV]);");   // n°6 : SE/SV (Statistik) en dépendances
   });
 
   it("le reste du rapport lisait DEJA la periode, et les deux comparaisons mensuelles etaient gardees", () => {

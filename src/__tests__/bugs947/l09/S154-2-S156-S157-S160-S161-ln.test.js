@@ -44,6 +44,7 @@ import { bisNaechsteMethode } from "../../_fenster.js"; // TRAIN 3 : la borne d 
 import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { abschlussRepository } from "../../../modules/abschluss/repository.js";
+import { verlaufListe } from "../../../lib/verlauf.js";
 import { rechnungAbgleich as rechnungAbgleichModell } from "../../../modules/ln/rechnung.js";
 import { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY }
   from "../../../modules/ln/rechnungRepository.js";
@@ -151,27 +152,45 @@ describe("S160-8 / S161-1 / S161-2 — l'argent et le verrou du mois", () => {
   // Lundi 29.12.2025, dimanche 04.01.2026 : son mois est 2025-12.
   const KEY_UEBER_JAHR = "29.12-04.01.26|0";
 
-  it("S161-1 — décembre 2025 clos refuse le refus d'un Vorschlag de cette semaine", async () => {
+  // ------------------------------------------------------------
+  //  28.10.2026 · EXT-05b — LES TROIS CAS S161 ADAPTÉS, datés. Inhaber-Entscheid
+  //  du 28.10.2026 (Koordinator PR #6) : « erlauben, aber verfolgen » — une
+  //  facture ne change aucun salaire ; rattacher, refuser, détacher passent aussi
+  //  dans un mois de paie clos, et le geste est NOTÉ au Verlauf. Ce que S161-1 a
+  //  corrigé (le mois du LUNDI, année comprise) tient : c'est maintenant le
+  //  Vermerk qui doit nommer 2025-12, et non 2026-12. Avant : `rejects.toThrow(/2025-12/)`
+  //  et la clé intacte.
+  // ------------------------------------------------------------
+  const vermerkVon = async (aktion) => ((await verlaufListe("ln")) || [])
+    .find((e) => e && e.aktion === aktion && e.ref === KEY_UEBER_JAHR);
+
+  it("S161-1 — décembre 2025 clos : le refus d'un Vorschlag de cette semaine passe et NOTE 2025-12", async () => {
     await schliesse("2025-12");
-    await expect(rechnungRepository.ablehnen({ key: KEY_UEBER_JAHR,
-      nr: "R-1", betrag: 9000, grund: "doppelt", akteur: AKTEUR, baustelle: "BAU-A" }),
-    "la porte demandait 2026-12 — un mois qui n'est pas clos").rejects.toThrow(/2025-12/);
+    const r = await rechnungRepository.ablehnen({ key: KEY_UEBER_JAHR,
+      nr: "R-1", betrag: 9000, grund: "doppelt", akteur: AKTEUR, baustelle: "BAU-A" });
+    expect(r.rec.nach_abschluss, "la porte demandait 2026-12 — un mois qui n'est pas clos").toEqual(["2025-12"]);
+    expect((await vermerkVon("rechnung_vorschlag_abgelehnt")).details)
+      .toMatchObject({ nachAbschluss: ["2025-12"], vermerk: "nach Abschluss abgelehnt" });
   });
 
-  it("S161-2 — `aufheben` passe maintenant devant le verrou du mois", async () => {
+  it("S161-2 — `aufheben` dans le mois clos : passe, noté", async () => {
     await sSet(RECHNUNG_ZUORDNUNG_KEY, { [KEY_UEBER_JAHR]: { nr: "R-1", betrag: 9000, bestaetigt: true } });
     await schliesse("2025-12");
-    await expect(rechnungRepository.aufheben({ key: KEY_UEBER_JAHR, akteur: AKTEUR,
-      baustelle: "BAU-A", grund: "Rechnung war falsch" })).rejects.toThrow(/2025-12/);
-    expect((await zuordnung())[KEY_UEBER_JAHR], "l'argent du mois clos n'a pas bougé").toBeTruthy();
+    await rechnungRepository.aufheben({ key: KEY_UEBER_JAHR, akteur: AKTEUR,
+      baustelle: "BAU-A", grund: "Rechnung war falsch" });
+    expect((await zuordnung())[KEY_UEBER_JAHR]).toBeUndefined();
+    expect((await vermerkVon("rechnung_zuordnung_aufgehoben")).details)
+      .toMatchObject({ nachAbschluss: ["2025-12"], vermerk: "nach Abschluss aufgehoben" });
   });
 
   it("S161-2 — `vorschlagWiederherstellen` aussi", async () => {
     await sSet(RECHNUNG_ZUORDNUNG_KEY, { [KEY_UEBER_JAHR]: { nr: "R-1", abgelehnt: true } });
     await schliesse("2025-12");
-    await expect(rechnungRepository.vorschlagWiederherstellen({ key: KEY_UEBER_JAHR,
-      akteur: AKTEUR, baustelle: "BAU-A" })).rejects.toThrow(/2025-12/);
-    expect((await zuordnung())[KEY_UEBER_JAHR]).toBeTruthy();
+    await rechnungRepository.vorschlagWiederherstellen({ key: KEY_UEBER_JAHR,
+      akteur: AKTEUR, baustelle: "BAU-A" });
+    expect((await zuordnung())[KEY_UEBER_JAHR]).toBeUndefined();
+    expect((await vermerkVon("rechnung_vorschlag_wiederhergestellt")).details)
+      .toMatchObject({ nachAbschluss: ["2025-12"], vermerk: "nach Abschluss wiederhergestellt" });
   });
 
   it("sans mois clos, les deux portes effacent la clé comme avant", async () => {
@@ -186,14 +205,21 @@ describe("S160-8 / S161-1 / S161-2 — l'argent et le verrou du mois", () => {
 });
 
 // ------------------------------------------------------------
+// 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNGEN ANGEPASST, Inhaber-Entscheid
+// 28.10 11:40Z (« on doit toujours pouvoir envoyer les Leistungsnachweise à
+// tout moment … mais un Lohn fermé est fermé ») : `einreichen` ne REFUSE plus
+// un mois clos, il le NOTE (`lohnMonatZu`, Verlauf `details.nachAbschluss`).
+// La leçon S161-4 — le mois est celui du JOUR, l'année celle du dimanche — se
+// mesure donc sur le mois NOTÉ. Avant : `.rejects.toThrow(/2025-12/)` et
+// `.rejects.toThrow(/2026-09/)`.
 describe("S161-3 / S161-4 — le mois d'un Nachweis, et la pièce que le serveur reçoit", () => {
   it("S161-4 — la semaine à cheval sur deux années se lit juste", async () => {
     await abschlussRepository.schliessen({ monat: "2025-12", akteur: "P-DP-CH Chefin",
       rolle: "chefin", notiz: "BUGS-947 L09 · banc" });
     const { lnRepository } = await import("../../../modules/ln/repository.js");
-    await expect(lnRepository.einreichen({ key: "29.12-04.01.26|0|0", fileId: "f-1",
-      fname: "ln.pdf", wer: "Ben", quelle: "sakra" }),
-    "la porte demandait 2026-12").rejects.toThrow(/2025-12/);
+    const r = await lnRepository.einreichen({ key: "29.12-04.01.26|0|0", fileId: "f-1",
+      fname: "ln.pdf", wer: "Ben", quelle: "sakra" });
+    expect(r.lohnMonatZu, "la porte demandait 2026-12").toBe("2025-12");
   });
 
   it("S161-4 — et le mois est celui du JOUR déposé, pas du lundi", async () => {
@@ -201,12 +227,14 @@ describe("S161-3 / S161-4 — le mois d'un Nachweis, et la pièce que le serveur
       rolle: "chefin", notiz: "BUGS-947 L09 · banc" });
     const { lnRepository, LN_KEY } = await import("../../../modules/ln/repository.js");
     // Lundi 28.09.2026 : le jour 0 est en septembre, clos.
-    await expect(lnRepository.einreichen({ key: "28.09-04.10.26|0|0", fileId: "f-1",
-      fname: "ln.pdf", wer: "Ben", quelle: "sakra" })).rejects.toThrow(/2026-09/);
+    const r0 = await lnRepository.einreichen({ key: "28.09-04.10.26|0|0", fileId: "f-1",
+      fname: "ln.pdf", wer: "Ben", quelle: "sakra" });
+    expect(r0.lohnMonatZu).toBe("2026-09");
     // Le jour 3 est le jeudi 01.10.2026 : octobre est ouvert, et la preuve
     // de ce jour-là n'appartient pas à septembre.
-    await lnRepository.einreichen({ key: "28.09-04.10.26|0|3", fileId: "f-2",
+    const r3 = await lnRepository.einreichen({ key: "28.09-04.10.26|0|3", fileId: "f-2",
       fname: "ln.pdf", wer: "Ben", quelle: "sakra" });
+    expect(r3.lohnMonatZu).toBe(null);
     expect((await sGet(LN_KEY, {}))["28.09-04.10.26|0|3"].fileId).toBe("f-2");
   });
 
@@ -376,9 +404,13 @@ describe("S157-3 — REJETÉ : aucun des champs réécrits ne peut venir du Kast
   });
 
   it("et la source lit bien ces deux ensembles, chacun le sien", () => {
-    expect(LNW_VUE).toMatch(/for \(const f of KOPF_FELDER\) if \(f !== "anr" && !kopfKasten\[f\] && clean\(k\[f\]\)\) kopfKasten\[f\] = clean\(k\[f\]\);/);
-    const k = korpus(LNW_VUE, "const kopf = useMemo(() => (!gewaehlt ? {} : {");
-    expect(k).toContain("...(ausDemPlan.kopfKasten || {})");
+    // W2 · 26.10.2026 : la lecture du Kasten et l'en-tête ont déménagé dans la
+    // routine commune de l'écran et du planFolger (lib/lnwPlanEingaben.js).
+    const PLAN = lies("../../../lib/lnwPlanEingaben.js");
+    expect(LNW_VUE).toContain("grundlage.kopf");
+    expect(PLAN).toMatch(/for \(const f of KOPF_FELDER\) if \(f !== "anr" && !kopfKasten\[f\] && clean\(k\[f\]\)\) kopfKasten\[f\] = clean\(k\[f\]\);/);
+    const k = korpus(PLAN, "const kk = kopfKasten || {};\n  return {");
+    expect(k).toContain("...kk,");
     for (const f of ["auftraggeber", "baustelle", "anr", "pnr", "sap", "shareId"]) {
       expect(k, `${f} vient du plan`).toContain(`${f}:`);
     }

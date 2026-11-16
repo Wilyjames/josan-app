@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "f03beec06a3872e01fa5f5c1d361518f900c6e04",
-    "kopfKurz": "f03beec06",
+    "kopf": "d9bce9beb0bb54eb5fc0acab5976d15a25587948",
+    "kopfKurz": "d9bce9beb",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -11,10 +11,10 @@
   "tag": "2026-12-06",
   "erzeugt": "2026-12-06T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
-    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-12-06.jsonl",
-    "ecran": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\RAPPORTS\\JOURS-BANC\\_sans-ecran.jsonl",
-    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "../../../tmp/claude-0/-home-user-josan-app/11f77261-88ea-500b-81ef-ea58d0a7ab9a/scratchpad/course/BEWEIS-BANC-2026-12-06.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 88,
+    "A": 83,
     "B": 0,
     "C": 0,
-    "K": 25,
+    "K": 26,
     "I": 0,
     "M": 8,
-    "OFFEN": 145
+    "OFFEN": 149
   },
-  "offen": 121,
+  "offen": 117,
   "ohneGeste": [],
   "gesten": [
     {
@@ -2445,13 +2445,13 @@
     },
     {
       "id": "2026-12-06|lohn|t8-8-freigabe-zuruecknehmen|M01#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Dieser Lohn ist nicht freigegeben)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Freigabe M01 novembre » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Dieser Lohn ist nicht freigegeben"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -2465,7 +2465,11 @@
             "soll": "zurückgenommen"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Freigabe M01 novembre"
+      ]
     },
     {
       "id": "2026-12-06|k10-qm-bilanz#deckung",
@@ -2798,13 +2802,13 @@
     },
     {
       "id": "2026-12-06|lohn|t8-8-freigeben|M01#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant, K-2026-11-002 · Lukas Brandt, K-2026-11-003 · Kamil Nowak)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant, K-2026-11-002 · Lukas Brandt, K-2026-11-003 · Kamil Nowak"
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
       },
       "ecran": null,
       "orakel": {
@@ -2816,11 +2820,14 @@
             "orakel": "orakel.json#bruttoJeMitarbeiter.m01.2026-11",
             "orakelDokument": "orakel.json",
             "orakelGefunden": true,
-            "orakelWert": 3275.2,
-            "soll": 3275.2
+            "orakelWert": 3422.2,
+            "soll": 3422.2
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "NOTIFICATION"
+      ]
     },
     {
       "id": "2026-12-06|k10-teamleiter-bilanz#deckung",
@@ -2909,7 +2916,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1q86w0y : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4lrsumy : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-6o0if90 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-akbwqcf : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-frdvhoo : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
       },
       "ecran": null,
       "orakel": {
@@ -3134,11 +3141,11 @@
       "id": "2026-12-06|mitarbeiter|t11-5-stellungnahme|M13#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Baustelle ist Pflicht)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung — das Mitarbeiterkonto schreibt keine Bewertungen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Baustelle ist Pflicht"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung — das Mitarbeiterkonto schreibt keine Bewertungen"
       },
       "ecran": null,
       "orakel": {
@@ -4082,7 +4089,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-8rs994d : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-wqy2nrg : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-wxbusds : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
       },
       "ecran": null,
       "orakel": {
@@ -4536,10 +4543,10 @@
           },
           {
             "was": "état final",
-            "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1515) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre",
+            "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:386) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1515) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
+            "soll": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:386) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
           }
         ]
       },
@@ -4551,19 +4558,20 @@
     },
     {
       "id": "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (24 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (24 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "vert ; contrôles non jouables au banc : AUDIT, DOUBLE CLICK, RÜCKWEG, MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivMitBelegen#kontrolle",
@@ -4603,7 +4611,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-52wxik3 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-bz1pudl : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-ee6o1e1 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
       },
       "ecran": null,
       "orakel": {
@@ -4694,19 +4702,20 @@
     },
     {
       "id": "2026-12-06|teamleiter|passage|dokumentationRepository.postfachArchiv#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (55 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (55 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "vert ; contrôles non jouables au banc : AUDIT, DOUBLE CLICK, RÜCKWEG, MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.postfachArchiv#kontrolle",
@@ -4740,13 +4749,13 @@
     },
     {
       "id": "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (78 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (78 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -4767,7 +4776,12 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
     },
     {
       "id": "2026-12-06|teamleiter|falscher-akteur|dokumentationRepository.regelnSpeichern#kontrolle",
@@ -4873,7 +4887,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-3ape7se : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-7rlgfij : {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr → absent ; file:doku-jcrqrhr : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fileindex : [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"< → [\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<id>\",\"<)"
       },
       "ecran": null,
       "orakel": {

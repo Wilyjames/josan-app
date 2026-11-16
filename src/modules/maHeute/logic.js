@@ -1,0 +1,247 @@
+// ============================================================
+//  07.11.2026 · LAUF 4 · fenêtre MA — la logique pure du câblage MA (maquette v22).
+// ============================================================
+import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
+import { gleicherName } from "../../lib/format.js";
+import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/logic.js";
+ export function abZeit(u) { const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim()); return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : ""; }  /** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul. *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
+/** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
+export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [] } = {}) {
+  const s = Object.values(schichten || {}).reduce((a, v) => a + (Number(v) || 0), 0);
+  const ab = (abteilungen || []).reduce((a, f) => a + (Number(f && f.ungelesen) || 0), 0);
+  return (Number(dispo) || 0) + s + ab;
+}
+
+
+/** La semaine EN COURS (celle qui contient `jetzt`), ou null. */
+export function aktuelleWoche(data, jetzt = new Date()) {
+  if (!data || !Array.isArray(data.weeks)) return null;
+  const i = weekIndexForDate(data, jetzt);
+  return i >= 0 ? data.weeks[i] : null;
+}
+
+/** Ses Schichten d'aujourd'hui (qui ont lieu), avec l'équipe et la clé du check-in
+ *  — la même clé que MaSonstigeAntraege (`<KW>:<block>:<tag>:<maId>`). */
+export function heuteSchichten(data, name, maId = "", jetzt = new Date()) {
+  // 11.11.2026 · audit maHeute (H1) : une Schicht de NUIT commencée hier (22:00–06:00) court encore après minuit.
+  // Elle disparaissait à 00:00 (« Heute frei » en plein service). Tant qu'elle n'est pas finie, elle reste, marquée `vortag`.
+  const j = new Date(jetzt), gestern = new Date(j); gestern.setDate(gestern.getDate() - 1);
+  const jm = j.getHours() * 60 + j.getMinutes();
+  const nacht = tagesSchichten(data, name, maId, gestern).filter((s) => { const e = schichtEndeMin(s); return e != null && e > 1440 && jm < e - 1440; });
+  return [...nacht.map((s) => ({ ...s, vortag: true })), ...tagesSchichten(data, name, maId, j)];
+}
+
+const hmMin = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
+/** La fin de la Schicht, en minutes depuis le début de SON jour (> 1440 : elle finit le lendemain) — la règle de schichtPhase. */
+function schichtEndeMin(s) {
+  const v = hmMin(s && s.von), b = hmMin(s && s.bis);
+  if (v == null) return null;
+  const ende = b == null ? v + 8 * 60 : b;
+  return ende <= v ? ende + 24 * 60 : ende;
+}
+
+/** Ses Schichten du jour de `jetzt` (celles qui y COMMENCENT). */
+function tagesSchichten(data, name, maId, jetzt) {
+  const week = aktuelleWoche(data, jetzt);
+  if (!week || !name) return [];
+  const heute = isoDay(jetzt);
+  const alle = weekEinsaetze(week);
+  return alle
+    .filter((e) => gleicherName(e.name, name) && schichtFindetStatt(e))
+    .filter((e) => { const d = dayDate(week.monday, e.tag); return d && isoDay(d) === heute; })
+    .map((e) => {
+      const dd = dayDate(week.monday, e.tag);
+      const team = alle.filter((x) => x.block === e.block && x.tag === e.tag && !gleicherName(x.name, name) && schichtFindetStatt(x))
+        .map((x) => ({ id: x.id, name: x.name, funktion: x.funktion || "" }));
+      let sak; try { sak = sakraOf(week, e.block, e.tag, (data && data.stammdaten) || {}, alle); } catch { sak = null; }
+      const von = e.von || abZeit(e.uhrzeit);   /* AUDIT2-1113 A2-ma-04 : « ab 09:00 » commence à 09:00 (comme lib/woche.js abZeit) */ return { id: e.id, weekTag: week.tag, block: e.block, tag: e.tag, baustelle: e.baustelle, von, bis: e.bis || "",
+        uhrzeit: e.uhrzeit || "", tp: e.tp || "", funktion: e.funktion || "", team,
+        sakra: sak && sak.name ? sak.name : "", binSakra: !!(sak && sak.name && gleicherName(sak.name, name)),
+        ref: checkinRef(week, e, maId), dd, startIso: von ? schichtStartIso(dd, von) : null };   // A2-ma-04 : sans heure, rien n'est mesuré (H1) — jamais 07:00 inventé
+    })
+    .sort((a, b) => String(a.von).localeCompare(String(b.von)));
+}
+
+/** Où en est la Schicht : avant, pendant (avec %), après. */
+export function schichtPhase(s, jetzt = new Date()) {
+  if (!s || !s.dd) return { phase: "vor", prozent: 0 };
+  const hm = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
+  const v = hm(s.von), b = hm(s.bis);
+  if (v == null) return { phase: "vor", prozent: 0 };
+
+  let ende = b == null ? v + 8 * 60 : b; if (ende <= v) ende += 24 * 60;
+  /* AUDIT2-1113 (changement d'heure) : les minutes RÉELLES — l'heure murale « + 24 × 60 » faisait d'une nuit de 9 h une nuit de 8 h */ /* (« noch 4 Std. 30 Min. » au lieu de 5 h 30). Le jour de base reste celui de `jetzt` (hier si la Schicht a commencé hier, H1). */ const basis = new Date(jetzt); basis.setHours(0, 0, 0, 0); if (s.vortag) basis.setDate(basis.getDate() - 1); const um = (min) => { const d = new Date(basis); d.setMinutes(min); return d.getTime(); }; const t0 = um(v), t1 = um(ende), t = jetzt.getTime(); if (t < t0) return { phase: "vor", prozent: 0, minuten: Math.round((t0 - t) / 60000) };
+  if (t >= t1) return { phase: "nach", prozent: 100 };
+  return { phase: "laeuft", prozent: Math.round(((t - t0) / (t1 - t0)) * 100), minuten: Math.round((t1 - t) / 60000) };
+}
+
+const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+/** La semaine du LUNDI AU DIMANCHE (maquette v22), ses Schichten jour par jour. */
+export function wocheMoSo(data, name, jetzt = new Date()) {
+  const week = aktuelleWoche(data, jetzt);
+  const heute = isoDay(jetzt);
+  const montag = (() => { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return d; })();
+  const eins = week && name ? weekEinsaetze(week).filter((e) => gleicherName(e.name, name) && schichtFindetStatt(e)) : [];
+  return WT.map((kurz, i) => {
+    const d = new Date(montag); d.setDate(montag.getDate() + i);
+    const iso = isoDay(d);
+    const drin = week ? eins.filter((e) => { const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
+    return { tag: iso, idx: i, kurz, nr: d.getDate(), heute: iso === heute, weekTag: week ? week.tag : null,
+      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "" })) };
+  });
+}
+
+/** Les trois groupes de la maquette ; `g` = 0 Dringend, 1 Heute & morgen, 2 Später. */
+export const AUFGABEN_GRUPPEN = Object.freeze([
+  Object.freeze({ g: 0, wort: "Dringend", ton: "u" }),
+  Object.freeze({ g: 1, wort: "Heute & morgen", ton: "" }),
+  Object.freeze({ g: 2, wort: "Später", ton: "" }),
+]);
+
+export function aufgabenGruppieren(liste = []) {
+  return AUFGABEN_GRUPPEN.map((G) => ({ ...G, liste: (liste || []).filter((t) => t && (t.g ?? 1) === G.g) }))
+    .filter((G) => G.liste.length);
+}
+
+/** L'anneau x/n : erledigt sur (erledigt + offen), en pour cent. */
+export function aufgabenRing(offen = 0, erledigt = 0) {
+  const n = (Number(offen) || 0) + (Number(erledigt) || 0);
+  return { erledigt: Number(erledigt) || 0, gesamt: n, prozent: n ? Math.round(((Number(erledigt) || 0) / n) * 100) : 100 };
+}
+
+/** Disponibilité (M2, option c, A 10:54Z) : « pflegen » tant qu'UNE des trois semaines calendaires à venir (lundi–dimanche,
+ *  la semaine en cours comptée à partir d'aujourd'hui) n'a aucun jour posé. La palette montre la rangée « Verfügbarkeit
+ *  pflegen · kein Termin » dans les quatre moments de Heute, alors que le Profil (seed c1) a posé 18, 21 et 22.11 — tous
+ *  dans la même semaine : quelques jours posés ne disent pas que les trois semaines sont tenues. Les trois semaines
+ *  ont chacune au moins un jour → plus rien à pflegen. */
+export function verfuegbarkeitOffen(verf, maId, jetzt = new Date(), wochen = 3) {
+  if (!maId) return false;
+  const mine = verf && verf[maId];
+  if (!mine || typeof mine !== "object") return true;
+  const t0 = new Date(jetzt); t0.setHours(12, 0, 0, 0);
+  const mo = new Date(t0); mo.setDate(t0.getDate() - ((t0.getDay() + 6) % 7));
+  for (let w = 0; w < wochen; w++) {
+    let gepflegt = false;
+    for (let i = 0; i < 7 && !gepflegt; i++) {
+      const d = new Date(mo); d.setDate(mo.getDate() + w * 7 + i);
+      if (d >= t0 && mine[isoDay(d)]) gepflegt = true;
+    }
+    if (!gepflegt) return true;
+  }
+  return false;
+}
+
+/** Ses Fahrgemeinschaften qui attendent son « Ich komme » (aujourd'hui et ensuite). */
+export function fgOffen(fgListe, { maId = "", name = "", heuteIso = "" } = {}) {
+  const clean = (s) => String(s || "").trim().toLowerCase();
+  const ich = (x) => x && ((maId && x.maId === maId) || (!!clean(name) && clean(x.name) === clean(name)));   // rev-maheute 2 : un nom vide n'est personne
+  const key = maId || clean(name);
+  return (fgListe || []).filter((f) => f && (f.status === "Bestätigt" || f.status === "Problem") && String(f.datum || "") >= heuteIso
+    && (ich(f.fahrer) || (f.mitfahrer || []).some(ich))
+    && !(f.empfangen || {})[key]
+    && !Object.entries(f.absagen || {}).some(([k]) => k === maId || k === clean(name)))
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum)));
+}
+
+/** Les trois derniers messages qui lui sont adressés (fil Disposition). */
+export function neuInTeam(msgs, maId, max = 3) {
+  return (msgs || []).filter((m) => m && m.maId === maId && m.from === "dispo")
+    .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || ""))).slice(0, max);
+}
+
+/** Le jour de semaine et la KW de l'en-tête (« Mo., 09.11.2026 · KW 46 »). */
+export function kopfDatum(jetzt = new Date()) {
+  const d = new Date(jetzt);
+  const t = d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
+  const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const wd = x.getUTCDay() || 7; x.setUTCDate(x.getUTCDate() + 4 - wd);
+  const kw = Math.ceil(((x - Date.UTC(x.getUTCFullYear(), 0, 1)) / 86400000 + 1) / 7);
+  return `${t} · KW ${kw}`;
+}
+
+/** Les lignes compactes : chacune mène à sa section de la Mappe (le « panneau »). */
+export function alleszurSchichtZeilen(ms, { chatUngelesen = 0 } = {}) {
+  if (!ms || !ms.einsatz) return [];
+  const e = ms.einsatz;
+  const liste = (x) => (x && Array.isArray(x.liste) ? x.liste : []);
+  const kontakte = liste(ms.kontakte), hinweise = liste(ms.hinweise), doks = liste(ms.dokumente);
+  const zuUnterschreiben = doks.filter((d) => d && Array.isArray(d.fuerMich) && d.fuerMich.length > 0 && d.offen > 0).length;
+  const mat = ms.material || {};
+  const erwartet = Array.isArray(mat.erwartet) ? mat.erwartet.length : 0;
+  return [
+    { k: "kontakte", ic: "👥", t: "Kontakte", s: kontakte.map((k) => k.name || k.rolle).filter(Boolean).slice(0, 3).join(" · ") || "—", n: kontakte.length, ziel: "sakra-mappe-kontakt" },
+    { k: "hinweise", ic: "ℹ️", t: "Hinweise", s: hinweise.map((h) => h.text || h.titel).filter(Boolean).slice(0, 2).join(" · ") || "—", n: hinweise.length, ziel: "sakra-mappe-hinweis" },
+    { k: "massnahme", ic: "🏗", t: "Arbeit & Sicherung", s: [e.kunde, e.anr ? "A-Nr. " + e.anr : "", e.funktion].filter(Boolean).join(" · ") || "—", n: 0, ziel: "sakra-mappe-fakten" },
+    { k: "dokumente", ic: "📄", t: "Dokumente", s: doks.map((d) => d.wort || d.titel).filter(Boolean).slice(0, 4).join(", ") || "—", n: zuUnterschreiben || doks.length, dringend: zuUnterschreiben > 0, ziel: "sakra-mappe-dokument" },
+    { k: "material", ic: "📦", t: "Material", s: erwartet ? `${erwartet} Positionen` : "—", n: erwartet, ziel: "sakra-mappe-material-erwartet" },
+    { k: "chat", ic: "💬", t: "Schicht-Chat " + (e.baustelle || ""), s: "in Team", n: chatUngelesen, dringend: chatUngelesen > 0, ziel: null },
+  ];
+}
+
+/** La Fahrgemeinschaft de CETTE Schicht (même jour, même Baustelle si elle est dite), et sa réponse. */
+export function fgDerSchicht(fgListe, { maId = "", name = "", datum = "", baustelle = "" } = {}) {
+  const clean = (s) => String(s || "").trim().toLowerCase();
+  const ich = (x) => x && ((maId && x.maId === maId) || (name && clean(x.name) === clean(name)));
+  const key = maId || clean(name);
+  const L = (fgListe || []).filter((f) => f && String(f.datum || "") === datum && (f.status === "Bestätigt" || f.status === "Problem")
+    && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)));
+  const fg = L.find((f) => !baustelle || !f.baustelle || clean(f.baustelle) === clean(baustelle)) || L[0] || null;
+  if (!fg) return null;
+  const eigen = (m) => Object.entries(m || {}).some(([k]) => k === maId || k === clean(name));
+  return { fg, binFahrer: !!ich(fg.fahrer), zugesagt: !!(fg.empfangen || {})[key], abgesagt: eigen(fg.absagen) };
+}
+
+/** La Schicht que le héros montre quand il y en a plusieurs le même jour :
+ *  celle qui LÂUFT, sinon la PROCHAINE, sinon la dernière finie. */
+export function heuteHauptSchicht(heute = [], jetzt = new Date()) {
+  if (!heute || !heute.length) return null;
+  const mit = heute.map((s) => ({ s, p: schichtPhase(s, jetzt) }));
+  const l = mit.find((x) => x.p.phase === "laeuft"); if (l) return l.s;
+  const v = mit.find((x) => x.p.phase === "vor"); if (v) return v.s;
+  return mit[mit.length - 1].s;
+}
+
+/** « Neu in Team » mêlé (maquette v22) : Disposition, fils de SES Baustellen et
+ *  ses fils d'Abteilung — le dernier mot de chaque fil, du plus récent au plus
+ *  ancien, sans ses propres messages. Lecture seule : rien n'est marqué lu. */
+// FIX-HEUTE (A 18:02Z) : « neu » = déjà arrivé — un message daté après `jetzt` n'est pas encore là (dk-heute.png,
+// lun. 06:40 : le fil BS-014 montre le dernier message d'avant, pas celui de 06:58). Sans `jetzt` : rien n'est filtré.
+const schonDa = (ts, jetzt) => { if (!ts || jetzt == null) return true; const t = new Date(ts).getTime(); return !Number.isFinite(t) || t <= new Date(jetzt).getTime(); };
+export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, name = "", baustellen = [], abteilungen = [], max = 3, jetzt = null } = {}) {
+  // « mine » comme l'écran Team (MaChatSchichten:598) : vonId d'abord, sinon le nom
+  const mein = (m) => (m.vonId ? m.vonId === michId : (!!name && m.vonName === name));
+  const out = [];
+  for (const m of (dispoMsgs || [])) if (m && m.maId === maId && m.from === "dispo" && schonDa(m.ts, jetzt))
+    out.push({ id: "d-" + m.id, art: "dispo", wer: "Disposition", wo: "", text: m.text || "", ts: m.ts || "", ziel: { art: "dispo" } });
+  for (const b of (baustellen || [])) {
+    const L = (b && Array.isArray(b.messages) ? b.messages : []).filter((m) => m && !m.geloescht && !mein(m) && schonDa(m.ts, jetzt));
+    const m = L[L.length - 1];
+    if (m) out.push({ id: "b-" + b.konvId + "-" + (m.id || m.ts), art: "baustelle", wer: m.vonName || m.vonRolle || "Team", wo: b.baustelle || "",
+      text: String(m.text || "").slice(0, 160), ts: m.ts || "", ziel: { art: "baustelle", konvId: b.konvId } });
+  }
+  for (const f of (abteilungen || [])) if (f && f.letzteTs && !f.archiviert && f.vomBuero && schonDa(f.letzteTs, jetzt))
+    out.push({ id: "a-" + f.konvId, art: "abteilung", wer: f.letzterVon || (f.abteilung && f.abteilung.label) || "Abteilung",
+      wo: (f.abteilung && (f.abteilung.label || f.abteilung.name)) || "", text: f.letzterText || "", ts: f.letzteTs, ziel: { art: "abteilung", konvId: f.konvId } });
+  return out.sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, max);
+}
+
+/** « Heute frei » : combien de choses ont leur Frist AUJOURD'HUI (ou sont déjà en retard).
+ *  Mêmes sources que la liste à faire et que Für dich, aucune règle d'échéance recopiée :
+ *   · liste à faire : groupe Dringend (g 0 : überfällig, in der App, vor Beginn…) ou `heute` posé par la source ;
+ *   · Für dich (cartes de fuerDichAnsicht + Frist du serveur) : überfällig, ou Frist aujourd'hui (jour de Berlin).
+ *  `fuerDich === null` = Für dich illisible (démo, hors ligne) : sans rien de daté côté liste, on rend null
+ *  (« on ne sait pas »), jamais 0 — la page ne dit alors pas « Nichts mit Frist heute ». Idem si `gelesen` est faux. */
+const berlinTag = (d) => { const x = new Date(d); return isNaN(x) ? null : x.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); };
+export function fristHeuteZahl({ aufgaben = [], fuerDich = [], gelesen = true, jetzt = new Date() } = {}) {
+  const a = (Array.isArray(aufgaben) ? aufgaben : []).filter((z) => z && (z.g === 0 || z.heute === true)).length;
+  // Une source pas encore lue (Für dich illisible ou en vue empruntée ; Mappe, LN, FG, Kraftstoff : `gelesen` faux)
+  // = on ne sait pas : n si du daté est déjà là, sinon null — jamais 0.
+  if (fuerDich === null || gelesen === false) return a > 0 ? a : null;
+  // « heute » STRICT (décision A, 08.11) : überfällig, ou la Frist tombe AUJOURD'HUI (jour de Berlin, comme le serveur).
+  // « dringend » (< 6 h) ne suffit pas : après 18:00, une Frist de demain à l'aube l'est aussi. Sans `frist` : l'étiquette « heute HH:MM ».
+  const heuteTag = berlinTag(jetzt);
+  const f = (Array.isArray(fuerDich) ? fuerDich : []).filter((k) => k && (k.ueberfaellig
+    || (k.frist ? berlinTag(k.frist) === heuteTag : /^heute\b/i.test(String(k.etikett || ""))))).length;
+  return a + f;
+}

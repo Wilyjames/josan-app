@@ -4,7 +4,7 @@
 //    teamleiter voient tout). genehmigen/ablehnen + Dokumentation.
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
-import { useMemo, useState } from "react";
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { euro, clean } from "../../../lib/format.js";
@@ -13,8 +13,9 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — décision de la session (audit § F) : Genehmigen / Ablehnen d'un
 // Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
-import { frage } from "../../../lib/frage.js";
-import { useSonstigeAntraege } from "../hooks.js";
+import { frage } from "../../../lib/frage.js"; import { vorschussSelbstGesperrt } from "../vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : sous EIN, pas de geste de décision sur son propre Vorschuss
+import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
+import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
   antragOffen,
@@ -25,11 +26,11 @@ import {
   // 16.10.2026 · BUGS-947 (S091-2) — l'heure murale de Berlin → l'instant.
   // Voir `CheckinKorrektur#los` plus bas : la valeur d'un `datetime-local`
   // est une heure MURALE, sans fuseau.
-  berlinWandMs,
+  berlinWandMs, vorschussBetragSichtbar, antragWartetAufEntscheidung,   // audit 10.11 Écrans M2 (G40) · Urlaub m3
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
-import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler } from "../timeline.js";
+import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler, tauschKollegeFehler } from "../timeline.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || id || "—";
@@ -64,7 +65,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
     if (a.dateiId && !dateiGeprueft) return toast && toast(tt("Bitte zuerst das hochgeladene Dokument öffnen"), "warn");
     if (status === "genehmigt" || status === "abgelehnt") {
       const wer = maName(mitarbeiter, a.mitarbeiterId, a.name);
-      const betrag = a.typ === "vorschuss" && a.betrag != null ? " · " + euro(a.betrag) : "";
+      const betrag = a.typ === "vorschuss" && a.betrag != null && vorschussBetragSichtbar(drole) ? " · " + euro(a.betrag) : "";
       const ja = await frage({
         titel: status === "genehmigt"
           ? tt("Diesen Antrag genehmigen?") : tt("Diesen Antrag ablehnen?"),
@@ -76,7 +77,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           clean(notiz) ? `${tt("Notiz")}: „${clean(notiz)}“` : "",
           tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
         ].filter(Boolean).join("\n"),
-        gefahr: true,
+        gefahr: status === "abgelehnt",   // P065-G3 (11.11.2026) : accorder n'efface rien — ni corbeille ni bouton rouge
         okLabel: status === "genehmigt" ? tt("Genehmigen") : tt("Ablehnen"),
       });
       if (!ja) return;
@@ -110,7 +111,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   //  est vide, et il dit pourquoi.
   // ============================================================
   const zurueckziehbar = (a.status === "abgelehnt" || a.status === "genehmigt")
-    && kannBearbeiten(drole, a.typ)
+    && (kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a))
     && !(Array.isArray(a.abzuege) && a.abzuege.length)  // l'argent est parti : autre porte
     && !(a.typ === "tausch" && a.status === "genehmigt" && a.umgesetztVon);
   const zuruecknehmen = async () => {
@@ -125,7 +126,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
   };
 
   // ============================================================
-  //  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : LA DISPOSITION
+  //  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : LA DISPOSITION
   //  N'AVAIT AUCUN BOUTON SUR UN TAUSCH « KOLLEGE ».
   //
   //  Mesuré à l'écran : ["beantragt","pruefung","rueckfrage"] (plus bas)
@@ -165,11 +166,11 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
     setDatei(f);
   };
   return (
-    <div className={"kf-item " + st.farbe} data-anker={"antrag." + a.id}>
+    <div className={"kf-item " + st.farbe} data-anker={"antrag." + a.id} data-such-key={antragSchluessel(a)}>
       <div className="kf-item-h">
         <b className="kf-item-t">{ti.ic} {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
         <span className="grow" />
-        {a.typ === "vorschuss" && a.betrag != null && <span className="kf-chip grau">{euro(a.betrag)}</span>}
+        {a.typ === "vorschuss" && a.betrag != null && vorschussBetragSichtbar(drole) && <span className="kf-chip grau">{euro(a.betrag)}</span>}
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
       </div>
       <div className="kf-item-z">
@@ -195,8 +196,8 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           <span key={s.schritt} className={"antrag-tl-schritt tl-" + s.zustand}>{tt(s.wort)}</span>
         ))}
       </div>
-      {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && (kannBearbeiten(drole, a.typ)
-        ? <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+      {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && ((kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a))
+        ? <div data-anker="chefin-vorschuss" className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
             {/* 04.09 — RÈGLE (3), audit-felder B (l.216) : étiquette VISIBLE
                 (un placeholder disparaît à la frappe et n'est plus une
                 étiquette) et trois lignes — c'est un motif, pas un mot. */}
@@ -214,9 +215,12 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
                 onClick={() => wrap("rueckfrage")}>❔ {tt("Rückfrage stellen")}</button>}
             {/* S38 (11.09.2026) — accorder est une DÉCISION : le bouton reprend
                 la phrase de la garde du clic (l.60), la même que le toast. */}
-            <button className="btn-ghost sm" disabled={!dateiGeprueft}
-              title={dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
-              onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
+            {/* R3.3 : depuis « Rückfrage », accorder n'est pas un passage permis
+                (ANTRAG_UEBERGANG) — le bouton n'apporte qu'un toast d'erreur. */}
+            {ANTRAG_UEBERGANG[a.status].includes("genehmigt") &&
+            <button className="btn-ghost sm" disabled={!dateiGeprueft || !!tauschKollegeFehler(a, "genehmigt")}
+              title={tauschKollegeFehler(a, "genehmigt") ? tt(tauschKollegeFehler(a, "genehmigt")) : dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
+              onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>}{/* audit 10.11 Urlaub m3 : le refus de la porte (tauschKollegeFehler) se dit AVANT le clic */}
             {/* n°221 : même verrou que la Rückfrage une ligne plus haut —
                 un refus exige son motif (décision 09.08 ; frères n214/n220). */}
             {/* S38 (11.09.2026) — le motif ne couvrait QU'UN des deux verrous :
@@ -229,7 +233,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           </div>
         // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision
         // attend la GF ou le Teamleiter.
-        : <div className="fns">⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</div>)}
+        : <div className="fns">⏳ {tt("Entscheidung")}: {zustaendigFuer(a.typ).map(rolleLabel).join(" / ")}</div>)}
       {/* 11.08 — ON N'ÉCHANGE PAS SANS L'ACCORD DU COLLÈGUE. Tant qu'il n'a
           pas répondu, l'écran dit chez QUI l'affaire attend, au lieu d'offrir
           un bouton que le magasin refuserait. */}
@@ -255,7 +259,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
           {/* 24.09.2026 — le seul geste qui manquait à cette carte : la
               Disposition retire un Tausch qui attend encore le collègue, au
               lieu de le laisser dormir sur sa case. */}
-          {kannBearbeiten(drole, a.typ) &&
+          {(kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a)) &&
             <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
               <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
                 <textarea className="inp ta" rows={3}
@@ -277,7 +281,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
             {a.kollegeAntwort === "ja" ? "✓ " + tt("Dein Kollege sagt zu") : "✕ " + tt("Dein Kollege sagt ab")}
             {a.kollegeGrund ? " — " + a.kollegeGrund : ""}
           </div>
-          {kannBearbeiten(drole, a.typ) &&
+          {(kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a)) &&
             <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
               {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
               <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
@@ -333,11 +337,11 @@ export function PapierkorbKarte({ a, sa, drole, toast, mitarbeiter = [] }) {
       <div className="kf-item-h">
         <b className="kf-item-t">🗑 {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
         <span className="grow" />
-        {a.typ === "vorschuss" && a.betrag != null && <span className="kf-chip grau">{euro(a.betrag)}</span>}
+        {a.typ === "vorschuss" && a.betrag != null && vorschussBetragSichtbar(drole) && <span className="kf-chip grau">{euro(a.betrag)}</span>}
         <span className="kf-chip grau">📅 {tagLbl(a.deletedAt)}</span>
       </div>
       {a.grund && <div className="kf-item-g">{a.grund}</div>}
-      {kannBearbeiten(drole, a.typ) &&
+      {(kannBearbeiten(drole, a.typ) && !vorschussSelbstGesperrt(a)) &&
         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
           {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
           <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
@@ -419,11 +423,11 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
 
   return (
     <div className="kf-lt-form kf-revision">
-      <label className="lbl">{tt("Tatsächliche Ankunft")}</label>
-      <input className="inp" type="datetime-local" value={am}
+      <label className="lbl" {...bezug("son-1").lbl}>{tt("Tatsächliche Ankunft")}</label>
+      <input {...bezug("son-1").feld} className="inp" type="datetime-local" value={am}
         onChange={(e) => setAm(e.target.value)} />
-      <label className="lbl">{tt("Grund (Pflicht)")}</label>
-      <textarea className="inp ta" rows={2} value={grund}
+      <label className="lbl" {...bezug("son-2").lbl}>{tt("Grund (Pflicht)")}</label>
+      <textarea {...bezug("son-2").feld} className="inp ta" rows={2} value={grund}
         placeholder={tt("z. B. kein Netz auf der Baustelle — Ankunft war 06:00")}
         onChange={(e) => setGrund(e.target.value)} />
       <div className="kf-lt-akt">
@@ -439,6 +443,43 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
   );
 }
 
+// 07.11.2026 · ma-checkin-ns (c) — LE STATUT DU JOUR, lu par l'Einsatzleitung
+// (ma_status_lesen : schreiben.plan). Rien sans droit, en démo ou en panne.
+function StatusHeute({ mitarbeiter, drole }) {   // P015-F5 : rien n'est demandé au serveur sans le droit du plan
+  const [liste, setListe] = useState(null);
+  useEffect(() => {
+    let lebt = true;
+    statusLesenFuer(drole).then((l) => { if (lebt) setListe(l); }, () => {});
+    return () => { lebt = false; };
+  }, [drole]);
+  if (!liste) return null;
+  return (
+    <section className="sec" data-anker="einsatzleitung-checkin-status">
+      <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
+        <span className="sec-t">{tt("STATUS DER MITARBEITER")} ({liste.length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("unterwegs · vor Ort · feierabend — vom Mitarbeiter gemeldet, vom Server mit Uhrzeit versehen.")}</div>
+        {!liste.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt("Heute noch keine Meldung.")}</div>}
+        <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
+          {liste.map((z) => {
+            const akt = aktuellerStatus(z);
+            const st = CHECKIN_STATUS.find((x) => x.key === akt);
+            const zeit = akt === "feierabend" ? z.feierabendAm : akt === "vorort" ? z.vorOrtAm : z.unterwegsAm;
+            return (
+              <div key={z.ref} className="kf-item">
+                <div className="kf-item-h"><b className="kf-item-t">{st ? tt(st.label) : "—"} · {maName(mitarbeiter, z.mitarbeiterId)}</b>
+                  <span className="grow" /><span className="kf-chip grau">{z.baustelle || "—"}</span>
+                  {z.vorOrtAm && z.minuten != null && <span className="kf-chip grau">{tt(checkinStatusStufe(z.minuten).label)}</span>}</div>
+                <div className="kf-item-z"><span>🕒 {tagLbl(zeit)}</span></div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast, mitarbeiter = [], tauschAnwenden = null }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeFuer(sa.antraege, drole), [sa.antraege, drole]);
@@ -448,11 +489,11 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
     () => (sa.papierkorb || []).filter((a) => sichtbarTyp(drole, a.typ)),
     [sa.papierkorb, drole]);
   const typen = ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)); // n°96 : voir ≠ décider
-  const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);
+  const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);   /* SUCHE-MODULE L5 */ const suchQuellen = useMemo(() => antragSuchQuellen({ mitBetrag: vorschussBetragSichtbar(drole), antraege: meine, typen: ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)), label: { typ: (x) => tt(typInfo(x).label), status: (x) => tt(statusInfo(x).label), name: (a) => maName(mitarbeiter, a.mitarbeiterId, a.name), kollege: (a) => (a.zielMitarbeiterId ? maName(mitarbeiter, a.zielMitarbeiterId, "") : "") }, oeffnen: (k) => zuSchirm("antr", k, { aktuelleView: "antr" }) }), [meine, drole, mitarbeiter]);
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
-    <div className="kf-lt antrag-dispo-split">
+    <div className="kf-lt antrag-dispo-split rf-komm rf-komm-antr"><SucheKopf modulId="antraege" quellen={suchQuellen} views={["antr"]} view="antr" label={tt("Tausch & Vorschuss durchsuchen")} platzhalter={tt("Mitarbeiter, Grund, Betrag oder Status suchen")} kurz={tt("Tausch & Vorschuss suchen")} />
       {typen.map((typ) => {
         const info = typInfo(typ);
         // §7 : « offen » ne veut plus dire « beantragt » seulement — une
@@ -477,7 +518,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         const schlaeft = liegengebliebene(offen);
         return <section className={"sec antrag-einzeln " + typ} key={typ}>
           <div className="sec-h"><span className="sec-n">{info.ic}</span>
-            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")})</span>
+            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")}{offen.some((x) => !antragWartetAufEntscheidung(x.status)) ? ` · ${offen.filter((x) => antragWartetAufEntscheidung(x.status)).length} ${tt("zu entscheiden")}` : ""})</span>{/* audit 10.11 Urlaub m3 : un Vorschuss genehmigt reste « offen » (sa retenue est due, n°69) — le titre dit combien attendent encore la décision */}
             {schlaeft.length > 0 &&
               <span className="kf-chip orange" style={{ marginLeft: 8 }}>
                 ⏳ {schlaeft.length} {tt("liegen zu lange")}</span>}
@@ -485,7 +526,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
           <div className="sec-b">
             <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
               ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."
-              : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter.")}</div>
+              : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung und Lohnbuchhaltung.")}</div>
             {!offen.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
             <div className="kf-liste" style={{ marginTop: "var(--sp-3)" }}>
               {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}
@@ -503,7 +544,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
           elle sort des listes, et elle revient — avec un motif, comme partout
           ailleurs dans la maison. */}
       {papierkorb.length > 0 && <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗑</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗑")}</span>
           <span className="sec-t">{tt("PAPIERKORB")} ({papierkorb.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Gelöschte Anträge werden nicht vernichtet — Betrag, Grund und Dokument bleiben lesbar und lassen sich wiederherstellen.")}</div>
@@ -516,8 +557,10 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         </div>
       </section>}
 
+      <StatusHeute mitarbeiter={mitarbeiter} drole={drole} /><AltTauschVorschuss drole={drole} />
+
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🟢</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🟢")}</span>
           <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({checkins.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("„Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein.")}</div>
@@ -550,4 +593,43 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
       </section>
     </div>
   );
+}
+
+// ============================================================
+//  11.11.2026 · P095-Q1 — LES ANCIENS TAUSCH / VORSCHUSS DE state:antraege.
+//  Écrits par le formulaire d'avant le module (12.–18.07.2026), exclus de la
+//  liste héritée, absents de state:sonstige_antraege : ils n'apparaissaient
+//  nulle part. On les MONTRE, en lecture seule — aucun bouton, aucune écriture.
+// ============================================================
+/** La liste rendue (pure) : qui, quoi, quand, quel état ; le montant seulement pour qui le lit. */
+export function AltTauschVorschussListe({ liste = [], drole }) {
+  if (!liste.length) return null;
+  return (
+    <section className="sec" data-anker="antraege-alt-tausch-vorschuss">
+      <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
+        <span className="sec-t">{tt("ÄLTERE TAUSCH- UND VORSCHUSS-ANTRÄGE")} ({liste.length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Nur zur Ansicht — vor der Umstellung gestellt, hier wird nichts entschieden.")}</div>
+        <div className="kf-liste">
+          {liste.map((a) => (
+            <div key={a.id} className="kf-item" data-id={a.id}>
+              <div className="kf-item-h"><b className="kf-item-t">{typInfo(a.typ).ic} {tt(typInfo(a.typ).label)} · {a.name || "—"}</b>
+                <span className="grow" /><span className={"kf-chip " + statusInfo(a.status).farbe} data-status={statusInfo(a.status).key}>{tt(statusInfo(a.status).label)}</span></div>
+              <div className="fns">{tagLbl(a.erstellt)}{a.typ === "vorschuss" && a.betrag !== "" && vorschussBetragSichtbar(drole) && a.betrag != null ? " · " + euro(a.betrag) : ""}{clean(a.detail || a.grund) ? " · " + clean(a.detail || a.grund) : ""}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+/** Le conteneur : une lecture à l'ouverture, rien si elle échoue ou si la liste est vide. */
+function AltTauschVorschuss({ drole }) {
+  const [liste, setListe] = useState([]);
+  useEffect(() => {
+    let lebt = true;
+    altTauschVorschussLesen(drole).then((l) => { if (lebt) setListe(l || []); }, () => {});
+    return () => { lebt = false; };
+  }, [drole]);
+  return <AltTauschVorschussListe liste={liste} drole={drole} />;
 }

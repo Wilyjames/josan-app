@@ -6,7 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
-import { useRef, useState } from "react";
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -15,17 +15,39 @@ import { fzDeepLink } from "../../../lib/qr.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
-import { TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund } from "../logic.js";
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { C } from "../../../styles.js";   // la marque « nicht gesendet » se colore sur place (design.klassen-existieren)
+import { heuteIso } from "../../../lib/dates.js";
+import { ausstehendeSchreibungen } from "../../../lib/storage.js";
+import { FUHRPARK_KEY } from "../repository.js"; import { protokollDatumAn, protokollZeitFehler, lokalNachIso, isoNachLokal, NACHTRAG_AB_MIN } from "../protokollZeit.js";   // T08 (M1.ba-13) : le protocole daté après coup
+import { fuhrparkStempel, fuhrparkNichtGesendet, NICHT_GESENDET_PROTOKOLL } from "../logic.js";
+import { laufendePeriodeDesFahrers, TANKSTAND, fuehrerscheinStatus, fuehrerscheinSperre, fuehrerscheinSperrGrund, letztesProtokoll, tuevSperrGrund, protokollZuordnungMeldung, protokollFehler, fuehrerscheinSperreHinweis } from "../logic.js";
+import { lesbar } from "../../../lib/farbeLesbar.js"; import { fotosVorbereiten, fotosAblegen, FZ_FOTOS_MAX, FZ_FOTO_OHNE_NETZ_TEXT } from "../fotoAnhang.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";   // BA-05 terrain (12.11) : les photos de l'état
 const FOND_OFFEN = "Das Protokoll ist noch nicht unterschrieben — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
-// Q58 (02.09.2026, agents) — DÉCISION WILFRID : « seul le conducteur courant ou
+// Q58 (02.09.2026, agents) — DÉCISION PROPRIETAIRE : « seul le conducteur courant ou
 // le rôle Fuhrpark peut signer la Rückgabe ». Le sheet transmet donc le rôle de
 // l'écran qui l'ouvre (`rolle`) ; le flux QR self-service n'en a pas, et c'est
 // exactement le point : là-bas, seul le conducteur courant signe sa restitution.
-export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose }) {
+// FIX-TANK 08.11 (n°15, décision A 17:31Z) : dans l'app MA, les onglets Übernahme / Rückgabe portent une flèche au trait, pas ➡ / ↩.
+const PFEIL_UEB = "M4 12h15M13 6l6 6-6 6";
+const PFEIL_RUECK = "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11";
+const PfeilIc = ({ d }) => <svg className="fz-pfeil" viewBox="0 0 24 24" aria-hidden="true" width="1.125em" height="1.125em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", verticalAlign: "middle", marginRight: "var(--sp-1)" }}><path d={d} /></svg>;
+// FIX-TANK 08.11 (n°15) : le permis (🪪) en icône au trait — secIkone ne connaît pas 🪪.
+const FsIc = () => <svg viewBox="0 0 24 24" aria-hidden="true" width="1.125em" height="1.125em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", verticalAlign: "middle" }}><path d="M3 5h18v14H3zM7 10h4M7 14h6M15 10h3" /></svg>;
+
+export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose, palette = false }) {   // palette : monté dans l'app MA (.maapp) — onglets en icônes au trait (FIX-TANK, décision A 17:31Z) ; la Dispo garde ➡ / ↩
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
   const startArt = letzte && letzte.art === "uebernahme" ? "rueckgabe" : "uebernahme";
   const [art, setArt] = useState(startArt);
-  const [maName, setMaName] = useState(maVorgabe?.name || "");
+  // AUD-D10-309 (04.11.2026) — LE CONDUCTEUR AFFECTÉ EST DÉJÀ CONNU. Le champ
+  // s'ouvrait vide, en texte libre ; un nom mal tapé partait avec maId = null.
+  // Il est désormais pré-rempli depuis la Zuordnung en cours du véhicule, et un
+  // nom absent de la liste des Mitarbeiter est SIGNALÉ sous le champ.
+  const zugeordnet = (() => {
+    const z = laufendePeriodeDesFahrers(fp.zuordnungen, fahrzeug, heuteIso());
+    const id = (z && z.mitarbeiterId) || fahrzeug.mitarbeiterId || null;
+    return id ? (mitarbeiter || []).find((m) => m.id === id) || null : null;
+  })();
+  const [maName, setMaName] = useState(maVorgabe?.name || zugeordnet?.name || "");
   const [km, setKm] = useState("");
   const [tank, setTank] = useState("voll");
   const [zustand, setZustand] = useState("");
@@ -33,7 +55,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   const [bedingungen, setBedingungen] = useState(fahrzeug.notiz || "");
   const [bedingungenOk, setBedingungenOk] = useState(false);
   const [schaeden, setSchaeden] = useState(false);
-  const [unterschrift, setUnterschrift] = useState(null);
+  const [unterschrift, setUnterschrift] = useState(null); const [fotos, setFotos] = useState([]);   // BA-05 terrain (12.11, geste 1) : photos préparées, envoyées APRÈS la signature
   const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste, l.87 et l.89
   // 05.09.2026, S11 (confirmation KONF2) — LE REFUS QUE PERSONNE NE LISAIT,
   // DEUXIÈME PORTE. La même faute que le formulaire du véhicule (repariert[1],
@@ -47,6 +69,11 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   // buté là, « cause non élucidée ». Doctrine n°83 : ce qui refuse une saisie
   // paraît à l'endroit même où on l'a saisie, et il y reste jusqu'à correction.
   const [fehler, setFehler] = useState("");
+  // T08 : l'heure déclarée — seulement sous read_from["fuhrpark:protokoll_datum"] ; vide = maintenant (rien n'est envoyé).
+  const [zeitAn] = useState(() => protokollDatumAn()); const [offenSeit] = useState(() => Date.now());   // l'heure d'ouverture de la feuille : référence du rendu (la porte rejuge à l'envoi)
+  const [zeitLokal, setZeitLokal] = useState(""); const [zeitGrund, setZeitGrund] = useState("");
+  const zeitIso = zeitAn && zeitLokal ? lokalNachIso(zeitLokal) : null;
+  const nachtrag = !!zeitIso && Date.parse(zeitIso) < offenSeit - NACHTRAG_AB_MIN * 60000;
 
   const ma = maVorgabe || (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(maName).toLowerCase()) || null;
   const fsAkte = (fp.fuehrerscheine || {})[ma?.id];   // la fiche porte la DATE
@@ -60,20 +87,32 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
   // n°420 (K-0263, mesuré en production) : deux clics dans le MÊME tour de
   // pile JS créaient DEUX protokolle — `busy` est un état React, posé APRÈS
   // le rendu, donc invisible au second clic. La garde doit être synchrone.
-  const laeuft = useRef(false);
+  const laeuft = useRef(false); const geste = useRef(null);   // FAUTE-FAHRZEUGE-01 (12.11.2026) : UNE clef par geste (feuille ouverte) — le renvoi après « nicht gesendet » ne crée pas une 2e pièce
   const speichern = async () => {
     if (laeuft.current) return;
     laeuft.current = true;
     setBusy(true);
     setFehler("");
     try {
-      if (!unterschrift) throw new Error("Unterschrift auf dem Telefon ist Pflicht");
-      const unterschriftId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "sig-" + Date.now();
-      await saveFile(unterschriftId, { name: `Unterschrift-${fahrzeug.kennzeichen}-${art}.png`, type: "image/png", data: unterschrift });
-      await fp.protokollAnlegen({ fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
+      if (!unterschrift) throw new Error("Unterschrift auf dem Telefon ist Pflicht"); const vorab = protokollFehler({ fahrzeugId: fahrzeug.id, maName: ma?.name || maName, art, km, zustand, bedingungenOk, schaedenUebernahme: schaeden, unterschriftId: "vorab" }, fp.protokolle); if (vorab) throw new Error(vorab);   // REV-FUHRPARK 1 (11.11.2026, n°9) : la porte refusait APRÈS `saveFile` — chaque essai refusé (km manquant, compteur qui recule) laissait une signature PNG orpheline de plus
+      if (zeitAn && zeitLokal && !zeitIso) throw new Error("Ungültiger Zeitpunkt für das Protokoll");
+      const zFehler = zeitIso ? protokollZeitFehler({ fahrzeugId: fahrzeug.id, art, maId: ma?.id || null, maName: ma?.name || maName, km, zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund }, fp.protokolle) : null;
+      if (zFehler) throw new Error(zFehler);   // T08 : refusé AVANT la signature déposée (le serveur rejuge)
+      const unterschriftId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "sig-" + Date.now(); if (!geste.current) geste.current = "pv-" + unterschriftId;
+      await saveFile(unterschriftId, { name: `Unterschrift-${fahrzeug.kennzeichen}-${art}.png`, type: "image/png", data: unterschrift }); const fzFotos = fotos.length ? await fotosAblegen(fotos, `Foto-${fahrzeug.kennzeichen}-${art}`) : { ids: [], ohneNetz: false };
+      const vorher = (() => { try { return fuhrparkStempel(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return null; } })();
+      const r = await fp.protokollAnlegen({ ...(zeitIso ? { zeitpunkt: zeitIso, zeitpunktGrund: zeitGrund } : {}), fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
         art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
-        selbstAbholung: selbst, unterschriftId, wer, rolle });
-      toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben")));
+        selbstAbholung: selbst, unterschriftId, wer, rolle, fotoIds: fzFotos.ids, clientRequestId: geste.current }); if (fzFotos.ohneNetz) toast && toast("⚠ " + tt(FZ_FOTO_OHNE_NETZ_TEXT), "warn");
+      // 03.11.2026 — la Zuordnung suit le PV par la porte `zuordnen` : le toast
+      // dit de qui à qui, ou pourquoi elle n'a pas suivi (jamais en silence).
+      const zm = protokollZuordnungMeldung(r && r.zuordnung);
+      const zText = zm ? tt(zm.vorlage).replace(/\{(\w+)\}/g, (_, k) => (k in zm.werte ? zm.werte[k] : "{" + k + "}")) : "";
+      // AUD-D10-303 (04.11.2026) : une écriture restée dans la file n'est pas « ✓ ».
+      const wartet = (() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY, vorher); } catch { return false; } })();
+      if (wartet) toast && toast("⚠ " + tt(NICHT_GESENDET_PROTOKOLL), "warn");
+      else toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben"))
+        + (zText ? " · " + zText : ""), zm && zm.art === "warn" ? "warn" : undefined);
       onClose && onClose();
     } catch (e) {
       // Le sheet NE SE FERME PAS (il ne se fermait déjà pas) — mais désormais
@@ -84,11 +123,11 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
     }
     finally { laeuft.current = false; setBusy(false); }
   };
-  const fondVerlassen = () => { if (clean(km) || clean(zustand) || clean(maengel) || unterschrift || tank !== "voll" || (!maVorgabe && clean(maName)) || (art === "uebernahme" && (bedingungenOk || schaeden || clean(bedingungen) !== clean(fahrzeug.notiz || "")))) { setFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   // n°83 : l'écrit reste, le toast alerte
+  const fondVerlassen = () => { if (clean(km) || clean(zustand) || clean(maengel) || unterschrift || fotos.length || tank !== "voll" || (!maVorgabe && clean(maName)) || (art === "uebernahme" && (bedingungenOk || schaeden || clean(bedingungen) !== clean(fahrzeug.notiz || "")))) { setFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   // n°83 : l'écrit reste, le toast alerte
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) fondVerlassen(); }}>
-      <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-h"><b>🚗 {fahrzeug.kennzeichen}{fahrzeug.name ? ` · ${fahrzeug.name}` : ""}</b>
+      <div className="modal ma-mat-sheet" {...dialogA11y(fahrzeug.kennzeichen)} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-h"><b>{secIkone("🚗")} {fahrzeug.kennzeichen}{fahrzeug.name ? ` · ${fahrzeug.name}` : ""}</b>
           <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
           <div className="mat-sheet-kopf" style={{ display: "flex", gap: 14, alignItems: "center" }}>
@@ -96,8 +135,8 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             <div className="fns">{tt("Übergabe und Rückgabe finden im BETRIEB statt. Das Protokoll wird in der App ausgefüllt und auf dem Telefon unterschrieben.")}</div>
           </div>
           <div className="seg2" style={{ margin: "8px 0" }}>
-            <button className={art === "uebernahme" ? "on" : ""} onClick={() => { setFehler(""); setArt("uebernahme"); }}>➡ {tt("Übernahme")}</button>
-            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => { setFehler(""); setArt("rueckgabe"); }}>↩ {tt("Rückgabe")}</button>
+            <button className={art === "uebernahme" ? "on" : ""} onClick={() => { setFehler(""); setArt("uebernahme"); }}>{palette ? <PfeilIc d={PFEIL_UEB} /> : "➡ "}{tt("Übernahme")}</button>
+            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => { setFehler(""); setArt("rueckgabe"); }}>{palette ? <PfeilIc d={PFEIL_RUECK} /> : "↩ "}{tt("Rückgabe")}</button>
           </div>
           {/* Corriger un champ efface le motif : il ne survit pas à sa réparation. */}
           <div className="fp-form" onInput={() => { if (fehler) setFehler(""); }}
@@ -113,7 +152,8 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             )}
             {!maVorgabe && <label className="lbl">{tt("Mitarbeiter")} *
               <input className="inp" list="fz-prot-ma" value={maName} onChange={(e) => setMaName(e.target.value)} />
-              <datalist id="fz-prot-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist></label>}
+              <datalist id="fz-prot-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>
+              {clean(maName) && !ma && <span className="hint orange" role="status" data-anker="fz-prot-ma-unbekannt">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</label>}
             {/* n°332 — BALAYAGE : cette porte disait déjà le permis à l'entrée,
                 mais avec les mêmes mots pour deux faits différents. Le dossier
                 incomplet nomme désormais l'endroit où compléter ; le document
@@ -127,9 +167,9 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
               const g = fuehrerscheinSperrGrund(fsAkte);
               return (
                 <div className={"okrow" + (sp ? " warte" : "")} style={{ gridColumn: "1 / -1" }}>
-                  🪪 <span>{tt("Führerschein")}: <b>{tt(sp ? (g ? g.wort : sp.grund) : fs.label)}
+                  <FsIc /> <span>{tt("Führerschein")}: <b>{tt(sp ? (g ? g.wort : sp.grund) : fs.label)}
                     {g && g.datum ? " " + g.datum : ""}</b>
-                    {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(sp.hinweis)}</span></div>
+                    {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(fuehrerscheinSperreHinweis(sp, selbst))}</span></div>
               );
             })()}
             {/* S11 (05.09.2026, KONF2) — LE PLANCHER DU COMPTEUR SE LIT AVANT
@@ -138,10 +178,17 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                 ne montrait NULLE PART le dernier relevé — on tapait un nombre,
                 on signait au doigt, et le refus tombait après. Le PV révoqué
                 ne compte plus (letztesProtokoll). */}
+            {zeitAn && <label className="lbl" data-anker="fz-prot-zeitpunkt">{tt("Zeitpunkt der Übergabe")}
+              <input className="inp" type="datetime-local" value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} />
+              <span className="hint">{tt(zeitLokal ? "Nachträglich erfasst — Erfassung und angegebene Zeit werden beide gespeichert." : "Leer = jetzt.")}</span></label>}
+            {zeitAn && nachtrag && <label className="lbl" data-anker="fz-prot-zeitpunkt-grund">{tt("Begründung für die nachträgliche Erfassung")} *
+              <input className="inp" value={zeitGrund} onChange={(e) => setZeitGrund(e.target.value)} placeholder={tt("z. B. Übergabe gestern Abend, Telefon ohne Netz")} /></label>}
             <label className="lbl">{tt("Kilometerstand")} *
-              <input className="inp" type="number" min="0" inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} />
+              {/* AUD-D10-301 (04.11.2026) : « 12.500 » est douze mille cinq cents km, pas 12,5 */}<ZahlFeld className="inp" min="0" nachkomma={0} value={km} onChange={(e) => setKm(e.target.value)} />
               {letzte && Number(letzte.km) >= 0 && (
-                <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}</span>
+                <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}
+                  {(() => { try { return fuhrparkNichtGesendet(ausstehendeSchreibungen(), FUHRPARK_KEY); } catch { return false; } })()
+                    && <b className="fz-prot-ungesendet" style={{ color: lesbar(C.red) }} role="status"> · ⚠ {tt("nicht gesendet")}</b>}</span>
               )}</label>
             <label className="lbl">{tt("Tankstand")}
               <JosanWahl className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
@@ -153,7 +200,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand des Fahrzeugs (wird zugestimmt)")} *
               <textarea className="inp ta" rows={3} value={zustand} onChange={(e) => setZustand(e.target.value)} placeholder={tt("z. B. sauber, keine neuen Kratzer, Warnweste vorhanden")} /></label>
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Mängel / vorhandene Schäden")}
-              <textarea className="inp ta" rows={3} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label>
+              <textarea className="inp ta" rows={3} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label> <label className="lbl" style={{ gridColumn: "1 / -1" }} data-anker="fz-protokoll-fotos">{tt("Fotos (Zustand / Schäden)")} <span className="hint">{fotos.length}/{FZ_FOTOS_MAX}</span> <input className="inp" type="file" accept="image/*" capture="environment" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(tt(x.message)); } }} /> {fotos.length > 0 && <span className="hint">{fotos.map((f) => f.name).join(" · ")} <button type="button" className="linkbtn" onClick={() => setFotos([])}>{tt("Fotos entfernen")}</button></span>}</label>
             {art === "uebernahme" && <>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Schriftliche Bedingungen")}
                 <textarea className="inp ta" rows={4} value={bedingungen} onChange={(e) => setBedingungen(e.target.value)}
@@ -194,7 +241,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                     const sp = fuehrerscheinSperre(fs);
                     const g = fuehrerscheinSperrGrund(fsAkte);
                     if (!sp) return tt(fs.label);
-                    return `${tt(g ? g.wort : sp.grund)}${g && g.datum ? " " + g.datum : ""} — ${tt("Übernahme nicht möglich")} · ${tt(sp.hinweis)}`;
+                    return `${tt(g ? g.wort : sp.grund)}${g && g.datum ? " " + g.datum : ""} — ${tt("Übernahme nicht möglich")} · ${tt(fuehrerscheinSperreHinweis(sp, selbst))}`;
                   })() : "")}
                 onClick={speichern}>
                 ✓ {art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>

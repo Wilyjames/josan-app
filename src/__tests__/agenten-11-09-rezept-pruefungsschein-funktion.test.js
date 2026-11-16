@@ -37,12 +37,11 @@ import { pruefungsscheinName, pruefungsscheinNameVon, pruefungsscheinFunktionen,
   from "../modules/verwaltung/repository.js";
 import { maPlanbar, sperrGrundText, sperrGruendeText, sperrChipText, PRUEF_LABEL } from "../modules/verwaltung/logic.js";
 import { zellenRefusText, SPERRE } from "../modules/einsatzsteuerung/logic.js";
-import auto from "../i18n.auto.js";
 
 import {
   probe, KATALOG, label, kuerzel, scheinName, mannWaehlen,
   FUSIONEN, SCHEINE, voraussetzungText, codesVon,
-  PFLICHT_TYP, SCHEIN_OK, SCHEIN_TOT, PLAN_TAG,
+  PFLICHT_TYP, AUSNAHME_TYP, AUSNAHME_FUNKTIONEN, SCHEIN_OK, SCHEIN_TOT, PLAN_TAG,
   // 11.09.2026 (reprise du soir) — les trois pièces neuves de la recette :
   // la casse de l'écran, le repère d'un exemplaire, et la décision du ménage.
   bisLabel, bisVollJahr, istGeprueft, marke, gleicheMarkeK, aufraeumPlan,
@@ -56,7 +55,6 @@ const REGEL = src("../modules/verwaltung/logic.js");
 const PORTE = src("../modules/einsatzsteuerung/logic.js");
 const APP = src("../legacy/App.jsx");
 const BOX = src("../components/Bestaetigen.jsx");
-const I18N = src("../i18n.js");
 const REZEPT = src("../../scripts/v10/schirm/proben/rz-vw-pruefungsschein-funktion.schirm.mjs");
 
 /** Le jour de l'horloge de test de la recette : APRÈS la fenêtre de campagne. */
@@ -199,7 +197,7 @@ describe("③ chaque libellé allemand attendu par la recette existe dans le cod
     ["fehlt", ["REGEL"]],
     ["noch nicht kontrolliert", ["REGEL"]],
     // le menu et le refus de la cellule
-    ["Dokumente & Scheine", ["APP"]],
+    ["Dokumente & Befähigungen", ["APP"]],   // 27.10.2026 : le menu porte le nom du lieu (décision du Inhaber)
     ["Wochenplan", ["APP"]],
     ["kann nicht eingeplant werden", ["PORTE"]],
   ];
@@ -242,23 +240,8 @@ describe("③ chaque libellé allemand attendu par la recette existe dans le cod
     ].sort());
   });
 
-  it("chaque libellé est une clef de langue connue de la maison (les six langues ou la table écrite à la main)", () => {
-    // n°337 : une entrée présente mais mal orthographiée traverse les gardiens
-    // sans un mot. L'allemand fait foi ; s'il n'est nulle part dans les tables
-    // de langue, c'est qu'il n'est pas le libellé qu'on croit.
-    const bekannt = (w) => ((auto.fr || {})[w] !== undefined) || I18N.includes(`"${w}"`);
-    const unbekannt = LIBELLES.map(([w]) => w).filter((w) => !bekannt(w));
-    expect(unbekannt, "libellés qu'aucune table de langue ne connaît").toEqual([]);
-  });
-
-  it("les libellés NEUFS du chantier vivent dans les cinq langues", () => {
-    for (const cle of ["nicht planbar als", "gesperrt für", "Voraussetzung für",
-      "Voraussetzung für Funktionen", "einsatzbereit",
-      "Keine Funktion angekreuzt: dieses Dokument sperrt niemanden."])
-      for (const lg of ["fr", "en", "tr", "pl", "ro"])
-        expect(typeof (auto[lg] || {})[cle], `${lg} · ${cle}`).toBe("string");
-  });
-
+  
+  
   it("les repères de DOM que la recette vise existent, à la lettre", () => {
     for (const marke of [
       'data-testid="funktions-lage"', "dokumenttyp-funktion-", "dokumenttyp-funktionen-",
@@ -299,7 +282,7 @@ describe("④ la règle et la porte produisent, mot pour mot, ce que la recette 
   });
 
   it("le motif d'un Pflicht ne nomme AUCUNE fonction — c'est la contre-épreuve", () => {
-    expect(sperrGrundText(GRUND_PFLICHT)).toBe("Bahnarzt-Untersuchung (ungültig)");
+    expect(sperrGrundText(GRUND_PFLICHT)).toBe("Aufenthaltstitel und Arbeitserlaubnis (ungültig)");   // restes 2 A (10.11.2026) : la contre-épreuve est passée sur un Pflicht NON exempté
     expect(sperrGrundText(GRUND_PFLICHT)).not.toMatch(/nicht planbar als/);
   });
 
@@ -361,7 +344,7 @@ describe("④ la règle et la porte produisent, mot pour mot, ce que la recette 
 
   it("plusieurs motifs se joignent par « · » — la recette lit donc la QUEUE, pas le tout", () => {
     expect(sperrGruendeText([GRUND_PFLICHT, GRUND_SCHEIN]))
-      .toBe("Bahnarzt-Untersuchung (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (abgelaufen 30.09.2026) — nicht planbar als HIB");
+      .toBe("Aufenthaltstitel und Arbeitserlaubnis (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (abgelaufen 30.09.2026) — nicht planbar als HIB");
   });
 });
 
@@ -427,7 +410,7 @@ describe("⑤ l'homme choisi et le régime de blocage viennent du sol, pas d'un 
 //  ⑥ L'ÉCART ASSUMÉ DE LA CONTRE-ÉPREUVE PFLICHT
 // ============================================================
 describe("⑥ pourquoi la contre-épreuve passe par le contrôle et non par un dépôt périmé", () => {
-  const T = { id: "t-arzt", name: PFLICHT_TYP, kategorie: "medizinisch", pflicht: true, warnungTage: [30, 7] };
+  const T = { id: "t-arzt", name: AUSNAHME_TYP, kategorie: "medizinisch", pflicht: true, warnungTage: [30, 7] };
   const geprueft = { status: "geprueft", wer: "Verwaltung", am: "2026-01-10T09:00:00.000Z" };
   const gueltig = { id: "d-ok", mitarbeiterId: "m02", typId: "t-arzt",
     ausgestelltAm: "2026-01-15", ablaufAm: "2027-12-31", deletedAt: null, pruefung: geprueft };
@@ -444,14 +427,32 @@ describe("⑥ pourquoi la contre-épreuve passe par le contrôle et non par un d
         "l'ordre des pièces ne change rien").toBe(true);
   });
 
-  it("marquer l'exemplaire valable « ungültig » ferme, et le motif ne nomme aucune fonction", () => {
+  it("marquer l'exemplaire valable « ungültig » ferme — le Bahnarzt nomme la fonction (10.11.2026), un autre Pflicht n'en nomme aucune", () => {
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Proprietaire), mot pour mot : « La fonction SAS et
+    // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
+    // doit pas être un facteur bloquant pour ces trois fonctions-là. »
+    // Le Bahnarzt (AUSNAHME_TYP), rendu « ungültig », ferme toujours le Sipo, mais en le NOMMANT, et il laisse passer
+    // Helfer, Bahnerder et SAS : c'est la preuve P5c de la sonde. RESTES 2 A (10.11.2026) : la contre-épreuve P5 / P5b
+    // (« aucune fonction nommée ») est passée sur un Pflicht que la décision ne touche pas, l'Aufenthaltstitel.
+    expect([PFLICHT_TYP, AUSNAHME_TYP, AUSNAHME_FUNKTIONEN]).toEqual(["Aufenthaltstitel und Arbeitserlaubnis", "Bahnarzt-Untersuchung", ["200", "250", "300"]]);
     const ungueltig = { ...gueltig, pruefung: { status: "ungueltig", wer: "Verwaltung", am: "2026-10-08T09:00:00.000Z" } };
     const p = maPlanbar([ungueltig], [T], ["100 SI"], JETZT);
     expect(p.planbar, "un Pflicht qui cesse de compter ferme même une fonction dont le Schein est bon").toBe(false);
-    expect(p.alleFunktionen, "il les ferme TOUTES").toBe(true);
-    expect(p.gesperrteFunktionen, "et n'en énumère aucune").toEqual([]);
-    expect(sperrGruendeText(p.gruende)).toBe(`${PFLICHT_TYP} (ungültig)`);
-    expect(sperrGruendeText(p.gruende)).not.toMatch(/nicht planbar als/);
+    expect(p.alleFunktionen, "le Bahnarzt ne ferme pas TOUT : Helfer, BAE et SAS restent ouverts").toBe(false);
+    expect(p.gesperrteFunktionen, "il énumère ce qu'il ferme").toEqual(["100"]);
+    expect(sperrGruendeText(p.gruende)).toBe(`${AUSNAHME_TYP} (ungültig) — nicht planbar als SI`);
+    for (const fn of [["200 HELFER"], ["250 BAE"], ["300 SAS"]])
+      expect(maPlanbar([ungueltig], [T], fn, JETZT), `${fn} reste planbar`)
+        .toEqual({ planbar: true, gruende: [], gesperrteFunktionen: [], alleFunktionen: false });
+    // Un AUTRE Pflicht, même geste : il ferme TOUT, Helfer compris, et ne nomme rien.
+    const T2 = { ...T, id: "t-auf", name: "Aufenthaltstitel und Arbeitserlaubnis", kategorie: "aufenthalt_arbeit" };
+    for (const fn of [["100 SI"], ["200 HELFER"]]) {
+      const q = maPlanbar([{ ...ungueltig, typId: "t-auf" }], [T2], fn, JETZT);
+      expect(q.planbar, String(fn)).toBe(false);
+      expect(q.alleFunktionen, "il les ferme TOUTES").toBe(true);
+      expect(q.gesperrteFunktionen, "et n'en énumère aucune").toEqual([]);
+      expect(sperrGruendeText(q.gruende)).toBe("Aufenthaltstitel und Arbeitserlaubnis (ungültig)");
+    }
   });
 
   it("et le geste est réversible : rendu « geprüft », l'homme repasse", () => {

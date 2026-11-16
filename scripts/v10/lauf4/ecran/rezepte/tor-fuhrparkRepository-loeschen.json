@@ -1,0 +1,12 @@
+{
+  "familie": "tor-fuhrparkRepository-loeschen",
+  "schirm": "fzliste",
+  "braucht": ["id", "grund"],
+  "toren": ["fuhrparkRepository.loeschen"],
+  "schritte": [
+    { "klick": "[data-anker=\"fuhrpark-fahrzeug-loeschen\"][data-id=\"${eingabe.id}\"]" },
+    { "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund (Pflicht)\"]", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Relu sur le commit DÉPLOYÉ 1b043f71b (git show 1b043f71b:src/modules/fuhrpark/components/FuhrparkBereich.jsx). Écran fzliste = FahrzeuglisteTab (:437), une FahrzeugKarte par véhicule (:551-553, fonction :195). (1) Le bouton 🗑 Löschen de la carte porte la clef : <button className=\"btn-ghost sm\" data-anker=\"fuhrpark-fahrzeug-loeschen\" data-id={f.id} onClick={() => loeschen(f)}> (:235) — eingabe.id (vt2609-fz-09) s'y interpole. Son onClick loeschen(f) (:438) ouvre frage({…, wort: tt(\"LÖSCHEN\"), eingabe: {label: tt(\"Grund (Pflicht)\"), pflicht: true}}) (:453-458) puis appelle fp.loeschen({id: f.id, akteur, grund}) (:474 ; façade :2242) : pas de nav, c'est le clic qui mène à la porte. (2) La boîte porte DEUX input.frage-voll — le motif (src/components/Bestaetigen.jsx:115-116, aria-label = le label, non multiligne) et le mot à taper (:121-130, aria-label « Zum Bestätigen dieses Wort eingeben: LÖSCHEN », placeholder = le mot) — d'où l'aria-label exact pour viser le motif. (3) bestaetige tape le mot demandé dans le champ à placeholder puis clique .m-actions button.btn-prim (scripts/v10/lauf4/ecran/spielen.mjs:413-425 ; Bestaetigen.jsx:134-157). akteur est pris du compte par l'écran (:474), pas saisi. DOUTE NOMMÉ : vt2609-fz-09 n'est pas au monde VT2609 (src/__tests__/vt2609/welt/datensatz.json) et le formulaire de création n'envoie pas d'id (LEERES_FORMULAR id:null, :109-113) : si le véhicule d'essai n'existe pas sous cet id, l'ancre est absente et le geste est rouge franc, jamais un faux vert."
+}

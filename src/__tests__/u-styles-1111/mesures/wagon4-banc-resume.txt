@@ -1,0 +1,4 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |baenke| src/__tests__/r355-css-kommentare-build.test.js > R3.5.5 · P18 : CSS-Kommentare beim Build entfernt > ③ src/styles.js und src/styles/*.js : derselbe CSS ohne Kommentare, > 500 KB kürzer
+ Test Files  1 failed | 147 passed (148)
+      Tests  1 failed | 1891 passed (1892)

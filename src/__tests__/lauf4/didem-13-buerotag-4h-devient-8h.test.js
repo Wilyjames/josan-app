@@ -22,7 +22,7 @@
 //  banc avait bâti un argument complet et correct, l'instrument est hors de
 //  cause (`M4-IDEMPOTENCE.md` ④, 15 cas).
 //
-//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Proprietaire a tranché la FORME
 //  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
 //  **SA SIGNATURE PREND DÉSORMAIS LA CLEF** (`src/modules/lohn/buero.js:208`)
 //  et la relit avant d'écrire (`:249`) : c'était la seule des treize à n'avoir
@@ -114,7 +114,7 @@ describe(`LAUF 4 · D-IDEM ⑬ · ${PORTE} — une matinée saisie deux fois fai
   it("④ ET LA MESURE VA JUSQU'À LA PAIE : la matinée n'est payable qu'une fois", async () => {
     await deuxFois(bueroRepository.eintragen, { ...SAISIE, clientRequestId: RUF });
     const l = await lignes();
-    for (const e of l) await bueroRepository.pruefen(e.id, AKTEUR);
+    for (const e of l) await bueroRepository.pruefen(e.id, AKTEUR + " · Prüfung");   // QCM B6 : vier Augen
     const controlees = (await lignes()).filter((e) => e.geprueft);
     // Une journée contrôlée est une journée payable. Deux lignes contrôlées
     // pour une matinée, c'est la matinée payée deux fois.

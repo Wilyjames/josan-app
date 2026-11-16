@@ -200,6 +200,10 @@ export async function seede(lage) {
         id: e.id, schwere: "gering", wesentlich: false, begruendung: "Zwei Pflaster fehlten.",
         von: qm, drole: "qm", jetzt: umVon(tagA, 14),
       });
+      // AUD-D15-002 (04.11.2026) : la clôture attend les six étapes R13 — le dossier de démonstration les porte.
+      await REGISTER.sofortmassnahme({ id: e.id, text: "Pflaster aus dem Fahrzeugkasten ergänzt.", von: qm, drole: "qm", jetzt: umVon(tagA, 14) });
+      await REGISTER.ursacheFesthalten({ id: e.id, warum: ["Pflaster verbraucht", "Nicht nachbestellt", "Kein Bestandsblatt im Kasten",
+        "Prüfung nicht im Wochenplan", "Zuständigkeit nicht benannt"], ergebnis: "Bestandsprüfung fehlte im Ablauf.", von: qm, drole: "qm", jetzt: umVon(tagA, 14) });
       const m = await REGISTER.massnahmeHinzufuegen({
         id: e.id, art: "korrektur", text: "Kasten auffüllen und Bestand prüfen.",
         verantwortlich, frist: tagB,

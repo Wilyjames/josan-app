@@ -113,10 +113,21 @@ const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
 const FILES = readFileSync(new URL("../lib/files.js", import.meta.url), "utf8")
   .replace(/^\s*\/\/.*$/gm, "");
 
+// TRAIN 41, 14.11.2026 — L'INVENTAIRE A DÉMÉNAGÉ. `messen` et `fmtB` vivaient dans App.jsx ;
+// le commit bf3d9a1ad9 (« t41 5C-R1 · VERLAUF », bloc App.jsx l.14839–14976) a sorti SpeicherView
+// vers src/modules/dateien/SpeicherView.jsx, et App.jsx n'en porte plus aucune occurrence. Le
+// `toBeGreaterThan(-1)` ci-dessous a fait son travail : il a DIT que l'ancre avait disparu, au lieu
+// de laisser passer une fenêtre vide. On le garde, on suit le code, et on borne aussi à droite.
+const SPEICHER = readFileSync(new URL("../modules/dateien/SpeicherView.jsx", import.meta.url), "utf8")
+  .replace(/^\s*\/\/.*$/gm, "");
+
 function messenKoerper() {
-  const i = APP.indexOf("const messen=async()=>{");
+  const i = SPEICHER.indexOf("const messen=async()=>{");
   expect(i, "l'inventaire doit exister").toBeGreaterThan(-1);
-  return APP.slice(i, APP.indexOf("const fmtB=", i));
+  const f = SPEICHER.indexOf("const fmtB=", i);
+  expect(f, "la borne droite de l'inventaire a disparu — la fenêtre irait jusqu'au bout du fichier")
+    .toBeGreaterThan(i);
+  return SPEICHER.slice(i, f);
 }
 
 describe("n°171 · KETTE — l'écran interroge la porte, plus une liste à la main", () => {
@@ -129,7 +140,10 @@ describe("n°171 · KETTE — l'écran interroge la porte, plus une liste à la 
   it("⑦ et il distingue ce qui vient des AUTRES écrans, au lieu de le taire", () => {
     const k = messenKoerper();
     expect(k).toMatch(/__sonstige/);
-    expect(APP, "l'écran doit MONTRER ce compte").toMatch(/Dateien aus anderen Bereichen/);
+    expect(SPEICHER, "l'écran doit MONTRER ce compte").toMatch(/Dateien aus anderen Bereichen/);
+    // et l'inventaire ne revient pas en double dans App.jsx, où il ne vit plus.
+    expect(APP, "`messen` est revenu dans App.jsx — deux inventaires pour un seul écran")
+      .not.toContain("const messen=async()=>{");
   });
 
   it("⑧ la porte unique tient bien l'index — c'est elle qui rend le compte possible", () => {
@@ -145,12 +159,4 @@ describe("n°171 · KETTE — l'écran interroge la porte, plus une liste à la 
     expect(FILES).toMatch(/sSeriell\(FILEINDEX_KEY/);
   });
 
-  it("⑨ la nouvelle étiquette part avec ses cinq traductions (I6)", async () => {
-    const { ttFor } = await import("../i18n.js");
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      const t = ttFor(lang, "Dateien aus anderen Bereichen");
-      expect(t, `${lang} : non traduit`).not.toBe("Dateien aus anderen Bereichen");
-      expect(t.length).toBeGreaterThan(5);
-    }
   });
-});

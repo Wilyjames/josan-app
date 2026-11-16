@@ -11,7 +11,7 @@
 //  gemessen » (la source manque), « keine » (mesuré, rien), la liste.
 // ============================================================
 import { tt, activeLocale } from "../../../i18n.js";
-import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL } from "../blicke.js";
+import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL, zielWort } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 
 const datum = (iso) => {
@@ -21,12 +21,12 @@ const datum = (iso) => {
     : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
 };
 
-export default function DokumentFiche({ fiche, zielName }) {
+export default function DokumentFiche({ fiche, zielName, onWiederOeffnen = null, onZuordnen = null }) {
   if (!fiche) {
     return <div className="hint dc-fiche" data-anker="datencenter.fiche">
       {tt("Nicht gemessen: zu dieser Zeile liegt noch keine Lesung des Datencenters vor.")}</div>;
   }
-  const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.ziel.art] || z.ziel.art)} · ${zielName(z.ziel) || z.ziel.id}`;
+  const zielText = (z) => `${tt(ZIEL_ART_LABEL[z.ziel.art] || z.ziel.art)} · ${zielWort(z.ziel, zielName)}`;   // 11.11 rev (086 P086-2) : jamais la clé « semaine|index »
   const g = fiche.gueltig;
   return (
     <div className="dc-fiche" data-anker="datencenter.fiche">
@@ -56,6 +56,9 @@ export default function DokumentFiche({ fiche, zielName }) {
 
       <div className="dc-fiche-teil" data-anker="datencenter.fiche.zeiger">
         <div className="dc-fiche-h">{tt("Wer nutzt es")} <span className="dc-zahl">{fiche.verwendetVon.length}</span></div>
+        {onZuordnen && fiche.eintrag && fiche.eintrag.wurzel &&
+          <button type="button" className="linkbtn dc-tap" data-anker="datencenter.fiche.ziel-zuordnen"
+            onClick={() => onZuordnen(fiche.eintrag)}>＋ {tt("Ziel zuordnen")}</button>}
         {!fiche.verwendetVon.length
           ? <div className="fns">{tt("Kein Objekt zeigt auf dieses Dokument.")}</div>
           : <ul className="dc-unterliste">
@@ -75,7 +78,9 @@ export default function DokumentFiche({ fiche, zielName }) {
             : <ul className="dc-unterliste">
               {fiche.geschlossen.map((z) => (
                 <li key={z.id} className="fns">✕ {zielText(z)} · {z.geschlossenVon || "—"} · {datum(z.geschlossenAm)}
-                  {z.grund ? ` · ${z.grund}` : ""}</li>
+                  {z.grund ? ` · ${z.grund}` : ""}
+                  {onWiederOeffnen && <button type="button" className="linkbtn dc-tap" data-anker="datencenter.fiche.zeiger-wiederoeffnen"
+                    onClick={() => onWiederOeffnen(z)}> ↺ {tt("Wieder öffnen")}</button>}</li>
               ))}
             </ul>}
       </div>

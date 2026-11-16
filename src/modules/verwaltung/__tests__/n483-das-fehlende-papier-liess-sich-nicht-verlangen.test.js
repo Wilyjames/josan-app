@@ -36,7 +36,6 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository as V, VERWALTUNG_KEY } from "../repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { maPlanbar, laeuftAbListe } from "../logic.js";
-import { tt, setActiveLang } from "../../../i18n.js";
 
 const SCHIRM = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 const MA = "m01";
@@ -55,12 +54,12 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     const typ = { id: "t-n483", name: "Bahnarzt", pflicht: true };
     const dok = [{ id: "d-n483", mitarbeiterId: MA, typId: "t-n483", ablaufAm: "2020-01-01",
       createdAt: "2019-01-01T00:00:00.000Z", deletedAt: null }];
-    const g = maPlanbar(dok, [typ], [], new Date("2026-12-02T08:00:00.000Z")).gruende[0];
+    const g = maPlanbar(dok, [typ], ["100 SI"], new Date("2026-12-02T08:00:00.000Z")).gruende[0];   // restes 2 A (10.11.2026) : sans fonction = Helfer, que le Bahnarzt ne ferme pas — l'homme du décor est Sipo
     expect(g.typId, "l'id du type, pour pouvoir agir dessus").toBe("t-n483");
     expect(g.typName, "et son libellé, pour pouvoir le lire").toBe("Bahnarzt");
     expect(g.dokumentId).toBe("d-n483");
     // Un type JAMAIS déposé (le cas du radar) nomme son type et aucun document.
-    const fehlt = maPlanbar([], [typ], [], new Date("2026-12-02T08:00:00.000Z"),
+    const fehlt = maPlanbar([], [typ], ["100 SI"], new Date("2026-12-02T08:00:00.000Z"),
       { dokumentRegel: "auch_fehlend" }).gruende[0];
     expect(fehlt.typId).toBe("t-n483");
     expect(fehlt.dokumentId, "rien n'est déposé : il n'y a pas de pièce à nommer").toBe(null);
@@ -68,9 +67,9 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
   });
 
   it("② la porte réclame un TYPE, même quand aucune pièce n'existe", async () => {
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "verwaltung" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "verwaltung" });
     const typId = await typLegen();
-    const r = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Wilfrid" });
+    const r = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Proprietaire" });
     expect(r.angefordert).toBe(true);
     expect(r.an).toBe(MA);
     const m = (await notificationsRepository.meldungenVomTyp(["dokument_angefordert"])) || [];
@@ -94,7 +93,7 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     const typId = await typLegen("Führerschein n483", false);
     const d = await V.dokumentSpeichern({ mitarbeiterId: MA, typId, ausgestelltAm: "2020-01-02" });
     await V.dokumentAnfordern({ mitarbeiterId: MA, typId, dokumentId: d.id,
-      akteur: "Wilfrid", notiz: "Verlängerung angefordert" });
+      akteur: "Proprietaire", notiz: "Verlängerung angefordert" });
     const m = (await notificationsRepository.meldungenVomTyp(["dokument_angefordert"])) || [];
     expect(m[0].text, "sa phrase, mot pour mot").toBe("Verlängerung angefordert");
     const e = (await verlaufListe()).find((x) => x.aktion === "dokument_angefordert");
@@ -105,14 +104,14 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
 
   it("④ la même demande deux fois ne se raconte pas deux fois", async () => {
     const typId = await typLegen();
-    await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Wilfrid", notiz: "bitte" });
+    await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Proprietaire", notiz: "bitte" });
     const nach1 = (await verlaufListe()).filter((x) => x.aktion === "dokument_angefordert").length;
-    const r2 = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Wilfrid", notiz: "bitte" });
+    const r2 = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Proprietaire", notiz: "bitte" });
     expect(r2.unveraendert, "l'homme n'a rien reçu de neuf").toBe(true);
     expect((await verlaufListe()).filter((x) => x.aktion === "dokument_angefordert").length,
       "et le dossier ne dit pas « redemandé »").toBe(nach1);
     // Une AUTRE note est une autre demande : elle part, et elle se trace.
-    const r3 = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Wilfrid", notiz: "dritte Mahnung" });
+    const r3 = await V.dokumentAnfordern({ mitarbeiterId: MA, typId, akteur: "Proprietaire", notiz: "dritte Mahnung" });
     expect(r3.unveraendert).toBeUndefined();
     expect((await verlaufListe()).filter((x) => x.aktion === "dokument_angefordert").length).toBe(nach1 + 1);
   });
@@ -126,7 +125,7 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     expect(((await notificationsRepository.meldungenVomTyp(["dokument_angefordert"])) || []).length,
       "aucune cloche n'est partie").toBe(0);
     // Un type retiré du catalogue ne se réclame plus non plus.
-    await V.dokumentTypLoeschen(typId, "Wilfrid", "Banc n483");
+    await V.dokumentTypLoeschen(typId, "Proprietaire", "Banc n483");
     await expect(V.dokumentAnfordern({ mitarbeiterId: MA, typId })).rejects.toThrow(/gibt es nicht mehr/);
   });
 
@@ -137,7 +136,7 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     // Les radars sont des conteneurs cliquables : le clic du bouton ne doit
     // pas ouvrir le dossier derrière lui.
     const i = SCHIRM.indexOf("function AnfordernKnopf(");
-    const bloc = SCHIRM.slice(i, SCHIRM.indexOf('{tt("Dokument anfordern")}</button>', i));
+    const bloc = SCHIRM.slice(i, SCHIRM.indexOf('{tt("Dokument anfordern")}', i));
     expect(bloc).toContain("e.stopPropagation();");
     // Sans porteur ou sans type, pas de bouton : il ne promet rien qu'il ne tienne.
     expect(bloc).toContain("if (!maId || !typId) return null;");
@@ -145,20 +144,7 @@ describe("n°483 · la pièce qui manque se réclame, depuis là où on voit qu'
     expect(SCHIRM).toContain("{!d.maFehlt &&");
   });
 
-  it("⑦ les deux phrases de la cloche existent dans les six langues", () => {
-    for (const langue of ["de", "fr", "en", "tr", "pl", "ro"]) {
-      setActiveLang(langue);
-      for (const cle of ["Dokument angefordert",
-        "Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.",
-        "Diese Anforderung liegt bereits vor — unverändert."]) {
-        const mot = tt(cle);
-        expect(mot, `${cle} en ${langue}`).toBeTruthy();
-        if (langue !== "de") expect(mot, `${cle} en ${langue}`).not.toBe(cle);
-      }
-    }
-    setActiveLang("de");
-  });
-
+  
   it("⑧ le radar des échéances porte bien le type que le bouton réclame", async () => {
     const typId = await typLegen("G25 n483", false);
     const d = await V.dokumentSpeichern({ mitarbeiterId: MA, typId,

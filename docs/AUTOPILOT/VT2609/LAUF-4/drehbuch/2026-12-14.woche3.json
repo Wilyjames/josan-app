@@ -26,7 +26,7 @@
     "werte": [
      {
       "was": "Fahrt B08 04.01.2027",
-      "wert": "Abfahrt 05:00, Sammelplatz VT2609 Mannheim, Fahrer Mehmet Yıldız (M09), Mitfahrer Andrei Popescu (M06)"
+      "wert": "Abfahrt 05:00, Sammelplatz VT2609 Mannheim, Fahrer Mitarbeiter 9 (M09), Mitfahrer Mitarbeiter 6 (M06)"
      },
      {
       "was": "KA-VT 2603",
@@ -134,7 +134,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "wert": "0 offen",
      "zustand": "aucune escalade"
     },
@@ -233,7 +233,7 @@
     {
      "profil": "statistiker",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung",
+     "anker": "statzuord",
      "wert": "estimation 180,00 €, sans Baustelle"
     },
     {
@@ -246,7 +246,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "zustand": "KA-VT 2603 wieder einsatzbereit",
      "konto": "p-vt2609-m11"
     }
@@ -372,7 +372,7 @@
      },
      {
       "was": "Empfänger prévu",
-      "wert": "Mehmet Yıldız (M09)"
+      "wert": "Mitarbeiter 9 (M09)"
      },
      {
       "was": "Engpass",
@@ -419,7 +419,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Material relit la semaine de B08 : cinq positions réservées au Kasten du 04.01 au nom de Mehmet Yıldız, aucune sortie du Lager, aucun manque"
+   "text": "Le Material relit la semaine de B08 : cinq positions réservées au Kasten du 04.01 au nom de Mitarbeiter 9, aucune sortie du Lager, aucun manque"
   },
   {
    "id": "2026-12-14|material|materiallage|B08#woche3",
@@ -521,7 +521,7 @@
    "eingabe": {
     "ansicht": "Kraftstoff › Leitstand",
     "reiter": "Anfragen",
-    "mitarbeiter": "M10 Tobias Reim",
+    "mitarbeiter": "M10 Mitarbeiter 10",
     "baustelle": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
@@ -741,7 +741,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Mehmet Yıldız (M09), sans chantier cette semaine, relit son Vorschuss de 250 € : genehmigt le 11.12, à retenir sur le Lohn de décembre"
+   "text": "Mitarbeiter 9 (M09), sans chantier cette semaine, relit son Vorschuss de 250 € : genehmigt le 11.12, à retenir sur le Lohn de décembre"
   },
   {
    "id": "2026-12-14|verwaltung|unterweisung|M16#woche3",
@@ -844,7 +844,13 @@
     "verwaltung › dokument"
    ],
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "GESTE RETIRÉE (décision R3 du Leitstand-3, 31.10.2026 : même cause, même personne que 2026-12-15|lohn|urlaubskonto-refus|M16#woche3, nommée séparément comme le Leitstand l'a demandé). Le monde du recette VT2609 NE PORTE PAS M16 : 2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3 (stammdaten.neuerMitarbeiterMitSpur) est déclarée banc.spielbar: false, et rien d'autre ne bâtit sa fiche. Cette geste rendait donc MONDE : « Schulung : aucun Mitarbeiter « Nadia Schäfer (M16, P-VT2609-M16) » dans le monde » (BEWEIS-BANC-2026-12-14.jsonl:13) : et elle le rendait DEPUIS TOUJOURS, pas depuis un correctif : le rejeu du 14.12 n'a bougé aucun verdict. CE QUI PORTE SES QUATRE CONTRÔLES À SA PLACE, mesuré sur src/diagnose/gate-sweep.json : verwaltungRepository.schulungSpeichern | GOOD ACTOR, DOUBLE CLICK, IDEMPOTENCE et AUDIT sont TOUS LES QUATRE verts et PASS sur d'autres gestes : 2026-12-04|verwaltung|schulung-erfassen|M10#v3 (BEWEIS-BANC-2026-12-04.jsonl:57) pour GOOD ACTOR, DOUBLE CLICK et IDEMPOTENCE, et la même pour AUDIT. Une ligne MONDE ne prouvait de toute façon rien : le retrait ne retire aucune couverture, il retire une orpheline. La déclaration `ecran` n'est PAS touchée (lot de F2/CET).",
+    "zurueckgezogen": {
+     "am": "2026-10-31",
+     "durch": "R3 Leitstand-3",
+     "quelle": "#36 6537387851 §7 (Urteil K3-PRÜFER-XY zu FEHLER 53)"
+    }
    },
    "ecran": {
     "spielbar": true
@@ -881,7 +887,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "aufgabe": "Sicherheitsunterweisung M16 am 14.12 vor dem ersten Einsatz",
     "status": "erledigt",
     "nachweis": "Schulung Sicherheitsunterweisung 14.12.2026"
    },
@@ -974,6 +980,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "grund": "der Titel, den 2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung schreibt (dieselbe Aufgabe)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -1011,7 +1022,7 @@
      "profil": "einsatzleiter",
      "schirm": "msgs",
      "anker": "einsatzleiter-msgs-envoyer",
-     "zustand": "neue Nachricht von Emre Kaya"
+     "zustand": "neue Nachricht von Mitarbeiter 2"
     },
     {
      "profil": "mitarbeiter",
@@ -1051,7 +1062,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Emre Kaya (M02), sans chantier depuis le 09.12, écrit au fil de l'Einsatzleitung pour savoir quand il sera replanifié ; seule l'Abteilung concernée sonne",
+   "text": "Mitarbeiter 2 (M02), sans chantier depuis le 09.12, écrit au fil de l'Einsatzleitung pour savoir quand il sera replanifié ; seule l'Abteilung concernée sonne",
    "rezept": {
     "familie": "chat-einsatzleitung",
     "schirm": "ma:chat",
@@ -1156,7 +1167,7 @@
    "tor": null,
    "eingabe": {
     "ansicht": "abwesenheiten",
-    "mitarbeiter": "Andrei Popescu (M06)",
+    "mitarbeiter": "Mitarbeiter 6 (M06)",
     "krankmeldung_von": "2026-11-30"
    },
    "erwartet": {
@@ -1333,7 +1344,7 @@
     "fahrzeugId": "vt2609-fz-02",
     "kennzeichen": "MA-VT 2602",
     "art": "uebernahme",
-    "maName": "Mehmet Yıldız (M09)",
+    "maName": "Mitarbeiter 9 (M09)",
     "km": "relevé au compteur, au moins celui du dernier Protokoll de MA-VT 2602",
     "tank": "voll",
     "zustand": "ohne Mängel",
@@ -1347,7 +1358,7 @@
     "werte": [
      {
       "was": "Fahrer courant de MA-VT 2602",
-      "wert": "Mehmet Yıldız (M09)"
+      "wert": "Mitarbeiter 9 (M09)"
      },
      {
       "was": "Verlauf",
@@ -1367,7 +1378,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "zustand": "MA-VT 2602 übernommen",
      "konto": "p-vt2609-m09"
     },
@@ -1603,7 +1614,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "aufgabe": "Sicherheitsunterweisung M16 am 14.12 vor dem ersten Einsatz",
     "status": "geprueft"
    },
    "erwartet": {
@@ -1677,6 +1688,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "grund": "der Titel, den 2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung schreibt (dieselbe Aufgabe)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -1935,7 +1951,7 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
-    "faden": "Einsatzleitung · Emre Kaya",
+    "faden": "Einsatzleitung · Mitarbeiter 2",
     "text": "Guten Morgen Emre, diese Woche läuft nur B08 Ludwigshafen mit vollem Team. Wir melden uns, sobald ein neuer Auftrag eingeplant ist."
    },
    "erwartet": {
@@ -1992,7 +2008,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung répond à Emre Kaya dans son fil : cette semaine seul B08 tourne, avec une équipe complète ; il sera prévenu au prochain Auftrag",
+   "text": "L'Einsatzleitung répond à Mitarbeiter 2 dans son fil : cette semaine seul B08 tourne, avec une équipe complète ; il sera prévenu au prochain Auftrag",
    "rezept": {
     "familie": "chat-antwort",
     "schirm": "msgs",
@@ -2025,7 +2041,7 @@
     "baustelle": "VT2609-B08 Ludwigshafen",
     "geste": "Wochenplan › Alle übernehmen (plan définitif)",
     "zeilen": "M04, M06 et M09 en 250 BAE, M10 en 200 ARB, du 04.01 au 08.01.2027, 06:00-18:00",
-    "mitM09": "M09 Mehmet Yıldız est au bureau ce jour (Bürotag) et relit le plan avec le Projektmanager",
+    "mitM09": "M09 Mitarbeiter 9 est au bureau ce jour (Bürotag) et relit le plan avec le Projektmanager",
     "ohneM16": "Nadia Schäfer n'entre pas au plan : sa première Schicht est prévue en 2027, après son Unterweisung"
    },
    "erwartet": {
@@ -3114,7 +3130,7 @@
     "werte": [
      {
       "was": "Vorschlag Mannheim",
-      "wert": "Fahrer Mehmet Yıldız (M09), Mitfahrer Andrei Popescu (M06) depuis Mannheim"
+      "wert": "Fahrer Mitarbeiter 9 (M09), Mitfahrer Mitarbeiter 6 (M06) depuis Mannheim"
      },
      {
       "was": "statut",
@@ -3370,10 +3386,10 @@
    "eingabe": {
     "text": "B08 Ludwigshafen (InfraGO Südwest): Leistungsnachweis je ISO-Woche nach Vorlage InfraGO 2.1. Bitte den LN KW01 am 08.01. nach Schichtende unterschreiben lassen.",
     "an": [
-     "Oliver Grant",
-     "Andrei Popescu",
-     "Mehmet Yıldız",
-     "Tobias Reim"
+     "Mitarbeiter 4",
+     "Mitarbeiter 6",
+     "Mitarbeiter 9",
+     "Mitarbeiter 10"
     ],
     "baustelleRef": "VT2609-B08 Ludwigshafen"
    },
@@ -3770,7 +3786,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Stefan Huber (M14), entre deux chantiers, relit ses heures de novembre : la Schicht du 30.11 sur B06 (06:00-19:00) est intacte ; le Nachtrag de +30 min posé le 10.12 vit au Lohn et à la Zeiterfassung, pas dans la photo du mois clos"
+   "text": "Mitarbeiter 14 (M14), entre deux chantiers, relit ses heures de novembre : la Schicht du 30.11 sur B06 (06:00-19:00) est intacte ; le Nachtrag de +30 min posé le 10.12 vit au Lohn et à la Zeiterfassung, pas dans la photo du mois clos"
   },
   {
    "id": "2026-12-14|mitarbeiter|stundenzettel|M12#woche3",
@@ -3826,7 +3842,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Ioana Dumitru (M12, Teilzeit) relit son Stundenzettel de novembre : les mêmes heures que le Lohn-Monat clos"
+   "text": "Mitarbeiter 12 (M12, Teilzeit) relit son Stundenzettel de novembre : les mêmes heures que le Lohn-Monat clos"
   },
   {
    "id": "2026-12-14|statistiker|kostenzuordnung|B08#woche3",
@@ -3874,7 +3890,7 @@
     {
      "profil": "gf",
      "schirm": "statzuord",
-     "anker": "chefin-kosten-zuordnung",
+     "anker": "statzuord",
      "zustand": "même répartition"
     }
    ],
@@ -4212,7 +4228,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Kamil Nowak (M07), sans chantier, marque dans son Profil qu'il aimerait travailler du 15.12 au 18.12 ; l'Einsatzleitung et l'Assistant le voient, aucune Schicht ne bouge. L'écran écrit lui même « state:verf », sans passer par une porte",
+   "text": "Mitarbeiter 7 (M07), sans chantier, marque dans son Profil qu'il aimerait travailler du 15.12 au 18.12 ; l'Einsatzleitung et l'Assistant le voient, aucune Schicht ne bouge. L'écran écrit lui même « state:verf », sans passer par une porte",
    "rezept": {
     "familie": "verfuegbarkeit",
     "schirm": "ma:profil",
@@ -4384,7 +4400,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "msgs",
-     "anker": "einsatzleiter-brett-publier",
+     "anker": "pm-aushang-veroeffentlichen",
      "zustand": "lisible"
     }
    ],
@@ -4521,7 +4537,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Andrei Popescu (M06) lit l'Aushang et demande son Urlaub du 21.12 au 31.12 ; la demande part chez la Verwaltung, le Lohn, le Teamleiter et la Geschäftsführung",
+   "text": "Mitarbeiter 6 (M06) lit l'Aushang et demande son Urlaub du 21.12 au 31.12 ; la demande part chez la Verwaltung, le Lohn, le Teamleiter et la Geschäftsführung",
    "rezept": {
     "familie": "urlaub-antrag",
     "schirm": "ma:antr",
@@ -4551,7 +4567,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:328",
    "eingabe": {
     "aushang": "Jahresende 2026: Urlaubsplanung",
-    "leser": "Jonas Weber (M01)"
+    "leser": "Mitarbeiter 1 (M01)"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4603,7 +4619,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Weber (M01) lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; le compteur de la Geschäftsführung monte",
+   "text": "Mitarbeiter 1 (M01) lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; le compteur de la Geschäftsführung monte",
    "rezept": {
     "familie": "aushang-gelesen",
     "schirm": "ma:chat",
@@ -4636,7 +4652,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:328",
    "eingabe": {
     "aushang": "Jahresende 2026: Urlaubsplanung",
-    "leser": "Camille Perrin (M03)"
+    "leser": "Mitarbeiter 3 (M03)"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4688,7 +4704,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Camille Perrin (M03) lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; le compteur de la Geschäftsführung monte",
+   "text": "Mitarbeiter 3 (M03) lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; le compteur de la Geschäftsführung monte",
    "rezept": {
     "familie": "aushang-gelesen",
     "schirm": "ma:chat",
@@ -4773,7 +4789,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Oliver Grant (M04) relit son Vorschuss de 200 € de novembre : il est retenu sur le Lohn de décembre, comme le Lohn l'a posé le 09.12"
+   "text": "Mitarbeiter 4 (M04) relit son Vorschuss de 200 € de novembre : il est retenu sur le Lohn de décembre, comme le Lohn l'a posé le 09.12"
   },
   {
    "id": "2026-12-14|gf|urlaub-entscheiden|M06#woche3",
@@ -4789,7 +4805,7 @@
    "tor": "abwesenheitTor.entscheiden",
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "eingabe": {
-    "antrag": "Urlaub Andrei Popescu (M06), 21.12 au 31.12",
+    "antrag": "Urlaub Mitarbeiter 6 (M06), 21.12 au 31.12",
     "status": "genehmigt"
    },
    "erwartet": {
@@ -5017,7 +5033,7 @@
    "eingabe": {
     "tag": "04.01-10.01.27",
     "namen": [
-     "Oliver Grant"
+     "Mitarbeiter 4"
     ],
     "knopf": "Alle erinnern (1)"
    },
@@ -5050,7 +5066,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "aucun cran"
     },
     {
@@ -5132,7 +5148,7 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board"
+     "anker": "einsatzleiter-unbest-board-lecture"
     },
     {
      "profil": "gf",
@@ -5295,7 +5311,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Andrei Popescu (M06) lit la cloche kritisch de sa Krankmeldung du 30.11 : l'AU manque depuis deux semaines, le dossier reste ouvert et rien n'est retenu"
+   "text": "Mitarbeiter 6 (M06) lit la cloche kritisch de sa Krankmeldung du 30.11 : l'AU manque depuis deux semaines, le dossier reste ouvert et rien n'est retenu"
   },
   {
    "id": "2026-12-14|mitarbeiter|fahrzeug-lesen|M13#woche3",
@@ -5331,7 +5347,7 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug",
+     "anker": "fuhrpark-qr-selfservice-ma",
      "konto": "p-vt2609-m13"
     },
     {
@@ -5365,7 +5381,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Piotr Zieliński (M13) relit Mein Fahrzeug : le TÜV de SB-VT 2604 est échu depuis le 03.12, le véhicule reste bloqué pour une Übernahme et une demande de carburant"
+   "text": "Mitarbeiter 13 (M13) relit Mein Fahrzeug : le TÜV de SB-VT 2604 est échu depuis le 03.12, le véhicule reste bloqué pour une Übernahme et une demande de carburant"
   },
   {
    "id": "2026-12-14|mitarbeiter|unterkunft-lesen|M16#woche3",

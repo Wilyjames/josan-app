@@ -5,14 +5,14 @@
 //  pas le LN signé … il y a pas d'écran correspondant chez le LN-Manager »
 //  et « le wochenplan doit également être de telle sorte qu'en bas on puisse
 //  voir sur chaque baukasten les Leistungsnachweise correspondants … voir et
-//  même télécharger … lorsque le LN est déjà zugeordnet » (Wilfrid, 09.10).
+//  même télécharger … lorsque le LN est déjà zugeordnet » (Proprietaire, 09.10).
 //
 //  FICHIER PUR. Il ne lit rien et n'écrit rien : il trie des dossiers que
 //  `postfachLesen` (postfach.js) a déjà construits. Les deux écrans (le haut
 //  du LN-Management, le pied de chaque Kasten) lisent CETTE règle, aucun ne
 //  la recopie.
 // ============================================================
-import { ueberlappt, KONTROLLE_ANGENOMMEN } from "./postfach.js";
+import { ueberlappt, KONTROLLE_ANGENOMMEN, KONTROLLE_ABGELEHNT, KONTROLLE_KLASSISCH, HERKUNFT_KLASSISCH } from "./postfach.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -50,7 +50,7 @@ export function nachweisDateiName(dossier) {
 }
 
 /**
- *  17.10.2026, Wilfrid : « n'a le droit de figurer en bas du Baustellenkasten
+ *  17.10.2026, Proprietaire : « n'a le droit de figurer en bas du Baustellenkasten
  *  que le Leistungsnachweis VOLLSTÄNDIG qui a été zugeordnet par le
  *  LN-Manager. » Vollständig au sens du concept §4 (la complétude suit le
  *  contrat du modèle, obligations papier comprises) : la preuve est là —
@@ -63,6 +63,15 @@ export function nachweisDateiName(dossier) {
  */
 export function istVollstaendig(d) {
   if (!d) return false;
+  //  R3.3 — ein ABGELEHNTER Nachweis ist nicht der, den der LN-Manager
+  //  zugeordnet hat : er stand mit rotem « abgelehnt » am Fuß seines Kastens,
+  //  weil der Rec seine Datei behält (`papier`).
+  if (d.kontrolle && d.kontrolle.stand === KONTROLLE_ABGELEHNT) return false;
+  //  27.10.2026 (R3.3, Koordinator-Entscheid) — DIE REGEL VOM 17.10 GILT, sie
+  //  ist jünger als Wortlaut 526 : ein Papier-LN des klassischen Ablaufs steht
+  //  erst am Fuß, wenn der LN-Manager ihn GEPRÜFT hat (`klassisch_geprueft`).
+  //  Hochgeladen-ungeprüft, WhatsApp- oder Excel-Vermerk : noch nicht.
+  if (d.herkunft === HERKUNFT_KLASSISCH) return !!(d.kontrolle && d.kontrolle.stand === KONTROLLE_KLASSISCH);
   if (d.rueckmeldung) return true;
   if (d.nachweise && d.nachweise.papier) return true;
   const v = d.nachweise && d.nachweise.vollstaendigkeit;
@@ -80,7 +89,7 @@ export function istVollstaendig(d) {
  *  Seuls les dossiers ZUGEORDNET comptent (« lorsque le LN est déjà
  *  zugeordnet ») : un LN sans chantier ni période confirmée reste au Postfach.
  *
- *  17.10.2026, Wilfrid : « am Ende ce qui compte c'est le Leistungsnachweis
+ *  17.10.2026, Proprietaire : « am Ende ce qui compte c'est le Leistungsnachweis
  *  qui a été zugeordnet par le LN-Manager ». Le repêchage par A-Nr servait la
  *  clé MORTE (semaine renumérotée) ; sur une clé VIVANTE il DOUBLAIT le LN au
  *  pied de chaque Kasten de la même A-Nr. Quand l'appelant donne les Kästen

@@ -53,11 +53,44 @@ import { emptyBlock, weekEinsaetze, blockMitNeuenSids, wocheMitNeuenSids,
 // plus executer. Aucune assertion n'est affaiblie ; le monde grandit.
 import { nachDuplikationReindexieren, DUPLIKATION_PIPE_SPEICHER,
   DUPLIKATION_SCHICHT_SPEICHER } from "../../../lib/baustelleCascade.js";
+// 06.11.2026 · R1 / ZF-06 bis (B.r1) — `dupB` décale aussi state:ist/anwesen/psaq
+// (`ZEILE_EINSATZ_SPEICHER`) et rafraîchit l'écran par `setIst`/`setAnwesen`/`setPsaq`
+// (props de PlanEdit). Le monde grandit ; aucune assertion n'est affaiblie.
+import { ZEILE_EINSATZ_SPEICHER } from "../../../lib/schichtSpeicher.js";
+// 28.10.2026 · EXT-26 (3.5.4, Listen-Wache) — `dupB` ecrit la reindexation
+// par `duplikationSchreiben` (les cles de state:ln que le decalage retire
+// s'annoncent ; sinon trg_19_app_state_listen_wache refuse). C'est une
+// dependance de plus de la source evaluee : sans elle, `dupB` levait
+// « duplikationSchreiben is not defined » dans l'IIFE, son `catch` l'avalait
+// et le LN du voisin ne suivait plus (SAIN l.509 rouge). Aucune assertion
+// n'est affaiblie ; la vraie porte est injectee telle quelle.
+import { duplikationSchreiben } from "../../../lib/duplikationSchreiben.js";
+// 28.10.2026 · EXT-26 (Hotfix 3.5.4.1) — `dupB` verifie avant et apres la
+// question que la semaine de l'ecran est encore celle du magasin
+// (`wocheNochFrisch`) ; la vraie porte est injectee (le banc ne range pas sa
+// semaine au magasin : rien a contredire, le geste continue comme mesure).
+// 28.10.2026 · EXT-26 (3.5.5) — `dupB` ne decale plus les magasins qu'APRES
+// l'ecriture de la semaine telle qu'annoncee (`duplikatGespeichert`). Le banc
+// n'a pas de file d'ecriture : `mut` change `week` en place ; la vraie
+// fonction est injectee avec une ecriture « faite » qui relit CETTE semaine
+// (le verdict reste le sien : la copie doit etre a bi+1, le reste inchange).
+import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen } from "../../../lib/duplikationFrisch.js";
+// 29.10.2026 · K4-DUPLIKAT-KOLLISION — `dupB` ECRIT la copie AVANT l'ecran et
+// les magasins (`duplikatAnlegen`, deux postes a la fois : un seul passe).
+// Le banc n'a pas de magasin de semaine : la VRAIE fonction est injectee avec
+// une ecriture qui relit CETTE semaine (copie) et rend la semaine ecrite ;
+// `dupB` la pose a l'ecran par `mut`, comme en production. Aucune assertion
+// n'est affaiblie : la copie, la porte des noms et la reindexation restent
+// celles de la source executee.
 import { darfEingeplantWerden, sperrText } from "../logic.js";
 import { chatRepository } from "../../chat/repository.js";
 // 03.09.2026 (rejeu des « refutes ») — le magasin des Bestaetigungen est
 // desormais une dependance de `dupB` : il entre au banc comme les autres.
 import { bestaetigungRepository } from "../../bestaetigung/repository.js";
+// R3.3 (Koordinator-Entscheid a) : `dupB` fragt vor dem Duplizieren, ob die
+// Kopie ans Ende muss. Die ECHTE Funktion wird injiziert ; ohne Dokumente im
+// Magasin bleibt es beim Einschieben dahinter — genau der Weg, den R08 misst.
+import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../../ln/kastenNummern.js";
 import { kopieDurchDieTuer } from "../../../lib/kopieTuer.js";
 import { ausDerZeile } from "../../../lib/schichtSpuren.js";
 import { zeilenIdsVergeben, reihenfolgeFuerKopie } from "../../../lib/wochenplanZeilen.js";
@@ -325,7 +358,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // describe etaient ROUGES : le banc mesurait un code qu'il ne pouvait
       // plus executer. La vraie porte du magasin est injectee telle quelle.
       week, clean, dayDate, dateLabel, sperrText, logEreignis, chatRepository, console, kopieDurchDieTuer, ausDerZeile,
-      bestaetigungRepository,
+      bestaetigungRepository, kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS,
       // 28.09.2026 · A5 (F1) — les sept cellules du clone recoivent des
       // identites neuves, et les six magasins indexes par position sont
       // reindexes par la MEME porte que la suppression. Le magasin en memoire
@@ -333,6 +366,17 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       blockMitNeuenSids, nachDuplikationReindexieren,
       DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER,
       sGet, sSet, sSeriell, setDurchfuehrung,
+      duplikationSchreiben,   // 28.10.2026 · EXT-26 (voir l'import)
+      wocheNochFrisch, DUPLIZIEREN_VERALTET,   // 28.10.2026 · EXT-26 3.5.4.1 (voir l'import)
+      kastenKennungen, DUPLIKAT_NICHT_NACHGEZOGEN,   // 28.10.2026 · EXT-26 3.5.5 (voir l'import)
+      // 29.10.2026 · K4-DUPLIKAT (voir l'import) : l'ecriture relit `week` et rend la semaine avec la copie.
+      duplikatAnlegen: (w, bi, pos, kopieBauen) => duplikatAnlegen(w, bi, pos, kopieBauen, {
+        schreiben: async (_tag, _w, { ausServer }) => {
+          const neu = ausServer(JSON.parse(JSON.stringify(week)));
+          return neu ? { gespeichert: true, woche: neu } : { gespeichert: false, abgelehnt: true, woche: null };
+        } }),
+      duplikatGespeichert: (tag, bi, vorher) => duplikatGespeichert(tag, bi, vorher,
+        { abonnieren: (f) => { queueMicrotask(() => f(tag)); return () => {}; }, lesen: async () => week }),
       setLnState: () => {},
       // 16.10.2026 · BUGS-947 (train 2) — ET LE SECOND SYNC DE L'ECRAN.
       // `setHinweise` est un prop de PlanEdit (App.jsx:6937) que le reindex
@@ -343,6 +387,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // du reindex ne se faisaient pas. Mesure : la sonde a compte 7 appels
       // une fois le nom injecte — la ligne est bien atteinte.
       setHinweise: () => {},
+      ZEILE_EINSATZ_SPEICHER, setIst: () => {}, setAnwesen: () => {}, setPsaq: () => {},   // R1 / ZF-06 bis
       // 16.10.2026 · BUGS-947 (train 2) — LE REINDEX PORTE DESORMAIS L'INDEX
       // DE LA SEMAINE, et son absence ne CRIAIT pas : la source levait
       // « wi is not defined » DANS le try du reindex, que la production

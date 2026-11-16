@@ -2,7 +2,7 @@
 //  RONDE DES AUDITS · 04.09.2026 — KOORDINATION : QUATRE GESTES QUI NE
 //  DEMANDAIENT RIEN, ET DEUX TUILES MUETTES.
 //
-//  LES RÈGLES DE WILFRID (04.09.2026, 13 h 30) :
+//  LES RÈGLES DE PROPRIETAIRE (04.09.2026, 13 h 30) :
 //    (1) avant un acte irréversible ou très important, la boîte de la maison
 //        demande « Bist du sicher ? » ET DIT que c'est irréversible ;
 //    (2) toute tuile qui résume un objet s'OUVRE — au clic ET au clavier.
@@ -29,6 +29,7 @@
 //  avant l'acte — exactement comme les bancs n°145 et n°158 de la maison.
 //  La partie PURE (`abteilungsKacheln`, `klickbar`) est jouée pour de vrai.
 // ============================================================
+import { stammZielFuer } from "../stammZiel.js";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { abteilungsKacheln, klickbar, ABTEILUNG_VIEW } from "../logic.js";
@@ -128,8 +129,13 @@ describe("KOORDINATION · C-14 — chaque Kachel d'Abteilung mène à son écran
   it("chaque destination est une vue du menu — pas un nom inventé", () => {
     // Les clés lues dans NAVG (legacy/App.jsx l.1519 sq.) le jour du chantier.
     const VUES = ["unbest", "fuel", "fzliste", "dokumente", "lohnauto", "ln",
-      "material", "rentab"];
+      "material", "rentab",
+      // lv-lose L3 (09.11.2026, Proprietaire) : la tuile « LV & Nachträge » ouvre
+      // « Projekte & Nachträge » — une vue du menu, vérifiée ci-dessous dans NAVG.
+      "projekte"];
     for (const v of Object.values(ABTEILUNG_VIEW)) expect(VUES, v).toContain(v);
+    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(app, "« projekte » est une vue de NAVG").toMatch(/\["projekte","Projekte & Nachträge"/);
   });
 
   it("le `cursor:\"default\"` écrit à la main ne s'applique plus qu'aux cartes sans porte", () => {
@@ -138,7 +144,10 @@ describe("KOORDINATION · C-14 — chaque Kachel d'Abteilung mène à son écran
   });
 
   it("C-17 · la ligne d'un Mitarbeiter s'ouvre elle aussi", () => {
-    expect(GF).toMatch(/<tr key=\{m\.id\} className="klickbar"[\s\S]{0,120}klickbar\(\(\) => oeffne\("stamm"\)\)/);
+    // VT2609 #26 (M1.ba-02, 11.11.2026) : la ligne ouvre toujours « stamm », et
+    // désormais SUR LA PERSONNE (`stammZielFuer(m)` rend ["stamm", { maId, name }]).
+    expect(GF).toMatch(/<tr key=\{m\.id\} className="klickbar"[\s\S]{0,120}klickbar\(\(\) => oeffne\(\.\.\.stammZielFuer\(m\)\)\)/);
+    expect(stammZielFuer({ id: "x", name: "Y" })[0]).toBe("stamm");
   });
 
   it("une porte au clic est une porte au CLAVIER", () => {

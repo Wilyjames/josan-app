@@ -1,7 +1,7 @@
 // ============================================================
 //  21.10.2026 · WORTLAUT 552 — CE QUE LA SCHICHT DIT AU MITARBEITER.
 //
-//  Wilfrid, mot pour mot : « dans l info du schicht que le mitarbeiter
+//  Proprietaire, mot pour mot : « dans l info du schicht que le mitarbeiter
 //  recoit dans son app ..tu dois ajouter le materiel planifier pour le
 //  baustelle. ce n est que le Sakra , le SAS , et le Büp qui recoit tout les
 //  infos avec les ansprechpartner et tout les autres infos. mais tout les
@@ -37,6 +37,7 @@ import { fremdEingeplant, eintragDerZelle } from "../../modules/einsatzsteuerung
 import { namenEintraege } from "../../modules/einsatzsteuerung/namen.js";
 import { scheinSiglenNachziehen, pruefungsscheinNameVon } from "../../modules/verwaltung/repository.js";
 import { FUNKTION_SCHEIN } from "../planungsAssistent.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const MO = 0;
 const SD = { mitarbeiter: [
@@ -191,7 +192,7 @@ describe("Wortlaut 552 ④ · chaque Schicht dit toujours qui a la voiture", () 
 });
 
 describe("Wortlaut 552 ① · le matériel planifié entre dans la carte de l'app", () => {
-  const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+  const APP = quelle();
   const KARTE = fs.readFileSync(new URL("../../components/MaSchichtInfo.jsx", import.meta.url), "utf8");
   it("la carte de l'onglet Plan lit le MÊME modèle que le texte et l'image", () => {
     expect(APP).toContain("const sm=schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks});");
@@ -308,7 +309,7 @@ describe("21.10 · « le statut du materiel ... si c est vorhalten usw ... et au
     expect(KARTE).toContain("materialText(mm, tt)");
   });
   it("la carte de l'app, le texte et la relance reçoivent les semaines du chantier", () => {
-    const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const APP = quelle();
     expect(APP).toContain("schichtModell(e,{week,eins:all,name,sd:data.stammdaten,wi,hinweise,wochen:data.weeks})");
     expect(APP).toContain("planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten,data.weeks)");
     expect((APP.match(/wochen:data\.weeks/g) || []).length).toBe(4);

@@ -1,0 +1,100 @@
+{
+  "chapitre": 21,
+  "sujet": "qui peut preparer le Kontrollbogen ?",
+  "quand": "2026-10-25T08:28:27.356Z",
+  "profils": {
+    "p-rolle-einsatzleiter": {
+      "porte": true,
+      "manque_berechtigung": false,
+      "refus_lus": [],
+      "freigabe_bouton": [
+        {
+          "t": "📋 Kontrollbogen vorbereiten",
+          "off": true
+        },
+        {
+          "t": "Kontrolle vorbereiten",
+          "off": false
+        }
+      ],
+      "ancres": [
+        "kontrolle.schirm",
+        "kontrolle.kopf",
+        "kontrolle.schliessen",
+        "kontrolle.konflikt",
+        "kontrolle.umfang",
+        "kontrolle.umfang-waehlen",
+        "kontrolle.tage",
+        "kontrolle.tag-waehlen",
+        "kontrolle.manko",
+        "kontrolle.aktionen",
+        "kontrolle.vorbereiten"
+      ],
+      "extrait": "Kontrolle\nEine Schicht\nBesuch über mehrere Schichten\nEine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt.\nMi\n23.09.2026\n08:00-16:00\nNoch zu ergänzen\nOhne Tag wird keine Kontrolle vorbereitet\nFeststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und Unterschriften bleiben leer — sie gehören dem Kontrolleur.\n📋 Kontrollbogen vorbereiten\n🎓\nTutorial\nPLANUNG\n215\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nMaterial\n19\nMaterial-QR\n19\nNotation & Stellungnahme\nKOMMUNIKATION\n24\n›\n▾\nWhatsApp\nBestätigungen\n14\nDurchführung\nMitteilungen\n1\nAnträge\n9\nAbwesenheiten\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nCockpit\nMonat & Statistik\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\n›\n▾\nUnterkunft\nFahrgemeinschaft\nFUHRPARK\n›\n▾\nFahrzeugliste\nAuto ↔ Mitarbeiter\nÜbergabe-Protokolle\nFahrzeugpostfach\nFührerscheine\nADAC\nTÜV & Wartung\nEreigni"
+    },
+    "p-rolle-verwaltung": {
+      "porte": true,
+      "manque_berechtigung": false,
+      "refus_lus": [],
+      "freigabe_bouton": [
+        {
+          "t": "📋 Kontrollbogen vorbereiten",
+          "off": true
+        },
+        {
+          "t": "Kontrolle vorbereiten",
+          "off": false
+        }
+      ],
+      "ancres": [
+        "kontrolle.schirm",
+        "kontrolle.kopf",
+        "kontrolle.schliessen",
+        "kontrolle.konflikt",
+        "kontrolle.umfang",
+        "kontrolle.umfang-waehlen",
+        "kontrolle.tage",
+        "kontrolle.tag-waehlen",
+        "kontrolle.manko",
+        "kontrolle.aktionen",
+        "kontrolle.vorbereiten"
+      ],
+      "extrait": "Kontrolle\nEine Schicht\nBesuch über mehrere Schichten\nEine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt.\nMi\n23.09.2026\n08:00-16:00\nNoch zu ergänzen\nOhne Tag wird keine Kontrolle vorbereitet\nFeststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und Unterschriften bleiben leer — sie gehören dem Kontrolleur.\n📋 Kontrollbogen vorbereiten\n🎓\nTutorial\nPLANUNG\n177\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nSMART\n›\n▾\nLage\nJosan-Assistent\nSTEUERUNG\n›\n▾\nMonat & Statistik\nKOMMUNIKATION\n16\n›\n▾\nMitteilungen\n1\nAnträge\n15\nAbwesenheiten\nMEINE AUFGABEN\n›\n▾\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\n›\n▾\nUnterkunft\nFUHRPARK\n›\n▾\nVersicherung\nKfz-Kosten\nPERSONAL & KOSTEN\n›\n▾\nDokumente & Scheine\nSchulungen\nUrlaub\nBestätigungen\nKosten\nPSA & Kleidung\nMedizin. Unterlagen\nVERWALTUNG\n11\n›\n▾\nStammdaten\n11\nQUALITÄT\n›\n▾\nAbweichungen & Maßnahmen\nPROTOKOLL\n›\n▾\nD"
+    },
+    "p-rolle-master": {
+      "porte": true,
+      "manque_berechtigung": false,
+      "refus_lus": [],
+      "freigabe_bouton": [
+        {
+          "t": "✓ Vorlage freigeben · Version 2.0",
+          "off": false
+        },
+        {
+          "t": "📋 Kontrollbogen vorbereiten",
+          "off": true
+        },
+        {
+          "t": "Kontrolle vorbereiten",
+          "off": false
+        }
+      ],
+      "ancres": [
+        "kontrolle.schirm",
+        "kontrolle.kopf",
+        "kontrolle.schliessen",
+        "kontrolle.konflikt",
+        "kontrolle.freigabe",
+        "kontrolle.freigeben",
+        "kontrolle.umfang",
+        "kontrolle.umfang-waehlen",
+        "kontrolle.tage",
+        "kontrolle.tag-waehlen",
+        "kontrolle.manko",
+        "kontrolle.aktionen",
+        "kontrolle.vorbereiten"
+      ],
+      "extrait": "Kontrolle\nEine Schicht\nBesuch über mehrere Schichten\nEine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt.\nMi\n23.09.2026\n08:00-16:00\nNoch zu ergänzen\nOhne Tag wird keine Kontrolle vorbereitet\nFeststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und Unterschriften bleiben leer — sie gehören dem Kontrolleur.\n📋 Kontrollbogen vorbereiten\n🎓\nTutorial\nPLANUNG\n237\n›\n▾\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\n177\nDatencenter\nKraftstoff\n11\nMaterial\n19\nMaterial-QR\n19\nLeistungsnachweise\n11\nNotation & Stellungnahme\nSTATISTIK\n›\n▾\nRentabilität je Baustelle\nKosten-Zuordnung\nKostenmodell\nWirtschaft\nPERSONAL & KOSTEN\n›\n▾\nDokumente & Scheine\nSchulungen\nUrlaub\nBestätigungen\nKosten\nPSA & Kleidung\nMedizin. Unterlagen\nSMART\n›\n▾\nLage\nJosan-Assistent\nEntscheidungen\nGESCHÄFTSFÜHRUNG\n›\n▾\nZahlen-Cockpit\nBerichte\nKOORDINATION\n›\n▾\nKoordination\nAlle Aufgaben\nZiele\nÜberwa"
+    }
+  }
+}

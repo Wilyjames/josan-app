@@ -13,7 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { erfahrungsQuellenLesen } from "../../lib/erfahrung/lesen.js";
 import { lehrenRepository } from "../../lib/erfahrung/repository.js";
 import { LEHREN_QK } from "../../lib/erfahrung/lehren.js";
-import { lektionenFuerLage } from "./lageQuellen.js";
+import { archivLadeStand } from "./archivStand.js"; import { lektionenFuerLage } from "./lageQuellen.js"; export { baustellenDerWoche } from "./lageQuellen.js";   // rev-erfahrung F17 : l'hôte de la Lage lit les chantiers ET leur client au même endroit que le crochet
 
 export const ERFAHRUNG_QK = ["erfahrung", "quellen"];
 
@@ -24,6 +24,30 @@ export function useErfahrungsQuellen({ mitLn = false } = {}) {
     staleTime: 30000,
   });
   return q.data == null ? null : q.data;
+}
+
+// r363.8 · TEMPO-ARCH (Deploy-Messung r363.7.1) — DAS ARCHIV AUF KLICK.
+//  `archivAn` falsch : nur die Fenster-Hälfte (`mitArchiv: false`, eigener
+//  Schlüssel), KEINE Archiv-Lesung. `archivAn` wahr : genau die Lesung von
+//  `useErfahrungsQuellen` (derselbe Schlüssel, dieselbe Funktion) ; die
+//  schmale Lesung ist dann aus. Liegt die volle Lesung schon im Cache (ein
+//  anderes Erfahrung-Fenster hat sie geholt), wird sie genommen, ohne Netz.
+export function useErfahrungsQuellenAufKlick({ mitLn = false, archivAn = false } = {}) {
+  // rev-erfahrung D2 : la lecture et son état vivent dans le crochet du dessous ;
+  // une lecture complète échouée ne remplace plus l'étroite réussie.
+  return useErfahrungsQuellenAufKlickStand({ mitLn, archivAn }).daten;
+}
+
+/** rev-erfahrung D2 — la même lecture, avec son état : `laedt`, `fehlgeschlagen`
+ *  et `nochmal` (relance la lecture complète). Pour la carte « Archiv laden ». */
+export function useErfahrungsQuellenAufKlickStand({ mitLn = false, archivAn = false } = {}) {
+  const schluessel = [...ERFAHRUNG_QK, mitLn ? "ln" : "basis"];
+  const voll = useQuery({ queryKey: schluessel, queryFn: () => erfahrungsQuellenLesen({ mitLn }), staleTime: 30000, enabled: !!archivAn });
+  const schmal = useQuery({
+    queryKey: [...schluessel, "ohne-archiv"], queryFn: () => erfahrungsQuellenLesen({ mitLn, mitArchiv: false }),
+    staleTime: 30000, enabled: !archivAn && voll.data == null,
+  });
+  return { ...archivLadeStand({ archivAn, voll, schmalDaten: schmal.data }), nochmal: () => voll.refetch() };
 }
 
 // ============================================================

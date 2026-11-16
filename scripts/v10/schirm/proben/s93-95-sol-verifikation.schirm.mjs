@@ -35,7 +35,7 @@ export const probe = {
 
     const cibles = [
       ["PLANUNG", "Datencenter"],
-      ["PERSONAL & KOSTEN", "Dokumente & Scheine"],
+      ["PERSONAL & KOSTEN", "Dokumente & Befähigungen"],
       ["PERSONAL & KOSTEN", "Urlaub"],
       ["PLANUNG", "Stammdaten"],
       ["PLANUNG", "Baustellen-Postfach"],
@@ -68,7 +68,7 @@ export const probe = {
     o.mesure("sol_lecture_urlaub_osman_contexte", contexteUrlaubOsman);
     await page.screenshot({ path: "sol-01-urlaub-osman.jpeg", type: "jpeg", quality: 70 }).catch(() => {});
 
-    await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     await o.attendre(1200);
     const contexteDokumenteOsman = await contexteAutour("Osman");
     o.mesure("sol_lecture_dokumente_osman_contexte", contexteDokumenteOsman);

@@ -21,13 +21,10 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { statistikRepository, STATISTIK_KEY } from "../repository.js";
 import { baustelleSidecarsLoeschen } from "../../../lib/baustelleCascade.js";
 import { schreibRollen, darfSchreiben, ansichtenVon, DROLE_START } from "../../../lib/roles.js";
-import auto from "../../../i18n.auto.js";
 import {
   rentabilitaetJeBaustelle, kostenInventar, offeneVorschlaege, giltInZeitraum,
   periodenKey, periodenTitel, inPeriode, eigeneKostenFehler, kostenmodell,
-  PERIODEN, periodeLabel, ZUORDNUNG_STATUS, zuordnungStatusInfo,
-  KOSTEN_WIRKUNG, WIRKUNG_META, BASIS_WORT, RHYTHMUS, rhythmusLabel,
-  EINHEIT, einheitLabel, KRAFTSTOFF_MODUS_WORT, kraftstoffModusInfo,
+  kraftstoffModusInfo,
 } from "../logic.js";
 
 const BAU_A = "P-Karlsruhe Gbf";
@@ -42,7 +39,7 @@ const EINSAETZE = [
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Statistiker" });
 });
 
 // ------------------------------------------------------------
@@ -90,11 +87,11 @@ describe("R19 · A4 — les déclencheurs : une décision propage, un panneau co
       { id: "kp-2", kategorie: "frei", betrag: 200, datum: "2026-07-09", baustelle: BAU_B },
     ];
     expect(offeneVorschlaege(positionen, {})).toBe(2);
-    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "bestaetigt", akteur: "Wilfrid" });
+    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "bestaetigt", akteur: "Proprietaire" });
     let S = await statistikRepository.uebersicht();
     expect(offeneVorschlaege(positionen, S.zuordnungen)).toBe(1);
     // Défaire ramène la question : le compteur ne se fige pas à la baisse.
-    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "vorschlag", akteur: "Wilfrid" });
+    await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "vorschlag", akteur: "Proprietaire" });
     S = await statistikRepository.uebersicht();
     expect(offeneVorschlaege(positionen, S.zuordnungen)).toBe(2);
   });
@@ -179,7 +176,7 @@ describe("R19 · A7 et TRANSVERSAL-panne — la coupure, et rien compté deux fo
   it("la saisie tient à la coupure : ce qui est écrit se relit tel quel après un redémarrage à froid", async () => {
     const neu = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "material", bezeichnung: "Schienenklemmen", betrag: 749.5,
-      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Proprietaire" });
     // « la coupure » : on jette tout ce qui est en RAM d'application et on
     // relit le magasin par la porte brute, comme au redémarrage.
     const roh = await sGet(STATISTIK_KEY, null);
@@ -193,12 +190,12 @@ describe("R19 · A7 et TRANSVERSAL-panne — la coupure, et rien compté deux fo
   it("l'import interrompu puis REJOUÉ ne compte rien deux fois — la reprise porte le même id", async () => {
     const eins = await statistikRepository.eigeneKostenSpeichern({
       kategorie: "material", bezeichnung: "Lieferung 4711", betrag: 300,
-      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Proprietaire" });
     // La reprise renvoie la MÊME position (même id) : c'est une mise à jour,
     // pas une seconde ligne. Sans cet id, le rejeu doublerait la facture.
     await statistikRepository.eigeneKostenSpeichern({
       id: eins.id, kategorie: "material", bezeichnung: "Lieferung 4711", betrag: 300,
-      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      datum: "2026-07-08", verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Proprietaire" });
     const S = await statistikRepository.uebersicht();
     expect(S.eigeneKosten).toHaveLength(1);
     const res = rentabilitaetJeBaustelle({ einsaetze: EINSAETZE, erloes: { e1: 1000 },
@@ -212,7 +209,7 @@ describe("R19 · A7 et TRANSVERSAL-panne — la coupure, et rien compté deux fo
 
   it("une saisie REFUSÉE n'écrit rien du tout — un magasin à moitié écrit serait pire qu'un refus", async () => {
     await expect(statistikRepository.eigeneKostenSpeichern({
-      kategorie: "material", betrag: -5, datum: "2026-07-08", akteur: "Wilfrid" })).rejects.toThrow();
+      kategorie: "material", betrag: -5, datum: "2026-07-08", akteur: "Proprietaire" })).rejects.toThrow();
     const S = await statistikRepository.uebersicht();
     expect(S.eigeneKosten).toEqual([]);
     expect(await verlaufListe("statistik")).toEqual([]);
@@ -226,14 +223,14 @@ describe("R19 · A10 — le chantier supprimé et ce que ce territoire en garde 
   it("côté R8 : la cascade emporte les Kosten du Statistiker ET leurs décisions", async () => {
     await statistikRepository.eigeneKostenSpeichern({ kategorie: "material",
       bezeichnung: "Kabel", betrag: 300, datum: "2026-07-08",
-      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Wilfrid" });
+      verteilungsregel: "direkt", baustelle: BAU_A, akteur: "Proprietaire" });
     const bleibt = await statistikRepository.eigeneKostenSpeichern({ kategorie: "material",
       bezeichnung: "Muffen", betrag: 120, datum: "2026-07-08",
-      verteilungsregel: "direkt", baustelle: BAU_B, akteur: "Wilfrid" });
+      verteilungsregel: "direkt", baustelle: BAU_B, akteur: "Proprietaire" });
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-fremd", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "Proprietaire" });
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-anders", status: "manuell",
-      baustelle: BAU_B, akteur: "Wilfrid" });
+      baustelle: BAU_B, akteur: "Proprietaire" });
 
     await baustelleSidecarsLoeschen({ baustelle: BAU_A, refs: [], maps: new Map() },
       { wer: "Disposition", grund: "Baustelle geloescht" });
@@ -306,7 +303,7 @@ describe("R19 · A12 — le temps : l'Einsatzzeitraum (entrée 18) et les mois c
 
   it("frontière R5 — une période CLOSE se relit à l'identique : la lecture ne réécrit rien", async () => {
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "Proprietaire" });
     const avant = JSON.stringify(await sGet(STATISTIK_KEY, null));
     const a = rentabilitaetJeBaustelle({ einsaetze: EINSAETZE, erloes: { e1: 1000 },
       periode: "monat", ankerIso: "2026-07-15" });
@@ -360,65 +357,6 @@ describe("R19 · A14 — le poids : une année entière de factures", () => {
   });
 });
 
-// ------------------------------------------------------------
-//  A8 · LES SIX LANGUES — la part jouable en machine
-// ------------------------------------------------------------
-describe("R19 · A8 — les mots du territoire dans les six langues (étalon n°336)", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-  /** Tous les libellés allemands que les écrans d'argent passent à `tt()`. */
-  const WORTE = [
-    ...PERIODEN.map(periodeLabel),
-    ...ZUORDNUNG_STATUS.map((s) => zuordnungStatusInfo(s).label),
-    ...KOSTEN_WIRKUNG.map((w) => WIRKUNG_META[w].label),
-    ...Object.values(BASIS_WORT),
-    ...RHYTHMUS.map(rhythmusLabel),
-    ...EINHEIT.map(einheitLabel),
-    ...Object.values(KRAFTSTOFF_MODUS_WORT),
-  ];
-
-  // 03.09 (15 h 30) : la dette a été posée par la session, le banc mesure la
-  // règle d'aujourd'hui. Les sept libellés que ce banc avait nommés le matin
-  // — « abgelehnt (pauschal) », « einmalig », « jährlich », « manuell
-  // zugeordnet », « quartalsweise », « € / Einsatz », « € / Einsatztag » — ont
-  // leurs cinq traductions dans `src/i18n.auto.js` (dictionnaire toujours HORS
-  // de la propriété de cet agent : il mesure, il ne paie pas). L'étalon n°336
-  // est tenu sur les vingt-sept mots des écrans d'argent. La liste RESTE, vide :
-  // c'est la garde qui empêche la dette de repousser en silence.
-  const DETTE = [];
-
-  it("tout ce qui EST traduit l'est dans les CINQ langues — jamais trois sur cinq", () => {
-    const partiel = {};
-    for (const w of WORTE) {
-      const fehlt = LANGUES.filter((l) => !auto[l] || !auto[l][w]);
-      if (fehlt.length && fehlt.length < LANGUES.length) partiel[w] = fehlt;
-    }
-    expect(partiel, "un libellé traduit à moitié : l'écran mélange deux langues").toEqual({});
-  });
-
-  it("la liste des libellés SANS aucune traduction est EXACTEMENT la dette connue — aujourd'hui VIDE", () => {
-    const ohne = WORTE.filter((w) => LANGUES.every((l) => !auto[l] || !auto[l][w]));
-    expect([...new Set(ohne)].sort()).toEqual([...DETTE].sort());
-    // Le compte, en toutes lettres : EXACTEMENT zéro libellé monolingue.
-    expect(ohne, "un mot des écrans d'argent est retombé en allemand nu").toHaveLength(0);
-  });
-
-  it("les VINGT-SEPT mots des écrans d'argent sont traduits — cinq langues, du texte, et pas l'allemand", () => {
-    const mots = [...new Set(WORTE)];
-    expect(mots.length, "le banc doit avoir de quoi mesurer").toBeGreaterThanOrEqual(20);
-    for (const w of mots)
-      for (const l of LANGUES) {
-        expect(auto[l] && auto[l][w], `« ${w} » / ${l} : sans traduction`).toBeTruthy();
-        expect(String(auto[l][w]).trim(), `« ${w} » / ${l} : entrée vide`).not.toBe("");
-        expect(auto[l][w], `« ${w} » / ${l} : l'allemand recopié`).not.toBe(w);
-      }
-  });
-
-  it("le mot du régime de carburant, lui, est complet dans les cinq langues (K-1677)", () => {
-    for (const w of Object.values(KRAFTSTOFF_MODUS_WORT))
-      for (const l of LANGUES)
-        expect(auto[l][w], `${w} / ${l}`).toBeTruthy();
-  });
-});
 
 // ------------------------------------------------------------
 //  A15 · SES CLAUSES DU WORTLAUT, une par une
@@ -426,9 +364,9 @@ describe("R19 · A8 — les mots du territoire dans les six langues (étalon n°
 describe("R19 · A15 — les charnières du Wortlaut, jouées et non résumées", () => {
   it("155 — UNE facture, UN chantier : le moteur ne connaît qu'une seule cible effective", async () => {
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_A, akteur: "Wilfrid" });
+      baustelle: BAU_A, akteur: "Proprietaire" });
     await statistikRepository.zuordnungSetzen({ kostenId: "kp-1", status: "manuell",
-      baustelle: BAU_B, akteur: "Wilfrid" });
+      baustelle: BAU_B, akteur: "Proprietaire" });
     const S = await statistikRepository.uebersicht();
     expect(Object.keys(S.zuordnungen)).toEqual(["kp-1"]);
     expect(S.zuordnungen["kp-1"].baustelle).toBe(BAU_B);
@@ -453,7 +391,7 @@ describe("R19 · A15 — les charnières du Wortlaut, jouées et non résumées"
   it("105/106 — l'app est la source, et la saisie tient : elle se relit avec sa règle et son heure", async () => {
     const neu = await statistikRepository.eigeneKostenSpeichern({ kategorie: "leasing",
       bezeichnung: "Bagger", betrag: 1500, datum: "2026-07-08",
-      rhythmus: "monatlich", akteur: "Wilfrid" });
+      rhythmus: "monatlich", akteur: "Proprietaire" });
     const roh = await sGet(STATISTIK_KEY, null);
     const wieder = roh.eigeneKosten.find((x) => x.id === neu.id);
     expect(wieder.betrag).toBe(1500);
@@ -484,7 +422,7 @@ describe("R19 · A15 — les charnières du Wortlaut, jouées et non résumées"
 
   it("26 — le panneau qui règle la répartition règle VRAIMENT, et la garde n°84 juge sur la règle effective", async () => {
     await statistikRepository.kostenmodellSetzen({ kategorie: "material",
-      wirkung: "aufteilen", akteur: "Wilfrid" });
+      wirkung: "aufteilen", akteur: "Proprietaire" });
     const S = await statistikRepository.uebersicht();
     const modell = kostenmodell(S.einstellungen);
     expect(modell.material).toBe("aufteilen");

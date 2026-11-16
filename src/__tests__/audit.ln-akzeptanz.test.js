@@ -149,8 +149,8 @@ describe("S-086 · la vraie photo, et la coche posée À CET INSTANT", () => {
     expect((apresOk || []).filter((n) => /akzept/i.test(n.typ || "")),
       "le repository n'annonce pas l'acceptation — l'écran s'en charge").toHaveLength(0);
 
-    await lnManagementRepository.ablehnen({
-      key: KEY, rec: ln0[KEY], grundId: "unleserlich", note: "Foto unscharf",
+    await lnManagementRepository.ablehnen({   // REV-LN 1111 · P062-1 : le refus part de l'état RELU (un écran périmé est désormais refusé « Inzwischen entschieden »)
+      key: KEY, rec: (await sGet(LN_KEY, {}))[KEY], grundId: "unleserlich", note: "Foto unscharf",
       akteur: "LN-Management", baustelle: "FINALTEST-BAU-007",
       wer: SAKRA, maId: "ma-02", sprache: "de" });
     const apresNok = await notificationsRepository.list({ art: "ma", id: "ma-02" });

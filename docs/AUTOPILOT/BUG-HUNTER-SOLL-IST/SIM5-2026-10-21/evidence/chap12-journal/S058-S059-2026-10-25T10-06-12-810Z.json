@@ -1,0 +1,17 @@
+{
+  "quand": "2026-10-25T10:04:49.264Z",
+  "nb_logements_avant": 11,
+  "nb_baustellen_disponibles": 45,
+  "baustelle_choisie": "( FSG ) Mannheim Bf",
+  "toast_km": "Für diese Baustelle ist keine Adresse hinterlegt",
+  "km_valeur_apres": "",
+  "km_repli_manuel": true,
+  "toast_anlegen": "Für diese Baustelle ist keine Adresse hinterlegt",
+  "nb_logements_apres_creation": 11,
+  "carte_trouvee": false,
+  "carte_texte_initial": null,
+  "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"unterkunft.haeuser.karte\"]').filter({ hasText: 'T15 SIM5 25.10 — Logement d\\'exercice' }).first().locator('[data-anker=\"unterkunft.haeuser.karte.aendern\"]')\u001b[22m\n",
+  "ma_section_presente": true,
+  "ma_logement_nom_visible": false,
+  "ma_bouton_probleme_present": true
+}

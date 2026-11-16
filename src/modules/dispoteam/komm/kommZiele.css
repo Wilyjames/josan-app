@@ -1,0 +1,84 @@
+/* 08.11 KOMM-DESIGN-9 · verdict 76dedf795d — cibles 44 restantes de Team (repris de KOMM-10 par A ; le contraste de la liste, du rail
+   et du fil est chez KOMM-10, kommRahmen.css). Jetons seulement. Banc : scripts/maquette/team-k9-ziele.mjs. */
+/* Cibles 44 (--tap) sans pousser la mise en page : un ::after centré qui déborde.
+   Puces de filtre (30 de haut) : la rangée prend l'air qu'il faut pour que la cible ne soit pas rognée par son défilement. */
+#komm-maquette.teamapp .chips{padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+#komm-maquette.teamapp .chip{position:relative}
+#komm-maquette.teamapp .chip::after{content:"";position:absolute;left:0;right:0;top:50%;height:var(--tap);transform:translateY(-50%)}
+/* Einstellungen / Profil du rail (32 × 34, côte à côte à 2 d'écart dans un rail qui défile) : 44 × 44 pour de vrai, comme au téléphone. */
+#komm-maquette.teamapp .rail .rb.sm{min-width:var(--tap);min-height:var(--tap)}
+/* Réactions sous la bulle (k4 ti4p) : à la souris, la pastille reste COMPACTE comme l'image (« 👍✅ 4 ») ; au toucher, chaque réaction
+   prend 44 de large pour de vrai (2 d'écart : des ::after se recouvriraient) et 44 de haut par un ::after. */
+@media (hover:none),(pointer:coarse){
+  #komm-maquette.teamapp .reacts button{position:relative;min-width:var(--tap);justify-content:center}
+  #komm-maquette.teamapp .reacts button::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+}
+/* dt svvg 4) En-tête du fil (Zurück, Angeheftet, Suchen, Menü, « Bereiche ») : 44 × 44 partout. Côte à côte, les boutons prennent
+   44 de large pour de vrai ; la hauteur passe par un ::after (l'en-tête bas du paysage garde sa hauteur ; il est déjà au-dessus du fil,
+   position:relative et z-index de la feuille). */
+#komm-maquette.teamapp .chead .ib{position:relative;min-width:var(--tap)}
+#komm-maquette.teamapp .chead .ib::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tap));transform:translateY(-50%)}
+/* dt svvg 5) Onglets du rail au bureau (34 de haut dans un rail de 44 de padding-box) : 44 de haut par un ::after, visuel inchangé. */
+#komm-maquette.teamapp .rail .rb{position:relative}
+#komm-maquette.teamapp .rail .rb::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tap));transform:translateY(-50%)}
+/* dt svvg 1) Saisie à 320 : le texte indicatif tient sur une ligne (« … » au besoin), la hauteur de la saisie ne bouge pas. */
+#komm-maquette.teamapp #text::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* KOMM-11 · R3 / h5cg (C css2 chni, dt f78j) — au TOUCHER, plus aucune cible sous 44 sans zone étendue (320×568, 844×390) :
+   les rangées (interrupteurs des Einstellungen, Archivierte, « Erinnern », statuts du Profil, boutons de formulaire, saisie) prennent
+   44 de haut pour de vrai ; les petits boutons (Neuer Chat, menu de la liste, « Alle gelesen », Vorschau, Aktionen, sélecteur de profil)
+   gardent leur dessin : 44 de large pour de vrai côte à côte (des ::after se recouvriraient), 44 de haut par un ::after.
+   À la souris, rien ne change (la palette et la porte restent celles du bureau). Banc : team-k9-ziele ④ ; mutant h5cg. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp :is(.tgl,.rq-all,.km-ri,.ri,.btn,.btn-prim,.linkbtn.km-weiter){min-height:var(--tap)}
+  #komm-maquette.teamapp :is(#text,#lq,input.inp,.pinbar),#komm-maquette.teamapp #pinned .pinbar.pinbar{min-height:var(--tap)}
+  #komm-maquette.teamapp .ib{min-width:var(--tap);min-height:var(--tap)}
+  #komm-maquette.teamapp :is(.ib,.km-vorschau-btn,.pf-akte,.rolesel){position:relative}
+  #komm-maquette.teamapp :is(.ib,.km-vorschau-btn,.pf-akte,.rolesel)::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tap));transform:translateY(-50%)}
+  #komm-maquette.teamapp .km-vorschau-btn::after{left:50%;right:auto;width:max(100%,var(--tap));transform:translate(-50%,-50%)}
+}
+/* KOMM-11 · C dt f78j : le rond de ⌃ (bouton ouvert de l'en-tête du fil) était raboté par la barre épinglée à 844×390 et 320×568 —
+   un disque de 44 dans un en-tête de 44. Le disque est dessiné à 38, centré, DANS la cible de 44 (qui ne change pas). */
+#komm-maquette.teamapp .chead .ib[aria-expanded="true"]{background:radial-gradient(circle at center,color-mix(in srgb,var(--tm-nacht) 10%,transparent) 18.5px,transparent 19.5px)}
+[data-theme=dark] #komm-maquette.teamapp .chead .ib[aria-expanded="true"]{background:radial-gradient(circle at center,color-mix(in srgb,var(--tm-auf-nacht) 18%,transparent) 18.5px,transparent 19.5px)}
+/* KOMM-11 · recette APRÈS-A (A 17:20Z) : au téléphone (toucher OU largeur ≤ 760, la recette mesure la BOÎTE), les puces de filtre
+   font 44 de haut pour de vrai — la pastille visible reste à 30 : bordure transparente de 7 px haut/bas, fond peint dans le padding,
+   marge négative qui garde la mise en page. Les réactions prennent 44 de large (bloc des réactions ci-dessus). Banc : team-taps
+   « recette » ; mutant recette. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp .chip{box-sizing:border-box;height:var(--tap);border-top:7px solid transparent;border-bottom:7px solid transparent;background-clip:padding-box;margin-top:-7px;margin-bottom:-7px}
+  #komm-maquette.teamapp .chip::after{content:none}
+}
+/* KOMM-11 · recette : le lien « Vorschau » (bouton texte, sans fond, 18 de haut) — au téléphone sa BOÎTE fait 44 ; une marge négative
+   garde la ligne à sa hauteur, le dessin ne change pas. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp .km-vorschau-btn{display:inline-flex;align-items:center;min-height:var(--tap);margin-top:-13px;margin-bottom:-13px;vertical-align:middle}
+  #komm-maquette.teamapp .km-vorschau-btn::after{content:none}
+}
+/* KOMM-11 · recette APRÈS-A (A 19:00Z) : le ⌄ d'une bulle que le défilement de #msgs rogne (sous la saisie, sous l'en-tête) restait
+   « visible » avec une zone de toucher couverte par la saisie ou l'en-tête. Un ⌄ ne se montre que s'il est dans la partie visible du fil
+   sa boîte ENTIÈRE dans #msgs (au toucher elle fait 44 : les sondes à ±21 restent sur lui), 22 px sous le haut du fil (les cibles de
+   l en-tête y débordent) : animation liée au défilement (view-timeline), aucun JavaScript, rien à la frappe.
+   Banc : team-taps « chev-rogne » ; mutant chevsicht. */
+@keyframes km-chev-sicht{0%{visibility:hidden}0.001%{visibility:visible}99.999%{visibility:visible}100%{visibility:hidden}}
+@supports (animation-timeline:view()){
+  #komm-maquette.teamapp #msgs .chev{animation:km-chev-sicht linear both;animation-timeline:view(block 22px 0px);animation-range:contain 0% contain 100%}
+}
+/* KOMM-11 · recette finale APRÈS-A (A 19:58Z) : le menu de la ligne (⌄, .rowmenu, 24 de large) n'apparaît qu'au survol ; au toucher,
+   la ligne qu'on vient de toucher le montre à 24 × 44. Au téléphone il fait 44 de large pour de vrai ; la marge gauche de −20 lui garde
+   l'encombrement de 24 (la ligne ne bouge pas quand il apparaît). Banc : team-taps « rowmenu » ; mutant rowmenu. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp .rowmenu{min-width:var(--tap);min-height:var(--tap);margin-left:-20px;position:relative}
+}
+/* 14.11.2026 · P3 P99 (A11Y-TUTO, train 42) — LES ICÔNES DE L'EN-TÊTE DE LISTE FONT 44 À LA SOURIS AUSSI.
+   Source : ORDRES-LOT-17 l.23 (preuves-komm-design:PREUVE-komm-design-T1.md:14) — « Icônes d'en-tête de liste
+   (Neuer Chat, Suchen, Alle als gelesen) à 40×40 à la souris », PAS EN PROD, et la cause y est nommée : cette
+   feuille-ci dit l.30 « À la souris, rien ne change ». kommRahmen.css l.1398 les dessine à 40×40 ; la montée à
+   44 (l.1826) n'arrive qu'au toucher ou sous 760 px. Au bureau, à la souris, la cible restait donc à 40.
+   Ici : le DESSIN ne change pas (le rond reste à 40, la palette et la porte du bureau restent celles du bureau) ;
+   seule la cible s'étend à 44 par un ::after centré, comme les autres blocs de cette feuille. L'en-tête a gap:4px
+   (kommRahmen.css l.1401) : 40 + 2 de chaque côté = 44, les cibles se touchent sans se recouvrir.
+   Banc : src/modules/dispoteam/komm/__tests__/p99-ziele-souris.test.js. */
+@media (hover:hover) and (pointer:fine){
+  #komm-maquette.teamapp #left>.lh .ib{position:relative}
+  #komm-maquette.teamapp #left>.lh .ib::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,var(--tap));height:max(100%,var(--tap));transform:translate(-50%,-50%)}
+}

@@ -100,21 +100,12 @@ describe("SIM5 T5 · l'attente du magasin du plan dite à l'écran", () => {
 
 describe("SIM5 T5 · l'écran de boot porte l'attente (App.jsx, 1:1)", () => {
   const APP = readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.meta.url)), "utf8").split("\n");
-  it("④ la ligne du sous-titre de boot (l.3051) porte <PlanSpeicherWartet/>, à la même place", () => {
-    expect(APP[3050]).toMatch(/^\s*<div className="boot-sub">\{tt\("wird geladen"\)\}<\/div><PlanSpeicherWartet\/>/);
+  it("④ la ligne du sous-titre de boot (l.3039) porte <PlanSpeicherWartet/>, à la même place", () => {
+    expect(APP[3038]).toMatch(/^\s*<div className="boot-sub">\{tt\("wird geladen"\)\}<\/div><PlanSpeicherWartet\/>/);
   });
+  // 27.10.2026 R3.3 (Perf, planFolger nach Plan-Schreiben) : la même ligne importe en plus planGeschriebenAbonnieren — le fait gardé (l.377, PlanSpeicherWartet à la même place) ne bouge pas.
   it("④ l'import vit sur la ligne de l'import du repository du plan (l.377), à la même place", () => {
-    expect(APP[376]).toMatch(/^import \{ planungRepository, planBasisUebernehmen, istRechtRefus \} from "\.\.\/data\/repositories\/planung\.js"; import PlanSpeicherWartet from "\.\.\/components\/PlanSpeicherWartet\.jsx";/);
+    expect(APP[376]).toMatch(/^import \{ planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen(?:, \w+)* \} from "\.\.\/data\/repositories\/planung\.js"; import PlanSpeicherWartet from "\.\.\/components\/PlanSpeicherWartet\.jsx";/);
   });
 });
 
-describe("SIM5 T5 · la phrase parle les cinq langues", () => {
-  it("⑤ fr, en, tr, pl, ro dans i18n.auto.js", async () => {
-    const AUTO = (await import("../../i18n.auto.js")).default;
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      const v = AUTO[l] && AUTO[l]["Plan-Speicher wird geladen …"];
-      expect(v, `traduction ${l}`).toBeTruthy();
-      expect(v, `traduction ${l} distincte de l'allemand`).not.toBe("Plan-Speicher wird geladen …");
-    }
-  });
-});

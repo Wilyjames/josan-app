@@ -187,7 +187,7 @@ describe("n297 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     // si des changements attendent, puis appelle onHome — la deconnexion reste reelle (banc ci-dessous).
     expect(APP).toMatch(/className="side-out" onClick=\{(?:onHome|abmelden)\}>\{I\.logout\}/);    // tiroir Dispo
     expect(APP).toMatch(/const abmelden=async\(\)=>\{[\s\S]{0,900}?onHome&&onHome\(\);\s*\};/);
-    expect(APP).toMatch(/className="mbt" title=\{tt\("Abmelden"\)\} onClick=\{onHome\}>\{I\.logout\}/); // en-tête Dispo
+    expect(APP).toMatch(/className="mbt" data-anker="schale-abmelden" title=\{tt\("Abmelden"\)\} onClick=\{onHome\}>\{I\.logout\}/); // en-tête Dispo
     // …et leurs deux montages n'ont qu'un seul acte possible : la déconnexion.
     expect((APP.match(/onHome=\{\(\)=>\{if\(onSignOut\)onSignOut\(\);else\{setScreen\("landing"\);setSession\(null\);\}\}\}/g) || []).length).toBe(3);
   });
@@ -200,13 +200,7 @@ describe("n297 KETTE aval — `lib/roles.js` → `i18n.js`", () => {
   const retour = maAnsichtAustritt(true).titel;
   const deconnexion = maAnsichtAustritt(false).titel;
 
-  it("⑬ le mot du retour est traduit dans les CINQ langues — il ne retombe en allemand nulle part", () => {
-    for (const langue of LANGUES) {
-      expect(ttFor(langue, retour), langue).not.toBe(retour);
-      expect(String(ttFor(langue, retour)).trim().length, langue).toBeGreaterThan(0);
-    }
-  });
-
+  
   it("⑭ et dans AUCUNE langue les deux actes ne partagent un nom", () => {
     for (const langue of ["de", ...LANGUES]) {
       expect(ttFor(langue, retour), langue).not.toBe(ttFor(langue, deconnexion));

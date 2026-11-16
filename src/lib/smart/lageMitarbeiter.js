@@ -33,7 +33,8 @@
 //  (`DIMENSION`) ; ce fichier n'importe pas la table : l'écran la reçoit de
 //  son hôte, et les mots, signes et phrases viennent d'une seule source.
 // ============================================================
-import { nextShifts } from "../woche.js";
+import { nextShifts, bestaetigungsTorLesen } from "../woche.js";
+import { wochenStatus } from "../../modules/bestaetigung/logic.js";
 import { mappeKopf } from "../kompass.js";
 import { isoDay, dayDate } from "../dates.js";
 import { auftraegeLage } from "../assistent/auftraege.js";
@@ -75,6 +76,17 @@ function plusTage(iso, n) {
   return isoDay(d);
 }
 
+/** Début, fin (ISO) et état de confirmation d'une Schicht de `nextShifts`. */
+function schichtZeiten(e) {
+  const m = /^(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/.exec(txt(e.uhrzeit));
+  const von = m ? `${m[1].padStart(2, "0")}:${m[2]}` : null;
+  const bis = m ? `${m[3].padStart(2, "0")}:${m[4]}` : null;
+  const start = e.start instanceof Date && !isNaN(e.start) ? e.start : null;
+  let ende = null;
+  if (start && bis) { ende = new Date(start); ende.setHours(Number(m[3]), Number(m[4]), 0, 0); if (ende <= start) ende.setDate(ende.getDate() + 1); }
+  return { von, bis, start: start ? start.toISOString() : null, ende: ende ? ende.toISOString() : null, unbestaetigt: !!e.unbestaetigt };
+}
+
 /** Le jour ISO d'une Schicht. */
 const schichtTag = (e) => isoDay(dayDate(e.monday, e.tag));
 
@@ -89,9 +101,26 @@ const schichtTag = (e) => isoDay(dayDate(e.monday, e.tag));
  *  @param dossiers  les pièces de la personne, déjà filtrées (facultatif ;
  *                   sinon lues dans `vorschau` par son nom et son id)
  */
+// 08.11.2026 · MA-DESIGN (A 07:59Z) — « Schichten bestätigen · 5 offen · eine davon geändert » (heute-*.png) : les
+// Schichten dont la confirmation ne vaut plus (statut « geaendert », le même que Plan affiche). Lu du client seulement :
+// la porte de confirmation déjà chargée (conf / conf2, bestaetigungsTorLesen) et wochenStatus — aucun appel serveur.
+// Porte non chargée → 0 (rien d'inventé).
+export function geaenderteSchichten(data, schichten, tor = bestaetigungsTorLesen()) {
+  if (!tor || !data || !Array.isArray(data.weeks)) return 0;
+  const karten = new Map();
+  let n = 0;
+  for (const e of schichten || []) {
+    if (!e || e.wi == null) continue;
+    if (!karten.has(e.wi)) karten.set(e.wi, wochenStatus(data.weeks[e.wi], tor.conf || null, tor.conf2 || null));
+    const st = karten.get(e.wi).get(e.id);
+    if (st && st.st === "geaendert") n += 1;
+  }
+  return n;
+}
+
 export function lageMitarbeiter({
   data = null, person = null, jetzt = null, welt = null,
-  vorschau = null, auftraege = null, dossiers = undefined,
+  vorschau = null, auftraege = null, dossiers = undefined, zaehlt = null,   /* AUDIT2-1113 A2-ma-16 : (e) → bool, ce que le Plan laisse confirmer ; absent = comportement d'avant */
 } = {}) {
   const name = txt(person && person.name);
   const maId = txt(person && person.maId);
@@ -117,15 +146,22 @@ export function lageMitarbeiter({
     //  personne avait des pièces périmées sous les yeux ailleurs dans l'app.
     //  Les pièces ne dépendent pas du plan ; on les compte comme partout.
     if (!planGelesen) return { id: h.id, wort: h.wort, von: heute, bis, stand: LAGE_STAND.NICHT_GELESEN,
-      schichten: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
+      schichten: 0, unbestaetigt: 0, geaendert: 0, offen: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
     const drin = schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= bis; });
     const kompass = kompassFuer(welt, drin, name);
     const nachweise = nachweiseBis(meine, bis);
     const etwas = drin.length || kompass.punkte.length || nachweise.liste.length;
+    // R34 · B4 (test d'écran 03.11) — « 1 Schicht · 0 offen » pour une
+    // Schicht que personne n'avait confirmée : le compteur « offen » ne lisait
+    // que le Kompass. Une Schicht non confirmée (la porte de `weekEinsaetze`
+    // la marque `unbestaetigt`) est ce que le Mitarbeiter a de plus ouvert.
+    const unbestaetigt = drin.filter((e) => e.unbestaetigt).length;
     return {
       id: h.id, wort: h.wort, von: heute, bis,
       stand: etwas ? LAGE_STAND.OFFEN : LAGE_STAND.LEER,
-      schichten: drin.length,
+      schichten: drin.length, unbestaetigt,
+      geaendert: geaenderteSchichten(data, drin),
+      offen: kompass.punkte.length + unbestaetigt,
       kompass,
       nachweise,
     };
@@ -156,6 +192,26 @@ export function lageMitarbeiter({
       ? (horizonte.some((h) => h.stand === LAGE_STAND.OFFEN) ? LAGE_STAND.OFFEN : LAGE_STAND.LEER)
       : LAGE_STAND.NICHT_GELESEN,
     heute, horizonte, dimensionen,
+    // 08.11 MA-DESIGN-2c (A, DÉCIDÉ (c)) — « Schichten bestätigen » de Heute compte TOUT ce qui attend la réponse du
+    // MA : les Schichten non confirmées de toutes les semaines publiées à venir (semaine en cours + suivantes), pas
+    // seulement les 7 jours. Les horizons ne changent pas (le bandeau du Plan compte la semaine affichée). Sans plan : null.
+    bestaetigen: planGelesen
+      ? { unbestaetigt: schichten.filter((e) => schichtTag(e) >= heute && e.unbestaetigt && (typeof zaehlt !== "function" || zaehlt(e))).length,
+        geaendert: geaenderteSchichten(data, schichten.filter((e) => schichtTag(e) >= heute)) }
+      : null,
+    // r363.8 · DIE STARTSEITE, WARM : die nächste Schicht, die `nextShifts`
+    // oben schon gelesen hat (die erste ab heute), für die Begrüßung. Nichts
+    // Neues gelesen ; ohne Plan `null` (die Seite sagt dann nichts).
+    naechste: (() => {
+      const e = planGelesen ? schichten.find((x) => schichtTag(x) >= heute || (schichtZeiten(x).ende && new Date(schichtZeiten(x).ende) > now)) : null;   // P001-2 : la Schicht de nuit d'hier qui court encore reste « la » Schicht jusqu'à sa fin
+      return e ? { baustelle: txt(e.baustelle) || null, tag: schichtTag(e), uhrzeit: txt(e.uhrzeit) || null, ...schichtZeiten(e) } : null;
+    })(),
+    // 03.11.2026 (design/lage-real) : seine Schichten der nächsten sieben Tage,
+    // knapp — für « Deine Woche » auf dem Empfang. Nicht gelesen ⇒ null.
+    schichten: planGelesen
+      ? schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= plusTage(heute, 6); })
+        .map((e) => ({ tag: schichtTag(e), baustelle: txt(e.baustelle) || null, ...schichtZeiten(e) }))
+      : null,
   };
 }
 

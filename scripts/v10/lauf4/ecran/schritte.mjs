@@ -16,6 +16,23 @@
 //    { bestaetige: true }                   la boîte de question de l'app (.frage-box) : tape le mot demandé, valide
 //    { warte: "<ancre>", zustand?: "…" }    attendre une ancre (joué aussi à blanc)
 //    { lies: "<ancre>", wert?, zustand? }   une relecture en cours de geste (à blanc : présence seule)
+//    { miss: "<ancre>", als?, attr?, soll?, plus? }
+//                                           une MESURE, lecture seule (jouée aussi à blanc) : le nombre
+//                                           d'éléments visibles de l'ancre, ou, avec `attr`, la plus grande
+//                                           valeur numérique de cet attribut parmi eux. `als` la retient
+//                                           sous un nom, que les pas suivants citent « ${mess.<nom>} » (ou
+//                                           « $mess.<nom> » entier) ; `soll` (+ `plus`) l'exige, et la mesure
+//                                           est alors attendue jusqu'au délai. C'est ce qui lie un geste à
+//                                           LA ligne qu'il vient d'ajouter (rz-el-schicht) au lieu de la
+//                                           première ligne qui ressemble.
+//
+//  Tout pas peut porter une CONDITION, lue dans la page juste avant lui
+//  (lecture seule, donc jouée aussi à blanc) :
+//    { …, wenn: "<ancre>" }                 le pas ne se joue que si l'ancre montre un élément visible
+//    { …, wennNicht: "<ancre>" }            le pas ne se joue que si elle n'en montre aucun
+//  C'est ce qui permet « ouvre le Kasten de ce chantier s'il existe, sinon
+//  crée-le » (rz-el-schicht) sans recette sur mesure. Un pas sauté est écrit
+//  au journal du geste, jamais tu.
 //
 //  Une valeur « $eingabe.<chemin> » se lit dans `eingabe` du geste : la
 //  valeur est écrite une fois, dans le geste, et le banc lit la même.
@@ -25,7 +42,69 @@
 // ============================================================
 import { blinderBefehl } from "./befehle.mjs";
 
-export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
+export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies", "miss"]);
+
+// ------------------------------------------------------------
+//  LES MESURES D'UN GESTE (`miss`, 05.11.2026)
+// ------------------------------------------------------------
+// « ${mess.nom} » interpolé, ou « $mess.nom » pour la chaîne entière. Un nom
+// simple, sans chemin : une mesure est un nombre, pas un objet.
+const MESS_NAME = /^[A-Za-z_][A-Za-z0-9_]*$/;
+const MESS_INTERPOL_ALLE = /\$\{mess\.([A-Za-z_][A-Za-z0-9_]*)\}/g;
+const MESS_GANZ = /^\$mess\.([A-Za-z_][A-Za-z0-9_]*)$/;
+/** Les champs d'un pas où une mesure peut être citée. */
+const MESS_FELDER = ["wert", "text", "zustand", "wenn", "wennNicht", "soll"];
+
+/** Les noms de mesure qu'une valeur cite (les deux formes). PURE. */
+export function messPfade(v) {
+  if (typeof v !== "string") return [];
+  const g = MESS_GANZ.exec(v);
+  if (g) return [g[1]];
+  return [...v.matchAll(MESS_INTERPOL_ALLE)].map((m) => m[1]);
+}
+
+function messWert(v, mess) {
+  if (typeof v !== "string") return v;
+  const g = MESS_GANZ.exec(v);
+  const lies = (n, ganz) => {
+    if (!mess || !Object.prototype.hasOwnProperty.call(mess, n) || mess[n] === null || mess[n] === undefined) throw new Error(`mesure introuvable : ${ganz}`);
+    return mess[n];
+  };
+  if (g) return lies(g[1], v);
+  return v.replace(MESS_INTERPOL_ALLE, (_, n) => String(lies(n, `\${mess.${n}}`)));
+}
+
+/**
+ * Un pas, ses mesures citées remplacées par les valeurs mesurées plus tôt
+ * dans le MÊME geste. Une mesure citée et absente LÈVE (le joueur en fait
+ * un rouge nommé) : une ancre à trou viserait une autre ligne, ou aucune.
+ * PURE.
+ */
+export function messEinsetzen(s, mess) {
+  const art = artVon(s);
+  const out = { ...s };
+  if (art && typeof s[art] === "string") out[art] = messWert(s[art], mess);
+  for (const k of MESS_FELDER) if (out[k] !== undefined) out[k] = messWert(out[k], mess);
+  return out;
+}
+
+/** La valeur que `miss` exige, ou null s'il n'exige rien (pas déjà résolu). PURE. */
+export function messSoll(s) {
+  if (!s || s.soll === undefined) return null;
+  const n = Number(s.soll) + (s.plus === undefined ? 0 : Number(s.plus));
+  return Number.isFinite(n) ? n : NaN;
+}
+
+/** Les deux clefs de condition d'un pas (voir l'en-tête). */
+export const BEDINGUNGEN = Object.freeze(["wenn", "wennNicht"]);
+
+/** La condition d'un pas : { anker, da } (da = true : l'ancre doit être visible), ou null. PURE. */
+export function bedingungVon(s) {
+  if (!s || typeof s !== "object") return null;
+  if (typeof s.wenn === "string" && s.wenn.trim()) return { anker: s.wenn, da: true };
+  if (typeof s.wennNicht === "string" && s.wennNicht.trim()) return { anker: s.wennNicht, da: false };
+  return null;
+}
 
 const artVon = (s) => SCHRITT_ARTEN.find((a) => s && Object.prototype.hasOwnProperty.call(s, a)) || null;
 export { artVon as schrittArt };
@@ -66,7 +145,7 @@ export function schritteAufloesen(schritte, eingabe) {
     // `zustand` se résout comme le reste depuis le 12.10 au soir : le même
     // gabarit sert alors au retrait (case cochée avant le clic) et à la rendue
     // (décochée), avec `{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }`.
-    for (const k of ["wert", "text", "zustand", "name", "typ"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
+    for (const k of ["wert", "text", "zustand", "name", "typ", "soll", ...BEDINGUNGEN]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
     return out;
   });
 }
@@ -92,6 +171,7 @@ export function schritteFuer(g, katalog = null, suche = null) {
 /** Les fautes des pas (vide = jouables). */
 export function pruefeSchritte(schritte, eingabe = undefined) {
   const f = [];
+  const gemessen = new Set();
   (schritte || []).forEach((s, i) => {
     const art = artVon(s);
     if (!art) { f.push(`pas ${i} : sorte inconnue (${Object.keys(s || {}).join(",") || "vide"})`); return; }
@@ -99,7 +179,7 @@ export function pruefeSchritte(schritte, eingabe = undefined) {
     // ne se lit pas ne devient jamais du vide, et la faute se dit AVANT le
     // premier clic plutôt qu'en levant au milieu du geste.
     if (eingabe !== undefined) {
-      for (const k of [art, "wert", "text", "zustand", "name", "typ"]) {
+      for (const k of [art, "wert", "text", "zustand", "name", "typ", "soll", ...BEDINGUNGEN]) {
         if (!zitiertePfade(s[k]).length) continue;
         // ON RÉSOUT LA VALEUR TELLE QU'ELLE EST ÉCRITE, et non une forme
         // reconstruite : c'est exactement ce que le joueur fera, donc le juge
@@ -109,11 +189,28 @@ export function pruefeSchritte(schritte, eingabe = undefined) {
         catch (e) { f.push(`pas ${i} : ${k} cite ${String(e.message).replace(/^valeur introuvable : /, "")}, que le geste ne porte pas`); }
       }
     }
-    if (["klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "warte", "lies"].includes(art) && !String(s[art] || "").trim()) f.push(`pas ${i} : ${art} sans ancre`);
+    if (["klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "warte", "lies", "miss"].includes(art) && !String(s[art] || "").trim()) f.push(`pas ${i} : ${art} sans ancre`);
+    // LES MESURES : une mesure citée doit avoir été prise PLUS TÔT dans le
+    // geste, sinon l'ancre partirait avec un trou.
+    for (const k of [art, ...MESS_FELDER]) {
+      for (const n of messPfade(s[k])) if (!gemessen.has(n)) f.push(`pas ${i} : ${k} cite \${mess.${n}}, qu'aucun pas miss antérieur ne mesure`);
+    }
+    if (art === "miss") {
+      if (s.als !== undefined && !(typeof s.als === "string" && MESS_NAME.test(s.als))) f.push(`pas ${i} : miss, als n'est pas un nom simple`);
+      if (s.als === undefined && s.soll === undefined) f.push(`pas ${i} : miss sans als ni soll (une mesure que personne ne lit)`);
+      if (s.attr !== undefined && !(typeof s.attr === "string" && /^[a-z][a-z0-9-]*$/.test(s.attr))) f.push(`pas ${i} : miss, attr n'est pas un nom d'attribut`);
+      if (s.plus !== undefined && !Number.isInteger(s.plus)) f.push(`pas ${i} : miss, plus n'est pas un entier`);
+      if (s.plus !== undefined && s.soll === undefined) f.push(`pas ${i} : miss, plus sans soll`);
+      if (s.soll !== undefined && !(typeof s.soll === "number" || (typeof s.soll === "string" && (messPfade(s.soll).length || Number.isFinite(Number(s.soll)))))) f.push(`pas ${i} : miss, soll n'est ni un nombre ni une mesure`);
+      if (typeof s.als === "string" && MESS_NAME.test(s.als)) gemessen.add(s.als);
+    }
     if (art === "lade" && !String(s.name || "").trim()) f.push(`pas ${i} : lade sans name (le nom du fichier déposé)`);
     if (art === "fuelle" && s.wert === undefined) f.push(`pas ${i} : fuelle sans wert`);
     if (art === "waehle" && s.text === undefined && s.rang === undefined && s.wert === undefined) f.push(`pas ${i} : waehle sans text, rang ni wert`);
     if (art === "geh" && !s.geh) f.push(`pas ${i} : geh sans écran`);
+    for (const k of BEDINGUNGEN) if (s[k] !== undefined && (typeof s[k] !== "string" || !s[k].trim())) f.push(`pas ${i} : ${k} sans ancre`);
+    if (s.wenn !== undefined && s.wennNicht !== undefined) f.push(`pas ${i} : wenn et wennNicht à la fois`);
+    if (art === "geh" && bedingungVon(s)) f.push(`pas ${i} : un geh ne porte pas de condition`);
   });
   return f;
 }
@@ -409,4 +506,103 @@ export function ankerGegenBanc(g, schirm, anker, bancAnker) {
   if (!Array.isArray(bekannt)) return { geprueft: false, fehlend: [], grund: `le banc n'a pas rendu ${clef}` };
   const set = new Set(bekannt);
   return { geprueft: true, fehlend: anker.filter((a) => !set.has(a)) };
+}
+
+/** L'ancre qui écrit, dans des pas déjà résolus (le dernier pas qui agit). */
+export function schreibAnker(schritte) { return ankerAusSchritten(schritte); }
+
+/** L'index du dernier pas qui écrit, ou -1. */
+export function letzterSchreibIndex(schritte) {
+  for (let i = (schritte || []).length - 1; i >= 0; i--) if (schreibt(schritte[i])) return i;
+  return -1;
+}
+
+const LUECKE = "\u0000L\u0000";
+
+/**
+ * LA FAMILLE D'UN SÉLECTEUR À TROU (journal du 26.11, huit essais interdits
+ * k10 #deckung). Un essai interdit ne porte pas toujours les valeurs qui
+ * désignent LA ligne (`[data-testid="fnl-wahl-${eingabe.maId}-…"]`) ; il
+ * n'en a pas besoin pour savoir si l'écran OFFRE l'action à ce profil. On
+ * retire donc du sélecteur ce qui désigne la ligne, et rien d'autre :
+ *   · `[attr="pré${…}…"]`  → `[attr^="pré"]` (préfixe non vide), sinon retiré ;
+ *   · `:has(…${…}…)`, `:has-text(…${…}…)`, `:text(…)` → retirés entiers ;
+ * Rend null quand il reste un trou (un nom d'ancre bâti sur la valeur seule) :
+ * la famille ne se devine pas.
+ */
+export function familienWaehler(sel) {
+  if (typeof sel !== "string") return sel;
+  if (!sel.includes(LUECKE)) return sel;
+  let s = sel;
+  // les pseudo-classes à parenthèses qui contiennent un trou
+  for (let tour = 0; tour < 20 && s.includes(LUECKE); tour++) {
+    const re = /:(?:has-text|has|text|text-is|is|where|not)\(/g;
+    let m, fait = false;
+    while ((m = re.exec(s))) {
+      let tiefe = 1, j = m.index + m[0].length;
+      for (; j < s.length && tiefe; j++) { if (s[j] === "(") tiefe++; else if (s[j] === ")") tiefe--; }
+      const innen = s.slice(m.index, j);
+      if (innen.includes(LUECKE) && !innen.slice(m[0].length).match(/:(?:has-text|has|text|text-is|is|where|not)\(/)) {
+        s = s.slice(0, m.index) + s.slice(j); fait = true; break;
+      }
+    }
+    if (!fait) break;
+  }
+  // les attributs qui contiennent un trou
+  s = s.replace(/\[([\w-]+)\s*([~^$*|]?=)\s*(["'])((?:(?!\3).)*)\3\s*\]/g, (ganz, attr, op, q, wert) => {
+    if (!wert.includes(LUECKE)) return ganz;
+    const vor = wert.slice(0, wert.indexOf(LUECKE));
+    // Relecture E2 : sans préfixe littéral, le filtre se réduit à sa FAMILLE
+    // d'attribut (`[data-fuhrpark-key]`), jamais à rien. L'effacer laissait
+    // l'ancre NUE, dont l'absence passait pour un refus PROUVÉ (« aktion-fehlt »)
+    // sur une scène sans ligne, en contournant le témoin de portée.
+    return (op === "=" || op === "^=") && vor ? `[${attr}^=${q}${vor}${q}]` : `[${attr}]`;
+  });
+  s = s.replace(/\s{2,}/g, " ").trim();
+  if (!s || s.includes(LUECKE)) return null;
+  // Par prudence : un sélecteur à trou n'est jamais une ancre nue. Si la
+  // réduction n'a plus laissé que `[data-anker="x"]` (une pseudo-classe à trou
+  // retirée), le pas tombe plutôt que de juger hors de son filtre.
+  if (/^\[data-anker="[^"]+"\]$/.test(s)) return null;
+  return s;
+}
+
+/**
+ * Les pas d'un essai interdit quand le geste ne porte pas toutes les valeurs
+ * citées : chaque sélecteur se réduit à sa famille (`familienWaehler`), une
+ * valeur manquante devient `undefined`, et le pas qu'on ne sait plus viser
+ * est RETIRÉ. Rend { schritte, luecken } — `luecken` nomme les chemins
+ * manquants : ces pas servent à juger l'OFFRE, jamais à jouer.
+ */
+export function familienAufloesen(schritte, eingabe) {
+  const luecken = new Set();
+  const fuellen = (v) => {
+    if (typeof v !== "string") return v;
+    if (v.startsWith("$eingabe.") && !INTERPOL.test(v)) {
+      try { return pfadLesen(v.slice("$eingabe.".length), eingabe || {}, v); }
+      catch { luecken.add(v.slice("$eingabe.".length)); return LUECKE; }
+    }
+    return v.replace(INTERPOL_ALLE, (_, pfad) => {
+      try { const x = pfadLesen(pfad, eingabe || {}, pfad); if (x === null || x === undefined) throw new Error("vide"); return String(x); }
+      catch { luecken.add(pfad); return LUECKE; }
+    });
+  };
+  const aus = [];
+  for (const s of schritte || []) {
+    const art = artVon(s);
+    const out = { ...s };
+    if (art && typeof s[art] === "string") {
+      const w = familienWaehler(fuellen(s[art]));
+      if (w === null) continue;                       // plus rien à viser : le pas tombe
+      out[art] = w;
+    }
+    for (const k of ["wert", "text", "zustand", "name", "typ", "soll", ...BEDINGUNGEN]) {
+      if (out[k] === undefined) continue;
+      const v = fuellen(out[k]);
+      if (typeof v === "string" && v.includes(LUECKE)) { out[k] = undefined; out.luecke = true; }
+      else out[k] = v;
+    }
+    aus.push(out);
+  }
+  return { schritte: aus, luecken: [...luecken] };
 }

@@ -13,16 +13,16 @@
 //  notes, charge, disponibilités) sont passées en argument au lieu d'être
 //  capturées par la fermeture du composant.
 // ============================================================
-import { meldePlanbarkeit } from "./sentinelle.js";
+import { meldePlanbarkeit } from "./planbarkeitMelder.js";   // T40 B : témoin injecté (sentinelle.js le pose)
 import { slug, clean, namensSchluessel, arbzgSchluessel, arbzgHinweise } from "./format.js";
 import { isoDay, dayDate, minutenSeitBasis } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
-import { weekEinsaetze, geplanteSchicht } from "./woche.js";
+import { weekEinsaetze, geplanteSchicht } from "./woche.js"; import { nachtMinutenImDienst, ARBZG_NACHT_MINUTEN } from "./arbzg.js";   // FAUTE-A2-plan-09
 import { istAbgeleiteteSid } from "./schichtId.js";
-import { naehe, NAEHE_BONUS } from "./geo.js";
-import { funktionsCode } from "./funktionen.js";
+import { naehe, NAEHE_BONUS } from "./geoNaehe.js";
+import { funktionsCode } from "./funktionen.js"; import { voraussetzungAuchVon } from "../modules/verwaltung/sipo425.js"; import { scheinTitelPasst } from "./pflichten/scheinTitel.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
-import { darfEingeplantWerden, expiredCerts, notenBeitrag } from "../modules/einsatzsteuerung/logic.js";
+import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
 
 // ------------------------------------------------------------
 //  Avertissements (JAMAIS bloquants) : certificats expirés + ArbZG
@@ -34,8 +34,8 @@ import { darfEingeplantWerden, expiredCerts, notenBeitrag } from "../modules/ein
 // ligne, et il n'existe toujours qu'UNE implementation.
 export { expiredCerts } from "../modules/einsatzsteuerung/logic.js";
 
-/** Carte `nom|jour` → avertissements ArbZG (>10 h le même jour, <11 h de repos). */
-export function arbzgMap(week) {
+/** Carte `nom|jour` → avertissements ArbZG (>10 h le même jour, <11 h de repos ; avec `nacht`, « Nacht > 8h »). */
+export function arbzgMap(week, { nacht = false } = {}) {   // FAUTE-A2-plan-09 : `nacht` = planung:arbzg_nacht, lu par l'appelant (AUS : carte inchangée)
   const out = {}; if (!week) return out;
   // n°177 — une Schicht ANNULÉE ne contraint plus le repos. `ruheVerstoesse`
   // triait depuis toujours (« Storniert / Ausfall unbezahlt zählen nirgends ») ;
@@ -127,6 +127,15 @@ export function arbzgMap(week) {
     Object.entries(perDay).forEach(([d, mins]) => {
       if (mins > 600) { const k = arbzgSchluessel(nm, d); out[k] = out[k] || []; if (!out[k].includes(">10h")) out[k].push(">10h"); }
     });
+    if (nacht === true) {   // FAUTE-A2-plan-09 : journée de nuit (> 2 h entre 23 et 6 h) de plus de huit heures — un avertissement, la moyenne se juge à la porte
+      const nachtJeTag = {};
+      dienst.forEach((x) => { nachtJeTag[x.tag] = (nachtJeTag[x.tag] || 0) + nachtMinutenImDienst(week.monday, x.tag, x.s, x.en); });
+      Object.entries(perDay).forEach(([d, mins]) => {
+        if (mins > ARBZG_NACHT_MINUTEN.regel && mins <= 600 && (nachtJeTag[d] || 0) > ARBZG_NACHT_MINUTEN.nachtarbeit) {
+          const k = arbzgSchluessel(nm, d); out[k] = out[k] || []; if (!out[k].includes("Nacht > 8h")) out[k].push("Nacht > 8h");
+        }
+      });
+    }
     const seg = [...dienst].sort((a, b) => a.s - b.s);
     //  DEFAUT 29 (route par le lot L16) — LE REPOS SE COMPTE DEPUIS LA
     //  DERNIERE FIN, PAS DEPUIS LA FIN DU VOISIN DANS LA LISTE.
@@ -226,7 +235,6 @@ export const FUNKTION_SCHEIN = {
   "425": ["HFE", "WEICHENSCH"],
 };
 
-const gross = (s) => String(s || "").toUpperCase();
 
 /** Le Mitarbeiter porte-t-il le titre exigé par cette fonction, ce jour-là ?
  *  → "ja" | "abgelaufen" | "fehlt" | "unbekannt" (fonction sans exigence
@@ -274,7 +282,7 @@ const gross = (s) => String(s || "").toUpperCase();
  *  `qualifikationFuer`, dit par la forme et non par un mot.
  *  @returns {{noetig:string[], meine:object[], passt:object[]}|null} */
 export function scheineFuer(qualis, name, funktion, maId = "") {
-  const noetig = FUNKTION_SCHEIN[funktionsCode(funktion)];
+  const auch = voraussetzungAuchVon(funktion); const noetig = auch ? [...(FUNKTION_SCHEIN[funktionsCode(funktion)] || []), ...FUNKTION_SCHEIN[auch]] : FUNKTION_SCHEIN[funktionsCode(funktion)];   // Sipo⇒425 (12.11, interrupteur funktion.sipo_425) : les Scheine du Sipo valent pour le 425, jamais l'inverse
   if (!noetig || !noetig.length) return null;
   const id = slug(name), mid = String(maId || "");
   // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
@@ -285,7 +293,7 @@ export function scheineFuer(qualis, name, funktion, maId = "") {
   // `passt` ne veulent rien dire tant que `gelesen` est faux.
   if (!Array.isArray(qualis)) return { noetig, meine: [], passt: [], gelesen: false };
   const meine = qualis.filter((q) => q && ((mid && q.maId === mid) || q.maId === id));
-  const passt = meine.filter((q) => noetig.some((n) => gross(q.name).includes(n)));
+  const passt = meine.filter((q) => noetig.some((n) => scheinTitelPasst(q.name, n))   /* 11.11.2026 (candidate 1) : par MOT, plus par sous-chaîne (« LF » dans « HELFER ») */ || (Array.isArray(q.fuerFunktionen) && (q.fuerFunktionen.includes(funktionsCode(funktion)) || (auch && q.fuerFunktionen.includes(auch)))));   // 27.10.2026 : un document de « Dokumente & Scheine » (qualisMitDokumenten) dit lui-même ses fonctions
   return { noetig, meine, passt, gelesen: true };
 }
 
@@ -377,7 +385,9 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   // multipliait zero pour tout le monde, et la nouvelle dimension est
   // ETEINTE sous le seuil. La bascule ne change donc aucun classement
   // aujourd hui — elle change ce qui se passera quand les donnees arriveront.
-  const zuv = ctx.zuverlaessigkeit || null;
+  // V1 (07.11.2026, Wortlaut 157 « bonne note DANS LA FONCTION ») : la dimension de la
+  // fonction demandée quand le contexte la fournit (assistCtx.js), sinon celle du groupe.
+  const zuv = zuverlaessigkeitFuer(ctx, funktion);
   const notenPunkte = (zuv && zuv.aktiv && m)
     ? notenBeitrag(zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
     : 0;
@@ -391,7 +401,7 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   // il remonte en tête du classement précisément parce qu'il paraît libre.
   const nk = namensSchluessel(name);
   const wl = monatsMinuten[nk] || 0;
-  const nh = adresse ? (NAEHE_BONUS[naehe(startVon(sd, name), adresse).stufe] || 0) : 0;
+  const nh = adresse ? (NAEHE_BONUS[naeheStufe(ctx, startVon(sd, name), adresse)] || 0) : 0;   // 27.10.2026 : la route mesurée de la matrice d'abord, le code postal sinon
   const exp = datum ? expiredCerts(qualis, name, datum, m && m.id).length : 0;
   const az = tag != null ? arbzgHinweise(arbzg, name, tag).length : 0;
   const wh = wochenMinuten[nk] || 0;
@@ -485,7 +495,7 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
   const busy = new Set(E.filter((x) => x.tag === tag && geplanteSchicht(x))
     .map((x) => namensSchluessel(x.name)));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
-  const alle = namen || (sd.mitarbeiter || []).map((m) => m.name);
+  const alle = namen || baustellenPersonal(sd.mitarbeiter || []).map((m) => m.name);   // EXT-15
   // U0.2 — LES INTERDITS VIENNENT D'UNE SEULE PORTE.
   // Cette fonction refaisait a la main les conges, les formations et la
   // disponibilite pendant que `setP` les refaisait de son cote : deux codes
@@ -566,8 +576,8 @@ function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewic
   // personne ne choisit de strategie. C'est la meme precaution qu'a
   // l'introduction du parametre : une option qui change le tri par defaut
   // change des decisions deja prises, sans que personne l'ait demande.
-  const sortiert = frei.slice().sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse, gewichte })
-    - kandidatScore(a, ctx, { datum, tag, funktion, adresse, gewichte }));
+  const punkte = new Map(frei.map((n) => [n, kandidatScore(n, ctx, { datum, tag, funktion, adresse, gewichte })]));   // 27.10.2026 : chaque score UNE fois (le tri en recalculait deux par comparaison : n·log n appels, mesuré 110–340 ms par rendu)
+  const sortiert = frei.slice().sort((a, b) => punkte.get(b) - punkte.get(a));
   if (alleZeigen || !funktion) return sortiert;
   // Deux étages, un seul parcours, ordre stable à l'intérieur de chacun. Si
   // PERSONNE n'a le titre enregistré, `mit` est vide et le résultat est
@@ -577,9 +587,36 @@ function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewic
   return mit.concat(ohne);
 }
 
-export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false, gewichte = null } = {}) {
+export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false, gewichte = null, ziel = null } = {}) {
   const lage = tuerLage(week, tag, ctx, { funktion });
-  return rangliste(lage.frei, ctx, { datum: lage.datum, tag, funktion, adresse, alleZeigen, gewichte });
+  return arbzgHintanstellen(rangliste(lage.frei, ctx, { datum: lage.datum, tag, funktion, adresse, alleZeigen, gewichte }), week, tag, ctx, ziel).liste;
+}
+
+// ------------------------------------------------------------
+//  FAUTE-A2-plan-05 (audit 13.11) — CE QUE LA PORTE ArbZG REFUSERAIT NE PASSE PLUS
+//  EN TÊTE. Le score ne lit que les avertissements DÉJÀ posés (`az`) : le repos que
+//  la Schicht proposée créerait n'existe pas encore, et l'assistant classait n° 1
+//  quelqu'un que la porte de T37 refuse (la faute JOSAN-P1-022, pour l'ArbZG).
+//  Avec `ziel: { bi }` (le Kasten visé), chaque candidat est posé à l'essai sur une
+//  ligne neuve de ce Kasten et jugé par `arbzgZelle` — le MÊME juge que l'écran et
+//  la porte. Refusé → il passe derrière les autres (personne ne disparaît, n°409),
+//  et `arbzgNachgereiht` le nomme. Clés AUS (`josan.arbzg_tor`, `planung:arbzg_streng`)
+//  ou sans `ziel` : la liste d'aujourd'hui, au rang près.
+// ------------------------------------------------------------
+function arbzgHintanstellen(liste, week, tag, ctx, ziel) {
+  const bi = ziel && Number.isInteger(ziel.bi) ? ziel.bi : null;
+  const block = bi != null && week && week.blocks ? week.blocks[bi] : null;
+  if (!block || !Array.isArray(liste) || !liste.length) return { liste, nach: [] };
+  const zeile = { perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+  const pers = [...(block.pers || []), zeile];
+  const probe = { ...week, blocks: week.blocks.map((b, i) => (i === bi ? { ...b, pers } : b)) };
+  const vorne = [], nach = [];
+  for (const n of liste) {
+    const z = arbzgZelle({ week: probe, bi, pi: pers.length - 1, d: tag, feld: "gemeldet", wert: n,
+      drole: null, recht: () => false, schalter: (ctx && ctx.arbzgSchalter) || null, wochen: (ctx && ctx.weeks) || null });
+    (z && z.erlaubt === false ? nach : vorne).push(n);
+  }
+  return { liste: nach.length ? vorne.concat(nach) : liste, nach };
 }
 
 /** Ce que l'assistant doit DIRE au planificateur, en plus de la liste : combien
@@ -587,7 +624,7 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
  *  est un filtre dangereux — et depuis le n°409, un RECUL silencieux l'est
  *  tout autant : personne ne sort de la liste, donc l'écran doit dire pourquoi
  *  un nom se trouve derrière les autres. */
-export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null, gewichte = null } = {}) {
+export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null, gewichte = null, ziel = null } = {}) {
   // UNE seule interrogation de la porte pour les deux classements. Avant, les
   // deux appels à `freieKandidaten` la refaisaient chacun pour les mêmes 69
   // personnes — et surtout, aucun des deux ne rapportait ce qu'elle avait dit.
@@ -598,7 +635,8 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
   // uniquement pour mesurer ce que le filtre avait retiré ; il ne retire plus
   // rien, il reclasse. Le second appel était donc devenu un calcul complet
   // pour une différence toujours nulle.
-  const kandidaten = rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte });
+  const arbzgR = arbzgHintanstellen(rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte }), week, tag, ctx, ziel);   // FAUTE-A2-plan-05
+  const kandidaten = arbzgR.liste;
   const { qualis = null, sd = {} } = ctx;
   const stand = (n) => qualifikationFuer(qualis, n, funktion, datum,
     (maByName(sd, n) || {}).id);
@@ -670,3 +708,73 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
     gesperrt: { anzahl: lage.abgewiesen.length, personen, nachCode, ohneGrund },
   };
 }
+
+// ------------------------------------------------------------
+//  27.10.2026 — UNE SEULE SOURCE DES TITRES POUR L'ASSISTANT.
+//
+//  Mesuré (audit Wochenplan) : la porte (`maPlanbar`) lit « Dokumente &
+//  Scheine », le classement et le brouillon lisaient `state:qualis` seul.
+//  Quelqu'un avec un Sakra valable AU REGISTRE mais sans ligne qualis passait
+//  « ohne gültigen Nachweis » dès qu'un autre avait une ligne qualis ; et
+//  depuis que les Nachweise se saisissent au registre, chaque nouveau titre
+//  manquait au classement.
+//
+//  Les documents qui COMPTENT pour la porte (non effacés, contrôlés, d'un type
+//  Voraussetzung de fonctions nommées) entrent dans la liste des titres, avec
+//  leurs fonctions (`fuerFunktionen`) : `scheineFuer` les reconnaît par la
+//  fonction, pas par le libellé. Un Pflicht sans fonction nommée n'y entre
+//  pas — il ne dit pas quel métier il ouvre. qualis non lus (B3) : `null`
+//  reste `null`, on ne juge personne sur la moitié du dossier.
+// ------------------------------------------------------------
+export function qualisMitDokumenten(qualis, maDokumente, dokumentTypen) {
+  if (!Array.isArray(qualis)) return qualis;
+  const typen = new Map((dokumentTypen || []).map((t) => [t && t.id, t]));
+  const aus = [];
+  const schon = new Set(qualis.map((q) => q && q.ausDokument).filter(Boolean));   // déjà là par `nachweisSicht` (lib/befaehigungen.js) : pas deux fois
+  for (const d of maDokumente || []) {
+    if (!d || d.deletedAt || !d.mitarbeiterId || schon.has(d.id)) continue;
+    const t = typen.get(d.typId);
+    const fuer = t ? voraussetzungsFunktionen(t) : [];
+    if (!fuer.length || dokumentPruefung(d) !== "geprueft") continue;
+    aus.push({ id: `dok:${d.id}`, maId: d.mitarbeiterId, name: t.name || "Nachweis", ablauf: d.ablaufAm || "",
+      fuerFunktionen: fuer, quelle: "dokument" });
+  }
+  return aus.length ? qualis.concat(aus) : qualis;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — LA PROXIMITÉ DU CLASSEMENT LIT LA MATRICE.
+//
+//  Mesuré (audit Wochenplan) : le classement estimait la proximité par le
+//  code postal (`naehe`), alors que le Befund et les coûts lisent la VRAIE
+//  distance de la matrice (`planungsDistanz`). Deux personnes au même code
+//  postal sur la carte, l'une à 5 km, l'autre à 40 km par la route, valaient
+//  le même bonus ; et la matrice qu'on remplit ne départageait personne.
+//
+//  Une distance ne départage que si elle a le DROIT de ranger
+//  (`rankfaehig` : relevée sur route ou saisie à la main ; la vol d'oiseau
+//  majorée s'affiche sans décider). Sinon, l'estimation d'hier, inchangée.
+//  Seuils : jusqu'à 15 km « nah », jusqu'à 50 km « mittel », au-delà « fern »
+//  — l'ordre de grandeur des trois paliers du code postal (même code, même
+//  région, ailleurs).
+// ------------------------------------------------------------
+export const NAEHE_KM = Object.freeze({ nah: 15, mittel: 50 });
+
+/** V1 (07.11.2026) : la note de la fonction si le contexte la sait (`zuverlaessigkeitFuer`), sinon
+ *  la dimension du groupe (`zuverlaessigkeit`), sinon rien. Lue par le score ET par la Begründung. */
+export function zuverlaessigkeitFuer(ctx, funktion) {
+  const fuer = ctx && typeof ctx.zuverlaessigkeitFuer === "function" && funktion ? ctx.zuverlaessigkeitFuer(funktion) : null;
+  return fuer || (ctx && ctx.zuverlaessigkeit) || null;
+}
+
+/** V2 (07.11.2026) : exportée — la Begründung (einsatzsteuerung scoreBeitraege) lit la MÊME proximité. */
+export function naeheStufe(ctx, start, adresse) {
+  const matrix = ctx && ctx.tuerKontext && ctx.tuerKontext.distanzMatrix;
+  if (matrix && start) {
+    const d = planungsDistanz(matrix, { art: MATRIX_ART.MA_BAU, von: start, nach: adresse });
+    if (d.bekannt && d.rankfaehig && d.km != null)
+      return d.km <= NAEHE_KM.nah ? "nah" : d.km <= NAEHE_KM.mittel ? "mittel" : "fern";
+  }
+  return naehe(start, adresse).stufe;
+}
+import { arbzgZelle } from "../modules/assistent/arbzgZelle.js";   // FAUTE-A2-plan-05 : le même juge que l'écran et la porte (import en bas : les lignes du haut ne bougent pas)

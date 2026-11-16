@@ -222,15 +222,22 @@ describe("A5 — routage strict + jamais de clic mort", () => {
     const antrag = { an: "dispo", typ: "antrag_krank", ziel: { view: "antr" } };
     // 'antr' (Anträge, incl. Tausch/Vorschuss depuis 18.07) existe chez
     // master/chefin/einsatzleiter/teamleiter/verwaltung/lohn → eux seuls le reçoivent.
-    for (const drole of ["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung", "lohn"])
+    // audit 10.11 Écrans m10 (décision A) — verrou réécrit, aussi strict : « Ersatz prüfen » est une tâche de la
+    // Disposition, la cloche de la Lohnbuchhaltung ne la montre plus ; un autre avis du tronc vers 'antr' lui reste.
+    for (const drole of ["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung"])
       expect(wirdGeliefert(antrag, { art: "dispo", drole })).toBe(true);
+    expect(wirdGeliefert(antrag, { art: "dispo", drole: "lohn" })).toBe(false);
+    expect(wirdGeliefert({ ...antrag, typ: "antrag_info" }, { art: "dispo", drole: "lohn" })).toBe(true);
     for (const drole of ["statistiker", "kraftstoff", "material", "lnb", "fuhrpark"])
       expect(wirdGeliefert(antrag, { art: "dispo", drole })).toBe(false);
   });
 
   it("tronc commun 'plan' reste livré à TOUS (A4 : plan dans tous les allow)", () => {
+    // audit 10.11 Écrans m10 (décision A) — verrou réécrit, aussi strict : le tronc 'plan' va à TOUS, sauf une tâche
+    // de la Disposition (DISPO_AUFGABE_TYPEN) chez la Lohnbuchhaltung.
     const plan = { an: "dispo", typ: "schicht_kritisch", ziel: { view: "plan" } };
-    for (const drole of DROLES) expect(wirdGeliefert(plan, { art: "dispo", drole })).toBe(true);
+    for (const drole of DROLES) expect(wirdGeliefert(plan, { art: "dispo", drole })).toBe(drole !== "lohn");
+    for (const drole of DROLES) expect(wirdGeliefert({ ...plan, typ: "woerterbuch_entschieden" }, { art: "dispo", drole })).toBe(true);
   });
 
   it("domaine ciblé (an:'dispo:<drole>') : toujours livré même si la vue n'est pas la sienne", () => {

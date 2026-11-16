@@ -1,0 +1,320 @@
+{
+  "quand": "2026-10-25T01:06:55.768Z",
+  "S054": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "role_fixture": "conductrice SIM5-VA",
+      "build_servi": "index-BofGVxvM.js",
+      "nav": {
+        "ok": true,
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 5009
+      },
+      "section_posee": true,
+      "attente_section_ms": 19,
+      "section_texte": "🚗\nMEIN FAHRZEUG\nÜbernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.\nAktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.\n🙋 Fahrzeug anfragen",
+      "vehicule_affiche": false,
+      "bouton_rueckgabe_protokoll": 0,
+      "aucun_vehicule_affiche": true,
+      "ecritures": [
+        {
+          "horodatage": "2026-10-25T01:06:58.886Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.887Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.893Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.897Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.902Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.903Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.907Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.916Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.917Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.918Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.920Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:06:58.944Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:01.898Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:01.898Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "role_fixture": "passager SIM5-VA",
+      "build_servi": "index-BofGVxvM.js",
+      "nav": {
+        "ok": true,
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 4638
+      },
+      "section_posee": true,
+      "attente_section_ms": 8,
+      "section_texte": "🚗\nMEIN FAHRZEUG\nÜbernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.\nAktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.\n🙋 Fahrzeug anfragen",
+      "vehicule_affiche": false,
+      "bouton_rueckgabe_protokoll": 0,
+      "aucun_vehicule_affiche": true,
+      "ecritures": [
+        {
+          "horodatage": "2026-10-25T01:07:05.669Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.671Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.678Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.678Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.690Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.692Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.696Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.697Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.699Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.700Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.705Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:05.863Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:08.183Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:08.186Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "role_fixture": "conducteur SIM5-VB",
+      "build_servi": "index-BofGVxvM.js",
+      "nav": {
+        "ok": true,
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 4604
+      },
+      "section_posee": true,
+      "attente_section_ms": 5,
+      "section_texte": "🚗\nMEIN FAHRZEUG\nÜbernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.\nAktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.\n🙋 Fahrzeug anfragen",
+      "vehicule_affiche": false,
+      "bouton_rueckgabe_protokoll": 0,
+      "aucun_vehicule_affiche": true,
+      "ecritures": [
+        {
+          "horodatage": "2026-10-25T01:07:11.678Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.691Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.695Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.695Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.701Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.701Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.708Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.712Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.713Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.715Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.720Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:11.890Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:14.479Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:14.496Z",
+          "methode": "PATCH",
+          "chemin": "/rest/v1/app_state",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-25T01:07:14.504Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    }
+  }
+}

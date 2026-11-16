@@ -42,7 +42,7 @@
 import { dayDate, isoDay } from "../dates.js";
 import { problemSchichten } from "../woche.js";
 import { entscheidungen, uebernahmeAufgabe } from "../entscheidungen.js";
-import { logEreignis } from "../verlauf.js";
+import { logEreignis } from "../verlauf.js"; import { dossierRepository } from "../../modules/smart/dossierRepository.js"; import { bilanzRepository } from "../../modules/smart/bilanzRepository.js"; import { woerterbuchRepository } from "../../modules/smart/woerterbuchRepository.js";   // audit2 perf P2 (10.11.2026) : ces trois portes vivent déjà dans le chunk App — import statique, trois façades de 60 octets en moins
 
 const WER = "Demo";
 const TAG_MS = 24 * 3600 * 1000;
@@ -102,7 +102,7 @@ export async function seede(l) {
   const beleg = heute.find((e) => e.regel === "beleg_fehlt");
 
   // ① LES DOSSIERS, par leur porte.
-  const { dossierRepository } = await import("../../modules/smart/dossierRepository.js");
+  // (dossierRepository : import statique en tête — audit2 perf P2)
   const { koordinationRepository } = await import("../../modules/koordination/repository.js");
   const deja = await dossierRepository.liste();
   if (Array.isArray(deja) && deja.length) {
@@ -162,7 +162,7 @@ export async function seede(l) {
 
   // ② LES DEUX PHOTOS DE LA FILE, par la porte du bilan : elle refuse une
   // seconde photo de la même semaine, donc rejouée, elle ne double rien.
-  const { bilanzRepository } = await import("../../modules/smart/bilanzRepository.js");
+  // (bilanzRepository : import statique en tête — audit2 perf P2)
   const da = await bilanzRepository.wochen();
   if (Array.isArray(da) && da.length) {
     aus.push(`${da.length} Momentaufnahme(n) schon da`);
@@ -177,7 +177,7 @@ export async function seede(l) {
     aus.push(`${n} Momentaufnahme(n) der Warteschlange`);
   }
   // ③ LE WÖRTERBUCH, par sa porte (seul l'Administrator y écrit).
-  const { woerterbuchRepository } = await import("../../modules/smart/woerterbuchRepository.js");
+  // (woerterbuchRepository : import statique en tête — audit2 perf P2)
   const wb = await woerterbuchRepository.liste();
   if (Array.isArray(wb) && wb.length) {
     aus.push(`${wb.length} Wort/Wörter schon da`);

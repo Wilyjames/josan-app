@@ -9,9 +9,9 @@
 //  de Schichten et de retenues. Traduire ici évite de tordre l'un ou
 //  l'autre.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
-import { euro, clean, gleicherName } from "../../../lib/format.js";
+import { euroTausend as euro, clean, gleicherName } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { heuteIso } from "../../../lib/dates.js";
 import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus, lohnBlocker,
   pruefPunkte, pruefGruppen, beifahrerKopf, pruefGedaechtnis } from "../pruefassistent.js";
@@ -21,7 +21,7 @@ import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
-import { AMBER_LESBAR } from "../farben.js";
+import { AMBER_LESBAR } from "../farben.js"; import { vormonatVergleich } from "../vormonatVergleich.js"; const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"), euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 »
 
 const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 
@@ -38,7 +38,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
-  kraftstoffVerbrauch = [] }) {
+  kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null }) {   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
   const [erklaertFuer, setErklaertFuer] = useState(null);
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
   const [nach, setNach] = useState("ursache");
@@ -56,6 +56,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     ...(Array.isArray(kraftstoffVerbrauch) ? kraftstoffVerbrauch : [])], [zeilen, kraftstoffVerbrauch]);
   const sim = useMemo(() => lohnSimulation({ zeilen, anomalien, vormonatBrutto }),
     [zeilen, anomalien, vormonatBrutto]);
+  const vergleich = vormonatVergleich({ monat, heute: heuteIso(), veraenderung: sim.veraenderung, veraenderungProzent: sim.veraenderungProzent });
   const jeMa = useMemo(() => {
     const m = new Map();
     for (const a of anomalien) {
@@ -97,7 +98,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // Tout vient de la logique pure ; l'écran ne compte rien lui-même.
   const punkte = useMemo(() => pruefPunkte(anomalien, res), [anomalien, res]);
   const gruppen = useMemo(() => pruefGruppen(punkte, "ursache"), [punkte]);
-  const kopf = useMemo(() => beifahrerKopf(punkte), [punkte]);
+  const kopf = useMemo(() => beifahrerKopf(punkte, abschluss), [punkte, abschluss]);
   const gedaechtnis = useMemo(() => {
     if (!Array.isArray(vormonate)) return pruefGedaechtnis(null);
     // Les mois passés se lisent par la MÊME porte que le mois courant
@@ -115,13 +116,13 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     // 05.09.2026 — `lohn-pruef` n'est qu'un ANCRAGE de territoire (`sec` reste
     // en place) : il porte les 44 px au pouce sur les lignes cliquables du
     // panneau et le repli des tuiles de chiffres à 360 px.
-    <section className="sec lohn-pruef">
-      <div className="sec-h"><span className="sec-n">🔎</span>
+    <section data-anker="lohn-pruefassistent" className="sec lohn-pruef">
+      <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
         <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monat}` : ""}</span>
         <span className="grow" />
-        <span className={"kf-chip " + (bereit ? "gruen" : "rot")}>
-          {bereit ? "✓ " + tt("abschlussbereit")
-            : `⚠ ${blocker.gesamt} ${tt("schwere Punkte offen")}`}</span>
+        <span className={"kf-chip " + (kopf.geschlossen ? "blau" : bereit ? "gruen" : "rot")}>
+          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : bereit ? "✓ " + tt("abschlussbereit")
+            : `⚠ ${blocker.gesamt} ${blocker.gesamt === 1 ? tt("schwerer Punkt offen") : tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
         {/* §7.5.5 — JOSAN PARLE LE PREMIER. La phrase nomme les causes qui
@@ -131,10 +132,11 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             clôture reste le clic de la Lohn. */}
         <div className="pa-kopf" data-anker="lohn-pruef-beifahrer">
           <span className="pa-marke"><JosanMarke /><b>{tt("Assistent")}</b></span>
-          {kopf.abschliessbar
+          {kopf.geschlossen ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-geschlossen">{tt("Monat geschlossen")}{kopf.geschlossen.am ? ` ${tt("am")} ${kopf.geschlossen.am}` : ""}{kopf.geschlossen.von ? ` ${tt("von")} ${kopf.geschlossen.von}` : ""}{kopf.geschlossen.erzwungen ? ` (${tt("erzwungen")})` : ""}.{kopf.punkte.length > 0 && <>{" "}{tt("Beim Abschluss offen (nur zur Info):")}{kopf.punkte.map((p) => (<span key={p.typ} className="pa-punkt"><span className="kf-chip grau">{p.anzahl}</span> {tt(p.satz)}</span>))}</>}</span>
+            : kopf.abschliessbar
             ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-frei">{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span>
             : <span className="pa-satz" data-anker="lohn-pruef-beifahrer-offen">
-              {tt("Der Monat ist ohne diese Punkte nicht abschließbar:")}
+              {tt("Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“):")}{/* 04.11.2026 · AUD-D16-G5-002 : le bouton s'appelle « Trotzdem schließen » — le texte le dit */}
               {kopf.punkte.map((p) => (
                 <span key={p.typ} className="pa-punkt">
                   <span className="kf-chip rot">{p.anzahl}</span> {tt(p.satz)}
@@ -146,38 +148,40 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
             l'écart au mois précédent. Trois chiffres, pas un tableau. */}
         <div className="kf-zahlen" style={{ marginTop: 10 }}>
-          <div className="kf-zahl"><b className="tnum">{euro(sim.brutto)}</b>
+          <div className="kf-zahl"><b className="tnum">{euroDe(sim.brutto)}</b>
             <span>{tt("Brutto gesamt")}</span></div>
-          <div className="kf-zahl"><b className="tnum">{sim.stunden} h</b>
-            <span>{tt("Stunden")}</span></div>
+          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlDe(sim.stunden)} h</b>
+            <span>{tt("Stunden")}</span>{sim.abwesenheitStunden > 0 && <small className="tnum">+ {zahlDe(sim.abwesenheitStunden)} h {tt("bezahlte Abwesenheit")}</small>}</div>
           {/* S08 — la tuile reste a l'ecran meme a 0 : c'est le passage de 1 a
               0 qui se mesure, et un chiffre qui s'efface ne se lit pas. */}
           <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 ? "red" : "")}>
             {blocker.ohneSatz}</b>
             <span>{tt("Null-Euro-Schicht")}</span></div>
-          {/* n°72 — Wilfrid : « on doit voir le montant général ET le montant
+          {/* n°72 — Proprietaire : « on doit voir le montant général ET le montant
               avec les Abzüge ». Les deux retenues se coupent au même endroit
               (onglet Abzüge) : elles se montrent donc ensemble, chacune
               nommée, et le total après retenues paraît dès qu'il en existe
               UNE — pas seulement un Vorschuss. */}
           {sim.vorschuesse > 0 &&
-            <div className="kf-zahl"><b className="tnum red">−{euro(sim.vorschuesse)}</b>
+            <div className="kf-zahl"><b className="tnum red">−{euroDe(sim.vorschuesse)}</b>
               <span>{tt("Vorschüsse offen")}</span></div>}
           {sim.kraftstoff > 0 &&
-            <div className="kf-zahl"><b className="tnum red">−{euro(sim.kraftstoff)}</b>
+            <div className="kf-zahl"><b className="tnum red">−{euroDe(sim.kraftstoff)}</b>
               <span>{tt("Kraftstoff-Abzüge offen")}</span></div>}
           {sim.abzuege > 0 &&
-            <div className="kf-zahl"><b className="tnum">{euro(sim.auszahlung)}</b>
+            <div className="kf-zahl"><b className="tnum">{euroDe(sim.auszahlung)}</b>
               <span>{tt("voraussichtliche Auszahlung")}</span></div>}
-          {sim.veraenderung != null &&
-            <div className="kf-zahl">
-              <b className={"tnum " + (sim.veraenderung > 0 ? "red" : "green")}>
-                {sim.veraenderung > 0 ? "+" : ""}{euro(sim.veraenderung)}</b>
-              <span>{tt("gegenüber Vormonat")} ({sim.veraenderungProzent} %)</span></div>}
+          {/* HOTFIX 11.11 ① : mois en cours → pas de chiffre (11 jours contre un mois complet) ; couleur neutre, l'écart ne juge pas */}
+          {vergleich && (vergleich.laeuft
+            ? <div className="kf-zahl" data-anker="lohn-pa-vormonat"><b className="tnum">—</b>
+              <span>{tt("gegenüber Vormonat")}: {tt("Monat läuft — Vergleich am Monatsende")}</span></div>
+            : <div className="kf-zahl" data-anker="lohn-pa-vormonat"><b className="tnum">
+                {vergleich.wert > 0 ? "+" : ""}{euroDe(vergleich.wert)}</b>
+              <span>{tt("gegenüber Vormonat")}{vergleich.prozent != null ? ` (${zahlDe(vergleich.prozent)} %)` : ""}</span></div>)}
           {sim.ausfallStunden > 0 &&
-            <div className="kf-zahl"><b className="tnum amber">{sim.ausfallStunden} h</b>
+            <div className="kf-zahl"><b className="tnum amber">{zahlDe(sim.ausfallStunden)} h</b>
               <span>{tt("Ausfallschichten")}</span></div>}
-        </div>
+        </div>{(konstatOffen > 0 || (bstStand && (bstStand.unbestaetigt > 0 || bstStand.abweichung > 0))) && <div className="hint orange" style={{ marginTop: 8 }}>{/* Foto 3 : les deux sous-avis de la Kachel « Stunden » la faisaient éclater (et, flex oblige, toute la rangée avec elle). Ils se lisent maintenant SOUS la rangée, une ligne chacun, dans l'avis orange existant. */}{konstatOffen > 0 && <div data-anker="lohn-pa-konstat-offen">⏳ {konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</div>}{bstStand && bstStand.unbestaetigt > 0 && <div data-anker="lohn-pa-unbestaetigt">✋ {bstStand.unbestaetigt} {tt("Schichten nicht bestätigt — nicht bezahlt")}{bstStand.fremd > 0 ? ` · ${bstStand.fremd} ${tt("Bestätigungen unter Namen, die im Plan fehlen")}` : ""}</div>}{bstStand && bstStand.abweichung > 0 && <div data-anker="lohn-pa-zwei-richter">⚖ {bstStand.abweichung} {tt("Schichten im Plan bestätigt, im Lohn nicht gezählt — zwei Prüfungen urteilen verschieden")}</div>}</div>}
 
         {(anomalien.length > 0 || nullEuro.length > 0) &&
           <div className="pa-tabs no-print" role="tablist" data-anker="lohn-pruef-gruppierung">

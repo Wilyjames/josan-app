@@ -20,9 +20,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 367,
-    "gesten_ms": 23,
-    "gesamt_ms": 390
+    "aufbau_ms": 660,
+    "gesten_ms": 50,
+    "gesamt_ms": 710
   },
   "klassen": {
     "MONDE": 1
@@ -33,7 +33,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)"
+      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » (états vus : kraftstoff, vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)"
     }
   ],
   "injouables": {

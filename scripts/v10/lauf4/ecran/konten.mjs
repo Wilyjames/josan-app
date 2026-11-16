@@ -195,7 +195,15 @@ export class KontextPool {
     const k = kontoPruefen(konto);
     if (!this.kontenErlaubt(k)) throw Object.assign(new Error(`compte ${k} réservé à l'autre machine (--konten)`), { ursache: "konto" });
     const da = this.offen.get(k);
-    if (da) { da.zuletzt = ++this.takt; return da; }
+    // UN CONTEXTE DONT LA PAGE A PLANTÉ NE SE REND PAS (journal du 26.11 :
+    // la même page morte servait geste après geste, chacun attendant 180 s).
+    // On le ferme et on en rouvre un, depuis l'état de session sur disque.
+    const tot = da && (da.abgestuerzt || (da.page && typeof da.page.isClosed === "function" && da.page.isClosed()));
+    if (tot) {
+      this.offen.delete(k);
+      try { await da.context.close(); } catch { /* déjà mort */ }
+      this.log(`  contexte de ${k} planté : rouvert`);
+    } else if (da) { da.zuletzt = ++this.takt; return da; }
     while (this.offen.size >= this.max) await this.schliessen(this.aeltester());
     const pfad = statePfad(this.dir, k);
     if (!this.fs.existiert(pfad)) throw Object.assign(new Error(`aucun état de session pour ${k} (${pfad}) : l'enregistrer d'abord (README, étape 2)`), { ursache: "sitzung" });
@@ -206,7 +214,8 @@ export class KontextPool {
     const context = await this.browser.newContext({ storageState: state, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 }, ...this.kontextOpts });
     await this.einrichten(context, k);
     const page = await context.newPage();
-    const eintrag = { konto: k, context, page, zuletzt: ++this.takt };
+    const eintrag = { konto: k, context, page, zuletzt: ++this.takt, abgestuerzt: false };
+    if (typeof page.on === "function") page.on("crash", () => { eintrag.abgestuerzt = true; });
     this.offen.set(k, eintrag);
     this.log(`  contexte ouvert : ${k} (${this.offen.size}/${this.max})`);
     return eintrag;

@@ -2,7 +2,7 @@
 //  08.10.2026 · Wortlaut 452 : LA CHECKLISTE ET LA KONTROLLE SUIVENT LE PLAN,
 //  ET LE DERNIER ÉTAT DATÉ EST TRANCHÉ PAR LA FONCTION COMMUNE.
 //  « c est le dernier etat de modification qui est reel et tout doit se
-//  recalculer » (Wilfrid, 08.10.2026).
+//  recalculer » (Proprietaire, 08.10.2026).
 //
 //  Un banc par règle :
 //   ① le plan plus récent que la version rangée : une version neuve est à
@@ -107,7 +107,8 @@ describe("452 ④ les deux écrans relient la version par la porte", () => {
   it("Kontrolle : seule la Kontrolle vivante de la même portée suit, sans « vorbereitet_von »", () => {
     const s = quelle("../../modules/projekte/components/KontrolleVorbereiten.jsx");
     expect(s).toContain("if (!aktuellesDokument || !schonDa.some((d) => d && d.id === aktuellesDokument.id)) return;");
-    expect(s).toContain('letzte: aktuellesDokument, entwurf, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],');
+    // R34 : le brouillon du plan porte la saisie de l'app (`erfassungUebernehmen`) avant la comparaison.
+    expect(s).toContain('letzte: aktuellesDokument, entwurf: erfassungUebernehmen(entwurf, aktuellesDokument) /* R34 : la saisie suit, sans version de plus */, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],');
     expect(s).toContain("if (nachgefuehrt.current === zeichen) return;");
   });
 });

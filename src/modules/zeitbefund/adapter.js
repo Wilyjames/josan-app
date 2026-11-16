@@ -31,13 +31,15 @@
 //  le constat vient du magasin qu'on lui passe, et de lui seul. Sans cela, la
 //  pureté serait une façade et le banc mesurerait un décor.
 // ============================================================
-import { clean, namensSchluessel } from "../../lib/format.js";
+import { clean, namensSchluessel, gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { schalterAn as zbSchalterAn } from "../../lib/schalterKarte.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dwKey, dsKey } from "../durchfuehrung/logic.js";
 import { wKey, sKey } from "../bestaetigung/logic.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { leererZeitbefund, zeitbefundId, quelleVon } from "./logic.js";
+import { leererZeitbefund, zeitbefundId, quelleVon,
+  PRAESENZ_STATUS } from "./logic.js";
 import { abrechnungVon } from "./abrechnung.js";
+import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 
 /** La clé de `state:anwesen` ET de `state:ist` — la MÊME, et c'est `e.id`
  *  (lib/woche.js l. 620). Une seule forme, écrite une seule fois : le n°323 a
@@ -56,6 +58,60 @@ function anwesenLesen(roh) {
   }
   const s = clean(roh);
   return s ? { st: s, grund: "", ts: "", name: "", alsText: true } : null;
+}
+
+/**
+ *  LES DEUX BRANCHES QUE `state:anwesen` PORTE DANS UNE SEULE CASE.
+ *  14.10.2026 · LAUF 4 · D1 — correction du constat ④ de M4.
+ *
+ *  LE DÉFAUT QU'ELLES FERMENT. La branche ③ recopiait `aw.st` tel quel dans
+ *  `praesenz.status`. Or la même case porte aussi l'état de DÉPLACEMENT du
+ *  téléphone (`FAHRT_STATUS`, einbindung.js l. 58 : `unterwegs`, `vorort`,
+ *  `feierabend`), qui n'est ni une présence ni une absence au sens de la
+ *  clause 226. Avec `unterwegs` dans `praesenz.status`, `wasFehlt`
+ *  (logic.js) ne réclamait plus la présence : la journée passait pour
+ *  RENSEIGNÉE, la clôture du mois ne voyait plus d'obstacle et ne nommait
+ *  plus personne, les heures réelles n'étaient plus réclamées — pendant que
+ *  l'écran, lui, affichait « noch offen ». Deux lecteurs du même champ se
+ *  contredisaient, et c'est la clôture qui gagnait.
+ *
+ *  UNE LISTE BLANCHE, PAS UNE LISTE NOIRE. On ne refuse pas les trois mots
+ *  connus : on n'accepte que les trois mots qui SONT des présences
+ *  (`PRAESENZ_STATUS`, importé de `logic.js` et jamais recopié — doctrine
+ *  S-072). Le quatrième mot qu'un téléphone inventera demain tombera donc du
+ *  bon côté tout seul, au lieu d'entrer par un trou laissé ouvert.
+ *
+ *  ELLES PRENNENT LA CASE BRUTE, comme `istBrancheVon` : la lecture des deux
+ *  formes du magasin (objet depuis S05, chaîne nue avant) reste au seul
+ *  endroit qui la connaisse, `anwesenLesen`. Deux appels d'une fonction pure
+ *  coûtent moins qu'un second décodeur qui dériverait.
+ *
+ *  ET RIEN NE SE PERD. L'état de trajet est une VALEUR du magasin, pas un
+ *  silence : il part dans `fahrt`, et le miroir
+ *  (`zurueckInAlteSchluessel`, ① ci-dessous) le repose tel quel. Sans cela,
+ *  réparer la LECTURE aurait effacé la donnée du téléphone à la première
+ *  écriture — l'aller-retour doit se refermer (en-tête, l. 17).
+ */
+export function praesenzBrancheVon(roh) {
+  const aw = anwesenLesen(roh);
+  const st = aw ? clean(aw.st) : "";
+  // Muet, ou un mot qui n'est pas une présence : la case reste `offen` — et
+  // `offen` dit « personne n'a encore regardé », ce qui est exactement vrai.
+  if (!PRAESENZ_STATUS.includes(st))
+    return { status: "offen", grund: null, quelle: null,
+      ts: null, name: null, alsText: false };
+  return { status: st, grund: aw.grund || null, quelle: null,
+    ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
+}
+
+/** La branche `fahrt` — `null` dès que la case porte une présence ou se tait.
+ *  Elle garde `alsText` : l'ancienne forme nue doit repartir nue. */
+export function fahrtBrancheVon(roh) {
+  const aw = anwesenLesen(roh);
+  const st = aw ? clean(aw.st) : "";
+  if (!st || PRAESENZ_STATUS.includes(st)) return null;
+  return { status: st, grund: aw.grund || null, quelle: null,
+    ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
 }
 
 /**
@@ -80,7 +136,7 @@ export function istBrancheVon(roh) {
   return { von: clean(roh.von) || null, bis: clean(roh.bis) || null,
     pause: roh.pause == null ? null : roh.pause,
     abgleich: clean(roh.st) || null, planNetto: roh.plan == null ? null : roh.plan,
-    ts: clean(roh.ts) || null, quelle: null };
+    ts: clean(roh.ts) || null, quelle: null, ...(roh.geprueft && typeof roh.geprueft === "object" ? { geprueft: roh.geprueft } : {}), ...(roh.meldung && typeof roh.meldung === "object" ? { meldung: roh.meldung } : {}) };   // EXT-20 : la Prüfung du Lohn-Manager et la Meldung du Sakra voyagent avec — le miroir les repose
 }
 
 /** Le jour ISO d'un Einsatz dans sa semaine — "" quand la semaine n'a pas de
@@ -180,20 +236,31 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   // une ligne reconstruite qui n'a pas d'`id` — le cas des listes de clôture
   // et des bancs, où `block`/`tag`/`pi` sont tout ce qu'on a.
   const k = clean(e.id) || eKey(weekTag, e.block, e.tag, e.pi);
-  const aw = anwesenLesen(A[k]);
-  if (aw && aw.st) {
-    zb.praesenz = { status: aw.st, grund: aw.grund || null, quelle: null,
-      ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
+  //
+  //  ET LA MÊME CASE PORTE DEUX CHOSES. `state:anwesen` contient aussi
+  //  l'état de DÉPLACEMENT du téléphone (`FAHRT_STATUS`) : il n'entre donc
+  //  PAS dans `praesenz` — il part dans `fahrt`, sous son propre nom.
+  //  Voir `praesenzBrancheVon` (plus haut) pour ce que ce trou coûtait.
+  if (schichtFahrtNachtragAn()) {   // T41 P1 P19 ① (zeit:schicht_fahrt_nachtrag) — AUS : la lecture d'aujourd'hui, inchangée
+    zb.praesenz = praesenzBrancheVon(A[k]);
+    zb.fahrt = fahrtBrancheVon(A[k]);
   } else {
-    zb.praesenz = { status: "offen", grund: null, quelle: null,
-      ts: null, name: null, alsText: false };
+    // AUS : le geste d'aujourd'hui, mot pour mot (le banc befunde-04 le cite).
+    const aw = anwesenLesen(A[k]);
+    if (aw && aw.st) {
+      zb.praesenz = { status: aw.st, grund: aw.grund || null, quelle: null,
+        ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
+    } else {
+      zb.praesenz = { status: "offen", grund: null, quelle: null,
+        ts: null, name: null, alsText: false };
+    }
   }
 
   // ④ LES HEURES RÉELLES — `state:ist`. `abgleich` (le `st` du magasin) et
   //    `planNetto` (son `plan`) voyagent avec, pour que le miroir puisse
   //    reposer la case SANS rien perdre : ce sont eux que `istEinsatz`
   //    (lib/lohn.js l. 586) relit pour décider si la paie prend le réel.
-  zb.ist = istBrancheVon(I[k]);
+  zb.ist = istGehoertZu(I[k], e) ? istBrancheVon(I[k]) : null;   // L25 (AUS : toujours vrai)
 
   // ⑤ LE CONSTAT — `state:durchfuehrung`, la seule des quatre clés qui ait
   //    sa propre forme (`dwKey` → `schichten[dsKey]`).
@@ -323,7 +390,7 @@ const tagVonAntrag = (x) => String(x || "").slice(0, 10);
  *  `krankOhneAU`, `urlaubstageImKrank`) ; un cinquième ici en aurait fait
  *  cinq. Un jour où l'un d'eux aurait accepté « bestaetigt » et pas les
  *  autres, la paie et le bandeau auraient dit deux choses du même homme. */
-export const antragInKraft = (a) => !!(a && a.status === "genehmigt");
+export const antragInKraft = (a) => abwesenheitInKraft(a);   // 27.10.2026 (R3.2, F8) : une absence archivée n'est plus en vigueur — la règle vit dans abwesenheit/regeln.js
 
 /** Cet Antrag recouvre-t-il CE jour ? Le statut n'est PAS jugé ici : la
  *  question « est-il en vigueur » a son propre nom (`antragInKraft`), et deux
@@ -345,6 +412,27 @@ function antragEintrag(a, t) {
   return { art: clean(a.typ) || null, von: tagVonAntrag(a.von),
     bis: tagVonAntrag(a.bis || a.von), antragId: a.id || null,
     status: clean(a.status) || null, tag: t };
+}
+
+/** r35 · E9 — les Anträge tels que le MITARBEITER les lit (sa part,
+ *  `app_state_eigen_lesen`, migration 20261029180600) : le sien ENTIER, celui
+ *  d'un collègue réduit à {id, name, maId, von, bis, status} et `typ:
+ *  "abwesend"` — le motif (krank, urlaub…) d'un autre ne le regarde pas.
+ *  L'écran MA l'applique lui-même, pour que la vue empruntée (`viewAs`, la
+ *  Dispo qui lit TOUT) montre exactement ce que montre la session du MA.
+ *  Même clé que le serveur : `maId` s'il est posé, sinon le nom. Idempotent. */
+export function antraegeMaTeil(antraege, { maId = "", name = "" } = {}) {
+  if (!Array.isArray(antraege)) return antraege;
+  const id = clean(maId); const schl = name ? namensSchluessel(name) : "";
+  return antraege.map((a) => {
+    if (!a || typeof a !== "object") return a;
+    const aId = clean(a.maId);
+    const eigen = aId ? (!!id && aId === id) : (!!schl && namensSchluessel(a.name) === schl);
+    if (eigen) return a;
+    const r = {};
+    for (const k of ["id", "name", "maId", "von", "bis", "status"]) if (a[k] !== undefined) r[k] = a[k];
+    return { ...r, typ: "abwesend" };
+  });
 }
 
 /** L'absence approuvée d'une personne un jour donné — `null` quand le jour
@@ -371,7 +459,7 @@ export function antragFuerTag(antraege, name, tag) {
  *  présent alors que `state:anwesen` se tait, ce serait deux vérités pour une
  *  journée, exactement ce que l'update 17 supprime. */
 function mitZusatz(zb, Z) {
-  const z = zb.id ? Z[zb.id] : null;
+  const z = zb.id ? (Z[zb.id] || (ohneSidAn() ? zusatzOhneSid(zb, Z) : null)) : null;   // AB-ZB1 (AUS) : l'Einsatz de la paie n'a pas de sid
   if (!z || typeof z !== "object") return zb;
   const q = z.quellen && typeof z.quellen === "object" ? z.quellen : null;
   if (q) {
@@ -421,13 +509,24 @@ export function zurueckInAlteSchluessel(zb) {
   //    SILENCE. On rend donc `wert: null`, qui veut dire « retire la case » —
   //    et surtout pas la chaîne « offen », que `praesenzVergleich` lirait
   //    comme un statut inconnu.
+  //
+  //    14.10.2026 · LAUF 4 · D1 — ET L'ÉTAT DE TRAJET REPART TEL QUEL. Il
+  //    vit dans la MÊME case que la présence, et il n'est pas un silence :
+  //    c'est une valeur que le téléphone a écrite. Le rendre `null` parce
+  //    que `praesenz` vaut `offen` l'aurait EFFACÉ au premier aller-retour —
+  //    une correction de lecture qui détruit la donnée n'est pas une
+  //    correction. Les deux branches ne peuvent pas être pleines en même
+  //    temps : une case, une valeur, et c'est l'adaptateur qui les sépare.
   const p = zb.praesenz || null;
-  const anwesen = !p || p.status === "offen"
-    ? { schluessel: k, wert: null }
-    : { schluessel: k, wert: p.alsText
-      ? p.status
-      : { st: p.status, ...(p.grund ? { grund: p.grund } : {}),
-        ...(p.ts ? { ts: p.ts } : {}), ...(p.name || name ? { name: p.name || name } : {}) } };
+  const f = zb.fahrt || null;
+  const alteForm = (v) => (v.alsText
+    ? v.status
+    : { st: v.status, ...(v.grund ? { grund: v.grund } : {}),
+      ...(v.ts ? { ts: v.ts } : {}), ...(v.name || name ? { name: v.name || name } : {}) });
+  const anwesenWert = p && p.status !== "offen"
+    ? alteForm(p)
+    : (f && clean(f.status) ? alteForm(f) : null);
+  const anwesen = { schluessel: k, wert: anwesenWert };
 
   // ② LES HEURES RÉELLES. `abgleich` et `planNetto` repartent tels qu'ils sont
   //    venus : ce sont eux que la paie relit (`istEinsatz`, lib/lohn.js).
@@ -447,7 +546,7 @@ export function zurueckInAlteSchluessel(zb) {
       ...(i.abgleich ? { st: i.abgleich } : {}),
       ...(i.ts ? { ts: i.ts } : {}),
       ...(i.planNetto == null ? {} : { plan: i.planNetto }),
-      ...(i.pause == null ? {} : { pause: i.pause }) } };
+      ...(i.pause == null ? {} : { pause: i.pause }), ...(i.geprueft ? { geprueft: i.geprueft } : {}), ...(i.meldung ? { meldung: i.meldung } : {}) } };
 
   // ③ LE CONSTAT. Sa clé a sa propre forme, et le magasin ne range RIEN pour
   //    un `offen` (durchfuehrung/repository.js l. 263 : `delete schichten[…]`).
@@ -474,4 +573,41 @@ export function zeitbefundFinden(liste, { sid = "", tag = "", person = null } = 
   const id = zeitbefundId({ sid, tag, person });
   if (!id) return null;
   return (liste || []).find((z) => z && z.id === id) || null;
+}
+// ============================================================
+//  12.11.2026 · M1.ba-03b · L25 (audit M2 docs/AUDIT-1111/lohn.md, MAJEURE ; ancien BUGS-947 L16 A.2/LL480 = S6) —
+//  interrupteur AUS `zeitbefund:ist_folgt_person`. Le relevé Ist est rangé sous l'id POSITIONNEL de la case
+//  (lib/woche.js:827) : une case réattribuée rendait le relevé de l'ancien occupant au nouveau (payé 660 min au lieu
+//  de 480). AN : un relevé qui porte un maId/name (saveIst les écrit) n'est rendu qu'à cette personne ; un relevé
+//  sans nom (ancien) reste lu comme avant. Patch d'A.l-audit-lohn (docs/AUDIT-1111/a-l-audit-lohn-L25-zeitbefund.patch
+//  sur a/l-audit-lohn-1111), posé ici derrière l'interrupteur. Fiche docs/schalter/zeitbefund-ba03-l25.md.
+// ============================================================
+export const IST_FOLGT_PERSON_SCHALTER = "zeitbefund:ist_folgt_person";
+const istFolgtPersonAn = () => { try { return zbSchalterAn(IST_FOLGT_PERSON_SCHALTER) === true; } catch { return false; } };
+export function istGehoertZu(roh, e) {
+  if (!istFolgtPersonAn()) return true;
+  if (!roh || typeof roh !== "object" || !e) return true;
+  if (roh.maId != null && roh.maId !== "" && e.maId != null && e.maId !== "") return String(roh.maId) === String(e.maId);
+  if (clean(roh.name)) return gleicherName(roh.name, e.name);
+  return true;
+}
+// ============================================================
+//  12.11.2026 · M1.ba-03b · AB-ZB1 (geste terrain, banc local) — interrupteur AUS `zeitbefund:abrechnung_ohne_sid`.
+//  LE DÉCOMPTE DU LOHN-MANAGER N'ATTEIGNAIT PAS LE LOHN-MONAT. La Zeiterfassung range le décompte sous l'identité
+//  `s:<sid>|p:<personne>` (la cellule porte son sid) ; l'Einsatz que la paie lit (`lib/woche.js#weekEinsaetze`) ne
+//  porte PAS le sid (woche.js « F1 — le sid de la cellule ne voyage pas avec l'Einsatz »), donc son identité est
+//  `t:<jour>|p:<personne>` et la ligne du sidecar n'était jamais trouvée : 10 h décomptées, la paie restait à
+//  10:57. AN : à défaut de l'identité exacte, la ligne du sidecar du MÊME jour, de la MÊME personne et de la MÊME
+//  case (weekTag, bloc, jour) — et seulement si elle est UNIQUE. Fiche docs/schalter/zeitbefund-ba03-abzb1.md.
+// ============================================================
+export const ABRECHNUNG_OHNE_SID_SCHALTER = "zeitbefund:abrechnung_ohne_sid";
+const ohneSidAn = () => { try { return zbSchalterAn(ABRECHNUNG_OHNE_SID_SCHALTER) === true; } catch { return false; } };
+export function zusatzOhneSid(zb, Z) {
+  if (!zb || !zb.id || !/^t:/.test(zb.id) || !Z || typeof Z !== "object") return null;
+  const p = namensSchluessel((zb.person && zb.person.name) || ""); const o = zb.ort || {};
+  if (!p || !zb.tag) return null;
+  const treffer = Object.values(Z).filter((z) => z && typeof z === "object" && String(z.tag || "") === zb.tag
+    && namensSchluessel((z.person && z.person.name) || "") === p && z.ort
+    && String(z.ort.weekTag || "") === String(o.weekTag || "") && Number(z.ort.bi) === Number(o.bi) && Number(z.ort.d) === Number(o.d));
+  return treffer.length === 1 ? treffer[0] : null;
 }

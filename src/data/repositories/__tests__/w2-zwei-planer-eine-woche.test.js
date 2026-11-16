@@ -182,7 +182,7 @@ describe("W2 ① ROUGE-AVANT — le blob entier : l'un des deux planificateurs y
     try { await B.repo.writeWeek(TAG, wb); } catch (e) { refus = e; }
     expect(refus, "le blob DOIT refuser — sinon la saisie de A disparaît sans un mot").not.toBeNull();
     expect(refus.kollision).toBe(true);
-    // Et la saisie de B n'existe nulle part : c'est le fait que Wilfrid voit.
+    // Et la saisie de B n'existe nulle part : c'est le fait que Proprietaire voit.
     const jetzt = w.lies(KEY);
     expect(jetzt.blocks[0].d[1][1]).toBe("Bahnbau Nord");
     expect(jetzt.blocks[1].d[2][1] || "").toBe("");
@@ -401,14 +401,14 @@ describe("W2 ③ « wer plant gerade »", () => {
     expect(A.P.PRAESENZ_TTL_MS).toBe(90000);
   });
 
-  it("④ quitter retire la pastille tout de suite, et le journal le dit", async () => {
+  it("④ quitter retire la pastille tout de suite ; ouvrir/refermer sans écrire ne laisse aucun acte (R3.5)", async () => {
     const A = await sitzung(), B = await sitzung();
     await A.repo.praesenzSetzen(TAG, "Nordstrecke");
     await A.repo.praesenzVerlassen(TAG);
     expect(await B.repo.praesenzLesen(TAG)).toEqual([]);
     const log = w.lies(LOG) || [];
-    expect(log.some((x) => x.aktion === "plan_kasten_uebernommen")).toBe(true);
-    expect(log.some((x) => x.aktion === "plan_kasten_freigegeben")).toBe(true);
+    expect(log.some((x) => x.aktion === "plan_kasten_uebernommen")).toBe(false);
+    expect(log.some((x) => x.aktion === "plan_kasten_freigegeben")).toBe(false);
   });
 
   it("⑤ la présence ne touche JAMAIS la clé du plan", async () => {

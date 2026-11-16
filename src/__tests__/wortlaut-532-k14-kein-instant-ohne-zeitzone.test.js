@@ -44,7 +44,12 @@ const FAUTE = /::\s*timestamp(?:tz)?\s*\)?\s*::\s*date\b/gi;
 const HISTORISCH = Object.freeze({
   "20260912140000_m1_planung_schichten_eigene_tabellen.sql": 1,
   "20261010100000_w532_plan_woche_schreiben.sql": 1,
+  // 08.11.2026 · suite-w : _uk_js_berlin_tag (B.k5) portait « (p::timestamp)::date »
+  // sur la branche date-heure sans décalage ; remplacée par 20261108270900, et la
+  // DERNIÈRE définition est tenue propre plus bas (garde ①b).
+  "20261108250800_waechter_uk_bedarf.sql": 1,
 });
+const UK_BERLIN_TAG_ERSATZ = "20261108270900_w532_uk_berlin_tag_ohne_timestamp_date.sql";
 
 /** Le corps d'une fonction tel qu'un fichier le définit (de « create or replace
  *  function public.<nom>( » au premier « end $$; » qui suit). */
@@ -75,6 +80,13 @@ describe("K14 ① · aucun instant tiré en jour sans fuseau", () => {
     }
     expect(funde).toEqual(HISTORISCH);
   });
+
+  it("①b la DERNIÈRE définition de _uk_js_berlin_tag est celle de 270900, et ne tire aucun jour sans fuseau", () => {
+    expect(letzteDefinition("_uk_js_berlin_tag")).toBe(UK_BERLIN_TAG_ERSATZ);
+    const k = koerper(UK_BERLIN_TAG_ERSATZ, "_uk_js_berlin_tag");
+    expect(k).not.toBeNull();
+    expect(wirkt(k.join("\n")).match(FAUTE)).toBeNull();
+  });
 });
 
 // 22.10.2026 — CPU 2210 : plan_woche_schreiben est LEGITIMEMENT redéfinie par
@@ -85,6 +97,13 @@ describe("K14 ① · aucun instant tiré en jour sans fuseau", () => {
 // de supposer K14 pour toujours — supposer, c'est ce que ce fichier reproche
 // aux autres.
 const CPU2210 = "20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql";
+const EXT21_PLAN = "20261030340000_ext21_papierkorb_plan.sql";
+// 12.11.2026 (T14, M2.t-urgent) : 20261112431130 renomme à son tour l'enveloppe
+// Papierkorb en plan_woche_schreiben_monat_vorher et pose devant elle une
+// enveloppe du même nom (mois clos). Elle lit le lundi par plan_montag (pour
+// savoir quels jours sont clos), n'écrit rien elle-même et passe tout à
+// l'enveloppe d'avant. La LOI est tenue pour elle aussi (ci-dessous).
+const T14_PLAN = "20261112431130_m2_t14_plan_monat_zu_server.sql";
 const LETZTE_ERWARTET = Object.freeze({
   plan_woche_schreiben: CPU2210,
   uebernahme_plan_woche: K14,
@@ -92,7 +111,34 @@ const LETZTE_ERWARTET = Object.freeze({
 describe("K14 ② · la dernière définition des deux écrivains est connue, et passe par plan_montag", () => {
   for (const [name, datei] of Object.entries(LETZTE_ERWARTET)) {
     it(`${name} : définie en dernier par ${datei === K14 ? "K14" : "CPU 2210"}, le lundi passe par plan_montag`, () => {
-      expect(letzteDefinition(name)).toBe(datei);
+      // 28.10.2026 (EXT-21, 3.5.5) : 20261030340000 renomme le corps de CPU 2210
+      // en plan_woche_schreiben_kern (ALTER … RENAME, corps inchangé) et pose
+      // devant lui une enveloppe du même nom (Papierkorb). L'écrivain reste donc
+      // CPU 2210 ; l'enveloppe ne calcule aucun lundi et passe tout au noyau.
+      if (name === "plan_woche_schreiben" && letzteDefinition(name) === T14_PLAN) {
+        const h = koerper(T14_PLAN, name).join("\n");
+        expect(h).toMatch(/public\.plan_woche_schreiben_monat_vorher\(p_tag, p_woche, p_gelesen\)/);
+        expect(h).toMatch(/public\.plan_montag\(p_woche ->> 'monday'\)/);
+        expect(wirkt(h).match(FAUTE)).toBeNull();
+        expect(lies(T14_PLAN)).toMatch(/alter function public\.plan_woche_schreiben\(text, jsonb, jsonb\) rename to plan_woche_schreiben_monat_vorher;/);
+        // sous T14 : l'enveloppe Papierkorb, puis le noyau CPU 2210 (assertions d'EXT-21 ci-dessous, inchangées)
+        const vorT14 = [...DATEIEN].reverse().find((f) => f !== T14_PLAN &&
+          /create\s+or\s+replace\s+function\s+public\.plan_woche_schreiben\s*\(/i.test(lies(f)));
+        expect(vorT14).toBe(EXT21_PLAN);
+        const h21 = koerper(EXT21_PLAN, name).join("\n");
+        expect(h21).not.toMatch(/v_monday|::\s*date/);
+        expect(h21).toMatch(/public\.plan_woche_schreiben_kern\(p_tag, p_woche, p_gelesen\)/);
+        expect(lies(EXT21_PLAN)).toMatch(/alter function public\.plan_woche_schreiben\(text, jsonb, jsonb\) rename to plan_woche_schreiben_kern;/);
+        expect([...DATEIEN].reverse().find((f) => f !== EXT21_PLAN && f !== T14_PLAN &&
+          /create\s+or\s+replace\s+function\s+public\.plan_woche_schreiben\s*\(/i.test(lies(f)))).toBe(datei);
+      } else if (name === "plan_woche_schreiben" && letzteDefinition(name) === EXT21_PLAN) {
+        const h = koerper(EXT21_PLAN, name).join("\n");
+        expect(h).not.toMatch(/v_monday|::\s*date/);
+        expect(h).toMatch(/public\.plan_woche_schreiben_kern\(p_tag, p_woche, p_gelesen\)/);
+        expect(lies(EXT21_PLAN)).toMatch(/alter function public\.plan_woche_schreiben\(text, jsonb, jsonb\) rename to plan_woche_schreiben_kern;/);
+        expect([...DATEIEN].reverse().find((f) => f !== EXT21_PLAN &&
+          /create\s+or\s+replace\s+function\s+public\.plan_woche_schreiben\s*\(/i.test(lies(f)))).toBe(datei);
+      } else expect(letzteDefinition(name)).toBe(datei);
       const k = koerper(datei, name).join("\n");
       expect(k).toMatch(/v_monday := public\.plan_montag\(/);
       expect(wirkt(k).match(FAUTE)).toBeNull();
@@ -142,7 +188,7 @@ describe("K14 ④ · l'outil de réparation", () => {
 });
 
 // ------------------------------------------------------------
-//  LE SCRIPT DE VÉRIFICATION (scripts/w532-k14-pruefen.mjs), celui que Wilfrid
+//  LE SCRIPT DE VÉRIFICATION (scripts/w532-k14-pruefen.mjs), celui que Proprietaire
 //  lance après chaque application. Ce qui se mesure ici sans aucun monde : il
 //  ne peut QUE lire, il refuse ce qu'il ne connaît pas, et sa liste de cas est
 //  celle qu'il dit relire.

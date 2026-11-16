@@ -38,7 +38,7 @@ export const dsKey = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
 
 export const DURCH_STATUS = ["offen", "durchgefuehrt", "nicht_durchgefuehrt"];
 export const DURCH_META = {
-  offen:               { label: "Noch nicht bestätigt", ic: "○", chip: "slate", farbe: "" },
+  offen:               { label: "Noch nicht festgestellt", ic: "○", chip: "slate", farbe: "" },   // W3 · 27.10 (coordinateur) : « bestätigt » nomme la Zusage du MA ; le constat a son propre mot
   durchgefuehrt:       { label: "Durchgeführt",         ic: "✓", chip: "green", farbe: "gruen" },
   nicht_durchgefuehrt: { label: "Nicht durchgeführt",   ic: "✗", chip: "red",   farbe: "rot" },
 };
@@ -136,7 +136,7 @@ export function praesenzWortlaut(status, grund) {
 // ============================================================
 //  06.09.2026 · DÉCISION 38 (S05) — LA MELDUNG DU SAKRA LAISSE SA LIGNE.
 //
-//  Wilfrid, mot pour mot : « La Meldung du Sakra (S05) — marquer un absent
+//  Proprietaire, mot pour mot : « La Meldung du Sakra (S05) — marquer un absent
 //  depuis le téléphone : TRACE OUI (n°158), MOTIF FACULTATIF — chaque Meldung
 //  laisse une ligne de Verlauf (qui, quand, qui est absent) ; le motif reste à
 //  l'Einsatzleitung. »
@@ -269,7 +269,7 @@ export function arbeitsliste(week, state, jetzt = new Date(), einsaetze = []) {
   }
   const rang = { offen: 0, nicht_durchgefuehrt: 1, durchgefuehrt: 2 };
   return out.sort((a, b) =>
-    (rang[a.status] - rang[b.status]) || (a.tag - b.tag) || String(a.name).localeCompare(String(b.name)));
+    ((rang[a.status] ?? 0) - (rang[b.status] ?? 0)) || (a.tag - b.tag) || String(a.name).localeCompare(String(b.name)));   // REV-DF-1111 F04 ① : un statut inconnu compte « offen » (comme `bilanz`) — plus de NaN qui défait le tri
 }
 
 /** Compteurs pour l'en-tête + le badge de navigation. */
@@ -395,3 +395,81 @@ export function normierteIstZeit(x) {
   if (h > 23 || min > 59) return null;
   return `${String(h).padStart(2, "0")}:${m[2]}`;
 }
+
+// ============================================================
+//  11.11.2026 · REVUE (REV-DF-1111), SECOND TOUR — LES DEUX GARDES DE LA
+//  ZEITERFASSUNG À LA SECONDE PORTE DE `state:ist`.
+//
+//  La revue zeitbefund (rev-zeitbefund 5, P012-2 / P092-2) a posé deux gardes
+//  sur la saisie d'Ist-Zeit de la Zeiterfassung : Beginn = Ende (« 07:00–
+//  07:00 », zéro heure) est REFUSÉ ; une plage de plus de 14 h est DEMANDÉE
+//  (l'écran pose la question, n'envoie qu'après confirmation — rien n'est
+//  refusé ni perdu). La Präsenz-Kontrolle écrit la MÊME table et ne les avait
+//  pas : la règle fuyait par l'autre porte.
+//
+//  Les textes et le seuil sont ceux de `zeitbefund/logic.js` sur la branche
+//  rev-zeitbefund (IST_DAUER_NULL, IST_UNPLAUSIBEL_LANG,
+//  IST_PLAUSIBEL_MAX_MINUTEN = 14 h, VALEUR PROVISOIRE de Proprietaire). Ils sont
+//  recopiés ICI parce que la base de cette branche ne les porte pas encore :
+//  une importation casserait la base. Quand les deux revues sont fondues,
+//  ces trois lignes doivent s'importer de là — une seule autorité.
+// ============================================================
+export const IST_DAUER_NULL_DF =
+  "Beginn und Ende sind gleich — eine Ist-Zeit von 0 Std. ist keine Ist-Zeit. Bitte Beginn und Ende prüfen.";
+export const IST_PLAUSIBEL_MAX_MINUTEN_DF = 14 * 60;
+export const IST_UNPLAUSIBEL_LANG_DF =
+  `Mehr als ${IST_PLAUSIBEL_MAX_MINUTEN_DF / 60} Std. Ist-Zeit — bitte Beginn und Ende prüfen und die lange Schicht ausdrücklich bestätigen.`;
+
+/** Ce que la porte dit d'une plage Ist COMPLÈTE `von`–`bis` :
+ *  `{ fehler, rueckfrage }` — `fehler` refuse (rien ne s'écrit), `rueckfrage`
+ *  demande une confirmation. Une plage incomplète ou illisible ne se juge pas
+ *  ici (la saisie d'une seule borne reste permise). Nuit comprise : « bis »
+ *  avant « von » est le lendemain. */
+export function istDauerPruefung(von, bis) {
+  const a = normierteIstZeit(von), b = normierteIstZeit(bis);
+  if (!a || !b) return { fehler: "", rueckfrage: "" };
+  const m = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+  const dauer = m(b) > m(a) ? m(b) - m(a) : m(b) + 1440 - m(a);
+  if (a === b) return { fehler: IST_DAUER_NULL_DF, rueckfrage: "" };
+  return { fehler: "", rueckfrage: dauer > IST_PLAUSIBEL_MAX_MINUTEN_DF ? IST_UNPLAUSIBEL_LANG_DF : "" };
+}
+
+// P85 (T41) : posé EN FIN de fichier (les lignes au-dessus sont citées par numéro) ; la porte ne s'en sert que sous le Schalter notation:abzug_nach_grund EIN.
+// ============================================================
+//  30.10.2026 · QCM K27.4b — ENTSCHEID DES INHABERS :
+//  « Non pour la maladie et l'annulation par l'entreprise ;
+//    remplacement à décider »
+//
+//  GEMESSEN (Cockpit-Test K4, Kapitel 27, F2) : jeder Status
+//  « nicht durchgeführt » buchte über `bewertungEinmalig` pauschal −5 auf die
+//  Zuverlässigkeitsnote — GLEICH WELCHER GRUND dabeistand. „Krank gemeldet"
+//  und „Einsatz kurzfristig storniert" kosteten also genauso viel wie
+//  „Nicht erschienen (ohne Abmeldung)".
+//
+//  DAS IST DER FEHLER, DEN DER ENTSCHEID BENENNT. Eine Krankheit ist kein
+//  Verhalten, das man jemandem vorrechnet, und eine Stornierung ist eine
+//  Entscheidung DES HAUSES — dem Mann die Note dafür zu senken, heißt ihm die
+//  eigene Disposition in Rechnung stellen. Beide Gründe kosten ab hier NICHTS.
+//
+//  „Durch andere Person ersetzt" BLEIBT bei −5, und das ist kein Versehen :
+//  der Inhaber hat „remplacement à décider" angekreuzt. Solange nicht
+//  entschieden ist, wird nichts erfunden — eine ausgedachte Regel wäre
+//  schlimmer als eine offen gelassene Frage. Der Tag der Entscheidung ändert
+//  genau EINEN Eintrag in `AUSFALL_OHNE_NOTE`.
+//
+//  DIE REGEL WOHNT HIER, in reiner Logik, weil der Speicher nicht der einzige
+//  Weg ist (Doktrin S-072) : eine Regel, die nur im Depot stünde, liefe durch
+//  jeden anderen Aufrufer aus, und der Schirm soll denselben Satz lesen
+//  können wie das Tor.
+// ============================================================
+/** Die Ausfall-Gründe, die die Note NICHT senken (QCM K27.4b). */
+export const AUSFALL_OHNE_NOTE = Object.freeze(["krank", "storniert"]);
+
+/** Was ein Ausfall mit diesem Grund die Zuverlässigkeitsnote kostet. 0 heißt
+ *  « nichts zu buchen » — und nicht « eine Null buchen » : ein Punkt mit Delta
+ *  0 stünde in der Übersicht als Vorwurf ohne Gewicht. */
+export const AUSFALL_DELTA = -5;
+export function ausfallNoteDelta(grund) {
+  return AUSFALL_OHNE_NOTE.includes(clean(grund)) ? 0 : AUSFALL_DELTA;
+}
+

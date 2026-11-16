@@ -1,0 +1,50 @@
+{
+  "teamName.setzen": {
+    "objekt": "le nom affiché dans Team (prénom et nom) d'un compte Dispo : une ligne team_anzeigename { profil, name, geaendert_am, von } — profiles.name n'est JAMAIS réécrit (décision A : il sert de clé ailleurs) ; chaque changement reste dans team_namen_verlauf",
+    "akteur": "disposition",
+    "ansicht": "team",
+    "schirm": "Team › Profil › « Dein Name » › Ändern ; avec sonder.vollzugriff aussi Team › Profil › « Namen der Disposition » › Ändern",
+    "anker": "team.me.name ; team.me.namen.<profil>",
+    "funktion": [
+      "RPC|team_name_setzen(p_profil uuid, p_name text) → { profil, name, neu }",
+      "RPC|team_namen_lesen(p_quelle text, p_gruppe uuid) → { nachrichten, mitglieder } — 'alle' | 'gruppe' | 'dispo_gruppe' (neu), team_anzeigename d'abord"
+    ],
+    "migration": "supabase/migrations/20261109112500_komm12_team_anzeigename.sql",
+    "eingabe": {
+      "profil": "null = moi (auth.uid()) ; un autre compte Dispo actif seulement avec sonder.vollzugriff",
+      "name": "resserré (bords, espaces multiples) ; 3 à 80 signes ; au moins deux mots ; lettres latines (accents compris), espace, trait d'union, apostrophe, point ; jamais '@' ni chiffre"
+    },
+    "recht": {
+      "art": "konto + recht",
+      "bereich": "team",
+      "quelle": "supabase/migrations/20261109112500_komm12_team_anzeigename.sql (team_name_setzen)",
+      "begruendung": "auth.uid() obligatoire et compte Dispo actif hors compte de test (team_dispo_konto), sinon 42501. Pour un autre compte : authorize('sonder.vollzugriff') ET cible = compte Dispo actif (team_dispo_konto) ; Mitarbeiter, compte inactif, inconnu, pas le droit → 42501, même réponse (pas de sonde). Côté écran, la liste « Namen der Disposition » ne paraît qu'avec rechtOderStandard('sonder.vollzugriff') ; le serveur juge."
+    },
+    "doppel": {
+      "ergebnis": "ok",
+      "quelle": "team_name_setzen : select … for update sur la ligne, puis insert … on conflict (profil) do update",
+      "zaehlt": "deux appels en vol pour le même compte écrivent la MÊME ligne (clé primaire profil) ; le second voit le premier (for update) : même nom → neu:false, autre nom → une ligne d'historique de plus."
+    },
+    "idempotenz": {
+      "verhalten": "rejouer le même nom ne change rien et n'ajoute aucune ligne d'historique (neu:false) ; banc src/__tests__/komm-12/team-anzeigename-pglite.test.js ②",
+      "quelle": "supabase/migrations/20261109112500_komm12_team_anzeigename.sql"
+    },
+    "cas": {
+      "zweite": { "akteur": "l'administration (sonder.vollzugriff)", "name": "corrige le nom d'un compte Dispo" },
+      "ergebnis": "ok",
+      "endzustand": "le dernier nom vaut partout ; team_namen_verlauf dit qui (von) a changé quoi (avant, après) et quand (banc ③)."
+    },
+    "garde": {
+      "name": "même juge à l'écran (teamNamen.nameGueltig) et au serveur ; mauvais nom → 22023 avant tout écrit",
+      "tabelle": "team_anzeigename et team_namen_verlauf : RLS active, aucune politique, droits retirés à public/anon/authenticated — aucune ligne lisible en direct (banc ④)"
+    },
+    "audit": {
+      "aktion": "team_namen_verlauf (profil, name_vorher, name_neu, von, am)",
+      "begruendung": "un nom affiché se lit partout dans Team : chaque changement est gardé, jamais effacé."
+    },
+    "glocke": [],
+    "rueckweg": "remettre l'ancien nom par la même porte (il est dans team_namen_verlauf). Aucun DELETE, aucun DROP, aucune écriture dans profiles (banc ⑥).",
+    "lesen": "team_namen_lesen : team_anzeigename d'abord, sinon la fiche Stammdaten (Mitarbeiter), sinon profiles.name, sinon (comme avant) le nom tiré de l'adresse — 'dispo_gruppe' : membre du Ganzes Team (dispo_gruppe_mitglied), sinon 42501",
+    "client": "src/modules/dispoteam/komm/teamNamen.js (setzen, gruppeMitNamen, nameJeAdresse) ; KommRubriken.jsx (ProfilPanel, NameZeile) ; KommTeam.jsx (dgNamen : Ganzes Team, lignes de personnes)"
+  }
+}

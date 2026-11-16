@@ -46,8 +46,9 @@ import { koerperAb, bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const LEISTE = readFileSync(new URL("../components/OfflineLeiste.jsx", import.meta.url), "utf8");
 
 // Les cloches sont interceptées : on veut les LIRE, pas les livrer.
@@ -77,14 +78,14 @@ const LN_SCHLUESSEL = "2026-W35_0_3";
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 /** Ferme un mois SANS passer par `schliessen` : ce banc n'éprouve pas la
  *  clôture (elle a le sien), il éprouve ce que la clôture INTERDIT. */
 async function monatSchliessen(monat) {
   await S.sSet(ABSCHLUSS_KEY, { [monat]: { monat, status: "geschlossen",
-    von: "Wilfrid", ts: new Date().toISOString() } });
+    von: "Proprietaire", ts: new Date().toISOString() } });
   expect(await abschlussRepository.istGeschlossen(monat)).toBe(true);
 }
 
@@ -155,7 +156,8 @@ describe("② saveIst — la correction d'un mois payé ouvre un cas, elle ne mo
     // Rien d'autre ne change : chaque FAIT mesuré ci-dessous reste le même.
     const bloc = APP.slice(APP.indexOf("const saveIst=async(e,dd,von,bis)=>"),
       APP.indexOf("const saveIst=async(e,dd,von,bis)=>") + 3300);
-    expect(bloc).toMatch(/await abschlussRepository\.istGeschlossen\(mon\)/);
+    // LOT C 11.11 (P002-7) : la lecture est toujours faite et attendue, mais 800 ms au plus (hors ligne elle durait 7 s).
+    expect(bloc).toMatch(/await Promise\.race\(\[abschlussRepository\.istGeschlossen\(mon\),new Promise\(r=>setTimeout\(\(\)=>r\(false\),800\)\)\]\)/);
     expect(bloc, "le motif doit être obligatoire").toMatch(/eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true/);
     expect(bloc).toMatch(/await lohnKlaerungRepository\.anlegen\(\{name,monat:mon,schicht:e\.id/);
     // …et l'écriture ordinaire n'a lieu QUE si le mois est ouvert (return avant).
@@ -250,25 +252,33 @@ describe("③ LNView — le chemin muet du <select> est fermé", () => {
   it("la porte EXIGE le motif", async () => {
     await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
     await expect(lnManagementRepository.akzeptanzZuruecknehmen({
-      key: LN_SCHLUESSEL, rec: geprueft, grund: "   ", akteur: "Wilfrid", rolle: "master",
+      key: LN_SCHLUESSEL, rec: geprueft, grund: "   ", akteur: "Proprietaire", rolle: "master",
     })).rejects.toThrow(/Grund ist Pflicht/);
   });
 
-  it("la porte REFUSE le mois clôturé — et le refus nomme le mois", async () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNG ANGEPASST, Inhaber-Entscheid
+  // 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung (Wortlaut PR #20,
+  // 6472256730, point 3 : « auch die Rücknahmen … sind im geschlossenen Monat
+  // erlaubt, ohne Lohnwirkung … sichtbarer Vermerk „nach Abschluss“ +
+  // Verlauf »). La porte ne refuse plus : elle passe et NOMME le mois clos.
+  // Avant : `.rejects.toThrow(new RegExp(MONAT_ZU))` et le LN restait « geprueft ».
+  it("la porte PASSE le mois clôturé — et nomme le mois (« nach Abschluss »)", async () => {
     await monatSchliessen(MONAT_ZU);
     await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
-    await expect(lnManagementRepository.akzeptanzZuruecknehmen({
-      key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle", akteur: "Wilfrid",
+    const r = await lnManagementRepository.akzeptanzZuruecknehmen({
+      key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle", akteur: "Proprietaire",
       rolle: "master", monat: MONAT_ZU,
-    })).rejects.toThrow(new RegExp(MONAT_ZU));
-    expect((await S.sGet(LN_KEY, {}))[LN_SCHLUESSEL].st).toBe("geprueft");
+    });
+    expect(r.lohnMonatZu).toBe(MONAT_ZU);
+    expect(r.nachAbschluss).toBe(true);
+    expect((await S.sGet(LN_KEY, {}))[LN_SCHLUESSEL].st).toBe("hochgeladen");
   });
 
   it("acceptée, la reprise repose le LN « à prüfen », écrit sa ligne AVANT/APRÈS et sonne chez le déposant", async () => {
     await S.sSet(LN_KEY, { [LN_SCHLUESSEL]: geprueft });
     const res = await lnManagementRepository.akzeptanzZuruecknehmen({
       key: LN_SCHLUESSEL, rec: geprueft, grund: "Falsche Baustelle zugeordnet",
-      akteur: "Wilfrid", rolle: "master", monat: "2026-09",
+      akteur: "Proprietaire", rolle: "master", monat: "2026-09",
       baustelle: "BS-NORD", wer: "Sakra Ali", maId: "ma-7", sprache: "de",
     });
     expect(res.rec.st, "le LN redevient à examiner").toBe("hochgeladen");
@@ -280,7 +290,7 @@ describe("③ LNView — le chemin muet du <select> est fermé", () => {
     expect(z.vorher).toBe("akzeptiert");
     expect(z.nachher).toBe("eingereicht");
     expect(z.grund).toBe("Falsche Baustelle zugeordnet");
-    expect(z.akteur).toBe("Wilfrid");
+    expect(z.akteur).toBe("Proprietaire");
 
     const cloche = GESENDET.find((n) => n.typ === "ln_akzeptanz_zurueck");
     expect(cloche, "le déposant n'est pas prévenu").toBeTruthy();
@@ -308,7 +318,7 @@ describe("④ setDay — un jour passé « Storniert » éteint les demandes ouv
     // Le motif du storno voyage avec la cascade.
     expect(bloc).toMatch(/akteur:\(verlaufAkteur\(\)&&verlaufAkteur\(\)\.name\)\|\|drole\|\|null,grund\}/);
     // L'appel est bien un appel D'ÉCRAN : le nom du dépôt est importé ici.
-    expect(APP).toMatch(/import \{ seedeDemoSonstigeAntraege, sonstigeAntraegeRepository,/);
+    expect(APP).toMatch(/import \{ seedeDemoSonstigeAntraege, sonstigeAntraegeRepository \} from "\.\.\/modules\/antraege\/repository\.js"/);   // K3-MA-SCHRITT : direkter Pfad
   });
 
   it("la porte ferme la demande ENCORE OUVERTE, et elle seule", async () => {
@@ -323,7 +333,7 @@ describe("④ setDay — un jour passé « Storniert » éteint les demandes ouv
       schichtRef: { weekTag: "2026-W36", block: 1, tag: 4, label: "Fr" } });
 
     await sonstigeAntraegeRepository.schichtStorniert({
-      tag: ref.weekTag, schichtRef: ref, akteur: "Wilfrid", grund: "Kunde abgesagt" });
+      tag: ref.weekTag, schichtRef: ref, akteur: "Proprietaire", grund: "Kunde abgesagt" });
 
     const liste = (await sonstigeAntraegeRepository.uebersicht()).antraege;
     expect(antragOffen(liste.find((x) => x.id === a.id).status),
@@ -355,7 +365,7 @@ describe("⑤ dupB — le geste qui renumérote les fils demande d'abord", () =>
     const bloc = APP.slice(i, APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"));
     const iFrage = bloc.indexOf("await frage({titel:tt(\"Baustellenkasten duplizieren?\")");
     expect(iFrage, "aucune confirmation").toBeGreaterThan(-1);
-    expect(iFrage, "la confirmation arrive après l'écriture").toBeLessThan(bloc.indexOf("mut(w=>{const cp="));
+    expect(iFrage, "la confirmation arrive après l'écriture").toBeLessThan(bloc.indexOf("await duplikatAnlegen("));   // K4-DUPLIKAT 29.10.2026 : la première écriture de dupB est maintenant duplikatAnlegen (avant : mut(w=>{const cp=…))
     // Les APPELS, pas leurs mentions en commentaire (le piège de la maison :
     // un banc qui lit la source lit aussi ce qu'on écrit à côté).
     expect(iFrage).toBeLessThan(bloc.indexOf("chatRepository.bloeckeVerschieben(week.tag"));
@@ -424,7 +434,7 @@ describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et c
     const bloc = APP.slice(i, fin + 3);
     expect(bloc).toMatch(/\["master","chefin"\]\.forEach\(ziel=>\{/);
     expect(bloc).toMatch(/an:"dispo:"\+ziel,typ:"recht_geaendert"/);
-    expect(bloc).toMatch(/id:`recht-geaendert:\$\{bereich\}`/);
+    expect(bloc).toMatch(/id:`recht-geaendert:\$\{bereich\}:\$\{ziel\}`/);   // 26.10 : un id PAR destinataire — l'id commun ne laissait la cloche qu'à la Chefin
     // La ligne du journal reste la même : aucun code d'action neuf.
     expect(bloc).toMatch(/text:`\$\{feld\} — \$\{vorher\|\|tt\("\(keine\)"\)\} → \$\{nachher\|\|tt\("\(keine\)"\)\}/);
   });
@@ -441,16 +451,17 @@ describe("⑧ Stammdaten — « Schreibrecht geändert » sonne chez master et c
 // ------------------------------------------------------------
 //  ⑨ LA MARQUE DE RECTIFICATION ATTEINT ENFIN CELUI QU'ELLE CONCERNE
 // ------------------------------------------------------------
-describe("⑨ MaPlan — l'homme voit que la valeur qui le concerne est démentie", () => {
-  it("la marque est montée sur la carte de jour du Mitarbeiter, au bon repère", () => {
+describe("⑨ MaPlan — 15.11 : ordre du propriétaire, la marque « corrigé » est RETIRÉE du plan", () => {
+  // 15.11.2026 (propriétaire : « Retire ») : la marque lisait le Verlauf à l'ouverture du plan (lenteur mesurée en prod).
+  it("la carte de jour du Mitarbeiter ne monte plus la marque", () => {
     const i = APP.indexOf("<SchichtBestaetigung e={e} status={bst}");
     expect(i, "la carte du MA a changé de forme").toBeGreaterThan(-1);
     const bloc = bisMarke(APP, i, "</");
-    expect(bloc).toMatch(/<RichtigstellungMarke bezug=\{\{weekTag:week\.tag,bi:e\.block,tag:d\}\}\/>/);
+    expect(bloc).not.toMatch(/<RichtigstellungMarke /);
   });
 
-  it("elle reste montée côté Dispo — on ajoute, on n'efface rien", () => {
+  it("aucun des trois montages (Dispo carte, Dispo jour, MA) ne reste", () => {
     const treffer = APP.match(/<RichtigstellungMarke /g) || [];
-    expect(treffer.length, "il en manque un des trois montages").toBeGreaterThanOrEqual(3);
+    expect(treffer.length).toBe(0);
   });
 });

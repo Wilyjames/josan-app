@@ -52,7 +52,7 @@
 //  le registre des pages (F7) puisse les citer sans deviner une position.
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // GF-19 · K23.9 : le champ de date de la maison, le même que les deux écrans d'assignation
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 // BUGS-947 S139-5 — l'heure de Berlin, nommee. Voir `zeitText` plus bas.
@@ -166,10 +166,10 @@ export default function BerichtLeser({
   const [entwurf, setEntwurf] = useState([]);
   const [laedt, setLaedt] = useState(false);
   const [fehler, setFehler] = useState("");
-  const [zielAufgabe, setZielAufgabe] = useState("");
+  const [zielAufgabe, setZielAufgabe] = useState(""); const [aufgabeFrist, setAufgabeFrist] = useState("");   // GF-19 · K23.9 : la Frist de la tâche née de ce rapport — SAISIE, jamais déduite : la tâche va à l'Abteilung qui a remonté le rapport, donc à un autre service
   const zieh = useRef(null);
   // Le champ de fichier caché, que le bouton de la maison ouvre (Wortlaut 270 ②).
-  const dateiRef = useRef(null);
+  const dateiRef = useRef(null); const aufgabeLauf = useRef(false);   // 11.11.2026 (mod-koordination 04) : garde d'occupation de « Als Aufgabe übernehmen »
 
   const b = bericht;
   const absaetze = useMemo(() => berichtAbsaetze(b), [b]);
@@ -226,7 +226,7 @@ export default function BerichtLeser({
   // ses deux voisins (« Als Aufgabe übernehmen », « Verknüpfen »).
   const entfernenRefus = anlageEntfernenRefus(b, akteur, drole);
   const darfEntfernen = !entfernenRefus;
-  const vorlage = berichtAufgabeVorlage(b);
+  const vorlage = berichtAufgabeVorlage(b, aufgaben, { frist: aufgabeFrist });   // GF-19 · K23.9
 
   /** Le motif EXACT du refus de complément — jamais un bouton muet. */
   const nachreichGrund = () => {
@@ -326,14 +326,18 @@ export default function BerichtLeser({
   };
 
   const aufgabeNeu = async () => {
-    if (!onAufgabeNeu || !vorlage) return;
-    try { await onAufgabeNeu(vorlage); melde(""); }
-    catch (e) { melde(tt(e && e.message ? e.message : "Keine Berechtigung")); }
+    if (!onAufgabeNeu || !vorlage || aufgabeLauf.current) return;
+    // R3.3 — le lecteur qui pose la tâche en est le demandeur : sans lui,
+    // la Rückmeldung « erledigt » ne remonterait à personne.
+    const auftrag = clean(drole) && !vorlage.zugewiesenVon
+      ? { ...vorlage, zugewiesenVon: clean(drole) } : vorlage;
+    try { aufgabeLauf.current = true; await onAufgabeNeu(auftrag); setAufgabeFrist(""); melde(""); }   /* GF-19 · K23.9 : la date posée repart à vide */
+    catch (e) { melde(tt(e && e.message ? e.message : "Keine Berechtigung")); } finally { aufgabeLauf.current = false; }
   };
   const aufgabeHaengen = async () => {
     if (!onAufgabeVerweis || !zielAufgabe) return;
-    // La TÂCHE entière, pas son seul identifiant : `berichtAufgabeVerweis`
-    // repasse son titre tel quel, et c'est ce qui l'empêche d'être réécrit.
+    // La TÂCHE entière, pour que `berichtAufgabeVerweis` refuse une tâche sans titre ni porteur ;
+    // le renvoi ne nomme que l'id et le lien (L2-1, rev-koordination 1111 : la porte conserve le reste).
     const ziel = (aufgaben || []).find((t) => t && t.id === zielAufgabe);
     const verweis = berichtAufgabeVerweis(b, ziel);
     if (!verweis) return;
@@ -430,7 +434,7 @@ export default function BerichtLeser({
           : (
             <ul className="blr-anl-l">
               {anlagen.map((a) => (
-                <li key={a.id} data-anker="bericht-leser-anlage">
+                <li key={a.id} data-anker="bericht-leser-anlage" data-anlage-id={a.dateiId}>
                   <DateiLink dateiId={a.dateiId} name={a.dateiName} />
                   {anlageGroesse(a.groesse) ? <span className="blr-anl-g">{anlageGroesse(a.groesse)}</span> : null}
                   {a.nachgereicht && (
@@ -444,7 +448,7 @@ export default function BerichtLeser({
                       geste — c'est la seule absence qui se justifie. */}
                   {onAnlageEntfernen && (
                     <button type="button" className="btn-ghost sm"
-                      data-anker="bericht-leser-anlage-entfernen"
+                      data-anker="bericht-leser-anlage-entfernen" data-anlage-id={a.dateiId}
                       disabled={!darfEntfernen} title={entfernenRefus ? tt(entfernenRefus) : ""}
                       onClick={() => onAnlageEntfernen(b, a)}>
                       {tt("Anhang entfernen")}
@@ -535,7 +539,7 @@ export default function BerichtLeser({
             disabled={!onAufgabeNeu || !vorlage}
             title={!onAufgabeNeu || !vorlage ? tt("Keine Berechtigung") : ""}
             onClick={aufgabeNeu}>{tt("Als Aufgabe übernehmen")}</button>
-          <label className="lbl blr-aufg-wahl">
+          {/* GF-19 · K23.9 : le Termin est ICI, à côté du geste qu'il conditionne, et le bouton reste cliquable — c'est la porte qui refuse, avec son mot, plutôt qu'un bouton gris sans raison. Interrupteur AUS koordination:frist_pflicht_auftrag : sous AUS le champ reste facultatif. */}<label className="lbl blr-aufg-wahl" data-anker="bericht-leser-aufgabe-frist">{tt("Termin der Aufgabe (Pflicht)")}<DatumFeld className="inp w-datum" value={aufgabeFrist} disabled={!onAufgabeNeu || !vorlage} title={!onAufgabeNeu || !vorlage ? tt("Keine Berechtigung") : ""} onChange={(e) => setAufgabeFrist(e.target.value)} /></label><label className="lbl blr-aufg-wahl">
             {tt("An bestehende Aufgabe hängen")}
             <JosanWahl className="inp" data-anker="bericht-leser-aufgabe-wahl"
               value={zielAufgabe} disabled={!onAufgabeVerweis || !anhaengbar.length}

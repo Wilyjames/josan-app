@@ -60,7 +60,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const alle = async () => (await sonstigeAntraegeRepository.uebersicht()).antraege;
@@ -79,15 +79,17 @@ async function beantragt(who = BERTIL, betrag = 300, id = "va-1") {
 //  A1 — LES DROITS DU LIEU
 // ------------------------------------------------------------
 describe("R03 · A1 — qui accorde une avance, qui reconnait une perte", () => {
-  it("l'avance se decide chez la Chefin ou le Teamleiter — le Lohn la VOIT sans la decider",
+  // 27.10.2026 — Inhaber (§6.17 ①) : l'avance se décide chez la GF et le Lohn ;
+  // le Teamleiter la VOIT sans la décider (remplace n°96 pour le Vorschuss).
+  it("l'avance se decide chez la Chefin ou le Lohn — le Teamleiter la VOIT sans la decider",
     () => {
-      expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "teamleiter"]);
-      for (const r of ["chefin", "teamleiter", "master"])
+      expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "lohn"]);
+      for (const r of ["chefin", "lohn", "master"])
         expect(kannBearbeiten(r, "vorschuss"), `${r} doit pouvoir decider`).toBe(true);
-      for (const r of ["lohn", "verwaltung", "einsatzleiter", "mitarbeiter"])
+      for (const r of ["teamleiter", "verwaltung", "einsatzleiter", "mitarbeiter"])
         expect(kannBearbeiten(r, "vorschuss"), `${r} ne decide PAS une avance`).toBe(false);
       // …mais la voit (n°96) : la visibilite est plus large que la decision.
-      for (const r of ["lohn", "verwaltung", "einsatzleiter"])
+      for (const r of ["teamleiter", "lohn", "verwaltung", "einsatzleiter"])
         expect(sichtbarTyp(r, "vorschuss"), `${r} doit VOIR l'avance`).toBe(true);
       expect(sichtbarTyp("mitarbeiter", "vorschuss")).toBe(false);
     });
@@ -126,7 +128,7 @@ describe("R03 · A1 — qui accorde une avance, qui reconnait une perte", () => 
       { transaktionId: tx.id, grund: "Bon verloren" }, "Lohn", "lohn"))
       .rejects.toThrow();
     const v = await kraftstoffRepository.belegverlustErfassen(
-      { transaktionId: tx.id, grund: "Bon verloren" }, "Wilfrid", "kraftstoff");
+      { transaktionId: tx.id, grund: "Bon verloren" }, "Proprietaire", "kraftstoff");
     expect(v.id).toBeTruthy();
   });
 
@@ -165,7 +167,7 @@ describe("R03 · A4 — chaque fait de ce territoire declenche ce qu'il doit", (
       const m = lohn.find((x) => x.id === "antrag-lohn:va-1");
       expect(m, "l'accord ne mene nulle part chez le Lohn").toBeTruthy();
       expect(m.titel).toContain("vom Lohn abziehen");
-      expect(m.text, "la cloche doit dire l'echeance du 15").toContain(a.abzugFaellig);
+      expect(m.text, "la cloche doit dire l'echeance du 15 (11.11.2026, P065-G2 : au format de l'ecran)").toContain("fällig " + a.abzugFaellig.slice(8, 10) + "." + a.abzugFaellig.slice(5, 7) + "." + a.abzugFaellig.slice(0, 4)); expect(a.abzugFaellig).toMatch(/^\d{4}-\d{2}-15$/); expect(m.text).not.toContain(a.abzugFaellig);
     });
 
   it("ETALON n221 · le refus porte son motif — et sans motif il est REFUSE", async () => {
@@ -324,7 +326,7 @@ describe("R03 · A15 — entree 25 : la conversation du Tankbeleg, visible et re
       const tx = u0.anfragen.find((x) => x.id === anfrage.id).transaktion;
 
       await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "kraftstoff",
-        name: "Wilfrid", text: "Abweichung von 10 EUR — bitte den zweiten Bon nachreichen." });
+        name: "Proprietaire", text: "Abweichung von 10 EUR — bitte den zweiten Bon nachreichen." });
       // « sa réponse repart vers le Kraftstoff-Manager » — le MA repond.
       await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "mitarbeiter",
         name: BERTIL.name, text: "Ich reiche den zweiten Bon morgen nach." });
@@ -333,7 +335,7 @@ describe("R03 · A15 — entree 25 : la conversation du Tankbeleg, visible et re
       const fil = (u.chats || []).filter((c) => c.transaktionId === tx.id);
       expect(fil, "le fil doit porter les DEUX messages").toHaveLength(2);
       expect(fil.map((c) => c.von)).toEqual(["kraftstoff", "mitarbeiter"]);
-      expect(fil[0].name).toBe("Wilfrid");
+      expect(fil[0].name).toBe("Proprietaire");
       expect(fil[1].name).toBe(BERTIL.name);
       // Le message ENTIER est lisible — pas seulement 120 caracteres de cloche.
       expect(fil[0].text).toBe("Abweichung von 10 EUR — bitte den zweiten Bon nachreichen.");

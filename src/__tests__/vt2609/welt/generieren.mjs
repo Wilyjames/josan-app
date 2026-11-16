@@ -148,7 +148,7 @@ const BS = Object.fromEntries(BAUSTELLEN.map((b) => [b.key, b]));
 //  Chaque homme a un chantier d'attache (H), un second (S), parfois un
 //  troisième (T) et un quatrième (Q) — M10 en a quatre : « M10 déjà chargé ».
 // ------------------------------------------------------------
-// 11.09.2026, ordre de Wilfrid (« crée des équipes de covoiturage ») — LES
+// 11.09.2026, ordre de Proprietaire (« crée des équipes de covoiturage ») — LES
 // ADRESSES SE RESSEMBLENT PAR CHANTIER. Le moteur des Fahrgemeinschaften ne
 // propose un trajet qu'entre hommes de la MÊME zone (la PLZ, lib/geo.js
 // `naehe` : même PLZ = « nah »), planifiés au même chantier à la même heure,
@@ -354,7 +354,7 @@ const konditionenRebasiert = () => {
  *      n'a de Schicht ni d'absence dans la fenêtre : aucune n'a de ligne de paie, l'argent ne bouge pas. */
 const J0_PLAN_BIS = "2026-11-26";
 /** 12.10.2026 · LAUF 4 — LES SEPT ÉCHÉANCES DE DOCUMENT DES FICHES ÉTRANGÈRES, mesurées au staging
- *  le 12.10 par la coordination sur l'ordre de Wilfrid et anonymisées à la source
+ *  le 12.10 par la coordination sur l'ordre de Proprietaire et anonymisées à la source
  *  (LAUF-4/J0-WELT.json#echeances_fiches_etrangeres : fiche-f01 à f07, le nom du type lu au
  *  catalogue, la date d'échéance). C'est ce qui manquait à mon compte rendu du 11.10 : sans elles,
  *  la phase F lirait sept avis `dokument_ablauf` comme autant de défauts. Elles se LISENT ici,
@@ -420,12 +420,25 @@ const WOCHE3 = {
     schichten: B08_SCHICHTEN,
   },
   einstellung: { spielt: false, datum: "2026-12-10", porte: "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
-    regel: "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre" },
+    regel: "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre",
+    // 31.10.2026 · K1-M16-BAU — LE SEIZIÈME HOMME DU DREHBUCH EST UN HOMME DU MONDE.
+    // Le Drehbuch l'embauche le 10.12 (`2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3`) sous le
+    // nom de test « Nadia Schäfer » et le fait jouer sous le compte `p-vt2609-m16` ; le monde ne le
+    // portait pas (seulement `woche3.k7.neuerMann`, `m16-anon`, l'homme anonyme de la variante K7),
+    // et 107 gestes cherchaient un homme que personne ne connaissait. Il est ici avec une clef STABLE
+    // (`m16`) et les champs que le geste d'embauche pose. Il n'est PAS dans `mitarbeiter` : les quinze
+    // du J0 restent quinze (le sol, la paie, l'oracle n'en voient pas un de plus) ; `welt.js` `maVon`
+    // le résout en second, et c'est le geste d'embauche, joué par la porte
+    // `modules/verwaltung/mitarbeiterAnlegen.js`, qui pose sa fiche dans le monde joué.
+    tuer: "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
+    mitarbeiter: { id: "m16", testRolle: "M16", code: "M16", name: "Nadia Schäfer", personalnr: "P-VT2609-M16",
+      startpunkt: "Pirmasenser Str. 12, 67655 Kaiserslautern", sprache: "de", vertrag: "vollzeit_168", steuerklasse: "1",
+      funktionen: ["150 SA", "200 ARB"], eintritt: "2026-12-14", email: "p-vt2609-m16@josan-test.invalid", austritt: null } },
   austritt: { spielt: false, person: "u310-b", name: "U310 Person B", personalnr: "P-U310-B", datum: "2026-12-15", grund: "Austritt",
     porte: "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
     regel: "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché" },
   // 12.10.2026 · LAUF 4 — LA DÉCISION SUIVIE SUR LA TROISIÈME SEMAINE : MON SOL FAIT FOI, ET K7
-  // DÉPLACE SES GESTES D'ARGENT HORS DE LA FENÊTRE (ordre de Wilfrid du 12.10, sur ma
+  // DÉPLACE SES GESTES D'ARGENT HORS DE LA FENÊTRE (ordre de Proprietaire du 12.10, sur ma
   // recommandation). Motif : les cibles du cahier sont la cible du test (189 300, 130 830,
   // 58 470 € et SEPT chantiers, ce que `buecher.test.js` affirme pour 2026), le concept fait de la
   // troisième semaine « la fin des chantiers » (§12 décision 1) et sa chaîne T16 demande la
@@ -452,7 +465,7 @@ const WOCHE3 = {
       wohin: "B03 : son Restabbau du 10.12 n'a pas lieu, le chantier finit le 09.12. B08 : sa semaine se PLANIFIE dans la fenêtre et se TRAVAILLE à partir du 04.01.2027, comme le sol le pose (Ludwigshafen, A9001008)." },
     kosten: "s'il ne bouge pas : Lohn 96 772,80 € (+5 272,80), Kosten 136 182,80 € (+5 352,80), Erlös 190 700 € (+1 400), Gewinn 54 517,20 € (−3 952,80), marge 28,59 % au lieu de 30,89 %, une huitième ligne de Rentabilität et neuf factures. Mesuré, oracle `varianteWoche3K7`." },
   // 12.10.2026 · LAUF 4 — LES DEUX CONSTATS DU VERROU DU MOIS, JOUÉS LE 16.12 (BEFUNDE.jsonl du
-  // 12.10, classes A et C ; décision de Wilfrid : on ne resserre pas le verrou avant le test, parce
+  // 12.10, classes A et C ; décision de Proprietaire : on ne resserre pas le verrou avant le test, parce
   // que cela changerait ce que l'app REFUSE sur de l'argent). L'oracle attend donc ce que l'app FAIT
   // aujourd'hui : la période qui FINIT dans un mois clos PASSE.
   //
@@ -479,8 +492,11 @@ const WOCHE3 = {
       { was: "la MÊME période par le chemin des tables : la fonction serveur appelée avec la session du profil lnb, et non la porte du client",
         porte: "rechnung_zeitraum_zuordnen", von: "2026-11-26", bis: "2026-12-09", erwartet: "accepté (aucun verrou de mois dans la fonction)" },
     ],
+    // 28.10.2026 · EXT-05b — Inhaber-Entscheid « erlauben, aber verfolgen » (Koordinator PR #6) :
+    // le témoin et le Rückweg (geste 4) PASSENT dans novembre clos et sont NOTÉS. Avant : « refusé ».
     temoin: { was: "la même porte que le geste 3, avec un DÉBUT dans novembre clos",
-      porte: "rechnungRepository.bestaetigen", zrVon: "2026-11-02", zrBis: "2026-11-20", erwartet: "refusé" },
+      porte: "rechnungRepository.bestaetigen", zrVon: "2026-11-02", zrBis: "2026-11-20",
+      erwartet: "accepté et noté (nach_abschluss 2026-11) — Inhaber-Entscheid 28.10.2026" },
     erwartet: "accepté : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140, rechnungMonatVerriegelt reçoit zrVon ou von, jamais bis)",
     klasseA: { datei: "src/modules/ln/rechnungRepository.js", zeilen: "104, 140" },
     klasseC: { datei: "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql", zeile: "411",
@@ -907,7 +923,7 @@ function statistikAufteilen() {
 }
 /** Kraftstoff 8 400 € (§5 N) — Belege acceptés par Baustelle 1 100/1 300/1 500/1 200/600/1 900/800 ; Vorschüsse 8 690 ;
  *  Differenzen 290, toutes proposées au Lohn (Lohnabzug). 32 Anfragen, les seize cas nommés.
- *  11.09.2026 — DÉCISION N°7 DE WILFRID (05.09, ENTSCHEIDUNGEN-26 A), relue dans kraftstoff/logic.js : un écart de Beleg
+ *  11.09.2026 — DÉCISION N°7 DE PROPRIETAIRE (05.09, ENTSCHEIDUNGEN-26 A), relue dans kraftstoff/logic.js : un écart de Beleg
  *  vit au Kraftstoff-Konto de l'homme et se règle par la paie (Lohnabzug proposé, confirmé par le Lohn) ; une Rückzahlung
  *  écrite n'existe que pour une Schicht storniert/Ausfall ou un homme retiré du plan. Le cahier disait « 180 remboursés
  *  (Rückzahlung) » pour trois écarts de Beleg (nr 6, 14, 18) : la prose contredisait le sol (REZEPTE §7.10), le sol fait foi. */
@@ -1085,7 +1101,7 @@ const datensatz = {
   phasen: PHASEN, abschnitte: ABSCHNITTE,
   regeln: { arrondi_lohnkonfig: "none", nurBestaetigt: true, taux_multiples_de: 0.4, dokumentRegel: "auch_fehlend" },
   profile: [
-    { id: "master", drole: "master", name: "VT2609 Master · Wilfrid Nya", email: "vt2609.master@josan.de" },
+    { id: "master", drole: "master", name: "VT2609 Master · Proprietaire", email: "vt2609.master@josan.de" },
     { id: "gf", drole: "chefin", name: "VT2609 GF · Bettina Rau", email: "vt2609.gf@josan.de" },
     { id: "teamleiter", drole: "teamleiter", name: "VT2609 Teamleiter · Marco Lenz", email: "vt2609.teamleiter@josan.de" },
     { id: "einsatzleiter", drole: "einsatzleiter", name: "VT2609 Einsatzleitung · Marek Wolf", email: "vt2609.einsatzleitung@josan.de" },

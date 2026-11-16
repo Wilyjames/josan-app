@@ -44,7 +44,7 @@ beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo();
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const alle = async () => (await sonstigeAntraegeRepository.uebersicht()).antraege;
@@ -128,7 +128,7 @@ describe("R03 · A3 — la dette naît, s'affiche, se retient au 15, se solde", 
     // Un troisieme mois de paie ne peut plus rien prendre.
     await expect(sonstigeAntraegeRepository.vorschussAbziehen({
       id: "va-1", abgezogenVon: "Lohn-Manager", monat: "2026-11" }))
-      .rejects.toThrow(/nicht genehmigt|nichts mehr offen/);
+      .rejects.toThrow(/bereits im Lohn .* abgezogen/);   // décision M1 13:10Z, PR-lohn-c-01
     // …et le chemin des statuts est ferme lui aussi.
     await expect(sonstigeAntraegeRepository.antragBearbeiten({
       id: "va-1", status: "genehmigt", notiz: "encore", bearbeitetVon: "Chefin",

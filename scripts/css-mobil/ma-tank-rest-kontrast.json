@@ -1,0 +1,30 @@
+{
+ "mutant": false,
+ "faelle": {
+  "412-hell": {
+   "da": true,
+   "text": "-0,10 €",
+   "kontrast": 8.8,
+   "fehler": []
+  },
+  "412-dunkel": {
+   "da": true,
+   "text": "-0,10 €",
+   "kontrast": 8.8,
+   "fehler": []
+  },
+  "1440-hell": {
+   "da": true,
+   "text": "-0,10 €",
+   "kontrast": 8.8,
+   "fehler": []
+  },
+  "1440-dunkel": {
+   "da": true,
+   "text": "-0,10 €",
+   "kontrast": 8.8,
+   "fehler": []
+  }
+ },
+ "rot": 0
+}

@@ -50,7 +50,7 @@ export const probe = {
     //  vivent sur « Lohn (automatisch) » (`lohnauto` → LohnBereich) : la
     //  Freigabe par salarie (LohnBereich l.678-682) et le panneau
     //  MONATSABSCHLUSS (l.633). Les trois entrees de paie restent au menu
-    //  (n°60 du 04.08, Wilfrid) — c'est la SONDE qui doit viser la bonne.
+    //  (n°60 du 04.08, Proprietaire) — c'est la SONDE qui doit viser la bonne.
     //  Banc jumeau : agenten-szenario-s40-tueren-am-richtigen-schirm.test.js
     // ============================================================
     const roleL = await profilWechseln(page, o, "Lohnbuchhaltung");
@@ -97,7 +97,7 @@ export const probe = {
     const roleV = await profilWechseln(page, o, "Verwaltung");
     o.ok(roleV.ok, `role Verwaltung actif${roleV.ok ? "" : ` — ${roleV.grund}`}`);
     if (roleV.ok) {
-      const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+      const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
       o.ok(nav.ok, `ecran PERSONAL & KOSTEN > Dokumente & Scheine atteint${nav.ok ? "" : ` — ${nav.grund}`}`);
       o.mesure("s40_dokumente_atteint", nav.ok);
     }

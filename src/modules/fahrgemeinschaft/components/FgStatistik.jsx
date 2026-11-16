@@ -12,13 +12,13 @@
 //  le trajet) · taux d'occupation · refus par motif · Baustellen à
 //  potentiel. Les seuils du module se règlent ICI, jamais dans le code.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import { fgRegelnRepository } from "../repository.js";
-import { fgStatistik, fgRegelnMitStandard } from "../logic.js";
-
+import { fgStatistik, fgRegelnMitStandard, fgImZeitraum, FG_ZEITRAEUME } from "../logic.js"; import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 // ============================================================
 //  04.09.2026, ronde « formatage » — LES CHIFFRES DE CE MODULE PARLAIENT
 //  ANGLAIS. `fgStatistik` arrondit au centième (`R2_`, logic.js:1221) et
@@ -54,9 +54,15 @@ const kv = (s) => "kv" + (String(s).length > 9 ? " long" : "");
 // `fgRegelnMitStandard` existe exactement pour ça — le repository l'applique
 // déjà à la lecture ; l'écran, qui peut recevoir moins, doit l'appliquer
 // aussi. Un seuil non réglé se lit à sa valeur STANDARD, jamais « undefined ».
-export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [], regeln: regelnRoh = {}, toast, akteur }) {
-  const st = useMemo(() => fgStatistik(fahrgemeinschaften, vorschlaege), [fahrgemeinschaften, vorschlaege]);
+export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [], regeln: regelnRoh = {}, toast, akteur, drole = "", schreibRechte = null, datum = "" }) { const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
   const regeln = useMemo(() => fgRegelnMitStandard(regelnRoh), [regelnRoh]);
+  // 04.11.2026 · AUD-D13-002/003 — la période dite (Tag · Woche · Gesamt), et
+  // les litres/euros recomposés par la règle affichée plus bas.
+  const [zeitraum, setZeitraum] = useState(datum ? "tag" : "gesamt");
+  const st = useMemo(() => fgStatistik(fgImZeitraum(fahrgemeinschaften, datum, zeitraum),
+    fgImZeitraum(vorschlaege, datum, zeitraum), regeln), [fahrgemeinschaften, vorschlaege, datum, zeitraum, regeln]);
+  const zeitraumWort = { tag: "Tag", woche: "Woche", gesamt: "Gesamt" };
+  const tagDe = /^\d{4}-\d{2}-\d{2}$/.test(String(datum)) ? `${datum.slice(8, 10)}.${datum.slice(5, 7)}.${datum.slice(0, 4)}` : "";
   const [form, setForm] = useState(null);
 
   const speichern = async () => {
@@ -89,6 +95,12 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
           (`.ka`) prend une variante NOMMÉE au lieu de trois hexadécimaux
           écrits à la main — donc le thème sombre, aussi.
           ============================================================ */}
+      <div className="seg2 no-print" role="group" aria-label={tt("Zeitraum der Statistik")} data-anker="fg.statistik.zeitraum">
+        {FG_ZEITRAEUME.map((z) => (
+          <button key={z} type="button" className={zeitraum === z ? "on" : ""} aria-pressed={zeitraum === z}
+            disabled={z !== "gesamt" && !tagDe} title={z !== "gesamt" && !tagDe ? tt("Zuerst einen Tag wählen.") : ""} onClick={() => setZeitraum(z)}>{tt(zeitraumWort[z])}</button>))}
+        <span className="fns">{zeitraum === "gesamt" ? tt("alle Tage") : zeitraum === "woche" ? `${tt("Woche mit")} ${tagDe}` : tagDe}</span>
+      </div>
       <div className="kpis" style={{ marginBottom: 14 }}>
         <div className="kpi fg-kpi"><div className="ka blau" />
           <div className="kl">{tt("Bestätigt")}</div>
@@ -114,7 +126,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
       </div>
 
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">📊</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("📊")}</span>
           <span className="sec-t">{tt("AUSWERTUNG")}</span></div>
         <div className="sec-b">
           <div className="uk-fakten">
@@ -149,7 +161,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
 
       {/* ---------- §23 : les Regeln ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚙</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("REGELN")}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Die Schwellen des Moduls — einstellbar hier, nirgends im Code fest verdrahtet.")}</div>
@@ -167,7 +179,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
                 {/* Le geste vit dans la rangée d'actions de la maison, jamais
                     au milieu des faits qu'il modifie. */}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 10 }}>
-                  <button className="btn-ghost sm" onClick={() => setForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>
+                  {darfIchSchreiben ? <button className="btn-ghost sm" data-anker="fg-regeln" data-wert="aendern" onClick={() => setForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button> : <span className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</span>}
                 </div>
               </>
             : <div className="fgrid no-print" style={{ marginTop: 8 }}>
@@ -181,10 +193,10 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
                   <input className="inp" type="number" min="1" value={form.startDistanzMaxKm}
                     onChange={(e) => setForm({ ...form, startDistanzMaxKm: +e.target.value })} /></label>
                 <label>{tt("Verbrauch (L/100 km)")}
-                  <input className="inp" type="number" step="0.1" min="1" value={form.verbrauchL100}
+                  <ZahlFeld className="inp" nachkomma={1} min="1" value={form.verbrauchL100}
                     onChange={(e) => setForm({ ...form, verbrauchL100: +e.target.value })} /></label>
                 <label>{tt("Kraftstoffpreis (€/L)")}
-                  <input className="inp" type="number" step="0.01" min="0" value={form.kraftstoffPreis}
+                  <ZahlFeld className="inp" nachkomma={3} min="0" value={form.kraftstoffPreis}
                     onChange={(e) => setForm({ ...form, kraftstoffPreis: +e.target.value })} /></label>
                 <label>{tt("Mindest-Mitfahrer")}
                   <input className="inp" type="number" min="1" value={form.minMitfahrer}
@@ -201,7 +213,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
                   </JosanWahl></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
-                  <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
+                  <button className="btn-prim fp-einst-btn" data-anker="fg-regeln" data-wert="speichern" onClick={speichern}>{tt("Speichern")}</button>
                 </div>
               </div>}
         </div>

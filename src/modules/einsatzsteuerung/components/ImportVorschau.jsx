@@ -119,7 +119,7 @@ export default function ImportVorschau({
   fehler = "",
   onBestaetigen, onAbbrechen,
 }) {
-  const [entscheidungen, setEntscheidungen] = useState({});
+  const [entscheidungen, setEntscheidungen] = useState({}); const [sendet, setSendet] = useState(false);   // 11.11 (audit F14) : garde du double tap
 
   // `null` n'est pas `[]` : une lecture qui n'a pas eu lieu ne se rend pas
   // comme un classeur vide. La distinction est faite AVANT `wochenAus`,
@@ -311,7 +311,7 @@ export default function ImportVorschau({
       {/* ---------------- LES DOUBLONS ---------------- */}
       <div className="iv-sek" data-anker="import-vorschau.doppelt">
         <h4 className="iv-sek-h">{tt("Doppelte Zellen")}</h4>
-        {duplikate.length === 0 && (
+        {duplikate.length === 0 && zeilen.length > 0 && (   /* 11.11 (audit F16) : pas de fait affirmé sur un classeur non lu */
           <div className="empty iv-leer" data-anker="import-vorschau.doppelt.leer">
             {tt("Kein Doppel gefunden — erneutes Einlesen vervielfacht nichts.")}
           </div>
@@ -349,10 +349,10 @@ export default function ImportVorschau({
             )}
           </div>
         )}
-        <button className="btn-prim iv-ok" disabled={!bereit}
+        <button className="btn-prim iv-ok" disabled={!bereit} aria-busy={sendet ? "true" : undefined}
           data-anker="import-vorschau.fuss.bestaetigen"
           title={!bereit ? grund : ""}
-          onClick={() => typeof onBestaetigen === "function" && onBestaetigen({ ...entscheidungen })}>
+          onClick={async () => { if (sendet || typeof onBestaetigen !== "function") return; setSendet(true); try { await onBestaetigen({ ...entscheidungen }); } finally { setSendet(false); } }}>
           {tt("Import bestätigen")}
         </button>
         <button className="btn-ghost" data-anker="import-vorschau.fuss.abbrechen"

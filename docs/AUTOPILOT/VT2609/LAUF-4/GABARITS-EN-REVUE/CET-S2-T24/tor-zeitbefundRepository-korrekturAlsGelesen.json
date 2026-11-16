@@ -1,0 +1,14 @@
+{
+  "familie": "tor-zeitbefundRepository-korrekturAlsGelesen",
+  "schirm": "lohnmonat",
+  "braucht": ["id", "kommentar"],
+  "toren": ["zeitbefundRepository.korrekturAlsGelesen"],
+  "schritte": [
+    { "klick": "lm-volet-zeit", "nav": true },
+    { "warte": "ze-schirm" },
+    { "klick": "tr:has([data-zelle=\"${eingabe.id}::durchfuehrung\"]) [data-anker=\"ze-abr-gesehen\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.kommentar" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Repris de l'ancienne proposition de CET-S2 (origin/l4c-cets2, CET-S2/PAQUET-1), relu contre 39f14f7cc. Même chemin et même scopage par id réel que tor-zeitbefundRepository-abrechnungZuruecknehmen (lm-volet-zeit App.jsx:16678 ; ze-schirm Zeiterfassung.jsx:807 ; tr:has([data-zelle=\"<z.id>::durchfuehrung\"]) :1254). Bouton « Gesehen » : data-anker=ze-abr-gesehen (:1562-1564) -> onGesehen(z) -> alsGesehen (:487-500) : frage « Als gesehen markieren » (commentaire FACULTATIF, mehrzeilig -> textarea.frage-voll) -> zeitbefundRepository.korrekturAlsGelesen({id: z.id, korrekturId: a.id lu dans la ligne, rolle, akteur, kommentar}). korrekturId (marque de remplacement dans le Drehbuch) n'est pas cité. Les trois variantes ok portent kommentar. DOUTES : période affichée par défaut ; précondition (un décompte à regarder) : sinon le bouton est absent et le pas échoue franchement."
+}

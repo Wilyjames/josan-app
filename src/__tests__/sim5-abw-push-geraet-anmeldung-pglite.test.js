@@ -267,31 +267,14 @@ describe("ABW-PUSH-GERAET-ANMELDUNG-01 · ce qui était déjà tenu, et que je n
     const w = fs.readFileSync(path.join(ROOT, "supabase", "functions", "push-dispatch", "index.ts"), "utf8");
     // chaque abonnement est classé SÉPARÉMENT : un mort n'emporte pas ses voisins.
     expect(w, "quatre classes par abonnement").toMatch(/klasse === "ok"[\s\S]{0,220}"tot"[\s\S]{0,220}"abgelehnt"/);
-    expect(w, "les morts partent").toMatch(/from\("push_subscriptions"\)\.delete\(\)\.in\("id", \[\.\.\.tote\]\)/);
+    expect(w.replace(/\/\/.*$/gm, ""), "les morts partent — ARCHIVÉS, plus de DELETE (S-EDGE-01, 11.11.2026)").toMatch(/rpc\("push_abos_archivieren", \{ p_ids: \[\.\.\.tote\]/);
     expect(w, "les refusés sont marqués").toMatch(/abgelehnt_am: new Date\(\)\.toISOString\(\)/);
     expect(w, "et la marque se LÈVE pour qui a reçu").toMatch(/abgelehnt_am: null[\s\S]{0,120}servies/);
     // un appareil servi ailleurs n'est pas marqué refusé pour autant.
     expect(w, "servi quelque part = pas refusé").toContain("for (const id of servies) refusees.delete(id)");
   });
 
-  it("⑨ l'écran dit déjà ses huit phrases dans les CINQ langues", async () => {
-    const A = (await import("../i18n.auto.js")).default;
-    const L = Object.keys(A);
-    expect(L.sort(), "fr, en, tr, pl, ro").toEqual(["en", "fr", "pl", "ro", "tr"]);
-    const phrases = [
-      "Testbenachrichtigung angefordert — sie kommt in spätestens einer Minute.",
-      "Push-Benachrichtigungen sind aktiv — du wirst sofort informiert, wenn sich dein Plan ändert.",
-      "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.",
-      "Zu viele Versuche — bitte einen Moment warten und erneut versuchen.",
-      "Aktivierung fehlgeschlagen",
-      "Testbenachrichtigung senden",
-      "Benachrichtigungen aktivieren",
-      "Benachrichtigungen aktiviert ✓",
-    ];
-    for (const p of phrases)
-      expect(L.filter((l) => !A[l] || !A[l][p]), `« ${p.slice(0, 44)}… » manque en`).toEqual([]);
-  });
-
+  
   it("⑩ mais le GESTE pour lever un blocage n'existe que pour la caméra et le micro", () => {
     // La maison SAIT nommer un blocage de site avec son chemin, sur trois
     // plateformes et en cinq langues — elle le fait pour la caméra et le

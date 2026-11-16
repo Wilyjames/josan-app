@@ -3,7 +3,7 @@
 //  HUMAIN, DÈS QUE DEUX SESSIONS DU MÊME ACCÈS PORTAIENT DEUX PROFILS.
 //
 //  LA MESURE D'AVANT, EN PRODUCTION (21.08.2026, chunk `index-BnxFKHir.js`,
-//  accès `wilfried_r@yahoo.fr`) :
+//  accès `ma-4@example.invalid`) :
 //
 //   · UNE session — la promesse du code (« N'écrit que si absent / rôle
 //     changé ») était TENUE : `Profil wechseln` → même profil, aller-retour
@@ -61,8 +61,8 @@ const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8
 // L'annuaire tel qu'il est en production le 21.08 (extrait fidèle : le compte
 // qui a deux sessions, et un collègue qui porte un NOM — c'est lui qui prouve
 // que la correction n'efface rien).
-const MICH = "wilfried_r@yahoo.fr";
-const KOLLEGE = "asaphnana@yahoo.fr";
+const MICH = "ma-4@example.invalid";
+const KOLLEGE = "ma-6@example.invalid";
 const ANNUAIRE = {
   [MICH]: { email: MICH, drole: "master", name: "", tel: "", geburtstag: "" },
   [KOLLEGE]: { email: KOLLEGE, drole: "lnb", name: "Asaph Nana", tel: "", geburtstag: "" },
@@ -113,17 +113,22 @@ describe("n°307 UNIT — dispoEintragFaellig", () => {
     expect(e.grund).toBe("fremde_sitzung");
   });
 
-  it("l'ABSENCE passe avant tout : une inscription refusée se rattrape au tour suivant", () => {
+  it("l'ABSENCE passe avant tout : une inscription refusée se rattrape à la session suivante (R3.4 : pas à chaque vue)", () => {
     const e = dispoEintragFaellig({ email: "neu@josan.de", drole: "fuhrpark", dispoProfiles: ANNUAIRE, zuletzt: "fuhrpark" });
-    expect(e.schreiben).toBe(true);
-    expect(e.grund).toBe("neu");
+    expect(e.schreiben).toBe(false);
+    expect(e.grund).toBe("versucht");
+    const n = dispoEintragFaellig({ email: "neu@josan.de", drole: "fuhrpark", dispoProfiles: ANNUAIRE, zuletzt: null });
+    expect(n.schreiben).toBe(true);
+    expect(n.grund).toBe("neu");
+    const w = dispoEintragFaellig({ email: "neu@josan.de", drole: "fuhrpark", dispoProfiles: ANNUAIRE, zuletzt: "lohn" });
+    expect(w.schreiben).toBe(true);
   });
 
   it("la fiche n'efface RIEN de ce qui s'y trouvait : nom, téléphone, anniversaire", () => {
-    const annuaire = { [MICH]: { email: MICH, drole: "master", name: "Wilfrid Nya", tel: "0176", geburtstag: "1980-01-02" } };
+    const annuaire = { [MICH]: { email: MICH, drole: "master", name: "Proprietaire", tel: "0176", geburtstag: "1980-01-02" } };
     const e = dispoEintragFaellig({ email: MICH, drole: "chefin", dispoProfiles: annuaire, zuletzt: null });
     expect(e.schreiben).toBe(true);
-    expect(e.eintrag).toEqual({ email: MICH, drole: "chefin", name: "Wilfrid Nya", tel: "0176", geburtstag: "1980-01-02" });
+    expect(e.eintrag).toEqual({ email: MICH, drole: "chefin", name: "Proprietaire", tel: "0176", geburtstag: "1980-01-02" });
   });
 });
 

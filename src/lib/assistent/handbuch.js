@@ -50,7 +50,7 @@ export function handbuchName(stamm) {
 /**
  *  LA DATE D'UN MANUEL, et pourquoi elle voyage avec chaque citation.
  *
- *  02.10.2026, Wilfrid : « ils sont deja vieux.. l app a eu tellement d
+ *  02.10.2026, Proprietaire : « ils sont deja vieux.. l app a eu tellement d
  *  update entre temps », puis « Les manuels ne sont plus adapter a la version
  *  de l app actuelle ». Mesure du jour : dix-huit manuels datent du
  *  09.08.2026, dix-sept du 12.09.2026, et `src/` a reçu 1678 commits depuis
@@ -115,6 +115,16 @@ export const SPRACHBRUECKE = Object.freeze({
   erstellen: ["creer", "anlegen"],
   creer: ["erstellen", "anlegen"],
   anlegen: ["creer", "erstellen"],
+  //  FEHLER 26 (30.10.2026) — UN MOT COMPOSÉ QUE LES MANUELS N'ÉCRIVENT PAS.
+  //  Mesuré sur staging : « Wie lege ich einen Urlaubsantrag an? » n'atteignait
+  //  AUCUNE section, et l'assistant se taisait sur les manuels. Les manuels
+  //  écrivent « Urlaub » et « Antrag » ; l'allemand les colle. Le pont les
+  //  rend lisibles, comme il le fait déjà d'une langue à l'autre. Il n'élargit
+  //  que les questions qui portent CE mot : rien d'autre ne bouge.
+  //  La limite reste, et elle est connue : les autres composés (Tankbeleg,
+  //  Krankmeldung …) attendent le leur, ou une coupure générale — qui, elle,
+  //  citerait à côté du sujet et n'est donc pas faite ici.
+  urlaubsantrag: ["urlaub", "antrag"],
   // faire / créer
   make: ["faire", "creer", "erstellen", "anlegen"],
   create: ["creer", "erstellen", "anlegen"],

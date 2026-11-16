@@ -67,6 +67,10 @@ const MA = "00000000-0000-4000-8000-0000000014a2";
 const MA_UUID = "00000000-0000-4000-8000-0000000014b2";
 
 async function als(rolle, sub, fn) {
+  // A03 (26.10.2026) : le serveur lit les rôles dans profiles (aktuelle_rollen),
+  // plus dans le claim. Un jeton FRAIS dit ce que dit le profil : on aligne donc
+  // profiles.rolle sur le rôle joué (les salariés gardent leur rôle).
+  await db.query("update public.profiles set rolle = $1::public.rolle where id = $2 and role <> 'mitarbeiter'", [rolle, sub]);
   const claims = JSON.stringify({ sub, user_role: rolle, user_roles: [rolle], role: "authenticated" });
   await db.query("select set_config('request.jwt.claims', $1, false)", [claims]);
   await db.query("select set_config('request.jwt.claim.sub', $1, false)", [sub]);
@@ -144,14 +148,52 @@ describe("urgence 1410 · ① plan_woche_lesen", () => {
     const r = await lesenAls("mitarbeiter", MA, TAG);
     expect(r).toEqual({ woche: null, gelesen: null, version: null, grund: "kein_recht" });
   });
+  // 30.10.2026 — K05.4b (Inhaber, QCM du 30.10, « einsatzplaner désactivé par
+  // défaut », ⚠ retrait). Ce banc jouait le rôle `einsatzplaner`, à qui
+  // `20260718990000_seed_config.sql:40` donnait `plan.write` dans le standard.
+  // `20261031123700_k05_4b_einsatzplaner_standard_weg.sql` lui retire ses 34
+  // droits, donc l'identité ne porte plus la porte. L'ESSAI N'A PAS CHANGÉ DE
+  // SENS : il mesure toujours qu'un planificateur écrit puis relit la semaine
+  // comme avant. Seule l'identité change, pour une qui porte `plan.write` dans
+  // le standard APRÈS le retrait : `einsatzleiter`
+  // (`20260718990000_seed_config.sql:41`, intacte). Rien n'est affaibli ; le
+  // retrait lui-même est désormais tenu par un essai à lui, juste en dessous.
   it("après : le planificateur lit la semaine comme avant (écrite d'abord)", async () => {
-    const w = await als("einsatzplaner", PLANER, async () =>
+    const w = await als("einsatzleiter", PLANER, async () =>
       (await eins("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [TAG, JSON.stringify(WOCHE())])).r);
     expect(w.ok, JSON.stringify(w)).toBe(true);
-    const r = await lesenAls("einsatzplaner", PLANER, TAG);
+    const r = await lesenAls("einsatzleiter", PLANER, TAG);
     expect(r.woche).toBeTruthy();
     expect(r.grund).toBeUndefined();
     expect(r.woche.tag).toBe(TAG);
+  });
+
+  it("après K05.4b : `einsatzplaner` n'a PLUS la porte — le retrait est tenu par une bank", async () => {
+    // La valeur d'enum existe toujours ; ce sont ses droits qui sont partis.
+    const n = Number((await eins(
+      "select count(*) as n from public.role_permissions where rolle = 'einsatzplaner'::public.rolle")).n);
+    expect(n, "K05.4b retire les 34 lignes, valeur d'enum conservée").toBe(0);
+
+    // RIEN N'EST AFFAIBLI : l'identité qui reprend l'essai ci-dessus garde ses
+    // droits, et le droit en jeu lui appartient bien dans le standard
+    // (20260718990000_seed_config.sql:41, que K05.4b ne touche pas).
+    const el = Number((await eins(
+      "select count(*) as n from public.role_permissions where rolle = 'einsatzleiter'::public.rolle")).n);
+    expect(el, "einsatzleiter garde ses droits").toBeGreaterThan(0);
+    const ela = Number((await eins(
+      `select count(*) as n from public.role_permissions
+        where rolle = 'einsatzleiter'::public.rolle and permission = 'plan.write'`)).n);
+    expect(ela, "et plan.write en fait partie").toBe(1);
+
+    // MESURÉ, pas supposé : l'écriture ne rend pas { ok: false }, elle LÈVE —
+    // `plan_woche_schreiben` délègue au noyau, qui refuse par exception.
+    const e = await als("einsatzplaner", PLANER, () => fehler(
+      eins("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [TAG, JSON.stringify(WOCHE())])));
+    expect(e, "l'écriture lui est refusée").toMatch(/Keine Berechtigung, den Wochenplan zu schreiben/);
+
+    const r = await lesenAls("einsatzplaner", PLANER, TAG);
+    expect(r.grund, "et la lecture rend kein_recht, sans exception").toBe("kein_recht");
+    expect(r.woche).toBe(null);
   });
 });
 
@@ -181,7 +223,21 @@ describe("urgence 1410 · ②③ un avis du serveur porte son adresse", () => {
     const z = await eins("select an from public.notifications where empfaenger_id = $1 and typ = 'dokument_ablauf' order by created_at desc limit 1", [PLANER]);
     expect(z.an).toBe("dispo:verwaltung");
   });
-  it("③ une Zuweisung posée par le plan fabrique un avis ADRESSÉ au Mitarbeiter", async () => {
+  // ============================================================
+  //  QCM 30.10.2026 · E2 (Inhaber) — « L'app seule, et retirer les anciennes
+  //  cloches du serveur ». Cette clause prouvait que le DÉCLENCHEUR fabrique
+  //  l'avis de la Zuweisung. Le décideur retire précisément celui-là
+  //  (20261031123601). Repinnée sur le nouvel état, et RENFORCÉE : ce que
+  //  cette bancs garde — « un avis ouvert porte toujours une adresse » — vaut
+  //  désormais pour toutes les familles QUI RESTENT, et la famille retirée
+  //  doit être absente, pas seulement différente.
+  //
+  //  La strecke n'est pas perdue : l'app écrit la même cloche
+  //  (notifications/ereignisse.js:459), derrière la porte « Plan an alle
+  //  senden » (App.jsx:8882, ordre du Inhaber du 24.10.) que le déclencheur
+  //  n'a jamais connue.
+  // ============================================================
+  it("③ E2 : une Zuweisung posée par le plan ne fabrique PLUS d'avis côté serveur", async () => {
     await db.exec(`
       insert into public.baustellen (id, name) values ('00000000-0000-4000-8000-0000000014c1', 'Teststrecke')
         on conflict do nothing;
@@ -190,13 +246,18 @@ describe("urgence 1410 · ②③ un avis du serveur porte son adresse", () => {
       insert into public.zuweisungen (schicht_id, mitarbeiter_id, status)
         values ('00000000-0000-4000-8000-0000000014c2', '${MA_UUID}', 'offen');
     `);
-    const z = await eins(`select an, quelle_id, titel from public.notifications
-      where empfaenger_id = $1 and typ = 'schicht_zuweisung' and zurueckgezogen_am is null
-      order by created_at desc limit 1`, [MA]);
-    expect(z, "l'avis du déclencheur existe").toBeTruthy();
-    expect(z.an).toBe("ma:ma-a");
-    expect(z.quelle_id).toBeTruthy();
-    expect(z.titel).toBe("Neue Schicht am 13.10.2026");
+    const n = Number((await eins(`select count(*) as n from public.notifications
+      where empfaenger_id = $1 and typ = 'schicht_zuweisung' and zurueckgezogen_am is null`, [MA])).n);
+    expect(n, "E2 : le déclencheur ne double plus la cloche de l'app").toBe(0);
+    // La moitié « relance » que E2 ne touche pas est prouvée à sa place :
+    // src/__tests__/qcm/qcm-los-n1-server-pglite.test.js, clause ⑪.
+    //
+    // Et la garde de CE banc continue de valoir pour les familles qui
+    // restent : la Zuweisung a bien été posée, et aucun avis ouvert n'est
+    // sans adresse (clause suivante, qui compte sur TOUTE la table).
+    const z = Number((await eins(`select count(*) as n from public.zuweisungen
+      where schicht_id = '00000000-0000-4000-8000-0000000014c2'`)).n);
+    expect(z, "la Zuweisung est bien posée — c'est l'avis qui ne suit plus").toBe(1);
   });
   it("l'auto-contrôle de la migration est passé : plus aucun avis sans adresse ouvert", async () => {
     const n = Number((await eins(`select count(*) as n from public.notifications

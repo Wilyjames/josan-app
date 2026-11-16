@@ -1,0 +1,182 @@
+// ============================================================
+//  HOTFIX-FLOTTE · F-BEDARF ③ — l'écran « Fahrzeugbedarf » du Fuhrpark.
+//  Übersicht de la semaine courante et de la suivante (anticipation) : par MA
+//  avec « Auto » coché au plan, couvert ou ouvert avec son motif, le permis, et
+//  pour un besoin ouvert les véhicules LIBRES proposés (planBedarf.js). Un geste
+//  affecte : `fp.zuordnenPeriode` (le chemin existant : droit, collision, clef).
+//  Lecture seule : rien n'est écrit, les propositions restent lisibles.
+// ============================================================
+import { useEffect, useMemo, useRef, useState } from "react";
+import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { tt } from "../../../i18n.js";
+import { berlinDatum } from "../../../lib/dates.js";
+import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, ortSchluessel, BEDARF_MOTIVE } from "../planBedarf.js";
+import { kfGeldMaske } from "../kfGeld.js";
+import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js";
+import { useLeitstand } from "../../kraftstoff/hooks.js";
+import { baustellenOrt, ORT_QUELLE } from "../../../lib/baustellenOrt.js";
+import { adresseAusPunkt } from "../../../lib/geo.js";
+import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
+import { euro } from "../../../lib/format.js";
+import { zuordnungPeriodeFehler } from "../logic.js";
+import { periodeGrundKlaeren } from "../periodeGrund.js";
+import { frage } from "../../../lib/frage.js";
+
+const datum = (d) => berlinDatum(d);
+function neuerRuf() { return `fzbedarf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`; }   // une clef par geste (rejeu = même clef)
+const zeitraum = (b) => (b.von === b.bis ? datum(b.von) : `${datum(b.von)}–${datum(b.bis)}`);
+
+/** L'adresse du chantier par la fonction centrale (Treffpunkt du jour, sinon adresse de base ; cache par lien). */
+const standardAufloesen = (o) => baustellenOrt({ tp: o.tp, adresse: o.adresse }, null, { adresseAusPunkt, kurzLinkPunkt });
+const QUELLE_TEXT = { [ORT_QUELLE.TREFFPUNKT]: "Treffpunkt", [ORT_QUELLE.BASIS]: "Baustellenadresse", [ORT_QUELLE.GESCHAETZT]: "geschätzt" };
+
+function OrtZelle({ ort, r }) {
+  if (!ort) return null;
+  if (!r) return <span data-quelle="">{ort.baustelle} <span className="hint">…</span></span>;
+  return (<span data-quelle={r.quelle}>
+    {ort.baustelle}{r.adresse ? ` · ${r.adresse}` : ""} <span className={`kf-chip ${r.quelle === ORT_QUELLE.GESCHAETZT ? "orange" : "grau"}`}>{tt(QUELLE_TEXT[r.quelle] || r.quelle)}</span>
+    {r.lien ? <> <a href={r.lien} target="_blank" rel="noopener noreferrer">🗺 {tt("Karte")}</a></> : null}
+    {!r.adresse && r.grund ? <> <span className="hint" data-grund={r.grund}>{tt("Adresse nicht gefunden")}</span></> : null}
+  </span>);
+}
+
+export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbeiter = [], akteur = "", toast = null, nurLesen = false, heute = null, drole = "", aufloesen = standardAufloesen, orteVorab = null }) {
+  const fp = fpRoh || {};
+  const [nurOffen, setNurOffen] = useState(false);
+  const [busy, setBusy] = useState("");
+  const ruf = useRef(new Map());
+  const wochen = useMemo(() => bedarfWochen(heute || new Date()), [heute]);
+  const bedarf = useMemo(() => fahrzeugBedarf({ data, montage: wochen, mitarbeiter, fahrzeuge: fp.fahrzeuge || [],
+    zuordnungen: fp.zuordnungen || [], fuehrerscheine: fp.fuehrerscheine || {} }), [data, wochen, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.fuehrerscheine]);
+  const uebersicht = bedarfUebersicht(bedarf, wochen);
+  const fsGesperrt = (b) => b.motive.includes("fuehrerschein");
+  const [tab, setTab] = useState("bedarf");
+  const [aufgeloest, setAufgeloest] = useState(() => orteVorab || {});
+  const orte = useMemo(() => [...new Map(bedarf.flatMap((b) => b.orte || []).map((o) => [ortSchluessel(o), o])).entries()], [bedarf]);
+  useEffect(() => {
+    let aus = false;
+    for (const [k, o] of orte) {
+      if (aufgeloest[k] !== undefined) continue;
+      Promise.resolve(aufloesen(o)).then((r) => { if (!aus && r) setAufgeloest((a) => ({ ...a, [k]: r })); }).catch(() => {});
+    }
+    return () => { aus = true; };
+  }, [orte, aufloesen]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const zuordnen = async (b, v) => {
+    if (nurLesen || busy || fsGesperrt(b) || !fp.zuordnenPeriode) return;
+    const k = `${b.schluessel}|${v.fahrzeugId}`;
+    if (!ruf.current.has(k)) ruf.current.set(k, neuerRuf());
+    // Le contrôle de collision du formulaire « Neue Periode » (ZuordnungKarte), tel quel : un créneau pris ne cède qu'à un motif.
+    const fehler = zuordnungPeriodeFehler({ mitarbeiterId: b.maId, von: b.von, bis: b.bis, fahrzeugId: v.fahrzeugId, zuordnungen: fp.zuordnungen || [] });
+    const kl = await periodeGrundKlaeren({ fehler, frage });
+    if (!kl.ok) { if (kl.meldung && toast) toast(tt(kl.meldung), "warn"); return; }
+    setBusy(k);
+    try {
+      await fp.zuordnenPeriode({ fahrzeugId: v.fahrzeugId, mitarbeiterId: b.maId, mitarbeiterName: b.name, von: b.von, bis: b.bis, akteur, ...(kl.grund ? { grund: kl.grund } : {}), clientRequestId: ruf.current.get(k) });
+      ruf.current.delete(k);
+      toast && toast(`✓ ${v.kennzeichen} → ${b.name} (${zeitraum(b)})`);
+    } catch (e) {
+      toast && toast(tt((e && e.message) || "Zuordnung fehlgeschlagen"), "err");
+    } finally { setBusy(""); }
+  };
+
+  return (
+    <div className="kf-lt rf-fuhrpark rf-fuhrpark-bedarf" data-anker="fzbedarf">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
+          <span className="sec-t">{tt("Fahrzeugbedarf aus dem Wochenplan")}</span>
+          <span className="grow" />
+          <span role="tablist">
+            <button type="button" role="tab" aria-selected={tab === "bedarf"} className={`btn-ghost sm${tab === "bedarf" ? " aktiv" : ""}`} onClick={() => setTab("bedarf")}>{tt("Bedarf")}</button>{" "}
+            <button type="button" role="tab" aria-selected={tab === "rueckblick"} className={`btn-ghost sm${tab === "rueckblick" ? " aktiv" : ""}`} onClick={() => setTab("rueckblick")}>{tt("Wochenrückblick")}</button>
+          </span>
+          <label className="lbl" style={{ margin: 0 }}><input type="checkbox" checked={nurOffen} onChange={(e) => setNurOffen(e.target.checked)} /> {tt("nur offene")}</label>
+        </div>
+        <div className="sec-b">
+          <div className="hint">{tt("Jede Person mit „Auto“ im Wochenplan braucht ein fahrbereites Fahrzeug mit gültigem TÜV, einen gültigen Führerschein und genug Plätze für ihre Gruppe.")}</div>
+          <div className="kf-lt-betraege" style={{ marginTop: 10 }} data-anker="fzbedarf-uebersicht">
+            {uebersicht.map((w) => (
+              <div key={w.montag} className={`kf-lt-b${w.offen ? "" : " frei"}`} data-kw={w.kw}>
+                <span className="lbl" style={{ margin: 0 }}>{tt("KW")} {w.kw} · {datum(w.montag)}</span>
+                <b>{w.gedeckt}/{w.gesamt} {tt("gedeckt")}{w.offen ? ` · ${w.offen} ${tt("offen")}` : ""}</b>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      {tab === "rueckblick" && <WochenRueckblick wochen={wochen} bedarf={bedarf} data={data} fp={fp} mitarbeiter={mitarbeiter} drole={drole} />}
+      {tab === "bedarf" && wochen.map((m) => {
+        const liste = bedarf.filter((b) => b.montag === m && (!nurOffen || b.status === "offen"));
+        const kw = (uebersicht.find((w) => w.montag === m) || {}).kw;
+        return (
+          <section className="sec" key={m} data-anker="fzbedarf-woche" data-montag={m}>
+            <div className="sec-h"><span className="sec-t">{tt("KW")} {kw} · {tt("ab")} {datum(m)}</span></div>
+            <div className="sec-b">
+              {!liste.length && <div className="hint">{nurOffen ? tt("Kein offener Fahrzeugbedarf in dieser Woche.") : tt("Niemand hat in dieser Woche „Auto“ im Wochenplan.")}</div>}
+              {liste.length > 0 && (
+                <div className="table-scroll">
+                  <table className="tbl tbl-karten">
+                    <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Baustelle")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Führerschein")}</th><th>{tt("Status")}</th><th>{tt("Vorschlag")}</th></tr></thead>
+                    <tbody>
+                      {liste.map((b) => (
+                        <tr key={b.schluessel} data-anker="fzbedarf-zeile" data-status={b.status} data-ma={b.maId}>
+                          <td className="b" data-label={tt("Mitarbeiter")}>{b.name}</td>
+                          <td data-label={tt("Baustelle")}>{(b.orte || []).length ? b.orte.map((o) => <div key={ortSchluessel(o)}><OrtZelle ort={o} r={aufgeloest[ortSchluessel(o)]} /></div>) : "—"}</td>
+                          <td data-label={tt("Zeitraum")}>{zeitraum(b)}{b.plaetzeNoetig > 1 ? ` · ${b.plaetzeNoetig} ${tt("Plätze")}` : ""}</td>
+                          <td data-label={tt("Fahrzeug")}>{b.kennzeichen || "—"}</td>
+                          <td data-label={tt("Führerschein")}>{fsGesperrt(b) ? <span className="kf-chip rot">⛔ {tt("fehlt / ungültig")}</span> : <span className="kf-chip gruen">✓</span>}</td>
+                          <td data-label={tt("Status")}>{b.status === "gedeckt" ? <span className="kf-chip gruen">{tt("gedeckt")}</span>
+                            : <span className="kf-chip orange">{b.motive.map((x) => tt(BEDARF_MOTIVE[x])).join(" · ")}</span>}</td>
+                          <td data-label={tt("Vorschlag")}>
+                            {b.status === "offen" && !b.vorschlaege.length && (b.motive.some((x) => x !== "fuehrerschein" && x !== "unbekannt")) && <span className="hint">{tt("Kein freies Fahrzeug im Zeitraum")}</span>}
+                            {b.vorschlaege.map((v) => (
+                              <div key={v.fahrzeugId} data-fahrzeug={v.fahrzeugId}>
+                                <span title={v.gruende.map((g) => tt(g)).join(" · ")}>{v.kennzeichen} <small>({v.gruende.map((g) => tt(g)).join(" · ")})</small></span>{" "}
+                                {!nurLesen && <button type="button" className="btn-ghost sm" disabled={!!busy || fsGesperrt(b)}
+                                  title={fsGesperrt(b) ? tt("Erst den Führerschein eintragen") : undefined}
+                                  onClick={() => zuordnen(b, v)}>{tt("Zuordnen")}</button>}
+                              </div>
+                            ))}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+/** RÉCAPITULATIF DE LA SEMAINE (complément 2 de Proprietaire) : semaine courante (faits) et suivante (besoin anticipé).
+ *  Les € suivent P023-D1 (kfGeldMaske : interrupteur AUS ; AN, l'Einsatzleitung lit « ••• »). */
+function WochenRueckblick({ wochen, bedarf, data, fp, mitarbeiter, drole = "" }) {
+  const lt = useLeitstand({ enabled: true });
+  const geld = kfGeldMaske(drole) ? () => BETRAG_VERDECKT : euro;
+  return wochen.map((m, i) => {
+    const r = wochenRueckblick({ montag: m, bedarf, data, fahrzeuge: fp.fahrzeuge || [], zuordnungen: fp.zuordnungen || [], mitarbeiter,
+      fuehrerscheine: fp.fuehrerscheine || {}, anfragen: (lt && lt.anfragen) || [], kfzKosten: fp.kfzKosten || [] });
+    return (
+      <section className="sec" key={m} data-anker="fzbedarf-rueckblick" data-montag={m}>
+        <div className="sec-h"><span className="sec-t">{tt("KW")} {r.kw} · {tt("ab")} {datum(m)} {i === 1 ? <span className="kf-chip blau">{tt("Vorschau")}</span> : null}</span></div>
+        <div className="sec-b">
+          <div className="kf-lt-betraege">
+            <div className={`kf-lt-b${r.bedarf.offen ? "" : " frei"}`}><span className="lbl" style={{ margin: 0 }}>{tt("Bedarf")}</span><b>{r.bedarf.gedeckt}/{r.bedarf.gesamt} {tt("gedeckt")}{r.bedarf.offen ? ` · ${r.bedarf.offen} ${tt("offen")}` : ""}</b></div>
+            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{String(r.km).replace(".", ",")} km</b></div>}
+            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kraftstoff")}</span><b>{geld(r.kosten.kraftstoff)}</b></div>}
+            {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kfz-Kosten")}</span><b>{euro(r.kosten.kfz)}</b></div>}
+            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Freie Fahrzeuge")}</span><b>{r.frei.length}</b></div>
+          </div>
+          {i === 0 && r.fahrzeugeGenutzt.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-fahrzeuge">{tt("Genutzt")}: {r.fahrzeugeGenutzt.map((f) => `${f.kennzeichen} (${f.fahrten} · ${String(f.km).replace(".", ",")} km)`).join(" · ")}</div>}
+          {r.tuevFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-tuev">⚠ {tt("TÜV")}: {r.tuevFaellig.map((t) => `${t.kennzeichen} ${t.abgelaufen ? tt("abgelaufen") : ""} ${datum(t.tuevBis)}`.replace(/\s+/g, " ")).join(" · ")}</div>}
+          {r.fsFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-fs">⚠ {tt("Führerschein")}: {r.fsFaellig.map((f) => `${f.name} (${tt(f.label)})`).join(" · ")}</div>}
+          {r.frei.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-frei">{tt("Frei")}: {r.frei.map((f) => `${f.kennzeichen} (${f.sitze})`).join(" · ")}</div>}
+        </div>
+      </section>
+    );
+  });
+}

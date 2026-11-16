@@ -336,11 +336,22 @@ describe("D · la chaîne AZK — NEU = Vormonat + Aufbau − Abbau", () => {
     expect(n.azk.neu, "10 − (80 − 23)").toBe(-47);
     expect(n.kontrollen.azkKette).toBe(true);
   });
-  it("D7 · sans contrat réglé : PAS d'AZK inventé, le solde traverse", () => {
-    const sdOhne = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15 } } });
+  it("D7 · sans contrat réglé : PAS d'AZK inventé sans Grundlohn ; avec Grundlohn, la Standard-Referenz", () => {
+    // 31.10.2026 · fix/azk-grundlohn-szenario-rot — attente PÉRIMÉE depuis K1-LOHN-AZK-CSS (a4245ae2c,
+    // dans c7fc95667, GRÜN K4-PRÜFER-24 #43 6539325449) : Auftrag 30.10 (#43 6532799236, « „Kein Vertrag“
+    // rechnet sichtbar mit der Standard-Referenz »), RENDU #43 6533773727. Le silence ne vaut plus que SANS
+    // Grundlohn (comme nachweis.test « sans contrat réglé ») ; avec Grundlohn, Soll = Standard-Referenz
+    // = 8 h (Tagesreferenz, sans règle ÜZ) × 5 jours × 52 ÷ 12 = 173,33 h (azkStandardReferenz).
+    const sdOhne = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: {} });
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdOhne, einsaetze: [nwEinsatz()], azkVormonat: 4 });
     expect(n.azk.ohneVertrag).toBe(true);
-    expect(n.azk.neu).toBe(4);
+    expect(n.azk.neu, "sans Grundlohn : le solde traverse, immobile").toBe(4);
+    const sdGrund = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15 } } });
+    const m = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdGrund, einsaetze: [nwEinsatz()], azkVormonat: 4 });
+    expect(m.azk.ohneVertrag, "avec Grundlohn : Standard-Referenz").toBeFalsy();
+    expect(m.azk).toMatchObject({ soll: 173.33, ist: 7.5, sollQuelle: "standard-referenz" });
+    expect(m.azk.neu, "4 + 7,5 − 173,33").toBe(-161.83);
+    expect(m.kontrollen.azkKette).toBe(true);
   });
   it("D8 · VOLLZEIT : le Krank REMPLIT le Soll (payé, donc compté)", () => {
     const sdVoll = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster", vertrag: "vollzeit_168" }],
@@ -376,7 +387,7 @@ describe("E · Vertragsart & Lohnsteuerklasse (Bloc 12, n°64)", () => {
     expect(zuschlaegeErlaubt({ vertrag: "vollzeit_168" })).toBe(true);
     expect(zuschlaegeErlaubt(null)).toBe(true);
   });
-  // n°282 : le réglage a été supprimé par Wilfrid (Wortlaut 154). Ce scénario
+  // n°282 : le réglage a été supprimé par Proprietaire (Wortlaut 154). Ce scénario
   // vérifie désormais l'unique règle : l'excédent va au compte, toujours.
   it("E5 · l'Überzeit ne se règle plus : l'excédent va au compte, toujours", () => {
     expect(azkMonat({ soll: 80, ist: 95, vormonat: 0 }).aufbau).toBe(15);

@@ -1,0 +1,19 @@
+{
+  "quand": "2026-10-25T08:09:03.408Z",
+  "sujet": "inventaire des Baustellen vues à l'écran",
+  "ecrans": {
+    "postfach": [],
+    "bilanz_mots": {
+      "Musterstadt": 0,
+      "Muster A": 0,
+      "Muster B": 0,
+      "Muster C": 0,
+      "SIM-A": 0,
+      "SIM-B": 0,
+      "SIM-C": 0,
+      "U310": 0,
+      "VT2609": 80
+    },
+    "bilanz_selects": []
+  }
+}

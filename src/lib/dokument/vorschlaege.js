@@ -45,7 +45,16 @@ export const INDIZ = Object.freeze({
 });
 
 const txt = (v) => String(v == null ? "" : v).trim();
-const klein = (v) => txt(v).toLowerCase();
+// l-revue-b (11.11.2026) — LE MÊME PLIAGE QUE LA RECHERCHE, et il compare ici
+// des noms de PERSONNES, de FOURNISSEURS et de FICHIERS : forme composée (un
+// nom venu de macOS/iOS est décomposé — « u » + tréma combinant), minuscules,
+// et « ß » = « ss ». Sans lui, la personne du plan ne se reconnaissait pas dans
+// celle du dépôt, et deux fois le MÊME Beleg n'était pas vu comme un doublon.
+// ÉCRIT À L'IDENTIQUE dans `suche.js` et `veille.js` — ces trois modules de logique
+// pure n'importent rien, et c'est ce qui les rend mesurables ; le banc
+// `l-revue-b-1111/nfd-ss-vorschlaege-veille` compare les trois expressions
+// caractère par caractère et rougit dès que l'une s'écarte.
+const klein = (v) => txt(v).normalize("NFC").toLowerCase().replace(/ß/g, "ss");
 const tagVon = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v).slice(0, 10) : null);
 
 /** Les jours d'une pièce : ceux de sa prestation, sinon le jour de sa
@@ -151,9 +160,14 @@ export function vorschlaegeFuer(eintraege, { kaesten = [], einsaetze = [], perso
   if (!VORSCHLAEGE_AKTIV) return [];
   const gd = gedaechtnis(zeiger);
   const korr = korrekturen(gd);
+  const nurSet = nurWurzeln ? new Set(nurWurzeln) : null;   // l-revue-b : `includes` par fiche était en O(n)
   const liste = (Array.isArray(eintraege) ? eintraege : []).filter((e) => e && !e.geloescht
-    && (!nurWurzeln || nurWurzeln.includes(e.wurzel)));
+    && (!nurSet || nurSet.has(e.wurzel)));
   const kListe = Array.isArray(kaesten) ? kaesten : [];
+  // l-revue-b (11.11.2026) · LENTEUR : l'A-Nummer, son motif et ses jours sont
+  // préparés UNE fois par Kasten (avant : une RegExp compilée par fiche × Kasten).
+  const kFertig = kListe.map((k) => { const anr = txt(k && k.anr).toUpperCase();
+    return anr ? { k, anr, re: anrGrenze(anr), kTage: new Set(Object.values(k.tage || {}).map(tagVon).filter(Boolean)) } : null; }).filter(Boolean);
   const out = new Map();
   const merke = (e, ziel, rolle, indiz) => {
     const zs = zielSchluessel(ziel);
@@ -172,15 +186,13 @@ export function vorschlaegeFuer(eintraege, { kaesten = [], einsaetze = [], perso
     const quelle = `${name}\n${text || ""}`.toUpperCase();
 
     // ① LA CLAUSE 19 : l'A-Nummer du Kasten, sur la pièce, dans ses jours.
-    for (const k of kListe) {
-      const anr = txt(k.anr).toUpperCase();
+    for (const { k, anr, re, kTage } of kFertig) {
       //  BUGS-947/S059-2 — UNE A-NUMMER SE LIT PAR SES BORDS. `includes` est
       //  une sous-chaine : « A12 » se trouvait dans « A123 », et la clause 19
       //  proposait un faux rattachement des que les jours se recoupaient
       //  aussi. Le meme travers que S056-6 dans la recherche.
-      if (!anr || !anrGrenze(anr).test(quelle)) continue;
-      const kTage = Object.values(k.tage || {}).map(tagVon).filter(Boolean);
-      const gemeinsam = tage.filter((t) => kTage.includes(t));
+      if (!quelle.includes(anr) || !re.test(quelle)) continue;
+      const gemeinsam = tage.filter((t) => kTage.has(t));
       if (!gemeinsam.length) continue;
       merke(e, { art: "kasten", id: k.key }, "decktSchichten", { art: INDIZ.KLAUSEL19,
         text: "Gleiche A-Nummer auf dem Dokument, im Einsatzzeitraum des Kastens",
@@ -213,27 +225,37 @@ export function vorschlaegeFuer(eintraege, { kaesten = [], einsaetze = [], perso
   }
 
   // ④ LA PIÈCE QUI RESSEMBLE : elle prête son rattachement, et le dit.
+  // l-revue-b (11.11.2026) · LENTEUR : chaque fiche était comparée à TOUTES les
+  // autres (n² : 4000 fiches → 2,4 s de fil principal bloqué). Seule une pièce
+  // qui porte un Zeiger ouvert et confirmé peut prêter quelque chose : elles
+  // sont rangées UNE fois par nom et par (Lieferant, Betrag, Tag), et chaque
+  // fiche ne regarde que ses semblables. Même résultat, même ordre.
   const alle = (Array.isArray(eintraege) ? eintraege : []).filter(Boolean);
+  const belegSchl = (a) => (a && a.lieferant && Number(a.betragCt) > 0 && tagVon(a.datum)
+    ? `${klein(a.lieferant)}|${Number(a.betragCt)}|${tagVon(a.datum)}` : "");
+  const nachName = new Map(), nachBeleg = new Map();
+  const lege = (m, k, v) => { if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+  alle.forEach((andere, rang) => {
+    const offen = (Array.isArray(andere.zeiger) ? andere.zeiger : [])
+      //  BUGS-947/S059-4 — UN ZEIGER SANS CIBLE TUAIT TOUTE LA PASSE : écarté ici.
+      .filter((x) => x && x.ziel && !x.geschlossenAm && x.bestaetigt === true);
+    if (!offen.length) return;
+    const geber = { andere, rang, offen };
+    lege(nachName, klein(andere.name), geber);
+    lege(nachBeleg, belegSchl(andere.anzeige || {}), geber);
+  });
   for (const e of liste) {
-    const a = e.anzeige || {};
-    for (const andere of alle) {
-      if (!andere || andere.wurzel === e.wurzel) continue;
-      const b = andere.anzeige || {};
-      const gleicherBeleg = a.lieferant && b.lieferant && klein(a.lieferant) === klein(b.lieferant)
-        && Number(a.betragCt) > 0 && Number(a.betragCt) === Number(b.betragCt)
-        && tagVon(a.datum) && tagVon(a.datum) === tagVon(b.datum);
-      const gleicherName = txt(e.name) && klein(e.name) === klein(andere.name);
-      if (!gleicherBeleg && !gleicherName) continue;
-      //  BUGS-947/S059-4 — UN ZEIGER SANS CIBLE TUAIT TOUTE LA PASSE.
-      //  `zielSchluessel(null)` levait un TypeError dans `merke`, et l'etape ④
-      //  emportait avec elle toutes les propositions deja trouvees.
-      //  `gedaechtnis()` ecarte deja ces entrees ; ce chemin ne le faisait pas.
-      for (const z of (Array.isArray(andere.zeiger) ? andere.zeiger : [])
-        .filter((x) => x && x.ziel && !x.geschlossenAm && x.bestaetigt === true)) {
+    const nameSchl = txt(e.name) ? klein(e.name) : "", bSchl = belegSchl(e.anzeige || {});
+    const mitBeleg = new Set(bSchl ? (nachBeleg.get(bSchl) || []) : []);
+    const geber = [...new Set([...mitBeleg, ...(nameSchl ? (nachName.get(nameSchl) || []) : [])])]
+      .filter((g) => g.andere.wurzel !== e.wurzel).sort((x, y) => x.rang - y.rang);
+    for (const g of geber) {
+      const gleicherBeleg = mitBeleg.has(g);
+      for (const z of g.offen) {
         merke(e, z.ziel, z.rolle, { art: INDIZ.AEHNLICHES_STUECK,
           text: gleicherBeleg ? "Ein bereits zugeordnetes Dokument mit gleichem Lieferanten, Betrag und Tag"
             : "Ein bereits zugeordnetes Dokument mit gleichem Dateinamen",
-          werte: { wurzel: andere.wurzel } });
+          werte: { wurzel: g.andere.wurzel } });
       }
     }
   }

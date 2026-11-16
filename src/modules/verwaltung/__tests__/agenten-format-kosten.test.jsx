@@ -2,7 +2,7 @@
 //  04.09.2026, 17 h 30 — BANC DE FORMATAGE · TERRITOIRE « KOSTEN »
 //  (VerwaltungBereich.jsx, section 4).
 //
-//  CE QUE WILFRID A MESURÉ À L'ŒIL : « KOSTEN (7) doit être mieux formaté,
+//  CE QUE PROPRIETAIRE A MESURÉ À L'ŒIL : « KOSTEN (7) doit être mieux formaté,
 //  c'est grossier. »
 //
 //  CE QUE LA LECTURE DU CODE A MESURÉ, avant :
@@ -64,7 +64,7 @@ const POSITIONEN = [
     betrag: 365.25, datum: "2026-04-02", baustelle: "Nordbau", fahrzeugId: "", mitarbeiterId: "",
     verteilungsregel: "direkt" },
 ];
-const SUMME = kostenSumme(POSITIONEN); // 1599,75 €
+const SUMME = kostenSumme(POSITIONEN); // 1.599,75 €
 
 const VERWALTUNG_LEER = {
   dokumentTypen: [], maDokumente: [], schulungen: [], urlaubKonto: {}, maFunktionen: {},
@@ -91,11 +91,11 @@ beforeAll(() => { setActiveLang("de"); });
 
 // ------------------------------------------------------------
 describe("(a) tout chiffre décimal sort en virgule allemande", () => {
-  it("les montants du récap, des lignes et du pied : « 1599,75 € », jamais « 1599.75 »", () => {
+  it("les montants du récap, des lignes et du pied : « 1.599,75 € », jamais « 1599.75 »", () => {
     const html = rendre();
-    expect(euro(SUMME)).toBe("1599,75 €");
-    expect(html).toContain("1599,75 €");
-    expect(html).toContain("1234,50 €");
+    expect(euro(SUMME)).toBe("1.599,75 €");
+    expect(html).toContain("1.599,75 €");
+    expect(html).toContain("1.234,50 €");
     expect(html).toContain("365,25 €");
     // La preuve NÉGATIVE : aucun montant à point décimal n'a fui le formateur.
     expect(html).not.toMatch(/\d+\.\d{2}\s*€/);
@@ -122,14 +122,14 @@ describe("(b) le grand chiffre et sa sous-ligne sont dans DEUX éléments distin
     const html = rendre();
     // Trois enfants, dans cet ordre, à l'intérieur de la même tuile.
     expect(html).toMatch(
-      /<div class="kf-lt-b frei"><span class="lbl">Gesamt<\/span><b class="tnum">1599,75 €<\/b><span class="fns">2 [^<]*<\/span><\/div>/);
+      /<div class="kf-lt-b frei"><span class="lbl">Gesamt<\/span><b class="tnum">1.599,75 €<\/b><span class="fns">2 [^<]*<\/span><\/div>/);
   });
 
   it("tuile de catégorie : le chiffre ne partage JAMAIS sa ligne avec sa part", () => {
     const html = rendre();
-    expect(html).toMatch(/<b class="tnum">1234,50 €<\/b><span class="fns">77,2 %/);
+    expect(html).toMatch(/<b class="tnum">1\.234,50 €<\/b><span class="fns">77,2 %/);
     // et le grand chiffre n'est pas collé au pourcentage dans un seul nœud
-    expect(html).not.toMatch(/1234,50 € *· *77,2 %/);
+    expect(html).not.toMatch(/1\.234,50 € *· *77,2 %/);
   });
 
   it("le nombre d'entrées est une sous-ligne `.fns`, pas un morceau du grand chiffre", () => {
@@ -155,7 +155,7 @@ describe("(c) les classes de la maison — aucune invention là où une famille 
     // 05.09.2026, ronde premium (territoire « verwaltung & documents ») — la
     // règle de FORME que ce banc porte est INCHANGÉE : le cadre à défilement
     // existe toujours, la table porte toujours `.tbl`. S'y ajoute ce que
-    // Wilfrid a demandé le 05.09 pour TOUT tableau de l'app — la forme CARTE
+    // Proprietaire a demandé le 05.09 pour TOUT tableau de l'app — la forme CARTE
     // sous 620 px (`ts-karten` + `tbl-karten`, une étiquette `data-lbl` par
     // cellule) : six colonnes dont deux montants ne tenaient pas dans 360 px.
     // Le banc exige donc les trois classes ensemble, plutôt que de laisser
@@ -228,7 +228,7 @@ describe("(e) la structure des lignes — chip à gauche, texte qui replie, vale
     // `data-lbl` : c'est elle qui NOMME la valeur quand la ligne devient une
     // carte sous 620 px. Le chip et le montant `.r .b .tnum` n'ont pas bougé.
     expect(html).toMatch(/<td data-lbl="Kategorie"><span class="kf-chip grau">Steuern &amp; Versicherung \(Kfz\)<\/span><\/td>/);
-    expect(html).toMatch(/<td class="r b tnum" data-lbl="Betrag">1234,50 €<\/td>/);
+    expect(html).toMatch(/<td class="r b tnum" data-lbl="Betrag">1\.234,50 €<\/td>/);
   });
 
   it("la colonne Zuordnung replie au lieu de déborder (`.kos-zuord`)", () => {
@@ -244,13 +244,13 @@ describe("(e) la structure des lignes — chip à gauche, texte qui replie, vale
   it("la table a un PIED qui porte le total, en gras (`.b`) et aligné à droite", () => {
     const html = rendre();
     expect(html).toContain('<tr class="kos-sum">');
-    expect(html).toMatch(/<tr class="kos-sum">.*<td class="r b tnum">1599,75 €<\/td>/s);
+    expect(html).toMatch(/<tr class="kos-sum">.*<td class="r b tnum">1\.599,75 €<\/td>/s);
     // et le total du pied est CELUI du récap — un seul fait, deux lectures.
-    expect((html.match(/1599,75 €/g) || []).length).toBe(2);
+    expect((html.match(/1\.599,75 €/g) || []).length).toBe(2);
   });
 
   // ------------------------------------------------------------
-  //  06.09.2026 · ORDRE DE WILFRID (03 h 35) — « le tableau des Kosten, les
+  //  06.09.2026 · ORDRE DE PROPRIETAIRE (03 h 35) — « le tableau des Kosten, les
   //  textes sont trop grossiers ». Deux mesures de plus sur CE tableau, qui
   //  ne relâchent rien de ce qui précède.
   // ------------------------------------------------------------
@@ -322,7 +322,12 @@ describe("le formatage n'a RIEN changé au métier", () => {
     setActiveLang("fr");
     const fr = rendre();
     expect(fr).not.toContain("Noch keine Kostenpositionen.");
-    expect(fr, "les montants, eux, restent en virgule allemande (maison Josan)").toContain("1599,75 €");
+    expect(fr, "les montants, eux, restent en virgule allemande (maison Josan)").toContain("1.599,75 €");
     setActiveLang("de");
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

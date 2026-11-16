@@ -1,5 +1,5 @@
 import { activeLocale } from "../i18n.js";
-import { BERLIN_TZ } from "./dates.js";
+import { BERLIN_TZ, datumsFormat } from "./dates.js";
 
 export function emLow(e){return String(e||"").trim().toLowerCase();}
 // 02.09.2026, agents — « L'horodatage de la trace perd son année et son
@@ -13,11 +13,11 @@ export function emLow(e){return String(e||"").trim().toLowerCase();}
 export function tsLabel(ts){const d=new Date(ts);
   if(ts==null||ts===""||isNaN(d.getTime()))return "";
   const opt={timeZone:BERLIN_TZ,hour:"2-digit",minute:"2-digit"};
-  const tag=(x)=>x.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"});
-  const time=d.toLocaleTimeString(activeLocale(),opt);
+  const tag=(x)=>datumsFormat("de-DE","berlinDatum",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}).format(x);   // R3.3 P5b : formateur gardé (dates.js `datumsFormat`)
+  const time=datumsFormat(activeLocale(),"tsLabelZeit",opt).format(d);
   return tag(d)===tag(new Date())?time:tag(d)+" "+time;}
 // ---------- Helpers ----------
-export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
+const CLEAN_PUFFER=new Map(),PUFFER_MAX=50000,PUFFER_LAENGE=256;const gepuffert=(m,x,f)=>{if(typeof x!=="string"||x.length>PUFFER_LAENGE)return f(x);let r=m.get(x);if(r===undefined){r=f(x);if(m.size>=PUFFER_MAX)m.clear();m.set(x,r);}return r;};const cleanRoh=(x)=>String(x??"").replace(/\s+/g," ").trim();export const clean=(x)=>gepuffert(CLEAN_PUFFER,x,cleanRoh);   // R3.3 P5b : profil Staging (CPU×4) — `clean` 1,6 à 2,9 s de temps propre par vue, appelé en boucle sur les mêmes noms ; même résultat, mis en mémoire (chaînes courtes, borné)
 // ============================================================
 //  12.10.2026 · n°482 — DEUX DÉCIMALES, UNE SEULE FOIS.
 //
@@ -39,7 +39,7 @@ export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 /** Deux décimales, à l'arrondi du demi vers le haut. Le seul endroit de la
  *  maison où ce calcul est écrit. Pour un euro de ligne de paie, passer par
  *  `geldLinie` (lib/lohn.js), qui porte le sens métier. */
-export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;   // BLANC-O4-PAIE-04, tranche par Wilfrid (sa regle du 21 h 12, §0 bis 21 h 57) : la regle ECRITE juste au-dessus (« le demi vers le haut ») n etait pas appliquee. 14,03 EUR/h x 330 min = 77,165 EUR rendait 77,16 — le binaire place 77.16499999999999, donc x100 = 7716.499999999999 et Math.round descend. toPrecision(15) nettoie ce bruit AVANT d arrondir : la technique de prozentSatz (lib/lohn.js:142). Mesure : 10 887 couples taux x minutes sur 1 440 720 gagnaient le centime qui leur revenait. Chiffres et rayon : fix/ORDRE-PAIE-4-PAIE-AU-CENTIME.md §7
+export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;   // BLANC-O4-PAIE-04, tranche par Proprietaire (sa regle du 21 h 12, §0 bis 21 h 57) : la regle ECRITE juste au-dessus (« le demi vers le haut ») n etait pas appliquee. 14,03 EUR/h x 330 min = 77,165 EUR rendait 77,16 — le binaire place 77.16499999999999, donc x100 = 7716.499999999999 et Math.round descend. toPrecision(15) nettoie ce bruit AVANT d arrondir : la technique de prozentSatz (lib/lohn.js:142). Mesure : 10 887 couples taux x minutes sur 1 440 720 gagnaient le centime qui leur revenait. Chiffres et rayon : fix/ORDRE-PAIE-4-PAIE-AU-CENTIME.md §7
 // ============================================================
 //  21.08 · DÉFAUT n°319 — DEUX AUTORITÉS DISAIENT SI UN NOM EST LE MÊME HOMME.
 //
@@ -86,7 +86,7 @@ export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;
 // ============================================================
 // ------------------------------------------------------------
 //  n°345 — LA CASSE NE DISTINGUE PLUS DEUX HOMMES (Wortlaut 169,
-//  décision de Wilfrid du 26.08 : « Hans Müller » et « hans müller »
+//  décision de Proprietaire du 26.08 : « Hans Müller » et « hans müller »
 //  sont le MÊME homme, partout).
 //
 //  Sonde de production du 29.08, AVANT d'écrire : ZÉRO paire réelle ne
@@ -98,7 +98,8 @@ export const rund2=(x)=>Math.round(Number((((+x||0)*100)).toPrecision(15)))/100;
 //  persistées state:conf / state:conf2 / state:wa) — les deux visages
 //  et les clés suivent d'un seul geste. Les clés DÉJÀ écrites en casse
 //  d'origine sont rattrapées par `schluesselKarteNormalisieren` au
-//  chargement, une fois, avec ré-écriture tracée.
+//  chargement, EN MÉMOIRE (R3.4 : plus de ré-écriture au chargement) ;
+//  la clé normalisée part au magasin avec le prochain geste.
 // ------------------------------------------------------------
 export const namensSchluessel=(x)=>clean(x).toLowerCase();
 export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);
@@ -149,7 +150,16 @@ export const schluesselKarteNormalisieren=(karte)=>{
   return geaendert?neu:karte;
 };
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
-export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
+// 04.11.2026 · AUD-D17-301 / AUD-D10-305b — LE FORMAT ALLEMAND, PARTOUT : « 42.930,00 € » et non
+// « 42930,00 € » (Fuhrpark Kosten gesamt, Material LAGERWERT, Lohn Summe à côté de sa KPI groupée).
+// Même arrondi `toFixed`, même signe, même « 0,00 € » pour l'illisible ; seuls les entiers se
+// groupent par trois. UNE fabrique : `euroTausend` (lot Lohn, AUD-D16-G5-004) devient son alias.
+// Jamais pour un CSV/DATEV : ceux-là écrivent `toFixed(2)` nu (lib/export/datev.js, lohn/logic.js).
+export const euro=(n)=>`${rund2(n).toFixed(2).replace(".",",").replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."))} €`;
+// 04.11.2026 · AUD-D16-G5-004 — « 2.556,80 € » à la KPI, « 2556,80 € » à la ligne Summe : le lot Lohn
+// avait posé `euroTausend` à côté d'`euro`. Depuis AUD-D17-301, `euro` groupe lui-même : ALIAS gardé
+// pour les écrans Lohn qui l'importent, une seule fabrique.
+export const euroTausend=(n)=>euro(n);
 // ============================================================
 //  20.08 · DÉFAUT n°286 — LE MODULE LN ARRONDISSAIT L'EURO À L'ENTIER.
 //
@@ -217,15 +227,20 @@ export const prozent=(n)=>{
 //  Abweichung négative se lit « -12,5 h ») ; ceux qui veulent un « + »
 //  devant un dépassement le posent chez eux, c'est un choix d'écran.
 // ============================================================
-export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(".",",")} h`;
+// 04.11.2026 · AUD-D18-001 — UN NOM DE FICHIER TRANSLITTÈRE avant de nettoyer : « Qualitaetsmanagement »,
+// « Hans-Mueller », jamais « Qualit-tsmanagement ». Une règle pour toutes les fabriques de noms
+// (dokumentation/logic.js dateiTeil, lib/export/brand.js, verlauf/csv.js).
+const DATEI_UMLAUT={ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"};
+export const dateiSicher=(s)=>String(s==null?"":s).replace(/[äöüÄÖÜß]/g,(c)=>DATEI_UMLAUT[c]).replace(/[^\w.-]+/g,"-");
+export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(/^-(0\.0)$/,"$1").replace(".",",")} h`;   // audit 11.11 (mod-lib K2) : jamais « -0,0 h »
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
-export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
+export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":").padStart(5,"0"),m[2].replace(".",":").padStart(5,"0")]:[null,null];}export const uhrzeitGueltig=(u)=>{const t=splitUhrzeit(u).map((x)=>{const m=x&&/^(\d{1,2}):(\d{2})$/.exec(x);return m&&+m[2]<=59&&(+m[1])*60+(+m[2])<=1440?(+m[1])*60+(+m[2]):null;});return t[0]!=null&&t[1]!=null&&t[0]!==t[1]&&!(t[0]===1440&&t[1]===0);};   // audit 11.11 (mod-lib P091-4) : UNE question « cette Uhrzeit est-elle une vraie plage ? » — heures ≤ 24:00, minutes ≤ 59, durée non nulle (ce que la paie compte)   // revue 11.11 (durchfuehrung H2) : « 7:00-15:00 » rend « 07:00 »
 // S065-4 / S064-6 — `fmtH(-30)` rendait « -1:-30 » : `Math.floor` descend sur
 // un negatif et `%` garde le signe du dividende. Le signe se lit AVANT le
 // calcul et se pose une fois, comme `fmtCountdown` le fait depuis le 02.09.
 export const fmtH=(min)=>{const n=min||0,s=n<0?"-":"",a=Math.abs(n);
   return `${s}${Math.floor(a/60)}:${String(a%60).padStart(2,"0")}`;};
-export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>[...w][0]).slice(0,2).join("").toUpperCase();   // audit 11.11 (mod-lib K1) : un émoji en tête de mot reste entier (jamais une demi-paire « � »)
 export function normTel(t){let s=String(t||"").replace(/[^0-9]/g,"");if(!s)return"";
   if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);
   // S064-7 — LE ZERO INTERURBAIN SURVIVAIT A L'INDICATIF. La forme que les
@@ -294,7 +309,7 @@ export function landesVorwahl(d){
 //  pas chez eux). `normTel` est idempotent : normaliser deux fois ne coûte
 //  rien à ceux qui le faisaient déjà.
 //
-//  12.10.2026 — LE RACCOURCI wa.me CASSAIT LES ÉMOTICÔNES. Wilfrid : « même
+//  12.10.2026 — LE RACCOURCI wa.me CASSAIT LES ÉMOTICÔNES. Proprietaire : « même
 //  le texte quand on l'envoie n'a pas d'émoticône ». Mesuré (Edge, numéro
 //  factice, texte « 🕒 Test ») : wa.me redirige vers api.whatsapp.com/send et,
 //  dans la redirection, tout caractère sur quatre octets (les émoticônes)
@@ -304,7 +319,7 @@ export function landesVorwahl(d){
 // ============================================================
 export function waLink(tel,msg){const d=normTel(tel);const t=encodeURIComponent(msg);
   return d?`https://api.whatsapp.com/send?phone=${d}&text=${t}`:`https://api.whatsapp.com/send?text=${t}`;}
-export function slug(s){return clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+export function slug(s){return gepuffert(SLUG_PUFFER,s,slugRoh);}const SLUG_PUFFER=new Map(),slugRoh=(s)=>clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");   // R3.4 perf : le Wochenplan (bedarfsprognose → scheineFuer) le rappelle par personne × fonction × jour ; même résultat, mis en mémoire comme `clean`
 export const uid=()=>Math.random().toString(36).slice(2,9);
 // 02.09.2026, agents — « Le décompte de la prochaine Schicht compte à rebours
 // dans le mauvais sens : "in -30 Min" ». L'entrée négative est produite par la
@@ -373,10 +388,15 @@ export function zahlAusDe(roh) {
   if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
   let t = String(roh).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
   if (!t) return null;
-  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  if (t.includes(",") && t.includes(".") && !/^-?\d{1,3}(\.\d{3})+,\d+$/.test(t)) return null; if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");   // audit 11.11 (mod-lib G3) : « 1,234.56 » (anglais) et « 1.2.3,4 » ne sont pas des nombres allemands → null, jamais deviné
   // Que des points, et tous en groupes de trois : des milliers (« 1.150 »).
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");   // audit 11.11 (mod-lib G4) : « 0.500 » reste un demi (un groupe de milliers ne commence pas par 0 — règle de deZahl)
   if (!/^-?\d*\.?\d+$/.test(t)) return null;
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
 }
+
+/** R34 (27.10.2026) — « 1 Schicht », « 2 Schichten » : une quantité et son
+ *  nom, au singulier pour UN. Les messages et les livres écrivaient
+ *  « 1 Schichten », « 1 Tage ». */
+export const anzahlText = (n, einzahl, mehrzahl) => `${n} ${Number(n) === 1 ? einzahl : mehrzahl}`;

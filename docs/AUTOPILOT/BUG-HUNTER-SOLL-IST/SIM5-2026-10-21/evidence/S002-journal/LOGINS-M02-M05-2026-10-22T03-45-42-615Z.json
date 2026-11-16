@@ -1,0 +1,42 @@
+[
+  {
+    "konto": "p-sim5-m02",
+    "connexion": {
+      "ok": true,
+      "haus": true,
+      "profilwahl": false,
+      "versuche": 5
+    },
+    "texte_maison": "GUTEN MORGEN Benoit Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 BM Heute Plan Stunden Chat Material Anträge Profil DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🪞 Zwilling nicht gemessen 🔭 Vorschau 0 💬 Assiste"
+  },
+  {
+    "konto": "p-sim5-m03",
+    "connexion": {
+      "ok": true,
+      "haus": true,
+      "profilwahl": false,
+      "versuche": 3
+    },
+    "texte_maison": "GUTEN MORGEN Cem Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 CM Heute Plan Stunden Chat Material Anträge Profil DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🪞 Zwilling nicht gemessen 🔭 Vorschau 0 💬 Assistent"
+  },
+  {
+    "konto": "p-sim5-m04",
+    "connexion": {
+      "ok": true,
+      "haus": true,
+      "profilwahl": false,
+      "versuche": 4
+    },
+    "texte_maison": "GUTEN MORGEN Daria Muster Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 DM Heute Plan Stunden Chat Material 1 Anträge Profil DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🪞 Zwilling nicht gemessen 🔭 Vorschau 0 💬 Assist"
+  },
+  {
+    "konto": "p-sim5-m05",
+    "connexion": {
+      "ok": true,
+      "haus": true,
+      "profilwahl": false,
+      "versuche": 3
+    },
+    "texte_maison": "GUTEN MORGEN Elena Beispiel Josan-Bahnbetrieb 🎓 🇩🇪 DE ▾ 🔎 EB Heute Plan Stunden Chat Material Anträge Profil DEINE LAGE HEUTE Nichts offen NÄCHSTE 7 TAGE Nichts offen NÄCHSTE 30 TAGE Nichts offen 🪞 Zwilling nicht gemessen 🔭 Vorschau 0 💬 Assist"
+  }
+]

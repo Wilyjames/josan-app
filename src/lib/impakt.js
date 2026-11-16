@@ -17,6 +17,7 @@
 //  « nicht verfügbar du … au … ».
 // ============================================================
 import { clean } from "../lib/format.js";
+import { istStorniert } from "./istStorniert.js";   // l-revue-b n°47 : « annulée » se lit plié, à un seul endroit
 
 const norm = (s) => clean(s).toLowerCase();
 const tag = (d) => String(d || "").slice(0, 10);
@@ -52,7 +53,7 @@ export function abwesenheitsImpakt({ abwesenheit, einsaetze = [],
 
   // ---- les Schichten : le cœur, et ce qui déclenche tout le reste ----
   const schichten = (einsaetze || []).filter((e) => e && norm(e.name) === n
-    && imZeitraum(e.datum) && clean(e.status) !== "Storniert");
+    && imZeitraum(e.datum) && !istStorniert(e.status));   // l-revue-b n°47 : plié comme la paie le lit (« storniert » comptait)
   if (schichten.length) {
     betroffen.push({ bereich: "einsatzplanung", anzahl: schichten.length,
       text: `${schichten.length} Schicht(en)`,

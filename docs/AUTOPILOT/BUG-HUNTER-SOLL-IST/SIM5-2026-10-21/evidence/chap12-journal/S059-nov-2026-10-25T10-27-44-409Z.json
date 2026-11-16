@@ -1,0 +1,42 @@
+{
+  "quand": "2026-10-25T10:23:19.385Z",
+  "von": "2026-11-01",
+  "bis": "2026-11-15",
+  "carte_texte_avant": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\nWER\tBETT\tVON\tBIS\t\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nBenoit Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen",
+  "baustelle_choisie": "( FSG ) Mannheim Bf",
+  "toast_lien_cree": null,
+  "n02_zero_belegt_apres_lien": true,
+  "carte_texte_apres_lien": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\nWER\tBETT\tVON\tBIS\t\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nBenoit Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen",
+  "einquartierements": [
+    {
+      "compte": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "toast": "Zuordnung angelegt ✓",
+      "carte_texte_apres": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\nWER\tBETT\tVON\tBIS\t\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nBenoit Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME (FREI ODER AUS DER LISTE)\nVON\nSo., 01.11.2026\n📅\nBIS\nSo., 15.11.2026\n📅\nBETT (OPTIONAL)\n— kein bestimmtes Bett —\n▾\nAbbrechen\nEinquartieren"
+    },
+    {
+      "compte": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "toast": null,
+      "carte_texte_apres": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\nWER\tBETT\tVON\tBIS\t\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nBenoit Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME (FREI ODER AUS DER LISTE)\nVON\nSo., 01.11.2026\n📅\nBIS\nSo., 15.11.2026\n📅\nBETT (OPTIONAL)\n— kein bestimmtes Bett —\n▾\nAbbrechen\nEinquartieren"
+    },
+    {
+      "compte": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "toast": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum",
+      "carte_texte_apres": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\nWER\tBETT\tVON\tBIS\t\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nBenoit Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen"
+    },
+    {
+      "compte": "p-sim5-m04",
+      "nom": "Daria Muster",
+      "toast": null,
+      "carte_texte_apres": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\nWER\tBETT\tVON\tBIS\t\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nBenoit Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME (FREI ODER AUS DER LISTE)\nVON\nSo., 01.11.2026\n📅\nBIS\nSo., 15.11.2026\n📅\nBETT (OPTIONAL)\n— kein bestimmtes Bett —\n▾\nAbbrechen\nEinquartieren"
+    },
+    {
+      "compte": "p-sim5-m05",
+      "nom": "Elena Beispiel",
+      "erreur": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"unterkunft.haeuser.karte\"]').filter({ hasText: 'T15 SIM5 25.10 — Logement d\\'exercice' }).first().locator('[data-anker=\"unterkunft.haeuser.belegen.speichern\"]')\u001b[22m\n"
+    }
+  ],
+  "carte_texte_final": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\nWER\tBETT\tVON\tBIS\t\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nBenoit Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nAlice Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nBenoit Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\nCem Muster\t—\t\nSo., 01.11.2026\n📅\n\t\nSo., 15.11.2026\n📅\n\t↺ Auszug zurücknehmen\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen"
+}

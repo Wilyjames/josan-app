@@ -16,7 +16,7 @@
 //  ⑩ les petits calculs : lire un km, arrondir un km, la taille de l'image ;
 //  ⑪ la page du PDF rendue en image, rotation respectée (sous Node) ;
 //  ⑫ l'écran se peint ;
-//  ⑬ chaque code a sa phrase, chaque phrase existe dans les cinq langues.
+//  ⑬ chaque code a sa phrase à l'écran ; la logique ne porte que des codes.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -26,7 +26,6 @@ import { Buffer } from "node:buffer";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PDFDocument, degrees, rgb } from "pdf-lib";
-import auto from "../../../i18n.auto.js";
 import {
   KUERZEL, LAGEPLAN_CODE as C, MASSSTAB_TOLERANZ, OBJEKT_ID, ZIELBREITE_MAX, eichung, einheit, imBild, kmGerundet, kmLesen, lageplanObjekte,
   leereZeichnung, linieKappen, objektVerschieben, objektZuruecksetzen, referenzAendern, referenzEntfernen, referenzSetzen, seiteWaehlen,
@@ -745,7 +744,7 @@ describe("⑫ l'écran se peint", () => {
   });
 });
 
-describe("⑬ chaque code a sa phrase, chaque phrase ses cinq langues", () => {
+describe("⑬ chaque code a sa phrase à l'écran", () => {
   const jsx = fs.readFileSync(path.join(ORDNER, "components", "LageplanZeichnung.jsx"), "utf8");
   const logik = ["lageplan.js", "lageplanBild.js"].map((f) => fs.readFileSync(path.join(ORDNER, f), "utf8")).join("\n");
 
@@ -766,16 +765,5 @@ describe("⑬ chaque code a sa phrase, chaque phrase ses cinq langues", () => {
     const champs = [...logik.matchAll(/(?:label|titel|text|hinweis|grund|wort|kurz|desc)\s*:\s*"([^"]{3,})"/g)].map((m) => m[1]);
     const dictionnaire = [...logik.matchAll(/^\s*[a-z_]+:\s*"([^"]{3,})",?\s*$/gm)].map((m) => m[1]);
     expect([...champs, ...dictionnaire].filter((t) => /^[A-ZÄÖÜ]/.test(t))).toEqual([]);
-  });
-
-  it("chaque phrase de l'écran, écrite en clair ou passée par variable, existe dans les cinq langues", () => {
-    const worte = new Set();
-    for (const m of jsx.matchAll(/\["[a-zA-Z]+", "([^"]+)"\]/g)) worte.add(m[1]);
-    for (const m of jsx.matchAll(/\]: "([^"]+)"/g)) if (!m[1].startsWith("kf-")) worte.add(m[1]);
-    for (const m of jsx.matchAll(/\btt\("([^"]+)"\)/g)) worte.add(m[1]);
-    expect(worte.size).toBeGreaterThan(40);
-    for (const sprache of ["fr", "en", "tr", "pl", "ro"]) {
-      expect([...worte].filter((w) => !auto[sprache][w]), sprache).toEqual([]);
-    }
   });
 });

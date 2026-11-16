@@ -48,7 +48,7 @@
 //  devenues des tests SAINS. Puis 42 agents, un par banc : 146 preuves
 //  reparees, 39 saines, 13 laissees, 31 questions. Puis, ce matin, 15
 //  agents d'IMPLEMENTATION posant les 31 regles tranchees en bloc par
-//  Wilfrid — territoires DISJOINTS, 111 points, et quatre migrations. Ce
+//  Proprietaire — territoires DISJOINTS, 111 points, et quatre migrations. Ce
 //  dernier geste est le PLUS DUR pour cette garde : quinze agents ecrivant
 //  en meme temps sous src/ pendant qu'une Porte lit, c'est le cas (1) du
 //  28.08 multiplie par quinze. Rien n'est desserre pour autant — la
@@ -442,7 +442,13 @@ const PFEIL_ZEILE = new RegExp("^\\s*(?:❯|>)\\s+" + DATEI + "\\s+\\([^)]*\\d+ 
  *  fait sur le fichier, pas une ressemblance sur un message. Rend `null`
  *  quand on ne PEUT PAS savoir (banc illisible, chemin hors du depot) :
  *  ne pas savoir se DIT, l'appelant l'ecrit au rapport. (03.09, n437) */
-const PROZESS = /\b(?:spawnSync|execSync|execFileSync|spawn|exec)\s*\(|child_process|powershell(?:\.exe)?\b|taskkill/i;
+//  06.11.2026 (lot rouges-toleres, n436 rouge à 114/657) : la signature
+//  lisait `db.exec(` (PGlite) et `re.exec(` (RegExp) comme un lancement de
+//  processus — 93 des 114 bancs « à processus » n'en lançaient aucun. Un
+//  APPEL DE MÉTHODE (précédé d'un point) n'est pas `exec` de child_process :
+//  celui-là s'importe, et `child_process` reste dans la signature. Le seuil
+//  du banc (0,17) n'a pas bougé ; c'est la lecture qui était trop large.
+const PROZESS = /(?<![.\w$])(?:spawnSync|execSync|execFileSync|spawn|exec)\s*\(|child_process|powershell(?:\.exe)?\b|taskkill/i;
 export function startetProzess(repo, datei) {
   // Un chemin qui sort du depot ne se lit pas : la sortie de vitest est du
   // TEXTE, et un texte n'a pas le droit de designer un fichier ailleurs.

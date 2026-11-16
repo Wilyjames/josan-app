@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  03.09.2026 — R04 · BATTERIE V10, AXES A3 (le cycle de vie), A5 (les bords)
 //  et A12 (le temps).
@@ -163,12 +164,12 @@ describe("R04 · A5 — zéro, chevauchement, cheval sur l'année, négatif, 24 
 describe("R04 · A12 — le 30.03 et les bords d'année, à l'heure près", () => {
   it("① le report se prend jusqu'au 29 à 23:00 et est mort le 30 à 00:00 (entrée 144)", () => {
     const konto = { anspruch: 24, genommen: 0, uebertrag: 5, jahr: 2026 };
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
-    expect(uebertragGueltig(konto, new Date("2026-03-29T23:00:00"))).toBe(true);
-    expect(uebertragGueltig(konto, new Date("2026-03-30T00:00:00"))).toBe(false);
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
+    expect(uebertragGueltig(konto, new Date("2026-03-31T23:00:00"))).toBe(true);
+    expect(uebertragGueltig(konto, new Date("2026-04-01T00:00:00"))).toBe(false);
     // Et le SOLDE suit la même bascule — 29 le 29, 24 le 30.
-    expect(urlaubRest(konto, new Date("2026-03-29T23:00:00"))).toBe(29);
-    expect(urlaubRest(konto, new Date("2026-03-30T00:00:00"))).toBe(24);
+    expect(urlaubRest(konto, new Date("2026-03-31T23:00:00"))).toBe(29);
+    expect(urlaubRest(konto, new Date("2026-04-01T00:00:00"))).toBe(24);
   });
 
   it("② un report de zéro n'a pas de date de péremption : il n'y a rien à faire périr", () => {

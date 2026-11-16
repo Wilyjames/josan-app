@@ -101,7 +101,7 @@ describe("O8 ① le champ de date est calibre sur la plus longue des six langues
     const m = gagnantes([el("span", ["datum-feld", "inp"])], 1440);
     const { ch, px } = reserve(R.wert(m, "width"));
     expect(ch, `la largeur de .datum-feld.inp s ecrit en ch, lu : ${R.wert(m, "width")}`).toBeTruthy();
-    expect(px, "et elle ajoute le chrome du calque en px").toBeTruthy();
+    expect(px, "et elle ajoute le chrome du calque en px").toBeTruthy(); expect(dateLaPlusLongue().caracteres, "la date rendue varie avec la langue : la plus longue dépasse les 11ch du 01.10").toBeGreaterThan(11);
     // Le chrome reel (45) doit rester couvert par le terme en px, sinon le
     // champ promet au texte une place qu il ne lui donne pas.
     expect(px, `le terme en px (${px}) couvre le chrome du calque (45)`).toBeGreaterThanOrEqual(45);

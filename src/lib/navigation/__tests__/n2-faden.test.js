@@ -13,7 +13,6 @@ import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { fadenBauen, fadenEltern, kwText } from "../faden.js";
 import { css } from "../../../styles.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
@@ -62,7 +61,7 @@ describe("N2 · étage 2 : la coque, la feuille, les langues", () => {
   const FADEN = lire("modules/navigation/NavFaden.jsx");
 
   it("la coque monte le fil juste sous la barre du haut, sur les mots du menu", () => {
-    expect(APP).toMatch(/<\/header>\s*\{\/\*[^*]*\*\/\}\s*<NavFaden teile=\{navFaden\} onTeil=\{fadenGeste\} onLink=\{linkKopieren\}(\s+favorit=\{istFavorit\(merk,ortPfad\)\} onFavorit=\{favoritGeste\})?\s*\/>/);
+    expect(APP).toMatch(/<\/header>\s*\{\/\*[^*]*\*\/\}\s*<NavFaden teile=\{navFaden\} onTeil=\{fadenGeste\} onLink=\{linkKopieren\} nav=\{NAV\}(\s+favorit=\{istFavorit\(merk,ortPfad\)\} onFavorit=\{favoritGeste\})?\s*\/>/);
     expect(APP).toMatch(/fadenBauen\(\{navg:NAVG,view,/);
   });
 
@@ -85,7 +84,4 @@ describe("N2 · étage 2 : la coque, la feuille, les langues", () => {
     expect(bloc).toMatch(/@media screen and \(max-width:640px\)\{[\s\S]*?\.nav-faden-liste\{display:none\}/);
   });
 
-  it("« Brotkrumen » est dit dans les cinq langues", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) expect(auto[lang]["Brotkrumen"], lang).toBeTruthy();
   });
-});

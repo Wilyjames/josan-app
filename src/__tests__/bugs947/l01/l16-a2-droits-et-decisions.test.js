@@ -9,9 +9,9 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { statusWirkung } from "../../../lib/lohn.js";
 import { istAdmin, DROLE_ORDER } from "../../../lib/roles.js";
+import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = fs.readFileSync(
-  new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 describe("A.2/LL4183-4186 — une Ist refusee ne repasse plus en « bestätigt » toute seule", () => {
   const l = (APP.match(/^.*const vorherIst=ist\[e\.id\];.*$/m) || [""])[0];
@@ -60,7 +60,11 @@ describe("A.2/LL4183-4186 — une Ist refusee ne repasse plus en « bestätigt �
     const iToast = corps.search(/toast\(st==="ok"\?/);
     expect(iToast, "le mot de la fin ne lit plus le verdict").toBeGreaterThan(-1);
     expect(iToast, "il parle avant que le verdict existe").toBeGreaterThan(corps.indexOf("const st="));
-    expect(corps).toContain("automatisch bestätigt");
+    // 04.11.2026 · AUD-D07-G2-005 (R3.3 · F5) : le salarié ne s'auto-confirme
+    // plus sous la tolérance ; « ok » ne reste que sur une case déjà libérée
+    // par la Dispo et non modifiée — le mot le dit, sans « automatisch ».
+    expect(corps).not.toContain("automatisch bestätigt");
+    expect(corps).toContain("bereits bestätigt");
     expect(corps).toContain("Einsatzleitung prüft");
     expect(corps).not.toMatch(/toast\(Math\.abs\(istN-e\.net\)/);
   });

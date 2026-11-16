@@ -105,7 +105,7 @@ try {
   rapport.anmeldung = { menuBereit: true };
 
   const onglets = [
-    ["dokumente", "Dokumente & Scheine", "r07-A-register-dokumenttypen.jpeg"],
+    ["dokumente", "Dokumente & Befähigungen", "r07-A-register-dokumenttypen.jpeg"],
     ["schulungen", "Schulungen", "r07-B-schulungen.jpeg"],
     ["psakleidung", "PSA & Kleidung", "r07-C-psa-kleidung.jpeg"],
     ["medizinisch", "Medizin. Unterlagen", "r07-D-medizinisch.jpeg"],

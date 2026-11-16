@@ -15,9 +15,11 @@ import { tt, activeLocale } from "../../../i18n.js";
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const label = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || ""}`.trim();
 
-export default function GanzeWocheLeiste({ anzahl, neue = [], gedecktAm, onAlle, busy }) {
+export default function GanzeWocheLeiste({ anzahl, neue = [], gedecktAm, onAlle, busy, sammeln = true }) {
   const neu = neue.length;
-  const sammel = anzahl >= 2;
+  // 03.11. DESIGN PLAN : im Plan des Mitarbeiters trägt « Deine Woche » die Sammel-Geste (dieselbe
+  // wocheOk) — `sammeln={false}` lässt hier nur den §3.4-Hinweis (« kam NACH deiner Bestätigung »).
+  const sammel = sammeln && anzahl >= 2;
   if (!sammel && !neu) return null;
   return (
     <div className="bst-woche no-print">

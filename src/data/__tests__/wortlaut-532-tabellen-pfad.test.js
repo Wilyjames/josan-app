@@ -29,6 +29,7 @@ vi.mock("../../supabase.js", () => ({
 
 import { planungRepository, FLAG_KEY, PLAN_TABELLEN_REFUS } from "../repositories/planung.js";
 import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
+import { _abgleichFuerBank } from "../quellenRegister.js";   // R3.4 : le rapprochement à la lecture est COUPÉ en production ; ce banc garde la fonction elle-même sous son interrupteur
 import { ohneStand } from "../../lib/planStand.js";
 
 const TAG = "12.10-18.10.26";
@@ -57,6 +58,11 @@ const kvWoche = () => {
   const roh = store["plan:week:" + TAG];
   return roh ? unpackWeek(JSON.parse(roh)) : null;
 };
+
+// R3.4 : ces cas jouent `tabellenAbgleichen` lui-même — interrupteur de banc allumé ;
+// le défaut de production (coupé) est tenu par src/data/__tests__/r34-plan-ohne-read-repair.test.js.
+beforeEach(() => { _abgleichFuerBank("planung", true); });
+afterEach(() => { _abgleichFuerBank("planung", undefined); });
 
 describe("532 · le chemin client du mode « tables »", () => {
   it("① ② la lecture garde les empreintes, l'écriture les renvoie puis recopie l'état du serveur au KV", async () => {

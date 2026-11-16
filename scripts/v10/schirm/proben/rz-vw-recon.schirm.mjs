@@ -23,7 +23,7 @@ export const probe = {
 
     const cibles = (gestenLesen()[0] || {}).params || {};
     const ecrans = cibles.ecrans || [
-      ["PERSONAL & KOSTEN", "Dokumente & Scheine"],
+      ["PERSONAL & KOSTEN", "Dokumente & Befähigungen"],
       ["PERSONAL & KOSTEN", "Urlaub"],
       ["PERSONAL & KOSTEN", "Kosten"],
       ["PERSONAL & KOSTEN", "PSA & Kleidung"],

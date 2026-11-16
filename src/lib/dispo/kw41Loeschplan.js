@@ -2,7 +2,7 @@
 //  WORTLAUT 515 (08.10.2026) : LA PARTIE PURE DE « SUPPRIMER TOUTE LA
 //  PLANIFICATION DE LA KW 41 ».
 //
-//  Wilfrid, CEO, 08.10.2026 à 17 h 00 : « supprime completement toute la
+//  Proprietaire, CEO, 08.10.2026 à 17 h 00 : « supprime completement toute la
 //  planification du kw41..suoprime complement tout les baustelle tout tout
 //  ce qui s y refere pour le kw41 ».
 //
@@ -37,7 +37,7 @@
 //  LA RÈGLE DE PRUDENCE DE LA CLAUSE : un document déjà SIGNÉ (`unterschriften`
 //  non vide) ou déjà ENVOYÉ au client (`zustand` « gesendet ») est listé à
 //  part et NON supprimé ; il tient lieu de preuve envers le client. Seule
-//  l'option `auchSignierte` (un oui séparé de Wilfrid) le retire.
+//  l'option `auchSignierte` (un oui séparé de Proprietaire) le retire.
 //
 //  CE QUE LE PLAN GARDE, ET POURQUOI : `plan:index` (les étiquettes restent,
 //  comme après « Gesamte Einsatzplanung entfernen ») ; `plan:praesenz:<tag>`
@@ -226,13 +226,13 @@ function familie(key, geste, extra = {}) {
 /**
  *  Le plan complet. `werte` : `{ [key]: valeur parsée }` (absente = non lue
  *  ou inexistante) ; `unpack` : `unpackWeek` de la maison ; `auchSignierte` :
- *  le oui séparé de Wilfrid pour les documents protégés.
+ *  le oui séparé de Proprietaire pour les documents protégés.
  *  Rend `{ merkmale, woche, familien }` ; chaque famille porte `key`, `geste`
  *  (`vider` | `entfernen` | `behalten` | `unveraendert`), `vorher`, `entfernt`,
  *  `bleibt`, `apart` (listé à part, gardé), `neu` (la valeur à écrire quand
  *  `geste` écrit) et `motiv`.
  */
-export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = null, auchSignierte = false, nurGezaehlt = {} } = {}) {
+export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = null, auchSignierte = false, nurGezaehlt = {}, glockenTabelle = null } = {}) {   // K4-NOTIF-KV-AUS : `glockenTabelle` = die offenen Glocken der Tabelle (unter read_from["notifications:kv"]="aus") — dann wird die Kopie state:notifv2 weder gelesen noch geschrieben
   const M = wochenMerkmale(tag);
   const weekKey = `plan:week:${M.tag}`;
   const kompakt = werte[weekKey];
@@ -300,7 +300,7 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
     else if (wi < 0) familien.push(familie(key, "behalten", { vorher: anzahl(werte[key]), bleibt: anzahl(werte[key]), motiv: "l'étiquette n'est pas dans plan:index : l'index de semaine des clés `wi_bi` ne se résout pas" }));
     else {
       const alt = werte[key]; const neu = {}; let entfernt = 0;
-      for (const [k, v] of Object.entries(istObjekt(alt) ? alt : {})) { if (new RegExp(`^${wi}_\\d+$`).test(k)) entfernt += 1; else neu[k] = v; }
+      for (const [k, v] of Object.entries(istObjekt(alt) ? alt : {})) { if (new RegExp(`^${wi}_\\d+$`).test(k) || /^\d+$/.test(k.startsWith(M.pipe) ? k.slice(M.pipe.length) : "")) entfernt += 1; else neu[k] = v; }   // L-REFUS-7 · A#5/X5 : la clé stable de la semaine part avec elle
       familien.push(familie(key, entfernt ? "entfernen" : "unveraendert", { vorher: anzahl(alt), entfernt, bleibt: anzahl(alt) - entfernt, neu: entfernt ? neu : undefined, motiv: `notes de Kasten à l'index de semaine ${wi}` }));
     }
   }
@@ -313,8 +313,10 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
   nachWert("state:dispomsgs", (m) => nennt(m), "messages de dispo qui nomment la semaine");
   nachWert("state:msgs", (m) => nennt(m), "messages qui nomment la semaine");
 
-  //  state:chatindex : liste d'identifiants `b_<slug>_b<bi>` et `d_b_<slug>_b<bi>_…`.
-  nachWert("state:chatindex", (id) => new RegExp(`(^|_)b_${M.slug}_b\\d+`).test(txt(id)), "conversations de Kasten de la semaine (chat:konv:<id> n'est pas touché ici : son identifiant sort de l'index)");
+  //  state:chatindex : liste d'identifiants `b_<slug>_b<bi>` et `d_b_<slug>_b<bi>_…` (Kasten), `s_<slug>_b<bi>_t<d>` et
+  //  `d_s_…` (Schicht, chat/logic.js) — 11.11.2026 (l-revue-d, candidate 2) : les fils de Schicht restaient dans l'index ;
+  //  `[bs]_` comme le retour (wocheUmschluesseln.js wocheZurueckspielen).
+  nachWert("state:chatindex", (id) => new RegExp(`(^|_)[bs]_${M.slug}_b\\d+`).test(txt(id)), "conversations de Kasten de la semaine (chat:konv:<id> n'est pas touché ici : son identifiant sort de l'index)");
 
   //  state:fuelreq : anfragen par schichtId, puis tout ce qui s'y enchaîne.
   if (hat("state:fuelreq") && istObjekt(werte["state:fuelreq"])) {
@@ -420,12 +422,12 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
   //  Les cloches : par cible (`ziel.weekTag`, clé de Kasten, sid) ou par le
   //  texte qui porte l'étiquette ; puis leur statut de lecture.
   const notifWeg = new Set();
-  const cloches = nachWert("state:notifv2", (n) => {
+  const glockeWahl = (n) => {
     if (!istObjekt(n)) return false;
     const weg = nennt(n) || `${txt(n.titel)} ${txt(n.text)}`.includes(M.tag);
     if (weg) notifWeg.add(txt(n.id));
     return weg;
-  }, "cloches qui visent la semaine ou la nomment");
+  }; const cloches = Array.isArray(glockenTabelle) ? (glockenTabelle.forEach(glockeWahl), fehlt("state:notifv2", "behalten", "kvAus : la copie n'est plus tenue — les cloches se retirent dans la table"), { tabelle: glockenTabelle.length }) : nachWert("state:notifv2", glockeWahl, "cloches qui visent la semaine ou la nomment");
   if (cloches && hat("state:notifstatus") && istObjekt(werte["state:notifstatus"])) {
     const S = werte["state:notifstatus"]; const neu = {}; let vorher = 0, entfernt = 0;
     for (const [empf, m] of Object.entries(S)) {
@@ -465,7 +467,24 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
     familien.push(familie(key, "behalten", { vorhanden: hat(key) || !!gezaehlt, vorher: n, bleibt: n, laenge: gezaehlt ? gezaehlt.laenge : undefined, motiv }));
   }
 
-  return { merkmale: M, woche: { kaesten: woche.kaesten, zeilen: woche.zeilen, personen: woche.personen, material: woche.material, sids: woche.sids.size, titel: woche.titel.size }, familien };
+  // 27.10.2026 · W2 (Glocke) — les ids des cloches retirées du KV : l'outil les
+  // retire AUSSI de la table `notifications` (glockenZurueckziehenSql), sinon
+  // elles y restent ouvertes chez tous leurs destinataires.
+  return { merkmale: M, woche: { kaesten: woche.kaesten, zeilen: woche.zeilen, personen: woche.personen, material: woche.material, sids: woche.sids.size, titel: woche.titel.size }, familien,
+    glockenWeg: [...notifWeg].filter(Boolean).sort() };
+}
+
+/** 27.10.2026 · W2 (Glocke) — la purge réécrit `state:notifv2` ; la table
+ *  `notifications` (lue en Production : read_from.notifications = tables)
+ *  gardait les mêmes cloches ouvertes. Même geste que `glocke_zurueckziehen` :
+ *  marquer retirées, jamais effacer. Rend null s'il n'y a rien à retirer. */
+export function glockenZurueckziehenSql(ids) {
+  const liste = [...new Set((ids || []).filter(Boolean).map(String))];
+  if (!liste.length) return null;
+  const lit = (x) => `'${x.replace(/'/g, "''")}'`;
+  return `select set_config('josan.intern', 'on', true);
+update public.notifications set zurueckgezogen_am = now()
+ where quelle_id = any (array[${liste.map(lit).join(", ")}]::text[]) and zurueckgezogen_am is null;`;
 }
 
 /** Les clés que le plan ÉCRIT (geste `vider` ou `entfernen` avec une valeur). */
@@ -474,7 +493,7 @@ export function zuSchreibende(plan) {
 }
 
 /** Toutes les clés que l'outil doit LIRE pour calculer le plan. */
-export function zuLesende(tag = "05.10-11.10.26") {
+export function zuLesende(tag = "05.10-11.10.26", { ohneKopie = false } = {}) {   // K4-NOTIF-KV-AUS : `ohneKopie` — state:notifv2 n'est pas lue
   const M = wochenMerkmale(tag);
   return [`plan:week:${M.tag}`, "plan:index", `plan:praesenz:${M.tag}`,
     "state:conf", "state:conf2", "state:durchfuehrung", "state:wa", "state:erinner", "state:ist", "state:anwesen", "state:psaq",
@@ -486,5 +505,5 @@ export function zuLesende(tag = "05.10-11.10.26") {
     "state:fahrgemeinschaften", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme", "state:fahrgemeinschaft",
     "state:notifv2", "state:notifstatus",
     "state:eventlog", "state:kaskade_journal", "state:baustelle_delete_audit", "state:material", "state:lohnklaerung",
-    "state:unterkunft", "state:fuhrpark", "app:stammdaten", "state:akten"];
+    "state:unterkunft", "state:fuhrpark", "app:stammdaten", "state:akten"].filter((k) => !(ohneKopie && k === "state:notifv2"));
 }

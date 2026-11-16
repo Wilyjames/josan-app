@@ -4,13 +4,13 @@
 //  traiter (Tausch→Einsatzleiter, Vorschuss→Lohn/GF). Le check-in alimente la
 //  Pünktlichkeit de la note objective (module notation).
 // ============================================================
-export { default as SonstigeAntraegeBereich } from "./components/SonstigeAntraegeBereich.jsx";
-export { default as MaSonstigeAntraege } from "./components/MaSonstigeAntraege.jsx";
+// 26.10.2026 · P20 : SonstigeAntraegeBereich non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
+// 26.10.2026 · P20 : MaSonstigeAntraege non re-exporté — écran chargé À LA DEMANDE (App.jsx, faul(import())).
 export { useSonstigeAntraege } from "./hooks.js";
 export { sonstigeAntraegeRepository, sonstigeBackend, seedeDemoSonstigeAntraege, SONSTIGE_KEY } from "./repository.js";
 export {
   ANTRAG_TYP, ANTRAG_STATUS, typInfo, statusInfo,
-  zustaendigFuer, kannBearbeiten, antraegeFuer, antragFehler, antraegeVon, offeneAnzahl,
+  zustaendigFuer, kannBearbeiten, nurUrlaubKrank, siehtAltAntrag, antraegeFuer, antragFehler, antraegeVon, offeneAnzahl,
   schichtStartIso, puenktlichkeit, puenktlichkeitInfo, schonEingecheckt,
   // 11.08 : l'echange qui ECRIT dans le plan — pur, donc testable.
   tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, naechsteFaelligkeit,

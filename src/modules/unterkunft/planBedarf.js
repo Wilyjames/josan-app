@@ -1,10 +1,10 @@
 // ============================================================
 //  TRAIN 8 · lot bedarf-vom-plan — LE PLAN DEMANDE LE LOGEMENT.
 //
-//  Wilfrid, 22.10.2026 à 21 h 00 : « le unterkunft doit etre decider
+//  Proprietaire, 22.10.2026 à 21 h 00 : « le unterkunft doit etre decider
 //  egalement ds le wochenplannung… et quand c est fait le unterkunft manager
 //  voit qu il doit chercher le logement ».
-//  Wilfrid, 24.10.2026 : « est ce que quand le einsatzleiter coche le
+//  Proprietaire, 24.10.2026 : « est ce que quand le einsatzleiter coche le
 //  unterkunft dans le planning est ce que le unterkunft manager le voit dans
 //  la console et cherche le logement etc..? » puis « il doit y avoir la
 //  détection automatique des candidats à l'unterkunft et l'affectation
@@ -98,14 +98,14 @@ export function bedarfDossierVomPlan({ maId = "", name = "", baustelle = "", tag
 /** Le même homme ? L'identifiant d'abord quand les DEUX en ont un ; sinon le
  *  nom, comparé par la clé de la maison (`gleicherName`). Un ref nu (« m10 »
  *  ou « Tobias Kern ») vaut pour l'un et pour l'autre. */
-function gleicherMann(e, ref) {
-  const r = ref && typeof ref === "object" ? ref : { maId: ref, name: ref };
+export function gleicherMann(e, ref) { // SIM5 t9 : la MEME comparaison sert la case de l'Einsatzleiter (elMarke.js) et sa règle (elPrime.js) — un second comparateur finirait par ne plus dire pareil (n°99)
+  const nu = !(ref && typeof ref === "object"); const r = nu ? { maId: ref, name: ref } : ref; // SIM5 t9 : UN REF NU SE SOUVIENT QU'IL EST NU. Le commentaire ci-dessus le promettait — « un ref nu (« m10 » ou « Tobias Kern ») vaut pour l'un et pour l'autre » — et le code ne le tenait pas : en recopiant le ref dans LES DEUX champs, un NOM nu devenait un ref COMPLET, la règle « l'identifiant d'abord quand les DEUX en ont un » s'appliquait, et « Tobias Kern » ne trouvait plus un dossier portant `mitarbeiterId: "m10"`. Mesuré par le banc t9 : l'écran du plan (`hausStufeVon`) ne connaît QUE le nom.
   const idE = clean(e && e.mitarbeiterId);
   const idR = clean(r.maId);
-  if (idE && idR) return idE === idR;
   const nE = clean(e && e.mitarbeiterName);
   const nR = clean(r.name);
-  return !!nE && !!nR && gleicherName(nE, nR);
+  const nameGleich = !!nE && !!nR && gleicherName(nE, nR);
+  return nu ? ((!!idE && idE === idR) || nameGleich) : (idE && idR ? idE === idR : nameGleich); // Un ref COMPLET garde sa règle intacte : l'identifiant tranche quand les deux en ont un — c'est lui qui sépare deux homonymes.
 }
 
 /** PAS DE DOUBLON : un dossier VIVANT pour le même homme et le même chantier

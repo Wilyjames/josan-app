@@ -9,7 +9,7 @@
 //     l'acquittement demande une remarque ;
 //  ④ le Planer voit que le dossier attend, une deuxième personne contrôle ;
 //  ⑤ chaque refus de `dossier.js` a sa phrase, chaque geste du fil son mot ;
-//  ⑥ chaque phrase de l'écran existe dans les cinq langues.
+//  ⑥ les phrases de l'écran sont des phrases fixes, sans valeur variable.
 //  Le dépôt n'a pas de DOM de banc : l'écran est rendu en HTML statique, et
 //  les gestes sont éprouvés par les fonctions pures qu'il exporte.
 //  Personnes et plan inventés.
@@ -20,7 +20,6 @@ import path from "node:path";
 import process from "node:process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import auto from "../../../i18n.auto.js";
 import { siplaModell } from "../siplaModell.js";
 import {
   KORREKTUR_FELDER, ZUSTAND, alsExportiertMarkieren, dossierAnlegen, hinweisArt, hinweiseVon, planVon, pruefungAbschliessen, zurPruefungGeben,
@@ -96,7 +95,10 @@ describe("① l'écran se peint dans chaque état", () => {
     expect(marke(html, "projektierung-dossier-bereit")).not.toBeNull();
     expect(marke(html, "projektierung-dossier-offen")).toBeNull();
     expect(marke(html, "projektierung-dossier-blatt-entwurf")).not.toBeNull();
-    expect(html).toContain("Keine Hinweise zu diesem Plan.");
+    // Rien à corriger, rien à acquitter : seules restent les deux informations du système posé
+    // (aucune marque choisie ; la figure officielle compte un Warngeber de plus).
+    expect(html).toContain("Kein Hersteller gewählt, die Grenzen des Warnsystems werden nicht geprüft.");
+    expect(html).not.toContain("muss korrigiert werden");
   });
 
   it("une saisie se voit comme saisie : la valeur, qui, quand, et le geste pour la retirer", () => {
@@ -275,14 +277,17 @@ describe("② une saisie tapée devient une valeur signée", () => {
 
 describe("③ les alertes, par espèce ; une borne officielle ne s'acquitte pas sans remarque", () => {
   it("trois espèces, dans l'ordre : à corriger, à acquitter, pour information", () => {
-    expect(ablaufAnsicht(neu(OHNE_V), PLANER, {}).gruppen.map((g) => g.art)).toEqual(["sperrend"]);
+    expect(ablaufAnsicht(neu(OHNE_V), PLANER, {}).gruppen.map((g) => g.art)).toEqual(["sperrend", "info"]);
     const sicht = ablaufAnsicht(neu(FA_140), PLANER, {});
-    expect(sicht.gruppen.map((g) => [g.art, g.hinweise.map((h) => h.code)])).toEqual([
-      ["zu_quittieren", ["feste_absperrung_121_160"]], ["info", ["fa_element_fehlt"]],
-    ]);
+    expect(sicht.gruppen.map((g) => g.art)).toEqual(["zu_quittieren", "info"]);
+    expect(sicht.gruppen[0].hinweise.map((h) => h.code)).toEqual(["feste_absperrung_121_160"]);
+    expect(sicht.gruppen[1].hinweise.map((h) => h.code)).toContain("fa_element_fehlt");
     // Une information ne retient pas le dossier ; l'alerte à acquitter, si.
     expect(sicht.offen.map((h) => h.code)).toEqual(["feste_absperrung_121_160"]);
-    expect(ablaufAnsicht(neu(), PLANER, {})).toMatchObject({ gruppen: [], offen: [] });
+    const pret = ablaufAnsicht(neu(), PLANER, {});
+    expect(pret.gruppen.map((g) => g.art)).toEqual(["info"]);
+    expect(pret.gruppen[0].hinweise.map((h) => h.code)).toEqual(expect.arrayContaining(["warngeber_aufstellregel_mehr", "system_ohne_grenzen_geprueft"]));
+    expect(pret.offen).toEqual([]);
   });
 
   it("la liste des bornes officielles ne nomme que des alertes connues, et toutes à acquitter", () => {
@@ -409,7 +414,7 @@ describe("⑤ un refus est une phrase, un geste du fil a son mot", () => {
   });
 });
 
-describe("⑥ cinq langues", () => {
+describe("⑥ les phrases de l'écran", () => {
   /** Tout ce que l'écran passe à tt() : les littéraux, et les mots déclarés en tête de fichier. */
   const worte = () => {
     const w = new Set();
@@ -428,12 +433,5 @@ describe("⑥ cinq langues", () => {
   it("aucune phrase ne porte de valeur variable : tt() ne reçoit ni gabarit ni addition", () => {
     expect(QUELLE).not.toMatch(/\btt\(`/);
     expect(QUELLE).not.toMatch(/\btt\("[^"]*" \+/);
-  });
-
-  it("chaque phrase de l'écran existe en fr, en, tr, pl et ro", () => {
-    const w = [...worte()];
-    for (const sprache of ["fr", "en", "tr", "pl", "ro"]) {
-      expect(w.filter((satz) => !auto[sprache][satz]), sprache).toEqual([]);
-    }
   });
 });

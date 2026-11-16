@@ -124,9 +124,9 @@ describe("LAUF 4 · une heure changée d'un seul côté", () => {
     rotMit(w, "IST-HAT-QUELLE", "13:00-19:00", "fehlt");
   });
 
-  it("DAUER-EINE-AUTORITAET : le Lohn lit 330 minutes, le Nachweis 300", () => {
+  it("DAUER-EINE-AUTORITAET : le Lohn lit 360 minutes, le Nachweis 300", () => {
     const w = mit((welt) => { welt.messungen[1].wert = 300; });
-    rotMit(w, "DAUER-EINE-AUTORITAET", 330, 300);
+    rotMit(w, "DAUER-EINE-AUTORITAET", 360, 300);   // LN-KONFORMITÄT 05.11.2026 : 13:00–19:00 = 6 h brutto, ab 01.09.2026 ohne Pause (vorher 330)
   });
 });
 
@@ -137,7 +137,7 @@ describe("LAUF 4 · les promesses d'état et de temps", () => {
     // juste, et il est mesuré ici. Rouge seulement si la loi se taisait :
     // c'est exactement le défaut que l'invariant surveille, et on le joue en
     // faisant taire la loi.
-    // 22.10.2026, ORDRE DE WILFRID (15 h 12, famille clause 553) : l'UHRZEIT
+    // 22.10.2026, ORDRE DE PROPRIETAIRE (15 h 12, famille clause 553) : l'UHRZEIT
     // ne périme plus une confirmation (`gleicherFingerprint` ignore le champ
     // u). Le plan se déplace donc ici par la BAUSTELLE — un champ qui exige
     // TOUJOURS la re-signature — et l'invariant reste mesuré en entier.

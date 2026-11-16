@@ -51,13 +51,13 @@
     {
      "profil": "teamleiter",
      "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
+     "anker": "einsatzleiter-unbest-board-lecture",
      "zustand": "0 offen"
     },
     {
      "profil": "verwaltung",
      "schirm": "bestaetigungen",
-     "anker": "verwaltung-bestaetigungen",
+     "anker": "bestaetigungen",
      "zustand": "M16 a confirmé elle-même, aucune procuration"
     }
    ],
@@ -171,7 +171,7 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
-    "mitarbeiter": "Jonas Weber (M01)",
+    "mitarbeiter": "Mitarbeiter 1 (M01)",
     "faden": "Abteilung Lohnbuchhaltung",
     "text": "Ist mein Vorschuss von 300 € im Dezember schon abgezogen?"
    },
@@ -196,7 +196,7 @@
      "profil": "lohn",
      "schirm": "msgs",
      "anker": "schale-glocke",
-     "zustand": "cloche « Jonas Weber » au fil Lohn"
+     "zustand": "cloche « Mitarbeiter 1 » au fil Lohn"
     }
    ],
    "kontrollen": [
@@ -254,7 +254,7 @@
    "tor": "abwesenheitTor.erfassen",
    "torOrt": "src/modules/abwesenheit/repository.js:97",
    "eingabe": {
-    "mitarbeiter": "Stefan Huber (M14)",
+    "mitarbeiter": "Mitarbeiter 14 (M14)",
     "typ": "urlaub",
     "von": "2026-12-21",
     "bis": "2026-12-31",
@@ -1257,7 +1257,7 @@
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "14 500 €"
     },
     {
@@ -1596,7 +1596,7 @@
    "tor": "bueroRepository.eintragen",
    "torOrt": "src/modules/lohn/buero.js:208",
    "eingabe": {
-    "mitarbeiter": "Ioana Dumitru (M12)",
+    "mitarbeiter": "Mitarbeiter 12 (M12)",
     "datum": "2026-11-30",
     "von": "08:00",
     "bis": "12:00",
@@ -1686,8 +1686,9 @@
    "tor": "lohnRepository.nachweisErzeugt",
    "torOrt": "src/modules/lohn/repository.js:915",
    "eingabe": {
-    "mitarbeiter": "Stefan Huber (M14)",
     "monat": "2026-11",
+    "mitarbeiterId": "m14",
+    "name": "Mitarbeiter 14",
     "bereich": "baustelle",
     "datei": "Stundenzettel-2026-11-M14-Baustelle.pdf"
    },
@@ -1711,22 +1712,16 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma:stunden",
-     "anker": "mitarbeiter-stunden",
-     "zustand": "cloche Stundenzettel 2026-11",
-     "konto": "p-vt2609-m14"
-    },
-    {
-     "profil": "lohn",
-     "schirm": "lohnmonat",
-     "anker": "lohn-nachweis-pdf",
-     "zustand": "document remis"
+     "konto": "p-vt2609-m14",
+     "schirm": "lage",
+     "anker": "schale-glocke",
+     "wert": "nachweis_erzeugt"
     },
     {
      "profil": "master",
      "schirm": "verlauf",
-     "anker": "verlauf.liste",
-     "zustand": "nachweis_erzeugt 2026-11 M14"
+     "anker": "verlauf-zeile",
+     "wert": "nachweis_erzeugt"
     }
    ],
    "kontrollen": [
@@ -1813,7 +1808,7 @@
     {
      "profil": "master",
      "schirm": "monat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "zustand": "Oktober nie geschlossen, November geschlossen"
     },
     {
@@ -1848,7 +1843,7 @@
     "schirm": "lohnmonat",
     "schritte": [
      {
-      "klick": "master-mois-reouvrir",
+      "klick": "lohn-abschluss-oeffnen",
       "nav": true
      },
      {
@@ -1856,12 +1851,12 @@
      }
     ],
     "ankerVorschlag": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ],
     "quelle": "inventaire BE|master|master-mois-reouvrir « Lohn-Monat › Monat wieder öffnen » ; MonatsAbschluss.jsx (l ecran, appel a :229) ne porte aucune ancre, le nom reste a resoudre",
     "familie": "monat-oeffnen",
     "anker": [
-     "master-mois-reouvrir"
+     "lohn-abschluss-oeffnen"
     ]
    }
   },
@@ -1996,7 +1991,7 @@
    "tor": "chatRepository.dispoSenden",
    "torOrt": "src/modules/chat/repository.js:784",
    "eingabe": {
-    "faden": "Abteilung Lohnbuchhaltung, fil de Jonas Weber (M01)",
+    "faden": "Abteilung Lohnbuchhaltung, fil de Mitarbeiter 1 (M01)",
     "text": "Ja: 300,00 € wurden mit dem Gehalt am 15.12. verrechnet (Lohn Dezember)."
    },
    "erwartet": {
@@ -2277,7 +2272,7 @@
     {
      "profil": "master",
      "schirm": "monat",
-     "anker": "master-mois-reouvrir",
+     "anker": "lohn-abschluss-oeffnen",
      "zustand": "Oktober geschlossen"
     },
     {
@@ -2394,7 +2389,8 @@
    ],
    "nach": [
     "2026-12-16|verwaltung|akte-m16|M16#woche3",
-    "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3"
+    "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3",
+    "2026-12-10|teamleiter|onboarding-aufgabe|M16-ankunft#woche3"
    ],
    "liens": [
     "koordination › verwaltung"
@@ -2743,7 +2739,7 @@
     "dossier": "écart de M11 du 15.12 sur B03 (Absperrung am Posten Nord unvollständig)",
     "art": "korrektur",
     "text": "Die Vollständigkeit der Absperrung wird vor jeder Abnahme von der Sakra geprüft und im Kontrollbogen vermerkt",
-    "verantwortlich": "Sarah Collins (M11)",
+    "verantwortlich": "Mitarbeiter 11 (M11)",
     "frist": "2026-12-17"
    },
    "erwartet": {
@@ -2751,7 +2747,7 @@
     "werte": [
      {
       "was": "Maßnahme",
-      "wert": "Korrektur · Sarah Collins (M11) · 2026-12-17"
+      "wert": "Korrektur · Mitarbeiter 11 (M11) · 2026-12-17"
      },
      {
       "was": "Dossier",
@@ -3045,10 +3041,10 @@
     "baustelle": "VT2609-B08 Ludwigshafen",
     "tag": "Fr 08.01.2027",
     "team": [
-     "Oliver Grant (M04)",
-     "Andrei Popescu (M06)",
-     "Mehmet Yıldız (M09)",
-     "Tobias Reim (M10)"
+     "Mitarbeiter 4 (M04)",
+     "Mitarbeiter 6 (M06)",
+     "Mitarbeiter 9 (M09)",
+     "Mitarbeiter 10 (M10)"
     ],
     "text": "Rückgabe aller B08-Artikel am 08.01.2027 nach Schichtende ins Lager: 2 Absperrmaterial, 2 Signalmittel, 1 ATWS-Set, 2 Funkgerät, 1 Warnmittel"
    },
@@ -3174,7 +3170,7 @@
    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
    "torOrt": "src/modules/antraege/repository.js:1627",
    "eingabe": {
-    "mitarbeiter": "Mehmet Yıldız (M09)",
+    "mitarbeiter": "Mitarbeiter 9 (M09)",
     "vorschuss": "250,00 €, genehmigt le 11.12",
     "knopf": "am 15. abgezogen",
     "rolle": "lohn"
@@ -3376,7 +3372,7 @@
    "torOrt": null,
    "eingabe": {
     "schirm": "Anträge",
-    "antrag": "Urlaub Stefan Huber (M14), 21.12 au 31.12"
+    "antrag": "Urlaub Mitarbeiter 14 (M14), 21.12 au 31.12"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3461,7 +3457,7 @@
     {
      "profil": "statistiker",
      "schirm": "projekte",
-     "anker": "statistiker-projekte-lecture",
+     "anker": "projekte",
      "wert": "14 500 €"
     },
     {
@@ -3882,7 +3878,7 @@
    "torOrt": null,
    "eingabe": {
     "schirm": "Lohn-Monat Dezember 2026",
-    "detail": "Léa Martin (M08), 09.12, VT2609-B03 Karlsruhe"
+    "detail": "Mitarbeiter 8 (M08), 09.12, VT2609-B03 Karlsruhe"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3893,7 +3889,7 @@
      },
      {
       "was": "Nom payé",
-      "wert": "Léa Martin (abgerechnet als)"
+      "wert": "Mitarbeiter 8 (abgerechnet als)"
      }
     ]
    },
@@ -4128,7 +4124,7 @@
    "tor": null,
    "torOrt": null,
    "eingabe": {
-    "mitarbeiter": "Mehmet Yıldız (M09)",
+    "mitarbeiter": "Mitarbeiter 9 (M09)",
     "onglet": "Anträge"
    },
    "erwartet": {
@@ -4193,7 +4189,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:328",
    "eingabe": {
     "aushang": "Jahresende (publié le 14.12 par la Geschäftsführung)",
-    "leser": "Kamil Nowak (M07)",
+    "leser": "Mitarbeiter 7 (M07)",
     "knopf": "gelesen & verstanden"
    },
    "erwartet": {
@@ -4289,7 +4285,7 @@
    "tor": null,
    "torOrt": null,
    "eingabe": {
-    "mitarbeiter": "Camille Perrin (M03)",
+    "mitarbeiter": "Mitarbeiter 3 (M03)",
     "onglet": "Profil, Lohnabrechnungen"
    },
    "erwartet": {
@@ -4354,7 +4350,7 @@
    "tor": null,
    "torOrt": null,
    "eingabe": {
-    "mitarbeiter": "Stefan Huber (M14)",
+    "mitarbeiter": "Mitarbeiter 14 (M14)",
     "onglet": "Stunden",
     "dokument": "Stundenzettel 2026-11"
    },
@@ -4809,7 +4805,7 @@
    "tor": "abwesenheitTor.entscheiden",
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "eingabe": {
-    "antrag": "Urlaub Stefan Huber (M14), 21.12 au 31.12",
+    "antrag": "Urlaub Mitarbeiter 14 (M14), 21.12 au 31.12",
     "status": "genehmigt",
     "grund": "Jahresende, kein Einsatz geplant"
    },
@@ -4879,7 +4875,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de Stefan Huber (M14) ; le compte de congés se décompte d'un coup",
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de Mitarbeiter 14 (M14) ; le compte de congés se décompte d'un coup",
    "rezept": {
     "familie": "urlaub-entscheiden",
     "schirm": "antr",
@@ -4905,7 +4901,7 @@
    "tor": "abwesenheitTor.entscheiden",
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "eingabe": {
-    "antrag": "Urlaub Oliver Grant (M04), 21.12 au 31.12",
+    "antrag": "Urlaub Mitarbeiter 4 (M04), 21.12 au 31.12",
     "status": "genehmigt",
     "grund": "Jahresende, kein Einsatz geplant"
    },
@@ -4975,7 +4971,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année demandé le 12.12 par Oliver Grant (M04) ; le compte de congés se décompte d'un coup",
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année demandé le 12.12 par Mitarbeiter 4 (M04) ; le compte de congés se décompte d'un coup",
    "rezept": {
     "familie": "urlaub-entscheiden",
     "schirm": "antr",
@@ -5001,7 +4997,7 @@
    "tor": "kanalRepository.senden",
    "torOrt": "src/modules/ln/kanalRepository.js:34",
    "eingabe": {
-    "an": "Mehmet Yıldız (M09), Sakra de B08",
+    "an": "Mitarbeiter 9 (M09), Sakra de B08",
     "baustelle": "VT2609-B08 Ludwigshafen",
     "text": "Bitte den InfraGO-Leistungsnachweis der KW01 2027 am 08.01 nach Schichtende in der App unterschreiben."
    },
@@ -6704,7 +6700,7 @@
    "tor": null,
    "torOrt": null,
    "eingabe": {
-    "mitarbeiter": "Léa Martin (M08)"
+    "mitarbeiter": "Mitarbeiter 8 (M08)"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6755,7 +6751,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le soir, Léa Martin (M08) relit ses heures et sa cloche : rien de dû n'y reste sans motif"
+   "text": "Le soir, Mitarbeiter 8 (M08) relit ses heures et sa cloche : rien de dû n'y reste sans motif"
   },
   {
    "id": "2026-12-16|mitarbeiter|abend|M16#woche3",
@@ -6834,7 +6830,7 @@
    "tor": null,
    "torOrt": null,
    "eingabe": {
-    "mitarbeiter": "Tobias Reim (M10)"
+    "mitarbeiter": "Mitarbeiter 10 (M10)"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6883,7 +6879,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le soir, Tobias Reim (M10) relit ses heures et sa cloche : rien de dû n'y reste sans motif"
+   "text": "Le soir, Mitarbeiter 10 (M10) relit ses heures et sa cloche : rien de dû n'y reste sans motif"
   },
   {
    "id": "2026-12-16|mitarbeiter|abend|M11#woche3",
@@ -6899,7 +6895,7 @@
    "tor": null,
    "torOrt": null,
    "eingabe": {
-    "mitarbeiter": "Sarah Collins (M11)"
+    "mitarbeiter": "Mitarbeiter 11 (M11)"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6953,7 +6949,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le soir, Sarah Collins (M11) relit ses heures et sa cloche : rien de dû n'y reste sans motif"
+   "text": "Le soir, Mitarbeiter 11 (M11) relit ses heures et sa cloche : rien de dû n'y reste sans motif"
   }
  ]
 }

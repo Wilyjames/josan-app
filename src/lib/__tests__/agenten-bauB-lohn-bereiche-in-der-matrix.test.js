@@ -91,7 +91,8 @@ describe("② LA MESURE, PAS L'ARBITRAGE — qui gagne, qui perd", () => {
     // Bloc 15 : elle recoit `lohnauto` en LECTURE, et l'ecran ne lui rend que
     // le suivi Buero (`nurSuivi`). Elle garde sa vue, elle n'entre pas dans
     // les deux domaines — c'est le releve, pas une decision de ce jour.
-    expect(ansichtenVon("einsatzleiter"), "sa vue de suivi reste").toContain(LOHN_SCHIRM);
+    // G40 (Proprietaire 09.11, remplace le Bloc 15 / Q23) : « l Einsatzleitung ne voit EN AUCUN CAS les salaires » — la vue est RETIRÉE.
+    expect(ansichtenVon("einsatzleiter"), "G40 : plus de vue de paie").not.toContain(LOHN_SCHIRM);
     for (const b of NEU) expect(darfSchreiben(b, "einsatzleiter"), b).toBe(false);
   });
 
@@ -103,12 +104,13 @@ describe("② LA MESURE, PAS L'ARBITRAGE — qui gagne, qui perd", () => {
 
   it("et personne d'AUTRE que ces quatre-la n'a l'ecran : la porte de derriere est fermee", () => {
     const sehen = PROFILE.filter((p) => ansichtenVon(p).includes(LOHN_SCHIRM));
-    // 01.10.2026, ORDRE DE WILFRID : le Qualitaetsmanagement LIT la paie
+    // 01.10.2026, ORDRE DE PROPRIETAIRE : le Qualitaetsmanagement LIT la paie
     // pour pouvoir signaler ce qui manque (exemple 9 du concept : relever
     // 144 € calcules au lieu de 152 € quand un taux a change de date d effet).
     // Il LIT : aucun domaine d ecriture de la paie ne le nomme, et le bloc 04
     // de la Bilanz, le seul en euros de cet ecran, lui reste ferme.
-    expect(sehen.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm"]);
+    // G40 (Proprietaire 09.11) : l Einsatzleitung n y est plus.
+    expect(sehen.sort()).toEqual(["chefin", "lohn", "master", "qm"]);
   });
 });
 
@@ -161,12 +163,13 @@ describe("③ les garde-fous de la table valent aussi pour les deux nouveaux", (
 describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
   it("les dix-sept d'hier, liste exacte", () => {
     const AVANT = {
-      plan: ["master", "chefin", "teamleiter", "einsatzleiter"],
-      material: ["master", "chefin", "teamleiter", "einsatzleiter", "material"],
+      // 24.10.2026, ORDRE DE PROPRIETAIRE (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1.
+      plan: ["master", "chefin", "einsatzleiter"],
+      material: ["master", "chefin", "einsatzleiter", "material"],
       fuhrpark: ["master", "chefin", "fuhrpark"],
       bestaetigung: ["master", "chefin", "einsatzleiter"],
       durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],
-      nachtrag: ["master", "chefin", "teamleiter", "projektmanager"],
+      nachtrag: ["master", "chefin", "projektmanager"],
       nachtrag_entscheiden: ["master", "chefin"],
       abschluss: ["master", "chefin", "lohn"],
       ln: ["master", "chefin", "lnb"],
@@ -187,12 +190,12 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // de messagerie lisibles). Ce que cette clause garde ne bouge pas d'un
     // mot : aucun domaine PREEXISTANT n'a change de profil — la boucle
     // ci-dessus le verifie liste par liste, et c'est elle qui porte la preuve.
-    // 05.09.2026 (09 h 05), ordre de Wilfrid — `berichte_lesen` s'ajoute a son
+    // 05.09.2026 (09 h 05), ordre de Proprietaire — `berichte_lesen` s'ajoute a son
     // tour : la liste `BERICHT_LESER` (chefin, master, teamleiter) quitte le
     // milieu de koordination/logic.js pour la matrice, aux memes profils. La
     // clause gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus
     // prouve qu'aucun domaine PREEXISTANT n'a change de profil.
-    // 17.09.2026, ordre de Wilfrid (Gate Sweep) — douze domaines de plus, et
+    // 17.09.2026, ordre de Proprietaire (Gate Sweep) — douze domaines de plus, et
     // la clause gardee ici ne bouge toujours pas d'un mot : la boucle
     // ci-dessus prouve qu'aucun domaine PREEXISTANT n'a change de profil.
     // 29.09.2026, update 17 (clause 226) — `zeitbefund` s'ajoute : la saisie
@@ -201,22 +204,22 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus prouve
     // qu'aucun domaine PREEXISTANT n'a change de profil — `durchfuehrung`
     // compris, qui garde EXACTEMENT ses cinq profils.
-    // 29.09.2026, decision de Wilfrid (Wortlaut 243) — `akte` s'ajoute :
+    // 29.09.2026, decision de Proprietaire (Wortlaut 243) — `akte` s'ajoute :
     // ouvrir le dossier d'un chantier, pour les quatorze profils. La clause
     // gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus prouve
     // qu'aucun domaine PREEXISTANT n'a change de profil — `projekte` compris,
     // qui garde ses cinq profils et le registre entier des AKTE.
-    // 30.09.2026, decision de Wilfrid (Wortlaut 251) — `dokument-senden`
+    // 30.09.2026, decision de Proprietaire (Wortlaut 251) — `dokument-senden`
     // s'ajoute : envoyer un document dans l'app, pour les quatorze profils. La
     // clause gardee ici ne bouge toujours pas d'un mot : `dateien` garde ses
     // profils, et c'est lui qui range, versionne et change l'etat a la main.
-    // 30.09.2026 au soir, decision de Wilfrid (Wortlaut 270 ④) — `qm_freigabe`
+    // 30.09.2026 au soir, decision de Proprietaire (Wortlaut 270 ④) — `qm_freigabe`
     // s'ajoute : liberer la version d'un modele QM, pour le Teamleiter, la
     // Geschaeftsfuehrung et l'Administrator.
     // 01.10.2026, mission S5 (reformes R13 et R16 de la lettre DB) —
     // `nichtkonformitaet` s'ajoute : ouvrir et juger un ecart, pour les trois
     // memes profils faute d'un ordre propre a R13 (la saisie large est une
-    // decision posee a Wilfrid). La clause gardee ici ne bouge toujours pas
+    // decision posee a Proprietaire). La clause gardee ici ne bouge toujours pas
     // d'un mot : aucun domaine PREEXISTANT n'a change de profil.
     // 01.10.2026, mission S3 (concept « entreprise vivante » v1, §10) —
     // `kette` s'ajoute a son tour : tenir le DOSSIER d'une Handlungskette. Il
@@ -237,7 +240,7 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // `nachtrag_entscheiden` ; aucun domaine PREEXISTANT n'a change de profil,
     // et la boucle ci-dessus le verifie liste par liste.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` (S5) et `kette` (S3) + `dokument_archivieren`, `nichtkonformitaet_melden`, `nichtkonformitaet_abschluss`, les cinq du 01.10")
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` (S5) et `kette` (S3) + `dokument_archivieren`, `nichtkonformitaet_melden`, `nichtkonformitaet_abschluss`, les cinq du 01.10 + `chat_gruppen` (07.11, décision A)")
       // 02.10.2026 (S6, fusion de fd2c8a05) : + `erfahrung`, un domaine NEUF ;
       // aucun domaine preexistant n a change de profil.
       // 07.10.2026 (lot Q4) : + `nichtkonformitaet_massnahme`, un domaine NEUF.
@@ -251,7 +254,15 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
       // 08.10.2026 (clause 396, lot Q6) : + `audit_mappe`, un domaine NEUF
       // (l Audit-Mappe : master, chefin, qm) ; aucun domaine preexistant n a
       // change de profil.
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1);  // 22.10.2026, §0 bis l.280 (Wilfrid, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.
+      // 27.10.2026 (W4, A14, coordination) : + `checkliste_abzeichnen`, un domaine NEUF (projekte + qm, Note 29).
+      // 27.10.2026 R3.3 Inhaber-Entscheid : + `lohnkosten_ablage`, un domaine NEUF (master, chefin, lohn) ; aucun domaine preexistant n a change de profil.
+      // 07.11.2026 · DÉCISION A (jetons ghbb, 899831549a ; 20261108203200_team_gruppen.sql) : + `chat_gruppen`,
+      // un domaine NEUF (créer, renommer, membres d'un groupe du Team-Chat), quatre rôles exacts — vérifiés
+      // juste après ; aucun domaine preexistant n a change de profil (la boucle ci-dessus le verifie).
+      // gf38 L5 (13.11.2026, M3.gf38 ; OUI M1 …z2sf ; migration 20261113432570) : + `leitlinien`, un domaine NEUF (Unternehmensleitlinien), master + chefin seuls.
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 /* chat_gruppen, 07.11 */ + 1 /* leitlinien, 13.11 */);  // + 1 chat_gruppen (07.11.2026, décision A, 58) ; + 1 (Vereinigung K3-TRAIN-2: beide Seiten haben je einen Bereich ergaenzt, roles.js zaehlt 57) ; 30.10.2026 QCM B7 b (Inhaber) : + « urlaubkonto », un domaine NEUF (master, chefin, verwaltung, lohn) ; aucun domaine preexistant n a change de profil. 28.10.2026 (Koordinator 13:3x, PR #18) : + « dossier », un domaine NEUF (les quatorze sans qm ; Lücke state:dossiers ohne Matrixzeile geschlossen) ; aucun domaine preexistant ne change. 28.10.2026 (r35, Inhaber) : + « stammdaten_import », un domaine NEUF (le Teamleiter garde l import) ; aucun domaine preexistant ne change. 22.10.2026, §0 bis l.280 (Proprietaire, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.  +  30.10.2026 QCM A1 (K1-ERLOES) : + « erloes_zuordnung », un domaine NEUF (statistiker, lnb + master, chefin) ; aucun domaine preexistant n a change de profil. 28.10.2026 (Koordinator 13:3x, PR #18) : + « dossier », un domaine NEUF (les quatorze sans qm ; Lücke state:dossiers ohne Matrixzeile geschlossen) ; aucun domaine preexistant ne change. 28.10.2026 (r35, Inhaber) : + « stammdaten_import », un domaine NEUF (le Teamleiter garde l import) ; aucun domaine preexistant ne change. 22.10.2026, §0 bis l.280 (Proprietaire, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.
+    expect(SCHREIB_BEREICHE.chat_gruppen.standard.slice().sort(), "décision 07.11 : chat_gruppen = 4 rôles")
+      .toEqual(["chefin", "einsatzleiter", "master", "teamleiter"]);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

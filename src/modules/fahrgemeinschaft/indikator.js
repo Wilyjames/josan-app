@@ -75,7 +75,7 @@ export function schichtFgIndikator({ datumIso = "", baustelle = "", mitarbeiterZ
   for (const f of fgs)
     for (const n of [(f.fahrer && f.fahrer.name) || "", ...passagiere(f)])
       if (clean(n)) bestaetigteNamen.add(norm(n));
-  const schonEntschieden = (v) => !!clean(v && v.status)
+  const schonEntschieden = (v) => (!!clean(v && v.status) && clean(v.status) !== "Vorschlag") // 27.10.2026 · audit FG n°8 : le magasin écrit TOUJOURS « Vorschlag »
     || [(v.fahrer && v.fahrer.name) || "", ...passagiere(v)]
       .some((n) => clean(n) && bestaetigteNamen.has(norm(n)));
   const offeneVs = vs.filter((v) => !schonEntschieden(v));

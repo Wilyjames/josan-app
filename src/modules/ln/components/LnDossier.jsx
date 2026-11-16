@@ -45,15 +45,15 @@
 //  CLAUSE 249 : la seule saisie libre de cet écran (le motif d'une décision)
 //  est un `GeduldigesFeld` — elle ne refuse pas lettre par lettre.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { clean } from "../../../lib/format.js";
+import { clean, euroOderStrich } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
-import { pdfAnsehen } from "../../../lib/dokument/geraet.js";
-import { datumDeutsch } from "../../../lib/lnw.js";
+import { pdfAnsehen } from "../../../lib/dokument/geraet.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_DOSSIER_KEY } from "../dossierRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import { datumDeutsch } from "../../../lib/lnw.js"; import { phaseAufAlleTage, phaseZielTage, monatSperreFuerDossier, entscheidungSperre } from "../dossierPhase.js"; import { useGeschlosseneMonate } from "../lnMonatSperre.js"; import { lnMonatAusKey } from "../logic.js";   // REV-LN 1111 · D1 ; 12.11 ln-dossier-props ; M1.ba-03b (train 37 : union des deux)
 import {
-  lnWarteschlange, warteschlangeBilanz, dossierMeta, dossierDarfRaus,
+  lnWarteschlange, warteschlangeBilanz, dossierMeta,
   SCHRITT_STATUS, schritteOhneTor, LN_DOSSIER_STATUS, statusBekannt,
 } from "../dossier.js";
 
@@ -68,17 +68,7 @@ const ZOOM_STUFEN = [
 /** Un inconnu s'écrit, il ne se tait pas. */
 const oderUnbekannt = (v) => (clean(v) ? clean(v) : null);
 
-/** La phrase d'un refus de décision, ou la chaîne vide. Jamais un booléen nu :
- *  c'est le texte qui part dans le `title` du bouton. */
-function entscheidungSperre({ dossier, darfSchreiben, ungelesen, monatZu }) {
-  if (!dossier) return "Kein Dossier gewählt — es gibt nichts zu entscheiden.";
-  if (!darfSchreiben) return "Für Leistungsnachweise besteht kein Schreibrecht in diesem Profil.";
-  if (monatZu) return "Dieser Monat ist geschlossen — an diesem Nachweis ändert sich nichts mehr.";
-  if (ungelesen > 0) return "Erst alle Dateien öffnen — ein empfangenes Foto ist nicht geprüft.";
-  const raus = dossierDarfRaus(dossier);
-  if (!raus.darf) return raus.grund;
-  return "";
-}
+// `entscheidungSperre` vit dans ../dossierPhase.js depuis le 12.11 (ln-dossier-props) : le banc la joue profil par profil.
 
 export default function LnDossier({
   weeks = null,
@@ -89,6 +79,9 @@ export default function LnDossier({
   fristTage = null,
   darfSchreiben = false,
   monatGeschlossen = false,
+  // 12.11.2026 · ln-dossier-props (M3 INVENTAIRE §D) : `monatPruefen(key)` async → phrase de la porte ou "".
+  // L'hôte passe `lnDossierRepository.monatSperre` (AUS par défaut : rend "", écran = c502).
+  monatPruefen = null,
   gelesen = null,
   // 30.09.2026, CÂBLAGE (I2) — LA PIÈCE N'ÉTAIT PAS ATTEIGNABLE. `dateienVonRec`
   // (dossier.js l.355) rend `{fileId, fname, ts}` et RIEN d'autre : ni `data`,
@@ -121,7 +114,7 @@ export default function LnDossier({
     if (nichtGemessen) return null;
     return lnWarteschlange(weeks, lnState, {
       rechnungen, kunden, stammdaten,
-      ...(Number.isFinite(Number(fristTage)) ? { fristTage: Number(fristTage) } : {}),
+      ...(fristTage != null && fristTage !== "" && Number.isFinite(Number(fristTage)) ? { fristTage: Number(fristTage) } : {}),   // MOD-LN 1111 · 20 : `Number(null)` vaut 0 — un délai inconnu devenait une échéance au dernier jour du chantier
     });
   }, [nichtGemessen, weeks, lnState, rechnungen, kunden, stammdaten, fristTage]);
 
@@ -145,8 +138,16 @@ export default function LnDossier({
     return dossier.dateien.filter((f) => f && f.fileId && !gelesenSet.has(f.fileId)).length;
   }, [dossier, gelesenSet]);
 
-  const sperre = entscheidungSperre({ dossier, darfSchreiben, ungelesen,
-    monatZu: !!monatGeschlossen });
+  const [monatSperre, setMonatSperre] = useState({ dossier: null, satz: "" });
+  useEffect(() => {
+    if (typeof monatPruefen !== "function" || !dossier) return undefined;
+    let lebt = true;
+    monatSperreFuerDossier(dossier, monatPruefen).then((satz) => { if (lebt) setMonatSperre({ dossier, satz }); });
+    return () => { lebt = false; };
+  }, [monatPruefen, dossier]);
+
+  const zielMonate = dossier && Array.isArray(dossier.tage) && dossier.tage.length ? phaseZielTage(dossier, dossier.tage.find((t) => t.pflichtig) || dossier.tage[0]).map((t) => lnMonatAusKey(t && t.key)).filter(Boolean) : []; const zuStand = useGeschlosseneMonate(zielMonate); const zuMonat = zielMonate.find((m) => zuStand[m]) || null; const sperre = entscheidungSperre({ dossier, darfSchreiben, ungelesen, monatSatz: monatSperre.dossier === dossier ? monatSperre.satz : "",   // M1.ba-03b : les mois des jours que la phase touchera (la porte, dossierRepository monatGeschlossen, les juge un par un)
+    monatZu: !!monatGeschlossen || !!zuMonat });
 
   const ohneTor = useMemo(() => schritteOhneTor(), []);
 
@@ -182,9 +183,9 @@ export default function LnDossier({
     const ziel = dossier.tage.find((t) => t.pflichtig) || dossier.tage[0];
     if (!ziel) return;
     try {
-      await onPhaseSetzen({ key: ziel.key, phase: phaseWahl, grund: clean(grund) });
+      const r = await phaseAufAlleTage(dossier, ziel, (t) => onPhaseSetzen({ key: t.key, phase: phaseWahl, grund: clean(grund) }));   // REV-LN 1111 · D1 : TOUS les jours dus du dossier
       setGrund("");
-      if (typeof toast === "function") toast(tt("Phase gesetzt"));
+      if (typeof toast === "function") toast(r.gesamt > 1 ? `${tt("Phase gesetzt")} (${r.gesetzt} ${tt("Tage")})` : tt("Phase gesetzt"));
     } catch (e) {
       if (typeof toast === "function") toast(String((e && e.message) || e), "warn");
     }
@@ -201,7 +202,7 @@ export default function LnDossier({
     const ziel = dossier.tage.find((t) => t.pflichtig) || dossier.tage[0];
     if (!ziel || !clean(ziel.rec && ziel.rec.phase)) return;
     try {
-      await onPhaseZuruecknehmen({ key: ziel.key, grund: clean(grund) });
+      await phaseAufAlleTage(dossier, ziel, (t) => onPhaseZuruecknehmen({ key: t.key, grund: clean(grund) }), (t) => !!clean(t.rec && t.rec.phase));   // REV-LN 1111 · D1 : les mêmes jours que la pose
       setGrund("");
       if (typeof toast === "function") toast(tt("Phase zurückgenommen"));
     } catch (e) {
@@ -210,7 +211,7 @@ export default function LnDossier({
   }
 
   const ruecknahmeSperre = !darfSchreiben
-    ? "Für Leistungsnachweise besteht kein Schreibrecht in diesem Profil."
+    ? "Für Leistungsnachweise besteht kein Schreibrecht in diesem Profil." : (monatGeschlossen || zuMonat) ? "Dieser Monat ist geschlossen — an diesem Nachweis ändert sich nichts mehr."
     : !clean(grund) ? "Eine Rücknahme braucht einen Grund." : "";
 
   // ------------------------------------------------------------
@@ -278,10 +279,10 @@ export default function LnDossier({
             ------------------------------------------------------------ */}
         <section className="lnd-file" data-anker="lnd-file" aria-label={tt("Warteschlange")}>
           {gefiltert && !gefiltert.length ? (
-            <div className="empty" data-anker="lnd-file-leer">
+            <LeerOderFehlerSchalter quelle={LN_DOSSIER_KEY}><div className="empty" data-anker="lnd-file-leer">
               {filter ? tt("Kein Dossier in diesem Status.")
                 : tt("Keine Baustelle mit Leistungszeitraum in diesem Plan.")}
-            </div>
+            </div></LeerOderFehlerSchalter>
           ) : null}
           <ul className="lnd-file-liste">
             {(gefiltert || []).map((d) => {
@@ -322,9 +323,9 @@ export default function LnDossier({
             ------------------------------------------------------------ */}
         <section className="lnd-dossier" data-anker="lnd-dossier" aria-label={tt("Dossier")}>
           {!dossier ? (
-            <div className="empty" data-anker="lnd-dossier-leer">
+            <LeerOderFehlerSchalter quelle={LN_DOSSIER_KEY}><div className="empty" data-anker="lnd-dossier-leer">
               {tt("Kein Dossier gewählt — links eine Baustelle wählen.")}
-            </div>
+            </div></LeerOderFehlerSchalter>
           ) : (
             <>
               <div className="lnd-d-kopf" data-anker="lnd-dossier-kopf">
@@ -362,6 +363,14 @@ export default function LnDossier({
                     {dossier.rechnung.nummern.length
                       ? dossier.rechnung.nummern.join(", ")
                       : <span className="lnd-offen">{tt(dossier.rechnung.hinweis)}</span>}
+                    {(dossier.rechnung.gutschriften || []).map((g) => (
+                      <div key={g.nummer} data-anker="lnd-gutschrift">
+                        {tt("Gutschrift")} {g.nummer}
+                        {g.betrag != null ? ` · ${euroOderStrich(g.betrag)}` : ""}
+                        {" · "}{g.bezug.length
+                          ? `${tt("zu Rechnung")} ${g.bezug.join(", ")}`
+                          : tt("Ursprungsrechnung unbekannt")}
+                      </div>))}
                   </dd></div>
                 <div className="lnd-paar"><dt>{tt("Monate")}</dt>
                   <dd className="lnd-mono">{dossier.zeitraum && dossier.zeitraum.monate.length

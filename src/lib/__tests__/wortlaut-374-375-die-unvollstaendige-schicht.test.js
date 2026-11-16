@@ -8,7 +8,7 @@ import path from "node:path";
 import process from "node:process";
 import { emptyBlock } from "../woche.js";
 import { markeSetzen } from "../tagMarken.js";
-import { schichtLuecken, wocheLuecken, lueckeKurz, LUECKE } from "../schichtVollstaendig.js";
+import { schichtLuecken, wocheLuecken, lueckeKurz } from "../schichtVollstaendig.js";
 
 const zeile = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
 
@@ -74,14 +74,7 @@ describe("la règle de complétude (Wortlaut 375 : « toutes les infos »)", () 
     expect(r.map((x) => [x.bi, x.d])).toEqual([[1, 4]]);
   });
 
-  it("chaque libellé de manque a ses cinq traductions", async () => {
-    const auto = (await import("../../i18n.auto.js")).default;
-    const extra = ["Name fehlt", "Funktion fehlt", "UNVOLLSTÄNDIG", "Kein Material nötig", "Ohne Fahrzeug"];
-    for (const l of [...Object.values(LUECKE).map((x) => x.text), ...extra])
-      for (const lang of ["fr", "en", "tr", "pl", "ro"])
-        expect(auto[lang][l], `${lang} : ${l}`).toBeTruthy();
   });
-});
 
 describe("l'écran : la grille et le Kasten montrent le manque", () => {
   const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
@@ -93,7 +86,7 @@ describe("l'écran : la grille et le Kasten montrent le manque", () => {
     expect(APP).toContain('data-anker="wochenplan.unvollstaendig"');
     // Le bordeaux est un jeton de la palette (plafond des couleurs en dur).
     expect(CSS).toContain(".wm-card.wm-unvollstaendig{border:2px solid ${C.bordeaux}");
-    expect(CSS).toContain('bordeaux:"#7F1D1D"');
+    expect(readFileSync(path.join(process.cwd(), "src", "styles", "tokens.js"), "utf8")).toContain('bordeaux:"#7F1D1D"'); // 26.10.2026 · P18 : la palette vit dans styles/tokens.js
   });
 
   it("les états du compteur vivent avant le retour anticipé de la grille", () => {

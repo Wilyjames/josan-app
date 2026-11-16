@@ -1,0 +1,42 @@
+{
+ "mutant": false,
+ "faelle": {
+  "hell-390": {
+   "n": 7,
+   "min": 4.91,
+   "texte": [
+    "vorbei",
+    "150 SA"
+   ],
+   "unter": []
+  },
+  "hell-1269": {
+   "n": 8,
+   "min": 4.91,
+   "texte": [
+    "vorbei",
+    "150 SA"
+   ],
+   "unter": []
+  },
+  "dunkel-390": {
+   "n": 7,
+   "min": 5.45,
+   "texte": [
+    "vorbei",
+    "150 SA"
+   ],
+   "unter": []
+  },
+  "dunkel-1269": {
+   "n": 8,
+   "min": 5.45,
+   "texte": [
+    "vorbei",
+    "150 SA"
+   ],
+   "unter": []
+  }
+ },
+ "rot": 0
+}

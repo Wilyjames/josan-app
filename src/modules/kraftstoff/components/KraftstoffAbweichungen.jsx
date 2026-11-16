@@ -8,7 +8,7 @@
 //  note ; cet écart + la note sont VISIBLES par Teamleiter, Geschäftsführung et
 //  Administrator (§ Überwachung). Composant autonome (lit les Anfragen lui-même).
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { useLeitstand } from "../hooks.js";
@@ -23,11 +23,11 @@ export default function KraftstoffAbweichungen() {
 
   return (
     <section className="sec" data-anker="kraftstoff-abweichungen">
-      <div className="sec-h"><span className="sec-n">⚖️</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚖️")}</span>
         <span className="sec-t">{tt("KRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet)")} ({abw.length})</span></div>
       <div className="sec-b">
         <div className="hint">
-          {tt("Der ins Kosten fließende Betrag ist immer der GESENDETE (freigegebene), nie der Vorschlag. Weicht er ab, begründet der Kraftstoff-Manager dies per Notiz — hier für Teamleitung, Geschäftsführung & Administrator einsehbar.")}
+          {tt("Der in die Kosten fließende Betrag ist immer der GESENDETE (freigegebene), nie der Vorschlag. Weicht er ab, begründet der Kraftstoff-Manager dies per Notiz — hier für Teamleitung, Geschäftsführung & Administrator einsehbar.")}
         </div>
         {/* 05.09.2026, vague PREMIUM — la liste a une forme connue : elle
             arrive en squelette, jamais derriere une phrase seule. */}
@@ -57,7 +57,7 @@ export default function KraftstoffAbweichungen() {
                       <span className="kf-item-d">{x.datum ? tsLabel(x.datum) : ""}</span>
                     </div>
                     <div className="kf-lt-betraege">
-                      <div className="kf-lt-b"><span className="kf-k">{tt("Vorschlag")}</span><b>{euro(x.vorschlag)}</b></div>
+                      <div className="kf-lt-b"><span className="kf-k">{tt("Vorschlag")}</span><b>{x.ohneVorschlag ? tt("ohne Vorschlag") : euro(x.vorschlag)}</b>{/* AUD-D11-402 (04.11.2026) */}</div>
                       <div className="kf-lt-b frei"><span className="kf-k">{tt("Gesendet")}</span><b>{euro(x.freigegeben)}</b></div>
                       <div className="kf-lt-b"><span className="kf-k">{tt("Differenz")}</span>
                         <b className={rot ? "neg" : ""}>{x.differenz > 0 ? "+" : ""}{euro(x.differenz)}</b></div>

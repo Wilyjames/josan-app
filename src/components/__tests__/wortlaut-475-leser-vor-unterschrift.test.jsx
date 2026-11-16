@@ -4,7 +4,7 @@
 //
 //  « Au moment de la signature le sakra comme le bauüberwacher doivent
 //  pouvoir voir le leistungsnachweis dans toute sa taille ..il doit pouvoir
-//  bien lire le leistungsnachweis de facon vollständigt » (Wilfrid, CEO).
+//  bien lire le leistungsnachweis de facon vollständigt » (Proprietaire, CEO).
 //
 //  CE QUE CE BANC TIENT :
 //   ① la géométrie du lecteur, pure : les deux zooms, la borne du pinçage,
@@ -213,7 +213,7 @@ describe("④ les trois chemins de la signature montent le même lecteur", () =>
     expect(ma).toMatch(/const r = await pdfAnsehen\(datei\);\s*return \{ \.\.\.r, plan \};/);
     // La Disposition.
     const phc = lies("src/modules/phasec/PhaseCSchirme.jsx");
-    expect(phc).toMatch(/return \{ \.\.\.\(await pdfAnsehen\(datei\)\), plan \};/);
+    expect(phc).toMatch(/return \{ \.\.\.\(await pdfAnsehen\(datei\)\), plan, gekuerzt \};/); // R34 : + le texte coupé sur le formulaire
     // Et `pdfAnsehen` rend bien la pièce.
     expect(lies("src/lib/dokument/geraet.js")).toMatch(/return \{ anzahl: seiten\.length, seiten, datei, herunterladen/);
   });

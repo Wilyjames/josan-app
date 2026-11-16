@@ -103,7 +103,7 @@ describe("UNITÉ · la fonction pure prépare la cellule sans rien écrire", () 
 
   it("clause 436 : une ligne déjà décomptée n'est jamais écrasée", () => {
     const { w } = welt();
-    w.blocks[0].pers[0].perDay[1].abgerechnet = "Franck Nami";
+    w.blocks[0].pers[0].perDay[1].abgerechnet = "Fabian Nack";
     const r = planSchichtVorbereiten({ weeks: [w], args: ARGS, stammdaten: STAMM, darf: ja, jetzt: JETZT });
     expect(r.ok).toBe(false);
     expect(r.refus.code).toBe("keine_zeile");
@@ -118,19 +118,19 @@ describe("UNITÉ · la fonction pure prépare la cellule sans rien écrire", () 
 });
 
 describe("UNITÉ · l'adaptateur écrit par updateWeek, une fois, avec sa trace", () => {
-  it("écrit la cellule, trace schicht_zugewiesen signé Josan, prévient la personne", async () => {
+  it("écrit la cellule, trace schicht_zugewiesen signé Josan, et se tait jusqu'à « Plan senden » (AUDIT-2 S1)", async () => {
     const { host, w, zaehler } = welt();
-    const r = await planSchreibenTuer(host)({ ...ARGS, von: "Wilfrid Nya" });
+    const r = await planSchreibenTuer(host)({ ...ARGS, von: "Proprietaire" });
     expect(r.ok).toBe(true);
     expect(r.spur).toBe(true);
-    expect(r.glocke).toBe(true);
+    expect(r.glocke).toBe(false);   // AUDIT-2 S1 : planification silencieuse (ordre du 24.10)
     expect(zaehler.update).toBe(1);
-    // 09.10.2026 · Wilfrid : « abgerechnet als » reçoit le nom posé en « gemeldet als ».
+    // 09.10.2026 · Proprietaire : « abgerechnet als » reçoit le nom posé en « gemeldet als ».
     expect(w.blocks[0].pers[0].perDay[1]).toMatchObject({ gemeldet: "Alain Nguemnang", maId: "m1", abgerechnet: "Alain Nguemnang", abMaId: "m1" });
     const e = zaehler.log[0];
     expect(e).toMatchObject({ domaene: "plan", aktion: "schicht_zugewiesen", akteur: "Josan", nachher: "Alain Nguemnang", ref: "2026-KW41" });
-    expect(e.details).toMatchObject({ freigegebenVon: "Wilfrid Nya", ueber: "assistent", maId: "m1", baustelle: "Kandel" });
-    expect(zaehler.sende[0]).toMatchObject({ an: "ma:m1", typ: "schicht_zuweisung" });
+    expect(e.details).toMatchObject({ freigegebenVon: "Proprietaire", ueber: "assistent", maId: "m1", baustelle: "Kandel" });
+    expect(zaehler.sende).toHaveLength(0);
   });
 
   it("sans « von » (personne n'a dit oui), rien ne s'écrit, la porte n'est même pas consultée", async () => {
@@ -143,7 +143,7 @@ describe("UNITÉ · l'adaptateur écrit par updateWeek, une fois, avec sa trace"
     for (const darf of [undefined, null]) {
       const { host, zaehler } = welt();
       const tuer = planSchreibenTuer({ ...host, darf });
-      await expect(tuer({ ...ARGS, von: "Wilfrid Nya" })).rejects.toThrow();
+      await expect(tuer({ ...ARGS, von: "Proprietaire" })).rejects.toThrow();
       expect(zaehler.update).toBe(0);
       expect(zaehler.log.length).toBe(0);
     }
@@ -152,7 +152,7 @@ describe("UNITÉ · l'adaptateur écrit par updateWeek, une fois, avec sa trace"
   it("un refus de la porte lève avec le motif ; ni écriture ni trace ni cloche", async () => {
     const { host, w, zaehler } = welt(() => ({ erlaubt: false, gruende: [{ code: "pruefschein", text: "Prüfungsschein fehlt." }] }));
     const avant = JSON.stringify(w);
-    await expect(planSchreibenTuer(host)({ ...ARGS, von: "Wilfrid Nya" })).rejects.toThrow("Prüfungsschein fehlt.");
+    await expect(planSchreibenTuer(host)({ ...ARGS, von: "Proprietaire" })).rejects.toThrow("Prüfungsschein fehlt.");
     expect(JSON.stringify(w)).toBe(avant);
     expect(zaehler.update + zaehler.log.length + zaehler.sende.length).toBe(0);
   });
@@ -163,7 +163,7 @@ describe("UNITÉ · l'adaptateur écrit par updateWeek, une fois, avec sa trace"
       ...host,
       logEreignis: async () => { throw new Error("x"); },
       sende: async () => { throw new Error("y"); },
-    })({ ...ARGS, von: "Wilfrid Nya" });
+    })({ ...ARGS, von: "Proprietaire" });
     expect(r.ok).toBe(true);
     expect([r.spur, r.glocke]).toEqual([false, false]);
     expect(w.blocks[0].pers[0].perDay[1].gemeldet).toBe("Alain Nguemnang");
@@ -175,7 +175,7 @@ describe("UNITÉ · dans le livre des ordres, le refus de la porte est un échec
   const phrase = "Plane Alain Nguemnang am 6.10. in Kandel als SA.";
   const ordre = () => zuAuftrag(lesen(phrase, { woerter: WOERTER, jetzt: JETZT }), { tueren: [...TUEREN_VORHANDEN, TUER.PLAN] });
   const lauf = (host) => auftragAusfuehren(ordre().auftrag, {
-    akteur: { name: "Wilfrid Nya", rolle: "master" },
+    akteur: { name: "Proprietaire", rolle: "master" },
     tueren: { planSchreiben: planSchreibenTuer(host), logEreignis: async () => {} },
     speicher: null, frage: phrase, jetzt: JETZT.toISOString(),
   });

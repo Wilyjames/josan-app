@@ -31,7 +31,7 @@
 //  LES ANCRES. Chaque zone et chaque geste porte un `data-anker` stable ;
 //  la liste et la recette sont dans le rapport (registre F7).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -44,7 +44,7 @@ import {
   verbrauchFehler, stornoGrundFehler, IST_UNBEKANNT,
 } from "../bewegung.js";
 // 01.10.2026 · décision 38 — le mot de la règle qui a joué sur « Noch draußen ».
-import { VERBRAUCHSART_WORT } from "../verbrauchsart.js";
+import { VERBRAUCHSART_WORT } from "../verbrauchsart.js"; import { verbrauchEreignisId } from "../verbrauchEreignis.js";   // eslint react-refresh : un fichier de composant n'exporte que des composants
 
 const txt = (v) => String(v == null ? "" : v).trim();
 /** Un nombre tel que la maison l'écrit : la virgule décimale, jamais le
@@ -193,7 +193,7 @@ export default function MaterialLageVerbrauch({
   const [neu, setNeu] = useState({ schluessel: "", menge: "" });
   const [fehler, setFehler] = useState("");
   // BUGS-947 · S170-8 — le drapeau d'occupation de la buchung.
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const sendung = useRef(null); // 27.10.2026 · audit n°9 — l'envoi en vol et SA clef d'événement
   const [stornoId, setStornoId] = useState("");
   const [stornoGrund, setStornoGrund] = useState("");
 
@@ -210,9 +210,9 @@ export default function MaterialLageVerbrauch({
     // pendant toute l'attente de `onVerbrauchBuchen`, donc un double clic
     // bookait la consommation DEUX fois. Le formulaire ne se vide qu'apres le
     // retour, ce qui laissait la fenetre grande ouverte.
-    if (busy) return;
+    if (busy) return; if (sendung.current) return; sendung.current = verbrauchEreignisId(); // 27.10.2026 · audit n°9 — le ref AVANT le premier await, et une clef par envoi
     setBusy(true);
-    try { await buchenJetzt(); } finally { setBusy(false); }
+    try { try { await buchenJetzt(); } finally { sendung.current = null; } } finally { setBusy(false); }
   };
   const buchenJetzt = async () => {
     setFehler("");
@@ -231,7 +231,7 @@ export default function MaterialLageVerbrauch({
     try {
       await onVerbrauchBuchen({ artikelId: gewaehlt.artikelId, name: gewaehlt.name,
         menge: neu.menge, einheit: gewaehlt.einheit, schicht,
-        geplant: gewaehlt.geplant });
+        geplant: gewaehlt.geplant, ereignisId: sendung.current });
       setNeu({ schluessel: "", menge: "" });
     } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
   };
@@ -313,7 +313,7 @@ export default function MaterialLageVerbrauch({
                   <td className="num mlv-zahl">{menge(z.verloren, z.einheit) || tt("—")}</td>
                   <td className="num mlv-zahl">
                     {z.offen == null
-                      ? <span className="mlv-mini">{tt("nicht gemessen")}</span>
+                      ? <OffenLeer zeile={z} />
                       : menge(z.offen, z.einheit)}
                     {z.offen != null && <ArtRegel zeile={z} />}
                   </td>
@@ -349,7 +349,7 @@ export default function MaterialLageVerbrauch({
                 <div className="mlv-paar"><dt>{tt("Verloren")}</dt>
                   <dd>{menge(z.verloren, z.einheit) || tt("—")}</dd></div>
                 <div className="mlv-paar"><dt>{tt("Noch draußen")}</dt>
-                  <dd>{z.offen == null ? tt("nicht gemessen") : menge(z.offen, z.einheit)}
+                  <dd>{z.offen == null ? <OffenLeer zeile={z} /> : menge(z.offen, z.einheit)}
                     {z.offen != null && <ArtRegel zeile={z} />}</dd></div>
               </dl>
               <Herkunft zeile={z} />
@@ -469,5 +469,36 @@ export default function MaterialLageVerbrauch({
         </div>
       )}
     </section>
+  );
+}
+
+
+// ============================================================
+//  11.11.2026 · « NOCH DRAUSSEN » QUAND LE NOMBRE N'EXISTE PAS
+//  (revue du module, M1.c-material).
+//
+//  Ce composant vit EN FIN DE FICHIER, et c'est voulu : le banc du Gate
+//  Sweep relève l'ancre `mlv-neu-buchen` par sa LIGNE dans ce fichier et la
+//  recopie dans les fiches de jour du drehbuch
+//  (`scripts/v10/lauf4/kontrollen.mjs`, `src/__tests__/lauf4/kontrollen.test.js` ①).
+//  Dix-sept lignes posées plus haut déplaçaient l'ancre et rendaient trois
+//  fiches de jour périmées — des artefacts que ce poste n'a pas le droit de
+//  refabriquer. Déclaration de fonction, donc hoistée : le composant plus
+//  haut l'emploie sans rien devoir à l'ordre des lignes.
+// ============================================================
+/**
+ *  « NOCH DRAUSSEN » QUAND LE NOMBRE N'EXISTE PAS. Deux causes, deux
+ *  phrases — elles ne se confondent pas :
+ *   · rien n'est sorti ni arrivé → « nicht gemessen » ;
+ *   · la ligne porte DEUX UNITÉS (S169-6, seconde moitié, 11.11) → le solde
+ *     n'est pas un nombre, et on NOMME les deux unités. Dire « nicht
+ *     gemessen » serait faux : c'est mesuré, mais pas en une seule unité.
+ */
+function OffenLeer({ zeile }) {
+  const e = (zeile && zeile.einheitKonflikt && (zeile.einheiten || []).filter(Boolean)) || [];
+  if (!e.length) return <span className="mlv-mini">{tt("nicht gemessen")}</span>;
+  return (
+    <span className="mlv-mini" data-anker={"mlv-offen-einheiten-" + zeile.schluessel}
+      title={tt("Mehrere Einheiten — keine Summe möglich")}>{e.join("/")}</span>
   );
 }

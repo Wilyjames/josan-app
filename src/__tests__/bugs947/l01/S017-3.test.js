@@ -41,9 +41,9 @@ describe("S017-3 / S017-4 · l'horloge du radar bat", () => {
   it("le radar et les goulots lisent bien ce `heute`", () => {
     const i = APP.indexOf("const[uhrTick,setUhrTick]=useState(0);");
     const apres = APP.slice(i, APP.indexOf("\n  //", i));
-    expect(apres).toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig)");
+    expect(apres).toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute,mat.rueckgaben).filter(r=>r.ueberfaellig)");
     // et `heute` est dans LEURS dependances, donc ils se rejouent au battement
-    expect(apres).toContain("[mat.inventar,mat.bewegungen,data.weeks,heute]");
+    expect(apres).toContain("[mat.inventar,mat.bewegungen,data.weeks,heute,mat.rueckgaben]");
   });
 
   it("le `new Date()` par rendu reste exclu — le cache des memos survit", () => {

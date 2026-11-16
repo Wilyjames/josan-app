@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC DE DESIGN — KOSTEN-INVENTAR : UNE SEULE ÉCHELLE DE TYPE (04.09.2026)
 //
-//  CE QU'IL MESURE, ET POURQUOI IL EXISTE. Constat de Wilfrid à l'écran,
+//  CE QU'IL MESURE, ET POURQUOI IL EXISTE. Constat de Proprietaire à l'écran,
 //  04.09.2026, 14 h, sur « KOSTEN-INVENTAR — WIE WIRKEN DIESE KOSTEN? (9) » :
 //  « les textes doivent être mieux designés et harmonisés dans ce module ;
 //  ce tableau doit être harmonisé, les textes mieux designés ; tous les
@@ -59,7 +59,7 @@ const rendu = (props = {}) =>
 describe("① le tableau rendu nomme le rôle de chaque texte au lieu de le peindre", () => {
   it("les cinq colonnes portent leur classe : ki-kopf, ki-kat, ki-wahl, ki-status, ki-wirkt, ki-betrag", () => {
     const h = rendu();
-    // 06.09.2026 (ordre de Wilfrid, 03 h 35) — LE BANC SE RESSERRE : la
+    // 06.09.2026 (ordre de Proprietaire, 03 h 35) — LE BANC SE RESSERRE : la
     // cinquième colonne, celle de l'ARGENT, entre dans la liste des rôles
     // nommés. Le montant courait avant dans la sous-ligne grise.
     for (const k of ["ki-tabelle", "ki-kopf", "ki-kat", "ki-kat-sub", "inp ki-wahl",
@@ -123,7 +123,7 @@ describe("① le tableau rendu nomme le rôle de chaque texte au lieu de le pein
     const h = rendu();
     // La catégorie réglée hors standard : le retour au standard est un BOUTON,
     // mais habillé comme la pastille voisine (même hauteur, même graisse).
-    expect(h).toMatch(/<button class="wchip ki-reset"/);
+    expect(h).toMatch(/<button (?:data-anker="[^"]*" )?class="wchip ki-reset"/);
     // La position qui porte sa propre règle : une pastille NOMMÉE, pas une
     // couleur posée en style en ligne.
     expect(h).toContain('class="wchip amber"');
@@ -199,7 +199,7 @@ describe("② la chaîne : le composant n'écrit plus une seule taille à la mai
   });
 
   // ------------------------------------------------------------
-  //  06.09.2026 · ORDRE DE WILFRID — « les textes sont trop grossiers ».
+  //  06.09.2026 · ORDRE DE PROPRIETAIRE — « les textes sont trop grossiers ».
   //  Trois mesures de plus, sur le TEXTE que le panneau met à l'écran.
   // ------------------------------------------------------------
   it("aucune phrase d'aide ne court : la plus longue tenait 352 signes", () => {
@@ -245,14 +245,14 @@ describe("③ src/styles.js porte l'échelle du Kosten-Inventar", () => {
   })();
 
   // ------------------------------------------------------------
-  //  06.09.2026 · ORDRE DE WILFRID (03 h 35) — « tu retravailleras aussi
+  //  06.09.2026 · ORDRE DE PROPRIETAIRE (03 h 35) — « tu retravailleras aussi
   //  l'onglet du tableau des Kosten : les textes sont trop grossiers ».
   //  DEUX RÈGLES DE CE BANC SE RESSERRENT, aucune ne se désarme :
   //   · l'étiquette de colonne descend de --fs-xs (11 px) à --fs-xxs (10 px),
   //     la taille que la maison donne à TOUS ses en-têtes de tableau
   //     (`.tbl th`) — une étiquette ne pèse pas plus que ce qu'elle étiquette ;
   //   · l'interlettre est INTERDITE, ici comme dans la carte Vorschlag du
-  //     material : Wilfrid les a fait retirer le 05.09 (« les textes sont
+  //     material : Proprietaire les a fait retirer le 05.09 (« les textes sont
   //     moches »). Le banc du 04.09 EXIGEAIT .06em ; il exige maintenant son
   //     absence, et il la mesure sur tout le bloc, pas sur une seule règle.
   // ------------------------------------------------------------
@@ -263,6 +263,17 @@ describe("③ src/styles.js porte l'échelle du Kosten-Inventar", () => {
     expect(r[0]).toContain("text-transform:uppercase");
     expect(r[0]).toMatch(/font-weight:600/);
     expect(r[0], "ordre du 06.09 : plus un seul letter-spacing").not.toContain("letter-spacing");
+  });
+
+  // 27.10.2026 · capture de Proprietaire — chaque ligne est sa propre grille : une
+  // piste `auto` y prend la largeur de SON contenu, et la ligne qui porte la
+  // pastille « 2× eigene Regel » décalait son sélecteur hors de l'alignement.
+  it("les pistes de la grille ne dépendent pas du contenu de la ligne (aucune piste auto)", () => {
+    const r = css.match(/\.ki-kopf,\.ki-zeile\{[^}]*\}/);
+    expect(r, "règle .ki-kopf,.ki-zeile{…} absente de src/styles.js").toBeTruthy();
+    const pistes = (r[0].match(/grid-template-columns:([^;]*)/) || [])[1] || "";
+    expect(pistes, "grid-template-columns absent").not.toBe("");
+    expect(pistes, "une piste auto suit le contenu de chaque ligne").not.toMatch(/\bauto\b/);
   });
 
   it("pas un letter-spacing dans tout le bloc .ki-* — l'ordre du 06.09 vaut pour chaque règle", () => {

@@ -1,7 +1,8 @@
 // ============================================================
 //  Export DATEV (493/633) — deux fichiers exploitables par le Steuerberater.
 //  Conventions DATEV/allemandes : séparateur « ; », décimale virgule,
-//  dates JJMMAAAA, encodage à sauver en UTF-8 (BOM ajouté au download).
+//  dates JJMMAAAA, encodage UTF-8. Le BOM ne se pose qu'au download, et
+//  jamais sur un fichier DATEV (règle du 27.10, `brand.js#csvMitBom`).
 //
 //   1) datevLohnCsv   — récap Lohn par Mitarbeiter (Personalnr, Stunden, Brutto)
 //                       pour l'import en préparation de paie.
@@ -13,6 +14,8 @@
 //  Fonctions PURES et testées. Le déclenchement du download est séparé
 //  (csvDownload) pour rester testable sans DOM.
 // ============================================================
+import { csvMitBom } from "./brand.js";
+
 const two = (n) => String(n).padStart(2, "0");
 
 // 03.09.2026, agents (rejeu du refus R01) — UN BELEGDATUM ALLEMAND PARTAIT
@@ -38,7 +41,7 @@ const DE_DATUM = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
 const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 // ============================================================
-//  16.10.2026 · BUGS-947 (constat L14, tranché par Wilfrid) — UN JOUR NU
+//  16.10.2026 · BUGS-947 (constat L14, tranché par Proprietaire) — UN JOUR NU
 //  ENTRAIT COMME MINUIT UTC ET ÉTAIT RELU AVEC DES ACCESSEURS LOCAUX.
 //
 //  LA MESURE QUI L'A SORTI. En jouant le banc F08 sous quatre fuseaux :
@@ -149,14 +152,14 @@ export function datevBetrag(x) {
 }
 
 /** Échappe un champ CSV (guillemets DATEV : double les " et entoure si besoin). */
-export function csvFeld(v, { immerQuote = false } = {}) {
-  const s = v == null ? "" : String(v);
+export function csvFeld(v, { immerQuote = false, formelSchutz = true } = {}) {   // F12f : formelSchutz — CSV de tableur ; les fichiers DATEV (import) le coupent et restent identiques à l'octet près (R34)
+  const roh = v == null ? "" : String(v), s = formelSchutz && /^[=+\-@\t\r]/.test(roh) && !/^[+-]?\d[\d.]*(?:,\d+)?$/.test(roh) ? "'" + roh : roh;   // « =HYPERLINK(…) » n'est pas exécuté par Excel ; un montant « -12,50 » reste un nombre
   const muss = immerQuote || /[";\n\r]/.test(s);
   const e = s.replace(/"/g, '""');
   return muss ? `"${e}"` : e;
 }
 
-function csvZeile(felder, opt) { return felder.map((f) => csvFeld(f, opt)).join(";"); }
+function csvZeile(felder, opt) { return felder.map((f) => csvFeld(f, { ...opt, formelSchutz: false })).join(";"); }   // F12f : seulement des fichiers DATEV ici
 
 // ============================================================
 //  1) DATEV Lohn — récap par Mitarbeiter
@@ -193,7 +196,7 @@ export function extfKopf({ berater = "", mandant = "", wjBeginn = "", von = "", 
   f[0] = "EXTF"; f[1] = "700"; f[2] = "21"; f[3] = "Buchungsstapel"; f[4] = "7";
   f[5] = datevDatum8(jetzt) + two(jetzt.getHours()) + two(jetzt.getMinutes())
     + two(jetzt.getSeconds()) + String(jetzt.getMilliseconds()).padStart(3, "0"); // Erzeugt-am AAAAMMJJHHMMSSFFF
-  // Q51 (02.09.2026, agents ; tranché par Wilfrid : « bug franc, réparer comme
+  // Q51 (02.09.2026, agents ; tranché par Proprietaire : « bug franc, réparer comme
   // la recommandation ») — L'EN-TÊTE PORTAIT DEUX DATES VOISINES DANS DEUX
   // FORMATS, ET LA CASE DE LA SACHKONTENLÄNGE PORTAIT UNE DATE. Dans l'ordre
   // officiel EXTF v700, le 13e champ (index 12) est le WJ-Beginn en AAAAMMJJ
@@ -205,7 +208,7 @@ export function extfKopf({ berater = "", mandant = "", wjBeginn = "", von = "", 
   f[14] = datevDatum8(von);
   f[15] = datevDatum8(bis);
   f[16] = bezeichnung;
-  return f.map((x) => csvFeld(x, { immerQuote: typeof x === "string" && x !== "" && isNaN(x) })).join(";");
+  return f.map((x) => csvFeld(x, { immerQuote: typeof x === "string" && x !== "" && isNaN(x), formelSchutz: false })).join(";");
 }
 
 // Colonnes de données du Buchungsstapel (sous-ensemble usuel et suffisant).
@@ -219,8 +222,8 @@ const BUCHUNG_KOPF = [
  *            datum, belegfeld1?, belegfeld2?, buchungstext? }] */
 export function datevBuchungenCsv(saetze, meta = {}) {
   // Convention DATEV : nombres/dates/comptes bruts ; champs texte entre guillemets.
-  const T = (v) => csvFeld(v == null ? "" : v, { immerQuote: true });
-  // Q50 (02.09.2026, agents ; tranché par Wilfrid : « un montant négatif sort
+  const T = (v) => csvFeld(v == null ? "" : v, { immerQuote: true, formelSchutz: false });
+  // Q50 (02.09.2026, agents ; tranché par Proprietaire : « un montant négatif sort
   // au DATEV en H avec sa valeur absolue ») — UNE GUTSCHRIFT SORTAIT COMME UN
   // DÉBIT DU MÊME MONTANT : le signe était effacé deux fois. `Math.abs` prenait
   // la valeur, et le sens était posé en dur à « S » par `rechnungenZuBuchungen`
@@ -362,11 +365,18 @@ export function buchungsstapelSaetze({ regRows = [], manuelle = [], usedNr = nul
 }
 
 // ============================================================
-//  Download (avec BOM UTF-8 pour Excel/DATEV)
+//  Download
+//  28.10.2026 · EXT-06 · BEFUND E06-2 — LE BOM PARTAIT AUSSI DANS LE DATEV.
+//  Cette porte posait « \uFEFF » devant TOUT fichier, donc devant
+//  `DATEV_Lohn_*.csv` et `DATEV_Buchungen_*.csv` (Statistik) : l'en-tête EXTF
+//  commençait par « \uFEFFEXTF ». La règle du 27.10 (Koordinator) est écrite
+//  dans `brand.js#csvMitBom` — BOM pour Excel, jamais pour un fichier DATEV —
+//  et les portes de la paie la suivaient déjà. On la DEMANDE ici, sans la
+//  recopier : le Rentabilität-CSV (n°88) garde son BOM.
 // ============================================================
 export function csvDownload(text, dateiname) {
   if (typeof document === "undefined") return;
-  const blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" });
+  const blob = new Blob([csvMitBom(dateiname, text)], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url; a.download = dateiname;

@@ -30,7 +30,7 @@ import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 const lohnZeilen = async () => (await verlaufListe("lohn")).filter((e) => e && e.aktion);
@@ -43,9 +43,10 @@ describe("R01 · A1 — qui ouvre, qui lit, qui ecrit, qui cloture", () => {
     // La porte de l'ecran : `ansichtenVon(drole)`. « lohnmonat » est le
     // Lohn-Monat, « loehne » les Stundensaetze, « lohnauto » le suivi.
     const voitLohnMonat = DROLE_ORDER.filter((d) => ansichtenVon(d).includes("lohnmonat"));
-    expect(voitLohnMonat.sort()).toEqual(["chefin", "lohn"]);
-    // L'Einsatzleitung a « lohnauto » et RIEN d'autre du Lohn (Bloc 15).
-    expect(ansichtenVon("einsatzleiter")).toContain("lohnauto");
+    expect(voitLohnMonat.sort()).toEqual(["chefin", "lohn", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 — il voit, il n'écrit pas :
+    expect(darfSchreiben("lohn", "qm")).toBe(false);
+    // G40 (Proprietaire 09.11, remplace le Bloc 15 / Q23) : l'Einsatzleitung ne voit EN AUCUN CAS les salaires — plus rien du Lohn, même pas le suivi.
+    expect(ansichtenVon("einsatzleiter")).not.toContain("lohnauto");
     expect(ansichtenVon("einsatzleiter")).not.toContain("lohnmonat");
     expect(ansichtenVon("einsatzleiter")).not.toContain("loehne");
     // Un profil inconnu n'ouvre rien.
@@ -130,7 +131,7 @@ describe("R01 · A3 — un cas de paie nait, se clarifie, se ferme ; A13 — cha
 
     const ev = (await lohnZeilen()).find((e) => e.aktion === "lohn_konfig_geaendert");
     expect(ev, "changer la regle de calcul de la paie est une decision").toBeTruthy();
-    expect(ev.akteur).toBe("Wilfrid Nya");        // la PERSONNE, pas la porte (n°159)
+    expect(ev.akteur).toBe("Proprietaire");        // la PERSONNE, pas la porte (n°159)
     expect(ev.ref).toBe(LOHN_KONFIG_KEY);         // le CHAMP
     expect(JSON.parse(ev.vorher)).toEqual({ rundung: alt.rundung });   // l'ANCIEN
     expect(JSON.parse(ev.nachher)).toEqual({ rundung: "euro" });       // le NOUVEAU

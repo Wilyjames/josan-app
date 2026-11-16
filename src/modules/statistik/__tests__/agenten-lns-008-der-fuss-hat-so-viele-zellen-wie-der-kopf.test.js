@@ -23,7 +23,7 @@
 //  C'est en n'en comptant qu'une qu'on laisse le trou se rouvrir — et il s'est
 //  rouvert une fois déjà.
 //
-//  06.09.2026 (ordre de Wilfrid, 03 h 35 · « le tableau des Kosten ») — IL EN
+//  06.09.2026 (ordre de Proprietaire, 03 h 35 · « le tableau des Kosten ») — IL EN
 //  MANQUAIT UN SIXIÈME : L'ÉCRAN. Le banc tenait les deux exports et laissait
 //  le HTML libre de se décaler, alors que c'est l'écran qu'on regarde pour
 //  vérifier les exports. Les tests ⑦ et ⑧ le comptent à leur tour, et ⑧
@@ -94,8 +94,8 @@ const pieds = (seg) => {
 };
 
 describe("LNS-008 · les cinq listes du tableau de rentabilité ont la même longueur", () => {
-  it("① l'en-tête compte ses colonnes, et il en a onze", () => {
-    expect(felder(quelle(), quelle().indexOf("const kopf = ["))).toBe(11);
+  it("① l'en-tête compte ses colonnes, et il en a douze (R3.4 S2 : + Unterkunft)", () => {
+    expect(felder(quelle(), quelle().indexOf("const kopf = ["))).toBe(12);
   });
 
   it("② les DEUX exports premium composent chacun un pied — PDF et Excel", () => {
@@ -146,7 +146,7 @@ describe("LNS-008 · les cinq listes du tableau de rentabilité ont la même lon
   });
 
   // ============================================================
-  //  06.09.2026 · ORDRE DE WILFRID (03 h 35) — « le tableau des Kosten ».
+  //  06.09.2026 · ORDRE DE PROPRIETAIRE (03 h 35) — « le tableau des Kosten ».
   //  LE BANC SE RESSERRE : il ne mesurait que les DEUX EXPORTS. Le troisième
   //  lecteur du même tableau — l'ÉCRAN — n'était compté nulle part, alors que
   //  c'est lui qu'on regarde pour vérifier les deux autres. Le décalage
@@ -168,8 +168,8 @@ describe("LNS-008 · les cinq listes du tableau de rentabilité ont la même lon
     return src.slice(a, z).replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
   };
   const zellen = (frag, marque) => (frag.match(new RegExp(`<${marque}\\b`, "g")) || []).length;
-  const KOPF = 11;   // Baustelle · Kunde · Erlös · Lohn · Kraftstoff · Material
-                     // · Sonstige · davon Pauschal · Kosten · Gewinn · Marge
+  const KOPF = 12;   // Baustelle · Kunde · Erlös · Lohn · Kraftstoff · Material
+                     // · Unterkunft (R3.4 S2) · Sonstige · Pauschal · Kosten · Gewinn · Marge
   const GESTE = 1;   // la colonne des boutons — no-print, rien à additionner
 
   it("⑦ l'ÉCRAN : en-tête, corps et pied portent les mêmes onze cellules (+ celle des gestes)", () => {

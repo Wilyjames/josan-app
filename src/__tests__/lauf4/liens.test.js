@@ -33,6 +33,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
+import { registreLesen } from "../../../scripts/v10/lauf4/liens-format.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL = join(RACINE, ZIEL_REL);
@@ -54,14 +55,17 @@ const SCHREIBT = /\bsSet\s*\(|\bschreibungVormerken\s*\(|\.\s*(?:setItem|removeI
 /** Une lecture se lit sur sa ligne : une primitive de lecture, ou l'appel du
  *  dernier maillon de son chemin (la porte ou la fonction par laquelle elle lit). */
 function liestAufZeile(text, l) {
-  if (/\bsGet(?:Praefix)?\s*\(|\.\s*getItem\s*\(|\.\s*rpc\s*\(|\.\s*from\s*\(|\.\s*select\s*\(|queryKey/.test(text)) return true;
+  if (/\bsGet(?:Praefix|Viele)?\s*\(|\.\s*getItem\s*\(|\.\s*rpc\s*\(|\.\s*from\s*\(|\.\s*select\s*\(|queryKey/.test(text)) return true;
   const via = l.via || [];
   if (!via.length) return false;
   const letzter = String(via[via.length - 1]);
   const name = letzter.includes("#") ? letzter.split("#")[1].split(".").pop() : letzter.split(".").pop();
   // le nom tel que la ligne l'écrit, quand un import le renomme (`als`)
   const namen = [name, ...(l.als ? [String(l.als).split(/[.(]/).filter(Boolean).pop()] : [])];
-  return namen.some((n) => new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\b").test(text));
+  // 29.10.2026 · Koordinator #36 6495236937 : le nom est MASQUÉ en entier (échappement standard) — il doit toujours
+  //  se lire mot pour mot sur la ligne ; un nom qui porte `(` ou `"` ne fait plus tomber la regex, il échoue.
+  const masque = (n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return namen.some((n) => new RegExp("\\b" + masque(n) + "\\b").test(text));
 }
 
 /** Les fautes d'un relevé : lignes absentes, ligne qui ne porte pas le geste,
@@ -91,7 +95,7 @@ let erste, zweite, registre, plan, planGeschrieben;
 beforeAll(async () => {
   erste = await liensBerechnen(RACINE);
   zweite = await liensBerechnen(RACINE);
-  registre = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
+  registre = existsSync(ZIEL) ? registreLesen(ZIEL) : null;
   plan = registre ? planBerechnen(RACINE, registre) : null;
   planGeschrieben = existsSync(PLAN) ? JSON.parse(readFileSync(PLAN, "utf8")) : null;
 }, 600000);

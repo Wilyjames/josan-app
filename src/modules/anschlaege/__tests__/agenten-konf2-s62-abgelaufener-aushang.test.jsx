@@ -219,7 +219,8 @@ describe("KONF2 S62 ③ · la carte périmée reste visible pour la gestion et n
     const bewegt = Object.keys({ ...a, ...r.anschlag })
       .filter((k) => JSON.stringify(a[k]) !== JSON.stringify(r.anschlag[k]));
     expect(bewegt.sort(), "une seule variable de FOND bouge : la date de fin (le reste est la marque de ✎)")
-      .toEqual(["geaendertAm", "geaendertGrund", "geaendertVon", "gueltigBis", "inhaltGeaendertAm"].sort());
+      // AUD-D07-G2-008 (04.11.2026) : `geaendertVonRolle` rejoint la marque de ✎ (le profil de qui a modifié) ; le FOND reste la seule date de fin.
+      .toEqual(["geaendertAm", "geaendertGrund", "geaendertVon", "geaendertVonRolle", "gueltigBis", "inhaltGeaendertAm"].sort());
     //  `inhaltGeaendertAm` figure dans cette liste pour une raison de FORME et
     //  non de fond : `erstellen` laisse le champ ABSENT, `aendern` l'écrit
     //  `null`. Les deux sont faux, `lesungGueltig` les traite pareil — aucune

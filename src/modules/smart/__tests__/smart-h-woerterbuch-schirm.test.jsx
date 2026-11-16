@@ -43,7 +43,7 @@ describe("Wörterbuch · l'écran", () => {
     const h = rendre({ liste: LISTE });
     expect(h).toContain('data-anker="woerterbuch-eintrag"');
     expect(h).toContain("Admin Muster");
-    expect(h).toContain("2026-10-07");
+    expect(h).toContain("07.10.2026"); expect(h).not.toContain("2026-10-07");   // MOD-SMART 11.11 : le même jour, lu TT.MM.JJJJ (jour de Berlin) et plus en ISO brut
   });
   it("⑤ le fichier de classes tient la charte", () => {
     const css = readFileSync(new URL("../woerterbuch.css.txt", import.meta.url), "utf8");

@@ -3,8 +3,8 @@
 //  indisponible, capacité, adresse incorrecte, refus, passager sans
 //  solution — chaque cas ouvert jusqu'à une DÉCISION humaine, tracée.
 // ============================================================
-import { tt } from "../../../i18n.js";
-import { fgProblemRepository } from "../repository.js";
+import { useState } from "react"; import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { fgProblemRepository } from "../repository.js"; import { tagDe } from "../fgTueren1111.js";   // rev 11.11 : la date lue en allemand
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -24,11 +24,11 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   // laissait l ecran ouvrir et rouvrir des cas.
   const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
   const offen = probleme.filter((p) => p.status === "offen");
-  const geklaert = probleme.filter((p) => p.status !== "offen");
+  const geklaert = probleme.filter((p) => p.status !== "offen"); const [alleGeklaert, setAlleGeklaert] = useState(false);   /* BA-05 · VT2609 AB2-6 : au-delà des 8 derniers, un cas clarifié reste réouvrable */
   const fgVon = (id) => fahrgemeinschaften.find((f) => f.id === id);
 
   const klaeren = async (p) => {
-    const a = await frage({ titel: tt("Wie wurde es gelöst? (bleibt im Verlauf)"),
+    const a = await frage({ gefahr: false, titel: tt("Wie wurde es gelöst? (bleibt im Verlauf)"),
       eingabe: { label: tt("Lösung"), pflicht: true }, okLabel: tt("Geklärt") });
     if (!a || !a.ok) return;
     const grund = a.text;
@@ -39,7 +39,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
   };
 
   const wiederOeffnen = async (p) => {
-    const a = await frage({ titel: tt("Warum ist der Fall wieder offen? (Pflicht)"),
+    const a = await frage({ gefahr: false, titel: tt("Warum ist der Fall wieder offen? (Pflicht)"),
       eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Wieder öffnen") });
     if (!a || !a.ok || !String(a.text).trim()) return;
     try {
@@ -50,7 +50,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">⚠</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
         <span className="sec-t">{tt("PROBLEME")} ({offen.length} {tt("offen")})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Jeder Fall bleibt offen, bis ein Mensch entscheidet — nichts löst sich von selbst auf. Die Klärung wandert in den Verlauf.")}</div>
@@ -71,7 +71,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
             <div key={p.id} className="drow" data-anker="einsatzleiter-fg-fahrer-fehlt" data-id={p.id}>
               <span className="w150 dchip"><span className="wchip red">{tt(TYP_WORT[p.typ] || p.typ)}</span></span>
               <span className="grow">{p.text}
-                {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {fg.datum}</span> : null}</span>
+                {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {tagDe(fg.datum)}</span> : null}</span>
               {/* BUGS-947 S131-7 : « klären » n avait AUCUN controle de droit,
                   alors que « wieder öffnen » en avait un. Clarifier un cas est
                   une ecriture, et la porte `fgProblemRepository` la refuse deja
@@ -98,7 +98,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               maison a sa graphie nommée pour « rangé, encore lisible » —
               `.drow.dim`. Et le jeton ne portait qu'un « ✓ » de 12 px : la
               colonne d'état changeait de largeur d'une liste à l'autre. */}
-          {geklaert.slice(-8).reverse().map((p) => (
+          {geklaert.length > 8 && <button className="linkbtn no-print" data-anker="fg-problem-alle-geklaert" onClick={() => setAlleGeklaert((x) => !x)}>{alleGeklaert ? tt("nur die letzten 8 zeigen") : `${tt("alle geklärten Fälle zeigen")} (${geklaert.length})`}</button>}{(alleGeklaert ? geklaert : geklaert.slice(-8)).slice().reverse().map((p) => (
             <div key={p.id} className="drow dim">
               <span className="w150 dchip"><span className="wchip green">✓ {tt("Geklärt")}</span></span>
               <span className="grow">{p.text}</span>

@@ -1,0 +1,38 @@
+{
+  "quand": "2026-10-22T12:52:13.701Z",
+  "konto": "p-rolle-unterkunft",
+  "staging": true,
+  "etapes": [
+    {
+      "id": "H-A",
+      "site": "A",
+      "baustelle_resolue": null,
+      "erreur": "aucune option de datalist ne contient \"A\" : Baustelle A invisible depuis ce formulaire"
+    },
+    {
+      "id": "H-B",
+      "site": "B",
+      "baustelle_resolue": null,
+      "erreur": "aucune option de datalist ne contient \"B\" : Baustelle B invisible depuis ce formulaire"
+    },
+    {
+      "id": "H-C",
+      "site": "C",
+      "baustelle_resolue": null,
+      "erreur": "aucune option de datalist ne contient \"C\" : Baustelle C invisible depuis ce formulaire"
+    }
+  ],
+  "build_servi": "index-DDW1eYaE.js",
+  "selection_kw45": {
+    "ok": true,
+    "art": "hauswahl",
+    "treffer": "enthalten-alle",
+    "text": "KW 45 · 02.11-08.11.26",
+    "wert": "7"
+  },
+  "baustellen_visibles_sur_plan": [],
+  "logements_existants_avant": [],
+  "deja_presents": [],
+  "datalist_baustelle_options": [],
+  "erreur_fatale": "page.waitForTimeout: Target page, context or browser has been closed"
+}

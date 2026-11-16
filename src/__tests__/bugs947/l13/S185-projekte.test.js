@@ -69,7 +69,7 @@ describe("S185-3 — un Soll de « 8,5 » produit enfin son Nachtrag", () => {
     const st = k.find((x) => x.ref === "st:VA");
     expect(st, "le candidat existe").toBeTruthy();
     expect(st.menge).toBe(1.5);
-    expect(st.betreff).toContain("8.5 h vereinbart");
+    expect(st.betreff).toContain("8,5 h vereinbart");   // W3 · 27.10 (Koordinator) : l'app ne parle qu'allemand — virgule décimale
   });
 
   it("l'ancienne comparaison ne faisait NI une branche NI l'autre", () => {

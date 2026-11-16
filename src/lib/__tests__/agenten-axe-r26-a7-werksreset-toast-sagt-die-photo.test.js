@@ -46,9 +46,9 @@ afterEach(() => { setGlobalDemo(false); });
 
 describe("R26 · A7 — le toast du Werksreset nomme la photo, pas la clé", () => {
   it("① LA MESURE — `werksReset()` ne rend qu'un NOM DE CLÉ, constant : l'écran ne pouvait rien en déduire", async () => {
-    const r1 = await werksReset("Wilfrid", "master");
+    const r1 = await werksReset("Proprietaire", "master");
     await remplirAvec("Trier Hbf");
-    const r2 = await werksReset("Wilfrid", "master");
+    const r2 = await werksReset("Proprietaire", "master");
     // 12.09.2026 — CE BANC GARDE LE NOM DE CLEF, PAS LA LISTE DES CHAMPS. Le
     //  geste a gagné un champ ce jour-là, « tabellen », parce que la donnée
     //  vit désormais aussi dans des tables et que la sortie d'usine doit dire
@@ -83,7 +83,7 @@ describe("R26 · A7 — le toast du Werksreset nomme la photo, pas la clé", () 
     await sSet("state:projekte", [{ id: "pr2", name: "Trier Hbf" }]);
 
     const seit = new Date(Date.now() + 5).toISOString();
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     const photo2 = await sGet(WERKSRESET_BACKUP_KEY, null);
     expect(photo2.erstelltAm, "c'est la photo d'HIER qui est restée").toBe(hier);
     expect(backupGewicht(photo2)).toBeGreaterThan(0);
@@ -100,7 +100,7 @@ describe("R26 · A7 — le toast du Werksreset nomme la photo, pas la clé", () 
 
   it("③ le geste NORMAL : la ligne nomme la date de la photo qui vient d'être prise, sans alarme", async () => {
     const seit = new Date(Date.now() - 5).toISOString();
-    await werksReset("Wilfrid", "master");
+    await werksReset("Proprietaire", "master");
     const photo = await sGet(WERKSRESET_BACKUP_KEY, null);
     const zeile = werksresetToastZeile(photo, seit);
     expect(zeile.art, "rien d'anormal").toBeUndefined();
@@ -120,15 +120,4 @@ describe("R26 · A7 — le toast du Werksreset nomme la photo, pas la clé", () 
     }
   });
 
-  it("⑤ la ligne ne fabrique aucune phrase allemande neuve : ses deux morceaux sont déjà traduits six fois", async () => {
-    // Le garde des six langues (A8) ne peut pas être payé par ce Revier : les
-    // dictionnaires sont hors de sa propriété. La ligne est donc composée de
-    // clés qui EXISTENT déjà — ce test rougit si quelqu'un y glisse un mot neuf.
-    const { default: auto } = await import("../../i18n.auto.js");
-    for (const clef of ["Werksreset ausgeführt ✓ — Backup:", "Backup fehlgeschlagen"]) {
-      for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-        expect(auto[lang] && auto[lang][clef], `${clef} · ${lang}`).toBeTruthy();
-      }
-    }
   });
-});

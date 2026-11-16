@@ -1,11 +1,11 @@
 // Wortlaut 459 : « Partt dans l app ou c est comme ca doit etre rapidement
-// corriger » (Wilfrid, CEO). Les listes de choix natives ne paraissent plus
+// corriger » (Proprietaire, CEO). Les listes de choix natives ne paraissent plus
 // dans l'app ; ce module en est la loi écrite.
 // ============================================================
 //  CLAUSE 459 — UNE LISTE DE CHOIX DE LA MAISON, À LA PLACE DE CELLE DU
 //  SYSTÈME.
 //
-//  CE QUE WILFRID A VU, deux fois, en photo : « C trop moche ca », puis
+//  CE QUE PROPRIETAIRE A VU, deux fois, en photo : « C trop moche ca », puis
 //  « Partt dans l app ou c est comme ca doit etre rapidement corriger ». Un
 //  `<select>` natif sur Android ouvre la liste du SYSTÈME : grand panneau
 //  gris, boutons radio d'Android, par-dessus l'écran, sans un seul trait de
@@ -34,11 +34,11 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
-import { optionenVon, blattLage } from "./josanWahlOptionen.js";
+import { optionenVon, blattLage, zeileZeigen } from "./josanWahlOptionen.js";
 
 // ============================================================
 //  WORTLAUT 511 (08.10.2026, 15 h 12) : « ici beuague je ne peux pas
-//  selectionner le chantier pour le LN-vorbereitung » (Wilfrid, CEO).
+//  selectionner le chantier pour le LN-vorbereitung » (Proprietaire, CEO).
 //
 //  CE QUE LA MESURE A DIT (bureau, 1280 x 900, souris, les deux semaines de
 //  production de la clause 377 injectees dans le harnais) : le cablage, la
@@ -83,8 +83,13 @@ export default function JosanWahl({
   // bloc, ce qui ferme la famille entiere. Et `style` reste sur l ENVELOPPE,
   // comme elle l avait vu : un `style` pose sur un select visait sa boite,
   // pas son bouton interieur.
-  value, onChange, children, disabled = false, className = "", platzhalter, style, ...reste
+  value, onChange, children, disabled = false, className = "", platzhalter, style, lesen = false, ...reste
 }) {
+  // Audit 10.11.2026 (écrans M3) — `lesen` : un choix qui n'ÉCRIT rien (un filtre). Sous le garde de lecture seule
+  // d'un écran (`<fieldset disabled>`, Fuhrpark), un <button> est gris quoi qu'on fasse ; le déclencheur devient alors
+  // un `role="button"` qui n'est pas un contrôle de formulaire (même échappement que LeseKnopf / LeseFeld). La
+  // feuille part déjà dans le corps du document, hors du garde.
+  const Ausloeser = lesen ? "span" : "button";
   const anker = reste["data-anker"];
   const [offen, setOffen] = useState(false);
   const [zeiger, setZeiger] = useState(-1);
@@ -94,7 +99,7 @@ export default function JosanWahl({
   const blattId = useId();
   const knopf = useRef(null);
   const blatt = useRef(null);
-  const leinwand = useRef(null);
+  const leinwand = useRef(null); const blattRef = useCallback((n) => { blatt.current = n; if (n) zeileZeigen(n, n.querySelector(".jw-zeiger")); }, []);   // audit 11.11 : à l ouverture, la ligne choisie est dans la vue
   const options = useMemo(() => optionenVon(children), [children]);
   // Wortlaut 512 : la ligne la plus longue, mesuree sur une toile avec la
   // police du bouton, en gras (la ligne choisie l est, et c est la plus
@@ -131,9 +136,9 @@ export default function JosanWahl({
   const waehlen = useCallback((o) => {
     if (!o || o.gesperrt) return;
     // La MÊME forme qu'un <select> : l'appelant ne change pas d'une lettre.
-    if (onChange) onChange({ target: { value: o.wert } });
+    if (onChange && o.wert !== wert) onChange({ target: { value: o.wert } });   // revue 11.11 : comme le natif, reprendre la ligne choisie n'émet rien
     schliessen();
-  }, [onChange, schliessen]);
+  }, [onChange, schliessen, wert]);
 
   // Le clic à côté referme. Posé seulement quand la feuille est ouverte :
   // un écouteur qui vit tout le temps est un écouteur qu'on oublie.
@@ -152,7 +157,7 @@ export default function JosanWahl({
   // depuis ces ecouteurs, jamais dans le corps de l effet.
   useEffect(() => {
     if (!offen || typeof window === "undefined") return undefined;
-    const folgen = () => setLage(messen());
+    const folgen = (ev) => { if (ev && blatt.current && ev.target instanceof Node && blatt.current.contains(ev.target)) return; setLage(messen()); };   // audit 11.11 : la feuille qui défile ne se remesure pas
     window.addEventListener("resize", folgen);
     window.addEventListener("scroll", folgen, true);
     return () => { window.removeEventListener("resize", folgen); window.removeEventListener("scroll", folgen, true); };
@@ -174,8 +179,8 @@ export default function JosanWahl({
       if (ev.key === "Enter" || ev.key === " " || ev.key === "ArrowDown") { ev.preventDefault(); ouvrir(); }
       return;
     }
-    if (ev.key === "Escape") { ev.preventDefault(); schliessen(); return; }
-    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); waehlen(options[zeiger]); return; }
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); schliessen(); return; }   // audit 11.11 : Échap ferme la LISTE, pas la fenêtre autour (écouteurs window)
+    if (ev.key === "Tab") { setOffen(false); return; } if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); waehlen(options[zeiger]); return; }   // audit 11.11 : Tab quitte la liste, elle se ferme (sans retenir Tab)
     if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
       ev.preventDefault();
       const pas = ev.key === "ArrowDown" ? 1 : -1;
@@ -184,7 +189,7 @@ export default function JosanWahl({
         i = (i + pas + options.length) % options.length;
         if (!options[i].gesperrt) break;
       }
-      setZeiger(i);
+      setZeiger(i); zeileZeigen(blatt.current, blatt.current && blatt.current.children[i]);   // audit 11.11 : le curseur du clavier reste dans la vue
       return;
     }
     // La première lettre, comme dans un <select> : on va au suivant qui commence par elle.
@@ -193,7 +198,7 @@ export default function JosanWahl({
       const depart = zeiger + 1;
       for (let n = 0; n < options.length; n++) {
         const i = (depart + n) % options.length;
-        if (!options[i].gesperrt && options[i].text.toLowerCase().startsWith(c)) { setZeiger(i); return; }
+        if (!options[i].gesperrt && options[i].text.toLowerCase().startsWith(c)) { setZeiger(i); zeileZeigen(blatt.current, blatt.current && blatt.current.children[i]); return; }
       }
     }
   };
@@ -206,7 +211,7 @@ export default function JosanWahl({
   // lecture de ref au rendu.
   const schwebt = !!lage;
   const feuille = !offen ? null : (
-      <div className={"jw-blatt" + (schwebt ? " jw-schwebt" : "")} ref={blatt} id={blattId} role="listbox" tabIndex={-1}
+      <div className={"jw-blatt" + (schwebt ? " jw-schwebt" : "")} ref={blattRef} id={blattId} role="listbox" tabIndex={-1}
         style={schwebt ? lage : undefined}
         aria-activedescendant={zeiger >= 0 && options[zeiger] ? blattId + "-o-" + zeiger : undefined}
         onKeyDown={taste} data-anker={anker ? anker + ".blatt" : undefined}>
@@ -229,16 +234,16 @@ export default function JosanWahl({
 
   return (
     <div className={"jw" + (className ? " " + className : "")} style={style}>
-      <button type="button" ref={knopf} className="jw-knopf"
-        disabled={disabled} title={disabled ? tt("Gesperrt") : undefined} {...reste}
+      <Ausloeser {...(lesen ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined } : { type: "button", disabled })} ref={knopf} className="jw-knopf"
+        title={disabled ? tt("Gesperrt") : undefined} {...reste}
         aria-haspopup="listbox" aria-expanded={offen} aria-controls={offen ? blattId : undefined}
-        onClick={basculer} onKeyDown={taste}>
+        onClick={lesen && disabled ? undefined : basculer} onKeyDown={lesen && disabled ? undefined : taste}>
         {/* Wortlaut 474 : au téléphone, un libellé long s'ellipse ; le title le
             dit en entier (une liste ne coupe jamais sans le dire). */}
         <span className={"jw-wert" + (gewaehlt ? "" : " jw-leer")}
           title={typeof text === "string" && text ? text : undefined}>{text}</span>
         <span className="jw-pfeil" aria-hidden="true">▾</span>
-      </button>
+      </Ausloeser>
       {feuilleGesetzt}
     </div>
   );

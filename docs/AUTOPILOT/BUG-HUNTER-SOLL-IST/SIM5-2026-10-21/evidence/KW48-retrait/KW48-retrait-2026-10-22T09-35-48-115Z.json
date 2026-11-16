@@ -1,0 +1,321 @@
+{
+  "konto": "p-rolle-einsatzleiter",
+  "quand": "2026-10-22T09:31:30.561Z",
+  "cibles": [
+    "Musterstadt A - déroulement nominal",
+    "Musterstadt B - imprévus",
+    "Musterstadt C - évolution de commande",
+    "(ohne Namen)"
+  ],
+  "resultats": [
+    {
+      "nom_attendu": "Musterstadt A - déroulement nominal",
+      "index_trouve": 13,
+      "lignes_avant": [
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B07 Kaiserslautern",
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B02 Mannheim",
+        "VT2609-B06 Nürnberg",
+        "VT2609-B02 Mannheim",
+        "VT2609-B03 Karlsruhe",
+        "VT2609-B02 Mannheim",
+        "VT2609-B02 Mannheim",
+        "VT2609-B04 Saarbrücken",
+        "VT2609-B06 Nürnberg",
+        "Musterstadt A - déroulement nominal",
+        "(ohne Namen)",
+        "Musterstadt B - imprévus",
+        "Musterstadt C - évolution de commande"
+      ],
+      "kasten_ouvert": true,
+      "nom_dans_le_detail": "Musterstadt A - déroulement nominal",
+      "bouton_present": 1,
+      "mot_champ_present": 1,
+      "boutons_confirmation": 1,
+      "k2detail_apres": 0,
+      "lignes_apres_reload": [
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B07 Kaiserslautern",
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B02 Mannheim",
+        "VT2609-B06 Nürnberg",
+        "VT2609-B02 Mannheim",
+        "VT2609-B03 Karlsruhe",
+        "VT2609-B02 Mannheim",
+        "VT2609-B02 Mannheim",
+        "VT2609-B04 Saarbrücken",
+        "VT2609-B06 Nürnberg",
+        "Musterstadt A - déroulement nominal",
+        "(ohne Namen)",
+        "Musterstadt B - imprévus",
+        "Musterstadt C - évolution de commande"
+      ]
+    },
+    {
+      "nom_attendu": "Musterstadt B - imprévus",
+      "index_trouve": 15,
+      "lignes_avant": [
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B07 Kaiserslautern",
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B02 Mannheim",
+        "VT2609-B06 Nürnberg",
+        "VT2609-B02 Mannheim",
+        "VT2609-B03 Karlsruhe",
+        "VT2609-B02 Mannheim",
+        "VT2609-B02 Mannheim",
+        "VT2609-B04 Saarbrücken",
+        "VT2609-B06 Nürnberg",
+        "Musterstadt A - déroulement nominal",
+        "(ohne Namen)",
+        "Musterstadt B - imprévus",
+        "Musterstadt C - évolution de commande"
+      ],
+      "kasten_ouvert": true,
+      "nom_dans_le_detail": "Musterstadt B - imprévus",
+      "bouton_present": 1,
+      "mot_champ_present": 1,
+      "boutons_confirmation": 1,
+      "k2detail_apres": 0,
+      "lignes_apres_reload": [
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B07 Kaiserslautern",
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B02 Mannheim",
+        "VT2609-B06 Nürnberg",
+        "VT2609-B02 Mannheim",
+        "VT2609-B03 Karlsruhe",
+        "VT2609-B02 Mannheim",
+        "VT2609-B02 Mannheim",
+        "VT2609-B04 Saarbrücken",
+        "VT2609-B06 Nürnberg",
+        "Musterstadt A - déroulement nominal",
+        "(ohne Namen)",
+        "Musterstadt B - imprévus",
+        "Musterstadt C - évolution de commande"
+      ]
+    },
+    {
+      "nom_attendu": "Musterstadt C - évolution de commande",
+      "index_trouve": 16,
+      "lignes_avant": [
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B07 Kaiserslautern",
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B02 Mannheim",
+        "VT2609-B06 Nürnberg",
+        "VT2609-B02 Mannheim",
+        "VT2609-B03 Karlsruhe",
+        "VT2609-B02 Mannheim",
+        "VT2609-B02 Mannheim",
+        "VT2609-B04 Saarbrücken",
+        "VT2609-B06 Nürnberg",
+        "Musterstadt A - déroulement nominal",
+        "(ohne Namen)",
+        "Musterstadt B - imprévus",
+        "Musterstadt C - évolution de commande"
+      ],
+      "kasten_ouvert": true,
+      "nom_dans_le_detail": "Musterstadt C - évolution de commande",
+      "bouton_present": 1,
+      "mot_champ_present": 1,
+      "boutons_confirmation": 1,
+      "k2detail_apres": 0,
+      "lignes_apres_reload": [
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B07 Kaiserslautern",
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B02 Mannheim",
+        "VT2609-B06 Nürnberg",
+        "VT2609-B02 Mannheim",
+        "VT2609-B03 Karlsruhe",
+        "VT2609-B02 Mannheim",
+        "VT2609-B02 Mannheim",
+        "VT2609-B04 Saarbrücken",
+        "VT2609-B06 Nürnberg",
+        "Musterstadt A - déroulement nominal",
+        "(ohne Namen)",
+        "Musterstadt B - imprévus",
+        "Musterstadt C - évolution de commande"
+      ]
+    },
+    {
+      "nom_attendu": "(ohne Namen)",
+      "index_trouve": 14,
+      "lignes_avant": [
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B07 Kaiserslautern",
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B02 Mannheim",
+        "VT2609-B06 Nürnberg",
+        "VT2609-B02 Mannheim",
+        "VT2609-B03 Karlsruhe",
+        "VT2609-B02 Mannheim",
+        "VT2609-B02 Mannheim",
+        "VT2609-B04 Saarbrücken",
+        "VT2609-B06 Nürnberg",
+        "Musterstadt A - déroulement nominal",
+        "(ohne Namen)",
+        "Musterstadt B - imprévus",
+        "Musterstadt C - évolution de commande"
+      ],
+      "kasten_ouvert": true,
+      "nom_dans_le_detail": "",
+      "bouton_present": 1,
+      "mot_champ_present": 1,
+      "boutons_confirmation": 1,
+      "k2detail_apres": 0,
+      "lignes_apres_reload": [
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B07 Kaiserslautern",
+        "VT2609-B05 Darmstadt",
+        "VT2609-B01 Frankfurt",
+        "VT2609-B02 Mannheim",
+        "VT2609-B06 Nürnberg",
+        "VT2609-B02 Mannheim",
+        "VT2609-B03 Karlsruhe",
+        "VT2609-B02 Mannheim",
+        "VT2609-B02 Mannheim",
+        "VT2609-B04 Saarbrücken",
+        "VT2609-B06 Nürnberg",
+        "Musterstadt A - déroulement nominal",
+        "(ohne Namen)",
+        "Musterstadt B - imprévus",
+        "Musterstadt C - évolution de commande"
+      ]
+    }
+  ],
+  "build_servi": "index-DDW1eYaE.js",
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T09:32:04.606Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:32:44.721Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:32:44.722Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:32:47.097Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:32:51.935Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:22.928Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:23.016Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:23.546Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:25.611Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:25.611Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:26.034Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:26.035Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:26.035Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:26.053Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:26.054Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:26.257Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/plan_woche_lesen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:36.159Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:33:37.311Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T09:34:34.105Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

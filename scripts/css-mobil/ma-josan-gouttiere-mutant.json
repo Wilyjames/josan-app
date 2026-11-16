@@ -1,0 +1,78 @@
+{
+ "mutant": true,
+ "faelle": {
+  "dorian-hellmann-412": {
+   "soll": [
+    16,
+    396
+   ],
+   "band": [
+    0,
+    412
+   ],
+   "feld": [
+    0,
+    412
+   ],
+   "fehler": [
+    "bande 0,412 au lieu de 16,396",
+    "panneau 0,412 au lieu de 16,396"
+   ]
+  },
+  "dorian-hellmann-1440": {
+   "soll": [
+    264,
+    1408
+   ],
+   "band": [
+    232,
+    1440
+   ],
+   "feld": [
+    232,
+    1440
+   ],
+   "fehler": [
+    "bande 232,1440 au lieu de 264,1408",
+    "panneau 232,1440 au lieu de 264,1408"
+   ]
+  },
+  "milan-alder-412": {
+   "soll": [
+    16,
+    396
+   ],
+   "band": [
+    0,
+    412
+   ],
+   "feld": [
+    0,
+    412
+   ],
+   "fehler": [
+    "bande 0,412 au lieu de 16,396",
+    "panneau 0,412 au lieu de 16,396"
+   ]
+  },
+  "milan-alder-1440": {
+   "soll": [
+    264,
+    1408
+   ],
+   "band": [
+    232,
+    1440
+   ],
+   "feld": [
+    232,
+    1440
+   ],
+   "fehler": [
+    "bande 232,1440 au lieu de 264,1408",
+    "panneau 232,1440 au lieu de 264,1408"
+   ]
+  }
+ },
+ "rot": 8
+}

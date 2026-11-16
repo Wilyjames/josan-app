@@ -2,7 +2,7 @@
 //  DÉFAUT n°463 — L'INVITATION N'AVAIT PAS DE CHEMIN DE RETOUR, ET LA
 //  VERWALTUNG TENAIT LE DOSSIER SANS LA CLÉ.
 //
-//  Wortlaut 390 (07.10.2026, Wilfrid) : « tu update les droit du profil
+//  Wortlaut 390 (07.10.2026, Proprietaire) : « tu update les droit du profil
 //  verwaltung .. il doit avoir la possibilité d inviter les mitarbeiter ...
 //  seleulement les mitarbeiters..pas les gerants des profils ».
 //  Wortlaut 391, le même jour : « ca c est bloquer parceque j ai invité
@@ -37,8 +37,9 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { istAdmin, darfMitarbeiterEinladen, einladeRollen, DROLE_ORDER } from "../roles.js";
 import { kontenFehlerText } from "../kontenFehler.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const TUER = readFileSync(
   new URL("../../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
 
@@ -112,8 +113,15 @@ describe("n°463 · la limite d'envoi est un fait, pas une panne", () => {
   it("⑦  la porte sépare les trois causes au lieu de rendre 400 pour tout", () => {
     expect(TUER).toMatch(/grund: "versand_limit".*?\}, 429\)/s);
     expect(TUER).toMatch(/grund: "konto_besteht".*?\}, 409\)/s);
-    expect(TUER, "et le reste garde son 400, avec son mot brut")
-      .toMatch(/grund: "unbekannt", roh \}, 400\)/);
+    // RÉÉCRITURE DÉCLARÉE (M2, 12.11, wagon zero-aus-02-edge / AUS-03) : le reste
+    // garde son 400 et son grund « unbekannt », mais le mot brut du service
+    // d'authentification ne sort PLUS vers le client (il va au journal serveur).
+    expect(TUER, "et le reste garde son 400, sans le mot brut")
+      .toMatch(/grund: "unbekannt" \}, 400\)/);
+    expect(TUER, "l'ancien renvoi du mot brut est interdit")
+      .not.toMatch(/grund: "unbekannt", roh \}/);
+    expect(TUER, "et le reste garde son 400 ; le mot brut va au journal du serveur, pas au client (T23 12.11)")
+      .toMatch(/grund: "unbekannt" \}, 400\)/); expect(TUER).toMatch(/console\.error\("admin-accounts: invite abgelehnt", status, roh\)/);
   });
 
   it("⑧  quand la porte a rédigé sa phrase, l'écran la garde", () => {
@@ -164,9 +172,16 @@ describe("n°463 · ce que la trace garde", () => {
     const von = APP.indexOf("const alleEinladen=async");
     expect(von, "l'envoi groupé existe").toBeGreaterThan(0);
     const bloc = APP.slice(von, APP.indexOf("const resetPw=async", von));
-    expect(bloc).toMatch(/aktion:"zugang_eingeladen"/);
-    expect(bloc).toMatch(/sammel:true/);
-    expect(bloc, "et le renvoi ne se confond pas avec une première invitation")
-      .toMatch(/erneut\?"erneut eingeladen":"mitarbeiter"/);
+    // 04.11.2026 · AUD-D01-G1-009 : la ligne est écrite par le SERVEUR
+    // (admin-accounts) — la trace client la doublait. La série passe dans
+    // l'appel (`sammel:true`) et le serveur la garde dans `details`.
+    const SRV = readFileSync(new URL("../../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
+    expect(bloc).not.toMatch(/logEreignis\(\{domaene:"zugaenge"/);
+    expect(bloc).toMatch(/action:"invite",[^}]*sammel:true\}/);
+    expect(bloc).toMatch(/action:"reinvite",[^}]*sammel:true\}/);
+    expect(SRV).toMatch(/await spur\("invite"[\s\S]{0,300}body\.sammel === true \? \{ sammel: true \}/);
+    expect(SRV).toMatch(/await spur\("reinvite"[^\n]*body\.sammel === true \? \{ sammel: true \}/);
+    expect(SRV, "et le renvoi ne se confond pas avec une première invitation")
+      .toMatch(/invite: "zugang_eingeladen",\s*reinvite: "einladung_erneut_gesendet"/);
   });
 });

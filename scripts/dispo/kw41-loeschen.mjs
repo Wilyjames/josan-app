@@ -2,7 +2,7 @@
 //  WORTLAUT 515 : SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41
 //  (05.10 à 11.10.2026) ET TOUT CE QUI S'Y RÉFÈRE.
 //
-//  L'ORDRE, MOT POUR MOT. Wilfrid, CEO, 08.10.2026 à 17 h 00 : « supprime
+//  L'ORDRE, MOT POUR MOT. Proprietaire, CEO, 08.10.2026 à 17 h 00 : « supprime
 //  completement toute la planification du kw41..suoprime complement tout les
 //  baustelle tout tout ce qui s y refere pour le kw41 ».
 //
@@ -28,9 +28,9 @@
 //  LA RÈGLE DE PRUDENCE DE LA CLAUSE : un document déjà SIGNÉ ou un
 //  Leistungsnachweis déjà ENVOYÉ au client est listé à part et NON supprimé.
 //  `--auch-signierte` le retire aussi ; cette option est un oui séparé de
-//  Wilfrid, et elle est refusée par défaut.
+//  Proprietaire, et elle est refusée par défaut.
 //
-//  L'ÉCRITURE EN PRODUCTION EST JOUÉE PAR WILFRID LUI-MÊME, commande par
+//  L'ÉCRITURE EN PRODUCTION EST JOUÉE PAR PROPRIETAIRE LUI-MÊME, commande par
 //  commande, comme pour la clause 377. L'outil se livre avec le plan imprimé.
 //
 //  USAGE
@@ -44,12 +44,13 @@
 //  a bougé, ou une écriture a échoué ; 2 les arguments ou l'accès sont en cause
 //  et rien n'a été touché.
 // ============================================================
+import { historischGesperrt } from "../lib/historisch.mjs";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
-import { kw41Loeschplan, zuLesende, zuSchreibende } from "../../src/lib/dispo/kw41Loeschplan.js";
+import { kw41Loeschplan, zuLesende, zuSchreibende, glockenZurueckziehenSql } from "../../src/lib/dispo/kw41Loeschplan.js";
 
 const APP_STATE = "public.app_state";
 const PHOTO_PREFIX = "backup:kw41-loeschen:";
@@ -165,7 +166,14 @@ async function main() {
 
   //  ① LA LECTURE, groupée : les valeurs des clés que le plan juge, la taille
   //     seule pour les chroniques.
-  const alleKeys = zuLesende(TAG);
+  //  K4-NOTIF-KV-AUS (29.10.2026) : sous read_from["notifications:kv"] = "aus", la
+  //  copie state:notifv2 n'est plus tenue — ni lue ni écrite ; les cloches de la
+  //  semaine se cherchent dans la TABLE (mêmes critères) et s'y retirent (⑤ bis).
+  const schalter = (await sql(weltName, "select value ->> 'notifications' as n, value ->> 'notifications:kv' as kv from public.app_config where key = 'read_from'")) || [];
+  const ohneKopie = !!(schalter[0] && schalter[0].n === "tables" && schalter[0].kv === "aus");
+  const glockenTabelle = ohneKopie ? ((await sql(weltName, "select distinct on (quelle_id) quelle_id as id, titel, text, ziel from public.notifications where quelle_id is not null and zurueckgezogen_am is null order by quelle_id, created_at desc", { fristMs: 300_000 })) || []) : null;
+  if (ohneKopie) console.log(`kvAus : ${glockenTabelle.length} cloche(s) ouverte(s) lue(s) dans la table ; state:notifv2 n'est ni lue ni écrite.`);
+  const alleKeys = zuLesende(TAG, { ohneKopie });
   const vollKeys = alleKeys.filter((k) => !NUR_GEZAEHLT.includes(k));
   const gelesen = await mehrereLesen(weltName, vollKeys);
   const gezaehlt = await mehrereLesen(weltName, NUR_GEZAEHLT, { mitWert: false });
@@ -180,7 +188,7 @@ async function main() {
   }
 
   //  ② LE PLAN, calculé par la partie pure, puis imprimé.
-  const plan = kw41Loeschplan({ tag: TAG, werte, unpack: unpackWeek, auchSignierte, nurGezaehlt });
+  const plan = kw41Loeschplan({ tag: TAG, werte, unpack: unpackWeek, auchSignierte, nurGezaehlt, glockenTabelle });
   planDrucken(welt, plan, versionen);
   const schreibt = zuSchreibende(plan);
   if (!hatFlag("anwenden")) {
@@ -239,6 +247,19 @@ async function main() {
     }
   }
 
+  //  ⑤ bis (27.10.2026, W2 Glocke) — LES CLOCHES RETIRÉES DU KV LE SONT AUSSI
+  //     DE LA TABLE, sinon elles restent ouvertes chez leurs destinataires.
+  //     Après les clés : un échec ici ne défait rien et se DIT.
+  const glockenSql = glockenZurueckziehenSql(plan.glockenWeg);
+  if (glockenSql) {
+    try {
+      await sql(weltName, glockenSql);
+      console.log(`  · ${plan.glockenWeg.length} cloche(s) retirée(s) aussi de la table notifications`);
+    } catch (e) {
+      console.log(`ATTENTION : les cloches n'ont pas été retirées de la table (${e && e.message ? e.message : e}). Les clés SONT écrites.`);
+    }
+  }
+
   //  ⑥ LA TRACE. Son absence ne défait pas l'écriture, mais elle se DIT.
   try {
     const log = await lesen(weltName, EVENTLOG_KEY);
@@ -248,7 +269,7 @@ async function main() {
         aktion: "plan_woche_geloescht",
         ref: { tag: TAG, schluessel: schreibt.map((f) => f.key) },
         details: `${TAG} : ${plan.woche.kaesten} Kästen retirés ; ${schreibt.length} clés écrites ; ${schreibt.filter((f) => f.geste === "entfernen").reduce((n, f) => n + f.entfernt, 0)} entrées retirées dans les magasins liés`,
-        grund: "Wortlaut 515 : ordre de Wilfrid du 08.10.2026, 17 h 00",
+        grund: "Wortlaut 515 : ordre de Proprietaire du 08.10.2026, 17 h 00",
         vorher: `${TAG}:${plan.woche.kaesten}`,
         nachher: `${TAG}:0`,
       });
@@ -274,4 +295,5 @@ async function main() {
   process.exit(0);
 }
 
+historischGesperrt("kw41-loeschen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
 main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });

@@ -10,7 +10,7 @@
 //  à (1) pour toujours, aucun écran n'y mène plus, et la suppression du
 //  Dokumenttyp est REFUSÉE (n°70 compte les documents vivants).
 //
-//  DÉCISION DE WILFRID (02.09) : archiver — deletedAt comme dokumentLoeschen,
+//  DÉCISION DE PROPRIETAIRE (02.09) : archiver — deletedAt comme dokumentLoeschen,
 //  et une ligne au Verlauf par document. Rien n'est détruit.
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach } from "vitest";
@@ -19,6 +19,7 @@ import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository } from "../repository.js";
 import { laeuftAbListe, nichtPlanbar } from "../logic.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const iso = (t) => {
   const d = new Date(Date.now() + t * 86400000);
@@ -55,7 +56,7 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
     expect(ev.details).toEqual({ mitarbeiterId: "ma-430", typId: t.id });
   });
 
-  // 02.09.2026 — décision de Wilfrid, les 245 : la cascade du retrait atteint
+  // 02.09.2026 — décision de Proprietaire, les 245 : la cascade du retrait atteint
   // désormais AUSSI les Nachweise (`state:qualis`), archivés comme les
   // Dokumente. Le geste rend donc deux comptes, `archiviert` ET `nachweise` —
   // ce `toEqual` protégeait la forme d'avant. Il est adapté, pas supprimé :
@@ -69,8 +70,8 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
   // la cascade atteint désormais aussi la Fahrgemeinschaft, l'Unterkunft et le
   // Material. Le compte rendu dit ses NEUF chiffres, y compris à zéro.
   it("② sans document vivant, le geste ne fait rien et ne trace rien", async () => {
-    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-inconnu", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
-    expect(await verwaltungRepository.mitarbeiterEntfernt(null, null, null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-inconnu", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt(null, null, null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "dokument_archiviert")).toHaveLength(0);
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert")).toHaveLength(0);
   });
@@ -86,14 +87,14 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
   });
 
   it("④ KETTE — la suppression à l'écran Stammdaten appelle la cascade", () => {
-    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const app = quelle();
     expect(app).toContain("verwaltungRepository.mitarbeiterEntfernt(m.id", null, null, "Banc: Austritt");
     expect(app, "la boîte le DIT").toContain("Dokumente werden archiviert");
   });
 });
 
 // ------------------------------------------------------------
-//  02.09.2026 — DÉCISION DE WILFRID, LES 245 : LA CASCADE VA AUSSI AUX
+//  02.09.2026 — DÉCISION DE PROPRIETAIRE, LES 245 : LA CASCADE VA AUSSI AUX
 //  NACHWEISE (`state:qualis`).
 //
 //  CE QUE CELA REMPLACE : la doctrine du n°168, écrite au-dessus du `del` des
@@ -153,13 +154,13 @@ describe("02.09 — le retrait atteint aussi les Nachweise, archivés et tracés
     await sSet("state:qualis", nachweise());
     await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
     const zweitens = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
-    expect(zweitens).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(zweitens).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert")).toHaveLength(2);
   });
 
   it("⑤ un homme sans Nachweis : le geste des Dokumente n'en souffre pas", async () => {
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-N430-Q", kategorie: "schein" });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "ma-ohne", typId: t.id, ausgestelltAm: iso(-10), ablaufAm: iso(20) });
-    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-ohne", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 1, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-ohne", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 1, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
   });
 });

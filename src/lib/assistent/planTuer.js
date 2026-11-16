@@ -39,6 +39,7 @@ import { niemandVorOrt } from "../woche.js";
 import { zellenEntscheidung, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
 import { schonEingeplantAmTag } from "../../modules/antraege/logic.js";
 import { schichtZuweisungNotif } from "../../modules/notifications/ereignisse.js";
+import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js";   // AUDIT-2 S1
 
 const R = (code, text) => Object.freeze({ code, text });
 
@@ -284,8 +285,13 @@ export function planSchreibenTuer(h = {}) {
       spur = true;
     } catch { spur = false; }
 
+    //  AUDIT-2 S1 (07.11) : l'ordre du 24.10 (planStille.js) tait les
+    //  affectations jusqu'à « Plan senden ». L'assistant écrivait le plan ET
+    //  sonnait aussitôt, sur un brouillon non envoyé : il contournait le
+    //  silence. Il se tait comme les six gestes manuels ; c'est « Plan
+    //  senden » qui annonce l'affectation, une fois, avec son id.
     let glocke = false;
-    if (typeof h.sende === "function" && r.maId) {
+    if (!PLANUNG_IST_STILL && typeof h.sende === "function" && r.maId) {
       try {
         await h.sende(schichtZuweisungNotif(r.maId, r.baustelle, { wi: r.wi, weekTag: r.weekTag, block: r.bi, tag: r.tag }));
         glocke = true;

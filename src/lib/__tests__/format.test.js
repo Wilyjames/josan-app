@@ -6,8 +6,10 @@ import {
 } from "../format.js";
 
 describe("euro — format monétaire", () => {
-  it("virgule décimale, 2 décimales, PAS de séparateur de milliers", () => {
-    expect(euro(1234.5)).toBe("1234,50 €");
+  // 04.11.2026 · AUD-D17-301 — le format allemand groupe les milliers (« 42.930,00 € ») :
+  // la garde reste « virgule décimale, deux décimales », et ajoute le point de milliers.
+  it("virgule décimale, 2 décimales, point de milliers (de-DE)", () => {
+    expect(euro(1234.5)).toBe("1.234,50 €");
   });
   it("null/undefined/0 → 0,00 €", () => {
     expect(euro(null)).toBe("0,00 €");
@@ -38,7 +40,7 @@ describe("splitUhrzeit — plage horaire", () => {
     expect(splitUhrzeit("07:00 - 15:30")).toEqual(["07:00", "15:30"]);
   });
   it("points convertis en deux-points", () => {
-    expect(splitUhrzeit("7.00-15.00")).toEqual(["7:00", "15:00"]);
+    expect(splitUhrzeit("7.00-15.00")).toEqual(["07:00", "15:00"]);   // F12e (11.11) : l'heure se complète à deux chiffres (durchfuehrung H2)
   });
   it("tiret demi-cadratin (–) accepté", () => {
     expect(splitUhrzeit("22:00 – 06:00")).toEqual(["22:00", "06:00"]);

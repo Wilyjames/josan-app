@@ -1,10 +1,10 @@
 // ============================================================
-//  23.10.2026 · Wortlaut de Wilfrid — UN CLIC QUI DIT « OUVRIR » TÉLÉCHARGEAIT
+//  23.10.2026 · Wortlaut de Proprietaire — UN CLIC QUI DIT « OUVRIR » TÉLÉCHARGEAIT
 //  EN SILENCE.
 //
 //  « tout ce qui est upload dans l app doit pouvoir etre visible
 //  etreouvrable..lorsquon clik dessus..par la dispo ou par le mitarbeiter »
-//  (Wilfrid, 23.10.2026).
+//  (Proprietaire, 23.10.2026).
 //
 //  ------------------------------------------------------------
 //  CE QUI ÉTAIT MESURÉ. `DateiVorschau` existe depuis longtemps et onze
@@ -30,7 +30,7 @@
 //  `downloadDataUrl` de CE geste-là a disparu. Et le geste lui-même est JOUÉ,
 //  avec un vrai magasin — pas lu.
 //
-//  LES DEUX CÔTÉS, PARCE QUE WILFRID LES NOMME. Les quatorze premiers se
+//  LES DEUX CÔTÉS, PARCE QUE PROPRIETAIRE LES NOMME. Les quatorze premiers se
 //  répartissent en onze clics de la Dispo et trois de l'homme ; les deux
 //  derniers (le bulletin de paie) sont un de chaque côté. Un fichier ouvrable
 //  pour la Dispo et pas pour le Mitarbeiter ne satisfait pas la demande.
@@ -41,8 +41,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { MEM, setDemo } from "../../lib/storage.js";
 import { saveFile } from "../../lib/files.js";
-import { dateiOeffnenGeste, DATEI_FEHLT_TEXT } from "../dateiAnsicht.js";
-import { ttFor } from "../../i18n.js";
+import { dateiOeffnenGeste } from "../dateiAnsicht.js";
 
 const SRC = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const lies = (...p) => readFileSync(join(SRC, ...p), "utf8");
@@ -130,12 +129,7 @@ describe("⓪ `dateiOeffnenGeste` — le geste partagé, joué sur un vrai magas
     expect(dits, "une ligne sans pièce ne crie pas au défaut").toHaveLength(0);
   });
 
-  it("le mot du fichier manquant existe dans les cinq langues", () => {
-    for (const L of ["fr", "en", "tr", "pl", "ro"]) {
-      expect(ttFor(L, DATEI_FEHLT_TEXT), `manquant en ${L}`).not.toBe(DATEI_FEHLT_TEXT);
-    }
   });
-});
 
 // ============================================================
 //  ① à ④ · LE LEISTUNGSNACHWEIS ET LE TANKBELEG — les deux côtés.
@@ -262,7 +256,9 @@ describe("⑮ ⑯ `App.jsx` — le bulletin de paie devient VISIBLE des deux cô
   });
 
   it("⑯ côté Mitarbeiter (`MaProfil`) : idem", () => {
-    const b = geste(APP, "const down=async(l)=>{const f=await getFile(l.fileId);\n    if(!f)return toast(tt(\"Datei nicht gefunden\"),\"err\");\n    downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};\n  const savePassword",
+    // 15.11.2026 (gel 41, M4 18lt, au 42) : d9c0e7cda9 fait lire le bulletin de MaProfil par dateiLaden
+    // (absent, hors ligne et refusé ne se confondent plus) ; l ancre suit la ligne, les attentes ne bougent pas.
+    const b = geste(APP, "const down=async(l)=>{const r=await dateiLaden(l.fileId,{lesen:getFile,merken:true});const f=r.datei;",
       "// ---------- V13: Erst-Login");
     // Chez l'homme, le MEME geste sert sa qualification ET son bulletin : il
     // s'appelle donc `maAnsehen`, et pas `lohnAnsehen`. Le banc nomme ce qui

@@ -32,7 +32,7 @@
 //     cloches des autres, et la même clause que `NICHT_GEMESSEN` de la file.
 //   ② LA PRÉVISION NE DÉCIDE RIEN. Elle ne change aucun réglage, n'écrit rien,
 //     ne sonne chez personne. La mise en service du régime strict est une
-//     décision d'exploitation qui appartient à Wilfrid et attend que le
+//     décision d'exploitation qui appartient à Proprietaire et attend que le
 //     registre des qualifications soit saisi.
 // ============================================================
 import { NICHT_GEMESSEN } from "../../lib/entscheidungen.js";
@@ -203,7 +203,7 @@ export function registerFortschritt({
   for (const m of leute) {
     const fn = funktionenVon(m, maFunktionen);
     const docs = (maDokumente || []).filter((d) => d && d.mitarbeiterId === m.id && !d.deletedAt);
-    const p = maPlanbar(docs, typen, fn, jetzt, streng);
+    const p = maPlanbar(docs, typen, fn, jetzt, streng, { maId: m.id });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
     if (p.planbar) vollstaendig += 1; else offen += 1;
     // Une personne sans fonction connue n'est pas rangée sous une fonction
     // inventée : elle a sa propre ligne, nommée comme telle.

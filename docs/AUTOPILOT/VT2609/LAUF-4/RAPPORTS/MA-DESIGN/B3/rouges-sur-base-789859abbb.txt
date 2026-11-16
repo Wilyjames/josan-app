@@ -1,0 +1,8 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |baenke| src/__tests__/audit-gesten-und-gardes.test.js > AUDIT · aucun garde-fou ne cache un manque > ③ tout champ replié sur {} ou [] est écrit quelque part
+ FAIL  |baenke| src/__tests__/audit-schirm-rendu.test.js > AUDIT · rendu hors ligne — chat > chat/ChatTermin se peint sans poison
+ FAIL  |baenke| src/__tests__/audit-schirm-rendu.test.js > AUDIT · rendu hors ligne — chat > chat/MaTeamHeld se peint sans poison
+ FAIL  |baenke| src/__tests__/audit-schirm-rendu.test.js > AUDIT · rendu hors ligne — maHeute > maHeute/TabBadges se peint sans poison
+ FAIL  |baenke| src/__tests__/audit-schirm-rendu.test.js > AUDIT · la portée du rendu hors ligne > ⑨ les écrans qui ne peignent RIEN sont exactement ceux-ci, et chacun a sa raison
+ Test Files  2 failed (2)
+      Tests  5 failed | 292 passed (297)

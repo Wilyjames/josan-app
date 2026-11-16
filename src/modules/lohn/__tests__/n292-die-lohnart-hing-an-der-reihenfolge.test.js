@@ -1,7 +1,8 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  DÉFAUT n°292 — LA LOHNART TENAIT À L'ORDRE D'APPARITION.
 //
-//  Wortlaut 159 (Wilfrid, 20.08) : « il faut des numero fixe et saisissable »
+//  Wortlaut 159 (Proprietaire, 20.08) : « il faut des numero fixe et saisissable »
 //  · « le numero suit le rang de regle » · « pour l instant mais le
 //  steueruberater doit avoir la possiblite de mettre ses numero lui meme
 //  apres ».

@@ -9,14 +9,14 @@
 //  rattachements volontaires. C'est à celui qui connaît le dossier de
 //  décider — ici on lui montre.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q28) : et la VALIDITÉ. Un document qui
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : et la VALIDITÉ. Un document qui
 //  expire (Sicherheitsplan, Bescheinigung, Schein, rapport TÜV) porte
 //  désormais son `gueltigBis` depuis `dok()` ; l'écran le passe au §12.2 et
 //  distingue enfin « abgelaufen » de « vorhanden ». Ce qui n'a pas de date
 //  ne devient PAS suspect — comme la qualité, ce qui n'est pas mesuré n'est
 //  pas reproché.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 // S48 (05.09.2026) — une date de validité se lit en allemand, jamais en ISO.
@@ -98,7 +98,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
       if (!b) continue;
       if (!BAUSTELLEN_KATEGORIEN.has(d.kategorie)) continue;
       if (!orte.has(b)) orte.set(b, []);
-      // 03.09.2026 — WILFRID TRANCHE (Q28) : la ligne ne portait QUE le type,
+      // 03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : la ligne ne portait QUE le type,
       // donc `vollstaendigkeit` — qui sait juger un `gueltigBis` depuis le
       // 02.09 — n'avait jamais rien à juger : toute pièce présente comptait
       // « vorhanden », périmée ou non. MESURÉ : Sicherheitsplan valable
@@ -117,7 +117,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
   // document sans indice de qualité reste « nicht geprüft », il ne
   // devient pas suspect.
   const maengel = useMemo(() => dokumente.map((d) => ({ d, q: qualitaet({
-    lesbar: d.dateiId ? undefined : false,   // un entrée sans fichier ne s'ouvre pas
+    lesbar: d.dateiId || String(d.id || "").startsWith("lohnexport:") || (d.kategorie === "rechnung" && d.belegNr) ? undefined : false,   // une entrée sans fichier ne s'ouvre pas — sauf le Lohn-Export, sans fichier EXPRÈS (décision 28, logic.js § 13), et la Rechnung bestätigt par son numéro seul (11.11 rev R2 : le fichier y est facultatif)
     seiten: d.seiten, seitenErwartet: d.seitenErwartet,
     ocrSicherheit: d.ocrSicherheit,
     unterschriftNoetig: d.unterschriftNoetig,
@@ -125,7 +125,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
     drehung: d.drehung,
   }) })).filter((x) => x.q.maengel.length), [dokumente]);
 
-  // 03.09.2026 — WILFRID TRANCHE (Q28), suite NÉCESSAIRE de la décision.
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q28), suite NÉCESSAIRE de la décision.
   // Le §12.2 ne juge que ce qui est rattaché à une Baustelle
   // (BAUSTELLEN_KATEGORIEN) — or les catégories qui EXPIRENT vraiment dans
   // cette maison (Mitarbeiter-Dokumente : BÜP, SiPO, G25, Erste-Hilfe ;
@@ -135,8 +135,10 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
   // Le verdict n'est PAS recalculé ici : c'est `vollstaendigkeit` qui tranche,
   // la même autorité, la même règle de jour local — une seule règle de date
   // dans la maison (n°252).
+  // R3.3 — ein ersetztes, archiviertes Dokument ist erledigt : es blieb sonst
+  // für immer rot unter « abgelaufen » (dieselbe Ausnahme wie `doppelt`).
   const abgelaufen = useMemo(() => dokumente
-    .filter((d) => d && d.gueltigBis)
+    .filter((d) => d && d.gueltigBis && d.bearbStatus !== "archiviert")
     .map((d) => ({ d, v: vollstaendigkeit({ baustelle: d.name,
       erwartet: [{ typ: d.kategorie }],
       vorhanden: [{ typ: d.kategorie, gueltigBis: d.gueltigBis }] }) }))
@@ -150,7 +152,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🔍</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("🔍")}</span>
         <span className="sec-t">{tt("PRÜFUNG")}</span>
         <span className="grow" />
         {/* 05.09.2026, premium — L ONGLET OUVERT NE SE VOYAIT PAS. Les quatre
@@ -269,7 +271,7 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
                   <span className="kf-chip grau">{v.vorhanden}/{v.zeilen.length}</span>
                 </div>
                 <div className="kf-item-z pruef-chips">
-                  {/* 03.09.2026 — WILFRID TRANCHE (Q28) : « périmé » n'est pas
+                  {/* 03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : « périmé » n'est pas
                       « absent ». Une pièce échue est là, elle a l'air en règle
                       et elle ne l'est plus — c'est le cas le plus cher des
                       cinq états, il se peint en rouge, pas en orange. */}

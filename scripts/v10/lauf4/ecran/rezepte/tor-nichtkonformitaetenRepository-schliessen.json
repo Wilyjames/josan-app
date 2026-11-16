@@ -1,0 +1,25 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-schliessen",
+  "schirm": "abweichungen",
+  "braucht": [
+    "id",
+    "text"
+  ],
+  "toren": [
+    "nichtkonformitaetenRepository.schliessen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"nk.dossier\"][data-nk=\"${eingabe.id}\"] [data-anker=\"nk.geste.schliessen\"]",
+      "nav": true
+    },
+    {
+      "fuelle": "[data-anker=\"nk.panel.schliessen-text\"] textarea",
+      "wert": "$eingabe.text"
+    },
+    {
+      "klick": "nk.panel.senden"
+    }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx (lu à 1b043f71b) : dossier nk.dossier/data-nk (:321-322) ; bouton nk.geste.schliessen (:512-516, rendu tant que !geschlossen) → panel « schliessen » (:792-819) : textarea dans nk.panel.schliessen-text (:809-811) ; nk.panel.senden (:570-572) → onPorte(\"schliessen\", {id, text: eins, ausnahme: offen.length ? begruendung : \"\"}) (:801). Le champ « Begründung der Ausnahme » (nk.panel.schliessen-ausnahme, :812-816) n'apparaît que s'il reste des étapes (nkSchritteVorAbschluss) ; les gestes n'en portent pas, donc dans ce cas le bouton reste désactivé (kannSenden, :799) et le clic échoue nommément (disabled), sans écrire."
+}

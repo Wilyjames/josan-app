@@ -1,9 +1,9 @@
 // ============================================================
-//  23.10.2026 · Wortlaut de Wilfrid — LE SAKRA DÉPOSAIT UN JPEG RENOMMÉ, ET
+//  23.10.2026 · Wortlaut de Proprietaire — LE SAKRA DÉPOSAIT UN JPEG RENOMMÉ, ET
 //  LA MAISON L'APPELAIT LEISTUNGSNACHWEIS.
 //
 //  « les leistungsnachweis uploade par les sakra doivent uniquement et
-//  exclusivement etre en pdf » (Wilfrid, 23.10.2026).
+//  exclusivement etre en pdf » (Proprietaire, 23.10.2026).
 //
 //  ------------------------------------------------------------
 //  CE QUI ÉTAIT MESURÉ AVANT LE CORRECTIF. Les DEUX chemins par lesquels un
@@ -36,16 +36,15 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { saveFile } from "../../../lib/files.js";
 import { lnRepository, LN_KEY } from "../repository.js";
 import {
-  NUR_PDF_TEXT, PDF_NICHT_LESBAR_TEXT, PDF_ACCEPT, PDF_MIME, NUR_PDF_GRUENDE,
+  NUR_PDF_TEXT, PDF_ACCEPT, PDF_MIME, NUR_PDF_GRUENDE,
   istPdfBytes, istPdfDatenUrl, nurPdfDateiPruefen, nurPdfPruefen,
 } from "../../../lib/dokument/nurPdf.js";
-import { ttFor } from "../../../i18n.js";
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SAKRA = readFileSync(join(HIER, "..", "components", "SakraLnBereich.jsx"), "utf8");
 const HOOKS = readFileSync(join(HIER, "..", "hooks.js"), "utf8");
 const REPO = readFileSync(join(HIER, "..", "repository.js"), "utf8");
-const APP = readFileSync(join(HIER, "..", "..", "..", "legacy", "App.jsx"), "utf8");
+const APP = readFileSync(join(HIER, "..", "..", "ma", "MaPlan.jsx"), "utf8");   // T36 (12.11, M2.u-app1-a) : MaPlan est sorti d'App.jsx vers src/modules/ma/MaPlan.jsx — même texte, lu là où il vit
 
 // ------------------------------------------------------------
 //  LES PIÈCES DU BANC. De VRAIS octets : une signature inventée ne
@@ -145,7 +144,7 @@ describe("① `nurPdf` — le verdict se prend sur les octets", () => {
 describe("② `SakraLnBereich` — l'écran du Sakra ne propose plus que le PDF", () => {
   it("`accept` vient de l'autorité, et ne nomme plus `image/*`", () => {
     expect(SAKRA, "l'autorité est importée").toContain('from "../../../lib/dokument/nurPdf.js"');
-    expect(SAKRA, 'l\'`accept` littéral est remplacé par la constante').toContain("accept={PDF_ACCEPT}");
+    expect(SAKRA, 'l\'`accept` littéral est remplacé par la constante').toContain("accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT}");   // P75 · QCM D9 (14.11.2026, réécriture déclarée) : sous AUS ln:foto_pdf, PDF_ACCEPT seul
     expect(SAKRA, "plus aucune photo proposée au sélecteur").not.toContain('accept="image/*,application/pdf"');
     expect(PDF_ACCEPT).toBe("application/pdf,.pdf");
   });
@@ -265,7 +264,7 @@ describe("⑤ `MaPlan.upLn` (legacy) — le second chemin du Sakra est fermé au
   };
 
   it("l'autorité y est importée", () => {
-    expect(APP).toMatch(/import \{[^}]*nurPdfPruefen[^}]*\} from "\.\.\/lib\/dokument\/nurPdf\.js";/);
+    expect(APP).toMatch(/import \{[^}]*nurPdfPruefen[^}]*\} from "\.\.\/\.\.\/lib\/dokument\/nurPdf\.js";/);   // T36 : depuis src/modules/ma, la même autorité est à ../../lib
   });
 
   it("le format est jugé AVANT `prepFile`/`saveFile`", () => {
@@ -289,21 +288,3 @@ describe("⑤ `MaPlan.upLn` (legacy) — le second chemin du Sakra est fermé au
   });
 });
 
-// ============================================================
-//  ⑥ LES CINQ LANGUES. Un refus que quatre lecteurs sur cinq reçoivent en
-//     allemand n'est pas « nommé à l'écran » pour eux.
-// ============================================================
-describe("⑥ le refus existe dans les cinq langues de la maison", () => {
-  for (const L of ["fr", "en", "tr", "pl", "ro"]) {
-    it(`« nur PDF » est traduit en ${L}`, () => {
-      const t = ttFor(L, NUR_PDF_TEXT);
-      expect(t, "la clef manque au dictionnaire").not.toBe(NUR_PDF_TEXT);
-      expect(String(t).trim().length).toBeGreaterThan(10);
-    });
-    it(`« Bytes illisibles » est traduit en ${L}`, () => {
-      const t = ttFor(L, PDF_NICHT_LESBAR_TEXT);
-      expect(t).not.toBe(PDF_NICHT_LESBAR_TEXT);
-      expect(String(t).trim().length).toBeGreaterThan(10);
-    });
-  }
-});

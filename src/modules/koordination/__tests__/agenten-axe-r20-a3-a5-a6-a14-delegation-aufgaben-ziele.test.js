@@ -107,7 +107,7 @@ describe("R20 · A5 — LES BORDS", () => {
     await expect(koordinationRepository.zielStatus({ id: z.id, status: "bananen" }))
       .rejects.toThrow(/Unbekannter Status/);
     expect(ziele()[0].status, "l'objectif garde son etat").toBe("offen");
-    // 04.09.2026 (19 h 55), WILFRID — le catalogue a grandi de deux etats, et
+    // 04.09.2026 (19 h 55), PROPRIETAIRE — le catalogue a grandi de deux etats, et
     // la porte du JUGEMENT n'en accepte pas trois d'entre eux de la meme
     // facon. `ZIEL_URTEIL` est ce que cette porte-ci accepte ; `gemeldet` a la
     // sienne (`zielRueckmelden`, l'Abteilung), et `unzureichend` exige de dire
@@ -321,16 +321,26 @@ describe("R20 · TRANSVERSAL koordination — concurrence, integrite, panne, rep
     await expect(koordinationRepository.todoStatus({ id: t.id, status: "quatsch" })).rejects.toThrow();
     expect(todos()[0].status).toBe("offen");
     // Le catalogue est celui du module, pas une liste privee du banc.
-    // 04.09.2026 (20 h 00), WILFRID — « le meme cycle de suivi » : le neuvieme
+    // 04.09.2026 (20 h 00), PROPRIETAIRE — « le meme cycle de suivi » : le neuvieme
     // statut, `unzureichend`, ne s'ecrit pas sans ce qu'il y a a completer.
     // La porte l'accepte comme les huit autres, mais motive.
     // 29.09.2026 — D2 : `blockiert` rejoint `unzureichend` du côté des pas
     // qui EXIGENT leur motif (concept update 8). Le catalogue reste celui du
     // module ; ce banc nomme simplement ce que la porte demande.
-    for (const s of TODO_STATUS)
+    // 27.10.2026 R3.3 Inhaber-Entscheid : geprüft, storniert et verworfen
+    // sont des états FINAUX — on n'en sort que par le Wiederöffnen (motif,
+    // GF/Administrator). La boucle passe donc chaque état final, puis rouvre
+    // la tâche comme GF avec motif avant le suivant : la porte accepte
+    // toujours les neuf statuts du catalogue, aucun n'est retiré.
+    const ENDE = ["geprueft", "storniert", "verworfen"];
+    for (const s of TODO_STATUS) {
       await expect(koordinationRepository.todoStatus({ id: t.id, status: s,
         ...(s === "unzureichend" ? { nachbesserung: "Foto fehlt" } : {}),
         ...(s === "blockiert" ? { blockGrund: "Material fehlt" } : {}) })).resolves.toBeTruthy();
+      if (ENDE.includes(s))
+        await expect(koordinationRepository.todoStatus({ id: t.id, status: "offen",
+          rolle: "chefin", grund: "Banc : wieder öffnen" })).resolves.toBeTruthy();
+    }
     await expect(koordinationRepository.todoStatus({ id: t.id, status: "unzureichend" }))
       .rejects.toThrow(/nachzubessern/);
   });

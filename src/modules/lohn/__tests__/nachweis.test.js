@@ -165,10 +165,15 @@ describe("la chaîne AZK sur le Nachweis", () => {
   });
 
   it("sans contrat réglé : pas d'AZK inventé", () => {
-    const sdOhne = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15 } } });
+    // 30.10.2026 · K1-LOHN-AZK-CSS — Inhaber (21:30 Paris) : ce silence ne vaut plus que SANS Grundlohn. Avec un
+    // Grundlohn, le compte calcule contre la Standard-Referenz (8 h × 5 jours) et le dit (k1-inhaber-azk-grundlohn ③).
+    const sdOhne = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: {} });
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdOhne, einsaetze: [einsatz()], azkVormonat: 4 });
     expect(n.azk.ohneVertrag).toBe(true);
     expect(n.azk.neu, "le solde traverse, immobile").toBe(4);
+    const mit = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15 } } }), einsaetze: [einsatz()], azkVormonat: 4 });
+    expect(mit.azk.ohneVertrag, "mit Grundlohn : Standard-Referenz").toBeFalsy();
+    expect(mit.azk).toMatchObject({ soll: 173.33, sollQuelle: "standard-referenz" });
   });
 });
 
@@ -233,7 +238,7 @@ describe("le pont de données — d'où viennent UP, Krank, Urlaub", () => {
 });
 
 // n°282 — BANC RETOURNÉ. Il encodait les DEUX régimes du Wortlaut 46 ;
-// Wilfrid les a ramenés à UN le 19.08 (Wortlaut 154) : « les heures
+// Proprietaire les a ramenés à UN le 19.08 (Wortlaut 154) : « les heures
 // supplementaire vont au compteur » · « et sont considerer le moi d apres ».
 // Le régime « zuschlag » n'existe plus, et un vieux `ueberzeit: "zuschlag"`
 // resté dans une fiche ne doit plus rien pouvoir déclencher.
@@ -399,13 +404,16 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     expect(n.kopf.standArbeitsvertrag).toContain("Teilzeit 80");
     // Grundlohn (Stunden) : Einsätze 15,5 + UP/Urlaub/Feiertag 24 — le Krank ne
     // compte PAS (Teilzeit, n°64), il reste documenté.
+    // B-05 (K1E-16, 31.10.2026) : août 2026 est avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
     expect(n.kopf.grundlohnStunden).toBe(39.5);
     // 05.09.2026 · BEFUND LNS-N01 — « Ges. Lohn (Stunden) » recopiait le
     // premier compteur ; il porte désormais le total que le décodage du gabarit
     // lui donne, mot pour mot (docs/VORLAGE-NACHWEIS.md §5) : Grundlohn-Stunden
     // + Zus.-Stunden — ici les 8 h du code 250, qui portent un Funktionszusatz.
+    // 28.10.2026 · Inhaber : « Zulage-Stunden zählen nicht in Ges. Lohn Stunden »
+    // — Ges. Lohn = heures payées (39,5), les 8 h à Zulage gardent leur case.
     expect(n.kopf.zusLohnkStunden).toBe(8);
-    expect(n.kopf.gesLohnStunden).toBe(47.5);
+    expect(n.kopf.gesLohnStunden).toBe(39.5);
   });
 
   it("② la ligne journalière : Tag, Datum, Funktion, von, bis, Pause, Stunden, ÜZ/NZ/SZ/FZ, Baustelle, VMA", () => {
@@ -435,7 +443,7 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
   });
 
-  it("④ les taux suivent LES RÈGLES DE LA PAIE — décision Wilfrid 07.08", () => {
+  it("④ les taux suivent LES RÈGLES DE LA PAIE — décision Proprietaire 07.08", () => {
     // « je dois pouvoir einstellen cela dans l'app » : une seule source.
     // NZ/SZ/FZ dérivent des règles de Zuschlag actives (z-nacht 25, z-so 50,
     // z-fei 125) — celles que la paie applique et que le panneau édite.
@@ -544,12 +552,12 @@ describe("Bloc 12 — le journal AZK et le volume réglable", () => {
   it("la correction MANUELLE s'intercale comme mouvement — auteur, date, motif, delta", () => {
     const j = azkJournalFuer({ name: "Lili Muster", sd: sd12,
       einsaetze: [juli, august], maId: "m1", bisMonat: "2026-08",
-      merk: { "m1|2026-08": { azkVormonat: 10, autor: "Wilfrid",
+      merk: { "m1|2026-08": { azkVormonat: 10, autor: "Proprietaire",
         datum: "2026-08-04", grund: "Übertrag Altsystem" } } });
     expect(j).toHaveLength(3);
     const k = j[1];
     expect(k.art).toBe("korrektur");
-    expect(k.autor, "① l'auteur de la main").toBe("Wilfrid");
+    expect(k.autor, "① l'auteur de la main").toBe("Proprietaire");
     expect(k.datum).toBe("2026-08-04");
     expect(k.grund).toBe("Übertrag Altsystem");
     expect([k.davor, k.danach], "② 0,5 → 10 : la main a priorité").toEqual([0.5, 10]);

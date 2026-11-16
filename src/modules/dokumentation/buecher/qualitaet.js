@@ -21,7 +21,10 @@
 //  la matière même du Qualitätsmanagement, et il serait difficile de la lui
 //  refuser à lui.
 // ============================================================
-import { nkStatus, nkFehlendeSchritte, NK_HERKUNFT, NK_STATUS } from "../../../lib/audit/nichtkonformitaeten.js";
+import {
+  nkStatus, nkFehlendeSchritte, NK_HERKUNFT, NK_STATUS,
+  NK_STATUS_WORT, NK_FEHLT_WORT, NK_SCHWERE_WORT, NK_ART_WORT, nkWirksamkeitWort, nkSichtbareMassnahmen,
+} from "../../../lib/audit/nichtkonformitaeten.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit,
   tagVon, tagLabel, imZeitraum, clean, korrekturenAus,
@@ -34,17 +37,11 @@ const dat = (x, ...felder) => {
   for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; }
   return "";
 };
-/** Le libellé d'une étape manquante, en allemand, traduit à la lecture. */
-const SCHRITT_TEXT = {
-  bewertung: "Bewertung fehlt",
-  sofortmassnahme: "Sofortmaßnahme fehlt",
-  ursache: "Ursachenanalyse fehlt",
-  ursache_unvollstaendig: "Ursachenanalyse unvollständig",
-  massnahmen: "Maßnahme fehlt",
-  korrektur: "Korrektur nicht gemeldet",
-  wirksamkeit: "Wirksamkeit nicht geprüft",
-  abschluss: "nicht abgeschlossen",
-};
+/** Le libellé d'une étape manquante — EXT-03 (28.10.2026) : LE MOT DE L'ÉCRAN
+ *  (NK_FEHLT_WORT, lu aussi par NkRegister.jsx), traduit à la lecture. Le livre
+ *  avait ses propres phrases (« nicht abgeschlossen »…) : le PDF ne disait pas
+ *  ce que le registre affichait. */
+const SCHRITT_TEXT = NK_FEHLT_WORT;
 
 /**
  *  @param welt  { freigaben: {}, nichtkonformitaeten: [], vorlagen: [], verlauf }
@@ -108,15 +105,33 @@ export function qualitaetsbuch(welt = {}, { spanne, fokus = "", aktionName = (c)
       ["Herkunft", (n.herkunft && NK_HERKUNFT[n.herkunft.art]) || "—"],
       ["Bezug", (n.ziel && (n.ziel.bezeichnung || n.ziel.id)) || "—"],
       ["Erfasst am", dat(n, "erfasstAm", "ts") ? tagLabel(dat(n, "erfasstAm", "ts")) : "—"],
-      ["Stand", NK_STATUS.includes(stand) ? stand : "—"],
-      ["Schwere", (n.bewertung && n.bewertung.schwere) || "—"],
+      // EXT-03 : le mot de l'écran, jamais la clé nue (« korrektur_gemeldet », « hoch »).
+      ["Stand", NK_STATUS.includes(stand) ? NK_STATUS_WORT[stand] : "—"],
+      ["Schwere", (n.bewertung && (NK_SCHWERE_WORT[n.bewertung.schwere] || n.bewertung.schwere)) || "—"],
       ["Wesentlich im Sinne des Auftraggebers", n.bewertung && n.bewertung.wesentlich != null
         ? (n.bewertung.wesentlich ? "ja" : "nein") : "—"],
       // Le point que la lettre regarde : la vérification par la même personne
       // ne se cache pas, elle se dit.
       ["Wirksamkeit von derselben Person geprüft", n.wirksamkeit
         ? (n.wirksamkeit.selbstgeprueft ? "ja" : "nein") : "—"],
+      // EXT-03 : ce que le dossier de l'écran montre aussi.
+      ["Sofortmaßnahme", (n.sofortmassnahme && n.sofortmassnahme.text) || "—"],
+      ["Wirksamkeit", nkWirksamkeitWort(n)],
     ])];
+    // EXT-03 : LES MESURES, comme l'écran les liste (une mesure retirée n'en
+    // est plus une). Un dossier d'écart sans ses mesures n'est pas un dossier.
+    // AUD-D15-004 (04.11.2026) : l'écran écrit la Frist TT.MM.JJJJ — le livre aussi.
+    const massnahmen = nkSichtbareMassnahmen(n);
+    if (massnahmen.length) {
+      bloecke.push(tabelle(buch, {
+        titel: "Maßnahmen",
+        spalten: [["Art", "art"], ["Maßnahme", "text"], ["Verantwortlich", "verantwortlich"], ["Frist", "frist"], ["Stand", "stand"]],
+        objekte: massnahmen.map((m) => ({
+          art: NK_ART_WORT[m.art] || m.art || "", text: clean(m.text), verantwortlich: clean(m.verantwortlich),
+          frist: tagLabel(tagVon(m.frist)), stand: m.gemeldetAm ? "Erledigt gemeldet" : "Offen",
+        })),
+      }));
+    }
     if (fehlt.length) {
       // 16.10.2026 · BUGS-947 JOSAN-V2-F12 — LA TABLE DES ETAPES MANQUANTES
       // SORTAIT VIDE. Les colonnes etaient donnees en OBJETS
@@ -135,7 +150,7 @@ export function qualitaetsbuch(welt = {}, { spanne, fokus = "", aktionName = (c)
     }
     buch.objekte.push(objekt({
       art: "nichtkonformitaet", id: n.id, titel: n.titel || "—",
-      untertitel: stand, bloecke,
+      untertitel: NK_STATUS_WORT[stand] || stand, bloecke,
     }));
     if (fehlt.length) {
       buch.offen.push({

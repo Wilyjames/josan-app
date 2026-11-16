@@ -13,14 +13,15 @@
 //  Clés pipe `tag|bi|d` — la cascade Baustelle les réindexe comme
 //  state:ln (remapMap), une entrée ne glisse jamais vers un autre Kasten.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant } from "../../lib/tagMarken.js"; import { heuteIso } from "../../lib/dates.js";
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { zeitAnders } from "./differenz.js";   // MOD-DF-1111 ① : « 7:00 » et « 07:00 » sont la même heure
 import { statusWirkung } from "../../lib/lohn.js";
 import { korrekturKontext } from "./repository.js";
+import { autorAnzeige } from "../anschlaege/autorAnzeige.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-27 (13.11) : interrupteur en fin de fichier (les numéros de ce fichier sont cités)
 
 export const KONTROLLE_KEY = "state:elkontrolle";
 export const KONTROLLE_QK = ["elkontrolle"];
@@ -40,14 +41,14 @@ export const KONTROLL_STATUS = [
 /** Écart d'une personne entre plan et réalité (fonde « Abweichung gemeldet »). */
 const hatAbweichung = (p) =>
   !!(p.nichtDurchgefuehrt || p.anwesend === "abwesend" || p.ersatz
-    || (p.real && ((p.real.von && p.real.von !== p.geplant.von)
-      || (p.real.bis && p.real.bis !== p.geplant.bis))));
+    || (p.real && ((p.real.von && zeitAnders(p.real.von, (p.geplant || {}).von))
+      || (p.real.bis && zeitAnders(p.real.bis, (p.geplant || {}).bis)))));
 
 /** Le statut de contrôle d'UN groupe (Kasten-jour) de praesenzVergleich.
  *  `klaerungen` : les Klärungen de CE ref ; `elk` : l'entrée state:elkontrolle. */
 export function kontrollStatus(gruppe, { klaerungen = [], elk = null } = {}) {
   if (elk && elk.status === "abgeschlossen") return "abgeschlossen";
-  if (elk && elk.status === "bestaetigt") return "vom Einsatzleiter bestätigt";
+  if (elk && elk.status === "bestaetigt") return elk.rolle && elk.rolle !== "einsatzleiter" ? "bestätigt" : "vom Einsatzleiter bestätigt";   // P051-F2 : le statut ne nomme pas l’Einsatzleiter quand ce n’est pas lui
   if ((klaerungen || []).some((k) => k.status !== "abgeschlossen")) return "in Klärung";
   const personen = (gruppe && gruppe.personen) || [];
   const gemeldet = personen.some((p) => p.anwesend || p.real);
@@ -130,12 +131,22 @@ export function unbesetzteSchichten(week) {
   return out;
 }
 
+// AUD-D07-G2-008 (04.11.2026) — une décision écrite AVANT ce correctif peut
+// porter l'adresse de connexion dans `wer` : la lecture la montre sous le nom du
+// profil (`rolle` si l'entrée le porte, sinon « Disposition »), sans réécrire
+// le magasin. Copie : l'objet stocké n'est jamais modifié.
+function mitAutor(v) {
+  if (!v || typeof v !== "object" || !v.wer) return v;
+  const wer = autorAnzeige(v.wer, v.rolle || null);
+  return wer === v.wer ? v : { ...v, wer };
+}
+
 const _roh = {
   async liste(tag = null) {
     const S = await sGet(KONTROLLE_KEY, {});
-    if (!tag) return S || {};
+    if (!tag) return Object.fromEntries(Object.entries(S || {}).map(([k, v]) => [k, mitAutor(v)]));   // AUD-D07-G2-008 : voir mitAutor
     const out = {};
-    for (const [k, v] of Object.entries(S || {})) if (k.startsWith(tag + "|")) out[k] = v;
+    for (const [k, v] of Object.entries(S || {})) if (k.startsWith(tag + "|")) out[k] = mitAutor(v);
     return out;
   },
 
@@ -170,7 +181,7 @@ const _roh = {
    *  l'écran a bien voulu la demander.
    *  ============================================================ */
   async setzen({ tag, bi, d, status, wer, bemerkung, baustelle, schichtDatum, rolle }) {
-    if (!tag || bi == null || d == null) throw new Error("Schicht unvollständig");
+    if (!tag || bi == null || d == null) throw new Error("Schicht unvollständig"); if (status !== "offen" && /^\d{4}-\d{2}-\d{2}$/.test(String(schichtDatum || "")) && String(schichtDatum) > heuteIso()) throw new Error("Die Schicht liegt in der Zukunft — erst nach der Schicht bestätigen oder abschließen.");   // P052-2 (= P021-F6) : personne ne constate l’avenir
     if (!["bestaetigt", "abgeschlossen", "offen"].includes(status))
       throw new Error("Unbekannter Kontroll-Status");
     // §5.2 — `null` tant que le mois est ouvert (ou que la date est inconnue) :
@@ -179,11 +190,12 @@ const _roh = {
     if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
     const S = await sGet(KONTROLLE_KEY, {});
     const k = kontrollKey(tag, bi, d);
-    const alt = (S || {})[k] || null;
+    const alt = (S || {})[k] || null; if (status === "offen" && !alt) return null; if (alt && alt.status === status && (alt.bemerkung || null) === (clean(bemerkung) || null)) return alt; if (status === "offen" && alt && !korrektur && wiederoeffnenMitGrundAn() && !clean(bemerkung)) throw new Error("Wieder öffnen braucht einen Grund");   /* FAUTE-A2-partiels-27 (13.11) : sous EIN, la porte exige le motif (A1-8) */   // REV-DF-1111 R1 : reconfirmer la MÊME décision n'écrase pas l'attestation d'origine (qui, quand) et n'écrit pas « bestaetigt → bestaetigt » · MOD-DF-1111 ⑦ : rouvrir ce qui n'est pas décidé n'est pas un acte (second tap sur « ↩ wieder öffnen ») — ni écriture, ni ligne « offen → offen » au Verlauf (Q20)
     const neu = { ...(S || {}) };
     const ts = new Date().toISOString();
+    const werName = autorAnzeige(clean(wer), rolle) || null;   // AUD-D07-G2-008 (04.11.2026) : le nom ou le profil, jamais l'adresse de connexion
     if (status === "offen") delete neu[k];
-    else neu[k] = { status, wer: clean(wer) || null, ts, bemerkung: clean(bemerkung) || null };
+    else neu[k] = { status, wer: werName, ts, bemerkung: clean(bemerkung) || null, ...(rolle ? { rolle } : {}) };
     await sSet(KONTROLLE_KEY, neu);
     try {
       await logEreignis({
@@ -193,7 +205,7 @@ const _roh = {
         // de tous les jours, et le renommer noierait la distinction qu'on
         // cherche justement à rendre lisible.
         aktion: korrektur ? "korrektur_" + korrektur.art : "kontrolle_" + status,
-        akteur: wer || null,
+        akteur: werName,
         vorher: (alt && alt.status) || "offen", nachher: status,
         grund: clean(bemerkung) || null,
         ref: { tag, bi, d, schichtDatum: clean(schichtDatum) || null,
@@ -205,7 +217,7 @@ const _roh = {
           art: korrektur.art, wort: korrektur.wort,
           wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis,
           ersetzt: alt ? { status: alt.status, wer: alt.wer || null, ts: alt.ts || null } : null } }
-          : {}),
+          : (status === "offen" && alt && wiederoeffnenMitGrundAn() ? { details: { was: "kontrolle", status, ersetzt: { status: alt.status, wer: alt.wer || null, ts: alt.ts || null } } } : {})),   // FAUTE-A2-partiels-27 : sous EIN, la réouverture en mois ouvert trace aussi l'attestation qu'elle défait
       });
     } catch (e) { console.warn("[kontrolle] Verlauf", e); }
     try { queryClient.invalidateQueries({ queryKey: KONTROLLE_QK }); } catch { /* hors React */ }
@@ -217,3 +229,15 @@ export const kontrolleRepository = seriellesRepository(KONTROLLE_KEY, _roh, { nu
   // 17.09.2026 — domaine `durchfuehrung` : le constat d'apres la Schicht.
   wache: torWache("durchfuehrung"),
 });
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-27 — « ↩ WIEDER ÖFFNEN » EST UN RETOUR.
+//  En mois ouvert, un clic supprimait l'attestation (qui, quand) du magasin,
+//  sans boîte ni motif ; `ersetzt` n'était tracé qu'en mois clos. A1-8 :
+//  défaire un constat tranché demande un motif. Interrupteur
+//  read_from["durchfuehrung.wiederoeffnen_mit_grund"] = "an"
+//  (docs/schalter/durchfuehrung-wiederoeffnen-mit-grund.md). Absent = AUS :
+//  le geste d'avant, mot pour mot.
+// ============================================================
+export const WIEDEROEFFNEN_SCHALTER = "durchfuehrung.wiederoeffnen_mit_grund";
+export function wiederoeffnenMitGrundAn() { try { return schalterAn(WIEDEROEFFNEN_SCHALTER); } catch { return false; } }

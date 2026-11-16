@@ -1,0 +1,4698 @@
+{
+ "revision": "40211a70b",
+ "domaine": "lohn",
+ "erzeugtAm": "2026-11-05",
+ "perimetre": {
+  "dateien": [
+   "src/modules/lohn/components/** (hors __tests__)",
+   "src/modules/buero/** (vide à 40211a70b)",
+   "src/legacy/App.jsx: LohnView 13848-13942, LohnSaetze 13943-14238, LohnZustaendig 14239-14245, LohnSaetzeView 14246-14284, ZuschlagConfig 15958-16077, LohnMonatView 16213-16936"
+  ],
+  "schirme": [
+   "loehne",
+   "lohn",
+   "lohnauto",
+   "lohnmonat"
+  ],
+  "regleExistence": "présente à 40211a70b = nom relevé par scripts/v10/lauf4/code-anker.mjs#codeAnker() exécuté sur un git archive de 40211a70b (data-anker/data-testid/data-geste littéraux, expressions, props rendus, tables gelées), ou gabarit dynamique du domaine, ou résolution ANKER-RESOLUTION-LAUF3.json",
+  "hinweis": "data-testid des éléments listés en attribute ; `lohn-ziel-wochenstunden` est posé par prop ankerName (rendu data-anker dans GeduldigesFeld.jsx)."
+ },
+ "anker": [
+  {
+   "anker": "loehne-nur-lesen",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 14071,
+   "schirm": "loehne (Stundensätze)",
+   "element": "<div> 🔒 {lohnSperre} — {tt(\"Nur lesen — dein Profil darf die Stundensätze se",
+   "bedingung": [
+    "view===\"loehne\"",
+    "lohnSperre"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-zustaendig-${view}",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 14242,
+   "schirm": "lohn / loehne / lohnmonat",
+   "element": "<div>",
+   "bedingung": [
+    "view in {lohn,loehne,lohnmonat}"
+   ],
+   "dynamisch": {
+    "gabarit": "lohn-zustaendig-${view}"
+   },
+   "attribute": {}
+  },
+  {
+   "anker": "lm-volet-zeit",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 16678,
+   "schirm": "lohnmonat",
+   "element": "<button> 🕐 {tt(\"Zeiterfassung\")}",
+   "bedingung": [
+    "view===\"lohnmonat\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-monat-sonderfall",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 16895,
+   "schirm": "lohnmonat › Mitarbeiter-Verlauf",
+   "element": "<button> {sf8?\"⚑\":\"⚐\"}",
+   "bedingung": [
+    "view===\"lohnmonat\"",
+    "seg===\"verlauf\"",
+    "darf8"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-krank-7-woche",
+   "datei": "src/modules/lohn/components/AbwesenheitHinweise.jsx",
+   "zeile": 40,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<div> ⚠",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "krank.length||kuerzung.length (sonst return null)",
+    "je Element von krank"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{k.name}"
+   }
+  },
+  {
+   "anker": "lohn-urlaub-kuerzung-unbezahlt",
+   "datei": "src/modules/lohn/components/AbwesenheitHinweise.jsx",
+   "zeile": 44,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<div> ℹ",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "krank.length||kuerzung.length (sonst return null)",
+    "je Element von kuerzung"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{k.name}"
+   }
+  },
+  {
+   "anker": "bk",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 276,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-kopf",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 277,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-mitarbeiter",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 288,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<JosanWahl> [aria-label={tt(\"Mitarbeiter\")}]",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-werkzeug",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 298,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-art-${a}",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 302,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<button> {tt(ART_LABEL[a])}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "je Element von AUSNAHME_ARTEN"
+   ],
+   "dynamisch": {
+    "gabarit": "bk-art-${a}"
+   },
+   "attribute": {}
+  },
+  {
+   "anker": "bk-halb",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 308,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<button> ½ {tt(\"halber Tag\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "disabled={!!kalender && kalender.soll.proTag == null}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-zuruecknehmen",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 314,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<button> ↺ {tt(\"Klicks zurücknehmen\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "disabled={!Object.keys(klicks).length}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-leer-mitarbeiter",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 321,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div> {tt(\"Wählen Sie einen Büro-Mitarbeiter.\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!ma"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-leer-antraege",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 324,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div> {tt(\"Anträge werden gelesen …\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!ma && antraege == null"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-leer-eintraege",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 327,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div> {tt(\"Erfasste Büro-Tage werden gelesen …\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!ma && antraege != null && eintraege == null"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-fehler",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 329,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div> {fehler}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!fehler"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-fehlt-${f.was}",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 331,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div> {f.text}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "je Element von !!kalender && kalender.fehlt"
+   ],
+   "dynamisch": {
+    "gabarit": "bk-fehlt-${f.was}"
+   },
+   "attribute": {}
+  },
+  {
+   "anker": "bk-verworfen",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 333,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div> {tt(\"Einige Klicks gelten nicht mehr\")}: {verworfen.join(\" · \")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!verworfen.length"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-wochentage",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 338,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div> {DAYS_S.map((d) =>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-gitter",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 346,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div> {Array.from({ length: luecken }, (_, i) => [aria-label={`${tt(\"Monatskalender\")} ${monthLabel(monat)}`}]",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-tag-${t.datum}",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 372,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<button>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender",
+    "je Element von kalender.tage",
+    "disabled={gesperrt}"
+   ],
+   "dynamisch": {
+    "gabarit": "bk-tag-${t.datum}"
+   },
+   "attribute": {
+    "data-art": "{t.art}",
+    "data-quelle": "{t.quelle}",
+    "data-datum": "{t.datum}"
+   }
+  },
+  {
+   "anker": "bk-legende",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 395,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div> {LEGENDE.map((a) => (",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-lg-${a}",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 397,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<span>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender",
+    "je Element von LEGENDE"
+   ],
+   "dynamisch": {
+    "gabarit": "bk-lg-${a}"
+   },
+   "attribute": {}
+  },
+  {
+   "anker": "bk-summe",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 404,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender",
+    "!!bilanz"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-summe-vertrag",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 405,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<span>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender",
+    "!!bilanz"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-summe-erfasst",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 406,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<span>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender",
+    "!!bilanz"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-summe-abwesend",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 407,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<span>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender",
+    "!!bilanz"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-summe-stunden",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 408,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<span>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender",
+    "!!bilanz"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-hinweis-abwesenheit",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 420,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<span> {tt(\"Ein Klick auf eine Abwesenheit wird nicht gespeichert — er verhin",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-aktionen",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 422,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "bk-hinweis",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 423,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<span> {tt(\"Nichts zählt vor der Prüfung — übernommene Tage werden wie jede E",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "!!kalender"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-info": "{tt(\"Nichts zählt vor der Prüfung — übernommene Tage werden wie jede Erfassung geprüft.\")}"
+   }
+  },
+  {
+   "anker": "bk-uebernehmen",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "zeile": 426,
+   "schirm": "lohnauto › Büro (Monatskalender)",
+   "element": "<button> ✓ {tt(\"Monat übernehmen\")}{neue && neue.length ? ` · ${neue.length}` :",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt===\"kalender\"",
+    "disabled={!!uebernahmeGrund}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 175,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<section>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal.umstellen",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 188,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)",
+    "umstellen"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal.umstellen.wer",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 191,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<span>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)",
+    "umstellen"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal.umstellen.feldsperre",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 197,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<div> 🔒 {tt(\"Hier nur der Einsatzbereich — die übrigen Felder einer Baustell",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)",
+    "umstellen",
+    "umMa && !darfFicheAendern(drole, umMa)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal.leer",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 200,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<div> {tt(\"Noch kein Büro-Personal.\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)",
+    "!sichtbar.length ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal.geloescht",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 216,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<span> · {tt(\"gelöscht\")} {tag(z.fiche.geloescht.am)} · {z.fiche.geloescht.gr",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)",
+    "!sichtbar.length ? (wahr-Zweig)",
+    "je Element von sichtbar",
+    "z.geloescht"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal.form",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 231,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)",
+    "offen"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal.nur-verwaltung",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 233,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<div> {tt(\"Diese Fiche ist keine Büro-Fiche — ihre Felder ändert nur Verwalt",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)",
+    "offen",
+    "fiche && ficheGesperrt && mutiere"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal.satz-ab",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 259,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<span> {tt(\"gilt ab\")} {tag(form.stundenlohnAb)}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)",
+    "offen",
+    "form.modus === \"fix\" ? (wahr-Zweig)",
+    "form.stundenlohnAb"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-personal.loeschen",
+   "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+   "zeile": 276,
+   "schirm": "lohnauto › Büro (Büro-Personal)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "siehtBueroPersonal(drole)",
+    "loeschbar && loeschGrund !== null"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "buero-erfassungsart",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 609,
+   "schirm": "lohnauto › Büro",
+   "element": "<div> [aria-label={tt(\"Art der Erfassung\")}]",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "buero-erfassung-tag",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 613,
+   "schirm": "lohnauto › Büro",
+   "element": "<button> 🕐 {tt(\"Tag für Tag\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "buero-erfassung-kalender",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 617,
+   "schirm": "lohnauto › Büro",
+   "element": "<button> 🗓 {tt(\"Monatskalender\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"buero-erfassung-kalender\""
+   }
+  },
+  {
+   "anker": "buero-kalender-karte",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 624,
+   "schirm": "lohnauto › Büro",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && erfassungsArt === \"kalender\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero.geprueft",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 702,
+   "schirm": "lohnauto › Büro",
+   "element": "<span> ✓ {e.geprueft.von}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "je Element von eintraege",
+    "e.geprueft ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-ma": "{e.maId}",
+    "data-datum": "{e.datum}"
+   }
+  },
+  {
+   "anker": "lohn.buero.pruefung-aufheben",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 713,
+   "schirm": "lohnauto › Büro",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "je Element von eintraege",
+    "e.geprueft ? (wahr-Zweig)",
+    "darfBuchen && !geschlossen && (aufhebenFuer !== e.id ? (wahr-Zweig)",
+    "disabled={!aufhebenGrund.trim()}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-buero-key": "{e.id}"
+   }
+  },
+  {
+   "anker": "lohn.buero.pruefen",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 724,
+   "schirm": "lohnauto › Büro",
+   "element": "<button> {tt(\"Validieren\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "je Element von eintraege",
+    "e.geprueft ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-buero-key": "{e.id}",
+    "data-ma": "{e.maId}",
+    "data-datum": "{e.datum}"
+   }
+  },
+  {
+   "anker": "lohn.buero.offen-nach-abschluss",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 733,
+   "schirm": "lohnauto › Büro",
+   "element": "<span> {geschlossen ? `${tt(\"offen\")} — ${tt(BUERO_OFFEN_NACH_ABSCHLUSS)}` : ",
+   "bedingung": [
+    "seg===\"buero\"",
+    "je Element von eintraege",
+    "e.geprueft ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero.loeschen",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 751,
+   "schirm": "lohnauto › Büro",
+   "element": "<button> {tt(\"×\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-buero-key": "{e.id}"
+   }
+  },
+  {
+   "anker": "lohn.buero.bearbeiten",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 798,
+   "schirm": "lohnauto › Büro",
+   "element": "<button> {tt(\"Korrektur speichern\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "korrFuer === e.id",
+    "disabled={!korrGrund.trim()}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-buero-key": "{e.id}"
+   }
+  },
+  {
+   "anker": "lohn.buero.wiederherstellen",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 840,
+   "schirm": "lohnauto › Büro",
+   "element": "<button> ↩ {tt(\"Wiederherstellen\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "!!korb.length",
+    "je Element von korb",
+    "darfBuchen && !geschlossen"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-buero-key": "{e.id}"
+   }
+  },
+  {
+   "anker": "lohn.buero.offen-nach-abschluss-summe",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 883,
+   "schirm": "lohnauto › Büro",
+   "element": "<div> ⚠ {offeneImMonat} {tt(\"Einträge\")} {tt(BUERO_OFFEN_NACH_ABSCHLUSS)} — ",
+   "bedingung": [
+    "seg===\"buero\"",
+    "geschlossen && bAbschluss",
+    "offeneImMonat > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero.schliessen-offen",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 921,
+   "schirm": "lohnauto › Büro",
+   "element": "<span> {offeneImMonat} {tt(BUERO_OFFEN_TEXT)}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen && !!eintraege.length",
+    "darfSchliessen && offeneImMonat > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero.konto",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 1014,
+   "schirm": "lohnauto › Büro",
+   "element": "<span> {tt(\"Konto\")} {kontoJe[z.maId].stand > 0 ? \"+\" : \"\"}{fh(kontoJe[z.maId",
+   "bedingung": [
+    "seg===\"buero\"",
+    "je Element von zeilen.filter((z) => !suche || String(z.name || \"\").toLowerCase().includes(String(suche).toLowerCase()))",
+    "kontoJe[z.maId]"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "ma.einsatzbereich",
+   "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
+   "zeile": 37,
+   "schirm": "lohnauto › Büro (Büro-Personal) + stamm › Mitarbeiter (App.jsx:19365)",
+   "element": "<span>",
+   "bedingung": [],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.buero-hinweis",
+   "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
+   "zeile": 71,
+   "schirm": "lohnauto › Büro (Büro-Personal) + stamm › Mitarbeiter (App.jsx:19365)",
+   "element": "<div> {tt(\"Diese Mitarbeiter haben Büro-Stunden, werden aber als Baustelle g",
+   "bedingung": [],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.schirm",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 166,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<section> [aria-label={tt(\"Konditionen mit Gültig-ab\")}]",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.kopf",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 167,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<header>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.stichtag",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 177,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<label>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.unbekannt",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 191,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<p> {tt(\"Noch nicht gemessen — die Konditionen wurden nicht gelesen.\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "befund.stand === \"unbekannt\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.leer",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 194,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<p> {tt(\"Keine datierte Kondition. Es gilt der Satz aus den Stammdaten.\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "befund.stand === \"leer\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.verworfen",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 197,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<p> {tt(\"{n} Einträge sind unlesbar und zahlen niemanden.\").replace(\"{n}\",",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "befund.verworfen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.neu",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 203,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<div>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.mitarbeiter",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 209,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<JosanWahl>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf || ohneMa}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"kge-ma\""
+   }
+  },
+  {
+   "anker": "kondition.art",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 219,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<JosanWahl>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!clean(ruecknahme.grund) || laeuft}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"kge-ruecknahme-los\""
+   }
+  },
+  {
+   "anker": "kondition.funktion",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 234,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf || entwurf.art === \"grundlohn\"}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"kge-funktion\""
+   }
+  },
+  {
+   "anker": "kondition.betrag",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 242,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"kge-betrag\""
+   }
+  },
+  {
+   "anker": "kondition.gueltig-ab",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 250,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<DatumFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"kge-gueltig\""
+   }
+  },
+  {
+   "anker": "kondition.notiz",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 258,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"kge-notiz\""
+   }
+  },
+  {
+   "anker": "kondition.probe",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 267,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<p> {tt(\"Laut Konditionen am {tag}:\").replace(\"{tag}\", berlinDatum(tag))}{",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "probe || probeAlle ? (wahr-Zweig)",
+    "probe"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.probe-alle",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 278,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<p> {tt(\"Zusatz für alle, Code {code}, am {tag}:\").replace(\"{code}\", probe",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "probe || probeAlle ? (wahr-Zweig)",
+    "probeAlle ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.aktionen",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 285,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<div>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.speichern",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 286,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<button> {tt(\"Speichern\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf || !!fehler || laeuft}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"kge-speichern\""
+   }
+  },
+  {
+   "anker": "kondition.serien",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 298,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<ul> {serien.map((serie) => { const hist = konditionHistorie(liste, ser",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "serien.length === 0 ? null : ("
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.serie",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 303,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<li>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "serien.length === 0 ? null : (",
+    "je Element von serien"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.serie-auf",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 305,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<button>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "serien.length === 0 ? null : (",
+    "je Element von serien"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "{\"kge-serie-\" + serie.schluessel}"
+   }
+  },
+  {
+   "anker": "kondition.verlauf",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 312,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<ol> {hist.map((v) => (",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "serien.length === 0 ? null : (",
+    "je Element von serien",
+    "auf"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.version",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 314,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<li>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "je Element von serien",
+    "auf",
+    "je Element von hist"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.stand",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 315,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<span> {tt(CHIP_LABEL[v.stand])}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "je Element von serien",
+    "auf",
+    "je Element von hist"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.zuruecknehmen",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 323,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "je Element von serien",
+    "auf",
+    "je Element von hist",
+    "disabled={!darf || laeuft}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "{\"kge-zurueck-\" + v.id}"
+   }
+  },
+  {
+   "anker": "kondition.ruecknahme",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 341,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<div>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "ruecknahme"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.grund",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 346,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "ruecknahme"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"kge-grund\""
+   }
+  },
+  {
+   "anker": "kondition.abbrechen",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 350,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<button> {tt(\"Abbrechen\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "ruecknahme"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kondition.ruecknahme-los",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 352,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "ruecknahme",
+    "disabled={!clean(ruecknahme.grund) || laeuft}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"kge-ruecknahme-los\""
+   }
+  },
+  {
+   "anker": "lohn-monat-ouvrir",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1050,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<span> {tt(\"LOHN-MONAT — AUTOMATISCH\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-export-datev",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1117,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<button> {tt(\"DATEV\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "disabled={nurLesen}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.export-gesamt",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1120,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<button> {tt(\"Gesamt\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "disabled={nurLesen}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-ausgleich-vormonat",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1201,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<div> ↺ {ausgleichMonat.alteRegel ? tt(\"Ausgleich aus dem nach der alten Reg",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ausgleichMonat && ausgleichMonat.summe.personen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lohn-ausgleich-vormonat\""
+   }
+  },
+  {
+   "anker": "lohn-bereits-ausgezahlt",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1201,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<div> 💶 {monthLabel(mk)}: {ausgleichEigen.alteRegel ? tt(\"bereits ausgezahlt",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ausgleichMonat && ausgleichMonat.summe.personen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lohn-bereits-ausgezahlt\""
+   }
+  },
+  {
+   "anker": "lohn-monat-abschluss-abweichung",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1201,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<div> ⚠ {tt(\"Der Monat hat sich seit dem Abschluss verändert\")}: {tt(\"Abschl",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ausgleichMonat && ausgleichMonat.summe.personen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.monat-zeile",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1318,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{lohnMaId(sd, A.name)}"
+   }
+  },
+  {
+   "anker": "lohn-freigeben",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1393,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<button> 💶 {tt(\"Lohn freigeben\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "darfFreigeben && !frei && (() =>",
+    "disabled={gesperrt || undefined}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{lohnMaId(sd, A.name)}"
+   }
+  },
+  {
+   "anker": "lohn-freigabe-zurueck",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1405,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<button> ↩ {tt(\"Freigabe zurücknehmen\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "darfFreigeben && frei"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"chefin-lohn-freigabe-zurueck\"",
+    "data-id": "{lohnMaId(sd, A.name)}"
+   }
+  },
+  {
+   "anker": "lohn-konfig-auto",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2218,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-absenzen-lohn",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2264,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "je Element von VERTRAGS_KATALOG"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{v.id}"
+   }
+  },
+  {
+   "anker": "lohn-urlaubsentgelt",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2316,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.konfig.nurBestaetigt",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2344,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<input> {tt(\"Nur bestätigte Stunden zählen (grün)\")}",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.konfig.rundung",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2348,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<JosanWahl>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-ziel-wochenstunden",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2370,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<GeduldigesFeld type=number> (label « Ziel-Wochenstunden »), ankerName → data-anker rendu par GeduldigesFeld.jsx",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "ankerName": "\"lohn-ziel-wochenstunden\""
+   }
+  },
+  {
+   "anker": "lohn-zuschlag-saetze",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2427,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<section>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.vma.modus",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2527,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<JosanWahl>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.vma.satz",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2534,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<input> €",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.vma.schwelle",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2538,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<input> h",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.vma.gueltigAb",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2545,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<DatumFeld> [aria-label={tt(\"gültig ab\")}]",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.vma.speichern",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2556,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<button> {tt(\"VMA-Regel speichern\")}",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "disabled={!vmaEntwurf}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohnauto",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2764,
+   "schirm": "lohnauto",
+   "element": "<div>",
+   "bedingung": [],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.betrag_hinweis",
+   "datei": "src/modules/lohn/components/LohnBetragHinweis.jsx",
+   "zeile": 20,
+   "schirm": "lohn / lohnmonat / loehne / lohnauto (bandeau)",
+   "element": "<div> 🔒 {tt(LOHN_BETRAG_HINWEIS)}",
+   "bedingung": [
+    "!(hatRecht(\"lohn.betraege_lesen\") && hatRecht(\"lohn.select\")) (sonst return null)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "postfach.lohnsperren",
+   "datei": "src/modules/lohn/components/LohnSperrenBaustelle.jsx",
+   "zeile": 29,
+   "schirm": "Baustellen-Postfach (hors écrans Lohn, fichier du module lohn)",
+   "element": "<section>",
+   "bedingung": [
+    "darf && week (sonst return null)"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-testid": "\"lohnsperren-baustelle\""
+   }
+  },
+  {
+   "anker": "chefin-lohn-abzuege",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 127,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{l.id}"
+   }
+  },
+  {
+   "anker": "lohn-abzuege-kraftstoff-storno",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 165,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<button> ↩ {tt(\"Entscheidung zurücknehmen\")}",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "l.status === \"bestaetigt\" && darfZurueck && !stoOffen",
+    "disabled={busy || !!l.rueckzahlungId}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{l.id}"
+   }
+  },
+  {
+   "anker": "lohn-abzuege-kraftstoff-storno-grund",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 173,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<textarea>",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "l.status === \"bestaetigt\" && stoOffen"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{l.id}"
+   }
+  },
+  {
+   "anker": "lohn-abzuege-kraftstoff-storno-bestaetigen",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 177,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "l.status === \"bestaetigt\" && stoOffen",
+    "disabled={busy || !clean(stoGrund)}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-id": "{l.id}"
+   }
+  },
+  {
+   "anker": "lohn-abzuege.vorschuss.${a.id}",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 488,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "je Element von vorschuesse"
+   ],
+   "dynamisch": {
+    "gabarit": "lohn-abzuege.vorschuss.${a.id}"
+   },
+   "attribute": {
+    "data-antrag-id": "{a.id}"
+   }
+  },
+  {
+   "anker": "lohn-abzuege.storno-oeffnen.${a.id}.${i}",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 597,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<button> ↩ {euro(z.betrag)}{z.monat ? \" · \" + anzeigeDatum(z.monat) : \"\"}",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "je Element von darfAbzug && (Array.isArray(a.abzuege) ? a.abzuege : [])",
+    "stoFuer !== a.id || stoIndex !== i ? (wahr-Zweig)",
+    "disabled={busyId === a.id}"
+   ],
+   "dynamisch": {
+    "gabarit": "lohn-abzuege.storno-oeffnen.${a.id}.${i}"
+   },
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-abzuege.storno-grund",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 603,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<textarea>",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "je Element von darfAbzug && (Array.isArray(a.abzuege) ? a.abzuege : [])",
+    "stoFuer !== a.id || stoIndex !== i ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-abzuege.storno-bestaetigen",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 607,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "je Element von darfAbzug && (Array.isArray(a.abzuege) ? a.abzuege : [])",
+    "stoFuer !== a.id || stoIndex !== i ? (wahr-Zweig)",
+    "disabled={busyId === a.id || !clean(stoGrund)}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-abzuege-kraftstoff-decide",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 621,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<section>",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.nachweis-monatsende",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 293,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<div> ⏱ {tt(NACHTSCHICHT_MONATSENDE_TEXT)}",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ma && monatsendeSchichten(einsaetze, monat, ma.name).length > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-nachweis-azk",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 309,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<input> {handWert == null && ma &&",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "disabled={!ma}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-nachweis-azk-korrektur",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 617,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<button> {tt(\"Korrektur buchen\")}",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "disabled={!stunden || !String(grund).trim()}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-beifahrer",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 132,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-beifahrer-geschlossen",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 134,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<span> {tt(\"Monat geschlossen\")}{kopf.geschlossen.am ? ` ${tt(\"am\")} ${kopf.g",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "kopf.geschlossen ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-beifahrer-frei",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 136,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<span> {tt(\"Keine Auffälligkeiten — der Monat kann abgeschlossen werden.\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "kopf.geschlossen ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-beifahrer-offen",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 137,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<span> {tt(\"Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwunge",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "kopf.geschlossen ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pa-stunden",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 152,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pa-konstat-offen",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 181,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div> ⏳ {konstatOffen} {tt(\"Schichten ohne Durchführungs-Konstat — nicht bez",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(konstatOffen > 0 || (bstStand && bstStand.unbestaetigt > 0))",
+    "konstatOffen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pa-unbestaetigt",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 181,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div> ✋ {bstStand.unbestaetigt} {tt(\"Schichten nicht bestätigt — nicht bezah",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(konstatOffen > 0 || (bstStand && bstStand.unbestaetigt > 0))",
+    "konstatOffen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-gruppierung",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 184,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div> {[[\"ursache\", \"Nach Ursache\"], [\"person\", \"Nach Person\"]].map(([k, w])",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(anomalien.length > 0 || nullEuro.length > 0)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-nach-${k}",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 187,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<button> {tt(w)}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(anomalien.length > 0 || nullEuro.length > 0)",
+    "je Element von [[\"ursache\", \"Nach Ursache\"], [\"person\", \"Nach Person\"]]"
+   ],
+   "dynamisch": {
+    "gabarit": "lohn-pruef-nach-${k}"
+   },
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-ursachen",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 192,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div> {gruppen.map((g) => { const inhalt =",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(anomalien.length > 0 || nullEuro.length > 0) && nach === \"ursache\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-ursache",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 201,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(anomalien.length > 0 || nullEuro.length > 0) && nach === \"ursache\"",
+    "je Element von gruppen"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-ursache": "{g.key}"
+   }
+  },
+  {
+   "anker": "lohn-pruef-gedaechtnis",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 314,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-gedaechtnis-stumm",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 317,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div> {tt(\"nicht gemessen\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "!gedaechtnis.gemessen ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-pruef-wiederholt",
+   "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+   "zeile": 321,
+   "schirm": "lohnauto › Lohn-Monat (Prüfassistent)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "!gedaechtnis.gemessen ? (wahr-Zweig)",
+    "je Element von gedaechtnis.wiederholt"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.sammelfreigabe",
+   "datei": "src/modules/lohn/components/SammelFreigabeKnopf.jsx",
+   "zeile": 54,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<button> 💶 {tt(\"Alle prüfbaren freigeben\")} ({kandidaten.length})",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "!!res.rows.length",
+    "disabled={laeuft}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn.sammelfreigabe-liste",
+   "datei": "src/modules/lohn/components/sammelRueckfrage.jsx",
+   "zeile": 20,
+   "schirm": "lohnauto › Lohn-Monat (Rückfrage-Dialog Sammelfreigabe)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "Dialog nach Klick lohn.sammelfreigabe"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  }
+ ],
+ "testidAnker": [
+  {
+   "anker": "lohn-abwesenheit-hinweise",
+   "datei": "src/modules/lohn/components/AbwesenheitHinweise.jsx",
+   "zeile": 38,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<div> {krank.map((k) => (",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "krank.length||kuerzung.length (sonst return null)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-azk-vormonat-ohne-grund",
+   "datei": "src/modules/lohn/components/AzkAuszahlungFelder.jsx",
+   "zeile": 49,
+   "schirm": "lohnauto › Konditionen (AZK-Auszahlung)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-azk-auszahlung-block",
+   "datei": "src/modules/lohn/components/AzkAuszahlungFelder.jsx",
+   "zeile": 63,
+   "schirm": "lohnauto › Konditionen (AZK-Auszahlung)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-azk-abbau-bezahlt",
+   "datei": "src/modules/lohn/components/AzkAuszahlungFelder.jsx",
+   "zeile": 70,
+   "schirm": "lohnauto › Konditionen (AZK-Auszahlung)",
+   "element": "<input type=checkbox> « AZK-Abbau wird bezahlt »",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "SCHALTER.map (1 des 3 interrupteurs)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${x.testid}",
+   "attribute": {},
+   "quelle": "valeur littérale de la table SCHALTER, AzkAuszahlungFelder.jsx:32 (feld abbauBezahlt) ; posée en data-testid à :70",
+   "zitiert": "aucun drehbuch ni recette à ce jour"
+  },
+  {
+   "anker": "lohn-azk-abbau-ohne-guthaben",
+   "datei": "src/modules/lohn/components/AzkAuszahlungFelder.jsx",
+   "zeile": 70,
+   "schirm": "lohnauto › Konditionen (AZK-Auszahlung)",
+   "element": "<input type=checkbox> « AZK-Abbau auch ohne Guthaben bezahlen »",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "SCHALTER.map (1 des 3 interrupteurs)",
+    "disabled={aus} : aus = !e.abbauBezahlt"
+   ],
+   "dynamisch": false,
+   "gabarit": "${x.testid}",
+   "attribute": {},
+   "quelle": "valeur littérale de la table SCHALTER, AzkAuszahlungFelder.jsx:34 (feld abbauOhneGuthaben) ; posée en data-testid à :70",
+   "zitiert": "aucun drehbuch ni recette à ce jour"
+  },
+  {
+   "anker": "lohn-azk-aufbau-ausgezahlt",
+   "datei": "src/modules/lohn/components/AzkAuszahlungFelder.jsx",
+   "zeile": 70,
+   "schirm": "lohnauto › Konditionen (AZK-Auszahlung)",
+   "element": "<input type=checkbox> « AZK-Aufbau wird ausgezahlt »",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "SCHALTER.map (1 des 3 interrupteurs)"
+   ],
+   "dynamisch": false,
+   "gabarit": "${x.testid}",
+   "attribute": {},
+   "quelle": "valeur littérale de la table SCHALTER, AzkAuszahlungFelder.jsx:36 (feld aufbauAusgezahlt) ; posée en data-testid à :70",
+   "zitiert": "aucun drehbuch ni recette à ce jour"
+  },
+  {
+   "anker": "lohn-azk-auszahlung-ab",
+   "datei": "src/modules/lohn/components/AzkAuszahlungFelder.jsx",
+   "zeile": 79,
+   "schirm": "lohnauto › Konditionen (AZK-Auszahlung)",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-einstellungen",
+   "datei": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "zeile": 90,
+   "schirm": "lohnauto › AZK-Einstellungen",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"azk\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-einstellung-nur-lesen",
+   "datei": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "zeile": 94,
+   "schirm": "lohnauto › AZK-Einstellungen",
+   "element": "<div> {tt(\"Nur lesen — AZK-Einstellungen ändert nur, wer im Lohn schreiben d",
+   "bedingung": [
+    "seg===\"azk\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "!darf"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-stundenlohn",
+   "datei": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "zeile": 113,
+   "schirm": "lohnauto › AZK-Einstellungen",
+   "element": "<b> {grundlohnAm(sd, ma.id, `${ab}-01`) > 0 ? `${zahlDe(grundlohnAm(sd, ma",
+   "bedingung": [
+    "seg===\"azk\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ma && <>{tt(\"Stundenlohn\")}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-tagesreferenz",
+   "datei": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "zeile": 120,
+   "schirm": "lohnauto › AZK-Einstellungen",
+   "element": "<b> {zahlDe(eff.tagesreferenz.stunden)} h",
+   "bedingung": [
+    "seg===\"azk\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-soll-vertrag",
+   "datei": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "zeile": 124,
+   "schirm": "lohnauto › AZK-Einstellungen",
+   "element": "<b> {zahlDe(vertrag.stunden)} h",
+   "bedingung": [
+    "seg===\"azk\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "eff.sollQuelle === \"vertrag\" && <> {tt(\"Der Vertrag geht dem Standard vor\")}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-soll-monat",
+   "datei": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "zeile": 125,
+   "schirm": "lohnauto › AZK-Einstellungen",
+   "element": "<b> {zahlDe(eff.sollMonat)} h",
+   "bedingung": [
+    "seg===\"azk\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "eff.sollMonat != null && <> {tt(\"Ab diesem Monat\")}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-einstellung-speichern",
+   "datei": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "zeile": 145,
+   "schirm": "lohnauto › AZK-Einstellungen",
+   "element": "<button> {tt(\"Ab Monat speichern\")}",
+   "bedingung": [
+    "seg===\"azk\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "disabled={!!pruef.fehler}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-einstellung-fehler",
+   "datei": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "zeile": 149,
+   "schirm": "lohnauto › AZK-Einstellungen",
+   "element": "<div> {pruef.fehler.map((f) => tt(f)).join(\" · \")}",
+   "bedingung": [
+    "seg===\"azk\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "pruef.fehler && Object.keys(eingabe).length > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-einstellung-verlauf",
+   "datei": "src/modules/lohn/components/AzkEinstellungen.jsx",
+   "zeile": 167,
+   "schirm": "lohnauto › AZK-Einstellungen",
+   "element": "<table>",
+   "bedingung": [
+    "seg===\"azk\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "verlauf.length === 0 ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "${testid}",
+   "datei": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "zeile": 37,
+   "schirm": "lohnauto › Lohn-Monat (AZK-Monatsentscheid)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": {
+    "gabarit": "${testid}",
+    "hinweis": "prop testid passée par l'appelant DU MÊME FICHIER (AzkMonatsentscheid.jsx:98/103/108, <Wahl testid=…>) : azk-entscheid-${z.maId}-vormonat, azk-entscheid-${z.maId}-abbau, azk-entscheid-${z.maId}-aufbau"
+   },
+   "attribute": {},
+   "instanzen": [
+    "azk-entscheid-${z.maId}-vormonat",
+    "azk-entscheid-${z.maId}-abbau",
+    "azk-entscheid-${z.maId}-aufbau"
+   ],
+   "aufrufe": [
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:98 (vormonat)",
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:103 (abbau)",
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:108 (aufbau)"
+   ]
+  },
+  {
+   "anker": "${testid}-h",
+   "datei": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "zeile": 45,
+   "schirm": "lohnauto › Lohn-Monat (AZK-Monatsentscheid)",
+   "element": "<input>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "aktuell === \"teil\" && darf"
+   ],
+   "dynamisch": {
+    "gabarit": "${testid}-h",
+    "hinweis": "prop testid passée par l'appelant DU MÊME FICHIER (AzkMonatsentscheid.jsx:98/103/108, <Wahl testid=…>) : azk-entscheid-${z.maId}-vormonat-h, azk-entscheid-${z.maId}-abbau-h, azk-entscheid-${z.maId}-aufbau-h"
+   },
+   "attribute": {},
+   "instanzen": [
+    "azk-entscheid-${z.maId}-vormonat-h",
+    "azk-entscheid-${z.maId}-abbau-h",
+    "azk-entscheid-${z.maId}-aufbau-h"
+   ],
+   "aufrufe": [
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:98 (vormonat)",
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:103 (abbau)",
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:108 (aufbau)"
+   ]
+  },
+  {
+   "anker": "${testid}-ok",
+   "datei": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "zeile": 46,
+   "schirm": "lohnauto › Lohn-Monat (AZK-Monatsentscheid)",
+   "element": "<button> {tt(\"OK\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "aktuell === \"teil\" && darf",
+    "disabled={teilWert === \"\" || !(+String(teilWert).replace(\",\", \".\") >= 0)}"
+   ],
+   "dynamisch": {
+    "gabarit": "${testid}-ok",
+    "hinweis": "prop testid passée par l'appelant DU MÊME FICHIER (AzkMonatsentscheid.jsx:98/103/108, <Wahl testid=…>) : azk-entscheid-${z.maId}-vormonat-ok, azk-entscheid-${z.maId}-abbau-ok, azk-entscheid-${z.maId}-aufbau-ok"
+   },
+   "attribute": {},
+   "instanzen": [
+    "azk-entscheid-${z.maId}-vormonat-ok",
+    "azk-entscheid-${z.maId}-abbau-ok",
+    "azk-entscheid-${z.maId}-aufbau-ok"
+   ],
+   "aufrufe": [
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:98 (vormonat)",
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:103 (abbau)",
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:108 (aufbau)"
+   ]
+  },
+  {
+   "anker": "${testid}-vorschlag",
+   "datei": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "zeile": 51,
+   "schirm": "lohnauto › Lohn-Monat (AZK-Monatsentscheid)",
+   "element": "<button> ↺ {tt(\"Vorschlag\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ent && ent.eintrag",
+    "darf && <> ·"
+   ],
+   "dynamisch": {
+    "gabarit": "${testid}-vorschlag",
+    "hinweis": "prop testid passée par l'appelant DU MÊME FICHIER (AzkMonatsentscheid.jsx:98/103/108, <Wahl testid=…>) : azk-entscheid-${z.maId}-vormonat-vorschlag, azk-entscheid-${z.maId}-abbau-vorschlag, azk-entscheid-${z.maId}-aufbau-vorschlag"
+   },
+   "attribute": {},
+   "instanzen": [
+    "azk-entscheid-${z.maId}-vormonat-vorschlag",
+    "azk-entscheid-${z.maId}-abbau-vorschlag",
+    "azk-entscheid-${z.maId}-aufbau-vorschlag"
+   ],
+   "aufrufe": [
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:98 (vormonat)",
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:103 (abbau)",
+    "src/modules/lohn/components/AzkMonatsentscheid.jsx:108 (aufbau)"
+   ]
+  },
+  {
+   "anker": "azk-monatsentscheid",
+   "datei": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "zeile": 75,
+   "schirm": "lohnauto › Lohn-Monat (AZK-Monatsentscheid)",
+   "element": "<section>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-entscheid-eingefroren",
+   "datei": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "zeile": 79,
+   "schirm": "lohnauto › Lohn-Monat (AZK-Monatsentscheid)",
+   "element": "<div> 🔒 {tt(\"Monat geschlossen — der Entscheid ist mit dem Abschluss eingefr",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "monatZu"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-entscheid-nur-lesen",
+   "datei": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "zeile": 80,
+   "schirm": "lohnauto › Lohn-Monat (AZK-Monatsentscheid)",
+   "element": "<div> {tt(\"Nur lesen — den AZK-Entscheid ändert nur, wer im Lohn schreiben d",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "!darf && !monatZu"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-entscheid-tabelle",
+   "datei": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "zeile": 81,
+   "schirm": "lohnauto › Lohn-Monat (AZK-Monatsentscheid)",
+   "element": "<table>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-entscheid-${z.maId}",
+   "datei": "src/modules/lohn/components/AzkMonatsentscheid.jsx",
+   "zeile": 94,
+   "schirm": "lohnauto › Lohn-Monat (AZK-Monatsentscheid)",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "je Element von zeilen"
+   ],
+   "dynamisch": {
+    "gabarit": "azk-entscheid-${z.maId}",
+    "hinweis": null
+   },
+   "attribute": {}
+  },
+  {
+   "anker": "buero-euro-gesperrt",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 204,
+   "schirm": "lohnauto › Büro",
+   "element": "<span> —",
+   "bedingung": [
+    "seg===\"buero\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "buero-ausgleich-vormonat",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 556,
+   "schirm": "lohnauto › Büro",
+   "element": "<div> ↺ {tt(\"Büro-Ausgleich aus den nach der alten Regel ausgezahlten Monate",
+   "bedingung": [
+    "seg===\"buero\"",
+    "bueroAus && bueroAus.summe.personen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "buero-bereits-ausgezahlt",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 556,
+   "schirm": "lohnauto › Büro",
+   "element": "<div> 💶 {monthLabel(monat)}: {tt(\"Büro bereits ausgezahlt (alte Regel)\")} {e",
+   "bedingung": [
+    "seg===\"buero\"",
+    "bueroAus && bueroAus.summe.personen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "abrechnung-buero-regel",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 556,
+   "schirm": "lohnauto › Büro",
+   "element": "<div> 🏢 {tt(\"Abrechnung Büro (Code 999): 08:00–16:30, Pause 0:30 = 8 h je Ta",
+   "bedingung": [
+    "seg===\"buero\"",
+    "bueroAus && bueroAus.summe.personen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "buero-kondition-entfernen",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 593,
+   "schirm": "lohnauto › Büro",
+   "element": "<button> ✕ {tt(\"Kondition entfernen\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen",
+    "kForm.maId && bkonfig[kForm.maId]"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "buero-erfassung-kalender",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 618,
+   "schirm": "lohnauto › Büro",
+   "element": "<button> 🗓 {tt(\"Monatskalender\")}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "darfBuchen && !geschlossen"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"buero-erfassung-kalender\""
+   }
+  },
+  {
+   "anker": "lohn-buero-azk-chip",
+   "datei": "src/modules/lohn/components/BueroTab.jsx",
+   "zeile": 1011,
+   "schirm": "lohnauto › Büro",
+   "element": "<span> {tt(\"AZK bez.\")} {euro(z.bst.azk)}",
+   "bedingung": [
+    "seg===\"buero\"",
+    "je Element von zeilen.filter((z) => !suche || String(z.name || \"\").toLowerCase().includes(String(suche).toLowerCase()))",
+    "euroJePerson && bstOk && z.bst && z.bst.azk > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "pnr-uebernahme",
+   "datei": "src/modules/lohn/components/DatevPnrUebernahme.jsx",
+   "zeile": 46,
+   "schirm": "loehne (Vertrags-Wochenstunden › DATEV-PNR-Übernahme)",
+   "element": "<div>",
+   "bedingung": [
+    "view===\"loehne\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "pnr-uebernahme-oeffnen",
+   "datei": "src/modules/lohn/components/DatevPnrUebernahme.jsx",
+   "zeile": 48,
+   "schirm": "loehne (Vertrags-Wochenstunden › DATEV-PNR-Übernahme)",
+   "element": "<button> {offen ? tt(\"DATEV-PNr. übernehmen schließen\") : tt(\"DATEV-PNr. überne",
+   "bedingung": [
+    "view===\"loehne\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "pnr-uebernahme-panel",
+   "datei": "src/modules/lohn/components/DatevPnrUebernahme.jsx",
+   "zeile": 53,
+   "schirm": "loehne (Vertrags-Wochenstunden › DATEV-PNR-Übernahme)",
+   "element": "<div>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "offen"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "pnr-uebernahme-text",
+   "datei": "src/modules/lohn/components/DatevPnrUebernahme.jsx",
+   "zeile": 55,
+   "schirm": "loehne (Vertrags-Wochenstunden › DATEV-PNR-Übernahme)",
+   "element": "<textarea>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "offen"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "pnr-uebernahme-tabelle",
+   "datei": "src/modules/lohn/components/DatevPnrUebernahme.jsx",
+   "zeile": 60,
+   "schirm": "loehne (Vertrags-Wochenstunden › DATEV-PNR-Übernahme)",
+   "element": "<table>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "offen",
+    "zeilen.length > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "pnr-uebernahme-ok",
+   "datei": "src/modules/lohn/components/DatevPnrUebernahme.jsx",
+   "zeile": 89,
+   "schirm": "loehne (Vertrags-Wochenstunden › DATEV-PNR-Übernahme)",
+   "element": "<button> {tt(\"Übernehmen\")} ({n})",
+   "bedingung": [
+    "view===\"loehne\"",
+    "offen",
+    "disabled={!n}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "pnr-uebernahme-ergebnis",
+   "datei": "src/modules/lohn/components/DatevPnrUebernahme.jsx",
+   "zeile": 95,
+   "schirm": "loehne (Vertrags-Wochenstunden › DATEV-PNR-Übernahme)",
+   "element": "<div>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "offen",
+    "ergebnis"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-klaerung-schreibwache-refus",
+   "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+   "zeile": 186,
+   "schirm": "lohnauto › Klärung",
+   "element": "<p> 🔒 {ohneLohnRecht}",
+   "bedingung": [
+    "seg===\"klaerung\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "!!ohneLohnRecht"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "klaerung-fall-anlegen",
+   "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+   "zeile": 273,
+   "schirm": "lohnauto › Klärung",
+   "element": "<button> ⚖ {tt(\"Fall anlegen\")}",
+   "bedingung": [
+    "seg===\"klaerung\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "darfSchreibenLohn",
+    "disabled={!String(fName).trim() || !String(fGrund).trim()}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kge-stichtag",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 179,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<DatumFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-konditionen-schreibwache-refus",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 188,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<p> 🔒 {ohneRecht}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "!!ohneRecht"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kge-ma",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 209,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<JosanWahl>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf || ohneMa}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"kondition.mitarbeiter\""
+   }
+  },
+  {
+   "anker": "kge-art",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 219,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<JosanWahl>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!clean(ruecknahme.grund) || laeuft}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"kondition.ruecknahme-los\""
+   }
+  },
+  {
+   "anker": "kge-funktion",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 234,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf || entwurf.art === \"grundlohn\"}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"kondition.funktion\""
+   }
+  },
+  {
+   "anker": "kge-betrag",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 242,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"kondition.betrag\""
+   }
+  },
+  {
+   "anker": "kge-gueltig",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 250,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<DatumFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"kondition.gueltig-ab\""
+   }
+  },
+  {
+   "anker": "kge-notiz",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 258,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"kondition.notiz\""
+   }
+  },
+  {
+   "anker": "kge-speichern",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 286,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<button> {tt(\"Speichern\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "disabled={!darf || !!fehler || laeuft}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"kondition.speichern\""
+   }
+  },
+  {
+   "anker": "kge-serie-${serie.schluessel}",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 305,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<button>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "serien.length === 0 ? null : (",
+    "je Element von serien"
+   ],
+   "dynamisch": {
+    "gabarit": "kge-serie-${serie.schluessel}",
+    "hinweis": null
+   },
+   "attribute": {
+    "data-anker": "\"kondition.serie-auf\""
+   }
+  },
+  {
+   "anker": "kge-zurueck-${v.id}",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 323,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "je Element von serien",
+    "auf",
+    "je Element von hist",
+    "disabled={!darf || laeuft}"
+   ],
+   "dynamisch": {
+    "gabarit": "kge-zurueck-${v.id}",
+    "hinweis": null
+   },
+   "attribute": {
+    "data-anker": "\"kondition.zuruecknehmen\""
+   }
+  },
+  {
+   "anker": "kge-grund",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 346,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "ruecknahme"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"kondition.grund\""
+   }
+  },
+  {
+   "anker": "kge-ruecknahme-los",
+   "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+   "zeile": 352,
+   "schirm": "loehne (Konditionen gültig ab)",
+   "element": "<button> {tt(\"Zurücknehmen\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "SichtbarBlock (lazy, en bas de page)",
+    "ruecknahme",
+    "disabled={!clean(ruecknahme.grund) || laeuft}"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"kondition.ruecknahme-los\""
+   }
+  },
+  {
+   "anker": "abrechnung-baustelle-chip",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1050,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<span> 🛠 {tt(\"Abrechnung Baustelle\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-azk-datev-sperre",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1117,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<span> {tt(\"DATEV gesperrt: AZK-Kette nicht geladen\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-ausgleich-vormonat",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1201,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<div> ↺ {ausgleichMonat.alteRegel ? tt(\"Ausgleich aus dem nach der alten Reg",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ausgleichMonat && ausgleichMonat.summe.personen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"lohn-ausgleich-vormonat\""
+   }
+  },
+  {
+   "anker": "lohn-ausgleich-offen",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1201,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<span> ⚠ {tt(\"Ausgleich offen (nicht verrechenbar, Brutto ≥ 0)\")}: {(res.rows",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ausgleichMonat && ausgleichMonat.summe.personen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-bereits-ausgezahlt",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1201,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<div> 💶 {monthLabel(mk)}: {ausgleichEigen.alteRegel ? tt(\"bereits ausgezahlt",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ausgleichMonat && ausgleichMonat.summe.personen > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"lohn-bereits-ausgezahlt\""
+   }
+  },
+  {
+   "anker": "lohn-aufstockung-summe",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1273,
+   "schirm": "lohnauto › Lohn-Monat",
+   "element": "<span> {tt(\"Aufstockung 8 h\")} {eur(summeGezeigt.mindest)}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "+summeGezeigt.mindest > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-monat-konstat-offen",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1319,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<button> {konstatZaehlerText(konstatOffen)}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "konstatZaehlerText(konstatOffen)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-ausgleich-chip",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1336,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<span> {tt(\"Ausgleich Vormonat\")} {A.ausgleich > 0 ? \"+\" : \"\"}{eur(A.ausgleic",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(A.ausgleich || A.ausgleichAzkEuro) ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-azk-einbehalten-chip",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1336,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<span> {tt(\"AZK einbehalten\")} −{eur(A.azkAufbauEuro)}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(A.ausgleich || A.ausgleichAzkEuro) ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-azk-vormonat-chip",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1336,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<span> {tt(\"AZK Vormonat\")} {eur(A.azkVormonatEuro)}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(A.ausgleich || A.ausgleichAzkEuro) ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-azk-abbau-chip",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1336,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<span> {tt(\"AZK Abbau\")} {eur(A.azkAbbauEuro)}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(A.ausgleich || A.ausgleichAzkEuro) ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-aufstockung-chip",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1336,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<span> {tt(\"Aufstockung 8 h\")} {eur(A.mindest)}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "(A.ausgleich || A.ausgleichAzkEuro) ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-vertrag-fehlt-chip",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1337,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<span> ⚠ {Object.values(A.katJe || {}).filter((k) => k && k.bezahlt === false",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-azk-bezahlt-chip",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1338,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<span> {tt(\"AZK bez.\")} {eur(A.azkAuszahlung)}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "A.azkAuszahlung > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "chefin-lohn-freigabe-zurueck",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1405,
+   "schirm": "lohnauto › Lohn-Monat (Zeile)",
+   "element": "<button> ↩ {tt(\"Freigabe zurücknehmen\")}",
+   "bedingung": [
+    "seg===\"monat\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "darfFreigeben && frei"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"lohn-freigabe-zurueck\"",
+    "data-id": "{lohnMaId(sd, A.name)}"
+   }
+  },
+  {
+   "anker": "lohn-detail-aufstockung",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1896,
+   "schirm": "lohnauto › Mitarbeiter-Verlauf",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"verlauf\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "!!detail.length",
+    "detailMindest"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-up-regel-ab-block",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2305,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-up-regel-ab",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2307,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<GeduldigesFeld>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kond-saetze-nur-lesen",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2388,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<div> 🔒 {tt(\"Nur lesen — Stundensätze werden unter „Stundenlöhne“ geändert, ",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kond-saetze-zum-editor",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2389,
+   "schirm": "lohnauto › Konditionen",
+   "element": "<button> {tt(\"Zu den Stundenlöhnen\")}",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "goto"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohn-azk-einstellungen-tab",
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 2780,
+   "schirm": "lohnauto",
+   "element": "<button> {tt(\"AZK-Einstellungen\")}",
+   "bedingung": [
+    "!nurSuivi"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "lohnsperren-baustelle",
+   "datei": "src/modules/lohn/components/LohnSperrenBaustelle.jsx",
+   "zeile": 29,
+   "schirm": "Baustellen-Postfach (hors écrans Lohn, fichier du module lohn)",
+   "element": "<section>",
+   "bedingung": [
+    "darf && week (sonst return null)"
+   ],
+   "dynamisch": false,
+   "attribute": {
+    "data-anker": "\"postfach.lohnsperren\""
+   }
+  },
+  {
+   "anker": "vorschuss-summe-abgezogen",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 468,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<span> ✂ {tt(\"abgezogen\")}: {euro(vSummeAbgezogen)}",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "vAbgezogen.length > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kraftstoff-summe-abgezogen",
+   "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+   "zeile": 628,
+   "schirm": "lohnauto › Abzüge",
+   "element": "<span> ✓ {tt(\"abgezogen\")}: {euro(summeAbgezogen)}",
+   "bedingung": [
+    "seg===\"abzuege\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "azAbgezogen.length > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nachweis-sammel-pdf",
+   "datei": "src/modules/lohn/components/NachweisSammelPdf.jsx",
+   "zeile": 36,
+   "schirm": "lohnauto › Nachweis (Sammel-PDF)",
+   "element": "<button> ⬇ {tt(\"Alle freigegebenen\")} ({anzahl})",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "disabled={!anzahl || laeuft}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nachweis-buero-excel",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 280,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<button> ⬇ {tt(\"Nachweis Büro (Excel)\")}",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "n && aktiv === \"buero\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nachweis-buero-pdf",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 280,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<button> ⬇ {tt(\"Nachweis Büro (PDF)\")}",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "n && aktiv === \"buero\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nachweis-abrechnung-art",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 324,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<span> {aktiv === \"buero\" ? tt(\"Abrechnung Büro: Code 999 · 08:00–16:30, Paus",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ma"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nachweis-azk-aufbau-einbehalten",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 448,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.art === \"folgemonat\" && n.lohnkosten.azkAuszahlung.aufbauStunden > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nachweis-azk-nicht-einbehalten",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 448,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.art === \"folgemonat\" && n.lohnkosten.azkAuszahlung.aufbauStunden > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nachweis-azk-aufbau-vormonat",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 448,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.art === \"folgemonat\" && n.lohnkosten.azkAuszahlung.aufbauStunden > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nachweis-azk-bezahlt-abbau",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 448,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.art === \"folgemonat\" && n.lohnkosten.azkAuszahlung.aufbauStunden > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "nachweis-azk-abbau-grund",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 500,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<tr>",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "n.azk.auszahlung && n.azk.auszahlung.abbauUnbezahlt > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-ueber-obergrenze",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 511,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<div> {tt(\"Über der Obergrenze\")} ({fs(n.azk.obergrenze)})",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "n.azk.ueberObergrenze"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "azk-unter-untergrenze",
+   "datei": "src/modules/lohn/components/NachweisTab.jsx",
+   "zeile": 511,
+   "schirm": "lohnauto › Nachweis",
+   "element": "<div> {tt(\"Unter der Untergrenze\")} ({fs(n.azk.untergrenze)})",
+   "bedingung": [
+    "seg===\"nachweis\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "n.azk.ueberObergrenze"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kond-saetze-matrix",
+   "datei": "src/modules/lohn/components/StundensatzMatrix.jsx",
+   "zeile": 44,
+   "schirm": "lohnauto › Konditionen (Stundensatz-Matrix)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kond-saetze-abweichungen",
+   "datei": "src/modules/lohn/components/StundensatzMatrix.jsx",
+   "zeile": 76,
+   "schirm": "lohnauto › Konditionen (Stundensatz-Matrix)",
+   "element": "<div>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kond-saetze-ueberschrieben",
+   "datei": "src/modules/lohn/components/StundensatzMatrix.jsx",
+   "zeile": 78,
+   "schirm": "lohnauto › Konditionen (Stundensatz-Matrix)",
+   "element": "<div> {tt(\"„Stundenlöhne“ überschreibt (alt → gilt)\")} ({ueber.length})",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "ueber.length > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "kond-saetze-bleibt",
+   "datei": "src/modules/lohn/components/StundensatzMatrix.jsx",
+   "zeile": 80,
+   "schirm": "lohnauto › Konditionen (Stundensatz-Matrix)",
+   "element": "<div> {tt(\"Eigener fester Satz der alten Matrix gilt weiter — für diese Funk",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "bleibt.length > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "vertrags-wochenstunden",
+   "datei": "src/modules/lohn/components/VertragsWochenstunden.jsx",
+   "zeile": 48,
+   "schirm": "loehne (Vertrags-Wochenstunden)",
+   "element": "<div> {!gesperrt && (",
+   "bedingung": [
+    "view===\"loehne\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "vws-uebernehmen",
+   "datei": "src/modules/lohn/components/VertragsWochenstunden.jsx",
+   "zeile": 63,
+   "schirm": "loehne (Vertrags-Wochenstunden)",
+   "element": "<button> {tt(\"Übernehmen\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "!gesperrt",
+    "disabled={!maId || !(Number(String(stunden).replace(\",\", \".\")) > 0) || !ab}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "vws-fehlt",
+   "datei": "src/modules/lohn/components/VertragsWochenstunden.jsx",
+   "zeile": 86,
+   "schirm": "loehne (Vertrags-Wochenstunden)",
+   "element": "<span> {tt(\"Vertragsstunden fehlen\")}",
+   "bedingung": [
+    "view===\"loehne\"",
+    "je Element von mitarbeiter",
+    "jetzt.quelle === \"eigen\" ? (wahr-Zweig)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zr-einheit",
+   "datei": "src/modules/lohn/components/ZuschlagRegelZusatz.jsx",
+   "zeile": 32,
+   "schirm": "lohnmonat › Zuschläge & Feiertage (ZuschlagConfig, App.jsx:16032-16045)",
+   "element": "<JosanWahl>",
+   "bedingung": [
+    "view===\"lohnmonat\"",
+    "seg===\"regeln\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zr-uez-schwelle",
+   "datei": "src/modules/lohn/components/ZuschlagRegelZusatz.jsx",
+   "zeile": 43,
+   "schirm": "lohnmonat › Zuschläge & Feiertage (ZuschlagConfig, App.jsx:16032-16045)",
+   "element": "<label> {tt(\"nach\")}{\" \"}",
+   "bedingung": [
+    "view===\"lohnmonat\"",
+    "seg===\"regeln\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "uez-falsch",
+   "datei": "src/modules/lohn/components/ZuschlagRegelZusatz.jsx",
+   "zeile": 78,
+   "schirm": "lohnmonat › Zuschläge & Feiertage (ZuschlagConfig, App.jsx:16032-16045)",
+   "element": "<div>",
+   "bedingung": [
+    "view===\"lohnmonat\"",
+    "seg===\"regeln\""
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "uez-umwandeln",
+   "datei": "src/modules/lohn/components/ZuschlagRegelZusatz.jsx",
+   "zeile": 80,
+   "schirm": "lohnmonat › Zuschläge & Feiertage (ZuschlagConfig, App.jsx:16032-16045)",
+   "element": "<button> {tt(UEZ_UMWANDELN)}",
+   "bedingung": [
+    "view===\"lohnmonat\"",
+    "seg===\"regeln\"",
+    "!offen"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "uez-umwandeln-ok",
+   "datei": "src/modules/lohn/components/ZuschlagRegelZusatz.jsx",
+   "zeile": 83,
+   "schirm": "lohnmonat › Zuschläge & Feiertage (ZuschlagConfig, App.jsx:16032-16045)",
+   "element": "<button> {tt(\"Ab diesem Datum umwandeln\")}",
+   "bedingung": [
+    "view===\"lohnmonat\"",
+    "seg===\"regeln\"",
+    "offen"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zuschlag-saetze",
+   "datei": "src/modules/lohn/components/ZuschlagSaetze.jsx",
+   "zeile": 59,
+   "schirm": "lohnauto › Konditionen (Zuschlag-Sätze)",
+   "element": "<section>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zs-nur-lesen",
+   "datei": "src/modules/lohn/components/ZuschlagSaetze.jsx",
+   "zeile": 64,
+   "schirm": "lohnauto › Konditionen (Zuschlag-Sätze)",
+   "element": "<div> {tt(ZS_NUR_LESEN)}",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "!darf"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zs-art",
+   "datei": "src/modules/lohn/components/ZuschlagSaetze.jsx",
+   "zeile": 66,
+   "schirm": "lohnauto › Konditionen (Zuschlag-Sätze)",
+   "element": "<JosanWahl>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "darf"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zs-wert",
+   "datei": "src/modules/lohn/components/ZuschlagSaetze.jsx",
+   "zeile": 73,
+   "schirm": "lohnauto › Konditionen (Zuschlag-Sätze)",
+   "element": "<input> {\" \"}{gewaehlt && !mitEinheit ? gewaehlt.einheit : \"\"}",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "darf"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zs-einheit",
+   "datei": "src/modules/lohn/components/ZuschlagSaetze.jsx",
+   "zeile": 77,
+   "schirm": "lohnauto › Konditionen (Zuschlag-Sätze)",
+   "element": "<JosanWahl>",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "darf",
+    "mitEinheit"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zs-referenz",
+   "datei": "src/modules/lohn/components/ZuschlagSaetze.jsx",
+   "zeile": 84,
+   "schirm": "lohnauto › Konditionen (Zuschlag-Sätze)",
+   "element": "<input> h",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "darf",
+    "gewaehlt && gewaehlt.art === ART_UEZ"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zs-uebernehmen",
+   "datei": "src/modules/lohn/components/ZuschlagSaetze.jsx",
+   "zeile": 94,
+   "schirm": "lohnauto › Konditionen (Zuschlag-Sätze)",
+   "element": "<button> {tt(\"Übernehmen\")}",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "darf",
+    "disabled={!gewaehlt}"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  },
+  {
+   "anker": "zs-fehler",
+   "datei": "src/modules/lohn/components/ZuschlagSaetze.jsx",
+   "zeile": 96,
+   "schirm": "lohnauto › Konditionen (Zuschlag-Sätze)",
+   "element": "<div> {fehler.map((f) => tt(f)).join(\" · \")}",
+   "bedingung": [
+    "seg===\"konditionen\"",
+    "nurSuivi=false (Rolle nicht einsatzleiter/qm)",
+    "fehler.length > 0"
+   ],
+   "dynamisch": false,
+   "attribute": {}
+  }
+ ],
+ "rezepte": [
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/rz-abschluss-oeffnen.json",
+   "familie": "rz-abschluss-oeffnen",
+   "schirm": "lohnmonat",
+   "anker": [],
+   "schritteNurCss": 5,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/rz-abschluss-schliessen.json",
+   "familie": "rz-abschluss-schliessen",
+   "schirm": "lohnmonat",
+   "anker": [
+    {
+     "schritt": "warte",
+     "anker": "lohn-abschluss-schliessen",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "lohn-abschluss-schliessen",
+     "vorhanden": true,
+     "domaene": false
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/rz-lohn-kondition-setzen.json",
+   "familie": "rz-lohn-kondition-setzen",
+   "schirm": "loehne",
+   "anker": [
+    {
+     "schritt": "waehle",
+     "anker": "kondition.mitarbeiter",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "kondition.art",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "kondition.betrag",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "kondition.gueltig-ab",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "kondition.notiz",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "kondition.speichern",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-azkKorrekturRepository-korrigieren.json",
+   "familie": "tor-azkKorrekturRepository-korrigieren",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lohn-nachweis-azk-korrektur",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 5,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-bueroRepository-eintragen.json",
+   "familie": "tor-bueroRepository-eintragen",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "buero-erfassung-tag",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "lohn-buero-eintragen",
+     "vorhanden": false,
+     "domaene": false
+    },
+    {
+     "schritt": "warte",
+     "anker": "lohn.buero.pruefen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 6,
+   "alleVorhanden": false
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-bueroRepository-konditionEntfernen.json",
+   "familie": "tor-bueroRepository-konditionEntfernen",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "buero-kondition-entfernen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 4,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-bueroRepository-konditionSetzen.json",
+   "familie": "tor-bueroRepository-konditionSetzen",
+   "schirm": "lohnauto",
+   "anker": [],
+   "schritteNurCss": 8,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-bueroRepository-monatOeffnen.json",
+   "familie": "tor-bueroRepository-monatOeffnen",
+   "schirm": "lohnauto",
+   "anker": [],
+   "schritteNurCss": 5,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-bueroRepository-monatPruefen.json",
+   "familie": "tor-bueroRepository-monatPruefen",
+   "schirm": "lohnauto",
+   "anker": [],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-bueroRepository-monatSchliessen.json",
+   "familie": "tor-bueroRepository-monatSchliessen",
+   "schirm": "lohnauto",
+   "anker": [],
+   "schritteNurCss": 3,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-bueroRepository-pruefen.json",
+   "familie": "tor-bueroRepository-pruefen",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lohn.buero.pruefen",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "lohn.buero.geprueft",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lohnKlaerungRepository-anlegen.json",
+   "familie": "tor-lohnKlaerungRepository-anlegen",
+   "schirm": "lohnauto",
+   "anker": [],
+   "schritteNurCss": 8,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lohnRepository-freigabeZuruecknehmen.json",
+   "familie": "tor-lohnRepository-freigabeZuruecknehmen",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lohn-freigabe-zurueck",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lohnRepository-freigeben.json",
+   "familie": "tor-lohnRepository-freigeben",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lohn-freigeben",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lohnRepository-konfigSetzen.json",
+   "familie": "tor-lohnRepository-konfigSetzen",
+   "schirm": "loehne",
+   "anker": [
+    {
+     "schritt": "lies",
+     "anker": "lohn.konfig.ausfallBezahltZuschlaege",
+     "vorhanden": false,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "lohn.konfig.ausfallBezahltZuschlaege",
+     "vorhanden": false,
+     "domaene": false
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": false
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lohnRepository-nachweisErzeugt.json",
+   "familie": "tor-lohnRepository-nachweisErzeugt",
+   "schirm": "loehne",
+   "anker": [],
+   "schritteNurCss": 4,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-lohnRepository-vmaRegelSetzen.json",
+   "familie": "tor-lohnRepository-vmaRegelSetzen",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "waehle",
+     "anker": "lohn.vma.modus",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "lohn.vma.satz",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "lohn.vma.schwelle",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "lohn.vma.gueltigAb",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "lohn.vma.speichern",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-abzugStornieren.json",
+   "familie": "tor-sonstigeAntraegeRepository-abzugStornieren",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lohn-abzuege.storno-oeffnen.${eingabe.id}.${eingabe.abzugIndex}",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "lohn-abzuege.vorschuss.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "lohn-abzuege.storno-grund",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "lohn-abzuege.vorschuss.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "klick",
+     "anker": "lohn-abzuege.storno-bestaetigen",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-sonstigeAntraegeRepository-vorschussAbziehen.json",
+   "familie": "tor-sonstigeAntraegeRepository-vorschussAbziehen",
+   "schirm": "lohnauto",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lohn-abzuege.vorschuss.${eingabe.id}",
+     "vorhanden": true,
+     "domaene": true
+    }
+   ],
+   "schritteNurCss": 1,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-zeitbefundRepository-abrechnungNachtragen.json",
+   "familie": "tor-zeitbefundRepository-abrechnungNachtragen",
+   "schirm": "lohnmonat",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lm-volet-zeit",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "warte",
+     "anker": "ze-schirm",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "waehle",
+     "anker": "ze-filter-person",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-kasten",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-abr-nachtrag",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "ze-abr-eingabe-minuten",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "waehle",
+     "anker": "ze-abr-eingabe-kategorie",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "ze-abr-eingabe-text",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "ze-abr-eingabe-nachtrag-grund",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-abr-speichern",
+     "vorhanden": true,
+     "domaene": false
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-zeitbefundRepository-abrechnungSetzen.json",
+   "familie": "tor-zeitbefundRepository-abrechnungSetzen",
+   "schirm": "lohnmonat",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lm-volet-zeit",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "ze-filter-person",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-kasten",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-zeile",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-abr-oeffnen",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "ze-abr-eingabe-minuten",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "waehle",
+     "anker": "ze-abr-eingabe-kategorie",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "fuelle",
+     "anker": "ze-abr-eingabe-text",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-abr-speichern",
+     "vorhanden": true,
+     "domaene": false
+    }
+   ],
+   "schritteNurCss": 0,
+   "alleVorhanden": true
+  },
+  {
+   "datei": "scripts/v10/lauf4/ecran/rezepte/tor-zeitbefundRepository-korrigieren.json",
+   "familie": "tor-zeitbefundRepository-korrigieren",
+   "schirm": "lohnmonat",
+   "anker": [
+    {
+     "schritt": "klick",
+     "anker": "lm-volet-zeit",
+     "vorhanden": true,
+     "domaene": true
+    },
+    {
+     "schritt": "waehle",
+     "anker": "ze-filter-person",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-kasten",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-zeile",
+     "vorhanden": true,
+     "domaene": false
+    },
+    {
+     "schritt": "klick",
+     "anker": "ze-korrektur",
+     "vorhanden": true,
+     "domaene": false
+    }
+   ],
+   "schritteNurCss": 2,
+   "alleVorhanden": true
+  }
+ ],
+ "drehbuchLesen": {
+  "anzahl": 794,
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (/root/wt-gs), lesen[].anker visant une ancre du domaine",
+  "anker": [
+   {
+    "anker": "lohn-monat-ouvrir",
+    "anzahl": 435,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohnauto",
+    "anzahl": 36,
+    "vorhanden": true
+   },
+   {
+    "anker": "buero-erfassung-tag",
+    "anzahl": 35,
+    "vorhanden": true
+   },
+   {
+    "anker": "lm-volet-zeit",
+    "anzahl": 27,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-abzuege-kraftstoff-decide",
+    "anzahl": 20,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-freigeben",
+    "anzahl": 19,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn.export-gesamt",
+    "anzahl": 17,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-export-datev",
+    "anzahl": 16,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-freigabe-zurueck",
+    "anzahl": 16,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-absenzen-lohn",
+    "anzahl": 15,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-abzuege-kraftstoff-storno",
+    "anzahl": 15,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-nachweis-azk-korrektur",
+    "anzahl": 14,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-monat-sonderfall",
+    "anzahl": 14,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-pruef-ursachen",
+    "anzahl": 11,
+    "vorhanden": true
+   },
+   {
+    "anker": "kondition.version",
+    "anzahl": 10,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn.buero.bearbeiten",
+    "anzahl": 9,
+    "vorhanden": true
+   },
+   {
+    "anker": "vorschuss-summe-abgezogen",
+    "anzahl": 9,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn.sammelfreigabe",
+    "anzahl": 7,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn.buero.pruefung-aufheben",
+    "anzahl": 7,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-konfig-auto",
+    "anzahl": 7,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-abzuege.storno-oeffnen.",
+    "anzahl": 7,
+    "vorhanden": true
+   },
+   {
+    "anker": "kondition.speichern",
+    "anzahl": 7,
+    "vorhanden": true
+   },
+   {
+    "anker": "kondition.ruecknahme-los",
+    "anzahl": 7,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-pruef-ursache",
+    "anzahl": 5,
+    "vorhanden": true
+   },
+   {
+    "anker": "bk",
+    "anzahl": 4,
+    "vorhanden": true
+   },
+   {
+    "anker": "bk-gitter",
+    "anzahl": 4,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-nachweis-azk",
+    "anzahl": 4,
+    "vorhanden": true
+   },
+   {
+    "anker": "kondition.stand",
+    "anzahl": 4,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-pruef-gruppierung",
+    "anzahl": 3,
+    "vorhanden": true
+   },
+   {
+    "anker": "kondition.serie",
+    "anzahl": 2,
+    "vorhanden": true
+   },
+   {
+    "anker": "bk-hinweis-abwesenheit",
+    "anzahl": 2,
+    "vorhanden": true
+   },
+   {
+    "anker": "chefin-lohn-abzuege",
+    "anzahl": 1,
+    "vorhanden": true
+   },
+   {
+    "anker": "lohn-zuschlag-saetze",
+    "anzahl": 1,
+    "vorhanden": true
+   },
+   {
+    "anker": "kondition.serien",
+    "anzahl": 1,
+    "vorhanden": true
+   },
+   {
+    "anker": "kondition.mitarbeiter",
+    "anzahl": 1,
+    "vorhanden": true
+   },
+   {
+    "anker": "kondition.verlauf",
+    "anzahl": 1,
+    "vorhanden": true
+   },
+   {
+    "anker": "bk-fehler",
+    "anzahl": 1,
+    "vorhanden": true
+   }
+  ],
+  "jeDatei": {
+   "2026-11-26.deckung.json": 1,
+   "2026-11-26.kontrolle.json": 67,
+   "2026-11-26.v3.json": 34,
+   "2026-11-27.stoerung.json": 5,
+   "2026-11-27.v3.json": 28,
+   "2026-11-28.kontrolle.json": 2,
+   "2026-11-28.stoerung.json": 2,
+   "2026-11-28.v3.json": 30,
+   "2026-11-29.kontrolle.json": 12,
+   "2026-11-29.v3.json": 29,
+   "2026-11-30.deckung.json": 1,
+   "2026-11-30.kontrolle.json": 27,
+   "2026-11-30.v3.json": 41,
+   "2026-12-01.deckung.json": 2,
+   "2026-12-01.stoerung.json": 7,
+   "2026-12-01.v3.json": 16,
+   "2026-12-02.v3.json": 22,
+   "2026-12-03.deckung.json": 1,
+   "2026-12-03.kontrolle.json": 45,
+   "2026-12-03.stoerung.json": 1,
+   "2026-12-03.v3.json": 78,
+   "2026-12-04.kontrolle.json": 2,
+   "2026-12-04.stoerung.json": 1,
+   "2026-12-04.v3.json": 34,
+   "2026-12-05.v3.json": 46,
+   "2026-12-06.deckung.json": 1,
+   "2026-12-06.v3.json": 66,
+   "2026-12-07.v3.json": 21,
+   "2026-12-08.v3.json": 38,
+   "2026-12-09.stoerung.json": 2,
+   "2026-12-09.v3.json": 51,
+   "2026-12-10.deckung.json": 1,
+   "2026-12-10.stoerung.json": 1,
+   "2026-12-10.woche3.json": 12,
+   "2026-12-11.woche3.json": 6,
+   "2026-12-12.deckung.json": 1,
+   "2026-12-12.woche3.json": 1,
+   "2026-12-14.deckung.json": 1,
+   "2026-12-14.stoerung.json": 1,
+   "2026-12-14.woche3.json": 12,
+   "2026-12-15.stoerung.json": 2,
+   "2026-12-15.woche3.json": 13,
+   "2026-12-16.woche3.json": 25,
+   "2026-12-26.regression.json": 1,
+   "2027-01-04.regression.json": 1,
+   "2027-01-06.regression.json": 2,
+   "2027-01-07.regression.json": 1
+  },
+  "lohnSchirmAndereAnkerFehlend": {
+   "lohn-buero-pruefen": 48,
+   "lohn-buero-eintragen": 25,
+   "lohn-nachweis-buero-baustelle": 21,
+   "tr.lm-det": 20,
+   "lohn-buero-abschluss": 18,
+   "lohn-abzuege-vorschuss": 17,
+   "lohn-nachweis-pdf": 16,
+   "lohn-buero-konditionen": 14,
+   "lohn-klaerung-geklaert": 14,
+   "lohn-klaerung-verwerfen": 14,
+   "lohn-buero-corbeille": 13,
+   "einsatzleiter-lohn-suivi-lecture": 13,
+   "lohn-klaerung-anlegen": 11,
+   "lohn-klaerung-freigeben": 9,
+   "lohn-klaerung-fragen": 8,
+   "chefin-lohn-export": 6,
+   "lohn-stundenloehne": 6,
+   "lohn-pruefassistent": 3,
+   "loehne": 3,
+   "lohn": 3,
+   "hoch474-lohnauto": 3,
+   "hoch474-lohnmonat": 3,
+   "hoch474-lohn": 3,
+   "hoch474-loehne": 3,
+   "U-BK-05": 2,
+   "U-BK-03": 2,
+   "lohnmonat": 2,
+   "lohn-suche-globale": 1,
+   "lohn-nachweis-saetze": 1,
+   "lohn-verlauf-exports": 1
+  },
+  "lohnSchirmAndereAnkerVorhanden": {
+   "lohn-abschluss-schliessen": 23,
+   "lohn-abschluss-oeffnen": 14,
+   "ze-abr-speichern": 8,
+   "ze-abr-nachtrag": 7,
+   "ze-abr-zurueck": 7,
+   "ze-abr-gesehen": 6,
+   "schale-glocke": 3,
+   "josan-band": 1,
+   "tutorial.leiste": 1,
+   "tutorial.halo": 1,
+   "tutorial.stand": 1,
+   "tutorial.ende": 1,
+   "schale-glocke-panel": 1
+  }
+ },
+ "fehlend": [
+  {
+   "anker": "lohn-buero-pruefen",
+   "zitiertVon": {
+    "drehbuch": 48
+   },
+   "gesamt": 48
+  },
+  {
+   "anker": "lohn-buero-eintragen",
+   "zitiertVon": {
+    "drehbuch": 25,
+    "rezept:tor-bueroRepository-eintragen": 1
+   },
+   "gesamt": 26
+  },
+  {
+   "anker": "lohn-nachweis-buero-baustelle",
+   "zitiertVon": {
+    "drehbuch": 21
+   },
+   "gesamt": 21
+  },
+  {
+   "anker": "tr.lm-det",
+   "zitiertVon": {
+    "drehbuch": 20
+   },
+   "gesamt": 20
+  },
+  {
+   "anker": "lohn-buero-abschluss",
+   "zitiertVon": {
+    "drehbuch": 18
+   },
+   "gesamt": 18
+  },
+  {
+   "anker": "lohn-abzuege-vorschuss",
+   "zitiertVon": {
+    "drehbuch": 17
+   },
+   "gesamt": 17
+  },
+  {
+   "anker": "lohn-nachweis-pdf",
+   "zitiertVon": {
+    "drehbuch": 16
+   },
+   "gesamt": 16
+  },
+  {
+   "anker": "lohn-buero-konditionen",
+   "zitiertVon": {
+    "drehbuch": 14
+   },
+   "gesamt": 14
+  },
+  {
+   "anker": "lohn-klaerung-geklaert",
+   "zitiertVon": {
+    "drehbuch": 14
+   },
+   "gesamt": 14
+  },
+  {
+   "anker": "lohn-klaerung-verwerfen",
+   "zitiertVon": {
+    "drehbuch": 14
+   },
+   "gesamt": 14
+  },
+  {
+   "anker": "lohn-buero-corbeille",
+   "zitiertVon": {
+    "drehbuch": 13
+   },
+   "gesamt": 13
+  },
+  {
+   "anker": "einsatzleiter-lohn-suivi-lecture",
+   "zitiertVon": {
+    "drehbuch": 13
+   },
+   "gesamt": 13
+  },
+  {
+   "anker": "lohn-klaerung-anlegen",
+   "zitiertVon": {
+    "drehbuch": 11
+   },
+   "gesamt": 11
+  },
+  {
+   "anker": "lohn-klaerung-freigeben",
+   "zitiertVon": {
+    "drehbuch": 9
+   },
+   "gesamt": 9
+  },
+  {
+   "anker": "lohn-klaerung-fragen",
+   "zitiertVon": {
+    "drehbuch": 8
+   },
+   "gesamt": 8
+  },
+  {
+   "anker": "chefin-lohn-export",
+   "zitiertVon": {
+    "drehbuch": 6
+   },
+   "gesamt": 6
+  },
+  {
+   "anker": "lohn-stundenloehne",
+   "zitiertVon": {
+    "drehbuch": 6
+   },
+   "gesamt": 6
+  },
+  {
+   "anker": "lohn-pruefassistent",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "loehne",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "lohn",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-lohnauto",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-lohnmonat",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-lohn",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "hoch474-loehne",
+   "zitiertVon": {
+    "drehbuch": 3
+   },
+   "gesamt": 3
+  },
+  {
+   "anker": "U-BK-05",
+   "zitiertVon": {
+    "drehbuch": 2
+   },
+   "gesamt": 2
+  },
+  {
+   "anker": "U-BK-03",
+   "zitiertVon": {
+    "drehbuch": 2
+   },
+   "gesamt": 2
+  },
+  {
+   "anker": "lohnmonat",
+   "zitiertVon": {
+    "drehbuch": 2
+   },
+   "gesamt": 2
+  },
+  {
+   "anker": "lohn.konfig.ausfallBezahltZuschlaege",
+   "zitiertVon": {
+    "rezept:tor-lohnRepository-konfigSetzen": 2
+   },
+   "gesamt": 2
+  },
+  {
+   "anker": "lohn-suche-globale",
+   "zitiertVon": {
+    "drehbuch": 1
+   },
+   "gesamt": 1
+  },
+  {
+   "anker": "lohn-nachweis-saetze",
+   "zitiertVon": {
+    "drehbuch": 1
+   },
+   "gesamt": 1
+  },
+  {
+   "anker": "lohn-verlauf-exports",
+   "zitiertVon": {
+    "drehbuch": 1
+   },
+   "gesamt": 1
+  }
+ ],
+ "korrekturen": [
+  {
+   "datum": "2026-11-05",
+   "quelle": "critique de complétude (wf_aa13fc46-246)",
+   "was": "testidAnker : le gabarit ${x.testid} (AzkAuszahlungFelder.jsx:70) remplacé par ses 3 valeurs fermées de la table SCHALTER (lohn-azk-abbau-bezahlt, lohn-azk-abbau-ohne-guthaben, lohn-azk-aufbau-ausgezahlt) ; notes des gabarits ${testid}/-h/-ok/-vorschlag (AzkMonatsentscheid.jsx:37/45/46/51) corrigées : l'appelant est dans le même fichier (l.98/103/108) → azk-entscheid-${z.maId}-{vormonat|abbau|aufbau}[-h|-ok|-vorschlag]",
+   "comptes": {
+    "testidAnker": {
+     "avant": 107,
+     "apres": 109
+    }
+   }
+  }
+ ]
+}

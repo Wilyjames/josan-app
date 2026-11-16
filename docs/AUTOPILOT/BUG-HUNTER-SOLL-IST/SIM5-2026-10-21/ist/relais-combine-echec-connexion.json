@@ -1,0 +1,21 @@
+{
+  "schema": "sim5-relais-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "S1-planung",
+  "contexte": "Message 'LE RELAIS REMPLACE L'HORLOGE' (coordinateur cloud) : une connexion combinee (build_servi, chapitre 6, geste SAP-Nr/Share-ID), 40 minutes reelles, heures UTC a la seconde dans l'ist.",
+  "evenements_precis": [
+    { "heure_UTC": "2026-10-22T18:29:56Z", "etape": "debut_connexion", "compte": "p-rolle-master" },
+    { "heure_UTC": "~2026-10-22T18:30:00Z", "etape": "etat_sauvegarde_absent", "compte": "p-rolle-master", "note": "l'etat precedent (perime) avait ete deplace lors du creneau 2 et n'a jamais ete reecrit (la connexion a froid de ce creneau avait aussi echoue) -- connexion par la porte de la maison tentee, comme prevu dans ce cas." },
+    { "heure_UTC": "~2026-10-22T18:30:0Xs", "etape": "echec_connexion", "compte": "p-rolle-master", "symptome": "'p-rolle-master : 3 ecriture(s) spontanee(s) arretee(s) par la garde — POST /auth/v1/token, GET /rest/v1/profiles' PUIS 'Error: connexion refusee pour p-rolle-master : « Keine Verbindung zum Server » : l'ecran de travail est hors d'atteinte, la session n'y est pour rien'." }
+  ],
+  "verification_reseau_directe_hors_navigateur": {
+    "quand_UTC": "apres l'echec, immediatement",
+    "methode": "curl direct (lecture seule) depuis le conteneur, sans navigateur",
+    "resultat": "GET / -> HTTP 200 en 0.52s ; GET /rest/v1/ -> HTTP 200 en 0.46s -- LE RESEAU LUI-MEME EST SAIN ET RAPIDE depuis cette machine au moment de l'echec."
+  },
+  "analyse": "Le symptome n'est PAS un probleme reseau brut (curl direct repond vite et bien) ni le meme type d'echec que les deux precedents de cette passe (chargement bloque /plan, ou refus 'trop d'essais' DU FORMULAIRE). Ici, c'est le propre GARDE D'ECRITURE du harnais de connexion (celui pose par kontoAnmelden pendant la porte de la maison -- distinct du garde-reseau.mjs pose ensuite sur le contexte applicatif) qui a BLOQUE trois requetes qui semblent appartenir AU PROCESSUS DE CONNEXION LUI-MEME (l'echange de jeton et la lecture du profil) en les qualifiant de 'spontanees' -- et c'est APRES ce blocage que la connexion echoue avec 'Keine Verbindung zum Server'. Hypothese la plus probable : ce garde (ecrit pour le jeu A BLANC, lauf4, pas pour SIM5) ne reconnait pas ces deux appels comme attendus dans le contexte d'une connexion A FROID (jamais-connecte) rejouee plusieurs fois dans la meme journee sur ce compte -- peut-etre une regle anti-rejeu/anti-rafale du harnais lui-meme, pas du serveur Supabase. Je n'ai PAS les moyens de corriger ce mecanisme partage (scripts/v10/lauf4/ecran/anmelden.mjs, hors de mon perimetre de fichiers sim5) dans la fenetre de ce creneau.",
+  "comparaison_avec_les_deux_echecs_precedents_de_p-rolle-master": "1ere fois (~17h23) et 2e fois (creneau 2, ~22h50/18h10) : meme refus general 'Dein Konto ist in Ordnung — nur die Verbindung fehlt / trop d'essais'. Cette 3e fois (relais) : message DIFFERENT et plus precis ('Keine Verbindung zum Server', ecriture spontanee arretee par la garde) -- peut-etre le MEME mecanisme sous-jacent (une garde anti-rafale qui finit par refuser categoriquement apres plusieurs echecs cumules sur ce compte dans la journee), peut-etre une cause distincte. Pas tranche.",
+  "classification": "BLOCKED_ENV (harnais de connexion / garde anti-rafale candidate, PAS un ecart produit Josan -- aucun ecran applicatif n'a ete atteint)",
+  "chapitre6_et_sap_share": "AUCUN geste joue -- la connexion elle-meme a echoue avant tout chargement de /plan. G reste a verifier, le geste SAP-Nr/Share-ID reste a faire, des que ce compte peut se connecter.",
+  "recommandation": "p-rolle-master a cumule de nombreuses tentatives de connexion (reussies et echouees) sur une seule journee de cette ligne. Si un AUTRE compte (ex. p-rolle-einsatzleiter, moins sollicite aujourd'hui par des connexions a froid) peut porter le meme geste chapitre 6 / SAP-Nr-Share-ID, cela eviterait de dependre d'un compte potentiellement marque par un garde anti-rafale. A decider par la coordination."
+}

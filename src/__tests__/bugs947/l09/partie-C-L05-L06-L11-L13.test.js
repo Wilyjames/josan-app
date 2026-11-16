@@ -146,11 +146,17 @@ describe("JOSAN-V2-L06 — la semaine à cheval sur deux années", () => {
     expect((await sGet(LN_DOSSIER_KEY, {}))[KEY_DONNERSTAG].phase).toBe("entwurf");
   });
 
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNG ANGEPASST, Inhaber-Entscheid
+  // 28.10 11:40Z (« on doit toujours pouvoir envoyer les Leistungsnachweise à
+  // tout moment … mais un Lohn fermé est fermé ») : `einreichen` NOTE le mois
+  // clos au lieu de refuser ; la règle de calendrier commune se mesure donc
+  // sur le mois noté. Avant : `.rejects.toThrow(/2026-10/)` pour `einreichen`.
   it("les deux portes jugent le MÊME mois pour la MÊME clé — une seule règle de calendrier", async () => {
     await schliesse("2026-10");
     const { lnRepository } = await import("../../../modules/ln/repository.js");
-    await expect(lnRepository.einreichen({ key: KEY_DONNERSTAG, fileId: "f-9",
-      fname: "ln.pdf", wer: "Ben", quelle: "sakra" })).rejects.toThrow(/2026-10/);
+    const r = await lnRepository.einreichen({ key: KEY_DONNERSTAG, fileId: "f-9",
+      fname: "ln.pdf", wer: "Ben", quelle: "sakra" });
+    expect(r.lohnMonatZu).toBe("2026-10");
     await expect(lnDossierRepository.phaseSetzen({
       key: KEY_DONNERSTAG, phase: "entwurf", ...AKTEUR })).rejects.toThrow(/2026-10/);
   });

@@ -3,12 +3,12 @@
 //  GESTE, HORS DÉMO.
 //
 //  « il ya pas les ecrans neccessaire pour la signature...ca existe seulement
-//  dans la demo..mais pas en production » (Wilfrid, CEO, 08.10.2026, 13 h 05).
+//  dans la demo..mais pas en production » (Proprietaire, CEO, 08.10.2026, 13 h 05).
 //
 //  CE QUE CE BANC TIENT : avec le plan de la maison (demoData : semaines et
 //  Stammdaten, AUCUN semis de documents) et une doublure de porte qui ne fait
 //  que compter, `planFolgen` dérive un Leistungsnachweis sur l'original de
-//  Wilfrid et une Checkliste pour les grappes qui le permettent, passe les
+//  Proprietaire et une Checkliste pour les grappes qui le permettent, passe les
 //  autres en le disant, ne crée jamais par `entwurfAnlegen` ni ne libère par
 //  `freigeben`, et ne rend « né » que ce qui est né (une version reliée en
 //  silence ne fait pas de toast). Et l'hôte : App.jsx l'appelle pour le
@@ -45,7 +45,7 @@ describe("① ce que le plan dérive, sans rien écrire", () => {
     expect(ab.some((a) => a.ln.length > 0)).toBe(true);
     expect(ab.some((a) => a.checkliste)).toBe(true);
   });
-  it("le Leistungsnachweis dérivé est sur l'original de Wilfrid, pas une pièce du système (449, 451)", () => {
+  it("le Leistungsnachweis dérivé est sur l'original de Proprietaire, pas une pièce du système (449, 451)", () => {
     for (const g of grappen) {
       for (const v of planAbleiten(data, g).ln) {
         expect(istLeistungsnachweisVorlage(v.entwurf.vorlage), v.entwurf.vorlage).toBe(true);
@@ -129,7 +129,9 @@ describe("③ l'hôte : la Disposition dérive à chaque changement du plan", ()
     // (PIN master compris) dérive, la porte juge le droit.
     expect(app).toMatch(/if\(!session\|\|session\.role!=="dispo"\)return undefined;\s*if\(!data\|\|!Array\.isArray\(data\.weeks\)/);
     expect(app).not.toMatch(/account\.role!=="disposition"\)return undefined;\s*if\(!session\|\|session\.role!=="dispo"\)/);
-    expect(app).toMatch(/planFolgen\(data,\{ablage:dokumentAblage,von\}\)/);
+    // R3.4 · 28.10.2026 (perf boot) : par `planFolgenAufGeraet` (qui appelle
+    // `planFolgen`, sauté seulement à entrées et catalogue inchangés).
+    expect(app).toMatch(/planFolgenAufGeraet\(data,\{ablage:dokumentAblage,von,wer,anlass\}\)/);   // K4 · DOK-BOOT 30.10.2026 : + anlass
     expect(app).toMatch(/tt\("Aus dem Wochenplan abgeleitet"\)/);
   });
   it("App.jsx ne tire pas planFolger.js au démarrage (aucun import statique)", () => {

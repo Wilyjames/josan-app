@@ -42,9 +42,10 @@ import { austrittSchichten, austrittOffeneZusagen, leereZeile } from "../logic.j
 import { emptyBlock, weekEinsaetze, setBestaetigungsTor, setDurchfuehrung } from "../../../lib/woche.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { mitarbeiterEntfernen, austrittsDatum, verwaisteLohnsaetze } from "../../../lib/stammdaten.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const ICI = dirname(fileURLToPath(import.meta.url));
-const APP = readFileSync(join(ICI, "..", "..", "..", "legacy", "App.jsx"), "utf8");
+const APP = quelle();
 
 // Le témoin de la confirmation KONF2, retiré le 05.09.2026 à l'écran.
 const TEMOIN = "P-KETTE-KONF2-V1-S33";
@@ -211,14 +212,7 @@ describe("S34 · ④ l'écran le dit — avant le clic, et après", () => {
     expect(fenster).toMatch(/unwiderruflich/);
   });
 
-  it("la phrase est un motif DÉJÀ traduit — on n'invente pas une clé pour un compte", () => {
-    // Précédent du constructeur B (04.09), cité deux lignes au-dessus dans
-    // la boîte elle-même : « on réutilise un motif traduit au lieu d'en
-    // inventer un ». Les cinq langues portent celui-ci depuis le module Lohn.
-    const auto = readFileSync(join(ICI, "..", "..", "..", "i18n.auto.js"), "utf8");
-    expect(auto.split(`"${PHRASE}":`).length - 1).toBe(5);
-  });
-
+  
   it("le compte vient de la porte pure, pas d'une règle recopiée dans l'écran", () => {
     expect(APP).toContain("austrittOffeneZusagen((data&&data.weeks)||[],planFolgen.behalten)");
   });

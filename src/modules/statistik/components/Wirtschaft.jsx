@@ -3,7 +3,7 @@
 //  28.09.2026 (Wortlaut 219, clauses 228 et 249).
 //
 //  CE QU'IL REMPLACE. La « Defizitanalyse » (`DefizitTab` de
-//  StatistikBereich.jsx) posait un score et une liste de leviers. Wilfrid :
+//  StatistikBereich.jsx) posait un score et une liste de leviers. Proprietaire :
 //  « diagnostic démontrable, pas seulement un score ». Cet écran montre
 //  donc, dans cet ordre et jamais dans un autre :
 //
@@ -34,8 +34,8 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
+import { tt } from "../../../i18n.js"; import { eingangsZeile } from "../../../lib/geld.js";   // M2 hotfix marge : les trois niveaux partent de l'encaissé de la ligne
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
 // par Intl (l'heure d'été se déplace, un décalage écrit à la main mentirait).
@@ -43,12 +43,16 @@ import { berlinTag } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { befundRepository } from "../befunde.js";
+import { BefundRueckwege } from "./BefundRueckwege.jsx"; import { befundMonateZu } from "../befundRueckwege.js";
+import { abschlussRepository } from "../../abschluss/repository.js";
 import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
   herkunft, betragWort, beitragsRangliste, vergleichsReferenz, VERGLEICH_NENNER,
   NENNER_WORT, reihen, REIHEN_ACHSEN, budgetAbweichung, szenarioRechnen,
-  ursacheArt, befundFehler, doppelVerdacht, nennerWert,
-} from "../wirtschaft.js";
+  ursacheArt, befundFehler, doppelVerdacht, nennerWert, DEFIZIT_SEL, startBaustelle, kostenBewegungen,
+  erloesBewegungen,   // 04.11.2026 · AUD-D17-005
+  einsatzKennzahlenJeBaustelle,   // P038-2 : les Schichten non confirmées, comme le Cockpit
+} from "../wirtschaft.js"; import { lohnPforteMarkiert } from "../firmenkosten.js";
 
 /** Les profils qui peuvent PORTER un Befund (koordination/logic.js#KOORD_ROLLEN,
  *  restreint à ceux qui ont un levier sur l'argent d'un chantier). */
@@ -76,7 +80,7 @@ function Betrag({ posten, anker }) {
 /** Une somme, sa formule et sa réserve. Le triangle ouvre la DESCENTE :
  *  les actes source, par identifiant. Un acte sans identifiant se montre
  *  comme un trou nommé, jamais comme un lien mort. */
-function StufenKarte({ summe, anker, ton }) {
+export function StufenKarte({ summe, anker, ton }) {   // c-stat 06 : exporté pour son banc (P038-5)
   const [offen, setOffen] = useState(false);
   const teile = herkunft(summe);
   return (
@@ -100,7 +104,7 @@ function StufenKarte({ summe, anker, ton }) {
         aria-expanded={offen} data-anker={anker + ".herkunft-schalter"}
         title={teile.length ? tt("Die Belege hinter dieser Zahl zeigen")
           : tt("Keine Belege hinter dieser Zahl")}>
-        {offen ? "▾" : "▸"} {teile.length} {tt("Belege")}
+        {offen ? "▾" : "▸"} {teile.length} {teile.length === 1 ? tt("Beleg") : tt("Belege")}{/* c-stat 06 (P038-5) : « 1 Beleg » */}
       </button>
       {offen &&
         <ul className="wis-belege" data-anker={anker + ".herkunft"}>
@@ -110,7 +114,7 @@ function StufenKarte({ summe, anker, ton }) {
           {teile.map((t, i) => (
             <li key={(t.id || "?") + ":" + i} className={t.erreichbar ? "" : "wis-ohne-id"}
               data-anker={anker + ".beleg"} data-beleg-art={t.art} data-beleg-id={t.id || ""}>
-              <span className="wis-beleg-art">{tt(t.art || "Beleg")}</span>
+              <span className="wis-beleg-art">{tt(wortAus(BELEG_ART_WORT, t.art) || "Beleg")}</span>
               <span className="wis-beleg-id">{t.id || tt("ohne Kennung")}</span>
               <span className="wis-beleg-label">{tt(t.label || "")}</span>
               <Betrag posten={t} anker={anker + ".beleg-betrag"} />
@@ -142,11 +146,11 @@ function WirtschaftInhalt({ ctx }) {
     () => (Array.isArray(geld.forderungen) ? geld.forderungen : []), [geld.forderungen]);
   const kostenPositionen = useMemo(
     () => (ctx.st && Array.isArray(ctx.st.alleKosten) ? ctx.st.alleKosten : []), [ctx.st]);
-  const akteur = drole || "Statistiker";
+  const akteur = drole || "Statistiker"; const darf = darfSchreiben("kosten", drole, ctx.schreibRechte);   // mod-statistik 29 (11.11.2026) : les trois gestes d'un Befund ne s'offrent qu'à qui la porte (`torWache("kosten")`) laisse passer — sinon un bouton qui ne rend qu'un refus
 
   const [sel, setSel] = useState(() => {
-    const defizit = zeilen.find((r) => r.defizit) || zeilen.find((r) => r.erloesFehlt);
-    return (defizit || zeilen[0] || { baustelle: "" }).baustelle;
+    let gemerkt = ""; try { gemerkt = sessionStorage.getItem(DEFIZIT_SEL) || ""; } catch { /* noop */ }   // 27.10.2026 : « Analysieren » de la Rentabilität
+    return startBaustelle(zeilen, gemerkt);
   });
   const [nenner, setNenner] = useState("einsatztag");
   const [achse, setAchse] = useState("monat");
@@ -170,8 +174,9 @@ function WirtschaftInhalt({ ctx }) {
 
   /* ---------- ③ LES TROIS NIVEAUX ---------- */
   const stufen = useMemo(
-    () => erloesStufenJeBaustelle({ zeile, forderungen }),
-    [zeile, forderungen]);
+    // 27.10.2026 R3.3 E2 (6) : « fakturiert » de la PÉRIODE ; les Forderungen à part.
+    () => erloesStufenJeBaustelle({ zeile: eingangsZeile(zeile), forderungen, periode: ctx.periode, anker: ctx.anker }),
+    [zeile, forderungen, ctx.periode, ctx.anker]);
 
   /* ---------- ⑤ LA RÉFÉRENCE COMPARABLE ---------- */
   const vergleich = useMemo(
@@ -179,9 +184,12 @@ function WirtschaftInhalt({ ctx }) {
     [zeile, zeilen, nenner]);
 
   /* ---------- ① LA COMPLÉTUDE, ② LE VERDICT ---------- */
+  // P038-2 (11.11.2026) : les Schichten non confirmées de la Baustelle sur la période — la MÊME lecture que le Cockpit (WirtschaftCockpit.jsx).
+  const unbestaetigt = useMemo(() => (zeile ? einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker }).unbestaetigt[clean(zeile.baustelle).toLowerCase()] || 0 : 0),
+    [zeile, geld, ctx.periode, ctx.anker]);
   const voll = useMemo(
-    () => vollstaendigkeit({ luecken: zeile ? lueckenJeBaustelle({ zeile, stufen, vergleich }) : [] }),
-    [zeile, stufen, vergleich]);
+    () => vollstaendigkeit({ luecken: zeile ? lueckenJeBaustelle({ zeile, stufen, vergleich, unbestaetigt }) : [] }),
+    [zeile, stufen, vergleich, unbestaetigt]);
   const urteil = useMemo(
     () => defizitUrteil({ ergebnis: zeile ? zeile.gewinn : null, vollstaendig: voll }),
     [zeile, voll]);
@@ -236,9 +244,9 @@ function WirtschaftInhalt({ ctx }) {
   const qPj = useQuery({ queryKey: ["statistik", "projekte-budget"],
     queryFn: async () => (await import("../../../lib/storage.js")).sGet("state:projekte", []) });
   const budget = useMemo(
-    () => (zeile ? budgetAbweichung({ projekte: Array.isArray(qPj.data) ? qPj.data : [],
-      zeilen: [zeile] })[0] : null),
-    [qPj.data, zeile]);
+    () => (zeile ? (budgetAbweichung({ projekte: Array.isArray(qPj.data) ? qPj.data : [],
+      zeilen }).find((b) => b.baustelle === zeile.baustelle) || null) : null),   // mod-statistik 12 : toutes les lignes — un projet à plusieurs Baustellen compare SA somme à SON budget
+    [qPj.data, zeile, zeilen]);
 
   const serie = useMemo(() => {
     const bew = [];
@@ -258,27 +266,19 @@ function WirtschaftInhalt({ ctx }) {
     //  absente de la série. La réparation complète demande le registre
     //  entier, qui est hors du périmètre de ce lot — signalé au rapport.
     // ============================================================
-    for (const f of forderungen) {
-      if (clean(f.baustelle) !== clean(selEff) || !f.von) continue;
-      const datum = String(f.von).slice(0, 10);
-      const fakturiert = f.netto != null ? +f.netto
-        : (f.betrag != null ? +f.betrag : +f.offen || 0);
-      if (fakturiert > 0)
-        bew.push({ datum, art: "erloes_fakturiert",
-          betrag: Math.round(fakturiert * 100) / 100, id: f.nr,
-          quelle: "rechnungsregister" });
-      const eingegangen = +f.eingNetto || 0;
-      if (eingegangen > 0)
-        bew.push({ datum, art: "erloes_eingegangen",
-          betrag: Math.round(eingegangen * 100) / 100, id: f.nr,
-          quelle: "rechnungsregister" });
-    }
-    for (const k of kostenPositionen)
-      if (clean(k.baustelle) === clean(selEff) && k.datum)
-        bew.push({ datum: String(k.datum).slice(0, 10), art: "kosten",
-          betrag: k.betrag, id: k.id, quelle: "kostenposition" });
-    return reihen({ bewegungen: bew, achse });
-  }, [forderungen, kostenPositionen, selEff, achse]);
+    // 04.11.2026 · AUD-D17-005 — LA RÉPARATION COMPLÈTE. Staging, VT2609-B04 :
+    // « fakturiert 18500,00 € » au total, 0,00 € chaque mois — la série ne
+    // lisait que les créances OUVERTES, datées par `von` (souvent vide).
+    // `geld.rechnungen` porte le registre ENTIER, payé ou non, avec la part
+    // de chaque Baustelle (`anteile`, la même affectation que l'Erlös de la
+    // Rentabilité) : le mois est celui de la facture (datum, sinon von).
+    bew.push(...erloesBewegungen(geld, forderungen, selEff));
+    // R3.4 S1 : TOUTES les Kosten de la ligne, au jour où le moteur les a
+    // rangées — Σ des mois (+ « ohne Datum ») = Kosten de la ligne. Avant :
+    // les seules Kosten-Positionen directes (1,26 € sur 431,45 €, test d'écran).
+    bew.push(...kostenBewegungen(zeile));
+    return reihen({ bewegungen: bew, achse, kostenFenster: periodenFenster(res.periode, anker) });   // mod-statistik 11 : hors de la période affichée, les Kosten ne sont pas mesurées
+  }, [geld, forderungen, zeile, selEff, achse, res.periode, anker]);
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
@@ -302,6 +302,12 @@ function WirtschaftInhalt({ ctx }) {
   const befunde = useMemo(
     () => (Array.isArray(qB.data) ? qB.data : []).filter((b) => clean(b.baustelle) === clean(selEff)),
     [qB.data, selEff]);
+  // Les mois des Befunde affichés, et lesquels sont CLOS (lecture seule) : les
+  // boutons de retour se grisent là où la porte refuserait. Inconnu = ouvert.
+  const befundMonate = useMemo(() => [...new Set(befunde.map((b) => clean(b.monat)).filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort(), [befunde]);
+  const qZu = useQuery({ queryKey: ["abschluss", "befundMonateZu", befundMonate.join(",")], enabled: befundMonate.length > 0,
+    queryFn: () => befundMonateZu(befundMonate, abschlussRepository),   // c-stat 03 (S-INDEX-15) : UNE lecture de state:abschluss, plus une par mois affiché
+    });
   const [form, setForm] = useState({ titel: "", besitzerRolle: "verwaltung", frist: "",
     nachweis: "", ausVergleich: false, belege: [], betrag: null });
   const [nachher, setNachher] = useState({});
@@ -417,13 +423,17 @@ function WirtschaftInhalt({ ctx }) {
           <StufenKarte summe={stufen.fakturiert} ton="eins" anker="wirtschaft.erloes.fakturiert" />
           <StufenKarte summe={stufen.eingegangen} ton="zwei" anker="wirtschaft.erloes.eingegangen" />
           <StufenKarte summe={stufen.erbrachtOffen} ton="drei" anker="wirtschaft.erloes.erbracht" />
+          <StufenKarte summe={stufen.forderung} ton="eins" anker="wirtschaft.erloes.forderung" />
+          {/* 04.11.2026 · AUD-D17-001 : la facture que le Rechnungsabgleich ne rapproche pas se NOMME. */}
+          {stufen.nichtZugeordnet && stufen.nichtZugeordnet.teile.length > 0 &&
+            <StufenKarte summe={stufen.nichtZugeordnet} ton="drei" anker="wirtschaft.erloes.nicht-zugeordnet" />}
         </div>
         <div className="wis-gegen" data-anker="wirtschaft.kosten">
           <span>{tt("Kosten")}</span><b>{euro(zeile.kosten)}</b>
           <span>{tt("Ergebnis")}</span>
           <b className={zeile.gewinn < 0 ? "wis-rot-t" : "wis-gruen-t"}>{euro(zeile.gewinn)}</b>
           <span>{tt("Marge")}</span>
-          <b>{zeile.marge == null ? tt("nicht berechenbar") : prozent(zeile.marge)}</b>
+          <b>{zeile.marge == null ? tt("nicht berechenbar") : prozent(zeile.marge)}</b>{zeile.zuKassieren != null && <><span>{tt("Noch zu kassieren")}</span><b data-anker="wirtschaft.zu-kassieren">{euro(zeile.zuKassieren)}</b></>}
         </div>
       </div></section>
 
@@ -517,12 +527,19 @@ function WirtschaftInhalt({ ctx }) {
               <tbody>
                 {serie.punkte.map((p) => (
                   <tr key={p.key} data-anker="wirtschaft.reihen.punkt" data-punkt={p.key}>
-                    <td>{p.key}</td>
+                    <td>{/^\d{4}-\d{2}$/.test(p.key) ? `${p.key.slice(5)}.${p.key.slice(0, 4)}` : p.key}</td>
                     <td className="num">{p.fakturiert.fest ? euro(p.fakturiert.wert) : tt("nicht gemessen")}</td>
-                    <td className="num">{p.kosten.fest ? euro(p.kosten.wert) : tt("nicht gemessen")}</td>
+                    <td className="num">{p.kosten.fest && p.kostenGemessen !== false ? euro(p.kosten.wert) : tt("nicht gemessen")}</td>
                     <td className="num">{p.ergebnis == null ? tt("nicht berechenbar") : euro(p.ergebnis)}</td>
                   </tr>
                 ))}
+                {serie.ohneDatum > 0 && serie.ohneDatumSumme &&
+                  <tr data-anker="wirtschaft.reihen.ohne-tagesbezug">
+                    <td>{tt("ohne Tagesbezug")}</td>
+                    <td className="num">{euro(serie.ohneDatumSumme.fakturiert)}</td>
+                    <td className="num">{euro(serie.ohneDatumSumme.kosten)}</td>
+                    <td className="num">—</td>
+                  </tr>}
               </tbody>
             </table>
           </div>}
@@ -538,7 +555,7 @@ function WirtschaftInhalt({ ctx }) {
           </div>
           : <div className="wis-vergleich" data-anker="wirtschaft.budget.ergebnis">
             <div><span>{tt("Budget")}</span><b>{euro(budget.budget)}</b></div>
-            <div><span>{tt("Ist")}</span><b>{euro(budget.ist)}</b></div>
+            <div><span>{tt("Ist")}{budget.baustellenImBudget ? ` (${budget.baustellenImBudget.length} ${tt("Baustellen des Projekts")})` : ""}</span><b>{euro(budget.ist)}</b></div>
             <div><span>{tt("Abweichung")}</span>
               <b className={budget.abweichung > 0 ? "wis-rot-t" : "wis-gruen-t"}>
                 {euro(budget.abweichung)}
@@ -602,7 +619,7 @@ function WirtschaftInhalt({ ctx }) {
               ))}
               {szErgebnis.abgelehnt.map((s, i) => (
                 <li key={"x" + i} className="wis-ohne-id" data-anker="wirtschaft.simulator.abgelehnt">
-                  {tt(s.art || "Szenario")}: {tt(s.grund)}
+                  {tt(wortAus(SZENARIO_WORT, s.art) || "Szenario")}: {tt(s.grund)}
                 </li>
               ))}
             </ul>
@@ -622,7 +639,7 @@ function WirtschaftInhalt({ ctx }) {
             <JosanWahl className="inp" value={form.besitzerRolle}
               onChange={(e) => setForm((f) => ({ ...f, besitzerRolle: e.target.value }))}
               data-anker="wirtschaft.befund.besitzer">
-              {BESITZER.map((r) => <option key={r} value={r}>{tt(r)}</option>)}
+              {BESITZER.map((r) => <option key={r} value={r}>{tt(wortAus(DROLE_LABEL, r))}</option>)}
             </JosanWahl></label>
           <label className="field"><span>{tt("Frist")}</span>
             <DatumFeld value={form.frist} data-anker="wirtschaft.befund.frist"
@@ -643,28 +660,39 @@ function WirtschaftInhalt({ ctx }) {
 
         <div className="aktionen-unten wis-aktionen" data-anker="wirtschaft.aktionen">
           <button type="button" className="btn wis-knopf" onClick={anlegen}
-            disabled={!!formFehler} data-anker="wirtschaft.befund.anlegen"
-            title={formFehler ? tt(formFehler) : tt("Befund anlegen und den Eigentümer benachrichtigen")}>
+            disabled={!!formFehler || !darf} data-anker="wirtschaft.befund.anlegen"
+            title={!darf ? tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.") : formFehler ? tt(formFehler) : tt("Befund anlegen und den Eigentümer benachrichtigen")}>
             {tt("Befund anlegen")}
           </button>
         </div>
 
-        {befunde.length === 0
+        {/* Relecture K3-t4 : une relecture qui échoue AVEC une liste en cache (React
+            Query v5 garde `data`) ne la masque pas — elle le dit, au-dessus. */}
+        {qB.isError && qB.data !== undefined &&
+          <p className="wis-hinweis" role="alert" data-anker="wirtschaft.befunde.veraltet">
+            {tt("Neu laden fehlgeschlagen — die Liste zeigt den zuletzt gelesenen Stand.")}</p>}
+        {qB.isError && qB.data === undefined
+          ? <div className="wis-leer" role="alert" data-anker="wirtschaft.befunde.fehler">
+            {tt("Befunde nicht gelesen — die Liste konnte nicht geladen werden.")}</div>
+          : qB.isPending
+          ? <div className="wis-leer" role="status" data-anker="wirtschaft.befunde.laedt">
+            {tt("Befunde werden geladen …")}</div>
+          : befunde.length === 0
           ? <div className="wis-leer" data-anker="wirtschaft.befunde.leer">
             {tt("Noch kein Befund auf dieser Baustelle.")}</div>
           : <ul className="wis-befunde" data-anker="wirtschaft.befunde.liste">
             {befunde.map((b) => (
               <li key={b.id} className={"wis-befund wis-b-" + b.status}
-                data-anker="wirtschaft.befund" data-befund-status={b.status}>
+                data-anker="wirtschaft.befund" data-id={b.id} data-befund-status={b.status}>
                 <div className="wis-befund-kopf">
                   <span className={"wis-art wis-art-" + b.ursacheArt}>
                     {tt(b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese")}
                   </span>
                   <b>{b.titel}</b>
-                  <span className="wis-befund-st">{tt(b.status)}</span>
+                  <span className="wis-befund-st">{tt(wortAus(BEFUND_STATUS_WORT, b.status))}</span>
                 </div>
                 <div className="wis-befund-zeile">
-                  <span>{tt("Eigentümer")}: {tt(b.besitzerRolle)}</span>
+                  <span>{tt("Eigentümer")}: {tt(wortAus(DROLE_LABEL, b.besitzerRolle))}</span>
                   <span>{tt("Frist")}: {b.frist}</span>
                   <span>{tt("Nachweis")}: {b.nachweis}</span>
                   <span>{b.betrag == null ? tt("Betrag unbekannt") : euro(b.betrag)}</span>
@@ -674,18 +702,18 @@ function WirtschaftInhalt({ ctx }) {
                     {tt(b.wirkung.satz)}
                   </div>}
                 <div className="wis-befund-akt">
-                  {!b.aufgabeId && b.status !== "zurueckgenommen" &&
-                    <button type="button" className="btn-ghost wis-knopf"
+                  {!b.aufgabeId && b.status !== "zurueckgenommen" && b.status !== "abgeschlossen" &&
+                    <button type="button" className="btn-ghost wis-knopf" disabled={!darf}
                       onClick={() => ruf(() => befundRepository.aufgabeVerknuepfen({ id: b.id, akteur }),
                         "Aufgabe verknüpft.")}
                       data-anker="wirtschaft.befund.aufgabe"
-                      title={tt("Eine Aufgabe beim Eigentümer anlegen")}>
+                      title={!darf ? tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.") : tt("Eine Aufgabe beim Eigentümer anlegen")}>
                       {tt("Aufgabe anlegen")}</button>}
                   {b.aufgabeId && <span className="wis-befund-st"
                     data-anker="wirtschaft.befund.aufgabe-id">{tt("Aufgabe")} {b.aufgabeId}</span>}
                   {b.status !== "abgeschlossen" && b.status !== "zurueckgenommen" && <>
-                    <input className="inp num wis-nachher" inputMode="decimal"
-                      placeholder={tt("Ergebnis nachher")}
+                    <input className="inp num wis-nachher" inputMode="decimal" disabled={!darf}
+                      placeholder={tt("Ergebnis nachher")} aria-label={tt("Ergebnis nachher")}
                       value={nachher[b.id] == null ? "" : nachher[b.id]}
                       onChange={(e) => setNachher((n) => ({ ...n, [b.id]: e.target.value }))}
                       data-anker="wirtschaft.befund.nachher" />
@@ -697,8 +725,8 @@ function WirtschaftInhalt({ ctx }) {
                         le bouton reste fermé, avec sa raison dans le
                         titre — on ne convertit pas une absence en zéro. */}
                     <button type="button" className="btn-ghost wis-knopf"
-                      disabled={zahlAusDe(nachher[b.id]) == null}
-                      title={!clean(nachher[b.id])
+                      disabled={!darf || zahlAusDe(nachher[b.id]) == null}
+                      title={!darf ? tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.") : !clean(nachher[b.id])
                         ? tt("Ohne Ergebnis nachher ist die Wirkung nicht messbar")
                         : zahlAusDe(nachher[b.id]) == null
                           ? tt("Keine Zahl — bitte z. B. 1.150,50 eingeben")
@@ -709,6 +737,10 @@ function WirtschaftInhalt({ ctx }) {
                         "Befund abgeschlossen.")}
                       data-anker="wirtschaft.befund.abschliessen">{tt("Abschließen")}</button>
                   </>}
+                  <BefundRueckwege befund={b} akteur={akteur} drole={drole}
+                    schreibRechte={ctx.schreibRechte} ruf={ruf}
+                    monatZu={!!(qZu.data && qZu.data[clean(b.monat)])}
+                    monatLaedt={/^\d{4}-\d{2}$/.test(clean(b.monat)) && qZu.isPending} />
                 </div>
               </li>
             ))}

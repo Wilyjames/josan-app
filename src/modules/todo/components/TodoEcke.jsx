@@ -12,7 +12,7 @@
 //      → remonte à l'Überwachung du demandeur (Teamleiter/GF). Fil de
 //      messages bidirectionnel tout au long.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import BerichtKennzahlenBand, { BerichtKachelKontext } from "./BerichtKennzahlenBand.jsx"; import { berichtKennzahlenAn } from "../../koordination/kachelKennzahlen.js";   // GF-20 K23.13b (koordination:bericht_kennzahlen)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
@@ -23,18 +23,18 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useMeineTodos } from "../hooks.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import Kalender from "./Kalender.jsx";
-// 04.09.2026 (16 h 35) — WILFRID : « les Ziele fixés doivent être REÇUS par
+// 04.09.2026 (16 h 35) — PROPRIETAIRE : « les Ziele fixés doivent être REÇUS par
 // les différentes Abteilungen ». Le bloc de LECTURE des objectifs du profil
 // courant vit ici, à côté du formulaire de Bericht, parce que « todos » est
 // la seule vue que les quatorze profils possèdent tous (roles.js).
 import MeineZiele from "../../koordination/components/MeineZiele.jsx";
-// 04.09.2026 (17 h 45) — WILFRID : « ça doit être un rapport soit journalier
+// 04.09.2026 (17 h 45) — PROPRIETAIRE : « ça doit être un rapport soit journalier
 // soit de la semaine ». La période, sa date et le refus d'une période inventée
 // vivent dans la logique de koordination — l'écran refuse EXACTEMENT ce que la
 // porte refuse (A1), avec la même fonction, pas avec une copie de ses règles.
 import { berichtFehler, berichtPeriode, montagVon, BERICHT_PERIODEN } from "../../koordination/logic.js";
 import BerichtChips from "../../koordination/components/BerichtChips.jsx";
-// 05.09.2026 (09 h 05), ordre de Wilfrid — la pièce jointe d'un Bericht et
+// 05.09.2026 (09 h 05), ordre de Proprietaire — la pièce jointe d'un Bericht et
 // l'accusé de lecture chez l'auteur : les MÊMES morceaux que la boîte de la
 // GF et du Teamleiter, pas une seconde mise en page pour les mêmes faits.
 import { BerichtGelesenZeile, BerichtAnlagen } from "../../koordination/components/BerichtEingang.jsx";
@@ -55,7 +55,7 @@ import {
   bereichZaehler, meinArbeitstag, offeneFristen,
   autoTodos, neueVorschlaege, vorschlaegeFuer, todosKalender, monatVerschieben,
   // deadlineTag : la seule autorite du module sur « ce jour est-il lisible ».
-  deadlineTag,
+  deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel, nurDiePerson,
 } from "../logic.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
@@ -64,7 +64,7 @@ const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 //  La vue GF « Berichte » agrège ce que les Abteilungen remontent : chaque
 //  profil peut envoyer ici sa Lage (titre + texte) — 1 clic, horodaté.
 // ============================================================
-//  04.09.2026 (17 h 45) · DÉCISION DE WILFRID — « ÇA DOIT ÊTRE UN RAPPORT
+//  04.09.2026 (17 h 45) · DÉCISION DE PROPRIETAIRE — « ÇA DOIT ÊTRE UN RAPPORT
 //  SOIT JOURNALIER SOIT DE LA SEMAINE. Ce sont juste les trois qui reçoivent
 //  les Berichte (GF, Teamleiter, Admin) ; les rapports ne peuvent s'envoyer
 //  qu'à ces trois profils, uniquement. »
@@ -106,7 +106,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
   // elle retombe, et le prochain formulaire est une pièce neuve.
   const rufRef = useRef(null);
   const ruf = () => (rufRef.current = rufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36))); const kzAn = berichtKennzahlenAn(); const kennzahlenGemessen = useCallback((kz) => setF((x) => (x && JSON.stringify(x.kennzahlen || null) !== JSON.stringify(kz || null) ? { ...x, kennzahlen: kz || null } : x)), []);   /* GF-20 K23.13b : les chiffres de la tuile, sans saisie ; AUS = rien */
   const senden = async () => {
     try {
       // Le lundi est posé UNE fois, ici, à l'envoi : ce qui part est ce que
@@ -118,7 +118,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
       // silence par le défaut du dépôt.
       const fehler = berichtFehler({ abteilung: drole, titel: f.titel, periode, datum });
       if (fehler) throw new Error(fehler);
-      await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum,
+      await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum, ...((kzAn && f.kennzahlen) ? { kennzahlen: f.kennzahlen } : {}),
         autor: akteur || null, clientRequestId: ruf(),
         // 29.09.2026 · MISSION D3 (update 6) — D'OÙ PARLE CE RAPPORT. Le
         // lecteur unique montre la Baustelle et la Schicht (`sid`) ; sans un
@@ -127,7 +127,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
         // n'appelle quand le fait arrive. Les deux restent FACULTATIFS : une
         // Lage d'Abteilung ne parle pas toujours d'un chantier.
         baustelle: f.baustelle, sid: f.sid,
-        // 05.09.2026 · ORDRE DE WILFRID — « tous les Berichte doivent pouvoir
+        // 05.09.2026 · ORDRE DE PROPRIETAIRE — « tous les Berichte doivent pouvoir
         // porter un Anlage ». Le binaire est DÉJÀ dans `file:<id>` (déposé par
         // la porte de fichiers au moment du choix) : le rapport ne transporte
         // que sa référence, comme le Leistungsnachweis et l'Aushang.
@@ -138,7 +138,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // ------------------------------------------------------------
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « accusé visible chez
+  //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « accusé visible chez
   //  l'AUTEUR ». Il envoyait sa Lage dans le vide : rien, sur son écran, ne
   //  disait qu'elle avait été ouverte. Ses derniers rapports s'affichent
   //  maintenant sous le formulaire, avec leur état et le « gelesen von … ».
@@ -151,14 +151,14 @@ function BerichtBox({ drole, toast, akteur = "" }) {
     .slice(0, 3);
   return (
     <section className="sec" data-anker="einsatzleiter-todos-ziele-bericht">
-      <div className="sec-h"><span className="sec-n">📤</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("📤")}</span>
         <span className="sec-t">{tt("BERICHT AN DIE LEITUNG")}</span>
         <span className="grow" />
         {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
           onClick={() => setF({ periode: "tag", datum: isoDay(new Date()), titel: "", text: "", baustelle: "", sid: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
       </div>
       {f && <div className="sec-b">
-        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} />
+        <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} />{kzAn && <BerichtKennzahlenBand drole={drole} onGemessen={kennzahlenGemessen} />}
       </div>}
       {!f && !!meine.length && <div className="sec-b">
         <div className="hint">{tt("Meine Berichte")}</div>
@@ -275,7 +275,7 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast }) {
         ? tt("Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.")
         : tt("Tagesbericht: der Tag, über den berichtet wird.")} · {pi.zeitraum}</div>
       {/* ------------------------------------------------------------
-          05.09.2026 (09 h 05) · ORDRE DE WILFRID — « tous les Berichte doivent
+          05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « tous les Berichte doivent
           pouvoir porter un Anlage (on doit pouvoir uploader un document)
           lorsqu'un profil envoie un Bericht au GF, à l'Admin ou au Teamleiter ».
           Le fichier passe par la PORTE DE FICHIERS de la maison
@@ -357,7 +357,7 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
     // Anomalie de coût : Tankbeleg deutlich unter dem gesendeten Betrag.
     const kostenAnomalie = anfragen.filter((a) => a.beleg && a.beleg.belegBetrag != null
       && a.beleg.betragGesendet != null && (a.beleg.belegBetrag - a.beleg.betragGesendet) <= -20)
-      .map((a) => ({ id: a.beleg.id, titel: `Tankbeleg-Differenz auffällig${a.mitarbeiter ? ": " + (a.mitarbeiter || a.name) : ""}`,
+      .map((a) => ({ id: a.beleg.id, titel: kostenAnomalieTitel(a),
         datum: a.beleg.datum || a.beleg.createdAt || a.createdAt || null,
         beschreibung: "Beleg deutlich unter dem gesendeten Betrag — prüfen." }));
     // n154 : deplie les Schichten non confirmees en liste DATEE. Une seule
@@ -412,7 +412,7 @@ function Nachrichten({ t, wer, onSend }) {
         </div>
       ))}
       <div className="td-msg-in no-print">
-        <input className="inp" data-anker="todo.koordination.todo-nachricht" data-koordination-key={t.id} placeholder={tt("Nachricht an den/die Auftraggeber:in …")}
+        <input className="inp" data-anker="todo.koordination.todo-nachricht" data-koordination-key={t.id} placeholder={tt("Nachricht an den/die Auftraggeber:in …")} aria-label={tt("Nachricht an den/die Auftraggeber:in …")}
           value={text} onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") send(); }} />
         <button className="btn-ghost sm" onClick={send} data-anker="todo.koordination.todo-nachricht-senden" data-koordination-key={t.id}>{tt("Senden")}</button>
@@ -466,7 +466,7 @@ export async function aufgabeLoeschenMitFrage(t, loeschen) {
 // ============================================================
 //  Le DÉTAIL d'une tâche — tout ce qui a été écrit pour elle.
 //
-//  05.09.2026 · WILFRID : « quand on clique sur les Aufgaben qui sont
+//  05.09.2026 · PROPRIETAIRE : « quand on clique sur les Aufgaben qui sont
 //  zugewiesen, ça doit s'ouvrir pour qu'on voie le détail de TOUT ce qui a été
 //  écrit pour l'Aufgabe ».
 //
@@ -561,7 +561,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
   }
   const [threadOpen, setThreadOpen] = useState(false);
   // ============================================================
-  //  05.09.2026 · WILFRID — « quand on clique sur les Aufgaben qui sont
+  //  05.09.2026 · PROPRIETAIRE — « quand on clique sur les Aufgaben qui sont
   //  zugewiesen, ça doit s'ouvrir pour qu'on voie le détail de TOUT ce qui a
   //  été écrit pour l'Aufgabe ».
   //
@@ -589,11 +589,12 @@ export function AufgabeKarte({ t, td, wer, toast }) {
     catch (e) { toast && toast(tt(e.message), "err"); return false; }
   };
   const zugewiesen = t.quelle === "zugewiesen";
+  const abgeschlossen = ["geprueft", "storniert", "verworfen"].includes(t.status);
   const anzahlMsg = (t.nachrichten || []).length;
   return (
     <div className={"kf-item " + st.farbe}>
       <div className="kf-item-h td-karte-h" role="button" tabIndex={0}
-        aria-expanded={detailOffen} aria-label={tt("Details")}
+        aria-expanded={detailOffen} aria-label={(t.titel || "") + " — " + tt("Details")}
         onClick={() => setDetailOffen((o) => !o)}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailOffen((o) => !o); } }}>
         <b className="kf-item-t">{q.ic} {t.titel}</b>
@@ -614,7 +615,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
       {detailOffen && <AufgabeDetail t={t} td={td} wer={wer} toast={toast} />}
 
 
-      {/* 04.09.2026 (20 h 00) · WILFRID — « le même cycle de suivi » pour une
+      {/* 04.09.2026 (20 h 00) · PROPRIETAIRE — « le même cycle de suivi » pour une
           Aufgabe. La tâche est REVENUE : celui qui l'a donnée l'a jugée
           insuffisante et a écrit ce qui manque. Sans cette ligne, le porteur
           verrait sa tâche redevenue ouverte sans savoir pourquoi — le tort que
@@ -626,13 +627,13 @@ export function AufgabeKarte({ t, td, wer, toast }) {
         <div className="hint orange">⛔ {tt("Blockiert weil")}: {t.blockGrund}</div>}
 
       {/* Consigne explicite au profil destinataire (Wortlaut 18.07) */}
-      {zugewiesen && !t.organisationStatus && (t.status === "offen" || t.status === "in_arbeit") &&
+      {organisationMoeglich(t) && !t.organisationStatus &&
         <div className="hint" style={{ margin: "6px 0", borderLeft: "3px solid #B45A1B", background: "rgba(180,90,27,.08)" }}>
           📌 {tt("Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein.")}
         </div>}
 
       {/* Réponse à une tâche assignée : proposer une organisation (Deadline) */}
-      {zugewiesen && t.organisationStatus !== "akzeptiert" && (t.status === "offen" || t.status === "in_arbeit") &&
+      {organisationMoeglich(t) &&
         <div className="td-org no-print">
           <span className="fns">{t.organisationStatus === "vorgeschlagen" ? tt("Organisation aktualisieren") : tt("Organisation vorschlagen")}:</span>
           <DatumFeld className="inp" value={orgDeadline} onChange={(e) => setOrgDeadline(e.target.value)} data-anker="todo.koordination.todo-organisation-frist" data-koordination-key={t.id} />
@@ -643,7 +644,10 @@ export function AufgabeKarte({ t, td, wer, toast }) {
         </div>}
 
       <div className="kf-lt-akt no-print">
-        {t.status !== "in_arbeit" && t.status !== "erledigt" &&
+        {/* R3.3 — une tâche close (geprüft, storniert, verworfen) n'offre plus
+            « In Arbeit » / « Erledigt » au porteur : la même règle que la ligne
+            du Teamleiter (TeamleiterBereich, AufgabeZeile). */}
+        {t.status !== "in_arbeit" && t.status !== "erledigt" && !abgeschlossen &&
           <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "in_arbeit" }), "Aufgabe aktualisiert")}>▶ {tt("In Arbeit")}</button>}
         {/* 04.09.2026 (20 h 00) — « ERLEDIGT » EST UNE RÜCKMELDUNG. Le geste ne
             change pas de nom ni de place ; ce qui change, c'est qu'il PARLE :
@@ -651,8 +655,8 @@ export function AufgabeKarte({ t, td, wer, toast }) {
             `rolle` de la session lui dit qui rend compte (il refuse un service
             tiers). Le toast le dit aussi, sinon le porteur croirait avoir
             simplement coché une case. */}
-        {t.status !== "erledigt" &&
-          <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "erledigt", rolle: wer.rolle }),
+        {t.status !== "erledigt" && !abgeschlossen && !(nurDiePerson(t) && wer.id !== t.besitzerId) &&
+          <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "erledigt", rolle: wer.rolle, konto: wer.id || "" }),
             t.zugewiesenVon || t.gesetztVon ? "Erledigt gemeldet — der Auftraggeber prüft" : "Aufgabe erledigt")}>✓ {tt("Erledigt")}</button>}
         {t.status === "erledigt" &&
           <button className="btn-ghost sm" onClick={() => wrap(() => td.todoStatus({ id: t.id, status: "offen" }), "Aufgabe aktualisiert")}>↺ {tt("Wieder öffnen")}</button>}
@@ -663,7 +667,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
             boîte de la maison ; sans un OUI, `td.todoLoeschen` n'est jamais
             appelé — et aucun toast ne ment sur une suppression. */}
         {t.quelle === "selbst" &&
-          <button className="linkbtn" data-anker="todo.koordination.todo-loeschen" data-koordination-key={t.id} onClick={() => aufgabeLoeschenMitFrage(t, (grund) => wrap(() => td.todoLoeschen(t.id, grund), "Aufgabe gelöscht"))}>🗑</button>}
+          <button className="linkbtn" title={tt("Aufgabe löschen")} aria-label={tt("Aufgabe löschen")} data-anker="todo.koordination.todo-loeschen" data-koordination-key={t.id} onClick={() => aufgabeLoeschenMitFrage(t, (grund) => wrap(() => td.todoLoeschen(t.id, grund), "Aufgabe gelöscht"))}>🗑</button>}
       </div>
       {/* Le fil seul, pour qui n'ouvre pas le détail — jamais deux fois. */}
       {threadOpen && !detailOffen && <Nachrichten t={t} wer={wer.rolle} onSend={(a) => wrap(() => td.todoNachricht(a), "Nachricht gesendet")} />}
@@ -740,7 +744,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
 // ============================================================
 //  Écran
 // ============================================================
-export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter }) {
+export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter, data = null }) {   // GF-20 : `data` (semaines + Stammdaten) pour les chiffres de la tuile
   const wer = useMemo(() => ({ rolle: drole, id: kontoId || null }), [drole, kontoId]);
   const td = useMeineTodos(wer);
   const vorschlaege = useVorschlaege({ drole, week, lnState, mitarbeiter, todos: td.alleTodos });
@@ -767,7 +771,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
   const zaehler = bereichZaehler(td.meine, new Date());
   const tagPlan = meinArbeitstag(td.meine, new Date());
   const fristen = offeneFristen(td.meine, new Date());
-  const kal = useMemo(() => todosKalender(td.meine, monat), [td.meine, monat]);
+  const kal = todosKalender(td.meine, monat);   // MOD-TODO 8 : jamais mémorisé — sinon la case « heute » reste celle de l'ouverture de l'onglet (même tort que F19)
   const liste = useMemo(() => {
     if (bereich === "tag")
       return [...tagPlan.ueberfaellig, ...tagPlan.heute, ...tagPlan.ohneFrist];
@@ -813,9 +817,9 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
   if (td.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
-    <div className="kf-lt">
+    <div data-anker="todos" className="kf-lt">
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🗒️</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🗒️")}</span>
           <span className="sec-t">
             {bereich === "tag" ? tt("MEIN ARBEITSTAG")
               : bereich === "fristen" ? tt("FRISTEN — MEINE ZUSAGEN")
@@ -864,7 +868,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           <div className="kf-lt-betraege" style={{ marginBottom: 10 }}>
             <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("offen")}</span><b>{zus.offen}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("überfällig")}</span>
-              <b style={{ color: zus.ueberfaellig ? "var(--rot,#b3261e)" : undefined }}>{zus.ueberfaellig}</b></div>
+              <b style={{ color: zus.ueberfaellig ? "var(--st-gefahr)" : undefined }}>{zus.ueberfaellig}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("kritisch")}</span><b>{zus.kritisch}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("erledigt")}</span><b>{zus.erledigt}</b></div>
           </div>
@@ -878,7 +882,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {/* System-Vorschläge (auto-recensement) concernant ce profil */}
       {vorschlaege.length > 0 &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🤖</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🤖")}</span>
             <span className="sec-t">{tt("SYSTEM-VORSCHLÄGE")} ({vorschlaege.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Automatisch aus Anomalien erkannt (LN · Belege · Dokumente · Bestätigungen). Übernehmen, um sie im Kalender zu verfolgen.")}</div>
@@ -916,7 +920,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           </div>
         </section>}
 
-      {/* 04.09.2026, 16 h 35 — Wilfrid : les Ziele que la Leitung fixe à CETTE
+      {/* 04.09.2026, 16 h 35 — Proprietaire : les Ziele que la Leitung fixe à CETTE
           Abteilung, en lecture. Sans condition de rôle : chaque profil y voit
           les siens, et rien que les siens (`z.rolle === drole`). Le verdict
           reste au Teamleiter — ce bloc n'écrit rien. */}
@@ -926,14 +930,14 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {/* 05.09.2026 — `kontoId` est le NOM de l'auteur au sens de la maison
           (l'adresse du compte) : il signe son rapport, et la porte lui rend
           les siens même s'il change d'Abteilung. */}
-      <BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} />
+      <BerichtKachelKontext.Provider value={{ week, lnState, mitarbeiter, data }}><BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} /></BerichtKachelKontext.Provider>
       {/* Wortlaut #22 : TROIS zones — la JOURNÉE (heute + überfällig), les
           Aufgaben MIT FRIST (jusqu'à erledigen), puis le reste (ohne Frist). */}
       {(() => {
         const gefiltert = ansicht === "kalender" && selIso;
         const heuteIso = isoDay(new Date());
-        const offen = liste.filter((t) => t.status !== "erledigt");
-        const erledigt = liste.filter((t) => t.status === "erledigt");
+        // MOD-TODO 3 — une tâche close (geprüft, storniert, verworfen) n'est plus
+        // « à faire aujourd'hui » : les bacs viennent de `aufgabenZonen` (logic.js).
         // BUGS-947 JOSAN-V2-F21 / S194-5 — les trois zones triaient sur
         // `t.deadline`, la date du DEMANDEUR, alors que tout le reste de
         // l'ecran (la grille, les compteurs, le retard) lit la Frist
@@ -942,9 +946,9 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
         // « MIT FRIST » le 21 pendant que la pastille la disait deja du jour.
         // Meme correction que pour le calendrier : une seule autorite du jour,
         // `deadlineTag`, qui rend le jour LOCAL de la Frist opposable.
-        const heute = offen.filter((t) => deadlineTag(t) && deadlineTag(t) <= heuteIso);
-        const mitFrist = offen.filter((t) => deadlineTag(t) && deadlineTag(t) > heuteIso);
-        const ohneFrist = offen.filter((t) => !deadlineTag(t));
+        // Les états OUVERTS seulement dans les trois premières zones ; ce qui est
+        // fini et ce qui est abandonné ont chacun leur bac, nommé pour ce qu'il porte.
+        const { heute, mitFrist, ohneFrist, erledigt, abgebrochen } = aufgabenZonen(liste, heuteIso);
         const zone = (n, titel, items, hint) => (
           <section className="sec">
             <div className="sec-h"><span className="sec-n">{n}</span>
@@ -962,7 +966,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           {zone("☀️", tt("HEUTE ZU ERLEDIGEN (inkl. überfällig)"), heute, tt("Heute ist nichts fällig."))}
           {zone("⏳", tt("MIT FRIST — BIS ZUM ERLEDIGEN"), mitFrist, tt("Keine Aufgabe mit kommender Frist."))}
           {zone("•", tt("OHNE FRIST / SONSTIGE"), ohneFrist, tt("Nichts Offenes ohne Frist."))}
-          {erledigt.length > 0 && zone("✓", tt("ERLEDIGT"), erledigt, "")}
+          {erledigt.length > 0 && zone("✓", tt("ERLEDIGT"), erledigt, "")}{abgebrochen.length > 0 && zone("✕", tt("STORNIERT / VERWORFEN"), abgebrochen, "")}
         </>);
       })()}
     </div>

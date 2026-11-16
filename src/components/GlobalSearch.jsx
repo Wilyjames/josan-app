@@ -7,7 +7,6 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
-import { C } from "../styles.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js";
 import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
@@ -16,8 +15,8 @@ import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
 // leurs portes de lecture : les faire descendre depuis App.jsx aurait ajouté
 // deux lectures à CHAQUE rendu de l'application pour un écran qu'on ouvre
 // trois fois par jour.
-import { aktenRepository, AKTEN_QK } from "../modules/projekte/repository.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../lib/dokument/ablage.js";
+import { aktenRepository, AKTEN_QK } from "../modules/projekte/repository.js"; import { dialogA11y } from "../lib/dialogFokus.js";
+import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js";   // K3-SCHALTER-D2 : têtes sous tables
 
 const norm = (s) => String(s || "").toLowerCase();
 
@@ -27,17 +26,17 @@ const norm = (s) => String(s || "").toLowerCase();
 // `entscheidungen` (la file du profil) entrent dans la loupe ; `onFragen`
 // passe la phrase à Josan quand rien ne répond.
 export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin = null, allow = [], onNavigate, onClose,
-  schirme = null, entscheidungen = null, onFragen = null,
+  schirme = null, entscheidungen = null, onFragen = null, papierkorbLesbar = true, drole = null, mitarbeiterId = null,   /* T43 12.11 : profil actif et fiche du compte, pour filtrer les Anträge comme l'écran (AUS suche:antraege_recht = rien ne change) */   // 050-F8 × P100-10 : sans droit de lire le Papierkorb, « Papierkorb » ne mène pas à Personal
   // Lot N4 : les favoris et les récents de l'appareil, montrés avant la
   // première lettre ; `onOrt(pfad)` relit l'adresse dans la coque.
   favoriten = null, zuletzt = null, onOrt = null }) {
   const material = useMaterial();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 }); // navigation clavier ↑/↓ + Enter (dérivée par requête)
-  const inputRef = useRef();
+  const inputRef = useRef(); const gewaehltRef = useRef(false); const einmal = (los) => { if (gewaehltRef.current) return; gewaehltRef.current = true; los(); setTimeout(() => onClose && onClose(), 350); }; const zumOrt = (ev) => { const pfad = ev.currentTarget.dataset.pfad; einmal(() => onOrt(pfad)); };   // P030-5 : on ne choisit qu'UNE fois, et la loupe reste ~350 ms sous le doigt — le 2e tap d'un double tap ne tombe plus sur le bouton du dessous
   useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
   useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose && onClose(); };
+    const onKey = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose && onClose(); };   // REV-COMPONENTS 4 : Échap déjà pris par une question au-dessus
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
@@ -58,19 +57,19 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   // la loupe écrirait « Nichts gefunden. » sur une lecture qui n'a pas eu lieu
   // (n°450, « un inconnu montré comme un fait »).
   const aktenQ = useQuery({ queryKey: AKTEN_QK, queryFn: () => aktenRepository.lesen() });
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  const dokQ = useQuery(dokumenteListeAbfrage());
   const akten = aktenQ.data === undefined ? null : aktenQ.data;
   const dokumente = dokQ.data === undefined ? null : dokQ.data;
   const results = useMemo(
-    () => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, uebersetze: tt }),
-    [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente, schirme, entscheidungen],
+    () => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId, uebersetze: tt }),
+    [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente, schirme, entscheidungen, papierkorbLesbar, drole, mitarbeiterId],
   );
 
   // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).
   const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
-  const fragen = () => { onFragen && onFragen(q.trim()); onClose && onClose(); };
-  const waehle = (r) => { if (!r || !r.view) return; onNavigate && onNavigate(r.view, r.ziel); onClose && onClose(); };
+  const fragen = () => einmal(() => onFragen && onFragen(q.trim()));
+  const waehle = (r) => { if (!r || !r.view) return; einmal(() => onNavigate && onNavigate(r.view, r.ziel)); };
   const tastatur = (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => Math.min(i + 1, results.length - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setAktiv((i) => Math.max(i - 1, 0)); }
@@ -92,11 +91,11 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
           (`agenten-bauD-app-zusage-kachel-feld`), et les déplacer dans la
           feuille aveuglerait la garde qui prouve qu'un texte coupé se
           laisse lire. */}
-      <div className="modal suche-modal" data-anker="schale-suche"
+      <div className="modal suche-modal" {...dialogA11y(tt("Suchen"))} data-anker="schale-suche"
         style={{ maxWidth: 640, width: "94vw", maxHeight: "82vh", overflow: "auto" }}>
-        <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🔎</span>
+        <div className="modal-h"><span className="antrag-ic" style={{ background: "var(--akzent)", color: "var(--akzent-tinte)" }}>🔎</span>
           <b>{tt("Suche in der ganzen App")}</b>
-          <button className="m-x" data-anker="schale-suche-schliessen" onClick={onClose}>{tt("×")}</button></div>
+          <button className="m-x" aria-label={tt("Schließen")} data-anker="schale-suche-schliessen" onClick={onClose}>{tt("×")}</button></div>
         {/* 04.09.2026, règle (3) : le placeholder disparaît à la frappe — il ne peut pas être la seule étiquette. */}
         <input ref={inputRef} className="inp suche-feld" data-anker="schale-suche-feld"
           aria-label={tt("Suche in der ganzen App")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
@@ -122,7 +121,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
               <div className="suche-merk-kopf">{kopf}</div>
               {l.map((e, i) => (
                 <button key={e.pfad} type="button" className="team-pill suche-zeile" data-anker={"schale-suche-" + art + "-" + i}
-                  title={e.titel} onClick={() => { onOrt(e.pfad); onClose && onClose(); }}>
+                  title={e.titel} data-pfad={e.pfad} onClick={zumOrt}>
                   <span className="suche-ic" aria-hidden="true">{ic}</span>
                   <span className="suche-merk-titel">{e.titel}</span>
                   <span className="suche-pfeil" aria-hidden="true">→</span></button>
@@ -142,7 +141,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
               /* S38 (11.09.2026) — une ligne de résultat éteinte laissait
                  croire à une panne. Elle n'en est pas une : ce résultat n'a
                  pas d'écran à lui, il ne sert qu'à situer. */
-              title={r.view ? "" : tt("Dieser Treffer hat keine eigene Ansicht")}
+              title={r.view ? "" : tt("Für dein Profil nicht freigegeben")}   /* P054-2 : `view` ne vaut null que par un refus de droit (lib/globalSuche.js, ersteErlaubte) — l'écran existe, il est fermé à ce profil */
               style={{ textAlign: "left", alignItems: "center", cursor: r.view ? "pointer" : "default", opacity: r.view ? 1 : 0.6,
                 }}
               onMouseEnter={() => setAktiv(i)}
@@ -165,7 +164,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
                 <b title={r.titel} style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
                 <em className="fns" title={r.art + (r.sub ? " · " + r.sub : "")} style={{ fontStyle: "normal", display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
               </span>
-              {r.view && <span className="suche-pfeil" aria-hidden="true">→</span>}
+              {r.view ? <span className="suche-pfeil" aria-hidden="true">→</span> : <span className="fns suche-gesperrt">{tt("Für dein Profil nicht freigegeben")}</span>}{/* P054-1 : au doigt, le motif se LIT — un title ne s'affiche pas au toucher */}
             </button>
           ))}
         </div>

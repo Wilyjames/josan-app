@@ -1,0 +1,48 @@
+{
+ "mutant": true,
+ "tailles": {
+  "390": {
+   "kw0": 46,
+   "fehler": [
+    "Nächste Woche introuvable",
+    "Vorherige Woche introuvable"
+   ],
+   "namen": [
+    "Vorherige Woche",
+    "Nächste Woche"
+   ],
+   "groesse": [
+    [
+     44,
+     44
+    ],
+    [
+     44,
+     44
+    ]
+   ]
+  },
+  "1440": {
+   "kw0": 46,
+   "fehler": [
+    "Nächste Woche introuvable",
+    "Vorherige Woche introuvable"
+   ],
+   "namen": [
+    "Vorherige Woche",
+    "Nächste Woche"
+   ],
+   "groesse": [
+    [
+     44,
+     44
+    ],
+    [
+     44,
+     44
+    ]
+   ]
+  }
+ },
+ "rot": 4
+}

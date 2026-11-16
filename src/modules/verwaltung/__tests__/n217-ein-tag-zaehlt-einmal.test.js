@@ -21,7 +21,7 @@
 //  compte plus nulle part. Les deux sens sont gelés ici.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
+// F22b : `koerperAb` n'était jamais lu (TRAIN 3 : la borne d une fenetre se derive)
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verwaltungRepository } from "../repository.js";
@@ -163,13 +163,12 @@ describe("n217 · KETTE — approbation → compte → solde, aller et retour", 
   });
 
   it("l'ÉCRAN parle quand zéro jour s'ajoute — le silence était le défaut", () => {
-    const src = readFileSync("src/legacy/App.jsx", "utf8")
+    // 27.10.2026 · R3.2 : la suite d'un accord vit dans modules/abwesenheit/wirkung.js.
+    const src = readFileSync("src/modules/abwesenheit/wirkung.js", "utf8")
       .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-    const i = src.indexOf("urlaubVerbuchen({maId:m.id");
+    const i = src.indexOf("urlaubVerbuchen({ maId: m.id");
     expect(i, "la porte d'approbation existe").toBeGreaterThan(0);
-    // La chaine .then/.catch porte les claims APRES l objet d arguments :
-    // la fenetre court jusqu a la fermeture du gestionnaire.
-    const bloc = src.slice(i, src.indexOf("};", i) + 2);
+    const bloc = src.slice(i, src.indexOf("return { ok: true", i));
     expect(bloc, "le cas zéro-jour est distingué").toMatch(/schonGedeckt/);
     expect(bloc, "et il se dit à l'écran, dans la langue du profil")
       .toMatch(/Tage schon durch anderen Urlaub gezählt — 0 abgezogen/);

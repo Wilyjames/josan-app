@@ -685,9 +685,14 @@ describe("⑨ la barre mobile et la place qu'elle prend", () => {
   });
 
   it("le contenu lui fait place : la dernière ligne ne vit pas SOUS la barre", () => {
+    // 29.10.2026, EXT-24 (643bf9475, propriétaire « pas de tampon ») : la place
+    // n'est plus portée deux fois. `.content` descend à 0 ; le seul porteur est
+    // `.mobbar-platz`, qui vaut la barre plus la zone sûre du bas.
     const m = R.rechnen([racine("hell"), el("main", ["main"]), el("div", ["content"])], { breite: 375 });
-    const p = String(R.wert(m, "padding-bottom"));
-    expect(p, "la place vient du jeton de la barre").toContain("--mobbar-raum");
+    expect(String(R.wert(m, "padding-bottom")), "le contenu ne double pas la réserve").toBe("0");
+    const pl = R.rechnen([racine("hell"), el("div", ["shell"]), el("div", ["mobbar-platz"])], { breite: 375 });
+    const p = String(R.wert(pl, "height"));
+    expect(p, "la place vaut la barre").toContain("64px");
     expect(p, "et la zone sûre du bas y est").toContain("--sicher-unten");
   });
 
@@ -864,8 +869,8 @@ describe("⑫ les ancres de la coque (clause 232)", () => {
     expect((LUPE_JSX.match(/textOverflow: "ellipsis"/g) || []).length).toBe(2);
     expect(LUPE_JSX).toContain("<b title={r.titel}");
     expect(LUPE_JSX).toContain('title={r.art + (r.sub ? " · " + r.sub : "")}');
-    expect(LUPE_JSX, "le refus d'un résultat sans écran dit toujours pourquoi")
-      .toContain('tt("Dieser Treffer hat keine eigene Ansicht")');
+    expect(LUPE_JSX, "le refus d'un résultat sans écran dit toujours pourquoi (P054-2 : le motif juste, un refus de droit)")
+      .toContain('tt("Für dein Profil nicht freigegeben")');
   });
 
   it("l'ancre d'un groupe se tire de son NOM, jamais de son rang", () => {

@@ -76,10 +76,12 @@ import { clean } from "../../lib/format.js";
 // lecture que la maison a tranchée au n°252 — trancher un ISO rend le jour
 // UTC, « entre 00:00 et 02:00 UTC est encore la veille ».
 import { isoDay } from "../../lib/dates.js";
-import { verlaufAkteur } from "../../lib/verlauf.js";
+import { verlaufAkteur } from "../../lib/verlauf.js"; import { schalterAn } from "../../data/backendFlag.js"; import { nurDiePerson } from "./logic.js";   // AUDIT2-1113 A2-gestes-04 / -14
+import { istProfil, DROLE_LABEL } from "../../lib/roles.js";
 import {
   TODO_STATUS, massgeblicheFrist, aufgabePoseur, istUeberfaellig,
   darfAufgabeMelden, darfAufgabePruefen,
+  AUFGABE_ENDZUSTAENDE, AUFGABE_WIEDEROEFFNEN_ZIELE, darfAufgabeWiederoeffnen,
 } from "../koordination/logic.js";
 
 const text = (v) => clean(v == null ? "" : String(v));
@@ -120,6 +122,9 @@ export const REF_TABELLEN = Object.freeze({
   stellungnahmen: Object.freeze({ label: "Stellungnahme", ziel: "notation", anker: null, traegtDateien: false }),
   // La file unique de D1. Son écran n'a pas encore d'ancre au registre.
   entscheidungen: Object.freeze({ label: "Entscheidung", ziel: "todosall", anker: null, traegtDateien: false }),
+  // 07.11.2026 · T2-n (v22) : l'Aufgabe attribuée dans Team. `refId` = l'id du
+  // message ; « im Chat zeigen » ouvre l'onglet Team. Pas d'ancre au registre.
+  team_nachrichten: Object.freeze({ label: "Team-Nachricht", ziel: "showroom", anker: null, traegtDateien: false }),
 });
 
 /** Ce que la maison sait de cette table — ou `null`. JAMAIS un objet vide :
@@ -245,10 +250,22 @@ export function poseurIstTraeger(t) {
  *  fonction reste pure et rejouable au banc. */
 export function aufgabeStatusFehler(t, {
   status, rolle = "", wer = "", nachbesserung = "",
-  blockGrund = undefined, nachweis = undefined, todos = null } = {}) {
+  blockGrund = undefined, nachweis = undefined, todos = null, grund = "", konto = "" } = {}) {
   if (!TODO_STATUS.includes(status)) return "Unbekannter Status";
   if (!t) return "Aufgabe nicht gefunden";
   const r = text(rolle);
+
+  // — 27.10.2026 · R3.3, INHABER-ENTSCHEID : geprüft, storniert, verworfen
+  //   sont des ÉTATS FINAUX. On n'en sort que par le Wiederöffnen : vers un
+  //   état ouvert, avec motif, par GF ou Administrator (sonder.koordination_ueber).
+  if (AUFGABE_ENDZUSTAENDE.includes(t.status) && status !== t.status) {
+    if (!darfAufgabeWiederoeffnen(r))
+      return "Abgeschlossene Aufgabe — wieder öffnen nur durch Geschäftsführung oder Administrator";
+    if (!AUFGABE_WIEDEROEFFNEN_ZIELE.includes(status))
+      return "Eine abgeschlossene Aufgabe wird nur wieder geöffnet";
+    if (!text(grund)) return "Ohne Grund wird keine abgeschlossene Aufgabe wieder geöffnet";
+    return null;
+  }
 
   // — le blocage dit pourquoi —
   if (status === "blockiert") {
@@ -261,7 +278,7 @@ export function aufgabeStatusFehler(t, {
     if (status === "erledigt" && !darfAufgabeMelden(t, r))
       return "Nur die zuständige Abteilung kann diese Aufgabe melden";
     if ((status === "geprueft" || status === "unzureichend") && !darfAufgabePruefen(t, r))
-      return "Nur wer die Aufgabe gegeben hat, kann sie prüfen";
+      return "Nur wer die Aufgabe gegeben hat, kann sie prüfen"; if (status === "erledigt" && text(konto) && nurDiePerson(t) && text(konto) !== text(t.besitzerId) && !darfAufgabePruefen(t, r)) return "Nur die genannte Person meldet diese Aufgabe"; if (FREMDE_ABTEILUNG_STATUS.includes(status) && fremdeAbteilungGesperrt(t, r)) return "Nur die zuständige Abteilung (oder wer die Aufgabe gegeben hat) ändert ihren Stand";   // AUDIT2-1113 A2-gestes-14 et -04 (interrupteurs AUS) : docs/schalter/todo-team-person-allein.md, todo-fremde-abteilung-sperre.md
   }
 
   // — L'EXÉCUTANT NE SIGNE PAS SA PROPRE ENDABNAHME. Sans argument : la
@@ -348,25 +365,59 @@ export function erinnerungsFaellige(todos, now = new Date()) {
   });
 }
 
+// ------------------------------------------------------------
+//  T11 · 24.10.2026 — L'ADRESSE SE VALIDE À L'ÉMISSION.
+//
+//  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md, § ②) : trois cloches de
+//  production portent une adresse `dispo:<drole>` qui n'a jamais existé —
+//  `dispo:ln`, alors que le profil réel de la matrice est `lnb`. Cette ligne
+//  était le chemin nommé par la mesure : l'adresse se fabriquait depuis
+//  `t.besitzerRolle`, un champ STOCKÉ, sans jamais le revalider contre
+//  `DISPO_ALLOW` au moment d'émettre. Un profil renommé ou retiré après coup
+//  y restait figé pour toujours, et la cloche partait « livrée à personne » —
+//  le pire cas, parce que tout paraît fonctionner.
+//
+//  CE N'EST PAS DEVINER UN DESTINATAIRE. La maison interdit de corriger une
+//  adresse en inventant qui elle visait (`pruefeEmpfaenger`). Ici on
+//  n'invente rien : le porteur de la tâche est déjà écrit à côté
+//  (`besitzerId`), et c'est LUI qu'on prévient quand son Abteilung n'existe
+//  pas. Le repli est le chemin que la maison emploie déjà pour une tâche
+//  confiée à une personne plutôt qu'à un métier.
+//
+//  ET SI NI L'UN NI L'AUTRE N'EST ADRESSABLE, la tâche ne sonne plus du tout.
+//  Une cloche qui n'atteint personne est pire qu'une cloche absente : elle
+//  gonfle un compteur, se range dans une liste que personne ne vide, et fait
+//  croire que quelqu'un a été prévenu. Le silence, lui, se NOMME —
+//  `console.warn`, comme `pruefeEmpfaenger` à l'autre bout.
+// ------------------------------------------------------------
+export function erinnerungsAdresse(t) {
+  const rolle = text(t && t.besitzerRolle);
+  if (rolle && istProfil(rolle)) return "dispo:" + rolle;
+  const id = text(t && t.besitzerId);
+  if (id) return "konto:" + id;
+  if (rolle) console.warn(`[aufgabe] Rolle „${rolle}" ist kein Profil und die Aufgabe hat keinen Besitzer — keine Erinnerung`, t && t.id);
+  return null;
+}
+
 /** Les rappels à envoyer — un par tâche, adressé au SEUL porteur.
  *  Le contenu ne bouge pas dans la journée : deux ouvertures de l'app
  *  rendent donc un seul rappel (`meldungUnveraendert`). */
 export function aufgabenErinnerungen(todos, now = new Date()) {
   const heute = isoDay(now instanceof Date ? now : new Date(now));
-  return erinnerungsFaellige(todos, now).map((t) => {
+  return erinnerungsFaellige(todos, now).filter((t) => erinnerungsAdresse(t)).map((t) => {
     const frist = massgeblicheFrist(t);
     const fristTag = isoDay(new Date(frist));
     const spaet = fristTag < heute;
     return {
       id: erinnerungsId(t.id),
       art: "dispo",
-      an: t.besitzerRolle ? "dispo:" + t.besitzerRolle : "konto:" + t.besitzerId,
+      an: erinnerungsAdresse(t),
       typ: "aufgabe_erinnerung",
       prioritaet: spaet ? "warn" : "info",
       // Le TEXTE porte le jour : c'est lui qui change quand le jour change,
       // et c'est ce qui fait qu'un rappel de la veille ne repart pas muet.
       text: spaet
-        ? `Aufgabe überfällig seit ${fristTag}: ${text(t.titel)}`
+        ? `Aufgabe überfällig seit ${fristTag.split("-").reverse().join(".")}: ${text(t.titel)}`
         : `Aufgabe heute fällig: ${text(t.titel)}`,
       ziel: { view: "todos" },
       aufgabeId: t.id,
@@ -427,9 +478,26 @@ export const BEFEHLE = Object.freeze([
   Object.freeze({ id: "pruefen", label: "Prüfen", anker: "aufgabe-panel-pruefen", braucht: null, status: "geprueft" }),
 ]);
 
+// 27.10.2026 · R3.3, Inhaber-Entscheid — la SEULE commande d'une tâche close
+// (geprüft, storniert, verworfen) : la rouvrir, avec motif, réservée à la GF
+// et à l'Administrator (`darfAufgabeWiederoeffnen`). Hors de `BEFEHLE` : ce
+// n'est pas un pas du cycle, c'est la sortie d'un état final.
+export const WIEDEROEFFNEN_BEFEHL = Object.freeze({ id: "wiederoeffnen",
+  label: "Wieder öffnen", anker: "aufgabe-panel-wiederoeffnen", braucht: "grund", status: "offen" });
+
+/** Les commandes que le panneau offre pour CETTE tâche et CE profil : le cycle
+ *  tant qu'elle est ouverte ; close, seulement le Wiederöffnen, et seulement
+ *  pour qui en a le droit. */
+export function befehleFuer(t, rolle) {
+  if (t && AUFGABE_ENDZUSTAENDE.includes(t.status))
+    return darfAufgabeWiederoeffnen(text(rolle)) ? [WIEDEROEFFNEN_BEFEHL] : []; if (fremdeAbteilungGesperrt(t, text(rolle))) return BEFEHLE.filter((b) => b.id === "zuweisen");   // AUDIT2-1113 A2-gestes-04 (interrupteur AUS) : une autre Abteilung ne voit que « Zuweisen » (D1 du 11.11)
+  return BEFEHLE;
+}
+
 /** Ce que la commande enverra à la porte, avec ce que l'écran a saisi. */
 export function befehlsNutzlast(befehl, eingabe) {
   const b = befehl || {};
+  if (b.braucht === "grund") return { grund: text(eingabe) };
   if (b.braucht === "blockGrund") return { blockGrund: text(eingabe) };
   if (b.braucht === "nachbesserung") return { nachbesserung: text(eingabe) };
   if (b.braucht === "nachweis") return { nachweis: text(eingabe) };
@@ -488,7 +556,7 @@ export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = n
   const verant = alsText(wahl.verantwortlich);
   return (todos || []).filter((t) => {
     if (!t) return false;
-    if (wahl.meine && !((rolle && t.besitzerRolle === rolle) || (id && t.besitzerId === id)))
+    if (wahl.meine && !((rolle && t.besitzerRolle === rolle && !nurDiePerson(t)) || (id && t.besitzerId === id)))   // AUDIT2-1113 A2-gestes-14 (AUS)
       return false;
     // BUGS-947 S193-2 — ce filtre comparait l'horodatage de l'echeance a
     // l'instant present. Une echeance nee d'un champ date dort en minuit UTC,
@@ -502,12 +570,56 @@ export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = n
     if (wahl.zu_pruefen && t.status !== "erledigt") return false;
     if (bau && !text(t.baustelle).toLowerCase().includes(bau)) return false;
     if (verant && !(text(t.besitzerName).toLowerCase().includes(verant)
-      || text(t.besitzerRolle).toLowerCase().includes(verant))) return false;
+      || text(t.besitzerRolle).toLowerCase().includes(verant) || text(DROLE_LABEL[t.besitzerRolle]).toLowerCase().includes(verant))) return false;
     if (suche) {
       const heu = [t.titel, t.beschreibung, t.baustelle, t.besitzerName, t.sid,
-        t.blockGrund, t.nachweis].map((v) => text(v).toLowerCase()).join(" ");
+        t.blockGrund, t.nachweis, DROLE_LABEL[t.besitzerRolle]].map((v) => text(v).toLowerCase()).join(" ");
       if (!heu.includes(suche)) return false;
     }
     return true;
   });
+}
+
+// ------------------------------------------------------------
+//  MOD-TODO 1 (11.11.2026) — « ZUWEISEN » DU PANNEAU ÉTAIT TOUJOURS REFUSÉ.
+//
+//  Le panneau envoyait à `todoSpeichern` un patch SANS titre
+//  (`{ id, besitzerRolle, quelle, gesetztVon, status }`). La porte juge tout
+//  ce qu'elle reçoit par `todoFehler`, dont la première règle est « Titel ist
+//  Pflicht » : chaque attribution depuis le panneau finissait en toast rouge,
+//  pour tous les profils. Et un patch qui n'aurait porté que le titre aurait
+//  EFFACÉ la description (`beschreibung: clean(t.beschreibung) || null`).
+//
+//  Ce que le geste envoie est donc bâti ICI, une fois, et le banc le joue par
+//  la vraie porte : le titre et la description de la tâche voyagent avec
+//  l'attribution. Et quand l'Abteilung CHANGE, la personne nommée de
+//  l'ancienne ne reste pas porteuse d'une tâche qui n'est plus chez elle —
+//  sinon le panneau continuerait d'afficher son nom sous « Verantwortlich »,
+//  et l'attribution ne se verrait nulle part.
+// ------------------------------------------------------------
+export function zuweisungsNutzlast(t, rolle, profil = "") {
+  const x = t || {};
+  const ziel = text(rolle);
+  const wechsel = ziel !== text(x.besitzerRolle);
+  return {
+    id: x.id, titel: x.titel, beschreibung: x.beschreibung || null,
+    besitzerRolle: ziel, quelle: "zugewiesen", gesetztVon: text(profil) || null,
+    status: x.status === "offen" ? "zugewiesen" : x.status,
+    ...(wechsel ? { besitzerId: null, besitzerName: null, organisationStatus: null, organisationDeadline: null, ...(["in_arbeit", "blockiert", "unzureichend"].includes(x.status) ? { status: "zugewiesen", blockGrund: null } : {}) } : {}),   // AUDIT2-1113 A2-gestes-09 : la nouvelle Abteilung n'hérite ni de la Frist promise par l'ancienne, ni de son stand
+  };
+}
+
+// AUDIT2-1113 · A2-gestes-04 — UNE AUTRE ABTEILUNG NE CHANGE PAS LE STAND D'UNE TÂCHE QUI N'EST PAS LA SIENNE.
+// La garde de rôle ne couvrait que erledigt / geprueft / unzureichend : « Starten », « Blockieren » ou « Offen »
+// d'un profil étranger passaient, et `todoStatus` effaçait `erledigtAm` d'un travail rendu. Sous l'interrupteur
+// `todo:fremde_abteilung_sperre` (AUS = la prod d'aujourd'hui) : seuls l'Abteilung porteuse, le poseur et
+// `sonder.koordination_ueber` (darfAufgabeMelden / darfAufgabePruefen) le font. Fiche : docs/schalter/todo-fremde-abteilung-sperre.md.
+export const FREMDE_ABTEILUNG_SCHALTER = "todo:fremde_abteilung_sperre";
+const FREMDE_ABTEILUNG_STATUS = ["offen", "zugewiesen", "in_arbeit", "blockiert"];
+export function fremdeAbteilungGesperrt(t, rolle) {
+  const r = text(rolle);
+  if (!t || !r) return false;
+  let an = false; try { an = schalterAn(FREMDE_ABTEILUNG_SCHALTER); } catch { an = false; }
+  if (!an) return false;
+  return !darfAufgabeMelden(t, r) && !darfAufgabePruefen(t, r);
 }

@@ -9,20 +9,31 @@
 //  Le volet Zuordnung n'apparaît que si le legacy fournit kaesten + actions
 //  (câblées au repository partagé state:tankbelegzuordnung).
 // ============================================================
-import { useState } from "react";
+import { useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { kraftstoffSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L3 */ import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { KF_BEREICHE, KF_REITER_LABEL } from "../kfBereiche.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { euro as euroText } from "../../../lib/format.js";   // Q13c (04.11.2026)
 import { sGet } from "../../../lib/storage.js";
 import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js";
 import { useLeitstand, useFahrzeuge, VERBRAUCH_REGELN_QK } from "../hooks.js";
+import KraftstoffPostfach from "./KraftstoffPostfach.jsx";   // BA-05 E-01 : Wortlaut 523 ③
+import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx";   // BA-05 E-03 : Wortlaut 29, le panneau central de la maison
 import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
 import LeitstandBelege from "./LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
-import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
+import LeitstandZuordnung from "./LeitstandZuordnung.jsx"; import LeitstandDoppelbelege from "./LeitstandDoppelbelege.jsx";
+// ORDRE DE L'INHABER (30.10.2026) : « pareil pour le Kraftstoff.. ça doit
+// être bien visible avec un excellent système de navigation ». La file se
+// regarde chantier par chantier, véhicule par véhicule, homme par homme.
+import KraftstoffNavigationsListe from "./KraftstoffNavigationsListe.jsx";
+import { kraftstoffNavigation, kraftstoffZeilen } from "../navigation.js";
+// La tête commune des quatre modules (K1-NAVI) porte l'état : recherche,
+// filtres, regroupement, KW — gardés par module sur cet appareil.
+import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import KraftstoffAusgabeRueckgabe from "./KraftstoffAusgabeRueckgabe.jsx"; import KraftstoffMaEingang from "./KraftstoffMaEingang.jsx"; import { kraftstoffAusgabeRueckgabe, kraftstoffArWorte, KRAFTSTOFF_AR_STAND, kraftstoffMaEingangTitel as maEingangTitel } from "../ausgabeRueckgabe.js"; // K1-AUSGABE-RUECKGABE (31.10.2026)
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
-import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
-import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
+import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx"; import Wochenprognose from "./Wochenprognose.jsx"; // HOTFIX-FLOTTE K-PROGNOSE : collé, aucune ligne ne bouge
+import { leitstandKopfSatz } from "../leitstandKopf.js"; import KraftstoffDossier from "./KraftstoffDossier.jsx"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (collé)
+import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt, auszahlungenOhneBeleg } from "../logic.js";
 // WORTLAUT 269 — le carburant regarde l'Unterkunft AVANT d'überweisen : les
 // maisons (un lit déjà là ?), les décisions de la Dispo (le contrôle déjà
 // fait ?) et les seuils confirmés par JOSAN. Trois lectures du module
@@ -30,7 +41,7 @@ import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.j
 import { unterkunftRepository, unterkunftEntscheidungRepository,
   unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js"; import KraftstoffEinstellungen from "./KraftstoffEinstellungen.jsx"; import { kraftstoffRepository } from "../repository.js"; // RELECTURE LOT C : collee, aucune ligne ne bouge
 
-export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [] }) {
+export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [], baustellenAdr = null, stammdaten = null, mutiereStammdaten = null }) {
   // 04.09.2026 — le PROFIL descend jusqu'au magasin : les portes de révision
   // (rouvrir un refus, corriger un montant libéré) se gardent sur lui.
   // 05.09.2026 · S71 — et avec lui la SURCHARGE de la maison (tableau
@@ -38,7 +49,12 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   // standard : un droit retiré à l'écran des droits ne changeait rien ici.
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff", rolle: drole, schreibRechte });
   const { fahrzeuge } = useFahrzeuge();
-  const [seg, setSeg] = useState("anfragen"); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
+  const [seg, setSeg] = useState("anfragen"); const suchQuellen = useMemo(() => kraftstoffSuchQuellen({ anfragen: lt.anfragen, fahrzeuge, oeffnen: (zielSeg, k) => zuSchirm("fuel", k, { extra: { seg: zielSeg }, aktuelleView: "fuel" }) }), [lt.anfragen, fahrzeuge]);   // SUCHE-MODULE L3
+  // L'état de la navigation — recherche, filtres, regroupement, KW — vit
+  // dans le hook commun, qui le garde par module (`app:modulnav:kraftstoff`).
+  // Le regroupement par défaut est le CHANTIER : c'est le mot de l'ordre
+  // (« Baustelle par Baustelle »). La KW part sur la semaine en cours.
+  const modulNav = useModulNavigation("kraftstoff", { standard: { gruppe: "baustelle", kw: "heute" } }); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
   const qUk = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const qUkE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
     queryFn: () => unterkunftEntscheidungRepository.liste() });
@@ -52,7 +68,20 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
     regeln: qUkR.isSuccess ? qUkR.data : null,
   };
 
-  const kannZuordnen = !!(onZuordnen && onAufheben);
+  // LES LIGNES DE LA NAVIGATION SE GARDENT. Mesuré sur 2 000 demandes : les
+  // fabriquer coûte 33 ms des 40 ms d'une passe complète, et elles ne
+  // dépendent QUE des demandes et des véhicules — ni de l'axe, ni de la
+  // recherche à venir. Sans cette garde, chaque lettre tapée dans la barre de
+  // `ModulNavigation` les referait pour rien.
+  //
+  // `null` pendant le chargement : `useLeitstand` rend `anfragen: []` tant que
+  // la lecture n'a pas abouti, et « Keine Kraftstoff-Anfragen » sur un dépôt
+  // non lu est un mensonge tranquille — zéro veut dire « j'ai regardé »
+  // (clause 305).
+  const navZeilen = useMemo(() => (lt.laedt ? undefined : kraftstoffZeilen(lt.anfragen, { fahrzeuge })),
+    [lt.laedt, lt.anfragen, fahrzeuge]);
+
+  const kannZuordnen = !!(onZuordnen && onAufheben); /* K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe (Geld/Karte) ↔ Rückgabe (Beleg/Geld zurück), je Baustelle und KW ; ein NEUER Reiter, nichts entfernt. */ const ar = useMemo(() => (lt.laedt ? null : kraftstoffAusgabeRueckgabe(lt.anfragen, { fahrzeuge })), [lt.laedt, lt.anfragen, fahrzeuge]);
   // Bloc 17 : le cas « non exécutée » lit le constat de la Durchführung.
   const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => sGet(DURCH_KEY, {}) });
   const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {
@@ -61,51 +90,72 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
     return !!(rec && rec.status === "nicht_durchgefuehrt");
   };
   // Wortlaut 23.07 (8) : cas de remboursement détectés + offene
-  const rueckOffen = rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }).length
+  const rueckFaelle = rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht });   // BA-05 E-01 : lu une fois, pour le compteur et le Postfach
+  const rueckOffen = rueckFaelle.length
     + (lt.rueckzahlungen || []).filter((r) => r.status === "offen").length;
   const offen = lt.anfragen.filter((a) => a.status === "eingereicht").length;
   const zuPruefen = lt.anfragen.filter((a) => a.beleg && a.beleg.status === "eingereicht").length;
   const fehlt = lt.anfragen.filter((a) => a.beleg && a.beleg.status === "fehlt").length;
   // Badge Zuordnung : Tankbelege qui attendent une décision (offen ou auto-Vorschlag).
-  const offeneZuordnung = kannZuordnen
+  const zuordnungListe = kannZuordnen
     ? tankbelegeLeitstand({ anfragen: lt.anfragen, zuordnung: zuordnung || {}, kaesten: kaesten || [] })
-        .filter((t) => t.status === "offen" || t.status === "auto").length
-    : 0;
+    : null;   // BA-05 E-01 : sans le droit de Zuordnung, le Postfach dit « nicht geladen »
+  const offeneZuordnung = zuordnungListe ? zuordnungListe.filter((t) => t.status === "offen" || t.status === "auto").length : 0;
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt" data-kf-zentrale="ja" data-kf-gruppe={bereichVonSeg(KF_BEREICHE, seg, "eingang")}><ModulKopf anker="kraftstoff" ueber={tt("Kraftstoff")} titel="Kraftstoff" satz={leitstandKopfSatz({ offen, belege: zuPruefen + fehlt, zuordnung: offeneZuordnung, rueck: rueckOffen }, tt)} kennzahl={{ wert: offen + zuPruefen + fehlt + offeneZuordnung + rueckOffen, label: "offen" }} aktionen={[offen > 0 && { text: `${offen} ${tt(offen === 1 ? "Anfrage prüfen" : "Anfragen prüfen")} →`, onClick: () => setSeg("anfragen"), anker: "kraftstoff.kopf-anfragen" }, (zuPruefen + fehlt) > 0 && { text: tt("Belege prüfen"), art: "ghost", onClick: () => setSeg("belege"), anker: "kraftstoff.kopf-belege" }, rueckOffen > 0 && { text: tt("Rückzahlungen"), art: "ghost", onClick: () => setSeg("rueck"), anker: "kraftstoff.kopf-rueck" }]} /><ModulBereiche anker="kraftstoff" bereiche={KF_BEREICHE} aktiv={bereichVonSeg(KF_BEREICHE, seg, "eingang")} zahlen={{ eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }} da={(x) => x !== "zuordnung" || kannZuordnen} onWahl={setSeg} reiterLabel={KF_REITER_LABEL} /><SucheKopf modulId="kraftstoff" quellen={suchQuellen} views={["fuel"]} view="fuel" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Kraftstoff durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle, Kennzeichen oder Status suchen")} kurz={tt("Kraftstoff durchsuchen")} />
       {/* n°110 : LE GROS WARNUNG du Tankbeleg-Managers — argent versé,
           Beleg inexistant. Il crie aussi chez le Mitarbeiter. */}
       {(() => {
         const ohneBeleg = lt.anfragen.filter((a) => belegFehlt(a));
-        if (!ohneBeleg.length) return null;
-        return (
-          <div className="warn-gross" role="alert">
-            🚨 {ohneBeleg.length} {tt("Tankbeleg(e) FEHLEN — Geld ist ausgezahlt:")} {" "}
-            {ohneBeleg.slice(0, 4).map((a) => a.name || a.maName || "?").join(", ")}
-            {ohneBeleg.length > 4 ? " …" : ""}
+        // Q13c (04.11.2026, décision du propriétaire) : « chaque virement doit avoir son Tankbeleg ».
+        // Les versements dont la RELANCE ne court plus (Belegverlust enregistré, Rückforderung offen)
+        // restent des versements sans Beleg : ils se disent ici, à part, avec leur somme.
+        const ob = auszahlungenOhneBeleg(lt.anfragen) || { ohneMahnung: [] };
+        const ruhend = ob.ohneMahnung;
+        if (!ohneBeleg.length && !ruhend.length) return null;
+        // AUD-D11-304 (04.11.2026) : « 3 Tankbeleg-Plural-e FEHLEN » avec le même nom deux fois —
+        // une personne par nom, avec son nombre, et le singulier pour UN.
+        const jePerson = new Map();
+        for (const a of ohneBeleg) { const n = a.name || a.maName || "?"; jePerson.set(n, (jePerson.get(n) || 0) + 1); }
+        const personen = [...jePerson.entries()].map(([n, k]) => (k > 1 ? `${n} (${k})` : n));
+        const ruhendSumme = ruhend.reduce((sum, a) => sum + Math.round(((a.transaktion && a.transaktion.betrag != null ? +a.transaktion.betrag : +a.betragFreigegeben) || 0) * 100), 0) / 100;
+        const ruhendZeile = ruhend.length > 0 && (
+          <div className="warn-gross" role="alert" data-anker="kraftstoff.auszahlung-ohne-beleg-ruhend">
+            <LinienIcon name="alert" size={16} className="warn-ic" /> {ruhend.length} {tt(ruhend.length === 1 ? "Auszahlung ohne Tankbeleg (Belegverlust erfasst oder Rückforderung offen) — gilt nicht als erledigt:" : "Auszahlungen ohne Tankbeleg (Belegverlust erfasst oder Rückforderung offen) — gelten nicht als erledigt:")} {euroText(ruhendSumme)}
             <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("belege")}>→ {tt("Belege & Konten")}</button>
           </div>);
+        if (!ohneBeleg.length) return ruhendZeile;
+        return (<>
+          <div className="warn-gross" role="alert">
+            <LinienIcon name="alert" size={16} className="warn-ic" /> {ohneBeleg.length} {tt(ohneBeleg.length === 1 ? "Tankbeleg FEHLT — Tankgeld freigegeben (Auszahlung außerhalb der App):" : "Tankbelege FEHLEN — Tankgeld freigegeben (Auszahlung außerhalb der App):")} {" "}
+            {personen.slice(0, 4).join(", ")}
+            {personen.length > 4 ? " …" : ""}
+            <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("belege")}>→ {tt("Belege & Konten")}</button>
+          </div>{ruhendZeile}</>);
       })()}
       {/* Clause 419 ④ : au-dela du seuil, la Kraftstoff-Leitung le lit ici,
           en tete, sans ouvrir le volet. Rien n est bloque. */}
       <VerbrauchAlarm lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL}
-        onOeffnen={() => setSeg("verbrauch")} />
-      <div className="seg2 wide no-print" role="tablist">
-        <button className={seg === "anfragen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
+        onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */} {ar && <KraftstoffMaEingang eintraege={ar.maAnfragen} titel={maEingangTitel(ar.maAnfragen)} leer="Keine neue Kraftstoff-Anfrage und kein neuer Beleg von Mitarbeitern." />}
+      <div className="seg2 wide no-print kf-reiter" role="tablist"> <button className={seg === "postfach" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-postfach" aria-selected={seg === "postfach"} onClick={() => setSeg("postfach")}>📥 {tt("Postfach")}</button> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-ausgabe-rueckgabe" aria-selected={seg === "ar"} onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>
+        <button className={seg === "anfragen" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>
-        <button className={seg === "belege" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-belege" aria-selected={seg === "belege"}
+        <button className={seg === "belege" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-belege" aria-selected={seg === "belege"}
           onClick={() => setSeg("belege")}>🧾 {tt("Belege & Konten")}{(zuPruefen + fehlt) > 0 && <i className="seg-badge">{zuPruefen + fehlt}</i>}</button>
         {kannZuordnen &&
-          <button className={seg === "zuordnung" ? "on" : ""} role="tab" aria-selected={seg === "zuordnung"}
+          <button className={seg === "zuordnung" ? "on" : ""} data-gruppe="belege" role="tab" aria-selected={seg === "zuordnung"}
             onClick={() => setSeg("zuordnung")}>🛠 {tt("Zuordnung")}{offeneZuordnung > 0 && <i className="seg-badge">{offeneZuordnung}</i>}</button>}
-        <button className={seg === "rueck" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-rueck" aria-selected={seg === "rueck"}
+        <button className={seg === "rueck" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-rueck" aria-selected={seg === "rueck"}
           onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>
-        <button className={seg === "verbrauch" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-verbrauch"
+        <button className={seg === "verbrauch" ? "on" : ""} data-gruppe="analyse" role="tab" data-anker="kraftstoff.reiter-verbrauch"
           aria-selected={seg === "verbrauch"} onClick={() => setSeg("verbrauch")}>📈 {tt("Verbrauch")}</button>
-        <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
-          onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button><button className={seg === "einstellungen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-einstellungen" aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>⚙ {tt("Einstellungen")}</button>
+        <button className={seg === "navigation" ? "on" : ""} data-gruppe="analyse" role="tab" data-anker="kraftstoff.reiter-navigation"
+          aria-selected={seg === "navigation"} onClick={() => setSeg("navigation")}>🧭 {tt("Navigation")}</button>
+        <button className={seg === "bericht" ? "on" : ""} data-gruppe="analyse" role="tab" aria-selected={seg === "bericht"}
+          onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button><button className={seg === "einstellungen" ? "on" : ""} data-gruppe="einstellungen" role="tab" data-anker="kraftstoff.reiter-einstellungen" aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>⚙ {tt("Einstellungen")}</button>
       </div>
+      {seg === "postfach" && <KraftstoffPostfach anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={rueckFaelle} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
         schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} schwelleProzent={qRegeln.data ? qRegeln.data.schwelleProzent : null} schwelleBereit={qRegeln.isSuccess} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
@@ -118,9 +168,18 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       {seg === "zuordnung" && kannZuordnen &&
         <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}
-      {seg === "verbrauch" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
-        preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} onEinstellungenOeffnen={() => setSeg("einstellungen")} />}
-      {seg === "bericht" && <LeitstandBericht lt={lt} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
+      {seg === "verbrauch" && <Wochenprognose lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "verbrauch" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
+        preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} onEinstellungenOeffnen={() => setSeg("einstellungen")} />}{seg === "verbrauch" && <KraftstoffDossier lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />/* M2.reste-non-fait : Wortlaut 523 ①, AUS kraftstoff:wochen_archiv */}
+      {/* La recherche, les chips et le sélecteur ◀ KW nn ▶ viendront de
+          `ModulNavigation` (K1-NAVI, `feat/modul-navigation`) : cet écran
+          garde leur place libre plutôt que d'en bâtir une seconde — les
+          quatre modules de l'ordre doivent se tenir d'un seul geste. */}
+      {/* `buch` : das zentrale Adressbuch der Baustellen (K1-UNTERKUNFT-ADRESSEN).
+          Nach Baustelle gruppiert steht die Adresse am Gruppenkopf — ohne sie
+          ist „165,8 km" nicht zu beurteilen. Gelesen, nie hier geschrieben. */}
+      {seg === "navigation" && <KraftstoffNavigationsListe nav={modulNav} buch={baustellenAdr}
+        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === "ar" && (ar ? <KraftstoffAusgabeRueckgabe ar={ar} worteVon={kraftstoffArWorte} status={KRAFTSTOFF_AR_STAND} /> : <div className="empty" role="status">{tt("Wird geladen …")}</div>)}
+      {seg === "bericht" && <LeitstandBericht lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}{seg === "einstellungen" && stammdaten && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}
     </div>
   );
 }

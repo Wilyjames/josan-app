@@ -1,7 +1,7 @@
 // ============================================================
 //  W3 · LE CONFORT DE LA LISTE DES NOMS — LE NOYAU PUR (clause 241 ③)
 //
-//  LE WORTLAUT (clause 241, Wilfrid, 29.09.2026) : « Quand on choisit le nom
+//  LE WORTLAUT (clause 241, Proprietaire, 29.09.2026) : « Quand on choisit le nom
 //  dans la liste deroulante en tapant le nom ca ne doit plus faire de
 //  fehler.. en ecrivant ca doit proposer le nom correspondant dans la liste
 //  deroulante. »
@@ -102,7 +102,7 @@ export function zusatzVon(eintrag, trenner) {
 //  L'ordre n'est pas un classement de goût : c'est celui de la CERTITUDE.
 //  Ce qui est écrit en entier passe devant ce qui est commencé, qui passe
 //  devant ce qui est reconnaissable, qui passe devant ce qui est contenu.
-//  Wilfrid : « préfixe exact > préfixe de mot > contenu ».
+//  Proprietaire : « préfixe exact > préfixe de mot > contenu ».
 // ------------------------------------------------------------
 export const ART = {
   EXAKT: "exakt",             // le nom entier, écrit entier
@@ -174,7 +174,7 @@ export function treffer(eintrag, text) {
 //
 //  Wortlaut 372 : « les nom des mitarbeiter qui sont proposer doivent etre
 //  ceux qui match avec la fonction voulu..par exemple dans la planification ».
-//  Wortlaut 259, la réponse de Wilfrid à « les autres visibles mais
+//  Wortlaut 259, la réponse de Proprietaire à « les autres visibles mais
 //  marqués ? » : « oui mais les noms ne sont pas encore classé.. ».
 //
 //  LES DEUX PHRASES ENSEMBLE DONNENT UNE SEULE RÈGLE : les qualifiés
@@ -259,7 +259,7 @@ export function aufloesenAus(eintraege, text) {
   if (nam.length > 1) return { mehrdeutig: nam.map(gewaehlt) };
   if (exakt.length > 1) return { mehrdeutig: exakt.map(gewaehlt) };
 
-  // (c) LE CONFORT, et c'est exactement ce que Wilfrid demande : si ce qui
+  // (c) LE CONFORT, et c'est exactement ce que Proprietaire demande : si ce qui
   //     est écrit ne désigne qu'UNE personne, il la désigne. « mül » avec un
   //     seul Müller à la maison, c'est Müller. Avec deux, c'est une question.
   const v = vorschlaegeAus(liste, roh, { max: Infinity });
@@ -271,7 +271,7 @@ export function aufloesenAus(eintraege, text) {
 // ------------------------------------------------------------
 //  21.10.2026 · WORTLAUT 552 — LE NOM POSÉ HORS DE SA FONCTION SE VOIT.
 //
-//  Wilfrid, mot pour mot : « lorsqu on veut planifier et qu on choisi un nom
+//  Proprietaire, mot pour mot : « lorsqu on veut planifier et qu on choisi un nom
 //  qui n est pas zugeordnet a la fonction la couleur du nom doit etre
 //  Violet..pour montrer qu il sagit d un nom qui est planifier dans une
 //  fonction qui ne lui es pas zugeordnet ».
@@ -286,9 +286,32 @@ export function aufloesenAus(eintraege, text) {
 /** L'entrée que la cellule porte déjà, ou `null`. */
 export function eintragDerZelle(eintraege, wert) {
   const t = falten(wert);
-  if (!t) return null;
-  const liste = (Array.isArray(eintraege) ? eintraege : []).filter((e) => e && falten(e.wert) === t);
-  return liste.length === 1 ? liste[0] : null;
+  if (!t || !Array.isArray(eintraege)) return null;
+  return gefalteteWerte(eintraege).get(t) || null;
+}
+
+// 11.11.2026 · Revue M1 — LA LISTE SE PLIE UNE FOIS, PAS UNE FOIS PAR CELLULE.
+// Toutes les cellules d'une fonction reçoivent le MÊME tableau (App.jsx
+// `maEintraegeFuer`) ; chacune le repliait en entier pour y chercher son nom :
+// 1 680 cellules × 300 noms = 504 000 pliages au montage du grand plan
+// (~700 ms mesurées), autant à chaque changement d'identité de la liste. La
+// table « valeur pliée → entrée » se range contre le tableau lui-même
+// (WeakMap : elle part avec lui) ; une valeur portée par DEUX entrées y vaut
+// `null` — la règle d'au-dessus, « la marque se tait ». Un tableau allongé ou
+// raccourci après coup se replie (la longueur est relue à chaque appel).
+const GEFALTET = new WeakMap();
+function gefalteteWerte(eintraege) {
+  const da = GEFALTET.get(eintraege);
+  if (da && da.laenge === eintraege.length) return da.tabelle;
+  const tabelle = new Map();
+  for (const e of eintraege) {
+    if (!e) continue;
+    const k = falten(e.wert);
+    if (!k) continue;
+    tabelle.set(k, tabelle.has(k) ? null : e);
+  }
+  GEFALTET.set(eintraege, { laenge: eintraege.length, tabelle });
+  return tabelle;
 }
 
 /** Le nom posé dans la cellule est-il planifié dans une fonction qui ne lui
@@ -372,10 +395,39 @@ function posen(gew, ctx) {
   };
 }
 
+// AUD-D04-G2-001 (04.11.2026) — LE REFUS SE REJUGE QUAND LA LIGNE CHANGE.
+// Mesuré à l'écran (Wochenplan, EL) : « ⛔ … nicht planbar als SI », puis la
+// Funktion passe à 250 BAE — le motif restait celui de SI et la cellule restait
+// vide (« Name fehlt ») sous un nom affiché. Le refus était MÉMORISÉ. Quand le
+// contexte de la ligne change (fonction, paire), le nom refusé repasse par la
+// MÊME porte (`posen`, donc `ctx.pruefe`) : accepté → il se pose (SETZEN),
+// refusé → le motif est celui de la nouvelle fonction. Sans refus en cours :
+// rien (KEINE). Banc : __tests__/aud-d04-g2-001-refus-neu-bewerten.test.js
+export function refusNeuBewerten(z, abgelehnt, ctx) {
+  if (!z || z.refus !== WIRKUNG.VERWEIGERT || !abgelehnt || !clean(abgelehnt.wert) || clean(z.text) !== clean(abgelehnt.wert)) {
+    return { zustand: z, wirkung: KEINE };
+  }
+  return posen({ wert: abgelehnt.wert, name: abgelehnt.name || abgelehnt.wert, maId: abgelehnt.maId || "" }, ctx);
+}
+
 /** Ce que la perte de focus, Entrée et Tab font tous les trois : résoudre.
  *  Une seule implémentation — trois auraient trois comportements. */
 function abschliessen(z, ctx) {
   const c = ctx || {};
+  // 11.11.2026 · Revue M1 — CE QUE PERSONNE N'A TOUCHÉ N'ÉCRASE PAS UN COLLÈGUE
+  // (Wortlaut 241 ② : « sans qu il y ai collision »). Le champ a le focus,
+  // un autre Disponent enregistre un nom dans la même cellule : le temps réel
+  // change `aktuell`, le texte du champ, lui, ne bouge pas (S01). En sortant
+  // sans avoir rien tapé, ce texte ancien passait pour une saisie — il
+  // réécrivait l'ancien nom, ou RETIRAIT l'homme du collègue quand la cellule
+  // était vide. `gesehen` est ce que le champ a adopté ou émis en dernier
+  // (la `letzteEmission` du composant) : un texte encore égal à ce repère
+  // n'est pas une saisie. Rien ne s'écrit ; le composant adopte le magasin au
+  // blur. Le même repère éteint la seconde pose d'Entrée puis blur avant le
+  // retour de l'écho. Sans repère (appelant ancien), rien ne change.
+  if (c.gesehen != null && clean(z.text) === clean(c.gesehen) && clean(c.gesehen) !== clean(c.aktuell)) {
+    return { zustand: { text: z.text, offen: false, markiert: -1, refus: "", refusGrund: "" }, wirkung: KEINE };
+  }
   const r = aufloesenAus(c.eintraege, z.text);
   if (r.leer) {
     // Vider un champ qui portait quelqu'un est un GESTE, pas un silence.
@@ -385,6 +437,13 @@ function abschliessen(z, ctx) {
       zustand: { text: "", offen: false, markiert: -1, refus: "", refusGrund: "" },
       wirkung: hatte ? { art: WIRKUNG.LEEREN } : KEINE,
     };
+  }
+  // 27.10.2026 · R3.3 — UNVERAENDERT IST KEINE EINGABE. Wer nur durch die
+  // Zelle geht (blur, Tab, Enter ohne Markierung), hat nichts gewaehlt: ein
+  // alter Name (« Ali », nicht mehr im Stamm) wurde sonst per Teiltreffer
+  // still auf eine andere Person (« Alina Schmidt ») umgeschrieben.
+  if (clean(z.text) === clean(c.aktuell)) {
+    return { zustand: { text: z.text, offen: false, markiert: -1, refus: "", refusGrund: "" }, wirkung: KEINE };
   }
   if (r.eindeutig) return posen(r.eindeutig, c);
   if (r.mehrdeutig) {
@@ -546,12 +605,12 @@ export function listenLage({ feld, fenster, hoehe = 280, rand = 8 } = {}) {
   // tiennent pas dans une cellule de tableau sur un téléphone.
   if (fb > 0 && fb < SCHMAL) {
     return { richtung: nachOben ? "oben" : "unten", links: rand, breite: Math.max(0, fb - 2 * rand),
-      oben: nachOben ? Math.max(rand, oben - maxHoehe) : unten, maxHoehe, schmal: true };
+      oben: nachOben ? Math.max(rand, oben - maxHoehe) : unten, maxHoehe, schmal: true, abUnten: nachOben ? Math.max(0, fh - oben) : null };   // P036-F3
   }
   const breiteRoh = Math.max(Number(f.breite) || 0, MIN_BREITE);
   const breite = fb > 0 ? Math.min(breiteRoh, Math.max(0, fb - 2 * rand)) : breiteRoh;
   const linksRoh = Number(f.links) || 0;
   const links = fb > 0 ? Math.max(rand, Math.min(linksRoh, fb - breite - rand)) : linksRoh;
   return { richtung: nachOben ? "oben" : "unten", links, breite,
-    oben: nachOben ? Math.max(rand, oben - maxHoehe) : unten, maxHoehe, schmal: false };
+    oben: nachOben ? Math.max(rand, oben - maxHoehe) : unten, maxHoehe, schmal: false, abUnten: nachOben ? Math.max(0, fh - oben) : null };   // P036-F3
 }

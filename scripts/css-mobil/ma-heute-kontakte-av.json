@@ -1,0 +1,54 @@
+{
+ "mutant": false,
+ "faelle": {
+  "412-hell": {
+   "da": true,
+   "texte": [
+    "FM",
+    "FN"
+   ],
+   "buchst": true,
+   "luecken": [
+    2
+   ],
+   "fehler": []
+  },
+  "412-dunkel": {
+   "da": true,
+   "texte": [
+    "FM",
+    "FN"
+   ],
+   "buchst": true,
+   "luecken": [
+    2
+   ],
+   "fehler": []
+  },
+  "1440-hell": {
+   "da": true,
+   "texte": [
+    "FM",
+    "FN"
+   ],
+   "buchst": true,
+   "luecken": [
+    2
+   ],
+   "fehler": []
+  },
+  "1440-dunkel": {
+   "da": true,
+   "texte": [
+    "FM",
+    "FN"
+   ],
+   "buchst": true,
+   "luecken": [
+    2
+   ],
+   "fehler": []
+  }
+ },
+ "rot": 0
+}

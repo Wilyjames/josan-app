@@ -18,7 +18,7 @@
 //  le jour où la porte s'ouvrira. `statusBekannt()` est cette promesse, et
 //  son banc la tient.
 //
-//  LES TROIS MENSONGES QUE CE FICHIER REFUSE (Wilfrid, update 11) :
+//  LES TROIS MENSONGES QUE CE FICHIER REFUSE (Proprietaire, update 11) :
 //    · « un brouillon jamais envoyé n'est pas `eingereicht` » ;
 //    · « un document envoyé n'est pas `akzeptiert` » — et donc `planX` ne
 //      fabrique plus d'`akzeptiert` : la croix du plan dit « le bureau a vu
@@ -34,16 +34,17 @@
 //  journalières `week.tag|bi|d` restent LUES, sans être écrasées : elles sont
 //  les PIÈCES du dossier, plus son identité.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { clean, isX, slug } from "../../lib/format.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
+import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";   // REV-LN 1111 · P032-4
 import { isSakraFn } from "../../lib/lohn.js";
 import { lnwPerioden, datumDeutsch } from "../../lib/lnw.js";
 // `mapStatus` n'est PAS importé ici, et c'est délibéré : le dossier a sa
 // propre lecture (`dossierStatusVonRec`, plus stricte sur `planX`). Le banc
 // UNIT, lui, importe les deux et prouve que l'ancien lecteur ne bouge pas.
-import { lnKey, LN_AKZEPTIERT_ST } from "./logic.js";
+import { lnKey, LN_AKZEPTIERT_ST, lnRecMitInhalt } from "./logic.js";
 import { boxKey } from "./management.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -72,7 +73,7 @@ export const LN_STATUS_ALT = ["angefordert", "eingereicht", "abgelehnt", "akzept
 /**
  *  Libellé allemand, couleur de la maison, pictogramme, et la PHRASE qui dit
  *  ce que l'état affirme. La phrase n'est pas décorative : c'est elle qui
- *  empêche le contresens que Wilfrid nomme (« envoyé » lu comme « accepté »).
+ *  empêche le contresens que Proprietaire nomme (« envoyé » lu comme « accepté »).
  *  `endgueltig` : l'état ne se quitte plus sans une reprise motivée.
  *  `zaehltAlsErledigt` : le Nachweis n'est plus dû (la bannière se tait).
  */
@@ -189,7 +190,7 @@ export function uebergangErlaubt(von, nach) {
 // ------------------------------------------------------------
 /**
  *  L'état v2 étendu d'un rec, pour le DOSSIER. Trois différences avec
- *  `mapStatus` (logic.js), et chacune répond à une phrase de Wilfrid :
+ *  `mapStatus` (logic.js), et chacune répond à une phrase de Proprietaire :
  *
  *   ① `planX` NE FABRIQUE PLUS D'`akzeptiert`. `mapStatus` rend
  *      « akzeptiert » dès que la croix du plan est posée et qu'aucun rec
@@ -217,7 +218,7 @@ export function dossierStatusVonRec(rec, { planX = false } = {}) {
   // d'AVANT l'acceptation cedent donc devant un `st` accepte ; `archiviert`,
   // qui vient APRES, garde la main.
   const rohPhase = txt(r && r.phase);
-  const angenommen = !!r && LN_AKZEPTIERT_ST.includes(r.st);
+  const angenommen = !!r && (LN_AKZEPTIERT_ST.includes(r.st) || (r.st === "abgelehnt" && rohPhase !== "in_korrektur"));   // MOD-LN 1111 · 21 : un REFUS postérieur cède aussi devant la phase d'avant (« Rückgabe erhalten » masquait le refus)
   const phase = angenommen && PHASE_VOR_ANNAHME.includes(rohPhase) ? "" : rohPhase;
   if (phase && statusBekannt(phase)) return phase;
   if (phase) return phase; // inconnu : rendu tel quel, `dossierMeta` le nomme
@@ -271,7 +272,7 @@ function tageDesBlocks(week, bi) {
   if (!b) return out;
   for (let d = 0; d < 7; d += 1) {
     const D = (b.days && b.days[d]) || {};
-    if (!(tagGeplant(D))) continue;
+    if (!(tagNachweisbar(b, d))) continue;
     out.push({ d, D, datum: isoDay(dayDate(week.monday, d)) });
   }
   return out;
@@ -296,6 +297,23 @@ function tageDesBlocks(week, bi) {
  *  @param opt.rechnungen  lignes de facture déjà rapprochées (facultatif)
  *  @param opt.fristTage   délai contractuel en jours, si la maison le tient
  */
+/** 28.10.2026 · R3.4 S5 — la Wochenbilanz listait ECRAN-TEST (KW 45) « ohne
+ *  LN » alors que le LN-Büro avait ACCEPTÉ le LN papier : la liste ne lisait
+ *  que la croix du plan. Un jour a son LN quand la croix est posée, OU quand
+ *  son rec est accepté (`akzeptiert`/`archiviert`), OU quand une acceptation
+ *  de Leistungszeitraum (box) couvre ce jour. Lecture pure, aucune écriture. */
+/** REV-LN 1111 · P032-4 — Wortlaut 516 (`lnVorhanden`, logic.js) : « Ohne LN » ne compte plus une Schicht dont
+ *  le document est né. Qui donne la Dokumentenablage (`dokumente`) et la `sid` du jour obtient la même lecture
+ *  que l'écran Leistungsnachweise ; qui ne les donne pas (Mappe d'audit, G19) garde la règle d'hier. */
+export function lnTagGedeckt(lnState, weekTag, bi, d, { planX = false, dokumente = null, sid = null } = {}) {
+  if (planX || (sid && dokumente && abgeleiteterLn(abgeleiteteLnIndex(dokumente), sid))) return true;
+  const st = lnState || {};
+  const box = st[boxKey(weekTag, bi)];
+  if (box && box.bestaetigt && (!Array.isArray(box.tage) || box.tage.includes(d))) return true;
+  const rec = st[lnKey(weekTag, bi, d)] || null;
+  return !!rec && ["akzeptiert", "archiviert"].includes(dossierStatusVonRec(rec));
+} /** MOD-LN 1111 · 22 — le statut d'un jour, acceptation du Leistungszeitraum (box) comprise : la MÊME règle que `lnTagGedeckt` et que la liste du LN-Management (la dernière décision fait foi ; un refus plus récent que la box n'est jamais masqué). */ export function dossierStatusMitBox(rec, boxRec, d, opt = {}) { const s0 = dossierStatusVonRec(rec, opt); if (!(boxRec && boxRec.bestaetigt && (!Array.isArray(boxRec.tage) || boxRec.tage.includes(d))) || s0 === "archiviert") return s0; if (["abgelehnt", "in_korrektur"].includes(s0) && String((rec && (rec.pruefTs || rec.ts)) || "") >= String(boxRec.ts || "")) return s0; return "akzeptiert"; }
+
 export function lnDossier(week, bi, lnState = {}, opt = {}) {
   if (!week || !week.blocks || !week.blocks[bi]) return null;
   const b = week.blocks[bi];
@@ -315,12 +333,12 @@ export function lnDossier(week, bi, lnState = {}, opt = {}) {
 
   const tageStatus = tage.map((t) => {
     const key = lnKey(week.tag, bi, t.d);
-    const rec = (lnState && lnState[key]) || null;
+    const rec = lnRecMitInhalt(lnState && lnState[key]);   // la coquille vide se lit comme pas de rec
     const planX = isX(t.D.ln);
     const pflichtig = clean(t.D.status) !== "Storniert";
     return {
       d: t.d, datum: t.datum, key, rec, planX, pflichtig,
-      status: dossierStatusVonRec(rec, { planX }),
+      status: dossierStatusMitBox(rec, boxRec, t.d, { planX }),
       // La règle du concept, dite ici comme donnée : la croix du plan est
       // une TRACE, pas une décision. L'écran la montre, il ne la compte pas.
       planXOhneEntscheidung: planX && !rec,
@@ -495,8 +513,10 @@ export function dossierDarfRaus(dossier) {
 // ------------------------------------------------------------
 //  ⑤ LE RAPPROCHEMENT FACTURE.
 // ------------------------------------------------------------
+const hatBetragWert = (v) => v != null && String(v).trim() !== "" && Number.isFinite(Number(v));
+
 /**
- *  Rend `{ stand, nummern, betrag, hinweis }`.
+ *  Rend `{ stand, nummern, betrag, gutschriften, hinweis }`.
  *  `stand` vaut « offen » (rien de rapproché), « teilweise » (une facture
  *  couvre une partie de la période) ou « zugeordnet ». `betrag: null` quand
  *  la maison ne tient pas le montant — jamais `0`, qui se lirait comme
@@ -504,7 +524,7 @@ export function dossierDarfRaus(dossier) {
  */
 export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
   if (!Array.isArray(rechnungen)) {
-    return { stand: "unbekannt", nummern: [], betrag: null,
+    return { stand: "unbekannt", nummern: [], betrag: null, gutschriften: [],
       hinweis: "Rechnungsdaten nicht geladen — nicht gemessen." };
   }
   const a = clean(anr).toLowerCase();
@@ -527,11 +547,19 @@ export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
     if (!rv || !rb) return !!a && anrs.includes(a);
     return !(rb < von || rv > bis);
   });
-  if (!treffer.length) {
-    return { stand: "offen", nummern: [], betrag: null,
+  // R3.3 · Koordinator-Entscheid — EINE GUTSCHRIFT BLEIBT SICHTBAR, ABER ALS
+  // GUTSCHRIFT. Sie gehört zur Geschichte des LN (anders als ein Storno-Paar,
+  // das sich aufhebt), ist aber keine Rechnung : sie zählt weder für den
+  // Stand noch für den Rechnungsbetrag und trägt ihren Bezug zur Ursprungsrechnung.
+  const gutschriften = treffer.filter((r) => r.gutschrift === true).map((r) => ({
+    nummer: clean(r.nummer), betrag: hatBetragWert(r.betrag) ? Number(r.betrag) : null,
+    bezug: Array.isArray(r.bezug) ? r.bezug.map(clean).filter(Boolean) : [] }));
+  const rechnungsTreffer = treffer.filter((r) => r.gutschrift !== true);
+  if (!rechnungsTreffer.length) {
+    return { stand: "offen", nummern: [], betrag: null, gutschriften,
       hinweis: "Keine Rechnung zugeordnet — Rechnung ausstehend, nicht 0 €." };
   }
-  const nummern = [...new Set(treffer.map((r) => clean(r.nummer)).filter(Boolean))];
+  const nummern = [...new Set(rechnungsTreffer.map((r) => clean(r.nummer)).filter(Boolean))];
   // 16.10.2026 · BUGS-947 / partie C JOSAN-V2-L13 — UNE SOMME ABSENTE N'EST
   // PAS ZERO EURO. `Number(null)` et `Number("")` valent 0, et 0 est fini :
   // une facture sans montant passait donc pour une facture a 0 euro, le total
@@ -543,16 +571,29 @@ export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
     if (v == null || String(v).trim() === "") return false;
     return Number.isFinite(Number(v));
   };
-  const mitBetrag = treffer.filter(hatBetrag);
-  const betrag = mitBetrag.length === treffer.length
-    ? mitBetrag.reduce((s, r) => s + Number(r.betrag), 0) : null;
-  const deckt = treffer.some((r) => {
-    const rv = clean(r.von) || clean(r.leistungVon);
-    const rb = clean(r.bis) || clean(r.leistungBis);
-    return von && bis && rv && rb && rv <= von && rb >= bis;
-  });
+  const mitBetrag = rechnungsTreffer.filter(hatBetrag);
+  // 28.10.2026 · EXT-05b — LE CENT : 1000,10 + 500,20 rendait 1500,3000000000002.
+  const betrag = mitBetrag.length === rechnungsTreffer.length
+    ? mitBetrag.reduce((s, r) => s + Math.round(Number(r.betrag) * 100), 0) / 100 : null;
+  // 28.10.2026 · EXT-05b — DEUX TEILRECHNUNGEN QUI COUVRENT ENSEMBLE. La
+  // période était dite couverte seulement si UNE facture la couvrait seule :
+  // deux Teilrechnungen bout à bout (21.09 puis 22.09) laissaient le dossier
+  // « teilweise ». On réunit les périodes (jours contigus inclus) avant de juger.
+  const deckt = !!(von && bis) && (() => {
+    const tagNach = (iso) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+    const spannen = rechnungsTreffer.map((r) => [clean(r.von) || clean(r.leistungVon), clean(r.bis) || clean(r.leistungBis)])
+      .filter(([rv, rb]) => rv && rb && rv <= rb && rb >= von).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    let bisHier = null;
+    for (const [rv, rb] of spannen) {
+      if (bisHier == null) { if (rv > von) return false; bisHier = rb; }
+      else if (rv <= tagNach(bisHier)) { if (rb > bisHier) bisHier = rb; }
+      else break;
+      if (bisHier >= bis) return true;
+    }
+    return bisHier != null && bisHier >= bis;
+  })();
   return {
-    stand: deckt ? "zugeordnet" : "teilweise", nummern, betrag,
+    stand: deckt ? "zugeordnet" : "teilweise", nummern, betrag, gutschriften,
     hinweis: betrag == null
       ? "Betrag unbekannt — mindestens eine Rechnung trägt keine Summe."
       : (deckt ? "" : "Die Rechnung deckt nicht den ganzen Leistungszeitraum."),

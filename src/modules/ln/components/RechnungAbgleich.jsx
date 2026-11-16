@@ -7,28 +7,34 @@
 //  Rétrocompatibilité : confirmer écrit rechnr + haken RE exactement comme
 //  FinanzenView / LNView v1 (source de vérité `week.blocks[bi].rechnr`).
 // ============================================================
-import { useEffect, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
   ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage,
-  anrDerWoche, baustellenNachAnr } from "../rechnung.js";
+  anrDerWoche, baustellenNachAnr, rechnungAuswahl, erloesZeile } from "../rechnung.js";
 import { wochenTage } from "../management.js";
+import { lesbar } from "../../../lib/farbeLesbar.js";
 
 function Sec({ n, t, sub, children }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone(n)}</span><span className="sec-t">{tt(t)}</span></div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
     </section>);
 }
 function Kpi({ l, v, c }) {
-  return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
-    <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
+  return (<div className="kpi"><div className="ka" style={{ background: c || "var(--tinte)" }} />
+    {/* W9-CONTRASTE, famille 5 : plus de teinte en ligne sur le chiffre.
+          `c` vient de la palette CLAIRE et battait [data-theme=dark] :
+          mesure 2,29:1 sur la surface sombre. La feuille dit deja
+          `.kpi .kv{color:var(--tinte)}` ; le repere de couleur reste la
+          barre `.ka`, juste au-dessus. */}
+    <div className="kpi-row"><div className="kv">{v}</div></div>
     <div className="kl">{tt(l)}</div></div>);
 }
 // n°286 — l'euro de cet écran est l'euro des deux autres : une seule
@@ -38,9 +44,9 @@ const eur = euroOderStrich;
 // `onWoche(wi, weekTag)` — 05.09.2026 · S66 : la porte vers la semaine qui
 // porte le Vorschlag. Facultative : sans elle l'écran NOMME encore les autres
 // semaines, il n'y mène simplement pas.
-export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche = null }) {
+export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche = null, darfSchreiben = true }) {   // REV-LN 1111 · P012-1 : sans droit « ln », aucun geste d'écriture offert (la porte le refuserait)
   const { rechnung, rechnungFremdeWochen, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben,
-    rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen } = mgmt;
+    rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen, rechnungSchonAuf, rechnungReNachsetzen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
@@ -90,8 +96,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
     }
     setZrVon(wTage[0] ? wTage[0].d : null);
     setZrBis(wTage.length ? wTage[wTage.length - 1].d : null);
+    // R3.3 : la semaine par sa clé, pas par l'objet — chaque relecture du plan
+    // rend un objet neuf et effaçait le Von/Bis que le Manager venait de choisir.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [zrNr, week]);
+  }, [zrNr, week ? week.tag : ""]);
 
   const covered = (zrVon != null && zrBis != null) ? baustellenImZeitraum(week, zrVon, zrBis) : [];
   // Betroffene Baustellen im Modus 'anr' (A-Nummer, éventuellement ∩ Zeitraum).
@@ -102,6 +110,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   // Baustellen der Woche für den Baustellen-Selektor (Modus 'manuell').
   const alleBaustellen = eintraege.slice().sort((a, b) => a.bi - b.bi);
   const zrBstEintrag = alleBaustellen.find((e) => e.bi === zrBst) || null;
+  const schonAuf = rechnungSchonAuf ? rechnungSchonAuf(zrNr, zrModus === "manuell" && zrBstEintrag ? zrBstEintrag.title : "") : [];
 
   // ------------------------------------------------------------
   //  Vorgaben : erste Baustelle / erste A-Nummer, sobald vorhanden.
@@ -132,8 +141,8 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
   const startPick = (e) => {
     setPickFor(e.key);
-    const first = (e.kandidaten && e.kandidaten[0]) || null;
-    setPickNr(first ? clean(first.nr) : "");
+    // R3.3 : la présélection n'est jamais une facture stornée.
+    setPickNr(rechnungAuswahl(e, alleRows).vorwahl);
   };
   const sendPick = async (e) => {
     if (!pickNr) return toast && toast(tt("Bitte eine Rechnung wählen"), "warn");
@@ -172,12 +181,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
   };
 
   // Sélecteur : d'abord les candidats de la Baustelle, puis tout le registre.
-  const optionsFor = (e) => {
-    const kandNr = new Set((e.kandidaten || []).map((r) => clean(r.nr)));
-    const kand = (e.kandidaten || []);
-    const rest = alleRows.filter((r) => !kandNr.has(clean(r.nr)));
-    return { kand, rest };
-  };
+  const optionsFor = (e) => rechnungAuswahl(e, alleRows);
 
   if (!rechnreg || !rechnreg.stand)
     return <div className="hint">{tt("Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Ohne Register kann keine Rechnung automatisch erkannt werden.")}</div>;
@@ -196,7 +200,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
           Leistungszeitraum §133), par A-NUMMER (clé universelle du chantier,
           éventuellement ∩ Einsatzzeitraum §139), ou par LEISTUNGSZEITRAUM
           (toutes les Baustellen de la période §88). */}
-      <Sec n="🎯" t="RECHNUNG ZUORDNEN — MANUELL · A-NUMMER · LEISTUNGSZEITRAUM"
+      {darfSchreiben && <Sec n="🎯" t="RECHNUNG ZUORDNEN — MANUELL · A-NUMMER · LEISTUNGSZEITRAUM"
         sub="Rechnung immer aus der Ausgangstabelle. Drei Modi: MANUELL = eine Baustelle, OHNE Leistungszeitraum (direkt 1:1) · A-NUMMER = alle Baustellen mit dieser Auftragsnummer (optional nur im Zeitraum) · LEISTUNGSZEITRAUM = alle Baustellen der Periode. Zuordnen setzt Nr. + RE-Haken.">
         <div className="ln-panel" style={{ borderColor: C.prim }}>
           {/* (1) Rechnung — immer aus dem Ausgang */}
@@ -212,6 +216,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 })}
               </JosanWahl>
             : <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
+          {/* R34 · R2 — que la facture est déjà ailleurs se dit AVANT le geste. */}
+          {schonAuf.length > 0 &&
+            <div className="wchip amber" data-anker="lnb-rechnung-schon-auf" style={{ marginTop: 6 }}>
+              ⚠ {tt("Liegt schon auf")} {schonAuf.join(", ")} — {tt("Erlös wird geteilt")}</div>}
 
           {/* (2) Modus wählen */}
           <div className="ln-panel-t" style={{ marginTop: 8 }}>② {tt("Zuordnungs-Modus")}</div>
@@ -226,7 +234,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
           {/* MODE MANUEL — Baustelle, OHNE Leistungszeitraum (§133) */}
           {zrModus === "manuell" && <>
-            <div className="fns" style={{ margin: "2px 0 6px", color: C.slate }}>
+            <div className="fns" style={{ margin: "2px 0 6px", color: lesbar(C.slate) }}>
               {tt("Direkte 1:1-Zuordnung — kein Leistungszeitraum.")}
             </div>
             <JosanWahl className="inp" value={zrBst ?? ""} onChange={(ev) => setZrBst(ev.target.value === "" ? null : +ev.target.value)}>
@@ -253,7 +261,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
           {/* MODE A-NUMMER — clé universelle, éventuellement ∩ Zeitraum (§139) */}
           {zrModus === "anr" && <>
-            <div className="fns" style={{ margin: "2px 0 6px", color: C.slate }}>
+            <div className="fns" style={{ margin: "2px 0 6px", color: lesbar(C.slate) }}>
               {tt("Die A-Nummer ist der universelle Schlüssel der Baustelle — alle Baustellen mit dieser Auftragsnummer erhalten die Rechnung.")}
             </div>
             {anrListe.length
@@ -303,10 +311,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                   ? <div className="fns" style={{ color: C.green, margin: "6px 0" }}>
                       🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("Von/Bis vorbelegt")}
                     </div>
-                  : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
+                  : <div className="fns" style={{ color: lesbar(C.amber), margin: "6px 0" }}>
                       🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("liegt außerhalb dieser Woche — Woche wechseln oder manuell wählen")}
                     </div>)
-              : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
+              : <div className="fns" style={{ color: lesbar(C.amber), margin: "6px 0" }}>
                   ⚠ {tt("Kein Zeitraum in der Rechnung — bitte manuell wählen")}
                 </div>)}
             <div className="rowbtns">
@@ -334,7 +342,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             </div>
           </>}
         </div>
-      </Sec>
+      </Sec>}
 
       {/* KPI kompakt UNTER dem Steuerpanel (Übersicht, nicht mehr im Weg). */}
       <div className="kpis">
@@ -362,10 +370,12 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
               <b>{eur(e.vorschlag.betrag)}</b>
               <span className="fns">{e.vorschlag.kunde || ""} · {e.vorschlag.status || "—"}</span>
             </div>
+            {/* EXT-05b — vor dem Bestätigen : was der Kasten neben dieser Rechnung trägt. */}
+            {erloesZeile(e.erloes, e.vorschlag.nr) && <div className="fns">{erloesZeile(e.erloes, e.vorschlag.nr)}</div>}
             <div className="rg-actions no-print">
-              <button className="btn-mini green" onClick={() => rechnungBestaetigen(e)}>✓ {tt("Bestätigen & RE setzen")}</button>
-              <button className="linkbtn" onClick={() => startPick(e)}>↔ {tt("Andere Rechnung wählen")}</button>
-              <button className="linkbtn del" onClick={() => rechnungVorschlagAblehnen(e)}>✕ {tt("Vorschlag ablehnen")}</button>
+              {darfSchreiben && <button className="btn-mini green" onClick={() => rechnungBestaetigen(e)}>✓ {tt("Bestätigen & RE setzen")}</button>}
+              {darfSchreiben && <button className="linkbtn" onClick={() => startPick(e)}>↔ {tt("Andere Rechnung wählen")}</button>}
+              {darfSchreiben && <button className="linkbtn del" onClick={() => rechnungVorschlagAblehnen(e)}>✕ {tt("Vorschlag ablehnen")}</button>}
             </div>
             {pickFor === e.key && renderPick(e)}
           </div>
@@ -379,7 +389,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             NOMMENT maintenant, avec leur semaine et leurs chantiers. */}
         {fremdeAnzahl > 0 &&
           <div className="warn-gross" role="alert">
-            🚨 {fremdeAnzahl} {tt("Vorschlag/Vorschläge warten in ANDEREN Wochen — der Rechnungsausgang gilt fürs ganze Haus, die Zuordnung nur für die angezeigte Woche.")}
+            <LinienIcon name="alert" size={16} className="warn-ic" /> {fremdeAnzahl} {tt("Vorschlag/Vorschläge warten in ANDEREN Wochen — der Rechnungsausgang gilt fürs ganze Haus, die Zuordnung nur für die angezeigte Woche.")}
             {/* 05.09.2026 · S66, 2ᵉ mesure — NOMMER NE SUFFIT PAS. L'écran
                 nommait la semaine du Vorschlag et disait « oben umschalten » :
                 il fallait compter les ‹ à la main, et la mesure s'est perdue
@@ -401,7 +411,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
       {/* ---------- Vorschläge refusés (abgelehnt) ---------- */}
       {abgelehnt.length > 0 &&
-        <Sec n="✕" t={`ABGELEHNTE VORSCHLÄGE (${abgelehnt.length})`}
+        <Sec n="✕" t={`Abgelehnte Vorschläge (${abgelehnt.length})`}
           sub="Vom LN-Management abgelehnte Zuordnungs-Vorschläge. Nichts wurde zugeordnet. Jederzeit manuell zuordnen oder wieder als Vorschlag aufnehmen.">
           {abgelehnt.map((e) => (
             <div key={e.key} className="rg-card abgelehnt">
@@ -412,12 +422,12 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 <span className="wchip slate">{tt("abgelehnt")}</span>
               </div>
               <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
-              <div className="fns" style={{ color: C.slate }}>
+              <div className="fns" style={{ color: lesbar(C.slate) }}>
                 ✕ {tt("Vorschlag abgelehnt")}{e.abgelehntVon ? ` · ${e.abgelehntVon}` : ""}
               </div>
               <div className="rg-actions no-print">
-                <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>
-                <button className="linkbtn" onClick={() => rechnungVorschlagWiederherstellen(e)}>↩ {tt("Wieder als Vorschlag")}</button>
+                {darfSchreiben && <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>}
+                {darfSchreiben && <button className="linkbtn" onClick={() => rechnungVorschlagWiederherstellen(e)}>↩ {tt("Wieder als Vorschlag")}</button>}
               </div>
               {pickFor === e.key && renderPick(e)}
             </div>
@@ -425,7 +435,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
         </Sec>}
 
       {/* ---------- File manuelle ---------- */}
-      <Sec n="✋" t={`MANUELLE ZUORDNUNG — STORNO · SAMMEL · MEHRDEUTIG (${manuelle.length})`}
+      <Sec n="✋" t={`Manuelle Zuordnung — Storno · Sammel · mehrdeutig (${manuelle.length})`}
         sub="Kein automatisches 1:1 möglich (stornierte Rechnung, Sammelrechnung über mehrere Baustellen, Gutschrift oder mehrere Treffer). Hier ordnet das LN-Management manuell zu.">
         {manuelle.length ? manuelle.map((e) => (
           <div key={e.key} className="rg-card manuell">
@@ -437,9 +447,12 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             </div>
             <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
             <div className="rg-man">⚠ {tt(manuellGrundLabel(e.manuellGrund))}</div>
+            {/* EXT-05b — la part d'une Sammelrechnung que ce Kasten porte déjà. */}
+            {e.erloes && e.erloes.quellen.length > 0 &&
+              <div className="rg-g">{`Erlös dieses Kastens (Woche): ${eur(e.erloes.betrag)} — ${e.erloes.quellen.map((q) => `${q.nr} ${eur(q.betrag)}`).join(" · ")}`}</div>}
             <div className="rg-actions no-print">
-              <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>
-              {e.rechnr && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("Zuordnung aufheben")}</button>}
+              {darfSchreiben && <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>}
+              {darfSchreiben && e.rechnr && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("Zuordnung aufheben")}</button>}
             </div>
             {pickFor === e.key && renderPick(e)}
           </div>
@@ -447,7 +460,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       </Sec>
 
       {/* ---------- Déjà zugeordnet ---------- */}
-      <Sec n="✓" t={`ZUGEORDNET (${zugeordnet.length})`}
+      <Sec n="✓" t={`Zugeordnet (${zugeordnet.length})`}
         sub="Baustellen mit bestätigter Rechnung. RE-Haken fehlt? Hier nachsetzen.">
         {zugeordnet.length ? zugeordnet.map((e) => (
           <div key={e.key} className="drow">
@@ -456,7 +469,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {/* n°279 : l'euro s'affiche AUSSI quand la recette a été saisie à la
                 main — et l'écart reste nommé. Deux écrans montraient 250,00 €,
                 celui-ci montrait un numéro et rien d'autre. */}
-            <span className="grow fns">{e.betrag != null ? `${eur(e.betrag)} · ` : ""}
+            <span className="grow fns">{e.betrag != null ? `${eur(e.betrag)}${e.reg ? " " + tt("eingegangen") : ""}${e.reg && +e.reg.offen > 0 ? ` · ${tt("offen")} ${eur(e.reg.offen)}` : ""} · ` : ""}{/* audit 10.11 (ln m6) : l'encaissé se nomme, et le reste dû se dit */}
               {e.imRegister ? tt("im Register")
                 : e.manuellErfasst ? `${tt("manuell erfasst")} · ${tt("nicht im Register")}`
                   : tt("nicht im Register")}
@@ -468,22 +481,28 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 ce chantier. Tant que deux chantiers la portent, le dire. */}
             {(e.doppeltMit || []).length > 0 &&
               <span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {e.doppeltMit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
+            {/* EXT-05b (28.10.2026) — l'argent que ce Kasten porte VRAIMENT
+                (buildGeld) : la Teilrechnung voisine, la Gutschrift qui mindert. */}
+            {erloesZeile(e.erloes, e.rechnr) && <span className="fns">{erloesZeile(e.erloes, e.rechnr)}</span>}
             {e.reGesetzt ? <span className="wchip green">{tt("RE ✓")}</span>
               : <span className="wchip amber">{tt("RE fehlt")}</span>}
-            <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>
+            {/* Audit 10.11.2026 (baustelle-ln M5) : le geste que le sous-titre promet (« Hier nachsetzen »). */}
+            {darfSchreiben && !e.reGesetzt && rechnungReNachsetzen &&
+              <button className="btn-mini green no-print" data-a="reNachsetzen" onClick={() => rechnungReNachsetzen(e)}>✓ {tt("RE setzen")}</button>}
+            {darfSchreiben && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>}
           </div>
         )) : <div className="empty">{tt("Noch keine bestätigten Rechnungen.")}</div>}
       </Sec>
 
       {/* ---------- Sans facture au registre ---------- */}
       {offen.length > 0 &&
-        <Sec n="○" t={`OHNE RECHNUNG IM REGISTER (${offen.length})`}
+        <Sec n="○" t={`Ohne Rechnung im Register (${offen.length})`}
           sub="Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch vorgeschlagen — oder manuell zuordnen.">
           {offen.map((e) => (
             <div key={e.key} className="drow">
               <span className="b w150">{e.title}</span>
               <span className="grow fns">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</span>
-              <button className="linkbtn" onClick={() => startPick(e)}>€ {tt("manuell zuordnen …")}</button>
+              {darfSchreiben && <button className="linkbtn" onClick={() => startPick(e)}>€ {tt("manuell zuordnen …")}</button>}
             </div>
           ))}
           {offen.map((e) => pickFor === e.key && <div key={e.key + "-p"} className="rg-card offen">{renderPick(e)}</div>)}
@@ -502,7 +521,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {kand.length > 0 && <optgroup label={tt("Vorschläge (passt zur Baustelle)")}>{kand.map(RowOpt)}</optgroup>}
             {rest.length > 0 && <optgroup label={tt("Alle Rechnungen")}>{rest.map(RowOpt)}</optgroup>}
           </select>
-          <button className="btn-mini" onClick={() => sendPick(e)}>{tt("Zuordnen & RE setzen")}</button>
+          {darfSchreiben && <button className="btn-mini" onClick={() => sendPick(e)}>{tt("Zuordnen & RE setzen")}</button>}
           <button className="linkbtn" onClick={() => { setPickFor(null); setPickNr(""); }}>{tt("Abbrechen")}</button>
         </div>
       </div>);

@@ -29,7 +29,7 @@
 //  CE QU'IL NE PEUT PAS DIRE, et il ne fait pas semblant : L'AUTEUR. La table
 //  `app_state` porte `key`, `value`, `version`, `updated_at` — et aucune
 //  colonne d'auteur (migration 20260717000000, l.97). Nommer « qui » exige
-//  une colonne et une migration, c'est-à-dire un geste de Wilfrid : la
+//  une colonne et une migration, c'est-à-dire un geste de Proprietaire : la
 //  cellule reste donc rendue à l'heure et à la valeur, et le manque est dit
 //  dans `offen`, pas maquillé par un « jemand » qui aurait l'air d'un nom.
 // ============================================================
@@ -46,7 +46,7 @@ const FESTE_SCHLUESSEL = {
   "app:stammdaten": "Stammdaten",
   "app:ui": "Anzeige-Einstellungen",
   "state:conf2": "Bestätigungen",
-  "state:eventlog": "Verlauf",
+  "state:eventlog": "Verlauf", "state:notifv2": "Benachrichtigungen",   // L-P028-K1 : la clé de la cloche avait pour nom « state:notifv2 » dans le bandeau
   "state:lohn": "Lohn",
   "state:lohnsaetze": "Stundenlöhne",
   "state:verwaltung": "Verwaltung",
@@ -79,6 +79,12 @@ const FESTE_SCHLUESSEL = {
   // donnée. La promesse du haut de table tient toujours — une clef hors table
   // ne reçoit pas de nom, et le message se passe alors de nom (voir
   // `kollisionsMeldung`), plutôt que de montrer « state:xyz ».
+  // l-revue-b (11.11.2026) : sept clés qu'un Mitarbeiter écrit (Antrag hors
+  // ligne, document, Fahrgemeinschaft…) sortaient brutes dans la Leiste. Noms
+  // pris à l'écran, aucun inventé.
+  "state:fuelreq": "Kraftstoff-Anfragen", "state:sonstige_antraege": "Sonstige Anträge", "state:dokumente": "Dokumente",
+  "state:fahrgemeinschaften": "Fahrgemeinschaften", "state:notation": "Bewertungen", "state:ln_postfach": "LN-Postfach",
+  "state:koordination": "Koordination",
   "state:msgs": "Nachrichten",
   "state:ln": "Leistungsnachweise",
   "state:finanzen": "Finanzen",
@@ -102,7 +108,7 @@ const FESTE_SCHLUESSEL = {
 /** Le nom lisible de ce qu'une entrée de la file contient. Rendu : `{text, roh}`
  *  — `text` se montre, `roh` reste disponible pour l'infobulle : on n'efface
  *  jamais la clef, on cesse seulement d'en faire la seule chose lisible. */
-export function schluesselText(key) {
+/** K3-FIX-BEISEITE · 29.10.2026 — « Kopieren » d une saisie mise de côté : un blob (app:stammdaten) pèse des centaines de Ko — le presse-papiers le prend mal et un message ne le porte pas. Par entrée, KOPIER_GRENZE caractères au plus ; la coupe se DIT, avec les deux nombres ; l entrée entière reste au Papierkorb de l appareil. */ export const KOPIER_GRENZE = 20000; export function kopierText(eintraege, grenze = KOPIER_GRENZE) { return (eintraege || []).map((x) => { const j = typeof (x && x.json) === "string" ? x.json : ""; const kurz = j.length > grenze ? `${j.slice(0, grenze)}\n… ${tt("gekürzt")}: ${grenze} / ${j.length} ${tt("Zeichen — der vollständige Eintrag liegt im Papierkorb dieses Geräts.")}` : j; return `${schluesselText(x && x.key).text}\n${kurz}`; }).join("\n\n"); } export function schluesselText(key) {
   const roh = String(key == null ? "" : key).trim();
   if (!roh) return { text: tt("Unbekannte Eingabe"), roh: "" };
   if (Object.prototype.hasOwnProperty.call(FESTE_SCHLUESSEL, roh)) {
@@ -123,11 +129,12 @@ export function schluesselText(key) {
 //  « bestaetigt ») : ce module n'en invente aucune et n'en oublie aucune.
 // ------------------------------------------------------------
 const GRUND_SATZ = {
-  kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK.",
+  kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wird automatisch zusammengeführt und gesendet.",
   verweigert: "Der Server hat diese Eingabe abgelehnt — sie wird nie von allein gesendet.",
   sitzung: "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.",
   bestaetigt: "Von dir freigegeben — sie geht beim nächsten Versand raus.",
   netz: "Kein Netz — sie geht von allein raus, sobald du wieder online bist.",
+  veraltet: "Diese Eingabe lag zu lange ohne Netz — sie geht erst raus, wenn du sie noch einmal angesehen und freigegeben hast.",   /* QCM O3 (30.10.2026) */
 };
 
 /** La cause d'une entrée retenue, dite en une phrase. Une cause inconnue ne
@@ -184,7 +191,7 @@ export function neuZurueckgehalten(eintraege, keys, vorher) {
   // 14.10.2026 : une session morte ne RETIENT plus (la saisie repart seule),
   // mais ce geste-ci n'est PAS parti — l'écran ne doit pas dire « gespeichert ».
   // Elle compte donc ici, avec sa cause, comme une collision ou un refus.
-  return (eintraege || []).find((e) => e && (e.wartetAufBestaetigung || e.grund === "sitzung") && wichtig.has(e.key)
+  return (eintraege || []).find((e) => e && (e.wartetAufBestaetigung || e.grund === "sitzung" || e.grund === "verweigert") && wichtig.has(e.key)
     && !(Object.prototype.hasOwnProperty.call(alt, e.key) && alt[e.key] === e.ts)) || null;
 }
 
@@ -205,10 +212,36 @@ export function zeitText(ts) {
 // ------------------------------------------------------------
 /** Rendu : `{was, warum, wann, roh}` — quatre morceaux, pour que chaque écran
  *  les dispose à sa façon sans réécrire la règle. */
+const KONTO_URSACHE = {
+  konto_unbekannt: "Ohne angemeldetes Konto gespeichert — bitte prüfen",
+  konto_rueckkehr: "Gespeichert, als ein anderes Konto angemeldet war — bitte prüfen",
+  teil_umfang: "Nur ein Teil war sichtbar — bitte prüfen", sensibel: "Derselbe Wert wurde inzwischen von jemand anderem geändert — bitte entscheiden",   // LOT G 1 (11.11.2026) : garée pour un champ sensible (lib/offlineSensibel.js)
+};
+// l-revue-b (11.11.2026) · P094-01 : les causes de GARAGE de la fusion H2
+// (storage.js `h2ParkGrund`). Une saisie garée ne part jamais seule : la phrase
+// du grund « kollision » (« … wird automatisch zusammengeführt und gesendet »)
+// était fausse pour elle, et « Jemand anderes » aussi pour un dépôt au
+// rechargement. Phrases sur le modèle de H2-ter (« … — bitte prüfen »).
+const H2_URSACHE = {
+  vorab_ohne_ausgangsstand: "Beim Schließen der Seite gesichert, noch nicht gesendet — bitte prüfen",
+  ohne_ausgangsstand: "Auf dem Server steht inzwischen etwas anderes — bitte prüfen",
+  positionell: "Die Reihenfolge wurde inzwischen geändert — bitte prüfen",
+  liste_ohne_id: "Dieselbe Liste wurde inzwischen geändert — bitte prüfen",
+};
+const GEPARKT_SONST = "Wartet auf deine Entscheidung — bitte prüfen";
+/** La phrase d'une saisie GARÉE, par cause (`eintrag.geparkt.ursache`) — la même
+ *  pour le tiroir du bureau et pour la Leiste (P094-01 = P091-3). Vide sans cause. */
+export function geparktSatz(ursache) {
+  const u = String(ursache || "");
+  if (!u) return "";
+  return tt(Object.hasOwn(KONTO_URSACHE, u) ? KONTO_URSACHE[u] : Object.hasOwn(H2_URSACHE, u) ? H2_URSACHE[u] : GEPARKT_SONST);
+}
 export function haltZeile(eintrag) {
   const e = eintrag || {};
   const s = schluesselText(e.key);
-  return { was: s.text, roh: s.roh, warum: haltGrundSatz(e.grund), wann: zeitText(e.ts) };
+  const zuGross = haltGesten(e).zuGross;   // H2-bis tour 6 : le motif d'une entrée garée spur_zu_gross (les autres ne changent pas)
+  const konto = e.geparkt ? geparktSatz(e.geparkt.ursache) : "";   // H2-ter : la cause d'une entrée garée pour son compte ou sa portée (RAPPORTS/H2-TER/PHRASES.md) · P094-01 : et les causes de fusion H2 — garée = jamais envoyée seule
+  return { was: s.text, roh: s.roh, warum: zuGross ? tt("zu groß, um die Kollegen-Version zu sichern") : konto ? konto : haltGrundSatz(e.grund), wann: zeitText(e.ts), zuGross };
 }
 
 // ------------------------------------------------------------
@@ -228,7 +261,7 @@ export function serverWertKurz(wert) {
   const s = typeof wert === "string" ? wert : (() => { try { return JSON.stringify(wert); } catch { return String(wert); } })();
   const t = s.replace(/\s+/g, " ").trim();
   if (!t) return "";
-  return t.length > KURZ ? `${t.slice(0, KURZ)}…` : t;
+  return t.length > KURZ ? `${t.slice(0, KURZ).replace(/[\uD800-\uDBFF]$/, "")}…` : t;   // audit 11.11 (mod-lib T8) : jamais une demi-paire (émoji coupé → « � »)
 }
 
 /** La phrase qui NOMME l'état du serveur. Vide quand on ne sait rien — un
@@ -340,4 +373,17 @@ export function zeilenText(ziel) {
   const tab = Object.prototype.hasOwnProperty.call(FESTE_TABELLEN, tabelle)
     ? tt(FESTE_TABELLEN[tabelle]) : "";
   return { text: tab ? `${tab} ${wer}` : wer, roh };
+}
+
+// ------------------------------------------------------------
+//  ⑥ LES GESTES D'UNE ENTRÉE RETENUE — H2-bis tour 5 (06.11.2026, décision du coordinateur).
+//  Une entrée garée se décide UNE PAR UNE (« Prüfen & senden » sur sa ligne). Une entrée garée
+//  `spur_zu_gross` n'a PAS d'envoi : les valeurs du collègue n'ont aucun lieu sûr au-delà de 64 Kio.
+//  Elle offre « Meine Version als Datei sichern » (puis le Papierkorb) et « Version des Kollegen
+//  behalten » (le Papierkorb). Pur ; banc : src/__tests__/h2bis/h2bis-tour5.test.js
+// ------------------------------------------------------------
+export function haltGesten(eintrag) {
+  const e = eintrag || {};
+  const zuGross = !!(e.wartetAufBestaetigung && e.geparkt && e.geparkt.ursache === "spur_zu_gross");
+  return { senden: !!e.wartetAufBestaetigung && !zuGross, datei: zuGross, verwerfen: true, zuGross };
 }

@@ -33,7 +33,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 // Les champs libres gardent le texte tapé : le magasin RENVOIE sa valeur, et
 // sans cette garde l'écho différé du temps réel ramènerait une version
 // antérieure aux dernières lettres — c'est le défaut du 24.07 (« les ecriture
@@ -53,7 +53,7 @@ import {
   AUSFALL_REGELN, AUSFALL_REGEL_LABEL,
   kundenStammVon, normKunde, kundeSetzen, kundeAnlegenPruefen,
   rollenTabelle, rollenCodeSetzen, offeneRollenCodes, periodizitaetFuer,
-  istMusterTyp,
+  istMusterTyp, kundeEntscheidung,
 } from "../../../lib/kunden.js";
 
 /** Une pastille par degré de sûreté. UN STATUT SE LIT DANS SA PASTILLE, jamais
@@ -95,12 +95,12 @@ export default function KundenStammdaten({
     },
     [liste, offenerName, namen],
   );
+  // 13.11.2026 · A3-lib-07 : « réglé » se juge par la porte que le LN franchit
+  // (`kundeEntscheidung`), pas par un lnwTyp non vide : une fiche « manuell »
+  // reste bloquée au LN, un client réglé par son nom (kunden.js, kundeEntscheidung) ne l'est pas.
   const ungeregelt = useMemo(
-    () => namen.filter((n) => {
-      const f = liste.find((k) => clean(k.name).toLowerCase() === n.toLowerCase());
-      return !f || !normKunde(f) || !normKunde(f).lnwTyp;
-    }),
-    [namen, liste],
+    () => namen.filter((n) => !kundeEntscheidung(stammdaten, n).geregelt),
+    [namen, stammdaten],
   );
 
   const melde = (r) => {
@@ -121,7 +121,7 @@ export default function KundenStammdaten({
 
   const anlegen = () => {
     const n = clean(neuerName);
-    if (!n) return;
+    if (!n) { setRefusText("Ohne Namen lässt sich kein Kunde anlegen."); return; }   // P069-11 : plus de refus muet
     const nein = kundeAnlegenPruefen(liste, n);
     if (nein) { setRefusText(nein.text); return; }
     setNeuerName("");
@@ -197,7 +197,7 @@ export default function KundenStammdaten({
         </details>
       </div>
 
-      {refusText &&
+      {refusText && !darfSchreiben &&
         <div className="kst-refus" role="alert" data-testid="kst-refus" data-anker="kunden.refus">{tt(refusText)}</div>}
 
       {/* La bannière du manque. Elle compte, elle nomme, et elle ne se referme
@@ -205,7 +205,7 @@ export default function KundenStammdaten({
       {ungeregelt.length > 0 &&
         <div className="kst-warn" data-testid="kst-ungeregelt" data-anker="kunden.ungeregelt">
           <b>{tt("Ohne LNW-Typ")}: {ungeregelt.length}</b>
-          <span>{tt("Für diese Kunden entsteht kein Leistungsnachweis, solange niemand den Typ wählt. Der Name allein entscheidet nichts.")}</span>
+          <span>{tt("Für diese Kunden entsteht kein Leistungsnachweis, solange niemand einen Typ mit Vorlage wählt.")}</span>
           <div className="kst-tags">
             {ungeregelt.map((n) =>
               <button key={n} type="button" className="kst-tag" data-anker="kunden.ungeregelt-oeffnen"
@@ -257,11 +257,11 @@ export default function KundenStammdaten({
           <button className="btn-ghost" type="button" onClick={anlegen}
             data-anker="kunden.neu-anlegen" data-testid="kst-neu-ok"
             title={clean(neuerName) ? tt("Anlegen") : tt("Ohne Namen lässt sich kein Kunde anlegen.")}>{tt("Anlegen")}</button>
-        </div>}
+        {refusText && <div className="kst-refus" style={{ flexBasis: "100%" }} role="alert" data-testid="kst-refus" data-anker="kunden.refus">{tt(refusText)}</div>}</div>}
 
       {fiche &&
         <div className="kst-fiche" data-testid="kst-fiche" data-anker="kunden.fiche">
-          <h4>{fiche.name}</h4>
+          <h4>{fiche.name}</h4><BearbeitetGerade art="kunde" id={fiche.name} ich={darfSchreiben} />
 
           {/* 29.09.2026 · P2 — UN CHAMP QUI REFUSE DIT POURQUOI. Les six
               contrôles de cette fiche se grisent quand le lecteur n'a pas le
@@ -288,7 +288,7 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Musterversion")}</span>
-              <GeduldigesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
+              <GeduldigesFeld value={fiche.vorlageVersion || ""} className="inp" disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
                 placeholder={tt("zu ergänzen")} data-testid="kst-version"
                 data-anker="kunden.version" ankerName="kunden.version"
                 pruefen={(v) => feldUrteil("vorlageVersion", v)}
@@ -308,6 +308,15 @@ export default function KundenStammdaten({
                 <option value="">{tt("Standardregel des Hauses")}</option>
                 {PERIODIZITAETEN.map((p) => <option key={p} value={p}>{tt(PERIODIZITAET_LABEL[p])}</option>)}
               </JosanWahl>
+            </label>{/* 26.10.2026 — Proprietaire : le LN suit les heures du Wochenplan ; l'Ist n'y entre que si on le veut. */}<label className="kst-feld"><span>{tt("Zeiten im Leistungsnachweis")}</span><JosanWahl value={fiche.lnwMitIstzeiten === true ? "ist" : ""} disabled={!darfSchreiben} title={ohneRecht} onChange={(e) => feldSetzen("lnwMitIstzeiten", e.target.value === "ist")} data-anker="kunden.lnw-istzeiten" data-testid="kst-lnw-istzeiten"><option value="">{tt("Aus dem Wochenplan (Standard)")}</option><option value="ist">{tt("Mit bestätigten Ist-Zeiten verbinden")}</option></JosanWahl></label>
+
+            {/* LN-ZUSCHLAG 30.10.2026 (Inhaber) : la ÜZ du LNW InfraGO = heures nettes au-delà de ce seuil, par Schicht ; vide = 8 h. Règle du LN, distincte de la ÜZ de la paie. */}
+            <label className="kst-feld">
+              <span>{tt("ÜZ im Leistungsnachweis ab (Stunden je Schicht)")}</span>
+              <GeduldigesFeld value={fiche.lnwUezAb != null ? String(fiche.lnwUezAb).replace(".", ",") : ""} className="inp" disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
+                placeholder={tt("8 (Standard)")} inputMode="decimal" data-testid="kst-lnw-uez-ab"
+                pruefen={(v) => feldUrteil("lnwUezAb", v)}
+                onCommit={(v) => feldSetzen("lnwUezAb", v)} />
             </label>
 
             <label className="kst-feld kst-breit">

@@ -7,7 +7,7 @@
 //  `state:qualis` réunis (défaut C4), le Fuhrpark, les Anträge, l'Aushang, les
 //  Berichte ; la paie EN DERNIER parmi les domaines anciens ; l'Unterkunft à
 //  part, puisqu'elle n'a rien à migrer (C10). L'ordre définitif est la
-//  décision ② de Wilfrid (§15) : elle n'est pas tombée (Q-Datencenter ① ne
+//  décision ② de Proprietaire (§15) : elle n'est pas tombée (Q-Datencenter ① ne
 //  tranche que la bascule de lecture, et la refuse). Ce fichier suit donc la
 //  recommandation du concept, et le rapport le met dans `offen`.
 //
@@ -33,6 +33,10 @@ export const K2_DOMAENEN = Object.freeze([
     id: "tankbelege", reihenfolge: 1,
     module: Object.freeze(["tb", "anf"]),
     quellen: Object.freeze(["state:fuelreq"]),
+    // 26.10.2026 · W2 P02 — ce que le semis de CE domaine doit LIRE (clés de
+    // `datencenterRepository.quellen`) : les pièces `tb`/`anf` naissent toutes
+    // dans `state:fuelreq`. Un domaine sans `lesen` relit les seize sources.
+    lesen: Object.freeze(["state:fuelreq"]),
     autoritaet: "kraftstoff",
     nachfuehren: true,
     // Ce que le module Kraftstoff écrit ENCORE comme forme documentaire sur

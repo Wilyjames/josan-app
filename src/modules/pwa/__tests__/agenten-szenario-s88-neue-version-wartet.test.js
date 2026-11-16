@@ -49,7 +49,7 @@ describe("Décision du 06.09 · la mise à jour prend la main automatiquement", 
     expect(src).toContain('const istUpdate = !!self.registration.active;');
     expect(src).toContain('await c.put(UPDATE_MARKER, new Response(istUpdate ? "1" : "0"));');
     expect(src).toContain('if (istUpdate) {');
-    // 14.10.2026, Wilfrid : « quand on fait un update pendant que quelqu'un travaille, ça le déconnecte ».
+    // 14.10.2026, Proprietaire : « quand on fait un update pendant que quelqu'un travaille, ça le déconnecte ».
     expect(src, "le worker ne recharge plus personne sous les doigts").not.toContain("client.navigate(");
     expect(src).toContain('client.postMessage({ typ: "neue-version", build: BUILD })');
     const main = fs.readFileSync(new URL("../../../main.jsx", import.meta.url), "utf8");
@@ -141,8 +141,11 @@ describe("S88 · le rechargement automatique n'efface plus la saisie", () => {
     installiereChunkNeuladung({ fenster: f, speicher: lager(), laeuftEingabe: () => true });
     f.feuere({ preventDefault: stop });
     expect(f.reloads).toHaveLength(0);
-    // L'erreur est tout de même empêchée de casser le rendu en cours.
-    expect(stop).toHaveBeenCalled();
+    // R3.4 · 27.10.2026 (U6) : l'erreur N'EST PLUS empêchée pendant la saisie.
+    // L'empêcher ne protégeait rien : Vite résout alors l'import à `undefined`
+    // et l'écran tombait sans être reconnu (r34-u6-chunk-nach-deploy). L'erreur
+    // vraie passe à la barrière, qui attend la fin de la saisie pour recharger.
+    expect(stop).not.toHaveBeenCalled();
   });
 
   it("la saisie refusée ne consomme pas la fenêtre : le rechargement reste possible ensuite", () => {

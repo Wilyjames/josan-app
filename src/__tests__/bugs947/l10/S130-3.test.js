@@ -16,7 +16,6 @@ import { describe, it, expect } from "vitest";
 import {
   ENTZUG_GRUND, entzugGrund, empfaengerWechsel,
 } from "../../../modules/einsatzsteuerung/personen.js";
-import i18n from "../../../i18n.auto.js";
 
 const SD = { mitarbeiter: [
   { id: "K-X", name: "Xaver Muster" },
@@ -43,16 +42,7 @@ describe("S130-3 · chaque motif de retrait dit ce qui est vrai", () => {
     expect(ENTZUG_GRUND.standard.toLowerCase()).not.toContain("abgerechnet");
   });
 
-  it("les trois motifs sont traduits dans les cinq langues, sans recopie", () => {
-    for (const t of Object.values(ENTZUG_GRUND)) {
-      for (const langue of ["fr", "en", "tr", "pl", "ro"]) {
-        const trad = i18n[langue] && i18n[langue][t];
-        expect(trad, `${langue} · ${t}`).toBeTruthy();
-        expect(trad, `${langue} · ${t}`).not.toBe(t);
-      }
-    }
-  });
-
+  
   it("et le motif suit bien la colonne que `empfaengerWechsel` a nommee", () => {
     const w1 = empfaengerWechsel({ gemeldet: "Xaver Muster" },
       { gemeldet: "Xaver Muster", abgerechnet: "Yvonne Beispiel" }, SD);

@@ -19,7 +19,7 @@
    "eingabe": {
     "unterkunft": "VT2609-U01 Mannheim",
     "bett": "M16",
-    "mitarbeiter": "M10 Tobias Reim",
+    "mitarbeiter": "M10 Mitarbeiter 10",
     "von": "2026-12-14",
     "bis": "2026-12-18"
    },
@@ -123,7 +123,7 @@
     "werte": [
      {
       "was": "Cloche dispo:unterkunft",
-      "wert": "Bett doppelt belegt: VT2609-U01 Mannheim · Tobias Reim ist trotzdem eingetragen (Regel 15: melden, nicht sperren)"
+      "wert": "Bett doppelt belegt: VT2609-U01 Mannheim · Mitarbeiter 10 ist trotzdem eingetragen (Regel 15: melden, nicht sperren)"
      }
     ]
    },
@@ -238,7 +238,7 @@
    "eingabe": {
     "unterkunft": "VT2609-U01 Mannheim",
     "bett": "M16",
-    "mitarbeiter": "M10 Tobias Reim",
+    "mitarbeiter": "M10 Mitarbeiter 10",
     "von": "2026-12-14",
     "bis": "2026-12-11",
     "geste": "Auszug heute"
@@ -311,7 +311,7 @@
    "eingabe": {
     "unterkunft": "VT2609-U01 Mannheim",
     "bett": "M16",
-    "mitarbeiter": "M10 Tobias Reim",
+    "mitarbeiter": "M10 Mitarbeiter 10",
     "von": "2026-12-14",
     "bis": "2026-12-14",
     "motif": "irrtümlich belegt, M10 wohnt in Mannheim"

@@ -75,10 +75,13 @@ describe("① la question posee — `darfKaskade`, une seule autorite", () => {
     }
   });
 
-  it("un role NON declare n'invente pas un droit — mais il est NOMME", () => {
+  // HOTFIX 06.11.2026 (audit prod, H1.1) : « l'appelant d'avant se comporte comme avant » était
+  //  le passe-droit — le rôle inconnu est désormais un REFUS ; l'appelant muet est jugé sur la
+  //  session (`kaskadeRolle`), et la DEMO sans rôle passe comme avant (④ ci-dessous, en DEMO).
+  it("un role NON declare n'invente pas un droit — il est REFUSÉ, et NOMMÉ", () => {
     for (const x of [null, undefined, ""]) {
       const d = darfKaskade(x);
-      expect(d.ok, "l'appelant d'avant se comporte comme avant").toBe(true);
+      expect(d.ok, "aucun rôle connu : refus (H1.1)").toBe(false);
       expect(d.geprueft, "…et l'etat le dit : aucun controle n'a eu lieu").toBe(false);
       expect(d.grund).toBe("rolle_nicht_erklaert");
     }

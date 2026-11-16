@@ -1,22 +1,23 @@
 {
- "erzeugtAm": "2026-10-23T19:11:53.771Z",
+ "erzeugtAm": "2026-11-05T08:01:19.274Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 469,
-  "wachsend": 261,
-  "festeBreiten": 12
+  "reihen": 500,
+  "wachsend": 311,
+  "festeBreiten": 16
  },
  "summe": {
-  "ohneBoden": 1,
+  "ohneBoden": 8,
   "feldOhneBoden": 0,
   "ohneBelang": 0,
   "festeBreite": 0,
-  "nichtGelesen": 7,
-  "dateien": 1,
-  "gelesene": 225
+  "nichtGelesen": 11,
+  "dateien": 2,
+  "gelesene": 318
  },
  "proDatei": {
-  "src/modules/smart/components/DossierSchirm.jsx": 1
+  "src/modules/smart/components/DossierSchirm.jsx": 1,
+  "src/modules/tutorial-integriert/SeitenFuehrung.jsx": 7
  },
  "faelle": [
   {
@@ -27,6 +28,69 @@
    "spalte": "ds-text",
    "knoepfe": 1,
    "text": "<span className=\"ds-text\">{tt(x.text)}</span>"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+   "zeile": 362,
+   "reihe": "tut-akt",
+   "spalte": "tut-btn",
+   "knoepfe": 2,
+   "text": "<button type=\"button\" className=\"tut-btn\" ref={weiterRef} data-anker=\"tutorial.seite-beend"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+   "zeile": 383,
+   "reihe": "tut-akt",
+   "spalte": "tut-btn",
+   "knoepfe": 4,
+   "text": "<button type=\"button\" className=\"tut-btn\" data-anker=\"tutorial.seite-nochmal\" onClick={() "
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+   "zeile": 384,
+   "reihe": "tut-akt",
+   "spalte": "tut-btn",
+   "knoepfe": 4,
+   "text": "{onAlle ? <button type=\"button\" className=\"tut-btn\" data-anker=\"tutorial.seite-alle\" onCli"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+   "zeile": 385,
+   "reihe": "tut-akt",
+   "spalte": "tut-btn",
+   "knoepfe": 4,
+   "text": "<button type=\"button\" className=\"tut-btn tut-btn-stark\" ref={weiterRef} data-anker=\"tutori"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+   "zeile": 409,
+   "reihe": "tut-akt",
+   "spalte": "tut-btn",
+   "knoepfe": 3,
+   "text": "<button type=\"button\" className=\"tut-btn\" data-anker=\"tutorial.seite-zurueck\" disabled={er"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+   "zeile": 410,
+   "reihe": "tut-akt",
+   "spalte": "tut-btn",
+   "knoepfe": 3,
+   "text": "<button type=\"button\" className=\"tut-btn\" data-anker=\"tutorial.seite-beenden\" onClick={sch"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/modules/tutorial-integriert/SeitenFuehrung.jsx",
+   "zeile": 411,
+   "reihe": "tut-akt",
+   "spalte": "tut-btn",
+   "knoepfe": 3,
+   "text": "<button type=\"button\" className=\"tut-btn tut-btn-stark\" ref={weiterRef} data-anker=\"tutori"
   }
  ]
 }

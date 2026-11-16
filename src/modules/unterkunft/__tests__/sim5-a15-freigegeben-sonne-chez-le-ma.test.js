@@ -2,7 +2,7 @@
 //  SIM5 — TRAIN 5 · A15, VOLET ② : « FREIGEGEBEN » SONNE CHEZ LE MA, ET
 //  C'EST UN VEILLEUR QUI LE POSE.
 //
-//  ORDRE DE WILFRID (22.10, 21 h 00) : « et la personne concerner voit sur
+//  ORDRE DE PROPRIETAIRE (22.10, 21 h 00) : « et la personne concerner voit sur
 //  ces info q un unterkunft a ete freigegeben ».
 //
 //  CE QUE LA RELECTURE DU LOT B A MESURE (9566e33a9, trouvaille 2, fichier
@@ -36,6 +36,7 @@ import { join } from "node:path";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import * as PF from "../planFreigabe.js";
+import { UK_ENTSCHEIDUNG_ROH_QK } from "../entscheidungRoh.js";   // UK-08
 import { UNTERKUNFT_SCHRITTE } from "../entscheidung.js";
 
 beforeEach(() => {
@@ -172,8 +173,13 @@ describe("A15 ② — le veilleur pose l'avis (motif de la maison)", () => {
   const CODE = sansCommentaires(SRC);
 
   it("⑦ UnterkunftWaechter lit les dossiers sous la cle du MODULE", () => {
-    expect(CODE).toMatch(/queryKey:\s*\["unterkunft",\s*"entscheidungen"\]/);
-    expect(CODE).toMatch(/unterkunftEntscheidungRepository\.liste\(\)/);
+    // 14.11.2026 (UK-08, audit 08-B4) : la clé des décisions se lit UNE fois. Le veilleur
+    // garde la clé du MODULE — UK_ENTSCHEIDUNG_ROH_QK vaut ["unterkunft", "entscheidung-roh"],
+    // donc le même préfixe et la même invalidation — et tire sa liste par `select`.
+    expect(CODE).toMatch(/queryKey:\s*UK_ENTSCHEIDUNG_ROH_QK/);
+    expect(CODE).toMatch(/ukEntscheidungenAus/);
+    expect(CODE).toMatch(/unterkunftEntscheidungRepository\.beides\(\)/);
+    expect(UK_ENTSCHEIDUNG_ROH_QK[0], "la cle garde le prefixe du module").toBe("unterkunft");
   });
 
   it("⑧ il emet par `freigabeGlocken` et balaie sous SON prefixe, avec la liste de survie", () => {

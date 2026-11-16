@@ -21,7 +21,7 @@
 //
 //  CE QUE CE LOT S INTERDIT, ET CE QU IL REND A LA PLACE.
 //
-//  LA REGLE (ordre de Wilfrid du 13.09, « ne pas effacer les donnees de
+//  LA REGLE (ordre de Proprietaire du 13.09, « ne pas effacer les donnees de
 //  test »). Le staging porte la campagne VT2609 : quinze Mitarbeiter, sept
 //  Baustellen, des Schichten, des Nachweise, des decisions de paie. Une
 //  recette a le droit de defaire CE QU ELLE A FABRIQUE ELLE-MEME, sous une
@@ -693,7 +693,7 @@ async function zumBereich(page, o, gruppe, eintrag, vue) {
   return { ok: false, grund: r.grund || `entree « ${eintrag} » (vue ${vue}) non atteinte`, aktiv: r.aktiv };
 }
 
-const zuDokumente = (page, o) => zumBereich(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine", "dokumente");
+const zuDokumente = (page, o) => zumBereich(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen", "dokumente");
 const zuSchulungen = (page, o) => zumBereich(page, o, "PERSONAL & KOSTEN", "Schulungen", "schulungen");
 const zuUrlaub = (page, o) => zumBereich(page, o, "PERSONAL & KOSTEN", "Urlaub", "urlaubverw");
 

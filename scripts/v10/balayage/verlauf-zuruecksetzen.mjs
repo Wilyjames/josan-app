@@ -1,6 +1,6 @@
 // ============================================================
 //  V10 · BALAYAGE — REMETTRE À ZÉRO LE VERLAUF « WER HAT WAS GETAN »
-//  (ordre de Wilfrid du 12.09.2026, Wortlaut 196).
+//  (ordre de Proprietaire du 12.09.2026, Wortlaut 196).
 //
 //  Ce fichier ne change AUCUNE règle de l'application : le journal reste
 //  append-only pour tout le monde, et l'écran Verlauf n'a toujours aucun
@@ -51,6 +51,7 @@
 //    node scripts/v10/balayage/verlauf-zuruecksetzen.mjs --welt=prod --wiederherstellen=<ts>
 //        → remet le journal et ses archives tels que la photo <ts> les porte
 // ============================================================
+import { historischGesperrt } from "../../lib/historisch.mjs";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -88,7 +89,7 @@ export function backupKey(stempel) { return `${BACKUP_PRAEFIX}:${stempel}`; }
 
 /** Le motif que l'audit et l'acte fondateur portent, mot pour mot. */
 export function grundText(wortlaut) {
-  return `Zurücksetzen auf Anordnung von Wilfrid (12.09.2026, Wortlaut 196): „${wortlaut}“`;
+  return `Zurücksetzen auf Anordnung von Proprietaire (12.09.2026, Wortlaut 196): „${wortlaut}“`;
 }
 
 /** L'entrée d'AUDIT (`state:admin_reset_audit`), dans la forme de
@@ -223,8 +224,8 @@ async function photosListe(jeton, ref) {
     `select key, length(value) as bytes from ${APP_STATE} where key like ${sqlText(BACKUP_PRAEFIX + ":%")} order by key`), "photos");
 }
 /** La personne qui ordonne le geste — nommée, jamais un rôle ni une adresse
- *  (n°159 : le journal nomme un être humain). L'ordre est de Wilfrid. */
-const WER = "Wilfrid";
+ *  (n°159 : le journal nomme un être humain). L'ordre est de Proprietaire. */
+const WER = "Proprietaire";
 
 const kurz = (ts) => (ts ? String(ts).replace("T", " ").slice(0, 19) : "—");
 function journalDrucken(name, j) {
@@ -402,5 +403,6 @@ async function main() {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  historischGesperrt("verlauf-zuruecksetzen");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
   main().catch((e) => { console.error(`ÉCHEC : ${e.message}`); process.exitCode = 1; });
 }

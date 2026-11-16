@@ -9,6 +9,11 @@
 // ============================================================
 import { namensSchluessel } from "../lib/format.js"; // n°345
 import { describe, it, expect, beforeEach } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées (2026–2028) ;
+//  sans horloge tenue il rougit au rejeu daté (29.02.2028, 00:30 Berlin l'été). Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 import { MEM, setDemo } from "../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
 import {
@@ -350,16 +355,16 @@ describe("C · l'argent roule — le carburant de bout en bout", () => {
 // ============================================================
 describe("D · les papiers — documents, verrous, DSGVO", () => {
   it("D1 · un document Pflicht expire → le MA sort de la planification, motif nommé", async () => {
-    const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "Bahnarzt", pflicht: true });
+    const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "Aufenthaltstitel", pflicht: true });
     const d = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: CARLA.id, typId: typ.id, ablaufAm: "2020-01-01" });
     await verwaltungRepository.dokumentPruefen({ id: d.id, status: "geprueft", akteur: "Verwaltung" });
     const vw = await verwaltungRepository.uebersicht();
     const g = nichtPlanbar([CARLA], vw.maDokumente, vw.dokumentTypen, vw.maFunktionen);
     expect(g.map((x) => x.id)).toContain(CARLA.id);
-    expect(g[0].gruende[0].typName).toBe("Bahnarzt");
+    expect(g[0].gruende[0].typName).toBe("Aufenthaltstitel");
   });
   it("D2 · la Verwaltung renouvelle → Carla redevient planifiable le jour même", async () => {
-    const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "Bahnarzt", pflicht: true });
+    const typ = await verwaltungRepository.dokumentTypSpeichern({ name: "Aufenthaltstitel", pflicht: true });
     const alt = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: CARLA.id, typId: typ.id, ablaufAm: "2020-01-01" });
     await verwaltungRepository.dokumentPruefen({ id: alt.id, status: "geprueft", akteur: "Verwaltung" });
     const neu = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: CARLA.id, typId: typ.id, ablaufAm: "2027-01-01" });
@@ -434,7 +439,7 @@ describe("D · les papiers — documents, verrous, DSGVO", () => {
 describe("E · véhicules en mouvement", () => {
   it("E1 · le matin : GG-JS 1 passe à Anna — période ouverte, auteur connu", async () => {
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 1", typ: "auto", verbrauch: "7.5", tuevBis: "2027-06-01" });
-    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // P1-033 (décision Proprietaire 07.08) : la Zuordnung exige un permis
     // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
     await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
@@ -666,7 +671,7 @@ describe("G · absences & remplacements — la journée qui change", () => {
   });
   // DÉCISION DU 11.08 — LE COLLÈGUE ACCEPTE D'ABORD.
   //
-  // Wilfrid : « il doit accepter d'abord ». Jusqu'à ce jour, l'Einsatzleitung
+  // Proprietaire : « il doit accepter d'abord ». Jusqu'à ce jour, l'Einsatzleitung
   // accordait un Tausch sans que Bernd — celui qui allait prendre la Schicht —
   // ait été consulté ni même prévenu. Le scénario jouait donc un circuit
   // incomplet : « demandé, ciblé, tranché », sans l'étape où l'on demande à
@@ -694,7 +699,7 @@ describe("G · absences & remplacements — la journée qui change", () => {
       id: t.id, status: "genehmigt", notiz: "Bernd übernimmt", bearbeitetVon: "Einsatzleitung" });
     expect(e.status).toBe("genehmigt");
   });
-  it("G8 · l'heure changée pendant l'absence → au retour d'Anna, sa coche TIENT (ordre de Wilfrid du 22.10, 15 h 12)", async () => {
+  it("G8 · l'heure changée pendant l'absence → au retour d'Anna, sa coche TIENT (ordre de Proprietaire du 22.10, 15 h 12)", async () => {
     // Avant le 22.10, Anna devait re-confirmer. L'ordre (famille clause 553,
     // volet 5 Istzeiten) : l'Uhrzeit ne périme plus une Bestätigung — elle
     // voit le nouvel horaire, rien à re-signer.

@@ -20,10 +20,11 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
 import { nachweisPaketVorbereiten } from "../nachweisPaketVorbereiten.js";
-import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
+import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../../../lib/dokument/geraet.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+import { kastenZeitraumHinweis, kaestenImZeitraum } from "../paketZeitraum.js";   // BA06-B4
 
 export default function DatencenterNachweisPaket({ weeks = null, drole = null, akteur = null, einstellungen = null }) {
   const kaesten = useMemo(() => (kaestenAusWochen(weeks) || []).filter((k) => k.titel), [weeks]);
@@ -35,6 +36,9 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
   const [fehler, setFehler] = useState("");
 
   const gewaehlt = kaesten.find((k) => k.key === kasten) || null;
+  const [ganzeBaustelle, setGanzeBaustelle] = useState(false);   // BA06-B4 étape 2 : le mois d'une Baustelle (Wortlaut l.4188)
+  const zielKaesten = ganzeBaustelle ? kaestenImZeitraum(kaesten, gewaehlt, von, bis) : (gewaehlt ? [gewaehlt] : []);
+  const abdeckung = { tage: Object.fromEntries(zielKaesten.flatMap((k) => Object.values(k.tage || {})).map((t, i) => [i, t])) };
   const grund = !gewaehlt ? tt("Zuerst einen Kasten wählen.")
     : (!von || !bis) ? tt("Zuerst den Zeitraum wählen.")
       : von > bis ? tt("Der Zeitraum endet vor seinem Beginn.") : "";
@@ -46,11 +50,11 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
     try {
       const r = await nachweisPaketVorbereiten({
         ziel: { art: "kasten", id: gewaehlt.key, bezeichnung: gewaehlt.titel },
-        ziele: [{ art: "kasten", id: gewaehlt.key, bezeichnung: gewaehlt.titel }],
+        ziele: (zielKaesten.length ? zielKaesten : [gewaehlt]).map((k) => ({ art: "kasten", id: k.key, bezeichnung: k.titel })),
         zeitraum: { von, bis }, weeks: weeks || [], von: akteur, drole, einstellungen,
       });
       setPaket(r);
-      await nachweisPaketHerunterladen(r.manifest);
+      await nachweisPaketHerunterladen(r.manifest); try { await nachweisPaketPdfHerunterladen(r.manifest, { erstelltVon: r.manifest.erstelltVon || null }); } catch (e) { setFehler(tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.") + (e && e.message ? ` (${e.message})` : "")); }   // P80/G21 (22 #5) : la version PDF lisible part avec, comme dans l'Akte ; le JSON d'abord, c'est lui qui prouve
     } catch (e) {
       setFehler(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden."));
     } finally { setLaeuft(false); }
@@ -82,6 +86,10 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
           {tt("bis")}{" "}
           <DatumFeld value={bis} onChange={(e) => { setBis(e.target.value); setPaket(null); }} data-anker="datencenter.nachweis-paket.bis" />
         </label>
+        <label className="akt-klein">
+          <input type="checkbox" checked={ganzeBaustelle} onChange={(e) => { setGanzeBaustelle(e.target.checked); setPaket(null); }} data-anker="datencenter.nachweis-paket.ganze-baustelle" />{" "}
+          {tt("alle Wochen dieser Baustelle im Zeitraum")}{ganzeBaustelle && zielKaesten.length ? ` (${zielKaesten.length})` : ""}
+        </label>
         <button type="button" className="akt-mehr" data-anker="datencenter.nachweis-paket.vorbereiten"
           onClick={vorbereiten} disabled={!!grund || laeuft}
           title={laeuft ? tt("Wird vorbereitet …") : (grund || tt("Die Nachweise des Kastens im Zeitraum mit Prüfsummen, Deckung und Mängelverzeichnis zusammenstellen"))}>
@@ -89,11 +97,15 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
         </button>
       </div>
       {fehler && <div className="akt-hinweis">{fehler}</div>}
+      {(() => { const h = gewaehlt && kastenZeitraumHinweis(abdeckung, von, bis); return h ? (   /* BA06-B4 : un Kasten est une semaine — la période réellement couverte est dite */
+        <div className="akt-hinweis" role="status" data-anker="datencenter.nachweis-paket.zeitraum-hinweis">
+          {tt("Der Kasten deckt nur")} {berlinDatum(h.von)} – {berlinDatum(h.bis)}: {tt("das Paket enthält nur diese Tage.")}
+        </div>) : null; })()}
       {m && (
         <div className="akt-klein akt-quelle" data-anker="datencenter.nachweis-paket.stand">
           {tt("Nachweis-Paket vorbereitet")}: {m.anzahl} {tt("Dokument(e)")}
           {" · "}{tt("Lücken")}: {m.luecken.length}
-          {" · "}<span className={`wchip ${m.vollstaendig ? "gruen" : "amber"}`}>
+          {" · "}<span className={`wchip ${m.vollstaendig ? "green" : "amber"}`}>
             {m.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}</span>
           <div data-anker="datencenter.nachweis-paket.deckung">
             {tt(DECKUNG_SATZ[d.ergebnis] || d.erklaerung)}

@@ -25,13 +25,13 @@ import { clean } from "../../lib/format.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { notationRepository } from "../notation/repository.js";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR, laufenderMonatOffline } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 // 05.09.2026 · S63 — le constat négatif touche le TRANSPORT du lendemain :
 // la règle du conducteur manquant vit chez la Fahrgemeinschaft et y reste,
 // on l'APPELLE (doctrine S-072 : la recopier ici la ferait diverger).
-import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js";
-import { logEreignis } from "../../lib/verlauf.js";
-import { korrekturPruefen } from "./abschluss.js";
+import { fahrerAusgefallen, fahrerZurueck } from "../fahrgemeinschaft/repository.js"; import { fgKaskadeRefusMelden } from "../fahrgemeinschaft/kaskadeRefus.js";   // H3 · tour 3 : le refus de la cascade se dit à l'écran
+import { logEreignis } from "../../lib/verlauf.js"; import { glockeFuerMaGesendet } from "../einsatzsteuerung/planSenden.js";   //  hotfix 06.11 c)
+import { korrekturPruefen } from "./abschluss.js"; import { krankZurueckMelden } from "./krankZurueck.js";
 // 03.09 (17 h 30) — LA CLOCHE DU CONSTAT NEGATIF PARLE SIX LANGUES. R10/A8
 // avait nomme la dette : le texte etait ASSEMBLE en allemand hors `tt()` — la
 // date et la Baustelle tombaient au MILIEU de la phrase, donc aucune de ses
@@ -41,8 +41,8 @@ import { korrekturPruefen } from "./abschluss.js";
 // la Baustelle et le motif restent des DONNEES entre elles. La cloche est
 // ECRITE une fois et relue longtemps : on traduit A L ECRITURE, comme
 // `verwaltung/repository.js` le fait pour ses cloches de documents.
-import { tt } from "../../i18n.js";
-import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler,
+import { tt } from "../../i18n.js"; import { schalterAn } from "../../data/backendFlag.js"; export const ABZUG_NACH_GRUND_SCHALTER = "notation:abzug_nach_grund"; const abzugNachGrundAn = () => { try { return schalterAn(ABZUG_NACH_GRUND_SCHALTER); } catch { return false; } };   // P85 (T41) : QCM K27.4b derrière un Schalter (Standard AUS = −5 pour tout motif, comme hier) ;   // FAUTE-A2-partiels-08 (13.11) : interrupteur du cadenas (fin de fichier)
+import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler, ausfallNoteDelta,
   // 06.09.2026 · décision 38 — la règle de la Meldung du Sakra vit en logique
   // pure (motif reconduit, clic sans effet, état d'avant sous ses deux formes) :
   // la porte l'APPELLE, elle ne la recopie pas (doctrine S-072).
@@ -99,14 +99,14 @@ async function ziehOkGlockeZurueck(tag, schichtKey) {
 async function fahrerAusfall(maId, schichtDatum, { grund, akteur } = {}) {
   const tag = tagIso(schichtDatum);
   if (!maId || !tag) return;
-  try { await fahrerAusgefallen(maId, tag, { grund, akteur }); }
-  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft", e); }
+  try { await fahrerAusgefallen(maId, tag, { grund, akteur, hintergrund: true }); }   // H3 · tour 2 : écrivain de fond (conséquence d'un constat), « inconnu » vaut « fermé »
+  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft", e); fgKaskadeRefusMelden(e, "ausfall"); }
 }
 async function fahrerWiederDa(maId, schichtDatum, { akteur } = {}) {
   const tag = tagIso(schichtDatum);
   if (!maId || !tag) return;
-  try { await fahrerZurueck(maId, tag, { akteur }); }
-  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft (zurück)", e); }
+  try { await fahrerZurueck(maId, tag, { akteur, hintergrund: true }); }   // H3 · tour 2 : idem
+  catch (e) { console.warn("[durchfuehrung] Fahrgemeinschaft (zurück)", e); fgKaskadeRefusMelden(e, "zurueck"); }
 }
 
 /** SCÉNARIO 1B, en un seul geste : la pénalité de fiabilité posée par un
@@ -149,7 +149,7 @@ const invalidate = () => {
  *  est-elle recevable ? Rend `null` quand la question ne se pose pas : mois
  *  ouvert, ou date inconnue (on ne bloque pas sur ce qu'on ne sait pas —
  *  l'absence de donnée n'est pas une preuve de faute). */
-export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } = {}) {
+export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId, objekt } = {}) {   // P055-F3 : `objekt` passe à korrekturPruefen
   // 16.10.2026 · BUGS-947 S120-1 — LE MEME LECTEUR DE JOUR QUE SES VOISINS.
   // Cette porte coupait aux dix premiers caractères, alors que `tagIso`, dix
   // lignes plus haut dans CE fichier, existe justement pour les deux formes
@@ -163,19 +163,19 @@ export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } =
   const tag = tagIso(schichtDatum);
   const monat = tag.slice(0, 7);
   if (!/^\d{4}-\d{2}$/.test(monat)) return null;
-  let geschlossen;
-  try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
-  catch { return null; } // magasin illisible : on ne transforme pas ça en refus
-  if (!geschlossen) return null;
+  let geschlossen, unlesbar = false, gelesen = false;
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; }
+  catch { unlesbar = true; } // H3 · 06.11.2026, décision (b) du coordinateur : un magasin illisible n'est plus un mois ouvert — la règle du mois CLOS s'applique, et le refus le dit (abschluss/monatUnlesbar.js)
+  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen() && !laufenderMonatOffline(monat, { gelesen }); if (!geschlossen && !unlesbar) return null;   // ba04-9 : mois en cours, appareil hors ligne → le constat part en file
   // dernier jour du mois clos — la borne que lit korrekturPruefen
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
     .toISOString().slice(0, 10);
-  return korrekturPruefen({
+  return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({
     rolle: clean(rolle).toLowerCase(),
     grund: clean(notiz) || grundLabel(grundId) || "",
-    schichtDatum: tag, monatsabschlussBis: bis,
+    schichtDatum: tag, monatsabschlussBis: bis, ...(objekt ? { objekt } : {}),
     betrifftGeld: true, // un constat de Durchführung commande toujours la paie
-  });
+  }));
 }
 
 const _durchfuehrungRepositoryRoh = {
@@ -240,7 +240,7 @@ const _durchfuehrungRepositoryRoh = {
    *  devait empêcher. Profil autorisé, motif, et la correction entre au
    *  Verlauf sous son nom : « späte Korrektur » ou « Nachtrag nötig ». */
   async setzen({ tag, name, maId, schichtKey, status, grundId, notiz, akteur, rolle,
-    baustelle, datumLabel, schichtDatum }) {
+    baustelle, datumLabel, schichtDatum, gesehen }) {   // P051-F4 : `gesehen` = le statut que l’écran affichait (facultatif)
     if (!tag || !name || !schichtKey) throw new Error("Schicht unvollständig");
     if (!DURCH_STATUS.includes(status)) throw new Error("Unbekannter Status");
     // S-072 : le motif se vérifie au point de passage unique, pas seulement à
@@ -265,7 +265,7 @@ const _durchfuehrungRepositoryRoh = {
     // désigne. Sans lui, la seconde porte (`alleDurchgefuehrt`, qui ne reçoit
     // que des lignes d'écran) ne saurait pas de QUI reprendre la pénalité
     // qu'un constat négatif a posée : elle laissait le −5 en place.
-    const vorherEintrag = (alt.schichten && alt.schichten[schichtKey]) || null;
+    const vorherEintrag = (alt.schichten && alt.schichten[schichtKey]) || null; { const jetztSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (gesehen != null && String(gesehen) !== jetztSt && jetztSt !== status) throw new Error(`Inzwischen festgestellt: ${jetztSt === "durchgefuehrt" ? "durchgeführt" : jetztSt === "nicht_durchgefuehrt" ? "nicht durchgeführt" : jetztSt} — bitte neu laden und erneut entscheiden.`); }   // P051-F4 : deux onglets, le constat de l’autre ne s’écrase pas à l’aveugle
     const maIdEintrag = maId || (vorherEintrag && vorherEintrag.maId) || null;
 
     // 18.10.2026 · train 4, colonne PRÜFSTAND — LE REJEU NE RÉÉCRIT PLUS LE
@@ -283,7 +283,7 @@ const _durchfuehrungRepositoryRoh = {
     // (vt2609-welt, « aucune ligne acceptée sans rien écrire ») a compté une
     // porte d'argent qui ACCEPTE dans un mois clos sans écrire — la base de
     // la décision de phase F changée par une clause à moi. La famille entière
-    // appartient à Wilfrid : dans un mois clos, la porte refuse ou passe par
+    // appartient à Proprietaire : dans un mois clos, la porte refuse ou passe par
     // la porte de service motivée, même pour une répétition ; le no-op ne
     // vaut que là où écrire serait permis.
     const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId: grund });
@@ -293,7 +293,7 @@ const _durchfuehrungRepositoryRoh = {
     const unveraendert = vorherSt === status && (status === "offen"
       || ((vorherEintrag.grundId || "") === (status === "nicht_durchgefuehrt" ? grund : "")
         && (vorherEintrag.notiz || "") === (clean(notiz) || "")));
-    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null;
+    if (unveraendert) return vorherEintrag ? { ...vorherEintrag, unveraendert: true } : null; if (cadenasAn() && await cadenasZu(tag, schichtKey)) throw new Error(CADENAS_FEHLER);   // FAUTE-A2-partiels-08 (13.11) : sous EIN, rien ne change sous une Kontrolle close (fin de fichier)
 
     if (status === "offen") {
       delete schichten[schichtKey]; // retour à « rien constaté »
@@ -331,7 +331,7 @@ const _durchfuehrungRepositoryRoh = {
     // lignes plus haut). Il se journalise TOUJOURS. La distinction reste : le
     // cas clos garde son nom `korrektur_<art>`, l'ordinaire prend le sien.
     // 02.09.2026, agents · Q20 — « on ne journalise pas un no-op » (tranché
-    // par Wilfrid). 18.10.2026 : le no-op se reconnaît désormais EN HAUT de la
+    // par Proprietaire). 18.10.2026 : le no-op se reconnaît désormais EN HAUT de la
     // porte, avant l'écriture et avant le verrou (n°465) — arrivé ici, le
     // geste a toujours changé quelque chose, et sa ligne part toujours.
     {
@@ -343,13 +343,13 @@ const _durchfuehrungRepositoryRoh = {
           grund: clean(notiz) || grundLabel(grund) || null,
           ref: { tag, name, schichtKey, schichtDatum },
           details: korrektur
-            ? { art: korrektur.art, wort: korrektur.wort,
+            ? { art: korrektur.art, wort: korrektur.wort, ...(korrektur.monatUnlesbar ? { monatUnlesbar: true, stand: MONAT_UNLESBAR } : {}),
               wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis }
             : { baustelle: baustelle || null, datum: datumLabel || null },
         });
       } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
     }
-
+    let krankZurueck = null; if (status === "offen" && vorherSt === "nicht_durchgefuehrt" && ((vorherEintrag && vorherEintrag.grundId) || "") === "krank") { try { const { krankDfZuruecknehmenAn } = await import("../abwesenheit/krankDfSchalter.js"); if (krankDfZuruecknehmenAn()) { const { krankAusDurchfuehrungZuruecknehmen } = await import("../abwesenheit/ausDurchfuehrung.js"); const zr = await krankAusDurchfuehrungZuruecknehmen({ name, tag: schichtDatum, akteur }); krankZurueck = { zurueckgenommen: !!(zr && zr.ok && !zr.unveraendert), ...(zr && !zr.ok ? { grund: zr.fehler || (zr.fehlt ? "keine offene Krankmeldung" : zr.entschieden ? "schon entschieden" : zr.monatZu ? "Monat geschlossen" : "abgelehnt") } : {}) }; if (zr && !zr.ok) { await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung", prioritaet: "wichtig", id: `krank-df-zurueck:${clean(name)}:${schichtDatum}`, titel: "Durchführung korrigiert — Krankmeldung prüfen", text: `${clean(name)}: ${schichtDatum} — der Befund „Krank gemeldet“ wurde zurückgenommen; die Krankmeldung konnte nicht automatisch storniert werden (${krankZurueck.grund}).`, ziel: { view: "antr" } }).catch(() => {}); } } } catch (e) { console.warn("[durchfuehrung] Krankmeldung zurück", e); krankZurueck = { zurueckgenommen: false, grund: String((e && e.message) || e) }; } }   /* ba04-8 (P03c) sous read_from["abwesenheit:krank_df_zuruecknehmen"] (AUS = aujourd'hui) : le retour à « offen » d'un constat « nicht durchgeführt — krank » retire sa Krankmeldung krank-df ; porte refusée → cloche Verwaltung. Posé en tête de la ligne : fichier zeilenneutral (LAUF-4) */ await krankZurueckMelden({ vorherEintrag, status, grund, name, schichtDatum, baustelle, akteur }).catch(() => {}); let krankmeldung = null; if (status === "nicht_durchgefuehrt" && grund === "krank") {   /* m1/ba-04 (revue H3) : un « Krank gemeldet » repris le dit à la Verwaltung */ try { const { krankAusDurchfuehrung } = await import("../abwesenheit/ausDurchfuehrung.js"); const kr = await krankAusDurchfuehrung({ name, maId: maIdEintrag, tag: schichtDatum, akteur, baustelle }); krankmeldung = kr && typeof kr === "object" ? { angelegt: !!kr.angelegt, ...(kr.grund ? { grund: kr.grund } : {}) } : { angelegt: !!kr }; } catch (e) { console.warn("[durchfuehrung] Krankmeldung", e); krankmeldung = { angelegt: false, grund: String((e && e.message) || e) }; } }   /* P051-F3 : le résultat de la Krankmeldung voyage avec la pièce rendue */   // 27.10.2026 (R3.2, F9) : le constat « Krank gemeldet » ouvre une Krankmeldung « zu klären »
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
@@ -423,10 +423,10 @@ const _durchfuehrungRepositoryRoh = {
         ziel: { tab: "plan" },
       });
       // Note de fiabilité : une seule fois par Schicht (refId = la clé).
-      if (maId) {
-        try {
+      if (maId) { const delta = abzugNachGrundAn() ? ausfallNoteDelta(grund) : -5;   // P85 · QCM K27.4b : sous Schalter EIN, « krank » et « storniert » ne coûtent rien et retirent le point déjà posé (nimmNoteZurueck) ; AUS = −5 comme hier
+        if (!delta) await nimmNoteZurueck(maId, tag, schichtKey); else try {
           await notationRepository.bewertungEinmalig({
-            mitarbeiterId: maId, quelle: "manuell", delta: -5,
+            mitarbeiterId: maId, quelle: "manuell", delta,
             refTabelle: "durchfuehrung", refId: `${tag}:${schichtKey}`,
             notiz: `Schicht nicht durchgeführt${wo}${warum ? " — " + warum : ""}`,
             erstelltVon: akteur || "Einsatzplanung",
@@ -460,7 +460,7 @@ const _durchfuehrungRepositoryRoh = {
     //     trente cloches que personne n'a demandées. La cloche suit le geste
     //     NOMMÉ, ligne à ligne — celui de Nina qui clôt sa Kontrolle.
     // ------------------------------------------------------------
-    if (status === "durchgefuehrt" && maId) {
+    if (status === "durchgefuehrt" && maId && glockeFuerMaGesendet({ tag, name, waState: await sGet("state:wa", {}) })) {   // hotfix 06.11 c) : pas de cloche vers une Schicht jamais envoyée (le constat, lui, est écrit)
       const wo = baustelle ? ` · ${baustelle}` : "";
       const wann = datumLabel ? ` (${datumLabel})` : "";
       await melde({
@@ -506,7 +506,7 @@ const _durchfuehrungRepositoryRoh = {
     // range au magasin. Le wrapper zeitbefund s'en sert pour ne pas
     // retracer un second clic qui n'a rien change.
     const fertig = schichten[schichtKey] || null;
-    return fertig ? { ...fertig, unveraendert: false } : null;
+    return fertig ? { ...fertig, unveraendert: false, ...(krankmeldung ? { krankmeldung } : {}), ...(krankZurueck ? { krankZurueck } : {}) } : null;   // P051-F3 · ba04-8
   },
 
   /** Constat en MASSE : « toutes les Schichten encore ouvertes ont bien eu
@@ -543,16 +543,16 @@ const _durchfuehrungRepositoryRoh = {
     };
     const geschlossen = new Set();
     for (const m of new Set(eintraege.map(monatVon).filter(Boolean))) {
-      try { if (await abschlussRepository.istGeschlossen(m)) geschlossen.add(m); }
-      catch { /* magasin illisible : on ne bloque pas */ }
+      try { if (await abschlussRepository.istGeschlossen(m) || (!monatSicherGelesen() && !laufenderMonatOffline(m))) geschlossen.add(m); }   // ba04-9 : idem pour le geste de masse   // H3 · tour 2, décision (b) : le geste de MASSE ne porte pas de motif — un mois illisible est écarté comme un mois clos
+      catch { geschlossen.add(m); }
     }
     let irgendeinerZu = false;
     if (eintraege.some((e) => !monatVon(e))) {
       try {
         const alle = await abschlussRepository.list();
-        irgendeinerZu = Object.values(alle || {})
+        irgendeinerZu = !monatSicherGelesen() || Object.values(alle || {})
           .some((a) => a && a.status === "geschlossen");
-      } catch { /* magasin illisible : on ne bloque pas */ }
+      } catch { irgendeinerZu = true; }   // H3 · tour 2 : illisible = traité comme clos
     }
     const uebersprungen = eintraege.filter((e) => {
       const m = monatVon(e);
@@ -570,13 +570,13 @@ const _durchfuehrungRepositoryRoh = {
     // ce que fait le SCÉNARIO 1B de `setzen`. Le repository est le point de
     // passage unique (S-072) : la règle ne peut pas dépendre du filtre de
     // l'écran (`machbareOffene`), qui n'est qu'un appelant parmi d'autres.
-    const gebucht = [];      // ce qui CHANGE — une décision, donc une trace
+    const gebucht = []; const geaendert = []; const gesehenGilt = masseGesehenAn();      /* FAUTE-A2-partiels-22 (13.11) */ // ce qui CHANGE — une décision, donc une trace
     const rueckgaengig = []; // les constats négatifs que ce geste dément
     for (const e of zuSetzen) {
       const k = dwKey(tag, e.name);
       const alt = neu[k] || { schichten: {} };
       const vorherEintrag = (alt.schichten || {})[e.schichtKey] || null;
-      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen";
+      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (vorherSt === "durchgefuehrt") continue; if (gesehenGilt && e.gesehen && vorherSt !== e.gesehen) { geaendert.push(e); continue; }   /* FAUTE-A2-partiels-22 : sous EIN, une ligne changée ailleurs depuis l'ouverture de la boîte ne s'écrase pas */   // MOD-DF-1111 ⑥ : déjà « durchgeführt » — le geste de masse ne réécrit ni son auteur, ni son heure, ni son motif (famille n°465 : le rejeu ne réécrit pas le magasin)
       const maIdEintrag = e.maId || (vorherEintrag && vorherEintrag.maId) || null;
       neu[k] = { ...alt, ts, schichten: { ...(alt.schichten || {}),
         [e.schichtKey]: { st: "durchgefuehrt", ts, akteur: akteur || "Einsatzplanung",
@@ -584,7 +584,7 @@ const _durchfuehrungRepositoryRoh = {
       if (vorherSt !== "durchgefuehrt") gebucht.push({ e, vorherSt });
       if (vorherSt === "nicht_durchgefuehrt") rueckgaengig.push({ e, maId: maIdEintrag });
     }
-    await sSet(DURCH_KEY, neu);
+    if (gebucht.length) await sSet(DURCH_KEY, neu);
     anwenden(neu);
 
     // 02.09.2026, agents · « Le constat de MASSE n'entre jamais au Verlauf ».
@@ -603,7 +603,7 @@ const _durchfuehrungRepositoryRoh = {
             schichtDatum: tagIso(e.datum) || null },
           details: { baustelle: e.baustelle || null, datum: tagIso(e.datum) || null,
             // ce qui distingue ce geste : il a été pris en lot, pas ligne à ligne
-            sammelbestaetigung: true, anzahl: zuSetzen.length },
+            sammelbestaetigung: true, anzahl: gebucht.length },   // REV-DF-1111 R3 : ce qui a été ÉCRIT
         });
       } catch (err) { console.warn("[durchfuehrung] Verlauf (Sammel)", err); }
     }
@@ -617,7 +617,7 @@ const _durchfuehrungRepositoryRoh = {
       await fahrerWiederDa(maId, tagIso(e.datum), { akteur });
     }
     invalidate();
-    return { anzahl: zuSetzen.length, uebersprungen };
+    return { anzahl: gebucht.length, uebersprungen, ...(gesehenGilt ? { geaendert } : {}) };   /* FAUTE-A2-partiels-22 : `geaendert` sous EIN seulement */   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
@@ -628,3 +628,39 @@ export const durchfuehrungRepository = seriellesRepository(DURCH_KEY, _durchfueh
   // 17.09.2026 — domaine `durchfuehrung`, celui que l'ecran demande deja.
   wache: torWache("durchfuehrung"),
 });
+
+// 13.11.2026 · FAUTE-A2-partiels-08 — LE CADENAS « Kontrolle abgeschlossen »
+// TIENT AUSSI À LA PORTE `setzen`. n°95 (PraesenzKontrolle.jsx) : « ce qui
+// disparaît, c'est la modification SILENCIEUSE sous un cadenas » ; la boîte de
+// clôture : « gesperrt … Ohne ausdrückliches Wiederöffnen ist dieser Schritt
+// endgültig ». Seul l'écran le tenait : ✓→✗ (la paie) se réécrivait dessous.
+// Interrupteur read_from["durchfuehrung.kontrolle_cadenas"] = "an"
+// (docs/schalter/durchfuehrung-kontrolle-cadenas.md). Absent = AUS : la porte
+// d'avant, mot pour mot. Le rejeu (no-op) reste permis. La clé se lit ici sans
+// importer kontrolle.js (qui importe ce fichier) : KONTROLLE_KEY, `${tag}|${bi}|${d}`.
+// Hors de ce correctif : le geste de masse `alleDurchgefuehrt` (dit au RENDU).
+// Écrit en fin de fichier : ses numéros de ligne sont cités ailleurs.
+export const KONTROLLE_CADENAS_SCHALTER = "durchfuehrung.kontrolle_cadenas";
+function cadenasAn() { try { return schalterAn(KONTROLLE_CADENAS_SCHALTER); } catch { return false; } }
+const CADENAS_FEHLER = "Kontrolle abgeschlossen — die Schicht ist gesperrt. Erst die Kontrolle ausdrücklich wieder öffnen, dann ändern.";
+async function cadenasZu(tag, schichtKey) {
+  const m = /^b(\d+):t(\d+):p\d+$/.exec(String(schichtKey || ""));
+  if (!m) return false;
+  const K = await sGet("state:elkontrolle", {});
+  const e = K && K[`${tag}|${m[1]}|${m[2]}`];
+  return !!(e && e.status === "abgeschlossen");
+}
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-22 — « ALLE OFFENEN BESTÄTIGEN » NE
+//  RÉÉCRIT PLUS CE QU'UN AUTRE ONGLET VIENT DE TRANCHER. La boîte dit
+//  « noch offen » ; entre son ouverture et le clic, un « nicht durchgeführt »
+//  posé ailleurs était écrasé. Interrupteur
+//  read_from["durchfuehrung.masse_gesehen"] = "an"
+//  (docs/schalter/durchfuehrung-masse-gesehen.md). Sous EIN, chaque entrée
+//  porte `gesehen` (le statut que l'écran montrait) : une ligne qui a changé
+//  depuis est laissée telle quelle et rendue dans `geaendert`. Absent = AUS :
+//  le geste d'avant (l'écrasement voulu que fige r10-massenkonstat:126).
+// ============================================================
+export const MASSE_GESEHEN_SCHALTER = "durchfuehrung.masse_gesehen";
+function masseGesehenAn() { try { return schalterAn(MASSE_GESEHEN_SCHALTER); } catch { return false; } }

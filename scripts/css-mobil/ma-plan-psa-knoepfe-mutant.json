@@ -1,0 +1,300 @@
+{
+ "mutant": true,
+ "tailles": {
+  "1024x768": [
+   {
+    "art": "scroll",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "s": [
+     153,
+     46
+    ],
+    "c": [
+     153,
+     44
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "ligne": [
+     705,
+     721
+    ],
+    "boite": [
+     707,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "ligne": [
+     705,
+     721
+    ],
+    "boite": [
+     707,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "ligne": [
+     737,
+     753
+    ],
+    "boite": [
+     707,
+     751
+    ]
+   },
+   {
+    "art": "scroll",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "s": [
+     153,
+     46
+    ],
+    "c": [
+     153,
+     44
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "ligne": [
+     705,
+     721
+    ],
+    "boite": [
+     707,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "ligne": [
+     705,
+     721
+    ],
+    "boite": [
+     707,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "ligne": [
+     737,
+     753
+    ],
+    "boite": [
+     707,
+     751
+    ]
+   }
+  ],
+  "1280x800": [
+   {
+    "art": "scroll",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "s": [
+     123,
+     53
+    ],
+    "c": [
+     123,
+     40
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "ligne": [
+     698,
+     714
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "ligne": [
+     698,
+     714
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "ligne": [
+     747,
+     763
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "scroll",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "s": [
+     123,
+     53
+    ],
+    "c": [
+     123,
+     40
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "ligne": [
+     698,
+     714
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "ligne": [
+     698,
+     714
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "ligne": [
+     747,
+     763
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   }
+  ],
+  "1440x900": [
+   {
+    "art": "scroll",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "s": [
+     147,
+     44
+    ],
+    "c": [
+     147,
+     40
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "ligne": [
+     706,
+     722
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "ligne": [
+     706,
+     722
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "⚠ Problem auf dieser Baustelle melden",
+    "ligne": [
+     739,
+     755
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "scroll",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "s": [
+     147,
+     44
+    ],
+    "c": [
+     147,
+     40
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "ligne": [
+     706,
+     722
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "ligne": [
+     706,
+     722
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   },
+   {
+    "art": "deborde",
+    "was": "✋ Kann nicht — Einsatzleitung informiere",
+    "ligne": [
+     739,
+     755
+    ],
+    "boite": [
+     711,
+     751
+    ]
+   }
+  ]
+ },
+ "rot": 24
+}

@@ -11,7 +11,7 @@
 //  S078-6 — REJETE. Le constat est juste (une surcharge ecrite a la main peut
 //  retirer chefin ou teamleiter alors que `unentziehbar` le leur promet), mais
 //  la correction proposee — rajouter ces profils dans la liste EFFECTIVE —
-//  contredit une decision de Wilfrid : le commit bb017ec2c (03.09.2026), celui
+//  contredit une decision de Proprietaire : le commit bb017ec2c (03.09.2026), celui
 //  qui POSE Q9, ajoute Q9 a la section « validation a la saisie » de
 //  `src/lib/__tests__/schreibrechte.test.js` et laisse dans le MEME COMMIT le
 //  banc « …et un autre se la voir retirer » exiger l'inverse. ③ et ④ ci-dessous
@@ -40,9 +40,13 @@ describe("BUGS-947 L04 · S078-7 · la chaine des prototypes n'est pas un domain
     }
   });
 
-  it("③ REFUS S078-6, etage un — la PORTE D'ENTREE refuse de retirer un indecochable (Q9)", () => {
-    const weg = DISPO_PLAN_SCHREIBT.filter((r) => r !== "teamleiter" && r !== "master");
-    expect(unentziehbar("plan"), "Q9 : les trois profils qui changent les droits").toContain("teamleiter");
+  it("③ REFUS S078-6, etage un — la PORTE D'ENTREE refuse de retirer un indecochable (Q9, re-vise 24.10)", () => {
+    // Ordre nomme du 24.10 : le Teamleiter n'ecrit plus `plan` — il n'est donc
+    // plus indecochable ici. Les indecochables restants tiennent la porte.
+    const weg = DISPO_PLAN_SCHREIBT.filter((r) => r !== "master" && r !== "chefin");
+    expect(unentziehbar("plan"), "le Teamleiter n'est plus indecochable pour plan (24.10)").not.toContain("teamleiter");
+    expect(unentziehbar("plan"), "les profils qui changent les droits restent indecochables").toEqual(
+      expect.arrayContaining(["master", "chefin"]));
     expect(schreibRechteFehler("plan", weg), "la saisie est refusee, avec le nom du profil")
       .toMatch(/behalten ihr Schreibrecht/);
   });

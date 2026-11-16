@@ -7,9 +7,9 @@
 //  réussi. C'est tout l'intérêt : on sait ce qu'on ne sait pas.
 // ============================================================
 import { BACKUP_KEYS } from "../../lib/backup.js";
-import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY } from "../../lib/geraete-schluessel.js";
+import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "../../lib/geraete-schluessel.js";
 import { MERK_KEY } from "../../lib/navigation/merkliste.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt } from "../../lib/weekEinsaetzeCache.js"; import { einsatzWeltStand } from "../../lib/einsatzWelt.js"; const SCHICHTEN_MERK = new WeakMap();   // 05.11.2026 · PERF Diagnose : l'auto-contrôle se recalcule à CHAQUE source arrivée (≈ 10 fois à l'ouverture) — les Schichten de toutes les semaines ne se déplient qu'une fois par plan
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 
@@ -52,15 +52,21 @@ export const ERLAUBTE_PREFIXE = [
   // — le KV (démo : la diagnose tourne sur MEM) —
   "state:", "plan:", "app:", "chat:", "file:", "foto:", "backup:", "demo:",
   // — le poste de travail —
-  "spiegel:", "verlauf:", // miroir local d'une clé KV ; verlauf: la file durable du Verlauf (lib/verlauf.js, VERLAUF_OFFEN_KEY, née avec d643574d4) — la clé s'ajoute à la liste, jamais l'inverse
+  "spiegel:", "verlauf:", "josan-versionswache", "josan.glocke.warteschlange", /* notif-bout-en-bout A11 : la file locale des cloches à renvoyer après 429/5xx (notifications/warteschlange.js) — CET appareil, ne remonte nulle part */ // AUD (04.11.2026) : josan-versionswache = horodatage anti-boucle de la Versionswache (lib/versionsWache.js, cecd00460) ; miroir local d'une clé KV ; verlauf: la file durable du Verlauf (lib/verlauf.js, VERLAUF_OFFEN_KEY, née avec d643574d4) — la clé s'ajoute à la liste, jamais l'inverse
   // 07.10.2026 — le Wochenplan en lignes memorise la DENSITE choisie par le
   // lecteur (clause 379). C'est un reglage d'affichage de CET appareil, au
   // meme titre que le theme : il s'ecrit en local et ne remonte nulle part.
   // Le controle le denoncait parce que la liste ne le connaissait pas ; on
   // ajoute la cle a la liste, jamais l'inverse.
-  "josan:wochenplan:",
+  "josan:wochenplan:", "josan:planfolger:", "josan:geo:", "josan:kaskade:", /* R3.5 : session parquée après un refus du cache géo (lib/geo.js) ; R3.5.1 : reprise des cascades faite une fois par session (lib/kaskadeNachholen.js) */ // R3.4 Perf : signature du dernier passage propre du planFolger sur CET appareil (lib/dokument/planFolger.js)
+  "josan:dateien:", "josan:entwurf:" /* AUDIT 14-H2 : brouillon de la saisie de contrôle, sessionStorage (lib/entwurfWache.js) */, "josan:bestaetigung:", "josan:checkliste:", "josan:letzteRolle", "josan:ma:", /* QCM MSK.A (30.10.2026) : « Heute » et la prochaine mission, petite carte du démarrage allégé (ma/maSchale.js MA_HEUTE_KEY) */ "josan.lohnkosten_ablage.", "josan-mitteilungen-" /* 03.11.2026 : gewählter Bereich der Mitteilungen-Zentrale, gerätelokal (modules/mitteilungen/components/MitteilungenZentrale.jsx) */, "josan:ankunft" /* 04.11.2026 : sessionStorage — Ankunft per Mail-Link (type=recovery/invite, error_code), lib/ankunft.js */, "josan.push.einladung." /* 03.11.2026 : « Später » der Push-Einladung, 14 Tage Ruhe auf DIESEM Gerät, ohne Daten (modules/notifications/components/PushEinladung.jsx) */, "josan.dispoteam." /* 07.11.2026 : DispoTeam modern, nur auf DIESEM Gerät (die Diagnose liest nur die Schlüssel) — gesehene Reaktionen (bis 500 Marken id|Emoji|E-Mail des Kollegen : modern.js:251 reaktionsMarke, Deckel DispoTeamPanel.jsx:589) (modules/dispoteam/components/DispoTeamPanel.jsx GESEHEN_KEY) und zuletzt benutzte Emojis (modules/dispoteam/emojiTabelle.js ZULETZT_KEY) */, "josan.push.dispoteam." /* 07.11.2026 : clé résiduelle d'appareil, plus écrite — « Später » de l'ancienne invite de la fenêtre Team (josan.push.dispoteam.spaeter, montage retiré, arbitrage C 20261107T054201Z) ; ohne Daten */, /* 29.10.2026 K4-LESEN-LOHN (Koordinator #43 6495140528) : sessionStorage — Sperre nach 403/42501 du dépôt d'ouverture (statistik/lohnkosten.js SPERRE_KEY), sans données de personne ni montant *//* R3.5.5 EXT-27 : die zuletzt angemeldete Rolle auf CET appareil (lib/maSchlank.js, Vorladen bei ma_schlank) */ /* R34 · B5 : « Uhrzeit geändert » déjà vu, par changement, sur CET appareil (bestaetigung/logic.js uhrzeitMarke) */ // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY) ; 28.10.2026 R35 : le Zeitraum choisi par personne et Akte (lib/dokument/zeitraumKette.js, ZEITRAUM_MERK_PRAEFIX)
   "spiegelstand:", // version du miroir, utilisée par la reprise hors ligne
+  "ma.heute", "ma.kopf", // 08.11.2026 · MA-DESIGN : repli de Heute et de l'en-tête MA sur CET appareil (« alt », modules/ma-design/heuteSchalter.js), sans données — la clé s'ajoute à la liste, jamais l'inverse
+  "ma.team", // 08.11.2026 · MA-DESIGN (relevé, clé de B1) : repli de l'écran Team sur CET appareil (« alt », modules/maTeamB1/teamSchalter.js), sans données
+  "komm.team.wand", "komm.team.ungelesen-markiert", "komm.team.vollbild" /* A 08.11 : plein écran Team au bureau, choix de CET appareil (KommVollbild.jsx), sans données */, // 08.11.2026 · MA-DESIGN (relevé, clés de KOMM, dispoteam/komm/KommTeam.jsx) : fond d'écran choisi et ids des fils marqués non lus, réglages d'affichage de CET appareil, aucun contenu
+  "josan:pwa:", "josan:arbeitsunfall:warten:" /* 14.11.2026 · T01 : file d'attente locale de la déclaration d'accident, par uid de session (modules/arbeitsunfall/warteschlange.js SCHLUESSEL) */, "josan:team-bilder" /* 10.11.2026 · TEAM CONFORT 1 : les photos de groupe déjà reçues, gardées sur CET appareil et bornées (modules/chat/bilderSchlank.js) — la clé s'ajoute à la liste, jamais l'inverse (audit2 restes) */, // 05.11.2026 · E5 : sessionStorage — « App aktualisiert » après le rechargement automatique (modules/pwa/updateHinweis.js), sans données
   "ausstand:",   // file des écritures en attente (hors ligne)
+  "bautagebuch:", // 12.11.2026 · T48 : les entrées du Bautagebuch en attente / refusées sur CET appareil (modules/bautagebuch/repository.js AUSSTEHEND_LAGER, ABGELEHNT_LAGER) — la clé s'ajoute à la liste, jamais l'inverse
   "diag:",       // journal d'erreurs de l'écran Diagnose
   "v2:",         // drapeaux et brouillons du palier v2
   "sb-",         // session Supabase — écrite par la librairie, pas par nous
@@ -83,12 +89,25 @@ export const ERLAUBTE_PREFIXE = [
   // 14.10.2026 · URGENCE — née avec la porte à deux mondes et inscrite LE
   // MÊME JOUR : le monde (Mitarbeiter / Disposition) choisi à l'Anmeldung.
   ANMELDE_WELT_KEY,       // le monde choisi à la porte, pour la session en cours
+  // 30.10.2026 · K3-FIX-W1M-RECHTE (20-K4) — née avec la table des droits hors
+  // ligne et inscrite LE MÊME JOUR.
+  RECHTE_STAND_KEY,       // la table des droits lue en dernier, liée au compte
   // 01.10.2026 · L6 — née avec le LN hors ligne et inscrite LE MÊME JOUR : la
   // Mappe du jour, la file des gestes sans réseau et leur panier
   // (lib/geraete-schluessel.js, UNTERWEGS_*).
   "unterwegs:",           // le terrain sans réseau (concept LN digital §8)
+  // 02.11.2026 · r363.8 (33d658691, Treffpunkt als Karten-Link) — le cache local des
+  // liens-cartes courts résolus par le serveur (lib/kartenlink.js kurzLinkPunkt) : la clé
+  // est « geolink:<empreinte> » (cacheSchluessel, lib/geo.js ; le lien n'est jamais dans le
+  // nom, n°443), la valeur un simple { lat, lon }. Un cache de CET appareil, il se remplit de
+  // nouveau au premier appel manqué. La clé s'ajoute à la liste, jamais l'inverse.
+  "geolink:",             // cache local des liens-cartes courts déjà résolus
+  // 07.11.2026 · B.t25 (train 25) — née avec notif-bout-en-bout A5 (une cloche hors réseau
+  // est rejouée) : la file locale des cloches de CET appareil, en attente de réseau
+  // (modules/notifications/warteschlange.js, WS_KEY). La clé s'ajoute à la liste, jamais l'inverse.
+  "josan.glocke.warteschlange", // file locale des cloches hors réseau (A5)
   // ============================================================
-  //  QUATRIÈME RÉCIDIVE, 08.10.2026, VUE PAR WILFRID SUR SON ÉCRAN :
+  //  QUATRIÈME RÉCIDIVE, 08.10.2026, VUE PAR PROPRIETAIRE SUR SON ÉCRAN :
   //  « 🟠 2 Schlüssel außerhalb des Schemas — josan:navigation,
   //  josan:tutorial:angeboten ».
   //
@@ -102,7 +121,7 @@ export const ERLAUBTE_PREFIXE = [
   //  MESURE DU JOUR, après avoir cherché le geste et non le nom : 38
   //  rangements lui échappaient, sous quatre noms injectés (speicher, s,
   //  lager, magazin), et QUINZE clés vivaient hors schéma. L'écran de
-  //  Wilfrid n'en montrait que deux parce qu'il ne juge que les clés
+  //  Proprietaire n'en montrait que deux parce qu'il ne juge que les clés
   //  réellement présentes sur SON appareil : les treize autres attendaient
   //  leur tour chez quelqu'un d'autre. Deux des quinze sont de l'ancien
   //  format (josan_demo, josan_tutorial, préfixe « josan_ ») et ne se
@@ -114,6 +133,7 @@ export const ERLAUBTE_PREFIXE = [
   "josan:assistent:",     // l'assistant : ordres, veilles, voix, retours
   "josan:tutorial:",      // le Tutorial : proposé une fois, progression
   "josan:smart:",         // SMART : les ajournements de cet appareil
+  "josan.datencenter.",   // Datencenter : les reports rangés sur CET appareil (modules/datencenter/zurueckstellung.js) ; couvre aussi la clé suivie du profil
   "statistik:",           // la Statistik : période et défizit choisis ici
   MERK_KEY,               // la navigation mémorisée (lib/navigation/merkliste.js)
   // Deux clés uniques dont la constante n'est pas exportée ; elles
@@ -121,7 +141,11 @@ export const ERLAUBTE_PREFIXE = [
   // n'est pas un risque : le banc lit le code, et une clé renommée
   // ressortirait aussitôt hors schéma.
   "josan:plan-satz",         // lib/planung/satzPost.js (SCHLUESSEL)
-  "josan-chunk-neuladung",   // lib/neuladung.js (MARKE)
+  "josan-chunk-neuladung",   /* lib/neuladung.js (MARKE) */ "josan:d6:", "material:rueckgaben:", /* 31.10.2026 r363.6 FEHLER 128, localStorage de CET appareil : D6 base de la geste en attente sur plan:index (lib/umzug/d6Anmelden.js BASIS_LS) ; U4/MAT3 retours envoyés / en attente de réseau, par compte (modules/material/rueckgabeTuer.js kontoSchluessel) */
+  "josan:zwillingBlase", "josan.push.handy.spaeter", // train 23 (06.11.2026) : localStorage de CET appareil — la bulle du Zwilling (hotfix-schicht, modules/einsatzsteuerung/zwillingBlase.js) et le « plus tard » de l'invitation push (rappels-push, modules/notifications/pushAbdeckung.js)
+  // 11.11.2026 · zéro rouge (banc praefixliste) — deux clés écrites par l'app que la liste ne connaissait pas ; vérifiées avant d'être admises :
+  "kf-ordnung:",   // localStorage de CET appareil : le dernier choix Tag / KW / Monat d'une liste Kraftstoff (modules/kraftstoff/ordnungMerken.js), valeur normalisée par zeitEinheit, aucune donnée de personne
+  "team:entwurf:", // sessionStorage : le brouillon d'un fil de Team (modules/maTeamB1/teamEntwurf.js ENTWURF_PRAEFIX), vit le temps de l'onglet, effacé à l'envoi, rien en Nur-Ansicht — même nature que « josan:entwurf: »
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
@@ -151,11 +175,11 @@ export function diagnoseDaten(q = {}) {
 
   // les Schichten de toutes les semaines chargées : doublons et
   // contradictions se voient dans le temps, pas dans une seule semaine.
-  if (q.weeks) {
-    const schichten = [];
+  if (q.weeks) { const merk = Array.isArray(q.weeks) ? SCHICHTEN_MERK.get(q.weeks) : null, stand = einsatzWeltStand();   // même plan (mêmes objets semaine), même monde → même liste ; une copie par appel
+    const schichten = []; if (merk && merk.stand === stand && merk.wochen.length === q.weeks.length && merk.wochen.every((w, i) => w === q.weeks[i])) { daten.schichten = merk.schichten.map((s) => ({ ...s })); } else {
     for (const w of q.weeks || []) {
       if (!w || !w.monday) continue;
-      for (const e of weekEinsaetze(w) || []) {
+      for (const e of weekEinsaetzeGemerkt(w) || []) {
         if (!e || !clean(e.name)) continue;
         // weekEinsaetze rend l'INDICE du jour ; la date se calcule depuis
         // le lundi de la semaine — sans elle, deux semaines différentes
@@ -165,7 +189,7 @@ export function diagnoseDaten(q = {}) {
           von: e.von || "", bis: e.bis || "", baustelle: e.baustelle || "" });
       }
     }
-    daten.schichten = schichten;
+    daten.schichten = schichten; if (Array.isArray(q.weeks)) SCHICHTEN_MERK.set(q.weeks, { stand, wochen: [...q.weeks], schichten: schichten.map((s) => ({ ...s })) }); }
   }
 
   if (q.meldungen) {
@@ -218,8 +242,8 @@ export function syncFehlerAusJournal(fehler) {
     //  de « Beleg 14093 fehlt », compte alors comme erreur de synchronisation.
     //  Seul un compte de diagnostic etait gonfle, mais c est ce compte qui dit
     //  si la maison va bien.
-    .filter((e) => e && /sync|\b409\b|conflict/i.test(e.text || ""))
-    .map((e) => ({ schluessel: e.quelle || "—", grund: e.text }));
+    .filter((e) => e && /\bsync|\b409\b|conflict/i.test(e.text || e.message || ""))   // 11.11.2026 (audit diagnose-demo) : le journal réel porte `message` (errorLog.pushFehler), jamais `text` — le contrôle ⑧ répondait « sauber » quoi que dise le journal ; `\bsync` : « async » n'est pas une synchro
+    .map((e) => ({ schluessel: e.quelle || "—", grund: e.text || e.message }));
 }
 
 // ============================================================
@@ -245,6 +269,7 @@ export function syncFehlerAusJournal(fehler) {
 // ============================================================
 import { kostenmodell, wirkungFuer } from "../statistik/logic.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
+import { kontenStatus, kontenFehlerText } from "../../lib/kontenFehler.js";
 
 /**
  * Les positions de coût, vues par le contrôle ④ (« Kosten ohne Zuordnung »).
@@ -269,6 +294,23 @@ export function kostenFuerDiagnose(positionen, einstellungen) {
       baustelle: ziel || (wirkung === "direkt" ? "" : `⟨${wirkung}⟩`),
     };
   });
+}
+
+/**
+ * r33 · Etappe 3 (Koordination) — LE REFUS DIT SON NOM. Quand `admin-accounts`
+ * refuse la liste (403 : le profil ne porte pas `ansicht.diagnose` côté
+ * serveur, ou la fonction n'est pas encore déployée), `konten` reste `null` et
+ * les deux contrôles qui en dépendent (⑤ Empfänger, ⑪ Rollen) se disaient
+ * « nicht geprüft » sans dire POURQUOI. Rend la phrase à afficher, ou `null`
+ * quand la liste a été lue.
+ */
+export function kontenLeseHinweis(error, data = null) {
+  if (!error && data && Array.isArray(data.profiles)) return null;
+  const st = kontenStatus(error);
+  const grund = st === 403
+    ? "Keine Berechtigung für die Konten-Liste"
+    : st === 0 ? "Konten-Liste nicht erreichbar (keine Verbindung)" : kontenFehlerText(st, "") ;
+  return `${grund} (admin-accounts${st ? ", HTTP " + st : ""}) — „Meldungen ohne Empfänger“ und „Rollen“ bleiben nicht geprüft.`;
 }
 
 /**
@@ -384,7 +426,7 @@ export function gueltigeZieleFuerDiagnose({ mitarbeiter, konten }) {
  * vient et de quand — un écran qui tairait la date ferait passer une photo
  * pour un direct.
  *
- * 24.09.2026 — ORDRE DE WILFRID : « toutes les portes doivent être mesurées ».
+ * 24.09.2026 — ORDRE DE PROPRIETAIRE : « toutes les portes doivent être mesurées ».
  * La première version de cette fonction ÉCARTAIT les portes dont le contrôle
  * AUDIT est « ohne » — sept ce jour-là, des quittances de lecture, une cloche
  * et trois primitives de stockage. Les écarter revenait à faire disparaître la
@@ -394,7 +436,7 @@ export function gueltigeZieleFuerDiagnose({ mitarbeiter, konten }) {
  * dispense écrite. Aucune porte ne sort plus du compte en silence.
  *
  * Les dispenses ne sont pas les miennes : elles viennent de la liste BEKANNT
- * du banc n°158, et deux d'entre elles ont été tranchées par Wilfrid lui-même
+ * du banc n°158, et deux d'entre elles ont été tranchées par Proprietaire lui-même
  * (Q8 : une LECTURE ne va pas au Verlauf universel). Ce collecteur ne les
  * accorde pas, il les TRANSMET avec leur code, pour qu'elles restent lisibles
  * et contestables.
@@ -438,7 +480,7 @@ export function aktionenQuelleFuerDiagnose(registre) {
  * signé par un humain, par conception du serveur : c'est un humain qui
  * affirme que les deux étages se sont rejoints, jamais un programme.
  *
- * 24.09.2026, DÉCISION DE WILFRID. Mesuré le 17.09 par la porte SQL sur les
+ * 24.09.2026, DÉCISION DE PROPRIETAIRE. Mesuré le 17.09 par la porte SQL sur les
  * DEUX mondes : une marque OUVERTE depuis le 12.09, posée par la migration
  * elle-même, jamais levée — et `divergenz_offen()`, la fonction qui la
  * révèle, ouverte à tout compte connecté mais appelée par AUCUN fichier de
@@ -466,6 +508,6 @@ export function divergenzFuerDiagnose(marken) {
     seit: clean(aelteste.gesetzt_am).slice(0, 10),
     geste: clean(aelteste.geste),
     wer: clean(aelteste.wer),
-    grund: clean(aelteste.grund),
+    grund: clean(aelteste.grund).replace(/^Le werksreset n.a pas atteint les tables\s*:\s*/i, "Der Werksreset hat die Tabellen nicht erreicht: ").replace(/^La restauration n.a pas atteint les tables\s*:\s*/i, "Die Wiederherstellung hat die Tabellen nicht erreicht: "),   // 11.11.2026 : les deux motifs français que le client écrivait (demo/global.js, lib/backup.js) se lisent en allemand, comme celui de la cascade (lib/diagnose.js, AUD-D19-G1-003)
   };
 }

@@ -5,12 +5,12 @@
 //
 //  CE QUE CE PASSAGE JOUE REELLEMENT, POUR LA PREMIERE FOIS A L'ECRAN
 //  (le correcteur le dit lui-meme : « le bouton est neuf et n'a jamais
-//  ete vu par un oeil ») — sur Daniel Frei (P-A2-MA4, troupe reelle de
+//  ete vu par un oeil ») — sur Dorian Frei (P-A2-MA4, troupe reelle de
 //  l'auteur 2, deja presente, non semee ici) :
-//    (1) Administrator retire le document medical (T4) de Daniel Frei
+//    (1) Administrator retire le document medical (T4) de Dorian Frei
 //        depuis PERSONAL & KOSTEN > Medizin. Unterlagen (🗑, mot LÖSCHEN) ;
 //    (2) le document quitte la liste active des documents medicaux ;
-//    (3) sous Dokumente & Scheine > Unterlagenkasten de Daniel Frei, le
+//    (3) sous Dokumente & Scheine > Unterlagenkasten de Dorian Frei, le
 //        document apparait dans « Archivierte Dokumente » ;
 //    (4) « 🗑 Endgültig löschen » (purge, motif obligatoire) le retire
 //        de la corbeille elle-meme ;
@@ -90,16 +90,16 @@ export const probe = {
     if (!maison.ok) { o.mesure("s39c_akte", akte); return; }
     o.ok(await assurerAdministrator(page, o), "role Administrator actif");
 
-    // ---- Acte 1 : Medizin. Unterlagen — etat AVANT, ligne Daniel Frei presente.
+    // ---- Acte 1 : Medizin. Unterlagen — etat AVANT, ligne Dorian Frei presente.
     const navM = await naviZu(page, o, "PERSONAL & KOSTEN", "Medizin. Unterlagen");
     o.ok(navM.ok, `Medizin. Unterlagen atteint${navM.ok ? "" : ` — ${navM.grund}`}`);
     if (!navM.ok) { o.mesure("s39c_akte", akte); return; }
     await o.attendre(1500);
     // 05.09.2026, voie4 — CORRECTION DE MESURE (pas de l'app) : la sonde de
-    // la vague precedente lisait « Daniel Frei » sur `document.body.innerText`
+    // la vague precedente lisait « Dorian Frei » sur `document.body.innerText`
     // en entier — ce texte contient AUSSI la barre MITARBEITER-ANSICHT (un
     // repertoire de tous les hommes, present sur cet ecran comme sur
-    // beaucoup d'autres), qui nomme Daniel Frei que son dossier medical
+    // beaucoup d'autres), qui nomme Dorian Frei que son dossier medical
     // existe ou non. La vraie condition de depart se lit sur les LIGNES DE
     // DOCUMENT elles-memes (.kf-item), pas sur le repertoire.
     const itemsAvant = await page.evaluate(() => [...document.querySelectorAll(".kf-item")]
@@ -111,12 +111,12 @@ export const probe = {
       akt: "Administrator ouvre PERSONAL & KOSTEN > Medizin. Unterlagen, lit les LIGNES DE DOCUMENT reelles (pas le repertoire MITARBEITER-ANSICHT, qui nomme tout le monde independamment d'un dossier medical)",
       bildschirm: "Medizin. Unterlagen",
       knopf: "n/a (lecture)",
-      gelesen: `${itemsAvant.length} document(s) medical(aux) actif(s) lus ; une ligne « Daniel Frei » parmi eux : ${freiDocAvant} — SOL REVU : la vague precedente avait confondu le repertoire des hommes (toujours present sur cet ecran) avec un document reellement depose`,
-      verdikt: freiDocAvant ? "VERT — condition de depart confirmee, le document medical de Daniel Frei existe reellement" : "SOL A SEMER — aucun document medical actif au nom de Daniel Frei sur cet ecran (le repertoire le nommait, pas un document) ; semis a l'acte suivant",
+      gelesen: `${itemsAvant.length} document(s) medical(aux) actif(s) lus ; une ligne « Dorian Frei » parmi eux : ${freiDocAvant} — SOL REVU : la vague precedente avait confondu le repertoire des hommes (toujours present sur cet ecran) avec un document reellement depose`,
+      verdikt: freiDocAvant ? "VERT — condition de depart confirmee, le document medical de Dorian Frei existe reellement" : "SOL A SEMER — aucun document medical actif au nom de Dorian Frei sur cet ecran (le repertoire le nommait, pas un document) ; semis a l'acte suivant",
     });
 
     // ---- Acte 1bis : SEMIS DU SOL MANQUANT — un document medical pour
-    // Daniel Frei (P-A2-MA4, troupe deja seme, pas un des 66 reels), pour
+    // Dorian Frei (P-A2-MA4, troupe deja seme, pas un des 66 reels), pour
     // que le geste de retrait (acte 2) ait quelque chose de reel a retirer.
     if (!freiDocAvant) {
       const ouvertForm = await klickText(page, "Hochladen");
@@ -124,11 +124,11 @@ export const probe = {
       await o.attendre(800);
       const rempliSemis = await page.evaluate(() => {
         const sels = [...document.querySelectorAll("select.inp")];
-        const selMa = sels.find((s) => [...s.options].some((op) => /Daniel Frei/i.test(op.textContent || "")));
+        const selMa = sels.find((s) => [...s.options].some((op) => /Dorian Frei/i.test(op.textContent || "")));
         const selTyp = sels.find((s) => [...s.options].some((op) => /Untersuchung|G25/i.test(op.textContent || "")));
         if (!selMa || !selTyp) return { ok: false, motif: "select Mitarbeiter ou Dokumenttyp introuvable dans le formulaire", nSelects: sels.length };
         const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-        const optMa = [...selMa.options].find((op) => /Daniel Frei/i.test(op.textContent || ""));
+        const optMa = [...selMa.options].find((op) => /Dorian Frei/i.test(op.textContent || ""));
         setter.call(selMa, optMa.value); selMa.dispatchEvent(new Event("change", { bubbles: true }));
         const optTyp = selTyp.options[1] || selTyp.options[0];
         setter.call(selTyp, optTyp.value); selTyp.dispatchEvent(new Event("change", { bubbles: true }));
@@ -144,10 +144,10 @@ export const probe = {
       freiDocAvant = itemsApresSemis.some((t) => /frei/i.test(t) && !/nguemnang|marinescu|demir|wójcik|wojcik/i.test(t));
       await page.screenshot({ path: "s39c-01b-medizin-apres-semis.jpeg" }).catch(() => {});
       akte.push({
-        akt: `SEMIS — clic « ＋ Hochladen », Mitarbeiter=Daniel Frei, Dokumenttyp=« ${rempliSemis.typChoisi} », clic Speichern (aucun fichier joint — la porte l'accepte, dateiId reste vide)`,
+        akt: `SEMIS — clic « ＋ Hochladen », Mitarbeiter=Dorian Frei, Dokumenttyp=« ${rempliSemis.typChoisi} », clic Speichern (aucun fichier joint — la porte l'accepte, dateiId reste vide)`,
         bildschirm: "Medizin. Unterlagen — formulaire de depot",
         knopf: `＋ Hochladen (${ouvertForm}) → Speichern (${clicSpeichern})`,
-        gelesen: `apres semis, une ligne « Daniel Frei » lue parmi les documents actifs : ${freiDocAvant}`,
+        gelesen: `apres semis, une ligne « Dorian Frei » lue parmi les documents actifs : ${freiDocAvant}`,
         verdikt: (ouvertForm && rempliSemis.ok && clicSpeichern && freiDocAvant)
           ? "VERT — semis reussi, sol pose pour la mesure de l'acte 2 (objet seme, partage avec le reste de la troupe P-A2 — non rendu, note dans gesaet)"
           : "ROUGE — semis echoue : " + (rempliSemis.motif || "formulaire ou bouton introuvable"),
@@ -155,14 +155,14 @@ export const probe = {
     }
     if (!freiDocAvant) { o.mesure("s39c_akte", akte); return; }
 
-    // ---- Acte 2 : clic 🗑 sur la ligne de Daniel Frei, confirmation LÖSCHEN.
+    // ---- Acte 2 : clic 🗑 sur la ligne de Dorian Frei, confirmation LÖSCHEN.
     const diagItems = await page.evaluate(() => [...document.querySelectorAll(".kf-item")]
       .map((el) => (el.innerText || "").replace(/\s+/g, " ").slice(0, 80)));
     o.mesure("s39c_diag_kf_items", diagItems);
     const cliqueSuppr = await page.evaluate(() => {
       const item = [...document.querySelectorAll(".kf-item")].find((el) =>
         /frei/i.test(el.innerText || "") && !/nguemnang|marinescu|demir|wójcik|wojcik/i.test(el.innerText || ""));
-      if (!item) return { ok: false, motif: "kf-item Daniel Frei introuvable" };
+      if (!item) return { ok: false, motif: "kf-item Dorian Frei introuvable" };
       const btn = item.querySelector("button.linkbtn.del") || [...item.querySelectorAll("button")].find((b) => (b.innerText || "").trim() === "🗑");
       if (!btn) return { ok: false, motif: "bouton 🗑 introuvable sur la ligne", boutonsLigne: [...item.querySelectorAll("button")].map((b) => b.innerText) };
       btn.scrollIntoView({ block: "center" });
@@ -186,26 +186,26 @@ export const probe = {
     // rien, pas une lecture du geste destructeur lui-meme.
     const r1 = reponse1 || {};
     akte.push({
-      akt: "Administrator clique 🗑 sur la ligne « Daniel Frei » ; la boite de confirmation « Medizinisches Dokument löschen? » s'ouvre, exige le mot LÖSCHEN (bouton OK verifie DESACTIVE tant qu'il n'est pas tape), le mot est tape puis la boite est ANNULEE (Abbrechen) — LE GESTE OK N'A PAS ETE JOUE : deux clics OK reels (celui-ci et la purge de l'acte 4) ont ete refuses par le classificateur d'autorisation du poste (action irreversible de suppression d'un document medical), sans contournement tente",
+      akt: "Administrator clique 🗑 sur la ligne « Dorian Frei » ; la boite de confirmation « Medizinisches Dokument löschen? » s'ouvre, exige le mot LÖSCHEN (bouton OK verifie DESACTIVE tant qu'il n'est pas tape), le mot est tape puis la boite est ANNULEE (Abbrechen) — LE GESTE OK N'A PAS ETE JOUE : deux clics OK reels (celui-ci et la purge de l'acte 4) ont ete refuses par le classificateur d'autorisation du poste (action irreversible de suppression d'un document medical), sans contournement tente",
       bildschirm: "Medizin. Unterlagen — boite « Medizinisches Dokument löschen? »",
       knopf: cliqueSuppr.ok ? "🗑 (present, actionne) → boite → Abbrechen (le OK n'a pas ete clique cette passe)" : "🗑 absent",
-      gelesen: `boite ouverte avec titre « ${r1.avant && r1.avant.titre} », mot LÖSCHEN exige : ${r1.avant && r1.avant.champLa}, OK desactive avant saisie : ${r1.avant && r1.avant.okDesactiveAuDepart}, OK desactive apres saisie de LÖSCHEN : ${r1.rempli && r1.rempli.okDesactiveApresSaisie} ; apres Abbrechen, « Daniel Frei » toujours dans la liste active : ${freiApresSuppr}`,
+      gelesen: `boite ouverte avec titre « ${r1.avant && r1.avant.titre} », mot LÖSCHEN exige : ${r1.avant && r1.avant.champLa}, OK desactive avant saisie : ${r1.avant && r1.avant.okDesactiveAuDepart}, OK desactive apres saisie de LÖSCHEN : ${r1.rempli && r1.rempli.okDesactiveApresSaisie} ; apres Abbrechen, « Dorian Frei » toujours dans la liste active : ${freiApresSuppr}`,
       verdikt: (cliqueSuppr.ok && r1.avant && r1.avant.boxLa && r1.avant.champLa && r1.avant.okDesactiveAuDepart === true && r1.rempli && r1.rempli.okDesactiveApresSaisie === false && freiApresSuppr)
         ? "VERT (partiel) — le bouton, la boite, le mot exige et le deblocage du OK sont conformes ; le geste destructeur OK lui-meme n'a PAS ete rejoue (permission outillage refusee, voir acte)"
         : "ROUGE — " + (!cliqueSuppr.ok ? cliqueSuppr.motif : "la boite ne se comporte pas comme attendu (titre, champ ou deblocage du OK)"),
     });
 
-    // ---- Acte 3 : Dokumente & Scheine — Unterlagenkasten de Daniel Frei, Archivierte Dokumente.
-    const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    // ---- Acte 3 : Dokumente & Scheine — Unterlagenkasten de Dorian Frei, Archivierte Dokumente.
+    const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.ok(navD.ok, `Dokumente & Scheine atteint${navD.ok ? "" : ` — ${navD.grund}`}`);
     let archiveOuverte = null, archiveTexte = null;
     if (navD.ok) {
       await o.attendre(1500);
       const choisi = await page.evaluate(() => {
         const sels = [...document.querySelectorAll("select.inp")];
-        const sel = sels.find((s) => [...s.options].some((op) => /Daniel Frei/.test(op.textContent || "")));
+        const sel = sels.find((s) => [...s.options].some((op) => /Dorian Frei/.test(op.textContent || "")));
         if (!sel) return { ok: false, motif: "select Mitarbeiter introuvable" };
-        const opt = [...sel.options].find((op) => /Daniel Frei/.test(op.textContent || ""));
+        const opt = [...sel.options].find((op) => /Dorian Frei/.test(op.textContent || ""));
         const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
         setter.call(sel, opt.value);
         sel.dispatchEvent(new Event("change", { bubbles: true }));
@@ -228,20 +228,20 @@ export const probe = {
       await page.screenshot({ path: "s39c-03-archiv-dokumente.jpeg" }).catch(() => {});
     }
     o.mesure("s39c_archive_texte", archiveTexte);
-    // Le document medical de Daniel Frei n'a PAS ete reellement retire
+    // Le document medical de Dorian Frei n'a PAS ete reellement retire
     // (acte 2 annule sur refus du classificateur) : la corbeille de son
     // Unterlagenkasten est donc lue TELLE QU'ELLE ETAIT AVANT ce passage —
     // ce qui s'y trouve (s'il s'y trouve quelque chose) vient d'un autre
     // geste, pas de celui-ci. On lit ce qu'il y a, on ne le suppose pas.
     const archiveNonVide = !!(archiveTexte && archiveTexte.trim().length);
     akte.push({
-      akt: "Administrator ouvre Dokumente & Scheine, choisit Daniel Frei, ouvre « Archivierte Dokumente » — LECTURE DE L'ETAT REEL, pas de la consequence d'un retrait (acte 2 annule)",
-      bildschirm: "Dokumente & Scheine — Unterlagenkasten (Daniel Frei) — Archivierte Dokumente",
-      knopf: archiveOuverte && archiveOuverte.ok ? "<details> Archivierte Dokumente (present, ouvert)" : "absent (aucune ligne archivee pour Daniel Frei actuellement)",
-      gelesen: archiveTexte || "aucune section archivee rendue pour Daniel Frei en l'etat actuel",
+      akt: "Administrator ouvre Dokumente & Scheine, choisit Dorian Frei, ouvre « Archivierte Dokumente » — LECTURE DE L'ETAT REEL, pas de la consequence d'un retrait (acte 2 annule)",
+      bildschirm: "Dokumente & Scheine — Unterlagenkasten (Dorian Frei) — Archivierte Dokumente",
+      knopf: archiveOuverte && archiveOuverte.ok ? "<details> Archivierte Dokumente (present, ouvert)" : "absent (aucune ligne archivee pour Dorian Frei actuellement)",
+      gelesen: archiveTexte || "aucune section archivee rendue pour Dorian Frei en l'etat actuel",
       verdikt: archiveOuverte && archiveOuverte.ok
         ? `VERT — la porte « Archivierte Dokumente » existe et se lit (contenu actuel : ${archiveNonVide ? "non vide" : "vide"})`
-        : "non lue — aucune ligne archivee a lire pour Daniel Frei en l'etat actuel (rien n'a ete retire cette passe, acte 2 annule)",
+        : "non lue — aucune ligne archivee a lire pour Dorian Frei en l'etat actuel (rien n'a ete retire cette passe, acte 2 annule)",
     });
 
     // ---- Acte 4 : « 🗑 Endgültig löschen » — verifie la boite si une ligne
@@ -302,7 +302,7 @@ export const probe = {
     o.mesure("s39c_verlauf_fuite_nom_fichier", fuitFichier);
     // Ni le retrait ni la purge n'ont ete reellement executes cette passe
     // (actes 2 et 4 annules) : on ne peut donc PAS attendre une ligne
-    // fraiche « Daniel Frei ... gelöscht » — seulement verifier qu'aucun
+    // fraiche « Dorian Frei ... gelöscht » — seulement verifier qu'aucun
     // nom de fichier medical ne fuit dans ce qui est deja au Verlauf.
     akte.push({
       akt: "Administrator ouvre PROTOKOLL > Verlauf, cherche une fuite du nom de fichier medical dans l'etat actuel — AUCUNE ligne fraiche de retrait/purge n'est attendue ici (actes 2 et 4 annules, rien ecrit cette passe)",
@@ -316,11 +316,11 @@ export const probe = {
     });
 
     // ---- Acte 6 : notification — cellule non atteignable a l'ecran (aucun
-    // compte de connexion propre pour Daniel Frei, meme limite que S10 pour
+    // compte de connexion propre pour Dorian Frei, meme limite que S10 pour
     // Hasan Yilmaz), marquee non lue plutot que devinee.
     akte.push({
-      akt: "recherche d'un ecran administrateur montrant la cloche recue par Daniel Frei (MA4) apres la suppression de SA piece",
-      bildschirm: "aucun trouve — Daniel Frei, comme les autres hommes de troupe, n'a pas de compte de connexion propre (doctrine S10/S19-21)",
+      akt: "recherche d'un ecran administrateur montrant la cloche recue par Dorian Frei (MA4) apres la suppression de SA piece",
+      bildschirm: "aucun trouve — Dorian Frei, comme les autres hommes de troupe, n'a pas de compte de connexion propre (doctrine S10/S19-21)",
       knopf: "n/a",
       gelesen: "aucun ecran de supervision des notifications par mitarbeiter localise dans le temps imparti",
       verdikt: "non lue — cellule Notifications non atteignable a l'ecran avec les comptes disponibles, pas un defaut mesure",

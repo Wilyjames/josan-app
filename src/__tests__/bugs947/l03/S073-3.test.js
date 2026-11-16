@@ -1,3 +1,4 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // BUGS-947 / L03 — S073-3 : LE FEIERTAGSZUSCHLAG S ARRETAIT AU 31.12.2026.
 //
 // `ZUSCHLAG_DEF.feiertage` est un tableau ecrit a la main qui ne porte que

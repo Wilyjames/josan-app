@@ -54,8 +54,20 @@ function methodesDeclarees(nomRepo) {
 function methodesDeclareesLues(nomRepo) {
   const def = TOUS.find(({ s }) => new RegExp(`export const ${nomRepo}\\s*=`).test(s));
   if (!def) return null;
+  return methodenAusQuelle(def.s, nomRepo);
+}
+
+/** La lecture elle-même, sur une source donnée : pure, pour qu un mutant puisse la rejouer. */
+function methodenAusQuelle(src, nomRepo) {
+  const def = { s: src };
   const noms = new Set();
   for (const m of def.s.matchAll(/^\s*async\s+(\w+)\s*\(/gm)) noms.add(m[1]);
+  // 15.11.2026 (gel 41, M4 jvsx, au 42) — LA MÉTHODE SUR LA LIGNE D OUVERTURE. GF-21 (ee0ba7a072) pose
+  // `const _koordinationRepositoryRoh = {   async faktenGesehen(a) { … },` : la méthode suit `= {` sur la
+  // MÊME ligne, et la passe ancrée en début de ligne ne la voyait pas (fantôme à tort ; le même défaut que
+  // g8 methodenVonObjekt, corrigé par kopfRest). Seul le premier membre après `= {` est lu, sync ou async.
+  for (const m of def.s.matchAll(/=\s*\{\s*(?:async\s+)?(\w+)\s*\([^()]*\)\s*\{/g))
+    if (!["if", "for", "while", "switch", "catch", "function", "return"].includes(m[1])) noms.add(m[1]);
   for (const m of def.s.matchAll(/^\s*(\w+)\s*:\s*async\s*\(/gm)) noms.add(m[1]);
   for (const m of def.s.matchAll(/^\s*(\w+)\s*:\s*\(/gm)) noms.add(m[1]);
   // PROPRIÉTÉS ABRÉGÉES. Un repository peut exposer une fonction importée
@@ -66,6 +78,9 @@ function methodesDeclareesLues(nomRepo) {
   // `logEreignis, verlaufListe,` — en déclare autant qu'elle en porte.
   for (const m of def.s.matchAll(/^\s*((?:\w+\s*,\s*)+)(?:\/\/.*)?$/gm))
     for (const nom of m[1].split(",")) { const n = nom.trim(); if (n) noms.add(n); }
+  // 05.11.2026 (AUD-D14-005) — une porte AJOUTÉE après coup en fin de fichier,
+  // `projekteRepository.nachtragAendern = mitWache(…)` : elle existe bel et bien.
+  for (const m of def.s.matchAll(new RegExp(`^${nomRepo}\\.(\\w+)\\s*=`, "gm"))) noms.add(m[1]);
   // `seriellesRepository(KEY, objetBrut)` réexpose les clés de l'objet brut,
   // toutes couvertes par les passes ci-dessus.
   //
@@ -117,6 +132,16 @@ describe("aucune méthode de repository n'est appelée dans le vide", () => {
   }, 30000);
 
   // 06.09.2026 — LA PASSE NEUVE A DES DENTS, ET ON LE MESURE.
+  // 15.11.2026 (M4 jvsx) — LA PASSE DE LA LIGNE D OUVERTURE A DES DENTS : vue quand elle existe, fantôme quand
+  // on l ôte (mutant : les deux déclarations de repository.js:206 et :1991 renommées).
+  it("le cas nommé : une méthode posée sur la ligne d ouverture est vue ; ôtée, elle redevient un fantôme", () => {
+    expect(methodesDeclarees("koordinationRepository")).toContain("faktenGesehen");
+    const quelle = TOUS.find(({ s }) => /export const koordinationRepository\s*=/.test(s)).s;
+    const mutant = quelle.replace(/async faktenGesehen\(/g, "async faktenGesehenWeg(");
+    expect(mutant).not.toBe(quelle);
+    expect(methodenAusQuelle(mutant, "koordinationRepository")).not.toContain("faktenGesehen");
+  });
+
   it("le cas nommé : une méthode SYNCHRONE abrégée est vue, une inventée reste un fantôme", () => {
     const vues = methodesDeclarees("planungRepository");
     // `vormerkenWeek(tag, week) {` — synchrone à dessein (dernier souffle de

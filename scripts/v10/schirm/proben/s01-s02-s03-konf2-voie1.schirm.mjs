@@ -2,7 +2,7 @@
 //  05.09.2026 (KONF2, voie1) — CONFIRMATION A L'ECRAN des correctifs S01,
 //  S02, S03 (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/{S01,S02,S03}.fix.json).
 //
-//  Ordre de Wilfrid (19 h 50) : ne PAS rejouer les scenarios, seulement
+//  Ordre de Proprietaire (19 h 50) : ne PAS rejouer les scenarios, seulement
 //  confirmer chaque ligne `repariert[]` a l'ecran. Ce fichier construit,
 //  pour chaque ligne, la situation MINIMALE qui la declenche :
 //
@@ -822,7 +822,7 @@ export const probe = {
     // rendue SANS_MESURE (compte manquant), jamais ROUGE.
     o.mesure("s03_L1_doublon_tausch_sans_mesure", {
       motif: "deuxieme identite Mitarbeiter (Zusage du collegue) indisponible dans ce roster — hors liste des scenarios a deux comptes",
-      code_relu: ["src/legacy/App.jsx:2596-2597 (tauschAnwenden)", "src/modules/antraege/repository.js:393-401 (tauschKollegeAntwort)", "src/modules/antraege/components/MaSonstigeAntraege.jsx (kollegeAntwort, nurLesen sur la vue empruntee)"],
+      code_relu: ["src/legacy/App.jsx:2596-2597 (tauschAnwenden)", "src/modules/antraege/repository.js:410-401 (tauschKollegeAntwort)", "src/modules/antraege/components/MaSonstigeAntraege.jsx (kollegeAntwort, nurLesen sur la vue empruntee)"],
     });
 
     const navWp3 = await naviZu(page, o, "PLANUNG", "Wochenplan");

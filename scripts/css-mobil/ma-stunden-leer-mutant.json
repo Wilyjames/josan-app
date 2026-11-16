@@ -1,0 +1,170 @@
+{
+ "mutant": true,
+ "faelle": {
+  "ma-2-412-hell": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1484,
+   "fehler": [
+    "carte vide absente",
+    "graphique à zéros affiché",
+    "Verlauf vide affiché",
+    "page trop longue 1484"
+   ]
+  },
+  "ma-2-412-dunkel": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1484,
+   "fehler": [
+    "carte vide absente",
+    "graphique à zéros affiché",
+    "Verlauf vide affiché",
+    "page trop longue 1484"
+   ]
+  },
+  "ma-2-1440-hell": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1019,
+   "fehler": [
+    "carte vide absente",
+    "graphique à zéros affiché",
+    "Verlauf vide affiché"
+   ]
+  },
+  "ma-2-1440-dunkel": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1019,
+   "fehler": [
+    "carte vide absente",
+    "graphique à zéros affiché",
+    "Verlauf vide affiché"
+   ]
+  },
+  "milan-alder-412-hell": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1484,
+   "fehler": [
+    "carte vide absente",
+    "graphique à zéros affiché",
+    "Verlauf vide affiché",
+    "page trop longue 1484"
+   ]
+  },
+  "milan-alder-412-dunkel": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1484,
+   "fehler": [
+    "carte vide absente",
+    "graphique à zéros affiché",
+    "Verlauf vide affiché",
+    "page trop longue 1484"
+   ]
+  },
+  "milan-alder-1440-hell": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1019,
+   "fehler": [
+    "carte vide absente",
+    "graphique à zéros affiché",
+    "Verlauf vide affiché"
+   ]
+  },
+  "milan-alder-1440-dunkel": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1019,
+   "fehler": [
+    "carte vide absente",
+    "graphique à zéros affiché",
+    "Verlauf vide affiché"
+   ]
+  },
+  "ma-13-412-hell": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 2090,
+   "fehler": []
+  },
+  "ma-13-412-dunkel": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 2090,
+   "fehler": []
+  },
+  "ma-13-1440-hell": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1029,
+   "fehler": []
+  },
+  "ma-13-1440-dunkel": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1029,
+   "fehler": []
+  },
+  "dorian-hellmann-412-hell": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1924,
+   "fehler": []
+  },
+  "dorian-hellmann-412-dunkel": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1924,
+   "fehler": []
+  },
+  "dorian-hellmann-1440-hell": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1058,
+   "fehler": []
+  },
+  "dorian-hellmann-1440-dunkel": {
+   "karte": null,
+   "balken": true,
+   "verlauf": true,
+   "urlaub": true,
+   "seite": 1058,
+   "fehler": []
+  }
+ },
+ "rot": 28
+}

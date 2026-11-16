@@ -538,12 +538,12 @@
    "text": "Mitarbeiter essaie fuhrparkRepository.protokollAnlegen depuis « Profil » : refusé.",
    "rezept": {
     "anker": [
-     "mitarbeiter-fahrzeug"
+     "fuhrpark-qr-selfservice-ma"
     ],
     "schirm": "ma:profil",
     "quelle": "fiche BE|mitarbeiter|mitarbeiter-fahrzeug de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
     "ankerVorschlag": [
-     "mitarbeiter-fahrzeug"
+     "fuhrpark-qr-selfservice-ma"
     ]
    }
   },
@@ -1217,7 +1217,7 @@
    "text": "Fahrgemeinschaft essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé.",
    "rezept": {
     "anker": [
-     "chefin-monat-oeffnen"
+     "lohn-abschluss-oeffnen"
     ]
    }
   },
@@ -1423,7 +1423,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Abwesenheiten“ nicht schreiben"
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben"
    },
    "lesen": [
     {

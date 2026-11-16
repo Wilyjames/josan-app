@@ -12,6 +12,7 @@
 //  chantiers. Seul l'emplacement a bougé.
 // ============================================================
 import { emptyBlock } from "./woche.js";
+import { kommWelt } from "./demo/kommWelt.js";   // 08.11 KOMM-DESIGN-2 : le monde « komm » (DEV, ?welt=komm)
 import { leereZeile } from "../modules/einsatzsteuerung/logic.js";
 // 03.09.2026 (Q23 bis) — `dayDate` : la SEULE façon de donner un jour de
 // calendrier à un index 0..6 de semaine. La démo se recale sur aujourd'hui à
@@ -35,8 +36,10 @@ import { AUSFALL_NACH_STATUS, AUSFALL_NIE } from "./kunden.js";
 // fichier de données reste importable partout, y compris au banc.
 import { VORLAGE, MATERIAL_STATUS, OHNE_STATUS } from "./lnwMaterial.js";
 import { planStatusSetzen } from "./nachweis.js";
+import { demoSchichtenDev } from "./demoSchichtenDev.js";
+import { wKey } from "../modules/bestaetigung/logic.js";
 
-export function demoData(){
+import { seedPalette } from "../modules/ma-design/seedPalette.js"; import { demoSonstigeAntraege } from "../modules/antraege/demoSonstige.js";export function demoData(){const d=seedPalette(demoDataBasis());/* P067-6 (11.11.2026) : Tausch et Vorschuss vivent dans state:sonstige_antraege — la MÊME saat que seedeDemoSonstigeAntraege (navigateur), versée par le monde de banc (boot-bank/welt.mjs, une clé par demoStates) */if(d&&d.demoStates&&d.stammdaten)d.demoStates.sonstige_antraege=demoSonstigeAntraege(d.stammdaten.mitarbeiter||[],d.weeks[d.weeks.length>1?1:0]);return d;}function demoDataBasis(){   // 08.11 MA-DESIGN (A) : le monde « palette », DEV + ?dev=ma&welt=palette seulement
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
   const nm=new Date(monday);nm.setDate(monday.getDate()+7);
   // 02.10.2026 · clause 345 — LE JOUR DE LA SEMAINE PAR SON INDEX. Les statuts
@@ -86,6 +89,7 @@ export function demoData(){
   // le Kasten le dit au lieu d'en supposer un. C'est un état que l'écran sait
   // montrer, et la démo doit le montrer aussi.
   const nwMA=planStatusSetzen({kunde:"DB Netz"},"Absperrbake",jw1(1),MATERIAL_STATUS.AUFBAU_UND_ABBAU);
+  const demoDev=demoSchichtenDev(monday,new Date());   // instants absolus : une Schicht peut tomber dans la semaine voisine (minuit)
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
     B("Kaiserslautern Hbf",{
       0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SI","Dorian Hellmann",1],["150 SA","Fabian Nack"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Warnweste","4","auf Baustelle","LKW"]],
@@ -143,7 +147,10 @@ export function demoData(){
     // avec une fonction pourvue et trois qui attendent un nom.
     B("Germersheim Bf",{
       5:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",tp:"Empfangsgebäude, Bahnsteig 1",ap:"Hr. Beispiel · 0170 0000000 · beispiel@infrago.de",p:[["100 SI","Fabian Nack",1],["150 SA",""],["200 ARB",""]]},
-      6:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",p:[["100 SI",""]]}},"Bahnhof Germersheim")]};
+      6:{u:"07:00-15:00",k:"InfraGo",a:"A-2334",p:[["100 SI",""]]}},"Bahnhof Germersheim"),
+    // Démo dev : les trois états d'une Schicht (à venir / en cours / finie) pour
+    // le compte démo MA, calés sur l'heure de Berlin — EN DERNIER, aucun index bouge.
+    ...demoDev.filter(x=>x.woche===0).map(x=>B(x.name,x.acts,x.addr))]};
   w1.blocks[0].rechnr="26010"; // Kaiserslautern -> facture payee (Erloes)
   w1.blocks[2].rechnr="26011"; // Karlsruhe -> facture STORNIERT (garde-fou)
   w1.blocks[6].rechnr="26005";
@@ -162,6 +169,8 @@ export function demoData(){
     B("BÜ Wiesloch",{4:{u:"22:00-06:00",k:"Fwd",a:"A-2280",st:"Ausfallschicht bezahlt",p:[["325 BÜP","Bertil Bornemann",1]]},
       5:{u:"14:00-22:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",kr:"JA",p:[["300 SAS","Timon Neuber"],["100 SI","Timon Neuber"]]}},"Bahnübergang Wiesloch")]};
   w0.blocks[0].rechnr="26001";
+  demoDev.filter(x=>x.woche===-1).forEach(x=>w0.blocks.push(B(x.name,x.acts,x.addr)));
+  demoDev.filter(x=>x.woche===1).forEach(x=>w2.blocks.push(B(x.name,x.acts,x.addr)));
   const doNext=new Date(nm);doNext.setDate(nm.getDate()+3);
   const iso2=(d)=>d.toISOString();
   const heute=new Date();
@@ -202,7 +211,13 @@ export function demoData(){
       sKm+=k;sL=Math.round((sL+l)*10)/10;sEur=Math.round((sEur+eur)*100)/100;});
     return {km:sKm,l:sL,eur:sEur,n:Object.keys(proTag).length,fails:0,
       proTag,proTagVollstaendig:true,undatiert:0,ts:iso2(heute)};})();
+  // PLAN SENDEN pour le compte démo MA : depuis le hotfix du 07.11, `weltFuerMa` cache toute
+  // case jamais envoyée à l'homme (state:wa). Sans cet envoi, Dorian Hellmann ouvrait ?dev=ma sur
+  // « Keine Schicht geplant ». L'envoi date d'il y a trois jours : rien n'est « nach l'envoi ».
+  const waGesendet=iso2(new Date(Date.now()-3*86400000));
+  const demoWa={};[w0,w1,w2].forEach(w=>{demoWa[wKey(w.tag,"Dorian Hellmann")]=waGesendet;});
   const demoStates={
+   wa:demoWa,
    rechnreg:{stand:iso2(heute),rows:[
     {nr:"26001",anr:"A-2270",von:null,bis:null,netto:2400,brutto:2856,eingB:2856,eingNetto:2400,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Karlsruhe Gbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
     {nr:"26005",anr:"A-2280",von:null,bis:null,netto:900,brutto:1071,eingB:0,eingNetto:0,offen:1071,status:"offen",kunde:"Fwd",baustelle:"BÜ Wiesloch",datum:iso2(new Date(heute.getTime()-45*86400000)),faellig:iso2(new Date(heute.getTime()-38*86400000)),jahr:heute.getFullYear(),blatt:"Demo"},
@@ -222,8 +237,8 @@ export function demoData(){
    antraege:[
     {id:"demo1",typ:"urlaub",art:"Urlaub",name:"Timon Neuber",status:"genehmigt",erstellt:iso2(heute),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
     {id:"demo2",typ:"krank",name:"Milan Alder",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-milan",fname:"AU_Milan_Alder.pdf"},
-    {id:"demo3",typ:"tausch",name:"Fabian Nack",status:"eingereicht",erstellt:iso2(heute),detail:"Tausch: Familientermin"},
-    {id:"demo4",typ:"vorschuss",name:"Bertil Bornemann",status:"genehmigt",erstellt:iso2(heute),betrag:300,detail:"Vorschuss"},
+    // P067-6 (11.11.2026) : demo3 (Tausch) et demo4 (Vorschuss) vivaient ICI, dans l'ancien magasin, en double du semis
+    // de state:sonstige_antraege (demoSonstige.js) — retirés : une seule file, un seul chiffre (Anträge, rail Team, écran).
     // 08.10.2026 · Wortlaut 484 : le Mitarbeiter de la démo (le premier compte) ouvrait son onglet
     // « Anträge » sur « Noch keine Anträge ». Il demande un jour de congé le vendredi de la semaine
     // prochaine, un jour sans Schicht : la demande attend la Disposition, sans conflit avec le plan.
@@ -253,26 +268,37 @@ export function demoData(){
    anwesen:{[w1.tag+"_0_4_0"]:{st:"vorort",ts:iso2(heute),name:"Dorian Hellmann"}},
    psaq:{[w1.tag+"_0_0_0"]:{ts:iso2(heute),name:"Dorian Hellmann"}},
    qualis:[{id:"dq1",maId:"dorian-hellmann",name:"Sehtest G25",ablauf:isoDay(new Date(heute.getTime()+300*86400000))},
-           {id:"dq2",maId:"timon-neuber",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
+           {id:"dq2",maId:"timon-neuber",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))},{id:"dq3",maId:"bertil-bornemann",name:"Ersthelfer",ablauf:isoDay(new Date(heute.getTime()-30*86400000))}],   // 15.11 : un Schein ÉCHU — depuis le hotfix du 13.11 (Arbeitszeitregelung AUS = aucun avis ArbZG) plus aucune carte de la démo ne portait le ⚠ du pied de carte (banc css-planung-1111/planung-lesbar)
    fuelwk:{[w0.tag]:fuelDemoW0},
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
-   conf:{[w1.tag+"_Dorian Hellmann"]:iso2(heute)},
+   conf:{[wKey(w1.tag,"Dorian Hellmann")]:iso2(heute)},   // P008-3 (A.l-zero, 11.11) : la clé que la porte lit (wKey = namensSchluessel, minuscules) — avant, la semaine confirmée de la démo comptait « Nicht bestätigt »
    dispoprofiles:{
-    "master@josan.local":{email:"master@josan.local",drole:"master",name:"Wilfrid"},
+    "master@josan.local":{email:"master@josan.local",drole:"master",name:"Proprietaire"},
     "annie@josan.app":{email:"annie@josan.app",drole:"chefin",name:"Annie",tel:"+49 151 2345678"},
     "thierry@josan.app":{email:"thierry@josan.app",drole:"einsatzleiter",name:"Thierry",tel:"+49 160 1122334"},
     "medard@josan.app":{email:"medard@josan.app",drole:"lohn",name:"Medard",tel:"+49 160 9988776"},
     "leo.ln@josan.app":{email:"leo.ln@josan.app",drole:"lnb",name:"Leo"},
     "leo.fuel@josan.app":{email:"leo.fuel@josan.app",drole:"kraftstoff",name:"Leo"}},
    dispomsgs:[
-    {id:"dm-demo1",from:"thierry@josan.app",fromName:"Thierry",to:["master@josan.local"],cc:["annie@josan.app"],text:"Kannst du den Wochenplan für KW28 gegenprüfen? Danke!",ts:iso2(heute),readBy:["thierry@josan.app"]}],
+    {id:"dm-demo1",from:"thierry@josan.app",fromName:"Thierry",to:["master@josan.local"],cc:["annie@josan.app"],text:"Kannst du den Wochenplan für KW28 gegenprüfen? Danke!",ts:iso2(heute),readBy:["thierry@josan.app"]},
+    // 03.11.2026 · Dispo-Team : ein Gespräch zu zweit und eine Empfehlung (Demo).
+    {id:"dm-demo2",from:"annie@josan.app",fromName:"Annie",to:["master@josan.local"],cc:[],text:"Guten Morgen! Die Abrechnung für Oktober ist durch — schaust du bitte noch auf die offenen Stunden?",ts:iso2(new Date(heute.getTime()-2700000)),readBy:["annie@josan.app","master@josan.local"]},
+    {id:"dm-demo3",from:"master@josan.local",fromName:"Proprietaire",to:["annie@josan.app"],cc:[],text:"Mache ich bis Mittag. Danke dir!",ts:iso2(new Date(heute.getTime()-2400000)),readBy:["master@josan.local","annie@josan.app"]},
+    {id:"dm-demo4",from:"annie@josan.app",fromName:"Annie",to:["master@josan.local"],cc:[],art:"empfehlung",titel:"Freitag doppelt besetzen",text:"Am Freitag fehlen zwei Fahrer für Kaiserslautern. Ich empfehle, Timon und Dorian dort einzuplanen.",bezug:{view:"plan",titel:"Einsatzplanung"},ts:iso2(new Date(heute.getTime()-600000)),readBy:["annie@josan.app"]}],
+   // 03.11.2026 · Dispo-Team : drei Kolleginnen « verbunden » — NUR die Demo. Die
+   // Präsenz hat keinen Schlüssel (Realtime-Kanal) : die Demo sät sie in den
+   // Speicher des Tabs, ohne Netz (hostMagazine.demodata.js#demoDispoTeamVersen).
+   dispopraesenz:[
+    {email:"annie@josan.app",name:"Annie",kontoId:"demo-konto-annie",ansicht:"cockpit",seit:iso2(new Date(heute.getTime()-3600000))},
+    {email:"thierry@josan.app",name:"Thierry",kontoId:"demo-konto-thierry",ansicht:"plan",seit:iso2(new Date(heute.getTime()-1500000))},
+    {email:"medard@josan.app",name:"Medard",kontoId:"demo-konto-medard",ansicht:"lohnmonat",seit:iso2(new Date(heute.getTime()-600000))}],
    showroom:[
     {id:"sr-demo1",from:"annie@josan.app",fromName:"Annie",drole:"chefin",text:"Willkommen im neuen Showroom! Hier tauschen wir uns als ganzes Dispo-Team aus. 👋",ts:iso2(new Date(heute.getTime()-5400000)),pinned:true,replies:[]},
     {id:"sr-demo2",from:"thierry@josan.app",fromName:"Thierry",drole:"einsatzleiter",text:"Wer kann Freitag früh die Baustelle Kaiserslautern übernehmen?",ts:iso2(new Date(heute.getTime()-1800000)),pinned:false,replies:[{id:"sr-r1",from:"medard@josan.app",fromName:"Medard",text:"Ich frage nach — melde mich gleich.",ts:iso2(new Date(heute.getTime()-900000))}]}]
   };
   // ------------------------------------------------------------
   //  12.09.2026 — « LA DÉMO DOIT SIMULER UNE DOCUMENTATION COMPLÈTE DE CHAQUE
-  //  ABTEILUNG » (Wilfrid). Recensé ce jour-là : quinze livres sur seize se
+  //  ABTEILUNG » (Proprietaire). Recensé ce jour-là : quinze livres sur seize se
   //  remplissaient sur la démo ; le Bautagebuch de l'Einsatzleitung rendait
   //  ZÉRO chantier, quand les vues Bestätigungen et Durchführung en montraient
   //  treize sur les MÊMES données.
@@ -302,6 +328,7 @@ export function demoData(){
   abrechnen(w1,({gemeldet,bi,tag})=>bi===1&&tag===1?"Milan Alder":bi<=4?gemeldet:"");
   // w2 : rien — la semaine n'est pas encore facturée.
 
+  { const kw=kommWelt(); if(kw){ demoStates.dispoprofiles=kw.dispoprofiles; demoStates.dispomsgs=kw.dispomsgs; demoStates.showroom=kw.showroom; demoStates.dispopraesenz=[]; demoStates.antraege=kw.antraege; } }
   return{weeks:[w0,w1,w2],demoStates,stammdaten:{verbrauch:8,preis:2,dispoPin:"2026",psa:{},
     // 02.10.2026 : les adresses de chantier de la démonstration, INVENTÉES
     // (Musterstraße, Beispielweg) : la vérification de l'Unterkunft et le relevé

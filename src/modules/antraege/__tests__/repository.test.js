@@ -42,7 +42,7 @@ describe("Anträge — dépôt & traitement", () => {
 });
 
 // ============================================================
-//  05.09.2026 — DÉCISION n°20 DE WILFRID (S65), ≠ recommandation :
+//  05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE (S65), ≠ recommandation :
 //  « Ponctualité : PROPOSITION puis décision humaine. Le retard mesuré au
 //  check-in devient une proposition d'événement, la note ne bouge qu'après
 //  un OK humain, comme la Schuldfrage. »
@@ -194,7 +194,7 @@ describe("§7 · Vorschuss coupé en plusieurs fois", () => {
     const m2 = `${+m1.slice(0, 4)}-${String(+m1.slice(5, 7) + 1).padStart(2, "0")}`;
     await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn", monat: m1 });
     await expect(sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id,
-      abgezogenVon: "Lohn", monat: m2 })).rejects.toThrow(/ohne Genehmigung wird nichts abgezogen/);
+      abgezogenVon: "Lohn", monat: m2 })).rejects.toThrow(/bereits im Lohn .* abgezogen/);   // décision M1 13:10Z, PR-lohn-c-01 : un Vorschuss déjà retenu se dit « bereits … abgezogen », pas « ohne Genehmigung »
   });
 
   it("l'écran voit le reste : abzugStand porte soll / bereits / rest", async () => {

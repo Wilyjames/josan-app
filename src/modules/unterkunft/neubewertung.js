@@ -7,7 +7,7 @@
 //  entraîne une réévaluation ciblée avec historique. »
 //
 //  C'était la dernière fonction du concept portée « ouvert » dans le document
-//  de rapprochement, et Wilfrid l'a redemandée le 01.10 : « il ya bcp de
+//  de rapprochement, et Proprietaire l'a redemandée le 01.10 : « il ya bcp de
 //  fonction que u n as pas programmer..relis le concept.. corrige ».
 //
 //  LES TROIS MOTS DE LA PHRASE, ET CHACUN COMPTE.
@@ -82,7 +82,7 @@ export function tankBudgetVon(entscheidung) {
   if (t) {
     const teile = [t.anreiseEuro, t.lokaleFahrtenEuro, t.abreiseEuro]
       .filter((x) => x != null && Number.isFinite(Number(x))).map(Number);
-    if (teile.length) return teile.reduce((a, b) => a + b, 0);
+    if (teile.length) return Math.round(teile.reduce((a, b) => a + b, 0) * 100) / 100;
   }
   if (e.budgetEuro != null && Number.isFinite(Number(e.budgetEuro))) return Number(e.budgetEuro);
   return null;

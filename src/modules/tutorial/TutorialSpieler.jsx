@@ -19,6 +19,7 @@ import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
 import { laufStart, laufSchritt, laufStand, laufWeiter, laufZurueck, beweisErbracht } from "../../lib/tutorial/lauf.js";
+import { escapeVerlaesst, fokusAuf } from "./tasten.js"; import { verborgen, ausserSicht, tippZiel, geduldVorbei } from "./hostGesten.js";
 
 const RAND = 6;            // l'air entre l'élément et le halo, en px
 const WARTEN_MS = 6000;    // au-delà, l'élément est dit absent, pas attendu sans fin
@@ -30,7 +31,7 @@ function elementVon(anker) {
   const alle = document.querySelectorAll('[data-anker="' + String(anker).replace(/"/g, "") + '"]');
   for (const el of alle) {
     const r = el.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) return el;
+    if (r.width > 0 && r.height > 0 && !verborgen(el)) return el;
   }
   return null;
 }
@@ -54,26 +55,27 @@ const GESTE_BILD = { tippen: "👆", schreiben: "✍️", wischen: "👆", unter
 /** Le parcours vit ici ; l'état d'UNE étape vit dans `Buehne`, remontée à
  *  chaque étape : tout y repart de zéro sans qu'un effet ait à le remettre. */
 export default function TutorialSpieler(props) {
-  const [lauf, setLauf] = useState(() => laufStart(props.kapitel));
+  const [lauf, setLauf] = useState(() => laufStart(props.kapitel)); const [stimme, setStimme] = useState(false); // la voix vaut pour le chapitre, pas pour une étape
   const schluessel = !lauf || lauf.refus ? "refus" : lauf.fertig ? "ende" : "s" + lauf.index;
   // Sur le CORPS de la page : aucun ancêtre transformé ne recadre le voile.
   // C est le défaut du n°301 : un `position: fixed` posé sous un ancêtre à
   // `transform` ou à `backdrop-filter` (la barre haute en porte un) se cadre
   // sur cet ancêtre et non sur l écran. Le halo et la carte doivent couvrir
   // tout l écran, barres comprises (Wortlaut 360).
-  return createPortal(<Buehne key={schluessel} {...props} lauf={lauf} setLauf={setLauf} />, document.body);
+  return createPortal(<Buehne key={schluessel} {...props} lauf={lauf} setLauf={setLauf} stimme={stimme} setStimme={setStimme} />, document.body);
 }
 
-function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
+export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf, stimme = false, setStimme = () => {} }) {
   const [rahmen, setRahmen] = useState(null);       // le rectangle de l'élément, ou null
   const [fehlt, setFehlt] = useState(false);        // cherché, et pas trouvé à temps
   const [modus, setModus] = useState("ruhe");       // ruhe | zeigt | probiert
   const [erledigt, setErledigt] = useState(false);  // le geste de l'étape est fait
-  const [stimme, setStimme] = useState(false);
+  // rev-tutorial 1 : « Vorlesen » vit chez le parent : la Buehne se remonte à chaque étape.
   const klickRef = useRef(null);
   const seitRef = useRef(0);
   const gerolltRef = useRef(null);
-
+  const hauptRef = useRef(null);   // le bouton principal de la carte : il prend le focus (tasten.js)
+  useEffect(() => { fokusAuf(hauptRef.current); }, []);
   const schritt = lauf && !lauf.refus ? laufSchritt(lauf) : null;
   const stand = lauf && !lauf.refus ? laufStand(lauf) : null;
   const geste = schritt ? schritt.geste || "lesen" : "lesen";
@@ -83,12 +85,12 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
   useEffect(() => {
     if (!schritt || fertig) return undefined;
     if (!schritt.anker) return undefined;
-    if (!seitRef.current) seitRef.current = Date.now();
+    seitRef.current = Date.now();   // la patience repart à CHAQUE étape (hostGesten ⑦)
     const messen = () => {
       const el = elementVon(schritt.anker);
       if (!el) {
         setRahmen(null);
-        if (Date.now() - seitRef.current > WARTEN_MS) setFehlt(true);
+        if (geduldVorbei(seitRef.current, Date.now(), WARTEN_MS)) setFehlt(true);
         return;
       }
       if (gerolltRef.current !== el) {
@@ -97,6 +99,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
         try { el.scrollIntoView({ block: gross ? "start" : "center", inline: gross ? "start" : "center", behavior: "instant" }); } catch { el.scrollIntoView(); }
       }
       const r = el.getBoundingClientRect();
+      if (ausserSicht(r, window.innerWidth, window.innerHeight)) gerolltRef.current = null;   // la page a bougé : on le ramène au prochain battement
       setFehlt(false);
       setRahmen((alt) => (alt && Math.abs(alt.x - r.left) < 1 && Math.abs(alt.y - r.top) < 1 && Math.abs(alt.b - r.width) < 1 && Math.abs(alt.h - r.height) < 1
         ? alt : { x: r.left, y: r.top, b: r.width, h: r.height }));
@@ -147,15 +150,11 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
   // ------------------------------------------------------------
   //  S196-2 (BUGS-947) — LES MINUTEURS DU TUTORIAL SURVIVAIENT A SA FERMETURE.
   //
-  //  `zeigen` pose des `setTimeout` et un `setInterval` (il tape le texte
-  //  lettre par lettre, il clique, il fait defiler) sans garder leurs
-  //  identifiants, et aucun nettoyage ne les coupait. Apres le ✕, ils
-  //  continuaient : ils CLIQUAIENT sur l element de l ecran reel, ils ECRIVAIENT
-  //  dans le champ reel, et ils appelaient `setLauf` sur un composant parti.
-  //  C est un geste de l application fait par un Tutorial qu on a ferme — sur
-  //  un ecran reel, pas sur la demo.
-  //  Les identifiants vivent donc dans un ref, et une seule fonction les coupe :
-  //  elle est appelee au demontage, et par le ✕ avant de rendre la main.
+  //  `zeigen` pose des `setTimeout` et un `setInterval` (il tape le texte lettre par lettre, il clique,
+  //  il fait defiler) sans garder leurs identifiants, et aucun nettoyage ne les coupait. Apres le ✕, ils
+  //  continuaient : ils CLIQUAIENT sur l element de l ecran reel, ils ECRIVAIENT dans le champ reel, et
+  //  ils appelaient `setLauf` sur un composant parti : un geste de l application fait par un Tutorial ferme.
+  //  Les identifiants vivent donc dans un ref, et une seule fonction les coupe : au demontage, et par le ✕.
   // ------------------------------------------------------------
   const uhrenRef = useRef([]);
   const merkeUhr = useCallback((id) => { uhrenRef.current.push(id); return id; }, []);
@@ -168,6 +167,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
     uhrenStoppen();
     if (typeof onAbbruch === "function") onAbbruch();
   }, [uhrenStoppen, onAbbruch]);
+  const beiTaste = (e) => { if (escapeVerlaesst(e, { probiert: modus === "probiert" })) { e.preventDefault(); abbrechen(); } };   const voileFokus = { tabIndex: -1, onKeyDown: beiTaste };   // rev-tutorial 4 : un toucher sur le voile y garde le focus, Échap y quitte encore
 
   const weiter = useCallback(() => setLauf((l) => laufWeiter(l)), [setLauf]);
 
@@ -178,7 +178,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
     setModus("zeigt");
     const fertigMachen = () => { setErledigt(true); if (dann) merkeUhr(setTimeout(dann, 700)); else setModus("ruhe"); };
     if (!el || geste === "lesen" || geste === "unterschreiben") { merkeUhr(setTimeout(fertigMachen, 900)); return; }
-    if (geste === "tippen") { merkeUhr(setTimeout(() => { try { el.click(); } catch { /* l'étape suivante dira ce qui manque */ } fertigMachen(); }, 1100)); return; }
+    if (geste === "tippen") { merkeUhr(setTimeout(() => { try { tippZiel(el).click(); } catch { /* l'étape suivante dira ce qui manque */ } fertigMachen(); }, 1100)); return; }
     if (geste === "schreiben") {
       const feld = el.matches("input,textarea") ? el : el.querySelector("input,textarea");
       const text = String(schritt.beispiel || "");
@@ -222,9 +222,9 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
 
   if (!lauf || lauf.refus) {
     return (
-      <div className="tut-karte tut-karte-mitte" data-anker="tutorial.fehler" role="alert">
+      <div className="tut-karte tut-karte-mitte" data-anker="tutorial.fehler" role="alert" onKeyDown={beiTaste}>
         <p className="tut-satz">{tt("Dieses Kapitel lässt sich nicht abspielen.")}</p>
-        <div className="tut-akt"><button type="button" className="tut-btn" onClick={abbrechen}>{tt("Zur Übersicht")}</button></div>
+        <div className="tut-akt"><button type="button" className="tut-btn" ref={hauptRef} onClick={abbrechen}>{tt("Zur Übersicht")}</button></div>
       </div>);
   }
 
@@ -232,8 +232,8 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
   if (fertig) {
     return (
       <>
-        <div className="tut-schleier tut-schleier-voll" />
-        <div className="tut-karte tut-karte-mitte" data-anker="tutorial.ende" role="dialog" aria-label={tt(kapitel.titel)}>
+        <div className="tut-schleier tut-schleier-voll" {...voileFokus} />
+        <div className="tut-karte tut-karte-mitte" data-anker="tutorial.ende" role="dialog" aria-label={tt(kapitel.titel)} onKeyDown={beiTaste}>
           <div className="tut-ende-kopf">
             <span className="tut-ende-medaille" aria-hidden="true">🏅</span>
             <div className="tut-ende-text">
@@ -253,7 +253,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
             </div>) : null}
           <div className="tut-akt">
             <button type="button" className="tut-btn" data-anker="tutorial.nochmal" onClick={() => setLauf(laufStart(kapitel))}>{tt("Noch einmal")}</button>
-            <button type="button" className="tut-btn tut-btn-stark" data-anker="tutorial.fertig" onClick={() => onEnde && onEnde(kapitel.id)}>{tt("Zur Übersicht")}</button>
+            <button type="button" className="tut-btn tut-btn-stark" data-anker="tutorial.fertig" ref={hauptRef} onClick={() => onEnde && onEnde(kapitel.id)}>{tt("Zur Übersicht")}</button>
           </div>
         </div>
       </>);
@@ -275,20 +275,20 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
       {/* Le voile : quatre panneaux autour de l'élément, qui reste clair. */}
       {loch ? (
         <>
-          <div className="tut-schleier" style={{ left: 0, top: 0, right: 0, height: loch.y }} />
-          <div className="tut-schleier" style={{ left: 0, top: loch.y + loch.h, right: 0, bottom: 0 }} />
-          <div className="tut-schleier" style={{ left: 0, top: loch.y, width: loch.x, height: loch.h }} />
-          <div className="tut-schleier" style={{ left: loch.x + loch.b, top: loch.y, right: 0, height: loch.h }} />
+          <div className="tut-schleier" style={{ left: 0, top: 0, right: 0, height: loch.y }} {...voileFokus} />
+          <div className="tut-schleier" style={{ left: 0, top: loch.y + loch.h, right: 0, bottom: 0 }} {...voileFokus} />
+          <div className="tut-schleier" style={{ left: 0, top: loch.y, width: loch.x, height: loch.h }} {...voileFokus} />
+          <div className="tut-schleier" style={{ left: loch.x + loch.b, top: loch.y, right: 0, height: loch.h }} {...voileFokus} />
           <div className={"tut-halo" + (modus === "probiert" ? " tut-halo-frei" : "")} data-anker="tutorial.halo"
             style={{ left: loch.x, top: loch.y, width: loch.b, height: loch.h }} />
           {GESTE_BILD[geste] && modus !== "probiert" ? (
             <div className={"tut-finger tut-finger-" + geste + (modus === "zeigt" ? " tut-finger-tut" : "")} aria-hidden="true"
               style={{ left: loch.x + loch.b / 2, top: loch.y + loch.h / 2 }}>{GESTE_BILD[geste]}</div>) : null}
         </>
-      ) : <div className="tut-schleier tut-schleier-voll" />}
+      ) : <div className="tut-schleier tut-schleier-voll" {...voileFokus} />}
 
       <div className={"tut-karte" + (loch ? (karteOben ? " tut-karte-oben" : " tut-karte-unten") : " tut-karte-mitte")}
-        data-anker="tutorial.karte" role="dialog" aria-label={tt(kapitel.titel)}>
+        data-anker="tutorial.karte" role="dialog" aria-label={tt(kapitel.titel)} onKeyDown={beiTaste}>
         <div className="tut-karte-kopf">
           <span className="tut-kopf">{tt(kapitel.titel)}</span>
           <span className="tut-punkte" aria-hidden="true">
@@ -324,14 +324,14 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
                 title={modus === "zeigt" ? tt("Das Tutorial zeigt gerade den Schritt.") : ""}
                 onClick={() => setModus("probiert")}>{tt("Ich probiere es")}</button>
             </>) : null}
-          <button type="button" className="tut-btn tut-btn-stark" data-anker="tutorial.weiter" disabled={modus === "zeigt"}
+          <button type="button" className="tut-btn tut-btn-stark" data-anker="tutorial.weiter" ref={hauptRef} disabled={modus === "zeigt"}
             title={modus === "zeigt" ? tt("Das Tutorial zeigt gerade den Schritt.") : ""}
             onClick={weiterGedrueckt}>{stand.letzter ? tt("Fertig") : tt("Weiter")}</button>
         </div>
       </div>
       {/* Tant que la personne n'essaie pas elle-même, un toucher sur l'élément ne fait rien :
           on lit d'abord. « Ich probiere es » retire cette vitre. */}
-      {loch && modus !== "probiert" ? <div className="tut-vitre" style={{ left: loch.x, top: loch.y, width: loch.b, height: loch.h }} /> : null}
+      {loch && modus !== "probiert" ? <div className="tut-vitre" style={{ left: loch.x, top: loch.y, width: loch.b, height: loch.h }} {...voileFokus} /> : null}
     </>
   );
 }

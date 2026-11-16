@@ -8,6 +8,11 @@
 //  improbables — l'app doit refuser proprement ou encaisser sans mentir.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { vi as viHorloge, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées (2026–2028) ;
+//  sans horloge tenue il rougit au rejeu daté (29.02.2028, 00:30 Berlin l'été). Mêmes assertions, à date fixe.
+viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] });
+apresTout(() => { viHorloge.useRealTimers(); });
 import { MEM, setDemo } from "../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
 import {
@@ -527,9 +532,17 @@ describe("G · Koordination aux limites", () => {
     // 30.09.2026 · D5 — chaque `blockiert` porte son motif (règle de D2,
     // `todo/aufgabe.js` : « Ohne Grund wird keine Aufgabe blockiert »). Le banc
     // passe le motif ; la garde ne s'affaiblit pas pour lui faire place.
+    // 27.10.2026 R3.3 Inhaber-Entscheid : `geprueft` est un état FINAL ; le
+    // pas suivant (geprueft → offen) est un Wiederöffnen, que seule la GF ou
+    // l'Administrator pose, avec motif. Le banc le joue ainsi — l'historique
+    // garde toujours ses vingt lignes, dans l'ordre.
+    let vorher = null;
     for (const s of folge) {
+      const wieder = vorher === "geprueft";
       await koordinationRepository.todoStatus({ id: t.id, status: s,
-        ...(s === "blockiert" ? { blockGrund: "Zufahrt gesperrt" } : {}) });
+        ...(s === "blockiert" ? { blockGrund: "Zufahrt gesperrt" } : {}),
+        ...(wieder ? { rolle: "chefin", grund: "Nachprüfung" } : {}) });
+      vorher = s;
     }
     const neu = (await koordinationRepository.uebersicht()).todos[0];
     expect(neu.statusVerlauf).toHaveLength(20);

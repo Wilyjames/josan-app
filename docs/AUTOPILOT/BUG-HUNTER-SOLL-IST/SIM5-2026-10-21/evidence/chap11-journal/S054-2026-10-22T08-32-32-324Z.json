@@ -1,0 +1,213 @@
+{
+  "quand": "2026-10-22T08:31:28.770Z",
+  "S054": {
+    "p-sim5-m01": {
+      "ma": "p-sim5-m01",
+      "nom": "Alice Muster",
+      "role_fixture": "conductrice SIM5-VA",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 10573
+      },
+      "section_posee": true,
+      "attente_section_ms": 21,
+      "section_texte": "🚗\nMEIN FAHRZEUG\nÜbernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.\nAktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.\n🙋 Fahrzeug anfragen",
+      "vehicule_affiche": false,
+      "bouton_rueckgabe_protokoll": 0,
+      "aucun_vehicule_affiche": true,
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T08:31:45.084Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:31:45.159Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m02": {
+      "ma": "p-sim5-m02",
+      "nom": "Benoit Muster",
+      "role_fixture": "passager SIM5-VA",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 5800
+      },
+      "section_posee": true,
+      "attente_section_ms": 22,
+      "section_texte": "🚗\nMEIN FAHRZEUG\nÜbernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.\nAktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.\n🙋 Fahrzeug anfragen",
+      "vehicule_affiche": false,
+      "bouton_rueckgabe_protokoll": 0,
+      "aucun_vehicule_affiche": true,
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T08:31:56.788Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:31:56.889Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m03": {
+      "ma": "p-sim5-m03",
+      "nom": "Cem Muster",
+      "role_fixture": "conducteur SIM5-VB",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 5379
+      },
+      "section_posee": true,
+      "attente_section_ms": 9,
+      "section_texte": "🚗\nMEIN FAHRZEUG\nÜbernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.\nAktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.\n🙋 Fahrzeug anfragen",
+      "vehicule_affiche": false,
+      "bouton_rueckgabe_protokoll": 0,
+      "aucun_vehicule_affiche": true,
+      "ecritures": []
+    },
+    "p-sim5-m04": {
+      "ma": "p-sim5-m04",
+      "nom": "Daria Muster",
+      "role_fixture": "passagere SIM5-VB",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 5392
+      },
+      "section_posee": true,
+      "attente_section_ms": 16,
+      "section_texte": "🚗\nMEIN FAHRZEUG\nÜbernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.\nAktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.\n🙋 Fahrzeug anfragen",
+      "vehicule_affiche": false,
+      "bouton_rueckgabe_protokoll": 0,
+      "aucun_vehicule_affiche": true,
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T08:32:17.134Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.192Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.202Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.236Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.265Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.292Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.294Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.295Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.298Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.298Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:17.300Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/plan_woche_lesen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:20.226Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:20.284Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    },
+    "p-sim5-m05": {
+      "ma": "p-sim5-m05",
+      "nom": "Elena Beispiel",
+      "role_fixture": "conductrice SIM5-VC",
+      "build_servi": "index-DDW1eYaE.js",
+      "nav": {
+        "ok": true,
+        "onboarding_ferme_pendant_attente": false,
+        "attente_ms": 4794
+      },
+      "section_posee": true,
+      "attente_section_ms": 17,
+      "section_texte": "🚗\nMEIN FAHRZEUG\nÜbernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.\n🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C)\nBEI MIR\n📝 Rückgabe / Protokoll\n⚠ Panne melden\n🙋 Fahrzeug anfragen",
+      "vehicule_affiche": true,
+      "bouton_rueckgabe_protokoll": 1,
+      "aucun_vehicule_affiche": false,
+      "ecritures": [
+        {
+          "horodatage": "2026-10-22T08:32:29.385Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/meine_lohnabrechnungen",
+          "statut": 200
+        },
+        {
+          "horodatage": "2026-10-22T08:32:29.428Z",
+          "methode": "POST",
+          "chemin": "/rest/v1/rpc/push_kette_bereit",
+          "statut": 200
+        }
+      ]
+    }
+  }
+}

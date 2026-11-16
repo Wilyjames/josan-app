@@ -1,0 +1,44 @@
+/* ============================================================
+   HOTFIX-ECRANS-MA (11.11.2026) — ordre de Proprietaire : « vérifie que l'application s'adapte bien à tous les écrans et est
+   responsive, notamment même pour les tablettes et les iPad ». Ce que l'instrument a mesuré rouge côté Mitarbeiter et qui
+   n'appartient à aucun module en propre (banc : HOTFIX-ECRANS-MA/outils/ecrans-ma.mjs). Importé par ma-stil.js.
+   ============================================================ */
+/* PR-ma-f-01 · une saisie sous 16 px fait zoomer Safari (iPhone ET iPad, qui se dit « Macintosh ») au moment où le doigt la
+   touche : la page saute et reste agrandie. Sur un écran tactile, chaque saisie de l'espace Mitarbeiter a au moins 16 px ;
+   à la souris (pointer:fine), rien ne change. Spécificité (0,4,1) : bat .maapp .mx-fld input (0,2,1) et .mam-inp (0,1,0). */
+@media (pointer:coarse){
+  .maapp :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,select){font-size:max(16px,1em)}
+}
+/* MA-G3 · « Vollbild » de Team (≥ 1024 px, iPad et tablette en paysage) : 28 px de haut, sous la cible tactile. Comme les boutons de
+   la palette (.mx-btn, .mx-tseg button…), sa zone de toucher s'élargit à --mx-ziel par un ::after, sans changer son dessin. */
+@media (pointer:coarse){
+  .maapp .mx-team-voll{position:relative}
+  .maapp .mx-team-voll::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+}
+/* MA-G4 · clavier ouvert (iPad paysage : la fenêtre fond de 40 %), le champ touché d'un formulaire (Urlaub & Abwesenheit) passait
+   SOUS la barre d'envoi collée en bas (.m-actions, sticky : styles/maPremium.js) — on tapait à l'aveugle. Le défilement d'un
+   formulaire réserve en bas la hauteur de cette barre : le navigateur remonte le champ au-dessus d'elle (scroll-padding). */
+.maapp .modal:has(.m-actions),.maapp .modal :has(.m-actions){scroll-padding-bottom:calc(var(--mx-ziel) + var(--sp-2) + var(--sp-5) + var(--sp-3) + env(safe-area-inset-bottom, 0px))}
+/* MA-G5 · tablette et iPad en paysage (1024–1199 px, menu de gauche) — tranché par A au RENDU 2 : la page du Mitarbeiter restait une
+   colonne de 760 px collée à gauche, et le Plan n'en prenait que 382 px (la grille à deux colonnes de maDesign2/stil.js:114 s'applique
+   dès que le menu de gauche est là, mais le détail de droite n'est rendu qu'à partir de 1200 px : breit.js) — un grand vide à droite.
+   La colonne prend la largeur utile, bornée à 960 px et centrée ; le Plan reprend une seule colonne tant qu'il n'a pas de détail à droite.
+   Rien ne change au téléphone, en tablette portrait (< 1024 px) ni au bureau (≥ 1200 px, deux colonnes de la palette).
+   Spécificité (0,4,0) et (0,5,0) : bat .maapp .mx-page (0,2,0, ma-app.js) et .maapp:has(.mx-side) .mx-page.mx-q-plan (0,4,0). */
+@media (min-width:1024px) and (max-width:1199px){
+  .maapp .macontent .mx-page.mx-page{max-width:960px;margin-inline:auto;width:100%;box-sizing:border-box}
+  .maapp:has(.mx-side) .macontent .mx-page.mx-q-plan{grid-template-columns:minmax(0,1fr)}
+}
+/* MA-G4 (suite) · quand la fenêtre est basse (clavier ouvert sur Android, qui la redimensionne ; téléphone couché), la barre d'envoi
+   collée (.m-actions, sticky) couvrait encore le champ touché au téléphone (430 × 932, clavier : 513 px) : sous 560 px de haut, elle
+   redevient une ligne du formulaire, au bout du défilement — « Senden » reste atteignable (banc : envoi atteignable). */
+@media (max-height:560px){
+  .maapp .modal:has(.m-actions) .m-actions{position:static}
+}
+/* MA-G5 (suite) · dès 1200 px (iPad Pro 12,9" paysage, tablette Android paysage, bureau), la grille à deux colonnes de la palette
+   laissait la moitié droite vide sur une page dont la seconde colonne est VIDE (Material : 583 px utiles sur 1134, .mx-col de droite sans enfant). Une telle page
+   prend une colonne, bornée à 960 px et centrée ; les pages à deux blocs (Heute, Plan avec son détail, Profil…) ne changent pas. */
+@media (min-width:1200px){
+  .maapp .macontent .mx-page.mx-page:not(:has(> :nth-child(2):not(:empty))){grid-template-columns:minmax(0,1fr);max-width:960px;margin-inline:auto;width:100%;box-sizing:border-box}
+  .maapp .macontent .mx-page.mx-page:not(:has(> :nth-child(2):not(:empty))) > .mx-col:empty{display:none}
+}

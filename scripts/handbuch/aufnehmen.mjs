@@ -51,7 +51,7 @@ const NAVG = [
   ["MEINE AUFGABEN", [["todos", "Meine Aufgaben"]]],
   ["UNTERKUNFT & FAHRTEN", [["unterkunft", "Unterkunft"], ["fahrgemeinschaft", "Fahrgemeinschaft"]]],
   ["FUHRPARK", [["fzliste", "Fahrzeugliste"], ["fzzuord", "Auto ↔ Mitarbeiter"], ["fzprotokoll", "Übergabe-Protokolle"], ["fzpostfach", "Fahrzeugpostfach"], ["fzfuehrerschein", "Führerscheine"], ["fzadac", "ADAC"], ["fzwartung", "TÜV & Wartung"], ["fzereignis", "Ereignisse"], ["fzfahrten", "Fahrten je Fahrzeug"], ["fzversicherung", "Versicherung"], ["fzkosten", "Kfz-Kosten"]]],
-  ["PERSONAL & KOSTEN", [["dokumente", "Dokumente & Scheine"], ["schulungen", "Schulungen"], ["urlaubverw", "Urlaub"], ["kosten", "Kosten"], ["psakleidung", "PSA & Kleidung"], ["medizinisch", "Medizin. Unterlagen"]]],
+  ["PERSONAL & KOSTEN", [["dokumente", "Dokumente & Befähigungen"], ["schulungen", "Schulungen"], ["urlaubverw", "Urlaub"], ["kosten", "Kosten"], ["psakleidung", "PSA & Kleidung"], ["medizinisch", "Medizin. Unterlagen"]]],
   ["VERWALTUNG", [["lohnauto", "Lohn (automatisch)"], ["lohn", "Lohnabrechnungen"], ["lohnmonat", "Lohn-Monat"], ["loehne", "Stundenlöhne"], ["speicher", "Speicher"], ["stamm", "Stammdaten"]]],
   ["PROJEKTMANAGEMENT", [["projekte", "Projekte & Nachträge"]]],
   ["PROTOKOLL", [["verlauf", "Verlauf (wer hat was getan)"]]],

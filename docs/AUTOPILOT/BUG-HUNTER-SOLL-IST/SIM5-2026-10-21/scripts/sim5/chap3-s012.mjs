@@ -36,6 +36,16 @@ function lireBuild(page) {
 }
 
 async function attendreProfilPose(page) {
+  // T15, 25.10.2026 — correction d'instrument (pas un défaut Josan) : sur ce
+  // conteneur, la maison met parfois plus de 45 s à poser, et guetter
+  // directement la section "🎓" sans d'abord attendre la coque générale
+  // (.maapp/nav.tabbar) donnait 0/5 comptes à chaque passe (versuche=46,
+  // n=0) alors qu'une attente en deux temps la retrouve en quelques
+  // secondes (mesuré : .maapp présent en 4 tentatives, 🎓 juste après).
+  await wiederholtPruefen(async () => {
+    const n = await page.locator(".maapp, nav.tabbar").count().catch(() => 0);
+    return { ok: n > 0 };
+  }, { timeoutMs: 90000, taktMs: 1500 });
   return wiederholtPruefen(async () => {
     const n = await page.locator('section.sec:has(span.sec-n:text("🎓"))').count().catch(() => 0);
     return { ok: n > 0, n };
@@ -44,7 +54,7 @@ async function attendreProfilPose(page) {
 
 async function uneSession(browser, hotes, ma) {
   const o = { ma: ma.id, nom: ma.nom, type: ma.type };
-  const c = await ouvrirCompte(browser, ma.id, { pfad: "/profil" });
+  const c = await ouvrirCompte(browser, ma.id, { pfad: "/ma/profil" });
   const ecritures = [];
   const off = journalEcrituresPoser(c.context, ecritures, { hoteStagingSupabase: hotes.staging });
   try {
@@ -61,7 +71,13 @@ async function uneSession(browser, hotes, ma) {
     const spaeter = c.page.getByRole("button", { name: /Später einrichten/ });
     o.onboarding_vu = await spaeter.count().then((n) => n > 0).catch(() => false);
     if (o.onboarding_vu) { await spaeter.click(); await c.page.waitForTimeout(600); }
-    o.nav = await navigieren(c.page, "/profil");
+    // T15, 25.10.2026 — second correctif d'instrument : la route MA est
+    // "/ma/profil", pas "/profil" (vérifié par t15-diag-s012-profil.mjs,
+    // qui atteint la section 🎓 en quelques secondes par cette route). Avec
+    // "/profil" seul, `navigieren` rendait "déjà sur /profil" sans jamais
+    // poser la coque Mitarbeiter — d'où l'échec 5/5 à chaque passe
+    // précédente, qui n'était ni une lenteur machine ni un défaut Josan.
+    o.nav = await navigieren(c.page, "/ma/profil");
     o.attente_pose = await attendreProfilPose(c.page);
     const secNachweise = c.page.locator('section.sec:has(span.sec-n:text("🎓"))').first();
     o.avant = await secNachweise.innerText().catch(() => null);
@@ -75,7 +91,7 @@ async function uneSession(browser, hotes, ma) {
     o.ligne_visible_sans_reload = (o.apres_sans_reload || "").includes(ma.type);
     // Relecture apres rechargement complet — jamais confiance dans le DOM courant.
     await c.page.reload({ waitUntil: "domcontentloaded" }).catch(() => {});
-    await navigieren(c.page, "/profil");
+    await navigieren(c.page, "/ma/profil");
     await attendreProfilPose(c.page);
     const secApresReload = c.page.locator('section.sec:has(span.sec-n:text("🎓"))').first();
     o.apres_reload = await secApresReload.innerText().catch(() => null);

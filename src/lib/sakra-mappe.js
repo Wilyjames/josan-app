@@ -70,6 +70,7 @@ import { istLnwVorlage } from "./lnwVordruck.js";
 // reçoit `istSakra(data, name)`) : les avis réservés aux Sakra se lisent sous
 // les mêmes jetons dans la Mappe et dans le Schwarzes Brett.
 import { istSakra as istSakraVon } from "../modules/ln/logic.js";
+import { lnRecMitInhalt } from "../modules/ln/logic.js";
 
 /** Le mot que l'écran écrit quand une source ne s'est pas exprimée. Il est le
  *  MÊME que celui de la file unique : deux mots pour une seule idée finiraient
@@ -186,7 +187,7 @@ export function kontakteDerSchicht(e, zusatz) {
     if (!k) continue;
     const art = txt(k.art);
     aus.push({ name: txt(k.name), art, label: KONTAKT_LABEL[art] || art,
-      telefon: txt(k.telefon), quelle: "zusatz" });
+      telefon: txt(k.tel || k.telefon), quelle: "zusatz" });   // 13.11 · A3-lib-12 : le Zusatz range le numéro sous `tel` (zusatz.js:297)
   }
   if (!zusatz && !ap) return nichtGemessen();
   return { gemessen: true, liste: aus };
@@ -262,7 +263,7 @@ export function checklisteDerBaustelle(quelle) {
 /**
  *  07.10.2026 — LA CHECKLISTE DE LA SCHICHT, LUE DANS SON DOCUMENT.
  *
- *  LE FAIT, signalé par Wilfrid (« même checkliste n'existe pas chez
+ *  LE FAIT, signalé par Proprietaire (« même checkliste n'existe pas chez
  *  franknami ») et mesuré : la section lisait `quellen.checkliste`, et AUCUN
  *  appelant ne la donne. Elle disait donc « nicht gemessen » à tout le monde,
  *  toujours — une clé lue que personne n'écrit. Or la Checkliste existe :
@@ -310,7 +311,7 @@ export function nachweisDerSchicht(e, lnState) {
   if (!lnState || typeof lnState !== "object") return nichtGemessen();
   if (!e) return nichtGemessen();
   const key = `${e.weekTag}|${e.block}|${e.tag}`;
-  const rec = lnState[key];
+  const rec = lnRecMitInhalt(lnState[key]);   // la coquille vide = case jamais touchée
   // Une case JAMAIS touchée n'est pas une case sans Nachweis dû : c'est une
   // case dont personne n'a encore parlé. On rend son absence telle quelle.
   return { gemessen: true, key, zustand: rec ? txt(rec.st) || "offen" : null, pflichtig: e.ln !== true };
@@ -548,7 +549,7 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
 // ============================================================
 //  02.10.2026 — LES DOCUMENTS À SIGNER, TOUTES DATES CONFONDUES.
 //
-//  ÉLARGI AU-DELÀ DU LN sur le second constat de Wilfrid : « même checkliste
+//  ÉLARGI AU-DELÀ DU LN sur le second constat de Proprietaire : « même checkliste
 //  n existe pas chez franknami ». La cause est la même pour les trois : la
 //  Mappe « Heute » ne montre ses documents QUE pour la Schicht du jour. Une
 //  personne sans Schicht aujourd'hui (« Für heute steht keine Schicht in
@@ -556,7 +557,7 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
 //  Kontrolle. Cette liste prend les trois modèles que la maison sait nommer
 //  (`wortDerVorlage`) ; un modèle inconnu n'y entre pas.
 //
-//  LE FAIT, signalé par Wilfrid : « celui qui reçoit le Leistungsnachweis
+//  LE FAIT, signalé par Proprietaire : « celui qui reçoit le Leistungsnachweis
 //  a-t-il un écran pour gérer et pour signer ? » Non. Mesuré dans la source :
 //   · l'écran « Leistungsnachweise » de la Sakra (SakraLnBereich) est le
 //     circuit d'AOÛT. Son hook lit `["ln","state"]`, les DÉPÔTS photo ou

@@ -1,0 +1,5 @@
+{
+  "quand": "2026-10-22T18:31:33.714Z",
+  "build_servi": "index-Bm9QYjqY.js",
+  "erreur": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-anker=\"menue-eintrag-plan\"]')\u001b[22m\n"
+}

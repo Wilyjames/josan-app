@@ -102,7 +102,7 @@
           "profil": "einsatzleiter",
           "schirm": "wochenplan",
           "anker": "wochenplan.zeile",
-          "wert": "13:00-19:00",
+          "wert": "20:00-23:00",
           "ref": {
             "maId": "m03",
             "baustelle": "B01"
@@ -349,11 +349,11 @@
       "ecran": {
         "spielbar": true
       },
-      "id": "2026-11-26|lohn|buero-pruefen|M01",
+      "id": "2026-11-26|gf|buero-pruefen|M01",
       "uhr": "2026-11-26T12:10",
       "akteur": {
-        "profil": "lohn",
-        "konto": "p-vt2609-lohn"
+        "profil": "gf",
+        "konto": "p-vt2609-gf"
       },
       "tor": "bueroRepository.pruefen",
       "eingabe": {
@@ -402,7 +402,7 @@
       ],
       "kette": "T2",
       "glied": 2,
-      "text": "La Lohn contrôle le Bürotag de M01"
+      "text": "La GF contrôle le Bürotag de M01, saisi par la Lohn (QCM B6 : quatre yeux, une seconde personne valide)"
     },
     {
       "tag": "2026-11-26",
@@ -582,7 +582,9 @@
         "NOTIFICATION": {
           "an": [
             "dispo:verwaltung",
-            "dispo:lohn"
+            "dispo:lohn",
+            "dispo:chefin",
+            "dispo:master"
           ]
         },
         "RÜCKWEG": {
@@ -648,7 +650,9 @@
         "NOTIFICATION": {
           "an": [
             "ma:m01",
-            "dispo:lohn"
+            "dispo:lohn",
+            "dispo:chefin",
+            "dispo:master"
           ]
         }
       },

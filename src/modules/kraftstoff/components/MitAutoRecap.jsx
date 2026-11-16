@@ -5,13 +5,13 @@
 //  Tag / Woche / Monat, chaque ligne montre l'Anfrage liée et son
 //  Tankbeleg (« chaque anfrage accepter doit avoir son tankbeleg »).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, berlinTag, DAYS_S, dateLabel, revDate } from "../../../lib/dates.js";
 import { mitAutoRecap, istGenehmigt, periodenKey, periodenLabel } from "../logic.js";
-// 04.09.2026 — RÈGLE (2) DE WILFRID · audit C-5. La forme UNIQUE d'une tuile
+// 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE · audit C-5. La forme UNIQUE d'une tuile
 // ouvrable de la maison (role="button" + tabIndex + Enter/Espace) : une seule
 // définition, pour que le clavier ne soit jamais oublié dans un coin de l'app.
 import { klickbar } from "../../koordination/logic.js";
@@ -49,7 +49,7 @@ function verschoben(iso, periode, richtung) {
 function AnfrageChips({ z, onBeleg }) {
   const a = z.anfrage;
   // ============================================================
-  //  04.09.2026 — RÈGLE (2) DE WILFRID · audit C-5.
+  //  04.09.2026 — RÈGLE (2) DE PROPRIETAIRE · audit C-5.
   //
   //  CE QUI ÉTAIT MESURÉ : « 🧾 Beleg fehlt » en ROUGE, et aucune porte. La
   //  personne voit qu'il manque une pièce, mais doit retrouver de mémoire
@@ -147,8 +147,8 @@ export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">🗓</span>
-        <span className="sec-t">{tt("PLAN DER WOCHE (LESEN) — NUR MITARBEITER MIT AUTO")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("🗓")}</span>
+        <span className="sec-t">{tt("Plan der Woche (Lesen) — nur Mitarbeiter mit Auto")}</span></div>
       {/* `sec-b` : la respiration commune a toutes les sections. */}
       <div className="sec-b">
       <div className="kf-per no-print">
@@ -168,7 +168,7 @@ export default function MitAutoRecap({ weeks, anfragen, startIso, onBeleg = null
       </div>
 
       <div className="kf-recap-sum">
-        <span>🚗 <b>{summe.einsaetze}</b> {tt("Einsätze mit Auto")}</span>
+        <span>🚗 <b>{summe.einsaetze}</b> {tt(summe.einsaetze === 1 ? "Einsatz mit Auto" : "Einsätze mit Auto")}</span>
         <span>✓ <b>{summe.mitAnfrage}</b> {tt("mit freigegebener Anfrage")} · <b>{euro(summe.freigegeben)}</b></span>
         {summe.belegFehlt > 0 && <span className="rot">🧾 <b>{summe.belegFehlt}</b> {tt("Beleg(e) fehlen")}</span>}
       </div>

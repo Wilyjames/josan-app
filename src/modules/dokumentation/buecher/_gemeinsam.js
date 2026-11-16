@@ -84,7 +84,7 @@ export { rund2 };
 export const summe = (liste, f) => rund2((liste || []).reduce((s, x) => s + (Number(f(x)) || 0), 0));
 export const jaNein = (v) => (v ? "ja" : "nein");
 export const vonN = (a, b) => `${a} von ${b}`;
-export const zahl = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : String(Number(v)));
+export const zahl = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : String(Number(v)).replace(".", ","));
 
 /** Une pièce de l'annexe « Anlagen » (buch.anlagen). */
 export const anlage = ({ name, art, datum, wer = "", dateiId = null, objekt: obj = "" } = {}) =>
@@ -207,3 +207,11 @@ export function nachMonat(zeilen, datumVonZeile) {
  *  `monat` une ligne par objet et par jour, `jahr` une ligne par mois. */
 export const stufeVon = (spanne) => (spanne && spanne.art) || "tag";
 export const istDetail = (spanne) => ["tag", "woche"].includes(stufeVon(spanne));
+
+/** « 1 Tag » · « 3 Tagen » — le datif des phrases « seit … », « in … », « nach … »
+ *  (mod-dokumentation 10, 11.11.2026 : « fällig in 1 Tagen » partait dans la pièce). */
+export const tagen = (n) => `${n} ${Number(n) === 1 ? "Tag" : "Tagen"}`;
+
+/** Un nombre tel qu'une pièce allemande l'écrit : « 45,5 », jamais « 45.5 »
+ *  (mod-dokumentation 13, 11.11.2026 — même règle que le format « zahl » des tables). */
+export const dez = (n) => String(n == null ? "" : typeof n === "number" && Number.isFinite(n) ? Math.round(n * 100) / 100 : n).replace(".", ",");   // rev-dokumentation 6 : un nombre se lit au centième (400,4 — jamais 400,4000000000233)

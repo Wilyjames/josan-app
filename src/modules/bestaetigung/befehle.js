@@ -21,9 +21,9 @@ import { bestaetigungRepository, rueckRepository } from "./repository.js";
 import {
   sKey, wKey, schnappschuss, alleSchichtenVon, selbstAntwortErlaubt,
   wochenStatus, legacyProjektion, wochenBilanz,
-  rueckwirkendeFaellige, RUECKWIRKEND_TEXT,
+  rueckwirkendeFaellige, RUECKWIRKEND_TEXT, wochenAuftraege,
 } from "./logic.js";
-import { istRueckwirkend } from "./rueck.js";
+import { istRueckwirkend } from "./rueck.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../einsatzsteuerung/nachVersandStreng.js";
 import { ablehnungGrundFehler, rueckwirkendFehler } from "./versionierung.js";
 // ============================================================
 //  05.09.2026 — S99 · LE REFUS ÉTAIT TRADUIT, ET IL SORTAIT EN ALLEMAND.
@@ -54,9 +54,45 @@ import { ablehnungGrundFehler, rueckwirkendFehler } from "./versionierung.js";
 //  Rückmeldung fehlt ») : `tt()` les rend alors telles quelles — le câble est
 //  posé, le dictionnaire suivra (rendu i18n_manquant, S99).
 // ============================================================
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { dayDate, monthKey } from "../../lib/dates.js";
 
 const STATI = ["bestaetigt", "abgelehnt", "pendeln"];
+
+// ------------------------------------------------------------
+//  LAUF 4 · ma-erreichbarkeit · D6 (06.11.2026) — LE MOTIF D'UN REFUS, EN CODE.
+//  Le texte du refus est traduit (tt) et peut nommer des personnes ; la charge
+//  utile ne garde que le code, reconnu sur la phrase-clé allemande ET sur sa
+//  traduction courante. L'acteur de l'entrée reste celui du journal d'audit
+//  (la personne qui fait le geste — décision de la coordination, tour 2).
+// ------------------------------------------------------------
+const MOTIVE = [
+  ["schicht_vorbei", "Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung."],
+  ["schicht_vorbei", RUECKWIRKEND_TEXT],
+  ["andere_person", "diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden"],
+  ["grund_fehlt", "Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen"],
+  ["schicht_fehlt", "Schicht oder Woche fehlt"],
+  ["unbekannte_antwort", "Unbekannte Antwort"],
+  ["vertretung_ohne_name", "Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung"],
+];
+export function ablehnungsMotiv(schritt, text) {
+  const t = String(text || "");
+  for (const [code, satz] of MOTIVE) if (t === satz || t === tt(satz)) return code;
+  //  Tour 2 : les gardes du magasin (repository.js, antwortRechtFehler) écrivent
+  //  une phrase qui NOMME les personnes — on la reconnaît à son début.
+  if (t.startsWith("Nur die eigene Schicht")) return "andere_person";
+  if (t.startsWith("Keine Berechtigung")) return "keine_berechtigung";
+  if (schritt === "rechte") return "keine_berechtigung";
+  if (schritt === "schreiben") return "schreiben_fehlgeschlagen";
+  return "sonstiges";
+}
+const ablehnungsEintrag = ({ befehl, week, status, stellvertretend, drole }, schritt, text) => {
+  const motiv = ablehnungsMotiv(schritt, text);
+  return { aktion: "bestaetigung_verweigert", domaene: "bestaetigung",
+    rolle: drole ? String(drole) : null, grund: motiv,
+    ref: { tag: (week && week.tag) || null },
+    details: { befehl, schritt, motiv, status: STATI.includes(status) ? status : null,
+      stellvertretend: !!stellvertretend } };
+};
 
 /** ⑦ — les deux clés que TOUTE réponse fait bouger. Ciblées (§14.4) : la
  *  semaine concernée, jamais l'application entière. */
@@ -110,7 +146,7 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
   //  s'écrit, le Verlauf le note (`recht-geaendert:bestaetigung`)… et aucune
   //  porte ne le relit. Le Teamleiter restait refusé après le F5 — un droit
   //  accordé n'ouvrait rien, et le retrait du droit n'enlevait rien non plus.
-  //  C'est EXACTEMENT le défaut que Wilfrid a tranché le 02.09 pour le
+  //  C'est EXACTEMENT le défaut que Proprietaire a tranché le 02.09 pour le
   //  domaine `abschluss` (MonatsAbschluss.jsx l.83-89 : « elle rendait la
   //  matrice réglable pour rien ») ; il vivait encore ici.
   //
@@ -127,7 +163,7 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
   },
 
   // ② Ce que le métier interdit, quel que soit le profil.
-  pruefen: ({ einsatz, week, status, grund, quelle, stellvertretend, erfasstVon }) => {
+  pruefen: async ({ einsatz, week, status, grund, quelle, stellvertretend, erfasstVon }) => {
     if (!week || !einsatz) return tt("Schicht oder Woche fehlt");
     if (!STATI.includes(status)) return tt("Unbekannte Antwort");
     // Un refus fait passer la relance au niveau `ersatz` : l'Einsatzleitung
@@ -157,15 +193,20 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
       if (!clean(erfasstVon))
         return tt("Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung");
       const rFehler = rueckwirkendFehler({ istEinsatzleiter: true, grund, quelle });
-      if (rFehler) return tt(rFehler);
+      if (rFehler) return tt(rFehler); const { abschlussRepository } = await import("../abschluss/repository.js"); const mon = monthKey(dayDate(week.monday, einsatz.tag)); if (mon && await abschlussRepository.istGeschlossen(mon)) return tt("Monat abgeschlossen: keine Änderung mehr möglich.");   // AUDIT2-1113 A2-gestes-03 : la procuration ne rouvre pas un mois clos
     }
     // §3.4 : après la fin de la Schicht, le Mitarbeiter ne répond plus
     // lui-même — seule l'Einsatzleitung inscrit, et elle passe par le
     // chemin « stellvertretend », qui exige motif et source.
     if (!stellvertretend && !selbstAntwortErlaubt(einsatz, week.monday))
       return tt("Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.");
-    return null;
+    return !stellvertretend && status === "bestaetigt" && nachVersandNurLesen(week, einsatz) ? tt(NACH_VERSAND_TEXT) : null;   // 12.11 : à "an", le refus du serveur (42501, 20261111430000) dit ici, avant l'appel
   },
+
+  //  LAUF 4 · D6 — le refus, journalisé : la charge utile est un CODE de
+  //  motif, l'étape, le statut demandé, la semaine (ni le nom de la Schicht, ni
+  //  maId, ni le texte libre tapé) ; l'acteur est celui du journal d'audit.
+  ablehnung: (ctx, schritt, text) => ablehnungsEintrag(ctx, schritt, text),
 
   schreiben: ({ week, einsatz, status, grund, quelle, stellvertretend, erfasstVon }) =>
     bestaetigungRepository.antwort({
@@ -211,7 +252,7 @@ export const wocheBestaetigen = befehlDefinieren("wocheBestaetigen", {
   pruefen: ({ week, name, faellige }) => {
     if (!week || !clean(name)) return tt("Woche oder Name fehlt");
     if (!(faellige || []).length) return tt("nichts zu bestätigen");
-    // 02.09.2026 — décision de Wilfrid, les 245 : la porte de la SEMAINE dit
+    // 02.09.2026 — décision de Proprietaire, les 245 : la porte de la SEMAINE dit
     // le §3.4 comme la porte unitaire (l.74-78). Ce que cela remplace : « ici
     // on ne vérifie que — la liste est-elle vide ? », la règle rétroactive
     // étant laissée au seul hook React. Le Mitarbeiter ne signe pas lui-même
@@ -221,10 +262,14 @@ export const wocheBestaetigen = befehlDefinieren("wocheBestaetigen", {
     return null;
   },
 
-  schreiben: ({ week, name, faellige }) =>
+  ablehnung: (ctx, schritt, text) => ablehnungsEintrag(ctx, schritt, text),   // LAUF 4 · D6
+
+  // LAUF 4 · M3 : `name` est le nom de la CELLULE (clé conf2) ; `maId`, celui
+  // de la session — la porte du magasin s'en sert quand les deux noms divergent.
+  schreiben: ({ week, name, faellige, maId = null }) =>
     bestaetigungRepository.wocheBestaetigen({
-      tag: week.tag, name, monday: week.monday, faellige,
-      alleSchichten: alleSchichtenVon(week, name),
+      tag: week.tag, name, monday: week.monday, faellige, maId: maId || null,
+      alleSchichten: alleSchichtenVon(week, name, maId),
     }),
 
   auswirkungen: ({ week, name }) => wochenWirkung(week, name),
@@ -316,7 +361,7 @@ export const rueckmeldungValidieren = befehlDefinieren("rueckmeldungValidieren",
 
 // ------------------------------------------------------------
 //  12.10.2026 — rueckmeldungZuruecknehmen : le chemin retour d'une décision
-//  de l'Einsatzleitung (Wilfrid : « le chemin retour doit pouvoir se faire »).
+//  de l'Einsatzleitung (Proprietaire : « le chemin retour doit pouvoir se faire »).
 //  Même domaine que valider : qui décide peut revenir sur sa décision.
 // ------------------------------------------------------------
 export const rueckmeldungZuruecknehmen = befehlDefinieren("rueckmeldungZuruecknehmen", {
@@ -358,3 +403,112 @@ export const projektionAus = (auswirkungen = []) => {
   return w ? !!w.alleGruen : null;
 };
 export { wKey };
+
+// ------------------------------------------------------------
+//  HOTFIX 10.11.2026 — ablehnungKorrigieren : UNE ABLEHNUNG SE CORRIGE.
+//
+//  Proprietaire, mot pour mot : « lorsque quelqu'un a abgelehnt une Schicht dans
+//  son app et après est quand même allé travailler, ce n'est plus possible par
+//  l'Einsatzleiter de corriger son Ablehnung, et quand on clique qu'il a
+//  durchgeführt la Schicht ses heures ne sont pas comptées ».
+//
+//  LA CAUSE DES HEURES. La porte de la paie (`torBestaetigt`, lib/woche.js)
+//  ne laisse compter qu'une Schicht « bestätigt » ; le constat
+//  « durchgeführt » ne la remplace pas (décision W3 du 27.10 : le Konstat
+//  reste permis, la paie suit la confirmation). Un refus restait donc un
+//  refus, quel que soit le constat.
+//
+//  LA CAUSE DU GESTE MANQUANT. Le seul chemin vers « bestätigt » pour une
+//  Schicht refusée passait par « Rückmeldung erfassen » (la transcription
+//  d'une réponse WhatsApp), et seulement tant que le refus figurait dans
+//  « Wer hat nicht bestätigt » : un refus déjà tenu « entschieden » (inscrit
+//  en Vertretung, rueck.js `abgelehntEntschieden`) en sortait, et la seule
+//  action de la liste « Entschieden » est « Rückgängig » — qui REMET l'état
+//  d'avant, jamais « bestätigt ». L'écran de la Durchführung, où l'on clique
+//  « Durchgeführt », disait « nicht bestätigt » sans offrir de geste.
+//
+//  LA CORRECTION : le chemin « stellvertretend » de la porte unitaire (motif,
+//  source et nom de qui écrit, déjà exigés), réservé à une Schicht DONT LE
+//  STATUT COURANT EST « abgelehnt ». Même domaine que les autres procurations
+//  (« Bestätigungen (stellvertretend) ») — aucun droit ajouté. Le refus et son
+//  motif restent : dans l'entrée (`ablehnung_korrigiert`, repository.js) et
+//  au Verlauf (la ligne du refus d'origine + celle de la correction, qui et
+//  quand). Le Mitarbeiter, lui, garde sa règle : après la Schicht, il ne
+//  répond plus lui-même (`schichtBestaetigen.pruefen`).
+// ------------------------------------------------------------
+export const ablehnungKorrigieren = befehlDefinieren("ablehnungKorrigieren", {
+  bereich: "bestaetigung",
+  titel: "Ablehnung korrigieren — Schicht nachträglich bestätigen",
+
+  rechte: ({ drole, schreibRechte = null }, rechte) => rechte.fehler("bestaetigung", drole, schreibRechte),
+
+  pruefen: async ({ week, einsatz, grund, quelle, erfasstVon }) => {
+    if (!week || !einsatz) return tt("Schicht oder Woche fehlt");
+    if (!clean(grund))
+      return tt("Grund ist Pflicht — eine nachträgliche Bestätigung ohne Grund ist nicht nachvollziehbar");
+    const rFehler = rueckwirkendFehler({ istEinsatzleiter: true, grund, quelle });
+    if (rFehler) return tt(rFehler);
+    if (!clean(erfasstVon))
+      return tt("Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung");
+    // Le statut se relit AU MAGASIN, pas à l'écran : une correction ne vise
+    // qu'un refus qui est encore un refus.
+    const d = await bestaetigungRepository.list(week.tag);
+    const jetzt = wochenStatus(week, d.conf, d.conf2).get(einsatz.id);
+    if (!jetzt || jetzt.st !== "abgelehnt")
+      return tt("Diese Schicht ist nicht abgelehnt — es gibt nichts zu korrigieren");
+    // Un mois clos ne bouge plus (même garde que le retrait d'un jour,
+    // App.jsx `tagRuecknahme`) : la paie de ce mois est déjà partie.
+    const { abschlussRepository } = await import("../abschluss/repository.js");
+    const mon = monthKey(dayDate(week.monday, einsatz.tag));
+    if (mon && await abschlussRepository.istGeschlossen(mon))
+      return tt("Monat abgeschlossen: keine Änderung mehr möglich.");
+    return null;
+  },
+
+  schreiben: ({ week, einsatz, grund, quelle, erfasstVon }) =>
+    bestaetigungRepository.antwort({
+      tag: week.tag, name: einsatz.name, monday: week.monday,
+      schichtKey: sKey(einsatz), status: "bestaetigt", grund: clean(grund),
+      quelle, stellvertretend: true, erfasstVon: clean(erfasstVon),
+      snap: schnappschuss(einsatz, week.monday),
+      alleSchichten: alleSchichtenVon(week, einsatz.name),
+      zuweisungId: einsatz.zuweisungId || null,
+      maId: einsatz.maId || null,
+      baustelle: einsatz.baustelle,
+      ziel: { weekTag: week.tag, bi: einsatz.block, tag: einsatz.tag },
+    }),
+
+  auswirkungen: ({ week, einsatz }) => wochenWirkung(week, einsatz && einsatz.name),
+
+  verlauf: OHNE("écrit par le repository (schicht_bestaetigt, vorher abgelehnt, avec le motif du refus corrigé)"),
+  meldungen: OHNE("émise par le repository, avec le ziel qui ouvre le Kasten concerné"),
+  invalidieren: ({ week }) => [...clefs(week && week.tag), ["durchfuehrung"]],
+});
+
+//  LAUF 4 · ma-erreichbarkeit · M3 (décision de la coordination, 06.11) —
+//  « Ganze Woche bestätigen » pour une personne trouvée par maId : une
+//  écriture par nom de CELLULE, sous wKey(tag, nom de la cellule) — jamais le
+//  nom de la session. Dispo, Lohn, rappels D4, projection droits-fuites et
+//  le miroir des semaines confirmées (namens_schluessel du KV) relisent ainsi la
+//  Bestätigung sous la clé qu'ils cherchent déjà. `eigene` : les Schichten
+//  fällig de la personne, { name (cellule), schichtKey, snap, maId }. `beiProjektion(gruen, zelle)` :
+//  la projection v1 de chaque clé, pour l'hôte legacy.
+// ------------------------------------------------------------
+//  Tour 3 (R6) — la réponse UNITAIRE : la projection v1 (state:conf) se pose
+//  sous le nom de la CELLULE répondue (einsatz.name), jamais sous celui de la
+//  session. Rend [gruen, nom de cellule] pour l'hôte, ou null.
+export function antwortProjektion(auswirkungen, einsatz) {
+  const gruen = projektionAus(auswirkungen);
+  return gruen == null ? null : [gruen, einsatz && einsatz.name];
+}
+
+export async function wocheNachZellenBestaetigen({ week, eigene, maId = null, beiProjektion = null }) {
+  let n = 0;
+  for (const { name: zelle, faellige } of wochenAuftraege(eigene || [])) {
+    const { auswirkungen } = await wocheBestaetigen({ week, name: zelle, faellige, maId: maId || null });
+    const gruen = projektionAus(auswirkungen);
+    if (beiProjektion && gruen != null) beiProjektion(gruen, zelle);
+    n += faellige.length;
+  }
+  return n;
+}

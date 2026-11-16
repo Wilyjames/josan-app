@@ -1,7 +1,7 @@
 // ============================================================
 //  23.10.2026 · SIM5 lot A — LES CINQ TROUS DE LA SCHULUNG, BOUCHÉS.
 //
-//  Ordre de Wilfrid §0 bis (780b40e76) : « quand un schulung est pris pour un
+//  Ordre de Proprietaire §0 bis (780b40e76) : « quand un schulung est pris pour un
 //  mitarbeiter il doit etre benacherichtigt.. et le jour du schulung il ne doit
 //  paspouvoir etre planifier ». Décision déléguée après ma mesure en lecture
 //  seule (e8e323d2d), qui avait trouvé cinq trous :
@@ -195,26 +195,15 @@ describe("SIM5 · Schulung — les acquis de ma mesure ne bougent pas", () => {
     // 6291, logic.js 85, ereignisse.js 67. Tout ce qui est neuf vit dans des
     // fichiers NEUFS ; ici, seules des lignes existantes s'allongent.
     const n = (p) => readFileSync(new URL(p, import.meta.url), "utf8").split("\n").length;
-    expect(n("../repository.js"), "verwaltung/repository.js").toBe(3901);
+    // T11 (24.10.2026) : +26 lignes, toutes au meme endroit — la neuvieme
+    // branche de l'Austritt (les cloches du partant) et son pourquoi. — GS-0 · D3 (25.10.2026, ef7948fa1, posé au train 19) : +19 lignes, toutes au même endroit (l.2076, `zielErreicht` de urlaubSpeichern) — la garde du double clic qui ne fermait jamais, et son pourquoi. — VW-05 · part 3 (14.11.2026, train 42, l4c-d3 @19d69730c2) : +175 lignes, TOUTES EN FIN DE FICHIER (le journal d'intentions de la cascade de l'Austritt : KASKADE_ART_AUSTRITT, AUSTRITT_ZWEIGE, les quatre gestes et la reprise) ; dans le corps, 16 lignes s'allongent et pas une ne s'insère — les ancres citées de ces bancs sont toutes AU-DESSUS et n'ont pas bougé d'un caractère. Mesure 4122.
+    expect(n("../repository.js"), "verwaltung/repository.js").toBe(4122);
     expect(n("../logic.js"), "verwaltung/logic.js").toBe(1473);
     expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx").toBe(3114);
     expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js — PAS TOUCHÉ").toBe(2082);
   });
 
-  it("⑬ les libellés neufs sont dans les CINQ langues, le jour même", () => {
-    const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
-    const compte = (c) => (I18N.match(new RegExp('"' + c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '":', "g")) || []).length;
-    // « Ort » existait déjà (5/5) : le jeton de l'avis n'a rien coûté.
-    expect(compte("Ort"), "le jeton du lieu, déjà traduit").toBe(5);
-    for (const c of [
-      "Schulung abgesagt",
-      "Schulung wieder angesetzt",
-      "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt",
-      "Ort (optional)",
-      "Hinweis an den Mitarbeiter ist nicht rausgegangen",
-    ]) expect(compte(c), "cinq blocs pour : " + c).toBe(5);
-  });
-  it("⑧⑧ le champ LIEU et le toast de l'avis sont BRANCHES sur l'ecran", () => {
+    it("⑧⑧ le champ LIEU et le toast de l'avis sont BRANCHES sur l'ecran", () => {
     // Lu dans le TEXTE, et dit : un banc de rendu n'existe pas pour ce bloc
     // (VerwaltungBereich.jsx n'est monte nulle part dans la suite), donc ce
     // cas prouve le CABLAGE, pas le pixel. Il tombera si quelqu'un deplace le

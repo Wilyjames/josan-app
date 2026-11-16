@@ -17,7 +17,7 @@
       "tor": "fuhrparkRepository.fuehrerscheinSetzen",
       "torOrt": "src/modules/fuhrpark/repository.js:1488",
       "eingabe": {
-        "mitarbeiter": "M13 Piotr Zieliński",
+        "mitarbeiter": "M13 Mitarbeiter 13",
         "nummer": "FS-VT2609-M13",
         "klasse": "B",
         "gueltigBis": "2026-12-01",
@@ -37,7 +37,7 @@
           "profil": "fuhrpark",
           "schirm": "fzfuehrerschein",
           "anker": "fuhrpark-fuehrerschein-datenbank",
-          "wert": "Piotr Zieliński · läuft in 1 Tagen ab",
+          "wert": "Mitarbeiter 13 · läuft in 1 Tagen ab",
           "zustand": "laeuft_ab"
         },
         {
@@ -289,7 +289,7 @@
       "tor": "fuhrparkRepository.fuehrerscheinSetzen",
       "torOrt": "src/modules/fuhrpark/repository.js:1488",
       "eingabe": {
-        "mitarbeiter": "M13 Piotr Zieliński",
+        "mitarbeiter": "M13 Mitarbeiter 13",
         "nummer": "FS-VT2609-M13",
         "klasse": "B",
         "gueltigBis": "2029-12-31",
@@ -453,7 +453,7 @@
           "profil": "fahrgemeinschaft",
           "schirm": "fahrgemeinschaft",
           "anker": "fg.vorschlaege",
-          "wert": "Fahrer Piotr Zieliński"
+          "wert": "Fahrer Mitarbeiter 13"
         }
       ],
       "kontrollen": [],

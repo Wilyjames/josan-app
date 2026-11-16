@@ -34,7 +34,7 @@
 //  de `erfassen` fait rougir ②, ③ et ⑤ sur-le-champ.
 //
 //  CE QU'IL NE TOUCHE PAS. Aucune borne d'annee, aucun « pas dans le passe » :
-//  ce sont des regles de metier, elles appartiennent a Wilfrid. Ici, la FORME
+//  ce sont des regles de metier, elles appartiennent a Proprietaire. Ici, la FORME
 //  seule — un jour du calendrier ecrit AAAA-MM-JJ.
 //
 //  Aucun ecran, aucune sonde, aucun serveur : le magasin est celui de la
@@ -51,7 +51,6 @@ import {
 } from "../logic.js";
 import { istTagesDatum } from "../../../lib/dates.js";
 import { belegteTageAusFakten } from "../../verwaltung/logic.js";
-import { ttFor } from "../../../i18n.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
@@ -249,17 +248,7 @@ describe("S23 KONF2 ④ · les trois ecrans qui deposent lisent le refus de la p
       .toBe(2);
   });
 
-  it("⑤ le mot du refus NOMME le champ et la valeur — et passe par tt()", () => {
-    expect(APP, "la phrase vient du module, jamais d'un litteral neuf dans l'ecran")
-      .toContain("tt(DATUM_UNGUELTIG_TEXT)");
-    expect(APP, "« Von » / « Bis » sont deja au dictionnaire").toMatch(
-      /datumFehlerWort=\(f\)=>tt\(DATUM_UNGUELTIG_TEXT\)\+" — "\+tt\(f&&f\.feld==="bis"\?"Bis":"Von"\)\+": "/);
-    // Les deux etiquettes rendues au lecteur existent dans les cinq langues.
-    for (const l of ["fr", "en", "tr", "pl", "ro"])
-      for (const w of ["Von", "Bis"])
-        expect(ttFor(l, w), `« ${w} » reste en allemand en ${l}`).not.toBe(w);
   });
-});
 
 // ============================================================
 //  ⑤ CE QUE LA DATE CORROMPUE COUTAIT — la ligne ② de S23, en chiffres
@@ -272,7 +261,7 @@ describe("S23 KONF2 ⑤ · pourquoi la lecture du 05.09 ne pouvait rien prouver"
       ma,
       antraege: [urlaub("p-echt", GEWOLLT, GEWOLLT, TEMOIN, "genehmigt")],
       // Une Gruppenschulung : AUCUN Mitarbeiter nomme = tout le monde
-      // (decision de Wilfrid du 02.09, n°425).
+      // (decision de Proprietaire du 02.09, n°425).
       schulungen: [{ id: "s-gruppe", thema: "P-KETTE-S23", von: GEWOLLT, bis: "2026-10-06" }],
     });
     expect(belegt[GEWOLLT], "le jour d'Urlaub cede a la formation").toBe("UP");

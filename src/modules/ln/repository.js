@@ -22,14 +22,14 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { slug } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { lnLohnMonatZu, lnLohnWirkungText } from "./lnMonatSperre.js"; // R3.5.1 L-B1 : le Lohnmonat clos se note, il ne refuse plus
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — banc SPUR (A10) : `entfernen` retirait un Leistungsnachweis
 // déposé sans une ligne au journal universel. Le module n'appelait pas encore
 // lib/verlauf.js ; il le fait maintenant, comme koordination et material.
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // S161-4 : le mois d'une cle de LN — le JOUR depose, annee comprise.
-import { sakraSchichten, lnMonatAusKey } from "./logic.js";
+import { sakraSchichten, lnMonatAusKey, LN_AKZEPTIERT_ST } from "./logic.js"; import { lnAnforderungSchliessen } from "./anforderungSchliessen.js";   // REV-LN 1111 · n° 15
 
 /** Trace best-effort : un journal muet ne fait jamais échouer l'action. */
 async function spure(e) {
@@ -57,6 +57,8 @@ async function sb() {
 // ============================================================
 //  Backend KV (state:ln — format v1 strict)
 // ============================================================
+export const LN_SCHON_AKZEPTIERT = "Bereits akzeptiert — dieser Leistungsnachweis kann nicht mehr ersetzt werden";
+
 const kv = {
   async list() { return sGet(LN_KEY, {}); },
 
@@ -84,14 +86,19 @@ const kv = {
     // clos. Le mois d'un Nachweis est celui du JOUR qu'il prouve :
     // `lnMonatAusKey` (logic.js) le calcule par `montagVonWeekTag` + l'index
     // du jour — la seule regle de calendrier de la maison.
-    const monat = lnMonatAusKey(key);
-    if (monat) {
-      let zu;
-      try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
-      catch { zu = false; }
-      if (zu) throw new Error(`Monat ${monat} ist geschlossen — kein Leistungsnachweis mehr. Erst den Monatsabschluss öffnen.`);
-    }
+    // 28.10.2026 · R3.5.1 L-B1 — INHABER-ENTSCHEID 28.10 11:40Z (Wortlaut) :
+    // « on doit toujours pouvoir envoyer les Leistungsnachweise à tout moment
+    // … mais un Lohn fermé est fermé ». Le refus d'ici est RETIRÉ : le LN ne
+    // fait pas le Lohn (la clôture `monatsabschluss` n'est pas écrite ici). Le
+    // mois clos se NOTE au Verlauf (`details.nachAbschluss`) et se dit à
+    // l'écran (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »).
+    const lohnMonatZu = await lnLohnMonatZu([lnMonatAusKey(key)]);
     const alt = ln[key] || null;
+    // R3.3 — EIN AKZEPTIERTER NACHWEIS WIRD NICHT ÜBERSCHRIEBEN. Der Sakra sah
+    // noch « eingereicht », das LN-Management akzeptierte, der Sakra lud « neu »
+    // hoch : der Rec fiel auf « hochgeladen » zurück, der Haken im Plan blieb —
+    // Tagesansicht und Box widersprachen sich. `entfernen` sperrte das schon.
+    if (alt && LN_AKZEPTIERT_ST.includes(alt.st)) throw new Error(LN_SCHON_AKZEPTIERT);
     const alle = Array.isArray(dateien) && dateien.length
       ? dateien.filter((d) => d && d.fileId).map((d) => ({ fileId: d.fileId, fname: d.fname || "" }))
       : (fileId ? [{ fileId, fname: fname || "" }] : []);
@@ -173,8 +180,9 @@ const kv = {
         zeitraum: rec.zeitraum || null,
         // S-085 : DIRE quel contrôle c'est — un refus derrière soi et le
         // Nachweis qui arrive est le deuxième.
-        runde: (+(alt && alt.anzahlAblehnungen) || 0) + 1 } });
-    return { rec, ln: neu };
+        runde: (+(alt && alt.anzahlAblehnungen) || 0) + 1, ...(lohnMonatZu ? { nachAbschluss: lohnMonatZu, vermerk: lnLohnWirkungText(lohnMonatZu) } : {}) } });
+    const anforderungZu = lnAnforderungSchliessen({ fileId: alle[0] && alle[0].fileId });   // REV-LN 1111 · décision n° 15 : interrupteur AUS par défaut ; ne bloque ni ne rejette jamais le dépôt
+    return { rec, ln: neu, lohnMonatZu: lohnMonatZu || null, anforderungZu };
   },
 
   /** Retrait d'un dépôt encore modifiable (Wortlaut : « pouvoir les löschen »).
@@ -187,7 +195,7 @@ const kv = {
       return { ln, verweigert: true };
     const neu = { ...ln };
     delete neu[key];
-    await sSet(LN_KEY, neu);
+    await sSet(LN_KEY, neu, { entfernen: [key] });   // 3.5.4 (Listen-Wache) : le retrait est annoncé
     // 03.09.2026 — banc SPUR (A10). Retirer un LN déposé, c'est retirer la
     // preuve d'une journée de travail : la clé `tag|bi|d`, l'état d'où il
     // venait et le fichier joint sont nommés (n°129).
@@ -255,12 +263,19 @@ async function rpcEinreichen({ lnId, dateiId }) {
  *  sans jamais appeler le miroir. */
 export async function listeAusTabellen() {
   const supabase = await sb();
-  const { data, error } = await supabase.from("leistungsnachweise")
-    .select("status,eingereicht_am,v2kv,source_key,schichten!inner(source_key)");
-  if (error) throw new Error("leistungsnachweise: " + error.message);
+  // REV-LN 1111 · S-INDEX-23 : PostgREST coupe à 1000 lignes sans erreur → pages sur un ordre stable.
+  const SEITE = 1000; const data = [];
+  for (let von = 0; ; von += SEITE) {
+    const { data: teil, error } = await supabase.from("leistungsnachweise")
+      .select("status,eingereicht_am,v2kv,source_key,schichten!inner(source_key)")
+      .order("id", { ascending: true }).range(von, von + SEITE - 1);
+    if (error) throw new Error("leistungsnachweise: " + error.message);
+    data.push(...(teil || []));
+    if (!teil || teil.length < SEITE) break;
+  }
   const V2_V1 = { angefordert: null, eingereicht: "hochgeladen", abgelehnt: "abgelehnt", akzeptiert: "geprueft" };
   const out = {};
-  for (const r of data || []) {
+  for (const r of data) {
     // `plan:<tag>:b<bi>:t<d>` → `${tag}|${bi}|${d}` (le tag peut contenir « : »).
     const sk = String((r.schichten && r.schichten.source_key) || "");
     const m = sk.match(/^plan:(.+):b(\d+):t(\d+)$/);
@@ -291,6 +306,9 @@ const _lnRepositoryRoh = {
     const ohneDatei = !(args && (args.fileId
       || (Array.isArray(args.dateien) && args.dateien.some((d) => d && d.fileId))));
     if (ohneDatei) return kv.einreichen(args);
+    // R3.3 — die Sperre VOR der Server-RPC, nicht erst im Magasin.
+    const schon = ((await kv.list()) || {})[args && args.key];
+    if (schon && LN_AKZEPTIERT_ST.includes(schon.st)) throw new Error(LN_SCHON_AKZEPTIERT);
     if (dualSchreiben())
       await (async () => {
         const lnId = args.lnId || await lnIdFinden(args.key);
@@ -310,7 +328,7 @@ const _lnRepositoryRoh = {
     // Miroir tables : le sidecar v2kv doit refléter le rec v1 fraîchement
     // écrit, sinon la lecture tables rendrait l'état d'AVANT le dépôt.
     if (dualSchreiben()) spiegleLnRec(args.key, res.rec);
-    await meldeEingereicht(args, vorher);
+    if (!res.verweigert) await meldeEingereicht(args, vorher, res.rec);
     return res;
   },
 
@@ -323,6 +341,15 @@ const _lnRepositoryRoh = {
     if (!String((args && args.grund) || "").trim()) throw new Error("Grund ist Pflicht");
     const res = await kv.entfernen(args);
     if (!res.verweigert && dualSchreiben()) spiegleLnRec(args.key, null);
+    // LAUF 4 ln-l123 L-3 (audit-dokumente) — LE NACHWEIS RETIRÉ EMPORTE SA CLOCHE.
+    // `ln-eingereicht:<key>` pointait sur un LN qui n'existe plus (clic mort), et
+    // gardait son « lu » : le dépôt suivant, rigoureusement le même texte,
+    // arrivait muet chez le LN-Management. Le retrait l'efface (statut compris,
+    // `zurueckziehen`) ; best-effort, une cloche récalcitrante n'annule pas le retrait.
+    if (!res.verweigert && args && args.key) {
+      try { await notificationsRepository.zurueckziehen(`ln-eingereicht:${args.key}`); }
+      catch (e) { console.warn("[ln] Glocke zurückziehen", e); }
+    }
     return res;
   },
 };
@@ -350,7 +377,7 @@ const _lnRepositoryRoh = {
 //
 //  Best-effort : une cloche muette n'annule pas un dépôt (Wortlaut 2018).
 // ============================================================
-async function meldeEingereicht(args, vorher) {
+async function meldeEingereicht(args, vorher, rec = null) {
   try {
     const key = String((args && args.key) || "");
     const teile = key.split("|");
@@ -378,7 +405,10 @@ async function meldeEingereicht(args, vorher) {
         .filter(Boolean).join(" · "),
       // S-082 : le clic doit ouvrir CE Nachweis, pas la liste. `lnKey` porte
       // la ligne exacte ; `weekTag` la semaine à charger avant de la chercher.
-      ziel: { view: "ln", weekTag, bi, tag: d, lnKey: key },
+      // LAUF 4 ln-l123 L-3 — le DÉPÔT (son horodatage) dans le ziel : un nouveau
+      // fichier sur la même clé est un fait neuf, la cloche se rallume (la règle
+      // « à l'identique, rien ne change » compare texte et ziel, client et serveur).
+      ziel: { view: "ln", weekTag, bi, tag: d, lnKey: key, ...(rec && rec.ts ? { eingereichtAm: String(rec.ts) } : {}) },
     });
   } catch (e) { console.warn("[ln] Benachrichtigung LN-Management", e); }
 }

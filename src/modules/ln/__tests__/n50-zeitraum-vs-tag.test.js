@@ -99,7 +99,11 @@ describe("n°50 · la dernière décision fait foi, jour par jour", () => {
   it("⑦ sans aucun rec, la coche du plan suffit toujours — rien n'a régressé", () => {
     const liste = lnManagementListe(woche(), {});
     expect(liste.find((e) => e.d === 0).lnStatus).toBe("akzeptiert");
+    // R35 W1-Rest : sans coche ni rec, le jour n'est « ohne LN » que si une PERSONNE y est posée.
     const sansHaken = lnManagementListe(woche({ hakenTage: [] }), {});
-    expect(sansHaken.find((e) => e.d === 0).lnStatus).toBe("angefordert");
+    expect(sansHaken.find((e) => e.d === 0), "ni personne ni LN : pas un jour de la file").toBeUndefined();
+    const mitPerson = woche({ hakenTage: [] });
+    mitPerson.blocks[0].pers = [{ perDay: Array.from({ length: 7 }, (_, d) => ({ funktion: "100", gemeldet: d < 2 ? "Jonas Weber" : "", abgerechnet: "", auto: "" })) }];
+    expect(lnManagementListe(mitPerson, {}).find((e) => e.d === 0).lnStatus).toBe("angefordert");
   });
 });

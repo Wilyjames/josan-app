@@ -15,10 +15,48 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { css } from "../styles.js";
+import { css } from "../styles.js"; import { PW_STIL } from "../components/profilWahlStil.js"; // design-profil : feuille propre à l'écran, posée en <style> (App.jsx:3535)
 
 const SRC = path.resolve(process.cwd(), "src");
-const STYLE = css + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// Banc élargi (décision de B, 08.11.2026) : deux feuilles posées dans <head> À L'EXÉCUTION par leur module,
+// donc absentes de `css` — comme PW_STIL. Seules ces deux-là (et la feuille KOMM ci-dessous) ; une classe sans aucun style reste rouge.
+import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; // injectée par stilEinsetzen() (maHeute/stil.js:97 ; appelée aussi par KraftstoffHeld.jsx)
+import { AUDIO_CSS } from "../modules/dispoteam/audio/audioStil.js"; // injectée par audioStilEinhaengen() (AudioBlase.jsx:73)
+// B1/B2 (C.rel-cets qsk6) : les feuilles Team sont importées par leur composant (import "./team-b1.css"), donc absentes de `css` — lues ici
+const TEAM_CSS = ["src/modules/maTeamB1/team-b1.css", "src/modules/maTeamB2/team-b2.css"].map((p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8")).join("\n");
+import { MODUL_SUCHE_CSS } from "../modules/gemeinsam/modulSucheStil.js"; // 09.11 FUHRPARK-SUCHE : la feuille de <ModulSuche>/<ListenFilter>, posée en <style> par stilEinsetzen
+import { MQ2_CSS } from "../modules/maDesign2/stil.js"; // 08.11 MA-DESIGN-2b (A) : la feuille de Plan/Stunden, posée en <style> par mq2StilEinsetzen
+// KOMM (C.rel-cets rro8, B15) : la feuille de l'écran Team, importée par son module (KommTeam.jsx:21 `import "./kommRahmen.css"`) —
+// Vite la pose dans <head> au chargement du module, donc absente de `css`. Lue ici comme les deux ci-dessus.
+const KOMM_RAHMEN_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/dispoteam/komm/kommRahmen.css"), "utf8");
+// KOMM-DESIGN-9 (D1) : la feuille des rubriques de Team, importée par KommRubriken.jsx.
+const KOMM_RUBRIKEN_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/dispoteam/komm/kommRubriken.css"), "utf8");
+// B3 / FIX-TANK (08.11) : ma-b3.css est importée par son composant (TankMa.jsx, MaterialMa.jsx : `import "./ma-b3.css"`), comme les
+// feuilles Team — absente de `css`, lue ici. Témoin plus bas : sans elle, .mxb3-datei est signalée.
+const B3_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/maB3/ma-b3.css"), "utf8");
+// KOMM-12 (10.11) : la carte d'anniversaire du fil Alle (chat/components/GeburtstagKarte.jsx : `import "./geburtstagKarte.css"`), comme les feuilles Team.
+const GEB_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/chat/components/geburtstagKarte.css"), "utf8");
+// HOTFIX-KRAFT-CSS (11.11) : ma-eingang.css est importée par son composant (KraftstoffMaEingang.jsx : `import "../ma-eingang.css"`),
+// comme ma-b3.css et les feuilles Team — Vite la pose au chargement du module, donc absente de `css`. Lue ici, pas d'assertion
+// assouplie. Témoin plus bas : sans elle, .kme-ordnung est signalée.
+const KME_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftstoff/ma-eingang.css"), "utf8");
+// H-CSS-POSTFACH (12.11) : la densité téléphone du Baustellen-Postfach, posée en <style> par
+// stilEinsetzen() (modules/dateien/postfachTelefon.js ; BaustellenPostfach.jsx l'appelle au montage).
+import { POSTFACH_TELEFON_CSS } from "../modules/dateien/postfachTelefon.js";
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+
+// UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
+// sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
+const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; };
+// A 08.11 : + la feuille B3 (maB3/ma-b3.css), importée par son module (TankMa.jsx:22, MaterialMa.jsx:22) comme les feuilles Team —
+// Vite la pose au chargement du module, donc absente de `css`. Une classe qu elle ne définit pas reste rouge.
+const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css") + lesen("src/modules/maB3/ma-b3.css")
+  // KOMM-12 (09.11) : la feuille premium Team MA (src/lib/komm12-ma-premium.css), posée en <style> par komm12MaPremium.js (main.jsx:59) — absente de `css`
+  + lesen("src/lib/komm12-ma-premium.css")
+  // T51 (12.11, M1.ba-14) : les feuilles du Nachtrag-Tracker, importées par leurs composants (TrackerCockpit.jsx & co. `import "./tracker.css"`,
+  // TrackerLoseVergleich.jsx `import "./trackerLoseVergleich.css"`) — Vite les pose au chargement du module, donc absentes de `css`.
+  + lesen("src/modules/projekte/components/tracker.css") + lesen("src/modules/projekte/components/trackerLoseVergleich.css");
+
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -62,11 +100,36 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
         // Certains écrans portent leur propre <style> (AuthGate, fenêtres
         // d'impression) : la définition peut vivre dans le fichier lui-même.
         const re = new RegExp(`\\.${k}(?![a-z0-9-])`);
-        if (!re.test(STYLE) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
+        if (!re.test(STYLE) && !re.test(STYLE_MA) && !re.test(src)) fehlend.push(`${rel}: .${k}`);
       }
     }
     expect([...new Set(fehlend)],
       "ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur")
       .toEqual([]);
+  });
+
+  it("TÉMOIN · le banc lit ma-b3.css : sans cette feuille, .mxb3-datei est signalée ; retirer sa règle la fait rougir", () => {
+    const re = /\.mxb3-datei(?![a-z0-9-])/;
+    expect(re.test(STYLE), "la règle .mxb3-datei est dans la feuille lue").toBe(true);
+    expect(re.test(STYLE.replace(B3_CSS, "")), "sans ma-b3.css, la classe est introuvable (banc rouge)").toBe(false);
+    expect(re.test(STYLE.replace(/\.mxb3-datei/g, ".mxb3-xxx")), "règle retirée → rouge").toBe(false);
+  });
+
+  it("TÉMOIN · le banc lit ma-eingang.css : sans cette feuille, .kme-ordnung est signalée ; retirer sa règle la fait rougir", () => {
+    const re = /\.kme-ordnung(?![a-z0-9-])/;
+    expect(re.test(STYLE), "la règle .kme-ordnung est dans la feuille lue").toBe(true);
+    expect(re.test(STYLE.replace(KME_CSS, "")), "sans ma-eingang.css, la classe est introuvable (banc rouge)").toBe(false);
+    expect(re.test(STYLE.replace(/\.kme-ordnung/g, ".kme-xxx")), "règle retirée → rouge").toBe(false);
+  });
+
+  // MA-13 : le témoin porte sur .mx-team-huelle et non plus sur .mx-team-fab. La raison n'est pas un
+  // assouplissement : le plein écran de Team (html[data-ma-team-voll], feuille fabriquée ma-app.js) replace
+  // le FAB, donc .mx-team-fab vit maintenant dans DEUX feuilles et ne peut plus témoigner que l'on lit
+  // celle-ci. .mx-team-huelle n'est écrite que dans team-b1.css. Les trois mêmes serments, aussi stricts.
+  it("TÉMOIN · le banc lit team-b1.css : sans cette feuille, une classe .mx-team-* est signalée ; retirer sa règle la fait rougir", () => {
+    const re = /\.mx-team-huelle(?![a-z0-9-])/;
+    expect(re.test(STYLE), "la règle .mx-team-huelle est dans la feuille lue").toBe(true);
+    expect(re.test(STYLE.replace(TEAM_CSS, "")), "sans les feuilles Team, la classe est introuvable (banc rouge)").toBe(false);
+    expect(re.test(STYLE.replace(/\.mx-team-huelle/g, ".mx-team-xxx")), "règle retirée → rouge").toBe(false);
   });
 });

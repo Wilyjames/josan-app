@@ -11,17 +11,16 @@
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-11 (41) : interrupteur statistik.aktion_wartet_relesen, voir fin de fichier
 import { sGet } from "../../lib/storage.js";
 import { statistikRepository } from "./repository.js";
-import { monthKey } from "../../lib/dates.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
 import { materialRepository } from "../material/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { TANKBELEG_ZUORDNUNG_KEY } from "../ln/managementRepository.js";
 import {
-  abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz,
+  abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz, unterkunftHorizont,
 } from "./sammler.js";
 
 const LEER = { zuordnungen: {}, eigeneKosten: [], papierkorb: [], verwaltungKosten: [], fuhrparkKosten: [],
@@ -127,7 +126,11 @@ export function kostenAusFuhrpark(fp = {}) {
         bezeichnung: `${grund.bezeichnung} · ${monat}`,
         betrag: (i === monate.length - 1 ? cent - teil * (monate.length - 1) : teil) / 100,
         datum: monat + "-01",
-        anteilVon: monate.length,
+        // R3.3 : le Leistungszeitraum d'une part est SON mois (borné par von/bis) —
+        // sinon `verteileKostenPositionen` la répartit sur les chantiers actifs de l'année entière.
+        von: monat + "-01" > String(v.von).slice(0, 10) ? monat + "-01" : String(v.von).slice(0, 10),
+        bis: monatsEnde(monat) < String(v.bis).slice(0, 10) ? monatsEnde(monat) : String(v.bis).slice(0, 10),
+        anteilVon: monate.length, monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
       })).filter((k) => k.betrag > 0);
     });
 
@@ -141,6 +144,12 @@ export function kostenAusFuhrpark(fp = {}) {
  *  deux `Date` et rend « MM/AAAA » ; celle-ci prend deux jours ISO et rend
  *  « AAAA-MM ». Meme nom, autre type d'entree ET autre format de sortie :
  *  un piege muet si l'un des deux devient exporte. D'ou `monatsSpanne`. */
+/** Le dernier jour ISO d'un mois « AAAA-MM ». */
+function monatsEnde(monat) {
+  const [j, m] = monat.split("-").map(Number);
+  return `${monat}-${String(new Date(j, m, 0).getDate()).padStart(2, "0")}`;
+}
+
 export function monatsSpanne(von, bis) {
   const a = String(von || "").slice(0, 7);
   const b = String(bis || "").slice(0, 7);
@@ -156,64 +165,69 @@ export function monatsSpanne(von, bis) {
   return out;
 }
 
-export function useStatistik() {
-  const q = useQuery({
-    queryKey: ["statistik", "uebersicht"],
-    queryFn: async () => {
-      // Wortlaut §20 : « le statistiker doit avoir en sa possession TOUT LES
-      // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
-      const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl] = await Promise.all([
-        statistikRepository.uebersicht(),
-        verwaltungRepository.uebersicht(),
-        fuhrparkRepository.uebersicht(),
-        materialRepository.uebersicht(),
-        sGet(FUELREQ_KEY, {}),
-        sGet(TANKBELEG_ZUORDNUNG_KEY, {}),
-        sGet("app:stammdaten", null),
-        sGet("state:unterkunft", {}), // Wortlaut 45 : les loyers remontent aussi
-        // Konzept 07.08 : les Zuordnungen éclatent le loyer par Baustelle,
-        // les Verträge font le Soll du mois.
-        sGet("state:unterkunft_zuordnungen", {}),
-        sGet("state:unterkunft_vertraege", {}),
-        // BUGS-947 · R1-20 : et les VERSEMENTS. La clé sœur des échéances
-        // (§5D) n'était lue que par dokumentation ; le collecteur ignorait
-        // donc le loyer réellement sorti de la caisse sur un mois que ni
-        // contrat ni champ legacy ne chiffre.
-        sGet("state:unterkunft_zahlungen", {}),
-      ]);
-      const verwaltungKosten = (vw.kostenPositionen || []).map(ausVerwaltung);
-      const fuhrparkKosten = kostenAusFuhrpark(fp);
-      const eigeneKosten = st.eigeneKosten || [];
-      // Positions DÉRIVÉES : matériel consommé/cassé/perdu, carburant réel,
-      // formations, pannes. Recalculées à chaque lecture, jamais recopiées.
-      const abgeleitet = abgeleiteteKosten({
-        material: mat, fuelreq, verwaltung: vw, fuhrpark: fp,
-        unterkunft: uk, bisMonat: monthKey(new Date()),
-        unterkunftZuordnungen: (ukZu && ukZu.zuordnungen) || [],
-        unterkunftVertraege: (ukVer && ukVer.vertraege) || [],
-        unterkunftZahlungen: (ukZahl && ukZahl.zahlungen) || [],
-        tankbelegZuordnung: tbZuordnung,
-        mitarbeiter: (sd && sd.mitarbeiter) || [],
-      });
-      return {
-        zuordnungen: st.zuordnungen || {},
-        einstellungen: st.einstellungen || { kostenmodell: {} },
-        eigeneKosten,
-        // La corbeille du Statistiker — elle ne compte dans AUCUN total
-        // (elle reste hors de `alleKosten`), elle se relit et elle se rend.
-        papierkorb: st.papierkorb || [],
-        verwaltungKosten,
-        fuhrparkKosten,
-        abgeleiteteKosten: abgeleitet,
-        // Les chantiers dont on connaît le carburant RÉEL : pour eux,
-        // l'estimation hebdomadaire doit se taire (sinon double compte).
-        echterKraftstoff: baustellenMitEchtemKraftstoff(abgeleitet),
-        lagerwert: lagerwert(mat),
-        herkunftsBilanz: herkunftsBilanz([...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]),
-        alleKosten: [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet],
-      };
-    },
+// 09.11.2026 (A tlca, audit fonctions) : la lecture de useStatistik, exportée telle quelle, pour que le
+// banc lise la MÊME file de Kosten-Zuordnung que l'écran (statzuord), sans recopier un seul collecteur.
+// (Lignes neutres : le corps garde ses numéros, que le registre des liens cite.)
+export async function statistikDatenLaden() {
+  // Wortlaut §20 : « le statistiker doit avoir en sa possession TOUT LES
+  // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
+  const [st, vw, fp, mat, fuelreq, tbZuordnung, sd, uk, ukZu, ukVer, ukZahl] = await Promise.all([
+    statistikRepository.uebersicht(),
+    queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }), // W2 P12 (26.10.2026) : la requête CANONIQUE de la source,
+    queryClient.fetchQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }), // partagée avec l'écran du domaine : une invalidation
+    queryClient.fetchQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() }), // ne relit plus deux fois la même source
+    sGet(FUELREQ_KEY, {}),
+    sGet(TANKBELEG_ZUORDNUNG_KEY, {}),
+    sGet("app:stammdaten", null),
+    sGet("state:unterkunft", {}), // Wortlaut 45 : les loyers remontent aussi
+    // Konzept 07.08 : les Zuordnungen éclatent le loyer par Baustelle,
+    // les Verträge font le Soll du mois.
+    sGet("state:unterkunft_zuordnungen", {}),
+    sGet("state:unterkunft_vertraege", {}),
+    // BUGS-947 · R1-20 : et les VERSEMENTS. La clé sœur des échéances
+    // (§5D) n'était lue que par dokumentation ; le collecteur ignorait
+    // donc le loyer réellement sorti de la caisse sur un mois que ni
+    // contrat ni champ legacy ne chiffre.
+    sGet("state:unterkunft_zahlungen", {}),
+  ]);
+  const verwaltungKosten = (vw.kostenPositionen || []).map(ausVerwaltung);
+  const fuhrparkKosten = kostenAusFuhrpark(fp);
+  const eigeneKosten = st.eigeneKosten || [];
+  // Positions DÉRIVÉES : matériel consommé/cassé/perdu, carburant réel,
+  // formations, pannes. Recalculées à chaque lecture, jamais recopiées.
+  const abgeleitet = abgeleiteteKosten({
+    material: mat, fuelreq, verwaltung: vw, fuhrpark: fp,
+    unterkunft: uk,
+    // R3.4 S2 : jusqu'au dernier mois qu'une Zuordnung ou un versement nomme.
+    bisMonat: unterkunftHorizont({ heute: new Date(), unterkunft: uk, zuordnungen: (ukZu && ukZu.zuordnungen) || [],
+      zahlungen: (ukZahl && ukZahl.zahlungen) || [] }),
+    unterkunftZuordnungen: (ukZu && ukZu.zuordnungen) || [],
+    unterkunftVertraege: (ukVer && ukVer.vertraege) || [],
+    unterkunftZahlungen: (ukZahl && ukZahl.zahlungen) || [],
+    tankbelegZuordnung: tbZuordnung,
+    mitarbeiter: (sd && sd.mitarbeiter) || [],
   });
+  return {
+    zuordnungen: st.zuordnungen || {},
+    einstellungen: st.einstellungen || { kostenmodell: {} },
+    eigeneKosten,
+    // La corbeille du Statistiker — elle ne compte dans AUCUN total
+    // (elle reste hors de `alleKosten`), elle se relit et elle se rend.
+    papierkorb: st.papierkorb || [],
+    verwaltungKosten,
+    fuhrparkKosten,
+    // EXT-01 (28.10.2026) : ce qu'il faut pour répartir un coût de véhicule par ses jours planifiés (fuhrpark/kostenAnteil.js).
+    fahrzeugPlan: { fahrzeuge: fp.fahrzeuge || [], zuordnungen: fp.zuordnungen || [], anfragen: (fuelreq && fuelreq.anfragen) || [], mitarbeiter: (sd && sd.mitarbeiter) || [] },
+    abgeleiteteKosten: abgeleitet,
+    // Les chantiers dont on connaît le carburant RÉEL : pour eux,
+    // l'estimation hebdomadaire doit se taire (sinon double compte).
+    echterKraftstoff: baustellenMitEchtemKraftstoff(abgeleitet),
+    lagerwert: lagerwert(mat),
+    herkunftsBilanz: herkunftsBilanz([...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]),
+    alleKosten: [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet],
+  };
+}
+export function useStatistik() { const q = useQuery({ queryKey: ["statistik", "uebersicht"], queryFn: statistikDatenLaden });
   const daten = q.data || LEER;
 
   return useMemo(() => {
@@ -224,7 +238,7 @@ export function useStatistik() {
     };
     const aktion = (fn) => async (...args) => {
       const r = await fn(...args);
-      refresh();
+      if (aktionWartetAn()) await dreiQuellenNeuLesen(); else refresh();   // ST-11 (41) : EIN = l'action rend la main après la relecture des 3 files
       return r;
     };
     return {
@@ -234,7 +248,7 @@ export function useStatistik() {
       papierkorb: daten.papierkorb || [],
       verwaltungKosten: daten.verwaltungKosten,
       fuhrparkKosten: daten.fuhrparkKosten,
-      alleKosten: daten.alleKosten,
+      alleKosten: daten.alleKosten, fahrzeugPlan: daten.fahrzeugPlan || null,   // c-stat 02 (11.11.2026) : le plan des véhicules (EXT-01, 28.10) n'était jamais rendu par ce hook — la règle « coûts du véhicule sur les chantiers de ses jours planifiés » n'agissait qu'au Wirtschaftsbuch, pas à l'écran
       abgeleiteteKosten: daten.abgeleiteteKosten || [],
       echterKraftstoff: daten.echterKraftstoff || new Set(),
       lagerwert: daten.lagerwert || 0,
@@ -258,4 +272,21 @@ export function useStatistik() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);
+}
+
+// ============================================================
+//  ST-11 (train 41, C2b Statistik) — interrupteur `statistik.aktion_wartet_relesen`
+//  (fiche docs/schalter/statistik-aktion-wartet-relesen.md). Code neuf en FIN de fichier :
+//  ce fichier est cité par numéro de ligne (drehbuch).
+//  AUS (défaut) : une action de useStatistik lance la relecture de statistik, verwaltung et fuhrpark
+//  et rend la main tout de suite ; l'écran peut montrer un instant les chiffres d'avant.
+//  EIN (« an ») : l'action attend que les 3 files soient relues avant de rendre la main.
+//  Une relecture qui échoue ne fait pas échouer l'action (l'écriture est faite) : elle reste à l'écran de la file.
+// ============================================================
+export const AKTION_WARTET_SCHALTER = "statistik.aktion_wartet_relesen";
+export const AKTION_QUELLEN = [["statistik"], ["verwaltung"], ["fuhrpark"]];
+function aktionWartetAn() { try { return schalterAn(AKTION_WARTET_SCHALTER); } catch { return false; } }
+export async function dreiQuellenNeuLesen(qc = queryClient) {
+  await Promise.all(AKTION_QUELLEN.map((queryKey) => Promise.resolve()
+    .then(() => qc.invalidateQueries({ queryKey })).catch(() => {})));
 }

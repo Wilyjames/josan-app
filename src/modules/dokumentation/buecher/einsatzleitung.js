@@ -2,7 +2,7 @@
 //  LE BAUTAGEBUCH — la Baustellen-Chronik de l'Einsatzleitung (12.09.2026).
 //  Pur : aucune I/O.
 //
-//  ORDRE DE WILFRID (Wortlaut 195) : « pour l'Einsatzleitung je veux la
+//  ORDRE DE PROPRIETAIRE (Wortlaut 195) : « pour l'Einsatzleitung je veux la
 //  documentation de tout ce qui s'est fait au chantier avec tout ce qui a été
 //  planifié ». Concept §4.1 : l'objet est la Baustelle, puis le jour ; chaque
 //  Schicht se raconte sur UNE ligne, de bout en bout : Geplant · Zusage ·
@@ -27,7 +27,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { namensSchluessel, isX } from "../../../lib/format.js";
+import { namensSchluessel, isX, anzahlText } from "../../../lib/format.js";
 import { statusWirkung } from "../../../lib/lohn.js";
 import { grundLabel, dsKey } from "../../durchfuehrung/logic.js";
 import { schichtKonvId } from "../../chat/logic.js";
@@ -36,8 +36,9 @@ import {
   neuesBuch, objekt, tabelle, absatz, untertitel, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, zeitVon, fokusPasst, tagVon, tagLabel, imZeitraum, fmtH, clean, namenMaskieren,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, tagMitWochentag, nachMonat, istDetail,
-  vonN, jaNein, schwelle,
+  vonN, jaNein, schwelle, dez,
 } from "./_gemeinsam.js";
+import { fuerAuftraggeber, wetterText, behinderungLabel } from "../../bautagebuch/logic.js";   // T48 : le Bautagebuch du chantier (derrière read_from doku:bautagebuch — sans entrées, rien ne change)
 
 /** Les domaines du journal que cette Abteilung écrit (repository.js#ABTEILUNGEN). */
 export const EL_DOMAENEN = ["plan", "planung", "einsatzsteuerung", "bestaetigung", "durchfuehrung"];
@@ -56,8 +57,8 @@ function zusageText(z) {
 function durchText(d, { kunde = false } = {}) {
   if (!d || !d.st || d.st === "offen") return kunde ? "offen" : "noch nicht bestätigt";
   if (d.st === "durchgefuehrt") return kunde ? "durchgeführt" : `durchgeführt${d.akteur ? " (erfasst von " + d.akteur + ")" : ""}`;
-  const grund = grundLabel(d.grundId) || (d.grundId ? String(d.grundId) : "");
-  return `nicht durchgeführt${grund ? ": " + grund : ""}${!kunde && d.notiz ? " — " + d.notiz : ""}${!kunde && d.akteur ? " (erfasst von " + d.akteur + ")" : ""}`;
+  const grund = grundLabel(d.grundId) || (d.grundId ? String(d.grundId) : "");   // FAUTE-DOKU-01 : jamais pour l'Auftraggeber (motif de santé ou de conduite d'une personne nommée)
+  return `nicht durchgeführt${grund && !kunde ? ": " + grund : ""}${!kunde && d.notiz ? " — " + d.notiz : ""}${!kunde && d.akteur ? " (erfasst von " + d.akteur + ")" : ""}`;
 }
 
 /** Les heures Ist (state:ist, clé = id de l'Einsatz). « nicht erfasst » se dit. */
@@ -225,7 +226,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   for (const f of fahrten) if (imZeitraum(f && f.datum, spanne) && clean(f.baustelle)) ausFakten.add(clean(f.baustelle));
   for (const st of stellungnahmen) if (imZeitraum(st && (st.erstellt || st.ts || st.datum), spanne) && clean(st.baustelle)) ausFakten.add(clean(st.baustelle));
   for (const name of ausFakten) {
-    if (!name || jeBaustelle.has(name)) continue;
+    if (!name || [...jeBaustelle.keys()].some((k) => gleich(k, name))) continue;   // mod-dokumentation 3 (11.11.2026) : sans casse, comme `matB`/`fahrtenB` rattachent — sinon une seconde page « ohne Plan »
     if (!fokusPasst(fokus, name)) continue;
     // Un chantier sans Schicht : il n'a ni jour ni bloc, mais ses faits sont là.
     jeBaustelle.set(name, { titel: name, kunde: "", anr: "", schichten: [], tage: new Set(), weekTags: new Set(), blocks: new Set(), ohnePlan: true });
@@ -236,6 +237,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   const auff = [];
   const offen = [];
   const anlagen = [];
+  const btFotos = [];   // T48 : les photos du Bautagebuch LIBÉRÉES pour l'Auftraggeber (variante kunde seulement)
 
   const beurteileSchicht = (e, bTitel) => {
     zaehler.mitarbeiter.add(namensSchluessel(e.name));
@@ -280,7 +282,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       zaehler.lnFehlt += 1;
       const tage = tageZwischen(e.datum, stichtag);
       if (tage != null && tage > lnTage)
-        auff.push(auffaelligkeit({ regel: "Leistungsnachweis fehlt", objekt: objektText, tag: e.datum, seit: e.datum, text: `Kein Leistungsnachweis, ${tage} Tage nach dem Einsatz (Schwelle ${lnTage}).` }));
+        auff.push(auffaelligkeit({ regel: "Leistungsnachweis fehlt", objekt: objektText, tag: e.datum, seit: e.datum, text: `Kein Leistungsnachweis, ${anzahlText(tage, "Tag", "Tage")} nach dem Einsatz (Schwelle ${lnTage}).` }));
       offen.push({ was: "Leistungsnachweis fehlt", objekt: objektText, seit: e.datum, wer: "LN-Management" });
     }
     if (e.lnRec && e.lnRec.fileId)
@@ -387,12 +389,12 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       zaehlerB.geplant += aktiv.length; zaehlerB.storniert = (zaehlerB.storniert || 0) + (desTages.length - aktiv.length); zaehlerB.durch += durchN; zaehlerB.nicht += nichtN; zaehlerB.offen += offenN;
       zaehlerB.soll += soll; zaehlerB.ist += ist; zaehlerB.istN += istN.length; zaehlerB.lnFehlt += lnFehlt; zaehlerB.umpl += saetze.length;
       if (detail) {
-        bloecke.push(untertitel(tagMitWochentag(t), `${aktiv.length} Schichten${desTages.length > aktiv.length ? " (" + (desTages.length - aktiv.length) + " storniert)" : ""} · geplant ${fmtH(soll)} h · durchgeführt ${durchN} · nicht durchgeführt ${nichtN}${offenN ? " · offen " + offenN : ""}${istN.length ? " · Ist erfasst " + vonN(istN.length, aktiv.length) : ""}`));
+        bloecke.push(untertitel(tagMitWochentag(t), `${anzahlText(aktiv.length, "Schicht", "Schichten")}${desTages.length > aktiv.length ? " (" + (desTages.length - aktiv.length) + " storniert)" : ""} · geplant ${fmtH(soll)} h · durchgeführt ${durchN} · nicht durchgeführt ${nichtN}${offenN ? " · offen " + offenN : ""}${istN.length ? " · Ist erfasst " + vonN(istN.length, aktiv.length) : ""}`));
         bloecke.push(tabelle(buch, { titel: "", spalten: spaltenTag, objekte: desTages.map(tagZeile) }));
         if (!kunde && !eigen) {
           for (const s of saetze) bloecke.push(absatz(`Umplanung: ${s}`));
           const matT = matB.filter((x) => tagVon(x.ts) === t);
-          const fuelT = fuelB.filter((a) => tagVon(a.ts || a.createdAt) === t || desTages.some((e) => a.schichtId === e.id));
+          const fuelT = fuelB.filter((a) => (a.schichtId && b.schichten.some((e) => e.id === a.schichtId) ? desTages.some((e) => a.schichtId === e.id) : tagVon(a.ts || a.createdAt) === t));   // mod-dokumentation 4 (11.11.2026) : la Schicht nommée décide du jour (S110-7, au niveau du jour)
           const fahrtT = fahrtenB.filter((f) => tagVon(f.datum) === t);
           const fotosT = fotosB.filter((f) => tagVon(f.ts) === t);
           const stellT = stellB.filter((s) => tagVon(s.erstellt || s.ts || s.datum) === t);
@@ -467,6 +469,31 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       bloecke.push(tabelle(buch, { titel: "Stellungnahmen", spalten: [["Datum", "_datum", "datum"], ["Mitarbeiter", "_name"], ["Text", "_text"], ["Status", "status"]],
         objekte: stellB.map((s) => ({ _datum: s.erstellt || s.ts || s.datum, _name: m(clean(s.name || s.mitarbeiterName)), _text: m(clean(s.text || s.beschreibung).slice(0, 200)), status: s.status || "" })) }));
 
+    // T48 (12.11.2026) · LE BAUTAGEBUCH DU CHANTIER — Wetter, Leistung, Behinderungen, Mängel,
+    // Fotos, Personal, écrits par le Sakra (bautagebuch_eintraege). Seuls l'Einsatzleitung et sa
+    // variante client le portent ; chez l'Auftraggeber, SEULS les éléments que le bureau a
+    // libérés (`fuerAuftraggeber`, décision ② du propriétaire). Sans entrée (AUS) : rien.
+    const btB = (sicht === "einsatzleitung" || kunde)
+      ? (welt.bautagebuchEintraege || []).filter((x) => x && gleich(x.baustelle, b.titel) && imZeitraum(x.tag, spanne))
+        .map((x) => (kunde ? fuerAuftraggeber(x) : x)).filter(Boolean)
+        .sort((x, y) => String(x.tag).localeCompare(String(y.tag)))
+      : [];
+    if (btB.length) {
+      const strich = (t) => clean(t) || "—";
+      bloecke.push(tabelle(buch, { titel: "Bautagebuch der Baustelle",
+        spalten: [["Datum", "tag", "datum"], ["Wetter", "_wetter"], ["Leistung", "_leistung"], ["Behinderungen", "_beh"], ["Mängel", "_mg"], ["Personal", "_ps"], ["Fotos", "_fotos"]],
+        objekte: btB.map((x) => ({ tag: x.tag, _wetter: strich(wetterText(x)), _leistung: strich(x.leistung),
+          _beh: strich((x.behinderungen || []).map((y) => behinderungLabel(y.art) + (clean(y.text) ? ": " + clean(y.text) : "")).join("; ")),
+          _mg: strich((x.maengel || []).map((y) => clean(y.text)).join("; ")),
+          _ps: strich((x.personal || []).map((y) => clean(y.name) + (clean(y.funktion) ? " (" + clean(y.funktion) + ")" : "")).join(", ")),
+          _fotos: (x.fotos || []).length ? (x.fotos || []).map((y) => clean(y.name) || "Foto").join(", ") : "—" })) }));
+      // Les photos : à l'interne, la liste ci-dessus les nomme ; pour le client, les SEULES libérées
+      // vont dans ses images (buch.bautagebuchFotos, repository.js) — jamais par buch.anlagen, que la
+      // variante client reçoit aussi en images (décision ⑭).
+      if (kunde) for (const x of btB) for (const f of x.fotos || [])
+        btFotos.push(anlage({ name: f.name || "Foto", art: "Bautagebuch-Foto", datum: x.tag, wer: "", dateiId: f.datei, objekt: b.titel }));
+    }
+
     // La Zusammenfassung du chantier.
     const posten = [
       ["Schichten geplant", zaehlerB.geplant], ["Storniert", zaehlerB.storniert || 0], ["Durchgeführt", zaehlerB.durch], ["Nicht durchgeführt", zaehlerB.nicht],
@@ -495,7 +522,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       const off = l.filter((e) => !(e.zusage && e.zusage.st && e.zusage.st !== "offen") && e.zusagePflicht && !e.storniert);
       const stunden = best.map((e) => { const t = tageZwischen(tagVon(e.zusage.ts), e.datum); return t; }).filter((t) => t != null);
       return { name, schichten: l.length, bestaetigt: best.length, abgelehnt: abg.length, offen: off.length,
-        vorlauf: stunden.length ? `${Math.round(stunden.reduce((s, x) => s + x, 0) / stunden.length * 10) / 10} Tage` : "—",
+        vorlauf: stunden.length ? ((v) => `${dez(v)} ${v === 1 ? "Tag" : "Tage"}`)(Math.round(stunden.reduce((s, x) => s + x, 0) / stunden.length * 10) / 10) : "—",   // rev-dokumentation 9 : « 2,5 Tage », « 1 Tag »
         gruende: abg.map((e) => e.zusage.grund).filter(Boolean).join("; ") };
     });
     objekte.unshift(objekt({ art: "sicht", id: "je-mitarbeiter", titel: "Zusagen je Mitarbeiter", untertitel: "Die Sicht des Teamleiters: wer hat wann geantwortet, wer nicht.",
@@ -524,7 +551,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     { label: "Schichten geplant", wert: zaehler.geplant },
     ...(zaehler.storniert ? [{ label: "Storniert", wert: zaehler.storniert }] : []),
     { label: "Durchgeführt", wert: zaehler.durchgefuehrt },
-    { label: "Nicht durchgeführt", wert: zaehler.nichtDurch, sub: [...zaehler.gruende.entries()].map(([g, n]) => `${g}: ${n}`).join(" · ") },
+    { label: "Nicht durchgeführt", wert: zaehler.nichtDurch, sub: kunde ? "" : [...zaehler.gruende.entries()].map(([g, n]) => `${g}: ${n}`).join(" · ") },   // FAUTE-DOKU-01 (12.11.2026) : pour l'Auftraggeber, aucun motif d'Ausfall (« Krank gemeldet » = donnée de santé nommée) — décision ④ « rien d'interne »
     ...(kunde ? [] : [{ label: "Durchführung offen", wert: zaehler.offen }]),
     { label: "Stunden geplant", wert: fmtH(zaehler.stdSoll) + " h" },
     ...(kunde ? [] : [{ label: "Stunden Ist (erfasst)", wert: zaehler.istFaellig ? `${fmtH(zaehler.stdIst)} h`: "—", sub: zaehler.istFaellig ? `erfasst bei ${vonN(zaehler.istErfasst, zaehler.istFaellig)} durchgeführten Schichten` : "" }]),
@@ -533,7 +560,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
     ...(kunde ? [] : [{ label: "Zusagen offen", wert: zaehler.zusageOffen }]),
   ];
   // ============================================================
-  //  12.09.2026, ORDRE DE WILFRID — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
+  //  12.09.2026, ORDRE DE PROPRIETAIRE — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
   //  « Sur la documentation de l'Einsatzleitung, ça ne doit pas sortir sur le
   //  document PDF ou sur un commentaire que tu as pris le nom dans la colonne
   //  "abgerechnet als". » Le document nomme les hommes, un point ; il
@@ -547,7 +574,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
 
   // Eröffnung / Schluss : ce qui était déjà ouvert AVANT la période, et ce qui l'est à sa fin.
   const vorher = schichtenDerPeriode(welt, { von: "0000-01-01", bis: spanne.von < "0001" ? spanne.von : tagVon(spanne.von) })
-    .filter((e) => e.datum < spanne.von && e.datum >= tagVonMinus(spanne.von, 120));
+    .filter((e) => e.datum < spanne.von && e.datum >= tagVonMinus(spanne.von, 120) && fokusPasst(fokus, e.baustelle, e.name, e.kunde, e.anr));   // mod-dokumentation 2 (11.11.2026) : le Rückstand d'ouverture porte le MÊME Fokus que le livre
   const offenVorher = (l) => ({
     durch: l.filter((e) => !(e.durch && e.durch.st && e.durch.st !== "offen") && !e.storniert).length,
     ln: l.filter((e) => !e.lnVorhanden && !e.storniert).length,
@@ -565,6 +592,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   buch.offen = kunde ? [] : offen;
   buch.korrekturen = kunde ? [] : korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: EL_DOMAENEN, aktionName, maskieren });
   buch.anlagen = kunde ? [] : anlagenSammeln(anlagen);
+  if (kunde && btFotos.length) buch.bautagebuchFotos = btFotos;   // T48
   return { buch, maskieren, ohneAbrechnung, schichten: gefiltert };
 }
 

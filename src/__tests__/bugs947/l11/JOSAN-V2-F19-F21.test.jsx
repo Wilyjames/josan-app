@@ -26,7 +26,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { setActiveLang } from "../../../i18n.js";
-import { deadlineTag, todosKalender } from "../../../modules/todo/logic.js";
+import { deadlineTag, todosKalender, aufgabenZonen } from "../../../modules/todo/logic.js";
 import { istUeberfaellig, meinArbeitstag } from "../../../modules/koordination/logic.js";
 
 const lis = (rel) => readFileSync(
@@ -107,9 +107,20 @@ describe("BUGS-947 L11 · F21 / S194-5 — les trois zones lisent la Frist OPPOS
   });
 
   it("la SOURCE : les trois filtres de zone lisent deadlineTag, plus t.deadline", () => {
-    expect(ECKE).toContain("const heute = offen.filter((t) => deadlineTag(t) && deadlineTag(t) <= heuteIso);");
-    expect(ECKE).toContain("const mitFrist = offen.filter((t) => deadlineTag(t) && deadlineTag(t) > heuteIso);");
-    expect(ECKE).toContain("const ohneFrist = offen.filter((t) => !deadlineTag(t));");
+    // 11.11.2026 · MOD-TODO 3 — les trois filtres ont quitte l'ecran pour
+    // `aufgabenZonen` (todo/logic.js), qui ecarte en plus les taches closes.
+    // La mesure reste la meme et devient un COMPORTEMENT : l'ecran range par
+    // cette fonction, et elle range sur la Frist OPPOSABLE, pas sur t.deadline.
+    expect(ECKE).toContain("const { heute, mitFrist, ohneFrist, erledigt, abgebrochen } = aufgabenZonen(liste, heuteIso);");
+    const engagee = { id: "z1", status: "in_arbeit", deadline: "2026-10-22T00:00:00.000Z",
+      organisationStatus: "akzeptiert", organisationDeadline: "2026-10-21T00:00:00.000Z" };
+    const demandee = { id: "z2", status: "offen", deadline: "2026-10-22T00:00:00.000Z",
+      organisationStatus: "vorgeschlagen", organisationDeadline: "2026-10-21T00:00:00.000Z" };
+    const sans = { id: "z3", status: "offen" };
+    const z = aufgabenZonen([engagee, demandee, sans], "2026-10-21");
+    expect(z.heute.map((t) => t.id)).toEqual(["z1"]);
+    expect(z.mitFrist.map((t) => t.id)).toEqual(["z2"]);
+    expect(z.ohneFrist.map((t) => t.id)).toEqual(["z3"]);
   });
 
   it("la SOURCE : S194-4 — la case cliquee filtre elle aussi sur deadlineTag", () => {

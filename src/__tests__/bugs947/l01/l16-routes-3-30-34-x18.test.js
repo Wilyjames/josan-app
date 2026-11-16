@@ -129,9 +129,15 @@ describe("X18 — les compteurs du Cockpit sont filtres par role", () => {
     }
     expect(corps.length).toBe(2);
     for (const c of corps) {
-      expect(c, c).toContain('a.typ==="tausch"||a.typ==="vorschuss"');
-      expect(c, c).toContain('drole==="lohn"');
-      expect(c, c).toMatch(/\?\(a\.typ==="urlaub"\|\|a\.typ==="krank"\):true;/);
+      // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ geht vor) : seesAntrag und sees rufen beide siehtAltAntrag (antraege/logic.js), abgeleitet aus sonder.antrag_urlaub/_krank/_sonstige ; Standard wie vorher.
+      //  Zähler = Liste ist jetzt EINE Funktion ; ihr Verhalten prüft r33-lohn-sieht-urlaub-und-krank.
+      // 15.11.2026 (gel 41, M4 w5ja A2, au 42) : d9c0e7cda9 (T05) fait passer Nachmeldung et Reklamation par
+      // darfZeitMeldungEntscheiden ; pour les autres types, les DEUX copies appellent toujours siehtAltAntrag.
+      expect(c, c).toContain("return istZeitMeldung(a.typ)?darfZeitMeldungEntscheiden(drole,a.typ):siehtAltAntrag(drole,a.typ);");
+      // 27.10.2026 · R3.3 F1 (Inhaber via Koordinator) : le Lohn n'est plus
+      // EXCLU — il voit Urlaub et Krank (n°96, sonder.antrag_urlaub). La règle
+      // reste la MÊME des deux côtés : Zähler = Liste.
+      expect(c, c).not.toContain('drole==="lohn"');
     }
     // La dedoublonner demande de realigner des lignes : c'est un geste
     // coordonne, il est nomme dans RAPPORT-L01.md.

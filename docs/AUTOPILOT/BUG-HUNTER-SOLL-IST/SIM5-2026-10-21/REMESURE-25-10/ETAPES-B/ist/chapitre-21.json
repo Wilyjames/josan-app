@@ -1,0 +1,123 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 21,
+  "lot": "T15-B",
+  "quand": "2026-10-25T08:32:59.510Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule. Le choix du jour (selection dans le formulaire) ne persiste rien ; le bouton Kontrollbogen vorbereiten n a jamais ete clique ; aucun brouillon pose ; aucune Freigabe donnee ni retiree.",
+  "instances": [
+    {
+      "id": "S103",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S103.P01": "vrai (Kopf der Liste : ZEITRAUM 23.09-02.10.2026, AUFTRAGGEBER U310 Musterkunde FWD A-U310-1, FUNKTION 100 SI (1) / 150 SA (1))",
+        "S103.P02": "non observe : exige de poser le brouillon (Akte anlegen und Entwurf erzeugen) = ecriture non jouee ; l ecran dit NOCH KEINE AKTE FUER DIESE BAUSTELLE",
+        "S103.P03": "vrai : EIGENTUM DER MASSNAHME UNBEKANNT renvoie au Baustellenkasten des Wochenplans",
+        "S103.N01": "vrai : Abschnitt A/B bleibt offen bis das Eigentum festgelegt ist - rien n est invente",
+        "S103.N02": "non observable : A ne porte qu une seule A-Nummer (A-U310-1), le cas ambigu n existe pas"
+      },
+      "observation_droits": "Le QM ouvre la meme Checkliste sans checkliste.aktionen, sans checkliste.entwurf-speichern et sans le bouton Neue Version aus dem aktuellen Plan erzeugen, que l Einsatzleitung possede.",
+      "preuve": [
+        "evidence/CH21/chap21.json",
+        "evidence/CH21/S103-checkliste-einsatzleitung.png",
+        "evidence/CH21/S103-checkliste-qm.png"
+      ]
+    },
+    {
+      "id": "S104",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S104.P01": null,
+        "S104.P02": null,
+        "S104.P03": null,
+        "S104.N01": null,
+        "S104.N02": null
+      },
+      "motif": "L action commence par Apres la modification de B : il n existe pas de chantier B, donc aucune modification de plan de B a reprendre. Le bouton Neue Version aus dem aktuellen Plan erzeugen existe (Einsatzleitung) et un historique de versions est tenu (checkliste.versionen, Version 1 ZU ERGAENZEN 2026-10-08), mais creer une version a vide sur A fabriquerait la premisse du step.",
+      "prealables": [
+        "chantier B joue",
+        "une modification de son plan documentee"
+      ],
+      "preuve": [
+        "evidence/CH21/chap21.json"
+      ]
+    },
+    {
+      "id": "S105",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S105.P01": "partiel : la Freigabe est liee a une version nommee (bouton Vorlage freigeben Version 2.0) mais le modele choisi POUR C est inobservable (pas de chantier C)",
+        "S105.P02": "partiel : reserve aux profils habilites observe (bouton et ancres kontrolle.freigabe/freigeben presents chez p-rolle-qm et p-rolle-master, absents chez einsatzleiter et verwaltung) ; retrait motive et reprise exigent des ecritures non jouees",
+        "S105.P03": null,
+        "S105.N01": null
+      },
+      "motif": "S105 porte sur la preparation du controle de C, qui n existe pas ; le retrait motive et la reprise exigent de donner puis retirer une Freigabe (ecritures non jouees).",
+      "prealables": [
+        "chantier C joue",
+        "preparation de controle de C existante"
+      ],
+      "preuve": [
+        "evidence/CH21/chap21.json",
+        "evidence/CH21/chap21-kontrollbogen-droits.json",
+        "evidence/CH21/S105-S106-kontrolle-qm.png"
+      ]
+    },
+    {
+      "id": "S106",
+      "mode_attendu": "ALLOW",
+      "statut": "PASS_PARTIEL",
+      "assertions": {
+        "S106.P01": "vrai (Eine Schicht / Besuch ueber mehrere Schichten ; jour propose Mi 23.09.2026 08:00-16:00 = la vacation reelle de A)",
+        "S106.P02": "vrai : bouton desactive avec son motif (Ohne Tag wird keine Kontrolle vorbereitet), puis Noch zu ergaenzen . 12 avec le motif de chaque manque",
+        "S106.P03": "non observe (exigerait de preparer le document) ; moitie acquise cote autorisations : le QM ne peut pas preparer (fehlt die Berechtigung fuer Dateien und Postfach), Einsatzleitung/Verwaltung/master ont l ancre kontrolle.vorbereiten",
+        "S106.N01": "vrai, enonce par l app : Feststellungen, PSA-Konformitaet, Maengel, Massnahmen, Pruefdaten und Unterschriften bleiben leer - sie gehoeren dem Kontrolleur ; der Kontrolleur traegt sich selbst ein, die Anwendung unterschreibt nicht",
+        "S106.N02": "partiel : les champs de constats apparaissent comme manques motives, sans editeur de saisie"
+      },
+      "manques_lus": 12,
+      "preuve": [
+        "evidence/CH21/chap21-s106-jour.json",
+        "evidence/CH21/S106-apres-choix-du-jour.png",
+        "evidence/CH21/chap21-kontrollbogen-droits.json"
+      ]
+    },
+    {
+      "id": "S107",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S107.P01": null,
+        "S107.P02": null,
+        "S107.P03": null,
+        "S107.N01": null,
+        "S107.N02": null,
+        "S107.N03": null
+      },
+      "motif": "Aucune visite jouee et aucun Kontrollbogen prepare : ni support a completer, ni scan a joindre, ni piece a ouvrir. Le mot Rueckgabe est absent (0 occurrence) des deux ecrans de controle mesures.",
+      "indice_consigne": "S107.N01 et S107.P02 sont coherents avec ce que l ecran annonce deja (der Kontrolleur traegt sich selbst ein) : indice, pas preuve du step.",
+      "prealables": [
+        "Kontrollbogen prepare",
+        "visite jouee",
+        "retour papier signe",
+        "scan joint en Rueckgabe"
+      ],
+      "preuve": [
+        "evidence/CH21/chap21.json"
+      ]
+    }
+  ],
+  "bilan": {
+    "PASS": 0,
+    "PASS_PARTIEL": 2,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 3,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  }
+}

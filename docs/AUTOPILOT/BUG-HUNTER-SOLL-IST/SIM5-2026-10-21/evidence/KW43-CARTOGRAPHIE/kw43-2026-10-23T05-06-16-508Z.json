@@ -1,0 +1,193 @@
+{
+  "quand_debut": "2026-10-23T05:05:16.541Z",
+  "n_lignes": 26,
+  "detail": [
+    {
+      "i": 0,
+      "nom": "VT2609-B01 Frankfurt",
+      "jours": [
+        "Mo"
+      ]
+    },
+    {
+      "i": 1,
+      "nom": "VT2609-B01 Frankfurt",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 2,
+      "nom": "VT2609-B01 Frankfurt",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 3,
+      "nom": "VT2609-B01 Frankfurt",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 4,
+      "nom": "VT2609-B01 Frankfurt",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 5,
+      "nom": "VT2609-B07 Kaiserslautern",
+      "jours": [
+        "Mo"
+      ]
+    },
+    {
+      "i": 6,
+      "nom": "VT2609-B07 Kaiserslautern",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 7,
+      "nom": "VT2609-B07 Kaiserslautern",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 8,
+      "nom": "VT2609-B05 Darmstadt",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 9,
+      "nom": "VT2609-B05 Darmstadt",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 10,
+      "nom": "VT2609-B05 Darmstadt",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 11,
+      "nom": "VT2609-B02 Mannheim",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 12,
+      "nom": "VT2609-B02 Mannheim",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 13,
+      "nom": "VT2609-B02 Mannheim",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 14,
+      "nom": "VT2609-B02 Mannheim",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 15,
+      "nom": "VT2609-B03 Karlsruhe",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 16,
+      "nom": "VT2609-B03 Karlsruhe",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 17,
+      "nom": "VT2609-B03 Karlsruhe",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 18,
+      "nom": "VT2609-B03 Karlsruhe",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 19,
+      "nom": "VT2609-B04 Saarbrücken",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 20,
+      "nom": "VT2609-B04 Saarbrücken",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 21,
+      "nom": "VT2609-B04 Saarbrücken",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 22,
+      "nom": "VT2609-B04 Saarbrücken",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 23,
+      "nom": "VT2609-B06 Nürnberg",
+      "jours": [
+        "Di"
+      ]
+    },
+    {
+      "i": 24,
+      "nom": "VT2609-B06 Nürnberg",
+      "jours": [
+        "Mi"
+      ]
+    },
+    {
+      "i": 25,
+      "nom": "VT2609-B06 Nürnberg",
+      "jours": [
+        "Mi"
+      ]
+    }
+  ],
+  "jours_distincts_vus": [
+    "Mo",
+    "Di",
+    "Mi"
+  ]
+}

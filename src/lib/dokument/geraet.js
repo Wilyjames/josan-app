@@ -159,7 +159,7 @@ export async function pdfAnsehen(datei, { breite = 1200 } = {}) {
 // ------------------------------------------------------------
 //  08.10.2026 · Wortlaut 475 — LA FEUILLE SE REPEINT À L'ÉCHELLE DU LECTEUR.
 //  « Au moment de la signature le sakra comme le bauüberwacher doivent
-//  pouvoir voir le leistungsnachweis dans toute sa taille » (Wilfrid).
+//  pouvoir voir le leistungsnachweis dans toute sa taille » (Proprietaire).
 //
 //  `pdfAnsehen` peint chaque page UNE fois, à 1 200 pixels : assez pour une
 //  vignette, flou dès qu'on agrandit une ligne au doigt. Le lecteur plein
@@ -196,15 +196,28 @@ export async function pdfLeserOeffnen(datei) {
   const doc = await aufgabe.promise;
   let laufend = null;
   let zu = false;
+  // l-revue-b (11.11.2026) — CHAQUE DEMANDE PREND UN NUMÉRO.
+  // L'annulation ne s'appuyait que sur `laufend`, qui n'est posé qu'APRÈS deux
+  // `await` (`getPage`, puis la vue). Deux demandes qui se croisent dans cette
+  // fenêtre — un agrandissement au doigt en lance plusieurs coup sur coup — ne
+  // s'annulaient donc pas : les deux peignaient, et celle qui FINISSAIT la
+  // dernière arrivait à l'écran. Quand c'était la petite, la page restait
+  // étirée depuis une image trop petite, c'est-à-dire floue : exactement ce que
+  // la clause 475 interdit. Une demande dépassée s'arrête après chaque `await`
+  // et rend `null` — « rien à montrer, garde ce que tu as » — et la dernière
+  // demandée est la seule qui rende un canvas.
+  let stand = 0;
   return {
     anzahl: doc.numPages,
     async malen(nr, pxBreite) {
       if (zu) return null;
+      const meine = ++stand;
       if (laufend && typeof laufend.cancel === "function") { try { laufend.cancel(); } catch { /* déjà fini */ } }
       const page = await doc.getPage(nr);
+      if (zu || meine !== stand) return null;
       const eins = page.getViewport({ scale: 1 });
       const breite = leserMalBreite(pxBreite, eins.width, eins.height);
-      if (!breite || zu) return null;
+      if (!breite || zu || meine !== stand) return null;
       const vp = page.getViewport({ scale: breite / eins.width });
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(vp.width);
@@ -212,7 +225,7 @@ export async function pdfLeserOeffnen(datei) {
       const task = page.render({ canvasContext: canvas.getContext("2d"), viewport: vp, canvas, intent: "print" });
       laufend = task;
       try { await task.promise; } catch { return null; } finally { if (laufend === task) laufend = null; }
-      return zu ? null : canvas;
+      return zu || meine !== stand ? null : canvas;
     },
     async schliessen() {
       zu = true;

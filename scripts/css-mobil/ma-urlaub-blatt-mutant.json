@@ -1,0 +1,60 @@
+{
+ "mutant": true,
+ "tailles": {
+  "hell-320": [
+   {
+    "art": "kopf",
+    "kopf": "rgba(0, 0, 0, 0)",
+    "blatt": "rgb(255, 255, 255)"
+   },
+   {
+    "art": "kontrast",
+    "k": 1
+   }
+  ],
+  "hell-390": [
+   {
+    "art": "kopf",
+    "kopf": "rgba(0, 0, 0, 0)",
+    "blatt": "rgb(255, 255, 255)"
+   },
+   {
+    "art": "kontrast",
+    "k": 1
+   }
+  ],
+  "hell-1440": [
+   {
+    "art": "kopf",
+    "kopf": "rgba(0, 0, 0, 0)",
+    "blatt": "rgb(255, 255, 255)"
+   },
+   {
+    "art": "kontrast",
+    "k": 1
+   }
+  ],
+  "dunkel-320": [
+   {
+    "art": "kopf",
+    "kopf": "rgba(0, 0, 0, 0)",
+    "blatt": "rgb(27, 34, 45)"
+   }
+  ],
+  "dunkel-390": [
+   {
+    "art": "kopf",
+    "kopf": "rgba(0, 0, 0, 0)",
+    "blatt": "rgb(27, 34, 45)"
+   }
+  ],
+  "dunkel-1440": [
+   {
+    "art": "kopf",
+    "kopf": "rgba(0, 0, 0, 0)",
+    "blatt": "rgb(27, 34, 45)"
+   }
+  ]
+ },
+ "rot": 9
+}

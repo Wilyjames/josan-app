@@ -8,7 +8,7 @@
 // ============================================================
 import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { uid, clean, euro } from "../../lib/format.js";
+import { uid, clean, euro } from "../../lib/format.js"; import { heuteIso } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js"; import { NT_ANTRAG_SCHALTER } from "./ntAntrag.js";   // T51 W5 : antragDatum = le jour de Berlin de la génération du PDF (E11)
 // 01.10.2026 · LE RÔLE N'EST PAS UNE PERSONNE, MÊME DANS UN CHAMP STOCKÉ.
 //  Le n°159 avait fermé la porte du Verlauf (`logEreignis` passe son acteur par
 //  `akteurPerson`, et un libellé de profil tombe dans la colonne `rolle`). Les
@@ -21,11 +21,11 @@ import { uid, clean, euro } from "../../lib/format.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
-import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
+import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";   // LOT G 3 (11.11.2026)
+import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { nachtragUebergangFehler } from "./nachtrag.js";
+import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler, nachtragNachweis } from "./nachtrag.js";   /* PN-07, PN-08 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];
@@ -72,7 +72,7 @@ const akteAnlegenRechtFehlt = (drole) => new Error(
 //  le document de correction.
 // ---------------------------------------------------------------------------
 const punktRechtFehlt = () => new Error(
-  "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer Projekte schreiben darf.");
+  "Keine Berechtigung: einen Punkt der Checkliste zeichnet nur ab, wer die Checkliste abzeichnen darf (Projekte oder Qualitätsmanagement).");
 const punktOhneAkte = () => new Error(
   "Für diese Baustelle gibt es keine Akte: ein Punkt wird erst nach dem Anlegen der Akte abgezeichnet.");
 const punktOhneSchluessel = () => new Error(
@@ -111,10 +111,10 @@ function akteZaehlerSchreiben(zaehler) {
 /** Les deux magasins, dans l'ordre qui ne donne jamais un numéro deux fois.
  *  Appelé DANS la file de `state:akten`, après une lecture faite dans la même
  *  file : une collision rejoue la lecture avec l'écriture (n°428). */
-async function aktenRegisterSchreiben(register) {
+async function aktenRegisterSchreiben(register, teil) {
   const R = normAktenRegister(register);
   const zaehler = await akteZaehlerSchreiben(R.zaehler);
-  await sSet(AKTEN_KEY, { eintraege: R.eintraege });
+  await sSet(AKTEN_KEY, { eintraege: R.eintraege }, teil);   // 3.5.4 : `teil.entfernen` — les dossiers retirés, annoncés
   return { eintraege: R.eintraege, zaehler };
 }
 
@@ -155,10 +155,10 @@ export const aktenRepository = {
   async setzen(register, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
     const wer = aktenRolle(drole);
     if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw aktenRechtFehlt(wer);
-    const { alt, neu } = await sSeriell(AKTEN_KEY, async () => {
-      const vorher = await sGet(AKTEN_KEY, null);
-      return { alt: vorher, neu: await aktenRegisterSchreiben(register) };
-    });
+    const { alt, neu, unveraendert } = await sSeriell(AKTEN_KEY, async () => { const vorher = await sGet(AKTEN_KEY, null);
+      const stand = aktenRegisterAus(vorher, await sGet(DOKUMENTATIONEN_KEY, null)), soll = normAktenRegister(register);   // 04.11.2026 · AUD-GATE-SWEEP — LE SECOND CLIC NE RÉÉCRIT PLUS LE REGISTRE : le vert DOUBLE CLICK était HÉRITÉ (akteZaehlerSchreiben, l.102) ; mêmes entrées et aucun compteur qui monte → rien ne s'écrit, rien ne se journalise
+      if (JSON.stringify(stand.eintraege) === JSON.stringify(soll.eintraege) && Object.entries(soll.zaehler).every(([k, v]) => (Number(v) || 0) <= (Number(stand.zaehler[k]) || 0))) return { alt: vorher, neu: stand, unveraendert: true };
+      const bleibt = new Set(normAktenRegister(register).eintraege.map((e) => e.nummer)), weg = normAktenRegister(vorher).eintraege.map((e) => e.nummer).filter((n) => n && !bleibt.has(n)); return { alt: vorher, neu: await aktenRegisterSchreiben(register, weg.length ? { entfernen: weg, grund: clean(grund) || null } : undefined) }; }); if (unveraendert) return neu;   // EXT-19 · 3.5.4 (Listen-Wache) : les dossiers que le registre ENTIER retire s'annoncent (geste) ; aucune autre perte ne passe
     await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
       grund: clean(grund), vorher: String(zaehlEintraege(alt)), nachher: String(neu.eintraege.length) });
     try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
@@ -166,7 +166,7 @@ export const aktenRepository = {
   },
   /** A14 · 22.10.2026 — UN PUNKT DE LA BAUSTELLEN-CHECKLISTE, ABGEZEICHNET
    *  PAR LA PERSONNE QUI A CONTRÔLÉ. Note 29 du Wortlaut, amendée sur la
-   *  parole de Wilfrid : « oui, la personne qui a contrôlé peut cocher
+   *  parole de Proprietaire : « oui, la personne qui a contrôlé peut cocher
    *  elle-même dans l'app avec son nom et l'heure ».
    *
    *  L'HEURE EST PRISE ICI, ET NULLE PART AILLEURS. L'écran s'interdit
@@ -203,7 +203,7 @@ export const aktenRepository = {
    *  @leser aktenRegisterAus src/modules/phasec/PhaseCSchirme.jsx */
   async punktGeprueft(akteNr, punkt, geprueft, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
     const wer = aktenRolle(drole);
-    if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw punktRechtFehlt();
+    if (!darfSchreiben("checkliste_abzeichnen", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw punktRechtFehlt();   // 27.10.2026 A14 : projekte + QM (Note 29)
     const schluessel = clean(punkt);
     if (!schluessel) throw punktOhneSchluessel();
     const nummer = clean(akteNr);
@@ -212,7 +212,7 @@ export const aktenRepository = {
     const sitzung = verlaufAkteur();
     const person = akteurPerson(sitzung) || akteurPerson(akteur);
     const rolle = (sitzung && (sitzung.rolle || sitzung.drole)) || null;
-    const { alt, neu, schon } = await sSeriell(AKTEN_KEY, async () => {
+    const { alt, neu, schon, gespeichert } = await sSeriell(AKTEN_KEY, async () => {
       const register = normAktenRegister(await sGet(AKTEN_KEY, null));
       const i = register.eintraege.findIndex((e) => e && clean(e.nummer) === nummer);
       if (i < 0) throw punktOhneAkte();
@@ -229,13 +229,13 @@ export const aktenRepository = {
       const eintraege = register.eintraege.slice();
       eintraege[i] = { ...eintraege[i], pruefungen: { ...(eintraege[i].pruefungen || {}), [schluessel]: nachher } };
       await sSet(AKTEN_KEY, { eintraege });
-      return { schon: false, alt: vorher, neu: nachher };
+      return { schon: false, alt: vorher, neu: nachher, gespeichert: { eintraege } };
     });
     if (schon) return neu;
     await logEreignis({ domaene: "projekte", aktion: "checkliste_punkt_geprueft", akteur: person || akteur,
       rolle, ref: nummer, details: { punkt: schluessel, geprueft: !!geprueft },
       vorher: alt ? JSON.stringify(alt) : null, nachher: JSON.stringify(neu), grund: clean(grund) });
-    try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    try { const q = queryClient.getQueryCache().find({ queryKey: ["akten", "raw"], exact: true }); if (q) { const laeuft = q.state.fetchStatus === "fetching"; queryClient.setQueryData(["akten", "raw"], (da) => (da && Array.isArray(da.eintraege) ? { ...da, eintraege: da.eintraege.map((e) => (e && clean(e.nummer) === nummer ? { ...e, pruefungen: { ...(e.pruefungen || {}), [schluessel]: neu } } : e)) } : gespeichert)); if (laeuft) queryClient.invalidateQueries({ queryKey: ["akten", "raw"], exact: true }); } } catch { /* hors app */ }   // 14-M2 (Audit 30.10) : la coche ÉCRITE va au cache — plus d'invalidation de ["akten"], qui relisait state:akten ET state:dokumentationen en entier à chaque coche ; FEHLER 5 (K4-PRÜFER-CM) : on PATCHE l'entrée dans le cache ACTUEL au lieu de le remplacer par le registre d'avant logEreignis (sinon la coche d'un autre appareil, relue par son écho, disparaît) ; une lecture EN COURS n'est plus annulée mais relancée (elle lit le registre avec la coche, K3-PRÜFER-H) ; sans cache lisible (première lecture), le registre écrit prend sa place (K3-PRÜFER-G) — sans écran ouvert, rien n'est créé
     return neu;
   },
   /** LA CONSOLIDATION, PAR LA PORTE (décision 3 : « la maison, par son
@@ -249,13 +249,13 @@ export const aktenRepository = {
    *  partir d'elle, et sur deux lignes il ne lisait que la première (il
    *  classait alors la porte « nur Lesen », sans un contrôle).
    *  Le droit est le domaine `akte`, ouvert aux quatorze profils sur décision
-   *  de Wilfrid du 29.09 (roles.js) ; `setzen`, plus haut, reste `projekte`. */
+   *  de Proprietaire du 29.09 (roles.js) ; `setzen`, plus haut, reste `projekte`. */
   async konsolidieren({ gruppe, kunde = "", jahr = null, jetzt = new Date() } = {}, { drole = null, schreibRechte = undefined, akteur = null, grund = "" } = {}) {
     const wer = aktenRolle(drole);
     if (!darfSchreiben("akte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw akteAnlegenRechtFehlt(wer);
-    const erg = await sSeriell(AKTEN_KEY, async () => {
+    const akteAnfrage = nachtragAnfrage(); const erg = await sSeriell(AKTEN_KEY, async () => {   // LOT G 3, suite : une demande par geste — le rejeu de la file garde le même numéro
       const vorher = aktenRegisterAus(await sGet(AKTEN_KEY, null), await sGet(DOKUMENTATIONEN_KEY, null));
-      const k = akteKonsolidieren(vorher, { gruppe, kunde, jahr, jetzt });
+      const k = await akteKonsolidierenMitServer(vorher, { gruppe, kunde, jahr, jetzt }, akteAnfrage);   // LOT G 3, suite : le serveur donne le numéro quand nummern_server est EIN ; sinon le calcul d'avant
       const aendert = k.neu || (!!k.eintrag && !vorher.eintraege.includes(k.eintrag));
       if (aendert) await aktenRegisterSchreiben(k.register);
       return { ...k, aendert, vorher: vorher.eintraege.length };
@@ -276,12 +276,14 @@ export const aktenRepository = {
 // devenu abrechenbar concerne d'abord le Projektmanager, qui suit le cycle de
 // SON Nachtrag — il n'allait qu'au LN-Management.
 export const NACHTRAG_EINGEREICHT_EMPFAENGER = ["chefin", "statistiker"];
+/** Audit 10.11.2026 (baustelle-ln M4) : le refus du pas « abgerechnet » sans facture. */
+export const NACHTRAG_RECHNUNG_FEHLT = "Rechnungs-Nr. angeben — ein abgerechneter Nachtrag nennt seine Rechnung";
 export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 
 // La racine s'écrit EN CLAIR : la garde `interaktion.invalidation-clefs` lit la
 // première entrée littérale du queryKey, et l'Akte (phase C) lit ["projekte"]
 // par useQuery — une constante ici la rendait invisible à la garde (29.09).
-const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: ["projekte"] }); } catch { /* hors app */ } };
+const invalidiere = () => { try { return Promise.resolve(queryClient.invalidateQueries({ queryKey: ["projekte"] })).then(() => {}, (e) => { console.warn("[projekte] Auffrischung", e); }); } catch { return Promise.resolve(); /* hors app */ } };   // PN-11 (sim5 O5) : l'écran attend la relecture
 const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 
 /* ============================================================
@@ -320,7 +322,7 @@ const _projekteRepositoryRoh = {
 
   async anlegen(felder, akteur) {
     if (!clean(felder && felder.titel) && !clean(felder && felder.pnr))
-      throw new Error("Titel oder Projekt-Nr angeben");
+      throw new Error("Titel oder Projekt-Nr angeben"); if (felder.von && felder.bis && String(felder.bis) < String(felder.von)) throw new Error("Zeitraum: „bis“ liegt vor „von“");   // revue 11.11 (P069-06) : à l'anlegen seulement — `aendern` traverse un état intermédiaire (deux blurs, lot 522)
     let neu = null;
     let schon = null;
     await sSeriell(PROJEKTE_KEY, async () => {
@@ -340,7 +342,7 @@ const _projekteRepositoryRoh = {
       if (schon) return;
       neu = { id: uid(), titel: clean(felder.titel), kunde: clean(felder.kunde),
         pnr: clean(felder.pnr), shareId: clean(felder.shareId), sap: clean(felder.sap),
-        anrs: (felder.anrs || []).map(clean).filter(Boolean),
+        anrs: [...new Set((felder.anrs || []).map(clean).filter(Boolean))],   // revue 11.11 (P069-06) : « A1, A1 » → une fois
         zeitraum: { von: felder.von || "", bis: felder.bis || "" },
         budget: { gesamt: +felder.budget || 0 },
         // Le SOLL en détail — tout einstellbar (n°108) : heures par code,
@@ -355,7 +357,7 @@ const _projekteRepositoryRoh = {
     if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "projekt_angelegt", akteur,
       ref: { projektId: neu.id, kunde: neu.kunde, pnr: neu.pnr }, nachher: neu.titel || neu.pnr });
-    invalidiere();
+    await invalidiere();
     return neu;
   },
 
@@ -378,7 +380,7 @@ const _projekteRepositoryRoh = {
       const alle = await sGet(PROJEKTE_KEY, []);
       const i = alle.findIndex((p) => p.id === id);
       if (i < 0) throw new Error("Projekt nicht gefunden");
-      teil = typeof patch === "function" ? (patch(alle[i]) || {}) : (patch || {});
+      teil = typeof patch === "function" ? (patch(alle[i]) || {}) : (patch || {}); for (const [feld, name] of [["preise", "Preis"], ["sollStunden", "Soll (h)"]]) for (const [code, v] of Object.entries((teil && teil[feld]) || {})) if (v != null && v !== "" && !(Number.isFinite(+v) && +v >= 0)) throw new Error(`${name} ${code}: Zahl ≥ 0`);   // P039-5 (11.11) : la grille du projet refusait rien — « -10 » €/h partait en base ; le vide (= Katalog) reste permis, rien n'est écrit au refus
       // 17.10.2026 (BUGS-947 · train 4, D1) — LE MEME PATCH REPOSE NE CHANGE
       // RIEN : chaque champ envoye porte deja sa valeur au magasin. Le second
       // clic ne repousse pas `geaendert` et n'ecrit pas une seconde ligne qui
@@ -390,9 +392,9 @@ const _projekteRepositoryRoh = {
       await sSet(PROJEKTE_KEY, alle);
     });
     if (unveraendert) return;
-    await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,
+    await invalidiere(); await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,   // W3 · 27.10 : l'écran relit le projet DÈS qu'il est écrit — il attendait la file du Verlauf (« Verbraucht » restait à 0,00 €)
       ref: { projektId: id, felder: Object.keys(teil || {}) } });
-    invalidiere();
+    await invalidiere();
   },
 
   /** ============================================================
@@ -435,20 +437,44 @@ const _projekteRepositoryRoh = {
       // tout fait — projet ET avenants ; le second n'a rien à ajouter.
       if (!p) { schonWeg = true; return; }
       titel = p.titel || p.pnr || id;
-      await sSet(PROJEKTE_KEY, alle.filter((x) => x.id !== id));
+      // AUD-D14-006 (04.11.2026) — LE PROJET ET SES AVENANTS PARTAIENT SANS
+      // PAPIERKORB : un Nachtrag genehmigt/abgerechnet, sa somme, ne revenaient
+      // plus. Le retrait est désormais ANNONCÉ (Listen-Wache, migration
+      // 20261104070000) : le serveur dépose le projet et chaque Nachtrag au
+      // Papierkorb (trg_93), d'où master/chefin les rendent. n°126 tient
+      // toujours : ils quittent la liste vive avec leur projet.
+      await sSet(PROJEKTE_KEY, alle.filter((x) => x.id !== id), { entfernen: [id], grund: clean(grund) });
     });
     if (schonWeg) return;
     let weg = 0;
+    const entschieden = [];
+    //  G25 (Proprietaire 09.11.2026) : « genehmigt/abgerechnet ARCHIVÉS, jamais supprimés ».
+    //  Un avenant DÉCIDÉ reste dans state:nachtraege, marqué `archiviert` (avec quand
+    //  et pourquoi) ; seuls les avenants non décidés partent (au Papierkorb, trg_93).
+    //  Le serveur le tient aussi : trg_18b (20261109110200) refuse qu'un décidé parte.
+    //  n°126 tient : le projet parti, aucun écran ne le montre plus (filtre projektId).
+    const ENTSCHIEDEN = ["genehmigt", "abgerechnet"];
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
-      const bleiben = alle.filter((n) => !n || n.projektId !== id);
-      weg = alle.length - bleiben.length;
-      if (weg) await sSet(NACHTRAG_KEY, bleiben);
+      const jetzt = new Date().toISOString();
+      const ids = [];
+      const neu = [];
+      for (const n of alle) {
+        if (!n || n.projektId !== id) { neu.push(n); continue; }
+        if (ENTSCHIEDEN.includes(n.status)) {
+          entschieden.push({ nr: n.nr, status: n.status, betrag: n.betrag });
+          neu.push(n.archiviert ? n : { ...n, archiviert: true, archiviertAm: jetzt, archivGrund: "projekt_geloescht" });
+        } else if (n.id) ids.push(n.id);
+      }
+      weg = ids.length;
+      const geaendert = weg || entschieden.length;
+      if (geaendert) await sSet(NACHTRAG_KEY, neu.filter((n) => !n || !ids.includes(n.id)), weg ? { entfernen: ids, grund: clean(grund) } : undefined);
     });
+    // AUD-D14-006 : le Verlauf nomme les avenants DÉCIDÉS qui partent (nr, statut, somme), plus seulement leur nombre.
     await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
       grund: clean(grund), ref: { projektId: id }, vorher: titel,
-      details: { nachtraege: weg } });
-    invalidiere();
+      details: { nachtraege: weg, entschieden, archiviert: entschieden.length, papierkorb: weg > 0 } });
+    await invalidiere();
   },
 
   // ============================================================
@@ -494,14 +520,14 @@ const _projekteRepositoryRoh = {
     if (schon) return schon;
     await logEreignis({ domaene: "projekte", aktion: "machbarkeit_variante_gespeichert", akteur,
       grund: v.grund, ref: { projektId, varianteId: v.id, option: v.option }, nachher: varianteText(v) });
-    invalidiere();
+    await invalidiere();
     return v;
   },
 
   /** L'acceptation de l'Auftrag sous conditions EXPLICITES. Le droit se juge
    *  ICI : celui de trancher une décision d'argent sur l'Auftrag, emprunté à
    *  la matrice (`nachtrag_entscheiden`, Geschäftsführung et Administrator)
-   *  tant que Wilfrid n'a pas nommé le sien (offen du rapport S7). Sans
+   *  tant que Proprietaire n'a pas nommé le sien (offen du rapport S7). Sans
    *  profil, la porte refuse : un garde-fou qui s'ouvre quand l'appelant
    *  oublie de se nommer ne garde rien. */
   async varianteAnnehmen(projektId, varianteId, { bedingungen, grund } = {}, akteur, { drole = null, schreibRechte = undefined } = {}) {
@@ -533,7 +559,7 @@ const _projekteRepositoryRoh = {
       id: "mb-ann:" + v.id, titel: "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert",
       text: [titel, ...v.bedingungen].join(" · "),
       ziel: { view: "projekte" } });
-    invalidiere();
+    await invalidiere();
     return v;
   },
 
@@ -571,23 +597,23 @@ const _projekteRepositoryRoh = {
     if (vorher === "angenommen") {
       try { await notificationsRepository.zurueckziehen("mb-ann:" + varianteId); } catch { /* la cloche était déjà partie */ }
     }
-    invalidiere();
+    await invalidiere();
     return v;
   },
 
   // ---------- Le catalogue de prix PAR KUNDE ----------
   async kataloge() { return await sGet(KATALOG_KEY, {}); },
   async katalogSetzen(kunde, code, preis, akteur) {
-    const k = clean(kunde); if (!k) throw new Error("Kunde angeben");
+    const k = clean(kunde); if (!k) throw new Error("Kunde angeben"); let gleich = false; if (preis !== "" && preis != null && !Number.isFinite(+preis)) throw new Error("Preis ist keine Zahl"); if (preis !== "" && preis != null && +preis < 0) throw new Error("Preis: Zahl ≥ 0");   /* revue 11.11 (P069-07) */   // audit 11.11
     await sSeriell(KATALOG_KEY, async () => {
       const alle = await sGet(KATALOG_KEY, {});
       const eintrag = { ...(alle[k] || {}) };
-      if (preis === "" || preis == null) delete eintrag[code]; else eintrag[code] = +preis;
+      if (preis === "" || preis == null) delete eintrag[code]; else eintrag[code] = +preis; if ((alle[k] || {})[code] === eintrag[code]) { gleich = true; return; }   // audit 11.11 : le champ s'écrit au blur — traverser la ligne à la tabulation posait 12 écritures et 12 lignes « katalog_preis » pour RIEN, et un Kunde à moitié tapé entrait au catalogue
       await sSet(KATALOG_KEY, { ...alle, [k]: eintrag });
     });
-    await logEreignis({ domaene: "projekte", aktion: "katalog_preis", akteur,
+    if (gleich) return; await logEreignis({ domaene: "projekte", aktion: "katalog_preis", akteur,
       ref: { kunde: k, funktion: code }, nachher: String(preis) });
-    invalidiere();
+    await invalidiere();
   },
 
   // ---------- Nachträge : le circuit ----------
@@ -596,10 +622,10 @@ const _projekteRepositoryRoh = {
   /** Erfassen — depuis un candidat de la machine OU librement. */
   /** @rueckweg nachtragStatus — un Nachtrag saisi se retire par son statut (storniert). */
   async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
-    betrag = 0, begruendung = "", dateien = [] }, akteur) {
+    betrag = 0, begruendung = "", dateien = [], positionen = null, nrKunde = "", clientRequestId = "" }, akteur) {   // T51 W5 : nrKunde (« Nr. beim Auftraggeber »), clientRequestId (un geste = un Nachtrag : rejoué, même après Prüfung, il retrouve SON Nachtrag)
     if (!projektId) throw new Error("Projekt fehlt");
-    if (!clean(betreff)) throw new Error("Betreff angeben");
-    let neu = null;
+    if (!clean(betreff)) throw new Error("Betreff angeben"); if (+betrag < 0) throw new Error("Betrag darf nicht negativ sein");   // audit 11.11 : même règle que nachtragAendern — un Nachtrag à −500 € se saisissait, puis ne se modifiait plus
+    let neu = null; const nrAnfrage = nachtragAnfrage();   // LOT G 3 : une demande par geste — le rejeu de la file garde le même numéro
     let schon = null;
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
@@ -618,17 +644,23 @@ const _projekteRepositoryRoh = {
         // VOULUE — le même objet se réclame deux fois dans deux mois.
         && frischGeschrieben(x.ts)) || null;
       if (schon) return;
-      neu = { id: uid(), projektId, nr: naechsteNachtragNr(alle, projektId),
-        ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
+      const crid = clean(clientRequestId), gleicherGeste = crid ? alle.find((x) => x && x.projektId === projektId && x.clientRequestId === crid) : null; if (gleicherGeste) { schon = gleicherGeste; return; } neu = { id: uid(), projektId, nr: await nachtragNrVergeben(alle, projektId, nrAnfrage),
+        ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff), ...(clean(nrKunde) ? { nrKunde: clean(nrKunde) } : {}), ...(crid ? { clientRequestId: crid } : {}),
         menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
         begruendung: clean(begruendung), dateien: dateien || [],
+        // Audit 10.11.2026 (baustelle-ln M1/M2) : un Nachtrag LV porte ses positions (Nr., Menge-NT, Preis) —
+        // c'est ce que l'alarme du LV compte une fois le Nachtrag genehmigt (lvLose.js, nachtragMengenDesLos).
+        ...(Array.isArray(positionen) && positionen.length ? { positionen: positionen
+          .map((p) => ({ nr: clean(p && p.nr), kurztext: clean(p && p.kurztext), einheit: clean(p && p.einheit),
+            preis: Math.round((+(p && p.preis) || 0) * 100) / 100, menge: +(p && p.menge) || 0 }))
+          .filter((p) => p.nr && p.menge > 0) } : {}),
         status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
       await sSet(NACHTRAG_KEY, [...alle, neu]);
     });
     if (schon) return { ...schon, schonVorhanden: true };
     await logEreignis({ domaene: "projekte", aktion: "nachtrag_erfasst", akteur,
       ref: { projektId, nachtragId: neu.id, nr: neu.nr, typ }, nachher: neu.betreff });
-    invalidiere();
+    await invalidiere();
     return neu;
   },
 
@@ -643,30 +675,37 @@ const _projekteRepositoryRoh = {
    *  sortie n'était prévue). Une seule table, celle du concept. */
   //  `istGf` par DEFAUT a false : un garde-fou qui s'ouvre quand l'appelant
   //  oublie de se nommer ne garde rien.
-  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false } = {}) {
+  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false, rechnungNr = "", mengenGenehmigt = null } = {}) {   // T51 W3 : `mengenGenehmigt` = { [Position]: Menge } au pas « genehmigt » (absent = la Menge demandée, E4)
     if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
-    let n = null;
+    let n = null; let gleich = false;
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
       const i = alle.findIndex((x) => x.id === id);
       if (i < 0) throw new Error("Nachtrag nicht gefunden");
-      const alt = alle[i].status;
-      const fehler = nachtragUebergangFehler(alt, status, { istGf });
+      const alt = alle[i].status; if (alt === status) { n = alle[i]; gleich = true; return; }   // audit 11.11 — LE SECOND CLIC REJOUAIT LE PAS : l'écran propose le pas d'après SON rendu ; le double tap sur « einreichen » arrivait ici avec von === nach, que la table laisse passer — seconde ligne au verlauf, second événement, secondes cloches (et « abgerechnet » rejoué sans numéro EFFAÇAIT la Rechnungs-Nr.). Le pas est fait : rien ne s'écrit.
+      const fehler = nachtragUebergangFehler(alt, status, { istGf, betrag: alle[i].betrag, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
       if (fehler) throw new Error(fehler);
-      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(),
-        verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString() }] };
+      // Audit 10.11.2026 (baustelle-ln M4) : « abgerechnet » nomme SA facture — sans Rechnungs-Nr., le lien
+      // Nachtrag → Rechnung n'existait nulle part (un Nachtrag pouvait être « facturé » sans aucune facture).
+      if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT); const mgPos = status === "genehmigt" ? mengenGenehmigtAnwenden(alle[i], mengenGenehmigt) : null;   // T51 W3 : refuse une Menge manquante ou négative, AVANT toute écriture
+      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}), ...(mgPos ? { positionen: mgPos } : {}),
+        verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString(), ...(mgPos ? { mengen: Object.fromEntries(mgPos.map((p) => [p.nr, p.mengeGenehmigt])) } : {}) }] };
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
     });
-    await logEreignis({ domaene: "projekte", aktion: "nachtrag_" + status, akteur,
+    if (gleich) return n; await logEreignis({ domaene: "projekte", aktion: "nachtrag_" + status, akteur,
       vorher: undefined, nachher: status, grund: clean(notiz) || undefined,
-      ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag } });
+      ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag, ...(n.rechnungNr ? { rechnungNr: n.rechnungNr } : {}), ...(status === "genehmigt" && mengenGenehmigt && Array.isArray(n.positionen) ? { mengen: Object.fromEntries(n.positionen.map((p) => [p.nr, p.mengeGenehmigt])) } : {}) } });
     // La cloche : eingereicht → la GF sait ; la décision → le Projektmanager sait.
     // n°56 — LA RECETTE EN ATTENTE N'ATTEIGNAIT PAS CELUI QUI LA PROJETTE.
     // Un Nachtrag eingereicht est un « erloesOffen » : il change la prevision
     // du Statistiker (§9.4). Il n'allait qu'a la GF. Et `nachtrag_abrechenbar`
     // n'allait qu'au LN-Management, alors que c'est le Projektmanager qui suit
     // le cycle de SON Nachtrag jusqu'au bout.
+    // AUD-D14-010 (04.11.2026) : les cloches d'un pas partent en UN lot (`sendeAlle`) —
+    // une `sende` par destinataire faisait 2× glocke_unveraendert_lesen + 2× glocke_senden.
+    const glocken = [];
+    const melde = (g) => glocken.push(g);
     if (status === "eingereicht")
       for (const drole of NACHTRAG_EINGEREICHT_EMPFAENGER)
         melde({ an: "dispo:" + drole, typ: "nachtrag_eingereicht", prioritaet: "wichtig",
@@ -688,12 +727,193 @@ const _projekteRepositoryRoh = {
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
           text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
-    invalidiere();
+    if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {});
+    await invalidiere();
     return n;
   },
 };
 // 17.09.2026 — domaine `projekte` (vue du meme nom : master, chefin,
 // teamleiter, statistiker, projektmanager). Les trois lectures restent
 // libres : la Dokumentation et la statistique les consultent.
-export const projekteRepository = mitWache(_projekteRepositoryRoh, torWache("projekte"), { nurLesen: ["liste", "kataloge", "nachtraege"] });
+// 07.11.2026 · AUDIT PJ-01 — le circuit Nachtrag se garde sur SON droit de la matrice (`nachtrag` :
+// « Nachträge einreichen » — master, chefin, projektmanager), pas sur `projekte` (« Projekte & Kataloge »,
+// qui donne aussi le Statistiker) : il passait la porte d'un circuit que la matrice lui refuse.
+export const projekteRepository = mitWache(_projekteRepositoryRoh, torWache("projekte", { je: { nachtragErfassen: "nachtrag", nachtragStatus: "nachtrag" } }), { nurLesen: ["liste", "kataloge", "nachtraege"] });
 
+// K1-UMZUG-U2 (31.10.2026, fin de fichier) — la porte de la ligne de state:akten au KERN (schreib_zeile.akten, AUS par défaut).
+import "./zeilenTuer.js";
+
+// ============================================================
+//  05.11.2026 · Business-Audit, lot E2 — AUD-D14-005 (second volet).
+//  « Un Nachtrag ne peut être ni modifié ni storniert » : le storno existe
+//  (04.11, NACHTRAG_UEBERGANG) ; la MODIFICATION manquait. Une faute de frappe
+//  dans le montant ou l'objet obligeait à stornieren puis ressaisir (un
+//  nouveau numéro, un trou dans la suite des N-…).
+//  RÈGLE (la plus sûre, cohérente avec le circuit §9.3) : un Nachtrag se
+//  modifie TANT QU'IL N'EST PAS PARTI chez le client — « erfasst » et
+//  « pruefung ». Dès « eingereicht », le client a reçu un montant : il ne
+//  change plus en silence (retour à « pruefung » d'abord, comme avant).
+//  Champs : Betreff, Menge, Einheit, Betrag, Begründung — jamais le statut,
+//  le numéro, le projet ni l'auteur. Chaque modification entre au `verlauf`
+//  du Nachtrag (aktion « geaendert », avant → après) et au Verlauf de la
+//  maison (`nachtrag_geaendert`). Même porte que les autres gestes du
+//  domaine (torWache « projekte »). Rien ne change → rien ne s'écrit.
+//  En fin de fichier : repository.js est cité par numéro de ligne.
+//  Banc : src/__tests__/audit-e2/aud-d14-005-nachtrag-aendern.test.js
+// ============================================================
+export const NACHTRAG_AENDERBAR = Object.freeze(["erfasst", "pruefung"]);
+const NACHTRAG_FELDER = ["betreff", "menge", "einheit", "betrag", "begruendung", "nrKunde"];   // T51 W5 : + nrKunde
+const NACHTRAG_FELD_WORT = { betreff: "Betreff", menge: "Menge", einheit: "Einheit", betrag: "Betrag", begruendung: "Begründung", nrKunde: "Nr. beim Auftraggeber" };
+const nachtragFelderText = (diff, seite) => Object.entries(diff)
+  .map(([k, v]) => `${NACHTRAG_FELD_WORT[k] || k}: ${k === "betrag" ? euro(v[seite] || 0) : (v[seite] ?? "–")}`).join(" · ");
+/** @rueckweg nachtragAendern — une modification se corrige par la suivante ; le storno reste le retrait (nachtragStatus). */
+_projekteRepositoryRoh.nachtragAendern = async function nachtragAendern(id, felder = {}, akteur) {
+  let n = null; let aenderungen = null;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []);
+    const i = (alle || []).findIndex((x) => x && x.id === id);
+    if (i < 0) throw new Error("Nachtrag nicht gefunden");
+    const alt = alle[i];
+    if (!NACHTRAG_AENDERBAR.includes(alt.status))
+      throw new Error("Nur ein erfasster oder in Prüfung befindlicher Nachtrag lässt sich ändern — beim Kunden eingereicht, geht er erst zurück zur Prüfung.");
+    const neu = {};
+    if ("betreff" in felder) { neu.betreff = clean(felder.betreff); if (!neu.betreff) throw new Error("Betreff angeben"); }
+    if ("menge" in felder) neu.menge = +felder.menge || 0;
+    if ("einheit" in felder) neu.einheit = clean(felder.einheit);
+    if ("betrag" in felder) {
+      const b = Math.round((+felder.betrag || 0) * 100) / 100;
+      if (b < 0) throw new Error("Betrag darf nicht negativ sein");
+      neu.betrag = b;
+    }
+    if ("begruendung" in felder) neu.begruendung = clean(felder.begruendung); if ("nrKunde" in felder) neu.nrKunde = clean(felder.nrKunde);
+    const diff = {};
+    for (const k of NACHTRAG_FELDER) if (k in neu && neu[k] !== (alt[k] ?? (k === "menge" || k === "betrag" ? 0 : ""))) diff[k] = { vorher: alt[k] ?? null, nachher: neu[k] };
+    if (!Object.keys(diff).length) { n = { ...alt, unveraendert: true }; return; }
+    const ts = new Date().toISOString();
+    aenderungen = diff;
+    n = { ...alt, ...neu, geaendertTs: ts,
+      verlauf: [...(alt.verlauf || []), { von: alt.status, nach: alt.status, aktion: "geaendert", akteur: akteurPerson(akteur), aenderungen: diff, ts }] };
+    const kopie = [...alle]; kopie[i] = n;
+    await sSet(NACHTRAG_KEY, kopie);
+  });
+  if (!aenderungen) return n;
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_geaendert", akteur,
+    vorher: nachtragFelderText(aenderungen, "vorher"), nachher: nachtragFelderText(aenderungen, "nachher"),
+    details: { aenderungen },
+    ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag } });
+  await invalidiere();
+  return n;
+};
+projekteRepository.nachtragAendern = mitWache({ nachtragAendern: _projekteRepositoryRoh.nachtragAendern }, torWache("nachtrag")).nachtragAendern;   // PJ-01 (07.11.2026) : le circuit Nachtrag sous `nachtrag`
+
+// ============================================================
+//  Audit métier 10.11.2026 · baustelle-ln M4 — LE NACHTRAG ACCORDÉ ARRIVE À LA FACTURE.
+//  La cloche `nachtrag_abrechenbar` part au LN-Management (vue « ln »), mais le LN ne lisait aucun Nachtrag
+//  et seul le droit `nachtrag` (master, chefin, projektmanager) menait à « abgerechnet ». Cette porte-ci ne
+//  fait QU'UN pas — genehmigt → abgerechnet, avec la Rechnungs-Nr. obligatoire — sous le droit `ln`
+//  (LN-Management) : celui qui rapproche les factures ferme le Nachtrag qu'il facture. Même écriture, même
+//  verlauf, même trace que `nachtragStatus` (elle l'appelle) ; aucun autre pas du circuit n'est ouvert au LN.
+//  Banc : src/modules/projekte/__tests__/audit-1011-m4-nachtrag-zur-rechnung.test.js
+// ============================================================
+/** @rueckweg nachtragStatus — « abgerechnet » est final dans le circuit (NACHTRAG_UEBERGANG) ; une erreur de numéro se corrige par la GF au Verlauf. */
+_projekteRepositoryRoh.nachtragAbrechnen = async function nachtragAbrechnen(id, rechnungNr, akteur) {
+  if (!clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT);
+  const alle = await sGet(NACHTRAG_KEY, []);
+  const n = (alle || []).find((x) => x && x.id === id);
+  if (!n) throw new Error("Nachtrag nicht gefunden");
+  if (n.status !== "genehmigt") throw new Error("Nur ein genehmigter Nachtrag wird abgerechnet");
+  return _projekteRepositoryRoh.nachtragStatus(id, "abgerechnet", akteur, "", { rechnungNr });
+};
+projekteRepository.nachtragAbrechnen = mitWache({ nachtragAbrechnen: _projekteRepositoryRoh.nachtragAbrechnen }, torWache("ln")).nachtragAbrechnen;   // audit 10.11 (ln M4) : sous le droit `ln`
+
+// ============================================================
+//  T51 · W5 (M1.ba-01, 12.11.2026) — LA DATE DU NT-ANTRAG SE FIGE À LA GÉNÉRATION DU PDF.
+//  Décision du propriétaire (E11, M1 10:58Z, définitive) : le premier PDF généré pose
+//  `antragDatum` = le jour (Berlin) de cette génération ; tous les PDF suivants portent
+//  cette date, aujourd'hui ou dans un mois. Une seule fois : déjà posée → rien ne s'écrit.
+//  Le circuit (nachtragStatus) n'y touche pas. Sous l'interrupteur (AUS : rien ne s'écrit).
+//  Même clé, même domaine, même porte (`nachtrag`) que le circuit. Banc : __tests__/t51-w5-tueren.test.js
+// ============================================================
+/** @rueckweg antragDatumFestschreiben — la date du premier PDF ne change plus ; rien d'autre n'est écrit. */
+_projekteRepositoryRoh.antragDatumFestschreiben = async function antragDatumFestschreiben(id, tag, akteur) {
+  const tagIso = clean(tag) || heuteIso();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tagIso)) throw new Error("Datum ungültig");
+  let n = null; let neu = false;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []);
+    const i = (alle || []).findIndex((x) => x && x.id === id);
+    if (i < 0) throw new Error("Nachtrag nicht gefunden");
+    const alt = alle[i];
+    if (clean(alt.antragDatum) || !schalterAn(NT_ANTRAG_SCHALTER)) { n = alt; return; }   // déjà figée, ou AUS : rien ne s'écrit
+    n = { ...alt, antragDatum: tagIso };
+    const kopie = [...alle]; kopie[i] = n; neu = true;
+    await sSet(NACHTRAG_KEY, kopie);
+  });
+  if (!neu) return n;
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_antrag_datum", akteur, nachher: n.antragDatum,
+    ref: { nachtragId: id, nr: n.nr, projektId: n.projektId } });
+  await invalidiere();
+  return n;
+};
+projekteRepository.antragDatumFestschreiben = mitWache({ antragDatumFestschreiben: _projekteRepositoryRoh.antragDatumFestschreiben }, torWache("nachtrag")).antragDatumFestschreiben;   // sous `nachtrag`, comme le circuit (PJ-01)
+
+// ============================================================
+//  PN-07 (train 41, couloir C3b, 14.11.2026) — QCM K21.17(b) : L'ENCAISSEMENT, UN PAS À PART ET FACULTATIF.
+//  Source feat/qcm-g1 @48a53638f6 (nachtragZahlung), réécrit sur le gel 39. Permis seulement sur un Nachtrag
+//  « abgerechnet » (encaisser ce qui n'est pas facturé n'est pas un fait du dossier) ; ne change NI le statut NI
+//  l'Erlös ; s'ajoute à `zahlungen` ; trace au Verlauf (nachtrag_zahlung_erfasst, libellé demandé à M4 VERLAUF).
+//  AUS projekte:nachtrag_zahlung : la porte refuse (aucune écriture). Même porte que le circuit (torWache « nachtrag »).
+//  En fin de fichier : repository.js est cité par numéro de ligne.
+// ============================================================
+_projekteRepositoryRoh.nachtragZahlung = async function nachtragZahlung({ id, betrag, datum, hinweis = "" } = {}, akteur) {
+  if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Zahlungseingang ist noch nicht freigeschaltet");
+  const fehler = nachtragZahlungFehler({ betrag, datum });
+  if (fehler) throw new Error(fehler);
+  const wert = Math.round(Number(String(betrag).replace(",", ".")) * 100) / 100;
+  let n = null;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []);
+    const i = (alle || []).findIndex((x) => x && x.id === id);
+    if (i < 0) throw new Error("Nachtrag nicht gefunden");
+    if (alle[i].status !== "abgerechnet") throw new Error("Ein Zahlungseingang gehört zu einem abgerechneten Nachtrag");
+    const eintrag = { id: uid(), betrag: wert, datum: clean(datum), hinweis: clean(hinweis), erfasstVon: akteurPerson(akteur), ts: new Date().toISOString() };
+    n = { ...alle[i], zahlungen: [...(alle[i].zahlungen || []), eintrag] };
+    const kopie = [...alle]; kopie[i] = n;
+    await sSet(NACHTRAG_KEY, kopie);
+  });
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_zahlung_erfasst", akteur,
+    ref: { nachtragId: id, nr: n.nr, projektId: n.projektId }, nachher: String(wert), grund: clean(hinweis) || undefined });
+  await invalidiere();
+  return n;
+};
+projekteRepository.nachtragZahlung = mitWache({ nachtragZahlung: _projekteRepositoryRoh.nachtragZahlung }, torWache("nachtrag")).nachtragZahlung;
+
+// ============================================================
+//  PN-08 (train 41, couloir C3b, 14.11.2026) — QCM K21.13 : LE NACHWEIS SE COMPLÈTE APRÈS LA SAISIE.
+//  Un Nachtrag se note avant d'avoir sa pièce sous la main ; ses pièces, Einsätze (SID) et
+//  Leistungsnachweise se posent ensuite ici, par la même porte que le circuit (torWache « nachtrag »),
+//  et laissent une trace au Verlauf (nachtrag_nachweis_ergaenzt, libellé demandé à M4 VERLAUF).
+//  Source feat/qcm-g1 @8297f28d0c (nachtragNachweisSetzen), réécrit sur le gel 39. Le statut, le montant
+//  et l'Erlös ne bougent pas. AUS projekte:nachtrag_zahlung : la porte refuse (aucune écriture).
+//  En fin de fichier : repository.js est cité par numéro de ligne.
+// ============================================================
+_projekteRepositoryRoh.nachtragNachweisSetzen = async function nachtragNachweisSetzen({ id, dateien = [], einsaetze = [], lnIds = [] } = {}, akteur) {
+  if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Nachweis am Nachtrag ist noch nicht freigeschaltet");
+  const nw = nachtragNachweis({ dateien, einsaetze, lnIds });
+  let n = null, vorher = 0;
+  await sSeriell(NACHTRAG_KEY, async () => {
+    const alle = await sGet(NACHTRAG_KEY, []);
+    const i = (alle || []).findIndex((x) => x && x.id === id);
+    if (i < 0) throw new Error("Nachtrag nicht gefunden");
+    vorher = nachtragNachweis(alle[i]).anzahl;
+    n = { ...alle[i], dateien: nw.dateien, einsaetze: nw.einsaetze, lnIds: nw.lnIds };
+    const kopie = [...alle]; kopie[i] = n;
+    await sSet(NACHTRAG_KEY, kopie);
+  });
+  await logEreignis({ domaene: "projekte", aktion: "nachtrag_nachweis_ergaenzt", akteur,
+    ref: { nachtragId: id, nr: n.nr, projektId: n.projektId }, vorher: String(vorher), nachher: String(nw.anzahl),
+    details: { dateien: nw.dateien.length, einsaetze: nw.einsaetze.length, lnIds: nw.lnIds.length } });
+  await invalidiere();
+  return n;
+};
+projekteRepository.nachtragNachweisSetzen = mitWache({ nachtragNachweisSetzen: _projekteRepositoryRoh.nachtragNachweisSetzen }, torWache("nachtrag")).nachtragNachweisSetzen;

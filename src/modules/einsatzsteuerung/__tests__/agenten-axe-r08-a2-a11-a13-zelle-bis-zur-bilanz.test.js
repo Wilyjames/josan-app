@@ -196,12 +196,14 @@ describe("A11 · R08 — l'argent : la cellule posee est la MERE de la paie, une
     const w = semaine();                       // le jour est ouvert, la ligne vide
     expect(weekEinsaetze(w), "pas de nom, pas d'Einsatz").toHaveLength(0);
     expect(computeWeek(w).net).toBe(0);
-    expect(computeWeek(w).bstTage, "le jour de chantier, lui, existe bien").toBe(1);
+    // R35 W1-Rest (règle Écran acceptée par la coordination, 28.10) : la Bilanz ne compte un
+    // Baustellen-Tag que si une PERSONNE y est posée (ou un LN/RE existe) — le poste ouvert n'en est pas un.
+    expect(computeWeek(w).bstTage, "un poste ouvert n'est pas un Baustellen-Tag de la Bilanz").toBe(0);
   });
 });
 
 describe("A13 · R08 — la trace : qui a pose, qui a retire (garde n158)", () => {
-  beforeEach(() => { leereMem(); setDemo(true); setVerlaufAkteur({ name: "Wilfrid Nya", rolle: "Einsatzleitung" }); });
+  beforeEach(() => { leereMem(); setDemo(true); setVerlaufAkteur({ name: "Proprietaire", rolle: "Einsatzleitung" }); });
   afterEach(() => { setVerlaufAkteur(null); setDemo(false); leereMem(); });
 
   it("la porte NOMME celui qu'on affecte et celui qu'on deplace — de quoi ecrire la trace sans la deviner", () => {
@@ -227,7 +229,7 @@ describe("A13 · R08 — la trace : qui a pose, qui a retire (garde n158)", () =
     const liste = await verlaufListe("plan");
     expect(liste).toHaveLength(1);
     expect(liste[0].aktion).toBe("schicht_zugewiesen");
-    expect(liste[0].akteur, "une trace nomme une PERSONNE, pas un role (n130/n159)").toBe("Wilfrid Nya");
+    expect(liste[0].akteur, "une trace nomme une PERSONNE, pas un role (n130/n159)").toBe("Proprietaire");
     expect(liste[0].rolle).toBe("Einsatzleitung");
     expect(liste[0].details).toEqual({ woche: TAG, block: 0, tag: 0, pi: 0 });
   });

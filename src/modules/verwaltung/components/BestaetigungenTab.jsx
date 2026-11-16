@@ -24,21 +24,21 @@
 //   · `state:warueck` — les retours WhatsApp/téléphone transcrits, avant même
 //     leur validation : `erfasst_von`, `quelle`, `antwort`, `grund`.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";   // R29A-2
 import { dateLabel } from "../../../lib/dates.js";
 import { CONF2_KEY, RUECK_KEY } from "../../bestaetigung/repository.js";
 // 22.10.2026 · A16 — UN SEUL VOCABULAIRE. Cet onglet tenait ses propres
 // tables : QUATRE etats (pas de `geaendert`) et `offen` en GRIS, la ou la
 // maison le peint ROUGE. Les mots et les couleurs viennent desormais de
 // logic.js, avec les cinq etats — trois vocabulaires pour un fait, c est le
-// n°97, et le jour ou un etat s ajoute cet ecran le saura.
+// n°97, et le jour ou un etat s ajoute cet ecran le saura. P041-V5 : idem pour les cinq canaux (BESTAETIGUNG_QUELLEN) — `kanalWort`.
 import { STAND_WORT, farbeFuer } from "../../bestaetigung/logic.js";
 // La lecture est PURE et vit à part (un fichier de composant n'exporte que
 // des composants) : elle se joue au banc sans monter l'écran.
-import { bestaetigungenVon, rueckmeldungenVon } from "../bestaetigungenAkte.js";
+import { bestaetigungenVon, rueckmeldungenVon } from "../bestaetigungenAkte.js"; const kanalWort = (q) => q === "whatsapp" ? tt("💬 WhatsApp") : q === "telefon" ? "☎ " + tt("Telefon") : q === "manuell" ? "✍ " + tt("Manuell erfasst") : q === "tausch" ? "⇄ " + tt("Schichttausch") : tt("📱 App");   // P041-V5
 
 const zeit = (iso) => {
   if (!iso) return "—";
@@ -67,27 +67,37 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
         if (!lebt) return;
         setConf2(c && typeof c === "object" ? c : {});
         setRueck(Array.isArray(r) ? r : []);
-      } catch { /* magasin hors de portée : l'écran le DIT plus bas */ }
+      } catch { /* magasin hors de portée : l'écran le DIT plus bas (R29A-2 : `sGet` ne jette pas, il note le Lesefehler — c'est lui que l'écran lit) */ }
       if (lebt) setGeladen(true);
     })();
     return () => { lebt = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // R29A-2 (11.11.2026) — UNE LECTURE TOMBÉE N'EST PAS UN DOSSIER VIDE : le
+  // vide ne s'affirme que si le magasin a été lu ; sinon la forme d'erreur de
+  // la maison, et « Erneut laden » relit les deux magasins de CET onglet.
+  const conf2Fehler = useLeseFehler(CONF2_KEY); const rueckFehler = useLeseFehler(RUECK_KEY);
+  const neuLaden = async () => {
+    await quelleNeuLaden([CONF2_KEY, RUECK_KEY]);
+    if (conf2Prop || rueckProp) return;
+    const [c, r] = await Promise.all([sGet(CONF2_KEY, {}), sGet(RUECK_KEY, [])]);
+    setConf2(c && typeof c === "object" ? c : {}); setRueck(Array.isArray(r) ? r : []);
+  };
   const ma = (mitarbeiter || []).find((m) => m.id === maId) || null;
   const zeilen = ma ? bestaetigungenVon(conf2, ma.name, { weeks }) : [];
   const ungeprueft = zeilen.filter((z) => !z.geprueft).length;
   const rueckZeilen = ma ? rueckmeldungenVon(rueck, ma.name) : [];
-  const vertreten = zeilen.filter((z) => z.stellvertretend);
+  const vertreten = zeilen.filter((z) => z.stellvertretend && z.rohStand === "bestaetigt");   // P042-3 : un refus saisi par procuration n'est pas une confirmation
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">✍</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("✍")}</span>
         <span className="sec-t">{tt("BESTÄTIGUNGEN — WER HAT FÜR WEN BESTÄTIGT")}</span>
         <span className="grow" />
         {/* ronde RESPONSIVE : largeur nommee (`.inp.w-text` : 100 %, min 24ch,
             ramenee a 100 % sous 390 px) au lieu d'un maxWidth de 260 px. */}
-        <JosanWahl className="inp w-text no-print"
+        <JosanWahl className="inp w-text no-print rf-personal-best-ma"
           data-testid="bestaetigungen-ma" value={maId || ""}
           onChange={(e) => setMaId && setMaId(e.target.value)}>
           <option value="">{tt("— Mitarbeiter wählen —")}</option>
@@ -115,7 +125,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
             <div className="kf-lt-betraege kos-summen vw-abstand">
               <div className="kf-lt-b frei">
                 <span className="lbl">{tt("Stellvertretend bestätigt")}</span>
-                <b data-testid="bestaetigungen-vertreten">{vertreten.length}</b>
+                <b data-testid="bestaetigungen-vertreten">{conf2Fehler && !zeilen.length ? "—" : vertreten.length}</b>
               </div>
             </div>
 
@@ -131,7 +141,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
               </tr></thead><tbody>
                 {zeilen.map((z) => (
                   <tr key={z.tag + "/" + z.schichtKey}>
-                    <td className="tnum" data-lbl={tt("Tag")}>{z.tag}</td>
+                    <td className="tnum" data-lbl={tt("Tag")}>{z.datum ? dateLabel(new Date(z.datum + "T12:00:00")) : z.tag}</td>
                     <td data-lbl={tt("Baustelle")}>{z.baustelle || "—"}</td>
                     <td data-lbl={tt("Stand")}><span className={"kf-chip " + farbeFuer(z.st)}>
                       {tt(STAND_WORT[z.st] || z.st)}</span>
@@ -139,7 +149,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                           la version de la reponse n a pas pu etre controlee. */}
                       {!z.geprueft && <span className="kf-chip grau" title={tt("Der Plan dieser Woche liegt diesem Reiter nicht vor.")}
                         style={{ marginLeft: 6 }}>{tt("Version nicht geprüft")}</span>}</td>
-                    <td data-lbl={tt("Kanal")}>{z.quelle === "whatsapp" ? tt("💬 WhatsApp") : z.quelle === "telefon" ? "☎ " + tt("Telefon") : tt("📱 App")}</td>
+                    <td data-lbl={tt("Kanal")}>{kanalWort(z.quelle)}</td>
                     {/* Le fait que la Personalakte n'avait pas : la signature
                         n'est pas toujours celle de l'homme. */}
                     <td className="b" data-lbl={tt("wer hat bestätigt")}>{z.stellvertretend
@@ -149,11 +159,11 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                     <td data-lbl={tt("wann")}>{zeit(z.ts)}</td>
                   </tr>))}
                 {!zeilen.length && <tr><td colSpan={6} className="fns">
-                  {tt("Keine erfasste Bestätigung für diesen Mitarbeiter.")}</td></tr>}
+                  {conf2Fehler ? <LeseFehlerHinweis quelle={CONF2_KEY} onErneut={neuLaden} className="" /> : tt("Keine erfasste Bestätigung für diesen Mitarbeiter.")}</td></tr>}
               </tbody></table>
             </div>
 
-            <div className="sec-h vw-abstand"><span className="sec-n">💬</span>
+            <div className="sec-h vw-abstand"><span className="sec-n">{secIkone("💬")}</span>
               <span className="sec-t">{tt("ERFASSTE RÜCKMELDUNGEN (WHATSAPP / TELEFON)")} ({rueckZeilen.length})</span></div>
             <div className="hint">{tt("Von jemand anderem transkribierte Antworten — auch die, die noch niemand validiert hat. Genau diese sind sonst nirgends im Dossier zu sehen.")}</div>
             <div className="kf-liste" style={{ marginTop: 6 }}>
@@ -161,14 +171,15 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                 <div key={r.id || (r.tag + "/" + (r.schichtKey || ""))} className="kf-item">
                   <div className="kf-item-h">
                     <b className="kf-item-t">{r.tag} · {tt(STAND_WORT[r.antwort] || r.antwort || "—")}</b>
-                    <span className="kf-chip grau">{r.quelle || tt("whatsapp")}</span>
+                    <span className="kf-chip grau">{r.quelle === "telefon" ? "☎ " + tt("Telefon") : r.quelle && r.quelle !== "whatsapp" ? r.quelle : tt("💬 WhatsApp")}</span>
                     <span className="grow" />
                     <span>🖊 {r.erfasst_von || "—"}</span>
                   </div>
                   <div className="hint">{zeit(r.empfangen_am || r.ts)}
                     {r.grund ? ` · „${r.grund}“` : ""}</div>
                 </div>))}
-              {!rueckZeilen.length && <div className="empty vw-leer"><span className="empty-ic">💬</span>{tt("Keine erfasste Rückmeldung.")}</div>}
+              {!rueckZeilen.length && (rueckFehler ? <LeseFehlerHinweis quelle={RUECK_KEY} onErneut={neuLaden} className="empty vw-leer" />
+                : <div className="empty vw-leer"><span className="empty-ic">💬</span>{tt("Keine erfasste Rückmeldung.")}</div>)}
             </div>
           </>)}
       </div>

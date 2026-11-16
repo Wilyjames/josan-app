@@ -609,7 +609,7 @@
    "text": "Unterkunft essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé.",
    "rezept": {
     "anker": [
-     "chefin-monat-oeffnen"
+     "lohn-abschluss-oeffnen"
     ]
    }
   },
@@ -1214,7 +1214,7 @@
    "text": "LN-Management essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé.",
    "rezept": {
     "anker": [
-     "nk-r2"
+     "nk.schirm"
     ]
    }
   },

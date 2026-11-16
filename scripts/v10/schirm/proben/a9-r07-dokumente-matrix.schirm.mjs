@@ -72,7 +72,7 @@ export const probe = {
     if (!maison.ok) return;
     o.ok(await assurerAdministrator(page, o), "le role master est actif (l'ecran de la Verwaltung lui est offert)");
 
-    const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+    const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
     o.mesure("r07_navigation", nav);
     o.ok(nav.ok, `l'ecran « Dokumente & Scheine » se rend${nav.ok ? "" : ` — ${nav.grund || `actif : ${nav.aktiv}`}`}`);
     if (!nav.ok) return;

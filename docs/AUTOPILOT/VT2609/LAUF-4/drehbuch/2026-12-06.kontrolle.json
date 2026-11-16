@@ -12,9 +12,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1085",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -29,7 +29,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -71,7 +71,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -87,7 +87,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -95,7 +95,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1134",
+     "zeile": "src/modules/dokumentation/repository.js:1148",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -105,21 +105,21 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1144",
+     "zeile": "src/modules/dokumentation/repository.js:1232",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer archivieren avec le même contenu rend neu:false et la pièce déjà numérotée ; le fichier déjà déposé n'est pas redéposé",
-     "quelle": "src/modules/dokumentation/repository.js:1083"
+     "quelle": "src/modules/dokumentation/repository.js:1087"
     },
     {
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1143",
+     "zeile": "src/modules/dokumentation/repository.js:1231",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_archiviert",
-     "quelle": "src/modules/dokumentation/repository.js:1134"
+     "quelle": "src/modules/dokumentation/repository.js:1138"
     },
     {
      "porte": "dokumentationRepository.archivieren",
@@ -155,7 +155,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le dépôt numéroté et versionné d'une pièce déjà assemblée (PDF déposé, registre state:dokumentationen mis à jour) (dokumentationRepository.archivieren), passage du geste",
+   "text": "Einsatzleitung : le dépôt numéroté et versionné d'une pièce déjà assemblée (PDF déposé, registre state:dokumentationen mis à jour) (dokumentationRepository.archivieren), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
@@ -170,9 +170,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1085",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -187,7 +187,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "mitarbeiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -220,7 +220,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -266,9 +266,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1085",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -280,7 +280,7 @@
      "dateiname": "Josan_Dokumentation_Einsatzleitung_Woche_2026-W49.pdf",
      "bloecke": []
     },
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master",
     "stand": "vorlaeufig",
     "_zweitesOnglet": {
@@ -293,12 +293,12 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentationen",
-      "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/dokumentation/repository.js:1134"
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/dokumentation/repository.js:1225"
      },
      {
       "was": "état final",
-      "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1515) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
+      "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:386) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
      }
     ]
    },
@@ -324,16 +324,16 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1134",
+     "zeile": "src/modules/dokumentation/repository.js:1225",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentationen",
-      "clefQuelle": "src/modules/dokumentation/repository.js:1134"
+      "clefQuelle": "src/modules/dokumentation/repository.js:1225"
      },
-     "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1515) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
+     "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:386) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
     }
    ],
    "deckt": [
@@ -346,7 +346,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentationRepository.archivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentationRepository.archivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
@@ -364,9 +364,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1377)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1377",
+   "torOrt": "src/modules/dokumentation/repository.js:1475",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -379,11 +379,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Tim Reuter",
+    "akteur": "Materialwirtschaft",
     "drole": "material"
    },
    "erwartet": {
@@ -406,7 +406,7 @@
      "profil": "material",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -423,7 +423,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -431,11 +431,11 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1414",
+     "zeile": "src/modules/dokumentation/repository.js:1512",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_mit_belegen",
-     "quelle": "src/modules/dokumentation/repository.js:1405"
+     "quelle": "src/modules/dokumentation/repository.js:1466"
     },
     {
      "porte": "dokumentationRepository.archivMitBelegen",
@@ -499,7 +499,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tim Reuter : une archive ZIP d'une pièce déjà numérotée PLUS les pièces jointes (Belege) nommées, avec son inventaire PDF (dokumentationRepository.archivMitBelegen), passage du geste",
+   "text": "Materialwirtschaft : une archive ZIP d'une pièce déjà numérotée PLUS les pièces jointes (Belege) nommées, avec son inventaire PDF (dokumentationRepository.archivMitBelegen), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -514,9 +514,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1377)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1377",
+   "torOrt": "src/modules/dokumentation/repository.js:1475",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -529,11 +529,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Tim Reuter",
+    "akteur": "Materialwirtschaft",
     "drole": "mitarbeiter"
    },
    "erwartet": {
@@ -557,7 +557,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -603,9 +603,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1377)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1377",
+   "torOrt": "src/modules/dokumentation/repository.js:1475",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -618,11 +618,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Tim Reuter",
+    "akteur": "Materialwirtschaft",
     "drole": "material"
    },
    "erwartet": {
@@ -678,15 +678,15 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1189",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "variante": "kunde"
    },
    "erwartet": {
@@ -709,7 +709,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -725,7 +725,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -733,11 +733,11 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1226",
+     "zeile": "src/modules/dokumentation/repository.js:1324",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_erstellt",
-     "quelle": "src/modules/dokumentation/repository.js:1218"
+     "quelle": "src/modules/dokumentation/repository.js:1279"
     },
     {
      "porte": "dokumentationRepository.erstellen",
@@ -791,7 +791,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la pièce assemblée, numérotée et archivée d'une Abteilung pour une période (ici le Bautagebuch de l'Einsatzleitung, variante « für den Auftraggeber ») (dokumentationRepository.erstellen), passage du geste",
+   "text": "Einsatzleitung : la pièce assemblée, numérotée et archivée d'une Abteilung pour une période (ici le Bautagebuch de l'Einsatzleitung, variante « für den Auftraggeber ») (dokumentationRepository.erstellen), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -806,21 +806,21 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1189",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "lohn",
-    "akteur": "Sabine Krug",
+    "akteur": "Lohnbuchhaltung",
     "variante": "kunde"
    },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die eigene Abteilung — {rolle} dokumentiert nicht {abteilung}",
-    "quelle": "src/modules/dokumentation/logic.js:315"
+    "quelle": "src/modules/dokumentation/logic.js:316"
    },
    "lesen": [
     {
@@ -838,11 +838,11 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die eigene Abteilung — {rolle} dokumentiert nicht {abteilung}",
-     "quelle": "src/modules/dokumentation/logic.js:315",
+     "quelle": "src/modules/dokumentation/logic.js:316",
      "sieht": true,
      "garde": "eigen"
     }
@@ -857,7 +857,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug (sans le droit) tente dokumentationRepository.erstellen : refus, l'action est visible et refusée",
+   "text": "Lohnbuchhaltung (sans le droit) tente dokumentationRepository.erstellen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -882,15 +882,15 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1189",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "variante": "kunde"
    },
    "erwartet": {
@@ -947,12 +947,12 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1158)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1158",
+   "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master"
    },
    "erwartet": {
@@ -975,7 +975,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -992,7 +992,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1000,11 +1000,11 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1179",
+     "zeile": "src/modules/dokumentation/repository.js:1276",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_monat_archiviert",
-     "quelle": "src/modules/dokumentation/repository.js:1170"
+     "quelle": "src/modules/dokumentation/repository.js:1201"
     },
     {
      "porte": "dokumentationRepository.monatArchivieren",
@@ -1069,7 +1069,7 @@
     "spielbar": false,
     "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|master|passage-ecran-final|dokumentationRepository.monatArchivieren#kontrolle"
    },
-   "text": "Wilfrid Nya : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste",
+   "text": "Inhaber : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
@@ -1084,12 +1084,12 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1158)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1158",
+   "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "mitarbeiter"
    },
    "erwartet": {
@@ -1113,7 +1113,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1159,12 +1159,12 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1158)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1158",
+   "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master"
    },
    "erwartet": {
@@ -1221,9 +1221,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1428)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1428",
+   "torOrt": "src/modules/dokumentation/repository.js:1526",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1233,11 +1233,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "drole": "teamleiter"
    },
    "erwartet": {
@@ -1260,7 +1260,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -1277,7 +1277,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1285,11 +1285,11 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1475",
+     "zeile": "src/modules/dokumentation/repository.js:1573",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "postfach_heruntergeladen",
-     "quelle": "src/modules/dokumentation/repository.js:1467"
+     "quelle": "src/modules/dokumentation/repository.js:1528"
     },
     {
      "porte": "dokumentationRepository.postfachArchiv",
@@ -1353,7 +1353,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : une archive ZIP du Baustellen-Postfach (ou Fahrzeug-Postfach) : tous les documents du dossier en une pièce, avec son inventaire PDF (dokumentationRepository.postfachArchiv), passage du geste",
+   "text": "Teamleitung : une archive ZIP du Baustellen-Postfach (ou Fahrzeug-Postfach) : tous les documents du dossier en une pièce, avec son inventaire PDF (dokumentationRepository.postfachArchiv), passage du geste",
    "rezept": {
     "schirm": "postfach",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
@@ -1368,9 +1368,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1428)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1428",
+   "torOrt": "src/modules/dokumentation/repository.js:1526",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1380,11 +1380,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "drole": "mitarbeiter"
    },
    "erwartet": {
@@ -1408,7 +1408,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1454,9 +1454,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1428)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1428",
+   "torOrt": "src/modules/dokumentation/repository.js:1526",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1466,11 +1466,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "drole": "teamleiter"
    },
    "erwartet": {
@@ -1526,15 +1526,15 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:942",
+   "torOrt": "src/modules/dokumentation/repository.js:960",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
     },
     "drole": "chefin",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1574,7 +1574,7 @@
      "profil": "gf",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -1590,7 +1590,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1598,7 +1598,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:957",
+     "zeile": "src/modules/dokumentation/repository.js:976",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1608,21 +1608,21 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:957",
+     "zeile": "src/modules/dokumentation/repository.js:976",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer regelnSpeichern avec les mêmes valeurs écrit le même objet schwellen (aucune accumulation, la clé entière est remplacée) ; reposer une valeur vide («») supprime ce seuil et revient au standard (schwellen())",
-     "quelle": "src/modules/dokumentation/repository.js:920"
+     "quelle": "src/modules/dokumentation/repository.js:938"
     },
     {
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:962",
+     "zeile": "src/modules/dokumentation/repository.js:981",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_regeln_geaendert",
-     "quelle": "src/modules/dokumentation/repository.js:953"
+     "quelle": "src/modules/dokumentation/repository.js:971"
     },
     {
      "porte": "dokumentationRepository.regelnSpeichern",
@@ -1658,7 +1658,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau : les seuils des Auffälligkeiten (state:dokumentation_regeln), réglables et remplaçables par la même porte (dokumentationRepository.regelnSpeichern), passage du geste",
+   "text": "Geschäftsführung : les seuils des Auffälligkeiten (state:dokumentation_regeln), réglables et remplaçables par la même porte (dokumentationRepository.regelnSpeichern), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
@@ -1673,15 +1673,15 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:942",
+   "torOrt": "src/modules/dokumentation/repository.js:960",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
     },
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1694,7 +1694,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln",
-    "quelle": "src/modules/dokumentation/repository.js:943"
+    "quelle": "src/modules/dokumentation/repository.js:962"
    },
    "lesen": [
     {
@@ -1712,11 +1712,11 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur Geschäftsführung und Administrator dürfen die Schwellen regeln",
-     "quelle": "src/modules/dokumentation/repository.js:943",
+     "quelle": "src/modules/dokumentation/repository.js:962",
      "sieht": true,
      "garde": "eigen"
     }
@@ -1731,7 +1731,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente dokumentationRepository.regelnSpeichern : refus, l'action est visible et refusée",
+   "text": "Teamleitung (sans le droit) tente dokumentationRepository.regelnSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
@@ -1756,15 +1756,15 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:942",
+   "torOrt": "src/modules/dokumentation/repository.js:960",
    "eingabe": {
     "schwellen": {
      "lnTage": 14
     },
     "drole": "master",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
     }
@@ -1772,13 +1772,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
-    "quelle": "src/lib/storage.js:329",
+    "quelle": "src/lib/storage.js:330",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentation_regeln",
-      "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/dokumentation/repository.js:959"
+      "quelle": "src/supabase.js:386",
+      "clefQuelle": "src/modules/dokumentation/repository.js:978"
      },
      {
       "was": "état final",
@@ -1808,16 +1808,16 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:959",
+     "zeile": "src/modules/dokumentation/repository.js:978",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
-     "quelle": "src/lib/storage.js:329",
+     "quelle": "src/lib/storage.js:330",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentation_regeln",
-      "clefQuelle": "src/modules/dokumentation/repository.js:959"
+      "clefQuelle": "src/modules/dokumentation/repository.js:978"
      },
      "endzustand": "regelnSpeichern écrit par un sSet() NU, sans la file sSeriell qu'archivieren emploie pour state:dokumentationen : une collision sur state:dokumentation_regeln REJETTE directement la promesse du second onglet (aucune reprise automatique sur l'état frais) ; seuls les seuils du premier onglet (lnTage:10) restent enregistrés, et le second doit relire puis réessayer lui-même pour que lnTage:14 soit pris en compte"
     }
@@ -1832,7 +1832,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentationRepository.regelnSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit dokumentationRepository.regelnSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
@@ -1850,9 +1850,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1255)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1255",
+   "torOrt": "src/modules/dokumentation/repository.js:1353",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -1868,7 +1868,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Hakan Öz",
+    "akteur": "Kraftstoff",
     "drole": "kraftstoff",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
@@ -1918,7 +1918,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1926,7 +1926,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1289",
+     "zeile": "src/modules/dokumentation/repository.js:1387",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1936,27 +1936,27 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1287",
+     "zeile": "src/modules/dokumentation/repository.js:1385",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer senden avec le même clientRequestId trouve la cloche glockeId déjà posée chez ce destinataire pour cette pièce et rend l'envoi déjà fait (schon:true), sans nouveau fichier déposé",
-     "quelle": "src/modules/dokumentation/repository.js:1276"
+     "quelle": "src/modules/dokumentation/repository.js:1337"
     },
     {
      "porte": "dokumentationRepository.senden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1355",
+     "zeile": "src/modules/dokumentation/repository.js:1453",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentation_gesendet",
-     "quelle": "src/modules/dokumentation/repository.js:1347"
+     "quelle": "src/modules/dokumentation/repository.js:1408"
     },
     {
      "porte": "dokumentationRepository.senden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1284",
+     "zeile": "src/modules/dokumentation/repository.js:1382",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1988,7 +1988,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Hakan Öz : l'envoi d'une pièce déjà produite à un destinataire (Geschäftsführung, Teamleiter ou Administrator), avec son dépôt de fichier, sa cloche et sa trace (dokumentationRepository.senden), passage du geste",
+   "text": "Kraftstoff : l'envoi d'une pièce déjà produite à un destinataire (Geschäftsführung, Teamleiter ou Administrator), avec son dépôt de fichier, sa cloche et sa trace (dokumentationRepository.senden), passage du geste",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
@@ -2003,9 +2003,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1255)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1255",
+   "torOrt": "src/modules/dokumentation/repository.js:1353",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -2021,14 +2021,14 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Rita Falk",
+    "akteur": "Unterkunft",
     "drole": "unterkunft",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die eigene Abteilung — {rolle} dokumentiert nicht {abteilung}",
-    "quelle": "src/modules/dokumentation/logic.js:315"
+    "quelle": "src/modules/dokumentation/logic.js:316"
    },
    "lesen": [
     {
@@ -2046,11 +2046,11 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die eigene Abteilung — {rolle} dokumentiert nicht {abteilung}",
-     "quelle": "src/modules/dokumentation/logic.js:315",
+     "quelle": "src/modules/dokumentation/logic.js:316",
      "sieht": true,
      "garde": "eigen"
     }
@@ -2065,7 +2065,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk (sans le droit) tente dokumentationRepository.senden : refus, l'action est visible et refusée",
+   "text": "Unterkunft (sans le droit) tente dokumentationRepository.senden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
@@ -2090,9 +2090,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1255)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1255",
+   "torOrt": "src/modules/dokumentation/repository.js:1353",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -2108,7 +2108,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Hakan Öz",
+    "akteur": "Kraftstoff",
     "drole": "kraftstoff",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
@@ -2158,350 +2158,17 @@
    ]
   },
   {
-   "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:21",
-   "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:899)",
-   "tor": "nichtkonformitaetenRepository.schliessen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:899",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
-    "von": null,
-    "drole": "teamleiter",
-    "akteur": "Marco Lenz",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "écritures après deux appels en vol",
-      "wert": 1
-     },
-     {
-      "was": "écritures après la répétition du geste",
-      "wert": 1
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen",
-     "ort": "Abweichungen & Maßnahmen"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "verlauf",
-     "anker": "verlauf-zeile",
-     "wert": "nichtkonformitaet_geschlossen"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "GOOD ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
-     "erwartung": "la porte écrit pour le bon rôle",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:953",
-     "erwartung": "deux appels en vol : une seule écriture",
-     "ergebnis": "ok",
-     "zaehlt": "une seule écriture",
-     "zweiterAufruf": {
-      "ergebnis": "refus",
-      "motif": "Dieses Dossier ist bereits geschlossen.",
-      "quelle": "src/lib/audit/nichtkonformitaeten.js:113"
-     },
-     "gelesen": "une seule clôture par dossier (abschluss posé une fois), une seule ligne nichtkonformitaet_geschlossen"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "IDEMPOTENCE",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:948",
-     "erwartung": "le geste rejoué ne double rien",
-     "ergebnis": "ok",
-     "gelesen": "rejouer schliessen sur un dossier déjà fermé est refusé (schon_geschlossen) avant toute écriture",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:830"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "AUDIT",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:970",
-     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
-     "ergebnis": "ok",
-     "aktion": "nichtkonformitaet_geschlossen",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:909"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:971",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
-     "ergebnis": "ok",
-     "erwartung": "G0 : schliessen ne prend aucun grund ; text est un champ libre jamais exigé"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.schliessen|GOOD ACTOR",
-    "kontrolle:nichtkonformitaetenRepository.schliessen|DOUBLE CLICK",
-    "kontrolle:nichtkonformitaetenRepository.schliessen|IDEMPOTENCE",
-    "kontrolle:nichtkonformitaetenRepository.schliessen|AUDIT",
-    "kontrolle:nichtkonformitaetenRepository.schliessen|NOTIFICATION",
-    "kontrolle:nichtkonformitaetenRepository.schliessen|MISSING REASON",
-    "tor:nichtkonformitaetenRepository.schliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Marco Lenz : la clôture du dossier, refusée tant que l'efficacité n'est pas vérifiée ET confirmée (nichtkonformitaetenRepository.schliessen), passage du geste",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   }
-  },
-  {
-   "id": "2026-12-06|statistiker|falscher-akteur|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:22",
-   "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:899)",
-   "tor": "nichtkonformitaetenRepository.schliessen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:899",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
-    "von": null,
-    "drole": "statistiker",
-    "akteur": "Jonas Reuter",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "WRONG ACTOR"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "WRONG ACTOR",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
-     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
-     "bereich": "nichtkonformitaet_abschluss"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.schliessen|WRONG ACTOR",
-    "tor:nichtkonformitaetenRepository.schliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.schliessen : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "WRONG ACTOR": {
-     "akteur": {
-      "profil": "statistiker"
-     }
-    }
-   }
-  },
-  {
-   "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:23",
-   "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:899)",
-   "tor": "nichtkonformitaetenRepository.schliessen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:899",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "text": "second onglet, même clôture",
-    "von": null,
-    "drole": "gf",
-    "akteur": "Bettina Rau",
-    "_zweitesOnglet": {
-     "gelesenVor": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Dieses Dossier ist bereits geschlossen.",
-    "quelle": "src/lib/audit/nichtkonformitaeten.js:113",
-    "werte": [
-     {
-      "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
-      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     {
-      "was": "état final",
-      "wert": "le dossier n'est fermé qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà posé et refuse"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen",
-     "ort": "Abweichungen & Maßnahmen"
-    },
-    {
-     "profil": "gf",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "STALE VERSION/CAS"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "STALE VERSION/CAS",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:969",
-     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
-     "ergebnis": "refus",
-     "motif": "Dieses Dossier ist bereits geschlossen.",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:113",
-     "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
-      "motif": "Kollision: {key}",
-      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
-     },
-     "endzustand": "le dossier n'est fermé qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà posé et refuse"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.schliessen|STALE VERSION/CAS",
-    "tor:nichtkonformitaetenRepository.schliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.schliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-   ]
-  },
-  {
    "id": "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:24",
+   "uhr": "2026-12-06T18:21",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:743)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:849)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:743",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:849",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,
@@ -2578,7 +2245,7 @@
      "porte": "nichtkonformitaetenRepository.wirksamkeitPruefen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2586,7 +2253,7 @@
      "porte": "nichtkonformitaetenRepository.wirksamkeitPruefen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:953",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1078",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2596,27 +2263,27 @@
      "porte": "nichtkonformitaetenRepository.wirksamkeitPruefen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:948",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1073",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer wirksamkeitPruefen avec le même verdict écrase wirksamkeit par un objet équivalent (nouveau timestamp) ; avec un verdict différent, il REMPLACE purement et simplement l'ancien, même en sens inverse",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:763"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:776"
     },
     {
      "porte": "nichtkonformitaetenRepository.wirksamkeitPruefen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:970",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1095",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_wirksam",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:769"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:782"
     },
     {
      "porte": "nichtkonformitaetenRepository.wirksamkeitPruefen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:971",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1096",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -2656,21 +2323,21 @@
     "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
    "id": "2026-12-06|statistiker|falscher-akteur|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:25",
+   "uhr": "2026-12-06T18:22",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:743)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:849)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:743",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:849",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,
@@ -2710,7 +2377,7 @@
      "porte": "nichtkonformitaetenRepository.wirksamkeitPruefen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -2729,13 +2396,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.wirksamkeitPruefen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.wirksamkeitPruefen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
@@ -2751,15 +2418,15 @@
   {
    "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:26",
+   "uhr": "2026-12-06T18:23",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:743)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:849)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:743",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:849",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": false,
@@ -2767,7 +2434,7 @@
     "text": "Nicht wirksam laut zweiter Prüfung.",
     "von": null,
     "drole": "gf",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
     }
@@ -2778,7 +2445,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -2809,12 +2476,12 @@
      "porte": "nichtkonformitaetenRepository.wirksamkeitPruefen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:969",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1094",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -2831,13 +2498,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.wirksamkeitPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.wirksamkeitPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
@@ -2846,7 +2513,7 @@
   {
    "id": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:27",
+   "uhr": "2026-12-06T18:24",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -2858,7 +2525,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -3004,7 +2670,7 @@
   {
    "id": "2026-12-06|statistiker|falscher-akteur|qmFreigabeRepository.freigabeErteilen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:28",
+   "uhr": "2026-12-06T18:25",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -3016,7 +2682,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "statistiker",
     "basis": {
      "art": "rest",
@@ -3067,7 +2732,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente qmFreigabeRepository.freigabeErteilen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente qmFreigabeRepository.freigabeErteilen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -3089,7 +2754,7 @@
   {
    "id": "2026-12-06|gf|veraltet|qmFreigabeRepository.freigabeErteilen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:29",
+   "uhr": "2026-12-06T18:26",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -3101,7 +2766,7 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "drole": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -3113,7 +2778,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:qm_freigaben",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
      },
      {
@@ -3148,8 +2813,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:qm_freigaben",
       "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
      },
@@ -3166,7 +2831,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeErteilen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeErteilen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -3176,6 +2841,339 @@
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T18:27",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:1013)",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:1013",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
+    "von": null,
+    "drole": "teamleiter",
+    "akteur": "Teamleitung",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "nichtkonformitaet_geschlossen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1078",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Dieses Dossier ist bereits geschlossen.",
+      "quelle": "src/lib/audit/nichtkonformitaeten.js:118"
+     },
+     "gelesen": "une seule clôture par dossier (abschluss posé une fois), une seule ligne nichtkonformitaet_geschlossen"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1073",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouer schliessen sur un dossier déjà fermé est refusé (schon_geschlossen) avant toute écriture",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:843"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1095",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "nichtkonformitaet_geschlossen",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:922"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1096",
+     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok",
+     "erwartung": "G0 : schliessen ne prend aucun grund ; text est un champ libre jamais exigé"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.schliessen|GOOD ACTOR",
+    "kontrolle:nichtkonformitaetenRepository.schliessen|DOUBLE CLICK",
+    "kontrolle:nichtkonformitaetenRepository.schliessen|IDEMPOTENCE",
+    "kontrolle:nichtkonformitaetenRepository.schliessen|AUDIT",
+    "kontrolle:nichtkonformitaetenRepository.schliessen|NOTIFICATION",
+    "kontrolle:nichtkonformitaetenRepository.schliessen|MISSING REASON",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Teamleitung : la clôture du dossier, refusée tant que l'efficacité n'est pas vérifiée ET confirmée (nichtkonformitaetenRepository.schliessen), passage du geste",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:515 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   }
+  },
+  {
+   "id": "2026-12-06|statistiker|falscher-akteur|nichtkonformitaetenRepository.schliessen#kontrolle",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T18:28",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:1013)",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:1013",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
+    "von": null,
+    "drole": "statistiker",
+    "akteur": "Statistik",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "nichtkonformitaet_abschluss"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.schliessen|WRONG ACTOR",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Statistik (sans le droit) tente nichtkonformitaetenRepository.schliessen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:515 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T18:29",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:1013)",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:1013",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "text": "second onglet, même clôture",
+    "von": null,
+    "drole": "gf",
+    "akteur": "Geschäftsführung",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Dieses Dossier ist bereits geschlossen.",
+    "quelle": "src/lib/audit/nichtkonformitaeten.js:118",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:386",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     {
+      "was": "état final",
+      "wert": "le dossier n'est fermé qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà posé et refuse"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1094",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Dieses Dossier ist bereits geschlossen.",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:118",
+     "kollision": {
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
+     },
+     "endzustand": "le dossier n'est fermé qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà posé et refuse"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.schliessen|STALE VERSION/CAS",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.schliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:515 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
    ]
   },
   {
@@ -3219,7 +3217,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Dokumentation (erstellen & senden) » à Marek Wolf pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Dokumentation (erstellen & senden) » à Einsatzleitung pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -3237,9 +3235,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1085",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -3254,7 +3252,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -3287,7 +3285,7 @@
      "porte": "dokumentationRepository.archivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3306,7 +3304,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.archivieren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.archivieren : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
@@ -3329,9 +3327,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1377)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1377",
+   "torOrt": "src/modules/dokumentation/repository.js:1475",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -3344,11 +3342,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter"
    },
    "erwartet": {
@@ -3372,7 +3370,7 @@
      "porte": "dokumentationRepository.archivMitBelegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3391,7 +3389,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.archivMitBelegen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.archivMitBelegen : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -3414,15 +3412,15 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1189",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "variante": "kunde"
    },
    "erwartet": {
@@ -3446,7 +3444,7 @@
      "porte": "dokumentationRepository.erstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3465,7 +3463,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.erstellen : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.erstellen : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
@@ -3488,12 +3486,12 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1158)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1158",
+   "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter"
    },
    "erwartet": {
@@ -3517,7 +3515,7 @@
      "porte": "dokumentationRepository.monatArchivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3536,7 +3534,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.monatArchivieren : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.monatArchivieren : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
@@ -3559,9 +3557,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1428)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1428",
+   "torOrt": "src/modules/dokumentation/repository.js:1526",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -3571,11 +3569,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter"
    },
    "erwartet": {
@@ -3599,7 +3597,7 @@
      "porte": "dokumentationRepository.postfachArchiv",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3618,7 +3616,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.postfachArchiv : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.postfachArchiv : refus",
    "rezept": {
     "schirm": "postfach",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
@@ -3641,15 +3639,15 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:942",
+   "torOrt": "src/modules/dokumentation/repository.js:960",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
     },
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3680,7 +3678,7 @@
      "porte": "dokumentationRepository.regelnSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3699,7 +3697,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.regelnSpeichern : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.regelnSpeichern : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
@@ -3722,9 +3720,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1255)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1255",
+   "torOrt": "src/modules/dokumentation/repository.js:1353",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -3740,7 +3738,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
@@ -3765,7 +3763,7 @@
      "porte": "dokumentationRepository.senden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/dokumentation/repository.js:1488",
+     "zeile": "src/modules/dokumentation/repository.js:1612",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumentation (erstellen & senden)“ nicht schreiben",
@@ -3784,7 +3782,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.senden : refus",
+   "text": "Einsatzleitung, droit retiré dans la même session, tente dokumentationRepository.senden : refus",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
@@ -3839,7 +3837,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Dokumentation (erstellen & senden) » à Marek Wolf",
+   "text": "Le Master rend le droit « Dokumentation (erstellen & senden) » à Einsatzleitung",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -3916,9 +3914,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:554)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:616)",
    "tor": "nichtkonformitaetenRepository.bewerten",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:554",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:616",
    "eingabe": {
     "id": "NK-20261202-0001",
     "schwere": "mittel",
@@ -3958,7 +3956,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -3983,7 +3981,7 @@
     "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:456 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4003,13 +4001,13 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:794)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:903)",
    "tor": "nichtkonformitaetenRepository.erklaerungAnfordern",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:794",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:903",
    "eingabe": {
     "id": "NK-20261202-0001",
     "maId": "p-vt2609-m03",
-    "name": "Camille Perrin",
+    "name": "Mitarbeiter 3",
     "frage": "Warum wurde die PSA nicht angelegt?",
     "von": null,
     "drole": "qm",
@@ -4045,7 +4043,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungAnfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -4070,7 +4068,7 @@
     "anker": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:474 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4090,9 +4088,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungZurueckziehen (src/lib/audit/nichtkonformitaeten.js:847)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungZurueckziehen (src/lib/audit/nichtkonformitaeten.js:956)",
    "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:847",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:956",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E02",
@@ -4131,7 +4129,7 @@
      "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -4156,353 +4154,7 @@
     "anker": [
      "nk.geste.erklaerung-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:419 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ],
-   "kontrollParameter": {
-    "LIVE RIGHT REMOVED": {
-     "bereich": "nichtkonformitaet"
-    }
-   }
-  },
-  {
-   "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-   "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:43",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:693)",
-   "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:693",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "massnahmeId": "NK-20261202-0001-M01",
-    "text": "PSA-Ausgabe erfolgt nun mit Unterschriftenliste.",
-    "von": null,
-    "drole": "qm",
-    "akteur": "QM",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.korrektur",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "LIVE RIGHT REMOVED"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.korrekturMelden",
-     "kontrolle": "LIVE RIGHT REMOVED",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
-     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "halter": "qm",
-     "bereich": "nichtkonformitaet"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.korrekturMelden|LIVE RIGHT REMOVED",
-    "tor:nichtkonformitaetenRepository.korrekturMelden"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.korrekturMelden : refus",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.korrektur"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:388 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ],
-   "kontrollParameter": {
-    "LIVE RIGHT REMOVED": {
-     "bereich": "nichtkonformitaet"
-    }
-   }
-  },
-  {
-   "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-   "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:44",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeHinzufuegen (src/lib/audit/nichtkonformitaeten.js:604)",
-   "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:604",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "art": "korrektur",
-    "text": "PSA-Ausgabe künftig mit Unterschriftenliste dokumentieren.",
-    "verantwortlich": "Tim Reuter",
-    "frist": "2026-12-10",
-    "aufgabeId": null,
-    "von": null,
-    "drole": "qm",
-    "akteur": "QM",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.massnahme",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "LIVE RIGHT REMOVED"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
-     "kontrolle": "LIVE RIGHT REMOVED",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
-     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "halter": "qm",
-     "bereich": "nichtkonformitaet"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.massnahmeHinzufuegen|LIVE RIGHT REMOVED",
-    "tor:nichtkonformitaetenRepository.massnahmeHinzufuegen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeHinzufuegen : refus",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.massnahme"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ],
-   "kontrollParameter": {
-    "LIVE RIGHT REMOVED": {
-     "bereich": "nichtkonformitaet"
-    }
-   }
-  },
-  {
-   "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-   "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:45",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:659)",
-   "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:659",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "massnahmeId": "NK-20261202-0001-M02",
-    "grund": "LAUF 4, essai : mesure ajoutée par erreur (doublon)",
-    "von": null,
-    "drole": "qm",
-    "akteur": "QM",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.zuruecknehmen",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "LIVE RIGHT REMOVED"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-     "kontrolle": "LIVE RIGHT REMOVED",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
-     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "halter": "qm",
-     "bereich": "nichtkonformitaet"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.massnahmeZurueckziehen|LIVE RIGHT REMOVED",
-    "tor:nichtkonformitaetenRepository.massnahmeZurueckziehen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeZurueckziehen : refus",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.zuruecknehmen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ],
-   "kontrollParameter": {
-    "LIVE RIGHT REMOVED": {
-     "bereich": "nichtkonformitaet"
-    }
-   }
-  },
-  {
-   "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-   "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:46",
-   "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:574)",
-   "tor": "nichtkonformitaetenRepository.sofortmassnahme",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:574",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
-    "von": null,
-    "drole": "qm",
-    "akteur": "QM",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.sofort",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "LIVE RIGHT REMOVED"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.sofortmassnahme",
-     "kontrolle": "LIVE RIGHT REMOVED",
-     "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
-     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
-     "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
-     "quelle": "src/lib/torwache.js:80",
-     "halter": "qm",
-     "bereich": "nichtkonformitaet"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.sofortmassnahme|LIVE RIGHT REMOVED",
-    "tor:nichtkonformitaetenRepository.sofortmassnahme"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.sofortmassnahme : refus",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.sofort"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:437 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:444 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4516,15 +4168,15 @@
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:47",
+   "uhr": "2026-12-06T18:43",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:587)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:663)",
    "tor": "nichtkonformitaetenRepository.ursacheFesthalten",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:587",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:663",
    "eingabe": {
     "id": "NK-20261202-0001",
     "warum": [
@@ -4569,7 +4221,7 @@
      "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -4594,7 +4246,7 @@
     "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:468 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4608,15 +4260,15 @@
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:48",
+   "uhr": "2026-12-06T18:44",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:743)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:849)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:743",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:849",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,
@@ -4656,7 +4308,7 @@
      "porte": "nichtkonformitaetenRepository.wirksamkeitPruefen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -4681,7 +4333,7 @@
     "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4695,7 +4347,7 @@
   {
    "id": "2026-12-06|master|rechte-rueckgabe|nichtkonformitaet|qm#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:49",
+   "uhr": "2026-12-06T18:45",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -4745,10 +4397,6 @@
     "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.bewerten#kontrolle",
     "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
     "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-    "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-    "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-    "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-    "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
     "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
     "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
    ]
@@ -4756,7 +4404,7 @@
   {
    "id": "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:50",
+   "uhr": "2026-12-06T18:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -4806,7 +4454,7 @@
   {
    "id": "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeErteilen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:51",
+   "uhr": "2026-12-06T18:47",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -4818,7 +4466,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -4889,7 +4536,7 @@
   {
    "id": "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:52",
+   "uhr": "2026-12-06T18:48",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -4901,7 +4548,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -4972,7 +4618,7 @@
   {
    "id": "2026-12-06|master|rechte-rueckgabe|qm_freigabe|qm#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:53",
+   "uhr": "2026-12-06T18:49",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -5026,15 +4672,15 @@
   {
    "id": "2026-12-06|einsatzleiter|ohne-m2|dokumentationRepository.archivieren#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:54",
+   "uhr": "2026-12-06T18:50",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1085",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -5049,7 +4695,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -5108,15 +4754,15 @@
   {
    "id": "2026-12-06|material|ohne-m2|dokumentationRepository.archivMitBelegen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:55",
+   "uhr": "2026-12-06T18:51",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1377)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1475)",
    "tor": "dokumentationRepository.archivMitBelegen",
-   "torOrt": "src/modules/dokumentation/repository.js:1377",
+   "torOrt": "src/modules/dokumentation/repository.js:1475",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -5129,11 +4775,11 @@
       "name": "Lieferschein_VT2609-ART-07.pdf",
       "art": "beleg",
       "datum": "2026-12-06",
-      "wer": "Tim Reuter",
+      "wer": "Materialwirtschaft",
       "objekt": "VT2609-B01"
      }
     ],
-    "akteur": "Tim Reuter",
+    "akteur": "Materialwirtschaft",
     "drole": "material"
    },
    "erwartet": {
@@ -5183,21 +4829,21 @@
   {
    "id": "2026-12-06|einsatzleiter|ohne-m2|dokumentationRepository.erstellen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:56",
+   "uhr": "2026-12-06T18:52",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1189",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "monat",
     "datum": "2026-11-04",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf"
+    "akteur": "Einsatzleitung"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -5246,18 +4892,18 @@
   {
    "id": "2026-12-06|master|ohne-m2|dokumentationRepository.monatArchivieren#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:57",
+   "uhr": "2026-12-06T18:53",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1158)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1249)",
    "tor": "dokumentationRepository.monatArchivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1158",
+   "torOrt": "src/modules/dokumentation/repository.js:1249",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Wilfrid Nya",
+    "akteur": "Inhaber",
     "drole": "master"
    },
    "erwartet": {
@@ -5307,15 +4953,15 @@
   {
    "id": "2026-12-06|teamleiter|ohne-m2|dokumentationRepository.postfachArchiv#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:58",
+   "uhr": "2026-12-06T18:54",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1428)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1526)",
    "tor": "dokumentationRepository.postfachArchiv",
-   "torOrt": "src/modules/dokumentation/repository.js:1428",
+   "torOrt": "src/modules/dokumentation/repository.js:1526",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -5325,11 +4971,11 @@
       "datei": "LN_VT2609-B01_KW49.pdf",
       "art": "ln",
       "datum": "2026-12-06",
-      "wer": "Marco Lenz",
+      "wer": "Teamleitung",
       "notiz": ""
      }
     ],
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "drole": "teamleiter"
    },
    "erwartet": {
@@ -5379,21 +5025,21 @@
   {
    "id": "2026-12-06|gf|ohne-m2|dokumentationRepository.regelnSpeichern#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T18:59",
+   "uhr": "2026-12-06T18:55",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:942",
+   "torOrt": "src/modules/dokumentation/repository.js:960",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
     },
     "drole": "chefin",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -5450,15 +5096,15 @@
   {
    "id": "2026-12-06|kraftstoff|ohne-m2|dokumentationRepository.senden#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:00",
+   "uhr": "2026-12-06T18:56",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1255)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1255",
+   "torOrt": "src/modules/dokumentation/repository.js:1353",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -5474,9 +5120,9 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Hakan Öz",
+    "akteur": "Kraftstoff",
     "drole": "kraftstoff",
-    "clientRequestId": "doku-send-2026-11-kraftstoff-01"
+    "clientRequestId": "doku-send-2026-11-kraftstoff-m2"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -5500,7 +5146,7 @@
      "grund": "M2",
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "ok",
-     "erwartung": "M2 : senden une pièce du mois de novembre, rejoué après la clôture du 03.12, part encore, aucune date ni montant propre au mois n'est relu ici"
+     "erwartung": "M2 : senden une pièce du mois de novembre, rejoué après la clôture du 03.12, part encore, aucune date ni montant propre au mois n'est relu ici, 05.11.2026 : l’essai est un ENVOI NEUF (sa propre clef d’appelant) : sous la clef du passage, la porte reconnaissait l’envoi déjà fait (schon:true) et n’écrivait rien, le banc ne voyait aucune écriture à juger"
     }
    ],
    "deckt": [
@@ -5513,7 +5159,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de dokumentationRepository.senden : M2 : senden une pièce du mois de novembre, rejoué après la clôture du 03.12, part encore, aucune date ni montant propre au mois n'est relu ici",
+   "text": "CLOSED MONTH (M2) de dokumentationRepository.senden : M2 : senden une pièce du mois de novembre, rejoué après la clôture du 03.12, part encore, aucune date ni montant propre au mois n'est relu ici, 05.11.2026 : l’essai est un ENVOI NEUF (sa propre clef d’appelant) : sous la clef du passage, la porte reconnaissait l’envoi déjà fait (schon:true) et n’écrivait rien, le banc ne voyait aucune écriture à juger",
    "rezept": {
     "schirm": "dokumentation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
@@ -5523,92 +5169,17 @@
    ]
   },
   {
-   "id": "2026-12-06|teamleiter|ohne-m2|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:01",
-   "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:899)",
-   "tor": "nichtkonformitaetenRepository.schliessen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:899",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
-    "von": null,
-    "drole": "teamleiter",
-    "akteur": "Marco Lenz",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "CLOSED MONTH"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "CLOSED MONTH",
-     "stand": "ohne",
-     "grund": "M2",
-     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
-     "ergebnis": "ok",
-     "erwartung": "M2 : schliessen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.schliessen|CLOSED MONTH",
-    "tor:nichtkonformitaetenRepository.schliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.schliessen : M2 : schliessen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-   ]
-  },
-  {
    "id": "2026-12-06|qm|ohne-m2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:02",
+   "uhr": "2026-12-06T18:57",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:743)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:849)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:743",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:849",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,
@@ -5668,7 +5239,7 @@
     "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
@@ -5677,7 +5248,7 @@
   {
    "id": "2026-12-06|qm|ohne-m2|qmFreigabeRepository.freigabeErteilen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:03",
+   "uhr": "2026-12-06T18:58",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5689,7 +5260,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -5748,9 +5318,84 @@
    ]
   },
   {
+   "id": "2026-12-06|teamleiter|ohne-m2|nichtkonformitaetenRepository.schliessen#kontrolle",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T18:59",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:1013)",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:1013",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
+    "von": null,
+    "drole": "teamleiter",
+    "akteur": "Teamleitung",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : schliessen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.schliessen|CLOSED MONTH",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.schliessen : M2 : schliessen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:515 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
+   ]
+  },
+  {
    "id": "2026-12-06|qm|ohne-m2|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:04",
+   "uhr": "2026-12-06T19:00",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5762,7 +5407,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -5820,21 +5464,21 @@
   {
    "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:05",
+   "uhr": "2026-12-06T19:01",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:917)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:1042)",
    "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:917",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:1042",
    "eingabe": {
     "id": "NK-20261202-0001",
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
     "von": null,
     "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "akteur": "Teamleitung",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -5885,7 +5529,7 @@
      "porte": "nichtkonformitaetenRepository.wiedereroeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1130",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5893,7 +5537,7 @@
      "porte": "nichtkonformitaetenRepository.wiedereroeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:953",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1078",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5908,27 +5552,27 @@
      "porte": "nichtkonformitaetenRepository.wiedereroeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:948",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1073",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer wiedereroeffnen sur un dossier déjà rouvert est refusé (le même « unbekannt ») avant toute écriture",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:920"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:933"
     },
     {
      "porte": "nichtkonformitaetenRepository.wiedereroeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:970",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1095",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_wiedereroeffnet",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:936"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:949"
     },
     {
      "porte": "nichtkonformitaetenRepository.wiedereroeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:971",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1096",
      "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
      "ergebnis": "ok"
     },
@@ -5957,13 +5601,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : la réouverture motivée d'un dossier fermé, une clôture n'est pas une porte à sens unique (nichtkonformitaetenRepository.wiedereroeffnen), passage du geste",
+   "text": "Teamleitung : la réouverture motivée d'un dossier fermé, une clôture n'est pas une porte à sens unique (nichtkonformitaetenRepository.wiedereroeffnen), passage du geste",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
@@ -5977,7 +5621,7 @@
   {
    "id": "2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:06",
+   "uhr": "2026-12-06T19:02",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -5989,7 +5633,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -6050,7 +5693,7 @@
   {
    "id": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:07",
+   "uhr": "2026-12-06T19:03",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -6062,7 +5705,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "qm",
     "basis": {
      "art": "rest",
@@ -6227,7 +5869,7 @@
   {
    "id": "2026-12-06|statistiker|falscher-akteur|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:08",
+   "uhr": "2026-12-06T19:04",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -6239,7 +5881,6 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
-    "von": "Qualitätsmanagement VT2609",
     "drole": "statistiker",
     "basis": {
      "art": "rest",
@@ -6290,7 +5931,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente qmFreigabeRepository.freigabeZurueckziehen : refus, l'action est visible et refusée",
+   "text": "Statistik (sans le droit) tente qmFreigabeRepository.freigabeZurueckziehen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -6312,7 +5953,7 @@
   {
    "id": "2026-12-06|gf|veraltet|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:09",
+   "uhr": "2026-12-06T19:05",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -6324,7 +5965,7 @@
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "second onglet, même retrait",
-    "von": "Bettina Rau",
+    "von": "Geschäftsführung",
     "drole": "chefin",
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -6336,7 +5977,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:qm_freigaben",
-      "quelle": "src/supabase.js:314",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"
      },
      {
@@ -6371,8 +6012,8 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1538",
+      "quelle": "src/supabase.js:386",
+      "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:qm_freigaben",
       "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"
      },
@@ -6389,7 +6030,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Geschäftsführung, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "plan",
     "anker": [
@@ -6404,15 +6045,15 @@
   {
    "id": "2026-12-06|einsatzleiter|ohne-r2|dokumentationRepository.archivieren#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:10",
+   "uhr": "2026-12-06T19:06",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1085)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.archivieren",
-   "torOrt": "src/modules/dokumentation/repository.js:1085",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -6427,7 +6068,7 @@
     },
     "fokus": "",
     "variante": "kunde",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "drole": "einsatzleiter",
     "stand": "vorlaeufig",
     "basis": {
@@ -6491,21 +6132,21 @@
   {
    "id": "2026-12-06|einsatzleiter|ohne-r2|dokumentationRepository.erstellen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:11",
+   "uhr": "2026-12-06T19:07",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1189)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.erstellen",
-   "torOrt": "src/modules/dokumentation/repository.js:1189",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
     "datum": "2026-12-06",
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "akteur": "Einsatzleitung",
     "variante": "kunde"
    },
    "erwartet": {
@@ -6560,21 +6201,21 @@
   {
    "id": "2026-12-06|gf|ohne-r2|dokumentationRepository.regelnSpeichern#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:12",
+   "uhr": "2026-12-06T19:08",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:942)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:960)",
    "tor": "dokumentationRepository.regelnSpeichern",
-   "torOrt": "src/modules/dokumentation/repository.js:942",
+   "torOrt": "src/modules/dokumentation/repository.js:960",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
     },
     "drole": "chefin",
-    "akteur": "Bettina Rau",
+    "akteur": "Geschäftsführung",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -6636,15 +6277,15 @@
   {
    "id": "2026-12-06|kraftstoff|ohne-r2|dokumentationRepository.senden#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:13",
+   "uhr": "2026-12-06T19:09",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1255)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1353)",
    "tor": "dokumentationRepository.senden",
-   "torOrt": "src/modules/dokumentation/repository.js:1255",
+   "torOrt": "src/modules/dokumentation/repository.js:1353",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -6660,7 +6301,7 @@
      "type": "application/pdf",
      "data": "data:application/pdf;base64,JVBERi0x..."
     },
-    "akteur": "Hakan Öz",
+    "akteur": "Kraftstoff",
     "drole": "kraftstoff",
     "clientRequestId": "doku-send-2026-11-kraftstoff-01"
    },
@@ -6714,101 +6355,17 @@
    }
   },
   {
-   "id": "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:14",
-   "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:899)",
-   "tor": "nichtkonformitaetenRepository.schliessen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:899",
-   "eingabe": {
-    "id": "NK-20261202-0001",
-    "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
-    "von": null,
-    "drole": "teamleiter",
-    "akteur": "Marco Lenz",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Dieses Dossier ist bereits geschlossen.",
-    "quelle": "src/lib/audit/nichtkonformitaeten.js:113"
-   },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen",
-     "ort": "Abweichungen & Maßnahmen"
-    }
-   ],
-   "kontrollen": [
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "nichtkonformitaetenRepository.schliessen",
-     "kontrolle": "RÜCKWEG",
-     "stand": "ohne",
-     "grund": "R2",
-     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
-     "ergebnis": "refus",
-     "motif": "Dieses Dossier ist bereits geschlossen.",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:113",
-     "erwartung": "R2 ne colle pas : une fois fermé, schliessen refuse tout second appel (schon_geschlossen), le seul vrai retour est wiedereroeffnen, une porte SÉPARÉE"
-    }
-   ],
-   "deckt": [
-    "kontrolle:nichtkonformitaetenRepository.schliessen|RÜCKWEG",
-    "tor:nichtkonformitaetenRepository.schliessen"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.schliessen : R2 ne colle pas : une fois fermé, schliessen refuse tout second appel (schon_geschlossen), le seul vrai retour est wiedereroeffnen, une porte SÉPARÉE",
-   "rezept": {
-    "schirm": "abweichungen",
-    "anker": [
-     "nk.geste.schliessen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
-   },
-   "nach": [
-    "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "nichtkonformitaetenRepository.schliessen"
-    }
-   }
-  },
-  {
    "id": "2026-12-06|qm|ohne-r2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
    "tag": "2026-12-06",
-   "uhr": "2026-12-06T19:15",
+   "uhr": "2026-12-06T19:10",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:743)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:849)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:743",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:849",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,
@@ -6868,7 +6425,7 @@
     "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:472 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
@@ -6876,6 +6433,90 @@
    "kontrollParameter": {
     "RÜCKWEG": {
      "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen"
+    }
+   }
+  },
+  {
+   "id": "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T19:11",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:1013)",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:1013",
+   "eingabe": {
+    "id": "NK-20261202-0001",
+    "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
+    "von": null,
+    "drole": "teamleiter",
+    "akteur": "Teamleitung",
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Dieses Dossier ist bereits geschlossen.",
+    "quelle": "src/lib/audit/nichtkonformitaeten.js:118"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "abweichungen",
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nichtkonformitaetenRepository.schliessen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "refus",
+     "motif": "Dieses Dossier ist bereits geschlossen.",
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:118",
+     "erwartung": "R2 ne colle pas : une fois fermé, schliessen refuse tout second appel (schon_geschlossen), le seul vrai retour est wiedereroeffnen, une porte SÉPARÉE"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nichtkonformitaetenRepository.schliessen|RÜCKWEG",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.schliessen : R2 ne colle pas : une fois fermé, schliessen refuse tout second appel (schon_geschlossen), le seul vrai retour est wiedereroeffnen, une porte SÉPARÉE",
+   "rezept": {
+    "schirm": "abweichungen",
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:515 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+   },
+   "nach": [
+    "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.schliessen"
     }
    }
   }

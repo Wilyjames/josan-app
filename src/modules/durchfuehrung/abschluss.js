@@ -13,6 +13,7 @@ import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund, pure.
 import { karteOder } from "../zeitbefund/leser.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -110,7 +111,7 @@ export const KORREKTUR_WORT = { normal: "Korrektur", spaet: "Späte Korrektur",
  *    erlaubteRollen? }
  */
 export function korrekturPruefen({ rolle = "", grund = "", schichtDatum = "",
-  monatsabschlussBis = "", betrifftGeld = true,
+  monatsabschlussBis = "", betrifftGeld = true, objekt = "Schicht",   // P055-F3 : ce qu’on corrige (« Schicht », « Antrag » …) — le refus le nomme
   // ============================================================
   //  13.08 · DÉFAUT n°120 — UNE LISTE DE RÔLES ÉCRITE DANS UN VOCABULAIRE
   //  QUE L'APP NE PARLE PAS (S-110).
@@ -131,8 +132,8 @@ export function korrekturPruefen({ rolle = "", grund = "", schichtDatum = "",
   // ============================================================
   erlaubteRollen = ["einsatzleiter", "master", "chefin", "teamleiter"] } = {}) {
   const fehler = [];
-  if (!erlaubteRollen.includes(clean(rolle).toLowerCase()))
-    fehler.push("dieses Profil darf eine abgeschlossene Schicht nicht ändern");
+  if (!rechtOderStandard("sonder.schicht_nachbearbeiten", clean(rolle).toLowerCase(), erlaubteRollen))   // W4 · 27.10.2026 : `sonder.schicht_nachbearbeiten`
+    fehler.push(objekt === "Schicht" ? "dieses Profil darf eine abgeschlossene Schicht nicht ändern" : "dieses Profil darf in einem abgeschlossenen Monat nichts ändern (Einsatzleitung, Geschäftsführung oder Monat wieder öffnen)");   // P055-F3 : un Antrag n’est pas une Schicht
   if (!clean(grund))
     fehler.push("Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar");
 
@@ -209,7 +210,7 @@ export function abschlussUebersicht(schichten = []) {
 //  point qui revenait toujours était un défaut de l'application elle-même.
 // ============================================================
 // ------------------------------------------------------------
-//  02.09.2026 — décision de Wilfrid, les 245 : `zeitenErfasst` lit
+//  02.09.2026 — décision de Proprietaire, les 245 : `zeitenErfasst` lit
 //  désormais les IST-Zeiten, plus les heures du PLAN.
 //
 //  ANCIENNE RÈGLE, REMPLACÉE (celle qui vivait ici, l.198) :
@@ -270,9 +271,9 @@ export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten =
     const g = je.get(k);
     g.personen += 1;
     const rec = karte.istFuer(z);
-    if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.mitZeit += 1;
+    if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.mitZeit += 1; if (z.status !== "nicht_durchgefuehrt") { g.dehors = (g.dehors || 0) + 1; if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.dehorsMitZeit = (g.dehorsMitZeit || 0) + 1; }   // FAUTE-A2-partiels-05 (13.11) : Q27 réclame le réel de « la personne qui était dehors » — un « nicht durchgeführt » n'y était pas ; exiger son Ist-Zeit gardait l'Ampel rouge pour toujours, ou forçait des heures fausses (abwesend_mit_zeit)
   }
-  return [...je.entries()].map(([k, { z0, personen, mitZeit }]) => {
+  return [...je.entries()].map(([k, { z0, personen, mitZeit, dehors = 0, dehorsMitZeit = 0 }]) => {
     const st = String(statusVon(z0.block, z0.tag) || "").trim();
     // 03.09.2026 (rejeu des « sains ») — Q27 : à partir de la bascule, le réel
     // se réclame de CHAQUE personne constatée, pas d'une seule. Avant elle,
@@ -283,7 +284,7 @@ export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten =
       durchgefuehrt: (offen.get(k) || 0) === 0,
       statusGesetzt: !!st,
       teamErfasst: personen > 0,
-      zeitenErfasst: pflicht ? (personen > 0 && mitZeit === personen) : mitZeit > 0,
+      zeitenErfasst: pflicht ? (personen > 0 && dehorsMitZeit === dehors) : mitZeit > 0,   // FAUTE-A2-partiels-05 : avant la bascule, mot pour mot
       // LN et matériel ne sont pas connus d'ici : on ne les invente pas.
       lnNoetig: false };
   });

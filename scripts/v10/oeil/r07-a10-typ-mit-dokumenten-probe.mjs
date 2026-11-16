@@ -112,7 +112,7 @@ async function lireStorage(page) {
 async function nettoyer(pourquoi) {
   const trace = { pourquoi, doc_clique: false, typ_clique: false };
   try {
-    trace.navigation = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+    trace.navigation = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
     await stabil(page, { minMs: 400 });
     const maChoisi = await page.evaluate((nomMa) => {
       const sec = [...document.querySelectorAll(".sec")].find((s) => (s.innerText || "").includes("UNTERLAGENKASTEN — JE MITARBEITER"));
@@ -184,7 +184,7 @@ try {
   rapport.session_ok = t0.includes("Mein Konto") && t0.includes("Showroom");
   if (!rapport.session_ok) throw new Error("le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente");
 
-  const okNav1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNav1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNav1) throw new Error("navigation 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 
@@ -275,7 +275,7 @@ try {
   if (apresDepot.docsDuTypeAnzahl !== 1) throw new Error("le document n'a pas ete depose sur le type neuf — sonde interrompue");
 
   // -------- 4) TENTATIVE DE SUPPRESSION DU TYPE — DOIT ETRE REFUSEE --------
-  const okNav2 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNav2 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNav2) throw new Error("re-navigation 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 
@@ -359,7 +359,7 @@ try {
   rapport.etapes.push({ pas: "document_retire", ok: apresRetraitDok.docsDuTypeAnzahl === 0 && apresRetraitDok.typPresent });
 
   // -------- 6) NOUVELLE TENTATIVE DE SUPPRESSION DU TYPE — DOIT REUSSIR --------
-  const okNav3 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNav3 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNav3) throw new Error("re-navigation (2) 'Dokumente & Scheine' a echoue");
   await stabil(page, { minMs: 400 });
 

@@ -166,8 +166,10 @@ describe("ACTE 1 · non confirmé — chaque module fait ce qu'il doit", () => {
     expect(baustellenDerWoche(w), "mais le chantier reste facturable").toHaveLength(1);
     expect(tageImZeitraum(w, 0, "2026-08-10", "2026-08-14"),
       "et son jour reste couvert par un LN").toEqual([0]);
+    // 07.11 ln-nur-bestaetigt (recalage nommé, décision Proprietaire B w1zj) : une Schicht non confirmée
+    // n'est plus réclamée au Sakra/MA (« nicht möglich »). La facture, la couverture LN et le projet ne bougent pas.
     expect(lnRelevant(weekEinsaetze(w)[0]),
-      "son justificatif est toujours réclamé").toBe(true);
+      "son justificatif n'est plus réclamé tant qu'elle n'est pas confirmée").toBe(false);
     expect(projektIst({ weeks: [w], projekt: PROJEKT }).schichten,
       "et le projet compte la prestation livrée").toBe(1);
     expect(projektIst({ weeks: [w], projekt: PROJEKT }).gesamtStunden,
@@ -207,7 +209,7 @@ describe("ACTE 2 · la Schicht change après coup — la confirmation doit se re
     return { conf2, apres, eApres: weekEinsaetze(apres)[0] };
   };
 
-  it("l'HORAIRE change : la confirmation TIENT (ordre de Wilfrid du 22.10, 15 h 12)", () => {
+  it("l'HORAIRE change : la confirmation TIENT (ordre de Proprietaire du 22.10, 15 h 12)", () => {
     // Avant le 22.10 : « on ne fait pas travailler quelqu'un 2 h plus tôt
     // sans lui redemander » — geändert. L'ordre (famille clause 553, volet 5
     // Istzeiten) renverse : l'Uhrzeit ne périme plus une Bestätigung ; le

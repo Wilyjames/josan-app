@@ -14,8 +14,8 @@
 // lecture a pu tomber en silence — le garde du verrou ne vaut que là.
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
-import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
+import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { sperrSicher, sperreUnbekanntMelden, sperreUnbekanntFehler, sperreFailClosedAn } from "../../lib/sperrLesung.js"; import { schalterAn as p30SchalterAn } from "../../data/backendFlag.js";   /* parts P1 P27/P30 (LE-a, écrites par LM) */ import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionDatiertAn, konditionDatieren, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js"; import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; import { gleicherName } from "../../lib/format.js";   // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js ·// 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
 // dans le même journal que le chantier et par le même compteur, à un canal
@@ -24,8 +24,8 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026 — reprendre une validation d'heures de bureau, c'est retirer à un
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
-import { netMinutes, grundlohnAm } from "../../lib/lohn.js";
-import { isoDay } from "../../lib/dates.js";
+import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { algoOktAn } from "../../lib/lohnSchalter1114.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { zeitKategorie } from "../../lib/funktionen.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
+import { BUERO_AUSGLEICH_LOHNART, BUERO_AUSGLEICH_BEZEICHNUNG } from "../../lib/lohnarten.js"; import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze, bueroKeineStundenText, bueroBeginnGleichEnde, bueroUeberlappungGrenze } from "./bueroPlausi.js"; import { lohnEntscheidAn, LOHN_ENTSCHEIDE_SCHALTER } from "../../lib/lohnEntscheide1111.js"; import { bueroAussendienstDazu, bueroAussendienstDatev } from "./bueroAussendienst.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag · 09.11.2026 LN-OPTIMIERUNG ⑦b : VMA Außendienst Büro
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
@@ -39,10 +39,10 @@ import { abschlussMeldungText } from "../abschluss/repository.js";
 // même fichier ; le bureau lui pose la question avec SON canal.
 import { lohnExportRepository, glockenDateien } from "../dateien/lohnexport.js";
 // 04.09.2026 — le verrou de la Freigabe par salarié : voir `eintragen`.
-import { lohnRepository } from "./repository.js";
+import { lohnRepository, FREIGEGEBEN, freigabeSchluessel } from "./repository.js";
 // Q14 — « Le verrou du Büro se pose sans aucun contrôle de droit »
 // (02.09.2026, agents). Le verrou du Büro fige la MÊME matière que le verrou
-// du mois : la paie d'un mois. Wilfrid a tranché — mêmes droits que la
+// du mois : la paie d'un mois. Proprietaire a tranché — mêmes droits que la
 // fermeture du mois de paie : Geschäftsführung, Lohnbuchhaltung, Administrator.
 // C'est exactement le domaine « abschluss » de lib/roles.js.
 import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
@@ -116,7 +116,7 @@ const monatFehler = (monat) => {
   return null;
 };
 
-// Q14 (02.09.2026, agents) : règle retenue par Wilfrid — mêmes droits que la
+// Q14 (02.09.2026, agents) : règle retenue par Proprietaire — mêmes droits que la
 // clôture du mois de paie. La rolle reste FACULTATIVE (comme au verrou du
 // mois, audit G17) : seul un appelant qui la fournit se fait juger.
 //
@@ -128,7 +128,7 @@ const monatFehler = (monat) => {
 // figeait la paie du bureau de l'autre. Il lit désormais la même surcharge, et
 // son refus NOMME la liste effective au lieu de réciter trois noms en dur —
 // un refus qui ment sur les profils autorisés envoie chercher le mauvais.
-// 03.09.2026 — WILFRID TRANCHE (Q26) : la garde ferme aux DEUX verrous d un
+// 03.09.2026 — PROPRIETAIRE TRANCHE (Q26) : la garde ferme aux DEUX verrous d un
 // coup. Le mois du bureau fige la meme matiere que celui du chantier ; un
 // appelant sans profil ne le fige plus.
 const rolleFehler = (rolle, schreibRechte) => (!rolle
@@ -171,14 +171,14 @@ const laufenderMonat = () => {
 const monatGeschlossen = (rec) => !!rec && rec.status !== "offen";
 
 const wennOffen = async (monat) => {
-  const ab = await sGet(BUERO_ABSCHLUSS_KEY, {});
+  const ab = await sGet(BUERO_ABSCHLUSS_KEY, {}); const sicher = !sperreFailClosedAn() || sperrSicher(BUERO_ABSCHLUSS_KEY, { streng: true });   // part P1 P27 (lohn:sperre_failclosed, AUS) : une lecture pas sûre n'ouvre pas, même hors ligne ; AUS = sicher, la ligne d'avant
   const rec = ab && ab[monat];
-  if (monatGeschlossen(rec)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`);
+  if (monatGeschlossen(rec)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`); if (!sicher) { sperreUnbekanntMelden(BUERO_ABSCHLUSS_KEY, monat); throw sperreUnbekanntFehler(tt("Büro-Monat"), monat); }   // part P1 P27
 };
 
 const _roh = {
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UNE PIÈCE QUI PORTE DE L'ARGENT VA À LA
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UNE PIÈCE QUI PORTE DE L'ARGENT VA À LA
   //  CORBEILLE, JAMAIS AU NÉANT (audit ENTSCHEIDUNGEN, ligne 88).
   //
   //  `loeschen` faisait `alt.filter((x) => x.id !== id)` : la ligne — sa date,
@@ -216,8 +216,8 @@ const _roh = {
   /** Saisie du Lohn-Managers. Heures : soit von/bis (net, avec Pausenregel),
    *  soit un nombre d'heures direct. */
   /** @rueckweg loeschen — une heure de bureau saisie se retire (corbeille). */
-  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null }) {
-    if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
+  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null, sammel = null }) {   // part P1 P30 : `sammel` (Monat übernehmen en un envoi)
+    if (Array.isArray(sammel) && bueroSammelAn()) return eintragenVieleRoh(sammel, { akteur }); if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht."); if (!bueroEchtesDatum(datum)) throw new Error(tt("Datum ungültig"));   // L05 (M1.ba-03b) : un jour du CALENDRIER — « 2026-02-31 » n'existe pas   // c-lohn1 : même garde que `bearbeiten` (S161-7) — une date illisible sortait de tous les mois et de tous les verrous
     // Wortlaut 227 : une source qu'on ne connaît pas ne s'invente pas, et une
     // source qu'on ne reconnaît pas ne se range pas non plus en douce.
     if (quelle != null && !BUERO_QUELLEN.includes(quelle))
@@ -230,11 +230,11 @@ const _roh = {
     // question est posée à l'UNIQUE autorité (`freigabeSperre`), pas rejouée ici.
     const sperre = await lohnRepository.freigabeSperre({
       monat: String(datum).slice(0, 7), mitarbeiterId: maId });
-    if (sperre) throw new Error(sperre);
+    if (sperre) throw new Error(sperre); if (lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.beginnEnde) && bueroBeginnGleichEnde({ von, bis })) throw new Error(bueroKeineStundenText({ von, bis }));   // 11.11.2026 · ENTSCHEID (G), Schalter lohn:entscheide_1111_beginn_ende (AUS = wie heute) : Beginn = Ende wird ABGELEHNT — auch mit getippter Stundenzahl (bueroPlausi.js)
     const net = stunden != null && stunden !== ""
       ? Math.max(0, +stunden || 0)
-      : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
-    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
+      : Math.round((netMinutes(von, bis, algoOktAn() ? (datum || null) : undefined) / 60) * 100) / 100;   // P1 P21 (lohn:algo_okt_1114, AUS) : MIT dem Tag — die Pausenregel des Tages ; AUS = ohne Tag wie bisher
+    if (!(net > 0)) throw new Error(bueroKeineStundenText({ von, bis, stunden })); bueroStundenGrenze(net);   // 11.11 : 07:00–07:00 nennt seine Ursache (bueroPlausi.js) · W1-d (16-H1) : über 12 h bucht die Porte nicht (bueroPlausi.js)
     const ein = { id: rid(), maId, datum, von, bis, stunden: net, notiz, akteur: akteur || "Lohnbüro", ts: new Date().toISOString() };
     // Le champ n'entre que s'il a été DIT : une écriture sans source garde la
     // forme exacte qu'elle avait hier, et le magasin ne porte pas un « on ne
@@ -247,7 +247,7 @@ const _roh = {
     // POUR DE BON à la première saisie suivante — sans toast, sans ligne de
     // Verlauf. `alle()` porte la corbeille, `eintragen` n'a qu'à AJOUTER.
     const alt = await _roh.alle();
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UNE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UNE
     // MATINEE SAISIE DEUX FOIS N'EST PAS DEUX JOURNEES PAYABLES. Cette porte
     // etait la seule des treize SANS AUCUNE GARDE : elle frappait `id: rid()` a
     // chaque appel et ne relisait rien — ni clef d'appelant (sa signature n'en
@@ -309,7 +309,7 @@ const _roh = {
       });
       if (gleicherInhalt) return gleicherInhalt;
     }
-    await sSet(BUERO_KEY, [...alt, ein]);
+    bueroUeberlappungGrenze(alt, ein); await sSet(BUERO_KEY, [...alt, ein]);   // P1 P23 (W1D.1, lohn:buero_ueberlappung_server AUS) : keine Überschneidung am selben Tag (Server : P08)
     await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: ein.akteur,
       ref: `${maId}|${datum}`, details: { stunden: net, notiz } });
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
@@ -327,7 +327,7 @@ const _roh = {
     if (weg.geloescht) return false;
     if (rolle !== null && !darfSchreiben("buero", rolle, schreibRechte))
       throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
-    await wennOffen(String(weg.datum).slice(0, 7));
+    await wennOffen(String(weg.datum).slice(0, 7)); if (weg.geprueft) await freigabeTuer(weg);   // c-lohn1 : jeter des heures VALIDÉES bouge le chiffre libéré
     // 23.09.2026 (Gate Sweep ⑤) — LE MOTIF PROMIS ÉTAIT FACULTATIF. L'en-tête
     // de cette porte l'écrit (« Le motif est exigé »), l'écran le demande
     // (BueroTab, `eingabe … pflicht`) — et la porte acceptait un appel sans
@@ -339,7 +339,7 @@ const _roh = {
     const jetzt = new Date().toISOString();
     const neu = { ...weg, geloescht: true, deletedAt: jetzt,
       geloeschtVon: akteur || "Lohnbüro", loeschGrund: String(grund || "").trim() || null };
-    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x))); if (weg.quelle === "ausnahme") await import("./bueroUrlaubHalbtag.js").then((m) => m.halbtagZurueck({ maId: weg.maId, datum: weg.datum, akteur: neu.geloeschtVon, grund: neu.loeschGrund }));   // fix congés ② (verwaltung:urlaub_saisie_fest, EIN) : la demi-journée d'Urlaub de ce jour revient au compte (0,5) ; AUS = rien
     await logEreignis({ domaene: "lohn", aktion: "buero_geloescht", akteur: neu.geloeschtVon,
       ref: `${weg.maId}|${weg.datum}`, vorher: weg.geprueft ? "geprueft" : "offen",
       nachher: "geloescht", grund: neu.loeschGrund || undefined,
@@ -357,10 +357,10 @@ const _roh = {
     const e = alt.find((x) => x.id === id);
     if (!e) throw new Error("Eintrag nicht gefunden");
     if (!e.geloescht) throw new Error(tt("Dieser Eintrag ist nicht im Papierkorb"));
-    await wennOffen(String(e.datum).slice(0, 7));
+    await wennOffen(String(e.datum).slice(0, 7)); if (e.geprueft) await freigabeTuer(e);   // c-lohn1 : la ligne revient AVEC son haken — ses heures rentrent dans le chiffre libéré
     const neu = { ...e, geloescht: false, deletedAt: null,
       wiederhergestelltVon: akteur || "Lohnbüro", wiederhergestelltAm: new Date().toISOString() };
-    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    bueroUeberlappungGrenze(alt, neu); await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));   // P1 P23 : auch das Zurückholen
     await logEreignis({ domaene: "lohn", aktion: "buero_wiederhergestellt",
       akteur: neu.wiederhergestelltVon, ref: `${e.maId}|${e.datum}`,
       vorher: "geloescht", nachher: e.geprueft ? "geprueft" : "offen",
@@ -370,7 +370,7 @@ const _roh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UNE HEURE DE BUREAU SE CORRIGE
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UNE HEURE DE BUREAU SE CORRIGE
   //  (audit ENTSCHEIDUNGEN, ligne 87 : « champ non corrigeable »).
   //
   //  Le Bloc 15 promet au Lohn-Manager de « SAISIR, CORRIGER et VALIDER »
@@ -407,7 +407,7 @@ const _roh = {
     // ignore. Les deux gardes répondaient donc OUI, la ligne était écrite…
     // et plus aucun mois ne la trouvait : ses heures disparaître de la paie
     // sans un mot. Une date se nomme comme la maison la nomme.
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(neuDatum))
+    if (!bueroEchtesDatum(neuDatum))   // L05 (M1.ba-03b) : « 2026-13-05 » passait la forme et sortait la ligne de tous les mois
       throw new Error(tt("Datum ungültig"));
     await wennOffen(String(e.datum).slice(0, 7));
     if (String(neuDatum).slice(0, 7) !== String(e.datum).slice(0, 7))
@@ -420,13 +420,13 @@ const _roh = {
       if (sperre) throw new Error(sperre);
     }
     const neuVon = von != null ? von : e.von;
-    const neuBis = bis != null ? bis : e.bis;
-    const net = stunden != null && stunden !== ""
+    const neuBis = bis != null ? bis : e.bis; if (lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.beginnEnde) && bueroBeginnGleichEnde({ von: neuVon, bis: neuBis })) throw new Error(bueroKeineStundenText({ von: neuVon, bis: neuBis }));   // 11.11.2026 · ENTSCHEID (G), Schalter AUS = wie heute : keine Korrektur hinterlässt Beginn = Ende
+    const uhr = (x) => String(x || ""), uhrGeaendert = !!(uhr(neuVon) && uhr(neuBis)) && ((von != null && uhr(von) !== uhr(e.von)) || (bis != null && uhr(bis) !== uhr(e.bis))), stundenGetippt = stunden != null && stunden !== "" && !((await korrekturUhrAn()) && +stunden === +e.stunden && uhrGeaendert); const net = stundenGetippt   /* P052-1 (interrupteur lohn:buero_korrektur_uhr, AUS) : l'écran préremplit « Std. » avec l'ancien chiffre ; quand seul l'horaire change, ce chiffre recopié ne prime plus — les heures suivent l'horaire ; une Std. TAPÉE (différente de l'ancienne) reste prioritaire */
       ? Math.max(0, +stunden || 0)
       : (von != null || bis != null)
-        ? Math.round((netMinutes(neuVon, neuBis) / 60) * 100) / 100
+        ? Math.round((netMinutes(neuVon, neuBis, algoOktAn() ? (neuDatum || null) : undefined) / 60) * 100) / 100   // P1 P21 (AUS) : der Tag der Korrektur
         : (+e.stunden || 0);
-    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
+    if (!(net > 0)) throw new Error(bueroKeineStundenText({ von: neuVon, bis: neuBis, stunden: stundenGetippt ? stunden : null })); bueroStundenGrenze(net);   // 11.11 : Beginn = Ende genannt · W1-d (16-H1) : dieselbe Grenze bei der Korrektur
     const jetzt = new Date().toISOString();
     const neu = { ...e, datum: neuDatum, von: neuVon, bis: neuBis, stunden: net,
       notiz: notiz != null ? notiz : e.notiz,
@@ -436,7 +436,7 @@ const _roh = {
       korrigiert: { von: akteur || "Lohnbüro", ts: jetzt, grund: String(grund).trim(),
         warStunden: +e.stunden || 0, warDatum: e.datum,
         warGeprueftVon: (e.geprueft && e.geprueft.von) || null } };
-    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    bueroUeberlappungGrenze(alt, neu); await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));   // P1 P23 : auch die Korrektur
     await logEreignis({ domaene: "lohn", aktion: "buero_bearbeitet", akteur: neu.korrigiert.von,
       ref: `${e.maId}|${e.datum}`,
       vorher: `${e.datum} · ${e.stunden} h`, nachher: `${neu.datum} · ${neu.stunden} h`,
@@ -449,7 +449,7 @@ const _roh = {
         an: "ma:" + e.maId, typ: "buero_pruefung", prioritaet: "wichtig",
         id: `buero-bearbeitet:${e.id}:${jetzt}`,
         titel: tt("Büro-Stunden korrigiert"),
-        text: `${e.datum} · ${e.stunden} h → ${neu.datum} · ${net} h — ${neu.korrigiert.grund}`,
+        text: `${e.datum} · ${fh(e.stunden)} h → ${neu.datum} · ${fh(net)} h — ${neu.korrigiert.grund}`,
         // BUGS-947 · R1-4 — `view: "lohn"` N'EXISTE PAS POUR UN SALARIÉ. Cette
         // cloche part à `ma:<id>` : l'application du Mitarbeiter n'a pas de vue
         // Lohn, et le lien ne menait nulle part. Les deux cloches voisines de
@@ -493,7 +493,7 @@ const _roh = {
     await wennOffen(String(e.datum).slice(0, 7));
     const sperre = await lohnRepository.freigabeSperre({
       monat: String(e.datum).slice(0, 7), mitarbeiterId: e.maId });
-    if (sperre) throw new Error(sperre);
+    if (sperre) throw new Error(sperre); const vierAugen = vierAugenFehler(e, akteur); if (vierAugen) throw new Error(vierAugen);   // QCM B6 : quatre yeux obligatoires (après profil, mois clos et Freigabe : leurs refus gardent leur mot)
     const neu = { ...e, geprueft: { von: akteur || "Lohnbüro", ts: new Date().toISOString() } };
     await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await logEreignis({ domaene: "lohn", aktion: "buero_geprueft", akteur: neu.geprueft.von,
@@ -512,7 +512,7 @@ const _roh = {
         an: "ma:" + e.maId, typ: "buero_geprueft", prioritaet: "normal",
         id: `buero-geprueft:${e.id}`,
         titel: tt("Bürostunden geprüft"),
-        text: `${e.datum} · ${e.stunden} h`,
+        text: `${e.datum} · ${fh(e.stunden)} h`,
         ziel: { tab: "stunden" } });
     } catch (err) { console.warn("[buero]", err); }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
@@ -527,12 +527,12 @@ const _roh = {
     // EXPLICITE ce que `liste()` excluait en silence (une ligne jetée ne se
     // valide pas en lot plus qu'à l'unité).
     const alt = await _roh.alle();
-    const wer = akteur || "Lohnbüro";
+    const wer = akteur || "Lohnbüro"; const frei = (await freigabeTuerenAn()) ? await lohnRepository.freigaben() : {}; const libere = (e) => { const f = frei[freigabeSchluessel(monat, e.maId)]; return !!(f && f.status === FREIGEGEBEN); };   // c-lohn1 : l'homme dont la paie est LIBÉRÉE sur ce mois garde ses lignes ouvertes, comme `pruefen` les refuse — UNE lecture des Freigaben pour tout le lot ; interrupteur AUS : `frei` reste vide
     let n = 0;
     // Les heures validées PAR HOMME, pour lui dire ce qui compte désormais.
     const je = {};
     const neu = alt.map((e) => {
-      if (e.geloescht || String(e.datum || "").slice(0, 7) !== monat || e.geprueft) return e;
+      if (e.geloescht || String(e.datum || "").slice(0, 7) !== monat || e.geprueft || vierAugenFehler(e, wer) || libere(e)) return e;   // QCM B6 : ses propres lignes restent ouvertes pour un second
       n++;
       if (e.maId) je[e.maId] = Math.round(((je[e.maId] || 0) + (+e.stunden || 0)) * 100) / 100;
       return { ...e, geprueft: { von: wer, ts: new Date().toISOString() } };
@@ -553,7 +553,7 @@ const _roh = {
             an: "ma:" + maId, typ: "buero_geprueft", prioritaet: "normal",
             id: `buero-monat-geprueft:${monat}:${maId}`,
             titel: `${tt("Büromonat geprüft")} — ${monat}`,
-            text: `${monat} · ${stunden} h`,
+            text: `${monat} · ${fh(stunden)} h`,
             ziel: { tab: "stunden" } });
         } catch (err) { console.warn("[buero]", err); }
       }
@@ -563,7 +563,7 @@ const _roh = {
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : « LES HEURES QUI FONT FOI » SE REPRENNENT.
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : « LES HEURES QUI FONT FOI » SE REPRENNENT.
   //
   //  CE QUI ÉTAIT MESURÉ (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG, ligne 86) :
   //  `pruefen` (plus haut) pose le haken vert, et l'en-tête de ce fichier le
@@ -595,7 +595,7 @@ const _roh = {
     const e = alt.find((x) => x.id === id && !x.geloescht);
     if (!e) throw new Error("Eintrag nicht gefunden");
     if (!e.geprueft) throw new Error(tt("Dieser Eintrag ist nicht geprüft"));
-    await wennOffen(String(e.datum).slice(0, 7));
+    await wennOffen(String(e.datum).slice(0, 7)); await freigabeTuer(e);   // c-lohn1 : reprendre la validation retire des heures du chiffre libéré
     const jetzt = new Date().toISOString();
     const neu = { ...e, geprueft: null,
       gepruefetZurueck: { von: akteur || "Lohnbüro", ts: jetzt, grund: String(grund).trim(),
@@ -612,7 +612,7 @@ const _roh = {
         an: "ma:" + e.maId, typ: "buero_pruefung", prioritaet: "wichtig",
         id: `buero-pruefung-aufgehoben:${e.id}`,
         titel: tt("Entscheidung zurückgenommen") + " — " + tt("Büro-Stunden"),
-        text: `${e.datum} · ${e.stunden} h — ${neu.gepruefetZurueck.grund}`,
+        text: `${e.datum} · ${fh(e.stunden)} h — ${neu.gepruefetZurueck.grund}`,
         ziel: { tab: "stunden" } });   // R1-4 : même correction, mêmes heures
     } catch (err) { console.warn("[buero]", err); }
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
@@ -645,18 +645,20 @@ const _roh = {
   // @rueckweg konditionEntfernen — 24.09.2026 (VT2609, BE|lohn|
   // lohn-buero-konditionen) : la clé posée ici ne restait pour toujours
   // que faute d'une porte pour la retirer (Gate Sweep, RÜCKWEG).
-  async konditionSetzen(maId, patch, akteur, monat = null) {
+  async konditionSetzen(maId, patch, akteur, monat = null, { nebenweg = false } = {}) {
     if (!maId) throw new Error("Mitarbeiter ist Pflicht");
     const m = String(monat || "").trim() || laufenderMonat();
     await wennOffen(m);
     const alt = await _roh.konfigListe();
     const vorher = alt[maId] || null;
-    const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() };
+    const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() }; if (konditionDatiertAn()) konditionDatieren(vorher, neu, m);   // L04 (AN) : la condition prend effet au mois `m`, la précédente reste pour les mois d'avant
     await sSet(BUERO_KONFIG_KEY, { ...alt, [maId]: neu });
-    await logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
+    const journal = () => logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
       ref: maId, vorher: vorher ? JSON.stringify({ modus: vorher.modus, fixgehalt: vorher.fixgehalt }) : null,
       nachher: JSON.stringify({ modus: neu.modus, fixgehalt: neu.fixgehalt }),
       details: { stundenTag: neu.stundenTag, stundenWoche: neu.stundenWoche, stundenMonat: neu.stundenMonat } });
+    // K3-FIX-BUERO (d) : im Büro-Personal-Pfad ist das Journal ein Nebenweg (abgeschickt, nicht abgewartet) ; sonst wie bisher.
+    if (nebenweg) { try { Promise.resolve(journal()).catch((e) => console.warn("[büro-nebenweg]", e)); } catch (e) { console.warn("[büro-nebenweg]", e); } } else await journal();
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return neu;
   },
@@ -746,7 +748,7 @@ const _roh = {
     if (!DEMO && istTeamModus()
       && !eintraege.some((e) => String(e.datum || "").slice(0, 7) === monat)) {
       throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("hat keine Einträge — nichts zu schließen.")}`);
-    }
+    } const offenBeimAbschluss = bueroOffeneEintraege(eintraege, monat).length;   // r35 W3 : ce qui reste non jugé s'écrit au verrou (voir bueroOffeneEintraege, fin du fichier)
     // 03.09.2026 (K-1675) : LE VERROU FIGE UNE VALEUR, PAS UN DRAPEAU. La
     // photo se prend ICI, au moment de fermer, avec le calcul FOI du bureau
     // (`bueroLohnMonat` — heures validées, Fixgehalt le cas échéant). Elle est
@@ -756,8 +758,8 @@ const _roh = {
       await sGet(LOHNSAETZE_KEY, null)) || {};
     // La liste lue au-dessus sert AUSSI à la photo : une seule lecture, donc
     // aucune fenêtre entre ce qu'on a vérifié et ce qu'on grave.
-    const foto = bueroSchnappschuss(
-      bueroLohnMonat(eintraege, sd, monat, await _roh.konfigListe()), sd, monat);
+    const bk = await _roh.konfigListe(); const foto = bueroSchnappschuss(
+      bueroLohnMonat(eintraege, sd, monat, bk, await bueroKategorienGelesen(eintraege, sd, monat, bk)), sd, monat);   // F0 (R354) : die Photo trägt die bezahlten Abwesenheiten wie der Schirm
     const jetzt = new Date().toISOString();
     const rec = {
       // La clé garde son histoire d'une pose à l'autre : rouvrir n'efface pas
@@ -770,15 +772,15 @@ const _roh = {
       // celle d'un mois qu'on a justement rouvert pour le corriger.
       schnappschuss: foto,
       verlauf: [...((vorher && vorher.verlauf) || []),
-        { aktion: "geschlossen", akteur: akteur || "Lohnbüro", ts: jetzt }],
+        { aktion: "geschlossen", akteur: akteur || "Lohnbüro", ts: jetzt, ...(offenBeimAbschluss ? { offen: offenBeimAbschluss } : {}) }], ...(offenBeimAbschluss ? { offenBeimAbschluss } : {}),
     };
-    await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });
+    if (!offenBeimAbschluss) delete rec.offenBeimAbschluss; await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });   // r35 W3 : une pose propre n'hérite pas du compte d'avant
     // n°158 : la décision part au Verlauf AVEC ce qu'elle fige — un montant
     // gelé sans trace de sa valeur n'est pas vérifiable six mois plus tard.
     await logEreignis({ domaene: "lohn", aktion: "buero_monat_geschlossen", akteur: rec.von, ref: monat,
       nachher: JSON.stringify({ personen: foto.lohn.mitarbeiter, stunden: foto.lohn.stunden, betrag: foto.lohn.betrag }),
       details: { personen: foto.lohn.mitarbeiter, stunden: foto.lohn.stunden,
-        betrag: foto.lohn.betrag, unlesbar: foto.lohn.unlesbar } });
+        betrag: foto.lohn.betrag, unlesbar: foto.lohn.unlesbar, ...(offenBeimAbschluss ? { offen: offenBeimAbschluss } : {}) } });
     // ============================================================
     //  05.09.2026 (16 h) · DÉCISION 29 — LA CLÔTURE DU BUREAU A SA CLOCHE.
     //
@@ -786,7 +788,7 @@ const _roh = {
     //  Büro, chacune avec son compte. Aucune fusion, aucun geste lié. »
     //
     //  MÊME FORME que la cloche du chantier (abschluss/repository.js, décision
-    //  10) — mêmes destinataires nommés par Wilfrid, même texte
+    //  10) — mêmes destinataires nommés par Proprietaire, même texte
     //  (`abschlussMeldungText`), même règle : le compte non lu se TAIT, il ne
     //  dit pas zéro. Et MÊME COMPTEUR, à un canal près : ici les fichiers du
     //  BUREAU, là ceux du chantier.
@@ -810,7 +812,7 @@ const _roh = {
     const personen = (foto && foto.lohn && foto.lohn.mitarbeiter != null)
       ? foto.lohn.mitarbeiter : null;
     const meldung = abschlussMeldungText(dateien, personen);
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of (lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? ["dispo:lohn"] : ["dispo:chefin", "dispo:lohn"])) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin — D1 : sous lohn:glocken_nur_lohn
       try {
         await notificationsRepository.sende({
           an, typ: "buero_monat_geschlossen", prioritaet: "wichtig",
@@ -861,7 +863,7 @@ const _roh = {
     // que la clôture, le motif en texte. L'`id` porte l'instant : chaque
     // levée est un acte distinct et se raconte, même mois, même lecteur. Et la
     // cloche ne retient pas la réouverture — le verrou est déjà levé au-dessus.
-    for (const an of ["dispo:chefin", "dispo:lohn"]) {
+    for (const an of (lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? ["dispo:lohn"] : ["dispo:chefin", "dispo:lohn"])) {   // Wortlaut n°560 ② (07.11) : la paie seule (le master voit tout) ; plus la chefin — D1 : sous lohn:glocken_nur_lohn
       try {
         await notificationsRepository.sende({
           an, typ: "buero_monat_geoeffnet", prioritaet: "wichtig",
@@ -929,10 +931,10 @@ export function bueroMonat(eintraege, sd, monat) {
  *  les écritures VALIDÉES (geprueft). Modus « fix » : le salaire mensuel
  *  FIXE tombe tel quel (les heures restent affichées à titre de suivi) ;
  *  sinon : heures validées × Grundlohn individuel. */
-export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
-  const je = {};
+export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa = null) { konfig = konfigAm(konfig, monat);   // L04 (AN) : la condition du mois   // F0 (R354) : `kategorienJeMa` (maId → Tage, `bueroKategorienJeMa`) — die bezahlten Abwesenheiten im Modus Stundenlohn
+  const je = {}; const aus = bueroNichtAbrechnen(sd, monat);   // EXT-15 (9′, Inhaber 09:33Z) : « nicht über die App abrechnen » — keine Büro-Lohnzeile, keine DATEV-Zeile ; ohne Schalter wie bisher. R353 (b) : gelöscht → ab dem Löschmonat nichts mehr, die Monate davor unverändert
   for (const e of eintraege || []) {
-    if (String(e.datum || "").slice(0, 7) !== monat) continue;
+    if (String(e.datum || "").slice(0, 7) !== monat || aus.has(e.maId)) continue;
     if (!je[e.maId]) je[e.maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
     je[e.maId].erfasst = Math.round((je[e.maId].erfasst + (+e.stunden || 0)) * 100) / 100;
     je[e.maId].eintraege++;
@@ -943,12 +945,12 @@ export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
   }
   // Le salaire mensuel FIXE écrase le calcul horaire — jamais les deux.
   for (const [maId, k] of Object.entries(konfig || {})) {
-    if (!k || k.modus !== "fix" || !(+k.fixgehalt > 0)) continue;
+    if (!k || k.modus !== "fix" || !(+k.fixgehalt > 0) || aus.has(maId)) continue; const anteil = bueroFixAnteil(((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId), monat); if (!(anteil > 0) && !je[maId]) continue;   // F2 (R355, Inhaber) : nach Kalendertagen im Arbeitsverhältnis ; davor / danach 0 € und keine Zeile
     if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
-    je[maId].betrag = Math.round((+k.fixgehalt) * 100) / 100;
-    je[maId].fix = true;
+    je[maId].betrag = Math.round((+k.fixgehalt) * anteil * 100) / 100;
+    je[maId].fix = true; if (lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) je[maId].fixgehalt = +k.fixgehalt;   // m3 (07.11) : la base du retrait des jours non payés
   }
-  return je;
+  return bueroAussendienstDazu(kategorienJeMa ? bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) : je, eintraege, sd, monat, aus);   // 09.11.2026 · LN-OPTIMIERUNG ⑦b : der VMA Außendienst neben dem Bürolohn (nur markierte Tage)
 }
 
 // ============================================================
@@ -1007,12 +1009,12 @@ export function bueroSchnappschuss(lohn, sd, monat) {
   const je = [];
   let stundenSum = 0, betragSum = 0, unlesbar = 0;
   for (const [maId, k] of Object.entries(lohn || {})) {
-    const ma = mas.find((m) => m.id === maId) || null;
+    const ma = mas.find((m) => m && m.id === maId) || null;
     const fix = !!(k && k.fix);
     const stunden = fr2(k && k.stunden) || 0;
     // Heures validées, aucun euro, et pas de Fixgehalt : le taux n'a pas été
     // lu. On fige l'inconnu, pas un zéro (n°240/n°392).
-    const lesbar = fix || !(stunden > 0) || +(k && k.betrag) > 0;
+    const lesbar = fix || !(stunden > 0) || +(k && k.betrag) > 0 || !!+(k && k.ausgleich);   // LN-ABGLEICH : 0 € durch den Büro-Ausgleich ist gelesen, nicht unbekannt
     const betrag = lesbar ? fr2(k && k.betrag) : null;
     if (betrag == null) unlesbar++;
     else betragSum = fr2(betragSum + betrag);
@@ -1024,7 +1026,7 @@ export function bueroSchnappschuss(lohn, sd, monat) {
       stunden,
       betrag,
       brutto: betrag,
-      fix,
+      fix, ...(k && +k.ausgleich ? { ausgleich: fr2(k.ausgleich) } : {}), ...(k && k.abwesenheit && +k.abwesenheit.stunden > 0 ? { abwesenheitStunden: fr2(k.abwesenheit.stunden) } : {}), ...(k && k.vmaAussendienst && +k.vmaAussendienst.betrag > 0 ? { vmaAussendienst: { ...k.vmaAussendienst, betrag: fr2(k.vmaAussendienst.betrag) } } : {}),   // R355 (Ende-zu-Ende) : die bezahlten Abwesenheitsstunden (F0) — DATEV eines geschlossenen Monats = DATEV vor dem Schließen
     });
   }
   je.sort((a, b) => String(a.name || a.maId).localeCompare(String(b.name || b.maId), "de"));
@@ -1037,7 +1039,7 @@ export function bueroSchnappschuss(lohn, sd, monat) {
       // Un total dont une ligne est inconnue n'est pas un total : il manque
       // quelque chose dedans, et le dire vaut mieux que l'additionner.
       betrag: unlesbar ? null : betragSum,
-      unlesbar,
+      unlesbar, vmaFest: true,   // c-lohn1 (11.11.2026) : `vmaFest` dit « cette photo sait le VMA Außendienst » (B4) ; une photo d'avant (sans la marque) garde le calcul vivant
       jeMitarbeiter: je,
     },
   };
@@ -1075,7 +1077,7 @@ export function ventilation(baustelle, buero) {
 //  VIDE pour quelqu'un qui n'a que des heures de bureau. Il était payé par cet
 //  écran, mais il ne sortait JAMAIS par la porte qui va au Steuerberater.
 //
-//  Décision de Wilfrid : **deux exports séparés**, pas un fichier commun —
+//  Décision de Proprietaire : **deux exports séparés**, pas un fichier commun —
 //  cohérent avec les deux Nachweise indépendants. Le format de colonnes reste
 //  celui du DATEV chantier, pour que le comptable lise les deux pareil.
 // ============================================================
@@ -1085,10 +1087,10 @@ export function bueroDatevZeilen(lohn, sd, monat) {
   const zeilen = [];
   const mas = (sd && sd.mitarbeiter) || [];
   for (const [maId, k] of Object.entries(lohn || {})) {
-    if (!k || !(+k.betrag > 0)) continue; // rien de validé = rien à déclarer
-    const ma = mas.find((m) => m.id === maId) || {};
-    zeilen.push({
-      personalnr: ma.personalnr || maId,
+    const ausgleich = Math.round((+(k && k.ausgleich) || 0) * 100) / 100; if (!k || (!(+k.betrag - ausgleich > 0) && !ausgleich)) continue; // rien de validé = rien à déclarer
+    const ma = mas.find((m) => m && m.id === maId) || {};
+    if (ausgleich) zeilen.push({ personalnr: datevPnr(ma), name: ma.name || maId, steuerklasse: ma.steuerklasse || "", monat, lohnart: BUERO_AUSGLEICH_LOHNART, bezeichnung: BUERO_AUSGLEICH_BEZEICHNUNG, stunden: 0, betrag: ausgleich }); if (!(+k.betrag - ausgleich > 0)) continue; zeilen.push({
+      personalnr: datevPnr(ma),   // EXT-06b : nur die DATEV-Personalnummer
       name: ma.name || maId,
       steuerklasse: ma.steuerklasse || "",
       monat,
@@ -1096,11 +1098,11 @@ export function bueroDatevZeilen(lohn, sd, monat) {
       // viennent pas d'un chantier. 1000 = Grundlohn Baustelle, 1010 = Büro.
       lohnart: k.fix ? 1011 : 1010,
       bezeichnung: k.fix ? "Bürolohn (Fixgehalt)" : "Bürolohn",
-      stunden: k.fix ? 0 : Math.round((+k.stunden || 0) * 100) / 100,
-      betrag: Math.round((+k.betrag || 0) * 100) / 100,
+      stunden: k.fix ? 0 : Math.round(((+k.stunden || 0) + (+(k.abwesenheit && k.abwesenheit.stunden) || 0)) * 100) / 100,   // F0 (R354) : bezahlte Abwesenheitsstunden mit
+      betrag: Math.round(((+k.betrag || 0) - ausgleich) * 100) / 100,
     });
   }
-  return zeilen.sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
+  return bueroAussendienstDatev(zeilen, lohn, sd, monat).sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));   // 09.11.2026 · LN-OPTIMIERUNG ⑦b
 }
 
 // ============================================================
@@ -1144,5 +1146,390 @@ export function bueroCsvDatev(lohn, sd, monat, vermerk = null) {
     out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart,
       esc(z.bezeichnung), z.stunden.toFixed(2), z.betrag.toFixed(2), vm].join(";") + "\n";
   }
+  return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+}
+
+// ============================================================
+//  r35 W3 (27.10.2026, Écran-Tester ; décision de la coordination) —
+//  LE MOIS NE SE FERME PLUS EN SILENCE SUR DES HEURES QUE PERSONNE N'A JUGÉES.
+//  Mesuré : Burak Şahin, 07.10., 5,25 h restait « offen » dans un Büro-Monat
+//  fermé — la photo ne la comptait pas (`bueroLohnMonat` ne compte que le
+//  validé), sans un mot. Comme sur la Baustelle : le Prüfassistent de
+//  l'écran BLOQUE (BueroTab : « Monat schließen » désarmé, motif et compte),
+//  et la porte, si on la passe quand même, ÉCRIT ce qui restait ouvert
+//  (`offenBeimAbschluss`, au verrou et au Verlauf) — l'écran le montre
+//  ensuite : « offen nach Abschluss — Korrektur im Folgemonat ».
+//  En fin de fichier : ce fichier est cité par ligne (LAUF 4, kontrollen ⑦).
+// ============================================================
+/** Les écritures d'un mois que personne n'a encore jugées
+ *  (ni validées, ni rejetées : une écriture rejetée part à la corbeille). */
+export const BUERO_OFFEN_TEXT = "Einträge noch nicht geprüft — erst validieren oder ablehnen (Papierkorb), dann schließen.";
+export const BUERO_OFFEN_NACH_ABSCHLUSS = "offen nach Abschluss — Korrektur im Folgemonat";
+export function bueroOffeneEintraege(eintraege, monat) {
+  return (eintraege || []).filter((e) => e && !e.geloescht && !e.geprueft
+    && String(e.datum || "").slice(0, 7) === String(monat || ""));
+}
+
+// ============================================================
+//  F0 (R354) · 28.10.2026 — DIE BEZAHLTEN ABWESENHEITEN DES BÜRO-PERSONALS
+//  IM STUNDENLOHN (Befund #25 6473960876, Leitstand 16:01Z ; Inhaber-Entscheid
+//  #25 6474097090, 16:10Z : F1 = b, keine Zuschläge im Büro-Lohn).
+//
+//  SEIT EXT-15 (Entscheid 3) läuft das Büro-Personal nicht mehr durch den
+//  Baustellen-Lohn (`kategorienJeMaBauer`, `LohnMonatView`) ; `bueroLohnMonat`
+//  zählte nur validierte Büro-Einträge. Ein genehmigter Urlaub, ein Krank,
+//  ein Feiertag einer Büro-Person mit STUNDENLOHN wurde also nirgends mehr
+//  bezahlt (gemessen : 5 Urlaubstage, 20 €/h — vorher 800 €, danach 0 €).
+//
+//  DIE REGEL, aus den vorhandenen Autoritäten — keine neue :
+//   · die Tage : `nachweis.js#kategorienAusDaten` (genehmigte Anträge,
+//     Schulungen, Feiertage des Hauses ; der Büro-Feiertag nach n°272), mit
+//     den validierten Büro-Einträgen als Quelle — ein gearbeiteter Büro-Tag
+//     verdrängt die Abwesenheit (`einTagEineKategorie`), nichts doppelt ;
+//   · das Geld : `lib/lohn.js#kategorienLohn` — derselbe Satz, dieselben
+//     Absenz-Regeln (Krank nur Vollzeit, Unbezahlt nie) wie der Baustellen-Lohn ;
+//   · nur Modus STUNDENLOHN — das Fixgehalt deckt die Abwesenheit schon ;
+//   · Stunden je Tag (F1) : `BUERO_ABWESENHEIT_STUNDEN` — "soll_tag" = (b)
+//     das Soll/Tag des Büro-Vertrags (`bueroSoll` : Tag, sonst Woche/5),
+//     ohne Vertragsstunden 8 h ; "8h" = (a) wie Baustelle.
+//  Die Statistik (`firmenkosten.js`) zählt die Abwesenheiten schon über
+//  `kategorienAusDaten` und ruft `bueroLohnMonat` ohne Tage : unverändert.
+// ============================================================
+export const BUERO_ABWESENHEIT_STUNDEN = "soll_tag";   // F1 = (b), Inhaber 16:10Z ; "8h" = (a)
+
+/** Die Stunden eines bezahlten Abwesenheitstags dieses Büro-MA. */
+/** 06.11.2026 · AUDIT L-M10 — les heures d'un jour d'absence sur le NACHWEIS d'une fiche Büro : les mêmes que
+ *  la paie Büro (`bueroKategorienJeMa` : Soll/Tag, F1 = b). Fiche chantier : `undefined` (8 h, comme avant). */
+export function bueroNachweisStundenProTag(ma, konfigMa) {
+  return ma && istBuero(ma) ? bueroStundenJeAbwesenheitstag(konfigMa) : undefined;
+}
+export function bueroStundenJeAbwesenheitstag(konfigMa, modus = BUERO_ABWESENHEIT_STUNDEN) {
+  if (modus !== "soll_tag") return 8;
+  const s = bueroSoll(konfigMa);
+  const t = s.tag != null ? s.tag : s.woche != null ? s.woche / 5 : null;
+  return t != null && t > 0 ? Math.round(t * 100) / 100 : 8;
+}
+
+const _isoTag = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : null);
+/** 06.11.2026 · AUDIT L-M1/L-M2 — le jour `iso` tombe-t-il dans le contrat (Eintritt…Austritt, bornes
+ *  comprises) ? Sans date lisible, la borne n'existe pas (comme `bueroFixAnteil`). */
+export function bueroImArbeitsverhaeltnis(ma, iso) {
+  const t = _isoTag(iso); if (!t) return true;
+  const ein = _isoTag(ma && ma.eintritt), aus = _isoTag(ma && ma.austritt);
+  return !(ein && t < ein) && !(aus && t > aus);
+}
+/** 06.11.2026 · AUDIT L-B2, TRANCHÉ PAR A (20261106T205849Z-A-B-7h5o) : le Krank Büro reste payé pour
+ *  tout contrat (EFZG §3, PROTOCOLE §0) — SAUF pendant la Wartezeit : « Der Anspruch … entsteht nach
+ *  vierwöchiger ununterbrochener Dauer des Arbeitsverhältnisses » (EFZG §3 Abs. 3). Eintritt le 01.10 →
+ *  le droit naît le 29.10 (Eintritt + 28 jours). Sans Eintritt lisible : pas de Wartezeit (rien à inventer). */
+export const bueroKrankInWartezeit = (ma, iso) => krankInWartezeit(ma, iso);   // 07.11 · une seule borne, chantier et Büro (lib/vertrag.js)
+
+/** maId → die Abwesenheitstage des Monats (ohne die Büro-Arbeitstage), für
+ *  jede Büro-Fiche im Modus Stundenlohn. Rein. */
+export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], schulungen = [], konfig: konfigRoh = {}, einsaetze = [], modus = BUERO_ABWESENHEIT_STUNDEN }) { const konfig = konfigAm(konfigRoh, monat);   // L04 (AN)
+  const map = new Map();
+  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  for (const ma of (sd && sd.mitarbeiter) || []) {
+    if (!ma || !istBuero(ma) || !ma.name) continue;
+    const k = (konfig || {})[ma.id]; const fix = !!(k && k.modus === "fix");   // m3 (07.11) : le Fixgehalt lit aussi ses absences (seulement pour retirer les jours NON payés)
+    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [],
+      stundenProTag: bueroStundenJeAbwesenheitstag(k, modus), feiertage, einsaetze: einsaetze || [], sd })
+      .filter((x) => x && x.kuerzel !== "Büro" && bueroImArbeitsverhaeltnis(ma, x.datum));   // 06.11.2026 · AUDIT L-M1 (décision A, point 7) : hors Eintritt…Austritt, aucun jour d'absence (le férié du 25.12 après une sortie au 15.12 se payait 160 €)
+    if (fix && !lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) continue;   // D1 : AUS = le Fixgehalt ne lit pas ses absences, comme avant
+    if (fix) for (const a of antraege || []) if (a && abwesenheitInKraft(a) && urlaubUnbezahlt(a) && gleicherName(a.name, ma.name))
+      for (const d of _tageVonBis(a.von, a.bis || a.von)) if (d.slice(0, 7) === monat && bueroImArbeitsverhaeltnis(ma, d)) kats.push({ kuerzel: UNBEZAHLT_KUERZEL, datum: d, stunden: 0 });
+    if (fix) kats.fix = true;   // la liste d'un Fixgehalt ne sert qu'au retrait ; jamais payée comme un Stundenlohn
+    if (kats.length) map.set(ma.id, kats);
+  }
+  return map;
+}
+
+/** Wer in diesem Monat nicht abgerechnet wird : « nicht über die App abrechnen »
+ *  (EXT-15 9′) oder gelöscht ab dem Löschmonat (R353 b). */
+export function bueroNichtAbrechnen(sd, monat) {
+  return new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && (m.nichtAbrechnen || (m.geloescht && typeof m.geloescht === "object" && String(m.geloescht.am || "").slice(0, 7) <= monat))).map((m) => m.id));
+}
+
+/** Legt die bezahlten Abwesenheiten (`bueroKategorienJeMa`) auf das Ergebnis
+ *  von `bueroLohnMonat` — nur Grundlohn des Tages, KEIN Zuschlag (Inhaber
+ *  16:10Z) ; das Fixgehalt bleibt, wie es ist. */
+export function bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) {
+  const mas = (sd && sd.mitarbeiter) || []; const aus = bueroNichtAbrechnen(sd, monat);
+  for (const [maId, kats] of (kategorienJeMa instanceof Map ? kategorienJeMa : new Map())) {
+    if (aus.has(maId)) continue;
+    const ma = mas.find((m) => m && m.id === maId);
+    if (!ma) continue;
+    if (je[maId] && je[maId].fix) { if (lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT)) bueroFixAbzug(je[maId], ma, sd, monat, kats); continue; }   // m3/m12 (07.11) — D1 : sous lohn:buero_fixgehalt_unbezahlt
+    if (lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT) && ((kats && kats.fix) || (kats || []).every((x) => x && x.kuerzel === UNBEZAHLT_KUERZEL))) continue;   // sans ligne fixe (Statistik hors mois entier) : comme avant, rien
+    const wartezeit = (kats || []).filter((x) => x && zeitKategorie(x.kuerzel) && zeitKategorie(x.kuerzel).id === "krank" && bueroKrankInWartezeit(ma, x.datum));   // L-B2 : EFZG §3 Abs. 3
+    const maB = ma.vertrag ? ma : { ...ma, vertrag: lohnMineurAn(LOHN_MINEURS.BUERO_FIXGEHALT) ? "vollzeit_168" : "vollzeit" };   /* m2 (07.11) : la vraie clé Vollzeit de la grille — D1 : sous lohn:buero_fixgehalt_unbezahlt */ const rB = (sd && sd.absenzRegeln) || {}; const kl = kategorienLohn({ ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } }, maB, (kats || []).filter((x) => !wartezeit.includes(x)));   // R355 Nachtrag (#25 6480248442) : im Büro-Lohn Krank IMMER bezahlt, auch Teilzeit (Stunden = Soll/Tag, `bueroStundenJeAbwesenheitstag`) ; die anderen Kategorien behalten das Raster, die Baustellen-Regel `krankBezahlt` bleibt · R355 (Ende-zu-Ende lohn) : eine Büro-Fiche OHNE Vertrag (das Büro-Personal kennt das Feld nicht) gilt als Vollzeit — Krank bezahlt (Inhaber F0) ; ein gesetzter Vertrag bleibt die Regel
+    if (!(+kl.stunden > 0) && !(+kl.betrag > 0)) continue;
+    if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
+    je[maId].abwesenheit = { stunden: Math.round((+kl.stunden || 0) * 100) / 100, betrag: Math.round((+kl.betrag || 0) * 100) / 100, je: kl.je };
+    if (wartezeit.length) je[maId].abwesenheit.wartezeit = { tage: wartezeit.map((x) => x.datum), stunden: Math.round(wartezeit.reduce((a, x) => a + (+x.stunden || 0), 0) * 100) / 100 };   // documenté, non payé
+    je[maId].betrag = Math.round((je[maId].betrag + (+kl.betrag || 0)) * 100) / 100;
+  }
+  return je;
+}
+
+// ============================================================
+//  07.11.2026 · MINEURS PAIE m3 / m12 (AUDIT-lohn) — LE FIXGEHALT ET LES JOURS NON PAYÉS.
+//  F0 (R354, Inhaber) : « das Fixgehalt deckt die Abwesenheit » — une absence PAYÉE ne s'ajoute pas au fixe.
+//  Mais une journée NON payée ne retirait rien : la grille (n°153/179 : « c'est le contrat, jamais le lieu »),
+//  « Unbezahlt frei » et la Wartezeit EFZG (§ 3 Abs. 3, L-B2) étaient sans effet sur un Fixgehalt. Décision dans
+//  l'esprit des deux règles : rien en plus pour une absence payée ; une journée non payée se retire au prorata des
+//  jours OUVRÉS du mois (lun.–ven., hors fériés) : Fixgehalt ÷ Arbeitstage × jours non payés (méthode concrète,
+//  celle d'un Stundenlohn qui ne paie pas le jour). Le Feiertag reste couvert (n°152). Jamais sous 0.
+// ============================================================
+const UNBEZAHLT_KUERZEL = "Unbezahlt";
+const _tageVonBis = (von, bis) => { const out = []; const a = /^\d{4}-\d{2}-\d{2}$/.test(String(von || "").slice(0, 10)) ? String(von).slice(0, 10) : null, b = String(bis || von || "").slice(0, 10);
+  if (!a || !/^\d{4}-\d{2}-\d{2}$/.test(b)) return out; const d = new Date(a + "T12:00:00Z"); for (let i = 0; i < 400 && d.toISOString().slice(0, 10) <= b; i++) { out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); } return out; };
+const _werktag = (iso, feiertage) => { const w = new Date(iso + "T12:00:00Z").getUTCDay(); return w !== 0 && w !== 6 && !(feiertage || []).some((f) => String((f && f.datum) || f).slice(0, 10) === iso); };
+export function bueroArbeitstage(monat, feiertage = []) {
+  const [j, m] = String(monat).split("-").map(Number); const n = new Date(Date.UTC(j, m, 0)).getUTCDate(); let at = 0;
+  for (let d = 1; d <= n; d++) if (_werktag(`${monat}-${String(d).padStart(2, "0")}`, feiertage)) at++;
+  return at;
+}
+export function bueroFixAbzug(zeile, ma, sd, monat, kats) {
+  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit_168" };
+  const tage = new Set();
+  for (const x of kats || []) {
+    if (!x || !x.datum || !_werktag(String(x.datum).slice(0, 10), x.kuerzel === UNBEZAHLT_KUERZEL ? [] : feiertage)) continue;   // m3b (07.11, EFZG § 2 Lohnausfallprinzip) : un Feiertag DANS un Unbezahlt n'est pas payé ; ailleurs il l'est
+    const zk = zeitKategorie(x.kuerzel);
+    const unbezahlt = x.kuerzel === UNBEZAHLT_KUERZEL || (zk && zk.id !== "feiertag" && zk.id !== "buero" && zk.bezahlt
+      && (zk.id === "krank" ? krankInWartezeit(ma, x.datum) : !absenzBezahlt(sd, maB, zk.id, x.datum)));   // L-B2 : le Krank Büro payé pour tout contrat, sauf Wartezeit
+    if (unbezahlt) tage.add(String(x.datum).slice(0, 10));
+  }
+  const at = bueroArbeitstage(monat, []);   // m3b : la base = lun.–ven. du mois, Feiertage compris (le Fixgehalt les paie)
+  if (!tage.size || !(at > 0) || !(+zeile.fixgehalt > 0)) return zeile;
+  const betrag = Math.min(+zeile.betrag || 0, Math.round(((+zeile.fixgehalt * tage.size) / at) * 100) / 100);
+  zeile.fixAbzug = { tage: [...tage].sort(), arbeitstage: at, betrag };
+  zeile.betrag = Math.round(((+zeile.betrag || 0) - betrag) * 100) / 100;
+  return zeile;
+}
+/** C.aud-lohn 07:24 n°4 (07.11.2026) — ce que l'écran Büro dit du retrait : les jours, la base, l'euro (des DONNÉES ;
+ *  les mots passent par `tt()` côté écran). `null` sans retrait. */
+export function bueroFixAbzugHinweis(fa) {
+  if (!fa || !Array.isArray(fa.tage) || !fa.tage.length) return null;
+  return { n: fa.tage.length, basis: fa.arbeitstage, betrag: +fa.betrag || 0,
+    tage: fa.tage.map((t) => `${String(t).slice(8, 10)}.${String(t).slice(5, 7)}.`).join(", ") };
+}
+
+/** Die Abwesenheitstage, aus dem Magasin gelesen (die Photo beim Schließen) :
+ *  dieselben Schlüssel wie der Schirm (`state:antraege`, die Schulungen aus
+ *  `state:verwaltung`). Schlägt eine Lesung fehl, wird nichts geschlossen. */
+export async function bueroKategorienGelesen(eintraege, sd, monat, konfig) {
+  const [antraege, vw] = await Promise.all([sGet("state:antraege", []), sGet("state:verwaltung", null)]);
+  return bueroKategorienJeMa({ sd, monat, eintraege, antraege: Array.isArray(antraege) ? antraege : [], schulungen: (vw && Array.isArray(vw.schulungen)) ? vw.schulungen : [], konfig });
+}
+
+/** `bueroLohnMonat` mit den gelesenen Abwesenheiten. */
+export async function bueroLohnMonatVoll(eintraege, sd, monat, konfig) {
+  return bueroLohnMonat(eintraege, sd, monat, konfig, await bueroKategorienGelesen(eintraege, sd, monat, konfig));
+}
+
+// ============================================================
+//  R355 · 28.10.2026 — F2–F4 (FRAGE #25 6473960876 ; Inhaber-Entscheid,
+//  Koordinator #25 6477849943).
+//
+//  F2 : das Fixgehalt eines Teilmonats nach KALENDERTAGEN — Tage im
+//       Arbeitsverhältnis (Eintritt … Austritt) / Tage des Monats. Vor dem
+//       Eintritt und nach dem Austritt : 0 €, keine Zeile.
+//  F3 : fix = das Fixgehalt (anteilig) ; das Büro-Stundenkonto wird NUR
+//       angezeigt — kein Euro hängt am Saldo. stunden = wie F0.
+//  F4 : Soll/Tag aus `bueroSoll` (stundenTag, sonst stundenWoche / 5).
+//  Ein GESCHLOSSENER Monat bleibt bytegleich : Schirm und DATEV lesen seine
+//  Photo (`bueroMitFoto`) — eine neue Regel ändert keinen gezahlten Monat.
+// ============================================================
+const _tageImMonat = (monat) => { const [j, m] = String(monat).split("-").map(Number); return new Date(Date.UTC(j, m, 0)).getUTCDate(); };
+
+/** F2 : der Anteil des Monats im Arbeitsverhältnis (0…1), nach Kalendertagen. */
+export function bueroFixAnteil(ma, monat) {
+  if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return 1;
+  const n = _tageImMonat(monat);
+  const erster = `${monat}-01`, letzter = `${monat}-${String(n).padStart(2, "0")}`;
+  const tag = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : null);
+  const von = tag(ma && ma.eintritt) && tag(ma.eintritt) > erster ? tag(ma.eintritt) : erster;
+  const bis = tag(ma && ma.austritt) && tag(ma.austritt) < letzter ? tag(ma.austritt) : letzter;
+  if (von > bis) return 0;
+  return (Number(bis.slice(8)) - Number(von.slice(8)) + 1) / n;
+}
+
+/** F4 : die Soll-Stunden eines Arbeitstags aus `bueroSoll`, oder null. */
+export function bueroSollTag(konfigMa) {
+  const s = bueroSoll(konfigMa);
+  return s.tag != null ? s.tag : s.woche != null ? Math.round((s.woche / 5) * 100) / 100 : null;
+}
+
+const _r2 = (x) => Math.round((+x || 0) * 100) / 100;
+const _monatPlus = (monat, d) => { const [j, m] = monat.split("-").map(Number); const t = new Date(Date.UTC(j, m - 1 + d, 1)); return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}`; };
+
+/** F3 : das Büro-Stundenkonto eines MA bis `bisMonat` — je Monat
+ *  `{ monat, soll, ist, saldo, vortrag, stand }`. Soll = Arbeitstage (Mo–Fr)
+ *  im Arbeitsverhältnis × Soll/Tag ; Ist = validierte Büro-Stunden + die
+ *  bezahlten Abwesenheiten (Urlaub, Krank, Feiertag nach n°272, Schulung) mit
+ *  Soll/Tag (`kategorienAusDaten`, ein Tag eine Kategorie). Der Saldo wird ab
+ *  dem Monat des Büro-Beginns (einsatzbereichAb, sonst Eintritt) vorgetragen.
+ *  NUR ANZEIGE : nichts davon fließt in `bueroLohnMonat`. Ohne Soll : []. */
+export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [] }) {
+  const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
+  const sollTag = bueroSollTag((konfig || {})[maId]);
+  if (!ma || sollTag == null || !/^\d{4}-\d{2}$/.test(String(bisMonat || ""))) return [];
+  const beginn = [ma.einsatzbereichAb, ma.eintritt].filter((v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ""))).sort().pop();
+  let monat = beginn ? beginn.slice(0, 7) : bisMonat;
+  if (monat > bisMonat) return [];
+  if (monat < _monatPlus(bisMonat, -23)) monat = _monatPlus(bisMonat, -23);   // höchstens 24 Monate
+  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const out = []; let stand = 0;
+  for (; monat <= bisMonat; monat = _monatPlus(monat, 1)) {
+    const n = _tageImMonat(monat); let tage = 0;
+    for (let d = 1; d <= n; d++) {
+      const iso = `${monat}-${String(d).padStart(2, "0")}`;
+      const wd = new Date(iso + "T12:00:00Z").getUTCDay();
+      if (wd === 0 || wd === 6) continue;
+      if (ma.eintritt && iso < ma.eintritt) continue;
+      if (ma.austritt && iso > ma.austritt) continue;
+      tage++;
+    }
+    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [], stundenProTag: sollTag, feiertage, einsaetze: einsaetze || [], sd });
+    const ist = _r2(kats.reduce((a, x) => a + (+x.stunden || 0), 0));
+    const soll = _r2(tage * sollTag);
+    const saldo = _r2(ist - soll);
+    out.push({ monat, soll, ist, saldo, vortrag: stand, stand: _r2(stand + saldo) });
+    stand = _r2(stand + saldo);
+  }
   return out;
+}
+
+/** Ein geschlossener Monat liest seine Photo : je MA Stunden, Betrag, fix wie
+ *  beim Schließen gegraben (ohne Photo : die Rechnung, unverändert). */
+export function bueroMitFoto(lohn, foto) {
+  const je = (foto && foto.lohn && Array.isArray(foto.lohn.jeMitarbeiter)) ? foto.lohn.jeMitarbeiter : null;
+  if (!je) return lohn;
+  const out = { ...(lohn || {}) }; const vmaFest = !!foto.lohn.vmaFest;
+  for (const z of je) {
+    if (!z || !z.maId || z.betrag == null) continue;   // unlesbar gegraben : die Rechnung bleibt
+    const alt = out[z.maId] || {};
+    out[z.maId] = { erfasst: 0, eintraege: 0, ...alt, stunden: fr2(z.stunden) || 0, betrag: fr2(z.betrag), fix: !!z.fix, ausgleich: +z.ausgleich ? fr2(z.ausgleich) : 0, abwesenheit: +z.abwesenheitStunden > 0 ? { stunden: fr2(z.abwesenheitStunden), betrag: null, je: null } : undefined, ...(vmaFest || z.vmaFest ? { vmaAussendienst: z.vmaAussendienst || undefined } : {}), ausFoto: true };
+  }
+  return out;
+}
+
+// ============================================================
+//  30.10.2026 · QCM B6 (Inhaber) — « Principe des quatre yeux au bureau :
+//  b) Quatre yeux obligatoires ». Qui a SAISI ou CORRIGÉ en dernier une ligne
+//  d'heures de bureau ne la valide pas lui-même : la validation fait compter
+//  ces heures pour la paie, elle demande une seconde personne. Le nom de
+//  repli « Lohnbüro » (auteur inconnu) ne vaut pas une personne : il ne
+//  bloque rien. Rückweg : un autre profil habilité valide ; rien n'est retiré.
+// ============================================================
+export const VIER_AUGEN_TEXT = "Vier-Augen-Prinzip: Wer Büro-Stunden erfasst oder zuletzt korrigiert hat, kann sie nicht selbst validieren — bitte eine zweite Person.";
+export function vierAugenFehler(e, akteur) {
+  const wer = String(akteur || "").trim().toLowerCase();
+  if (!wer || wer === "lohnbüro") return null;
+  const autoren = [e && e.akteur, e && e.korrigiert && e.korrigiert.von]
+    .map((x) => String(x || "").trim().toLowerCase()).filter((x) => x && x !== "lohnbüro");
+  return autoren.includes(wer) ? VIER_AUGEN_TEXT : null;
+}
+
+// ============================================================
+//  11.11.2026 · M1.c-lohn1 (revue complète) — LES AUTRES PORTES SOUS LA FREIGABE.
+//  `eintragen`, `bearbeiten` et `pruefen` refusent quand la paie de l'homme est
+//  LIBÉRÉE sur le mois (S161-8 : « le chiffre annoncé ne bouge plus »).
+//  `monatPruefen` (le bouton « Alle Einträge des Monats validieren »),
+//  `pruefungAufheben`, et `loeschen` / `wiederherstellen` d'une ligne VALIDÉE
+//  bougeaient ce même chiffre sans poser la question. Même autorité unique
+//  (`lohnRepository.freigabeSperre`). Comme cela RETIRE un geste à un profil,
+//  c'est livré derrière un interrupteur, AUS par défaut (PROTOCOLE §5).
+// ============================================================
+export const BUERO_FREIGABE_TUEREN_SCHALTER = "lohn:buero_freigabe_tueren";
+async function freigabeTuerenAn() {
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(BUERO_FREIGABE_TUEREN_SCHALTER) === true;
+  } catch { return false; }
+}
+export const BUERO_KORREKTUR_UHR_SCHALTER = "lohn:buero_korrektur_uhr";
+async function korrekturUhrAn() {
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(BUERO_KORREKTUR_UHR_SCHALTER) === true;
+  } catch { return false; }
+}
+async function freigabeTuer(e) {
+  if (!e || !(await freigabeTuerenAn())) return;
+  const sperre = await lohnRepository.freigabeSperre({ monat: String(e.datum).slice(0, 7), mitarbeiterId: e.maId });
+  if (sperre) throw new Error(sperre);
+}
+/** Les heures d'une cloche, à l'allemande : « 7,5 » — jamais « 7.5 ». */
+const fh = (h) => String(Math.round((+h || 0) * 100) / 100).replace(".", ",");
+
+// ============================================================
+//  14.11.2026 · part P1 P30 (couloir LE-a, lohnein ; écrite par LM, écrivain de buero.js) — 16-M6
+//  « MONAT ÜBERNEHMEN » EN UN ENVOI, derrière buero:monat_uebernehmen_sammel (AUS).
+//  Source fix/k3-sperre-failclosed (f497b31eec, 94583ad99d, 3bbcae7ccc, 42ab6cff8b), partie buero.js.
+//  Le calendrier appelait `eintragen` jour après jour (≈ 21 × 5 allers-retours par homme). Sous AN,
+//  `eintragen({ sammel, akteur })` passe ici : les MÊMES gardes une fois par mois et par homme (verrou,
+//  Freigabe), chaque journée jugée comme `eintragen` (source connue, heures > 0 et ≤ borne, chevauchement
+//  sous P23, clef d'envoi ou contenu identique dans la minute → la ligne existante), UNE écriture, UNE trace.
+//  Rend `{ geschrieben: [ligne…], fehler: [{ datum, message }] }`. AUS : `sammel` est ignoré (comme avant).
+// ============================================================
+export const BUERO_SAMMEL_SCHALTER = "buero:monat_uebernehmen_sammel";
+function bueroSammelAn() { try { return p30SchalterAn(BUERO_SAMMEL_SCHALTER); } catch { return false; } }
+async function eintragenVieleRoh(eintraege, { akteur } = {}) {
+  // La pièce déjà écrite que ce geste REJOUE, ou null — les deux gardes de `eintragen` :
+  // la clef d'envoi, sinon (sans clef) le contenu entier dans la minute.
+  const schonGeschrieben = (ein, alt) => {
+    if (ein.clientRequestId) return alt.find((x) => x && x.clientRequestId === ein.clientRequestId) || null;
+    const jetztMs = Date.parse(ein.ts);
+    const wie = (x) => String(x == null ? "" : x).trim();
+    const gleicherInhalt = Number.isFinite(jetztMs) && alt.find((x) => x && !x.geloescht && !x.clientRequestId
+      && Math.abs(jetztMs - Date.parse(x.ts)) <= 60000 && x.maId === ein.maId && x.datum === ein.datum && +x.stunden === ein.stunden
+      && wie(x.von) === wie(ein.von) && wie(x.bis) === wie(ein.bis) && wie(x.notiz) === wie(ein.notiz)
+      && (x.quelle == null ? null : x.quelle) === (ein.quelle == null ? null : ein.quelle));
+    if (gleicherInhalt) return gleicherInhalt;
+    return null;
+  };
+  const liste = Array.isArray(eintraege) ? eintraege : [];
+  const fehler = [], neu = [], geschrieben = [];
+  const tor = new Map();   // "monat|maId" → message du refus, ou null
+  const alt = await _roh.alle();
+  const ts = new Date().toISOString();
+  for (const e of liste) {
+    const datum = String((e && e.datum) || "");
+    try {
+      if (!e || !e.maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
+      if (e.quelle != null && !BUERO_QUELLEN.includes(e.quelle)) throw new Error(tt("Unbekannte Quelle"));
+      const monat = datum.slice(0, 7), torKey = monat + "|" + e.maId;
+      if (!tor.has(torKey)) {
+        let grund = null;
+        try { await wennOffen(monat); } catch (err) { grund = err.message; }
+        if (!grund) grund = await lohnRepository.freigabeSperre({ monat, mitarbeiterId: e.maId });
+        tor.set(torKey, grund || null);
+      }
+      if (tor.get(torKey)) throw new Error(tor.get(torKey));
+      const net = e.stunden != null && e.stunden !== ""
+        ? Math.max(0, +e.stunden || 0)
+        : Math.round((netMinutes(e.von || "", e.bis || "", algoOktAn() ? datum : undefined) / 60) * 100) / 100;   // P1 P21 (AUS) : comme eintragen
+      if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben."); bueroStundenGrenze(net);   // W1-d (16-H1) : la même borne que eintragen
+      const ruf = String(e.clientRequestId || "").trim() || null;
+      const ein = { id: rid(), maId: e.maId, datum, von: e.von || "", bis: e.bis || "", stunden: net, notiz: e.notiz || "", akteur: akteur || "Lohnbüro", ts };
+      if (e.quelle != null) ein.quelle = e.quelle;
+      if (ruf) ein.clientRequestId = ruf;
+      const schon = schonGeschrieben(ein, [...alt, ...neu]);   // même adresse que `eintragen` : clef d'envoi, sinon contenu entier dans la minute
+      if (schon) { geschrieben.push(schon); continue; }
+      bueroUeberlappungGrenze([...alt, ...neu], ein);   // P1 P23 (W1D.1, AUS) : comme eintragen, journée par journée
+      neu.push(ein); geschrieben.push(ein);
+    } catch (err) { fehler.push({ datum, message: err.message }); }
+  }
+  if (neu.length) {
+    await sSet(BUERO_KEY, [...alt, ...neu]);
+    const tage = neu.map((x) => x.datum).sort();
+    await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: akteur || "Lohnbüro",
+      ref: `${neu[0].maId}|${tage[0]}..${tage[tage.length - 1]}`,
+      details: { anzahl: neu.length, stunden: Math.round(neu.reduce((s, x) => s + x.stunden, 0) * 100) / 100, tage, sammel: true } });
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+  }
+  return { geschrieben, fehler };
 }

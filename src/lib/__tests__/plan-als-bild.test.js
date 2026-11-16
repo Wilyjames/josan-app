@@ -1,14 +1,14 @@
 // ============================================================
 //  12.10.2026 — LE PLAN DE LA SEMAINE EN IMAGE (WhatsApp).
 //
-//  Wilfrid : « retravailler le Inhalt du WhatsApp de telle sorte que ce soit
+//  Proprietaire : « retravailler le Inhalt du WhatsApp de telle sorte que ce soit
 //  le screenshot du Baustellenkasten avec toutes les infos qui sont dans le
 //  texte actuel ; qu'ils reçoivent plutôt une image avec tout ».
 //
 //  Ce banc tient trois promesses : l'image est lue du MÊME modèle que le
 //  texte (rien de ce que le texte dit ne manque à l'image), une ligne par
 //  jour travaillé avec son état, et, au PC, le chat du BON numéro ouvert
-//  sans texte, l'image ou le texte formaté prêts à coller (Wilfrid, 12.10 :
+//  sans texte, l'image ou le texte formaté prêts à coller (Proprietaire, 12.10 :
 //  « le bon chat + Ctrl+V »).
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -52,7 +52,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
   const text = planNachricht("Ali Arbeiter", w, eins, 0, { "0_0": "Warnweste Pflicht" }, SD);
   const alles = (e) => kartenRubriken(e, T).flatMap((r) => [r.titel, ...r.zeilen.map((z) => z.text)]).join("\n");
 
-  // Wilfrid, 12.10.2026 : « l'agenda ne doit pas montrer les jours vides ».
+  // Proprietaire, 12.10.2026 : « l'agenda ne doit pas montrer les jours vides ».
   it("un agenda : une carte par Schicht TRAVAILLÉE, dans l'ordre, et aucun jour vide", () => {
     const L = planBildLayout(P, T, messe);
     expect(L.karten.map((k) => k.tag)).toEqual([MO, DI]);
@@ -69,7 +69,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(L.hoehe).toBeGreaterThan(k1.y + k1.hoehe);
   });
 
-  // Wilfrid, 12.10 au soir : « le titre c'est plutôt Josan-Cockpit ; la photo
+  // Proprietaire, 12.10 au soir : « le titre c'est plutôt Josan-Cockpit ; la photo
   // doit être personnalisée au Mitarbeiter ».
   it("l'en-tête porte Josan-Cockpit et appelle l'homme par son prénom, avec ses initiales", () => {
     const L = planBildLayout(P, T, messe);
@@ -104,7 +104,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     }
   });
 
-  it("la phrase de fin est celle de Wilfrid, partout", () => {
+  it("la phrase de fin est celle de Proprietaire, partout", () => {
     expect(PLAN_BITTE).toBe("Bitte kurz bestätigen. Vielen Dank.");
     expect(text).toContain(PLAN_BITTE);
     expect(planBildLayout(P, T, messe).fuss).toBe(PLAN_BITTE);
@@ -122,7 +122,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(mo.texte.join("\n")).toContain("P-BAU-BILD");
   });
 
-  // Wilfrid, 12.10 au soir : « les noms de la Team doivent avoir également
+  // Proprietaire, 12.10 au soir : « les noms de la Team doivent avoir également
   // leur fonction ».
   it("chaque nom de l'équipe porte sa fonction, au texte comme à l'image", () => {
     const e = P.tage[0].einsaetze[0];
@@ -151,7 +151,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     const karte = alles(Pz.tage[0].einsaetze[0]);
     // le TEXTE WhatsApp garde ses émoticônes ; la CARTE, elle, nomme par un
     // libellé — « 📍 Treffpunkt: … » devenait « TREFFPUNKT » puis la valeur,
-    // et c'est ce qui l'a rendue premium (Wilfrid, 13.10).
+    // et c'est ce qui l'a rendue premium (Proprietaire, 13.10).
     for (const s of ["🛠 Art der Arbeit: Gleisumbau", "📞 Einweisung SAS: Frau Weiche · 0170 1234 · Stellwerk · 06:45",
       "🎓 Einweisung: Pflicht · geplant · 06:30", "📑 Betra: BETRA 4711", "📐 SiPla: SiPla v3",
       "📎 Unterlagen: Lageplan", "⚠️ Gleis 3 gesperrt", "⚑ Schlüssel beim Pförtner", "📝 Parkplatz knapp"])
@@ -165,7 +165,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(alles(Pz.tage[1].einsaetze[0])).not.toContain("Gleisumbau");
   });
 
-  // Wilfrid, 12.10 : « un texte lunaire qui n'a rien à voir » — les routes en
+  // Proprietaire, 12.10 : « un texte lunaire qui n'a rien à voir » — les routes en
   // longues URL noyaient l'image. L'image porte le plan ; la légende la nomme.
   it("ni l'image ni sa légende ne portent d'URL ; la légende tient en trois lignes", () => {
     const mitRoute = woche();
@@ -205,7 +205,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(L.hoehe / L.breite).toBeLessThanOrEqual(MAX_VERHAELTNIS);
   });
 
-  // Wilfrid, 13.10.2026, en urgence : « les jours du Mitarbeiter doivent
+  // Proprietaire, 13.10.2026, en urgence : « les jours du Mitarbeiter doivent
   // suffire sur UNE photo », « les Schichten peuvent être alignées sur
   // l'horizontale », « la photo ne doit pas être de mauvaise qualité ».
   it("une semaine ENTIÈRE tient sur UNE photo, à une proportion que le téléphone ouvre pleine largeur", () => {
@@ -275,7 +275,7 @@ describe("l'écran WhatsApp : le bon chat, puis Strg+V", () => {
   it("le chat s'ouvre sur le BON numéro et SANS texte (au PC, le texte d'accompagnement était « lunaire »)", () => {
     expect(APP).toMatch(/const chatOeffnen=\(\)=>window\.open\(waLink\(curTel,""\),"_blank","noopener"\)/);
   });
-  // Wilfrid, 13.10.2026 : « c'est important qu'on puisse envoyer la photo en
+  // Proprietaire, 13.10.2026 : « c'est important qu'on puisse envoyer la photo en
   // 1 clic ». UNE photo, donc UN geste : plus de page à enchaîner.
   it("l'image part d'UN SEUL clic : partagée au téléphone, copiée et le chat ouvert au PC", () => {
     expect(bild).not.toBe("");
@@ -299,6 +299,6 @@ describe("l'écran WhatsApp : le bon chat, puis Strg+V", () => {
   it("la consigne reste affichée sous les boutons, et l'envoi pose la date d'envoi", () => {
     expect(APP).toMatch(/kopiertHinweis&&kopiertHinweis\.fuer===cur&&<div className="hint wax-kopiert no-print">/);
     expect(bild).toMatch(/gesendet\(\)/);
-    expect(APP).toMatch(/const gesendet=\(\)=>setWaState\(\{\.\.\.waState,\[curKey\]:new Date\(\)\.toISOString\(\)\}\)/);
+    expect(APP).toMatch(/const gesendet=\(\)=>\{[^\n]*setWaState\(\{\.\.\.waState,\[curKey\]:new Date\(\)\.toISOString\(\)\}\)/);   // u-app1-d : P077-1 garde le droit devant, l écriture est la même
   });
 });

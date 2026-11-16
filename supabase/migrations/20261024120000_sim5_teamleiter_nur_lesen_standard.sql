@@ -1,0 +1,45 @@
+-- ============================================================
+--  SIM5 / T10 (24.10.2026) — LE TEAMLEITER SORT DU STANDARD DE SIX DOMAINES.
+--
+--  ORDRE DE WILFRID du 24.10 (hotfix), Wortlaut integral : « modifie les
+--  droits du teamleiter... tout ce dont il a acces qui n est pas de son
+--  travail il doit juste voir sans pouvoir ecrire et decider.. par exemple le
+--  Einsatztabelle il peut voir sans ecrire... tout ce qui n est pas de son
+--  travail il doit lire uniquement.. tout ce qui touche les autres profils
+--  c est lecture uniquement.. exception faite pour le lohn... et rends ce
+--  tableau parametrable pour le teamleiter.. c est un hotfix... »
+--
+--  LE CODE LE PORTE DEJA (roles.js) : le Teamleiter quitte le standard de six
+--  domaines, qui sont le metier d un autre profil et ou il ne figurait que
+--  parce qu il VOIT l ecran (la regle de construction du 17.09, roles.js
+--  l.1510-1517). La matrice cote serveur (BUGS-947-001,
+--  app_state_bereich_standard) doit dire la MEME chose : sans ces six lignes,
+--  la porte REST continuerait de lui ouvrir ce que l ecran lui refuse — « la
+--  porte ecran n est pas la porte reseau » (n°403) — et le banc l15
+--  (josan-v2-001, clause ⑥ « le semis du SQL ne peut pas deriver du code »)
+--  le compterait comme une derive.
+--
+--  CE N EST UN RETRAIT QUE DU STANDARD. Une surcharge posee par
+--  l Administrateur (app_state_bereich_override) n est PAS touchee : le
+--  volet ③ de ce lot rend justement la case TEAMLEITER cochable Bereich par
+--  Bereich, et une surcharge qui le recoche doit continuer de valoir.
+--
+--  CE QU IL GARDE, ET QUI N EST PAS TOUCHE ICI : les vingt-six autres
+--  domaines — ceux ou un ORDRE NOMME le designe titulaire du geste
+--  (entscheidung 17.09, berichte_lesen 05.09, ln_anforderung 24.09,
+--  qm_freigabe et les Nichtkonformitaeten 30.09, erfahrung concept §4,
+--  durchfuehrung et zeitbefund clause 226, antraege decision S30) et ceux du
+--  socle commun des quinze profils. La LECTURE ne bouge pas d un octet :
+--  elle vit dans les vues (DISPO_ALLOW), pas dans cette table.
+--
+--  ROLLBACK (ajouté par l'audit du 04.11.2026, AUD-BACK-G6-032 — commentaire
+--  seul, le SQL de ce fichier ne change pas) : les six lignes retirées,
+--    insert into public.app_state_bereich_standard (drole, bereich)
+--    select 'teamleiter', b from unnest(array['plan', 'material', 'nachtrag',
+--      'abwesenheit', 'notation', 'projekte']) b
+--    on conflict do nothing;
+--  (la surcharge app_state_bereich_override n'a pas été touchée : rien à rendre.)
+-- ============================================================
+delete from public.app_state_bereich_standard
+ where drole = 'teamleiter'
+   and bereich in ('plan', 'material', 'nachtrag', 'abwesenheit', 'notation', 'projekte');

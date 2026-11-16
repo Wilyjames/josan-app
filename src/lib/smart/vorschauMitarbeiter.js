@@ -57,13 +57,13 @@ export function gehoertZu(dossier, person) {
 export function vorschauFuerPerson({
   maDokumente = null, dokumentTypen = null, weeks = null, person = null,
   jetzt = null, sd = null, qualis = null, dokumente = null, pflichten = null,
-  horizontTage = null,
+  horizontTage = null, maFunktionen = null,
 } = {}) {
   const { name, maId } = personTeile(person);
   if (!name && !maId) return null;
 
   const v = ablaufVorschau({
-    weeks, sd, maDokumente, dokumentTypen, qualis, dokumente, pflichten, jetzt, horizontTage,
+    weeks, sd, maDokumente, dokumentTypen, qualis, dokumente, pflichten, jetzt, horizontTage, maFunktionen,
   });
   if (!v || !Array.isArray(v.dossiers)) return null;
 

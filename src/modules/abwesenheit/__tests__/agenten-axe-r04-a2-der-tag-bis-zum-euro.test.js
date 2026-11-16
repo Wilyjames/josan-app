@@ -149,7 +149,7 @@ describe("R04 · A11 — ce que la paie lit d'ici, et ce qu'elle n'y lit pas", (
 
   it("③ un jour Krank tombé dans un Urlaub ne se paie qu'UNE fois, et c'est Krank qui gagne", () => {
     const urlaub = { id: "u", name: VOLL.name, typ: "urlaub", status: "genehmigt", von: "2026-06-01", bis: "2026-06-05" };
-    const krank = { id: "k", name: VOLL.name, typ: "krank", status: "genehmigt", von: "2026-06-03", bis: "2026-06-03" };
+    const krank = { id: "k", name: VOLL.name, typ: "krank", status: "genehmigt", fileId: "AU-k" /* 27.10 R3.2 : avec AU */, von: "2026-06-03", bis: "2026-06-03" };
     const belegt = belegteTageAusFakten({ ma: VOLL, antraege: [urlaub, krank] });
     expect(belegt["2026-06-03"], "un jour ne compte JAMAIS deux fois (n°217)").toBe("Krank");
     // Et le barème lui-même, joué à nu, tranche dans le même sens.

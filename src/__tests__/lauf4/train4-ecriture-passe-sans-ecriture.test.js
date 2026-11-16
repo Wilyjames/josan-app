@@ -49,6 +49,20 @@ function zellen() {
 
 const ZELLEN = zellen();
 
+/** 05.11.2026 (banc a9255347e) — L'ÉCRITURE VUE AU JOURNAL. L'acte d'une porte
+ *  de téléchargement (ou de toute porte dont la fiche déclare `audit.aktion`)
+ *  est SA LIGNE au journal : `abweichung` ne compte pas le journal parmi les
+ *  clefs écrites, d'où `geschrieben: []`. Le juge n'en a pas moins VU une
+ *  écriture — la ligne déclarée, parue après la clôture — et il la NOMME dans
+ *  `mesure.aktion` et dans son motif. La loi (« un vert qui affirme que
+ *  l'écriture passe doit avoir vu une écriture ») est tenue : ce n'est pas un
+ *  essai muet. Étroit : M2 seulement (« ohne » du code ou « entscheid » du
+ *  propriétaire), PASS seulement, la ligne nommée aux
+ *  deux endroits. */
+const journalGesehen = (k) => k.verdict === "PASS" && /^(ohne|entscheid):M2$/.test(String(k.stand || ""))
+  && k.mesure && typeof k.mesure.aktion === "string" && k.mesure.aktion
+  && String(k.motif || "").includes(`sa ligne « ${k.mesure.aktion} » au journal`);
+
 describe("train 4 · le verrou du mois n'accuse pas un appel qui n'a rien écrit", () => {
   it("le relevé existe, sinon ce témoin ne garde rien", () => {
     expect(ZELLEN.length, "aucune cellule CLOSED MONTH dans les preuves de la course")
@@ -80,7 +94,8 @@ describe("train 4 · le verrou du mois n'accuse pas un appel qui n'a rien écrit
       && k.mesure.ergebnis === "ok"
       && Array.isArray(k.mesure.geschrieben) && k.mesure.geschrieben.length === 0
       && k.verdict !== "FAIL"
-      && !/RIEN n'a été écrit/.test(k.motif || ""));
+      && !/RIEN n'a été écrit/.test(k.motif || "")
+      && !journalGesehen(k));
     expect(muettes.map((x) => `${x.datei} · ${x.id} · ${x.k.motif}`),
       "un essai qu'on n'a pas pu jouer le dit, il ne se tait pas").toEqual([]);
   });

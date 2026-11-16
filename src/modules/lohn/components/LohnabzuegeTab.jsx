@@ -13,16 +13,16 @@
 //  Refuser est un choix légitime, pas un oubli : la dette reste alors entière
 //  et le Kraftstoff en est averti, avec le motif.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
-import { euro, tsLabel, clean, gleicherName } from "../../../lib/format.js";
+import { tt } from "../../../i18n.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 50,50 » ne devient plus « 5050 »
+import { euroTausend as euro, tsLabel, clean } from "../../../lib/format.js"; import { monthLabel, berlinDatum } from "../../../lib/dates.js"; const anzeigeDatum = (x) => { const s = String(x == null ? "" : x); if (/^\d{4}-\d{2}$/.test(s)) return monthLabel(s); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return berlinDatum(s.slice(0, 10)); return s; };   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers · AUD-D16-G5-007 : « 2026-11-15 », « ✂ abgezogen · 2026-10 » étaient des clés du magasin — un mois s'écrit par son nom, un jour en TT.MM.JJJJ, le reste tel quel
 import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°114 : les VORSCHÜSSE retombent chez le Lohn — l'Übersicht à considérer.
 // n°115 : et la COUPE au salaire du 15.
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { abzugStand, abzugFaelligkeit } from "../../antraege/logic.js";
-import { berechneLohnMonat } from "../logic.js";
+import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { abzugVerfuegbar } from "../abzugVerfuegbar.js";   // B-13 Folge-2 (r363.6) : das AZK-Geld aus DERSELBEN Quelle wie Lohn-Monat und DATEV
 // 04.09 (R01 · A9) — « 39 OFFEN » a ete lu a 3,62:1 par la sonde ; l'encre
 // lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js";
@@ -33,10 +33,10 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // 04.09.2026 (décision C5) — le domaine « lohn_abzuege » : qui tranche une coupe.
 // 05.09.2026 (S19) — et le refus qui NOMME ce domaine, ici comme à la porte.
 import { darfLohn, rechtEntzogenText } from "../rechte.js";
-// 04.09.2026 — RÈGLE (1) DE WILFRID : couper un salaire est l'acte le plus
+// 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx";   // T07
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -89,8 +89,8 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
     if (!ja) return;
     setBusy(true);
     try {
-      const r = await bestaetigen({ id: l.id });
-      toast && toast(`✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}`);
+      const r = await abzugBestaetigenMitAusweg({ l, bestaetigen, fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${anzeigeDatum(folge)} ${tt("buchen?")}`, text: `${l.maName || l.maId} · ${euro(l.betrag)} · ${l.grund || "—"}`, details: `${anzeigeDatum(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${anzeigeDatum(folge)} ${tt("abgezogen; das Kraftstoff-Konto des Mitarbeiters steht danach auf null.")}`, gefahr: true, okLabel: `${tt("Auf")} ${anzeigeDatum(folge)} ${tt("buchen")}` }) }); if (!r) { setBusy(false); return; }   // P053-1 : un mois clos n'oblige plus à rouvrir une clôture
+      toast && toast((r.geschlossenVon ? `${anzeigeDatum(r.geschlossenVon)} ${tt("ist abgeschlossen — Abzug mit Lohn")} ${anzeigeDatum(r.lohnabzug.monat)} · ` : "") + `✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}` + (r.verschobenVon ? ` · ${tt("Lohn")} ${r.verschobenVon} ${tt("ist schon freigegeben — Abzug mit Lohn")} ${r.lohnabzug.monat}` : ""), (r.verschobenVon || r.geschlossenVon) ? "warn" : undefined);   // décision Proprietaire 10.11 (tank M4) : le report se dit
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };
@@ -127,7 +127,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
     <div className="kf-saldozeile" data-anker="chefin-lohn-abzuege" data-id={l.id}>
       <b className="kf-saldozeile-n">{l.maName || l.maId}</b>
       <b className="kf-bew-b neg">{euro(l.betrag)}</b>
-      <span className="fns">{l.monat}</span>
+      <span className="fns">{anzeigeDatum(l.monat)}</span>
       <span className="fns">{l.grund}</span>
       <span className={"kf-chip " + chip.klasse}>{chip.ic} {tt(chip.label)}</span>
 
@@ -136,9 +136,9 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
           ils lisent désormais le domaine « lohn_abzuege ». Le refus se LIT :
           un bouton absent sans un mot oblige à deviner ce qu'il fallait être. */}
       {l.status === "vorgeschlagen" && darfAbzug && <>
-        <button className="btn-prim sm no-print" disabled={busy} onClick={ok}>
+        <button className="btn-prim sm no-print" data-anker="lohn-abzuege-kraftstoff-decide" data-wert="bestaetigen" data-id={l.id} disabled={busy} onClick={ok}>
           💶 {tt("Abzug bestätigen")}</button>
-        <button className="btn-ghost sm no-print" disabled={busy}
+        <button className="btn-ghost sm no-print" data-anker="lohn-abzuege-kraftstoff-decide" data-wert="ablehnen" data-id={l.id} disabled={busy}
           onClick={() => setAblOffen((v) => !v)}>{tt("Ablehnen")}</button>
       </>}
       {/* 05.09.2026 · S19 — le refus NOMME le droit. « Nur die Lohnbuchhaltung
@@ -161,7 +161,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
         {l.gekuerzt ? ` · ${tt("gekürzt von")} ${euro(l.gekuerzt)}` : ""}
       </span>}
       {l.status === "bestaetigt" && darfZurueck && !stoOffen &&
-        <button className="btn-ghost sm no-print" disabled={busy}
+        <button className="btn-ghost sm no-print" disabled={busy || !!l.rueckzahlungId} title={l.rueckzahlungId ? tt("Mit dem Lohn aufgerechnete Rückzahlung — sie wird unter Kraftstoff › Rückzahlungen wieder geöffnet") : undefined}
           data-anker="lohn-abzuege-kraftstoff-storno" data-id={l.id}
           onClick={() => { setStoOffen(true); setStoGrund(""); }}>
           ↩ {tt("Entscheidung zurücknehmen")}</button>}
@@ -202,7 +202,11 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   einsaetze = [], sd = null, konfig = null, ist = {}, statusMap = null, drole = null,
   // I1 · update 16 : le plafond d'une retenue se calcule sur le Brutto du
   // mois — donc sur le DECOMPTE, pas sur la proposition.
-  befund = null }) {
+  befund = null,
+  // R3.3 : les absences PAYÉES du mois (Urlaub, Krank, UP, Feiertag) — la même
+  // carte que Lohn-Monat ; sans elle, le plafond d'une retenue ne voyait que
+  // les Schichten (500 € coupés à 144 € pour un Brutto réel de 1 584 €).
+  kategorienJeMaFuer = null, sonderfaelle = undefined }) {
   // 04.09.2026 — QUI REVIENT SUR UNE RETENUE. Les DEUX portes de retour de cet
   // écran (carburant et Vorschuss) jugent contre le domaine « abschluss » —
   // c'est la même matière que la clôture du mois : la paie d'un mois. L'écran
@@ -216,7 +220,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   const darfAbzug = darfLohn("lohn_abzuege", drole || "", schreibRechte);
   // 05.09.2026 · S19 — la MÊME phrase que la porte du dépôt, nommant le domaine.
   const rechtText = rechtEntzogenText("lohn_abzuege", schreibRechte);
-  const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null });
+  const az = useLohnabzuege({ monat, bearbeiter, rolle: drole || null }); const { fuer: azkAuszahlungFuer, sperre: azkSperre } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer: kategorienJeMaFuer || undefined, ist, befund }); const ausgleichFuer = useLohnAusgleich({ sd, einsaetze, konfig, ist, statusMap, kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer });   // B-13 Folge-2 : der Plafond (Brutto des Monats) trägt das AZK-Geld wie DATEV (1007) ; solange die Kette lädt oder nicht geladen werden konnte, wird nicht gekürzt (Plafond wäre zu niedrig)
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
   // Voir le commentaire du total des Vorschüsse, plus bas : « abgezogen » est
   // ici le statut `bestaetigt` (STATUS_CHIP l.43), le seul qui coupe vraiment
@@ -285,7 +289,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // 11.08 — CE QUE LE MOIS PEUT ENCORE PORTER.
   //
   // Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €, et
-  // un versement de −116,84 €. Décision de Wilfrid : « refuse la coupe qui
+  // un versement de −116,84 €. Décision de Proprietaire : « refuse la coupe qui
   // dépasse, reporte le reste au mois suivant ».
   //
   // Le plafond = le Brutto du mois de paie visé, MOINS ce qui y est déjà
@@ -308,23 +312,24 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     if (!sd || !einsaetze.length) return null;
     const m = String(lohnMonat || "").slice(0, 7);
     if (!m) return null;
-    const monat = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap, befund });
+    // LOT K 1 (11.11.2026) · D-c — LA RECETTE COMMUNE, Ausgleich compris. Ce
+    // calcul passait ses arguments à la main, sans l'Ausgleich d'un mois
+    // rouvert : « verfügbar » n'était pas le Brutto que le Lohn-Monat paie
+    // (monde du banc : novembre 750,00 € au Lohn-Monat, 630,00 € ici).
+    // `ausgleichFuer` vient du bâtisseur du MonatTab (useLohnAusgleich.js) et
+    // entre comme dans `lohnMonatArgumente` : la carte `jeMa`, ou rien.
+    const ag = ausgleichFuer(m); const monat = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap, befund, sonderfaelle, ...(ag && ag.jeMa ? { ausgleichJeMa: ag.jeMa } : {}),
+      kategorienJeMa: kategorienJeMaFuer ? kategorienJeMaFuer(m) : undefined, azkAuszahlungJeMa: azkAuszahlungFuer(m) });
     // n°321 : le « disponible » d'une retenue se calcule sur le Brutto du mois.
     // La ligne de paie porte le nom de la CELLULE, `name` vient des Stammdaten.
     // Ne pas retrouver la ligne rendait `null` — donc AUCUN plafond de retenue.
-    const r = ((monat || {}).rows || []).find((x) => gleicherName(x.name, name));
-    if (!r) return null;
-    const brutto = r.bruttoGerundet != null ? r.bruttoGerundet : r.brutto;
-    let schon = 0;
-    for (const v of (((vq.data || {}).antraege) || [])) {
-      if (!v || v.typ !== "vorschuss" || !gleicherName(v.name, name)) continue;
-      for (const z of (Array.isArray(v.abzuege) ? v.abzuege : []))
-        if (String(z.monat || "").slice(0, 7) === m) schon += (+z.betrag || 0);
-    }
-    for (const l of (az.liste || []))
-      if (l && l.status === "bestaetigt" && gleicherName(l.maName, name)
-        && String(l.monat || "").slice(0, 7) === m) schon += (+l.betrag || 0);
-    return Math.max(0, Math.round((brutto - schon) * 100) / 100);
+    // La soustraction (Brutto − Vorschüsse déjà coupés − carburant confirmé du
+    // même mois) vit dans `abzugVerfuegbar.js`, où un banc la joue.
+    return abzugVerfuegbar({ name, monat: m, zeilen: (monat || {}).rows || [],
+      vorschuesse: ((vq.data || {}).antraege) || [], kraftstoff: az.liste || [] });
+    // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
+    // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
+    // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
   };
 
   // ============================================================
@@ -340,7 +345,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   //  retour (↩ juste en dessous). Sans `eingabe`, `frage()` rend un BOOLÉEN.
   // ============================================================
   const abziehen = async (a, extra = {}) => {
-    const teil = extra.betrag === "" || extra.betrag == null ? null : +extra.betrag;
+    if (azkSperre) { toast && toast(tt(azkSperre.art === "fehler" ? "AZK-Kette nicht geladen — Abzug gesperrt, sonst wäre die Obergrenze (Brutto mit AZK-Geld) falsch. Seite neu laden." : "AZK-Kette wird geladen — Abzug gleich noch einmal starten."), "err"); return; } const teil = extra.betrag === "" || extra.betrag == null ? null : +extra.betrag;
     const ja = await frage({
       titel: tt("Vom Lohn abziehen?"),
       text: `${a.name || a.maId || "—"} · ${euro(teil == null ? a.betrag : teil)}`,
@@ -452,8 +457,8 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     <>
     {/* n°114/115 : L'ÜBERSICHT DES VORSCHÜSSE + LA COUPE AU 15. */}
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">💸</span>
-        <span className="sec-t">{tt("VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15.")} ({vorschuesse.length})</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("💸")}</span>
+        <span className="sec-t">{tt("VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15.")} ({vq.isError ? "?" : vorschuesse.length})</span>
         <span className="grow" />
         {vUeberfaellig.length > 0 &&
           <span className="kf-chip rot">{vUeberfaellig.length} {tt("überfällig")}</span>}
@@ -465,7 +470,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Jeder gewährte Vorschuss steht hier mit Name, Datum und Betrag. Er wird beim GEHALT AM 15. abgezogen: bis zum 15. gewährt → 15. dieses Monats; danach → 15. des Folgemonats. Der Klick „am 15. abgezogen“ schließt den Vorgang, hält ihn im Verlauf fest und informiert den Mitarbeiter.")}</div>
-        {!vorschuesse.length && <div className="hint lohn-leer">{tt("Keine Vorschuss-Anträge.")}</div>}
+        {vq.isError && <div className="hint warn" role="alert" data-testid="vorschuss-nicht-lesbar">{tt("Vorschuss-Anträge konnten nicht gelesen werden — die Liste ist NICHT leer, sie ist unbekannt. Vor dem Abzug am 15. bitte neu laden.")}{" "}<button type="button" className="linkbtn" onClick={() => vq.refetch()}>{tt("Neu laden")}</button></div>}{!vq.isError && vq.isLoading && <div className="hint lohn-leer">{tt("Vorschuss-Anträge werden geladen …")}</div>}{!vq.isError && !vq.isLoading && !vorschuesse.length && <div className="hint lohn-leer">{tt("Keine Vorschuss-Anträge.")}</div>}{/* 12.11.2026 · AF-15 (M1.ba-03) — une panne n'est pas une liste vide : la lecture tombée affichait « (0) Keine Vorschuss-Anträge » et la retenue du 15. s'oubliait. */}
         {!!vorschuesse.length &&
           /* 05.09.2026 — PREMIUM §9.2 : neuf colonnes d'argent ne se lisent pas
              sur 360 px. Sous 620 px chaque avance devient une carte dont chaque
@@ -486,14 +491,14 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                     <td className="tnum fns" data-lbl={tt("Beantragt am")}>{tsLabel(a.createdAt)}</td>
                     <td className="tnum fns" data-lbl={tt("Genehmigt am")}>{a.entschiedenAm ? tsLabel(a.entschiedenAm) : a.status === "genehmigt" ? tsLabel(a.updatedAt) : "—"}</td>
                     <td className="tnum" data-lbl={tt("Abzug fällig (15.)")}>{st.faellig
-                      ? <b style={st.stufe === "ueberfaellig" ? { color: "#A2332F" } : undefined}>{st.faellig}</b>
+                      ? <b style={st.stufe === "ueberfaellig" ? { color: "#A2332F" } : undefined}>{anzeigeDatum(st.faellig)}</b>
                       : "—"}</td>
                     <td className="fns" data-lbl={tt("Grund")}>{a.grund || "—"}</td>
                     <td className="fns" data-lbl={tt("Entschieden von")}>{a.bearbeitetVon || "—"}</td>
                     <td data-lbl={tt("Status")}>
                       {a.status === "abgezogen"
-                        ? <span className="kf-chip blau">✂ {tt("abgezogen")}{a.abzugMonat ? " · " + a.abzugMonat : ""}</span>
-                        : a.status === "abgelehnt" ? <span className="kf-chip rot">✕ {tt("abgelehnt")}</span>
+                        ? <span className="kf-chip blau">✂ {tt("abgezogen")}{a.abzugMonat ? " · " + anzeigeDatum(a.abzugMonat) : ""}</span>
+                        : a.status === "abgelehnt" ? <span className="kf-chip grau" data-l30="abgelehnt-grau">✕ {tt("abgelehnt")}</span>
                         : a.status === "genehmigt"
                           ? <>
                             <span className={"kf-chip " + (st.stufe === "ueberfaellig" ? "rot" : "gruen")}>
@@ -546,9 +551,9 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                               maison (`kf-betrag`) au lieu d'un maxWidth de 90,
                               et une étiquette qui ne s'efface pas. */}
                           <label className="lbl">{tt("Betrag")}
-                            <input className="inp sm kf-betrag" type="number" min="0"
-                              max={st.rest != null ? st.rest : a.betrag}
-                              value={teilBetrag} onChange={(e) => setTeilBetrag(e.target.value)} /></label>
+                            <ZahlFeld className="inp sm kf-betrag" geld
+                              value={teilBetrag}
+                              onChange={(e) => setTeilBetrag(e.target.value)} /></label>
                           <label className="lbl grow" style={{ minWidth: 0 }}>
                             {tt("Grund der Abweichung (Pflicht)")}
                             <textarea className="inp ta" rows={3}
@@ -590,7 +595,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                             ? <button className="btn-ghost sm" disabled={busyId === a.id}
                                 title={tt("Der Abzug wird zurückgenommen — die Schuld steht wieder offen.")}
                                 onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoGrund(""); }} data-anker={"lohn-abzuege.storno-oeffnen." + a.id + "." + i}>
-                                ↩ {euro(z.betrag)}{z.monat ? " · " + z.monat : ""}</button>
+                                ↩ {euro(z.betrag)}{z.monat ? " · " + anzeigeDatum(z.monat) : ""}</button>
                             : <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
                                 {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
                                 <label className="lbl grow" style={{ minWidth: 0 }}>
@@ -614,7 +619,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       </div>
     </section>
     <section className="sec" data-anker="lohn-abzuege-kraftstoff-decide">
-      <div className="sec-h"><span className="sec-n">💶</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
         <span className="sec-t">{tt("KRAFTSTOFF-ABZÜGE")} ({az.liste.length})</span>
         <span className="grow" />
         {az.offen.length > 0 &&
@@ -642,7 +647,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
             darfZurueck={darfZurueck} darfAbzug={darfAbzug} rechtText={rechtText} toast={toast} />
         ))}
       </div>
-    </section>
+    </section><FuhrparkAbzuegeTeil monat={monat} bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darfAbzug={darfAbzug} rechtText={rechtText} />{/* T07 : rien tant que fuhrpark:bussgeld_abzug est AUS */}
     </>
   );
 }

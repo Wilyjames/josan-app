@@ -116,7 +116,7 @@ describe("bearbeiten — la ligne survit, le chiffre bouge", () => {
     expect(sp.grund).toBe("Zwei Stunden waren Baustelle");
     const g = globalThis.__glockenBuero7.find((n) => n.an === "ma:" + MA);
     expect(g, "c'est SA paie : il l'apprend").toBeTruthy();
-    expect(g.text).toContain("7.5");
+    expect(g.text).toContain("7,5"); // lohn1 B8 : la cloche parle allemand (virgule, comme azk.js:73) ; la trace vorher/nachher (donnée) garde 7.5
   });
 });
 

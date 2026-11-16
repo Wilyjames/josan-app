@@ -25,7 +25,7 @@
 //
 //  `null` = je ne sais pas · `[]` = je sais, et il n'y en a aucun.
 // ============================================================
-import { DEMO, istGlobalDemo, istTeamModus } from "../../lib/storage.js";
+import { DEMO, istGlobalDemo, istTeamModus } from "../../lib/storage.js"; import { geteiltLesen, geteiltVergessen, LESE_FRISCH_MS } from "../../data/leseGeteilt.js"; import { perfSchalterAn, PERF_PROFIL_MERKEN_SCHALTER, PERF_PROFIL_MERKEN_MS } from "../../lib/imLeerlauf.js";   // H7 (train 42)
 
 /** Une ligne du serveur, remise dans la forme que l'écran lit déjà
  *  (`{ id, monat, fname, fileId, ts }` — la même que le magasin). */
@@ -47,9 +47,17 @@ export async function meineLohnabrechnungen() {
   try {
     const { supabase } = await import("../../supabase.js");
     if (!supabase) return null;
-    const { data, error } = await supabase.rpc("meine_lohnabrechnungen");
+    // H7 (train 42) · 04-12 : LOT M garde déjà cette lecture 30 s ; le registre du
+    // train 42 demande 5 min. Il n'y a donc qu'une DURÉE à changer, pas un cache à
+    // écrire. AUS (défaut) = LESE_FRISCH_MS, la durée de la maison, au bit près.
+    const frischMs = perfSchalterAn(PERF_PROFIL_MERKEN_SCHALTER) ? PERF_PROFIL_MERKEN_MS : LESE_FRISCH_MS;
+    const schluessel = ["lohn", "meine-abrechnungen"];
+    const { data, error } = await geteiltLesen(schluessel, () => supabase.rpc("meine_lohnabrechnungen").then((r) => { if (r && r.error) throw r.error; return { data: r ? r.data : null, error: null }; }), { frischMs });   // LOT M (11.11) : le retour sur le Profil ne relit pas (30 s ; oubli : cloche, compte) ; un refus n'est jamais gardé (il tombe dans le catch → null, comme avant)
     // `42883` (fonction inconnue) et tout autre refus : on ne sait pas.
-    if (error || !Array.isArray(data)) return null;
+    // H7 : et une ignorance ne se garde pas. C'était un défaut du jour — un `data`
+    // non-tableau restait 30 s dans la mémoire partagée comme si c'était une
+    // réponse ; à 5 min ce serait dix fois pire. On l'oublie tout de suite.
+    if (error || !Array.isArray(data)) { geteiltVergessen(schluessel); return null; }
     return data.map(ausReihe).filter((x) => x.id || x.fileId);
   } catch {
     return null;

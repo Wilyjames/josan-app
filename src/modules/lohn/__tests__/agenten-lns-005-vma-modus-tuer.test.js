@@ -1,7 +1,8 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  BEFUND LNS-005 — LA PORTE DU RÉGIME VMA. Banc, 05.09.2026.
 //
-//  ORDRE DE WILFRID (05.09, 23 h 15) : « programme de telle sorte qu'on puisse
+//  ORDRE DE PROPRIETAIRE (05.09, 23 h 15) : « programme de telle sorte qu'on puisse
 //  choisir soit A soit B ». Le choix déplace 14,00 € par jour et par homme —
 //  910,00 € sur les deux mois du monde VT-LNS. Un tel geste ne se fait pas
 //  par un dépôt d'objet dans un magasin : il traverse une PORTE, et la porte
@@ -70,7 +71,7 @@ describe("LNS-005 · la porte du régime VMA — ① le droit", () => {
 describe("LNS-005 · la porte du régime VMA — ② le mois clos", () => {
   it("une date d'effet DANS un mois clos est refusée, et la sortie est nommée", async () => {
     await abschlussRepository.schliessen({
-      monat: "2026-09", akteur: "Wilfrid", rolle: "master", erzwungen: true,
+      monat: "2026-09", akteur: "Proprietaire", rolle: "master", erzwungen: true,
       schnappschuss: { lohn: { mitarbeiter: 1, netMin: 0, brutto: null, auszahlung: null } },
     });
     await expect(setzen({ modus: "auszahlung", gueltigAb: "2026-09-15" }))

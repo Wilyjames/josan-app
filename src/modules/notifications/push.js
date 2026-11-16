@@ -11,7 +11,7 @@
 //  pushAbmelden()        — au depart voulu : l appareil cesse d etre a ce compte.
 //  pushProbeSenden()     — une notification de test vers CET appareil seul.
 //
-//  24.09.2026, decision de Wilfrid (« Construire la chaine ») : la carte ne
+//  24.09.2026, decision de Proprietaire (« Construire la chaine ») : la carte ne
 //  dit « aktiv » que si un envoi PEUT parvenir a cet appareil, c est a dire si
 //  quatre choses sont vraies ensemble, et chacune se relit :
 //    ① la cle est servie (le build porte VITE_VAPID_PUBLIC_KEY) ;
@@ -66,7 +66,7 @@ export function bauePushPayload(n) {
   return {
     titel: (n && n.titel) || "Josan Cockpit",
     text: (n && n.text) || "",
-    url: "/?notif=" + (n && n.id),
+    url: "/?notif=" + encodeURIComponent(String(n && n.id)),   // AUDIT-1111 komm N2 : « + & # » d'un id de Baustelle ne cassent plus le lien (miroir Edge : chef-serveur-2)
     id: n && n.id,
     prioritaet: (n && n.prioritaet) || "info",
     tag: "josan-" + (n && n.id),
@@ -127,6 +127,13 @@ const ua = () => (typeof navigator !== "undefined" ? navigator.userAgent : null)
 function inhaberLesen() { try { return localStorage.getItem(PUSH_INHABER_KEY) || null; } catch { return null; } }
 function inhaberSetzen(id) { try { if (id) localStorage.setItem(PUSH_INHABER_KEY, id); } catch { /* stockage refuse */ } }
 function inhaberVergessen() { try { localStorage.removeItem(PUSH_INHABER_KEY); } catch { /* stockage refuse */ } }
+// 09.11.2026 (Proprietaire : « quand on a eingeschaltet, ça redemande à chaque fois ») : la déconnexion voulue désabonne
+// l'appareil (S70, la paie du compte d'avant ne doit pas arriver chez le suivant) — mais LE MÊME compte qui revient
+// sur CE téléphone, permission toujours accordée, est réabonné sans rien redemander. Le marqueur ne dit que « qui
+// était là » ; un autre compte ne le reprend jamais. « Ausschalten » (unsubscribeFromPush) l'efface : là, la personne a dit non.
+const PUSH_ZULETZT_KEY = PUSH_INHABER_KEY + ".zuletzt";
+function zuletztLesen() { try { return localStorage.getItem(PUSH_ZULETZT_KEY) || null; } catch { return null; } }
+function zuletztSetzen(id) { try { if (id) localStorage.setItem(PUSH_ZULETZT_KEY, id); else localStorage.removeItem(PUSH_ZULETZT_KEY); } catch { /* stockage refuse */ } }
 async function eigeneProfilId() {
   try {
     const { supabase } = await import("../../supabase.js");
@@ -155,8 +162,8 @@ export async function getPushStatus() {
   const kette = await notificationsRepository.istPushKetteBereit();
   if (!kette || kette.bereit !== true) return "nicht_bereit";
   const sub = await reg.pushManager.getSubscription();
-  if (!sub) return "inaktiv";
-  const r = await pushAbgleich({ reg, sub });
+  // 09.11 : sans abonnement, le même compte revenu sur ce téléphone est réabonné en silence (pushAbgleich) avant de redemander
+  const r = await pushAbgleich(sub ? { reg, sub } : { reg });
   return r.zustand === "aktiv" ? "aktiv" : "inaktiv";
 }
 
@@ -180,12 +187,21 @@ export async function pushAbgleich(opt = {}) {
     const reg = opt.reg || (await navigator.serviceWorker.getRegistration());
     if (!reg) return { zustand: "kein_sw" };
     let sub = opt.sub || (await reg.pushManager.getSubscription());
+    const profilId = opt.profilId || (await eigeneProfilId());
+    // 05.11.2026 · E5 — L'ABONNEMENT EXPIRÉ SE REPREND. Le navigateur peut
+    // perdre l'abonnement (service push qui l'a retiré, worker réinstallé,
+    // pushsubscriptionchange sans fenêtre ouverte). La permission reste
+    // accordée et cet appareil est À CE COMPTE (inhaber) : on se réabonne sans
+    // rien demander. Un autre compte sur l'appareil ne déclenche rien.
+    let wiederAbonniert = false;
+    if (!sub && profilId && (inhaberLesen() === profilId || zuletztLesen() === profilId)) {
+      try { sub = await neuAbonnieren(reg, null); wiederAbonniert = !!sub; } catch { sub = null; }
+    }
     if (!sub) return { zustand: "kein_abo" };
     //  Une paire VAPID renouvelee : l abonnement d avant ne recevra plus rien.
     //  La permission est deja donnee, se reabonner ne demande rien a personne.
     if (!schluesselPasst(sub, vapid())) sub = await neuAbonnieren(reg, sub);
-    const profilId = opt.profilId || (await eigeneProfilId());
-    const einwilligung = opt.einwilligung === true || einwilligungVermutet(inhaberLesen(), profilId);
+    const einwilligung = opt.einwilligung === true || wiederAbonniert || einwilligungVermutet(inhaberLesen(), profilId);
     let zustand = await notificationsRepository.pushGeraetAbgleichen(sub.toJSON(), ua(), { einwilligung });
     if (zustand === "abgelehnt") {
       sub = await neuAbonnieren(reg, sub);
@@ -208,9 +224,10 @@ export async function pushAbmelden() {
     if (pushSupport() === "unsupported") return { ok: true, nichts: true };
     const reg = await navigator.serviceWorker.getRegistration();
     const sub = reg && (await reg.pushManager.getSubscription());
-    if (!sub) { inhaberVergessen(); return { ok: true, nichts: true }; }
+    if (!sub) { zuletztSetzen(inhaberLesen() || zuletztLesen()); inhaberVergessen(); return { ok: true, nichts: true }; }
     try { await notificationsRepository.deletePushSubscription(sub.endpoint); } catch { /* la session est peut-etre deja morte : le serveur liberera l appareil au prochain compte */ }
     await sub.unsubscribe();
+    zuletztSetzen(inhaberLesen() || zuletztLesen());   // 09.11 : le même compte, revenu ici, sera réabonné sans question
     inhaberVergessen();
     return { ok: true };
   } catch (e) {
@@ -265,7 +282,7 @@ export async function unsubscribeFromPush() {
   //  navigateur soit desabonne, et la carte reste vraie (« aktiv », toast).
   await notificationsRepository.deletePushSubscription(sub.endpoint);
   await sub.unsubscribe();
-  inhaberVergessen();
+  inhaberVergessen(); zuletztSetzen(null);   // 09.11 : « Ausschalten » est un non — rien ne se réabonne seul
   return { ok: true };
 }
 

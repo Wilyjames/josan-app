@@ -10,7 +10,7 @@
 //  /monat énoncent la leur ; /plan, non. Le mot même de la bascule
 //  n'apparaissait nulle part : zéro « Zeitumstellung » dans tout `src/`.
 //
-//  LA RÈGLE, tranchée par Wilfrid le 21.10 au soir et écrite au Soll
+//  LA RÈGLE, tranchée par Proprietaire le 21.10 au soir et écrite au Soll
 //  (CONSIGNES-SIM5 §0 bis) : « Tranche en heures écoulées : la nuit du
 //  25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence
 //  réelle), pour le repos et la paie. » Cet écran l'ÉNONCE ; il ne la
@@ -42,7 +42,7 @@
 //  `tt()` rend l'allemand, qui EST la clef : la maison fait ainsi partout.
 //  Le nombre (25 / 23) s'INTERPOLE — il n'entre jamais dans la clef.
 // ============================================================
-import { revDate } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js";
 
 /** La clef i18n, avec son gabarit. Le nombre n'y est pas, et n'y sera jamais. */
 export const ZEITUMSTELLUNG_REGEL =
@@ -60,12 +60,12 @@ export const ZEITUMSTELLUNG_REGEL =
  *   pas une règle.
  */
 export function umstellungsNacht(montag) {
-  const m = revDate(montag);
-  if (!m) return null;
-  const j = m.getFullYear(), mo = m.getMonth(), t = m.getDate();
-  // Midi local du jour `i` de la semaine. Le constructeur normalise le
+  let tag0 = berlinTag(montag);   // 11.11.2026 : le jour DE BERLIN, pas celui du poste — en UTC ou à l'étranger la règle se taisait (ou parlait la mauvaise semaine)
+  if (!tag0) return null;
+  if (new Date(`${tag0}T12:00:00Z`).getUTCDay() === 0) tag0 = berlinTagPlus(tag0, 1);   // un lundi rangé à l'est de Berlin : son minuit est encore dimanche soir ici
+  // Midi DE BERLIN du jour `i` de la semaine. `berlinTagPlus` normalise le
   // débordement de mois et d'année : la semaine 28.12–03.01 est juste.
-  const mittag = (i) => new Date(j, mo, t + i, 12, 0, 0, 0);
+  const mittag = (i) => { const [j, mo, t] = berlinTagPlus(tag0, i).split("-"); return berlinInstant(j, mo, t, 12) || new Date(NaN); };
   // Six nuits, toutes ENTIÈREMENT dans la semaine affichée : lundi→mardi
   // jusqu'à samedi→dimanche. Dans l'Union, la bascule tombe toujours sur la
   // dernière ; la boucle ne le suppose pas pour autant.

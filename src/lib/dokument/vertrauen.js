@@ -110,14 +110,14 @@ export const FREIGABE_PRUEFUNGEN = Object.freeze([
 export function freigabePflichtPruefen(dokument, gabarit) {
   const d = normDokument(dokument);
   if (!d) return refus("unbekanntes_dokument");
-  // 02.10.2026 — DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // 02.10.2026 — DÉCISION DE PROPRIETAIRE : « tout ne doit pas être complet pour
   // aller faire signer… dès que le LN-Manager freigeben, ça doit être
   // considéré comme complet ».
   //
   // Une Pflichtangabe ouverte REFUSAIT ici la libération. La signature, elle,
   // exige une version complète OU libérée (`darfZoneUnterschreiben`). Les deux
   // ensemble faisaient qu'un LN incomplet ne pouvait jamais être ni libéré ni
-  // signé : la décision de Wilfrid serait restée lettre morte.
+  // signé : la décision de Proprietaire serait restée lettre morte.
   //
   // Les Pflichtangaben ouvertes ne refusent donc plus la libération : c'est le
   // LN-Manager qui en prend la responsabilité, et sa décision est tracée. Elles
@@ -342,6 +342,46 @@ export function freigabeGemessen(gabarit, { plan = null, einsaetze = null, empfa
  *  NachweisPanel, KastenAuftrag). Deux sens sous un seul nom est un piège muet
  *  — celui qui importe le mauvais ne voit aucune erreur de compilation.
  */
+/**
+ *  l-revue-b (11.11.2026) — LA PIÈCE A-T-ELLE QUITTÉ LA MAISON ?
+ *
+ *  La maison avait déjà tranché le critère, en toutes lettres, dans
+ *  `ablage.js` (l.1222) : « `versenden` et `teilen` figent, eux : la pièce a
+ *  quitté la maison » — et `heruntergeladen` ne fige pas, parce qu'un fichier
+ *  descendu sur son propre appareil n'est pas un artefact parti.
+ *
+ *  Mais la QUESTION était écrite deux fois, et les deux copies avaient déjà
+ *  divergé : `versenden` listait trois états, `korrigieren` quatre. « Deux
+ *  copies d'une règle finissent par différer » : elle n'a plus qu'un corps,
+ *  ici, à côté d'`istVerteilt` qu'elle appelle.
+ *
+ *  LES QUATRE ÉTATS. `gesendet` est le fait que le bouton « Als gesendet
+ *  markieren » affirme — « für ein Dokument, das außerhalb der App verschickt
+ *  wurde (E-Mail, Papier) ». Les trois autres (`zurück`, `unterschrieben`,
+ *  `abgelehnt`) ne s'atteignent QUE depuis `gesendet` (`DOKUMENT_UEBERGAENGE`,
+ *  objekt.js) : ils disent donc la même chose, plus tard.
+ *
+ *  `archiviert` n'est PAS dans la liste : il est déjà refusé partout comme
+ *  état clos (`eingefroren`), et le confondre avec « parti » dirait à
+ *  l'appelant d'en tirer une version neuve alors que rien ne se tire d'un
+ *  document clos.
+ *
+ *  ET CE N'EST PAS LA QUESTION DE `ablage.js` l.1830 ET l.1981, qui gardent
+ *  leur propre lecture — volontairement, et il ne faut PAS les unifier avec
+ *  celle-ci. Elles demandent « faut-il GARDER la feuille déjà rangée plutôt
+ *  que la refabriquer ? », et pour cela `archiviert` compte aussi : la feuille
+ *  d'un document clos ne se refabrique certainement pas. Celle-ci demande
+ *  « la pièce est-elle PARTIE, donc faut-il une version neuve ? », où
+ *  `archiviert` serait une réponse fausse. Deux questions, deux lectures ; le
+ *  nom de chacune le dit.
+ */
+export function istUnterwegs(dokument) {
+  const d = dokument && typeof dokument === "object" ? dokument : null;
+  if (!d) return false;
+  if (istVerteilt(d)) return true;
+  return [Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT].includes(d.zustand);
+}
+
 export function planPlatzFuer(plan, pflicht) {
   const bloecke = plan && typeof plan === "object" && Array.isArray(plan.bloecke) ? plan.bloecke : null;
   if (!bloecke || !pflicht || typeof pflicht !== "object") return null;
@@ -758,7 +798,7 @@ export function korrekturAnfrageAusEntscheidung(e) {
   const a = ANFRAGE_ARTEN.includes(n.anfrageArt) ? n.anfrageArt : null;
   if (!a || !n.grund) return null;
   return {
-    art: a, von: n.von, am: n.am, version: n.version, grund: n.grund,
+    art: a, von: n.von, am: n.am, version: n.version, grund: n.grund, ...(n.grundCode ? { grundCode: n.grundCode } : {}),   // B-06 (K1E-08) : le code du motif choisi, s'il y en a un
     // `null` = le demandeur n'a nommé AUCUNE cellule (il parle du document) ;
     // `[]` = il a ouvert la liste et n'en a coché aucune. Les deux ne se lisent
     // pas pareil, et une demande sans cellule reste une demande.
@@ -1142,9 +1182,9 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
   //  bloquait pour toujours l'acceptation du soir. Ne restent ouvertes que les
   //  demandes posterieures a la derniere acceptation.
   const letzteAnnahme = kontrollEntscheidungen.filter((e) => e.art === D_ANGENOMMEN).pop() || null;
-  const angenommenAm = letzteAnnahme ? txt(letzteAnnahme.am) : null;
+  const angenommenAm = letzteAnnahme ? Date.parse(txt(letzteAnnahme.am)) : NaN; // n°59 : des instants, pas du texte (fin de fichier)
   const offeneAnfragen = anfragen === null ? null
-    : (angenommenAm ? anfragen.filter((a) => txt(a.am) > angenommenAm) : anfragen);
+    : (Number.isFinite(angenommenAm) ? anfragen.filter((a) => anfrageNachAnnahme(a, angenommenAm)) : anfragen);
   const kontrolle = d.zustand === Z_ABGELEHNT
     ? dim("kontrolle", "abgelehnt", { zustand: d.zustand })
     : offeneAnfragen !== null && offeneAnfragen.length
@@ -1264,3 +1304,35 @@ export const VERTRAUEN_ZUSTAENDE_GUELTIG = [
 
 /** Témoin : les trois arts du bloc des signatures sont ceux du contrat. */
 export const VERTRAUEN_ARTEN_GUELTIG = Object.values(UNTERSCHRIFT_ART).length === 3;
+
+// dokumentDimensionen — note du n°59 (l-revue-b, repliée en fin de fichier, règle de forme s-lib37) :
+//  l-revue-b (11.11.2026) · n°59 — DEUX INSTANTS NE SE COMPARENT PAS COMME
+//  DU TEXTE, et c'est une ACCEPTATION qu'ils gardent.
+//
+//  Le filtre comparait `txt(a.am) > angenommenAm`, soit deux CHAÎNES. Deux
+//  horodatages ISO du même instant peuvent s'écrire de deux façons (`Z` ou
+//  un décalage `+01:00`), et le classement texte se trompe alors : une
+//  acceptation notée `2026-11-11T18:00:00+01:00` (= 17:00 Z) passait pour
+//  POSTÉRIEURE à une correction demandée à `2026-11-11T17:30:00.000Z`. La
+//  demande était jetée, et le dossier disait « Vom Manager angenommen »
+//  alors qu'une correction avait été demandée depuis — le faux vert que le
+//  §3.6 interdit en toutes lettres, et celui qui mène à la suite du
+//  traitement. En miroir, une demande ANTÉRIEURE écrite avec un décalage
+//  rouvrait un contrôle que personne n'avait rouvert.
+//
+//  La bonne manière était déjà dans ce fichier, 200 lignes plus haut :
+//  `umlaufHinzufuegen` compare ses instants par `Date.parse` avec
+//  `Number.isFinite` des deux côtés. Deux façons de comparer deux instants
+//  dans un même fichier, et c'était la faible qui gardait l'acceptation.
+//
+//  UN INSTANT ILLISIBLE LAISSE LA DEMANDE OUVERTE. `entscheidungEintrag`
+//  exige une heure, pas une heure LISIBLE : une demande dont l'heure ne se
+//  lit pas ne peut pas être déclarée antérieure à l'acceptation, et un
+//  inconnu ne devient jamais « accepté » (n°449/n°450). Même règle pour
+//  l'acceptation elle-même : son heure illisible laisse tout ouvert.
+//  (L'ORDRE des décisions, lui, reste celui du registre — il est append-only
+//  et c'est lui qui dit laquelle est la dernière.)
+function anfrageNachAnnahme(a, angenommenAm) {
+  const t = Date.parse(txt(a.am));
+  return !Number.isFinite(t) || t > angenommenAm;
+}

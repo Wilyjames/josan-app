@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LE STANDARD DE LA MAISON ATTEINT VRAIMENT TOUT LE MONDE.
 //
-//  13.09.2026, question de Wilfrid : « où est-ce que l'admin gère et fixe la
+//  13.09.2026, question de Proprietaire : « où est-ce que l'admin gère et fixe la
 //  police et la taille d'écriture standard pour tout le monde ? les autres
 //  utilisateurs peuvent-ils changer la taille et la police localement ? ils
 //  doivent pouvoir le faire uniquement localement… seul le master peut
@@ -29,7 +29,7 @@
 //  traverse la lecture, et un choix personnel ne peut pas voyager.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { koerperAb, bisMarke } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
+import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -109,7 +109,7 @@ describe("③ les trois étages gardent leur ordre", () => {
     // 13.09.2026 : le profil le plus nombreux de la maison en était privé — non
     // par une garde, mais par une absence. Les deux contrôles ne vivaient que
     // dans la barre latérale de la coquille Disposition, qu'il n'a pas.
-    // 24.09.2026, ordre de Wilfrid : « la barre d'en haut doit être enlevée,
+    // 24.09.2026, ordre de Proprietaire : « la barre d'en haut doit être enlevée,
     // et tous ces Einstellungen doivent aller dans le profil ». Les contrôles
     // ont DÉMÉNAGÉ, le droit n'a pas bougé : ce banc suit les contrôles là où
     // ils vivent, et il vérifie en plus qu'ils ont bien QUITTÉ l'en-tête —
@@ -147,6 +147,9 @@ describe("③ les trois étages gardent leur ordre", () => {
   it("l'écran du standard reste réservé au master, jamais à isAdmin", () => {
     const i = APP.indexOf('t="ANZEIGE — STANDARD FÜR ALLE"');
     expect(i, "la section du standard doit exister").toBeGreaterThan(0);
-    expect(APP.slice(Math.max(0, i - 120), i)).toContain('drole==="master"');
+    // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ geht vor) : le droit `anzeige.write`
+    //  (Prod : le seul Administrator), standard master — toujours jamais `isAdmin`.
+    expect(APP.slice(Math.max(0, i - 120), i)).toContain('rechtOderStandard("anzeige.write",drole,["master"])');
+    expect(APP.slice(Math.max(0, i - 120), i)).not.toContain("isAdmin");
   });
 });

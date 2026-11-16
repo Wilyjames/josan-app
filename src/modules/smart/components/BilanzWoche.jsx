@@ -15,6 +15,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import BilanzSchirm from "./BilanzSchirm.jsx";
 import { bilanzZeitraeume, bilanzDerWoche } from "../../../lib/smart/bilanzWoche.js";
+import { smartSchalterAn, SMART_SCHALTER } from "../schalter.js";   // GF-06 part smart
 
 /**
  * @param {object} p
@@ -52,7 +53,7 @@ export default function BilanzWoche({ wochen = null, fileJetzt = null, verlauf =
               ))}
             </div>
           )}
-      <BilanzSchirm bilanz={bilanz} />
+      {smartSchalterAn(SMART_SCHALTER.BILANZ_LUECKE) && z && Array.isArray(z.luecken) && z.luecken.length > 0 && <p className="bz-leer" data-anker="bilanz.luecke">{`${tt("Keine Momentaufnahme")}: ${z.luecken.map((l) => `${tt("KW")} ${String(l.kw).padStart(2, "0")}`).join(", ")}`}</p>}<BilanzSchirm bilanz={bilanz} />   {/* K4 · Audit 27-9 : la semaine sans photo est nommée — le Zeitraum ci-dessous la couvre en silence sinon */}
     </section>
   );
 }

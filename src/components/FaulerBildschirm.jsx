@@ -20,16 +20,20 @@
 // ============================================================
 import React from "react";
 import { tt } from "../i18n.js";
-import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS } from "../lib/chunkFehler.js";
+import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS, modulGeliefert } from "../lib/chunkFehler.js";
 import { nachDerEingabe } from "../lib/updateOhneKlick.js";
+import { hartNeuLaden } from "../lib/hartNeuLaden.js";
+import { fehlerKlartext } from "../lib/fehlerKlartext.js";
 // S88 — la saisie en cours passe avant le rechargement automatique.
-import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
+// HOTFIX NEU-LADEN 11.11. : la garde du chunk périmé ne compte plus le simple geste (un clic de moins de 45 s
+// retenait le rechargement presque à chaque fois) ; seul le texte non enregistré retient. Même nom ici, la
+// règle vit dans lib/neuLadenNachDeploy.js (eingabeGehtVerloren).
+import { eingabeGehtVerloren as saisieLaeuftIrgendwo, zuletztNeuGeladen, neuladenUnterwegs, neuladenAnkuendigen, neuladenAngekuendigt, beobachteNeuladen } from "../lib/neuLadenNachDeploy.js"; import LadeWache from "./LadeWache.jsx"; import { ladeMitNachladen } from "../lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15)
 
 const MARKE = "diag:neuladen";
 
-const zuletztGeladen = () => {
-  try { return +sessionStorage.getItem(MARKE) || 0; } catch { return 0; }
-};
+// HOTFIX NEU-LADEN : les DEUX marques (celle-ci et celle de lib/neuladung.js) — un seul rechargement auto par minute.
+const zuletztGeladen = () => zuletztNeuGeladen();
 const merkeNeuladen = (t) => {
   try { sessionStorage.setItem(MARKE, String(t)); } catch { /* mode privé */ }
 };
@@ -37,6 +41,8 @@ const merkeNeuladen = (t) => {
 /** Le rechargement, isolé pour que le banc puisse l'observer. */
 export function versucheNeuLaden(fehler, jetzt = Date.now()) {
   if (!istVeralteterChunk(fehler)) return false;
+  // HOTFIX NEU-LADEN : lib/neuladung.js recharge déjà la page (vite:preloadError) — pas un second départ.
+  if (neuladenUnterwegs()) return true;
   // S88 — ① ne recharge PAS par-dessus une saisie. L'écran cassé est déjà
   // remplacé, ici même, par le message et son bouton (branche ②) : la
   // personne rechargera quand elle aura fini. Trois champs tapés valent
@@ -45,14 +51,15 @@ export function versucheNeuLaden(fehler, jetzt = Date.now()) {
   const online = typeof navigator === "undefined" ? true : navigator.onLine;
   if (!darfNeuLaden({ zuletzt: zuletztGeladen(), jetzt, online })) return false;
   merkeNeuladen(jetzt);
-  try { location.reload(); } catch { return false; }
+  try { hartNeuLaden(); } catch { return false; }   // 03.11. (Inhaber, Safari) : ohne den alten Worker-Cache
+  neuladenAnkuendigen(jetzt);   // HOTFIX NEU-LADEN : les barrières montrent l'attente, pas le bouton
   return true;
 }
 
 const NACHGEHOLT = "diag:neuladen-nachgeholt";
 
 /**
- * 02.10.2026 · ordre de Wilfrid : « l update de l app doit se faire
+ * 02.10.2026 · ordre de Proprietaire : « l update de l app doit se faire
  * automatiquement ». Quand `versucheNeuLaden` a dû renoncer, on ne laisse
  * plus le bouton comme seule issue :
  *  · une saisie en cours → on attend qu elle finisse, puis on recharge ;
@@ -86,6 +93,17 @@ export function planeNachholen(fehler, {
   return () => fenster.clearTimeout(id);
 }
 
+// M1.ba-10 (11.11.2026) · T-11 (M2.audit-transverse ; AUDIT-BUSINESS 37 #5) : la Grenze n'affiche plus le
+// message JS brut (« Cannot read properties of undefined … ») dans une app en allemand. Le texte passe par
+// fehlerKlartext ; un message resté non allemand devient une phrase sûre ; l'original part en console.
+const WIE_DEUTSCH = /[äöüßÄÖÜ]|\b(der|die|das|nicht|bitte|wurde|keine?|ist|und|fehlgeschlagen|Fehler)\b/;
+export function grenzFehlerText(fehler) {
+  const roh = typeof fehler === "string" ? fehler : (fehler && typeof fehler.message === "string" ? fehler.message : "");
+  try { console.warn("[Grenze] Bereich nicht geladen:", fehler); } catch { /* ohne Konsole */ }
+  const klar = roh ? fehlerKlartext(fehler) : "";
+  return klar && klar !== "[object Object]" && WIE_DEUTSCH.test(klar) ? klar : "Ein unerwarteter Fehler ist aufgetreten.";
+}
+
 class Grenze extends React.Component {
   constructor(props) {
     super(props);
@@ -97,32 +115,55 @@ class Grenze extends React.Component {
   componentDidCatch(fehler) {
     // Le rechargement se décide ICI, pas au rendu : `getDerivedStateFromError`
     // doit rester pur (React l'appelle deux fois en mode strict).
+    // HOTFIX NEU-LADEN : quand la page repart (ici ou par lib/neuladung.js), on montre l'attente, pas le
+    // bouton ; si elle n'est pas partie au bout de 15 s (navigateur qui refuse), le texte et son bouton reviennent.
+    const neuZeichnen = () => {
+      this.forceUpdate();
+      if (this.wecker) clearTimeout(this.wecker);
+      try { this.wecker = setTimeout(() => this.forceUpdate(), 15_500); } catch { /* sans horloge */ }
+    };
+    if (!this.abmelden) this.abmelden = beobachteNeuladen(neuZeichnen);
+    if (neuladenAngekuendigt()) neuZeichnen();
     if (versucheNeuLaden(fehler)) return;
+    // APRÈS-A 09.11 : un plantage rattrapé se DIT au journal (client_fehler), plafonné et sans contenu ;
+    // un chunk périmé qui se recharge, lui, ne se dit pas (ligne au-dessus : rien n'est perdu).
+    // Import PARESSEUX : ce fichier est chargé par main.jsx avant la connexion, errorLog tire lib/storage.js.
+    import("../modules/diagnose/errorLog.js").then((m) => m.grenzeMelden(fehler, "Grenze")).catch(() => { /* la remontée ne casse jamais le repli */ });
     // 02.10.2026 · et s il a dû renoncer, il se rattrape SEUL (planeNachholen).
     this.abbrechen = planeNachholen(fehler);
   }
   componentWillUnmount() {
+    if (this.wecker) clearTimeout(this.wecker);
+    if (typeof this.abmelden === "function") this.abmelden();
     if (typeof this.abbrechen === "function") this.abbrechen();
   }
   render() {
     const { fehler } = this.state;
     if (!fehler) return this.props.children;
     const veraltet = istVeralteterChunk(fehler);
+    if (veraltet && neuladenAngekuendigt()) return (
+      <div className="skel-karte skel-lade" aria-busy="true" data-neuladen="laeuft">
+        <div className="skel skel-z lang" />
+        <div className="skel skel-z mittel" />
+        <span className="fns">{tt("Neue Version wird geladen …")}</span>
+      </div>
+    );
+    const offline = veraltet && typeof navigator !== "undefined" && navigator.onLine === false;   // P014-5 : hors ligne, le module manque à cause du réseau, pas d'une version neuve — et « Neu laden » mènerait à la page d'erreur du navigateur (planeNachholen recharge au retour du réseau)
     return (
       <div className="hint" style={{ padding: 16, lineHeight: 1.6 }}>
         <div style={{ fontWeight: 700, marginBottom: 6 }}>
           {veraltet
-            ? tt("Neue Version verfügbar — dieser Bereich muss neu geladen werden.")
+            ? tt(offline ? "Keine Verbindung — dieser Bereich wird geladen, sobald das Netz zurück ist." : "Neue Version verfügbar — dieser Bereich muss neu geladen werden.")
             : tt("Dieser Bereich konnte nicht geladen werden.")}
         </div>
         <div style={{ opacity: 0.75, marginBottom: 10 }}>
           {veraltet
-            ? tt("Die App wurde soeben aktualisiert, während dieses Fenster offen war. Nichts ist verloren.")
-            : String((fehler && fehler.message) || fehler)}
+            ? tt(offline ? "Nichts ist verloren." : "Die App wurde soeben aktualisiert, während dieses Fenster offen war. Nichts ist verloren.")
+            : tt(grenzFehlerText(fehler))}
         </div>
-        <button className="btn-prim" onClick={() => location.reload()}>
+        {!offline && <button className="btn-prim" onClick={() => hartNeuLaden()}>{/* 03.11. : « Neu laden » holt sicher die neue Version, in jedem Browser */}
           {tt("Neu laden")}
-        </button>
+        </button>}
       </div>
     );
   }
@@ -142,21 +183,33 @@ class Grenze extends React.Component {
 //  le rechargement à chaud — react-refresh/only-export-components.)
 
 /** Un écran chargé à la demande, protégé. */
-export function faul(lade) {
-  const L = React.lazy(lade);
-  const F = (props) => (
-    <Grenze>
-      <React.Suspense fallback={
+export function faul(lade, { still = false } = {}) {   // audit2 F2 : `still` — même filet (Grenze, rechargement du chunk), sans gabarit d'attente (pièce d'un écran déjà posé, fenêtre en portail)
+  // EXT-08b (28.10.2026) : `F.vorladen()` charge le module SANS le poser. Une
+  // instance montée ensuite le rend tout de suite, sans Suspense — c'est ce
+  // qui permet de le poser PENDANT `beforeprint` (sichtbarDruck.js) : un
+  // Suspense ne montrerait que son gabarit sur le papier. Le chemin se choisit
+  // au montage de chaque instance : une saisie en cours n'est jamais remontée.
+  let fertig = null; let unterwegs = null; const Gezeigt = ({ merke }) => { React.useLayoutEffect(() => { merke.current = true; }, [merke]); return null; };   // PR-gf-l-02 : un seul téléchargement partagé (lazy + vorladen) ; `Gezeigt` note que le contenu sous Suspense est posé
+  // R3.4 (U6) : un module livré vide devient une erreur de chunk périmé.
+  const nachladen = () => unterwegs || (unterwegs = ladeMitNachladen(lade, { importieren: (u) => import(/* @vite-ignore */ u) }).catch((e) => { unterwegs = null; throw e; })); const L = React.lazy(() => Promise.resolve().then(nachladen).then(modulGeliefert));   // K4-MA-SPINNER (Hotfix 15) : Chunk-Fehler (404 nach Deploy, alter SW) → EINMAL mit Cache-Bust nachladen, sonst Fehlertext der Grenze ; ein Chunk ohne Antwort → LadeWache
+  const F = (props) => {
+    const [direkt, setDirekt] = React.useState(() => fertig); const [gezeigt] = React.useState(() => { const g = { current: false }; if (!fertig) F.vorladen().then(() => { if (!g.current && fertig) setDirekt(() => fertig); }, () => { /* l'échec passe par React.lazy et la Grenze */ }); return g; });   // PR-gf-l-02 : fichier arrivé, gabarit encore là → l'écran se pose par un état ordinaire, sans les 300 ms que React impose à un Suspense déjà retombé ; contenu déjà posé (`Gezeigt`) : on n'y touche pas, pas de remontage. useState seul : des bancs appellent F hors rendu
+    return (
+    <Grenze>{direkt ? React.createElement(direkt, props) : (
+      <React.Suspense fallback={still ? null : <LadeWache kompakt>
         <div className="skel-karte skel-lade" aria-busy="true">
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />
           <div className="skel skel-z kurz" />
           <span className="fns">{tt("Wird geladen …")}</span>
-        </div>}>
-        <L {...props} />
-      </React.Suspense>
+        </div></LadeWache>}>
+        <L {...props} /><Gezeigt merke={gezeigt} />
+      </React.Suspense>)}
     </Grenze>
-  );
+    );
+  };
+  F.vorladen = () => nachladen().then(modulGeliefert)
+    .then((m) => { fertig = m.default; return m; });
   return F;
 }
 

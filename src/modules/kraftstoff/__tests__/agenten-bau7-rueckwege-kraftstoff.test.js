@@ -17,7 +17,7 @@
 //    ④ `rueckzahlungErledigen` est une QUITTANCE : elle dit qu'on ne
 //       redemandera plus rien. Cochée à tort, la créance était perdue.
 //
-//  RÈGLE POSÉE PAR WILFRID (04.09) et vérifiée ici pour chacune : rôle
+//  RÈGLE POSÉE PAR PROPRIETAIRE (04.09) et vérifiée ici pour chacune : rôle
 //  habilité, MOTIF obligatoire, verrou du mois clos, ligne de Verlauf
 //  avant/après (n°158), cloche au salarié — et rien d'effacé.
 //
@@ -39,7 +39,9 @@ import LeitstandBelege from "../components/LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "../components/LeitstandRueckzahlungen.jsx";
 
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
-const MONAT = new Date().toISOString().slice(0, 7);
+import { berlinTag } from "../../../lib/dates.js";
+//  le mois de la maison (Berlin), comme le code : en UTC, la 1re heure du mois tombait le mois d'avant (A.q-waechter, bancs datés)
+const MONAT = berlinTag(new Date()).slice(0, 7);
 const MOTIF = "Betrag falsch gelesen — 84,10 € statt 8,41 €";
 const KF = { bearbeiter: "Kraftstoff-Manager", rolle: "kraftstoff" };
 
@@ -174,7 +176,7 @@ describe("PORTE — « fehlendes Geld » se défait par une contre-écriture", (
       bewegungId: bw.id, grund: "Rückzahlung ist doch eingegangen", ...KF });
     expect(r.gegenbewegung.grund).toBe("storno_vorschuss_storno");
     expect(await saldo(), "la dette du Vorschuss est effacée du compte")
-      .toBe(Math.round((mitSchuld + 50) * 100) / 100);
+      .toBe(Math.round((mitSchuld - bw.betrag) * 100) / 100); // 27.10.2026 (audit défaut 1) : la dette posée ne vaut plus 50 € en dur — Beleg 40 € déjà porté, seul le reste (40 €) s'écrit, et c'est lui que le storno rend
 
     const lt = await kraftstoffRepository.leitstand();
     expect(lt.bewegungen.filter((b) => b.id === bw.id),

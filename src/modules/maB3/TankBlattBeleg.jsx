@@ -1,0 +1,183 @@
+// ============================================================
+//  08.11.2026 · FIX-TANK (inventaire n°8, n°21, n°22, n°46) — LE TANKBELEG DANS UNE FEUILLE PALETTE.
+//
+//  « Beleg senden » (Tank, tkDet, tkBeleg) ouvrait l'ancien écran MeineAnfragen : emojis 🧾 📷 🔍 ➕, cartes kf-*,
+//  liste enfermée dans un défilement interne (.kf-liste, max-height 60vh), champs km-Stand / Betrag rognés à 1440.
+//  Ici, la même porte dans la feuille palette (.mx-sheet, celle de tkDet et tkKonto) : icônes au trait, champs pleine
+//  largeur, libellés au-dessus (.mx-fld), aucun défilement interne — la feuille défile, comme les autres.
+//
+//  Le geste ne change pas : `belegEinreichen` tant que le Beleg manque (belegFehlt), `belegErgaenzen` (n°249, le ticket
+//  retrouvé plus tard) tant que le Beleg déposé attend la décision. Mêmes arguments que BelegUpload / BelegNachreichen
+//  (kraftstoff/components/MeineAnfragen.jsx), même clef d'envoi gardée d'un essai à l'autre. La saisie du MA fait foi ;
+//  le montant lu (OCR) n'est qu'un Vorschlag. Banc : src/modules/maB3/__tests__/tank-senden-palette.test.jsx.
+// ============================================================
+import { useRef, useState } from "react";
+import { tt } from "../../i18n.js";
+import { euro, uid } from "../../lib/format.js";
+import { prepFile, saveFile } from "../../lib/files.js";
+import ZahlFeld from "../../components/ZahlFeld.jsx";
+import { belegDifferenz } from "../kraftstoff/logic.js";
+import { belegModus, belegOptionen, belegZahlGrund } from "./tankBeleg.js";
+import { erkenneDateien } from "../kraftstoff/ocr.js";
+import { anfrageTitel } from "../kraftstoff/tankHeld.js";
+
+const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+const BELEG = "M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6zM8.5 8.5h7M8.5 12h7M8.5 15.5h4";
+const CLIP = "M21 11.5 12.5 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2L9.9 17.4a1.8 1.8 0 0 1-2.6-2.6L15 7.2";
+const CHECK = "M5 12.5 10 17.5 19.5 7";
+const X = "M18 6 6 18M6 6l12 12";
+
+export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, toast, onClose }) {
+  const modus = belegModus(a);
+  const nach = modus === "nachreichen";
+  const belegOpt = nach ? [] : belegOptionen(a);
+  const [fotos, setFotos] = useState([]);
+  const [betrag, setBetrag] = useState("");
+  const [kmStand, setKmStand] = useState(""); const [ungueltig, setUngueltig] = useState({});   // PARCOURS 003 F2 : ZahlFeld garde la dernière valeur VALIDE ; une saisie refusée ferme l'envoi
+  const [trajekt, setTrajekt] = useState("");
+  const [served, setServed] = useState(() => new Set(belegOpt.map((o) => o.schichtId)));
+  const [ocr, setOcr] = useState(null);
+  const [tickets, setTickets] = useState([]);
+  const [ungelesen, setUngelesen] = useState([]);
+  const [ocrLaeuft, setOcrLaeuft] = useState(false);
+  const [busy, setBusy] = useState(false); const [nullFrage, setNullFrage] = useState(false);   // n° 12 tranché : premier Beleg à 0 € → une confirmation nommée
+  const ref = useRef(null);
+  const ocrLauf = useRef(0);
+  const dateiIdsRef = useRef(null);
+  const dateiIds = (anzahl) => {   // gardés d'un essai à l'autre : un double clic ou un essai rejoué rend le même envoi
+    const g = dateiIdsRef.current;
+    if (g && g.length === anzahl) return g;
+    const neu = Array.from({ length: anzahl }, () => uid());
+    dateiIdsRef.current = neu;
+    return neu;
+  };
+  const lesen = (liste) => {
+    setOcr(null); setTickets([]); setUngelesen([]);
+    if (!liste.length) { setOcrLaeuft(false); return; }
+    setOcrLaeuft(true);
+    const n = ++ocrLauf.current;
+    erkenneDateien(liste).then((r) => {
+      if (n !== ocrLauf.current) return;
+      setOcr(r.summe); setTickets(r.tickets || []); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false);
+    }).catch(() => { if (n === ocrLauf.current) setOcrLaeuft(false); });
+  };
+  const fotoWaehlen = async (ev) => {
+    const files = [...(ev.target.files || [])];
+    ev.target.value = "";
+    if (!files.length) return;
+    try {
+      const neue = [];
+      for (const f of files) neue.push(await prepFile(f, 1600));
+      const alle = [...fotos, ...neue];
+      dateiIdsRef.current = null;
+      setFotos(alle); lesen(alle);
+    } catch (err) { toast && toast(err.message, "err"); }
+  };
+  const entfernen = (i) => { const rest = fotos.filter((_, j) => j !== i); dateiIdsRef.current = null; setFotos(rest); lesen(rest); };
+
+  const fehltFoto = !fotos.length;   // Audit 10.11.2026 (tank-fuhrpark M1) : le premier dépôt aussi exige la pièce (avant : seulement « Nachreichen »)
+  const fehltBetrag = !String(betrag).trim();
+  const grund = fehltFoto ? tt("Zuerst den Beleg anhängen") : fehltBetrag ? tt("Zuerst den Betrag eintragen") : belegZahlGrund(ungueltig) ? tt(belegZahlGrund(ungueltig)) : "";
+
+  const senden = async () => {
+    if (grund) { toast && toast(grund, "warn"); return; }
+    const b = parseFloat(String(betrag).replace(",", "."));
+    if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; } if (!nach && b === 0 && !nullFrage) { setNullFrage(true); return; }
+    setBusy(true);
+    let quittiert = false;
+    const fertig = (r) => {
+      if (quittiert) return;
+      quittiert = true;
+      dateiIdsRef.current = null;
+      if (nach) {
+        const korr = r && r.korrektur;
+        toast && toast(korr ? `${tt("Beleg nachgereicht — danke!")} · ${tt("Konto")} ${korr > 0 ? "+" : ""}${euro(korr)}` : tt("Beleg nachgereicht — danke!"));
+      } else {
+        const frei = a.betragFreigegeben != null ? +a.betragFreigegeben : (a.transaktion && a.transaktion.betrag);
+        const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, frei);
+        toast && toast(diff < 0 ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}` : tt("Beleg gesendet — danke!"));
+      }
+      setBusy(false);
+      onClose && onClose();
+    };
+    try {
+      const ids = dateiIds(fotos.length);
+      for (let i = 0; i < fotos.length; i++) await saveFile(ids[i], fotos[i]);
+      const gemeinsam = { transaktionId: a.transaktion.id, dateiId: ids[0] || null, dateiIds: ids.slice(1), belegBetrag: b, ocrBetrag: ocr, ocrTickets: tickets, ocrNichtGelesen: ungelesen };
+      const r = nach
+        ? await onErgaenzen({ ...gemeinsam, clientRequestId: "ks-ergaenzen:" + ids.join("+") })
+        : await onEinreichen({ ...gemeinsam, baustellen: belegOpt.filter((o) => served.has(o.schichtId)), trajektReal: trajekt, kmStand,
+          clientRequestId: ids[0] ? "beleg-" + ids[0] : null }, { geschrieben: fertig });
+      fertig(r);
+    } catch (err) { if (quittiert) console.warn("[kraftstoff] nach dem Beleg", err); else toast && toast(err.message, "err"); }
+    if (!quittiert) setBusy(false);
+  };
+
+  return (
+    <>
+      <div className="mx-sh-h">
+        <span className="mx-tic" style={{ "--c": "var(--st-warn)", "--c-s": "var(--st-warn-fl)" }}><Ic d={BELEG} /></span>
+        <span>
+          <b>{nach ? tt("Beleg nachreichen") : tt("Tankbeleg senden")}</b>
+          <small>{(a.nummer ? a.nummer + " · " : "") + anfrageTitel(a)}</small>
+        </span>
+        <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}><Ic d={X} /></button>
+      </div>
+      <div className="mx-sh-b" data-beleg-modus={modus || "keiner"}>
+        {!modus ? <p className="mx-nk-h">{tt("Zu dieser Anfrage ist kein Beleg offen.")}</p> : <>
+          <p className="mx-nk-h">{nach ? tt("Weiteres Ticket später gefunden? Trage 0 € ein, wenn es nur ein weiteres Foto desselben Tickets ist.")
+            : tt("Foto oder PDF des Tankbelegs und der Betrag. Der Beleg geht in Team zu dieser Anfrage.")}</p>
+          <label className={"mx-file" + (fotos.length ? " ok" : "")} style={{ cursor: "pointer" }}>
+            <Ic d={fotos.length ? CHECK : CLIP} />
+            <span className="mx-tx">
+              <b>{fotos.length ? fotos.length + " " + (fotos.length > 1 ? tt("Dateien angehängt") : tt("Datei angehängt")) : tt("Beleg oder PDF hinzufügen")}</b>
+              <small>{fotos.length ? tt("weiteren Beleg hinzufügen") : tt("Foto oder PDF, auch mehrere")}</small>
+            </span>
+            <input ref={ref} type="file" accept="image/*,application/pdf" multiple hidden onChange={fotoWaehlen} />
+          </label>
+          {fotos.length > 0 && <div className="mx-nk-sum">
+            {fotos.map((f, i) => (
+              <div key={i + "|" + f.name} className="mxb3-datei">
+                <b>{f.name}</b>
+                <button type="button" className="mx-lnk r" onClick={() => entfernen(i)}>{tt("entfernen")}</button>
+              </div>))}
+          </div>}
+          {belegOpt.length > 0 && <>
+            <div className="mx-nk-g sm">{tt("Für welche Baustelle(n) war diese Tankfüllung?")}</div>
+            <div className="mx-nk-bes">
+              {belegOpt.map((o) => (
+                <button type="button" key={o.schichtId} className={served.has(o.schichtId) ? "mx-on" : ""} aria-pressed={served.has(o.schichtId)}
+                  onClick={() => setServed((s) => { const n = new Set(s); if (n.has(o.schichtId)) n.delete(o.schichtId); else n.add(o.schichtId); return n; })}>
+                  {o.baustelle}
+                </button>))}
+            </div>
+            <label className="mx-fld">{tt("Fahrtstrecke / Bemerkung (optional)")}
+              <input value={trajekt} onChange={(e) => setTrajekt(e.target.value)} placeholder={tt("z. B. über Lager Nord")} /></label>
+          </>}
+          {!nach && <label className="mx-fld">{tt("km-Stand (Tacho)")}
+            <ZahlFeld nachkomma={0} value={kmStand} placeholder={tt("z. B. 84 210")} onChange={(e) => setKmStand(e.target.value)} onGueltig={(ok) => setUngueltig((u) => ({ ...u, km: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, km: false }))} /></label>}
+          <label className="mx-fld">{nach ? tt("Betrag des Nachtrags €") : tt("Betrag €")}
+            <ZahlFeld min="0" geld value={betrag} placeholder="0,00" onChange={(e) => { setBetrag(e.target.value); setNullFrage(false); }} onGueltig={(ok) => setUngueltig((u) => ({ ...u, betrag: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, betrag: false }))} /></label>
+          {nullFrage && <div className="mx-sd-warn sm" role="alert" data-a="nullFrage"><span>{tt("Wirklich 0 € ? Der ganze Betrag wird deinem Konto belastet.")}</span></div>}{ocrLaeuft && <p className="mx-nk-h" data-ocr="laeuft">{tt("Beleg wird gelesen …")}</p>}
+          {!ocrLaeuft && ocr != null && <p className="mx-nk-h" data-ocr="erkannt">{tt("Erkannt:")} <b>{euro(ocr)}</b>{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""} — {tt("nur ein Vorschlag, deine Eingabe zählt.")}</p>}
+          {!ocrLaeuft && ungelesen.length > 0 && <div className="mx-sd-warn sm"><Ic d="M12 3 2 21h20zM12 10v5M12 18h.01" /><span>{ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span></div>}
+          {!ocrLaeuft && tickets.length > 0 && <div className="mx-nk-sum">
+            {tickets.map((t, i) => (
+              <div key={i}>
+                <small>{t.datei}{t.seite ? ` · S.${t.seite}` : ""}</small>
+                <b>{[t.betrag != null && euro(t.betrag), t.datum, t.station].filter(Boolean).join(" · ") || tt("nichts erkannt")}</b>
+                {(t.unsicher || []).length > 0 && <span>{tt("unsicher — bitte manuell prüfen")}: {t.unsicher.join(", ")}</span>}
+              </div>))}
+          </div>}
+        </>}
+      </div>
+      <div className="mx-sh-f">
+        <button type="button" className="mx-btn line" onClick={onClose}>{tt("Abbrechen")}</button>
+        {modus && <button type="button" className="mx-btn gold" data-a="belegSenden" disabled={busy || !!grund} title={grund || undefined} onClick={senden}>
+          <Ic d={BELEG} />
+          {busy ? (nach ? tt("Wird nachgereicht …") : tt("Wird gesendet …")) : (nach ? tt("Nachreichen") : nullFrage ? tt("Ja, 0 € senden") : tt("Beleg senden"))}
+        </button>}
+      </div>
+    </>
+  );
+}

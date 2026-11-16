@@ -178,7 +178,7 @@ const s48 = {
     // (1) PERSONAL & KOSTEN > Dokumente & Scheine, sous Verwaltung — la
     // date jugee (fin de validite) du permis.
     const rV = await roleOuAdmin(page, o, "s48", "Verwaltung");
-    const dok = await atteindre(page, o, "s48_dokumente", "PERSONAL & KOSTEN", "Dokumente & Scheine", rV.role);
+    const dok = await atteindre(page, o, "s48_dokumente", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", rV.role);
     if (dok.ok) o.mesure("s48_fuehrerschein_texte_present", /f.hrerschein/i.test(dok.corps || ""));
 
     // (2) FUHRPARK > Auto ↔ Mitarbeiter, sous Fuhrpark — deux periodes

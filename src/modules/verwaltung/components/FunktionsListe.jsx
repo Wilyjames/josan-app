@@ -2,7 +2,7 @@
 //  W7 · FunktionsListe — LA LISTE DE TOUS LES MITARBEITER, CLASSÉS PAR
 //  FONCTION (Wortlaut 259 · rendu premium clause 228 · saisie clause 249)
 //
-//  LE WORTLAUT, mot pour mot (Wilfrid, 30.09.2026) : « oui mais les noms ne
+//  LE WORTLAUT, mot pour mot (Proprietaire, 30.09.2026) : « oui mais les noms ne
 //  sont pas encore classé..il va falloir une liste de tout les mitarbeiter
 //  classée avec leur fonction..c est pas encore le cas ». Cet écran EST
 //  cette liste, et il ne fait rien d'autre.
@@ -63,7 +63,7 @@ import { funktionsCode, funktionsName, FUNKTIONEN, normFunktion } from "../../..
 import { QUELLE_LABEL, belegSatzMit, funktionslisteBauen, zeilenFiltern } from "../../../lib/funktionsliste.js";
 // Clause 249 : aucune saisie ne refuse lettre par lettre. Le champ garde le
 // texte tapé même quand le magasin renvoie sa valeur (règle du 24.07).
-import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // HOTFIX Sipo⇒425 (12.11) : 425 dérivé, montré, jamais écrit
 
 /** La pastille d'une source. Le papier est un fait établi (vert), la
  *  Schicht passée un constat (bleu d'information), la Dispo une intention
@@ -101,7 +101,7 @@ export default function FunktionsListe({
   const [suche, setSuche] = useState("");
   const [funktion, setFunktion] = useState("");
   const [zuerst, setZuerst] = useState(true);
-  const [refusText, setRefusText] = useState("");
+  const [refusText, setRefusText] = useState(""); const [refusBei, setRefusBei] = useState("");   // R29A-5 : la carte où l'on a cliqué — le refus s'y lit, pas 30 cartes plus haut
   const [laeuft, setLaeuft] = useState("");
   // LE CHEMIN DE RETOUR, OUVERT SUR UN HOMME OU SUR UNE SEULE DE SES
   // FONCTIONS (clause 518, 08.10.2026). `null` = fermé ; `{maId, code:null}`
@@ -134,7 +134,7 @@ export default function FunktionsListe({
     ? "" : tt("Zum Einordnen der Mitarbeiter fehlt die Berechtigung für die Verwaltung.");
 
   const rufen = async (was, args) => {
-    setRefusText("");
+    setRefusText(""); setRefusBei(args.maId || "");
     setLaeuft(`${args.maId}|${(args.codes || []).join(",")}`);
     try {
       const f = was === "zurueck" ? onZuruecknehmen : onUebernehmen;
@@ -172,11 +172,11 @@ export default function FunktionsListe({
   };
 
   const uebernehmen = (z, v) =>
-    rufen("uebernehmen", { maId: z.maId, codes: [...z.bestaetigt, v.code] });
+    rufen("uebernehmen", { maId: z.maId, codes: [...z.bestaetigt, v.code], basis: [...z.bestaetigt] });   // R29A-4 : `basis` = la liste que CET écran montrait — la porte n'ajoute que l'ajout, un écran périmé n'efface plus celui d'un autre poste
 
   // ⑤ LE CHOIX À LA MAIN : la même porte, le motif dit d'où vient la fonction.
   //
-  //  08.10.2026 · CLAUSE 521, WILFRID : « On doit pouvoir zuordnen plusieurs
+  //  08.10.2026 · CLAUSE 521, PROPRIETAIRE : « On doit pouvoir zuordnen plusieurs
   //  fonctions a un meme mitarbeiter ». L'écran savait déjà en PORTER
   //  plusieurs, et chaque clic en AJOUTAIT une ; mais il fallait trois
   //  gestes pour trois fonctions, choisir, valider, recommencer. « Pouvoir
@@ -199,7 +199,7 @@ export default function FunktionsListe({
     if (!codes.length) return;
     const ok = await rufen("uebernehmen", {
       maId: z.maId,
-      codes: [...z.bestaetigt, ...codes],
+      codes: [...z.bestaetigt, ...codes], basis: [...z.bestaetigt],
       grund: codes.length > 1 ? "Von Hand zugeordnet (mehrere)" : "Von Hand zugeordnet",
     });
     // S201-1 : la main ne se vide QUE si la maison a pris ce qu'elle tenait.
@@ -275,7 +275,7 @@ export default function FunktionsListe({
       <div className="fnl-filter" data-testid="fnl-filter" data-anker="funktionsliste.filter">
         <label className="field fnl-feld">
           <span>{tt("Suche")}</span>
-          <GeduldigesFeld value={suche} placeholder={tt("Name")}
+          <GeduldigesFeld className="inp" value={suche} placeholder={tt("Name")}
             data-testid="fnl-suche" data-anker="funktionsliste.suche" ankerName="funktionsliste.suche"
             onCommit={(v) => setSuche(v)} />
         </label>
@@ -295,7 +295,7 @@ export default function FunktionsListe({
         </label>
       </div>
 
-      {refusText &&
+      {refusText && !zeilen.some((z) => z.maId && z.maId === refusBei) &&
         <div className="fnl-refus" role="alert" data-testid="fnl-refus" data-anker="funktionsliste.refus">{refusText}</div>}
 
       <div className="fnl-liste" data-testid="fnl-liste" data-anker="funktionsliste.liste">
@@ -332,10 +332,12 @@ export default function FunktionsListe({
                           {tt("×")}
                         </button>}
                     </span>
-                  ))}
+                  ))}{sipoAutomatisch(z.bestaetigt).map((c) => <span key={"auto-" + c} className="fnl-chip-paar" data-testid={"fnl-auto-" + (z.maId || z.name) + "-" + c}><span className="wchip green" title={`${codeTitel(c)} — ${tt(SIPO_AUTO_TEXT)}`}>{c} · {tt(SIPO_AUTO_TEXT)}</span></span>)}
                 </span>}
             </div>
 
+            {refusText && !!z.maId && z.maId === refusBei &&
+              <div className="fnl-refus" role="alert" data-testid="fnl-refus" data-anker="funktionsliste.refus">{refusText}</div>}
             {/* La provenance de ce qui est confirmé. La Zuordnung de la
                 Verwaltung COUVRE la fiche (`funktionenVon`) : taire laquelle
                 a parlé enverrait corriger au mauvais endroit. */}

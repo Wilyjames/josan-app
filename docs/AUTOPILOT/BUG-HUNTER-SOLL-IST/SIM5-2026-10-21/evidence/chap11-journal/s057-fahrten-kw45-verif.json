@@ -1,0 +1,32 @@
+[
+  {
+    "etape": "page-chargee",
+    "ok": true,
+    "detail": "longueur=2301",
+    "t": "2026-10-22T08:44:58.114Z"
+  },
+  {
+    "etape": "texte-SIM5-VA",
+    "ok": true,
+    "detail": "SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) (0) | Keine Fahrten in diesem Zeitraum. | 🚐 | SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B) (0) | Keine Fahrten in diesem Zeitraum. | 🚗 | SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) (0) | Keine Fahrten in diesem Zeitraum. | ⚠ STAGING · TEST",
+    "t": "2026-10-22T08:45:00.351Z"
+  },
+  {
+    "etape": "texte-SIM5-VB",
+    "ok": true,
+    "detail": "SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B) (0) | Keine Fahrten in diesem Zeitraum. | 🚗 | SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) (0) | Keine Fahrten in diesem Zeitraum. | ⚠ STAGING · TEST",
+    "t": "2026-10-22T08:45:00.387Z"
+  },
+  {
+    "etape": "texte-SIM5-VC",
+    "ok": true,
+    "detail": "SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) (0) | Keine Fahrten in diesem Zeitraum. | ⚠ STAGING · TEST",
+    "t": "2026-10-22T08:45:00.412Z"
+  },
+  {
+    "etape": "filtres-disponibles",
+    "ok": true,
+    "detail": "{\"boutons\":[\"✕\",\"🎓\\nTutorial\",\"FUHRPARK\\n›\",\"▾\",\"Fahrzeugliste\",\"Auto ↔ Mitarbeiter\",\"Übergabe-Protokolle\",\"Fahrzeugpostfach\",\"Führerscheine\",\"ADAC\",\"TÜV & Wartung\",\"Ereignisse\",\"Fahrten je Fahrzeug\",\"Versicherung\",\"Kfz-Kosten\",\"PLANUNG\\n124\\n›\",\"▾\",\"Wochenplan\",\"Wochen-Übersicht\",\"Wochenbilanz\",\"Baustellen-Postfach\\n124\",\"Datencenter\",\"SMART\\n›\",\"▾\",\"Lage\",\"Josan-Assistent\",\"STEUERUNG\\n›\",\"▾\",\"Monat & Statistik\",\"KOMMUNIKATION\\n1\\n›\",\"▾\",\"Mitteilungen\\n1\",\"MEINE AUFGABEN\\n›\",\"▾\",\"Meine Aufgaben\",\"UNTERKUNFT & FAHRTEN\\n›\",\"▾\",\"Fahrgemeinschaft\",\"QUALITÄT\\n›\",\"▾\"],\"selects\":[\"<button type=\\\"button\\\" class=\\\"jw-knopf\\\" title=\\\"Schriftart\\\" aria-label=\\\"Schriftart\\\" aria-haspopup=\\\"listbox\\\" aria-expanded=\\\"false\\\"><span class=\\\"jw-wert\\\" \",\"<button type=\\\"button\\\" class=\\\"jw-knopf\\\" title=\\\"Sprache / Language\\\" aria-haspopup=\\\"listbox\\\" aria-expanded=\\\"false\\\"><span class=\\\"jw-wert\\\" title=\\\"Deutsch\\\">\",\"<input type=\\\"date\\\" value=\\\"2026-10-22\\\" style=\\\"\\\">\"]}",
+    "t": "2026-10-22T08:45:00.435Z"
+  }
+]

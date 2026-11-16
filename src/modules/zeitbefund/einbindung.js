@@ -174,7 +174,7 @@ export function anwesenAuftrag({ wochen = null, id = "", wert = null,
 //  lit « aucune heure prévue » et commande la différence affichée à l'écran.
 // ------------------------------------------------------------
 export function istAuftrag({ wochen = null, id = "", wert = null,
-  akteur = "", rolle = "", kanal = "einsatzleiter" } = {}) {
+  akteur = "", rolle = "", kanal = "einsatzleiter", grund = "" } = {}) {
   const k = clean(id);
   if (!k) return { fehlt: OHNE_SCHLUESSEL };
   const o = ortAus(wochen, k);
@@ -188,7 +188,7 @@ export function istAuftrag({ wochen = null, id = "", wert = null,
     pause: (r && r.pause != null) ? r.pause : null,
     abgleich: (r && clean(r.st)) || null,
     planNetto: (r && r.plan != null) ? r.plan : (o.planNetto || null),
-    akteur: clean(akteur) || null, rolle: clean(rolle) || null, kanal,
+    akteur: clean(akteur) || null, rolle: clean(rolle) || null, kanal, grund: clean(grund),
   } };
 }
 

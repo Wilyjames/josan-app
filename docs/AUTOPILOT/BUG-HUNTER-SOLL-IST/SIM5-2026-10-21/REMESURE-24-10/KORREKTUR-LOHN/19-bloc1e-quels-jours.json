@@ -1,0 +1,210 @@
+{
+ "schema": "sim5-korrektur-lohn-bloc1e-quels-jours-v1",
+ "ligne": "KORREKTUR-LOHN",
+ "konto": "p-rolle-lohn",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "t0": "2026-10-25T08:26:02.892Z",
+ "question": "La paie compte DEUX jours d'Urlaub à Benoit Muster (288,00 € = 16 h × 18 €) là où l'écran des absences ne lui en connaît QU'UN (13.11.26). Quels deux jours la paie croit-elle ? Et la table des absences en cache-t-elle un, derrière son filtre `nurAktuelle` ?",
+ "sources_de_code": [
+  "src/modules/abwesenheit/components/AbwesenheitenView.jsx:450 — nurAktuelle = true par défaut",
+  ":42 — Familie écarte `status === \"vorbei\"` AVANT de compter",
+  ":46 — le titre affiche `sichtbar.length`, donc le total FILTRÉ",
+  "src/modules/lohn/components/NachweisTab.jsx:297 et :305 — le Nachweis a SES propres sélecteurs de Mitarbeiter et de mois",
+  "src/modules/lohn/nachweis.js:1152-1180 — kategorienAusDaten, la source commune du Stundenzettel et des journées payées"
+ ],
+ "build_servi": "index-C6paDQ0l.js",
+ "familles_filtre_ACTIF": [
+  {
+   "titre": "KRANKMELDUNG OHNE AU-BESCHEINIGUNG (19)",
+   "nb_lignes_lues": 0,
+   "mes_sujets": [],
+   "tiers_sans_nom": {
+    "nombre": 0,
+    "par_statut": {},
+    "repartition_par_annee_mois": {}
+   }
+  },
+  {
+   "titre": "URLAUB (GENEHMIGT) (4)",
+   "nb_lignes_lues": 4,
+   "mes_sujets": [
+    {
+     "Mitarbeiter": "Cem Muster",
+     "von": "10.11.26",
+     "bis": "10.11.26",
+     "Quelle": "telefonisch erfasst",
+     "Status": "kommend"
+    },
+    {
+     "Mitarbeiter": "Benoit Muster",
+     "von": "13.11.26",
+     "bis": "13.11.26",
+     "Quelle": "vom Mitarbeiter beantragt",
+     "Status": "kommend"
+    },
+    {
+     "Mitarbeiter": "Cem Muster",
+     "von": "16.11.26",
+     "bis": "16.11.26",
+     "Quelle": "vom Mitarbeiter beantragt",
+     "Status": "kommend"
+    },
+    {
+     "Mitarbeiter": "Benoit Muster",
+     "von": "25.11.26",
+     "bis": "25.11.26",
+     "Quelle": "telefonisch erfasst",
+     "Status": "kommend"
+    }
+   ],
+   "tiers_sans_nom": {
+    "nombre": 0,
+    "par_statut": {},
+    "repartition_par_annee_mois": {}
+   }
+  },
+  {
+   "titre": "KRANK (BESTÄTIGT) (1)",
+   "nb_lignes_lues": 1,
+   "mes_sujets": [
+    {
+     "Mitarbeiter": "Daria Muster",
+     "von": "11.11.26",
+     "bis": "11.11.26",
+     "Quelle": "telefonisch erfasst",
+     "Status": "kommend"
+    }
+   ],
+   "tiers_sans_nom": {
+    "nombre": 0,
+    "par_statut": {},
+    "repartition_par_annee_mois": {}
+   }
+  },
+  {
+   "titre": "NICHT VERFÜGBAR (SELBST GEMELDET) (0)",
+   "nb_lignes_lues": 0,
+   "mes_sujets": [],
+   "tiers_sans_nom": {
+    "nombre": 0,
+    "par_statut": {},
+    "repartition_par_annee_mois": {}
+   }
+  }
+ ],
+ "case_nurAktuelle": {
+  "ok": true,
+  "etiquette": "nur aktuelle & kommende",
+  "apres": false
+ },
+ "familles_filtre_DECOCHE": [
+  {
+   "titre": "KRANKMELDUNG OHNE AU-BESCHEINIGUNG (19)",
+   "nb_lignes_lues": 0,
+   "mes_sujets": [],
+   "tiers_sans_nom": {
+    "nombre": 0,
+    "par_statut": {},
+    "repartition_par_annee_mois": {}
+   }
+  },
+  {
+   "titre": "URLAUB (GENEHMIGT) (20)",
+   "nb_lignes_lues": 20,
+   "mes_sujets": [
+    {
+     "Mitarbeiter": "Cem Muster",
+     "von": "10.11.26",
+     "bis": "10.11.26",
+     "Quelle": "telefonisch erfasst",
+     "Status": "kommend"
+    },
+    {
+     "Mitarbeiter": "Benoit Muster",
+     "von": "13.11.26",
+     "bis": "13.11.26",
+     "Quelle": "vom Mitarbeiter beantragt",
+     "Status": "kommend"
+    },
+    {
+     "Mitarbeiter": "Cem Muster",
+     "von": "16.11.26",
+     "bis": "16.11.26",
+     "Quelle": "vom Mitarbeiter beantragt",
+     "Status": "kommend"
+    },
+    {
+     "Mitarbeiter": "Benoit Muster",
+     "von": "25.11.26",
+     "bis": "25.11.26",
+     "Quelle": "telefonisch erfasst",
+     "Status": "kommend"
+    }
+   ],
+   "tiers_sans_nom": {
+    "nombre": 16,
+    "par_statut": {
+     "vorbei": 16
+    },
+    "repartition_par_annee_mois": {
+     "09.26": 1,
+     "10.26": 15
+    }
+   }
+  },
+  {
+   "titre": "KRANK (BESTÄTIGT) (19)",
+   "nb_lignes_lues": 19,
+   "mes_sujets": [
+    {
+     "Mitarbeiter": "Daria Muster",
+     "von": "11.11.26",
+     "bis": "11.11.26",
+     "Quelle": "telefonisch erfasst",
+     "Status": "kommend"
+    }
+   ],
+   "tiers_sans_nom": {
+    "nombre": 18,
+    "par_statut": {
+     "vorbei": 18
+    },
+    "repartition_par_annee_mois": {
+     "09.26": 13,
+     "10.26": 5
+    }
+   }
+  },
+  {
+   "titre": "NICHT VERFÜGBAR (SELBST GEMELDET) (0)",
+   "nb_lignes_lues": 0,
+   "mes_sujets": [],
+   "tiers_sans_nom": {
+    "nombre": 0,
+    "par_statut": {},
+    "repartition_par_annee_mois": {}
+   }
+  }
+ ],
+ "mois_lohn": "PRÜFASSISTENT · 2026-11",
+ "onglet_nachweis_ouvert": true,
+ "nachweis": {
+  "Benoit Muster": {
+   "ok": false,
+   "grund": "aucun select ne propose « Benoit Muster »"
+  },
+  "Cem Muster": {
+   "ok": false,
+   "grund": "aucun select ne propose « Cem Muster »"
+  }
+ },
+ "selects_du_nachweis": [],
+ "ecritures_de_donnee_de_ce_run": 0,
+ "journal_page": {
+  "console_erreurs": [],
+  "requetes_echouees": []
+ },
+ "abandons_garde_reseau": [],
+ "masquage": "les lignes des TIERS sont retirées du dossier : il n'en reste qu'un NOMBRE et une répartition par statut. Seuls mes cinq sujets (lire-loehne.mjs:26) sont nommés. Correction faite immédiatement après la passe : mon masque ne couvrait que les tables du Nachweis, pas les familles d'absences — la faute est à moi, elle est réparée dans le fichier livré, et aucun nom de tiers n'a été commis."
+}

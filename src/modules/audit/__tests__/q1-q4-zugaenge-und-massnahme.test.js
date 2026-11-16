@@ -2,7 +2,7 @@
 //  07.10.2026 · Q1 et Q4 — LES ACCÈS DU QUALITÄTSMANAGERS, ET LA MESURE QUI
 //  REVIENT À L'EINSATZLEITUNG.
 //
-//  L'ORDRE DE WILFRID, ses mots : « il doit avoir l acces egalement a
+//  L'ORDRE DE PROPRIETAIRE, ses mots : « il doit avoir l acces egalement a
 //  document & scheine » et « Les abweichungen doivent etre egalement envoyer
 //  au Einsatzlleiter...il les recoit et les bearbeiten sous le controle du
 //  Qualitätsmanager. »
@@ -36,7 +36,7 @@ describe("Q1 · les six vues que le concept donnait au Qualitätsmanagement", ()
   // Chacune porte la raison qui la fait entrer : une vue ouverte sans motif
   // est une vue qu'on refermera au hasard.
   const NEUE = [
-    ["dokumente", "les Scheine eux-mêmes — la demande de Wilfrid, mot pour mot"],
+    ["dokumente", "les Scheine eux-mêmes — la demande de Proprietaire, mot pour mot"],
     ["schulungen", "les Unterweisungen et la date de la dernière Fortbildung"],
     ["durchfuehrung", "le CONSTATÉ, sans quoi il n'a que deux des trois états"],
     ["berichte", "son Qualitätsbericht à la Geschäftsführung, Aufgabe 8"],
@@ -69,10 +69,12 @@ describe("Q1 · les six vues que le concept donnait au Qualitätsmanagement", ()
     expect(SCHREIB_BEREICHE.berichte_lesen.standard).toHaveLength(4);
   });
 
-  it("ce qui reste fermé le reste : médical, diagnose, Stammdaten", () => {
+  it("médical, diagnose, Stammdaten : ouverts EN LECTURE (r35 Q4), aucun droit d'écriture avec", () => {
+    // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 — la vue s'ouvre, l'acte reste fermé.
     for (const vue of ["medizinisch", "diagnose", "stamm"]) {
-      expect(DISPO_ALLOW.qm, `« ${vue} » doit rester hors de sa liste`).not.toContain(vue);
+      expect(DISPO_ALLOW.qm, `« ${vue} » est dans sa liste, en lecture`).toContain(vue);
     }
+    for (const b of ["stammdaten", "verwaltung", "lohn"]) expect(darfSchreiben(b, "qm"), b).toBe(false);
   });
 
   it("aucun AUTRE profil ne gagne ni ne perd une vue dans ce lot", () => {
@@ -154,8 +156,12 @@ describe("Q4 · traiter un écart revient à qui commande le chantier", () => {
       /anker="(nk\.geste\.[a-z]+)"[\s\S]{0,400}?bereich=\{NK_BEREICH\.(\w+)\}/g)]
       .map((m) => [m[1], m[2]]);
     const parDomaine = (d) => gestes.filter(([, b]) => b === d).map(([a]) => a).sort();
+    // R3.3 (27.10.2026) : plus le RETRAIT de la mesure — la porte
+    // `massnahmeZurueckziehen` le garde sous ce domaine depuis le train 4
+    // (18.10, « le Rückweg vit sous le droit de son aller ») ; le bouton
+    // demandait encore `nichtkonformitaet` et restait ferme a l Einsatzleitung.
     expect(parDomaine("massnahme")).toEqual(
-      ["nk.geste.korrektur", "nk.geste.massnahme", "nk.geste.sofort"]);
+      ["nk.geste.korrektur", "nk.geste.massnahme", "nk.geste.sofort", "nk.geste.zuruecknehmen"]);
     // L'évaluation, les causes et l'efficacité restent au Qualitätsmanagement.
     expect(parDomaine("bearbeiten")).toEqual(
       expect.arrayContaining(["nk.geste.bewerten", "nk.geste.ursache", "nk.geste.wirksamkeit"]));

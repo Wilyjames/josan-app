@@ -96,6 +96,19 @@ export function aufschubMerken(speicher, eintrag) {
 export function spaeter(speicher, { aufgabe, wer = null, jetzt = null, grund = "Später" } = {}) {
   const bis = morgenFrueh(jetzt);
   if (!bis) return null;
+  // 27.10.2026 — une phrase de la bande qui en réunit plusieurs (`gleiche`,
+  // beifahrer.js#gleicheZusammen) les reporte TOUTES : sinon la suivante
+  // reprendrait sa place dès le clic.
+  const glieder = aufgabe && Array.isArray(aufgabe.gleiche) && aufgabe.gleiche.length ? aufgabe.gleiche : null;
+  if (glieder) {
+    const alt = listeLesen(speicher);
+    if (alt === null) return null;
+    const neu = glieder.map((g) => aufschubNeu({ aufgabe: g, art: AUFSCHUB_ART.VERTAGT, grund, bis, wer, jetzt })).filter(Boolean);
+    if (!neu.length) return null;
+    const liste = [...alt, ...neu];
+    while (liste.length > AUFSCHUB_MAX) liste.shift();
+    return listeSchreiben(speicher, liste) ? liste : null;
+  }
   return aufschubMerken(speicher, aufschubNeu({
     aufgabe, art: AUFSCHUB_ART.VERTAGT, grund, bis, wer, jetzt,
   }));

@@ -1,13 +1,13 @@
 // Fahrgemeinschaft (cahier §9, Bloc 3.2 + Konzept 07.08) — façade du module.
 export {
   fahrgemeinschaftRepository, FAHRG_KEY, FAHRG_QK,
-  fgVorschlagRepository, FAHRG_VORSCHLAG_KEY,
+  fgVorschlagRepository, FAHRG_VORSCHLAG_KEY, vorschlaegeStand, vorschlagBereich,
   fahrgemeinschaftenRepository, FAHRGN_KEY,
   fgRegelnRepository, FAHRG_REGELN_KEY,
   fgProblemRepository, FAHRG_PROBLEM_KEY, FG_PROBLEM_EMPFAENGER,
 } from "./repository.js";
 export {
-  freiePlaetze, ueberbelegt, fahrtenNach, maFahrtAm, doppelFahrer,
+  freiePlaetze, ueberbelegt, fahrtenNach, maFahrtAm, doppelFahrer, fgPlanGeaendert, planEintraegeAm,
   zusammenlegungsVorschlaege, leerfahrten, fahrtFehler,
   FG_STATUS, FG_REGELN_STANDARD, fgRegelnMitStandard,
   startpunktVon, umwegKm, ersparnisRechnen, scoreRechnen, fgAnalyse,

@@ -7,10 +7,10 @@
 //           une écriture réseau). Le permis n'était jugé qu'AUJOURD'HUI.
 //           Wortlaut 170 : « pas de Zuordnung sans permis valable — l'absent
 //           refusé comme le périmé » ; A12 : « jugé à la date de la SCHICHT ».
-//           DÉCISION DE WILFRID (02.09) : valable sur TOUTE la période.
+//           DÉCISION DE PROPRIETAIRE (02.09) : valable sur TOUTE la période.
 //    n°418  MESURÉ : véhicule au statut WERKSTATT assigné « SOFORT » sans un
 //           mot — aucune bande .kf-abl, seul canal d'avertissement de la carte.
-//           DÉCISION DE WILFRID (02.09) : autoriser, mais le dire et le noter.
+//           DÉCISION DE PROPRIETAIRE (02.09) : autoriser, mais le dire et le noter.
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -23,7 +23,7 @@ const iso = (t) => {
   const d = new Date(Date.now() + t * 86400000);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
-// RESSERRÉ 05.09.2026 — DÉCISION DE WILFRID n°26c-date (ENTSCHEIDUNGEN-26 §C,
+// RESSERRÉ 05.09.2026 — DÉCISION DE PROPRIETAIRE n°26c-date (ENTSCHEIDUNGEN-26 §C,
 // « la date en clair ») étendue aux BORNES de la période par le défaut S48
 // (« toute date du Fuhrpark en JJ.MM.AAAA »). Ce banc épinglait les bornes en
 // ISO ; il épingle maintenant la forme que l'homme lit. La clause défendue —
@@ -96,7 +96,8 @@ describe("n°418 — un véhicule à l'atelier s'assigne, mais ça se dit et ça
     expect(ev, "le journal le note").toBeTruthy();
     expect(ev.details.status).toBe("werkstatt");
     const ok = await fuhrparkRepository.speichern({ kennzeichen: "DA-N418B", typ: "auto" });
-    const r2 = await fuhrparkRepository.zuordnen({ fahrzeugId: ok.id, mitarbeiterId: "ma-418", mitarbeiterName: "Storno", akteur: "Banc" });
+    const r2 = await fuhrparkRepository.zuordnen({ fahrzeugId: ok.id, mitarbeiterId: "ma-418", mitarbeiterName: "Storno", akteur: "Banc",
+      grund: "zweites Fahrzeug der Bank (R33, Entscheid 27.10)" });
     expect(r2.hinweis, "un véhicule verfügbar : rien à dire").toBeNull();
   });
 

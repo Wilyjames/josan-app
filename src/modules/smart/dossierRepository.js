@@ -36,7 +36,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { logEreignis, ohneWarten, zugriffVerweigert } from "../../lib/verlauf.js";
-import { istProfil } from "../../lib/roles.js";
+import { istProfil } from "../../lib/roles.js"; import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { koordinationRepository } from "../koordination/repository.js";
@@ -127,7 +127,7 @@ const roh = {
     const fehler = await rolleFehler(profil, "dossierRepository.abgleichen");
     if (fehler) return rechtRefus(fehler);
     const alt = await roh.liste();
-    const r = dossiersAbgleichen(alt, { welt, profil, woche, jetzt: jetzt || new Date().toISOString() });
+    const r = dossiersAbgleichen(alt, { welt, profil, woche, jetzt: jetzt || new Date().toISOString(), nurProfil: profil });   // R3.3 P2 : seul le propriétaire du dossier persiste son constat
     if (!r.geaendert) return r;
     await sSet(DOSSIER_KEY, r.liste);
     for (const ev of r.ereignisse) {
@@ -154,11 +154,18 @@ const roh = {
     const probe = dossierAufschieben(alt, id, { bis, grund, wer, rolle, jetzt: now, version });
     if (probe.refus) return probe;
     const d = alt.find((x) => x && x.id === id);
+    // Lot D1 (LAUF 4) — LE DOSSIER D'ABORD, LE REPORT ENSUITE. Deux onglets
+    // qui reportent le même dossier : la collision de l'onglet périmé se
+    // révèle à `sSet(DOSSIER_KEY)`, le geste se rejoue (mitWiederholung) et
+    // la relecture le refuse sur la version. Écrit avant, son report restait
+    // dans state:koordination. Le report ne s'écrit donc qu'une fois le
+    // dossier écrit ; si la porte refuse alors, le dossier reprend la liste
+    // lue (`alt`) : ni report de trop, ni dossier qui prétend un report.
+    await sSet(DOSSIER_KEY, probe.liste);
     try {
       await koordinationRepository.entscheidungVertagen({ ...faktArgs(d), bis, grund: clean(grund), wer,
         abdruck: faktAbdruck(d.fakt || {}) });
-    } catch (e) { return tuerRefus(e); }
-    await sSet(DOSSIER_KEY, probe.liste);
+    } catch (e) { await sSet(DOSSIER_KEY, alt); return tuerRefus(e); }
     await spure({ aktion: "dossier_aufgeschoben", akteur: wer, rolle, ref: id, grund: clean(grund),
       vorher: d.stand, nachher: DOSSIER_STAND.AUFGESCHOBEN, details: { faktId: d.faktId, bis } });
     return probe;
@@ -287,4 +294,6 @@ const roh = {
 };
 
 export const _dossierRepositoryRoh = roh;
-export const dossierRepository = seriellesRepository(DOSSIER_KEY, roh, { nurLesen: ["liste"] });
+export const dossierRepository = seriellesRepository(DOSSIER_KEY, roh, { nurLesen: ["liste"], wache: torWache("dossier"), still: ["abgleichen"], verweigert: rechtRefus });   // R3.5.1 · 28.10.2026 : le domaine `dossier` (sans qm) ; le constat d ouverture `abgleichen` est sauté sans trace sans le droit (0 écriture, 0 Verlauf)
+// K1-UMZUG-U2 (31.10.2026, fin de fichier) — la porte de la ligne de state:dossiers au KERN (schreib_zeile.dossiers, AUS par défaut).
+import "./zeilenTuer.js";

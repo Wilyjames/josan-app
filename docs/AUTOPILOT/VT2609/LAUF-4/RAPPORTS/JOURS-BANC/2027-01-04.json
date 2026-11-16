@@ -21,9 +21,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 103,
-    "gesten_ms": 1146,
-    "gesamt_ms": 1249
+    "aufbau_ms": 162,
+    "gesten_ms": 2255,
+    "gesamt_ms": 2417
   },
   "klassen": {
     "FAIL": 1,
@@ -35,14 +35,14 @@
       "tor": "verwaltungRepository.urlaubJahrUebernehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 2027 ouvert, reste reporté, date de péremption du report affichée ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même reste que la Verwaltung ») ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « le reste lu pour décider un Urlaub de 2027 est le même » (états vus : beantragt))"
+      "zitat": "relecture en échec : urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « 2027 ouvert, reste reporté, date de péremption du report affichée » (états vus : 2026)) ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même reste que la Verwaltung ») ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « le reste lu pour décider un Urlaub de 2027 est le même » (états vus : beantragt, genehmigt))"
     },
     {
       "id": "2027-01-04|lohn|azk-vormonat|jahreswechsel#regression",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des Abzüge, aucune ne porte « janvier : Vormonat = NEU de décembre » ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même solde » (états vus : erfasst)"
+      "zitat": "5 ligne(s) au registre des Abzüge, aucune ne porte « janvier : Vormonat = NEU de décembre » (états vus : vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même solde » (états vus : erfasst)"
     }
   ],
   "injouables": {

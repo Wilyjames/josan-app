@@ -12,8 +12,8 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { clean, euro } from "../../lib/format.js";
-import { queryClient } from "../../data/queryClient.js";
+import { clean, euro } from "../../lib/format.js"; import { potenzialBetragFuer, geldSichtAn } from "../../lib/geldSicht.js";   // LOT J 11.11 (F1)
+import { queryClient } from "../../data/queryClient.js"; import { schalterAn } from "../../data/backendFlag.js";   // ST-10 (41) : interrupteur statistik.korrektur_nur_geaendert, voir fin de fichier
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { ENTSCHEIDUNG_STATUS, entscheidungFehler, wirkungBewerten,
@@ -105,7 +105,7 @@ const _entscheidungen = {
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: [...alt, e] });
     await logEreignis({ domaene: "statistik", aktion: "entscheidung_vorgeschlagen", akteur,
       ref: e.id, details: { baustelle: e.baustelle, massnahme: e.massnahme,
-        potenzial: e.potenzialKosten + e.potenzialErloes } });
+        ...(geldSichtAn("potenzial") ? {} : { potenzial: e.potenzialKosten + e.potenzialErloes }) } });   // LOT J 11.11 (F1) : EIN → pas de montant dans le journal de la maison (lu par des profils sans euro)
     invalidiere();
     // §Q — la cloche va au domaine que la décision concerne.
     await melde({ an: "dispo:" + (daten.verantwortlichDrole
@@ -113,7 +113,7 @@ const _entscheidungen = {
       typ: "statistik_entscheidung", prioritaet: "wichtig",
       titel: `Entscheidung nötig: ${e.baustelle}`,
       text: `${e.problem} — Vorschlag: ${e.massnahme}`
-        + (e.potenzialKosten || e.potenzialErloes
+        + ((e.potenzialKosten || e.potenzialErloes) && potenzialBetragFuer(daten.verantwortlichDrole || BEREICH_DROLE[clean(daten.bereich)] || "einsatzleiter")   // LOT J 11.11 (F1) : geld_sicht.potenzial EIN → le montant seulement vers qui ouvre la Rentabilität
           ? ` (Potenzial ${euro((e.potenzialKosten + e.potenzialErloes).toFixed(0))}/Monat)` : ""),
       ziel: { view: "rentab" } });
     return e;
@@ -158,7 +158,7 @@ const _entscheidungen = {
     // ============================================================
     const ruf = clean(clientRequestId) || null;
     const schon = ruf && (e.verlauf || []).find((x) => x && x.clientRequestId === ruf);
-    if (schon) return e;
+    if (schon || (e.status === status && !clean(notiz))) return e;   // mod-statistik 5 (11.11.2026) : le Cockpit appelle cette porte sans clé — un double tap sur « → In Prüfung » n'écrit plus deux fois le même pas
     const neu = { ...e, status,
       verlauf: [...(e.verlauf || []), { status, ts: new Date().toISOString(),
         von: akteur || null, notiz: clean(notiz) || null, clientRequestId: ruf }] };
@@ -216,7 +216,7 @@ const _entscheidungen = {
     if (f.vertrauen != null) patch.vertrauen = clean(f.vertrauen) || "mittel";
     for (const k of ["kostenAktuell", "potenzialKosten", "potenzialErloes"])
       if (f[k] != null && String(f[k]).trim() !== "") patch[k] = +f[k];
-    if (!Object.keys(patch).length) throw new Error("Nichts zu korrigieren.");
+    if (!Object.keys(patch).length) throw new Error("Nichts zu korrigieren."); if (korrekturNurGeaendertAn()) nurGeaenderteFelder(patch, e);   // ST-10 (41), EIN seulement
     // 18.10.2026 · train 4 (famille Q20) — UNE CORRECTION QUI NE CHANGE RIEN
     // N'EST PAS UNE CORRECTION : le rejeu du même formulaire (double clic,
     // F5) réécrivait la carte avec un korrigiertAm neuf, une ligne « Korrektur »
@@ -273,13 +273,21 @@ const _entscheidungen = {
   /** §K — la mesure du résultat : obtenu contre prévu, jugé par la règle
    *  (≥60 % du prévu = Wirkung bestätigt). Le chiffre ne se maquille pas. */
   /** @rueckweg korrigieren — un effet mesuré se corrige. */
-  async wirkungErfassen(id, erreicht, akteur, notiz, { erreichtKosten = null, erreichtErloes = null } = {}) {
+  async wirkungErfassen(id, erreicht, akteur, notiz, { erreichtKosten = null, erreichtErloes = null, clientRequestId = null } = {}) {
     // Un OK sur un champ vide n'est pas un zéro mesuré — il ne clôt rien.
     if (erreicht == null || String(erreicht).trim() === "" || !isFinite(+erreicht) || +erreicht < 0)
       throw new Error("Erreichter Betrag: Zahl ≥ 0 — leer ist keine Messung.");
     const alt = await _entscheidungen.liste();
     const e = alt.find((x) => x.id === id);
     if (!e) throw new Error("Entscheidung nicht gefunden.");
+    // 05.11.2026 (LAUF 4, lot 11, Drehbuch 11.12) — UNE MESURE ENVOYÉE DEUX
+    // FOIS N'EST PAS DEUX MESURES. Deux appels en vol (sérialisés) ou un rejeu
+    // ajoutaient une seconde ligne « Korrektur » au verlauf. L'envoi porte sa
+    // clef (`clientRequestId`, l'idiome de la maison), rangée sur la ligne du
+    // verlauf : une clef déjà vue rend la décision telle que le premier envoi
+    // l'a laissée, sans rien écrire ni tracer.
+    const ruf = clean(clientRequestId) || null;
+    if (ruf && (e.verlauf || []).some((v) => v && v.clientRequestId === ruf)) return e;
     // ============================================================
     //  BUGS-947 · S191-2 / S191-3 — ON MESURAIT L'EFFET D'UNE MESURE QUI
     //  N'AVAIT PAS EU LIEU.
@@ -327,7 +335,7 @@ const _entscheidungen = {
       erreichtErloes: erreichtErloes != null ? +erreichtErloes : null,
       wirkung: w, status: w.urteil,
       verlauf: [...(e.verlauf || []), { status: w.urteil, ts: new Date().toISOString(),
-        von: akteur || null, notiz: clean(notiz) || null }] };
+        von: akteur || null, notiz: clean(notiz) || null, ...(ruf ? { clientRequestId: ruf } : {}) }] };
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: alt.map((x) => (x.id === id ? neu : x)) });
     // 04.09.2026 — la MESURE peut désormais être RECTIFIÉE à l'écran
     // (`Messung korrigieren`). Une rectification sans état d'avant serait un
@@ -428,3 +436,17 @@ export const wirtschaftRegelnRepository =
   // Kosten-Zuordnung : domaine `kosten`.
   wache: torWache("kosten"),
 });
+
+// ============================================================
+//  ST-10 (train 41, C2b Statistik) — interrupteur `statistik.korrektur_nur_geaendert`
+//  (fiche docs/schalter/statistik-korrektur-nur-geaendert.md). Code neuf en FIN de fichier :
+//  ce fichier est cité par numéro de ligne (gate-sweep, drehbuch, liens).
+//  AUS (défaut) : `korrigieren` garde tous les champs envoyés, comme avant.
+//  EIN (« an ») : un champ renvoyé avec la même valeur sort du patch, donc de `details.felder`
+//  au Verlauf ; s'il ne reste rien, la garde « unveraendert » de `korrigieren` rend la carte telle quelle.
+// ============================================================
+export const KORREKTUR_NUR_GEAENDERT_SCHALTER = "statistik.korrektur_nur_geaendert";
+function korrekturNurGeaendertAn() { try { return schalterAn(KORREKTUR_NUR_GEAENDERT_SCHALTER); } catch { return false; } }
+function nurGeaenderteFelder(patch, e) {
+  for (const k of Object.keys(patch)) if (String(patch[k] ?? "") === String(e[k] ?? "")) delete patch[k];
+}

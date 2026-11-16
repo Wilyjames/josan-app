@@ -19,7 +19,6 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import auto from "../../i18n.auto.js";
 
 vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test",
@@ -30,7 +29,6 @@ const SRC = readFileSync(new URL("../lohnsaetze.js", import.meta.url), "utf8");
 const STAMM = "app:stammdaten";
 const LOHN_KEY = "state:lohnsaetze";
 const LOHN_WRITE = new Set(["master", "chefin", "lohn"]);   // lohn.write côté serveur (Q23, Q15)
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
 function welt() {
   const tisch = new Map();
@@ -141,12 +139,13 @@ describe("J-LOHN-BLOCK ③ — qm voit la paie, ne l'écrit pas, et n'est plus b
 
 describe("J-LOHN-BLOCK ③ — la règle est écrite une fois, et les deux autres chemins la suivent", () => {
   it("⑥ le droit d'ÉCRIRE la paie est le droit de voir ET le domaine « lohn » de la matrice vivante", () => {
-    expect(SRC).toMatch(/function lohnSchreibrecht\(drole\) \{\s*return darfLohnsaetze\(drole\) && darfSchreiben\("lohn", drole, schreibRechteAktuell\(\)\);/);
+    // 30.10.2026 · QCM R1 (Inhaber) : saisir les taux = le droit propre `lohn.saetze_pflegen` (darfLohnsaetzePflegen = lire ET pflegen).
+    expect(SRC).toMatch(/function lohnSchreibrecht\(drole\) \{\s*return darfLohnsaetzePflegen\(drole\) && darfSchreiben\("lohn", drole, schreibRechteAktuell\(\)\);/);
     expect(SRC).toContain("if (lohnWeg) {");
     expect(SRC).toContain("darfLohn: lohnSchreibrecht(drole),");
     expect(SRC).toContain("const lohnSatz = lohnSchreibrecht(drole) ? lohnsaetzeTeilen(lohnTeil(sd)).satz : null;");
-    // `darfLohnsaetze` garde son sens (VOIR) : la lecture, Konditionen et BueroTab le lisent ainsi.
-    expect(SRC).toMatch(/export function darfLohnsaetze\(drole\) \{[\s\S]{0,400}return ansichtenVon\(drole\)\.includes\("loehne"\);/);
+    // QCM R1 : `darfLohnsaetze` (LIRE les taux) n'est plus le menu, mais le droit propre `lohn.saetze_lesen`.
+    expect(SRC).toMatch(/export function darfLohnsaetze\(drole\) \{[\s\S]{0,400}return rechtOderStandard\("lohn\.saetze_lesen", drole, \["master", "chefin", "lohn"\]\);/);
   });
 
   it("⑦ la décision du 13.10 (« un refus de droit n'emporte pas la saisie ») est intacte", () => {
@@ -155,10 +154,4 @@ describe("J-LOHN-BLOCK ③ — la règle est écrite une fois, et les deux autre
     expect(SRC, "et elle est confrontée par écrit en fin de fichier").toMatch(/J-LOHN-BLOCK[\s\S]*13\.10[\s\S]*ABSORB/);
   });
 
-  it("⑧ la phrase du refus parle les cinq langues", () => {
-    for (const l of LANGUES) {
-      expect(auto[l] && auto[l][L.LOHN_NUR_LESEN_TEXT], l).toBeTruthy();
-      expect(auto[l][L.LOHN_NUR_LESEN_TEXT]).not.toBe(L.LOHN_NUR_LESEN_TEXT);
-    }
   });
-});

@@ -1,7 +1,7 @@
 // ============================================================
 //  LES TÉMOINS DE MESURE ONT TOUS LEURS DOCUMENTS — 05.09.2026, 23 h.
 //
-//  ORDRE DE WILFRID : « crée au préalable les documents pour les témoins
+//  ORDRE DE PROPRIETAIRE : « crée au préalable les documents pour les témoins
 //  P-KETTE : ils doivent avoir tous les documents nécessaires pour être
 //  planbar — ou accepte tous les documents pour qu'ils soient planbar ».
 //
@@ -39,7 +39,7 @@ const ANWENDEN = process.argv.includes("--anwenden");
 const BACKUP_KEY = "backup:zeugen-dokumente:" + new Date().toISOString().replace(/[:.]/g, "-");
 const ABLAUF_FERN = "2030-12-31";
 const WER = "Verwaltung (Messinstrument)";
-const NOTIZ = "Messzeuge — Pflichtdokument gesetzt und kontrolliert (Wilfrid, 05.09.2026)";
+const NOTIZ = "Messzeuge — Pflichtdokument gesetzt und kontrolliert (Proprietaire, 05.09.2026)";
 
 // ---------- la base (mêmes gestes que zeugen-wiederherstellen.mjs) ----------
 function jetonLesen() {

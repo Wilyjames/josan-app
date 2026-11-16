@@ -23,6 +23,10 @@ But : brancher la vraie base Supabase pour que l'app v2 soit « online » avec d
 - ⚠️ Il n'existe **qu'un seul projet Supabase** (`josan`) : ce `.env` est donc celui de la **production**. Le staging décrit dans `docs/STAGING.md` n'a jamais été créé.
 - Ajouter au `.env` avant le build de prod : `VITE_VAPID_PUBLIC_KEY` (push), et optionnel SharePoint (`VITE_MS_CLIENT_ID`, `VITE_MS_TENANT_ID`, `VITE_SHAREPOINT_FILE_URL`).
 - Déploiement : `npx wrangler login` (toi, navigateur) puis `npm run build && npx wrangler deploy`.
+- 26.10.2026 — **depuis un conteneur**, où il n'y a ni `.env` ni navigateur pour `wrangler login` :
+  `scripts/pose/pose-cloud.sh`, et le mode d'emploi dans `docs/POSE-DEPUIS-LE-CLOUD.md`.
+  (Les deux puces ci-dessus datent du 08.08 et parlent d'un seul monde ; depuis le 10.09 un
+  seul build sert les DEUX et `.env` porte les quatre `VITE_SUPABASE_*_PRODUKTION/_STAGING`.)
 
 ### 3. Appliquer les migrations (23 fichiers) + seed
 Option A — Supabase CLI (recommandé) :

@@ -58,7 +58,7 @@ function stubLocalStorage() {
   return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), _m: m };
 }
 
-// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
+// 14.10.2026, Proprietaire : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
 describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé repart seul dès qu'une session est là (14.10.2026)", () => {
   let welt, ls, S;
   beforeEach(async () => {
@@ -160,9 +160,28 @@ describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé repart seul 
     // droits). La phrase épinglée est la même — la cause part de `sSet` vers
     // la file, et le rejeu la lit — elle se dit avec `HALTEGRUENDE`.
     expect(src, "sSet transmet la cause à la file").toContain('ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz")');
-    expect(src, "le rejeu retient ce qu'une session morte a refusé").toContain('HALTEGRUENDE.has(o[key].grund)){zurueckgehalten++;continue;}');
-    expect(src, "…et « sitzung » n'est PLUS l'un de ces motifs retenus (14.10.2026)").toContain('const HALTEGRUENDE=new Set(["kollision","verweigert"])');
-    expect(src, "mais la cause reste écrite dans la file").toContain('const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"])');
+    // 22.10.2026 : le rejeu ne RETIENT plus les deux motifs qui restaient
+    // (collision, refus de droit) : il les RÈGLE seul. La cause, elle, se lit
+    // toujours au même endroit, par la même liste.
+    expect(src, "le rejeu lit la cause et règle seul ce qu'elle retenait").toContain('HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}');
+    // G5 (14.11.2026) : « veraltet » a rejoint les deux ensembles (QCM O3). Ce
+    // banc-ci ne pèse pas la LISTE EXACTE, il pèse CE QU'IL A TOUJOURS PESÉ :
+    // « sitzung » n'est pas un motif retenu, et la cause reste écrite dans la
+    // file. Il le demande donc aux listes telles qu'elles sont écrites.
+    // Il REJETTE TOUJOURS une liste fausse, de deux façons : « sitzung » de
+    // retour dans HALTEGRUENDE (le défaut même de n°404), et tout motif qui
+    // n'aurait pas sa phrase dans lib/kollisionsText.js — un motif inventé,
+    // ou l'un des trois d'origine effacé, fait rougir.
+    const motive = (re) => { const m = re.exec(src); expect(m, "la liste doit rester lisible dans la source").toBeTruthy();
+      return m[1].split(",").map((x) => x.trim().replace(/^"|"$/g, "")).filter(Boolean); };
+    const halte = motive(/const HALTEGRUENDE=new Set\(\[([^\]]*)\]\)/);
+    const bekannt = motive(/const BEKANNTE_GRUENDE=new Set\(\[([^\]]*)\]\)/);
+    expect(halte, "…et « sitzung » n'est PLUS l'un de ces motifs retenus (14.10.2026)").not.toContain("sitzung");
+    for (const g of ["kollision", "verweigert"]) expect(halte, "les deux motifs de n°404 restent retenus").toContain(g);
+    for (const g of ["sitzung", "kollision", "verweigert"]) expect(bekannt, "mais la cause reste écrite dans la file").toContain(g);
+    const satze = readFileSync(new URL("../kollisionsText.js", import.meta.url), "utf8");
+    for (const g of new Set([...halte, ...bekannt]))
+      expect(satze, `le motif « ${g} » doit avoir sa phrase dans kollisionsText.js`).toMatch(new RegExp(`^\\s*${g}:`, "m"));
     expect(src, "la reconfirmation est exportée").toContain("export function ausstandBestaetigen(key)");
   });
 });

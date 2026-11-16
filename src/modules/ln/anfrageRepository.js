@@ -102,14 +102,16 @@ const _lnAnfrageRepositoryRoh = {
         empfaenger: (empfaenger || []).map((e) => (e && e.name) || (e && e.id)).filter(Boolean).join(", ") },
     });
 
-    const zeit = von && bis && von !== bis ? ` (${von} → ${bis})` : von ? ` (${von})` : "";
+    // R3.3 : la cloche est lue par des gens — date allemande, pas l'ISO du magasin.
+    const de = (x) => { const m = String(x || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}.${m[2]}.${m[1]}` : clean(x); };
+    const zeit = von && bis && von !== bis ? ` (${de(von)} → ${de(bis)})` : von ? ` (${de(von)})` : "";
     for (const e of empfaenger) {
       if (!e || !e.id) continue;
       melde({
         an: "ma:" + e.id, typ: "ln_angefordert",
         prioritaet: eintrag.mahnungen ? "kritisch" : "wichtig",
         // id déterministe : une relance REMPLACE l'ancienne dans la cloche.
-        id: "ln-anfrage:" + eintrag.id,
+        id: "ln-anfrage:" + eintrag.id + ":" + e.id,   // 26.10 : le destinataire DANS l'id — un id commun gardait la cloche chez le dernier Sakra seulement
         titel: eintrag.mahnungen ? "Leistungsnachweis — Erinnerung" : "Leistungsnachweis angefordert",
         text: `${eintrag.titel}${zeit} — bitte den Leistungsnachweis hochladen.`
           + (ganzesTeam ? " (kein Sakra: das ganze Team ist zuständig)" : ""),
@@ -156,7 +158,7 @@ const _lnAnfrageRepositoryRoh = {
 export const lnAnfrageRepository = seriellesRepository(LNANFRAGE_KEY, _lnAnfrageRepositoryRoh, { nurLesen: ["list", "fuerMitarbeiter"],
   // 17.09.2026 — domaine `ln`. Le Mitarbeiter qui reclame son Nachweis n'a
   // pas de profil Dispo : la garde se tait pour lui.
-  // 24.09.2026 (bloc BE, decision de Wilfrid : « droit etroit ») — LES DEUX
+  // 24.09.2026 (bloc BE, decision de Proprietaire : « droit etroit ») — LES DEUX
   // PORTES DE LA RECLAMATION prennent `ln_anforderung` (roles.js) : `ln` plus
   // le Teamleiter. `anfordern` est celle des boutons « LN anfordern » /
   // « Erneut erinnern » ; `erledigen` est SON RETOUR (`@rueckweg`, l.56) — la

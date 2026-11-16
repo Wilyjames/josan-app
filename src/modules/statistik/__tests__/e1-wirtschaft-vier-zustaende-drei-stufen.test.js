@@ -13,7 +13,7 @@
 //      la moitié qui compte les écritures du monde vit dans le banc KETTE)
 //   ⑥ « une action clôturée garde avant et après »
 //
-//  …plus les quatre exigences que Wilfrid pose AVANT la recette : les
+//  …plus les quatre exigences que Proprietaire pose AVANT la recette : les
 //  quatre états d'un montant, les trois niveaux d'Erlös, la complétude
 //  annoncée avant le mot « déficit », et la causalité jamais déduite d'une
 //  corrélation.
@@ -422,7 +422,7 @@ describe("§E1 ⑨ — le simulateur montre un scénario sans rien écrire (rece
     expect(r.vorher.ergebnis).toBe(-2000);
     expect(r.nachher.ergebnis).toBe(892);          // −2000 + 2500 + 392
     expect(r.abgelehnt).toHaveLength(1);
-    expect(r.schritte[0].formel).toContain("2500");
+    expect(r.schritte[0].formel).toContain("2.500");   // AUD-D17-301 (04.11.2026) : euro() de-DE « 2.500,00 € »
   });
 });
 

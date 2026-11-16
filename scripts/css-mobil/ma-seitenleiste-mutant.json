@@ -1,0 +1,212 @@
+{
+ "mutant": true,
+ "themen": {
+  "hell": {
+   "zeilen": [
+    {
+     "text": "Heute",
+     "top": 146,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Plan5",
+     "top": 192,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Stunden",
+     "top": 238,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Team7",
+     "top": 284,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Tank2",
+     "top": 330,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Material4",
+     "top": 376,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    }
+   ],
+   "fehler": [
+    {
+     "art": "schrift",
+     "text": "Heute",
+     "fs": 16
+    },
+    {
+     "art": "schrift",
+     "text": "Plan5",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Plan5",
+     "pas": 46
+    },
+    {
+     "art": "schrift",
+     "text": "Stunden",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Stunden",
+     "pas": 46
+    },
+    {
+     "art": "schrift",
+     "text": "Team7",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Team7",
+     "pas": 46
+    },
+    {
+     "art": "schrift",
+     "text": "Tank2",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Tank2",
+     "pas": 46
+    },
+    {
+     "art": "schrift",
+     "text": "Material4",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Material4",
+     "pas": 46
+    }
+   ]
+  },
+  "dunkel": {
+   "zeilen": [
+    {
+     "text": "Heute",
+     "top": 146,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Plan5",
+     "top": 192,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Stunden",
+     "top": 238,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Team7",
+     "top": 284,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Tank2",
+     "top": 330,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    },
+    {
+     "text": "Material4",
+     "top": 376,
+     "h": 44,
+     "fs": 16,
+     "rogne": false
+    }
+   ],
+   "fehler": [
+    {
+     "art": "schrift",
+     "text": "Heute",
+     "fs": 16
+    },
+    {
+     "art": "schrift",
+     "text": "Plan5",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Plan5",
+     "pas": 46
+    },
+    {
+     "art": "schrift",
+     "text": "Stunden",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Stunden",
+     "pas": 46
+    },
+    {
+     "art": "schrift",
+     "text": "Team7",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Team7",
+     "pas": 46
+    },
+    {
+     "art": "schrift",
+     "text": "Tank2",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Tank2",
+     "pas": 46
+    },
+    {
+     "art": "schrift",
+     "text": "Material4",
+     "fs": 16
+    },
+    {
+     "art": "pas",
+     "text": "Material4",
+     "pas": 46
+    }
+   ]
+  }
+ },
+ "rot": 22
+}

@@ -45,7 +45,8 @@ describe("S018-3 · l'indice ne suffit plus a oter une position", () => {
     expect(i0).toBeGreaterThan(0);
     const regle = APP.slice(i0, i0 + 500);
     expect(regle).toContain("setData(d=>{const weeks=d.weeks.slice();");
-    expect(regle).toMatch(/const w=JSON\.parse\(JSON\.stringify\(weeks\[ix?\]\)\);mut\(w\);weeks\[ix?\]=w;saveWeekDebounced\(w\);/);
+    // PERF 03.11 : la copie est structurelle (wocheAendern ne copie que le chemin écrit) ; le contrat ne bouge pas.
+    expect(regle).toMatch(/const w=wocheAendern\(weeks\[ix?\],mut\);weeks\[ix?\]=w;saveWeekDebounced\(w\);/);
     // La garde lit donc `w`, pas la copie du rendu.
     const i = APP.indexOf("updateWeek(v.wi,w=>{const z=w.blocks[v.bi]&&");
     expect(koerperAb(APP, i)).toContain("w.blocks[v.bi].mat[v.mi]");

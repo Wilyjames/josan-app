@@ -185,8 +185,9 @@ describe("S152-8 — la maison pose l identite, pas le client", () => {
       maId: "ma-a", name: "Anna", zielAdresse: "Ziel", betragVorschlag: 40,
       createdAt: `${ZU}-15T10:00:00.000Z`,
     });
-    expect(String(a.createdAt).slice(0, 7), "la piece n est pas dans le mois clos").not.toBe(ZU);
-    expect(String(a.createdAt).slice(0, 7)).toBe(berlinTag(new Date()).slice(0, 7));
+    //  le mois de la piece est celui de Berlin (createdAt est un instant UTC ; bancs datés, A.q-waechter)
+    expect(berlinTag(a.createdAt).slice(0, 7), "la piece n est pas dans le mois clos").not.toBe(ZU);
+    expect(berlinTag(a.createdAt).slice(0, 7)).toBe(berlinTag(new Date()).slice(0, 7));
   });
 
   // ------------------------------------------------------------

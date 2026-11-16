@@ -1,0 +1,158 @@
+{
+ "mutant": true,
+ "faelle": {
+  "ma-13-leer-390-hell": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro"
+   ]
+  },
+  "ma-13-leer-390-dunkel": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro"
+   ]
+  },
+  "ma-13-leer-1440-hell": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro"
+   ]
+  },
+  "ma-13-leer-1440-dunkel": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro"
+   ]
+  },
+  "ma-13-geste-390-hell": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro",
+    "geste en file invisible"
+   ]
+  },
+  "ma-13-geste-390-dunkel": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro",
+    "geste en file invisible"
+   ]
+  },
+  "ma-13-geste-1440-hell": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro",
+    "geste en file invisible"
+   ]
+  },
+  "ma-13-geste-1440-dunkel": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro",
+    "geste en file invisible"
+   ]
+  },
+  "ma-2-leer-390-hell": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro"
+   ]
+  },
+  "ma-2-leer-390-dunkel": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro"
+   ]
+  },
+  "ma-2-leer-1440-hell": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro"
+   ]
+  },
+  "ma-2-leer-1440-dunkel": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro"
+   ]
+  },
+  "ma-2-geste-390-hell": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro",
+    "geste en file invisible"
+   ]
+  },
+  "ma-2-geste-390-dunkel": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro",
+    "geste en file invisible"
+   ]
+  },
+  "ma-2-geste-1440-hell": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro",
+    "geste en file invisible"
+   ]
+  },
+  "ma-2-geste-1440-dunkel": {
+   "syncGeladen": false,
+   "onlineSync": false,
+   "karte": false,
+   "fehler": [
+    "module de synchro non chargé",
+    "aucun écouteur online qui relance la synchro",
+    "geste en file invisible"
+   ]
+  }
+ },
+ "rot": 40
+}

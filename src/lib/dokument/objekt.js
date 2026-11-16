@@ -137,7 +137,16 @@ export const DOKUMENT_REFUS = {
   pflichtfelder_offen:   "Pflichtangaben fehlen — das Dokument kann so nicht hinausgehen",
   keine_unterschrift_ohne_rueckgabe:
     "Ohne hinterlegte Rückgabe wird keine Unterschrift angenommen",
+  // DOK-SCHLANK B (#43 6533064417) — « neueVersion nur bei echter
+  // Inhaltsänderung ». Mesuré en Prod : 674 des 880 versions dépassées sont
+  // nées en une semaine sans qu'un contenu ait bougé.
+  inhalt_unveraendert:   "Der Inhalt ist unverändert — es entsteht keine neue Version",
   eingefroren:           "Unterschriebene und archivierte Dokumente werden nicht überschrieben",
+  // l-revue-b (11.11.2026) — LA PIÈCE A QUITTÉ LA MAISON. Son propre code,
+  // distinct d'« eingefroren » : le document n'est pas CLOS (il peut encore
+  // être signé, refusé, corrigé par une version neuve) — il est PARTI, et ce
+  // qui est parti ne se réécrit pas sous le même numéro de version (§6.1).
+  schon_unterwegs:       "Das Dokument ist bereits unterwegs — dafür braucht es eine neue Fassung",
   unbekannte_schicht:    "Unbekannte Wahrheitsschicht",
   kein_feldname:         "Ohne Feldnamen",
   // Le refus de DROIT a son propre code : le confondre avec « eingefroren »
@@ -182,9 +191,11 @@ export const DOKUMENT_REFUS = {
   schon_archiviert:      "Dieser Leistungsnachweis ist bereits archiviert.",
   kein_sakra_auf_den_schichten:
     "Auf den Schichten dieses Dokuments steht niemand mit einem Code 150, 175, 325 oder 350 — nur diese Personen halten das Gerät, wenn der Kunde unterschreibt. Die Unterschrift auf dem Papier bleibt offen.",
-  pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
+  pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.", freigabe_vor_unterschrift: "Erst nach der Freigabe durch das LN-Management wird unterschrieben — diese Fassung ist noch ein Entwurf.", ohne_zuordnung: "Erst zuordnen: ohne Baustelle und Leistungszeitraum wird ein Leistungsnachweis nicht angenommen.",   // P76 · QCM K10.6b, K10.3b (sous dokument:unterschrift_nach_freigabe, ln:annehmen_nach_zuordnung)
+  nicht_freigegeben:     "Diese Fassung ist noch nicht zur Unterschrift freigegeben.",   // AUD-D08-401 (04.11.2026)
+  vor_der_leistung:      "Vor dem ersten Tag des Leistungszeitraums wird der Leistungsnachweis nicht unterschrieben.",   // AUD-D08-420 (04.11.2026)
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
-  inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.",
+  inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.", nur_kopf: "Das Dokument ist nicht vollständig geladen — bitte erneut öffnen und dann speichern.",   // nur_kopf : K3-SCHALTER-D2, kopfWache.js
   // 01.10.2026 · Q-B1 ⑥ — UNE FASSUNG N'A QU'UNE SUITE. Deux versions neuves
   // tirées de la même feuille feraient une chaîne qui bifurque : deux « v2 »,
   // et personne ne saurait laquelle fait foi. Le refus nomme la suite qui
@@ -244,6 +255,10 @@ export const DOKUMENT_REFUS = {
     "Diese Fassung ist bereits angenommen — eine erneute Annahme schreibt nichts.",
   nichts_zu_pruefen:
     "Zu dieser Fassung liegt noch nichts vor, was geprüft werden könnte.",
+  zuordnung_fehlt:   // AUD-D08-402 (04.11.2026)
+    "Ohne bestätigte Baustelle und bestätigten Leistungszeitraum wird nichts angenommen — bitte zuerst zuordnen.",
+  nicht_angenommen:   // AUD-D08-403 (04.11.2026)
+    "Diese Fassung ist nicht angenommen — es gibt keine Annahme zurückzunehmen.",
   ohne_genannten_mangel:
     "Ohne genannten Mangel wird keine Korrektur angefordert.",
   keine_kalenderwoche:
@@ -458,7 +473,7 @@ export function entscheidungEintrag(e) {
     vorher: e.vorher && typeof e.vorher === "object" ? { ...e.vorher } : null,
     nachher: e.nachher && typeof e.nachher === "object" ? { ...e.nachher } : null,
     schirm: txt(e.schirm) || null,
-    anfrageArt: txt(e.anfrageArt) || null,
+    anfrageArt: txt(e.anfrageArt) || null, ...(txt(e.grundCode) ? { grundCode: txt(e.grundCode) } : {}),   // B-06 (K1E-08) : le code du motif, seulement s'il a été choisi — une demande ancienne en texte libre reste telle quelle
     zellen: zel === null ? null : zel.map((z) => ({
       tabelle: txt(z && z.tabelle) || null,
       //  BUGS-947/S052-7 — `Number(null)` et `Number("")` valent ZÉRO, donc
@@ -524,7 +539,7 @@ export function unterschriftEintrag(u) {
   if (!u || typeof u !== "object") return null;
   const bild = txt(u.bild);
   const e = {
-    zone: txt(u.zone), name: txt(u.name), maId: txt(u.maId) || null,
+    zone: txt(u.zone), name: txt(u.name), maId: txt(u.maId) || null, ...(txt(u.konto) ? { konto: txt(u.konto) } : {}),   // T41 (12.11) : le compte du signataire (signaturKonto.js) ; absent = aucune clé, comme hier
     zeit: txt(u.zeit), bild: bild.startsWith("data:image/") ? bild : "",
     geraet: txt(u.geraet) || null, von: txt(u.von) || null,
     // 01.10.2026 · concept LN digital §6.2 — LES TROIS PREUVES SERVEUR, et
@@ -580,7 +595,7 @@ export function normDokument(d) {
   return {
     id: txt(d.id),
     wurzel: txt(d.wurzel) || txt(d.id),
-    vorgaenger: txt(d.vorgaenger) || null,
+    vorgaenger: txt(d.vorgaenger) || null, ...(txt(d.folgeVon) ? { folgeVon: txt(d.folgeVon) } : {}),   // P75 · QCM D4 : der Folge-LN zeigt auf die signierte Fassung (folgeLn.js) ; nur wenn gesetzt (AUS ln:folge_ln : nie gesetzt)
     version: Number(d.version) > 0 ? Number(d.version) : 1,
     modellVersion: Number(d.modellVersion) > 0 ? Number(d.modellVersion) : DOKUMENT_MODELL_VERSION,
     vorlage: txt(d.vorlage),
@@ -786,7 +801,7 @@ export function feldSetzen(dok, name, wert, schicht, herkunft = null, stempel = 
 //
 //  « une fois que le leistungsnachweis a ete vorbereitet par l app..le
 //  leistungsnachweis manager peut modifier manuellement toutes les infos »
-//  (Wilfrid, 30.09, vers 17h40). TOUTES : les champs de tête, mais aussi
+//  (Proprietaire, 30.09, vers 17h40). TOUTES : les champs de tête, mais aussi
 //  chaque cellule de chaque feuille — heure, pause, lettre de fonction,
 //  remarque, colonnes de matériel — et la table du matériel.
 //
@@ -832,8 +847,8 @@ export function dokumentZelle(dok, tabelle, zeile, feld) {
   const T = dok.tabellen;
   const roh = T && typeof T === "object" ? T[t] : undefined;
   if (!Array.isArray(roh)) return inconnu;
-  const i = Number(zeile);
-  if (!Number.isInteger(i) || i < 0 || i >= roh.length) return inconnu;
+  const i = zeilenIndex(zeile);
+  if (i === null || i >= roh.length) return inconnu;
   const r = roh[i];
   if (!r || typeof r !== "object") return inconnu;
   const leer = r.leer === true;
@@ -872,8 +887,8 @@ export function zelleSetzen(dok, tabelle, zeile, feld, wert, schicht, herkunft =
   if (!Array.isArray(roh)) {
     return { refus: refus("unbekannte_tabelle", { tabelle: t, gelesen: roh === undefined ? null : "keine Liste" }) };
   }
-  const i = Number(zeile);
-  if (!Number.isInteger(i) || i < 0 || i >= roh.length) {
+  const i = zeilenIndex(zeile);
+  if (i === null || i >= roh.length) {
     return { refus: refus("unbekannte_zeile", { tabelle: t, zeile: zeile == null ? null : String(zeile), zeilen: roh.length }) };
   }
   const alt = roh[i] && typeof roh[i] === "object" ? roh[i] : null;
@@ -912,8 +927,8 @@ export function zelleSetzen(dok, tabelle, zeile, feld, wert, schicht, herkunft =
 // ------------------------------------------------------------
 /** Une entrée de la liste : le champ, son libellé, s'il est obligatoire, et
  *  POURQUOI il manque. Un manque sans motif ne se corrige pas. */
-export const zuErgaenzenEintrag = ({ feld, label, pflicht = false, grund = "" }) => ({
-  feld: txt(feld), label: txt(label) || txt(feld), pflicht: !!pflicht, grund: txt(grund),
+export const zuErgaenzenEintrag = ({ feld, label, pflicht = false, grund = "", quittung = null }) => ({
+  feld: txt(feld), label: txt(label) || txt(feld), pflicht: !!pflicht, grund: txt(grund), ...(quittung && typeof quittung === "object" && txt(quittung.motiv) ? { quittung: { von: txt(quittung.von) || null, am: txt(quittung.am) || null, motiv: txt(quittung.motiv) } } : {}), // W2 · 26.10.2026 : la quittance du LN-Manager (dokument/quittung.js) voyage avec son entrée
 });
 
 /** Les manques encore ouverts, obligatoires d'abord. */
@@ -927,7 +942,7 @@ export function offeneErgaenzungen(dok) {
 }
 
 /** Ceux qui BLOQUENT la sortie. */
-export const offenePflicht = (dok) => offeneErgaenzungen(dok).filter((z) => z.pflicht);
+export const offenePflicht = (dok) => offeneErgaenzungen(dok).filter((z) => z.pflicht && !z.quittung); // W2 : un point QUITTANCÉ (motif, Verlauf) ne ferme plus l'envoi — dokument/quittung.js
 
 // ------------------------------------------------------------
 //  LES TRANSITIONS.
@@ -1018,6 +1033,33 @@ export function rueckgabeHinterlegen(dok, eintrag, { jetzt = null } = {}) {
 }
 
 // ------------------------------------------------------------
+//  L'EMPREINTE DU CONTENU — UNE SEULE, POUR TOUT LE MONDE.
+//
+//  DOK-SCHLANK B (#43 6533064417, mesure de Prod du 30.10) : sur 880 versions
+//  dépassées, 674 sont nées dans la seule semaine du 26.10 par le défaut du
+//  planFolger — sans qu'un contenu ait bougé. « Veraltet » veut dire « le
+//  contenu a changé », pas « le plan a été enregistré plus tard » (décision du
+//  Inhaber, R35, 27.10).
+//
+//  CE QUI COMPTE COMME CONTENU : l'AKTE, la période, les champs, les tableaux
+//  et la liste « zu ergänzen ». Rien d'autre — ni l'heure, ni qui a écrit, ni
+//  le rang de version : ce sont des faits SUR la version, pas son contenu.
+//  Les deux côtés passent par `normDokument` avant d'être pesés : un champ que
+//  la forme normale complète ne doit pas passer pour un changement.
+//
+//  Elle vivait en DEUX exemplaires — `fassungInhalt.js#inhaltVon` pour la
+//  porte `nachfuehren`, et nulle part pour `neueVersion`, qui ne regardait
+//  rien. Deux copies d'une règle finissent par différer ; celle-ci est
+//  désormais ici, et `fassungInhalt.js` l'importe.
+// ------------------------------------------------------------
+/** L'empreinte du contenu d'une fiche. Égalité d'empreinte = même contenu. */
+export function inhaltSpur(dok) {
+  const d = normDokument(dok);
+  if (!d) return "";
+  return JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
+}
+
+// ------------------------------------------------------------
 //  LES VERSIONS CHAÎNÉES.
 // ------------------------------------------------------------
 /**
@@ -1026,10 +1068,34 @@ export function rueckgabeHinterlegen(dok, eintrag, { jetzt = null } = {}) {
  *  La version de départ n'est PAS modifiée (F4 : « toute régénération crée une
  *  version neuve reliée, jamais une réécriture »).
  */
-export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", felder = null, tabellen = null, zuErgaenzen = null } = {}) {
+export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", felder = null, tabellen = null, zuErgaenzen = null, nurBeiAenderung = null, freigabeMitnehmen = true } = {}) {   // P76 · QCM K10.16b : `freigabeMitnehmen: false` (ablage.js, AN dokument:freigabe_je_fassung) — la Freigabe ne passe plus à vN+1
   const d = normDokument(dok);
   if (!d) return { refus: refus("unbekannter_zustand", { zustand: null }) };
   if (!txt(id)) return { refus: refus("kein_feldname") };
+  // DOK-SCHLANK B — LA SECONDE SERRURE. `nachfuehren` compare DÉJÀ le contenu
+  // avant d'arriver ici (fassungInhalt.js#fassungKandidatGleich) ; cette garde
+  // ne la remplace pas, elle la DOUBLE, pour que retirer la première ne
+  // suffise pas à refaire naître 674 versions vides. Elle est OPTIONNELLE :
+  // `versionAnlegen` (un clic humain sur « Neue Version ») et la régénération
+  // de F4 (« toute régénération crée une version neuve reliée ») gardent leur
+  // comportement — on ne leur impose pas une règle qu'elles n'ont pas demandée.
+  // `nurBeiAenderung` porte l'AKTE et la période du candidat, sans quoi une
+  // chaîne dont le numéro d'AKTE naît après la version précédente serait
+  // refusée alors que quelque chose a bien changé.
+  if (nurBeiAenderung) {
+    const ctx = typeof nurBeiAenderung === "object" ? nurBeiAenderung : {};
+    const kandidat = normDokument({
+      ...d,
+      akte: txt(ctx.akte) || d.akte || null,
+      zeitraum: ctx.zeitraum === undefined ? d.zeitraum : (ctx.zeitraum || null),
+      felder: felder === null ? d.felder : felder,
+      tabellen: tabellen === null ? d.tabellen : tabellen,
+      zuErgaenzen: zuErgaenzen === null ? d.zuErgaenzen : zuErgaenzen,
+    });
+    if (inhaltSpur(kandidat) === inhaltSpur(d)) {
+      return { refus: refus("inhalt_unveraendert", { id: d.id, version: d.version }) };
+    }
+  }
   const neu = normDokument({
     ...d,
     id: txt(id),
@@ -1076,7 +1142,26 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
     sammelverantwortlicher: null,
     verlauf: [{ von: null, nach: Z_ENTWURF, am: jetzt || null, wer: txt(von) || null, grund: txt(grund) || null }],
   });
+  // R35 · 28.10.2026 (Koordinator, décision 1) — LA LIBÉRATION SUIT QUAND AUCUNE
+  // PFLICHTANGABE N'A BOUGÉ. Une version neuve (le plan a changé) perdait la
+  // libération du LN-Management : le MA retombait sur « pflicht_vor_unterschrift »
+  // devant un LN que personne n'avait à relibérer. Quand les Pflichtangaben
+  // ouvertes de vN et de vN+1 sont EXACTEMENT les mêmes (champ, libellé, motif),
+  // la libération passe sur vN+1, au nom de qui l'a donnée, et le Verlauf le dit.
+  // Une Pflichtangabe changée demande une libération neuve (la phrase du refus
+  // nomme qui libère : unterschriftSpeichern.js#FREIGABE_DURCH_LN).
+  const frei = letzteFreigabe(d);
+  if (freigabeMitnehmen && frei && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {   // P76 · QCM K10.16b : AUS (défaut) = la reprise d'hier
+    const text = `Freigabe übernommen aus v${d.version}`;
+    neu.entscheidungen = [{ ...frei, version: neu.version, grund: frei.grund ? `${text} — ${frei.grund}` : text }];
+    neu.verlauf = [...neu.verlauf, { von: Z_ENTWURF, nach: Z_ENTWURF, am: jetzt || null, wer: frei.von, grund: text }];
+  }
   return { dokument: { ...neu, zustand: offenePflicht(neu).length ? Z_ZU_ERGAENZEN : Z_ENTWURF } };
+}
+
+/** Les Pflichtangaben ouvertes d'un document, sous une forme comparable. */
+function pflichtSpur(dok) {
+  return JSON.stringify(offenePflicht(dok).map((z) => [txt(z.feld), txt(z.label), txt(z.grund)]));
 }
 
 /** La chaîne complète d'une racine, de la version 1 à la dernière. */
@@ -1086,7 +1171,7 @@ export function versionsKette(liste, wurzel) {
   return liste
     .map(normDokument).filter(Boolean)
     .filter((d) => (d.wurzel || d.id) === w)
-    .sort((a, b) => a.version - b.version);
+    .sort(versionsOrdnung);   // 29.10.2026 : à version égale, ordre fixe (versionsOrdnung, fin de fichier)
 }
 
 /** La version qui FAIT FOI aujourd'hui : la plus récente qui n'est ni
@@ -1095,6 +1180,64 @@ export function versionsKette(liste, wurzel) {
 export function aktuelleVersion(liste, wurzel) {
   const kette = versionsKette(liste, wurzel);
   if (!kette.length) return null;
+  // 29.10.2026 (Koordinator #36 6497736891) : UNE règle pour « aktuell », partagée avec ablage.nachfuehren
+  return geltendeFassung(kette);
+}
+
+// ============================================================
+//  29.10.2026 · UNE RÈGLE POUR « AKTUELL » (Koordinator #36 6497736891,
+//  analyse PRÜFER-5 6497720709). Après la Rettung des documents, une chaîne
+//  peut porter DEUX fassungen sur la même `version`. Le tri par version seul
+//  gardait l'ordre d'entrée — l'ordre du tableau sur le chemin KV, `order by
+//  id` sur le chemin serveur — et les deux chemins nommaient une « aktuelle »
+//  différente ; `nachfuehren` (ablage.js) prenait sa base par sa propre règle,
+//  sans regarder le zustand. Désormais : un ordre fixe, le même partout, et
+//  une seule façon de dire quelle fassung fait foi.
+// ============================================================
+
+/** L'ordre d'une chaîne : version, puis erstelltAm, puis id. Total et
+ *  indépendant de l'ordre d'entrée (chemin KV = chemin serveur). */
+export function versionsOrdnung(a, b) {
+  return ((a && a.version) || 1) - ((b && b.version) || 1)
+    || vgl(txt(a && a.erstelltAm), txt(b && b.erstelltAm))
+    || vgl(txt(a && a.id), txt(b && b.id));
+}
+
+/** Parmi une chaîne TRIÉE par versionsOrdnung : la plus récente qui n'est ni
+ *  archivée ni refusée ; à défaut la plus récente tout court ; null si vide. */
+export function geltendeFassung(kette) {
+  if (!Array.isArray(kette) || !kette.length) return null;
   const lebend = kette.filter((d) => d.zustand !== Z_ARCHIVIERT && d.zustand !== Z_ABGELEHNT);
-  return (lebend.length ? lebend : kette)[(lebend.length ? lebend : kette).length - 1];
+  const aus = lebend.length ? lebend : kette;
+  return aus[aus.length - 1];
+}
+/** 29.10.2026 (Koordinator #36 6498153114 ④) : comparaison par unités de code (`<`/`>`), pas localeCompare — le même ordre sur chaque appareil. */
+function vgl(x, y) { return x < y ? -1 : x > y ? 1 : 0; }
+
+// l-revue-b · n°48 — repliée en fin de fichier (règle de forme s-lib37) ; déclaration de fonction : remontée, utilisable plus haut.
+/**
+ *  l-revue-b (11.11.2026) · n°48 — L'INDICE D'UNE LIGNE, jugé en UN endroit.
+ *
+ *  Une ligne est un INDICE, ou elle n'est pas : un entier ≥ 0, ou son écriture
+ *  en chiffres (l'écran envoie parfois `"1"`). Rend `null` pour tout le reste.
+ *
+ *  POURQUOI CE CORPS EXISTE. Les deux lectures de la maison faisaient
+ *  `Number(zeile)` — et `Number("")`, `Number(null)`, `Number(false)`,
+ *  `Number([])` valent **0**. Une demande qui ne nommait PAS sa ligne
+ *  désignait donc la PREMIÈRE ligne de la feuille. `korrekturPruefenAlle` en
+ *  faisait un ordre d'écriture silencieux sur les heures d'un salarié nommé
+ *  (mesuré sur un vrai FWD) ; ici, un `0` au lieu d'un refus.
+ *
+ *  La BORNE de la table n'est pas jugée ici : `zeilenIndex` dit la FORME, et
+ *  l'appelant dit l'EXISTENCE (`i >= roh.length`), parce qu'il est le seul à
+ *  savoir combien de lignes il a. Mais la forme, elle, n'a qu'un corps : deux
+ *  copies d'une règle finissent par différer.
+ */
+export function zeilenIndex(v) {
+  if (typeof v === "number") return Number.isInteger(v) && v >= 0 ? v : null;
+  if (typeof v !== "string") return null;
+  const s = v.trim();
+  if (!/^\d+$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isSafeInteger(n) ? n : null;
 }

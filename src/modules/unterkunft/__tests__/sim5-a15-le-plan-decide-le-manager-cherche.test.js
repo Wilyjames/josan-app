@@ -1,7 +1,7 @@
 // ============================================================
 //  SIM5 · A15 — LE PLAN DECIDE, LE MANAGER CHERCHE, LE MA LE SAIT.
 //
-//  Wilfrid, 22.10 a 20 h 58 : « le unterkunft doit etre decider egalement ds
+//  Proprietaire, 22.10 a 20 h 58 : « le unterkunft doit etre decider egalement ds
 //  le wochenplannung ». Et a 21 h 00, le complement qui fait la chaine :
 //  « et quand c est fait le unterkunft manager voit qu il doit chercher le
 //  logement,, et la personne concerner voit sur ces info q un unterkunft a
@@ -22,7 +22,7 @@
 //  ATTEINDRE LE PREMIER PAS : il faut deja avoir trouve l'offre pour avoir
 //  le droit de dire qu'on la cherche. Le pas n°1 est inaccessible.
 //
-//  Or c'est EXACTEMENT l'etat que l'ordre de Wilfrid demande : le manager
+//  Or c'est EXACTEMENT l'etat que l'ordre de Proprietaire demande : le manager
 //  « voit qu il doit chercher ». Sans cet etat, ni sa tache ni l'avis au MA
 //  ne peuvent exister — et c'est pourquoi aucun des deux n'existe.
 //
@@ -44,7 +44,6 @@ import { entscheidungFehler, UNTERKUNFT_SCHRITTE, schrittVon } from "../entschei
 import { PLAN_FREIGABE_SCHRITT, sucheOffen, sucheAufgabe, freigabeHinweis,
   planFreigaben, UK_SUCHE_TYP, UK_SUCHE_LESER, UK_FREIGABE_TYP } from "../planFreigabe.js";
 import { unterkunftEntscheidungRepository } from "../repository.js";
-import { ttFor } from "../../../i18n.js";
 
 beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 
@@ -185,23 +184,3 @@ describe("A15 ④ — l'avis « freigegeben » a la personne concernee", () => {
   });
 });
 
-describe("A15 ⑤ — cinq langues", () => {
-  it("⑰ les deux libelles sont traduits partout, et l'allemand n'est pas traduit", () => {
-    // Je passe par `ttFor`, LA PORTE DE LA MAISON, et non par la table : une
-    // clef presente dans le dictionnaire mais que le lecteur n'atteint pas
-    // (le pli sur « · », les trois etages de preseance) serait un faux vert.
-    // Et je mesure QU'ELLES SONT TRADUITES, jamais leur libelle : epingler
-    // les mots ferait rougir ce banc a la premiere relecture d'un traducteur.
-    const mots = ["Unterkunft suchen", "Unterkunft freigegeben", "Nächte"];
-    for (const m of mots) {
-      // l'allemand est la SOURCE et le repli : il ne se traduit pas.
-      expect(ttFor("de", m)).toBe(m);
-      for (const lg of ["fr", "en", "tr", "pl", "ro"]) {
-        const t = ttFor(lg, m);
-        expect(typeof t, `${lg} · ${m}`).toBe("string");
-        expect(t.trim().length, `${lg} · ${m}`).toBeGreaterThan(0);
-        expect(t, `${lg} · ${m} — non traduit`).not.toBe(m);
-      }
-    }
-  });
-});

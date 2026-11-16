@@ -1,7 +1,7 @@
 // ------------------------------------------------------------
 //  S36 · TROISIÈME OUVERTURE — « la garde définitive vit dans la porte ».
 //
-//  D'OÙ ELLE VIENT. Le bilan des cent scénarios la rend à Wilfrid, section
+//  D'OÙ ELLE VIENT. Le bilan des cent scénarios la rend à Proprietaire, section
 //  5.4, point 7 : la garde du chevauchement est une garde d'ÉCRAN ; elle lit
 //  l'état React du poste qui saisit ; deux postes à trois secondes d'écart la
 //  franchissent tous les deux, et le décompte des jours peut alors compter
@@ -35,6 +35,11 @@ import {
 } from "../logic.js";
 import { ueberschneidungVerdikt } from "../../antraege/logic.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
+import { vi as viHorloge, beforeAll as avantTout, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de 2026 ;
+//  sans horloge tenue il rougit dès le 01.01.2027 (rejeu daté). Même assertions, à date fixe.
+avantTout(() => { viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] }); });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
@@ -324,7 +329,7 @@ describe("S36 ③ · l'écran prévient tôt, la porte tranche", () => {
   it("la saisie bureau attend le verdict de la porte AVANT le journal et les effets", () => {
     const i = APP.indexOf("const telErfassen=async()=>{");
     expect(i, "la saisie bureau (n°103) doit exister, et elle attend désormais").toBeGreaterThan(0);
-    const j = APP.indexOf("const tor=await abwesenheitTor.erfassen(", i);
+    const j = APP.indexOf("let tor;try{tor=await abwesenheitTor.erfassen(", i)   /* LOT C 11.11 (P015-F2) : même appel, son refus se dit */;
     expect(j, "elle passe par la porte").toBeGreaterThan(i);
     const nach = APP.slice(j, APP.indexOf("const sees=(a)=>{", j));
     expect(nach, "un conflit né dans l'intervalle NOMME sa période")
@@ -333,7 +338,9 @@ describe("S36 ③ · l'écran prévient tôt, la porte tranche", () => {
     // n°119 : rien de conséquent ne part avant le verdict de l'écriture.
     expect(nach.indexOf("if(tor.konflikt)"),
       "la porte tranche avant la trace").toBeLessThan(nach.indexOf("logEreignis("));
-    expect(nach.indexOf("if(!tor.ok)return;")).toBeLessThan(nach.indexOf("urlaubGenehmigtWirkung"));
+    // 27.10.2026 · R3.2 : les effets passent par la suite unique (wirkung.js).
+    expect(nach.indexOf("if(!tor.ok||tor.doppelt)return;")).toBeGreaterThan(0);
+    expect(nach.indexOf("if(!tor.ok||tor.doppelt)return;")).toBeLessThan(nach.indexOf("await abwesenheitWirkung("));
   });
 
   it("l'accord applique le verdict de la porte, et la Rückfrage part avec sa question", () => {

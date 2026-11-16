@@ -1,7 +1,7 @@
 // ============================================================
 //  LE PAS 1 DE LA CLAUSE 377 — LA SAUVEGARDE, AVANT TOUT LE RESTE.
 //
-//  « on supprime mais avant on sauvegarde » (Wilfrid, 07.10.2026). Ce script
+//  « on supprime mais avant on sauvegarde » (Proprietaire, 07.10.2026). Ce script
 //  est le « avant ». Il lit l'état d'un monde pour les deux semaines du 05.10
 //  et du 12.10, l'écrit dans un fichier daté hors de l'application, le RELIT
 //  depuis ce fichier et compte ce qu'il a relu. Une sauvegarde qu'on n'a pas
@@ -53,6 +53,7 @@
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 //  LA BASE GARDE LA FORME COMPACTE, PAS LA FORME DÉPLIÉE, et c'est la
 //  quatrième fois de la journée qu'une forme supposée me prend. `plan:week:*`
@@ -216,7 +217,7 @@ async function main() {
     });
   }
 
-  const ziel = resolve(process.cwd(), `docs/AUTOPILOT/CLAUSE-377-SAUVEGARDE-${welt}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
+  const ziel = sicherungZiel(`CLAUSE-377-SAUVEGARDE-${welt}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);   // QCM F8 : hors du dépôt
   mkdirSync(dirname(ziel), { recursive: true });
   writeFileSync(ziel, JSON.stringify({
     was: "Clause 377, pas 1 — la sauvegarde des KW 41 et 42 avant toute suppression",
@@ -256,7 +257,7 @@ async function main() {
   console.log(JSON.stringify({ welt, sauvegarde: ziel, wochen: zeilen, probleme }, null, 2));
   console.log([
     "",
-    "LA SIGNATURE DE CHAQUE SEMAINE, qui décide de la forme de la question à Wilfrid :",
+    "LA SIGNATURE DE CHAQUE SEMAINE, qui décide de la forme de la question à Proprietaire :",
     ...zeilen.map((z) => z.kaesten == null
       ? `  · ${z.tag} : pas de semaine à juger (${z.stand})`
       : `  · ${z.tag} : ${z.kaestenMitIdentifikator} Kasten sur ${z.kaesten} portent un identifiant Mitarbeiter — ${z.vonDerDispoUnberuehrt ? "personne n'a travaillé dans l'écran sur cette semaine" : "quelqu'un a travaillé dans l'écran : à montrer nommément"}`),

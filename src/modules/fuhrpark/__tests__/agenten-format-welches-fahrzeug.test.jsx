@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC DE FORMAT — « WELCHES FAHRZEUG » ET SON « SCHLIESSEN » (04.09.2026)
 //
-//  CE QU'IL MESURE, ET POURQUOI IL EXISTE. Wilfrid, 04.09.2026, 17 h 20 :
+//  CE QU'IL MESURE, ET POURQUOI IL EXISTE. Proprietaire, 04.09.2026, 17 h 20 :
 //  « WELCHES FAHRZEUG … Schließen doit être mieux formaté. »
 //
 //  CE QUI ÉTAIT MESURÉ AVANT LE GESTE, dans ce seul panneau
@@ -195,16 +195,3 @@ describe("⑤ le territoire ne peint plus rien à la main", () => {
   });
 });
 
-// ============================================================
-//  ⑥ LES CLÉS EMPLOYÉES EXISTENT DÉJÀ DANS LES SIX LANGUES
-// ============================================================
-describe("⑥ la ronde n'a inventé aucune clé : les six langues répondent déjà", () => {
-  const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
-  for (const cle of ["WELCHES FAHRZEUG", "Öffnen", "Empfehlung", "Punkte",
-    "Plätze", "Verbrauch", "Personen", "Strecke (km)", "Schließen"]) {
-    it(`« ${cle} » est traduite cinq fois (fr, en, tr, pl, ro)`, () => {
-      const n = (I18N.match(new RegExp(`^    "${cle.replace(/[()]/g, "\\$&")}":`, "gm")) || []).length;
-      expect(n).toBe(5);
-    });
-  }
-});

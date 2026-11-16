@@ -43,22 +43,22 @@
 //  `seriellesRepository` / `sSeriell`, donc par la file qui réessaie. Une
 //  saisie hors ligne attend, elle ne se perd pas et ne ment pas.
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
-import { clean } from "../../lib/format.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
-import { abschlussRepository } from "../abschluss/repository.js";
-import { korrekturPruefen } from "../durchfuehrung/abschluss.js";
+import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle, istMaIdWahl } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
+import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
+import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit, dwKey } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // 29.09 (Gate Sweep) : une Meldung d'absence est une décision qui attend sa
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { schalterAn } from "../../data/backendFlag.js"; import { montagVonWeekTag } from "../../lib/dates.js";   // M2 12.11
 import { tt } from "../../i18n.js";
-import { zurueckInAlteSchluessel, eKey } from "./adapter.js";
+import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
-  korrekturFehler, korrekturKategorieLabel, gesehenFehler, nachPlanFehler } from "./logic.js";
+  korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, BEFUND_IN_DER_ZUKUNFT, tagInDerZukunft, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit, SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — les règles du décompte du
 // Lohn-Manager vivent en logique pure, à côté, et se prouvent sans magasin.
 import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
@@ -67,7 +67,8 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   // 01.10.2026 · décisions 40 et 41 : la porte du Nachtrag et la pièce par
   // le dépôt existant — règles pures, prouvées sans magasin.
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, NACHTRAG_MONAT_OFFEN,
-  belegNorm } from "./abrechnung.js";
+  belegNorm, letzteAbrechnung } from "./abrechnung.js";
+import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -134,7 +135,7 @@ const invalidiere = () => {
 };
 
 const jetztIso = () => new Date().toISOString();
-const monatVon = (tag) => String(tag || "").slice(0, 7);
+const monatVon = (tag) => String(tag || "").slice(0, 7);   const geraetOffline = () => { try { return typeof navigator !== "undefined" && navigator.onLine === false; } catch { return false; } };   // M1.ba-01 : l APPAREIL se dit hors ligne (pas une panne du serveur)
 
 // ------------------------------------------------------------
 //  LA GARDE DU MOIS CLOS, POUR TOUTES LES PORTES.
@@ -147,15 +148,15 @@ const monatVon = (tag) => String(tag || "").slice(0, 7);
 async function abschlussKontext({ tag, rolle, grund, betrifftGeld = true } = {}) {
   const t = String(tag || "").slice(0, 10);
   const monat = monatVon(t);
-  if (!/^\d{4}-\d{2}$/.test(monat)) return null;
-  let geschlossen;
-  try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
-  catch { return null; }
-  if (!geschlossen) return null;
+  if (!/^\d{4}-\d{2}$/.test(monat)) return null; const laufend = heuteIso().slice(0, 7); if (monat > laufend) return null;   // M1.ba-01 (11.11, BLOQUANT TERRAIN « pointer hors ligne ») : un mois FUTUR ne se ferme jamais (abschluss/repository.js Q15 `zukunftFehler`) — rien à lire
+  let geschlossen, unlesbar = false, gelesen = false;
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); gelesen = true; }
+  catch { unlesbar = true; }   // H3 · 06.11.2026, décision (b) : magasin illisible → la règle du mois CLOS, et le refus le dit (abschluss/monatUnlesbar.js)
+  if (!geschlossen && !unlesbar) unlesbar = !monatSicherGelesen() && !(gelesen && monat === laufend && geraetOffline()); if (!geschlossen && !unlesbar) return null;   // M1.ba-01 : le mois EN COURS, appareil HORS LIGNE, dernière valeur connue « pas clos » → la saisie part en file (le Mitarbeiter pointe dans le tunnel) ; mois passé, ou lecture tombée appareil EN LIGNE : H3 inchangé — banc __tests__/ba01-ist-offline-laufender-monat.test.js
   const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
     .toISOString().slice(0, 10);
-  return korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
-    schichtDatum: t, monatsabschlussBis: bis, betrifftGeld });
+  return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
+    schichtDatum: t, monatsabschlussBis: bis, betrifftGeld }));
 }
 
 /** Le refus du mois clos, levé — ou rien. Une seule forme pour les sept
@@ -245,7 +246,7 @@ async function spiegelEintrag(key, schluessel, wert) {
     const frisch = (await sGet(key, {})) || {};
     const neu = { ...frisch };
     if (wert == null) delete neu[schluessel]; else neu[schluessel] = wert;
-    await sSet(key, neu);
+    await sSet(key, neu, wert == null && schluessel in frisch ? { entfernen: [schluessel] } : undefined);   // 3.5.4 (Listen-Wache) : le retrait est annoncé
     return neu;
   });
 }
@@ -290,7 +291,7 @@ async function spiegelEintragWennGleich(key, schluessel, erwartet) {
       || clean(da.bis) !== clean(erwartet.bis))) return false;
     const neu = { ...frisch };
     delete neu[schluessel];
-    await sSet(key, neu);
+    await sSet(key, neu, schluessel in frisch ? { entfernen: [schluessel] } : undefined);   // 3.5.4 (Listen-Wache)
     return true;
   });
 }
@@ -348,9 +349,9 @@ const _roh = {
     let vorher = null;
     if (k) {
       const A = (await sGet("state:anwesen", {})) || {};
-      vorher = A[k] || null;
+      vorher = A[k] || null; if (clean(status) === "offen" && vorher && await vonLeitungQualifiziert(id, vorher)) throw new Error(tt(SAKRA_HEBT_QUALIFIZIERUNG_NICHT_AUF));   // n° 27 · D3
     }
-    const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
+    const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.st) === "abwesend" && clean(vorher.grund)) || "";   // audit 11.11 : seul le motif d'une ABSENCE se reconduit — celui resté sur une case « anwesend » (écrite avant) ne qualifie pas l'absence suivante
     // Le motif RECONDUIT — jamais celui de l'appelant : `sakraFehler` vient de
     // refuser tout motif venant du téléphone. Ce nom-là est distinct du
     // paramètre `grund` pour que personne ne puisse les confondre en relisant.
@@ -381,7 +382,7 @@ const _roh = {
           an: "dispo:einsatzleiter", typ: "zeitbefund_gemeldet", prioritaet: "wichtig",
           id: "zeitbefund:" + id,
           titel: tt("Anwesenheit gemeldet — bitte qualifizieren"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)}`,
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
@@ -398,9 +399,9 @@ const _roh = {
   //  seul, qui distingue l'homme qu'on sanctionne de l'homme qu'on plaint.
   // ============================================================
   async qualifizieren({ sid, tag, person, ort, status, grund, akteur, rolle,
-    kanal = "einsatzleiter" } = {}) {
+    kanal = "einsatzleiter", erwartet = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de présence que l'écran VOYAIT (absent : pas de contrôle)
     const stFehler = praesenzStatusFehler(status);
-    if (stFehler) throw new Error(stFehler);
+    if (stFehler) throw new Error(stFehler); if (clean(status) === "anwesend" && tagInDerZukunft(tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : pas de présence constatée avant le jour de la Schicht
     const gFehler = praesenzGrundFehler(status, grund);
     if (gFehler) throw new Error(gFehler);
     const kFehler = quelleFehler(kanal);
@@ -409,7 +410,7 @@ const _roh = {
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund }));
 
-    const st = clean(status), g = clean(grund);
+    const st = clean(status), g = clean(status) === "abwesend" ? clean(grund) : "";   // audit 11.11 : le motif appartient à l'ABSENCE — « anwesend » gardait « krank » (le champ de l'écran), et la Meldung suivante du Sakra le ressortait comme qualification
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const k = ortSchluessel(ort);
@@ -424,7 +425,7 @@ const _roh = {
       // decision et passe.
       const vSt = (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen";
       const vG = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
-      if (vSt === st && vG === g) return { id, status: st, grund: g || null, schon: true };
+      if (vSt === st && vG === g) return { id, status: st, grund: g || null, schon: true }; if (erwartet != null && vSt !== (clean(erwartet) || "offen")) throw new Error(tt(PRAESENZ_INZWISCHEN));   // REV-ZB-19 : un autre a qualifié depuis l'écran — rien n'est écrit
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
         : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
     }
@@ -436,7 +437,7 @@ const _roh = {
     await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_qualifiziert",
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
-      nachher: st, grund: g || null,
+      nachher: st, grund: clean(grund) || null,
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: { kanal } });
@@ -457,25 +458,25 @@ const _roh = {
   //  l'Einsatzleitung.
   // ============================================================
   async istSetzen({ sid, tag, person, ort, von, bis, pause = null, abgleich = null,
-    planNetto = null, akteur, rolle, kanal = "einsatzleiter" } = {}) {
+    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "", langBestaetigt = false, erwartet = null } = {}) {   // PR-dispo-c-12 : `erwartet` = les heures que l'écran a VUES (Freigeben)   // P092-2 : `langBestaetigt` = l'écran a fait confirmer une plage > IST_PLAUSIBEL_MAX_MINUTEN
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler);
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     const k = ortSchluessel(ort);
     if (!k) throw new Error(IST_OHNE_SCHICHT);
-    await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund: "" }));
+    await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund: clean(grund) }));   // 27.10.2026 : le motif que l'écran a exigé sur un mois clos arrive enfin ici
 
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
-    const vorher = I[k] || null;
-    const v = clean(von), b = clean(bis);
+    const vorher = I[k] || null; if (erwartet && (clean(vorher && vorher.von) !== istUhrzeit(erwartet.von) || clean(vorher && vorher.bis) !== istUhrzeit(erwartet.bis) || ((vorher && vorher.pause) ?? null) !== (erwartet.pause ?? null))) throw new Error(tt(IST_INZWISCHEN_GEAENDERT)); const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Proprietaire 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
+    const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId, !!(vorher && vorher.zugeordnet === true));   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
-      ...(abgleich ? { st: clean(abgleich) } : {}),
+      ...(abgleich ? { st: clean(abgleich) } : {}), ...(zMaId ? { maId: zMaId, ...(vorher && vorher.zugeordnet === true && clean(vorher.maId) === zMaId ? { zugeordnet: true } : {}) } : {}),
       ts, ...(planNetto == null ? {} : { plan: planNetto }),
-      ...(pause == null ? {} : { pause }),
+      ...(pause == null ? {} : { pause }), ...(stempel ? { geprueft: stempel } : {}), ...(ma ? { meldung: { von: v || null, bis: b || null, wer: clean(akteur) || null, ts } } : (vorherMeldung ? { meldung: vorherMeldung } : {})),
     };
     // 17.10.2026 (BUGS-947 · train 4, D1) — LA MEME HEURE REPOSEE N'EST PAS
     // UNE DECISION (la regle de checkinKorrigieren) : la case porte deja ces
@@ -485,10 +486,12 @@ const _roh = {
     const feldGleich = (x, y) => (x == null ? null : x) === (y == null ? null : y);
     if ((!wert && !vorher) || (wert && vorher && vorher.von === wert.von && vorher.bis === wert.bis
       && feldGleich(vorher.st, wert.st) && feldGleich(vorher.plan, wert.plan)
-      && feldGleich(vorher.pause, wert.pause)))
+      && feldGleich(vorher.pause, wert.pause) && (!stempel || istGeprueft(vorher))))
       return { id, ist: vorher, quelle, schon: true };
     await spiegelEintrag("state:ist", k, wert);
+    let schonAbgerechnet = false;   // ZF-03 : la case porte-t-elle déjà un décompte du Lohn-Manager ?
     await zusatzSchreiben(id, (alt) => {
+      schonAbgerechnet = !!letzteAbrechnung(alt && alt.korrekturen);
       const z = leeresZusatz(alt, { sid, tag, person, ort });
       z.quellen = { ...z.quellen, ist: quelle };
       return z;
@@ -499,9 +502,36 @@ const _roh = {
       nachher: wert ? `${v}–${b}` : "—",
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
-      details: { kanal, pause } });
+      details: { kanal, pause, grund: clean(grund) || null, ...(stempel ? { geprueft: true } : {}), ...(ma ? { mitarbeiter: true } : {}) } });
+    // 06.11.2026 · ZF-04 — une Ist-Zeit écrite « offen » (Sakra, Einsatzleitung sans Freigabe) sonne
+    // l'Einsatzleitung depuis LA PORTE, plus seulement depuis `saveIst` (App.jsx) : même id que lui
+    // (`ist-abweichung:<case>`), une cloche par case. Best-effort.
+    if (wert && wert.st === "offen" && !ma) {   // TRANCHÉ (P002-3, délégation de Proprietaire du 10.11) : la cloche du Mitarbeiter part de saveIst seul (tolérance jugée là)
+      try {
+        await notificationsRepository.sende({
+          an: "dispo:einsatzleiter", typ: "ist_abweichung", prioritaet: "wichtig",
+          ...istGlockeKopf({ k, tag, name: clean(person && person.name), akteur, I, wert, v, b }),   // M2 12.11 : id/titel/text — rétroactif regroupé derrière ISTGLOCKE_RUECKWIRKEND_SCHALTER (fin du fichier)
+          // (deux lignes gardées pour la numérotation citée)
+          //
+          ziel: { view: "durchfuehrung" },
+        });
+      } catch (e) { console.warn("[zeitbefund] notification", e); }
+    }
+    // 06.11.2026 · ZF-03 — UN IST CORRIGÉ APRÈS LE DÉCOMPTE SE TAISAIT. La paie reste au décompte (222),
+    // mais le Lohn-Manager doit savoir que la proposition a bougé : une cloche par case (id déterministe,
+    // une seconde correction remplace la première). Best-effort — une cloche muette n'annule pas l'Ist.
+    if (schonAbgerechnet) {
+      try {
+        await notificationsRepository.sende({
+          an: "dispo:lohn", typ: "ist_nach_abrechnung", prioritaet: "wichtig",
+          id: "ist-nach-abrechnung:" + id,
+          titel: tt("Ist-Zeit nach der Abrechnung geändert — bitte prüfen"),
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)} · ${vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—"} → ${wert ? `${v}–${b}` : "—"}`,
+        });
+      } catch (e) { console.warn("[zeitbefund] notification", e); }
+    }
     invalidiere();
-    return { id, ist: wert, quelle };
+    return { id, ist: wert, quelle, ...(schonAbgerechnet ? { nachAbrechnung: true } : {}) };
   },
 
   // ============================================================
@@ -524,16 +554,16 @@ const _roh = {
     if (kFehler) throw new Error(kFehler);
     const name = clean(person && typeof person === "object" ? person.name : person);
     if (!name) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
-    const v = String(von || "").slice(0, 10);
-    const b = String(bis || von || "").slice(0, 10);
+    const v = tagIsoAus(von);   // audit 11.11 : « 21.09.2026 » est une date — elle se comparait comme un texte ISO
+    const b = tagIsoAus(bis || von);
     if (!v || !b) throw new Error(ABWESENHEIT_OHNE_ZEITRAUM);
-    if (b < v) throw new Error(ABWESENHEIT_VERDREHT);
-    const a = clean(art);
-    if (!a) throw new Error(ABWESENHEIT_OHNE_ART);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v) && /^\d{4}-\d{2}-\d{2}$/.test(b) && b < v) throw new Error(ABWESENHEIT_VERDREHT);   // deux dates LISIBLES seulement ; une saisie illisible reçoit « kein gültiges Datum » juste après
+    const a = clean(art).toLowerCase();   // 27.10.2026 : le vocabulaire des Anträge — tous les lecteurs comparent « urlaub » / « krank »
+    if (!a || !ABWESENHEIT_TYPEN.includes(a)) throw new Error(ABWESENHEIT_OHNE_ART); const dFehler = abwesenheitDatumFehler({ typ: a, von: v, bis: b }); if (dFehler) throw new Error(dFehler.grund === "bis_vor_von" ? tt("Bis-Datum liegt vor Von-Datum.") : `${tt(DATUM_UNGUELTIG_TEXT)}: ${dFehler.wert}`);   // 27.10.2026 : la règle de la porte des Anträge
     // S206-8 : chaque mois que la période traverse, pas seulement le premier.
     await abschlussWacheZeitraum({ von: v, bis: b, rolle, grund });
 
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX ABSENCES.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX ABSENCES.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 absences
     // `status: "genehmigt"` sur la MEME periode pour la meme personne — deux
     // conges accordes pour un seul demande.
@@ -548,7 +578,7 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const eintrag = { id: rid(), name, maId, typ: a, von: v, bis: b,
-      status: "genehmigt", quelle: "buero", akteur: clean(akteur) || null, ts,
+      status: urlaubOhneKonto(a, rolle) ? "eingereicht" : "genehmigt", quelle: "buero", herkunft: "zeiterfassung", akteur: clean(akteur) || null, ts, erstellt: ts,   // R3.3 : `erstellt` (« Invalid Date » sans lui) · P015-F4 TRANCHÉ : sans droit `urlaubkonto`, un Urlaub part « eingereicht » · P015-F10/F11b : `herkunft` dit la Zeiterfassung (`quelle` reste « buero » : la Rücknahme et les lecteurs le lisent)
       clientRequestId: ruf, grund: clean(grund) || null };
     // LA CLEF SE RELIT ET S'ECRIT DANS LA MEME FILE que la liste (`sSeriell`) :
     // deux appels simultanes ne peuvent pas lire tous les deux avant d'ecrire.
@@ -556,11 +586,11 @@ const _roh = {
       const frisch = await sGet("state:antraege", []);
       const liste = Array.isArray(frisch) ? frisch : [];
       const schon = ruf && liste.find((x) => x && x.clientRequestId === ruf);
-      if (schon) return { schon };
+      if (schon) return { schon }; const konflikt = abwesenheitUeberschneidung(liste, { typ: a, name, von: v, bis: b }); if (konflikt) return { konflikt };   // 27.10.2026 : un jour ne compte jamais deux fois (S36), ici aussi
       await sSet("state:antraege", [...liste, eintrag]);
       return { eintrag };
     });
-    if (gelegt && gelegt.schon) return gelegt.schon;
+    if (gelegt && gelegt.schon) return gelegt.schon; if (gelegt && gelegt.konflikt) throw new Error(`${ueberschneidungZeitraum(gelegt.konflikt)} — ${tt(ueberschneidungWort(gelegt.konflikt))}`);
     // Un Zeitbefund de JOUR par jour couvert : c'est là que la provenance se
     // range, et c'est la seule clé qui sache nommer une journée sans Schicht.
     for (const t of tageZwischen(v, b)) {
@@ -594,9 +624,9 @@ const _roh = {
   // ============================================================
   async durchfuehrungSetzen({ sid, tag, person, ort, schichtDatum, status,
     grundId, notiz, akteur, rolle, baustelle, datumLabel, maId,
-    kanal = "einsatzleiter" } = {}) {
+    kanal = "einsatzleiter", erwartet = null } = {}) {   // REV-ZB-19 : `erwartet` = le statut de Durchführung que l'écran VOYAIT (absent : pas de contrôle)
     const kFehler = quelleFehler(kanal);
-    if (kFehler) throw new Error(kFehler);
+    if (kFehler) throw new Error(kFehler); if (status === "durchgefuehrt" && tagInDerZukunft(schichtDatum || tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : « durchgeführt » ouvre la paie — jamais avant le jour de la Schicht
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     if (!ort || ort.weekTag == null || ort.bi == null || ort.d == null || ort.pi == null)
@@ -606,11 +636,11 @@ const _roh = {
       person: { name }, ort,
       durchfuehrung: { status: "durchgefuehrt" },   // seulement pour la CLÉ
     });
-    const ergebnis = await durchfuehrungRepository.setzen({
+    if (erwartet != null) { const e = (((await durchfuehrungRepository.list())[dwKey(ort.weekTag, name)] || {}).schichten || {})[zurueck.durchfuehrung.schichtSchluessel]; const da = (e && e.st) || "offen"; if (da !== status && da !== (clean(erwartet) || "offen")) throw new Error(tt(DURCHFUEHRUNG_INZWISCHEN)); } const ergebnis = await durchfuehrungRepository.setzen({   // REV-ZB-19 : un autre a constaté depuis l'écran — rien n'est écrit
       tag: ort.weekTag, name, maId: maId || null,
       schichtKey: zurueck.durchfuehrung.schichtSchluessel,
       status, grundId, notiz, akteur, rolle, baustelle, datumLabel,
-      schichtDatum: schichtDatum || tag,
+      schichtDatum: schichtDatum || tag, ...(erwartet != null ? { gesehen: clean(erwartet) || "offen" } : {}),   // P051-F4 : la porte de la Durchführung juge aussi ce que l'écran voyait
     });
     const quelle = quelleVon({ wer: akteur, wann: jetztIso(), kanal });
     // 17.10.2026 (BUGS-947 · train 4, D1) — LE SECOND CLIC QUI N'A RIEN
@@ -647,10 +677,10 @@ const _roh = {
   async korrigieren({ sid, tag, person, ort, kategorie, text, akteur, rolle,
     feld = null, clientRequestId = null } = {}) {
     const kFehler = korrekturFehler({ kategorie, text });
-    if (kFehler) throw new Error(kFehler);
+    if (kFehler) throw new Error(kFehler); kategorie = korrekturKategorieAus(kategorie);   // P062-2/P012-4 : on range l'identifiant, jamais le texte tapé
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX CORRECTIONS.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX CORRECTIONS.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 corrections identiques
     // sur le meme Zeitbefund, et la chefin voyait deux fois la meme remarque a
     // viser (`korrekturAlsGelesen` en demande une par ligne).
@@ -681,14 +711,14 @@ const _roh = {
       return z;
     });
     await logEreignis({ domaene: "zeitbefund",
-      aktion: kontext ? "zeitbefund_korrigiert_nach_abschluss" : "zeitbefund_korrigiert",
+      aktion: kontext ? (kontext.monatUnlesbar ? "zeitbefund_korrigiert_monat_unlesbar" : "zeitbefund_korrigiert_nach_abschluss") : "zeitbefund_korrigiert",
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: null, nachher: korrekturKategorieLabel(kategorie),
       grund: clean(text),
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: kontext
-        ? { art: kontext.art, wort: kontext.wort, wirktAuf: kontext.wirktAuf,
+        ? { art: kontext.art, wort: kontext.wort, wirktAuf: kontext.wirktAuf, ...(kontext.monatUnlesbar ? { monatUnlesbar: true } : {}),
           hinweis: kontext.hinweis, kategorie: clean(kategorie) }
         : { kategorie: clean(kategorie) } });
     invalidiere();
@@ -778,12 +808,12 @@ const _roh = {
   //  regard des trois ne bloque pas la paie, il la rend visible.
   // ============================================================
   async abrechnungSetzen({ sid, tag, person, ort, minuten, kategorie, text,
-    beleg = null, vorschlagMinuten = null, satzCentProStunde = null,
-    akteur, rolle, clientRequestId = null } = {}) {
+    beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "", andereMinuten = 0,   // ⑨ : der Grund unter dem 8-h-Minimum, die Funktion der Schicht (999 = Büro) · audit 10.11 Lohn m2 : les autres Schichten du jour
+    akteur, rolle, clientRequestId = null, erwartetAbrechnung } = {}) {   // REV-ZB-17 : `erwartetAbrechnung` = l'id du décompte que l'écran VOYAIT (null : aucun ; absent : pas de contrôle)
     const rFehler = abrechnungRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
-    if (aFehler) throw new Error(aFehler);
+    if (aFehler) throw new Error(aFehler); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund, andereMinuten });   // ⑨ : ohne Grund unter 8 h — Refus, der Boden bleibt
     // Décision 41 : la pièce est une RÉFÉRENCE au dépôt, ou rien.
     const belegRef = belegNorm(beleg);
     const id = zeitbefundId({ sid, tag, person });
@@ -801,7 +831,7 @@ const _roh = {
     // existante n'est pas affaiblie — elle parle la première et nomme le
     // profil ou le motif manquant ; celle-ci ferme ce qu'elle laissait.
     if (kontext && kontext.nachMonatsabschluss)
-      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
+      throw new Error(kontext.monatUnlesbar ? `${MONAT_UNLESBAR}: abgerechnete Stunden werden nicht geändert — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann` : ABRECHNUNG_NACH_ABSCHLUSS);   // H3 · tour 2 : le message dit la vérité
 
     // ------------------------------------------------------------
     //  16.10.2026 · BUGS-947 — DEUX CLICS FAISAIENT DEUX LIGNES DE PAIE.
@@ -844,12 +874,12 @@ const _roh = {
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;
     const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
-      satzCentProStunde: satz });
+      satzCentProStunde: satz, datum: tag });
 
     // La VERSION est un numéro d'ordre (F2), pas un solde : elle compte TOUTES
     // les entrées de décompte de cette journée, reprises comprises.
     const S = await sGet(ZEITBEFUND_KEY, {});
-    const vorhanden = S[id] && Array.isArray(S[id].korrekturen) ? S[id].korrekturen : [];
+    const vorhanden = S[id] && Array.isArray(S[id].korrekturen) ? S[id].korrekturen : []; if (erwartetAbrechnung !== undefined && ((letzteAbrechnung(vorhanden) || {}).id || null) !== (erwartetAbrechnung || null)) throw new Error(tt(ABRECHNUNG_INZWISCHEN));   // REV-ZB-17 : un autre décompte est arrivé depuis l'écran — rien n'est écrit
     const version = abrechnungsEintraege(vorhanden).length + 1;
 
     const eintrag = { id: rid(), art: ABRECHNUNG_ART,
@@ -859,7 +889,7 @@ const _roh = {
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
       version, akteur: clean(akteur) || null, rolle: clean(rolle) || null,
-      clientRequestId: ruf,
+      clientRequestId: ruf, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}),
       ts: jetztIso(), gesehen: null, gesehenVon: null, zurueckgenommen: null };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
@@ -869,7 +899,7 @@ const _roh = {
     await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_abgerechnet",
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: vor == null ? null : String(vor), nachher: String(abr),
-      grund: clean(text),
+      grund: clean(text) + (clean(mindestGrund) ? ` · 8-h-Minimum : ${clean(mindestGrund)}` : ""),
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null, abrechnungId: eintrag.id },
       details: { kategorie: clean(kategorie),
@@ -877,7 +907,7 @@ const _roh = {
         abweichungMinuten: eintrag.abweichungMinuten,
         abweichungCent: eintrag.abweichungCent,
         vorschlagFehlt: abw ? abw.vorschlagFehlt : null,
-        beleg: belegRef ? (belegRef.name || belegRef.id) : null } });
+        beleg: belegRef ? (belegRef.name || belegRef.id) : null, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}) } });
     // LA CLOCHE VERS LES TROIS. Best-effort : une cloche qui tombe ne doit pas
     // annuler un décompte déjà écrit (Doctrine B). Le Verlauf, lui, est déjà
     // passé — la trace ne dépend pas du réseau.
@@ -891,7 +921,7 @@ const _roh = {
           // regards que la clause 222 nomme n'auraient jamais sonné.
           id: `zeitbefund-abrechnung:${eintrag.id}:${an}`,
           titel: tt("Lohn-Manager hat Stunden abgerechnet — bitte ansehen"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)}`,
         });
       } catch (e) { console.warn("[zeitbefund] cloche abrechnung", e); }
     }
@@ -921,7 +951,7 @@ const _roh = {
     // La même serrure qu'à l'aller : reprendre un décompte change la paie
     // autant que le poser, et un mois clos ne se corrige plus.
     if (kontext && kontext.nachMonatsabschluss)
-      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
+      throw new Error(kontext.monatUnlesbar ? `${MONAT_UNLESBAR}: abgerechnete Stunden werden nicht geändert — bitte erneut versuchen, sobald der Monatsabschluss gelesen werden kann` : ABRECHNUNG_NACH_ABSCHLUSS);   // H3 · tour 2 : le message dit la vérité
 
     let genommen = null;
     await zusatzSchreiben(id, (alt) => {
@@ -973,13 +1003,13 @@ const _roh = {
   //  en vigueur commande (append-only, garde n°158), et le premier reste lu.
   // ============================================================
   async abrechnungNachtragen({ sid, tag, person, ort, minuten, kategorie, text,
-    grund, beleg = null, vorschlagMinuten = null, satzCentProStunde = null,
+    grund, beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "", andereMinuten = 0,
     akteur, rolle, clientRequestId = null } = {}) {
     const rFehler = nachtragRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
     if (aFehler) throw new Error(aFehler);
-    if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND);
+    if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund, andereMinuten });   // ⑨ : nach dem Grund des Nachtrags
     const belegRef = belegNorm(beleg);
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
@@ -987,9 +1017,9 @@ const _roh = {
     // qui explique l'acte tardif. Puis la question propre à cette porte.
     const kontext = await abschlussKontext({ tag, rolle, grund });
     await abschlussWachePruefen(kontext);
-    if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);
+    if (kontext && kontext.monatUnlesbar) throw new Error(`${MONAT_UNLESBAR} — ein Nachtrag gilt nur für einen sicher abgeschlossenen Monat.`); if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);   // H3 · tour 2 : illisible n'ouvre pas la porte du Nachtrag
 
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX NACHTRAEGE. ET CELUI-CI PORTE DE L'ARGENT.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX NACHTRAEGE. ET CELUI-CI PORTE DE L'ARGENT.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 Nachtraege sur le meme
     // Zeitbefund — donc les MEMES minutes payees deux fois, au tarif
     // `satzCentProStunde`, dans un mois DEJA CLOS que personne ne relira.
@@ -1015,7 +1045,7 @@ const _roh = {
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;
     const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
-      satzCentProStunde: satz });
+      satzCentProStunde: satz, datum: tag });
     // QUI AGIT A UN NOM : la personne de la session d'abord, le nom passé
     // ensuite — jamais un libellé de profil (n°159, `akteurPerson`).
     const wer = akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || null;
@@ -1030,9 +1060,44 @@ const _roh = {
       minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
-      version, akteur: wer, rolle: clean(rolle) || null, clientRequestId: ruf,
+      version, akteur: wer, rolle: clean(rolle) || null, clientRequestId: ruf, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}),
       ts, gesehen: null, gesehenVon: null, zurueckgenommen: null,
       nachtrag: { grund: clean(grund), von: wer, ts, monat } };
+    // 15.10.2026 · D1 (LAUF 4, domaine Schicht, cellules DOUBLE CLICK et
+    //  IDEMPOTENCE du relevé de K12 — `abweichung: ["<meldungen>",
+    //  "state:zeitbefunde"]`, DEUX magasins, et TROIS cloches de plus) —
+    //  LE MÊME NACHTRAG, REJOUÉ, NE S'ÉCRIT PAS DEUX FOIS.
+    //
+    //  CE QUE ÇA COÛTAIT : un double clic ou un rejeu de file posait un SECOND
+    //  décompte sur le mois clos — même catégorie, même texte, mêmes minutes,
+    //  même motif — et renvoyait les TROIS cloches à ceux qui regardent un
+    //  mois que le Steuerberater a peut-être déjà reçu. Le dernier décompte
+    //  commande : le second, identique, ne changeait RIEN et faisait croire à
+    //  un second acte tardif.
+    //
+    //  POURQUOI LA PORTE NE POUVAIT PAS LE VOIR : elle FABRIQUE l'identité de
+    //  son ouvrage — `rid()` à chaque appel — et la `version` se dérive du
+    //  COMPTE des entrées. C'est le défaut du paquet 1 (`-E01` → `-E02`) sous
+    //  sa troisième forme. Une porte qui fabrique l'identité de son ouvrage ne
+    //  peut jamais reconnaître son ouvrage : elle doit le reconnaître à son
+    //  CONTENU.
+    //
+    //  ET CE QUE LA GARDE NE FERME PAS, parce que la maison l'a écrit juste
+    //  au-dessus : « LE CHEMIN DE RETOUR est un second Nachtrag : le dernier
+    //  décompte en vigueur commande (append-only, garde n°158), et le premier
+    //  reste lu ». Un second Nachtrag DÉLIBÉRÉ — d'autres minutes, un autre
+    //  motif — s'ajoute comme avant. Et un décompte REPRIS
+    //  (`zurueckgenommen`) ne compte plus : le reposer est un acte neuf. Le
+    //  banc épingle les trois cas.
+    const gleich = (x) => x && x.feld === "abrechnung" && !x.zurueckgenommen
+      && clean(x.kategorie) === clean(kategorie) && clean(x.text) === clean(text)
+      && x.minuten === abr && x.vorschlagMinuten === vor
+      && x.satzCentProStunde === satz
+      && JSON.stringify(x.beleg || null) === JSON.stringify(belegRef || null)
+      && clean(x.nachtrag && x.nachtrag.grund) === clean(grund)
+      && (x.nachtrag && x.nachtrag.monat) === monat;
+    const schon = schichtFahrtNachtragAn() ? vorhanden.find(gleich) : null;   // T41 P1 P19 ② (zeit:schicht_fahrt_nachtrag) — AUS : comme aujourd'hui
+    if (schon) return { ...schon, unveraendert: true };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
       z.korrekturen = [...z.korrekturen, eintrag];
@@ -1041,7 +1106,7 @@ const _roh = {
     await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_nachtrag",
       akteur: wer, rolle: rolle || null,
       vorher: vor == null ? null : String(vor), nachher: String(abr),
-      grund: clean(grund),
+      grund: clean(grund) + (clean(mindestGrund) ? ` · 8-h-Minimum : ${clean(mindestGrund)}` : ""),
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null, abrechnungId: eintrag.id, monat },
       details: { nachtrag: true, monat, text: clean(text), kategorie: clean(kategorie),
@@ -1049,7 +1114,7 @@ const _roh = {
         abweichungMinuten: eintrag.abweichungMinuten,
         abweichungCent: eintrag.abweichungCent,
         vorschlagFehlt: abw ? abw.vorschlagFehlt : null,
-        beleg: belegRef ? (belegRef.name || belegRef.id) : null } });
+        beleg: belegRef ? (belegRef.name || belegRef.id) : null, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}) } });
     // La cloche vers les trois regards — un Nachtrag change un mois que le
     // Steuerberater a peut-être déjà reçu : personne ne doit l'apprendre par
     // le fichier. Best-effort (Doctrine B) : la trace est déjà passée.
@@ -1059,7 +1124,7 @@ const _roh = {
           an, typ: "zeitbefund_nachtrag", prioritaet: "wichtig",
           id: `zeitbefund-nachtrag:${eintrag.id}:${an}`,
           titel: tt("Nachtrag nach Monatsabschluss — bitte ansehen"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)}`,
         });
       } catch (e) { console.warn("[zeitbefund] cloche nachtrag", e); }
     }
@@ -1084,7 +1149,7 @@ const _roh = {
   //  est sauté est NOMMÉ dans le retour, jamais perdu en silence.
   // ============================================================
   async kastenNachPlan({ bestaetigt = false, eintraege = [], akteur, rolle } = {}) {
-    const liste = Array.isArray(eintraege) ? eintraege : [];
+    const liste = Array.isArray(eintraege) ? eintraege : []; const grund = clean(arguments[0] && arguments[0].grund);   // audit 11.11 : `grund` — le motif d'un mois clos, comme istSetzen ; lu à côté parce que la ligne de signature est citée mot pour mot par le banc S207-1
     if (!liste.length) return { anzahl: 0, uebersprungen: [], gesetzt: [] };
     // La borne s'évalue sur la PREMIÈRE ligne : elle porte les heures du plan,
     // et un Kasten sans heures n'a rien à reprendre.
@@ -1092,7 +1157,7 @@ const _roh = {
     const nFehler = nachPlanFehler({ bestaetigt, von: erste.von, bis: erste.bis });
     if (nFehler) throw new Error(nFehler);
 
-    const I = (await sGet("state:ist", {})) || {};
+    const I = (await sGet("state:ist", {})) || {}; const wochenCache = new Map();
     const uebersprungen = [], gesetzt = [];
     for (const z of liste) {
       if (!z || !z.ort) continue;
@@ -1105,7 +1170,7 @@ const _roh = {
         uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
         continue;
       }
-      const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: "" });
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(z.tag || "").slice(0, 10)) && String(z.tag).slice(0, 10) > heuteIso()) { uebersprungen.push({ name: clean(z.person && z.person.name), grund: tt(IST_IN_DER_ZUKUNFT) }); continue; } const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: clean(grund) });   // P032-6 : comme istSetzen (P092-1), aucune Ist pour une Schicht à venir
       if (kontext && !kontext.erlaubt) {
         uebersprungen.push({ name: clean(z.person && z.person.name),
           grund: kontext.fehler.join(" · ") });
@@ -1116,7 +1181,7 @@ const _roh = {
       // file du magasin — l'instantané `I` ci-dessus a pu vieillir pendant
       // les attentes du verrou du mois.
       const gelegt = await spiegelEintragWennFrei("state:ist", k, { von: v, bis: b, ts,
-        ...(z.abgleich ? { st: clean(z.abgleich) } : {}),
+        ...(z.abgleich ? { st: clean(z.abgleich) } : {}), ...(await istMaIdFuer(z.ort, z.person, wochenCache, I[k] && I[k].maId).then((m) => (m ? { maId: m } : {}))),
         ...(z.planNetto == null ? {} : { plan: z.planNetto }) });
       if (!gelegt) {
         uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
@@ -1142,7 +1207,7 @@ const _roh = {
     if (gesetzt.length) {
       await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_nach_plan",
         akteur: clean(akteur) || null, rolle: rolle || null,
-        vorher: "—", nachher: String(gesetzt.length), grund: null,
+        vorher: "—", nachher: String(gesetzt.length), grund: clean(grund) || null,
         ref: { anzahl: gesetzt.length },
         details: { kanal: "nach_plan", uebersprungen: uebersprungen.length,
           namen: gesetzt.map((g) => g.name) } });
@@ -1216,7 +1281,7 @@ const _roh = {
     await sSeriell("state:antraege", async () => {
       const frisch = await sGet("state:antraege", []);
       const alle = Array.isArray(frisch) ? frisch : [];
-      await sSet("state:antraege", alle.filter((a) => !(a && a.id === antragId)));
+      await sSet("state:antraege", alle.filter((a) => !(a && a.id === antragId)), { entfernen: [antragId], grund: grund || null });   // 3.5.4 (Listen-Wache) : le retrait dur est annoncé
       return weg;
     });
     for (const t of tageZwischen(weg.von, weg.bis || weg.von)) {
@@ -1295,12 +1360,12 @@ const _roh = {
 /** Les jours ISO d'une période, bornes comprises. Plafonné à un an : une
  *  période absurde (une faute de frappe sur l'année) ne doit pas fabriquer
  *  cent mille entrées avant que quelqu'un s'en aperçoive. */
-function tageZwischen(von, bis) {
+function tageZwischen(von, bis) {   // rev M2 : les jours du calendrier (berlinTagPlus), jamais un midi local relu en UTC
   const out = [];
-  const a = new Date(`${von}T12:00:00`), b = new Date(`${bis}T12:00:00`);
-  if (isNaN(a) || isNaN(b)) return out;
-  for (let d = new Date(a); d <= b && out.length < 366; d.setDate(d.getDate() + 1)) {
-    out.push(d.toISOString().slice(0, 10));
+  const a = String(von || "").slice(0, 10), b = String(bis || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b)) return out;
+  for (let d = a; d && d <= b && out.length < 366; d = berlinTagPlus(d, 1)) {
+    out.push(d);
   }
   return out;
 }
@@ -1308,7 +1373,7 @@ function tageZwischen(von, bis) {
 export const ZEITBEFUND_OHNE_IDENTITAET =
   "Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund";
 export const IST_OHNE_SCHICHT =
-  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden";
+  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"; export const IST_INZWISCHEN_GEAENDERT = "Die Ist-Zeit wurde inzwischen geändert — bitte neu ansehen."; export const ABRECHNUNG_INZWISCHEN = "Für diesen Tag wurde inzwischen anders abgerechnet — nichts wurde geändert ; bitte neu ansehen."; export const KRANKMELDUNG_NICHT_ANGELEGT = "Krankmeldung nicht angelegt — der Befund ist gespeichert ; bitte die Krankmeldung unter Abwesenheiten nachtragen."; export const DURCHFUEHRUNG_INZWISCHEN = "Die Durchführung wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen."; export const PRAESENZ_INZWISCHEN = "Die Präsenz wurde inzwischen von jemand anderem gesetzt — nichts wurde geändert ; bitte neu ansehen.";   // PR-dispo-c-12
 export const DURCHFUEHRUNG_OHNE_SCHICHT =
   "Ein Durchführungsbefund gehört zu einer Schicht";
 export const ABWESENHEIT_OHNE_ZEITRAUM =
@@ -1340,3 +1405,139 @@ export const zeitbefundRepository = seriellesRepository(ZEITBEFUND_KEY, _roh, {
   // la constante, huit portes se lisaient « sans contrôle de droit » (29.09).
   wache: torWache("zeitbefund"),
 });
+
+// 27.10.2026 · ORDRE DE PROPRIETAIRE — « rien ne doit être redondant ». La saisie
+// téléphonique des Anträge (App.jsx, `telErfassen`) pose une absence DÉJÀ
+// accordée sans regarder le verrou du mois, que cette porte-ci applique. Le
+// même verrou, exposé tel quel : une règle, deux portes qui la demandent.
+export const abwesenheitMonatsWache = (args) => abschlussWacheZeitraum(args);
+
+// 27.10.2026 — Proprietaire : « rien ne doit être redondant ». La règle de l'heure
+// réelle (S119-4) ne vivait que dans la Präsenz-Kontrolle : la porte écrivait
+// « abc » pour tout autre appelant. Une heure vide reste « effacer ».
+function istUhrzeit(x) {
+  const roh = clean(x);
+  if (!roh) return "";
+  const n = normierteIstZeit(roh);
+  if (n === null) throw new Error("Zeiten im Format HH:MM");
+  return n;
+}
+
+// ------------------------------------------------------------
+//  EXT-20 (28.10.2026) — posées en fin de fichier : les lignes au-dessus sont
+//  citées par LAUF-4, aucune ne bouge.
+// ------------------------------------------------------------
+/** L'écrivain Mitarbeiter ({ name, maId }), ou `null` pour un profil. Le rôle
+ *  passé fait foi ; sans rôle, la session (`verlaufAkteur`). */
+function maSchreiber(rolle, akteur) {
+  const a = verlaufAkteur() || {};
+  if (!istMaRolle(rolle) && !(!clean(rolle) && istMaRolle(a.drole))) return null;
+  return { name: clean(akteur) || clean(a.name), maId: clean(a.maId) || null };
+}
+
+/** La semaine de la case, dépliée (le magasin la garde empaquetée). */
+async function wocheLesen(weekTag) {
+  const roh = clean(weekTag) ? await sGet("plan:week:" + clean(weekTag), null) : null;
+  if (!roh || !Array.isArray(roh.blocks)) return null;
+  return roh.blocks.some((b) => b && Array.isArray(b.p)) ? unpackWeek(roh) : roh;
+}
+/** ist-maid (06.11.2026) — le maId que porte une case de `state:ist`.
+ *  Relecture (MAJEUR 1) — LA CELLULE GAGNE :
+ *   · la cellule porte un maId (personne effective, istMaId.js) → celui-là ;
+ *   · la cellule existe sans maId → le maId que l'appelant NOMME, s'il est
+ *     autre que celui d'avant ; JAMAIS un repli sur le maId d'avant ;
+ *   · la cellule est introuvable (semaine non chargée) → celui de l'appelant,
+ *     sinon celui d'avant (on ne sait pas mieux), sinon "".
+ *  `cache` : une lecture par semaine pour une boucle (kastenNachPlan).
+ *  La fiche (app:stammdaten) n'est pas relue ici : voir le RENDU (mineur 4). */
+async function istMaIdFuer(ort, person, cache, vorherMaId = "", vorherZugeordnet = false) {   // D6 (14.11) : vorherZugeordnet = la case d'avant porte la marque « zugeordnet » (istMaIdWahl)
+  const tag = clean(ort && ort.weekTag);
+  let week = null;
+  if (tag) {
+    if (!cache.has(tag)) cache.set(tag, await wocheLesen(tag));
+    week = cache.get(tag);
+  }
+  const genannt = clean(person && person.maId), vorher = clean(vorherMaId);
+  if (istZelle(week, ort)) return istMaIdWahl({ zelleDa: true, zellenMaId: istZellenMaId(week, ort), genannt, vorher, vorherZugeordnet });
+  return genannt || vorher || "";
+}
+
+export { tageZwischen as _tageZwischen };
+
+/** rev-zeitbefund 1111 — les refus d'une Ist-Zeit qui ne peut pas être vraie,
+ *  AVANT toute écriture : 0 h (P062-3/P012-2), un jour à venir (P092-1), une
+ *  plage invraisemblable non confirmée (P092-2 ; profils du bureau seulement,
+ *  seuil provisoire — décision de Proprietaire ; une plage déjà enregistrée telle
+ *  quelle n'est pas redemandée). Effacer (deux bornes vides) reste permis. */
+function istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }) {
+  if (v && b && v === b) throw new Error(tt(IST_DAUER_NULL));
+  const t = String(tag || "").slice(0, 10);
+  if ((v || b) && /^\d{4}-\d{2}-\d{2}$/.test(t) && t > heuteIso()) throw new Error(tt(IST_IN_DER_ZUKUNFT));
+  const schon = !!vorher && gleicheUhrzeit(vorher.von, v) && gleicheUhrzeit(vorher.bis, b);
+  if (!ma && v && b && !schon && langBestaetigt !== true && istBruttoMinuten(v, b) > IST_PLAUSIBEL_MAX_MINUTEN)
+    throw new Error(tt(IST_UNPLAUSIBEL_LANG));
+}
+
+/** P015-F4 — TRANCHÉ selon l'avenant 8 (délégation de Proprietaire) : un Urlaub
+ *  « genehmigt » doit se décompter du compte de congés ; le profil qui n'a
+ *  pas le droit `urlaubkonto` (le Teamleiter) ne peut pas le décompter. Son
+ *  Urlaub part donc « eingereicht » (une demande que Lohn/Verwaltung
+ *  accorde, et que le compte suit alors) — le geste reste à ce profil. */
+function urlaubOhneKonto(typ, rolle) {
+  if (typ !== "urlaub") return false;
+  const r = clean(rolle).toLowerCase() || clean((verlaufAkteur() || {}).drole).toLowerCase();
+  if (!r) return false;   // profil inconnu : la garde de la porte (torWache) a déjà jugé, on ne devine pas
+  return !darfSchreiben("urlaubkonto", r, schreibRechteAktuell());
+}
+
+/** n° 27 · D3 — la case de présence porte-t-elle une qualification d'un autre
+ *  canal que le Sakra ? Le motif d'une absence n'est posé que par
+ *  l'Einsatzleitung (la Meldung du Sakra n'en a pas) ; sinon la provenance
+ *  rangée dans le sidecar le dit. */
+async function vonLeitungQualifiziert(id, vorher) {
+  if (vorher && typeof vorher === "object" && clean(vorher.grund)) return true;
+  const Z = (await sGet(ZEITBEFUND_KEY, {})) || {};
+  const q = Z[id] && Z[id].quellen && Z[id].quellen.praesenz;
+  const k = q && clean(q.kanal);
+  return !!k && k !== "sakra";
+}
+
+// ============================================================
+//  12.11.2026 · M2 — FAUTE PROD 10:06Z : huit Ist « offen » rétroactives pour UN salarié = huit
+//  cloches « Abweichung Ist/Soll » (ZF-04, une par case) et huit push. Schalter ON
+//  (read_from["zeitbefund:ist_glocke_rueckwirkend_sammeln"] = "an") : une Schicht de plus de
+//  ISTGLOCKE_RUECKWIRKEND_TAGE jours (jour de Berlin) sonne sous UN id par AUTEUR de la saisie
+//  et par jour de saisie (décision M2 11:00Z) — glocke_senden met la ligne à jour, le push
+//  (tag "josan-"+id) remplace l'affichage. Le texte compte les cases ENCORE « offen » à plus de
+//  N jours dans state:ist après l'écriture ; chacune reste à trancher une par une dans
+//  Durchführung. Le jour d'une case se lit à sa clé (eKey : weekTag_bi_d_pi → lundi + d) ; une
+//  clé illisible n'est pas comptée (compte minimal sûr). OFF : exactement ZF-04.
+// ============================================================
+export const ISTGLOCKE_RUECKWIRKEND_SCHALTER = "zeitbefund:ist_glocke_rueckwirkend_sammeln";
+export const ISTGLOCKE_RUECKWIRKEND_TAGE = 7;
+/** La clé de regroupement : l'auteur de la saisie (clean(akteur)), puis le jour de saisie ISO. */
+export const ISTGLOCKE_RUECKWIRKEND_ID = "ist-abweichung-rueckwirkend";
+export const istGlockeRueckwirkendId = (akteur, heute) => `${ISTGLOCKE_RUECKWIRKEND_ID}:${clean(akteur) || "unbekannt"}:${heute}`;
+function istGlockeSammeln() { try { return schalterAn(ISTGLOCKE_RUECKWIRKEND_SCHALTER); } catch { return false; } }
+/** Le jour ISO d'une case de state:ist, lu à sa clé — "" si illisible. */
+function istCaseTag(key) {
+  const [wt, , d] = String(key || "").split("_");
+  const mo = montagVonWeekTag(wt), n = Number(d);
+  if (!mo || !Number.isInteger(n) || n < 0 || n > 6) return "";
+  const z = (x) => String(x).padStart(2, "0");
+  return berlinTagPlus(`${mo.getFullYear()}-${z(mo.getMonth() + 1)}-${z(mo.getDate())}`, n);
+}
+function istGlockeKopf({ k, tag, name, akteur, I, wert, v, b }) {
+  const titel = `${tt("Abweichung")} ${tt("Ist")}/${tt("Soll")}`;
+  if (istGlockeSammeln()) {
+    const t = String(tag || "").slice(0, 10), heute = heuteIso(), grenze = berlinTagPlus(heute, -ISTGLOCKE_RUECKWIRKEND_TAGE);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t) && t < grenze) {
+      const nach = { ...(I || {}), [k]: wert };
+      const n = Object.entries(nach).filter(([key, e]) => e && e.st === "offen"
+        && (key === k || ((x) => x && x < grenze)(istCaseTag(key)))).length;
+      return { id: istGlockeRueckwirkendId(akteur, heute), titel: `${titel} (${tt("rückwirkend")})`,
+        text: `${n} ${tt("rückwirkende Ist-Zeiten zu prüfen")} · ${tt("zuletzt")} ${name} ${tagDeutsch(tag)} ${v || "—"}–${b || "—"}` };
+    }
+  }
+  return { id: "ist-abweichung:" + k, titel, text: `${name} · ${tagDeutsch(tag)} · ${v || "—"}–${b || "—"}` };
+}

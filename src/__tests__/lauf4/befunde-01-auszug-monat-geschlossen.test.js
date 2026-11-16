@@ -56,7 +56,7 @@ const AUSZUG = "2026-11-20";
  *  clôture (elle a son propre banc), il éprouve ce que la clôture INTERDIT. */
 async function monatSchliessen(monat) {
   await S.sSet(ABSCHLUSS_KEY, { [monat]: { monat, status: "geschlossen",
-    von: "Wilfrid", ts: new Date().toISOString() } });
+    von: "Proprietaire", ts: new Date().toISOString() } });
   expect(await abschlussRepository.istGeschlossen(monat)).toBe(true);
 }
 
@@ -65,10 +65,10 @@ async function hausMitOffenerBelegung() {
   const haus = await unterkunftRepository.anlegen({
     name: "M4 Haus Nord", adresse: "Bahnhofstr. 4", plaetze: 4, kostenMonat: 1200,
     betten: ["B1", "B2", "B3", "B4"],
-  }, "Wilfrid");
+  }, "Proprietaire");
   await unterkunftRepository.belegen(haus.id, {
     maId: "M01", name: "Hasan Yildiz", von: VON, bett: "B1",
-  }, "Wilfrid");
+  }, "Proprietaire");
   const liste = await unterkunftRepository.liste();
   const u = liste.find((x) => x.id === haus.id);
   return { haus: u, belegung: u.belegungen[0] };
@@ -83,7 +83,7 @@ const belegungLesen = async (hausId, belegungId) => {
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
   GESENDET.length = 0;
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
 });
 
 // ------------------------------------------------------------
@@ -102,7 +102,7 @@ describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
   });
 
   // 18.10.2026 · train 4 — LE CONSTAT EST MORT PAR RÉPARATION, sur l'ordre de
-  // Wilfrid (« répare les 5 verrous du mois troués maintenant, avec témoins
+  // Proprietaire (« répare les 5 verrous du mois troués maintenant, avec témoins
   // et mesure »). Le corps de `freigeben` appelle désormais le garde pour le
   // mois de la NOUVELLE fin ET celui de l'ancienne ; ce banc bascule de
   // constat du trou en témoin du verrou, clause par clause.
@@ -148,7 +148,7 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
     expect(belegung.bis).toBe("");
 
     // La porte est poussée. Le verrou du mois existe désormais : elle lève.
-    await expect(unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid"))
+    await expect(unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Proprietaire"))
       .rejects.toThrow(new RegExp(MONAT_ZU));
 
     // ET LE MAGASIN N'A PAS CHANGÉ : le séjour reste ouvert.
@@ -163,7 +163,7 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
     // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
     await monatSchliessen(MONAT_ZU);
-    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid").catch(() => {});
+    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Proprietaire").catch(() => {});
     const spur = (await verlaufListe()).filter((e) => e.aktion === "freigegeben");
     expect(spur).toHaveLength(0);
   });
@@ -174,18 +174,18 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
     // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
     await monatSchliessen(MONAT_ZU);
-    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid").catch(() => {});
+    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Proprietaire").catch(() => {});
     expect(GESENDET.some((n) => n.typ === "unterkunft_beendet")).toBe(false);
   });
 
   it("TÉMOIN CONTRAIRE : sa voisine `belegungWiederOeffnen` REFUSE le même mois", async () => {
     // Le mois est d'abord OUVERT : on borne le séjour normalement.
     const { haus, belegung } = await hausMitOffenerBelegung();
-    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid");
+    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Proprietaire");
     // Puis on ferme le mois et on tente de reprendre le même `bis`.
     await monatSchliessen(MONAT_ZU);
     await expect(unterkunftRepository.belegungWiederOeffnen(
-      haus.id, belegung.id, "Irrtum", "Wilfrid",
+      haus.id, belegung.id, "Irrtum", "Proprietaire",
     )).rejects.toThrow(new RegExp(MONAT_ZU));
     // Le refus a tenu : le `bis` est toujours là.
     expect((await belegungLesen(haus.id, belegung.id)).bis).toBe(AUSZUG);
@@ -201,7 +201,7 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
     // l'Auszug d'un mois clos, pas la pose ; la garantie du témoin est inchangée.
     const { haus, belegung } = await hausMitOffenerBelegung();
     await monatSchliessen(MONAT_ZU);
-    await expect(unterkunftRepository.belegungAendern(haus.id, belegung.id, { bis: AUSZUG }, "Wilfrid"))
+    await expect(unterkunftRepository.belegungAendern(haus.id, belegung.id, { bis: AUSZUG }, "Proprietaire"))
       .rejects.toThrow(new RegExp(MONAT_ZU));
     expect((await belegungLesen(haus.id, belegung.id)).bis).toBe("");
     // L'écran, lui, ne lit toujours pas `istGeschlossen` : c'est la PORTE qui
@@ -214,7 +214,7 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
   it("TÉMOIN CONTRAIRE : le garde qui EXISTE dans `freigeben` refuse bien (fin avant début)", async () => {
     const { haus, belegung } = await hausMitOffenerBelegung();
     await expect(unterkunftRepository.freigeben(
-      haus.id, belegung.id, "2026-10-01", "Wilfrid",
+      haus.id, belegung.id, "2026-10-01", "Proprietaire",
     )).rejects.toThrow(/Ende liegt vor dem Beginn/);
     // La porte sait donc refuser : ce n'est pas le banc qui avale les refus.
     expect((await belegungLesen(haus.id, belegung.id)).bis).toBe("");
@@ -316,7 +316,14 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     const uk = SWEEP.tore.filter((t) => t.datei === "src/modules/unterkunft/repository.js");
     // 12.10 : quarante-trois depuis que « unterkunft.problemMelden » est entrée
     // au registre (constat K5).
-    expect(uk).toHaveLength(43);
+    // R33 · 27.10.2026 : quarante-quatre — « unterkunftVertragRepository.stornieren » (décision c de la
+    // coordination) ; son CLOSED MONTH est « ohne M2 », pas vert, donc rien à juger ici.
+    // Train 24 · 07.11.2026 : quarante-cinq — « unterkunftZahlungRepository.planAbgleichen » (lot
+    // unterkunft-f2, F2 : le plan de paiement aligné sur le contrat) ; jugée par la suite de ce banc.
+    // Train 41 · 14.11.2026 (DIAG) : quarante-six — « unterkunftEntscheidungRepository.beides », entrée au
+    // registre par la régénération ordonnée du 41 (752 → 762 portes, dix entrées, aucune sortie). Porte NON
+    // écrivante (repository.js:2060) : son CLOSED MONTH est « ohne L », donc rien à juger ici non plus.
+    expect(uk).toHaveLength(46);
 
     const q = REPO_SRC.split("\n");
     const ligneDe = (motif, quoi) => {

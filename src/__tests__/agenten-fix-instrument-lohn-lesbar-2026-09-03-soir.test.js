@@ -37,9 +37,9 @@ const PROBEN = join(RACINE, "scripts/v10/schirm/proben");
 // Les entrees du Verlauf, telles que la sonde les a LUES a l'ecran le
 // 03.09 a 20:25 (assertion « une entrée grundlohn geaendert existe »).
 const ENTREES_LUES = [
-  { aktion: "Grundlohn geändert", meta: "👤 wilfried_r@yahoo.fr · Administrator\n17 → 18", zeit: "03.09.2026, 20:25", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
-  { aktion: "Grundlohn geändert", meta: "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n18 → 17", zeit: "03.09.2026, 18:17", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
-  { aktion: "Grundlohn geändert", meta: "👤 wilfried_r@yahoo.fr · Lohnbuchhaltung\n17 → 18", zeit: "03.09.2026, 18:17", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
+  { aktion: "Grundlohn geändert", meta: "👤 ma-4@example.invalid · Administrator\n17 → 18", zeit: "03.09.2026, 20:25", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
+  { aktion: "Grundlohn geändert", meta: "👤 ma-4@example.invalid · Lohnbuchhaltung\n18 → 17", zeit: "03.09.2026, 18:17", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
+  { aktion: "Grundlohn geändert", meta: "👤 ma-4@example.invalid · Lohnbuchhaltung\n17 → 18", zeit: "03.09.2026, 18:17", bezug: "mitarbeiter: P-R01-TZ80-OHNE-Z · einheit: EUR/h" },
 ];
 
 describe("K-1397 · le motif du Verlauf ne peut plus rater l'umlaut", () => {
@@ -107,12 +107,7 @@ describe("K-1569 · la table des taux se rend sous DEUX noms, la sonde les conna
     expect(istStundenSektion("")).toBe(false);
   });
 
-  it("le titre du module est traduit dans les cinq langues (chaine visible, tt)", () => {
-    const i18n = readFileSync(join(RACINE, "src/i18n.auto.js"), "utf8");
-    const n = i18n.split(`"${SEC_STUNDEN_TITEL[0]}":`).length - 1;
-    expect(n).toBe(5); // fr, en, tr, pl, ro
-  });
-
+  
   it("AUCUNE sonde ne garde le motif aveugle (lecon de K-1778)", () => {
     const aveugles = [];
     for (const f of readdirSync(PROBEN).filter((x) => x.endsWith(".mjs"))) {

@@ -1,7 +1,7 @@
 // ============================================================
 //  V10 · LA GARDE DES MIGRATIONS (Wortlaut 184 — l'étage 1 des trois).
 //
-//  Décision de Wilfrid du 27.08 soir (« ok va y selon ton vorschlag ») :
+//  Décision de Proprietaire du 27.08 soir (« ok va y selon ton vorschlag ») :
 //  la vérification des migrations vit à TROIS étages — la dérive en
 //  continu (ICI, couloir C de la ronde, zéro token), le territoire
 //  (chaque Revier éprouve le sien à l'écran), l'épreuve finale
@@ -580,6 +580,30 @@ async function main() {
     console.log("  Le SCHEMA des deux mondes se compare par scripts/v10/balayage/schema-vergleich.mjs.");
     console.log(rv.einig ? "LES DEUX REGISTRES PORTENT LA MEME LISTE." : "LES DEUX REGISTRES DIVERGENT.");
     process.exitCode = rv.einig ? 0 : 1; return;
+  }
+  // 26.10.2026 — M02 (audit Welle 2) : LA RECONSTRUCTION ET SES DROITS.
+  // L'empreinte ci-dessous compare une base à SA référence d'hier ; elle ne dit
+  // pas si le DÉPÔT reconstruit cette base. `--rekonstruktion` joue toutes les
+  // migrations dans PGlite (scripts/db-manifest.mjs) et compare le manifeste
+  // des droits effectifs (GRANTs, EXECUTE par signature, SECURITY DEFINER,
+  // search_path, policies, RLS) à supabase/baseline/manifest-produktion.json —
+  // ou, avec `--live`, à la Production lue à l'instant (lecture seule). Une régression du genre A01
+  // (EXECUTE rouvert à authenticated) sort en ligne nommée. Codes 0/1/2.
+  if (process.argv.includes("--rekonstruktion")) {
+    try {
+      const { rekonstruktionPruefen } = await import(new URL("../../db-manifest.mjs", import.meta.url).href);
+      const r = await rekonstruktionPruefen({ live: process.argv.includes("--live") });
+      for (const [q, v] of Object.entries(r.migrationenNurIn)) if (v.length) console.log(`MIGRATIONS SEULEMENT DANS ${q} : ${v.join(", ")}`);
+      for (const d of r.diff) console.log(`ECART ${JSON.stringify(d)}`);
+      console.log(r.diff.length
+        ? `GARDE MIGRATIONS: LA RECONSTRUCTION DIVERGE — ${r.diff.length} ecart(s) de schema/droits.`
+        : `GARDE MIGRATIONS: le depot reconstruit la reference (${r.akzeptiertAnzahl} ecart(s) acceptes et nommes).`);
+      process.exitCode = r.diff.length ? 1 : 0;
+    } catch (e) {
+      console.log(`GARDE MIGRATIONS: reconstruction illisible — ${String(e.message || e).slice(0, 300)}`);
+      process.exitCode = 2;
+    }
+    return;
   }
   // 03.09.2026 — la version se tirait par `replace(/_.*$/,"")`, ce qui rendait
   // le NOM ENTIER d'un fichier sans underscore et le glissait dans la

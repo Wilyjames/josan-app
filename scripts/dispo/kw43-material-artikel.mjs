@@ -1,5 +1,5 @@
 // ============================================================
-//  16.10.2026 · ORDRE DE WILFRID — « en appliquant l'Excel dans le plan tu
+//  16.10.2026 · ORDRE DE PROPRIETAIRE — « en appliquant l'Excel dans le plan tu
 //  dois faire attention à l'orthographe... l'orthographe doit correspondre à
 //  quelque chose qui existe surtout au niveau du matériel ».
 //
@@ -15,7 +15,7 @@
 //  l'orthographe de l'inventaire, en GARDANT la précision du classeur
 //  entre parenthèses (« mit Schienenbefestigung », « mit Befestigung »).
 //  « FA » n'est PAS touché : l'inventaire porte trois variantes (Normal,
-//  Magnet, Weiche) et le classeur ne dit pas laquelle — c'est à Wilfrid.
+//  Magnet, Weiche) et le classeur ne dit pas laquelle — c'est à Proprietaire.
 //
 //  PATRON DE SÛRETÉ (celui de woche-ersetzen.mjs) : sans --anwenden rien ne
 //  s'écrit ; sauvegarde datée écrite puis RELUE ; compare-and-swap sur la
@@ -26,9 +26,12 @@
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { sicherungZiel } from "../lib/sicherungAblage.mjs";   // QCM F8 (Inhaber 30.10.2026) : eine Produktions-Sicherung liegt AUSSERHALB des Depots
 import { sql } from "../v10/balayage/sql-mondes.mjs";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { historischGesperrt } from "../lib/historisch.mjs";
+historischGesperrt("kw43-material-artikel");   // 06.11.2026 : fermé (écrivait state:eventlog en direct) — avant toute lecture
 
 const APP_STATE = "public.app_state";
 //  16.10.2026 : « planifie bien egalement le KW42 » — la semaine devient un
@@ -56,7 +59,7 @@ const zusatzForm = (s) => s.toLowerCase().replace(/\b([a-zäöüß])([a-zäöü�
 function artikelVon(name) {
   const n = norm(name);
   if (n === "erdungsgarnitur") return { id: "std-erdungsgarnitur", name: "Erdungsgarnitur" };
-  //  16.10.2026, tranché par Wilfrid après la pose : « Rattache les 7 FA à
+  //  16.10.2026, tranché par Proprietaire après la pose : « Rattache les 7 FA à
   //  FA Normal » et « Rattache les 2 ATWS de la KW42 à ATWS Zollner ».
   //  Joué en prod (KW43 v29, KW42 v492-493) par la copie scratchpad ;
   //  les règles restent ici pour les prochains classeurs.
@@ -67,7 +70,7 @@ function artikelVon(name) {
   if (n === "atws zollner") return { id: "std-atws-zollner", name: "ATWS Zollner" };
   if (n === "atws se") return { id: "std-atws-se", name: "ATWS SE" };
   //  « Sh2 Sheiben » (c manquant) est la faute du classeur de la KW42 : la
-  //  regle de Wilfrid est que l orthographe corresponde a l inventaire.
+  //  regle de Proprietaire est que l orthographe corresponde a l inventaire.
   let m = /^sh2 sc?heiben?(?: (mit .+))?$/.exec(n);
   if (m) return { id: "std-sh2-scheibe", name: "SH2 Scheibe" + (m[1] ? ` (${zusatzForm(m[1])})` : "") };
   m = /^el6 tafel(?: (mit .+))?$/.exec(n);
@@ -109,13 +112,13 @@ for (const u of umbenannt) { const c = `« ${u.von} » → « ${u.nach} » (${u.
 for (const [c, n] of Object.entries(compte)) console.log(`  · ${n}× ${c}`);
 const resteCompte = {};
 for (const g of gelassen) resteCompte[g] = (resteCompte[g] || 0) + 1;
-for (const [c, n] of Object.entries(resteCompte)) console.log(`  ! ${n}× « ${c} » LAISSÉ TEL QUEL (variante à trancher par Wilfrid)`);
+for (const [c, n] of Object.entries(resteCompte)) console.log(`  ! ${n}× « ${c} » LAISSÉ TEL QUEL (variante à trancher par Proprietaire)`);
 console.log(`  ${umbenannt.length} ligne(s) rattachée(s), ${gelassen.length} laissée(s).`);
 
 if (!anwenden) { console.log("\nJEU À BLANC : rien n'est écrit. Relancer avec --anwenden."); process.exit(0); }
 
 const ts = new Date().toISOString().replace(/[:.]/g, "-");
-const sicherung = resolve(process.cwd(), `docs/AUTOPILOT/KW43-MATERIAL-SAUVEGARDE-${weltKurz}-${ts}.json`);
+const sicherung = sicherungZiel(`KW43-MATERIAL-SAUVEGARDE-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
 mkdirSync(dirname(sicherung), { recursive: true });
 writeFileSync(sicherung, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key: KEY, version: jetzt.version, value: jetzt.value }), "utf8");
 const relu = JSON.parse(readFileSync(sicherung, "utf8"));
@@ -133,7 +136,7 @@ try {
   else {
     const eintrag = verlaufEintrag({ aktion: "plan_material_artikel", ref: { tags: ["19.10-25.10.26"] },
       details: `KW 43 : ${umbenannt.length} ligne(s) de matériel rattachée(s) à l'inventaire (SH2 Scheibe, EL6 Signal, Erdungsgarnitur) ; ${gelassen.length} « FA » laissée(s), variante à trancher`,
-      grund: "Ordre de Wilfrid du 16.10.2026 : l'orthographe du matériel doit correspondre à l'inventaire",
+      grund: "Ordre de Proprietaire du 16.10.2026 : l'orthographe du matériel doit correspondre à l'inventaire",
       vorher: `${KEY}:v${jetzt.version}`, nachher: `${KEY}:v${Number(jetzt.version) + 1}` });
     const log2 = eventlogAnhaengen(Array.isArray(jsonOderNull(log.value)) ? jsonOderNull(log.value) : [], eintrag).neu;
     await schreiben(EVENTLOG_KEY, JSON.stringify(log2), log.version);

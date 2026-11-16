@@ -1,0 +1,96 @@
+/* 08.11.2026 · KOMM-DESIGN-9 — les rubriques de Team (KommRubriken.jsx) : Postfach, Mitteilungen, Anträge,
+   Einstellungen, Profil. Ce que les styles en ligne disaient (D1) devient des classes ; les écarts à la palette
+   (E5–E7, E11, E17, E18, E20) se corrigent ici, par jetons seulement (aucun px, aucun hex).
+   Les tailles de la palette qui tombent entre deux crans de l'échelle (14, 16, 12,5) se prennent au milieu des deux jetons. */
+#komm-maquette.teamapp{--km-fs-14:calc((var(--fs-md) + var(--fs-lg)) / 2);--km-fs-16:calc((var(--fs-lg) + var(--fs-xl)) / 2);--km-fs-125:calc((var(--fs-sm) + var(--fs-md)) / 2)}
+
+/* D1 · les anciens styles en ligne */
+#komm-maquette.teamapp .km-leise{color:var(--muted)}
+#komm-maquette.teamapp .km-tag{color:var(--green-d)}
+#komm-maquette.teamapp .km-flaeche{background:var(--panel)}
+#komm-maquette.teamapp .km-rail{background:var(--rail)}
+#komm-maquette.teamapp .km-haken{color:var(--green)}
+
+/* E11 · Mitteilungen : la ligne « Vorschau » sous l'interrupteur, et l'aperçu qu'elle ouvre */
+#komm-maquette.teamapp .km-vorschau{margin-top:var(--sp-2);font-size:var(--km-fs-125);color:var(--muted)}
+#komm-maquette.teamapp .km-vorschau-btn{padding:0;border:0;background:none;font:inherit;font-weight:var(--fw-text);color:var(--green-d);cursor:pointer}
+#komm-maquette.teamapp .km-vorschau-karte{display:flex;flex-direction:column;gap:var(--sp-1);margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r);background:var(--panel);border:thin solid var(--line);font-size:var(--km-fs-125);color:var(--ink)}
+#komm-maquette.teamapp .km-vorschau-karte span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* E6 · Anträge : « in Prüfung » en bleu (AST bl de la palette), pas lavande */
+#komm-maquette.teamapp .ast.bl{background:var(--st-info-fl);color:color-mix(in srgb,var(--st-info) 75%,var(--tm-name-10))}
+/* E7 · l'en-tête des rubriques à 13 (rq-lead de la palette ; au téléphone, l'échelle de l'app le mettait à 14) ; la ligne des règles
+   est le <small> de la palette : plus petite, mais sur l'interligne du paragraphe */
+#komm-maquette.teamapp{--km-lead:var(--fs-md);--km-klein:.8}
+@media (max-width:40em){#komm-maquette.teamapp{--km-lead:var(--fs-sm);--km-klein:.84}}
+#komm-maquette.teamapp .rq-lead{font-size:var(--km-lead)}
+#komm-maquette.teamapp .km-regeln{font-size:calc(var(--km-lead) * var(--km-klein));line-height:calc(var(--km-lead) * 1.45)}
+
+/* E18 · Profil : les tailles de profilePanel (h4 14, nom 16, bouton 14, aide 12,5, légende du portrait au cran « small ») */
+#komm-maquette.teamapp .rs h4{font-size:var(--km-fs-14)}
+#komm-maquette.teamapp .km-profilname{font-size:var(--km-fs-16)}
+/* KOMM-12 ⑦c · le nom affiché (team_name_setzen) : la ligne nom + rôle, « Ändern » à droite ; le champ remplace la ligne. Jetons seulement. */
+#komm-maquette.teamapp .km-namezeile{display:flex;align-items:center;gap:var(--sp-2);padding-block:var(--sp-2);border-bottom:thin solid var(--line)}
+#komm-maquette.teamapp .km-namezeile:last-of-type{border-bottom:0}
+#komm-maquette.teamapp .km-namezeile .t{flex:1;min-width:0;display:flex;flex-direction:column}
+#komm-maquette.teamapp .km-namezeile .t b{font-size:var(--km-fs-16);font-weight:var(--fw-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#komm-maquette.teamapp .km-namezeile .t small{font-size:var(--km-fs-125);color:var(--muted)}
+#komm-maquette.teamapp .km-namezeile .btn{flex:none;display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--km-fs-14)}
+#komm-maquette.teamapp .km-namezeile .btn .i{width:1.1em;height:1.1em}
+#komm-maquette.teamapp .km-nameform{flex-wrap:wrap}
+#komm-maquette.teamapp .km-nameform input{flex:1 1 12em;min-width:0;padding:var(--sp-2)}
+#komm-maquette.teamapp .pf-foto .btn{font-size:var(--km-fs-14)}
+#komm-maquette.teamapp .pf-foto small{font-size:smaller;max-width:min(100%,calc(var(--sp-7) * 7))}   /* palette dk-profil : la légende tient sur deux lignes, coupée après « Kopfzeilen, » */
+/* palette dk-profil : Profil actif = l'anneau fin de l'avatar seul, pas la pastille dorée des autres rubriques (team.js, .rb[aria-current]). */
+#komm-maquette.teamapp .rail .rb.me[aria-current="true"]{background:transparent}
+#komm-maquette.teamapp .rs .rq-hint{font-size:var(--km-fs-125)}
+
+/* E20 · sombre : les pastilles de type des Anträge gardent un fond FONCÉ sous l'icône blanche (--crit et --lila pâlissent en sombre) */
+[data-theme=dark] #komm-maquette.teamapp{--km-antr-krank:color-mix(in srgb,var(--tm-bordeaux) 60%,var(--tm-name-1));--km-antr-lila:color-mix(in srgb,var(--tm-name-3) 70%,var(--tm-tinte2))}
+/* E20 · sombre, Postfach : les lettres et la boîte des avatars d'Abteilung (jetons fixes, foncés) s'éclaircissent vers l'encre */
+[data-theme=dark] #komm-maquette.teamapp .pf-t .av.soft{color:color-mix(in srgb,var(--h) 45%,var(--tinte));background:color-mix(in srgb,var(--h) 30%,var(--flaeche))}
+/* E20 · sombre, avatars à initiales et avatars-icônes : la couleur de la personne ou du groupe, assombrie vers la nuit, pour que
+   l'initiale ou l'icône blanche tienne ≥ 4,5:1 (banc T5, team-palette-1920-sombre.mjs) ; le clair reste celui de la palette. */
+[data-theme=dark] #komm-maquette.teamapp .av:not(.soft):not(.gimg){background:color-mix(in srgb,var(--ab,var(--linie)) 55%,var(--tm-nacht))}
+/* E20 · sombre : la pastille « offen / beantragt » (or sur or) remonte vers l'encre claire */
+[data-theme=dark] #komm-maquette.teamapp .ast.or{color:color-mix(in srgb,var(--akzent) 75%,var(--tinte))}
+
+/* Contraste ≥ 4,5:1 en clair (A 11:18Z, banc T5) : la teinte de la palette, assombrie vers la nuit juste assez — jamais une autre couleur.
+   Initiales blanches (avatars des rubriques), heures et compteurs dorés, pastilles « offen » et « in 4 Std. », bouton or du Profil. */
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik{--km-av-0:oklch(from var(--tm-av-0) 0.562 c h);--km-av-1:oklch(from var(--tm-av-1) 0.578 c h);--km-av-2:oklch(from var(--tm-av-2) 0.565 c h);--km-av-3:oklch(from var(--tm-av-3) 0.576 c h);--km-av-4:oklch(from var(--tm-av-4) 0.565 c h);--km-av-5:oklch(from var(--tm-av-5) 0.542 c h);--km-av-6:oklch(from var(--tm-av-6) 0.586 c h);--km-av-7:oklch(from var(--tm-av-7) 0.555 c h);--km-av-8:oklch(from var(--tm-av-8) 0.568 c h);--km-av-9:oklch(from var(--tm-av-9) 0.569 c h);--km-av-10:oklch(from var(--tm-av-10) 0.552 c h);--km-av-11:oklch(from var(--tm-av-11) 0.572 c h)}
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .row.unread .tm, html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .secl{color:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .badge:not(.dot), html:not([data-theme=dark]) #komm-maquette.teamapp .pf-foto .btn.pri{background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
+/* « Foto hochladen » : 83 % — le plus clair qui tient 4,5:1 sous le blanc (4,53), au plus près de l'or de la palette (dk-profil). */
+html:not([data-theme=dark]) #komm-maquette.teamapp .pf-foto .btn.pri{background:color-mix(in srgb,var(--badge) 83%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .ast.or{color:color-mix(in srgb,color-mix(in srgb,var(--akzent) 60%,var(--tm-bordeaux)) 80%,var(--tm-nacht))}
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .dp.hot{color:color-mix(in srgb,color-mix(in srgb,var(--akzent) 50%,var(--tm-bordeaux)) 90%,var(--tm-nacht))}
+/* E20 · sombre : le bouton or du Profil prend l'encre de nuit (le blanc sur or clair tombait à 2:1) ; « in 4 Std. » remonte vers l'encre */
+[data-theme=dark] #komm-maquette.teamapp .pf-foto .btn.pri{color:var(--tm-nacht)}
+[data-theme=dark] #komm-maquette.teamapp .km-rubrik .dp.hot{color:color-mix(in srgb,var(--akzent) 75%,var(--tinte))}
+/* Le portrait du Profil (initiales à 64 px = grand texte, seuil 3:1, tenu à 3,4) garde la couleur de la palette. */
+#komm-maquette.teamapp .km-rubrik .pf-foto{--km-av-0:initial}
+/* La ligne « DU » d'Einstellungen (.av.lg, initiales en texte NORMAL) : la règle des grands avatars de KOMM-10 (:is(.av.xl,.av.lg) → initial)
+   lui rendait la couleur de la palette (3,39:1) ; dans les rubriques, elle garde la teinte assombrie. */
+html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .row .av.lg{--km-av-0:oklch(from var(--tm-av-0) 0.562 c h)}
+/* Verdict k4 (A 11:45Z) · le pied Benachrichtigungen tenait 20–25 px de trop au téléphone : le lien « Neue Nachricht empfangen »
+   prenait la cible tactile (44) en HAUTEUR DE LIGNE. La ligne garde la hauteur du texte (palette) ; la cible de 44 reste,
+   portée par un ::after qui déborde sans pousser la mise en page. Au téléphone, la ligne au cran de la palette (12,5 = xs/sm). */
+#komm-maquette.teamapp .km-vorschau-btn{position:relative;min-height:0;min-width:0;line-height:inherit}
+#komm-maquette.teamapp .km-vorschau-btn::after{content:"";position:absolute;left:0;right:0;top:50%;height:var(--tap);transform:translateY(-50%)}
+@media (max-width:40em){#komm-maquette.teamapp .km-vorschau{font-size:calc((var(--fs-xs) + var(--fs-sm)) / 2)}}
+/* B5 · une ligne de « Markierte Nachrichten » (sres de la palette) avec son « Entfernen » */
+#komm-maquette.teamapp .km-markiert{display:flex;align-items:center;gap:var(--sp-3)}
+#komm-maquette.teamapp .km-markiert .ib{flex:none;color:var(--green)}
+/* B4 · Postfach › Aktionen : la fenêtre de la personne (akteModal de la palette), dans la colonne */
+#komm-maquette.teamapp .km-akte{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4)}
+#komm-maquette.teamapp .km-akte-vorschlag{display:block;color:var(--green-d)}
+#komm-maquette.teamapp .km-akte-form{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r);box-shadow:inset 0 0 0 thin var(--line)}
+/* KOMM-11 · inventaire 37 : formulaires des Aktionen du Postfach (Check-in korrigieren, Schulung) — boutons et champs à 44 partout
+   (souris comprise), et le texte du champ décollé du bord (le .inp de la palette Team a 2 px de rembourrage). */
+#komm-maquette.teamapp :is(.km-akte-form,.ak-ck,.ak-acts) .btn{min-height:var(--tap)}
+#komm-maquette.teamapp .km-akte-form :is(.inp:not(.datum-feld):not(.zeit-feld),textarea.inp){min-height:var(--tap);height:auto;padding-left:var(--sp-3);padding-right:var(--sp-3);box-sizing:border-box}
+#komm-maquette.teamapp .km-akte-form :is(.datum-feld,.zeit-feld).inp{min-height:var(--tap);height:auto;padding-left:var(--sp-3);padding-right:var(--sp-3)}
+/* KOMM-11 · FIX-TANK (A 18:02Z) : plus de contrôle dans un contrôle. Le BOUTON de la ligne porte role=switch + aria-checked (toute la
+   ligne, ≥ 44) ; la pastille .switch n'est plus qu'un dessin (aria-hidden) qui suit l'état du bouton. */
+#komm-maquette.teamapp [role=switch][aria-checked="true"]>.switch{background:var(--green)}
+#komm-maquette.teamapp [role=switch][aria-checked="true"]>.switch::after{translate:var(--sp-4) 0}

@@ -1,0 +1,47 @@
+{
+  "chapitre": 22,
+  "sujet": "S111 : Audit-Mappe et reouverture",
+  "quand": "2026-10-25T08:37:31.202Z",
+  "url": "https://josan-app-staging.josan-cockpit.workers.dev/auditmappe",
+  "mots": {
+    "Audit": 6,
+    "Mappe": 6,
+    "Abweichung": 1,
+    "Maßnahme": 1,
+    "Nachweis": 1,
+    "Export": 0,
+    "PDF": 0,
+    "Zeitraum": 0,
+    "wiedereröff": 0,
+    "geschlossen": 0,
+    "Keine": 1,
+    "leer": 0
+  },
+  "ancres": [
+    "menue-eintrag-auditmappe",
+    "auditmappe.tor",
+    "auditmappe.schirm",
+    "auditmappe.kopf",
+    "auditmappe.anlegen",
+    "auditmappe.leer",
+    "mobbar-auditmappe"
+  ],
+  "boutons": [
+    {
+      "a": "menue-eintrag-auditmappe",
+      "t": "Audit-Mappe",
+      "off": false
+    },
+    {
+      "a": null,
+      "t": "Neue Audit-Mappe",
+      "off": true
+    },
+    {
+      "a": "mobbar-auditmappe",
+      "t": "Audit-Mappe",
+      "off": false
+    }
+  ],
+  "extrait": "Audit-Mappe\nPROTOKOLL\n›\n▾\nDokumentation\nVerlauf\nTEAM\n›\n▾\nMein Konto\nShowroom\n☑\nNach Nutzung ordnen\n🌙\n100 %\n🔑\nStandard\n▾\nAbmelden\nAudit-Mappe\n2\n🔎\n🌙\nDeutsch\n▾\n🔑\nQUALITÄT\n›\nAudit-Mappe\n☆\n🔗\nLink kopieren\nJOSAN DENKT MIT\nHier ist nichts zu entscheiden; in deiner Lage wartet etwas.\n33\nLage öffnen\nAudit-Mappeⓘ\nNeue Audit-Mappe\nNoch keine Audit-Mappe angelegt.\n⚠ STAGING · TEST"
+}

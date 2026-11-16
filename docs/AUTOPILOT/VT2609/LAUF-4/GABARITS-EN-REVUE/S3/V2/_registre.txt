@@ -1,0 +1,345 @@
+{
+  "kraftstoffRepository.lohnabzugAblehnen": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.chatSenden": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "TransaktionsChat.jsx:91 : champ de chat embarqué dans la carte de la transaction ; le fil se désigne par transaktionId (id de remplacement) et la carte n'a pas de clef. Appelant réel : modules/kraftstoff/components/TransaktionsChat.jsx:91. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.belegverlustZuruecknehmen": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.aufrechnungFreischalten": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "LeitstandBelege.jsx:566-584 : la case « Aufrechnung » est dans une rangée .kf-saldozeile (data-anker=kraftstoff.saldo, la MÊME sur chaque rangée) qui ne porte ni maId ni clef ; seul le nom s'affiche, et eingabe ne porte que maId. Appelant réel : modules/kraftstoff/components/LeitstandBelege.jsx:584. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.tuevAbweisen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "KraftstoffAnfrage.jsx:431 : appel dans un useEffect du parcours de dépôt (étape ≥ 4, véhicule bloqué par le TÜV) : aucun clic ne l'écrit ; un gabarit devrait rejouer tout l'assistant jusqu'à la sperre. Appelant réel : modules/kraftstoff/components/KraftstoffAnfrage.jsx:431 (effet). Cause : (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "kraftstoffRepository.tankbelegDirektLoeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "BaustellenPostfach.jsx:1155 : suppression d'un Tankbeleg dans le Postfach ; belegId = id de remplacement ; la carte du Postfach n'a pas été relue pour une clef. Appelant réel : modules/dateien/components/BaustellenPostfach.jsx:1155. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "kraftstoffRepository.rueckzahlungErledigen": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "LeitstandRueckzahlungen.jsx:226-243 : la rangée `.kf-item.orange` (key={r.id}, aucun attribut DOM) porte les boutons « Zurückgezahlt » / « Mit Lohn aufgerechnet » sans ancre ni id ; seul le nom s'y lit, et eingabe porte un id de remplacement plus un `art` différent selon le bouton. Appelant réel : modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:109 et :138. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.freigabeKorrigieren": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "LeitstandAnfragen.jsx:446-454 : bouton « Freigegeben — Korrigieren » sans ancre, puis korrekturKonfirmierung() (:874) ne demande une confirmation que HORS tolérance de la Schätzung : un `bestaetige` fixe échoue quand elle n'apparaît pas. Chemin à deux variantes. Appelant réel : modules/kraftstoff/components/LeitstandAnfragen.jsx:251 (tuKorrigieren). Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "kraftstoffRepository.erinnern": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "LeitstandBelege.jsx:353 (data-anker=kraftstoff.beleg-erinnern) est dans la carte `kf-item` sans clef (data-anker=kraftstoff.beleg, sans id) ; les `erinnern` d'UnbestaetigtBoard et de NotificationBell sont ceux d'un AUTRE dépôt. Appelant réel : modules/kraftstoff/components/LeitstandBelege.jsx:353. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.einreichen": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "KraftstoffAnfrage.jsx:616 : dernier pas d'un assistant à plusieurs étapes (véhicule, Schichten, Beleg à charger, besonderheit, TÜV) ; les chemins diffèrent selon les gestes, et schichtId/clientRequestId sont générés. Appelant réel : modules/kraftstoff/components/KraftstoffAnfrage.jsx:616. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "kraftstoffRepository.vorschussFehlend": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "LeitstandRueckzahlungen.jsx:250-252 : bouton « Nicht zurückgezahlt → fehlendes Geld » dans la même rangée sans clef, puis frage() avec champ. Appelant réel : modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:99 (alsFehlend). Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.tankbelegWiederherstellen": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.tankbelegDirektAnlegen": {
+    "etat": "non",
+    "cause": "ii+vi",
+    "note": "BaustellenPostfach.jsx:1643-1650 : création d'un Tankbeleg depuis le Postfach de la Baustelle ; passe par le chargement d'un fichier (dateiId de remplacement). Appelant réel : modules/dateien/components/BaustellenPostfach.jsx:1643. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (vi) autre, nommé dans la note."
+  },
+  "kraftstoffRepository.rueckzahlungWiederOeffnen": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.pruefungWiederOeffnen": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.lohnabzugStornieren": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.doppelbelegFreigeben": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "LeitstandDoppelbelege.jsx:70-80 : les lignes <li key={v.id}> n'exposent aucun attribut DOM ; le texte v.text n'est pas dans eingabe ; la boîte frage() demande un motif obligatoire (fuelle du motif avant bestaetige). Appelant réel : modules/kraftstoff/components/LeitstandDoppelbelege.jsx:46. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.doppelVersuchVerwerfen": {
+    "etat": "non",
+    "cause": "ii+iii+iv",
+    "note": "Même rangée sans clef que doppelbelegFreigeben (LeitstandDoppelbelege.jsx:70-82) ; deux libellés selon v.wartet (« Verwerfen » / « Freigabe zurücknehmen »). Appelant réel : modules/kraftstoff/components/LeitstandDoppelbelege.jsx:62. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.bewegungStornieren": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.belegverlustErfassen": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "LeitstandBelege.jsx:236-262 : la saisie du Belegverlust vit dans la carte `.kf-item` (data-anker=kraftstoff.beleg, identique sur chaque carte, sans id) ; eingabe désigne la transaction par un id de remplacement. Appelant réel : modules/kraftstoff/components/LeitstandBelege.jsx:255. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.belegErgaenzen": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "Appelant MeineAnfragen.jsx:550 <BelegNachreichen> : même famille que belegEinreichen (chargement d'un fichier, carte sans clef). Appelant réel : modules/kraftstoff/components/MeineAnfragen.jsx:550. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.anfrageWiederOeffnen": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.ablehnen": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.lohnabzugBestaetigen": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.belegPruefen": {
+    "etat": "ecrit"
+  },
+  "kraftstoffRepository.belegEinreichen": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "Appelant MeineAnfragen.jsx:507 <BelegUpload> : charge un fichier (pas lade) sur la carte d'une Anfrage ; les id de la carte et du fichier sont des phrases de remplacement. Appelant réel : modules/kraftstoff/components/MeineAnfragen.jsx:507. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "kraftstoffRepository.annehmen": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "LeitstandAnfragen.jsx:533 : « Annehmen » ouvre un formulaire dont les champs obligatoires changent selon la demande (Betrag, Notiz ou Begründung de l'écart, restriction par Baustelle, radios « Unterkunft-Prüfung », motif « Trotz Hinweis »). Un gabarit fixe ne peut pas les parcourir tous, et l'id d'eingabe est une phrase de remplacement. Appelant réel : modules/kraftstoff/components/LeitstandAnfragen.jsx:533 puis tuAnnehmen :139. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "verwaltungRepository.dokumentSpeichern": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "VerwaltungBereich.jsx:1320-1349 (et :2553) : formulaire « Dokument neu » (data-anker=verwaltung.dokument-neu / dokument-speichern) à plusieurs champs dont le fichier (fname, chargement) ; typId est un id de remplacement et le Mitarbeiter se choisit en amont par verwaltung.ma-wahl, absent de l'eingabe (mitarbeiterId seul). Appelant réel : modules/verwaltung/components/VerwaltungBereich.jsx:1145. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "verwaltungRepository.dokumentLoeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "VerwaltungBereich.jsx:1376 : la corbeille 🗑 porte bien data-verwaltung-key={d.id}, puis frage() avec motif ; mais la liste ne montre que les pièces du Mitarbeiter choisi par verwaltung.ma-wahl, et eingabe ne porte NI nom NI maId : seulement `{dokument:m15/<type>}`. Sans le Mitarbeiter, le sélecteur n'est pas atteignable. Appelant réel : modules/verwaltung/components/VerwaltungBereich.jsx:1174 (loeschen) et :2649. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "verwaltungRepository.urlaubSpeichern": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "VerwaltungBereich.jsx:2086-2125 : la ligne <tr key={m.id}> du compte de congés n'expose ni data-ma ni clef (seul le nom, cellule 🏖 <nom>) ; eingabe ne porte que maId (m15) : le nom que l'écran montre manque. Appelant réel : modules/verwaltung/components/VerwaltungBereich.jsx:1896. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "verwaltungRepository.urlaubJahrUebernehmen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "VerwaltungBereich.jsx:1866 : appel dans un effet à l'ouverture de la fiche congés (marque maId:année), sans clic ; la porte part au montage. Appelant réel : modules/verwaltung/components/VerwaltungBereich.jsx:1866 (effet). Cause : (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "verwaltungRepository.einsatzFreigabeAnfordern": {
+    "etat": "non",
+    "cause": "v",
+    "note": "abwesenheit/wirkung.js:87 : effet de la décision sur une Abwesenheit, déclenché par la logique d'absence, pas par un bouton propre. Appelant réel : modules/abwesenheit/wirkung.js:87. Cause : (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "verwaltungRepository.dokumentTypPflichtUmschalten": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "VerwaltungBereich.jsx:894 : le bouton (data-anker=verwaltung.verwaltung.dokument-typ-pflicht-umschalten) est dans la ligne dont la cellule porte data-testid=dokumenttyp-stufen-<t.id> : sélecteur possible par `tr:has([data-testid=…])`, mais eingabe.id vaut `{typ:<libellé>}` (prose). Appelant réel : modules/verwaltung/components/VerwaltungBereich.jsx:710. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "verwaltungRepository.dokumentPruefen": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "VerwaltungBereich.jsx:1386-1398 : rangée data-anker=verwaltung-dokument-pruefen data-id={d.id}, boutons dokument-geprueft / dokument-unklar ; « geprüft » écrit au clic, « unklar »/« ungültig » ouvrent d'abord une frage() avec motif : deux chemins selon eingabe.status, que le DSL ne branche pas ; même absence du Mitarbeiter dans eingabe. Appelant réel : modules/verwaltung/components/VerwaltungBereich.jsx:1212. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "verwaltungRepository.dokumentAnfordern": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "VerwaltungBereich.jsx:176-205 : le bouton `data-anker=verwaltung.dokument-anfordern` est un composant rendu dans CHAQUE rangée des radars, la même ancre partout, ses props (maId, typId, dokumentId) ne sortent pas en attribut DOM ; frage() avec champ facultatif « Grund / Hinweis ». eingabe porte typId/dokumentId de remplacement. Appelant réel : modules/verwaltung/components/VerwaltungBereich.jsx:198. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "verwaltungRepository.medizinischOeffnen": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "VerwaltungBereich.jsx:2497-2499 : « 🔓 Öffnen (protokolliert) » sur une carte de document médical dont le nom (d.maName/typName) se lit à l'écran ; eingabe ne porte que dokumentId de remplacement ; le bouton n'a pas été trouvé portant d'ancre par id. Appelant réel : modules/verwaltung/components/VerwaltungBereich.jsx:2499. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "verwaltungRepository.kostenLoeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "VerwaltungBereich.jsx:2402 : corbeille 🗑 data-verwaltung-key={p.id} dans l'onglet Kosten, puis frage() avec motif ; eingabe.id = `{kosten:<libellé>}` (prose) : la clef réelle ne s'atteint pas par le texte. Appelant réel : modules/verwaltung/components/VerwaltungBereich.jsx:2249. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "verwaltungRepository.einsatzFreigabeEntscheiden": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "AbwesenheitenView.jsx:132-142 : la décision écrit après un `ja` (frage) avec grund[f.antragId] ; deux statuts (genehmigt / abgelehnt) = deux boutons, que le DSL ne branche pas ; la carte est désignée par f.antragId (id de remplacement). Appelant réel : modules/abwesenheit/components/AbwesenheitenView.jsx:140. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "verwaltungRepository.einsatzFreigabeZurueckziehen": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "AbwesenheitenView.jsx:169 : retrait d'une demande de libération, carte désignée par antragId (id de remplacement) ; le bouton n'a pas été relu pour une ancre. Appelant réel : modules/abwesenheit/components/AbwesenheitenView.jsx:169. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "materialRepository.vorschlagEntscheiden": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "Appelant lu (:111) : décision sur un Vorschlag, deux statuts (accepter / ablehner avec frage()), et `vorschlag: v` est l'objet entier : eingabe.vorschlag ne se désigne pas par une valeur d'écran. Appelant réel : modules/material/components/MaterialVorschlaege.jsx:111. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "materialRepository.transferBuchen": {
+    "etat": "non",
+    "cause": "iii+vi",
+    "note": "Appelant lu : formulaire de transfert à plusieurs champs (article, Baustelle de départ et d'arrivée, quantité, motif, destinataire résolu par normName, photo chargée par saveFile) — pas de clic unique, et la photo passe par un pas `lade`. Appelant réel : modules/material/components/MaterialVerfolgung.jsx:294. Cause : (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe) ; (vi) autre, nommé dans la note."
+  },
+  "materialRepository.inventarFeld": {
+    "etat": "non",
+    "cause": "v",
+    "note": "hooks.js:57 : hook `inventarFeld(id, feld, wert)` ; aucun appelant JSX identifié par grep : un champ d'inventaire modifié en place, sans clic dédié. Appelant réel : modules/material/hooks.js:57 (hook). Cause : (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "baustellenQrRepository.baustellenQrErzeugen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "material/baustellenQr.js:157 : le hook expose `erzeugen(a)` ; l'écran appelant (Etiketten/QR de Baustelle) n'a pas été identifié à ce passage : aucun clic ne s'y ramène sans lecture de l'écran QR. Appelant réel : modules/material/baustellenQr.js:157 (hook erzeugen). Cause : (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "baustellenQrRepository.baustellenQrEntziehen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "material/baustellenQr.js:162 : hook `entziehen(a)`, même constat que baustellenQrErzeugen : l'écran appelant n'a pas été identifié. Appelant réel : modules/material/baustellenQr.js:162 (hook entziehen). Cause : (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "materialRepository.verlustBuchen": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "Appelant lu (:795-800) : sur une ligne du journal (data-anker=material-verlust-melden / material-schaden-melden, deux boutons selon eingabe.art), frage() avec un champ « Empfänger (optional) » ; la ligne <tr key={b.id}> du journal n'a pas été trouvée portant de clef par id. Appelant réel : modules/material/components/MaterialVerfolgung.jsx:800. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "materialRepository.uebergabeBestaetigen": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "Appelant lu (:314) : bouton « Alles annehmen » sur la carte d'une remise (id b.id), précédé d'un plain confirm ; l'état saisi (zustand, notiz, maengel, photo) vit dans uebergabeDetails[b.id], et les chemins « alles annehmen / mit Mängeln / abgelehnt » sont trois boutons que le DSL ne branche pas. Appelant réel : modules/material/components/MaterialMaBereich.jsx:314. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "materialRepository.rueckgabeEntscheiden": {
+    "etat": "non",
+    "cause": "ii+iii+iv",
+    "note": "MaterialVerfolgung.jsx:1164-1182 : « Freigeben » écrit au clic, « Ablehnen » ouvre d'abord le champ de motif (data-anker=material-rueckgabe-ablehnen-grund) : deux chemins selon eingabe.status ; la carte <article> de la Rückgabe ne porte aucune clef. Appelant réel : modules/material/components/MaterialVerfolgung.jsx:654. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "materialRepository.rueckgabeEinreichen": {
+    "etat": "non",
+    "cause": "ii+vi",
+    "note": "Appelant lu (:553) : retour avec photo OBLIGATOIRE (saveFile, id de fichier tiré au hasard) — un pas `lade` et un fotoId qui ne se reconstruit pas. Appelant réel : modules/material/components/MaterialMaBereich.jsx:553. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (vi) autre, nommé dans la note."
+  },
+  "materialRepository.qrEinzelKategorieSetzen": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "Appelant lu (:1734) : fonction qui reçoit (kategorie, aktiv) depuis un interrupteur de catégorie, avec une clef d'envoi aléatoire (crypto.randomUUID) ; l'élément cliqué n'a pas été identifié par une ancre. Appelant réel : modules/material/components/MaterialVerfolgung.jsx:1734. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "materialRepository.verbrauchZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii+vi",
+    "note": "Appelant : src/legacy/App.jsx:15814 (voisin de verbrauchBuchen) ; fichier à jeton, non modifié. Appelant réel : legacy/App.jsx:15814. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (vi) autre, nommé dans la note."
+  },
+  "materialRepository.verbrauchBuchen": {
+    "etat": "non",
+    "cause": "ii+vi",
+    "note": "Appelant : src/legacy/App.jsx:15810 (onVerbrauchBuchen) ; fichier à jeton, aucune ligne n'a été changée ni lue plus loin. Le formulaire réel est dans le composant enfant du legacy. Appelant réel : legacy/App.jsx:15810. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (vi) autre, nommé dans la note."
+  },
+  "dateienRepository.statusSetzen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Aucun appelant JSX propre à ce dépôt n'a été trouvé en lisant les sites d'appel (les occurrences de `statusSetzen` dans NachweisPanel.jsx:432/444 appartiennent à d'autres dépôts) : l'écriture se fait par un hook ou un effet. Appelant réel : (aucun appelant JSX identifié). Cause : (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "dateienRepository.fotoVerschieben": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "BaustellenPostfach.jsx:1013-1018 : frage() avec motif obligatoire, la photo f.id et le Kasten cible (nachKey) ; la ligne photo n'a pas été relue pour une clef par id et fotoId est une phrase de remplacement. Appelant réel : modules/dateien/components/BaustellenPostfach.jsx:1017. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "dateienRepository.wiederherstellen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "PapierkorbAnsicht.jsx:42 (z.id) et FahrgemeinschaftBereich.jsx:113 : restauration d'une ligne de corbeille ; dateiId est une phrase de remplacement. Appelant réel : modules/papierkorb/components/PapierkorbAnsicht.jsx:42. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "dateienRepository.statusEntfernen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "DatencenterView.jsx:358 : retrait d'un statut de dossier après frage() avec motif ; dateiIds est un tableau d'ids et d.id/d.dateiId, que l'écran ne montre pas. Appelant réel : modules/datencenter/components/DatencenterView.jsx:358. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "dateienRepository.fotoLoeschen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "BaustellenPostfach.jsx:942 : suppression d'une photo après frage() avec motif ; fotoId est une phrase de remplacement. Appelant réel : modules/dateien/components/BaustellenPostfach.jsx:942. Cause : (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "dateienRepository.fotoHinzufuegen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "BaustellenPostfach.jsx:493 (et KontrolleErfassung.jsx:206) : ajout d'une photo par chargement d'un fichier (saveFile, fileId tiré au hasard) — un pas `lade` et un fileId qui ne se reconstruit pas. Appelant réel : modules/dateien/components/BaustellenPostfach.jsx:493. Cause : (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "dateienRepository.fotoWiederherstellen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "BaustellenPostfach.jsx:977 : restauration d'une photo (papier corbeille de la Baustelle) après frage() avec motif ; fotoId est une phrase de remplacement. Appelant réel : modules/dateien/components/BaustellenPostfach.jsx:977. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "projekteRepository.nachtragStatus": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "ProjekteBereich.jsx:1084-1124 : sélecteur existant et documenté (`[data-anker=chefin-nachtrag][data-id=…] [data-anker=projekte.nachtrag-status][data-wert=…]`), MAIS eingabe.id est « <id du Nachtrag N-001 … rendu par nachtragErfassen> » : l'id naît d'un pas précédent du scénario, qu'une porte seule ne rejoue pas ; et statusSetzen (:350) pose une frage() selon le statut visé. Appelant réel : modules/projekte/components/ProjekteBereich.jsx:350 (statusSetzen). Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "projekteRepository.varianteVerwerfen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "MachbarkeitPanel.jsx:397-403 : « Variante verwerfen? » avec frage() + motif obligatoire (fuelle avant bestaetige) ; la carte de la variante n'a pas été relue pour une clef, et projektId/varianteId sont des phrases de remplacement. Appelant réel : modules/projekte/components/MachbarkeitPanel.jsx:402. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "projekteRepository.nachtragErfassen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "ProjekteBereich.jsx:1013 : bouton « Nachtrag erfassen » (data-anker=projekte.nachtrag-erfassen) sur une CARTE de candidat (k.ref, typ, betreff, menge, betrag) calculée par la machine ; eingabe porte un projektId de remplacement et ne désigne pas la carte du candidat. Appelant réel : modules/projekte/components/ProjekteBereich.jsx:341 (erfassen). Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "projekteRepository.aendern": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "KastenAuftrag.jsx:188-215 : modification de l'Auftrag (vorlage, patch) par plusieurs boutons de choix ; `patch` est un objet : aucun bouton unique ne l'écrit. Appelant réel : modules/einsatzsteuerung/components/KastenAuftrag.jsx:188. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "projekteRepository.varianteSpeichern": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "MachbarkeitPanel.jsx:222 : enregistrement d'une variante (option, grund, ergebnis, Schnappschuss de l'Auftrag lu du `lauf`) — l'objet est calculé par le moteur, pas saisi ; la ligne data-anker=machbarkeit.variante.speichern est unique mais son ergebnis ne vient pas de l'eingabe. Appelant réel : modules/projekte/components/MachbarkeitPanel.jsx:222. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "projekteRepository.varianteAnnehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "MachbarkeitPanel.jsx:393 : acceptation d'une variante dans la liste data-anker=machbarkeit.varianten ; la carte d'une variante n'a pas été relue pour une clef, et projektId/varianteId sont des phrases de remplacement. Appelant réel : modules/projekte/components/MachbarkeitPanel.jsx:393. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel)."
+  },
+  "entscheidungRepository.statusSetzen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Même constat que dateienRepository.statusSetzen : les occurrences de NachweisPanel.jsx:432/444 sont celles d'un autre dépôt ; aucun appelant JSX de entscheidungRepository.statusSetzen identifié. Appelant réel : (aucun appelant JSX identifié). Cause : (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "entscheidungRepository.wirkungErfassen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "WirtschaftCockpit.jsx:968 : saisie en deux prompts (kosten, erlös) avec zahlAus, puis wirkungErfassen(e.id, …) : deux boîtes de saisie séquentielles sur une carte e.id sans clef lue. Appelant réel : modules/statistik/components/WirtschaftCockpit.jsx:968. Cause : (iv) l'objet n'a ni ancre ni clef de rangée à l'écran (app)."
+  },
+  "entscheidungRepository.korrigieren": {
+    "etat": "non",
+    "cause": "ii+v",
+    "note": "Les occurrences de `korrigieren` trouvées (PhaseCSchirme.jsx:690, Zeiterfassung.jsx:426) n'ont pas été rattachées à ce dépôt ; aucun appelant JSX certain. Appelant réel : (non rattaché : PhaseCSchirme.jsx:690, Zeiterfassung.jsx:426). Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "klaerungRepository.abschliessen": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "LnManagementView.jsx:795 et TeamleiterBereich.jsx:1277 : deux écrans appellent la porte avec des champs de saisie par k.id différents (entschVon) — plusieurs chemins d'écran. Appelant réel : modules/ln/components/LnManagementView.jsx:795. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "klaerungRepository.antworten": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "DurchfuehrungBoard.jsx:432 et :462 : deux zones de réponse (textarea antwortTxt + « btn-mini » sans ancre) sur les cartes k.id — deux chemins d'écran, carte sans clef lue. Appelant réel : modules/durchfuehrung/components/DurchfuehrungBoard.jsx:432. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (iii) la porte a plusieurs chemins d'écran selon la variante (le DSL ne branche pas sur eingabe)."
+  },
+  "dokumentregisterRepository.ficheZuruecknehmen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Défini dans datencenter/registerRepository.js:274 ; seuls le banc (banc/aufrufer.mjs:1742) et les contrôles (kontrollen.mjs) l'appellent : aucun appelant JSX trouvé. Appelant réel : (banc seulement : lauf4/banc/aufrufer.mjs:1742). Cause : (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "dokumentregisterRepository.ablegen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Même constat que ficheZuruecknehmen : seuls banc/aufrufer et kontrollen.mjs:2025 l'appellent ; aucun appelant JSX trouvé. Appelant réel : (banc seulement : lauf4/kontrollen.mjs:2025). Cause : (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "fgProblemRepository.melden": {
+    "etat": "non",
+    "cause": "ii+v",
+    "note": "FgVorschlaege.jsx:153 : appels `Promise.allSettled` en arrière-plan à la fin d'un calcul de Vorschläge (typ adresse_pruefen, option still) ; et :485 pour les autres : un effet de fin d'analyse, pas un clic. Appelant réel : modules/fahrgemeinschaft/components/FgVorschlaege.jsx:153. Cause : (ii) eingabe porte un id de remplacement en prose, ou pas la clef que l'écran montre (K4 pose l'id réel) ; (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  },
+  "faelleRepository.antwortZuruecknehmen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Aucun appelant (ni JSX ni hook) trouvé par recherche du nom dans src/ et scripts/v10 : porte sans geste d'écran identifié. Appelant réel : (aucun appelant trouvé). Cause : (v) aucun appelant à l'écran pour le profil du geste (effet automatique, hook, runner ou panneau caché)."
+  }
+}

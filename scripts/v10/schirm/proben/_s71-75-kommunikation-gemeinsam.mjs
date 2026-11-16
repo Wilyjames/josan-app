@@ -381,7 +381,7 @@ const s73 = {
     // signe indexe).
     await profilWechseln(page, o, "Administrator");
     const rV = await roleOuAdmin(page, o, "s73", "Verwaltung");
-    await atteindre(page, o, "s73_dokumente", "PERSONAL & KOSTEN", "Dokumente & Scheine", rV.role);
+    await atteindre(page, o, "s73_dokumente", "PERSONAL & KOSTEN", "Dokumente & Befähigungen", rV.role);
 
     // (7) PROTOKOLL > Verlauf.
     await profilWechseln(page, o, "Administrator");

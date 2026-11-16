@@ -1,7 +1,8 @@
+import "../../_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  VT-LNS · STATISTIK ① — LA RENTABILITÄT DES BAUSTELLEN
 //
-//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Wilfrid, 05.09.2026) :
+//  Cahier allégé (docs/AUTOPILOT/VT-LNS/CAHIER.md, Proprietaire, 05.09.2026) :
 //   §13 — le Lohn arrive chez le Statistiker AGRÉGÉ PAR BAUSTELLE, et son
 //         total est EXACTEMENT celui du Lohn ;
 //   §14 — les quatre familles de Kosten remontent par leurs modules
@@ -322,7 +323,8 @@ describe("§14 · les quatre familles arrivent par leurs modules, sans perte ni 
         .reduce((s, k) => s + (+k.betrag || 0), 0));
       expect(E2(z.kraftstoff), `${key} kraftstoff`).toBe(je("kraftstoff"));
       expect(E2(z.material), `${key} material`).toBe(je("material"));
-      expect(E2(z.sonstige), `${key} sonstige`).toBe(E2(je("unterkunft") + je("fremdleistung")));
+      // R3.4 S2 (28.10.2026) : l'Unterkunft a SA colonne, hors « Sonstige ».
+      expect(E2(z.sonstige), `${key} sonstige`).toBe(je("fremdleistung"));
       expect(E2(z.unterkunft), `${key} unterkunft (poste S59)`).toBe(je("unterkunft"));
     }
     expect(E2(W.rent.summe.unterkunft)).toBe(1700);
@@ -331,8 +333,8 @@ describe("§14 · les quatre familles arrivent par leurs modules, sans perte ni 
     // propre poste, « Sonstige », au lieu d'être facturés au parc.
     expect(E2(W.rent.summe.kfz), "aucun véhicule dans ce monde").toBe(0);
     expect(E2(W.rent.summe.sonstigeRest), "le reste de Sonstige, sous son nom").toBe(1000);
-    expect(E2(W.rent.summe.unterkunft + W.rent.summe.kfz + W.rent.summe.sonstigeRest),
-      "et les trois sous-totaux font la colonne Sonstige de la Rentabilität")
+    expect(E2(W.rent.summe.kfz + W.rent.summe.sonstigeRest),
+      "et les sous-totaux font la colonne Sonstige de la Rentabilität (Unterkunft à part, R3.4 S2)")
       .toBe(E2(W.rent.summe.sonstige));
   });
 });
@@ -350,7 +352,7 @@ describe("§15 · Erlös − Kosten = Ergebnis, et la marge", () => {
     expect(E2(zeile(W.rent, "NW-B03").kosten)).toBe(6860);
     for (const key of KEYS) {
       const z = zeile(W.rent, key);
-      expect(E2(z.lohn + z.kraftstoff + z.material + z.sonstige + z.pauschalUmlage),
+      expect(E2(z.lohn + z.kraftstoff + z.material + z.unterkunft + z.sonstige + z.pauschalUmlage),
         `${key} : les colonnes doivent faire le total`).toBe(E2(z.kosten));
     }
   });
@@ -557,7 +559,7 @@ describe("BEFUNDE — ce que ce territoire a mis au jour", () => {
     // → Prüfung → Lohnabzug) : l'homme n'a dépensé que 75,00 € (60,00 € sur
     // B03) et a rendu la différence par la Lohnart 2000 du mois. Le chantier,
     // lui, restait chargé des 100,00 €. RÉPARÉ le 05.09 au soir (décision de
-    // Wilfrid : « le montant CONTRÔLÉ descend au chantier ; sans Beleg
+    // Proprietaire : « le montant CONTRÔLÉ descend au chantier ; sans Beleg
     // contrôlé, l'avance reste la valeur provisoire et le dit »).
     // Attendu : le chantier porte ce que la maison a réellement dépensé —
     // « l'avance MOINS ce que le Mitarbeiter a rendu », mot pour mot. Seule

@@ -189,8 +189,15 @@ export function schirmAdresse(schirm, tag, { profil = null } = {}) {
 /**
  * Autonome : s'exécute DANS la page. `a` = { schirmSel, objektSel, objektText }.
  * Rend { sitzung, schirm, schicht, objekt } au format d'ursacheBenennen.
+ * DEUX APPELS : `page.evaluate(befundInDerSeite, a)` (sélecteurs CSS purs),
+ * ou `locator.evaluateAll(befundInDerSeite, a)` — alors les éléments de
+ * l'objet arrivent en premier, trouvés par le moteur de Playwright, qui
+ * comprend `:has-text` là où `document.querySelectorAll` lève (relecture
+ * adverse de 435cd262e). `befundLesen` prend toujours le second chemin.
  */
-export function befundInDerSeite(a) {
+export function befundInDerSeite(x, y) {
+  const vorab = Array.isArray(x) ? x : null;
+  const a = vorab ? (y || {}) : x;
   const q = (s) => { try { return s ? Array.from(document.querySelectorAll(s)) : []; } catch (e) { return []; } };
   const sichtbar = (el) => !!el && el.getClientRects().length > 0;
   const norm = (x) => String(x || "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -214,7 +221,7 @@ export function befundInDerSeite(a) {
   else if (haus || profilwahl) sitzung = { lebt: true, grund: profilwahl ? "Profil wählen" : "la maison est rendue" };
   else sitzung = { lebt: false, grund: laedt ? "l'app charge encore (Wird geladen)" : "ni maison, ni formulaire : écran indécis" };
 
-  const ziele = q(a.objektSel);
+  const ziele = vorab ? vorab.slice() : q(a.objektSel);
   const schirmEl = a.schirmSel ? q(a.schirmSel).filter(sichtbar) : [];
   let schirm;
   if (profilwahl) schirm = { da: false, grund: "« Profil wählen » n'est pas traversé" };
@@ -244,17 +251,28 @@ export function befundInDerSeite(a) {
 
 /** Le relevé, du côté de Node. */
 export async function befundLesen(page, { schirmSel = null, objektSel = null, objektText = null } = {}) {
-  try { return await page.evaluate(befundInDerSeite, { schirmSel, objektSel, objektText }); }
+  // l'objet est trouvé par un LOCALISATEUR (moteur de Playwright) ; sans
+  // objet, un localisateur qui ne trouve rien (`evaluateAll` sur zéro élément)
+  const a = { schirmSel, objektSel, objektText };
+  try { return await page.locator(objektSel || "lauf4-kein-objekt").evaluateAll(befundInDerSeite, a).catch(() => page.evaluate(befundInDerSeite, a)); }
   catch (e) { return { sitzung: { lebt: false, grund: `page illisible : ${String(e.message || e).slice(0, 120)}` } }; }
 }
 
 // ------------------------------------------------------------
 //  LIRE UNE ANCRE
 // ------------------------------------------------------------
-/** Autonome : ce que montre chaque élément d'un sélecteur. */
-export function ankerInDerSeite(sel) {
+/**
+ * Autonome : ce que montre chaque élément d'un sélecteur. DEUX APPELS :
+ * `page.evaluate(ankerInDerSeite, sel)` (CSS pur seulement : dans la page,
+ * `:has-text`, `:text`, `:visible`, `>>` LÈVENT, et la lecture rendait
+ * « 0 élément » — le faux « archive repliée » de 435cd262e), ou
+ * `page.locator(sel).evaluateAll(ankerInDerSeite)`, où les éléments arrivent
+ * trouvés par Playwright. Le code de Node passe par `ankerAuswerten`.
+ */
+export function ankerInDerSeite(selOderEls) {
   let els = [];
-  try { els = Array.from(document.querySelectorAll(sel)); } catch (e) { return { anzahl: 0, fehler: String(e.message || e), elemente: [] }; }
+  if (Array.isArray(selOderEls)) els = selOderEls.slice();
+  else try { els = Array.from(document.querySelectorAll(selOderEls)); } catch (e) { return { anzahl: 0, fehler: String(e.message || e), elemente: [] }; }
   const t = (x) => String(x || "").replace(/\s+/g, " ").trim();
   return {
     anzahl: els.length,
@@ -275,9 +293,21 @@ export function ankerInDerSeite(sel) {
   };
 }
 
+/**
+ * LIRE PAR UN LOCALISATEUR, jamais par `document.querySelectorAll` : une
+ * ancre du Drehbuch peut être écrite à la Playwright
+ * (`button:has-text("Veröffentlichen")`, verbot.mjs), et le DOM la refuse.
+ * Un sélecteur que Playwright refuse retombe sur la lecture dans la page,
+ * qui rend { anzahl: 0, fehler } ; une page morte y lève, comme avant.
+ */
+export async function ankerAuswerten(page, sel) {
+  try { return await page.locator(sel).evaluateAll(ankerInDerSeite); }
+  catch { return page.evaluate(ankerInDerSeite, sel); }
+}
+
 export async function ankerLesen(page, anker) {
   const sel = ankerSelektor(anker);
-  return { sel, ...(await page.evaluate(ankerInDerSeite, sel)) };
+  return { sel, ...(await ankerAuswerten(page, sel)) };
 }
 
 const norm = (x) => String(x == null ? "" : x).normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
@@ -368,7 +398,9 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
   // UN LECTEUR D'ABSENCE NE SE SONDE PAS PAR SON ANCRE : elle est justement
   // censée manquer, et on conclurait « le volet ne s'est pas ouvert » pour une
   // absence réussie. C'est le TÉMOIN qui dit que le sol est là.
-  const sonde = leser && leser.ohne !== undefined ? (leser.zeuge || null) : leser.anker;
+  const roh = leser && leser.ohne !== undefined ? (leser.zeuge || null) : leser.anker;
+  // l'enveloppe de la cloche est toujours là : c'est son PANNEAU qui dit « ouvert »
+  const sonde = istGlocke(roh) ? "schale-glocke-panel" : roh;
   if (!sonde) return { ok: true, grund: "lecture d'absence sans témoin : rien à ouvrir" };
   const schon = await lesenPruefen(page, { anker: sonde }, { timeoutMs: 1200 });
   if (schon.ok) return { ok: true, grund: "le volet est déjà ouvert" };
@@ -392,12 +424,118 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
   return { ok: false, grund: `le volet ne s'est pas ouvert : ${versucht.join(" ; ")}, ${sonde} reste absent` };
 }
 
+/**
+ * LES LIGNES DONT L'ÉTAT EST UN CODE (B1, LAUF 4). `bestaetigung.zeile`
+ * (SchichtBestaetigung.jsx:72) porte `data-status` = le code interne de la
+ * réponse ; sa pastille n'en montre que le libellé TRADUIT. Le Drehbuch écrit
+ * l'état comme il se lit (« bestätigt », « unsicher ») et nomme souvent la
+ * ligne dans le vocabulaire du lecteur (`mitarbeiter-schicht-bestaetigen`,
+ * ANKER-LECTEUR-V3-TABLE). Pour une telle ligne, un `zustand` connu se
+ * traduit en code et se compare à data-status SEUL — ni classe, ni title, ni
+ * libellé. Le nom traduit ne sert qu'à LIRE (jamais à cliquer : voir
+ * ankren-lecteur.mjs, une ancre de lecture n'est pas un bouton).
+ */
+export const STATUS_ZEILEN = Object.freeze({
+  "bestaetigung.zeile": Object.freeze({
+    namen: Object.freeze(["mitarbeiter-schicht-bestaetigen"]),
+    codes: Object.freeze({
+      offen: "offen",
+      bestaetigt: "bestaetigt", "bestätigt": "bestaetigt",
+      abgelehnt: "abgelehnt",
+      pendeln: "pendeln", unsicher: "pendeln", "noch unsicher": "pendeln",
+      geaendert: "geaendert", "geändert": "geaendert", "neu zu bestätigen": "geaendert",
+    }),
+  }),
+});
+
+/** L'ancre de ligne à état codé que nomme `anker` (elle-même ou son nom traduit), sinon null. */
+export function statusZeile(anker) {
+  const a = String(anker || "").trim();
+  for (const [zeile, d] of Object.entries(STATUS_ZEILEN)) if (a === zeile || d.namen.includes(a)) return zeile;
+  return null;
+}
+
+/** Le code de data-status qu'attend `zustand` sur cette ligne, sinon null (hors vocabulaire). */
+export function statusCode(anker, zustand) {
+  const zeile = statusZeile(anker);
+  if (!zeile || zustand === undefined || zustand === null) return null;
+  return STATUS_ZEILEN[zeile].codes[norm(zustand)] || null;
+}
+
+/**
+ * LA CLOCHE EST UNE LISTE D'AVIS (journal du 26.11, rechte-entzug|anschlaege
+ * et entscheidung_vorschlag) : « glocke » se résout sur l'ENVELOPPE
+ * `schale-glocke` (NotificationBell.jsx:235-288), toujours visible, dont le
+ * texte panneau fermé n'est que la pastille (« 3 »), et panneau ouvert la
+ * pastille PLUS tous les avis. Une valeur écrite en chaîne par le Drehbuch y
+ * nomme UN avis (« Schreibrecht entzogen ») : elle se lit « contenu dans »,
+ * jamais « égal à ». Et le volet de la cloche n'est ouvert que si son
+ * PANNEAU est rendu (`schale-glocke-panel`, rendu seulement `open`).
+ */
+export const GLOCKE_ANKER = Object.freeze(["glocke", "schale-glocke", "schale-glocke-panel"]);
+export const istGlocke = (anker) => GLOCKE_ANKER.includes(String(anker || "").trim());
+export function glockeWert(anker, wert) {
+  return istGlocke(anker) && typeof wert === "string" ? { enthaelt: wert } : wert;
+}
+
+/**
+ * L'ARCHIVE DU VERLAUF (journal du 26.11, onze BLOCKED « verlauf-zeile ») :
+ * l'horloge de la page est avancée au jour joué (uhr.mjs), la fenêtre vive
+ * du Verlauf se borne à jetzt − 14 jours (verlaufTabelle.js:214, LIVE_TAGE),
+ * et une écriture datée par le serveur tombe alors dans l'ARCHIVE, qui ne
+ * se lit qu'au clic « 🗄 Archiv einblenden » (VerlaufView.jsx:488-490, sans
+ * ancre). Le bouton se vise par son libellé dans `verlauf.liste` ; déjà
+ * déplié, il dit « Archiv ausblenden » et on n'y touche pas.
+ */
+export const VERLAUF_ARCHIV = '[data-anker="verlauf.liste"] button:has-text("Archiv einblenden")';
+export async function verlaufArchivOeffnen(page, { timeoutMs = 4000 } = {}) {
+  // Le clic passe par `klicken`, comme tout clic de ce fichier (banc ⑱).
+  const k = await klicken(page, VERLAUF_ARCHIV, { timeoutMs });
+  return k.ok ? { ok: true, grund: "archive du Verlauf dépliée" } : { ok: false, grund: `« Archiv einblenden » non cliqué : ${k.grund || "absent (archive déjà dépliée, ou écran autre)"}` };
+}
+
+/**
+ * REPLIER L'ARCHIVE (troisième relecture adverse) : le dépliage est un
+ * useState de VerlaufView (VerlaufView.jsx:241 `mitArchiv`, bouton :488-490),
+ * et le lecteur suivant du même compte rejoint le Verlauf SANS remount
+ * (navigieren rend « schon ») : l'archive dépliée par un lecteur restait
+ * ouverte au suivant, dont la PREMIÈRE lecture voyait alors les vieilles
+ * lignes et rendait PASS. Chaque lecteur « verlauf-zeile » commence donc ici,
+ * sur la vue sans archive. Rend { ok, geklickt, grund } ; ok:false = la vue
+ * est restée dépliée, et rien ne peut être conclu.
+ */
+export const VERLAUF_ARCHIV_ZU = '[data-anker="verlauf.liste"] button:has-text("Archiv ausblenden")';
+// LE TÉMOIN DU REPLI passe par un LOCALISATEUR (relecture adverse de
+// 435cd262e) : `:has-text` évalué DANS la page lève, la lecture rendait
+// 0 élément, et la vue dépliée passait pour repliée sans clic.
+async function archivOffen(page) {
+  const loc = page.locator(VERLAUF_ARCHIV_ZU);
+  const n = await loc.count();
+  for (let i = 0; i < n; i++) if (await loc.nth(i).isVisible()) return true;
+  return false;
+}
+export async function verlaufArchivSchliessen(page, { timeoutMs = 4000 } = {}) {
+  if (!(await archivOffen(page))) return { ok: true, geklickt: false, grund: "archive du Verlauf repliée" };
+  const k = await klicken(page, VERLAUF_ARCHIV_ZU, { timeoutMs });
+  if (!k.ok) return { ok: false, geklickt: false, grund: `« Archiv ausblenden » non cliqué : ${k.grund || "?"}` };
+  const bis = Date.now() + timeoutMs;
+  for (;;) {
+    if (!(await archivOffen(page))) return { ok: true, geklickt: true, grund: "archive du Verlauf repliée" };
+    if (Date.now() >= bis) return { ok: false, geklickt: true, grund: "« Archiv ausblenden » cliqué, l'archive reste dépliée" };
+    await new Promise((ok) => setTimeout(ok, 100));
+  }
+}
+
 export async function lesenPruefen(page, leser, opts = {}) {
   if (leser && leser.ohne !== undefined) return ohnePruefen(page, leser, opts);
+  if (leser && istGlocke(leser.anker) && typeof leser.wert === "string") leser = { ...leser, wert: glockeWert(leser.anker, leser.wert) };
+  const zeile = statusZeile(leser.anker);
+  const code = zeile ? statusCode(zeile, leser.zustand) : null;
   return wiederholtPruefen(async () => {
-    const r = await ankerLesen(page, leser.anker);
+    const r = await ankerLesen(page, zeile || leser.anker);
     const vis = r.elemente.filter((e) => e.sichtbar);
-    const passend = vis.filter((e) => wertPasst(e, leser.wert) && zustandPasst(e, leser.zustand));
+    const passtZustand = code ? (e) => norm((e.zustand || {}).status) === code : (e) => zustandPasst(e, leser.zustand);
+    const passend = vis.filter((e) => wertPasst(e, leser.wert) && passtZustand(e));
     return {
       ok: passend.length > 0, sel: r.sel, anzahl: r.anzahl, sichtbar: vis.length,
       gelesen: (passend[0] || vis[0] || r.elemente[0] || null),
@@ -472,6 +610,75 @@ async function sichtbaresElement(page, anker, timeoutMs) {
   const n = await loc.count();
   for (let i = 0; i < n; i++) if (await loc.nth(i).isVisible()) return loc.nth(i);
   return null;
+}
+
+/**
+ * LA CONDITION D'UN PAS (`wenn` / `wennNicht`) : l'ancre montre-t-elle un
+ * élément visible ? On attend jusqu'à `timeoutMs` qu'il paraisse, parce qu'un
+ * « absent » lu trop tôt (la semaine encore en chargement) ferait prendre la
+ * mauvaise branche — pour rz-el-schicht, créer un Kasten jumeau. Lecture
+ * seule. Rend true / false.
+ */
+export async function sichtbarDa(page, anker, { timeoutMs = 4000, schrittMs = 250 } = {}) {
+  const sel = ankerSelektor(anker);
+  const bis = Date.now() + timeoutMs;
+  for (;;) {
+    const r = await ankerAuswerten(page, sel).catch(() => ({ anzahl: 0, elemente: [] }));
+    if ((r.elemente || []).some((x) => x.sichtbar)) return true;
+    if (Date.now() >= bis) return false;
+    await new Promise((ok) => setTimeout(ok, schrittMs));
+  }
+}
+
+/**
+ * LA MESURE D'UN PAS `miss` (schritte.mjs), dans la page : le nombre
+ * d'éléments VISIBLES du sélecteur, et, si `attr` est nommé, la plus grande
+ * valeur numérique de cet attribut parmi eux (null si aucun n'en porte).
+ * Autonome : elle part dans la page par son texte.
+ */
+export function messInDerSeite(x, y) {
+  // `locator.evaluateAll(messInDerSeite, { attr })` (éléments trouvés par
+  // Playwright, `:has-text` compris) ou `page.evaluate(messInDerSeite, { sel, attr })` (CSS pur)
+  const a = Array.isArray(x) ? (y || {}) : x;
+  let els = [];
+  if (Array.isArray(x)) els = x.slice();
+  else try { els = Array.from(document.querySelectorAll(a.sel)); } catch (e) { return { anzahl: 0, max: null, fehler: String(e.message || e) }; }
+  const vis = els.filter((el) => el.getClientRects().length > 0);
+  let max = null;
+  if (a.attr) {
+    for (const el of vis) {
+      const v = el.getAttribute(a.attr);
+      const n = v === null || String(v).trim() === "" ? NaN : Number(v);
+      if (Number.isFinite(n) && (max === null || n > max)) max = n;
+    }
+  }
+  return { anzahl: vis.length, max };
+}
+
+/**
+ * Un pas `miss` : mesure (lecture seule), et si `soll` est un nombre, attend
+ * jusqu'à `timeoutMs` que la mesure le vaille. Rend { ok, wert, grund }.
+ * Avec `attr`, une mesure sans aucune valeur lisible est un rouge : rien ne
+ * désigne la ligne qu'on voulait viser.
+ */
+export async function messen(page, anker, { attr = null, soll = null, timeoutMs = 8000 } = {}) {
+  const sel = ankerSelektor(anker);
+  const einmal = async () => {
+    const r = await page.locator(sel).evaluateAll(messInDerSeite, { sel, attr })
+      .catch(() => page.evaluate(messInDerSeite, { sel, attr }))
+      .catch((e) => ({ anzahl: 0, max: null, fehler: String(e.message || e) }));
+    const wert = attr ? r.max : r.anzahl;
+    const ok = r.fehler ? false : wert === null ? false : soll === null ? true : wert === soll;
+    return { ok, wert, fehler: r.fehler || null };
+  };
+  const w = soll === null ? await einmal() : await wiederholtPruefen(einmal, { timeoutMs });
+  const was = attr ? `le plus grand ${attr} visible` : "le nombre d'éléments visibles";
+  return {
+    ok: w.ok, wert: w.wert,
+    grund: w.ok ? "" : w.fehler ? `mesure illisible : ${w.fehler}`
+      : w.wert === null ? `${was} de ${anker} : aucun`
+        : `${was} de ${anker} vaut ${w.wert}, attendu ${soll}`,
+  };
 }
 
 /** Ce que l'action montre avant qu'on la touche : présente, visible, désactivée, son title. */
@@ -561,7 +768,7 @@ export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000, 
       }
     }
     return {
-      aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "",
+      aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || e.getAttribute("aria-description") || e.getAttribute("aria-label") || "",
       hintergrund: e.classList.contains("modal-bg"),
       tag: e.tagName.toLowerCase(), interaktiv, zeiger, kind,
     };
@@ -581,7 +788,20 @@ export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000, 
     if (!k.ok) return { ...k, grund: `${anker} est un conteneur (${z.tag}) et son enfant ${z.kind} ne se clique pas : ${k.grund}` };
     return { ...k, statt: z.kind, grund: `${anker} est un conteneur (${z.tag} sans geste propre ni curseur) : cliqué son enfant ${z.kind}, dont le nom le prolonge` };
   }
-  if (doppelt) await el.dblclick({ timeout: timeoutMs }); else await el.click({ timeout: timeoutMs });
+  // 05.11.2026 — UN CLIC QUI N'ABOUTIT PAS EST UNE MESURE, PAS UNE PANNE DU
+  //  JOUEUR. Le 29.11, un `.modal-bg` resté ouvert recouvrait la loupe
+  //  (`schale-suche-oeffnen`) : le TimeoutError de Playwright remontait hors de
+  //  `voletOeffnen` et arrêtait TOUTE la journée (rc=1, 327 s). Le refus se
+  //  rend ici, avec sa cause (« recouvert par … »), et le geste est jugé.
+  try {
+    if (doppelt) await el.dblclick({ timeout: timeoutMs }); else await el.click({ timeout: timeoutMs });
+  } catch (err) {
+    const msg = String((err && err.message) || err);
+    const deckel = /<([a-z]+)[^>]*class="([^"]*)"[^>]*>[^<]*<\/[a-z]+> intercepts pointer events/.exec(msg);
+    return { ok: false, art: deckel ? "verdeckt" : "zeit",
+      grund: deckel ? `${anker} recouvert par ${deckel[1]}.${deckel[2].split(/\s+/).join(".")} (le clic n'aboutit pas en ${timeoutMs} ms)`
+        : `${anker} : le clic n'aboutit pas en ${timeoutMs} ms (${msg.split("\n")[0].slice(0, 160)})` };
+  }
   const art = doppelt ? "doppelklick" : "klick";
   // Ni balise interactive, ni curseur, ni enfant : on clique quand même,
   // parce que React attache ses gestionnaires hors du DOM et qu'un refus
@@ -778,13 +998,25 @@ export function hausInDerSeite() {
  * (src/lib/sentinelle.js écoute pointerdown et keydown sur document) sans rien
  * toucher de l'app. Rend { ok, grund }.
  */
+/** Le navigateur dit-il que la page est morte ? */
+export const istAbsturz = (err) => /Target crashed|Page crashed|Target page, context or browser has been closed|ERR_INSUFFICIENT_RESOURCES/i.test(String((err && err.message) || err || ""));
+const absturzBefund = (err) => ({ ok: false, ursache: "umgebung", abgestuerzt: true, grund: `la page a planté (${String((err && err.message) || err).slice(0, 120)}) : environnement, le contexte sera rouvert` });
+
 export async function ankommen(page, basisUrl, pfad, { timeoutMs = 90000 } = {}) {
   const url = new URL(pfad || "/", basisUrl).toString();
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: timeoutMs });
+  // UNE PAGE MORTE NE SE SONDE PAS 180 s (journal du 26.11 : « Target
+  // crashed » toutes les 0,5 s jusqu'au bout du délai, sous ERR_INSUFFICIENT_
+  // RESOURCES). Le premier plantage arrête l'arrivée, avec la cause
+  // `umgebung` : c'est la machine, pas l'app ni la recette.
+  try { await page.goto(url, { waitUntil: "domcontentloaded", timeout: timeoutMs }); }
+  catch (err) { if (istAbsturz(err)) return absturzBefund(err); throw err; }
   const r = await wiederholtPruefen(async () => {
-    const h = await page.evaluate(hausInDerSeite);
+    let h;
+    try { h = await page.evaluate(hausInDerSeite); }
+    catch (err) { if (istAbsturz(err)) return { ok: true, abgestuerzt: String(err.message || err) }; throw err; }
     return { ok: h.haus || h.profilwahl || h.formular, ...h };
   }, { timeoutMs, taktMs: 500 });
+  if (r.abgestuerzt) return absturzBefund(r.abgestuerzt);
   if (r.formular) return { ok: false, ursache: "sitzung", grund: "le formulaire de connexion est à l'écran : l'état de session ne porte plus de session vivante" };
   if (!r.ok) return { ok: false, ursache: "schirm", grund: `l'app ne s'est pas posée en ${Math.round(timeoutMs / 1000)} s (chargement : ${r.laedt ? "oui" : "non"})` };
   if (r.profilwahl && !r.haus) {

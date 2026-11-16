@@ -169,7 +169,21 @@ describe("B · priorités, accusés & la cloche", () => {
 // ============================================================
 describe("C · les actions dynamiques (Wortlaut : « proposer une action à faire »)", () => {
   it("C1 · Schicht zugewiesen → Bestätigen (principal) + Ablehnen, sans quitter la cloche", () => {
-    const a = aktionenFuer({ typ: "schicht_zuweisung", prioritaet: "wichtig" });
+    // 14.11.2026 · P3 P49 (couloir RAPPELS) — LE DÉCOR PORTE MAINTENANT SON `ziel`,
+    // ET LES DEUX ASSERTIONS SONT GARDÉES MOT POUR MOT.
+    //
+    // Depuis K11.7, une cloche de Schicht SANS ziel du tout n'offre plus que
+    // « Im Plan öffnen » : elle ne sait pas DE QUELLE Schicht elle parle, et
+    // confirmer une Schicht inconnue n'a pas de sens. Ce décor-ci n'avait aucun
+    // `ziel`, et il décrivait donc un objet que l'app NE PEUT PAS PRODUIRE :
+    //   · le seul producteur, notifications/ereignisse.js#schichtZuweisungNotif
+    //     (l.455-465), écrit TOUJOURS `ziel: { tab: "plan", ...ziel }` ;
+    //   · la graine de démonstration mn01 (notifications/repository.js:153)
+    //     porte elle aussi `ziel: { tab: "plan" }`.
+    // Le décor reçoit donc le `ziel` que le producteur écrit — un ziel PARTIEL,
+    // qui GARDE ses gestes (banc p49-schichtglocke-ohne-ziel.test.js, clause ③).
+    // Rien n'est retiré ici : la frontière de K11.7 reste, et C1 reste C1.
+    const a = aktionenFuer({ typ: "schicht_zuweisung", prioritaet: "wichtig", ziel: { tab: "plan" } });
     expect(a.find((x) => x.kind === "bestaetigen").prim).toBe(true);
     expect(a.some((x) => x.kind === "ablehnen")).toBe(true);
   });

@@ -1,7 +1,7 @@
 // ============================================================
 //  08.10.2026 · CLAUSE 396 — L'ÉCRAN DE L'AUDIT-MAPPE.
 //
-//  ORDRE DE WILFRID (Q6, 07.10) : « il doi avoir tout les outils necessaires
+//  ORDRE DE PROPRIETAIRE (Q6, 07.10) : « il doi avoir tout les outils necessaires
 //  pour preparer un audit de la DB. ( et ence moment cette preparation est
 //  tres mediocre et pas conforfortable) ». Clause 396 : les lots Q5, Q6 et Q7
 //  entrent ensemble ; restaient « l'écran de l'Audit-Mappe et son magasin, et
@@ -24,14 +24,14 @@
 //  Projekte passent par leur magasin ; tant qu'une requête n'a pas répondu,
 //  l'écran dit « Wird geladen … », et si elle échoue, « nicht gelesen ».
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import { isoDay, berlinZeit } from "../../../lib/dates.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { MAPPE_PDF_SCHALTER, mappePdfHerunterladen } from "../mappePdf.js";   // T35 : la Mappe en PDF, AUS par défaut
 import { FUNKTION_SCHEIN } from "../../../lib/planungsAssistent.js";
 import { SICHERUNGSPLAN_FORMEN } from "../../../lib/gleissicherung.js";
 import {
@@ -40,7 +40,7 @@ import {
 import {
   auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH,
 } from "../../../data/repositories/auditMappe.js";
-import { projekteRepository } from "../../projekte/repository.js";
+import { mappePaketHerunterladen } from "../mappePaket.js";   /* P80/G21 : le paquet AUS der Mappe */ import AuditParcours from "./AuditParcours.jsx"; import { auditParcoursAn } from "../parcours.js";   /* P82 : le parcours guide, sous audit:parcours_gefuehrt */ import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
 
 const STAND_WORT = {
   [MAILLON_STAND.DA]: "vorhanden",
@@ -83,10 +83,10 @@ function neuerStartwert() {
 }
 
 /** Une pastille d'état. Celle d'un inconnu ne ressemble pas à celle d'un manque. */
-function Stand({ stand, anker }) {
+function Stand({ stand, anker, kurz = null }) {
   return (
     <span className={`amp-stand amp-stand-${stand}`} data-anker={anker} data-stand={stand}>
-      {tt(STAND_WORT[stand] || "nicht gemessen")}
+      {tt(kurz || STAND_WORT[stand] || "nicht gemessen")}
     </span>
   );
 }
@@ -121,25 +121,25 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
   const [sp, setSp] = useState(() => ausEintrag(eintrag).sp);
   const [posten, setPosten] = useState(() => ausEintrag(eintrag).posten);
   // « Touche » : pose par le premier geste de l auditeur, leve par l envoi.
-  const [beruehrt, setBeruehrt] = useState(false);
+  const [beruehrt, setBeruehrt] = useState(false); const aend = useRef(0); const beruehren = () => { aend.current += 1; setBeruehrt(true); };   // REV-AUDIT 4 : chaque geste compte — une frappe PENDANT l'envoi ne se jette pas
   //  LE RECALAGE SE FAIT AU RENDU, pas dans un effet : c est la forme que React
   //  recommande pour « reprendre une valeur quand la propriete change » (et la
   //  regle `react-hooks/set-state-in-effect` de la maison refuse l autre).
   const basis = JSON.stringify(eintrag || null);
-  const [gesehen, setGesehen] = useState(basis);
+  const [gesehen, setGesehen] = useState(basis); const [geladen, setGeladen] = useState(basis); const [speichert, setSpeichert] = useState(false);   // REV-AUDIT 1 (11.11.2026) : `geladen` = le stand du magasin que la saisie a repris en dernier
   if (basis !== gesehen) {
-    setGesehen(basis);
+    setGesehen(basis); if (geladen === null) setGeladen(basis);   // REV-AUDIT 4 : après son propre envoi réussi, la saisie tardive garde sa main, le stand relu devient la référence
     if (!beruehrt) {
       const f = ausEintrag(eintrag);
-      setSp(f.sp); setPosten(f.posten);
+      setSp(f.sp); setPosten(f.posten); setGeladen(basis);
     }
   }
   const setzePosten = (i, feld, wert) => {
-    setBeruehrt(true);
+    beruehren();
     setPosten((l) => l.map((p, j) => (j === i ? { ...p, [feld]: wert } : p)));
   };
   const urteil = (i) => (detail && detail.posten ? detail.posten.find((p) => p.id === (posten[i] && posten[i].id)) : null);
-  const spd = detail && detail.sicherungsplan;
+  const spd = detail && detail.sicherungsplan; const uebernehmen = () => { const f = ausEintrag(eintrag); setSp(f.sp); setPosten(f.posten); setGeladen(basis); setBeruehrt(false); }; const fremd = beruehrt && !speichert && basis !== geladen ? [eintrag && eintrag.sicherungsplan && eintrag.sicherungsplan.vorhanden, ...((eintrag && Array.isArray(eintrag.posten)) ? eintrag.posten.map((p) => clean(p && p.name)) : [])].filter(Boolean).join(", ") || "—" : null;   // REV-AUDIT 1 : un stand enregistré ENTRE-TEMPS par un autre se DIT — jamais écrasé en silence par le second « Speichern » (n°428)
 
   return (
     <div className="amp-gleis" data-anker="auditmappe.gleis">
@@ -149,7 +149,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
           <span>{tt("Sicherungsplan")} · {tt("Gefordert")}</span>
           <JosanWahl className="amp-inp" value={sp.erwartet} disabled={!darf}
             data-anker="auditmappe.gleis.erwartet"
-            onChange={(e) => { setBeruehrt(true); setSp({ ...sp, erwartet: e.target.value }); }}>
+            onChange={(e) => { beruehren(); setSp({ ...sp, erwartet: e.target.value }); }}>
             <option value="">{tt("nicht gemessen")}</option>
             {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
           </JosanWahl>
@@ -158,7 +158,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
           <span>{tt("Sicherungsplan")} · {tt("Vorhanden")}</span>
           <JosanWahl className="amp-inp" value={sp.vorhanden} disabled={!darf}
             data-anker="auditmappe.gleis.vorhanden"
-            onChange={(e) => { setBeruehrt(true); setSp({ ...sp, vorhanden: e.target.value }); }}>
+            onChange={(e) => { beruehren(); setSp({ ...sp, vorhanden: e.target.value }); }}>
             <option value="">{tt("fehlt")}</option>
             {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
           </JosanWahl>
@@ -168,7 +168,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
         ? <p className="amp-warn" data-anker="auditmappe.gleis.falscheform">
           {tt("Vorhanden")}: {spd.vorhanden} · {tt("Gefordert")}: {spd.erwartet}
         </p>
-        : null}
+        : null}{fremd !== null ? <p className="amp-warn" role="status" data-anker="auditmappe.gleis.fremd">{tt("Inzwischen anders gespeichert")}: {fremd}{" "}<button type="button" className="amp-btn" data-anker="auditmappe.gleis.uebernehmen" onClick={uebernehmen}>{tt("Gespeicherten Stand übernehmen")}</button></p> : null}
 
       <ul className="amp-posten" data-anker="auditmappe.gleis.posten">
         {posten.map((p, i) => {
@@ -205,7 +205,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
                 </span>
                 : null}
               {darf
-                ? <button type="button" className="amp-btn" onClick={() => { setBeruehrt(true); setPosten((l) => l.filter((_, j) => j !== i)); }}>
+                ? <button type="button" className="amp-btn" onClick={() => { beruehren(); setPosten((l) => l.filter((_, j) => j !== i)); }}>
                   {tt("Entfernen")}
                 </button>
                 : null}
@@ -216,12 +216,12 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
       {darf
         ? <div className="amp-gesten">
           <button type="button" className="amp-btn" data-anker="auditmappe.gleis.hinzufuegen"
-            onClick={() => { setBeruehrt(true); setPosten((l) => [...l, { id: `p${Date.now().toString(36)}`, name: "", funktion: "", fortbildung: "", nachweisArt: "" }]); }}>
+            onClick={() => { beruehren(); setPosten((l) => [...l, { id: `p${Date.now().toString(36)}`, name: "", funktion: "", fortbildung: "", nachweisArt: "" }]); }}>
             {tt("Person hinzufügen")}
           </button>
           <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.gleis.speichern"
-            disabled={busy}
-            onClick={() => { setBeruehrt(false); onSpeichern({ sicherungsplan: sp, posten }); }}>
+            disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined}
+            onClick={async () => { setSpeichert(true); const vor = aend.current; const r = await onSpeichern({ sicherungsplan: sp, posten }); setSpeichert(false); if (r && !r.refus) { if (aend.current === vor) setBeruehrt(false); else setGeladen(null); setGesehen(""); } }}>   {/* 11.11.2026 · MOD-AUDIT 6 : « touché » ne tombe qu'APRÈS un enregistrement réussi (un refus ne jette plus la saisie) ; puis le formulaire reprend le magasin */}
             {tt("Speichern")}
           </button>
         </div>
@@ -230,11 +230,11 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
   );
 }
 
-export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu = null }) {
+function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null, anfangsId = "" }) {   // P82 (M2) : l'ecran d'hier ; la porte `AuditMappe` est en fin de fichier
   const qc = useQueryClient();
   const mappenQ = useQuery({ queryKey: AUDIT_MAPPE_QK, queryFn: () => MAGASIN.liste() });
-  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
-  const [gewaehlt, setGewaehlt] = useState("");
+  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() }); const quellenQ = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden }); const quellen = quellenQ.data || null;   // R3.4 Q2/Q3 : le plan et ses magasins (LN, Durchführung, Kontrolle, NK), lecture seule
+  const [gewaehlt, setGewaehlt] = useState(anfangsId);
   const [titel, setTitel] = useState("");
   const [form, setForm] = useState({ von: "", bis: "", kunde: "", stichprobe: "", graine: "" });
   // `null` : rien n'a encore été choisi, et le premier chantier s'ouvre ;
@@ -242,7 +242,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
   const [offen, setOffen] = useState(null);
   const [busy, setBusy] = useState(false);
   const [meldung, setMeldung] = useState("");
-  const [rueckzugGrund, setRueckzugGrund] = useState("");
+  const [rueckzugGrund, setRueckzugGrund] = useState(""); const [paketLauf, setPaketLauf] = useState(false); const [paketStand, setPaketStand] = useState(null);   // P80/G21
 
   const darf = darfSchreiben(AUDIT_MAPPE_BEREICH, drole, schreibRechte);
   const grund = darf ? "" : `${tt("Dein Profil darf in diesem Bereich nicht schreiben")}: ${tt(SCHREIB_BEREICHE[AUDIT_MAPPE_BEREICH].label)}`;
@@ -252,7 +252,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
   // Une Mappe RETIRÉE se lit et ne s'écrit plus, jusqu'à son rétablissement.
   const darfHier = darf && !!mappe && !mappe.zurueckgezogen;
   const projekte = projekteQ.isError ? null : (Array.isArray(projekteQ.data) ? projekteQ.data : undefined);
-  const baustellen = useMemo(() => (projekte === undefined ? undefined : baustellenAusProjekten(projekte)), [projekte]);
+  const baustellen = useMemo(() => (projekte === undefined ? undefined : mappeBaustellen(baustellenAusProjekten(projekte), quellen ? baustellenAusWochen(quellen.weeks) : null)), [projekte, quellen]);   // R3.4 Q2 : projets ET Wochenplan, sans doublon
   const kunden = useMemo(() => [...new Set((baustellen || []).map((b) => b.kunde).filter(Boolean))].sort(), [baustellen]);
 
   // LE JOUR DU CONTRÔLE : la fin de la période de la Mappe, sinon aujourd'hui.
@@ -260,18 +260,23 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
 
   const ketten = useMemo(() => {
     if (!mappe) return [];
-    const bekannte = new Set((baustellen || []).map((b) => b.aNummer));
-    return mappe.baustellen.map((b) => {
+    const bekannte = new Set((baustellen || []).filter((b) => b.quelle !== "wochenplan").map((b) => b.aNummer));
+    // R34 · Q2′ : une Mappe déjà enregistrée qui porte le chantier deux fois
+    // (projet + plan sans ANR) le montre une fois, mesuré sur les deux clés.
+    return mappeZusammenfuehren(mappe.baustellen, baustellen).map((b) => {
       const gleis = gleisBefunde(mappe.gleis[b.aNummer], stichtag);
-      const gemessen = { ...gleis.befunde };
+      const woche = quellen ? wochenBefunde({ aNummer: b.aNummer, planSchluessel: b.planSchluessel || [], stichtag, ...quellen }) : {}; const gemessen = { ...woche, ...gleis.befunde };   // R3.4 Q3 : LN, Besetzung, Kontrolle, Abweichungen mesurés
       // L'Auftrag est mesuré quand les projets sont lus et portent l'A-Nummer.
       if (Array.isArray(baustellen) && bekannte.has(b.aNummer)) gemessen.auftrag = MAILLON_STAND.DA;
-      const kette = ketteFuer(b, befundeZusammenfuehren(gemessen, mappe.hand[b.aNummer]));
-      return { ...kette, gleis: gleis.detail };
+      const kette = ketteFuer(b, mitMessHinweisen(befundeZusammenfuehren(gemessen, mappe.hand[b.aNummer]), woche));
+      // R34 · Q3′ : le mot MESURÉ d'un maillon (« Wirksamkeit nicht geprüft »)
+      // remplace le « fehlt » nu — seulement là où la mesure a tranché.
+      const glieder = (kette.glieder || []).map((g) => (g.herkunft === "gemessen" && woche[`${g.code}_kurz`] ? { ...g, kurz: woche[`${g.code}_kurz`] } : g));
+      return { ...kette, glieder, gleis: gleis.detail };
     });
-  }, [mappe, baustellen, stichtag]);
+  }, [mappe, baustellen, stichtag, quellen]);
   const lueckenListe = useMemo(() => luecken(ketten), [ketten]);
-  const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]);
+  const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]); const paketAusMappe = async () => { if (paketLauf || !mappe) return; setPaketLauf(true); setPaketStand(null); try { setPaketStand(await mappePaketHerunterladen({ mappe, ketten, baustellen: mappeZusammenfuehren(mappe.baustellen, baustellen), weeks: quellen && Array.isArray(quellen.weeks) ? quellen.weeks : [], stichtag, drole: drole || null })); } finally { setPaketLauf(false); } };   // P80/G21 (Audit 24 #2) : la Mappe remet Umfang et Lücken a la MEME porte que le Datencenter et l'Akte (mappePaket.js) ; lecture et telechargement seuls
 
   const tun = async (fn) => {
     setBusy(true);
@@ -279,7 +284,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
     try {
       const r = await fn();
       if (r && r.refus) setMeldung(tt(r.refus.text));
-      await qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK });
+      qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] }).catch(() => {}); await qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK });   // R3.4 Q3 : les maillons relus — REV-AUDIT 3 (11.11.2026) : sans les ATTENDRE (tout le plan + six magasins, des secondes de `busy` pour un geste qui n'en change aucun)
       return r;
     } catch (e) {
       setMeldung(tt("Nicht gespeichert") + ": " + String((e && e.message) || e));
@@ -291,7 +296,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
     const r = await tun(() => MAGASIN.anlegen({ titel }));
     if (r && r.mappe) { setGewaehlt(r.mappe.id); setTitel(""); }
   };
-  const umfangZiehen = () => tun(() => MAGASIN.umfangSetzen({
+  const verkehrt = !!(form.von && form.bis && form.von > form.bis); const umfangZiehen = () => verkehrt ? null : tun(() => MAGASIN.umfangSetzen({
     id: mappe.id, basis: mappe.version, baustellen: baustellen || [],
     auswahl: {
       zeitraum: form.von || form.bis ? { von: form.von || null, bis: form.bis || null } : null,
@@ -346,7 +351,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
         ? <div className="amp-anlegen" data-anker="auditmappe.anlegen">
           <input className="amp-inp" value={titel} placeholder={tt("Titel")} aria-label={tt("Titel")}
             onChange={(e) => setTitel(e.target.value)} />
-          <button type="button" className="amp-btn" disabled={busy || !clean(titel)} onClick={anlegen}>
+          <button type="button" className="amp-btn" disabled={busy || !clean(titel)} onClick={anlegen} title={busy ? tt("Wird gespeichert …") : !clean(titel) ? tt("Zuerst einen Titel eingeben") : undefined}>
             {tt("Neue Audit-Mappe")}
           </button>
         </div>
@@ -356,7 +361,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
         ? <div className="amp-warn" data-anker="auditmappe.zurueckgezogen">
           {tt("Zurückgezogen")}: {mappe.zurueckgezogen.grund}
           {darf
-            ? <button type="button" className="amp-btn" data-anker="auditmappe.wiederherstellen" disabled={busy}
+            ? <button type="button" className="amp-btn" data-anker="auditmappe.wiederherstellen" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined}
               onClick={() => tun(() => MAGASIN.wiederherstellen({ id: mappe.id, basis: mappe.version }))}>
               {tt("Wiederherstellen")}
             </button>
@@ -369,7 +374,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
           <div className="amp-anlegen">
             <input className="amp-inp" value={rueckzugGrund} placeholder={tt("Grund")} aria-label={tt("Grund")}
               onChange={(e) => setRueckzugGrund(e.target.value)} />
-            <button type="button" className="amp-btn" disabled={busy || !clean(rueckzugGrund)}
+            <button type="button" className="amp-btn" disabled={busy || !clean(rueckzugGrund)} title={busy ? tt("Wird gespeichert …") : !clean(rueckzugGrund) ? tt("Zurückziehen braucht einen Grund") : undefined}
               onClick={async () => {
                 const r = await tun(() => MAGASIN.zurueckziehen({ id: mappe.id, basis: mappe.version, grund: rueckzugGrund }));
                 if (r && !r.refus) setRueckzugGrund("");
@@ -422,8 +427,8 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                   </span>
                 </label>
                 <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.ziehen"
-                  disabled={busy || baustellen === undefined} onClick={umfangZiehen}
-                  title={busy || baustellen === undefined ? tt("Wird geladen …") : ""}>
+                  disabled={busy || baustellen === undefined || verkehrt} onClick={umfangZiehen}   // REV-AUDIT 2 : Von après Bis écartait tous les chantiers datés — un Umfang vide, enregistré sans un mot
+                  title={busy || baustellen === undefined ? tt("Wird geladen …") : verkehrt ? tt("Von liegt nach Bis") : ""}>
                   {tt("Umfang festlegen")}
                 </button>
               </div>
@@ -433,14 +438,19 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
           <section className="amp-teil" data-anker="auditmappe.kette">
             <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">2</span>{tt("Nachweiskette")}</h4>
             {!ketten.length ? <p className="amp-leer">{tt("Noch kein Umfang festgelegt.")}</p> : null}
-            <ul className="amp-baustellen">
+            {/* R3.3 : la liste porte la MAPPE comme clef. Sans elle, changer
+                de mappe gardait le formulaire Gleissicherung d une A-Nummer
+                commune avec sa saisie non enregistree, et « Speichern » la
+                posait dans l AUTRE mappe. Une nouvelle version de la meme
+                mappe ne remonte rien (S093-1). */}
+            <ul className="amp-baustellen" key={mappe.id}>
               {ketten.map((k) => {
                 const auf = (offen === null ? ketten[0] && ketten[0].aNummer : offen) === k.aNummer;
                 return (
                   <li key={k.aNummer} className="amp-bs" data-anker="auditmappe.baustelle" data-anummer={k.aNummer}>
                     <button type="button" className="amp-bs-kopf" aria-expanded={auf}
                       data-anker="auditmappe.baustelle.oeffnen" onClick={() => setOffen(auf ? "" : k.aNummer)}>
-                      <b className="amp-bs-t">{k.aNummer}{k.baustelle ? " · " + k.baustelle : ""}</b>
+                      <b className="amp-bs-t">{k.aNummer}{k.baustelle && k.baustelle !== k.aNummer ? " · " + k.baustelle : ""}</b>
                       <span className="amp-summe">
                         <span className="amp-z amp-z-da">{k.da}</span>
                         <span className="amp-z amp-z-fehlt">{k.fehlt}</span>
@@ -453,7 +463,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                           {k.glieder.map((g) => (
                             <li key={g.code} className="amp-glied" data-anker="auditmappe.glied" data-glied={g.code}>
                               <span className="amp-glied-t">{tt(g.wort)}</span>
-                              <Stand stand={g.stand} anker="auditmappe.glied.stand" />
+                              <Stand stand={g.stand} kurz={g.kurz} anker="auditmappe.glied.stand" />
                               {g.herkunft
                                 ? <span className="amp-herkunft">{tt(g.herkunft === "hand" ? "von Hand" : "gemessen")}</span>
                                 : null}
@@ -507,7 +517,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                 <span className="amp-z amp-z-stumm">{pakete.summe.ungemessen}</span><span>{tt("nicht gemessen")}</span>
               </div>
               : null}
-            <p className="amp-satz">{tt("Das Nachweis-Paket entsteht im Datencenter. Die Mappe übergibt ihren Umfang und ihre Lücken, ohne einen Teil davon zu verschweigen.")}</p>
+            <p className="amp-satz">{tt("Das Nachweis-Paket aus dieser Mappe trägt ihren Umfang (die Kästen ihrer Baustellen im Zeitraum) und jedes Glied als Prüfpunkt: Lücken und nicht Gemessenes stehen im Manifest, nichts wird verschwiegen.")}</p><button type="button" className="amp-btn" data-anker="auditmappe.paket.vorbereiten" onClick={paketAusMappe} disabled={paketLauf || !ketten.length} title={!ketten.length ? tt("Noch kein Umfang festgelegt.") : tt("JSON-Manifest mit Prüfsummen und PDF-Fassung herunterladen")}>{paketLauf ? tt("Wird vorbereitet …") : tt("Nachweis-Paket aus dieser Mappe")}</button>{paketStand ? <p className="amp-satz" role="status" data-anker="auditmappe.paket.stand">{paketStand.kaesten != null ? `${tt("Nachweis-Paket vorbereitet")}: ${paketStand.kaesten} ${tt("Kästen")} · ${tt("Lücken")}: ${paketStand.luecken} · ${paketStand.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}` : null}{paketStand.fehler ? <span className="amp-warn"> {tt(paketStand.fehler)}</span> : null}</p> : null}{schalterAn(MAPPE_PDF_SCHALTER) ? <button type="button" className="amp-btn" data-anker="auditmappe.pdf" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined} onClick={() => mappePdfHerunterladen({ mappe, ketten, lueckenListe, pakete, stichtag }).catch((e) => setMeldung(tt("PDF nicht erstellt") + ": " + String((e && e.message) || e)))}> {tt("Als PDF")}</button> : null}
             {onGehZu
               ? <button type="button" className="amp-btn" data-anker="auditmappe.paket.datencenter"
                 onClick={() => onGehZu("datencenter")}>{tt("Zum Datencenter")}</button>
@@ -525,7 +535,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                           l historique de la mappe ne lisait pas l heure a
                           laquelle le geste a eu lieu. `berlinZeit` est la porte
                           de la maison pour cela, et elle nomme Europe/Berlin. */}
-                      {tt("Version")} {v.version} · {v.am ? berlinZeit(v.am) : "—"}{v.von ? " · " + v.von : ""}
+                      {tt("Version")} {v.version} · {v.am ? berlinZeit(v.am) : "—"}{v.von ? " · " + (/@/.test(String(v.von)) ? tt("Konto") : v.von) : ""}{/* REV-AUDIT 6 : une adresse e-mail n'est pas un nom (AUD-D15-004) */}
                     </li>
                   ))}
                 </ol>
@@ -535,4 +545,18 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
         </>}
     </div>
   );
+}
+
+// ------------------------------------------------------------
+//  14.11.2026 · P82 (M2) — LA PORTE DU PARCOURS GUIDE, en fin de fichier : les
+//  lignes au-dessus sont citees par numero, aucune ne bouge. Interrupteur
+//  `audit:parcours_gefuehrt` (carte `read_from`, valeur "ein") : EIN, l'ecran
+//  s'ouvre sur l'assistant en six pas (AuditParcours.jsx), qui garde l'ecran
+//  d'hier sous « Ausfuehrliche Ansicht ». AUS (par defaut) : l'ecran d'hier,
+//  avec les memes proprietes. `parcours` ne sert qu'aux bancs et a la scene
+//  locale, qui n'ont pas de carte.
+// ------------------------------------------------------------
+export default function AuditMappe({ parcours = null, ...props }) {
+  const an = parcours === null ? auditParcoursAn() : !!parcours;
+  return an ? <AuditParcours {...props} Klassisch={AuditMappeKlassisch} /> : <AuditMappeKlassisch {...props} />;
 }

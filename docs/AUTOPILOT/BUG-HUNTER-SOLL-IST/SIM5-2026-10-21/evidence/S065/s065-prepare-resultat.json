@@ -1,0 +1,133 @@
+{
+  "dry_run": true,
+  "build_attendu": "index-6_SYAMZ3.js",
+  "trajet_vise": {
+    "date": "2026-11-03",
+    "baustelle": "Musterstadt B - imprévus",
+    "fahrerNom": "Cem Muster",
+    "fahrzeugTexte": "SIM5-VB",
+    "mitfahrerNom": "Daria Muster",
+    "plaetze": "3",
+    "abfahrtZeit": "07:00"
+  },
+  "build_servi": "index-6_SYAMZ3.js",
+  "date_input_present": 1,
+  "date_affichee": "2026-11-03",
+  "baustelle_datalist_contient_cible": true,
+  "carte_neue_fahrt_presente": 1,
+  "fahrer_choix": {
+    "trouve": true,
+    "option_presente": true,
+    "gesperre": false
+  },
+  "fahrzeug_choix": {
+    "trouve": true,
+    "option_presente": true,
+    "gesperre": false
+  },
+  "formulaire_rempli": true,
+  "ecritures": [
+    {
+      "horodatage": "2026-10-23T04:06:19.751Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.239Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.259Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.259Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.379Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.396Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.397Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.397Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.652Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.654Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:20.672Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:22.403Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:22.552Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:22.598Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:22.762Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:23.290Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T04:06:23.882Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

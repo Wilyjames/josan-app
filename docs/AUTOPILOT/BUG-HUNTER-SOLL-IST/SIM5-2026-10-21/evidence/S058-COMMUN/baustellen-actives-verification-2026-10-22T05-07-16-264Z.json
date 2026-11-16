@@ -1,0 +1,10 @@
+{
+  "quand": "2026-10-22T05:07:16.264Z",
+  "konto": "p-rolle-unterkunft",
+  "staging": true,
+  "build_servi": "index-DDW1eYaE.js",
+  "datalist_options": [],
+  "bedarf_table_baustelle_col": [],
+  "contient_SIM_A_B_C": false,
+  "verdict": "AUCUNE Baustelle active (datalist et table BEDARF JE BAUSTELLE tous deux vides) : aktiveBaustellenNamen(data.weeks) ne derive d'aucun plan reel pour A/B/C — chapitre 6 (step 27, « Nous construisons A B et C dans le planning ») n'a pas encore ete joue a l'ecran. Verifie par lecture directe App.jsx:6061 (baustellen={aktiveBaustellenNamen(data.weeks)})."
+}

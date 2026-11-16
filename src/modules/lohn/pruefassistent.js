@@ -6,8 +6,8 @@
 //  ne montre QUE ceux-là. Chaque trouvaille porte le nom du Mitarbeiter
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
-import { clean, euro, gleicherName } from "../../lib/format.js";
-import { isoDay } from "../../lib/dates.js";
+import { clean, euro, gleicherName } from "../../lib/format.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
+import { isoDay, berlinTag } from "../../lib/dates.js"; import { vertragMitVolumen } from "../../lib/vertrag.js"; import { schalterAn as paSchalterAn } from "../../data/backendFlag.js"; export const PRUEF_VERTRAG_VOLUMEN_SCHALTER = "lohn:pruef_vertrag_volumen"; const paSchalter = (k) => { try { return paSchalterAn(k) === true; } catch { return false; } };   /* Z2 (c-lohn1, 11.11) : AUS */
 // BEFUND LNS-006 : « quelle catégorie de temps est une ABSENCE » se lit au
 // catalogue (lib/funktionen.js), jamais par une liste de libellés recopiée ici.
 import { zeitKategorie } from "../../lib/funktionen.js";
@@ -17,7 +17,7 @@ import { zeitKategorie } from "../../lib/funktionen.js";
 import { vorschussRest } from "../antraege/timeline.js";
 
 const norm = (s) => clean(s).toLowerCase();
-const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const R2 = (x) => Math.round((+x || 0) * 100) / 100; const R2d = (x) => String(R2(x)).replace(".", ",");   // Z3 (c-lohn1, 11.11) : heures affichées à la virgule allemande
 
 // Même lecture rétrocompatible que antraege/repository.js#abzuegeVon : un
 // ancien Vorschuss soldé ne porte pas encore de tableau `abzuege`, et sans
@@ -106,7 +106,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       // journées décalées. Trouvé parce que la règle ⓪ ne signalait que la
       // Schicht du mardi et pas celles du lundi.
       datum: e.date ? isoDay(new Date(e.date)) : "",
-      baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin),
+      baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin), von: (e.L && e.L.von) || e.von || "", bis: (e.L && e.L.bis) || e.bis || "",   // R3.3 : la plage, pour distinguer une Schicht coupée d une double saisie (③)
       // ce qui n'est pas SU reste undefined : une absence de constat ne
       // vaut pas un constat négatif (sinon tout le monde serait suspect).
       bestaetigt: statusMap ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,
@@ -155,8 +155,8 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       .map((t) => String(t.datum)))].sort();
     return {
       maId: r.maId, name: r.name,
-      stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum,
-      vertragStunden: ma.vertragStunden || 0,
+      stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum, katStunden: Math.round((+r.katStunden || 0) * 100) / 100,   // 27.10.2026 : les heures d'absence PAYÉES voyagent avec le brut qu'elles font
+      vertragStunden: ma.vertragStunden || (paSchalter(PRUEF_VERTRAG_VOLUMEN_SCHALTER) ? (vertragMitVolumen(ma, sd) || {}).stunden : 0) || 0,   // Z2 (c-lohn1, 11.11) : ⑨ était morte (`ma.vertragStunden` jamais écrit)
       // « L'avance à moitié coupée revient ENTIÈRE à l'écran d'avant-clôture »
       // (02.09.2026, agents). Le reduce lisait `v.betrag` — le montant ACCORDÉ,
       // jamais ce qui reste à prendre. Or §7 (antraege/repository.js) garde
@@ -173,6 +173,14 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       abwesend: abwesendTage.length > 0,
       abwesendTage,
       schichten,
+      // 04.11.2026 · AUD-D16-G5-015 : une absence du mois que la grille ne paie
+      // PAS (katJe.bezahlt === false) chez un homme SANS Vertragsart. Mesuré au
+      // staging : « 🤒 1 KRANK · 0,00 € », sans un mot. Le montant ne change pas
+      // (vertrag.js#absenzBezahlt : sans contrat, Krank n'est pas payé — Wortlaut
+      // 64) ; ce qui manque, c'est de DIRE que la fiche n'a pas de contrat.
+      vertragFehlt: !String(ma.vertrag || "").trim(),
+      unbezahlteAbwesenheit: Object.values(r.katJe || {}).filter((k) => k && k.bezahlt === false && +k.stunden > 0)
+        .map((k) => k.kuerzel || ""),
     };
   });
 }
@@ -248,6 +256,28 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     //    empêche seulement de CLORE un mois dont des heures n'ont été
     //    constatées par personne. Fail-safe : au pire elle retient une
     //    clôture d'un jour, jamais elle ne paie de travers.
+    // 06.11.2026 · AUDIT m5 (C6) — « 07:00–07:00 » VAUT ZÉRO (lib/lohn.js#netMinutes, ArbZG, audit 25.07), ET
+    //    LE ZÉRO DOIT SE VOIR. La Schicht n'est pas payée (aucune garde de 24 h n'est légale) ; elle retient la
+    //    clôture tant que quelqu'un n'a pas corrigé l'heure ou constaté l'erreur — jamais un euro deviné.
+    const nullSchicht = schichten.filter((s) => s && s.von && s.bis && String(s.von).trim() === String(s.bis).trim());
+    if (nullSchicht.length)
+      add(z, "schicht_beginn_gleich_ende", "hoch",
+        `${nullSchicht.length} Schicht(en) mit Beginn = Ende (z. B. 07:00–07:00) zählen 0 h — Uhrzeit prüfen`,
+        planZiel(nullSchicht[0]));
+    // 07.11.2026 · lohn-mineurs S3 (C.rel-lohn) — DEUX SCHICHTEN QUI SE CHEVAUCHENT le même jour (06–12 + 10–16) : un
+    //    homme ne travaille pas deux fois la même heure. La paie compte les deux saisies (heures, ÜZ du jour) comme elles
+    //    sont écrites ; l'erreur de saisie se CORRIGE, elle ne se devine pas : elle retient la clôture.
+    const _min = (hm) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hm || "").trim()); return m ? +m[1] * 60 + +m[2] : null; };
+    const spannen = new Map();
+    for (const s of schichten) { const t = String((s && s.datum) || "").slice(0, 10), a = _min(s && s.von), b0 = _min(s && s.bis);
+      if (!t || a == null || b0 == null || a === b0) continue; const b = b0 <= a ? b0 + 1440 : b0;
+      spannen.set(t, [...(spannen.get(t) || []), { a, b, s }]); }
+    const ueberschnitten = [];
+    for (const [t, l] of spannen) { const o = [...l].sort((x, y) => x.a - y.a); for (let i = 1; i < o.length; i++) if (o[i].a < o[i - 1].b && !(o[i].a === o[i - 1].a && o[i].b === o[i - 1].b)) { ueberschnitten.push({ t, s: o[i].s }); break; } }
+    if (ueberschnitten.length && lohnMineurAn(LOHN_MINEURS.PRUEF_MINEURS))   // D1 (13.11) : sous lohn:pruefassistent_mineurs
+      add(z, "schichten_ueberschneiden", "hoch",
+        `${ueberschnitten.map((x) => x.t).join(", ")}: Schichten überschneiden sich — dieselbe Stunde zweimal erfasst?`,
+        planZiel(ueberschnitten[0].s));
     const ohneDurch = schichten.filter((s) => s && +s.stunden > 0 && s.durchgefuehrt === false);
     if (ohneDurch.length)
       add(z, "stunden_ohne_durchfuehrung", "hoch",
@@ -279,10 +309,10 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       if (!t) continue;
       if (!tagSchicht.has(t)) tagSchicht.set(t, s);
       jeTag.set(t, R2((jeTag.get(t) || 0) + (+s.stunden || 0)));
-      const sig = `${t}|${norm(s.baustelle)}|${R2(s.stunden)}`;
+      const sig = `${t}|${norm(s.baustelle)}|${R2(s.stunden)}|${(s && s.von) || ""}|${(s && s.bis) || ""}`;   // R3.3 : une Schicht COUPÉE (06-10, 14-18, même chantier) a deux plages — seule la même plage répétée est une double saisie
       gesehen.set(sig, (gesehen.get(sig) || 0) + 1);
       if (gesehen.get(sig) === 2) {
-        doppelteSaetze.push(`${t} (${R2(s.stunden)} h)`);
+        doppelteSaetze.push(`${t} (${R2d(s.stunden)} h)`);
         if (!doppelteSchicht) doppelteSchicht = s;
       }
     }
@@ -293,7 +323,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     const zuLang = [...jeTag.entries()].filter(([, h]) => h > R.stundenTagMax);
     if (zuLang.length)
       add(z, "stunden_tag_hoch", "hoch",
-        zuLang.map(([t, h]) => `${t}: ${R2(h)} h`).join(", ")
+        zuLang.map(([t, h]) => `${t}: ${R2d(h)} h`).join(", ")
         + ` — mehr als ${R.stundenTagMax} h an einem Tag`,
         planZiel(tagSchicht.get(zuLang[0][0])));
 
@@ -323,7 +353,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     if (z.azkSaldo != null && z.azkErwartet != null
       && Math.abs(+z.azkSaldo - +z.azkErwartet) > R.azkAbweichung)
       add(z, "azk_abweichung", "mittel",
-        `AZK ${R2(z.azkSaldo)} h statt ${R2(z.azkErwartet)} h`,
+        `AZK ${R2d(z.azkSaldo)} h statt ${R2d(z.azkErwartet)} h`,
         // La chaîne AZK (Vormonat · Aufbau · Abbau · NEU) ne s'affiche qu'au
         // Nachweis : c'est là qu'on voit d'où vient l'écart.
         { lohnSeg: "nachweis", name: clean(z.name) });
@@ -342,10 +372,18 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
         // fait que constater qu'elle n'est pas arrivée.
         { view: "fuel" });
 
+    // AUD-D16-G5-015 (04.11.2026) — Vertragsart fehlt : Krank/UP restent
+    // impayés par la grille, et l'écran ne le disait pas. « mittel » : se lit,
+    // ne bloque pas la clôture (aucun euro n'est faux selon la règle en vigueur).
+    if (z.vertragFehlt && (z.unbezahlteAbwesenheit || []).length)
+      add(z, "vertrag_fehlt", "mittel",
+        `Vertragsart fehlt — ${[...new Set(z.unbezahlteAbwesenheit)].join(", ")} unbezahlt (kein Vertrag hinterlegt)`,
+        { view: "loehne", name: clean(z.name), grund: "vertrag" });   // la Vertragsart se règle aux Stundenlöhne (Bloc 12), comme ⑨
+
     // ⑨ dépassement du contrat
     if (+z.vertragStunden > 0 && +z.stunden > +z.vertragStunden)
       add(z, "vertrag_ueberschritten", "mittel",
-        `${R2(z.stunden)} h bei ${R2(z.vertragStunden)} h Vertrag`,
+        `${R2d(z.stunden)} h bei ${R2d(z.vertragStunden)} h Vertrag`,
         // Le volume du contrat se règle aux Stundenlöhne (Bloc 12).
         // 05.09.2026 · S08 (KONF2) — LA DESTINATION PORTE LE NOM, comme ⑦.
         // Les trois règles qui mènent aux Stundenlöhne y déposaient le
@@ -388,7 +426,7 @@ export function gemischteStunden(zeile = {}) {
     stunden: R2(teile.buero.stunden + teile.baustelle.stunden),
     betrag: R2(teile.buero.betrag + teile.baustelle.betrag),
     text: gemischt
-      ? `${teile.baustelle.stunden} h Baustelle + ${teile.buero.stunden} h Büro — getrennt gerechnet`
+      ? `${R2d(teile.baustelle.stunden)} h Baustelle + ${R2d(teile.buero.stunden)} h Büro — getrennt gerechnet`
       : "" };
 }
 
@@ -402,7 +440,7 @@ export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = n
   // 11.08 · DÉFAUT n°72 — LE MONTANT « APRÈS RETENUES » N'EN CONNAISSAIT
   // QU'UNE SEULE.
   //
-  // Wilfrid : « que ce soit le carburant ou le Vorschuss ? où est-ce que
+  // Proprietaire : « que ce soit le carburant ou le Vorschuss ? où est-ce que
   // c'est coupé ? » Les deux sont coupés au MÊME endroit — l'onglet Abzüge —
   // et `lohnZeilenAus` construit bien les deux (`vorschussOffen`,
   // `kraftstoffAbzugOffen`). Mais la ligne d'à côté ne déduisait que le
@@ -422,7 +460,7 @@ export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = n
     + ((z && z.schichten) || []).filter((x) => x && x.ausfall).reduce((t, x) => t + (+x.stunden || 0), 0), 0));
   const offen = (anomalien || []).filter((a) => a.schwere === "hoch").length;
   return { brutto, stunden, vorschuesse, kraftstoff, abzuege,
-    ausfallStunden: ausfall,
+    ausfallStunden: ausfall, abwesenheitStunden: summe("katStunden"),   // 27.10.2026 : « 0 h » à côté d'un brut d'absences disait faux
     auszahlung: R2(brutto - abzuege),
     offeneKorrekturen: offen,
     vormonatBrutto: vormonatBrutto != null ? R2(vormonatBrutto) : null,
@@ -476,11 +514,14 @@ export const PRUEF_URSACHE = Object.freeze({
   abwesend_mit_stunden: { satz: "Abwesend und trotzdem Stunden", verantwortlich: ["einsatzleiter", "verwaltung"] },
   doppelte_stunden: { satz: "Doppelte Stunden am selben Tag", verantwortlich: ["einsatzleiter"] },
   stunden_tag_hoch: { satz: "Zu viele Stunden an einem Tag", verantwortlich: ["einsatzleiter"] },
+  schicht_beginn_gleich_ende: { satz: "Schicht mit Beginn = Ende (0 h)", verantwortlich: ["einsatzleiter"] },
+  schichten_ueberschneiden: { satz: "Schichten überschneiden sich am selben Tag", verantwortlich: ["einsatzleiter"] },   // lohn-mineurs S3   // AUDIT m5
   zukunft_gezaehlt: { satz: "Schicht nach heute schon gezählt", verantwortlich: ["lohn"] },
   zulage_falsch: { satz: "Zulage passt nicht zur Funktion", verantwortlich: ["lohn", "verwaltung"] },
   zuschlag_ungewoehnlich: { satz: "Zuschläge ungewöhnlich hoch", verantwortlich: ["lohn"] },
   azk_abweichung: { satz: "AZK weicht deutlich ab", verantwortlich: ["lohn", "verwaltung"] },
   vertrag_ueberschritten: { satz: "Über dem Vertrag", verantwortlich: ["lohn", "chefin"] },
+  vertrag_fehlt: { satz: "Vertragsart fehlt — Abwesenheit unbezahlt", verantwortlich: ["verwaltung", "lohn"] },   // AUD-D16-G5-015
   vorschuss_offen: { satz: "Vorschuss noch offen", verantwortlich: ["lohn"] },
   kraftstoff_abzug_offen: { satz: "Kraftstoff-Abzug wartet auf Entscheidung", verantwortlich: ["kraftstoff", "lohn"] },
   // Clause 419 ④ (07.10.2026) : la semaine payee au-dela du seuil sur son
@@ -544,11 +585,27 @@ export function pruefGruppen(punkte = [], nach = "ursache") {
  *  tombent ; vide, « Keine Auffälligkeiten ». Les causes qui ne bloquent pas
  *  restent dans la liste, pas dans la phrase de tête.
  */
-export function beifahrerKopf(punkte = []) {
+export function beifahrerKopf(punkte = [], abschluss = null) {
   const blockierend = pruefGruppen((punkte || []).filter((p) => blockiert(p.typ, p.schwere)), "ursache");
+  const geschlossen = abschlussAngabe(abschluss);   // R35 W2′ : un mois DÉJÀ clos (même erzwungen) dit sa clôture ; ses points ne sont plus qu'une info
+  if (geschlossen) return { abschliessbar: false, geschlossen, punkte: blockierend.map((g) => ({ typ: g.key, satz: g.satz, anzahl: g.anzahl, ziel: g.ziel })) };
   if (!blockierend.length) return { abschliessbar: true, punkte: [] };
   return { abschliessbar: false,
     punkte: blockierend.map((g) => ({ typ: g.key, satz: g.satz, anzahl: g.anzahl, ziel: g.ziel })) };
+}
+
+/**
+ *  28.10.2026 · R35 W2′ — LA CLÔTURE SE DIT. Écran-Retest : octobre, clos
+ *  (erzwungen, 08.10), s'affichait « nicht abschließbar (15) » sans nommer la
+ *  clôture. `{ am, von, erzwungen, satz }` d'un mois clos, sinon `null`.
+ */
+export function abschlussAngabe(ab) {
+  if (!ab || ab.status !== "geschlossen") return null;
+  const t = berlinTag(ab.geschlossenAm);
+  const am = t ? t.split("-").reverse().join(".") : "";
+  const von = clean(ab.geschlossenVon);
+  return { am, von, erzwungen: !!ab.erzwungen,
+    satz: `Monat geschlossen${am ? ` am ${am}` : ""}${von ? ` von ${von}` : ""}${ab.erzwungen ? " (erzwungen)" : ""}` };
 }
 
 /**

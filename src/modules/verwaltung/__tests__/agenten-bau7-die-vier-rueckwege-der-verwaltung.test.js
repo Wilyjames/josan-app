@@ -1,3 +1,4 @@
+// RÉÉCRITURE DÉCLARÉE — décision propriétaire 11.11, AD-3 (suite d'AD-2, M2.zero-verwaltung) : UNE seule assertion réécrite, celle du cas ⑤ « mois clos » de uebertragVerfallAufheben (l.~359) : le mois fermé du décor et le mois attendu au refus passent de « 2027-03 » (mars de l'année SUIVANTE, décalé d'un an) à « 2026-04 » (le mois où le report de la marque 2026 est mort, le 01.04.2026) ; le titre du cas dit la règle neuve. Aucune autre assertion retirée ni changée : 102 avant, 102 après.
 // ============================================================
 //  04.09.2026, ronde 7 — BANC DE CONSTRUCTION · « LES QUATRE RETOURS DE LA
 //  VERWALTUNG » (+ la corbeille des Kostenpositionen).
@@ -16,7 +17,7 @@
 //   · Kostenposition — « l'argent quitte la rentabilité sans retour »,
 //     Zuordnung du Statistiker purgée avec elle.
 //
-//  LA RÈGLE DE WILFRID (04.09), jouée sur CHAQUE porte :
+//  LA RÈGLE DE PROPRIETAIRE (04.09), jouée sur CHAQUE porte :
 //   ① un rôle habilité ② un MOTIF obligatoire ③ une ligne de Verlauf
 //   avant → après (n°158) ④ la cloche ⑤ le verrou du mois clos qui REFUSE.
 //
@@ -33,6 +34,7 @@ import { ABSCHLUSS_KEY } from "../../abschluss/repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { SCHREIB_BEREICHE } from "../../../lib/roles.js";
+import { berlinTag } from "../../../lib/dates.js";
 
 const MA = "ma-r7";
 const OHNE_RECHT = ["lohn", "material", "statistiker", "kraftstoff", "einsatzleiter", ""];
@@ -153,7 +155,7 @@ describe("Le document archivé revient — dignité ET argent (planbar → paie)
   it("⑤ le mois du RETRAIT est clos → REFUS qui NOMME le mois", async () => {
     const d = await dokumentUndLoeschung();
     const weg = state().maDokumente.find((x) => x.id === d.id);
-    const monat = String(weg.deletedAt).slice(0, 7);
+    const monat = berlinTag(weg.deletedAt).slice(0, 7);   //  le mois de Berlin du retrait, comme le code (bancs datés)
     await monatSchliessen(monat);
     await expect(verwaltungRepository.dokumentWiederherstellen({
       id: d.id, grund: "Irrtum", akteur: "Julia", drole: "verwaltung",
@@ -354,12 +356,12 @@ describe("La marque « Übertrag verfallen » se dément — ce sont des jours d
     expect(JSON.stringify(state())).toBe(avant);
   });
 
-  it("⑤ mars de l'année suivante est clos → refus nommé", async () => {
+  it("⑤ le mois de la déchéance (avril de l'année de la marque, AD-3) est clos → refus nommé", async () => {
     await verwaltungRepository.uebertragVerfallBuchen({ jahr: JAHR, akteur: "System" });
-    await monatSchliessen("2027-03");
+    await monatSchliessen("2026-04");
     await expect(verwaltungRepository.uebertragVerfallAufheben({
       jahr: JAHR, grund: "Falsch gebucht", akteur: "Julia", drole: "verwaltung",
-    })).rejects.toThrow(/2027-03/);
+    })).rejects.toThrow(/2026-04/);
     expect(state().uebertragVerfallGebucht[JAHR], "la marque reste").toBeTruthy();
   });
 

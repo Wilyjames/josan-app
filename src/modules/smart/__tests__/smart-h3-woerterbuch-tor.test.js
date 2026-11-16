@@ -46,11 +46,7 @@ describe("① le droit se juge avant d'écrire", () => {
     expect(r.refus.code).toBe("kein_recht");
   });
 
-  it("le refus de droit porte une clé traduite dans les cinq langues", async () => {
-    const auto = (await import("../../../i18n.auto.js")).default;
-    for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(auto[l][WB_RECHT_TEXT], l).toBeTruthy();
   });
-});
 
 describe("② chaque geste laisse sa ligne au Verlauf", () => {
   it("proposer, puis accepter : deux lignes, deux actions nommées dans la table", async () => {

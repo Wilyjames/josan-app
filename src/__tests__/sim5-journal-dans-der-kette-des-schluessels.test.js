@@ -143,8 +143,8 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.resetModules(); 
 
 describe("SIM5 · le journal n'est pas dans la chaine de la clef metier", () => {
   it("(a) la promesse du geste se tient DES QUE SA DONNEE est ecrite, sans attendre le journal", async () => {
-    const S = await import("../lib/storage.js");
-    const V = await import("../lib/verlauf.js");
+    await import("../lib/storage.js");
+    await import("../lib/verlauf.js");
     U.langsam.set(EVENTLOG_KEY, JOURNAL_LENT_MS);
     const koord = await porteMetier();
     const geste = koord.todoSpeichern(aufgabe("A1", "SIM5 — Aufgabe eins"));
@@ -160,8 +160,8 @@ describe("SIM5 · le journal n'est pas dans la chaine de la clef metier", () => 
   });
 
   it("(b) le SECOND geste sur la meme clef atteint son `sSet`, journal lent ou non", async () => {
-    const S = await import("../lib/storage.js");
-    const V = await import("../lib/verlauf.js");
+    await import("../lib/storage.js");
+    await import("../lib/verlauf.js");
     U.langsam.set(EVENTLOG_KEY, JOURNAL_LENT_MS);
     const koord = await porteMetier();
     const erster = koord.todoSpeichern(aufgabe("A1", "SIM5 — Aufgabe eins"));
@@ -182,7 +182,7 @@ describe("SIM5 · le journal n'est pas dans la chaine de la clef metier", () => 
 
   it("(c) DOCTRINE B — la saisie figure dans `ausstand` AVANT que le reseau ait repondu", async () => {
     const S = await import("../lib/storage.js");
-    const V = await import("../lib/verlauf.js");
+    await import("../lib/verlauf.js");
     U.haengt.add(KOORD_KEY);                 // l'hote de la clef metier ne repond jamais
     const koord = await porteMetier();
     const geste = koord.todoSpeichern(aufgabe("A1", "SIM5 — Aufgabe eins"));
@@ -254,7 +254,7 @@ describe("SIM5 · le journal n'est pas dans la chaine de la clef metier", () => 
 
   it("(e) TEMOIN — tout repond : une requete par clef, rien en file, pas un centime de retard", async () => {
     const S = await import("../lib/storage.js");
-    const V = await import("../lib/verlauf.js");
+    await import("../lib/verlauf.js");
     const koord = await porteMetier();
     const ende = await wieEndetDas(koord.todoSpeichern(aufgabe("A1", "SIM5 — eins")), 0);
     expect(ende, "le chemin normal se tient sans la montre").toBe("erfuellt");
@@ -270,7 +270,7 @@ describe("SIM5 · le journal n'est pas dans la chaine de la clef metier", () => 
   });
 
   it("(f) TEMOIN — le journal garde SA file : deux lignes du meme instant ne s'ecrasent pas, et se relisent", async () => {
-    const S = await import("../lib/storage.js");
+    await import("../lib/storage.js");
     const V = await import("../lib/verlauf.js");
     const koord = await porteMetier();
     await koord.todoSpeichern(aufgabe("A1", "SIM5 — eins"));

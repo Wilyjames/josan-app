@@ -61,6 +61,11 @@ vi.mock("../../supabase.js", () => ({
       if (globalThis.__rpcPanne === nom) return { data: null, error: new Error("refus simulé") };
       if (nom === "baustellen_loeschlauf_oeffnen") return { data: "11111111-2222-3333-4444-555555555555", error: null };
       if (nom === "baustelle_tabellen_loeschen") return { data: { zeilen: 7 }, error: null };
+      // HOTFIX 06.11.2026 : le verrou des mois clos rend une LISTE, la sonde un TEXTE, comme le
+      //  vrai serveur — un `null` y est désormais une lecture tombée, qui arrête la cascade
+      //  avant l'intention (incident staging, point 1 ; audit prod H1.2).
+      if (nom === "baustelle_lohnmonate_gesperrt") return { data: [], error: null };
+      if (nom === "app_state_probe") return { data: "ok", error: null };
       return { data: null, error: null };
     },
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }) }),
@@ -93,11 +98,13 @@ describe("n°446 ① — l'identifiant de cascade n'est pas une clef de passage"
 describe("n°446 ② — la branche ouvre un passage et transmet SON identifiant", () => {
   it("elle demande d'abord le passage, puis supprime avec l'uuid qu'elle a reçu", async () => {
     await baustelleSidecarsLoeschen(plan(),
-      { wer: "Wilfrid", grund: "banc n°446", drole: "master" },
+      { wer: "Proprietaire", grund: "banc n°446", drole: "master" },
     ).catch(() => { /* le reste de la cascade n'est pas l'objet de ce banc */ });
 
     const ouvertures = globalThis.__rpcAppels.filter((a) => a.nom === "baustellen_loeschlauf_oeffnen");
-    const suppressions = globalThis.__rpcAppels.filter((a) => a.nom === "baustelle_tabellen_loeschen");
+    // HOTFIX 06.11.2026, tour 5 : une passe à blanc (`p_trocken:true`, sans passage, rien n'est
+    //  supprimé) précède désormais les suppressions ; seules les RÉELLES portent le passage.
+    const suppressions = globalThis.__rpcAppels.filter((a) => a.nom === "baustelle_tabellen_loeschen" && a.args.p_trocken === false);
     expect(ouvertures.length, "le passage doit s'ouvrir avant toute suppression").toBeGreaterThan(0);
     expect(suppressions.length, "la suppression au second étage doit partir").toBeGreaterThan(0);
 
@@ -114,9 +121,9 @@ describe("n°446 ② — la branche ouvre un passage et transmet SON identifiant
   it("③ si le passage ne s'ouvre pas, RIEN n'est supprimé au second étage", async () => {
     globalThis.__rpcPanne = "baustellen_loeschlauf_oeffnen";
     await baustelleSidecarsLoeschen(plan(),
-      { wer: "Wilfrid", grund: "banc n°446", drole: "master" },
+      { wer: "Proprietaire", grund: "banc n°446", drole: "master" },
     ).catch(() => {});
-    const suppressions = globalThis.__rpcAppels.filter((a) => a.nom === "baustelle_tabellen_loeschen");
+    const suppressions = globalThis.__rpcAppels.filter((a) => a.nom === "baustelle_tabellen_loeschen" && a.args.p_trocken === false);   // tour 5 : la passe à blanc ne supprime rien
     expect(suppressions.length,
       "une suppression sans trace est indiscernable d'une donnée qui n'a jamais existé").toBe(0);
   });

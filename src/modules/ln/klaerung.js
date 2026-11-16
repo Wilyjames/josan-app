@@ -41,6 +41,17 @@ export const refKey = (ref) => `${ref.weekTag}|${ref.bi}|${ref.tag}`;
 export const klaerungenFuer = (liste, ref) =>
   (liste || []).filter((k) => k.ref && refKey(k.ref) === refKey(ref));
 
+/** R3.3 — eine Zeile des Datencenters als Anhang der Rückfrage übernehmen.
+ *  Die Zeile trägt `dateiId`/`name` (nicht `fileId`/`fname`) : vorher wurde
+ *  `{ fileId: undefined }` gespeichert, die Rückfrage ging ohne Datei raus,
+ *  und jede weitere Wahl fiel als « Dublette » (undefined === undefined) weg. */
+export function anhangAusDatencenter(liste, dok) {
+  const v = Array.isArray(liste) ? liste : [];
+  const fileId = clean(dok && (dok.dateiId || dok.fileId));
+  if (!fileId || v.some((x) => x && x.fileId === fileId)) return v;
+  return [...v, { fileId, fname: clean(dok.name || dok.fname) }];
+}
+
 export const offeneKlaerungen = (liste) =>
   (liste || []).filter((k) => k.status !== "abgeschlossen");
 
@@ -113,7 +124,7 @@ const _roh = {
     // seconde ligne au journal et re-sonnait la LNB (mesuré par la course).
     // Une AUTRE réponse, elle, reste une correction qui s'écrit.
     if (k.status === "beantwortet" && clean(k.antwort) === clean(antwort))
-      return { ...k, unveraendert: true };
+      return { ...k, unveraendert: true }; if (k.status === "abgeschlossen") throw new Error("Diese Klärung ist bereits abgeschlossen");   // MOD-LN 1111 · 25 : une réponse tardive ne rouvre pas un fil clos
     const neu = { ...k, antwort: clean(antwort), antwortVon: akteur || "Einsatzleitung",
       antwortTs: new Date().toISOString(), status: "beantwortet" };
     await sSet(KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
@@ -136,7 +147,7 @@ const _roh = {
     if (!clean(entscheidung)) throw new Error("Die Entscheidung ist Pflicht");
     const alt = await _roh.liste();
     const k = alt.find((x) => x.id === id);
-    if (!k) throw new Error("Klärung nicht gefunden");
+    if (!k) throw new Error("Klärung nicht gefunden"); if (k.status === "abgeschlossen" && clean(k.entscheidung) === clean(entscheidung)) return { ...k, unveraendert: true };   // MOD-LN 1111 · 25 : la même décision rejouée n'écrit pas deux fois
     const neu = { ...k, entscheidung: clean(entscheidung),
       entschiedenVon: akteur || "LN-Management",
       abschlussTs: new Date().toISOString(), status: "abgeschlossen" };

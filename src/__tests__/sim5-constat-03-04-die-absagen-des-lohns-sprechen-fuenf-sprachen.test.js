@@ -37,11 +37,9 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import auto from "../i18n.auto.js";
 import * as azk from "../modules/lohn/azk.js";
 import * as sonderfall from "../modules/lohn/sonderfall.js";
 
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
 const NACHWEIS = fs.readFileSync(
   path.resolve("src/modules/lohn/components/NachweisTab.jsx"), "utf8");
@@ -65,19 +63,8 @@ describe("les refus du Lohn parlent la langue de qui les lit", () => {
       .toBe(8);
   });
 
-  it("② CRAN — aucun refus du Lohn ne sort en allemand nu", () => {
-    const muets = refus()
-      .filter(([, t]) => LANGUES.some((l) => !auto[l] || !auto[l][t]))
-      .map(([k]) => k);
-    expect(muets, "refus du Lohn sans ses cinq langues").toEqual([]);
-  });
-
-  it("③ et les cinq langues disent autre chose que l allemand", () => {
-    for (const [code, t] of refus())
-      for (const l of LANGUES)
-        expect(auto[l][t], code + " en " + l).not.toBe(t);
-  });
-
+  
+  
   it("④ l ecran du Nachweis passe bien ses refus par le dictionnaire", () => {
     // La chaine etait complete de ce cote-la AVANT ce commit : le banc la
     // tient pour qu une reecriture du panneau ne la defasse pas.

@@ -6,7 +6,8 @@ const MAIN = readFileSync(new URL("../../../main.jsx", import.meta.url), "utf8")
 describe("mise a jour automatique de l'application", () => {
   it("recherche une nouvelle version au chargement puis chaque minute", () => {
     expect(MAIN).toContain("const reg = await navigator.serviceWorker.register");
-    expect(MAIN).toContain("const pruefen = () => reg.update()");
+    // rev-pwa PW1 (11.11.2026) : hors ligne, pruefen ne demande rien ; en ligne, c'est toujours reg.update().
+    expect(MAIN).toMatch(/const pruefen = \(\) => [^\n]*reg\.update\(\)/);
     expect(MAIN).toContain("window.setInterval(pruefen, 60_000)");
   });
 

@@ -146,13 +146,26 @@ describe("KOORDINATION · R6 ② — la Prüfung se défait sans mentir sur son 
     return t;
   };
 
-  it("MESURE DU TORT : `todoStatus` recule le statut SANS toucher geprueftVon", async () => {
+  // 27.10.2026 R3.3 Inhaber-Entscheid : geprüft/storniert/verworfen sont des
+  // états FINAUX. Ce banc mesurait le tort (`todoStatus` reculait le statut
+  // et laissait geprueftVon affirmer une Endabnahme disparue) comme un fait
+  // établi ; il est retourné : la porte REFUSE maintenant, et le seul chemin
+  // de sortie est le Wiederöffnen (motif, GF/Administrator) qui défait la
+  // marque en la datant.
+  it("TORT FERMÉ (27.10.2026, Inhaber-Entscheid) : `todoStatus` ne recule plus un statut geprüft", async () => {
     const t = await geprueft();
+    await expect(koordinationRepository.todoStatus({
+      id: t.id, status: "in_arbeit", wer: "lnb", rolle: "lnb" })).rejects.toThrow(/Abgeschlossene Aufgabe/);
+    await expect(koordinationRepository.todoStatus({
+      id: t.id, status: "in_arbeit", wer: "teamleiter", rolle: "teamleiter" })).rejects.toThrow(/Abgeschlossene Aufgabe/);
+    await expect(koordinationRepository.todoStatus({
+      id: t.id, status: "offen", wer: "chefin", rolle: "chefin" })).rejects.toThrow(/Grund/);
     const zurueck = await koordinationRepository.todoStatus({
-      id: t.id, status: "in_arbeit", wer: "lnb" });
-    expect(zurueck.status).toBe("in_arbeit");
-    expect(zurueck.geprueftVon,
-      "le chip 🔎 prüfer continue d'affirmer une Endabnahme disparue").toBe("teamleiter");
+      id: t.id, status: "offen", wer: "chefin", rolle: "chefin", grund: "Mängel nachträglich gefunden" });
+    expect(zurueck.status).toBe("offen");
+    expect(zurueck.geprueftVon, "la marque ne doit plus affirmer une Endabnahme disparue").toBe(null);
+    expect(zurueck.pruefungVerlauf.at(-1).grund).toBe("Mängel nachträglich gefunden");
+    expect(zurueck.statusVerlauf.at(-1).grund).toBe("Mängel nachträglich gefunden");
   });
 
   it("LA PORTE : le validateur défait sa validation, et la marque cesse d'affirmer", async () => {

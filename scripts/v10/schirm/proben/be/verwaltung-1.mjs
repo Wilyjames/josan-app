@@ -448,7 +448,7 @@ async function sperrregelLesen(page, o) {
 /** L ecran « Dokumente & Scheine », prêt : le registre des Dokumenttypen OU
  *  l Unterlagenkasten est rendu (le registre peut etre vide). */
 async function zuDokumente(page, o) {
-  const nav = await zurAnsicht(page, o, "dokumente", "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  const nav = await zurAnsicht(page, o, "dokumente", "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
   if (!nav.ok) return nav;
   const pret = await bis(page, () => ({
     register: !!document.querySelector('[data-testid^="dokumenttyp-stufen-"]'),

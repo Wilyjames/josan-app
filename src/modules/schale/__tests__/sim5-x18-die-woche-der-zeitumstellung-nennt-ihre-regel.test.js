@@ -10,7 +10,7 @@
 //  (« Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten) +
 //  Zuschläge. Brutto-Schätzung ohne Abzüge. »).
 //
-//  LA DÉCISION, prise par Wilfrid le 21.10 au soir et écrite au Soll
+//  LA DÉCISION, prise par Proprietaire le 21.10 au soir et écrite au Soll
 //  (CONSIGNES-SIM5 §0 bis) : « Tranche en heures écoulées : la nuit du
 //  25.10 compte le temps réellement écoulé (la nuit fait 9 h de présence
 //  réelle), pour le repos et la paie. » Ce banc garde la phrase d'écran
@@ -174,7 +174,7 @@ describe("ABW-X18-DST-01 ④ — /plan la monte vraiment", () => {
     const lignes = APP.split("\n");
     const BORNE = "// --- Montage assure par src/main.jsx (App deja exporte plus haut) ---";
     expect(lignes.filter((l) => l === BORNE), "la borne de fin est unique").toHaveLength(1);
-    expect(lignes.indexOf(BORNE) + 1, "la dernière ligne du fichier cité n'a pas bougé").toBe(22161);
+    expect(lignes.indexOf(BORNE) + 1, "la dernière ligne du fichier cité n'a pas bougé").toBe(22088);
     expect(lignes.length, "on ajoute après la fin, on n'enlève rien").toBeGreaterThanOrEqual(22162);
   });
 });

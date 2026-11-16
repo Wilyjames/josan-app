@@ -1,6 +1,6 @@
 // ============================================================
 //  FORME — « VERLAUF — WER HAT WAS GETAN : retravaille le texte, la police »
-//  (Wilfrid, 06.09.2026, 03 h 40).
+//  (Proprietaire, 06.09.2026, 03 h 40).
 //
 //  CE QUE CE BANC JUGE, et que le banc voisin `agenten-format-verlauf-view`
 //  ne jugeait pas : celui-là fige le CONTRAT des sondes (quelles cellules
@@ -16,10 +16,10 @@
 //   ② L'HEURE CRIAIT (800), L'ACTE CHUCHOTAIT (700). L'horodatage situe ;
 //      le verbe est le seul mot fort de la ligne.
 //   ③ DEUX INTERLETTRAGES restaient dans ce territoire (.vlf-akt : .1px ;
-//      .vlf-korrigiert : .2px), alors que Wilfrid les a fait retirer le
+//      .vlf-korrigiert : .2px), alors que Proprietaire les a fait retirer le
 //      05.09 (« les textes sont moches »).
 //   ④ LE « QUI » POUVAIT N'ÊTRE QU'UNE ADRESSE. Le banc n°128 en garde la
-//      preuve écrite : `personText({name:"wilfried_r@yahoo.fr"})` rend
+//      preuve écrite : `personText({name:"ma-4@example.invalid"})` rend
 //      l'adresse. L'écran qui prouve « qui a fait quoi » nommait donc une
 //      boîte aux lettres.
 //   ⑤ LA CIBLE ARRIVAIT EN DERNIER — après le motif, les conséquences et
@@ -109,7 +109,7 @@ describe("① la ligne se lit dans UNE structure fixe, et toujours la même", ()
   });
 
   it("suite : qui · cible · avant → après — dans cet ordre", () => {
-    const meta = LIGNE.slice(LIGNE.indexOf('className="vlf-e-m'), LIGNE.indexOf("{e.grund &&"));
+    const meta = LIGNE.slice(LIGNE.indexOf('className="vlf-e-m'), LIGNE.indexOf("{personText(e.grund) &&"));
     const i = (s) => meta.indexOf(s);
     expect(i("personText(e.akteur)"), "QUI ouvre la seconde ligne").toBeGreaterThan(-1);
     expect(i("vlf-ref"), "la CIBLE vient juste après QUI").toBeGreaterThan(i("personText(e.akteur)"));
@@ -120,7 +120,7 @@ describe("① la ligne se lit dans UNE structure fixe, et toujours la même", ()
     expect((LIGNE.match(/className="fns vlf-ref"/g) || []).length,
       "un seul afficheur de bezugText par entrée").toBe(1);
     // …et elle est DANS la seconde ligne, pas après le motif ni les renvois.
-    expect(LIGNE.indexOf("vlf-ref")).toBeLessThan(LIGNE.indexOf("{e.grund &&"));
+    expect(LIGNE.indexOf("vlf-ref")).toBeLessThan(LIGNE.indexOf("{personText(e.grund) &&"));
   });
 });
 
@@ -165,10 +165,10 @@ describe("② l'ACTE est un libellé, jamais un code brut", () => {
 
 describe("③ QUI : le nom de la personne, jamais une adresse seule", () => {
   it("le cas du n°128, celui que le journal porte pour toujours", () => {
-    // personText({name:"wilfried_r@yahoo.fr"}) rend l'adresse : c'est écrit
+    // personText({name:"ma-4@example.invalid"}) rend l'adresse : c'est écrit
     // dans le banc n°128. Voilà ce que l'écran en fait désormais.
-    expect(werName("wilfried_r@yahoo.fr")).toBe("Wilfried R");
-    expect(werMail("wilfried_r@yahoo.fr")).toBe("wilfried_r@yahoo.fr");
+    expect(werName("ma-4@example.invalid")).toBe("Ma 4");
+    expect(werMail("ma-4@example.invalid")).toBe("ma-4@example.invalid");
   });
 
   it("le point, le tiret et le plus séparent aussi un nom", () => {

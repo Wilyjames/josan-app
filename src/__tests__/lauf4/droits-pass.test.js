@@ -19,7 +19,7 @@ describe("LAUF 4 · la passe de droits", () => {
       const v = passeDeDroits(g);
       if (v.verdict === "INDECIDABLE") continue;
       decides++;
-      const attendu = v.verdict === "OUI" ? "ok" : "refus";
+      const attendu = v.verdict === "OUI" ? "ok" : (g.erwartet.still ? "still" : "refus");   // r35 (28.10.2026, Inhaber) : NON sur une porte silencieuse = « still », rien écrit
       expect(g.erwartet.ergebnis, `${g.id} : ${v.motif}`).toBe(attendu);
       expect(v.preuve.length, g.id).toBeGreaterThan(0);
     }

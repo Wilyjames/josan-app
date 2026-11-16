@@ -45,27 +45,32 @@
 //  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
 //  cinq traductions (banc k1676).
 // ============================================================
-import { sGet, sSet, seriellesRepository, gelesenVersion } from "../storage.js";
-import { torWache } from "../torwache.js";
+import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { kettenDerIdsLesen, dokumentMaSetzen } from "./dokumentKetten.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js"; import { nachpruefenVormerken } from "./unterschriftNachpruefen.js";   // K4-SIGNATUR (r363.1) · r363.8 dokumentKetten : MA-Türen ohne die ganze Liste
+import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
 // qui a demandé une correction, qui a ouvert, qui a rendu — passe par
 // `akteurPerson`, exactement comme `modules/projekte/repository.js` depuis le
 // 01.10 : « Nachtrag décidé par Frida » n'est pas « décidé par la Disposition ».
 import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
-import { saveFile } from "../files.js";
-import { clean, uid } from "../format.js";
+import { saveFile, dateiEntfernen } from "../files.js";
+import { clean, uid, gleicherName } from "../format.js";
 import { queryClient } from "../../data/queryClient.js";
 import {
   normDokument, neuesDokument, neueVersion, zustandSetzen,
   rueckgabeHinterlegen as rueckgabeAufObjekt, rapprochungPasst,
-  versionsKette, aktuelleVersion, offenePflicht, refus,
+  versionsKette, aktuelleVersion, offenePflicht, refus, versionsOrdnung, geltendeFassung,
   feldSetzen, zelleSetzen, entscheidungEintrag,
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
-} from "./objekt.js";
+} from "./objekt.js"; import { quittungenUebernehmen } from "./quittung.js"; import { fassungKandidatGleich } from "./fassungInhalt.js"; import { zeitraumKetteGleich, zeitraumSpur } from "./zeitraumKette.js";
 import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
 import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } from "./teilen.js";
+// K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A (#43 6533064417) — la RÈGLE de « qui
+// peut quitter la clé chaude » et les deux portes serveur vivent dans
+// versionenArchiv.js ; ce fichier ne fait que les appeler, derrière
+// read_from["dokumente:archiv"] (Standard AUS : rien ne change).
+import { archivAktiv, archivKette, ketteVereinen, haltegrundVon, auslagerPlan, archivFehlerSpur } from "./versionenArchiv.js";
 import {
   zonenVon, papierPflichten,
   unterschreiben as unterschreibenAufObjekt,
@@ -78,22 +83,23 @@ import { korrekturPruefenAlle, korrekturHerkunft, KORREKTUR_ART } from "./korrek
 // ici : l'écran, le Postfach et la Mappe lisent le même fichier.
 import {
   freigabePruefen, freigabeStand, freigabeZuruecknehmen,
-  verteiltEintrag, istVerteilt, umlaufHinzufuegen, UMLAUF_ART, VERTEIL_WEG,
+  verteiltEintrag, istVerteilt, istUnterwegs, umlaufHinzufuegen, UMLAUF_ART, VERTEIL_WEG,
   korrekturAnfrageAusEntscheidung, KORREKTUR_ANFRAGE_ART, BEREIT_ZUR_UNTERSCHRIFT,
   sammelKandidaten, sammelverantwortlicherPruefen,
 } from "./vertrauen.js";
 // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ est celle du PDF tiré,
 // pesée UNE fois au moment où on le range, jamais un second hachage ailleurs.
-import { sha256VonDatenUrl } from "./empreinte.js";
+import { sha256VonDatenUrl, sha256Hex } from "./empreinte.js"; import { berlinTag } from "../dates.js"; import { ereignisKennungNeu } from "./kundenmodus.js"; import { mitKonto } from "./signaturKonto.js";   // T41 (12.11) : person.konto depuis la session, AN seulement
 // 01.10.2026 — LE GABARIT SE RECONSTRUIT DEPUIS LE DOCUMENT, et c est ce qui
 // permet à `freigeben` de garder la signature que l agent L3 lui avait donnée
 // (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
 // à porter le gabarit pour que les quatre vérifications du §3.3 aient lieu.
 // Aucun cycle : `gabarite.js` ne lit ni cette porte ni le magasin.
-import { gabaritFuerDokument } from "./gabarite.js";
+import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument } from "./kopfWache.js"; import { folgeLnPlan, ganzeKette } from "./folgeLn.js"; import { lnFolgeLnAn } from "./lnL1Schalter.js"; import { lnAnnehmenNachZuordnungAn, dokFreigabeJeFassungAn } from "./lnL2Schalter.js";   // P75 · QCM D4 (30.10.2026), sous ln:folge_ln ; P76 (T41)
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht, istProfil } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
+import { istAbgeleiteteSid } from "../schichtId.js";   // AUD-D08-407 (04.11.2026)
 
 /** Wortlaut 263 ⑥ : le « Leistungsnachweis-Manager » n'est pas un profil —
  *  ce sont les comptes dont le MENU porte cette vue. Le nom de la vue est
@@ -110,6 +116,23 @@ export const VERSAND_BEREICH = "dokument-senden";
 // variable : le garde-fou `interaktion.invalidation-clefs` lit les sources.
 function invalidateDokumente() {
   try { queryClient.invalidateQueries({ queryKey: ["dokumente"] }); } catch { /* hors React */ }
+}
+// R3.5.5 · EXT-27 (28.10.2026, Befund EXT-25 #34 6479351448) — UNE invalidation
+// par passage du planFolger, pas une par naissance (mesuré : 23 sur le plan de
+// démonstration ; chacune refaisait le badge et les têtes du menu, ≈ 8,5 Mo sur
+// la bank). Seules les écritures DU passage (`nachfuehren(…, { gebuendelt:
+// true })`, planFolger.js) sont notées ; elles partent UNE fois à la fin
+// (succès ou erreur). Toute autre écriture invalide aussitôt, comme avant.
+// Bank : src/lib/dokument/__tests__/r355-geburten-eine-invalidierung.test.js
+let buendelTiefe = 0, buendelOffen = false;
+function invalidierenOderMerken(gebuendelt) {
+  if (gebuendelt && buendelTiefe > 0) { buendelOffen = true; return; }
+  invalidateDokumente();
+}
+export async function dokumenteInvalidierungBuendeln(fn) {
+  buendelTiefe += 1;
+  try { return await fn(); }
+  finally { buendelTiefe -= 1; if (buendelTiefe === 0 && buendelOffen) { buendelOffen = false; invalidateDokumente(); } }
 }
 
 // Toutes les portes sont jugées sous « dateien », SAUF l'envoi — dans l'app
@@ -140,19 +163,64 @@ function invalidateDokumente() {
 // reste sous « dateien », comme `korrigieren`.
 const wache = torWache(DOKUMENTE_BEREICH, {
   ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision",
-    "unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
+    "unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern", "kontrolleErfassen"],
   // 01.10.2026 . décision n°26 : `archivieren` a SON domaine, étroit, parce
   // que retirer une pièce de la circulation n est pas la même chose que la
   // corriger ou l envoyer. « dateien » ouvre à neuf profils ; celui-ci à deux.
   je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH, archivieren: "dokument_archivieren" },
 });
+// La demande de correction du MANAGER (art « manager ») : même domaine, sans
+// l'exemption des destinataires (voir `korrekturAnfordern`).
+const wacheManager = torWache(DOKUMENTE_BEREICH);
+
+// ------------------------------------------------------------
+//  04.11.2026 · AUD-D08-407 (Business-Audit) — 64 Schichten « couvertes » par
+//  2 à 7 LNW. La chaîne d'un LN se reconnaissait par la clé du Kasten
+//  (`<semaine>|<index du bloc>`), une POSITION ; quand un bloc changeait
+//  d'index, une nouvelle racine naissait à côté de l'ancienne. Le concept
+//  (§6.1) : « la position d'une ligne du plan ne devient pas un identifiant de
+//  document » ; le LN garde « les identifiants persistants des Schichten ».
+//  Deux pièces de même modèle et même Leistungszeitraum qui portent au moins
+//  une même Schicht PERSISTANTE (sid `s1-…`, jamais le pont positionnel
+//  `s0-…`, schichtId.js) sont la même chaîne.
+// ------------------------------------------------------------
+export function gleicheSchichten(a, b, zrA = undefined, zrB = undefined) {
+  if (!Array.isArray(a) || !Array.isArray(b) || !a.length || !b.length) return false;
+  // Deux périodes qui ne se recouvrent pas sont deux Nachweise, même si une Schicht y figurait par erreur.
+  const spanne = (z) => {
+    const von = z && typeof z === "object" ? String(z.von || "").slice(0, 10) : "";
+    return von ? { von, bis: String(z.bis || "").slice(0, 10) || von } : null;
+  };
+  const sa = spanne(zrA), sb = spanne(zrB);
+  if (sa && sb && (sa.bis < sb.von || sb.bis < sa.von)) return false;
+  const echt = new Set(a.map((x) => String(x || "").trim()).filter((x) => x && !istAbgeleiteteSid(x)));
+  return b.some((x) => echt.has(String(x || "").trim()));
+}
 
 /** La liste du magasin, toujours une LISTE (le magasin est un tableau de
  *  fiches). Un magasin jamais écrit rend `[]` — et c'est la vérité : il n'y a
  *  aucun document, pas « on ne sait pas ». */
 const lies = async () => {
   const roh = await sGet(DOKUMENTE_KEY, []);
-  return Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
+  const liste = Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
+  schnappMerken(liste);
+  return liste;
+};
+// R3.5.5 · EXT-27 (28.10.2026, Koordinator #20 6480827831) — LE CLICHÉ DU TAB, POUR LE PASSAGE DU planFolger.
+// `nachfuehren(…, { gebuendelt: true })` reprend la liste que CE tab vient de lire ou d'écrire, tant que la
+// version connue de la clé est EXACTEMENT celle du cliché (toute autre lecture ou écriture la déplace) ; sinon
+// `lies()`. L'écriture reste CAS (dokument_setzen, p_version) : si quelqu'un est passé entre-temps, elle
+// collisionne, `mitWiederholung` oublie la version et rejoue — le cliché ne vaut plus, `lies()` relit, une fois.
+// Bank : src/__tests__/w4/r355-nachfuehren-schnappschuss-pglite.test.js
+let schnapp = null;   // { liste, v }
+function schnappMerken(liste) {
+  const gv = gelesenVersion(DOKUMENTE_KEY);
+  schnapp = gv && gv.da && gv.v != null ? { liste, v: gv.v } : null;
+}
+const liesSchnappschuss = () => {
+  if (!schnapp || ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY)) return null;
+  const gv = gelesenVersion(DOKUMENTE_KEY);
+  return gv && gv.da && gv.v === schnapp.v ? schnapp.liste.slice() : null;
 };
 
 /** 30.09.2026 · Wortlaut 266 — LA PÉRIODE, SOUS SA SEULE FORME ADMISE.
@@ -179,7 +247,7 @@ const setze = (liste, dok) => {
   const kopie = liste.slice();
   kopie[i] = dok;
   return kopie;
-};
+};  /* R3.3 P3 : le document seul pour dokument_setzen (storage → setTeil), un seul point */ const nurDok = (dok, ohneGeste = false) => (ohneGeste ? { dok, ohneGeste: true } : { dok }); /* P75 · QCM D4 ③ (AN ln:folge_ln) : « Archivieren » nimmt beim LN die ganze Kette (alle Fassungen, Folge-LN) aus dem Umlauf — eine Fassung, die den Übergang nicht erlaubt, bleibt */ const ketteArchivieren = async (liste, alt, { von = null, grund = "" } = {}) => { if (!lnFolgeLnAn() || !istLnwVorlage(alt && alt.vorlage)) return liste; for (const d of ganzeKette(liste, alt)) { const r = zustandSetzen(d, Z_ARCHIVIERT, { jetzt: new Date().toISOString(), von, grund }); if (r.refus) continue; const neu = r.dokument; await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu)); liste = setze(liste, neu); dokumentSpur("ausgangsdokument_archiviert", neu, { von: d.zustand, grund: grund || null, version: d.version, mitKetteVon: alt.id }); } return liste; };   /* R3.5.5 (EXT-25 Nachtrag2) : `ohneGeste` — la naissance du planFolger, refusée, ne va pas en file (storage.js sSet) */
 
 // L'ENVELOPPE PORTE LE CODE AU PREMIER RANG, ET ELLE EST NOMMÉE AU BALAYAGE.
 // Leçon de `klaerungSpur` (05.09, écart Abbildung) : une enveloppe que le
@@ -226,12 +294,12 @@ const dokumentSpur = (aktion, dok, extra, wer = null) => {
  *  Rend `{ dateiId, datei, plan, empreinte, ausgabe }`. Elle N'ÉCRIT PAS la
  *  fiche : c'est l'appelant qui range, une fois.
  */
-async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
+async function pdfAblegen(gabarit, dok, { von = null, plan = null, pruefungen = null } = {}) {   // CORR-LIB 1 (L4, 11.11.2026) : les coches de la Checkliste (Note 29) voyagent jusqu'à la pièce RANGÉE
   const mass = plan || await messeDokumentPdf(gabarit, dok);
   // 02.10.2026 · Wortlaut 336 et 337 — la pièce sort sur le formulaire
   // original : ses pages sont celles de la pièce RÉELLE (le formulaire, puis
   // la feuille annexe), pas celles de la mesure. Le nombre rangé est le vrai.
-  const { datei, seiten, original, beiblattSeiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass });
+  const { datei, seiten, original, beiblattSeiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass, pruefungen: pruefungen && typeof pruefungen === "object" ? pruefungen : null });
   const gemessen = { ...mass, seiten };
   const dateiId = "dokp-" + uid();
   await saveFile(dateiId, datei);
@@ -244,7 +312,7 @@ async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
       empreinte: empreinte || null,
       // 08.10.2026 · Wortlaut 451 : sur quel papier la pièce est sortie. Sans
       // ces deux champs, une pièce rangée ne dit pas si elle est l'original de
-      // Wilfrid seul (`nurOriginal.js#ausgabeStand`).
+      // Proprietaire seul (`nurOriginal.js#ausgabeStand`).
       original: original || null, beiblattSeiten: Number(beiblattSeiten || 0),
     },
   };
@@ -336,8 +404,24 @@ export function praesentierteEmpreinte(dok) {
  *  fois. L'ordre est celui de `versenden` — les cloches AVANT la fiche : une
  *  fiche qui dirait « rendu » sans qu'aucune cloche n'ait sonné serait un
  *  retour raconté, pas un retour.
+ *
+ *  l-revue-b (11.11.2026) · `laeuten: false` — ET UN APPELANT QUI DOIT D'ABORD
+ *  FAIRE CONFIRMER LA SIGNATURE SONNE LUI-MÊME, APRÈS.
+ *  La dernière signature d'un LN est écrite par un appareil dont la garde
+ *  (trg_15) peut recoudre la liste SANS elle en répondant « ok » : le manager
+ *  recevait alors « Unterschrieben von … » pour une signature que le serveur
+ *  n'a pas prise. L'en-tête du hotfix r363.1 NOMME ce défaut (« Das Gerät sagte
+ *  « gespeichert », DIE GLOCKE GING AN DEN LN-MANAGER, der Server behielt
+ *  « gesendet » », unterschriftUebernommen.js) : il a corrigé la phrase de
+ *  l'appareil, pas la cloche.
+ *  Avec `laeuten: false`, les cloches sont PRÉPARÉES et rendues (`meldungen`),
+ *  pas envoyées ; `gemeldet` vaut alors 0 — rien n'a sonné. La RÈGLE reste ici,
+ *  en un seul endroit : seul le MOMENT de la sonnerie appartient à l'appelant.
+ *  La fiche, elle, continue de partir en UNE écriture avec la signature : la
+ *  garde du compte Mitarbeiter n'accepte le retour qu'avec elle (mesuré au
+ *  serveur réel, src/__tests__/k4/signatur-speichern-pglite.test.js ①).
  */
-async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
+async function rueckmeldungVorbereiten(dok, gabarit, { von = null, laeuten = true } = {}) {
   if (!istLnwVorlage(dok && dok.vorlage)) {
     return { refus: refus("kein_leistungsnachweis", { vorlage: (dok && dok.vorlage) || null }) };
   }
@@ -382,7 +466,7 @@ async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
 
   const tirage = await pdfAblegen(gabarit, d, { von });
   const rueckmeldung = {
-    am: new Date().toISOString(), von: akteurPerson(von),
+    ...rueckmeldungUrheber(alt, d, von), // n°50 : l'attribution du PREMIER retour de cette version (fin de fichier)
     dateiId: tirage.dateiId, version: d.version,
     unterschriften: d.unterschriften.length,
     // `null` = on n'a pas lu le modèle, et le retour le dit ; `[]` = lu, rien
@@ -397,10 +481,13 @@ async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
     dateiId: tirage.dateiId, von, unterzeichner: d.unterschriften.map((u) => u.name),
     papierOffen,
   });
-  await notificationsRepository.sendeAlle(meldungen);
+  if (laeuten) await notificationsRepository.sendeAlle(meldungen);
   return {
     dokument: neu, datei: tirage.datei, plan: tirage.plan, dateiId: tirage.dateiId,
-    drolen, gemeldet: meldungen.length, wiederholung: false, rueckmeldung, papierOffen,
+    drolen, gemeldet: laeuten ? meldungen.length : 0, wiederholung: false, rueckmeldung, papierOffen,
+    // `laeuten: false` : ce qui reste à sonner, à l'appelant de le faire une
+    // fois la signature confirmée. `null` quand la porte a déjà sonné.
+    meldungen: laeuten ? null : meldungen,
   };
 }
 
@@ -411,12 +498,64 @@ function unterschriftenStandVon(dok, gabarit, pflichten = undefined) {
   return unterschriftenStandRein(dok, zonenVon(gabarit, dok), { papier: p });
 }
 
+// ============================================================
+//  K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A — LA VERSION QUE LA NEUVE VIENT DE
+//  DÉPASSER S'EN VA, SI ELLE LE PEUT. UNE SEULE FOIS, ICI.
+//
+//  POURQUOI ici et pas dans chaque porte : `nachfuehren` et `versionAnlegen`
+//  créent toutes deux une version neuve, et deux copies d'une règle finissent
+//  par différer — alors deux chemins ne rangeraient plus pareil. La règle
+//  elle-même (signature, sortie, état) est dans versionenArchiv.js, et le
+//  SERVEUR la rejuge avant de déplacer quoi que ce soit : ce qui suit n'est
+//  qu'une demande, jamais une autorisation.
+//
+//  CE N'EST PAS UNE CONDITION DU GESTE. La version neuve est déjà rangée
+//  quand on arrive ici. Un départ qui n'a pas lieu — interrupteur éteint,
+//  porte absente, droit manquant, version déplacée entre-temps — laisse la
+//  fiche dans la clé, exactement comme aujourd'hui, et le geste reste bon.
+//  C'est pourquoi rien n'est jeté et pourquoi le retour n'est pas attendu par
+//  l'appelant : l'écran ne doit pas clignoter pour un ménage.
+//
+//  Elle ne part JAMAIS si elle porte une signature ou une sortie : le plan
+//  (`auslagerPlan`) la juge sur la liste TELLE QU'ELLE EST APRÈS l'écriture,
+//  donc en sachant que la neuve la dépasse.
+// ============================================================
+async function vorgaengerAuslagern(vorgaenger, listeNachher) {
+  const alt = normDokument(vorgaenger);
+  if (!alt || !alt.id) return { ok: false, grund: "ohne_id" };
+  if (!(await archivAktiv())) return { ok: false, grund: "schalter_aus" };
+  // Le verdict se prend sur la liste d'APRÈS : c'est là que la neuve dépasse
+  // l'ancienne. Sur la liste d'avant, l'ancienne faisait encore foi.
+  const eintrag = auslagerPlan(listeNachher).find((x) => x.id === alt.id);
+  if (!eintrag || eintrag.haltegrund !== null) {
+    return { ok: false, grund: "gehalten", haltegrund: (eintrag && eintrag.haltegrund) || haltegrundVon(alt) };
+  }
+  const gv = gelesenVersion(DOKUMENTE_KEY);
+  if (!gv || !gv.da || gv.v == null) return { ok: false, grund: "ohne_version" };
+  const { versionArchivieren } = await import("./versionenArchiv.js");
+  const r = await versionArchivieren(DOKUMENTE_KEY, alt.id, gv.v);
+  if (r && r.ok) dokumentSpur("ausgangsdokument_version_archiviert", alt, { wurzel: alt.wurzel || alt.id, version: alt.version });
+  // r3638 : une porte qui jette (droit, réseau) entre au Verlauf, nommée — elle ne se tait plus.
+  else { const fehler = archivFehlerSpur(r, alt); if (fehler) dokumentSpur("ausgangsdokument_version_archiv_fehler", alt, fehler); }
+  return r;
+}
+
 const _ablageRoh = {
   // ---------------- lecture ----------------
   async liste() { return lies(); },
 
-  /** La chaîne complète d'un document (version 1 → dernière). */
-  async kette(wurzel) { return versionsKette(await lies(), wurzel); },
+  /** La chaîne complète d'un document (version 1 → dernière).
+   *  DOK-SCHLANK A : ce qui a quitté la clé est RECHARGÉ ici — c'est par cette
+   *  porte que « Versionen anzeigen » retrouve la chaîne entière. R3 (#36) :
+   *  SANS regarder l'interrupteur, parce que le passage du script n'en dépend
+   *  pas et qu'éteint, l'archive peut être pleine. L'archive ne remplace
+   *  jamais une fiche de la clé (ketteVereinen : la clé est la source). */
+  async kette(wurzel) {
+    const kv = versionsKette(await lies(), wurzel);
+    // Pas de garde d'interrupteur ICI : lire ne perd jamais une fassung.
+    const aus = await archivKette(wurzel);
+    return aus.length ? ketteVereinen(kv, aus) : kv;
+  },
 
   /** La version qui fait foi aujourd'hui. */
   async aktuell(wurzel) { return aktuelleVersion(await lies(), wurzel); },
@@ -493,7 +632,7 @@ const _ablageRoh = {
       id, vorlage, vorlageVersion, akte, baustelle, sids,
       zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
     });
-    await sSet(DOKUMENTE_KEY, setze(liste, dok));
+    await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
     return { dokument: dok, wiederholung: false, ...(k ? {} : { ohneKennung: true }) };
@@ -518,11 +657,11 @@ const _ablageRoh = {
    *  de la clause 235 appellera à la naissance d'un chantier.
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
-  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "" } = {}) {
+  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, nurGeburt = false, ohneGeste = false } = {}, { gebuendelt = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
     const nein = wache("nachfuehren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
-    const liste = await lies();
+    const liste = (gebuendelt && liesSchnappschuss()) || await lies();   // R3.5.5 : im Durchgang der Schnappschuss (CAS schützt)
     const nummer = String(akte || "").trim();
     // Wortlaut 246 : une Checkliste PAR A-NUMMER. Quand l'appelant nomme son
     // A-Nummer, seule la chaîne de CETTE A-Nummer est la sienne — l'AKTE et les
@@ -530,35 +669,48 @@ const _ablageRoh = {
     const nr = String(anr || "").trim().toLowerCase();
     const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
       .map((k) => String(k || "").trim()).filter(Boolean));
-    const letzte = liste
-      .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
-        && (!nr || String(d.anr || "").trim().toLowerCase() === nr))
-      .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
-      .pop() || null;
-    const jetzt = new Date().toISOString();
+    const kandidaten = liste
+      .filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407 (04.11.2026) : l'identité suit les Schichten, pas la position du Kasten
+        && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
+      .sort(versionsOrdnung), hoechste = kandidaten[kandidaten.length - 1], kette = hoechste ? (hoechste.wurzel || hoechste.id) : null;   // 29.10.2026 (Koordinator #36 6497736891) : la chaîne = celle de la plus haute, comme avant ;
+    const letzte0 = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null; const d4 = lnFolgeLnAn() && istLnwVorlage(vorlage) ? folgeLnPlan(kandidaten, { tabellen, sids, ohneGeste }) : { art: "normal" }; if (d4.art === "archiviert" || d4.art === "eingefroren") return { art: "unveraendert", dokument: d4.dokument, [d4.art]: true }; if (d4.art === "folge") { tabellen = d4.tabellen; sids = d4.sids; } const letzte = d4.art === "folge" ? d4.basis : letzte0;   // P75 · QCM D4 (folgeLn.js, AN ln:folge_ln ; AUS : d4 = normal, la base d'hier) : signierte Fassung eingefroren, neue Tage in den Folge-LN, archivierte Kette ohne Geste nicht nachgeführt   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
+    const jetzt = String(am || "").trim() || new Date().toISOString(); if (!letzte && arguments[0] && arguments[0].keineGeburt === true) return { art: "unveraendert", gehalten: true, keineGeburt: true, dokument: null };   /* HOTFIX LN-ZEITRAUM 11.11 · P3 P74 : sur la même ligne (ablage.js est cité par numéro de ligne) */ // : interrupteur « sur commande » EIN — le Wochenplan ne fait rien naître (planFolger.js#planFolgerAufKommando)
     if (!letzte) {
       const dok = neuesDokument({
-        id: "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
+        id: String(id || "").trim() || "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
-      });
-      await sSet(DOKUMENTE_KEY, setze(liste, dok));
-      invalidateDokumente();
-      dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
+      }); if (d4.art === "folge") dok.folgeVon = d4.folgeVon;   // P75 · QCM D4 : ein neuer Folge-LN zeigt auf die signierte Fassung (AUS : d4 = normal, rien)
+      await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste));
+      schnappMerken(setze(liste, dok));   // R3.5.5 : le cliché suit l'écriture de ce tab (version neuve)
+      invalidierenOderMerken(gebuendelt);
+      dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand, ...zeitraumSpur(zeitraum) }, ohneGeste ? { akteur: "Wochenplan (automatisch)", rolle: null } : null);   // P020-F2 (11.11.2026) : une naissance SANS geste est signée de la machine, pas de l'homme connecté
       return { art: "angelegt", dokument: dok };
     }
     // Le contenu se compare sous la MÊME forme normale des deux côtés : un
     // champ que `normDokument` complète ne doit pas passer pour un changement.
-    const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
-    const kandidat = normDokument({ ...letzte, akte: nummer || letzte.akte || null, zeitraum, felder, tabellen, zuErgaenzen });
-    if (kandidat && inhalt(kandidat) === inhalt(letzte)) return { art: "unveraendert", dokument: letzte };
-    const r = neueVersion(letzte, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
+    zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
+    // R35 · 27.10.2026 : le comparatif vit dans fassungInhalt.js — la signature (fassungStand.js) juge par LE MÊME.
+    if (fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return { art: "unveraendert", dokument: letzte }; if (nurGeburt) return { art: "unveraendert", gehalten: true, dokument: letzte };   // K4-PLANFOLGER-TIEFE · 30.10.2026 (PRÜFER-25 Auflage (b)) : `nurGeburt` — der Lade-Durchgang des planFolgers (`anlass: "laden"`) legt nur Geburten an ; eine bestehende Kette wird gehalten, nie versioniert, auch wenn seine Köpfe sie nicht sahen. Gesten (LnwTab, PhaseCSchirme, ketten/repository) rufen ohne die Marke (docs/PLANFOLGER-FRISCHE.md).
+    const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn(),
+      nurBeiAenderung: { akte: nummer, zeitraum } });   // DOK-SCHLANK B : la seconde serrure (objekt.js#neueVersion) — le contenu doit AVOIR changé
+    // La seconde serrure dit la MÊME chose que la première, et de la même
+    // façon : « unveraendert », pas un refus. Deux serrures qui donneraient
+    // deux réponses différentes seraient un changement de comportement
+    // déguisé en garde — et le planFolger, qui lit `art`, verrait passer un
+    // refus là où il attend un non-événement. Retirer l'une OU l'autre laisse
+    // donc le comportement intact ; il faut retirer les DEUX pour refaire
+    // naître les 674 versions vides.
+    if (r.refus && r.refus.code === "inhalt_unveraendert") return { art: "unveraendert", dokument: letzte };
     if (r.refus) return r;
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
-    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
-    invalidateDokumente();
-    dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null });
+    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null, ...(d4.art === "folge" && Array.isArray(sids) ? { sids } : {}),
+      ...(baustelle && !kaesten.has(r.dokument.baustelle) ? { baustelle, sids: sids || r.dokument.sids } : {}) };   // AUD-D08-407 : le Kasten a changé de place — la version neuve range sous la clé d'aujourd'hui
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
+    schnappMerken(setze(liste, neu));
+    invalidierenOderMerken(gebuendelt);
+    dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) }, ohneGeste ? { akteur: "Wochenplan (automatisch)", rolle: null } : null);   // l-revue-b (11.11.2026), sœur de P020-F2 : une VERSION née sans geste est signée de la machine, pas de la personne connectée
+    await vorgaengerAuslagern(letzte, setze(liste, neu));   // DOK-SCHLANK A : la dépassée s'en va si elle le peut (schalter AUS = rien)
     return { art: "neue_version", dokument: neu };
   },
 
@@ -579,7 +731,7 @@ const _ablageRoh = {
     const altNorm = alt ? normDokument(alt) : null;
     if (altNorm && altNorm.unterschriften.length) {
       return { refus: refus("inhalt_unterschrieben", { unterschriften: altNorm.unterschriften.length }) };
-    }
+    } if (kopfStattDokument(d, altNorm)) return { refus: refus("nur_kopf") };   // K3-SCHALTER-D2 : une tête (tables, listenLeser.js) n'écrase jamais la fiche — kopfWache.js
     // 01.10.2026 · §3.3 — `speichern` REMPLACE la fiche entière : c'est bien
     // « une modification ultérieure du brouillon », et elle retire donc la
     // libération comme `korrigieren` le fait. Ne le faire que dans
@@ -597,7 +749,7 @@ const _ablageRoh = {
       grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
     });
     const neu = { ...(zurueck ? zurueck.dokument : d), geaendertAm: jetzt };
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     if (zurueck) {
       dokumentSpur("ausgangsdokument_freigabe_zurueck", neu, {
@@ -606,7 +758,7 @@ const _ablageRoh = {
       });
     }
     return { dokument: neu, freigabeZurueckgenommen: zurueck ? zurueck.freigabe : null };
-  },
+  }, /** R34 · 27.10.2026 (Koordinator, Variante a) — la saisie « In der App ausfüllen » de la Kontrolle : SEULS ses champs, droit dateien || qm_freigabe jugé dans la porte (kontrolleErfassenTuer.js). */ async kontrolleErfassen(dokument, opt = {}) { return kontrolleErfassenTuer(dokument, opt, { lies, schreibe: async (liste, neu) => { await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu)); }, invalidate: invalidateDokumente }); },
 
   /**
    *  30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN DU
@@ -614,7 +766,7 @@ const _ablageRoh = {
    *
    *  « le Leistungsnachweismanager avant l'envoi au Sakra ( ou a qui de
    *  droit ) peut le modifier manuellement ou l'ajuster selon la realite sur
-   *  le terrain … il peut modifier manuellement toutes les infos » (Wilfrid).
+   *  le terrain … il peut modifier manuellement toutes les infos » (Proprietaire).
    *
    *  POURQUOI UN LOT ET PAS UNE CASE À LA FOIS. Un écran de correction change
    *  vingt cases avant d'enregistrer. Vingt appels feraient vingt versions du
@@ -637,7 +789,7 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `versenden`, `geteilt` et
    *  `nachfuehren` : le balayage n'énumère que les objets `…Repository`.
    */
-  async korrigieren(id, gabarit, { aenderungen = [], von = null, grund = "" } = {}) {
+  async korrigieren(id, gabarit, { aenderungen = [], von = null, grund = "", schalter = null } = {}) {
     const nein = wache("korrigieren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -690,7 +842,36 @@ const _ablageRoh = {
     //  `neueVersion` (objekt.js) qui garantit chacun de ces vides. La version
     //  partie n'est pas touchée, et son PDF reste rangé sous son `dateiId`.
     // ============================================================
-    if (istVerteilt(dok)) {
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — « ALS GESENDET MARKIEREN » NE FIGEAIT PAS.
+    //
+    //  Cette branche ne regardait que la marque de distribution. Or le geste
+    //  « Als gesendet markieren » passe par `zustand(id, Z_GESENDET)`, et
+    //  `zustandSetzen` ne pose AUCUNE marque `verteilt` : la correction
+    //  tombait donc dans la branche d'en bas et réécrivait EN PLACE une pièce
+    //  que le manager venait de déclarer partie. La feuille que le
+    //  destinataire a en main et la version rangée différaient alors **sous le
+    //  même numéro de version** — ce que §6.1 interdit mot pour mot.
+    //
+    //  Et ce bouton ne dit rien d'autre que cela : son infobulle est « Für ein
+    //  Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier) »
+    //  (`DokumentAnsicht.jsx` l.1153). C'est le critère que la maison écrit
+    //  elle-même plus bas dans ce fichier (l.1222) : « `versenden` et `teilen`
+    //  figent, eux : la pièce a quitté la maison ». Une pièce partie par
+    //  courriel ou sur papier l'a quittée tout autant.
+    //
+    //  Les trois états qui SUIVENT l'envoi (`DOKUMENT_UEBERGAENGE` : zurück,
+    //  unterschrieben, abgelehnt) ne s'atteignent que depuis « gesendet » : ils
+    //  disent la même chose. La question n'a plus qu'UN corps —
+    //  `vertrauen.js#istUnterwegs` — parce qu'elle était écrite deux fois et
+    //  que les deux copies avaient déjà divergé. Les lectures de l.1830 et
+    //  l.1981 restent les leurs : elles demandent autre chose (« faut-il
+    //  garder la feuille rangée ? »), et `archiviert` y compte aussi.
+    //
+    //  CE QUI NE CHANGE PAS : un BROUILLON se corrige toujours en place, avec
+    //  le retrait de la libération. Ce qui n'est pas parti n'est pas figé.
+    // ------------------------------------------------------------
+    if ((await strengAktiv({ schalter })) ? istUnterwegs(dok) : istVerteilt(dok)) { // A.chef-lib : sous schon_unterwegs_streng (fin de fichier)
       //  BUGS-947/S051-2 — UNE FASSUNG N'A QU'UNE SUITE, ICI AUSSI. La garde
       //  `schon_nachfolger` ne vivait que dans `versionAnlegen` (l.1429) ;
       //  cette branche appelle `neueVersion` en direct, et ni l'une ni l'autre
@@ -703,13 +884,13 @@ const _ablageRoh = {
       if (nachfolger) {
         return { refus: refus("schon_nachfolger", { id: dok.id, nachfolger: nachfolger.id, version: nachfolger.version }) };
       }
-      const r = neueVersion(dok, {
+      const r = neueVersion(dok, { freigabeMitnehmen: !dokFreigabeJeFassungAn(),   // P76 · QCM K10.16b
         id: "dok-" + uid(), jetzt, von: person,
         grund: grund || "Korrektur nach dem Versand",
         felder: arbeit.felder, tabellen: arbeit.tabellen, zuErgaenzen: arbeit.zuErgaenzen,
       });
       if (r.refus) return r;
-      await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+      await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
       invalidateDokumente();
       dokumentSpur("ausgangsdokument_version", r.dokument, {
         vorgaenger: dok.id, vorgaengerVersion: dok.version,
@@ -738,7 +919,7 @@ const _ablageRoh = {
       grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
     });
     const neu = { ...(zurueck ? zurueck.dokument : arbeit), geaendertAm: jetzt };
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_korrigiert", neu, {
       felder: geprueft.aenderungen.filter((a) => a.art === KORREKTUR_ART.FELD).length,
@@ -800,7 +981,7 @@ const _ablageRoh = {
    *
    *  L'agent L3 avait déjà posé `freigeben` : « la libération est une DÉCISION
    *  posée sur la version, avec son auteur, sa date et son motif — un fait que
-   *  le Postfach lit, et que le jour où Wilfrid tranchera un mot d'état on
+   *  le Postfach lit, et que le jour où Proprietaire tranchera un mot d'état on
    *  pourra traduire sans rien perdre ». Tout cela reste, mot pour mot : AUCUN
    *  huitième état n'entre dans `DOKUMENT_ZUSTAENDE`, la décision va dans
    *  `entscheidungen`, et un second appel sur la même version rend
@@ -875,7 +1056,7 @@ const _ablageRoh = {
       ...dok, ausgabe: tirage.ausgabe, geaendertAm: eintrag.am,
       entscheidungen: [...dok.entscheidungen, eintrag],
     });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_freigegeben", neu, {
       wer: person, grund: grund || null, version: neu.version,
@@ -946,16 +1127,20 @@ const _ablageRoh = {
    *  @leser korrekturAnfragen src/modules/dateien/components/DokumentAnsicht.jsx
    *  ============================================================
    */
-  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null } = {}) {
+  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null, grundCode = null, schalter = null } = {}) {   // B-06 (K1E-08) : `grundCode` = le code du motif choisi dans la liste du LN (facultatif ; le texte reste la demande)
     const a = String(art || "").trim();
     if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
     }
     if (a === KORREKTUR_ANFRAGE_ART.MANAGER) {
-      const nein = wache("korrekturAnfordern");
+      // 05.11.2026 — `wache("korrekturAnfordern")` rendait TOUJOURS null : la porte
+      // est dans `ohneWache` (pour les demandes « feld », « kunde », « papier » de
+      // ceux qui ont REÇU le document). La demande du MANAGER est jugée sous
+      // « dateien », comme `korrigieren` : la garde sans exemption la juge.
+      const nein = wacheManager("korrekturAnfordern");
       if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     }
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     if (!istLeistungsnachweisVorlage(dok.vorlage)) {
@@ -963,6 +1148,30 @@ const _ablageRoh = {
     }
     const person = akteurPerson(von);
     if (!person) return { refus: refus("ohne_person", { von: von == null ? null : String(von) }) };
+    // ------------------------------------------------------------
+    //  14.11.2026 · P52(2) = A18 (décision M4, variante A) — LA DEMANDE « feld »
+    //  EST JUGÉE SOUS « dateien », AVEC UNE EXEMPTION NOMMÉE : celui qui a REÇU
+    //  le document peut signaler un écart (§3.2), même sans ce droit.
+    //
+    //  Jugée ICI et non à la l.1140 : l'exemption se lit sur le DOCUMENT, qui
+    //  n'existe qu'après `liesFuer`. Le bloc du MANAGER ne bouge donc pas d'une
+    //  ligne, et la clause ⑤ de gs0-la-garde-ecartee-ne-juge-rien, qui mesure
+    //  le PREMIER appel de `wacheManager`, le trouve inchangé.
+    //
+    //  CE QUI SE FERME : un PROFIL de la matrice sans « dateien » (un
+    //  `statistiker`) écrivait une demande sur n'importe quel Nachweis de la
+    //  maison, sans l'avoir jamais reçu. CE QUI NE BOUGE PAS : le terrain. Deux
+    //  raisons, toutes deux mesurées — `torwache.js:78` se tait devant tout mot
+    //  hors matrice (« mitarbeiter » compris), et l'exemption nommée couvre le
+    //  profil qui a reçu la pièce. Interrupteur AUS (fin de fichier) : éteint,
+    //  rien ne change.
+    // ------------------------------------------------------------
+    if (a === KORREKTUR_ANFRAGE_ART.FELD && (await feldRechtAktiv({ schalter }))) {
+      const nein = wacheManager("korrekturAnfordern");
+      if (nein && !istEmpfaengerDesDokuments(dok, person)) {
+        return { refus: refus("keine_berechtigung", { grund: nein }) };
+      }
+    }
     if (!String(grund || "").trim()) return { refus: refus("ohne_genannten_mangel", { art: a }) };
     if (Array.isArray(zellen) && zellen.length) {
       const G = normGabaritFuerAnfrage(gabarit || gabaritFuerDokument(dok));
@@ -977,7 +1186,7 @@ const _ablageRoh = {
     }
     const jetzt = new Date().toISOString();
     const eintrag = entscheidungEintrag({
-      art: D_KORREKTUR, am: jetzt, von: person, version: dok.version, grund,
+      art: D_KORREKTUR, am: jetzt, von: person, version: dok.version, grund, grundCode,
       anfrageArt: a, zellen,
     });
     if (!eintrag) return { refus: refus("ohne_person") };
@@ -1003,7 +1212,7 @@ const _ablageRoh = {
       return { dokument: dok, korrektur: gleicheOffen, anfrage: schon, aufgabe: schon ? schon.aufgabe : null, wiederholung: true };
     }
     const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    if (kettenStaende.has(liste)) await schreibeFuer(liste, neu); else await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));   // r363.8
     invalidateDokumente();
     const gelesen = korrekturAnfrageAusEntscheidung(eintrag);
     dokumentSpur("ausgangsdokument_korrektur_angefordert", neu, {
@@ -1035,7 +1244,7 @@ const _ablageRoh = {
    *  @feststellung
    */
   async geoeffnet(id, { von = null, maId = null } = {}) {
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const person = akteurPerson(von);
@@ -1045,7 +1254,7 @@ const _ablageRoh = {
     });
     if (r.refus) return r;
     if (r.wiederholung) return { dokument: dok, eintrag: r.eintrag, wiederholung: true };
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    if (kettenStaende.has(liste)) await schreibeFuer(liste, r.dokument); else await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));   // r363.8
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_geoeffnet", r.dokument, { wer: person, maId: maId || null });
     return { dokument: r.dokument, eintrag: r.eintrag, wiederholung: false };
@@ -1086,7 +1295,7 @@ const _ablageRoh = {
    *  @feststellung
    */
   async heruntergeladen(id, { von = null } = {}) {
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const person = akteurPerson(von);
@@ -1106,7 +1315,7 @@ const _ablageRoh = {
     // `teilen`, et le fait du téléchargement est déjà écrit par la ligne
     // ci-dessus. `verteilt` rend l'état du document, pas l'effet de ce geste.
     const neu = r.dokument;
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    if (kettenStaende.has(liste)) await schreibeFuer(liste, neu); else await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));   // r363.8
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_heruntergeladen", neu, { wer: person, datei: dateiId });
     return { dokument: neu, eintrag: r.eintrag, verteilt: !!neu.verteilt };
@@ -1116,7 +1325,7 @@ const _ablageRoh = {
    *  30.09.2026 · Wortlaut 263 ⑥ — LE LN SIGNÉ REVIENT AU MANAGER.
    *
    *  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et
-   *  egalement renvoyer par pdf au leistungsnachweis manager » (Wilfrid).
+   *  egalement renvoyer par pdf au leistungsnachweis manager » (Proprietaire).
    *
    *  Rend `{ refus }` ou `{ dateiId, gemeldet, dokument, datei, plan }`.
    *
@@ -1131,7 +1340,7 @@ const _ablageRoh = {
    *  porte refuse tant que le document ne porte aucune signature
    *  (`rueckmeldungVorbereiten`).
    *
-   *  01.10.2026 · Wortlaut 312 — QUI PEUT RENDRE. Wilfrid a tranché (« fait
+   *  01.10.2026 · Wortlaut 312 — QUI PEUT RENDRE. Proprietaire a tranché (« fait
    *  selon ton vorschlag ») : celui qui a REÇU le document (il l'a ouvert, la
    *  circulation le nomme), celui qui l'a SIGNÉ, ou un profil qui tient les
    *  documents de la maison (la garde du domaine, celle de `freigeben`).
@@ -1140,7 +1349,7 @@ const _ablageRoh = {
    *  @recht-folgt-tatsache unterschriften
    */
   async anManagerZurueck(id, gabarit, { von = null } = {}) {
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     {
@@ -1173,7 +1382,7 @@ const _ablageRoh = {
         rueckmeldung: r.rueckmeldung, datei: null, plan: null,
       };
     }
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    if (kettenStaende.has(liste)) await schreibeFuer(liste, r.dokument); else await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));   // r363.8
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_zurueck_an_manager", r.dokument, {
       datei: r.datei.name, seiten: r.plan.seiten, ueberlaeufe: r.plan.ueberlaeufe.length,
@@ -1195,7 +1404,7 @@ const _ablageRoh = {
    *  DEUX POSTFÄCHER.
    *
    *  « si le zuordnung est fait ds l un des 2 module..le sortierung se fait
-   *  automatiquement dans lautre » (Wilfrid). C'est possible d'UNE façon :
+   *  automatiquement dans lautre » (Proprietaire). C'est possible d'UNE façon :
    *  qu'il n'y ait qu'un rangement. Aucun des deux écrans ne possède un champ
    *  à lui ; les deux appellent CETTE porte, et les deux relisent la même
    *  fiche. Le tri des deux côtés en découle, sans double saisie.
@@ -1276,7 +1485,7 @@ const _ablageRoh = {
       ...dok, ...ziel, geaendertAm: jetzt,
       entscheidungen: [...dok.entscheidungen, entscheidung],
     });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_zugeordnet", neu, {
       vorher: vorher.baustelle, nachher: ziel.baustelle,
@@ -1314,7 +1523,7 @@ const _ablageRoh = {
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
   async papierLnAnlegen({ datei, herkunft = "", empfangAm = null, modell = null,
-    zuordnung = null, grund = "", von = null } = {}) {
+    zuordnung = null, grund = "", von = null, [ABSICHT]: absicht = null } = {}) {
     const nein = wache("papierLnAnlegen");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!datei || !datei.data) return { refus: refus("keine_datei") };
@@ -1346,11 +1555,20 @@ const _ablageRoh = {
         && d.eingang.empreinte === empreinte).sort((a, b) => b.version - a.version)[0] || null
       : null;
     if (schon) {
-      return { dokument: schon, dateiId: schon.rueckgabe ? schon.rueckgabe.dateiId : null, wiederholung: true };
+      // 05.11.2026 — LE DÉPÔT D'UNE TENTATIVE PERDUE NE RESTE PAS ORPHELIN. Deux
+      // onglets déposent le même scan : celui-ci a déjà rangé son fichier
+      // (tentative 1), puis l'écriture de la fiche tombe en collision ; la
+      // reprise relit la liste et y trouve la fiche de l'autre onglet. Le
+      // fichier de la tentative 1 restait alors dans le fileindex, sans fiche
+      // (mesuré au banc, STALE VERSION/CAS, 28.11). On le retire.
+      const eigen = absicht && absicht.depot && absicht.dateiId;
+      const fremd = schon.rueckgabe ? schon.rueckgabe.dateiId : null;
+      if (eigen && eigen !== fremd) { try { await dateiEntfernen(eigen); } catch (e) { console.warn("[dokumentAblage] verwaister Upload bleibt", eigen, e); } }
+      return { dokument: schon, dateiId: fremd, wiederholung: true };
     }
     const jetzt = new Date().toISOString();
-    const dateiId = "dokr-" + uid();
-    await saveFile(dateiId, datei);
+    const dateiId = absicht ? (absicht.dateiId = absicht.dateiId || "dokr-" + uid()) : "dokr-" + uid();   // W2 P07 : une id par GESTE, pas par reprise
+    await einmalAblegen(absicht, dateiId, datei);
     const dok = neuesDokument({
       id: "dok-" + uid(),
       // Un modèle non confirmé RESTE inconnu : le vordruck du Papier-LN le
@@ -1374,7 +1592,7 @@ const _ablageRoh = {
       verlauf: [{ von: null, nach: Z_ZURUECK, am: jetzt, wer: von || null,
         grund: grund || "Papier-Leistungsnachweis erfasst" }],
     });
-    await sSet(DOKUMENTE_KEY, setze(liste, fertig));
+    await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_papier_erfasst", fertig, {
       datei: fertig.rueckgabe.name || null, herkunft: fertig.eingang.quelle,
@@ -1412,9 +1630,19 @@ const _ablageRoh = {
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     if (!istLeistungsnachweisVorlage(dok.vorlage)) {
       return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
-    }
+    } if (lnAnnehmenNachZuordnungAn() && (!String(dok.baustelle || "").trim() || !(dok.zeitraum && String(dok.zeitraum.von || "").trim() && String(dok.zeitraum.bis || "").trim()))) return { refus: refus("ohne_zuordnung") };   // P76 · QCM K10.3b (AN ln:annehmen_nach_zuordnung) : erst zuordnen, dann annehmen — dieselbe Regel wie postfach.js#naechsteAktion (ZUORDNEN)
     const hatPapier = !!(dok.rueckgabe && String(dok.rueckgabe.dateiId || "").trim());
     if (!dok.unterschriften.length && !hatPapier) return { refus: refus("nichts_zu_pruefen") };
+    // 04.11.2026 · AUD-D08-402 (Business-Audit) — UN LN SANS BAUSTELLE NI
+    // LEISTUNGSZEITRAUM S'ACCEPTAIT. Mesuré sur Staging : un Papier-LN déposé
+    // sans Zuordnung (baustelle, zeitraum, sids nuls) portait « angenommen ».
+    // Le concept (§3, §5) : un scan déposé = « reçu, à vérifier » ; le manager
+    // contrôle avant d'accepter, et un scan sans Zuordnung « bleibt nicht
+    // zugeordnet ». On n'accepte pas pour la suite du traitement (facturation,
+    // couverture) une pièce qu'aucun chantier ni aucune période ne porte.
+    if (!String(dok.baustelle || "").trim() || !(dok.zeitraum && String(dok.zeitraum.von || "").trim())) {
+      return { refus: refus("zuordnung_fehlt", { baustelle: dok.baustelle || null, zeitraum: dok.zeitraum || null }) };
+    }
     const letzte = dok.entscheidungen.filter((e) => e.art === D_ANGENOMMEN || e.art === D_KORREKTUR)
       .sort((a, b) => String(a.am).localeCompare(String(b.am))).pop() || null;
     if (letzte && letzte.art === D_ANGENOMMEN && letzte.version === dok.version) {
@@ -1431,13 +1659,38 @@ const _ablageRoh = {
     });
     if (!eintrag) return { refus: refus("ohne_person") };
     const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_angenommen", neu, {
       wer: von || null, grund: grund || null, version: neu.version,
       beweise: eintrag.beweise.join(", "),
     });
     return { dokument: neu, annahme: eintrag };
+  },
+
+
+  /**
+   *  04.11.2026 · AUD-D08-403 (Business-Audit) — « ANNAHME ZURÜCKNEHMEN ».
+   *  L'acceptation se reprend avec un motif (LnManagementView : « Die
+   *  Entscheidung kann später mit einem Grund zurückgenommen werden ») ; dans
+   *  le flux document le seul chemin était « Korrektur anfordern », qui dit
+   *  autre chose. Cette porte écrit la MÊME décision (D_KORREKTUR, qui rouvre
+   *  le contrôle, Q-B1), sous son propre code de motif
+   *  (`annahme_zurueckgenommen`) : aucun lecteur nouveau, et le Verlauf dit
+   *  « Annahme zurückgenommen ». Refusée sans acceptation en vigueur.
+   *  @rueckweg akzeptieren
+   */
+  async akzeptanzZuruecknehmen(id, { von = null, grund = "" } = {}) {
+    const nein = wache("akzeptanzZuruecknehmen");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    if (!String(grund || "").trim()) return { refus: refus("ohne_genannten_mangel", { art: "annahme_zurueck" }) };
+    const liste = await liesFuer(id);
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const letzte = (dok.entscheidungen || []).filter((e) => e.art === D_ANGENOMMEN || e.art === D_KORREKTUR)
+      .sort((a, b) => String(a.am).localeCompare(String(b.am))).pop() || null;
+    if (!letzte || letzte.art !== D_ANGENOMMEN || letzte.version !== dok.version) return { refus: refus("nicht_angenommen", { id: dok.id }) };
+    return this.korrekturAnfordern(id, { von, grund: `Annahme zurückgenommen: ${String(grund).trim()}`, grundCode: "annahme_zurueckgenommen" });
   },
 
 
@@ -1458,11 +1711,12 @@ const _ablageRoh = {
       return { refus: refus("schon_nachfolger", { id: alt.id, nachfolger: nachfolger.id, version: nachfolger.version }) };
     }
     const jetzt = new Date().toISOString();
-    const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
+    const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen, freigabeMitnehmen: !dokFreigabeJeFassungAn() });   // P76 · QCM K10.16b (AUS : la reprise d'hier)
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_version", r.dokument, { vorgaenger: alt.id, vorgaengerVersion: alt.version, grund: grund || null });
+    await vorgaengerAuslagern(alt, setze(liste, r.dokument));   // DOK-SCHLANK A : idem, par le MÊME chemin
     return r;
   },
 
@@ -1480,7 +1734,7 @@ const _ablageRoh = {
     if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const r = zustandSetzen(alt, nach, { jetzt: new Date().toISOString(), von, grund });
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument)); if (nach === Z_ARCHIVIERT) await ketteArchivieren(setze(liste, r.dokument), alt, { von, grund });   // P75 · QCM D4 ③ (AUS ln:folge_ln : rien)
     invalidateDokumente();
     if (nach === Z_GESENDET) dokumentSpur("ausgangsdokument_gesendet", r.dokument, { grund: grund || null });
     else if (nach === Z_ABGELEHNT) dokumentSpur("ausgangsdokument_abgelehnt", r.dokument, { grund: grund || null });
@@ -1521,7 +1775,7 @@ const _ablageRoh = {
     const person = akteurPerson(von);
     const r = zustandSetzen(alt, Z_ARCHIVIERT, { jetzt: new Date().toISOString(), von: person, grund: clean(grund) });
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument)); await ketteArchivieren(setze(liste, r.dokument), alt, { von: person, grund: clean(grund) });   // P75 · QCM D4 ③ (AUS ln:folge_ln : rien)
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_archiviert", r.dokument, {
       von: alt.zustand, wer: person, grund: clean(grund), version: alt.version,
@@ -1535,7 +1789,7 @@ const _ablageRoh = {
    *  c'est un humain qui lit la pièce et décide — l'application ne fabrique
    *  jamais une signature.
    */
-  async rueckgabe(id, { datei, woche = "", version = null, von = null } = {}) {
+  async rueckgabe(id, { datei, woche = "", version = null, von = null, [ABSICHT]: absicht = null } = {}) {
     const nein = wache("rueckgabe");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -1559,19 +1813,19 @@ const _ablageRoh = {
       && Number(vorhanden.version) === Number(version) && String(vorhanden.woche || "") === String(woche || "")) {
       return { dokument: alt, wiederholung: true };
     }
-    const eintrag = { dateiId: "dokr-" + uid(), name: datei.name || "", woche, version, von, empreinte: empreinte || null };
+    const eintrag = { dateiId: absicht ? (absicht.dateiId = absicht.dateiId || "dokr-" + uid()) : "dokr-" + uid(), name: datei.name || "", woche, version, von, empreinte: empreinte || null };   // W2 P07 : une id par geste
     // Le rapprochement est jugé AVANT que l'octet parte au magasin : un
     // fichier déposé sur une version qui ne circule plus resterait orphelin.
     const passt = rapprochungPasst(alt, eintrag);
     if (passt) return { refus: passt };
-    await saveFile(eintrag.dateiId, datei);
+    await einmalAblegen(absicht, eintrag.dateiId, datei);
     const jetzt = new Date().toISOString();
     const r = rueckgabeAufObjekt(alt, eintrag, { jetzt });
     if (r.refus) return r;
     // La pièce est là : l'état peut maintenant dire « zurück erhalten ».
     const z = zustandSetzen(r.dokument, "zurück erhalten", { jetzt, von, grund: "Rückgabe hinterlegt" });
     const fertig = z.refus ? r.dokument : z.dokument;
-    await sSet(DOKUMENTE_KEY, setze(liste, fertig));
+    await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_rueckgabe", fertig, { woche: woche || null, version, datei: eintrag.name || null });
     return { dokument: fertig, wiederholung: false, ...(z.refus ? { hinweis: z.refus } : {}) };
@@ -1585,7 +1839,7 @@ const _ablageRoh = {
    *  Q-B1 ① — un constat : la pièce tirée est sortie, elle n'a pas de retour.
    *  @feststellung
    */
-  async exportieren(id, gabarit, { von = null } = {}) {
+  async exportieren(id, gabarit, { von = null, pruefungen = null } = {}) {   // CORR-LIB 1 (L4) : même option facultative que `versenden`
     const nein = wache("exportieren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -1598,7 +1852,7 @@ const _ablageRoh = {
     //  reellement envoye, sur une piece deja distribuee ou signee. Un export
     //  reste permis — c'est une lecture — mais il ne touche plus l'`ausgabe`
     //  rangee : la feuille partie garde la sienne.
-    const tirage = await pdfAblegen(gabarit, dok, { von });
+    const tirage = await pdfAblegen(gabarit, dok, { von, pruefungen });
     const { datei, plan } = tirage;
     const schonUnterwegs = istVerteilt(dok)
       || [Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT].includes(dok.zustand);
@@ -1612,7 +1866,7 @@ const _ablageRoh = {
     if (schonUnterwegs) {
       // rien a ranger : la feuille partie garde sa fiche telle quelle
     } else {
-      await sSet(DOKUMENTE_KEY, setze(liste, neu));
+      await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
       invalidateDokumente();
     }
     dokumentSpur("ausgangsdokument_exportiert", neu, {
@@ -1632,7 +1886,7 @@ const _ablageRoh = {
   /**
    *  30.09.2026 · Wortlaut 248 et 251 — L'ENVOI DANS L'APP : UN ACTE, UN DROIT.
    *
-   *  « oui pour tous les profils, continue » (Wilfrid). La porte fait l'acte
+   *  « oui pour tous les profils, continue » (Proprietaire). La porte fait l'acte
    *  entier, sous le SEUL domaine « dokument-senden » (ALLE_PROFILE, retirable
    *  par la Geschäftsführung) : juger la règle du modèle, tirer le PDF et le
    *  ranger au magasin d'octets, sonner chez chaque personne qui a accès à
@@ -1655,7 +1909,7 @@ const _ablageRoh = {
    *  Q-B1 ① — un constat : la pièce envoyée est sortie, elle n'a pas de retour.
    *  @feststellung
    */
-  async versenden(id, gabarit, { empfaenger = [], von = null, sammelverantwortlicher = null, einsaetze = null, profile = null } = {}) {
+  async versenden(id, gabarit, { empfaenger = [], von = null, sammelverantwortlicher = null, einsaetze = null, profile = null, pruefungen = null } = {}) {   // CORR-LIB 1 (L4) : `pruefungen` facultatif — les coches que l'hôte passe déjà à « PDF ansehen » ; sans lui, rien ne change
     const nein = wache("versenden");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -1700,7 +1954,7 @@ const _ablageRoh = {
       const gewaehltName = typeof sammelverantwortlicher === "object" && sammelverantwortlicher
         ? sammelverantwortlicher.name : sammelverantwortlicher;
       const treffer = (kandidaten || []).find((k) => k.name === String(gewaehltName || "").trim())
-        || (kandidaten || []).find((k) => k.name.toLowerCase() === String(gewaehltName || "").trim().toLowerCase())
+        || (kandidaten || []).find((k) => gleicherName(k.name, String(gewaehltName || "").trim())) // n°49 : le juge de la maison (fin de fichier)
         || null;
       sammel = treffer
         ? { name: treffer.name, maId: treffer.maId, drole: treffer.drole, grund: treffer.grund }
@@ -1723,7 +1977,7 @@ const _ablageRoh = {
     const erreicht = schonErreicht(dok);
     const neueLeute = leute.filter((p) => !erreicht.has(empfaengerAdresse(p)));
     const sammelGleich = sammel === null
-      || (dok.sammelverantwortlicher !== null && dok.sammelverantwortlicher.name === sammel.name);
+      || (dok.sammelverantwortlicher !== null && gleicherName(dok.sammelverantwortlicher.name, sammel.name)); // n°49 (fin de fichier)
     if (!neueLeute.length && sammelGleich) {
       return {
         dokument: dok, gesendet: 0, datei: null, plan: null, wiederholung: true,
@@ -1731,10 +1985,32 @@ const _ablageRoh = {
       };
     }
 
-    const tirage = await pdfAblegen(gabarit, dok, { von });
-    const { datei, plan, dateiId } = tirage;
+    const tirage = await pdfAblegen(gabarit, dok, { von, pruefungen });
+    const { datei, plan } = tirage;
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — UN SECOND ENVOI NE REMPLACE PAS LA FEUILLE
+    //  DÉJÀ PARTIE. C'est le motif de BUGS-947/S050-6, qui a été corrigé dans
+    //  `exportieren` et pas ici : `versenden` remplaçait `ausgabe` sans
+    //  regarder l'état. Or ajouter UN destinataire oublié à une pièce déjà
+    //  distribuée ou signée est le geste normal de cette porte (Q-B1 ⑥), et il
+    //  tirait un PDF neuf — jsPDF date chaque fabrication, donc d'autres
+    //  octets et une autre empreinte. `praesentierteEmpreinte` retombe sur
+    //  `ausgabe.empreinte` quand il n'y a pas de freigabe : une signature prise
+    //  HORS LIGNE sur le terrain revenait alors en réexamen
+    //  (« freigabe_geaendert ») parce que le bureau avait ajouté un lecteur,
+    //  alors que rien du contenu n'avait changé. §3.3 le dit : « la version est
+    //  PARTIE : son contenu est arrêté ici », et une correction fait la version
+    //  suivante.
+    //  Le destinataire oublié reçoit donc LA MÊME feuille que les autres
+    //  (l'`ausgabe` rangée), et non une refabrication. Si son binaire a
+    //  disparu, le tirage de secours sert — mieux une feuille qu'un lien mort.
+    // ------------------------------------------------------------
+    const schonUnterwegs = istVerteilt(dok)
+      || [Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT].includes(dok.zustand);
+    const alteAusgabe = schonUnterwegs && dok.ausgabe && String((dok.ausgabe.dateiId) || "").trim() ? dok.ausgabe : null;
+    const dateiId = alteAusgabe ? String(alteAusgabe.dateiId).trim() : tirage.dateiId;
     const jetzt = new Date().toISOString();
-    let neu = { ...dok, ausgabe: tirage.ausgabe, ...(sammel ? { sammelverantwortlicher: sammel } : {}) };
+    let neu = { ...dok, ...(alteAusgabe ? {} : { ausgabe: tirage.ausgabe }), ...(sammel ? { sammelverantwortlicher: sammel } : {}) };
     const meldungen = appMeldungen(neu, gabarit, neueLeute, { dateiId, von });
     await notificationsRepository.sendeAlle(meldungen);
 
@@ -1757,12 +2033,16 @@ const _ablageRoh = {
     if (!u.refus) neu = u.dokument;
     // §3.3 — la version est PARTIE : son contenu est arrêté ici, sans attendre
     // une signature. Une correction ultérieure fera la version suivante.
-    neu = verteiltMarkieren(neu, { am: jetzt, von, dateiId, weg: VERTEIL_WEG.APP, empreinte: tirage.empreinte });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    neu = verteiltMarkieren(neu, { am: jetzt, von, dateiId, weg: VERTEIL_WEG.APP,
+      empreinte: alteAusgabe ? (alteAusgabe.empreinte || null) : tirage.empreinte });
+    await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_exportiert", neu, {
       datei: datei.name, seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length, offenePflicht: 0,
-      empreinte: tirage.empreinte || null,
+      empreinte: (alteAusgabe ? alteAusgabe.empreinte : tirage.empreinte) || null,
+      //  l-revue-b — comme `exportieren` (S050-6) : le journal dit que l'ausgabe
+      //  rangée n'a pas bougé, pour qu'un lecteur ne cherche pas une feuille neuve.
+      ausgabeUnveraendert: alteAusgabe ? true : undefined,
     });
     dokumentSpur("ausgangsdokument_gesendet", neu, {
       weg: "app", an: namen, meldungen: meldungen.length, grund,
@@ -1840,7 +2120,7 @@ const _ablageRoh = {
       dateiId: neu.ausgabe && neu.ausgabe.dateiId ? String(neu.ausgabe.dateiId) : null,
     });
     if (neu !== dok) {
-      await sSet(DOKUMENTE_KEY, setze(liste, neu));
+      await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
       invalidateDokumente();
     }
     dokumentSpur("ausgangsdokument_gesendet", neu, {
@@ -1879,7 +2159,7 @@ const _ablageRoh = {
     // L5, §3.5 — la session du mode client (`kundenModusSitzung`), ou `null`.
     kundenModus = null,
   } = {}) {
-    const liste = await lies();
+    const liste = await liesFuer(id);   // r363.8
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     // ------------------------------------------------------------
@@ -1909,14 +2189,42 @@ const _ablageRoh = {
     // endormi ; les confondre ferait d'une heure de confort une preuve. Aucune
     // des deux n'est présentée comme un horodatage certifié.
     const empfangAm = new Date().toISOString();
+    // ------------------------------------------------------------
+    //  04.11.2026 · AUD-D08-420 (Business-Audit) — DES SIGNATURES SANS PREUVE.
+    //  Mesuré sur Staging : deux signatures LNW sans `ereignisId` ni
+    //  `inhaltEmpreinte`, et une signée sept jours AVANT le premier jour du
+    //  Leistungszeitraum. Le concept §6.2 : chaque signature garde l'heure de
+    //  réception, l'identifiant de l'événement et l'empreinte du contenu
+    //  présenté. Trois règles de la porte :
+    //   ① sans PDF libéré ni tirage, l'empreinte est celle du CONTENU de la
+    //     version (`inhalt-sha256:` + felder/tabellen/zeitraum/version), nommée
+    //     comme telle — jamais confondue avec celle d'un PDF ;
+    //   ② un appelant sans identifiant d'événement (hors mode client, qui
+    //     l'exige lui-même) reçoit un identifiant de la porte (`srv-…`) : la
+    //     trace existe, l'idempotence reste celle des appelants qui en passent ;
+    //   ③ un Leistungsnachweis ne se signe pas avant le premier jour de sa
+    //     prestation (refus « vor_der_leistung »).
+    // ------------------------------------------------------------
+    const gesteZeit = String(zeit || "").trim() || empfangAm;
+    const ab = dok.zeitraum && typeof dok.zeitraum === "object" ? String(dok.zeitraum.von || "").slice(0, 10) : "";
+    if (istLeistungsnachweisVorlage(dok.vorlage) && /^\d{4}-\d{2}-\d{2}$/.test(ab) && berlinTag(gesteZeit) && berlinTag(gesteZeit) < ab) {
+      return { refus: refus("vor_der_leistung", { ab, am: gesteZeit }) };
+    }
+    const kennungDerPorte = String(ereignisId || "").trim() || (kundenModus ? "" : "srv-" + String(ereignisKennungNeu()).replace(/^kmo-/, ""));
+    let empreinteDesInhalts = praesentierteEmpreinte(dok);
+    if (!empreinteDesInhalts) {
+      try {
+        empreinteDesInhalts = "inhalt-sha256:" + await sha256Hex(new TextEncoder().encode(JSON.stringify([dok.id, dok.version || 1, dok.zeitraum || null, dok.felder || null, dok.tabellen || null])));
+      } catch { empreinteDesInhalts = null; }
+    }
     // Wortlaut 510 : les zones de ligne du document, avec celles du gabarit.
     const r = unterschreibenAufObjekt(dok, zonenVon(gabarit, dok), {
-      zone, person, bild, kundenName, einsaetze,
-      zeit: String(zeit || "").trim() || empfangAm,
-      ereignisId, empfangAm, angaben, kundenModus,
+      zone, person: await mitKonto(person), bild, kundenName, einsaetze,   // T41 : AUS = la même personne
+      zeit: gesteZeit,
+      ereignisId: kennungDerPorte, empfangAm, angaben, kundenModus,
       // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ : celle du PDF
-      // libéré, à défaut celle du dernier tirage rangé. Pas un second hachage.
-      inhaltEmpreinte: praesentierteEmpreinte(dok),
+      // libéré, à défaut celle du dernier tirage rangé ; à défaut (AUD-D08-420), celle du contenu.
+      inhaltEmpreinte: empreinteDesInhalts,
       papier: papierPflichten(gabarit, dok),
     });
     if (r.refus) return r;
@@ -1942,9 +2250,50 @@ const _ablageRoh = {
     // dans `rueckmeldung`, et l'écran le dit.
     let fertig = r.dokument;
     let rueck = null;
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — LA CLOCHE DU RETOUR NE PART PLUS AVANT QUE LE
+    //  SERVEUR PORTE LA SIGNATURE.
+    //
+    //  CE QUI SE PASSAIT. Sur la DERNIÈRE signature d'un Leistungsnachweis, le
+    //  retour au LN-Manager (PDF tiré et déposé, cloches, trace au Verlauf)
+    //  partait AVANT l'écriture et AVANT `uebernahmePruefen`. Quand la garde du
+    //  compte Mitarbeiter (trg_15) recousait la liste sans la signature —
+    //  `dokument_setzen` répond « ok » —, le manager avait déjà reçu
+    //  « Unterschrieben von … » et le serveur gardait « gesendet ». L'en-tête du
+    //  hotfix r363.1 NOMME ce défaut (unterschriftUebernommen.js) ; il a corrigé
+    //  la phrase de l'appareil, pas la cloche.
+    //
+    //  CE QUI CHANGE, ET CE QUI NE CHANGE PAS. Le retour est PRÉPARÉ ici sans
+    //  sonner (`laeuten: false`) ; la fiche part en UNE écriture avec la
+    //  signature, comme avant — la garde du compte Mitarbeiter n'accepte le
+    //  retour qu'avec elle (mesuré au serveur réel, k4 ① : scindée en deux
+    //  écritures, la fiche du retour est recousue et le serveur n'en garde
+    //  rien). Les cloches et la trace partent APRÈS `uebernahmePruefen`, comme
+    //  la cloche de Wortlaut 526 ② trente lignes plus bas (« après l'écriture :
+    //  une cloche ne raconte pas un geste que la fiche ne porte pas »).
+    //
+    //  CE QUI RESTE IMPARFAIT, ET DIT. Le PDF du retour est tiré et déposé
+    //  avant la confirmation : si le serveur ne prend pas la signature, il
+    //  reste au magasin sans fiche qui le porte. Il est alors NOMMÉ dans la
+    //  trace du refus (`rueckwegDatei`), au lieu de disparaître sans témoin —
+    //  on n'efface rien ici (règle : on archive, on ne supprime pas).
+    //  La règle « les cloches AVANT la fiche » de `rueckmeldungVorbereiten`
+    //  garde son sens : la fiche n'est lue comme « rendu » par personne tant
+    //  que la porte n'a pas rendu `rueckmeldung`, et une sonnerie qui échoue
+    //  sort en `rueckweg_fehlgeschlagen` — jamais en silence.
+    // ------------------------------------------------------------
+    let rueckweg = null;   // le retour PRÉPARÉ : ni sonné, ni tracé
     if (r.vollstaendig && istLnwVorlage(fertig.vorlage)) {
       try {
-        const z = await rueckmeldungVorbereiten(fertig, gabarit, { von: u.name });
+        // l-revue-b (11.11.2026) — LE RETOUR EST LE GESTE DE LA MAISON, PAS
+        // DU CLIENT. En mode client, `u.name` est le nom TAPÉ par le client et
+        // `u.von` le compte sur l'appareil duquel il a signé. La cloche du
+        // manager dit « Unterschrieben von: … » (les signataires, le client
+        // compris) PUIS « Zurückgemeldet von … » : y mettre le nom du client
+        // attribuait à quelqu'un d'EXTÉRIEUR une action qu'il n'a pas faite.
+        // L5, §3.5 : « deux personnes restent distinguées ». Hors mode client,
+        // `u.von` est nul et rien ne change : c'est le signataire.
+        const z = await rueckmeldungVorbereiten(fertig, gabarit, { von: u.von || u.name, laeuten: false });
         if (z.refus) rueck = { refus: z.refus };
         else if (z.wiederholung) {
           // §3.6 — le retour existe déjà pour cette version et ces preuves : il
@@ -1952,20 +2301,7 @@ const _ablageRoh = {
           rueck = { dateiId: z.dateiId, gemeldet: 0, an: z.drolen, wiederholung: true };
         } else {
           fertig = z.dokument;
-          // §3.6 — « LE RETOUR AUTOMATIQUE DÉCLARE LES OBLIGATIONS PAPIER
-          // ENCORE OUVERTES. » Le digital complet le déclenche (c'est bien
-          // `vollstaendig`, le total des zones signables), et ce qui reste à
-          // signer de la main part AVEC lui : la cloche le dit, la fiche le
-          // garde, et personne ne lit « rendu » comme « clos ».
-          rueck = {
-            dateiId: z.dateiId, gemeldet: z.gemeldet, an: z.drolen,
-            wiederholung: false, papierOffen: z.papierOffen,
-          };
-          dokumentSpur("ausgangsdokument_zurueck_an_manager", fertig, {
-            datei: z.datei.name, seiten: z.plan.seiten, ueberlaeufe: z.plan.ueberlaeufe.length,
-            an: z.drolen.join(", "), meldungen: z.gemeldet, wer: u.name, automatisch: true,
-            papierOffen: z.papierOffen === null ? null : z.papierOffen.join("; "),
-          });
+          rueckweg = z;
         }
       } catch (e) {
         //  BUGS-947/S050-8 — LE MOTIF DISAIT LE CONTRAIRE DE CE QUI S'ETAIT
@@ -1980,7 +2316,34 @@ const _ablageRoh = {
         }) };
       }
     }
-    await sSet(DOKUMENTE_KEY, setze(liste, fertig));
+    if (kettenStaende.has(liste)) await schreibeFuer(liste, fertig); else await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig)); { const nein = await uebernahmePruefen({ id: fertig.id, u, person, kundenModus, lies: kettenStaende.has(liste) ? () => liesFuer(fertig.id) : lies, wartet: () => ausstehendeSchreibungen().some((x) => x && typeof x.key === "string" && x.key.endsWith(DOKUMENTE_KEY)), vormerken: () => nachpruefenVormerken({ id: fertig.id, u, person, kundenModus }) }); if (nein) { invalidateDokumente(); dokumentSpur("ausgangsdokument_unterschrift_nicht_uebernommen", fertig, { zone: u.zone, name: u.name, ereignisId: u.ereignisId || null, imAuftragVon: u.von || null, rueckwegDatei: rueckweg ? rueckweg.dateiId : null }); return nein; } }   // K4-SIGNATUR (r363.1) : erst « gespeichert », wenn der Server die Unterschrift trägt — die MA-Wache näht still um (unterschriftUebernommen.js)
+    // l-revue-b — LES CLOCHES DU RETOUR, MAINTENANT QUE LE SERVEUR PORTE LA
+    // SIGNATURE. §3.6 — « LE RETOUR AUTOMATIQUE DÉCLARE LES OBLIGATIONS PAPIER
+    // ENCORE OUVERTES. » Le digital complet le déclenche (c'est bien
+    // `vollstaendig`, le total des zones signables), et ce qui reste à signer
+    // de la main part AVEC lui : la cloche le dit, la fiche le garde, et
+    // personne ne lit « rendu » comme « clos ».
+    if (rueckweg) {
+      try {
+        await notificationsRepository.sendeAlle(rueckweg.meldungen);
+        rueck = {
+          dateiId: rueckweg.dateiId, gemeldet: rueckweg.meldungen.length, an: rueckweg.drolen,
+          wiederholung: false, papierOffen: rueckweg.papierOffen,
+        };
+        dokumentSpur("ausgangsdokument_zurueck_an_manager", fertig, {
+          datei: rueckweg.datei.name, seiten: rueckweg.plan.seiten, ueberlaeufe: rueckweg.plan.ueberlaeufe.length,
+          an: rueckweg.drolen.join(", "), meldungen: rueckweg.meldungen.length, wer: u.name, automatisch: true,
+          papierOffen: rueckweg.papierOffen === null ? null : rueckweg.papierOffen.join("; "),
+        });
+      } catch (e) {
+        // BUGS-947/S050-8, même motif : la signature EST rangée, c'est le
+        // chemin de retour qui a lâché — et la fiche porte déjà le retour, que
+        // `anManagerZurueck` retrouvera sans tirer un second PDF (§3.6).
+        rueck = { refus: refus("rueckweg_fehlgeschlagen", {
+          grund: (e && e.message) || String(e), unterschrift: "gespeichert",
+        }) };
+      }
+    }
     invalidateDokumente();
     // Wortlaut 526 ② — une signature qui ne clôt pas le LN sonne aussi chez
     // le manager (`unterschriftMeldungen`). Après l'écriture : une cloche ne
@@ -2036,7 +2399,7 @@ const _ablageRoh = {
 export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
   nurLesen: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision"],
   wache: torWache("dateien", {
-    ohneWache: ["unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
+    ohneWache: ["unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern", "kontrolleErfassen"],
     // Décision Q-B1, ordre de fusion : `archivieren` a ici le même domaine
     // étroit que dans la garde interne (décision 26). Sans lui, l'export
     // jugeait l'archivage sous « dateien », et les deux gardes divergeaient.
@@ -2044,3 +2407,236 @@ export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
   }),
   verweigert: (grund) => ({ refus: refus("keine_berechtigung", { grund }) }),
 });
+
+// ============================================================
+//  26.10.2026 · perf WP2 — LE PLAN SE COMPARE AU CATALOGUE LU UNE FOIS.
+//  Mesuré au staging (Disposition, 240 s sans un geste) : 104 lectures de
+//  `state:dokumente`, 36,5 Mo, dont 100 par `nachfuehren` appelée depuis
+//  `planFolgen` — tout le catalogue lu et normalisé PAR brouillon, pour
+//  répondre presque toujours « unveraendert ».
+//  Le comparatif ci-dessous est celui de `nachfuehren`, à la lettre (le banc
+//  `perf-wp2-planfolger-liest-einmal` les confronte) ; il ne décide QUE
+//  « rien à écrire ». Tout autre cas repasse par la porte, qui relit, juge,
+//  versionne et écrit comme avant. La garde juge AVANT la lecture : refus →
+//  `null`, et l'appelant passe par la porte, qui refuse sans lire.
+//  Clés `Symbol.for` : hors `Object.keys(dokumentAblage)`, donc hors des
+//  bancs qui énumèrent les portes ; `planFolger.js` les retrouve sans import.
+// ============================================================
+export const NACHFUEHREN_ABGLEICH = Symbol.for("josan.dokumentAblage.nachfuehrenAbgleich");
+export const KATALOG_STAND = Symbol.for("josan.dokumentAblage.katalogStand");
+
+/** `{ art: "unveraendert", dokument }` quand `nachfuehren` ne changerait
+ *  rien sur `liste` (liste NORMALISÉE, celle de `lies`), sinon `null`. Pur. */
+export function nachfuehrenUnveraendert(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null } = {}) {
+  if (!vorlage || !Array.isArray(liste)) return null;
+  const nummer = String(akte || "").trim();
+  const nr = String(anr || "").trim().toLowerCase();
+  const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
+    .map((k) => String(k || "").trim()).filter(Boolean));
+  const letzte = liste
+    .filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum))   // AUD-D08-407
+      && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum))
+    .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
+    .pop() || null;
+  if (!letzte) return null;
+  zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
+  // R35 : même comparatif que la porte et que la signature (fassungInhalt.js#fassungKandidatGleich).
+  return fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) ? { art: "unveraendert", dokument: letzte } : null;
+}
+
+/** Lit le catalogue UNE fois (dans la file de la clé, derrière les écritures
+ *  en attente) et rend le comparatif sur ce cliché, ou `null` sans lire
+ *  quand la garde de `nachfuehren` refuse :
+ *    pruefe(auftrag)   → `{ art: "unveraendert", dokument }` | null
+ *    gesehen(dokument) → la fiche que la porte vient d'écrire entre au cliché
+ *                        (sous la forme relue : JSON puis `normDokument`). */
+async function nachfuehrenAbgleich() {
+  if (wache.still("nachfuehren")) return null;   // W4 · 27.10.2026 : jugé sans trace (voir NACHFUEHREN_STILL)
+  let liste = await sSeriell(DOKUMENTE_KEY, () => lies());
+  return {
+    pruefe: (auftrag) => nachfuehrenUnveraendert(liste, auftrag), letzte: (auftrag) => nachfuehrenLetzte(liste, auftrag), // R3.4 · 27.10.2026 : la dernière version de la chaîne, sur le même cliché (planFolger : le plan a-t-il changé depuis ?)
+    gesehen: (dok) => {
+      const d = dok && dok.id ? normDokument(JSON.parse(JSON.stringify(dok))) : null;
+      if (d) liste = setze(liste, d);
+    },
+  };
+}
+Object.defineProperty(dokumentAblage, NACHFUEHREN_ABGLEICH, { value: nachfuehrenAbgleich }); /** R3.4 · 27.10.2026 — la chaîne de `nachfuehren`, à la lettre (même filtre, même tri). */ export function nachfuehrenLetzte(liste, { vorlage, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null } = {}) { /* train-r35 · 28.10.2026 : même filtre que `nachfuehren`, Zeitraum compris (R35, une chaîne par Zeitraum) */ if (!vorlage || !Array.isArray(liste)) return null; const nummer = String(akte || "").trim(), nr = String(anr || "").trim().toLowerCase(), kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])].map((k) => String(k || "").trim()).filter(Boolean)); return liste.filter((d) => d.vorlage === vorlage && (((nummer && d.akte === nummer) || kaesten.has(d.baustelle)) || gleicheSchichten(d.sids, sids, d.zeitraum, zeitraum)) && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)).sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || ""))).pop() || null; }
+// W4 · 27.10.2026 — smoke Staging des 16 rôles : le planFolger tourne pour
+// chaque session ; chez un lecteur, chaque brouillon frappait la porte, qui
+// refusait ET inscrivait « zugriff_verweigert » au Verlauf (Postfach). Le
+// planFolger demande ici, sans trace, si la porte refuserait.
+export const NACHFUEHREN_STILL = Symbol.for("josan.dokumentAblage.nachfuehrenStill");
+Object.defineProperty(dokumentAblage, NACHFUEHREN_STILL, { value: () => wache.still("nachfuehren") });
+// La révision que CETTE page a lue, sans lecture (`revision()` relit) : la
+// signature de `planFolger` s'en sert pour savoir si le catalogue a bougé.
+Object.defineProperty(dokumentAblage, KATALOG_STAND, { value: () => gelesenVersion(DOKUMENTE_KEY) });
+
+// ============================================================
+//  26.10.2026 · W2 P07 — UNE COLLISION REJOUE LE CATALOGUE, PAS LE DÉPÔT.
+//
+//  `seriellesRepository` rejoue la porte ENTIÈRE sur collision de
+//  `state:dokumente` (`sSeriell`, dix essais : un autre onglet, un autre
+//  appareil). `papierLnAnlegen` et `rueckgabe` tiraient à chaque essai une
+//  id neuve ET redéposaient l'octet (`saveFile`, jusqu'à 3,4 Mo, plus une
+//  ligne d'index) AVANT le compare-and-swap du catalogue : neuf reprises,
+//  neuf binaires, dont huit orphelins indexés que plus aucune fiche ne cite.
+//  Les octets d'un scan ne dépendent pas du catalogue : l'INTENTION
+//  (`ABSICHT`) naît une fois par appel, hors de la file de reprise, et porte
+//  l'id et le dépôt. La reprise relit le catalogue, rejuge le doublon et
+//  le rapprochement, et ne refait que le compare-and-swap. Un dépôt qui a
+//  ÉCHOUÉ n'est pas retenu : la reprise suivante le retente. Les PDF tirés
+//  (`pdfAblegen`) ne sont PAS concernés : ils dépendent de la fiche relue.
+// ============================================================
+const ABSICHT = Symbol("dokumentAblage.absicht");
+function einmalAblegen(absicht, dateiId, datei) {
+  if (!absicht) return saveFile(dateiId, datei);
+  if (!absicht.depot) absicht.depot = saveFile(dateiId, datei).catch((e) => { absicht.depot = null; throw e; });
+  return absicht.depot;
+}
+for (const [name, stelle] of [["papierLnAnlegen", 0], ["rueckgabe", 1]]) {
+  const tor = dokumentAblage[name];
+  dokumentAblage[name] = (...a) => {
+    const o = a[stelle];
+    if (o !== undefined && (!o || typeof o !== "object")) return tor(...a);
+    const b = a.slice();
+    b[stelle] = { ...(o || {}), [ABSICHT]: {} };
+    return tor(...b);
+  };
+}
+
+// ============================================================
+//  26.10.2026 · W2 P05 — LE COMPTEUR DU MENU NE TIRE PLUS LE CATALOGUE ENTIER.
+//
+//  Le badge « Postfach » de la coque (App.jsx) lisait `liste()` — toutes les
+//  fiches (604, 6 Mo au relevé du 26.10), normalisées — à chaque invalidation
+//  de `["dokumente"]`, pour n'en garder qu'un NOMBRE. Ici, le nombre est
+//  retenu avec l'EMPREINTE de la ligne lue juste avant (clef, `version`,
+//  `updated_at` : `sKopf`, quelques octets). Tant que l'empreinte ne bouge
+//  pas, la réponse est ce nombre ; dès qu'elle bouge, le catalogue est relu
+//  par la porte habituelle (`lies`) et recompté. L'empreinte est prise AVANT
+//  la lecture : une écriture tombée entre les deux change l'empreinte
+//  suivante, le nombre retenu ne peut donc qu'être recompté, jamais servi
+//  périmé. Rien n'est retenu quand on ne sait pas : démo, poste seul, hôte
+//  sans `kopf`, lecture tombée (miroir), saisie de ce poste encore en file.
+//  Rendu : un nombre — aucun objet partagé avec l'appelant.
+// ============================================================
+export const DOKUMENTE_ZAEHLEN = Symbol.for("josan.dokumentAblage.zaehlen");
+const zaehlerStaende = new Map();
+async function dokumenteZaehlen(name, praedikat, { nurZahl = false } = {}) {   // K3-PERF-LOHN-2 : nurZahl → serverZaehler.js
+  if (typeof praedikat !== "function") throw new TypeError("dokumenteZaehlen : prédicat manquant");
+  const kopf = await sKopf(DOKUMENTE_KEY);
+  const marke = kopf && kopf.da && (kopf.v != null || kopf.am) ? [kopf.key, kopf.v, kopf.am].join("|") : null;
+  const alt = zaehlerStaende.get(name);
+  if (marke && alt && alt.marke === marke) return alt.n; if (marke && !ausstehendeSchreibungen().some((x) => x.key === kopf.key)) { const s = await serverZaehlen(name, { version: kopf.v, nurZahl }); if (s != null) { zaehlerStaende.set(name, { marke, n: s }); return s; } } // R3.4 · 28.10.2026 (perf boot) : compté au serveur (serverZaehler.js), plus le catalogue entier à chaque démarrage
+  const n = (await lies()).filter((d) => praedikat(d)).length;
+  if (marke && frischGelesen(DOKUMENTE_KEY) && !ausstehendeSchreibungen().some((x) => x.key === kopf.key)) zaehlerStaende.set(name, { marke, n });
+  else zaehlerStaende.delete(name);
+  return n;
+}
+Object.defineProperty(dokumentAblage, DOKUMENTE_ZAEHLEN, { value: dokumenteZaehlen });
+// K1-UMZUG-U2 (31.10.2026, fin de fichier : ablage.js est cité par numéro de ligne) — la porte de la ligne de state:dokumente au KERN (schreib_zeile.dokumente, AUS par défaut).
+import "./zeilenTuer.js";
+// r363.8 · 01.11.2026 (Datenschutz, #20 ; fin de fichier : ablage.js est cité par numéro de ligne) — DIE TÜR EINER
+// MA-GESTE OHNE DIE GANZE LISTE.
+// Ist die Zeile dem Konto verborgen (Schalter e16_01 EIN, eingeschränkte MA-Sitzung : `sGet` antwortet
+// vom Server « keine Zeile », da === false), liest die Tür die Kette ihrer Fiche über die Server-Tür
+// (dokumentKetten.js) und schreibt die EINE Fiche über dokument_ma_setzen (CAS auf die mitgelesene
+// Version, MA-Wache unverändert). Wer die Zeile sieht (heute jeder ; bei EIN Büro, LN-Manager …) : `lies()`
+// und `sSet` wie bisher, byte-gleich. Bänke : src/__tests__/r3638/dokumente-ma-lesen.test.jsx
+const kettenStaende = new WeakMap();   // Liste aus der Kette → { version }
+const liesFuer = async (id) => {
+  const roh = await sGet(DOKUMENTE_KEY, []); const liste = Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : []; schnappMerken(liste);   // = lies()
+  const gv = gelesenVersion(DOKUMENTE_KEY);   // Hotfix 02.11. : ohne vorzeitiges return — die Relektüre der Tür bleibt für den Gate Sweep die einzige, ⑦ DOUBLE CLICK zitiert wieder den Refus der Tür
+  const mitKette = !!gv && gv.da === false && !!String(id || "").trim();
+  const k = mitKette ? await kettenDerIdsLesen([String(id).trim()]) : null;
+  const aus = k ? k.liste.map(normDokument).filter(Boolean) : null;
+  for (const l of aus ? [aus] : []) kettenStaende.set(l, { version: k.version });   // ohne « if » : kein bedingter Ausstieg im Leser
+  return aus || liste;
+  // (lies() ist oben ausgeschrieben : der Gate Sweep erkennt einen lokalen Leser an seiner eigenen Definition)
+};
+const schreibeFuer = async (liste, dok) => {   // nur für eine Liste aus der Kette (kettenStaende) ; sonst schreibt die Tür wie bisher
+  const stand = kettenStaende.get(liste);
+  let r = await dokumentMaSetzen(dok, stand.version);
+  if (r && !r.ok && r.grund === "kollision") {
+    // Jemand schrieb dazwischen : die Fiche frisch lesen ; unverändert → auf die neue Version, sonst Kollision.
+    const k = await kettenDerIdsLesen([dok.id]);
+    const vorher = liste.find((d) => d.id === dok.id);
+    const jetzt = k && k.liste.map(normDokument).find((d) => d && d.id === dok.id);
+    if (k && vorher && jetzt && JSON.stringify(jetzt) === JSON.stringify(vorher)) r = await dokumentMaSetzen(dok, k.version);
+  }
+  if (!r || !r.ok) { const e = new Error("Kollision: " + DOKUMENTE_KEY + " (" + String((r && r.grund) || "ohne_antwort") + ")"); e.kollision = r && r.grund === "kollision"; throw e; }
+  stand.version = r.version;
+  return r;
+};
+
+// ============================================================
+//  l-revue-b (11.11.2026) — notes et code neuf REPLIÉS EN FIN DE FICHIER (règle de forme
+//  s-lib37 : les lignes de la base gardent leur numéro, cités par le Gate Sweep).
+// ============================================================
+
+// rueckmeldungVorbereiten — n°50 :
+// ------------------------------------------------------------
+//  l-revue-b (11.11.2026) · n°50, décision d'A.chef-lib du 11.11 — LE RETOUR
+//  GARDE L'ATTRIBUTION DU PREMIER RETOUR.
+//
+//  §3.6 : « une ligne signée après le gel met le dossier à jour ». Le
+//  garde-fou du haut ne retient que « même version ET même compte de
+//  signatures » : une signature de ligne arrivée APRÈS le retour le laisse
+//  donc repasser ici — c'est voulu, les obligations papier et les preuves
+//  se remesurent. Mais la fiche réécrivait aussi `von`, et ce `von` est
+//  alors le SALARIÉ de la ligne (`u.von || u.name`, l.2304) : le dossier
+//  nommait comme « Zurückgemeldet von » quelqu'un qui n'a pas rendu le
+//  document — il a signé sa ligne.
+//
+//  Rendre, c'est UN acte, avec son auteur et son heure : les deux restent
+//  ceux du premier retour de CETTE version. Ce qui se met à jour, c'est le
+//  dossier — le tirage, le compte de preuves, les obligations papier, et
+//  l'empreinte. Une version neuve repart sans retour du tout
+//  (`neueVersion`, objekt.js), donc l'attribution ne traverse pas les
+//  versions : elle ne vaut que tant que la pièce est la même.
+// ------------------------------------------------------------
+function rueckmeldungUrheber(alt, d, von) {
+  const erstes = alt && Number(alt.version) === d.version && clean(alt.von) ? alt : null;
+  return { am: erstes ? erstes.am : new Date().toISOString(), von: erstes ? erstes.von : akteurPerson(von) };
+}
+
+// korrigieren —
+//  A.chef-lib, 11.11.2026 — l'élargissement de n°39 vit sous l'interrupteur
+//  commun `schon_unterwegs_streng`, ÉTEINT par défaut : éteint, le critère
+//  est celui d'avant (la seule marque de distribution) ; allumé, c'est la
+//  question à un corps (`istUnterwegs`). La correction n'est refusée dans
+//  aucun des deux cas — elle fait la version suivante.
+
+// sammelverantwortlicher, choix du candidat — n°49 :
+// ------------------------------------------------------------
+//  l-revue-b (11.11.2026) · n°49 — TROIS LECTURES D'UN NOM DANS UNE
+//  SEULE PORTE, et le juge de la maison n'en était aucune.
+//
+//  La porte VÉRIFIE le droit avec `gleicherName` (n°321/n°322 :
+//  `namensSchluessel` = casse pliée ET espaces pliés) — puis elle
+//  RETROUVAIT le candidat avec `===`, puis avec un `toLowerCase()` qui
+//  ne plie PAS les espaces. Un nom du plan écrit « Anna  Muster » (deux
+//  espaces — ça arrive, c'est tapé à la main) passait donc le droit et
+//  ratait le candidat : la personne était rangée SANS son `maId`, sans
+//  son `drole` et SANS SON MOTIF (`grund: null` au lieu de
+//  `"schicht"`). Un refus nomme toujours son motif ; une attribution
+//  aussi — c'est ce motif que l'écran et le journal montrent.
+//
+//  L'exactitude garde la priorité (deux candidats peuvent ne différer
+//  que par leurs espaces) ; en second rang, le juge de la maison, et
+//  lui seul. L'ancien `toLowerCase()` est inclus dedans.
+// ------------------------------------------------------------
+
+// sammelverantwortlicher, même personne —
+//  l-revue-b (11.11.2026) · n°49 — et la MÊME personne, écrite autrement,
+//  n'est pas un changement de responsable. `===` ici faisait retomber le
+//  second clic dans le chemin d'envoi : un PDF tiré pour rien et une
+//  ligne « gesendet » au journal de circulation avec ZÉRO cloche — un
+//  envoi que personne n'avait voulu, exactement ce que Q-B1 ⑥ a fermé.
+//  Le juge d'un nom est `gleicherName`, ici comme à la porte du droit.
+
+// Import placé ici : les imports ESM sont remontés, leur place dans le fichier ne change rien.
+import { strengAktiv } from "./schonUnterwegsStreng.js";
+// Import placé ici, comme son frère : P52(2) = A18, la demande « feld » sous « dateien » (exemption nommée).
+import { feldRechtAktiv, istEmpfaengerDesDokuments } from "./korrekturFeldRecht.js";

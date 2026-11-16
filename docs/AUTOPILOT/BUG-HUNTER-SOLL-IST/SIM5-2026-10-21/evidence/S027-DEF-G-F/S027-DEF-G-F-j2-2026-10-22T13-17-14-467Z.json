@@ -1,0 +1,25 @@
+{
+  "konto": "p-rolle-master",
+  "quand": "2026-10-22T13:15:42.462Z",
+  "site": {
+    "id": "F",
+    "ref": "SIM-F",
+    "title": "Musterstadt F - essai qm",
+    "kunde": "KUNDE-SUED (assume)",
+    "start": "06:30",
+    "end": "15:00"
+  },
+  "jour_index": 2,
+  "build_servi": "index-DDW1eYaE.js",
+  "maison_posee": {
+    "ok": false,
+    "haus": false,
+    "profilwahl": false,
+    "tiles": 0,
+    "formular": false,
+    "laedt": true,
+    "pfad": "/plan",
+    "versuche": 180
+  },
+  "erreur_en_cours_de_route": "la maison ne s'est pas posee sur /plan"
+}

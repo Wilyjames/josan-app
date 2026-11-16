@@ -113,7 +113,7 @@ async function zweiPerioden() {
 }
 
 // Le rôle à qui la maison a retiré le domaine : la surcharge du tableau
-// SCHREIBRECHTE des Stammdaten, exactement celle que Wilfrid pose à l'écran.
+// SCHREIBRECHTE des Stammdaten, exactement celle que Proprietaire pose à l'écran.
 const OHNE_FUHRPARK = { fuhrpark: ["master", "chefin"] };
 
 describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
@@ -241,7 +241,7 @@ describe("S45 · LA TROISIÈME PORTE DU RETOUR — effacer LA VOITURE", () => {
 });
 
 describe("S45 · LE FAUX ROUGE DE LA DÉCISION 26c — la vérité de SOURCE que la compilation recopie", () => {
-  it("⑦ l'écran compose la phrase de Wilfrid depuis la source unique, et la forme à parenthèses a quitté le code", () => {
+  it("⑦ l'écran compose la phrase de Proprietaire depuis la source unique, et la forme à parenthèses a quitté le code", () => {
     const i = BEREICH.indexOf("const fsMelden");
     expect(i, "le composeur du toast existe").toBeGreaterThan(-1);
     const bloc = koerperAb(BEREICH, i);

@@ -33,7 +33,7 @@
 // ------------------------------------------------------------
 //  ① S189 — POURQUOI CETTE FONCTION NE SE JOUE PAS D OFFICE SUR SEPTEMBRE.
 // ------------------------------------------------------------
-//  L ordre de Wilfrid du 13.09 est litteral : une recette n a pas le droit de
+//  L ordre de Proprietaire du 13.09 est litteral : une recette n a pas le droit de
 //  « supprimer, annuler, defaire, ecraser ou ROUVRIR un objet TROUVE dans le
 //  monde ». Or le seul mois clos du staging est SEPTEMBRE 2026 : la campagne
 //  l a ferme le 04.10 (registre BEWEIS-2026-10-04, « 🔒 September 2026
@@ -255,7 +255,7 @@ import { stagingWache, photoAusStand, standSchreiben, standLesen, standSchritt, 
  *  libelle, qui se traduit et qui existe en double (« Bestätigungen »). */
 const SCHIRM = {
   lohnauto: { gruppe: "VERWALTUNG", eintrag: "Lohn (automatisch)", vue: "lohnauto" },
-  dokumente: { gruppe: "PERSONAL & KOSTEN", eintrag: "Dokumente & Scheine", vue: "dokumente" },
+  dokumente: { gruppe: "PERSONAL & KOSTEN", eintrag: "Dokumente & Befähigungen", vue: "dokumente" },
   verlauf: { gruppe: "PROTOKOLL", eintrag: "Verlauf (wer hat was getan)", vue: "verlauf" },
 };
 

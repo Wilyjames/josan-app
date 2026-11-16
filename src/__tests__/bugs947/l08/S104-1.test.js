@@ -188,6 +188,18 @@ describe("S104-1 · et le geste ne change RIEN sur les mondes que le moteur prod
           if (!f.blockierend) continue;
           if (f.schichten.some((s) => s.tag === l.heute)) alt.add(f.maId);
         }
+        // 28.10.2026 · EXT-10b — LE RADAR COMPTE AUSSI LA PIÈCE EN ATTENTE DE
+        // CONTRÔLE (`pruefungOffen`). Mesuré : sur « la seule piece est
+        // refusee », `abgelehnt` n'est pas un statut de contrôle connu, la
+        // pièce vaut donc « ungeprueft » et la porte du plan (`maPlanbar`)
+        // ferme H. Muster chaque jour ; le radar disait 0. Ordre Koordinator
+        // (PR #21, « ein Grund, ein Fall ») : pas de cas de plus, mais la
+        // personne n'est pas einsatzbereit. L'invariant mesuré ici ne change
+        // pas — le radar = les vacations d'aujourd'hui qui ferment — il porte
+        // désormais les deux listes de la lage.
+        for (const f of l.pruefungOffen || []) {
+          if (f.schichten.some((s) => s.tag === l.heute)) alt.add(f.maId);
+        }
         expect(radarAusLage(l), `${nom} / ${regime}`).toBe(alt.size);
       }
     }

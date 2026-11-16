@@ -1,4 +1,4 @@
-// ============================================================
+// ============================================================ CODE NON MONTÉ (FAUTE-A2-modules-05, 13.11.2026) : aucun écran n'importe ce fichier ; ses bancs le jouent seul et ses promesses ne sont PAS tenues à l'écran par lui. Où vit le vrai code : le vrai compteur du menu est `gruppenZaehler` de lib/menue.js, lu par App.jsx (menu latéral).
 //  P3 · LA COQUE — LES COMPTEURS DU MENU : UN SEUL CHIFFRE, UNE SEULE SOURCE.
 //  29.09.2026 — section 4A règle 1 du concept : « Chaque entrée porte un
 //  compteur venu de la file unique (F5) : ce qui attend une décision dans
@@ -161,10 +161,10 @@ export function ausLegacyBadges(badges) {
  *     chiffre exact — la pilule ne s'allonge pas, et rien ne se perd. */
 export function pastille(compteur) {
   const c = compteur && typeof compteur === "object" ? compteur : unbekannt();
-  if (c.wert === null || c.wert === undefined) {
-    return { zeigen: false, text: "", titel: c.grund || "nicht gemessen", unbekannt: true };
-  }
-  const n = Math.floor(c.wert);
+  // 11.11.2026 : un chiffre ILLISIBLE (NaN, Infinity, texte, objet) est INCONNU — il se peignait en zéro, donc en « rien n'attend ».
+  const w = typeof c.wert === "string" && c.wert.trim() ? Number(c.wert.trim().replace(",", ".")) : c.wert;
+  if (typeof w !== "number" || !Number.isFinite(w)) return { zeigen: false, text: "", titel: c.grund || "nicht gemessen", unbekannt: true };
+  const n = Math.floor(w);
   if (!(n > 0)) return { zeigen: false, text: "", titel: "", unbekannt: false };
   return { zeigen: true, text: n > 99 ? "99+" : String(n), titel: String(n), unbekannt: false };
 }

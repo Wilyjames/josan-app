@@ -1,14 +1,14 @@
 // ============================================================
 //  LE REGISTRE DE COUVERTURE DES 191 PAGES — le bloc BE du cahier, au banc.
 //
-//  POURQUOI CE FICHIER EXISTE (ordre de Wilfrid, 11.09.2026). Le bloc BE du
+//  POURQUOI CE FICHIER EXISTE (ordre de Proprietaire, 11.09.2026). Le bloc BE du
 //  cahier V10 (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md §16) dit : « Le
 //  PDF entier devient un registre d'exigences. Chaque fonction identifiée
 //  dans les 191 pages reçoit une ligne de coverage. Cette mécanique empêche
 //  qu'une fonction disparaisse simplement parce qu'elle n'apparaît pas dans
 //  la narration principale. » Ce registre n'existait nulle part : ni dans
 //  src/, ni au banc, ni à l'écran — la sonde du master le constatait le
-//  07.10 et rendait BLOCKED. Wilfrid a tranché : il doit EXISTER et se LIRE
+//  07.10 et rendait BLOCKED. Proprietaire a tranché : il doit EXISTER et se LIRE
 //  À L'ÉCRAN, dans l'app, par le Master.
 //
 //  QUEL PDF. `docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.pdf`
@@ -57,11 +57,12 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import { artefaktZiel, erzeugen } from "./_artefakt.js";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   beweiseLaden, spaltenFuerFunktionen, gruenMitBeweis, SPALTEN_SEITEN, SEITEN, STAENDE, FOLGE_STAENDE, PASS, OFFEN, herkunftVon,
-  FOLGEN, LAUF4_DIR, DATEI_MUSTER, beweisTraegtSeinGeste, OHNE,
+  FOLGEN, LAUF4_DIR, DATEI_MUSTER, beweisTraegtSeinGeste, OHNE, WARUM_OFFEN, beweisZeile, idDerZeile, funktionsAnker,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 // R3-58 : les vues que chaque profil Dispo porte vraiment. Le registre de la
 // seconde source DECLARE des profils par ecran ; cette table dit si le profil
@@ -1398,6 +1399,8 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
       // Wortlaut 541 : ce que les colonnes du LAUF 4 veulent dire, ce qu'elles comptent, d'où elles viennent.
       spalten: SPALTEN_SEITEN,
       summeLauf4: LAUF4.summe,
+      // 07.11.2026 (K12) : pourquoi chaque « nicht gespielt » ne l'est pas, par motif dérivé.
+      summeWarumLauf4: LAUF4.summeWarum,
       quellenLauf4: LAUF4.quellen,
       // 13.10.2026 — d'ou vient ce qu'on lit (meme bloc que le Gate Sweep) :
       // le lecteur, SON empreinte, la fenetre lue et ce qui a ete lu.
@@ -1410,19 +1413,30 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
     const sansDatum = (o) => JSON.stringify({ ...o, erzeugtAm: null });
     const alt = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
     if (alt && sansDatum(alt) === sansDatum(neu)) return expect(alt.zeilen.length).toBe(ZEILEN.length);
-    mkdirSync(dirname(ZIEL), { recursive: true });
-    writeFileSync(ZIEL, alsJson(neu, ["zeilen"]), "utf8");
-    const nachher = JSON.parse(readFileSync(ZIEL, "utf8"));
+    const AUS = artefaktZiel(ZIEL);   // 28.10.2026 : fichier suivi seulement avec ERZEUGEN=1
+    mkdirSync(dirname(AUS), { recursive: true });
+    writeFileSync(AUS, alsJson(neu, ["zeilen"]), "utf8");
+    const nachher = JSON.parse(readFileSync(AUS, "utf8"));
     expect(nachher.zeilen.length).toBe(ZEILEN.length);
     // JOSAN-V2-010 : l'age des preuves est DANS le fichier, pas seulement
     // dans ce banc — l'ecran et le lecteur n'ont que le fichier.
     expect(nachher.herkunftKampagne, "le registre ecrit ne dit pas l'age de ses preuves").toBeTruthy();
     expect(nachher.herkunftKampagne.letzterTag).toBe(HERKUNFT_KAMPAGNE.letzterTag);
     expect(nachher.herkunftKampagne.ohneCommit).toBe(SUMME.gestenOhneCommit);
+    // 07.11.2026 (verdict C.rel-k12, mutants M8b et M9) — LE FICHIER QUE
+    // L'ÉCRAN LIT EST LA DÉRIVATION, OU CE BANC EST ROUGE. Avant, un fichier
+    // suivi qui différait écrivait son double sous /tmp et restait vert : un
+    // vert peint à la main, ou un registre en retard sur ses preuves (mesuré
+    // ce jour : 2 fichiers d'écran lus sur 6), passait sans bruit.
+    if (!erzeugen()) {
+      expect(alt, "src/diagnose/seiten-abdeckung.json manque : ERZEUGEN=1").toBeTruthy();
+      expect(sansDatum(alt) === sansDatum(neu),
+        "le registre suivi n'est plus la dérivation de ses preuves (main ou retard) : régénérer par ERZEUGEN=1, jamais retoucher").toBe(true);
+    }
   });
 
   it("le témoin ne porte aucune moitié d'émoji : Vite refuse « \\ud83d » seul et l'app ne se charge plus", () => {
-    const roh = readFileSync(ZIEL, "utf8");
+    const roh = readFileSync(existsSync(artefaktZiel(ZIEL)) ? artefaktZiel(ZIEL) : ZIEL, "utf8");
     // Une moitié haute non suivie d'une moitié basse, écrite telle quelle ou en échappement.
     expect(/[\ud800-\udbff](?![\udc00-\udfff])/.test(roh)).toBe(false);
     expect(/\\ud[89ab][0-9a-f]{2}(?!\\ud[c-f][0-9a-f]{2})/i.test(roh)).toBe(false);
@@ -1469,8 +1483,19 @@ describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 54
     for (const s of SEITEN) for (const z of BEWEISE[s].letzte) for (const d of z.deckt || []) touche.add(String(d).split("|").pop());
     for (const s of SEITEN) for (const z of BEWEISE[s].letzte) for (const a of z.be || []) touche.add(a);
     const alte = LAUF4.zeilen.filter((z) => z.result === "PASS" && !touche.has(z.anker));
-    expect(alte.length, "le témoin : des fonctions vertes de la campagne").toBeGreaterThan(0);
     for (const z of alte) expect(z.ecran.stand, `${z.anker} vert en septembre, jamais rejoué`).toBe(OFFEN);
+    // 06.11.2026 — LE TÉMOIN NE DÉPEND PLUS DES DONNÉES. Depuis les ancres du
+    // train 21, les 694 fonctions PASS de la campagne sont TOUTES rejouées au
+    // LAUF 4 : `alte` est vide et la boucle ci-dessus ne vérifie plus rien.
+    // La règle se prouve donc sur un cas construit : une fonction PASS dont on
+    // retire toutes les preuves du LAUF 4 doit tomber à « nicht gespielt ».
+    const zeuge = LAUF4.zeilen.find((z) => z.result === "PASS" && touche.has(z.anker));
+    expect(zeuge, "le témoin : une fonction verte de la campagne, rejouée au LAUF 4").toBeTruthy();
+    const ohne = (liste) => (liste || []).filter((d) => String(d).split("|").pop() !== zeuge.anker);
+    const ohneZeuge = Object.fromEntries(SEITEN.map((s) => [s, { ...BEWEISE[s], letzte: BEWEISE[s].letzte.map((z) => ({ ...z, deckt: ohne(z.deckt), be: ohne(z.be) })) }]));
+    const nachher = spaltenFuerFunktionen(ZEILEN, GATE_TORE, ohneZeuge).zeilen.find((z) => z.anker === zeuge.anker);
+    expect(nachher.result, "toujours vert en septembre").toBe("PASS");
+    expect(nachher.ecran.stand, `${zeuge.anker} vert en septembre, ses preuves LAUF 4 retirées`).toBe(OFFEN);
   });
 
   it("PHASE G — une couverture se compte PAR ANCRE, jamais par mot : le canal du mot est clos", () => {
@@ -1539,6 +1564,54 @@ describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 54
     const gezeichnet = new Set(AUSSER.tore.map((t) => t.tor));
     const neue = LAUF4.unbekannteTore.filter((t) => !gezeichnet.has(t));
     expect(neue, `porte nommée par un geste, absente du Gate Sweep ET non signée : ${neue.slice(0, 6).join(" | ")}`).toEqual([]);
+  });
+
+  it("GARDE §11 — aucun « nicht gespielt » muet : chaque cellule porte son motif, DÉRIVÉ et revérifié ici", () => {
+    // 07.11.2026 (K12, train 24) — mesuré sur 39f14f7cc : 199 cellules banc et
+    // 468 écran sans un mot. Le §11 veut un registre sans trou NON MOTIVÉ.
+    // Chaque motif se revérifie contre la donnée, jamais contre lui-même.
+    const parId = new Map(BEWEISE.drehbuch.map((g) => [g.id, g]));
+    const tragen = (g, a) => (g.deckt || []).some((d) => String(d).startsWith("funktion:") && String(d).split("|").pop().trim() === a);
+    const mauvais = [];
+    for (const s of SEITEN) {
+      const tage = new Set(BEWEISE[s].dateien.map((n) => n.match(/(\d{4}-\d{2}-\d{2})\.jsonl$/)[1]));
+      const zaehler = {};
+      const frischJe = new Set();
+      for (const l of BEWEISE[s].letzte) if (!l.veraltet) for (const a of funktionsAnker(l)) frischJe.add(a);
+      for (const z of LAUF4.zeilen) {
+        const c = z[s];
+        if (c.stand !== OFFEN) { if (c.warum) mauvais.push(`${z.anker} · ${s} : motif sur un état ${c.stand}`); continue; }
+        const w = c.warum;
+        if (!w || !WARUM_OFFEN.includes(w.art)) { mauvais.push(`${z.anker} · ${s} : sans motif connu`); continue; }
+        zaehler[w.art] = (zaehler[w.art] || 0) + 1;
+        if (w.art === "nicht spielbar") {
+          const roh = beweisZeile(w.beweis.datei, w.beweis.zeile);
+          if (idDerZeile(roh) !== w.beweis.geste) mauvais.push(`${z.anker} · ${s} : la ligne citée ne porte pas le geste`);
+          if (!w.grund) mauvais.push(`${z.anker} · ${s} : non jouable sans phrase`);
+        }
+        if (w.art !== "nicht spielbar" && frischJe.has(z.anker))
+          mauvais.push(`${z.anker} · ${s} : « ${w.art} » alors qu'une ligne fraîche la nomme`);
+        if (w.art === "nicht spielbar" && !frischJe.has(z.anker))
+          mauvais.push(`${z.anker} · ${s} : « nicht spielbar » sans ligne fraîche qui la nomme`);
+        if (w.art === "kein Geste" && BEWEISE.drehbuch.some((g) => tragen(g, z.anker)))
+          mauvais.push(`${z.anker} · ${s} : « kein Geste » alors qu'un geste la porte`);
+        if (w.art === "wartet") {
+          if (w.tage.some((t) => tage.has(t))) mauvais.push(`${z.anker} · ${s} : « wartet » alors qu'un de ses jours est joué`);
+          if (s === "ecran" && w.phase !== "F") mauvais.push(`${z.anker} : à l'écran, l'attente est celle de la phase F`);
+        }
+        if (w.art === "ohne Zeile") {
+          // Un « sans ligne » sans geste ni jour joué serait un « wartet » déguisé.
+          if (!(w.gesten > 0) || !w.beispiele.length) mauvais.push(`${z.anker} · ${s} : « ohne Zeile » sans aucun geste nommé`);
+          if (!w.tage.length || !w.tage.every((t) => tage.has(t))) mauvais.push(`${z.anker} · ${s} : « ohne Zeile » cite un jour non joué`);
+          for (const id of w.beispiele) {
+            if (!parId.has(id)) mauvais.push(`${z.anker} · ${s} : geste cité ${id} absent du Drehbuch`);
+            if (BEWEISE[s].letzte.some((l) => l.id === id && !l.veraltet)) mauvais.push(`${z.anker} · ${s} : ${id} a pourtant une ligne`);
+          }
+        }
+      }
+      expect(LAUF4.summeWarum[s], `${s} : le compte des motifs ne recompte pas`).toEqual(zaehler);
+    }
+    expect(mauvais, mauvais.slice(0, 10).join(" | ")).toEqual([]);
   });
 
   it("tant que rien n'est joué, banc et écran valent « nicht gespielt », jamais vert", () => {

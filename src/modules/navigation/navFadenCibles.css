@@ -1,0 +1,73 @@
+/* ============================================================
+   M3 · 12.11.2026 — wagon W8-navfaden (correction n° 1 du balayage CSS).
+
+   LE FIL D'ARIANE OFFRAIT UNE CIBLE DE 17,8 px DE HAUT À LA SOURIS.
+   Relevé du balayage GF (gf.json @19cfa7d3f5) : .nav-faden-teil 124×17,8 ·
+   .nav-faden-stern 28×17,8 · .nav-faden-link 97×17,8, aux largeurs
+   1180 / 1280 / 1440 / 1920, en clair comme en sombre. 2 216 cases.
+   Plancher WCAG 2.5.8 (« Target Size (Minimum) ») : 24 px.
+
+   CE QUI N'EST PAS TOUCHÉ, ET POURQUOI — mesuré, pas supposé
+   (banc src/__tests__/css-navfaden-1112/navfaden-cibles.test.js) :
+   · (pointer:coarse) — au doigt les trois classes font DÉJÀ 44 px
+     (src/styles/bueroEcrans.js l. 33 et 48). Y toucher ferait grossir le fil
+     au téléphone et pousserait ★ et 🔗 hors de l'écran : exactement ce que
+     le commit 4b2283d362 a corrigé. Tout ce fichier est donc sous
+     (pointer:fine).
+   · ≤ 820 px — styles.js met déjà TOUT `button` à 44 px
+     (@media (max-width:820px)). Une règle à 24 px, plus spécifique,
+     RABAISSERAIT la cible. D'où le plancher à 821 px.
+   · 821–1024 px — l'étoile y est déjà à 44 px
+     (@media (max-width:1024px) de styles.js) ; le lien et le morceau de fil,
+     non. D'où deux blocs et non un.
+   · ≥ 1300 px — refonte/kopf.js replie l'en-tête en UNE ligne de 56 px :
+     .nav-faden passe en display:contents, l'étoile et le lien remplissent
+     la rangée (57 px mesurés). Seul le morceau de fil reste à 17,5 px.
+
+   CASCADE : la feuille de l'app (#josan-app-stil) est posée APRÈS cette
+   feuille empaquetée ; chaque règle est donc plus spécifique que celle
+   qu'elle corrige — même parti que modules/einsatzsteuerung/planungLesbar.css.
+
+   Aucune taille n'est obtenue par la police. Aucun :has. Aucun !important.
+   ============================================================ */
+
+/* ⓪ MARQUEUR DE VÉRITÉ. Cette feuille est empaquetée par l'import de NavFaden.jsx ; si
+      l'import saute, ou si la feuille ne part pas dans le bundle, les règles ① ② ③ ne
+      s'appliquent plus et le banc mesurerait des cibles conformes par accident — un VERT
+      vide : il ne mesure rien, donc il ne trouve rien de trop petit. Le banc exige donc de
+      LIRE cette variable sur .nav-faden, à chaque largeur, avant de mesurer.
+      Piège relevé par le hotfix Postfach. Aucun effet visuel : c'est une preuve de
+      chargement, pas un style. */
+.nav-faden { --w8-navfaden: 1; }
+
+/* ① 821–1299 px · le morceau de fil et « Link kopieren » n'ont aucun plancher. */
+@media (pointer: fine) and (min-width: 821px) and (max-width: 1299.98px) {
+  .shell .main .nav-faden button.nav-faden-teil,
+  .shell .main .nav-faden button.nav-faden-link {
+    min-height: 24px;
+    min-width: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+}
+
+/* ② 1025–1299 px · l'étoile perd son plancher de 44 px au-delà de 1024. */
+@media (pointer: fine) and (min-width: 1025px) and (max-width: 1299.98px) {
+  .shell .main .nav-faden button.nav-faden-stern {
+    min-height: 24px;
+    min-width: 24px;
+  }
+}
+
+/* ③ ≥ 1300 px · ligne unique : la rangée fait 56 px, l'étoile et le lien la
+      remplissent ; seul le morceau de fil reste à la hauteur de son texte. */
+@media (pointer: fine) and (min-width: 1300px) {
+  .shell .main .nav-faden .nav-faden-liste button.nav-faden-teil {
+    min-height: 24px;
+    min-width: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

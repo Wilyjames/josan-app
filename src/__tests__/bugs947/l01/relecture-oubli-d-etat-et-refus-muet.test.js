@@ -44,9 +44,10 @@ import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenet
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { appMitMsgsView } from "../../t36/appMitMsgsView.js";
 
 const RACINE = new URL("../../../", import.meta.url);
-const APP = fs.readFileSync(new URL("legacy/App.jsx", RACINE), "utf8");
+const APP = appMitMsgsView();   // T36 W3 : MsgsView vit dans modules/mitteilungen ; App.jsx lu avec MsgsView remis à sa place (réécriture déclarée)
 
 /** Le texte d'un fichier, prive de ses commentaires et de ses chaines :
  *  ce qui reste est du CODE, donc des identifiants. */
@@ -158,7 +159,8 @@ describe("① les quatre oublis d'etat neufs sont un MECANISME, pas une symetrie
     expect(corps.indexOf("if(FOTO[id]!==undefined){setSrc(FOTO[id]);return;}"))
       .toBeLessThan(corps.indexOf("if(!id){setSrc(null);return;}"));
     // et il empeche la requete qui cachait sous une clef « undefined » :
-    expect(corps.indexOf("if(!id)")).toBeLessThan(corps.indexOf("sGet(\"foto:\"+id"));
+    // (26.10.2026, PERF WP3 : la lecture passe par le chargeur groupé `fotoHolen`)
+    expect(corps.indexOf("if(!id)")).toBeLessThan(corps.indexOf("fotoHolen(id)"));
   });
 
   it("les deux `setModal(null)` du depot d'une demande sont une IDEMPOTENCE — la demande EXISTE", () => {

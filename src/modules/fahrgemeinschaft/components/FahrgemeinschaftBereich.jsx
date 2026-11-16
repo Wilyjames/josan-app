@@ -10,17 +10,17 @@
 //  Géré à deux mains (Einsatzplanung + Fuhrpark) ; le Mitarbeiter voit SA
 //  Fahrgemeinschaft dans son app (§12), jamais les adresses privées.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { FG_BEREICHE, FG_REITER_LABEL } from "../fgBereiche.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
   fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../repository.js";
 import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
-  planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, kraftstoffKonflikte,
-  FG_REGELN_STANDARD, fahrtenOhneSchicht } from "../logic.js";
+  planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, plaetzeVorgabe, kraftstoffKonflikte,
+  FG_REGELN_STANDARD, fahrtenOhneSchicht, fgAlsFahrten } from "../logic.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
-import { useFuhrpark, fahrzeugNutzungssperre } from "../../fuhrpark/index.js";
+import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { fahrzeugNutzungssperre, fahrerOptionLabel, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
@@ -28,13 +28,13 @@ import { sGet } from "../../../lib/storage.js";
 import FgVorschlaege from "./FgVorschlaege.jsx";
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
-import FgStatistik from "./FgStatistik.jsx";
+import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe, FG_WER_FEHLT } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
 // 04.09.2026, R7 — la matrice d'écriture (roles.js:784), lue par l'écran.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { baustellenPersonal, baustellenAuswahl } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fährt nicht zur Baustelle
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -54,7 +54,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // ------------------------------------------------------------
 
 
-export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null }) {
+export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter", startSeg = "vorschlaege", schreibRechte = null }) { const mitarbeiter = baustellenPersonal(alleMitarbeiter);   // EXT-15 : Auswahlen nur Baustellen-Personal ; Namen bestehender Einträge über die volle Liste
   const fpk = useFuhrpark();
   // Stabilisé : sans cela le `|| []` fabrique un tableau neuf à chaque rendu et
   // relance les useMemo qui en dépendent.
@@ -64,7 +64,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   const [seg, setSeg] = useState(startSeg);
   const [datum, setDatum] = useState(heute());
   const [form, setForm] = useState({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
-  const [zustieg, setZustieg] = useState(null); // { fahrtId, maId }
+  const [zustieg, setZustieg] = useState(null); const [einmal] = useState(() => einmalSperre()); // { fahrtId, maId } ; audit 11.11.2026 : un geste à la fois (double tap)
   // 04.09.2026, R7 — la Fahrt en cours de correction : { id, fahrerId,
   // fahrzeugId, abfahrtZeit, abfahrtOrt }. Une seule à la fois.
   const [bearbeiten, setBearbeiten] = useState(null);
@@ -102,9 +102,9 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   /** 04.09.2026, constructeur B — le retour de la Fahrt supprimée. Motif
    *  Pflicht : ressusciter une pièce est un acte, comme la supprimer. */
   const fahrtWiederherstellen = async (f) => {
-    const a = await frage({
+    const a = await frage({ gefahr: false,
       titel: tt("Fahrt wiederherstellen — warum?"),
-      text: `${f.datum} · ${f.baustelle} · ${f.fahrerName || "—"}`,
+      text: `${tagDe(f.datum)} · ${f.baustelle} · ${f.fahrerName || "—"}`,
       details: tt("Die Fahrt kehrt genau so zurück, wie sie war — mit Fahrer und Mitfahrern. Der Vorgang steht im Verlauf."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
       okLabel: tt("Wiederherstellen") });
@@ -122,6 +122,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   const unterkuenfte = useMemo(() => qU.data || [], [qU.data]);
 
   const fahrten = useMemo(() => alle.filter((f) => f.datum === datum), [alle, datum]);
+  // Audit 10.11.2026 (tank-fuhrpark M3) : les FG confirmées du jour sont des Fahrten (lecture seule, logic.js#fgAlsFahrten).
+  const fgFahrten = useMemo(() => fgAlsFahrten(fahrgemeinschaften, datum), [fahrgemeinschaften, datum]);
 
   // §6 — qui est planifié CE jour (toutes Baustellen), Schicht par Schicht.
   const tagEintraege = useMemo(() => {
@@ -168,12 +170,12 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
 
   const zusammen = useMemo(() => zusammenlegungsVorschlaege(alle, datum), [alle, datum]);
   const leer = useMemo(() => leerfahrten(alle, datum), [alle, datum]);
-  const doppel = useMemo(() => doppelFahrer(alle, datum), [alle, datum]);
+  const doppel = useMemo(() => doppelFahrer([...alle, ...fgFahrten], datum), [alle, fgFahrten, datum]);   // BA-05 · G-01 : la FG confirmée compte aussi
   const erkannt = useMemo(() => planVorschlaege({ weeks, datumIso: datum, mitarbeiter,
     fuehrerscheine: fpk.fuehrerscheine || {}, zuordnungen: fpk.zuordnungen || [],
-    baustellenAdr, fahrten: alle, unterkuenfte,
+    baustellenAdr, fahrten: [...alle, ...fgFahrten], unterkuenfte,   // audit 10.11 (tank M3) : une FG confirmée n'est plus « nicht optimiert »
     zeitfenster: +regeln.zeitToleranzMin || 60 }),
-    [weeks, datum, mitarbeiter, fpk.fuehrerscheine, fpk.zuordnungen, baustellenAdr, alle,
+    [weeks, datum, mitarbeiter, fpk.fuehrerscheine, fpk.zuordnungen, baustellenAdr, alle, fgFahrten,
       unterkuenfte, regeln.zeitToleranzMin]);
 
   // ============================================================
@@ -189,7 +191,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   // ============================================================
   const fahrtSpeichern = async (f) => {
     if (!bearbeiten || bearbeiten.id !== f.id) return;
-    const patch = {
+    const basis = bearbeiten.basis || {}; const geaendert = (k) => !bearbeiten.basis || String(bearbeiten[k] ?? "") !== String(basis[k] ?? "");   // PR-dispo-c-03 : seuls les champs TOUCHÉS depuis l'ouverture partent ; leur valeur d'ouverture voyage (`erwartet`) et la porte refuse si l'autre l'a changée entre-temps
+    const voll = {
       fahrerId: bearbeiten.fahrerId || "",
       // BUGS-947 S131-4 : `maName("")` rend "" — une valeur FAUSSE. Le
       // `|| f.fahrerName` reprenait donc l ancien nom alors que `fahrerId`
@@ -200,9 +203,11 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       privatAuto: bearbeiten.fahrzeugId === "privat",
       abfahrtZeit: bearbeiten.abfahrtZeit || "",
       abfahrtOrt: bearbeiten.abfahrtOrt || "",
-      fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {},
-      ...recht,
-    };
+      // AUDIT 07-B-02 — les places ne partent que si on les a touchées : sinon
+      // un changement de véhicule garde sa règle (n°11, places du véhicule).
+      ...(String(bearbeiten.plaetze ?? "") !== String(f.plaetze ?? "") ? { plaetze: bearbeiten.plaetze } : {}),
+    }; const felder = ["fahrerId", "fahrzeugId", "abfahrtZeit", "abfahrtOrt", "plaetze"].filter((k) => k in voll && geaendert(k)); if (!felder.length) { setBearbeiten(null); return; } const patch = { ...Object.fromEntries(felder.flatMap((k) => (k === "fahrerId" ? [["fahrerId", voll.fahrerId], ["fahrerName", voll.fahrerName]] : k === "fahrzeugId" ? [["fahrzeugId", voll.fahrzeugId], ["privatAuto", voll.privatAuto]] : [[k, voll[k]]]))),
+      ...(bearbeiten.basis ? { erwartet: Object.fromEntries(felder.map((k) => [k, basis[k]])) } : {}), fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {}, ...recht };
     try {
       await fahrgemeinschaftRepository.aendern(f.id, patch, akteur);
       setBearbeiten(null);
@@ -224,17 +229,17 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       const passagiere = v.mitglieder.filter((p) => p.maId !== fahrer.maId);
       const passen = passagiere.slice(0, Math.max(0, +neu.plaetze || 0));
       const draussen = passagiere.slice(passen.length);
-      for (const p of passen)
-        await fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name, ...recht }, akteur);
+      const besetzt = await mitfahrerEinsetzen(passen,   // 07-B-10 : un Einsteigen refusé en route nomme qui est monté et qui non
+        p => fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name, ...recht }, akteur)); if (besetzt.fehler) { toast && toast(teilErfolgSatz(besetzt, tt), "warn"); return; }
       toast && toast(tt("Fahrgemeinschaft angelegt ✓") + ` — ${1 + passen.length} 👥`
         + (draussen.length ? ` · ${draussen.length} ${tt("ohne Platz — zweites Auto nötig")}` : ""),
       draussen.length ? "warn" : undefined);
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
-  const maName = (id) => ((mitarbeiter.find((m) => m.id === id) || {}).name) || id || "";
+  const maName = (id) => ((alleMitarbeiter.find((m) => m.id === id) || {}).name) || id || "";
 
-  const anlegen = async () => {
+  const anlegen = () => einmal("anlegen", async () => {
     try {
       // n°151 — LE DÉCLENCHEUR MANQUANT. La règle 7 du module dit « sans
       // Führerschein VALIDE, personne ne conduit », `fuehrerscheinStatus`
@@ -257,7 +262,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       // A15/clause 170). Ce commentaire disait : « un permis ABSENT du dossier
       // ne peut pas l'être [refusé] — on ne sait rien, et bloquer sur une
       // lacune de saisie fermerait la fonction entière. » Le Wortlaut 170
-      // (réponse de Wilfrid à Q16 du 26.08, appliquée par le n°347) a tranché
+      // (réponse de Proprietaire à Q16 du 26.08, appliquée par le n°347) a tranché
       // l'inverse : « personne ne conduit pour l'entreprise sans permis au
       // dossier », et « La Fahrgemeinschaft, seule exception mesurée,
       // s'ALIGNE ». `fuehrerscheinPruefen` REFUSE donc l'absent comme le
@@ -272,22 +277,22 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       setForm({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
       toast && toast(tt("Fahrt angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
-  };
+  });
 
-  const offeneProbleme = probleme.filter((p) => p.status === "offen").length;
+  const offeneProbleme = probleme.filter((p) => p.status === "offen").length; const tagVorschlaege = vorschlaege.filter((v) => v.datum === datum).length; const fgGeladen = q.isSuccess && qV.isSuccess && qP.isSuccess; const fgGruppe = bereichVonSeg(FG_BEREICHE, seg, "planen");   // 03.11 · Ressort Fahrgemeinschaften : Kopf + Bereiche, nur schon gerechnete Zahlen
 
   return (
     /* 05.09.2026, ronde PREMIUM — `fg-bereich` est la POIGNEE du territoire :
        `.uk-karte` et `.uk-akt` vivent aussi chez Lohn, Projekte et Statistik.
        Aucune classe existante ne bouge, aucune sonde ne perd sa prise. */
-    <div className="kf-lt fg-bereich">
-      <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
-        <button className={seg === "vorschlaege" ? "on" : ""} data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}>🎯 {tt("Vorschläge")}</button>
-        <button className={seg === "fahrten" ? "on" : ""} data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}>🚗 {tt("Fahrten")}</button>
-        <button className={seg === "nichtoptimiert" ? "on" : ""} data-anker="fg.reiter-nichtoptimiert" onClick={() => setSeg("nichtoptimiert")}>🧐 {tt("Nicht optimiert")}</button>
-        <button className={seg === "probleme" ? "on" : ""} data-anker="fg.reiter-probleme" onClick={() => setSeg("probleme")}>
-          ⚠ {tt("Probleme")}{offeneProbleme ? ` (${offeneProbleme})` : ""}</button>
-        <button className={seg === "statistik" ? "on" : ""} data-anker="fg.reiter-statistik" onClick={() => setSeg("statistik")}>📊 {tt("Statistik")}</button>
+    <div data-anker="fahrgemeinschaft" className="kf-lt fg-bereich rf-log rf-log-fg" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[fgGeladen && tagVorschlaege > 0 && seg !== "vorschlaege" ? { text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" } : null, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} />
+      <div className="seg2 wide no-print" data-reiter="fg">
+        <button className={seg === "vorschlaege" ? "on" : ""} data-gruppe="planen" data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}><LinienIcon name="ziel" size={16} />{tt("Vorschläge")}</button>
+        <button className={seg === "fahrten" ? "on" : ""} data-gruppe="fahrten" data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}><LinienIcon name="auto" size={16} />{tt("Fahrten")}</button>
+        <button className={seg === "nichtoptimiert" ? "on" : ""} data-gruppe="planen" data-anker="fg.reiter-nichtoptimiert" onClick={() => setSeg("nichtoptimiert")}><LinienIcon name="suche" size={16} />{tt("Nicht optimiert")}</button>
+        <button className={seg === "probleme" ? "on" : ""} data-gruppe="probleme" data-anker="fg.reiter-probleme" onClick={() => setSeg("probleme")}>
+          <LinienIcon name="alert" size={16} />{tt("Probleme")}{offeneProbleme ? ` (${offeneProbleme})` : ""}</button>
+        <button className={seg === "statistik" ? "on" : ""} data-gruppe="statistik" data-anker="fg.reiter-statistik" onClick={() => setSeg("statistik")}><LinienIcon name="chart" size={16} />{tt("Statistik")}</button>
       </div>
       {/* ============================================================
           04.09.2026, ronde RESPONSIVE — LE JOUR N'EST PAS UN ONGLET.
@@ -316,7 +321,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
 
       {seg === "nichtoptimiert" &&
         <FgNichtOptimiert zusammen={zusammen} leer={leer} doppel={doppel}
-          erkannt={erkannt} konflikte={konflikte} onFahrtAusVorschlag={fahrtAusVorschlag} />}
+          erkannt={erkannt} konflikte={konflikte} onFahrtAusVorschlag={fahrtAusVorschlag} darfIchSchreiben={darfIchSchreiben} />}
 
       {seg === "probleme" &&
         /* BUGS-947 S131-5 : le parent juge avec `darfSchreiben(..., drole,
@@ -327,18 +332,34 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
           toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "statistik" &&
-        <FgStatistik fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege}
-          regeln={regeln} toast={toast} akteur={akteur} />}
+        <FgStatistik fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege} datum={datum}
+          regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "fahrten" && <>
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🚗</span>
-          <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrten.length})</span></div>
+        <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
+          <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrten.length + fgFahrten.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Fahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.")}</div>
+          {/* Audit 10.11.2026 (tank-fuhrpark M3) : la FG confirmée aux Vorschlägen EST une Fahrt du jour. Elle se lit ici ;
+              elle se change là où elle a été décidée (Vorschläge › Entschieden an diesem Tag). */}
+          {fgFahrten.map((f) => (
+            <div key={f.id} className="uk-karte" data-fg-fahrt={f.fgId}>
+              <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
+                <span className="wchip slate">🕓 {f.abfahrtZeit || "—"}</span>
+                <span className="wchip green">{tt(f.fgStatus === "Beendet" ? "Fahrgemeinschaft beendet" : "Fahrgemeinschaft bestätigt")}</span></div>
+              <div className="uk-fakten">
+                <span>👤 {tt("Fahrer")}: <b>{f.fahrerName || "—"}</b></span>
+                {f.privatAuto ? <span>🚙 {tt("Privatauto")}</span>
+                  : f.fahrzeugId ? <span>🚙 {((fahrzeuge.find((x) => x.id === f.fahrzeugId) || {}).kennzeichen) || f.fahrzeugId}</span> : null}
+                {f.abfahrtOrt ? <span>📍 {tt("Treffpunkt")}: {f.abfahrtOrt}</span> : null}
+                {f.mitfahrer.map((m) => <span key={"fgp" + (m.maId || m.name)}>👷 {m.name || m.maId}</span>)}
+              </div>
+              <div className="fns">{tt("Aus den Vorschlägen bestätigt — ändern unter „Vorschläge“.")}</div>
+            </div>))}
 
           {fahrten.map((f) => (
-            <div key={f.id} className="uk-karte">
+            <div key={f.id} className="uk-karte" data-anker="fg-fahrt-anlegen" data-id={f.id}>
               {/* S-077 : la Schicht n'a plus lieu — on le dit, on ne supprime
                   rien. Une Fahrt n'a pas de statut à basculer ; le fait, le
                   motif, et la décision revient à celui qui la lit. */}
@@ -360,7 +381,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
                 <span className="wchip slate">🕓 {f.abfahrtZeit || "—"}</span>
                 <span className={"wchip " + (freiePlaetze(f) ? "green" : "amber")}>
-                  {freiePlaetze(f)} {tt("Platz/Plätze frei")}</span>
+                  {freiePlaetze(f)} {tt(freiePlaetze(f) === 1 ? "Platz frei" : "Plätze frei")}</span>{/* P099-07 : « 1 Platz frei », « 4 Plätze frei » — jamais « Platz/Plätze ». */}
                 {/* 05.09.2026, S33 — le conducteur a quitté la maison. La Fahrt
                     n'est pas supprimée (ses passagers ont besoin d'y aller) :
                     elle DIT qu'il manque quelqu'un au volant, là où on la lit. */}
@@ -369,7 +390,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   : null}
               </div>
               {/* Bloc 25 + n°93 : les faits en puces — plus de ligne-serpent. */}
-              <div className="uk-fakten">
+              <div className="uk-fakten" data-anker="fg-einsteigen" data-id={f.id} data-wert="mitfahrer">
                 <span>👤 {tt("Fahrer")}: <b>{f.fahrerName || "—"}</b></span>
                 {f.privatAuto || f.fahrzeugId === "privat"
                   ? <span>🚙 {tt("Privatauto")}</span>
@@ -395,20 +416,20 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     <label className="lbl">{tt("Mitarbeiter")}
                     <JosanWahl className="inp" value={zustieg.maId} onChange={(e) => setZustieg({ ...zustieg, maId: e.target.value })}>
                       <option value="">{tt("— Mitarbeiter —")}</option>
-                      {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                      {mitarbeiter.filter((m) => m.id !== f.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                     </JosanWahl></label>
-                    <button className="btn-prim fp-einst-btn" onClick={async () => {
+                    <button className="btn-prim fp-einst-btn" data-anker="fg-einsteigen" data-id={f.id} data-wert="einsteigen" disabled={!zustieg.maId} title={!zustieg.maId ? tt(FG_WER_FEHLT) : ""} onClick={() => einmal("einsteigen:" + f.id, async () => {
                       try {
                         await fahrgemeinschaftRepository.einsteigen(f.id, { maId: zustieg.maId, name: maName(zustieg.maId), ...recht }, akteur);
                         setZustieg(null); toast && toast(tt("Eingestiegen ✓"));
                       } catch (e) { toast && toast(e.message, "err"); }
-                    }}>{tt("Einsteigen")}</button>
+                    })}>{tt("Einsteigen")}</button>
                     <button className="btn-ghost sm" onClick={() => setZustieg(null)}>{tt("Abbrechen")}</button>
                   </>
-                  : <button className="btn-ghost sm" onClick={() => setZustieg({ fahrtId: f.id, maId: "" })}>+ {tt("Mitfahrer")}</button>}
+                  : darfIchSchreiben && <button className="btn-ghost sm" onClick={() => setZustieg({ fahrtId: f.id, maId: "" })}>+ {tt("Mitfahrer")}</button>}
                 {(f.mitfahrer || []).map((m) => (
-                  <button key={m.maId || m.name} className="btn-ghost sm" title={tt("aussteigen")}
-                    onClick={async () => {
+                  <button key={m.maId || m.name} className="btn-ghost sm" data-anker="fg-aussteigen" data-id={f.id} data-ma={m.maId || m.name} title={darfIchSchreiben ? tt("aussteigen") : tt(FG_NUR_LESEN)} disabled={!darfIchSchreiben}
+                    onClick={() => einmal("aussteigen:" + f.id + ":" + (m.maId || m.name), async () => {   // PR-dispo-c-04 : un geste à la fois
                       // 02.09.2026, agents : la descente refuse désormais un
                       // homme qui n'est pas à bord (vue périmée, double clic).
                       // Le refus se montre, comme celui de la montée juste
@@ -417,9 +438,9 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                         await fahrgemeinschaftRepository.aussteigen(f.id, m.maId || m.name, akteur, recht);
                         toast && toast(tt("Ausgestiegen"));
                       } catch (e) { toast && toast(e.message, "err"); }
-                    }}>
+                    })}>
                     ↩ {m.name || m.maId}</button>))}
-                <button className="btn-ghost sm" onClick={async () => {
+                {darfIchSchreiben && <button className="btn-ghost sm" data-anker="fg-fahrt-loeschen" data-id={f.id} onClick={async () => {
                   // 24.09.2026 — la boîte NOMME la Fahrt comme sa carte (Baustelle,
                   // conducteur) : `f.fahrer` n'existe pas sur la Fahrt de l'écran,
                   // elle retombait toujours sur l'UUID (mesuré sur le staging).
@@ -427,7 +448,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     titel: tt("Fahrt wirklich löschen?"),
                     text: `${f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
                     // ============================================================
-                    //  04.09.2026, règle (1) de Wilfrid · audit §B — LA
+                    //  04.09.2026, règle (1) de Proprietaire · audit §B — LA
                     //  CORBEILLE ÉTAIT GARDÉE PLUS SÉVÈREMENT QUE LE DÉFINITIF.
                     //
                     //  « Le vrai déséquilibre est l'inverse de la règle » :
@@ -453,7 +474,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     await fahrgemeinschaftRepository.loeschen(f.id, akteur, a.text, recht);
                     toast && toast(tt("Fahrt gelöscht — Akt im Verlauf."));
                   } catch (err) { toast && toast(err.message, "err"); }
-                }}>🗑</button>
+                }}>🗑</button>}
                 {/* ============================================================
                     04.09.2026, constructeur R7 — G8 porte ROUGE ④ et
                     ronde-6-offen n°19 : « le ✎ Fahrt bearbeiten : `_roh.aendern`
@@ -469,7 +490,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   <button className="btn-ghost sm" title={tt("Fahrer, Fahrzeug oder Abfahrt korrigieren — der Führerschein wird erneut geprüft")}
                     onClick={() => setBearbeiten(bearbeiten && bearbeiten.id === f.id ? null : {
                       id: f.id, fahrerId: f.fahrerId || "", fahrzeugId: f.fahrzeugId || "",
-                      abfahrtZeit: f.abfahrtZeit || "", abfahrtOrt: f.abfahrtOrt || "" })}>
+                      abfahrtZeit: f.abfahrtZeit || "", abfahrtOrt: f.abfahrtOrt || "",
+                      plaetze: f.plaetze ?? "", basis: { fahrerId: f.fahrerId || "", fahrzeugId: f.fahrzeugId || "", abfahrtZeit: f.abfahrtZeit || "", abfahrtOrt: f.abfahrtOrt || "", plaetze: f.plaetze ?? "" } })}>
                     ✎ {tt("Fahrt bearbeiten")}</button>}
               </div>
               {bearbeiten && bearbeiten.id === f.id &&
@@ -478,7 +500,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     <JosanWahl className="inp" value={bearbeiten.fahrerId}
                       onChange={(e) => setBearbeiten({ ...bearbeiten, fahrerId: e.target.value })}>
                       <option value="">{tt("— Fahrer —")}</option>
-                      {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                      {baustellenAuswahl(alleMitarbeiter, bearbeiten.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                     </JosanWahl></label>
                   <label>{tt("Fahrzeug")}
                     <JosanWahl className="inp" value={bearbeiten.fahrzeugId}
@@ -493,22 +515,26 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   <label>{tt("Abfahrtsort")}
                     <input className="inp" value={bearbeiten.abfahrtOrt}
                       onChange={(e) => setBearbeiten({ ...bearbeiten, abfahrtOrt: e.target.value })} /></label>
+                  <label>{tt("Plätze")}
+                    <input className="inp" type="number" min={1} value={bearbeiten.plaetze}
+                      placeholder={String(plaetzeVorgabe("", bearbeiten.fahrzeugId, fahrzeuge) || "")}
+                      onChange={(e) => setBearbeiten({ ...bearbeiten, plaetze: e.target.value })} /></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setBearbeiten(null)}>{tt("Abbrechen")}</button>
                     <button className="btn-prim fp-einst-btn"
-                      onClick={() => fahrtSpeichern(f)}>{tt("Speichern")}</button>
+                      onClick={() => einmal("speichern:" + f.id, () => fahrtSpeichern(f))}>{tt("Speichern")}</button>
                   </div>
                 </div>}
             </div>))}
           {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
-          {!fahrten.length && <div className="empty fg-empty">
+          {!fahrten.length && <LeerOderFehlerSchalter quelle={FAHRG_KEY}><div className="empty fg-empty">
             <span className="empty-ic" aria-hidden="true">🚗</span>
-            {tt("Keine Fahrt an diesem Tag.")}</div>}
+            {tt("Keine Fahrt an diesem Tag.")}</div></LeerOderFehlerSchalter>}
 
           {/* ============================================================
               04.09.2026, constructeur B — LE PAPIERKORB DE LA FAHRT.
 
-              Règle du 04.09 (Wilfrid) : « une suppression = corbeille +
+              Règle du 04.09 (Proprietaire) : « une suppression = corbeille +
               Papierkorb + wiederherstellen, jamais un filter sec sur une
               pièce qui porte de l'argent ou une preuve ». Une Fahrt EST une
               preuve : elle dit qui était dans quelle voiture, quel jour, avec
@@ -516,7 +542,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               compte. La corbeille se montre seulement si elle contient
               quelque chose : une corbeille vide est du bruit.
               ============================================================ */}
-          {papierkorb.length > 0 && <details className="hint no-print" style={{ marginTop: 12 }}>
+          {papierkorb.length > 0 && <details className="hint no-print" data-anker="fg-fahrt-wiederherstellen" data-wert="papierkorb" style={{ marginTop: 12 }}>
             <summary>🗑 {tt("Papierkorb — gelöschte Fahrten")} ({papierkorb.length})</summary>
             {/* 04.09.2026, ronde « formatage » — la corbeille entassait la
                 date, le chantier, le conducteur, le nombre de passagers, le
@@ -526,18 +552,18 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                 colonne fixe, la pièce au milieu, sa trace en sous-ligne. */}
             {papierkorb.map((f) => (
               <div key={f.id} className="drow">
-                <span className="w150 dchip"><span className="wchip slate">🗑 {f.datum}</span></span>
+                <span className="w150 dchip"><span className="wchip slate">🗑 {tagDe(f.datum)}</span></span>
                 <span className="grow">{f.baustelle} · {f.fahrerName || "—"} · {(f.mitfahrer || []).length} 👥
                   <span className="fns drow-sub">{tt("gelöscht von")} {f.geloeschtVon || "—"}{f.geloeschtGrund ? ` · ${f.geloeschtGrund}` : ""}</span></span>
-                {darfIchSchreiben && <button className="linkbtn no-print"
+                {darfIchSchreiben && <button className="linkbtn no-print" data-anker="fg-fahrt-wiederherstellen" data-id={f.id}
                   title={tt("Die Fahrt kehrt genau so zurück, wie sie war — mit Fahrer und Mitfahrern")}
                   onClick={() => fahrtWiederherstellen(f)}>↩ {tt("Wiederherstellen")}</button>}
               </div>))}
           </details>}
 
-          {/* ---------- Neue Fahrt ---------- */}
-          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
-            <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Fahrt")} · {datum}</b></div>
+          {/* ---------- Neue Fahrt ---------- (07-B-03 : seulement pour qui écrit) */}{!darfIchSchreiben && <div className="hint no-print" data-testid="fg.nur-lesen" style={{ marginTop: 14 }}>{tt(FG_NUR_LESEN)}</div>}
+          {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+            <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Fahrt")} · {tagDe(datum)}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
               <label className="f2">{tt("Ziel (Baustelle)")}
                 <input className="inp" list="fg-baustellen" value={form.baustelle}
@@ -546,7 +572,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               <label>{tt("Fahrer")}
                 <JosanWahl className="inp" value={form.fahrerId} onChange={(e) => setForm({ ...form, fahrerId: e.target.value })}>
                   <option value="">{tt("— Fahrer —")}</option>
-                  {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                  {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{fahrerOptionLabel(m.name, fuehrerscheinStatus((fpk.fuehrerscheine || {})[m.id] || null, datum ? new Date(`${datum}T12:00:00`) : new Date()), tt)}</option>)}{/* P039-7 : le permis se lit AVANT « Anlegen », comme au Fuhrpark */}
                 </JosanWahl></label>
               <label>{tt("Fahrzeug")}
                 <JosanWahl className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
@@ -571,7 +597,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   })}
                 </JosanWahl></label>
               <label>{tt("Plätze")}
-                <input className="inp" type="number" value={form.plaetze}
+                <input className="inp" type="number" min={1} value={form.plaetze}
+                  placeholder={String(plaetzeVorgabe("", form.fahrzeugId, fahrzeuge) || "")}
                   onChange={(e) => setForm({ ...form, plaetze: e.target.value })} /></label>
               <label>{tt("Abfahrt")}
                 <input className="inp" value={form.abfahrtZeit}
@@ -591,10 +618,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   <input className="inp" value={form.mehrfahrzeugGrund}
                     onChange={(e) => setForm({ ...form, mehrfahrzeugGrund: e.target.value })} /></label>}
               <div className="fakt">
-                <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
+                <button className="btn-prim fp-einst-btn" data-anker="fg-fahrt-anlegen" data-wert="anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       </section>
       </>}

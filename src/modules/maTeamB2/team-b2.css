@@ -1,0 +1,50 @@
+/* ============================================================
+   08.11.2026 · LAUF 4 · B2 — sous-écrans Team MA (groupe, Sakra-Kanal, Schwarzes Brett).
+   Tout le reste vient de la palette MA (src/styles/ma-app.js, sections Team / Chat / Sheet :
+   .mx-chat .mx-ch-h .mx-cbar .mx-msgs .mx-sysm .mx-bm(.me) .mx-who .mx-bb .mx-txt .mx-tm2
+   .mx-acard .mx-btn.sm .mx-okl .mx-comp .mx-sendb .mx-ro .mx-scrim .mx-sheet .mx-sh-* .mx-sub .mx-av
+   .mx-cav .mx-ib0) ; la coque (bord à bord dans .macontent) vient de team-b1.css de B1-r2, sous
+   la racine .mx-team, chargée par son conteneur. Ici, à la main, seulement ce que la palette
+   ne dit pas — jetons MA seuls, aucune couleur en dur, aucun !important. Liste pour A1.
+   ============================================================ */
+/* le lieu d'un rapport, sous son texte (Sakra-Kanal) */
+.maapp .mx-team .mx-b2-ort{display:flex;align-items:center;gap:var(--sp-1);color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-team .mx-b2-ort svg{width:var(--sp-4);height:var(--sp-4)}
+/* le motif d'un geste refusé (viewAs, « verlassen »), sous le fil ou dans la fiche */
+.maapp .mx-team .mx-b2-grund{font-size:var(--fs-sm);color:var(--tx-muted);text-align:center}
+/* teintes constantes des pastilles et du geste de départ (étaient des styles en ligne) */
+.maapp .mx-team .mx-b2-c-lila{--c:var(--lila)}
+.maapp .mx-team .mx-b2-c-muted{--c:var(--tx-muted)}
+.maapp .mx-team .mx-b2-c-ich{--c:var(--mx-gold-tief)}
+.maapp .mx-team .mx-b2-c-info{--c:var(--st-info)}
+.maapp .mx-team .mx-b2-gefahr{color:var(--st-gefahr)}
+/* B1-r7 (C.rel-k4 rh9k) : Sakra-Kanal et Gruppe en chat. Téléphone : plein écran, en-tête (retour, titre, « Angeheftet ») fixe, seul le fil défile.
+   Bureau : le sous-écran s'ouvre dans le panneau de droite (TeamMaB1, rechts=) ; les bulles sont bornées par le jeton de colonne --mx-team-liste-b (pas de jeton « bulle » : à demander à A1). */
+/* B1-r8 (C cdvt) : .mx-team.mx-team-… (0,3,0) bat .maapp .mx-team{position:relative} de team-b1.css (0,2,0, chargé après) : plein écran fixe à 390 */
+@media (max-width:63.9375em){.maapp .mx-team.mx-team-sakra,.maapp .mx-team.mx-team-gruppe{position:fixed;inset:0;z-index:9;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom)}}
+.maapp .mx-team-sakra .mx-bm,.maapp .mx-team-gruppe .mx-bm{max-width:min(86%,var(--mx-team-liste-b))}
+/* B1-r8 (C.rel-css r1ic) · cibles tactiles : Zurück / Info (.mx-ib0 38) et « Gelesen & verstanden » (.mx-btn.sm 36) passent à --tap (44). */
+/* FIX-TEAM (recette APRÈS-A, boîte ≥ 44 × 44) : les fils de B1 aussi — Baustelle (.mx-team-fil : Zurück, Alle Funktionen,
+   Anhängen) et Disposition (.mx-team-dispo : Zurück), 38 → 44 de large. La zone grandit, l'icône (20 × 20) non. */
+.maapp .mx-team-sakra .mx-ib0,.maapp .mx-team-gruppe .mx-ib0,.maapp .mx-team-brett .mx-ib0,.maapp .mx-team-fil .mx-ib0,.maapp .mx-team-dispo .mx-ib0{width:var(--tap);height:var(--tap)}
+.maapp .mx-team-gruppe .mx-btn.sm,.maapp .mx-team-brett .mx-btn.sm{height:var(--tap)}
+/* B1-r8 · bureau : le fil gagne un fond de surface (les bulles --flaeche ne sont plus blanc sur blanc) et la barre Nachricht colle au bas du panneau
+   (le padding-bas de .mx-team, fait pour la page, la laissait à mi-hauteur) ; l'en-tête garde le filet de la palette. */
+.maapp .mx-team-sakra .mx-msgs,.maapp .mx-team-gruppe .mx-msgs,.maapp .mx-team-brett .mx-msgs{background:color-mix(in srgb,var(--tinte) 4%,var(--flaeche))}
+@media (min-width:64em){.maapp .mx-chat.mx-team{padding-bottom:0}}
+/* B1-r8 · bureau : la colonne des messages (cartes de groupe, bulles) est bornée et centrée dans le panneau, plus collée à gauche */
+@media (min-width:64em){.maapp .mx-team-sakra .mx-msgs,.maapp .mx-team-gruppe .mx-msgs,.maapp .mx-team-brett .mx-msgs{padding-inline:max(var(--sp-3),calc((100% - var(--mx-team-liste-b)*1.5)/2))}}
+/* B1-r8 (css B1-m1 + charte premium) : tout champ de saisie de Team MA (Sakra, Gruppe, fil, Disposition ; palette .mx-comp input 42) prend la cible --mx-ziel */
+.maapp .mx-team .mx-comp input,.maapp .mx-team-fil .mx-comp input,.maapp .mx-team-dispo .mx-comp input{height:var(--mx-ziel)}
+/* KOMM-12 hotfix 10.11 : la photo du groupe (posée par la Disposition) dans l'en-tête du fil MA — une image, aucun style en ligne */
+.maapp .mx-team .mx-b2-cav-bild{overflow:hidden;padding:0}
+.maapp .mx-team .mx-b2-cav-bild>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
+/* rev-mateam (P007-2, posé ici : team-b1.css est à sa borne de 79 règles) : un mot très long (lien collé, référence) se coupe DANS la bulle ; « break-word » ne réduisait pas la largeur
+   min-content de la bulle flex (bulle de ~1660 px, début hors écran). Aussi pour les groupes et Alle Mitarbeiter. */
+.maapp.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra,.mx-team-gruppe,.mx-team-alle) .mx-txt{overflow-wrap:anywhere}
+/* rev-mateam (P007-3) : fil ouvert, le bandeau « Kein Netz » (en flux, au-dessus de l'app) poussait l'app de 100dvh vers le bas :
+   champ et « Senden » sous la barre du bas. Fil ouvert : la page fait 100dvh, le bandeau prend sa place, l'app le reste. */
+.app-bg:has(>.maapp .mx-chat){display:flex;flex-direction:column;height:100dvh;min-height:0}
+.app-bg:has(>.maapp .mx-chat)>.maapp.maapp{flex:1 1 0;min-height:0;width:100%;min-width:0}
+.app-bg:has(>.maapp .mx-chat)>.maapp>.macontent{min-height:0}

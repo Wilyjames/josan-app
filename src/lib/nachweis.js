@@ -100,7 +100,7 @@
 //  LES DEUX QUESTIONS OUVERTES SONT CLOSES.
 //
 //  La premiere etait la forme de l'« interne Nr. / Objektnr. » du gabarit FWD.
-//  Clause 250 (3), Wilfrid le 29.09 au soir : « 3 texte libre..on va l ecrire
+//  Clause 250 (3), Proprietaire le 29.09 au soir : « 3 texte libre..on va l ecrire
 //  pendant la planification ». Il n'y a donc PAS de forme a respecter, pas de
 //  catalogue et pas de controle : c'est un TEXTE LIBRE, saisi pendant la
 //  planification dans le Schicht-Detail (panneau du Nachweis, section
@@ -141,7 +141,7 @@ import {
   artikelVon, spaltenFuer, materialStatusAmTag, mengeAmTag,
   postenText, bemerkungBefund, spaltenAmTag, pauseMinuten, zahlSchreiben,
   statusProTagLesen, statusVon, MATERIAL_STATI, OHNE_STATUS, istAmTag, tagEchtesDatum,
-  statusTeile, statusUmschalten, statusVerbinden, STATUS_TRENNER, HAUS_STATI,
+  statusTeile, statusUmschalten, statusVerbinden, STATUS_TRENNER, HAUS_STATI, planEinheit,
 } from "./lnwMaterial.js";
 import { LNW_SPALTEN } from "./lnwVordruck.js";
 
@@ -199,6 +199,7 @@ const setzen = (o, feld, wert) => { if (wert !== "" && wert != null) o[feld] = w
  */
 export function zahlVon(v) {
   if (v === true || v === false) return null;
+  if (typeof v === "number") return Number.isFinite(v) && v >= 0 ? v : null;   // K1-KLEIN 30.10 : un VRAI nombre n'est jamais relu comme texte allemand (5.625 → 5625)
   let s = txt(v);
   if (!s) return null;
   // DEFAUTS S071-3, S071-4 et S075-4 — LE POINT DES MILLIERS.
@@ -210,7 +211,7 @@ export function zahlVon(v) {
   //   · sinon, un groupage strict (1.000, 1.234, 1.000.000) → milliers ;
   //   · tout autre point (8.5, 0.1) reste une decimale.
   if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
-  else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  else if (/^-?[1-9]\d{0,2}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");   // audit 11.11 (mod-lib N1) : « 0.125 » reste un huitième (un groupe de milliers ne commence pas par 0 — règle de deZahl)
   const n = Number(s);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
@@ -330,7 +331,7 @@ export function nachweisNormalisieren(n) {
     }
     if (Object.keys(ps).length) o.planStatus = ps;
   }
-  return Object.keys(o).length ? o : null;
+  if (n.vorbereitet === true) o.vorbereitet = true; return Object.keys(o).length ? o : null;   // HOTFIX LN-PAPIER 12.11 : « LN vorbereitet » commandé au Kasten (lu par dokument/planFolger.js, lnPapierGilt) ; absent = papier
 }
 
 /** VRAI quand rien ne merite d'etre stocke au niveau du Kasten. C'est la porte
@@ -880,7 +881,7 @@ export function vorlageHatPersonalnummer(vorlage) {
 }
 
 // ============================================================
-//  01.10.2026 · Wortlaut 293 · Wilfrid — LE MATÉRIEL DU NACHWEIS VIENT DU PLAN.
+//  01.10.2026 · Wortlaut 293 · Proprietaire — LE MATÉRIEL DU NACHWEIS VIENT DU PLAN.
 //
 //  « il ya bcp d information qui devait etre diectement übernomen dans le
 //  planning comme les mitarbeiter , le materiel usw...pourquoi faire une
@@ -959,8 +960,8 @@ export function materialAusPlan(tage) {
       if (!name) continue;
       const art = artikelAusName(name, m.artikelId);
       const schluessel = art || name.toLowerCase();
-      const e = proArtikel.get(schluessel) || { artikel: art || name, name, tage: new Map() };
-      const menge = zahlVon(m.menge);
+      const e = proArtikel.get(schluessel) || { artikel: art || name, name, einheit: "", tage: new Map() };
+      const menge = zahlVon(m.menge); if (!e.einheit) e.einheit = planEinheit(e.artikel, m.einheit); // K4-FA-METER : l'unité du plan (« Meter ») suit la commande, « h » du catalogue tient
       const vorher = e.tage.has(datum) ? e.tage.get(datum) : null;
       e.tage.set(datum, vorher == null ? menge : (menge == null ? vorher : Math.max(vorher, menge)));
       proArtikel.set(schluessel, e);
@@ -972,7 +973,7 @@ export function materialAusPlan(tage) {
     const schliessen = () => {
       if (!lauf) return;
       const z = materialZeileNormalisieren({
-        artikel: e.artikel, menge: lauf.menge, von: lauf.von, bis: lauf.bis,
+        artikel: e.artikel, menge: lauf.menge, einheit: e.einheit, von: lauf.von, bis: lauf.bis,
         modus: MATERIAL_MODUS.AUFENTHALT,
       });
       if (z) out.push({ ...z, quelle: "plan", name: e.name });

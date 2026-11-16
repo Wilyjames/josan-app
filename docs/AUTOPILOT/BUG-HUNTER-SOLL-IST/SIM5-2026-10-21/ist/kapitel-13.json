@@ -1,0 +1,163 @@
+{
+  "schema": "sim5-kapitel-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 13,
+  "chapitre_title": "Fahrgemeinschaft organise puis adapte les trajets",
+  "ligne": "train Fahrgemeinschaft (vague 1, 21.10 22h50) — compte prete p-rolle-fahrgemeinschaft, branche sim5/kap-13-fahrgemeinschaft",
+  "mesure_le": "2026-10-21T23:05:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "divergence_comptage_contrat": "Aucune : le contrat (paket/02-SOLL-144-ETAPES.json) definit exactement 16 instances pour S064/S065/S066/S067 (S064 COMMUN x1, S065 PAR_MA x5, S066 PAR_MA x5, S067 PAR_MA x5), identique a PLAN-DE-JEU.json.",
+  "cause_bloquante_commune": "MESURE REELLE A L'ECRAN (BROWSER_STAGING), pas une supposition depuis l'etat du depot : sous p-rolle-fahrgemeinschaft, le selecteur Baustelle de l'onglet Vorschlaege (ancre fg.baustelle-wahl) ne propose QUE des chantiers d'anciennes campagnes (VT2609-B01..B06) ; le datalist Baustelle de l'onglet Fahrten (fg-baustellen) porte en plus BE-EL2 Anforderungskasten/LNB-*, BE-S63-TL Probe-Kasten, U310 Baustelle Muster A, U310 Baustelle Beispiel B, VT2609-B01..B07 — AUCUNE entree ne porte le client KUNDE-MUSTER ni les titres reels de la fixture (« Musterstadt A/B/C », paket/03-FIXTURE-5-MA.json#sites). Le JosanWahl Fahrzeug de l'onglet Fahrten liste 11 vehicules reels (AB-VT 2608, BE-FP1 A, DA-VT 2605, F-VT 2601, KA-VT 2603, KL-VT 2607, MA-VT 2602, N-VT 2606, SB-VT 2604, Privatauto) mais AUCUN des trois vehicules de la fixture (V-A, V-B, V-C, paket/03-FIXTURE-5-MA.json#vehicles). Les cinq employes du jeu, eux, EXISTENT bien et sont selectionnables (Alice Muster=rv7s7x8, Benoit Muster=zffs69a, Cem Muster=8k3zlj4, Daria Muster=1qht95a, Elena Beispiel=9bbz8ab — a ne pas confondre avec « Jonas Weber »/id litteral « m01 », « Emre Kaya »/« m02 », etc., des fiches d'une autre campagne (VT2609) qui portent par coincidence les memes ids courts que nos comptes p-sim5-m0X). CONCLUSION, au niveau de preuve BROWSER_STAGING : les chantiers A/B/C (PLAN-DE-JEU S064/S065 dependent de S028, chapitre 6 — 'Nous construisons A B et C dans le planning') et les vehicules V-A/V-B/V-C (dependent de S052/S053, chapitre 11 Fuhrpark) n'existent PAS ENCORE dans le monde du jeu. Ni S028 ni S052/S053 ne sont dans mon perimetre (chapitre 6 : compte S1 seule ; chapitre 11 : compte p-rolle-fuhrpark, train Fuhrpark) — je ne cree PAS ces objets, qui ne sont pas de mon domaine (consigne de campagne : un objet manque et hors domaine se nomme BLOCKED_ENV, il ne s'invente pas).",
+  "resume": "0 PASS, 0 FAILED, 11 BLOCKED_ENV (S064 ; S065-M01..M05 ; S067-M01..M05), 5 DELEGUE_MA (S066-M01..M05) sur 16 instances. Aucun ecart (ABW) d'application trouve ce chapitre : la cause est une dependance de monde non encore semee par les chapitres 6 (planning A/B/C) et 11 (Fuhrpark V-A/V-B/V-C), prouvee a l'ecran (captures ci-dessous) plutot que supposee depuis l'etat git. Acquis reel : harnais verifie de bout en bout sur ce compte (connexion par la porte, garde reseau posee, ecriture d'etat reussie), cartographie reelle des ancres de l'ecran Fahrgemeinschaft (cf. ci-dessous), et la distinction nommee entre nos cinq employes (ids aleatoires type rv7s7x8) et une fiche homonyme-id d'une autre campagne (ids litteraux m01..m14) — un piege de confusion a eviter pour toute ligne qui rejouera ce chapitre.",
+  "ancres_relevees_a_l_ecran": {
+    "onglets": ["fg.reiter-vorschlaege", "fg.reiter-fahrten", "fg.reiter-nichtoptimiert", "fg.reiter-probleme (affichait 9 problemes existants, sans lien avec notre fixture — non ouverts, hors de mon geste)", "fg.reiter-statistik"],
+    "vorschlaege": ["fg.vorschlaege (section)", "fg.baustelle-wahl (JosanWahl)", "fg.analyse (bouton, desactive sans baustelle choisie)", "fg.vorschlag (carte, aucune presente)", "fg.bestaetigen", "fg.vorschlag-bestaetigen", "fg.vorschlag-ablehnen", "fg.entschieden", "fg.treffpunkt-aendern"],
+    "nicht_optimiert": ["fg-nicht-optimiert (section)"],
+    "probleme": ["einsatzleiter-fg-fahrer-fehlt", "fg-problem-klaeren", "fg-problem-wieder-oeffnen"],
+    "fahrten": "Pas d'ancre data-anker sur les champs du formulaire « Neue Fahrt » (Fahrer/Fahrzeug sont des JosanWahl identifies seulement par leur <label> texte exact « Fahrer »/« Fahrzeug » ; Ziel-Baustelle est un <input list> avec datalist #fg-baustellen) — a nommer dans une prochaine passe si une ancre manque au gabarit."
+  },
+  "instances": [
+    {
+      "id": "S064", "chapitre": 13, "scope": "COMMUN", "subject": "COMMUN", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S064.P01", "S064.P02", "S064.P03", "S064.P04", "S064.P05", "S064.N01", "S064.N02"],
+      "ist": {
+        "S064.P01": { "actual": null, "pourquoi": "Non observable : l'analyse (bouton fg.analyse) exige un Baustelle choisi dans fg.baustelle-wahl ; aucune entree de ce selecteur ne correspond a un chantier de la fixture (KUNDE-MUSTER A/B/C) — lancer l'analyse sur un chantier d'une autre campagne (VT2609-B0x) exposerait des personnes reelles importees du staging (interdit, CONSIGNES-SIM5.md §7) sans rien prouver du scenario.", "evidence": ["evidence/S064/vorschlaege-etat-initial.png", "evidence/kap13-explore-resultat.json#baustelle_options"] },
+        "S064.P02": { "actual": null, "pourquoi": "Depend de P01 (aucune proposition n'a pu etre generee pour un chantier de la fixture).", "evidence": [] },
+        "S064.P03": { "actual": null, "pourquoi": "Depend de P01 (pas de proposition a refuser avec motif).", "evidence": [] },
+        "S064.P04": { "actual": null, "pourquoi": "Depend de P01 (section Nicht optimiert verifiee presente, fg-nicht-optimiert, mais rien a y lire sans analyse jouee sur un chantier reel de la fixture).", "evidence": [] },
+        "S064.P05": { "actual": null, "pourquoi": "Depend de P01 ET du chapitre 12 (Unterkunft, compte du train Unterkunft, hors de mon perimetre) : le depart ne peut etre compare a un sejour actif tant qu'aucun des deux n'existe.", "evidence": [] },
+        "S064.N01": { "actual": null, "pourquoi": "Non observable sans une simulation reelle a confirmer/rejeter (depend de P01).", "evidence": [] },
+        "S064.N02": { "actual": null, "pourquoi": "Non observable sans sejour Unterkunft actif a comparer (depend du chapitre 12).", "evidence": [] }
+      },
+      "blanc": { "cause": "Chantiers A/B/C (KUNDE-MUSTER) absents du selecteur Baustelle de Vorschlaege — chapitre 6 (S027/S028, dependance nommee dans PLAN-DE-JEU.json) pas encore joue. Vehicules V-A/V-B/V-C absents du Fuhrpark — chapitre 11 (S052/S053) pas encore joue. Sejour actif Unterkunft non verifiable — chapitre 12 (S059) pas encore joue.", "ferme_quand": "chapitre 6 construit A/B/C dans le planning, chapitre 11 pose V-A/V-B/V-C au Fuhrpark, chapitre 12 ouvre un sejour actif ; ce chapitre se rejoue alors sur le chantier reel de la fixture" }
+    },
+    {
+      "id": "S065-M01", "chapitre": 13, "scope": "PAR_MA", "subject": "M01", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S065.P01", "S065.P02", "S065.P03", "S065.P04", "S065.N01", "S065.N02"],
+      "note_geste": "L'ecriture du trajet (« Neue Fahrt ») est un geste de p-rolle-fahrgemeinschaft (compte de ce train) ; seule l'ouverture du MEME trajet par le conducteur et les passagers (P02/P03) retombe sur les comptes p-sim5-m0X, proprietes de S1 — mais la cause ci-dessous bloque deja la partie qui m'appartient.",
+      "ist": {
+        "S065.P01": { "actual": null, "pourquoi": "Le formulaire « Neue Fahrt » est utilisable (Fahrer/Fahrzeug peuples par nos 5 employes reels et 11 vehicules reels, verifie a l'ecran), mais aucun chantier de la fixture (Musterstadt A, client KUNDE-MUSTER, date reelle 2026-11-02) n'existe pour composer un trajet fidele a TRIP-A (paket/03-FIXTURE-5-MA.json#trips). Creer un trajet avec un Baustelle invente serait une valeur inventee, interdite par les consignes de campagne pour un objet hors de mon domaine de creation.", "evidence": ["evidence/S065/fahrten-etat-initial.png", "evidence/kap13-explore-resultat.json#fahrer_options,fahrzeuge_options"] },
+        "S065.P02": { "actual": null, "pourquoi": "Depend de P01, et de toute facon retombe sur le compte conducteur (p-sim5-m01, S1 seule).", "evidence": [] },
+        "S065.P03": { "actual": null, "pourquoi": "Depend de P01 ; geste du salarie, compte S1 seule.", "evidence": [] },
+        "S065.P04": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N01": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N02": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] }
+      },
+      "blanc": { "cause": "Meme cause que S064 : chantier A (Musterstadt A, KUNDE-MUSTER, chapitre 6) et vehicule V-A (chapitre 11) absents du monde.", "ferme_quand": "chapitres 6 et 11 joues ; la partie P02/P03 reste de toute facon a jouer par S1 (compte p-sim5-m01)" }
+    },
+    {
+      "id": "S065-M02", "chapitre": 13, "scope": "PAR_MA", "subject": "M02", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S065.P01", "S065.P02", "S065.P03", "S065.P04", "S065.N01", "S065.N02"],
+      "ist": {
+        "S065.P01": { "actual": null, "pourquoi": "Meme cause que S065-M01 : chantier A / vehicule V-A absents (M02 est passager de TRIP-A selon la fixture).", "evidence": ["evidence/S065/fahrten-etat-initial.png"] },
+        "S065.P02": { "actual": null, "pourquoi": "Depend de P01 ; geste du salarie (p-sim5-m02), compte S1 seule.", "evidence": [] },
+        "S065.P03": { "actual": null, "pourquoi": "Depend de P01 ; compte S1 seule.", "evidence": [] },
+        "S065.P04": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N01": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N02": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] }
+      },
+      "blanc": { "cause": "Chantier A (Musterstadt A) et vehicule V-A absents — chapitres 6 et 11 pas encore joues.", "ferme_quand": "chapitres 6 et 11 joues ; P02/P03 restent a jouer par S1 (p-sim5-m02)" }
+    },
+    {
+      "id": "S065-M03", "chapitre": 13, "scope": "PAR_MA", "subject": "M03", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S065.P01", "S065.P02", "S065.P03", "S065.P04", "S065.N01", "S065.N02"],
+      "ist": {
+        "S065.P01": { "actual": null, "pourquoi": "Chantier B (Musterstadt B) et vehicule V-B absents du monde (meme verification a l'ecran que pour A/V-A — aucun chantier/vehicule de la fixture n'est propose, quel que soit le chantier). M03 est conducteur de TRIP-B selon la fixture.", "evidence": ["evidence/S065/fahrten-etat-initial.png"] },
+        "S065.P02": { "actual": null, "pourquoi": "Depend de P01 ; compte S1 seule (p-sim5-m03).", "evidence": [] },
+        "S065.P03": { "actual": null, "pourquoi": "Depend de P01 ; compte S1 seule.", "evidence": [] },
+        "S065.P04": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N01": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N02": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] }
+      },
+      "blanc": { "cause": "Chantier B (Musterstadt B) et vehicule V-B absents — chapitres 6 et 11 pas encore joues.", "ferme_quand": "chapitres 6 et 11 joues ; P02/P03 restent a jouer par S1 (p-sim5-m03)" }
+    },
+    {
+      "id": "S065-M04", "chapitre": 13, "scope": "PAR_MA", "subject": "M04", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S065.P01", "S065.P02", "S065.P03", "S065.P04", "S065.N01", "S065.N02"],
+      "ist": {
+        "S065.P01": { "actual": null, "pourquoi": "Chantier B (Musterstadt B) et vehicule V-B absents du monde. M04 est passager de TRIP-B selon la fixture.", "evidence": ["evidence/S065/fahrten-etat-initial.png"] },
+        "S065.P02": { "actual": null, "pourquoi": "Depend de P01 ; compte S1 seule (p-sim5-m04).", "evidence": [] },
+        "S065.P03": { "actual": null, "pourquoi": "Depend de P01 ; compte S1 seule.", "evidence": [] },
+        "S065.P04": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N01": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N02": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] }
+      },
+      "blanc": { "cause": "Chantier B (Musterstadt B) et vehicule V-B absents — chapitres 6 et 11 pas encore joues.", "ferme_quand": "chapitres 6 et 11 joues ; P02/P03 restent a jouer par S1 (p-sim5-m04)" }
+    },
+    {
+      "id": "S065-M05", "chapitre": 13, "scope": "PAR_MA", "subject": "M05", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S065.P01", "S065.P02", "S065.P03", "S065.P04", "S065.N01", "S065.N02"],
+      "ist": {
+        "S065.P01": { "actual": null, "pourquoi": "Chantier C (Musterstadt C) et vehicule V-C absents du monde. M05 est conducteur seul de TRIP-C selon la fixture (aucun passager).", "evidence": ["evidence/S065/fahrten-etat-initial.png"] },
+        "S065.P02": { "actual": null, "pourquoi": "Depend de P01 ; compte S1 seule (p-sim5-m05) — noter : TRIP-C n'a pas de passager dans la fixture, P02/P03 s'y liront donc seulement cote conducteur.", "evidence": [] },
+        "S065.P03": { "actual": null, "pourquoi": "Depend de P01 ; compte S1 seule.", "evidence": [] },
+        "S065.P04": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N01": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] },
+        "S065.N02": { "actual": null, "pourquoi": "Depend de P01.", "evidence": [] }
+      },
+      "blanc": { "cause": "Chantier C (Musterstadt C) et vehicule V-C absents — chapitres 6 et 11 pas encore joues.", "ferme_quand": "chapitres 6 et 11 joues ; la verification cote conducteur reste a jouer par S1 (p-sim5-m05)" }
+    },
+    {
+      "id": "S066-M01", "chapitre": 13, "scope": "PAR_MA", "subject": "M01", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S066.P01", "S066.P02", "S066.P03", "S066.P04", "S066.P05", "S066.N01", "S066.N02"],
+      "ist": {},
+      "blanc": { "cause": "Geste attribue par PLAN-DE-JEU.json a p-sim5-m01 (compte S1 seule, \"compte S1 seule\" explicitement note) : le conducteur B (M03) signale son impossibilite depuis Mitarbeiter -> trajet concerne. Hors de mon perimetre de comptes (train Fahrgemeinschaft ne tient que p-rolle-fahrgemeinschaft). ADDITIONNELLEMENT bloque en amont par la meme cause que S065-M03/M04 : le trajet B (TRIP-B, Musterstadt B) n'existe pas encore (chapitres 6 et 11 non joues), donc meme avec le compte MA cette instance ne serait pas jouable aujourd'hui.", "ferme_quand": "S1 ouvre p-sim5-m01 ET les chapitres 6/11 ont pose le chantier B et le vehicule V-B (sinon aucun trajet n'existe a signaler)" }
+    },
+    {
+      "id": "S066-M02", "chapitre": 13, "scope": "PAR_MA", "subject": "M02", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S066.P01", "S066.P02", "S066.P03", "S066.P04", "S066.P05", "S066.N01", "S066.N02"],
+      "ist": {},
+      "blanc": { "cause": "Compte p-sim5-m02, S1 seule — hors de mon perimetre. Meme blocage amont : trajet B (Musterstadt B) pas encore cree (chapitres 6/11).", "ferme_quand": "S1 ouvre p-sim5-m02 ET les chapitres 6/11 sont joues" }
+    },
+    {
+      "id": "S066-M03", "chapitre": 13, "scope": "PAR_MA", "subject": "M03", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S066.P01", "S066.P02", "S066.P03", "S066.P04", "S066.P05", "S066.N01", "S066.N02"],
+      "ist": {},
+      "blanc": { "cause": "Compte p-sim5-m03, S1 seule — hors de mon perimetre. M03 est le « Conducteur B » du scenario (note du contrat) : son signalement depend du trajet B deja cree, pas encore le cas (chapitres 6/11).", "ferme_quand": "S1 ouvre p-sim5-m03 ET les chapitres 6/11 sont joues" }
+    },
+    {
+      "id": "S066-M04", "chapitre": 13, "scope": "PAR_MA", "subject": "M04", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S066.P01", "S066.P02", "S066.P03", "S066.P04", "S066.P05", "S066.N01", "S066.N02"],
+      "ist": {},
+      "blanc": { "cause": "Compte p-sim5-m04, S1 seule — hors de mon perimetre. Meme blocage amont : trajet B pas encore cree.", "ferme_quand": "S1 ouvre p-sim5-m04 ET les chapitres 6/11 sont joues" }
+    },
+    {
+      "id": "S066-M05", "chapitre": 13, "scope": "PAR_MA", "subject": "M05", "status": "DELEGUE_MA",
+      "required_assertion_ids": ["S066.P01", "S066.P02", "S066.P03", "S066.P04", "S066.P05", "S066.N01", "S066.N02"],
+      "ist": {},
+      "blanc": { "cause": "Compte p-sim5-m05, S1 seule — hors de mon perimetre. Meme blocage amont : trajet B pas encore cree (M05 n'est pas du chantier B dans la fixture, mais l'instance vise la vue generale du probleme cote salarie).", "ferme_quand": "S1 ouvre p-sim5-m05 ET les chapitres 6/11 sont joues" }
+    },
+    {
+      "id": "S067-M01", "chapitre": 13, "scope": "PAR_MA", "subject": "M01", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S067.P01", "S067.P02", "S067.P03", "S067.P04", "S067.N01", "S067.N02"],
+      "ist": {},
+      "blanc": { "cause": "Depend de S065 et S066 (trajet existant, durchgefuehrt/geklaert) — aucun trajet de la fixture n'existe encore (chapitres 6/11 non joues).", "ferme_quand": "S065-M01 et S066-M01 rendus PASS" }
+    },
+    {
+      "id": "S067-M02", "chapitre": 13, "scope": "PAR_MA", "subject": "M02", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S067.P01", "S067.P02", "S067.P03", "S067.P04", "S067.N01", "S067.N02"],
+      "ist": {},
+      "blanc": { "cause": "Depend de S065-M02/S066-M02, eux-memes bloques.", "ferme_quand": "S065-M02 et S066-M02 rendus PASS" }
+    },
+    {
+      "id": "S067-M03", "chapitre": 13, "scope": "PAR_MA", "subject": "M03", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S067.P01", "S067.P02", "S067.P03", "S067.P04", "S067.N01", "S067.N02"],
+      "ist": {},
+      "blanc": { "cause": "Depend de S065-M03/S066-M03, eux-memes bloques.", "ferme_quand": "S065-M03 et S066-M03 rendus PASS" }
+    },
+    {
+      "id": "S067-M04", "chapitre": 13, "scope": "PAR_MA", "subject": "M04", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S067.P01", "S067.P02", "S067.P03", "S067.P04", "S067.N01", "S067.N02"],
+      "ist": {},
+      "blanc": { "cause": "Depend de S065-M04/S066-M04, eux-memes bloques.", "ferme_quand": "S065-M04 et S066-M04 rendus PASS" }
+    },
+    {
+      "id": "S067-M05", "chapitre": 13, "scope": "PAR_MA", "subject": "M05", "status": "BLOCKED_ENV",
+      "required_assertion_ids": ["S067.P01", "S067.P02", "S067.P03", "S067.P04", "S067.N01", "S067.N02"],
+      "ist": {},
+      "blanc": { "cause": "Depend de S065-M05/S066-M05, eux-memes bloques.", "ferme_quand": "S065-M05 et S066-M05 rendus PASS" }
+    }
+  ],
+  "compteurs": { "instances": 16, "PASS": 0, "FAILED": 0, "BLOCKED_ENV": 11, "DELEGUE_MA": 5, "NOT_RUN": 0, "BLOCKED_CALENDAR": 0, "SOLL_TO_DECIDE": 0 }
+}

@@ -910,9 +910,9 @@ export const ENTSCHIEDENES_VERHALTEN = Object.freeze([
 
 /** Les fichiers de preuve du banc, bruts : `beweiseLaden` laisse tomber
  *  `aufruf`, et c'est précisément lui qu'on cherche ici. */
-function bancDateien() {
-  if (!existsSync(LAUF4_DIR)) return [];
-  return readdirSync(LAUF4_DIR).sort().filter((n) => DATEI_MUSTER.banc.test(n));
+function bancDateien(dir = LAUF4_DIR) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).sort().filter((n) => DATEI_MUSTER.banc.test(n));
 }
 
 let _einzel = null;
@@ -934,8 +934,14 @@ let _einzel = null;
  *  `tore` est passé par l'appelant quand il l'a déjà (le banc) ; sinon on
  *  balaie, parce qu'un registre posé plus vieux que le code dirait le passé.
  */
-export function einzelparameterTore(tore = null) {
-  if (_einzel && !tore) return _einzel;
+export function einzelparameterTore(tore = null, { dir = null, zusatz = null } = {}) {
+  // 05.11.2026 — `dir` et `zusatz` : un AUTRE relevé (le corpus d'une course
+  // passée) et des lignes SYNTHÉTIQUES ajoutées au relevé. C'est par eux que
+  // la garde ⑳ prouve qu'une famille vide est une MESURE et non une panne :
+  // une porte injectée en mode objet doit la faire réapparaître. Ni l'un ni
+  // l'autre ne touche le mémo, qui ne garde que la lecture du relevé posé.
+  const eigen = !tore && !dir && !zusatz;
+  if (_einzel && eigen) return _einzel;
   const FAKTEN = FAKTEN_K;
   // LE BALAYAGE N'EST FAIT QUE SI PERSONNE NE NOUS A DONNÉ LE RELEVÉ. Et on
   // ne lit JAMAIS le registre posé à sa place : un registre plus vieux que
@@ -953,13 +959,28 @@ export function einzelparameterTore(tore = null) {
     return m ? m[1] : null;
   };
   const objetModus = new Set();
-  for (const datei of bancDateien()) {
-    for (const l of beweisZeilen(datei)) {
+  const sieh = (o) => { if (o && o.aufruf && o.aufruf.modus === "objet" && o.tor) objetModus.add(o.tor); };
+  // 05.11.2026 (relecture adverse) — UNE LECTURE CASSÉE NE SOLDE RIEN. Avant
+  // ce correctif, un relevé vide, absent, ou dont aucune ligne ne porte plus
+  // `aufruf` rendait [] — exactement la valeur d'une dette soldée — et `offen`
+  // basculait à false en silence. On compte donc les fichiers lus et les
+  // lignes qui portent `aufruf` ; si l'un des deux est nul, la famille est
+  // INDÉTERMINABLE : null, et RIEN n'est mémorisé. Les lignes de `zusatz` ne
+  // comptent pas : elles sont synthétiques, elles ne disent pas que le relevé
+  // se lit.
+  let dateienGelesen = 0;
+  let zeilenMitAufruf = 0;
+  for (const datei of bancDateien(dir || LAUF4_DIR)) {
+    dateienGelesen += 1;
+    for (const l of beweisZeilen(datei, dir ? { dir } : undefined)) {
       if (!l.trim()) continue;
       let o; try { o = JSON.parse(l); } catch { continue; }
-      if (o.aufruf && o.aufruf.modus === "objet" && o.tor) objetModus.add(o.tor);
+      if (o && o.aufruf) zeilenMitAufruf += 1;
+      sieh(o);
     }
   }
+  if (!dateienGelesen || !zeilenMitAufruf) return null;
+  for (const o of zusatz || []) sieh(o);
   const raus = [];
   for (const [porte, f] of Object.entries(FAKTEN)) {
     const e = f && f.eingabe;
@@ -970,7 +991,7 @@ export function einzelparameterTore(tore = null) {
     if (last.length === 1 && last[0] === pa && objetModus.has(porte)) raus.push(porte);
   }
   raus.sort();
-  if (!tore) _einzel = Object.freeze(raus);
+  if (eigen) _einzel = Object.freeze(raus);
   return Object.freeze(raus);
 }
 
@@ -1008,6 +1029,12 @@ export function basculeGemessen(marke = "RIEN n'a été écrit") {
   }
   return Object.freeze({ marke, jambeAErfuellt: a, jambeBErfuellt: b, gemessenAm: null });
 }
+
+/** LA DETTE EST-ELLE OUVERTE, VUE SA FAMILLE ? Seule une famille MESURÉE
+ *  et VIDE la solde : `null` (indéterminable — relevé vide, absent ou muet
+ *  sur `aufruf`, FAKTEN ou balayage manquant) la garde ouverte. Ne pas
+ *  savoir n'est pas avoir soldé. */
+export function einzelOffen(f) { return !Array.isArray(f) || f.length > 0; }
 
 /** Le cache des deux dérivations, vidé quand les preuves changent sous nous. */
 export function dettenCacheLeeren() { _einzel = null; }
@@ -1087,7 +1114,7 @@ export const VERTS_EN_DOUTE = Object.freeze([
     get tore() { return einzelparameterTore(); },
     // La commande qui refait la liste, parce qu'un compte publié sans sa
     // commande a bloqué une fenêtre une nuit entière (leçon de M4, 15.10).
-    herleitung: "la garde ⑳ de src/__tests__/gate-sweep.test.js redérive les SEPT : une clef de charge égale au nom du paramètre unique dans FAKTEN (`basis` écarté comme métadonnée, 405/516), ET au moins un appel en `modus: \"objet\"` au relevé — car le défaut n'existe qu'à cet appel-là",
+    herleitung: "la garde ⑳ de src/__tests__/gate-sweep.test.js redérive la famille (sept au 15.10, une avant la course 9, vide depuis le 05.11 — voir `soldiert`) : une clef de charge égale au nom du paramètre unique dans FAKTEN (`basis` écarté comme métadonnée, 405/516), ET au moins un appel en `modus: \"objet\"` au relevé — car le défaut n'existe qu'à cet appel-là",
     gemeldet: Object.freeze({ von: "M4 et K2", gestes: 36, fail: 22, pass: 9, ohneBefund: 5, bilanzeilen: 112, bilanzen: "15 sur 30" }),
     // LA CORRECTION DE K2 DU 15.10, GARDÉE À CÔTÉ DU PREMIER COMPTE ET NON À
     // SA PLACE : ce n'est pas la même grandeur. Le premier comptait des verts
@@ -1116,7 +1143,37 @@ export const VERTS_EN_DOUTE = Object.freeze([
     }),
     gemessenVonK12: Object.freeze({ tore: 8, gestesStreng: 14, fail: 7, pass: 6, bilanzen: "15 sur 30", bilanzeilenAufTore: 121 }),
     aufloesung: "les 36 identifiants de gestes de M4, ou la règle exacte de sa dérivation : alors les 9 verts sortent des comptes, nommément, et les 22 rouges restent rouges",
-    offen: true,
+    // 05.11.2026 (gate-sweep) — LA DETTE EST SOLDÉE PAR LA MESURE, PAS PERDUE,
+    // ET `offen` SE DÉRIVE DE LA FAMILLE AU LIEU D'ÊTRE POSÉ.
+    //
+    //  Mesuré sur les deux corpus, même balayage (716 portes), même FAKTEN :
+    //   · preuves d'AVANT la course 9 (`b1dd009d9~1`, 28 fichiers) : la
+    //     famille rend UNE porte, `verwaltungRepository.psaBestellungLiefern`
+    //     (einzig ×5, objet ×3) — les six autres des sept du 15.10 n'étaient
+    //     déjà plus jouées en `modus: "objet"` ;
+    //   · preuves de la course 9 (`b1dd009d9`, mêmes 28 jours) : la famille
+    //     est VIDE — `psaBestellungLiefern` est jouée adaptateur ×8, plus
+    //     aucun appel en objet. Les autres portes de forme A : einzig ou
+    //     adaptateur/sondage, jamais objet.
+    //  Le relevé n'est pas cassé : 5 313 des 7 002 lignes portent `aufruf`
+    //  (5 305 sur 6 998 avant), les mêmes proportions.
+    //
+    //  Donc plus aucun vert de cette famille n'a été produit par l'appel qui
+    //  double l'enveloppe : la dette ne retire plus rien et ne doit plus
+    //  compter comme ouverte. MAIS ELLE NE SE FERME PAS À LA MAIN : `offen`
+    //  suit la dérivation, et une porte de forme A rejouée en objet la
+    //  ROUVRE toute seule (la garde ⑳ l'injecte et le vérifie). Une famille
+    //  INDÉTERMINABLE (`null` : FAKTEN ou balayage absent, relevé vide ou
+    //  sans aucune ligne `aufruf`) la garde ouverte —
+    //  ne pas savoir n'est pas avoir soldé.
+    get offen() { return einzelOffen(einzelparameterTore()); },
+    get soldiert() {
+      return this.offen ? null : Object.freeze({
+        am: "2026-11-05",
+        durch: "mesure : famille dérivée vide sur les preuves de la course 9 (psaBestellungLiefern rejouée en adaptateur)",
+        rouvreSi: "une porte de forme A rejouée en `modus: \"objet\"` — la dérivation la rend, et la dette se rouvre sans main",
+      });
+    },
   }),
   Object.freeze({
     id: "GRUEN-OHNE-GELESENE-SCHRIFT",
@@ -1297,6 +1354,7 @@ export function vertsEnDoubteVon(tore) {
     const extra = {
       ...(d.korrektivGemeldet ? { korrektivGemeldet: d.korrektivGemeldet } : {}),
       ...(d.uebergang ? { uebergang: d.uebergang } : {}),
+      ...(d.soldiert ? { soldiert: d.soldiert } : {}),
     };
     if (!d.tore) { raus.push({ id: d.id, offen: d.offen, zellen: null, ...extra, hinweis: "portée non bornée par une liste de portes : voir `grund`" }); continue; }
     let n = 0;
@@ -1352,54 +1410,84 @@ function zaehleStand(tore, seite, kontrolle) {
  * clos. L'ÉCRAN, lui, reste le juge de ce contrôle : hors banc ne veut pas
  * dire hors du test.
  */
-export const HORS_BANC = Object.freeze([Object.freeze({
-  seite: "banc",
-  kontrolle: "STALE VERSION/CAS",
-  grund: "le bac à sable du banc pose setDemo(true), et la garde de collision exige !DEMO : la version périmée ne rencontre aucune garde à éprouver",
-  quellen: Object.freeze([
-    "src/lib/storage.js:689",
-    "scripts/v10/lauf4/banc/sandkasten.mjs:69",
-  ]),
-  // ============================================================
-  //  16.10.2026 · BUGS-947 · L15 — UNE CITATION PAR NUMERO DE LIGNE POURRIT A
-  //  CHAQUE FUSION. `quellen` ci-dessus nomme deux lignes par leur NUMERO.
-  //  Mesure sur l'arbre d'integration des seize lots : un autre lot a insere
-  //  sept lignes au-dessus, `src/lib/storage.js:689` est devenue vide, la
-  //  garde de collision vit a :689, et le banc a rougi — alors que RIEN de ce
-  //  que cette declaration affirme n'avait change.
-  //
-  //  C'est la consigne de la campagne appliquee a l'instrument lui-meme :
-  //  « Localise toujours par le TEXTE, jamais par le numero. » Le TEXTE est
-  //  desormais la preuve ; le numero reste a cote, pour le lecteur et pour
-  //  l'ecran, et il ne fait plus rougir personne quand il a seulement glisse.
-  //  Ce que le banc exige, lui, ne faiblit pas : le texte doit etre la, dans
-  //  ce fichier-la, et une seule fois.
-  // ============================================================
-  texte: Object.freeze([
-    Object.freeze({ datei: "src/lib/storage.js",
-      text: "if(!DEMO&&istTeamModus()&&nachKollision.has(key)" }),
-    Object.freeze({ datei: "scripts/v10/lauf4/banc/sandkasten.mjs",
-      text: "setDemo(true)" }),
-  ]),
-  gemeldetVon: "M4 (classe D-STALE-VERSION-HORS-BANC, 189 lignes), fondement vérifié par A2 et par K12",
-  richter: "l'écran",
-})]);
+// 05.11.2026 (gate-sweep) — LA DÉCLARATION EST RETIRÉE, PARCE QUE LA MESURE
+// L'A DÉMENTIE. Le banc joue désormais STALE VERSION/CAS sur un SERVEUR À
+// VERSIONS (`scripts/v10/lauf4/banc/teamspeicher.mjs`) : le magasin de la
+// maison tourne en mode équipe (`setDemo(false)`), avec sa vraie garde de
+// collision et sa vraie reprise. Course 8 : des centaines de cellules STALE
+// rendent un verdict mesuré, PASS et FAIL (papierLnAnlegen, rueckgabe,
+// dokumentation.archivieren). « Hors banc » n'est plus vrai d'aucun côté.
+export const HORS_BANC = Object.freeze([]);
 
 /** Ce contrôle est-il hors de portée de ce côté-là, par construction ? */
 export function istHorsBanc(seite, kontrolle) {
   return HORS_BANC.some((h) => h.seite === seite && h.kontrolle === kontrolle);
 }
 
+/**
+ * 07.11.2026 (K12) — les cibles qu'une ligne VISERAIT si elle portait un
+ * verdict. `kontrollZiele` ne pose rien pour un geste déclaré non joué ou
+ * périmé (à raison : rien ne se colore) ; pour MOTIVER le « nicht gespielt »,
+ * il faut savoir quelles cellules il visait. Le verdict est forcé sur une
+ * COPIE, jamais sur la ligne, et ne sert qu'à lire les adresses.
+ */
+function zieleAdressen(z, toreIndex) {
+  const kn = Array.isArray(z.kontrollen)
+    ? z.kontrollen.map((x) => (x && typeof x === "object" ? { ...x, verdict: PASS } : x))
+    : (z.kontrollen && typeof z.kontrollen === "object"
+      ? Object.fromEntries(Object.keys(z.kontrollen).map((k) => [k, PASS])) : z.kontrollen);
+  const kopie = { ...z, veraltet: false, stand: PASS, roh: PASS, kontrollen: kn };
+  return kontrollZiele(kopie, toreIndex).ziele.map((x) => x.porte + "\u0000" + x.kontrolle);
+}
+
+/** Le motif d'une cellule de contrôle « nicht gespielt » : même règle que warumOffen. */
+function torWarumKontext(tore, beweise) {
+  const index = new Map(tore.map((t) => [t.porte, t]));
+  const gestenJe = new Map();
+  const gesteZeilen = mitDrehbuch((beweise.drehbuch || []).map((g) => ({ id: g.id, tag: g.tag })), beweise.drehbuch || []);
+  for (const g of gesteZeilen) {
+    for (const key of zieleAdressen(g, index)) {
+      if (!gestenJe.has(key)) gestenJe.set(key, []);
+      gestenJe.get(key).push(g);
+    }
+  }
+  const proSeite = {};
+  for (const s of SEITEN) {
+    const zeilenJe = new Map();
+    for (const z of beweise[s].letzte) {
+      for (const key of zieleAdressen(z, index)) {
+        if (!zeilenJe.has(key)) zeilenJe.set(key, []);
+        const k = key.split("\u0000")[1];
+        // Le motif du CONTRÔLE d'abord, comme verdiktFuer.
+        const v = verdiktFuer(z, k);
+        zeilenJe.get(key).push({ ...z, grund: v.grund || z.grund, roh: v.roh !== undefined ? v.roh : z.roh });
+      }
+    }
+    const tageGespielt = new Set((beweise[s].dateien || []).map(tagAusDatei).filter(Boolean));
+    proSeite[s] = { zeilenJe, gestenJe, tageGespielt };
+  }
+  return proSeite;
+}
+
 export function spaltenFuerTore(tore, beweise) {
   const proSeite = {};
   for (const s of SEITEN) proSeite[s] = torZellen(tore, beweise[s]);
+  const warumKontext = torWarumKontext(tore, beweise);
   const summe = { banc: leererZaehler(), ecran: leererZaehler() };
+  const summeWarum = { banc: {}, ecran: {} };
   const neu = tore.map((t) => {
     const kontrollen = {};
     for (const k of KONTROLLEN) {
       const code = t.kontrollen[k] || {};
       const c = { ...code };
-      for (const s of SEITEN) { c[s] = proSeite[s].zellen.get(t.porte)[k]; zaehle(summe[s], c[s]); }
+      for (const s of SEITEN) {
+        c[s] = proSeite[s].zellen.get(t.porte)[k];
+        if (c[s].stand === OFFEN) {
+          c[s] = { ...c[s], warum: warumOffen(t.porte + "\u0000" + k, s, warumKontext[s]) };
+          summeWarum[s][c[s].warum.art] = (summeWarum[s][c[s].warum.art] || 0) + 1;
+        }
+        zaehle(summe[s], c[s]);
+      }
       kontrollen[k] = c;
     }
     return { ...t, kontrollen };
@@ -1409,6 +1497,7 @@ export function spaltenFuerTore(tore, beweise) {
   return {
     tore: neu,
     summe,
+    summeWarum,
     quellen,
     verwaist: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].verwaist])),
     ohneTor: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].ohneTor])),
@@ -1461,6 +1550,56 @@ function folgeZelle(tore, k, zellen, nurLesend) {
 }
 
 /**
+ * 07.11.2026 (K12, train 24) — « NICHT GESPIELT » SE MOTIVE, IL NE SE TAIT PAS.
+ *
+ * Mesuré sur la tête 39f14f7cc : 199 cellules banc et 468 cellules écran de
+ * la Seitenabdeckung valaient `{ stand: "nicht gespielt" }`, sans un mot. Le
+ * §11 du concept veut un registre « sans trou non motivé » : un « pas joué »
+ * muet ne dit ni s'il attend la phase F, ni si la recette l'a déclaré non
+ * jouable, ni si aucun geste ne le porte. Le motif est DÉRIVÉ des preuves et
+ * du Drehbuch, jamais écrit à la main, et il ne change PAS l'état : la
+ * cellule reste « nicht gespielt », le motif dit seulement pourquoi.
+ *
+ *   kein Geste ........ aucun geste du Drehbuch ne porte la fonction (phase B)
+ *   nicht spielbar .... la recette a écrit le geste NON JOUÉ, avec son motif
+ *   veraltet .......... la seule preuve date d'un geste qui a changé depuis
+ *   wartet ............ aucun jour de ses gestes n'a de fichier de preuve de
+ *                       ce côté : à l'écran, « en attente phase F »
+ *   ohne Zeile ........ ses jours ont un fichier, ses gestes n'y ont aucune
+ *                       ligne (banc : le rejeu ne l'a pas joué ; écran : le
+ *                       joueur ne l'a pas rapporté)
+ */
+export const WARUM_OFFEN = Object.freeze(["kein Geste", "nicht spielbar", "veraltet", "wartet", "ohne Zeile"]);
+
+const tagAusDatei = (n) => { const m = String(n).match(/(\d{4}-\d{2}-\d{2})\.jsonl$/); return m ? m[1] : null; };
+
+export function warumOffen(anker, seite, { zeilenJe, gestenJe, tageGespielt }) {
+  const zeilen = zeilenJe.get(anker) || [];
+  const frisch = zeilen.filter((z) => !z.veraltet);
+  if (frisch.length) {
+    const letzte = [...frisch].sort((a, b) => (spaeter(a, b) ? -1 : spaeter(b, a) ? 1 : 0))[0];
+    return {
+      art: "nicht spielbar",
+      grund: letzte.grund || `la recette a écrit « ${letzte.roh || "?"} » sans motif`,
+      beweis: { geste: letzte.id, datei: letzte.datei, zeile: letzte.zeile, statut: letzte.roh || "" },
+    };
+  }
+  if (zeilen.length) {
+    const z = zeilen[zeilen.length - 1];
+    return { art: "veraltet", beweis: { geste: z.id, datei: z.datei, zeile: z.zeile } };
+  }
+  const gesten = gestenJe.get(anker) || [];
+  if (!gesten.length) return { art: "kein Geste" };
+  const tage = [...new Set(gesten.map((g) => g.tag).filter(Boolean))].sort();
+  const gespielt = tage.filter((t) => tageGespielt.has(t));
+  if (!gespielt.length) {
+    return { art: "wartet", ...(seite === "ecran" ? { phase: "F" } : {}), tage };
+  }
+  const offen = gesten.filter((g) => tageGespielt.has(g.tag)).map((g) => g.id).sort();
+  return { art: "ohne Zeile", gesten: offen.length, beispiele: offen.slice(0, 3), tage: gespielt };
+}
+
+/**
  * La Seitenabdeckung à deux colonnes de plus. `result` reste ce qu'il est
  * (la campagne de septembre et du bloc BE, jusqu'au 08.10) ; `banc` et
  * `ecran` viennent du LAUF 4 seulement ; `tore` nomme les portes de la
@@ -1488,7 +1627,30 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
     proSeite[s] = { treffer, verwaist, zellen: tz.zellen, ohneTor: tz.ohneTor };
   }
   const toreJe = toreJeFunktion(anker, beweise);
+  // Ce qu'il faut pour MOTIVER un « nicht gespielt » (warumOffen).
+  const gestenJe = new Map();
+  for (const g of beweise.drehbuch || []) {
+    for (const a of funktionsAnker({ deckt: g.deckt || [], be: [] })) {
+      if (!bekannt.has(a)) continue;
+      if (!gestenJe.has(a)) gestenJe.set(a, []);
+      gestenJe.get(a).push(g);
+    }
+  }
+  const warumKontext = {};
+  for (const s of SEITEN) {
+    const zeilenJe = new Map();
+    for (const z of beweise[s].letzte) {
+      for (const a of funktionsAnker(z)) {
+        if (!bekannt.has(a)) continue;
+        if (!zeilenJe.has(a)) zeilenJe.set(a, []);
+        zeilenJe.get(a).push(z);
+      }
+    }
+    const tageGespielt = new Set((beweise[s].dateien || []).map(tagAusDatei).filter(Boolean));
+    warumKontext[s] = { zeilenJe, gestenJe, tageGespielt };
+  }
   const summe = { banc: leererZaehler(), ecran: leererZaehler(), beideGruen: 0 };
+  const summeWarum = { banc: {}, ecran: {} };
   const unbekannteTore = new Set();
   const neu = zeilen.map((z) => {
     const ztore = [...(toreJe.get(z.anker) || [])].sort();
@@ -1497,7 +1659,15 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
     const schreibTore = bekannteTore.filter((t) => schreibt.get(t));
     const nurLesend = bekannteTore.length > 0 && schreibTore.length === 0;
     const row = { ...z };
-    for (const s of SEITEN) { row[s] = zelle(proSeite[s].treffer.get(z.anker) || []); zaehle(summe[s], row[s]); }
+    for (const s of SEITEN) {
+      row[s] = zelle(proSeite[s].treffer.get(z.anker) || []);
+      if (row[s].stand === OFFEN) {
+        row[s] = { ...row[s], warum: warumOffen(z.anker, s, warumKontext[s]) };
+        const art = row[s].warum.art;
+        summeWarum[s][art] = (summeWarum[s][art] || 0) + 1;
+      }
+      zaehle(summe[s], row[s]);
+    }
     if (row.banc.stand === PASS && row.ecran.stand === PASS) summe.beideGruen++;
     row.tore = ztore;
     const folgen = {};
@@ -1513,6 +1683,7 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
   return {
     zeilen: neu,
     summe,
+    summeWarum,
     quellen,
     verwaist: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].verwaist])),
     unbekannteTore: [...unbekannteTore].sort(),

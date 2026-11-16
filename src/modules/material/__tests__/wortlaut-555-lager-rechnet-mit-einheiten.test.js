@@ -1,5 +1,5 @@
 // ============================================================
-//  21.10.2026 · Wortlaut 555 · Wilfrid — le Lager calcule avec ses unités,
+//  21.10.2026 · Wortlaut 555 · Proprietaire — le Lager calcule avec ses unités,
 //  et les noms de matériel qui se ressemblent sont uniformisés.
 //
 //  « il faut egalement que le laga sache calculer avec les messures..les
@@ -34,7 +34,7 @@ const woche = (...blocks) => [{ tag: "26.10-01.11.26", monday: MONTAG, blocks }]
 const lager = (art, bestand) => ({ ...KATALOG.find((a) => a.id === art), bestand });
 
 describe("① un nom se lit par sa clé, et ne se rattache qu'à UN article", () => {
-  it("les écritures de Wilfrid tombent sur la même clé", () => {
+  it("les écritures de Proprietaire tombent sur la même clé", () => {
     const sh2 = materialSchluessel("SH2 Scheibe");
     for (const n of ["Sh2 Scheiben", "sh2-scheibe", "SH 2 Sheiben", "Sh2 scheiben"]) expect(materialSchluessel(n)).toBe(sh2);
     expect(materialSchluessel("Erdungsgarnituren")).toBe(materialSchluessel("Erdungsgarnitur"));
@@ -262,5 +262,37 @@ describe("⑥ l'écran porte la règle, sans insérer une ligne", () => {
     const i = APP.indexOf("const a=artikelZuName(v,planMat.inventar).artikel;");
     const zeile = APP.slice(APP.lastIndexOf("\n", i), APP.indexOf("\n", i));
     expect(zeile).not.toMatch(/bewegung|buchen/i);
+  });
+});
+
+// ============================================================
+//  24.10.2026 (relève KW44) — LES NOMS QU'AUCUN ARTICLE NE PORTE SE DISENT.
+//  `namenVereinheitlichen` sortait par un `return` muet quand le nom ne
+//  répondait à AUCUN article (zéro candidat) : ni `gruppen`, ni `offen`, ni
+//  `widerspruch`. L'écran fait pour poser la question ne le montrait donc
+//  jamais. C'est le cas des DEUX lignes de matériel COMPOSÉ de la KW44.
+// ============================================================
+describe("⑥ un nom qu'aucun article ne porte est DIT, pas avalé", () => {
+  const wk2 = woche(
+    kasten("Bf Z", [
+      { tag: 0, name: "Kabeltrommel", menge: "1" },
+      { tag: 1, name: "Kabeltrommel", menge: "1" },
+      { tag: 2, name: "2 x Sh2 Scheiben + 1 x El6 Tafel", menge: "1" },
+      { tag: 3, name: "SH2 Scheibe", menge: "2", artikelId: "std-sh2-scheibe" },
+    ]));
+  const r2 = namenVereinheitlichen(wk2, KATALOG);
+  it("les deux écritures sans article sont rendues, avec leurs lignes comptées", () => {
+    expect(r2.unbekannt.map((u) => u.name).sort())
+      .toEqual(["2 x Sh2 Scheiben + 1 x El6 Tafel", "Kabeltrommel"]);
+    const trommel = r2.unbekannt.find((u) => u.name === "Kabeltrommel");
+    expect(trommel.zeilen).toHaveLength(2);
+    expect(trommel.kandidaten).toEqual([]);
+  });
+  it("la ligne COMPOSÉE est là : sa clé est plus longue que celle de chaque article, préfixe d'aucun", () => {
+    expect(r2.unbekannt.some((u) => u.name === "2 x Sh2 Scheiben + 1 x El6 Tafel")).toBe(true);
+  });
+  it("ce qui est juste n'y entre pas, et `offen` garde son sens (une HÉSITATION, avec candidats)", () => {
+    expect(r2.unbekannt.some((u) => u.name === "SH2 Scheibe")).toBe(false);
+    expect(r2.offen).toEqual([]);
   });
 });

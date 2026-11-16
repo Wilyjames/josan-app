@@ -7,7 +7,8 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -25,17 +26,19 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   // 30.09.2026 · E1 (update 9) : les trois niveaux d'Erlös d'une ligne — le
   // payé, le facturé, l'ouvert — calculés au même endroit que l'écran neuf.
   erloesStufenJeBaustelle,
-} from "../wirtschaft.js";
+  // R3.3 : heures et Schichten non confirmées, lues sur la période affichée.
+  einsatzKennzahlenJeBaustelle,
+} from "../wirtschaft.js"; import { entscheidungFristPflichtAn } from "../wirtschaft.js";   /* ST-02 */ import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { BEREICH_WORT, wortAus, entscheidungenLeerWort } from "../kostenKategorien.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-
+import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 /* 04.09.2026, ronde RESPONSIVE — LES QUATRE COULEURS D'ETAT SONT DES CLASSES,
  * plus des hexadecimaux poses en ligne. Un fond ecrit dans le JSX ignore le
  * theme sombre : la pastille « Rot » gardait son #A2332F sur fond noir, et le
@@ -64,7 +67,7 @@ export function kraftstoffModusWort(info) {
   return tt(KRAFTSTOFF_MODUS_WORT[info.modus]);
 }
 
-export default function WirtschaftCockpit({ ctx }) {
+export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec tr[data-baustelle]) */
   // 23.09.2026 : la surcharge des Stammdaten descend aussi, sinon l ecran juge
   // sur le standard pendant que la porte (torWache) juge sur la surcharge.
   const { rentab, toast, drole, schreibRechte = null } = ctx;   // drole : le profil, pour les droits (§14.2)
@@ -82,15 +85,15 @@ export default function WirtschaftCockpit({ ctx }) {
   // bezahlt) par Baustelle — jamais présentées comme liquidité.
   const schluessel = (b) => clean(b).toLowerCase();
   const erloesOffenBy = useMemo(() => {
-    const by = Object.create(null);
-    for (const f of geld.forderungen || []) {
-      const k = schluessel(f.baustelle);
-      if (!k) continue;
-      by[k] = R2((by[k] || 0) + (+f.offen || 0));
-    }
-    return by;
+    // mod-statistik 7 (11.11.2026) : par les `anteile` de la facture, comme le détail de la ligne —
+    // plus par le texte du registre (wirtschaft.js#erloesOffenJeBaustelle).
+    return erloesOffenJeBaustelle(geld.forderungen, res.zeilen);
      
-  }, [geld.forderungen]);
+     
+     
+     
+     
+  }, [geld.forderungen, res.zeilen]);
 
   // §G — la Prognose vit sur les PROJEKTE réels : leur période donne le
   // couru et le restant. Sans projet daté, la Prognose se tait (honnête).
@@ -121,10 +124,10 @@ export default function WirtschaftCockpit({ ctx }) {
     //  repli décidait quand même) valait 1/30 de mois, soit un jour : on
     //  nomme les quatre cas, et le repli reste le jour.
     // ============================================================
-    const monate = ctx.periode === "jahr" ? 12 : ctx.periode === "monat" ? 1
+    const monate = ctx.periode === "jahr" ? 12 : ctx.periode === "quartal" ? 3 : ctx.periode === "monat" ? 1   // AUD-D17-004
       : ctx.periode === "woche" ? 12 / 52 : 1 / 30;
     // Regel 3 : des Verwaltungskosten RÉELS déjà saisis font taire la Pauschale.
-    const echte = (ctx.st.alleKosten || []).some((k) => k && k.kategorie === "verwaltung" && !k.pauschalisiert);
+    const echte = hatEchteVerwaltungInPeriode(ctx.st.alleKosten, ctx.periode, ctx.anker);   // mod-statistik 8 (11.11.2026) : « dans la période », plus dans toute la liste
     const pauschale = verwaltungsPauschale({ zeilen: res.zeilen, regeln, monat: res.ankerKey,
       monate, hatEchteVerwaltung: echte });
     const je = new Map(pauschale.map((p) => [schluessel(p.baustelle), p.betrag]));
@@ -136,35 +139,18 @@ export default function WirtschaftCockpit({ ctx }) {
         marge: z.erloes > 0 ? R2(gewinn / z.erloes * 100) : null };
     });
      
-  }, [res.zeilen, regeln, res.ankerKey, ctx.periode, ctx.st.alleKosten]);
+  }, [res.zeilen, regeln, res.ankerKey, ctx.periode, ctx.anker, ctx.st.alleKosten]);
 
   // §B.1 — la part des Schichten NON CONFIRMÉES, par Baustelle (comptée
   // depuis les Einsätze de la période — geld.all porte le flag).
-  const unbestBy = useMemo(() => {
-    const by = Object.create(null);
-    for (const e of geld.all || []) {
-      if (!e || !e.unbestaetigt) continue;
-      const k = schluessel(e.baustelle);
-      if (!k) continue;
-      by[k] = (by[k] || 0) + 1;
-    }
-    return by;
-     
-  }, [geld.all]);
-
   // §G — les heures NETTES par Baustelle (zählende Schichten) : la base
   // des indicateurs « pro Mitarbeiterstunde ».
-  const stundenBy = useMemo(() => {
-    const by = Object.create(null);
-    for (const e of geld.all || []) {
-      if (!e || !(e.wirk && e.wirk.zaehlt) || !(+e.net > 0)) continue;
-      const k = schluessel(e.baustelle);
-      if (!k) continue;
-      by[k] = (by[k] || 0) + e.net / 60;
-    }
-    return by;
-     
-  }, [geld.all]);
+  // R3.3 : les deux se comptent sur la PÉRIODE affichée — avant, `geld.all`
+  // entier (1.000 € d'octobre / 100 h de toujours = 10 €/h au lieu de 100 €/h).
+  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, netBy: geld.netBy, lohnZaehlt: geld.lohnNicht instanceof Set ? (e) => !geld.lohnNicht.has(e.id) : null }),   // P038-1 : la liste MARQUÉE par la porte de la paie · ba-07 F7 : + le juge de la paie, celui du Lohn affiché (union, train 33)
+    [geld, ctx.periode, ctx.anker]);
+  const unbestBy = kennzahlen.unbestaetigt;
+  const stundenBy = kennzahlen.stunden;
 
   // §B.2 · K-1677 — sous quelle règle le carburant estimé a-t-il été DATÉ.
   // Ce cockpit ne filtre aucune période : toutes les semaines qui versent le
@@ -184,7 +170,7 @@ export default function WirtschaftCockpit({ ctx }) {
       // §B.1 : des heures pas encore bestätigt = un Lohn encore PROVISOIRE.
       if (unbestBy[k] > 0)
         f.push({ text: `${unbestBy[k]} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`,
-          gewicht: Math.min(6, unbestBy[k]) });
+          gewicht: Math.min(6, unbestBy[k]), lohnVorlaeufig: true, anzahl: unbestBy[k] });   // ba-07 F7 : jamais Grün sur un Lohn vorläufig
       // §B.2 : le carburant estimé n'est pas un coût prouvé.
       //
       // 03.09.2026 · K-1677 (vague de rejeu, R19) — CE COCKPIT ÉTAIT LE
@@ -252,18 +238,18 @@ export default function WirtschaftCockpit({ ctx }) {
     // n°60 : ces alarmes ouvrent `view: "rentab"` — « Rentabilität je
     // Baustelle », le premier écran du Statistiker — et ne partaient qu'à la
     // Geschäftsführung. Celui dont c'est le métier ne les recevait pas.
-    // La GF tranche, le Statistiker instruit : les deux comptent.
-    for (const a of alarme.slice(0, 12))
+    const lot = [];   // La GF tranche, le Statistiker instruit : les deux comptent. — R3.3.1 : les MÊMES avis, rassemblés…
+    for (const a of alarmLotWennGelesen(alarme, qE.data, qR.data).slice(0, 12))   // mod-statistik 9 (11.11.2026) : aucun avis tant que décisions et règles ne sont pas LUES
       for (const drole of STATISTIK_ALARM_EMPFAENGER)
-        notificationsRepository.sende({
+        lot.push({
           id: `stat-alarm:${drole}:${a.typ}:${String(a.baustelle || "-").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-")}`,
           an: "dispo:" + drole, typ: "statistik_" + a.typ,
           prioritaet: a.prio === "wichtig" ? "wichtig" : "info",
           titel: tt("Wirtschaftlichkeit") + (a.baustelle ? `: ${a.baustelle}` : ""),
           text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
-        }).catch(() => {});
+        }); alarmGlockenVormerken(lot, notificationsRepository);   // …partent en UN lot, au premier geste dans l'écran (R3.5), seulement s'ils ont changé (alarmGlocken.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
-  }, [alarme]);
+  }, [alarme, qE.data, qR.data]);
 
   const regelnSpeichern = async () => {
     try {
@@ -291,7 +277,7 @@ export default function WirtschaftCockpit({ ctx }) {
       }
       if (+regelForm.margeOrange > +regelForm.margeGruen)
         throw new Error(tt("Orange ab Marge muss unter Grün ab Marge liegen."));
-      await wirtschaftRegelnRepository.setzen(regelForm, akteur);
+      await wirtschaftRegelnRepository.setzen(wirtschaftRegelnAusForm(regelForm), akteur);   // mod-statistik 10 (11.11.2026) : les champs gardent ce qui est TAPÉ (plus de `+valeur` : "" devenait 0 et la garde ci-dessus ne sonnait jamais)
       setRegelForm(null);
       toast && toast(tt("Regeln gespeichert ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
@@ -327,7 +313,7 @@ export default function WirtschaftCockpit({ ctx }) {
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
-  /* 04.09.2026, règle 2 de Wilfrid (13 h 30) · audit C-19 — UNE ALERTE QUI
+  /* 04.09.2026, règle 2 de Proprietaire (13 h 30) · audit C-19 — UNE ALERTE QUI
      NOMME UNE BAUSTELLE S'OUVRE SUR ELLE. Les lignes de WIRTSCHAFTS-ALARME
      désignaient un chantier en rouge et laissaient le lecteur le chercher à
      la main dans le tableau juste en dessous ; le geste d'ouverture existait
@@ -341,7 +327,7 @@ export default function WirtschaftCockpit({ ctx }) {
     const r = pilot.rows.find((x) => schluessel(x.baustelle) === n);
     return r ? r.baustelle : null;
   };
-  /* 04.09.2026 (16 h 45), Wilfrid : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
+  /* 04.09.2026 (16 h 45), Proprietaire : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
      deux blocs plus bas, hors de l'écran, sans un mot : pour l'œil, rien. Une ouverture qui n'est pas vue n'est
      pas une ouverture. La ligne visée défile au centre, prend le focus et un halo d'une seconde (.tr-fokus). */
   const [springe, setSpringe] = useState(null);
@@ -360,11 +346,11 @@ export default function WirtschaftCockpit({ ctx }) {
   }, [springe]);
 
   return (
-    <div className="kf-lt stk">
+    <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>
       {/* ---------- §P : les alertes, d'abord ---------- */}
       {(alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">
-          <div className="sec-h"><span className="sec-n">🚨</span>
+          <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} ({alarme.length + doppel.length})</span></div>
           <div className="sec-b">
             {alarme.map((a, i) => {
@@ -400,7 +386,7 @@ export default function WirtschaftCockpit({ ctx }) {
 
       {/* ---------- §M : le tableau de pilotage ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🎛</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
           <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} — 🔴 {pilot.kennzahlen.rot} · 🟠 {pilot.kennzahlen.orange} · ⚪ {pilot.kennzahlen.unvollstaendig} · 🟢 {pilot.kennzahlen.gruen}</span>
           <span className="grow" />
           {pilot.kennzahlen.potenzialGesamt > 0 &&
@@ -421,8 +407,8 @@ export default function WirtschaftCockpit({ ctx }) {
               <th className="r">{tt("Marge")}</th><th className="r">{tt("Prognose")}</th>
               <th>{tt("Status")}</th><th className="r">{tt("Potenzial")}</th><th>{tt("Entscheidung")}</th>
             </tr></thead><tbody>
-              {pilot.rows.map((r) => (
-                <tr key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1}
+              {pilot.rows.map((r, i) => (
+                <tr data-anker="statistiker-pilotage" key={r.baustelle} style={{ cursor: "pointer" }} data-baustelle={r.baustelle} tabIndex={-1} ref={i === 0 ? pilotMarke : undefined}
                   className="klickbar"
                   onClick={() => setOffenRow(offenRow === r.baustelle ? null : r.baustelle)}>
                   <td className="b" data-lbl={tt("Baustelle")}>{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
@@ -430,7 +416,7 @@ export default function WirtschaftCockpit({ ctx }) {
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}</td>
                   <td data-lbl={tt("Ergebnis")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
-                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
                   <td data-lbl={tt("Status")}><span className={"wchip " + (STATUS_CHIP[r.status.stufe] || "slate")}
@@ -454,15 +440,15 @@ export default function WirtschaftCockpit({ ctx }) {
         if (!r) return null;
         return <BaustellenDetail key={r.baustelle} row={r} alle={pilot.rows}
           entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur} drole={drole}
-          schreibRechte={schreibRechte}
-          forderungen={geld.forderungen}
+          schreibRechte={schreibRechte} lesung={{ isError: qE.isError, data: qE.data }}
+          forderungen={geld.forderungen} periode={ctx.periode} anker={ctx.anker}
           unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0}
           stunden={stundenBy[schluessel(r.baustelle)] || 0} />;
       })()}
 
       {/* ---------- §H/§B.9 : les Regeln ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">⚙</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("⚙")}</span>
           <span className="sec-t">{tt("WIRTSCHAFTS-REGELN")}</span></div>
         <div className="sec-b">
           {!regelForm
@@ -480,14 +466,14 @@ export default function WirtschaftCockpit({ ctx }) {
               </div>
             : <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
                 <label>{tt("Grün ab Marge (%)")}
-                  <input className="inp" type="number" step="0.5" value={regelForm.margeGruen}
-                    onChange={(e) => setRegelForm({ ...regelForm, margeGruen: +e.target.value })} /></label>
+                  <ZahlFeld className="inp" value={regelForm.margeGruen}
+                    onChange={(e) => setRegelForm({ ...regelForm, margeGruen: e.target.value })} /></label>
                 <label>{tt("Orange ab Marge (%)")}
-                  <input className="inp" type="number" step="0.5" value={regelForm.margeOrange}
-                    onChange={(e) => setRegelForm({ ...regelForm, margeOrange: +e.target.value })} /></label>
+                  <ZahlFeld className="inp" value={regelForm.margeOrange}
+                    onChange={(e) => setRegelForm({ ...regelForm, margeOrange: e.target.value })} /></label>
                 <label>{tt("Qualitäts-Schwelle (%)")}
                   <input className="inp" type="number" min="0" max="100" value={regelForm.qualitaetMin}
-                    onChange={(e) => setRegelForm({ ...regelForm, qualitaetMin: +e.target.value })} /></label>
+                    onChange={(e) => setRegelForm({ ...regelForm, qualitaetMin: e.target.value })} /></label>
                 <label>{tt("Verwaltungs-Methode")}
                   <JosanWahl className="inp" value={regelForm.verwaltungMethode}
                     onChange={(e) => setRegelForm({ ...regelForm, verwaltungMethode: e.target.value })}>
@@ -497,8 +483,8 @@ export default function WirtschaftCockpit({ ctx }) {
                     <option value="je_monat">{tt("Betrag im Monat")}</option>
                   </JosanWahl></label>
                 <label>{tt("Verwaltungs-Wert")}
-                  <input className="inp" type="number" step="0.5" min="0" value={regelForm.verwaltungWert}
-                    onChange={(e) => setRegelForm({ ...regelForm, verwaltungWert: +e.target.value })} /></label>
+                  <ZahlFeld className="inp" min="0" value={regelForm.verwaltungWert}
+                    onChange={(e) => setRegelForm({ ...regelForm, verwaltungWert: e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setRegelForm(null)}>{tt("Abbrechen")}</button>
                   <button className="btn-prim uk-btn" onClick={regelnSpeichern}>{tt("Speichern")}</button>
@@ -517,13 +503,14 @@ export default function WirtschaftCockpit({ ctx }) {
 // §14.2 — `drole` descend jusqu ici : le droit de faire avancer une
 // decision se lit dans la matrice, il ne se devine pas du libelle d acteur.
 function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, drole,
-  unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null }) {
+  unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null, periode = null, anker = null, lesung = null }) {   // mod-statistik 9b : `lesung` — l'état de la lecture des décisions
   // §F (E1, update 9) — `row.erloes` est l'ENCAISSÉ : les Zahlungseingänge que
   // le Geld-Motor a rattachés à la Baustelle. Il se lisait « fakturiert », et
   // « offene Forderungen » lisait un champ que personne ne remplissait. Les
   // trois niveaux viennent d'une seule fonction ; sans registre lu, on l'écrit.
   const forderungenGelesen = Array.isArray(forderungen);
-  const stufen = erloesStufenJeBaustelle({ zeile: row, forderungen: forderungenGelesen ? forderungen : [] });
+  // 27.10.2026 R3.3 E2 (6) : « fakturiert » de la période ; les Forderungen ouvertes à part (toutes, au jour).
+  const stufen = erloesStufenJeBaustelle({ zeile: row, forderungen: forderungenGelesen ? forderungen : [], periode, anker });
   const betragWort = (s, gelesen = true) => (!gelesen ? tt("nicht gemessen") : (s.fest ? euro(s.wert) : tt("unbekannt")));
   const [neuForm, setNeuForm] = useState(null);
   const [massnahmen, setMassnahmen] = useState([]);
@@ -624,7 +611,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
   //  `zahlAusDe` rend `null` sur ce qui n'est pas un nombre : un zéro inventé
   //  serait enregistré comme une mesure, et une absence n'est pas un zéro.
   // ============================================================
-  const zahlAus = (s) => zahlAusDe(s);
+  // (Lot 11b : `zahlAus` vit désormais dans `wirkungGeste`, bas du fichier.)
   /** 04.09.2026 (audit §6.6, « Wirkung mesurée — le chiffre ») — UNE MESURE
    *  FAUSSE SE RECTIFIE. La porte `wirkungErfassen` est ré-appelable depuis le
    *  premier jour (elle ne teste jamais le statut) ; c'est CET écran qui
@@ -662,37 +649,15 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
     } catch (err) { toast && toast(err.message, "err"); }
   };
 
-  const wirkung = async (e, korrektur = false) => {
-    let grund = null;
-    if (korrektur) {
-      const g = await frage({ titel: tt("Grund der Korrektur? (Pflicht)"),
-        text: tt("Die gemessene Wirkung wird ersetzt. Der alte Wert bleibt im Verlauf."),
-        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Weiter") });
-      if (!g || !g.ok) return;
-      grund = g.text;
-    }
-    const a1 = await frage({ titel: tt("Erreichte ERSPARNIS in € (nach Messzeitraum)?"),
-      eingabe: { label: tt("Ersparnis €"), vorgabe: "0" }, okLabel: tt("Weiter") });
-    if (!a1 || !a1.ok) return;
-    const k = zahlAus(a1.text);
-    if (k == null) return;
-    const a2 = await frage({ titel: tt("Erreichter MEHRERLÖS in €?"),
-      eingabe: { label: tt("Mehrerlös €"), vorgabe: "0" }, okLabel: tt("Erfassen") });
-    if (!a2 || !a2.ok) return;
-    const er = zahlAus(a2.text);
-    if (er == null) return;
-    try {
-      const fertig = await entscheidungRepository.wirkungErfassen(e.id, k + er, akteur, grund,
-        { erreichtKosten: k, erreichtErloes: er });
-      toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
-    } catch (err) { toast && toast(err.message, "err"); }
-  };
+  // Lot 11b (05.11.2026) : le geste vit dans `wirkungGeste` (bas du fichier), pour que le banc le JOUE — même questions, même porte.
+  const wirkungRufe = useRef({});   // les clefs d'envoi EN COURS, par décision et par geste
+  const wirkung = (e, korrektur = false) => wirkungGeste({ e, korrektur, rufe: wirkungRufe.current, akteur, toast });
 
   return (
     <>
       {/* ---------- §N : Kostenstruktur + §F : Erlösstruktur ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🧮</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧮")}</span>
           <span className="sec-t">{tt("KOSTENSTRUKTUR & ERLÖSE")} — {row.baustelle}</span></div>
         <div className="sec-b">
           <div className="uk-fakten">
@@ -730,8 +695,8 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           {/* §F : les niveaux d'Erlös — le payé n'est jamais confondu avec le facturé ni avec l'ouvert (E1). */}
           <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }} data-anker="wirtschaft-cockpit.erloes-stufen">
             <span>✅ {tt("Erlöse eingegangen")}: <b>{betragWort(stufen.eingegangen)}</b></span>
-            <span>⏳ {tt("offene Forderungen")}: <b>{betragWort(stufen.forderung, forderungenGelesen)}</b></span>
-            <span>💰 {tt("Erlöse fakturiert")}: <b>{betragWort(stufen.fakturiert, forderungenGelesen)}</b></span>
+            <span>⏳ {tt("offene Forderungen (alle, Stichtag)")}: <b>{betragWort(stufen.forderung, forderungenGelesen)}</b></span>
+            <span>💰 {tt("Erlöse fakturiert (in der Periode)")}: <b>{betragWort(stufen.fakturiert, forderungenGelesen)}</b></span>
             {row.prognose && <span>🔮 {tt("Prognose")}: <b>{euro(row.prognose.ergebnis)}</b> <span className="fns">({tt("geschätzt")})</span></span>}
           </div>
         </div>
@@ -739,7 +704,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
 
       {/* ---------- §I : Ursachen ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔍</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🔍")}</span>
           <span className="sec-t">{tt("URSACHEN")} — {row.baustelle}</span>
           <span className="grow" />
           <span className="wchip slate" title={(row.qualitaet.fehlend || []).join(" · ") || tt("nichts fehlt")}>
@@ -762,7 +727,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
 
       {/* ---------- §J/§K : Entscheidungscenter ---------- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">✅</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("✅")}</span>
           <span className="sec-t">{tt("ENTSCHEIDUNGSCENTER")} ({meine.length})</span>
           <span className="grow" />
           {/* 23.09.2026 : le bouton suit le domaine « entscheidung_vorschlag »,
@@ -787,7 +752,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <span>❗ {e.problem}</span>
                 <span>👤 {e.verantwortlich}</span>
                 {e.frist && <span>📅 {e.frist}</span>}
-                <span>🧩 {e.bereich}</span>
+                <span>🧩 {tt(wortAus(BEREICH_WORT, e.bereich))}</span>
                 {+e.kostenAktuell > 0 && <span>💸 {tt("kostet aktuell")}: {euro(+e.kostenAktuell)}</span>}
                 {e.vertrauen && <span>🎯 {tt("Vertrauen")}: {tt(e.vertrauen)}</span>}
               </div>
@@ -827,7 +792,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                     ✏ {tt("Messung korrigieren")}</button>}
                 </>}
                 {darfVorschlagen && e.status === "Vorgeschlagen" &&
-                  <button className="btn-ghost sm" onClick={() => setKorrForm({ id: e.id,
+                  <button data-anker="statistiker-entscheidung-korrigieren" className="btn-ghost sm" onClick={() => setKorrForm({ id: e.id,
                     problem: e.problem, massnahme: e.massnahme,
                     verantwortlich: e.verantwortlich, frist: e.frist || "" })}>
                     ✏ {tt("Vorschlag korrigieren")}</button>}
@@ -843,7 +808,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   <label>{tt("Verantwortlich (Pflicht)")}
                     <input className="inp" value={korrForm.verantwortlich}
                       onChange={(ev) => setKorrForm({ ...korrForm, verantwortlich: ev.target.value })} /></label>
-                  <label>{tt("Frist")}
+                  <label>{tt(entscheidungFristPflichtAn() ? "Frist (Pflicht)" : "Frist")}
                     <DatumFeld className="inp" value={korrForm.frist || ""}
                       onChange={(ev) => setKorrForm({ ...korrForm, frist: ev.target.value })} /></label>
                   <div className="fakt">
@@ -855,8 +820,8 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <div className="hint">{tt("Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung.")}</div>}
             </div>))}
           {!meine.length && <div className="empty">
-            <span className="empty-ic" aria-hidden="true">✅</span>
-            {tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
+            <span className="empty-ic" aria-hidden="true">{lesung && lesung.data === undefined ? "…" : "✅"}</span>
+            {lesung && lesung.data === undefined ? tt(entscheidungenLeerWort(lesung)) : tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
 
           {neuForm &&
             <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
@@ -869,16 +834,16 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               <label>{tt("Bereich")}
                 <JosanWahl className="inp" value={neuForm.bereich} onChange={(e) => setNeuForm({ ...neuForm, bereich: e.target.value })}>
                   {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
-                    <option key={b} value={b}>{b}</option>)}
+                    <option key={b} value={b}>{tt(wortAus(BEREICH_WORT, b))}</option>)}
                 </JosanWahl></label>
               <label>{tt("Ersparnis-Potenzial €/Monat")}
-                <input className="inp" type="number" value={neuForm.potenzialKosten}
+                <ZahlFeld className="inp" geld value={neuForm.potenzialKosten}
                   onChange={(e) => setNeuForm({ ...neuForm, potenzialKosten: e.target.value })} /></label>
               <label>{tt("Mehrerlös-Potenzial €")}
-                <input className="inp" type="number" value={neuForm.potenzialErloes}
+                <ZahlFeld className="inp" geld value={neuForm.potenzialErloes}
                   onChange={(e) => setNeuForm({ ...neuForm, potenzialErloes: e.target.value })} /></label>
               <label>{tt("Aktuelle Kosten des Problems €")}
-                <input className="inp" type="number" value={neuForm.kostenAktuell}
+                <ZahlFeld className="inp" geld value={neuForm.kostenAktuell}
                   onChange={(e) => setNeuForm({ ...neuForm, kostenAktuell: e.target.value })} /></label>
               <label>{tt("Vertrauen")}
                 <JosanWahl className="inp" value={neuForm.vertrauen}
@@ -887,7 +852,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   <option value="mittel">{tt("mittel")}</option>
                   <option value="niedrig">{tt("niedrig")}</option>
                 </JosanWahl></label>
-              <label>{tt("Frist")}
+              <label>{tt(entscheidungFristPflichtAn() ? "Frist (Pflicht)" : "Frist")}
                 <DatumFeld className="inp" value={neuForm.frist}
                   onChange={(e) => setNeuForm({ ...neuForm, frist: e.target.value })} /></label>
               <div className="fakt">
@@ -903,7 +868,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           Wirtschafts-Cockpit (§L, « ändert nie die echten Zahlen »). Rien n'y
           était ancré. */}
       <section className="sec" data-anker="statistiker-simulation">
-        <div className="sec-h"><span className="sec-n">🧪</span>
+        <div className="sec-h"><span className="sec-n">{secIkone("🧪")}</span>
           <span className="sec-t">{tt("SIMULATION")} — {tt("ändert NIE die echten Daten")}</span></div>
         <div className="sec-b">
           <div className="uk-akt no-print" style={{ flexWrap: "wrap" }}>
@@ -917,17 +882,17 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               <input className="inp w-kurz" placeholder={tt("Maßnahme (z. B. ein Fahrzeug weniger)")}
                 value={simForm.label} onChange={(e) => setSimForm({ ...simForm, label: e.target.value })} /></label>
             <label className="lbl">{tt("Betrag")} (€)
-              <input className="inp w-betrag" type="number" placeholder="€"
+              <ZahlFeld className="inp w-betrag" geld placeholder="€"
                 value={simForm.betrag} onChange={(e) => setSimForm({ ...simForm, betrag: e.target.value })} /></label>
-            <JosanWahl className="inp w-kurz" value={simForm.art}
+            <JosanWahl className="inp w-kurz" aria-label={tt("Art der Maßnahme")} value={simForm.art}
               onChange={(e) => setSimForm({ ...simForm, art: e.target.value })}>
               <option value="kosten">{tt("Ersparnis (Kosten −)")}</option>
               <option value="erloes">{tt("Mehrerlös (+)")}</option>
             </JosanWahl>
-            <JosanWahl className="inp w-kurz" value={simForm.bereich || "sonstiges"}
+            <JosanWahl className="inp w-kurz" aria-label={tt("Bereich")} value={simForm.bereich || "sonstiges"}
               onChange={(e) => setSimForm({ ...simForm, bereich: e.target.value })}>
               {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
-                <option key={b} value={b}>{b}</option>)}
+                <option key={b} value={b}>{tt(wortAus(BEREICH_WORT, b))}</option>)}
             </JosanWahl>
             <button className="btn-ghost sm" onClick={() => {
               if (!simForm.label.trim() || !(+simForm.betrag > 0)) return;
@@ -951,7 +916,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <span className="grow">{s.label} → {euro(s.ergebnis)} · {prozent(s.marge)} · {tt(STATUS_WORT[s.status])}</span>
               </div>))}
             <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
-              <span>🧩 {tt("betroffene Module")}: <b>{[...new Set(massnahmen.map((m) => m.bereich || "sonstiges"))].join(", ")}</b></span>
+              <span>🧩 {tt("betroffene Module")}: <b>{[...new Set(massnahmen.map((m) => m.bereich || "sonstiges"))].map((b) => tt(wortAus(BEREICH_WORT, b))).join(", ")}</b></span>
               <span className="fns">⚠ {tt("operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen")}</span>
             </div>
           </>}
@@ -967,4 +932,43 @@ function nextStatus(status) {
   const folge = { "Vorgeschlagen": "In Prüfung", "In Prüfung": "Entschieden",
     "Entschieden": "In Umsetzung", "In Umsetzung": "Umgesetzt" };
   return folge[status] || "";
+}
+
+/** Lot 11b (05.11.2026) — le geste « 📏 Wirkung erfassen » / « ✏ Messung korrigieren »,
+ *  sorti du composant pour que le banc le joue avec le vrai `frage()` et la vraie porte. */
+export async function wirkungGeste({ e, korrektur = false, rufe = {}, akteur, toast }) {
+  // Lot 11b — LA CLEF EST FRAPPÉE AU CLIC, avant toute question, et gardée par
+  // décision et par geste dans `rufe` (la ref de BaustellenDetail, motif de
+  // ZuordnungKarte/pRufRef) : le second clic d'un double clic — dont `frage()`
+  // met la chaîne de questions en file sans dédoublonner — envoie la MÊME clef,
+  // et la porte rend le premier résultat au lieu d'une seconde ligne (ou d'un
+  // refus). Remise à zéro APRÈS succès seulement : un envoi refusé ou abandonné
+  // garde sa clef pour le nouvel essai du même geste.
+  const platz = String(e && e.id) + (korrektur ? "|korrektur" : "|erfassen");
+  const ruf = (rufe[platz] = rufe[platz] || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  const zahlAus = (s) => zahlAusDe(s);   // voir l'en-tête « LE CHIFFRE » dans BaustellenDetail
+  let grund = null;
+  if (korrektur) {
+    const g = await frage({ titel: tt("Grund der Korrektur? (Pflicht)"),
+      text: tt("Die gemessene Wirkung wird ersetzt. Der alte Wert bleibt im Verlauf."),
+      eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Weiter") });
+    if (!g || !g.ok) return;
+    grund = g.text;
+  }
+  const a1 = await frage({ titel: tt("Erreichte ERSPARNIS in € (nach Messzeitraum)?"),
+    eingabe: { label: tt("Ersparnis €"), vorgabe: "0" }, okLabel: tt("Weiter") });
+  if (!a1 || !a1.ok) return;
+  const k = zahlAus(a1.text);
+  if (k == null) return;
+  const a2 = await frage({ titel: tt("Erreichter MEHRERLÖS in €?"),
+    eingabe: { label: tt("Mehrerlös €"), vorgabe: "0" }, okLabel: tt("Erfassen") });
+  if (!a2 || !a2.ok) return;
+  const er = zahlAus(a2.text);
+  if (er == null) return;
+  try {
+    const fertig = await entscheidungRepository.wirkungErfassen(e.id, k + er, akteur, grund,
+      { erreichtKosten: k, erreichtErloes: er, clientRequestId: ruf });   // Lot 11 : la clef de CE geste (un double clic ou un rejeu de la même mesure ne fait pas deux lignes)
+    if (rufe[platz] === ruf) delete rufe[platz];   // succès : le prochain geste délibéré aura sa propre clef
+    toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
+  } catch (err) { toast && toast(err.message, "err"); }
 }

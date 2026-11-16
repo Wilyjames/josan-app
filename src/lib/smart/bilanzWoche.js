@@ -132,7 +132,7 @@ export function wochenbildFaellig(alt, { file, jetzt = null } = {}) {
   if (!Array.isArray(alt) || !Array.isArray(file)) return false;
   const w = wocheVon(jetzt);
   return !!w && !alt.some((x) => txt(x.woche) === w.woche);
-}
+} function wochenOhneBild(von, bis) { const out = []; if (!txt(von) || !txt(bis)) return out; for (let m = berlinTagPlus(von, 7); m && m < bis && out.length < 53; m = berlinTagPlus(m, 7)) { const x = wocheVon(`${m}T12:00:00.000Z`); if (x) out.push({ woche: x.woche, kw: x.kw }); } return out; }   /* K4 · Audit 27-9 — les semaines strictement entre deux lundis (jours ISO de Berlin), [{ woche, kw }] ; borné à un an. */
 
 /**
  *  LES PÉRIODES QUE L'ÉCRAN PEUT MONTRER, la plus récente d'abord.
@@ -156,7 +156,7 @@ export function bilanzZeitraeume(wochen, { jetzt = null } = {}) {
       von: berlinTag(txt(w.zeit)) || w.montag,
       bis: danach ? (berlinTag(txt(danach.zeit)) || danach.montag) : heute,
       vorher: w.file,
-      nachher: danach ? danach.file : "jetzt",
+      nachher: danach ? danach.file : "jetzt", luecken: wochenOhneBild(w.montag, danach ? danach.montag : montagVon(jetzt)),   // K4 · Audit 27-9 : les semaines SANS photo entre celle-ci et la suivante sont nommées
     };
   });
 }

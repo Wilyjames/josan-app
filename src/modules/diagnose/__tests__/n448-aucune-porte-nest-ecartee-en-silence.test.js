@@ -10,7 +10,7 @@
 //  personne ; c'était faux du magasin, où toutes les cloches vivent dans un
 //  seul tableau qui porte leurs adresses.
 //
-//  ORDRE DE WILFRID, 24.09.2026 : « toutes les portes doivent être mesurées ».
+//  ORDRE DE PROPRIETAIRE, 24.09.2026 : « toutes les portes doivent être mesurées ».
 //  Ma première version de ⑥ écartait les portes dont le contrôle AUDIT du Gate
 //  Sweep vaut « ohne » — sept ce jour-là. Les écarter revenait à faire
 //  disparaître la question au lieu d'y répondre. Elles sont désormais rendues
@@ -19,7 +19,7 @@
 //
 //  D'OÙ VIENNENT LES DISPENSES, puisque ce banc les laisse passer. Pas de moi :
 //  de la liste BEKANNT du banc n°158, et deux d'entre elles ont été tranchées
-//  par Wilfrid (Q8 : une LECTURE ne va pas au Verlauf universel). Le collecteur
+//  par Proprietaire (Q8 : une LECTURE ne va pas au Verlauf universel). Le collecteur
 //  ne les accorde pas, il les transmet avec leur code pour qu'elles restent
 //  lisibles et contestables.
 //
@@ -155,7 +155,10 @@ describe("n°448 ③ — ⑥ rend TOUTES les portes écrivantes, aucune n'est pe
     expect(b.schwere).toBe("warnung");
     expect(b.betroffen).toEqual(["essai:b.muet"]);
     expect(b.text).toContain("1 erklärt befreit");
-    expect(b.text, "un verdict dit d'où il vient").toContain("banc n°448, 2026-09-24");
+    // AUD-D19-G1-005 (04.11.2026) : la phrase dit le Stand en TT.MM.JJJJ ;
+    // l'origine COMPLÈTE voyage en `herkunft` (title= à l'écran), sans disparaître.
+    expect(b.text, "un verdict dit d'où il vient").toContain("(Stand 24.09.2026)");
+    expect(b.herkunft, "l'origine complète voyage avec le verdict").toBe("banc n°448, 2026-09-24");
   });
 });
 
@@ -269,6 +272,8 @@ describe("n°448 ⑦ — la CHAÎNE entière, pas seulement le contrôle", () =>
       .not.toContain("Aktionen");
     const b = befundVon(r, "aktionen_ohne_verlauf");
     expect(b).toBeTruthy();
-    expect(b.text, "un verdict dit d'où il vient").toMatch(/gate-sweep|Gate Sweep|\d{4}-\d{2}-\d{2}/);
+    // AUD-D19-G1-005 : le Stand dans la phrase (TT.MM.JJJJ), l'origine en `herkunft`.
+    expect(b.text, "un verdict dit d'où il vient").toMatch(/\(Stand \d{2}\.\d{2}\.\d{4}\)/);
+    expect(b.herkunft, "l'origine complète voyage avec le verdict").toMatch(/gate-sweep|Gate Sweep|\d{4}-\d{2}-\d{2}/);
   });
 });

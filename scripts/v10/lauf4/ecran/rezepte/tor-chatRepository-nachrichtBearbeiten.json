@@ -1,0 +1,30 @@
+{
+  "familie": "tor-chatRepository-nachrichtBearbeiten",
+  "schirm": "ma/chat",
+  "braucht": [
+    "konvId",
+    "nachrichtId",
+    "text"
+  ],
+  "toren": [
+    "chatRepository.nachrichtBearbeiten"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"ma-chat.fil.${eingabe.konvId}\"]",
+      "nav": true
+    },
+    {
+      "klick": "div.chatwrap[data-id=\"${eingabe.konvId}\"] [data-anker=\"ma-chat.nachricht-bearbeiten.${eingabe.nachrichtId}\"]",
+      "nav": true
+    },
+    {
+      "fuelle": "div.chatwrap[data-id=\"${eingabe.konvId}\"] [data-anker=\"ma-chat.nachricht-text.${eingabe.nachrichtId}\"]",
+      "wert": "$eingabe.text"
+    },
+    {
+      "klick": "div.chatwrap[data-id=\"${eingabe.konvId}\"] [data-anker=\"ma-chat.nachricht-speichern.${eingabe.nachrichtId}\"]"
+    }
+  ],
+  "anmerkung": "Ancres relues dans le commit déployé 1b043f71b. Onglet Chat du Mitarbeiter (ma/chat) = MaChatSchichten. Carte du fil de Baustelle : button data-anker={\"ma-chat.fil.\"+s.id} src/modules/chat/components/MaChatSchichten.jsx:260 → oeffneGruppe src/modules/chat/components/MaChatSchichten.jsx:134-142 → konvId = chatRepository.schichtKonvId(s), qui rend s.id sous le backend app_state (src/modules/chat/repository.js:596 ; sous le backend tables, un uuid :886-892 — les gestes visent app_state, basis.filter chat:konv:*, donc konvId = s.id). Fil ouvert : div.chatwrap data-id={aktiv.konvId} (data-anker=\"mitarbeiter-chat-schicht\" selon le fil) src/modules/chat/components/MaChatSchichten.jsx:464 ; visé par sa classe et son data-id pour couvrir les deux sortes de fil (Schicht et Abteilung, :212 même ancre de carte ma-chat.fil.<konvId>). Bulle data-anker={\"ma-chat.nachricht.\"+m.id} src/modules/chat/components/MaChatSchichten.jsx:532 ; ✎ data-anker={\"ma-chat.nachricht-bearbeiten.\"+m.id} src/modules/chat/components/MaChatSchichten.jsx:548-549 (rendu si korrigierbar : son propre message, fenêtre de 30 min ; le clic ne fait que setBearbeite/setEntwurf : nav) ; textarea data-anker={\"ma-chat.nachricht-text.\"+m.id} :564 ; Speichern data-anker={\"ma-chat.nachricht-speichern.\"+m.id} :568 → speichereKorrektur src/modules/chat/components/MaChatSchichten.jsx:341-347 → konv.bearbeiten → src/modules/chat/hooks.js:55-56 → chatRepository.nachrichtBearbeiten(konvId, nachrichtId, text, …)."
+}

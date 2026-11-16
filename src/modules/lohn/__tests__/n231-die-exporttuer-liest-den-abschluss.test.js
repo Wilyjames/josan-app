@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  TEST 48 · DÉFAUT n°231 — LA PORTE D'EXPORT NE LISAIT PAS LA CLÔTURE.
 //
@@ -38,6 +39,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 const MEM = new Map();
 vi.mock("../../../lib/storage.js", () => ({
   DEMO: false,
+  istTeamModus: () => false,   // 26.10.2026 W2 P15 : le Verlauf (verlaufTabelle) demande au magasin s'il est en équipe
   sGet: async (k, d) => (MEM.has(k) ? MEM.get(k) : d),
   sSet: async (k, v) => { MEM.set(k, v); return v; },
   seriellesRepository: (_key, roh) => roh,
@@ -50,6 +52,9 @@ vi.mock("../../../lib/storage.js", () => ({
   // jusqu'à la limite de temps — une panne d'instrument qui ressemble à une
   // lenteur. Le miroir reste COUPÉ ici, comme en production.
   dualSchreiben: () => false,
+  // 31.10.2026 (FEHLER 130) : lib/verlauf.js meldet beim Import die eventlog-Tür am KERN an
+  // (U1 c52, zeilenTuerSetzen). Ohne sie im Mock fällt die Datei beim Import (« no tests »).
+  zeilenTuerSetzen: () => {},
 }));
 
 const { abschlussRepository } = await import("../../abschluss/repository.js");
@@ -79,7 +84,7 @@ const lohnMonat = (satz) => berechneLohnMonat({
   einsaetze: [], sd: sdMit(satz), konfig: {}, monat: MONAT, kategorienJeMa: KATS });
 
 // Le champ N de la ligne N° `zeile`, colonnes comptées à partir de 0.
-const spalten = (csv, zeile) => csv.trim().split("\n")[zeile].split(";");
+const spalten = (csv, zeile) => csv.trim().split(/\r?\n/)[zeile].split(";");
 const kopf = (csv) => spalten(csv, 0);
 
 beforeEach(() => { MEM.clear(); });
@@ -171,15 +176,15 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     for (const f of [csv, datev]) {
       expect(kopf(f).slice(-5)).toEqual(["MonatStatus", "MonatAbschlussBrutto", "MonatAbweichung",
         "MonatAbschlussAuszahlung", "MonatAbweichungAuszahlung"]);
-      for (const ligne of f.trim().split("\n").slice(1)) {
+      for (const ligne of f.trim().split(/\r?\n/).slice(1)) {
         // n°240 : le versé reste vide tant que l'appelant n'a pas fait passer
         // le calcul par `mitAbzuegen` — ce cas-ci mesure le BRUT.
-        expect(ligne.split(";").slice(-5)).toEqual(["geschlossen", "200.00", "+100.00", "", ""]);
+        expect(ligne.split(";").slice(-5)).toEqual(["geschlossen", "200,00", "+100,00", "", ""]);
       }
     }
     // Le fait est dans le FICHIER, pas seulement à l'écran.
-    expect(csv).toContain("geschlossen;200.00;+100.00");
-    expect(datev).toContain("geschlossen;200.00;+100.00");
+    expect(csv).toContain("geschlossen;200,00;+100,00");
+    expect(datev).toContain("geschlossen;200,00;+100,00");
   });
 
   it("PAIE → CLÔTURE : le fichier cite le MÊME écart que l'écran, au centime", async () => {
@@ -195,7 +200,7 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     // n°240 : les colonnes du BRUT sont désormais suivies de celles du versé —
     // on lit les siennes par leur place dans la queue de cinq.
     const ligne = spalten(csvDatev(apres, sdMit(30), satz), 1);
-    const fichier = { damals: +ligne.at(-4), differenz: +ligne.at(-3) };
+    const fichier = { damals: +ligne.at(-4).replace(",", "."), differenz: +ligne.at(-3).replace(",", ".") };
 
     // Les deux bouts sont cités, et ils sont ÉGAUX — c'est la charnière.
     expect(ecran.damals).toBe(200);
@@ -213,12 +218,12 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
 
     // Lohnart 1003 = Urlaub : 10,00 h à 30 € = 300,00 €. Nommer la clôture
     // n'a pas ramené le fichier à la photo — ce serait inventer une règle.
-    const urlaub = datev.trim().split("\n").map((l) => l.split(";"))
+    const urlaub = datev.trim().split(/\r?\n/).map((l) => l.split(";"))
       .find((c) => c[4] === "1003");
-    expect(urlaub[6]).toBe("10.00");
-    expect(urlaub[7]).toBe("300.00");
+    expect(urlaub[6]).toBe("10,00");
+    expect(urlaub[7]).toBe("300,00");
     // Et le récapitulatif dit toujours son Brutto vivant.
-    expect(csvMonat(apres, sdMit(30), satz)).toContain(";300.00;");
+    expect(csvMonat(apres, sdMit(30), satz)).toContain(";300,00;");
   });
 
   it("mois OUVERT ou inconnu : les colonnes existent, vides — et les colonnes d'origine ne bougent pas", async () => {

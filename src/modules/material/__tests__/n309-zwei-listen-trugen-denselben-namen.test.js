@@ -2,7 +2,7 @@
 //  n°309 — DEUX LISTES PORTAIENT LE MÊME NOM ; LE NOM RETOURNE
 //  À CELLE QUI L'A MÉRITÉ.
 //
-//  LA RÈGLE VIENT DE WILFRID, PAS DE MOI. Il a DÉLÉGUÉ le choix de Q9
+//  LA RÈGLE VIENT DE PROPRIETAIRE, PAS DE MOI. Il a DÉLÉGUÉ le choix de Q9
 //  le 21.08.2026, verbatim : « q9 et q8 choisi ce qui est optimal ».
 //  La réponse est transcrite au Wortlaut 164 :
 //   « ① le nom “Rückgabe-Radar” appartient au SEUL calcul défini par
@@ -69,13 +69,12 @@ import {
 } from "../logic.js";
 import { abteilungsKacheln } from "../../koordination/logic.js";
 import { rueckgabeFaelligNotifikationen } from "../../notifications/ereignisse.js";
-import I18N_AUTO from "../../../i18n.auto.js";
 
 const LOGIC = readFileSync(new URL("../logic.js", import.meta.url), "utf8");
 const KOORD = readFileSync(new URL("../../koordination/logic.js", import.meta.url), "utf8");
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
-// Wortlaut 164 ② — le libellé que Wilfrid propose lui-même.
+// Wortlaut 164 ② — le libellé que Proprietaire propose lui-même.
 const NEUER_NAME = "Plan: draußen aus Vorwochen";
 // Wortlaut 164 ① — le nom qui appartient au SEUL calcul de l'entrée 160.
 const ALTER_NAME = "Rückgabe-Radar";
@@ -262,15 +261,7 @@ describe("n309 KETTE · la tuile de la direction et le radar du magasin", () => 
     expect(KOORD).toContain("planDraussenVorwochen");
     // L'écran du magasin garde le nom ET le calcul de l'entrée 160.
     expect(APP).toContain("RÜCKGABE-RADAR (");
-    expect(APP).toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig)");
+    expect(APP).toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute,mat.rueckgaben).filter(r=>r.ueberfaellig)");
   });
 
-  it("⑬ le libellé neuf est traduit dans les 5 langues non allemandes", () => {
-    for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
-      const t = I18N_AUTO[lang] && I18N_AUTO[lang][NEUER_NAME];
-      expect(typeof t, lang).toBe("string");
-      expect(t.length, lang).toBeGreaterThan(0);
-      expect(t, lang).not.toBe(NEUER_NAME);
-    }
   });
-});

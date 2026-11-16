@@ -1,0 +1,24 @@
+{
+  "familie": "tor-koordinationRepository-zielLoeschen",
+  "schirm": "ziele",
+  "braucht": [
+    "titel",
+    "grund"
+  ],
+  "toren": [
+    "koordinationRepository.zielLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": ".kf-item:has(> .kf-item-h > .kf-item-t:has-text(\"${eingabe.titel}\")) [data-anker=\"teamleiter-ziel-loeschen\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Vue ziele : src/modules/koordination/components/TeamleiterBereich.jsx:1844 case \"ziele\" → ZieleTab (:1301) → ZielBlock. Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. La carte : src/modules/koordination/components/TeamleiterBereich.jsx:1247, <div key={z.id} className={\"kf-item \" + si.farbe}>, titre :1249 (<b className=\"kf-item-t\">{si.ic} {z.titel}</b>) ; la carte NE SÉRIALISE PAS z.id. Le bouton : src/modules/koordination/components/TeamleiterBereich.jsx:1289-1290, <button data-anker=\"teamleiter-ziel-loeschen\" onClick={() => zielLoeschenMitFrage(z, loeschen, toast)}>. La boîte (:1200-1218) : gefahr, motif OBLIGATOIRE (eingabe: { pflicht: true }), aucun mot à recopier — fuelle .frage-box .frage-voll AVANT bestaetige (règle 4). BRAUCHT titel, et c’est différent des autres : ici l’id du geste est RÉEL (« vt2609-ziel-fuhrpark-01 »), mais l’écran ne le pose nulle part dans le DOM. Deux chemins pour que la porte se joue : la table FAKTEN donne eingabe.titel (cause ii, K4), ou l’app pose data-id={z.id} sur la carte (cause iv, un lot ANC) ; le sélecteur deviendrait alors [data-id=\"${eingabe.id}\"] et ne demanderait plus rien à K4."
+}

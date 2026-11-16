@@ -87,7 +87,7 @@ const glockeWer = (account, drole) => ({ art: "dispo", drole, kontoId: (account 
 /** L'avis que la Disposition envoie en retirant un droit (App.jsx `saveRollen`
  *  → `rechtEntzogenNotif({kontoId: ziel.id, …})`, où `ziel` vient de
  *  `admin.from("profiles").select("*")` : un vrai uuid de `profiles`). */
-const AVIS = rechtEntzogenNotif({ kontoId: UID, name: "Nya", drole: "Lohn", bereich: "Lohn", wer: "Wilfrid" });
+const AVIS = rechtEntzogenNotif({ kontoId: UID, name: "Nya", drole: "Lohn", bereich: "Lohn", wer: "Proprietaire" });
 
 describe("n°487 · le compte arrive jusqu'à la cloche — par ses trois portes", () => {
   it("l'avis part bien vers UN compte nommé", () => {
@@ -133,7 +133,7 @@ describe("n°487 · le compte arrive jusqu'à la cloche — par ses trois portes
     expect(konto, "le harnais rend bien un compte en développement").not.toBe(null);
     expect(konto.id, "sans identifiant, la démo tairait justement l'avis qu'on veut montrer").toBeTruthy();
 
-    const avisDemo = rechtEntzogenNotif({ kontoId: konto.id, name: "Demo", drole: "Lohn", wer: "Wilfrid" });
+    const avisDemo = rechtEntzogenNotif({ kontoId: konto.id, name: "Demo", drole: "Lohn", wer: "Proprietaire" });
     const wer = glockeWer(konto, "master");
     expect(passtZuWho(avisDemo, wer), "en démo aussi, l'avis arrive").toBe(true);
   });
@@ -176,7 +176,7 @@ describe("n°487 · le compte arrive jusqu'à la cloche — par ses trois portes
   });
 
   it("⑧ la cloche du MITARBEITER porte le compte aussi — et la vue EMPRUNTÉE ne le porte pas", () => {
-    //  14.10.2026, ordre de Wilfrid. `<NotificationBell who={{art:"ma",id:me.id}}>`
+    //  14.10.2026, ordre de Proprietaire. `<NotificationBell who={{art:"ma",id:me.id}}>`
     //  n'avait AUCUN `kontoId` : `me.id` est un id de FICHE, jamais
     //  `profiles.id`. Un compte salarié — et un compte Disposition entré dans
     //  SA vue salarié par la double casquette du 13.10 — ne pouvait donc pas
@@ -215,8 +215,10 @@ describe("n°487 · le compte arrive jusqu'à la cloche — par ses trois portes
     //  pour la cloche Dispo, on épingle ici les trois gestes — sans eux, ⑧
     //  resterait vrai en théorie et faux à l'écran.
     const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    //  r363.7.2 : la signature (fix/r3637-signatur, merge f046eb676) ajoute
+    //  `konto=null` APRÈS `kontoId=null` — l'épingle suit la liste exacte.
     expect(app, "la coquille MA reçoit le compte, null par défaut")
-      .toMatch(/onProfilwahl=null,kontoId=null\}\)\{/);
+      .toMatch(/onProfilwahl=null,kontoId=null,konto=null\}\)\{/);
     expect(app, "le VRAI écran salarié le reçoit (double casquette comprise)")
       .toMatch(/\{screen==="ma"&&data&&<MA \{\.\.\.shared\} name=\{session\.name\} kontoId=\{\(account&&account\.id\)\|\|null\}/);
     expect(app, "et la cloche le porte")

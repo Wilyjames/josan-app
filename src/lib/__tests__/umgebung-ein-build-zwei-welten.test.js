@@ -1,7 +1,7 @@
 // ============================================================
 //  10.09.2026 · UN SEUL BUILD, DEUX MONDES — l'aiguillage par nom d'hôte.
 //
-//  Wilfrid : « les 78 fichiers doivent être identiques ». Le build staging
+//  Proprietaire : « les 78 fichiers doivent être identiques ». Le build staging
 //  et le build production différaient (4 fichiers sur 78) parce que le monde
 //  était cuit dans le bundle. Désormais `src/lib/umgebung.js` choisit le
 //  monde à l'exécution, `supabase.js` cuit les deux adresses, et le même

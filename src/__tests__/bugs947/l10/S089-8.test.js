@@ -20,12 +20,13 @@ import {
 describe("S089-8 · bis avant von est un refus", () => {
   it("la periode inversee est refusee, et le champ nomme est `bis`", () => {
     const f = abwesenheitDatumFehler({ typ: "urlaub", von: "2026-03-20", bis: "2026-03-10" });
-    expect(f).toEqual({ feld: "bis", wert: "2026-03-10" });
+    // audit 10.11 Urlaub m1 — verrou réécrit, aussi strict : le refus porte aussi son MOTIF (BIS_VOR_VON), que l'écran traduit.
+    expect(f).toEqual({ feld: "bis", wert: "2026-03-10", grund: "bis_vor_von" });
   });
 
   it("un seul jour a l'envers suffit, et la veille aussi", () => {
     expect(abwesenheitDatumFehler({ typ: "krank", von: "2026-03-20", bis: "2026-03-19" }))
-      .toEqual({ feld: "bis", wert: "2026-03-19" });
+      .toEqual({ feld: "bis", wert: "2026-03-19", grund: "bis_vor_von" });
   });
 
   it("le meme jour des deux cotes reste permis", () => {

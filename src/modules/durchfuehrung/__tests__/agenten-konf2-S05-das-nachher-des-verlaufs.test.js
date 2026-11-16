@@ -261,7 +261,7 @@ describe("S05 KONF2·2 ④ — l'ordre se lit DANS la source, pas seulement au b
   });
 
   it("l'appelant `ist_` n'a pas été touché : chaînes des deux côtés", () => {
-    expect(PKX).toMatch(/&& !await korrekturFreigabe\(g, \{ feld: "ist_" \+ feld/);
+    expect(PKX).toMatch(/&& !\(frei = await korrekturFreigabe\(g, \{ feld: "ist_" \+ feld/);   // 27.10.2026 : toujours lu en booléen — la phrase est gardée pour la porte (ist-eine-regel-drei-schirme)
     expect(PKX).toMatch(/vorher: alt \|\| "—", nachher: wert \|\| "—"/);
   });
 

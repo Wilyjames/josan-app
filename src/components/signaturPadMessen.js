@@ -32,6 +32,17 @@
 //  au premier doigt posé (là, le pad est forcément visible), et quand la
 //  fenêtre change de taille.
 //
+//  B-04 v3 (31.10.2026, Urteil K4-PRÜFER-29 #43 6539912547) — LE TRAIT SUIT,
+//  À L'ÉCHELLE. Quer, « Blatt anzeigen » rétrécit le pad de 798 à 460 px :
+//  sous un trait, l'image de fond gardait 1596 px et s'affichait écrasée à
+//  58 % (un cercle devenait une ellipse debout). Quand l'hôte passe une
+//  `quelle` — une copie de l'image prise au dernier doigt levé —, on remesure
+//  AUSSI sous un trait, et on y redessine la copie entière, mise à l'échelle
+//  SANS déformation (la même échelle sur les deux axes, centrée). Rien ne se
+//  perd : sans copie lisible, ou sans `drawImage`, la règle d'avant tient et
+//  le pad signé garde sa taille. Et la copie reste celle d'origine : replier
+//  le Blatt rend le trait à sa taille exacte, sans flou cumulé.
+//
 //  POURQUOI DANS SON PROPRE FICHIER : un fichier de composant qui exporte
 //  aussi une fonction perd le rechargement à chaud, et la maison le refuse au
 //  lint. Et ce dépôt n'a pas de DOM : la règle n'est mesurable que si elle
@@ -49,6 +60,20 @@ function strichSetzen(ctx, dpr) {
   ctx.strokeStyle = "#17212F";
 }
 
+/** B-04 v3 : la copie est-elle redessinable ? (un canvas ou une image avec une taille) */
+function lesbar(q) {
+  return !!q && Number(q.width) > 0 && Number(q.height) > 0;
+}
+
+/** B-04 v3 : redessine `quelle` dans un canvas neuf de `breite` × `hoehe`,
+ *  à la même échelle sur les deux axes (« contain »), centrée. */
+function zugEinpassen(ctx, quelle, breite, hoehe) {
+  const s = Math.min(breite / quelle.width, hoehe / quelle.height);
+  const w = quelle.width * s, h = quelle.height * s;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(quelle, 0, 0, quelle.width, quelle.height, (breite - w) / 2, (hoehe - h) / 2, w, h);
+}
+
 /** Accorde l'image de fond du canvas à sa largeur À L'ÉCRAN, maintenant.
  *
  *  @param c       le canvas (ou `null` : on ne fait rien)
@@ -56,23 +81,31 @@ function strichSetzen(ctx, dpr) {
  *  @param leer    la feuille est-elle encore vierge ? Un canvas déjà signé
  *                 n'est JAMAIS remesuré — l'écriture effacerait le trait.
  *  @param dpr     la densité de l'écran (injectable pour le banc)
+ *  @param quelle  (B-04 v3, facultatif) copie de l'image signée : avec elle,
+ *                 un pad signé SE remesure, et le trait y est redessiné à
+ *                 l'échelle, sans déformation.
  *  @returns `{ ctx, gemessen }` — le contexte prêt à dessiner (`null` sans
  *           canvas), et si la taille vient d'être posée.
  */
-export function padMessen(c, height, leer, dpr) {
+export function padMessen(c, height, leer, dpr, quelle) {
   if (!c) return { ctx: null, gemessen: false };
   const d = Number(dpr) > 0 ? Number(dpr) : 1;
   const breite = Math.round((Number(c.offsetWidth) || 0) * d);
-  const hoehe = Math.round((Number(height) || 0) * d);
+  // HOTFIX 4 : la hauteur À L'ÉCRAN d'abord (la feuille de style la borne
+  // sur un écran bas), la hauteur passée par l'hôte seulement à défaut.
+  const hoehe = Math.round(((Number(c.offsetHeight) > 0 ? Number(c.offsetHeight) : Number(height)) || 0) * d);
   const ctx = typeof c.getContext === "function" ? c.getContext("2d") : null;
   // Rien à mesurer : largeur inconnue (monté caché) ou hauteur absurde. On
   // laisse la taille en place plutôt que de poser un zéro.
   if (!(breite > 0) || !(hoehe > 0)) return { ctx, gemessen: false };
   if (c.width === breite && c.height === hoehe) return { ctx, gemessen: false };
-  // La taille a changé — mais un trait déjà posé passe avant la géométrie.
-  if (!leer) return { ctx, gemessen: false };
+  // La taille a changé — mais un trait déjà posé passe avant la géométrie,
+  // sauf s'il peut être redessiné (B-04 v3) : copie lisible ET `drawImage`.
+  const umzeichnen = !leer && lesbar(quelle) && !!ctx && typeof ctx.drawImage === "function";
+  if (!leer && !umzeichnen) return { ctx, gemessen: false };
   c.width = breite; c.height = hoehe;
   const frisch = typeof c.getContext === "function" ? c.getContext("2d") : null;
+  if (frisch && umzeichnen) zugEinpassen(frisch, quelle, breite, hoehe);
   if (frisch) strichSetzen(frisch, d);
   return { ctx: frisch, gemessen: true };
 }

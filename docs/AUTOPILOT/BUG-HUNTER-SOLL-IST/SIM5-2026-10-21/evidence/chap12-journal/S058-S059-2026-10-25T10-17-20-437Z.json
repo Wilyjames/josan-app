@@ -1,0 +1,98 @@
+{
+  "quand": "2026-10-25T10:13:34.226Z",
+  "s058": {
+    "deja_existant": true,
+    "carte_texte_avant": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n450,00 €/MONAT · —\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen",
+    "n01_zero_belegt_avant": true,
+    "baustelle_choisie": "( FSG ) Mannheim Bf",
+    "toast_aendern": null,
+    "kontakt_persiste": false,
+    "carte_texte_apres_aendern": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n450,00 €/MONAT · —\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME\nTYP\n—\n▾\nADRESSE\nBAUSTELLE\nKM\nPLÄTZE\n€/MONAT\nVERTRAG VON\nDatum wählen\n📅\nBIS\nDatum wählen\n📅\nKONTAKT (TEL./E-MAIL)\nEIGENTÜMER\nBEMERKUNGEN\n🌍 km berechnen\nSpeichern\nAbbrechen"
+  },
+  "s059": {
+    "lien_von": "2026-10-23",
+    "lien_bis": "2026-11-04",
+    "toast_lien_cree": "Monat 2026-10 ist geschlossen — Zuordnung anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen. Oder: Zeitraum ab 2026-11-01 anlegen.",
+    "n02_zero_belegt_apres_lien": true,
+    "einquartierements": [
+      {
+        "compte": "p-sim5-m01",
+        "nom": "Alice Muster",
+        "von": "2026-10-23",
+        "bis": "2026-11-04",
+        "toast": "Monat 2026-10 ist geschlossen — Zuordnung anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen. Oder: Zeitraum ab 2026-11-01 anlegen.",
+        "carte_texte_apres": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n450,00 €/MONAT · —\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME (FREI ODER AUS DER LISTE)\nVON\nFr., 23.10.2026\n📅\nBIS\nMi., 04.11.2026\n📅\nBETT (OPTIONAL)\n— kein bestimmtes Bett —\n▾\nAbbrechen\nEinquartieren"
+      },
+      {
+        "compte": "p-sim5-m02",
+        "nom": "Benoit Muster",
+        "von": "2026-10-23",
+        "bis": "2026-11-04",
+        "toast": null,
+        "carte_texte_apres": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n450,00 €/MONAT · —\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME (FREI ODER AUS DER LISTE)\nVON\nFr., 23.10.2026\n📅\nBIS\nMi., 04.11.2026\n📅\nBETT (OPTIONAL)\n— kein bestimmtes Bett —\n▾\nAbbrechen\nEinquartieren"
+      },
+      {
+        "compte": "p-sim5-m03",
+        "nom": "Cem Muster",
+        "von": "2026-10-23",
+        "bis": "2026-11-04",
+        "toast": "Unterkunft geändert ✓ · 1 Feld(er)",
+        "carte_texte_apres": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n450,00 €/MONAT · —\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME (FREI ODER AUS DER LISTE)\nVON\nFr., 23.10.2026\n📅\nBIS\nMi., 04.11.2026\n📅\nBETT (OPTIONAL)\n— kein bestimmtes Bett —\n▾\nAbbrechen\nEinquartieren"
+      },
+      {
+        "compte": "p-sim5-m04",
+        "nom": "Daria Muster",
+        "von": "2026-10-23",
+        "bis": "2026-11-04",
+        "toast": "Monat 2026-10 ist geschlossen — Belegung anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen. Oder: Zeitraum ab 2026-11-01 anlegen.",
+        "carte_texte_apres": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n450,00 €/MONAT · —\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME (FREI ODER AUS DER LISTE)\nVON\nFr., 23.10.2026\n📅\nBIS\nMi., 04.11.2026\n📅\nBETT (OPTIONAL)\n— kein bestimmtes Bett —\n▾\nAbbrechen\nEinquartieren"
+      },
+      {
+        "compte": "p-sim5-m05",
+        "nom": "Elena Beispiel",
+        "von": "2026-10-23",
+        "bis": "2026-11-04",
+        "toast": "Monat 2026-10 ist geschlossen — Belegung anlegen nicht mehr möglich. Erst den Monatsabschluss öffnen. Oder: Zeitraum ab 2026-11-01 anlegen.",
+        "carte_texte_apres": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n450,00 €/MONAT · —\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME (FREI ODER AUS DER LISTE)\nVON\nFr., 23.10.2026\n📅\nBIS\nMi., 04.11.2026\n📅\nBETT (OPTIONAL)\n— kein bestimmtes Bett —\n▾\nAbbrechen\nEinquartieren"
+      }
+    ],
+    "carte_texte_final": "🏠 T15 SIM5 25.10 — Logement d'exercice\nAKTIV\n0/4 BELEGT\n450,00 €/MONAT · —\n📍 Musterweg 1, 10115 Berlin\n🏗 ( FSG ) Mannheim Bf\n🌍 12 km\n🛏 4 Plätze frei\n☎ T15-SIM5 · kontakt-1792923255155@josan-test.invalid\n✏️ Ändern\n+ einquartieren\n💶 Zahlung erfassen\n🌍 km berechnen\nSTATUS\nAktiv\n▾\n🗑 Löschen\nNAME (FREI ODER AUS DER LISTE)\nVON\nFr., 23.10.2026\n📅\nBIS\nMi., 04.11.2026\n📅\nBETT (OPTIONAL)\n— kein bestimmtes Bett —\n▾\nAbbrechen\nEinquartieren",
+    "ma_verif": [
+      {
+        "compte": "p-sim5-m01",
+        "nom": "Alice Muster",
+        "section_presente": false,
+        "logement_visible": false,
+        "bouton_probleme_present": false
+      },
+      {
+        "compte": "p-sim5-m02",
+        "nom": "Benoit Muster",
+        "section_presente": true,
+        "logement_visible": false,
+        "bouton_probleme_present": true
+      },
+      {
+        "compte": "p-sim5-m03",
+        "nom": "Cem Muster",
+        "section_presente": false,
+        "logement_visible": false,
+        "bouton_probleme_present": false
+      },
+      {
+        "compte": "p-sim5-m04",
+        "nom": "Daria Muster",
+        "section_presente": true,
+        "logement_visible": false,
+        "bouton_probleme_present": true
+      },
+      {
+        "compte": "p-sim5-m05",
+        "nom": "Elena Beispiel",
+        "section_presente": true,
+        "logement_visible": false,
+        "bouton_probleme_present": true
+      }
+    ]
+  }
+}

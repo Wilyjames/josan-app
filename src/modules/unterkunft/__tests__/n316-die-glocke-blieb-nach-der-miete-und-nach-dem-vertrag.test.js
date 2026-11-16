@@ -284,7 +284,9 @@ describe("n°316 · ÉCRAN — l'émetteur appelle enfin sa sortie", () => {
   });
 
   it("⑪ le parent dit `geladen` par l'ABOUTISSEMENT des requêtes, pas par « ne charge plus »", () => {
-    expect(PARENT).toMatch(/geladen=\{qU\.isSuccess && qV\.isSuccess && qZa\.isSuccess && qR\.isSuccess\}/);
+    // 11.11.2026 · MOD-1111 — épingle RESSERRÉE : le balayage n°318 (`kapSoll`) lit aussi les
+    // Zuordnungen ; la cinquième source (`qZ`) fait donc partie de l'aboutissement exigé.
+    expect(PARENT).toMatch(/geladen=\{qU\.isSuccess && qZ\.isSuccess && qV\.isSuccess && qZa\.isSuccess && qR\.isSuccess\}/);
     expect(PARENT).not.toMatch(/geladen=\{[^}]*isLoading/);
   });
 });

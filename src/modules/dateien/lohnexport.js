@@ -45,7 +45,7 @@ import { dateLabel } from "../../lib/dates.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { schalterAn } from "../../data/backendFlag.js";   // P11 : interrupteur lohn:export_gesamt_csv
 import { DATEIEN_BEREICH } from "./repository.js";
 // 05.09.2026 · BEFUND LNS-L03 — le dépôt range DEUX paies (décision 29), et
 // c'est le module de la pièce qui dit laquelle. La règle est celle de la
@@ -129,6 +129,22 @@ export function pruefsumme(text) {
 //  pensé à câbler. Un `art` hors des six se range donc sous SON propre nom, en
 //  capitales, plutôt que de ne rien laisser derrière lui.
 // ------------------------------------------------------------
+//  12.11.2026 · FIX-LOHNEXPORT-TYP — LA NEUVIÈME PORTE, « gesamt », TOMBAIT
+//  DANS CE REPLI. La décision 42 (01.10.2026, commit 5eb6cf7467) a ajouté au
+//  Lohn-Monat un troisième fichier, `exportSpur("gesamt", …)` : les lignes du
+//  CSV du mois plus la case « Abgerechnet », sorti par `ladeCsv` — un CSV.
+//  Personne ne l'avait câblé ici : il se rangeait sous « GESAMT », un type que
+//  la table ne connaît pas (`lohn_exporte_typ`, migration 20260912170000 :
+//  DATEV, CSV, PDF, Excel, Nachweis, Verlauf — les six de la décision 28). La
+//  reprise (`reprise_lohn_buero_aus_kv`, filtre `typ in (…)`) l'écartait donc
+//  SANS UN MOT. Il est désormais ce qu'il est : un CSV du Lohn-Monat. Son art
+//  `gesamt` (admise par `lohn_exporte_art_liste`, E9) le distingue du CSV
+//  simple dans la CLEF (`exportVariante` ci-dessous) : sortir le Gesamt
+//  n'archive pas le CSV du même mois, la décision 42 dit « aucun des deux
+//  n'est touché ».
+//  Le repli des portes inconnues reste — mais il ne se tait plus : voir
+//  `exportTypBekannt` et `hinterlegen`.
+// ------------------------------------------------------------
 export function exportTyp(art, modul) {
   const a = clean(art).toLowerCase();
   const m = clean(modul).toLowerCase();
@@ -136,9 +152,35 @@ export function exportTyp(art, modul) {
   if (m.startsWith("mitarbeiter-verlauf")) return "Verlauf";
   if (a === "datev") return "DATEV";
   if (a === "csv") return "CSV";
+  if (a === "gesamt" && gesamtCsvAn()) return "CSV";   // P11 : AUS = le repli d'avant (« GESAMT »)
   if (a === "excel") return "Excel";
   if (a === "pdf") return "PDF";
   return a ? a.toUpperCase() : "Datei";
+}
+
+/** Le type est-il l'un des six que la table `lohn_exporte` accepte
+ *  (`lohn_exporte_typ`) ? Un type hors liste se garde au dépôt local, mais
+ *  le serveur le refusera : il faut le DIRE, pas le laisser tomber. */
+export const exportTypBekannt = (typ) => EXPORT_TYPEN.includes(clean(typ));
+
+/** P11 (train 40) — interrupteur `read_from["lohn:export_gesamt_csv"]`, AUS par défaut.
+ *  AUS : exportTyp, la clef et le dépôt d'avant, mot pour mot. EIN : le Gesamt est
+ *  un CSV à sa propre clef, et un type hors liste se dit. Fiche : docs/schalter/lohn-export-gesamt-csv.md */
+export const LOHNEXPORT_GESAMT_SCHALTER = "lohn:export_gesamt_csv";
+function gesamtCsvAn() { try { return schalterAn(LOHNEXPORT_GESAMT_SCHALTER); } catch { return false; } }
+
+/** Les arts qui partagent le type d'une autre mais sont une AUTRE pièce. */
+export const EXPORT_VARIANTEN = ["gesamt"];
+
+/** La variante d'une pièce : son art si elle en est une, sinon "". Une pièce
+ *  d'avant le 12.11 rangée sous le type « GESAMT » est la même variante : sa
+ *  clef se recalcule à la relecture, et le Gesamt suivant la remplace bien. */
+export function exportVariante(e = {}) {
+  if (!gesamtCsvAn()) return "";   // P11 : AUS = pas de variante, la clef d'avant
+  const a = clean((e || {}).art).toLowerCase();
+  if (EXPORT_VARIANTEN.includes(a)) return a;
+  const t = clean((e || {}).typ).toLowerCase();
+  return EXPORT_VARIANTEN.includes(t) ? t : "";
 }
 
 /** LE MOIS de la pièce, lu dans le `ref` du n°378 : `monat` (Lohn-Monat),
@@ -204,7 +246,12 @@ export const exportKanalVon = (e) => clean((e || {}).kanal) || exportKanal(e || 
 
 export const exportSchluessel = (e = {}) => {
   const kanal = exportKanalVon(e);
-  return [clean(e.monat), clean(e.typ), clean(e.mitarbeiter)].join("|")
+  // FIX-LOHNEXPORT-TYP : le Gesamt est un CSV, mais pas LE CSV du mois. Sa
+  // variante entre dans la clef ; une clef sans variante reste celle d'hier.
+  const variante = exportVariante(e);
+  const typ = variante ? exportTyp(variante, e.modul) : clean(e.typ);
+  return [clean(e.monat), typ, clean(e.mitarbeiter)].join("|")
+    + (variante ? `|${variante}` : "")
     // EXPORT_KANAELE[0] est le chantier — le canal par défaut de la maison.
     + (kanal === EXPORT_KANAELE[0] ? "" : `|${kanal}`);
 };
@@ -231,7 +278,7 @@ export function lohnExportEintrag(art, ref, inhalt = null) {
     herkunft: LOHNEXPORT_HERKUNFT,
     pruefsumme: pruefsumme(hatInhalt ? inhalt : JSON.stringify(r)),
     summeQuelle: hatInhalt ? "inhalt" : "angabe",
-    schluessel: exportSchluessel({ monat, typ, mitarbeiter, kanal }),
+    schluessel: exportSchluessel({ monat, typ, mitarbeiter, kanal, art }),
   };
 }
 
@@ -311,7 +358,7 @@ export function glockenDateien(items, verlauf, monat, kanal = null) {
     const art = /^export[_ ](.+)$/.exec(clean(e && e.aktion));
     if (!art) continue;
     const r = (e && e.ref) || {};
-    const stueck = { monat: exportMonat(r), typ: exportTyp(art[1], r.modul),
+    const stueck = { monat: exportMonat(r), typ: exportTyp(art[1], r.modul), art: art[1],
       mitarbeiter: exportMann(r), modul: clean(r.modul) };
     if (stueck.monat !== m) continue;
     if (k != null && exportKanalVon(stueck) !== k) continue;
@@ -399,6 +446,15 @@ const _lohnExportRepositoryRoh = {
           details: { id: e.id, ersetztDurch: id, pruefsumme: e.pruefsumme } });
       } catch { /* idem */ }
     }
+    // FIX-LOHNEXPORT-TYP — UNE PORTE INCONNUE NE DISPARAÎT PAS, ET NE SE TAIT
+    // PLUS. La pièce reste au dépôt (c'est sa trace), mais le serveur ne la
+    // prendra pas (`lohn_exporte_typ`). Avant le 12.11, ce refus était muet.
+    if (gesamtCsvAn() && !exportTypBekannt(neu.typ)) {   // P11 : AUS = le retour d'avant
+      console.warn(`[dateien] Lohn-Export: Typ „${neu.typ}“ (art „${clean(neu.art)}“) ist nicht in `
+        + `lohn_exporte_typ (${EXPORT_TYPEN.join(", ")}) — die Ablage wird vom Server abgelehnt`, { id, schluessel });
+      return { eintrag: neu, ersetzt: abgeloest, anzahlErsetzt: vorher.length,
+        typAusserListe: true, fehler: "lohn_exporte_typ" };
+    }
     return { eintrag: neu, ersetzt: abgeloest, anzahlErsetzt: vorher.length };
   },
 };
@@ -428,5 +484,23 @@ export async function lohnExportAblegen(art, ref, { inhalt = null, akteur = "", 
       // les huit boutons d'export du module appellent. Omise, elle retombe sur
       // celle que la maison a postee, donc l'ecran n'a rien a changer.
       lohnExportEintrag(art, ref, inhalt), { akteur, drole, schreibRechte });
-  } catch { return null; }
+  } catch (e) {
+    // Le fichier est déjà parti : on ne lève pas. Mais un dépôt en panne se
+    // DIT (FIX-LOHNEXPORT-TYP : plus aucun écart sans message).
+    console.warn("[dateien] Lohn-Export: Ablage fehlgeschlagen", e);
+    return null;
+  }
+}
+
+/** CE QUE L'ÉCRAN DIT après le dépôt (`LohnBereich.jsx#exportSpur`), ou
+ *  `null`. Le refus d'un type hors liste passe AVANT le remplacement : c'est
+ *  lui qui dit que la pièce n'atteindra pas le serveur. `[texte, niveau]`. */
+export function lohnExportMeldung(r) {
+  if (!r) return null;
+  if (r.typAusserListe) {
+    const typ = clean(r.eintrag && r.eintrag.typ) || "?";
+    return [`${tt("Datei exportiert, aber nicht im Lohn-Archiv abgelegt: unbekannter Typ")} „${typ}“`, "err"];
+  }
+  if (r.ersetzt) return [ersetztText(r.ersetzt), "warn"];
+  return null;
 }

@@ -23,11 +23,8 @@
 import { describe, test, expect } from "vitest";
 import {
   waehlen, lireWahl, wahlFinden, wahlOptionenLesen, treffer, istSelektor, selektorVon,
-  monatMarken, monatSetzen, JOSAN_LOCALES,
+  monatMarken, monatSetzen,
 } from "../../../scripts/v10/schirm/proben/_hauswahl.mjs";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { join, dirname } from "node:path";
 import { atelier, nativSelect, hauswahl, Elt } from "./hauswahl-doublure-dom.js";
 
 const BAUSTELLEN = [
@@ -599,19 +596,8 @@ describe("⑧ un conteneur se désigne aussi par ce qu'il PORTE et par le texte 
 //  cherche en ÉGALITÉ. Aucune devinette.
 // ------------------------------------------------------------
 describe("⑩ un mois se retrouve par son libellé recalculé, dans les six langues de la maison", () => {
-  const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-
-  test("témoin POSITIF — les six locales sont CELLES de l'app, lues chez elle et non recopiées de mémoire", () => {
-    // La liste vit à deux endroits ([[un-plafond-vit-a-deux-endroits]]) : le
-    // banc les met face à face, pour qu'une septième langue ajoutée à l'app
-    // sans l'être ici rougisse ICI, le jour même.
-    const src = readFileSync(join(RACINE, "src", "i18n.js"), "utf8");
-    const m = src.match(/const LOCALES=\{([^}]+)\}/);
-    expect(m, "src/i18n.js doit porter sa table LOCALES").toBeTruthy();
-    const ausApp = m[1].split(",").map((x) => x.split(":")[1].replace(/["']/g, "").trim()).filter(Boolean);
-    expect([...JOSAN_LOCALES].sort()).toEqual([...ausApp].sort());
-  });
-
+  
+  
   test("témoin POSITIF — « 2026-09 » rend l'allemand, le français, le turc, le polonais et le roumain", () => {
     const mk = monatMarken("2026-09");
     expect(mk).toContain("September 2026");

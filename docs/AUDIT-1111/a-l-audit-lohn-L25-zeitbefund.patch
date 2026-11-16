@@ -1,0 +1,65 @@
+diff --git a/src/modules/zeitbefund/adapter.js b/src/modules/zeitbefund/adapter.js
+index bfa75d18b..82717feae 100644
+--- a/src/modules/zeitbefund/adapter.js
++++ b/src/modules/zeitbefund/adapter.js
+@@ -31,7 +31,7 @@
+ //  le constat vient du magasin qu'on lui passe, et de lui seul. Sans cela, la
+ //  pureté serait une façade et le banc mesurerait un décor.
+ // ============================================================
+-import { clean, namensSchluessel } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
++import { clean, namensSchluessel, gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
+ import { weekEinsaetze } from "../../lib/woche.js";
+ import { dwKey, dsKey } from "../durchfuehrung/logic.js";
+ import { wKey, sKey } from "../bestaetigung/logic.js";
+@@ -193,7 +193,7 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
+   //    `planNetto` (son `plan`) voyagent avec, pour que le miroir puisse
+   //    reposer la case SANS rien perdre : ce sont eux que `istEinsatz`
+   //    (lib/lohn.js l. 586) relit pour décider si la paie prend le réel.
+-  zb.ist = istBrancheVon(I[k]);
++  zb.ist = istGehoertZu(I[k], e) ? istBrancheVon(I[k]) : null;
+ 
+   // ⑤ LE CONSTAT — `state:durchfuehrung`, la seule des quatre clés qui ait
+   //    sa propre forme (`dwKey` → `schichten[dsKey]`).
+@@ -496,3 +496,11 @@ export function zeitbefundFinden(liste, { sid = "", tag = "", person = null } =
+   if (!id) return null;
+   return (liste || []).find((z) => z && z.id === id) || null;
+ }
++// audit-1111 L25 : le relevé suit la PERSONNE, pas la case. Un relevé qui porte un maId/name (saveIst les écrit)
++// n'est rendu qu'à cette personne ; un relevé sans nom (ancien) reste lu comme avant.
++export function istGehoertZu(roh, e) {
++  if (!roh || typeof roh !== "object" || !e) return true;
++  if (roh.maId != null && roh.maId !== "" && e.maId != null && e.maId !== "") return String(roh.maId) === String(e.maId);
++  if (clean(roh.name)) return gleicherName(roh.name, e.name);
++  return true;
++}
+diff --git a/src/modules/zeitbefund/leser.js b/src/modules/zeitbefund/leser.js
+index 2344a78ee..5e3ac00a3 100644
+--- a/src/modules/zeitbefund/leser.js
++++ b/src/modules/zeitbefund/leser.js
+@@ -47,7 +47,7 @@
+ import { isoDay, dayDate } from "../../lib/dates.js";
+ import { statusWirkung } from "../../lib/lohn.js";
+ import { NICHT_DURCHGEFUEHRT } from "../../lib/woche.js";
+-import { zeitbefundFuerEinsatz, istBrancheVon, antragFuerTag, eKey } from "./adapter.js";
++import { zeitbefundFuerEinsatz, istBrancheVon, antragFuerTag, eKey, istGehoertZu } from "./adapter.js";
+ import { istMitAbrechnung } from "./abrechnung.js";
+ 
+ /** Les cinq magasins que la carte sait lire. Nommés ici une fois, pour que
+@@ -90,7 +90,7 @@ const schluesselVon = (e) => (e && e.id)
+  *  ferait rendre le premier à la place du second, en silence. La journée ne
+  *  varie pas pour une même case, mais elle entre aussi : une clé de cache qui
+  *  ignore une partie de l'identité finit toujours par mentir. */
+-const cacheSchluessel = (e) => `${schluesselVon(e)}|${(e && e.sid) || ""}|${tagIsoVon(e)}`;
++const cacheSchluessel = (e) => `${schluesselVon(e)}|${(e && e.sid) || ""}|${tagIsoVon(e)}|${(e && e.maId) || ""}|${(e && e.name) || ""}`;   // audit-1111 L25 : la personne fait partie de la clé
+ 
+ /**
+  *  LA CARTE.
+@@ -155,7 +155,7 @@ export function befundKarte({ anwesen = null, ist = null, durchfuehrung = null,
+     const zb = fuerEinsatz(e);
+     if (zb) return istMitAbrechnung(zb.ist, zb.abrechnung);
+     const k = schluesselVon(e);
+-    return k && ist && typeof ist === "object" ? istBrancheVon(ist[k]) : null;
++    return k && ist && typeof ist === "object" && istGehoertZu(ist[k], e) ? istBrancheVon(ist[k]) : null;   // audit-1111 L25
+   }
+ 
+   /** La présence — toujours un objet pour un Einsatz connu, `offen` au pire.

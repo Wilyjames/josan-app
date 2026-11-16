@@ -32,7 +32,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 
 // Un permis largement valable : sans lui, la moitie des portes du module
-// refuse avant meme d'ecrire (decision Wilfrid 07.08, JOSAN-P1-033).
+// refuse avant meme d'ecrire (decision Proprietaire 07.08, JOSAN-P1-033).
 const SCHEIN = { nummer: "P-BANK-FS-1", klasse: "B", gueltigBis: "2030-12-31" };
 
 const ETAT = () => ({
@@ -56,7 +56,7 @@ const ETAT = () => ({
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, ETAT());
 });
 
@@ -105,21 +105,21 @@ describe("SPUR · fuhrpark — la fiche du vehicule et ses reglages", () => {
 
   it("③ fuehrerscheinSetzen : le verrou du module se trace, avec la date d'avant et celle d'apres", async () => {
     await fuhrparkRepository.fuehrerscheinSetzen("M1",
-      { nummer: "P-BANK-FS-1", klasse: "B", gueltigBis: "2032-05-05", geprueftVon: "Wilfrid" });
+      { nummer: "P-BANK-FS-1", klasse: "B", gueltigBis: "2032-05-05", geprueftVon: "Proprietaire" });
     const e = await spur("fuehrerschein_gesetzt");
     form(e, "fuehrerschein_gesetzt", "M1");
     // Repousser `gueltigBis` rouvre TROIS portes (Zuordnung immediate,
     // Zuordnung par periode, remise des cles) : c'est une decision.
     expect(e.vorher, "la validite d'avant manque").toBe("2030-12-31");
     expect(e.nachher).toBe("2032-05-05");
-    expect(e.details.geprueftVon, "qui a controle le papier").toBe("Wilfrid");
+    expect(e.details.geprueftVon, "qui a controle le papier").toBe("Proprietaire");
   });
 });
 
 describe("SPUR · fuhrpark — qui roule, du quand au quand (§126)", () => {
   it("④ zuordnungPeriodeSpeichern : la periode ecrit son conducteur, ses bornes et son motif", async () => {
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: "F1", mitarbeiterId: "M1",
-      mitarbeiterName: "P-Bank-Dorian", von: "2026-09-01", bis: null, akteur: "Wilfrid" });
+      mitarbeiterName: "P-Bank-Dorian", von: "2026-09-01", bis: null, akteur: "Proprietaire" });
     const e = await spur("zuordnung_periode_gespeichert");
     form(e, "zuordnung_periode_gespeichert", "F1");
     expect(e.nachher, "le nouveau conducteur manque").toBe("M1");
@@ -162,7 +162,7 @@ describe("SPUR · fuhrpark — l'argent (Q7 : le montant part avec la decision)"
       datum: "2026-08-14", beschreibung: "P-Bank-Unfall A9", kosten: 1200 });
     const a = await spur("fahrzeug_ereignis_angelegt");
     form(a, "fahrzeug_ereignis_angelegt", ev.id);
-    expect(a.details.kosten, "Q7 : le montant, en euro()").toBe("1200,00 €");
+    expect(a.details.kosten, "Q7 : le montant, en euro()").toBe("1.200,00 €");
     expect(a.nachher).toContain("unfall");
 
     await fuhrparkRepository.ereignisSpeichern({ id: ev.id, fahrzeugId: "F1", typ: "unfall",
@@ -170,8 +170,8 @@ describe("SPUR · fuhrpark — l'argent (Q7 : le montant part avec la decision)"
     const chg = await spur("fahrzeug_ereignis_geaendert");
     form(chg, "fahrzeug_ereignis_geaendert", ev.id);
     // Reviser un cout apres coup sans laisser l'ancien, c'est le faire disparaitre.
-    expect(chg.vorher, "le montant d'avant manque").toContain("1200,00 €");
-    expect(chg.nachher).toContain("2400,00 €");
+    expect(chg.vorher, "le montant d'avant manque").toContain("1.200,00 €");
+    expect(chg.nachher).toContain("2.400,00 €");
   });
 
   it("⑦ kfzKostenSpeichern : la SAISIE d'une position se lit, comme sa suppression (A10)", async () => {
@@ -200,7 +200,7 @@ describe("SPUR · fuhrpark — l'argent (Q7 : le montant part avec la decision)"
 describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes", () => {
   it("⑨ fahrzeugDokumentAnlegen : le DEPOT d'une piece se lit, avec l'id du fichier", async () => {
     const d = await fuhrparkRepository.fahrzeugDokumentAnlegen({ fahrzeugId: "F1", art: "tuev",
-      titel: "P-Bank-TUEV-Bericht", dateiId: "f-77", dateiName: "tuev.pdf", wer: "Wilfrid" });
+      titel: "P-Bank-TUEV-Bericht", dateiId: "f-77", dateiName: "tuev.pdf", wer: "Proprietaire" });
     const e = await spur("fahrzeug_dokument_angelegt");
     form(e, "fahrzeug_dokument_angelegt", d.id);
     expect(e.nachher).toBe("P-Bank-TUEV-Bericht");
@@ -271,7 +271,7 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
     form(e, "panne_status_gesetzt", p.id);
     expect(e.vorher, "l'etape d'ou l'on vient").toContain("gemeldet");
     expect(e.nachher).toContain("geschaetzt");
-    expect(e.details.kosten, "Q7 : l'estimation qui partira a la direction").toBe("1850,00 €");
+    expect(e.details.kosten, "Q7 : l'estimation qui partira a la direction").toBe("1.850,00 €");
     // Une panne SANS chiffrage n'est pas une panne a zero euro (n°34) :
     // le journal ne doit pas inventer « 0,00 € » la ou rien n'etait saisi.
     expect(e.details.kostenVorher, "un cout absent reste absent").toBeNull();
@@ -287,3 +287,8 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
         `${aktion} ecrite deux fois`).toBe(1);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

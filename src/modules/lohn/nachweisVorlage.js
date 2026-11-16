@@ -29,8 +29,8 @@
 //      porte une ligne PAR version (taux · heures · €). Le damier, lui,
 //      ne gagne aucune case.
 // ============================================================
-import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
-import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js"; import { schalterAn as nvSchalterAn } from "../../data/backendFlag.js"; export const NACHWEIS_PDF_AZK_FOLGEMONAT_SCHALTER = "lohn:nachweis_pdf_azk_folgemonat";   /* L16 (M1.ba-03) : interrupteur AUS — le PDF porte les lignes AZK « Folgemonat » de l écran (NachweisTab.jsx:448) : ses lignes refont le Gesamt */
+import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; import { zuschlagSatzLabel } from "./nachweis.js"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
  *  « Lohnkosten-VMA » quand elle est VERSÉE — le nom du gabarit, inchangé ;
@@ -38,7 +38,7 @@ import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./component
  *  ne la compte pas. UNE fonction pour le PDF et pour l'écran : deux
  *  formulations divergeraient au premier correctif. */
 export const vmaLabel = (lk) => (lk && lk.vmaHinweis
-  ? tt("VMA (Hinweis — nicht ausgezahlt)") : tt("Lohnkosten-VMA"));
+  ? tt("VMA (Hinweis — nicht ausgezahlt)") : tt("Lohnkosten-VMA")); export const mindestLabel = (lk) => tt("Mindestvergütung 8 h (Aufstockung)") + (lk && lk.mindestTage ? ` · ${lk.mindestTage} ${lk.mindestTage === 1 ? tt("Tag") : tt("Tage")}` : "");   // R3.3 : la ligne du plancher, même mot à l écran et au PDF
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -125,7 +125,7 @@ export function nachweisVorlageDaten(n) {
   // ---------- 2. Le damier ----------
   const damier = [
     ...FUNKTIONS_KATALOG.map((f) => ({ label: f.code, wert: R2(n.zaehler.funktionen[f.code]) })),
-    // 03.09.2026 — WILFRID TRANCHE (Q10) : LE GABARIT IMPRIMÉ PORTE AUSSI
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q10) : LE GABARIT IMPRIMÉ PORTE AUSSI
     // LA CASE « (offen) ».
     //  Mesure du 02.09, une Schicht 06:45–15:20, 485 min nettes, SANS code de
     //  fonction : le tableau journalier imprimait « Gesamt 8,08 » et le damier,
@@ -137,10 +137,10 @@ export function nachweisVorlageDaten(n) {
     //  docs/VORLAGE-NACHWEIS.md §2 (« le damier est la somme des lignes »)
     //  redevient LISIBLE sur le document lui-même, pas seulement dans le code.
     //  Elle ne s'ouvre QUE si elle porte des heures : aucune fonction inventée,
-    //  aucun UP inventé, et le gabarit de Wilfrid reste intact dans le cas
+    //  aucun UP inventé, et le gabarit de Proprietaire reste intact dans le cas
     //  normal (13 codes · Krank/Urlaub/Feiertag/UP · Büro · bloc AZK).
     //  Ni couleur ni Zusatz : le template officiel n'en donne aucune à cette
-    //  case, et lui en peindre une serait décider à la place de Wilfrid.
+    //  case, et lui en peindre une serait décider à la place de Proprietaire.
     ...(R2(n.zaehler.ohneFunktion) > 0
       ? [{ label: "(offen)", wert: R2(n.zaehler.ohneFunktion) }] : []),
     { label: "Krank", wert: R2(n.zaehler.kategorien.krank), farbe: VORLAGE_FARBEN.krank },
@@ -171,24 +171,24 @@ export function nachweisVorlageDaten(n) {
 
   // ---------- 4. Le panneau Lohnkosten ----------
   const lz = [];
+  const gv = n.lohnkosten.grundlohn.versionen || []; if (gv.length > 1) for (const v of gv) lz.push({ label: "Grundlohn", total: v.stunden, menge: v.satz, summe: v.summe, farbe: VORLAGE_FARBEN.grundlohn }); else   // m11 (07.11) : deux taux → deux lignes (esprit décision 39)
   lz.push({ label: "Grundlohn", total: n.lohnkosten.grundlohn.stunden,
-    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe,
-    farbe: VORLAGE_FARBEN.grundlohn });
+    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe, farbe: VORLAGE_FARBEN.grundlohn });
   for (const f of FUNKTIONS_KATALOG) {
     const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };
-    lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.zusatz, summe: x.summe });
+    lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.fest ? x.fest.satz : x.zusatz, summe: x.summe });   // P052-4 : une fonction au taux explicite imprime SON taux (interrupteur AUS : `fest` absent)
   }
   for (const id of ["up", "krank", "urlaub", "feiertag", "buero"]) {
     const z = zk(id);
     const x = n.lohnkosten.kategorien[id] || { stunden: 0, satz: 0, summe: 0, bezahlt: false };
-    lz.push({ label: z.name === "Unproduktiv (Schulung)" ? "Unproduktiv" : z.name,
-      total: x.stunden, menge: x.bezahlt ? x.satz : 0, summe: x.summe, farbe: VORLAGE_FARBEN[id] });
+    lz.push({ label: z.name === "Unproduktiv (Schulung)" ? "Unproduktiv" : z.name, imGrundlohn: !!(x.bezahlt && x.summe) && !n.lohnkosten.eigeneZeilen,   // 28.10.2026 · ÉCRAN G1 : l'euro d'une catégorie PAYÉE est déjà dans Grundlohn (nachweis.js : grundStunden = Einsatz + kategorieBezahlt) — l'imprimer deux fois faisait 1740,36 € de lignes contre 1385,16 € de Gesamt
+      total: x.stunden, menge: x.bezahlt ? x.satz : 0, summe: x.bezahlt && x.summe && !n.lohnkosten.eigeneZeilen ? null : x.summe, farbe: VORLAGE_FARBEN[id] });   // P1 P22 (AN) : la ligne imprime SON euro
   }
-  // AZK Auf/Ab : des compteurs — jamais des lignes de paie (Summe vide).
-  lz.push({ label: "AZK Auf", total: R2(n.azk.aufbau), menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
-  lz.push({ label: "AZK Ab", total: R2(n.azk.abbau), menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
+  const azkSatz = n.azk.grundlohn > 0 ? n.azk.grundlohn : null;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber) : la ligne porte le Grundlohn (Menge) et l'ÉVALUATION en euro (`bewertung`, imprimée entre parenthèses) — la Summe reste vide : ce n'est toujours pas une ligne de paie · AZK Auf/Ab : des compteurs — jamais des lignes de paie (Summe vide).
+  const azkAus = n.azk.auszahlung || null; lz.push({ label: "AZK Auf", total: R2(n.azk.aufbau), menge: azkSatz, summe: null, bewertung: azkSatz != null ? n.azk.aufbauEuro : null, farbe: VORLAGE_FARBEN.azk });   // 31.10.2026 · B-13 (K1E-17) : ab dem Stichtag und nur wenn der Lohn-Manager den Abbau bezahlen lässt, trägt „AZK Ab“ die BEZAHLTEN Stunden × Grundlohn als Summe (in Gesamt), sonst bleibt es Bewertung ; „AZK Auf“ bleibt immer Bewertung (die Stunden sind im Einsatzlohn)
+  lz.push({ label: "AZK Ab", total: R2(n.azk.abbau), menge: azkSatz, summe: azkAus && azkAus.abbauStunden ? azkAus.abbauEuro : null, bewertung: azkSatz != null && !(azkAus && azkAus.abbauStunden && !azkAus.abbauUnbezahlt) ? n.azk.abbauEuro : null, farbe: VORLAGE_FARBEN.azk });{ const fa = n.lohnkosten && n.lohnkosten.azkAuszahlung; if (fa && fa.art === "folgemonat" && (() => { try { return nvSchalterAn(NACHWEIS_PDF_AZK_FOLGEMONAT_SCHALTER) === true; } catch { return false; } })()) {   /* L16 (AN) : les deux lignes d'argent de l'écran */ if (+fa.aufbauStunden > 0) lz.push({ label: "AZK Aufbau (einbehalten, Folgemonat)", total: R2(fa.aufbauStunden), menge: fa.grundlohn > 0 ? fa.grundlohn : null, summe: -(+fa.aufbauEuro || 0), farbe: VORLAGE_FARBEN.azk }); if (+fa.vormonatStunden > 0) lz.push({ label: "AZK Aufbau Vormonat (ausgezahlt)", total: R2(fa.vormonatStunden), menge: fa.grundlohn > 0 ? fa.grundlohn : null, summe: +fa.vormonatEuro || 0, farbe: VORLAGE_FARBEN.azk }); } }
   // ============================================================
-  //  06.09.2026 — DÉCISION 39 DE WILFRID : UN MOIS À CHEVAL SUR DEUX VERSIONS
+  //  06.09.2026 — DÉCISION 39 DE PROPRIETAIRE : UN MOIS À CHEVAL SUR DEUX VERSIONS
   //  D'UNE RÈGLE DE ZUSCHLAG IMPRIME LES DEUX.
   //  « Les deux lignes s'impriment (125 % · heures · € et 200 % · heures · €),
   //    une ligne de Lohnart par majoration au DATEV. Le papier dit ce que la
@@ -226,16 +226,16 @@ export function nachweisVorlageDaten(n) {
   //  UN MOIS SANS RELAIS NE BOUGE PAS D'UN POUCE : une seule version (ou
   //  aucune heure majorée) rend exactement la ligne d'hier, au même rang.
   // ============================================================
-  for (const k of ["uez", "nz", "sz", "fz"]) {
+  for (const k of ["uez", "nz", "sz", "fz", ...(n.lohnkosten.zuschlaege.sonst ? ["sonst"] : [])]) {   // L-M3 : « SONST » = les règles sans colonne, comptées au total
     const x = n.lohnkosten.zuschlaege[k];
     const kurz = k === "uez" ? "ÜZ" : k.toUpperCase();
     const versionen = x.versionen || [];
     if (versionen.length > 1) {
       for (const v of versionen)
-        lz.push({ label: `${kurz} - ${v.prozent}%`, total: v.stunden, menge: null, summe: v.summe });
+        lz.push({ label: `${kurz} - ${zuschlagSatzLabel(v)}`, total: v.stunden, menge: null, summe: v.summe });
       continue;
     }
-    lz.push({ label: `${kurz} - ${x.prozent}%`, total: x.stunden, menge: null, summe: x.summe });
+    lz.push({ label: `${kurz} - ${zuschlagSatzLabel(x)}`, total: x.stunden, menge: null, summe: x.summe });
   }
   const lohnkosten = {
     spalten: ["Funktion", "Total", "Menge", "Summe"],
@@ -252,7 +252,7 @@ export function nachweisVorlageDaten(n) {
     vmaSatz: n.lohnkosten.vmaSatz || 0,
     vmaAusgezahlt: n.lohnkosten.vmaAusgezahlt || 0,
     vmaLohnart: n.lohnkosten.vmaLohnart || null,
-    gesamt: n.lohnkosten.gesamt,
+    gesamt: n.lohnkosten.gesamt, ...(n.lohnkosten.mindest ? { mindest: n.lohnkosten.mindest, mindestTage: n.lohnkosten.mindestTage || 0, mindestMin: n.lohnkosten.mindestMin || 0 } : {}),   // R3.3 : le plancher de 8 h, compté dans gesamt, a sa ligne (nachweisPdf.js)
   };
 
   // ---------- L'AZK complet (Bloc 12 : Soll/Ist/Überschreitung inclus) ----------
@@ -262,5 +262,5 @@ export function nachweisVorlageDaten(n) {
     neu: n.azk.neu, unterdeckung: !!n.azk.unterdeckung };
 
   return { kopf, damier, tabelle: { spalten, zeilen, gesamt }, lohnkosten, azk,
-    kontrollen: n.kontrollen, istzeitFehlt: tageOhneIstzeit(n) }; // T5 #13 : les journees payees sur le PLAN faute d'Istzeit — le feuillet remis le dit, comme l'ecran (doctrine Wilfrid 23.10 : « avec l'avertissement "Istzeit manquante" sur le Stundenzettel »)
+    kontrollen: n.kontrollen, istzeitFehlt: tageOhneIstzeit(n) }; // T5 #13 : les journees payees sur le PLAN faute d'Istzeit — le feuillet remis le dit, comme l'ecran (doctrine Proprietaire 23.10 : « avec l'avertissement "Istzeit manquante" sur le Stundenzettel »)
 }

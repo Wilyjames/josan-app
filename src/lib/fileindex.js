@@ -25,7 +25,8 @@
 //     pas d'API de listage — c'est precisement la raison d'etre de l'index
 //     (audit 23.07). D'ou deux portes distinctes, et aucune illusion.
 // ============================================================
-import { sGet } from "./storage.js";
+import { leseFehlerFuer } from "./leseFehler.js";   // l-revue-b (11.11.2026) : la lecture tombée, notée par sGet
+import { sGet, sKopf, sDateiMeta, istTeamModus, DEMO } from "./storage.js";   // r363.8 TEMPO-ARCH : sDateiMeta = Köpfe ohne Octets (Ende der Datei)
 
 export const FILEINDEX_KEY = "state:fileindex";
 export const DATEI_PRAEFIX = "file:";
@@ -74,15 +75,48 @@ export function fileindexAbgleich(index = [], vorhandeneIds = []) {
  * binaire ? Lit l'index, relit chaque `file:<id>`. Ne dit RIEN du sens
  * inverse (voir l'en-tete) — et ne l'invente pas.
  */
+// l-revue-b (11.11.2026) — UNE LECTURE TOMBÉE N'EST NI UNE LIGNE MORTE NI UN
+// INDEX VIDE. `sGet` rend son repli sans lever (hors ligne, 503, timeout) : la
+// vérification affichait alors « Zeile ohne Datei » pour un fichier bien là, ou
+// « 0 Dateien, Index stimmt » pour un index qu'elle n'avait pas lu. Les binaires
+// se lisent par 6 (60 lectures d'un coup font tomber des lectures : la
+// vérification fabriquait ses propres lignes mortes).
+const PRUEF_PARALLEL = 6;
+const indexUngeprueft = () => ({ ...fileindexAbgleich([], []), dateien: null, stimmt: null, ungeprueft: true, geprueft: 0, nichtLesbar: [],
+  text: "Dateien nicht geprüft — Dateiindex gerade nicht lesbar" });
+async function dateienNachlesen(ids) {
+  const vorhanden = [], nichtLesbar = [];
+  let i = 0;
+  const einer = async () => {
+    while (i < ids.length) {
+      const id = ids[i++];
+      // S-INDEX-14 : le REÇU (quelques octets : « une valeur non nulle est là »)
+      // au lieu du binaire entier ; sans reçu (démo, poste seul, hôte ancien,
+      // lecture tombée), la relecture d'avant.
+      const kopf = await sKopf(DATEI_PRAEFIX + id);
+      if (kopf) { if (kopf.da) vorhanden.push(id); continue; }
+      const f = await sGet(DATEI_PRAEFIX + id, null);
+      if (f && f.data) vorhanden.push(id);
+      else if (leseFehlerFuer(DATEI_PRAEFIX + id)) nichtLesbar.push(id);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(PRUEF_PARALLEL, ids.length) }, einer));
+  return { vorhanden, nichtLesbar };
+}
+/** L'Abgleich, les illisibles mis À PART : ni « fehlt », ni « stimmt ». */
+function abgleichMitUnlesbaren(index, vorhanden, nichtLesbar) {
+  const a = fileindexAbgleich(index, [...vorhanden, ...nichtLesbar]);
+  if (!nichtLesbar.length) return { ...a, nichtLesbar: [] };
+  const rest = a.stimmt ? "" : a.text;
+  return { ...a, dateien: a.dateien - new Set(nichtLesbar).size, nichtLesbar: [...new Set(nichtLesbar)], stimmt: a.stimmt ? null : false,
+    text: [rest, `${new Set(nichtLesbar).size} Datei(en) nicht lesbar — erneut prüfen`].filter(Boolean).join(", ") };
+}
 export async function fileindexZeilenPruefen() {
   const index = await sGet(FILEINDEX_KEY, []);
+  if (leseFehlerFuer(FILEINDEX_KEY)) return indexUngeprueft();
   const ids = fileindexIds(index);
-  const paare = await Promise.all(ids.map(async (id) => {
-    const f = await sGet(DATEI_PRAEFIX + id, null);
-    return [id, !!(f && f.data)];
-  }));
-  const vorhanden = paare.filter(([, ok]) => ok).map(([id]) => id);
-  return { ...fileindexAbgleich(index, vorhanden), geprueft: ids.length };
+  const { vorhanden, nichtLesbar } = await dateienNachlesen([...new Set(ids)]);
+  return { ...abgleichMitUnlesbaren(index, vorhanden, nichtLesbar), geprueft: ids.length };
 }
 
 /**
@@ -99,4 +133,50 @@ export function verwaisteDateien(index = [], gelesene = []) {
   const verwaist = alle.filter((id) => !beansprucht.has(id));
   return { alle: alle.length, beansprucht: beansprucht.size, verwaist,
     text: verwaist.length ? `${verwaist.length} verwaiste Datei(en)` : "keine verwaisten Dateien" };
+}
+
+// ============================================================
+//  r363.8 · TEMPO-ARCH (Deploy-Messung r363.7.1, 01.11.2026) — DIE DIAGNOSE
+//  PRÜFT DIE DATEIEN ÜBER IHRE KÖPFE, NICHT ÜBER IHRE OCTETS.
+//
+//  GEMESSEN (Prod, master, warm) : Diagnose öffnen = 14,9 MB in 79 Requests,
+//  `file:*`-Blobs bis 2,2 MB. Leser : `fileindexZeilenPruefen` (Datei-
+//  Integrität, SystemLupe), das JEDE Datei ganz liest, nur um `data` zu sehen.
+//
+//  `fileindexKoepfePruefen` stellt dieselbe Frage über `sDateiMeta`
+//  (RPC app_state_datei_meta, SECURITY INVOKER : dieselbe RLS wie ein GET) :
+//  `groesse > 0` ⇔ `data` nicht leer — dasselbe Urteil wie `!!f.data`. Eine
+//  Datei, die der Server nicht nennt (fehlt, verborgen, wartet in der
+//  Schlange), liest der alte Weg einzeln — eine fehlende Datei kostet keine
+//  Octets. Kann der Server keine Köpfe geben (Tür fehlt, Fehler), wird
+//  NICHTS geladen : das Ergebnis sagt `ungeprueft` (kein « stimmt », keine
+//  « tote Zeile »), und die volle Prüfung (`fileindexZeilenPruefen`, lädt
+//  Inhalte) bleibt ein Klick. Demo und Einzelplatz : der Speicher ist im
+//  Gerät — der alte Weg, unverändert.
+// ============================================================
+export const KOEPFE_GRUPPE = 200;   // die RPC nimmt höchstens 200 Schlüssel
+export async function fileindexKoepfePruefen() {
+  if (DEMO || !istTeamModus()) return { ...(await fileindexZeilenPruefen()), quelle: "inhalte" };
+  const index = await sGet(FILEINDEX_KEY, []);
+  if (leseFehlerFuer(FILEINDEX_KEY)) return { ...indexUngeprueft(), quelle: "koepfe" };
+  const eindeutig = [...new Set(fileindexIds(index))];
+  const vorhanden = [], einzeln = [];
+  let bytes = 0;
+  for (let i = 0; i < eindeutig.length; i += KOEPFE_GRUPPE) {
+    const teil = eindeutig.slice(i, i + KOEPFE_GRUPPE);
+    const meta = await sDateiMeta(teil.map((id) => DATEI_PRAEFIX + id));
+    if (meta == null) {
+      const a = fileindexAbgleich(index, eindeutig);
+      return { ...a, dateien: null, stimmt: null, ungeprueft: true, geprueft: 0, quelle: "koepfe",
+        text: "Dateien nicht geprüft — Kopf-Lesung nicht verfügbar" };
+    }
+    for (const id of teil) {
+      const m = meta[DATEI_PRAEFIX + id];
+      if (!m) einzeln.push(id);
+      else if (m.groesse != null && m.groesse > 0) { vorhanden.push(id); bytes += m.groesse; }
+    }
+  }
+  const nach = await dateienNachlesen(einzeln);
+  for (const id of nach.vorhanden) vorhanden.push(id);
+  return { ...abgleichMitUnlesbaren(index, vorhanden, nach.nichtLesbar), geprueft: fileindexIds(index).length, quelle: "koepfe", bytes };
 }

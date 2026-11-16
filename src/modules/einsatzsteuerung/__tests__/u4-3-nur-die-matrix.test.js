@@ -223,7 +223,7 @@ describe("U4.3 — la garde structurelle : zéro réseau dans le module", () => 
   const OHNE_NETZ = ["naehe", "NAEHE_BONUS", "plzVon", "ortVon"];
 
   it("F14 · de lib/geo.js, le module n'importe que ce qui ne touche pas le réseau", () => {
-    const zeilen = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*lib\/geo\.js["']/g)];
+    const zeilen = [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*lib\/geo(?:Naehe)?\.js["']/g)];   // T40 B : geoNaehe.js = la proximité seule
     const namen = zeilen.flatMap((m) => m[1].split(",").map((s) => s.trim()).filter(Boolean));
     expect(namen.length).toBeGreaterThan(0);      // sinon l'assertion ne garde rien
     for (const n of namen) expect(OHNE_NETZ).toContain(n);

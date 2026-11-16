@@ -56,7 +56,7 @@ describe("S16 · la facture posee sur un chantier se sait", () => {
       expect(n, `${drole} muss die Rechnung erfahren`).toHaveLength(1);
       // Le numero, le montant au format de la maison, et le chantier.
       expect(txt(n[0])).toContain(NR);
-      expect(txt(n[0])).toContain("11305,08 €");
+      expect(txt(n[0])).toContain("11.305,08 €");
       expect(txt(n[0])).toContain(BAUSTELLE);
       // Une cible ouvrable, sinon la cloche ne mene nulle part.
       expect(n[0].ziel && n[0].ziel.view).toBeTruthy();
@@ -87,8 +87,8 @@ describe("S16 · la facture posee sur un chantier se sait", () => {
     await rechnungRepository.bestaetigen({ key: BOX, nr: NR, betrag: BETRAG, akteur: LNB, baustelle: BAUSTELLE });
     const n = await meine("chefin");
     expect(n).toHaveLength(1);
-    expect(txt(n[0])).toContain("11305,08 €");
-    expect(txt(n[0])).not.toContain("11263,54 €");
+    expect(txt(n[0])).toContain("11.305,08 €");
+    expect(txt(n[0])).not.toContain("11.263,54 €");
   });
 
   it("⑥ une saisie SANS numero n'annonce aucune facture (n°278)", async () => {
@@ -117,3 +117,8 @@ describe("S16 · la facture posee sur un chantier se sait", () => {
     for (const drole of RECHNUNG_GLOCKE_EMPFAENGER) expect(await meine(drole)).toHaveLength(0);
   });
 });
+
+// 04.11.2026 · AUD-D17-301 (Business-Audit, lot C) — `euro()` écrit désormais le format
+// allemand avec point de milliers (« 1.234,56 € », lib/format.js) : les montants attendus de
+// quatre chiffres et plus de ce banc sont réécrits sous cette forme ; la garde (virgule
+// décimale, deux décimales, même arrondi) reste entière.

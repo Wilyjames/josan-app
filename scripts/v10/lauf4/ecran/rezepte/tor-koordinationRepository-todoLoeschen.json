@@ -1,0 +1,24 @@
+{
+  "familie": "tor-koordinationRepository-todoLoeschen",
+  "schirm": "todosall",
+  "braucht": [
+    "titel",
+    "grund"
+  ],
+  "toren": [
+    "koordinationRepository.todoLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": ".taa-zeile:has(.taa-t:has-text(\"${eingabe.titel}\")) [data-anker=\"teamleiter-aufgabe-loeschen\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Vue todosall (Alle Aufgaben, App.jsx:3444 et :6075) › AlleAufgaben › AufgabeZeile. Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. La corbeille : src/modules/koordination/components/TeamleiterBereich.jsx:900, <button data-anker=\"teamleiter-aufgabe-loeschen\"> → aufgabeLoeschenMitFrage(t, (grund) => ko.todoLoeschen(t.id, grund)) ; la boîte (src/modules/todo/components/TodoEcke.jsx:445-463) porte un champ de motif OBLIGATOIRE (eingabe: { pflicht: true }) et AUCUN mot à recopier, d’où le fuelle .frage-box .frage-voll AVANT le bestaetige (règle 4 de REPARTITION-DES-TROIS.md). Le geste ohne-grund (grund vide) est refusé par la boîte elle-même, comme la porte (repository.js:853). LA LIGNE SE DÉSIGNE PAR SON TITRE, PAS PAR SON ID : la ligne AufgabeZeile (src/modules/koordination/components/TeamleiterBereich.jsx:757, <div data-anker=\"chefin-aufgabe-pruefen\" className=\"taa-zeile kf-item …\">) ne porte aucune clef d’id, et l’id du geste est de la prose (« <id de la tâche « … » (…)> »), née par todoSpeichern, jamais écrivable d’avance — la forme de 732e86269 (berichtAlsGelesen). Le titre est rendu en src/modules/koordination/components/TeamleiterBereich.jsx:761 (<b className=\"taa-t\">{q.ic} {t.titel}</b>). BRAUCHT titel : tant que la table FAKTEN (kontrollen.mjs, lot K4) ne donne pas eingabe.titel à ces gestes, ils sont REFUSÉS, cause rezept, clef titel nommée — cause (ii), à K4. Réserve : un titre n’est unique que si le Drehbuch n’en pose pas deux pareils le même jour (has-text est une inclusion) ; si deux lignes répondent, Playwright refuse le clic au lieu d’en choisir une."
+}

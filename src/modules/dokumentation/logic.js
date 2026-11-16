@@ -1,11 +1,11 @@
-// Wortlaut n°200 : le n°189 est relu sur décision de Wilfrid, et le livre
+// Wortlaut n°200 : le n°189 est relu sur décision de Proprietaire, et le livre
 // porte TOUTE l'activité de la période, matériel compris — la personne
 // effective se lit sur « Abgerechnet als » avec repli sur « Gemeldet als »,
 // au lieu d'écarter en silence tout ce que la colonne ne nomme pas.
 // ============================================================
 //  DOKUMENTATION — l'assemblage, pur (aucune I/O, aucun React).
 //
-//  ORDRE DE WILFRID (11.09.2026) — Wortlaut n°189, mot pour mot :
+//  ORDRE DE PROPRIETAIRE (11.09.2026) — Wortlaut n°189, mot pour mot :
 //  « Chaque Abteilung doit pouvoir télécharger une documentation de tout ce
 //    qui se fait dans son Abteilung, télécharger la documentation par jour,
 //    par mois ou par an. La documentation de chaque Abteilung doit pouvoir
@@ -38,10 +38,11 @@
 //  vaut ici plus qu'ailleurs : un document qui rend « — » partout a l'air
 //  complet, et il est vide.
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, dateiSicher } from "../../lib/format.js";
 import { isoDay, isoWeek, monthLabel, revDate, berlinTag, BERLIN_TZ } from "../../lib/dates.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { DROLE_LABEL, istProfil, schreibRollen } from "../../lib/roles.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 /** Le domaine de droits de ce module dans `SCHREIB_BEREICHE` (lib/roles.js). */
 export const DOKU_BEREICH = "dokumentation";
@@ -78,7 +79,7 @@ export const berlinTagVon = (wert) => berlinTag(wert) || "";
 //  LES PÉRIODES — « par jour, par mois ou par an ».
 // ------------------------------------------------------------
 // 12.09.2026 — DÉCISION 7 (concept KONZEPT-DOKUMENTATION-2026-09-12 §8, sur
-// recommandation suivie par Wilfrid) : la WOCHE entre le jour et le mois. Le
+// recommandation suivie par Proprietaire) : la WOCHE entre le jour et le mois. Le
 // Wochenplan est l'unité de l'Einsatzleitung et la Wochenbilanz existe déjà ;
 // un Einsatzleiter documente sa semaine.
 export const PERIODEN = ["tag", "woche", "monat", "jahr"];
@@ -154,11 +155,11 @@ export function periodeSpanne({ art = "tag", datum = null } = {}, jetzt = new Da
     // recette ou une archive peut porter la clé) : on retombe sur son lundi.
     const mW = /^(\d{4})-W(\d{1,2})$/.exec(roh);
     let montag;
-    if (mW) {
+    if (mW && Number(mW[2]) >= 1 && Number(mW[2]) <= 53) {   // mod-dokumentation 12 (11.11.2026) : une semaine hors 1..53 n'est pas une semaine (S115-8, pour la Woche)
       const jan4 = new Date(Number(mW[1]), 0, 4);
       jan4.setDate(jan4.getDate() - ((jan4.getDay() + 6) % 7) + (Number(mW[2]) - 1) * 7);
-      montag = isoDay(jan4);
-    } else montag = montagVon(tag) || montagVon(heute);
+      montag = isoDay(jan4); if (wochenSchluessel(montag) !== `${mW[1]}-W${zwei(mW[2])}`) montag = "";   // rev-dokumentation 2 : « 2027-W53 » n'existe pas (2027 a 52 semaines) — il rendait la KW 1/2028
+    } if (!montag) montag = montagVon(!roh || mW ? heute : tag) || montagVon(heute);   // sans date (ou clé de semaine fausse) : la semaine d'AUJOURD'HUI, pas celle du 1er du mois
     const so = new Date(Number(montag.slice(0, 4)), Number(montag.slice(5, 7)) - 1, Number(montag.slice(8, 10)) + 6);
     const k = wochenSchluessel(montag);
     return { art: a, von: montag, bis: isoDay(so), schluessel: k,
@@ -294,7 +295,7 @@ export const ALLE_ABTEILUNGEN_PROFILE = ["master", "chefin"];
 export function abteilungenFuer(drole, schreibRechte = null) {
   if (!istProfil(drole)) return [];
   if (!schreibRollen(DOKU_BEREICH, schreibRechte).includes(drole)) return [];
-  if (ALLE_ABTEILUNGEN_PROFILE.includes(drole)) return [...ABTEILUNGEN];
+  if (rechtOderStandard("sonder.doku_alle_abteilungen", drole, ALLE_ABTEILUNGEN_PROFILE)) return [...ABTEILUNGEN];   // W4 · 27.10.2026 : `sonder.doku_alle_abteilungen`
   return ABTEILUNGEN.filter((a) => a.profile.includes(drole));
 }
 
@@ -333,6 +334,12 @@ export const empfaengerVon = (id) => EMPFAENGER.find((e) => e.id === id) || null
 //  fichier dit par quelle porte il est sorti »).
 //    Josan_Dokumentation_Einsatzleitung_Tag_2026-09-11.pdf
 // ------------------------------------------------------------
+// AUD-D18-001 (04.11.2026) — « Josan_Dokumentation_Qualit-tsmanagement_… » :
+// `[^\w.-]` coupait chaque Umlaut en « - » (Geschäftsführung → Gesch-ftsf-hrung).
+// Translittération d'abord, comme « ohne-Betraege » plus bas l'écrit déjà.
+// 04.11.2026 (lot C) : la règle vit désormais dans lib/format.js (`dateiSicher`), une pour toutes les fabriques.
+export const dateiTeil = (s) => dateiSicher(s || "");
+
 export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = "", fokus = "" } = {}) {
   const ab = abteilungVon(abteilungId);
   const teile = ["Josan", "Dokumentation", (ab && ab.label) || abteilungId || "Abteilung",
@@ -345,7 +352,7 @@ export function dokuDateiname({ abteilungId, spanne, endung = "pdf", variante = 
   else if (variante === "ohneBetraege") teile.push("ohne-Betraege");
   else if (variante) teile.push(String(variante));
   if (fokus) teile.push("Fokus-" + String(fokus).slice(0, 40));
-  return teile.filter(Boolean).join("_").replace(/[^\w.-]+/g, "-") + "." + endung;
+  return dateiTeil(teile.filter(Boolean).join("_")) + "." + endung;
 }
 
 // ------------------------------------------------------------
@@ -363,7 +370,7 @@ const FORMAT = {
   // la maison (`lib/format.js#euro`). Un montant absent rend "" et non
   // « 0,00 € » : c'est ce qui permet à `tabelleAus` de voir une colonne vide.
   euro: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : euro(v)),
-  zahl: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : String(Number(v))),
+  zahl: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : String(Number(v)).replace(".", ",")),   // mod-dokumentation 13 (11.11.2026) : la virgule décimale allemande, comme `euro`
   jaNein: (v) => (v == null || v === "" ? "" : (v ? "ja" : "nein")),
   liste: (v) => (Array.isArray(v) ? v.map((x) => (x && typeof x === "object"
     ? clean(x.name || x.titel || x.id || "") : clean(x))).filter(Boolean).join(", ") : clean(v)),
@@ -389,7 +396,7 @@ export function feldWert(rec, pfad) {
  *  toute la liste. L'appelant en fait un `textBlock` d'avertissement ; le
  *  banc, lui, s'en sert pour refuser une spécification qui ment.
  */
-// 11.09.2026, 23 h 10 — WILFRID : « la documentation doit être le plus détaillée
+// 11.09.2026, 23 h 10 — PROPRIETAIRE : « la documentation doit être le plus détaillée
 // possible ». Une table ne montre que les colonnes qu'on lui a nommées ; tout
 // ce que l'enregistrement porte EN PLUS (le statut, les notes, les montants
 // secondaires, les identifiants de rattachement…) passait sous silence. Avec
@@ -454,7 +461,7 @@ export function tabelleAus({ titel = "", spalten = [], objekte = [], akzent = nu
 //  écrit dans l'ordre.
 //
 //  CE TABLEAU-CI EST CELUI DU TAG ET DU MONAT. L'année, elle, rend le journal
-//  en résumé (`verlaufZusammenfassung`, décision de Wilfrid du 11.09.2026,
+//  en résumé (`verlaufZusammenfassung`, décision de Proprietaire du 11.09.2026,
 //  16 h 35) et le DIT en tête de la pièce.
 // ------------------------------------------------------------
 export const VERLAUF_SPALTEN = [
@@ -503,7 +510,7 @@ export function verlaufZeile(e, { aktionName = (c) => c, dateiNamen = {}, maskie
 // ------------------------------------------------------------
 //  LE JOURNAL D'UNE ANNÉE — UN RÉSUMÉ, ET LA PIÈCE LE DIT.
 //
-//  DÉCISION DE WILFRID (11.09.2026, 16 h 35). Une documentation ANNUELLE rend
+//  DÉCISION DE PROPRIETAIRE (11.09.2026, 16 h 35). Une documentation ANNUELLE rend
 //  le journal en RÉSUMÉ par action et par personne, avec les comptes ; le
 //  détail complet — chaque acte avec sa personne, son heure, l'avant, l'après,
 //  le motif et les pièces — reste réservé au Tag et au Monat. Les tableaux des
@@ -592,12 +599,12 @@ export function verlaufZusammenfassung(eintraege = [], { aktionName = (c) => c }
 //  `weekEinsaetze` (lib/woche.js) rend pour chaque Schicht `gm` (gemeldet) et
 //  `ab` (abgerechnet), et son champ `name` vaut `ab || gm`.
 //
-//  L'ORDRE, MOT POUR MOT (11.09.2026, Wilfrid) : « La documentation dans
+//  L'ORDRE, MOT POUR MOT (11.09.2026, Proprietaire) : « La documentation dans
 //  l'Abteilung Einsatzleitung ne doit prendre en compte que le Mitarbeiter qui
 //  est sur "abgerechnet als". »
 //
 //  CE QU'IL VEUT DIRE, ET CE QU'IL NE VEUT PAS DIRE (corrigé le 12.09.2026
-//  sur reprise de Wilfrid). La première lecture était étroite : n'entraient
+//  sur reprise de Proprietaire). La première lecture était étroite : n'entraient
 //  que les Schichten dont la case portait un texte. Or l'écran écrit
 //  « wie gemeldet » DANS cette case quand elle est vide : une case vide ne dit
 //  pas « pas facturé », elle dit « facturé comme déclaré ». La lecture étroite
@@ -748,7 +755,7 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
 
   // Puis le journal — qui a fait quoi, quand, pourquoi, avec quelles pièces.
   //
-  // DÉCISION DE WILFRID (11.09.2026, 16 h 35) : l'ANNÉE le rend en RÉSUMÉ par
+  // DÉCISION DE PROPRIETAIRE (11.09.2026, 16 h 35) : l'ANNÉE le rend en RÉSUMÉ par
   // action et par personne ; le Tag et le Monat gardent le détail complet, mot
   // pour mot comme avant. Les deux tableaux sortent du même `tabelleAus` et
   // portent donc la même discipline de colonne vide.
@@ -805,7 +812,7 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
   // en silence est un mensonge. On dit la règle, on dit combien de noms elle
   // couvre — et on ne recopie surtout pas les noms qu'elle exclut.
   // ============================================================
-  //  12.09.2026, ORDRE DE WILFRID — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
+  //  12.09.2026, ORDRE DE PROPRIETAIRE — LA RÈGLE NE SORT PAS DANS LA PIÈCE.
   //  « Sur la documentation de l'Einsatzleitung, ça ne doit pas sortir sur le
   //  document PDF ou sur un commentaire que tu as pris le nom dans la colonne
   //  "abgerechnet als". » Le document nomme les hommes, un point ; il
@@ -846,7 +853,7 @@ export function dokumentBauen({ abteilung, spanne, verlauf = [], abschnitte = []
 export function archivName(roh, rang, gesehen = null) {
   const s = clean(roh) || `Datei-${rang}`;
   const punkt = s.lastIndexOf(".");
-  const basis = (punkt > 0 ? s.slice(0, punkt) : s).replace(/[^\w .-]+/g, "-").slice(0, 80).trim() || `Datei-${rang}`;
+  const basis = (punkt > 0 ? s.slice(0, punkt) : s).replace(/[^\p{L}\p{N}_ .-]+/gu, "-").slice(0, 80).trim() || `Datei-${rang}`;
   const ext = punkt > 0 ? s.slice(punkt).replace(/[^\w.]+/g, "").slice(0, 10) : "";
   let name = `${String(rang).padStart(3, "0")}_${basis}${ext}`;
   if (gesehen) {
@@ -887,13 +894,13 @@ export function postfachVerzeichnis({ art, titel, stuecke = [], erstelltVon = nu
       t.block,
     ],
     dateiname: (istDoku ? "Josan_Dokumentation_" : `Josan_Postfach_${art === "fahrzeug" ? "Fahrzeug" : "Baustelle"}_`)
-      .concat(clean(titel).replace(/[^\w.-]+/g, "-") || "Dossier", ".pdf"),
+      .concat(dateiTeil(clean(titel)) || "Dossier", ".pdf"),   // AUD-D18-001
   });
 }
 
 // ============================================================
 //  11.09.2026, 22 h 45 — WORTLAUT 191 : LA DOCUMENTATION SE LIT À L'ÉCRAN
-//  AVANT DE PARTIR. Wilfrid : « on doit d'abord voir la documentation en
+//  AVANT DE PARTIR. Proprietaire : « on doit d'abord voir la documentation en
 //  amont, avant de pouvoir la télécharger ou l'envoyer à la Geschäftsführung ».
 //  L'écran ne montrait qu'un résumé (sections et comptes) ; le document lui
 //  même (le même objet que le PDF) est désormais rendu sur la page, et les
@@ -911,3 +918,24 @@ export function ausgabeFreigegeben(vorschau, auswahl) {
 
 export const AUSGABE_SPERRE_TEXT =
   "Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.";
+
+/** rev-dokumentation 3 (11.11.2026) — SEULE LA DERNIÈRE DEMANDE COMPTE.
+ *  L'écran lance une lecture (aperçu, archive) puis l'homme change d'Abteilung
+ *  ou de date avant la réponse : la réponse tardive affichait l'aperçu ou
+ *  l'archive du choix QUITTÉ (n°18 de l'audit). `neu()` frappe un jeton et
+ *  périme les précédents ; `gilt(jeton)` dit si la réponse est encore la bonne. */
+export function letzteAnfrage() {
+  let n = 0;
+  return { neu: () => (n += 1), gilt: (jeton) => jeton === n };
+}
+
+/** rev-dokumentation 4 (11.11.2026) — la clé React d'une ligne d'Abschnitt.
+ *  Deux objets peuvent porter le même titre (deux maisons homonymes, deux
+ *  Nebenkosten « — ») : `key={a.titel}` donnait deux clés égales et React
+ *  mélangeait les lignes (n°17 de l'audit). La position fait la différence. */
+export const abschnittSchluessel = (a, i) => `${i}·${(a && a.titel) || ""}`;
+
+/** rev-dokumentation 14 (11.11.2026, parcours 088-1) — hors ligne, l'écran ne
+ *  construit AUCUNE pièce : elle se dirait « gültig … keine Vorgänge » sur des
+ *  lectures tombées, et PDF/Senden la numéroteraient. Le mot est dit tout de suite. */
+export const OHNE_NETZ_TEXT = "Ohne Netz wird keine Dokumentation erstellt — sie belegt nur, was gelesen werden konnte.";

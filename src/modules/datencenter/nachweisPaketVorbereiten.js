@@ -32,12 +32,11 @@
 import { datencenterRepository } from "./repository.js";
 import { registerRepository } from "./registerRepository.js";
 import { dokumentkatalogRepository } from "./katalogRepository.js";
-import { kategorienFuer } from "./logic.js";
+import { sichtbareKategorien } from "./logic.js";
 import { leseDatencenter } from "../../lib/dokument/leser.js";
 import { schichtDeckung } from "../../lib/dokument/schichtDeckung.js";
 import { katalogAusHaus, regelStand } from "../../lib/dokument/katalog.js";
 import { nachweisPaketErstellen } from "../../lib/dokument/nachweisPaket.js";
-import { dokumentAblage } from "../../lib/dokument/ablage.js";
 import { lnPostfachRepository } from "../ln/postfachRepository.js";
 import { postfachRechnen } from "../ln/postfachLage.js";
 
@@ -70,13 +69,18 @@ export async function kastenDeckungLesen({ kaesten = [], zeitraum = null, weeks 
     registerRepository.liste(),
     registerRepository.zeiger(),
     // Une source qui ne répond pas rend `null`, et la couverture le dira.
-    dokumentAblage.liste().then((x) => x, () => null),
+    import("../../lib/dokument/listenLeser.js").then((m) => m.dokumenteListeAbfrage().queryFn()).then((x) => x, () => null),   // DOKUMENTE-TETES : les têtes (postfachRechnen ne lit que la tête)
     lnPostfachRepository.stand().then((x) => x, () => null),
   ]);
   const { eintraege, stand } = leseDatencenter({ quellen, weeks: weeks || [], register, zeiger });
   const pf = postfachRechnen({ dokumente: Array.isArray(dokumente) ? dokumente : null,
     lnState: quellen && quellen.lnState ? quellen.lnState : null, weeks: weeks || [], stand: pfStand, zeiger });
-  const zugriff = drole != null ? { kategorien: kategorienFuer(drole) } : null;
+  // R3.3 (Koordinator-Entscheid d) — der Zugriff ist das LESERECHT
+  // (`sichtbareKategorien`, dieselbe Regel wie die Liste und « Ganzes Haus »),
+  // nicht « Mein Bereich » (`kategorienFuer`, die Domäne des Profils) : die
+  // Einsatzleitung las « keine Leseberechtigung » für LN, die sie im ganzen
+  // Haus sieht. Menü = Recht, eine Quelle.
+  const zugriff = drole != null ? { kategorien: sichtbareKategorien(drole) } : null;
   const fehlendeQuellen = Array.isArray(stand.fehlendeQuellen)
     ? [...stand.fehlendeQuellen, ...(Array.isArray(dokumente) ? [] : ["state:dokumente"]), ...(pfStand ? [] : ["state:ln_postfach"])]
     : null;

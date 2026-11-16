@@ -2,7 +2,7 @@
 //  LE WORTLAUT DES TROIS IMPRIMÉS, REPRODUIT.
 //
 //  UPDATE 5 · 28.09.2026, puis REPRIS LE 29.09.2026 (mission L1) SUR LES
-//  MANUELS COCKPIT CORRIGÉS PAR WILFRID — clauses 233, 237, 238, 239 et 240 du
+//  MANUELS COCKPIT CORRIGÉS PAR PROPRIETAIRE — clauses 233, 237, 238, 239 et 240 du
 //  Wortlaut, documents régénérés au commit 3fd8085b :
 //  `docs/handbuch/leistungsnachweis/lnw-infrago-cockpit.html`,
 //  `lnw-fwd-cockpit.html`, `lnw-fsg-cockpit.html`. Une version antérieure de
@@ -85,8 +85,9 @@ const txt = (v) => String(v == null ? "" : v).trim();
 export const FWD_ZEILEN_PRO_BLATT = ZEILEN_PRO_BLATT;
 export const INFRAGO_ZEILEN_PRO_BLATT = ZEILEN_PRO_BLATT;
 
-export const INFRAGO_BUERO_HINWEIS =
-  "Spalten SVS, NK, ÜZ, NZ, SZ, FZ und PKW / km: *** Im Büro auszufüllen!!! *** — nicht vom Sakra, und vom System nie gefüllt. LE: Leistungseinheit = NK + ÜZ.";
+// LN-ZUSCHLAG (Inhaber-Entscheid 30.10.2026) : SVS, ÜZ, NZ et FZ se remplissent
+// désormais ; seules NK, SZ et PKW/km restent au bureau.
+export const INFRAGO_BUERO_HINWEIS = "NK, SZ und PKW/km: im Büro auszufüllen";
 
 export const MATERIAL_HINWEIS =
   "Materialspalten und Bemerkung stehen nur auf der Zeile der Sakra, an jedem Tag, an dem das Material da ist. Grundlage ist die Bestellung der Baustelle; eine höhere von der Sakra gemeldete Menge ersetzt sie und wird in der Bemerkung erklärt.";
@@ -153,18 +154,21 @@ export const INFRAGO_SPALTEN = [
   { feld: "gsmr", label: "GSM-R", gewicht: 45, ausrichtung: "right" },
   { feld: "eg", label: "EG", gewicht: 45, ausrichtung: "right" },
   { feld: "sh2", label: "Sh2", gewicht: 45, ausrichtung: "right" },
-  // LES SEPT COLONNES DU BUREAU — `art: "frei"`, donc BLANCHES. Le formulaire
-  // le crie lui-même : « *** Im Büro auszufüllen!!! *** ». Clause 238 ② :
-  // « là où la colonne SVS, et NK ça doit rester vide … tu retires ça ». Le
-  // système n'y écrit rien, et ne réclame rien non plus : ces cases ne lui
-  // appartiennent pas.
-  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 45, ausrichtung: "right", art: "frei" },
-  { feld: "svs", label: "SVS", gewicht: 25, ausrichtung: "right", art: "frei" },
-  { feld: "nk", label: "NK", gewicht: 20, ausrichtung: "right", art: "frei" },
-  { feld: "uez", label: "ÜZ", gewicht: 20, ausrichtung: "right", art: "frei" },
-  { feld: "nz", label: "NZ", gewicht: 20, ausrichtung: "right", art: "frei" },
-  { feld: "sz", label: "SZ", gewicht: 19, ausrichtung: "right", art: "frei" },
-  { feld: "fz", label: "FZ", gewicht: 19, ausrichtung: "right", art: "frei" },
+  // LA ZONE DU BUREAU. Clause 238 ② la voulait vide en entier ; le
+  // Inhaber-Entscheid LN-ZUSCHLAG (30.10.2026, ~20:25Z) la lève pour SVS, ÜZ,
+  // NZ et FZ, que la Vorbereitung remplit (`lnw.js#lnwStunden`) et que le
+  // LN-Manager peut corriger. NK, SZ et PKW/km gardent `art: "frei"` : BLANCHES,
+  // jamais réclamées, non corrigeables (« rester vides »).
+  // Les quatre colonnes remplies passent à 28 (« 10,25 » doit tenir sans
+  // débordement) ; la largeur vient des trois colonnes qui restent blanches
+  // (PKW/km 45 → 26, NK 20 → 15, SZ 19 → 15) : la somme ne change pas.
+  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 26, ausrichtung: "right", art: "frei" },
+  { feld: "svs", label: "SVS", gewicht: 28, ausrichtung: "right" },
+  { feld: "nk", label: "NK", gewicht: 15, ausrichtung: "right", art: "frei" },
+  { feld: "uez", label: "ÜZ", gewicht: 28, ausrichtung: "right" },
+  { feld: "nz", label: "NZ", gewicht: 28, ausrichtung: "right" },
+  { feld: "sz", label: "SZ", gewicht: 15, ausrichtung: "right", art: "frei" },
+  { feld: "fz", label: "FZ", gewicht: 28, ausrichtung: "right" },
   { feld: "bemerkungen", label: "Bemerkungen", gewicht: 100 },
 ];
 
@@ -216,7 +220,7 @@ export const INFRAGO_KOPFFELDER = [
  *  30.09.2026 · Wortlaut 263 ④ — LE N° 12, ET D'OÙ IL VIENT.
  *
  *  « le bauüberwacher doit pouvoir signer au nr 12 ( quelquen soit le type de
- *  LN infrago , FWD ou Fsg) » (Wilfrid). Ce numéro n'est PAS imprimé sur les
+ *  LN infrago , FWD ou Fsg) » (Proprietaire). Ce numéro n'est PAS imprimé sur les
  *  formulaires : ce sont les manuels Cockpit qui numérotent les repères posés
  *  sur l'image du vordruck (`scripts/handbuch/leistungsnachweis.mjs`, appels
  *  `K(n)`), et c'est de ces manuels — corrigés par la clause 240, où le
@@ -285,7 +289,7 @@ export const FWD_UNTERSCHRIFTEN = [
  *  sur l'appareil de la Sakra (repère 12 du manuel, Wortlaut 263 ④).
  *
  *  30.09.2026 · Wortlaut 263 ⑤ — LA CASE « Firma und Name des SAKRA in
- *  Blockschrift », telle que la capture de Wilfrid la montre
+ *  Blockschrift », telle que la capture de Proprietaire la montre
  *  (`docs/AUTOPILOT/PHASE-L/LN-infrago-zone-sakra-30-09.png` : « Sachlich
  *  richtig durch SAKRA : / Datum, Unterschrift : / Josan GmbH / Firma und Name
  *  des SAKRA in Blockschrift : »). Elle ne se SIGNE pas — elle porte le nom en

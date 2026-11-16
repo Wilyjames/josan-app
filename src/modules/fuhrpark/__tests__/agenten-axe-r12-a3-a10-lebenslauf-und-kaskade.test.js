@@ -28,8 +28,9 @@ import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { historieVon, mitarbeiterFuerFahrzeugAm, PANNE_STATUS } from "../logic.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 
-const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
+const tag = (t) => berlinTagPlus(berlinTag(new Date()), t);  //  mois/jour de Berlin, comme le code (bancs datés, A.q-waechter)
 
 const basis = () => ({
   fahrzeuge: [], zuordnungen: [], ereignisse: [], kfzKosten: [], versicherungen: [],
@@ -40,7 +41,7 @@ const basis = () => ({
 beforeEach(async () => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
-  setVerlaufAkteur({ name: "Wilfrid", rolle: "Administrator" });
+  setVerlaufAkteur({ name: "Proprietaire", rolle: "Administrator" });
   await sSet(FUHRPARK_KEY, basis());
 });
 
@@ -117,7 +118,11 @@ describe("R12 · A10 — la cascade, ses deux moities", () => {
     });
     await fuhrparkRepository.loeschen("F1", "Karl Kraft", { grund: "Banc: geprüfte Löschung" });
     const S = await sGet(FUHRPARK_KEY, null);
-    for (const feld of ["zuordnungen", "ereignisse", "kfzKosten", "versicherungen",
+    // F1-2 (06.11.2026, audit-kosten) : l'argent (Kfz-Kosten, polices, Ereignisse chiffres) reste, le vehicule est archive.
+    for (const feld of ["kfzKosten", "versicherungen"])
+      expect((S[feld] || []).some((x) => x.fahrzeugId === "F1"), `${feld} : l'historique d'argent reste`).toBe(true);
+    expect((S.fahrzeugeArchiv || []).map((f) => f.kennzeichen)).toEqual(["P-R12 5"]);
+    for (const feld of ["zuordnungen", "ereignisse",
       "dokumente", "protokolle"]) {
       expect((S[feld] || []).some((x) => x.fahrzeugId === "F1"),
         `${feld} : un orphelin de F1 survit`).toBe(false);

@@ -34,7 +34,7 @@ import { lohnMonatSperrtKosten } from "../../lib/lohn.js";
 // précédent, ni la suite des mouvements. Le voisin `entscheidungen.js` trace
 // chacune de ses écritures avec vorher/nachher — cette porte le fait désormais
 // aussi (doctrine n°158 : une écriture sans logEreignis est une faute).
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026, agents (audit ENTSCHEIDUNGEN, §6.6 + point 8 de la liste des
 // verrous ; audit SZENARIEN S59/S60) — LES DEUX GARDES QUI MANQUAIENT ICI.
 //  ① Le rôle : `grep darfSchreiben modules/statistik/` rendait ZÉRO. Le
@@ -86,7 +86,7 @@ async function schreibRechteLesen() {
 /** ①bis 05.09.2026, scénario terrain S59 — LA PORTE NE LISAIT QUE LA LISTE
  *  GRAVÉE, JAMAIS LA MATRICE RÉGLÉE.
  *
- *  MESURÉ À L'ÉCRAN (S59, rendu du mesureur du 05.09) : Wilfrid décoche
+ *  MESURÉ À L'ÉCRAN (S59, rendu du mesureur du 05.09) : Proprietaire décoche
  *  `statistiker` sur la ligne « Kosten-Zuordnung » du tableau des
  *  Schreibrechte, en pleine session de Winter.
  *  `SCHREIB_BEREICHE.kosten.standard` porte toujours `statistiker` — la
@@ -131,6 +131,20 @@ export async function monatsWache(datum, kosten = null) {
   catch { return; }
   if (zu) throw new Error("Monat " + monat + " ist abgeschlossen — dieser Betrag ist bezahlt "
     + "und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).");
+}
+
+/** mod-statistik 26 (11.11.2026) — TOUS les mois d'un Leistungszeitraum, pas seulement ceux de ses deux bornes : du 15.08 au 15.10 avec septembre CLOS, la porte laissait passer, et l'Erlös de la facture entrait dans le mois payé (lib/geld.js répartit sur tous les Einsätze de [von, bis]). Bornes illisibles ou une seule borne : les bornes seules, comme avant. */
+export async function zeitraumWache(von, bis) {
+  await monatsWache(von); await monatsWache(bis);
+  const a = String(von || "").slice(0, 7), e = String(bis || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(a) || !/^\d{4}-\d{2}$/.test(e) || a >= e) return;
+  let [j, m] = a.split("-").map(Number);
+  for (let i = 0; i < 240; i++) {
+    m++; if (m > 12) { m = 1; j++; }
+    const mm = `${j}-${String(m).padStart(2, "0")}`;
+    if (mm >= e) break;
+    await monatsWache(mm + "-01");
+  }
 }
 
 export function statistikBackend() {
@@ -449,7 +463,7 @@ const kv = {
     if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
     // Les DEUX bornes : re-dater une facture DANS un mois clos y ferait entrer
     // de l'Erlös après la paie, re-dater HORS d'un mois clos l'en sortirait.
-    await monatsWache(von); await monatsWache(bis);
+    await zeitraumWache(von, bis);   // mod-statistik 26 : et les mois ENTRE les deux bornes
     // BUGS-947 · JOSAN-V2-L09 — ET LES DEUX BORNES DE L'ANCIENNE PÉRIODE. La
     // phrase au-dessus annonçait les deux sens, le code n'en gardait qu'un :
     // seule la période NEUVE était contrôlée. Re-dater une facture d'un mois
@@ -459,7 +473,7 @@ const kv = {
     // nouvelle. Période inchangée : les bornes sont les mêmes qu'au-dessus,
     // l'appel est un no-op ; `akzeptiert` qui retombe à false sort bien
     // l'Erlös du mois, et c'est cette garde-ci qui le refuse.
-    if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
+    if (vorher) await zeitraumWache(vorher.von, vorher.bis);
     if (vorher && vorher.akzeptiert && !clean(grund))
       throw new Error("Einen übernommenen Leistungszeitraum zu ändern braucht einen Grund — er bleibt im Verlauf.");
     const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
@@ -501,12 +515,43 @@ const kv = {
 
   /** Le retour : la période revient au VORSCHLAG automatique. Motif
    *  obligatoire — c'est une décision qu'on défait, et l'Erlös rebouge. */
-  async rechnungZeitraumZuruecksetzen({ nr, akteur, drole, grund, vorher = null }) {
+  async rechnungZeitraumZuruecksetzen({ nr, akteur, drole, grund, vorher = null,
+    clientRequestId = null }) {
     await rollenWacheGeregelt(drole);
     if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
     if (!clean(grund))
       throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
-    if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
+    if (vorher) await zeitraumWache(vorher.von, vorher.bis);
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — CE QUE LE REJEU CHANGEAIT ICI : LA TRACE.
+    //
+    //  Cette porte ne DÉTIENT pas la donnée (`state:finanzen`, écrit par
+    //  l'écran) : elle est la garde et le JOURNAL. Son seul effet de monde est
+    //  donc sa ligne de Verlauf — et elle en posait une PAR APPEL. Deux
+    //  départs du même clic écrivaient deux fois « la période a été remise au
+    //  Vorschlag », sur un geste qui n'a rebougé l'Erlös qu'une seule fois :
+    //  le lendemain, personne ne peut plus dire si la facture a été remise une
+    //  fois ou deux. La cloche était déjà gardée (id déterministe, train 4) ;
+    //  la trace ne l'était pas.
+    //
+    //  LE MAGASIN DE CETTE PORTE EST LE JOURNAL : c'est donc LUI qu'on relit
+    //  pour reconnaître l'envoi, par la clef de l'émetteur rangée dans
+    //  `details` (`clientRequestId`, l'idiome de la maison —
+    //  `zeitbefundRepository.abrechnungNachtragen`, zeitbefund/repository.js
+    //  l.992-999). On ne lit que la FENÊTRE DU JOUR : un envoi rejoué le
+    //  lendemain est un acte neuf, et il doit s'écrire. La clef se lit APRÈS
+    //  le droit, le motif et les deux mois clos : elle ne transforme jamais un
+    //  geste refusé en geste accepté.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf) {
+      const heute = isoDay(new Date()).slice(0, 10);
+      const schon = (await verlaufListe("statistik", { von: heute, bis: heute }))
+        .find((e) => e && e.aktion === "rechnung_zeitraum_zurueckgesetzt"
+          && e.details && e.details.clientRequestId === ruf);
+      if (schon) return schon.details.unveraendert
+        ? { nr: clean(nr), unveraendert: true } : { nr: clean(nr) };
+    }
     const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
     // 23.09.2026 (Gate Sweep ⑦) — K1690, comme `rechnungZeitraumSetzen` : une
     // Rechnung sans période posée (l'écran l'a déjà remise au Vorschlag, et
@@ -516,7 +561,7 @@ const kv = {
     await logEreignis({ domaene: "statistik", aktion: "rechnung_zeitraum_zurueckgesetzt", akteur,
       ref: clean(nr), grund: clean(grund),
       vorher: zeit(vorher), nachher: "Vorschlag (auto)",
-      details: { nr: clean(nr), unveraendert } });
+      details: { nr: clean(nr), unveraendert, ...(ruf ? { clientRequestId: ruf } : {}) } });
     if (unveraendert) return { nr: clean(nr), unveraendert };
     try {
       const { notificationsRepository } = await import("../notifications/repository.js");
@@ -578,7 +623,7 @@ const kv = {
     // propre porte, et son montant tombait dans le pool des Einsatztage
     // pendant que la ligne de trace annoncait « aufteilen » (logic.js l.613).
     // On NE TOUCHE PAS a la porte du moteur (logic.js l.537, champ BRUT,
-    // decision de Wilfrid du 02.09) : on tient l'invariant sur lequel elle
+    // decision de Proprietaire du 02.09) : on tient l'invariant sur lequel elle
     // repose — « les pourcentages n'existent JAMAIS sans lui » — en NOMMANT la
     // regle que l'humain a reglee au lieu de la contredire en silence.
     const regelEffektiv = wirkungFuer(k, modell) === "aufteilen"
@@ -610,7 +655,7 @@ const kv = {
       eigen: true,
     };
     const alt = k.id && S.eigeneKosten.find((x) => x.id === k.id);
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX COUTS PROPRES. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois d'une depense de 250 EUR posaient 2 lignes, 500 EUR.
@@ -652,7 +697,7 @@ const kv = {
     // « eigene_kosten_geloescht » SANS montant (`wiederherstellbar: false`) :
     // le Verlauf racontait deux suppressions, dont une d'une position qui
     // n'existait plus. Le premier clic a tout fait ; le second rend sa réponse.
-    if (!weg && S.papierkorb.some((x) => x.id === id)) return { id, papierkorb: true };
+    if (!weg && S.papierkorb.some((x) => x.id === id)) return { id, papierkorb: true }; if (!weg) throw new Error("Diese Position gibt es nicht (mehr) — nichts wurde gelöscht.");   // mod-statistik 27 (11.11.2026) : un id qui n'est PAS un coût propre (une position de la Verwaltung) faisait perdre sa décision de Zuordnung, sans verrou du mois, et journalisait une suppression sans montant
     // S59 : la position se remet entière — sa catégorie décide de la serrure.
     if (weg) await monatsWache(weg.datum, weg);
     // Retire aussi une éventuelle décision de Zuordnung liée (pas d'orphelin).
@@ -752,7 +797,7 @@ async function rpc(fn, args) {
  *  miroir best-effort, ce ne l'est plus quand l'écran doit DIRE à l'homme que
  *  le serveur n'a pas suivi. `kosten_zuordnung_zuruecksetzen` est écrite
  *  (supabase/migrations/20260904120000_r7_…sql) mais son APPLICATION appartient
- *  à Wilfrid : tant qu'elle n'est pas passée, Postgres répond « function does
+ *  à Proprietaire : tant qu'elle n'est pas passée, Postgres répond « function does
  *  not exist » — et c'est exactement ce repli-là qu'il faut montrer, pas
  *  taire. Retour : `true` si le serveur a suivi, `false` sinon. */
 async function rpcVersuch(fn, args) {
@@ -829,7 +874,7 @@ const _statistikRepositoryRoh = {
       // La vraie Zuordnung passe par les RPC serveur (kosten_zuordnung_*).
       if (args.status === "bestaetigt")
         await rpc("kosten_zuordnung_bestaetigen", { p_zuordnung: args.kostenId, p_client_request_id: uid() });
-      // 02.09.2026 — décision de Wilfrid, les 245 : la Baustelle choisie par
+      // 02.09.2026 — décision de Proprietaire, les 245 : la Baustelle choisie par
       // l'homme part AVEC la RPC. Cela remplace la lecture qui laissait le nul
       // en place (« le serveur le refuse déjà, donc rien de faux n'est écrit » —
       // supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:228).
@@ -860,7 +905,7 @@ const _statistikRepositoryRoh = {
         // (supabase/migrations/20260904120000_r7_kosten_zuordnung_zuruecksetzen.sql).
         //
         // REPLI EXPLICITE : appliquer une migration n'est pas de cette main —
-        // c'est Wilfrid qui l'applique. Tant qu'elle n'est pas passée, l'appel
+        // c'est Proprietaire qui l'applique. Tant qu'elle n'est pas passée, l'appel
         // échoue (« function does not exist ») et la porte RETOMBE sur ce
         // qu'elle disait avant : `serverOffen: true`, et l'écran l'annonce.
         // Le jour où la migration est appliquée, la même ligne de code cesse
@@ -930,7 +975,7 @@ const _statistikRepositoryRoh = {
   async eigeneKostenWiederherstellen(args) { return kv.eigeneKostenWiederherstellen(args); },
   // Le modèle de coûts — réglable, jamais écrit en dur (Wortlaut 25.07, 26-27).
   async kostenmodellSetzen(args) { return kv.kostenmodellSetzen(args); },
-  async kostenmodellZuruecksetzen(args) { return kv.kostenmodellZuruecksetzen(args); },
+  async kostenmodellZuruecksetzen(args) { return kv.kostenmodellZuruecksetzen(args); }, async datevEinstellungenSetzen(args) { return kv.datevEinstellungenSetzen(args); },   // EXT-06b · X1 : les réglages DATEV (Buchungsstapel), corps en fin de fichier
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
@@ -940,4 +985,30 @@ export const statistikRepository = seriellesRepository(STATISTIK_KEY, _statistik
   // 17.09.2026 — domaine `kosten` (Kosten-Zuordnung), celui que l'ecran de la
   // statistique demande deja sept fois.
   wache: torWache("kosten"),
+});
+
+// 28.10.2026 · EXT-06b · X1 — LES RÉGLAGES DATEV DE LA MAISON (Berater,
+// Mandant, WJ-Beginn, Sachkontenlänge, Kontenrahmen, comptes par catégorie).
+// Le Buchungsstapel les LIT (`lib/export/datevBuchungsstapel.js`) et refuse
+// de sortir sans eux. Un réglage, pas une donnée métier : aucun montant ne
+// bouge, et le journal dit qui l'a posé et ce qu'il y avait avant.
+Object.assign(kv, {
+  async datevEinstellungenSetzen({ datev, akteur, drole }) {
+    await rollenWacheGeregelt(drole);
+    if (!datev || typeof datev !== "object") throw new Error("DATEV-Einstellungen fehlen");
+    const S = norm(await sGet(STATISTIK_KEY, null));
+    const vorher = S.einstellungen.datev || null;
+    const sauber = {
+      berater: clean(datev.berater), mandant: clean(datev.mandant),
+      wjBeginn: clean(datev.wjBeginn), sachkontenlaenge: +datev.sachkontenlaenge || null,
+      skr: clean(datev.skr), konten: Object.fromEntries(Object.entries(datev.konten || {})
+        .map(([k, v]) => [k, { konto: clean(v && v.konto), gegenkonto: clean(v && v.gegenkonto) }])),
+    };
+    const einstellungen = { ...S.einstellungen, datev: sauber, ...herkunftFelder(akteur) };
+    await sSet(STATISTIK_KEY, { ...S, einstellungen });
+    await logEreignis({ domaene: "statistik", aktion: "datev_einstellungen_gesetzt", akteur,
+      ref: "DATEV", vorher, nachher: sauber });
+    try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
+    return einstellungen;
+  },
 });

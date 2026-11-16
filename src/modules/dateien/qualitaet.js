@@ -69,7 +69,7 @@ export function dubletten(dateien = []) {
     gruppen.get(k).dateien.push(d);
   };
 
-  // 03.09.2026 — REJEU DES RÉFUTÉS (R21, ordre de Wilfrid : « tout ce qui a
+  // 03.09.2026 — REJEU DES RÉFUTÉS (R21, ordre de Proprietaire : « tout ce qui a
   // été mis en faux positif doit être REJOUÉ et RE-ÉVALUÉ »). Le verdict du
   // 02.09 (« le hash n'empêche rien, le niveau ② n'est pas alimenté ») était
   // rendu à la LECTURE. Rejoué par la porte réelle — le `map` de
@@ -184,7 +184,7 @@ export function qualitaet(datei = {}, regeln = null) {
   //    PDF note la rotation 360 (ou -360), etait declaree de travers. Ce qui
   //    compte est l'ecart au droit le plus court, 0..180 : 360 -> 0, 350 ->
   //    10, 90 -> 90, 270 -> 90.
-  const ocrSicher = d.ocrSicherheit === "" || d.ocrSicherheit == null ? null : Number(d.ocrSicherheit);
+  const ocrZahl = clean(d.ocrSicherheit) === "" ? null : Number(d.ocrSicherheit); const ocrSicher = Number.isFinite(ocrZahl) ? ocrZahl : null;   // MOD-DATEIEN 3 : « abc » ou un blanc ne sont pas une mesure non plus
   if (ocrSicher != null && Number.isFinite(ocrSicher) && ocrSicher < R.ocrMindestSicherheit)
     M("ocr_unsicher", `Texterkennung nur ${Math.round(ocrSicher * 100)} % sicher — Werte von Hand prüfen`);
   const drehRoh = ((Number(d.drehung) % 360) + 360) % 360;
@@ -199,7 +199,7 @@ export function qualitaet(datei = {}, regeln = null) {
   // rien d'autre n'a ete mesure reste « nicht geprueft », au lieu d'etre
   // declare mesure a 0 %.
   const geprueft = d.lesbar != null || seitenGemessen || ocrSicher != null
-    || d.unterschriftNoetig != null || (d.drehung != null && d.drehung !== "");
+    || d.unterschriftNoetig != null || (clean(d.drehung) !== "" && Number.isFinite(Number(d.drehung)));
   return {
     maengel, geprueft,
     brauchbar: maengel.every((m) => m.art === "gedreht" || m.art === "ocr_unsicher"),

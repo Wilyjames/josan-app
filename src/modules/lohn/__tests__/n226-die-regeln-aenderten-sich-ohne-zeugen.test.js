@@ -33,12 +33,13 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { logEreignis, verlaufListe } from "../../../lib/verlauf.js";
+import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const LB = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
 const KOND = LB.slice(LB.indexOf("function KonditionenTab("), LB.indexOf("export default function LohnBereich"));
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 const ZUS = APP.slice(APP.indexOf("function ZuschlagConfig("), APP.indexOf("function printEinsatzplan("));
-const STAMM = APP.slice(APP.indexOf("function Stammdaten("), APP.indexOf("function MaGrosseWarnung("));
+const STAMM = (() => { const a = APP.indexOf("function Stammdaten("), e = APP.indexOf("function MaGrosseWarnung(", a); return APP.slice(a, e > a ? e : undefined); })();   // T36 : Stammdaten vit dans son module (après App.jsx dans quelle()) : la fin se cherche APRÈS le début
 
 // ---------- UNIT — l'onglet Konditionen (module) a sa trace ----------
 describe("n°226 · UNIT — le journal est branché sur l'écran Konditionen", () => {
@@ -82,15 +83,18 @@ describe("n°226 · UNIT — le journal est branché sur l'écran Konditionen", 
     // clause ⑨ de K-1676 le garde dans les deux sens.
     for (const aktion of ["nachweis_satz_geaendert", "zuschlag_regel_geaendert",
       "pausenregel_geaendert", "pausenregel_stufe_entfernt", "pausenregel_stufe_hinzugefuegt",
-      "lohn_regel_geaendert", "grundlohn_geaendert", "fester_stundensatz_geaendert"])
+      "lohn_regel_geaendert"])
       expect(KOND, `porte « ${aktion} »`).toContain(`"${aktion}"`);
+    // W3f (27.10.2026, « un seul éditeur ») : l'onglet n'ÉCRIT plus les
+    // Stundensätze — plus de porte `grundlohn_geaendert` /
+    // `fester_stundensatz_geaendert` ici. Elles vivent dans LohnSaetze
+    // (App.jsx), l'éditeur unique, que K-1676 ⑥ garde.
     // …et l'orthographe à espace ne peut pas revenir par mégarde.
     expect(KOND).not.toContain('"grundlohn geaendert"');
     expect(KOND).not.toContain('"fester stundensatz geaendert"');
   });
 
   it("⑥ le sujet part dans `ref` — le seul champ que l'afficheur rend (leçon n°129)", () => {
-    expect(KOND).toMatch(/\{ mitarbeiter: m\.name/);
     expect(KOND).toMatch(/\{ regel: r\.name \|\| "—", feld: "aktiv" \}/);
     expect(KOND).toMatch(/\{ stufe: String\(i \+ 1\)/);
   });

@@ -88,14 +88,14 @@ describe("336/337 · les originaux que l'application sert", () => {
     expect(originalSchluessel({ id: "Baustellen-Checkliste" })).toBe("baustellen-checkliste");
     expect(originalSchluessel({ id: KONTROLLE_VORLAGE_ID })).toBe("interne-baustellenkontrolle");
     expect(originalSchluessel({ id: "LNW-FWD" })).toBe("lnw-fwd");
-    expect(originalSchluessel({ id: "LNW-FSG" }), "Wilfrid : « le formulaire vierge pour fwd et fsg »").toBe("lnw-fwd");
+    expect(originalSchluessel({ id: "LNW-FSG" }), "Proprietaire : « le formulaire vierge pour fwd et fsg »").toBe("lnw-fwd");
     expect(originalSchluessel({ id: "LNW-INFRAGO" })).toBe("lnw-infrago");
     expect(originalSchluessel({ id: "Irgendwas" })).toBeNull();
     expect(originalSchluessel(null)).toBeNull();
     expect(await hatOriginal(checklisteGabarit())).toBe(true);
   });
 
-  it("la Checkliste, la Kontrolle et le FWD servis sont les fichiers de Wilfrid, octet pour octet", () => {
+  it("la Checkliste, la Kontrolle et le FWD servis sont les fichiers de Proprietaire, octet pour octet", () => {
     const paare = [
       ["baustellen-checkliste", "docs/UPDATES-13/vorlagen/Josan_Baustellen_Checkliste_TEMPLATE_LEER.pdf"],
       ["interne-baustellenkontrolle", "docs/UPDATES-13/vorlagen/JOS-QM-FB-IBK-001_V3.1_Interne-Baustellenkontrolle_aktuel.pdf"],
@@ -171,7 +171,10 @@ describe("337 · le Leistungsnachweis sur le formulaire officiel", () => {
     expect(o["blatt1.1.gsmr"]).toBe("1");
     expect(o["blatt1.1.bemerkungen"]).toBe("2 x Sh2, 2 x EG, 1 x FA 350 m, Aufbau");
     const k = Object.keys(o);
-    expect(k.filter((x) => /\.(wgh|eb|pkwKm|svs|nk|uez|nz|sz|fz)$/.test(x))).toEqual([]);
+    expect(k.filter((x) => /\.(wgh|eb|pkwKm|nk|sz)$/.test(x))).toEqual([]);
+    // LN-ZUSCHLAG (Inhaber 30.10.2026) : SVS s'écrit sur chaque ligne de
+    // personnel, dans sa colonne du formulaire.
+    expect(o["blatt1.1.svs"]).toMatch(/^\d+(,\d+)?$/);
     expect(k.filter((x) => /lnNr/.test(x))).toEqual([]);
     expect(Math.max(...k.map((x) => Number((/^blatt\d+\.(\d+)\./.exec(x) || [0, 0])[1]))), "jamais au-delà de la dixième ligne")
       .toBeLessThanOrEqual(10);
@@ -200,7 +203,7 @@ describe("337 · le Leistungsnachweis sur le formulaire officiel", () => {
     expect(Object.keys(os).filter((k) => k.startsWith("unterschrift.auftraggeber"))).toEqual([]);
   }, 90000);
 
-  // 08.10.2026 · Wortlaut 450 : « Ceci n a pas sa place » (Wilfrid, sur la
+  // 08.10.2026 · Wortlaut 450 : « Ceci n a pas sa place » (Proprietaire, sur la
   // capture de la feuille annexe d'un Leistungsnachweis). Ce test disait le
   // contraire depuis le 02.10 : il dit maintenant la règle du 08.10.
   it("Wortlaut 450 : le Leistungsnachweis sort SANS feuille annexe, l'original seul", async () => {

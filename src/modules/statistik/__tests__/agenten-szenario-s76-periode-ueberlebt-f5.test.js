@@ -118,11 +118,13 @@ function aktivePeriode(html) {
 describe("① `gemerktePeriode` — quatre périodes connues, un défaut", () => {
   it("les quatre périodes du sélecteur se gardent telles quelles", () => {
     for (const p of PERIODEN) expect(gemerktePeriode(p), p).toBe(p);
-    expect(PERIODEN).toEqual(["tag", "woche", "monat", "jahr"]);
+    expect(PERIODEN).toEqual(["tag", "woche", "monat", "quartal", "jahr"]);   // 04.11.2026 · AUD-D17-004
   });
 
   it("tout le reste retombe sur « jahr » — le défaut d'hier, mot pour mot", () => {
-    for (const roh of [null, undefined, "", "  ", "quartal", "JAHR", 7, {}, []]) {
+    // 04.11.2026 · AUD-D17-004 : « quartal » est désormais une période connue ;
+    // l'exemple d'inconnu devient « halbjahr ».
+    for (const roh of [null, undefined, "", "  ", "halbjahr", "JAHR", 7, {}, []]) {
       expect(gemerktePeriode(roh), String(roh)).toBe("jahr");
     }
   });
@@ -150,7 +152,7 @@ describe("② `periodeLesen` / `periodeSchreiben` — la mémoire d'un onglet", 
 
   it("une valeur inventée n'entre pas dans la mémoire : on garde « jahr »", () => {
     const s = fakeSpeicher();
-    expect(periodeSchreiben(s, "quartal")).toBe("jahr");
+    expect(periodeSchreiben(s, "halbjahr")).toBe("jahr");   // 04.11.2026 · AUD-D17-004 : « quartal » est connu
     expect(periodeLesen(s)).toBe("jahr");
   });
 
@@ -203,7 +205,7 @@ describe("③ STATISTIK > Rentabilität je Baustelle — la période survit au F
   });
 
   it("les quatre périodes de S76 (tag/woche/monat/jahr) survivent, une par une", () => {
-    const wort = { tag: "Tag", woche: "Woche", monat: "Monat", jahr: "Jahr" };
+    const wort = { tag: "Tag", woche: "Woche", monat: "Monat", quartal: "Quartal", jahr: "Jahr" };   // 04.11.2026 · AUD-D17-004
     for (const p of PERIODEN) {
       periodeSchreiben(globalThis.sessionStorage, p);
       expect(aktivePeriode(ecran()), p).toBe(wort[p]);

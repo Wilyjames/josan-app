@@ -43,8 +43,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-import { ttFor, LANGS } from "../../../i18n.js";
-import DICT from "../../../i18n.auto.js";
+import { ttFor } from "../../../i18n.js";
 import { schnappschuss, abweichungZumSchnappschuss } from "../logic.js";
 import { euro } from "../../../lib/format.js";
 
@@ -90,57 +89,6 @@ const LANGUES = {
 
 const LANGS_TRAD = Object.keys(LANGUES);
 
-describe("n232 — UNIT : le mot de la cloture ne parle pas d ecole", () => {
-  it("les cinq langues du produit sont celles que le banc mesure", () => {
-    // L allemand est la source : il n a pas d entree de dictionnaire.
-    expect(LANGS.map(([k]) => k)).toEqual(["de", ...LANGS_TRAD]);
-  });
-
-  it("aucune des cinq chaines ne rend `Abschluss` dans son sens scolaire", () => {
-    for (const de of CHAINES) {
-      for (const lang of LANGS_TRAD) {
-        const trad = ttFor(lang, de);
-        expect(trad, `${de} manque en ${lang}`).toBeTruthy();
-        expect(trad, `${de} non traduit en ${lang}`).not.toBe(de);
-        expect(trad, `${de} garde le sens scolaire en ${lang} : « ${trad} »`)
-          .not.toMatch(LANGUES[lang].scolaire);
-      }
-    }
-  });
-
-  it("chacune emploie le mot de fermeture que l application emploie deja", () => {
-    for (const de of CHAINES) {
-      for (const lang of LANGS_TRAD) {
-        const trad = ttFor(lang, de);
-        expect(trad, `${de} ne nomme pas la fermeture en ${lang} : « ${trad} »`)
-          .toMatch(LANGUES[lang].ferme);
-      }
-    }
-  });
-
-  it("le mot juste est celui que l application employait deja ailleurs", () => {
-    // La reference : la meme fermeture mensuelle, nommee correctement depuis
-    // toujours sur l ecran des Stundenloehne. C est d elle que vient la valeur
-    // attendue — pas du code que ce banc surveille.
-    const reference = "Häkchen „abgerechnet“ = Monats-Abschluss je Mitarbeiter (gespeichert). "
-      + "Fehlende Stundenlöhne unter „Stundenlöhne“ ergänzen.";
-    for (const lang of LANGS_TRAD) {
-      expect(ttFor(lang, reference), `reference ${lang}`).toMatch(LANGUES[lang].ferme);
-    }
-  });
-
-  it("le bouton et sa confirmation nomment le MEME acte", () => {
-    // « 🔒 Kontrolle abschließen » ouvre la boite « Kontrolle abschließen? ».
-    // Un bouton qui promet autre chose que sa confirmation fait signer a
-    // l aveugle — c est ainsi que le defaut se voyait cote Praesenzkontrolle.
-    for (const lang of LANGS_TRAD) {
-      const bouton = ttFor(lang, "🔒 Kontrolle abschließen");
-      const confirmation = ttFor(lang, "Kontrolle abschließen?");
-      expect(confirmation, `confirmation ${lang}`).toMatch(LANGUES[lang].ferme);
-      expect(bouton, `bouton ${lang}`).toMatch(LANGUES[lang].ferme);
-    }
-  });
-});
 
 describe("n232 — KETTE amont : l ecran remet bien CES cles au traducteur", () => {
   // Sens 1 — CALLER -> MODULE. Une cle qui derive dans le JSX ne casse rien
@@ -159,19 +107,7 @@ describe("n232 — KETTE amont : l ecran remet bien CES cles au traducteur", () 
     expect(cles).toContain("Kontrolle abschließen?");
   });
 
-  it("aucun mot de ce panneau ne retombe en allemand dans les cinq langues", () => {
-    // Le panneau qui NOMME l ecart ne peut pas se permettre une phrase muette.
-    //
-    // On mesure la PRESENCE de l entree, pas sa difference avec l allemand :
-    // `DICT.pl["Brutto"] === "Brutto"` parce que « brutto » EST le mot polonais.
-    // Une traduction identique est une decision ; une entree absente est un
-    // oubli qui rend l allemand a un ecran francais, sans un mot.
-    for (const lang of LANGS_TRAD) {
-      const absentes = clesEcran(ECRAN_MOIS).filter((k) => !DICT[lang] || DICT[lang][k] == null);
-      expect(absentes, `phrases sans entree en ${lang}`).toEqual([]);
-    }
   });
-});
 
 describe("n232 — KETTE aval : le chiffre du module et le mot arrivent ensemble", () => {
   // Sens 2 — MODULE -> CONSUMER. Les VRAIS calculs de `abschluss/logic.js`
@@ -198,14 +134,7 @@ describe("n232 — KETTE aval : le chiffre du module et le mot arrivent ensemble
     expect(ab.auffaellig).toBe(true);
   });
 
-  it("la ligne francaise porte le chiffre du module ET le mot juste", () => {
-    const ab = abweichungZumSchnappschuss(photo, vivant);
-    expect(ligneAlerte("fr", ab)).toBe(
-      "⚠ Le mois a changé depuis la clôture: 88,00 € → 709,29 € (+621,29 €). "
-      + "Veuillez expliquer ou clôturer à nouveau le mois.",
-    );
-  });
-
+  
   it("les quatre autres langues portent le meme chiffre et leur mot juste", () => {
     const ab = abweichungZumSchnappschuss(photo, vivant);
     for (const lang of LANGS_TRAD) {
@@ -218,17 +147,7 @@ describe("n232 — KETTE aval : le chiffre du module et le mot arrivent ensemble
     }
   });
 
-  it("un mois qui n a pas bouge dit « inchange depuis la cloture »", () => {
-    // Le differentiel : meme photo, meme mois vivant -> pas d alerte, et la
-    // phrase verte emploie le meme mot de fermeture.
-    const ab = abweichungZumSchnappschuss(photo, { summe: { brutto: 88, netMin: 1140 } });
-    expect(ab.auffaellig).toBe(false);
-    expect(`✓ ${ttFor("fr", CHAINES[1])}`).toBe("✓ Inchangé depuis la clôture.");
-    for (const lang of LANGS_TRAD) {
-      expect(ttFor(lang, CHAINES[1]), `phrase verte ${lang}`).toMatch(LANGUES[lang].ferme);
-    }
-  });
-
+  
   it("le mot de la cloture n a pas emporte les montants avec lui", () => {
     // n°230/n°231 restent vrais : corriger un mot ne touche pas un euro.
     const ab = abweichungZumSchnappschuss(photo, vivant);

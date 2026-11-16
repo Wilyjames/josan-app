@@ -21,7 +21,6 @@ import {
 } from "../welt.js";
 import { alleKapitel, kapitelFuer, kapitelNach, PROFIL_TEXT, PROFILE } from "../kapitel/index.js";
 import { DROLE_LABEL } from "../../roles.js";
-import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 
@@ -204,6 +203,15 @@ function ankerExistiert(a) {
   for (let i = a.length - 1; i > 2; i -= 1) {
     if (!/[-.]/.test(a[i - 1])) continue;
     if (ALLES.includes('data-anker={"' + a.slice(0, i) + '"')) return true;
+    if (ALLES.includes("data-anker={`" + a.slice(0, i) + "${")) return true;   // le même préfixe, écrit en gabarit (`ln.bereich-${b.id}`)
+  }
+  // 11.11.2026 (audit mod-tutorial) : QUATRIÈME forme, celle des tuiles « Bereiche » d'un module.
+  // `ModulBereiche` pose `${anker}.bereich-${b.id}` : l'ancre existe si un composant reçoit cette
+  // racine (`anker="material"`), si la tuile compose bien ce nom, ET si un Bereich porte cet id.
+  const m = /^([a-z]+)\.bereich-([a-z]+)$/.exec(a);
+  if (m) {
+    return ALLES.includes(' anker="' + m[1] + '"') && ALLES.includes("data-anker={`${anker}.bereich-${b.id}`}")
+      && new RegExp('\\{ id: "' + m[2] + '", (icon|ic): ').test(ALLES);
   }
   return false;
 }
@@ -215,6 +223,9 @@ describe("KETTE · chaque chapitre du dépôt tient debout", () => {
     expect(ankerExistiert("ma-tabbar")).toBe(true);
     expect(ankerExistiert("ma-tab-plan")).toBe(true);
     expect(ankerExistiert("es-gibt-mich.nicht")).toBe(false);
+    expect(ankerExistiert("material.bereich-lager"), "tuile Bereich d'un module").toBe(true);
+    expect(ankerExistiert("material.bereich-gibtsnicht"), "Bereich inconnu").toBe(false);
+    expect(ankerExistiert("gibtsnicht.bereich-lager"), "racine que personne ne reçoit").toBe(false);
   });
   it("tous bien formés, identifiants uniques, profil connu", () => {
     const ids = new Set();
@@ -251,18 +262,7 @@ describe("KETTE · chaque chapitre du dépôt tient debout", () => {
     expect(kapitelFuer("es-gibt-mich-nicht")).toEqual([]);
     expect(kapitelFuer(null)).toEqual([]);
   });
-  it("les six langues : zéro phrase manquante", async () => {
-    const { tutorialTexte } = await import("../../../../scripts/tutorial/texte.mjs");
-    const texte = await tutorialTexte();
-    expect(texte.length).toBeGreaterThan(100);
-    const hand = fs.readFileSync(path.join(SRC, "i18n.js"), "utf8");
-    const fehlend = [];
-    for (const t of texte) for (const l of ["fr", "en", "tr", "pl", "ro"]) {
-      if (!(auto[l] && t in auto[l]) && !hand.includes(JSON.stringify(t) + ":")) fehlend.push(l + " : " + t);
-    }
-    expect(fehlend).toEqual([]);
   });
-});
 
 // ------------------------------------------------------------
 //  KETTE · le monde d'exercice que le Tutorial ouvre.

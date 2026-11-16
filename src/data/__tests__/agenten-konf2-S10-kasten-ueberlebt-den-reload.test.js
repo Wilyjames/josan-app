@@ -105,10 +105,20 @@ async function seiteOeffnen(ls, host) {
   //  qui NE RÉPOND JAMAIS, et on laisse passer un tour de boucle : ce qui
   //  restait en vol rencontre le vide, comme dans la vie. Ce qui est mesuré
   //  ensuite n'appartient qu'à la page qui vient de naître.
+  //
+  //  06.11.2026 (h2-mineurs-reprise) — LE SAS GARDE LE COMPTE. Seules les
+  //  ENTRÉES-SORTIES meurent avec la page ; son identité, non : un navigateur
+  //  qui détruit une page ne déconnecte personne. Depuis H2-ter (§13.8 · 2),
+  //  `kontoId() → null` n'est plus neutre : il veut dire « session morte,
+  //  personne de connu », et la saisie est garée `konto_unbekannt` (cas
+  //  couvert par h2ter-file-comptes ②). Un sas qui répondait null mesurait
+  //  donc une déconnexion que le rechargement ne contient pas.
   // ----------------------------------------------------------
   if (typeof globalThis.window !== "undefined" && globalThis.window && globalThis.window.storage) {
+    let kontoDerToten = null;
+    try { const f = globalThis.window.storage.kontoId; kontoDerToten = typeof f === "function" ? f.call(globalThis.window.storage) : null; } catch { kontoDerToten = null; }
     globalThis.window.storage = {
-      kontoId() { return null; },
+      kontoId() { return kontoDerToten; },
       get() { return new Promise(() => {}); },
       set() { return new Promise(() => {}); },
       subscribe() { return () => {}; },

@@ -8,7 +8,7 @@
 //  « Dimitri Deumeni » (fiche Stammdaten 0pufre4) et l'Excel écrit
 //  « Demeuni Prado Dimitri » ; la fusion a posé l'écriture de l'Excel. Sous ce
 //  nom, la paie, le Nachweis et la Doppelschicht ne retrouvent pas la fiche.
-//  Wilfrid, dans la boîte de question du 07.10 au soir : « Écrire « Dimitri
+//  Proprietaire, dans la boîte de question du 07.10 au soir : « Écrire « Dimitri
 //  Deumeni », le nom de sa fiche ».
 //
 //  CE QUE FAIT L'OUTIL, ET RIEN D'AUTRE : dans UNE semaine d'UN monde, chaque
@@ -24,6 +24,7 @@
 //      --von="Demeuni Prado Dimitri" --nach="Dimitri Deumeni" --maId=0pufre4 [--anwenden]
 //    node scripts/dispo/kw42-name-korrigieren.mjs --welt=prod --wiederherstellen=<ts> --anwenden
 // ============================================================
+import { historischGesperrt } from "../lib/historisch.mjs";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
@@ -133,7 +134,7 @@ async function main() {
       const eintrag = verlaufEintrag({
         aktion: "plan_name_korrigiert", ref: { tag: woche, maId: maId || null },
         details: `${treffer.length} Zelle(n) : « ${von} » → « ${nach} »`,
-        grund: "Wortlaut 414, relecture de la fusion — décision de Wilfrid du 07.10.2026",
+        grund: "Wortlaut 414, relecture de la fusion — décision de Proprietaire du 07.10.2026",
         vorher: von, nachher: nach,
       });
       const { neu } = eventlogAnhaengen(Array.isArray(jsonOderNull(log.value)) ? jsonOderNull(log.value) : [], eintrag);
@@ -143,4 +144,5 @@ async function main() {
   } catch (e) { console.log(`ATTENTION — trace au Verlauf non posée (${e && e.message ? e.message : e}) ; la semaine EST écrite.`); }
   console.log(`Retour possible : node ${WERKZEUG} --welt=${welt} --wiederherstellen=${ts} --anwenden`);
 }
+historischGesperrt("kw42-name-korrigieren");   // 06.11.2026 : fermé (écrivait state:eventlog en direct)
 main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });

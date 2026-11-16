@@ -1,0 +1,200 @@
+{
+ "basis": "http://localhost:5201",
+ "groessen": [
+  [
+   320,
+   640
+  ],
+  [
+   375,
+   812
+  ],
+  [
+   414,
+   896
+  ],
+  [
+   768,
+   1024
+  ],
+  [
+   1024,
+   768
+  ],
+  [
+   1440,
+   900
+  ],
+  [
+   568,
+   320
+  ],
+  [
+   844,
+   390
+  ]
+ ],
+ "rot": 16,
+ "erg": [
+  {
+   "w": 320,
+   "h": 640,
+   "R": [
+    {
+     "art": "J-verdeckt",
+     "was": "chat-fab"
+    },
+    {
+     "art": "J×FAB",
+     "was": "J 520..568 FAB 508..564"
+    },
+    {
+     "art": "FAB-über-Modal"
+    }
+   ],
+   "j": true,
+   "fab": true,
+   "zFab": "55",
+   "modal": {
+    "offen": true,
+    "fabOben": true
+   }
+  },
+  {
+   "w": 375,
+   "h": 812,
+   "R": [
+    {
+     "art": "J-verdeckt",
+     "was": "chat-fab"
+    },
+    {
+     "art": "J×FAB",
+     "was": "J 692..740 FAB 680..736"
+    },
+    {
+     "art": "FAB-über-Modal"
+    }
+   ],
+   "j": true,
+   "fab": true,
+   "zFab": "55",
+   "modal": {
+    "offen": true,
+    "fabOben": true
+   }
+  },
+  {
+   "w": 414,
+   "h": 896,
+   "R": [
+    {
+     "art": "J-verdeckt",
+     "was": "chat-fab"
+    },
+    {
+     "art": "J×FAB",
+     "was": "J 776..824 FAB 764..820"
+    },
+    {
+     "art": "FAB-über-Modal"
+    }
+   ],
+   "j": true,
+   "fab": true,
+   "zFab": "55",
+   "modal": {
+    "offen": true,
+    "fabOben": true
+   }
+  },
+  {
+   "w": 768,
+   "h": 1024,
+   "R": [
+    {
+     "art": "FAB-über-Modal"
+    }
+   ],
+   "j": true,
+   "fab": true,
+   "zFab": "55",
+   "modal": {
+    "offen": true,
+    "fabOben": true
+   }
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "R": [
+    {
+     "art": "FAB-über-Modal"
+    }
+   ],
+   "j": true,
+   "fab": true,
+   "zFab": "55",
+   "modal": {
+    "offen": true,
+    "fabOben": true
+   }
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "R": [
+    {
+     "art": "FAB-über-Modal"
+    }
+   ],
+   "j": true,
+   "fab": true,
+   "zFab": "55",
+   "modal": {
+    "offen": true,
+    "fabOben": true
+   }
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "R": [
+    {
+     "art": "J-verdeckt",
+     "was": "chat-fab"
+    },
+    {
+     "art": "J×FAB",
+     "was": "J 200..248 FAB 188..244"
+    },
+    {
+     "art": "FAB-über-Modal"
+    }
+   ],
+   "j": true,
+   "fab": true,
+   "zFab": "55",
+   "modal": {
+    "offen": true,
+    "fabOben": true
+   }
+  },
+  {
+   "w": 844,
+   "h": 390,
+   "R": [
+    {
+     "art": "FAB-über-Modal"
+    }
+   ],
+   "j": true,
+   "fab": true,
+   "zFab": "55",
+   "modal": {
+    "offen": true,
+    "fabOben": true
+   }
+  }
+ ]
+}

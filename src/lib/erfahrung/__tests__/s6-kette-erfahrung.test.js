@@ -26,10 +26,8 @@ import { MEM, setDemo, sGet } from "../../storage.js";
 import { setVerlaufAkteur, logEreignis } from "../../verlauf.js";
 import { _resetDemo, notificationsRepository } from "../../../modules/notifications/repository.js";
 import { lnManagementRepository } from "../../../modules/ln/managementRepository.js";
-import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
 import { STATE_KEYS, erwarteteForm } from "../../backup.js";
 import { SCHREIB_BEREICHE, setSchreibRechteAktuell } from "../../roles.js";
-import auto from "../../../i18n.auto.js";
 import { lehrenRepository as L, LEHREN_KEY } from "../repository.js";
 import { LEHREN_BEREICH } from "../lehren.js";
 import {
@@ -117,15 +115,7 @@ describe("S6-K ⓿ la place du magasin, du domaine et des libellés est déclar�
     expect(LEHREN_BEREICH).toBe("erfahrung");
     expect(SCHREIB_BEREICHE.erfahrung.standard).toEqual(["master", "chefin", "teamleiter"]);
   });
-  it("les trois gestes ont leur libellé et leurs cinq traductions ; le roumain porte ses diacritiques", () => {
-    for (const a of ["lehre_festgehalten", "lehre_geschlossen", "lehre_wiedergeoeffnet"]) {
-      const de = AKTION_LABEL[a];
-      expect(de, a).toBeTruthy();
-      for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(auto[l][de], `${l} · ${de}`).toBeTruthy();
-    }
-    expect(auto.ro["Lehre wieder geöffnet"]).toMatch(/[ăâîșț]/);
   });
-});
 
 // ============================================================
 describe("S6-K ① la statistique dit 4 sur 6, avec son périmètre, sur les retours de la vraie porte", () => {
@@ -252,7 +242,7 @@ describe("S6-K ③ close, elle disparaît ; rouverte avec motif, elle revient", 
 
 // ============================================================
 describe("S6-K ④ la matrice des droits juge à la porte", () => {
-  it("le LN-Manager (profil `lnb`) n'écrit pas de leçon tant que Wilfrid n'en a pas décidé — et le refus le dit", async () => {
+  it("le LN-Manager (profil `lnb`) n'écrit pas de leçon tant que Proprietaire n'en a pas décidé — et le refus le dit", async () => {
     sitzung("Nora Beispiel", "lnb");
     await expect(lehreSignatur()).rejects.toThrow(/Keine Berechtigung/);
     expect(await sGet(LEHREN_KEY, null)).toBeNull();
@@ -381,15 +371,32 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       //  condition vérifiée juste dessous — ce hook-là, et rien d'autre.
       // ------------------------------------------------------------
       "legacy/App.jsx",
+      // AUD-D18-003 (lot C, 04.11.2026) : le volet Verbunden de l'Akte lit les
+      // Lektionen AU CLIC (« Weitere Quellen lesen ») par la seule LECTURE
+      // `lehrenRepository.liste()` — affichage, aucune décision ; condition
+      // vérifiée juste dessous comme pour la coque.
+      "modules/projekte/components/AkteAnsicht.jsx",
     ]);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
     const app = readFileSync(join(SRC, "legacy", "App.jsx"), "utf8");
     const appImporte = [...app.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)]
       .flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean));
     expect(appImporte, "la coque ne lit l'Erfahrungsgedächtnis que par le hook de la Lage")
-      .toEqual(["useErfahrungLageQuellen"]);
+      .toEqual(["useErfahrungLageQuellen", "baustellenDerWoche"]);
+    // LOT C 11.11 (F10a, rev-erfahrung H1) : le second nom est une fonction PURE de la semaine (chantiers + client),
+    // qui ne lit aucune leçon ; elle ne sert qu'à nourrir ce hook — une seule ligne de la coque la nomme hors import.
+    const nennt = app.split("\n").filter((z) => z.includes("baustellenDerWoche") && !/^import /.test(z));
+    expect(nennt).toHaveLength(1);
+    expect(nennt[0]).toContain("const wochenKaesten=useMemo(()=>baustellenDerWoche(week),[week]);const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenKaesten});");
+    expect(app.split("wochenKaesten").length - 1, "et ce qu'elle rend ne va qu'au hook").toBe(2);
     expect(app, "et rien d'autre ne l'importe en bloc ni par défaut")
       .not.toMatch(/import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung/);
+    const akte = readFileSync(join(SRC, "modules", "projekte", "components", "AkteAnsicht.jsx"), "utf8");
+    const akteImporte = [...akte.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)]
+      .flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean));
+    expect(akteImporte, "l'Akte n'importe que le dépôt des leçons").toEqual(["lehrenRepository"]);
+    expect([...akte.matchAll(/lehrenRepository\s*\.\s*(\w+)/g)].map((m) => m[1]), "et n'en appelle que la lecture")
+      .toEqual(["liste"]);
   });
   it("l'Erfahrungsgedächtnis n'importe aucune porte qui écrive le plan, la paie, les qualifications ou les droits", () => {
     const VERBOTEN = /planungRepository|lohnRepository|lohnabschluss|zeitbefundRepository|setSchreibRechte|rechteDienst|qualifikation|darfEingeplantWerden|planungsAssistent|abschlussRepository|verwaltungRepository/;

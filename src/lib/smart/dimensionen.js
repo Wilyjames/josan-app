@@ -15,9 +15,9 @@
 //   · Wortlaut 385 : le concept s'exécute en entier, sans s'arrêter ;
 //   · Wortlaut 386 : à la fin, commit et déploiement sur les deux mondes ;
 //   · Wortlaut 387 : cette fenêtre coordonne toutes les autres ;
-//   · Wortlaut 388 : Wilfrid dort, le travail continue jusqu'à la fin.
+//   · Wortlaut 388 : Proprietaire dort, le travail continue jusqu'à la fin.
 //
-//  Wilfrid, clause 381 : « on ne ressent pas le smart dans l app..il est
+//  Proprietaire, clause 381 : « on ne ressent pas le smart dans l app..il est
 //  tres tres cacher … meme les 7 dimensions je ne les vois pas dans l app
 //  actuelle ». Les sept dimensions existaient dans `src/lib` sans qu'aucun
 //  écran ne les NOMME. Ce fichier est la table des sept mots : chaque phrase
@@ -102,7 +102,7 @@ export const REGEL_DIMENSION = Object.freeze({
   // La conformité : non-conformités, documents, rapport critique
   // (`lib/audit/*`, le Compliance-Radar du concept v1 §7).
   nk_wirksamkeit_offen: DIMENSION.RADAR,
-  nk_frist_ueberschritten: DIMENSION.RADAR,
+  nk_frist_ueberschritten: DIMENSION.RADAR, nk_bewertung_offen: DIMENSION.RADAR,   // QCM E4
   dokument_auffaelligkeit: DIMENSION.RADAR,
   bericht_kritisch: DIMENSION.RADAR,
   // Produite par la chaîne de remplacement (concept v1 §6, SMART v1 §5).
@@ -112,7 +112,7 @@ export const REGEL_DIMENSION = Object.freeze({
 /** La dimension d'une règle : `{ id, bekannt }`. `bekannt: false` quand la
  *  règle n'est pas nommée ici et tombe sur le Kompass par défaut. */
 export function dimensionVonRegel(regel) {
-  const r = String(regel == null ? "" : regel).trim();
+  const r = String(regel == null ? "" : regel).trim(); if (Object.prototype.hasOwnProperty.call(SCHALTER_REGEL_DIMENSION, r)) return { id: SCHALTER_REGEL_DIMENSION[r], bekannt: true };   // SMART CH7
   if (Object.prototype.hasOwnProperty.call(REGEL_DIMENSION, r)) {
     return { id: REGEL_DIMENSION[r], bekannt: true };
   }
@@ -141,3 +141,10 @@ export function dimensionZiel(id, erlaubt) {
   for (const v of liste) if (ok.has(v)) return v;
   return null;
 }
+
+/** SMART CH7 · 12.11.2026 — la dimension des règles portées par un
+ *  interrupteur (`SCHALTER_REGELN`, entscheidungen.js), hors de la table
+ *  REGEL_DIMENSION qui ne nomme que les règles de la maison. */
+export const SCHALTER_REGEL_DIMENSION = Object.freeze({
+  kette_schritt_wartet: DIMENSION.KETTE,
+});

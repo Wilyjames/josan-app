@@ -21,7 +21,7 @@
 //  CE QUE MESURE CE BANC — les portes réelles jouées sur le magasin en
 //  mémoire, et l'écran RENDU par react-dom/server. Rien n'est supposé.
 //
-//  LES ATTENDUS viennent de la règle posée par Wilfrid le 04.09.2026 :
+//  LES ATTENDUS viennent de la règle posée par Proprietaire le 04.09.2026 :
 //  « toute décision tranchée reste RÉVISABLE par un rôle habilité, avec un
 //  MOTIF obligatoire, une ligne de Verlauf avant/après, la cloche au
 //  demandeur quand il y en a un, et le verrou du mois clos qui refuse » —
@@ -143,8 +143,8 @@ describe("R6 · ③ l'écran RENDU : le droit décide, la lecture ne change pas"
     expect(ohneRecht, "…et du texte pour qui ne fait que lire").not.toMatch(/type="date"/);
     // LA LECTURE NE CHANGE PAS (commentaire de tête de l'écran, l.130-156)
     expect(ohneRecht, "le nom de l'occupant reste lisible").toMatch(/Marlène/);
-    expect(ohneRecht, "la date de début reste lisible").toMatch(/2026-06-01/);
-    expect(ohneRecht, "le loyer encaissé reste lisible").toMatch(/2026-07/);
+    expect(ohneRecht, "la date de début reste lisible").toMatch(/01\.06\.2026/);
+    expect(ohneRecht, "le loyer encaissé reste lisible").toMatch(/07\.2026/);
   });
 
   it("l'occupation CLOSE offre le retour nommé — plus un champ à vider", () => {

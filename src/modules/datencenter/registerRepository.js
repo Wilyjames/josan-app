@@ -114,8 +114,8 @@ const jetztIso = () => new Date().toISOString();
 export const VORSCHLAG_GLOCKE = "dokumentregister_vorschlag";
 export const ZEIGER_GLOCKE = "dokumentregister_zeiger";
 
-const glockeId = (z) => `${VORSCHLAG_GLOCKE}:${z.id}`;
-
+const glockeId = (z) => `${VORSCHLAG_GLOCKE}:${z.id}`; const zeigerSatz = (z) => `${ZIEL_WORT[z.ziel.art] || z.ziel.art} ${z.ziel.id} · ${ROLLE_WORT[z.rolle] || z.rolle}`;   // 11.11 rev (R1) : la cloche parle allemand (« Person … · weist nach »), pas la clé du magasin — mêmes mots que ZIEL_ART_LABEL/ZEIGER_ROLLE_LABEL de blicke.js, copiés ici pour ne pas tirer blicke dans le paquet de démarrage
+const ZIEL_WORT = Object.freeze({ person: "Person", kasten: "Baustelle", akte: "Akte", fahrzeug: "Fahrzeug", unterkunft: "Unterkunft", schicht: "Schicht", rechnung: "Rechnung", beleg: "Beleg", antrag: "Antrag", dokument: "Dokument" }); const ROLLE_WORT = Object.freeze({ betrifft: "betrifft", weistNach: "weist nach", decktSchichten: "deckt Schichten", rueckgabeVon: "Rückgabe von", anlageZu: "Anlage zu", ersetzt: "ersetzt" });
 // ------------------------------------------------------------
 //  08.10.2026 · Wortlaut 477 — DEUX ADRESSES QUE LA CLOCHE NE SAIT PAS LIRE.
 //  Ces deux cloches partaient vers « bereich:dateien » et « person:<nom> ».
@@ -139,7 +139,7 @@ async function vorschlagGlocke(z) {
       an: DATEIEN_GLOCKE_AN, typ: VORSCHLAG_GLOCKE, prioritaet: "info",
       id: glockeId(z),
       titel: "Vorgeschlagener Zeiger wartet auf Bestätigung",
-      text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}`,
+      text: zeigerSatz(z),
       ziel: { view: "datencenter" },   // 01.10 : « tab » est le monde du Mitarbeiter ; le Datencenter est une VUE de la Disposition (banc interaktion.notif-ziele-existent)
     });
   } catch (e) { console.warn("[dokumentregister] Vorschlag nicht zugestellt", e); return null; }
@@ -161,6 +161,12 @@ const poseurVon = (z, von) => (z.gesetztVon && z.gesetztVon !== von ? String(z.g
 async function zeigerGlocke(z, { art, grund, von }) {
   if (!z.bestaetigt) return null;
   const poseur = poseurVon(z, von);
+  // 05.11.2026 — CHAQUE FAIT RETIRE SON CONTRAIRE (§11.1). La clôture retire la
+  // cloche « wieder geöffnet », la réouverture celle de la clôture : sinon une
+  // seconde réouverture retrouvait sa cloche identique d'avant, `sende` la
+  // reconnaissait, et personne n'apprenait que le lien était revenu.
+  const gegen = art === "geschlossen" ? "geoeffnet" : "geschlossen";
+  try { await notificationsRepository.zurueckziehen(`${ZEIGER_GLOCKE}:${gegen}:${z.id}`); } catch { /* best-effort */ }
   try {
     return await notificationsRepository.sende({
       an: DATEIEN_GLOCKE_AN, typ: ZEIGER_GLOCKE, prioritaet: "wichtig",
@@ -168,7 +174,7 @@ async function zeigerGlocke(z, { art, grund, von }) {
       titel: art === "geschlossen"
         ? "Zuordnung eines Dokuments wurde zurückgenommen"
         : "Zurückgenommene Zuordnung wurde wieder geöffnet",
-      text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}${poseur ? " · " + poseur : ""}${grund ? " · " + grund : ""}`,
+      text: `${zeigerSatz(z)}${poseur ? " · " + poseur : ""}${grund ? " · " + grund : ""}`,
       ziel: { view: "datencenter" },   // 01.10 : « tab » est le monde du Mitarbeiter ; le Datencenter est une VUE de la Disposition (banc interaktion.notif-ziele-existent)
     });
   } catch (e) { console.warn("[dokumentregister] Zeiger-Glocke nicht zugestellt", e); return null; }
@@ -274,7 +280,7 @@ const _registerRoh = {
     if (!alt) return { refus: refus("ohne_wurzel", { wurzel: w }) };
     const zeiger = await _registerZeigerRoh.zeiger(w);
     if (zeiger.length) return { refus: refus("fiche_in_gebrauch", { wurzel: w, zeiger: zeiger.length }) };
-    await sSet(REGISTER_KEY, alle.filter((f) => f.wurzel !== w));
+    await sSet(REGISTER_KEY, alle.filter((f) => f.wurzel !== w), { entfernen: [w], grund });   // 3.5.4 (Listen-Wache) : le retrait est annoncé
     invalidateRegister();
     try {
       await logEreignis({
@@ -440,7 +446,26 @@ const _registerZeigerRoh = {
       });
     } catch { /* la trace réessaiera */ }
     const meldung = await zeigerGlocke(z, { art: "geoeffnet", grund: String(grund).trim(), von });
-    return { id: z.id, geaendert: true, zeiger: z, jetzt: jetzt || null, meldung };
+    // 24.10.2026 · LOT T10 (gate sweep ⑩) — LA QUESTION RETIRÉE DOIT REVENIR.
+    //
+    // Mesuré : BEWEIS-BANC-2026-12-04.jsonl:540, `avis: []`. Le Zeiger joué
+    // naît d'une PROPOSITION (`herkunft: "vorschlag"` → `bestaetigt: false`,
+    // l.356), et `zeigerGlocke` ne sonne — à juste titre — que pour un lien
+    // CONFIRMÉ : « un lien jamais confirmé ne sonne pas : personne ne
+    // s'appuyait dessus » (l.155-158).
+    //
+    // CE QUE PERSONNE N'AVAIT VU. La clôture, elle, retire la question de la
+    // proposition (`vorschlagGlockeZurueck`, l.408) — et sans condition. Une
+    // proposition close puis ROUVERTE redevenait donc « en attente de
+    // confirmation » pendant que sa question avait disparu de la boîte de la
+    // Verwaltung : plus personne ne pouvait la confirmer, parce que plus
+    // personne ne la voyait. Le retrait avait son pendant, la pose non.
+    //
+    // La question se repose donc par la MÊME fabrique et sous le MÊME
+    // identifiant (`dokumentregister_vorschlag:<id>`, l.117) : reposer deux
+    // fois ne sonne qu'une fois (règle 19).
+    const frage = z.bestaetigt ? null : await vorschlagGlocke(z);
+    return { id: z.id, geaendert: true, zeiger: z, jetzt: jetzt || null, meldung, frage };
   },
 
   /**

@@ -1,0 +1,644 @@
+{
+  "schema": "sim5-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "chapitre": 16,
+  "chapitre_title": "Nous constatons le travail et saisissons les heures",
+  "ligne": "Lohn (TRAIN LOHN) pour S081/S082 ; non joue pour S078/S079/S080/S083 (hors perimetre)",
+  "mesure_le": "2026-10-22T05:55:00+02:00",
+  "build_servi": "index-DDW1eYaE.js",
+  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "resume": "S081 (Durchfuehrung->Freigeben, lohn) et S082 (Lohn-Monat->Zeiterfassung, lohn) dependent de S080 (einsatzleiter), lui-meme NON JOUE par aucune ligne a ce jour (absent de tout ist/kapitel-*.json et de STATE.json). BLOCKED_ENV nomme pour les dix instances de Lohn, conformement a CONSIGNES-SIM5.md §5 (« une dependance pas encore jouee est un blanc nomme BLOCKED_ENV, jamais un echec »). S078, S079, S083 (comptes einsatzleiter et p-sim5-m0x) restent hors du perimetre de cette ligne (NOT_RUN, a jouer par S1-planung et S1-ma).",
+  "instances": [
+    {
+      "id": "S078-M01",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S078.P01",
+        "S078.P02",
+        "S078.P03",
+        "S078.P04",
+        "S078.P05",
+        "S078.N01",
+        "S078.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S078-M02",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S078.P01",
+        "S078.P02",
+        "S078.P03",
+        "S078.P04",
+        "S078.P05",
+        "S078.N01",
+        "S078.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S078-M03",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S078.P01",
+        "S078.P02",
+        "S078.P03",
+        "S078.P04",
+        "S078.P05",
+        "S078.N01",
+        "S078.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S078-M04",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S078.P01",
+        "S078.P02",
+        "S078.P03",
+        "S078.P04",
+        "S078.P05",
+        "S078.N01",
+        "S078.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S078-M05",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S078.P01",
+        "S078.P02",
+        "S078.P03",
+        "S078.P04",
+        "S078.P05",
+        "S078.N01",
+        "S078.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S079-M01",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S079.P01",
+        "S079.P02",
+        "S079.P03",
+        "S079.N01",
+        "S079.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-sim5-m01@josan-test.invalid (compte S1 seule) hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S079-M02",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S079.DENY"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-sim5-m02@josan-test.invalid (compte S1 seule) hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S079-M03",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S079.P01",
+        "S079.P02",
+        "S079.P03",
+        "S079.N01",
+        "S079.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-sim5-m03@josan-test.invalid (compte S1 seule) hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S079-M04",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S079.DENY"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-sim5-m04@josan-test.invalid (compte S1 seule) hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S079-M05",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S079.P01",
+        "S079.P02",
+        "S079.P03",
+        "S079.N01",
+        "S079.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-sim5-m05@josan-test.invalid (compte S1 seule) hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S080-M01",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S080.P01",
+        "S080.P02",
+        "S080.P03",
+        "S080.P04",
+        "S080.P05",
+        "S080.N01",
+        "S080.N02",
+        "S080.N03"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S080-M02",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S080.P01",
+        "S080.P02",
+        "S080.P03",
+        "S080.P04",
+        "S080.P05",
+        "S080.N01",
+        "S080.N02",
+        "S080.N03"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S080-M03",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S080.P01",
+        "S080.P02",
+        "S080.P03",
+        "S080.P04",
+        "S080.P05",
+        "S080.N01",
+        "S080.N02",
+        "S080.N03"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S080-M04",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S080.P01",
+        "S080.P02",
+        "S080.P03",
+        "S080.P04",
+        "S080.P05",
+        "S080.N01",
+        "S080.N02",
+        "S080.N03"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S080-M05",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S080.P01",
+        "S080.P02",
+        "S080.P03",
+        "S080.P04",
+        "S080.P05",
+        "S080.N01",
+        "S080.N02",
+        "S080.N03"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S081-M01",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S081.P01",
+        "S081.P02",
+        "S081.P03",
+        "S081.P04",
+        "S081.P05",
+        "S081.N01",
+        "S081.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S081-M02",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S081.P01",
+        "S081.P02",
+        "S081.P03",
+        "S081.P04",
+        "S081.P05",
+        "S081.N01",
+        "S081.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S081-M03",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S081.P01",
+        "S081.P02",
+        "S081.P03",
+        "S081.P04",
+        "S081.P05",
+        "S081.N01",
+        "S081.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S081-M04",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S081.P01",
+        "S081.P02",
+        "S081.P03",
+        "S081.P04",
+        "S081.P05",
+        "S081.N01",
+        "S081.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S081-M05",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S081.P01",
+        "S081.P02",
+        "S081.P03",
+        "S081.P04",
+        "S081.P05",
+        "S081.N01",
+        "S081.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S082-M01",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S082.P01",
+        "S082.P02",
+        "S082.P03",
+        "S082.P04",
+        "S082.P05",
+        "S082.N01",
+        "S082.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080, S081 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080, S081 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S082-M02",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S082.P01",
+        "S082.P02",
+        "S082.P03",
+        "S082.P04",
+        "S082.P05",
+        "S082.N01",
+        "S082.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080, S081 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080, S081 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S082-M03",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S082.P01",
+        "S082.P02",
+        "S082.P03",
+        "S082.P04",
+        "S082.P05",
+        "S082.N01",
+        "S082.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080, S081 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080, S081 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S082-M04",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S082.P01",
+        "S082.P02",
+        "S082.P03",
+        "S082.P04",
+        "S082.P05",
+        "S082.N01",
+        "S082.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080, S081 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080, S081 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S082-M05",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "ligne": "Lohn (TRAIN LOHN, 22.10, compte p-rolle-lohn prete par S2)",
+      "status": "BLOCKED_ENV",
+      "required_assertion_ids": [
+        "S082.P01",
+        "S082.P02",
+        "S082.P03",
+        "S082.P04",
+        "S082.P05",
+        "S082.N01",
+        "S082.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Depend de S080, S081 (compte p-rolle-einsatzleiter, ligne S1-planung), qui n a laisse aucune trace dans aucun ist/kapitel-*.json ni STATE.json a la lecture du 22.10 05h51 : dependance non jouee par une autre ligne, pas un echec de Lohn. Voir BLANC-LOHN-CH16-S080-01 (BLANCS.jsonl).",
+        "ferme_quand": "S1-planung joue S080, S081 et le pousse ; Lohn rejoue alors cette instance"
+      }
+    },
+    {
+      "id": "S083-M01",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M01",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S083.P01",
+        "S083.P02",
+        "S083.P03",
+        "S083.P04",
+        "S083.N01",
+        "S083.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S083-M02",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M02",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S083.P01",
+        "S083.P02",
+        "S083.P03",
+        "S083.P04",
+        "S083.N01",
+        "S083.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S083-M03",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M03",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S083.P01",
+        "S083.P02",
+        "S083.P03",
+        "S083.P04",
+        "S083.N01",
+        "S083.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S083-M04",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M04",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S083.P01",
+        "S083.P02",
+        "S083.P03",
+        "S083.P04",
+        "S083.N01",
+        "S083.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    },
+    {
+      "id": "S083-M05",
+      "chapitre": 16,
+      "scope": "PAR_MA",
+      "subject": "M05",
+      "status": "NOT_RUN",
+      "required_assertion_ids": [
+        "S083.P01",
+        "S083.P02",
+        "S083.P03",
+        "S083.P04",
+        "S083.N01",
+        "S083.N02"
+      ],
+      "ist": {},
+      "blanc": {
+        "cause": "Compte p-rolle-einsatzleiter@josan-test.invalid hors perimetre Lohn (p-rolle-lohn uniquement).",
+        "ferme_quand": "la ligne proprietaire de ce compte joue cette instance"
+      }
+    }
+  ],
+  "compteurs": {
+    "instances": 30,
+    "PASS": 0,
+    "FAILED": 0,
+    "BLOCKED_ENV": 10,
+    "NOT_RUN": 20,
+    "BLOCKED_CALENDAR": 0,
+    "SOLL_TO_DECIDE": 0
+  }
+}

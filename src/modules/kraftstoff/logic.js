@@ -9,7 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js"; import { mitVollHinweis } from "./k3Hinweise.js";   // KS-08 · 10-K4 (fichier à part : logic.js est cité par ligne)
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -54,7 +54,7 @@ import { activeLocale, tt } from "../../i18n.js";
 //  bouton que la porte refusera, et ne cache jamais une porte ouverte.
 // ------------------------------------------------------------
 export function darfFehlendesGeldBuchen(rolle, schreibRechte = null) {
-  if (rolle === "kraftstoff" || rolle === "master") return true;
+  if (rechtOderStandard("sonder.fehlendes_geld_buchen", rolle, ["kraftstoff", "master"])) return true;   // W4 · 27.10.2026
   const roh = schreibRechte && schreibRechte.kraftstoff;
   if (!Array.isArray(roh) || !roh.filter(istProfil).length) return false;
   return darfSchreiben("kraftstoff", rolle, schreibRechte);
@@ -236,7 +236,7 @@ export const KRAFTSTOFF_STATUS = [
 
 /** Chip de statut côté MA : couleur (classes .kf-chip.*) + libellé DE (clé tt).
  *
- *  24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : `key` s'ajoute au
+ *  24.09.2026 — ORDRE DE PROPRIETAIRE (100 % Seitenabdeckung) : `key` s'ajoute au
  *  même titre que `antraege/logic.js#statusInfo` (même défaut, même jour) —
  *  une recette qui ne lit que `farbe` ne peut pas distinguer deux statuts
  *  qui partagent une couleur. `key` porte le CODE du statut, jamais le mot
@@ -256,20 +256,111 @@ export function statusInfo(status) {
 
 /** Le Beleg de la transaction manque-t-il encore ? (badge rouge « Tankbeleg fehlt »).
  *  Rappels SANS blocage (§2.3) : le badge n'empêche aucune nouvelle Anfrage. */
-export function belegFehlt(anfrage) {
+// AUD-D11-307 (04.11.2026) — UN BELEG NE « MANQUE » PAS AVANT LA FAHRT.
+// Mesuré : « Fr 06.11.26 … ✓ FREIGEGEBEN 23,05 € · 🧾 BELEG FEHLT » en rouge
+// le 04.11, et « 1 Beleg(e) fehlen ». Le plein d'une Schicht à venir n'a pas
+// encore eu lieu : la pièce est ATTENDUE, pas manquante. Le jour de la Schicht
+// (ISO ou « 06.11.26 ») est comparé au jour de Berlin ; sans jour lisible,
+// rien ne change.
+function schichtTagDerAnfrage(a) {
+  const roh = String((a && a.schichtInfo && a.schichtInfo.datum) || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(roh)) return roh.slice(0, 10);
+  const m = roh.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);
+  if (!m) return "";
+  return `${m[3].length === 2 ? 2000 + +m[3] : m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}
+/** Vrai si la Schicht de la demande est APRÈS aujourd'hui (Berlin). */
+export function belegNochNichtFaellig(anfrage, now = new Date()) {
+  const t = schichtTagDerAnfrage(anfrage);
+  const heute = berlinTag(now);
+  return !!t && !!heute && t > heute;
+}
+/** HOTFIX 11.11 (Proprietaire, capture 14:42) : « joindre le Tankbeleg n est plus accessible ». Une Anfrage angenommen et payée pour
+ *  une Schicht À VENIR (on fait le plein la veille) : belegNochNichtFaellig rend belegFehlt faux — juste pour les relances et le badge
+ *  (le Beleg n est pas encore EN RETARD), mais l envoi disparaissait avec. Ici : le Beleg peut être ENVOYÉ dès que l argent est parti,
+ *  avant la Schicht, avec exactement les autres règles de belegFehlt (montant 0, Belegverlust, Rückzahlung, Beleg déjà là). */
+export function belegEinreichbar(anfrage, now = new Date()) {
+  if (belegFehlt(anfrage, now)) return true;
+  if (!belegNochNichtFaellig(anfrage, now)) return false;
+  return belegFehlt(anfrage, new Date(schichtTagDerAnfrage(anfrage) + "T12:00:00Z"));
+}
+export function belegFehlt(anfrage, now = new Date()) {
   if (!anfrage || !anfrage.transaktion) return false;
-  // Cahier §7 (Bloc 4.2) : un Belegverlust ENREGISTRÉ par le Tank-Manager
-  // clôt la chasse au Beleg — plus de badge, plus de Mahnungen.
-  if (anfrage.belegVerlust) return false;
+  if (belegNochNichtFaellig(anfrage, now)) return false;
+  if (belegJagdGeschlossen(anfrage)) return false;
   const b = anfrage.beleg;
   return !b || b.status === "fehlt";
+}
+
+/** BA-05 / K-03 (M2.audit-flotte) : les gardes qui CLOSENT la chasse au Beleg, sorties de
+ *  `belegFehlt` pour que le récap « mit Auto » (`mitAutoRecap`) juge comme lui. */
+export function belegJagdGeschlossen(anfrage) {
+  if (!anfrage) return true;
+  // AUD-D11-404 (04.11.2026) : « BELEG FEHLT SEIT 27 TAGEN » pour un versement de 0,00 € —
+  // sans argent parti (Freigabe à zéro voulue, n°108 Fahrgemeinschaft), aucun plein à justifier.
+  const t = anfrage.transaktion;
+  const gezahlt = t && t.betrag != null ? +t.betrag : anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : null;
+  if (gezahlt === 0) return true;   // un montant INCONNU n'est pas zéro : la chasse continue
+  // Cahier §7 (Bloc 4.2) : un Belegverlust ENREGISTRÉ par le Tank-Manager
+  // clôt la chasse au Beleg — plus de badge, plus de Mahnungen.
+  return !!(anfrage.belegVerlust || anfrage.fehlendesGeld || anfrage.rueckzahlungStatus === "offen" || anfrage.rueckzahlungStatus === "erledigt"); // 27.10.2026 (audit, défaut 4) : l'argent réclamé (Rückzahlung ouverte ou soldée) ou posé en fehlendes Geld clôt la chasse de la même façon
+}
+
+// ============================================================
+//  Q13c (04.11.2026, décision du propriétaire) — « CHAQUE VIREMENT DOIT
+//  AVOIR OBLIGATOIREMENT SON TANKBELEG » (AUD-D11-404 / AUD-D11-408).
+//
+//  LE FLUX, LU DANS LE CODE : `annehmen` envoie l'argent (transaction +
+//  Tankbeleg « fehlt ») AVANT le plein — c'est un Vorschuss, le reçu suit.
+//  Exiger le Beleg avant la Freigabe casserait le flux ; la forme la plus
+//  stricte compatible est donc : un versement SANS Tankbeleg reste « ohne
+//  Beleg » tant que la pièce n'est pas là, ne compte jamais comme réglé, et
+//  se montre au Leitstand et au Bericht.
+//
+//  `belegFehlt` reste le juge des RELANCES (badge rouge, Mahnungen 3/7/14) :
+//  il se tait pour une Schicht à venir, un Belegverlust enregistré (cahier
+//  §7), une Rückforderung. `auszahlungOhneBeleg` est le juge de l'ARGENT :
+//  un Belegverlust ne fait pas d'un versement un versement justifié.
+//  Sort seulement ce qui n'est plus un versement à justifier :
+//   · 0,00 € versé (Freigabe à zéro voulue, n°108) ;
+//   · le Beleg est là (eingereicht ou geprüft) ;
+//   · l'argent est revenu (Rückzahlung erledigt) ou est devenu une dette au
+//     compte du Mitarbeiter (fehlendes Geld, Schicht annulée — cahier §7).
+// ============================================================
+export function auszahlungOhneBeleg(anfrage) {
+  if (!anfrage || !anfrage.transaktion) return false;
+  const gezahlt = anfrage.transaktion.betrag != null ? +anfrage.transaktion.betrag : anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : null;
+  if (gezahlt === 0) return false;
+  const b = anfrage.beleg;
+  if (b && b.status && b.status !== "fehlt") return false;
+  if (anfrage.rueckzahlungStatus === "erledigt" || anfrage.fehlendesGeld) return false;
+  return true;
+}
+
+/** Les versements sans Tankbeleg, comptés : nombre, somme (au cent), ce qui
+ *  n'est pas encore dû (Schicht à venir) et ce dont la relance ne court plus
+ *  (Belegverlust, Rückforderung offen). `undefined` tant que la liste n'est
+ *  pas lue. */
+export function auszahlungenOhneBeleg(anfragen, now = new Date()) {
+  if (!Array.isArray(anfragen)) return undefined;
+  const liste = anfragen.filter((a) => auszahlungOhneBeleg(a));
+  let ct = 0;
+  for (const a of liste) {
+    const t = a.transaktion && a.transaktion.betrag != null ? +a.transaktion.betrag : +a.betragFreigegeben;
+    if (Number.isFinite(t)) ct += Math.round(t * 100);
+  }
+  return {
+    liste, n: liste.length, betrag: ct / 100,
+    nichtFaellig: liste.filter((a) => belegNochNichtFaellig(a, now)).length,
+    ohneMahnung: liste.filter((a) => !belegNochNichtFaellig(a, now) && !belegFehlt(a, now)),
+  };
 }
 
 // ------------------------------------------------------------
 //  CLAUSE 305 — LES DEUX SOURCES QUE LE MENU LISAIT ET QUE PERSONNE NE
 //  PRODUISAIT.
 //
-//  Wilfrid, clause 305 : « les menus n'ont pas de notification ». Les règles
+//  Proprietaire, clause 305 : « les menus n'ont pas de notification ». Les règles
 //  `kraftstoff_offen` et `beleg_fehlt` de la file des décisions lisent
 //  `kraftstoffOffen` et `belegeFehlen` ; `menueWelt` (App.jsx) ne les écrivait
 //  pas. Une source absente n'est pas zéro pour cette file : elle rend UNE
@@ -357,7 +448,7 @@ export function schichtWaehlbar(e) {
 }
 
 // ============================================================
-//  14.10.2026 · URGENCE (Wilfrid) — « pour la demande du carburant les
+//  14.10.2026 · URGENCE (Proprietaire) — « pour la demande du carburant les
 //  Schichten planifiées ne sont pas reconnues automatiquement ; le
 //  chargement des Schichten planifiées est un problème dans le compte des
 //  Mitarbeiter ».
@@ -431,6 +522,7 @@ export function stornoKandidaten(fuelreq = {}, zaehltNoch = null) {
 export const rund1 = (x) => Math.round((+x || 0) * 10) / 10;
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
 import { rund2 } from "../../lib/format.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 export { rund2 };
 
 /** Σ km des Umwege (km inconnus = 0 — le serveur recalculera). */
@@ -452,10 +544,10 @@ export function verbrauchFuer(typ, fahrzeug, cfg = {}) {
   return +cfg.auto > 0 ? +cfg.auto : 8;
 }
 
-/** Vorschlag € = km × verbrauch/100 × preis — arrondi AU CENTIME (comme round(…,2) SQL). */
-export function betragVorschlag(km, verbrauchL100, preisEurL) {
+/** Vorschlag € = km × (1 + Weg-Toleranz/100) × verbrauch/100 × preis — arrondi AU CENTIME (comme round(…,2) SQL). Sans 4ᵉ argument : la formule d'hier (0 %). La RÈGLE vit au repository (`verbrauchRegeln().wegToleranzProzent`, wegToleranz.js), jamais en dur ici. */
+export function betragVorschlag(km, verbrauchL100, preisEurL, wegToleranzProzent = 0) {
   if (km == null || !(verbrauchL100 > 0) || !(preisEurL > 0)) return null;
-  return rund2(km * verbrauchL100 / 100 * preisEurL);
+  return rund2(km * (1 + (+wegToleranzProzent > 0 ? +wegToleranzProzent : 0) / 100) * verbrauchL100 / 100 * preisEurL);
 }
 
 /** Mehr-km d'un détour : (start→umweg) + (umweg→ziel) − trajet direct, jamais négatif. */
@@ -474,7 +566,7 @@ export const umwegGueltig = (u) => !!(u && clean(u.adresse) && clean(u.grund));
 // Q28 — « GENAU laissait passer une adresse sans rue » (02.09.2026, agents).
 // La branche « avec virgule » ne demandait qu'UNE LETTRE de chaque côté :
 // « Mannheim, Deutschland », « Hallo, Welt », « a, b » traversaient l'étape
-// ② du Stepper et la route partait du centre d'une ville entière. Wilfrid a
+// ② du Stepper et la route partait du centre d'une ville entière. Proprietaire a
 // tranché : bug franc — on tient l'entrée 76 (« STRASSE + ORT OBLIGATOIRES,
 // DÉPART ET ARRIVÉE »). Une rue se reconnaît à son NUMÉRO : les deux
 // branches exigent maintenant la même chose, un chiffre du côté de la rue
@@ -489,6 +581,19 @@ export function adresseGenau(s) {
   const vorPlz = t.split(/\b\d{5}\b/)[0] || "";
   return /[A-Za-zÄÖÜäöüß]/.test(vorPlz) && /\d/.test(vorPlz)
     && /\b\d{5}\b\s+[A-Za-zÄÖÜäöüß]/.test(t);
+}
+
+/** R34 · U1 — le MÊME juge, dit au Kasten sans bloquer. « Mannheim
+ *  Hauptbahnhof » passait au Kasten sans un mot, puis la demande de carburant
+ *  la refusait. Rend "" quand l'adresse est vide ou genau. */
+export function adresseHinweis(s) {
+  const t = clean(s);
+  if (!t || adresseGenau(t)) return "";
+  // EXT-12 (28.10) : une PLZ n'est pas un numéro de maison. « 67346 Speyer »
+  // (Ort seul) recevait « Ort fehlt » ; seul un chiffre HORS PLZ, dans la
+  // première partie, dit qu'une rue est là.
+  const hatHausnummer = /\d/.test(t.replace(/\b\d{5}\b/g, " ").split(",")[0] || "");
+  return hatHausnummer ? "Adresse unvollständig (Ort fehlt)" : "Adresse unvollständig (Straße fehlt)";
 }
 
 // n°76 — l'adresse d'EXEMPLE du refus. C'est une DONNÉE, pas une phrase : une
@@ -528,7 +633,7 @@ export function ersteOffeneStufe(entwurf) {
 // ---------- Saldo (dérivé des bewegungen — jamais stocké côté KV) ----------
 export function saldoAus(bewegungen) {
   return rund2((bewegungen || []).reduce((s, b) => s + (+b.betrag || 0), 0));
-}
+} /** P073-F1 : le serveur retire `betrag` des écritures d'autrui pour certains profils (QM) — un montant ABSENT n'est pas 0 : le solde est inconnu. */ export const betragVerborgen = (bewegungen) => (bewegungen || []).some((b) => b && b.betrag == null);
 
 /** Différence Tankbeleg (sens serveur : beleg − gesendet ; négatif = dette MA). */
 export function belegDifferenz(belegBetrag, betragGesendet) {
@@ -556,6 +661,7 @@ export function belegDifferenz(belegBetrag, betragGesendet) {
 // ============================================================
 const BETRAG_RE = /(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d{1,4})[.,](\d{2})(?!\d)/g;
 const KEYWORD_RE = /(summe|gesamt|total|betrag|zu zahlen|brutto|zahlen|eur|€)/i;
+const ZAHLUNG_RE = /\b(bar|gegeben|r(?:ü|ue)ckgeld|wechselgeld|zur(?:ü|ue)ck)\b/i;   // BA-05 / K-07
 
 // ============================================================
 //  BUGS-947 S151-4 — UNE DATE N EST PAS UN MONTANT.
@@ -589,7 +695,7 @@ function betraegeAus(zeile) {
 // l'heuristique repartait sur ce qui restait des lignes à mot-clé — la TVA,
 // qui porte le même mot « EUR ». Le montant rendu n'était ni bon ni `null` :
 // il était FAUX et se présentait comme lu (n°242 : l'incertitude n'atteignait
-// pas celui qui décide). Wilfrid a tranché : au-delà de la borne, champ VIDE
+// pas celui qui décide). Proprietaire a tranché : au-delà de la borne, champ VIDE
 // et « à vérifier » — JAMAIS de substitution par un autre montant du ticket.
 const ausserhalbGrenze = (liste) => liste.some((x) => x > 500);
 
@@ -597,7 +703,9 @@ export function ocrBetragAusText(text) {
   const zeilen = String(text || "").split(/\r?\n/);
   const plausibel = (x) => x >= 0.5 && x <= 500;
   // 1) lignes à mot-clé — on prend le plus grand montant de ces lignes.
-  const kandidaten = zeilen.filter((z) => KEYWORD_RE.test(z)).flatMap(betraegeAus);
+  // BA-05 / K-07 (M2.audit-flotte) : les lignes du PAIEMENT (« BAR 100,00 », « RÜCKGELD 30,55 »,
+  // « GEGEBEN ») ne sont pas le montant du plein ; elles ne concourent plus, même si elles portent « EUR ».
+  const kandidaten = zeilen.filter((z) => KEYWORD_RE.test(z) && !ZAHLUNG_RE.test(z)).flatMap(betraegeAus);
   if (ausserhalbGrenze(kandidaten)) return null;   // Q27 : rien plutôt qu'un faux
   const mitKeyword = kandidaten.filter(plausibel);
   if (mitKeyword.length) return rund2(Math.max(...mitKeyword));
@@ -649,9 +757,9 @@ export function ocrFelderAusText(text) {
   const fz = t.match(KENNZEICHEN_RE);
   const fahrzeug = fz ? `${fz[1]}-${fz[2]} ${fz[3]}` : null;
   // Devise : l'euro se reconnaît au signe/au code ; tout le reste est incertain.
-  const waehrung = /€|\bEUR\b/i.test(t) ? "EUR" : /\bCHF\b/i.test(t) ? "CHF" : /\bPLN\b|ZŁ/i.test(t) ? "PLN" : null;
+  const waehrung = /€|\bEUR\b/i.test(t) ? "EUR" : /\bCHF\b/i.test(t) ? "CHF" : /\bPLN\b|ZŁ/i.test(t) ? "PLN" : null; const zm = t.match(/(?:^|\s)([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?(?=\s|$)/m); const uhrzeit = zm ? `${zm[1].padStart(2, "0")}:${zm[2]}` : null;   // 27.10.2026 (R3.2, Doppelbeleg) : l\'heure du ticket, quand elle se lit — deux pleins du même montant le même jour ne sont pas le même ticket
 
-  const felder = { betrag, betraege, datum, station, kraftstoff, menge, ticketNr, fahrzeug, waehrung };
+  const felder = { betrag, betraege, datum, station, kraftstoff, menge, ticketNr, fahrzeug, waehrung, uhrzeit };
   const unsicher = ["betrag", "datum", "station", "kraftstoff", "menge", "ticketNr", "fahrzeug", "waehrung"]
     .filter((k) => felder[k] == null);
   return { ...felder, unsicher };
@@ -749,8 +857,9 @@ export const MAHN_STUFEN = [
 //  garde exactement son comportement — même signature, mêmes gardes, même
 //  résultat : c'est le témoin de non-régression de cette réparation.
 // ------------------------------------------------------------
-export function belegFehltSeit(anfrage) {
-  if (!belegFehlt(anfrage)) return null;
+// BA-05 / K-06 : `now` descend jusqu'à `belegFehlt` (n°453 : un `jetzt` rejouable).
+export function belegFehltSeit(anfrage, now = new Date()) {
+  if (!belegFehlt(anfrage, now)) return null;
   const ab = (anfrage.transaktion && anfrage.transaktion.gesendetAm)
     || (anfrage.beleg && anfrage.beleg.createdAt) || null;
   if (!ab) return null;
@@ -759,7 +868,7 @@ export function belegFehltSeit(anfrage) {
 }
 
 export function belegFehltSeitTagen(anfrage, now = new Date()) {
-  const d = belegFehltSeit(anfrage);
+  const d = belegFehltSeit(anfrage, now);
   if (!d) return null;
   return Math.max(0, Math.floor((now - d) / 86400000));
 }
@@ -818,17 +927,17 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     const key = `ks-beleg-mahnung:${belegId}:${stufe.tage}`;
     // n°453 — `tage` CHOISIT l'étage, donc l'identifiant ; il n'entre PLUS
     // dans le message. Le fait, lui, a UN jour, et ce jour ne bouge jamais.
-    const seit = belegFehltSeit(a);
+    const seit = belegFehltSeit(a, jetzt);
     const seitWort = seit ? berlinDatum(seit) : null;
     if (a.maId) {
       soll.push(key);
-      meldungen.push({
+      meldungen.push(mitVollHinweis(beleg, {   // KS-08 · 10-K4 : la Freigabe entièrement compensée se dit
         id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
         prioritaet: stufe.prioritaet,
         titel: stufe.titel,
         text: seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text,
         ziel: { tab: "antr", bereich: "kraftstoff" },
-      });
+      }));
     }
     // Passé deux semaines, ce n'est plus au Mitarbeiter seul de s'en occuper.
     if (stufe.tage >= 14) {
@@ -906,11 +1015,11 @@ export function saldenListe({ anfragen, bewegungen, konten } = {}) {
     return {
       maId,
       name: namen.get(maId) || maId,
-      saldo: saldoAus(bew),
+      saldo: betragVerborgen(bew) ? null : saldoAus(bew), verborgen: betragVerborgen(bew),
       aufrechnung: !!((konten || {})[maId] || {}).aufrechnungFreigeschaltet,
       bewegungen: bew,
     };
-  }).sort((a, b) => a.saldo - b.saldo || a.name.localeCompare(b.name));
+  }).sort((a, b) => (a.saldo || 0) - (b.saldo || 0) || a.name.localeCompare(b.name));
 }
 
 // ---------- Bericht : volets Baustellen vs Besonderheiten ----------
@@ -1002,7 +1111,7 @@ export function berichtAggregat(anfragen, periode = "woche") {
   const summe = { baustellen: leererVolet(), besonderheiten: leererVolet() };
   for (const a of anfragen || []) {
     if (!a || a.status === "abgelehnt") continue;
-    const key = periodenKey(a.createdAt, periode);
+    const key = periodenKey(anfrageZeitpunkt(a), periode);   // R3.4 K2 : le jour de la Schicht
     if (!key) continue;
     if (!map.has(key))
       map.set(key, { key, label: periodenLabel(key, periode),
@@ -1043,6 +1152,50 @@ export function berichtAggregat(anfragen, periode = "woche") {
 export const GENEHMIGT_STATUS = ["angenommen", "ausgezahlt", "beleg_erhalten", "abgeschlossen"];
 export const istGenehmigt = (status) => GENEHMIGT_STATUS.includes(status);
 
+// ============================================================
+//  AUD-D11-401 (04.11.2026, S1) — UNE SCHICHT, UN TANKGELD.
+//  Mesuré sur staging : 3 × 1,48 € versés pour la MÊME Schicht du même
+//  Mitarbeiter, et quatre Schichten déjà payées (200–500 €) portaient une
+//  seconde Anfrage ouverte. `annehmen` contrôlait statut, Notiz, montant et
+//  mois — jamais « cette Schicht a-t-elle déjà son argent ? ».
+//  Rend l'AUTRE Anfrage déjà genehmigt pour (Mitarbeiter, schichtId), ou null.
+//  Une Besonderheit (schichtId absent) n'est jamais un doublon.
+// ============================================================
+export function schichtBereitsFreigegeben(anfragen = [], anfrage) {
+  const sid = anfrage && clean(anfrage.schichtId);
+  if (!sid) return null;
+  const wer = (x) => clean(x && (x.maId || x.name || x.maName)).toLowerCase();
+  const ich = wer(anfrage);
+  // cs4n (09.11.2026) : une Anfrage peut couvrir plusieurs jours (`fahrten`).
+  // Le doublon se juge sur CHAQUE jour : une Anfrage Mo–Mi déjà payée bloque
+  // une seconde Anfrage pour Di. Une Anfrage ancienne = son seul schichtId.
+  const meine = new Set(fahrtenDerAnfrage(anfrage).map((f) => f.schichtId));
+  meine.add(sid);
+  const ueberlappt = (x) => clean(x.schichtId) === sid
+    || fahrtenFreigegebenDer(x).some((f) => meine.has(f.schichtId));
+  return (anfragen || []).find((x) => x && x.id !== anfrage.id && ueberlappt(x)
+    && wer(x) === ich && istGenehmigt(x.status)) || null;
+}
+// AUD-D11-409 (04.11.2026) — LE JOUR ET LE MOIS À L'ALLEMANDE. L'écran montrait
+// « Sonntag 04/10/26 » (barres obliques d'un `schichtInfo.datum` écrit dans une
+// autre locale), l'OCR « 2026-10-28 » brut, et « (2026-09) » côté MA.
+// « 2026-10-28 » → « 28.10.2026 » ; « 04/10/26 » → « 04.10.26 » ; le reste inchangé.
+export function datumDe(s) {
+  const t = String(s == null ? "" : s).trim();
+  const iso = t.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T)/);
+  if (iso) return `${iso[3]}.${iso[2]}.${iso[1]}`;
+  const sl = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+  if (sl) return `${sl[1].padStart(2, "0")}.${sl[2].padStart(2, "0")}.${sl[3]}`;
+  return t;
+}
+/** « 2026-09 » → « September 2026 » ; le reste inchangé. */
+export function monatDe(s) {
+  const m = String(s == null ? "" : s).trim().match(/^(\d{4})-(\d{2})$/);
+  if (!m || +m[2] < 1 || +m[2] > 12) return String(s == null ? "" : s);
+  return new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(+m[1], +m[2] - 1, 15)));
+}
+export const DOPPEL_FREIGABE_FEHLER = "Für diese Schicht wurde bereits Tankgeld freigegeben — eine zweite Freigabe braucht einen Grund";
+
 // ------------------------------------------------------------
 //  DEFAUT n267 — LE MOIS MAIGRISSAIT QUAND LES JUSTIFICATIFS RENTRAIENT.
 //
@@ -1079,7 +1232,7 @@ export function genehmigteDesMonats(anfragen = [], monat = "") {
   const m = clean(monat);
   if (!m) return [];
   return (anfragen || []).filter((a) => a && istGenehmigt(a.status)
-    && periodenKey(a.createdAt, "monat") === m);
+    && periodenKey(anfrageZeitpunkt(a), "monat") === m);   // R3.4 K2 : même coupe que `berichtAggregat`, au jour de la Schicht
 }
 
 /** Anfragen genehmigt liées à une Schicht — par schichtId, optionnellement
@@ -1118,6 +1271,47 @@ export function schichtTag(schichtId) {
   return Number.isInteger(d) && d >= 0 && d <= 6 ? d : null;
 }
 
+// ------------------------------------------------------------
+//  R3.4 · K2 (Écran-tester, 27.10.2026) — LE JOUR D'UNE DEMANDE EST CELUI DE
+//  SA SCHICHT. Une demande déposée le 27.10 pour la Schicht du 03.11 se
+//  rangeait en KW44 / octobre (le jour du DÉPÔT) au lieu de KW45 / novembre.
+//  La Schicht se lit d'abord dans son id (`${week.tag}_${bi}_${d}_${pi}`, le
+//  week.tag « JJ.MM-JJ.MM.AA » nomme lundi et dimanche), puis dans
+//  `schichtInfo.datum` (ISO ou « JJ.MM.AA[AA] ») ; sans Schicht — une
+//  Besonderheit — le jour du dépôt reste le seul fait.
+//  Rendu : une date ISO à midi (aucun fuseau ne la fait changer de jour), à
+//  passer telle quelle à `periodenKey` ; `null` si rien n'est daté.
+// ------------------------------------------------------------
+const p2z = (n) => String(n).padStart(2, "0");
+function schichtTagAusId(schichtId) {
+  const teile = String(schichtId || "").split("_");
+  if (teile.length < 4) return null;
+  const d = schichtTag(schichtId);
+  const m = teile.slice(0, teile.length - 3).join("_").match(/^(\d{1,2})\.(\d{1,2})-(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/);
+  if (d == null || !m) return null;
+  const jahrSo = m[5].length === 2 ? 2000 + +m[5] : +m[5];
+  const jahrMo = +m[2] > +m[4] ? jahrSo - 1 : jahrSo;   // semaine à cheval sur l'an
+  const t = new Date(Date.UTC(jahrMo, +m[2] - 1, +m[1] + d, 12));
+  return isNaN(t) ? null : t.toISOString().slice(0, 10);
+}
+function tagAusText(roh) {
+  const s = String(roh || "").trim();
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})(?!\d)/);
+  if (!m) return null;
+  const jahr = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+  return `${jahr}-${p2z(m[2])}-${p2z(m[1])}`;
+}
+export function anfrageZeitpunkt(a) {
+  if (!a) return null;
+  if (!a.besonderheit) {
+    const t = schichtTagAusId(a.schichtId) || tagAusText(a.schichtInfo && a.schichtInfo.datum);
+    if (t) return t + "T12:00:00";
+  }
+  return a.createdAt || null;
+}
+
 /** Volet BESONDERE FAHRTEN (Wortlaut a) : Anfragen genehmigt SANS Schicht
  *  de la semaine ISO de `ankerIso` — plus récentes d'abord. */
 export function besondereFahrten(anfragen, ankerIso) {
@@ -1133,7 +1327,7 @@ export function besondereFahrten(anfragen, ankerIso) {
  *  « Fahrten » avec Start-/Endpunkte & Umwege réels. */
 export function anfragenImZeitraum(anfragen, periode, key) {
   return (anfragen || [])
-    .filter((a) => a.status !== "abgelehnt" && periodenKey(a.createdAt, periode) === key)
+    .filter((a) => a.status !== "abgelehnt" && periodenKey(anfrageZeitpunkt(a), periode) === key)   // R3.4 K2
     .sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
 }
 
@@ -1142,7 +1336,8 @@ export function anfragenImZeitraum(anfragen, periode, key) {
  *  Tankbeleg — « chaque anfrage accepter doit avoir son tankbeleg »).
  *  fahrten : [{ schichtId, name, datumIso, baustelle, uhrzeit, funktion,
  *  auto, zaehlt }] — anfragen : liste jointe du leitstand. */
-export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso }) {
+export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso, jetzt = new Date() }) {
+  const heuteBerlin = berlinTag(jetzt);   // AUD-D11-307 (04.11.2026)
   const key = periodenKey(ankerIso, periode);
   const jeSchicht = new Map();
   for (const a of anfragen || []) {
@@ -1164,8 +1359,12 @@ export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso })
       const anfrage = (f && f.schichtId && jeSchicht.get(f.schichtId)) || null;
       return { ...f, anfrage,
         ausAnfrage: !!(anfrage && istGenehmigt(anfrage.status) && !(f && f.auto)),
+        // AUD-D11-307 (04.11.2026) : une Schicht À VENIR n'a pas encore son plein —
+        // le Beleg y est attendu, pas manquant (« BELEG FEHLT » rouge le 04.11 pour le 06.11).
         belegFehlt: !!(anfrage && istGenehmigt(anfrage.status)
-          && (!anfrage.beleg || anfrage.beleg.status === "fehlt")) };
+          && (!anfrage.beleg || anfrage.beleg.status === "fehlt")
+          && !belegJagdGeschlossen(anfrage)   // BA-05 / K-03 : 0 €, Belegverlust, fehlendes Geld, Rückzahlung — comme belegFehlt()
+          && !(f && f.datumIso && heuteBerlin && String(f.datumIso).slice(0, 10) > heuteBerlin)) };
     })
     .filter((f) => f && (f.auto || f.ausAnfrage) && f.zaehlt !== false && f.datumIso
       && key != null && periodenKey(f.datumIso, "tag") != null
@@ -1225,7 +1424,11 @@ export function freigabeAbweichungen(anfragen) {
   const out = [];
   for (const a of anfragen || []) {
     if (!a || !GENEHMIGT_STATUS.includes(a.status)) continue;
-    const diff = freigabeAbweichung(a);
+    // AUD-D11-402 (04.11.2026) : un versement SANS Vorschlag (300 € mesurés) sortait de la
+    // liste — `freigabeAbweichung` rend null — et la « Summe Abweichung » perdait 300 €.
+    // Sans Vorschlag, l'écart EST le montant versé ; la ligne le dit (`ohneVorschlag`).
+    const ohneVorschlag = a.betragVorschlag == null && a.betragFreigegeben != null;
+    const diff = ohneVorschlag ? rund2(+a.betragFreigegeben || 0) : freigabeAbweichung(a);
     if (diff == null || Math.abs(diff) < 0.005) continue; // aucun écart
     out.push({
       id: a.id, name: a.name || a.maId,
@@ -1233,9 +1436,9 @@ export function freigabeAbweichungen(anfragen) {
         || (a.besonderheit ? ("⭐ " + (a.besonderheitGrund || "Besonderheit")) : (a.zielAdresse || "—")),
       vorschlag: +a.betragVorschlag || 0,
       freigegeben: +a.betragFreigegeben || 0,
-      differenz: diff,
-      notiz: a.bearbeitungNotiz || "",
-      bearbeiter: a.bearbeiter || "",
+      differenz: diff, ohneVorschlag,
+      notiz: (() => { const k = (a.revisionen || []).filter((r) => r && r.aktion === "freigabe_korrigiert").pop(); return k ? (a.bearbeitungNotiz ? a.bearbeitungNotiz + " · " : "") + "Korrektur " + euro(k.betragAlt) + " → " + euro(k.betragNeu) + ": " + (k.grund || "") : (a.bearbeitungNotiz || ""); })(),   // P063-F2 : le motif de la DERNIÈRE correction, pas seulement la note de l'ancienne Freigabe
+      bearbeiter: ((a.revisionen || []).filter((r) => r && r.aktion === "freigabe_korrigiert").pop() || {}).akteur || a.bearbeiter || "",
       datum: (a.transaktion && a.transaktion.gesendetAm) || a.updatedAt || a.createdAt || null,
     });
   }
@@ -1283,8 +1486,8 @@ export function kraftstoffProBaustelle(fuelreq, {
     }
   }
 
-  const passt = (a) => {
-    if (schichtPrefix && String(a.schichtId || "").startsWith(schichtPrefix)) return true;
+  const passt = (a) => { if (kastenKey && freigabeZieleAusserhalb(a, [{ baustelleKey: kastenKey }]).length) return false;   // 27.10.2026 (Inhaber 3) : libérée pour d'autres chantiers, la demande ne pèse pas sur celui-ci
+    if (schichtPrefix && String(a.schichtId || "").startsWith(schichtPrefix)) return true; if (weekTag != null && a.schichtId && !String(a.schichtId).startsWith(`${weekTag}_`)) return belegAnfrageIds.has(a.id);   // P083-F3 : une Anfrage de Schicht ne pèse que sur le Kasten de SA semaine (le canal Tankbeleg reste)
     if (namenSet.size) {
       if (namenSet.has(normName(a.schichtInfo && a.schichtInfo.baustelle))) return true;
       const ziel = normName(a.zielAdresse);
@@ -1407,10 +1610,14 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
     const z = (zuordnung || {})[b.id] || null;
     const auto = tankbelegAutoBaustelle(a, kaesten);
     let status, baustelleKey, baustelle;
-    const zz = zuordnungZiele(z);
+    // R3.4 K3 : une proposition de la MACHINE (`automatisch`, pas encore
+    // libérée) n'est pas « manuell zugeordnet » — personne n'a fait le geste.
+    const zz = z && z.automatisch && !istZuordnungFreigegeben(z) ? [] : zuordnungZiele(z);
+    const vorschlag = zz.length ? null : (zuordnungZiele(z)[0] || null);
     if (zz.length) { status = "manuell"; baustelleKey = zz[0].baustelleKey;
       baustelle = zz.length > 1 ? zz.map((t) => t.baustelle || t.baustelleKey).join(" + ") : (zz[0].baustelle || ""); }
     else if (auto) { status = "auto"; baustelleKey = auto.key; baustelle = auto.baustelle; }
+    else if (vorschlag) { status = "auto"; baustelleKey = vorschlag.baustelleKey; baustelle = vorschlag.baustelle || ""; }
     else if (a.besonderheit) { status = "pauschal"; baustelleKey = null; baustelle = ""; }
     else { status = "offen"; baustelleKey = null; baustelle = ""; }
     out.push({
@@ -1425,7 +1632,9 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
       note: z ? (z.note || "") : "",
       // Wortlaut 24.07 : la Zuordnung affiche QUI l'a faite et QUAND.
       herkunft: herkunftText(z),
-      autoKey: auto ? auto.key : null, autoBaustelle: auto ? auto.baustelle : "",
+      autoKey: auto ? auto.key : (vorschlag ? vorschlag.baustelleKey : null), autoBaustelle: auto ? auto.baustelle : (vorschlag ? vorschlag.baustelle || "" : ""),
+      datum: anfrageZeitpunkt(a),   // R3.4 K2 : le jour de la Schicht, pas celui du dépôt
+      automatisch: status === "manuell" && !!z && (z.modus === "automatisch" || z.automatisch === true),   // R3.4 K3 : rangée sans geste humain (dépôt qui reprend les Baustellen de la demande) ; EXT-02b K3 : et la reconnaissance de la machine, une fois libérée — la source reste la machine
       status, baustelleKey, baustelle,
       createdAt: b.createdAt || a.createdAt || "",
     });
@@ -1508,7 +1717,7 @@ export function fuelPrognose(data, fuelwk, weekTag) {
 export const RUECKZAHLUNG_GRUND = {
   storniert: "Schicht storniert",
   ausfall: "Ausfallschicht",
-  nicht_erschienen: "nicht zum Schicht erschienen / aus dem Plan entfernt",
+  nicht_erschienen: "nicht zur Schicht erschienen / aus dem Plan entfernt",
   // Bloc 17 : les CINQ cas de la mission — gelöscht et « non exécutée »
   // déclenchent aussi le remboursement.
   geloescht: "Schicht gelöscht",
@@ -1643,7 +1852,7 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
         grund = "nicht_durchgefuehrt"; // Bloc 17 : « non exécutée »
     }
     if (!grund) continue;
-    const betrag = a.betragFreigegeben != null ? +a.betragFreigegeben : betragDerAnfrage(a);
+    const betrag = rueckforderungBetrag(a, a.beleg); // 27.10.2026 (défaut 1) : l'écart du Beleg est déjà au compte — on ne réclame que le reste
     if (!(betrag > 0)) continue;
     out.push({ anfrage: a, grund, grundLabel: RUECKZAHLUNG_GRUND[grund], betrag: Math.round(betrag * 100) / 100 });
   }
@@ -1651,7 +1860,7 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
 }
 
 // ============================================================
-//  DÉCISION n°7 DE WILFRID (05.09.2026, ENTSCHEIDUNGEN-26, A) — « Écart de
+//  DÉCISION n°7 DE PROPRIETAIRE (05.09.2026, ENTSCHEIDUNGEN-26, A) — « Écart de
 //  12,57 € sur un Beleg (S51) : GARDER LE KRAFTSTOFF-KONTO, L'AFFICHER AUSSI
 //  DANS RÜCKZAHLUNGEN. »
 //
@@ -1673,7 +1882,7 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
 //  fois : `lohnabzugVorschlagen` lit déjà `schuldVon(bewegungen)`
 //  (repository.js) et `rueckzahlungErledigen({ art: "mit Lohn aufgerechnet" })`
 //  est un SECOND chemin vers la paie — l'homme serait retenu deux fois sur son
-//  salaire pour un seul écart. Wilfrid a tranché « garder le Konto ET
+//  salaire pour un seul écart. Proprietaire a tranché « garder le Konto ET
 //  l'afficher » : ces cas sont donc DÉRIVÉS, jamais écrits. Rien n'entre dans
 //  `state:fuelreq.rueckzahlungen`, aucune porte neuve ne s'ouvre vers la paie,
 //  et l'écran n'a pas de bouton qui réclamerait une seconde fois. Ce qui
@@ -1709,11 +1918,11 @@ export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzue
     // l'avance n'est pas une dette de l'homme.
     const verbucht = b.verbuchtDifferenz != null
       ? +b.verbuchtDifferenz
-      : Math.min(belegDifferenz(b.belegBetrag, b.betragGesendet), 0);
+      : Math.min(belegDifferenz(b.belegBetrag, belegBasis(b)), 0);
     if (!(verbucht < 0)) continue;
     const schuld = kontoSchuld(bewegungen, a.maId);
     const abzug = (lohnabzuege || [])
-      .filter((l) => l && l.maId === a.maId && l.status !== "abgelehnt" && l.status !== "storniert")
+      .filter((l) => l && l.maId === a.maId && !l.rueckzahlungId && l.status !== "abgelehnt" && l.status !== "storniert")
       .sort((x, y) => String(y.createdAt || "").localeCompare(String(x.createdAt || "")))[0] || null;
     out.push({
       anfrage: a, beleg: b,
@@ -1724,7 +1933,7 @@ export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzue
       gesendet: b.betragGesendet == null ? null : rund2(b.betragGesendet),
       belegBetrag: b.belegBetrag == null ? null : rund2(b.belegBetrag),
       geprueft: b.status === "geprueft",
-      status: schuld > 0 ? "offen" : "ausgeglichen",
+      status: betragVerborgen((bewegungen || []).filter((x) => x && x.maId === a.maId)) ? "verborgen" : schuld > 0 ? "offen" : "ausgeglichen",
       kontoSchuld: schuld,
       lohnabzugStatus: abzug ? abzug.status : null,
     });
@@ -1735,7 +1944,7 @@ export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzue
 // RELECTURE LOT C (23.10) : une fonction neuve se pose APRES la derniere
 // ligne — rien, avant cette ligne, ne change de numero.
 
-/** Ordre de Wilfrid, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
+/** Ordre de Proprietaire, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
  *  doppel ca doit signaler ». `doppelBelege` (doppelbeleg.js) juge déjà DEUX
  *  Belege donnés — AUCUNE autorité neuve ici, cette fonction rassemble
  *  seulement les AUTRES Belege RÉELS à lui présenter : toute Anfrage de
@@ -1751,7 +1960,7 @@ export function doppelbelegSignale(beleg, anfragen) {
   return doppelBelege(beleg, andere);
 }
 
-/** ORDRE DE WILFRID (23.10 05h05, §0 bis — CONSIGNES-SIM5.md, commit
+/** ORDRE DE PROPRIETAIRE (23.10 05h05, §0 bis — CONSIGNES-SIM5.md, commit
  *  6acf3aacf) : « un montant DANS LA TOLERANCE se libère SEUL, HORS
  *  TOLERANCE il attend une main. » Base de comparaison (ses mots) :
  *  l'estimation (= `betragVorschlag`, déjà le km×verbrauch/100×prix
@@ -1784,4 +1993,340 @@ export function korrekturBrauchtHand({ betragVorschlag, betragNeu, schwelleProze
   const abweichungCent = Math.abs(neuCent - vorschlagCent);
   const schwelleX10 = Math.round(schwelleGedeckelt * 10); // deja au dixieme (point ④)
   return abweichungCent * 1000 > schwelleX10 * vorschlagCent;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 · AUDIT KRAFTSTOFF (défaut 1) — CE QUE LE BELEG A DÉJÀ PORTÉ
+//  AU COMPTE. Un Beleg plus petit que le versement pose sa différence au
+//  Kraftstoff-Konto dès le dépôt (`tankbeleg_differenz`, puis les
+//  `korrektur` de la Prüfung et du nachreichen) ; `verbuchtDifferenz` en est
+//  la somme, toujours ≤ 0. Quand la Schicht tombe ensuite, l'argent à
+//  réclamer n'est plus le versement entier mais le RESTE : versement +
+//  verbuchtDifferenz. Une seule lecture pour la réclamation
+//  (`rueckzahlungsFaelle`) et pour la dette (`vorschussFehlend`) — sinon
+//  50 € reçus finissaient en −70 € au compte.
+//  Un Beleg encore « fehlt » (ou absent) n'a rien porté : 0.
+// ------------------------------------------------------------
+export function verbuchteBelegDifferenz(beleg) {
+  if (!beleg || beleg.status === "fehlt") return 0;
+  const v = beleg.verbuchtDifferenz != null ? +beleg.verbuchtDifferenz
+    : Math.min(belegDifferenz(beleg.belegBetrag, belegBasis(beleg)), 0);
+  return Number.isFinite(v) && v < 0 ? rund2(v) : 0;
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — ENTSCHEID DES INHABERS (3) : `freigegebenFuer` est TENU.
+//  À la libération d'une demande qui sert plusieurs chantiers, le Kraftstoff-
+//  Manager coche les Schichten servies (`LeitstandAnfragen`, `schichtId` =
+//  `${weekTag}_${bi}_${tag}`) ; la liste était écrite et lue par personne.
+//  Désormais un Tankbeleg de cette demande ne se rattache qu'à ces chantiers
+//  (`${weekTag}|${bi}`), et la demande ne pèse que sur eux. Sans liste — une
+//  demande d'un seul chantier, ou d'avant — rien n'est restreint. La même règle
+//  est jugée côté serveur (migration 20261027100000).
+// ------------------------------------------------------------
+export function freigabeZieleAusserhalb(anfrage, ziele = []) {
+  const frei = (anfrage && Array.isArray(anfrage.freigegebenFuer) ? anfrage.freigegebenFuer : [])
+    .map((x) => clean(x)).filter(Boolean);
+  if (!frei.length) return [];
+  return (ziele || []).filter((z) => {
+    const m = /^(.*)\|(\d+)$/.exec(String((z && z.baustelleKey) || ""));
+    if (!m) return false;
+    const praefix = `${m[1]}_${m[2]}_`;
+    return !frei.some((f) => f.startsWith(praefix));
+  });
+}
+
+/** La demande d'un Tankbeleg, par beleg → transaktion → anfrage ; `null` pour
+ *  un Beleg du Postfach (sans transaction). */
+export function anfrageDesBelegs(fuelreq, belegId) {
+  const S = fuelreq || {};
+  const b = (S.belege || []).find((x) => x && x.id === belegId);
+  if (!b || !b.transaktionId) return null;
+  const tx = (S.transaktionen || []).find((t) => t && t.id === b.transaktionId);
+  return (tx && (S.anfragen || []).find((a) => a && a.id === tx.anfrageId)) || null;
+}
+
+/** Le refus d'une Zuordnung hors de la Freigabe, ou `null`. */
+export function freigabeZielFehler(fuelreq, belegId, rec) {
+  const aus = freigabeZieleAusserhalb(anfrageDesBelegs(fuelreq, belegId), zuordnungZiele(rec));
+  if (!aus.length) return null;
+  return "Dieser Tankbeleg ist nur für die freigegebenen Baustellen verwendbar — nicht für "
+    + aus.map((z) => clean(z.baustelle) || z.baustelleKey).join(", ");
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — UNE RÉCLAMATION, UNE RÈGLE (Inhaber-Entscheide Kraftstoff,
+//  coordinateur : « celle dont la Lohn-Aufrechnung a besoin, et qu'elle soit
+//  la seule »). Ce qu'une demande tombée réclame : le montant LIBÉRÉ — l'argent
+//  envoyé ET la dette ancienne que la libération a compensée
+//  (`aufrechnung`) —, moins l'écart du Beleg déjà porté au compte. C'est le
+//  chiffre de la Rückzahlung, donc de sa ligne de paie (Entscheid 1) ; et c'est
+//  désormais celui de « fehlendes Geld », qui ne réclamait que l'argent envoyé :
+//  la dette compensée restait éteinte pour un trajet qui n'a pas eu lieu.
+// ------------------------------------------------------------
+export function rueckforderungBetrag(anfrage, beleg) {
+  const a = anfrage || {};
+  const basis = a.betragFreigegeben != null ? +a.betragFreigegeben : betragDerAnfrage(a);
+  return rund2((Number.isFinite(basis) ? basis : 0) + verbuchteBelegDifferenz(beleg));
+}
+
+// ------------------------------------------------------------
+//  27.10.2026 — FACHFRAGE ENTSCHIEDEN (coordinateur, « rechnerisch
+//  eindeutig ») : la dette ancienne compensée à la libération (`aufrechnung`)
+//  compte comme VERSÉE. Un Tankbeleg se compare donc au montant LIBÉRÉ
+//  (`betragAusgezahlt`, posé à la libération et à sa correction), comme le
+//  fait la Statistik — plus à l'argent liquide seul (`betragGesendet`, qui
+//  reste ce qui a été envoyé, et ce que les textes disent « gesendet »).
+//  Un Beleg d'avant n'a pas le champ : il retombe sur l'envoyé.
+//  50 € libérés, 10 € compensés, 40 € envoyés, Beleg 40 € → 10 € dus.
+// ------------------------------------------------------------
+export function belegBasis(beleg) {
+  const b = beleg || {};
+  const v = b.betragAusgezahlt != null ? +b.betragAusgezahlt : +b.betragGesendet;
+  return Number.isFinite(v) ? v : 0;
+}
+
+// ============================================================
+//  27.10.2026 — ORDRE DU INHABER (R3.2, Doppel-Tankbeleg) : un vrai second
+//  Beleg qui ressemble CERTAINEMENT à un Beleg déjà envoyé ne passe que par
+//  un geste nommé, avec motif. Le droit porte un nom
+//  (`kraftstoff.doppelbeleg_freigeben`, semé côté serveur pour les rôles qui
+//  ont `kraftstoff.bearbeiten`) ; côté client il se lit comme le geste voisin
+//  du même domaine, « fehlendes Geld » (`darfFehlendesGeldBuchen`) : le profil
+//  Kraftstoff, le Master, ou un profil à qui le tableau des droits a ouvert
+//  l'écriture du domaine Kraftstoff.
+// ============================================================
+export const DOPPELBELEG_RECHT = "kraftstoff.doppelbeleg_freigeben";
+export function darfDoppelbelegFreigeben(rolle, schreibRechte = null) {   // W4 → hatRecht('kraftstoff.doppelbeleg_freigeben') : nach dem Merge von fix/w4-rechte rechtOderStandard('kraftstoff.doppelbeleg_freigeben', rolle, ["kraftstoff","master"]) (src/lib/rechteSpeicher.js)
+  return darfFehlendesGeldBuchen(rolle, schreibRechte);
+}
+
+// ============================================================
+//  AUDIT 05.11.2026 · LOT E7 · AUD-BACK-G6-013 — LE STATUT D'UNE ZUORDNUNG,
+//  TOUJOURS DANS SA LISTE FERMÉE.
+//  Prod : 7 lignes sur 15 de `kraftstoff_kv_eintraege` sans `status`. Le
+//  dépôt du Mitarbeiter (`belegEinreichen`, repository.js « zuordnungAendern(
+//  beleg.id, () => ({ ziele, note, modus, von, ts })) ») et les deux gestes du
+//  LN-Management (`tankbelegZuordnen`, `tankbelegMehrfachZuordnen`) posaient
+//  une attribution SANS statut ; seule la proposition de la machine
+//  (`belegAutoZuordnen`) en portait un (« vorschlag »).
+//  La liste fermée : « vorschlag » (proposée par la machine, ne compte nulle
+//  part) et « freigegeben » (décidée par un humain, compte). Le statut posé
+//  est EXACTEMENT ce que `istZuordnungFreigegeben` lisait déjà : un geste
+//  humain (sans `automatisch`) vaut tout de suite → « freigegeben » ; une
+//  proposition sans statut valide reste une proposition → « vorschlag ».
+//  Aucun calcul ne change ; aucune ligne existante n'est réécrite.
+// ============================================================
+export const ZUORDNUNG_STATUS = Object.freeze(["vorschlag", "freigegeben"]);
+/** L'attribution telle qu'elle s'écrit : `status` dans la liste fermée. `null`/`undefined` (retirer, ne rien écrire) passent tels quels. */
+export function zuordnungMitStatus(rec) {
+  if (!rec || typeof rec !== "object" || Array.isArray(rec)) return rec;
+  if (ZUORDNUNG_STATUS.includes(rec.status)) return rec;
+  return { ...rec, status: istZuordnungFreigegeben(rec) ? "freigegeben" : "vorschlag" };
+}
+
+/** 05.11.2026 · LOT 10 — LA VERSION LUE D'UNE FREIGABE (garde CAS de
+ *  `freigabeKorrigieren`). Drehbuch 02.12, cas-sitzung-b : une session qui a
+ *  lu la carte AVANT la correction d'une autre ne doit pas écraser en
+ *  silence. La version = le montant libéré ET le nombre de corrections déjà
+ *  tracées : un montant revenu à l'identique (A → B → A) ne blanchit pas une
+ *  lecture périmée. L'écran la prend quand il ouvre la révision ; la porte la
+ *  recalcule sur le magasin et refuse si elles diffèrent. */
+export function freigabeStand(a) {
+  if (!a) return null;
+  const betrag = a.betragFreigegeben == null ? "-" : String(rund2(a.betragFreigegeben));
+  return betrag + "#" + (Array.isArray(a.revisionen) ? a.revisionen.length : 0);
+}
+
+// ============================================================
+//  cs4n (09.11.2026, Proprietaire) — UNE ANFRAGE, PLUSIEURS JOURS.
+//  Le MA choisit, parmi SES jours planifiés de la même Schicht, jusqu'à quel
+//  jour la demande vaut ; une seule Anfrage couvre N trajets. Le Manager peut
+//  n'en accorder qu'une partie (jours ou trajets) ; le montant suit.
+//    fahrten            : [{ schichtId, datumIso, tagLabel, wege }] (écrit par le MA)
+//    fahrtenFreigegeben : [{ schichtId, wege }]                     (Manager, protégé)
+//  Une Anfrage ANCIENNE (sans `fahrten`) = 1 jour, 1 trajet : rien ne se perd.
+// ============================================================
+const wegeVon = (f) => (Number.isInteger(+f.wege) && +f.wege > 0 ? +f.wege : 1);
+
+/** Les jours (trajets) demandés. Ancienne Anfrage → son seul jour, 1 trajet ;
+ *  Besonderheit sans Schicht → []. */
+export function fahrtenDerAnfrage(a) {
+  if (!a) return [];
+  if (Array.isArray(a.fahrten) && a.fahrten.length) {
+    return a.fahrten.filter((f) => f && clean(f.schichtId))
+      .map((f) => ({ ...f, schichtId: clean(f.schichtId), wege: wegeVon(f) }));
+  }
+  const sid = clean(a.schichtId);
+  if (!sid) return [];
+  const t = anfrageZeitpunkt(a);
+  return [{ schichtId: sid, datumIso: t ? String(t).slice(0, 10) : null,
+    tagLabel: (a.schichtInfo && a.schichtInfo.tagLabel) || null, wege: 1 }];
+}
+
+/** Les jours (trajets) accordés. Sans liste explicite : tout ce qui a été
+ *  demandé si l'Anfrage est genehmigt, rien sinon. */
+export function fahrtenFreigegebenDer(a) {
+  if (!a || !istGenehmigt(a.status)) return [];   // une liste posée au DÉPÔT ne vaut rien tant que le Manager n'a pas accordé
+  const verlangt = fahrtenDerAnfrage(a);
+  if (Array.isArray(a.fahrtenFreigegeben)) {
+    const nachId = new Map(verlangt.map((f) => [f.schichtId, f]));
+    return a.fahrtenFreigegeben.filter((f) => f && nachId.has(clean(f.schichtId)))
+      .map((f) => ({ ...nachId.get(clean(f.schichtId)), wege: wegeVon(f) }));
+  }
+  return verlangt;
+}
+
+/** Nombre total de trajets d'une liste de fahrten. */
+export function wegeSumme(fahrten) {
+  return (fahrten || []).reduce((s, f) => s + wegeVon(f || {}), 0);
+}
+
+/** Montant d'une liste de trajets : betragJeFahrt × Σwege, arrondi au centime. */
+export function betragFuerFahrten(betragJeFahrt, fahrten) {
+  if (betragJeFahrt == null || !Number.isFinite(+betragJeFahrt)) return null;
+  return rund2(+betragJeFahrt * wegeSumme(fahrten));
+}
+
+const isoLokal = (d) => {
+  if (!d) return null;
+  if (typeof d === "string") return d.slice(0, 10);
+  const t = d instanceof Date ? d : new Date(d);
+  if (isNaN(t)) return null;
+  const p = (n) => String(n).padStart(2, "0");
+  return `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`;
+};
+// L'id d'une Schicht sans son jour : `${weekTag}_${bi}_${d}_${pi}` → `${weekTag}_${bi}_${pi}`.
+const ohneTag = (sid) => {
+  const t = String(sid || "").split("_");
+  return t.length < 4 ? null : [...t.slice(0, -2), t[t.length - 1]].join("_");
+};
+
+/** Les jours planifiés de la MÊME Schicht (même semaine, même bloc, même
+ *  poste) à partir du jour choisi, dans l'ordre — ce que le MA peut couvrir
+ *  avec une seule Anfrage. `schichten` = sortie de useMeineSchichten. */
+export function tageDerSchicht(schichten, gewaehlt) {
+  const sid = gewaehlt && clean(gewaehlt.schichtId);
+  const schluessel = ohneTag(sid);
+  if (!schluessel) return gewaehlt ? [gewaehlt] : [];
+  const ab = isoLokal(gewaehlt.datum) || "";
+  const gesehen = new Set();
+  return (schichten || [])
+    .filter((s) => s && ohneTag(s.schichtId) === schluessel && (isoLokal(s.datum) || "") >= ab)
+    .filter((s) => (gesehen.has(s.schichtId) ? false : gesehen.add(s.schichtId)))
+    .sort((x, y) => String(isoLokal(x.datum)).localeCompare(String(isoLokal(y.datum))));
+}
+
+/** Les fahrten d'une Anfrage « du jour choisi jusqu'à `bisSchichtId` ».
+ *  `wegeJe` : { schichtId → nombre de trajets } (1 par défaut). */
+export function fahrtenBis(schichten, gewaehlt, bisSchichtId, wegeJe = {}) {
+  const tage = tageDerSchicht(schichten, gewaehlt);
+  const ende = tage.findIndex((s) => s.schichtId === bisSchichtId);
+  const auswahl = ende >= 0 ? tage.slice(0, ende + 1) : tage.slice(0, 1);
+  return auswahl.map((s) => ({ schichtId: s.schichtId, datumIso: isoLokal(s.datum),
+    tagLabel: s.tag != null ? String(s.tag) : null, wege: wegeVon({ wege: wegeJe[s.schichtId] }) }));
+}
+
+/** Garde de la Freigabe partielle : chaque jour accordé doit avoir été
+ *  demandé, et pas plus de trajets que demandés. Rend un message ou null. */
+export function fahrtenFreigabeFehler(a, fahrtenFreigegeben) {
+  if (fahrtenFreigegeben == null) return null;
+  if (!Array.isArray(fahrtenFreigegeben)) return "Freigegebene Fahrten: ungültige Angabe.";
+  // Ne rien accorder, c'est « ablehnen » (avec son motif) ; 0 € voulu = des jours, montant 0.
+  if (!fahrtenFreigegeben.length) return "Mindestens eine Fahrt freigeben — sonst bitte ablehnen.";
+  const nachId = new Map(fahrtenDerAnfrage(a).map((f) => [f.schichtId, f]));
+  const gesehen = new Set();   // BA-05 F-04 (NON COUVERT n°12 de M2) : un jour n'est payé qu'une fois, comme au dépôt
+  for (const f of fahrtenFreigegeben) {
+    const v = f && nachId.get(clean(f.schichtId));
+    if (!v) return "Freigegebene Fahrt gehört nicht zu dieser Anfrage.";
+    if (gesehen.has(v.schichtId)) return "Freigegebene Fahrten: jeder Tag nur einmal.";
+    gesehen.add(v.schichtId);
+    const w = +f.wege;
+    if (!Number.isInteger(w) || w < 1) return "Freigegebene Fahrten: Anzahl muss mindestens 1 sein.";
+    if (w > v.wege) return "Mehr Fahrten freigegeben als beantragt.";
+  }
+  return null;
+}
+
+/** Plafond de trajets par jour (cs4n, tranché par B le 09.11 : aller-retour
+ *  = 1 trajet ; au-delà de 4 par jour, c'est une Besonderheit à expliquer). */
+export const WEGE_JE_TAG_MAX = 4;
+
+/** Garde du DÉPÔT : `fahrten` facultatif ; s'il est là, chaque jour est un
+ *  jour de la MÊME Schicht que `schichtId`, celui-ci en fait partie, pas de
+ *  doublon, 1 à WEGE_JE_TAG_MAX trajets par jour. Rend un message ou null. */
+export function fahrtenEinreichenFehler(a) {
+  if (!a || a.fahrten == null) return null;
+  if (!Array.isArray(a.fahrten) || !a.fahrten.length) return "Fahrten: ungültige Angabe.";
+  const sid = clean(a.schichtId);
+  if (!sid || a.besonderheit) return "Mehrere Fahrten gibt es nur für eine geplante Schicht.";
+  const schluessel = ohneTag(sid);
+  const gesehen = new Set();
+  for (const f of a.fahrten) {
+    const id = f && clean(f.schichtId);
+    if (!id || ohneTag(id) !== schluessel) return "Fahrt gehört nicht zu dieser Schicht.";
+    if (gesehen.has(id)) return "Ein Tag ist doppelt angegeben.";
+    gesehen.add(id);
+    const w = f.wege == null ? 1 : +f.wege;
+    if (!Number.isInteger(w) || w < 1 || w > WEGE_JE_TAG_MAX)
+      return `Fahrten pro Tag: 1 bis ${WEGE_JE_TAG_MAX}.`;
+  }
+  return gesehen.has(sid) ? null : "Der gewählte Tag fehlt in den Fahrten.";
+}
+
+/** « Mo 09.11., Di 10.11. · 3 Fahrten » — le texte que voit le MA (et le
+ *  Manager) pour une période. null pour 1 jour à 1 trajet : l'affichage
+ *  d'une Anfrage ancienne ne change pas. */
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+export function fahrtenText(fahrten, { immer = false } = {}) {
+  const f = (fahrten || []).filter(Boolean);
+  const n = wegeSumme(f);
+  if (!f.length || (n <= 1 && !immer)) return null;
+  const tage = f.map((x) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(x.datumIso || ""));
+    if (!m) return "?";
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+    return `${WT[d.getUTCDay()]} ${m[3]}.${m[2]}.${(+x.wege || 1) > 1 ? ` ×${+x.wege}` : ""}`;
+  });
+  return `${tage.join(", ")} · ${n} ${n === 1 ? "Fahrt" : "Fahrten"}`;
+}
+
+/** Le montant qui suit les trajets accordés (null si rien à proposer). */
+export function betragFuerWahl(a, wahl) {
+  const verlangt = fahrtenDerAnfrage(a);
+  const n = verlangt.reduce((s, f) => s + (+wahl[f.schichtId] || 0), 0);
+  if (a.betragJeFahrt != null && Number.isFinite(+a.betragJeFahrt)) return rund2(+a.betragJeFahrt * n);
+  const gesamt = wegeSumme(verlangt);
+  return a.betragVorschlag != null && gesamt > 0 ? rund2(+a.betragVorschlag * n / gesamt) : null;
+}
+
+// Audit métier 10.11.2026 (tank-fuhrpark m1) — une Schicht déjà couverte par une Anfrage vivante du même Mitarbeiter
+// (Schicht principale, Baustelle servie ou jour d'une demande multi-jours). Rend l'Anfrage, ou null. Le manager reste
+// la porte (« Schicht schon bezahlt », motif obligatoire) ; ceci n'est que l'avertissement à l'étape ①.
+export function anfrageFuerSchicht(anfragen, schichtId) {
+  if (!schichtId) return null;
+  return (Array.isArray(anfragen) ? anfragen : []).find((a) => a && !["abgelehnt", "storniert", "verworfen", "zurueckgezogen"].includes(String(a.status || "").toLowerCase())
+    && (a.schichtId === schichtId || (a.baustellen || []).some((b) => b && b.schichtId === schichtId)
+      || (a.fahrten || []).some((f) => f && f.schichtId === schichtId))) || null;
+}
+
+
+// Audit métier 10.11.2026 (tank-fuhrpark m3) — la Notiz de Freigabe porte, pour le Verlauf, la trace du contrôle
+// interne (« [Unterkunft-Prüfung: …] » devant, « · Trotz Hinweis (…): … » derrière). Le MA ne lit que la Notiz.
+// On ne touche pas ce qui est stocké : seul l'affichage côté MA est filtré.
+export function notizFuerMa(text) {
+  let s = String(text == null ? "" : text);
+  s = s.replace(/^\s*\[Unterkunft-Prüfung:[^\]]*\]\s*/, "");
+  s = s.replace(/\s*·\s*Trotz Hinweis \([\s\S]*$/, "");
+  return s.trim();
+}
+
+// Audit métier 10.11.2026 (tank-fuhrpark m5) — après une Freigabe PARTIELLE, la carte du Leitstand ne montrait que
+// les jours demandés. Rend le texte des jours/trajets ACCORDÉS quand il diffère de la demande, sinon null.
+export function fahrtenFreigabeAbweichung(a) {
+  if (!a || !Array.isArray(a.fahrtenFreigegeben)) return null;
+  const frei = fahrtenFreigegebenDer(a);
+  if (!frei.length) return null;
+  const t = fahrtenText(frei, { immer: true });
+  return t && t !== fahrtenText(fahrtenDerAnfrage(a), { immer: true }) ? t : null;
 }

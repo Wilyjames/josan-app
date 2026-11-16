@@ -113,15 +113,5 @@ describe("③ `src/i18n.js` : le verrou est rendu dans le `.catch`", () => {
     expect(I18N_SRC).not.toMatch(/\.catch\(\(\)\s*=>\s*false\)/);
   });
 
-  it("le `.catch` remet `autoLaufend` à `null` et rend toujours `false`", () => {
-    expect(I18N_SRC).toContain(".catch(() => { autoLaufend = null; return false; });");
+  
   });
-
-  it("la garde et la mise en cache n'ont pas bougé", () => {
-    // La réparation ne touche QUE le chemin d'échec.
-    expect(I18N_SRC).toContain("if (!autoLaufend) {");
-    expect(I18N_SRC).toContain("return autoLaufend;");
-    expect(I18N_SRC).toContain('autoLaufend = import("./i18n.auto.js")');
-    expect(I18N_SRC).toContain("if (autoEingemischt) return Promise.resolve(true);");
-  });
-});

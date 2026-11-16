@@ -33,7 +33,7 @@ import { MEM, setDemo, setGlobalDemo } from "../../../../src/lib/storage.js";
 import { setVerlaufAkteur } from "../../../../src/lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../../src/lib/roles.js";
 import { lohnsaetzeVergessen } from "../../../../src/lib/lohnsaetze.js";
-import { notificationsRepository, _resetDemo, meldungUnveraendert } from "../../../../src/modules/notifications/repository.js";
+import { notificationsRepository, _resetDemo, meldungUnveraendert, nichtAvisMotif } from "../../../../src/modules/notifications/repository.js";
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
 import { torenNeuSetzen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
 
@@ -113,6 +113,51 @@ export function tiefeKopie(x, vu = new Map()) {
   const c = structuredClone(x); vu.set(x, c); return c;
 }
 
+// ------------------------------------------------------------
+//  LA COPIE DES ARGUMENTS N'EST PAS LA COPIE D'UN MONDE (31.10.2026 · GS-0)
+// ------------------------------------------------------------
+//  `tiefeKopie` ci-dessus tient la garde du MONDE : un monde qui porte une
+//  fonction ou un symbole LÈVE, et doit continuer de lever — sans elle, un
+//  monde impossible traverserait le banc en silence. Cette garde est juste,
+//  et elle reste armée : rien ici ne la touche.
+//
+//  CE QU'ELLE N'EST PAS. Un ARGUMENT D'APPEL peut être une fonction par
+//  CONTRAT. `abwesenheitTor.erfassen` refuse de partir sans son écrivain
+//  (`src/modules/abwesenheit/repository.js:68-69`, « Diese Tuer schreibt nie
+//  allein — der Schreiber fehlt ») : `setAntraege` reste l'unique écrivain de
+//  `state:antraege`, et l'écran le passe à la porte. Recopier CES arguments
+//  avec la garde du monde retirait ce que la porte exige, puis le banc en
+//  accusait la porte — « l'essai a levé : async (liste) => … » sur la cellule
+//  IDEMPOTENCE de cette porte, au geste
+//  `2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3`.
+//
+//  CE QUE CELLE-CI FAIT, ET RIEN DE PLUS. Les fonctions et les symboles sont
+//  PARTAGÉS — la même référence, comme le pouce de l'utilisateur renvoie le
+//  même formulaire. Tout le reste est copié comme avant : une porte qui
+//  annote son entrée ne transmet donc toujours rien au rejeu, les cycles
+//  restent gardés par la carte `vu`, et toute forme que ce module ne connaît
+//  pas (Date, Map, Set, tampons) retombe sur `tiefeKopie`, garde comprise.
+/** Copie des ARGUMENTS d'un appel : partage les fonctions, copie le reste. */
+export function kopieDerArgumente(x, vu = new Map()) {
+  const t = typeof x;
+  if (t === "function" || t === "symbol") return x;
+  if (x === null || t !== "object") return x;
+  const deja = vu.get(x);
+  if (deja !== undefined) return deja;
+  if (Array.isArray(x)) {
+    const n = new Array(x.length); vu.set(x, n);
+    for (let i = 0; i < x.length; i++) n[i] = kopieDerArgumente(x[i], vu);
+    return n;
+  }
+  const proto = Object.getPrototypeOf(x);
+  if (proto === Object.prototype || proto === null) {
+    const o = {}; vu.set(x, o);
+    for (const k of Object.keys(x)) o[k] = kopieDerArgumente(x[k], vu);
+    return o;
+  }
+  return tiefeKopie(x, vu);
+}
+
 const kopie = (x) => (x === undefined ? undefined : tiefeKopie(x));
 
 /** Les avis de la démo, copiés. */
@@ -126,6 +171,66 @@ export async function zustandNehmen() {
 }
 
 /** Rend un état pris par `zustandNehmen` (ou lu d'un instantané). */
+/** La surcharge des droits d'un magasin (app:stammdaten.schreibrechte), ou null. */
+export function rechteVon(mem) {
+  const sd = mem && mem["app:stammdaten"];
+  const o = sd && sd.schreibrechte;
+  return o && typeof o === "object" && Object.keys(o).length ? o : null;
+}
+
+// ============================================================
+//  14.11.2026 · UNE REMISE EN PLACE N'EST PAS UNE ÉMISSION.
+//
+//  LE DÉFAUT, mesuré. `zustandSetzen` reposait les avis d'un monde enregistré
+//  en les faisant passer par `notificationsRepository.sendeAlle` — la porte
+//  d'ÉMISSION. Depuis que cette porte refuse ce qui n'est PAS un avis (P72,
+//  décision du propriétaire : un refus dans le lot refuse le lot, parce qu'une
+//  cloche passée sous silence serait pire), un monde enregistré qui porte un
+//  objet mal formé faisait JETER la remise en place, et le jour ne se jouait
+//  plus du tout. Six essais de `m4-rejeu-des-presumes` mouraient ainsi :
+//  2026-12-06, 12-11, 12-14, 12-15, 2027-01-06 et la chaîne du 12-06.
+//
+//  ET L'OBJET EST RÉEL, PAS UNE HYPOTHÈSE : UNE seule entrée, la même dans 19
+//  instantanés (propres jusqu'au 2026-12-04, porteurs du 2026-12-05 au
+//  2027-01-07). C'est le descripteur `basis` d'un geste de couverture, fusionné
+//  au contexte d'acteur et rangé comme une cloche sous un id FABRIQUÉ, du temps
+//  où la porte l'acceptait. Le geste qui l'a produit ATTEND un refus : c'est son
+//  métier, et lui donner un destinataire le détruirait.
+//
+//  CE QUE FAIT CE TRI, ET CE QU'IL NE FAIT PAS. Il n'ADOUCIT RIEN : la règle de
+//  la porte reste intacte, et rien n'est réécrit. Il reconnaît seulement qu'une
+//  REMISE EN PLACE doit reproduire un monde, pas le réémettre : ce qui n'est pas
+//  un avis ne peut pas être reposé, donc on l'écarte — mais JAMAIS en silence.
+//  On le COMPTE et on le NOMME, à l'écran et pour les bancs
+//  (`letzteAussortierung()`). Un monde taré reste visible comme taré.
+//
+//  LA RÈGLE N'EST PAS RECOPIÉE ICI. `nichtAvisMotif` vient du dépôt lui-même
+//  (notifications/repository.js) : une règle recopiée dans l'outil dériverait de
+//  celle de la porte, et le jour où l'une changerait l'autre mentirait.
+//
+//  AUCUN NOM DE PERSONNE DANS L'AVERTISSEMENT. Ces entrées portent un champ
+//  `akteur` qui est un nom ; on ne nomme que l'`id`, le `clientRequestId` (qui
+//  dit QUEL geste l'a produite) et le motif de la règle.
+//  Banc : src/__tests__/lauf4/banc-remise-en-place-sans-emission.test.js.
+// ============================================================
+let AUSSORTIERT = [];
+/** Ce que la DERNIÈRE remise en place a écarté : [{ id, geste, motif }]. */
+export const letzteAussortierung = () => AUSSORTIERT.map((x) => ({ ...x }));
+/** Sépare ce qui peut être reposé de ce qui n'est pas un avis. Ne jette jamais. */
+export function avisAussortieren(liste) {
+  const avis = [], aussortiert = [];
+  for (const n of Array.isArray(liste) ? liste : []) {
+    const motif = nichtAvisMotif(n);
+    if (!motif) { avis.push(n); continue; }
+    aussortiert.push({
+      id: (n && typeof n === "object" && n.id) || null,
+      geste: (n && typeof n === "object" && n.clientRequestId) || null,
+      motif,
+    });
+  }
+  return { avis, aussortiert };
+}
+
 export async function zustandSetzen(z) {
   const wochen = new Set([...Object.keys(MEM), ...Object.keys(z.mem || {})]
     .filter((k) => k.startsWith("plan:week:")).map((k) => k.slice("plan:week:".length)));
@@ -134,13 +239,24 @@ export async function zustandSetzen(z) {
   setDemo(true);
   setGlobalDemo(false);
   setVerlaufAkteur(null);
-  setSchreibRechteAktuell(null);
+  // 05.11.2026 : la surcharge des droits est celle du magasin rendu (App.jsx
+  // l'y relit à chaque changement des Stammdaten), plus « aucune » d'office —
+  // un droit retiré par la matrice reste retiré jusqu'à ce qu'on le rende.
+  setSchreibRechteAktuell(rechteVon(MEM));
   lohnsaetzeVergessen();
   await torenNeuSetzen();
   _resetDemo();
   const gesaet = await notificationsRepository.meldungenVomTyp(null);
   await notificationsRepository.zurueckziehenAlle(gesaet.map((n) => n.id));
-  if (z.meldungen && z.meldungen.length) await notificationsRepository.sendeAlle(kopie(z.meldungen));
+  AUSSORTIERT = [];
+  if (z.meldungen && z.meldungen.length) {
+    const { avis, aussortiert } = avisAussortieren(kopie(z.meldungen));
+    AUSSORTIERT = aussortiert;
+    if (aussortiert.length) console.warn(`[bac] remise en place : ${aussortiert.length} entrée(s) `
+      + "ÉCARTÉE(S) — ce ne sont pas des avis, elles ne peuvent pas être reposées :\n"
+      + aussortiert.map((x) => `  · ${x.id || "(sans id)"} | geste ${x.geste || "(inconnu)"} | ${x.motif}`).join("\n"));
+    if (avis.length) await notificationsRepository.sendeAlle(avis);
+  }
   // LA BASE DE LA FUSION DU PLAN vit hors de MEM (`_basis`, planung.js:710,
   // sans remise à zéro exportée) : la semaine que CETTE page a lue en dernier.
   // Après un essai, elle garderait la semaine du bac à sable, et la fusion
@@ -162,6 +278,7 @@ export async function imSandkasten(z, fn) {
 // ------------------------------------------------------------
 const VOLATIL = /^(id|uid|uuid|ts|at|zeit|stamp|timestamp|created_at|updated_at|createdAt|updatedAt|gelesen_am|erstelltAm|geaendertAm|gesetztAm|aktualisiertAm|bearbeitetAm|entschiedenAm|zuletzt|version|rev|_rev)$/;
 const ISO_ZEIT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/;
+const ISO_MINUIT = /^\d{4}-\d{2}-\d{2}T00:00(:00(\.0+)?)?Z$/;
 // Un id engendré : un uuid, ou des segments séparés par « - » ou « _ », sans
 // espace, avec des chiffres ET des lettres, assez long pour ne pas être un code
 // métier (« s1-mwx32u80-8-oeucvl », « nx-1764140700000-ab12cd », « rid-… »).
@@ -208,6 +325,15 @@ export function kanonisch(x) {
     return out;
   }
   if (typeof x === "string") {
+    // 05.11.2026 — UNE FRIST N'EST PAS UNE HORLOGE. Un champ date de l'écran
+    // (`<input type="date">`, puis `new Date(v).toISOString()`) rend MINUIT
+    // UTC pile : « 2026-12-03T00:00:00.000Z » est une échéance que l'homme a
+    // choisie, pas l'heure d'une écriture. La rendre « <zeit> » rendait
+    // aveugle toute porte qui change une Frist (todoOrganisation : 02.12 →
+    // 03.12 jugé « le geste n'écrit rien », relevé du 26.11). Le banc joue
+    // entre 18:00 et 23:59 à Berlin : aucune horloge d'écriture ne tombe sur
+    // minuit UTC pile, la date reste donc juge et l'horloge reste volatile.
+    if (ISO_MINUIT.test(x)) return x.slice(0, 10);
     if (ISO_ZEIT.test(x)) return "<zeit>";
     if (istIdWert(x)) return "<id>";
   }

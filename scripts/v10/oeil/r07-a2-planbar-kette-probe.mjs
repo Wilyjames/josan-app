@@ -198,7 +198,7 @@ async function ouvrirKastenBaustelle(page) {
   await stabil(page, { minMs: 400 });
 }
 
-// Q25 (decision de Wilfrid, 02.09.2026) : « + Mitarbeiter » ne PRE-CHOISIT
+// Q25 (decision de Proprietaire, 02.09.2026) : « + Mitarbeiter » ne PRE-CHOISIT
 // plus de fonction. La ligne nait vide — la carte du mosaique affiche
 // « (offen) » et « — » la ou elle affichait « (offen) · 100 SI » (K-0079 avait
 // vu 16 lignes ouvertes dont 14 en 100 SI, une fonction que personne n'avait
@@ -264,7 +264,7 @@ try {
     throw new Error("etat de depart inattendu : ablaufAm=" + avantStorage.ablaufAm + " (attendu " + ABLAUF_ORIGINAL + ")");
   rapport.avant_storage = avantStorage;
 
-  const okNav1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNav1 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNav1) throw new Error("navigation 'Dokumente & Scheine' a echoue");
   await bildSur("r07-a2-01-dokumente-avant.jpeg", page);
   const gesperrtAvant = await lireGesperrtPanel(page);
@@ -317,7 +317,7 @@ try {
   // La navigation etait jouee sans que son resultat soit lu (`a && b` nu) :
   // un menu qui ne repond pas laissait la sonde editer l'ecran precedent et
   // rendre « restauration echouee » — un faux rouge. 03.09.2026.
-  const okNav3 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+  const okNav3 = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
   if (!okNav3) throw new Error("navigation 'Dokumente & Scheine' (deblocage) a echoue");
   await editerAblaufAm(page, ABLAUF_ORIGINAL);
   await bildSur("r07-a2-05-apres-deblocage.jpeg", page);
@@ -385,7 +385,7 @@ try {
     solRendu.ablauf_lu = etat.ablaufAm;
     if (etat.dokId && etat.ablaufAm !== ABLAUF_ORIGINAL) {
       solRendu.tente = true;
-      const nav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Scheine");
+      const nav = await klick("PERSONAL & KOSTEN") && await klick("Dokumente & Befähigungen");
       if (!nav) throw new Error("navigation 'Dokumente & Scheine' impossible pour rendre le sol");
       await editerAblaufAm(page, ABLAUF_ORIGINAL);
       const apres = await lireStorage(page);

@@ -1,6 +1,6 @@
 # Audit des migrations, Wortlaut 477
 
-« tu doisaussi untersuchen le systeme de notification...et les migration si tout es ok sinon tu les verbessern et les optimise » (08.10.2026, Wilfrid, CEO, à 4 h 34, dans la fenêtre de coordination)
+« tu doisaussi untersuchen le systeme de notification...et les migration si tout es ok sinon tu les verbessern et les optimise » (08.10.2026, Proprietaire, CEO, à 4 h 34, dans la fenêtre de coordination)
 
 Lot de cet audit : les migrations. Les notifications sont tenues par un autre agent.
 
@@ -22,7 +22,7 @@ Tout n'est pas bon. Quatre écarts réels, et deux constats sans correction parc
 
 Constat E, sans correction. Aucun index ne manque sur une lecture fréquente mesurée (section 4). En ajouter serait une optimisation sans preuve.
 
-Constat F, sans correction. `state:eventlog_archiv` grossit sans borne par décision de Wilfrid (clause 245, 02.09 : « rien n'est jeté en douce »). Le purger irait contre ses mots ; les chiffres sont donnés en section 5 pour qu'il décide.
+Constat F, sans correction. `state:eventlog_archiv` grossit sans borne par décision de Proprietaire (clause 245, 02.09 : « rien n'est jeté en douce »). Le purger irait contre ses mots ; les chiffres sont donnés en section 5 pour qu'il décide.
 
 ## 2. Les deux mondes, objet par objet (avant correction)
 
@@ -110,7 +110,7 @@ Clés étrangères sans index : 298 dans les deux mondes. Les tables de `public`
 
 Le staging porte des `updated_at` jusqu'au 26.11.2026 : l'horloge simulée du monde de démonstration, pas une dérive.
 
-Les clés qui grossissent. `state:eventlog` est bornée par l'app à 500 entrées (500 dans les deux mondes). `state:notifv2` est bornée par l'app (2 000 souple, 8 000 dure, `src/modules/notifications/repository.js`) : 236 entrées en production, 2 197 au staging ; elle appartient au lot des notifications. `state:eventlog_archiv` n'a pas de borne, par décision de Wilfrid : en production 3 800 entrées, 271 ko compressés, 1,36 million de caractères, de la première entrée le 02.10 à 13 h 26 à la dernière le 07.10 à 12 h 21, soit environ 770 entrées par jour sur cette période d'essais. Le seuil d'alerte de l'app (4 000, `ARCHIV_MAX` de `src/lib/verlauf.js`) sera franchi au prochain jour de même rythme. Chaque débordement réécrit la valeur entière. À ce rythme, un an ferait environ 280 000 entrées et 100 millions de caractères : il faudra un jour une archive en table (les partitions `event_log_*` existent), mais c'est une décision de Wilfrid, pas une optimisation à glisser dans une migration.
+Les clés qui grossissent. `state:eventlog` est bornée par l'app à 500 entrées (500 dans les deux mondes). `state:notifv2` est bornée par l'app (2 000 souple, 8 000 dure, `src/modules/notifications/repository.js`) : 236 entrées en production, 2 197 au staging ; elle appartient au lot des notifications. `state:eventlog_archiv` n'a pas de borne, par décision de Proprietaire : en production 3 800 entrées, 271 ko compressés, 1,36 million de caractères, de la première entrée le 02.10 à 13 h 26 à la dernière le 07.10 à 12 h 21, soit environ 770 entrées par jour sur cette période d'essais. Le seuil d'alerte de l'app (4 000, `ARCHIV_MAX` de `src/lib/verlauf.js`) sera franchi au prochain jour de même rythme. Chaque débordement réécrit la valeur entière. À ce rythme, un an ferait environ 280 000 entrées et 100 millions de caractères : il faudra un jour une archive en table (les partitions `event_log_*` existent), mais c'est une décision de Proprietaire, pas une optimisation à glisser dans une migration.
 
 Les sauvegardes. En production, 10 clés : `backup:admin_reset:latest` (988 ko, écrasée à chaque fois), une `verlauf-reset` du 11.09, et 8 clés horodatées laissées par des outils d'agents (`kw41-42-ersetzen`, `excel-import-rueckbau`, `kw42-name-korrigieren`, `kaskade-journal`), 75 ko en tout. Au staging, 265 des 286 sont `backup:vor_wiederherstellung:t:<clé>`, une par clé, écrasée à chaque restauration : bornée par le nombre de clés. Aucune sauvegarde n'a plus de 30 jours. Rien à purger avec preuve ; les données de test du staging ne s'effacent pas.
 
@@ -140,7 +140,7 @@ La décision 7 du 01.10 refusait d'inscrire ces lignes à la main pour ne pas co
 
 Preuve de fonctionnement sous les deux rôles, au staging, dans une transaction en lecture seule : sous `authenticated` avec les claims d'un profil réel, `notifications` (dont les politiques appellent `eigene_meldungs_kanaele`) rend 30 lignes, `app_state` rend 84 clés `state:*`, `divergenz_offen()` répond ; sous `anon`, `divergenz_offen()` rend `42501 permission denied`.
 
-## 7. Pour la production, à Wilfrid
+## 7. Pour la production, à Proprietaire
 
 Depuis le dossier qui porte la branche `w477-migrationen` (après fusion dans `josan-app`, ou depuis `C:\Users\wilfr\AppData\Local\Temp\josan-mig477`), dans cet ordre. Chaque ligne sans `--anwenden` montre ce qu'elle ferait et n'écrit rien.
 

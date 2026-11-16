@@ -53,7 +53,7 @@ import { zeigerBeweisend } from "./register.js";
 // alors « ne s'applique pas » à un homme inscrit « SIPO » : un faux vert, et
 // le banc `k2-ein-richter-nicht-drei` l'a mesuré. La clef vient donc de
 // `funktionsSchluessel`, la seule de la maison, jamais d'une seconde.
-import { funktionsSchluessel } from "../../modules/verwaltung/logic.js";
+import { funktionsSchluessel } from "../../modules/verwaltung/logic.js"; import { mitStandardFunktion } from "../funktionen.js"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME } from "../../modules/verwaltung/pflichtAusnahme.js";   // Hotfix Sperre 10.11.2026
 
 /** Les huit résultats. Les cinq premiers sont ceux de `vollstaendigkeit`,
  *  repris tels quels pour qu'un écran n'ait pas deux vocabulaires. */
@@ -137,7 +137,7 @@ export function normAnforderung(a) {
     // K2 : la catégorie du centre où vit la preuve attendue, pour savoir si le
     // lecteur a le DROIT de la voir (une absence d accès ne prouve rien).
     kategorie: txt(a.kategorie) || null,
-    regime: Object.values(REGIME).includes(regime) ? regime : REGIME.NUR_ABGELAUFEN,
+    regime: Object.values(REGIME).includes(regime) ? regime : REGIME.NUR_ABGELAUFEN, ...(liste(a.ausser) && a.ausser.length ? { ausser: a.ausser.map(txt).filter(Boolean) } : {}),   // Hotfix Sperre 10.11.2026 : les fonctions qu'un Pflicht (Bahnarzt, Psycho) NE ferme PAS
     blockierend: a.blockierend === true,
   };
 }
@@ -163,8 +163,8 @@ export function anforderungenAusTypen(typen, { regime = REGIME.NUR_ABGELAUFEN, r
       regelVersion,
       typ: txt(t.id) || txt(t.name),
       kategorie: "ma_dokument",
-      // Un `pflicht` ne nomme aucune fonction : il les ferme toutes.
-      funktionen: pflicht ? [] : fuer.map(txt).filter(Boolean),
+      // Un `pflicht` ne nomme aucune fonction : il les ferme toutes — sauf Bahnarzt / Psycho, qui ne ferment pas Helfer, BAE, SAS (10.11.2026, pflichtAusnahme.js).
+      funktionen: pflicht ? [] : fuer.map(txt).filter(Boolean), ...(istPflichtAusnahmeTyp(t) ? { ausser: [...PFLICHT_AUSNAHME.funktionen] } : {}),
       regime,
       // Le blocage suit le régime : une pièce périmée ferme toujours, une
       // pièce absente seulement sous `auch_fehlend` (c'est la règle que la
@@ -250,7 +250,7 @@ function gueltigAm(e, stichtag) {
 //    · `offen`       elle n'a pas encore tranché (« unklar », « ungeprueft ») ;
 //    · `unbekannt`   personne ne dit qui a contrôlé, ou une AUTRE autorité l'a
 //                    fait, ou l'exigence n'a pas d'autorité nommée (§15 ⑤ :
-//                    c'est une décision de Wilfrid, pas une case par défaut).
+//                    c'est une décision de Proprietaire, pas une case par défaut).
 //  Seule la première ouvre la couverture. Les trois autres laissent « à
 //  vérifier » ou « refusé », jamais « couvert ».
 // ------------------------------------------------------------
@@ -350,11 +350,11 @@ export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag
   //    et le dire est plus juste que de la compter verte. Les fonctions se
   //    comparent par la clef de la maison (« SIPO » et « 100 SI » sont une).
   if (a.funktionen && a.funktionen.length && funktionen != null) {
-    const hat = new Set(funktionsSchluessel(liste(funktionen) || []));
+    const hat = new Set(funktionsSchluessel(liste(funktionen) || []));   // LOT I (11.11.2026) : un homme sans fonction ne doit AUCUNE exigence à fonctions
     const trifft = funktionsSchluessel(a.funktionen).some((f) => hat.has(f));
     if (!trifft) return ergebnis(DECKUNG.GEDECKT, { anforderung: a, nichtAnwendbar: true,
       erklaerung: "Diese Anforderung gilt für diese Funktionen nicht." });
-  }
+  } else if (a.ausser && a.ausser.length && funktionen != null) { const hat = funktionsSchluessel(mitStandardFunktion(liste(funktionen) || [])); if (hat.length && hat.every((f) => a.ausser.includes(f))) return ergebnis(DECKUNG.GEDECKT, { anforderung: a, nichtAnwendbar: true, erklaerung: "Diese Anforderung gilt für diese Funktionen nicht." }); }   // Hotfix Sperre 10.11.2026 : même règle que istVoraussetzung — toutes les fonctions exemptées, le Pflicht ne s'applique pas ; LOT I (11.11.2026) : une liste VIDE se lit Helfer ICI SEULEMENT, pour l'exemption (mitStandardFunktion)
 
   // ③ L'exigence est-elle en vigueur au jour demandé ?
   const t = tag(stichtag);
@@ -521,7 +521,7 @@ export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stich
  *  `dokumentRegel(einstellungen)` dans `modules/verwaltung/logic.js`, avec son
  *  défaut `nur_abgelaufen` et ses deux valeurs. L'appelant le lit là-bas et le
  *  passe ; écrire un second défaut ici, c'est fabriquer deux vérités qui
- *  divergeront le jour où Wilfrid changera la sienne.
+ *  divergeront le jour où Proprietaire changera la sienne.
  *
  *  ET LE CATALOGUE N'INVENTE TOUJOURS RIEN : un type qui n'est ni `pflicht`
  *  ni exigé pour une fonction n'est pas une exigence et ne sort pas d'ici.

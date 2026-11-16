@@ -11,6 +11,7 @@
 //  Preuve : src/__tests__/agenten-axe-r23-a7-die-panne-beschuldigt-niemanden.test.js
 // ------------------------------------------------------------
 import { tt } from "../i18n.js";
+import { istSpeicherVoll } from "./sitzungsmagazin.js";
 
 // ============================================================
 //  02.09.2026, agents — « La connexion accuse la personne dès qu'elle
@@ -27,7 +28,7 @@ import { tt } from "../i18n.js";
 //  existante — le banc interdisait d'en créer une, la demande partait au
 //  module i18n.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q24) : « le plafond de dette compte ce qui
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q24) : « le plafond de dette compte ce qui
 //  est DÛ ». Une phrase que l'écran affiche en allemand à un Polonais est une
 //  dette ; la cacher hors de tt() pour garder le banc vert, c'est une dette
 //  que le plafond ne compte pas — donc une dette invisible. Les TROIS phrases
@@ -47,6 +48,14 @@ import { tt } from "../i18n.js";
 export const anmeldeFehlerText = (error) => {
   const st = Number(error && error.status) || 0;
   const wortlaut = `${(error && error.name) || ""} ${(error && error.code) || ""} ${(error && error.message) || ""}`;
+  //  23.10.2026 — URGENCE PRODUCTION (voir lib/sitzungsmagazin.js) : le
+  //  `QuotaExceededError` du NAVIGATEUR (« … exceeded the quota ») tombait
+  //  dans la branche du 402 par le seul mot « quota », et l'écran annonçait un
+  //  service coupé pendant que Supabase répondait normalement. Le magasin
+  //  plein de CET appareil n'est ni une panne du service ni un mot de passe
+  //  faux : il a sa propre phrase, lue AVANT toutes les autres.
+  if (istSpeicherVoll(error))
+    return tt("Der Speicher dieses Browsers ist voll — das liegt NICHT an deinem Passwort. Bitte den Betreiber informieren.");
   // S081-3 — « PAS DE CONNEXION » REPONDAIT A TOUT CE QUI N'AVAIT PAS DE
   // STATUT. Le `st === 0` passait AVANT les trois autres causes, et `status`
   // manque sur beaucoup d'erreurs de `@supabase/auth-js` : une limite de
@@ -59,10 +68,10 @@ export const anmeldeFehlerText = (error) => {
   if (/Retryable|Failed to fetch|NetworkError|fetch/i.test(wortlaut))
     return tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.");
   if (st === 429 || /rate limit|too many|security purposes/i.test(wortlaut))
-    // 03.09.2026 — WILFRID TRANCHE (Q24) : la phrase entre dans tt(), la dette devient comptable.
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q24) : la phrase entre dans tt(), la dette devient comptable.
     return tt("Zu viele Versuche — bitte einen Moment warten und erneut versuchen.");
   if (/not confirmed|nicht bestätigt/i.test(wortlaut))
-    // 03.09.2026 — WILFRID TRANCHE (Q24) : idem — un compte non activé se dit dans la langue du lecteur.
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q24) : idem — un compte non activé se dit dans la langue du lecteur.
     return tt("Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.");
   //  03.09.2026, tick R12/A1 — mesuré à l'écran en production : le service
   //  était coupé (402, « Service for this project is restricted …
@@ -71,8 +80,8 @@ export const anmeldeFehlerText = (error) => {
   //  un mot de passe faux : elle frappe les 69 d'un coup, et l'accusation
   //  envoie chacun retaper ce qui n'a jamais été faux — pendant que la vraie
   //  panne n'est signalée par personne. Même famille que les n°57 et n°165.
-  if (st === 402 || /restricted|quota|exceed_egress|spend cap/i.test(wortlaut))
-    // 03.09.2026 — WILFRID TRANCHE (Q24) : la phrase qui frappe les 69 d'un coup
+  if (st === 402 || st >= 500 || /restricted|quota|exceed_egress|spend cap/i.test(wortlaut))   // revue 11.11 (l-revue-d S1) : un 5xx du service d'authentification (« Database error querying schema ») n'est pas un mot de passe faux non plus — même phrase, déjà traduite
+    // 03.09.2026 — PROPRIETAIRE TRANCHE (Q24) : la phrase qui frappe les 69 d'un coup
     // est celle qu'il faut le moins laisser en allemand — elle entre dans tt().
     return tt("Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.");
   // S081-3, suite : le repli reseau, apres les trois causes nommees. Une

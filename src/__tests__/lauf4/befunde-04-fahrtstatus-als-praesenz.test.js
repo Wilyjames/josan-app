@@ -100,7 +100,12 @@ describe("① Les lignes citées, relues dans le code d'aujourd'hui", () => {
     expect(l.findIndex((zPropre) => zPropre.includes("zb.praesenz = { status: aw.st,")),
       "le geste a disparu du fichier : " + "zb.praesenz = { status: aw.st,").toBeGreaterThanOrEqual(0);
     // Aucun filtre : la ligne ne connaît ni PRAESENZ_STATUS ni FAHRT_STATUS.
-    expect(ADAPTER).not.toMatch(/PRAESENZ_STATUS|FAHRT_STATUS/);
+    // T41 · P1 P19 (M3.rech) : la correction D1 vit à côté, sous read_from["zeit:schicht_fahrt_nachtrag"]
+    // (AUS par défaut) ; le geste cité ci-dessus reste celui d'AUS, et c'est LUI qui ne filtre rien.
+    const debut = l.findIndex((zPropre) => zPropre.includes("const aw = anwesenLesen(A[k]);"));
+    const fin = l.findIndex((zPropre, i) => i > debut && zPropre.includes("zb.praesenz = { status: \"offen\","));
+    expect(fin, "le bloc du geste d'aujourd'hui").toBeGreaterThan(debut);
+    expect(l.slice(debut, fin + 2).join("\n")).not.toMatch(/PRAESENZ_STATUS|FAHRT_STATUS/);
   });
 
   it("les trois états de trajet sont nommés, et exclus des présences", () => {

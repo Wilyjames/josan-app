@@ -2,7 +2,7 @@
 //  RONDE DES AUDITS · 04.09.2026 — LA CLOCHE, LE BRETT ET LE CHAT
 //  DEMANDENT AVANT D'EMPORTER.
 //
-//  RÈGLE (1) DE WILFRID (04.09.2026, 13 h 30) : avant un acte irréversible —
+//  RÈGLE (1) DE PROPRIETAIRE (04.09.2026, 13 h 30) : avant un acte irréversible —
 //  ou simplement très important — la boîte de la maison demande « Bist du
 //  sicher ? » et DIT que c'est irréversible. Une corbeille restaurable
 //  demande, mais NE dit PAS le mot : promettre l'irréversible là où tout se
@@ -26,7 +26,7 @@
 //
 //  UN POINT DE L'AUDIT EST REFUSÉ, PIÈCE EN MAIN — et ce banc le fige :
 //  A2-35 écrit « l'annonce et ses Lesebestätigungen partent ». C'est faux
-//  depuis la décision de Wilfrid du 02.09 (les 245) :
+//  depuis la décision de Proprietaire du 02.09 (les 245) :
 //  `anschlaegeRepository.loeschen` GARDE les signatures et le dit dans son
 //  Verlauf (`signaturenBehalten: true`). La boîte doit donc dire ce qui part
 //  ET ce qui reste — écrire l'inverse aurait été la faute même du n°145.
@@ -83,7 +83,7 @@ describe("NOTIFICATIONS · la cloche demande avant de balayer", () => {
 
   it("A1-19 · reprendre une Quittung passe par la boîte, motif compris", () => {
     const b = bloc(NC, 'titel: tt("Quittung zurücknehmen?")');
-    expect(b).toMatch(/\}\)\) return;\s*\n\s*onKorrigieren\(n, "quittung", grund\)/);
+    expect(b).toMatch(/\}\)\) return;\s*\n\s*if \(await onKorrigieren\(n, "quittung", grund\) === false\) return;/   /* audit 11.11 (mod-notifications) : même ordre, même rigueur — la boîte d'abord, puis le retour, dont la réponse est désormais ATTENDUE (échec → le motif saisi reste) */);
     expect(b, "la Meldung est nommée").toContain("text: n.titel");
     expect(b).toMatch(/gefahr: true/);
     // Le motif était DÉJÀ obligatoire à l'écran (bouton inactif tant qu'il

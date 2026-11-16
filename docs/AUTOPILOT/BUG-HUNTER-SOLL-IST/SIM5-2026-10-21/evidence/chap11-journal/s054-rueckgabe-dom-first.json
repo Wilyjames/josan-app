@@ -1,0 +1,80 @@
+[
+  {
+    "etape": "S054-lecture-avant-geste",
+    "ok": true,
+    "detail": "lignes SIM5-VA au tableau avant le geste : [\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\",\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\"]",
+    "t": "2026-10-22T08:19:36.321Z"
+  },
+  {
+    "etape": "S054-carte-trouvee",
+    "ok": true,
+    "detail": "cartes SIM5-VA avec bouton « Protokoll unterschreiben » : 1",
+    "t": "2026-10-22T08:19:36.519Z"
+  },
+  {
+    "etape": "DOM-dump :: a l'ouverture, avant tout remplissage",
+    "ok": true,
+    "detail": "{\"titre\":\"a l'ouverture, avant tout remplissage\",\"labels\":[\"MITARBEITER *\",\"KILOMETERSTAND * 📍 ZULETZT EINGETRAGEN: 100 KM · ➡ ÜBERNAHME · 21.10.26\",\"TANKSTAND voll ▾\",\"ZUSTAND DES FAHRZEUGS (WIRD ZUGESTIMMT) *\",\"MÄNGEL / VORHANDENE SCHÄDEN\"],\"segment_actif\":\"↩ Rückgabe\",\"segments\":[\"➡ Übernahme\",\"↩ Rückgabe\"],\"boutons\":[\"×\",\"➡ Übernahme\",\"↩ Rückgabe\",\"voll ▾\",\"Löschen\",\"✓ Rückgabe verbindlich unterschreiben\",\"Abbrechen\"],\"fehler_visible\":\"\"}",
+    "t": "2026-10-22T08:20:07.403Z"
+  },
+  {
+    "etape": "DOM-dump :: apres bascule sur l'onglet Rueckgabe (avant remplissage)",
+    "ok": true,
+    "detail": "{\"titre\":\"apres bascule sur l'onglet Rueckgabe (avant remplissage)\",\"labels\":[\"MITARBEITER *\",\"KILOMETERSTAND * 📍 ZULETZT EINGETRAGEN: 100 KM · ➡ ÜBERNAHME · 21.10.26\",\"TANKSTAND voll ▾\",\"ZUSTAND DES FAHRZEUGS (WIRD ZUGESTIMMT) *\",\"MÄNGEL / VORHANDENE SCHÄDEN\"],\"segment_actif\":\"↩ Rückgabe\",\"segments\":[\"➡ Übernahme\",\"↩ Rückgabe\"],\"boutons\":[\"×\",\"➡ Übernahme\",\"↩ Rückgabe\",\"voll ▾\",\"Löschen\",\"✓ Rückgabe verbindlich unterschreiben\",\"Abbrechen\"],\"fehler_visible\":\"\"}",
+    "t": "2026-10-22T08:20:37.533Z"
+  },
+  {
+    "etape": "S054-forme-rueckgabe-confirmee",
+    "ok": true,
+    "detail": "en Rückgabe, les champs Übernahme (Bedingungen/Schäden) doivent être ABSENTS — labels relus : [\"MITARBEITER *\",\"KILOMETERSTAND * 📍 ZULETZT EINGETRAGEN: 100 KM · ➡ ÜBERNAHME · 21.10.26\",\"TANKSTAND voll ▾\",\"ZUSTAND DES FAHRZEUGS (WIRD ZUGESTIMMT) *\",\"MÄNGEL / VORHANDENE SCHÄDEN\"]",
+    "t": "2026-10-22T08:20:37.536Z"
+  },
+  {
+    "etape": "S054-champ-mitarbeiter-present",
+    "ok": true,
+    "detail": "champ Mitarbeiter visible (maVorgabe=null attendu depuis le bouton Fuhrpark) : true",
+    "t": "2026-10-22T08:20:37.551Z"
+  },
+  {
+    "etape": "S054-fehler-avant-signature",
+    "ok": true,
+    "detail": ".fp-form-fehler avant signature (doit être vide) : «  »",
+    "t": "2026-10-22T08:21:08.402Z"
+  },
+  {
+    "etape": "S054-signature-VA-rueckgabe",
+    "ok": false,
+    "detail": "état de la signature : «  »",
+    "t": "2026-10-22T08:21:39.919Z"
+  },
+  {
+    "etape": "DOM-dump :: juste avant le clic de signature finale",
+    "ok": true,
+    "detail": "{\"titre\":\"juste avant le clic de signature finale\",\"labels\":[],\"segment_actif\":\"(absent)\",\"segments\":[],\"boutons\":[],\"fehler_visible\":\"\"}",
+    "t": "2026-10-22T08:22:40.220Z"
+  },
+  {
+    "etape": "S054-bouton-signature-trouve",
+    "ok": false,
+    "detail": "bouton « Rückgabe verbindlich unterschreiben » : count=0 visible=false",
+    "t": "2026-10-22T08:22:40.253Z"
+  },
+  {
+    "etape": "S054.P04-rueckgabe-VA-dom-first",
+    "ok": false,
+    "detail": "bouton de signature introuvable à ce stade — rien cliqué, pas de nouvelle écriture tentée",
+    "t": "2026-10-22T08:22:40.253Z"
+  },
+  {
+    "etape": "S054.P05-protokolle-relus-dom-first",
+    "ok": true,
+    "detail": "SIM5-VA après rechargement complet — Übernahme:2 Rückgabe:0 :: [\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\",\"21.10.26 SIM5-VA ➡ Übernahme Alice Muster 100 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen\"]",
+    "t": "2026-10-22T08:22:50.060Z"
+  },
+  {
+    "etape": "S054-build-servi",
+    "ok": true,
+    "detail": "index-DDW1eYaE.js",
+    "t": "2026-10-22T08:22:50.169Z"
+  }
+]

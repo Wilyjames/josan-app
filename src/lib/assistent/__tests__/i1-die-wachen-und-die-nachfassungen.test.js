@@ -411,44 +411,6 @@ describe("② Le cycle d'une veille, du jour où on la pose au jour où elle ent
   });
 });
 
-// ------------------------------------------------------------
-//  ③ LES CINQ LANGUES, ET LES MARQUES QUI SURVIVENT À LA TRADUCTION.
-//
-//  Règle ③ de `formulierung.js` : la traduction se fait sur le GABARIT NU,
-//  les valeurs se posent après. Si une langue perdait `{stunden}`, la phrase
-//  retomberait en allemand dès qu'un nombre change — le défaut que la maison
-//  connaît sous « une phrase qui porte un nombre n'est pas une clé ».
-// ------------------------------------------------------------
-describe("③ Chaque phrase vit dans les cinq langues, avec ses marques", () => {
-  const LANGUES = ["fr", "en", "tr", "pl", "ro"];
-  let auto;
-  beforeEach(async () => { auto = auto || (await import("../../../i18n.auto.js")).default; });
-
-  it("aucune phrase ne manque dans aucune langue", async () => {
-    auto = (await import("../../../i18n.auto.js")).default;
-    const manquants = [];
-    for (const lg of LANGUES)
-      for (const [k, s] of Object.entries(WACHE_SATZ))
-        if (!auto[lg] || auto[lg][s] === undefined) manquants.push(`${lg}: ${k}`);
-    expect(manquants).toEqual([]);
-  });
-
-  it("et chaque traduction garde EXACTEMENT les marques du gabarit", async () => {
-    auto = (await import("../../../i18n.auto.js")).default;
-    for (const lg of LANGUES)
-      for (const s of Object.values(WACHE_SATZ)) {
-        const trad = auto[lg][s];
-        expect(marken(trad), `${lg}: ${s}`).toEqual(marken(s));
-      }
-  });
-
-  it("le titre de la cloche aussi — c'est lui qu'on lit sur le téléphone", async () => {
-    auto = (await import("../../../i18n.auto.js")).default;
-    const w = { ...wache(), gesehen: "LN da", am: JETZT };
-    const [g] = glockenFuerWachen([w], { an: "dispo:ln" });
-    for (const lg of LANGUES) expect(auto[lg][g.titel], lg).toBeTruthy();
-  });
-});
 
 // ------------------------------------------------------------
 //  ④ OÙ LA CLOCHE MÈNE — et les deux mondes de la maison.

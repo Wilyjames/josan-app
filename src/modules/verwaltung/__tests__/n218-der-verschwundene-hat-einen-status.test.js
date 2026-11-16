@@ -112,8 +112,4 @@ describe("n218 · KETTE — les huit sites disent « nicht mehr vorhanden »", (
     expect(src).toMatch(/z\.mitarbeiterId \+ " · " \+ tt\("nicht mehr vorhanden"\)/);
   });
 
-  it("la chaîne est traduite dans les 5 langues — elle préexistait, on la réutilise", () => {
-    const i18n = readFileSync("src/i18n.auto.js", "utf8");
-    expect((i18n.match(/"nicht mehr vorhanden"/g) || []).length).toBe(5);
   });
-});

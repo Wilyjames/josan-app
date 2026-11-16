@@ -1,0 +1,340 @@
+{
+  "quand": "2026-10-22T13:33:07.006Z",
+  "konto": "p-rolle-unterkunft",
+  "staging": true,
+  "vues": [
+    {
+      "view": "lage",
+      "pfad": "/lage",
+      "navigation": {
+        "ok": true,
+        "grund": "déjà sur /lage"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/lage",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "plan",
+      "pfad": "/plan",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /plan"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/plan",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false,
+      "capture_erreur": "locator.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('h1, h2, header').first()\u001b[22m\n"
+    },
+    {
+      "view": "quartal",
+      "pfad": "/quartal",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /quartal"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/quartal",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "bilanz",
+      "pfad": "/bilanz",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /bilanz"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/bilanz",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "monat",
+      "pfad": "/monat",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /monat"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/monat",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "postfach",
+      "pfad": "/postfach",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /postfach"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/postfach",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "datencenter",
+      "pfad": "/datencenter",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /datencenter"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/datencenter",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "dokumentation",
+      "pfad": "/dokumentation",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /dokumentation"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/dokumentation",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "abweichungen",
+      "pfad": "/abweichungen",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /abweichungen"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/abweichungen",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "assistent",
+      "pfad": "/assistent",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /assistent"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/assistent",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "unterkunft",
+      "pfad": "/unterkunft",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /unterkunft"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/unterkunft",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "fahrgemeinschaft",
+      "pfad": "/fahrgemeinschaft",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /fahrgemeinschaft"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/fahrgemeinschaft",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "abwesenheiten",
+      "pfad": "/abwesenheiten",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /abwesenheiten"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/abwesenheiten",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "msgs",
+      "pfad": "/msgs",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /msgs"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/msgs/kw43-2026",
+      "redirige": true,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "todos",
+      "pfad": "/todos",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /todos"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/todos",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "konto",
+      "pfad": "/konto",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /konto"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/konto",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    },
+    {
+      "view": "showroom",
+      "pfad": "/showroom",
+      "navigation": {
+        "ok": true,
+        "grund": "écran /showroom"
+      },
+      "url_finale": "https://josan-app-staging.josan-cockpit.workers.dev/showroom",
+      "redirige": false,
+      "refus": null,
+      "erreur_page_visible": [],
+      "contenu_vide": false
+    }
+  ],
+  "build_servi": "index-DDW1eYaE.js",
+  "ecritures": [
+    {
+      "horodatage": "2026-10-22T13:34:31.366Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:33.506Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:38.406Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:39.720Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:39.723Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:44.924Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:44.927Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:44.930Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:45.621Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:45.621Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:47.307Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:47.307Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:47.549Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:50.374Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:51.055Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/push_kette_bereit",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:52.361Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:53.461Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-22T13:34:55.142Z",
+      "methode": "PATCH",
+      "chemin": "/rest/v1/app_state",
+      "statut": 200
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "etape": "S057.P01-SIM5-VA",
+    "ok": true,
+    "detail": "déjà créée (reprise) : 🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) VERS-SIM5-VA 01.11.26 → 31.10.27 120,00 € 0,00 € AKTIV ✎ 🗑",
+    "t": "2026-10-21T21:53:08.458Z"
+  },
+  {
+    "etape": "S057.P01-SIM5-VB",
+    "ok": true,
+    "detail": "déjà créée (reprise) : 🚗 SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B) VERS-SIM5-VB 01.11.26 → 31.10.27 180,00 € 0,00 € AKTIV ✎ 🗑",
+    "t": "2026-10-21T21:53:08.462Z"
+  },
+  {
+    "etape": "S057.P01-SIM5-VC",
+    "ok": true,
+    "detail": "déjà créée (reprise) : 🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) VERS-SIM5-VC 01.11.26 → 31.10.27 120,00 € 0,00 € AKTIV ✎ 🗑",
+    "t": "2026-10-21T21:53:08.468Z"
+  },
+  {
+    "etape": "S057.P02-depense-manuelle",
+    "ok": false,
+    "detail": "échec de création — refus: null",
+    "t": "2026-10-21T21:53:12.927Z"
+  },
+  {
+    "etape": "S057.P03-correction-depense",
+    "ok": false,
+    "detail": "montant après correction (45€ -> 55€) : « 45,00 € » ; une seule ligne reste (pas de doublon : la correction a modifié LA MÊME source économique)",
+    "t": "2026-10-21T21:53:15.097Z"
+  },
+  {
+    "etape": "S057.P03-pas-de-doublon",
+    "ok": true,
+    "detail": "nombre de lignes portant cette dépense après correction : 1",
+    "t": "2026-10-21T21:53:15.102Z"
+  },
+  {
+    "etape": "S057.P04-fahrten-lecture",
+    "ok": true,
+    "detail": "sections « Fahrten je Fahrzeug » retrouvées pour nos 3 véhicules (0 trajet chacun, cohérent : aucun Einsatzplan/Kraftstoff-Anfrage ne les concerne encore) : {\"SIM5-VA\":\"🚗 SIM5-VA · V-A SIM5 (Alice/Benoit Muster, Baustelle A) (0)\",\"SIM5-VB\":\"🚐 SIM5-VB · V-B SIM5 (Cem/Daria Muster, Baustelle B) (0)\",\"SIM5-VC\":\"🚗 SIM5-VC · V-C SIM5 (Elena Beispiel, Baustelle C) (0)\"}",
+    "t": "2026-10-21T21:53:18.453Z"
+  }
+]

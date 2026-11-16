@@ -1,0 +1,39 @@
+{
+  "familie": "tor-distanzRepository-setzen",
+  "schirm": "plan",
+  "braucht": [
+    "kriterien",
+    "eintrag",
+    "grund"
+  ],
+  "toren": [
+    "distanzRepository.setzen"
+  ],
+  "schritte": [
+    {
+      "warte": "[data-anker=\"distanz.korrektur-auf\"]"
+    },
+    {
+      "klick": "[data-anker=\"distanz.korrektur-auf\"]"
+    },
+    {
+      "fuelle": "[data-anker=\"distanz.suche\"]",
+      "wert": "$eingabe.kriterien.nach"
+    },
+    {
+      "klick": ".dist-korr-z[data-anker=\"distanz.strecke\"]:has(.dist-korr-s:has-text(\"${eingabe.kriterien.von} → ${eingabe.kriterien.nach}\")) [data-anker=\"distanz.strecke-korrigieren\"]"
+    },
+    {
+      "fuelle": "[data-anker=\"distanz.km\"]",
+      "wert": "$eingabe.eintrag.km"
+    },
+    {
+      "fuelle": "[data-anker=\"distanz.grund\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": "[data-anker=\"distanz.speichern\"]"
+    }
+  ],
+  "anmerkung": "Vue plan (Wochenplan) › Entfernungs-Matrix : src/legacy/App.jsx:11288, <DispoFalte k=\"matrix\"><GeoLauf …/> (chargé à la demande, App.jsx:520 : d'où le warte) → src/modules/einsatzsteuerung/components/GeoLauf.jsx:58-61 → DistanzKorrektur.jsx. Lignes lues sur 39f14f7cc (train 24 déployé), CET 07.11.2026. Au bureau DispoFalte rend ses enfants tels quels (DispoFalten.jsx:26) ; au téléphone c'est un <details data-falte=\"matrix\"> fermé, que ce gabarit n'ouvre PAS — il vaut pour l'écran de bureau. Le dépliant : DistanzKorrektur.jsx:105, <button data-anker=\"distanz.korrektur-auf\"> (bascule, fermé au montage :46). La recherche :111, data-anker=\"distanz.suche\" : zeilenAusMatrix (logic.js:2828-2840) compare en minuscules, et la liste est coupée à 40 lignes (:114) — on filtre donc par l'adresse d'arrivée. La ligne :115, <div className=\"dist-korr-z\" data-anker=\"distanz.strecke\" data-id={z.schluessel}> ; son texte :116 est « von → nach » NORMALISÉ (schluesselTeil, logic.js:2073 : minuscules, espaces réduits), :has-text est sans casse et réduit les espaces, il retrouve donc la ligne depuis les adresses du geste. On ne vise PAS data-id : la clef est dist:<art>:<von>:<nach> normalisée, que le gabarit ne sait pas recalculer (remplacer « : » par « - », etc.). Le crayon :141 distanz.strecke-korrigieren, puis km :122 (distanz.km ; kmVon :71 accepte 34.2 et 34,2), motif OBLIGATOIRE :129 (distanz.grund ; sans lui le bouton reste disabled :135), enregistrer :134 distanz.speichern → distanzRepository.setzen({art,von,nach}, {km, quelle: manuell…}, akteur, {grund}) :91. Aucune boîte. La quelle, la lage et l'heure (eintrag.quelle/lage/am) ne se saisissent pas : l'écran les pose (:93-94). Réserve : la ligne n'existe que si la paire est déjà dans la matrice (calculée par GeoLauf ou posée) ; sinon le joueur ne trouve pas la ligne et le dit — refus honnête, jamais un faux vert. Refus de droit : sans darfSchreiben(\"plan\") rien ne se monte (:59), l'ancre est absente."
+}

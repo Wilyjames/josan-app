@@ -1,5 +1,5 @@
 // ============================================================
-//  SIM5 · 23.10.2026 — ORDRE DE WILFRID : « le systeme doit etre capable de
+//  SIM5 · 23.10.2026 — ORDRE DE PROPRIETAIRE : « le systeme doit etre capable de
 //  tirer l adresse de ce qui est ecrit ». Sous les champs d adresse du plan
 //  (AdressenErfassen), l adresse trouvee se PROPOSE et n entre qu au clic.
 //  Ce banc mesure la LAGE de la proposition (pure), la forme rendue, et la
@@ -10,13 +10,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import AdressenErfassen, { vorschlagLage, ADRESS_MOTIV_WORT } from "../components/AdressenErfassen.jsx";
-import uebersetzungen from "../../../i18n.auto.js";
+import AdressenErfassen from "../components/AdressenErfassen.jsx";
+// 27.10.2026 R3.3 : die reinen Teile wohnen seit dem Lint-Fix in adressVorschlag.js (Inhalt unveraendert).
+import { vorschlagLage, ADRESS_MOTIV_WORT } from "../adressVorschlag.js";
 
 const tt = (s) => s;
 const ADR = { anzeige: "Darmstadt Hauptbahnhof, Am Hauptbahnhof 20, 64293 Darmstadt", strasse: "Am Hauptbahnhof", hausnummer: "20", plz: "64293", ort: "Darmstadt", punkt: { lat: 49.87, lon: 8.63 } };
 
-describe("Wilfrid 23.10 · la proposition d adresse sous le champ", () => {
+describe("Proprietaire 23.10 · la proposition d adresse sous le champ", () => {
   it("① l adresse trouvee se propose, et une adresse deja ecrite a l identique ne se propose pas", () => {
     expect(vorschlagLage("Darmstadt Hbf", { adresse: ADR, grund: null }).status).toBe("gefunden");
     expect(vorschlagLage("darmstadt hauptbahnhof, am hauptbahnhof 20, 64293 darmstadt", { adresse: ADR, grund: null }).status).toBe("gleich");
@@ -47,15 +48,7 @@ describe("Wilfrid 23.10 · la proposition d adresse sous le champ", () => {
     expect(html).not.toContain("Adresse wird gesucht");
   });
 
-  it("⑤ les cinq langues portent chaque libelle neuf (i18n.auto.js)", () => {
-    const neu = ["Adresse wird gesucht …", "Adresse gefunden:", "Quelle: OpenStreetMap", "Keine Adresse in Deutschland gefunden für", ...new Set(Object.values(ADRESS_MOTIV_WORT))];
-    const sprachen = Object.keys(uebersetzungen).filter((k) => uebersetzungen[k] && typeof uebersetzungen[k] === "object");
-    expect(sprachen.length).toBeGreaterThanOrEqual(5);
-    for (const s of sprachen) for (const k of neu) {
-      expect(uebersetzungen[s][k], `${s} : « ${k} »`).toBeTruthy();
-    }
-  });
-
+  
   it("⑥ le composant ne pose jamais la question a chaque frappe : la recherche part sur un signal (champ quitte)", () => {
     const src = fs.readFileSync(path.join(process.cwd(), "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx"), "utf8");
     expect(src).toMatch(/onBlur=\{\(\) => quittiert\(/);

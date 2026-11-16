@@ -1,7 +1,7 @@
 // ============================================================
 //  P0 · LE LANGAGE DE DESIGN DE LA MAISON — clause 228, section 4C.
 //
-//  D OU VIENT CE BANC. Wilfrid, 29.09.2026 : il n est pas satisfait du
+//  D OU VIENT CE BANC. Proprietaire, 29.09.2026 : il n est pas satisfait du
 //  design ni du rendu ; tout ce qui a ete livre en phases A, B et C et
 //  tout ce qui viendra doit etre mobile responsive, raffine, beau,
 //  premium, au telephone comme sur ordinateur. La charte 4B corrigeait
@@ -337,7 +337,8 @@ describe("UNIT · les contrastes, calcules sur les valeurs LUES dans la feuille"
     // creme de la maison rend 2,73:1 — le chiffre meme que le sweep a
     // releve a l ecran. --akzent peint donc des liseres et des fonds ;
     // --akzent-tx porte du texte, et lui tient le seuil.
-    expect(kontrast(R.jeton("--akzent", "hell"), R.jeton("--akzent-weich", "hell")).toFixed(2)).toBe("2.73");
+    // palette canvas v32 validée par Proprietaire le 05.11.2026 (« uniquement ce que j'ai validé ») : or #C9A44C sur #F8EFD8 = 2,06:1, la doctrine tient (l or de marque ne porte pas de texte).
+    expect(kontrast(R.jeton("--akzent", "hell"), R.jeton("--akzent-weich", "hell")).toFixed(2)).toBe("2.06");
     expect(kontrast("#6F5926", R.jeton("--akzent-weich", "hell"))).toBeGreaterThanOrEqual(4.5);
     expect(kontrast(R.jeton("--akzent-tx", "dunkel"), R.jeton("--akzent-weich", "dunkel"))).toBeGreaterThanOrEqual(4.5);
     // Et l encre qui se pose SUR l accent plein tient dans les deux themes.
@@ -784,8 +785,8 @@ describe("UNIT · les gardes, et le temoin positif de chacune", () => {
       [{ tag: "input", classes: ["bname-in"], attrs: {}, etat: ["focus", "focus-visible"] }],
       [{ tag: "textarea", classes: ["hinweis-in"], attrs: {}, etat: ["focus", "focus-visible"] }],
       [{ tag: "input", classes: ["k2-name"], attrs: {}, etat: ["focus", "focus-visible"] }],
-      [{ tag: "div", classes: ["fsearch-bar"], attrs: {} },
-        { tag: "input", classes: [], attrs: {}, etat: ["focus", "focus-visible"] }],
+      [{ tag: "div", classes: ["fsearch-bar"], attrs: {}, etat: ["focus-within"] }], // 09.11.2026 SUCHE-MODULE (A) :
+      // l anneau passe du champ a la barre (un seul anneau, celui de --fokus) ; c est la barre qu on mesure.
       [{ tag: "table", classes: ["tbl"], attrs: {} },
         { tag: "tr", classes: [], attrs: { tabindex: "0" }, etat: ["focus", "focus-visible"] }],
       [{ tag: "button", classes: ["chip-pick"], attrs: {}, etat: ["focus", "focus-visible"] }],

@@ -18,8 +18,11 @@ import { weekEinsaetze } from "../../lib/woche.js";
 // plutôt que d'en réécrire une variante qui divergerait (le voisin `dateien`
 // fait de même depuis le n°259).
 import { keinMaterialAusgang } from "../material/logic.js";
+// PN-19 : interrupteur de la correction des périodes — AUS tant qu'il n'est pas allumé.
+import { schalterAn } from "../../data/backendFlag.js";
+export const PN19_SCHALTER = "projekte:ist_korrektur_perioden";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { clean, euro, zahlAusDe } from "../../lib/format.js";
+import { clean, euro, zahlAusDe, namensSchluessel } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
 import { nachtragErloesCt } from "./nachtrag.js";
@@ -31,7 +34,7 @@ export const KATALOG_KEY = "state:kundenkataloge";
 // §9.3 (08.08.2026) : « Entwurf → Prüfung → Eingereicht → décision GF ».
 // L'étape « pruefung » manquait — on soumettait au client ce que personne
 // n'avait relu. Elle s'insère ici, dans la SEULE liste de statuts du module.
-export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet"];
+export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet", "storniert"];   // AUD-D14-005 (04.11.2026) : le retrait d'un Nachtrag saisi par erreur
 export const NACHTRAG_TYP = {
   stunden: "Stunden über Soll",
   funktion_fremd: "Funktion außerhalb des Solls",
@@ -42,7 +45,7 @@ export const NACHTRAG_TYP = {
   frei: "Frei erfasst",
 };
 
-const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const R2 = (x) => Math.round((+x || 0) * 100) / 100; export const zahlDe = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : « 335,6 h » — la donnée reste un nombre, seul le texte parle allemand
 
 /* ------------------------------------------------------------
  *  BUGS-947 · n°319 — UN NOMBRE ALLEMAND SE LIT AVEC UN ANALYSEUR,
@@ -82,6 +85,33 @@ export function gehoertZuProjekt(projekt, e) {
   return !!(namen.length && namen.includes(clean(e.baustelle).toLowerCase()));
 }
 
+/** §9.3 — jusqu'à QUAND on a réellement travaillé sur le projet, et COMBIEN
+ *  de personnes distinctes (« prolongation », « personnel en plus »).
+ *  AUD-D14-007 (04.11.2026) — l'écran le calculait avec ses propres règles :
+ *  `orte.size && !orte.has(...)` — un projet SANS Baustelle (ensemble vide)
+ *  laissait passer TOUS les Einsätze du plan, et la fiche d'un projet à
+ *  « 0 Schichten » proposait « Verlängerung 20 Tag(e) … bis 2026-11-26 ».
+ *  Une seule appartenance, celle de `projektIst` (gehoertZuProjekt : PNR,
+ *  A-Nr, Baustelle) et le même tri : storniert/gelöscht et Ausfall dehors. */
+export function projektIstRand({ weeks = [], projekt, heute = null } = {}) {   // m1/ba-04 (revue F8) : `heute` (jour de Berlin, AAAA-MM-JJ) — une Schicht à venir ne mesure pas une Verlängerung ; absent = la règle d'avant
+  if (!projekt) return { bisDatum: "", personen: 0 };
+  const leute = new Set();
+  let bis = "";
+  for (const w of weeks || []) {
+    if (!w || !w.blocks) continue;
+    for (const e of weekEinsaetze(w) || []) {
+      if (!gehoertZuProjekt(projekt, e)) continue;
+      if (/Ausfall/.test((e.wirk && e.wirk.label) || "")) continue;
+      if (!e.wirk || !(e.wirk.zaehlt || e.unbestaetigt)) continue;
+      if (e.name) leute.add(e.name);
+      const d = dayDate(w.monday, e.tag);
+      const iso = d ? isoDay(d) : ""; if (heute && iso > heute) continue;
+      if (iso && iso > bis) bis = iso;
+    }
+  }
+  return { bisDatum: bis, personen: leute.size };
+}
+
 /** n°112 : les VORSCHLÄGE — les grappes du registre (même Kunde) qui
  *  n'appartiennent PAS encore au projet. « übernehmen » versera leurs
  *  numéros et leur nom dans le projet — jamais automatique (n°34). */
@@ -106,13 +136,19 @@ const imZeitraum = (iso, zeitraum) => {
 
 /** LE IST — tout ce que le plan sait du projet, classé par période.
  *  Zéro double saisie : weekEinsaetze est la seule source. */
-export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
+// 04.11.2026 · AUD-D14-004 — `heute` (« YYYY-MM-DD », jour de Berlin) BORNE L'IST : une Schicht ou
+// un matériel d'un jour à venir n'est pas LIVRÉ (doctrine 08.08 ci-dessous) et ne va ni au budget
+// consommé ni au PDF client ; il se compte à part, dans `vorschau`. Sans `heute`, aucune borne.
+export function projektIst({ weeks = [], projekt, katalogKunde = {}, heute = null } = {}) {
+  const bis = heute ? String(heute).slice(0, 10) : null;
+  const vorschau = { schichten: 0, stunden: 0, betrag: 0 };
   const stunden = {};            // code -> h (prestations comptées)
   const material = {};           // name -> menge (du plan, blocs du projet)
   const ausfaelle = [];          // « ça coupe toujours » — chaque Ausfall, candidat
   const ausserhalb = [];         // Einsätze hors Zeitraum
   const kw = new Map(), monat = new Map(), jahr = new Map();
   let schichten = 0, gesamtStunden = 0, verbraucht = 0;
+  let ohnePreisStunden = 0;   // R3.4 P1 : les heures que AUCUN prix ne chiffre
 
   // AUDIT 06.08 (JOSAN-P1-044) — `ordnung` : la clé de TRI chronologique.
   // La clé d'une période KW est son LIBELLÉ (« 03.08-09.08.26ˇ»), et le tri
@@ -121,7 +157,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
   // « classement KW par KW, par mois, par an » : on mémorise donc le premier
   // JOUR ISO rencontré de la période et on trie dessus.
   const periode = (map, key, label, ordnung = null) => {
-    if (!map.has(key)) map.set(key, { key, label, ordnung: ordnung || String(key), schichten: 0, stunden: 0, verbraucht: 0, baustellen: new Map() });
+    if (!map.has(key)) map.set(key, { key, label, ordnung: ordnung || String(key), schichten: 0, stunden: 0, verbraucht: 0, baustellen: new Map(), jeCode: new Map() });
     const p = map.get(key);
     if (ordnung && ordnung < p.ordnung) p.ordnung = ordnung;
     return p;
@@ -156,12 +192,18 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
       // de Nachtrag (plan contre ist) ratait les Mehrstunden : la prestation
       // partait en cadeau, sans qu'aucun chiffre rouge ne l'annonce.
       if (!e.wirk || !(e.wirk.zaehlt || e.unbestaetigt)) continue;
+      if (bis && iso && iso > bis) {   // AUD-D14-004 : prévu, pas encore livré
+        vorschau.schichten++; vorschau.stunden = R2(vorschau.stunden + h);
+        vorschau.betrag = R2(vorschau.betrag + h * preisVon(projekt, katalogKunde, code));
+        continue;
+      }
 
       schichten++;
       gesamtStunden = R2(gesamtStunden + h);
       if (code) stunden[code] = R2((stunden[code] || 0) + h);
       const eur = R2(h * preisVon(projekt, katalogKunde, code));
       verbraucht = R2(verbraucht + eur);
+      if (!(preisVon(projekt, katalogKunde, code) > 0)) ohnePreisStunden = R2(ohnePreisStunden + h);
       if (iso && !imZeitraum(iso, projekt && projekt.zeitraum))
         ausserhalb.push({ id: e.id, datum: iso, baustelle: e.baustelle, name: e.name, stunden: h,
           betrag: eur });
@@ -173,6 +215,9 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
       ]) {
         const p = periode(map, key, label, ordnung);
         p.schichten++; p.stunden = R2(p.stunden + h); p.verbraucht = R2(p.verbraucht + eur);
+        // PN-19 (14.11.2026) : la part de CHAQUE code dans la période, pour que
+        // `mitIstKorrektur` puisse y reporter une correction manuelle.
+        if (code) p.jeCode.set(code, R2((p.jeCode.get(code) || 0) + h));
         const bKey = `${w.tag}|${e.block}`;
         if (!p.baustellen.has(bKey))
           p.baustellen.set(bKey, { key: bKey, weekTag: w.tag, bi: e.block,
@@ -209,6 +254,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
         // et c'est le jugement qui était incomplet.
         const tagStatus = clean((b.days && b.days[m.tag ?? 0] && b.days[m.tag ?? 0].status) || "");
         if (keinMaterialAusgang(tagStatus)) continue;
+        if (bis) { const md = dayDate(w.monday, m.tag ?? 0); if (md && isoDay(md) > bis) continue; }   // AUD-D14-004 : pas encore sorti
         // JOSAN-P1-030 — l'unité était ignorée : 400 Meter + 2 Rolle donnaient
         // « 402 » sous une étiquette « Stück » codée en dur, dans un PDF envoyé
         // au client. On agrège désormais par nom ET unité — additionner des
@@ -229,9 +275,9 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
   }
 
   const fertig = (map) => [...map.values()]
-    .map((p) => ({ ...p, baustellen: [...p.baustellen.values()] }))
+    .map((p) => ({ ...p, baustellen: [...p.baustellen.values()], jeCode: Object.fromEntries(p.jeCode) }))
     .sort((a, b) => String(a.ordnung || a.key).localeCompare(String(b.ordnung || b.key)));
-  return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht,
+  return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht, ohnePreisStunden, vorschau,
     perioden: { kw: fertig(kw), monat: fertig(monat), jahr: fertig(jahr) } };
 }
 
@@ -240,7 +286,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
  *  projekt.istKorrektur = { code: h } : une valeur saisie REMPLACE celle
  *  du plan pour CE code ; champ vidé = retour à l'automatique. Le budget
  *  consommé et les candidats suivent la valeur corrigée. */
-export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
+export function mitIstKorrektur(ist, projekt, katalogKunde = {}, mitPerioden = schalterAn(PN19_SCHALTER)) {
   const korr = (projekt && projekt.istKorrektur) || {};
   const stunden = { ...((ist && ist.stunden) || {}) };
   let korrigiert = false;
@@ -263,11 +309,48 @@ export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
   const ohneCodeStunden = R2(((ist && ist.gesamtStunden) || 0) - basisStunden);
   const ohneCodeVerbraucht = R2(((ist && ist.verbraucht) || 0) - basisVerbraucht);
   let gesamtStunden = ohneCodeStunden, verbraucht = ohneCodeVerbraucht;
+  // R3.4 P1 : les heures sans code gardent leur part « sans prix » d'origine.
+  let ohnePreisStunden = R2(Math.max(0, ((ist && ist.ohnePreisStunden) || 0)
+    - Object.entries((ist && ist.stunden) || {}).reduce((s, [c, h]) => s + (preisVon(projekt, katalogKunde, c) > 0 ? 0 : h), 0)));
   for (const [code, h] of Object.entries(stunden)) {
     gesamtStunden = R2(gesamtStunden + h);
     verbraucht = R2(verbraucht + h * preisVon(projekt, katalogKunde, code));
+    if (!(preisVon(projekt, katalogKunde, code) > 0)) ohnePreisStunden = R2(ohnePreisStunden + h);
   }
-  return { ...ist, stunden, gesamtStunden, verbraucht, korrigiert };
+  const basis = { ...ist, stunden, gesamtStunden, verbraucht, ohnePreisStunden, korrigiert };
+  if (!korrigiert || !mitPerioden || !basis.perioden) return basis;
+  return { ...basis, perioden: periodenKorrigiert(ist, korr, projekt, katalogKunde) };
+}
+
+/** PN-19 · PJ-04 (14.11.2026) — LES TABLEAUX KW / MONAT / JAHR SUIVENT LA CORRECTION.
+ *  `mitIstKorrektur` corrigeait le total mais rendait `perioden` tel quel : l'en-tête
+ *  du projet disait une chose, le tableau par période une autre, et le PDF qui part au
+ *  client sortait les lignes NON corrigées.
+ *  La correction porte sur UN CODE et sur TOUT le projet ; elle n'a pas de date. On la
+ *  répartit donc sur les périodes AU PRORATA des heures que ce code y avait déjà
+ *  (part par code gardée par `projektIst`). Un code dont le plan ne porte aucune heure
+ *  ne peut être posé nulle part : sa correction ne touche aucune période, et seul le
+ *  total la montre. Les heures SANS code ne bougent pas — elles ne sont pas ce code.
+ *  Derrière l'interrupteur `projekte:ist_korrektur_perioden`, AUS par défaut. */
+export function periodenKorrigiert(ist, korr, projekt, katalogKunde = {}) {
+  const refaire = (zeilen) => (zeilen || []).map((z) => {
+    const jeCode = { ...((z && z.jeCode) || {}) };
+    let stunden = z.stunden, verbraucht = z.verbraucht;
+    for (const [code, v] of Object.entries(korr || {})) {
+      if (v === "" || v == null) continue;
+      const alt = R2(+(((ist && ist.stunden) || {})[code]) || 0);
+      const avant = R2(jeCode[code] || 0);
+      if (!(alt > 0)) continue;              // rien à répartir : aucune heure de ce code au plan
+      const apres = R2((R2(+v || 0) * avant) / alt);
+      const preis = preisVon(projekt, katalogKunde, code);
+      stunden = R2(stunden - avant + apres);
+      verbraucht = R2(verbraucht - avant * preis + apres * preis);
+      jeCode[code] = apres;
+    }
+    return { ...z, stunden, verbraucht, jeCode };
+  });
+  const p = (ist && ist.perioden) || {};
+  return { kw: refaire(p.kw), monat: refaire(p.monat), jahr: refaire(p.jahr) };
 }
 
 /** L'état du budget — global d'abord, le détail vit dans le Soll.
@@ -307,21 +390,43 @@ export function budgetStand(projekt, ist, nachtraege = []) {
   const nachtrag = R2((nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0) / 100);
   const gesamt = R2(basis + nachtrag);
   const verbraucht = (ist && ist.verbraucht) || 0;
-  const quote = gesamt > 0 ? verbraucht / gesamt : null;
+  // 28.10.2026 · R3.4 P1 (test d'écran) — « 0 % Budget » sur un projet SANS
+  // Preiskatalog : des heures travaillées, aucune chiffrée. 0 % disait « rien
+  // consommé » ; la vérité est « pas mesurable ». Sans aucun prix pour les
+  // heures faites, la quote se tait et l'état le dit : `ohne_preis`.
+  const stunden = +((ist && ist.gesamtStunden) || 0);
+  const ohnePreisStunden = +((ist && ist.ohnePreisStunden) || 0);
+  const ohnePreis = stunden > 0 && ohnePreisStunden >= stunden;
+  const quote = gesamt > 0 && !ohnePreis ? verbraucht / gesamt : null;
   return { gesamt, basis, nachtrag, verbraucht: R2(verbraucht), rest: R2(gesamt - verbraucht), quote,
-    stufe: quote == null ? "offen" : quote >= 1 ? "ueber" : quote >= 0.8 ? "warnung" : "ok" };
+    ohnePreis, ohnePreisStunden: R2(ohnePreisStunden),
+    stufe: ohnePreis && gesamt > 0 ? "ohne_preis"
+      : quote == null ? "offen" : quote >= 1 ? "ueber" : quote >= 0.8 ? "warnung" : "ok" };
 }
 
 /** LES CANDIDATS — la machine détecte, l'homme décide (règle n°34).
  *  `vorhandene` = les Nachträge déjà erfasst (leur ref bloque le doublon). */
 export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [] } = {}) {
   if (!projekt || !ist) return [];
-  const schon = new Set((vorhandene || [])
-    .filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt")
-    .map((n) => n.ref).filter(Boolean));
+  const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt");
+  const schon = new Set(eigene.map((n) => n.ref).filter(Boolean));
+  // PJ-02 (07.11.2026) : les Nachträge saisis AVANT la ref stable portent l'ancienne ref (rang de ligne).
+  // Elle bloque encore son candidat tant que la ligne n'a pas bougé (`alt`), et, si elle a bougé,
+  // par l'objet que le Nachtrag a gardé (date · chantier · nom — le début de son Betreff).
+  const altBetreffe = eigene.filter((n) => istAlteEinsatzRef(n.ref)).map((n) => String(n.ref).slice(0, 3) + String(n.betreff || "").split(" — ")[0]);
+  // GF-26 (14.11.2026) : l'ancienne ref porte le RANG de la ligne, qui n'appartient à personne.
+  // Elle ne doit bloquer QUE son propre homme : on garde, avec elle, l'objet du Nachtrag
+  // (début du Betreff : jour · chantier · nom). Sans objet, on bloque comme avant.
+  const altObjekt = new Map(eigene.filter((n) => istAlteEinsatzRef(n.ref))
+    .map((n) => [String(n.ref), String(n.betreff || "").split(" — ")[0]]));
   const out = [];
-  const mach = (ref, typ, betreff, menge, einheit, betrag, detail) => {
+  const mach = (ref, typ, betreff, menge, einheit, betrag, detail, alt = null) => {
     if (schon.has(ref)) return;
+    if (alt && schon.has(alt)) {
+      const objekt = altObjekt.get(String(alt));
+      if (!objekt || objekt === String(betreff).split(" — ")[0]) return;   // le même homme, ou un Nachtrag sans objet
+    }
+    if (alt && altBetreffe.includes(String(alt).slice(0, 3) + String(betreff).split(" — ")[0])) return;
     out.push({ ref, typ, typLabel: NACHTRAG_TYP[typ], betreff, menge: R2(menge), einheit,
       betrag: R2(betrag), detail: detail || "" });
   };
@@ -339,7 +444,7 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
     const sn = zahlAusDe(s);
     const preis = preisVon(projekt, katalogKunde, code);
     if (sn != null && h > sn) {
-      mach("st:" + code, "stunden", `Funktion ${code}: ${R2(h)} h geleistet, ${sn} h vereinbart`,
+      mach("st:" + code, "stunden", `Funktion ${code}: ${zahlDe(h)} h geleistet, ${zahlDe(sn)} h vereinbart`,
         h - sn, "h", (h - sn) * preis);
     } else if (sollDa && (s == null || s === "")) {
       mach("ff:" + code, "funktion_fremd", `Funktion ${code} ist nicht im Soll vereinbart`,
@@ -357,19 +462,19 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
     const cle = name.toLowerCase() + (einheit ? ":" + einheit.toLowerCase() : "");
     const s = sollMat.get(name.toLowerCase());
     if (s != null && menge > s)
-      mach("mat:" + cle, "material", `${name}: ${menge} ${eh} geplant, ${s} vereinbart`, menge - s, eh, 0);
+      mach("mat:" + cle, "material", `${name}: ${zahlDe(menge)} ${eh} geplant, ${zahlDe(s)} vereinbart`, menge - s, eh, 0);   // audit 11.11 : « 1,5 Stück », pas « 1.5 »
     else if (sollMat.size && s == null)
       mach("matf:" + cle, "material", `${name} ist nicht im Soll vereinbart`, menge, eh, 0);
   }
   // 3 · Hors Zeitraum.
   for (const a of ist.ausserhalb || [])
-    mach("zt:" + a.id, "zeitraum", `${a.datum} · ${a.baustelle} · ${a.name} — außerhalb des vereinbarten Zeitraums`,
-      a.stunden, "h", a.betrag, a.datum);
+    mach("zt:" + einsatzRefStabil(a), "zeitraum", `${a.datum} · ${a.baustelle} · ${a.name} — außerhalb des vereinbarten Zeitraums`,
+      a.stunden, "h", a.betrag, a.datum, "zt:" + a.id);
   // 4 · Ausfallschichten — « ça coupe toujours ».
   for (const a of ist.ausfaelle || [])
-    mach("af:" + a.id, "ausfall",
+    mach("af:" + einsatzRefStabil(a), "ausfall",
       `${a.datum || "?"} · ${a.baustelle} · ${a.name} — Ausfallschicht ${a.bezahlt ? "bezahlt" : "unbezahlt"}`,
-      a.stunden, "h", a.betrag, a.datum);
+      a.stunden, "h", a.betrag, a.datum, "af:" + a.id);
   // 5 · Le budget ? PAS ICI — voir `budgetHinweis` juste en dessous (n°116).
   return out.sort((x, y) => y.betrag - x.betrag);
 }
@@ -400,7 +505,7 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
  *    · un CANDIDAT = « on a fait plus que convenu », ça se facture ;
  *    · une ALERTE  = « le budget se remplit », ça se pilote.
  *
- *  DÉCISION DU 13.08 (Wilfrid, option 1) : « garder l'alerte, hors de la
+ *  DÉCISION DU 13.08 (Proprietaire, option 1) : « garder l'alerte, hors de la
  *  liste des candidats — elle informe, elle ne propose plus d'avenant ».
  *  L'information ne se perd pas ; c'est le bouton qui disparaît.
  *  ============================================================
@@ -434,7 +539,7 @@ export function naechsteNachtragNr(nachtraege, projektId) {
  *  l'A-Nummer → une seule ligne A+B+C). La ligne fusionnée rassemble
  *  TOUS ses numéros, additionne les Schichten, unit les semaines.
  *  Comparaisons insensibles à la casse/espaces. Le plan est la source. */
-export function baustellenRegister({ weeks = [] } = {}) {
+function baustellenRegisterRoh({ weeks = [] } = {}) {   // revue 11.11 (PJ2) : le calcul ; la porte exportée, retenue, est en fin de fichier
   const norm = (x) => clean(x).toLowerCase();
   // AUDIT 06.08 (JOSAN-P1-046) — la fusion etait PARTITIONNEE PAR KUNDE avant
   // meme de commencer : le meme chantier saisi une fois avec le client et une
@@ -509,7 +614,7 @@ export function unbekannteNummern({ weeks = [], projekte = [] } = {}) {
   const bekanntAnr = new Set((projekte || []).flatMap((p) => p.anrs || []).map((a) => clean(a).toLowerCase()));
   const funde = new Map(); // pnr|anr -> {pnr, anr, kunde, baustelle}
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    const pnr = clean(e.pnr), anr = clean(e.anr);
+    if (clean(e.status) === "Storniert") continue; const pnr = clean(e.pnr), anr = clean(e.anr);   // m1/ba-04 (revue F12) : même règle que le registre (n°116) — une Schicht stornée ne propose pas de projet
     if (pnr && !bekanntPnr.has(pnr.toLowerCase())) {
       if (!funde.has("p:" + pnr.toLowerCase()))
         funde.set("p:" + pnr.toLowerCase(), { pnr, anr, kunde: e.kunde || "", baustelle: e.baustelle });
@@ -519,4 +624,74 @@ export function unbekannteNummern({ weeks = [], projekte = [] } = {}) {
     }
   }
   return [...funde.values()];
+}
+
+// ============================================================
+//  07.11.2026 · AUDIT PJ-02 — LA RÉFÉRENCE D'UN CANDIDAT SUIT L'HOMME, PAS SA
+//  LIGNE. L'id d'un Einsatz est `${tag}_${bi}_${d}_${pi}` (woche.js) : `pi` est
+//  le RANG de la ligne Personal dans le Kasten. Une ligne retirée au-dessus
+//  décale tout le monde : l'Ausfall bezahlt déjà réclamé (N-001 eingereicht)
+//  revenait comme non réclamé — une seconde créance au même client (Wortlaut
+//  108 (5) : « toujours candidate », mais une fois). La ref stable garde le
+//  jour et le Kasten, et remplace le rang par le NOM normalisé. woche.js ne
+//  change pas : d'autres lecteurs y lisent l'id.
+// ============================================================
+export function einsatzRefStabil(a) {
+  const teile = String((a && a.id) || "").split("_");
+  if (teile.length < 4) return String((a && a.id) || "");
+  const [d, bi] = [teile[teile.length - 2], teile[teile.length - 3]];
+  const tag = teile.slice(0, teile.length - 3).join("_");
+  return `${tag}|${bi}|${d}|${namensSchluessel(a && a.name)}`;
+}
+/** Une ref d'avant le 07.11.2026 : `af:`/`zt:` suivi d'un id d'Einsatz (rang de ligne compris). */
+export function istAlteEinsatzRef(ref) {
+  return /^(af|zt):.+_\d+_\d+_\d+$/.test(String(ref || ""));
+}
+
+
+// ============================================================
+//  11.11.2026 · AUDIT MODUL PROJEKTE — LA LISTE RECALCULAIT TOUT À CHAQUE
+//  FRAPPE. Chaque carte de l'étage 1 appelle `projektIst` (tout le plan,
+//  `weekEinsaetze` semaine par semaine) puis `mitIstKorrektur` — à CHAQUE
+//  rendu : une lettre dans « Neues Projekt », dans la recherche du registre ou
+//  dans le catalogue refaisait Projets × Semaines. Le résultat ne dépend que du
+//  plan, du projet, de son catalogue et du jour : tant que ces quatre-là sont
+//  les MÊMES objets, on rend le MÊME résultat (react-query garde l'identité
+//  d'un projet inchangé). Rien n'est retenu au-delà de la vie du plan et du
+//  projet (WeakMap). En fin de fichier : logic.js est cité par numéro de ligne.
+// ============================================================
+const istMerker = new WeakMap();   // weeks -> WeakMap(projekt -> { katalog, heute, ist })
+const leer = (o) => !o || Object.keys(o).length === 0;
+export function projektIstGemerkt({ weeks = [], projekt, katalogKunde = {}, heute = null } = {}) {
+  const rechne = () => mitIstKorrektur(projektIst({ weeks, projekt, katalogKunde, heute }), projekt, katalogKunde);
+  if (!weeks || typeof weeks !== "object" || !projekt || typeof projekt !== "object") return rechne();
+  let jeProjekt = istMerker.get(weeks);
+  if (!jeProjekt) { jeProjekt = new WeakMap(); istMerker.set(weeks, jeProjekt); }
+  const da = jeProjekt.get(projekt);
+  if (da && da.heute === heute && (da.katalog === katalogKunde || (leer(da.katalog) && leer(katalogKunde)))) return da.ist;
+  const ist = rechne();
+  jeProjekt.set(projekt, { katalog: katalogKunde, heute, ist });
+  return ist;
+}
+
+// ============================================================
+//  11.11.2026 · REVUE PROJEKTE — PJ2 : LE REGISTRE REBÂTI À CHAQUE APPEL.
+//  `baustellenRegister` parcourt TOUT le plan (chaque semaine, chaque
+//  Einsatz) ; phasec/gruppe.js l'appelle à chaque recherche d'une grappe,
+//  checkliste.js et `kundenVorschlag` aussi. Le plan ne se modifie jamais en
+//  place (App.jsx : `weeks.slice()` puis remplacement ; `wocheAendern`
+//  clone) : même tableau et mêmes semaines → même registre. On retient donc
+//  le dernier résultat PAR TABLEAU (WeakMap, rien ne survit au plan), avec la
+//  liste des semaines lues : un tableau qu'un appelant aurait allongé ou
+//  dont il aurait remplacé une semaine se recalcule. Le registre rendu se
+//  LIT (aucun appelant ne le modifie).
+// ============================================================
+const registerMerker = new WeakMap();   // weeks -> { wochen: [semaine…], reg }
+export function baustellenRegister({ weeks = [] } = {}) {
+  if (!Array.isArray(weeks)) return baustellenRegisterRoh({ weeks });
+  const da = registerMerker.get(weeks);
+  if (da && da.wochen.length === weeks.length && da.wochen.every((w, i) => w === weeks[i])) return da.reg;
+  const reg = baustellenRegisterRoh({ weeks });
+  registerMerker.set(weeks, { wochen: weeks.slice(), reg });
+  return reg;
 }

@@ -1,5 +1,5 @@
 // ============================================================
-//  03.09.2026 — DEUX DECISIONS DE WILFRID POSEES DANS src/legacy/App.jsx :
+//  03.09.2026 — DEUX DECISIONS DE PROPRIETAIRE POSEES DANS src/legacy/App.jsx :
 //
 //  Q21 (LA PORTEE) — un droit ne se perd pas que par « ✎ Rollen ». Il se perd
 //  AUSSI quand on desactive un compte (la personne perd TOUT, y compris le
@@ -28,9 +28,10 @@ import traverseModule from "@babel/traverse";
 import { rechtEntzogenNotif } from "../modules/notifications/ereignisse.js";
 import { clean } from "../lib/format.js";
 import { tt } from "../i18n.js";
+import { quelle, quellen } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const traverse = traverseModule.default || traverseModule;
-const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const APP = quelle();
 
 // ------------------------------------------------------------
 //  Q21 · LA PORTEE — LE COMPTE DESACTIVE ET LE COMPTE SUPPRIME PARLENT
@@ -55,7 +56,7 @@ function helperMitCarnet() {
 describe("Q21 · desactiver et supprimer un compte previennent la personne", () => {
   it("① la desactivation part a l'adresse personnelle, en `kritisch`", () => {
     const { melde, gesendet } = helperMitCarnet();
-    melde("KTO-7", "Anna Weber", "Wilfrid", "deaktiviert");
+    melde("KTO-7", "Anna Weber", "Proprietaire", "deaktiviert");
     expect(gesendet.length, "une cloche, et une seule").toBe(1);
     const n = gesendet[0];
     // L'adresse vient du module : UN compte, personne d'autre.
@@ -67,12 +68,12 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
 
   it("② …et le texte dit CE QUI ARRIVE, pas « tes droits ont change »", () => {
     const { melde, gesendet } = helperMitCarnet();
-    melde("KTO-7", "Anna Weber", "Wilfrid", "deaktiviert");
+    melde("KTO-7", "Anna Weber", "Proprietaire", "deaktiviert");
     const t = gesendet[0].text;
     expect(t, "la personne concernee est nommee").toContain("Anna Weber");
     expect(t, "le geste est nomme").toMatch(/deaktiviert/);
     expect(t, "et sa consequence aussi").toMatch(/nicht mehr anmelden/);
-    expect(t, "l'auteur du geste est nomme").toContain("Wilfrid");
+    expect(t, "l'auteur du geste est nomme").toContain("Proprietaire");
     // Le texte generique du module — « deine Rechte wurden geändert » — ne
     // dirait PAS que le compte est coupe : c'est exactement ce qu'on remplace.
     expect(t).not.toContain("deine Rechte wurden geändert");
@@ -80,13 +81,13 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
 
   it("③ la suppression le dit autrement — elle est definitive", () => {
     const { melde, gesendet } = helperMitCarnet();
-    melde("KTO-9", "Bruno Kraft", "Wilfrid", "geloescht");
+    melde("KTO-9", "Bruno Kraft", "Proprietaire", "geloescht");
     const t = gesendet[0].text;
     expect(t).toMatch(/gelöscht/);
     expect(t).toMatch(/alle Rechte sind entzogen/);
     // …et ce n'est pas le meme texte que la desactivation, qui est reversible.
     const zweite = helperMitCarnet();
-    zweite.melde("KTO-9", "Bruno Kraft", "Wilfrid", "deaktiviert");
+    zweite.melde("KTO-9", "Bruno Kraft", "Proprietaire", "deaktiviert");
     expect(zweite.gesendet[0].text).not.toBe(t);
   });
 
@@ -94,8 +95,8 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
     // `rechtEntzogenNotif` rend `null` : une cloche adressee a « konto: »
     // n'atteindrait personne et ferait croire l'inverse a l'emetteur.
     const { melde, gesendet } = helperMitCarnet();
-    melde("", "Anna Weber", "Wilfrid", "deaktiviert");
-    melde(null, "Anna Weber", "Wilfrid", "geloescht");
+    melde("", "Anna Weber", "Proprietaire", "deaktiviert");
+    melde(null, "Anna Weber", "Proprietaire", "geloescht");
     expect(gesendet).toEqual([]);
   });
 
@@ -111,7 +112,7 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
   it("⑥ `toggleActive` sonne a la COUPURE, jamais a la remise en service", () => {
     const i = APP.indexOf("const toggleActive=async");
     const bloc = APP.slice(i, APP.indexOf("\n  const deleteAcc=async", i));
-    expect(bloc).toContain('if(!an)meldeZugangEntzug(p.id,p.name||p.email||"",verlaufAkteur()?.name||"","deaktiviert");');
+    expect(bloc).toContain('if(!an)meldeZugangEntzug(p.id,dispoName(p.email,{[String(p.email||"").toLowerCase()]:{name:p.name}},null),verlaufAkteur()?.name||"","deaktiviert");');
     // Un droit RENDU ne sonne pas — meme regle que dans `saveRollen`.
     expect(bloc).not.toMatch(/meldeZugangEntzug\([^)]*"aktiviert"/);
     // Apres l'ecriture ET apres le Verlauf : une cloche perdue se rattrape,
@@ -151,10 +152,9 @@ describe("Q21 · desactiver et supprimer un compte previennent la personne", () 
  *  regex : un nom de variable (`altRegelHinweis`, `wochenMonatsAnteile`)
  *  n'est pas du texte, et ne doit pas etre compte comme tel. */
 function rohtexteVon(name) {
-  const ast = parse(APP, { sourceType: "module", plugins: ["jsx"] });
   const stuecke = [];
   let gefunden = false;
-  traverse(ast, {
+  for (const text of quellen()) traverse(parse(text, { sourceType: "module", plugins: ["jsx"] }), {   // T36 : App.jsx puis chaque écran sorti, parsés à part
     VariableDeclarator(p) {
       if (p.node.id.type !== "Identifier" || p.node.id.name !== name) return;
       gefunden = true;
@@ -192,13 +192,15 @@ describe("les rapports WhatsApp partent dans la langue de qui les lit", () => {
   it("le rapport de semaine garde EXACTEMENT son format — seuls les mots changent", () => {
     // Les destinataires copient ce texte tel quel : memes sauts de ligne,
     // memes puces, memes emojis, memes chiffres aux memes decimales.
-    expect(APP).toContain('return`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} KW ${String(kw).padStart(2,"0")}*\\n_${wt}_\\n\\n🚗 ${tt("Auto-Einsätze")}: ${rec.n}\\n↔ ${rec.km.toFixed(1)} km (${tt("Hin & Rück")})\\n⛽ ${rec.l.toFixed(1)} l · 💶 ${euro(rec.eur)}\\n(${tt("Verbrauch")} ${sd.verbrauch} l/100 km · ${tt("Preis")} ${euro(sd.preis)}/l)`');
+    // AUD-D17-007 (04.11.2026) : mêmes décimales (une), virgule allemande — « 12,5 km », plus « 12.5 km ».
+    expect(APP).toContain('return`*JOSAN-BAHNBETRIEB · ${tt("Kraftstoff-Bericht")} KW ${String(kw).padStart(2,"0")}*\\n_${wt}_\\n\\n🚗 ${tt("Auto-Einsätze")}: ${rec.n}\\n↔ ${String(rec.km.toFixed(1)).replace(".",",")} km (${tt("Hin & Rück")})\\n⛽ ${String(rec.l.toFixed(1)).replace(".",",")} l · 💶 ${euro(rec.eur)}\\n(${tt("Verbrauch")} ${sd.verbrauch} l/100 km · ${tt("Preis")} ${euro(sd.preis)}/l)`');
     expect(APP).toContain('(cmp!=null?`\\n${tt("Vergleich Vorwoche")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`:"")');
     expect(APP).toContain('(rec.fails?`\\n⚠ ${rec.fails} ${tt("Strecke(n) ohne Route — km ggf. unvollständig")}`:"")');
   });
 
   it("le rapport de mois aussi — la Summe, le budget, la comparaison", () => {
-    expect(APP).toContain('t+=`\\n*${tt("Summe")}: ${s.km.toFixed(1)} km · ${s.l.toFixed(1)} l · ${euro(s.eur)}*`;');
+    // AUD-D17-007 (04.11.2026) : mêmes décimales, virgule allemande.
+    expect(APP).toContain('t+=`\\n*${tt("Summe")}: ${String(s.km.toFixed(1)).replace(".",",")} km · ${String(s.l.toFixed(1)).replace(".",",")} l · ${euro(s.eur)}*`;');
     expect(APP).toContain('if(budget)t+=`\\n${tt("Budget")} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;');
     expect(APP).toContain('if(cmp!=null)t+=`\\n${tt("Vergleich Vormonat")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`;');
   });
@@ -225,6 +227,7 @@ describe("les rapports WhatsApp partent dans la langue de qui les lit", () => {
 // ------------------------------------------------------------
 //  Q22, MOITIE ECRAN — L'ECRAN DU SALARIE LIT UN SEUL COMPTE
 // ------------------------------------------------------------
+const HILFE = readFileSync(new URL("../modules/verwaltung/urlaubMaAnzeige.js", import.meta.url), "utf8");   // T41 VW-18
 describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () => {
   const bloc = () => {
     const i = APP.indexOf("const kontoRoh=(vwMa.urlaubKonto||{})");
@@ -240,8 +243,9 @@ describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () =>
   });
 
   it("la poche est repliée UNE fois, en lecture, et tout le bloc lit ce compte-là", () => {
-    expect(bloc()).toContain("const anzJ=urlaubKontoAnzeige(kontoRoh,now);");
-    expect(bloc()).toContain("const konto=anzJ.konto;");
+    // T41 VW-18 : le repli passe par l'aide urlaubMaKonto (verwaltung/urlaubMaAnzeige.js), UNE fois ; AUS = urlaubKontoAnzeige(kontoRoh, now) dedans.
+    expect(bloc()).toContain("const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});");
+    expect(HILFE).toContain("urlaubKontoAnzeige(roh, d)");
     // Le « Genommen » affiche ne peut plus venir d'un autre compte que le
     // « Rest » juste dessous : c'est la contradiction que le tableau de la
     // Verwaltung vient de perdre.
@@ -251,10 +255,12 @@ describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () =>
   });
 
   it("l'année affichée suit le chiffre affiché", () => {
-    expect(bloc()).toContain("const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());");
+    // T41 VW-18 : `yr` vient de urlaubMaKonto ; AUS = la formule d'avant, mot pour mot, dans l'aide.
+    expect(HILFE).toContain("anzJ.uebernommen ? d.getFullYear() : (roh.jahr || d.getFullYear())");
   });
 
   it("la règle vient du module — l'écran ne la recopie pas", () => {
     expect(APP).toMatch(/import \{[^}]*urlaubKontoAnzeige[^}]*\} from "\.\.\/modules\/verwaltung\/logic\.js"/);
+    expect(APP).toContain('import { urlaubMaKonto } from "../modules/verwaltung/urlaubMaAnzeige.js";');
   });
 });

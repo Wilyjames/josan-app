@@ -13,7 +13,7 @@
 //  (MEM/DEMO), l'attribution du véhicule relue APRÈS le retrait, le Verlauf
 //  relu, la cloche relue, et l'écran RENDU par react-dom/server.
 //
-//  RÈGLE APPLIQUÉE (Wilfrid, 04.09.2026) : motif Pflicht, rôle habilité,
+//  RÈGLE APPLIQUÉE (Proprietaire, 04.09.2026) : motif Pflicht, rôle habilité,
 //  verrou du mois clos, Verlauf avant → après, cloche au concerné, et
 //  JAMAIS une suppression — le PV reste, marqué.
 // ============================================================
@@ -26,6 +26,7 @@ import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import FuhrparkBereich from "../components/FuhrparkBereich.jsx";
+import { berlinTag } from "../../../lib/dates.js";
 
 const MANAGER = "F-B-FUHRPARK";
 const RECHT = { rolle: "fuhrpark" };
@@ -137,7 +138,7 @@ describe("B · ② les refus qui protègent la porte", () => {
 
   it("MOIS CLOS : la porte refuse et le dit", async () => {
     const p = await uebernahmeUnterschrieben();
-    const monat = new Date().toISOString().slice(0, 7);
+    const monat = berlinTag(new Date()).slice(0, 7);   //  mois de Berlin, comme le code (bancs datés)
     const spy = vi.spyOn(abschlussRepository, "istGeschlossen").mockResolvedValue(true);
     await expect(fuhrparkRepository.protokollWiderrufen(p.id, "Irrtum", MANAGER, RECHT))
       .rejects.toThrow(new RegExp(`Monat ${monat} ist geschlossen`));

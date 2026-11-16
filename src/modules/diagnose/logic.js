@@ -68,7 +68,7 @@ export function supabaseSpeicherStatistik(raw = {}) {
 /** Octets → libellé lisible (KB/MB). */
 export function fmtBytes(b) {
   const n = Number(b) || 0;
-  if (n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+  if (Math.round(n / 1024) >= 1024) return (n / 1048576).toFixed(1) + " MB";   // 11.11.2026 : 1 048 575 o s'écrivait « 1024 KB »
   if (n >= 1024) return Math.round(n / 1024) + " KB";
   return n + " B";
 }
@@ -210,7 +210,7 @@ export function konstateUebersicht(konstate) {
   for (const k of liste) nachArt[k.art] = (nachArt[k.art] || 0) + 1;
   const neueste = liste.slice().sort((a, b) => String(b.am || "").localeCompare(String(a.am || "")));
   const stufe = schlimmsteStufe(liste.map((k) => KONSTAT_STUFE[k.art] || STUFE.WARN));
-  // La somme des ecarts de paie — le chiffre que Wilfrid demande en premier.
+  // La somme des ecarts de paie — le chiffre que Proprietaire demande en premier.
   const centSumme = Math.round(liste.filter((k) => k.art === "lohn_cent")
     .reduce((s, k) => s + Math.abs(+k.diff || 0), 0) * 100) / 100;
   return { gesamt: liste.length, nachArt, neueste, stufe, centSumme,

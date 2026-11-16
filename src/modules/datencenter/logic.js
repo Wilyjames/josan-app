@@ -11,7 +11,7 @@
 //  catégorie, donc aucun classement manuel à tenir à jour, et rien ne peut
 //  diverger de la pièce d'origine.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q28) : un document porte aussi sa DATE DE
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : un document porte aussi sa DATE DE
 //  VALIDITÉ (`gueltigBis`) quand sa source en connaît une — `ablaufAm` d'un
 //  Mitarbeiter-Dokument, `ablauf` d'un Nachweis, `tuevBis` du véhicule pour un
 //  rapport TÜV. C'est le §12.2 (dateien/qualitaet.js `vollstaendigkeit`) qui
@@ -23,6 +23,8 @@ import { clean, euro } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { vomSystemErzeugt, KATEGORIE_SYSTEM_ERZEUGT } from "../../lib/dokument/nurOriginal.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { siehtLohnJePerson } from "../../lib/roles.js";
 
 /** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
  *  l'utilisateur peut réordonner (Wortlaut : « on peut nous meme modifier le
@@ -64,7 +66,7 @@ export const KATEGORIEN = [
   //  toute pièce d'un autre service. Rien ici ne touche la santé ni la paie —
   //  la catégorie n'est donc PAS confidentielle.
   { id: "anschlag",    label: "Schwarzes Brett",        ic: "📌", ord: 85, rollen: ["einsatzleiter"] },
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « tout Bericht porte une pièce
+  //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « tout Bericht porte une pièce
   //  jointe … archivée, jamais détruite ». Le PDF d'une Lage de semaine passait
   //  par la porte de fichiers et n'entrait NULLE PART : aucune source du centre
   //  ne lisait `state:koordination`. Même famille que l'Aushang ci-dessus, même
@@ -95,7 +97,7 @@ export const KATEGORIEN = [
   { id: "ausgangsdokument", label: "Ausgangsdokumente", ic: "📤", ord: 89, rollen: ["teamleiter"] },
   //  08.10.2026 · Wortlaut 451 : LA RUBRIQUE À PART. Une Checkliste ou une
   //  Baustellenkontrolle tirée par l'app sur autre chose que l'original seul de
-  //  Wilfrid (feuille de la maison, ou original suivi d'une « Beiblatt ») n'est
+  //  Proprietaire (feuille de la maison, ou original suivi d'une « Beiblatt ») n'est
   //  plus un document de sa catégorie : elle vit ici, marquée comme telle, et
   //  rien n'est effacé. La règle est dans `lib/dokument/nurOriginal.js`.
   { id: "systemerzeugt", label: "Vom System erzeugt", ic: "⚙️", ord: 89.5, rollen: ["teamleiter"] },
@@ -107,6 +109,26 @@ export const KATEGORIEN = [
 /** Profils au droit de regard global — ils voient TOUTES les catégories. */
 export const ALLES_ROLLEN = ["master", "chefin", "teamleiter"];
 
+/** 27.10.2026 — Inhaber-QCM : « Verdienst € » je Person nur master / chefin /
+ *  lohn (`LOHN_JE_PERSON`). Le regard global du Teamleiter ne couvre donc PAS
+ *  les Lohnabrechnungen ; chacun des autres profils les reçoit seulement s'il
+ *  est de la liste. */
+const ohneLohn = (drole, ids) => (siehtLohnJePerson(drole) ? ids : ids.filter((id) => id !== "lohn"));   // W4 → hatRecht('sonder.verdienst_je_person')
+
+/** Une pièce de la Dokumentation qui porte la paie d'une personne : le
+ *  Lohnbuch et la Mitarbeiter-Chronik, hors leur fassung sans montants. */
+export function dokumentationMitBetraegen(d) {
+  if (!d) return false;
+  // R3.3 (Agent D, Archivfeld `betraege`) — die Pièce SAGT, ob sie Beträge je
+  // Person trägt. Die alte Regel hielt jede Chronik der Abteilungen lohn /
+  // mitarbeiter (außer `ohneBetraege`) für « mit Beträgen » : die eigenen
+  // Chroniken des Teamleiters verschwanden unter « Lohnabrechnungen ».
+  if (typeof d.betraege === "boolean") return d.betraege;
+  // Einträge von VOR dem Feld : die alte Regel, damit keine Lohnseite aus dem
+  // Schleier fällt.
+  return ["lohn", "mitarbeiter"].includes(String(d.abteilungId || "")) && d.variante !== "ohneBetraege";
+}
+
 /** Catégories qui « appartiennent » à un profil (routage repris de l'Eingang). */
 /** Catégories que personne ne voit « par défaut » : elles touchent la santé
  *  ou la paie d'une personne. Elles n'appartiennent qu'à leur service. */
@@ -117,11 +139,11 @@ export function kategorienFuer(drole) {
   // La première ligne disait `!drole ||` : un profil ABSENT recevait les onze
   // catégories — or `drole` vaut "" par défaut (hooks.js, DatencenterView), et
   // un rendu avant que la session ait posé le profil suffisait à ouvrir les
-  // Krankmeldungen et les Lohnabrechnungen de tout le monde. Wilfrid a
+  // Krankmeldungen et les Lohnabrechnungen de tout le monde. Proprietaire a
   // tranché : bug franc. Un profil qu'on ne connaît pas n'obtient pas plus
   // qu'un profil sans domaine propre — il tombe dans le repli du bas, qui
   // refuse déjà la santé et la paie.
-  if (ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
+  if (rechtOderStandard("sonder.datencenter_alles", drole, ALLES_ROLLEN)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
   if (eigene.length) return eigene;
   // AUDIT 24.07 (scénario Verwaltung) : un profil sans domaine propre
@@ -197,7 +219,7 @@ const iso = (x) => {
   return isNaN(d.getTime()) ? null : d.toISOString();
 };
 
-// 03.09.2026 — WILFRID TRANCHE (Q28) : UNE PIÈCE QUI EXPIRE LE DIT.
+// 03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : UNE PIÈCE QUI EXPIRE LE DIT.
 //  Le jour jusqu'auquel un document vaut — `ablaufAm` d'un Mitarbeiter-Dokument,
 //  `ablauf` d'un Nachweis, `tuevBis` du véhicule dont on garde le rapport HU.
 //  Ce n'est PAS `iso()` : un JOUR n'est pas un instant, et le reparser en
@@ -213,7 +235,7 @@ const gueltigTag = (x) => {
   const s = String(x).trim();
   if (!s) return null;
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;          // un JOUR : tel quel
-  const d = new Date(s);                                  // un INSTANT : jour LOCAL
+  const de = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s); if (de) { const iso = `${de[3]}-${de[2].padStart(2, "0")}-${de[1].padStart(2, "0")}`; const t = new Date(iso + "T12:00:00Z"); return !isNaN(t.getTime()) && t.toISOString().slice(0, 10) === iso ? iso : null; } const d = new Date(s);   // 11.11 rev : « 05.10.2026 » est le 5 octobre (new Date le lisait 10 mai), « 31.02.2026 » n'est pas un jour ; sinon un INSTANT : jour LOCAL
   return isNaN(d.getTime()) ? null : (isoDay(d) || null);
 };
 
@@ -242,7 +264,7 @@ const dok = ({ id, dateiId, name, kategorie, bezug, datum, wer, herkunft, startS
   lieferant: clean(lieferant) || "",
   belegNr: clean(belegNr) || "",
   betragCt: Number.isFinite(+betragCt) ? Math.round(+betragCt) : 0,
-  // 03.09.2026 — WILFRID TRANCHE (Q28) : la DATE DE VALIDITÉ de la pièce,
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : la DATE DE VALIDITÉ de la pièce,
   // quand la pièce en porte une. `null` sinon — et un document sans date reste
   // « vorhanden » au §12.2 : ne rien savoir n'est pas une raison de périmer.
   gueltigBis: gueltigTag(gueltigBis),
@@ -263,7 +285,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   // S62 — `state:anschlaege`.items : les avis du Schwarzes Brett, pour leur
   // pièce jointe (§ 11).
   anschlaege = [],
-  // 05.09.2026 (09 h 05), ordre de Wilfrid — `state:koordination`.berichte :
+  // 05.09.2026 (09 h 05), ordre de Proprietaire — `state:koordination`.berichte :
   // les rapports remontés, pour LEUR pièce jointe (§ 12).
   berichte = [],
   // 05.09.2026 · DÉCISION 28 — `state:lohnexporte`.items : les fichiers de paie
@@ -399,7 +421,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     const f = (Array.isArray(fp.fahrzeuge) ? fp.fahrzeuge : []).find((x) => x.id === id);
     return f ? `${f.kennzeichen}${f.name ? " · " + f.name : ""}` : "";
   };
-  // 03.09.2026 — WILFRID TRANCHE (Q28), lecture PRUDENTE du cas TÜV. Une pièce
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q28), lecture PRUDENTE du cas TÜV. Une pièce
   // du Fahrzeugpostfach ne porte AUCUNE date à elle (`fahrzeugDokumentAnlegen`
   // écrit id/fahrzeugId/art/titel/dateiId/dateiName/wer/ts, fuhrpark/repository
   // l.510-514) ; la seule échéance connue de la maison est `fahrzeug.tuevBis`,
@@ -458,7 +480,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       kategorie: "ma_dokument", bezug: maName(d.mitarbeiterId) || d.mitarbeiterId || "",
       datum: d.ausgestelltAm || d.createdAt, wer: "",
       herkunft: { view: "stamm", id: d.mitarbeiterId },
-      // 03.09.2026 — WILFRID TRANCHE (Q28) : `ablaufAm` est LA date qui décide
+      // 03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : `ablaufAm` est LA date qui décide
       // si le Schein vaut encore — c'est déjà elle qui bloque la planification
       // à J-30/J-7 (verwaltung/repository.js `dokumentSpeichern`). Le centre la
       // portait nulle part : un BÜP échu s'affichait comme un contrat à durée
@@ -514,7 +536,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       // state:qualis (ZertPflege, MaProfil) ne pose `erstellt` : `iso()`
       // rendait donc null, la pièce entrait sans date et le tri par défaut
       // (datum · desc) la faisait tomber derrière une Lohnabrechnung de 2024.
-      // Wilfrid a tranché : bug franc. Le Nachweis porte la date qui compte —
+      // Proprietaire a tranché : bug franc. Le Nachweis porte la date qui compte —
       // son `ablauf`, celle qui décide s'il est encore valable.
       datum: q.erstellt || q.ablauf,
       // « La colonne Wer d'un Nachweis porte la désignation du certificat, pas
@@ -525,7 +547,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       // `maId` (R22, 03.09.2026) : la provenance porte le porteur, pas seulement
       // la pièce — c'est par elle que l'écran d'origine sait de QUI parler.
       wer: q.von || "", herkunft: { view: "dokumente", id: q.id, maId: q.maId || "" },
-      // 03.09.2026 — WILFRID TRANCHE (Q28) : `ablauf` est la date de validité
+      // 03.09.2026 — PROPRIETAIRE TRANCHE (Q28) : `ablauf` est la date de validité
       // du Nachweis (ZertPflege, App.jsx l.8501 : `ablauf:abl||""`). Elle
       // servait déjà de `datum` de repli quelques lignes plus haut (Q40) ; elle
       // dit maintenant ce qu'elle est vraiment. `ablauf:""` (saisi sans date)
@@ -589,7 +611,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   }
 
   // ------------------------------------------------------------
-  //  (12) BERICHTE — la PIÈCE JOINTE d'un rapport remonté (ordre de Wilfrid
+  //  (12) BERICHTE — la PIÈCE JOINTE d'un rapport remonté (ordre de Proprietaire
   //  du 05.09.2026, 09 h 05 : « tout Bericht porte une pièce jointe …
   //  téléversée par la porte de fichiers, origine “Bericht”, ARCHIVÉE jamais
   //  détruite »).
@@ -601,7 +623,7 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   //
   //  ET IL SURVIT À TOUT : au retrait de la pièce du rapport (`archiviert` :
   //  elle sort de la ligne, elle reste au centre — c'est le sens du mot de
-  //  Wilfrid), et à l'archivage du rapport lui-même. Aucune condition n'est
+  //  Proprietaire), et à l'archivage du rapport lui-même. Aucune condition n'est
   //  posée ici : le centre montre ce qui a existé.
   //
   //  Le STATUT DE DÉPART suit celui du rapport : ce qu'un lecteur a déjà
@@ -615,7 +637,12 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     out.push(dok({
       id: "dokumentation:" + d.id, dateiId: d.dateiId,
       name: d.dateiName || d.titel || d.nummer,
-      kategorie: "dokumentation", bezug: `${d.nummer} · Version ${d.version}${d.titel ? " · " + d.titel : ""}`,
+      // 27.10.2026 — Inhaber-QCM « € je Person nur master / chefin / lohn » :
+      // le Lohnbuch complet et la Mitarbeiter-Chronik (« Brutto ») portent la
+      // paie d'une personne. Ils vont sous « Lohnabrechnungen » (VERTRAULICH,
+      // service `lohn`) ; leur fassung sans montants reste ici.
+      kategorie: dokumentationMitBetraegen(d) ? "lohn" : "dokumentation",
+      bezug: `${d.nummer} · Version ${d.version}${d.titel ? " · " + d.titel : ""}`,
       datum: d.erstelltAm || null, wer: d.von || "",
       herkunft: { view: "dokumentation", id: d.id },
       startStatus: d.stand === "endgueltig" ? "bearbeitet" : "neu",
@@ -852,10 +879,10 @@ export function wendeOverlayAn(dokumente, overlay = {}, { papierkorb = false, st
     const geloescht = !!(o && o.geloescht);
     if (geloescht !== papierkorb) continue;
     const basis = o
-      ? { ...d, name: o.name || d.name, kategorie: o.kategorie || d.kategorie,
+      ? { ...d, name: o.name || d.name, kategorie: o.kategorie || d.kategorie, ...(o.kategorie && o.kategorie !== d.kategorie ? { quellKategorie: d.kategorie } : {}),   // P056-2 : la catégorie de la SOURCE voyage — le voile la juge
         bearbeitet: !!(o.name || o.kategorie), geloescht,
         // Wortlaut 24.07 : qui a re-classé/renommé ce document, et quand.
-        zuordnungHerkunft: herkunftText(o) }
+        zuordnungHerkunft: geloescht ? null : herkunftText(o), ...(geloescht ? { entferntHerkunft: herkunftText(o) } : {}) }   // P030-4 : au Papierkorb, la dernière main est un RETRAIT, pas une Zuordnung
       : d;
     // Cycle de vie repris de l'Eingang (sidecar state:dateien_status).
     // S68 : la note voyage avec le statut jusqu'à l'écran — sinon le
@@ -890,7 +917,7 @@ export function nurMeineKategorien(dokumente, drole) {
  * qui n'est pas confidentiel, PLUS le confidentiel de son propre domaine.
  */
 export function sichtbareKategorien(drole) {
-  if (ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
+  if (rechtOderStandard("sonder.datencenter_alles", drole, ALLES_ROLLEN)) return ohneLohn(drole, KATEGORIEN.map((k) => k.id));
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
   const offen = KATEGORIEN.filter((k) => !VERTRAULICH.has(k.id)).map((k) => k.id);
   return [...new Set([...eigene, ...offen])];
@@ -899,7 +926,7 @@ export function sichtbareKategorien(drole) {
 /** Le filtre du voile : il s'applique TOUJOURS, « Ganzes Haus » compris. */
 export function nurSichtbareKategorien(dokumente, drole) {
   const erlaubt = new Set(sichtbareKategorien(drole));
-  return (dokumente || []).filter((d) => erlaubt.has(d.kategorie));
+  return (dokumente || []).filter((d) => erlaubt.has(d.quellKategorie || d.kategorie));   // P056-2 : un reclassement range, il ne retire ni ne montre une pièce — le voile suit la source
 }
 
 /** Badge de navigation : pièces du domaine du profil encore à traiter. */
@@ -939,3 +966,37 @@ const AUTO_NAMEN = new Set(Object.values(AUTO_NAME));
 
 /** Ce nom est-il un mot de la maison, et non celui d'un fichier depose ? */
 export const istAutoName = (n) => AUTO_NAMEN.has(String(n == null ? "" : n).trim());
+
+/**
+ *  R3.3 — HAT DIESE ZEILE EINEN VON HAND GESETZTEN STAND ? « ✕ Stand
+ *  entfernen » erschien auch auf einem Stand, den die QUELLE ableitet (ein
+ *  akzeptiertes LN, eine genehmigte AU, ein ersetzter Lohnexport) : die Porte
+ *  fand nichts zu entfernen, die Ansicht meldete trotzdem « entfernt », und
+ *  Stand und Knopf blieben. Dieselben drei Adressen wie `statusEntfernen`.
+ */
+export function hatManuellenStand(d, overlay) {
+  if (!d || !overlay || typeof overlay !== "object") return false;
+  return [d.id, d.dateiId].filter(Boolean)
+    .some((id) => [id, "foto:" + id, "tankbeleg:" + id].some((k) => overlay[k]));
+}
+
+/** R3.3 — hat der Dialog « ✎ Bearbeiten » wirklich etwas geändert ? */
+export function bearbeitungGeaendert(b) {
+  if (!b) return false;
+  const u = b.urspruenglich || {};
+  return String(b.name == null ? "" : b.name).trim() !== String(u.name == null ? "" : u.name).trim()
+    || String(b.kategorie || "") !== String(u.kategorie || "");
+}   export function bearbeitungPatch(b) { if (!bearbeitungGeaendert(b)) return {}; const u = b.urspruenglich || {}; const p = {}; if (String(b.name == null ? "" : b.name).trim() !== String(u.name == null ? "" : u.name).trim()) p.name = b.name; if (String(b.kategorie || "") !== String(u.kategorie || "")) p.kategorie = b.kategorie; return p; }   // PR-gf-c-13 : seuls les champs changés partent — la porte fusionne sur la couche relue, le reclassement d'un collègue n'est plus écrasé par la catégorie d'ouverture
+
+/** P056-2 · la lecture (`leser.js`) ne garde que la catégorie reclassée : une
+ *  entrée reçoit la catégorie SOURCE de ses lignes du centre, pour que les
+ *  regards (Dossiers, « Zu klären », fiche) voilent comme la liste. */
+export function mitQuellKategorie(eintraege, zeilen) {   // `zeilen` : les lignes du centre, ou déjà la carte id → catégorie source (`dz.quellKategorien`)
+  const q = zeilen instanceof Map ? zeilen : new Map((Array.isArray(zeilen) ? zeilen : []).filter((d) => d && d.quellKategorie).map((d) => [String(d.id), d.quellKategorie]));
+  if (!q.size) return Array.isArray(eintraege) ? eintraege : [];
+  return (Array.isArray(eintraege) ? eintraege : []).map((e) => {
+    const ids = (e && e.herkunft && Array.isArray(e.herkunft.quelleIds)) ? e.herkunft.quelleIds : [];
+    const k = ids.map((i) => q.get(String(i))).find(Boolean);
+    return k && !e.quellKategorie ? { ...e, quellKategorie: k } : e;
+  });
+}

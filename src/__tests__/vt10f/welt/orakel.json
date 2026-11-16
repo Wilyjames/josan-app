@@ -1,6 +1,6 @@
 {
   "_": "VT10F · L'ORACLE — DÉRIVÉ, jamais posé. Chaque nombre de ce fichier a été LU dans les moteurs de l'application après avoir bâti le monde (welt.js) et rejoué le calendrier des 14 jours (kalender.js), par _orakel-ableiten.test.js (mode « orakel ») et les lecteurs partagés de messung.js ; les heures des Schichten et les Lohnsätze du DATENSATZ ont été ajustés jusqu'à ce que les MOTEURS rendent les cibles du CONTRAT.md §2. Rien ici n'est un attendu écrit à la main : les cibles du contrat, elles, sont dans `ziel`, et `ziel` et `statistik` disent le même euro — c'est cela, la dérivation réussie.",
-  "erzeugt": "2026-09-10",
+  "erzeugt": "2026-11-07",
   "lauf": "VT10F",
   "periode": {
     "von": "2026-09-24",
@@ -257,12 +257,13 @@
     "jeKategorie": {
       "material": 2000,
       "kraftstoff": 2000,
-      "steuern": 1600,
+      "frei": 1300,
+      "steuern": 300,
       "unterkunft": 2400,
       "psa_kleidung": 2000,
       "fremdleistung": 2000
     },
-    "_jeKategorie": "La CATÉGORIE que porte chaque position dans le moteur : « steuern » est la famille des coûts de parc (`kostenAusEreignissen`), « psa_kleidung » celle de la Verwaltung, « fremdleistung » celle des Eigene Kosten du Statistiker."
+    "_jeKategorie": "La CATÉGORIE que porte chaque position dans le moteur : « steuern » (TÜV) et « frei » (Kfz-Reparatur, F1-4) sont les familles des événements du parc (`kostenAusEreignissen`), « psa_kleidung » celle de la Verwaltung, « fremdleistung » celle des Eigene Kosten du Statistiker."
   },
   "statistik": {
     "_": "La Rentabilität telle que `rentabilitaetJeBaustelle` la rend, période « jahr », ancre 15.10.2026. Colonnes : `sonstige` = tout ce qui n'est ni Lohn, ni Kraftstoff, ni Material (donc Unterkunft + Fuhrpark + Verwaltung + Statistiker) ; `unterkunft` et `kfz` en sont deux sous-totaux nommés (poste S59 / BEFUND LNS-007).",
@@ -272,7 +273,7 @@
       "lohn": 8000,
       "kraftstoff": 400,
       "material": 400,
-      "sonstige": 1200,
+      "sonstige": 200,
       "unterkunft": 1000,
       "kfz": 0,
       "gewinn": 10000,
@@ -298,7 +299,7 @@
       "lohn": 5000,
       "kraftstoff": 600,
       "material": 800,
-      "sonstige": 3600,
+      "sonstige": 2200,
       "unterkunft": 1400,
       "kfz": 700,
       "gewinn": -1000,
@@ -322,7 +323,7 @@
       "lohn": 24000,
       "kraftstoff": 2000,
       "material": 2000,
-      "sonstige": 8000,
+      "sonstige": 5600,
       "unterkunft": 2400,
       "kfz": 1600,
       "sonstigeRest": 4000,

@@ -3,13 +3,41 @@
 //  (mobile-first). Affiche les annonces qui ciblent ce Mitarbeiter (Zielgruppe
 //  + validité), avec accusé de lecture « gelesen & verstanden ✓ ».
 // ============================================================
-import { useMemo, useState } from "react";
+import { autorAnzeige } from "../autorAnzeige.js";   // AUD-D07-G2-008 : jamais l'adresse comme auteur
+import { useContext, useMemo, useState } from "react";
+import { BrettKanalKontext, BRETT_KANAL_TEXT } from "../brettKanal.js";   // MA v22 · B.k5 point 2 : le Brett en canal (Team MA)
 import { tt } from "../../../i18n.js";
 import { getFile } from "../../../lib/files.js";
 import { frage } from "../../../lib/frage.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useAnschlaege } from "../hooks.js";
-import { lesungGueltig } from "../logic.js";
+import { lesungGueltig, tagLokal } from "../logic.js";
+
+// MA v22 · B.k5 point 2 — la ligne de canal du Brett (Team MA) ; posée au premier rendu en canal.
+const STIL_ID = "ma-brett-kanal-stil";
+const CSS = `
+.brk-zeile{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap,48px);margin:0 0 var(--sp-3,12px);padding:calc(var(--sp-2) + var(--sp-1) / 2) var(--sp-4);border-radius:var(--sp-4);border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.brk-zeile:focus-visible{outline:none;box-shadow:var(--ring)}
+.brk-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:calc(var(--sp-6) + var(--sp-1));height:calc(var(--sp-6) + var(--sp-1));border-radius:50%;background:var(--flaeche-tief);font-size:var(--mx-ic-m)}
+.brk-t{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+.brk-t b{font-weight:var(--fw-stark,700)}
+.brk-t small{color:var(--tx-muted);font-size:var(--t-klein,13px)}
+.brk-pfeil{flex:0 0 auto;color:var(--tx-muted)}
+.brk-fenster{max-width:min(640px,100%);width:100%}
+.brk-fenster .ma-anschlaege{margin:0;max-height:none}
+.brk-fenster .ma-an-head{display:none}
+.brk-hinweis{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--t-klein,13px);overflow-wrap:anywhere}
+.brk-fuss{display:flex;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-top:1px solid var(--linie);color:var(--tx-muted);font-size:var(--t-klein,13px);text-align:center;overflow-wrap:anywhere}
+.brk-fenster [data-anker="team.ma.brett.gelesen"]{min-height:var(--tap,44px);padding:8px 14px;border-radius:12px;background:var(--brand,var(--tinte));color:var(--on-brand,var(--flaeche));font-weight:var(--fw-stark,700);text-decoration:none;white-space:normal}
+`;
+function stilEinsetzen() {
+  if (typeof document === "undefined" || !document.head || document.getElementById(STIL_ID)) return;
+  const st = document.createElement("style");
+  st.id = STIL_ID;
+  st.textContent = CSS;
+  document.head.appendChild(st);
+}
+
 
 //  Même écriture de date que côté Disposition (SchwarzesBrett.jsx l.23) —
 //  une seule façon de lire un jour dans la maison.
@@ -29,13 +57,22 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
   );
   const an = useAnschlaege(leser);
   const [vorschau, setVorschau] = useState(null);
+  const alsKanal = useContext(BrettKanalKontext);
+  const [kanalOffen, setKanalOffen] = useState(false);
 
   if (an.liste.length === 0) return null;
 
-  // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A2-36 : « motif via `eingabe`,
+  // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE (audit A2-36 : « motif via `eingabe`,
   // pas de phrase ; efface une signature déjà posée »). Le titre n'était même
   // pas une QUESTION, et rien ne disait ce qu'on retire : « gelesen &
   // verstanden ✓ » est une signature (n°302), pas une case à cocher.
+  // R3.3 — die Bestätigung, die die Porte ablehnt (Recht aus der Matrix
+  // genommen, Kollision erschöpft), sagt es : vorher lief der Fehler
+  // ungefangen ins Leere und der Knopf tat schlicht nichts.
+  const lesen = async (a) => {
+    try { await an.alsGelesen(a.id); }
+    catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+  };
   const zurueckziehen = async (a) => {
     const r = await frage({ titel: tt("Lesebestätigung zurücknehmen?"), text: a && a.titel,
       details: tt("Die bereits gegebene Unterschrift „gelesen & verstanden“ wird endgültig entfernt. Sie kann nur durch ein erneutes Bestätigen wieder entstehen — mit dem heutigen Datum, nicht mit dem alten."),
@@ -50,12 +87,12 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
 
   const oeffnen = async (a) => {
     if (!a.dateiId) return;
-    const f = await getFile(a.dateiId);
+    const f = await getFile(a.dateiId).catch(() => null);   // 11.11 : hors ligne → le mot, pas une promesse rejetée
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
     setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
   };
 
-  return (
+  const inhalt = (
     <div className="ma-anschlaege">
       {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       <div className="ma-an-head">📌 {tt("Schwarzes Brett")}{an.ungelesen > 0 && <span className="wchip red">{an.ungelesen} {tt("neu")}</span>}</div>
@@ -89,8 +126,8 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                 changé, et pourquoi ».
                 ============================================================ */}
             {a.geaendertAm && (
-              <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
-                {a.geaendertVon ? " · " + a.geaendertVon : ""}
+              <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(tagLokal(a.geaendertAm))}
+                {a.geaendertVon ? " · " + autorAnzeige(a.geaendertVon, a.geaendertVonRolle || a.vonRolle) : ""}
                 {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
                 {/* Le texte a-t-il bougé APRÈS ma signature ? La marque le dit
                     sans une phrase neuve (qui serait sans ses cinq traductions,
@@ -112,7 +149,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
             )}
             {a.dateiName && <button className="linkbtn" onClick={() => oeffnen(a)}>📎 {a.dateiName}</button>}
             <div className="ma-an-f">
-              <span className="fns">{a.von}</span>
+              <span className="fns">{autorAnzeige(a.von, a.vonRolle)}</span>
               <span className="grow" />
               {gelesen
                 ? <>
@@ -137,12 +174,36 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
                     )}
                   </>
                 : quittiert
-                  ? <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>
+                  ? <button className="linkbtn" onClick={() => lesen(a)} data-anker={alsKanal ? "team.ma.brett.gelesen" : undefined}>{alsKanal ? "✓ " + tt(BRETT_KANAL_TEXT.knopf) : tt("gelesen & verstanden ✓")}</button>
                   : null}
             </div>
           </div>
         );
       })}
     </div>
+  );
+  if (!alsKanal) return inhalt;
+  stilEinsetzen();
+  // MA v22 · B.k5 point 2 — en canal : une ligne, le fil s'ouvre en lecture seule.
+  return (
+    <>
+      <button type="button" className="brk-zeile" data-anker="team.ma.brett" onClick={() => setKanalOffen(true)}>
+        <span className="brk-ic" aria-hidden="true">📌</span>
+        <span className="brk-t"><b>{tt(BRETT_KANAL_TEXT.titel)}</b><small>{tt(BRETT_KANAL_TEXT.unter)}</small></span>
+        {an.ungelesen > 0 && <span className="wchip red">{an.ungelesen} {tt("neu")}</span>}
+        <span className="brk-pfeil" aria-hidden="true">›</span>
+      </button>
+      {kanalOffen && (
+        <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setKanalOffen(false)}>
+          <div className="modal brk-fenster" role="dialog" aria-modal="true" aria-label={tt(BRETT_KANAL_TEXT.titel)} data-anker="team.ma.brett.fenster">
+            <div className="modal-h"><b>📌 {tt(BRETT_KANAL_TEXT.titel)}</b>
+              <button type="button" className="m-x" aria-label={tt("Schließen")} onClick={() => setKanalOffen(false)}>×</button></div>
+            <p className="brk-hinweis">🔒 <span>{tt(BRETT_KANAL_TEXT.hinweis)}</span></p>
+            {inhalt}
+            <div className="brk-fuss" data-anker="team.ma.brett.nur-lesen">📌 {tt(BRETT_KANAL_TEXT.fuss)}</div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

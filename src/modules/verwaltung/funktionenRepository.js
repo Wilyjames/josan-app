@@ -1,7 +1,7 @@
 // ============================================================
 //  W7 · LA PORTE DE LA CLASSIFICATION — clause 259, clause 232.
 //
-//  LE WORTLAUT (259, Wilfrid, 30.09.2026) : « il va falloir une liste de
+//  LE WORTLAUT (259, Proprietaire, 30.09.2026) : « il va falloir une liste de
 //  tout les mitarbeiter classée avec leur fonction..c est pas encore le
 //  cas ». Classer, c'est ÉCRIRE — et tout ce qui s'écrit dans cette maison
 //  passe par une porte qui a un droit, une trace, une cloche et un retour.
@@ -62,7 +62,7 @@ export const funktionenGlockeId = (maId) => `funktionen-bestaetigt:${clean(maId)
 
 /** La ligne d'un homme dans la fiche, par IDENTIFIANT et jamais par nom :
  *  deux homonymes existent, et écrire sur le premier serait le défaut
- *  n°152 remis en place. */
+ *  n°152 remis en place. */ const ABGELEHNT = "Funktionen nicht gespeichert — der Server hat die Änderung abgelehnt. Bitte neu laden und erneut versuchen.";   // r29b : `sSet` rend false quand le serveur refuse la fiche (403, collision n°428), comme `mitarbeiterAnlegen`
 const zeileIndex = (liste, maId) =>
   (Array.isArray(liste) ? liste : []).findIndex((m) => m && clean(m.id) === clean(maId));
 
@@ -100,15 +100,15 @@ const _funktionenRepositoryRoh = {
    *
    *  @rueckweg funktionenZuruecknehmen
    */
-  async funktionenBestaetigen({ maId, codes, von = "", grund = "" } = {}) {
+  async funktionenBestaetigen({ maId, codes, von = "", grund = "", basis = null } = {}) {   // R29A-4 : `basis` = la liste que l'écran montrait
     const id = clean(maId);
     if (!id) throw new Error("Mitarbeiter wählen");
     if (!Array.isArray(codes)) throw new Error("Funktionen fehlen");
     // « pas de fonction sans code » (Wortlaut 04.08) : `normCodes` efface ce
     // qui ne désigne aucune fonction du catalogue, et refuser ici vaut mieux
     // que d'écrire une liste raccourcie en silence.
-    const neu = normCodes(codes);
-    if (codes.length && !neu.length)
+    const gegeben = normCodes(codes);
+    if (codes.length && !gegeben.length)
       throw new Error("Keine dieser Funktionen steht im Katalog");
 
     const blob = await sGet(STAMMDATEN_KEY, null);
@@ -116,7 +116,7 @@ const _funktionenRepositoryRoh = {
     const i = zeileIndex(liste, id);
     if (i < 0) throw new Error("Diese Personalakte gibt es nicht mehr");
     const altRoh = liste[i] && liste[i].funktionen;
-    const alt = Array.isArray(altRoh) ? normCodes(altRoh) : [];
+    const alt = Array.isArray(altRoh) ? normCodes(altRoh) : []; const neu = Array.isArray(basis) ? normCodes([...alt, ...gegeben.filter((c) => !normCodes(basis).includes(c))]) : gegeben;   // R29A-4 : deux bureaux — seul l'ajout de l'écran s'ajoute à la fiche
 
     // ⑦ LE SECOND CLIC NE DÉCIDE RIEN. Reposer la MÊME liste n'est pas un
     // acte : ni écriture, ni trace, ni cloche. Sans cette sortie, un doigt
@@ -126,7 +126,7 @@ const _funktionenRepositoryRoh = {
 
     const mitarbeiter = liste.map((m, k) => (k === i ? { ...m, funktionen: neu } : m));
     const sdNeu = { ...(blob || {}), mitarbeiter };
-    await sSet(STAMMDATEN_KEY, sdNeu);
+    if ((await sSet(STAMMDATEN_KEY, sdNeu)) === false) throw new Error(ABGELEHNT);   // r29b : fiche refusée par le serveur → ni Zuordnung, ni Verlauf, ni cloche
 
     // LA ZUORDNUNG REMISE EN PHASE — cascade, même domaine, droit déjà jugé.
     // Sans elle, `funktionenVon` continuerait de rendre l'ancienne liste et
@@ -197,7 +197,7 @@ const _funktionenRepositoryRoh = {
 
     const mitarbeiter = liste.map((m, k) => (k === i ? { ...m, funktionen: neu } : m));
     const sdNeu = { ...(blob || {}), mitarbeiter };
-    await sSet(STAMMDATEN_KEY, sdNeu);
+    if ((await sSet(STAMMDATEN_KEY, sdNeu)) === false) throw new Error(ABGELEHNT);   // r29b : fiche refusée par le serveur → ni Zuordnung, ni Verlauf, ni cloche
 
     // BUGS-947 · S203-4 — même rapport sur le chemin de RETOUR : une
     // classification retirée que la Zuordnung n'a pas suivie laisse l'homme

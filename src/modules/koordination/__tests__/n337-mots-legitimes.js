@@ -58,5 +58,14 @@ export const MOTS_LEGITIMES = {
   // français garde « Kästen ». Le soupçon est né quand « Dieser Kasten » est
   // entré au dictionnaire (Wochenplan, Wortlaut 420 à 424) à côté du pluriel
   // « Kästen » déjà présent : « Kasten » n'est pas « Kästen » sans son tréma.
-  pl: new Set(["kasten"]),
+  // 24.10.2026 (fonte du train 11) : « pisownie » et « pisownię » sont le MÊME
+  // nom polonais dans deux cas, tous deux justes — « Inne pisownie tej nazwy w
+  // planie: » est le PLURIEL après « Inne » (autres), « popraw pisownię lub
+  // podziel wiersz » l'ACCUSATIF SINGULIER après « popraw » (corrige). Aucun
+  // signe n'est perdu : l'ę du second est une désinence, pas l'accent du
+  // premier. Les deux ne se sont rencontrées qu'ici, parce que la clé du
+  // pluriel vient de `1ca02aacb` et celle de l'accusatif de l'URGENCE KW44
+  // (`d8738b030`) : la digue est donc rouge EN PRODUCTION depuis cette pose,
+  // et aucune des deux branches ne la portait seule.
+  pl: new Set(["kasten", "pisownie"]),
 };

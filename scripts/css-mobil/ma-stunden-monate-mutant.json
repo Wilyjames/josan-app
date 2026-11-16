@@ -1,0 +1,110 @@
+{
+ "mutant": true,
+ "faelle": {
+  "palette-390-hell": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "Oktober 2026",
+    "Oktober 2026"
+   ],
+   "fehler": [
+    "Nächster Monat éteinte ou absente",
+    "Nächster Monat éteinte ou absente",
+    "suite November 2026 → Oktober 2026 → Oktober 2026 → Oktober 2026"
+   ]
+  },
+  "palette-390-dunkel": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "Oktober 2026",
+    "Oktober 2026"
+   ],
+   "fehler": [
+    "Nächster Monat éteinte ou absente",
+    "Nächster Monat éteinte ou absente",
+    "suite November 2026 → Oktober 2026 → Oktober 2026 → Oktober 2026"
+   ]
+  },
+  "palette-1440-hell": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "Oktober 2026",
+    "Oktober 2026"
+   ],
+   "fehler": [
+    "Nächster Monat éteinte ou absente",
+    "Nächster Monat éteinte ou absente",
+    "suite November 2026 → Oktober 2026 → Oktober 2026 → Oktober 2026"
+   ]
+  },
+  "palette-1440-dunkel": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "Oktober 2026",
+    "Oktober 2026"
+   ],
+   "fehler": [
+    "Nächster Monat éteinte ou absente",
+    "Nächster Monat éteinte ou absente",
+    "suite November 2026 → Oktober 2026 → Oktober 2026 → Oktober 2026"
+   ]
+  },
+  "leer-390-hell": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "Oktober 2026",
+    "Oktober 2026"
+   ],
+   "fehler": [
+    "Nächster Monat éteinte ou absente",
+    "Nächster Monat éteinte ou absente",
+    "suite November 2026 → Oktober 2026 → Oktober 2026 → Oktober 2026"
+   ]
+  },
+  "leer-390-dunkel": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "Oktober 2026",
+    "Oktober 2026"
+   ],
+   "fehler": [
+    "Nächster Monat éteinte ou absente",
+    "Nächster Monat éteinte ou absente",
+    "suite November 2026 → Oktober 2026 → Oktober 2026 → Oktober 2026"
+   ]
+  },
+  "leer-1440-hell": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "Oktober 2026",
+    "Oktober 2026"
+   ],
+   "fehler": [
+    "Nächster Monat éteinte ou absente",
+    "Nächster Monat éteinte ou absente",
+    "suite November 2026 → Oktober 2026 → Oktober 2026 → Oktober 2026"
+   ]
+  },
+  "leer-1440-dunkel": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "Oktober 2026",
+    "Oktober 2026"
+   ],
+   "fehler": [
+    "Nächster Monat éteinte ou absente",
+    "Nächster Monat éteinte ou absente",
+    "suite November 2026 → Oktober 2026 → Oktober 2026 → Oktober 2026"
+   ]
+  }
+ },
+ "rot": 24
+}

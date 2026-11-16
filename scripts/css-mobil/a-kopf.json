@@ -1,0 +1,18 @@
+{
+ "rot": 1,
+ "blatt": [],
+ "kopf": [
+  {
+   "rolle": "Administrator",
+   "w": 360,
+   "h": 640,
+   "th": "dunkel",
+   "v": "loehne",
+   "ziel": "tr",
+   "text": "Bertil Bornemann± Zusätze— kei",
+   "unter": "th",
+   "px": 25
+  }
+ ],
+ "gefunden": []
+}

@@ -362,19 +362,80 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  `document.body`, et son en-tête dit pourquoi (la section qui coupe).
     //  Vérifiée ici : un seul appel, la cible est le corps, la raison écrite.
     // ============================================================
+    //  03.11.2026 · LE SEPTIÈME PORTAIL : le fenêtre du Dispo-Team
+    //  (`modules/dispoteam/components/DispoTeamKopf.jsx`) naît dans la
+    //  barre du haut, qui porte un backdrop-filter : sans portail, .modal-bg
+    //  y serait lié à la barre au lieu de l'écran (mesuré : en-tête coupé).
+    //  08.11.2026 · LE PORTAIL DE « Gruppe umbenennen » (KOMM-11 a979ba37bb, demande de Proprietaire) :
+    //  `modules/dispoteam/komm/KommTeam.jsx` ouvre la fenêtre de gestion du groupe depuis le fil. Le cadre
+    //  KOMM porte `container-type`, qui devient le bloc conteneur des `position: fixed` : la fenêtre y serait
+    //  prise, le défaut de ce n°301. Elle vise donc `document.body` (vérifié ci-dessous) et son import le dit.
+    {
+      const kt = readFileSync(join(RACINE, "modules", "dispoteam", "komm", "KommTeam.jsx"), "utf8");
+      expect((kt.match(/createPortal\(/g) || []).length).toBe(1);
+      expect(kt).toMatch(/<GruppeBearbeiten[\s\S]*?<\/Suspense>, document\.body\)/);
+      expect(kt).toContain("hors du cadre (container-type");
+    }
+    //  09.11.2026 · KOMM-11 (ordre de Proprietaire 08.11 23:52Z + audit de parité d'A) — DEUX PORTAILS DE PLUS, qui ne visent PAS le corps :
+    //  · `legacy/App.jsx` rend l'ancienne vue « Mitteilungen » (file des Anfragen, Baustellen-Chat, Posteingang, MsgsView) DANS la colonne
+    //    du milieu de Team › Anfragen (`.km-postfach-inhalt`, cible donnée par KommTeam) : les props (msgs, topics, antraege, lnState…)
+    //    ne vivent que dans App ; c'est une PLACE dans la vue, pas un voile — aucun `position: fixed` n'y est posé.
+    //  · `modules/dispoteam/komm/kommTeile.jsx` (FadenKopfAv) pose le rond du service dans l'emplacement du 💬 de l'en-tête de DispoFaden
+    //    (`.sec-h .sec-n`), DispoChatFaeden.jsx ne se touchant pas (banc ma-chat-sprache-ui ⑥). Une place, pas un voile.
+    {
+      const app = readFileSync(join(RACINE, "legacy", "App.jsx"), "utf8");
+      expect((app.match(/createPortal\(/g) || []).length).toBe(1);
+      expect(app).toMatch(/view==="showroom"&&anfrZiel&&createPortal\(<div className="mz-mod"[\s\S]*?<\/div>,anfrZiel\)\}/);
+      expect(app).not.toMatch(/createPortal\([\s\S]{0,4000}?document\.body\)/);
+      const teile = readFileSync(join(RACINE, "modules", "dispoteam", "komm", "kommTeile.jsx"), "utf8");
+      expect((teile.match(/createPortal\(/g) || []).length).toBe(1);
+      expect(teile).toContain('return ziel ? createPortal(<AbtAv ik={ik} cls="sm km-abt-kopf" />, ziel) : null;');
+      expect(teile).toContain('querySelector(".sec-h .sec-n")');
+    }
+    // KOMM-12 (09.11) : la fenêtre de recadrage d'une photo de groupe s'ouvre DEPUIS une feuille (profil de groupe Dispo, TeamGruppen MA)
+    // dont le cadre coupe (overflow) — elle va au corps, une seule fois, et elle le dit dans son en-tête.
+    {
+      const bz = readFileSync(join(RACINE, "modules", "gemeinsam", "BildZuschnitt.jsx"), "utf8");
+      expect((bz.match(/createPortal\(/g) || []).length).toBe(1);
+      expect(bz).toMatch(/document\.body,\s*\);/);
+      expect(bz).toContain("la fenêtre vit dans");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
-      .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx",
-        "modules/gemeinsam/JosanWahl.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+      .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
     expect(wahl, "JosanWahl.jsx : et il dit pourquoi").toMatch(/overflow:hidden/);
-    for (const [ordner, nom] of [["modules/tutorial", "TutorialSpieler.jsx"], ["modules/tutorial", "TutorialStart.jsx"], ["components", "DokumentLeser.jsx"]]) {
+    //  05.11.2026 · LE HUITIÈME PORTAIL : la visite sur place d'un écran
+    //  (`modules/tutorial-integriert/SeitenFuehrung.jsx`, tutoriel intégré,
+    //  phase 2). Son voile, son halo et sa carte couvrent tout l'écran,
+    //  barres comprises, comme le lecteur du Tutorial : même raison (n°301).
+    for (const [ordner, nom] of [["modules/tutorial", "TutorialSpieler.jsx"], ["modules/tutorial", "TutorialStart.jsx"], ["modules/tutorial-integriert", "SeitenFuehrung.jsx"], ["components", "DokumentLeser.jsx"]]) {
       const q = readFileSync(join(RACINE, ...ordner.split("/"), nom), "utf8");
       expect((q.match(/createPortal\(/g) || []).length, nom + " : un seul appel").toBe(1);
       expect(q, nom + " : le portail vise l écran, pas un conteneur quelconque").toMatch(/createPortal\([\s\S]*?,\s*document\.body\s*\)/);
       expect(q, nom + " : et il dit pourquoi").toMatch(/n°301/);
     }
+    //  08.11.2026 · MA-DESIGN — LE PORTAIL QUI N'EST PAS UN VOILE : `modules/ma-design/MaKopfSlot.jsx` (A 05:12Z,
+    //  team.png) porte le geste d'un écran (« Anträge & Belege ») dans la place à droite du titre de l'en-tête palette
+    //  (`KopfSlotPlatz`). Il ne couvre rien et ne vise jamais `document.body` : il vise CETTE place, et sans elle
+    //  (repli ma.kopf=alt) l'écran garde son bouton d'avant (`ersatz`). Vérifié ici : un seul appel, la cible est la
+    //  place de l'en-tête, jamais le corps.
+    const slot = readFileSync(join(RACINE, "modules", "ma-design", "MaKopfSlot.jsx"), "utf8");
+    expect((slot.match(/createPortal\(/g) || []).length, "MaKopfSlot.jsx : un seul appel").toBe(1);
+    expect(slot, "MaKopfSlot.jsx : la cible est la place de l'en-tête").toMatch(/createPortal\(\s*children\s*,\s*ziel\s*\)/);
+    expect(slot, "MaKopfSlot.jsx : jamais le corps").not.toMatch(/document\.body/);
+    //  08.11.2026 · MA-DESIGN-2b — LA FEUILLE DU PLAN ET DES STUNDEN : `modules/maDesign2/Blatt.jsx` (A, essai de train
+    //  de 1b). La feuille (.mx-sheet, fixe) s'ouvre depuis une carte au fond de .macontent et doit couvrir la fenêtre MA,
+    //  barre du bas comprise : elle se pose à la RACINE .maapp (ses styles `.maapp .mx-…` y valent), jamais dans le corps
+    //  — sans racine, elle reste en place. Vérifié ici : un seul appel, la cible est la racine, jamais le corps, la
+    //  raison écrite.
+    const feuille = readFileSync(join(RACINE, "modules", "maDesign2", "Blatt.jsx"), "utf8");
+    expect((feuille.match(/createPortal\(/g) || []).length, "Blatt.jsx : un seul appel").toBe(1);
+    expect(feuille, "Blatt.jsx : la cible est la racine .maapp").toMatch(/const wurzel = document\.querySelector\("\.maapp"\);\s*return wurzel \? createPortal\(blatt, wurzel\) : blatt;/);
+    expect(feuille, "Blatt.jsx : jamais le corps").not.toMatch(/document\.body/);
+    expect(feuille, "Blatt.jsx : et il dit pourquoi").toMatch(/n°301/);
     const quelle = readFileSync(join(RACINE, "components", "DateiVorschau.jsx"), "utf8");
     expect(quelle, "le portail vise l'écran, pas un conteneur quelconque").toMatch(/createPortal\(\s*voile\s*,\s*document\.body\s*\)/);
     expect(quelle, "et il dit pourquoi").toMatch(/backdrop-filter/);

@@ -73,7 +73,7 @@ describe("S412 · Teamleiter et le MÉDICAL · S403 · note interne", () => {
 });
 
 describe("S404→S411 · chaque profil hors de son domaine", () => {
-  // 03.09.2026 (Q25, Wilfrid) : la saisie des heures de bureau a son propre
+  // 03.09.2026 (Q25, Proprietaire) : la saisie des heures de bureau a son propre
   // domaine « buero » — quatorze domaines, tous nommes.
   // 03.09.2026, R21 (defaut ④) — LE QUINZIEME : `dateien`. `SCHREIB_BEREICHE`
   // n'avait aucun domaine fichiers/Postfach : `darfSchreiben("dateien", …)`
@@ -98,21 +98,21 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
   // atteignaient — master, chefin, lohn : le compte monte, les droits ne
   // bougent pas. Deux domaines et non un, parce que retenir sur la paie d'UN
   // homme et faire sortir la paie de TOUS ne sont pas le meme acte.
-  it("les cinquante et un domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  it("les cinquante-sept domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {   // 59 : + leitlinien apres dossier (gf38 L5 (13.11.2026, M3.gf38 ; OUI M1 …z2sf ; migration 20261113432570)) ; 58 : + chat_gruppen apres nachrichten (ghbb, A, 07.11, 899831549a) ; 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 30.10.2026 QCM A1 (K1-ERLOES) : + erloes_zuordnung (Rechnung → Schicht), après `kosten` dans roles.js ; 56
     const b = Object.keys(SCHREIB_BEREICHE);
     // 13 h (superviseur ABC) : + lohn — la Freigabe du salaire, 20 domaines.
     // 05.09 (S72, nuit des 100 scénarios) : + anschlaege — le Schwarzes Brett
     // est un DROIT réglable, plus un effet de bord d'`allTopics` ; 21 domaines.
-    // 05.09 (09 h 05), ordre de Wilfrid : + berichte_lesen — « les Berichte ne
+    // 05.09 (09 h 05), ordre de Proprietaire : + berichte_lesen — « les Berichte ne
     // peuvent être lus que par ceux qui ont le droit de lire les Berichte » ;
     // la liste `BERICHT_LESER` gravée à côté de la porte entre dans la matrice
     // sans changer d'un nom, et devient réglable ; 22 domaines.
-    // 11.09 (ordre de Wilfrid) : + dokumentation — « chaque Abteilung doit
+    // 11.09 (ordre de Proprietaire) : + dokumentation — « chaque Abteilung doit
     // pouvoir télécharger une documentation de tout ce qui se fait dans son
     // Abteilung … et pouvoir l'envoyer à la Chefin, au Teamleiter ou au
     // Master ». Produire une pièce et la faire SORTIR de la maison est un
     // acte : il se règle et se lit au tableau des droits ; 23 domaines.
-    // 17.09 (ordre de Wilfrid, « GATE SWEEP · REPOSITORY-TORE … tout vert ») :
+    // 17.09 (ordre de Proprietaire, « GATE SWEEP · REPOSITORY-TORE … tout vert ») :
     // + douze. Le balayage du bloc BF a trouvé 267 portes d'écriture qui ne
     // demandaient aucun droit, et douze métiers entiers qui n'avaient AUCUN
     // domaine où le demander : Anträge, Abwesenheiten, Nachrichten, Sakra,
@@ -121,16 +121,16 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // ouvraient déjà l'écran du métier (DISPO_ALLOW) : personne ne gagne ni ne
     // perd un droit ce jour, mais douze métiers deviennent réglables ;
     // 35 domaines ; 23.09 (bloc BE) : + entscheidung_vorschlag, 36 domaines.
-    // 24.09 (bloc BE, decision de Wilfrid) : + tankbeleg_zuordnung — le
+    // 24.09 (bloc BE, decision de Proprietaire) : + tankbeleg_zuordnung — le
     // Kraftstoff pose la Zuordnung que son Leitstand lui offre ; 37 domaines.
-    // 24.09 (bloc BE, decision de Wilfrid, « droit etroit ») : + ln_anforderung
+    // 24.09 (bloc BE, decision de Proprietaire, « droit etroit ») : + ln_anforderung
     // — le Teamleiter reclame un LN, et rien d autre du LN ; 38 domaines.
     // 29.09 (Z1, clause 226) : + zeitbefund. 29.09 (Wortlaut 243, decision de
-    // Wilfrid, « le bouton doit s'afficher pour tout le monde ») : + akte —
+    // Proprietaire, « le bouton doit s'afficher pour tout le monde ») : + akte —
     // ouvrir le dossier d un chantier, pour les quatorze profils ; 40 domaines.
-    // 30.09 (Wortlaut 251, decision de Wilfrid, « oui pour tous les profils ») :
+    // 30.09 (Wortlaut 251, decision de Proprietaire, « oui pour tous les profils ») :
     // + dokument-senden — envoyer un document dans l app aux concernes ; 41.
-    // 30.09 au soir (Wortlaut 270 ④, decision de Wilfrid, « teamleiter ,
+    // 30.09 au soir (Wortlaut 270 ④, decision de Proprietaire, « teamleiter ,
     // geschaftführen , administrateur ») : + qm_freigabe — liberer la version
     // d un modele QM (la Kontrolle), et retirer cette liberation ; 42.
     // 01.10 (mission S5, concept DB R13) : + nichtkonformitaet ; (S3) : + kette ; 44.
@@ -144,7 +144,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // 02.10 (S6, fusion de fd2c8a05) : + `erfahrung` — valider, retirer ou
     // rouvrir une lecon de la memoire d experience (master, chefin,
     // teamleiter) ; 48.
-    // 07.10 (lot Q4, ordre de Wilfrid : « Les abweichungen doivent etre
+    // 07.10 (lot Q4, ordre de Proprietaire : « Les abweichungen doivent etre
     // egalement envoyer au Einsatzlleiter...il les recoit et les bearbeiten
     // sous le controle du Qualitätsmanager ») : + nichtkonformitaet_massnahme
     // — poser la mesure immediate, la mesure avec son responsable et son
@@ -155,7 +155,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // pour preparer un audit de la DB ») : + audit_mappe — tenir l Audit-Mappe
     // (perimetre, constats a la main, Gleissicherung saisie), aucun effet ;
     // master, chefin, qm ; 50.
-    // 22.10.2026, 21 h 05 (§0 bis, ordre de Wilfrid, ses mots : « le qm doit
+    // 22.10.2026, 21 h 05 (§0 bis, ordre de Proprietaire, ses mots : « le qm doit
     // pouvoir nachfassen », l attente qui se rappelle sans decider) :
     // + nachfassen — relancer une demande restee sans reponse, SANS trancher.
     // Un domaine a part, et c est tout l ordre : la relance n est pas une
@@ -164,12 +164,19 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // l Audit-Mappe, parce que l ordre nomme le QM. Il prend la place que lui
     // donne roles.js, apres qm_freigabe ; 51.
     //
+    // 27.10.2026 (W4, A14 — coordination : Inhaber « QM behält seine Kontrollen » + Note 29
+    // « la personne qui a contrôlé peut cocher elle-même ») : + checkliste_abzeichnen — cocher un
+    // point de la Checkliste ; les porteurs de projekte + qm. Il suit `projekte` dans roles.js ; 52.
+    //
+    // 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage — l agregat state:lohnkosten par son droit nomme (master, chefin, lohn), migration 20261029140000 ; il suit `kosten` dans roles.js ; 53. 28.10.2026 r35 Inhaber : + stammdaten_import (le Teamleiter garde l import, seul qm le perd), il suit `verwaltung` ; 54.
+    // 28.10.2026 · Koordinator 28.10, 13:3x (PR #18) : neue Domäne `dossier`, qm verpasst vier statt drei Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen (20261030280000) ; les quatorze profils sans qm, il suit `audit_mappe` dans roles.js ; 55.
+    //
     // ET LE TITRE DE CETTE CLAUSE DERIVAIT DEJA AVANT MOI : il disait
     // « quarante-neuf » quand la premisse en portait cinquante (audit_mappe
     // avait ete ajoute au tableau et au motif « ; 50 », pas au titre). Il dit
     // maintenant le nombre que la premisse mesure, et c est la seule facon
     // qu un titre serve a quelque chose.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","akte","dokument-senden","qm_freigabe","nachfassen","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","audit_mappe","kette","erfahrung","verlauf","verwaltung","meldungen","lesequittung"]);
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","erloes_zuordnung","lohnkosten_ablage","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","chat_gruppen","sakra","koordination","ziele","notation","projekte","checkliste_abzeichnen","akte","dokument-senden","qm_freigabe","nachfassen","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","audit_mappe","dossier","leitlinien","kette","erfahrung","verlauf","verwaltung","urlaubkonto","stammdaten_import","meldungen","lesequittung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);
@@ -199,7 +206,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     expect(darfSchreiben("abschluss", "lohn"), "mais il clôture le mois").toBe(true);
   });
   // ------------------------------------------------------------
-  //  06.09.2026 (03 h 15) · ORDRE DE WILFRID — « l onglet Praesenz doit
+  //  06.09.2026 (03 h 15) · ORDRE DE PROPRIETAIRE — « l onglet Praesenz doit
   //  egalement etre mieux formate, et CE MODULE DOIT EGALEMENT ETRE VU ET
   //  BEARBEITET PAR LE LOHN ».
   //
@@ -317,7 +324,8 @@ describe("S417 · modification du rôle CÔTÉ CLIENT · S422 · policy trop lar
     expect(schreibRollen("plan", { plan: ["master", "lohn"] })).toEqual(["master", "lohn"]);
   });
   it("changer les droits est lui-même un droit RESTREINT", () => {
-    expect(DARF_RECHTE_AENDERN).toEqual(["master", "chefin", "teamleiter"]);
+    // 27.10.2026 · INHABER (W4) : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin. » — remplace l'ordre du 24.10 pour CHANGER LES DROITS (DARF_RECHTE_AENDERN = master seul) ; les trois profils gardent les règles d'exploitation (BETRIEBSREGELN_ROLLEN).
+    expect(DARF_RECHTE_AENDERN).toEqual(["master"]);
     for (const d of ["lohn", "material", "kraftstoff", "projektmanager"])
       expect(DARF_RECHTE_AENDERN, d).not.toContain(d);
   });

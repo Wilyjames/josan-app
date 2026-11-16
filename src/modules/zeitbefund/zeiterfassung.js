@@ -25,16 +25,16 @@
 //  refusée rendue comme « aucun ») et du 15e faux vert. L'écran, lui, montre
 //  alors « nicht gemessen » et pas « keine ».
 // ============================================================
-import { clean, namensSchluessel } from "../../lib/format.js";
+import { clean, namensSchluessel, gleicherName } from "../../lib/format.js";
 import { istAbweichung } from "../durchfuehrung/differenz.js";
 import { durchMeta } from "../durchfuehrung/logic.js";
 // Le fil de Klärung existe déjà et il a SA clé de référence. On l'importe au
 // lieu de la recopier : deux formes pour un seul fait divergent toujours
 // (doctrine S-072, déjà payée par le n°323).
 import { refKey } from "../ln/klaerung.js";
-import { praesenzMeta, wasFehlt, offeneNamen, KANAELE } from "./logic.js";
+import { praesenzMeta, wasFehlt, offeneNamen, KANAELE, istBruttoMinuten, uhrzeitMinuten, IST_PLAUSIBEL_MAX_MINUTEN, BEFUND_IN_DER_ZUKUNFT, tagInDerZukunft } from "./logic.js";
 import { zurueckInAlteSchluessel } from "./adapter.js";
-import { doppelwert } from "./abrechnung.js";
+import { doppelwert } from "./abrechnung.js"; import { istTagVon, abweichungAmGelebtenTag } from "./zeitTag.js";   // audit 11.11
 import { rateFor } from "../../lib/lohn.js";
 
 /** Le taux horaire, en centimes, de la personne d'un Zeitbefund — `null`
@@ -203,8 +203,8 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
     const plan = zb.plan || null;
     const ist = zb.ist || null;
     const abw = (plan && ist)
-      ? istAbweichung({ plan: { von: plan.von, bis: plan.bis },
-        ist: { von: ist.von, bis: ist.bis }, datum: zb.tag || null })
+      ? (istTagVon(zb) !== (zb.tag || null) ? abweichungAmGelebtenTag(zb)   // audit 11.11 : une Ist décalée après minuit se compte à SON jour (nuit du changement d'heure)
+        : istAbweichung({ plan: { von: plan.von, bis: plan.bis }, ist: { von: ist.von, bis: ist.bis }, datum: zb.tag || null }))
       : null;
     const pm = praesenzMeta(zb.praesenz && zb.praesenz.status);
     const dm = durchMeta((zb.durchfuehrung && zb.durchfuehrung.status) || "offen");
@@ -255,6 +255,14 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
       kanaele: kanaeleVon(zb),
     });
   }
+  // AUDIT 10.11.2026 · LOHN m2 — le Grund « unter 8 h » se jugeait Schicht par Schicht : un jour 5 h + 4 h dont une
+  // Schicht était décomptée à 4 h exigeait un motif, alors que le JOUR fait 9 h et n'ouvre aucun plancher
+  // (`mindestJeTag` somme le jour). Chaque ligne porte les minutes retenues des AUTRES lignes du même homme ce jour-là.
+  const tagKey = (r) => `${r.tag}|${r.person.maId || namensSchluessel(r.person.name)}`;
+  const minutenVonZeile = (r) => +((r.doppel && r.doppel.massgeblich && r.doppel.massgeblich.minuten) || 0) || 0;
+  const tagSumme = new Map();
+  for (const r of out) tagSumme.set(tagKey(r), (tagSumme.get(tagKey(r)) || 0) + minutenVonZeile(r));
+  for (const r of out) r.andereMinutenTag = (tagSumme.get(tagKey(r)) || 0) - minutenVonZeile(r);
   return out;
 }
 
@@ -395,15 +403,15 @@ export const SPRUNG_SCHON_BEFUNDET = "schon befundet — ein Sammelklick hebt da
  *  une absence déjà qualifiée ne se retourne pas d'un clic de masse, elle se
  *  reprend ligne par ligne, avec son motif. */
 export function kastenAnwesendAuftrag(kasten, { akteur = null, rolle = null,
-  kanal = "einsatzleiter" } = {}) {
+  kanal = "einsatzleiter", heute = null } = {}) {
   const auftraege = [], uebersprungen = [];
   for (const z of (kasten && kasten.zeilen) || []) {
-    if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; }
+    if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; } if (tagInDerZukunft(z.tag, heute)) { uebersprungen.push({ name: z.person.name, grund: BEFUND_IN_DER_ZUKUNFT }); continue; }   // P022-1 : le geste de masse NOMME la ligne future au lieu de buter sur la porte
     if (z.praesenz.status !== "offen") {
       uebersprungen.push({ name: z.person.name, grund: SPRUNG_SCHON_QUALIFIZIERT }); continue;
     }
     auftraege.push({ sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      status: "anwesend", grund: "", akteur, rolle, kanal });
+      status: "anwesend", grund: "", akteur, rolle, kanal, erwartet: "offen" });   // REV-ZB-19 : « offen » à l'écran — une ligne qualifiée entre-temps est laissée telle quelle
   }
   return { auftraege, uebersprungen };
 }
@@ -450,16 +458,16 @@ export function ruecknahmeUebersprungen(vonDerTuer = [], unberuehrt = []) {
  *  un « nicht durchgeführt » motivé. */
 export function kastenDurchfuehrungAuftrag(kasten, { status = "durchgefuehrt",
   grundId = null, notiz = null, akteur = null, rolle = null,
-  kanal = "einsatzleiter", baustelle = null, datumLabel = null } = {}) {
+  kanal = "einsatzleiter", baustelle = null, datumLabel = null, heute = null } = {}) {
   const auftraege = [], uebersprungen = [];
   for (const z of (kasten && kasten.zeilen) || []) {
-    if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; }
+    if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; } if (status === "durchgefuehrt" && tagInDerZukunft(z.tag, heute)) { uebersprungen.push({ name: z.person.name, grund: BEFUND_IN_DER_ZUKUNFT }); continue; }   // P022-1
     if (z.durchfuehrung.status !== "offen") {
       uebersprungen.push({ name: z.person.name, grund: SPRUNG_SCHON_BEFUNDET }); continue;
     }
     auftraege.push({ sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
       schichtDatum: z.tag, status, grundId, notiz, akteur, rolle, kanal,
-      baustelle: baustelle || z.baustelle, datumLabel, maId: z.person.maId });
+      baustelle: baustelle || z.baustelle, datumLabel, maId: z.person.maId, erwartet: "offen" });   // REV-ZB-19
   }
   return { auftraege, uebersprungen };
 }
@@ -690,4 +698,59 @@ export function fuerNachweis(zeitbefunde, { monat = "" } = {}) {
   const personen = [...proPerson.values()].sort((a, b) => a.name.localeCompare(b.name));
   return { monat: m || null, personen, ist,
     vollstaendig: personen.every((p) => p.fehlt.length === 0) };
+}
+
+// ------------------------------------------------------------
+//  R3.3 — LA PERSONNE D'UNE ABSENCE SAISIE À LA VOLÉE.
+//
+//  « anna meier; Urlaub; … » décomptait le congé et payait l'Urlaub (les deux
+//  lisent par `gleicherName`), mais le Wochenplan, qui lit par la graphie,
+//  la croyait disponible. Le nom saisi se résout donc sur la fiche : la
+//  graphie de la fiche et son identifiant partent à la porte. Un nom qu'aucune
+//  fiche ne porte est refusé et nommé — quand les Stammdaten sont là.
+// ------------------------------------------------------------
+export const ABWESENHEIT_PERSON_UNBEKANNT = "Kein Mitarbeiter mit diesem Namen in den Stammdaten";
+export function abwesenheitPerson(sd, eingabe) {
+  const name = clean(eingabe);
+  if (!name) return { name: "", maId: null, fehler: "" };
+  const liste = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
+  if (!liste.length) return { name, maId: null, fehler: "" };
+  const m = liste.find((x) => x && gleicherName(x.name, name));
+  if (!m) return { name, maId: null, fehler: ABWESENHEIT_PERSON_UNBEKANNT };
+  return { name: clean(m.name), maId: m.id || null, fehler: "" };
+}
+
+/** rev-zeitbefund 1111 · ② — LA COURSE D'UN GESTE DE L'ÉCRAN (ex-`mitLauf` du
+ *  composant, même corps). Un refus de la porte n'est PAS relancé : il est dit
+ *  (`sage`, « err ») et le geste rend `null`. Conséquence que le formulaire du
+ *  décompte ignorait : son `catch` ne voyait jamais rien, et il se vidait sur
+ *  un refus. Un geste qui doit dire « écrit » rend donc `true`, et le
+ *  formulaire ne se vide que sur ce `true`. */
+export async function imLauf(fn, { setLaeuft = () => {}, sage = () => {} } = {}) {
+  setLaeuft(true);
+  try { return await fn(); }
+  catch (e) { sage((e && e.message) || "Aktion fehlgeschlagen", "err"); return null; }
+  finally { setLaeuft(false); }
+}
+
+/** rev-zeitbefund 1111 — LA QUESTION À POSER AVANT D'ENREGISTRER UNE IST-ZEIT,
+ *  ou "" quand il n'y en a pas. Rien n'est refusé ici : l'écran demande, la
+ *  personne confirme ou corrige (la saisie reste dans la ligne).
+ *   · P092-2 : plus de IST_PLAUSIBEL_MAX_MINUTEN (seuil provisoire, décision
+ *     de Proprietaire) — la porte exige alors `langBestaetigt` ;
+ *   · TRANCHÉ (P062, délégation de Proprietaire du 10.11) : une Ist qui passe
+ *     minuit alors que la Schicht du plan ne le fait pas (15:00 → 07:00 pour
+ *     07:00–15:00) se fait confirmer — Beginn et Ende sont souvent inversés. */
+export function istRueckfrage(plan, von, bis) {
+  const brutto = istBruttoMinuten(von, bis);
+  if (brutto == null) return "";
+  const v = uhrzeitMinuten(von), b = uhrzeitMinuten(bis);
+  const std = String(Math.round((brutto / 60) * 100) / 100).replace(".", ",");
+  const pv = plan ? uhrzeitMinuten(plan.von) : null, pb = plan ? uhrzeitMinuten(plan.bis) : null;
+  const planNacht = pv != null && pb != null && pb <= pv;
+  if (b < v && pv != null && pb != null && !planNacht)
+    return `Die Ist-Zeit geht über Mitternacht (${clean(von)} → ${clean(bis)} = ${std} Std.), die Schicht laut Plan nicht (${clean(plan.von)}–${clean(plan.bis)}). Beginn und Ende vertauscht? So speichern?`;
+  if (brutto > IST_PLAUSIBEL_MAX_MINUTEN)
+    return `${clean(von)} → ${clean(bis)} sind ${std} Std. — mehr als ${IST_PLAUSIBEL_MAX_MINUTEN / 60} Std. Wirklich so gearbeitet? So speichern?`;
+  return "";
 }

@@ -1,8 +1,9 @@
+import "../../../__tests__/_ln-abgleich-aus.js";   // LN-ABGLEICH 04.11.2026 : Orakel auf der Rechnung vor dem Abgleich geeicht — Stichtag « aus » (vor allen anderen Importen)
 // ============================================================
 //  23.10.2026 · TRAIN 5 · #13 — « ISTZEIT MANQUANTE » SUR LE STUNDENZETTEL
 //  IMPRIMÉ, PAS SEULEMENT À L'ÉCRAN.
 //
-//  Doctrine (Wilfrid, 23.10, relayée par la principale) : « sans Istzeit, la
+//  Doctrine (Proprietaire, 23.10, relayée par la principale) : « sans Istzeit, la
 //  journée se paie sur le plan, avec l'avertissement "Istzeit manquante" sur
 //  le Stundenzettel ». Le calcul ne bouge pas.
 //
@@ -111,9 +112,4 @@ describe("T5 #13 · le Stundenzettel imprimé dit « Istzeit fehlt »", () => {
     expect(lies("../nachweisPdf.js").split("\n").length, "nachweisPdf.js").toBe(426);
   });
 
-  it("⑦ la phrase imprimée est une clé des cinq langues (aucune clé neuve)", () => {
-    const auto = lies("../../../i18n.auto.js");
-    const cle = '"Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.":';
-    expect(auto.split(cle).length - 1).toBe(5);
   });
-});

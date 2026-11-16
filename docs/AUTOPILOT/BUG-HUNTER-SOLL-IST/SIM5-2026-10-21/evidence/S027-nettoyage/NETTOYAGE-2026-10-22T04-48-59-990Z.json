@@ -1,0 +1,30 @@
+{
+  "maison_posee": true,
+  "nb_lignes_vides": 1,
+  "kasten_ouvert": true,
+  "nom_dans_le_detail": "",
+  "bouton_present": 1,
+  "mot_champ_present": 1,
+  "boutons_confirmation": 1,
+  "k2detail_apres": 0,
+  "lignes_apres": [
+    "VT2609-B05 Darmstadt",
+    "VT2609-B01 Frankfurt",
+    "VT2609-B07 Kaiserslautern",
+    "VT2609-B05 Darmstadt",
+    "VT2609-B01 Frankfurt",
+    "VT2609-B02 Mannheim",
+    "VT2609-B06 Nürnberg",
+    "VT2609-B02 Mannheim",
+    "VT2609-B03 Karlsruhe",
+    "VT2609-B02 Mannheim",
+    "VT2609-B02 Mannheim",
+    "VT2609-B04 Saarbrücken",
+    "VT2609-B06 Nürnberg",
+    "Musterstadt A - déroulement nominal",
+    "(ohne Namen)",
+    "Musterstadt B - imprévus",
+    "Musterstadt C - évolution de commande",
+    "＋ Neue Baustelle"
+  ]
+}

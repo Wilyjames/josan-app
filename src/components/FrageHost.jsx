@@ -27,7 +27,7 @@ export default function FrageHost() {
   // déjà saisi laissait son bouton rouge ACTIF d'entrée de jeu quand les
   // deux questions demandaient le même mot. Le compteur est posé ici, à
   // l'arrivée, une fois pour chaque question — et jamais pendant un rendu.
-  const nummer = useRef(0);
+  const nummer = useRef(0); const [schild, setSchild] = useState(false); const schildUhr = useRef(null); useEffect(() => () => clearTimeout(schildUhr.current), []);   // P009-06 : un voile transparent ~350 ms après la réponse avale le 2e tap d'un double tap (sinon il tombe sur l'onglet « Team » sous la feuille)
 
   useEffect(() => frageHostSetzen((eintrag) => {
     nummer.current += 1;
@@ -36,7 +36,7 @@ export default function FrageHost() {
   }), []);
 
   const aktuelle = liste[0];
-  if (!aktuelle) return null;
+  if (!aktuelle) return schild ? <div className="modal-bg frage-bg frage-schild" aria-hidden="true" data-anker="frage.schild" style={{ background: "transparent", backdropFilter: "none" }} /> : null;
 
   // L'hôte dit seulement CE QUI S'EST PASSÉ : oui/non, et le texte tapé.
   // La forme de la réponse ({ ok, text } ou booléen) est décidée par
@@ -52,7 +52,7 @@ export default function FrageHost() {
   // fois. La règle vit dans `frageHostWarteschlange.js` : ce dépôt n'a ni
   // jsdom ni testing-library, et une règle laissée ici serait injouable.
   const antworten = (ja, freitext) => {
-    setListe((l) => warteschlangeOhne(l, aktuelle));
+    setListe((l) => warteschlangeOhne(l, aktuelle)); clearTimeout(schildUhr.current); setSchild(true); schildUhr.current = setTimeout(() => setSchild(false), 350);
     einmalAufloesen(aktuelle, ja, freitext);
   };
 
@@ -67,7 +67,7 @@ export default function FrageHost() {
       gefahr={aktuelle.gefahr !== false}
       wort={aktuelle.wort || null}
       eingabe={aktuelle.eingabe || null}
-      geheimnis={aktuelle.geheimnis || null}
+      geheimnis={aktuelle.geheimnis || null} ic={aktuelle.ic || null}
       onOk={(freitext) => antworten(true, freitext)}
       onAbbrechen={() => antworten(false)}
     />

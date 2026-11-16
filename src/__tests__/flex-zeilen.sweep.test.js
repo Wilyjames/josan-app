@@ -1,7 +1,7 @@
 // ============================================================
 //  LE BANC DU BALAYAGE DES RANGÉES FLEX — 01.10.2026 (Wortlaut 308).
 //
-//  Wilfrid : « il y a tellement d endroit dans l app avec le meme defaut...
+//  Proprietaire : « il y a tellement d endroit dans l app avec le meme defaut...
 //  c est deprimant ». La ligne de la capture est corrigée ; ce banc répond à
 //  « tellement d endroits » : il ÉPINGLE la dette du jour, composant par
 //  composant, et il ne la laisse que DESCENDRE.
@@ -10,7 +10,7 @@
 //   ① il régénère le registre `src/diagnose/flex-zeilen.json` ;
 //   ② il refuse qu'un composant empire — une fusion qui ajoute une rangée
 //     sans plancher rougit, le jour même, au lieu de se découvrir sur le
-//     téléphone de Wilfrid six mois plus tard ;
+//     téléphone de Proprietaire six mois plus tard ;
 //   ③ il vérifie que l'INSTRUMENT voit encore ce qu'il doit voir, par un
 //     témoin fabriqué : un instrument qu'on ne calibre pas finit par rendre
 //     zéro et personne ne s'en aperçoit.
@@ -23,6 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { artefaktZiel } from "./_artefakt.js";
 import { flexZeilen, pruefen, textArt } from "../../scripts/v10/gardes/flex-zeilen-sweep.mjs";
 
 const REGISTRE = path.resolve(process.cwd(), "src", "diagnose", "flex-zeilen.json");
@@ -174,9 +175,10 @@ describe("le balayage des rangées flex mesure, et le registre le garde", () => 
   });
 
   it("le registre s'écrit, pour que la prochaine fusion ait un point de comparaison", () => {
-    fs.mkdirSync(path.dirname(REGISTRE), { recursive: true });
-    fs.writeFileSync(REGISTRE, JSON.stringify(neu, null, 1));
-    const relu = JSON.parse(fs.readFileSync(REGISTRE, "utf8"));
+    const AUS = artefaktZiel(REGISTRE);   // 28.10.2026 : fichier suivi seulement avec ERZEUGEN=1
+    fs.mkdirSync(path.dirname(AUS), { recursive: true });
+    fs.writeFileSync(AUS, JSON.stringify(neu, null, 1));
+    const relu = JSON.parse(fs.readFileSync(AUS, "utf8"));
     expect(relu.summe).toEqual(neu.summe);
     expect(relu.quelle).toBe("scripts/v10/gardes/flex-zeilen-sweep.mjs");
   });

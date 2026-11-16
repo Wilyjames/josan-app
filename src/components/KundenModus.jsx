@@ -56,7 +56,7 @@ import { unterschriftFeld, feldSeitenIndex } from "../lib/dokument/original/unte
 // ============================================================
 //  07.10.2026 · CLAUSE 393 — LE CLIENT LIT L'ALLEMAND, D'OFFICE.
 //
-//  Décision de Wilfrid (« Allemand d'office ») : le Bauüberwacher tient le
+//  Décision de Proprietaire (« Allemand d'office ») : le Bauüberwacher tient le
 //  téléphone d'une Sakra qui peut travailler en turc ou en polonais ; ce
 //  qu'il signe est un document allemand, et l'écran qu'il lit doit l'être
 //  aussi. Tout ce que le CLIENT voit passe donc par `tt`, qui rend
@@ -119,7 +119,7 @@ export function KundenModusAusgang({ gastgeber = "", gastgeberPruefen = null, on
         return;
       }
       setFehler(r && r.refus ? r.refus.text : ausgangRefus("gastgeber_nicht_bestaetigt").text);
-    } finally { setLaeuft(false); setPw(""); }
+    } catch { setFehler(ausgangRefus("gastgeber_ohne_netz").text); } finally { setLaeuft(false); setPw(""); }   // mod-components 4 (= REV-COMPONENTS 1) : la porte se charge à la demande (import) — hors ligne elle rejette, et le refus se dit au lieu de se taire
   };
   const abmelden = () => {
     // Le verrou part AVANT la déconnexion : après elle, l'écran de connexion
@@ -454,7 +454,7 @@ export default function KundenModus({
               <button type="button" className="btn-ghost kmo-lesen" data-anker="kundenmodus.lesen-vor-unterschrift"
                 title={tt("Das Dokument in voller Größe lesen.")}
                 onClick={() => setLesen(true)}>{tt("Vor dem Unterschreiben ganz lesen")}</button>}
-            {/* 02.10.2026 — Wilfrid : « le Bauüberwacher signe à l'endroit
+            {/* 02.10.2026 — Proprietaire : « le Bauüberwacher signe à l'endroit
                 indiqué… sur le template », avec le pad du Übergabeprotokoll.
                 La feuille porte la case mise en évidence, et le trait du pad
                 s'y pose pendant qu'il signe. */}
@@ -488,8 +488,8 @@ export default function KundenModus({
               onChange={(e) => setGrund(e.target.value)} />
             <div className="kmo-akt">
               <button type="button" className="btn-prim"
-                disabled={laeuft || (schritt === "korrektur" && !clean(grund))}
-                title={laeuft ? tt("Wird gespeichert …")
+                disabled={laeuft || !nameDa || (schritt === "korrektur" && !clean(grund))}
+                title={laeuft ? tt("Wird gespeichert …") : !nameDa ? tt("Zuerst den Namen des Unterzeichners beim Kunden eintragen.")
                   : schritt === "korrektur" && !clean(grund) ? tt("Zuerst nennen, was nicht stimmt.")
                     : tt("An den Leistungsnachweis-Manager senden.")}
                 data-anker="kundenmodus.anfrage-senden"

@@ -20,15 +20,15 @@
 //  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
-import { torWache } from "../../lib/torwache.js";
-import { herkunftFelder } from "../../lib/herkunft.js";
-import { queryClient } from "../../data/queryClient.js";
-import { isoDay, heuteIso } from "../../lib/dates.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
+import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
+import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
+import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-08 (12.11) : interrupteur fuhrpark.fiche_fassung (fin du fichier)
+import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT } from "./schadenMelden.js";   // T02 (12.11)
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
 // qui écrit sur le Fuhrpark est nommé une seule fois, dans roles.js.
-import { FUHRPARK_SCHREIBT, darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRollen, istProfil } from "../../lib/roles.js";
 // 04.09.2026, constructeur B — le verrou du mois clos sur la porte NEUVE :
 // révoquer un procès-verbal déplace la responsabilité d'un véhicule et les
 // kilomètres d'un mois qui a pu être payé.
@@ -39,14 +39,17 @@ import {
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
-  fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen,
-} from "./logic.js";
+  fahrzeugKaskadeUmfang, fahrzeugKostenBleibt, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
+  protokollZuordnungsPlan, protokollZuordnungMeldung,
+} from "./logic.js"; import { FS_PFLEGE_REFUS } from "./logic.js"; import { panneStatusBekannt, reparaturFreigabeFehler, reparaturFreigabeFelder, reparaturFreigabeSpur, reparaturFreigabeMelden } from "./reparaturFreigabe.js";   // GF-11 (09-H2)
+import { bussgeldAbzugAn, bussgeldFehler, abzugArtFuerEreignis } from "./bussgeld.js";   // T07 — derrière fuhrpark:bussgeld_abzug
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
  *  Mitarbeiter, le journal et l'écran doivent lire le MÊME mot. */
 export const FZ_ANFRAGE_FAHRZEUG_ENTFERNT = "Fahrzeug entfernt";
 import { notificationsRepository } from "../notifications/repository.js";
+import { protokollDatumAn, protokollZeitFehler, protokolleVor, protokollWann } from "./protokollZeit.js";   // T08 (M1.ba-13) : le protocole daté après coup
 
 // Émission cloche best-effort (même pattern que le module material).
 const fpMelden = (n) => notificationsRepository.sende(n)
@@ -71,7 +74,7 @@ async function spure(e) {
 // ============================================================
 //  05.09.2026 · S45 — « LE DROIT RETIRÉ AGIT SUR LA SESSION VIVANTE,
 //  ÉCRAN **ET** RÉSEAU ». La cellule « Rollen & droits » du scénario, mot
-//  pour mot : « Wilfrid, en master, retire à Silke Adam le droit d'écriture
+//  pour mot : « Proprietaire, en master, retire à Silke Adam le droit d'écriture
 //  `fuhrpark` PENDANT SA SESSION VIVANTE. Adam, sans se reconnecter, voit le
 //  bouton disparaître et le refus s'afficher AU RÉSEAU AUSSI. » Valeur
 //  attendue : « bouton absent + refus serveur ».
@@ -167,7 +170,7 @@ export function fuhrparkBackend() {
 }
 
 /** Notification best-effort autour d'une Zuordnung Fahrzeug↔MA. */
-async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von, bis }) {
+async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von, bis, protokollId = null }) {
   const bez = `${fahrzeug.kennzeichen}${fahrzeug.name ? " · " + fahrzeug.name : ""}`;
   const zeitraum = von ? ` (${String(von).slice(0, 10)}${bis ? " – " + String(bis).slice(0, 10) : ""})` : "";
   try {
@@ -175,7 +178,10 @@ async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von,
       await notificationsRepository.sende({ an: "ma:" + mitarbeiterId, typ: "fahrzeug_zugeordnet",
         prioritaet: "wichtig", id: `fz-zuordnung:${fahrzeug.id}:${mitarbeiterId}`,
         titel: "Fahrzeug zugeordnet",
-        text: `${bez}${zeitraum} — bitte Zustand prüfen und das Übergabe-Protokoll ausfüllen.`
+        // 03.11.2026 : nach einem unterschriebenen Übergabe-Protokoll ist das
+        // Protokoll schon da — der Text bittet nicht mehr darum.
+        text: `${bez}${zeitraum} — ` + (protokollId ? "per Übergabe-Protokoll zugeordnet."
+          : "bitte Zustand prüfen und das Übergabe-Protokoll ausfüllen.")
           + (akteur ? ` (${akteur})` : ""),
         ziel: { tab: "profil" } });
     // Le conducteur PRÉCÉDENT doit savoir qu'il n'a plus la voiture — sinon il
@@ -194,10 +200,10 @@ const uid = () =>
     ? crypto.randomUUID()
     : "fp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [],
-  fuehrerscheine: {}, protokolle: [], dokumente: [], fahrzeugAnfragen: [] }; // Wortlaut 23.07
-/** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
-const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
+import { norm } from "./fuhrparkRein.js";   // T40 e5 (M3.t40e5, OUI M4 …zv0x) : le normaliseur pur de state:fuhrpark, partagé avec l'edge ks-schaetz-waechter
+//   ↳ déplacé vers ./fuhrparkRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuhrparkRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
+//   ↳ déplacé vers ./fuhrparkRein.js (T40 e5, OUI M4) — ligne gardée : le fichier est cité par numéro de ligne
 
 // ============================================================
 //  Backend KV — sidecar state:fuhrpark (source de lecture partout)
@@ -215,7 +221,7 @@ const kv = {
       ereignisse: S.ereignisse,
       kfzKosten: S.kfzKosten,
       versicherungen: S.versicherungen || [],
-      fuehrerscheine: S.fuehrerscheine || {},
+      fuehrerscheine: await fuehrerscheineLesen(S),   // Dokumente & Befähigungen (27.10.2026) : lu au lieu, l'ancienne fiche en repli
       protokolle: S.protokolle || [],
       dokumente: S.dokumente || [],
       fahrzeugAnfragen: S.fahrzeugAnfragen || [],
@@ -259,9 +265,9 @@ const kv = {
       adacNummer: clean(fahrzeug.adacNummer) || null,
       adacBis: fahrzeug.adacBis || null,
     };
-    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id);
+    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); const vor = alt && fahrzeug.vorher; const geaendert = vor ? Object.fromEntries(Object.entries(felder).filter(([k]) => String(fahrzeug[k] ?? "") !== String(vor[k] ?? ""))) : felder; if (alt && JSON.stringify({ ...alt, ...geaendert }) === JSON.stringify(alt)) return alt;   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein   // REV-FUHRPARK 11 (P069-09) : avec `vorher` (la fiche telle qu ouverte), seuls les champs TOUCHÉS s écrivent — deux onglets ne s effacent plus ; sans `vorher`, comme avant
     const neu = alt
-      ? { ...alt, ...felder }
+      ? (fahrzeugFassungPruefen(alt, fahrzeug), { ...alt, ...geaendert, ...fahrzeugFassungWeiter(alt) })   // PR-verw-c-08 : verrou optimiste du chemin des données (fin du fichier)
       : { id: fahrzeug.id || uid(), ...felder, mitarbeiterId: null,
           createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, {
@@ -286,7 +292,7 @@ const kv = {
    *  la période ouverte est close, une nouvelle s'ouvre si un MA est
    *  nommé ; mitarbeiterId null = véhicule freigegeben. */
   async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName, akteur, erwartetMaId,
-                   rolle = null, schreibRechte = null }) {
+                   rolle = null, schreibRechte = null, grund = null, protokollId = null }) {
     // S45 (05.09.2026) — le droit AVANT le magasin : c'est la porte que le
     // scénario fait jouer à Adam une fois son droit retiré.
     const rf = fuhrparkRechtFehler(rolle, schreibRechte);
@@ -309,14 +315,19 @@ const kv = {
         ? `Fahrzeug wurde inzwischen ${wer} zugeordnet — bitte neu laden und erneut wählen`
         : "Fahrzeug wurde inzwischen freigegeben — bitte neu laden und erneut wählen");
     }
-    // DÉCISION WILFRID 07.08 (JOSAN-P1-033) : pas de Zuordnung sans permis
+    // DÉCISION PROPRIETAIRE 07.08 (JOSAN-P1-033) : pas de Zuordnung sans permis
     // valable — même verrou que la Zuordnung par période et que la remise
     // des clés. Retirer (neuId null) reste toujours permis.
     if (neuId) {
       // n°332 : le refus reste le refus (décision 07.08), mais il NOMME son
       // sujet et distingue la lacune de dossier du document périmé.
-      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[neuId], mitarbeiterName);
-      if (txt) throw new Error(txt);
+      const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[neuId], mitarbeiterName);
+      if (txt) throw new Error(txt);   const tuevSp = fahrzeugNutzungssperre(f); if (tuevSp) throw new Error(tuevSp);   // REP.1 (QCM 30.10) : abgelaufener TÜV sperrt die Zuteilung, nicht nur die Karte
+      // R33 · décision du 27.10 — une seconde voiture courante SEULEMENT AVEC
+      // MOTIF, comme la période (`zuordnungPeriodeFehler`). L'écran demande le
+      // motif quand la porte le réclame.
+      const zweites = fahrzeugAndersBesetzt(S, fahrzeugId, neuId);
+      if (zweites && !clean(grund)) throw new Error(zweitesFahrzeugText(clean(mitarbeiterName) || neuId, zweites));
     }
     // n°418 : un véhicule à l'atelier s'assigne, mais ça se dit et ça se note.
     const hinweis = neuId ? fahrzeugWarnung(f) : null;
@@ -326,11 +337,12 @@ const kv = {
       fahrzeuge: S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: neuId } : x),
       zuordnungen: zuordnungenAktualisiert(S.zuordnungen,
         { id: uid(), fahrzeugId, mitarbeiterId: neuId, mitarbeiterName,
+          ...(neuId && clean(grund) ? { grund: clean(grund) } : {}),
           ...herkunftFelder(akteur, jetzt) }, jetzt),
     });
     // AUDIT 24.07 : le conducteur désigné n'était prévenu par RIEN. Il est
     // pourtant responsable du véhicule (état, carburant, protocole).
-    await meldeZuordnung({ fahrzeug: f, mitarbeiterId: neuId, alterMaId: f.mitarbeiterId || null, akteur });
+    await meldeZuordnung({ fahrzeug: f, mitarbeiterId: neuId, alterMaId: f.mitarbeiterId || null, akteur, protokollId });
     // ============================================================
     //  05.09.2026 (S45 « Kein Schein, keine Zuordnung », colonne Verlauf) —
     //  LA ZUORDNUNG IMMÉDIATE ÉTAIT MUETTE (n°158, « kein Akt ohne Spur »).
@@ -358,7 +370,9 @@ const kv = {
       vorher: altFahrerName, nachher: neuId ? (clean(mitarbeiterName) || neuId) : null,
       details: { kennzeichen: f.kennzeichen || null, fahrzeugId,
         mitarbeiterId: neuId, mitarbeiterName: clean(mitarbeiterName) || null,
-        vorherMitarbeiterId: f.mitarbeiterId || null, sofort: true } });
+        vorherMitarbeiterId: f.mitarbeiterId || null, sofort: true,
+        ...(neuId && clean(grund) ? { grund: clean(grund) } : {}),
+        ...(protokollId ? { quelle: "protokoll", protokollId } : {}) } });
     if (hinweis) {
       try {
         const { logEreignis } = await import("../../lib/verlauf.js");
@@ -374,12 +388,22 @@ const kv = {
    *  période ouverte (= conducteur courant) → met à jour mitarbeiterId ; bis fixé
    *  = période bornée ajoutée à l'historique sans toucher le courant. */
   async zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis, akteur, grund,
-                                    rolle = null, schreibRechte = null }) {
+                                    rolle = null, schreibRechte = null, clientRequestId = null }) {
     // S45 (05.09.2026) — la Zuordnung PAR PÉRIODE garde le même droit que la
     // Zuordnung immédiate : ce sont les deux moitiés du même geste.
     const rfP = fuhrparkRechtFehler(rolle, schreibRechte);
     if (rfP) throw new Error(rfP);
     const S = norm(await sGet(FUHRPARK_KEY, null));
+    // 05.11.2026 (LAUF 4, lot 11, Drehbuch 11.12) — UN DOUBLE ENVOI N'EST PAS
+    // DEUX PÉRIODES. Deux appels en vol (sérialisés par `seriellesRepository`)
+    // ou un rejeu posaient une seconde période qui fermait la première à son
+    // `von`. L'envoi porte sa clef (`clientRequestId`, l'idiome de la maison :
+    // `panneMelden`, `ereignisSpeichern`) : une clef déjà vue rend le résultat
+    // du premier envoi, sans rien écrire ni tracer. Deux envois DÉLIBÉRÉS
+    // portent deux clefs.
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf && (S.zuordnungen || []).find((z) => z && z.clientRequestId === ruf);
+    if (gleicherRuf) return { fahrzeugId: gleicherRuf.fahrzeugId, mitarbeiterId: gleicherRuf.mitarbeiterId || null };
     // 02.09.2026, agents — « Deux Zuordnungen concurrentes sur le même véhicule
     // le même jour, sans refus ni motif » : ce dépôt ne vérifiait QUE le permis,
     // le créneau déjà pris n'était jamais lu. DOSSIER R12 §IV : « UNE gagne avec
@@ -389,22 +413,22 @@ const kv = {
     if (fehler) throw new Error(fehler);
     const f = S.fahrzeuge.find((x) => x.id === fahrzeugId);
     if (!f) throw new Error("Fahrzeug nicht gefunden");
-    // DÉCISION WILFRID 07.08 (JOSAN-P1-033) — le point avait été posé puis
+    // DÉCISION PROPRIETAIRE 07.08 (JOSAN-P1-033) — le point avait été posé puis
     // retiré, et lui soumis : il a tranché « oui ». La Zuordnung est donc
     // BLOQUÉE quand le permis manque, a expiré ou n'est pas fahrbereit —
     // même verrou que la remise des clés (`protokollSpeichern`, uebernahme).
     // Retirer une affectation (mitarbeiterId vide) reste toujours permis.
     if (mitarbeiterId) {
       // n°408 : le permis est jugé sur TOUTE la période, pas aujourd'hui.
-      const txt = fuehrerscheinSperrTextFuerZeitraum((S.fuehrerscheine || {})[mitarbeiterId], mitarbeiterName, von, bis);
-      if (txt) throw new Error(txt);
+      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[mitarbeiterId], mitarbeiterName, von, bis);
+      if (txt) throw new Error(txt);   const tuevSpP = fahrzeugNutzungssperre(f, new Date(von)) || fahrzeugNutzungssperre(f, bis ? new Date(bis) : new Date()); if (tuevSpP) throw new Error(tuevSpP);   // REP.1 (QCM 30.10) : TÜV über die GANZE Periode, wie der Führerschein (n°408)
     }
     const vonIso = new Date(von).toISOString();
     const bisIso = bis ? new Date(bis).toISOString() : null;
     const zuordnungen = zuordnungMitPeriode(S.zuordnungen,
       { id: uid(), fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null,
         von: vonIso, bis: bisIso, ...(clean(grund) ? { grund: clean(grund) } : {}),
-        ...herkunftFelder(akteur) });
+        ...(ruf ? { clientRequestId: ruf } : {}), ...herkunftFelder(akteur) });
     // AUDIT 06.08 (JOSAN-P1-037) — `alterMaId` était passé à `null` EN DUR.
     // `zuordnen` (l. 173), lui, passe bien `f.mitarbeiterId`. Le conducteur
     // précédent n'était donc jamais prévenu quand l'affectation se faisait PAR
@@ -473,17 +497,28 @@ const kv = {
     // Zuordnungen sur le même créneau — `id` exclut la période éditée d'elle-même.
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: alt.mitarbeiterId, von: vonIso, bis: bisIso,
       fahrzeugId: alt.fahrzeugId, id, zuordnungen: S.zuordnungen });
-    if (fehler) throw new Error(fehler);
+    if (fehler) throw new Error(fehler); if (alt.bis && !bisIso && alt.mitarbeiterId) { const fzR = S.fahrzeuge.find((x) => x.id === alt.fahrzeugId); const tuevR = fzR && fahrzeugNutzungssperre(fzR); if (tuevR) throw new Error(tuevR); }   // MOD-FUHRPARK 2 : rouvrir = remettre quelqu'un au volant — la serrure du TÜV (REP.1) vaut ici aussi
+    // BA-05 / R-02 (M2.audit-flotte) : déplacer ou prolonger une période ne contourne pas le TÜV —
+    // même règle que la création (REP.1, QCM 30.10 : le TÜV vaut sur TOUTE la période, début et fin).
+    // Seul l'ALLONGEMENT est jugé : clore ou raccourcir une période (rendre la voiture) passe toujours ;
+    // la réouverture d'une période close (`bis` retiré) a déjà sa garde, juste au-dessus.
+    const fzB = alt.mitarbeiterId ? S.fahrzeuge.find((x) => x.id === alt.fahrzeugId) : null;
+    if (fzB) {
+      const vonFrueher = vonIso && alt.von && Date.parse(vonIso) < Date.parse(alt.von);
+      const bisSpaeter = bisIso && alt.bis && Date.parse(bisIso) > Date.parse(alt.bis);
+      const tuevB = (vonFrueher && fahrzeugNutzungssperre(fzB, new Date(vonIso))) || (bisSpaeter && fahrzeugNutzungssperre(fzB, new Date(bisIso)));
+      if (tuevB) throw new Error(tuevB);
+    }
     // n°408 : déplacer ou prolonger une période ne contourne pas le permis.
     if (alt.mitarbeiterId) {
-      const txt = fuehrerscheinSperrTextFuerZeitraum((S.fuehrerscheine || {})[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
+      const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
       if (txt) throw new Error(txt);
     }
     const zuordnungen = periodeBearbeiten(S.zuordnungen, id, { von: vonIso, bis: bisIso });
     // Une période ouverte à laquelle on ajoute un bis libère le conducteur courant.
     let fahrzeuge = S.fahrzeuge;
     if (!alt.bis && bisIso)
-      fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x);
+      fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x); else if (alt.bis && !bisIso && alt.mitarbeiterId) fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && !x.mitarbeiterId ? { ...x, mitarbeiterId: alt.mitarbeiterId } : x);   // MOD-FUHRPARK 2 (11.11.2026) : une période ROUVERTE rend son conducteur courant — le miroir restait vide (« niemand zugeordnet » à côté d'une période « aktiv »)
     await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
     // 03.09.2026 — dette des écritures muettes (n°158) : déplacer une borne
     // RÉÉCRIT le passé du véhicule (qui roulait du … au …). Les deux bornes
@@ -572,7 +607,8 @@ const kv = {
     // champ par champ — le droit n'entre pas dans le dossier du véhicule.
     const rfE = fuhrparkRechtFehler(ereignis && ereignis.rolle, ereignis && ereignis.schreibRechte);
     if (rfE) throw new Error(rfE);
-    const fehler = ereignisFehler(ereignis);
+    const bgAn = bussgeldAbzugAn();   // T07 : AUS → le contrôle et les champs d'aujourd'hui, tels quels
+    const fehler = ereignisFehler(ereignis, { bussgeld: bgAn }) || (bgAn ? bussgeldFehler(ereignis) : null);
     if (fehler) throw new Error(fehler);
     // 17.09.2026 (Gate Sweep (4)) — un evenement porte ses frais : ils tombent
     // dans le mois de sa date, et un mois clos ne les reprend plus. APRES la
@@ -594,7 +630,23 @@ const kv = {
       dateiId: ereignis.dateiId || null,
       fname: ereignis.fname || null,
     };
+    // T07 — l'heure de l'infraction et le conducteur CONFIRMÉ par le bureau
+    // (la proposition de `fahrerZurTatzeit` n'est qu'une aide à la saisie).
+    // AUS : aucun champ en plus, l'Ereignis s'écrit comme avant.
+    if (bgAn && abzugArtFuerEreignis(ereignis)) {
+      if (ereignis.typ === "bussgeld") felder.uhrzeit = clean(ereignis.uhrzeit) || null;
+      if (ereignis.fahrerMaId !== undefined) {
+        felder.fahrerMaId = clean(ereignis.fahrerMaId) || null;
+        felder.fahrerName = felder.fahrerMaId ? (clean(ereignis.fahrerName) || felder.fahrerMaId) : null;
+        felder.fahrerQuelle = felder.fahrerMaId ? (clean(ereignis.fahrerQuelle) || "manuell") : null;
+        felder.fahrerBestaetigtVon = felder.fahrerMaId ? (clean(ereignis.wer) || null) : null;
+      }
+    }
     const alt = ereignis.id && S.ereignisse.find((e) => e.id === ereignis.id);
+    // T07 : une retenue proposée fige le conducteur et le montant — on retire d'abord la proposition.
+    if (bgAn && alt && alt.abzug && alt.abzug.status === "vorgeschlagen"
+      && (String(felder.fahrerMaId === undefined ? alt.fahrerMaId : felder.fahrerMaId) !== String(alt.fahrerMaId) || +felder.kosten !== +alt.kosten || felder.typ !== alt.typ))
+      throw new Error("Lohnabzug ist vorgeschlagen — zuerst zurückziehen, dann Fahrer, Typ oder Betrag ändern");
     // BUGS-947 S138-6 — ET LE MOIS D OU IL VIENT. La garde ne lisait que la
     // date NEUVE : un evenement et ses frais pouvaient donc etre modifies dans
     // un mois arrete, ou en SORTIR vers un mois ouvert — le mois clos ne
@@ -626,7 +678,7 @@ const kv = {
         meldungVon: clean(ereignis.meldungVon) || clean(ereignis.wer) || null,
         meldungMaId: ereignis.meldungMaId || null }
       : {};
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX EVENEMENTS DE VEHICULE. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux declarations d'une panne a 450 EUR posaient 2 evenements, 900 EUR, au recap du vehicule.
@@ -671,6 +723,8 @@ const kv = {
     // sinon la trace n'aurait qu'un id à montrer (n°129, la suppression nomme).
     const alt = (S.ereignisse || []).find((e) => e.id === id) || null;
     if (!alt) return { id, schon: true };
+    if (alt.abzug && alt.abzug.status === "vorgeschlagen" && bussgeldAbzugAn())   // T07 : la proposition au Lohn ne disparaît pas avec l'Ereignis
+      throw new Error("Lohnabzug ist vorgeschlagen — zuerst zurückziehen");
     await monatsWache(alt.datum || alt.ts, "Ereignis loeschen");
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });
     await spure({ aktion: "fahrzeug_ereignis_geloescht", ref: id,
@@ -707,6 +761,16 @@ const kv = {
       datum: k.datum || isoDay(new Date()),
       ereignisId: k.ereignisId || null,
     };
+    // 06.11.2026 · LAUF 4, F1-1 (audit-kosten) — LE LIEN AU CONTRAT TRAVERSE.
+    // `statistik/hooks.js#kostenAusFuhrpark` ne compte pas une police deja
+    // payee au ledger (`bereitsGebucht` lit `kfzKosten[].versicherungId`) ;
+    // `felder` jetait ce lien, et 600 € de prime devenaient 1 200 €. Le lien
+    // n'est garde que s'il designe une police REELLE du MEME vehicule : un id
+    // faux ferait taire un vrai contrat (la faute inverse, un chiffre trop bas).
+    const vId = clean(k.versicherungId) || null;
+    const vOk = vId && (S.versicherungen || []).some((v) => v && v.id === vId
+      && (v.fahrzeugId || null) === felder.fahrzeugId);
+    if (vOk) felder.versicherungId = vId;
     const alt = k.id && S.kfzKosten.find((x) => x.id === k.id);
     // BUGS-947 S138-6 — ET LE MOIS D OU ELLE VIENT. Meme reproche que pour
     // l Ereignis : une ligne d argent d un mois arrete se laissait corriger,
@@ -715,7 +779,7 @@ const kv = {
     // 17.09.2026 (Gate Sweep (7)) — la meme ligne de cout, reposee telle
     // quelle, n'est pas un second cout : ni ecriture, ni ligne de Verlauf.
     if (alt && JSON.stringify({ ...alt, ...felder }) === JSON.stringify(alt)) return alt;
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE
     // ENVOI N'EST PAS DEUX COUTS, ET LA GARDE DU DESSUS NE POUVAIT PAS LE DIRE.
     // Elle est armee par l'id : elle tient sur une MODIFICATION rejouee et reste
     // inerte sur une CREATION, le seul chemin qu'un double clic emprunte. Mesure
@@ -790,12 +854,18 @@ const kv = {
     await monatsWache(v && (v.von || v.datum), "Versicherung speichern");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!v.fahrzeugId || !S.fahrzeuge.some((f)=>f.id===v.fahrzeugId)) throw new Error("Fahrzeug wählen");
-    if (!clean(v.versicherungsnummer)) throw new Error("Versicherungsnummer ist Pflicht");
+    if (!clean(v.versicherungsnummer)) throw new Error("Versicherungsnummer ist Pflicht"); if (v.von && v.bis && String(v.bis).slice(0, 10) < String(v.von).slice(0, 10)) throw new Error("Bis muss nach Von liegen");   // P039-2
+    // BA-05 / R-06 (M2.audit-flotte) : la porte juge la prime comme `kfzKostenFehler` juge un Betrag —
+    // vide = 0 (comme avant), illisible ou négative = refus (l'écran la gardait, l'API non).
+    for (const [feld, wort] of [["beitrag", "Beitrag"], ["beitragBisJanuar", "Beitrag bis Januar"]]) {
+      const roh = v[feld];
+      if (roh != null && String(roh).trim() !== "" && !(Number(roh) >= 0)) throw new Error(`${wort} darf nicht negativ oder unlesbar sein`);
+    }
     const felder={fahrzeugId:v.fahrzeugId,kennzeichen:clean(v.kennzeichen)||null,
       versicherungsnummer:clean(v.versicherungsnummer),von:v.von||null,bis:v.bis||null,
       beitrag:Number(v.beitrag)||0,status:clean(v.status)||"aktiv",beitragBisJanuar:Number(v.beitragBisJanuar)||0,
       statusBisJanuar:clean(v.statusBisJanuar)||null,quelle:clean(v.quelle)||"App"};
-    // 15.10.2026 · D-IDEM, forme (a) tranchee par Wilfrid le 14.10.2026 — UNE
+    // 15.10.2026 · D-IDEM, forme (a) tranchee par Proprietaire le 14.10.2026 — UNE
     //  POLICE ENVOYEE DEUX FOIS EST UNE SEULE POLICE.
     //
     //  CE QUE CA COUTAIT, ET C'EST DE L'ARGENT : `beitrag` est la PRIME, et la
@@ -824,6 +894,11 @@ const kv = {
       if(gleicherRuf) return gleicherRuf;          // ni erreur, ni second effet
     }
     const alt=v.id&&(S.versicherungen||[]).find((x)=>x.id===v.id);
+    // 06.11.2026 · LAUF 4, F1-3 (audit-kosten, tranche S59) — ET LE MOIS D'OU
+    // ELLE VIENT, comme l'Ereignis et la Kfz-Kosten (BUGS-947 S138-6). La
+    // garde du dessus ne lisait que le NOUVEAU `von` : une police de janvier
+    // clos, deplacee en novembre, emportait sa part de janvier.
+    if(alt) await monatsWache(alt.von||alt.datum,"Versicherung aus diesem Monat ändern");
     const neu=alt?{...alt,...felder}:{id:v.id||uid(),...felder,clientRequestId:ruf,createdAt:new Date().toISOString()};
     await sSet(FUHRPARK_KEY,{...S,versicherungen:alt?(S.versicherungen||[]).map((x)=>x.id===neu.id?neu:x):[...(S.versicherungen||[]),neu]});
     // 03.09.2026 — dette des écritures muettes (n°158) + Q7 : la couverture
@@ -911,8 +986,17 @@ const kv = {
     const jetztIso = new Date().toISOString();
     const geschlossen = new Set(zuSchliessen.map((a) => a.id));
     await sSet(FUHRPARK_KEY,{...S,fahrzeuge:S.fahrzeuge.filter((f)=>f.id!==id),
-      zuordnungen:S.zuordnungen.filter((z)=>z.fahrzeugId!==id),ereignisse:S.ereignisse.filter((e)=>e.fahrzeugId!==id),
-      kfzKosten:S.kfzKosten.filter((k)=>k.fahrzeugId!==id),versicherungen:(S.versicherungen||[]).filter((v)=>v.fahrzeugId!==id),
+      // 06.11.2026 · LAUF 4, F1-2 (audit-kosten) — L'ARGENT D'HIER RESTE.
+      // La cascade effacait aussi kfzKosten, versicherungen et les Ereignisse
+      // chiffres : 1 200 € de janvier (mois clos) quittaient la Statistik
+      // avec la voiture vendue en novembre. Ces lignes restent ou elles sont
+      // (`fahrzeugKostenBleibt`), la fiche part dans `fahrzeugeArchiv` pour
+      // que le Kennzeichen se lise encore. On archive, on n'efface pas.
+      fahrzeugeArchiv:[...(S.fahrzeugeArchiv||[]),{...fz,archiviertAm:jetztIso,
+        archiviertVon:(typeof akteur==="string"?akteur:"")||null,archivGrund:clean(grund)}],
+      zuordnungen:S.zuordnungen.filter((z)=>z.fahrzeugId!==id),
+      ereignisse:S.ereignisse.filter((e)=>e.fahrzeugId!==id||fahrzeugKostenBleibt("ereignisse",e)),
+      kfzKosten:S.kfzKosten,versicherungen:S.versicherungen||[],
       dokumente:(S.dokumente||[]).filter((d)=>d.fahrzeugId!==id),
       protokolle:(S.protokolle||[]).filter((p)=>p.fahrzeugId!==id),
       fahrzeugAnfragen:(S.fahrzeugAnfragen||[]).map((a)=>(a && geschlossen.has(a.id)
@@ -999,6 +1083,9 @@ const kv = {
     // voiture rouler sans couverture au dossier. Qui l'a retirée doit se lire.
     const alt = (S.versicherungen || []).find((x) => x.id === id) || null;
     if (!alt) return { id, schon: true };
+    // 06.11.2026 · LAUF 4, F1-3 — une police dont la periode commence dans un
+    // mois clos porte une prime deja comptee : elle ne s'efface plus.
+    await monatsWache(alt.von || alt.datum, "Versicherung loeschen");
     await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
     await spure({ aktion: "versicherung_geloescht", ref: id,
       // 18.10.2026 · train 4 — le motif exigé (l.988) traverse jusqu'à la ligne.
@@ -1026,25 +1113,25 @@ const kv = {
     // portes à qui n'a plus le droit d'en ouvrir aucune. `neu` (juste dessous)
     // recopie champ par champ — le droit n'entre pas dans le dossier.
     const rf = fuhrparkRechtFehler(daten && daten.rolle, daten && daten.schreibRechte);
-    if (rf) throw new Error(rf);
+    if (rf) throw new Error(rf); if (daten && daten.rolle && !hatRecht("sonder.fuehrerschein_pflegen", daten.rolle)) throw new Error(FS_PFLEGE_REFUS);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') — REV-FUHRPARK 12 (P069-02) : posé, comme le serveur (migration 20261028010000) ; sans rôle transmis (démo SaatPanel), comme avant
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
-    const alt = (S.fuehrerscheine || {})[maId] || {};
+    const alt = (S.fuehrerscheine || {})[maId] || {}; const altSicht = (await fuehrerscheineLesen(S))[maId] || alt;   // 27.10 : le permis vit AU LIEU (Dokumente & Befähigungen) — la garde juge ce qui y est
     // 17.09.2026 (Gate Sweep (7)) — LE MEME PERMIS, REPOSE A L'IDENTIQUE, n'est
     // pas une seconde verification : ni ecriture, ni ligne de Verlauf. La garde
     // vient APRES la serrure — une porte qui lit avant de juger a deja ouvert
     // (S45/K035).
-    if (daten && Object.keys(alt).length
-      && JSON.stringify({ ...alt, ...daten, geprueftAm: alt.geprueftAm })
-        === JSON.stringify(alt)) return alt;
+    if (daten && Object.keys(altSicht).length
+      && JSON.stringify({ ...altSicht, ...daten, geprueftAm: altSicht.geprueftAm })
+        === JSON.stringify(altSicht)) return altSicht;
     const neu = { ...alt, nummer: clean(daten?.nummer) || null, klasse: clean(daten?.klasse) || "B",
       gueltigBis: daten?.gueltigBis || null, geprueftAm: heuteIso(),
       geprueftVon: clean(daten?.geprueftVon) || null,
       privatAuto: !!daten?.privatAuto }; // Wortlaut 23.07 (11) : voiture privée ?
-    await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });
+    await fuehrerscheinInsZiel(maId, neu); await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });   // 27.10 : d'abord AU LIEU (sonder.fuehrerschein_pflegen) ; l'ancienne fiche suit, lisible
     // 03.09.2026 — dette des écritures muettes (n°158). CE champ est le verrou
     // de tout le module : `zuordnen`, la Zuordnung par période et la remise des
-    // clés refusent sur lui (décision Wilfrid 07.08, JOSAN-P1-033). Repousser
+    // clés refusent sur lui (décision Proprietaire 07.08, JOSAN-P1-033). Repousser
     // `gueltigBis` d'un an, c'est rouvrir ces trois portes — la date d'avant,
     // celle d'après et QUI a contrôlé le papier doivent rester lisibles.
     await spure({ aktion: "fuehrerschein_gesetzt", ref: maId,
@@ -1071,7 +1158,7 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!fahrzeugId || !S.fahrzeuge.some((f) => f.id === fahrzeugId)) throw new Error("Fahrzeug wählen");
     if (!dateiId) throw new Error("Datei ist Pflicht");
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX PIECES AU DOSSIER.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX PIECES AU DOSSIER.
     // Mesure du banc rouge : deux departs du meme depot posaient 2 lignes dans `dokumente`
     // pour UN seul fichier, et le dossier du vehicule montrait la piece deux fois.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
@@ -1091,7 +1178,7 @@ const kv = {
     // Loeschen` traçait déjà le retrait d'une pièce (A10) ; son DÉPÔT non. Le
     // journal montrait donc des suppressions de documents dont l'arrivée
     // n'existait nulle part. `dateien` porte l'id du fichier, comme au retrait.
-    await spure({ aktion: "fahrzeug_dokument_angelegt", ref: neu.id, akteur: neu.wer || null,
+    await spure({ aktion: "fahrzeug_dokument_angelegt", ref: neu.id,   /* F4 (M4 T42, 14.11.2026 ; GS④ AUDIT BEWEIS-BANC-2026-11-28:292) — « Fuhrpark-Manager » EST UN POSTE, PAS UNE PERSONNE. `neu.wer` est la mention du dossier, et les quatre écrans qui ouvrent le Fahrzeugpostfach la posaient en dur ; passée en `akteur`, elle occupait la colonne de la PERSONNE : « aucune entrée au nom de "VT2609 Fuhrpark · Dennis Baum" (vus : Fuhrpark-Manager) » — Dennis Baum avait déposé la pièce, le journal nommait son poste, donc personne. Le n°159 dit où chacun va : la personne dans `akteur`, le reste à côté. Rien n'est perdu — la mention reste sur la fiche et dans `details.wer` (l.1185), et `logEreignis` (verlauf.js:507) met l'acteur de session dès qu'on ne la dicte plus. */
       vorher: null, nachher: neu.titel,
       dateien: neu.dateiId ? [neu.dateiId] : undefined,
       details: { fahrzeugId: neu.fahrzeugId, art: neu.art, titel: neu.titel,
@@ -1114,7 +1201,7 @@ const kv = {
     const alt = (S.dokumente || []).find((d) => d.id === id) || null;
     if (!alt) return { id, schon: true };
     await sSet(FUHRPARK_KEY, { ...S, dokumente: (S.dokumente || []).filter((d) => d.id !== id) });
-    await spure({ aktion: "fahrzeug_dokument_geloescht", ref: id,
+    await spure({ aktion: "fahrzeug_dokument_geloescht", ref: id, grund: clean(a.grund),
       vorher: alt ? (alt.titel || alt.dateiName || null) : null, nachher: null,
       dateien: alt && alt.dateiId ? [alt.dateiId] : undefined,
       details: alt ? { fahrzeugId: alt.fahrzeugId || null, art: alt.art || null,
@@ -1134,7 +1221,7 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX DEMANDES DE VEHICULE.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX DEMANDES DE VEHICULE.
     // Mesure du banc rouge : deux departs du meme clic posaient 2 demandes et faisaient sonner
     // le `dispo:fuhrpark` DEUX FOIS pour une seule voiture reclamee.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
@@ -1215,29 +1302,40 @@ const kv = {
   //  marque le flux sans Manager, et la notification `prioritaet:"hoch"`
   //  « — Protokoll prüfen » est le contrôle a posteriori que la règle exige.
   async protokollAnlegen(p) {
-    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const S = norm(await sGet(FUHRPARK_KEY, null)); const geste = p ? clean(p.clientRequestId) : ""; const schon = p && (geste || clean(p.unterschriftId)) ? (S.protokolle || []).find((x) => x && !x.widerrufen && x.fahrzeugId === p.fahrzeugId && x.art === p.art && ((geste && x.clientRequestId === geste) || (clean(p.unterschriftId) && x.unterschriftId === p.unterschriftId && +x.km === +p.km && (x.maId || null) === (p.maId || null)))) : null; if (schon) return { ...schon, schon: true };   // FAUTE-FAHRZEUGE-01 (audit ba-01, 12.11.2026) : la MÊME pièce signée (même clef de geste clientRequestId, ou même unterschriftId + véhicule, art, km, conducteur) renvoyée — double clic, file hors ligne — rend la pièce déjà au dossier, sans 2e écriture (idiome clientRequestId l.399-404)
     // 02.09.2026, agents : protokollFehler ne relisait jamais le protocole
     // precedent — le compteur pouvait RECULER de 162 000 km entre l'Ubernahme
     // et la Ruckgabe. Il recoit desormais les protocoles du dossier.
-    const fehler = protokollFehler(p, S.protokolle);
+    // T08 (12.11, M1.ba-13) — l'heure DÉCLARÉE, seulement sous read_from["fuhrpark:protokoll_datum"] = "an" et seulement si
+    // l'écran l'envoie (défaut « maintenant » : rien n'est envoyé, le protocole est celui d'avant). Le kilométrage d'un
+    // protocole antidaté se juge contre ceux d'AVANT son heure (protokolleVor) ; chevauchement : protokollZeit.js (+ serveur).
+    const zeitpunkt = p && p.zeitpunkt && protokollDatumAn() ? p.zeitpunkt : null;
+    const fehler = protokollFehler(p, zeitpunkt ? protokolleVor(S.protokolle, p.fahrzeugId, zeitpunkt) : S.protokolle);
     if (fehler) throw new Error(fehler);
+    const zFehler = zeitpunkt ? protokollZeitFehler({ ...p, zeitpunkt }, S.protokolle) : null;
+    if (zFehler) throw new Error(zFehler);
     const fz = S.fahrzeuge.find((f) => f.id === p.fahrzeugId);
     if (!fz) throw new Error("Fahrzeug nicht gefunden");
     if (p.art === "uebernahme") {
       const sperre = fahrzeugNutzungssperre(fz);
-      if (sperre) throw new Error(sperre);
-      const txt = fuehrerscheinSperrText((S.fuehrerscheine || {})[p.maId], p.maName);
+      if (sperre) throw new Error(sperre);   const stSperre = uebernahmeStatusSperre(fz); if (stSperre) throw new Error(stSperre);   // K15.2b (QCM 30.10) : Werkstatt/stillgelegt — Übernahme verweigert, wie bei der Fahrgemeinschaft
+      const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[p.maId], p.maName);
       if (txt) throw new Error(txt);
     }
+    // R33 · décision du 27.10 — LA REMISE DES CLÉS NE BLOQUE JAMAIS (elle se
+    // fait sur place, signée). Si l'homme tient déjà une autre voiture, le
+    // motif s'écrit tout seul et le Fuhrpark est prévenu.
+    const zweitwagen = p.art === "uebernahme" ? fahrzeugAndersBesetzt(S, p.fahrzeugId, p.maId) : null;
+    const zweitGrund = zweitwagen ? `Übergabe per Protokoll ${berlinDatum(new Date().toISOString())}` : null;
     // Q58 — 02.09.2026, agents : « N'importe qui peut signer la Ruckgabe de la
     // voiture d'un autre ». TOUTES les gardes etaient sous le `if` de
     // l'uebernahme ; la Ruckgabe n'en avait aucune, et la l. « mitarbeiterId:
     // ... : null » liberait le vehicule sans une question. Un tiers scannait le
     // QR (self-service, sans le Fuhrpark-Manager) et la voiture changeait de
-    // main au dossier. DECISION WILFRID : « seul le conducteur courant ou le
+    // main au dossier. DECISION PROPRIETAIRE : « seul le conducteur courant ou le
     // role Fuhrpark peut signer la Rueckgabe » — appliquee mot pour mot.
     if (p.art === "rueckgabe" && fz.mitarbeiterId
-      && !FUHRPARK_SCHREIBT.includes(clean(p.rolle))
+      && !schreibRollen("fuhrpark", null).includes(clean(p.rolle))   // W4 · 27.10.2026 : `schreiben.fuhrpark` vivant
       && clean(p.maId) !== clean(fz.mitarbeiterId))
       throw new Error("Nur der aktuelle Fahrer oder der Fuhrpark darf die Rückgabe unterschreiben");
     const neu = { id: uid(), fahrzeugId: p.fahrzeugId, kennzeichen: fz.kennzeichen,
@@ -1251,23 +1349,22 @@ const kv = {
       // était : le déduire après coup, c'est deviner. Le PV le porte donc
       // lui-même, à la seconde où il change la main.
       mitarbeiterIdVorher: fz.mitarbeiterId || null,
-      unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
-      ts: new Date().toISOString() };
+      unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName), fotoIds: [...new Set((Array.isArray(p.fotoIds) ? p.fotoIds : []).map((x) => clean(x)).filter(Boolean))].slice(0, 6),   // BA-05 terrain (12.11) : les photos de l'état (fotoAnhang.js) — sur la ligne de sa voisine : aucune ligne citée par le drehbuch du Gate Sweep ne bouge
+      ts: new Date().toISOString(), clientRequestId: clean(p.clientRequestId) || null };   // FAUTE-FAHRZEUGE-01 : la clef du geste, portée par la pièce
+    // 03.11.2026 (Inhaber : « quand on fait l'Übergabe-Protokoll, la voiture
+    // doit être automatiquement zugeordnet ») — CE GESTE N'ÉCRIT PLUS QUE LA
+    // PIÈCE. Il recopiait ici, à la main, `fahrzeuge[].mitarbeiterId` et la
+    // période de `zuordnungen` : une SECONDE porte d'attribution, sans le CAS
+    // `erwartetMaId`, sans la cloche du conducteur précédent, sans la ligne
+    // `zuordnung_angelegt` au Verlauf, sans le droit de `zuordnen`. Et une
+    // Übernahme sans `maId` (nom tapé hors liste) fermait la période ouverte
+    // tout en laissant `mitarbeiterId` en place. L'attribution suit désormais,
+    // APRÈS la pièce, par la porte `zuordnen` elle-même : voir
+    // `protokollZuordnungFolgen` sous la façade.
+    // T08 : `ts` reste l'heure de SAISIE ; `zeitpunkt` l'heure déclarée, avec son motif (hors du littéral : la branche terrain de ba-05 y ajoute `fotoIds`).
+    if (zeitpunkt) Object.assign(neu, { zeitpunkt: new Date(zeitpunkt).toISOString(), zeitpunktGrund: clean(p.zeitpunktGrund) || null });
     await sSet(FUHRPARK_KEY, { ...S,
-      protokolle: [...(S.protokolle || []), neu],
-      // miroir de l'attribution courante (comme kv.zuordnen)
-      fahrzeuge: S.fahrzeuge.map((f) => f.id === fz.id
-        ? { ...f, mitarbeiterId: p.art === "uebernahme" ? (p.maId || f.mitarbeiterId) : null }
-        : f),
-      // AUDIT 24.07 (scénario Fuhrpark) : la Zuordnung créée par le protocole
-      // n'avait NI le nom du conducteur NI son auteur — la fiche du véhicule
-      // affichait alors une période courante anonyme, impossible à imputer.
-      zuordnungen: zuordnungenAktualisiert(S.zuordnungen,
-        { id: uid(), fahrzeugId: fz.id,
-          mitarbeiterId: p.art === "uebernahme" ? (p.maId || null) : null,
-          mitarbeiterName: p.art === "uebernahme" ? (clean(p.maName) || null) : null,
-          ...herkunftFelder(clean(p.wer) || clean(p.maName)) },
-        new Date().toISOString()) });
+      protokolle: [...(S.protokolle || []), neu] });
     // 03.09.2026 — dette des écritures muettes (n°158). Le procès-verbal SIGNÉ
     // de remise/restitution déplace la responsabilité du véhicule d'une
     // personne à une autre, kilométrage et défauts à l'appui — et la
@@ -1277,17 +1374,26 @@ const kv = {
       ref: neu.id, akteur: neu.wer || null,
       vorher: fz.mitarbeiterId || null,
       nachher: p.art === "uebernahme" ? (neu.maId || fz.mitarbeiterId || null) : null,
-      dateien: neu.unterschriftId ? [neu.unterschriftId] : undefined,
+      dateien: neu.unterschriftId || neu.fotoIds.length ? [...(neu.unterschriftId ? [neu.unterschriftId] : []), ...neu.fotoIds] : undefined,
       details: { fahrzeugId: fz.id, kennzeichen: fz.kennzeichen, art: neu.art,
         maId: neu.maId, maName: neu.maName, km: neu.km, tank: neu.tank,
         maengel: neu.maengel, selbstAbholung: neu.selbstAbholung,
-        unterschriftId: neu.unterschriftId || null } });
+        unterschriftId: neu.unterschriftId || null,
+        ...(neu.zeitpunkt ? { zeitpunkt: neu.zeitpunkt, erfasst: neu.ts, zeitpunktGrund: neu.zeitpunktGrund } : {}),   // T08 : le Verlauf garde les DEUX heures
+        ...(zweitGrund ? { grund: zweitGrund, zweitwagen: zweitwagen.kennzeichen || zweitwagen.id } : {}) } });
     // Notification : self-service QR → contrôle par le Manager ; sinon copie au MA.
     const titel = p.art === "uebernahme" ? "Fahrzeug übernommen" : "Fahrzeug zurückgegeben";
     const text = `${fz.kennzeichen} · ${neu.maName} · ${neu.km} km${neu.tank ? " · Tank " + neu.tank : ""}${neu.selbstAbholung ? " · per QR (ohne Manager)" : ""}`;
     fpMelden({ an: "dispo:fuhrpark", typ: "fz_protokoll", prioritaet: neu.selbstAbholung ? "hoch" : "normal",
       titel: titel + (neu.selbstAbholung ? " — Protokoll prüfen" : ""), text,
       id: `fz-protokoll:${neu.id}`, ziel: { view: "fzzuord" } });
+    if (zweitwagen) {
+      const anzahl = fahrzeugeVon(S, neu.maId) + (fz.mitarbeiterId === neu.maId ? 0 : 1);
+      fpMelden({ an: "dispo:fuhrpark", typ: "fz_protokoll", prioritaet: "hoch",
+        titel: `Mitarbeiter hat jetzt ${anzahl} Fahrzeuge`,
+        text: `${neu.maName}: ${fz.kennzeichen} übernommen, fährt weiterhin ${zweitwagen.kennzeichen || zweitwagen.id} — ${zweitGrund}`,
+        id: `fz-zweitwagen:${neu.id}`, ziel: { view: "fzzuord" } });
+    }
     if (neu.maId) fpMelden({ an: "ma:" + neu.maId, typ: "fz_protokoll", prioritaet: "normal",
       titel, text: `${fz.kennzeichen} — ${"Protokoll gespeichert, unterschrieben am Telefon."}`,
       id: `fz-protokoll-ma:${neu.id}`, ziel: { tab: "profil" } });
@@ -1324,7 +1430,7 @@ const kv = {
     if (!p) throw new Error("Protokoll nicht gefunden");
     if (p.widerrufen) return p; // idempotent — pas de trace pour un non-geste
     if (!clean(grund)) throw new Error("Der Grund des Widerrufs ist Pflicht");
-    const monat = String(p.ts || "").slice(0, 7);
+    const monat = (berlinTag(p.ts) || String(p.ts || "")).slice(0, 7); // R33 : le mois de BERLIN — `ts` est un horodatage UTC, signé le 1er entre 00 et 02 h il tombait sur le mois d'avant
     if (/^\d{4}-\d{2}$/.test(monat)) {
       let zu; try { zu = await abschlussRepository.istGeschlossen(monat); } catch { zu = false; }
       if (zu) throw new Error(`Monat ${monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
@@ -1382,7 +1488,7 @@ const kv = {
     const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
     if (!fz) throw new Error("Fahrzeug wählen");
     if (!clean(beschreibung)) throw new Error("Beschreibung der Panne ist Pflicht");
-    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX PANNES.
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Proprietaire) — UN DOUBLE ENVOI N'EST PAS DEUX PANNES.
     // Mesure du banc rouge : deux departs du meme signalement posaient 2 evenements dans
     // `ereignisse` — donc deux cycles qui finissent chacun par une facture.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
@@ -1456,7 +1562,9 @@ const kv = {
     // mois de l'evenement, et un mois clos ne les reprend plus.
     await monatsWache(alt.datum || alt.ts, "Pannen-Status setzen");
     const status = patch?.panneStatus;
-    if (status && !PANNE_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    if (status && !panneStatusBekannt(status, PANNE_STATUS)) throw new Error("Unbekannter Status"); const rfR = reparaturFreigabeFehler(alt, patch); if (rfR) throw new Error(rfR);   // GF-11 (09-H2) : Freigabe nur mit Recht, „Erledigt“ erst danach (AUS : comme avant)
+    // BA-05 / R-06 : `panneStatusSetzen({ kosten: -7 })` passait — même règle que l'Ereignis (logic.js:676).
+    if (patch && patch.kosten != null && String(patch.kosten).trim() !== "" && !(+patch.kosten >= 0)) throw new Error("Kosten dürfen nicht negativ sein");
     // AUDIT 06.08 (JOSAN-P1-034) — le garde-fou avait le trou qu'il dit boucher
     // deux lignes plus bas : `+null` et `+""` valent **0**, et `0 >= 0` passe.
     // Effacer le champ « Kosten » après une faute de frappe faisait donc
@@ -1484,10 +1592,10 @@ const kv = {
       throw new Error("Zuerst die Kosten schätzen");
     const neu = { ...alt, ...("kosten" in (patch || {}) && !leer(patch.kosten) ? { kosten: +patch.kosten } : {}),
       ...(patch?.rechnungDateiId ? { rechnungDateiId: patch.rechnungDateiId, rechnungDateiName: patch.rechnungDateiName || null } : {}),
-      ...(status ? { panneStatus: status } : {}) };
+      ...(status ? { panneStatus: status } : {}), ...reparaturFreigabeFelder(patch) };
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((e) => (e.id === id ? neu : e)) });
     const fz = S.fahrzeuge.find((f) => f.id === alt.fahrzeugId);
-    const kz = fz ? fz.kennzeichen : alt.fahrzeugId;
+    const kz = fz ? fz.kennzeichen : alt.fahrzeugId; reparaturFreigabeMelden(fpMelden, neu, kz);
     // 03.09.2026 — dette des écritures muettes (n°158) + Q7. `an_leitung`
     // envoie une facture à la direction et `geschaetzt` fixe le chiffre qu'elle
     // lira : deux décisions d'argent, tracées AVEC leur montant. L'étape d'où
@@ -1503,7 +1611,7 @@ const kv = {
         statusVorher: alt.panneStatus || null, statusNachher: neu.panneStatus || null,
         kosten: eur(neu.kosten), kostenVorher: eur(alt.kosten),
         rechnungDateiName: neu.rechnungDateiName || null,
-        beschreibung: alt.beschreibung || null } });
+        beschreibung: alt.beschreibung || null, ...(neu.freigabe ? { freigabe: neu.freigabe } : {}) }, ...reparaturFreigabeSpur(neu) });
     if (status === "geschaetzt" && alt.meldungMaId)
       fpMelden({ an: "ma:" + alt.meldungMaId, typ: "fz_panne", prioritaet: "normal",
         titel: "Reparatur veranlasst", text: `${kz} — ${"deine Panne-Meldung ist beim Fuhrpark, Kosten geschätzt"}: ${euro((+neu.kosten).toFixed(2))}`,
@@ -1581,7 +1689,7 @@ const _fuhrparkRepositoryRoh = {
 
   async speichern(fahrzeug) {
     const neu = await kv.speichern(fahrzeug);
-    if (dualSchreiben())
+    if (dualSchreiben() && !d5EinSchreiber("fuhrpark"))
       await tSpeichern(neu).catch((e) => console.error("[fuhrpark] tables", e));
     return neu;
   },
@@ -1642,7 +1750,7 @@ const _fuhrparkRepositoryRoh = {
   // 04.09.2026, constructeur B — le PV signé se révoque (marqué, jamais effacé).
   async protokollWiderrufen(id, grund, wer, opt) { return kv.protokollWiderrufen(id, grund, wer, opt); },
   /** @rueckweg panneStatusSetzen — une panne signalée se referme par son statut. */
-  async panneMelden(args) { return kv.panneMelden(args); },
+  async panneMelden(args) { return kv.panneMelden(args); }, async schadenMelden(args) { return schadenKv.schadenMelden(args); },   // T02 (12.11) : la méthode vit en fin de fichier (drehbuch cité par ligne)
   async panneStatusSetzen(id, patch) { return kv.panneStatusSetzen(id, patch); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
@@ -1658,6 +1766,98 @@ export const fuhrparkRepository = seriellesRepository(FUHRPARK_KEY, _fuhrparkRep
     ohneWache: ["mitarbeiterEntfernt", "liste", "einstellungen"],
   }),
 });
+
+// ============================================================
+//  03.11.2026 (Inhaber, abends) — « pour le Fuhrpark, quand on fait
+//  l'Übergabe-Protokoll, la voiture doit être automatiquement zugeordnet au
+//  Mitarbeiter ».
+//
+//  DEUX GESTES, DEUX PORTES EXISTANTES, AUCUNE NOUVELLE. La pièce signée passe
+//  par `protokollAnlegen` (sa garde, ses refus, son Verlauf) ; l'attribution
+//  passe ENSUITE par `fuhrparkRepository.zuordnen` — la porte du select
+//  « Aktueller Fahrer (sofort) » de `fzzuord`, avec sa `torWache`, son droit
+//  `fuhrparkRechtFehler`, son CAS `erwartetMaId`, sa ligne
+//  `zuordnung_angelegt` / `zuordnung_beendet` (vorher → nachher) et la cloche
+//  au conducteur précédent. Rückgabe = le « — frei — » manuel (mitarbeiterId
+//  null). Même homme : aucune écriture (la porte rend déjà sans écrire).
+//
+//  POURQUOI APRÈS ET PAS DEDANS. Les écritures sont sérialisées par clé : une
+//  porte qui en appelle une autre DEPUIS sa file s'attendrait elle-même. Et
+//  une seconde écriture dans le même geste serait rejouée AVEC la première
+//  sur une collision CAS (`mitWiederholung`) — un PV en double. Le second pas
+//  prend donc son tour dans la file, et le CAS dit ce qui a changé entre-temps
+//  (« Fahrzeug wurde inzwischen X zugeordnet »), il ne l'écrase pas.
+//
+//  LE PV NE TOMBE JAMAIS AVEC L'ATTRIBUTION. Sans le droit (rôle nommé à qui
+//  la maison a retiré « Fuhrpark »), ou si la porte refuse, la pièce RESTE
+//  écrite, le résultat porte `zuordnung.status` et son motif, le Verlauf note
+//  `zuordnung_nach_protokoll_offen`, et le Fuhrpark reçoit la cloche : quelqu'un
+//  avec le droit doit finir le geste. Rien ne se tait.
+// ============================================================
+const _protokollNurPiece = fuhrparkRepository.protokollAnlegen;
+
+async function protokollZuordnungFolgen(neu, p) {
+  const plan = protokollZuordnungsPlan(neu);
+  let vonName = plan.vorher;
+  let zweitGrund = null;
+  try {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const offen = (S.zuordnungen || []).find((z) => z.fahrzeugId === neu.fahrzeugId && !z.bis);
+    if (plan.vorher && offen && offen.mitarbeiterId === plan.vorher && clean(offen.mitarbeiterName)) vonName = clean(offen.mitarbeiterName);
+    // R33 · 27.10 : la remise des clés ne bloque jamais — le motif du second
+    // véhicule s'écrit tout seul, comme le PV le faisait.
+    if (plan.schritt === "zuordnen" && fahrzeugAndersBesetzt(S, neu.fahrzeugId, plan.ziel))
+      zweitGrund = `Übergabe per Protokoll ${berlinDatum(neu.ts || new Date().toISOString())}`;
+  } catch { /* une lecture muette ne change pas le plan : la porte relira */ }
+  const basis = { protokollId: neu.id, fahrzeugId: neu.fahrzeugId, kennzeichen: neu.kennzeichen,
+    von: plan.vorher, vonName, an: plan.ziel, anName: plan.ziel ? (neu.maName || null) : null };
+  if (plan.schritt === "unveraendert") return { ...basis, status: "unveraendert" };
+  const offenBleibt = async (status, fehler) => {
+    const z = { ...basis, ...(plan.schritt === "ohne_mitarbeiter" ? { anName: neu.maName || null } : {}), status, fehler };
+    const m = protokollZuordnungMeldung(z);
+    await spure({ aktion: "zuordnung_nach_protokoll_offen", ref: neu.fahrzeugId, akteur: neu.wer || null,
+      vorher: vonName || null, nachher: z.anName || null,
+      details: { protokollId: neu.id, kennzeichen: neu.kennzeichen, art: neu.art, status, grund: fehler || null } });
+    fpMelden({ an: "dispo:fuhrpark", typ: "fz_protokoll", prioritaet: "hoch",
+      titel: "Zuordnung nach Protokoll offen", text: m ? m.text : `${neu.kennzeichen} — ${fehler || status}`,
+      id: `fz-protokoll-zuordnung:${neu.id}`, ziel: { view: "fzzuord" } });
+    return z;
+  };
+  if (plan.schritt === "ohne_mitarbeiter")
+    return offenBleibt("ohne_mitarbeiter", "Mitarbeiter nicht in der Liste");
+  // LE DROIT EST CELUI DE `zuordnen`, jugé PAR `zuordnen` (sa `torWache`, puis
+  // `fuhrparkRechtFehler`) : on lui passe le rôle de l'écran tel quel. Une
+  // seule exception, et c'est celle de la garde de porte elle-même
+  // (torwache.js : « mitarbeiter N'EST PAS UN PROFIL ») : le Mitarbeiter qui
+  // signe SA remise ou SA restitution au QR (Wortlaut n°5, self-service) n'a
+  // pas de profil Dispo à juger — sa signature, déjà gardée par Q58 dans
+  // `protokollAnlegen`, est l'autorisation. Son rôle ne part donc pas.
+  const rolle = p && istProfil(clean(p.rolle)) ? clean(p.rolle) : null;
+  try {
+    await fuhrparkRepository.zuordnen({ fahrzeugId: neu.fahrzeugId, mitarbeiterId: plan.ziel,
+      mitarbeiterName: plan.ziel ? (neu.maName || null) : null, akteur: neu.wer || null,
+      erwartetMaId: plan.vorher, rolle, schreibRechte: (p && p.schreibRechte) ?? null,
+      ...(zweitGrund ? { grund: zweitGrund } : {}), protokollId: neu.id });
+  } catch (e) {
+    const msg = String((e && e.message) || e || "Nicht gespeichert");
+    const recht = /^Kein Schreibrecht|^Keine Berechtigung/.test(msg);
+    return offenBleibt(recht ? "kein_recht" : "fehlgeschlagen", msg);
+  }
+  return { ...basis, status: plan.ziel ? "zugeordnet" : "freigegeben" };
+}
+
+async function protokollIstHistorisch(neu) {
+  try {
+    const S = norm(await sGet(FUHRPARK_KEY, null)); const t = protokollWann(neu);
+    return (S.protokolle || []).some((x) => x && x.id !== neu.id && x.fahrzeugId === neu.fahrzeugId && !x.widerrufen && protokollWann(x) > t);
+  } catch { return false; }
+}
+fuhrparkRepository.protokollAnlegen = async function protokollAnlegen(p) {
+  const neu = await _protokollNurPiece(p); if (neu && neu.schon) return { ...neu, zuordnung: null };   // FAUTE-FAHRZEUGE-01 : pièce déjà au dossier → la Zuordnung a déjà suivi, rien ne se rejoue
+  // T08 : un protocole antidaté qui n'est PAS le dernier du véhicule raconte le passé — la Zuordnung d'aujourd'hui ne bouge pas.
+  const zuordnung = neu.zeitpunkt && (await protokollIstHistorisch(neu)) ? null : await protokollZuordnungFolgen(neu, p);
+  return { ...neu, zuordnung };
+};
 
 // ============================================================
 //  Seed DÉMO — 4 véhicules cohérents avec les Anfragen seedées du
@@ -1753,11 +1953,141 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
     // Verbrauch propre) le reflète partout (Stepper ④, Leitstand, Recap).
     einstellungen: { verbrauchAuto: null, verbrauchBus: 12.5 },
     ereignisse,
-    kfzKosten,
+    kfzKosten, fuehrerscheine: demoFuehrerscheine(jetzt),   // R33 : die Demo-Fahrer haben Führerscheine (Funktion am Dateiende)
   });
 
   try {
     queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
     queryClient.invalidateQueries({ queryKey: ["kraftstoff", "fahrzeuge"] });
   } catch { /* hors React */ }
+}
+
+// ============================================================
+//  27.10.2026 · DOKUMENTE & BEFÄHIGUNGEN — LE PERMIS SE LIT AU LIEU.
+//  Décision du Inhaber : le permis vit désormais dans « Dokumente &
+//  Befähigungen » (`state:verwaltung`, type `typ-fuehrerschein`,
+//  lib/befaehigungen.js). La sperre de remise, la Zuordnung, le QR et
+//  l'écran le lisent là ; l'ancienne fiche (`state:fuhrpark.fuehrerscheine`)
+//  reste le repli de qui n'y est pas encore. Une lecture tombée du lieu
+//  laisse l'ancienne fiche seule : jamais moins que l'état d'avant. En fin de
+//  fichier : ce fichier est cité par numéro de ligne.
+// ============================================================
+async function fuehrerscheineLesen(S) {
+  let V;
+  try { V = await sGet("state:verwaltung", null); } catch { V = null; }
+  return fuehrerscheineSicht((S && S.fuehrerscheine) || {}, V);
+}
+
+/** 27.10.2026 · Dokumente & Befähigungen — le Fuhrpark pose le permis AU LIEU.
+ *  En équipe : par la fonction serveur `befaehigung_fuehrerschein_setzen`
+ *  (droit `sonder.fuehrerschein_pflegen` ; elle ne touche QUE la pièce du
+ *  permis de cet homme). En démo, au poste seul ou sur un autre magasin : la même règle, écrite ici
+ *  (`fuehrerscheinEinsetzen`). Un refus arrête tout : l'ancienne fiche n'est
+ *  pas écrite seule, sinon les deux lieux diraient deux choses. */
+async function fuehrerscheinInsZiel(maId, neu) {
+  const sb = !DEMO && istTeamModus() ? await import("../../supabase.js") : null;
+  if (sb && window.storage === sb.supabaseSpeicher) {   // le vrai serveur ; un autre magasin d'équipe (banc, hôte) suit la règle du lieu ci-dessous
+    const { error } = await sb.supabase.rpc("befaehigung_fuehrerschein_setzen", {
+      p_mitarbeiter_id: maId, p_nummer: neu.nummer, p_klasse: neu.klasse, p_gueltig_bis: neu.gueltigBis,
+      p_privat_auto: !!neu.privatAuto, p_geprueft_von: neu.geprueftVon || null });
+    if (error) throw new Error("Führerschein nicht gespeichert (Dokumente & Befähigungen): " + (error.message || error));
+  } else {
+    const V = await sGet("state:verwaltung", null); h3RegisterGeprueft();   // H3 · tour 4 : un registre tombé ne se réécrit pas avec la seule pièce du permis
+    const W = fuehrerscheinEinsetzen(V, maId, neu, { heute: neu.geprueftAm, wer: neu.geprueftVon });
+    if (W) await sSet("state:verwaltung", W);
+  }
+  try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+}
+
+// ============================================================
+//  R33 · 27.10.2026 — DIE DEMO-FAHRER HATTEN KEINEN FÜHRERSCHEIN.
+//  Browser-Probe : « FÜHRERSCHEIN-DATENBANK (0/5) », drei fuhren trotzdem, und
+//  jede Protokoll-Übernahme war in der Demo gesperrt. Koordinator : gültige
+//  Führerscheine, realistische Klassen und Ablaufdaten, einer bald ablaufend
+//  (Fabian Nack, 40 Tage : « läuft … ab », orange, fahrbereit). Nur Demo-Daten,
+//  erfundene Nummern. Am Dateiende : die Datei wird nach Zeilen zitiert.
+// ============================================================
+function demoFuehrerscheine(jetzt = new Date()) {
+  const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
+  const fs = (nummer, klasse, gueltigTage, geprueftVorTagen) => ({ nummer, klasse, gueltigBis: inTagen(gueltigTage),
+    geprueftAm: inTagen(-geprueftVorTagen), geprueftVon: "Fuhrpark (Demo)", privatAuto: false });
+  return {
+    "dorian-hellmann": fs("DEMO-B0714-DH", "B", 1580, 120),
+    "fabian-nack": fs("DEMO-B0922-FN", "B", 40, 30),
+    "timon-neuber": fs("DEMO-C1E0311-TN", "C1E", 910, 60),    // fährt den Crafter
+    "milan-alder": fs("DEMO-BE0517-MA", "BE", 1490, 180),
+    "bertil-bornemann": { ...fs("DEMO-B1103-BB", "B", 2400, 200), privatAuto: true },
+  };
+}
+
+// ------------------------------------------------------------
+// T02 · posé EN FIN DE FICHIER : le drehbuch du Gate Sweep cite ce fichier par
+// numéro de ligne ; rien n'est inséré au-dessus d'une ligne citée.
+const schadenKv = {
+  // ============================================================
+  //  T02 (12.11.2026) — Schaden / Unfall sur TOUT véhicule que le MA a utilisé
+  //  (schadenMelden.js). Même cycle que la panne : `typ: "panne"`, la nature
+  //  dans `schadenArt`, le moment déclaré dans `zeitpunkt` (passé, 7 jours au
+  //  plus sans motif). Équipe : la porte serveur rejuge (fuhrpark_schaden_melden).
+  // ============================================================
+  async schadenMelden({ fahrzeugId, maId, maName, art, beschreibung, zeitpunkt = null, ort = null, spaetGrund = null,
+    fotoId = null, clientRequestId = null }) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
+    if (!fz) throw new Error("Fahrzeug wählen");
+    const fg = await sGet("state:fahrgemeinschaften", null);
+    const genutzt = genutzteFahrzeuge({ fp: S, fahrgemeinschaften: (fg && fg.fahrgemeinschaften) || [], ma: { id: maId, name: maName } });
+    const jetzt = new Date();
+    const f = schadenFehler({ art, beschreibung, zeitpunkt, spaetGrund, fahrzeugId, genutzt, jetzt });
+    if (f) throw new Error(f);
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf && S.ereignisse.find((x) => x && x.clientRequestId === ruf);
+    if (gleicherRuf) return gleicherRuf;
+    const zp = zeitpunkt ? new Date(zeitpunkt).toISOString() : jetzt.toISOString();
+    const datum = berlinTag(new Date(zp));
+    await monatsWache(datum, "Schaden melden");
+    const neu = { id: uid(), fahrzeugId, typ: "panne", schadenArt: art, datum, zeitpunkt: zp,
+      beschreibung: clean(beschreibung), kosten: null, fotoId: fotoId || null, ort: clean(ort) || null,
+      spaetGrund: clean(spaetGrund) || null, panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
+      clientRequestId: ruf, createdAt: jetzt.toISOString() };
+    const tuer = !DEMO && istTeamModus() ? await schadenTuerSenden({ ereignis: neu }) : null;
+    const geschrieben = tuer && tuer.gesendet && tuer.ereignis ? tuer.ereignis : neu;
+    if (!(tuer && tuer.gesendet)) await sSet(FUHRPARK_KEY, { ...S, ereignisse: [...S.ereignisse, neu] });
+    await spure({ aktion: "panne_gemeldet", ref: geschrieben.id, akteur: geschrieben.meldungVon || null,
+      vorher: null, nachher: geschrieben.panneStatus, dateien: geschrieben.fotoId ? [geschrieben.fotoId] : undefined,
+      details: { fahrzeugId, kennzeichen: fz.kennzeichen, datum, zeitpunkt: zp, art, ort: geschrieben.ort,
+        beschreibung: geschrieben.beschreibung, meldungVon: geschrieben.meldungVon, meldungMaId: geschrieben.meldungMaId,
+        spaetGrund: geschrieben.spaetGrund } });
+    await fpMelden({ an: "dispo:fuhrpark", typ: "fz_panne", prioritaet: "hoch",
+      titel: `${SCHADEN_ART_WORT[art]} gemeldet`, text: `${fz.kennzeichen} · ${clean(maName) || "—"} — ${clean(beschreibung).slice(0, 90)}`,
+      id: `fz-panne:${geschrieben.id}`, ziel: { view: "fzereignis" } });
+    return geschrieben;
+  },
+};
+
+// ============================================================
+//  12.11.2026 · PR-verw-c-08 (M2.smart-f1, ordre M2) — LA FICHE VÉHICULE,
+//  CÔTÉ DONNÉES. L'écran envoie `vorher` (REV-FUHRPARK 11) : seuls les champs
+//  touchés s'écrivent. Un appelant SANS `vorher` réécrivait les dix champs :
+//  le TÜV 2028 et le statut « werkstatt » posés par B revenaient à 2026 et
+//  « verfuegbar » quand A n'avait touché qu'à la Notiz.
+//  VERROU OPTIMISTE : chaque fiche porte `fassung` (absente = 0), avancée de 1
+//  à chaque enregistrement de la fiche ; une fiche envoyée sans `vorher` dont
+//  la `fassung` n'est plus celle du magasin est refusée.
+//  INTERRUPTEUR `read_from["fuhrpark.fiche_fassung"] = "ein"` ; absent ou
+//  toute autre valeur : AUS, la porte d'hier au bit près.
+//  Fiche : docs/schalter/fuhrpark-fiche-fassung.md.
+// ============================================================
+const FUHRPARK_FASSUNG = "fuhrpark.fiche_fassung";
+const FAHRZEUG_VERALTET = "Das Fahrzeug wurde inzwischen geändert — bitte neu öffnen";
+function fuhrparkFassungAn() {
+  try { const k = verwCKarte(); return !!k && k[FUHRPARK_FASSUNG] === "ein"; } catch { return false; }
+}
+const fahrzeugFassung = (x) => { const v = Number(x && x.fassung); return Number.isFinite(v) && v > 0 ? v : 0; };
+function fahrzeugFassungPruefen(alt, fahrzeug) {
+  if (!fuhrparkFassungAn() || !fahrzeug || fahrzeug.vorher) return;
+  if (fahrzeugFassung(fahrzeug) !== fahrzeugFassung(alt)) throw new Error(FAHRZEUG_VERALTET);
+}
+function fahrzeugFassungWeiter(alt) {
+  return fuhrparkFassungAn() ? { fassung: fahrzeugFassung(alt) + 1 } : {};
 }

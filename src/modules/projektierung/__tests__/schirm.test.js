@@ -4,7 +4,7 @@
 //  ① l'écran se charge et se peint sans plan déposé, avec la liste des plans
 //     que le Wochenplan cite sans Projektierung ;
 //  ② chaque alerte que le calcul peut rendre a sa phrase à l'écran ;
-//  ③ chaque mot de l'écran existe dans les cinq langues.
+//  ③ chaque alerte est une phrase entière, en allemand (l'app ne parle plus que l'allemand).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -12,7 +12,6 @@ import path from "node:path";
 import process from "node:process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import auto from "../../../i18n.auto.js";
 import { emptyBlock } from "../../../lib/woche.js";
 import { HINWEIS_TEXT, hinweisBezug, hinweisText } from "../hinweisText.js";
 
@@ -64,15 +63,12 @@ describe("② chaque alerte a sa phrase", () => {
   });
 });
 
-describe("③ cinq langues", () => {
-  it("chaque phrase d'alerte et chaque mot passé à tt() par variable", () => {
-    const jsx = fs.readFileSync(path.join(ORDNER, "components", "ProjektierungBereich.jsx"), "utf8");
-    const worte = new Set(Object.values(HINWEIS_TEXT));
-    for (const m of jsx.matchAll(/\["[a-zA-Z]+", "([^"]+)"\]/g)) worte.add(m[1]);
-    for (const m of jsx.matchAll(/\]: "([^"]+)"/g)) if (!m[1].startsWith("kf-")) worte.add(m[1]);
-    for (const m of jsx.matchAll(/(?:titel|sub)="([^"]+)"/g)) worte.add(m[1]);
-    for (const sprache of ["fr", "en", "tr", "pl", "ro"]) {
-      expect([...worte].filter((w) => !auto[sprache][w]), sprache).toEqual([]);
+describe("③ des phrases entières, en allemand", () => {
+  it("chaque phrase d'alerte est une phrase, pas un code", () => {
+    for (const [code, satz] of Object.entries(HINWEIS_TEXT)) {
+      expect(typeof satz, code).toBe("string");
+      expect(satz.length, code).toBeGreaterThan(12);
+      expect(satz, code).not.toMatch(/^[a-z0-9_]+$/);
     }
   });
 });

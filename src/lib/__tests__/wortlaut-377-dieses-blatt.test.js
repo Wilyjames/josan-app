@@ -1,5 +1,5 @@
 // ============================================================
-//  07.10.2026 · Wortlaut 377, la seconde fois. Wilfrid : « le lecteur import
+//  07.10.2026 · Wortlaut 377, la seconde fois. Proprietaire : « le lecteur import
 //  n était pas adapter pour ce fichier excel … il faudra soit trouver une
 //  autre solution soit adapter l import uniquement a ce fichier excel », puis
 //  « il ya certain detail du baustelle qui entre pluot dans schichtdetail ».
@@ -68,16 +68,16 @@ describe("① le poste ouvert : une fonction seule sur sa ligne est un poste à 
 });
 
 describe("② un rôle entre parenthèses ne fait pas disparaître la personne", () => {
-  // 05.10!A52 : « SA ( KOORDINATOR ) » Antoine Kamdem, Lohr am Main.
+  // 05.10!A52 : « SA ( KOORDINATOR ) » Mitarbeiter X, Lohr am Main.
   const w = lesen(({ titel, zeile }) => {
     titel(0, 51, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419");
-    zeile(0, 52, "SA ( KOORDINATOR )", "Antoine Kamdem", "Antoine Kamdem");
+    zeile(0, 52, "SA ( KOORDINATOR )", "Mitarbeiter X", "Mitarbeiter X");
     zeile(0, 53, "SA", "Reza, Ansari", "Reza, Ansari");
   });
   const b = kasten(w, "Lohr Am Main");
-  it("Antoine Kamdem est SA, et le rôle reste écrit dans le détail de la Schicht", () => {
-    expect(leute(b, 0)[0]).toMatchObject({ funktion: "SA", gemeldet: "Antoine Kamdem", abgerechnet: "Antoine Kamdem" });
-    expect(JSON.stringify(b.days[0].z.bemerkungen)).toContain("KOORDINATOR: Antoine Kamdem");
+  it("Mitarbeiter X est SA, et le rôle reste écrit dans le détail de la Schicht", () => {
+    expect(leute(b, 0)[0]).toMatchObject({ funktion: "SA", gemeldet: "Mitarbeiter X", abgerechnet: "Mitarbeiter X" });
+    expect(JSON.stringify(b.days[0].z.bemerkungen)).toContain("KOORDINATOR: Mitarbeiter X");
   });
 });
 

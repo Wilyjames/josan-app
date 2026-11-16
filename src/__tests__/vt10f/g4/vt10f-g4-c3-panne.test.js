@@ -45,7 +45,7 @@ beforeAll(async () => {
     kennzeichen: "VT10F-G4-C3-02", typ: "auto", verbrauch: 7.1, tuevBis: "2027-06-30", status: "verfuegbar",
   }));
   await alsAkteur(AKT_FUHRPARK, () => fuhrparkRepository.zuordnen({
-    fahrzeugId: FZ.id, mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FUHRPARK.name,
+    fahrzeugId: FZ.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FUHRPARK.name,
   }));
 }, 120000);
 
@@ -98,7 +98,7 @@ describe("② C3 · Kfz-Kosten — la facture référence l'Ereignis qui l'a cau
 describe("③ C3 · FG neu / Fuel neu — la suite roule sur le véhicule de secours", () => {
   it("une nouvelle Fahrgemeinschaft s'ouvre sur FZ2, une nouvelle Anfrage Fuel aussi", async () => {
     await alsAkteur(AKT_FUHRPARK, () => fuhrparkRepository.zuordnen({
-      fahrzeugId: FZ2.id, mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FUHRPARK.name,
+      fahrzeugId: FZ2.id, grund: "VT10F: zweites Fahrzeug der Bank (R33, Entscheid 27.10)", mitarbeiterId: t02().id, mitarbeiterName: t02().name, akteur: AKT_FUHRPARK.name,
     }));
     const f = await alsAkteur(AKT_EINSATZ, () => fahrgemeinschaftRepository.anlegen({
       datum: "2026-09-27", baustelle: BAUSTELLE, abfahrtOrt: "VT10F-G4-C3 Betrieb",

@@ -1,19 +1,19 @@
 // ============================================================
 //  CLAUSE 419 ⑤ (07.10.2026) . LA LIGNE DU MITARBEITER, SUR SON PROFIL.
 //  « chaque mitarbeiter doit avoir une estimation de sa consommation de la
-//  semaine » (Wilfrid, CEO, clause 416). Sa semaine en cours : l estimation,
+//  semaine » (Proprietaire, CEO, clause 416). Sa semaine en cours : l estimation,
 //  ce qui a ete decaisse pour ses Schichten, le reste, et le hors planning.
 //  Meme lecture que le Leitstand (`useVerbrauchsWochen`), jamais une seconde.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
 import { useVerbrauchsWochen, useKraftstoff } from "../hooks.js";
-import { wochenTage, zeileDesMitarbeiters } from "../verbrauchSchaetzung.js";
-import { Quelle, Schaetzung, Rest } from "./VerbrauchWoche.jsx";
+import { wochenTage, zeileDesMitarbeiters } from "../verbrauchSchaetzung.js"; import { heuteZuerst } from "../meineWocheReihenfolge.js";   // AUD-D11-410 (05.11.2026)
+import { Quelle, Schaetzung, Rest, RestSchaetzung } from "./VerbrauchWoche.jsx"; import { MeineKraftstoffWochen } from "./KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 
 // ------------------------------------------------------------
 //  BUGS-947 S149-6 — L ORDRE DE LA RECHERCHE. La boucle lisait les semaines
@@ -38,7 +38,10 @@ function nachKw(tags) {
     .map((x) => x.t);
 }
 
-export default function VerbrauchMeineWoche({ me, name, sd = null }) {
+//  B3 (08.11.2026) : la LECTURE de « Meine Woche » descend dans ce hook, partagé par
+//  ce composant ET par TankMa (maquette v22) — une seule lecture, un seul calcul.
+// eslint-disable-next-line react-refresh/only-export-components -- hook partagé (B3) ; les bancs S149 lisent ce fichier tel quel
+export function useMeineWoche({ me, name, sd = null }) {
   const maId = (me && me.id) || "";
   // BUGS-947 S149-5 / S149-8 : la clef ne portait pas de date. Un onglet
   // laisse ouvert par-dessus un changement de semaine gardait la semaine
@@ -50,7 +53,7 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
     queryKey: ["kraftstoff", "meine-woche", heute],
     queryFn: async () => {
       const tags = nachKw((await planungRepository.listWeeks()) || []);
-      for (const tag of tags) {
+      for (const tag of heuteZuerst(tags, heute)) {   // AUD-D11-410 (05.11.2026) : la semaine d'aujourd'hui d'abord (meineWocheReihenfolge.js)
         // BUGS-947 S149-6 (second volet) : une seule semaine illisible
         // (droit, reseau, sidecar casse) rejetait TOUTE la requete, et
         // l ecran disait « Keine Woche im Plan. » — un mensonge. Une
@@ -71,12 +74,17 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
   const preisEurL = +((sd && sd.preis) || 0) || null;
   const { wochen, laedt, fehler } = useVerbrauchsWochen({ weeks: liste, mitarbeiter, preisEurL,
     anfragen: kraftstoff.laedt ? null : kraftstoff.anfragen, enabled: !!weeksQ.data && !kraftstoff.laedt });
-  if (weeksQ.isLoading) return null;
   const w = wochen && wochen[0];
   const z = w ? zeileDesMitarbeiters(w, { maId, name }) : null;
-  return (
+  return { weeksQ, wochen, laedt, fehler, w, z };
+}
+
+export default function VerbrauchMeineWoche({ me, name, sd = null }) {
+  const { weeksQ, laedt, fehler, w, z } = useMeineWoche({ me, name, sd });
+  if (weeksQ.isLoading) return null;
+  return (<>
     <section className="sec kfv kfv-mein" data-anker="kraftstoff.meine-woche">
-      <div className="sec-h"><span className="sec-n">⛽</span>
+      <div className="sec-h"><span className="sec-n">{secIkone("⛽")}</span>
         <span className="sec-t">{tt("MEINE WOCHE — KRAFTSTOFF")}</span></div>
       <div className="sec-b">
         {/* BUGS-947 S149-7 : `weeksQ.isError` n etait jamais regarde, et
@@ -90,15 +98,16 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
         {!weeksQ.isError && !fehler && weeksQ.data && laedt && <div className="kfv-leer">{tt("Wird geladen …")}</div>}
         {w && !z && <div className="kfv-leer">{tt("Diese Woche keine Fahrt mit Auto im Plan.")}</div>}
         {z && (
-          <div className="kfv-mein-zahlen">
+          <div data-anker="kfv-mein-zahlen" className="kfv-mein-zahlen">
             <div className="kfv-mein-z"><span>{tt("Schätzung")}</span><Schaetzung s={z.schaetzung} /><Quelle v={z.verbrauch} /></div>
             <div className="kfv-mein-z"><span>{tt("Ausgezahlt (Schicht)")}</span><b className="tnum">{euro(z.ausgezahlt)}</b></div>
             <div className="kfv-mein-z"><span>{tt("Ausgezahlt (ohne Auto)")}</span><b className="tnum">{euro(z.ohneAuto || 0)}</b></div>
+            <div className="kfv-mein-z"><span>{tt("Schätzung − Ausgezahlt")}</span><RestSchaetzung z={z} /></div>
             <div className="kfv-mein-z"><span>{tt("Rest")}</span><Rest z={z} /></div>
             <div className="kfv-mein-z"><span>{tt("Außerhalb des Plans")}</span><b className="tnum">{euro(z.ausserhalb.summe)}</b></div>
           </div>
         )}
       </div>
-    </section>
-  );
+    </section>{/* M2.reste-non-fait : Wortlaut 523 ① — SES semaines archivées, AUS kraftstoff:wochen_archiv */}<MeineKraftstoffWochen me={me} name={name} />
+  </>);
 }

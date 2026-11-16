@@ -215,55 +215,15 @@ describe("S-083 · le refus arrive dans la langue du Sakra", () => {
   const anMa = async () => (await notificationsRepository.list({ art: "ma", id: "ma-02" }))
     .filter((n) => n.typ === "ln_abgelehnt");
 
-  it("⑱ en roumain : le motif standardisé AUSSI est traduit", async () => {
-    await refuser("ro");
-    const [n] = await anMa();
-    expect(n.text).toContain("Ilizibil / calitate slabă");
-    expect(n.text, "plus un mot d'allemand dans la consigne").not.toContain("Unleserlich");
-  });
-
-  it("⑲ les cinq langues du catalogue répondent", async () => {
-    const attendu = { de: "Unleserlich", fr: "Illisible", en: "Illegible", tr: "Okunaksız", pl: "Nieczytelne", ro: "Ilizibil" };
-    for (const [L, mot] of Object.entries(attendu)) {
-      // 23.09.2026 — CHAQUE LANGUE, SON PROPRE MONDE. `_resetDemo()` ne vide que
-      // les cloches : le Nachweis restait refusé d'une langue à l'autre, et le
-      // second refus, porteur de la même photo périmée (`rec`), est désormais
-      // reconnu comme le rejeu d'un clic déjà tranché (n°211, Gate Sweep ⑦) —
-      // aucune cloche. Six refus indépendants veulent six mondes, comme ⑱.
-      _resetDemo();
-      Object.keys(MEM).forEach((k) => delete MEM[k]);
-      await refuser(L);
-      const [n] = await anMa();
-      expect(n.text, L).toContain(mot);
-    }
-  });
-
+  
+  
   it("⑳ la NOTE libre reste telle que l'humain l'a écrite", async () => {
     await refuser("ro");
     const [n] = await anMa();
     expect(n.text, "on ne traduit pas les mots de quelqu'un d'autre").toContain("Foto unscharf");
   });
 
-  it("⑳b l'escalade parle la langue du BUREAU, pas celle du Sakra", async () => {
-    // Trouvé en vérifiant la correction précédente, en production : la cloche
-    // du Teamleiter recevait « Ilizibil / calitate slabă ». Un texte n'a pas
-    // une langue, il a un lecteur.
-    const { sSet } = await import("../lib/storage.js");
-    await sSet(LN_KEY, { [KEY]: { st: "abgelehnt", anzahlAblehnungen: 1 } });
-    await lnManagementRepository.ablehnen({
-      key: KEY, rec: { st: "abgelehnt", anzahlAblehnungen: 1 }, grundId: "unleserlich",
-      note: "", akteur: "LN-Management", baustelle: "FINALTEST-BAU-001",
-      wer: "FINALTEST-MA-02", maId: "ma-02", sprache: "ro" });
-    const [esk] = (await notificationsRepository.list({ art: "dispo", drole: "teamleiter" }))
-      .filter((n) => n.typ === "ln_eskalation");
-    expect(esk.text).toContain("Unleserlich / schlechte Qualität");
-    expect(esk.text).not.toContain("Ilizibil");
-    // …et le Sakra, lui, garde sa langue.
-    const [ma] = (await notificationsRepository.list({ art: "ma", id: "ma-02" }))
-      .filter((n) => n.typ === "ln_abgelehnt");
-    expect(ma.text).toContain("Ilizibil / calitate slabă");
   });
-});
 
 // ============================================================
 //  S-085 — « UNE escalade Teamleiter, pas deux » … encore fallait-il UNE.

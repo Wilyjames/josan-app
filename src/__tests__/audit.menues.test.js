@@ -97,12 +97,12 @@ describe("(c) chaque profil ouvre l'app sur un écran qu'il a le droit de voir",
 describe("(d) les cloisonnements décidés tiennent", () => {
   it("Diagnose (System-Health) reste EXCLUSIF à l'Administrator", () => {
     const mitDiagnose = PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("diagnose"));
-    expect(mitDiagnose).toEqual(["master"]);
+    expect(mitDiagnose).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
 
   it("les données médicales restent chez Verwaltung (+ Administrator/GF)", () => {
     const mit = PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("medizinisch"));
-    expect(mit.sort()).toEqual(["chefin", "master", "verwaltung"]);
+    expect(mit.sort()).toEqual(["chefin", "master", "qm", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 (Werte maskiert)
   });
 
   it("le Kraftstoff-Manager voit le Fuhrpark (Wortlaut : accès complet en lecture)", () => {
@@ -120,7 +120,7 @@ describe("(d) les cloisonnements décidés tiennent", () => {
 
   // DÉCISION DU 11.08 — la Lohnbuchhaltung rejoint la liste.
   //
-  // Wilfrid : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
+  // Proprietaire : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
   // manager ». Le titre du test disait « ceux qui planifient ou surveillent » ;
   // la Lohnbuchhaltung ne fait ni l'un ni l'autre — elle PAIE, et le constat
   // de Durchführung commande la paie. C'est une quatrième raison d'être là,

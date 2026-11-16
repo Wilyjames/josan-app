@@ -30,11 +30,11 @@
 //  BARÈMES par la même porte : ce que l'écran cachait, le réseau le donnait
 //  (rubrique A1 du dossier R6 ; étalon fondateur n°155 — la porte du réseau
 //  est la vraie). Ce banc a tenu cet écart debout, en `it.fails`, pendant que
-//  la question partait à Wilfrid : elle porte sur QUI voit un taux horaire
+//  la question partait à Proprietaire : elle porte sur QUI voit un taux horaire
 //  nominatif, donc sur de l'argent, donc elle ne se tranche pas seule.
 //
 // ============================================================
-//  03.09.2026 — WILFRID A TRANCHÉ (Q15), ET LES TROIS PREUVES SE RETOURNENT.
+//  03.09.2026 — PROPRIETAIRE A TRANCHÉ (Q15), ET LES TROIS PREUVES SE RETOURNENT.
 //
 //  Décision, telle qu'elle est écrite dans
 //  `docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-31-2026-09-03.md` et appliquée par
@@ -118,7 +118,7 @@ const SERRURE_1308 = lies("../../supabase/migrations/20260813120000_app_state_lo
 // 03.09 (Q15) : l'étage NEUF — la permission qui gouverne les TAUX horaires.
 const Q15_DATEI = "20260903091000_q15_lohnsatz_select.sql";
 const Q15 = lies("../../supabase/migrations/" + Q15_DATEI);
-// 01.10.2026 · QM1 — le quinzieme profil lit la paie sur ordre de Wilfrid
+// 01.10.2026 · QM1 — le quinzieme profil lit la paie sur ordre de Proprietaire
 // (« nn il doit lire ca..pour pouvoir signaler quand linfo est manquante »).
 // Les permissions se donnent en DEUX fichiers maintenant, Q15 pour les trois
 // roles d hier et celui-ci pour le Qualitaetsmanagement : le banc lit donc la
@@ -189,7 +189,8 @@ describe("ROLLEN · garde-fou du banc — on mesure bien les vraies sources", ()
 
   it("SAIN — l'écran tient l'Einsatzleitung hors des TAUX : aucune vue de barème, seulement le suivi", () => {
     const allow = DISPO_ALLOW.einsatzleiter;
-    expect(allow).toContain("lohnauto");            // le suivi, décidé au Bloc 15
+    // G40 (Proprietaire 09.11, remplace Q23) : « l'Einsatzleitung ne voit EN AUCUN CAS les salaires » — plus même le suivi.
+    expect(allow).not.toContain("lohnauto");
     expect(allow).not.toContain("loehne");          // les Stundenlöhne
     expect(allow).not.toContain("lohn");
     expect(allow).not.toContain("lohnmonat");
@@ -206,7 +207,7 @@ describe("ROLLEN · garde-fou du banc — on mesure bien les vraies sources", ()
     expect(mitRecht(Q15, "lohnsatz.write")).toEqual([]);
   });
 
-  // 06.09.2026 — RESSERRÉ (BEFUND LNS-005 · décision 31 de Wilfrid). Ce banc
+  // 06.09.2026 — RESSERRÉ (BEFUND LNS-005 · décision 31 de Proprietaire). Ce banc
   // épinglait TROIS noms et les trois du n°370 seulement. Le régime du
   // Verpflegungsmehraufwand — `{modus, satz, schwelle, gueltigAb}` — est entré
   // derrière la même serrure : il décide si 14,00 € par jour se VERSENT ou
@@ -307,7 +308,8 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
     expect(derniere).toMatch(/app_state_ist_lohn\(p_key\)\s*then\s+public\.authorize\('lohn\.select'\)/);
     expect(derniere).toMatch(/app_state_ist_personal\(p_key\)\s*then\s+public\.authorize\('personal\.select'\)/);
     expect(derniere).toMatch(/app_state_grundschluessel\(p_key\)/);
-    expect(derniere).toMatch(/else\s+true\s+end/);
+    // PERF 03.11 (20261103120000) : la branche générique « else true » devient « else coalesce(ma_lese_urteil, lese_urteil, true) » — même verdict, toujours APRÈS les branches nommées
+    expect(derniere).toMatch(/else\s+(true|coalesce\([\s\S]*?,\s*true\))\s+end/);
     // Elle nomme la clé des taux, et l'envoie sur SA permission.
     expect(korpus).toMatch(/'state:lohnsaetze'/);
     expect(korpus).toMatch(/'state:lohnsaetze'\s*\n?\s*then\s+public\.authorize\('lohnsatz\.select'\)/);
@@ -435,7 +437,7 @@ describe("ROLLEN · 03.09 — l'état mesuré, tel qu'il est", () => {
     // 01.10.2026 : quinze profils depuis le Qualitatsmanagement (Wortlaut 286).
     expect(profils.length).toBe(15);
     // L'écran des taux nominatifs (Stundenlöhne) : trois profils, inchangé.
-    // 01.10.2026, CORRECTION DE WILFRID : « nn il doit lire ca..pour pouvoir
+    // 01.10.2026, CORRECTION DE PROPRIETAIRE : « nn il doit lire ca..pour pouvoir
     // signaler quand linfo est manquante ». Le Qualitatsmanagement LIT le taux
     // et sa date d effet, parce que l exemple 9 du concept lui fait relever
     // « 144 € calcules au lieu de 152 € » quand un taux a change. Il LIT, il
@@ -443,9 +445,9 @@ describe("ROLLEN · 03.09 — l'état mesuré, tel qu'il est", () => {
     // cas suivant le mesure.
     expect(profils.filter((d) => DISPO_ALLOW[d].includes("loehne")).sort())
       .toEqual(["chefin", "lohn", "master", "qm"]);
-    // Le SUIVI (Bloc 15) : quatre profils — l'Einsatzleitung est le quatrième.
+    // Le SUIVI (Bloc 15) : G40 (Proprietaire 09.11) l'a RETIRÉ à l'Einsatzleitung — elle ne voit en aucun cas les salaires.
     expect(profils.filter((d) => DISPO_ALLOW[d].includes("lohnauto")).sort())
-      .toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm"]);
+      .toEqual(["chefin", "lohn", "master", "qm"]);
     // Le réseau connaît maintenant DEUX permissions au lieu d'une : 4 pour le
     // suivi, 3 pour les barèmes. Les deux nombres de l'écran, retrouvés.
     expect([...mitLohnSelect(SERRURE_1308), ...mitLohnSelect(Q23)].length).toBe(4);
@@ -473,7 +475,7 @@ describe("ROLLEN · 03.09 — l'état mesuré, tel qu'il est", () => {
     expect(darfLohnsaetze("einsatzleiter")).toBe(false);
     // Q15/Q16 (03.09) : ce que ce drapeau garde a RÉTRÉCI aux taux. Les deux
     // colonnes € de la ventilation ne sont plus derrière lui — un suivi sans
-    // euros n'est pas un suivi (décision de Wilfrid, Bloc 15).
+    // euros n'est pas un suivi (décision de Proprietaire, Bloc 15).
     expect(BUERO).toMatch(/const betragZeigen\s*=\s*\(betrag,\s*stunden\)\s*=>\s*saetzeLesbar\s*\|\|/);
     // Et le bandeau ne nomme plus `lohn.select` comme le droit qui manque :
     // ce serait faux depuis Q23, qui l'a donné à ce profil-là.

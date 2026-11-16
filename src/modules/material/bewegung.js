@@ -33,7 +33,7 @@
 //  retombe sur la règle du concept (une répétition n'est pas une sortie),
 //  et la règle retenue est NOMMÉE dans le résultat.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { einheitFamilie, stueckGanzFehlerEinheit } from "./materialName.js";
 import { istAtws, boxenZahl } from "../../lib/atws.js";
 // BUGS-947 · S168-6 et S168-7 — l'autorite des JOURS DE BERLIN du depot
 // (`berlinTag`, etalon n°252). `lib/format.js`, deja importe ci-dessus, lit
@@ -342,7 +342,7 @@ export function bewegungLesen(roh) {
     beleg,
     schicht: schichtVon(roh),
     ereignisId: txt(roh.ereignisId) || null,
-    storniert: roh.storniert === true,
+    storniert: roh.storniert === true, stornoVon: txt(roh.stornoVon) || null, vorgang: txt(roh.transferId) ? "transfer:" + txt(roh.transferId) : (txt(roh.stornoVon) ? "storno:" + txt(roh.stornoVon) : null),   // P024-06/07 : la jambe d'un transfert et le retour d'un storno se nomment
     notiz: txt(roh.notiz) || null,
   };
 }
@@ -406,7 +406,7 @@ export function ereignisSchluessel(b) {
   // faits opposes ne sont pas le meme evenement : le drapeau les separe.
   return ["f", b.typ, b.schluessel, b.einheitNr == null ? "" : b.einheitNr,
     schichtSchluessel(b.schicht) || "", b.menge == null ? "" : b.menge,
-    norm(b.einheit), norm(b.akteur), b.storniert ? "s" : ""].join("|");
+    norm(b.einheit), norm(b.akteur), b.storniert ? "s" : "", b.vorgang || ""].join("|");   // P024-06 : un retour et la jambe d'un transfert ne sont pas deux scans du même geste
 }
 
 /**
@@ -522,7 +522,7 @@ export function planBedarf(positionen, { regelJeArtikel = null } = {}) {
     }
     const g = gruppen.get(k);
     g.zeilen += 1;
-    //  16.10.2026, ordre de Wilfrid — « le einsatzleiter doit pouvoir dire que
+    //  16.10.2026, ordre de Proprietaire — « le einsatzleiter doit pouvoir dire que
     //  c'est le meme materiel qui laufen sur le reste du chantier ou pas » :
     //  la ligne du Kasten porte sa regle. « taeglich » domine : il suffit
     //  qu'une ligne du groupe le dise pour que la semaine se COMPTE par jour.
@@ -642,7 +642,7 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
   // le défaut (durable), et la ligne le DIT (`verbrauchsart: null`).
   const fiche = new Map((Array.isArray(inventar) ? inventar : [])
     .filter((a) => a && a.id != null).map((a) => [String(a.id), a]));
-  const { bewegungen: eindeutig, zusammengefasst } = bewegungenEntdoppeln(bewegungen);
+  const { bewegungen: eindeutig, zusammengefasst } = bewegungenEntdoppeln(bewegungen); const annulliert = new Set((Array.isArray(bewegungen) ? bewegungen : []).filter((b) => b && b.storniert && b.id).map((b) => b.id));   // P024-07 : lu sur la liste ENTIÈRE — une sortie annulée fusionnée garde son retour de compensation hors du compte
 
   const zeilen = new Map();
   const nimm = (schluessel, artikelId, name) => {
@@ -675,7 +675,7 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
     if (b.einheit) z.einheiten.add(b.einheit);
     z.ereignisse += 1;
     z.scans += b.scans || 1;
-    if (b.storniert) {
+    if (b.storniert || (b.stornoVon && annulliert.has(b.stornoVon))) {   // P024-07 : la sortie annulée ET son retour de compensation ne comptent pas
       z.herkunft.push({ feld: b.zustand, quelle: "storno", wer: b.akteur, wann: b.zeit,
         text: "storniert — der Vorgang bleibt sichtbar, er zählt nicht" });
       continue;
@@ -749,7 +749,7 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
       // (une livraison directe du fournisseur sur le chantier) rendait
       // `offen: -5`. Une quantite encore dehors n'est jamais negative : la
       // base est le plus grand des deux faits, et le reste est borne a zero.
-      offen: draussen
+      offen: (draussen && einheiten.length <= 1)   // BUGS-947 · S169-6, seconde moitié (11.11, fin du fichier) : deux unités ne font pas un nombre
         ? Math.max(0, R3(Math.max(z.ist.ausgegeben, z.ist.angekommen)
           - (regel.soldiert ? z.ist.benutzt : 0) - z.ist.zurueck - z.ist.verloren))
         : null,
@@ -896,7 +896,7 @@ export function verbrauchAlsGemeldet(bilanz, { zuordnung = null } = {}) {
       ? norm(zuordnung[z.schluessel] ?? zuordnung[z.artikelId] ?? zuordnung[z.name])
       : "";
     if (!artikel) { ohneZuordnung.push({ schluessel: z.schluessel, name: z.name }); continue; }
-    const feld = norm(z.einheit) === "m" ? "meter" : "menge";
+    const feld = einheitFamilie(z.einheit) === "meter" ? "meter" : "menge"; /* R35 27.10 : « Meter », « lfm »… sont des metres (einheitFamilie), pas seulement « m » */
     const alt = jeArtikel.get(artikel);
     if (!alt) { jeArtikel.set(artikel, { artikel, [feld]: z.bestaetigterVerbrauch }); continue; }
     // Les METRES et les PIECES ne s'additionnent pas entre eux : chacun garde
@@ -969,12 +969,14 @@ export const VERBRAUCH_OHNE_RECHT =
 export const VERBRAUCH_UNBEKANNT =
   "Diesen Verbrauch gibt es nicht — er wurde bereits entfernt oder nie erfasst";
 
-export function verbrauchFehler({ artikelId, name, menge, schicht, akteur } = {},
+export function verbrauchFehler({ artikelId, name, menge, schicht, akteur, einheit = null } = {},
   { ausgegeben = null } = {}) {
   if (!txt(artikelId) && !txt(name)) return VERBRAUCH_OHNE_ARTIKEL;
   const m = mengeZahl(menge);
   if (m == null) return VERBRAUCH_OHNE_MENGE;
   if (m < 0) return VERBRAUCH_MENGE_NEGATIV;
+  // §17.28 — LA CINQUIÈME PORTE DE P004-01. Les quatre du magasin la tiennent depuis le §17.22 ; un Verbrauch de 0,5 Stück en sortait libre. Jugé sur l'unité de LA LIGNE (`einheit`), pas sur celle de la fiche : la maison dit elle-même qu'elles diffèrent. Sans unité écrite, le catalogue dit « Stück ».
+  const ganz = stueckGanzFehlerEinheit(einheit, m); if (ganz) return ganz;
   if (!schichtSchluessel(schicht)) return VERBRAUCH_OHNE_SCHICHT;
   if (!txt(akteur)) return VERBRAUCH_OHNE_AKTEUR;
   // Le plafond ne s'applique QUE si l'appelant a mesuré ce qui est sorti.
@@ -989,3 +991,46 @@ export function verbrauchFehler({ artikelId, name, menge, schicht, akteur } = {}
 export function stornoGrundFehler({ grund } = {}) {
   return txt(grund) ? null : STORNO_OHNE_GRUND;
 }
+
+// ============================================================
+//  11.11.2026 · BUGS-947 · S169-6, LA SECONDE MOITIÉ (revue du module,
+//  M1.c-material) — LA NOTE DU `offen` DE `schichtBilanz`.
+//
+//  Elle vit EN FIN DE FICHIER, et c'est voulu : le banc du Gate Sweep cite
+//  `src/modules/material/bewegung.js:962` pour le motif de
+//  `STORNO_OHNE_GRUND` et ne le cherche qu'à ±3 lignes de là
+//  (`src/__tests__/lauf4/kontrollen.test.js`, ⑦). Treize lignes de
+//  commentaire posées plus haut déplaçaient la citation et rendaient ce banc
+//  rouge pour une explication. L'idiome de la maison est celui de
+//  `repository.js:804` : une marque courte au code, la note à la fin.
+//
+//  CE QUI A ÉTÉ MESURÉ. S169-6 a tranché « des unités mélangées ne font pas
+//  un nombre » et a rendu `bestaetigterVerbrauch` à `null` dès que la ligne
+//  porte deux unités, en laissant les sommes brutes (`benutzt`) lisibles
+//  pour qui enquête, sans les PRÉSENTER comme un fait. `offen` se calcule
+//  sur CES MÊMES sommes et n'avait jamais reçu la garde : 5 m sortis et
+//  2 Stück rendus donnaient `offen: 3`.
+//
+//  POURQUOI C'EST UNE FAUTE ET PAS UNE SOMME RANGÉE DANS UN COIN. `offen`
+//  est le nombre que `MaterialLageVerbrauch` IMPRIME comme « noch draußen »
+//  (l. 315 et 352), sans unité puisque `z.einheit` vaut alors `null`, suivi
+//  de la phrase de la règle de Verbrauch comme s'il était mesuré — et
+//  imprimé juste à côté de la phrase que le même écran écrit sur la même
+//  ligne : « Mehrere Einheiten — keine Summe möglich ». L'écran disait
+//  qu'aucune somme n'est possible, puis affichait la somme. `repository.js:118`
+//  désigne par ailleurs ce champ comme l'endroit « où le solde par Schicht se
+//  lit exact ». Un Materialwirt courait après « 3 » de quelque chose.
+//
+//  ATTEIGNABLE PAR UNE PORTE, pas seulement par le plan : `verbrauchBuchen`
+//  accepte une `einheit` de l'appelant (`repository.js:390`), donc un
+//  Verbrauch peut porter « Stück » pour un article dont la fiche dit « m » ;
+//  et le conflit naît aussi du PLAN contre le geste (ordre de Proprietaire du
+//  16.10 : « 60 Meter au plan s'abgleicht avec 60 + Meter »).
+//
+//  LA GARDE. `offen` vaut `null` quand la ligne porte deux unités. Les cinq
+//  nombres bruts ne bougent pas : l'enquête garde sa matière.
+//  `einheitKonflikt` reste posé sur la ligne, et l'écran nomme les deux
+//  unités au lieu de dire « nicht gemessen », qui serait faux — c'est
+//  mesuré, mais pas en une seule unité.
+//  Banc : `offen-mit-zwei-einheiten-ist-keine-zahl.test.js` (8 cas).
+// ============================================================

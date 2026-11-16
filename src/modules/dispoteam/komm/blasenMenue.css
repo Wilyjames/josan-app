@@ -1,0 +1,17 @@
+/* 08.11 KOMM-DESIGN-9 · MJ-B5a/b (BlasenMenue.jsx) — jetons seulement. */
+/* MJ-B5b : replacé dans le fil quand il en sortirait (au-dessus de la bulle près du bas) ; borné à .msgs (place et hauteur posées par le composant). */
+#komm-maquette.teamapp .km-menu.km-menu-hoch{top:var(--menue-oben);bottom:auto}
+#komm-maquette.teamapp .km-menu{box-sizing:border-box;max-height:var(--menue-platz,none);overflow-y:auto;overscroll-behavior:contain}
+/* MJ-B5a : sans survol (toucher), ⌄ reste visible — la feuille le cache sous 720 px — et sa cible fait 44 (--tap) par un
+   ::after qui déborde sans pousser la bulle. L'#id passe devant la règle renforcée de team.js. */
+@media (hover:none){
+  #komm-maquette.teamapp .m .chev{display:grid}
+  #komm-maquette.teamapp .m .chev::after{content:"";position:absolute;top:50%;left:50%;width:var(--tap);height:var(--tap);transform:translate(-50%,-50%)}
+}
+/* Réserve dt 13:47Z (paysage 844×390) : au toucher, les boutons du menu font 44 — réactions rapides 44 × 44 (la rangée passe à la
+   ligne si la place manque), lignes Anheften / Markieren à 44 de haut. */
+@media (hover:none),(pointer:coarse){
+  #komm-maquette.teamapp .km-menu .rx{flex-wrap:wrap}
+  #komm-maquette.teamapp .km-menu .rx button{width:var(--tap);height:var(--tap)}
+  #komm-maquette.teamapp .km-menu>button{height:auto;min-height:var(--tap)}
+}

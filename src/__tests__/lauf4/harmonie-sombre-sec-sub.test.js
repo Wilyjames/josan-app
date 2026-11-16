@@ -1,7 +1,7 @@
 // ============================================================
 //  LAUF 4 · PHASE D · LE SOMBRE — GROUPE 1 : `.sec-sub`.
 //
-//  Wilfrid, 12.10 : « le dark mode doit etre corriger et optimiser pour tt
+//  Proprietaire, 12.10 : « le dark mode doit etre corriger et optimiser pour tt
 //  lapplication ». M3 mesure, je corrige.
 //
 //  LE DÉFAUT (M3, 84 occurrences) : le sous-titre de section rendait un
@@ -68,7 +68,7 @@ describe("M3 · 84× — `.sec-sub` rendait 2,72 de contraste en sombre", () => 
         ctx: { thema: "hell", breite }, ref: AVANT,
       });
       expect(l.vorher.wert, `clair à ${breite}px`).toBe("#5F656F");
-      expect(l.nachher.wert, `clair à ${breite}px`).toBe("#5F656F");
+      expect(l.nachher.wert, `clair à ${breite}px`).toBe("#5F6672"); // palette canvas v32 validée par Proprietaire le 05.11.2026
       expect(l.geaendert).toBe(false);
     }
   });

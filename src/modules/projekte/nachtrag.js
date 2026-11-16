@@ -19,10 +19,10 @@ import { clean, euro } from "../../lib/format.js";
 // déjà par Intl (jamais un décalage écrit à la main — l'heure d'été se
 // déplace) ; ce fichier le recalculait en UTC et se trompait de jour entre
 // 00:00 et 02:00 à Berlin.
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js"; import { schalterAn as karteSchalterAn } from "../../lib/schalterKarte.js";   // PN-10 : lecteur PUR de la carte (aucun magasin importé)
 
-const R2 = (x) => Math.round((+x || 0) * 100) / 100;
-const norm = (s) => clean(s).toLowerCase();
+const R2 = (x) => Math.round((+x || 0) * 100) / 100; const de = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : l'app parle allemand — « 335,6 h », pas « 335.6 h »
+const norm = (s) => clean(s).toLowerCase(); const deTag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; };   // audit 11.11 : « bis 26.11.2026 », pas l'ISO du magasin
 
 export const NACHTRAG_ARTEN = ["mehrstunden", "mehr_personal", "verlaengerung",
   "kundenaenderung", "sondermaterial", "zusatzfahrzeug", "zusatzunterkunft",
@@ -64,7 +64,7 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
   const pS = +plan.stunden || 0, iS = +ist.stunden || 0;
   if (pS > 0 && iS > pS * (1 + R.stundenToleranz)) {
     const mehr = R2(iS - pS);
-    F("mehrstunden", `${iS} h geleistet, ${pS} h vereinbart`, `${mehr} h`,
+    F("mehrstunden", `${de(iS)} h geleistet, ${de(pS)} h vereinbart`, `${de(mehr)} h`,
       saetze.stundeCt ? mehr * saetze.stundeCt : null, true);
   }
 
@@ -79,7 +79,7 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
   const iB = String(ist.bisDatum || "").slice(0, 10);
   if (pB && iB && iB > pB) {
     const tage = Math.round((new Date(iB + "T12:00:00") - new Date(pB + "T12:00:00")) / 86400000);
-    F("verlaengerung", `bis ${iB} statt ${pB}`, `${tage} Tag(e)`, null, true);
+    F("verlaengerung", `bis ${deTag(iB)} statt ${deTag(pB)}`, `${tage} Tag(e)`, null, true);
   }
 
   // ④ le client a changé quelque chose en cours de route
@@ -137,29 +137,34 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
 // Deux listes de statuts pour le même objet finissent toujours par diverger.
 export const NACHTRAG_STATUS_WORT = {
   erfasst: "Erfasst", pruefung: "In Prüfung", eingereicht: "Eingereicht",
-  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgerechnet: "Abgerechnet",
+  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgerechnet: "Abgerechnet", storniert: "Storniert",
 };
 /** Le chemin autorisé : on ne soumet pas au client ce que personne n'a relu,
  *  et on ne facture pas ce que le client n'a pas accepté. */
 export const NACHTRAG_UEBERGANG = {
-  erfasst: ["pruefung"],
-  pruefung: ["eingereicht", "erfasst"],
+  erfasst: ["pruefung", "storniert"],   // AUD-D14-005 (04.11.2026) : saisi par erreur → storniert, avec son motif ; il ne repart nulle part
+  pruefung: ["eingereicht", "erfasst", "storniert"],
   eingereicht: ["genehmigt", "abgelehnt", "pruefung"],
   genehmigt: ["abgerechnet"],
   abgelehnt: ["pruefung"],   // un refus se retravaille, il ne s'efface pas
-  abgerechnet: [],
-};
+  abgerechnet: [], storniert: [],
+}; export const NACHTRAG_STORNO_SCHALTER = "projekte:nachtrag_storno"; /** PN-10 (QCM A5.b, 41) : read_from[...] = "an" → un Nachtrag GENEHMIGT se storniert aussi (GF seule, motif obligatoire) ; AUS = le chemin d'avant. */ export const nachtragNaechste = (von) => (von === "genehmigt" && karteSchalterAn(NACHTRAG_STORNO_SCHALTER) ? [...(NACHTRAG_UEBERGANG.genehmigt || []), "storniert"] : (NACHTRAG_UEBERGANG[von] || []));
 
 /** null = le pas est permis, sinon le refus. */
-export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
+export function nachtragUebergangFehler(von, nach, { istGf = false, betrag = null, notiz = "" } = {}) {
   const bekannt = Object.keys(NACHTRAG_UEBERGANG);
   if (!bekannt.includes(von)) return "unbekannter Ausgangsstatus";
   if (!bekannt.includes(nach)) return "unbekannter Zielstatus";
   if (von === nach) return null;
-  if (!(NACHTRAG_UEBERGANG[von] || []).includes(nach))
+  if (!nachtragNaechste(von).includes(nach))   // PN-10 : le chemin passe par nachtragNaechste (genehmigt → storniert sous AN)
     return `von „${NACHTRAG_STATUS_WORT[von]}“ direkt nach „${NACHTRAG_STATUS_WORT[nach]}“ ist nicht vorgesehen`;
-  if ((nach === "genehmigt" || nach === "abgelehnt") && !istGf)
+  if ((nach === "genehmigt" || nach === "abgelehnt" || (von === "genehmigt" && nach === "storniert")) && !istGf)   // PN-10 : stornieren, ce qui était accordé, est une décision GF
     return "nur die Geschäftsführung entscheidet über einen Nachtrag";
+  // Audit 10.11.2026 (baustelle-ln M1) : un Nachtrag à 0,00 € ne s'accorde pas tel quel — « Bearbeiten » pour le
+  // chiffrer, ou le motif de la décision (p. ex. « Kunde trägt nur die Menge, Preis folgt »). `betrag` absent
+  // (appel ancien qui ne le transmet pas) : le pas n'est pas jugé ici.
+  if (nach === "genehmigt" && betrag != null && !(+betrag > 0) && !clean(notiz))
+    return "Nachtrag über 0,00 € — erst den Betrag eintragen („Bearbeiten“) oder den Grund der Entscheidung angeben";
   return null;
 }
 
@@ -214,7 +219,7 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
 
   const nachtragGenehmigtCt = (nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0);
   const nachtragOffenCt = (nachtraege || [])
-    .filter((n) => n && n.status !== "abgelehnt" && !nachtragErloesCt(n))
+    .filter((n) => n && n.status !== "abgelehnt" && n.status !== "storniert" && !nachtragErloesCt(n))
     .reduce((s, n) => s + betragCtVon(n), 0);   // n°114(b) : euros OU centimes
 
   // ce qui est ACQUIS, et rien d'autre
@@ -239,8 +244,12 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
     erloesSicherCt, erloesMoeglichCt,
     nachtragGenehmigtCt, nachtragOffenCt,
     margeSicherCt, margeMoeglichCt,
+    // AUD-D14-003 (04.11.2026) : sans AUCUN Erlös acquis, la « Marge gesichert » vaut − Kosten et se
+    // lisait comme un fait. Le drapeau le dit ; l'écran écrit « nicht messbar » (même règle que la
+    // Rentabilität « UNVOLLSTÄNDIG », StatistikBereich). Le nombre reste rendu, pour les bancs et le PDF.
+    erloesFehlt: erloesSicherCt === 0,
     // la phrase qui empêche de confondre les deux
-    text: `${euro(R2(margeSicherCt / 100))} Marge gesichert`
+    text: `${euro(R2(margeSicherCt / 100))} Restbudget`   // PN-09 (QCM A2, 30.10.2026) : « Marge gesichert » → « Restbudget », le calcul ne change pas
       + (erloesMoeglichCt
         ? ` — bis ${euro(R2(margeMoeglichCt / 100))}, wenn ${euro(R2(erloesMoeglichCt / 100))} offene Erlöse kommen`
         : "")
@@ -271,7 +280,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     zaehler[n.status] += 1;
     const erloes = nachtragErloesCt(n);
     if (erloes) genehmigtCt += erloes;
-    else if (n.status !== "abgelehnt") offenCt += betragCtVon(n);
+    else if (n.status !== "abgelehnt" && n.status !== "storniert") offenCt += betragCtVon(n);   // AUD-D14-005 : un storno n'est plus une créance
     // Test final 10.08 · S-099 — LE OUI DU CLIENT NE SE FACTURAIT PAS TOUT SEUL.
     //
     // Ne dormaient officiellement que `erfasst` et `pruefung` — des brouillons.
@@ -283,7 +292,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     //
     // Un `genehmigt` oublié pèse plus lourd qu'un brouillon oublié : il est
     // signalé DEUX FOIS plus tôt, et son texte dit ce qui est en jeu.
-    const seit = String(n.updatedAt || n.createdAt || "").slice(0, 10);
+    const zuletzt = [n.updatedAt, n[n.status + "Ts"], n.geaendertTs].filter(Boolean).map(String).sort().pop() || n.createdAt || n.ts || ""; const seit = /^\d{4}-\d{2}-\d{2}$/.test(zuletzt) ? zuletzt : (zuletzt && berlinTag(zuletzt)) || "";   // audit 11.11 — CES DEUX CHAMPS N'EXISTENT PAS AU MAGASIN : la porte écrit `ts` (saisie), `<status>Ts` (chaque pas) et `geaendertTs` ; `updatedAt`/`createdAt` ne vivaient que dans les fixtures (même leçon que n°114 b). `seit` restait vide : AUCUN Nachtrag réel n'était jamais signalé « liegt seit … », pas même le genehmigt non facturé (S-099). Jour de Berlin.
     const wartend = ["erfasst", "pruefung", "genehmigt"].includes(n.status);
     if (seit && wartend) {
       const tage = Math.round((new Date(h + "T12:00:00") - new Date(seit + "T12:00:00")) / 86400000);
@@ -300,5 +309,80 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     liegenGeblieben: liegenGeblieben.sort((a, b) => b.tage - a.tage),
     text: `${euro(R2(genehmigtCt / 100))} genehmigt`
       + (offenCt ? `, ${euro(R2(offenCt / 100))} noch offen` : "")
-      + (liegenGeblieben.length ? ` — ${liegenGeblieben.length} liegen seit über ${altAbTagen} Tagen` : "") };
+      + (liegenGeblieben.length ? ` — ${liegenGeblieben.length} ${liegenGeblieben.length === 1 ? "liegt" : "liegen"} seit mindestens ${Math.min(...liegenGeblieben.map((x) => x.tage))} Tagen` : "") };   // m1/ba-04 (revue F9) : singulier pour un ; la durée réelle la plus courte (un genehmigt se signale dès la moitié du seuil — « über 14 » était faux)
+}
+
+// ============================================================
+//  11.11.2026 · AUDIT MODUL PROJEKTE — LE FORECAST D'UN PROJET, TEL QUE
+//  L'ÉCRAN LE MONTRE. `forecast` attend la COMMANDE d'origine (`budgetCt`) et
+//  ajoute lui-même les Nachträge accordés (`rahmenCt`, n°114). L'écran lui
+//  passait `budgetStand().gesamt`, qui les contient DÉJÀ : le cadre du jeton
+//  « Budget überschritten » comptait chaque avenant deux fois, et se taisait
+//  quand la barre, juste au-dessus, criait. Ici : `stand.basis` entre, et les
+//  Nachträge du magasin (euros) vont tels quels — `betragCtVon` lit les deux
+//  formes. En fin de fichier : nachtrag.js est cité par numéro de ligne.
+// ============================================================
+export const P15_SCHALTER = "projekte:marge-ohne-erloes";   // read_from[...] = "an" : P-15 actif ; absent = AUS (comportement d'avant)
+export function projektForecast({ projekt = null, stand = null, nachtraege = [], ohneErloesNichtMessbar = false } = {}) {
+  const s = stand || {};
+  // Revue 11.11 (P-15, TRANCHÉ) : aucun écran ne saisit `projekt.erloes` — sans lui, « Marge gesichert » valait
+  // Nachträge accordés − TOUTE la consommation (500 € accordés, 10 000 € consommés → « −9 500 € » en rouge).
+  // Tant que l'Erlös du projet n'est pas saisi, la marge n'est PAS mesurable (`erloesFehlt`) ; rien d'autre ne change.
+  // Livré derrière l'interrupteur `P15_SCHALTER` (règle du 11.11 : ce qui RÉDUIT ce qu'un profil voit part AUS).
+  const ohneErloes = !!ohneErloesNichtMessbar && !(+((projekt && projekt.erloes) || 0) > 0);
+  const f = forecast({
+    budgetCt: Math.round((+s.basis || 0) * 100),
+    istKostenCt: Math.round((+s.verbraucht || 0) * 100),
+    erloesGesichertCt: Math.round((+((projekt && projekt.erloes) || 0) || 0) * 100),
+    nachtraege: Array.isArray(nachtraege) ? nachtraege : [],
+  });
+  return ohneErloes ? { ...f, erloesFehlt: true } : f;
+}
+
+// ============================================================
+//  PN-07 (train 41, couloir C3b, 14.11.2026) — QCM K21.17(b), source feat/qcm-g1 @48a53638f6.
+//  « Numéro de facture obligatoire, encaissement facultatif » : le numéro est déjà exigé au pas
+//  « abgerechnet » (audit 10.11, ln M4). L'ENCAISSEMENT est un autre fait : il s'écrit après coup,
+//  autant de fois qu'il le faut, ne change ni le statut ni l'Erlös, et son absence ne bloque rien.
+//  Derrière read_from["projekte:nachtrag_zahlung"] = "an" (AUS : ni bloc, ni porte).
+//  En fin de fichier : nachtrag.js est cité par numéro de ligne.
+// ============================================================
+export const NACHTRAG_ZAHLUNG_SCHALTER = "projekte:nachtrag_zahlung";
+/** K21.17 — ce qui est ÉCRIT doit être vrai : un montant qui n'est pas un nombre et une date illisible ne s'écrivent pas. */
+export function nachtragZahlungFehler({ betrag = null, datum = "" } = {}) {
+  const b = betrag === "" || betrag == null ? null : Number(String(betrag).replace(",", "."));
+  if (b == null || !Number.isFinite(b)) return "Zahlungsbetrag angeben";
+  if (b <= 0) return "Ein Zahlungseingang ist größer als 0";
+  const d = String(datum == null ? "" : datum).trim();
+  if (!d) return "Datum des Zahlungseingangs angeben";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(new Date(d + "T00:00:00Z").getTime())) return "Bitte Datum wählen (JJJJ-MM-TT)";
+  return null;
+}
+/** K21.17 — la somme ENCAISSÉE d'un Nachtrag, en centimes ; le reste à encaisser se lit à côté du montant facturé. */
+export function nachtragZahlungSummeCt(nachtrag) {
+  const liste = (nachtrag && Array.isArray(nachtrag.zahlungen)) ? nachtrag.zahlungen : [];
+  return liste.reduce((s, z) => s + Math.round((+(z && z.betrag) || 0) * 100), 0);
+}
+
+// ============================================================
+//  PN-08 (train 41, couloir C3b, 14.11.2026) — QCM K21.13 (« pièce jointe et lien missions/LN ») :
+//  le Nachweis d'un Nachtrag, en trois morceaux qui existent déjà dans la maison — les pièces
+//  (`dateien`, référence de la porte de fichiers), les Einsätze (`einsaetze`, des SID) et les
+//  Leistungsnachweise (`lnIds`). Un seul suffit à faire un Nachweis ; aucun ne se fabrique de rien.
+//  Source feat/qcm-g1 @8297f28d0c, réécrit sur le gel 39. Même interrupteur que PN-07
+//  (read_from["projekte:nachtrag_zahlung"] = "an") : AUS = la carte et le PDF d'avant.
+// ============================================================
+/** Le Nachweis d'un Nachtrag, toujours dans la même forme : `{ dateien, einsaetze, lnIds, anzahl }`. */
+export function nachtragNachweis(nachtrag) {
+  const n = nachtrag || {};
+  const liste = (v) => (Array.isArray(v) ? v : []);
+  const sauber = (v) => liste(v).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+  const dateien = liste(n.dateien).filter((d) => d && (d.dateiId || d.name));
+  const einsaetze = [...new Set(sauber(n.einsaetze))];
+  const lnIds = [...new Set(sauber(n.lnIds))];
+  return { dateien, einsaetze, lnIds, anzahl: dateien.length + einsaetze.length + lnIds.length };
+}
+/** Ce Nachtrag porte-t-il un Nachweis ? Le PDF ne dit « Nachweis » que si oui (export.js, AN). */
+export function hatNachweis(nachtrag) {
+  return nachtragNachweis(nachtrag).anzahl > 0;
 }

@@ -1,0 +1,53 @@
+// P060-F4 (MAJEUR) / P060-F5 (mineur) — Mein Konto (App.jsx `saveInfo`). F4 : un refus d'écriture (409, un collègue
+// a enregistré juste avant) donnait « NICHT gespeichert » ET « Gespeichert ». F5 : nom vide, nom de 400 caractères,
+// téléphone « abc », anniversaire futur étaient enregistrés sans un mot. Ce banc EXÉCUTE les trois vraies lignes.
+import { describe, it, expect } from "vitest";
+import { APP, ausfuehren } from "./_app.js"; import { normTel } from "../../lib/format.js";   // u-app1-d : saveInfo lit normTel depuis P070-08
+// `stableJson` d'App.jsx, lu dans le fichier (l'importer monterait toute l'app).
+const sj = APP.findIndex((l) => l.startsWith("export const stableJson=(v)=>{"));
+const sjEnde = APP.findIndex((l, k) => k > sj && l === "};");
+const stableJson = ausfuehren(`${APP.slice(sj, sjEnde + 1).join("\n").replace("export ", "")}\nreturn stableJson;`, {});
+
+function saveInfo({ name = "Erfunden Eins", tel = "+49 170 000000", geb = "1990-01-01", antwort = Promise.resolve(true), profile = {} } = {}) {
+  const i = APP.findIndex((l) => l.includes("const saveInfo=()=>{"));
+  const quelle = APP.slice(i, i + 3).join("\n");
+  const toasts = [], schreib = [];
+  const f = ausfuehren(`${quelle}\nreturn saveInfo;`, {
+    em: "x@example.invalid", normTel, toast: (t, k) => toasts.push([t, k || "ok"]), tt: (s) => s, pName: name, pTel: tel, pGeb: geb,
+    dispoProfiles: profile, account: { email: "x@example.invalid" }, drole: "einsatzleiter", stableJson,
+    setDispoProfiles: (v) => { schreib.push(v); return antwort; },
+  });
+  f();
+  return new Promise((r) => setTimeout(() => r({ toasts, schreib }), 0));
+}
+
+describe("P060-F4 — « Gespeichert » seulement au verdict", () => {
+  it("refus (false) : aucun « Gespeichert »", async () => {
+    const { toasts } = await saveInfo({ antwort: Promise.resolve(false) });
+    expect(toasts.map((t) => t[0])).not.toContain("Gespeichert");
+  });
+  it("écrit (true) : « Gespeichert »", async () => {
+    const { toasts } = await saveInfo();
+    expect(toasts).toEqual([["Gespeichert", "ok"]]);
+  });
+  it("rien changé (false, mais égal) : « Gespeichert » comme avant", async () => {
+    const p = { "x@example.invalid": { email: "x@example.invalid", drole: "einsatzleiter", name: "Erfunden Eins", tel: "+49 170 000000", geburtstag: "1990-01-01" } };
+    const { toasts } = await saveInfo({ profile: p, antwort: false });
+    expect(toasts).toEqual([["Gespeichert", "ok"]]);
+  });
+});
+
+describe("P060-F5 — Mein Konto refuse ce qui est faux, et le nomme", () => {
+  for (const [fall, args, wort] of [
+    ["nom vide", { name: "   " }, "Name fehlt"],
+    ["nom de 400 caractères", { name: "x".repeat(400) }, "Name zu lang"],
+    ["téléphone « abc »", { tel: "abc" }, "Telefon"],
+    ["anniversaire futur", { geb: "2999-01-01" }, "Geburtstag"],
+  ]) it(fall, async () => {
+    const { toasts, schreib } = await saveInfo(args);
+    expect(schreib).toHaveLength(0);
+    expect(toasts).toHaveLength(1);
+    expect(toasts[0][0]).toContain(wort);
+    expect(toasts[0][1]).toBe("warn");
+  });
+});

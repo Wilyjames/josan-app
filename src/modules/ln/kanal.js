@@ -64,9 +64,18 @@ export function sakraKanalMitglieder(data) {
   });
 }
 
+/** T49 (12.11.2026) — un message RETIRÉ par son auteur (kanalRepository.zuruecknehmen) reste dans le magasin
+ *  (on archive) ; à l'écran, pour tous, il ne dit plus que « Nachricht zurückgenommen » : ni texte, ni pièce, ni
+ *  épingle. Lecture non gardée par l'interrupteur : éteindre komm:zuruecknehmen ne remet pas un texte retiré à l'écran. */
+export const ZURUECKGENOMMEN_TEXT = "Nachricht zurückgenommen";
+export function nachrichtAnzeige(m) {
+  if (!(m && m.zurueckgenommen)) return m;
+  return { ...m, text: ZURUECKGENOMMEN_TEXT, dateien: [], gepinnt: false };
+}
+
 /** Messages triés du plus ancien au plus récent (affichage type chat). */
 export function kanalNachrichten(store) {
-  const arr = (store && Array.isArray(store.messages) ? store.messages : []).slice();
+  const arr = (store && Array.isArray(store.messages) ? store.messages : []).map(nachrichtAnzeige);
   arr.sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
   return arr;
 }
@@ -147,6 +156,17 @@ export function nachrichtenFuerLeser(store, { michId = null, michName = "" } = {
     if (michName && gleicherName(m.vonName, michName)) return true;
     return ziele.some((z) => (michId && z.id === michId) || (michName && gleicherName(z.name, michName)));
   });
+}
+
+/** R3.3 — CE QUE CE LECTEUR VOIT, en entier : ses messages, les épinglés et
+ *  le badge se calculent sur la MÊME liste filtrée. Les épinglés et le compte
+ *  « non lus » lisaient le magasin entier : un message adressé nommément à un
+ *  seul Sakra, une fois épinglé, s'affichait en tête du canal de tous, et
+ *  chacun comptait comme non lu ce qu'il ne pourrait jamais lire. */
+export function kanalSichtFuerLeser(store, { michId = null, michName = "" } = {}) {
+  const nachrichten = nachrichtenFuerLeser(store, { michId, michName });
+  const sicht = { messages: nachrichten };
+  return { nachrichten, gepinnt: gepinnteNachrichten(sicht), bilanz: kanalBilanz(sicht, michId) };
 }
 
 /** Les RAPPORTS d'une Schicht précise — archivés, retrouvables par sa réf. */

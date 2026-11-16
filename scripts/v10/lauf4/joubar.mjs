@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · F2 · LE TABLEAU DES JOUABLES (ordre de Wilfrid du 12.10.2026).
+//  LAUF 4 · F2 · LE TABLEAU DES JOUABLES (ordre de Proprietaire du 12.10.2026).
 //
 //  La phase F (jeu d'écran) exige « jouables = tous » au juge de K9
 //  (scripts/v10/lauf4/ecran/pruefen.mjs) sur les 28 jours du Drehbuch.
@@ -30,7 +30,7 @@ import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, QUELLEN, WINTERTAGE, FENSTER, RACINE } from "./geste-schema.mjs";
 import { ordneTag, fensterTage } from "./ecran/tagesplan.mjs";
-import { pruefeGesteAmSchirm, inventarLesen } from "./ecran/pruefen.mjs";
+import { pruefeGesteAmSchirm, inventarLesen, stillErwartet } from "./ecran/pruefen.mjs";
 import { katalogLesen, rezeptFuerGeste } from "./ecran/rezepte.mjs";
 import { nurTrockenSpielbar } from "./ecran/schritte.mjs";
 
@@ -146,7 +146,10 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
       const q = QUELLEN.includes(g.quelle) ? g.quelle : "?";
       const eimer = quellen[q] || (quellen[q] = leererEimer());
       eimer.gesamt++;
-      if (g.ecran && g.ecran.spielbar === false) { eimer.ausgeschlossen++; continue; }
+      // LA MÊME RÈGLE QUE LE JUGE, par la MÊME fonction et non par une copie
+      // (stillErwartet, pruefen.mjs) : la porte silencieuse est écartée avec
+      // motif, ni jouable ni fautive (r35 / décision R3).
+      if ((g.ecran && g.ecran.spielbar === false) || stillErwartet(g)) { eimer.ausgeschlossen++; continue; }
       const fehler = pruefeGesteAmSchirm(g, { inventar, katalog });
       if (!fehler.length) { eimer.spielbar++; continue; }
       eimer.fehlerhaft++;
@@ -196,7 +199,7 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
   const gesamt = summe("gesamt"), spielbar = summe("spielbar");
   const prozent = gesamt ? Math.round((spielbar / gesamt) * 1000) / 10 : 0;
 
-  // Les trois plus gros obstacles (ordre de Wilfrid relayé le 12.10, via une
+  // Les trois plus gros obstacles (ordre de Proprietaire relayé le 12.10, via une
   // session sœur) : pour que la coordination redistribue sans chercher, on
   // nomme la cause, le nombre de jours qu'elle touche et ses fautifs, triés
   // par fautifs (le poids réel), à jours égal par nombre de jours.

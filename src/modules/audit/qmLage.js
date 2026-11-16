@@ -2,7 +2,7 @@
 //  QM3 · 01.10.2026 — LA LAGE DU QUALITÄTSMANAGEMENT : CE QU'IL A À FAIRE,
 //  RANGÉ DANS LES SIX ESPACES DE SON CONCEPT.
 //
-//  POURQUOI CE FICHIER EXISTE. Wilfrid, le 01.10 : « Il manque un module dans
+//  POURQUOI CE FICHIER EXISTE. Proprietaire, le 01.10 : « Il manque un module dans
 //  ce profil qui guide le Qualitätsmanager à avoir un Übersicht general de tt
 //  ce qu il a a faire… il doit avoir en quelque sorte un QM assistant qui le
 //  guide dans son analyse. » Mesuré le même jour : le profil ouvrait l'app sur
@@ -52,7 +52,7 @@ export const QM_RAEUME = Object.freeze([
     wort: "Abweichungen und Maßnahmen",
     satz: "Abweichungen, Maßnahmen, Verantwortliche, Fristen, Nachweise und Annahmen.",
     aufgaben: [4, 5],
-    regeln: ["nk_wirksamkeit_offen", "nk_frist_ueberschritten"],
+    regeln: ["nk_bewertung_offen", "nk_wirksamkeit_offen", "nk_frist_ueberschritten"],   // QCM E4
   },
   {
     code: "qualifikationen",
@@ -87,6 +87,13 @@ export const QM_RAEUME = Object.freeze([
 
 const text = (v) => String(v == null ? "" : v).trim();
 
+// R3.3 — DES CAS, PAS DES LIGNES (Wortlaut 294, la regle de
+//  `zaehlerFuerMenue`). Une source qui ne rend qu'un COMPTE
+//  (`bestaetigungOffen: 7`) fait UNE entree `anzahl: 7` : compter les entrees
+//  ecrivait « 1 offen » la ou le menu disait 7.
+const faelle = (fakten) => fakten.reduce(
+  (n, e) => n + (Number.isFinite(e.anzahl) && e.anzahl > 0 ? e.anzahl : 1), 0);
+
 /** L'index règle → espace, construit UNE fois à partir de la table ci-dessus.
  *  Une règle nommée dans deux espaces serait un fait compté deux fois : la
  *  construction le refuse, bruyamment, au chargement du module. */
@@ -115,7 +122,7 @@ export function qmUngeordneteRegeln() {
 // ============================================================
 //  07.10.2026 · Q2 — LES TROIS PHASES DU CHANTIER.
 //
-//  ORDRE DE WILFRID : « Pour le controle qualité son profil devrait etre
+//  ORDRE DE PROPRIETAIRE : « Pour le controle qualité son profil devrait etre
 //  orienté en trois phase...preparation avant le baustelle ..le travail fait
 //  pendant le baustelle et ce qui vient apres le baustelle. »
 //
@@ -215,7 +222,7 @@ export function qmLage(welt, { profil = "qm" } = {}) {
     //  dans sa liste ; la file les lui retire donc TOUTES, et ces deux espaces
     //  du §8 du concept restaient vides quoi qu'il arrive. Un écran qui
     //  afficherait là « rien n'est ouvert » dirait du droit qu'il est du
-    //  calme. L'écran le nomme ; QUI A LE DROIT RESTE À WILFRID.
+    //  calme. L'écran le nomme ; QUI A LE DROIT RESTE À PROPRIETAIRE.
     const quellen = r.regeln.filter((regel) => erreichbar.has(zielFuer(regel, prof)));
     return {
       code: r.code, wort: r.wort, satz: r.satz, aufgaben: r.aufgaben,
@@ -229,7 +236,7 @@ export function qmLage(welt, { profil = "qm" } = {}) {
       nimmtStumme: !!r.nimmtStumme,
       // Le compte des faits OUVERTS. Un inconnu n'y entre pas : il a sa propre
       // ligne, parce qu'une source qui se tait n'est pas une tâche faite.
-      offen: fakten.length,
+      offen: faelle(fakten),
       ungemessen: stummeHier.length,
     };
   });
@@ -249,8 +256,9 @@ export function qmLage(welt, { profil = "qm" } = {}) {
         code: r.code, wort: r.wort, aufgaben: r.aufgaben,
         fakten: r.fakten.filter((e) => phaseVonRegel(e.regel) === p.code),
       }))
-      .filter((r) => r.fakten.length);
-    const offen = inhalt.reduce((n, r) => n + r.fakten.length, 0);
+      .filter((r) => r.fakten.length)
+      .map((r) => ({ ...r, offen: faelle(r.fakten) }));
+    const offen = inhalt.reduce((n, r) => n + r.offen, 0);
     return {
       code: p.code, wort: p.wort, satz: p.satz,
       raeume: inhalt,

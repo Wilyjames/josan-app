@@ -1,7 +1,7 @@
 // ============================================================
 //  BANC — RONDE DES AUDITS DU 04.09.2026, TERRITOIRE app-jsx
 //
-//  Les quatre règles de Wilfrid (04.09.2026, 13 h 30 – 14 h 15) :
+//  Les quatre règles de Proprietaire (04.09.2026, 13 h 30 – 14 h 15) :
 //    (1) avant un acte irréversible ou très important, la boîte demande
 //        « Bist du sicher ? » ET DIT que c'est irréversible ;
 //    (2) toute tuile qui résume un objet s'ouvre ;
@@ -24,11 +24,12 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const src = (p) => readFileSync(join(ICI, "..", p), "utf8");
 
-const APP = src("legacy/App.jsx");
+const APP = quelle();
 const AUTH = src("AuthGate.jsx");
 const GS = src("components/GlobalSearch.jsx");
 const MS = src("components/MaSearch.jsx");
@@ -37,6 +38,8 @@ const MS = src("components/MaSearch.jsx");
  *  (audit A, §0.2). Aucune autre ne compte — « nur über ein Backup »
  *  n'en fait PAS partie, c'était justement le constat de l'audit. */
 const IRREVERSIBEL = /unwiderruflich|kann nicht rückgängig gemacht werden|endgültig/i;
+const PAPIERKORB_ODER_IRREVERSIBEL = new RegExp(IRREVERSIBEL.source
+  + "|Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator\\/Geschäftsführung wiederhergestellt werden\\.", "i");
 
 /** La fenêtre de code qui suit une ancre — assez large pour couvrir un
  *  `frage()` multiligne, assez courte pour ne pas mordre sur le geste suivant. */
@@ -55,9 +58,14 @@ describe("règle (1) — l'argent ne part pas sans question, et la boîte dit l'
   });
 
   // A2-2 · la cascade d'une Baustelle sur toute l'application.
+  // 28.10.2026 (EXT-21, 3.5.5, Koordinator #30 6477569800 F5) : la Baustelle et
+  // le jour vont au Papierkorb (20261030340000). « unwiderruflich » serait
+  // faux ; la boîte dit à la place, par écrit, où va ce qui est supprimé et
+  // qui peut le rendre. La règle (1) — la boîte dit le sort de la donnée —
+  // reste gardée : sans l'une OU l'autre phrase, rouge.
   it("la suppression d'une Baustelle dit l'irréversible en plus du backup", () => {
     const f = fenster(APP, 'titel:tt("Baustelle wirklich vollständig löschen?")');
-    expect(f).toMatch(IRREVERSIBEL);
+    expect(f).toMatch(PAPIERKORB_ODER_IRREVERSIBEL);
   });
 
   // A2-6 · le commentaire du code disait lui-même « ce qui part est de l'ARGENT ».
@@ -155,8 +163,10 @@ describe("règle (1) — les gestes qui n'avaient AUCUNE question en ont une", (
     const f = fenster(APP, 'titel:tt("Leistungsnachweis entfernen?")', 700);
     expect(f).toContain('wort:tt("LÖSCHEN")');
     expect(f).toMatch(IRREVERSIBEL);
+    // 30.10.2026 · K1-FILEINDEX — ANCRE DÉPLACÉE, PAS DÉSARMÉE : le fichier part
+    // par `dateiEntfernen` (lib/files.js), qui emporte aussi sa ligne d'index.
     expect(f, "la question vient AVANT la destruction du fichier")
-      .toMatch(/\}\)\)return;[\s\S]*?sSet\("file:"/);
+      .toMatch(/\}\)\)return;[\s\S]*?dateiEntfernen\(rec\.fileId\)/);
   });
 
   // A1-39 · dignité : couper l'accès de quelqu'un à la seconde même.
@@ -188,7 +198,7 @@ describe("règle (1) — les gestes qui n'avaient AUCUNE question en ont une", (
 
   // A2-27 · le jour vidé d'une Baustelle.
   it("la boîte « Diese Schicht wirklich löschen? » dit que le jour ne revient pas", () => {
-    expect(fenster(APP, "setLoeschFrage({bi,d,titel,", 900)).toMatch(IRREVERSIBEL);
+    expect(fenster(APP, "setLoeschFrage({bi,d,titel,", 900)).toMatch(PAPIERKORB_ODER_IRREVERSIBEL);   // 28.10.2026, voir plus haut
   });
 
   // A2-28 · « Nur über ein Backup » n'est pas l'un des trois mots.
@@ -209,9 +219,10 @@ describe("règle (2) — les tuiles du Cockpit s'ouvrent", () => {
       .toContain(':{className:"kpi"}');
   });
 
-  it("« Offene Anträge » et « Neue Mitteilungen » mènent enfin à leurs écrans", () => {
+  it("« Offene Anträge » mène à son écran ; « Neue Mitteilungen » retiré (ordre de Proprietaire 08.11 23:52Z : Team remplace Mitteilungen)", () => {
     expect(APP).toMatch(/Kpi l="Offene Anträge"[^/]*onOpen=\{\(\)=>goto\("antr"\)\}/);
-    expect(APP).toMatch(/Kpi l="Neue Mitteilungen"[^/]*onOpen=\{\(\)=>goto\("msgs"\)\}/);
+    expect(APP).not.toMatch(/Kpi l="Neue Mitteilungen"/);
+    expect(APP).not.toMatch(/goto\("msgs"\)/);   // aucune tuile ne mène plus à l'ancien écran : Team › Postfach le porte
   });
 
   it("chaque ligne de WARNUNGEN & KONFLIKTE est cliquable et porte son écran", () => {

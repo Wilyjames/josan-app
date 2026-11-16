@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  LES 200 SCÉNARIOS — ④ LES BUREAUX (96 à 135)
 //
@@ -157,9 +158,9 @@ describe("④ la Verwaltung — les congés d'Anna", () => {
     expect(urlaubRest({ genommen: 5 }, AUJ), "un écran qui oublie le standard affiche −5").toBe(-5);
   });
 
-  it("110 · le report de l'an dernier expire le 30.03, pas le 31", () => {
-    expect(uebertragGueltig({ uebertrag: 4, jahr: 2026 }, new Date("2026-03-29"))).toBe(true);
-    expect(uebertragGueltig({ uebertrag: 4, jahr: 2026 }, new Date("2026-03-31"))).toBe(false);
+  it("110 · le report de l'an dernier vaut jusqu'au 31.03 et expire le 01.04 (décision du 27.10)", () => {
+    expect(uebertragGueltig({ uebertrag: 4, jahr: 2026 }, new Date("2026-03-31T12:00:00"))).toBe(true);
+    expect(uebertragGueltig({ uebertrag: 4, jahr: 2026 }, new Date("2026-04-01T12:00:00"))).toBe(false);
   });
 
   it("111 · un congé approuvé décompte les jours et laisse une trace au registre", async () => {

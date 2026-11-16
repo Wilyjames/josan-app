@@ -111,7 +111,7 @@ export function traegerFuer({ ansicht = null, besitzer = null, profil = null } =
   //  tête, il porte TOUTES les vues. Une question de Lohn partait donc chez
   //  lui, pas chez la Lohnbuchhaltung. Il reste porteur, mais en dernier
   //  recours : on demande d'abord au métier.
-  const i = aus.indexOf("master");
+  metierZuerst(aus, b && aus[0] === b ? 1 : 0); const i = aus.indexOf("master");   // L-REFUS-8 · 477-3.4.2b : le métier (vue la plus étroite) avant la direction
   if (i >= 0 && aus.length > 1 && txt(b) !== "master") { aus.splice(i, 1); aus.push("master"); }
   return aus;
 }
@@ -167,6 +167,11 @@ export function relaisVorschlagen(lesart, opt = {}) {
       text: frage,
       fakten: Array.isArray(o.fakten) ? o.fakten : [],
       von: profil || null,
+      //  AUDIT-2 S2 (07.11) : `auftragAusfuehren` estampille `von` du NOM de
+      //  l'acteur à chaque étape ; la réponse partait alors à « dispo:<nom> »,
+      //  que le serveur range chez le Master. Le profil qui attend la réponse
+      //  voyage dans son propre champ, que l'estampille ne touche pas.
+      antwortAn: profil || null, ...(txt(o.konto) ? { antwortKonto: txt(o.konto) } : {}),   // L-REFUS-8 · 477-7.3 : le COMPTE qui attend la réponse
       vonLabel: profil ? profilWort(profil) : null,
       ziel: { view: "assistent" },
     },
@@ -184,13 +189,13 @@ export function relaisAntworten(meldung, antwort, opt = {}) {
   const m = meldung && typeof meldung === "object" ? meldung : null;
   const text = txt(antwort);
   if (!m || !text) return null;
-  const an = txt(m.von);
-  if (!an) return null;
+  const an = txt(m.antwortAn) || txt(m.von);   // AUDIT-2 S2 : le profil demandeur d'abord
+  if (!an && !txt(m.antwortKonto)) return null;   // L-REFUS-8 · 477-7.3
   return {
     //  477 : la réponse porte la clé de la question : une seule réponse par
     //  question chez celui qui l'a posée (la seconde remplace la première).
     ...(txt(m.id) ? { id: RELAIS_ANTWORT_PRAEFIX + txt(m.id) } : {}),
-    an: `dispo:${an}`,
+    an: txt(m.antwortKonto) ? `konto:${txt(m.antwortKonto)}` : `dispo:${an}`,   // L-REFUS-8 · 477-7.3 : au compte qui a demandé ; sans lui (question d'avant), au profil comme avant
     typ: RELAIS_TYP,
     titel: RELAIS_TEXT.ANTWORT_TITEL,
     text,
@@ -228,3 +233,27 @@ export const istRelaisAntwort = (meldung) =>
  *  c'est une affaire de droit avant même de demander un relais. */
 export const ohneRecht = (profil, ansicht) =>
   !!txt(ansicht) && istProfil(txt(profil)) && !ansichtenVon(txt(profil)).includes(txt(ansicht));
+
+// ------------------------------------------------------------
+//  L-REFUS-8 (12.11.2026) — DEUX RESTES NOMMÉS DE 477 (AUDIT.md §3.4 et §7.3).
+//  477-3.4.2b : l'ordre des porteurs suivait la matrice ; une question de Lohn
+//    partait à la Geschäftsführung avant la Lohnbuchhaltung (mesuré). On
+//    demande d'abord au MÉTIER : parmi les porteurs de la vue, le profil qui
+//    porte le MOINS de vues passe devant (le plus spécialisé) ; à égalité,
+//    l'ordre de la matrice. Le responsable nommé par la file reste premier,
+//    l'Administrator reste le dernier recours. Rien n'est lu ailleurs que dans
+//    roles.js (règle ②).
+//  477-7.3 : la réponse allait au PROFIL demandeur (`dispo:<profil>`) : deux
+//    personnes du même profil la voyaient toutes deux. Avec `konto` (l'id du
+//    compte qui demande, passé par l'appelant), la question le porte
+//    (`antwortKonto`) et la réponse va à `konto:<id>` (Q21), à lui seul. Sans
+//    lui — une question posée avant, ou un appelant qui ne le passe pas encore —
+//    la réponse va au profil, comme avant.
+// ------------------------------------------------------------
+function metierZuerst(aus, ab = 0) {
+  const kopf = aus.slice(0, ab);
+  const rest = aus.slice(ab).map((p, i) => ({ p, i, n: ansichtenVon(p).length }))
+    .sort((x, y) => (x.n - y.n) || (x.i - y.i)).map((x) => x.p);
+  aus.splice(0, aus.length, ...kopf, ...rest);
+  return aus;
+}

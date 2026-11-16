@@ -158,8 +158,11 @@ describe("LAUF 4 · K9 · la preuve d'écran, lue par le comparateur du socle", 
       expect(code, f).not.toMatch(/\baufrufer\b/);
       for (const m of code.matchAll(/from\s+"((?:\.\.\/)+src\/[^"]+)"/g)) ausSrc.add(m[1].replace(/^(\.\.\/)+/, ""));
     }
+    // src/lib/leseAufrufe.js (relecture de 90a3900d3) : la liste de la maison des POST
+    // qui ne font que lire (sans import, que des tables et deux prédicats) — verbot.mjs
+    // s'en sert pour ne pas compter une lecture comme écriture du clic.
     expect([...ausSrc].sort()).toEqual([
-      "src/lib/navigation/adresse.js", "src/lib/umgebung.js", "src/modules/todo/aufgabe.js",
+      "src/lib/leseAufrufe.js", "src/lib/navigation/adresse.js", "src/lib/umgebung.js", "src/modules/todo/aufgabe.js",
     ]);
 
     // ET LA RÈGLE VAUT QUAND MÊME : ce qui a agi sur le verdict est lisible
@@ -187,8 +190,8 @@ describe("LAUF 4 · K9 · la preuve d'écran, lue par le comparateur du socle", 
   });
 
   it("⑥ d'où vient la preuve : la tête, la propreté, l'exécuteur, le paquet SERVI, et le silence de git se dit", () => {
-    const h = herkunftBlock({ lauf: (cmd) => (cmd[0] === "rev-parse" ? "abc123def456\n" : ""), paket: { eintritt: "index-A1b2.js", sha256Servi: "ff00" }, maschine: "pc-wilfrid" });
-    expect(h).toMatchObject({ kopf: "abc123def456", schmutzig: false, gitStumm: null, maschine: "pc-wilfrid" });
+    const h = herkunftBlock({ lauf: (cmd) => (cmd[0] === "rev-parse" ? "abc123def456\n" : ""), paket: { eintritt: "index-A1b2.js", sha256Servi: "ff00" }, maschine: "pc-proprietaire" });
+    expect(h).toMatchObject({ kopf: "abc123def456", schmutzig: false, gitStumm: null, maschine: "pc-proprietaire" });
     expect(h.paket).toEqual({ eintritt: "index-A1b2.js", sha256Servi: "ff00" });
     expect(h.ausfuehrer).toMatch(/^[0-9a-f]{16}$/);
     expect(h.zeit).toMatch(/^\d{4}-\d{2}-\d{2}T/);

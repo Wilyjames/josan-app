@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  TEST 53 · DÉFAUT n°238 — LA CINQUIÈME PORTE SE TAISAIT SUR LE MOIS.
 //
@@ -46,12 +47,16 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 const MEM = new Map();
 vi.mock("../../../lib/storage.js", () => ({
   DEMO: false,
+  istTeamModus: () => false,   // 26.10.2026 W2 P15 : le Verlauf (verlaufTabelle) demande au magasin s'il est en équipe
   sGet: async (k, d) => (MEM.has(k) ? MEM.get(k) : d),
   sSet: async (k, v) => { MEM.set(k, v); return v; },
   seriellesRepository: (_key, roh) => roh,
   // 02.09.2026 : les depots tracent desormais leurs ecritures (doctrine
   // n°158) et logEreignis passe par sSeriell — le mock doit le porter.
   sSeriell: async (_k, fn) => fn(),
+  // 31.10.2026 (FEHLER 130) : lib/verlauf.js meldet beim Import die eventlog-Tür am KERN an
+  // (U1 c52, zeilenTuerSetzen). Ohne sie im Mock fällt die Datei beim Import (« no tests »).
+  zeilenTuerSetzen: () => {},
 }));
 
 const { abschlussRepository } = await import("../../abschluss/repository.js");
@@ -65,7 +70,7 @@ const MONAT = "2026-08";
 // Un homme de bureau, 10 h validées à 15 €/h = 150,00 € — vérifiable de tête.
 const SD = {
   mitarbeiter: [
-    { id: "b1", name: "P-T53-BUERO", personalnr: "PN-B1", steuerklasse: "3" },
+    { id: "b1", name: "P-T53-BUERO", personalnr: "PN-B1", datevPersonalnr: "5302", steuerklasse: "3" },   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     { id: "e1", name: "P-T53-BAU", vertrag: "vollzeit_168" },
   ],
   loehne: { b1: { std: 15 }, e1: { std: 20 } },
@@ -83,7 +88,7 @@ const bauLohn = (satz = 20) => berechneLohnMonat({
   einsaetze: [], sd: { ...SD, loehne: { ...SD.loehne, e1: { std: satz } } },
   konfig: {}, monat: MONAT, kategorienJeMa: KATS });
 
-const zeilen = (csv) => csv.trim().split("\n");
+const zeilen = (csv) => csv.trim().split(/\r?\n/);
 const kopf = (csv) => zeilen(csv)[0].split(";");
 const feld = (csv, z, name) => {
   const k = kopf(csv);
@@ -112,7 +117,7 @@ describe("n238 UNIT — bueroCsvDatev nomme l'état du mois", () => {
     expect(feld(csv, 1, "MonatAbschlussBrutto")).toBe("");
     expect(feld(csv, 1, "MonatAbweichung")).toBe("");
     // les colonnes d'argent du Büro ne bougent pas d'un centime pour autant
-    expect(feld(csv, 1, "Betrag")).toBe("150.00");
+    expect(feld(csv, 1, "Betrag")).toBe("150,00");
     expect(feld(csv, 1, "Lohnart")).toBe("1010");
   });
 
@@ -121,15 +126,15 @@ describe("n238 UNIT — bueroCsvDatev nomme l'état du mois", () => {
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, bauLohn(20));
     const csv = bueroCsvDatev(bueroLohn(), SD, MONAT, v);
     expect(feld(csv, 1, "MonatStatus")).toBe("geschlossen");
-    expect(feld(csv, 1, "MonatAbschlussBrutto")).toBe("200.00");
-    expect(feld(csv, 1, "MonatAbweichung")).toBe("0.00");
+    expect(feld(csv, 1, "MonatAbschlussBrutto")).toBe("200,00");
+    expect(feld(csv, 1, "MonatAbweichung")).toBe("0,00");
   });
 
   it("mois clos PUIS bougé : l'écart signé voyage jusque dans le fichier du Büro", () => {
     const snap = schnappschuss({ monat: MONAT, lohnRes: bauLohn(20) });   // photo 200,00
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, bauLohn(30));
     const csv = bueroCsvDatev(bueroLohn(), SD, MONAT, v);
-    expect(feld(csv, 1, "MonatAbweichung")).toBe("+100.00");
+    expect(feld(csv, 1, "MonatAbweichung")).toBe("+100,00");
   });
 
   it("LE DÉFAUT LUI-MÊME : le fichier du Büro n'est plus le même avant et après la clôture", () => {
@@ -168,7 +173,7 @@ describe("n238 KETTE — la clôture parle, les DEUX portes du même mois répon
 
     const csv = bueroCsvDatev(bueroLohn(), SD, MONAT, abschlussVermerk(ab, bauLohn(20)));
     expect(feld(csv, 1, "MonatStatus")).toBe("geschlossen");
-    expect(feld(csv, 1, "MonatAbschlussBrutto")).toBe("200.00");
+    expect(feld(csv, 1, "MonatAbschlussBrutto")).toBe("200,00");
   });
 
   it("aval : Büro et Chantier disent du mois EXACTEMENT la même chose", async () => {
@@ -190,7 +195,7 @@ describe("n238 KETTE — la clôture parle, les DEUX portes du même mois répon
     // portes ne passe par `mitAbzuegen` — elles sortent donc VIDES, des deux
     // côtés pareil. Un « 0.00 » ici affirmerait un versé que personne n'a
     // calculé, et les deux fichiers mentiraient de la même façon.
-    expect(queueVon(bueroCsv)).toEqual(["geschlossen", "200.00", "+100.00", "", ""]);
+    expect(queueVon(bueroCsv)).toEqual(["geschlossen", "200,00", "+100,00", "", ""]);
     // et les en-têtes se terminent pareil : « que le comptable lise les deux
     // pareil » (Wortlaut n°143)
     expect(kopf(bueroCsv).slice(-5)).toEqual(kopf(bauCsv).slice(-5));
@@ -223,13 +228,13 @@ describe("n238 KETTE — la clôture parle, les DEUX portes du même mois répon
       { b1: { modus: "fix", fixgehalt: 3000 } });
     const csv = bueroCsvDatev(lohn, SD, MONAT, abschlussVermerk(ab, bauLohn(20)));
     expect(feld(csv, 1, "Lohnart")).toBe("1011");        // Bürolohn (Fixgehalt)
-    expect(feld(csv, 1, "Betrag")).toBe("3000.00");
+    expect(feld(csv, 1, "Betrag")).toBe("3000,00");
     expect(feld(csv, 1, "MonatStatus")).toBe("geschlossen");
   });
 
   it("la Steuerklasse continue de sortir (n°102) — le n°238 n'a rien décalé", () => {
     const csv = bueroCsvDatev(bueroLohn(), SD, MONAT, null);
     expect(feld(csv, 1, "Steuerklasse")).toBe("3");
-    expect(feld(csv, 1, "Personalnummer")).toBe("PN-B1");
+    expect(feld(csv, 1, "Personalnummer")).toBe("5302");   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
   });
 });

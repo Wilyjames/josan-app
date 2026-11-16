@@ -210,18 +210,19 @@ describe("n°190 · KETTE — les compteurs et les listes voient enfin la même 
   });
 
   it("⑫ ⭐ les deux écrans demandent bien la base « geplant » dans le source", () => {
-    expect(CODE.includes('computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant"})'),
+    // 04.11.2026 · AUD-D04-G2-008 : même base « geplant », moins les absences accordées.
+    expect(CODE.includes('computeWeek(week,(e)=>e.ab||e.gm,{basis:"geplant",ausser:abwP})'),
       "la Wochenbilanz").toBe(true);
     expect(CODE.includes("weekEinsaetze(w).filter(geplanteSchicht)"),
       "la Wochen-Übersicht").toBe(true);
-    expect(CODE.includes("weekEinsaetze(week).filter(geplanteSchicht)"),
+    expect(CODE.includes("weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&!abwP(e))"),
       "et la liste « alle Einsätze pro Tag » de la Wochenbilanz").toBe(true);
   });
 
   it("⑬ ⭐ les appelants qui CALCULENT n'ont pas été touchés", () => {
     // Zahlen-Cockpit (1692/1697) et Verlauf (8642) appellent sans options.
     expect(CODE.includes("computeWeek(w).net/60"), "le Zahlen-Cockpit").toBe(true);
-    // n°321 (21.08) puis 22.10.2026, ORDRE DE WILFRID (15 h 05, volet 3 du
+    // n°321 (21.08) puis 22.10.2026, ORDRE DE PROPRIETAIRE (15 h 05, volet 3 du
     // chantier ISTZEITEN) — CE PIN A ÉTÉ AJUSTÉ DEUX FOIS, ET SON INTENTION
     // EST INTACTE. Il épinglait `computeWeek(w).perMA[name]`, puis
     // `perMA[namensSchluessel(name)]` (l'espace finale du n°321). Depuis le

@@ -1,0 +1,289 @@
+diff --git a/src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js b/src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js
+index 8d1b84db4c..e1305333f3 100644
+--- a/src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js
++++ b/src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js
+@@ -208,7 +208,11 @@ describe("④ appel API direct : schicht_bestaetigen sur une Schicht cachée", (
+   it("AVEC le fichier : mardi refusé (42501), lundi confirmé ; semaine non envoyée : refusé", async () => {
+     const db = await welt();
+     await setzeWa(db, ws);
+-    await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet/);
++    // A.mig 11.11 (20261111430000) : passé son jour, mardi n'est « ok » que par l'exception du jour passé ;
++    // le refus en tout temps vit derrière read_from["schicht:nach_versand_streng"] = "an" (AUS = la règle du 06.11).
++    await db.query(`insert into public.app_config (key, value) values ('read_from', '{"schicht:nach_versand_streng":"an"}')
++      on conflict (key) do update set value = public.app_config.value || excluded.value`);
++    await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet|nach dem Versand hinzugefügt/);
+     await direkt(db, 0);
+     expect(await bestaetigtTage(db)).toEqual([0]);
+     await setzeWa(db, {});
+diff --git a/supabase/baseline/manifest-abweichungen.json b/supabase/baseline/manifest-abweichungen.json
+index ca16036ff6..5b351db3dc 100644
+--- a/supabase/baseline/manifest-abweichungen.json
++++ b/supabase/baseline/manifest-abweichungen.json
+@@ -322,6 +322,12 @@
+     "20261111424100": [
+       "funktion:konto_vor_anfrage()",
+       "koerper:konto_vor_anfrage()"
++    ],
++    "20261111430000": [
++      "funktion:schicht_nach_versand_streng_an()",
++      "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
++      "koerper:schicht_bestaetigbar_fuer_ma(p_source_key text, p_mitarbeiter uuid, p_heute date)",
++      "koerper:schicht_nach_versand_streng_an()"
+     ]
+   }
+ }
+diff --git a/src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js b/src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
+new file mode 100644
+index 0000000000..9642f337ac
+--- /dev/null
++++ b/src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
+@@ -0,0 +1,149 @@
++// ============================================================
++//  A.mig 11.11.2026 — 20261111430000 : une Schicht ajoutée APRÈS l'envoi ne se
++//  confirme pas, même son jour passé (interrupteur schicht:nach_versand_streng).
++//  Fixture : celle du banc hotfix-0611-rpc-woche (KW 46, envoi 06.11 18:00Z ;
++//  mardi et jeudi datés après l'envoi). Le banc ne dépend PAS du jour joué :
++//  l'attendu se lit sur le juge sans l'exception (p_heute 1900-01-01).
++//   ① AUS : exactement le comportement d'avant (accepté ssi le juge du jour dit ok) ;
++//   ② AN : schicht_bestaetigen(mardi) refusé 42501, lundi accepté ; semaine non
++//      envoyée refusée ; woche_bestaetigen ne confirme que lundi, mercredi, vendredi–dimanche ;
++//   ③ AN : refus et pendeln inchangés ; ④ rejouable ×2, aucun DELETE, grants service_role.
++// ============================================================
++import { describe, it, expect } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++import { PGlite } from "@electric-sql/pglite";
++import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
++import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
++import { wKey } from "../../modules/bestaetigung/logic.js";
++import { packWeek } from "../../lib/woche.js";
++const DATEI = "20261111430000_schicht_nach_versand_auch_vergangen.sql";
++const SQL = fs.readFileSync(path.join(MIG, DATEI), "utf8");
++const MA = "00000000-0000-4000-8000-00000000a001";
++const KONTO = "00000000-0000-4000-8000-00000000a0a1";
++const NAME = "Anna  Muster";   //  double espace : la clé passe par namensSchluessel
++const BAU = "00000000-0000-4000-8000-00000000b001";
++
++//  KW 46 (09.11–15.11.2026), monday tel que la base le porte (UTC).
++const TAG = "09.11-15.11.26";
++const MONTAG = "2026-11-08T23:00:00.000Z";
++const DATUM = (d) => `2026-11-${String(9 + d).padStart(2, "0")}`;
++const ENVOI = "2026-11-06T18:00:00.000Z";
++
++//  La semaine : Anna lundi→dimanche ; stand.am : mardi APRÈS l'envoi (ajoutée),
++//  mercredi AVANT, jeudi APRÈS (et sera « passé » selon le jour joué).
++const STAND = { 1: "2026-11-07T09:00:00.000Z", 2: "2026-11-05T09:00:00.000Z", 3: "2026-11-07T10:00:00.000Z" };
++function woche() {
++  const b = { titles: Array(7).fill("Baustelle Muster"), addr: "", rechnr: "",
++    days: Array(7).fill(null).map((_, d) => ({ uhrzeit: "07:00-15:00", sid: `s${d}`,
++      ...(STAND[d] ? { stand: { am: STAND[d], von: "dispo" } } : {}) })),
++    pers: [{ perDay: Array(7).fill(null).map(() => ({ funktion: "SAS", gemeldet: NAME, abgerechnet: "", auto: "" })) }],
++    mat: [] };
++  return { tag: TAG, monday: MONTAG, blocks: [b] };
++}
++
++async function welt({ mitFix = true, zweimal = false } = {}) {
++  const db = new PGlite({ extensions: { pgcrypto } });
++  await db.exec(DECOR);
++  for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
++  if (mitFix && zweimal) await spielen(db, DATEI);
++  await db.exec(fs.readFileSync(SEED, "utf8"));
++  await supabaseTischrechte(db);
++  await db.query("insert into public.mitarbeiter (id, name) values ($1, $2)", [MA, NAME]);
++  await db.query("insert into auth.users (id, email) values ($1, 'anna@hotfix.test')", [KONTO]);
++  await db.query("insert into public.profiles (id, email, role) values ($1, 'anna@hotfix.test', 'mitarbeiter')", [KONTO]);
++  await db.query("update public.profiles set mitarbeiter_uuid = $2 where id = $1", [KONTO, MA]);
++  await db.query("insert into public.baustellen (id, name) values ($1, 'Baustelle Muster')", [BAU]);
++  await db.query("insert into public.app_state (key, value) values ($1, $2)", ["plan:week:" + TAG, JSON.stringify(packWeek(woche()))]);
++  for (let d = 0; d < 7; d++) {
++    const s = await db.query(`insert into public.schichten (baustelle_id, datum, von, bis, source_key)
++      values ($1, $2, '07:00', '15:00', $3) returning id`, [BAU, DATUM(d), `plan:${TAG}:b0:t${d}`]);
++    await db.query("insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2)", [s.rows[0].id, MA]);
++  }
++  return db;
++}
++const setzeWa = (db, ws) => db.query(`insert into public.app_state (key, value) values ('state:wa', $1)
++  on conflict (key) do update set value = excluded.value`, [JSON.stringify(ws)]);
++async function alsMa(db, fn) {
++  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: KONTO, role: "authenticated" })]);
++  await db.exec("set role authenticated");
++  try { return await fn(); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
++}
++const bestaetigtTage = async (db) => (await db.query(`select extract(isodow from s.datum)::int - 1 as d
++  from public.zuweisungen z join public.schichten s on s.id = z.schicht_id
++  where z.status = 'bestaetigt' order by 1`)).rows.map((r) => r.d);
++
++//  Le client, pour une case : confirmable ssi envoyée ET visible.
++const jsBestaetigbar = (w, d, ws, heute) =>
++  schichtFreigegeben({ tag: w.tag, monday: w.monday, name: NAME, waState: ws, heute })
++  && zelleBestaetigbar({ week: w, block: w.blocks[0], d, zellName: NAME, waState: ws, heute });
++
++
++const schalter = (db, an) => db.query(`insert into public.app_config (key, value) values ('read_from', $1)
++  on conflict (key) do update set value = (case when jsonb_typeof(public.app_config.value) = 'object' then public.app_config.value else '{}'::jsonb end - 'schicht:nach_versand_streng') || $1::jsonb`,
++  [JSON.stringify(an ? { "schicht:nach_versand_streng": "an" } : {})]);
++const ws = { [wKey(TAG, "Anna Muster")]: ENVOI };
++const zuweisung = async (db, d) => (await db.query(`select z.id from public.zuweisungen z join public.schichten s on s.id = z.schicht_id
++  where s.source_key = $1`, [`plan:${TAG}:b0:t${d}`])).rows[0].id;
++const direkt = (db, d) => alsMa(db, async () => db.query("select public.schicht_bestaetigen($1) as r", [await zuweisung(db, d)]));
++const sicht = async (db, d, h) => (await db.query("select public.schicht_sicht_fuer_ma($1, $2, $3::date) v", [`plan:${TAG}:b0:t${d}`, MA, h])).rows[0].v;
++
++describe("20261111430000 · interrupteur schicht:nach_versand_streng", () => {
++  it("le décor : sans l'exception du jour passé, mardi et jeudi sont « nach_versand », les 5 autres « ok »", async () => {
++    const db = await welt();
++    await setzeWa(db, ws);
++    const r = []; for (let d = 0; d < 7; d++) r.push(await sicht(db, d, "1900-01-01"));
++    expect(r).toEqual(["ok", "nach_versand", "ok", "nach_versand", "ok", "ok", "ok"]);
++  }, 120000);
++  it("① AUS (défaut) : comme avant — mardi accepté SSI le juge du jour dit ok (jour passé)", async () => {
++    const db = await welt();
++    await setzeWa(db, ws);
++    const heuteOk = (await sicht(db, 1, null)) === "ok";
++    if (heuteOk) { await direkt(db, 1); expect(await bestaetigtTage(db)).toEqual([1]); }
++    else await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet/);
++  }, 120000);
++  it("② AN : schicht_bestaetigen(mardi) refusé 42501, quel que soit le jour ; lundi accepté", async () => {
++    const db = await welt();
++    await setzeWa(db, ws);
++    await schalter(db, true);
++    await expect(direkt(db, 1)).rejects.toMatchObject({ code: "42501" });
++    await expect(direkt(db, 3)).rejects.toMatchObject({ code: "42501" });
++    await direkt(db, 0);
++    expect(await bestaetigtTage(db)).toEqual([0]);
++    await setzeWa(db, {});
++    await expect(direkt(db, 2)).rejects.toThrow(/noch nicht gesendet/);
++  }, 120000);
++  it("② AN : woche_bestaetigen ne confirme que les cases envoyées (lundi, mercredi, vendredi–dimanche)", async () => {
++    const db = await welt();
++    await setzeWa(db, ws);
++    await schalter(db, true);
++    await alsMa(db, () => db.query("select public.woche_bestaetigen(2026, 46)"));
++    expect(await bestaetigtTage(db)).toEqual([0, 2, 4, 5, 6]);
++  }, 120000);
++  it("② AN, UPDATE direct de zuweisungen par le MA (PostgREST, trg_05) : mardi refusé", async () => {
++    const db = await welt();
++    await setzeWa(db, ws);
++    await schalter(db, true);
++    const id = await zuweisung(db, 1);
++    await expect(alsMa(db, () => db.query("update public.zuweisungen set status = 'bestaetigt' where id = $1", [id]))).rejects.toMatchObject({ code: "42501" });
++    expect(await bestaetigtTage(db)).toEqual([]);
++  }, 120000);
++  it("③ AN : le refus (abgelehnt) d'une case envoyée reste possible", async () => {
++    const db = await welt();
++    await setzeWa(db, ws);
++    await schalter(db, true);
++    await alsMa(db, async () => db.query("select public.schicht_ablehnen($1, 'krank')", [await zuweisung(db, 0)]));
++    expect((await db.query("select count(*)::int n from public.zuweisungen where status = 'abgelehnt'")).rows[0].n).toBe(1);
++  }, 120000);
++  it("④ rejouable ×2 (mêmes corps) ; aucun DELETE ; les trois fonctions sans EXECUTE client", async () => {
++    const db = await welt({ zweimal: true });
++    const SQL = fs.readFileSync(path.join(MIG, DATEI), "utf8");
++    expect(SQL).not.toMatch(/^\s*delete\s/im);
++    for (const f of ["schicht_nach_versand_streng_an()", "schicht_antwort_richter(text, uuid, public.zuweisung_status)", "schicht_bestaetigbar_fuer_ma(text, uuid, date)"])
++      expect(SQL, f).toContain(`revoke all on function public.${f} from public, anon, authenticated;`);
++    for (const f of ["schicht_nach_versand_streng_an", "schicht_antwort_richter", "schicht_bestaetigbar_fuer_ma"]) {
++      const acl = (await db.query("select proacl::text a from pg_proc where proname = $1", [f])).rows[0].a;
++      expect(acl, f).not.toMatch(/authenticated=|anon=/);
++    }
++  }, 120000);
++});
+diff --git a/supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql b/supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql
+new file mode 100644
+index 0000000000..ea3b5d4740
+--- /dev/null
++++ b/supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql
+@@ -0,0 +1,94 @@
++-- =============================================================================
++--  A.mig (11.11.2026) — banc hotfix-0611-rpc-woche ④ : une Schicht AJOUTÉE APRÈS
++--  L'ENVOI devient confirmable par appel API direct dès que son jour est passé.
++--  DERRIÈRE UN INTERRUPTEUR, STANDARD AUS.
++-- =============================================================================
++--  CAUSE (mesurée, PGlite, KW46, envoi 06.11 18:00Z, mardi ajouté le 07.11) :
++--   schicht_sicht_fuer_ma(clé du mardi) = 'nach_versand' jusqu'au 10.11 inclus, puis 'ok'
++--   dès le 11.11. La règle ② de 20261106150600 (reprise par 20261107138000) excepte « un
++--   jour déjà passé à Berlin (une correction après coup n'efface pas un jour envoyé) » :
++--   `if v_montag + v_d < v_heute then return 'ok'`. Elle ne sait pas distinguer un jour
++--   ENVOYÉ puis re-daté d'un jour AJOUTÉ après l'envoi, que l'homme n'a jamais vu. Le banc
++--   ④ (écrit le 06.11, date réelle) est rouge depuis le 11.11 : schicht_bestaetigen(mardi)
++--   est accepté. Le juge du client fait la même chose (parité ① verte au 12.11) : rien
++--   n'a régressé, c'est la règle d'exception qui ouvre le trou.
++--  ORDRE DU PROPRIÉTAIRE (06.11, cité par 20261106150600) : « ils peuvent même bestätigen
++--   des Schichten DU PASSÉ. Ça ne doit pas être le cas. »
++--
++--  CE QUE FAIT CE FICHIER (rien ne change tant que l'interrupteur est AUS) :
++--   ① schicht_nach_versand_streng_an() : read_from["schicht:nach_versand_streng"] = "an".
++--   ② schicht_antwort_richter (schicht_bestaetigen, trg_05 sur zuweisungen) : recréée À
++--     L'IDENTIQUE de 20261106150600, plus UN bloc : interrupteur AN, pour « bestaetigt »,
++--     une Schicht qui n'est 'ok' que par l'exception du jour passé (le juge rejoué SANS
++--     l'exception — p_heute = 1900-01-01 : seule la branche « jour passé » lit p_heute —
++--     ne dit pas 'ok') est refusée : 42501.
++--   ③ schicht_bestaetigbar_fuer_ma (woche_bestaetigen) : même condition, même interrupteur.
++--   Refus (abgelehnt) et pendeln : inchangés.
++--  LIMITE ASSUMÉE À AN : un jour ENVOYÉ puis re-daté après l'envoi par une autre écriture,
++--   SANS copie envoyée (régime d'avant le hotfix « Plan senden » du 07.11), n'est plus
++--   confirmable une fois passé. Sous le régime de la copie (20261107138000 ③), la copie
++--   de l'homme décide : un jour qu'il a reçu reste confirmable. → passage à AN : décision
++--   du propriétaire, une fois les semaines d'avant le 07.11 closes.
++--  DROITS : les trois fonctions gardent leurs grants (service_role seul ; elles sont
++--   appelées par des fonctions SECURITY DEFINER). Aucune table, aucune policy, aucune
++--   donnée, AUCUN DELETE. Rejouable (create or replace).
++--  CLIENT : à AN, le client (planSenden.js zelleBestaetigbar) propose encore la case passée ;
++--   le serveur refuse — FAUTE au client si l'interrupteur passe AN.
++--  ROLLBACK : interrupteur AUS (update public.app_config set value = value - 'schicht:nach_versand_streng'
++--   where key = 'read_from') ; les fonctions à AUS rendent exactement 20261106150600.
++--  Banc : src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
++-- =============================================================================
++
++create or replace function public.schicht_nach_versand_streng_an()
++returns boolean
++language sql
++stable
++security definer set search_path = public, pg_temp
++as $$
++  select coalesce((select c.value ->> 'schicht:nach_versand_streng' = 'an'
++                     from public.app_config c where c.key = 'read_from'
++                      and jsonb_typeof(c.value) = 'object'), false);
++$$;
++revoke all on function public.schicht_nach_versand_streng_an() from public, anon, authenticated;
++grant execute on function public.schicht_nach_versand_streng_an() to service_role;
++
++create or replace function public.schicht_antwort_richter(
++  p_source_key text, p_mitarbeiter uuid, p_status public.zuweisung_status)
++returns void
++language plpgsql
++stable
++security definer set search_path = public, pg_temp
++as $$
++declare
++  v_sicht text;
++begin
++  if p_status not in ('bestaetigt', 'abgelehnt', 'pendeln') then return; end if;
++  v_sicht := public.schicht_sicht_fuer_ma(p_source_key, p_mitarbeiter);
++  if p_status = 'bestaetigt' and v_sicht <> 'ok' then
++    raise exception 'Schicht noch nicht gesendet — Bestätigung nicht möglich' using errcode = '42501';
++  end if;
++  -- 20261111430000 : interrupteur AN — « ok » seulement par l'exception du jour passé = refus.
++  if p_status = 'bestaetigt' and public.schicht_nach_versand_streng_an()
++     and public.schicht_sicht_fuer_ma(p_source_key, p_mitarbeiter, date '1900-01-01') <> 'ok' then
++    raise exception 'Schicht nach dem Versand hinzugefügt — Bestätigung nicht möglich' using errcode = '42501';
++  end if;
++  if v_sicht = 'nie_gesendet' then
++    raise exception 'Schicht noch nicht gesendet — Antwort nicht möglich' using errcode = '42501';
++  end if;
++end $$;
++
++revoke all on function public.schicht_antwort_richter(text, uuid, public.zuweisung_status) from public, anon, authenticated;
++grant execute on function public.schicht_antwort_richter(text, uuid, public.zuweisung_status) to service_role;
++
++create or replace function public.schicht_bestaetigbar_fuer_ma(
++  p_source_key text, p_mitarbeiter uuid, p_heute date default null)
++returns boolean
++language sql
++stable
++security definer set search_path = public, pg_temp
++as $$ select public.schicht_sicht_fuer_ma(p_source_key, p_mitarbeiter, p_heute) = 'ok'
++         and (not public.schicht_nach_versand_streng_an()
++              or public.schicht_sicht_fuer_ma(p_source_key, p_mitarbeiter, date '1900-01-01') = 'ok') $$;
++
++revoke all on function public.schicht_bestaetigbar_fuer_ma(text, uuid, date) from public, anon, authenticated;
++grant execute on function public.schicht_bestaetigbar_fuer_ma(text, uuid, date) to service_role;

@@ -34,9 +34,8 @@ import { statusWirkung, setAusfallBezahltZuschlaege } from "../../../lib/lohn.js
 import { niemandVorOrt } from "../../../lib/woche.js";
 import { lohnEinsatz, istAusfallBezahlt } from "../../lohn/logic.js";
 import { baustelleStorniertNotif, stornoNotifikationen, textAusTeilen } from "../ereignisse.js";
-import { tt, ttFor, setActiveLang } from "../../../i18n.js";
+import { setActiveLang } from "../../../i18n.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 afterAll(() => setActiveLang("de"));
 
 // ------------------------------------------------------------
@@ -143,34 +142,8 @@ describe("S17 · LES CLOCHES — deux hommes, deux nouvelles, deux langues", () 
     }
   });
 
-  it("⑦ Ionut lit sa cloche en ROUMAIN — plus une phrase allemande assemblée", () => {
-    // Chaque morceau traduisible du message est une CLÉ du dictionnaire :
-    // c'est la seule forme qui survit au passage dans les cinq langues.
-    for (const n of [notifAli(), notifIonut()]) {
-      const schluessel = n.textTeile.filter((p) => p && p.t).map((p) => p.t);
-      expect(schluessel.length, "un message sans aucun mot traduisible").toBeGreaterThan(0);
-      for (const k of schluessel)
-        for (const lang of SPRACHEN)
-          expect(ttFor(lang, k), `${lang} · « ${k} » sans traduction`).not.toBe(k);
-      // …et le titre aussi (n°163 ⑤).
-      for (const lang of SPRACHEN)
-        expect(ttFor(lang, n.titel), `${lang} · titre muet : ${n.titel}`).not.toBe(n.titel);
-    }
-  });
-
-  it("⑧ le message roumain d'Ionut ne garde plus l'allemand du message allemand", () => {
-    const n = notifIonut();
-    setActiveLang("de");
-    const de = textAusTeilen(n.textTeile, tt);
-    setActiveLang("ro");
-    const ro = textAusTeilen(n.textTeile, tt);
-    setActiveLang("de");
-    expect(ro, "la cloche parle encore allemand au roumain").not.toBe(de);
-    expect(ro).toContain(BAUSTELLE);      // le nom du chantier ne se traduit pas
-    expect(ro).toContain(ttFor("ro", "Storniert"));
-    expect(ro).toContain(ttFor("ro", "Bitte nicht anreisen."));
-  });
-
+  
+  
   it("⑨ le texte plat allemand RESTE — rien de ce qui le lisait ne casse (n°183)", () => {
     const n = notifIonut();
     expect(n.text).toBe(

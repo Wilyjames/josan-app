@@ -10,6 +10,7 @@ import { describe, it, expect } from "vitest";
 import { siplaModell } from "../siplaModell.js";
 import { arbeitsstelle, planen, vonNach } from "../logic.js";
 import { pruefen } from "../pruefungen.js";
+import { hinweisArt } from "../dossier.js";
 import { warngeberAnzahl } from "../regeln.js";
 import { schulfall } from "./siplaFixture.js";
 
@@ -56,7 +57,13 @@ describe("① du SiPla à la Projektierung, d'un trait", () => {
     expect(b).toMatchObject({ verfahren: "handschalter", einschaltArt: "handschalter", blattArt: "warnsystem", quelle: "DGUV Regel 101-024, Anhang 4.1" });
     // 110 km/h pendant les travaux sous 120 km/h autorisés : une seule alerte,
     // celle qui demande si la vitesse réduite vaut sur toute l'approche.
-    expect(plan.hinweise).toEqual([{ code: "la_annaeherung_pruefen", gleis: "ngl1" }]);
+    expect(plan.hinweise.filter((h) => hinweisArt(h.code) !== "info")).toEqual([{ code: "la_annaeherung_pruefen", gleis: "ngl1" }]);
+    // Le reste se lit sans rien demander : la figure officielle de pose compte un Warngeber de
+    // plus que la règle de la maison, aucune marque de système n'est choisie, et les rappels
+    // des voies fermées (la Betra décide des Sh 2) et de la traversée des voies.
+    expect([...new Set(plan.hinweise.filter((h) => hinweisArt(h.code) === "info").map((h) => h.code))].sort()).toEqual([
+      "sh2_aufstellung_nach_betra", "sh2_sperrgrenzen_aus_betra", "system_ohne_grenzen_geprueft", "warngeber_aufstellregel_mehr", "weg_gleisquerung_frist_20",
+    ]);
   });
 
   it("édition 2023 : la ligne du signal s'appelle « Wa 2 »", () => {
@@ -191,5 +198,64 @@ describe("⑥ les contrôles", () => {
 
   it("le plan nomme une autre entreprise de sécurité", () => {
     expect(codes(pruefen(siplaModell(schulfall()), { eigenerName: "Andere Firma" }))).toContain("anderes_sicherungsunternehmen");
+  });
+});
+
+describe("⑧ le système posé et l'extinction de chaînes", () => {
+  const codes = (plan) => plan.hinweise.map((h) => h.code);
+
+  it("chaque feuille d'avertissement porte son système et sa liste de matériel ; sans choix, le profil sans marque", () => {
+    const plan = planen(siplaModell(schulfall()));
+    expect(plan.blaetter[0].system).toEqual({ id: "generisch", hersteller: null, baureihe: null });
+    expect(plan.blaetter[0].stueckliste.warngeber.gesamt).toBe(plan.blaetter[0].warngeber.gesamt);
+    expect(codes(plan).filter((c) => c === "system_ohne_grenzen_geprueft")).toHaveLength(1);
+  });
+
+  it("un fabricant choisi : son nom sur la feuille, ses limites contrôlées, plus de ligne « sans marque »", () => {
+    const plan = planen(siplaModell(schulfall()), { systemProfil: "zoellner_mfw" });
+    expect(plan.blaetter[0].system).toMatchObject({ id: "zoellner_mfw", hersteller: "ZÖLLNER Signal GmbH" });
+    expect(codes(plan)).not.toContain("system_ohne_grenzen_geprueft");
+    expect(codes(plan)).not.toContain("system_profil_unbekannt");
+  });
+
+  it("un système inconnu bloque, il n'est jamais remplacé en silence", () => {
+    const plan = planen(siplaModell(schulfall()), { systemProfil: "gibt_es_nicht" });
+    expect(codes(plan)).toContain("system_profil_unbekannt");
+    expect(plan.blaetter[0].stueckliste).toBeNull();
+  });
+
+  it("un plan de postes n'a ni système ni liste de matériel", () => {
+    const plan = planen(siplaModell(schulfall({ ngl1: { massnahme: 8 } })));
+    for (const b of plan.blaetter) { expect(b.system).toBeUndefined(); expect(b.stueckliste).toBeUndefined(); }
+    expect(codes(plan)).not.toContain("system_ohne_grenzen_geprueft");
+  });
+
+  it("2.12 « entfällt » : 3.6 reste « entfällt », pas d'Anlage 3", () => {
+    const plan = planen(siplaModell(schulfall()));
+    expect(plan.abschnitt3["3.6"]).toBe("entfällt");
+    expect(plan.abschnitt3.anlage3).toBe(false);
+    expect(plan.kettenAusschaltung).toMatchObject({ art: "keine", anlage3: false });
+  });
+
+  it("2.12 éteint des chaînes : 3.6 attend le texte du planificateur (bloquant), puis le porte ; l'Anlage 3 est due", () => {
+    const modell = siplaModell(schulfall({ texte: { t212: "gemäß Bauablaufplan bei den ATWS-Ketten in deren Bereich nicht gearbeitet wird" } }));
+    const ohne = planen(modell);
+    expect(ohne.abschnitt3["3.6"]).toBeNull();
+    expect(ohne.abschnitt3.anlage3).toBe(true);
+    expect(codes(ohne)).toEqual(expect.arrayContaining(["ketten_ausschaltung_vorgesehen", "warnbereichsgrenzen_kennzeichnung_fehlt"]));
+    const mit = planen(modell, { kennzeichnung36: "Rot-weiße Flatterleine an jeder Warnbereichsgrenze" });
+    expect(mit.abschnitt3["3.6"]).toBe("Rot-weiße Flatterleine an jeder Warnbereichsgrenze");
+    expect(codes(mit)).not.toContain("warnbereichsgrenzen_kennzeichnung_fehlt");
+    expect(mit.kettenAusschaltung.art).toBe("bauablaufplan");
+  });
+
+  it("les 150 m du Handschalter en voie non fermée : éteint, la question est posée ; allumé, la distance s'allonge et la question tombe", () => {
+    const modell = siplaModell(schulfall({ ngl1: { massnahme: 5 } }));
+    const aus = planen(modell);
+    const an = planen(modell, { handschalterVerlaengerung: true });
+    expect(aus.blaetter[0].einschaltArt).toBe("handschalter");
+    expect(an.blaetter[0].links.annaeherungsstreckeM).toBe(aus.blaetter[0].links.annaeherungsstreckeM + 150);
+    expect(an.blaetter[0].rechts.annaeherungsstreckeM).toBe(aus.blaetter[0].rechts.annaeherungsstreckeM + 150);
+    expect(codes(an)).not.toContain("handschalter_agl_150m_pruefen");
   });
 });

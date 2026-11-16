@@ -15,7 +15,8 @@
 //  PAS. Une correction crée un nouvel événement qui pointe l'ancien.
 // ============================================================
 import { clean, euro } from "../lib/format.js";
-import { berlinTag } from "../lib/dates.js";
+import { berlinTag, isoTageLesbar, DAYS } from "../lib/dates.js";
+import { DROLE_LABEL } from "../lib/roles.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -44,7 +45,7 @@ export function konsequenzen(wirkung = {}) {
   // point de consequence qui annonce qu il n y a pas de consequence. Les deux
   // lisent desormais le nombre arrondi.
   if (w.lohnStunden != null && R2(+w.lohnStunden) !== 0)
-    P("lohn", `${R2(w.lohnStunden) > 0 ? "+" : ""}${R2(w.lohnStunden)} h im Lohn`);
+    P("lohn", `${R2(w.lohnStunden) > 0 ? "+" : ""}${String(R2(w.lohnStunden)).replace(".", ",")} h im Lohn`);   // K3 (mod-lib, 11.11) : virgule allemande (« +1,5 h »)
   if (w.statistik) P("statistik", "Statistik neu gerechnet");
   if (+w.ln > 0) P("ln", `${w.ln} Leistungsnachweis(e) betroffen`);
   if (+w.notifikationen > 0) P("meldung", `${w.notifikationen} Benachrichtigung(en) verschickt`);
@@ -120,14 +121,52 @@ export function mitKorrekturen(eintraege = []) {
 /** Le texte lisible d'une référence — `{ tag, name, schichtKey }` devient
  *  « tag: … · name: … ». La recherche libre doit pouvoir l'atteindre :
  *  c'est là que vivent les noms de chantier et les clés de Schicht. */
-export function refText(ref) {
+export function refText(ref) { return refTextRoh(ref, false); }
+// P020-F7 (11.11.2026) : à l'AFFICHAGE (`bezugText`, `kurz`), une valeur UUID (« korrigiert: <36 signes> »)
+// se montre courte, « #8 signes », comme pour un `ref` chaîne (n°136). `refText` lui-même garde
+// l'identifiant entier : la recherche libre (`verlaufSuchen`) doit toujours l'atteindre.
+const UUID_WERT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function refTextRoh(ref, kurz) {
   if (!ref) return "";
   if (typeof ref === "string") return ref;
   return Object.entries(ref)
     .filter(([, v]) => v != null && v !== "")
-    .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`)
+    .map(([k, v]) => (kurz && typeof v === "string" && UUID_WERT.test(v) ? `${k}: #${v.slice(0, 8)}` : paarLesbar(k, v, ref)))
     .join(" · ");
 }
+
+// ============================================================
+//  AUD-D19-G1-009 (04.11.2026) — LE VERLAUF MONTRAIT LA CELLULE MACHINE.
+//  « bi: 6 · tag: 3 · datum: 2026-11-26 · weekTag: 23.11-29 » : l'index du
+//  Kasten (base 0), l'index du jour, le jour ISO et le nom de champ de la
+//  semaine. Ces quatre clés sont celles de la cellule du Wochenplan ; elles
+//  se lisent désormais « Kasten 7 · Donnerstag · Datum 26.11.2026 · Woche
+//  23.11-29… ». `tag` n'est traduit QUE s'il est un index 0–6 (une semaine
+//  « 10.08-16.08.26 » rangée sous `tag` reste telle quelle, n°136). Tout
+//  autre jour ISO d'une valeur passe en TT.MM.JJJJ. Les autres clés gardent
+//  leur nom : la recherche libre (`verlaufSuchen`) les atteint toujours.
+// ============================================================
+const ZELLE_WORT = Object.freeze({ bi: "Kasten", datum: "Datum", weekTag: "Woche" });
+function paarLesbar(k, v, alle) {
+  if (v !== null && typeof v === "object") return `${k}: ${JSON.stringify(v)}`;
+  const s = String(v);
+  // P020-F15 (11.11.2026) : la ligne « Mitteilung gesendet » (details { typ, an, prioritaet },
+  // notifications/repository.js) se lisait en codes internes. Seulement sur CETTE forme
+  // (`an` ET `prioritaet` présents) : ailleurs, `typ` et `an` gardent leur écriture.
+  if (alle && "an" in alle && "prioritaet" in alle) {
+    if (k === "typ") { const w = s.replace(/[_-]+/g, " ").trim(); return `Art: ${w.charAt(0).toUpperCase()}${w.slice(1)}`; }
+    if (k === "an" && /^dispo:[a-z_]+$/.test(s)) return `an: ${DROLE_LABEL[s.slice(6)] || s.slice(6)}`;
+    if (k === "prioritaet") return `Priorität: ${s.charAt(0).toUpperCase()}${s.slice(1)}`;
+  }
+  if (k === "bi" && /^\d+$/.test(s)) return `${ZELLE_WORT.bi} ${Number(s) + 1}`;
+  if (k === "tag" && /^[0-6]$/.test(s) && alle && ("bi" in alle || "datum" in alle || "weekTag" in alle)) return DAYS[Number(s)];
+  if (ZELLE_WORT[k]) return `${ZELLE_WORT[k]} ${isoTageLesbar(s)}`;
+  return `${k}: ${isoTageLesbar(s)}`;
+}
+/** Une clé technique « art:id:…:… » (zuweisung:m04:23,
+ *  material-rg-faellig:…:2026-09-24:ma:m03) : un identifiant, pas un sujet. */
+// P070-09 : la clé peut porter un nom (espaces) et des segments en « | » (uk-pruefung:nom|lieu|date).
+const TECHNISCHER_SCHLUESSEL = /^[a-z][a-z0-9_-]*:[^\s·][^·]*[:|][^·]+$/i;
 
 // ============================================================
 //  14.08 · DÉFAUT n°136 — LE JOURNAL DISAIT « b5df3f5b-b1f3-4ab9… ».
@@ -160,13 +199,18 @@ const NUR_ID = /^[0-9a-z]{6,12}$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4
  *  qui se lit — et l'identifiant reste, raccourci, pour retrouver le dossier. */
 export function bezugText(ereignis) {
   const e = ereignis || {};
-  if (typeof e.ref !== "string" || !NUR_ID.test(e.ref)) return refText(e.ref);
+  // AUD-D19-G1-009 : une clé technique se traite comme un identifiant — le
+  // sujet se lit dans `details` quand il y est ; sans `details`, la clé reste
+  // (rien n'est caché sans remplaçant).
+  const technisch = typeof e.ref === "string" && TECHNISCHER_SCHLUESSEL.test(e.ref);
+  if (typeof e.ref !== "string" || (!NUR_ID.test(e.ref) && !technisch)) return refTextRoh(e.ref, true);
   const d = e.details && typeof e.details === "object" && !Array.isArray(e.details)
     ? Object.entries(e.details)
         .filter(([k, v]) => v != null && v !== "" && typeof v !== "object" && k !== "wirkung")
-        .map(([k, v]) => `${k}: ${v}`)
+        .map(([k, v]) => paarLesbar(k, v, e.details))
         .join(" · ")
     : "";
+  if (technisch) return d || e.ref;
   return d ? `${d} · #${e.ref.slice(0, 8)}` : e.ref;
 }
 

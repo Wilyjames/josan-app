@@ -147,7 +147,7 @@
 //      Jamais de rechargement : une page qui ecrit encore perd son ecriture.
 //
 //    ③ ON POSAIT UN FAIT SANS VERIFIER SA PORTE DE RETOUR, ET LE MONDE EST
-//      RESTE CASSE (regle F de Wilfrid). `kostenWiederherstellen`
+//      RESTE CASSE (regle F de Proprietaire). `kostenWiederherstellen`
 //      (repository.js:2479) et `psaLieferungStornieren` (repository.js:2713)
 //      passent par `monatsWache` sur la DATE DE LA PIECE ; le mois 2026-10 a
 //      ete clos par un autre lot PENDANT le balayage, entre l aller et le
@@ -1667,7 +1667,7 @@ async function medDokumentAnlegen(page, { ablauf = null, datum, datei = null }) 
  *  pictogramme (VerwaltungBereich.jsx l.241). ② Le `<summary>` de l archive
  *  s ecrit « 🗃 {tt("Archivierte Dokumente")} » : meme regle, on vise 🗃. */
 async function archivOeffnen(page, o) {
-  const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine", Z_KASTEN);
+  const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen", Z_KASTEN);
   if (!nav.ok) return { ok: false, grund: nav.grund };
   let wahl = await op(page, { op: "feldSel", spec: Z_KASTEN, sel: "select.w-text", wert: maName(MED_MA) });
   // 09.10.2026 : sous la JosanWahl (`verwaltung.ma-wahl`), l homme se

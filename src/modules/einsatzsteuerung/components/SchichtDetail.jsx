@@ -46,7 +46,7 @@
 //  `eigentum`, `einweisung`, `arbeit`, `bemerkungen` ; le rapport de
 //  cette mission les liste avec la recette qui les joue.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; const zeitLesbar = (x) => (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(x || "")) ? berlinZeit(x) : x);   // D1 : le texte libre reste tel quel
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // 29.09.2026, reprise B2 — `tt` VIENT DU DICTIONNAIRE, PAS DE L APPELANT.
 // Le premier jet recevait `tt` en propriete, avec `(s) => s` par defaut. Deux
@@ -57,6 +57,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // rougit, et personne ne voit que la traduction n'a jamais ete demandee.
 // Toute la maison importe `tt` (MonatsAbschluss.jsx l.13) ; on s'aligne.
 import { tt } from "../../../i18n.js";
+import { anrufHref } from "../../../lib/kontakt.js"; import { berlinZeit } from "../../../lib/dates.js";   // revue 11.11 TRANCHÉ (D1) : un horodatage se lit à l'heure de Berlin
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre ecrans, sans JSX :
 // l'hote est monte une fois par App.jsx, ce fichier ne fait que demander.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
@@ -68,6 +69,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
 // les deux illisibles.
 import NachweisPanel from "./NachweisPanel.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { neueTechnischeId } from "../../../lib/elementSid.js";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
@@ -135,7 +137,11 @@ export default function SchichtDetail({
   // LIT au lieu de le redemander : le matériel planifié (lignes de commande
   // de `materialAusPlan`, `null` = non câblé), le Kunde et l'A-Nummer du jour.
   planMaterial = null, planKunde = "", planAnr = "", planOrt = "",
-  // 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ». La
+  // 04.11.2026 · AUD-D04-G2-009 — l'Ansprechpartner saisi dans la ligne du
+  // plan (`day.ap`) : « Noch kein Kontakt hinterlegt » se lisait sous une
+  // Schicht qui en portait un. Il se montre ici, en lecture, avec sa source.
+  planAp = "",
+  // 01.10.2026 · Proprietaire : « il doit avoir l espace pour le Anummer ». La
   // porte du jour : l'A-Nummer saisie ici s'écrit dans `day.anr`.
   onAnrAendern, onKundeAendern, kundenNamen = [],
   // PHASE C · 29.09.2026 (clause 219) — la cle du chantier, `${week.tag}|${bi}`,
@@ -333,7 +339,14 @@ export default function SchichtDetail({
       {/* ---------------- KONTAKTE ---------------- */}
       <div className="sd-sek" data-anker="schicht-detail.kontakte">
         <h4 className="sd-sek-h">{tt("Kontakte")}{kontakte.length ? <span className="sd-zahl">{kontakte.length}</span> : null}</h4>
-        {kontakte.length === 0 && (
+        {String(planAp || "").trim() && (
+          <div className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.plan-ap">
+            <span className="wchip slate">{tt("Ansprechpartner")}</span>
+            <span className="sd-wert">{String(planAp).trim()}</span>
+            <span className="fns">{tt("Quelle")}: {tt("Wochenplan")}</span>
+          </div>
+        )}
+        {kontakte.length === 0 && !String(planAp || "").trim() && (
           <div className="empty sd-leer" data-anker="schicht-detail.kontakte.leer">
             {tt("Noch kein Kontakt hinterlegt — weder die Dispo-Mappe noch eine Hand hat hier einen eingetragen.")}
           </div>
@@ -342,7 +355,8 @@ export default function SchichtDetail({
           <div key={k.art + "-" + ri} className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.zeile">
             <span className="wchip slate">{tt(KONTAKT_LABEL[k.art] || k.art)}</span>
             <span className="sd-wert">{k.name || tt("noch einzutragen")}</span>
-            <span className="sd-wert sd-tel">{k.tel || ""}</span>
+            {/* 06.11.2026 · lot « anrufen » : le numéro du contact s'appelle d'un geste. */}
+            <span className="sd-wert sd-tel">{anrufHref(k.tel) ? <a href={anrufHref(k.tel)} data-anker="schicht-detail.kontakte.anrufen">📞 {k.tel}</a> : (k.tel || "")}</span>
             <span className="sd-wert">{k.ort || ""}</span>
             <span className="sd-wert">{k.zeit || ""}</span>
             <span className="wchip slate sd-geltung">{tt(GELTUNG_LABEL[k.geltung] || k.geltung)}</span>
@@ -404,7 +418,7 @@ export default function SchichtDetail({
               <span className="wchip amber">{tt("Vorgeschlagen")}</span>
             )}
             {h.klassifizierung === KLASSIFIZIERUNG.BESTAETIGT && (
-              <span className="wchip slate">{tt("Bestätigt")}{h.bestaetigtAm ? " · " + h.bestaetigtAm : ""}</span>
+              <span className="wchip slate">{tt("Bestätigt")}{h.bestaetigtAm ? " · " + zeitLesbar(h.bestaetigtAm) : ""}</span>
             )}
             <QuellePastille wert={h} />
             <Roh wert={h} />
@@ -472,7 +486,7 @@ export default function SchichtDetail({
               title={!String(neuerHinweis.text).trim() ? tt("Ein Hinweis braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => hinweisSetzen(zed, {
-                  id: "h" + Date.now(), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
+                  id: neueTechnischeId("h"), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
                   kritisch: neuerHinweis.kritisch, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
@@ -483,7 +497,7 @@ export default function SchichtDetail({
       </div>
 
       {/* ---------------- EIGENTUM DER MASSNAHME ----------------
-          01.10.2026 · Wilfrid : « quand on choisi eigentum der maßnahme ca ne
+          01.10.2026 · Proprietaire : « quand on choisi eigentum der maßnahme ca ne
           fnctionne pas » et « si le eigentum der maßnahme est josan...tout doit
           aller chez josan ( personal , material , leistung usw..) si c est une
           fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place ».
@@ -547,7 +561,7 @@ export default function SchichtDetail({
           <span className={"wchip " + (einweisung && einweisung.status === "nachweis_erhalten" ? "green" : "amber")}>
             {tt(EINWEISUNG_LABEL[(einweisung && einweisung.status) || "zu_tun"])}
           </span>
-          {einweisung && einweisung.zeit && <span className="sd-wert">{einweisung.zeit}</span>}
+          {einweisung && einweisung.zeit && <span className="sd-wert">{zeitLesbar(einweisung.zeit)}</span>}
           {einweisung && einweisung.akteur && <span className="sd-wert">{einweisung.akteur}</span>}
         </div>
         {!lesen && (
@@ -572,9 +586,12 @@ export default function SchichtDetail({
             <span className="sd-wert sd-eigentum-f">{tt(label)}</span>
             {lesen
               ? <span className="sd-wert">{zed[feld] || tt("noch einzutragen")}</span>
-              : <input className="inp" aria-label={tt(label)} value={zed[feld] || ""}
+              /* 27.10.2026 · R3.3 — geschrieben wird beim Verlassen/Enter, nicht je
+                 Taste: textFeldSetzen trimmt, und ein Leerzeichen am Ende verschwand
+                 sofort wieder (« Gleis 3 » wurde « Gleis3 »). */
+              : <GeduldigesFeld className="inp" aria-label={tt(label)} value={zed[feld] || ""}
                 placeholder={tt("noch einzutragen")}
-                onChange={(e) => aendern(() => textFeldSetzen(zed, feld, e.target.value))} />}
+                onCommit={(wert) => aendern(() => textFeldSetzen(zed, feld, wert))} />}
           </div>
         ))}
         {/* 29.09.2026 · Wortlaut 247 — « le betra doit tjrs ce prendre dans
@@ -587,9 +604,9 @@ export default function SchichtDetail({
           <span className="sd-wert sd-eigentum-f">{tt("Betra")}</span>
           {lesen
             ? <span className="sd-wert">{zed.betra || tt("noch einzutragen")}</span>
-            : <input className="inp" aria-label={tt("Betra")} value={zed.betra || ""}
+            : <GeduldigesFeld className="inp" aria-label={tt("Betra")} value={zed.betra || ""}
               placeholder={tt("noch einzutragen")}
-              onChange={(e) => aendern(() => textFeldSetzen(zed, "betra", e.target.value))} />}
+              onCommit={(wert) => aendern(() => textFeldSetzen(zed, "betra", wert))} />}
         </div>
       </div>
 
@@ -605,7 +622,7 @@ export default function SchichtDetail({
           <div key={(b.id || "b") + "-" + i} className="sd-zeile sd-bemerkung"
             data-anker="schicht-detail.bemerkungen.zeile">
             <span className="sd-wert sd-bemerkung-t">{b.text}</span>
-            <span className="sd-wert sd-mini">{[b.autor, b.zeit].filter(Boolean).join(" · ")}</span>
+            <span className="sd-wert sd-mini">{[b.autor, zeitLesbar(b.zeit)].filter(Boolean).join(" · ")}</span>
             <span className="wchip slate sd-geltung">{tt(GELTUNG_LABEL[b.geltung] || b.geltung)}</span>
             <QuellePastille wert={b} />
             <Roh wert={b} />
@@ -620,7 +637,7 @@ export default function SchichtDetail({
               title={!String(neueBemerkung).trim() ? tt("Eine Bemerkung braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => bemerkungHinzufuegen(zed, {
-                  id: "b" + Date.now(), text: neueBemerkung, autor: akteur, zeit: jetzt(),
+                  id: neueTechnischeId("b"), text: neueBemerkung, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
                 if (ok) setNeueBemerkung("");
@@ -657,7 +674,7 @@ export default function SchichtDetail({
             planMaterial={planMaterial} planKunde={planKunde} planAnr={planAnr} planOrt={planOrt}
             onAnrAendern={onAnrAendern} onKundeAendern={onKundeAendern} kundenNamen={kundenNamen}
             onNachweisAendern={onNachweisAendern}
-            onLnwAendern={(zNeu) => aendern(() => zNeu)}
+            onLnwAendern={(zNeu) => aendern(() => { const n = { ...zed }; if (zNeu && zNeu.lnw) n.lnw = zNeu.lnw; else delete n.lnw; return n; })}   /* 11.11 (audit F12) : le Nachweis du jour n'écrit QUE z.lnw — il remplaçait tout le Zusatz */
             onPersonAendern={onPersonAendern} />
         </div>
       )}

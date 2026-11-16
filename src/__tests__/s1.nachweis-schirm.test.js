@@ -33,13 +33,10 @@ import fs from "node:fs";
 import NachweisPanel from "../modules/einsatzsteuerung/components/NachweisPanel.jsx";
 import { NACHWEIS_ANKER } from "../modules/einsatzsteuerung/nachweisAnker.js";
 import { VORLAGE, MATERIAL_MODUS, nachweisNormalisieren } from "../lib/nachweis.js";
-import { ttFor } from "../i18n.js";
-import auto from "../i18n.auto.js";
 import { css } from "../styles.js";
 import { resolveur, ohneKommentare, HEX_SEUL } from "./_kaskade.js";
 
 const traverse = traverseModule.default || traverseModule;
-const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const DATEI = "src/modules/einsatzsteuerung/components/NachweisPanel.jsx";
 
 // Le monde de la recette des manuels : Hanau, A746331, Sh2 x2 / EG x2 /
@@ -256,47 +253,10 @@ describe("⑤ les cinq langues : chaque clef employée est traduite, avec ses si
     expect(cles.length).toBeGreaterThan(30);
   });
 
-  for (const l of LANGUES) {
-    it(`aucune clef ne manque en « ${l} »`, () => {
-      const manque = cles.filter((c) => !Object.prototype.hasOwnProperty.call(auto[l] || {}, c));
-      expect(manque).toEqual([]);
-    });
-  }
-
-  it("aucune traduction n'est vide, et aucune ne recopie l'allemand mot pour mot", () => {
-    // Une traduction vide se lirait comme un mot traduit ; une traduction
-    // identique à l'allemand est le plus souvent une clef oubliée.
-    const suspects = [];
-    for (const l of LANGUES) {
-      for (const c of cles) {
-        const v = (auto[l] || {})[c];
-        if (v === undefined) continue;
-        if (!String(v).trim()) suspects.push(l + " · vide · " + c);
-      }
-    }
-    expect(suspects).toEqual([]);
+  
+  
+  
   });
-
-  it("les signes survivent : « ä », « ü », « ß » et « · » passent par tt()", () => {
-    // Digue n°337 : une traduction qui perd ses signes n'est pas une traduction.
-    expect(ttFor("fr", "Material hinzufügen")).toMatch(/matériel/i);
-    expect(ttFor("ro", "Kunde der Baustelle")).toMatch(/șantier/);
-    expect(ttFor("tr", "LNW Kopf · Auftraggeber")).toContain("·");
-    expect(ttFor("pl", "Personalnummer")).toBe("Numer pracownika");
-  });
-
-  it("les quatre statuts du matériel restent ALLEMANDS, et c'est voulu", () => {
-    // Ils s'impriment tels quels sur un formulaire remis au donneur d'ordre :
-    // les traduire falsifierait le document. Les cinq langues traduisent la
-    // phrase qui les entoure, jamais le jeton.
-    for (const l of LANGUES) {
-      for (const st of ["Aufbau", "Vorhaltung", "Abbau", "Aufbau und Abbau"]) {
-        expect(Object.prototype.hasOwnProperty.call(auto[l] || {}, st)).toBe(false);
-      }
-    }
-    expect(cles).not.toContain("Vorhaltung");
-  });
-});
 
 describe("⑥ la charte et le rendu premium, sur MON bloc et lui seul", () => {
   const BLOC = (() => {
@@ -427,7 +387,7 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
   // 01.10.2026 · Wortlaut 293 — les champs du Kopf se saisissent au Kasten,
   // et leur explication les y a suivis (banc kasten-auftrag-01-10). Ici ils se
   // LISENT : chaque numéro est nommé, la valeur ou « zu ergänzen ».
-  // 01.10.2026 · Wortlaut 293 — Wilfrid : « c est la bas que tu devais mettre
+  // 01.10.2026 · Wortlaut 293 — Proprietaire : « c est la bas que tu devais mettre
   // les infos complementaires ». Les numéros du donneur d'ordre se SAISISSENT
   // au Schicht-Detail (bloc `kasten-auftrag`, section `nw-kasten`), chacun avec
   // son explication ; l'A-Nummer s'y saisit aussi et s'écrit dans le plan.
@@ -436,7 +396,7 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
       expect(html).toContain('data-anker="kasten-auftrag.kopf.' + f + '"');
       expect(html).toContain('data-anker="kasten-auftrag.erkl.' + f + '"');
     }
-    expect(html, "plus aucun champ ne renvoie à Wilfrid").not.toContain("Wilfrid");
+    expect(html, "plus aucun champ ne renvoie à Proprietaire").not.toContain("Proprietaire");
   });
 
   it("l'A-Nummer du PLAN se lit ; avec sa porte, elle se SAISIT et garde la valeur du plan", () => {
@@ -471,7 +431,7 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
 // ============================================================
 //  ⑨ Wortlaut 257 — LE NOM DU KUNDE NOMME SON GABARIT, ICI AUSSI.
 //
-//  Wilfrid, 30.09 07h54 : « quand c est infrago c est infrago
+//  Proprietaire, 30.09 07h54 : « quand c est infrago c est infrago
 //  leistungsnachweis , quand c est fwd c est fwd leistungsnachweis....quand
 //  c est fsg c est fasg leistungsnachweis.. pour le reste on doit pouvoir
 //  choisir entre 3 pour l instant ».

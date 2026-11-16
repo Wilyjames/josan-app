@@ -61,14 +61,13 @@ describe("BUGS-947 L04 · S062 · l import Excel ne perd plus ni chiffre ni pers
     expect(r.stammdaten.mitarbeiter.map((m) => m.name)).toContain("MA 240");
   });
 
-  it("④ S062-8 — sans telephone, le PIN n est pas « 0000 »", () => {
+  // 27.10.2026 (R3.2) : plus strict que « pas 0000 » — l'import ne pose plus aucun PIN
+  // (connexion PIN éteinte), ni de fiche ni de dispoPin « 2026 ».
+  it("④ S062-8 — l import ne pose plus de PIN (ni « 0000 », ni de telephone, ni dispoPin)", () => {
     const r = parseWorkbook(classeurStammdaten([
-      { name: "Anna Weber", tel: "" }, { name: "Bogdan Klein", tel: "" }]));
-    const pins = r.stammdaten.mitarbeiter.map((m) => m.pin);
-    for (const p of pins) {
-      expect(p, "quatre chiffres").toMatch(/^\d{4}$/);
-      expect(p, "et pas la constante que la porte de connexion acceptait aussi").not.toBe("0000");
-    }
+      { name: "Anna Weber", tel: "" }, { name: "Bogdan Klein", tel: "0170 1234567" }]));
+    for (const m of r.stammdaten.mitarbeiter) expect(m.pin, m.name).toBeUndefined();
+    expect(r.stammdaten.dispoPin).toBeUndefined();
     expect(neuePin()).toMatch(/^\d{4}$/);
   });
 

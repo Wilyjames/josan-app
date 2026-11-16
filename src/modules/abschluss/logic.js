@@ -13,13 +13,30 @@
 //  Le point 2 est le vrai sujet. Un drapeau « clôturé » sans photo ne protège
 //  rien : les chiffres continuent de bouger sous le drapeau.
 //
-//  03.09.2026 — WILFRID TRANCHE (Q49) : le brut de la photo est le brut
+//  03.09.2026 — PROPRIETAIRE TRANCHE (Q49) : le brut de la photo est le brut
 //  EXACT (`summe.brutto`), jamais `summe.bruttoGerundet`. Une seule autorité
 //  pour l'argent du mois, la même que l'Auszahlung, le CSV et le DATEV.
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { tt } from "../../i18n.js";
-import { lnKey } from "../ln/logic.js";
+import { lnKey, lnRecMitInhalt, lnVorhanden } from "../ln/logic.js";
+import { lnBaustellenboxen } from "../ln/management.js";   // 12.11 abschluss-ln-box : la règle de l'écran 07, pas une copie
+
+/** 12.11.2026 · abschluss-ln-box (M2, écart chef-lib-a) — les clés de Schicht que l'ÉCRAN 07 tient pour
+ *  « LN liegt vor » : la box entière quand SA ligne l'est (Zeitraum bestätigt, haken sur tous les jours,
+ *  pièce dérivée), sinon chaque jour dont la ligne l'est (rec propre, rec couvrant par sa période, haken).
+ *  Lu par la clôture SEULEMENT quand l'hôte passe `wochen` (interrupteur ln:vorbereitet_nur_auf_wunsch). */
+export function lnVorhandenLautBox(wochen, lnState = {}, nurTags = null) {
+  const da = new Set();
+  for (const week of wochen || []) {
+    if (!week || (nurTags && !nurTags.has(week.tag))) continue;
+    for (const box of lnBaustellenboxen(week, lnState || {})) {
+      const ganz = lnVorhanden(box.lnStatus);
+      for (const t of box.tage || []) if (ganz || lnVorhanden(t.lnStatus)) da.add(t.key);
+    }
+  }
+  return da;
+}
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 
@@ -67,6 +84,7 @@ const anzahl = (n) => Math.max(0, +n || 0);
 
 /** Les points qui doivent être en ordre avant de fermer. Chacun est une
  *  question simple à laquelle on répond oui ou non — pas un score. */
+export const NICHT_BESTAETIGT_HINWEIS = "Nicht bestätigte Stunden werden nicht bezahlt, solange der Mitarbeiter sie nicht bestätigt hat — sie fehlen im Lohn dieses Monats.";
 export function abschlussPruefung({
   einsaetze = [], statusMap = null, lnState = {}, offeneBelege = 0,
   offeneVorschlaege = 0, offeneIstZeiten = 0, monat = null,
@@ -82,7 +100,11 @@ export function abschlussPruefung({
   // pas se déclarer prêt pendant qu'un euro est encore en discussion entre le
   // Lohnbüro et l'Einsatzleitung. Le compte vient de `offeneFaelleImMonat`
   // (modules/lohn/klaerung.js), seule autorité de ce fait.
-  offeneKlaerungen = 0,
+  offeneKlaerungen = 0, offeneKonstate = 0, konstatPflicht = false,   // FAUTE-A2-partiels-21 (13.11) : les constats de Durchführung ouverts du mois ; `konstatPflicht` = interrupteur (lu par l'appelant, la fonction reste pure)
+  // 12.11.2026 · abschluss-ln-box : les semaines du plan, passées par l'hôte SOUS ln:vorbereitet_nur_auf_wunsch
+  // seulement. Absent ou null : la clôture de c502, mot pour mot. Présent : le point LN AJOUTE ce que l'écran 07
+  // tient pour présent (lnVorhandenLautBox) — il n'enlève jamais une couverture d'hier.
+  wochen = null,
   // ============================================================
   //  05.09.2026 · KONF2 · S06 — LE NACHWEIS QUE LA CLÔTURE NE VOYAIT PAS.
   //
@@ -113,8 +135,8 @@ export function abschlussPruefung({
   //  n'est pas accepté. Défaut `[]` — tout appelant qui l'ignore garde
   //  exactement le comportement d'avant.
   // ============================================================
-  nachweisTage = [],
-} = {}) {
+  nachweisTage = [], nurBestaetigt = undefined,   /* audit 10.11 Lohn m1 : la Konfig « nur bestätigt » — absente, elle se lit dans `statusMap` (posé seulement quand elle est active) */
+} = {}) { if (nurBestaetigt === undefined) nurBestaetigt = !!statusMap;
   // « Un contrôle sans mois nommé se déclare prêt » (02.09.2026, agents).
   // `monat = null` par défaut : `monatVon(date) === null` ne retenait que les
   // dates ILLISIBLES — donc zéro Einsatz, zéro point ouvert, et la pastille
@@ -136,7 +158,7 @@ export function abschlussPruefung({
   // que personne n'ait dit qu'elle a été faite.
   const unbestaetigt = statusMap
     ? zaehlende.filter((e) => {
-      const st = statusMap.get ? statusMap.get(e.id) : null;
+      if (e.zusagePflicht === false) return false; const st = statusMap.get ? statusMap.get(e.id) : null;   // P058-1 : un Ausfall bezahlt n’a pas à être confirmé (comme lib/woche.js)
       return !st || (st.st || st) !== "bestaetigt";
     }).length
     : 0;
@@ -155,7 +177,8 @@ export function abschlussPruefung({
   // avait fait le n°262.
   const lnOffen = (rec) => !rec
     || (rec.st !== "geprueft" && rec.st !== "excel" && rec.st !== "whatsapp");
-  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k])).length;
+  const laut07 = Array.isArray(wochen) ? lnVorhandenLautBox(wochen, lnState, new Set(zaehlende.map((e) => e.weekTag).concat((nachweisTage || []).map((t) => t && String(t.key || "").split("|")[0])))) : null;   // 12.11 abschluss-ln-box
+  const ohneLn = [...schichtSchluessel].filter((k) => lnOffen(lnState[k]) && !(laut07 && laut07.has(k))).length;
   // S06 (KONF2) — LES NACHWEISE SANS SCHICHT. Le mois ne se déclare pas prêt
   // pendant qu'un Leistungsnachweis qu'il TIENT n'est pas accepté, même si
   // plus aucun nom ne porte sa journée. L'exclusion se fait sur TOUS les
@@ -168,16 +191,16 @@ export function abschlussPruefung({
   (nachweisTage || []).forEach((t) => {
     if (!t || !t.key || !t.date || mitNamen.has(t.key)) return;
     if (!monatOk || monatVon(t.date) !== monat) return;
-    const rec = lnState[t.key];
+    const rec = lnRecMitInhalt(lnState[t.key]);   // la coquille vide = pas de rec
     // Pas de rec = personne n'a rien déposé et personne n'a rien promis : on
     // ne fabrique pas un manque là où la maison ne tient rien.
-    if (rec && lnOffen(rec)) ohneSchicht.add(t.key);
+    if (rec && lnOffen(rec) && !(laut07 && laut07.has(t.key))) ohneSchicht.add(t.key);   // 12.11 abschluss-ln-box
   });
   const ohneLnGesamt = ohneLn + ohneSchicht.size;
 
   const punkte = [
     { id: "bestaetigt", label: "Alle Stunden bestätigt", offen: unbestaetigt,
-      hinweis: "Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat." },
+      hinweis: nurBestaetigt === false ? "Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat." : NICHT_BESTAETIGT_HINWEIS },   // audit 10.11 Lohn m1 : « Nur bestätigte Stunden zählen » — le Lohn-Monat les EXCLUT ; le point le dit
     { id: "ist", label: "Ist-Zeiten entschieden", offen: anzahl(offeneIstZeiten),
       hinweis: "Abweichungen ohne Entscheidung verfälschen den Lohn." },
     { id: "belege", label: "Tankbelege eingereicht", offen: anzahl(offeneBelege),
@@ -193,7 +216,7 @@ export function abschlussPruefung({
     // onglet. Le circuit du Bloc 13 se termine sur « für Lohn freigegeben » :
     // tant que ce mot n'est pas prononcé, la paie du point contesté attend.
     { id: "klaerung", label: "Lohn-Klärungen erledigt", offen: anzahl(offeneKlaerungen),
-      hinweis: "Ein Fall, der noch geklärt wird, ist noch nicht für Lohn freigegeben." },
+      hinweis: "Ein Fall, der noch geklärt wird, ist noch nicht für Lohn freigegeben." }, ...(konstatPflicht ? [{ id: "konstat", label: "Durchführung festgestellt", offen: anzahl(offeneKonstate), hinweis: "Eine Schicht ohne Feststellung der Durchführung ist für den Lohn noch nicht entschieden." }] : []),   // FAUTE-A2-partiels-21 : sous EIN, un point ROUGE (durchfuehrung/abschluss.js l.8) ; sous AUS, la liste d'avant
   ];
   // « Un compte négatif efface les points ouverts et déclare le mois bereit »
   // (02.09.2026, agents). `offenGesamt` était une SOMME, et `bereit` la
@@ -212,7 +235,7 @@ export function abschlussPruefung({
 }
 
 const monatVon = (d) => {
-  const x = d instanceof Date ? d : new Date(d);
+  if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.trim())) return d.trim().slice(0, 7); const x = d instanceof Date ? d : new Date(d);   // rev 11.11 : un jour civil est son mois, quel que soit le fuseau de l'appareil
   return isNaN(x) ? null : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`;
 };
 
@@ -243,10 +266,10 @@ const monatVon = (d) => {
  *  On garde les totaux tels qu'ils étaient au moment de fermer : si quelqu'un
  *  corrige une Schicht le mois suivant, on peut MONTRER l'écart au lieu de le
  *  découvrir au contrôle. */
-export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pruefung = null } = {}) {
+export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pruefung = null, vorher = null } = {}) {   // LN-ABGLEICH 04.11.2026 : `vorher` = die Photo, die der Monat schon trug (Wieder-Schließen)
   const summe = (lohnRes && lohnRes.summe) || {};
   return {
-    monat,
+    monat, ...(vorher && (vorher.bereitsAusgezahlt || vorher.lohn) ? { bereitsAusgezahlt: bereitsAusgezahltAus(vorher) } : {}),   // LN-ABGLEICH (Inhaber « B ») : was die ERSTE Photo trug, ist ausgezahlt — beim Wieder-Schließen VERERBT, nie überschrieben (lohn/lohnAusgleich.js)
     erstelltAm: new Date().toISOString(),
     lohn: {
       mitarbeiter: summe.mitarbeiter || (lohnRes && lohnRes.rows ? lohnRes.rows.length : 0),
@@ -254,7 +277,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       netMin: summe.netMin || 0,
       grund: r2(summe.grund),
       zuschlaege: r2(summe.zuschlagSum),
-      // 02.09.2026 — décision de Wilfrid, les 245 : UN BRUT ABSENT EST
+      // 02.09.2026 — décision de Proprietaire, les 245 : UN BRUT ABSENT EST
       // INCONNU, PAS ZÉRO. L'ancienne règle — celle que la note de `r2` pose
       // deux paragraphes plus bas, « un montant ABSENT garde le zéro qu'il a
       // toujours eu » — est remplacée ICI, pour le brut de la photo. Sur un
@@ -265,7 +288,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       // « MonatAbschlussBrutto 0.00 ». Même règle que `abzuege` et
       // `auszahlung` juste en dessous (n°240) : on distingue « rien » de
       // « on n'a pas regardé ».
-      // 03.09.2026 — WILFRID TRANCHE (Q49, renvoi n°10) : LA PHOTO PREND LE
+      // 03.09.2026 — PROPRIETAIRE TRANCHE (Q49, renvoi n°10) : LA PHOTO PREND LE
       // BRUT EXACT. `bruttoGerundet` est un chiffre d'AFFICHAGE des
       // Konditionen ; il ne décide plus d'un euro depuis que `mitAbzuegen`
       // fait descendre l'Auszahlung de `summe.brutto` (lohn/logic.js l.596) et
@@ -288,7 +311,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
       abzuege: summe.abzuege != null ? r2(summe.abzuege) : null,
       auszahlung: summe.auszahlung != null ? r2(summe.auszahlung) : null,
       // ------------------------------------------------------------
-      //  03.09.2026 — WILFRID TRANCHE (Q15, la moitié qui restait) : LA PHOTO
+      //  03.09.2026 — PROPRIETAIRE TRANCHE (Q15, la moitié qui restait) : LA PHOTO
       //  PORTE AUSSI LA LIGNE DE CHAQUE HOMME.
       //
       //  L'Einsatzleitung voit les montants STOCKÉS du suivi ; les montants
@@ -324,7 +347,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
         brutto: A && A.brutto != null ? r2(A.brutto)
           : (A && A.bruttoGerundet != null ? r2(A.bruttoGerundet) : null),
         abzuege: A && A.abzuege != null ? r2(A.abzuege) : null,
-        auszahlung: A && A.auszahlung != null ? r2(A.auszahlung) : null,
+        auszahlung: A && A.auszahlung != null ? r2(A.auszahlung) : null, ...(A && A.azkAufbauEuro != null ? { azkEinbehalten: r2(A.azkAufbauEuro), azkEinbehaltenStunden: r2(A.azkAufbauStunden) } : {}), ...(A && A.ausgleich ? { ausgleich: r2(A.ausgleich) } : {}),   // LN-ABGLEICH : der einbehaltene AZK-Aufbau und der Ausgleich des Vormonats, wie ausgezahlt
       })),
     },
     rentabilitaet: rentabilitaet && rentabilitaet.summe ? {
@@ -352,7 +375,7 @@ export function schnappschuss({ monat, lohnRes = null, rentabilitaet = null, pru
 //     pose déjà pour les retenues quelques lignes plus haut. Un montant
 //     ABSENT, lui, garde le zéro qu'il a toujours eu — ce défaut-là (le brut
 //     à zéro d'un mois jamais calculé) est un autre fait, non tranché ici.
-const r2 = (x) => {
+/** LN-ABGLEICH : der Stand « bereits ausgezahlt » aus einer Photo (vererbt, sonst sie selbst). */ export const bereitsAusgezahltAus = (v) => v.bereitsAusgezahlt || { erstelltAm: v.erstelltAm || null, brutto: v.lohn.brutto != null ? v.lohn.brutto : null, jeMitarbeiter: (v.lohn.jeMitarbeiter || []).map((j) => ({ maId: j.maId || null, name: j.name || "", brutto: j.brutto != null ? j.brutto : null, ausgleich: +j.ausgleich || 0, azkEinbehalten: j.azkEinbehalten != null ? j.azkEinbehalten : null, azkEinbehaltenStunden: j.azkEinbehaltenStunden != null ? j.azkEinbehaltenStunden : null })) }; const r2 = (x) => {
   if (x == null || x === "") return 0;
   const n = +x;
   if (!Number.isFinite(n)) return null;
@@ -365,7 +388,7 @@ const r2 = (x) => {
  *  faut-il la voir. */
 export function abweichungZumSchnappschuss(snap, lohnRes) {
   if (!snap || !snap.lohn || !lohnRes || !lohnRes.summe) return null;
-  // 03.09.2026 — WILFRID TRANCHE (Q49, renvoi n°10) : LE MÊME BRUT DES DEUX
+  // 03.09.2026 — PROPRIETAIRE TRANCHE (Q49, renvoi n°10) : LE MÊME BRUT DES DEUX
   // CÔTÉS DE LA COMPARAISON. La photo prend `summe.brutto` (voir
   // `schnappschuss` ci-dessus) ; « aujourd'hui » le prenait arrondi. Deux
   // autorités pour un seul centime, c'est-à-dire un écart PERMANENT sur tout
@@ -438,7 +461,7 @@ export function abschlussVermerk(abschluss, lohnRes) {
     status: ab.status,
     damals: abw ? abw.damals : null,
     jetzt: abw ? abw.jetzt : null,
-    differenz: abw ? abw.differenz : null,
+    differenz: abw && abw.damals != null ? abw.differenz : null,   // rev 11.11 : sans brut photographié, l'écart est INCONNU — pas « 0.00 » au DATEV
     // n°240 : le fichier porte le VERSÉ comme l'écran le porte. Une porte qui
     // ne connaît pas les retenues (le menu legacy, le DATEV du Büro) laisse ces
     // champs vides — elle ne prétend pas un versé qu'elle n'a pas calculé.
@@ -542,3 +565,43 @@ export function stundenText(min) {
   const m = Number(min) || 0, a = Math.abs(m);
   return `${m < 0 ? "-" : ""}${Math.floor(a / 60)}:${String(a % 60).padStart(2, "0")}`;
 }
+
+// ============================================================
+//  04.11.2026 · AUD-D16-G5-002 (Business-Audit) — UN MOIS SE FERME APRÈS SON
+//  DERNIER JOUR.
+//
+//  Wortlaut (156) : « LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss
+//  se fait par KALENDERMONAT — du 1er au dernier jour du mois civil. »
+//  Mesuré au staging : octobre fermé le 08.10, septembre le 04.10 (erzwungen),
+//  et « 🔒 Trotzdem schließen » offert le 04.11 pour novembre. Un mois fermé
+//  avant sa fin reçoit ensuite ses Schichten : octobre est passé de
+//  9.897,60 € (photo) à 35.203,92 € (AUD-D16-G5-001). `heute` = AAAA-MM-JJ
+//  (Berlin). Un mois illisible rend `false` : la porte n'invente pas de date.
+// ============================================================
+export function monatLaeuftNoch(monat, heute) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(monat == null ? "" : monat).trim());
+  if (!m || +m[2] < 1 || +m[2] > 12) return false;
+  const h = String(heute || "").slice(0, 7);
+  return /^\d{4}-\d{2}$/.test(h) && h <= m[0];
+}
+
+/** Le premier jour où `monat` peut se fermer (AAAA-MM-01 du mois suivant). */
+export function abschliessbarAb(monat) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(monat == null ? "" : monat).trim());
+  if (!m) return null;
+  const j = +m[1] + (+m[2] === 12 ? 1 : 0); const mo = +m[2] === 12 ? 1 : +m[2] + 1;
+  return `${j}-${String(mo).padStart(2, "0")}-01`;
+}
+
+// ============================================================
+//  13.11.2026 · FAUTE-A2-partiels-21 — LE MOIS SE FERMAIT SUR DES
+//  CONSTATS OUVERTS. L'en-tête de l'Ampel (durchfuehrung/abschluss.js l.8)
+//  promet « un point ROUGE empêche la clôture » ; la clôture ne lisait pas
+//  les constats de Durchführung. Interrupteur
+//  read_from["abschluss.durchfuehrung_pflicht"] = "an"
+//  (docs/schalter/abschluss-durchfuehrung-pflicht.md), lu par l'appelant
+//  (LohnBereich) et passé en `konstatPflicht`. Absent = AUS : les points
+//  d'avant, mot pour mot. Le compte vient de `konstatOffenImMonat`, la même
+//  porte que le Prüfassistent.
+// ============================================================
+export const KONSTAT_PFLICHT_SCHALTER = "abschluss.durchfuehrung_pflicht";

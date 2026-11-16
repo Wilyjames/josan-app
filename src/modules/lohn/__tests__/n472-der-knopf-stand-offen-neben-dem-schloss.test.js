@@ -94,7 +94,7 @@ const UN = [{ id: MA, name: NAME, funktionen: [FKT] }];
 const rendre = ({ dokumente, gemeldet = NAME, drole = "lohn" }) => {
   queryClient.setQueryData(["lohn", "konfig"], { ...LOHN_KONFIG_DEF, nurBestaetigt: false });
   queryClient.setQueryData(LOHN_FREIGABE_QK, {});
-  queryClient.setQueryData(["verwaltung", "lohnsperre"], VW(UN, dokumente));
+  queryClient.setQueryData(["verwaltung", "uebersicht"], VW(UN, dokumente));
   queryClient.setQueryData(["antraege", "lohn"], []);
   return renderToStaticMarkup(createElement(
     QueryClientProvider, { client: queryClient },

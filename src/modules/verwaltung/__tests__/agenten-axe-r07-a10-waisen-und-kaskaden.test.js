@@ -61,7 +61,7 @@ describe("R07 · A10 — rien ne s'orpheline en silence", () => {
     // 03.09.2026 — la cascade dit maintenant CINQ chiffres : elle atteint aussi
     // la file de l'Einsatzleitung, les Urlaub/Krank et le magasin de R18.
     // 05.09.2026, S33 — et trois de plus : Fahrgemeinschaft, Unterkunft, Material.
-    expect(r).toEqual({ archiviert: 1, nachweise: 2, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(r).toEqual({ archiviert: 1, nachweise: 2, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 1 });   // T11 (24.10) : la neuvieme branche a trouve UNE cloche orpheline dans ce decor meme — le defaut mesure, pince ici par un banc qui existait deja
 
     u = await verwaltungRepository.uebersicht();
     expect(u.maDokumente[0].archiviertGrund).toBe("mitarbeiter_entfernt");

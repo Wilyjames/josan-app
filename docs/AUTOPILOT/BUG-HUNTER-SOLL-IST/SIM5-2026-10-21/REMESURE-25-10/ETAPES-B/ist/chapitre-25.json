@@ -1,0 +1,116 @@
+{
+  "schema": "t15b-ist-chapitre-v1",
+  "chapitre": 25,
+  "lot": "T15-B",
+  "quand": "2026-10-25T08:52:04.491Z",
+  "cible": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "build_servi": "index-C6paDQ0l.js",
+  "regle": "Lecture seule : aucune Kostenposition saisie, aucune affectation decidee, aucun export produit.",
+  "instances": [
+    {
+      "id": "S121",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S121.P01": null,
+        "S121.P02": null,
+        "S121.P03": "la paire retrait/restauration existe (ancres verwaltung.verwaltung.kosten-loeschen et verwaltung-kosten-loeschen-retour) ; Verpflegung present 17 fois",
+        "S121.N01": null
+      },
+      "mecanisme_observe": "/kosten chez la Verwaltung : Kostenposition 5, Kosten 15, Verpflegung 17, Quelle 2, Muster A 1.",
+      "non_etabli": "La porte nouvelle Kostenposition du entry_exact n a PAS ete localisee par mon filtre d affordances sur cet ecran. Je n en conclus pas qu elle est absente : mon filtre peut l avoir manquee. A reprendre.",
+      "preuve": [
+        "evidence/CH25/chap25.json",
+        "evidence/CH25/vw-kosten.png"
+      ]
+    },
+    {
+      "id": "S122",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S122.P01": null,
+        "S122.P02": null,
+        "S122.P03": "le geste de restauration existe (Wiederherstellen)",
+        "S122.N01": null,
+        "S122.N02": null
+      },
+      "mecanisme_observe": "/statkosten : Eigene Kosten 5, Kostenmodell 3, Pauschal 66, selecteur Pauschal/global, bouton Wiederherstellen.",
+      "motif": "S122.N01 demanderait de saisir LA MEME facture dans Verwaltung, Kfz-Kosten et Eigene Kosten pour voir si l app s y oppose : ecriture, et triple.",
+      "preuve": [
+        "evidence/CH25/st-kostenmodell.png"
+      ]
+    },
+    {
+      "id": "S123",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S123.P01": null,
+        "S123.P02": null,
+        "S123.P03": null,
+        "S123.N01": "ACQUIS PARTIEL : les propositions existent en masse (Vorschlag 510) et ATTENDENT un geste humain (Manuell zuordnen ou Ablehnen -> pauschal) ; le compteur Alle ablehnen -> pauschal (153) dit combien restent non decidees",
+        "S123.N02": null
+      },
+      "mecanisme_observe": "/statzuord : Vorschlag 510, Pauschal 269, Zuruecksetzen 29 ; gestes Manuell zuordnen, Ablehnen -> pauschal, Pauschal auf alle Baustellen, Alle ablehnen -> pauschal (153).",
+      "motif": "Decider est une ecriture. La garde se prouvera completement en montrant qu une proposition non reprise ne produit aucun effet comptable.",
+      "preuve": [
+        "evidence/CH25/st-zuordnung.png"
+      ]
+    },
+    {
+      "id": "S124",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S124.P01": null,
+        "S124.P02": "NON MESUREE : aucun ecran Kosten-Inventar dedie n a ete ouvert",
+        "S124.P03": null,
+        "S124.N01": null,
+        "S124.N02": null
+      },
+      "non_etabli": "Le mot Inventar apparait une fois sur /statzuord mais l ecran Kosten-Inventar lui-meme n a pas ete ouvert ; l entree menue-eintrag-defizit du menu Statistiker est un candidat non explore.",
+      "motif": "Les autres assertions supposent des couts de service reellement joues sur A/B/C, qui n existent pas.",
+      "preuve": [
+        "evidence/CH25/chap25.json"
+      ]
+    },
+    {
+      "id": "S125",
+      "mode_attendu": "ALLOW",
+      "statut": "BLOCKED_AMONT",
+      "famille_brief": "BLOCKED_ENV",
+      "assertions": {
+        "S125.P01": null,
+        "S125.P02": null,
+        "S125.P03": null,
+        "S125.N01": null,
+        "S125.N02": null
+      },
+      "mecanisme_observe": "/rentab : Rentabilitaet 4, Wirtschaft 3, Erloes 6, Kosten 11, Ergebnis 1 ; regles economiques modifiables (statistiker-wirtschaftsregeln-aendern/-reset) ; exports DATEV Buchungen et DATEV Lohn.",
+      "motif": "Le step demande le resultat de A, B ET C. L ecran ne montre que Muster A (2 occurrences) ; Muster B et Muster C : 0. Aucun des trois ne porte de recette ni de cout joue (projets SIM-A/B/C a 0 Schichten). L imprevu B et le complement C n existent pas.",
+      "preuve": [
+        "evidence/CH25/st-rentab.png"
+      ]
+    }
+  ],
+  "bilan": {
+    "PASS": 0,
+    "PASS_PARTIEL": 0,
+    "FAILED": 0,
+    "BLOCKED_AMONT": 5,
+    "BLOCKED_CALENDAR": 0,
+    "BLOCKED_ENV": 0
+  },
+  "acquis_partiels": [
+    "S123.N01"
+  ],
+  "parts_non_etablies": [
+    "porte de creation sur /kosten (S121)",
+    "Kosten-Inventar (S124.P02)"
+  ]
+}

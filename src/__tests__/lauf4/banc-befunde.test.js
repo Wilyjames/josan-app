@@ -96,7 +96,7 @@ describe("LAUF 4 · constat K6 ① · l'Auszug après la clôture du mois", () =
   });
 
   it("② MESURE : novembre clos, la porte de sortie REFUSE la date de novembre — le constat est mort par réparation", () => {
-    // 18.10.2026 · train 4, ordre de Wilfrid (« répare les 5 verrous du mois
+    // 18.10.2026 · train 4, ordre de Proprietaire (« répare les 5 verrous du mois
     // troués ») : `freigeben` garde désormais le mois de la nouvelle fin ET
     // celui de l'ancienne. Ce banc bascule de constat du trou en témoin du
     // verrou ; befunde-01 porte les clauses détaillées.
@@ -194,12 +194,22 @@ describe("LAUF 4 · constat K6 ② · le rattachement d'une facture stornée", (
     expect(audit.mesure.eintraege[0].aktion).not.toBe("zugriff_verweigert");
   });
 
-  it("③ TÉMOIN CONTRAIRE : la même porte refuse ce qu'elle SAIT juger, le mois clos", () => {
+  // 28.10.2026 · EXT-05b — TÉMOIN ADAPTÉ, daté. Inhaber-Entscheid du 28.10.2026
+  // (Koordinator PR #6) : « Eine Rechnung darf auch einem abgeschlossenen
+  // Lohnmonat zugeordnet werden, denn die Rechnung ändert keinen Lohn. Der
+  // Vorgang wird im Verlauf vermerkt. » La porte ne refuse donc plus le mois
+  // clos : elle ÉCRIT, et le Vermerk (`nach_abschluss`) est éprouvé dans
+  // src/modules/ln/__tests__/ext05b-monatssperre-erlauben-und-verfolgen.test.js.
+  // Le VERDICT de cette cellule dépend du code CLOSED MONTH que le registre du
+  // Gate Sweep donne à la porte (fabriqué à la pose, chez la coordination) :
+  // il n'est plus affirmé ici, pas plus que la ligne 85 qu'il cite (le verrou
+  // qui y vivait n'existe plus). Avant : verdict PASS, ergebnis « refus »,
+  // motif /geschlossen/, ligne 85.
+  it("③ TÉMOIN : la même porte, le mois clos — elle écrit (Inhaber-Entscheid 28.10.2026)", () => {
     const k = kon(R.zeilen[1], "CLOSED MONTH");
-    expect(k.verdict).toBe("PASS");
-    expect(k.mesure.ergebnis).toBe("refus");
-    expect(k.mesure.motif).toMatch(/geschlossen|abgeschlossen/);
-    // Le registre a raison sur ce contrôle, et sa preuve est un vrai appel.
-    expect(torZeile("rechnungRepository.bestaetigen").kontrollen["CLOSED MONTH"].zeile).toBe(85);
+    expect(k.mesure.ergebnis).toBe("ok");
+    expect(k.mesure.motif || null).toBeNull();
+    expect(k.mesure.geschrieben).toContain("state:rechnungzuordnung");
+    expect(torZeile("rechnungRepository.bestaetigen").kontrollen["CLOSED MONTH"]).toBeTruthy();
   });
 });

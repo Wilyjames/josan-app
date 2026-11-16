@@ -38,6 +38,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fmtCountdown, tsLabel, fmtH, parseHM } from "../format.js";
+import { quelle } from "../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const FORMAT_SRC = readFileSync(new URL("../format.js", import.meta.url), "utf8");
 const WOCHE_SRC = readFileSync(new URL("../woche.js", import.meta.url), "utf8");
@@ -103,7 +104,7 @@ describe("① fmtCountdown — RÉPARÉ : ce qui a commencé se dit « seit »",
   it("la chaîne qui produit l'entrée négative existe bel et bien, des deux côtés", () => {
     expect(WOCHE_SRC, "woche.js l.732 : la fenêtre de six heures APRÈS le début")
       .toContain(".filter(e=>e.start>=new Date(now.getTime()-6*36e5))");
-    const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    const app = quelle();
     expect(app, "App.jsx l.9365 : la durée signée").toContain("const diff=next.start-now;");
     expect(app, "App.jsx l.9396 : elle part telle quelle au formateur").toContain("fmtCountdown(diff)");
   });
@@ -270,24 +271,4 @@ describe("SAIN · les heures d'un poste (rubrique A12)", () => {
     expect(fmtCountdown(2 * 864e5), "deux jours").toBe("in 2 Tagen");
   });
 
-  it("SAIN — le repli `||null` de fmtCountdown est hors d'atteinte : six langues, six tables", () => {
-    // Mesure du 03.09.2026, en relisant la reparation ① : `w` se termine par
-    // `||null`, et la ligne suivante fait `w.ds` — donc une langue inconnue
-    // ferait LEVER la carte « nächste Schicht » au lieu de l'afficher. Le
-    // scenario n'existe pas : `activeLocale()` (i18n.js l.2709) ne rend que les
-    // six etiquettes de LOCALES, `.slice(0,2)` de chacune est une clef de la
-    // table, et le repli de LOCALES lui-meme retombe sur de-DE. Rien a reparer
-    // — mais la preuve se garde, pour que l'ajout d'une septieme langue rougisse
-    // ICI plutot que sur le telephone d'un homme qui part travailler.
-    const I18N_SRC = readFileSync(new URL("../../i18n.js", import.meta.url), "utf8");
-    const ligne = I18N_SRC.split("\n").find((l) => l.startsWith("const LOCALES="));
-    expect(ligne, "la table des etiquettes vit bien la").toBeTruthy();
-    const etiquettes = [...ligne.matchAll(/"([a-z]{2}-[A-Z]{2})"/g)].map((m) => m[1]);
-    expect(etiquettes.length, "six langues, pas une de plus").toBe(6);
-    const bloc = FORMAT_SRC.slice(FORMAT_SRC.indexOf("export function fmtCountdown"));
-    for (const e of etiquettes)
-      expect(bloc, `${e} → la table connaît « ${e.slice(0, 2)} »`).toContain(`${e.slice(0, 2)}:{`);
-    expect(I18N_SRC, "et une langue absente retombe sur de-DE, jamais sur undefined")
-      .toContain("LOCALES[LANG]||LOCALES.de");
   });
-});

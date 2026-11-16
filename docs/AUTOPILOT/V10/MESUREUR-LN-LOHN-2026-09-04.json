@@ -53,11 +53,11 @@
         },
         {
           "ok": true,
-          "phrase": "LA LIGNE DE VERLAUF « lohn_freigegeben » apparaît pour T4-MA-STORNO (lu : [{\"aktion\":\"Lohn-Freigabe zurückgenommen\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\nfreigegeben → zurückgenommen\",\"ref\":\"2027-02|74mhuf0\"},{\"aktion\":\"Lohn freigegeben\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\noffen → freigegeben\",\"ref\":\"2027-02|74mhuf0\"}])"
+          "phrase": "LA LIGNE DE VERLAUF « lohn_freigegeben » apparaît pour T4-MA-STORNO (lu : [{\"aktion\":\"Lohn-Freigabe zurückgenommen\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\nfreigegeben → zurückgenommen\",\"ref\":\"2027-02|74mhuf0\"},{\"aktion\":\"Lohn freigegeben\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\noffen → freigegeben\",\"ref\":\"2027-02|74mhuf0\"}])"
         },
         {
           "ok": true,
-          "phrase": "LA LIGNE DE VERLAUF « lohn_freigabe_zurueckgenommen » apparaît, motif visible (lu : [{\"aktion\":\"Lohn-Freigabe zurückgenommen\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\nfreigegeben → zurückgenommen\",\"ref\":\"2027-02|74mhuf0\"},{\"aktion\":\"Lohn freigegeben\",\"meta\":\"👤 wilfried_r@yahoo.fr · Administrator\\noffen → freigegeben\",\"ref\":\"2027-02|74mhuf0\"}])"
+          "phrase": "LA LIGNE DE VERLAUF « lohn_freigabe_zurueckgenommen » apparaît, motif visible (lu : [{\"aktion\":\"Lohn-Freigabe zurückgenommen\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\nfreigegeben → zurückgenommen\",\"ref\":\"2027-02|74mhuf0\"},{\"aktion\":\"Lohn freigegeben\",\"meta\":\"👤 ma-4@example.invalid · Administrator\\noffen → freigegeben\",\"ref\":\"2027-02|74mhuf0\"}])"
         },
         {
           "ok": true,
@@ -223,12 +223,12 @@
         "verlauf_entrees": [
           {
             "aktion": "Lohn-Freigabe zurückgenommen",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\nfreigegeben → zurückgenommen",
+            "meta": "👤 ma-4@example.invalid · Administrator\nfreigegeben → zurückgenommen",
             "ref": "2027-02|74mhuf0"
           },
           {
             "aktion": "Lohn freigegeben",
-            "meta": "👤 wilfried_r@yahoo.fr · Administrator\noffen → freigegeben",
+            "meta": "👤 ma-4@example.invalid · Administrator\noffen → freigegeben",
             "ref": "2027-02|74mhuf0"
           }
         ],

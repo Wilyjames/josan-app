@@ -1,0 +1,7 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: unregister = abonnement Push perdu: expected 1 to be +0 // Object.is equality
+AssertionError: sans preuve du réseau, le cache est la seule copie de l'app: expected [ 'josan-cockpit-v2', …(1) ] to deeply equal []
+AssertionError: expected [ 'unregister', 'delete', …(2) ] to deeply equal [ 'reload' ]
+AssertionError: expected 2 to be +0 // Object.is equality
+AssertionError: expected 2 to be 1 // Object.is equality
+      Tests  5 failed | 1 passed (6)

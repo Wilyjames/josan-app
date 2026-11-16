@@ -27,7 +27,7 @@
 //  un service public qu'on martèle finit par nous bloquer, et il n'aura pas
 //  tort.
 // ============================================================
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   geoTakt, geoFortschritt, fehlendeStrecken, GEO_ERGEBNIS, GEO_PAUSE_MS,
   DISTANZ_QUELLE,
@@ -37,6 +37,7 @@ import { holenMitQuelle } from "../strecke-holen.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { C } from "../../../styles.js";
 import DistanzKorrektur from "./DistanzKorrektur.jsx";
+import { lesbar } from "../../../lib/farbeLesbar.js";
 
 // `holenMitQuelle` a quitte ce fichier le 02.10 (clause 341) : l ecran
 // Unterkunft a besoin du MEME savoir pour enregistrer le releve qu un homme
@@ -48,7 +49,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
   drole = null, schreibRechte = null, akteur = null }) {
   const [laeuft, setLaeuft] = useState(false);
   const [stand, setStand] = useState(null);
-  const weiter = useRef(false);
+  const weiter = useRef(false); useEffect(() => () => { weiter.current = false; }, []);   // 11.11 (audit F18) : l'écran quitté arrête la course — sinon une seconde partait en parallèle au retour
 
   const f = geoFortschritt(matrix, { mitarbeiter, baustellen });
   // 04.09.2026 — R7 : la correction manuelle du km (voir DistanzKorrektur).
@@ -87,7 +88,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
       <div className="geld-banner no-print reihe" id="geo-lauf"
         >
         <b>{tt("Entfernungs-Matrix")}</b>
-        <span className="fns" style={{ color: C.red }}>
+        <span className="fns" style={{ color: lesbar(C.red) }}>
           {tt("nichts zu berechnen")}
         </span>
         {ohneBaustelle && <span className="wchip red"
@@ -115,7 +116,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
   }
 
   async function starten() {
-    weiter.current = true; setLaeuft(true);
+    if (weiter.current) return; weiter.current = true; setLaeuft(true);   // revue 11.11 : un double tap ne lance pas deux courses
     let m = { ...(matrix || {}) };
     let versuche = {};
     let letzterAufruf = 0;
@@ -218,7 +219,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
     <div className="geld-banner no-print reihe" id="geo-lauf"
       >
       <b>{tt("Entfernungs-Matrix")}</b>
-      <span className="fns" style={{ color: s.offen ? "#B0893C" : "#3E7A4C" }}>
+      <span className="fns" style={{ color: s.offen ? "var(--st-warn, #B0893C)" : "#3E7A4C" }}>
         {`${s.fertig} / ${s.gesamt}`}
       </span>
       {s.offen > 0 && <span className="wchip" title={tt("Ein Aufruf pro Sekunde — Nominatim-Regel")}>

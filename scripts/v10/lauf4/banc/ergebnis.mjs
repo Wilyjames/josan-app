@@ -104,7 +104,10 @@ export function ergebnisLesen(wert, fehler) {
         || (wert.doppelt && "doppelt") || "ok: false";
       return { ergebnis: "refus", motif: text(grund), wert, art: "ok-false" };
     }
-    if (wert.fehler && wert.ok === undefined && !wert.id) return { ergebnis: "refus", motif: text(wert.fehler), wert, art: "fehler" };
+    // 05.11.2026 — UNE LISTE D'ÉCHECS VIDE N'EST PAS UN ÉCHEC : monatArchivieren
+    // rend `{ archiviert, fehler: [] }` quand chaque Abteilung est rangée, et le
+    // banc lisait « refus : [] » (06.12). Une liste NON vide reste un refus.
+    if (wert.fehler && !(Array.isArray(wert.fehler) && !wert.fehler.length) && wert.ok === undefined && !wert.id) return { ergebnis: "refus", motif: text(wert.fehler), wert, art: "fehler" }; if (wert.still === true && wert.gesetzt === false) return { ergebnis: "still", motif: null, wert, art: "still" };   // r35 (28.10.2026, Inhaber) : la porte SILENCIEUSE (R3.3 P2) sautée sans le droit, rien écrit — ni un ok, ni un refus
   }
   return { ergebnis: "ok", motif: null, wert, art: "ok" };
 }

@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  TEST 45 · DÉFAUT n°225 — LES SURFACES VERLAUF IGNORAIENT LES
 //  CATÉGORIES PAYÉES.
@@ -23,7 +24,7 @@
 //
 //  ⚠ CHIFFRES RÉVISÉS PAR LE n°272 (19.08, Wortlaut 152). Ce banc comptait
 //  aussi le Feiertag 🎌 du 17.08. CHÔMÉ (8 h = 144,00 €), et arrivait à
-//  999,00 €. Wilfrid a tranché que le férié ne se paie qu'au travail
+//  999,00 €. Proprietaire a tranché que le férié ne se paie qu'au travail
 //  réellement fait au chantier : ces 144,00 € n'étaient pas dus. Le SUJET du
 //  n°225 — « le Verlauf et le Lohn-Monat disent le MÊME Brutto » — est
 //  intact et reste prouvé aux mêmes endroits ; seule la somme change, et
@@ -95,10 +96,10 @@ describe("n225 UNIT — maVerlauf groupe les catégories par la même clé de p�
     const v = maVerlauf({ einsaetze: [EINSATZ], sd: SD, konfig: {}, name: "P-T45-VERLAUF",
       periode: "monat", kategorien: kats.filter((k) => k.datum.startsWith("2026-08")) });
     const csv = csvVerlauf(v);
-    const [kopf, zeile, summe] = csv.trim().split("\n");
+    const [kopf, zeile, summe] = csv.trim().split(/\r?\n/);
     expect(kopf).toBe("Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung");
-    expect(zeile).toContain(";720.00;855.00;");
-    expect(summe).toContain(";720.00;855.00;");
+    expect(zeile).toContain(";720,00;855,00;");
+    expect(summe).toContain(";720,00;855,00;");
   });
 });
 

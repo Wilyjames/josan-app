@@ -25,6 +25,7 @@ import process from "node:process";
 const SRC = fs.readFileSync(path.resolve(process.cwd(),
   "src/modules/ln/hooks.js"), "utf8");
 
+const INS_PLAN = (() => { const t = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/rechnungInsPlan.js"), "utf8"); const i = t.indexOf("export async function rechnungZuordnenMitPlan"); return t.slice(i, t.indexOf("\n}\n", i)); })();
 function korpus(deklaration) {
   const i = SRC.indexOf(deklaration);
   if (i < 0) return "";
@@ -57,13 +58,23 @@ describe("S158-4 · la porte d'abord, le plan ensuite", () => {
   it("DÉFAUT · rechnungBestaetigen", () => {
     const k = korpus("const rechnungBestaetigen = async (e) => {");
     expect(k).not.toBe("");
-    porteAvantPlan(k, "rechnungRepository.bestaetigen(", "setRechnung(e, nr, true)");
+    // R34 · R1 (28.10) : la porte ET le plan vivent dans UN geste attendu,
+    // rechnungInsPlan.js#rechnungZuordnenMitPlan — la porte y passe d'abord.
+    expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeGreaterThan(-1);
+    expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeLessThan(INS_PLAN.indexOf("rechnungImPlanSetzen(e, nr, true)"));
+    expect(k).toContain("rechnungZuordnenMitPlan(");
+    expect(k).toMatch(/catch \(err\) \{\s*\n?\s*toast && toast\(String\(\(err && err\.message\) \|\| err\), "err"\);/);
   });
 
   it("DÉFAUT · rechnungManuellZuordnen", () => {
     const k = korpus("const rechnungManuellZuordnen = async (e, nr, betrag = null) => {");
     expect(k).not.toBe("");
-    porteAvantPlan(k, "rechnungRepository.bestaetigen(", "setRechnung(e, nr, true)");
+    // R34 · R1 (28.10) : la porte ET le plan vivent dans UN geste attendu,
+    // rechnungInsPlan.js#rechnungZuordnenMitPlan — la porte y passe d'abord.
+    expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeGreaterThan(-1);
+    expect(INS_PLAN.indexOf("rechnungRepository.bestaetigen(")).toBeLessThan(INS_PLAN.indexOf("rechnungImPlanSetzen(e, nr, true)"));
+    expect(k).toContain("rechnungZuordnenMitPlan(");
+    expect(k).toMatch(/catch \(err\) \{\s*\n?\s*toast && toast\(String\(\(err && err\.message\) \|\| err\), "err"\);/);
   });
 
   it("DÉFAUT · rechnungAufheben", () => {

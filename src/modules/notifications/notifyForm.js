@@ -30,6 +30,8 @@
 
 const clean = (s) => String(s ?? "").trim();
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** C15 · E22/38-15 : das einzige Profil-Token, das `dispo:<drole>` tragen darf. */
+export const DROLE_TOKEN = /^[A-Za-z0-9_-]{1,60}$/;
 
 /** Le corps que le miroir envoie à `notify` pour un avis de la cloche. */
 export function notifyKoerper(n) {
@@ -39,6 +41,8 @@ export function notifyKoerper(n) {
     an: clean(x.an), typ: x.typ, prioritaet: x.prioritaet,
     titel, text: x.text,
     ziel: x.ziel || null, id: x.id || null,
+    // 06.11.2026 · Dispo-Team, Erinnerung : erst ab dann in Glocke und Push (Migration 20261106140000).
+    ...(x.sichtbarAb && Number.isFinite(Date.parse(x.sichtbarAb)) ? { sichtbarAb: new Date(x.sichtbarAb).toISOString() } : {}),
   };
 }
 
@@ -54,7 +58,10 @@ export function notifyKoerperFehler(k) {
     if (!UUID_RE.test(id)) return "an: unbekannte Konto-Id";
     return null;
   }
-  if (an.startsWith("ma:") || an === "dispo" || an.startsWith("dispo:")) return null;
+  // C15 · E22/38-15 (K1E-03) : `dispo:<drole>` trägt EIN Profil-Token —
+  // dasselbe Muster wie in notify/index.ts, sonst dasselbe Wort.
+  if (an.startsWith("dispo:")) return DROLE_TOKEN.test(an.slice(6)) ? null : "an: unbekanntes Format";
+  if (an.startsWith("ma:") || an === "dispo") return null;
   return "an: unbekanntes Format";
 }
 

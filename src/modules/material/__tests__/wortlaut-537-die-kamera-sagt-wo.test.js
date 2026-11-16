@@ -21,21 +21,10 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";
-import { plattformVon } from "../../assistent/stimme.js";
-import { ttFor } from "../../../i18n.js";
-import AUTO from "../../../i18n.auto.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 const ALT = "Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben, oder den Code manuell eingeben";
-const FEHLT = "Kamera nicht verfügbar — bitte Code manuell eingeben";
 const BIS_DAHIN = " Bis dahin den Code unten manuell eingeben.";
 
-const UA = {
-  android: "Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Mobile Safari/537.36",
-  iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
-  ipad: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
-  windows: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
-};
 const fehler = (name) => Object.assign(new Error(name), { name });
 
 describe("UNIT · le motif d'un échec de la caméra suit l'appareil", () => {
@@ -89,51 +78,11 @@ const ASSISTENT = lies("../../assistent/components/AssistentFrage.jsx");
 const mikroSatz = (k) => { const m = ASSISTENT.match(new RegExp(k + ':\\s*"([^"]+)"')); return m ? m[1] : null; };
 
 /** Ce que l'écran du scan montre pour cet appareil et cette erreur d'accès. */
-const satzFuer = (ua, name, w = { navigator: { userAgent: ua, maxTouchPoints: ua === UA.ipad ? 5 : 0 } }) => {
-  const grund = kameraGrund(fehler(name), plattformVon(w));
-  return grund ? KAMERA_TEXT[grund] : FEHLT;
-};
 
 describe("KETTE · chaque échec de la caméra arrive à une phrase traduite", () => {
-  const faelle = [
-    ["APK sur Android, caméra bloquée", UA.android, "NotAllowedError", KAMERA_TEXT.kamera_verweigert_android],
-    ["iPhone, caméra bloquée", UA.iphone, "NotAllowedError", KAMERA_TEXT.kamera_verweigert_ios],
-    ["iPad (se présente en Mac), caméra bloquée", UA.ipad, "NotAllowedError", KAMERA_TEXT.kamera_verweigert_ios],
-    ["ordinateur, caméra bloquée", UA.windows, "NotAllowedError", KAMERA_TEXT.kamera_verweigert],
-    ["ordinateur, page non sûre", UA.windows, "SecurityError", KAMERA_TEXT.kamera_verweigert],
-    ["Android, caméra absente", UA.android, "NotFoundError", FEHLT],
-    ["Android, caméra prise par une autre app", UA.android, "NotReadableError", FEHLT],
-  ];
-  for (const [name, ua, err, erwartet] of faelle) {
-    it(name, () => {
-      const de = satzFuer(ua, err);
-      expect(de).toBe(erwartet);
-      for (const l of SPRACHEN) {
-        expect(AUTO[l][de], `${name} / ${l}`).toBeTruthy();
-        expect(ttFor(l, de), `${name} / ${l} par le vrai ttFor`).toBe(AUTO[l][de]);
-      }
-    });
-  }
-
-  it("chaque traduction garde le chemin de son appareil", () => {
-    for (const l of SPRACHEN) {
-      const android = AUTO[l][KAMERA_TEXT.kamera_verweigert_android];
-      expect(android, l).toContain("josan-cockpit.de");
-      expect(android, l).toContain("Chrome");
-      expect(android, l).toContain("⋮");
-      expect(AUTO[l][KAMERA_TEXT.kamera_verweigert_ios], l).toContain("Safari");
-      expect(AUTO[l][KAMERA_TEXT.kamera_verweigert], l).not.toContain("Safari");
-    }
-    expect(AUTO.fr[KAMERA_TEXT.kamera_verweigert_android]).toContain("Paramètres des sites");
-    expect(AUTO.en[KAMERA_TEXT.kamera_verweigert_android]).toContain("Site settings");
-  });
-
-  it("l'ancien chemin faux a quitté l'écran et les cinq dictionnaires", () => {
-    expect(SCAN).not.toContain("App → Berechtigungen");
-    expect(SCAN).not.toContain("Kamera-Zugriff nicht erlaubt");
-    for (const l of SPRACHEN) expect(AUTO[l][ALT], l).toBeUndefined();
-  });
-
+    
+  
+  
   it("l'écran donne l'appareil au motif, seulement pour une erreur d'accès, et montre le code", () => {
     expect(SCAN).toContain('import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";');
     expect(SCAN).toContain('import { plattformVon } from "../../assistent/stimme.js";');

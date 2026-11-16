@@ -312,8 +312,8 @@ async function toaster(page, { sekunden = 10, bisEiner = true, vorher = null } =
   }
 }
 
-/** Le nombre derriere un montant AFFICHE. `euro()` (format.js:123) n insere
- *  aucun separateur de milliers et met une virgule decimale : « 1500,00 € ».
+/** Le nombre derriere un montant AFFICHE. `euro()` (lib/format.js) met une virgule decimale et,
+ *  depuis AUD-D17-301 (04.11.2026), le point de milliers : « 1.500,00 € » (le point tombe ici).
  *  L espace qui precede l euro peut etre insecable — on ne garde donc que
  *  les chiffres, le signe et la virgule. */
 const euroZahl = (txt) => {

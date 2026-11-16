@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Profil wählen — Konzept</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#D4BC85}a:hover{color:#F3E3B8}
+.pw-tile{display:flex;align-items:center;gap:14px;min-height:88px;padding:14px 16px;box-sizing:border-box;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.10);color:#fff;text-align:left;cursor:pointer;font-family:Inter,system-ui,sans-serif;position:relative;transition:transform .18s cubic-bezier(.2,.7,.3,1),border-color .18s,box-shadow .18s,background .18s}
+.pw-tile:hover,.pw-tile.is-hover{transform:translateY(-2px);border-color:rgba(227,196,127,.7);background:linear-gradient(160deg,rgba(217,179,106,.16),rgba(255,255,255,.04));box-shadow:0 18px 40px -16px rgba(0,0,0,.7),0 0 0 3px rgba(217,179,106,.12)}
+.pw-ic{flex:0 0 48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#E3C47F;background:radial-gradient(circle at 30% 25%,rgba(217,179,106,.24),rgba(217,179,106,.05));box-shadow:inset 0 0 0 1px rgba(217,179,106,.35)}
+.pw-tile:hover .pw-ic,.pw-tile.is-hover .pw-ic{background:linear-gradient(135deg,#F0D48E,#C29A4B);color:#131A26;box-shadow:none}
+.pw-txt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.pw-role{font-size:15px;font-weight:800;letter-spacing:-.1px}
+.pw-desc{font-size:12.5px;line-height:1.4;color:#B6C1CE;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pw-pfeil{flex:0 0 auto;color:#E3C47F;opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+.pw-tile:hover .pw-pfeil,.pw-tile.is-hover .pw-pfeil{opacity:1;transform:none}
+.pw-fam-h{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:800;letter-spacing:4px;color:#D4BC85}
+.pw-fam-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(217,179,106,.45),transparent)}
+.pw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: #0A1523; font-family: Inter, system-ui, sans-serif; color: #FFFFFF">
+  <img src="/_blob/84e3cf8ab1355b461f3d3d1ea500c0e7" alt="" aria-hidden="true" style="position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(14px) saturate(.8)">
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,14,23,.78), rgba(7,14,23,.88))"></div>
+  <div style="position: absolute; inset: 0; background: radial-gradient(800px 380px at 50% 0%, rgba(194,154,75,.14), transparent 70%)"></div>
+  <div style="position: absolute; inset: 18px; border: 1px solid rgba(217,179,106,.22); border-radius: 28px; pointer-events: none"></div>
+
+  <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 40px">
+    <div style="width: 1180px; max-height: 820px; box-sizing: border-box; border-radius: 30px; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 100px -24px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.10); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; flex-direction: column; overflow: hidden">
+      <header style="display: flex; align-items: center; gap: 28px; padding: 30px 40px 24px; border-bottom: 1px solid rgba(217,179,106,.14)">
+        <svg viewBox="24 76 560 236" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Josan-Bahnbetrieb" style="width: 132px; height: auto; flex: 0 0 auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.5))">
+          <defs><linearGradient id="pwg" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="584" y2="0"><stop offset="0" stop-color="#C29A4B" stop-opacity=".4"></stop><stop offset=".14" stop-color="#F3E3B8"></stop><stop offset=".42" stop-color="#D9B36A"></stop><stop offset=".72" stop-color="#C29A4B"></stop><stop offset="1" stop-color="#A9823D" stop-opacity="0"></stop></linearGradient></defs>
+          <g stroke="url(#pwg)">
+            <path d="M580 150 C 460 130, 330 120, 250 127 C 175 135, 118 167, 92 199 C 81 214, 92 227, 118 225 L 580 186" stroke-width="9"></path>
+            <path d="M206 106 C 290 86, 400 88, 490 112" stroke-width="7"></path>
+            <path d="M134 168 C 150 150, 172 142, 204 140 L 192 160 C 172 162, 152 166, 134 168 Z" stroke-width="7"></path>
+            <path d="M232 158 C 330 141, 450 143, 580 160" stroke-width="6"></path>
+            <path d="M188 190 C 300 167, 430 163, 580 174" stroke-width="6"></path>
+            <path d="M84 242 C 220 232, 400 214, 580 196" stroke-width="8"></path>
+            <path d="M36 264 L 330 227" stroke-width="6"></path>
+            <path d="M58 286 L 440 232" stroke-width="6"></path>
+            <path d="M180 302 L 580 214" stroke-width="7"></path>
+          </g>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1">
+          <span style="font-size: 11px; font-weight: 800; letter-spacing: 6px; color: #D4BC85">JOSAN COCKPIT</span>
+          <h1 style="margin: 0; font-size: 34px; font-weight: 900; letter-spacing: -.8px">Profil <span style="color: #E8BE5C">wählen</span></h1>
+          <p style="margin: 0; font-size: 14px; color: #B6C1CE">Wähle dein Profil, um fortzufahren.</p>
+        </div>
+        <button type="button" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid rgba(217,179,106,.4); background: rgba(7,14,23,.35); color: #F3E3B8; font: 700 14px Inter, system-ui, sans-serif; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+          <span>Abmelden</span>
+        </button>
+      </header>
+
+      <div style="padding: 26px 40px 34px; display: flex; flex-direction: column; gap: 22px; overflow: hidden">
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <div class="pw-fam-h"><span>FÜHRUNG</span></div>
+          <div class="pw-grid">
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg></span><span class="pw-txt"><span class="pw-role">Administrator</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"></path></svg></span><span class="pw-txt"><span class="pw-role">Geschäftsführung</span><span class="pw-desc">voller Zugriff (wie Master)</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg></span><span class="pw-txt"><span class="pw-role">Teamleiter</span><span class="pw-desc">Koordination · Aufgaben zuweisen &amp; überwachen · Eskalationen · Sakra-Kanal · Verlauf global</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </div>
+        </section>
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <div class="pw-fam-h"><span>EINSATZ</span></div>
+          <div class="pw-grid">
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5L13 13l-4.5 2.5L11 11z"></path></svg></span><span class="pw-txt"><span class="pw-role">Einsatzleitung</span><span class="pw-desc">Cockpit · Planung · Bilanz · Unterkunft &amp; Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10M10 20v-6h4v6"></path></svg></span><span class="pw-txt"><span class="pw-role">Unterkunft</span><span class="pw-desc">Unterkünfte · Belegung &amp; Kapazität · Verträge &amp; Zahlungen · Leerstand</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l2-5.5A2 2 0 017 8h10a2 2 0 012 1.5L21 15v3H3z"></path><circle cx="7.5" cy="18" r="1.8"></circle><circle cx="16.5" cy="18" r="1.8"></circle></svg></span><span class="pw-txt"><span class="pw-role">Fahrgemeinschaft</span><span class="pw-desc">Fahrgemeinschaften vorschlagen &amp; bestätigen · Startpunkt Unterkunft</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </div>
+        </section>
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <div class="pw-fam-h"><span>BÜRO</span></div>
+          <div class="pw-grid">
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg></span><span class="pw-txt"><span class="pw-role">Lohnbuchhaltung</span><span class="pw-desc">Lohnabrechnungen &amp; Stundenlöhne</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 16c.6-1.5 1.7-2 3-2s2.4.5 3 2M15 10h3M15 13h3"></path></svg></span><span class="pw-txt"><span class="pw-role">Verwaltung</span><span class="pw-desc">Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA &amp; Kleidung</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 12l3 3 5-6"></path></svg></span><span class="pw-txt"><span class="pw-role">LN-Management</span><span class="pw-desc">Leistungsnachweise prüfen &amp; verwalten</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><span class="pw-txt"><span class="pw-role">Statistiker</span><span class="pw-desc">Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile is-hover"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4l16 16z"></path><path d="M8 16h4v-4"></path></svg></span><span class="pw-txt"><span class="pw-role">Projektmanager</span><span class="pw-desc">Projekte je Kunde/Projekt-Nr · Budget &amp; Soll einstellen · Soll/Ist je KW/Monat/Jahr</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </div>
+        </section>
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <div class="pw-fam-h"><span>TECHNIK</span></div>
+          <div class="pw-grid">
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5a2 2 0 012-2h6a2 2 0 012 2v15M3 20h12M14 9h2l3 3v6a1.5 1.5 0 01-3 0v-3h-2M7 7h4"></path></svg></span><span class="pw-txt"><span class="pw-role">Kraftstoff</span><span class="pw-desc">Kraftstoff-Anfragen · Belege &amp; Konten · Bericht · Wochenplan</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16V8a2 2 0 012-2h10l4 4h2a2 2 0 012 2v4z"></path><circle cx="7" cy="17" r="1.8"></circle><circle cx="17" cy="17" r="1.8"></circle></svg></span><span class="pw-txt"><span class="pw-role">Fuhrpark</span><span class="pw-desc">Fahrzeugliste · Zuordnung Auto↔MA · TÜV &amp; Wartung · Ereignisse · Kfz-Kosten</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+            <button type="button" class="pw-tile"><span class="pw-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path><path d="M3 7l9 4 9-4M12 11v10"></path></svg></span><span class="pw-txt"><span class="pw-role">Materialwirtschaft</span><span class="pw-desc">nur Material je Woche</span></span><svg class="pw-pfeil" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

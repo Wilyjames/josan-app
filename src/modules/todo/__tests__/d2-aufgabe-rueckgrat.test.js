@@ -306,7 +306,7 @@ describe("⑤ des rappels aux seules personnes concernées, sans doublon", () =>
     const [r] = aufgabenErinnerungen([aufgabe({ deadline: tag(-2) })], HEUTE);
     expect(r.an).toBe("dispo:material");
     expect(r.typ).toBe("aufgabe_erinnerung");
-    expect(r.text).toMatch(/überfällig seit 2026-09-27/);
+    expect(r.text).toMatch(/überfällig seit 27\.09\.2026/);   // MOD-TODO 7 (11.11) : la date se lit comme partout dans la maison, plus en ISO
     expect(r.prioritaet).toBe("warn");
   });
 

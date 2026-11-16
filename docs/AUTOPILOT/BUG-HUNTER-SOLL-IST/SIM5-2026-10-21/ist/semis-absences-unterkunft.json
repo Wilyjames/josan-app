@@ -1,0 +1,66 @@
+{
+  "schema": "sim5-semis-unterkunft-v1",
+  "run_id": "SIM5-2026-10-21",
+  "ligne": "Train Unterkunft (chapitre 12, sim5/kap-12-unterkunft)",
+  "ecrit_le": "2026-10-22T15:35:00+02:00",
+  "but": "Préparer S061 (« L'absence de B change le besoin ») pour les deux incidents de la fixture (03-FIXTURE-5-MA.json#incident_objects[]) AVANT que leurs dates réelles (10 et 11.11.2026) ne soient atteintes. CONSIGNES-SIM5.md §6 : aucun geste daté au 10-11.11 ne se joue par une horloge falsifiée — seuls les attendus se sèment ici, nommés et datés, pour que la ligne qui jouera réellement ce jour-là (ou une reprise de ce train) sache exactement quoi vérifier.",
+  "prerequis_non_encore_reunis": [
+    "S058 (créer H-A/H-B/H-C) : BLOQUÉ par ABW-PLAN-UNTERKUNFT-KASTEN-01 (voir BLANCS.jsonl/ROUTAGE.jsonl, routé à O3).",
+    "S028 (affecter M01..M05 aux Baustellen A/B/C, chapitre 6) : NOT_RUN à la dernière lecture de origin/sim5/kap-06-planung (guetté).",
+    "S059 (Einquartieren : occuper H-A/H-B/H-C avec les 5 salariés) : dépend des deux précédents.",
+    "Le calendrier réel (T0) doit atteindre le 10.11.2026 puis le 11.11.2026 — nous sommes le 22.10.2026 : BLOCKED_CALENDAR, jamais contourné par horloge truquée (CONSIGNES-SIM5.md §6)."
+  ],
+  "incidents": [
+    {
+      "fixture_id": "INC-B-LEAVE",
+      "housing_id": "INC-H-B-LEAVE",
+      "date_geste": "2026-11-10",
+      "site": "B",
+      "logement_concerne": "H-B",
+      "absent": "M03",
+      "motif_absence": "Urlaub accordé",
+      "remplacant": "M01",
+      "occupation_avant": ["M03", "M04"],
+      "occupation_apres_attendue": ["M01", "M04"],
+      "periode_logement": { "from": "2026-11-10", "until": "2026-11-11" },
+      "assertions_visees": {
+        "S061.P01": "Relire H-B après l'octroi du congé de M03 : la table Besoin/Occupation de H-B doit refléter l'absence de M03 (relue, pas supposée).",
+        "S061.P02": "Examiner ce qui reste effectivement réservé dans H-B pour la nuit du 10 au 11.11 : le lit de M03 reste-t-il bloqué (contrat non résilié par la seule absence, S061.N01) ou redevient-il disponible pour M01 ?",
+        "S061.P03": "Si M01 remplace M03 sur le chantier B (fixture : replacement=M01, new_driver=M01), consigner EXPLICITEMENT le départ proposé de M03 et le logement de M01 dans H-B — jamais une bascule automatique.",
+        "S061.N01": "Un congé accordé n'annule PAS automatiquement le contrat de logement de M03 sur H-B : à vérifier qu'aucun geste de l'app ne le fait seul.",
+        "S061.N02": "L'absence ne prouve pas la libération physique du lit : si l'app libère le lit sans geste explicite du responsable Unterkunft, c'est l'écart à nommer."
+      },
+      "blanc_nomme": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-INC-LEAVE",
+        "cause": "Geste daté au 10-11.11.2026, hors de portée du calendrier réel actuel (22.10.2026) ; dépend en plus de S058/S028/S059 non aboutis à ce jour.",
+        "ferme_quand": "T0 atteint le 10.11.2026 (ou plus tard, le 11.11.2026 pour clore la fenêtre), ET S058/S028/S059 sont PASS : une session rejoue alors S061-M01 et S061-M03 (les deux sujets directement concernés) sous le compte p-rolle-unterkunft, avec relevé avant/après et rechargement complet."
+      }
+    },
+    {
+      "fixture_id": "INC-B-SICK",
+      "housing_id": "INC-H-B-SICK",
+      "date_geste": "2026-11-11",
+      "site": "B",
+      "logement_concerne": "H-B",
+      "absent": "M04",
+      "motif_absence": "Krankmeldung puis décision habilitée",
+      "remplacant": "M02",
+      "occupation_avant": ["M03", "M04"],
+      "occupation_apres_attendue": ["M03", "M02"],
+      "periode_logement": { "from": "2026-11-11", "until": "2026-11-12" },
+      "assertions_visees": {
+        "S061.P01": "Relire H-B après la maladie de M04 : la table Besoin/Occupation doit refléter l'absence, sans que rien ne soit supposé.",
+        "S061.P02": "Examiner ce qui reste réservé : le remplacement par M02 (fixture) n'est VALIDE qu'« après acte de planification autorisé » (expected de l'incident) — ne pas l'inventer si l'acte de planification n'a pas été rejoué par la ligne compétente (einsatzleiter/chapitre 9).",
+        "S061.P03": "Si et seulement si M02 a été affecté par un acte de planification distinct : consigner son logement dans H-B et le départ (proposé ou effectif) de M04.",
+        "S061.N01": "Une maladie n'annule pas automatiquement le contrat de logement de M04.",
+        "S061.N02": "L'absence ne libère pas seule le lit."
+      },
+      "blanc_nomme": {
+        "id": "BLANC-TRAIN-UNTERKUNFT-chap12-INC-SICK",
+        "cause": "Geste daté au 11.11.2026 (fenêtre jusqu'au 12.11), hors de portée du calendrier réel actuel ; dépend en plus de S058/S028/S059, et du remplacement M04→M02 qui est lui-même un acte de planification distinct (chapitre 9, hors du périmètre de comptes de ce train).",
+        "ferme_quand": "T0 atteint le 11.11.2026 (ou le 12.11 pour la fenêtre complète), ET S058/S028/S059 sont PASS, ET le remplacement M04→M02 a été joué par la ligne compétente (planification/chapitre 9) : une session rejoue alors S061-M02 et S061-M04 sous p-rolle-unterkunft."
+      }
+    }
+  ],
+  "note_methode": "Aucun geste n'a été tenté sur le staging pour ces deux incidents cette passe (ni création anticipée d'une occupation H-B avec M01/M02, ni simulation de date) : ce fichier sème seulement les attendus exacts (tirés de 03-FIXTURE-5-MA.json#incident_objects, aucune valeur inventée) pour que la contre-épreuve, le jour venu, se fasse contre un Soll déjà écrit plutôt que reconstruit à la hâte."
+}

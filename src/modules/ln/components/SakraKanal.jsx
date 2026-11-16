@@ -7,14 +7,14 @@
 //  P6 : annonces ÉPINGLÉES de la direction (gepinnt), temps réel (broadcast)
 //  et boutons d'appel (tel:/WhatsApp) sur chaque membre — Wortlaut §14 + §16.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { nachrichtZiele } from "../kanal.js";
-import { useSakraKanal } from "../hooks.js";
-import ContactActions from "../../../components/ContactActions.jsx";
+import { nachrichtZiele } from "../kanal.js"; import { frage } from "../../../lib/frage.js";   // T49 : retirer demande confirmation
+import { useSakraKanal } from "../hooks.js"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { SAKRA_KANAL_KEY } from "../kanalRepository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import ContactActions from "../../../components/ContactActions.jsx"; import { DROLE_LABEL, DROLE_IC } from "../../../lib/roles.js"; import { alsGelesenLeise, pinUmschalten } from "../kanalGesten.js";   // REV-LN 1111 · D7
 
 // 16.10.2026 (BUGS-947 · Gate Sweep ⑧) — LA CLEF DU GESTE. Un envoi lent
 // (dix secondes depuis un chantier) laisse la phrase dans le champ et le
@@ -30,17 +30,17 @@ const neuerRuf = () => "r-kanal-" + Math.random().toString(36).slice(2, 12)
   + "-" + Date.now().toString(36);
 
 const ROLLE_LABEL = { lnb: "LN-Management", chefin: "Geschäftsführung", master: "Administrator",
-  teamleiter: "Teamleitung", sakra: "Sakra" };
-const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐" };
+  teamleiter: "Teamleitung", sakra: "Sakra", einsatzleiter: DROLE_LABEL.einsatzleiter };   // REV-LN 1111 · D7 : « einsatzleiter » ne s'affiche plus brut
+const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐", einsatzleiter: DROLE_IC.einsatzleiter };
 
 export default function SakraKanal({ data, mich, toast }) {
-  const kanal = useSakraKanal(data, mich);
+  const kanal = useSakraKanal(data, mich); const zuruecknehmen = async (m) => { const a = await frage({ titel: tt("Nachricht zurücknehmen?"), text: String(m.text || "").slice(0, 120), details: tt("Alle sehen danach „Nachricht zurückgenommen“. Im Verlauf bleibt sie vermerkt."), eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }, okLabel: tt("Zurücknehmen") }); if (!a || !a.ok) return; await kanal.zuruecknehmen(m.id, String(a.text || "").trim()).then(() => { toast && toast(tt("Nachricht zurückgenommen")); }, (e) => { toast && toast(tt((e && e.message) || "Nicht gespeichert"), "err"); }); };   // T49 (promesse à deux issues : le banc l09 lit le bloc d’erreur de l’envoi, qui doit rester le premier du fichier)
   const [txt, setTxt] = useState("");
   const [zeigeMitglieder, setZeigeMitglieder] = useState(false);
   const endRef = useRef(null);
 
   // Marquer lus à l'ouverture, défiler en bas quand le fil change.
-  useEffect(() => { kanal.alsGelesen(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { alsGelesenLeise(kanal); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (endRef.current) endRef.current.scrollIntoView({ block: "end" }); },
     [kanal.nachrichten.length]);
 
@@ -89,8 +89,8 @@ export default function SakraKanal({ data, mich, toast }) {
   const onKey = (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); senden(); } };
 
   const pinToggle = async (m) => {
-    await kanal.pinnen(m.id, !m.gepinnt);
-    toast && toast(m.gepinnt ? tt("Anpinnung entfernt") : tt("Ans Schwarze Brett des Kanals gepinnt"));
+    await pinUmschalten(kanal, m, toast, tt);   // REV-LN 1111 · D7 : un refus de la porte se dit (avant : promesse sans catch)
+    /* le toast de succès est posé par pinUmschalten */
   };
 
   // Bloc 2/8 : date COMPLÈTE + heure, Europe/Berlin — jamais un jour/mois nu.
@@ -99,7 +99,7 @@ export default function SakraKanal({ data, mich, toast }) {
 
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">💬</span><span className="sec-t">{tt("SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS")}</span></div>
+      <div className="sec-h"><span className="sec-n">{secIkone("💬")}</span><span className="sec-t">{tt("SAKRA-Kanal — Gruppe mit allen SAKRAs und BÜPs")}</span></div>
       <div className="sec-sub">{tt("Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.")}</div>
       <div className="sec-b">
         <div className="kanal">
@@ -114,8 +114,8 @@ export default function SakraKanal({ data, mich, toast }) {
             </span>
           </div>
 
-          {/* Liste des membres avec contact direct (WhatsApp/E-Mail) — destinataires précis.
-              Décision 18.07 « laisse les appels » : plus de bouton d'appel ici. */}
+          {/* Liste des membres avec contact direct (📞 Anrufen, WhatsApp, E-Mail) — destinataires précis.
+              06.11.2026 : l'appel revient (ContactActions l'active par défaut), la décision 18.07 est remplacée. */}
           {zeigeMitglieder && (
             <div className="kanal-mitglieder">
               {kanal.mitglieder.length
@@ -155,21 +155,23 @@ export default function SakraKanal({ data, mich, toast }) {
 
           <div className="kanal-thread">
             <div className="kanal-msgs">
-              {kanal.nachrichten.length
-                ? kanal.nachrichten.map((m) => {
+              {/* 04.11.2026 · AUD-D08-419 : un message épinglé se lit UNE fois, en tête (4 messages → 6 blocs) */}
+              {kanal.nachrichten.some((m) => !m.gepinnt)
+                ? kanal.nachrichten.filter((m) => !m.gepinnt).map((m) => {
                     const mine = kanal.michId && m.vonId === kanal.michId;
                     const rolle = m.vonRolle && m.vonRolle !== "sakra";
+                    const rolleText = rolle ? tt(ROLLE_LABEL[m.vonRolle] || DROLE_LABEL[m.vonRolle] || m.vonRolle) : "";   // AUD-D08-419 : « LN-Management · LN-Management » — le rôle ne se répète pas
                     return (
                       <div key={m.id} className={"kanal-b" + (mine ? " mine" : rolle ? " rolle" : "") + (m.gepinnt ? " gepinnt" : "")}>
                         <div className="kanal-b-h">
                           <span className="kanal-b-von">{ROLLE_IC[m.vonRolle] || "⭐"} {m.vonName}
-                            {rolle ? ` · ${tt(ROLLE_LABEL[m.vonRolle] || m.vonRolle)}` : ""}</span>
+                            {rolle && String(rolleText).trim() !== String(m.vonName || "").trim() ? ` · ${rolleText}` : ""}</span>
                           <span className="kanal-b-ts">
                             {m.gepinnt && <span title={tt("angepinnt")}>📌 </span>}{zeit(m.ts)}
                             {kanal.darfPinnen && (
                               <button className="linkbtn kanal-pinbtn" title={m.gepinnt ? tt("Anpinnung entfernen") : tt("Anpinnen")}
                                 onClick={() => pinToggle(m)}>{m.gepinnt ? "📌✕" : "📌"}</button>
-                            )}
+                            )}{kanal.darfZurueck && kanal.darfZurueck(m) && <button className="linkbtn kanal-pinbtn" data-anker="ln.kanal.zuruecknehmen" data-id={m.id} title={tt("Nachricht zurücknehmen")} onClick={() => zuruecknehmen(m)}>↩</button>}
                           </span>
                         </div>
                         {(() => { const z = nachrichtZiele(m);
@@ -179,10 +181,10 @@ export default function SakraKanal({ data, mich, toast }) {
                               {m.baustelleRef && <span className="wchip"> 🚧 {m.baustelleRef.baustelle}</span>}
                               {m.schichtRef && m.schichtRef.baustelle && <span className="wchip"> 🚧 {m.schichtRef.baustelle}</span>}
                             </div>) : null; })()}
-                        <div>{m.text}</div>
+                        <div>{m.zurueckgenommen ? <i className="fns">{tt(m.text)}</i> : m.text}</div>
                       </div>);
                   })
-                : <div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div>}
+                : kanal.gepinnt.length ? null : <LeerOderFehlerSchalter quelle={SAKRA_KANAL_KEY}><div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div></LeerOderFehlerSchalter>}
               <div ref={endRef} />
             </div>
             <div className="kanal-compose no-print">

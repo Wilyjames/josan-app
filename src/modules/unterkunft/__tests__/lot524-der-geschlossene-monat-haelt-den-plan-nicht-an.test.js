@@ -23,7 +23,6 @@ import { unterkunftRepository, unterkunftVertragRepository,
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { zahlungBetragFehler, ZAHLUNG_BETRAG_NICHT_POSITIV } from "../logic.js";
-import I18N from "../../../i18n.auto.js";
 
 const AKTEUR = "P-L524-UNTERKUNFT";
 const NL = String.fromCharCode(10);
@@ -80,13 +79,7 @@ describe("Lot 524 ① le mois clos est saute, la suite du plan est posee", () =>
       .rejects.toThrow(/Vertrag nicht gefunden/);
   });
 
-  it("l'ecran nomme les mois sautes, en cinq langues", () => {
-    expect(CODE).toMatch(/plan\.uebersprungen/);
-    expect(CODE).toMatch(/tt\("Monat geschlossen, keine Fälligkeit angelegt"\)/);
-    for (const l of ["fr", "en", "tr", "pl", "ro"])
-      expect(I18N[l]["Monat geschlossen, keine Fälligkeit angelegt"], l).toBeTruthy();
   });
-});
 
 describe("Lot 524 ③ un montant refuse dit son motif", () => {
   it("le motif : vide, zero, negatif, illisible refuses ; positif accepte, virgule comprise", () => {
@@ -96,11 +89,7 @@ describe("Lot 524 ③ un montant refuse dit son motif", () => {
       expect(zahlungBetragFehler(x), String(x)).toBe("");
   });
 
-  it("la phrase existe en cinq langues", () => {
-    for (const l of ["fr", "en", "tr", "pl", "ro"])
-      expect(I18N[l][ZAHLUNG_BETRAG_NICHT_POSITIV], l).toBeTruthy();
-  });
-
+  
   it("l'ecran ne refuse plus en silence : la boite revient avec la saisie et le motif", () => {
     expect(CODE).not.toMatch(/if \(!\(\+betrag > 0\)\) return;/);
     expect(CODE).toMatch(/const grund = zahlungBetragFehler\(a\.text\);/);

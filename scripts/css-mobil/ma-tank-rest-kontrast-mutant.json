@@ -1,0 +1,34 @@
+{
+ "mutant": true,
+ "faelle": {
+  "412-hell": {
+   "da": true,
+   "text": "-0,10 €",
+   "kontrast": 2.6,
+   "fehler": [
+    "contraste 2.6"
+   ]
+  },
+  "412-dunkel": {
+   "da": true,
+   "text": "-0,10 €",
+   "kontrast": 7.94,
+   "fehler": []
+  },
+  "1440-hell": {
+   "da": true,
+   "text": "-0,10 €",
+   "kontrast": 2.6,
+   "fehler": [
+    "contraste 2.6"
+   ]
+  },
+  "1440-dunkel": {
+   "da": true,
+   "text": "-0,10 €",
+   "kontrast": 7.94,
+   "fehler": []
+  }
+ },
+ "rot": 2
+}

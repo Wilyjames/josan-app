@@ -1,0 +1,33 @@
+{
+  "quand_debut": "2026-10-23T04:08:06.070Z",
+  "build_servi": "index-6_SYAMZ3.js",
+  "ausstand_avant_geste": {
+    "cles": [
+      "state:notifv2"
+    ],
+    "brut_tronque_200_car_par_cle": {
+      "state:notifv2": "{\"json\": \"[{\\\"id\\\":\\\"dok-ablauf-ma:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910:2026-09-30:7\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:02.701Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m06\\\",\\\"typ\\\":\\\"dokument_ablau"
+    }
+  },
+  "bi_relu": "0",
+  "gemeldet_avant": "",
+  "heure_clic_sur_le_nom": "2026-10-23T04:08:20.117Z",
+  "geste_ok": true,
+  "valeur_relue_juste_apres": "Alice Muster",
+  "ausstand_juste_apres": {
+    "cles": [
+      "state:notifv2",
+      "state:eventlog"
+    ],
+    "brut_tronque_200_car_par_cle": {
+      "state:notifv2": "{\"json\": \"[{\\\"id\\\":\\\"dok-ablauf-ma:6c5edbb4-52fc-4d7b-9dee-9f55e89b3910:2026-09-30:7\\\",\\\"created_at\\\":\\\"2026-09-24T04:00:02.701Z\\\",\\\"prioritaet\\\":\\\"wichtig\\\",\\\"an\\\":\\\"ma:m06\\\",\\\"typ\\\":\\\"dokument_ablau",
+      "state:eventlog": "{\"json\": \"[{\\\"id\\\":\\\"258d1846-715f-4a94-94b2-b0a9a57ebbda\\\",\\\"ts\\\":\\\"2026-10-23T04:06:20.627Z\\\",\\\"domaene\\\":\\\"system\\\",\\\"aktion\\\":\\\"ausstand_nachsenden_abgebrochen\\\",\\\"akteur\\\":\\\"p-rolle-fahrgemeinsch"
+    }
+  },
+  "ausstand_apres_marge_supplementaire": {
+    "cles": [],
+    "brut_tronque_200_car_par_cle": {}
+  },
+  "statut": "LU",
+  "quand_fin": "2026-10-23T04:08:25.299Z"
+}

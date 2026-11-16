@@ -15,43 +15,45 @@
 //      jamais insérer) — la coque appelle les trois fonctions ci-dessous sur
 //      des lignes qui existaient déjà.
 //
-//  Où la clé se lit : dans la carte `read_from` (app_config), comme toutes
-//  les autres bascules de la maison, par le lecteur de `data/backendFlag.js`.
-//  Décision d'intégration : un allumage passe ainsi par le même contrôle que
-//  les autres (journal, empreinte, retour par retrait de la clé), et aucune
-//  ligne d'app_config à part n'est à créer. Allumée = la carte porte la clé
-//  à "an". La clé `projektierung:modul` est ABSENTE de la carte : c'est son
-//  absence qui veut dire éteint. Ce lot ne la pose sur aucun monde.
+//  Où la clé se lit : dans la carte `read_from` (app_config), par le lecteur
+//  de la maison `schalterAn` (data/backendFlag.js) — la carte que ce
+//  navigateur a déjà, relue toutes les cinq minutes, sans requête de plus.
+//  Allumée = la carte porte la clé à "an", et rien d'autre ("tables" est la
+//  valeur des clés de lecture, pas celle d'un interrupteur d'écran). La clé
+//  est ABSENTE de la carte : c'est son absence qui veut dire éteint. Ce lot
+//  ne la pose sur aucun monde. Retour en arrière : retirer la clé.
 // ============================================================
-import { useEffect, useSyncExternalStore } from "react";
-import { DEMO } from "../../lib/storage.js";
-import { DISPO_PLAN_SCHREIBT } from "../../lib/roles.js";
+import { useSyncExternalStore } from "react";
+import { schalterAn, konfigWarten } from "../../data/backendFlag.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 
 export const SCHALTER_KEY = "projektierung:modul";
 
 export const PROJEKTIERUNG_ANSICHT = "projektierung";
-/** Le groupe et l'entrée de menu du module. Les deux libellés passent par tt(). */
+/** Le groupe et l'entrée de menu du module. */
 export const MENUE_GRUPPE = "SICHERUNGSPLANUNG";
-export const MENUE_EINTRAG = "Projektierung ATWS";
+export const MENUE_EINTRAG = "Projektierung";
 
-const hoerer = new Set();
-const menueJeProfil = {};
-let geladen = false;
-let an = false;
+/** Le module est-il allumé ? Sans carte (démo, banc, carte pas encore lue,
+ *  lecteur en panne) : éteint. */
+export function projektierungModulAn() {
+  try { return schalterAn(SCHALTER_KEY) === true; } catch { return false; }
+}
 
-export const projektierungModulAn = () => an;
+/** Qui voit le module allumé : les profils qui écrivent le Wochenplan, selon
+ *  le droit en vigueur (le standard de la maison ou sa surcharge des
+ *  Stammdaten), et eux seuls. */
+export function projektierungDarf(drole) {
+  try { return darfSchreiben("plan", drole, schreibRechteAktuell()); } catch { return false; }
+}
 
 /**
- * Le menu d'un profil, module compris quand la clé est allumée : la vue
- * s'ajoute pour les profils qui écrivent le Wochenplan, et pour eux seuls.
+ * Le menu d'un profil, module compris quand la clé est allumée.
  * Éteinte, la fonction rend le tableau REÇU, le même, sans le toucher.
  */
 export function projektierungMenue(menu, drole) {
-  if (!an || !Array.isArray(menu) || !DISPO_PLAN_SCHREIBT.includes(drole) || menu.includes(PROJEKTIERUNG_ANSICHT)) return menu;
-  // Le même tableau d'un rendu à l'autre : le menu ne se repeint pas pour rien.
-  const alt = menueJeProfil[drole];
-  if (!alt || alt.quelle !== menu) menueJeProfil[drole] = { quelle: menu, mit: [...menu, PROJEKTIERUNG_ANSICHT] };
-  return menueJeProfil[drole].mit;
+  if (!Array.isArray(menu) || menu.includes(PROJEKTIERUNG_ANSICHT) || !projektierungModulAn() || !projektierungDarf(drole)) return menu;
+  return [...menu, PROJEKTIERUNG_ANSICHT];
 }
 
 /** Le menu peint, avec le groupe du module quand la vue est permise. */
@@ -60,40 +62,19 @@ export function projektierungNav(nav, allow, icon) {
   return [...nav, [MENUE_GRUPPE, [[PROJEKTIERUNG_ANSICHT, MENUE_EINTRAG, icon]]]];
 }
 
-/** La valeur de la clé veut-elle dire « allumé » ? Seulement `"an"`, la valeur
- *  d'allumage des interrupteurs d'écran de la carte (`"tables"` est réservé
- *  aux clés de lecture `kvs:*`). Tout le reste, et l'absence : éteint. */
-export const schalterWert = (value) => value === "an";
-
-/** L'état du module dans une carte `read_from` lue. */
-export const schalterAusKarte = (karte) => schalterWert(karte != null && typeof karte === "object" ? karte[SCHALTER_KEY] : undefined);
-
-export function schalterSetzen(wert) {
-  const neu = wert === true;
-  if (neu === an) return;
-  an = neu;
-  hoerer.forEach((f) => f());
-}
-
-export function schalterAbonnieren(f) {
-  hoerer.add(f);
-  return () => hoerer.delete(f);
-}
-
-/** Lit la carte `read_from`, une fois, par son lecteur. Sans base (démo,
- *  banc), ou en cas d'erreur, le module reste éteint. */
-export async function schalterLaden() {
-  if (geladen || DEMO || typeof window === "undefined" || !window.storage) return;
-  geladen = true;
+/** La carte arrive après le premier rendu : la coque est prévenue une fois,
+ *  quand la première lecture a répondu. Ensuite, chaque rendu relit la clé. */
+function kartenAnkunft(melden) {
+  let lebt = true;
+  projektierungModulAn();   // lance la lecture de la carte si personne ne l'a fait
   try {
-    const { leseReadFrom } = await import("../../data/backendFlag.js");
-    schalterSetzen(schalterAusKarte(await leseReadFrom()));
-  } catch { /* carte indisponible : éteint */ }
+    const warten = konfigWarten();
+    if (warten) Promise.resolve(warten).then(() => { if (lebt) melden(); }, () => {});
+  } catch { /* lecteur indisponible : éteint */ }
+  return () => { lebt = false; };
 }
 
-/** À appeler dans la coque : charge la clé et repeint le menu quand elle change. */
+/** À appeler dans la coque : repeint le menu quand la carte est lue. */
 export function useProjektierungSchalter() {
-  const wert = useSyncExternalStore(schalterAbonnieren, projektierungModulAn, projektierungModulAn);
-  useEffect(() => { schalterLaden(); }, []);
-  return wert;
+  return useSyncExternalStore(kartenAnkunft, projektierungModulAn, projektierungModulAn);
 }

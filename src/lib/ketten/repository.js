@@ -41,7 +41,7 @@
 //  chemin — ni `starten`, ni `vorbereiten`, ni `wiederholen` — qui pose un
 //  effet sans ce oui.
 //
-//  LE OUI COLLECTIF ATTEND WILFRID (§16). `SAMMEL_JA_ERLAUBT` vaut `false` :
+//  LE OUI COLLECTIF ATTEND PROPRIETAIRE (§16). `SAMMEL_JA_ERLAUBT` vaut `false` :
 //  `starten` n'autorise donc QUE l'étape noyau, et les cinq autres passent à
 //  `zu_genehmigen`, chacune avec son propre oui à donner.
 //
@@ -61,13 +61,13 @@ import { sGet, sSet, seriellesRepository, aufSchreiben } from "../storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
-import { clean } from "../format.js";
+import { clean } from "../format.js"; import { schalterAn } from "../../data/backendFlag.js";   // FAUTE-A2-partiels-13 (13.11) : interrupteur en fin de fichier
 import { darfSchreiben, schreibRechteAktuell, schreibRollen, DROLE_LABEL, istProfil } from "../roles.js";
 import {
   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
   sammelFreigabe, schrittNeu, schrittStand, schrittVon, ketteStand, ketteZaehler,
   schrittAusfuehrbar, schrittUmkehrbar, schrittWiederholbar, schrittRefus,
-  basisSignatur, kettenVorschau, dossierAbschluss,
+  basisSignatur, kettenVorschau, dossierAbschluss, KETTE_ABBRECHEN_VERBOTEN, ketteDefinition,
 } from "./kette.js";
 import {
   ABWESENHEIT_KETTE, KETTE_ABWESENHEIT, BEDINGUNG, bestaetigungNachErsatz,
@@ -108,7 +108,7 @@ export const KETTEN_DEFINITIONEN = Object.freeze({
   [KETTE_BAUSTELLENENDE]: BAUSTELLENENDE_KETTE,
   [KETTE_NEUER_AUFTRAG]: NEUER_AUFTRAG_KETTE,
   [KETTE_AUFNAHME]: AUFNAHME_KETTE,
-  [KETTE_AUDIT_PROBE]: AUDIT_PROBE_KETTE,
+  [KETTE_AUDIT_PROBE]: AUDIT_PROBE_KETTE, ...ERNEUERUNG_KETTEN,   // SMART CH8 (12.11.) : les cinq chaînes qu'une échéance propose (erneuerung.js), inertes tant que personne ne les ouvre
 });
 
 /**
@@ -138,7 +138,7 @@ export const AUFGABEN_KETTEN = Object.freeze({
     pflicht: (k) => (txt(k.maId) || txt(k.name) ? null : "ohne_person"),
     titel: AUFNAHME_AUFGABE,
   }),
-  [KETTE_AUDIT_PROBE]: Object.freeze({
+  ...ERNEUERUNG_AUFGABEN_KETTEN, [KETTE_AUDIT_PROBE]: Object.freeze({   // SMART CH8 : un dossier par (chaîne × objet de l'échéance)
     id: (k) => txt(k.akte) || txt(k.baustelleKey) || txt(k.baustelle).toLowerCase(),
     pflicht: (k) => (txt(k.akte) || txt(k.baustelleKey) || txt(k.baustelle) ? null : "ohne_ziel"),
     titel: AUDIT_PROBE_AUFGABE,
@@ -195,9 +195,9 @@ export function ketteId(code, kontext) {
 const findeK = (liste, id) => liste.find((k) => k && k.id === txt(id)) || null;
 
 /** La définition d'une chaîne, ou `null`. */
-export const definitionVon = (code) =>
+export const definitionVon = (code, kontext = null) =>   // PLAN SMART 12.11 · CH10 : + les étapes de leçon du contexte (fin de chantier seulement ; voir mitLektionSchritten en fin de fichier)
   Object.prototype.hasOwnProperty.call(KETTEN_DEFINITIONEN, txt(code))
-    ? KETTEN_DEFINITIONEN[txt(code)] : null;
+    ? mitLektionSchritten(KETTEN_DEFINITIONEN[txt(code)], kontext) : null;
 
 export const KETTEN_REFUS = Object.freeze({
   unbekannte_kette: "Diese Handlungskette ist nicht definiert.",
@@ -207,9 +207,9 @@ export const KETTEN_REFUS = Object.freeze({
   ohne_auftrag: "Ohne Auftrag wird keine neue Baustelle vorbereitet.",
   ohne_person: "Ohne benannte Person wird keine Aufnahme vorbereitet.",
   ohne_ziel: "Ohne Akte oder Baustelle wird keine Audit-Probe vorbereitet.",
-  ohne_ersatz: "Ohne benannten Ersatz wird keine Kette geöffnet.",
+  ohne_ersatz: "Ohne benannten Ersatz wird keine Kette geöffnet.", ohne_objekt: "Ohne die Frist, um die es geht, wird keine Kette geöffnet.",   // SMART CH8
   ohne_grund: "Ohne Grund wird nichts zurückgenommen.",
-  schon_abgebrochen: "Diese Kette ist schon abgebrochen.",
+  schon_abgebrochen: "Diese Kette ist schon abgebrochen.", ersatz_gesperrt: "Der Ersatz ist schon eingeplant — ein anderer Ersatz geht erst, wenn Schritt 1 zurückgezogen ist.",   // FAUTE-A2-partiels-01 (audit 13.11) : une étape est partie — le remplaçant ne change plus, et cela se DIT
 });
 const kRefus = (code, extra) => ({ refus: { code, text: KETTEN_REFUS[code], ...(extra || null) } });
 
@@ -229,7 +229,7 @@ const kRefus = (code, extra) => ({ refus: { code, text: KETTEN_REFUS[code], ...(
  *   `ersatz_planbar` vaut `null` — NON LU, donc bloquant. On ne déclare pas
  *   quelqu'un planifiable parce qu'on n'a pas su demander.
  * `kundenregelGeprueft` : la règle client de l'étape 6 n'existe pas encore
- *   dans la maison (décision ouverte de Wilfrid). Sans jugement humain
+ *   dans la maison (décision ouverte de Proprietaire). Sans jugement humain
  *   explicite, elle vaut `null` : l'étape 6 reste bloquée et NOMME ce qui
  *   manque, au lieu d'envoyer ou de se taire.
  */
@@ -259,7 +259,7 @@ export async function lageLesen(kette, {
     const nm = txt(ktx.abwesender).toLowerCase();
     const tagDatum = txt(ktx.datum);
     raus.abwesenheit_belegt = nurListe(antraege).some((a) => {
-      if (txt(a.name).toLowerCase() !== nm) return false;
+      if (txt(a.name).toLowerCase() !== nm || a.deletedAt || ["abgelehnt", "storniert"].includes(txt(a.status))) return false;   // revue 11.11 (ketten H-5) : un Antrag refusé, retiré ou effacé ne « belegt » aucune absence
       if (!tagDatum) return true;
       const von = txt(a.von), bis = txt(a.bis) || txt(a.von);
       return !!von && von <= tagDatum && tagDatum <= bis;
@@ -311,12 +311,39 @@ export async function lageLesen(kette, {
 /** La clé de Kasten que tout le Postfach emploie : `${week.tag}|${bi}`. */
 const baustelleKeyVon = (ktx) => `${txt(ktx.weekTag)}|${txt(ktx.block)}`;
 
+/**
+ * F47 (audit ketten H-4) · 11.11.2026 — L'IDENTITÉ DU REMPLAÇANT QUAND LE
+ * DOSSIER NE LA PORTE PAS. Un dossier ouvert avant le 11.11 nomme le
+ * remplaçant sans identifiant : la demande de confirmation échouait à chaque
+ * essai, et le plan recevait un nom sans identité. L'identifiant se lit, dans
+ * l'ordre : au contexte ; à ce que l'étape 1 a écrit au plan ; aux Stammdaten,
+ * par le nom — et là SEULEMENT si une seule personne le porte (deux
+ * homonymes : aucun identifiant, comme l'hôte depuis rev-ketten 5). Une
+ * lecture qui lève rend « » : on ne devine pas un destinataire.
+ */
+async function ersatzKennungVon(kette) {
+  const ktx = (kette && kette.kontext) || {};
+  if (txt(ktx.ersatzMaId)) return txt(ktx.ersatzMaId);
+  const s1 = schrittStand(kette, "plan_ersetzen");
+  const amPlan = s1 && s1.stand === "erledigt" && s1.ergebnis && s1.ergebnis.nachher
+    ? txt(s1.ergebnis.nachher.abMaId) : "";
+  if (amPlan) return amPlan;
+  const nm = txt(ktx.ersatz).toLowerCase();
+  if (!nm) return "";
+  try {
+    const sd = await sGet("app:stammdaten", null);
+    const ids = new Set(nurListe(sd && sd.mitarbeiter)
+      .filter((m) => txt(m.name).toLowerCase() === nm && txt(m.id)).map((m) => txt(m.id)));
+    return ids.size === 1 ? [...ids][0] : "";
+  } catch (e) { console.warn("[kette] Stammdaten nicht gelesen", e); return ""; }
+}
+
 async function fuehrePlanErsatz(kette, { woche, person }) {
   const ktx = kette.kontext || {};
   if (!woche) return { ok: false, fehler: { code: "woche_nicht_gelesen" } };
   const r = ersatzEinsetzen(woche, {
     block: ktx.block, tag: ktx.tag, pi: ktx.pi,
-    abwesender: ktx.abwesender, ersatz: ktx.ersatz, ersatzMaId: ktx.ersatzMaId,
+    abwesender: ktx.abwesender, ersatz: ktx.ersatz, ersatzMaId: await ersatzKennungVon(kette),
   });
   if (r.refus) return { ok: false, fehler: r.refus };
   const { planungRepository } = await import("../../data/repositories/planung.js");
@@ -362,7 +389,7 @@ async function fuehrePlanErsatz(kette, { woche, person }) {
 
 async function fuehreBestaetigung(kette, { person }) {
   const ktx = kette.kontext || {};
-  const maId = txt(ktx.ersatzMaId);
+  const maId = await ersatzKennungVon(kette);   // F47 : par le nom quand le dossier ne la porte pas
   if (!maId) return { ok: false, fehler: { code: "ersatz_ohne_kennung" } };
   const { notificationsRepository } = await import("../../modules/notifications/repository.js");
   // L'IDENTIFIANT EST DÉTERMINISTE : réémettre à l'identique n'écrit rien
@@ -567,7 +594,7 @@ const AUSFUEHRER = {
   ...Object.fromEntries(Object.entries(AUFGABEN_KETTEN).flatMap(([code, ak]) =>
     KETTEN_DEFINITIONEN[code].schritte.map((s) => [s.code, (kette, opt) =>
       aufgabeFuer(kette, s.code, { ...opt, besitzerRolle: s.traeger, titel: ak.titel[s.code] })]))),
-  kundeninformation: (kette, opt) => aufgabeFuer(kette, "kundeninformation", {
+  ...lektionAusfuehrer(), kundeninformation: (kette, opt) => aufgabeFuer(kette, "kundeninformation", {   // CH10 : + les tâches des étapes de leçon
     ...opt, besitzerRolle: "teamleiter", titel: "Kunden über den Personalwechsel informieren" }),
 };
 
@@ -594,8 +621,8 @@ const _kettenRoh = {
    * courant en fait partie (§10 : « les autorisations nécessaires »), et que
    * ce droit se lit dans la matrice, pas dans l'écran.
    */
-  async vorschau({ kette = KETTE_ABWESENHEIT, drole = null } = {}) {
-    const def = definitionVon(kette);
+  async vorschau({ kette = KETTE_ABWESENHEIT, drole = null, kontext = null } = {}) {
+    const def = definitionVon(kette, kontext);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(kette) });
     return {
       vorschau: kettenVorschau(def, {
@@ -617,7 +644,7 @@ const _kettenRoh = {
    * @rueckweg abbrechen
    */
   async vorbereiten({ kette = KETTE_ABWESENHEIT, kontext = null, von = null, drole = null, jetzt = null } = {}) {
-    const def = definitionVon(kette);
+    const def = definitionVon(kette, kontext);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(kette) });
     const ktx = kontext && typeof kontext === "object" ? { ...kontext } : null;
     // Chaque chaîne dit ce qu il lui faut pour s ouvrir : une Schicht et deux
@@ -638,31 +665,68 @@ const _kettenRoh = {
     const basisVon = (x) => (ende ? null : basisSignatur(x));
     const alt = nurListe(await sGet(KETTEN_KEY, null));
     const id = ketteId(def.code, ktx);
-    const da = findeK(alt, id);
+    const eigen = findeK(alt, id); if (eigen && eigen.abgebrochen) return kRefus("schon_abgebrochen");   // revue 11.11 (revue ketten) : une chaîne interrompue ne se réécrit pas
+    // ------------------------------------------------------------
+    //  F47 (audit ketten H-4) · 11.11.2026 — LE DOSSIER D'AVANT EST LE MÊME
+    //  DOSSIER. Avant le 11.11 le Wochenplan ouvrait la chaîne en nommant la
+    //  cellule par sa PLACE (ni `sid`, ni identifiant du remplaçant). Rejouée
+    //  avec le `sid`, la clé change : un SECOND dossier s'ouvrait pour le même
+    //  trou, et l'ancien restait bloqué pour toujours (sa base sans `sid` ne
+    //  peut pas égaler le plan, et son contexte était gelé dès le premier
+    //  refus). On reprend donc le dossier de la place :
+    //   · rien n'est parti de lui → il passe sous la clé du `sid` (celle que
+    //     l'hôte relit), `vorherId` garde l'ancienne, ses ouis restent ;
+    //   · une étape est partie → ses effets portent sa clé (cloches, tâches) :
+    //     il la garde, et reçoit seulement ce qui lui manque.
+    //  Un dossier d'avant INTERROMPU reste interrompu : un neuf s'ouvre.
+    // ------------------------------------------------------------
+    const platzId = !ende && txt(ktx.sid) ? ketteId(def.code, { ...ktx, sid: "" }) : "";
+    const vorgaenger = !eigen && platzId && platzId !== id ? findeK(alt, platzId) : null;
+    const da = eigen || (vorgaenger && !vorgaenger.abgebrochen ? vorgaenger : null);
     const { person, rolle } = handelnde(von, drole);
     const am = txt(jetzt) || new Date().toISOString();
     // Le contexte ne se réécrit que tant que RIEN n'est parti. Changer le
     // remplaçant d'un dossier dont le plan est déjà écrit ferait croire que la
     // personne au plan est l'autre.
-    const angefangen = !!da && nurListe(da.schritte).some((s) => s.stand !== "offen" && s.stand !== "zu_genehmigen");
-    const neuKtx = da ? (angefangen ? da.kontext : { ...da.kontext, ...ktx }) : ktx;
-    const basis = da ? (angefangen ? da.basis : (basisVon(ktx) || da.basis)) : basisVon(ktx);
-    const geaendert = !!da && JSON.stringify([da.kontext, da.basis]) !== JSON.stringify([neuKtx, basis]);
+    const angefangen = !!da && nurListe(da.schritte).some((s) => s.stand !== "offen" && s.stand !== "zu_genehmigen"); if (angefangen && !ende && txt(ktx.ersatz) && txt((da.kontext || {}).ersatz) && txt(da.kontext.ersatz).toLowerCase() !== txt(ktx.ersatz).toLowerCase()) return { ...kRefus("ersatz_gesperrt", { ersatz: txt(da.kontext.ersatz) }), neu: false, geaendert: false, unveraendert: true, kette: { ...da, stand: ketteStand(da), zaehler: ketteZaehler(da) } };   // FAUTE-A2-partiels-01 (audit 13.11) : un AUTRE remplaçant sur un dossier commencé rendait `unveraendert` sans un mot (kette.js:345 « il refuse le changement ») — rien n'a changé (F47 ⑤), et le refus dit pourquoi
+    // Une étape dont un effet a pu partir (un refus « blockiert » n'en est pas une).
+    const effektWeg = !!da && nurListe(da.schritte).some((s) => s.stand === "erledigt" || s.stand === "fehlgeschlagen" || !!s.ergebnis);
+    // F47 : un contexte gelé se COMPLÈTE, il ne se réécrit pas. Le `sid` de la
+    // même cellule et l'identifiant du MÊME remplaçant s'ajoutent quand ils
+    // manquent ; une valeur inscrite n'est jamais remplacée.
+    const ergaenzt = () => {
+      const alt0 = da.kontext || {}, r = { ...alt0 };
+      if (!txt(alt0.sid) && txt(ktx.sid)) r.sid = txt(ktx.sid);
+      if (!txt(alt0.ersatzMaId) && txt(ktx.ersatzMaId)
+        && txt(alt0.ersatz).toLowerCase() === txt(ktx.ersatz).toLowerCase()) r.ersatzMaId = txt(ktx.ersatzMaId);
+      return r;
+    };
+    const neuKtx = da ? (angefangen ? ergaenzt() : { ...da.kontext, ...ktx }) : ktx;
+    // La base d'un dossier commencé ne bouge pas — sauf le `sid` appris, tant
+    // qu'aucun effet n'est parti : c'est la même cellule, enfin nommée.
+    const sidGelernt = !!da && angefangen && !effektWeg && da.basis
+      && !txt((da.kontext || {}).sid) && !!txt(neuKtx.sid);
+    const basis = da ? (angefangen ? (sidGelernt ? basisSignatur({ ...da.basis, sid: txt(neuKtx.sid) }) : da.basis)
+      : (basisVon(ktx) || da.basis)) : basisVon(ktx);
+    const zielId = da && da !== eigen && !effektWeg ? id : (da ? da.id : id);
+    const geaendert = !!da && (zielId !== da.id
+      || JSON.stringify([da.kontext, da.basis]) !== JSON.stringify([neuKtx, basis]));
     // LE SECOND APPEL N'ÉCRIT RIEN. Rejouer « Ersatz vorbereiten » sur la même
     // Schicht rend LE MÊME dossier ; s'il n'y a rien à corriger, aucune
     // écriture ne part, et le geste se NOMME (doctrine K1690 : une écriture
     // qui ne change rien se dit `unveraendert`, elle ne disparaît pas du récit).
     if (da && !geaendert) return { neu: false, geaendert: false, unveraendert: true,
       kette: { ...da, stand: ketteStand(da), zaehler: ketteZaehler(da) } };
-    if (da) {
-      await sSet(KETTEN_KEY, alt.map((k) => (k.id === id
-        ? { ...k, kontext: neuKtx, basis, geaendertAm: am } : k)));
+    if (da) { const jaZurueck = !angefangen && jaAnErsatzAn() && txt(da.kontext && da.kontext.ersatz).toLowerCase() !== txt(neuKtx && neuKtx.ersatz).toLowerCase() ? nurListe(da.schritte).filter((s) => s && s.freigabe).map((s) => s.code) : [];   /* FAUTE-A2-partiels-13 (13.11, OUI M1) : sous EIN, un oui donné pour l'ancien remplaçant ne vaut pas pour le nouveau */
+      await sSet(KETTEN_KEY, alt.map((k) => (k.id === da.id
+        ? { ...k, id: zielId, ...(zielId !== da.id ? { vorherId: da.id } : null),
+          kontext: neuKtx, basis, geaendertAm: am, ...(jaZurueck.length ? { schritte: nurListe(k.schritte).map((s) => (s && s.freigabe ? { ...s, freigabe: null, stand: s.stand === "zu_genehmigen" ? "offen" : s.stand } : s)) } : null) } : k)));
       await spure({ aktion: "kette_kontext_geaendert", akteur: person,
-        rolle: DROLE_LABEL[rolle] || rolle, ref: id,
+        rolle: DROLE_LABEL[rolle] || rolle, ref: zielId,
         vorher: txt(da.kontext && da.kontext.ersatz) || null,
         nachher: txt(neuKtx && neuKtx.ersatz) || null,
-        details: { kette: def.code, angefangen } });
-      const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
+        details: { kette: def.code, angefangen, ...(zielId !== da.id ? { vorherId: da.id } : null), ...(jaZurueck.length ? { jaZurueckgesetzt: jaZurueck } : null) } });   if (jaZurueck.length) { try { await glockeFuerFehlendeFreigabe({ ...da, id: zielId, kontext: neuKtx }, jaZurueck.map((code) => { const d = schrittVon(def, code); return { code, grund: "falsche_rolle", bereich: d ? d.bereich : "" }; })); } catch (e) { console.warn("[kette] ja-zurück Glocke", e); } }   // FAUTE-A2-partiels-13 : les oui retombés sont NOMMÉS au Verlauf, et qui peut redonner le oui est prévenu (cloche)
+      const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), zielId);
       return { neu: false, geaendert: true, unveraendert: false,
         kette: { ...frisch, stand: ketteStand(frisch), zaehler: ketteZaehler(frisch) } };
     }
@@ -708,27 +772,31 @@ const _kettenRoh = {
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
     if (k.abgebrochen) return schrittRefus("kette_abgebrochen");
-    const def = definitionVon(k.kette);
+    const def = definitionVon(k.kette, k.kontext);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
     const { person, rolle } = handelnde(von, drole);
     if (!person) return schrittRefus("ohne_freigabe");
     const darf = darfBereichFuer(rolle);
     const am = txt(jetzt) || new Date().toISOString();
     let rang = naechsterRang(k);
-    const gegeben = [], verweigert = [];
+    const gegeben = [], verweigert = [], schon = [];
     const schrittListe = nurListe(k.schritte).map((s) => {
       if (!nurListe(schritte).map(txt).includes(s.code)) return s;
       const d = schrittVon(def, s.code);
       if (!d) { verweigert.push({ code: s.code, grund: "unbekannt" }); return s; }
       if (!darf(d.bereich)) { verweigert.push({ code: s.code, grund: "falsche_rolle", bereich: d.bereich }); return s; }
       if (s.stand === "erledigt") { verweigert.push({ code: s.code, grund: "schon_erledigt" }); return s; }
+      // LE SECOND CLIC N'EST PAS UN SECOND OUI : un oui déjà posé par la même
+      // personne ne se réinscrit pas (ni rang neuf, ni ligne de Verlauf).
+      if (s.freigabe && txt(s.freigabe.von) === person) { schon.push(s.code); return s; }
       gegeben.push(s.code);
       return { ...s, stand: s.stand === "offen" ? "zu_genehmigen" : s.stand,
         freigabe: freigabeMachen({ von: person, rolle, am, rang: rang++, sammel }) };
     });
     if (!gegeben.length) {
       await glockeFuerFehlendeFreigabe(k, verweigert);
-      return { gegeben: [], verweigert, kette: { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } };
+      return { gegeben: [], verweigert, schon, unveraendert: schon.length > 0,
+        kette: { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } };
     }
     const neu = { ...k, schritte: schrittListe, geaendertAm: am };
     await sSet(KETTEN_KEY, alt.map((x) => (x.id === k.id ? neu : x)));
@@ -745,7 +813,7 @@ const _kettenRoh = {
         details: { kette: k.kette, schritt: code, sammel: !!sammel,
           rang: f && f.freigabe ? f.freigabe.rang : null } });
     }
-    return { gegeben, verweigert, kette: { ...neu, stand: ketteStand(neu), zaehler: ketteZaehler(neu) } };
+    return { gegeben, verweigert, schon, kette: { ...neu, stand: ketteStand(neu), zaehler: ketteZaehler(neu) } };
   },
 
   /**
@@ -765,7 +833,7 @@ const _kettenRoh = {
   async starten({ ketteId: id, von = null, drole = null, jetzt = null } = {}) {
     const k = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
     if (!k) return schrittRefus("kette_unbekannt");
-    const def = definitionVon(k.kette);
+    const def = definitionVon(k.kette, k.kontext);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
     const { rolle } = handelnde(von, drole);
     const plan = sammelFreigabe(def, {
@@ -793,7 +861,7 @@ const _kettenRoh = {
     const alt = nurListe(await sGet(KETTEN_KEY, null));
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
-    const def = definitionVon(k.kette);
+    const def = definitionVon(k.kette, k.kontext);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
     const code = txt(schritt);
     const d = schrittVon(def, code);
@@ -913,7 +981,7 @@ const _kettenRoh = {
     const alt = nurListe(await sGet(KETTEN_KEY, null));
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
-    const def = definitionVon(k.kette);
+    const def = definitionVon(k.kette, k.kontext);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
     const code = txt(schritt);
     const u = schrittUmkehrbar(def, k, code);
@@ -963,7 +1031,7 @@ const _kettenRoh = {
     const kFrisch = findeK(frisch, id) || k;
     const rang = naechsterRang(kFrisch);
     // ------------------------------------------------------------
-    //  16.10.2026 · BUGS-947 (constat L14, tranché par Wilfrid) — UNE ÉTAPE
+    //  16.10.2026 · BUGS-947 (constat L14, tranché par Proprietaire) — UNE ÉTAPE
     //  DÉFAITE NE SE REJOUAIT PLUS JAMAIS DANS SON DOSSIER.
     //
     //  MESURÉ en écrivant le banc de S066-8. L'aller repose `kette.basis` sur
@@ -1020,7 +1088,15 @@ const _kettenRoh = {
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
     if (k.abgebrochen) return kRefus("schon_abgebrochen");
-    const { person, rolle } = handelnde(von, drole);
+    const { person } = handelnde(von, drole);
+    // K3/fn-kette : interrompre une chaîne relève du domaine « kette » de la
+    // matrice (roles.js « Handlungsketten »), surcharge des Stammdaten comprise,
+    // comme l'écran (`darfKetteSteuern`). Un profil vide est REFUSÉ, même quand
+    // la session en porte un : le profil AGISSANT est celui passé à la porte,
+    // jamais celui de la session pris en repli (K3/mineurs).
+    const rolle = txt(drole) || null;
+    if (!rolle || !darfSchreiben(KETTEN_BEREICH, rolle, schreibRechteAktuell()))
+      return schrittRefus("falsche_rolle", { bereich: KETTEN_BEREICH, text: KETTE_ABBRECHEN_VERBOTEN });
     const am = txt(jetzt) || new Date().toISOString();
     const neu = { ...k, geaendertAm: am,
       abgebrochen: { am, von: person || null, rolle: rolle || null, grund: txt(grund),
@@ -1045,7 +1121,7 @@ const _kettenRoh = {
   async dossierStand({ ketteId: id } = {}) {
     const k = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
     if (!k) return schrittRefus("kette_unbekannt");
-    const def = definitionVon(k.kette);
+    const def = definitionVon(k.kette, k.kontext);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
     const ktx = k.kontext || {};
     const beobachtet = {};
@@ -1123,3 +1199,50 @@ export const kettenRepository = seriellesRepository(KETTEN_KEY, _kettenRoh, {
   nurLesen: ["liste", "holen", "vorschau", "dossierStand"],
   wache: torWache("kette"),
 });
+
+// SMART CH8 · 12.11.2026 — les chaînes qu'une échéance propose
+// (docs/PLAN-SMART-1112.md CH8). Import EN FIN de fichier (hissé) : les lignes
+// au-dessus ne bougent pas.
+import { ERNEUERUNG_KETTEN, ERNEUERUNG_AUFGABEN_KETTEN } from "./erneuerung.js";
+
+// ============================================================
+//  PLAN SMART 12.11 · CH10 — L'ÉTAPE QU'UNE LEÇON EXIGE (V5 §3 : « les Ketten
+//  ajoutent une étape si une leçon l'exige »). Code neuf en FIN de fichier :
+//  ce fichier est cité par numéro de ligne.
+//
+//  L'hôte (Akte, sous AUS smart.erfahrung_verbunden) pose dans le CONTEXTE de
+//  la fin de chantier `lektionSchritte` (modules/erfahrung/verbundenLehren.js).
+//  Ici, seules les étapes de leçon NOMMÉES passent (`lektion_beachten_<ln|
+//  unterkunft|material>`), et chacune reprend la forme fixe d'une tâche
+//  réversible chez le responsable du domaine : un contexte stocké ne peut rien
+//  ajouter d'autre. Sans elles : la définition d'hier, LA MÊME instance.
+// ============================================================
+const LEKTION_CODE = /^lektion_beachten_(ln|unterkunft|material)$/;
+function lektionTraeger(b) { return b === "ln" ? "lnb" : b; }
+function mitLektionSchritten(def, kontext) {
+  if (!def || def.code !== KETTE_BAUSTELLENENDE) return def;
+  const roh = kontext && Array.isArray(kontext.lektionSchritte) ? kontext.lektionSchritte : [];
+  const gesehen = new Set(def.schritte.map((s) => s.code));
+  const extra = [];
+  for (const r of roh) {
+    const m = LEKTION_CODE.exec(txt(r && r.code));
+    if (!m || gesehen.has(m[0])) continue;
+    gesehen.add(m[0]);
+    extra.push({ nr: def.schritte.length + extra.length + 1, code: m[0], label: "kette.schritt.lektion_beachten",
+      wirkung: "kette.wirkung.lektion_beachten", tor: "todoRepository.todoSpeichern", zielTor: "Erfahrung",
+      bereich: "koordination", umkehrbar: true, zugewiesen: true, traeger: lektionTraeger(m[1]),
+      vorbedingungen: [], bedingungCode: "lektion_beachtet_" + m[1] });
+  }
+  if (!extra.length) return def;
+  try { return ketteDefinition({ code: def.code, label: def.label, schritte: [...def.schritte, ...extra] }); } catch { return def; }
+}
+/** Le titre de la tâche : l'action de la leçon, telle que le contexte la porte. */
+function lektionTitel(kette, code) {
+  const r = ((kette && kette.kontext && kette.kontext.lektionSchritte) || []).find((x) => x && txt(x.code) === code);
+  return txt(r && r.aufgabe) || "Lektion der Baustelle beachten";
+}
+/** Les trois exécutants : chacun pose UNE tâche, comme les cinq autres étapes. */
+function lektionAusfuehrer() {
+  return Object.fromEntries(["ln", "unterkunft", "material"].map((b) => ["lektion_beachten_" + b, (kette, opt) =>
+    aufgabeFuer(kette, "lektion_beachten_" + b, { ...opt, besitzerRolle: lektionTraeger(b), titel: lektionTitel(kette, "lektion_beachten_" + b) })]));
+} export const JA_AN_ERSATZ_SCHALTER = "ketten.ja_an_ersatz"; function jaAnErsatzAn() { try { return schalterAn(JA_AN_ERSATZ_SCHALTER); } catch { return false; } }   // FAUTE-A2-partiels-13 (OUI M1 …zgkh) : interrupteur read_from["ketten.ja_an_ersatz"], fiche docs/schalter/ketten-ja-an-ersatz.md

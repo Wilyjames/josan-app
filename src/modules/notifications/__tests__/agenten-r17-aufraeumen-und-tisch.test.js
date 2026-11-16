@@ -39,6 +39,7 @@
 //  mode équipe. Jamais supposé.
 // ============================================================
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";   // R33 Etappe 2 : 🧹 verlangt ein Dispo-Profil mit Schreibrecht „meldungen“
 import process from "node:process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -69,12 +70,24 @@ const methodeKoerper = (nom) => {
 
 const WHO = { art: "dispo", drole: "verwaltung" };
 
+afterEach(() => setVerlaufAkteur(null));
 beforeEach(() => {
+  setVerlaufAkteur({ name: "Test", drole: "master" });   // R33 Etappe 2 : Aufräumen nur mit Dispo-Sitzung
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true);
   _resetDemo && _resetDemo();
 });
 afterEach(() => { vi.restoreAllMocks(); });
+
+// 11.11.2026 · P065-G1 — `antragBearbeiten` retire maintenant la cloche « Neuer …-Antrag » à la décision. Ces bancs
+// mesurent le BALAYAGE d'une cloche restée après un fait réglé : ils vérifient d'abord que la décision l'a retirée,
+// puis la reposent telle qu'un ancien poste (ou un retrait tombé) l'aurait laissée.
+async function glockeBleibtLiegen(a, who = { art: "dispo", drole: "verwaltung" }) {
+  expect((await notificationsRepository.list(who)).some((n) => n.id === "antrag:" + a.id), "la décision a retiré sa cloche").toBe(false);
+  await notificationsRepository.sende({ id: "antrag:" + a.id, an: "dispo:" + who.drole, typ: "antrag_neu", prioritaet: "wichtig",
+    titel: "Neuer Schichttausch-Antrag", text: a.name || "", ziel: { view: "antr" } });
+  expect((await notificationsRepository.list(who)).some((n) => n.id === "antrag:" + a.id), "la cloche restée est là").toBe(true);
+}
 
 describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () => {
   // 10.10.2026 · Wortlaut 532 : la table fait foi. Le backend `tables` porte
@@ -111,6 +124,7 @@ describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité
       id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
+    await glockeBleibtLiegen(a);   // 11.11.2026 (P065-G1) : la décision retire désormais SA cloche — le balayage garde son sujet : une cloche restée (ancien poste, retrait tombé)
     const res = await aufraeumenAusfuehren(await notificationsRepository.list(WHO));
     expect(res.entfernt.map((x) => x.id)).toContain("antrag:" + a.id);
     expect(res.geprueft).toBeGreaterThan(0);
@@ -126,6 +140,7 @@ describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité
       id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
+    await glockeBleibtLiegen(a);   // 11.11.2026 (P065-G1) : la décision retire désormais SA cloche — le balayage garde son sujet : une cloche restée (ancien poste, retrait tombé)
     const meldungen = await notificationsRepository.list(WHO);
     expect(meldungen.some((n) => n.id === "antrag:" + a.id),
       "la cloche du fait réglé est bien encore là").toBe(true);
@@ -156,6 +171,7 @@ describe("R17 · A7 — quand le retrait échoue, le balayage dit-il la vérité
         id: a.id, mitarbeiterId: "m2", antwort: "ja" });
       await sonstigeAntraegeRepository.antragBearbeiten({
         id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
+      await glockeBleibtLiegen(a);   // 11.11.2026 (P065-G1)
       const meldungen = await notificationsRepository.list(WHO);
 
       vi.spyOn(notificationsRepository, "zurueckziehen")

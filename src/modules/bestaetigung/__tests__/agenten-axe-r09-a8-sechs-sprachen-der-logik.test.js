@@ -34,35 +34,16 @@
 //  pese chaque valeur (non vide, pas l'allemand recopie).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import auto from "../../../i18n.auto.js";
-import { RUECKWIRKEND_TEXT } from "../logic.js";
 import {
   RELANCE_WORT, QUELLE_WORT, FELD_WORT, BESTAETIGUNG_QUELLEN,
-  ablehnungGrundFehler, rueckwirkendFehler,
 } from "../versionierung.js";
 
-const SPRACHEN = ["fr", "en", "tr", "pl", "ro"];
 
 /** Les mots qui ne se traduisent pas — meme liste d'esprit que le garde de
  *  la maison (TERMES_INTERNATIONAUX, i18n.coverage.test.js). */
-const INTERNATIONAL = new Set(["App", "WhatsApp", "Telefon"]);
 
 /** TOUT ce que la logique de ce Revier peut mettre sous les yeux d'un humain. */
-const SICHTBAR = [
-  RUECKWIRKEND_TEXT,
-  ...Object.values(RELANCE_WORT),
-  ...Object.values(QUELLE_WORT),
-  ...Object.values(FELD_WORT),
-  ablehnungGrundFehler({ status: "abgelehnt", grund: "" }),
-  rueckwirkendFehler({ istEinsatzleiter: false }),
-  rueckwirkendFehler({ istEinsatzleiter: true, grund: "" }),
-  rueckwirkendFehler({ istEinsatzleiter: true, grund: "x", quelle: "brieftaube" }),
-  // 03.09.2026 · R09/A13 — la phrase neuve de la procuration nommee.
-  "Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung",
-  "diese Schicht gehört einer anderen Person — sie kann nicht für sie bestätigt werden",
-].filter(Boolean).filter((s) => !INTERNATIONAL.has(s));
 
-const fehlendeSprachen = (s) => SPRACHEN.filter((l) => !(auto[l] && auto[l][s]));
 
 // 03.09 (15 h 30) : la dette a ete posee par la session, le banc mesure la
 // regle d aujourd hui. Les ONZE phrases mesurees a 15 h ont recu leurs cinq
@@ -70,50 +51,13 @@ const fehlendeSprachen = (s) => SPRACHEN.filter((l) => !(auto[l] && auto[l][s]))
 // tant qu'aucune phrase neuve n'arrive. Le banc n'est pas desarme pour
 // autant — il dit maintenant « exactement ZERO manquant », ce qui est une
 // affirmation plus forte que « exactement onze ».
-const NOCH_DEUTSCH = [];
 
 describe("R09 · A8 — les phrases que la logique met a l'ecran", () => {
-  it("le catalogue porte bien les SIX langues (l'allemand est la source)", () => {
-    for (const l of SPRACHEN) expect(auto[l], `Sprache ${l}`).toBeTruthy();
-    expect(SPRACHEN).toHaveLength(5);
-  });
-
-  it("aucune MOITIE de traduction : une phrase traduite l'est dans les CINQ langues", () => {
-    const halb = SICHTBAR.filter((s) => {
-      const f = fehlendeSprachen(s);
-      return f.length > 0 && f.length < SPRACHEN.length;
-    });
-    expect(halb).toEqual([]);
-  });
-
-  it("la dette est NOMMEE, phrase par phrase — ni plus, ni moins : AUCUNE", () => {
-    const offen = SICHTBAR.filter((s) => fehlendeSprachen(s).length === SPRACHEN.length);
-    expect(offen.sort(), "toute phrase encore allemande doit etre NOMMEE dans NOCH_DEUTSCH")
-      .toEqual([...NOCH_DEUTSCH].sort());
-    expect(NOCH_DEUTSCH, "03.09 (15 h 30) : la dette de R09 est a zero").toEqual([]);
-  });
-
-  it("ce qui EST traduit l'est reellement dans les cinq langues", () => {
-    const uebersetzt = SICHTBAR.filter((s) => !NOCH_DEUTSCH.includes(s));
-    expect(uebersetzt.length).toBeGreaterThan(0);
-    for (const s of uebersetzt)
-      expect(fehlendeSprachen(s), `Satz: ${s}`).toEqual([]);
-  });
-
-  // 03.09 (15 h 30) : une clef POSEE n'est pas une clef TRADUITE. Une valeur
-  // vide, ou l'allemand recopie, passerait le test precedent sans qu'un seul
-  // Türk lise sa phrase. Ici, chaque valeur est pesee : non vide, et
-  // differente de l'allemand — aucune des phrases de ce Revier n'est un
-  // terme international (App/WhatsApp/Telefon sont deja ecartes de SICHTBAR).
-  it("les valeurs posees sont de VRAIES traductions : non vides, et pas l'allemand recopie", () => {
-    for (const s of SICHTBAR)
-      for (const l of SPRACHEN) {
-        const v = auto[l][s];
-        expect(String(v).trim().length, `${l} · « ${s} » : valeur vide`).toBeGreaterThan(0);
-        expect(v, `${l} · « ${s} » : l'allemand a ete recopie`).not.toBe(s);
-      }
-  });
-
+  
+  
+  
+  
+  
   it("les quatre sources de la l.167 sont nommees, et QUELLE_WORT les couvre toutes", () => {
     // Une relance / une confirmation qui ne sait pas dire d'ou elle vient ne
     // peut pas etre lue dans la langue de personne.

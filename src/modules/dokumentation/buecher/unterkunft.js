@@ -9,12 +9,12 @@
 //  RIEN NE SE RECALCULE : `unterkunft/logic.js` (`koepfeAm`, `auslastungAm`,
 //  `monatsKostenAm`, `kostenJeKopf`, `vertragsEndeAm`).
 // ============================================================
-import { koepfeAm, monatsKostenAm, vertragsEndeAm, VERTRAG_WARNUNG_TAGE, WARN_AUSLASTUNG } from "../../unterkunft/logic.js";
+import { koepfeAm, monatsKostenAm, sollKostenMonat, mieteAnteiligAn, vertragsEndeAm, VERTRAG_WARNUNG_TAGE, WARN_AUSLASTUNG } from "../../unterkunft/logic.js";   // UK-05
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen, tagPlus,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
   korrekturenAus, anlage, anlagenSammeln, monateDer, personName, schwelle,
-} from "./_gemeinsam.js";
+ tagen } from "./_gemeinsam.js";
 
 export const UK_DOMAENEN = ["unterkunft"];
 
@@ -36,6 +36,14 @@ function tageDer(spanne) {
   let t = spanne.von; let schutz = 0;
   while (t <= spanne.bis && schutz++ < TAGE_MAX) { out.push(t); t = tagPlus(t, 1); }
   return out;
+}
+// aup-uk-03 (M2 unterkunft-projekte, routé par M1.ba-06 ; pris par M1.ba-04, 12.11.2026) : le Soll d'un mois se lit au
+// PRORATA des jours de ce mois qui tombent dans la période (même règle que unterkunft/buchhaltung.js:69-71).
+// Avant : une semaine comptait le loyer du mois entier, et « Kosten je Kopf und Nacht » sortait ×4.
+function monatsQuote(monat, tage) {
+  const j = Number(monat.slice(0, 4)), mo = Number(monat.slice(5, 7));
+  const imMonat = new Date(Date.UTC(j, mo, 0)).getUTCDate();
+  return imMonat ? tage.filter((t) => t.slice(0, 7) === monat).length / imMonat : 0;
 }
 /** Le plafond a-t-il coupé le balayage ? (S114-5) */
 const tageGekappt = (spanne, tage) => tage.length >= TAGE_MAX && tage[tage.length - 1] < spanne.bis;
@@ -88,7 +96,7 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     const koepfeAmEnde = koepfe.length ? koepfe[Math.min(koepfe.length - 1, Math.max(0, tage.indexOf(stichtag) >= 0 ? tage.indexOf(stichtag) : koepfe.length - 1))] : 0;
     koepfeEnde += koepfeAmEnde;
     let kostenU = 0;
-    for (const m of monateDer(spanne)) { try { kostenU += Number(monatsKostenAm(u, vertraege, new Date(m + "-15T12:00:00"))) || 0; } catch { /* kein Vertrag */ } }
+    for (const m of monateDer(spanne)) { try { kostenU += mieteAnteiligAn(m) ? (Number(sollKostenMonat(u, vertraege, m)) || 0) : (Number(monatsKostenAm(u, vertraege, new Date(m + "-15T12:00:00"))) || 0) * monatsQuote(m, tage); } catch { /* kein Vertrag */ } }   // UK-05 · QCM A6 : allumé, la même règle que le Soll ; éteint, la quote-part d'avant, au centime (aup-u…)
     kostenSoll += kostenU;
     const bezahltU = summe(zahl, (z) => z.betrag) + summe(plan.filter((z) => /bezahlt/i.test(String(z.status)) || z.betragIst > 0), (z) => z.betragIst != null ? z.betragIst : z.betrag);
     bezahlt += bezahltU;
@@ -100,31 +108,31 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
       objekte: plan.map((z) => ({ ...z, _status: z.status || (z.betragIst >= z.betragSoll && z.betragSoll > 0 ? "bezahlt" : dat(z, "faelligAm") < stichtag ? "überfällig" : "geplant") })) }));
     if (zahl.length) bloecke.push(tabelle(buch, { titel: "Zahlungen am Haus (erfasst)", spalten: [["Datum", "bezahltAm", "datum"], ["Monat", "monat"], ["Betrag", "betrag", "euro"], ["Notiz", "notiz"]], objekte: zahl }));
     let ende;
-    try { ende = vertragsEndeAm(u, vertraege, new Date(stichtag + "T12:00:00")); } catch { ende = null; }
+    try { ende = vertragsEndeAm(u, vertraege, new Date(stichtag + "T12:00:00")); ende = ende && typeof ende === "object" && !(ende instanceof Date) ? ende.ende : ende; } catch { ende = null; }   // rev-dokumentation 10 : `vertragsEndeAm` rend { ende, quelle } (n°253) — lu comme une date, il ne donnait jamais de terme
     const endeIso = ende ? tagVon(ende) : "";
     const restTage = endeIso ? tageZwischen(stichtag, endeIso) : null;
     bloecke.push(postenTabelle(`Zusammenfassung ${u.name}`, [
       ["Plätze", plaetze || "—"], ["Belegte Köpfe am Ende", koepfeAmEnde], ["Nächte im Zeitraum", naechteU],
       ["Auslastung", auslastung == null ? "—" : Math.round(auslastung * 100) + " %"], ["Kapazität überschritten (Tage)", ueber],
       ["Kosten laut Verträgen", kostenU ? euro(kostenU) : "—"], ["Kosten je Kopf und Nacht", naechteU && kostenU ? euro(kostenU / naechteU) : "—"],
-      ["Bezahlt im Zeitraum", euro(bezahltU)], ["Vertrag endet", endeIso ? `${tagLabel(endeIso)}${restTage != null && restTage <= VERTRAG_WARNUNG_TAGE ? " — in " + restTage + " Tagen" : ""}` : "—"],
+      ["Bezahlt im Zeitraum", euro(bezahltU)], ["Vertrag endet", endeIso ? `${tagLabel(endeIso)}${restTage != null && restTage <= VERTRAG_WARNUNG_TAGE ? " — in " + tagen(restTage) : ""}` : "—"],
     ]));
     objekte.push(objekt({ art: "haus", id: u.id, titel: u.name || u.id, untertitel: [u.adresse || "", plaetze ? `${plaetze} Plätze` : ""].filter(Boolean).join(" · "), bloecke }));
     // Règles
     for (const z of plan) {
       const faellig = dat(z, "faelligAm");
       const offenZ = !(/bezahlt/i.test(String(z.status)) || (z.betragSoll > 0 && z.betragIst >= z.betragSoll));
-      if (offenZ && faellig && faellig < stichtag) { ueberfaellig += 1; auff.push(auffaelligkeit({ regel: "Zahlung überfällig", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, tag: faellig, seit: faellig, text: `${euro(z.betragSoll)} fällig am ${tagLabel(faellig)}, ${tageZwischen(faellig, stichtag)} Tage überfällig.` })); offen.push({ was: "Zahlung überfällig", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, seit: faellig, wer: "Unterkunft" }); }
+      if (offenZ && faellig && faellig < stichtag) { ueberfaellig += 1; auff.push(auffaelligkeit({ regel: "Zahlung überfällig", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, tag: faellig, seit: faellig, text: `${euro(z.betragSoll)} fällig am ${tagLabel(faellig)}, ${tageZwischen(faellig, stichtag) === 1 ? "1 Tag" : tageZwischen(faellig, stichtag) + " Tage"} überfällig.` })); offen.push({ was: "Zahlung überfällig", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, seit: faellig, wer: "Unterkunft" }); }
       else if (offenZ) offen.push({ was: "Zahlung geplant", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, seit: faellig, wer: "Unterkunft" });
     }
-    if (restTage != null && restTage >= 0 && restTage <= VERTRAG_WARNUNG_TAGE) { endend += 1; auff.push(auffaelligkeit({ regel: "Vertrag endet", objekt: u.name, tag: endeIso, seit: stichtag, text: `Vertrag endet in ${restTage} Tagen.` })); offen.push({ was: "Vertrag endet", objekt: u.name, seit: endeIso, wer: "Unterkunft" }); }
+    if (restTage != null && restTage >= 0 && restTage <= VERTRAG_WARNUNG_TAGE) { endend += 1; auff.push(auffaelligkeit({ regel: "Vertrag endet", objekt: u.name, tag: endeIso, seit: stichtag, text: `Vertrag endet in ${tagen(restTage)}.` })); offen.push({ was: "Vertrag endet", objekt: u.name, seit: endeIso, wer: "Unterkunft" }); }
     if (ueber) auff.push(auffaelligkeit({ regel: "Kapazität überschritten", objekt: u.name, tag: spanne.von, seit: spanne.von, text: `An ${ueber} Tag(en) mehr Köpfe als Plätze.` }));
     if (auslastung != null && auslastung < WARN_AUSLASTUNG && ver.length) auff.push(auffaelligkeit({ regel: "Leerstand", objekt: u.name, tag: spanne.von, seit: spanne.von, text: `Auslastung ${Math.round(auslastung * 100)} % unter Vertrag (Warnschwelle ${Math.round(WARN_AUSLASTUNG * 100)} %).` }));
     if (naechteU && !ver.length) auff.push(auffaelligkeit({ regel: "Belegung ohne Vertrag", objekt: u.name, tag: spanne.von, seit: spanne.von, text: "Köpfe im Haus, aber kein laufender Vertrag im Zeitraum." }));
     for (const p of (u.probleme || []).filter((p) => p && imZeitraum(dat(p, "ts", "datum"), spanne))) {
       if (/geklaert|erledigt/i.test(String(p.status))) continue;
       const seit = dat(p, "ts", "datum"); const t = tageZwischen(seit, stichtag);
-      if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Problem offen", objekt: u.name, tag: seit, seit, text: `${clean(p.text).slice(0, 80)} — seit ${t} Tagen (Schwelle ${problemTage}).` }));
+      if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Problem offen", objekt: u.name, tag: seit, seit, text: `${clean(p.text).slice(0, 80)} — seit ${tagen(t)} (Schwelle ${problemTage}).` }));
       offen.push({ was: "Problem offen", objekt: u.name, seit, wer: "Unterkunft" });
     }
     for (const v of ver) for (const d of (v.dateien || [])) anlagen.push(anlage({ name: (d && (d.name || d.fname)) || `Vertrag ${u.name}`, art: "Vertrag", datum: v.von, wer: v.partner, dateiId: (d && (d.id || d.dateiId || d.fileId)) || d, objekt: u.name }));

@@ -85,7 +85,7 @@ describe("LAUF 4 · K7 · le contrat du motif de refus", () => {
     // pas de motif de refus, sinon le compte des deux familles se brouille
     const okAvecMotif = gesten.filter((g) => {
       const e = g.erwartet || {};
-      return e.ergebnis !== "refus" && typeof e.motif === "string" && e.motif.trim();
+      return e.ergebnis !== "refus" && e.ergebnis !== "still" && typeof e.motif === "string" && e.motif.trim();   // r35 (28.10.2026) : « still » cite le motif de la garde qui saute la porte
     });
     expect(okAvecMotif.map((g) => g.id)).toEqual([]);
   });

@@ -73,7 +73,7 @@ describe("④ R22 · A10 — effacer un taux horaire orphelin laisse SA ligne (n
     // La chaîne réelle : `setVerlaufAkteur` (posé par App à l'ouverture de
     // session) → le VRAI `logEreignis` avec la charge exacte du handler
     // `waiseEntfernen` → `verlaufListe("lohn")`, ce que consomme l'écran.
-    setVerlaufAkteur({ name: "Wilfrid", rolle: "master" });
+    setVerlaufAkteur({ name: "Proprietaire", rolle: "master" });
     await logEreignis({
       domaene: "lohn", aktion: "verwaister_stundenlohn_entfernt", ref: { id: "ma-weg" },
       vorher: "18,00 €/h", nachher: null,
@@ -82,7 +82,7 @@ describe("④ R22 · A10 — effacer un taux horaire orphelin laisse SA ligne (n
     const liste = await verlaufListe("lohn");
     const e = liste.find((x) => x.aktion === "verwaister_stundenlohn_entfernt");
     expect(e, "la ligne existe, dans SON domaine").toBeTruthy();
-    expect(e.akteur).toBe("Wilfrid");            // QUI
+    expect(e.akteur).toBe("Proprietaire");            // QUI
     expect(e.rolle).toBe("master");
     expect(e.ref).toEqual({ id: "ma-weg" });     // SUR QUOI (leçon n°129)
     expect(e.vorher).toBe("18,00 €/h");          // le taux qui s'en va
@@ -186,8 +186,9 @@ describe("⑤ R19 · K-1677 — un seul domicile pour le mot du régime carburan
 // ============================================================
 describe("⑥ K-1676 — l'onglet Konditionen écrit la MÊME clé que son écran jumeau", () => {
   it("MESURE puis PREUVE VERTE — les deux codes sont passés au souligné", () => {
-    expect(KOND).toContain('"grundlohn_geaendert"');
-    expect(KOND).toContain('"fester_stundensatz_geaendert"');
+    // W3f (27.10.2026, « un seul éditeur ») : Konditionen n'écrit plus les
+    // taux ; l'éditeur unique (App.jsx, LohnSaetze) porte les deux clés.
+    expect(KOND).not.toContain("setLohnSatz");
     expect(KOND).not.toContain('"grundlohn geaendert"');
     expect(KOND).not.toContain('"fester stundensatz geaendert"');
     // …et c'est bien la MÊME clé que l'écran jumeau des Stammdaten (App.jsx).
@@ -229,7 +230,8 @@ describe("⑦ K-1676 — l'entrée du seuil d'archive a un libellé, et le balay
     // ce banc garde est inchangé : la marque est posée dans la MÊME passe, par
     // un `sSet` direct sur la clef de la tranche, et jamais par un appel
     // récursif à `logEreignis`, qui se bloquerait sur le verrou `sSeriell`.
-    expect(V).toContain("const dazu = k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k);");
+    // perf-0311 (03.11) : la tranche ne se réécrit que si elle CHANGE (filtre des ids déjà archivés) — la marque reste dans la MÊME passe, par sSet direct
+    expect(V).toContain("const dazu = k === letzte ? [...nurNeu.get(k), ...marke] : nurNeu.get(k);");   // F3 bis (M4 T41, 14.11.2026) — LA LIGNE A CHANGÉ UNE SECONDE FOIS, LA RAISON N'A PAS BOUGÉ. Le compteur de l'archive dérivait : la file rejouée réarchivait des entrées déjà archivées et `standVorher + N` comptait plusieurs fois le même débordement (mesuré : version de tranche 8 pour un seul acte). La passe ne pose donc plus que les entrées VRAIMENT neuves (`nurNeu`, filtrées sur les ids déjà archivés), et le compteur suit ce chiffre. Ce que ce banc garde est inchangé, et l'assertion suivante le dit : la marque est posée dans la MÊME passe, par un `sSet` direct sur la clef de la tranche, jamais par un appel récursif à `logEreignis`, qui se bloquerait sur le verrou `sSeriell`.
     expect(V).toContain("await sSet(k, [...gelesen.get(k), ...dazu]);");
   });
 

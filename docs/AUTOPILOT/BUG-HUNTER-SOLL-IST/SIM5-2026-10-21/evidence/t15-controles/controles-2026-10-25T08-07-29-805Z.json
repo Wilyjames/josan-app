@@ -1,0 +1,354 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:07:17.223Z",
+ "ecrans": [
+  {
+   "demande": "/rentab",
+   "nav": {
+    "ok": true,
+    "grund": "écran /rentab"
+   },
+   "pfad": "/rentab",
+   "boutons": [
+    {
+     "texte": "☰",
+     "anker": "menue-oeffnen",
+     "aria": "Menü",
+     "presse": null
+    },
+    {
+     "texte": "99+",
+     "anker": "schale-glocke-knopf",
+     "aria": "Benachrichtigungen (1309)",
+     "presse": null
+    },
+    {
+     "texte": "🔎",
+     "anker": "schale-suche-oeffnen",
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "🌙",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Deutsch\n▾",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "🔑",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "‹STATISTIK",
+     "anker": "nav.faden-zurueck",
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "STATISTIK",
+     "anker": "nav.faden-gruppe",
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "☆",
+     "anker": "nav.favorit",
+     "aria": "Zu den Favoriten",
+     "presse": "false"
+    },
+    {
+     "texte": "🔗\nLink kopieren",
+     "anker": "nav.link-kopieren",
+     "aria": "Link kopieren",
+     "presse": null
+    },
+    {
+     "texte": "Lage öffnen",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "✏ Regeln ändern",
+     "anker": "statistiker-wirtschaftsregeln-aendern",
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "↺ Auf Standard zurücksetzen",
+     "anker": "statistiker-wirtschaftsregeln-reset",
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "anzeigen ▾",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Gewinn (Defizit zuerst)\n▾",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "PDF",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Excel",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "CSV",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "DATEV Buchungen",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "DATEV Lohn",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Tag",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Woche",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Monat",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Jahr",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "‹",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "›",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Heute",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    },
+    {
+     "texte": "Details",
+     "anker": null,
+     "aria": null,
+     "presse": null
+    }
+   ],
+   "ancres": [
+    "menue-oeffnen",
+    "schale-schirm-titel",
+    "schale-glocke",
+    "schale-glocke-knopf",
+    "schale-suche-oeffnen",
+    "nav.faden",
+    "nav.faden-zurueck",
+    "nav.faden-gruppe",
+    "nav.favorit",
+    "nav.link-kopieren",
+    "josan-band",
+    "josan-band-kopf",
+    "josan-anderswo",
+    "josan-anderswo-zahl",
+    "statistiker-wirtschaftsregeln-aendern",
+    "statistiker-wirtschaftsregeln-reset"
+   ],
+   "selects": 0,
+   "entete": "Rentabilität je Baustelle 99+ 🔎 🌙 Deutsch ▾ 🔑 STATISTIK › Rentabilität je Baustelle ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🚨 WIRTSCHAFTS-ALARME (15) DOPPELT? frei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/material · 600,00 € zweimal im selben Monat auf VT2609-B04 Saarbrücken ( + material_ausgabe) — doppelt? DOPPELT? verpflegung/unterkunft · 600,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe ( + unterkunft) — doppelt? DOPPELT? leasing/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B01 Frankfurt ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? steuern/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt? DOPPELT? psa_kleidung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrag"
+  }
+ ],
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "build": "index-C6paDQ0l.js"
+}

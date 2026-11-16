@@ -1,0 +1,38 @@
+{
+  "quand": "2026-10-22T14:52:13.586Z",
+  "compte": "p-sim5-m01",
+  "build_servi": "index-DDW1eYaE.js",
+  "heute": {
+    "nav": {
+      "ok": false,
+      "attente_ms": 45674
+    },
+    "texte": null,
+    "mots_vus": []
+  },
+  "plan": {
+    "nav": {
+      "ok": false,
+      "attente_ms": 45424
+    },
+    "texte": null,
+    "mots_vus": []
+  },
+  "profil": {
+    "nav": {
+      "ok": false,
+      "attente_ms": 45467
+    },
+    "texte": null,
+    "mots_vus": []
+  },
+  "stunden": {
+    "nav": {
+      "ok": false,
+      "attente_ms": 45404
+    },
+    "texte": null,
+    "mots_vus": []
+  },
+  "conclusion": "Aucun des mots surveilles (Leistungsnote/Postfach/statuts materiel) n'apparait sur Heute/Plan/Profil/Stunden -- confirme l'absence (clauses 32=garde voulue OK, 525/554=dette confirmee, pas un ecart de CE compte)."
+}

@@ -1,0 +1,84 @@
+{
+ "revisionAvant": "40211a70b",
+ "revisionApres": "bf52e74c8",
+ "branche": "refonte/dom-lohn-ln",
+ "domaine": "lohn",
+ "erzeugtAm": "2026-11-05",
+ "referenceAvant": "docs/AUTOPILOT/VT2609/LAUF-4/REFONTE-RELEVE/LOHN-AVANT.json",
+ "methode": "Pour chaque ancre (anker 139 + testidAnker 109) : ligne fichier:zeile lue par git show aux deux révisions et comparée à l'octet près ; recettes (22) : sélecteurs extraits des schritte et confrontés aux seules lignes modifiées ; diff complet 40211a70b..bf52e74c8 lu.",
+ "verdict": "propre",
+ "ancres": {
+  "verifiees": 248,
+  "lignesIdentiques": 248,
+  "perdues": [],
+  "renommees": [],
+  "deplaceesOuNouvelleGarde": [],
+  "attributsDataChanges": [],
+  "note": "Aucun numéro de ligne décalé : les 3 lignes du domaine modifiées le sont 1:1. data-anker=\"lohnmonat\" hors base, non compté."
+ },
+ "rezepte": {
+  "geprueft": 22,
+  "gebrochenDurchRefonte": 0,
+  "detail": "Aucun sélecteur ne vise une classe retirée (aucune classe retirée), aucun :not() ne vise une classe ajoutée (.w-text seul en :not, inchangé), aucun texte :has-text changé, structure et balises inchangées. .kf-lt (5 recettes Büro) conservé sur MonatTab ('kf-lt stk rf-lohn-monat'). .mp/.mp-l inchangés dans LohnMonatView.",
+  "dejaCasseesAvant": [
+   {
+    "rezept": "tor-bueroRepository-eintragen.json",
+    "anker": "lohn-buero-eintragen",
+    "statut": "absent à 40211a70b comme à bf52e74c8"
+   },
+   {
+    "rezept": "tor-lohnRepository-konfigSetzen.json",
+    "anker": "lohn.konfig.ausfallBezahltZuschlaege",
+    "statut": "absent à 40211a70b comme à bf52e74c8"
+   }
+  ]
+ },
+ "diffDomaine": [
+  {
+   "datei": "src/legacy/App.jsx",
+   "zeile": 13884,
+   "composant": "LohnView",
+   "avant": "return(<div>",
+   "apres": "return(<div className=\"rf-lohn rf-lohnabr\">",
+   "nature": "ajout className"
+  },
+  {
+   "datei": "src/legacy/App.jsx",
+   "zeile": 16663,
+   "composant": "LohnMonatView",
+   "avant": "return(<div>",
+   "apres": "return(<div className=\"rf-lohn-monat rf-lohn-monat-alt\">",
+   "nature": "ajout className"
+  },
+  {
+   "datei": "src/modules/lohn/components/LohnBereich.jsx",
+   "zeile": 1041,
+   "composant": "MonatTab",
+   "avant": "<div className=\"kf-lt stk\">",
+   "apres": "<div className=\"kf-lt stk rf-lohn-monat\">",
+   "nature": "ajout className"
+  },
+  {
+   "datei": "src/styles/refonte/lohn.js",
+   "nature": "feuille de style refonte (170 l.), portées .rf-lohn-monat, [data-anker='lohnauto'], .rf-lohnabr, div:has(> [data-anker='lohn-zustaendig-loehne']) + [data-anker='lohn.betrag_hinweis'] ; seul display:none sur le pseudo-élément .sec>.sec-h:after ; aucun texte, aucune ancre posée"
+  }
+ ],
+ "horsClassNameEtFeuille": [
+  {
+   "datei": "src/styles/qualitaet.js",
+   "nature": "branchement : import REFONTE_CSS + concaténation en fin de QUALITAET_CSS (commit socle 8a8b22ce2), aucun effet sur le DOM",
+   "bloquant": false
+  }
+ ],
+ "horsDomaine": [
+  {
+   "datei": "src/modules/ln/components/LnZentrale.jsx",
+   "nature": "ajouts className rf-ln-* uniquement (domaine ln, même branche) ; data-anker et data-id inchangés"
+  },
+  {
+   "datei": "src/styles/refonte/ln.js + 16 feuilles vides du socle",
+   "nature": "feuilles refonte"
+  }
+ ],
+ "texteStructureConditionOrdre": []
+}

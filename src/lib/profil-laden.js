@@ -140,10 +140,22 @@ export function zustandBeiNeuerSitzung(zustand) {
 
 /** Ce que l'écran DIT quand une session se termine.
  *  @returns {"nichts"|"abgelaufen"} */
-export function abmeldungAnzeige({ gewollt = false, sitzungWarDa = false } = {}) {
+export function abmeldungAnzeige({ gewollt = false, sitzungWarDa = false, anderswoGewollt = false } = {}) {
   if (!sitzungWarDa) return "nichts";   // jamais connecté ici : rien à raconter
   if (gewollt) return "nichts";         // départ demandé : la personne le sait déjà
+  if (anderswoGewollt) return "nichts"; // l-revue-c 11.11 (P100-08) : « Abmelden » dans un AUTRE onglet — départ voulu, pas une expiration
   return "abgelaufen";
+}
+
+/** P100-08 · le départ voulu d'un autre onglet : `wert` = l'horodatage partagé que l'onglet qui a cliqué
+ *  « Abmelden » a posé (ms ou ISO ; la clé et l'écriture sont l'affaire d'AuthGate). Récent (< `fenster` ms,
+ *  et pas dans le futur au-delà d'une seconde) → `true`. Illisible ou absent → `false` (la règle n°338 tient). */
+export function abmeldungAnderswoGewollt(wert, jetzt = Date.now(), fenster = 10000) {
+  if (wert == null || wert === "") return false;
+  const t = /^\d+$/.test(String(wert)) ? Number(wert) : Date.parse(String(wert));
+  if (!Number.isFinite(t)) return false;
+  const alter = jetzt - t;
+  return alter >= -1000 && alter < fenster;
 }
 
 // ------------------------------------------------------------
@@ -195,7 +207,7 @@ export function maStartZiel({ role = "", mitarbeiterId = null, email = "", mitar
 //  13.10.2026 · LA DOUBLE CASQUETTE — UN COMPTE DISPOSITION QUI EST AUSSI UN
 //  SALARIÉ.
 //
-//  LE FAIT, rapporté par Wilfrid le 13.10 (Dimitri, Nya, Arthur) : une personne
+//  LE FAIT, rapporté par Proprietaire le 13.10 (Dimitri, Nya, Arthur) : une personne
 //  qui travaille à la Disposition ET sur les chantiers n'a qu'UN compte (Auth
 //  refuse deux comptes sur un même e-mail, admin-accounts l.287), et ce compte
 //  n'avait qu'UN monde. `role=disposition` : la coquille dispo, où sa propre
@@ -269,7 +281,7 @@ export function profilEinstieg({ droleList = [], akte = null, gemerkt = null, ko
 }
 
 // ------------------------------------------------------------
-//  14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — DEUX PORTES, DEUX MONDES.
+//  14.10.2026 · URGENCE (Proprietaire, Wortlaut 550) — DEUX PORTES, DEUX MONDES.
 //
 //  « les comptes Mitarbeiter doivent être bien séparés des comptes
 //  Disposition, même à l'Anmeldung… il faut choisir obligatoirement

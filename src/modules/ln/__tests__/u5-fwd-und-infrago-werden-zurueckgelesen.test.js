@@ -54,7 +54,7 @@ async function pdfLesen(bytes) {
 }
 
 const FWD = normKunde({
-  name: "Muster Bahn Nord GmbH", lnwTyp: LNW_FWD,
+  name: "Muster Bahn Nord GmbH", lnwTyp: LNW_FWD, lnwMitIstzeiten: true, /* 26.10.2026 — le LN suit le Wochenplan ; ce banc mesure la liaison à l'Ist, qui ne vit plus que sous le réglage du Kunde `lnwMitIstzeiten`. */
   vorlageVersion: "FB B1-02-01 (erfunden)", ausfallRegel: AUSFALL_NACH_STATUS,
 });
 const INFRA = normKunde({
@@ -275,7 +275,7 @@ describe("Ce que la chaîne refuse de faire toute seule", () => {
   });
 
   it("un code sans correspondance bloque l'ENVOI par la porte de C1", () => {
-    // 14.10.2026, Wilfrid : SAS = Schaltantragsteller, « O » est sûr sur le FWD ; 275 MO LF reste sans lettre.
+    // 14.10.2026, Proprietaire : SAS = Schaltantragsteller, « O » est sûr sur le FWD ; 275 MO LF reste sans lettre.
     const einsaetze = dreiTageZwanzig().map((x) => ({ ...x, funktion: "275 MO LF" }));
     const v = lnwVorbereiten({ kunde: FWD, einsaetze, ist: istAlle(einsaetze), kopf: KOPF }).vorbereitungen[0];
     const dok = neuesDokument({ id: "dok-p-block", jetzt: "2026-09-30T06:00:00.000Z", ...v.entwurf });
@@ -289,7 +289,7 @@ describe("Ce que la chaîne refuse de faire toute seule", () => {
   it("un brouillon marqué geplant part au Sakra, et la porte vers le client AVERTIT avec le compte (514)", () => {
     const einsaetze = dreiTageZwanzig().slice(0, 2);
     const v = lnwVorbereiten({ kunde: FWD, einsaetze, kopf: KOPF }).vorbereitungen[0];
-    // 08.10.2026 · Wortlaut 514 — jusque-là `ok: false` ; Wilfrid : « corrige
+    // 08.10.2026 · Wortlaut 514 — jusque-là `ok: false` ; Proprietaire : « corrige
     // ca blok bcp ». La porte rend « warnen » et le compte, jamais un refus.
     expect(v.zumKunden.ok).toBe(true);
     expect(v.zumKunden.stufe).toBe("warnen");

@@ -1,0 +1,37 @@
+[1366x768] master : 19 entrées, ligne 40-40 px, police 13.5 px, vide -497 px, écart 2-2 px, pas 42 px, défile nav 525 / barre 0 (Mitarbeiter-Ansicht)
+[1366x768] chefin : 19 entrées, ligne 40-40 px, police 13.5 px, vide -497 px, écart 2-2 px, pas 42 px, défile nav 525 / barre 0 (Mitarbeiter-Ansicht)
+[1366x768] kraftstoff : 10 entrées, ligne 47-47 px, police 14 px, vide 14 px, écart 0-0 px, pas 47 px, défile nav 0 / barre 0
+[1366x768] verwaltung : 12 entrées, ligne 44-44 px, police 14 px, vide -45 px, écart 0-0 px, pas 44 px, défile nav 59 / barre 0
+[1366x768] teamleiter : 16 entrées, ligne 44-44 px, police 14 px, vide -221 px, écart 0-0 px, pas 44 px, défile nav 235 / barre 0
+[1366x768] unterkunft : 10 entrées, ligne 47-47 px, police 14 px, vide 14 px, écart 0-0 px, pas 47 px, défile nav 0 / barre 0
+[1440x900] master : 19 entrées, ligne 40-40 px, police 13.5 px, vide -345 px, écart 2-2 px, pas 42 px, défile nav 373 / barre 0 (Mitarbeiter-Ansicht)
+[1440x900] chefin : 19 entrées, ligne 40-40 px, police 13.5 px, vide -365 px, écart 2-2 px, pas 42 px, défile nav 393 / barre 0 (Mitarbeiter-Ansicht)
+[1440x900] kraftstoff : 10 entrées, ligne 49-49 px, police 14.5 px, vide 24 px, écart 0-0 px, pas 49 px, défile nav 0 / barre 0
+[1440x900] verwaltung : 12 entrées, ligne 44-44 px, police 14.5 px, vide -15 px, écart 0-0 px, pas 44 px, défile nav 39 / barre 0
+[1440x900] teamleiter : 16 entrées, ligne 44-44 px, police 14.5 px, vide -191 px, écart 0-0 px, pas 44 px, défile nav 215 / barre 0
+[1440x900] unterkunft : 10 entrées, ligne 49-49 px, police 14.5 px, vide 24 px, écart 0-0 px, pas 49 px, défile nav 0 / barre 0
+[1920x1080] master : 19 entrées, ligne 40-40 px, police 13.5 px, vide -165 px, écart 2-2 px, pas 42 px, défile nav 193 / barre 0 (Mitarbeiter-Ansicht)
+[1920x1080] chefin : 19 entrées, ligne 40-40 px, police 13.5 px, vide -185 px, écart 2-2 px, pas 42 px, défile nav 213 / barre 0 (Mitarbeiter-Ansicht)
+[1920x1080] kraftstoff : 10 entrées, ligne 63-63 px, police 15 px, vide 24 px, écart 2-2 px, pas 65 px, défile nav 0 / barre 0
+[1920x1080] verwaltung : 12 entrées, ligne 52-52 px, police 15 px, vide 24 px, écart 2-2 px, pas 54 px, défile nav 0 / barre 0
+[1920x1080] teamleiter : 16 entrées, ligne 44-44 px, police 15 px, vide -67 px, écart 2-2 px, pas 46 px, défile nav 91 / barre 0
+[1920x1080] unterkunft : 10 entrées, ligne 63-63 px, police 15 px, vide 24 px, écart 2-2 px, pas 65 px, défile nav 0 / barre 0
+[1920x1330] master : 19 entrées, ligne 40-40 px, police 13.5 px, vide 85 px, écart 2-2 px, pas 42 px, défile nav 0 / barre 0 (Mitarbeiter-Ansicht)
+[1920x1330] chefin : 19 entrées, ligne 40-40 px, police 13.5 px, vide 65 px, écart 2-2 px, pas 42 px, défile nav 0 / barre 0 (Mitarbeiter-Ansicht)
+[1920x1330] kraftstoff : 10 entrées, ligne 64-64 px, police 15 px, vide 24 px, écart 26-26 px, pas 90 px, défile nav 0 / barre 0
+[1920x1330] verwaltung : 12 entrées, ligne 64-64 px, police 15 px, vide 24 px, écart 11-11 px, pas 75 px, défile nav 0 / barre 0
+[1920x1330] teamleiter : 16 entrées, ligne 54-54 px, police 15 px, vide 24 px, écart 2-2 px, pas 56 px, défile nav 0 / barre 0
+[1920x1330] unterkunft : 10 entrées, ligne 64-64 px, police 15 px, vide 24 px, écart 26-26 px, pas 90 px, défile nav 0 / barre 0
+[1024x768t] master : 19 entrées, ligne 40-40 px, police 13.5 px, vide -477 px, écart 2-2 px, pas 42 px, défile nav 505 / barre 0, < 44 : 32 (Mitarbeiter-Ansicht)
+[1024x768t] chefin : 19 entrées, ligne 40-40 px, police 13.5 px, vide -497 px, écart 2-2 px, pas 42 px, défile nav 525 / barre 0, < 44 : 32 (Mitarbeiter-Ansicht)
+[1024x768t] kraftstoff : 10 entrées, ligne 44-44 px, police 14 px, vide -19 px, écart 0-0 px, pas 44 px, défile nav 33 / barre 0, < 44 : 0
+[1024x768t] verwaltung : 12 entrées, ligne 44-44 px, police 14 px, vide -107 px, écart 0-0 px, pas 44 px, défile nav 121 / barre 0, < 44 : 0
+[1024x768t] teamleiter : 16 entrées, ligne 44-44 px, police 14 px, vide -283 px, écart 0-0 px, pas 44 px, défile nav 297 / barre 0, < 44 : 0
+[1024x768t] unterkunft : 10 entrées, ligne 44-44 px, police 14 px, vide -19 px, écart 0-0 px, pas 44 px, défile nav 33 / barre 0, < 44 : 0
+[1180x820t] master : 19 entrées, ligne 40-40 px, police 13.5 px, vide -425 px, écart 2-2 px, pas 42 px, défile nav 453 / barre 0, < 44 : 32 (Mitarbeiter-Ansicht)
+[1180x820t] chefin : 19 entrées, ligne 40-40 px, police 13.5 px, vide -445 px, écart 2-2 px, pas 42 px, défile nav 473 / barre 0, < 44 : 32 (Mitarbeiter-Ansicht)
+[1180x820t] kraftstoff : 10 entrées, ligne 46-46 px, police 14 px, vide 14 px, écart 0-0 px, pas 46 px, défile nav 0 / barre 0, < 44 : 0
+[1180x820t] verwaltung : 12 entrées, ligne 44-44 px, police 14 px, vide -55 px, écart 0-0 px, pas 44 px, défile nav 69 / barre 0, < 44 : 0
+[1180x820t] teamleiter : 16 entrées, ligne 44-44 px, police 14 px, vide -231 px, écart 0-0 px, pas 44 px, défile nav 245 / barre 0, < 44 : 0
+[1180x820t] unterkunft : 10 entrées, ligne 46-46 px, police 14 px, vide 14 px, écart 0-0 px, pas 46 px, défile nav 0 / barre 0, < 44 : 0
+hors 127.0.0.1 abandonnés : 0

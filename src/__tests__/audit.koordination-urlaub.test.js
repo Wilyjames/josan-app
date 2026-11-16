@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ============================================================
 //  AUDIT — URLAUB (Verwaltung ↔ Mitarbeiter) et TÂCHES / SURVEILLANCE
 //  (Teamleiter & GF ↔ tous les profils).
@@ -59,13 +60,13 @@ describe("A) Urlaub : droit, pris, report — et le solde du Mitarbeiter", () =>
 
   it("④ le report est remis à zéro LE 30 MARS (Wortlaut) — le 29 il compte, le 30 plus", () => {
     const konto = { anspruch: 30, genommen: 0, uebertrag: 5, jahr: 2026 };
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
     expect(uebertragGueltig(konto, new Date("2026-02-15")), "im Februar noch gültig").toBe(true);
-    expect(uebertragGueltig(konto, new Date("2026-03-29T12:00:00")), "am 29.03 noch gültig").toBe(true);
-    expect(uebertragGueltig(konto, new Date("2026-03-30T00:00:01")), "am 30.03: automatisch NULL").toBe(false);
+    expect(uebertragGueltig(konto, new Date("2026-03-31T12:00:00")), "am 31.03 noch gültig").toBe(true);
+    expect(uebertragGueltig(konto, new Date("2026-04-01T00:00:01")), "am 01.04: automatisch NULL").toBe(false);
     // …et le SOLDE applique la règle tout seul — personne ne corrige à la main.
-    expect(urlaubRest(konto, new Date("2026-03-29"))).toBe(35);
-    expect(urlaubRest(konto, new Date("2026-03-30"))).toBe(30);
+    expect(urlaubRest(konto, new Date("2026-03-31"))).toBe(35);
+    expect(urlaubRest(konto, new Date("2026-04-01"))).toBe(30);
   });
 
   it("⑤ sans report, la règle du 30.03 ne s'applique à rien", () => {

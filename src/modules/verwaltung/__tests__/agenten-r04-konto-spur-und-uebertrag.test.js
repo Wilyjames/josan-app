@@ -1,3 +1,4 @@
+// 27.10.2026 · R3.2 F3 — décision du propriétaire : le report vaut jusqu'au 31.03 inclus, il tombe le 01.04 (dates de ce banc décalées d'autant).
 // ------------------------------------------------------------
 //  R04 · URLAUB, KRANK ET COMPTEURS — CE QUE LA MESURE A TROUVÉ ENCORE OUVERT.
 //
@@ -13,7 +14,7 @@
 //  CE QUI ÉTAIT MESURÉ ICI, jamais supposé — ET CE QU'IL EN EST AUJOURD'HUI.
 //  03.09.2026, agent de réparation R04 : les sept mesures ont été relues UNE À
 //  UNE contre les sources. Six sont RÉPARÉES (le code porte la correction, la
-//  preuve est retournée) ; la septième a été TRANCHÉE PAR WILFRID et posée,
+//  preuve est retournée) ; la septième a été TRANCHÉE PAR PROPRIETAIRE et posée,
 //  mais elle laissait une poche que personne n'ouvrait — voir ⑦bis, tranché à
 //  son tour le 03.09 (Q22) et refermé.
 //   ① la correction MANUELLE du compteur (Anspruch / Genommen / Übertrag)
@@ -27,7 +28,7 @@
 //     en écrit une pour un simple fichier. RÉPARÉ — repository.js l.612
 //     (`urlaub_verbucht`) et l.769 (`urlaub_storniert`).
 //   ③ le Verfall du 30.03 (Wortlaut 144) — MESURE RETIRÉE le 02.09.2026
-//     (décision de Wilfrid, les 245) : les deux bords annoncés ici (un compte
+//     (décision de Proprietaire, les 245) : les deux bords annoncés ici (un compte
 //     sans `jahr` dont le report ne périrait jamais ; un compte resté sur
 //     l'année d'avant dont le report mourrait au 1er janvier) n'ont pas de
 //     porte dans le code. Le bloc ③ ci-dessous les rejoue en bancs SAINS qui
@@ -44,7 +45,7 @@
 //     qui n'est pas un nombre — « 12,5 », la virgule allemande. RÉPARÉ —
 //     logic.js l.720 nomme le vrai empêchement AVANT de parler de signe.
 //   ⑦ un congé à cheval sur le 31.12 se décomptait ENTIÈREMENT sur le compte
-//     de l'année en cours (A5/A12). RÈGLE TRANCHÉE PAR WILFRID (02.09, les
+//     de l'année en cours (A5/A12). RÈGLE TRANCHÉE PAR PROPRIETAIRE (02.09, les
 //     245) : on COUPE AU 31.12. RÉPARÉ — repository.js l.588-608.
 //   ⑦bis — CE QUE LA COUPE AVAIT LAISSÉ OUVERT, mesuré le 03.09.2026 au
 //     matin : les jours de l'autre année étaient mis de côté dans
@@ -52,7 +53,7 @@
 //     cette année-là », et RIEN ne les reprenait — aucune lecture de ce champ
 //     n'existait dans tout `src/`, ni `urlaubRest`, ni un passage d'année. Six
 //     jours de congé PRIS restaient invisibles au solde : de l'argent.
-//     03.09.2026 — WILFRID TRANCHE (Q22) : le passage d'année OUVRE la poche.
+//     03.09.2026 — PROPRIETAIRE TRANCHE (Q22) : le passage d'année OUVRE la poche.
 //     RÉPARÉ — logic.js `jahresUebergang` (pure) ; repository.js
 //     `urlaubSpeichern` (la porte du formulaire) et `urlaubJahrUebernehmen`
 //     (la porte de première lecture), chacune avec sa ligne
@@ -61,7 +62,7 @@
 //     `src/__tests__/agenten-spur-stille-schreibungen.test.js` :
 //     `medizinischOeffnen` (journal DSGVO des accès) et `funktionenSetzen`
 //     (pilote le blocage `planbar`) écrivaient durablement sans logEreignis.
-//     WILFRID TRANCHE : la trace se pose (vorher/nachher). RÉPARÉ —
+//     PROPRIETAIRE TRANCHE : la trace se pose (vorher/nachher). RÉPARÉ —
 //     repository.js ; le bloc ⑧ ci-dessous monte la garde, et vérifie que la
 //     trace médicale ne fait PAS fuiter le contenu (Art. 9 DSGVO, n°403).
 //
@@ -75,6 +76,11 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository } from "../repository.js";
 import { uebertragGueltig, urlaubFehler, urlaubRest, uebertragVerfaelltAm } from "../logic.js";
+import { vi as viHorloge, beforeAll as avantTout, afterAll as apresTout } from "vitest";
+//  HORLOGE TENUE (bancs datés, A.q-waechter, 11.11.2026) : les données de ce banc sont datées de 2026 ;
+//  sans horloge tenue il rougit dès le 01.01.2027 (rejeu daté). Même assertions, à date fixe.
+avantTout(() => { viHorloge.useFakeTimers({ now: new Date("2026-11-11T11:00:00.000Z"), toFake: ["Date"] }); });
+apresTout(() => { viHorloge.useRealTimers(); });
 
 const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
 const JSX = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
@@ -167,7 +173,7 @@ describe("R04 · A13 — l'approbation et le storno face au Verlauf", () => {
 // ============================================================
 //  ③ LE VERFALL DU 30.03 — CE QUE LA MESURE CROYAIT OUVERT, ET CE QUI L'EST.
 //
-//  02.09.2026 — décision de Wilfrid, les 245. Ce bloc portait trois `it.fails`
+//  02.09.2026 — décision de Proprietaire, les 245. Ce bloc portait trois `it.fails`
 //  qui décrivaient un Übertrag immortel (compte sans `jahr`) et un Übertrag
 //  évaporé au 1er janvier (compte resté sur l'année d'avant). Les DEUX
 //  scénarios reposent sur une prémisse fausse — le code ne peut pas les
@@ -193,9 +199,9 @@ describe("R04 · A13 — l'approbation et le storno face au Verlauf", () => {
 describe("R04 · A4/A12 — le 30.03 est un déclencheur DATÉ (Wortlaut 144)", () => {
   it("mesure de contrôle : avec son année, le report tient jusqu'au 29 et tombe le 30", () => {
     const k = { uebertrag: 5, jahr: 2026 };
-    expect(uebertragGueltig(k, new Date("2026-03-29T23:00:00"))).toBe(true);
-    expect(uebertragGueltig(k, new Date("2026-03-30T00:00:00"))).toBe(false);
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
+    expect(uebertragGueltig(k, new Date("2026-03-31T23:00:00"))).toBe(true);
+    expect(uebertragGueltig(k, new Date("2026-04-01T00:00:00"))).toBe(false);
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-04-01");
   });
 
   it("un compte sans Übertrag ne consulte jamais l'horloge : la garde sort avant le repli", () => {
@@ -223,16 +229,16 @@ describe("R04 · A4/A12 — le 30.03 est un déclencheur DATÉ (Wortlaut 144)", 
 
   it("le report appartient à SON année : le 1er janvier ne lui prend rien, le 30 mars l'avait déjà pris", () => {
     const k = { uebertrag: 5, jahr: 2026 };
-    expect(uebertragGueltig(k, new Date("2026-03-29T23:00:00")), "veille du terme : vivant").toBe(true);
-    expect(uebertragGueltig(k, new Date("2026-03-30T00:00:00")), "son terme, à sa date").toBe(false);
+    expect(uebertragGueltig(k, new Date("2026-03-31T23:00:00")), "veille du terme : vivant").toBe(true);
+    expect(uebertragGueltig(k, new Date("2026-04-01T00:00:00")), "son terme, à sa date").toBe(false);
     expect(uebertragGueltig(k, new Date("2026-12-31T23:00:00")), "déjà éteint AVANT le changement d'année").toBe(false);
     expect(uebertragGueltig(k, new Date("2027-01-02T09:00:00")), "le 2 janvier ne retire donc rien").toBe(false);
   });
 
   it("et le solde AFFICHÉ raconte la même histoire : la perte est datée du 30 mars, pas du 1er janvier", () => {
     const k = { anspruch: 24, genommen: 0, uebertrag: 5, jahr: 2026 };
-    expect(urlaubRest(k, new Date("2026-03-29T23:00:00")), "24 + 5 tant que le report tient").toBe(29);
-    expect(urlaubRest(k, new Date("2026-03-30T00:00:00")), "le 30 mars, le report tombe").toBe(24);
+    expect(urlaubRest(k, new Date("2026-03-31T23:00:00")), "24 + 5 tant que le report tient").toBe(29);
+    expect(urlaubRest(k, new Date("2026-04-01T00:00:00")), "le 30 mars, le report tombe").toBe(24);
     expect(urlaubRest(k, new Date("2026-12-31T23:00:00")), "le 31 décembre : rien à perdre, c'est déjà 24").toBe(24);
     expect(urlaubRest(k, new Date("2027-01-02T09:00:00")), "aucun jour ne s'évapore au changement d'année").toBe(24);
   });
@@ -305,10 +311,15 @@ describe("R04 · A7 — le refus d'écriture doit se dire", () => {
     // dans setStatus ») et ferait un faux positif. Ce qui est mesuré est
     // inchangé : la phrase ne peut pas être écrite avant que l'écriture ait
     // rendu son verdict.
-    const i = APP.indexOf("Antrag storniert — Tage zurückgebucht");
-    expect(i, "la phrase existe bien dans l'écran").toBeGreaterThan(0);
-    const j = APP.indexOf("verwaltungRepository.urlaubStornieren", i);
-    expect(j, "la promesse est faite APRÈS que le retour soit connu").toBe(-1);
+    // 27.10.2026 · R3.2 : la suite vit dans modules/abwesenheit/wirkung.js ;
+    // la phrase y est composée APRÈS l'appel attendu, et App.jsx la reçoit.
+    const W = readFileSync(new URL("../../abwesenheit/wirkung.js", import.meta.url), "utf8");
+    const appel = W.indexOf("await verwaltungRepository.urlaubStornieren(");
+    const i = W.indexOf("Antrag storniert — Tage zurückgebucht");
+    expect(i, "la phrase existe bien").toBeGreaterThan(0);
+    expect(appel, "la promesse est faite APRÈS que le retour soit connu").toBeGreaterThan(0);
+    expect(appel).toBeLessThan(i);
+    expect(APP, "l'écran annonce ce que la suite a rendu").toContain("if(w.storno)stornoSatz=w.storno.satz;");
   });
 
   it("KETTE RÉPARÉ — l'échec d'écriture du compteur atteint l'humain, pas seulement la console", () => {
@@ -317,11 +328,13 @@ describe("R04 · A7 — le refus d'écriture doit se dire", () => {
     // l'écran et le compte n'avait pas bougé — sans un mot.
     // MAINTENANT — l.5372 et l.5526 : le `console.warn` est doublé d'un
     // `toast(…, "err")` qui NOMME ce qui n'a pas eu lieu. A7 tenu.
-    for (const m of ["[urlaub] Verbuchung", "[urlaub] Storno"]) {
-      const i = APP.indexOf(m);
-      const zeile = APP.slice(APP.lastIndexOf("\n", i) + 1, APP.indexOf("\n", i));
-      expect(zeile, `${m} : l'échec doit atteindre l'humain, pas la console`).toMatch(/toast/);
-    }
+    // 27.10.2026 · R3.2 : le bloc d'échec de la suite (wirkung.js) parle par
+    // `sage` — le toast de l'écran qui l'appelle.
+    const W = readFileSync(new URL("../../abwesenheit/wirkung.js", import.meta.url), "utf8");
+    const v = W.indexOf('console.warn("[urlaub] Verbuchung"');
+    expect(W.slice(v, W.indexOf("return", v)), "Verbuchung : l'échec atteint l'humain").toMatch(/sage\(/);
+    expect(W).toContain("Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert");
+    expect(W).toContain('console.warn("[urlaub] Storno"');
   });
 });
 
@@ -349,7 +362,7 @@ describe("R04 · A5 — ce que `urlaubFehler` répond aux bords", () => {
 });
 
 // ============================================================
-//  ⑦ LE CONGÉ À CHEVAL SUR L'ANNÉE — RÈGLE TRANCHÉE PAR WILFRID : ON COUPE
+//  ⑦ LE CONGÉ À CHEVAL SUR L'ANNÉE — RÈGLE TRANCHÉE PAR PROPRIETAIRE : ON COUPE
 //    AU 31.12. Le droit de l'année du compte ne porte que SES jours ; les
 //    autres partent dans `konto.genommenJahre` (repository.js l.588-608).
 //    ⑦bis mesure ce que cette poche est devenue.
@@ -363,7 +376,7 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
     expect(r.tage).toBe(10);
   });
 
-  it("RÉPARÉ (règle de Wilfrid) — le droit 2026 ne porte que ses quatre jours de décembre", async () => {
+  it("RÉPARÉ (règle de Proprietaire) — le droit 2026 ne porte que ses quatre jours de décembre", async () => {
     // `urlaubKonto[maId]` est UN seul enregistrement : `jahr` n'est qu'une
     // étiquette, jamais une clé. Un congé du 28.12.2026 au 08.01.2027 retirait
     // ses DIX jours du droit 2026, dont six qui appartiennent à 2027.
@@ -387,7 +400,7 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
   // écriture, et AUCUNE lecture n'existait dans tout `src/`). Le Mitarbeiter
   // avait pris 10 jours ; son solde disait 20 sur 24 en 2026, puis 24 sur 24
   // en 2027. C'était de l'argent, et la règle du passage d'année n'était pas
-  // tranchée. 03.09.2026 — WILFRID TRANCHE (Q22) : la poche se replie au
+  // tranchée. 03.09.2026 — PROPRIETAIRE TRANCHE (Q22) : la poche se replie au
   // passage d'année. La preuve se retourne en `it`.
   it("RÉPARÉ (Q22) — les six jours mis de côté ouvrent le compte 2027 à genommen 6", async () => {
     const r = await verwaltungRepository.urlaubVerbuchen({
@@ -470,7 +483,7 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
 //  `agenten-spur-stille-schreibungen` nommait dix-huit décisions sans témoin ;
 //  deux appartiennent à ce module — `medizinischOeffnen` (qui écrit le journal
 //  DSGVO des accès) et `funktionenSetzen` (qui pilote le blocage `planbar`).
-//  WILFRID TRANCHE : la trace se pose. Ces bancs montent la garde.
+//  PROPRIETAIRE TRANCHE : la trace se pose. Ces bancs montent la garde.
 // ============================================================
 describe("R04 · A13 — les deux écritures muettes de la Verwaltung", () => {
   it("Q-muet — `funktionenSetzen` dit ce qu'il retire, et à qui", async () => {

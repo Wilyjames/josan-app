@@ -10,23 +10,30 @@ import { torWache } from "../../lib/torwache.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
+import { demoSonstigeAntraege } from "./demoSonstige.js";   // P067-6 : une seule source pour la démo
 // S092-1 : le verrou du mois de paie doit lire le mois BERLINOIS d'un
 // horodatage UTC. `berlinTag` est l'autorite de la maison sur cette lecture.
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag, berlinDatum } from "../../lib/dates.js";
 import { betragZahl,
   antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
-  schonEingecheckt, antragOffen, kannBearbeiten,
+  antragOffen, kannBearbeiten, vorschussBetragSichtbar,   // `schonEingecheckt` war hier importiert und nirgends benutzt (eslint no-unused-vars, schon auf der Basis rot) — der Schirm liest sie weiter aus logic.js
   // 06.09.2026 · S30 — ⑫ la porte de la DÉCISION juge enfin le rôle qu'on lui
   // nomme, et son refus NOMME l'Abteilung compétente (voir plus bas).
-  zustaendigFuer, typInfo } from "./logic.js";
+  zustaendigFuer, typInfo,
+  // Q-144 (ABW.6, 30.10.2026) : die Empfänger einer Antrags-Glocke stehen
+  // nicht mehr hier, sondern im Rechte-Schirm — `logic.js` stellt dieselbe
+  // Frage wie der Knopf am Schirm, und sie allein nennt die Schlüssel.
+  antragEntscheider, antragGlockenEmpfaenger, antragGlockenId, antragGlockenIds,
+  kreisGlockenId, kreisGlockenIds, checkinPlanName, checkinWort, altTauschVorschuss } from "./logic.js";
 // 04.09.2026 — les portes de RETOUR (voir plus bas). Le droit se lit dans la
 // matrice de la maison, jamais dans une liste recopiée ; le verrou du mois de
 // paie refuse de défaire une coupe dans un mois arrêté.
-import { darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
+import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // 05.09.2026 · S19 — couper un Vorschuss est le domaine « lohn_abzuege », et
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
-import { darfLohn, rechtEntzogenText } from "../lohn/rechte.js";
+import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
+import { stornoGleicherMonat } from "./schalter.js";   // E1 (M1.ba-09)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -35,12 +42,28 @@ import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   // 05.09.2026 · décision 9 — « un Vorschuss par jour », jugé à CETTE porte
   // et non plus au brouillon (voir le bloc de timeline.js qui la porte).
   offenerVorschussAmTag, vorschussHeuteSchonText } from "./timeline.js";
-import { notationRepository } from "../notation/repository.js";
+import { notationRepository } from "../notation/repository.js"; import { eigenerVorschussFehler } from "./vorschussNichtSelbst.js";   // zéro S2 client (audit komm 1111) : son propre Vorschuss se décide par une autre personne
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 // DÉCISION n°245 : une règle qui filtre une Schicht vit AU MAGASIN — l'écran
 // garde le refus motivé, il n'est plus la seule serrure. Voir schichtTor.js
 // pour la décision, son motif et ce qu'elle ne dit volontairement pas.
 import { schichtTorFehler, schichtOrt, schichtLage } from "../../data/schichtTor.js";
+import { deckendeAbwesenheit, einsatzIso } from "../abwesenheit/deckung.js";
+export const CHECKIN_ABWESEND = "Für diesen Tag ist eine Abwesenheit genehmigt — kein Check-in";
+/** AUD-D07-G2-009 — le refus « absence accordée ce jour », ou null. */
+export async function checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId, name = "") {   // F15 (11.11.2026) : l'Antrag réel ne porte que `name` — on compare aussi le nom (donné par l'écran, sinon lu au plan)
+  if (!zuweisungRef || !mitarbeiterId) return null;
+  try {
+    const lage = await schichtLage(zuweisungRef);
+    if (!lage || !lage.week || !lage.ort) return null;
+    const tag = einsatzIso({ tag: lage.ort.tag }, lage.week.monday);
+    const antraege = await sGet("state:antraege", []);
+    let freigaben = null;
+    try { const v = await sGet("state:verwaltung", null); freigaben = (v && v.urlaubFreigaben) || null; } catch { freigaben = null; }
+    return deckendeAbwesenheit({ antraege: Array.isArray(antraege) ? antraege : [], freigaben,
+      maId: mitarbeiterId, name: clean(name) || checkinPlanName(lage.week, lage.ort, mitarbeiterId), iso: tag }) ? CHECKIN_ABWESEND : null;
+  } catch { return null; }
+}
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -94,7 +117,7 @@ async function spure(e) {
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[antraege] notification", e); }
-}
+} async function zieheGlockenZurueck(ids) { const l = (ids || []).filter(Boolean); if (!l.length) return; try { if (DEMO || typeof notificationsRepository.zurueckziehenAlle !== "function") { for (const mId of l) { try { await notificationsRepository.zurueckziehen(mId); } catch (e) { console.warn("[antraege] Meldung zurückziehen", e); } } } else await notificationsRepository.zurueckziehenAlle(l); } catch (e) { console.warn("[antraege] Meldung zurückziehen", e); } }   // L1 (11.11.2026) : hors démo, UN appel serveur pour toutes les clefs (avant : 15 à 64 à la suite) ; best-effort comme avant
 
 export const SONSTIGE_KEY = "state:sonstige_antraege";
 
@@ -156,19 +179,29 @@ const jetzt = () => new Date().toISOString();
 const schichtSchluessel = (ref) => {
   const o = schichtOrt(ref);
   return o ? `${o.weekTag}|${o.block}|${o.tag}` : null;
-};
+}; const zeileVon = (ref) => (ref && typeof ref === "object" && ref.pi != null && ref.pi !== "" && Number.isFinite(+ref.pi) ? +ref.pi : null); const gleicheTauschCase = (r1, r2) => { const k = schichtSchluessel(r1); if (!k || k !== schichtSchluessel(r2)) return false; const p1 = zeileVon(r1), p2 = zeileVon(r2); return p1 == null || p2 == null || p1 === p2; };   // R3.3 : la même case = même Schicht ET même ligne du Kasten (deux hommes de la même équipe ne se bloquent plus) ; une référence ancienne sans `pi` reste comparée au bloc
 
-/** À qui l'on rend compte d'une demande tombée : celui qui l'aurait tranchée
- *  (n°96 — Tausch → Einsatzleitung, Vorschuss → Verwaltung/GF). */
-const entscheiderAdresse = (typ) =>
-  typ === "vorschuss" ? "dispo:verwaltung" : "dispo:einsatzleiter";
+/** Le lecteur HISTORIQUE d'une demande tombée : celui qui portait seul la
+ *  clé courte avant Q-144. Il la garde ; les autres reçoivent la leur. */
+const entfallenAltLeser = (typ) => (typ === "vorschuss" ? "verwaltung" : "einsatzleiter");
+
+/** Q-144 (ABW.6) : wer den Vorschuss vom Lohn abzieht — das Recht, das
+ *  `vorschussAbziehen` an seiner Tür prüft, nicht eine Liste im Code. */
+const abzugLeser = () => lohnSchreibRollen("lohn_abzuege", null).filter(istProfil);
 
 /** LES CLOCHES SEMÉES PAR LE CYCLE D'UNE DEMANDE — la liste du n°Q33
  *  (`antragLoeschen`), réutilisée telle quelle : une demande tombée est un
  *  fait réglé, exactement comme une demande supprimée. */
-const zyklusMeldungen = (id) => ["antrag:" + id, "antrag:" + id + ":lohn",
-  "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
-  "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id];
+//  Q-144 (ABW.6) : seit die Empfänger aus dem Rechte-Schirm kommen, hängt die
+//  Glocke bei JEDEM Profil unter einem eigenen Schlüssel. Der Rückzug geht
+//  darum über ALLE Profile und nicht über die von heute: ein Recht, das
+//  gestern galt, hat gestern eine Glocke gehängt, und sie überlebte sonst
+//  ihren Antrag (§11.1, n°266).
+const zyklusMeldungen = (id) => [...antragGlockenIds(id),
+  "tausch-anfrage:" + id, "tausch-kollege:" + id,
+  ...kreisGlockenIds("tausch-entscheiden:" + id, "einsatzleiter"),
+  ...kreisGlockenIds("tausch-umsetzen:" + id, "einsatzleiter"),
+  ...kreisGlockenIds("antrag-lohn:" + id, "lohn"), "antrag-rueckfrage:" + id];
 
 /** L'ÉCRIVAIN UNIQUE DE `entfallen` (voir l'en-tête ci-dessus).
  *
@@ -219,10 +252,10 @@ async function entfallenFolgen(treffer, { grund, akteur = null, demandeurMelden 
       vorher: alt.status, nachher: "entfallen", grund,
       ref: { antragId: alt.id, typ: alt.typ, name: alt.name } });
     // §11.1 — le travail qui n'a plus d'objet cesse de sonner.
-    for (const mId of zyklusMeldungen(alt.id)) {
-      try { await notificationsRepository.zurueckziehen(mId); }
-      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
-    }
+    await zieheGlockenZurueck(zyklusMeldungen(alt.id));
+
+
+    // (L1 : retrait en un appel)
     const was = alt.typ === "vorschuss" ? "Vorschuss-Antrag" : "Schichttausch-Antrag";
     // UNE cloche au demandeur (sauf s'il est justement celui qui est parti :
     // on ne sonne pas chez quelqu'un que l'application vient de retirer)…
@@ -232,16 +265,18 @@ async function entfallenFolgen(treffer, { grund, akteur = null, demandeurMelden 
         titel: `${was} entfallen`, text: grund, ziel: { tab: "antr" } });
     // …et UNE au décideur : sa liste vient de perdre une ligne, il doit
     // savoir pourquoi plutôt que de la chercher.
-    await melde({ an: entscheiderAdresse(alt.typ), typ: "antrag_entfallen",
-      prioritaet: "info", id: "antrag-entfallen:" + alt.id + ":dispo",
-      titel: `${was} entfallen`,
-      text: `${alt.name || "Mitarbeiter"} · ${grund}`, ziel: { view: "antr" } });
+    for (const drole of antragGlockenEmpfaenger(alt.typ))
+      await melde({ an: "dispo:" + drole, typ: "antrag_entfallen",
+        prioritaet: "info",
+        id: kreisGlockenId("antrag-entfallen:" + alt.id + ":dispo", drole, entfallenAltLeser(alt.typ)),
+        titel: `${was} entfallen`,
+        text: `${alt.name || "Mitarbeiter"} · ${grund}`, ziel: { view: "antr" } });
   }
 }
 
 const kv = {
-  async uebersicht() {
-    const S = norm(await sGet(SONSTIGE_KEY, null));
+  async uebersicht(gelesen = null) {
+    const S = gelesen || norm(await sGet(SONSTIGE_KEY, null));
     // 04.09.2026 (ronde 7) — LA CORBEILLE. `antragLoeschen` détruisait la
     // ligne (`filter` sec) : une demande de Vorschuss porte un MONTANT et le
     // motif d'un homme, un Schichttausch porte l'accord d'un collègue. La
@@ -306,11 +341,11 @@ const kv = {
       if (schonVor) return schonVor;
     }
     // ------------------------------------------------------------
-    //  05.09.2026 — DÉCISION 9 DE WILFRID, ENFIN À LA PORTE : « UN PAR JOUR ».
+    //  05.09.2026 — DÉCISION 9 DE PROPRIETAIRE, ENFIN À LA PORTE : « UN PAR JOUR ».
     //
     //  Le bilan des 100 l'a mesuré (§ 5, point 6) : la fenêtre de 24 h posée
     //  au matin ne juge que les appelants SANS `id`, et l'écran du
-    //  Mitarbeiter en porte un depuis S10. La décision de Wilfrid vivait donc
+    //  Mitarbeiter en porte un depuis S10. La décision de Proprietaire vivait donc
     //  dans une constante que la seule porte d'entrée réelle ne consultait
     //  jamais — un second Vorschuss identique déposé deux heures plus tard
     //  passait encore, avec ses deux accords et ses deux coupes possibles.
@@ -332,7 +367,7 @@ const kv = {
     //  Mesuré le 03.09 (R18/A5) : elles coexistaient jusqu'au bout, les deux
     //  allaient jusqu'à l'accord, et les deux s'écrivaient au plan l'une sur
     //  l'autre — la case revenait au DERNIER qui cliquait. Le dossier nommait
-    //  le bord sans donner la règle ; Wilfrid a tranché sur recommandation.
+    //  le bord sans donner la règle ; Proprietaire a tranché sur recommandation.
     //
     //  LA RÈGLE : une Schicht ne porte qu'UN échange en cours. Au dépôt, la
     //  seconde demande est REFUSÉE avec son motif — c'est le moment le moins
@@ -355,7 +390,7 @@ const kv = {
     //  `!x.geloescht` est celui que `antraegeEntfallenLassen` (l.187) applique
     //  déjà à la même question.
     if (schluessel && S.antraege.some((x) => x && x.typ === "tausch" && !x.geloescht
-      && antragOffen(x.status) && schichtSchluessel(x.schichtRef) === schluessel))
+      && antragOffen(x.status) && gleicheTauschCase(x.schichtRef, a.schichtRef)))
       throw new Error(SCHICHT_HAT_SCHON_ANTRAG);
     const neu = {
       id: a.id || uid(), mitarbeiterId: a.mitarbeiterId || null,
@@ -395,10 +430,13 @@ const kv = {
         + (neu.grund ? ` · ${neu.grund}` : ""),
       ziel: { view: "antr" },
     };
-    await melde({ ...meldung, an: "dispo:verwaltung", id: "antrag:" + neu.id });
-    // n°114 : le Vorschuss retombe AUSSI chez le Lohn — il doit le considérer.
-    if (neu.typ === "vorschuss")
-      await melde({ ...meldung, an: "dispo:lohn", id: "antrag:" + neu.id + ":lohn" });
+    // Q-144 (ABW.6, 30.10.2026) : « Cloches des demandes selon l'écran Droits,
+    // pour tous les types ». Wer den Typ entscheiden darf, erfährt von ihm —
+    // dazu die Verwaltung, die jede Demande sieht (n°96). Die drei alten
+    // Schlüssel bleiben bei ihren alten Lesern (`antrag:<id>` Verwaltung,
+    // `:lohn` n°114, `:gf` R3.3 · F3), jeder weitere bekommt `:p:<profil>`.
+    for (const drole of antragGlockenEmpfaenger(neu.typ))
+      await melde({ ...meldung, ...(vorschussBetragSichtbar(drole) ? {} : { text: `${neu.name || "Mitarbeiter"}` + (neu.grund ? ` · ${neu.grund}` : "") }), an: "dispo:" + drole, id: antragGlockenId(neu.id, drole) });   // audit 10.11 Écrans M2 (G40) : jamais le montant à l'Einsatzleitung
     // 11.08 — LE COLLÈGUE NOMMÉ N'APPRENAIT RIEN. `zielMitarbeiterId` était
     // stocké et affiché à la Disposition, mais celui qu'on voulait faire
     // travailler à sa place ne recevait aucune notification. Il doit répondre
@@ -416,7 +454,7 @@ const kv = {
 
   /** 11.08 — LA RÉPONSE DU COLLÈGUE, AVANT TOUTE DÉCISION.
    *
-   *  Wilfrid a tranché : « il doit accepter d'abord ». Ce n'est pas une
+   *  Proprietaire a tranché : « il doit accepter d'abord ». Ce n'est pas une
    *  politesse — c'est SA Schicht qui change. Un refus ferme l'Antrag avec
    *  son motif (décision du 09.08 : un refus exige son motif) ; un accord le
    *  remet à l'Einsatzleitung, qui reste seule à décider.
@@ -452,11 +490,12 @@ const kv = {
         ziel: { tab: "antr" } });
     // Et l'Einsatzleitung : c'est maintenant à elle de trancher.
     if (antwort === "ja")
-      await melde({ an: "dispo:einsatzleiter", typ: "tausch_entscheiden", prioritaet: "wichtig",
-        id: "tausch-entscheiden:" + neu.id,
-        titel: "Schichttausch — beide sind einverstanden",
-        text: `${neu.name || "Mitarbeiter"} ↔ Kollege${neu.grund ? ` · ${neu.grund}` : ""}`,
-        ziel: { view: "antr" } });
+      for (const drole of antragEntscheider("tausch"))
+        await melde({ an: "dispo:" + drole, typ: "tausch_entscheiden", prioritaet: "wichtig",
+          id: kreisGlockenId("tausch-entscheiden:" + neu.id, drole, "einsatzleiter"),
+          titel: "Schichttausch — beide sind einverstanden",
+          text: `${neu.name || "Mitarbeiter"} ↔ Kollege${neu.grund ? ` · ${neu.grund}` : ""}`,
+          ziel: { view: "antr" } });
     return neu;
   },
 
@@ -474,7 +513,7 @@ const kv = {
     // une décision reste possible — mais par le chemin nommé
     // (`abgelehnt → pruefung`), pas en re-signant la même.
     if ((status === "genehmigt" || status === "abgelehnt") && a.status === status)
-      return a;
+      { if (a.typ === "tausch" && status === "genehmigt" && schichtSchluessel(a.schichtRef)) await antraegeEntfallenLassen({ trifft: (x) => x.typ === "tausch" && gleicheTauschCase(x.schichtRef, a.schichtRef), grund: ENTFALLEN_SCHON_GETAUSCHT, akteur: a.bearbeitetVon || null, ausser: id }); return a; }   // PR-gf-c-16 (11.11.2026) : rejouée après collision, la décision est déjà là — le balayage « entfallen » (idempotent, ouvertes seules) repart quand même
     // ============================================================
     //  06.09.2026 · S30 — ⑫ LA TROISIÈME FOIS QUE LE RETOUR EST MIEUX GARDÉ
     //  QUE L'ALLER, SUR LE MÊME ARGENT.
@@ -516,7 +555,7 @@ const kv = {
     const rolleGenannt = genannteRolle(bearbeitetVon);
     if ((status === "genehmigt" || status === "abgelehnt")
       && rolleGenannt && !kannBearbeiten(rolleGenannt, a.typ))
-      throw new Error(nichtZustaendigText(a.typ));
+      throw new Error(nichtZustaendigText(a.typ)); const selbstFehler = eigenerVorschussFehler(a, status); if (selbstFehler) throw new Error(selbstFehler);   // zéro S2 client : sous read_from["antraege.vorschuss_nicht_selbst"] = "ein", pas de décision sur son propre Vorschuss (même refus que le serveur, 20261111429100) ; AUS : rien
     // §7 — le chemin autorisé est tenu ICI aussi : l'écran peut se tromper
     // de bouton, le magasin ne doit pas suivre. « Rückfrage » exige une
     // question écrite — sinon le demandeur reçoit une attente sans objet.
@@ -527,7 +566,7 @@ const kv = {
     const kollegeFehler = tauschKollegeFehler(a, status);
     if (kollegeFehler) throw new Error(kollegeFehler);
     if (status === "rueckfrage" && !clean(notiz))
-      throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen");
+      throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen"); if (a.status === "abgelehnt" && status === "pruefung" && !clean(notiz)) throw new Error("Grund ist Pflicht");   // PR-gf-c-10 (11.11.2026) : un refus motivé ne se défait pas d'un clic sans motif (écran périmé) — seul « Entscheidung zurücknehmen », motivé, rouvre
     // n°221 : la même règle, un cran plus haut — décision du 09.08, déjà
     // portée par n214 (Anträge) et n220 (Tausch-Absage) : un refus exige son
     // motif. Mesuré en production : un Vorschuss refusé en un clic, notiz
@@ -552,7 +591,7 @@ const kv = {
       neu.entschiedenAm = jetztIso;
       neu.abzugFaellig = abzugFaelligkeit(jetztIso);
     }
-    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) }); if (status === "genehmigt" || status === "abgelehnt") await zieheGlockenZurueck(antragGlockenIds(id));   // P065-G1 (11.11.2026) : la décision est prise — la cloche « Neuer …-Antrag » n'a plus d'objet (§11.1, comme tauschUmsetzen)
     await spure({ aktion: "antrag_" + status, akteur: bearbeitetVon || null,
       vorher: a.status, nachher: status, grund: neu.bearbeitungNotiz,
       ref: { antragId: id, typ: a.typ, name: a.name } });
@@ -564,8 +603,8 @@ const kv = {
         prioritaet: status === "abgelehnt" ? "wichtig" : "info",
         id: "antrag-entscheid:" + neu.id,
         titel: `${was} ${status === "genehmigt" ? "genehmigt" : "abgelehnt"}`,
-        text: (neu.bearbeitungNotiz ? `Begründung: ${neu.bearbeitungNotiz}.` : "")
-          + (neu.bearbeitetVon ? ` (${neu.bearbeitetVon})` : ""),
+        text: [neu.bearbeitungNotiz ? `Begründung: ${neu.bearbeitungNotiz}.` : "",   // P065-G2 : le libellé du rôle, jamais sa clé ; pas d'espace en tête
+          neu.bearbeitetVon ? `(${DROLE_LABEL[neu.bearbeitetVon] || neu.bearbeitetVon})` : ""].filter(Boolean).join(" "),
         ziel: { tab: "antr" } });
     }
     // §7 — une RÜCKFRAGE attend le Mitarbeiter : sans notification, il ne
@@ -589,13 +628,14 @@ const kv = {
     // bouge dans son dos ; c'est SON geste qui change le plan.
     if (neu.typ === "tausch" && status === "genehmigt") {
       const r = neu.schichtRef || {};
-      await melde({ an: "dispo:einsatzleiter", typ: "tausch_umsetzen", prioritaet: "wichtig",
-        id: "tausch-umsetzen:" + neu.id,
-        titel: "Schichttausch genehmigt — jetzt im Plan eintragen",
-        text: `${neu.name || "Mitarbeiter"}${r.label ? ` · ${r.label}` : ""}`,
-        ziel: r.weekTag
-          ? { view: "plan", weekTag: r.weekTag, bi: r.block, tag: r.tag }
-          : { view: "antr" } });
+      for (const drole of antragEntscheider("tausch"))
+        await melde({ an: "dispo:" + drole, typ: "tausch_umsetzen", prioritaet: "wichtig",
+          id: kreisGlockenId("tausch-umsetzen:" + neu.id, drole, "einsatzleiter"),
+          titel: "Schichttausch genehmigt — jetzt im Plan eintragen",
+          text: `${neu.name || "Mitarbeiter"}${r.label ? ` · ${r.label}` : ""}`,
+          ziel: r.weekTag
+            ? { view: "plan", weekTag: r.weekTag, bi: r.block, tag: r.tag }
+            : { view: "antr" } });
       // 03.09.2026 — LA PREMIÈRE ACCEPTÉE GAGNE LA CASE. Toute AUTRE demande
       // encore ouverte sur la même Schicht tombe ici, avec son motif et sa
       // cloche : sans ce balayage, son demandeur attendrait une décision sur
@@ -604,23 +644,28 @@ const kv = {
       const schluessel = schichtSchluessel(neu.schichtRef);
       if (schluessel)
         await antraegeEntfallenLassen({
-          trifft: (x) => x.typ === "tausch" && schichtSchluessel(x.schichtRef) === schluessel,
+          trifft: (x) => x.typ === "tausch" && gleicheTauschCase(x.schichtRef, neu.schichtRef),
           grund: ENTFALLEN_SCHON_GETAUSCHT, akteur: bearbeitetVon || null, ausser: id });
     }
     // n°114 : un Vorschuss GENEHMIGT re-sonne chez le Lohn — à déduire.
+    // Q-144 (ABW.6) : « à déduire » est le travail de QUI PEUT déduire — le
+    // domaine `lohn_abzuege`, exactement das Recht, das `vorschussAbziehen`
+    // an der Tür prüft (`darfLohn`). Nicht `antraege.vorschuss_entscheiden`:
+    // die GF entscheidet den Vorschuss, sie schneidet ihn nicht vom Lohn.
     if (neu.typ === "vorschuss" && status === "genehmigt")
-      await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
-        id: "antrag-lohn:" + neu.id,
-        titel: "Vorschuss genehmigt — vom Lohn abziehen",
-        text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${euro(neu.betrag)}` : ""}`
-          + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
-        ziel: { view: "lohnauto" } });
+      for (const drole of abzugLeser())
+        await melde({ an: "dispo:" + drole, typ: "vorschuss_genehmigt", prioritaet: "wichtig",
+          id: kreisGlockenId("antrag-lohn:" + neu.id, drole, "lohn"),
+          titel: "Vorschuss genehmigt — vom Lohn abziehen",
+          text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${euro(neu.betrag)}` : ""}`
+            + (neu.abzugFaellig ? ` · fällig ${berlinDatum(neu.abzugFaellig)}` : ""),
+          ziel: { view: "lohnauto" } });
     return neu;
   },
 
   /** 11.08 — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
    *
-   *  Wilfrid a tranché : « Vorschlag puis confirmation ». L'accord ne touche
+   *  Proprietaire a tranché : « Vorschlag puis confirmation ». L'accord ne touche
    *  pas le plan ; c'est CE geste-ci qui l'écrit, et il est tracé.
    *
    *  `anwenden` est fourni par l'appelant — lui seul tient la semaine et son
@@ -711,8 +756,10 @@ const kv = {
         ziel: { tab: "plan" } });
     // §11.1 : le fait est réglé — la cloche « jetzt im Plan eintragen » n'a
     // plus d'objet. La laisser sonner ferait chercher un travail déjà fait.
-    try { await notificationsRepository.zurueckziehen("tausch-umsetzen:" + neu.id); }
-    catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+    await zieheGlockenZurueck(kreisGlockenIds("tausch-umsetzen:" + neu.id, "einsatzleiter"));
+
+
+    // (L1 : retrait en un appel)
     return neu;
   },
 
@@ -818,7 +865,7 @@ const kv = {
     //  11.08 — LE PLAFOND DU MOIS.
     //
     //  Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €,
-    //  et un versement de −116,84 €. Décision de Wilfrid : « refuse la coupe
+    //  et un versement de −116,84 €. Décision de Proprietaire : « refuse la coupe
     //  qui dépasse, reporte le reste au mois suivant ».
     //
     //  On ne renonce à rien : la dette reste entière, elle s'étale. Et si le
@@ -856,7 +903,7 @@ const kv = {
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
     // n°73 — LES MONTANTS DE PAIE NE SONT PAS DANS CE JOURNAL.
     //
-    // Wilfrid : « enlève ça du protokol global … ça doit être dans Lohn ».
+    // Proprietaire : « enlève ça du protokol global … ça doit être dans Lohn ».
     // J'avais écrit ici « Lohn ohne Abzüge X €, mit Abzügen Y € ». C'était le
     // mauvais endroit : le Protokoll dit QUI a fait QUOI, pas ce que quelqu'un
     // touche. Les deux montants vivent dans le Mitarbeiter-Verlauf du module
@@ -888,14 +935,14 @@ const kv = {
     // qu'on la lise. Tant qu'il reste quelque chose à couper, elle RESTE :
     // le fait n'est pas réglé.
     if (nachher.vollstaendig) {
-      try { await notificationsRepository.zurueckziehen("antrag-lohn:" + neu.id); }
-      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+      await zieheGlockenZurueck(kreisGlockenIds("antrag-lohn:" + neu.id, "lohn"));   // F1 (11.11.2026) : chez TOUS ceux qui l'ont reçue (Lohn, GF, Administrator), pas la seule clef historique
+      // (L1 : retrait en un appel)
     }
     return neu;
   },
 
   // ============================================================
-  //  04.09.2026 — WILFRID TRANCHE : UNE DÉCISION SE ROUVRE.
+  //  04.09.2026 — PROPRIETAIRE TRANCHE : UNE DÉCISION SE ROUVRE.
   //
   //  Le module écrit déjà la doctrine, en toutes lettres (timeline.js) :
   //  `abgelehnt: ["pruefung"]` — « une décision se rouvre, elle ne s'efface
@@ -948,23 +995,24 @@ const kv = {
     // §11.1 — le travail annoncé n'a plus lieu d'être : les deux cloches de
     // l'accord se retirent, sinon le Lohn cherche une coupe à faire et
     // l'Einsatzleitung un plan à écrire pour une décision qui n'existe plus.
-    for (const mId of ["antrag-lohn:" + id, "tausch-umsetzen:" + id]) {
-      try { await notificationsRepository.zurueckziehen(mId); }
-      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
-    }
+    await zieheGlockenZurueck([...kreisGlockenIds("antrag-lohn:" + id, "lohn"),
+      ...kreisGlockenIds("tausch-umsetzen:" + id, "einsatzleiter")]);
+    // (L1 : retrait en un appel)
+
+
     // Le demandeur l'apprend — il avait reçu « genehmigt » : le silence ici
     // le laisserait compter sur un argent ou un échange qui ne viendra pas.
     if (neu.mitarbeiterId)
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "antrag_entschieden", prioritaet: "wichtig",
         id: "antrag-entscheid:" + id,
         titel: (a.typ === "vorschuss" ? "Vorschuss-Antrag" : "Schichttausch-Antrag") + " wird erneut geprüft",
-        text: `Begründung: ${clean(grund)}.` + (akteur ? ` (${akteur})` : ""),
+        text: `Begründung: ${clean(grund)}.` + (akteur ? ` (${DROLE_LABEL[akteur] || akteur})` : ""),   // P065-G2
         ziel: { tab: "antr" } });
     return neu;
   },
 
   // ============================================================
-  //  24.09.2026 — ORDRE DE WILFRID (« fais tout pour avoir 100 % de
+  //  24.09.2026 — ORDRE DE PROPRIETAIRE (« fais tout pour avoir 100 % de
   //  Seitenabdeckung ») : LE DEMANDEUR NE POUVAIT PAS RETIRER SA PROPRE
   //  DEMANDE.
   //
@@ -1151,7 +1199,10 @@ const kv = {
       status: a.status === "abgezogen" ? "genehmigt" : a.status,
       abzugBetrag: rest.length ? rest[rest.length - 1].betrag : null,
       abzugMonat: rest.length ? rest[rest.length - 1].monat : null,
-      abzugFaellig: naechsteFaelligkeit(monat) || a.abzugFaellig,
+      // E1 (MAJEURE, M2.audit-lohn ; repris par M1.ba-09 11.11) : la reprise repoussait l'échéance au mois SUIVANT —
+      // la coupe corrigée du même mois était refusée (« fällig erst im Lohn … »). Règle de paie : derrière l'interrupteur
+      // AUS `antraege:vorschuss_storno_gleicher_monat` ; AN, l'échéance redevient le mois de la coupe reprise.
+      abzugFaellig: (stornoGleicherMonat() && /^\d{4}-\d{2}$/.test(monat) ? `${monat}-15` : naechsteFaelligkeit(monat)) || a.abzugFaellig,
       updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => (x.id === id ? neu : x)) });
     await spure({ aktion: "vorschuss_abzug_storniert", akteur: akteur || null,
@@ -1166,12 +1217,13 @@ const kv = {
         text: `${euro(z.betrag)} (${z.monat || "—"}) wurde storniert — ${clean(grund)}.`,
         ziel: { tab: "antr" } });
     // …et le Lohn retrouve le travail à faire : la cloche de l'accord revient.
-    await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
-      id: "antrag-lohn:" + id,
-      titel: "Vorschuss genehmigt — vom Lohn abziehen",
-      text: `${a.name || "Mitarbeiter"}${a.betrag != null ? ` — ${euro(a.betrag)}` : ""}`
-        + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
-      ziel: { view: "lohnauto" } });
+    for (const drole of abzugLeser())
+      await melde({ an: "dispo:" + drole, typ: "vorschuss_genehmigt", prioritaet: "wichtig",
+        id: kreisGlockenId("antrag-lohn:" + id, drole, "lohn"),
+        titel: "Vorschuss genehmigt — vom Lohn abziehen",
+        text: `${a.name || "Mitarbeiter"}${a.betrag != null ? ` — ${euro(a.betrag)}` : ""}`
+          + (neu.abzugFaellig ? ` · fällig ${berlinDatum(neu.abzugFaellig)}` : ""),
+        ziel: { view: "lohnauto" } });
     return neu;
   },
 
@@ -1214,7 +1266,7 @@ const kv = {
       grund: clean(grund), ref: { antragId: id, typ: alt.typ, name: alt.name } });
     // ------------------------------------------------------------
     //  Q33 · « L'Antrag supprimé laisse ses cloches sonner, et personne n'est
-    //  prévenu » — 02.09.2026, agents (R18/A10-A4). Wilfrid : bug franc, on
+    //  prévenu » — 02.09.2026, agents (R18/A10-A4). Proprietaire : bug franc, on
     //  répare comme recommandé.
     //
     //  La ligne partait, ses cloches restaient : le collègue nommé continuait
@@ -1229,13 +1281,10 @@ const kv = {
     //  (la famille du n°220).
     // ------------------------------------------------------------
     if (alt) {
-      for (const mId of ["antrag:" + id, "antrag:" + id + ":lohn",
-        "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
-        "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id,
-        "antrag-entscheid:" + id]) {
-        try { await notificationsRepository.zurueckziehen(mId); }
-        catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
-      }
+      await zieheGlockenZurueck([...zyklusMeldungen(id), "antrag-entscheid:" + id]);
+
+
+      // (L1 : retrait en un appel)
       if (alt.mitarbeiterId)
         await melde({ an: "ma:" + alt.mitarbeiterId, typ: "antrag_geloescht",
           prioritaet: "wichtig", id: "antrag-geloescht:" + id,
@@ -1289,7 +1338,7 @@ const kv = {
       if (schonHeute) throw new Error(vorschussHeuteSchonText(schonHeute));
       const sk = alt.typ === "tausch" ? schichtSchluessel(alt.schichtRef) : null;
       if (sk && S.antraege.some((x) => x && x.id !== id && x.typ === "tausch" && !x.geloescht
-        && antragOffen(x.status) && schichtSchluessel(x.schichtRef) === sk))
+        && antragOffen(x.status) && gleicheTauschCase(x.schichtRef, alt.schichtRef)))
         throw new Error(SCHICHT_HAT_SCHON_ANTRAG);
     }
     const jetztIso = jetzt();
@@ -1371,10 +1420,10 @@ const kv = {
       details: { antwortAlt: ruecknahme.antwort, kollegeGrundAlt: ruecknahme.kollegeGrund } });
     // §11.1 — l'Einsatzleitung n'a plus rien à trancher tant que la réponse
     // manque : sa cloche se retire, sinon elle chercherait un dossier vide.
-    for (const mId of ["tausch-entscheiden:" + id]) {
-      try { await notificationsRepository.zurueckziehen(mId); }
-      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
-    }
+    await zieheGlockenZurueck(kreisGlockenIds("tausch-entscheiden:" + id, "einsatzleiter"));
+
+
+    // (L1 : retrait en un appel)
     // Le DEMANDEUR l'apprend — il avait lu « dein Kollege sagt ab » et cessé
     // de compter dessus ; sans ce mot, l'échange repartirait sans lui.
     if (neu.mitarbeiterId)
@@ -1454,20 +1503,20 @@ const kv = {
   //    le passage suivant ne réécrit rien (et ne resonne pas).
   //  Motif, trace n°158 et cloches : ceux de `schichtStorniert`, à l'identique.
   // ------------------------------------------------------------
-  async schichtenAbgleichen({ akteur = null } = {}) {
-    const S = norm(await sGet(SONSTIGE_KEY, null));
+  async schichtenAbgleichen({ akteur = null, gelesen = null } = {}) {
+    const S = norm(await sGet(SONSTIGE_KEY, null)); if (gelesen) gelesen.S = S;   // R3.5 : la lecture, rendue à `uebersicht` (une seule par vue)
     const offene = S.antraege.filter((a) => a && antragOffen(a.status) && a.schichtRef);
     if (!offene.length) return [];
     // Une seule lecture du plan par case : deux demandes sur la même Schicht
     // ne font pas deux allers-retours.
-    const gesehen = new Map();
+    const gesehen = new Map(), wochen = new Map();   // AUD-D06-G2-005 (04.11.2026) : et une seule lecture par SEMAINE (trois Schichten d'une semaine = un aller, pas trois)
     const tote = new Set();
     for (const a of offene) {
       const schluessel = schichtSchluessel(a.schichtRef);
       if (!schluessel) continue;                   // référence illisible : on ne touche à rien
       if (!gesehen.has(schluessel)) {
         let lage = null;
-        try { lage = await schichtLage(a.schichtRef); }
+        try { lage = await schichtLage(a.schichtRef, { wochen }); }
         catch (e) { console.warn("[antraege] Plan nicht lesbar", e); }
         gesehen.set(schluessel, !!(lage && lage.gefunden && !lage.findetStatt));
       }
@@ -1502,7 +1551,7 @@ const kv = {
     if (!id) return [];
     // Le parti ne reçoit pas de cloche : l'application vient de le retirer.
     const seine = await antraegeEntfallenLassen({
-      trifft: (x) => x.mitarbeiterId === id, grund: ENTFALLEN_MITARBEITER_WEG,
+      trifft: (x) => x.mitarbeiterId === id && !(x.typ === "vorschuss" && x.status === "genehmigt"), grund: ENTFALLEN_MITARBEITER_WEG,   // R3.3 : un Vorschuss GENEHMIGT est une dette, pas une demande — il reste ouvert pour la dernière paie (Lohn › Abzüge)
       akteur: wer, demandeurMelden: false });
     const alsKollege = await antraegeEntfallenLassen({
       trifft: (x) => x.zielMitarbeiterId === id, grund: ENTFALLEN_KOLLEGE_WEG, akteur: wer });
@@ -1512,12 +1561,18 @@ const kv = {
   // ---------- Check-ins ----------
   /** MA « ich bin vor Ort » : am = maintenant (jamais antidaté, comme le
    *  serveur) ; l'écart au début planifié alimente la note (Pünktlichkeit). */
-  async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle }) {
+  async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle, mitarbeiterName = "" }) {
     // n°245 — un check-in écrit une PRÉSENCE, et la présence est « die
     // Grundlage der LN-Prüfung » (n°95) : elle entre dans la chaîne qui finit
     // en euros. Sa seule serrure ne peut pas être une condition d'affichage.
     const torFehler = await schichtTorFehler(zuweisungRef);
     if (torFehler) throw new Error(torFehler);
+    // 04.11.2026 · AUD-D07-G2-009 — UN HOMME EN CONGÉ NE POINTE PAS. Mesuré :
+    // un Urlaub genehmigt et freigegeben, et le « vor Ort » s'écrivait quand
+    // même (présence = base du LN). La porte relit les absences accordées ;
+    // le doute ne refuse jamais (lecture ratée → on laisse passer).
+    const abwFehler = await checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId, mitarbeiterName);
+    if (abwFehler) throw new Error(abwFehler);
     const S = norm(await sGet(SONSTIGE_KEY, null));
     // « Le check-in n'est pas idempotent, et la note double avec lui » —
     // 02.09.2026, agents (R18/A6). La garde existait dans le même module —
@@ -1537,7 +1592,7 @@ const kv = {
       ? S.checkins.find((c) => c.zuweisungRef === zuweisungRef) : null;
     if (schon) return schon;
     const am = jetzt();                                    // horodaté serveur-like
-    const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "puenktlich" };
+    const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "unbekannt" };   // H1 (11.11.2026) : sans heure de début planifiée, rien n'est mesuré — ni « pünktlich », ni proposition de note
     const neu = {
       id: uid(), zuweisungRef: zuweisungRef || null, mitarbeiterId: mitarbeiterId || null,
       am, startIso: startIso || null, baustelle: clean(baustelle) || null,
@@ -1556,7 +1611,7 @@ const kv = {
       rolle: "mitarbeiter", nachher: neu.stufe,
       ref: { checkinId: neu.id, zuweisungRef: neu.zuweisungRef, baustelle: neu.baustelle },
       details: { am: neu.am, startIso: neu.startIso, minuten: neu.minuten } });
-    // 05.09.2026 — DÉCISION n°20 DE WILFRID : cette cascade ne POSE plus le
+    // 05.09.2026 — DÉCISION n°20 DE PROPRIETAIRE : cette cascade ne POSE plus le
     // point de note, elle le PROPOSE (`notation#puenktlichkeitBuchen` écrit
     // désormais un `notenVorschlag`, la note ne bouge qu'après un OK humain).
     // Rien ne change ici sauf DEUX CHAMPS : le chantier et le jour voyagent
@@ -1564,7 +1619,7 @@ const kv = {
     // tard, doit lire de QUEL pointage il s'agit — un « −5, à décider » sans
     // chantier ni date ne se tranche pas, il se reporte. Best-effort inchangé :
     // une note muette n'annule pas un pointage déjà écrit.
-    if (mitarbeiterId) {
+    if (mitarbeiterId && p.stufe !== "zu_frueh" && p.stufe !== "andere_schicht" && p.stufe !== "unbekannt") {   // AUD-D07-G2-009 : trop tôt n'est pas « pünktlich +1 » ; AUD-D15-006 : un pointage d'un autre jour ne propose aucun Notenpunkt
       try {
         await notationRepository.puenktlichkeitBuchen({
           mitarbeiterId, minutenVerspaetung: p.minuten, refId: neu.id,
@@ -1635,7 +1690,7 @@ const kv = {
       catch { zu = false; }
       if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
     }
-    const p = c.startIso ? puenktlichkeit(neuIso, c.startIso) : { minuten: 0, stufe: "puenktlich" };
+    const p = c.startIso ? puenktlichkeit(neuIso, c.startIso) : { minuten: 0, stufe: "unbekannt" };   // H1
     // Un no-op ne se journalise pas et ne sonne pas (doctrine `durchfuehrung`) :
     // la même heure re-signée n'est pas une décision.
     if (neuIso === c.am) return c;
@@ -1663,7 +1718,7 @@ const kv = {
       try {
         const r = await notationRepository.puenktlichkeitStornieren(checkinId);
         punkteZurueck = (r && r.punkte) || 0;
-        await notationRepository.puenktlichkeitBuchen({
+        if (p.stufe !== "andere_schicht" && p.stufe !== "zu_frueh" && p.stufe !== "unbekannt") await notationRepository.puenktlichkeitBuchen({   // AUD-D15-006 (+ AUD-D07-G2-009 à la correction)
           mitarbeiterId: c.mitarbeiterId, minutenVerspaetung: p.minuten, refId: checkinId,
           baustelle: c.baustelle, am: neuIso,
         });
@@ -1679,8 +1734,8 @@ const kv = {
       await melde({ an: "ma:" + c.mitarbeiterId, typ: "checkin_korrigiert", prioritaet: "wichtig",
         id: "checkin-korrektur:" + checkinId,
         titel: "Dein Check-in wurde korrigiert",
-        text: `${c.baustelle || "Schicht"}: ${c.minuten > 0 ? `+${c.minuten}′` : "pünktlich"}`
-          + ` → ${p.minuten > 0 ? `+${p.minuten}′` : "pünktlich"} — ${clean(grund)}.`,
+        text: `${c.baustelle || "Schicht"}: ${checkinWort(c.minuten, c.startIso ? c.stufe : "unbekannt")}`
+          + ` → ${checkinWort(p.minuten, p.stufe)} — ${clean(grund)}.`,
         ziel: { tab: "antr" } });
     return neu;
   },
@@ -1699,7 +1754,10 @@ const _sonstigeAntraegeRepositoryRoh = {
   // prend que les OUVERTES), donc une course ne peut pas doubler une cloche.
   // Il ne lève JAMAIS : une liste doit s'afficher même si le plan est muet.
   async uebersicht() {
-    try { await kv.schichtenAbgleichen(); }
+    // R3.5 Lohn-Perf : rien fermé → la lecture de l'abgleich EST la vue (avant :
+    // la même clé relue juste après, un aller-retour de plus à chaque ouverture).
+    const gelesen = {};
+    try { const zu = await kv.schichtenAbgleichen({ gelesen }); if (gelesen.S && !(zu && zu.length)) return kv.uebersicht(gelesen.S); }
     catch (e) { console.warn("[antraege] Schicht-Abgleich", e); }
     return kv.uebersicht();
   },
@@ -1710,7 +1768,7 @@ const _sonstigeAntraegeRepositoryRoh = {
   async antragWiederherstellen(a) { return kv.antragWiederherstellen(a); },
   async papierkorb() { return kv.papierkorb(); },
   async tauschKollegeAntwortZuruecknehmen(a) { return kv.tauschKollegeAntwortZuruecknehmen(a); },
-  // 04.09.2026 — les deux portes de retour (Wilfrid : « une décision tranchée
+  // 04.09.2026 — les deux portes de retour (Proprietaire : « une décision tranchée
   // reste révisable »). Sérialisées comme leurs voisines : une reprise et une
   // décision simultanées ne se chevauchent pas.
   async genehmigungZuruecknehmen(a) { return kv.genehmigungZuruecknehmen(a); },
@@ -1771,40 +1829,15 @@ export const sonstigeAntraegeRepository = seriellesRepository(SONSTIGE_KEY, _son
 //  ont déjà alimenté la note (voir seedeDemoNotation pour la Pünktlichkeit).
 // ============================================================
 export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
-  const j = jetzt();
-  const vor = (t) => new Date(Date.now() - t * 86400000).toISOString();
-  const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
-  const nm = (n) => (mitarbeiter[n] && mitarbeiter[n].name) || null;
-  const fabian = id(2) || "fabian-nack";
-  const bertil = id(4) || "bertil-bornemann";
-  const timon = id(1) || "timon-neuber";
-
-  const antraege = [
-    { id: "sa-tausch-demo", mitarbeiterId: fabian, name: nm(2) || "Fabian Nack",
-      typ: "tausch", betrag: null, schichtRef: null, zielMitarbeiterId: bertil,
-      grund: "Familientermin — Tausch mit Bertil gewünscht", status: "beantragt",
-      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(1), updatedAt: vor(1) },
-    { id: "sa-vorschuss-demo", mitarbeiterId: bertil, name: nm(4) || "Bertil Bornemann",
-      typ: "vorschuss", betrag: 300, schichtRef: null, zielMitarbeiterId: null,
-      grund: "Vorschuss auf den nächsten Lohn", status: "beantragt",
-      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(2), updatedAt: vor(2) },
-  ];
-
-  // Check-ins de démo (documentation) — la Pünktlichkeit est déjà reflétée
-  // dans les événements de note seedés par seedeDemoNotation.
-  // 08.10.2026 · Lot H4 (473, 517) : le champ `baustelle` d'un check-in porte un NOM de chantier
-  // (checkinBuchen). Le semis y écrivait le code de fonction (« 100 SI », « 300 SAS ») ; le
-  // ramassage des chantiers orphelins les lisait comme deux chantiers sans plan, et le nettoyage
-  // ne pouvait jamais les faire taire. Les noms viennent maintenant du plan de la semaine.
-  const titel = (week && Array.isArray(week.blocks) ? week.blocks : [])
-    .map((b) => clean((b && b.titles && b.titles.find((t) => clean(t))) || "")).filter(Boolean);
-  const checkins = [
-    { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "dorian-hellmann",
-      am: j, startIso: j, baustelle: titel[0] || null, minuten: -4, stufe: "puenktlich" },
-    { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: timon,
-      am: j, startIso: j, baustelle: titel[1] || titel[0] || null, minuten: 18, stufe: "spaet" },
-  ];
-
+  // P067-6 (11.11.2026) : le contenu vit dans demoSonstige.js, que demoData lit aussi (monde de banc).
+  const { antraege, checkins } = demoSonstigeAntraege(mitarbeiter, week, jetzt());
   sSet(SONSTIGE_KEY, { antraege, checkins });
   try { queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] }); } catch { /* hors React */ }
+}
+
+/** P095-Q1 (11.11.2026) — lit les anciens Tausch/Vorschuss de state:antraege pour ce profil. N'écrit RIEN ;
+ *  une lecture ratée ou une clef illisible rend une liste vide (la section reste simplement absente). */
+export async function altTauschVorschussLesen(drole) {
+  try { return altTauschVorschuss(await sGet("state:antraege", []), drole); }
+  catch { return []; }
 }

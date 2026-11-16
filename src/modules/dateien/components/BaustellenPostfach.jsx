@@ -10,26 +10,25 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { lnPapierMehrfachGilt, lnPapierMehrfachAblegen, lnPapierMehrfachText, lnPapierStandardZeitraum } from "../../../lib/lnPapierMehrfach.js"; import { zielBefund as zielBefundP3 } from "../logic.js";   // HOTFIX LN-PAPIER phase 3 (13.11, AN) : plusieurs LN papier par Baustelle, chacun avec sa période
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
-import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
-import { clean, uid, euro } from "../../../lib/format.js";
+import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat } from "../postfachGeld.js";   // décision Proprietaire 10.11 (écrans M6) : les montants aux profils argent seulement
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
-import ContactActions from "../../../components/ContactActions.jsx";
+import { DROLE_LABEL, schreibRechteAktuell, darfSchreiben } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { lnPostfachDatei, lnPapierErhaltenDarf, lnPapierOhnePlantagGilt, lnPapierOhnePlantagAblegen, LN_PAPIER_OHNE_PLANTAG, LN_PAPIER_SCHON_ERFASST } from "../../../lib/lnPapier.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
+import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { NOTATION_KEY } from "../../notation/repository.js";
+import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
 // Bloc 8 — les messages du canal Sakra rattaches a cette Baustelle.
@@ -45,8 +44,8 @@ import LnPostfach from "../../ln/components/LnPostfach.jsx";
 // Wortlaut 36 (Bloc 4.6) : l'OSMOSE — les nouveaux modules rejoignent le
 // dossier du chantier sans double saisie.
 import { klaerungRepository, KLAERUNG_QK } from "../../ln/klaerung.js";
-import { unterkunftRepository, UNTERKUNFT_QK, belegungAm } from "../../unterkunft/index.js";
-import { fahrgemeinschaftRepository, FAHRG_QK } from "../../fahrgemeinschaft/index.js";
+import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js"; import { belegungAm } from "../../unterkunft/logic.js";
+import { fahrgemeinschaftRepository, FAHRG_QK } from "../../fahrgemeinschaft/repository.js";
 import { rechnungRepository } from "../../ln/rechnungRepository.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
@@ -54,7 +53,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, zielBefund,
+  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden, lnPlanMarkeSetzen, planSchreiben, lnZieleTeilen, lnZielKey, hinzufuegenSatz, fotoBeiSichtLaden, fotoOeffnen,   // EXT-26 · Inhaber-Entscheid (a)
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -67,17 +66,19 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { klickbar } from "../../koordination/logic.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { offeneRueckgaben, normName as matNormName } from "../../material/logic.js";
-// 11.09.2026 · ORDRE DE WILFRID — « le Baustellen-Postfach doit pouvoir être
+// 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Baustellen-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Fahrzeugpostfach : un seul comportement, un seul journal.
 import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx";
+import { stilEinsetzen as postfachTelefonStil, schirmMarkieren as postfachSchirmMarkieren } from "../postfachTelefon.js";   // H-CSS-POSTFACH (12.11) : densité téléphone, posée une fois dans <head>, retirée du cadre au démontage
 // 11.09.2026, seconde reprise — LA DATE D'UNE PIÈCE NE S'INVENTE PAS ICI.
 // `datumVon` est la règle de la maison pour « le premier champ de date
 // renseigné d'un enregistrement » (dokumentation/logic.js) : ts, datum, am,
 // erstelltAm, createdAt, eingereichtAm, … Le module Dokumentation est déjà
 // dans le graphe de ce fichier (le bouton juste au-dessus en vient) ; on lui
 // emprunte sa règle plutôt que d'en écrire une seconde, qui divergerait.
-import { datumVon } from "../../dokumentation/logic.js";
+import { datumVon } from "../../dokumentation/logic.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
+import { postfachGeordnet, postfachNachbarn, postfachStartKey } from "../postfachOrdnung.js"; /* K1-AUSGABE-RUECKGABE (31.10.2026) : Baustelle → KW */ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
 // master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
@@ -94,7 +95,7 @@ const DARF_FOTO = ["master", "chefin", "teamleiter", "einsatzleiter"];
 function Sec({ ic, t, sub, chip, children }) {
   return (
     <section className="sec">
-      <div className="sec-h"><span className="sec-n">{ic}</span><span className="sec-t">{tt(t)}</span>
+      <div className="sec-h"><span className="sec-n">{secIkone(ic)}</span><span className="sec-t">{tt(t)}</span>
         {chip != null && <span className="sec-act">{chip}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
       <div className="sec-b">{children}</div>
@@ -103,7 +104,7 @@ function Sec({ ic, t, sub, chip, children }) {
 const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v * 100) / 100).toLocaleString(activeLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
 // ------------------------------------------------------------
-//  11.09.2026 · ORDRE DE WILFRID — LES PIÈCES DU DOSSIER, RASSEMBLÉES.
+//  11.09.2026 · ORDRE DE PROPRIETAIRE — LES PIÈCES DU DOSSIER, RASSEMBLÉES.
 //
 //  Elles sont déjà toutes à l'écran, chacune dans son volet ; il manquait
 //  seulement la LISTE. Un Tankbeleg peut porter plusieurs pièces (`dateien`,
@@ -175,19 +176,19 @@ export function betragAus(roh) {
   // exactement le genre de lecture muette que ce defaut sanctionne.
   const s = clean(roh).replace(/€/g, "").trim();
   if (!s) return null;                       // champ vide : montant non donne
-  if (!/^-?[\d.,]+$/.test(s)) return NaN;     // du texte : ce n'est pas un montant
+  if (!/^[\d.,]+$/.test(s)) return NaN;     // du texte : ce n'est pas un montant · REV-DATEIEN 5 (D6 TRANCHÉ) : un signe moins non plus — un Tankbeleg ne se paie pas en négatif
   let norm;
   if (s.includes(",")) {
     // La virgule tranche : elle est la decimale, les points groupent.
     norm = s.replace(/\./g, "").replace(",", ".");
-    if (norm.includes(",")) return NaN;      // deux virgules : illisible
+    if (norm.includes(",") || !/^-?(\d*|\d{1,3}(\.\d{3})+),\d{0,2}$/.test(s)) return NaN;      // REV-DATEIEN 5 : plus de deux chiffres après la virgule (« 1,234 ») ne se devine pas non plus · deux virgules : illisible · MOD-DATEIEN 2 : un point APRES la virgule ou hors groupe de trois (« 1,234.56 », « 1.23,45 ») n'est pas une ecriture allemande — il ne se devine pas
   } else {
     const stuecke = s.split(".");
     norm = stuecke.length === 1 ? s
       // « 1.234 » / « 1.234.567 » : des groupes de milliers.
-      : stuecke.slice(1).every((g) => /^\d{3}$/.test(g)) ? stuecke.join("")
+      : /^\d{1,3}$/.test(stuecke[0]) && stuecke.slice(1).every((g) => /^\d{3}$/.test(g)) ? stuecke.join("")   // REV-DATEIEN 5 : « 1234.567 » n'est pas un groupe de milliers
       // « 12.50 » : un point seul, pas un groupe de milliers — une decimale.
-      : stuecke.length === 2 ? stuecke.join(".")
+      : stuecke.length === 2 && /^\d{0,2}$/.test(stuecke[1]) ? stuecke.join(".")   // REV-DATEIEN 5 : un point décimal porte des CENTIMES (deux chiffres au plus)
       : NaN;
     if (Number.isNaN(norm)) return NaN;
   }
@@ -196,7 +197,7 @@ export function betragAus(roh) {
 }
 
 // eslint-disable-next-line react-refresh/only-export-components -- le banc doit pouvoir appeler cette liste sans rendre l'écran du dossier (react-query, sidecars, binaires) ; c'est la condition pour que la colonne Datum se prouve hors navigateur.
-export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = null, fotos = [] } = {}) {
+export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = null, fotos = [], betrag = eur } = {}) {   // écrans M6 : `betrag` = le formateur du profil
   const out = [];
   for (const t of ((ln && ln.tage) || [])) {
     if (!t || !t.lnDatei) continue;
@@ -212,26 +213,34 @@ export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = n
     for (const [i, id] of ((b && b.dateien) || []).entries())
       out.push({ dateiId: id, datei: "", art: tt("Tankbeleg"),
         datum: datumVon(belegVon.get(b.belegId)) || null,
-        wer: b.maName || "", notiz: [eur(b.belegBetrag), b.note, (b.dateien || []).length > 1
+        wer: b.maName || "", notiz: [betrag(b.belegBetrag), b.note, (b.dateien || []).length > 1
           ? `${tt("Teil")} ${i + 1}/${b.dateien.length}` : ""].filter(Boolean).join(" · ") });
   for (const f of (fotos || []))
     if (f) out.push({ dateiId: f.fileId, datei: f.name || "Foto.jpg", art: tt("Baustellen-Foto"),
-      datum: f.ts || null, wer: f.wer || "", notiz: f.note || "" });
+      datum: f.ts || null, wer: f.von || f.wer || "", notiz: f.note || "" });   // MOD-DATEIEN 1 : `fotoHinzufuegen` écrit l'auteur dans `von` — `wer` n'existe sur aucune photo du magasin
   return out;
 }
 
 // Vignette d'une photo — charge le binaire à la demande (data-URL).
-function FotoThumb({ fileId, name, note, onOpen }) {
+function FotoThumb({ fileId, name, note, onOpen, onFehler }) {
   const [datei, setDatei] = useState(null);
   const [mini, setMini] = useState(false);
-  useEffect(() => { let a = true; getFile(fileId).then((f) => { if (a) setDatei(f); }); return () => { a = false; }; }, [fileId]);
+  const knopf = useRef(null);
+  // REV 14 : la lecture part à l'entrée en vue (corbeille repliée, bas du dossier : rien n'est lu) ; REV 3 gardé (jamais de promesse sans `catch`)
+  useEffect(() => fotoBeiSichtLaden(knopf.current, fileId, getFile, setDatei), [fileId]);
+  const oeffnen = async () => {
+    const r = await fotoOeffnen(datei, fileId, getFile, typeof navigator === "undefined" ? true : navigator.onLine);
+    if (!r.datei) return onFehler && onFehler(r.fehler);
+    if (!datei) setDatei(r.datei);
+    onOpen && onOpen(r.datei);
+  };
   return (
     // 04.09 (ronde responsive) — la vignette avait sa taille écrite en px DANS
     // le JSX (120×84, trois `maxWidth:120`). Sur un téléphone de 390 px, deux
     // vignettes + les gouttières dépassaient la carte. La taille vit désormais
     // dans `.pf-foto` (classe de la maison, deux vignettes par ligne sous
     // 390 px) et le JSX ne compte plus de pixels.
-    <button className="pf-foto klickbar" title={name} onClick={() => datei && onOpen && onOpen(datei)}>
+    <button ref={knopf} className="pf-foto klickbar" title={name} onClick={oeffnen}>
       <span>
         {datei && datei.data && !mini
           ? <img src={datei.data} alt={name} onLoad={(e) => setMini(e.currentTarget.naturalWidth <= 2 && e.currentTarget.naturalHeight <= 2)} />
@@ -244,7 +253,9 @@ function FotoThumb({ fileId, name, note, onOpen }) {
     </button>);
 }
 
-const EREIGNIS_C = { ok: C.green, warn: C.amber, info: C.slate };
+// Les trois teintes d'un événement. Jetons de statut, définis dans les DEUX thèmes :
+// la palette `C` est claire et n'en a pas de variante sombre (voir le RAPPORT du lot).
+const EREIGNIS_V = { ok: "var(--st-ok)", warn: "var(--st-warn)", info: "var(--st-neutral)" };
 
 // ============================================================
 //  Panneau « Dokument hinzufügen » — Wortlaut 18.07 : « dans le baustelle
@@ -255,7 +266,7 @@ const EREIGNIS_C = { ok: C.green, warn: C.amber, info: C.slate };
 //  moteur de Zuordnung (LN-Management, Rechnung, Tankbeleg) — l'app reste la
 //  source unique (haken LN/RE posés, Beleg zugeordnet, tout compte).
 // ============================================================
-function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone }) {
+function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone }) { const eurG = betragFormat(drole, eur);   // écrans M6
   const qc = useQueryClient();
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — la clef du lot de dépôt, frappée
   // au premier clic et gardée tant que le dépôt n'a pas abouti (voir `addLn`).
@@ -263,10 +274,10 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const lnFile = useRef(null);
   const tbFile = useRef(null);
   const fotoFile = useRef(null);
-  const canLn = DARF_LN.includes(drole);
-  const canRech = DARF_RECH.includes(drole);
-  const canTank = DARF_TANK.includes(drole);
-  const canFoto = DARF_FOTO.includes(drole);
+  const canLn = rechtOderStandard("sonder.postfach_ln", drole, DARF_LN);
+  const canRech = rechtOderStandard("sonder.postfach_rechnung", drole, DARF_RECH);
+  const canTank = rechtOderStandard("sonder.postfach_tankbeleg", drole, DARF_TANK);
+  const canFoto = rechtOderStandard("sonder.postfach_foto", drole, DARF_FOTO);
   const tage = (kasten && kasten.tage) || [];
   const ersterTag = tage[0] != null ? tage[0] : 0;
   const letzterTag = tage.length ? tage[tage.length - 1] : 6;
@@ -287,8 +298,8 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   // courante. « — alle — » = ne pas filtrer sur ce critère.
   const [zielName, setZielName] = useState((kasten && kasten.title) || "");
   const [zielAnr, setZielAnr] = useState((kasten && kasten.anrs && kasten.anrs.length === 1) ? kasten.anrs[0] : "");
-  const [von, setVon] = useState(isoOf(ersterTag));
-  const [bis, setBis] = useState(isoOf(letzterTag));
+  const p3Std = useMemo(() => (canLn && lnPapierMehrfachGilt(drole) && kasten && kasten.title) ? lnPapierStandardZeitraum(weeks || [], zielBefundP3(weeks || [], { name: kasten.title }).ziele) : null, []); const [von, setVon] = useState(p3Std ? p3Std.von : isoOf(ersterTag));   // eslint-disable-line react-hooks/exhaustive-deps -- HOTFIX LN-PAPIER phase 3 (AN) : défaut = les jours de la Baustelle, lu une fois (key={kasten.key})
+  const [bis, setBis] = useState(p3Std ? p3Std.bis : isoOf(letzterTag));
   const [nr, setNr] = useState("");
   const [betrag, setBetrag] = useState("");
   const [note, setNote] = useState("");
@@ -298,23 +309,23 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const nummern = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
   // Domaines des sélecteurs : tous les noms de Baustelle et toutes les A-Nummern connus.
   const alleNamen = useMemo(() => [...new Set((weeks || []).flatMap((w) =>
-    (w.blocks || []).map((b) => (b.titles || []).find(Boolean) || "")).filter(Boolean))].sort(), [weeks]);
+    ((w && w.blocks) || []).map((b) => ((b && b.titles) || []).find(Boolean) || "")).filter(Boolean))].sort(), [weeks]);
   const alleAnrs = useMemo(() => [...new Set((weeks || []).flatMap((w) =>
-    (w.blocks || []).flatMap((b) => (b.days || []).map((D) => clean(D && D.anr)))).filter(Boolean))].sort(), [weeks]);
+    ((w && w.blocks) || []).flatMap((b) => ((b && b.days) || []).map((D) => clean(D && D.anr)))).filter(Boolean))].sort(), [weeks]);
 
   const vD_iso = von <= bis ? von : bis;
   const bD_iso = von <= bis ? bis : von;
   // Cibles = TOUTES les Baustellen qui satisfont les critères choisis (nom ET
   // A-Nummer, chacun optionnel) et dont un jour actif tombe dans le Zeitraum.
   // n°262 : un jour storniert n'est plus une cible — et le refus dit lequel.
-  const befund = useMemo(() => zielBefund(weeks || (week ? [week] : []),
+  const befund = useMemo(() => ablageZiele(weeks || (week ? [week] : []),   // REV-DATEIEN 2 (D7 TRANCHÉ) : sans « von » ou « bis », aucune cible
     { name: zielName, anr: zielAnr, vonISO: vD_iso, bisISO: bD_iso }),
     [weeks, week, zielName, zielAnr, vD_iso, bD_iso]);
   const ziele = befund.ziele;
   const zeitraumLabel = `${dateLabel(new Date(vD_iso))} – ${dateLabel(new Date(bD_iso))}`;
   const cibleWort = (n) => ` · ${n} ${n > 1 ? tt("Baustellen") : tt("Baustelle")}`;
   // Le motif exact du refus (décision 09.08 : un refus nomme sa cause).
-  const keinZielWort = () => (befund.storniert.length
+  const keinZielWort = () => (befund.ohneZeitraum ? tt(ZEITRAUM_FEHLT) : befund.storniert.length
     ? tt("Baustelle im Zeitraum ist storniert — keine Zuordnung möglich")
     : tt("Keine Baustelle im Zeitraum"));
 
@@ -324,7 +335,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
    *  recopié : on réutilise le fichier existant, on ne fait que le rattacher. */
   const addLn = async (file, vorhanden = null) => {
     if (!file && !vorhanden) return;
-    if (!ziele.length) return toast && toast(keinZielWort(), "warn");
+    if (!ziele.length) return file && !vorhanden && lnPapierOhnePlantagGilt({ befund, baustelle: zielName, drole }) ? postfachLnOhnePlantag({ file, kasten, zielName, von: vD_iso, bis: bD_iso, akteur, toast, setBusy, onDone }) : toast && toast(keinZielWort(), "warn"); if (lnPapierMehrfachGilt(drole)) return postfachLnMehrfach({ file, vorhanden, ziele, von: vD_iso, bis: bD_iso, akteur, drole, setLnState, updateWeek, toast, setBusy, onDone });   /* HOTFIX LN-PAPIER phase 3 (13.11, AN, lnb/master/chefin) : un dépôt de PLUS, jamais un remplacement (fin de fichier) */ // HOTFIX LN-PAPIER phase 2 (AN, lnb/master/chefin) : chantier sans jour au plan → Papier-LN (fin de fichier) ; sinon le refus d'aujourd'hui
     setBusy(true);
     // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT, ET
     // POURQUOI ELLE PORTE SA CIBLE. Un depot vise N cases (`ziele`) : une seule
@@ -337,33 +348,44 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       || (lnRufRef.current = "r-" + Math.random().toString(36).slice(2, 12)
         + "-" + Date.now().toString(36));
     try {
+      // BA-06 T1 : un jour déjà geprüft se remplace après « Ja, ersetzen » (comme
+      // lnSelbstHochladen, ln/hooks.js) ; « Nein » dépose sur les jours libres seulement.
+      const { geprueft, frei } = lnZieleTeilen(ziele, await sGet("state:ln", {}));
+      let ersetzen = false;
+      if (geprueft.length) {
+        ersetzen = !!(await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"),
+          text: geprueft.map((z) => `${z.title} · ${z.tage.map((d) => tt(DAYS_S[d] || String(d))).join(", ")}`).join(" · "),
+          details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden.")
+            + (frei.length ? " " + tt("Ohne Ersetzen geht der Nachweis nur an die Tage ohne geprüften LN.") : ""),
+          gefahr: true, okLabel: tt("Ja, ersetzen"), abbrechenLabel: frei.length ? tt("Nur freie Tage") : undefined }));
+        if (!ersetzen && !frei.length) return;
+      }
+      const ersetzt = new Set(ersetzen ? geprueft.map(lnZielKey) : []);
+      const zuSenden = ersetzen ? ziele : frei;   const lnPruefer = !schalterAn("ln.box_manuell_nur_ln") || darfSchreiben("ln", drole, schreibRechteAktuell());   // AUDIT ba-13 ln-08 : sous AN, le dépôt d'un profil hors « ln » reste « zu prüfen »
       let pf, fileId;
       if (vorhanden) { fileId = vorhanden.dateiId; pf = { name: vorhanden.name }; }
       else {
-        pf = await prepFile(file, 1600);
+        pf = await lnPostfachDatei(file);   // HOTFIX LN-PAPIER 12.11 (AN) : photo → PDF ; AUS : comme c502 (lib/lnPapier.js, lnPostfachDatei)
         fileId = uid();
         await saveFile(fileId, pf);
       }
-      for (const z of ziele) {
-        const zKey = `${z.weekTag}|${z.bi}|${z.tage[0]}`;
-        await lnManagementRepository.lnHochladen({
+      for (const z of zuSenden) {
+        const zKey = lnZielKey(z);
+        const lnR = await lnManagementRepository.lnHochladen({
           key: zKey, fileId, fname: pf.name,
           akteur, baustelle: z.title, von: vD_iso, bis: bD_iso, tage: z.tage,
-          clientRequestId: `${lotRuf}-${zKey}`,
+          clientRequestId: `${lotRuf}-${zKey}`, ersetzenBestaetigt: ersetzt.has(zKey),
         });
-        await lnManagementRepository.boxManuellZuordnen({
+        if (lnPruefer) await lnManagementRepository.boxManuellZuordnen({
           tag: z.weekTag, bi: z.bi, von: vD_iso, bis: bD_iso,
           vonD: z.tage[0], bisD: z.tage[z.tage.length - 1], tage: z.tage, baustelle: z.title, akteur,
         });
-        updateWeek(z.wi, (ww) => {
-          const b = ww.blocks[z.bi]; if (!b) return;
-          z.tage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
-        });
+        if (lnPruefer) lnPlanMarkeSetzen(updateWeek, z); if (lnPapierErhaltenDarf() && lnR && lnR.rec) await lnManagementRepository.alsErhalten({ key: zKey, rec: lnR.rec, akteur, baustelle: z.title, wer: akteur });   // HOTFIX LN-PAPIER 12.11 (AN) : le papier reçu est « erhalten » ; 016-F5 : la marque du plan suit la porte du plan (Teamleiter : pas d'écriture refusée, pas de toast rouge)
       }
       // La clef du lot retombe : le PROCHAIN depot est un envoi neuf.
       lnRufRef.current = null;
       if (setLnState) setLnState(await sGet("state:ln", {}));
-      toast && toast(tt("Leistungsnachweis hinzugefügt") + cibleWort(ziele.length));
+      toast && toast(tt("Leistungsnachweis hinzugefügt") + cibleWort(zuSenden.length) + (ersetzt.size ? " · " + tt("der bisherige geprüfte LN liegt im Papierkorb") : ""));
       onDone && onDone();
     } catch (e) {
       toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
@@ -395,7 +417,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         akteur, baustellen: ziele.map((z) => z.title), anr: zielAnr || null,
       });
       for (const z of ziele) {
-        updateWeek(z.wi, (ww) => {
+        planSchreiben(updateWeek, z.wi, (ww) => {   // P016-F5 (même famille)
           const b = ww.blocks[z.bi]; if (!b) return;
           b.rechnr = n;
           z.tage.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
@@ -451,7 +473,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       // — et ce depot a trois maillons (Datei, Beleg, Zuordnung) dont le
       // dernier peut ceder seul : c'est precisement le cas ou l'on reprend, et
       // ou l'on ne doit pas poser un second Beleg.
-      const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
+      const { beleg } = await tankbelegAnlegenMitDoppelFrage(drole, {   // 27.10.2026 (R3.2) : un Tankbeleg déjà envoyé est refusé ; qui en a le droit le libère ici, avec motif
         dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: vD_iso, bis: bD_iso,
         clientRequestId: tankRuf(),
       });
@@ -511,7 +533,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 
   return (
     <Sec ic="➕" t="DOKUMENT HINZUFÜGEN"
-      sub="Leistungsnachweis, Rechnung, Tankbeleg oder Foto zu dieser Baustelle hinzufügen — mit Einsatzzeitraum.">
+      sub={hinzufuegenSatz(modi.map(([v]) => v), tt)}>{/* 023-F4 (train) et REV 13 (ba-06) : la phrase ne promet que ce qui est offert — hinzufuegenSatz */}
       {/* Choix du type */}
       <div className="seg" style={{ marginBottom: 10 }}>
         {modi.map(([v, label]) => (
@@ -558,9 +580,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           title={ziele.length ? ziele.map((z) => z.title).join(", ") : keinZielWort()}>
           🎯 {ziele.length} {ziele.length > 1 ? tt("Baustellen") : tt("Baustelle")}
         </span>
-        {/* n°262 : zéro cible se lit AVANT le clic, avec sa cause. */}
+        {gleicherTagZiele(ziele) > 0 && (<span className="fns" data-anker="postfach.gleicher-tag" style={{ alignSelf: "center", color: "var(--st-warn)" }}>⚠ {GLEICHER_TAG_HINWEIS(gleicherTagZiele(ziele), tt)}</span>)}{/* EXT-26 · Inhaber-Entscheid (a) : plusieurs Kästen le même jour reçoivent le même LN — dit, avec leur nombre · n°262 : zéro cible se lit AVANT le clic, avec sa cause. */}
         {!ziele.length && befund.storniert.length > 0 && (
-          <span className="fns" style={{ alignSelf: "center", color: C.amber }}>
+          <span className="fns" style={{ alignSelf: "center", color: "var(--st-warn)" }}>
             ⚠ {tt("Baustelle im Zeitraum ist storniert — keine Zuordnung möglich")}
           </span>)}
       </div>
@@ -588,7 +610,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                 <option value="">{tt("Rechnungs-Nr. aus Ausgangstabelle wählen…")}</option>
                 {nummern.map((r) => (
                   <option key={r.nr} value={r.nr}>
-                    {`Nr. ${r.nr}`}{r.eingNetto != null ? ` · ${eur(r.eingNetto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
+                    {`Nr. ${r.nr}`}{r.eingNetto != null ? ` · ${eurG(r.eingNetto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
                   </option>
                 ))}
               </JosanWahl>
@@ -600,7 +622,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                 onClick={addRechnung}>{busy ? tt("…") : "🧾 " + tt("Rechnung zuordnen")}</button>
               {!nr && <span className="fns">🚫 {tt("Zuerst eine Rechnungs-Nr. wählen")}</span>}
             </>
-          ) : <span className="fns">{tt("Kein Rechnungsausgang geladen — Registre importieren (Finanzen).")}</span>}
+          ) : <span className="fns">{tt("Kein Rechnungsausgang geladen — Register importieren (Finanzen).")}</span>}
         </div>
       )}
 
@@ -663,7 +685,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 }
 
 export default function BaustellenPostfach(props) {
-  const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props;
+  const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props; const eurG = betragFormat(drole, eur), euroG = betragFormat(drole, euro);   // décision Proprietaire 10.11 (écrans M6) : « ••• » hors profils argent
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const sd = (data && data.stammdaten) || null;
   const rechnreg = props.rechnreg || null;
@@ -671,6 +693,10 @@ export default function BaustellenPostfach(props) {
   // une personne dans chaque écriture ; la personne de la session d'abord, le
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("LN-Management");
+  // H-CSS-POSTFACH (12.11.2026) — la densité téléphone de CET écran : la feuille
+  // est posée une fois dans <head>, et le marqueur `data-schirm-postfach` ne vit
+  // que tant que l'écran est monté (le cadre de Wochenplan et de Mehr ne bouge pas).
+  useEffect(() => { postfachTelefonStil(); return postfachSchirmMarkieren(); }, []);
   // « Ajouter » n'est possible que si le montage fournit les setters d'état
   // (vue autonome + modal Kasten) — sinon le Postfach reste en LECTURE (§3.3).
   // 03.09.2026, R21 (défaut ④) — ET LE DROIT, MAINTENANT QU'IL EXISTE.
@@ -689,6 +715,13 @@ export default function BaustellenPostfach(props) {
   // porte pousse — une seule source, et c'est elle qui redige le motif.
   const wacheFehler = useSchreibWache("dateien", "fotoHinzufuegen");
   const kannSchreiben = typeof updateWeek === "function" && !wacheFehler;
+  // 27.10.2026 · Release 3.1 (coordination) — REGARDER N'EST PAS ESSAYER. Le
+  // refus s'affichait en orange dès l'ouverture, pour qui ne faisait que lire
+  // (smoke 16 profils : six profils « avertis » sans avoir rien tenté). Les
+  // gestes d'écriture ne sont de toute façon pas offerts sans droit ; le mot
+  // du refus ne paraît plus qu'au moment où un geste d'écriture est TENTÉ.
+  const [schreibVersuch, setSchreibVersuch] = useState(false);
+  const nichtSchreiben = () => { if (!kannSchreiben && wacheFehler) setSchreibVersuch(true); return !kannSchreiben; };
 
   const baustellen = useMemo(() => postfachBaustellen(weeks), [weeks]);
   const [suche, setSuche] = useState("");
@@ -698,7 +731,7 @@ export default function BaustellenPostfach(props) {
     return baustellen.filter((b) => [b.title, b.kunde, b.addr, (b.anrs || []).join(" "), b.von ? dateLabel(b.von) : ""]
       .filter(Boolean).join(" ").toLowerCase().includes(q));
   }, [baustellen, suche]);
-  const [sel, setSel] = useState(props.baustelleKey || (baustellen[0] && baustellen[0].key) || "");
+  const [sel, setSel] = useState(() => props.baustelleKey || postfachStartKey(baustellen));   // REV-DATEIEN 8 (parcours 083 F7) : la semaine en cours, pas la plus ancienne
   const [vorschau, setVorschau] = useState(null); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.1592)
   // Recherche active : si la sélection n'est plus dans les résultats, sauter au 1ᵉʳ match.
   useEffect(() => {
@@ -708,8 +741,8 @@ export default function BaustellenPostfach(props) {
   const kasten = useMemo(() => baustelleAusKey(weeks, sel), [weeks, sel]);
   const week = kasten ? weeks[kasten.wi] : null;
 
-  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();
-  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) });
+  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();   // K4-NOTATION-BAU (ROT 6531963988 B2) : kein Riegel — der Server liefert ganz oder die Projektion
+  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });   // PF2 : lecture seule
   const anschlaegeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => sGet(ANSCHLAEGE_KEY, { items: [] }) });
 
   const einsaetze = useMemo(() => (week ? weekEinsaetze(week) : []), [week]);
@@ -750,7 +783,7 @@ export default function BaustellenPostfach(props) {
   };
   // 516 : le volet LN lit aussi les Leistungsnachweise dérivés du plan (507),
   // sous la clé de cache commune `["dokumente"]`.
-  const dokAbgQ = useQuery({ queryKey: ["dokumente"], queryFn: () => import("../../../lib/dokument/ablage.js").then((m) => m.dokumentAblage.liste()) });
+  const dokAbgQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js) — postfachLn ne lit que la tête
   const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState, dokAbgQ.data || null) : null), [week, kasten, lnState, dokAbgQ.data]);
   const kraftstoff = useMemo(() => postfachKraftstoff(fuelreq, kasten, tbZuordnung, sd && +sd.verbrauch), [fuelreq, kasten, tbZuordnung, sd]);
   // Suivi QR : matériel actuellement sorti sur CETTE Baustelle (lien Lager ↔ chantier).
@@ -761,19 +794,19 @@ export default function BaustellenPostfach(props) {
     { inventar: matHook.inventar, bewegungen: matHook.bewegungen, rueckgaben: matHook.rueckgaben }) : []),
   [week, kasten, matHook.inventar, matHook.bewegungen, matHook.rueckgaben]);
   const matVorOrt = useMemo(() => (!kasten ? [] :
-    offeneRueckgaben(matHook.inventar, matHook.bewegungen, weeks)
+    offeneRueckgaben(matHook.inventar, matHook.bewegungen, weeks, undefined, matHook.rueckgaben)   // 11-M2 : les Rückgaben en Prüfung
       .filter((o) => matNormName(o.baustelle) === matNormName(kasten.title))),
-    [matHook.inventar, matHook.bewegungen, weeks, kasten]);
+    [matHook.inventar, matHook.bewegungen, matHook.rueckgaben, weeks, kasten]);
   const stellung = useMemo(() => stellungnahmenFuerBaustelle((notationQ.data && notationQ.data.stellungnahmen) || [], kasten && kasten.title), [notationQ.data, kasten]);
-  const ereignisse = useMemo(() => (week && kasten ? postfachEreignisse(week, kasten.bi, stellung) : []), [week, kasten, stellung]);
+  const ereignisse = useMemo(() => (week && kasten ? postfachEreignisse(week, kasten.bi, stellung, postfachNks(nkQ.data, { titel: kasten.title, drole, person: verlaufAkteur(), schreibRechte: schreibRechteAktuell() })) : []), [week, kasten, stellung, nkQ.data, drole]);   // EXT-04 · PF2
   const team = useMemo(() => (kasten ? postfachTeam(week, kasten.bi, einsaetze) : []), [kasten, week, einsaetze]);
   // 11.09.2026 — la liste passe maintenant dans un `useMemo` (les pièces du
   // dossier, plus bas) : sans mémo propre, elle changeait d'identité à chaque
   // rendu et refaisait le calcul pour rien.
-  const kFotos = useMemo(() => (kasten && (fotos || {})[kasten.key]) || [], [kasten, fotos]);
+  const kFotos = useMemo(() => ((kasten && (fotos || {})[kasten.key]) || []).filter(Boolean), [kasten, fotos]);
   const postfachStuecke = useMemo(
-    () => postfachStueckeBauen({ ln, kraftstoff, fuelreq, fotos: kFotos }),
-    [ln, kraftstoff, kFotos, fuelreq]);
+    () => postfachStueckeBauen({ ln, kraftstoff, fuelreq, fotos: kFotos, betrag: betragFormat(drole, eur) }),
+    [ln, kraftstoff, kFotos, fuelreq, drole]);
   const anschlaege = useMemo(() =>
     alleAnschlaege(anschlaegeQ.data).filter((a) => istGueltig(a)).slice(0, 5),
     [anschlaegeQ.data]);
@@ -835,8 +868,8 @@ export default function BaustellenPostfach(props) {
 
   const dl = async (fileId, name) => {
     if (!fileId) return toast && toast(tt("Keine Datei"), "warn");
-    const f = await getFile(fileId);
-    if (!f) return toast && toast(tt("Datei nicht gefunden (evtl. gelöscht)"), "err");
+    const { datei: f, fehler } = await dateiLaden(getFile, fileId, typeof navigator === "undefined" ? true : navigator.onLine);   // REV-DATEIEN 3 (D8 TRANCHÉ)
+    if (!f) return toast && toast(tt(fehler), "err");
     setVorschau({ ...f, name: f.name || name || "Datei" });
   };
 
@@ -845,7 +878,7 @@ export default function BaustellenPostfach(props) {
   //  Deux blocs plus haut, la ligne LN et la ligne Tankbeleg ont chacune leur
   //  « 📎 öffnen » ; la ligne 🧾, qui porte le MONTANT, n'avait aucun geste. La
   //  facture émise ne vit pas ici (elle vit au Rechnungsausgang / Finanzen) et
-  //  ce Postfach n'a pas de `goto` : la règle (2) de Wilfrid prévoit alors la
+  //  ce Postfach n'a pas de `goto` : la règle (2) de Proprietaire prévoit alors la
   //  BOÎTE DE LECTURE — tout ce que la ligne tronque, en toutes lettres, avec
   //  « Schließen » pour seule issue.
   // ------------------------------------------------------------
@@ -854,7 +887,7 @@ export default function BaustellenPostfach(props) {
       `${tt("Rechnungs-Nr.")}: ${r.nr || "—"}`,
       `${tt("A-Nr.")}: ${r.anr || "—"}`,
       r.kunde ? `${tt("Kunde")}: ${r.kunde}` : null,
-      `${tt("Betrag")}: ${eur(r.brutto != null ? r.brutto : r.betrag)}`,
+      `${tt("Betrag")}: ${eurG(r.brutto != null ? r.brutto : r.betrag)}`,
       `${tt("Status")}: ${manuell ? (r.bezahlt ? tt("bezahlt") : tt("offen")) : (r.status || "—")}`,
       manuell ? tt("manuell erfasst") : null,
       hk && hk.text ? `${tt("Herkunft")}: ${hk.text}` : null,
@@ -886,7 +919,7 @@ export default function BaustellenPostfach(props) {
         `${tt("Haus")}: ${u.name || "—"}`,
         `${tt("Adresse")}: ${u.adresse || "—"}`,
         `${tt("Belegt")}: ${belegungAm(u, heuteIso()).length}/${u.plaetze || "?"}`,
-        u.kostenMonat ? `${tt("Kosten")}: ${euro(u.kostenMonat)}/${tt("Monat")}` : null,
+        u.kostenMonat ? `${tt("Kosten")}: ${euroG(u.kostenMonat)}/${tt("Monat")}` : null,
         u.baustelle ? `${tt("Baustelle")}: ${u.baustelle}` : null,
       ].filter(Boolean).join("\n"),
       details: tt("Mieter, Verlauf und Vertrag stehen im Bereich „Unterkunft“ — dort wird die Unterkunft auch geändert."),
@@ -897,17 +930,17 @@ export default function BaustellenPostfach(props) {
   // ---- Suppression (Wortlaut 19.07 : « ce qu'on ajoute, on doit pouvoir le
   // löschen — partout où on upload »). Réutilise les suppressions backend. ----
   const qc = useQueryClient();
-  const canLn = DARF_LN.includes(drole);
-  const canRech = DARF_RECH.includes(drole);
-  const canTank = DARF_TANK.includes(drole);
-  const canFoto = DARF_FOTO.includes(drole);
+  const canLn = rechtOderStandard("sonder.postfach_ln", drole, DARF_LN);
+  const canRech = rechtOderStandard("sonder.postfach_rechnung", drole, DARF_RECH);
+  const canTank = rechtOderStandard("sonder.postfach_tankbeleg", drole, DARF_TANK);
+  const canFoto = rechtOderStandard("sonder.postfach_foto", drole, DARF_FOTO);
   // 04.09.2026, ronde 7 — la corbeille des photos de CE Kasten.
-  const [fotoKorb, setFotoKorb] = useState([]);
+  const [fotoKorbRoh, setFotoKorb] = useState([]); const fotoKorb = fotoKorbVon(fotoKorbRoh, kasten && kasten.key);   // MOD-DATEIEN 5 : une lecture lente du Kasten PRÉCÉDENT ne remplit pas la corbeille de celui-ci
 
   // n°250 — « ce qu'on ajoute, on doit pouvoir le löschen — partout où on
   // upload » (Wortlaut 19.07, la même clause que les trois autres pièces).
   const delFoto = async (f) => {
-    if (!kannSchreiben || !kasten || !f) return;
+    if (nichtSchreiben() || !kasten || !f) return;
     // 04.09.2026, ronde 7 — LA PHOTO EST UNE PREUVE : elle va au Papierkorb, et
     // la question le DIT au lieu de laisser croire à une destruction. Le motif
     // est obligatoire — c'est lui qu'on relira dans six mois, quand le litige
@@ -951,14 +984,14 @@ export default function BaustellenPostfach(props) {
   // ------------------------------------------------------------
   const ladeFotoKorb = async () => {
     if (!kasten) { setFotoKorb([]); return; }
-    try { setFotoKorb(await dateienRepository.fotoPapierkorb(kasten.key)); }
-    catch { setFotoKorb([]); }
+    const k = kasten.key; try { const neu = await dateienRepository.fotoPapierkorb(k); setFotoKorb((alt) => fotoKorbMischen(alt, k, neu)); }   // REV-DATEIEN 1
+    catch { setFotoKorb((alt) => fotoKorbMischen(alt, k, [])); }
   };
   const kastenKey = kasten && kasten.key;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { ladeFotoKorb(); }, [kastenKey]);
   const restoreFoto = async (f) => {
-    if (!kannSchreiben || !kasten || !f) return;
+    if (nichtSchreiben() || !kasten || !f) return;
     const a = await frage({ titel: tt("Foto wieder ins Dossier holen — Grund ist Pflicht"), text: f.name || "",
       details: tt("Das Foto steht wieder im Kasten dieser Baustelle. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und die Einsatzleitung wird benachrichtigt."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
@@ -993,7 +1026,7 @@ export default function BaustellenPostfach(props) {
     () => baustellen.filter((b) => b.key !== (kasten && kasten.key)),
     [baustellen, kasten]);
   const moveFoto = async (f, zielKey) => {
-    if (!kannSchreiben || !kasten || !f) return;
+    if (nichtSchreiben() || !kasten || !f) return;
     const ziel = baustellen.find((b) => b.key === zielKey) || null;
     if (!ziel) { toast && toast(tt("Bitte Ziel-Baustelle wählen"), "warn"); return; }
     const a = await frage({
@@ -1016,13 +1049,13 @@ export default function BaustellenPostfach(props) {
   // 04.09.2026, ronde des audits · A2-11 — LA BOÎTE SE RÉDUISAIT À SON TITRE.
   // Une question réduite à son titre, dans le MÊME fichier où `delFoto` montre
   // le modèle complet : ni le décompte des pièces, ni le motif, ni ce qu'il
-  // advient des fichiers. Règle de Wilfrid du 04.09 : la question dit CE QU'ON
+  // advient des fichiers. Règle de Proprietaire du 04.09 : la question dit CE QU'ON
   // PERD. Ici `lnManagementRepository.dateiLoeschen` met au PAPIERKORB (audit
   // §0.3) — la boîte ne promet donc PAS un irréversible qu'elle n'a pas ; elle
   // nomme en revanche ce qui, lui, ne revient pas tout seul : les haken LN de
   // chaque jour, à reposer à la main.
   const delLn = async () => {
-    if (!kannSchreiben || !kasten) return;
+    if (nichtSchreiben() || !kasten) return;
     const cur = await sGet("state:ln", {});
     const prefix = `${kasten.weekTag}|${kasten.bi}|`;
     const zuLoeschen = Object.keys(cur).filter((k) => k.indexOf(prefix) === 0 && cur[k] && cur[k].fileId);
@@ -1039,7 +1072,7 @@ export default function BaustellenPostfach(props) {
       for (const k of zuLoeschen) {
         await lnManagementRepository.dateiLoeschen({ key: k, rec: cur[k], akteur, baustelle: kasten.title, art: "ln", grund: (a.text || "").trim() });
       }
-      updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.days.forEach((D) => { if (D) D.ln = ""; }); });
+      planSchreiben(updateWeek, kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.days.forEach((D) => { if (D) D.ln = ""; }); });   // P016-F5
       if (setLnState) setLnState(await sGet("state:ln", {}));
       toast && toast(tt("Leistungsnachweis entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
@@ -1052,7 +1085,7 @@ export default function BaustellenPostfach(props) {
   // « Bist du sicher ? » ET la phrase qui dit que c'est irréversible — avec le
   // montant NOMMÉ, parce que c'est lui que la Statistik cessera de compter.
   const delRechnung = async () => {
-    if (!kannSchreiben || !kasten) return;
+    if (nichtSchreiben() || !kasten) return;
     const summe = rechnungen.reduce((s, r) => s + (Number(r.brutto != null ? r.brutto : r.betrag) || 0), 0);
     const nrn = rechnungen.map((r) => r.nr).filter(Boolean).join(", ") || clean(kasten.rechnr) || "—";
     // 16.10.2026 · BUGS-947 S100-8 — LA BOITE NE COMPTAIT QUE LE REGISTRE.
@@ -1068,8 +1101,8 @@ export default function BaustellenPostfach(props) {
     // 17.09. Avec `eingabe`, la boîte répond `{ ok, text }`.
     const a = await frage({
       titel: tt("Rechnungs-Zuordnung dieser Baustelle wirklich entfernen?"),
-      text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eur(summe) : ""}`
-        + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eur(manuellSumme)} (${tt("unverändert")})` : ""),
+      text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eurG(summe) : ""}`
+        + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eurG(manuellSumme)} (${tt("unverändert")})` : ""),
       gefahr: true,
       details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit den RE-Haken aller Einsatztage. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
       okLabel: tt("Ja, Zuordnung entfernen"),
@@ -1078,7 +1111,7 @@ export default function BaustellenPostfach(props) {
     if (!a || !a.ok) return;
     try {
       await rechnungRepository.aufheben({ key: `${kasten.weekTag}|${kasten.bi}`, akteur, baustelle: kasten.title, grund: String(a.text || "").trim() });
-      updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
+      planSchreiben(updateWeek, kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
       toast && toast(tt("Rechnungs-Zuordnung entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
   };
@@ -1118,12 +1151,12 @@ export default function BaustellenPostfach(props) {
   //  et se restaure avec un motif (n°430). La boîte le dit désormais.
   // ------------------------------------------------------------
   const delTankbeleg = async (b) => {
-    if (!kannSchreiben || !b) return;
+    if (nichtSchreiben() || !b) return;
     const belegVor = ((fuelreq && fuelreq.belege) || []).find((x) => x.id === b.belegId);
     const direkt = !!(belegVor && belegVor.direkt);
     const antwortBeleg = await frage({
       titel: tt("Diesen Tankbeleg wirklich entfernen?"),
-      text: `${b.maName || "—"} · ${eur(b.belegBetrag)}${kasten && kasten.title ? " · " + kasten.title : ""}`,
+      text: `${b.maName || "—"} · ${eurG(b.belegBetrag)}${kasten && kasten.title ? " · " + kasten.title : ""}`,
       gefahr: true,
       details: direkt
         ? tt("Dieser Beleg wurde hier erfasst: er wandert mit seiner Datei in den Papierkorb der Tankbelege und lässt sich dort mit Grund wiederherstellen. Der Betrag zählt ab sofort nicht mehr auf die Kraftstoffkosten dieser Baustelle.")
@@ -1164,10 +1197,11 @@ export default function BaustellenPostfach(props) {
     }
   };
 
-  // 22.10.2026 · SIM5 X05 — le refus A DEMEURE, et AVANT le clic. Il ne depend
-  // PAS de `updateWeek` : un mode de lecture n'est pas un refus de droit, et
-  // dire « pas le droit » a qui n'a demande qu'a regarder serait un mensonge.
-  const refusZeile = wacheFehler
+  // 22.10.2026 · SIM5 X05 — le refus ne depend PAS de `updateWeek` : un mode de
+  // lecture n'est pas un refus de droit. 27.10.2026 (Release 3.1) : il ne
+  // s'affiche plus « a demeure, avant le clic », seulement apres un geste
+  // d'ecriture tente (`nichtSchreiben`, plus haut).
+  const refusZeile = wacheFehler && schreibVersuch
     ? <p className="hint orange" role="status" data-testid="dateien-postfach-schreibwache-refus">🔒 {wacheFehler}</p>
     : null;
 
@@ -1181,33 +1215,38 @@ export default function BaustellenPostfach(props) {
     : "";
 
   const body = (
-    <div className="ln-mgmt" data-anker="postfach">
+    <div className="ln-mgmt rf-dispo-postfach" data-anker="postfach">
       {refusZeile}
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&
         <div className="plan-toolbar feld-reihe no-print">
           <label className="lbl">
-            🔎 {tt("Suche")}
-            <input className="inp search" value={suche} onChange={(e) => setSuche(e.target.value)}
-              placeholder={tt("Baustelle, Kunde, A-Nr …")} />
+            {tt("Suche")}
+            <FilterSuche label={tt("Suche")} wert={suche} setzen={setSuche}
+              platzhalter={tt("Baustelle, Kunde, A-Nr …")} />
           </label>
           <label className="lbl grow">
             🗂 {tt("Baustelle")}
             <JosanWahl className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
-              {gefiltert.map((b) => (
+              {postfachGeordnet(gefiltert).map((b) => (
                 <option key={b.key} value={b.key}>
-                  {b.title}{b.von ? ` · ${dateLabel(b.von)}` : ""}{b.kunde ? ` · ${b.kunde}` : ""}
+                  {b.title}{b.kw ? ` · KW ${b.kw.kw}` : ""}{b.von ? ` · ${dateLabel(b.von)}` : ""}{b.kunde ? ` · ${b.kunde}` : ""}
                 </option>))}
               {!gefiltert.length && <option value="">{tt("Keine Treffer")}</option>}
             </JosanWahl>
           </label>
-          {suche && <span className="fns">{gefiltert.length}/{baustellen.length}</span>}
+          {suche && <span className="fns">{gefiltert.length}/{baustellen.length}</span>} {(() => { const nb = postfachNachbarn(baustellen, sel); if (!nb.hier) return null; return ( <span className="wm-navi" role="group" aria-label={tt("Kalenderwoche dieser Baustelle")} data-ordnung="postfach-kw" style={{ marginLeft: 0, flexBasis: "100%", flexWrap: "wrap" }}> <button type="button" className="wm-navi-knopf" disabled={!nb.vorige} aria-label={tt("Vorige Woche dieser Baustelle")} title={nb.vorige ? nb.vorige.kwText : tt("Keine frühere Woche dieser Baustelle")} onClick={() => nb.vorige && setSel(nb.vorige.key)}>◀</button> <span className="wm-kw">{nb.hier.kw ? `KW ${nb.hier.kw.kw}` : "—"}</span> <button type="button" className="wm-navi-knopf" disabled={!nb.naechste} aria-label={tt("Nächste Woche dieser Baustelle")} title={nb.naechste ? nb.naechste.kwText : tt("Keine spätere Woche dieser Baustelle")} onClick={() => nb.naechste && setSel(nb.naechste.key)}>▶</button> <button type="button" className="wm-navi-knopf" disabled={!nb.dieseKw || nb.dieseKw.key === sel} title={nb.dieseKw ? tt("Zur laufenden Woche dieser Baustelle") : tt("Diese Baustelle hat in der laufenden Woche keinen Kasten")} onClick={() => nb.dieseKw && setSel(nb.dieseKw.key)}>{tt("Diese KW")}</button> <span className="wm-range">{(nb.hier.kwText.split(" · ")[1] || "")}{` · ${nb.anzahl} ${nb.anzahl === 1 ? tt("Woche") : tt("Wochen")} ${tt("dieser Baustelle")}`}</span> </span>); })()}
           {embedded && onClose && <button className="btn-ghost" style={{ marginLeft: "auto" }} onClick={onClose}>✕ {tt("Schließen")}</button>}
         </div>}
 
       {!kasten ? <div className="empty">{tt("Baustelle nicht gefunden.")}</div> : <>
         {/* ---------- Kopf ---------- */}
-        <div className="ln-card" style={{ borderColor: C.prim }}>
+        {/* La bordure d'accent doit se VOIR : le critere du lot est 3:1 pour un
+    element non textuel. L'or de la marque (--akzent) ne rend que 2,15:1
+    sur la carte blanche — defaut deja present en theme clair, mesure par
+    le banc. --akzent-tx est le MEME or a une force lisible, defini dans
+    les deux themes ; la teinte ne change pas, seule sa force. */}
+        <div className="ln-card" style={{ borderColor: "var(--akzent-tx)" }}>
           <div className="ln-card-h">
             <b className="ln-card-t" style={{ fontSize: "var(--fs-xl)" }}>🛠 {kasten.title}</b>
             {ln && <span className={"wchip " + (ln.komplett ? "green" : "amber")}>{ln.komplett ? "✓ " + tt("LN & RE komplett") : tt("offen")}</span>}
@@ -1217,7 +1256,7 @@ export default function BaustellenPostfach(props) {
           <div className="ln-card-g">
             {[kasten.kunde, kasten.addr, (kasten.anrs || []).join(", "), zeitraum].filter(Boolean).join(" · ")}
           </div>
-          {/* 11.09.2026 · ORDRE DE WILFRID — « le Baustellen-Postfach doit
+          {/* 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Baustellen-Postfach doit
               pouvoir être téléchargeable ». TOUT le dossier part en une seule
               archive : les Leistungsnachweise, les Tankbelege (chacun pouvant
               porter plusieurs pièces) et les photos du chantier, plus un
@@ -1278,8 +1317,8 @@ export default function BaustellenPostfach(props) {
                 const ma = maByName(sd, m.name);
                 return (
                   <span key={m.name} className="team-pill" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                    👷 {m.name}{m.funktion ? <em className="fns" style={{ fontStyle: "normal" }}> · {m.funktion}</em> : null}
-                    <ContactActions name={m.name} tel={(ma && ma.tel) || ""} mail={(ma && ma.email) || ""} size="sm" showLabel={false} />
+                    <span className="bp-name">👷 {m.name}{m.funktion ? <em className="fns" style={{ fontStyle: "normal" }}> · {m.funktion}</em> : null}</span>
+                    <span className="kontakt-akt"><ContactActions name={m.name} tel={(ma && ma.tel) || ""} mail={(ma && ma.email) || ""} size="sm" showLabel={false} /></span>
                   </span>);
               })}
             </div>}
@@ -1305,14 +1344,14 @@ export default function BaustellenPostfach(props) {
                     <td className="b" data-l={tt("Tag")}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</td>
                     <td className="mono" data-l={tt("A-Nr.")}>{t.anr || "—"}</td>
                     <td className="fns" data-l={tt("Status")}>{t.status || "—"}</td>
-                    <td className="r" data-l="LN"><span style={{ color: t.ln ? C.green : C.red, fontWeight: 800 }}>{t.ln ? "✓" : "—"}</span></td>
-                    <td className="r" data-l="RE"><span style={{ color: t.re ? C.green : C.amber, fontWeight: 800 }}>{t.re ? "✓" : "—"}</span></td>
+                    <td className="r" data-l="LN"><span style={{ color: t.ln ? "var(--st-ok)" : "var(--st-gefahr)", fontWeight: 800 }}>{t.ln ? "✓" : "—"}</span></td>
+                    <td className="r" data-l="RE"><span style={{ color: t.re ? "var(--st-ok)" : "var(--st-warn)", fontWeight: 800 }}>{t.re ? "✓" : "—"}</span></td>
                     <td data-l={tt("Datei")}>{t.lnDatei ? <button className="linkbtn" onClick={() => dl(t.lnDatei, t.lnName || "Leistungsnachweis")}>📎 {tt("öffnen")}</button> : <span className="fns">—</span>}</td>
                     <td className="fns" data-l={tt("Zugeordnet von")}>{t.lnHerkunft || "—"}</td>
                   </tr>))}</tbody></table></div>
             : <div className="empty">{tt("Keine Einsatztage.")}</div>}
           {canLn && kannSchreiben && ln && ln.tage.some((t) => t.ln || t.lnDatei) &&
-            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
+            <div style={{ marginTop: 6 }}><button className="linkbtn" data-anker="lnb-datei-loeschen" style={{ color: "var(--st-gefahr)" }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
 
           {/* ============================================================
               30.09.2026 · Wortlaut 266 — LE MÊME DOSSIER, VU D'ICI.
@@ -1331,7 +1370,7 @@ export default function BaustellenPostfach(props) {
               est dedans. Celle-ci nomme le volet de CE chantier. */}
           <h4 className="ln-h4" data-anker="bau-postfach-ln">{tt("LEISTUNGSNACHWEIS-POSTFACH")}</h4>
           <LnPostfach
-            data={data}
+            data={data} stammdaten={data && data.stammdaten}
             /* `lnState` arrive en prop de cet écran avec `{}` pour défaut ;
                `null` rétablit la différence entre « pas lu » et « lu, vide ». */
             lnState={props.lnState != null ? props.lnState : null}
@@ -1354,7 +1393,7 @@ export default function BaustellenPostfach(props) {
                   <span className="b w150">🧾 {r.nr || "—"}</span>
                   <span className="fns">{r.anr || ""}{r.kunde ? ` · ${r.kunde}` : ""}</span>
                   <span className="grow" />
-                  <span className="mono">{eur(r.brutto != null ? r.brutto : r.betrag)}</span>
+                  <span className="mono">{eurG(r.brutto != null ? r.brutto : r.betrag)}</span>
                   {r.status && <span className="wchip blue">{r.status}</span>}
                   {hk.text && <span className="fns">· {hk.text}</span>}
                   {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
@@ -1373,30 +1412,30 @@ export default function BaustellenPostfach(props) {
               <span className="wchip amber">{tt("manuell erfasst")}</span>
               <span className="fns">{r.anr || ""}{r.von ? ` · ${r.von}${r.bis && r.bis !== r.von ? `–${r.bis}` : ""}` : ""}</span>
               <span className="grow" />
-              <span className="mono">{eur(r.betrag)}</span>
+              <span className="mono">{eurG(r.betrag)}</span>
               <span className="wchip blue">{r.bezahlt ? tt("bezahlt") : tt("offen")}</span>
               {hk.text && <span className="fns">· {hk.text}</span>}
               {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
             </div>);})}
-          {canRech && kannSchreiben && (kasten.rechnr || rechnungen.length) &&
-            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
+          {canRech && kannSchreiben && !!(kasten.rechnr || rechnungen.length) &&
+            <div style={{ marginTop: 6 }}><button className="linkbtn" data-anker="lnb-rechnung-manuel-zeitraum-anr" style={{ color: "var(--st-gefahr)" }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
         </Sec>
 
         {/* ---------- Kraftstoff & Tankbelege ---------- */}
         <Sec ic="⛽" t="KRAFTSTOFF & TANKBELEGE"
-          chip={<span className="wchip blue">{eur(kraftstoff.betrag)}</span>}
+          chip={<span className="wchip blue">{eurG(kraftstoff.betrag)}</span>}
           sub="Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.">
           <div className="kpis">
-            <div className="kpi"><div className="ka" style={{ background: C.prim }} /><div className="kpi-row"><div className="kv">{Math.round(kraftstoff.km)} km</div></div><div className="kl">{tt("Strecke")}</div></div>
-            {kraftstoff.hatLiter && <div className="kpi"><div className="ka" style={{ background: C.blue }} /><div className="kpi-row"><div className="kv">{(Math.round(kraftstoff.liter * 10) / 10)} L</div></div><div className="kl">{tt("Verbrauch")}</div></div>}
-            <div className="kpi"><div className="ka" style={{ background: C.amber }} /><div className="kpi-row"><div className="kv">{eur(kraftstoff.betrag)}</div></div><div className="kl">{tt("Kosten")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.slate }} /><div className="kpi-row"><div className="kv">{kraftstoff.belege.length}</div></div><div className="kl">{tt("Tankbelege")}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: "var(--akzent)" }} /><div className="kpi-row"><div className="kv">{Math.round(kraftstoff.km)} km</div></div><div className="kl">{tt("Strecke")}</div></div>
+            {kraftstoff.hatLiter && <div className="kpi"><div className="ka" style={{ background: "var(--st-info)" }} /><div className="kpi-row"><div className="kv">{(Math.round(kraftstoff.liter * 10) / 10).toLocaleString(activeLocale())} L</div></div><div className="kl">{tt("Verbrauch")}</div></div>}
+            <div className="kpi"><div className="ka" style={{ background: "var(--st-warn)" }} /><div className="kpi-row"><div className="kv">{eurG(kraftstoff.betrag)}</div></div><div className="kl">{tt("Kosten")}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: "var(--st-neutral)" }} /><div className="kpi-row"><div className="kv">{kraftstoff.belege.length}</div></div><div className="kl">{tt("Tankbelege")}</div></div> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-ausgabe" style={{ marginTop: "var(--sp-3)", justifyContent: "space-between" }}> <h5>{tt("Ausgabe")} ({kraftstoff.anfragenAnzahl || 0})</h5> <span className="lnp-zahl"><b>{eurG(kraftstoff.betrag)}</b>{tt("genehmigte Kraftstoff-Anfragen dieser Baustelle")}</span> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-rueckgabe" style={{ margin: "var(--sp-3) 0 var(--sp-2)", justifyContent: "space-between" }}> <h5>{tt("Rückgabe")} ({kraftstoff.belege.length})</h5> <span className="lnp-zahl">{tt("zugeordnete Tankbelege")}</span>
           </div>
           {kraftstoff.belege.length
             ? kraftstoff.belege.map((b) => (
                 <div key={b.belegId} className="drow">
                   <span className="b w150">⛽ {b.maName || "—"}</span>
-                  <span className="mono">{eur(b.belegBetrag)}</span>
+                  <span className="mono">{eurG(b.belegBetrag)}</span>
                   <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : (b.fahrt || "")}
                     {b.herkunft ? " · " + b.herkunft : ""}</span>
                   {/* 05.09.2026 — S51 : TOUTES les pièces du Beleg, pas
@@ -1411,7 +1450,7 @@ export default function BaustellenPostfach(props) {
                         onClick={() => dl(fid, tt("Tankbeleg"))}>
                         📎 {alle.length > 1 ? `${i + 1}/${alle.length}` : tt("öffnen")}
                       </button>))}
-                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: C.red }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
+                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: "var(--st-gefahr)" }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))
             : <div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div>}
         </Sec>
@@ -1441,7 +1480,7 @@ export default function BaustellenPostfach(props) {
               <thead><tr><th>{tt("Material")}</th><th>{tt("Code")}</th><th className="r">{tt("Menge")}</th><th>{tt("seit")}</th></tr></thead>
               <tbody>{matVorOrt.map((o, i) => (
                 <tr key={i}><td className="b" data-l={tt("Material")}>{o.ueberfaellig ? "⏰ " : ""}{o.name}</td>
-                  <td className="mono fns" data-l={tt("Code")}>{o.code}</td><td className="r tnum" data-l={tt("Menge")}>{o.menge}</td>
+                  <td className="mono fns" data-l={tt("Code")}>{o.code}</td><td className="r tnum" data-l={tt("Menge")}>{o.menge}{o.inPruefung > 0 ? ` · ${o.inPruefung} ${tt("in Prüfung")}` : ""}</td>
                   <td className="fns" data-l={tt("seit")}>{o.seit ? dateLabel(new Date(o.seit)) : "—"}</td></tr>))}</tbody>
             </table></div>
           </Sec>
@@ -1454,7 +1493,7 @@ export default function BaustellenPostfach(props) {
             ? <div className="kf-lt-akt pf-fotos">
                 {kFotos.map((f) => (
                   <div key={f.id} data-anker={"bau-postfach.foto." + f.id}>
-                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
+                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} onFehler={(m) => toast && toast(tt(m), "err")} />
                     {f.von && <div className="fns pf-foto-n">👤 {f.von}</div>}
                     {/* 05.09.2026 · S56 — la pièce mal classée change de boîte
                         aux lettres SANS changer d'histoire (voir `moveFoto`).
@@ -1504,7 +1543,7 @@ export default function BaustellenPostfach(props) {
                 {fotoKorb.map((f) => (
                   <div key={f.id}
                     data-fotokorb={f.id}>
-                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
+                    <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} onFehler={(m) => toast && toast(tt(m), "err")} />
                     <div className="fns pf-foto-n">
                       🗑 {f.geloeschtVon || "—"}{f.geloeschtGrund ? " · " + f.geloeschtGrund : ""}</div>
                     {canFoto && kannSchreiben &&
@@ -1524,7 +1563,7 @@ export default function BaustellenPostfach(props) {
           {ereignisse.length
             ? <div className="ln-verlauf">{ereignisse.map((e, i) => (
                 <div key={i} className="ln-vrow">
-                  <span className="wchip" style={{ background: C.lineSoft, color: EREIGNIS_C[e.art] || C.slate }}>{e.art === "ok" ? "✓" : e.art === "warn" ? "⚠" : "•"}</span>
+                  <span className="wchip" style={{ background: "var(--st-neutral-fl)", color: EREIGNIS_V[e.art] || "var(--st-neutral)" }}>{e.art === "ok" ? "✓" : e.art === "warn" ? "⚠" : "•"}</span>
                   <div className="grow"><b>{e.text}</b></div>
                   <span className="fns">{e.dd ? dateLabel(e.dd) : ""}</span>
                 </div>))}</div>
@@ -1569,7 +1608,7 @@ export default function BaustellenPostfach(props) {
 
         {/* ---------- Wortlaut 36 : l'osmose des nouveaux modules ---------- */}
         {kKlaerungen.length > 0 &&
-          <Sec ic="❓" t="KLÄRUNGEN (LN ↔ EINSATZLEITUNG)" chip={<span className="wchip slate">{kKlaerungen.length}</span>}
+          <Sec ic="❓" t="Klärungen (LN ↔ Einsatzleitung)" chip={<span className="wchip slate">{kKlaerungen.length}</span>}
             sub="Fragen des LN-Managements zu dieser Baustelle — Antwort und Entscheidung bleiben hier.">
             {kKlaerungen.map((k) => (
               <div key={k.id} className="drow" style={{ flexDirection: "column", alignItems: "stretch", gap: 2 }}>
@@ -1587,7 +1626,7 @@ export default function BaustellenPostfach(props) {
                 {...klickbar(() => ukOeffnen(u))}>
                 <span className="b w150">🏠 {u.name}</span>
                 <span className="grow fns">{u.adresse || "—"} · {belegungAm(u, heuteIso()).length}/{u.plaetze || "?"} {tt("belegt")}</span>
-                <span className="fns">{u.kostenMonat ? euro(u.kostenMonat) + "/" + tt("Monat") : ""}</span>
+                <span className="fns">{u.kostenMonat ? euroG(u.kostenMonat) + "/" + tt("Monat") : ""}</span>
               </div>))}
           </Sec>}
         {kFahrten.length > 0 &&
@@ -1600,6 +1639,8 @@ export default function BaustellenPostfach(props) {
                 <span className="fns">{f.abfahrtZeit || ""}{f.abfahrtOrt ? " · " + f.abfahrtOrt : ""}</span>
               </div>))}
           </Sec>}
+        {/* QCM C10 · Inhaber 30.10.2026 : « QM et EL voient les blocages de paie d'un chantier — une liste sans montants » */}
+        <LohnSperrenBaustelle week={week} bi={kasten.bi} sd={data && data.stammdaten} drole={drole} />
       </>}
     </div>);
 
@@ -1607,14 +1648,83 @@ export default function BaustellenPostfach(props) {
   if (embedded) {
     return (
       <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose && onClose(); }}>
-        <div className="modal gross">
-          <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🗂</span>
+        <div className="modal gross" {...dialogA11y(tt("Baustellen-Postfach"))}>
+          <div className="modal-h"><span className="antrag-ic" style={{ background: "var(--akzent)", color: "var(--akzent-tinte)" }}>🗂</span>
             <b>{tt("Baustellen-Postfach")}</b>
-            <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
+            <button className="m-x" aria-label={tt("Schließen")} onClick={onClose}>{tt("×")}</button></div>
           {body}
         </div>
         {preview}
       </div>);
   }
   return <>{body}{preview}</>;
+}
+
+// ============================================================
+//  27.10.2026 — ORDRE DU INHABER (R3.2) : le Postfach ne pose pas deux fois
+//  le même Tankbeleg. La porte du magasin refuse (`code: "DOPPELBELEG"`) et
+//  dit quand et par qui il a déjà été envoyé. Qui tient le droit
+//  `kraftstoff.doppelbeleg_freigeben` peut, ICI, libérer un vrai second Beleg
+//  — motif obligatoire, gardé avec la libération. Les autres lisent le refus ;
+//  le Kraftstoff-Manager a reçu la cloche et décide au Leitstand.
+// ============================================================
+async function tankbelegAnlegenMitDoppelFrage(drole, args) {
+  try { return await kraftstoffRepository.tankbelegDirektAnlegen(args); }
+  catch (e) {
+    if (!e || e.code !== "DOPPELBELEG" || !darfDoppelbelegFreigeben(drole, schreibRechteAktuell())) throw e;
+    const a = await frage({ titel: tt("Doppelter Tankbeleg"), text: e.message,
+      eingabe: { label: tt("Grund für den zweiten Beleg (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Zweiten Beleg freigeben") });
+    if (!a || !a.ok) throw e;
+    return kraftstoffRepository.tankbelegDirektAnlegen({ ...args,
+      doppelFreigabe: { grund: (a.text || "").trim() }, rolle: drole, schreibRechte: schreibRechteAktuell() });
+  }
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 2 (12.11.2026, plan …qlvq, OK M2) — UN CHANTIER
+//  SANS JOUR AU PLAN DANS LA PÉRIODE. Appelé par `addLn` (AktionenPanel)
+//  quand aucune cible n'existe et que lib/lnPapier.js le permet (AN,
+//  lnb/master/chefin). Le Papier-LN porte le Kasten ouvert quand c'est son
+//  chantier (il se lit alors dans le LEISTUNGSNACHWEIS-POSTFACH de ce
+//  chantier), sinon le nom choisi (il se lit au LnPostfach et au Datencenter,
+//  à confirmer). Aucune case du plan n'est cochée : le plan n'a pas de jour.
+// ============================================================
+async function postfachLnOhnePlantag({ file, kasten, zielName, von, bis, akteur, toast, setBusy, onDone }) {
+  const name = clean(zielName);
+  const baustelle = kasten && kasten.key && clean(kasten.title) === name ? kasten.key : name;
+  setBusy(true);
+  try {
+    const r = await lnPapierOhnePlantagAblegen({ file, baustelle, von, bis, akteur: akteur || null });
+    if (r && r.refus) { toast && toast(tt(r.refus.text || "Nicht gespeichert."), "err"); return null; }
+    toast && toast(tt(r && r.wiederholung ? LN_PAPIER_SCHON_ERFASST : LN_PAPIER_OHNE_PLANTAG));
+    onDone && onDone();
+    return r;
+  } catch (e) {
+    toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
+    return null;
+  } finally { setBusy(false); }
+}
+
+// ============================================================
+//  HOTFIX LN-PAPIER · PHASE 3 (13.11.2026, propriétaire) — PLUSIEURS LN
+//  PAPIER SUR LA MÊME BAUSTELLE. Appelé par `addLn` (AktionenPanel) sous AN,
+//  pour lnb/master/chefin. Le Leistungszeitraum (von → bis) du panneau est
+//  celui de CE dépôt ; aucun Nachweis existant n'est remplacé, la question
+//  « ersetzen » ne se pose pas (lib/lnPapierMehrfach.js).
+// ============================================================
+async function postfachLnMehrfach({ file, vorhanden, ziele, von, bis, akteur, drole, setLnState, updateWeek, toast, setBusy, onDone }) {
+  setBusy(true);
+  try {
+    const r = await lnPapierMehrfachAblegen({ ziele, file, vorhanden, von, bis, akteur: akteur || "", drole,
+      repo: lnManagementRepository, lnLesen: () => sGet("state:ln", {}) });   // le fichier : magasin par contenu, réservé au LN (lib/lnPapierMehrfach.js)
+    for (const g of r.geschrieben) lnPlanMarkeSetzen(updateWeek, g.z);   // 016-F5 : la marque suit la porte du plan
+    if (setLnState) setLnState(await sGet("state:ln", {}));
+    toast && toast(lnPapierMehrfachText(r, tt));
+    onDone && onDone();
+    return r;
+  } catch (e) {
+    toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${tt(e.message)}` : ""), "err");
+    return null;
+  } finally { setBusy(false); }
 }

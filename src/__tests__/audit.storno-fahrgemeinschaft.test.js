@@ -57,11 +57,11 @@ describe("S-077 · l'effet d'une annulation sur un covoiturage", () => {
   });
 
   it("④ une FG déjà close ou refusée ne se re-juge pas", () => {
-    for (const st of ["Beendet", "Abgelehnt", "Problem", "Vorschlag"])
+    for (const st of ["Beendet", "Abgelehnt", "Vorschlag"]) // 27.10.2026 · audit FG n°9 : « Problem » sort de la liste — tout le monde annulé, elle se dissout
       expect(fgStornoWirkung(mkFg({ status: st }), { eintraege: ALLE_WEG }).wirkung, st).toBe("unberuehrt");
     // celle qui attend une modification dirige encore des gens : elle compte.
     expect(fgStornoWirkung(mkFg({ status: "Änderung erforderlich" }),
-      { eintraege: ALLE_WEG }).wirkung).toBe("aufloesen");
+      { eintraege: ALLE_WEG }).wirkung).toBe("aufloesen"); expect(fgStornoWirkung(mkFg({ status: "Problem" }), { eintraege: ALLE_WEG }).wirkung).toBe("aufloesen"); expect(fgStornoWirkung(mkFg({ status: "Problem" }), { eintraege: HALB }).wirkung, "déjà à reprendre : pas rejugée").toBe("unberuehrt");
   });
 
   it("⑤ la lecture du plan est CELLE de fgAktualitaet — jamais une deuxième", () => {

@@ -1,0 +1,24 @@
+{
+  "familie": "tor-dossierRepository-anlegen",
+  "schirm": "lage",
+  "braucht": [
+    "fakt"
+  ],
+  "toren": [
+    "dossierRepository.anlegen"
+  ],
+  "schritte": [
+    {
+      "geh": "lage"
+    },
+    {
+      "klick": "[data-anker=\"josan-satz\"][data-entscheidung=\"${eingabe.fakt.id}\"] [data-anker=\"josan-warum\"]",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"josan-satz\"][data-entscheidung=\"${eingabe.fakt.id}\"] [data-anker=\"josan-dossier\"]",
+      "nav": true
+    }
+  ],
+  "anmerkung": "[RELU 07.11.2026 sur 39f14f7cc : les numéros de ligne cités plus bas datent du 15.10 et ont glissé ; lignes COURANTES : JosanBand.jsx : josan-satz l.59, josan-warum l.71, josan-dossier l.95 ; App.jsx : smartDossiers.anlegen( l.4902 ; beifahrer.js satzVon l.111. Remesuré au juge sur 39f14f7cc (essai-pose : +4 jouables, 0 fautif)] src/lib/smart/beifahrer.js:68-72 (satzVon) : s.id=txt(a.id), s.regel=txt(a.regel) -- identiques à eingabe.fakt.id/.regel (ex. \"beleg_fehlt:VT2609-B04\"), PAS un remplacement en prose (contrairement à wiederOeffnen/aufschieben/entscheiden/loesungBestaetigen/weitergeben/ketteVermerken, cf _registre.txt). JosanBand.jsx:59-60 <li data-anker=\"josan-satz\" data-regel={s.regel} data-entscheidung={s.id}> rend la carte sur l'écran lage (data-anker=\"lage.horizonte\"). Le bouton « Dossier öffnen » (data-anker=\"josan-dossier\", :94-97) n'apparaît que dans le panneau déplié (offen, :82-98), d'où le clic préalable sur josan-warum (:71-72, toggle). onClick appelle onDossier(s) -> App.jsx:5658/5717 setSmartDossier(s.id) -> l'effet App.jsx:4910-4925 trouve smartDossier non-DossierId, résout fakt depuis entscheidungenFuer, et APPELLE DIRECTEMENT smartDossiers.anlegen({fakt,profil,wer,rolle,woche,jetzt}) SANS confirmation ni champ -- cohérent avec kontrollen.mjs (MISSING REASON G0 : « ouvrir un dossier n'exige aucun motif »). braucht=[\"fakt\"] seul : profil/wer/rolle/woche/jetzt sont fournis par le contexte de session, pas par l'eingabe (même convention que les autres gabarits du catalogue). Catalogue vérifié sans doublon (grep schirm lage + dossier.tor)."
+}
