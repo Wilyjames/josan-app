@@ -713,7 +713,7 @@ const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — la documentation téléchargeable de CHAQUE Abteilung.
 const DokumentationBereich=faul(()=>import("../modules/dokumentation/components/DokumentationBereich.jsx"));
 const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
-const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx")); // n°108
+const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx"));const ProjektierungBereich=faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"));import{useProjektierungSchalter,projektierungMenue,projektierungNav}from"../modules/projektierung/schalter.js";import{ProjektierungAnschluss}from"../modules/projektierung/components/SchichtProjektierung.jsx";import{projektierungTitel}from"../modules/projektierung/sprung.js"; // n°108 · 16.11.2026 : module Projektierung, derrière la clé projektierung:modul (éteinte)
 const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));
 const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx")); import * as MaCab from "../modules/maHeute/cablage.js"; /* 07.11 LAUF 4 MA : le câblage MA (barre, en-tête, Schicht) — jeton A L718 */
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
@@ -3791,13 +3791,13 @@ export const dispoSitzung=({drole,droleList=null,ansicht=null,schreibRechte=null
   const wirksam=gueltig?drole:(frisch[0]||KEIN_PROFIL);
   const menu=ansichtenVon(wirksam);
   const start=startAnsicht(wirksam);
-  return{
+  return((menu)=>({   /* 16.11.2026 Projektierung : `menu` = le menu du profil, module compris quand projektierung:modul est "an" (éteinte : le même tableau) */
     drole:wirksam,entzogen:!gueltig,menu,start,
     // L'écran RENDU, pas l'écran choisi : une vue hors du menu retombe sur
     // l'accueil du profil, dans le rendu MÊME où le droit tombe.
     ansicht:ansicht&&menu.includes(ansicht)?ansicht:start,
     schreibt:Object.keys(SCHREIB_BEREICHE).filter(b=>darfSchreiben(b,wirksam,schreibRechte)),
-  };
+  }))(projektierungMenue(menu,wirksam));
 };
 
 // ============================================================
@@ -4034,10 +4034,10 @@ function Dispo(props){
   // fraîche du compte. Un droit retiré n'attend donc plus un tour de rendu :
   // le menu et l'écran tombent dans la même passe (trous (2) et (3) ci-dessus).
   useRechteStand(drole);const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : la racine rend à chaque pose de la table des droits — menu, accueil et écran suivent un droit changé sans clic
-  const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
+  useProjektierungSchalter();const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
   const allow=sitzung.menu;
   const view=sitzung.ansicht;const[tabZiel,setTabZiel]=useState(null);   // W3f : l'onglet qu'un lien nomme (kurzwege.js)
-  const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(grp==="SMART"&&kastenKarte()["smart.radar_lage"]==="ein"?[...items,["auditmappe","Audit-Probe",I.check]]:items),I).filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);   /* GF-04 gf38 L6 : sous gf:profil_v2 "an", le menu de la chefin = le cockpit GF (4 onglets), PLANUNG, KOMMUNIKATION, UNTERKUNFT & FAHRTEN ; AUS : items lui-même */   // SMART CH6 (12.11, M2.smart-f2) : V5 §15 r.2 — l'Audit-Probe entre au groupe SMART (sans quitter QUALITÄT) quand smart.radar_lage est EIN ; AUS : le menu d'hier
+  const NAV=projektierungNav((()=>{  const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(grp==="SMART"&&kastenKarte()["smart.radar_lage"]==="ein"?[...items,["auditmappe","Audit-Probe",I.check]]:items),I).filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);return NAV;})(),allow,I.doc);   /* GF-04 gf38 L6 : sous gf:profil_v2 "an", le menu de la chefin = le cockpit GF (4 onglets), PLANUNG, KOMMUNIKATION, UNTERKUNFT & FAHRTEN ; AUS : items lui-même */   // SMART CH6 (12.11, M2.smart-f2) : V5 §15 r.2 — l'Audit-Probe entre au groupe SMART (sans quitter QUALITÄT) quand smart.radar_lage est EIN ; AUS : le menu d'hier
   const[menuOpen,setMenuOpen]=useState(false);
   // ============================================================
   //  05.09.2026 — COQUILLE PREMIUM · LE FOCUS REVIENT AU ☰.
@@ -4632,7 +4632,7 @@ function Dispo(props){
     if(!z.vollstaendig||fileUnvollstaendig.includes(id))
       return tt("Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.");
     return z.zahl>0?tt("Wartet auf eine Entscheidung"):"";};
-  const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
+  const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||projektierungTitel(view);
   // ============================================================
 //  go — CHANGER DE VUE, ET DIRE POURQUOI QUAND ON NE PEUT PAS.
 //
@@ -6015,7 +6015,7 @@ function Dispo(props){
           mitarbeiter={(data.stammdaten&&data.stammdaten.mitarbeiter)||[]} toast={props.toast}/></div>}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
           akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
-          verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}
+          verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel} drole={drole} akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} updateWeek={props.updateWeek} qualis={props.qualis}/>}<ProjektierungAnschluss weeks={data.weeks} drole={drole} oeffneZiel={oeffneZiel} qualis={props.qualis}/>
         {view==="stamm"&&arbzgRegelungRecht("sonder.arbzg_regelung",drole)&&<Sec anker="stammdaten.arbzg_regelung" n="⏱" t={ARBZG_REGELUNG_TEXT.titel} sub="Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre."><ArbzgRegelungSchalter toast={props.toast}/></Sec>}{view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport} onZiel={oeffneZiel}/>}
         {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
             §« aucun écran de Verlauf pour … verwaltung … alors que les

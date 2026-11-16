@@ -1,0 +1,134 @@
+// ============================================================
+//  PROJEKTIERUNG · « PLANUNG AUS DEM SICHERUNGSPLAN »
+//
+//  Ordre du propriétaire, 16.11.2026 : « chaque planification commence par le
+//  SiPla. Et il doit y avoir un système qui contrôle si la planification faite
+//  par le planificateur respecte les conditions du SiPla. »
+//
+//  En tête de l'onglet Einsatz → Wochenplan du dossier :
+//    ① les Sollvorgaben tirées du plan (Gültigkeit, Arbeitszeit 1.4, Ort /
+//       Gleis / km, Betra, Personal je Schicht avec sa qualification,
+//       Material je Schicht) ;
+//    ② le geste « Schicht im Wochenplan anlegen » : un Kasten de la maison,
+//       pré-rempli du plan, SANS personne (wochenplan.js `schichtAusPlan`),
+//       écrit par `updateWeek` (le chemin de la maison) ;
+//    ③ le contrôle d'ensemble : chaque Schicht qui cite le plan, son verdict
+//       (dépliable), les compteurs, et le lien qui l'ouvre dans le Wochenplan.
+//  L'écran ne calcule rien : planKontrolle.js.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { C } from "../../../styles.js";
+import { berlinTag } from "../../../lib/dates.js";
+import { logEreignis } from "../../../lib/verlauf.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
+import { planKontrolle } from "../planKontrolle.js";
+import { schichtAusPlan } from "../wochenplan.js";
+import { kontrolleSatz } from "../hinweisTextKontrolle.js";
+import { ROLLE_WORT, datumDe } from "../hinweisTextWochenplan.js";
+import { KontrolleBlock } from "./SchichtProjektierung.jsx";
+
+const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", geprueft: "geprüft", exportiert: "exportiert" };
+const URTEIL_CHIP = { entspricht: "kf-chip gruen", abweichung: "kf-chip orange", offen: "kf-chip grau" };
+const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const anzahlText = (r) => (r.anzahl == null ? tt("offen") : `${r.mindestens ? `${tt("mindestens")} ` : ""}${r.anzahl}${r.offen ? " + ?" : ""}`);
+const zahl = (x) => String(x).replace(".", ",");
+
+/** Le premier jour où une Schicht peut naître : aujourd'hui, mais pas avant l'entrée en vigueur. */
+function ersterTag(geltung, heute) {
+  if (!geltung) return heute || "";
+  if (heute && heute > geltung.bis) return "";
+  return heute && heute > geltung.von ? heute : geltung.von;
+}
+
+export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, qualis, heute, updateWeek, drole, akteur, beispiel = false }) {
+  const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
+  const tag = heute || berlinTag(new Date());
+  const k = useMemo(() => (dossier && plan ? planKontrolle({ dossier, plan, weeks: weeks || [], heute: tag, qualis: Array.isArray(qualis) ? qualis : null, stammdaten: data && data.stammdaten, haus }) : null),
+    [dossier, plan, weeks, tag, qualis, data, haus]);
+  const soll = k && k.soll;
+  const [datum, setDatum] = useState(() => ersterTag(soll && soll.geltung, tag));
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  if (!dossier || !plan || !k || !soll) return null;
+
+  const darf = typeof updateWeek === "function" && darfSchreiben("plan", drole, schreibRechteAktuell());
+  const anlegen = () => {
+    if (laeuft) return;
+    const r = schichtAusPlan({ soll, datum, heute: tag, weeks: weeks || [], darf, beispiel, akteur: akteur && akteur.name ? akteur.name : akteur });
+    if (r.fehler) { setMeldung({ code: r.fehler, fehler: true }); return; }
+    setLaeuft(true);
+    updateWeek(r.weekTag, r.mutator);
+    // Le même trait au journal que le « + » du Wochenplan (App.jsx, kastenAngelegt), avec sa source.
+    const woche = (weeks || []).find((w) => w && w.tag === r.weekTag);
+    const block = woche && Array.isArray(woche.blocks) ? woche.blocks.length : 0;
+    logEreignis({ domaene: "plan", aktion: "kasten_angelegt", ref: r.weekTag, vorher: null, nachher: `Kasten ${block + 1}`,
+      details: { woche: r.weekTag, block, tag: r.tag, quelle: "projektierung", sipla: soll.nummer } }).catch(() => {});
+    setMeldung({ code: "anlegen_ok", uhrzeitOffen: !r.uhrzeit, datum: r.datum });
+    if (toast) toast(tt(kontrolleSatz({ code: "anlegen_ok" })));
+    setTimeout(() => setLaeuft(false), 1500);
+  };
+  const g = soll.geltung;
+  const z = k.zaehler;
+
+  return (
+    <section className="sec" data-anker="projektierung-planung-aus-sipla">
+      <div className="sec-h"><span className="sec-n">📋</span><span className="sec-t">{tt("PLANUNG AUS DEM SICHERUNGSPLAN")} · {soll.nummer}</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Jede Planung beginnt mit dem Sicherungsplan. Diese Vorgaben gelten für jede Schicht, die ihn nennt; die Kontrolle unten prüft jede Schicht dagegen.")}</div>
+
+        <div className="table-scroll" data-anker="projektierung-planung-soll"><table className="tbl"><thead><tr><th>{tt("Sollvorgabe")}</th><th>{tt("Aus dem Sicherungsplan")}</th></tr></thead>
+          <tbody>
+            <tr><td className="b">{tt("Zustand der Projektierung")}</td><td><span className={`kf-chip ${soll.geprueft ? "gruen" : "orange"}`}>{tt(ZUSTAND_WORT[soll.zustand] || "Entwurf")}</span></td></tr>
+            <tr><td className="b">{tt("Gültigkeit")}</td><td>{g ? `${datumDe(g.von)}${g.vonZeit ? ` ${g.vonZeit}` : ""} – ${datumDe(g.bis)}${g.bisZeit ? ` ${g.bisZeit}` : ""}` : tt("nicht lesbar")}</td></tr>
+            <tr><td className="b">{tt("Arbeitszeit (Abschnitt 1.4)")}</td><td>{soll.arbeitszeit.fenster.length ? soll.arbeitszeit.fenster.join(" · ") : soll.arbeitszeit.unlesbar.length ? `${tt("nicht lesbar")}: ${soll.arbeitszeit.unlesbar.join(" · ")}` : tt("nicht angegeben")}</td></tr>
+            <tr><td className="b">{tt("Ort, Gleis, Kilometer")}</td><td>{soll.ort.adresse || tt("nicht angegeben")}</td></tr>
+            <tr><td className="b">{tt("Betra")}</td><td>{soll.betra || tt("im Sicherungsplan nicht genannt")}</td></tr>
+          </tbody></table></div>
+
+        <div className="table-scroll" data-anker="projektierung-planung-personal"><table className="tbl"><thead><tr><th>{tt("Personal je Schicht")}</th><th className="r">{tt("Anzahl")}</th><th>{tt("Geforderte Qualifikation")}</th></tr></thead>
+          <tbody>{soll.personal.length ? soll.personal.map((r) => (
+            <tr key={r.rolle}><td className="b">{tt(ROLLE_WORT[r.rolle] || r.rolle)}</td><td className="r tnum">{anzahlText(r)}</td><td>{r.qualifikation}</td></tr>))
+            : <tr><td colSpan={3}>{tt(kontrolleSatz({ code: "kein_personal_aus_plan" }))}</td></tr>}</tbody></table></div>
+
+        <div className="table-scroll" data-anker="projektierung-planung-material"><table className="tbl"><thead><tr><th>{tt("Material je Schicht")}</th><th className="r">{tt("Menge")}</th></tr></thead>
+          <tbody>{soll.material.length ? soll.material.map((p) => (
+            <tr key={p.schluessel}><td className="b">{p.bezeichnung}</td><td className="r tnum">{p.menge == null ? tt("offen") : `${zahl(p.menge)} ${p.einheit}`}</td></tr>))
+            : <tr><td colSpan={2}>{tt(kontrolleSatz({ code: "material_kein_soll" }))}</td></tr>}</tbody></table></div>
+
+        <div className="fgrid no-print" data-anker="projektierung-planung-anlegen">
+          <label>{tt("Datum der Schicht")}
+            <input className="inp" type="date" value={datum} min={g ? g.von : undefined} max={g ? g.bis : undefined} onChange={(e) => { setDatum(e.target.value); setMeldung(null); }} /></label>
+          <div>
+            <button type="button" className="btn-prim" data-anker="projektierung-planung-anlegen-knopf" disabled={laeuft || !darf || beispiel} onClick={anlegen}>{tt("Schicht im Wochenplan anlegen")}</button>
+            <div className="fns">{tt("Angelegt werden SiPla, Betra, Art der Arbeit, Unterlagen, Ort und Kilometer sowie die Uhrzeit, wenn Abschnitt 1.4 sie eindeutig nennt. Personal wird nicht gesetzt.")}</div>
+            {!darf && <div className="fns">{tt(kontrolleSatz({ code: beispiel ? "anlegen_beispiel" : "anlegen_kein_recht" }))}</div>}
+          </div>
+        </div>
+        {meldung && <div className="hint" data-anker="projektierung-planung-anlegen-meldung" data-code={meldung.code}>
+          <span className={`kf-chip ${meldung.fehler ? "orange" : "gruen"}`}>{tt(meldung.fehler ? "Nicht angelegt" : "Angelegt")}</span>{" "}{tt(kontrolleSatz({ code: meldung.code }))}
+          {meldung.uhrzeitOffen && <>{" "}{tt(kontrolleSatz({ code: "anlegen_uhrzeit_offen" }))}</>}</div>}
+
+        <div className="kpis" data-anker="projektierung-planung-kontrolle-zaehler">
+          <div className="kpi"><div className="ka" style={{ background: C.green }} /><div className="kpi-row"><div className="kv">{z.entsprechen}</div></div><div className="kl">{tt("entsprechen dem Sicherungsplan")}</div></div>
+          <div className="kpi"><div className="ka" style={{ background: z.abweichungen ? C.amber : C.green }} /><div className="kpi-row"><div className="kv">{z.abweichungen}</div></div><div className="kl">{tt("mit Abweichungen")}</div></div>
+          <div className="kpi"><div className="ka" style={{ background: C.blue }} /><div className="kpi-row"><div className="kv">{z.offen}</div></div><div className="kl">{tt("Kontrolle offen")}</div></div>
+        </div>
+        {k.hinweise.map((h) => <div key={h.code} className="hint" data-anker={`projektierung-planung-hinweis-${h.code}`}><span className="kf-chip grau">{tt("Hinweis")}</span>{" "}{tt(kontrolleSatz(h))}</div>)}
+        <div data-anker="projektierung-planung-kontrolle-liste">
+          {k.schichten.map((s) => (
+            <details key={s.schluessel} data-anker="projektierung-planung-kontrolle-schicht" data-urteil={s.urteil}>
+              <summary>
+                <b className="tnum">{TAGE[s.tag]} {datumDe(s.datum)}</b>{" "}<span className="tnum">{s.uhrzeit || "—"}</span>{" "}{s.baustelle}{" "}
+                <span className={URTEIL_CHIP[s.urteil] || "kf-chip grau"}>{tt(s.entfaellt ? "entfällt" : s.vergangen ? `vergangen · ${s.urteil === "abweichung" ? "Abweichung" : s.urteil === "entspricht" ? "entsprach" : "offen"}` : s.urteil === "abweichung" ? `${s.zaehler.abweichungen} ${s.zaehler.abweichungen === 1 ? "Abweichung" : "Abweichungen"}` : s.urteil === "entspricht" ? "entspricht" : "offen")}</span>
+                {oeffneZiel && s.ziel && <>{" "}<button type="button" className="linkbtn no-print" data-anker="projektierung-planung-schicht-oeffnen" onClick={(e) => { e.preventDefault(); oeffneZiel(s.ziel); }}>{tt("Schicht öffnen")}</button></>}
+              </summary>
+              <KontrolleBlock kontrolle={s} mitOk={false} />
+            </details>))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default PlanungAusSipla;

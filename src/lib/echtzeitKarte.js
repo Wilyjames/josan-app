@@ -63,7 +63,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:lnw_bis_2400": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "lohn:lnw_zuschlaege_wie_paie": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "lohn:minijob_baustelle_mindest": [["lohn"]],
-  "lohn:minuten_seit_basis_berlin": [["abschluss"],["akten"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["chat"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nachweis"],["nichtkonformitaeten"],["papierkorb"],["projekte"],["qm-freigaben"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+  "lohn:minuten_seit_basis_berlin": [["abschluss"],["akten"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["chat"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nachweis"],["nichtkonformitaeten"],["papierkorb"],["projekte"],["projektierung"],["qm-freigaben"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "lohn:nachweis_eigene_zeilen_1114": [["antraege"],["lohn"],["nachweis"]],
   "lohn:nachweis_feiertag_unbezahlte_schicht": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:nachweis_feiertag_vertrag_am": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
@@ -76,7 +76,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:pruefassistent_mineurs": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:rentabilitaet_wie_paie": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "lohn:sperre_failclosed": [["abschluss"],["durchfuehrung"],["lohn"]],
-  "lohn:teamleiter_lesen": [["abschluss"],["akten"],["alle-profil"],["anschlaege"],["antraege"],["auditmappen"],["bestaetigung"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["durchfuehrung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notifications"],["postfach"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+  "lohn:teamleiter_lesen": [["abschluss"],["akten"],["alle-profil"],["anschlaege"],["antraege"],["auditmappen"],["bestaetigung"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["durchfuehrung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notifications"],["postfach"],["projekte"],["projektierung"],["qm-freigaben"],["smart"],["sonstige_antraege"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "lohn:uez_je_tag": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:urlaub_kuerzung_entscheidung": [["lohn"]],
   "lohn:urlaub_ohne_vertrag_unbezahlt": [["antraege"],["dokumente"],["erloeszuordnung"],["fin"],["kraftstoff"],["ln"],["lohn"],["nachweis"]],
@@ -259,7 +259,9 @@ export const ECHTZEIT_OHNE_LESER = [
   "plan:treffpunkt_nur_uk_kraft",
   "state:dokumentkatalog",
   "state:fileindex",
-  "state:nachfassen"
+  "state:nachfassen",
+  "state:projektierung_index",
+  "state:projektierung_regelwerk"
 ];
 
 /** Familles nommées par le code et lues par aucune requête TanStack. */

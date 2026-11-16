@@ -1,0 +1,48 @@
+// ============================================================
+//  PROJEKTIERUNG · LES PHRASES DES ALERTES DU HANDSCHALTER
+//  (handschalter.js et lageplanAuto.js). Une phrase par code, en allemand.
+// ============================================================
+const km = (x) => (typeof x === "number" ? x.toFixed(3).replace(".", ",") : "?");
+
+export const HANDSCHALTER_TEXT = Object.freeze({
+  hs_ankreuzung_widerspruechlich: "Im Vordruck ist der Handschalter zusammen mit einer weiteren Sicherungsmaßnahme angekreuzt: Die Einschaltung ist nicht eindeutig.",
+  hs_plan_weicht_ab: "Im Vordruck ist der Handschalter angekreuzt, die Berechnung führt aber zu einer anderen Einschaltung, bitte prüfen.",
+  hs_angekreuzt_ohne_fahrten: "Der Handschalter ist angekreuzt, nach Abschnitt 2.9 finden in diesem Gleis aber keine Fahrten statt.",
+  hs_blatt_km_fehlt: "Im Projektierungsblatt fehlen Kilometer oder Annäherungsstrecke: Die Einschaltpunkte werden nicht berechnet.",
+  hs_zentrale_km_angenommen: (h) => `Der Aufbauort der Zentrale ist nicht eingetragen: Angenommen wird die Mitte des Warnbereichs (km ${km(h.km)}).`,
+  hs_zentrale_ausserhalb_warnbereich: "Der eingetragene Aufbauort der Zentrale liegt außerhalb des Warnbereichs.",
+  hs_fahrtrichtung_pruefen: "Die Fahrtrichtung ist nicht festgelegt: Es wird für beide Richtungen je ein Handschalter geplant.",
+  hs_beginn_weicht_ab: "Der Beginn der Annäherungsstrecke im Blatt und der berechnete Einschaltpunkt stimmen nicht überein.",
+  hs_km_vor_null: "Der Einschaltpunkt liegt rechnerisch vor Kilometer 0: Die Kilometrierung bitte prüfen.",
+  hs_einschaltpunkt_ausserhalb_plan: (h) => `Der Einschaltpunkt km ${km(h.km)} liegt außerhalb der Kilometer des Lageplans.`,
+  hs_einschaltpunkt_andere_betriebsstelle: (h) => `Der Einschaltpunkt km ${km(h.km)} liegt außerhalb der Betriebsstelle der Arbeitsstelle.`,
+  hs_betriebsstelle_pruefen: "Die Arbeitsstelle liegt in einer Betriebsstelle, deren Grenzen nicht eingetragen sind: Ob der Einschaltpunkt in einer anderen Betriebsstelle liegt, bitte prüfen.",
+  hs_geschwindigkeit_fehlt: "Für dieses Gleis ist keine Geschwindigkeit aus dem Sicherungsplan bekannt.",
+  hs_wandernde_arbeitsstelle: "Wandernde Arbeitsstelle: Das Blatt umfasst die Gesamtausdehnung, die Posten mit Handschalter werden dem Arbeitsfortschritt angepasst.",
+  hs_sicht_vor_ort_pruefen: "Der Posten mit Handschalter muss die Fahrt am Beginn der Annäherungsstrecke erkennen können: Die Sicht ist vor Ort zu prüfen.",
+  hs_verbindung_waehlen: "Die Verbindung vom Handschalter zur Zentrale (Kabel oder Funk) ist nicht gewählt.",
+  hs_plan_km_unbekannt: "Die Kilometer, die der Lageplan abdeckt, sind nicht eingetragen: Ob ein Einschaltpunkt außerhalb des Plans liegt, ist nicht entschieden.",
+  hs_erkannt_ohne_blatt: "Ein Handschalter ist erkannt, es gibt aber kein Projektierungsblatt dafür.",
+  hs_nicht_angekreuzt: "Im Sicherungsplan ist kein Handschalter angekreuzt.",
+  auto_eichung_fehlt: "Der Lageplan ist nicht geeicht: Die Posten werden schematisch am linken und rechten Bildrand gesetzt. Für die genaue Lage zwei Punkte mit bekanntem Kilometer anklicken.",
+  auto_bild_fehlt: "Ohne Bild des Lageplans wird nichts eingezeichnet.",
+  auto_nichts_zu_zeichnen: "Für dieses Blatt gibt es keinen Handschalter einzuzeichnen.",
+  auto_objekt_am_bildrand: (h) => `Ein Punkt (km ${km(h.km)}) liegt außerhalb des Bildes: Das Symbol steht am Bildrand mit Pfeil und Kilometer.`,
+  auto_objekt_nicht_im_bild: (h) => `Ein Punkt (km ${km(h.km)}) liegt außerhalb des Bildes und das Gleis verlässt das Bild dorthin nicht: nicht eingezeichnet.`,
+  auto_extrapoliert: "Außerhalb der Referenzpunkte ist die Lage gerade verlängert und unsicher.",
+  hs_kette_ueber_830: (h) => `${h.laengeM != null ? `Der Warnbereich ist ${h.laengeM} m lang` : "Der Warnbereich ist zu lang"}: Eine ATWS-Kette darf höchstens 800 m (erste oder letzte Kette 830 m) lang sein, der Bereich ist in mehrere Ketten zu teilen (RRil 132.0118A08, Abschnitt 1 (8)).`,
+  hs_kette_800_830: (h) => `${h.laengeM != null ? `Der Warnbereich ist ${h.laengeM} m lang` : "Der Warnbereich ist länger als 800 m"}: Über 800 m ist das nur für die erste oder letzte Kette zulässig (höchstens 830 m, RRil 132.0118A08, Abschnitt 1 (8)).`,
+  hs_kette_ueber_400_manuell: (h) => `${h.laengeM != null ? `Der Warnbereich ist ${h.laengeM} m lang` : "Der Warnbereich ist länger als 400 m"} und keine Ausschaltstelle ist eingetragen: Wird die Warnung von Hand zurückgenommen, ist die Kette auf 400 m begrenzt (RRil 132.0118A08, Abschnitt 1 (8)).`,
+  weichen_nicht_erfasst: "Keine zulaufenden Fahrwege erfasst: Je Seite ist nur eine Einschaltstelle im Arbeitsgleis geplant. Bitte prüfen, ob Weichen weitere Fahrwege zur Arbeitsstelle führen; jeder braucht eine eigene Einschaltstelle (HFE oder TD).",
+  weichen_geschwindigkeit_fehlt: (h) => `Für den Fahrweg ${h.fahrweg || ""} fehlt die Geschwindigkeit: Seine Annäherungsstrecke wird nicht berechnet.`,
+  weichen_as_nicht_berechenbar: (h) => `Für den Fahrweg ${h.fahrweg || ""} lässt sich die Annäherungsstrecke nicht berechnen.`,
+  weichen_weiche_km_fehlt: (h) => `Für den Fahrweg ${h.fahrweg || ""} ist der Kilometer der Weiche nicht eingetragen: Der Beginn der Annäherungsstrecke ist entlang des Fahrwegs gerechnet, ob er im Zulaufgleis liegt, bitte prüfen.`,
+  weichen_weiche_km_falsche_seite: (h) => `Die Weiche des Fahrwegs ${h.fahrweg || ""} (km ${km(h.km)}) liegt nicht vor dieser Seite der Arbeitsstelle: Der Kilometer wird nicht verwendet.`,
+  weichen_km_zulaufgleis_pruefen: (h) => `Der Fahrweg ${h.fahrweg || ""} zweigt innerhalb der Annäherungsstrecke ab: ${h.restM != null ? `Die restlichen ${h.restM} m liegen` : "Ein Teil der Annäherungsstrecke liegt"} im Zulaufgleis. Dessen Kilometrierung ist wie die des Arbeitsgleises gerechnet, bitte vor Ort prüfen.`,
+  weichen_gemeinsame_einschaltstelle: (h) => `Der Fahrweg ${h.fahrweg || ""} mündet außerhalb der Annäherungsstrecke ein: Die Einschaltstelle im Arbeitsgleis deckt ihn mit ab.`,
+  weichen_vereinfachte_planung_ueberschritten: (h) => `${h.blatt != null ? `Blatt ${h.blatt + 1}: ` : ""}${h.anzahl != null ? `${h.anzahl} Einschaltstellen` : "Zu viele Einschaltstellen"}. Die vereinfachte ATWS-Planung (Vordruck V17) erlaubt höchstens ${h.max != null ? h.max : "zwei"}; es ist eine vollständige Planung erforderlich (RRil 132.0118A08).`,
+  weichen_ueber_systemgrenze: (h) => `${h.blatt != null ? `Blatt ${h.blatt + 1}: ` : ""}${h.anzahl != null ? `${h.anzahl} Einschaltstellen` : "Zu viele Einschaltstellen"}, das gewählte Warnsystem erlaubt laut Hersteller ${h.max != null ? `höchstens ${h.max}` : "weniger"} je Zentrale.`,
+  weichen_blatt_unbekannt: (h) => `Der Fahrweg ${h.fahrweg || ""} gehört zu einem Blatt, das es nicht (mehr) gibt.`,
+  auto_warngeber_verteilt: (h) => `${h.gesamt != null ? `${h.gesamt} Warngeber` : "Die Warngeber"}${h.abstandM != null ? ` im Abstand von ${h.abstandM} m` : ""} sind um die Mitte der Arbeitsstelle verteilt eingezeichnet: Die genaue Lage bitte anpassen.`,
+  auto_warngeber_km_fehlen: "Der Plan berechnet keine Kilometer der Warngeber: Sie werden nicht automatisch gesetzt.",
+});

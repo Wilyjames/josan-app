@@ -191,7 +191,7 @@ async function demoWeltFotografieren(akteur) {
   for (const fileId of fileindexIds(await sGet("state:fileindex", []))) {   // 11.11.2026 (audit diagnose-demo) : l'index a porté des objets { id, name } — « file:[object Object] » n'atteignait aucun fichier
     const v = await sGet("file:" + fileId, null);
     if (v != null) { await sSet("demo:file:" + fileId, tief(v)); kopierteDateien++; }
-  }
+  } for (const id of fileindexIds(await sGet("state:projektierung_index", []))) { const v = await sGet("projektierung:dossier:" + id, null); if (v != null) { await sSet("demo:projektierung:dossier:" + id, tief(v)); kopierteDateien++; } }   // 16.11.2026 · Projektierung : la troisième famille portée par un index (un dossier par clé) est photographiée comme les deux autres — sans elle, l'index copié par BACKUP_KEYS nommerait des dossiers que la démo n'a pas
   for (const m of ((sd && sd.mitarbeiter) || [])) {
     const v = await sGet("foto:" + m.id, null);
     if (v != null) { await sSet("demo:foto:" + m.id, tief(v)); kopierteDateien++; }
@@ -464,7 +464,7 @@ export const KOMPLETT_LEEREN = [
   "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
   "state:fahrgemeinschaft_probleme",             // `fahrgemeinschaft_regeln` RESTE
   "state:statistik_entscheidungen",              // `statistik_wirtschaftregeln` RESTE
-  "state:fileindex",                             // les blobs file: partent avec (§2bis)
+  "state:projektierung_index", "state:fileindex",                             // les blobs file: partent avec (§2bis) ; 16.11.2026 · Projektierung : l'index des dossiers part, et chaque blob projektierung:dossier:* avec lui (§2bis aussi) — ce sont des SAISIES. Les réglages de la maison (state:projektierung_regelwerk) se PARAMÈTRENT : ils RESTENT, comme unterkunft_regeln et fahrgemeinschaft_regeln juste au-dessus. Nommée par la migration 20261116100000 (garde des deux étages ④)
 ];
 
 // Les magasins qui sont des TABLEAUX. Rendre `{}` à un lecteur qui fait
@@ -477,7 +477,7 @@ const LEER_LISTE = new Set([
   "state:planungsfaelle", "state:warueck", "state:buero", "state:chatindex",
   "state:lnklaerung", "state:baustelle_delete_audit",
   "state:projekte", "state:nachtraege", "state:lohnklaerung",
-  "state:lnanfragen", "state:fileindex",
+  "state:lnanfragen", "state:fileindex", "state:projektierung_index",   // 16.11.2026 · Projektierung : l'index des dossiers est une LISTE (repository.js `indexAus`)
 ]);
 // Et ceux dont la forme vide n'est ni `[]` ni `{}`.
 const LEER_FORM = {
@@ -557,7 +557,7 @@ export async function demoRaumLeeren() {
     if (vorhanden) n++;
   };
   for (const konvId of await beideIndizes("state:chatindex")) await leer("chat:konv:" + konvId);
-  for (const fileId of fileindexIds(await beideIndizes("state:fileindex"))) await leer("file:" + fileId);   // 11.11.2026 : idem, lignes anciennes { id, name }
+  for (const fileId of fileindexIds(await beideIndizes("state:fileindex"))) await leer("file:" + fileId); for (const id of fileindexIds(await beideIndizes("state:projektierung_index"))) await leer("projektierung:dossier:" + id);   // 11.11.2026 : idem, lignes anciennes { id, name } · 16.11.2026 · Projektierung : les dossiers de l'espace démo partent par le même chemin (l'index des DEUX mondes)
   const sdDemo = await sGet("demo:app:stammdaten", null);
   const sdEcht = await sGet("app:stammdaten", null);
   for (const m of [...((sdEcht && sdEcht.mitarbeiter) || []),
@@ -714,7 +714,7 @@ export async function werksReset(akteur, rolle, grund) {
   for (const fileId of fileindexIds(await sGet("state:fileindex", []))) {   // 11.11.2026 (audit diagnose-demo) : l'index a porté des objets { id, name } — « file:[object Object] » n'atteignait aucun fichier
     if ((await sGet("file:" + fileId, null)) == null) continue;
     await sSet("file:" + fileId, null); geloeschteBlobs++;
-  }
+  } for (const id of fileindexIds(await sGet("state:projektierung_index", []))) { if ((await sGet("projektierung:dossier:" + id, null)) == null) continue; await sSet("projektierung:dossier:" + id, null); geloeschteBlobs++; }   // 16.11.2026 · Projektierung : même loi que les deux boucles au-dessus — l'index est le chemin que la SAUVEGARDE a suivi (backup.js `mitnehmen`), donc tout dossier effacé ici est dans la photo ; l'index lui-même se vide à l'étape 2 (KOMPLETT_LEEREN). On ne compte que ce qui existait
 
   // 2) Les magasins d'exploitation : vidés.
   const glockeOhneKopie = (await import("../../data/backendFlag.js")).kvAus("notifications"); for (const k of KOMPLETT_LEEREN) { if (glockeOhneKopie && k === "state:notifv2") continue; await ersetzenMitLoeschGeste(k, LEER_WERT(k)); } if (glockeOhneKopie) { const { notificationsRepository: nr } = await import("../notifications/repository.js"); const ids = [...new Set(((await nr.meldungenVomTyp()) || []).map((n) => n && n.id).filter(Boolean))]; for (let i = 0; i < ids.length; i += 50) await nr.zurueckziehenAlle(ids.slice(i, i + 50)); }   // K4-NOTIF-KV-AUS : unter read_from["notifications:kv"]="aus" leert der Werksreset nicht die Kopie, er zieht die Glocken in der Tabelle zurück — dieselben, die heute mit der Kopie verschwinden   // EXT-19 (3.5.2) : state:dokumente se vide par la geste de suppression (la Schrumpf-Wache refuse le reste)
