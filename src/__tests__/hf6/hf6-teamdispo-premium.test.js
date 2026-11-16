@@ -71,6 +71,7 @@ describe("HF6 ② la feuille teamPremium.css", () => {
   it("chaque règle de MENU est scopée à SA vue active (:has du bouton du #rail en aria-current) — une clé ne touche que son menu", () => {
     const VUE = {
       postfach: ':has(#rail [data-anker="team.rail.post"][aria-current="true"])',
+      chats: ':has(#rail [data-anker="team.rail.chats"][aria-current="true"])',
       antraege: ':has(#rail [data-anker="team.rail.antr"][aria-current="true"])',
       anforderung: ':has(#rail :is([data-anker="team.rail.outbox"],[data-anker="team.rail.anfr"])[aria-current="true"])',
     };
