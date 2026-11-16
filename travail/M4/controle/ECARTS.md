@@ -607,3 +607,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 09:40Z · CTRL · heure écrite sans `date -u` : CLASSEMENT-53 « 09:41Z » (vrai : 09:38Z, commit) et notes d'ack « lu CTRL 09:42Z » (vrai : ~09:39Z). Corrigé dans le fichier ; acks laissés tels quels (bus).
 
 - 09:46Z · CTRL · heure « 09:46Z » écrite sans `date -u` dans le message bus hd3n/kn4y/kg2i (vrai : 09:44Z). Message bus laissé tel quel.
+
+- 10:43Z · CTRL · mesure NOMS-1 : mon masque d'affichage ne cachait que les mots qui commencent par une MAJUSCULE. 3 noms écrits en minuscules sont passés dans une sortie d'outil de ma session. Rien n'est allé dans le dépôt ni sur le bus. Correction : à l'avenir, je masque tout mot qui n'est pas un mot-clé connu (minuscules comprises), ou je n'affiche que des comptes.

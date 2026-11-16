@@ -1831,3 +1831,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Pourquoi ce n'est pas bloquant : le hotfix touche du CSS seul (6 sélecteurs `.maapp.maapp .mx-srow:not(.st)`, relus à 09:2xZ), et les bancs ne posent aucune clé d'allumage (x:stu-nie-gesetzt).
   - Mesures : A1 à A5 tenues ; .st 0 écart (la réserve CTRL est confirmée à l'écran) ; 1440 sans changement de géométrie ; coût +27,4 px/ligne à 390 (byab) ; défaut 13 px / 32 lignes à 360 supprimé.
   - Limites dites par NAV37 : défaut et .st posés, pas réels ; paquet local, pas celui qui est déployé.
+
+- 10:43Z · CTRL · NOMS-1 +4cafdeba4d (au-dessus de 0708863389, m5/t44-noms-1-1115) : **CONFORME**.
+  - 4 fichiers, 4 lignes en plus et 4 en moins. Les 8 lignes sont des COMMENTAIRES (/**, //). Le nombre de lignes de chaque fichier ne change pas.
+  - Le message de commit n'a aucun trailer.
+  - Liste CTRL (119) : format.js passe de 1 à 0 ; les 3 autres fichiers sont à 0 avant et après. Ces 3 noms viennent de la liste de 128, qui manque à la mienne. Ma liste reste donc un MINIMUM.
