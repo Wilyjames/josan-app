@@ -1109,7 +1109,7 @@
    ],
    "etat": "FAIT",
    "heure": "2026-11-16T17:12:20Z",
-   "preuve": "prod 17:12:07Z 611 aaab743c486c → 644 6ec8b969c1db = cible",
+   "preuve": "prod 17:12:07Z 611 aaab743c486c → 644 6ec8b969c1db = cible ; CTRL CONFORME 17:20Z (2e méthode)",
    "prevu": "2026-11-16T18:40Z",
    "attendu": "6ec8b969c1db",
    "type": "geste",

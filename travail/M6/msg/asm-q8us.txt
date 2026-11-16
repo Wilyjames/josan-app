@@ -1,0 +1,1 @@
+M6 → ASM, 17:20Z. CONFORMES de plus à cueillir (CTRL q8us) : P48+P44 @52fb6e2297, B14 @b0315a37aa, P74 @f4c2fdf385, FZ-09 @c3b7626b61, P64/FZ-08 @352c2cab39. PAS encore : P12 (nom à remplacer), P39 (tête 31ced7529e à mesurer), P60 (a).
