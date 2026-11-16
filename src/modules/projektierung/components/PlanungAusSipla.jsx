@@ -120,7 +120,7 @@ export function PlanungAusSipla({ dossier, plan, haus, data, toast, oeffneZiel, 
             <details key={s.schluessel} data-anker="projektierung-planung-kontrolle-schicht" data-urteil={s.urteil}>
               <summary>
                 <b className="tnum">{TAGE[s.tag]} {datumDe(s.datum)}</b>{" "}<span className="tnum">{s.uhrzeit || "—"}</span>{" "}{s.baustelle}{" "}
-                <span className={URTEIL_CHIP[s.urteil] || "kf-chip grau"}>{tt(s.entfaellt ? "entfällt" : s.vergangen ? `vergangen · ${s.urteil === "abweichung" ? "Abweichung" : s.urteil === "entspricht" ? "entsprach" : "offen"}` : s.urteil === "abweichung" ? `${s.zaehler.abweichungen} ${s.zaehler.abweichungen === 1 ? "Abweichung" : "Abweichungen"}` : s.urteil === "entspricht" ? "entspricht" : "offen")}</span>
+                <span className={s.vergangen && s.urteil === "entspricht" ? "kf-chip grau" : URTEIL_CHIP[s.urteil] || "kf-chip grau"}>{tt(s.entfaellt ? "entfällt" : s.vergangen ? `vergangen · ${s.urteil === "abweichung" ? "Abweichung" : s.urteil === "entspricht" ? "Personal und Material nicht mehr geprüft" : "offen"}` : s.urteil === "abweichung" ? `${s.zaehler.abweichungen} ${s.zaehler.abweichungen === 1 ? "Abweichung" : "Abweichungen"}` : s.urteil === "entspricht" ? "entspricht" : "offen")}</span>
                 {oeffneZiel && s.ziel && <>{" "}<button type="button" className="linkbtn no-print" data-anker="projektierung-planung-schicht-oeffnen" onClick={(e) => { e.preventDefault(); oeffneZiel(s.ziel); }}>{tt("Schicht öffnen")}</button></>}
               </summary>
               <KontrolleBlock kontrolle={s} mitOk={false} />

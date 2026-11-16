@@ -78,7 +78,8 @@ export function KontrolleBlock({ kontrolle, mitOk = true }) {
   const z = kontrolle.zaehler || { abweichungen: 0 };
   return (
     <div data-anker="projektierung.kontrolle" data-urteil={kontrolle.urteil}>
-      <span className={URTEIL_CHIP[kontrolle.urteil] || "kf-chip grau"} data-anker="projektierung.kontrolle.urteil">{tt(urteilWort(kontrolle.urteil, z.abweichungen))}</span>
+      {/* Une Schicht passée : son personnel et son matériel ne sont plus jugés, le vert plein ne s'affiche pas. */}
+      <span className={kontrolle.urteil === "entspricht" && kontrolle.vergangen ? "kf-chip grau" : URTEIL_CHIP[kontrolle.urteil] || "kf-chip grau"} data-anker="projektierung.kontrolle.urteil" data-vergangen={kontrolle.vergangen ? "ja" : undefined}>{tt(urteilWort(kontrolle.urteil, z.abweichungen, { vergangen: kontrolle.vergangen === true }))}</span>
       {(kontrolle.vorbehalte || []).length > 0 && kontrolle.urteil === "entspricht" && <div className="fns">{tt("Vorbehalt: nicht alles war hier prüfbar, siehe Hinweise.")}</div>}
       {(kontrolle.themen || []).map((t) => {
         const zeilen = t.zeilen.filter((x) => mitOk || x.stufe !== "ok");

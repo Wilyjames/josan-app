@@ -67,6 +67,8 @@ export const OFFEN_CODES = Object.freeze([
 export const VORBEHALT_CODES = Object.freeze([
   "qualis_nicht_gelesen", "material_nicht_eingetragen", "material_nicht_gelesen", "material_atws_pauschal", "material_soll_offen",
   "arbeitszeit_nicht_lesbar", "arbeitszeit_nicht_im_plan", "rolle_offen",
+  // Une Schicht passée : personnel et matériel ne sont plus jugés.
+  "schicht_vergangen",
 ]);
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);

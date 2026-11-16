@@ -162,7 +162,13 @@ export function kontrolleSatz(zeile) {
 }
 
 /** Le titre du verdict. */
-export function urteilWort(urteil, abweichungen = 0) {
+/**
+ * Le verdict en mots. Une Schicht PASSÉE n'a plus son personnel ni son
+ * matériel contrôlés : son vert ne vaut que pour ce qui a été jugé, et se dit
+ * ainsi (`vergangen`) — jamais « Planung entspricht » tout court.
+ */
+export function urteilWort(urteil, abweichungen = 0, { vergangen = false } = {}) {
+  if (urteil === "entspricht" && vergangen) return "Vergangene Schicht: Gültigkeit, Arbeitszeit und Ort entsprechen, Personal und Material nicht mehr geprüft";
   if (urteil === "entspricht") return "Planung entspricht dem Sicherungsplan";
   if (urteil === "abweichung") return abweichungen === 1 ? "1 Abweichung vom Sicherungsplan" : `${abweichungen} Abweichungen vom Sicherungsplan`;
   return "Kontrolle offen";
