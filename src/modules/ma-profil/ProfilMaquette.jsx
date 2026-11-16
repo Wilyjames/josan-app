@@ -46,6 +46,7 @@ import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNF
 import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
+import { meineHandFahrten } from "../fahrgemeinschaft/meineFahrten.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen } from "../../ma/profilHilfen.js";
 export { p57aAn, MA_PROFIL_P57A_SCHALTER };
@@ -155,6 +156,29 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
+  // ------------------------------------------------------------
+  //  T44.9 · PORTAGE MQ_PROFIL — FZ-09 / audit 07-B-01 : LES FAHRTEN DU
+  //  « HANDWEG ». La carte ne lisait que les Fahrgemeinschaften CONFIRMÉES.
+  //  Une Fahrt où la Dispo inscrit quelqu'un À LA MAIN (domaine « Fahrten »,
+  //  state:fahrgemeinschaft) n'y paraissait jamais : l'homme lisait « tu n'es
+  //  dans aucune Fahrgemeinschaft » alors qu'il était inscrit dans la voiture.
+  //  Le portage était dans la zone morte Z4 ; l'écran vivant ne l'a jamais eu.
+  //  Clé `fahrgemeinschaft:handfahrten_ma`, AUS : la lecture ne part même pas
+  //  et la phrase « keiner » d'aujourd'hui reste exactement à sa place.
+  //  Le plafond des places côté porte ne bouge pas (clé plaetze_deckel).
+  // ------------------------------------------------------------
+  //  Le dépôt du Handweg se prend par l'espace de noms déjà importé (`fgRepo`),
+  //  pas par un import NOMMÉ de plus : les bancs qui montent cet écran doublent
+  //  ce module, et un import nommé absent de leur double les fait tous tomber.
+  //  S'il manque, la clé vaut AUS — comme toute lecture ratée.
+  //  L'accès passe par un try : un banc qui DOUBLE ce module n'expose pas
+  //  forcément ces deux-là, et vitest LÈVE à la lecture d'un export absent du
+  //  double — un import nommé de plus aurait fait tomber les sept bancs qui
+  //  montent cet écran. Absent : la clé vaut AUS, comme toute lecture ratée.
+  const handRepo = (() => { try { return fgRepo.fahrgemeinschaftRepository || null; } catch { return null; } })();
+  const handQK = (() => { try { return fgRepo.FAHRG_QK || null; } catch { return null; } })() || ["fahrgemeinschaft", "handweg-nicht-verfuegbar"];
+  const handAn = (() => { try { return schalterAn("fahrgemeinschaft:handfahrten_ma") === true && !!handRepo; } catch { return false; } })();
+  const handQ = useQuery({ queryKey: handQK, queryFn: () => handRepo.liste(), enabled: handAn });
 
   // Unterweisungen : sous viewAs, le seul magasin (dossier du Mitarbeiter regardé),
   // jamais la table que la politique `schulungen_eigene_select` rend à la SESSION.
@@ -378,7 +402,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const ich = (x) => x && ((me.id && x.maId === me.id) || clean(x.name) === clean(nm));
   const fgMeine = (fgQ.data || [])
     .filter((f) => (f.status === "Bestätigt" || f.status === "Problem") && f.datum >= heute && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)))
-    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4); const fgLeseFehler = () => !!(fgQ.isError || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")));   // REV 1111 D3
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4); const fgLeseFehler = () => !!(fgQ.isError || leseFehlerFuer(kleKey(fgRepo, "FAHRG_KEY")));
+  const fgHand = (handAn && !fgQ.isLoading) ? meineHandFahrten(handQ.data, { maId: me.id, name: nm }, heute) : [];   /* FZ-09 : AUS → liste vide, et rien n'a été lu */   // REV 1111 D3
   const eigenerKey = (k) => !!k && (k === me.id || k === String(nm || "").trim().toLowerCase());
   const eigen = (m) => (Object.entries(m || {}).find(([k]) => eigenerKey(k)) || [])[1] || null;
   const fgMelden = async (f) => {
@@ -811,7 +836,20 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </div>}
             {binFahrer && !nurLesen && <div className="mx-fg-a"><button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
           </div>;
-        }) : fgLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Fahrgemeinschaften konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div> : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+        }) : fgLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Fahrgemeinschaften konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div> : (handAn ? null : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>)}
+        {/*  FZ-09 — les Fahrten du Handweg : où, quand, avec qui on part. Lecture
+             seule, pas de nom d'autrui, pas d'adresse (meineHandFahrten).  */}
+        {fgHand.map((f) => <div className="mx-prof-fg" key={"h" + f.id} data-testid="ma-fg-handfahrt">
+          <div className="mx-prof-fgh">
+            <b>{"🚗 " + f.baustelle + " · " + (f.datum ? tag(f.datum) : "")}</b>
+            <span className="mx-mst b">{f.binFahrer ? tt("du fährst") : tt("du fährst mit")}</span>
+          </div>
+          <small>{[f.abfahrtZeit ? tt("Abfahrt") + " " + f.abfahrtZeit : null, f.treffpunkt ? tt("Treffpunkt") + " " + f.treffpunkt : null].filter(Boolean).join(" · ")}</small>
+        </div>)}
+        {/*  La phrase « keiner » attend LES DEUX sources : sans ça, elle dirait
+             « tu n'es dans aucune Fahrgemeinschaft » à quelqu'un que la Dispo
+             vient d'inscrire à la main. C'est le défaut même de 07-B-01.  */}
+        {handAn && !fgQ.isLoading && !handQ.isLoading && !fgMeine.length && !fgHand.length && <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
       </div>
     </section>);
   const fuss = (
