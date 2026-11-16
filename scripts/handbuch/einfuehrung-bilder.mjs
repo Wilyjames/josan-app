@@ -44,7 +44,7 @@ const OUT = process.env.JOSAN_EINF_OUT || resolve(ICI, "../../docs/handbuch/einf
 // (`?dev=dispo`, plus bas) et non le sol de staging : l'ancien nom n'y existe
 // plus, et la capture s'arrêtait sur « Profil introuvable ». C'est la MÊME
 // personne, renommée ; la ligne 273 échoue bruyamment si elle change encore.
-const PERSONNE = process.env.JOSAN_MA || "Dorian Hellmann";
+const PERSONNE = process.env.JOSAN_MA || "Enno Sandmark";
 const LANGUES = (process.argv[2] || "de,tr,en").split(",").map((s) => s.trim()).filter(Boolean);
 const NUR = process.argv[3] ? new Set(process.argv[3].split(",").map((s) => s.trim())) : null;
 const GERAETE = (process.env.JOSAN_GERAETE || "tel,pc").split(",").map((s) => s.trim());

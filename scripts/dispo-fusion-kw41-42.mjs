@@ -58,8 +58,8 @@ const tokens = (s) => t(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""
   .split(/\s+/).filter(Boolean);
 const tokGleich = (x, y) => x === y || (Math.min(x.length, y.length) >= 5 && lev(x, y) <= 1);
 /** La même personne écrite autrement : les mots du nom le plus court se
- *  retrouvent tous dans le plus long (« Alain Nguemnang » / « Alain Pierre
- *  Nguemnang », « Bashar » / « Bashar Alsaleh », « Honore » / « Honnore »). */
+ *  retrouvent tous dans le plus long (« Mikep Vegula » / « Mikep Kabuza
+ *  Nguemnang », « Bashar » / « Fuzobop Nedavur », « Honore » / « Honnore »). */
 function gleichePerson(n1, n2) {
   const a = tokens(n1), b = tokens(n2);
   if (!a.length || !b.length) return false;

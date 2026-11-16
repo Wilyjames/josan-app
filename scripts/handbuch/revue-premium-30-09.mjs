@@ -383,7 +383,7 @@ export const SCHIRME = [
   // démo l'app ne relit pas le réglage de l'appareil au chargement (le
   // chargement DEMO rend la main avant `applyUi`). Le thème se pose donc sur
   // la racine, comme `applyUi` le fait (`data-theme`), et la planche le dit.
-  { id: "sakra-mappe", titel: "Sakra-Mappe (vue Mitarbeiter, Heute)", porte: "vue Mitarbeiter › Heute", suche: "?dev=ma&mid=fabian-nack",
+  { id: "sakra-mappe", titel: "Sakra-Mappe (vue Mitarbeiter, Heute)", porte: "vue Mitarbeiter › Heute", suche: "?dev=ma&mid=arvid-brachfeld",
     themaDirekt: true,
     notiz: "Thème posé sur la racine (data-theme), comme applyUi : la vue Mitarbeiter de la démo n'a pas de bouton « Hell / Dunkel ».",
     oeffnen: async (p) => {

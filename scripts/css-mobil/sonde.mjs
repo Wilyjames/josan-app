@@ -223,7 +223,7 @@ async function main() {
     try {
       let sichten = f.sichten;
       if (sichten === "menue") { await rolleOeffnen(p, f.rolle); sichten = await p.evaluate(() => [...new Set([...document.querySelectorAll(".side [data-view]")].map((e) => e.getAttribute("data-view")))]); }
-      if (f.rolle === "MA") { await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await warte(p, 2500); sichten = sichten || await p.evaluate(() => [...document.querySelectorAll('.tabbar button[data-anker^="ma-tab-"]')].map((e) => "#" + e.getAttribute("data-anker"))); }   // portail Mitarbeiter : un Mitarbeiter de la démo (sans `mid`, « Kein Mitarbeiter-Datensatz »), ses 7 onglets
+      if (f.rolle === "MA") { await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await warte(p, 2500); sichten = sichten || await p.evaluate(() => [...document.querySelectorAll('.tabbar button[data-anker^="ma-tab-"]')].map((e) => "#" + e.getAttribute("data-anker"))); }   // portail Mitarbeiter : un Mitarbeiter de la démo (sans `mid`, « Kein Mitarbeiter-Datensatz »), ses 7 onglets
       else if (!TITEL) { await rolleOeffnen(p, f.rolle); await thema(p, f.th); sichten = sichten || await p.evaluate(() => ["", ...[...document.querySelectorAll(".mobbar [data-view]")].map((e) => e.getAttribute("data-view"))]); }
       for (const v of sichten) {
         if (v && v.startsWith("#")) { await p.evaluate((a) => { const e = document.querySelector(`.tabbar [data-anker="${a}"]`); if (e) e.click(); }, v.slice(1)); await warte(p, 1800); }

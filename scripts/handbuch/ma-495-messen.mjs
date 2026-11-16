@@ -2,7 +2,7 @@
 //  WORTLAUT 495 · LE MITARBEITER AU TELEPHONE, MESURE ET CAPTURE.
 //
 //    node scripts/handbuch/ma-495-messen.mjs <vorher|nachher> [--base http://localhost:5262]
-//         [--breite 375x812] [--dsf 3] [--mid dorian-hellmann]
+//         [--breite 375x812] [--dsf 3] [--mid enno-sandmark]
 //
 //  « sur ton tel l app a l air trop serrer et touffu » (Proprietaire, 08.10.2026).
 //  Une seule session de Chrome (l ecluse CHROME de la maison), l app locale

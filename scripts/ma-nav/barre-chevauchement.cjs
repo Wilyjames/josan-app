@@ -16,7 +16,7 @@ const recouvre = (a, b) => !!(a && b) && a.x < b.x + b.w && b.x < a.x + a.w && a
   let rot = 0;
   for (const [w, h] of TAILLES) {
     const p = await b.newPage({ viewport: { width: w, height: h } });
-    await p.goto(`http://localhost:${port}/?dev=ma&mid=dorian-hellmann`);
+    await p.goto(`http://localhost:${port}/?dev=ma&mid=enno-sandmark`);
     await p.waitForSelector(".mx-tabbar", { timeout: 30000 });
     await p.waitForTimeout(600);
     const rect = (sel) => p.evaluate((s) => {

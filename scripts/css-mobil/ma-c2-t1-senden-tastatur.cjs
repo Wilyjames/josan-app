@@ -4,7 +4,7 @@ const G=[[320,568],[360,640],[390,844],[430,932],[568,320],[667,375],[844,390],[
 const F=[["krank","Krank"],["sonst","Sonstig"],["gespraech","Gespräch"]];
 (async()=>{const b=await chromium.launch();let rot=0;const shot=process.argv[2];
 for(const [w,h] of G){const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:w<900,hasTouch:w<900});const p=await ctx.newPage();
-await p.goto("http://localhost:5173/?dev=ma&mid=dorian-hellmann",{waitUntil:"networkidle",timeout:60000});await p.waitForTimeout(2000);
+await p.goto("http://localhost:5173/?dev=ma&mid=enno-sandmark",{waitUntil:"networkidle",timeout:60000});await p.waitForTimeout(2000);
 for(const [k] of F){
  await p.click('[data-anker="ma-tab-chat"]').catch(()=>{});await p.waitForTimeout(800);
  await p.locator('[data-anker="ma-einreichen"]').first().click().catch(()=>{});await p.waitForTimeout(600);

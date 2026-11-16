@@ -49,12 +49,12 @@ for (const szene of SZENEN) for (const thema of ["hell", "dunkel"]) for (const [
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mobil, hasTouch: mobil, colorScheme: thema === "dunkel" ? "dark" : "light" });
   const p = await ctx.newPage();
   if (szene === "A") {
-    await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+    await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
     if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
     await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1200);
-    await p.click('[data-anker="ma-chat.fil.a_verwaltung_dorian-hellmann"]'); await p.waitForTimeout(2500);
+    await p.click('[data-anker="ma-chat.fil.a_verwaltung_enno-sandmark"]'); await p.waitForTimeout(2500);
   } else {
-    await p.goto(BASIS + "/ma/chat?dev=ma&mid=fabian-nack", { waitUntil: "domcontentloaded", timeout: 60000 });
+    await p.goto(BASIS + "/ma/chat?dev=ma&mid=arvid-brachfeld", { waitUntil: "domcontentloaded", timeout: 60000 });
     await p.waitForSelector(".maapp [data-anker=ma-tabbar]", { timeout: 120000 }); await p.waitForTimeout(1200);
     if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
     const sp = p.getByText(/Später einrichten/); if (await sp.count()) { await sp.first().evaluate((e) => e.click()); await p.waitForTimeout(600); }

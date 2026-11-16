@@ -309,7 +309,7 @@ async function oeffneDispo(browser, view, w, h) {
 async function oeffneMa(browser, w, h) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: "de-DE", timezoneId: "Europe/Berlin", hasTouch: true, isMobile: true });
   const page = await ctx.newPage();
-  await page.goto(`${BASIS}/?dev=ma&mid=fabian-nack`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASIS}/?dev=ma&mid=arvid-brachfeld`, { waitUntil: "domcontentloaded" });
   const spaeter = page.getByText("Später einrichten", { exact: false }).first();
   await spaeter.waitFor({ timeout: 120000 }).catch(() => {});
   if (await spaeter.isVisible().catch(() => false)) { await spaeter.click(); await page.waitForTimeout(1500); }

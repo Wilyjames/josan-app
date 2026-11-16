@@ -15,9 +15,9 @@ const G = [[320,568],[568,320],[360,640],[375,667],[667,375],[390,844],[844,390]
 const b = await chromium.launch(); const out = []; let rot = 0;
 for (const [w, h] of G) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900 }); const p = await ctx.newPage();
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1200);
-  await p.click('[data-anker="ma-chat.fil.a_verwaltung_dorian-hellmann"]'); await p.waitForTimeout(1200);
+  await p.click('[data-anker="ma-chat.fil.a_verwaltung_enno-sandmark"]'); await p.waitForTimeout(1200);
   const R = await p.evaluate((M) => {
     const R = []; const fil = document.querySelector(".chatwrap"); const bb = fil && fil.querySelector(".bubbles");
     if (!fil || !bb) return [{ art: "kein-faden" }];

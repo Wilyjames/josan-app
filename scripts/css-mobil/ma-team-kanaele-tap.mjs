@@ -1,5 +1,5 @@
 // 08.11.2026 · ma-v22-k5 (B.k5) · Team MA : le Sakra-Kanal et les groupes sur l'app RÉELLE
-// (dev `npx vite`, ?dev=ma&mid=dorian-hellmann&welt=ma → Team ; données de démonstration
+// (dev `npx vite`, ?dev=ma&mid=enno-sandmark&welt=ma → Team ; données de démonstration
 // ERFUNDEN, aucun réseau hors localhost : tout le reste est coupé). 14 tailles × clair/sombre.
 // Contrôles (verdict C.rel-css 20gr) :
 //   B1  fenêtre Sakra : la tête « Mitglieder & Kontakt » est le PREMIER élément sous le doigt
@@ -38,7 +38,7 @@ const b = await chromium.launch(); const aus = {}; let befunde = 0;
 for (const theme of ["light", "dark"]) for (const [w, h] of GROESSEN) {
   const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: true });
   await p.route("**/*", (r) => (new URL(r.request().url()).hostname === "localhost" ? r.continue() : r.abort()));
-  await p.goto(BASIS + "/?dev=ma&mid=dorian-hellmann&welt=ma", { waitUntil: "networkidle" });
+  await p.goto(BASIS + "/?dev=ma&mid=enno-sandmark&welt=ma", { waitUntil: "networkidle" });
   await p.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
   await p.getByRole("button", { name: /^Team/ }).first().tap(); await p.waitForTimeout(900);
   const R = [];

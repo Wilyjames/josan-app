@@ -313,7 +313,7 @@ export const probe = {
         //  fonction qui mentait :
         //   (a) LE REPERE. `button.innerText` commence par les INITIALES de
         //       l'avatar — la mesure elle-meme a enregistre
-        //       « AP\nAlain Pierre Nguemnang ». `startsWith(nom)` ne pouvait
+        //       « AP\nAlain Kabuza Vegula ». `startsWith(nom)` ne pouvait
         //       matcher AUCUN salarie sans photo, ni reel ni temoin. Le nom
         //       vit dans le <span> (App.jsx l.1873) : on lit LUI.
         //   (b) LA PREUVE D'ABSENCE. La branche d'echec rendait

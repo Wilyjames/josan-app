@@ -1,8 +1,8 @@
 // ============================================================
 //  09.11.2026 · MA-DESIGN-2c (finitions, A 02:35Z) — Heute « Alles zur Schicht » › Kontakte : les pastilles se
-//  chevauchent (pile de la maquette). Avec des initiales en LETTRES (dorian-hellmann : « FM », « FN »), la seconde
+//  chevauchent (pile de la maquette). Avec des initiales en LETTRES (enno-sandmark : « FM », « FN »), la seconde
 //  pastille couvrait la seconde lettre de la première. Elles ne se chevauchent plus (data-buchst) ; les autres piles
-//  gardent le chevauchement de la maquette. dorian-hellmann, 412 et 1440, clair et sombre : écart ≥ 0, 2 lettres lisibles.
+//  gardent le chevauchement de la maquette. enno-sandmark, 412 et 1440, clair et sombre : écart ≥ 0, 2 lettres lisibles.
 //  Serveur de dev LOCAL — jamais staging ni prod.
 //  Usage : node scripts/css-mobil/ma-heute-kontakte-av.mjs [url] [sortie.json] [--mutant]
 //   --mutant : la règle annulée (chevauchement rétabli) → rouge.
@@ -15,7 +15,7 @@ const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-heute
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
 for (const w of [412, 1440]) for (const thema of ["hell", "dunkel"]) {
   const p = await b.newPage({ viewport: { width: w, height: 900 } });
-  await p.goto(BASIS + "/?dev=ma&mid=dorian-hellmann"); await p.waitForSelector('[data-anker="ma-tabbar"]', { timeout: 120000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?dev=ma&mid=enno-sandmark"); await p.waitForSelector('[data-anker="ma-tabbar"]', { timeout: 120000 }); await p.waitForTimeout(2500);
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await p.locator('[data-anker="ma-tab-heute"]').first().click(); await p.waitForTimeout(2500);
   if (MUTANT) await p.addStyleTag({ content: ".maapp .mx-avs .mx-av:not(:first-child){margin-left:-7px!important}" });

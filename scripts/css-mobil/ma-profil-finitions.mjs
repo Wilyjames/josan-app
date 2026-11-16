@@ -5,7 +5,7 @@
 //   ② « Schriftart » est une pilule de la palette (coin ≥ moitié de la hauteur, ▾ texte effacé, ≥ 44 px, contraste ≥ 4,5:1), à 412 ET 1440 ;
 //   ③ les Lesebestätigungen du Team-Chat reviennent dans « MEINE UNTERWEISUNGEN & SCHULUNGEN » ([data-anker=profil.gruppen-nachweise]),
 //      au dessin palette (lignes .mx-mat), contraste ≥ 4,5:1.
-//  Monde réel (?dev=ma&mid=dorian-hellmann) et vide (?dev=ma&mid=milan-alder), 412 et 1440, clair et sombre.
+//  Monde réel (?dev=ma&mid=enno-sandmark) et vide (?dev=ma&mid=sverre-morgental), 412 et 1440, clair et sombre.
 //  App réelle du serveur de dev LOCAL ; réseau coupé hors localhost. Jamais staging ni prod.
 //  Usage : node scripts/css-mobil/ma-profil-finitions.mjs [url] [sortie.json] [--mutant]
 //   --mutant : les règles « B.finitions-ma » de profilStil.js retirées de la feuille posée, et le bloc ③ retiré → ROUGE attendu.
@@ -19,7 +19,7 @@ const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-profi
 const BORNE = { vide: 4450, reel: 4850 };
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
 const faelle = [];
-for (const [welt, mid] of [["reel", "dorian-hellmann"], ["vide", "milan-alder"]]) {
+for (const [welt, mid] of [["reel", "enno-sandmark"], ["vide", "sverre-morgental"]]) {
   for (const w of [412, 1440]) for (const thema of ["hell", "dunkel"]) faelle.push([welt, mid, w, thema]);
   faelle.push([welt, mid, 360, "hell"]);
 }

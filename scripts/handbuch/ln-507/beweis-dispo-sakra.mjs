@@ -59,7 +59,7 @@ try {
 
   // ---- la Sakra au téléphone : lecteur 475 puis signature au pad
   await page.emulate({ viewport: { width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" });
-  await page.goto(BASE + "/?dev=ma&mid=fabian-nack", { waitUntil: "domcontentloaded", timeout: 120000 });
+  await page.goto(BASE + "/?dev=ma&mid=arvid-brachfeld", { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForSelector('[data-anker="sakra-mappe-zu-oeffnen"]', { timeout: 90000 });
   await warte(1500);
   await page.evaluate(() => { const b = document.querySelector(".fl-skip"); if (b) b.click(); });
@@ -107,7 +107,7 @@ try {
   }
   // ---- la Checkliste et la Kontrolle : le meme ecran, le meme lecteur, le meme pad
   for (const [i, name] of [[1, "checkliste"], [2, "kontrolle"]]) {
-    await page.goto(BASE + "/?dev=ma&mid=fabian-nack", { waitUntil: "domcontentloaded", timeout: 120000 });
+    await page.goto(BASE + "/?dev=ma&mid=arvid-brachfeld", { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForSelector('[data-anker="sakra-mappe-zu-oeffnen"]', { timeout: 90000 });
     await warte(1500);
     await page.evaluate(() => { const b = document.querySelector(".fl-skip"); if (b) b.click(); });

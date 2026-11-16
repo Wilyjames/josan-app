@@ -3,7 +3,7 @@
 //  eine Antwort » (bande Josan en fin de page) flottait seule sous la 1re carte sur Plan, Material…, s'étirait au
 //  bureau jusqu'au bord droit et passait sur la liste de Team près du FAB. Le suivi d'un Antrag vit dans Team > Für
 //  dich > Gesendet : la pilule n'est plus sur aucun écran MA.
-//  Monde démo de la recette (?dev=ma&mid=…) : dorian-hellmann (réel, un Urlaub en attente) et milan-alder (vide, une
+//  Monde démo de la recette (?dev=ma&mid=…) : enno-sandmark (réel, un Urlaub en attente) et sverre-morgental (vide, une
 //  Krankmeldung en attente), les six onglets, 390 et 1440, clair et sombre : aucune phrase
 //  « wartet noch auf eine Antwort » visible ; Team garde l'Antrag dans « Gesendet ».
 //  Serveur de dev LOCAL — jamais staging ni prod.
@@ -17,7 +17,7 @@ const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTA
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-antrag-pille.json";
 const TABS = ["heute", "plan", "stunden", "chat", "tank", "material"];
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
-for (const mid of ["dorian-hellmann", "milan-alder"]) for (const w of [390, 1440]) for (const thema of ["hell", "dunkel"]) {
+for (const mid of ["enno-sandmark", "sverre-morgental"]) for (const w of [390, 1440]) for (const thema of ["hell", "dunkel"]) {
   const p = await b.newPage({ viewport: { width: w, height: 900 }, timezoneId: "Europe/Berlin" });
   await p.goto(BASIS + "/?dev=ma&mid=" + mid); await p.waitForSelector('[data-anker="ma-tabbar"]', { timeout: 120000 }); await p.waitForTimeout(2500);
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
@@ -31,4 +31,4 @@ for (const mid of ["dorian-hellmann", "milan-alder"]) for (const w of [390, 1440
   out.faelle[`${mid}-${w}-${thema}`] = f; rot += f.fehler.length; await p.close();
 }
 await b.close(); out.rot = rot;
-writeFileSync(AUS, JSON.stringify(out, null, 1) + "\n"); console.log(JSON.stringify({ mutant: MUTANT, rot, a: out.faelle["dorian-hellmann-390-hell"] })); process.exit(0);
+writeFileSync(AUS, JSON.stringify(out, null, 1) + "\n"); console.log(JSON.stringify({ mutant: MUTANT, rot, a: out.faelle["enno-sandmark-390-hell"] })); process.exit(0);

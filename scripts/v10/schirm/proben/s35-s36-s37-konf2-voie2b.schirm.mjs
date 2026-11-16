@@ -12,7 +12,7 @@
 //  N'ATTAQUE PAS la "poignee de main a deux hommes" (P-KETTE-MA2-V2) :
 //  le premier passage a deja tente Einladen une fois et — faute d'avoir
 //  trouve la ligne du temoin — a clique le PREMIER bouton "Einladen" de
-//  la page, qui appartenait a un des 66 reels (Alain Pierre Nguemnang) ;
+//  la page, qui appartenait a un des 66 reels (Mikep Kabuza Vegula) ;
 //  un email d'invitation lui a ete envoye. Erreur reconnue, consignee au
 //  rendu ; ne pas rejouer ce geste.
 // ============================================================

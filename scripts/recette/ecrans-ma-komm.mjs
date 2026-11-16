@@ -58,9 +58,9 @@ const BASE_ARG = opt("--base", "");
 const TAILLES = opt("--tailles", "390x844,1440x900").split(",").map((t) => t.split("x").map(Number));
 const ALLE_PROFILE = ["ma", ...HARNISCH_PROFILE];   // 16 = Mitarbeiter + master + les 14 de DROLE_ORDER
 const PROFILE = opt("--profils", "") ? opt("--profils", "").split(",") : ALLE_PROFILE;
-// 09.11 : le monde joué. MA : palette (défaut), ou le monde démo d'un Mitarbeiter (« réel » dorian-hellmann, « vide » milan-alder).
+// 09.11 : le monde joué. MA : palette (défaut), ou le monde démo d'un Mitarbeiter (« réel » enno-sandmark, « vide » sverre-morgental).
 // Dispo : komm (défaut) ou démo (« demo » : sans welt). Valeurs fermées : jamais un hôte, jamais une chaîne libre dans l'URL.
-const MA_WELTEN = { palette: "welt=palette&mid=ma-13", reel: "mid=dorian-hellmann", vide: "mid=milan-alder" };
+const MA_WELTEN = { palette: "welt=palette&mid=ma-13", reel: "mid=enno-sandmark", vide: "mid=sverre-morgental" };
 const DISPO_WELTEN = { komm: "&welt=komm", demo: "" };
 const MA_W = opt("--ma-welt", "palette"), DISPO_W = opt("--dispo-welt", "komm");
 if (!(MA_W in MA_WELTEN) || !(DISPO_W in DISPO_WELTEN)) { console.error(`monde inconnu (--ma-welt ${Object.keys(MA_WELTEN).join("|")} · --dispo-welt ${Object.keys(DISPO_WELTEN).join("|")})`); process.exit(2); }

@@ -15,10 +15,10 @@ const SEL = [".ter-text small", ".ter-titel", ".ter-abgesagt", ".umf-hinweis", "
 const b = await chromium.launch(); const out = []; let rot = 0;
 for (const thema of ["hell", "dunkel"]) {
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: thema === "dunkel" ? "dark" : "light" })).newPage();
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1200);
-  await p.click('[data-anker="ma-chat.fil.a_verwaltung_dorian-hellmann"]'); await p.waitForTimeout(1200);
+  await p.click('[data-anker="ma-chat.fil.a_verwaltung_enno-sandmark"]'); await p.waitForTimeout(1200);
   const R = await p.evaluate(({ M, SEL }) => {
     const bb = document.querySelector(".chatwrap .bubbles"); const z = document.createElement("div"); z.style.display = "contents";
     z.innerHTML = M.blasen + M.blasen.replace(/class="bub"/g, 'class="bub me"'); bb.appendChild(z);

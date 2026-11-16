@@ -215,7 +215,7 @@ async function main() {
     // devenus inventés (`scripts/demo/namen-ersetzen.mjs`). Ce script vise la
     // DÉMO (`?dev=dispo`) et non le sol de staging : l'ancien nom n'y existe
     // plus. C'est la MÊME personne, renommée.
-    const personne = "Dorian Hellmann";
+    const personne = "Enno Sandmark";
     await setLangue(page, "de");
     await page.evaluate(() => document.querySelector(".drp-btn")?.click());
     await sleep(300);

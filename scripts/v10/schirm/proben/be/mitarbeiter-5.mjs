@@ -898,7 +898,7 @@ export const GESTE = {
   //  `if(DEMO){meldeSchreiben(key);return;}`, posé AVANT le `istTeamModus()`
   //  qui appellerait `window.storage.set`). Le `setupOk:false` est posé sur les
   //  données de démonstration (grep
-  //  src/lib/demoData.js : les fiches `dorian-hellmann`, `timon-neuber` …),
+  //  src/lib/demoData.js : les fiches `enno-sandmark`, `gutar-mipavab` …),
   //  jamais sur une fiche de la campagne. Et LA PORTE DE RETOUR EXISTE, elle
   //  est visible et active dans le même écran : le « ✕ » de la barre de démo,
   //  que l'on grep par `className="demo-exit"`.
