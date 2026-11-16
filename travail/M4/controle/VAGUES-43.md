@@ -1,5 +1,7 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **08:24Z : V3 et V4 SUSPENDUS — liste incomplète (n°4 : 6 clés au lieu de 33 ; D14 : 31 au lieu de 33). md5 V3 et V4 FAUX. V1 et V2 tiennent. Refonte en cours.**
+
 Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DECISIONS 2026-11-16T07:55:38Z). Ordre M4 j06t : le CODE du 43 (gel **4672bbf22b**) en prod d'abord, PUIS V1 → V4, err24 après chaque vague ; une vague rouge = on retire SES clés seulement.
 
 ## Bases
