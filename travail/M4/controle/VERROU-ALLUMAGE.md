@@ -172,3 +172,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T17:12:20Z (M6) V4.g PROD POSÉ 17:12:07Z : 611 aaab743c486c → 644 6ec8b969c1db = cible. err24 +15 après 17:27:07Z.
 - 2026-11-16T17:13:10Z (M6) V5.b : journal V5.md + V5-patch.json (165 clés, 0/0 ; prod 644 6ec8b969c1db + patch = cible V5 eed6182cfd61 809). Staging attendu : 650 + 162 neuves = 812.
 - 2026-11-16T17:15:49Z (M6) V4.g err24 prod +2 (17:14:54Z) = 0. +15 après 17:27:07Z.
+- 2026-11-16T17:27:50Z (M6) V4 FINIE : err24 prod +15 = 0 (17:27:37Z, 0.27 h depuis 17:11:25Z). Prod 644 6ec8b969c1db.
