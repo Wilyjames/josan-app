@@ -1927,3 +1927,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:30Z · CTRL · ECARTS : sortie brute d'un banc (diff vitest) a affiché un extrait d'App.jsx avec un nom de personne dans ma session (jamais au dépôt/bus).
 
 - 17:34Z · CTRL · P60a 0ef4057a85, P57A+I5/C7 12f3082d96, P60b 4f02031294 CONFORMES ; C8 32aa05f4b3 NON CONFORME (w3f l.136 exige le texte exact de l'appel acteur) ; correction : la place après email ne suffit pas, recalage motivé de w3f nécessaire.
+
+- 17:35Z · CTRL · **V5.b RÉVISÉ CONFORME** (sans ln:postfach_tafel) : patch 164 ; staging attendu 811 5191adca2029 ; prod V5 808 565c9943092c ; chaîne V5b…V6 recalculée (V6 7cca724054fc 832), V1–V4 inchangées.
