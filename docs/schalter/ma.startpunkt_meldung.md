@@ -17,3 +17,15 @@ Au changement, un avis part aux destinataires de `STARTPUNKT_EMPFAENGER` (Krafts
 L'avis ne part **que si l'écriture est tenue** (`rueckmeldung(...).then(r => r.ok)`) : hors ligne, ou si le serveur refuse,
 rien n'est annoncé — on ne prévient pas d'un changement qui n'a pas eu lieu. C'est la différence avec la source du QCM,
 qui envoyait l'avis sans attendre ; le gel 39 attend cette confirmation, et l'item a été réécrit dessus.
+
+## T44.9 (16.11.2026) — le portage dans l'écran vivant, et le défaut qu'il a découvert
+
+Depuis `MQ_PROFIL=true` (`src/legacy/App.jsx:654`), `MaProfil` n'est plus monté : le champ « Startpunkt / Adresse » de l'écran vivant est celui de `ProfilMaquette.jsx` (`saveStart`), qui n'avait jamais reçu la cloche. Elle y est portée.
+
+**Le défaut.** La source lisait `kastenKarte(STARTPUNKT_SCHALTER) === "an"`. `readFromKarte()` ne prend AUCUN argument : elle rend la carte entière. Comparer un objet à `"an"` est toujours faux — **la cloche n'aurait jamais sonné, même la clé allumée**. La lecture se fait maintenant comme partout ailleurs dans App.jsx (l.2601, l.4040) : la carte d'abord, la clé ensuite.
+
+**Où est la décision.** `startpunktMeldungSenden({ ma, zeit, karte, senden })` dans `src/modules/notifications/startpunktMeldung.js` — sortie de l'écran pour être mesurable sans monter le profil. Elle rend le nombre d'avis mis en route, `0` quand rien ne part. Une carte illisible, une identité absente ou un envoi qui tombe valent tous `0` : le profil ne casse jamais parce qu'un avis n'est pas parti.
+
+**L'écriture tenue reste la règle.** `saveStart` passe la cloche en `nachOk`, appelé seulement dans la branche `r.ok` de `speichern` ; un refus ne sonne pas, et la garde « seulement si la valeur a changé » est intacte. Un seul envoi groupé pour les deux destinataires : pas de cloche en double.
+
+Banc : les clauses `T44.9 P60 (a)` de `src/__tests__/qcm/b9-startpunkt-sagt-sich-weiter.test.js` (décision mesurée dans les deux positions + clauses sur le fichier cible). Les clauses qui lisent `App.jsx` ne sont ni retirées ni désarmées : elles restent le contrôle d'assemblage de la zone morte.

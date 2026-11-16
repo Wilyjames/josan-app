@@ -72,3 +72,30 @@ export function startpunktGeaendertNotif({ ma = null, name = null, zeit = null }
     ziel: { view },
   }));
 }
+
+// ------------------------------------------------------------
+//  T44.9 · PORTAGE MQ_PROFIL — P60 (a). La DÉCISION d'envoyer, sortie de
+//  l'écran pour être mesurable sans monter le profil entier.
+//
+//  ⚠ CE QUE LA SOURCE FAISAIT, ET QUI NE POUVAIT PAS MARCHER. L'écran mort
+//  (App.jsx, MaProfil) lisait `kastenKarte(STARTPUNKT_SCHALTER) === "an"`.
+//  `readFromKarte()` ne prend AUCUN argument : elle rend la CARTE. La
+//  comparaison d'un objet à "an" est toujours fausse — la cloche n'aurait
+//  jamais sonné, même la clé allumée. On lit donc la carte PUIS la clé,
+//  comme partout ailleurs (App.jsx l.2601, l.4040).
+//
+//  Toute lecture ratée, et tout envoi qui tombe, valent AUS : le profil ne
+//  tombe jamais parce qu'un avis n'est pas parti. Rend le nombre d'avis mis
+//  en route (0 = rien n'est parti).
+// ------------------------------------------------------------
+export function startpunktMeldungSenden({ ma = null, name = null, zeit = null, karte = null, senden = null } = {}) {
+  try {
+    const k = (typeof karte === "function" ? karte() : karte) || {};
+    if (k[STARTPUNKT_SCHALTER] !== "an") return 0;
+    const avis = startpunktGeaendertNotif({ ma, name, zeit });
+    if (!avis.length || typeof senden !== "function") return 0;
+    const p = senden(avis);
+    if (p && typeof p.catch === "function") p.catch((err) => console.warn("[b9] startpunkt", err));
+    return avis.length;
+  } catch (err) { console.warn("[b9] startpunkt", err); return 0; }
+}

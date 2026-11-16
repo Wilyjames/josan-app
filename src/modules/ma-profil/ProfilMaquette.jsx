@@ -47,6 +47,8 @@ import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
+import { readFromKarte as kastenKarte } from "../../data/backendFlag.js";
+import { startpunktMeldungSenden } from "../notifications/startpunktMeldung.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
@@ -174,14 +176,28 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (nurLesen) return sperrHinweis();
     if (typeof mutiereStammdaten === "function") return mutiereStammdaten((roh) => ({ ...(roh || {}), mitarbeiter: ((roh && roh.mitarbeiter) || []).map((m) => (m && m.id === me.id ? { ...m, ...extra } : m)) })); return setStammdaten({ ...data.stammdaten, mitarbeiter: data.stammdaten.mitarbeiter.map((m) => (m.id === me.id ? { ...m, ...extra } : m)) });   // REV 1111 D2 : avec mutiereStammdaten (App), SA ligne rejouée sur la vérité fraîche — sans, l'ancien chemin
   };
-  const speichern = (extra, ok) => {
+  //  T44.9 P60 (a) : `nachOk` ne part QU'APRÈS une écriture tenue (r.ok). Les
+  //  appelants qui n'en passent pas se comportent exactement comme avant.
+  const speichern = (extra, ok, zurueck, nachOk) => {
     if (nurLesen) return sperrHinweis();
     rueckmeldung(updMe(extra), "app:stammdaten").then((r) => {
-      if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); else toast(tt(NICHT_GESPEICHERT), "warn");   // REV 1111 D1 : refusé → la saisie RESTE dans le champ, le refus se dit
+      if (r.ok) { toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); if (nachOk) { try { nachOk(r); } catch (err) { console.warn("[b9] startpunkt", err); } } } else toast(tt(NICHT_GESPEICHERT), "warn");   // REV 1111 D1 : refusé → la saisie RESTE dans le champ, le refus se dit
     }).catch((e) => toast(tt((e && e.message) || NICHT_GESPEICHERT), "err"));
   };
   const feld = (ref, v) => { try { if (ref.current) ref.current.value = v; } catch { /* démonté */ } };
-  const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || "")); };
+  // ------------------------------------------------------------
+  //  T44.9 · PORTAGE MQ_PROFIL — P60 (a) : LA CLOCHE « STARTPUNKT GEÄNDERT ».
+  //  B9 : le Startpunkt vaut tout de suite, et Kraftstoff et la Dispo doivent
+  //  l'apprendre — sans Antrag, sans Freigabe. L'avis vivait dans l'écran MORT
+  //  (App.jsx, MaProfil) ; l'écran vivant ne l'a jamais eu.
+  //  ⚠ LA SOURCE NE POUVAIT PAS MARCHER : elle lisait `kastenKarte(SCHALTER)`,
+  //  or `readFromKarte()` ne prend AUCUN argument et rend la CARTE — la
+  //  comparaison à "an" était donc toujours fausse. On lit ici comme partout
+  //  ailleurs dans App.jsx (l.2601, l.4040) : `kastenKarte()[SCHALTER]`.
+  //  Clé `ma:startpunkt_meldung`, AUS. Toute lecture ratée vaut AUS.
+  // ------------------------------------------------------------
+  const startpunktMelden = () => startpunktMeldungSenden({ ma: me, zeit: new Date().toISOString(), karte: kastenKarte, senden: (avis) => notificationsRepository.sendeAlle(avis) });
+  const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || ""), startpunktMelden); };
   // P010-3 : une saisie non vide qui n'est pas un numéro (6 à 15 chiffres, E.164) est refusée, rien n'est écrit ; vider reste possible.
   const telUngueltig = (roh, v) => String(roh || "").trim() !== "" && (v.length < 6 || v.length > 15);
   const saveTel = () => { const roh = refT.current ? refT.current.value : ""; const v = normTel(roh); if (telUngueltig(roh, v)) { markBad("pdT"); return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"), "warn"); } if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓", () => feld(refT, formatTel(me.tel))); };
