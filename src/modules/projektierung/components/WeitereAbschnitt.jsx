@@ -28,10 +28,10 @@ const urteil = (ok) => (ok == null ? "—" : ok ? "✓" : "✗");
 
 export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gesperrt, blattAngaben, toast }) {
   const [laeuft, setLaeuft] = useState(false);
-  const w = plan.weitere;
+  const w = plan && plan.weitere;
   if (!w) return null;
-  const gleisWerte = optionen.gleisWerte || {};
-  const posten = optionen.posten || {};
+  const gleisWerte = (optionen || {}).gleisWerte || {};
+  const posten = (optionen || {}).posten || {};
   const gleisSetzen = (gleis, k, v) => {
     const je = { ...(gleisWerte[gleis] || {}) };
     if (v === undefined) delete je[k]; else je[k] = v;

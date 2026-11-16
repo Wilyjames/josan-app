@@ -127,7 +127,7 @@ describe("③ les cohérences croisées", () => {
     const sicht = prueflisteAuswerten(modell, plan, null);
     const p = punkt(sicht, "b_v_offen");
     expect(p.zustand).toBe(Z.ABWEICHUNG);
-    expect(p.gemeldet).toContain("geschwindigkeit_2_9_fehlt");
+    expect(p.alarmCodes).toContain("geschwindigkeit_2_9_fehlt");
     expect(p.blockiert).toBe(true);
     expect(sicht.hinweise.some((h) => h.name === "b_v_offen")).toBe(false);
   });
@@ -159,7 +159,7 @@ describe("③ les cohérences croisées", () => {
     const n = fall({ ngl1: { massnahme: [4, 5] } });
     const s = prueflisteAuswerten(n.modell, n.plan, null);
     expect(punkt(s, "b_gesperrt_nachbar")).toMatchObject({ zustand: Z.OFFEN, blockiert: true });
-    expect(punkt(s, "b_massnahme").gemeldet).toContain("mehrere_massnahmen_angekreuzt");
+    expect(punkt(s, "b_massnahme").alarmCodes).toContain("mehrere_massnahmen_angekreuzt");
   });
 
   it("Warnsystem ↔ 3.6 : 2.12 éteint des chaînes et 3.6 reste vide → ouvert, bloquant ; l'Anlage 3 revient au Prüfer", () => {

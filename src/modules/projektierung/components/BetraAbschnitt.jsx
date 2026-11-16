@@ -160,3 +160,6 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
     </section>
   );
 }
+
+// L'audit de rendu de la maison (audit-schirm-rendu) peint le composant par défaut de chaque fichier d'écran.
+export default BetraAbschnitt;

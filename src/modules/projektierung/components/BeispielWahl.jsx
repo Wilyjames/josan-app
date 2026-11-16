@@ -39,3 +39,6 @@ export function BeispielWahl({ onWahl, beispiele = BEISPIELE }) {
     </div>
   );
 }
+
+// L'audit de rendu de la maison (audit-schirm-rendu) peint le composant par défaut de chaque fichier d'écran.
+export default BeispielWahl;

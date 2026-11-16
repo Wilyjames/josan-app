@@ -49,7 +49,7 @@ export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl,
     return () => { lebt = false; };
   }, [datei, seite]);
 
-  if (!blaetter.length) return null;
+  if (!blaetter || !blaetter.length) return null;
   const blatt = blaetter[Math.min(blattNr, blaetter.length - 1)];
   const schluessel = String(Math.min(blattNr, blaetter.length - 1));
   const aktuell = bild && bild.seite === seite ? bild : null;

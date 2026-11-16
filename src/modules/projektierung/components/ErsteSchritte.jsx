@@ -41,3 +41,6 @@ export function ErsteSchritte({ schritt, beispiel = false, offen = true }) {
     </details>
   );
 }
+
+// L'audit de rendu de la maison (audit-schirm-rendu) peint le composant par défaut de chaque fichier d'écran.
+export default ErsteSchritte;

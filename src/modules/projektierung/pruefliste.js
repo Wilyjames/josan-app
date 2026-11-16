@@ -84,7 +84,7 @@ function kontext(modell, plan, haus) {
 
 const bezug = (h) => h.gleis || h.abschnitt || h.name || h.maschine || (h.km != null ? `km ${km(h.km)}` : "");
 /** Les alertes déjà rendues par le module pour ce point. */
-const gemeldet = (k, punkt) => k.hinweise.filter((h) => punkt.bereits.includes(h.code));
+const alarmeVon = (k, punkt) => k.hinweise.filter((h) => punkt.bereits.includes(h.code));
 const meldungText = (liste) => [...new Set(liste.map((h) => (bezug(h) ? `${h.code} (${bezug(h)})` : h.code)))].join("; ");
 
 /** Pour chaque Abschnitt 1 : la valeur doit être là. */
@@ -380,7 +380,7 @@ function eintragVon(pruefliste, id) {
 
 function punktAuswerten(punkt, k, pruefliste) {
   const eintrag = eintragVon(pruefliste, punkt.id);
-  const basis = { ...punkt, bereits: [...punkt.bereits], verweis: [...punkt.verweis], erwaehnt: [...new Set(k.hinweise.filter((h) => punkt.verweis.includes(h.code)).map((h) => h.code))], gemeldet: [], quittiert: false, wer: null, wann: null, bemerkung: (pruefliste && pruefliste.punkte && pruefliste.punkte[punkt.id] && pruefliste.punkte[punkt.id].bemerkung) || null };
+  const basis = { ...punkt, bereits: [...punkt.bereits], verweis: [...punkt.verweis], erwaehnt: [...new Set(k.hinweise.filter((h) => punkt.verweis.includes(h.code)).map((h) => h.code))], alarmCodes: [], quittiert: false, wer: null, wann: null, bemerkung: (pruefliste && pruefliste.punkte && pruefliste.punkte[punkt.id] && pruefliste.punkte[punkt.id].bemerkung) || null };
   const mitEintrag = (r) => ({ ...basis, ...r, wer: eintrag ? eintrag.wer : null, wann: eintrag ? eintrag.wann || null : null });
   const fn = PRUEFUNG[punkt.pruefung];
   if (!fn) return mitEintrag({ zustand: Z.OFFEN, beleg: null, blockiert: punkt.schwere !== SCHWERE.INFO });
@@ -393,14 +393,14 @@ function punktAuswerten(punkt, k, pruefliste) {
   }
 
   let r = fn(k);
-  const alarme = gemeldet(k, punkt);
+  const alarme = alarmeVon(k, punkt);
   // Une alerte déjà rendue par le module fait l'écart, quelle que soit la valeur lue.
   if (alarme.length) r = abw([r.beleg, meldungText(alarme)].filter(Boolean).join("; "));
   const schlecht = r.zustand === Z.OFFEN || r.zustand === Z.ABWEICHUNG;
   // Acquitté seulement pour la preuve vue : si elle change, l'acquittement tombe.
   const quittiert = schlecht && punkt.schwere !== SCHWERE.SPERREND && Boolean(eintrag) && (eintrag.beleg ?? null) === (r.beleg ?? null);
   const blockiert = schlecht && (punkt.schwere === SCHWERE.SPERREND || (punkt.schwere === SCHWERE.ZU_QUITTIEREN && !quittiert));
-  return { ...basis, ...r, gemeldet: alarme.map((h) => h.code), quittiert, wer: quittiert ? eintrag.wer : null, wann: quittiert ? eintrag.wann || null : null, blockiert };
+  return { ...basis, ...r, alarmCodes: alarme.map((h) => h.code), quittiert, wer: quittiert ? eintrag.wer : null, wann: quittiert ? eintrag.wann || null : null, blockiert };
 }
 
 const leererZaehler = () => ({ [Z.ERFUELLT]: 0, [Z.OFFEN]: 0, [Z.NICHT_ZUTREFFEND]: 0, [Z.ABWEICHUNG]: 0, gesamt: 0, blockiert: 0, quittiert: 0 });
@@ -427,7 +427,7 @@ export function prueflisteAuswerten(modell, plan, pruefliste, { haus } = {}) {
   // l'écart vient d'une alerte existante ne la répète pas).
   const hinweise = [];
   for (const p of punkte) {
-    if (p.modus !== MODUS.AUTOMATISCH || !p.blockiert || p.gemeldet.length) continue;
+    if (p.modus !== MODUS.AUTOMATISCH || !p.blockiert || p.alarmCodes.length) continue;
     const sperrend = p.schwere === SCHWERE.SPERREND;
     const code = p.zustand === Z.ABWEICHUNG
       ? (sperrend ? PRUEFLISTE_CODE.ABWEICHUNG_SPERREND : PRUEFLISTE_CODE.ABWEICHUNG)
