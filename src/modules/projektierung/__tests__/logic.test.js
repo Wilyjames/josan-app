@@ -53,7 +53,10 @@ describe("① du SiPla à la Projektierung, d'un trait", () => {
       warngeber: { jeRichtung: 1, gesamt: 2, abstandM: 30 },
     });
     expect(b.gueltigVom).toEqual({ datum: "09.03.2026", uhrzeit: "08:00" });
-    expect(plan.hinweise).toEqual([]);
+    expect(b).toMatchObject({ verfahren: "handschalter", einschaltArt: "handschalter", blattArt: "warnsystem", quelle: "DGUV Regel 101-024, Anhang 4.1" });
+    // 110 km/h pendant les travaux sous 120 km/h autorisés : une seule alerte,
+    // celle qui demande si la vitesse réduite vaut sur toute l'approche.
+    expect(plan.hinweise).toEqual([{ code: "la_annaeherung_pruefen", gleis: "ngl1" }]);
   });
 
   it("édition 2023 : la ligne du signal s'appelle « Wa 2 »", () => {
@@ -77,10 +80,18 @@ describe("② quand il n'y a pas de Projektierung à faire", () => {
     expect(plan.abschnitt3["3.7"]).toBe("Asp mit direktem Zugriff auf die Versicherten");
   });
 
-  it("mesure sans règle (ATWS, mesure 4) : la colonne porte l'erreur, rien n'est inventé", () => {
+  it("ATWS (mesure 4) : la feuille sort avec la détection technique, et la colonne se signale sans modèle signé", () => {
     const plan = planen(siplaModell(schulfall({ ngl1: { massnahme: 4 } })));
-    expect(plan.tabelle31[1]).toMatchObject({ gleis: "ngl1", fehler: "ngl_massnahme_ohne_regel" });
-    expect(plan.hinweise).toContainEqual({ code: "ngl_massnahme_ohne_regel", gleis: "ngl1" });
+    expect(plan.tabelle31[1]).toMatchObject({ gleis: "ngl1", sperrung: "Nein", festeAbsperrung: "Nein", frist: 25, annaeherungsstrecke: 840, signal: "Ja" });
+    expect(plan.hinweise).toContainEqual({ code: "tabelle31_ohne_vorbild", gleis: "ngl1" });
+    expect(plan.blaetter).toHaveLength(1);
+    expect(plan.blaetter[0]).toMatchObject({ verfahren: "atws", einschaltArt: "technisch", einschaltung: "TD" });
+  });
+
+  it("mesure que le module ne calcule pas (persönliches Warngerät, mesure 7) : la colonne porte l'erreur, rien n'est inventé", () => {
+    const plan = planen(siplaModell(schulfall({ ngl1: { massnahme: 7 } })));
+    expect(plan.tabelle31[1]).toMatchObject({ gleis: "ngl1", fehler: "persoenliches_warngeraet_nicht_zugelassen" });
+    expect(plan.hinweise).toContainEqual({ code: "persoenliches_warngeraet_nicht_zugelassen", gleis: "ngl1" });
     expect(plan.blaetter).toEqual([]);
   });
 });

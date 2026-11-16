@@ -49,6 +49,9 @@ const NAMEN_BREITE = 240;
  * @param {{x:number,y:number,w:number,h:number}} rahmen  cadre, y vers le BAS
  * @returns positions prêtes à tracer, ou {fehler}
  */
+/** Ce que le dessin écrit au-dessus d'un poste, selon ce qui déclenche le signal. */
+const KUERZEL = Object.freeze({ handschalter: "HFE", technisch: "TD", posten: "Sipo" });
+
 export function schema(blatt, rahmen) {
   const L = blatt && blatt.links;
   const R = blatt && blatt.rechts;
@@ -101,12 +104,18 @@ export function schema(blatt, rahmen) {
       { x0, x1: zone.x0, y: streckeY, meter: L.annaeherungsstreckeM },
       { x0: zone.x1, x1, y: streckeY, meter: R.annaeherungsstreckeM },
     ],
-    symbole: [
-      { art: "posten", x: x0, y: symbolY, kuerzel: "HFE" },
+    // Au Beginn der Annäherungsstrecke : le poste à Handschalter, le point
+    // de détection, ou l'Außenposten qui donne lui-même le signal.
+    symbole: blatt.blattArt === "postenplan" ? [
+      { art: "posten", x: x0, y: symbolY, kuerzel: KUERZEL.posten },
+      { art: "posten", x: (zone.x0 + zone.x1) / 2, y: symbolY, kuerzel: KUERZEL.posten },
+      { art: "posten", x: x1, y: symbolY, kuerzel: KUERZEL.posten },
+    ] : [
+      { art: "posten", x: x0, y: symbolY, kuerzel: KUERZEL[blatt.einschaltArt] || KUERZEL.handschalter },
       { art: "warngeber", x: zone.x0, y: symbolY, kuerzel: "WG" },
       { art: "zentrale", x: (zone.x0 + zone.x1) / 2, y: symbolY, kuerzel: "Zentrale" },
       { art: "warngeber", x: zone.x1, y: symbolY, kuerzel: "WG" },
-      { art: "posten", x: x1, y: symbolY, kuerzel: "HFE" },
+      { art: "posten", x: x1, y: symbolY, kuerzel: KUERZEL[blatt.einschaltArt] || KUERZEL.handschalter },
     ],
   };
 }

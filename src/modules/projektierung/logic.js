@@ -10,7 +10,9 @@
 //    · le Sicherheitszuschlag reste à 25 s ;
 //    · le nombre de Warngeber se calcule : un tous les 30 m, ou tous les 27 m.
 // ============================================================
-import { STANDARD, blaetter, spalte31, warngeberAnzahl } from "./regeln.js";
+import { EINSCHALTUNG_WORT, STANDARD, blaetter, gleisRechnung, spalte31, warngeberAnzahl } from "./regeln.js";
+import { regelwerk } from "./regelwerk.js";
+import { festeAbsperrung } from "./festeAbsperrung.js";
 import { pruefen } from "./pruefungen.js";
 import { gleisStatus } from "./schema.js";
 import * as W from "./blattWortlaut.js";
@@ -59,21 +61,49 @@ export function arbeitsstelle(abschnitte1) {
   return { art: wandernd ? "wandernd" : punktuell ? "punktuell" : fest ? "fest" : null, laengeM, bemerkung, rot, wandernd: Boolean(wandernd || punktuell) };
 }
 
+/** Ce que le plan dit lui-même d'un réglage : la Räumzeit de l'Abschnitt 1
+ *  vaut pour les voies de travail averties (la plus longue, s'il y en a
+ *  plusieurs). */
+export function erkannteWerte(modell) {
+  const zeiten = (modell.abschnitte1 || []).map((a) => a.raeumzeitS).filter((x) => typeof x === "number");
+  return zeiten.length ? { raeumzeitAglS: Math.max(...zeiten) } : {};
+}
+
 /**
  * @param {object} modell     rendu par siplaModell()
- * @param {object} optionen   planKmAbsteigend, abstandWarngeberM, eigenerName…
+ * @param {object} optionen   le dossier : planKmAbsteigend, einschaltungWahl,
+ *                            eigenerName, et tout paramètre de regelwerk.js ;
+ *                            `haus` = les réglages de la maison (même forme)
  */
 export function planen(modell, optionen = {}) {
-  const hinweise = [...(modell.hinweise || []), ...pruefen(modell, optionen)];
+  // Trois étages, du plus général au plus précis : la maison, ce que le plan
+  // dit lui-même, puis ce que le planificateur a réglé sur ce dossier.
+  const { haus, ...dossier } = optionen;
+  const rw = regelwerk(haus, erkannteWerte(modell), {
+    sicherheitszuschlagS: dossier.zuschlagS, raeumzeitNglS: dossier.raeumzeitS, ...dossier,
+  });
+  const opt = { ...dossier, werte: rw.werte };
+  const hinweise = [...(modell.hinweise || []), ...pruefen(modell, opt)];
+  for (const v of rw.verstoesse) hinweise.push({ code: v.code, name: v.parameter });
   const schluessel = (g) => `${g.art}${g.nr}`;
 
-  const tabelle31 = modell.gleise.map((g) => ({ gleis: schluessel(g), name: g.name, ...spalte31(g, optionen) }));
+  const rechnungen = modell.gleise.map((g) => ({ gleis: schluessel(g), ...gleisRechnung(g, opt) }));
+  const tabelle31 = modell.gleise.map((g) => ({ gleis: schluessel(g), name: g.name, ...spalte31(g, opt) }));
   for (const s of tabelle31) if (s.fehler) hinweise.push({ code: s.fehler, gleis: s.gleis });
+  for (const r of rechnungen) for (const code of r.hinweise || []) hinweise.push({ code, gleis: r.gleis });
 
-  const noetig = modell.gleise.some((g) => g.massnahme === 5);
-  const absperrposten = modell.gleise.some((g) => g.massnahme === 8);
+  const noetig = rechnungen.some((r) => r.projektierung);
+  const absperrposten = rechnungen.some((r) => r.verfahren === "absperrposten");
   const erstes = modell.abschnitte1[0] || {};
   const ort = arbeitsstelle(modell.abschnitte1);
+
+  const festeAbsperrungen = modell.gleise
+    .filter((g, i) => String(rechnungen[i].verfahren || "").startsWith("feste_absperrung"))
+    .map((g) => ({ gleis: schluessel(g), name: g.name || schluessel(g), ...festeAbsperrung(g, opt) }));
+  for (const f of festeAbsperrungen) {
+    if (f.fehler) hinweise.push({ code: f.fehler, gleis: f.gleis });
+    for (const code of f.hinweise || []) hinweise.push({ code, gleis: f.gleis });
+  }
 
   const abschnitt3 = {
     nebenDemGleis: modell.abschnitte1.some((a) => a.nebenDemGleis),
@@ -91,13 +121,14 @@ export function planen(modell, optionen = {}) {
 
   let liste = [];
   if (noetig) {
-    const r = blaetter(modell.gleise.map((g) => ({ ...g, name: g.name || schluessel(g) })), optionen);
+    const r = blaetter(modell.gleise.map((g) => ({ ...g, name: g.name || schluessel(g) })), opt);
     if (r.fehler) hinweise.push({ code: r.fehler, gleis: r.gleis });
     else {
       for (const h of r.hinweise) hinweise.push({ code: h });
-      const abstand = optionen.abstandWarngeberM ?? STANDARD.abstandWarngeberM;
+      const abstand = rw.werte.abstandWarngeberM;
       const wg = ort.laengeM != null ? warngeberAnzahl(ort.laengeM, abstand) : null;
-      if (!wg || wg.fehler) hinweise.push({ code: "warngeber_laenge_fehlt" });
+      const mitSystem = r.blaetter.some((b) => b.blattArt === "warnsystem");
+      if (!mitSystem) { /* des postes seuls : pas de Warngeber à compter */ } else if (!wg || wg.fehler) hinweise.push({ code: "warngeber_laenge_fehlt" });
       // Dès que le calcul sort de l'usage de la maison (1 + 1), le dire :
       // quatre feuilles signées gardent 1 + 1 pour 200 m de chantier mobile.
       else if (wg.jeRichtung > STANDARD.warngeberJeRichtung) hinweise.push({ code: "warngeber_berechnet", laengeM: ort.laengeM, abstandM: abstand, gesamt: wg.gesamt });
@@ -114,13 +145,19 @@ export function planen(modell, optionen = {}) {
         arbeitsgleisbereich: (agl && agl.name) || erstes.strecke || null,
         vonNach: bornes,
         bemerkung: ort.bemerkung, roteZeile: ort.rot, wanderndeBaustelle: ort.wandernd,
-        warngeber: wg && !wg.fehler ? wg : { jeRichtung: STANDARD.warngeberJeRichtung, gesamt: 2, abstandM: abstand, abdeckungM: 2 * abstand },
-        zentrale: STANDARD.zentrale, einschaltung: STANDARD.einschaltung,
-        warnsignal: STANDARD.warnsignal, warnsignalpegelDbA: STANDARD.warnsignalpegelDbA,
+        // Un plan de postes n'a ni centrale ni Warngeber : ces cases restent vides.
+        warngeber: b.blattArt !== "warnsystem" ? null
+          : wg && !wg.fehler ? wg : { jeRichtung: STANDARD.warngeberJeRichtung, gesamt: 2, abstandM: abstand, abdeckungM: 2 * abstand },
+        zentrale: b.blattArt === "warnsystem" ? STANDARD.zentrale : null,
+        einschaltung: EINSCHALTUNG_WORT[b.einschaltArt] || null,
+        warnsignal: STANDARD.warnsignal, warnsignalpegelDbA: rw.werte.warnsignalpegelDbA,
         stoerschallpegel: W.STOERSCHALL_SIEHE_SEITE_1,
         besonderheiten: W.BESONDERHEITEN,
       }));
     }
   }
-  return { projektierungNoetig: noetig, tabelle31, abschnitt3, blaetter: liste, arbeitsstelle: ort, hinweise };
+  return {
+    projektierungNoetig: noetig, tabelle31, abschnitt3, blaetter: liste, arbeitsstelle: ort, hinweise,
+    festeAbsperrungen, rechnungen, regelwerk: { werte: rw.werte, herkunft: rw.herkunft },
+  };
 }

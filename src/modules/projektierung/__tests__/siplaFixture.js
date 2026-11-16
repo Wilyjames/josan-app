@@ -95,7 +95,7 @@ export function abschnitt1({ art = "wandernd", laengeM = "60,00", kmVon = "12,40
 }
 
 /** Bloc 2.1.x : mesures 1 et 2, sous-case « höchstens 20 km/h ». */
-export function arbeitsgleis({ name = "9999-1, von Musterstadt nach Beispielheim", km = "von km 12,400 bis km 13,000", massnahme = 1, hoechstens20 = false } = {}) {
+export function arbeitsgleis({ name = "9999-1, von Musterstadt nach Beispielheim", km = "von km 12,400 bis km 13,000", massnahme = 1, hoechstens20 = false, warnung = false } = {}) {
   return [
     z(`Arbeitsgleis (Freie Strecke von/nach; Bahnhof Gleis Nr.): ${name}`),
     z("Lage der Arbeitsstelle (km von/bis):"),
@@ -104,12 +104,18 @@ export function arbeitsgleis({ name = "9999-1, von Musterstadt nach Beispielheim
     z("Sicherungsmaßnahme  |  Ausschlusskriterium"),
     z(`1 ${kasten(massnahme === 1)} es finden keine Fahrten statt  |  [ ] Belastung des Fahrdienstleiters`),
     z(`2 ${kasten(massnahme === 2)} es finden Fahrten im Arbeitsgleis statt  |  [ ] Baustellenspezifische Gründe`),
+    z(`${kasten(warnung)} Warnung mittels ATWS/Sipo`),
     z(`${kasten(hoechstens20)} Fahren mit höchstens 20 km/h`),
+    z(`3 ${kasten(massnahme === 3)} ATWS und Überwachungsposten  |  [ ] tGefährdung größer tBauzeit`),
+    z(`4 ${kasten(massnahme === 4)} Sicherungsposten mit Handschalter für Warnsystem und  |  [ ] Baustellenspezifische Gründe`),
+    z(`5 ${kasten(massnahme === 5)} Benachrichtigung von Arbeitsstellen auf der freien Strecke [ ] Gleis im Bahnhof`),
+    z(`6 ${kasten(massnahme === 6)} persönliches Warngerät mit zusätzlichem Überwachungs- [ ] persönliche Warnung (derzeit nicht zugelassen)`),
+    z(`7 ${kasten(massnahme === 7)} Sicherungsposten  |  [ ] keine Sicht auf den Beginn der Annäherungsstrecke`),
   ];
 }
 
 /** Bloc 2.2.x : `massnahme` 1…8, ou une liste pour cocher deux mesures. */
-export function nachbargleis({ name = "9999-2, von Beispielheim nach Musterstadt", km = "von km 12,400 bis km 13,000", massnahme = 5, erhoehung = false } = {}) {
+export function nachbargleis({ name = "9999-2, von Beispielheim nach Musterstadt", km = "von km 12,400 bis km 13,000", massnahme = 5, erhoehung = false, sicherungsposten = false, asa = false, besondere = false } = {}) {
   const an = (n) => kasten(Array.isArray(massnahme) ? massnahme.includes(n) : massnahme === n);
   return [
     z(`Nachbargleis (Freie Strecke von/nach; Bahnhof Gleis Nr.): ${name}`),
@@ -118,15 +124,17 @@ export function nachbargleis({ name = "9999-2, von Beispielheim nach Musterstadt
     z("Die Arbeiten werden durchgeführt"),
     z("[X] im gesperrten Arbeitsgleis oder im Baugleis"),
     z(`${kasten(erhoehung)} Erhöhung der Sicherheitsfrist`),
+    z(`${kasten(besondere)} siehe Abschnitt 2.13 (Besondere Sicherungsmaßnahme)`),
+    z(`${kasten(asa)} Signalabhängige Arbeitsstellen-Sicherungsanlage (AKA L90 nur Strecken Ma-Stg und Han-Wü`),
     z(`1 ${an(1)} UV - Sperrung  |  [ ] Belastung des Fahrdienstleiters`),
     z(`2 ${an(2)} Feste Absperrung  |  [ ] Gleisabstand zu gering`),
-    z(`3 ${an(3)} Signalabhängige Arbeitsstellen-Sicherungsanlage  |  [ ] nicht vorhanden`),
+    z(`3 ${an(3)} Feste Absperrung in Kombination mit ATWS  |  [ ] tGefährdung größer tBauzeit`),
     z(`4 ${an(4)} ATWS  |  [ ] Baustellenspezifische Gründe`),
     z(`5 ${an(5)} Sicherungsposten mit Handschalter für Warnsystem  |  [ ] Baustellenspezifische Gründe`),
     z(`6 ${an(6)} Benachrichtigung von Arbeitsstellen auf der freien Strecke [ ] Gleis im Bahnhof`),
     z(`7 ${an(7)} persönliches Warngerät mit zusätzlichem  |  [ ] persönliche Warnung derzeit nicht zugelassen`),
     z("8 Absperrposten oder Sicherungsposten (gleichberechtigte Sicherungsmaßnahmen)"),
-    z(`${an(8)} Absperrposten  |  [ ] Sicherungsposten`),
+    z(`${an(8)} Absperrposten  |  ${kasten(sicherungsposten)} Sicherungsposten`),
   ];
 }
 

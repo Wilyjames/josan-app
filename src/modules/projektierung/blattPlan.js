@@ -21,7 +21,10 @@
 //  Les signatures ne sont jamais fabriquées : la colonne reste vide.
 // ============================================================
 import { kmText, schema } from "./schema.js";
-import { AUFTRAGSORT_FREIE_STRECKE, EINSCHALTUNG_HFE, EINSCHALTUNG_TD } from "./blattWortlaut.js";
+import {
+  AUFTRAGSORT_FREIE_STRECKE, EINSCHALTUNG_HFE, EINSCHALTUNG_TD,
+  LEGENDE_HFE as W_LEGENDE_HFE, LEGENDE_SIPO as W_LEGENDE_SIPO, LEGENDE_TD as W_LEGENDE_TD,
+} from "./blattWortlaut.js";
 
 export const SEITE = Object.freeze({ breite: 842, hoehe: 595 });
 
@@ -52,6 +55,13 @@ export function umbrechen(text, max, size, fett, messen) {
  * @param {object} optionen  { nr, von, status, planer:{firma,name,datum}, pruefer:{…} }
  * @returns {{elemente:Array, ueberlaeufe:Array<{feld:string,text:string}>}}
  */
+/** La légende du dessin : ce que vaut le symbole posé au Beginn der Annäherungsstrecke. */
+const LEGENDE = Object.freeze({
+  handschalter: W_LEGENDE_HFE,
+  technisch: W_LEGENDE_TD,
+  posten: W_LEGENDE_SIPO,
+});
+
 export function blattPlan(blatt, messen, optionen = {}) {
   const el = [];
   const ueberlaeufe = [];
@@ -154,7 +164,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
   // ── Remarque sous le dessin ──
   rect(27, 268, 420, 40, { strich: 0.8 });
   absatz(blatt.bemerkung, 31, 278, 412, { size: 7, fett: true, zeilen: 4, feld: "bemerkung" });
-  absatz("Schema: km-Achse maßstäblich. HFE = Sicherungsposten mit Handschalter am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere.", 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
+  absatz(LEGENDE[blatt.blattArt === "postenplan" ? "posten" : blatt.einschaltArt] || LEGENDE.handschalter, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
 
   // ── ATWS Konfiguration ──
   const R0 = 327;

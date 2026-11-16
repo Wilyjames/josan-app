@@ -26,6 +26,8 @@ import { hinweisBezug, hinweisText } from "../hinweisText.js";
 import { offeneSipla, schichtenZumPlan } from "../wochenplan.js";
 import { kmText } from "../schema.js";
 import { blattPdf } from "../blatt.js";
+import { PARAMETER } from "../regelwerk.js";
+import { lfSignalisierung } from "../lfSignalisierung.js";
 
 const REIHEN = [
   ["sperrung", "Sperrung"], ["festeAbsperrung", "Feste Absperrung"], ["raeumzeit", "Räumzeit [s]"],
@@ -34,6 +36,26 @@ const REIHEN = [
 ];
 const ART_CHIP = { [HINWEIS_ART.SPERREND]: "kf-chip orange", [HINWEIS_ART.ZU_QUITTIEREN]: "kf-chip grau", [HINWEIS_ART.INFO]: "kf-chip grau" };
 const ART_WORT = { [HINWEIS_ART.SPERREND]: "muss korrigiert werden", [HINWEIS_ART.ZU_QUITTIEREN]: "bitte prüfen", [HINWEIS_ART.INFO]: "zur Kenntnis" };
+// Les réglages offerts à l'écran : [paramètre, libellé]. Les autres gardent
+// leur valeur par défaut ; tous sont décrits, avec leur source, dans regelwerk.js.
+const REGEL_ZAHLEN = [
+  ["sicherheitszuschlagS", "Sicherheitszuschlag [s]"], ["raeumzeitAglS", "Räumzeit im gewarnten Arbeitsgleis [s]"],
+  ["raeumzeitNglS", "Räumzeit im Nachbargleis [s]"], ["abstandWarngeberM", "Abstand der Warngeber [m]"],
+  ["faElementLaengeM", "Feste Absperrung: Länge eines Elements [m]"], ["faUeberstandM", "Feste Absperrung: Überstand je Seite [m]"],
+];
+const REGEL_WAHLEN = [
+  ["asVerfahren", "Ermittlung der Annäherungsstrecke"], ["laVerfahren", "Herabgesetzte Geschwindigkeit gilt"], ["einschaltungWahl", "Einschaltung, wenn die BzS sie offen lässt"],
+];
+const WAHL_WORT = {
+  tabelle: "nach amtlicher Tabelle", stufe: "nächste Stufe von 20 km/h, dann Formel", formel: "genaue Geschwindigkeit, Formel",
+  durchgehend: "auf der ganzen Annäherungsstrecke", arbeitsstelle: "nur an der Arbeitsstelle (Langsamfahrstelle)",
+  handschalter: "Sicherungsposten mit Handschalter", technisch: "technische Detektion", posten: "Sicherungsposten ohne Warnsystem",
+};
+const WAHL_WERTE = { asVerfahren: PARAMETER.asVerfahren.werte, laVerfahren: PARAMETER.laVerfahren.werte, einschaltungWahl: ["handschalter", "technisch", "posten"] };
+const HERKUNFT_WORT = ["Standard", "Vorgabe des Hauses", "aus dem Plan gelesen", "hier eingestellt"];
+const LF_FELDER = [["kmVon", "Beginn [km]"], ["kmBis", "Ende [km]"], ["vKmh", "Geschwindigkeit [km/h]"], ["bremsweg", "Bremsweg der Strecke [m]"]];
+const LF_RICHTUNG = { beide: "beide Fahrtrichtungen", steigend: "nur in Richtung steigender Kilometer", fallend: "nur in Richtung fallender Kilometer" };
+const zahlOderLeer = (text) => { const t = String(text).trim().replace(",", "."); return t === "" || !Number.isFinite(Number(t)) ? undefined : Number(t); };
 const zelle = (v) => (v == null ? "—" : v === "gestrichen" ? "—" : String(v));
 
 export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
@@ -42,7 +64,14 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
   const [absteigend, setAbsteigend] = useState(false);
   const weeks = useMemo(() => (data && Array.isArray(data.weeks) ? data.weeks : []), [data]);
   const offen = useMemo(() => offeneSipla(weeks, lesung && lesung.modell.kopf.nummer ? [lesung.modell.kopf.nummer] : []), [weeks, lesung]);
-  const plan = useMemo(() => (lesung ? planen(lesung.modell, { planKmAbsteigend: absteigend }) : null), [lesung, absteigend]);
+  const [regeln, setRegeln] = useState({});
+  const [lf, setLf] = useState({ kmVon: "", kmBis: "", vKmh: "", bremsweg: "", richtung: "beide" });
+  const regelSetzen = (k, wert) => setRegeln((alt) => { const neu = { ...alt }; if (wert === undefined || wert === "") delete neu[k]; else neu[k] = wert; return neu; });
+  const plan = useMemo(() => (lesung ? planen(lesung.modell, { planKmAbsteigend: absteigend, ...regeln }) : null), [lesung, absteigend, regeln]);
+  const lfPlan = useMemo(() => {
+    if (!lf.kmVon || !lf.kmBis) return null;
+    return lfSignalisierung({ kmVon: lf.kmVon, kmBis: lf.kmBis, vKmh: zahlOderLeer(lf.vKmh), richtungen: lf.richtung === "beide" ? undefined : [lf.richtung] }, { lfBremswegM: zahlOderLeer(lf.bremsweg) });
+  }, [lf]);
   const schichten = useMemo(() => (lesung ? schichtenZumPlan(weeks, lesung.modell.kopf) : null), [weeks, lesung]);
 
   async function dateiLesen(datei) {
@@ -119,6 +148,33 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
         </div>
       </section>}
 
+      {plan && <section className="sec" data-anker="projektierung-regeln">
+        <div className="sec-h"><span className="sec-n">⚙️</span><span className="sec-t">{tt("RECHENREGELN")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Jede Regel hat einen Standardwert und eine Quelle. Ein Wert außerhalb der Grenzen einer Regel wird nicht übernommen.")}</div>
+          <div className="table-scroll"><table className="tbl"><thead><tr>
+            <th>{tt("Regel")}</th><th>{tt("Wert")}</th><th>{tt("Herkunft")}</th><th>{tt("Quelle")}</th></tr></thead>
+            <tbody>
+              {REGEL_ZAHLEN.map(([k, wort]) => (
+                <tr key={k}><td>{tt(wort)}</td>
+                  <td><input className="inp num" inputMode="decimal" data-anker={`projektierung-regel-${k}`} value={regeln[k] ?? ""} placeholder={plan.regelwerk.werte[k] ?? "—"}
+                    onChange={(e) => regelSetzen(k, zahlOderLeer(e.target.value))} /></td>
+                  <td>{tt(HERKUNFT_WORT[regeln[k] != null ? 3 : plan.regelwerk.herkunft[k] === 2 ? 2 : 0])}</td>
+                  <td className="fns">{PARAMETER[k].quelle}</td></tr>))}
+              {REGEL_WAHLEN.map(([k, wort]) => (
+                <tr key={k}><td>{tt(wort)}</td>
+                  <td><select className="inp" data-anker={`projektierung-regel-${k}`} value={regeln[k] ?? (PARAMETER[k] ? plan.regelwerk.werte[k] : "")} onChange={(e) => regelSetzen(k, e.target.value)}>
+                    {!PARAMETER[k] && <option value="">—</option>}
+                    {WAHL_WERTE[k].map((w) => <option key={w} value={w}>{tt(WAHL_WORT[w])}</option>)}</select></td>
+                  <td>{tt(HERKUNFT_WORT[regeln[k] != null ? 3 : 0])}</td>
+                  <td className="fns">{PARAMETER[k] ? PARAMETER[k].quelle : ""}</td></tr>))}
+              <tr><td>{tt("Maschineneigene Warnanlage im nicht gesperrten Gleis (150 m mehr)")}</td>
+                <td><input type="checkbox" data-anker="projektierung-regel-maschine" checked={regeln.maschineneigeneWarnanlage === true} onChange={(e) => regelSetzen("maschineneigeneWarnanlage", e.target.checked ? true : undefined)} /></td>
+                <td>{tt(HERKUNFT_WORT[regeln.maschineneigeneWarnanlage ? 3 : 0])}</td><td className="fns">{PARAMETER.maschineneigeneWarnanlage.quelle}</td></tr>
+            </tbody></table></div>
+        </div>
+      </section>}
+
       {plan && plan.hinweise.length > 0 && <section className="sec" data-anker="projektierung-hinweise">
         <div className="sec-h"><span className="sec-n">⚠️</span><span className="sec-t">{tt("HINWEISE")} ({plan.hinweise.length})</span></div>
         <div className="sec-b">
@@ -139,14 +195,47 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
           <div className="table-scroll"><table className="tbl"><thead><tr>
             <th>{tt("Gewarnt vor Fahrten in")}</th><th className="r">{tt("Beginn der AS links")}</th><th className="r">{tt("AS links [m]")}</th>
             <th className="r">{tt("Arbeitsstelle [m]")}</th><th className="r">{tt("AS rechts [m]")}</th><th className="r">{tt("Beginn der AS rechts")}</th>
-            <th className="r">{tt("Warngeber je Richtung")}</th></tr></thead>
+            <th className="r">{tt("Warngeber je Richtung")}</th><th>{tt("Einschaltung")}</th><th>{tt("Quelle")}</th></tr></thead>
             <tbody>{plan.blaetter.map((b, i) => (
               <tr key={i}><td>{b.schutzgleise.join(" / ")}</td><td className="r tnum b">{kmText(b.links.beginnKm)}</td><td className="r tnum">{b.links.annaeherungsstreckeM}</td>
                 <td className="r tnum">{b.ausdehnungM}</td><td className="r tnum">{b.rechts.annaeherungsstreckeM}</td><td className="r tnum b">{kmText(b.rechts.beginnKm)}</td>
-                <td className="r tnum">{b.warngeber.jeRichtung}</td></tr>))}
+                <td className="r tnum">{b.warngeber ? b.warngeber.jeRichtung : "—"}</td>
+                <td>{b.einschaltArt ? tt(WAHL_WORT[b.einschaltArt]) : "—"}</td><td className="fns">{b.quelle || "—"}</td></tr>))}
             </tbody></table></div>
         </div>
       </section>}
+
+      {plan && plan.festeAbsperrungen.length > 0 && <section className="sec" data-anker="projektierung-fa">
+        <div className="sec-h"><span className="sec-n">🚧</span><span className="sec-t">{tt("FESTE ABSPERRUNG")} ({plan.festeAbsperrungen.length})</span></div>
+        <div className="sec-b">
+          <div className="table-scroll"><table className="tbl"><thead><tr>
+            <th>{tt("Nachbargleis")}</th><th className="r">{tt("km von – bis")}</th><th className="r">{tt("Länge [m]")}</th>
+            <th className="r">{tt("Elemente")}</th><th className="r">{tt("Pfosten")}</th><th className="r">{tt("Mindesthöhe über Schienenoberkante [m]")}</th></tr></thead>
+            <tbody>{plan.festeAbsperrungen.map((f) => (
+              <tr key={f.gleis}><td>{f.name}</td><td className="r tnum">{f.fehler ? "—" : `${kmText(f.kmVon)} – ${kmText(f.kmBis)}`}</td><td className="r tnum b">{zelle(f.gesamtM)}</td>
+                <td className="r tnum">{zelle(f.elemente)}</td><td className="r tnum">{zelle(f.pfosten)}</td><td className="r tnum">{f.hoeheMinM != null ? String(f.hoeheMinM).replace(".", ",") : "—"}</td></tr>))}
+            </tbody></table></div>
+        </div>
+      </section>}
+
+      <section className="sec" data-anker="projektierung-lf">
+        <div className="sec-h"><span className="sec-n">🔻</span><span className="sec-t">{tt("LF-SIGNALISIERUNG EINER LANGSAMFAHRSTELLE")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Die Langsamfahrstelle steht in der Betra, nicht im Sicherungsplan. Der Bremsweg der Strecke steht im VzG und wird nie geraten.")}</div>
+          <div className="no-print">
+            {LF_FELDER.map(([k, wort]) => <label key={k}>{tt(wort)}{" "}<input className="inp num" inputMode="decimal" data-anker={`projektierung-lf-${k}`} value={lf[k]} onChange={(e) => setLf((alt) => ({ ...alt, [k]: e.target.value }))} />{" "}</label>)}
+            <select className="inp" data-anker="projektierung-lf-richtung" value={lf.richtung} onChange={(e) => setLf((alt) => ({ ...alt, richtung: e.target.value }))}>
+              {Object.keys(LF_RICHTUNG).map((r) => <option key={r} value={r}>{tt(LF_RICHTUNG[r])}</option>)}</select>
+          </div>
+          {lfPlan && lfPlan.fehler && <div className="hint"><span className="kf-chip orange">{tt("muss korrigiert werden")}</span>{" "}{tt(hinweisText(lfPlan.fehler))}</div>}
+          {lfPlan && !lfPlan.fehler && <div className="table-scroll"><table className="tbl"><thead><tr>
+            <th>{tt("Fahrtrichtung")}</th><th className="r">{tt("Lf 1 (Kennziffer)")}</th><th className="r">{`Lf 1 [km]`}</th><th className="r">{`Lf 2 [km]`}</th><th className="r">{`Lf 3 [km]`}</th></tr></thead>
+            <tbody>{lfPlan.richtungen.map((r) => (
+              <tr key={r.richtung}><td>{tt(LF_RICHTUNG[r.richtung])}</td><td className="r tnum">{lfPlan.kennziffer}</td>
+                <td className="r tnum b">{kmText(r.lf1Km)}</td><td className="r tnum b">{kmText(r.lf2Km)}</td><td className="r tnum b">{kmText(r.lf3Km)}</td></tr>))}
+            </tbody></table></div>}
+        </div>
+      </section>
 
       {schichten && <section className="sec" data-anker="projektierung-schichten">
         <div className="sec-h"><span className="sec-n">🔗</span><span className="sec-t">{tt("SCHICHTEN ZU DIESEM PLAN")} ({schichten.schichten.length})</span></div>

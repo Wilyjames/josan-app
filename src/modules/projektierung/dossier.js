@@ -20,6 +20,7 @@
 //  un chiffre périmé.
 // ============================================================
 import { planen } from "./logic.js";
+import { PARAMETER, regelwerk } from "./regelwerk.js";
 
 export const ZUSTAND = Object.freeze({ ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", EXPORTIERT: "exportiert" });
 
@@ -28,9 +29,13 @@ const SPERREND = new Set([
   "kein_sicherungsplan", "mehrere_massnahmen_angekreuzt", "keine_massnahme_angekreuzt", "geschwindigkeit_2_9_fehlt",
   "geschwindigkeit_fehlt", "geschwindigkeit_ueber_grenze", "km_fehlt", "sicherheitsfrist_fehlt",
   "ngl_massnahme_ohne_regel", "agl_massnahme_ohne_regel", "gleisart_unbekannt",
+  // Ce qui manque pour calculer, ou ce que le module ne sait pas calculer.
+  "raeumzeit_fehlt", "einschaltung_waehlen", "parameter_ausserhalb_regel", "besondere_massnahme_2_13",
+  "agl_2_beide_unterkaestchen", "persoenliches_warngeraet_nicht_zugelassen",
+  "la_geschwindigkeit_ueber_tabelle", "frist_ausserhalb_tabelle",
 ]);
 /** Ce qui se lit sans rien demander. */
-const NUR_INFO = new Set(["mehrere_blaetter_schutzgleis_nennen", "ausgabe_unbekannt"]);
+const NUR_INFO = new Set(["mehrere_blaetter_schutzgleis_nennen", "ausgabe_unbekannt", "fa_element_fehlt"]);
 
 export const HINWEIS_ART = Object.freeze({ SPERREND: "sperrend", ZU_QUITTIEREN: "zu_quittieren", INFO: "info" });
 
@@ -44,9 +49,11 @@ export function hinweisArt(code) {
 export const hinweisSchluessel = (h) => [h.code, h.gleis || h.abschnitt || h.name || h.maschine || (h.km != null ? String(h.km) : "")].join("|");
 
 /** Les champs d'une voie que le planificateur peut saisir quand le PDF ne les donne pas. */
-export const KORREKTUR_FELDER = Object.freeze(["vArbeitKmh", "kmVon", "kmBis", "massnahme"]);
+export const KORREKTUR_FELDER = Object.freeze(["vArbeitKmh", "vZulKmh", "kmVon", "kmBis", "massnahme", "raeumzeitS"]);
 /** Les réglages d'un dossier. */
-const OPTION_FELDER = Object.freeze(["planKmAbsteigend", "abstandWarngeberM"]);
+/** Les réglages d'un dossier : le sens du plan, le déclenchement quand la
+ *  BzS laisse le choix, et tout paramètre du jeu de règles. */
+export const OPTION_FELDER = Object.freeze(["planKmAbsteigend", "einschaltungWahl", ...Object.keys(PARAMETER)]);
 
 /** Le plan lu, avec les valeurs saisies posées dessus. Les alertes de lecture
  *  qu'une saisie a levées disparaissent ; le plan lu n'est jamais modifié. */
@@ -132,6 +139,8 @@ export function korrigieren(dossier, { gleis, feld, wert, akteur, zeit }) {
 export function optionSetzen(dossier, { feld, wert, akteur, zeit }) {
   if (!wer(akteur)) return { fehler: "akteur_fehlt" };
   if (!OPTION_FELDER.includes(feld)) return { fehler: "feld_unbekannt" };
+  // Une valeur hors des bornes d'une règle officielle n'entre pas au dossier.
+  if (PARAMETER[feld] && wert != null && regelwerk({ [feld]: wert }).verstoesse.length) return { fehler: "wert_ausserhalb_regel" };
   const basis = geoeffnet(dossier, akteur, zeit);
   const neu = { ...basis, optionen: { ...basis.optionen, [feld]: wert }, planer: wer(akteur), geaendert: zeit };
   neu.spur = spur(neu, "option_gesetzt", akteur, zeit, { feld, wert });

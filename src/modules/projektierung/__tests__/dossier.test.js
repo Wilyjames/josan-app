@@ -19,7 +19,12 @@ import { schulfall } from "./siplaFixture.js";
 const PLANER = { id: "u-1", name: "A. Planer" };
 const PRUEFER = { id: "u-2", name: "B. Pruefer" };
 const T = (n) => `2026-03-0${n}T10:00:00.000Z`;
-const neu = (mehr) => dossierAnlegen({ id: "d-1", modell: siplaModell(schulfall(mehr)), datei: { name: "plan.pdf", sha256: "abc" }, akteur: PLANER, zeit: T(1) }).dossier;
+// Le cas d'école de ces bancs roule à la vitesse locale pendant les travaux :
+// l'alerte « la vitesse réduite vaut-elle sur toute l'approche ? » a son
+// propre banc (logic.test.js) et ne se mêle pas au parcours du dossier.
+const OHNE_LA = { vzul: { agl1: 120, ngl1: 110, ngl2: 80 } };
+const fall = (mehr = {}) => schulfall({ ...mehr, tabellen: { ...OHNE_LA, ...mehr.tabellen } });
+const neu = (mehr) => dossierAnlegen({ id: "d-1", modell: siplaModell(fall(mehr)), datei: { name: "plan.pdf", sha256: "abc" }, akteur: PLANER, zeit: T(1) }).dossier;
 const ok = (r) => { expect(r.fehler).toBeUndefined(); return r.dossier; };
 
 describe("① un dossier naît d'un plan lu", () => {
@@ -46,7 +51,9 @@ describe("② ce que le PDF ne donne pas se saisit", () => {
     const d2 = ok(korrigieren(d, { gleis: "ngl1", feld: "vArbeitKmh", wert: 80, akteur: PLANER, zeit: T(2) }));
     expect(d2.korrekturen).toEqual({ ngl1: { vArbeitKmh: { wert: 80, von: PLANER, zeit: T(2) } } });
     expect(planVon(d2).blaetter[0].links.annaeherungsstreckeM).toBe(560);
-    expect(offenVorPruefung(d2)).toEqual([]);
+    // 80 km/h saisis sous une vitesse locale de 110 : la feuille sort, et le
+    // module demande si la vitesse réduite vaut bien sur toute l'approche.
+    expect(offenVorPruefung(d2).map((o) => o.code)).toEqual(["la_annaeherung_pruefen"]);
     // Le plan lu, lui, n'a pas bougé.
     expect(d2.modell.gleise[1].vArbeitKmh).toBeNull();
   });
@@ -61,7 +68,7 @@ describe("② ce que le PDF ne donne pas se saisit", () => {
   it("refus : voie inconnue, champ inconnu, valeur qui n'est pas un nombre", () => {
     const d = neu();
     expect(korrigieren(d, { gleis: "ngl9", feld: "vArbeitKmh", wert: 80, akteur: PLANER, zeit: T(2) }).fehler).toBe("gleis_unbekannt");
-    expect(korrigieren(d, { gleis: "ngl1", feld: "vZulKmh", wert: 80, akteur: PLANER, zeit: T(2) }).fehler).toBe("feld_unbekannt");
+    expect(korrigieren(d, { gleis: "ngl1", feld: "name", wert: 80, akteur: PLANER, zeit: T(2) }).fehler).toBe("feld_unbekannt");
     expect(korrigieren(d, { gleis: "ngl1", feld: "vArbeitKmh", wert: "80", akteur: PLANER, zeit: T(2) }).fehler).toBe("wert_ungueltig");
   });
 

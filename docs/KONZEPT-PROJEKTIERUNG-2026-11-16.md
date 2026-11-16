@@ -1,6 +1,6 @@
 # KONZEPT Projektierung : du SiPla à la Projektierung ATWS, automatiquement
 
-Version 2 du 16.11.2026, après relecture complète page par page, tenue à jour pendant la construction : les sections 10, 10 bis et 13 disent ce qui est écrit et ce qui reste.
+Version 3 du 16.11.2026 (la généralisation : section 12 bis). Version 2 après relecture complète page par page, tenue à jour pendant la construction : les sections 10, 10 bis et 13 disent ce qui est écrit et ce qui reste.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -372,7 +372,7 @@ Le reste du tableau de la section 10 bis (droits d'écriture, Verlauf, notificat
 Chaque réponse fixe une règle du module. En attendant, la valeur par défaut indiquée est celle des 19 feuilles, sauf là où elle est signalée comme une erreur.
 
 1. **Sicherheitszuschlag et Räumzeit** — *répondu le 16.11.2026 pour le Zuschlag : « Le zuschlag tu peux laisser à 25 ».* Reste ouvert : la Räumzeit de 5 s annoncée dans quatre plans entre-t-elle dans la Frist ? (défaut : 0, avec une alerte)
-2. **Paliers de vitesse** : le passage au palier de 20 km/h supérieur est-il la règle voulue, et que vaut-elle au-delà de 160 km/h ? (défaut : oui ; refus au-delà de 160)
+2. **Paliers de vitesse** : répondu par la source officielle (section 12 bis) — le tableau de la DGUV Regel 101-024 redonne les 20 valeurs du corpus et va jusqu'à 280 km/h ; reste à dire si 70 et 90 km/h suivent le tableau (défaut posé) ou le palier de 20 km/h.
 3. **Deux voies voisines bout à bout à des vitesses différentes** (NW1-26-04085) : une feuille à deux côtés différents (560 | 700), ou la plus grande valeur partout ? (défaut : par côté ; jamais la plus petite)
 4. **Deux voies voisines parallèles** (NW5-26-01876) : une feuille par voie, chacune nommant la voie protégée ? (défaut : oui)
 5. **Chantier ponctuel** : une feuille pour toute la plage de km, comme aujourd'hui, ou une par point ? Et quel texte de remarque ? (défaut : une feuille, remarque « punktuelle Arbeitsstelle », longueur du point)
@@ -393,6 +393,85 @@ La question de la version 1 sur « Ro 5 » ou « Wa 2 » est résolue par la lec
 
 Répondu aussi le 16.11.2026 : « La vitesse dépend toujours, donc ça varie ». Le module ne porte aucune vitesse par défaut : elle se lit dans le tableau 2.9 de chaque plan, et son absence arrête la feuille.
 
+## 12 bis La généralisation : toute voie, toute mesure, des règles réglables
+
+Demande du propriétaire, 16.11.2026 : le module ne s'arrête pas aux plans déposés. Il sert pour toute voie, toute configuration et tout matériel qui demande une Projektierung (ATWS, signalisation Lf, etc.), cherche lui-même les règles qui lui manquent, et ses règles de calcul sont soit détectées dans le plan, soit réglables. Cette section dit ce qui a été trouvé, ce qui est écrit, et ce qui reste à trancher. Elle remplace, là où elles se contredisent, les sections 4.1, 4.2 et 11.
+
+### Les sources trouvées
+
+| Source (publique) | Ce qu'elle fixe | Où dans le module |
+|---|---|---|
+| DGUV Regel 101-024, 4.5 | Sicherheitsfrist = Räumzeit + Sicherheitszuschlag ; Zuschlag de 15 s en règle, 10 s au moins ; Räumzeit d'au plus 20 s avec des postes et 30 s avec un système automatique dans une voie de travail non fermée ; vitesse non portée au tableau → la vitesse supérieure ; Frist au multiple de 5 supérieur | `regelwerk.js`, `regeln.js` |
+| DGUV Regel 101-024, Anhang 4.1 et 4.3 | Annäherungsstrecken de 25 à 280 km/h, Frist de 10 à 45 s | `annaeherungTabellen.js` |
+| DGUV Regel 101-024, Anhang 4.2, étendu par FBBAU-004 (10.05.2024) | Annäherungsstrecken quand la Langsamfahrstelle ne couvre que le chantier : vitesse locale jusqu'à 300 km/h, vitesse au chantier de 50 à 200 km/h (1 352 valeurs) | `annaeherungTabellen.js` |
+| DGUV Regel 101-024, 4.3, 5.7, 5.8 | Absperrposten jusqu'à 160 km/h ; au-delà de 200 km/h la voie de travail se ferme ; Feste Absperrung d'au moins 0,75 m au-dessus du rail | alertes de `regeln.js`, `festeAbsperrung.js` |
+| Vordruck 132.0118V10, catalogue 2.1 et 2.2, pieds du tableau 3.1 | Les mesures (voie de travail 1 à 7, voie voisine 1 à 8) ; Überwachungsposten : Frist de 20 à 35 s ; installation d'avertissement propre à une machine dans une voie non fermée : 150 m de plus | `regelwerk.js` |
+| Signalbuch (Ril 301) | Lf 1 au Bremsweg de la ligne avant la zone, Lf 2 à son début, Lf 3 à sa fin ; la Kennziffer vaut la vitesse divisée par dix | `lfSignalisierung.js` |
+
+Les tableaux sont **recopiés**, pas recalculés : c'est le tableau qui fait foi. Le banc recoupe la copie par la formule — les Anhang 4.1 et 4.3 valent partout v × t / 3,6 à la dizaine supérieure ; le tableau des Langsamfahrstellen suit un freinage de 1,6 m/s² à trois cases près, celles que la règle de 2008 arrondit autrement. Les tableaux de FBBAU-004 n'existent qu'en image : ils ont été lus à l'œil, bande par bande, puis recoupés case par case par cette formule.
+
+**Ce que cela change pour les 20 valeurs du corpus : rien.** Le « palier de 20 km/h » de la section 4.2 était une lecture du corpus ; le tableau officiel redonne les mêmes 20 valeurs (110 → colonne 120 → 840 m ; 150 → colonne 160 → 1120 m). Il diffère du palier en trois endroits que le corpus ne contient pas : 70 km/h (490 m au lieu de 560), 90 km/h (630 au lieu de 700), et sous 25 km/h (180 m au lieu de 140 : le tableau est là plus prudent). Le module lit désormais le tableau ; le palier reste disponible en réglage.
+
+### Les règles réglables
+
+Chaque valeur qui entre dans un calcul est un paramètre de `regelwerk.js`, avec sa valeur par défaut, ses bornes quand une règle officielle en fixe, et sa source affichée à l'écran. Trois étages, du plus général au plus précis : les réglages de la maison, ce que le plan dit lui-même (la Räumzeit de l'Abschnitt 1), ce que le planificateur règle sur le dossier. Une valeur hors des bornes d'une règle officielle n'est pas reprise ; elle sort en alerte bloquante.
+
+| Paramètre | Défaut | Bornes | Détecté dans le plan |
+|---|---|---|---|
+| Sicherheitszuschlag | 25 s (maison) | 10 s au moins | non |
+| Räumzeit, voie de travail avertie | aucune : se lit ou se saisit | 0 à 60 s | oui, Abschnitt 1 |
+| Räumzeit, voie voisine | 0 s (on n'y entre pas) | 0 à 60 s | la case « Erhöhung der Sicherheitsfrist » demande la saisie |
+| Façon de calculer l'Annäherungsstrecke | tableau officiel | tableau, palier puis formule, vitesse exacte | — |
+| Vitesse réduite | vaut sur toute l'approche | toute l'approche, ou seulement au chantier (Anhang 4.2) | non : le SiPla ne porte pas l'étendue de la Langsamfahrstelle |
+| Installation d'avertissement propre à une machine | non | + 150 m quand oui | non |
+| Déclenchement, quand la BzS écrit « ATWS/Sipo » | aucun : se choisit | Handschalter, détection technique, postes | non |
+| Écart entre Warngeber | 30 m | 1 à 100 m | non |
+| Feste Absperrung : longueur d'un élément, dépassement | aucune : propre au système | — | non |
+| Lf : Bremsweg de la ligne | aucun : se lit dans le VzG | 100 à 1500 m | non |
+
+Ce qu'aucune source publique ne fixe n'a **pas** de valeur par défaut : le module demande la valeur plutôt que d'en proposer une.
+
+### Chaque mesure du catalogue a son procédé
+
+| Voie | Mesure | Procédé | Feuille |
+|---|---|---|---|
+| Arbeitsgleis | 1, pas de circulation | fermeture | aucune |
+| Arbeitsgleis | 2 + « höchstens 20 km/h » | fermeture, marche à vue | aucune |
+| Arbeitsgleis | 2 + « Warnung mittels ATWS/Sipo » | fermeture avec avertissement ; le déclenchement se choisit | feuille d'avertissement |
+| Arbeitsgleis | 3, ATWS und Überwachungsposten | détection technique ; Räumzeit ≤ 30 s ; Frist de 20 à 35 s | feuille d'avertissement |
+| Arbeitsgleis | 4, Sicherungsposten mit Handschalter und Überwachungsposten | Handschalter ; Räumzeit ≤ 20 s ; Frist de 20 à 35 s | feuille d'avertissement |
+| Arbeitsgleis | 5, Benachrichtigung | le Fahrdienstleiter prévient ; l'Annäherungsstrecke se calcule pour le critère d'exclusion | aucune |
+| Arbeitsgleis | 6, persönliches Warngerät | non admis à ce jour : arrêt | — |
+| Arbeitsgleis | 7, Sicherungsposten | les postes avertissent eux-mêmes ; Räumzeit ≤ 20 s | plan de postes |
+| Nachbargleis | 1, Sperrung | fermeture | aucune |
+| Nachbargleis | 2, Feste Absperrung | barrière ; alerte de 121 à 160 km/h (2.15), refus au-delà | longueur et quantités |
+| Nachbargleis | 3, Feste Absperrung + ATWS | barrière et détection technique | feuille d'avertissement + longueur |
+| Nachbargleis | 4, ATWS | détection technique | feuille d'avertissement |
+| Nachbargleis | 5, Sicherungsposten mit Handschalter | Handschalter (le cas du corpus) | feuille d'avertissement |
+| Nachbargleis | 6, Benachrichtigung | comme la voie de travail 5 | aucune |
+| Nachbargleis | 7, persönliches Warngerät | non admis : arrêt | — |
+| Nachbargleis | 8, Absperrposten | postes de barrage ; alerte au-delà de 160 km/h | aucune |
+| Nachbargleis | 8, Sicherungsposten | les postes avertissent eux-mêmes | plan de postes |
+| les deux | Signalabhängige Arbeitsstellen-Sicherungsanlage | l'installation de la ligne avertit | aucune |
+| Nachbargleis | renvoi à 2.13 | mesure particulière : arrêt, à traiter à la main | — |
+
+Dans une voie de travail avertie, la Räumzeit **entre** dans la Frist (les Versicherten sont dans la voie) ; sans Räumzeit, rien ne se calcule. Cinq procédés ont un modèle signé dans le corpus (fermeture, 20 km/h, Feste Absperrung, Handschalter sur voie voisine, Absperrposten). Pour tous les autres la colonne du tableau 3.1 est remplie par la règle et porte l'alerte « pas encore de plan signé comme modèle » : le planificateur la vérifie et l'acquitte.
+
+La feuille suit le procédé : case « HFE » ou « TD » cochée, symbole et légende du dessin (« HFE », « TD », « Sipo »), ni centrale ni Warngeber sur un plan de postes. Voie de travail et voie voisine averties ensemble donnent une feuille chacune, chacune avec sa Frist.
+
+### Les autres Projektierungen
+
+- **Feste Absperrung** (`festeAbsperrung.js`) : la longueur à poser sort toujours (zone de la voie voisine, plus le dépassement réglé) ; le nombre d'éléments et de poteaux seulement quand la longueur d'un élément du système est saisie.
+- **Signalisation Lf** (`lfSignalisierung.js`) : pour une Langsamfahrstelle donnée (km de début et de fin, vitesse, sens), les km de Lf 1, Lf 2 et Lf 3 par sens de marche et le nombre de signaux. Le Bremsweg de la ligne se saisit. L'équipement PZB (Gleismagnete, Geschwindigkeitsprüfabschnitt) relève d'une règle de planification de la DB (Ril 819.1310) qui n'est pas publique : le module ne propose aucun aimant de lui-même ; ceux que la Betra demande se saisissent, et leur km se calcule.
+
+### Ce qui reste ouvert
+
+1. **La vitesse réduite vaut-elle sur toute l'approche ?** Les plans signés calculent avec la vitesse de 2.9 seule (100 autorisés, 80 pendant les travaux → 560 m). La règle DGUV dit que c'est juste si la vitesse réduite règne déjà au Beginn der Annäherungsstrecke ; si elle ne commence qu'au chantier, le tableau des Langsamfahrstellen donne plus (700 m dans cet exemple). Le module garde l'usage de la maison et lève une alerte à acquitter sur chaque plan concerné. Au propriétaire de dire si l'usage vaut toujours.
+2. **70 et 90 km/h** : tableau officiel (490 et 630 m) ou palier de 20 km/h (560 et 700 m) ? Défaut posé : le tableau.
+3. **PZB des Langsamfahrstellen** : la règle de la DB n'est pas publique. Si le propriétaire a la Ril 819.1310 ou une règle de maison, elle entre comme paramètre.
+4. **Feste Absperrung** : quel système la maison pose-t-elle (longueur d'élément, entraxe) ?
+5. Les réglages de la maison n'ont pas encore de lieu de stockage (ils viennent avec la persistance, étape 6) ; d'ici là ils se règlent sur l'écran, par plan.
+
 ## 13 Ordre de construction
 
 1. `regeln.js`, `logic.js` et `pruefungen.js` avec leurs bancs (le calcul, prouvé sur les 20 valeurs et les cas de côté). **Fait.**
@@ -400,6 +479,7 @@ Répondu aussi le 16.11.2026 : « La vitesse dépend toujours, donc ça varie »
 3. `wochenplan.js` : le lien avec les Schichten. **Fait** pour le calcul ; l'écran vient avec l'étape 5.
 4. `blatt.js`, `blattPlan.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique à l'échelle. **Fait** : une feuille sort pour chacun des 19 cas du corpus.
 5. Les écrans, derrière le drapeau éteint, et les branchements de la section 10 bis. **Commencé** : le dossier (`dossier.js`) et le premier écran (dépôt, tableau 3.1, alertes, feuille, plans du Wochenplan sans Projektierung) sont écrits ; l'entrée de menu est posée derrière la clé `projektierung:modul`, éteinte (section 10 ter) ; l'enregistrement, le contrôle à deux à l'écran et les boutons dans la Schicht restent à faire.
+5 bis. La généralisation (section 12 bis) : tableaux officiels, paramètres, toutes les mesures du catalogue, Feste Absperrung, signalisation Lf, et leurs réglages à l'écran. **Fait** : 197 bancs dans le module, les 23 tableaux signés toujours conformes.
 6. La migration et le stockage, en fichiers.
 7. Le dessin sur plan : fond, pictogrammes, déplacement, puis calage.
 

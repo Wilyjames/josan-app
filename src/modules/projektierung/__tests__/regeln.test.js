@@ -35,10 +35,12 @@ describe("① Annäherungsstrecke : vitesse de 2.9, palier de 20 km/h, Frist 25 
     expect(spalte31(gleis).annaeherungsstrecke).toBe(560);
   });
 
-  it("ne devine rien : vitesse absente, nulle ou au-delà de 160", () => {
+  it("ne devine rien : vitesse absente, nulle ou au-delà du tableau officiel (280 km/h)", () => {
     expect(annaeherungsstrecke(undefined).fehler).toBe("geschwindigkeit_fehlt");
     expect(annaeherungsstrecke(0).fehler).toBe("geschwindigkeit_fehlt");
-    expect(annaeherungsstrecke(200).fehler).toBe("geschwindigkeit_ueber_grenze");
+    expect(annaeherungsstrecke(200).meter).toBe(1390);
+    expect(annaeherungsstrecke(280).meter).toBe(1950);
+    expect(annaeherungsstrecke(281).fehler).toBe("geschwindigkeit_ueber_grenze");
   });
 });
 
@@ -67,9 +69,9 @@ describe("② la mesure cochée décide", () => {
     });
   });
 
-  it("mesures 3 et 4, case vide, Arbeitsgleis à circulation sans la sous-case : arrêt, pas de règle inventée", () => {
-    expect(entscheidung("ngl", 3).fehler).toBe("ngl_massnahme_ohne_regel");
-    expect(entscheidung("ngl", 4).fehler).toBe("ngl_massnahme_ohne_regel");
+  it("case vide, numéro hors catalogue, Arbeitsgleis à circulation sans sous-case : arrêt, pas de règle inventée", () => {
+    expect(entscheidung("ngl", 9).fehler).toBe("ngl_massnahme_ohne_regel");
+    expect(entscheidung("agl", 8).fehler).toBe("agl_massnahme_ohne_regel");
     expect(entscheidung("ngl", null).fehler).toBe("keine_massnahme_angekreuzt");
     expect(entscheidung("agl", 2).fehler).toBe("agl_massnahme_ohne_regel");
   });

@@ -158,7 +158,9 @@ function gleisLesen(art, nr, zeilen, hinweise) {
     if (/^8 Absperrposten oder Sicherungsposten/.test(z.text)) {
       const w = (zeilen[i + 1] || {}).text || "";
       const p = w.match(/^\[(X| )\] Absperrposten\b.*?\[(X| )\] Sicherungsposten/);
-      if (p && p[1] === "X") g.angekreuzt.push(8);
+      // Deux mesures de même rang sous le numéro 8 : l'une ou l'autre.
+      if (p && (p[1] === "X" || p[2] === "X")) g.angekreuzt.push(8);
+      if (p && p[1] === "X") g.unter.absperrposten = true;
       if (p && p[2] === "X") g.unter.sicherungspostenOhneWarnsystem = true;
     }
   });
@@ -171,6 +173,10 @@ function gleisLesen(art, nr, zeilen, hinweise) {
   if (hat(an("bei wandernden Arbeitsstellen"))) g.unter.wandernd = true;
   if (hat(an("zusätzlich Überwachungsposten"))) g.unter.ueberwachungsposten = true;
   if (hat(an("zusätzliche Warnsignalgeber auf den"))) g.unter.warngeberAufMaschinen = true;
+  // Au-dessus du catalogue : l'installation de la ligne, ou une mesure
+  // particulière décrite en 2.13.
+  if (hat(an("Signalabhängige Arbeitsstellen-Sicherungsanlage"))) g.unter.asa = true;
+  if (hat(an("siehe Abschnitt 2\\.13"))) g.unter.besondere = true;
   if (art === "ngl") {
     g.lage = hat(an("im gesperrten Arbeitsgleis oder im Baugleis")) ? "im_gesperrten_agl"
       : hat(an("im nicht gesperrten Arbeitsgleis")) ? "im_nicht_gesperrten_agl"

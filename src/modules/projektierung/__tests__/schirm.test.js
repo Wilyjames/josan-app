@@ -48,7 +48,9 @@ describe("② chaque alerte a sa phrase", () => {
     // Ce que rend une fonction de dossier ou de PDF n'est pas une alerte de plan.
     const KEINE_HINWEISE = new Set(["akteur_fehlt", "feld_unbekannt", "gleis_unbekannt", "wert_ungueltig", "hinweis_unbekannt", "sperrend_nicht_quittierbar",
       "noch_offen", "falscher_zustand", "planer_darf_nicht_pruefen", "grund_fehlt", "ergebnis_unbekannt", "nicht_geprueft", "abstand_fehlt", "laenge_fehlt",
-      "keine_schicht_im_wochenplan", "schicht_ausserhalb_geltung"]);
+      "keine_schicht_im_wochenplan", "schicht_ausserhalb_geltung",
+      // refus d'un réglage au dossier ; code interne du lecteur de tableaux, que regeln.js traduit avant l'écran
+      "wert_ausserhalb_regel", "geschwindigkeit_ueber_tabelle"]);
     const ohne = [...codes].filter((c) => !KEINE_HINWEISE.has(c) && !HINWEIS_TEXT[c]);
     expect(ohne).toEqual([]);
     expect(codes.size).toBeGreaterThan(20);

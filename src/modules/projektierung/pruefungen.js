@@ -9,34 +9,38 @@
 //  Un contrôle ne corrige rien : il rend un code, la voie concernée et la
 //  valeur lue, pour que le planificateur décide et que l'écran l'affiche.
 // ============================================================
-import { STANDARD } from "./regeln.js";
-
-/** Au-delà, le signal ne dépasse plus le bruit de 3 dB(A). */
-const STOERSCHALL_RESERVE_DB = 3;
+import { STANDARD, entscheidung } from "./regeln.js";
+import { PARAMETER } from "./regelwerk.js";
 
 export function pruefen(modell, optionen = {}) {
   const aus = [];
   const melden = (code, mehr = {}) => aus.push({ code, ...mehr });
-  const warn = modell.gleise.filter((g) => g.massnahme === 5);
+  const werte = optionen.werte || {};
+  const pegel = werte.warnsignalpegelDbA ?? optionen.warnsignalpegelDbA ?? STANDARD.warnsignalpegelDbA;
+  // Au-delà, le signal ne dépasse plus le bruit de la réserve exigée (3 dB).
+  const reserve = werte.warnsignalUeberStoerschallDb ?? PARAMETER.warnsignalUeberStoerschallDb.wert;
+  const gewarnt = (g) => entscheidung(g.art, g.massnahme, g.unter).warnung === true;
+  const warn = modell.gleise.filter(gewarnt);
 
   for (const g of modell.gleise) {
     const k = `${g.art}${g.nr}`;
-    if (g.massnahme === 5 && g.fahrten === false) melden("warnung_ohne_fahrten", { gleis: k });
+    if (gewarnt(g) && g.fahrten === false) melden("warnung_ohne_fahrten", { gleis: k });
     if (g.vArbeitKmh != null && g.vZulKmh != null && g.vArbeitKmh > g.vZulKmh) {
       melden("geschwindigkeit_ueber_vzul", { gleis: k, vArbeitKmh: g.vArbeitKmh, vZulKmh: g.vZulKmh });
     }
-    if (g.massnahme === 5 && g.gelegentlich && g.gelegentlich.erhoehungSicherheitsfrist) {
+    if (gewarnt(g) && g.gelegentlich && g.gelegentlich.erhoehungSicherheitsfrist && g.raeumzeitS == null) {
       melden("erhoehung_sicherheitsfrist_angekreuzt", { gleis: k });
     }
-    if (g.unter && g.unter.sicherungspostenOhneWarnsystem) melden("sicherungsposten_ohne_regel", { gleis: k });
   }
 
   if (warn.length) {
+    // La Räumzeit annoncée n'entre pas dans la Frist d'une voie voisine : le dire.
+    const nglOhneRaeumzeit = warn.some((g) => g.art === "ngl" && g.raeumzeitS == null && !(werte.raeumzeitNglS > 0));
     for (const a of modell.abschnitte1) {
-      if (a.raeumzeitS != null && a.raeumzeitS > 0) melden("raeumzeit_nicht_in_frist", { raeumzeitS: a.raeumzeitS });
+      if (nglOhneRaeumzeit && a.raeumzeitS != null && a.raeumzeitS > 0) melden("raeumzeit_nicht_in_frist", { raeumzeitS: a.raeumzeitS });
       if (a.art === "wandernd" && a.laengeM == null) melden("laenge_wandernd_fehlt");
       for (const m of a.maschinen || []) {
-        if (m.dbA > (optionen.warnsignalpegelDbA ?? STANDARD.warnsignalpegelDbA) - STOERSCHALL_RESERVE_DB) {
+        if (m.dbA > pegel - reserve) {
           melden("stoerschall_zu_hoch", { maschine: m.maschine, dbA: m.dbA });
         }
       }
