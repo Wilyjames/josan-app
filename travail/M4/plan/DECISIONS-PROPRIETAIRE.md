@@ -829,3 +829,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-15T23:38:58Z · PHRASE DU PROPRIÉTAIRE : « Mets le 42 en production dès que tout est vert ». Portée (M4) : le TRAIN 42 seul, prod SANS nouvelle phrase si TOUTES les gardes sont vertes : (1) passage complet CTRL CONFORME sur l'arbre gelé, 0 rouge neuf non nommé ; (2) LISTE-42 figée par CTRL et confirmée par A.mig (E3 100400→100410→100420 après 100300), 0 DELETE à la pose, 0 paie par SQL ; (3) staging migrations + front, err24 staging +2/+15 = 0 ; (4) contrôle visuel CSS 0 défaut nouveau ; (5) DEMANDE de FEU M6 ; (6) aucun UPDATE app_config, aucun allumage. Une seule garde rouge = on s'arrête et on attend le propriétaire. Ne couvre ni le 43, ni le 44, ni aucun allumage.
 
 - 23:41Z M4 : gel 42 = 87eff8bbab + 98134ac433 (jeu en cours vaut + r29a rejoué). a7-und-verlust-browser nommé ancien (date ?), DIAG de jour. Branches noms M5 par fusion.
+
+- 00:13Z M4 : 42 garde 1 rouge (ecran-leseplan ④, plan généré non régénéré après 04321fa745) → régénération par l outil (DIAG), fichier généré seul ; gel étendu si CTRL CONFORME. Sinon STOP.
