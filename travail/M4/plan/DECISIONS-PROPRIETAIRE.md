@@ -1187,3 +1187,9 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Phrase du propriétaire à M6 : « M6 reprend » (14:38Z). Auparavant (≈14:18Z) : « la coordination te revient … continuer son travail exactement où il s'est arrêté » puis « la passation, tu attends d'avoir reçu tout de l'autre compte ».
 - Übergabe complète reçue avant la bascule : UEBERGABE-M6-VOLLSTAENDIG.md (parties 1-3), TRANSFERT/reprise-1116/ (sources des pages, scripts), TRANSFERT/verlauf/M4-1116.md ; lecture indépendante M6 : travail/M6/T43/REPRISE-M4.md.
 - Dès 14:38:02Z : M6 coordinateur et modérateur, seul écrivain d'ETAPES.json, VERROU-ALLUMAGE.md, DECISIONS-PROPRIETAIRE.md, journal-allumage/ ; M6 fait les gestes ; CTRL = 2e méthode de chaque geste ; M4 arrête tout geste et sa synchro (bus h4ok).
+
+## 2026-11-16T14:43:59Z · FENÊTRES ACTIVES — DÉCIDÉ (phrase du propriétaire)
+- Phrase du propriétaire à M6 : « maxi 3 à 4 fenêtres actives… s'il n'est plus actif tu dois lui donner du boulot, même à M5 ».
+- Règle : chaque coordinateur (M3, M5, M6) a au plus 3 à 4 fenêtres actives, et aucune au repos.
+- M3 reçoit T44.1 (fiches des 56 lots du train 44) et l'inscription de la migration HF2 au registre 44.
+- M5 : mois témoins V3.t/V4.t avant 15:30Z, puis revue paiea39-r de V6, puis NOMS (T44.6/14/17) et T44.2.

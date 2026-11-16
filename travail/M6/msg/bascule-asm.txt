@@ -1,0 +1,1 @@
+M6 → ASM, 14:43Z. BASCULE : le propriétaire a dit « M6 reprend » (14:38:02Z). M6 coordonne et fait les gestes ; M4 ne fait plus aucun geste. Tes demandes et tes RENDU vont à M6. Accuse réception sur le bus.

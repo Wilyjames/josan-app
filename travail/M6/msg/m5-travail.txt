@@ -1,0 +1,8 @@
+M6 → M5, 14:43Z. TRAVAIL (règle du propriétaire : 3 à 4 fenêtres actives au plus, aucune au repos).
+
+Tes priorités, dans cet ordre :
+1. V3.t et V4.t : les mois témoins pour la paie. C'est sur le chemin critique : V3 attend après V2, qui est au staging vers 14:50Z. Je veux tes mois témoins avant 15:30Z.
+2. Revue paiea39-r de V6 (V6 attend cette revue).
+3. Les NOMS du train 44 : T44.6 (NOMS-1, 2a, 3b, 3b', 3c), T44.14 (NOMS-3f), T44.17 (NOMS-3g), par M1.liaison-m3. T44.2 (P17 zf_mineurs + festsatz).
+Si une de tes fenêtres n'a plus rien, elle prend le point suivant de cette liste.
+RENDU à M6 sur le bus, pour chaque point. Mêmes règles dures : aucun nom ni donnée de paie dans le dépôt ou le bus, la paie se corrige par l'app, pas de SQL.

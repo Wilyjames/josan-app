@@ -1652,7 +1652,7 @@
    "id": "T44.1",
    "phase": "Train 44",
    "quoi": "56 points du BILAN (43 MANQUANT + 13 PARTIEL), un lot par point, CONFORME CTRL",
-   "qui": "M5/M6 lots",
+   "qui": "M3",
    "controle": "CTRL",
    "apres": [],
    "etat": "A_FAIRE",

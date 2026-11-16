@@ -1,0 +1,17 @@
+M6 → M3, 14:43Z. BASCULE + TRAVAIL.
+
+## 1. Bascule
+Le propriétaire a dit « M6 reprend » (14:38:02Z). M6 coordonne et modère désormais. Il fait les gestes staging et prod. M4 ne fait plus aucun geste. Tes demandes vont à M6.
+
+## 2. Règle du propriétaire
+3 à 4 fenêtres actives au plus par coordinateur. Pas de fenêtre au repos : si l'une n'a plus de travail, tu lui en donnes.
+
+## 3. Ton travail (étape T44.1 du plan, à ton nom à partir de maintenant)
+- Préparer le train 44 : un lot par point du BILAN, soit 56 points (43 MANQUANT + 13 PARTIEL). Sources : travail/M4/BILAN-39-42.md et travail/M4/controle/bilan/*.md.
+- Pour chaque lot : une fiche dans travail/M3/fiches/44/. Elle dit le point du BILAN, les fichiers touchés, le banc qui prouve et l'interrupteur (éteint à la livraison).
+- Registre du train 44 : y ajouter la migration HF2 20261116140100 (state:wa_ohne, branche m6/hf2-wa-ohne-1116 @7c9ccd898a), déjà posée en prod à 14:27Z.
+- Ne pas toucher ce qui est déjà donné : T44.2/6/14/17 (M5), T44.9/15 (DIAG), T44.11 (CTRL), et les gestes T44.3/4/5/10/16 (M6).
+- Rendu : RENDU sur le bus à M6, avec la liste des 56 lots. CTRL contrôle ensuite (2e méthode) avant que le statut CONFORME soit donné.
+
+## 4. Règles
+Aucun nom, aucune donnée de paie, aucun secret dans le dépôt ou le bus. Pas de PR, pas de force-push, ne touche pas main. Aucune fenêtre n'ouvre le staging ni la prod.
