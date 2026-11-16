@@ -86,6 +86,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:vma_regel_geschlossen": [["lohn"]],
   "lohn:wartezeit_krank_baustelle": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "plan:index": [["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["ketten"],["kraftstoff"],["ln"],["lohn"],["sonstige_antraege"],["team-alle"],["team-gruppen-meine"],["unbestaetigt"],["unterkunft"]],
+  "plan:schreiben_eine_lesung": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["sonstige_antraege"]],
   "state:akten": [["akten"],["projekte"],["qm-freigaben"]],
   "state:anschlaege": [["alle-profil"],["anschlaege"],["chat-unread"],["dateien"],["datencenter"],["fahrgemeinschaft"],["kraftstoff"]],
   "state:anschlag_lesungen": [["alle-profil"],["anschlaege"],["chat-unread"],["datencenter"],["fahrgemeinschaft"],["kraftstoff"]],

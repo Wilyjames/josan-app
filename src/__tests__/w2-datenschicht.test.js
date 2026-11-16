@@ -180,7 +180,13 @@ describe("P03 — le rattrapage : une passe à la fois, lectures groupées, rien
     expect(app).not.toMatch(/for\(const tag of idx\|\|\[\]\)\{const w=await planungRepository\.readWeek/);
     expect(app).toMatch(/const wert=await gebuendelt\(k,fb\);/);
     const pl = lire("../data/repositories/planung.js");
-    expect(pl).toMatch(/const \[w, ausKv\] = await Promise\.all\(\[tabellenLesen\(tag\), kv\.readWeek\(tag\)\]\);/);
+    //  T44 (16.11, OUI nommé de M6 9b4q) : le seul mot « const » est retiré de
+    //  la regex. P122 (plan:schreiben_eine_lesung, AUS) met cette lecture dans
+    //  un `else` ; elle a donc perdu son `const`, mais elle est toujours là, et
+    //  sous AUS c'est toujours elle qui tourne, au bit près. Ce que l'assertion
+    //  protège — la RPC et la copie KV partent ENSEMBLE, pas en série — ne
+    //  bouge pas. Rien d'autre n'est touché.
+    expect(pl).toMatch(/\[w, ausKv\] = await Promise\.all\(\[tabellenLesen\(tag\), kv\.readWeek\(tag\)\]\);/);
   });
 });
 
