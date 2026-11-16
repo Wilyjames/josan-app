@@ -1,0 +1,605 @@
+{
+ "saetze": [
+  {
+   "name": "lv",
+   "cle": "projekte:nachtrag_tracker",
+   "basis": {},
+   "laeufe": [
+    {
+     "tag": "ein-l1-lv-lose-375-hell",
+     "nr": "l1-lv-lose",
+     "drole": "projektmanager",
+     "schritte": [
+      "[data-anker=\"projekte.projekt\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-testid=\"lv-lose\"] {\"da\":true,\"oben\":-76,\"hoehe\":1000}",
+      "warte:1500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 2,
+      "kahl": [],
+      "kleber": [
+       "span.kf-chip.orange ⊂ section.sec | marge gauche 78 px, marge droite -74.4 px, texte 349.4×16 px, carte 355×999.9 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 346.9 px, marge droite -25.9 px, texte 32×16 px, carte 355×999.9 px",
+       "td.fns ⊂ section.sec | marge gauche 420 px, marge droite -74 px, texte 7×15 px, carte 355×999.9 px"
+      ],
+      "ohne": [],
+      "breite": 355
+     },
+     "texte": "LV & Lose 1 Los im Alarm Vergabe-Nr. V-R38 Alle Lose: 800,00 € / 1.000,00 € · Rest 200,00 € · Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen R38-1 Los 1 01.12.2026 – 31.12.2027 Budget: Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen 1 Position ≤ 25 % Rest abgerechnet (LN + Rechnung): 800,00 € / 1.000,00 € 80 % · Rest: 200,00 € nach LN-Mengen: 800,00 € / 1.000,00 € 80 % · Rest: 200,00 € POSITION SOLL IST REST % 01.01.0010 · 10,00 €/h [h] Einsatz offen: 5 Rest ≤ 25 % der Gesamtmenge 100 80 20 80 % LN 1 Rechnung R-R38-1 abgezogen LN 2 ohne Rechnung offen · ohne Rechnung Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.) Leistungsnachweis erfassen Nachtrag beantragen Mengenermittlung importieren (xlsx)",
+     "vignette": true,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:46589/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 32
+     },
+     "lesungen": {
+      "appStateAller": 20,
+      "appStateClefs": 25,
+      "appStateOktett": 218855,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "panneau": {
+       "h": 999.9,
+       "w": 355,
+       "fs": "16px",
+       "disp": "block",
+       "dansEcran": true
+      },
+      "nLos": 1,
+      "nKnopfNachtrag": 1,
+      "nGesperrt": 0,
+      "nStufe": 1,
+      "nSumme": 1,
+      "nNachtraege": 0,
+      "nKandidaten": 1,
+      "montants": [
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "10,00 €"
+      ],
+      "nToast": 2,
+      "deborde": 0,
+      "nVisibles": 418,
+      "nCoupes": 2,
+      "nDehors": 111,
+      "nAusSansMotif": 1
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-l1-lv-lose-1280-hell",
+     "nr": "l1-lv-lose",
+     "drole": "projektmanager",
+     "schritte": [
+      "[data-anker=\"projekte.projekt\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-testid=\"lv-lose\"] {\"da\":true,\"oben\":159,\"hoehe\":663}",
+      "warte:1500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 2,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 948
+     },
+     "texte": "LV & Lose 1 Los im Alarm Vergabe-Nr. V-R38 Alle Lose: 800,00 € / 1.000,00 € · Rest 200,00 € · Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen R38-1 Los 1 01.12.2026 – 31.12.2027 Budget: Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen 1 Position ≤ 25 % Rest abgerechnet (LN + Rechnung): 800,00 € / 1.000,00 € 80 % · Rest: 200,00 € nach LN-Mengen: 800,00 € / 1.000,00 € 80 % · Rest: 200,00 € POSITION SOLL IST REST % 01.01.0010 · 10,00 €/h [h] Einsatz offen: 5 Rest ≤ 25 % der Gesamtmenge 100 80 20 80 % LN 1 Rechnung R-R38-1 abgezogen LN 2 ohne Rechnung offen · ohne Rechnung Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.) Leistungsnachweis erfassen Nachtrag beantragen Mengenermittlung importieren (xlsx)",
+     "vignette": true,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:46589/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 22
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 23,
+      "appStateOktett": 219714,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "panneau": {
+       "h": 662.5,
+       "w": 948,
+       "fs": "16px",
+       "disp": "block",
+       "dansEcran": true
+      },
+      "nLos": 1,
+      "nKnopfNachtrag": 1,
+      "nGesperrt": 0,
+      "nStufe": 1,
+      "nSumme": 1,
+      "nNachtraege": 0,
+      "nKandidaten": 1,
+      "montants": [
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "10,00 €"
+      ],
+      "nToast": 2,
+      "deborde": 0,
+      "nVisibles": 443,
+      "nCoupes": 2,
+      "nDehors": 56,
+      "nAusSansMotif": 1
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-l2-lv-lose-nachtrag-375-hell",
+     "nr": "l2-lv-lose-nachtrag",
+     "drole": "projektmanager",
+     "schritte": [
+      "[data-anker=\"projekte.projekt\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-testid=\"lv-lose\"] {\"da\":true,\"oben\":-76,\"hoehe\":1000}",
+      "warte:1500 ✓",
+      "[data-testid=\"lv-nachtrag-beantragen\"] ✓",
+      "warte:5000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 2,
+      "kahl": [],
+      "kleber": [
+       "span.kf-chip.orange ⊂ section.sec | marge gauche 78 px, marge droite -74.4 px, texte 349.4×16 px, carte 355×999.9 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 346.9 px, marge droite -25.9 px, texte 32×16 px, carte 355×999.9 px",
+       "td.fns ⊂ section.sec | marge gauche 420 px, marge droite -74 px, texte 7×15 px, carte 355×999.9 px"
+      ],
+      "ohne": [],
+      "breite": 355
+     },
+     "texte": "LV & Lose 1 Los im Alarm Vergabe-Nr. V-R38 Alle Lose: 800,00 € / 1.000,00 € · Rest 200,00 € · Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen R38-1 Los 1 01.12.2026 – 31.12.2027 Budget: Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen 1 Position ≤ 25 % Rest abgerechnet (LN + Rechnung): 800,00 € / 1.000,00 € 80 % · Rest: 200,00 € nach LN-Mengen: 800,00 € / 1.000,00 € 80 % · Rest: 200,00 € POSITION SOLL IST REST % 01.01.0010 · 10,00 €/h [h] Einsatz offen: 5 Rest ≤ 25 % der Gesamtmenge 100 80 20 80 % LN 1 Rechnung R-R38-1 abgezogen LN 2 ohne Rechnung offen · ohne Rechnung Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.) Leistungsnachweis erfassen Nachtrag beantragen Mengenermittlung importieren (xlsx)",
+     "fahrzeugRest": [],
+     "konsole": [
+      "pageerror: ReferenceError: laufenderLosNachtragFrisch is not defined"
+     ],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:46589/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [
+      "pageerror: ReferenceError: laufenderLosNachtragFrisch is not defined"
+     ],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 23,
+      "appStateOktett": 219716,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "panneau": {
+       "h": 999.9,
+       "w": 355,
+       "fs": "16px",
+       "disp": "block",
+       "dansEcran": true
+      },
+      "nLos": 1,
+      "nKnopfNachtrag": 1,
+      "nGesperrt": 0,
+      "nStufe": 1,
+      "nSumme": 1,
+      "nNachtraege": 0,
+      "nKandidaten": 1,
+      "montants": [
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "10,00 €"
+      ],
+      "nToast": 2,
+      "deborde": 0,
+      "nVisibles": 418,
+      "nCoupes": 2,
+      "nDehors": 111,
+      "nAusSansMotif": 1
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-l2-lv-lose-nachtrag-1280-hell",
+     "nr": "l2-lv-lose-nachtrag",
+     "drole": "projektmanager",
+     "schritte": [
+      "[data-anker=\"projekte.projekt\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-testid=\"lv-lose\"] {\"da\":true,\"oben\":159,\"hoehe\":663}",
+      "warte:1500 ✓",
+      "[data-testid=\"lv-nachtrag-beantragen\"] ✓",
+      "warte:5000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 2,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 948
+     },
+     "texte": "LV & Lose 1 Los im Alarm Vergabe-Nr. V-R38 Alle Lose: 800,00 € / 1.000,00 € · Rest 200,00 € · Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen R38-1 Los 1 01.12.2026 – 31.12.2027 Budget: Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen 1 Position ≤ 25 % Rest abgerechnet (LN + Rechnung): 800,00 € / 1.000,00 € 80 % · Rest: 200,00 € nach LN-Mengen: 800,00 € / 1.000,00 € 80 % · Rest: 200,00 € POSITION SOLL IST REST % 01.01.0010 · 10,00 €/h [h] Einsatz offen: 5 Rest ≤ 25 % der Gesamtmenge 100 80 20 80 % LN 1 Rechnung R-R38-1 abgezogen LN 2 ohne Rechnung offen · ohne Rechnung Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.) Leistungsnachweis erfassen Nachtrag beantragen Mengenermittlung importieren (xlsx)",
+     "fahrzeugRest": [],
+     "konsole": [
+      "pageerror: ReferenceError: laufenderLosNachtragFrisch is not defined"
+     ],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:46589/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [
+      "pageerror: ReferenceError: laufenderLosNachtragFrisch is not defined"
+     ],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 22
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 23,
+      "appStateOktett": 219714,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "panneau": {
+       "h": 662.5,
+       "w": 948,
+       "fs": "16px",
+       "disp": "block",
+       "dansEcran": true
+      },
+      "nLos": 1,
+      "nKnopfNachtrag": 1,
+      "nGesperrt": 0,
+      "nStufe": 1,
+      "nSumme": 1,
+      "nNachtraege": 0,
+      "nKandidaten": 1,
+      "montants": [
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "800,00 €",
+       "1.000,00 €",
+       "200,00 €",
+       "10,00 €"
+      ],
+      "nToast": 2,
+      "deborde": 0,
+      "nVisibles": 443,
+      "nCoupes": 2,
+      "nDehors": 56,
+      "nAusSansMotif": 1
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-l3-lv-waechter-375-hell",
+     "nr": "l3-lv-waechter",
+     "drole": "projektmanager",
+     "schritte": [
+      "warte:6000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 4,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 375
+     },
+     "texte": "Projekte Projekte & Nachträge Budget, Soll/Ist und Nachträge je Projekt. Baustellen-Register Nummern aus dem Plan, nach Kunde geordnet. 3 Preiskatalog Verkaufspreise je Kunde und Funktion. 🔍 PROJEKTE & NACHTRÄGE (1) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. 📁 Projekt LV (Rendu 38) Kunde R38 📋 R38-LV Kein Budget gesetzt 0,00 € 0 Schichten · 0,0 h BUDGET — SOLL — IST 0,0 h ABWEICHUNG —",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:46589/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 22
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 21,
+      "appStateOktett": 216675,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "panneau": null,
+      "nLos": 0,
+      "nKnopfNachtrag": 0,
+      "nGesperrt": 0,
+      "nStufe": 0,
+      "nSumme": 0,
+      "nNachtraege": 0,
+      "nKandidaten": 0,
+      "montants": [],
+      "nToast": 2,
+      "deborde": 0,
+      "nVisibles": 89,
+      "nCoupes": 3,
+      "nDehors": 3,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-l3-lv-waechter-1280-hell",
+     "nr": "l3-lv-waechter",
+     "drole": "projektmanager",
+     "schritte": [
+      "warte:6000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 7,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1000
+     },
+     "texte": "Projekte Projekte & Nachträge Projekte je Kunde, Budget, Soll/Ist, Nachträge. RESSORT Projekte 1 Projekt · 0 Nachträge offen · 2 Kunden im Register 0 NACHTRÄGE OFFEN Neues Projekt → Baustellen-Register Projekte & Nachträge Budget, Soll/Ist und Nachträge je Projekt. Baustellen-Register Nummern aus dem Plan, nach Kunde geordnet. 3 Preiskatalog Verkaufspreise je Kunde und Funktion. 🔍 / PROJEKTE & NACHTRÄGE (1) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. 📁 Projekt LV (Rendu 38) Kunde R38 📋 R38-LV Kein Budget gesetzt 0,00 € 0 Schichten · 0,0 h BUDGET — SOLL — IST 0,0 h ABWEICHUNG —",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:46589/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 21
+     },
+     "lesungen": {
+      "appStateAller": 14,
+      "appStateClefs": 21,
+      "appStateOktett": 216673,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "panneau": null,
+      "nLos": 0,
+      "nKnopfNachtrag": 0,
+      "nGesperrt": 0,
+      "nStufe": 0,
+      "nSumme": 0,
+      "nNachtraege": 0,
+      "nKandidaten": 0,
+      "montants": [],
+      "nToast": 2,
+      "deborde": 0,
+      "nVisibles": 127,
+      "nCoupes": 5,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    }
+   ]
+  }
+ ]
+}

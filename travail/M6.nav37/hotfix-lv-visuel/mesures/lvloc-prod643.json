@@ -1,0 +1,681 @@
+{
+ "saetze": [
+  {
+   "name": "lvloc",
+   "cle": "projekte:nachtrag_tracker",
+   "basis": {},
+   "laeufe": [
+    {
+     "tag": "ein-m1-waechter-loc-375-hell",
+     "nr": "m1-waechter-loc",
+     "drole": "projektmanager",
+     "schritte": [
+      "warte:6000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 4,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 375
+     },
+     "texte": "Projekte Projekte & Nachträge Budget, Soll/Ist und Nachträge je Projekt. Baustellen-Register Nummern aus dem Plan, nach Kunde geordnet. 3 Preiskatalog Verkaufspreise je Kunde und Funktion. 🔍 PROJEKTE & NACHTRÄGE (1) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. 📁 Projekt LV (Rendu 38) Kunde R38 📋 R38-LV Kein Budget gesetzt 0,00 € 0 Schichten · 0,0 h BUDGET — SOLL — IST 0,0 h ABWEICHUNG —",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:43703/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 30
+     },
+     "lesungen": {
+      "appStateAller": 18,
+      "appStateClefs": 23,
+      "appStateOktett": 215834,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 89,
+      "sections": [
+       {
+        "anker": "projekte.projekt",
+        "tous": 23,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 21,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-register",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.projekt",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-projekte",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-katalog",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-zurueck",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "nav.favorit",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "nav.link-kopieren",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "menue-oeffnen",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-schirm-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereiche",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-m1-waechter-loc-1280-hell",
+     "nr": "m1-waechter-loc",
+     "drole": "projektmanager",
+     "schritte": [
+      "warte:6000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 7,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1000
+     },
+     "texte": "Projekte Projekte & Nachträge Projekte je Kunde, Budget, Soll/Ist, Nachträge. RESSORT Projekte 1 Projekt · 0 Nachträge offen · 2 Kunden im Register 0 NACHTRÄGE OFFEN Neues Projekt → Baustellen-Register Projekte & Nachträge Budget, Soll/Ist und Nachträge je Projekt. Baustellen-Register Nummern aus dem Plan, nach Kunde geordnet. 3 Preiskatalog Verkaufspreise je Kunde und Funktion. 🔍 / PROJEKTE & NACHTRÄGE (1) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. 📁 Projekt LV (Rendu 38) Kunde R38 📋 R38-LV Kein Budget gesetzt 0,00 € 0 Schichten · 0,0 h BUDGET — SOLL — IST 0,0 h ABWEICHUNG —",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:43703/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 21
+     },
+     "lesungen": {
+      "appStateAller": 14,
+      "appStateClefs": 21,
+      "appStateOktett": 216673,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 127,
+      "sections": [
+       {
+        "anker": "(hors section ancree)",
+        "tous": 29,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.projekt",
+        "tous": 23,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.kopf",
+        "tous": 11,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "tutorial.anstoss",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.projekt",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-register",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "schale-abmelden",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.projekt.projekte",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-projekte",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-katalog",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "nav.link-kopieren",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "nav.favorit",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "schale-schirm-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-gruppe",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.kopf-neu",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.kopf-register",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereiche",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-m2-waechter-loc-coque-375-hell",
+     "nr": "m2-waechter-loc-coque",
+     "drole": "projektmanager",
+     "schritte": [
+      "warte:6000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 33,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 375
+     },
+     "texte": "JOSAN COCKPIT ✕ Suchen … Tutorial Assistenz Controlling Disposition Kommunikation Projekte Qualitätsmanagement Protokoll & Archiv Mein Konto ☑ Nach Nutzung ordnen 100 % Standard ▾ Abmelden ☰ Projekte & Nachträge 3 ‹ Projekte ☆ 🔗 Projekte Projekte & Nachträge Budget, Soll/Ist und Nachträge je Projekt. Baustellen-Register Nummern aus dem Plan, nach Kunde geordnet. 3 Preiskatalog Verkaufspreise je Kunde und Funktion. 🔍 PROJEKTE & NACHTRÄGE (1) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. 📁 Projekt LV (Rendu 38) Kunde R38 📋 R38-LV Kein Budget gesetzt 0,00 € 0 Schichten · 0,0 h BUDGET — SOLL — IST 0,0 h ABWEICHUNG — Projekte & Nachträge Lage ☰ Mehr ⚠ STAGING · TEST",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:43703/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 22
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 21,
+      "appStateOktett": 216675,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 89,
+      "sections": [
+       {
+        "anker": "projekte.projekt",
+        "tous": 23,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 21,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-register",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.projekt",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-projekte",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-katalog",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-zurueck",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "nav.favorit",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "nav.link-kopieren",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "menue-oeffnen",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-schirm-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereiche",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-m2-waechter-loc-coque-1280-hell",
+     "nr": "m2-waechter-loc-coque",
+     "drole": "projektmanager",
+     "schritte": [
+      "warte:6000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 35,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1280
+     },
+     "texte": "JOSAN COCKPIT Suchen … Ctrl K Tutorial Assistenz Controlling Disposition Kommunikation Projekte Qualitätsmanagement Protokoll & Archiv Mein Konto ☑ Nach Nutzung ordnen 100 % Standard ▾ Abmelden Projekte & Nachträge 0 / 3 3 Projekte › Projekte & Nachträge ☆ 🔗 Link kopieren Projekte Projekte & Nachträge Projekte je Kunde, Budget, Soll/Ist, Nachträge. RESSORT Projekte 1 Projekt · 0 Nachträge offen · 2 Kunden im Register 0 NACHTRÄGE OFFEN Neues Projekt → Baustellen-Register Projekte & Nachträge Budget, Soll/Ist und Nachträge je Projekt. Baustellen-Register Nummern aus dem Plan, nach Kunde geordnet. 3 Preiskatalog Verkaufspreise je Kunde und Funktion. 🔍 / PROJEKTE & NACHTRÄGE (1) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet. 📁 Projekt LV (Rendu 38) Kunde R38 📋 R38-LV Kein Budget gesetzt 0,00 € 0 Schichten · 0,0 h BUDGET — SOLL — IST 0,0 h ABWEICHUNG — ⚠ STAGING · TEST",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 2,
+     "warnSitzung": [
+      "[projekte] LV-Alarm ReferenceError: gesendetBereinigen is not defined\n    at http://bank.staging.localhost:43703/assets/App-DprRfmH6.js:261:8214"
+     ],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 21
+     },
+     "lesungen": {
+      "appStateAller": 14,
+      "appStateClefs": 21,
+      "appStateOktett": 216673,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 5,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 127,
+      "sections": [
+       {
+        "anker": "(hors section ancree)",
+        "tous": 29,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.projekt",
+        "tous": 23,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.kopf",
+        "tous": 11,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "tutorial.anstoss",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.projekt",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-register",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "schale-abmelden",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.projekt.projekte",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-projekte",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereich-katalog",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "nav.link-kopieren",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "nav.favorit",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "schale-schirm-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-gruppe",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.kopf-neu",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.kopf-register",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "projekte.bereiche",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    }
+   ]
+  }
+ ]
+}
