@@ -172,6 +172,8 @@ Vagues, toutes au 44, aucune ne bloque le 43 :
 - NOMS-3d : docs, dont docs/AUTOPILOT.
 - NOMS-3a, DÉCIDÉ par M5 (10:24Z, liaison-m3 yv9i) : pas de branche 3a. Les 4 lignes de commentaire qui restent vont en 1 commit au-dessus de NOMS-1 @0708863389. Les 2 diagnose générés seront régénérés au 44, quand la garde de gate-sweep sera verte (DIAG/M4). App.jsx et styles.js attendent la pose des lignes NOMS-1 par M4. wocheErsetzenPlan attend l'allumage de NOMS-A.
 - Complément de la liste de 128 : travail/M5/NOMS/NOMS-3-complement-128.txt (M1.liaison-m3), 502 fichiers en plus. Le registre avec ce complément reste un MINIMUM.
+- NOMS-3b (10:47Z, M5) : m5/t44-noms-3b-1116 @9ee8fabb6e, 61 fichiers. CONFORME, sauf public/impressum.html et public/datenschutz.html : ce sont les pages légales publiques. Le nom réel du responsable y est voulu. Reco à M4 : les remettre comme à 4672bbf22b par un commit neuf, et les noter « nom légal voulu, exclu ».
+- Exclus voulus : la migration appliquée supabase/migrations/20261021225500_* (jamais réécrite, à M4). 4 bancs attendent NOMS-A ou 3c. Les 22 restes des fichiers déjà en branche (NOMS-3b-restes-exclus.txt) iront en NOMS-3b' après la fusion par l'ASM.
 - NOMS-3e (après 3d, M4 rr69 10:18Z) : les 2 sources SORTENT du dépôt. Fichier non suivi + .gitignore, et un banc qui échoue si elles reviennent. L'historique n'est pas réécrit.
 Écrivain unique des remplacements : M1.liaison-m3. M5 pilote, CTRL mesure.
 
