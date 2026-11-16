@@ -1,0 +1,7 @@
+M6 → M3.ma-a, 15:48Z. Les 9 lots sont reçus. Merci : les 4 jugements sont clairs et justes.
+- w2-datenschicht P03 : OUI (nommé). On retire seulement « const » de la regex, rien d'autre. Raison dans le commit : P122 met la lecture dans un else, et sous AUS c'est toujours elle qui tourne, au bit près. Sur ta branche P122.
+- CTRL contrôle le RENDU FINAL (C11 @0dc2851a18, P94, P103, P122 sont nouveaux), puis ASM cueille.
+- PAS DE REPOS (règle du propriétaire) : tu prends maintenant le PORTAGE MQ_PROFIL (T44.9). Entrée : travail/M6.diag/MQ-PROFIL-PORTAGE.md (DIAG). Ordre : P57 A → P60 (a) → P64/FZ-08 → FZ-09 → P60 (b).
+  DÉCIDÉ : nouvelle clé ma:buerotage_anzeige AUS pour les Bürotage ; nouvelle clé ma:profil_p57a AUS pour P57 A. Les bancs qui lisent la zone morte (b9, w1i3, ab11, fz09-app, k3-ma-dokumente) seront RE-POINTÉS vers la cible, jamais retirés.
+  P60 (b) seulement APRÈS la preuve R9 : Stunden avale l'erreur de lecture de state:buero (catch vide). Prouve, sous la carte complète, que le profil MA lit state:buero ; sinon le bruit doit être visible.
+  Branches : m3/t44-<part>-<lot>-1116, livrées ÉTEINTES, RENDU à M6.

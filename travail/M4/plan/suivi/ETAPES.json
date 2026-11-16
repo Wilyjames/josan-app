@@ -1045,7 +1045,7 @@
    "prevu": "2026-11-16T17:10Z",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "Préparé par DIAG dès 15:48Z (carte entière 6ec8b969c1db + juges serveur) ; point C/⑦ nuit 24→25.10 Berlin"
   },
   {
    "apres": [
@@ -1829,7 +1829,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "RENDU DIAG 8fhz : P60, P64, FZ-08, FZ-09 morts, P57 A 9/11 morts ; DÉCIDÉ : portage dans les écrans vivants (M3), retrait des zones mortes après"
+   "note": "Liste DIAG MQ-PROFIL-PORTAGE.md ; 3 points DÉCIDÉS ; portage par M3.ma-a (ordre P57 A → P60a → P64/FZ-08 → FZ-09 → P60b après R9)"
   },
   {
    "id": "T44.10",

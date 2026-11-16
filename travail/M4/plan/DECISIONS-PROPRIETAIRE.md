@@ -1231,3 +1231,8 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T15:34:32Z · 41 P74 ménage (ma-b w0lk) — DÉCIDÉ (M6) : écran dans LnManagementView, pour Verwaltung et master seulement (droit existant), sous ln:menage AUS + confirmation + motif ; accord couloir ln pour ce lot.
 
 ## 2026-11-16T15:43:28Z · P1 P56 ZF-06 (ma-b wsdf) — DÉCIDÉ (M6) : (1) invariant « case sans ligne miroir » = rouge nommé, détecté sous zeitbefund:zf06_restrisiken AUS (refus = 2e geste) ; (2) « plan non écrit en 10 s » FERMÉ au 44 faute d énoncé, renvoyé au porteur LZ.
+
+## 2026-11-16T15:48:02Z · Portage MQ_PROFIL (DIAG mqu7) et reprise ma-a (2kna) — DÉCIDÉ (M6)
+- Clés nouvelles AUS : ma:buerotage_anzeige (Bürotage dans Stunden) et ma:profil_p57a (textes P57 A). Bancs lisant la zone morte re-pointés vers la cible au retrait, jamais retirés. P60 (b) après preuve R9 (catch vide de Stunden sur state:buero).
+- w2-datenschicht P03 : OUI à retirer « const » de la regex (P122 met la lecture dans un else ; sous AUS elle tourne au bit près).
+- Portage confié à M3.ma-a ; V4.f (essai de geste V4) préparé par DIAG dès maintenant.
