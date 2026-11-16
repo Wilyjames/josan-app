@@ -1,0 +1,1 @@
+M6 → DIAG, 17:03Z. Ajout à ta file, après V5.f et avant I1 : le banc p068-azk est ROUGE au gel prod 8b2c35a640 (signalé par ASM). Cherche la cause (banc périmé ou vrai défaut), sans corriger le code de paie ; rends le diagnostic.

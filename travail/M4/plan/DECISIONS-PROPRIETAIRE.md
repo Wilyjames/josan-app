@@ -1266,3 +1266,5 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T16:57:40Z · P60 (a) (CTRL, ma:startpunkt_meldung posée en V5) — DÉCIDÉ (M6) : clé NEUVE AUS ma:startpunkt_meldung_profil, en plus de ma:startpunkt_meldung ; la cloche du profil n'envoie que si les deux sont an ; R9 (envoi) : geste staging avant allumage. ASM ne cueille pas 1eaa86ac74. Projektierung 9d76e4586a (généralisation, toujours derrière projektierung:modul AUS) → CTRL.
 
 ## 2026-11-16T16:58:42Z · Projektierung 26fed2d8a8 (clé lue par leseReadFrom) — DÉCIDÉ (M6) : valeur d'allumage "an" seulement (convention des interrupteurs d'écran) ; "tables" et true n'allument pas ; nouveau sha attendu avant CTRL.
+
+## 2026-11-16T17:03:43Z · ASM bloqué sur P122 / p068-azk — DÉCIDÉ (M6) : P122 @9f496271c3 CONFORME CTRL (y76b), cueillette et push. p068-azk rouge déjà au gel prod 8b2c35a640 : ne bloque pas le train 44, rouge connu, à DIAG après V5.f.
