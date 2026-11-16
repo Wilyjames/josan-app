@@ -17,6 +17,7 @@
 // ============================================================
 import { istUrlaubAnrechenbar, neueUrlaubstage, jahreVonTagen, urlaubRestAnzeige } from "../verwaltung/logic.js";
 import { urlaubUnbezahlt } from "./regeln.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // T44 P103 : interrupteur du panneau, AUS par défaut
 
 const tag = (x) => String(x || "").slice(0, 10);
 
@@ -90,8 +91,17 @@ export function genehmigungDetails(a, v) {
  *  quelque chose à dire.
  *  `auswirkungen` : les textes déjà traduits de `impakt.betroffen`.
  */
+export const AUSWIRKUNGEN_URLAUB_SCHALTER = "abwesenheit:auswirkungen_urlaub";
+/** T44 (reprise du lot 42 P103) — le panneau change CE QUE VOIT celui qui accorde,
+ *  donc il passe derrière une clé et il est livré ÉTEINT. AUS = le texte d'avant,
+ *  mot pour mot. Si le lecteur de la carte jette, on reste AUS : la boîte ne
+ *  tombe jamais à cause de l'interrupteur.
+ *  Fiche : docs/schalter/abwesenheit-auswirkungen-urlaub.md */
+export function auswirkungenUrlaubAn() { try { return schalterAn(AUSWIRKUNGEN_URLAUB_SCHALTER) === true; } catch { return false; } }
+
 export function genehmigungDetailsMitImpakt(a, v, { auswirkungen = [] } = {}) {
   const satz = genehmigungDetails(a, v);
+  if (!auswirkungenUrlaubAn()) return satz;          //  AUS : exactement genehmigungDetails, au bit près
   const liste = (auswirkungen || []).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
   if (!liste.length) return satz;
   return "⚠ Auswirkungen: " + liste.join(" · ") + "\n\n" + satz;

@@ -11,7 +11,8 @@
 //  Même source, même mot, même ordre : les conséquences d'abord, le compte
 //  ensuite. Sans conséquence, le texte reste mot pour mot celui d'avant.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { afterEach, beforeEach, describe, it, expect } from "vitest";
+import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { readFileSync } from "node:fs";
 import { genehmigungDetails, genehmigungDetailsMitImpakt } from "../urlaubGenehmigung.js";
 import { abwesenheitsImpakt } from "../../../lib/impakt.js";
@@ -19,6 +20,13 @@ import { abwesenheitsImpakt } from "../../../lib/impakt.js";
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const a = { typ: "urlaub", art: "urlaub", name: "Anna Arndt", von: "2026-12-01", bis: "2026-12-02" };
 const v = { tage: 2, vorher: 10, nachher: 8, jahr: 2026 };
+
+//  T44 (reprise, ordre M3 jfoh du 16.11) — LE PANNEAU EST DERRIÈRE UNE CLÉ,
+//  LIVRÉE ÉTEINTE : `abwesenheit:auswirkungen_urlaub`. Les essais ci-dessous
+//  décrivent la position ALLUMÉE ; aucune assertion n'a été retirée. Le dernier
+//  describe tient l'autre moitié : ÉTEINT, le texte est celui d'avant.
+beforeEach(() => schalterLeserSetzen(() => ({ "abwesenheit:auswirkungen_urlaub": "an" })));
+afterEach(() => schalterLeserSetzen(null));
 
 describe("P103 · la boîte du congé nomme ses conséquences", () => {
   it("sans conséquence : le texte d'avant, mot pour mot", () => {
@@ -45,5 +53,35 @@ describe("P103 · la boîte du congé nomme ses conséquences", () => {
   it("l'écran du bureau passe par la nouvelle porte, avec l'impact du congé", () => {
     expect(APP).toMatch(/genehmigungDetailsMitImpakt\(a,v,\{auswirkungen:/);
     expect(APP).not.toMatch(/details:tt\(genehmigungDetails\(a,v\)\)/);
+  });
+});
+
+describe("P103 · T44 — ÉTEINT (défaut) : la boîte dit exactement ce qu'elle disait", () => {
+  const aus = () => schalterLeserSetzen(() => ({}));
+
+  it("clé absente : avec des conséquences, le texte reste celui d'avant, mot pour mot", () => {
+    aus();
+    expect(genehmigungDetailsMitImpakt(a, v, { auswirkungen: ["2 Schicht(en)", "1 Fahrgemeinschaft"] }))
+      .toBe(genehmigungDetails(a, v));
+    expect(genehmigungDetailsMitImpakt(a, v, { auswirkungen: ["x"] })).not.toContain("Auswirkungen");
+  });
+
+  it("clé à une autre valeur que « an » : toujours ÉTEINT", () => {
+    schalterLeserSetzen(() => ({ "abwesenheit:auswirkungen_urlaub": "aus" }));
+    expect(genehmigungDetailsMitImpakt(a, v, { auswirkungen: ["x"] })).toBe(genehmigungDetails(a, v));
+    schalterLeserSetzen(() => ({ "abwesenheit:auswirkungen_urlaub": true }));
+    expect(genehmigungDetailsMitImpakt(a, v, { auswirkungen: ["x"] })).toBe(genehmigungDetails(a, v));
+  });
+
+  it("le lecteur de la carte jette : on reste ÉTEINT, la boîte ne tombe pas", () => {
+    schalterLeserSetzen(() => { throw new Error("carte injoignable"); });
+    expect(() => genehmigungDetailsMitImpakt(a, v, { auswirkungen: ["x"] })).not.toThrow();
+    expect(genehmigungDetailsMitImpakt(a, v, { auswirkungen: ["x"] })).toBe(genehmigungDetails(a, v));
+  });
+
+  it("l'écran appelle la porte dans les deux positions : le tri se fait DANS la fonction", () => {
+    //  App.jsx passe toujours les conséquences ; c'est genehmigungDetailsMitImpakt
+    //  qui décide d'en faire quelque chose. Un seul endroit à allumer.
+    expect(APP).toMatch(/genehmigungDetailsMitImpakt\(a,v,\{auswirkungen:/);
   });
 });
