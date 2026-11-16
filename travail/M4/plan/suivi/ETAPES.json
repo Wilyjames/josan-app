@@ -626,13 +626,13 @@
    "phase": "V2",
    "quoi": "err24 staging +2 et +15 = 0",
    "qui": "M6",
-   "controle": "CTRL relit",
+   "controle": "CTRL",
    "apres": [
     "V2.d"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T15:04:09Z",
+   "preuve": "err24 staging +2 (14:50:42Z)=0 ; +15 lu 15:03:32Z (pose 14:47:33Z, 15 min pleines à 15:02:33Z) = 0",
    "prevu": "2026-11-16T14:50Z",
    "attendu": "",
    "type": "etape",
