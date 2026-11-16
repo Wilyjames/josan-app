@@ -1661,3 +1661,14 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Cause : 20261115100400_e3_zeile_c_blob_aus.sql (42, A.mig 6e61496638) crée trg_zz_kv_blob_aus BEFORE INSERT/UPDATE sur app_state, voulu « dernier BEFORE ». 426000 veut que trg_99z_app_state_stempel soit le dernier. Deux déclencheurs réclament la dernière place.
 - Effet app aujourd'hui : aucun sans la marque kv_blob_aus (return new). Avec la marque : value remis au blob gelé APRÈS le Stempel. À trancher par M4 (A.mig).
 ## 00:37Z — gruppen.js 45420d7fb2 : diff OK (1 fichier +2/−1, ligne 10 présente telle quelle en 643d, schalterAn gardé, E64 0, auteur ASM). echtzeit aktuell. Rejeu des 121 bancs + build en cours.
+
+## 00:41Z — gruppen.js 45420d7fb2 (m6/asm-t42-gruppen-import-1116) : CONFORME
+- 121 bancs qui importent gruppen.js (transitif) sur 45420d7fb2 : 121/121 verts (lese-geteilt compris, rouge sur le gel). Build vite rc=0. echtzeit aktuell. Diff : voir 00:37Z.
+- Reste : NAV37 visuel, puis avance rapide ASM ; CTRL note le gel.
+## 00:41Z — l9-l15 GREFFEN 296af8d39b (m6/a-mig-t42-l9-greffen-1116) : CONFORME, NON cueilli (STOP, propriétaire)
+- 1 fichier (banc), +6/−1, auteur M6.A.mig, E64 0, patch-id 52b9f326d531 (= annoncé). Ligne GREFFEN : seuls les 2 noms 433720 + 433740 ajoutés (cmp). 5 lignes de raison.
+- expect 13/13, it 7/7 avant/après : 0 assert retiré. Banc : gel 6/7 → 7/7.
+## 00:41Z — balayage « code avalé par // » sur TOUT src (hors bancs), gel 67876e88ce et prod 643d
+- Neuf au 42 : gruppen.js:9 (correctif 45420d7fb2) et HeuteKarten.jsx:109 (OUI M4 ffjp, ASM). 3 autres touches = prose (rechteKatalog:178, sammler:36, unterkunft/logic:24).
+- Ancien en prod : LvLosePanel.jsx:19, LvWaechter.jsx:23 (déjà nommés), bestaetigung/repository.js:38 (sans effet). Rien d'autre.
+- Méthode : espree ; ① déclaration avalée dont le nom est utilisé mais jamais déclaré ; ② instruction avalée absente du reste du fichier ; le reste relu à la main (prose).

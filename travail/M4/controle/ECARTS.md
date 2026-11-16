@@ -582,3 +582,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 23:03Z — ÉCART CTRL (sans suite sur le bus) : au 1er paquet rouge du jeu 42 (kopf42/tr.006), j'ai pris audit-gesten-und-gardes pour un rouge NEUF. C'était ma lecture : ma commande affichait le fichier des rouges, puis une comparaison vide. Ce rouge est DÉJÀ dans les rouges nommés du 41 ; rejoué seul : rouge à 643d et à 87eff8bbab, vert en prod 9f6868d3eb. Règle : ne lire que la sortie de grep -vFxf, sans afficher la liste avant.
 - 23:19Z — ÉCART CTRL : 840e7f4d3c (42) déclaré CONFORME sans le jeu complet ; il rougit r29a (banc qui construit en IIFE). Vu au jeu complet du 42.
 - 00:17Z — ÉCART CTRL : dans l'URGENT yqvz (ecran-leseplan), nombres inversés (j'ai lu expected/received à l'envers) : l'ancien fichier disait 1407, le Drehbuch 1409. Corrigé dans le verdict du correctif. Règle : dans un toEqual(datei, recalcul), « Expected » = l'argument de toEqual.
+
+## 00:41Z — leçon (M4 8cg7) : mon balayage d'imports avalés couvrait seulement les lignes changées 41→42. Il fallait TOUT src, au gel ET en prod. Fait à 00:41Z (SUIVI).
