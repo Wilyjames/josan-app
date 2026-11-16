@@ -6,7 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import { tageVorAnnehmenAn } from "../tageVorAnnehmenSchalter.js";   /* T44 HF3.b : le choix des jours AVANT « Annehmen », ÉTEINT */ import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -525,6 +525,14 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       {offen && darfEntscheiden && (
         <div className="kf-lt-akt no-print">
           {modus === null && <>
+            {/* T44 · HF3.b (demande du propriétaire 16:20Z) : le choix des jours est VISIBLE
+                AVANT « Annehmen », derrière `kraftstoff:tage_vor_annehmen`. AUS = la carte
+                d'aujourd'hui, octet pour octet. MÊME composant, MÊME état que le formulaire :
+                ce qui est coché ici est ce que « Annehmen » reprend — jamais deux choix qui
+                divergent — et la porte juge comme avant. */}
+            {tageVorAnnehmenAn() && <div data-anker="kraftstoff.anfrage.tage-vor-annehmen">
+              <FreigabeFahrten anfrage={a} wahl={fahrtWahl} onChange={(w, nb) => { setFahrtWahl(w); if (nb != null) setBetrag(String(nb)); }} />
+            </div>}
             {/* S38 (11.09.2026) — ces deux boutons décident de l'ARGENT. Leur
                 refus reprend mot pour mot la phrase que la garde du clic
                 envoie déjà en toast (l.99 et l.132) : une seule source, et
