@@ -1,6 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
-> **08:20Z : V3 et V4 SUSPENDUS — liste incomplète (n°4 : 6 clés au lieu de 33 ; D14 : 31 au lieu de 33). md5 V3 et V4 FAUX. V1 et V2 tiennent. Refonte en cours.**
+> **08:20Z : V3/V4 suspendus (liste incomplète). REFAITS depuis ECARTS-PAIE-43 (M5) + code : voir V3/V4 ci-dessous et le tableau md5. Les anciens md5 V3 ca28afa0a918 et V4 0f2fb92dada4 sont FAUX.**
 
 Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DECISIONS 2026-11-16T07:55:38Z). Ordre M4 j06t : le CODE du 43 (gel **4672bbf22b**) en prod d'abord, PUIS V1 → V4, err24 après chaque vague ; une vague rouge = on retire SES clés seulement.
 
@@ -12,7 +12,7 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 77 = 617).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 101 = 641).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
@@ -20,8 +20,8 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 |---|---|---|---|
 | V1 | 23 | 563 | db2b7dcd073d |
 | V2 | 6 | 569 | 65991e90f42e |
-| V3 | 16 | 585 | ca28afa0a918 |
-| V4 | 32 | 617 | 0f2fb92dada4 |
+| V3 | 38 | 607 | 6de6807ebf40 |
+| V4 | 34 | 641 | aceb76c7b0c2 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -35,9 +35,6 @@ Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour com
 ## HORS du verrou (clé non prête : attend, sans retarder sa vague — M4 mlz0)
 | n° | item | chaîne du plan | cause |
 |---|---|---|---|
-| 4 | P65 (P26) | `kv_spiegel.azkeinstellungen` | **pas une clé read_from** : c'est une autre ligne de app_config (`kv_spiegel`). Un UPDATE d'une autre ligne demande sa propre phrase et sa propre fiche. |
-| 5 | P66 | `eigen_zeile` (famille `eigen_zeile.<clé>`) | famille, pas une clé. 9 membres déjà "ein" en prod (state:anwesen, conf, conf2, durchfuehrung, ist, msgs, psaq, verf, wa). Le plan ne dit pas QUELS membres manquent → liste à fournir. |
-| 5 | P66 | `eigen_eintrag` (famille `eigen_eintrag.<clé>`) | idem ; 3 membres déjà "ein" (state:antraege, fuelreq, sonstige_antraege). |
 | 39 | PN-13 | `projekt.tracker.alarm` | **erreur du registre** : champ du projet (seuil, lvLose.js:182), pas une clé. La clé du n°39 est `projekte:nachtrag_tracker` (en V1). |
 | — | SM-08 | `smart.dossier_link_sicht`, `smart.radar_oeffnen_recht` | le code lit `smart:dossier_link_sicht` et `smart:radar_oeffnen_recht` (deux-points). Type G, hors vagues. |
 | — | P116 | `ln:ordre_umlauf_natur` | aucun lecteur (la migration lit `dokumente:umlauf_natur`). |
@@ -45,11 +42,12 @@ Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour com
 | — | A11 | `lohn.betraege_lesen` | droit d'accès, EXCLU (M4 12:35Z). |
 | — | SM-08 | `smart.kette_kompass`, `smart.vorschau_kette` | déjà EIN en prod ("an", lues par entscheidungen.js:1589). |
 
+Note P66 : `eigen_zeile` et `eigen_eintrag` sont AUSSI des clés maîtresses (`coalesce(membre, maître) = 'ein'`, mig 20261110120000:77-84 et 20261111102000:96) → elles sont en V3. `eigen_zeile` = 'ein' vaut pour TOUT grundschluessel sans entrée propre (effet large) ; `eigen_eintrag` ne change rien (ses 3 membres sont déjà 'ein').
+
 ## EXCLUS (ordre du propriétaire / M4)
 n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nuit) ; n°55 `chat:teamchat_id_drossel` (client d'abord) ; P17 `zeit:zf_mineurs` (au 44) ; tous les gestes G et abandons X ; SM-07/SM-08 (type G).
 
 ## Les tables
-
 ### V1 — 34 lignes : POSER 23, DÉJÀ 11, HORS 0
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
@@ -100,64 +98,111 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 18 | P109 | `plansperre.je_funktion` | `"ein"` | absente | POSER |
 | 18 | P109 | `funktion.code_normalisieren` | `"ein"` | absente | POSER |
 
-### V3 — 20 lignes : POSER 16, DÉJÀ 1, HORS 3
+
+### V3 — 39 lignes : POSER 38, DÉJÀ 1
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
 | 1 | P62 | `lohn:abrechnung_nur_lohn` | `"an"` | absente | POSER |
 | 1 | P62 | `buero:alter_monat_sperre` | `"an"` | absente | POSER |
 | 1 | P62 | `lohn.abzug_folgemonat` | `"ein"` | "ein" | DÉJÀ |
-| 2 | P63 | `lohn:bestaetigt_ein_richter` | `"an"` | absente | POSER |
 | 2 | P63 | `lohn:feiertag_stundengenau` | `"an"` | absente | POSER |
 | 2 | P63 | `lohn:minijob_baustelle_mindest` | `"an"` | absente | POSER |
 | 2 | P63 | `lohn_grundlage_ausgleich` | `"ein"` | absente | POSER |
+| 2 | P63 | `lohn:bestaetigt_ein_richter` | `"an"` | absente | POSER |
 | 2 | P63 | `lohn:urlaub_ohne_vertrag_unbezahlt` | `"an"` | absente | POSER |
-| 4 | P65 (P06) | `lohn.abschluss_journal_nur_anfuegen` | `"ein"` | absente | POSER |
-| 4 | P65 (P07) | `stunden_ohne_plan_write` | `"ein"` | absente | POSER |
-| 4 | P65 (P05) | `verlauf:austritt_satz_maske` | `"an"` | absente | POSER |
-| 4 | P65 (P36) | `lohn:urlaub_kuerzung_entscheidung` | `"an"` | absente | POSER |
-| 4 | P65 (P49) | `lohn:einstellungen` | `"ein"` | absente | POSER |
-| 4 | P65 (P26) | `kv_spiegel.azkeinstellungen` | PAS-UNE-CLE | absente | HORS |
-| 4 | P65 (P18) | `zeit:ist_person_zuordnen` | `"an"` | absente | POSER |
-| 4 | P65 (P22) | `lohn:nachweis_eigene_zeilen_1114` | `"an"` | absente | POSER |
-| 4 | P65 (P27) | `lohn:sperre_failclosed` | `"an"` | absente | POSER |
-| 4 | P65 (P37) | `urlaub:jahreswechsel_18h` | `"an"` | absente | POSER |
-| 5 | P66 | `eigen_zeile` | NON-VÉRIFIÉE | absente | HORS |
-| 5 | P66 | `eigen_eintrag` | NON-VÉRIFIÉE | absente | HORS |
+| 4 | P65 | `lohn.abschluss_journal_nur_anfuegen` | `"ein"` | absente | POSER |
+| 4 | P65 | `stunden_ohne_plan_write` | `"ein"` | absente | POSER |
+| 4 | P65 | `verlauf:austritt_satz_maske` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:export_gesamt_csv` | `"an"` | absente | POSER |
+| 4 | P65 | `zeit:nachmeldung_reklamation` | `"an"` | absente | POSER |
+| 4 | P65 | `zeit:ist_person_zuordnen` | `"an"` | absente | POSER |
+| 4 | P65 | `zeit:schicht_fahrt_nachtrag` | `"an"` | absente | POSER |
+| 4 | P65 | `durchfuehrung:krank_zurueck_melden` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:algo_okt_1114` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:nachweis_eigene_zeilen_1114` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:buero_ueberlappung_server` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:buero_einsatz_rueckfrage_1114` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:brutto_hinweis` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:sperre_failclosed` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:monat_geteilt` | `"an"` | absente | POSER |
+| 4 | P65 | `buero:datev_vermerk_monat` | `"an"` | absente | POSER |
+| 4 | P65 | `buero:monat_uebernehmen_sammel` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:buero_satz_ein_ort` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:segment_merken` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:urlaub_kuerzung_entscheidung` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:urlaub_kuerzung_ausblenden` | `"an"` | absente | POSER |
+| 4 | P65 | `urlaub:jahreswechsel_18h` | `"an"` | absente | POSER |
+| 4 | P65 | `urlaub:kontojahr_anzeige` | `"an"` | absente | POSER |
+| 4 | P65 | `urlaub:uebertrag_verfall_waechter` | `"an"` | absente | POSER |
+| 4 | P65 | `antraege:gespraech_glocke` | `"an"` | absente | POSER |
+| 4 | P65 | `abwesenheit:resturlaub_spalte` | `"an"` | absente | POSER |
+| 4 | P65 | `urlaub:op_id_einmal` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:einstellungen` | `"ein"` | absente | POSER |
+| 4 | P65 | `zeit:ist_hinweis_strikt` | `"an"` | absente | POSER |
+| 5 | P66 | `eigen_zeile` | `"ein"` | absente | POSER |
+| 5 | P66 | `eigen_eintrag` | `"ein"` | absente | POSER |
 
-### V4 — 32 lignes : POSER 32, DÉJÀ 0, HORS 0
+### V4 — 34 lignes : POSER 34, DÉJÀ 0
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| 3 | P64/P03a-A | `lohn:entscheide_1111_nz6h` | `"an"` | absente | POSER |
-| 3 | P64/P03a-B | `lohn:entscheide_1111_azk_konto` | `"an"` | absente | POSER |
-| 3 | P64/P03a-C | `lohn:entscheide_1111_uhrzeit` | `"an"` | absente | POSER |
-| 3 | P64/P03a-D | `lohn:entscheide_1111_vma999_okt` | `"an"` | absente | POSER |
-| 3 | P64/P03a-E | `lohn:entscheide_1111_werkstudent_okt` | `"an"` | absente | POSER |
-| 3 | P64/P03a-F | `lohn:entscheide_1111_lohngruppe_vertrag` | `"an"` | absente | POSER |
-| 3 | P64/P03a-G | `lohn:entscheide_1111_beginn_ende` | `"an"` | absente | POSER |
-| 3 | P64/P03b | `lohn:wartezeit_krank_baustelle` | `"an"` | absente | POSER |
-| 3 | P64/P03b | `lohn:uez_je_tag` | `"an"` | absente | POSER |
-| 3 | P64/P03b | `lohn:buero_fixgehalt_unbezahlt` | `"an"` | absente | POSER |
-| 3 | P64/P03b | `lohn:grundlohn_je_satz` | `"an"` | absente | POSER |
-| 3 | P64/P03b | `lohn:glocken_nur_lohn` | `"an"` | absente | POSER |
-| 3 | P64/P03b | `lohn:vertrag_verlauf_nachtrag` | `"an"` | absente | POSER |
-| 3 | P64/P03b | `lohn:pruefassistent_mineurs` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `lohn:nachweis_zuschlag_vertrag_tag` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `lohn:nachweis_feiertag_unbezahlte_schicht` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `lohn:nachweis_pause_gelebt` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `lohn:nachweis_pdf_azk_folgemonat` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `lohn:urlaubsentgelt_nur_bezahlt` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `lohn:wochenstunden_vertrag_am` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `lohn:azk_vormonat_monat_zu` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `lohn:buero_kondition_datiert` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `lohn:abzug_verfuegbar_altformat` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `zeitbefund:abrechnung_ohne_sid` | `"an"` | absente | POSER |
-| 3 | P64/P03c | `zeitbefund:ist_folgt_person` | `"an"` | absente | POSER |
-| 3 | P64/P03d | `lohn:lnw_zuschlaege_wie_paie` | `"an"` | absente | POSER |
-| 3 | P64/P03d | `lohn:netminutes_24h_null` | `"an"` | absente | POSER |
-| 3 | P64/P03d | `lohn:lnw_bis_2400` | `"an"` | absente | POSER |
-| 3 | P64/P03d | `lohn:vertragwechsel_rueckwirkend` | `"an"` | absente | POSER |
-| 3 | P64/P03d | `lohn:minuten_seit_basis_berlin` | `"an"` | absente | POSER |
-| 3 | P64/P03d | `lohn:rentabilitaet_wie_paie` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:nachweis_feiertag_unbezahlte_schicht` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:nachweis_zuschlag_vertrag_tag` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:nachweis_pause_gelebt` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:nachweis_pdf_azk_folgemonat` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:nachweis_feiertag_vertrag_am` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:nachweis_verlauf_feiertage_berechnet` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:urlaubsentgelt_nur_bezahlt` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:wochenstunden_vertrag_am` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:azk_vormonat_monat_zu` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:buero_kondition_datiert` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:abzug_verfuegbar_altformat` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `zeitbefund:abrechnung_ohne_sid` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `zeitbefund:ist_folgt_person` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:wartezeit_krank_baustelle` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:uez_je_tag` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:buero_fixgehalt_unbezahlt` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:grundlohn_je_satz` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:glocken_nur_lohn` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:vertrag_verlauf_nachtrag` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:pruefassistent_mineurs` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:lnw_zuschlaege_wie_paie` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:netminutes_24h_null` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:lnw_bis_2400` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:vertragwechsel_rueckwirkend` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:minuten_seit_basis_berlin` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:rentabilitaet_wie_paie` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:entscheide_1111_nz6h` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:entscheide_1111_azk_konto` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:entscheide_1111_uhrzeit` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:entscheide_1111_vma999_okt` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:entscheide_1111_werkstudent_okt` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:entscheide_1111_lohngruppe_vertrag` | `"an"` | absente | POSER |
+| 3 | P64 D14 | `lohn:entscheide_1111_beginn_ende` | `"an"` | absente | POSER |
 | 54 | P47/A11 | `lohn:teamleiter_lesen` | `"an"` | absente | POSER |
+
+### HORS V3/V4
+
+| n° | chaîne | cause |
+|---|---|---|
+| 4 | `zeit:zf_mineurs` | P17 → train 44 (M4 mlz0) |
+| 4 | `kv_spiegel.azkeinstellungen` | pas read_from : ligne app_config `kv_spiegel` → geste à part, M4 choisit |
+| 4 | `schreib_zeile.azkeinstellungen` | attend le geste `kv_spiegel` (ordre M5 (c) 11 : kv_spiegel → schreib_zeile → lies_zeile) |
+| 4 | `lohn:urlaub_mindest_teilzeit` | lue nulle part (M5 ; CTRL : 0 lecteur src ni migration) |
+
+## Ordre INTERNE de V3/V4 (M5, ECARTS-PAIE-43 § (c)) — à suivre clé par clé dans la vague
+1. `lohn:abrechnung_nur_lohn` (V3) avant `zeitbefund:abrechnung_ohne_sid` (V4) — tenu par l'ordre des vagues.
+2. `lohn:bestaetigt_ein_richter` (V3) avant D14 (V4) — tenu.
+3. `lohn:feiertag_stundengenau` avant `lohn:einstellungen` (V3).
+4. `lohn:minuten_seit_basis_berlin` (⑦) avant `lohn:entscheide_1111_uhrzeit` (C) (V4).
+5. `lohn:algo_okt_1114` (V3) × C et ⑦ (V4) : lire le témoin V4 en le sachant (nuit du 25.10, Büro).
+6. `lohn:nachweis_eigene_zeilen_1114` (V3) puis `lohn:grundlohn_je_satz` (V4).
+7. `zeit:zf_mineurs` est HORS (44) ; `lohn:algo_okt_1114` seule dans `jeTag`.
+8. `lohn:urlaub_kuerzung_ausblenden` puis `lohn:urlaub_kuerzung_entscheidung` ; Entscheidung **seulement après D1**, puis **rejouer GF-05 433790** (geste).
+9. `lohn:sperre_failclosed` et `lohn:buero_ueberlappung_server` avant `buero:monat_uebernehmen_sammel`.
+10. `stunden_ohne_plan_write` → `eigen_zeile` → `eigen_eintrag` (433300 et 433120 posées avant : déjà en prod).
+11. `kv_spiegel` (geste) → `schreib_zeile.azkeinstellungen` → `lies_zeile.azkeinstellungen` : HORS des vagues.
+12. `lohn:teamleiter_lesen` (V4) : poser la clé PUIS **rejouer 433690** (geste) ; la vue `loehne` dépend aussi de `rollen:loehne_nur_saetze_lesen` (hors dossier).
+13. Contrat : `lohn:vertragwechsel_rueckwirkend`, `lohn:vertrag_verlauf_nachtrag` avant les lecteurs « vertrag_am » (voir M5 § (c) 13).
+Mois témoins (M5) : **octobre 2026 rouvert ET décembre 2026**, calcul par l'app, jamais par SQL.
