@@ -740,3 +740,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ### Synchro M4 05:25Z
 - HOTFIX LV EN PROD 05:01:08Z, err24 +15 = 0, terminé. 42 : gardes 1, 2, 4 VERTES ; staging posé (25 migrations, front 05:12:59Z) ; err24 +15 à 05:28Z ; FEU M6 attendu ; prod avant 05:42:59Z (porte).
+
+### Synchro M4 05:57Z
+- 42 EN PROD 05:32:01Z, TERMINÉ (err24 +15 = 0). HOTFIX LV en prod 05:01:08Z, terminé. 43 : DIAG 1/4 (kontrollen ⑦ 2132e56746) ; M5 JosanWahl 7ffeb118dc + setzen idempotent ; P17 classée paie. Allumages groupe 1 : n°47 en captures NAV37 (Ausgabe), puis 48 et 39.
