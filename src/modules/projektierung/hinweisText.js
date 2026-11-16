@@ -19,6 +19,7 @@ export const HINWEIS_TEXT = Object.freeze({ ...KONTROLLE_TEXT, ...LESUNG_TEXT, .
   geschwindigkeit_fehlt: "Ohne Geschwindigkeit aus Tabelle 2.9 wird keine Annäherungsstrecke berechnet.",
   geschwindigkeit_ueber_grenze: "Die Geschwindigkeit liegt über dem höchsten Wert der amtlichen Tabellen.",
   km_fehlt: "Die Kilometerangabe dieses Gleises ist nicht lesbar.",
+  km_aus_abschnitt_1: (h) => `Der Plan beschreibt die Lage dieses Gleises ohne Kilometer (durch Signale oder Weichen). Vorgeschlagen sind die Kilometer der Arbeitsstelle aus Abschnitt 1${typeof h.kmVon === "number" && typeof h.kmBis === "number" ? ` (km ${h.kmVon.toFixed(3).replace(".", ",")} bis km ${h.kmBis.toFixed(3).replace(".", ",")})` : ""}, bitte prüfen und bei Bedarf korrigieren.`,
   sicherheitsfrist_fehlt: "Die Sicherheitsfrist fehlt.",
   ngl_massnahme_ohne_regel: "Diese Sicherungsmaßnahme im Nachbargleis steht nicht im Katalog des Vordrucks.",
   agl_massnahme_ohne_regel: "Fahrten im Arbeitsgleis: weder die Warnung noch das Fahren mit höchstens 20 km/h ist angekreuzt.",

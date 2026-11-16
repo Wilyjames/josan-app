@@ -33,6 +33,10 @@ export const ENTFAELLT_WORT = Object.freeze({
   freie_strecke: "entfällt: Arbeitsstelle auf der freien Strecke",
   im_vordruck_leer: "im Vordruck nicht ausgefüllt",
   nur_arbeitsgleis: "entfällt: der Vordruck führt die Dauer nur beim Arbeitsgleis",
+  // 16.11.2026 (suite) : ce que le Vordruck laisse libre, et ce que le plan décrit sans km.
+  optional_leer: "im Vordruck freigestellt (optional) und nicht ausgefüllt",
+  gesperrt_ohne_km: "im Plan ohne Kilometer: das Gleis ist gesperrt und durch Signale oder Weichen begrenzt",
+  ohne_km_im_plan: "im Plan ohne Kilometer: die Lage ist durch Signale oder Weichen beschrieben, Kilometer von Hand eintragen",
 });
 export const ZUSTAND_WORT = Object.freeze({
   sicher: "sicher gelesen", unsicher: "unsicher", nicht_gefunden: "nicht gefunden",
@@ -54,6 +58,13 @@ function entfaelltGrund(modell, pfad, feld, felder, plan) {
     const ort = ((modell.abschnitte1 || [])[Number(b)] || {}).ort;
     if (feld === "strecke" && ort === "bahnhof") return "bahnhof";
     if (feld === "betriebsstelle" && ort === "freie_strecke") return "freie_strecke";
+    if (feld === "laengeM") {
+      const art = ((modell.abschnitte1 || [])[Number(b)] || {}).art;
+      // « Länge der Arbeitsstelle (optional): … m » : le Vordruck laisse ce champ libre.
+      if (art === "fest") return "optional_leer";
+      // « Länge des wandernden Arbeitsbereiches … m » : le libellé est là, sans nombre derrière.
+      if (art === "wandernd" && felder[pfad] && felder[pfad].seite != null) return "im_vordruck_leer";
+    }
     return null;
   }
   if (a === "gleise") {
@@ -62,6 +73,10 @@ function entfaelltGrund(modell, pfad, feld, felder, plan) {
     // Sans plan calculé, l'Einschaltung ne se déduit pas : elle reste « nicht gefunden ».
     if (feld === "einschaltung") return plan && g.massnahme != null ? "keine_warnung" : null;
     if (feld === "richtung") return g.fahrten === false ? "keine_fahrten" : null;
+    // Le bloc de la voie décrit sa position (« Gleis 1 Weiche A », « zwischen Esig A und Esig H ») sans aucun km.
+    if ((feld === "kmVon" || feld === "kmBis") && g.kmVon == null && g.kmBis == null && String(g.kmText || "").trim() && !/\bkm\b/i.test(g.kmText)) {
+      return g.fahrten === false ? "gesperrt_ohne_km" : "ohne_km_im_plan";
+    }
     if (feld === "dauer") {
       // Le libellé « Dauer der Arbeiten » a été trouvé dans le bloc de la voie, sans date derrière.
       const tief = ((modell.lesung || {}).gleise || {})[b] || {};
