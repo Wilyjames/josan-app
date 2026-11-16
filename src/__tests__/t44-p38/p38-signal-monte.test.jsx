@@ -37,7 +37,13 @@ const props = { data, week, waState: {}, drole: "einsatzleiter" };
 
 //  La ligne de montage, telle qu'elle vit dans App.jsx. Le banc la lit au lieu
 //  de la décrire : si quelqu'un la déplace ou lui retire sa garde, il rougit.
-const MONTAGE = /return\(<div className="dispo-plan" data-anker="plan">(?:\{\/\*[^]*?\*\/\})?\{nichtGesendetHinweisAn\(\)&&<PlanNichtGesendetHinweis ([^/]*)\/>\}/;
+// RECALAGE MOTIVE (ordre d'ASM 18:06Z) : le signal vient APRES le bandeau des
+// lectures tombees. Le banc u-app3-e « PlanEdit montre le bandeau » exige que ce
+// bandeau reste COLLE a l'ouverture du div, et une lecture tombee se dit avant
+// tout le reste. L'ancre n'est pas affaiblie, elle est RENFORCEE : elle epingle
+// desormais l'ORDRE des deux (div, puis bandeau, puis le signal garde), la ou
+// elle n'epinglait que le montage.
+const MONTAGE = /return\(<div className="dispo-plan" data-anker="plan">\{planLeseFehler\.length>0&&<div [^]*?<\/div>\}(?:\{\/\*[^]*?\*\/\})?\{nichtGesendetHinweisAn\(\)&&<PlanNichtGesendetHinweis ([^/]*)\/>\}/;
 
 describe("T44 · P38 · le signal du haut est MONTÉ, et seulement sous sa clé", () => {
   afterEach(() => nichtGesendetSetzen(null));
