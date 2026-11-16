@@ -1,0 +1,12 @@
+== ('n1-wochenplan', "{'scroll': 1280, 'sicht': 1280}")  nVisibles 618 -> 618
+== ('n1-wochenplan', "{'scroll': 375, 'sicht': 375}")  nVisibles 414 -> 414
+== ('n2-team', "{'scroll': 1280, 'sicht': 1280}")  nVisibles 170 -> 170
+== ('n2-team', "{'scroll': 375, 'sicht': 375}")  nVisibles 111 -> 111
+== ('n3-stamm', "{'scroll': 1280, 'sicht': 1280}")  nVisibles 8661 -> 8677
+   rechte.matrix                                  (2785, 1113) -> (2799, 1119)
+== ('n3-stamm', "{'scroll': 375, 'sicht': 375}")  nVisibles 8639 -> 8655
+   rechte.matrix                                  (2785, 1113) -> (2799, 1119)
+== ('n4-ma-plan', "{'scroll': 1280, 'sicht': 1280}")  nVisibles 336 -> 336
+== ('n4-ma-plan', "{'scroll': 375, 'sicht': 375}")  nVisibles 184 -> 184
+== ('n5-abwesenheiten', "{'scroll': 1280, 'sicht': 1280}")  nVisibles 173 -> 173
+== ('n5-abwesenheiten', "{'scroll': 375, 'sicht': 375}")  nVisibles 146 -> 146

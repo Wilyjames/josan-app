@@ -1,0 +1,2693 @@
+{
+ "saetze": [
+  {
+   "name": "g4loc",
+   "cle": "perf:ma_heute_wartet",
+   "basis": {},
+   "laeufe": [
+    {
+     "tag": "ein-n1-wochenplan-375-hell",
+     "nr": "n1-wochenplan",
+     "drole": "einsatzleiter",
+     "schritte": [
+      "tab:Wochenplan ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 87,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [
+       "dist-korr-auf",
+       "wm-dichte-detail"
+      ],
+      "breite": 375
+     },
+     "texte": "Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Notation & Stellungnahme Cockpit Baustelle Woche kopieren → +7 Tage Drucken Plan als PDF Excel (Baukasten) ✓ 1/5 Leute bestätigt · 23:00 h Datum wählen + Woche PLAN SENDEN 4 › PLANUNGSQUALITÄT 10 › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR 0 / 8 › UNTERKUNFT-FÄLLE 0 › PLAN / IST 1 / 11 › ZWILLING › FRAGE AN JOSAN › Filter 0 KW 47 Montag 16.11 – Sonntag 22.11.2026 Übersicht Normal Detail Tag Woche ⛔ 8 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo 16 1 Di 17 1 Mi 18 1 Do 19 1 Fr 20 1 Sa 21 1 So 22 2 Karlsruhe Gbf InfraGo · A-2270 MO–SO · 5 TAGE 5 unvollständig ＋ Schicht ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h ↑ ↓ Soll ⟳ Zwilling 🗑 Zeile 🗑 Baustelle 07:00-15:00 3 fehlt ⧉ ⟳ × SI Dorian Hellmann 🚗 SA Fabian Nack LN RE LO 1/2 BÜ Wiesloch Fwd · A-2280 FR–SA · DURCHGEHEND 2 unvollständig ＋ Schicht ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h ↑ ↓ Soll ⟳ Zwilling 🗑 Zeile 🗑 Baustelle ＋ Demo · Kusel Bf (fertig) InfraGo · A-9001 1 unvollständig ＋ Schicht ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h ↑ ↓ Soll ⟳ Zwilling 🗑 Zeile 🗑 Baustelle ＋ ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Schicht unvollständig Karlsruhe Gbf +6 ›",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 70
+     },
+     "lesungen": {
+      "appStateAller": 46,
+      "appStateClefs": 56,
+      "appStateOktett": 8542484,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 5,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 11,
+      "schwersterAller": 8325782
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 414,
+      "sections": [
+       {
+        "anker": "wochenplan.raster",
+        "tous": 63,
+        "muted": 0
+       },
+       {
+        "anker": "plan",
+        "tous": 50,
+        "muted": 0
+       },
+       {
+        "anker": "dispo.falte.koerper",
+        "tous": 41,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.tage",
+        "tous": 36,
+        "muted": 0
+       },
+       {
+        "anker": "dispo.falte.kopf",
+        "tous": 27,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.inhalt",
+        "tous": 12,
+        "muted": 0
+       },
+       {
+        "anker": "dispo.falte",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zeile",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.besetzung",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "einsatzleiter-plan-semaine-naviguer",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band-zeile",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.fuss",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "dispo.falte.zahl",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.karte",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-gruppe",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "einsatzleiter-plan-kasten-poser",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "assistent.feld",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.dichte",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.plan",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.quartal",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.bilanz",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.postfach",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.datencenter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.notation",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.cockpit",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "planung.tiroir-oeffnen",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.ansicht",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.unvollstaendig",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.schichten",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zeile-hoch",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zeile-runter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.soll",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zwilling",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zeile-loeschen",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.baustelle-loeschen",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-zurueck",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "nav.favorit",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "nav.link-kopieren",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "planung.panel",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "herkunft.knopf",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "planung.zwilling",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "assistent.mikro",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.luecken",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "menue-oeffnen",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-schirm-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "dispo.falten",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "distanz.korrektur-auf",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "barem.feinjustierung",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "barem.satz",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "planung.zwilling-starten",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "assistent.eingabe",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "assistent.fragen",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.navigation",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n1-wochenplan-1280-hell",
+     "nr": "n1-wochenplan",
+     "drole": "einsatzleiter",
+     "schritte": [
+      "tab:Wochenplan ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 121,
+      "kahl": [],
+      "kleber": [
+       "b.bst-nm-gruen ⊂ div[wochenplan.karte].wm-card.st-g | marge gauche 31 px, marge droite -3.2 px, texte 95×15 px, carte 124.8×178 px",
+       "b.bst-nm-gruen ⊂ div[wochenplan.karte].wm-card.st-g | marge gauche 31 px, marge droite -3.1 px, texte 95×15 px, carte 124.9×178 px",
+       "b ⊂ div[wochenplan.karte].wm-card.st-x | marge gauche 31 px, marge droite -3.1 px, texte 95×15 px, carte 124.9×178 px",
+       "b.bst-nm-orange ⊂ div[wochenplan.karte].wm-card.st-a | marge gauche 33.6 px, marge droite -9.8 px, texte 99×15 px, carte 124.9×178 px",
+       "b.bst-nm-gruen ⊂ div[wochenplan.karte].wm-card.st-b | marge gauche 31 px, marge droite -3.2 px, texte 95×15 px, carte 124.8×178 px"
+      ],
+      "ohne": [
+       "dist-korr-auf",
+       "wm-dichte-detail"
+      ],
+      "breite": 1000
+     },
+     "texte": "Disposition Wochenplan Die Woche planen: Baustellen, Teams, Schichten. Wochen-Übersicht Mehrere Wochen auf einen Blick. Wochenbilanz Was die Woche ergeben hat. Baustellen-Postfach Alles, was je Baustelle eingeht. Datencenter Alle Dateien und Nachweise der Baustellen. Notation & Stellungnahme Notationen und Stellungnahmen. Cockpit Der Tag auf einen Blick: Einsätze, Warnungen, Bestätigungen. Baustelle Woche kopieren → +7 Tage Drucken Plan als PDF Excel (Baukasten) ✓ 1/5 Leute bestätigt · 23:00 h Datum wählen + Woche Frage an Josan 🎤 Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App. PLANUNGSQUALITÄT 1 × Ersthelfer 1 × Am selben Tag mehrfach eingeplant 8 × Entfernung nicht berechnet ENTFERNUNGS-MATRIX 0 / 18 ≈ 0:20 Matrix füllen ▸ ✎ Entfernung korrigieren Planungsassistent Woche vorschlagen Entwurf zeigen Zu tun 0 Vorschlag Vergleich Einstellungen Für diese Woche ist nichts offen. Frei geworden durch eine stornierte Schicht Dorian Hellmann · Karlsruhe Gbf · Mi., 18.11. An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu. REIHENFOLGE DER VORSCHLÄGE Noch nichts gewählt: es gilt die übliche Abwägung Ausgewogen ▾ Feinjustierung Die übliche Abwägung des Hauses: Bereitschaft, Bewertung, Stundensatz und schon geleistete Zeit zählen nebeneinander. Nichts wird besonders betont. OPTIMIERBAR 0 / 8 Warum? 8× Fahrzeuganteil 8× Unterkunft 8× Kraftstoff UNTERKUNFT-FÄLLE 0 5× nicht beurteilbar PLAN / I",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 22,
+      "appStateClefs": 54,
+      "appStateOktett": 219000,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 5,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 11,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 618,
+      "sections": [
+       {
+        "anker": "wochenplan.raster",
+        "tous": 150,
+        "muted": 0
+       },
+       {
+        "anker": "plan",
+        "tous": 89,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.besetzung",
+        "tous": 51,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.fuss",
+        "tous": 49,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.karte",
+        "tous": 38,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.luecken",
+        "tous": 16,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.inhalt",
+        "tous": 12,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 10,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zeile",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden",
+        "tous": 8,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.duplizieren",
+        "tous": 8,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zwilling-tag",
+        "tous": 8,
+        "muted": 0
+       },
+       {
+        "anker": "einsatzleiter-plan-schicht-supprimer",
+        "tous": 8,
+        "muted": 0
+       },
+       {
+        "anker": "einsatzleiter-plan-semaine-naviguer",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band-zeile",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "planung.frei-geworden",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "tutorial.anstoss",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "schale-abmelden",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.plan",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.quartal",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.bilanz",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.postfach",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.datencenter",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.notation",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.planung.cockpit",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "einsatzleiter-plan-kasten-poser",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "assistent.feld",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.dichte",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "nav.link-kopieren",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "planung.panel",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "planung.zwilling",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.unvollstaendig",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.schichten",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zeile-hoch",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zeile-runter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.soll",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zwilling",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.zeile-loeschen",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.baustelle-loeschen",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "wochenplan.bis-folgetag",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "nav.favorit",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "assistent.mikro",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "planung.reiter-zutun",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "planung.zutun",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "herkunft.knopf",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "schale-schirm-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-gruppe",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-schirm",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "assistent.eingabe",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "assistent.fragen",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "distanz.korrektur-auf",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "planung.woche-vorschlagen",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "planung.tiroir",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "planung.satz",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "planung.satz-feld",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n2-team-375-hell",
+     "nr": "n2-team",
+     "drole": "master",
+     "schritte": [
+      "tab:Team ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 11,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 375
+     },
+     "texte": "Zurück Chats 8 Gerade niemand online DISPOSITION Ganzes Team MITARBEITER Alle Mitarbeiter 🎂 Heute hat Dorian Geburtstag – gratuliere jetzt! Schwarzes Brett 06:18 Geschäftsführung: Aushang: Wichtig Sakra-Kanal Noch keine Nachrichten BAUSTELLEN Karlsruhe Gbf 16.11. – 22.11. BÜ Wiesloch 20.11. – 21.11. Demo · Kusel Bf (fertig) 22.11.",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 36
+     },
+     "lesungen": {
+      "appStateAller": 23,
+      "appStateClefs": 54,
+      "appStateOktett": 235942,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 3,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 111,
+      "sections": [
+       {
+        "anker": "team.zeile.brett",
+        "tous": 13,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.alle",
+        "tous": 12,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.sakra-kanal",
+        "tous": 12,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.team",
+        "tous": 11,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.bs:b_16-11-22-11-26_b0",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.bs:b_16-11-22-11-26_b1",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.bs:b_16-11-22-11-26_b2",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "team.chat",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "team.links.menue",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "team.vollbild.zurueck",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "team.online",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "team.kopf.umschalten.liste",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "team.neu",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.menue.brett",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.vollbild",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.kopf.zahl",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.chats.seite.dispo",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.chats.seite.ma",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.geburtstag",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.chats.seite.bs",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n2-team-1280-hell",
+     "nr": "n2-team",
+     "drole": "master",
+     "schritte": [
+      "tab:Team ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 23,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1280
+     },
+     "texte": "Zurück Chats 8 Gerade niemand online DISPOSITION Ganzes Team MITARBEITER Alle Mitarbeiter 🎂 Heute hat Dorian Geburtstag – gratuliere jetzt! Schwarzes Brett 06:18 Geschäftsführung: Aushang: Wichtig Sakra-Kanal Noch keine Nachrichten BAUSTELLEN Karlsruhe Gbf 16.11. – 22.11. BÜ Wiesloch 20.11. – 21.11. Demo · Kusel Bf (fertig) 22.11. Ganzes Team P-Rolle-Chefin, P-Rolle-Teamleiter, P-Rolle-Einsatzleiter, P-Rolle-Statistiker, P-Rolle-Kraftstoff, P-Rolle-Fuhrpark, P-Rolle-Verwaltung, P-Rolle-Lohn, P-Rolle-Material, P-Rolle-Lnb, P-Rolle-Projektmanager, P-Rolle-Unterkunft, P-Rolle-Fahrgemeinschaft, P-Rolle-Qm, Du 8 Nur Mitglieder dieses Teams sehen diese Nachrichten. Alles, was hier geschrieben wird, sieht das ganze Dispo-Team. Ganzes Team Nachricht Empfehlung Verweis Dringend Anhang",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 29
+     },
+     "lesungen": {
+      "appStateAller": 20,
+      "appStateClefs": 51,
+      "appStateOktett": 235776,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 3,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 170,
+      "sections": [
+       {
+        "anker": "team.chat",
+        "tous": 38,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.brett",
+        "tous": 13,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.alle",
+        "tous": 12,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.sakra-kanal",
+        "tous": 12,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.team",
+        "tous": 11,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.bs:b_16-11-22-11-26_b0",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.bs:b_16-11-22-11-26_b1",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.bs:b_16-11-22-11-26_b2",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "team.kopf.info",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "team.audio",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "team.links.menue",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "team.kopf.menue",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "team.vollbild.zurueck",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "team.online",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "team.kopf.umschalten.liste",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "team.neu",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "team.kopf.umschalten.faden",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "team.kopf.suchen",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "team.anhang.typen",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "team.anhang",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "team.kopf.zahl",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.vollbild",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.chats.seite.dispo",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.chats.seite.ma",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.zeile.geburtstag",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "team.chats.seite.bs",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n3-stamm-375-hell",
+     "nr": "n3-stamm",
+     "drole": "master",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [
+      "„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden. Erreicht der Versand sein Limit, hält der Sammelversand an und nennt, wer noch offen ist — dieselbe Schaltfläche nimmt die Übrigen später auf.",
+      "👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt Mein Konto."
+     ],
+     "mass": {
+      "knoepfe": 209,
+      "kahl": [],
+      "kleber": [
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -186 px, texte 79×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -168 px, texte 61×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -188 px, texte 81×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -169 px, texte 62×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -166 px, texte 59×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -200 px, texte 93×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -206 px, texte 99×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -164 px, texte 57×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -159 px, texte 52×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -173 px, texte 66×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -207 px, texte 100×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -234 px, texte 127×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -186 px, texte 79×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -168 px, texte 61×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -188 px, texte 81×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -169 px, texte 62×15 px, carte 355×797.1 px"
+      ],
+      "ohne": [
+       "fiche-luecken-liste",
+       "block-platzhalter"
+      ],
+      "breite": 375
+     },
+     "texte": "Verwaltung & System Stammdaten Speicher System-Health Arbeitszeitregelung (ArbZG-Prüfung) — an / aus Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre. An Aus Jetzt: Aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Mitarbeiter Nachweise Kunden Baustellen-Adressen Funktionen Regeln Parameter Rechte Excel DEMO-MODUS Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📥 Importierte Dateien (1) — 25 Wochen insgesamt: 📄 Einsatzplanung_2026_Q3_JulSep.xlsx 3 Wochen · 16.11.2026 Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. € PARAMETER Verbrauch l/100 km Verbrauch Bus l/100 km Kraftstoffpreis €/l Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche). → Kraftstoff Telefon Chefin (WhatsApp-Berichte) Ziel-Stunden/Woche (Auslastung) JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. Facebook Instagram TikTok PAUSENREGEL — FREI WÄHLBAR Eigene Stufen: „ab X Std Arbeit → Y Min Pause\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pau",
+     "fahrzeugRest": [],
+     "konsole": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 36,
+      "appStateOktett": 236914,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [
+      "POST /functions/v1/admin-accounts 404"
+     ],
+     "mess": {
+      "nVisibles": 8655,
+      "sections": [
+       {
+        "anker": "rechte.matrix",
+        "tous": 2799,
+        "muted": 1119
+       },
+       {
+        "anker": "stammdaten.schreibrechte",
+        "tous": 2142,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 716,
+        "muted": 0
+       },
+       {
+        "anker": "module.profil",
+        "tous": 360,
+        "muted": 5
+       },
+       {
+        "anker": "lohn.buero-personal",
+        "tous": 303,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.von-hand-wahl",
+        "tous": 200,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.mitarbeiter",
+        "tous": 142,
+        "muted": 0
+       },
+       {
+        "anker": "baustellen-adressen.panel",
+        "tous": 108,
+        "muted": 0
+       },
+       {
+        "anker": "stamm.ma-eintritt",
+        "tous": 40,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.vorschlag",
+        "tous": 36,
+        "muted": 0
+       },
+       {
+        "anker": "ma.einsatzbereich",
+        "tous": 25,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.waehlen",
+        "tous": 21,
+        "muted": 0
+       },
+       {
+        "anker": "lohn.buero-personal.urlaubtage",
+        "tous": 21,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.fiche-luecken",
+        "tous": 17,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.zeile",
+        "tous": 15,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.von-hand",
+        "tous": 15,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kombinationen.zeile",
+        "tous": 14,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kombinationen",
+        "tous": 13,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kunden",
+        "tous": 11,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.arbzg_regelung",
+        "tous": 10,
+        "muted": 0
+       },
+       {
+        "anker": "verwaltung-stamm-mitarbeiter-entfernen",
+        "tous": 10,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.vorschlaege",
+        "tous": 10,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.alle_rechte",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.module_je_profil",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.funktionen",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.filter",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.arbzg_regelung.schalter",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.uebernehmen",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band-kopf",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.system",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kombinationen.erste",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kombinationen.zweite",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.kopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "lohn.buero-personal.umstellen.wer",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "ma-urlaubtage",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.verbunden-oeffnen",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.nicht-eingeordnet",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.zuordnen",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.ungeregelt",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.ungeregelt-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-zurueck",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.system.stamm",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.system.speicher",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.system.diagnose",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.neu",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "rechte.rolle",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.rolle",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.plan.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.quartal.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.bilanz.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.datencenter.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.postfach.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.notation.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.cockpit.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.monat.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.finanzen.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.gfcockpit.teamleiter",
+        "tous": 3,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n3-stamm-1280-hell",
+     "nr": "n3-stamm",
+     "drole": "master",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [
+      "„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden. Erreicht der Versand sein Limit, hält der Sammelversand an und nennt, wer noch offen ist — dieselbe Schaltfläche nimmt die Übrigen später auf.",
+      "👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt Mein Konto."
+     ],
+     "mass": {
+      "knoepfe": 209,
+      "kahl": [],
+      "kleber": [
+       "td.r.fns ⊂ section.sec | marge gauche 988 px, marge droite -54 px, texte 12×15 px, carte 948×314 px"
+      ],
+      "ohne": [
+       "fiche-luecken-liste",
+       "block-platzhalter"
+      ],
+      "breite": 1000
+     },
+     "texte": "Verwaltung & System Stammdaten Stammdaten, Rechte und Einstellungen. Speicher Speicher und Sicherungen. System-Health System-Health: der Zustand der App. Arbeitszeitregelung (ArbZG-Prüfung) — an / aus Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre. An Aus Jetzt: Aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Mitarbeiter Nachweise Kunden Baustellen-Adressen Funktionen Regeln Parameter Rechte Excel DEMO-MODUS Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📥 Importierte Dateien (1) — 25 Wochen insgesamt: 📄 Einsatzplanung_2026_Q3_JulSep.xlsx 3 Wochen · 16.11.2026 Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. € PARAMETER Verbrauch l/100 km Verbrauch Bus l/100 km Kraftstoffpreis €/l Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche). → Kraftstoff Telefon Chefin (WhatsApp-Berichte) Ziel-Stunden/Woche (Auslastung) JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. Facebook Instagram TikTok PAUSENREGEL — FREI WÄHL",
+     "fahrzeugRest": [],
+     "konsole": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 25
+     },
+     "lesungen": {
+      "appStateAller": 18,
+      "appStateClefs": 36,
+      "appStateOktett": 236894,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [
+      "POST /functions/v1/admin-accounts 404"
+     ],
+     "mess": {
+      "nVisibles": 8677,
+      "sections": [
+       {
+        "anker": "rechte.matrix",
+        "tous": 2799,
+        "muted": 1119
+       },
+       {
+        "anker": "stammdaten.schreibrechte",
+        "tous": 2142,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 723,
+        "muted": 0
+       },
+       {
+        "anker": "module.profil",
+        "tous": 360,
+        "muted": 5
+       },
+       {
+        "anker": "lohn.buero-personal",
+        "tous": 303,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.von-hand-wahl",
+        "tous": 200,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.mitarbeiter",
+        "tous": 142,
+        "muted": 0
+       },
+       {
+        "anker": "baustellen-adressen.panel",
+        "tous": 108,
+        "muted": 0
+       },
+       {
+        "anker": "stamm.ma-eintritt",
+        "tous": 40,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.vorschlag",
+        "tous": 36,
+        "muted": 0
+       },
+       {
+        "anker": "ma.einsatzbereich",
+        "tous": 25,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.waehlen",
+        "tous": 21,
+        "muted": 0
+       },
+       {
+        "anker": "lohn.buero-personal.urlaubtage",
+        "tous": 21,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.fiche-luecken",
+        "tous": 17,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.zeile",
+        "tous": 15,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.von-hand",
+        "tous": 15,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kombinationen.zeile",
+        "tous": 14,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kombinationen",
+        "tous": 13,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kunden",
+        "tous": 11,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.arbzg_regelung",
+        "tous": 10,
+        "muted": 0
+       },
+       {
+        "anker": "verwaltung-stamm-mitarbeiter-entfernen",
+        "tous": 10,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.vorschlaege",
+        "tous": 10,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.alle_rechte",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.module_je_profil",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.funktionen",
+        "tous": 9,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.filter",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.arbzg_regelung.schalter",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.uebernehmen",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band-kopf",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "tutorial.anstoss",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.system",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kombinationen.erste",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.kombinationen.zweite",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.kopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "lohn.buero-personal.umstellen.wer",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "ma-urlaubtage",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "stammdaten.verbunden-oeffnen",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.nicht-eingeordnet",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "funktionsliste.zuordnen",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "schale-abmelden",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.system.stamm",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.system.speicher",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.system.diagnose",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.ungeregelt",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.ungeregelt-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "nav.link-kopieren",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "kunden.neu",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "rechte.rolle",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.rolle",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.plan.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.quartal.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.bilanz.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.datencenter.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.postfach.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.notation.teamleiter",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "module.cockpit.teamleiter",
+        "tous": 3,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n4-ma-plan-375-hell",
+     "nr": "n4-ma-plan",
+     "drole": "mitarbeiter",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": false,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 6,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 375
+     },
+     "texte": "Heute Plan Stunden Team 1 Tank Material",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 13
+     },
+     "lesungen": {
+      "appStateAller": 9,
+      "appStateClefs": 32,
+      "appStateOktett": 3113,
+      "chatKonv": {
+       "aller": 2,
+       "clefs": 13,
+       "oktett": 4
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 11,
+      "schwersterAller": 1977
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 184,
+      "sections": [
+       {
+        "anker": "ma-plan",
+        "tous": 66,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan-karte",
+        "tous": 58,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 14,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-plan",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-stunden",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-material",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-heute",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-chat",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-tank",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan.wecker",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan.push",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "ma-kopf",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "ma-kopf-menu",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "ma-kopf-datum",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "ma-kopf-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tabbar",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-chat-badge",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n4-ma-plan-1280-hell",
+     "nr": "n4-ma-plan",
+     "drole": "mitarbeiter",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": false,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 7,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 232
+     },
+     "texte": "JOSAN COCKPIT Heute Plan Stunden Team 1 Tank Material DH Dorian Hellmann Profil",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 13
+     },
+     "lesungen": {
+      "appStateAller": 9,
+      "appStateClefs": 21,
+      "appStateOktett": 3113,
+      "chatKonv": {
+       "aller": 2,
+       "clefs": 13,
+       "oktett": 4
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 7,
+      "schwersterAller": 1977
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 336,
+      "sections": [
+       {
+        "anker": "ma-plan-schicht",
+        "tous": 120,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan",
+        "tous": 68,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan-karte",
+        "tous": 58,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tabbar",
+        "tous": 18,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 10,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan-team-chat",
+        "tous": 8,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-profil",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-plan",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-stunden",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-material",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-heute",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-chat",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-tank",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan.wecker",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan.push",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan-sakra-chat",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "ma-kopf",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "ma-anwesenheit-unterwegs",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "ma-anwesenheit-vorort",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "ma-anwesenheit-feierabend",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "mitarbeiter-psa",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "ma-kopf-datum",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "ma-kopf-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "ma-tab-chat-badge",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "ma-plan-detail",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n5-abwesenheiten-375-hell",
+     "nr": "n5-abwesenheiten",
+     "drole": "master",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 13,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [
+       "abw-filter"
+      ],
+      "breite": 375
+     },
+     "texte": "Kommunikation Team WhatsApp Bestätigungen Durchführung Anträge Abwesenheiten TEAM ONLINE Team & Nachrichten Gerade niemand sonst verbunden Sobald sich eine Kollegin oder ein Kollege der Disposition anmeldet, erscheint sie hier — ein Klick, und ihr schreibt euch. 👥 Übersicht 🕐 Zeiterfassung 🔍 ABWESENHEITEN — WER FEHLT WANN nur aktuelle & kommende Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen). Heute abwesend (0): niemand — alle an Bord 💪 Alle Mitarbeiter ▾ ⬇ CSV-Export 🖨 Drucken 🏖 URLAUB (GENEHMIGT) (1) MITARBEITER VON BIS STATUS Timon Neuber 26.11.26 26.11.26 · 1 Tag kommend 🤒 KRANK (BESTÄTIGT) (0) Niemand — zurzeit keine Einträge. ⛔ NICHT VERFÜGBAR (SELBST GEMELDET) (0) Niemand — zurzeit keine Einträge. JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 20
+     },
+     "lesungen": {
+      "appStateAller": 14,
+      "appStateClefs": 34,
+      "appStateOktett": 234660,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 146,
+      "sections": [
+       {
+        "anker": "abwesenheiten",
+        "tous": 62,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.leiste",
+        "tous": 16,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band-kopf",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-zurueck",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.showroom",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.wa",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.unbest",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.durchfuehrung",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.antr",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.abwesenheiten",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "josan-anderswo",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "nav.favorit",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "nav.link-kopieren",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "menue-oeffnen",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-schirm-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "abw-volet",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "abw-volet-uebersicht",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "abw-volet-zeit",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band-ende",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "josan-anderswo-zahl",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n5-abwesenheiten-1280-hell",
+     "nr": "n5-abwesenheiten",
+     "drole": "master",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 13,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [
+       "abw-filter"
+      ],
+      "breite": 1000
+     },
+     "texte": "Kommunikation Team Chats, Postfach und Anfragen der Mitarbeiter. WhatsApp Der Wochenplan für WhatsApp. Bestätigungen Wer seinen Einsatz noch nicht bestätigt hat. Durchführung Durchführungs-Board und Zeiterfassung. Anträge Anträge der Mitarbeiter. Abwesenheiten Urlaub, Krankheit, Abwesenheiten. TEAM ONLINE Team & Nachrichten Gerade niemand sonst verbunden Sobald sich eine Kollegin oder ein Kollege der Disposition anmeldet, erscheint sie hier — ein Klick, und ihr schreibt euch. 👥 Übersicht 🕐 Zeiterfassung 🔍 / ABWESENHEITEN — WER FEHLT WANN nur aktuelle & kommende Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen). Heute abwesend (0): niemand — alle an Bord 💪 Alle Mitarbeiter ▾ ⬇ CSV-Export 🖨 Drucken 🏖 URLAUB (GENEHMIGT) (1) MITARBEITER VON BIS QUELLE STATUS Timon Neuber 26.11.26 26.11.26 · 1 Tag vom Mitarbeiter beantragt kommend 🤒 KRANK (BESTÄTIGT) (0) Niemand — zurzeit keine Einträge. ⛔ NICHT VERFÜGBAR (SELBST GEMELDET) (0) Niemand — zurzeit keine Einträge. JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 21
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 34,
+      "appStateOktett": 234638,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "nVisibles": 173,
+      "sections": [
+       {
+        "anker": "abwesenheiten",
+        "tous": 65,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.leiste",
+        "tous": 16,
+        "muted": 0
+       },
+       {
+        "anker": "(hors section ancree)",
+        "tous": 10,
+        "muted": 0
+       },
+       {
+        "anker": "dispoteam.kopf",
+        "tous": 7,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band-kopf",
+        "tous": 6,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke-knopf",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation",
+        "tous": 5,
+        "muted": 0
+       },
+       {
+        "anker": "tutorial.anstoss",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "schale-suche-oeffnen",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "schale-abmelden",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.showroom",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.wa",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.unbest",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.durchfuehrung",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.antr",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "zentrale.kommunikation.abwesenheiten",
+        "tous": 4,
+        "muted": 0
+       },
+       {
+        "anker": "nav.link-kopieren",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "josan-anderswo",
+        "tous": 3,
+        "muted": 0
+       },
+       {
+        "anker": "nav.favorit",
+        "tous": 2,
+        "muted": 0
+       },
+       {
+        "anker": "schale-schirm-titel",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "schale-glocke",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "nav.faden-gruppe",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "abw-volet",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "abw-volet-uebersicht",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "abw-volet-zeit",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band-ende",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "josan-band",
+        "tous": 1,
+        "muted": 0
+       },
+       {
+        "anker": "josan-anderswo-zahl",
+        "tous": 1,
+        "muted": 0
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    }
+   ]
+  }
+ ]
+}

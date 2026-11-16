@@ -94,9 +94,23 @@ Ce sont des compteurs et une pendule, pas du rendu. **Aucune grandeur de rendu
 | éléments visibles (375) | 8 639 | **8 655** (+16) |
 | éléments de classe `.muted` | 1 120 | **1 126** (+6) |
 
-**Les mêmes chiffres, au cran près, que la garde 4 du gel 42** (1 120 → 1 126, +16) : les
-2 nouveaux droits de `rechteKatalog.js` dans `[data-anker="rechte.matrix"]`. Le
-comportement nouveau est derrière sa clé AUS.
+**Les mêmes chiffres, au cran près, que la garde 4 du gel 42** (1 120 → 1 126, +16).
+
+**Où ils sont — localisé, pas supposé.** Sonde de localisation par section ancrée, les 5
+mêmes écrans, 60 sections par banc :
+
+| section | prod | gel final |
+|---|---|---|
+| `[data-anker="rechte.matrix"]` | 2 785 éléments, dont `.muted` 1 113 | **2 799**, dont `.muted` **1 119** |
+| les 59 autres sections | — | **identiques** |
+| les 4 autres écrans | — | **identiques à l'élément près** |
+
+Donc **+14 des +16 sont dans `rechte.matrix`**, et **la totalité des +6 `.muted`** : les 2
+nouveaux droits de `rechteKatalog.js`. Les **2 éléments restants ne sont pas attribués**
+par cette sonde, qui ne garde que les 60 sections les plus peuplées — je ne leur invente
+pas de place. Mêmes chiffres qu'au gel 42 (2 785 → 2 799, 1 113 → 1 119).
+
+Le comportement nouveau est derrière sa clé AUS.
 
 ### Fait ② — 24 écarts : l'avertissement LV S'ÉTEINT (déjà expliqué, hotfix LV)
 
@@ -160,3 +174,5 @@ comparaison prod-contre-gel de la même session**, jamais sur les absolus d'un a
 - `mesures/g4b-gelfin.json`, `mesures/g4b-gelfin-p2.json` — gel final, 2 passes
 - `mesures/verdict-trois-termes.txt` — le bruit mesuré, puis les 32 écarts, les deux passes
 - `mesures/comparateur-tous-champs.py` — le comparateur (tous les champs, ports normalisés)
+- `mesures/ou-sont-les-16-elements.txt` + `mesures/g4loc-*.json` — la localisation par section
+- `rendu-38-lv.mjs` — le harnais exact (avec `nWarnungen` / `nWarnSitzung`)
