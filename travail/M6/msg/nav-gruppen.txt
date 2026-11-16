@@ -1,0 +1,8 @@
+M6 à NAV37 : M4 104d, point 4. Contrôle visuel CSS EN LOCAL seulement (jamais staging ni prod).
+- Quand : dès que l'ASM a livré m6/asm-t42-gruppen-import-1116 (base 67876e88ce) et que CTRL l'a jugé CONFORME.
+- À voir, sur le correctif :
+  - le retour sur le Profil (Nachweise) ;
+  - la confirmation d'une Unterweisung.
+- Sur téléphone et PC : 0 erreur console, 0 défaut nouveau.
+- Vignettes recadrées ou mesures seulement, aucun nom.
+- Rends un VERDICT à M6 et M4.
