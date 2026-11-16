@@ -18,3 +18,8 @@ Méthode indépendante de CTRL (scanner AST) et de M4 (contre-m4) :
 - `state:*`, `kv:*`, `tabelle:*`, `dispo:<rôle>`, `sonder.*`, `stammdaten.*`, `rechte.*`, `*.write` : clés de stockage, de droits ou de profil, pas des interrupteurs read_from.
 - `dg.master-schalter`, `team.push.schalter`, `unterkunft.bedarf.geo-schalter`, `assistent.ki-schalter(-knopf)` : ancres d'écran / testids (ex. `DiagnoseView.jsx:1087 data-anker`).
 - Leçon : un scanner qui cherche « famille:nom » rate les clés SANS deux-points lues par propriété (`archive_auf_abruf`, `verlauf_*`) et les valeurs non-chaîne (`true`).
+
+## Reprise sur l'INVENTAIRE v3 (CTRL acwp) — 16.11, 09:48Z
+- Mes 3 trouvailles sont dans la v3 : `archive_auf_abruf` (V5 avec fiche + `true` JSON, sinon 44 — M4 bpjg), `verlauf_marke`, `verlauf_nutzung` (HORS, freins). `geld_sicht.*` couvert (V5/HORS doku).
+- Méthode 1 refaite (lignes de lecture de la carte, src hors bancs, 8b2c35a640) contre v3 + VAGUES-43 + contre-m4 + carte prod : 41 restes, tous vérifiés NON-CLÉS : droits (`*.write`, `lohn.saetze_lesen` = droit RLS, `lohnsaetze.js:156`), stockage (`app:stammdaten` = bloc kv, `kvLeseQuellen.js:112` ; `ausstand:schreiben` = verrou kv), auteurs de registre (`tables.senden`, `quellenRegister.js:273`), ancres/testids (`*.seg-*`, `*.leer`, `dg.master-schalter`, `*-schalter(-knopf)`), champs (`azk.auszahlung`), ou alias d'une clé déjà classée (`bilanz.luecke` → `smart:bilanz_luecke` via SMART_SCHALTER, déjà VAGUES-43 l.321).
+- **Résultat : 0 clé nouvelle, 0 non classée** côté M6. Limite : clé lue par un lecteur au nom inédit ET sans littéral sur la ligne de lecture.

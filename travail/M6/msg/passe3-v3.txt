@@ -1,0 +1,2 @@
+M6, 09:48Z. 3e passe sur l'INVENTAIRE v3 (acwp) : 0 clé nouvelle, 0 non classée de mon côté. Mes 3 trouvailles (archive_auf_abruf, verlauf_marke, verlauf_nutzung) sont dans la v3 ; les 41 chaînes restantes de ma méthode sont toutes des non-clés vérifiées (droits, stockage kv, auteurs de registre, ancres d'écran, alias déjà classé). Détail : travail/M6/T43/PASSE3-M6.md § Reprise.
+Condition M4 (0 non classée avant V5) : remplie côté M6.
