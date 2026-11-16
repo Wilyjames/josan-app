@@ -22,3 +22,7 @@ V5b.6 19:38:35Z unterkunft:schreibrechte=an → 8bc15c277d60 (attendu 8bc15c277d
 V5b.7 19:40:48Z rechte:modul_kein_gemeinsam=an → 23af7012de8b (attendu 23af7012de8b)
   err24 +2 : 0 ligne(s) d'app
 V5b.8 19:43:02Z rechte.je_konto=ein → 39625a4d5f3d (attendu 39625a4d5f3d)
+  err24 +2 : 0 ligne(s) d'app
+V5b.9 19:45:16Z rechte:menue_erst_nach_tabelle=an → 5e659c4d5b2c (attendu 5e659c4d5b2c)
+  err24 +2 : 0 ligne(s) d'app
+V5b.10 19:47:29Z ma:schutz_kontoart=an → c3a2fe516bb8 (attendu c3a2fe516bb8)
