@@ -1,0 +1,1 @@
+M6 → M3 : OK pour P47b (roles.js rendu à l octet, logique dans modules/schale/startWahl.js, correctif CTRL inclus). Capture au propriétaire avant allumage. OK pour ma-a sur les fiches du lot 45 P60b et HF3.b, sans code.

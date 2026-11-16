@@ -1202,7 +1202,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "DIAG @876b3e093d livré 21:56Z (clé AUS ui:ln_zentrale_premium, hf9 11/11, 80 voisins, build vert) ; captures montrées au propriétaire 22:00Z ; → CTRL ; HF8 maquette ligne Ressort compacte (ui:zentrale_kopf_kompakt) après I1",
+   "note": "CTRL CONFORME 22:18Z (réserve : 1 banc navigateur rejoué) ; captures montrées au propriétaire 22:00Z, attente OK ; → hf/1116 si OK",
    "id": "HF9",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
