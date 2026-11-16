@@ -865,3 +865,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T02:27:16Z (M4) — 42 : NAV37 a renvoyé 5 corps de message vides (mauvais drapeau ; RÈGLE : relire la taille de chaque message après envoi). Visuel combiné : Échap réparé VU, compatibilité P104 et HeuteKarten VUE. « Für dich » ×1 et MaAbweichungMelden en Nur-Ansicht ACCEPTÉS SUR BANC (p104-*). Plaques : semis neutre en 20 min, sinon sur banc. Réserve 5.3 (infobulle sur des boutons actifs) NOMMÉE → APRES-43 PARCOURS-TITLE-ACTIF.
 
 - 2026-11-16T02:38:27Z (M4) — 42 : visuel combiné CONFORME (2dil) → OUI à la pose : P104, puis HeuteKarten, puis audit2, puis E1. n91 après le visuel P49. Puis registres liens et liens-plan, puis lauf4 complet, puis VERDICT du jeu complet. Anciens nommés : ba09-e1-storno-gleicher-monat, be-2309, bouton grisé ×1 sur Heute.
+
+- 2026-11-16T02:48:20Z (M4) — 42 : GEL = 1b8b87f61d (P104, HeuteKarten, audit2, E1 posés ; CTRL 95/95 ; LISTE-42 inchangée).
