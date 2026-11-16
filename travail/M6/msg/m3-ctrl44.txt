@@ -1,0 +1,1 @@
+M6 → M3, 15:16Z. CTRL (peom) : registre 44 CONFORME ; 41 P44, 41 P78, 42 I5 restent PARTIEL (parts nommées par CTRL) ; 42 B14 : tête = @21791cbf0d (ASM). Mets à jour les fiches.
