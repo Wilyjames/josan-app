@@ -12,6 +12,12 @@ sans clé `VITE_SUPABASE_*`, dans un monde de banc (PGlite en mémoire : migrati
 | témoin | `852d1a0f0e` | la prod d'avant le 43 — **et la base du correctif** |
 | correctif v1 | `784a64150b` | première tête `m4/hotfix-stunden-1116` |
 | correctif v2 | `52ed64d87f` | tête du 16.11 : `nowrap` passé sous `:not(.st)` |
+| **prod du 43** | `4672bbf22b` | ce qui est en prod depuis 09:22:08Z — **le témoin de la mesure finale** |
+| **fusion hotfix** | `8b2c35a640` | `52ed64d87f` fusionné sur le 43, arbre `f34665ce3d` — **ce qui partira** |
+
+Les sections 5 à 8 portent sur le correctif mesuré **sur sa propre base** (`852d1a0f0e`), parce que
+c'est là qu'il s'isole exactement. **La section 9 est la mesure qui compte pour la décision** :
+la fusion `8b2c35a640` contre la prod du 43 `4672bbf22b`, deux passes chacune.
 
 **Pourquoi le témoin est `852d1a0f0e` et non le 43 :** `git merge-base 4672bbf22b 52ed64d87f`
 = `852d1a0f0e`. Le correctif est posé **sur l'ancienne prod**, pas sur le 43 : à lui seul
@@ -164,3 +170,185 @@ couples sont identiques y compris `y` (pas de défilement).
    réelle et la position de défilement. Partout où un écart d'arbre ne porte que sur des `y`,
    je ne l'appelle pas un changement de mise en page. Les grandeurs que je lis sont `h`, `w`,
    `display`, `grid-*`, `zeilen`, `coupe`, et les agrégats.
+
+## 9. Le résultat, sur la FUSION contre la PROD DU 43
+
+Arbres : prod du 43 `4672bbf22b` (paquet `index-DqPuksop.js`) contre fusion `8b2c35a640`
+(arbre `f34665ce3d`, paquet `index-y_mr3GUD.js`). Deux passes par arbre, processus séparés.
+
+### 9.0 Bruit de CETTE série, mesuré avant de lire un seul écart
+Méthode à trois termes : chaque arbre contre lui-même (passe 1 → passe 2), des **deux** côtés,
+puis arbre contre arbre, en n'exigeant que les écarts **stables dans les deux passes**.
+
+* Bancs de la liste (`s1`, `s2`) : **bruit = le seul champ `.schritte[*]`** (la trace des étapes,
+  qui porte des millisecondes). Aucun champ de mise en page n'est bruité.
+* Bancs à pose déclarée (`s3`, `s4`, `s5`) : **bruit = 0 champ**, pas même `.schritte`.
+
+Nombre de champs qui changent entre les deux arbres, **hors les `y`** (le `y` additionne la
+position réelle et le défilement, je ne le lis jamais seul) :
+
+| largeur | clair | sombre |
+|---|---|---|
+| 390 | **85** | **85** |
+| 360 | **90** | **90** |
+| 1440 | **12** | **12** |
+
+Clair et sombre donnent **le même nombre** : toute la différence entre les deux schémas tient
+dans les champs `y` (18 contre 20 à 390, 18 contre 20 à 360). À 1440 les 12 champs sont les trois
+propriétés de texte du nom (`white-space`, `overflow`, `text-overflow`) sur les quatre lignes :
+la géométrie, elle, ne bouge pas d'un pixel.
+
+### 9.1 La liste telle que mon monde la rend (statuts COURTS) — bancs `s1`, `s2`
+
+| largeur | prod du 43 | fusion | ce que ça dit |
+|---|---|---|---|
+| 390 | **60,6 px**, 0 nom sur plusieurs lignes | **88 px**, 0 | **+27,4 px par ligne**, sans qu'aucun statut soit long |
+| 360 | **82,3 px**, **1** nom sur plusieurs lignes | **88 px**, **0** | +5,7 px, et le nom tient sur une ligne |
+| 1440 | 59,1 px | 59,1 px | aucun changement de géométrie |
+| toutes | 0 nom coupé, 0 débordement de page | idem | — |
+
+**Le 43 ne touche pas cet écran, et c'est mesuré, pas déduit** : ces chiffres de la prod du 43 sont
+au dixième de pixel ceux de la prod d'avant le 43 (`852d1a0f0e`), que j'avais mesurée séparément.
+Le diff du 43 est vide sur `src/modules/maDesign2` et `src/styles.js` ; l'écran le confirme.
+
+**Le coût est réel et je le nomme** : la grille de `@media (max-width:599px)` place **toujours**
+`.mx-mst` en `grid-row:2`, donc la ligne a **toujours** deux rangées, statut court ou long.
+Sur une liste de 4 lignes : **+110 px**. Accepté par M4 et nommé au propriétaire (byab) ; il reste
+vérifiable ici.
+
+### 9.2 Pose déclarée du libellé long — banc `s3`
+
+Le libellé `zählt erst nach Prüfung` est **écrit par le banc** dans chaque `.mx-mst`
+(`etatsPresents = {"zählt erst nach Prüfung": 4}`), parce que mon monde ne produit aucun `konstat`.
+
+| largeur | prod du 43 | fusion |
+|---|---|---|
+| 390 | **104,1 px**, **4** noms sur plusieurs lignes | **88 px**, **0** |
+| 360 | **278,1 px**, **4** noms sur plusieurs lignes | **88 px**, **0** |
+| 1440 | 59,1 px, 0 | 59,1 px, 0 |
+
+**Le défaut du propriétaire est reproduit** — sous pose — **et le correctif le supprime.**
+
+### 9.3 Libellé long ET nom de chantier très long — banc `s4`
+
+Deux poses : le libellé long, et un nom de chantier de **40 caractères** (un **lieu** : gare, voie — jamais une personne).
+
+| largeur | prod du 43 | fusion |
+|---|---|---|
+| 390 | **256,3 px**, 4 noms empilés, **0 coupé** | **88 px**, 0 empilé, **4 coupés avec « … »** |
+| 360 | **734,8 px**, 4 noms empilés, 0 coupé | **88 px**, 0 empilé, **4 coupés avec « … »** |
+| 1440 | 59,1 px, rien de coupé | 59,1 px, rien de coupé |
+
+**734,8 px contre 88 px à 360.** Et l'ellipse n'est pas qu'une propriété CSS : `nNomCoupe = 4`
+veut dire que `scrollWidth > clientWidth` sur les quatre noms, donc le « … » **paraît vraiment**.
+À 1440 la colonne suffit : rien n'est coupé des deux côtés.
+
+**Le détail par ligne, à 390, est ce qu'il y a de plus parlant** — c'est la plainte du
+propriétaire, chiffrée :
+
+| | prod du 43 | fusion |
+|---|---|---|
+| disposition de la ligne | `flex` | `grid` `50px 208px 44px` |
+| largeur de la boîte du nom | **43 px** | **208 px** |
+| largeur réelle du texte | 43 px | 302 px |
+| lignes occupées par le nom | **10** | **1** |
+| nom coupé (« … » visible) | non | **oui** |
+| hauteur de la ligne | 256,3 px | 88 px |
+
+Quarante caractères dans **43 px sur 10 lignes** : voilà le « nom écrasé » de la capture du
+propriétaire. Les quatre lignes donnent exactement les mêmes nombres, dans les deux passes.
+
+**Et à 360, c'est pire encore** — la boîte du nom tombe à **13 px** et le texte s'étale sur
+**32 lignes** (hauteur de nom 696 px, ligne de 734,8 px). Treize pixels de large : c'est
+littéralement **une lettre par ligne**. Avec le correctif : 178 px, **1 ligne**, coupé avec
+« … » (`scrollWidth` 302 > 178), ligne de 88 px.
+
+Le banc `s3` (libellé long seul, nom court de 13 caractères) montre la même mécanique à moindre
+échelle : à 390, boîte du nom **43 px / 3 lignes** → 208 px / 1 ligne ; à 360, **13 px / 11
+lignes** → 178 px / 1 ligne.
+
+### 9.4 Lignes `.st` — banc `s5`, la réserve de CTRL, mesurée à l'écran
+
+Mon monde ne produit **aucune** ligne-section (`nLignesSt = 0` partout ailleurs). J'en ai donc
+**fabriqué** : le banc **ajoute la classe `st`** aux quatre lignes, puis y pose le libellé long.
+`nLignesSt = 4` dans les six captures. C'est une **pose déclarée**, pas une donnée.
+
+| largeur | prod du 43 | fusion | écart |
+|---|---|---|---|
+| 390 | 104,1 px, 4 noms empilés | **104,1 px, 4 noms empilés** | **aucun** |
+| 360 | 278,1 px, 4 noms empilés | **278,1 px, 4 noms empilés** | **aucun** |
+| 1440 | 59,1 px, 0 | **59,1 px, 0** | **aucun** |
+
+**Zéro champ d'écart** : le comparateur à quatre fichiers ne trouve **aucune** différence entre
+les deux arbres sur les trois captures de `s5`, dans les deux passes (`stables=0` partout), alors
+qu'il en trouve 120 à 125 par capture sur `s3` et `s4`. L'assertion A1, écrite avant les chiffres, est tenue : le
+correctif n'atteint pas les lignes-sections. CTRL l'avait prouvé par **lecture du CSS** ; c'est
+maintenant vrai **à l'écran** aussi — sur des lignes `.st` posées, et je ne prétends pas autre chose.
+
+Au passage, ce que ces lignes `.st` feraient avec un libellé long : **278 px à 360**. Le correctif
+les laisse ainsi **volontairement**. Si quelqu'un veut qu'elles changent, c'est un autre lot,
+pas celui-ci — et il faudra d'abord une vraie ligne `.st` dans un jeu de données.
+
+## 10. Ce que je n'ai PAS mesuré — dit en clair
+
+1. **Le défaut réel du propriétaire.** Aucune ligne de mon monde ne porte `konstat` : le libellé
+   long n'apparaît jamais de lui-même. Je l'ai **posé**. La mise en page mesurée est donc juste ;
+   la question « la prod produit-elle cette ligne, et dans quel cas » n'est pas de mon ressort.
+2. **Les vraies lignes `.st`.** `nLignesSt = 0` dans tout mon jeu. J'en ai **fabriqué** en posant
+   la classe. Une ligne `.st` native pourrait porter d'autres enfants que ceux que je mesure.
+3. **Le paquet de la prod.** Mes builds sont locaux, construits **par le harnais** avec un
+   environnement de banc : `VITE_SUPABASE_*_STAGING` vers le faux hôte du harnais, et les URL de
+   PRODUKTION envoyées sur `127.0.0.1:9` avec des clés bidon — **jamais une vraie clé**. Le paquet
+   que je mesure n'est donc pas l'objet déployé en prod, même à sources identiques. Les relevés
+   déposés ici portent l'empreinte du paquet mesuré (champ `bau.index`), pour qu'on puisse le
+   vérifier au lieu de me croire. Je n'ai ouvert ni le staging ni la prod, et je n'ai posé,
+   déployé, allumé rien.
+4. **Les noms de chantier de mon jeu font 13 caractères.** Un nom réellement long ne traverse mon
+   banc que par la pose de `s4`. Le « … » (ellipsis) ne se **voit** donc que là.
+5. **Le nombre de lignes de la liste.** 4 lignes chez moi. Le coût en hauteur par ligne se
+   multiplie par le nombre de lignes de la vraie liste, que je ne connais pas.
+
+## 11. Garde E78 / `jy8p` — contrôle fait AVANT le dépôt
+
+* Le champ `texte` d'une capture de cet écran porte **le texte entier de l'écran**, bandeau
+  d'anniversaire inclus, donc **un prénom du seed**. Je l'ai vu avant de déposer, pas après.
+* Les mesures déposées ici passent par `depot.py`, qui **neutralise `texte`** dans chaque relevé.
+  Vérifié sur le fichier produit : **0 prénom**, et 0 occurrence des 28 noms complets du seed.
+* J'ai repassé **tous** mes dépôts déjà poussés avec cette même liste de 28 noms complets :
+  **aucun nom de personne**. Les seules correspondances sont des **lieux** (Güterbahnhof Karlsruhe,
+  Bahnhof, Bf, Gbf, Wiesloch) et des **termes métier** (Nachtzuschlag, Ersthelfer, Einsatzplanung).
+* Le nom long posé par le banc `s4` est un **lieu** (gare, voie), tiré de la même famille que les
+  chantiers du seed. Jamais une personne, même fictive.
+* Les noms servant au contrôle ont été passés **en argument**, jamais écrits dans un fichier.
+
+## 12. Une erreur de méthode de ma part, et ce que j'en ai tiré
+
+Entre 09:34Z et 09:58Z j'ai perdu une série entière. Je l'écris ici parce qu'un registre de
+mesure qui cache ses ratés ne vaut rien.
+
+**Ce que j'ai fait** : pour gagner quatre minutes, j'ai construit les deux `dist` moi-même avec
+`npm run build`, et **en parallèle**, au lieu de laisser le harnais les construire (`--neu-bauen`).
+
+**Ce que ça a cassé** : le harnais construit avec un environnement de build que le banc exige —
+`VITE_SUPABASE_URL_STAGING` vers son faux hôte, `VITE_SUPABASE_KEY_STAGING`, et les URL de
+PRODUKTION envoyées sur `127.0.0.1:9` avec des clés bidon. Sans cela l'app s'ouvre très bien
+(0 requête en 4xx/5xx, 0 erreur de console, bandeau « STAGING · TEST » présent), mais **après
+l'ouverture de session la coque MA ne monte jamais** : elle parle à un dos que le harnais ne
+simule pas. Chaque capture mourait sur `page.waitForFunction: Timeout 120000ms exceeded`,
+en 2 minutes, sans image ni mesure.
+
+**Ce que ça n'était pas** : ni un défaut du 43 (son écart avec la prod ne touche que 11 fichiers,
+aucun du démarrage), ni un défaut du correctif, ni une panne de machine — le vieux `dist` de
+`852d1a0f0e`, inchangé, a rendu une capture juste dans le même environnement, à la même minute.
+
+**Une fausse alerte que j'ai levée puis retirée moi-même** : voyant que le `dist` de ma garde
+CSS/nav portait `index-DqPuksop.js` quand un build frais du **même sha** donnait
+`index-CJ6DBRZy.js`, j'ai signalé à M6 que cette garde avait peut-être mesuré autre chose que le
+43. C'est faux, et la cause est la même : **deux environnements de build**. Le reflog du worktree
+le confirme (créé à 08:10Z sur `4672bbf22b`, jamais déplacé). La garde CSS/nav a bien mesuré le 43.
+
+**Les deux corrections d'outil, faites avant de relancer :**
+1. **chaque relevé porte l'empreinte du paquet mesuré** (`bau: { dist, index: [...] }`). Mes
+   dépôts antérieurs ne disaient pas sur quel build ils portaient : c'était un trou réel ;
+2. **une capture qui échoue dit pourquoi** : le `catch` garde les 20 dernières lignes de console
+   et les 20 dernières requêtes REST. Un `fehler: Timeout` nu ne se diagnostique pas.
