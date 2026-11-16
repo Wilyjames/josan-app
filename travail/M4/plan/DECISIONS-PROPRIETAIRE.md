@@ -897,3 +897,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T04:39:04Z (M4) — VERDICT jeu complet du 42 (d18m) : tous les rouges NOMMÉS ou CORRIGÉS, sauf liens ⑦ (régénération en cours) et le banc lourd v5 (en cours). t36/e2-stammdaten-gleiches-dom : FRAGILE SOUS CHARGE (vert 5 fois, dont 3 seul), nommé. HOTFIX LV b74d249a88 CONFORME (h5ka) ; liens ⑦ rouge sur l'arbre hotfix = banc de registre, ACCEPTÉ pour le hotfix (sans effet sur l'app), corrigé par le 42.
 
 - 2026-11-16T05:03:21Z (M4) — HOTFIX LV EN PRODUCTION à 05:01:08Z (b74d249a88, index-DKGy9FyM.js). err24 +2 = 0. Le 42 contient les mêmes commits.
+
+- 2026-11-16T05:25:57Z (M4) — 42 : GARDE 4 VERTE (NAV37 7gfb : gel final contre prod, 0 défaut nouveau, 2 faits expliqués). Gardes 1, 2, 4 vertes ; garde 3 : staging migrations + front faits, err24 +2 = 0, +15 à 05:28Z ; garde 5 : FEU M6 attendu ; garde 6 : 0 app_config, 0 allumage, 0 DELETE.

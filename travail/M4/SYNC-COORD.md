@@ -737,3 +737,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ### Synchro M4 04:54Z
 - err24 prod : 0. HOTFIX LV b74d249a88 CONFORME (CTRL h5ka), attend le visuel LV NAV37. 42 : LIENS 852d1a0f0e (DIAG j1vw) à contrôler par CTRL, puis avance rapide ; reste le banc lourd v5 et la garde 4 sur le gel final.
+
+### Synchro M4 05:25Z
+- HOTFIX LV EN PROD 05:01:08Z, err24 +15 = 0, terminé. 42 : gardes 1, 2, 4 VERTES ; staging posé (25 migrations, front 05:12:59Z) ; err24 +15 à 05:28Z ; FEU M6 attendu ; prod avant 05:42:59Z (porte).
