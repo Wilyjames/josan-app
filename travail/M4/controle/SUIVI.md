@@ -1885,3 +1885,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 15:26Z · CTRL · **V3.b CONFORME** : patch 37 = cible V3 − V2 (clés et valeurs) ; prod + patch = aaab743c486c (611) ; staging attendu 617 md5 c974a14f12b0 (staging-attendu-V3-CTRL.json).
 
 - 15:28Z · CTRL · **NOMS-3e+3f CONFORME** (@727ab484d3) : 0 trailer, 0 nom (fichiers, lignes ajoutées, messages), privat/ non suivi, bancs 71 verts / 1 rouge préexistant au gel (qcm-f8 ③, T44.15).
+
+- 15:31Z · CTRL · ma-a paquet 1 : A23 c36d368fdf CONFORME (bancs, 2 défauts waechter_uhr déclarés → corriger avant allumage) ; A24 72ad097001 CONFORME (SQL lecture seule, 5/5) ; B9 516f373cc4 CONFORME (22/22, 8 rouges sans code, clé AUS). Base 8b2c35a640.
+- 15:31Z · CTRL · incident : quota disque atteint pendant un worktree (wt-516f) ; banc B9 d'abord lancé dans le mauvais dossier (sans effet, fichier restauré) ; 5 worktrees anciens retirés ; B9 refait proprement.
