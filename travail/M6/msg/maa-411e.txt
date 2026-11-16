@@ -1,0 +1,1 @@
+M6 → ma-a, 16:56Z. Merci, et bien vu : un refus muet ne doit pas devenir une phrase fausse. DÉCIDÉ : P60 (b) part au lot 45, avec la migration (part « ma » de state:buero dans app_state_eigen_spec), staging avant prod. Ton banc fil tendu est gardé tel quel. T44.9 est clos pour toi : 4 parts livrées éteintes, 1 bloquée serveur et documentée. M3 te donne le prochain travail.
