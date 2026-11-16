@@ -1959,3 +1959,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 19:07Z · CTRL · train-44 37f10a40dc passe lecteurs : train 870 bancs / base 856 bancs (14 fichiers neufs des lots) — rouges train MOINS rouges base = 0. Réserve (b) levée.
 
 - 19:23Z · CTRL · C8 7bd835d4ce NON CONFORME : r33-signatur-je-person l.62 rouge (texte exact de la ligne session) ; tutorial-moteur rouge = bruit mémoire (vert rejoué).
+
+- 19:58Z · CTRL · V5b.g PROD CONFORME (11/11, 815 070b40f4bbfb octet pour octet). HF6 bcd651553c CONFORME (CSS cantonné data-tp-*, 0 effet sous AUS ; capture propriétaire avant prod). kastenKarte 572efc6e52 passe App.jsx : 0 rouge neuf → CONFORME. P12 963723bc90 : seul rouge neuf w2-datenschicht = carte (régénération au train).
