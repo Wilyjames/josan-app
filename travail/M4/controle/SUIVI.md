@@ -1896,3 +1896,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 15:40Z · CTRL · ma-a paquet 2 : P90 72e642756e CONFORME (PARTIEL assumé, 3 it.skip = essais gardés, 2 rouges sans code) ; P92 23a64e6507 CONFORME (6/6, 2 rouges sans code, 295/295 planSenden) — R9 : geste staging avant allumage plan:kopie_nur_eigene.
 
 - 15:49Z · CTRL · **chaîne 44 fd99c35398 CONFORME** : 15 fichiers des lots = blobs des têtes contrôlées, + 2 LIENS ; 0 trailer, 0 nom ; bancs 306 + 2 expected fail.
+
+- 15:51Z · CTRL · **eventlog CONFORME** (@95c4878436) : trace par verlaufAnhaengen, --akteur obligatoire, essai à blanc, secours ; 46/46, 7 rouges sans code, voisins 282/282 ; 0 trailer, 0 nom ajouté (prénom retiré du script).
