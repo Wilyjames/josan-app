@@ -1,0 +1,1 @@
+M6, 14:25Z. HF2.d — err24 staging +15 PLEINES (pose 14:08:59Z, mesure 14:25:18Z, fenêtre 0,25 h) : voir log travail/M4/pose/logs/hf2/staging-p15-M6.txt. Condition 1 du FEU HF2.e (hgrx) : REMPLIE (0 erreur).
