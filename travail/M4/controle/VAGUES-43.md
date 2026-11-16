@@ -200,10 +200,10 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 5. `lohn:algo_okt_1114` (V3) × C et ⑦ (V4) : lire le témoin V4 en le sachant (nuit du 25.10, Büro).
 6. `lohn:nachweis_eigene_zeilen_1114` (V3) puis `lohn:grundlohn_je_satz` (V4).
 7. `zeit:zf_mineurs` est HORS (44) ; `lohn:algo_okt_1114` seule dans `jeTag`.
-8. `lohn:urlaub_kuerzung_ausblenden` puis `lohn:urlaub_kuerzung_entscheidung` ; Entscheidung **seulement après D1**, puis **rejouer GF-05 433790** (geste).
+8. `lohn:urlaub_kuerzung_ausblenden` puis `lohn:urlaub_kuerzung_entscheidung` ; Entscheidung : HORS → 44 (M4 c0z9).
 9. `lohn:sperre_failclosed` et `lohn:buero_ueberlappung_server` avant `buero:monat_uebernehmen_sammel`.
-10. `stunden_ohne_plan_write` → `eigen_zeile` → `eigen_eintrag` (433300 et 433120 posées avant : déjà en prod).
+10. `stunden_ohne_plan_write` → `eigen_eintrag` → **`eigen_zeile` EN DERNIER de la V3** (M4 ax4s), seulement avec son écart nommé dans les deux mois témoins ; (433300 et 433120 posées avant : déjà en prod).
 11. `kv_spiegel` (geste) → `schreib_zeile.azkeinstellungen` → `lies_zeile.azkeinstellungen` : HORS des vagues.
-12. `lohn:teamleiter_lesen` (V4) : poser la clé PUIS **rejouer 433690** (geste) ; la vue `loehne` dépend aussi de `rollen:loehne_nur_saetze_lesen` (hors dossier).
+12. `lohn:teamleiter_lesen` : HORS → 44 (M4 c0z9). Au 44 : UN seul geste, les 3 droits par l'écran des droits, **SANS rejouer 433690** (M5 f3o4, M4 ax4s). ~~poser la clé PUIS rejouer 433690~~ ; la vue `loehne` dépend aussi de `rollen:loehne_nur_saetze_lesen` (hors dossier).
 13. Contrat : `lohn:vertragwechsel_rueckwirkend`, `lohn:vertrag_verlauf_nachtrag` avant les lecteurs « vertrag_am » (voir M5 § (c) 13).
 Mois témoins (M5) : **octobre 2026 rouvert ET décembre 2026**, calcul par l'app, jamais par SQL.
