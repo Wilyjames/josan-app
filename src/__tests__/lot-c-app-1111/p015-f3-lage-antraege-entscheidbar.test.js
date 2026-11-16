@@ -38,7 +38,15 @@ describe("LOT C · P015-F3 — la Lage compte ce que le profil peut décider", (
 });
 describe("LOT C · P095-F6 — la bande sait ce que l'écran Anträge montre", () => {
   it("sur /antr : hierOffen = les demandes ouvertes ; ailleurs : 0", () => {
-    const z = zeile("const beifahrerJetzt=()=>beifahrerFuer(");
+    // RECALAGE MOTIVÉ — T44 · 41 SM-04 : l'appel est désormais ENVELOPPÉ par
+    // `bandMitVorwarnen(...)` (clé `josan.vorwarnen`, qui reste AUS). Ce cas
+    // mesure l'OBJET passé à `beifahrerFuer`, pas l'enveloppe : on retire
+    // l'enveloppe, et ce qui reste est MOT POUR MOT la ligne d'avant — les
+    // deux assertions qui suivent sont inchangées, et si l'objet bougeait
+    // d'un caractère, elles tomberaient toujours.
+    const z = zeile("const beifahrerJetzt=()=>")
+      .replace("bandMitVorwarnen(beifahrerFuer(", "beifahrerFuer(")
+      .replace("}),view,{drole,week,jetzt:new Date().toISOString()});", "});");
     const kopf = z.slice(z.indexOf("beifahrerFuer(drole,view,menueWelt,{") + "beifahrerFuer(drole,view,menueWelt,".length);
     const hier = (view) => ausfuehren(`return (${kopf}});`, { view, openA: 2, smartAufschuebeAlle: [], allow: [] }).hierOffen;
     expect(hier("antr")).toBe(2);
