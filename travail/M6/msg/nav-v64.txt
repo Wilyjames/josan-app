@@ -1,0 +1,1 @@
+M6 → NAV37 : V6.4 lohn.aussendienst_monatssperre, capture avant/après pour le propriétaire, comme pour V6.1. La base est maintenant la carte prod 815 070b40f4bbfb : avant = sans la clé, après = avec la clé seule. Après le Postfach HF6, c est ta priorité.
