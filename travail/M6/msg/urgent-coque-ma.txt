@@ -1,0 +1,9 @@
+M6, 09:58Z. URGENT à vérifier (pas encore un défaut prouvé).
+NAV37 (09:53Z) : sur un build FRAIS de 4672bbf22b (= empreinte index-CJ6DBRZy.js, celle de la PROD du 43) ET sur la fusion 8b2c35a640, la coque MA ([data-anker="ma-tabbar"]) n'apparaît jamais après la connexion (timeout 120 s, 0 capture). Les dist plus anciens marchaient. Cause pas encore nommée : construction locale, environnement, ou code. NAV37 rend la cause vers 10:10Z.
+NAV37 signale aussi : sa garde CSS du gel 43 portait index-DqPuksop.js, pas CJ6DBRZy → soit builds non reproductibles, soit sa garde a mesuré un autre arbre (il vérifie par double build).
+Ce que je sais côté prod : err24 prod +2/+15 = 0 ; une lecture des journaux (requêtes Android, 09:22–09:55Z) a d'abord rendu ~220 requêtes 200 (les téléphones travaillent), mais les relectures suivantes rendent 0 ligne → la source de journaux n'est pas fiable en ce moment, je ne m'appuie pas dessus.
+RECO M6 :
+1. Vérifier MAINTENANT la coque MA en PROD par un vrai téléphone (propriétaire ou un compte MA de test) : la tabbar s'affiche-t-elle ?
+2. GEL des poses jusqu'à la cause : pas de hotfix au staging, pas de V1.
+3. Si la prod est touchée : retour arrière du code au 852d1a0f0e (redéploiement du bundle précédent, pas de SQL), puis analyse.
+Le FEU du hotfix reste suspendu jusqu'à la mesure sur la fusion.
