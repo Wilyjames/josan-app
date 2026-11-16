@@ -65,8 +65,12 @@ describe("ProjekteBereich et logic.js", () => {
     expect(s).toContain('beimZiel={(z) => { trackerZielOeffnen(z, { an: schalterAn(NACHTRAG_TRACKER_SCHALTER), setPjSeg, setOffenId }); }}');
     expect(s).toContain('import { NACHTRAG_TRACKER_SCHALTER, trackerZielOeffnen } from "../einsatzProjekt.js";');
   });
-  it("E1 : gehoertZuProjekt (logic.js:75-83) est le texte de la prod @41e9dfc9f7", () => {
-    const zeilen = lies("src/modules/projekte/logic.js").split("\n").slice(74, 83).join("\n") + "\n";
+  it("E1 : gehoertZuProjekt (9 lignes depuis sa signature, logic.js:75-83 en prod) est le texte de la prod @41e9dfc9f7", () => {
+    // 16.11 (M4 5885) : la tranche s'ancre sur la signature, plus sur des numéros figés — PN-19 avait ajouté 3 lignes en tête (78-86 au gel)
+    const alle = lies("src/modules/projekte/logic.js").split("\n");
+    const ab = alle.findIndex((z) => z.startsWith("export function gehoertZuProjekt(projekt, e) {"));
+    expect(ab, "la signature est dans logic.js").toBeGreaterThanOrEqual(0);
+    const zeilen = alle.slice(ab, ab + 9).join("\n") + "\n";
     expect(createHash("sha256").update(zeilen).digest("hex").slice(0, 16)).toBe("3d2d9730254131f4");
     expect(zeilen.startsWith("export function gehoertZuProjekt(projekt, e) {")).toBe(true);
   });
