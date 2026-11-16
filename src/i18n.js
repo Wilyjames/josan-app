@@ -2623,6 +2623,12 @@ Object.assign(I18N.ro, {
   "Verlauf (wer hat was getan)":"Jurnal (cine ce a făcut)",
   "Abwesenheiten":"Absențe", "Fahrgemeinschaft":"Transport comun",
   "Führerscheine":"Permise de conducere", "Projekte & Nachträge":"Proiecte & suplimente" });
+// 16.11.2026 — module Projektierung : son groupe et son entrée de menu.
+Object.assign(I18N.fr, { "SICHERUNGSPLANUNG":"PLANIFICATION DE SÉCURITÉ", "Projektierung ATWS":"Planification ATWS" });
+Object.assign(I18N.en, { "SICHERUNGSPLANUNG":"SAFETY PLANNING", "Projektierung ATWS":"ATWS planning" });
+Object.assign(I18N.tr, { "SICHERUNGSPLANUNG":"GÜVENLİK PLANLAMASI", "Projektierung ATWS":"ATWS projelendirme" });
+Object.assign(I18N.pl, { "SICHERUNGSPLANUNG":"PLANOWANIE ZABEZPIECZEŃ", "Projektierung ATWS":"Projektowanie ATWS" });
+Object.assign(I18N.ro, { "SICHERUNGSPLANUNG":"PLANIFICARE DE SIGURANȚĂ", "Projektierung ATWS":"Proiectare ATWS" });
 
 // ============================================================
 //  15.08 · DÉFAUT n°163 — LES NOTIFICATIONS PARLAIENT ALLEMAND.

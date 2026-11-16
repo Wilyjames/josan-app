@@ -713,7 +713,7 @@ const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx
 // 11.09.2026 · ORDRE DE WILFRID — la documentation téléchargeable de CHAQUE Abteilung.
 const DokumentationBereich=faul(()=>import("../modules/dokumentation/components/DokumentationBereich.jsx"));
 const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
-const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx")); // n°108
+const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx"));const ProjektierungBereich=faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"));import{useProjektierungSchalter,projektierungMenue,projektierungNav}from"../modules/projektierung/schalter.js"; // n°108 · 16.11.2026 : module Projektierung, clé `projektierung:modul` (livrée éteinte)
 const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));
 const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx"));
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
@@ -3813,10 +3813,10 @@ export const dispoSitzung=({drole,droleList=null,ansicht=null,schreibRechte=null
   const menu=ansichtenVon(wirksam);
   const start=startAnsicht(wirksam);
   return{
-    drole:wirksam,entzogen:!gueltig,menu,start,
+    drole:wirksam,entzogen:!gueltig,menu:projektierungMenue(menu,wirksam),start,
     // L'écran RENDU, pas l'écran choisi : une vue hors du menu retombe sur
     // l'accueil du profil, dans le rendu MÊME où le droit tombe.
-    ansicht:ansicht&&menu.includes(ansicht)?ansicht:start,
+    ansicht:ansicht&&projektierungMenue(menu,wirksam).includes(ansicht)?ansicht:start,
     schreibt:Object.keys(SCHREIB_BEREICHE).filter(b=>darfSchreiben(b,wirksam,schreibRechte)),
   };
 };
@@ -4055,10 +4055,10 @@ function Dispo(props){
   // fraîche du compte. Un droit retiré n'attend donc plus un tour de rendu :
   // le menu et l'écran tombent dans la même passe (trous (2) et (3) ci-dessus).
   const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));
-  const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
+  useProjektierungSchalter();const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
   const allow=sitzung.menu;
   const view=sitzung.ansicht;
-  const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
+  const NAV=projektierungNav(NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length),allow,I.doc);
   const[menuOpen,setMenuOpen]=useState(false);
   // ============================================================
   //  05.09.2026 — COQUILLE PREMIUM · LE FOCUS REVIENT AU ☰.
@@ -6037,7 +6037,7 @@ function Dispo(props){
           mitarbeiter={(data.stammdaten&&data.stammdaten.mitarbeiter)||[]} toast={props.toast}/></div>}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
           akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
-          verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}
+          verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
         {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
             §« aucun écran de Verlauf pour … verwaltung … alors que les

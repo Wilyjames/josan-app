@@ -308,7 +308,7 @@ src/modules/projektierung/
 ```
 
 - `regeln.js`, `siplaModell.js`, `logic.js`, `pruefungen.js` et `wochenplan.js` sont du calcul pur, sans réseau ni écran : c'est là que vivent les bancs. Seul `siplaLesen.js` touche au PDF, et pdf.js lui est passé en paramètre.
-- **Interrupteur** : domaine `projektierung` dans `read_from` (`src/data/backendFlag.js`), éteint par défaut. Relevé dans le code : ce drapeau ne connaît que deux valeurs, `kv` (défaut) et `tables`, et ne cache aucun menu par lui-même. Le module s'en sert ainsi : il n'a pas de passé dans le magasin unique, donc `kv` veut dire « pas encore posé » (aucun menu, aucun bouton), et `tables` « posé sur ses tables ». Le menu, lui, se règle dans `src/lib/roles.js` : l'entrée n'y figure que pour les profils de la section 10 bis, et n'est montrée que drapeau allumé.
+- **Interrupteur** : la clé `projektierung:modul`, livrée éteinte (section 10 ter). Le drapeau `read_from` de `src/data/backendFlag.js`, envisagé d'abord, ne connaît que `kv` et `tables` et ne cache aucun menu : il servira seulement, plus tard, à dire où les dossiers se lisent.
 - **Données** : une table `projektierung_dossiers` (numéro de SiPla, état, objet lu, objet calculé, positions des pictogrammes, Planer, Prüfer, versions). Écriture réservée aux rôles de planification, lecture aux profils qui voient le Wochenplan. Les migrations sont livrées en fichiers ; rien n'est appliqué par ce lot.
 - **Fichiers** : l'app n'a pas de dossier de stockage ; un fichier y est rangé par `saveFile` (`src/lib/files.js`), limité à environ 2,5 Mo. La feuille produite pèse quelques kilo-octets et s'y range sans peine. Le PDF du SiPla, lui, n'est pas gardé : il porte des noms et des téléphones, et l'app n'en a pas besoin après la lecture. Le dossier garde son nom de fichier et son empreinte, pour prouver quel fichier a été lu.
 - **Constantes de la maison** (25 s, 30 m, 1 Warngeber, 120 dB(A), paliers de 20 km/h) : dans une table de réglages versionnée, pas dans le code.
@@ -337,17 +337,25 @@ Ordre du propriétaire : le module est relié au Wochenplan et à toute l'applic
 
 Ce que ce relevé a corrigé dans le concept : l'interrupteur `read_from` ne cache pas un menu, et l'app n'a pas de dossier de stockage (section 10).
 
-## 10 ter La pose : ce qui se branche dans les fichiers partagés
+## 10 ter La pose : l'entrée de menu derrière la clé `projektierung:modul`
 
-Règle des lots : deux lots n'écrivent jamais le même fichier, et `src/legacy/App.jsx` se prend par jeton. Ce lot n'a donc touché, hors de son dossier, que `src/i18n.auto.js` (un bloc daté par langue, comme les autres lots). L'écran existe et se peint (banc `schirm.test.js`), mais **aucun menu n'y mène** tant que les lignes ci-dessous ne sont pas posées. Elles tiennent en cinq endroits :
+Décision d'intégration du 16.11.2026 : l'entrée de menu et l'écran passent derrière une clé neuve, `projektierung:modul`, **livrée éteinte**. Éteinte, l'app est celle d'avant pour tous les profils ; allumée, le groupe « SICHERUNGSPLANUNG » et son entrée « Projektierung ATWS » apparaissent pour les profils qui écrivent le Wochenplan, et pour eux seuls.
 
-| Fichier partagé | Ce qu'il faut y poser |
+Trois garde-fous du dépôt ont dicté la forme, et la pose les respecte tous les trois :
+
+- la matrice des droits (`DISPO_ALLOW`, `ansichtenVon` dans `src/lib/roles.js`) n'est pas touchée : la vue n'y entre que le jour où le module est adopté pour de bon ;
+- le menu statique `NAVG` ne porte pas l'entrée : un point de menu qu'aucun profil de la matrice n'atteint serait un écran orphelin ; le groupe s'ajoute donc au menu peint, à l'exécution ;
+- `src/legacy/App.jsx` garde son nombre de lignes (loi du LAUF 4 : remplacer, jamais insérer).
+
+Ce qui est écrit hors du dossier du module :
+
+| Fichier | Lignes touchées |
 |---|---|
-| `src/legacy/App.jsx` | l'import `const ProjektierungBereich=faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"));` ; l'entrée `["projektierung","Projektierung",I.doc]` dans le groupe `PLANUNG` de `NAVG` ; le rendu `{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel}/>}` ; le filtre de l'interrupteur dans le calcul de `NAV` (entrée montrée seulement si `backendFuer("projektierung")==="tables"`) |
-| `src/lib/roles.js` | la vue `projektierung` dans `DISPO_ALLOW` pour les profils qui écrivent le Wochenplan (`DISPO_PLAN_SCHREIBT`), en attendant la réponse à la question 11 ; le domaine d'écriture `projektierung` dans `SCHREIB_BEREICHE` quand les dossiers s'enregistreront |
-| `src/lib/menue.js` | `projektierung:"projektierung"` dans `DOMAENE_ANSICHT` |
-| `src/i18n.js` | le libellé de menu « Projektierung » dans les cinq langues (il s'écrit pareil partout) |
-| Artefacts fabriqués (`PROFILE-LAUF-4.json`, `APP-STRUKTUR-LAUF-4.json`, `gate-sweep.json`) | régénérés à la pose : l'entrée de menu neuve y demande sa ligne et un geste par profil |
+| `src/legacy/App.jsx` | six lignes remplacées une pour une : l'import paresseux de l'écran et des trois fonctions de l'interrupteur ; dans `dispoSitzung`, le menu et l'écran rendus passent par `projektierungMenue` ; l'abonnement `useProjektierungSchalter()` ; le menu peint passe par `projektierungNav` ; le rendu de la vue `projektierung` |
+| `src/i18n.js` | six lignes ajoutées : le groupe et l'entrée de menu en cinq langues |
+| `src/i18n.auto.js` | un bloc daté par langue : les phrases de l'écran |
+
+La clé se lit dans `app_config` (ligne `projektierung:modul`, valeur `true` ou `{"an":true}`), la table des décisions d'équipe déjà lue par `data/backendFlag.js`. La ligne n'existe sur aucun monde : son absence veut dire éteint, et ce lot ne la pose nulle part. Preuve : `__tests__/menue-schalter.test.js` (éteint : aucun profil ne voit l'entrée et chacun garde sa ligne de la matrice ; allumé : les profils du Wochenplan seulement), et les 727 bancs du dépôt qui lisent la coque, le menu, la matrice ou les traductions, rejoués verts.
 
 Le reste du tableau de la section 10 bis (droits d'écriture, Verlauf, notifications, sauvegarde, migration) vient avec l'enregistrement des dossiers, qui n'est pas encore écrit.
 
@@ -391,7 +399,7 @@ Répondu aussi le 16.11.2026 : « La vitesse dépend toujours, donc ça varie »
 2. `siplaLesen.js` et `siplaModell.js` avec des SiPla synthétiques des deux éditions. **Fait** : sur le corpus réel, hors dépôt, la chaîne redonne les 23 tableaux 3.1 signés.
 3. `wochenplan.js` : le lien avec les Schichten. **Fait** pour le calcul ; l'écran vient avec l'étape 5.
 4. `blatt.js`, `blattPlan.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique à l'échelle. **Fait** : une feuille sort pour chacun des 19 cas du corpus.
-5. Les écrans, derrière le drapeau éteint, et les branchements de la section 10 bis. **Commencé** : le dossier (`dossier.js`) et le premier écran (dépôt, tableau 3.1, alertes, feuille, plans du Wochenplan sans Projektierung) sont écrits ; l'entrée de menu attend la pose (section 10 ter) ; l'enregistrement, le contrôle à deux à l'écran et les boutons dans la Schicht restent à faire.
+5. Les écrans, derrière le drapeau éteint, et les branchements de la section 10 bis. **Commencé** : le dossier (`dossier.js`) et le premier écran (dépôt, tableau 3.1, alertes, feuille, plans du Wochenplan sans Projektierung) sont écrits ; l'entrée de menu est posée derrière la clé `projektierung:modul`, éteinte (section 10 ter) ; l'enregistrement, le contrôle à deux à l'écran et les boutons dans la Schicht restent à faire.
 6. La migration et le stockage, en fichiers.
 7. Le dessin sur plan : fond, pictogrammes, déplacement, puis calage.
 
