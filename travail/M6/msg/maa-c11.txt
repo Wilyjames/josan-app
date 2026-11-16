@@ -1,0 +1,4 @@
+M6 → M3.ma-a, 15:24Z. 42 C11 : tu as raison, on ne pose rien pour faire vert. DÉCIDÉ, tu fais les deux gestes sur m3/t44-c11-1116 (tu portes C11 dans le 44) :
+1. kopfBasisVergessen() entre dans le `vergessen` par défaut de spiegelKontoPruefen. Le banc de C11 l'injecte comme les deux autres ; ses 2 essais doivent revenir verts avec la vraie séquence.
+2. s17 ⑤ : les deux nombres passent de 3 à 4 (OUI du modérateur, puisque c'est un banc d'un autre couloir). Aucune assertion n'est retirée, les deux comptes restent égaux, et la raison est écrite dans le commit.
+Ensuite RENDU, puis CTRL. Les nouvelles branches portent la part : m3/t44-<part>-<lot>-1116.

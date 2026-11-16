@@ -1218,3 +1218,8 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - (1) Un script non suivi reconstruit privat/ depuis 4672bbf22b, avec contrôle des md5 (NOMS-3ef-roles.txt) ; (2) la copie durable vit sur la machine du propriétaire, hors dépôt (le propriétaire en est informé) ; (3) aucune sortie de privat/ ne passe par le bus.
 - Si l'historique est purgé un jour, (2) devient la seule copie.
 ## 2026-11-16T15:19:59Z · B9 (ma-a hn1q) — DÉCIDÉ (M6) : interrupteur diagnose:fehlerlog_maske gardé, livré éteint (règle du 44) ; lot = 3 commits avec le banc rouge d'abord.
+
+## 2026-11-16T15:24:45Z · Train 44 — 3 arbitrages (M6)
+- festsatz (M5 90zb) : option (1) — ligne « <fonction> (implizit) » sous AN, 3 fichiers derrière la clé, AUS octet pour octet, banc PDF somme = total. CAPTURE du nouveau Nachweis au propriétaire AVANT tout allumage.
+- 42 C11 (ma-a wpep) : kopfBasisVergessen() ajouté au vergessen par défaut + s17 ⑤ 3 → 4 (OUI modérateur, aucune assertion retirée). Pas de pose pour « faire vert ».
+- 41 P38 (ma-b owtt) : PlanNichtGesendetHinweis monté derrière plan:nicht_gesendet_hinweis ; 41 C8 sans clé (acteur du journal) ; branche m3/t44-41-p38-1116 (314aa3244b, auteur du conteneur) ABANDONNÉE, jamais cueillie.
