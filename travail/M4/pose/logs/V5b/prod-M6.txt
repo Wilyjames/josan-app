@@ -14,3 +14,7 @@ production 0.04 h : 3 lignes d'erreur (plafond 1000)
 REPRISE V5b.4 (arrêt V5b.3 sur avertissement auth Refresh Token Not Found, hors app)
 base prod : production read_from : 807 clés · md5 dfde6516fd7c
 V5b.4 19:34:09Z auth:passwort_zehn=an → 510cdc23cfa9 (attendu 510cdc23cfa9)
+  err24 +2 : 0 ligne(s) d'app
+V5b.5 19:36:22Z material:bestand_streng=an → 8159325296dc (attendu 8159325296dc)
+  err24 +2 : 0 ligne(s) d'app
+V5b.6 19:38:35Z unterkunft:schreibrechte=an → 8bc15c277d60 (attendu 8bc15c277d60)
