@@ -1168,7 +1168,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "RENDU FINAL 4059b9b368 (1410 tests, voisins 3258 sans rouge apporté) → CTRL prio 1 → hf/1116 (ASM) → M6 pose migration staging + clé → capture menu → prod",
+   "note": "RENDU FINAL 4059b9b368 ; captures 3af5c2be58 (menu avant Mein Konto + 1er écran + exemple) montrées au propriétaire 20:58Z ; CTRL prio 1 → hf/1116 → staging (migration + clé) → prod",
    "id": "HF7",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
