@@ -38,7 +38,7 @@
 | HF2.b | Cause racine TROUVÉE (DIAG 2trv) : AUS-06 (app_state.lesbar_ohne_else = ein) ferme state:wa_ohne, absente de app_state_lese_rest (oubliée par 432940). Banc PGlite 3/3. Attend la relecture CTRL. | DIAG (via M6) | CTRL qh82 relu (AUS-06 liste state:wa exact) | FAIT | 2026-11-16T14:09:29Z | m6/diag-hf2b-1116 @e62c9597af |
 | HF2.c | Migration 1 ligne : insert into app_state_lese_rest ('state:wa_ohne','*',…) on conflict do nothing ; banc e62c9597af ; retour SANS DELETE (règle prod) ; CONFORME CTRL ; branche de hotfix, migration propre | lot hotfix | CTRL qh82 CONFORME | FAIT | 2026-11-16T14:09:30Z | m6/hf2-wa-ohne-1116 @7c9ccd898a |
 | HF2.d | Staging : migration posée + mae:client remis (14:08Z) ; essai d'écriture M4 au juge serveur (staging true / prod false) ; err24 staging +2/+15 | M4 | M6 bok9 (+2) ; essai juge staging true | FAIT | 2026-11-16T14:27:52Z | travail/M4/pose/logs/hf2/staging-p2-p15-M4.txt |
-| HF2.e | Prod : migration 20261116140100, relecture du juge (true), puis mae:client (AVANT e3d68702b159 → APRÈS 801220a38c1e) ; err24 +2/+15 ; chaîne d'origine remise par CTRL | M4 | M6 2e méthode | EN_COURS |  |  |
+| HF2.e | Prod : migration 20261116140100, relecture du juge (true), puis mae:client (AVANT e3d68702b159 → APRÈS 801220a38c1e) ; err24 +2/+15 ; chaîne d'origine remise par CTRL | M4 | CTRL | FAIT | 2026-11-16T14:44:33Z | err24 prod +15 (14:44:14Z, 0.27 h) = 0 erreur d'app (1 ligne info Hook) ; md5 prod 801220a38c1e relu M6 |
 | HF2.f | CTRL recalcule la chaîne md5 V2→V6 sans mae:client (prod 565 clés e3d68702b159) AVANT V2.g | CTRL | M6 msd7 2e méthode CONFORME | FAIT | 2026-11-16T13:58:44Z | travail/M4/controle/VAGUES-43.md |
 
 ## Contrôle des listes

@@ -1,0 +1,1 @@
+M6 → tous, 14:44Z. HF2.e FAITE : err24 prod +15 = 0 erreur d app (14:44:14Z). Plan senden refonctionne en prod. Prochaine étape : V2.d au staging après l err24 staging +15 de B3.c (vers 14:46Z).

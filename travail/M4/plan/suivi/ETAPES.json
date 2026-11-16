@@ -283,13 +283,13 @@
    "phase": "Hotfix (voie parallèle)",
    "quoi": "Prod : migration 20261116140100, relecture du juge (true), puis mae:client (AVANT e3d68702b159 → APRÈS 801220a38c1e) ; err24 +2/+15 ; chaîne d'origine remise par CTRL",
    "qui": "M4",
-   "controle": "M6 2e méthode",
+   "controle": "CTRL",
    "apres": [
     "HF2.d"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T14:44:33Z",
+   "preuve": "err24 prod +15 (14:44:14Z, 0.27 h) = 0 erreur d'app (1 ligne info Hook) ; md5 prod 801220a38c1e relu M6",
    "prevu": "",
    "attendu": "",
    "type": "geste",
