@@ -981,7 +981,7 @@
    "apres": [
     "HF3.a"
    ],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
    "preuve": "",
    "prevu": "",
@@ -992,8 +992,7 @@
    "phase": "HF3",
    "quoi": "Train 44 (pas en urgence) : rendre le choix des jours VISIBLE sur la carte de la Tank-Anfrage avant le clic « Annehmen » (interface seule, LeitstandAnfragen.jsx l.411/539), derrière une clé AUS ; option : vrai refus par jour avec motif",
    "qui": "M3 (lot 44)",
-   "controle": "CTRL + visuel NAV37",
-   "statut": "EN_COURS"
+   "controle": "CTRL + visuel NAV37"
   },
   {
    "id": "V4.b",
@@ -1055,7 +1054,7 @@
    "apres": [
     "V4.d"
    ],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T17:10Z",
@@ -1090,13 +1089,12 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Découpage M5 j8e4, DÉCIDÉ M6",
+   "note": "témoin lancé 16:45Z en lecture seule, en avance sur V4.e ; marqué après V4.e",
    "id": "V4.tb",
    "phase": "V4",
    "quoi": "(V4.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V4.t et ECARTS-PAIE-43",
    "qui": "M6 (calcul) + M5 (comparaison)",
-   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod",
-   "statut": "EN_COURS"
+   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod"
   },
   {
    "id": "V4.g",

@@ -620,3 +620,4 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 15:13Z · CTRL · écart : en relisant 41 P78, un git blame a affiché un prénom dans ma sortie de session (jamais écrit au dépôt ni au bus). Désormais git blame avec --format sans auteur (ou -s).
 
 - 15:53Z · CTRL · écart (angle mort) : ma liste noms2 ne contenait pas le prénom du propriétaire → mes contrôles « 0 nom » ne le voyaient pas. Liste complétée ; re-mesure des 11 lots du jour = 0 ajout. Constat bus/code envoyé à M6 (comptes seuls).
+- 2026-11-16T16:51:29Z (M6) Deux « modifie … statut » écrits dans ETAPES.json (le champ est « etat ») pour V4.tb et HF3.b : champ parasite, sans effet sur le suivi. Retiré à 16:51Z, états remis par « etat ». Règle : toujours « modifie <id> etat <valeur> ».
