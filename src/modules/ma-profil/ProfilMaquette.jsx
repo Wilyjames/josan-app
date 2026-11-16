@@ -47,6 +47,9 @@ import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
+import { schalterAn } from "../../data/backendFlag.js";
+import { meineMeldungen } from "../fuhrpark/meineMeldungen.js";
+import { meineFgMeldungen } from "../fahrgemeinschaft/meineMeldungen.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
@@ -137,6 +140,21 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
+  // ------------------------------------------------------------
+  //  T44.9 · PORTAGE MQ_PROFIL — P64 + FZ-08 : « MEINE MELDUNGEN ».
+  //  Le MA signale une panne, demande un véhicule, signale un problème de
+  //  covoiturage — et n'avait aucun endroit où REVOIR ce qu'il a signalé ni où
+  //  en est. Les deux listes vivaient dans l'écran MORT (App.jsx, MaFahrzeugPanel
+  //  et MaFahrgemeinschaftPanel) ; l'écran vivant ne les a jamais eues.
+  //  LECTURE SEULE : aucune de ces listes n'offre de bouton d'écriture.
+  //  Clé `ma:meine_meldungen`, AUS. À AUS, rien n'est lu (enabled:false) et
+  //  rien ne s'affiche. Toute lecture ratée de la carte vaut AUS.
+  // ------------------------------------------------------------
+  const meldAnMa = (() => { try { return schalterAn("ma:meine_meldungen"); } catch { return false; } })();
+  const FG_MELD_QK = ["fahrgemeinschaft", "meine-probleme", nm];
+  const fgMeldQ = useQuery({ queryKey: FG_MELD_QK, queryFn: () => fgProblemRepository.liste(), enabled: meldAnMa && !!clean(nm) });
+  const meineMeld = meldAnMa ? meineMeldungen(fp, { maId: (me && me.id) || null, maName: (me && me.name) || "" }) : { pannen: [], anfragen: [] };
+  const meineFg = meldAnMa ? meineFgMeldungen(fgMeldQ.data || [], { maName: nm }) : [];
 
   // Unterweisungen : sous viewAs, le seul magasin (dossier du Mitarbeiter regardé),
   // jamais la table que la politique `schulungen_eigene_select` rend à la SESSION.
@@ -340,6 +358,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (!a.ok) return;
     try {
       await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text: `${nm} (${f.baustelle} ${f.datum}): ${a.text}` }, nm);
+      if (meldAnMa && fgMeldQ && typeof fgMeldQ.refetch === "function") { try { fgMeldQ.refetch(); } catch { /* T44.9 FZ-08 (b) : le rafraîchissement n'est pas la livraison du signalement — et on n'ajoute pas un hook de plus à cet écran */ } }
       toast("✓ " + tt("Gemeldet — informiert:") + " " + FG_PROBLEM_EMPFAENGER.map((d) => tt(DROLE_LABEL[d] || d)).join(", "));
     } catch (e) { toast(tt(e.message), "err"); }
   };
@@ -719,6 +738,16 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
         </label>
         {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
+        {/*  T44.9 P64 + FZ-08 (a) — MES signalements Fahrzeug : pannes et demandes,
+             même source que la fiche. LECTURE SEULE, aucun bouton d'écriture.
+             AUS : rien du tout.  */}
+        {!fp.laedt && !fp.fehler && meldAnMa && (meineMeld.pannen.length || meineMeld.anfragen.length)
+          ? <div data-anker="fuhrpark-meine-meldungen-ma" style={{ marginTop: 10 }}>
+              <div className="lbl">{tt("Meine Meldungen")}</div>
+              {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt("Panne")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
+              {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
+            </div>
+          : null}
       </div>
     </section>);
   const sFg = (
@@ -757,6 +786,16 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {binFahrer && !nurLesen && <div className="mx-fg-a"><button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
           </div>;
         }) : fgLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Fahrgemeinschaften konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div> : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+        {/*  T44.9 P64 + FZ-08 (b) — MES signalements de covoiturage. LECTURE SEULE.
+             La lecture compare le NOM : c'est sous ce même nom que `fgMelden`
+             signale (`fgProblemRepository.melden(…, nm)`), sinon le MA ne verrait
+             jamais ce qu'il vient d'envoyer. AUS : rien n'est lu, rien ne s'affiche.  */}
+        {meldAnMa && meineFg.length
+          ? <div data-anker="fg-meine-meldungen-ma" style={{ marginTop: 10 }}>
+              <div className="lbl">{tt("Meine Meldungen")}</div>
+              {meineFg.map((x) => <div key={x.id} className="hint" data-id={x.id}>{"⚠ "}{tt(x.art)}{x.text ? " · " + x.text : ""}{" — "}<b>{tt(x.status)}</b></div>)}
+            </div>
+          : null}
       </div>
     </section>);
   const fuss = (

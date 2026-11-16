@@ -70,3 +70,82 @@ describe("AB-11 · MEINE FAHRGEMEINSCHAFT : mes problèmes signalés", () => {
     expect(l[1].status).toBe("geklärt");
   });
 });
+
+// ============================================================
+//  T44.9 · PORTAGE MQ_PROFIL — P64 + FZ-08 : LES DEUX LISTES ARRIVENT DANS
+//  L'ÉCRAN VIVANT.
+//
+//  Les clauses ci-dessus jugent MaFahrzeugPanel et MaFahrgemeinschaftPanel,
+//  c'est-à-dire les zones mortes Z2 et Z4 : depuis MQ_PROFIL=true
+//  (App.jsx:654), plus personne ne monte ces panneaux. Elles ne sont ni
+//  retirées ni désarmées — elles restent le contrôle d'assemblage de la zone
+//  morte — mais elles ne prouvent plus que le MA revoit ce qu'il a signalé.
+//
+//  Les clauses ci-dessous jugent la CIBLE : ProfilMaquette.jsx, sections sFz
+//  (data-anker="fuhrpark-qr-selfservice-ma") et sFg
+//  (data-anker="mitarbeiter-fahrgemeinschaft").
+//  Clé `ma:meine_meldungen`, AUS : rien n'est LU et rien n'est affiché.
+// ============================================================
+describe("T44.9 P64 + FZ-08 — la cible : ProfilMaquette", () => {
+  const PM = readFileSync("src/modules/ma-profil/ProfilMaquette.jsx", "utf8");
+  const code = PM.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+
+  it("vivant : la cible est l'écran monté, pas une troisième zone morte", () => {
+    expect(APP).toMatch(/const MQ_PROFIL=true;/);
+    expect(APP).toMatch(/tab==="profil"&&MQ_PROFIL&&<ProfilMaquette/);
+    expect(code).not.toMatch(/!MQ_PROFIL\s*&&/);
+  });
+
+  it("la clé est lue dans un try et vaut AUS si la lecture rate", () => {
+    expect(code).toMatch(/const meldAnMa = \(\(\) => \{ try \{ return schalterAn\("ma:meine_meldungen"\); \} catch \{ return false; \} \}\)\(\);/);
+  });
+
+  it("AUS : la lecture du dépôt ne part même pas (enabled), et les deux listes sont vides", () => {
+    expect(code).toMatch(/enabled: meldAnMa && !!clean\(nm\)/);
+    expect(code).toMatch(/const meineMeld = meldAnMa \? meineMeldungen\(fp, \{ maId: \(me && me\.id\) \|\| null, maName: \(me && me\.name\) \|\| "" \}\) : \{ pannen: \[\], anfragen: \[\] \};/);
+    expect(code).toMatch(/const meineFg = meldAnMa \? meineFgMeldungen\(fgMeldQ\.data \|\| \[\], \{ maName: nm \}\) : \[\];/);
+  });
+
+  it("(a) Fahrzeug : la section porte son ancre et n'offre AUCUN bouton", () => {
+    const i = code.indexOf('data-anker="fuhrpark-meine-meldungen-ma"');
+    expect(i).toBeGreaterThan(0);
+    const bloc = code.slice(i, code.indexOf("</section>", i));
+    expect(bloc).toMatch(/meineMeld\.pannen\.map/);
+    expect(bloc).toMatch(/meineMeld\.anfragen\.map/);
+    expect(bloc).not.toMatch(/onClick|<button/);
+  });
+
+  it("(a) Fahrzeug : rien tant que le Fuhrpark n'est pas lu, et rien en cas d'erreur de lecture", () => {
+    expect(code).toMatch(/!fp\.laedt && !fp\.fehler && meldAnMa && \(meineMeld\.pannen\.length \|\| meineMeld\.anfragen\.length\)/);
+  });
+
+  it("(b) Fahrgemeinschaft : la section porte son ancre et n'offre AUCUN bouton", () => {
+    const i = code.indexOf('data-anker="fg-meine-meldungen-ma"');
+    expect(i).toBeGreaterThan(0);
+    const bloc = code.slice(i, code.indexOf("</section>", i));
+    expect(bloc).toMatch(/meineFg\.map/);
+    expect(bloc).not.toMatch(/onClick|<button/);
+  });
+
+  it("(b) le signalement part sous le MÊME nom que celui que la lecture compare", () => {
+    //  Sans ça, le MA ne reverrait jamais ce qu'il vient d'envoyer.
+    expect(code).toMatch(/fgProblemRepository\.melden\(\{ fgId: f\.id, typ: "sonstiges", text: `\$\{nm\} [^`]*` \}, nm\)/);
+    expect(code).toMatch(/meineFgMeldungen\(fgMeldQ\.data \|\| \[\], \{ maName: nm \}\)/);
+  });
+
+  it("(b) la liste se rafraîchit après un signalement — et le rafraîchissement n'est jamais la livraison", () => {
+    const f = code.slice(code.indexOf("const fgMelden = async"), code.indexOf("const fgKomme = async"));
+    expect(f).toMatch(/fgMeldQ\.refetch\(\)/);
+    //  Il vient APRÈS l'écriture, et il est enveloppé : s'il tombe, le
+    //  signalement reste parti et le MA l'apprend quand même.
+    expect(f.indexOf("fgProblemRepository.melden")).toBeLessThan(f.indexOf("fgMeldQ.refetch()"));
+    expect(f.indexOf("fgMeldQ.refetch()")).toBeLessThan(f.indexOf('toast("✓ "'));
+    expect(f).toMatch(/try \{ fgMeldQ\.refetch\(\); \} catch/);
+  });
+
+  it("aucun hook de plus n'est ajouté à cet écran partagé", () => {
+    //  `useQueryClient` casserait les 7 bancs qui montent ProfilMaquette sans
+    //  QueryClientProvider. Le rafraîchissement passe par la requête elle-même.
+    expect(code).not.toMatch(/useQueryClient/);
+  });
+});
