@@ -20,3 +20,6 @@ Retour : les tuiles reviennent à l'affichage d'avant ; rien n'est stocké. Abse
 
 ## Bancs
 `src/modules/koordination/__tests__/gf07-kachel-nicht-gemessen.test.jsx`, `gf08-einsatz-geplante-schichten.test.js`, `gf20-bericht-kennzahlen.test.js`.
+
+## Moitié manquante (ajout CTRL 13:48Z, après le visuel V2.a NAV37 851a008187, reco M6 xvbg)
+La clé change aussi la **base de comptage** de la tuile Einsatzleitung. Sous EIN, einsatzKachelSchichten (GfCockpit.jsx:1287-1289) compte le PLAN, avec `computeWeek(week, …, { basis: "geplant" })`, comme le Wochenbericht (n°190). Avant, elle comptait « was zählt », où une Schicht non confirmée pèse 0. Effet mesuré sur le banc NAV37 : **3 → 7 Schichten**. C'est VOULU (la tuile répond à « qu'est-ce qui est prévu ? »). L'argent ne lit pas cette fonction (commentaire l.1285). Retour : on retire la clé, et la tuile revient à « was zählt ».
