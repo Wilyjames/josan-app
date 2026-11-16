@@ -165,3 +165,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T16:38:20Z (M6) V4.b : journal V4.md + V4-patch.json (33 clés, 0/0 ; prod 611 aaab743c486c + patch = cible V4 6ec8b969c1db 644). Staging attendu : 617 c974a14f12b0 + 33 = 650.
 - 2026-11-16T16:39:22Z (M6) V4.c FEU écrit ; V4.d staging annoncé pour 16:44Z.
 - 2026-11-16T16:44:42Z (M6) V4.d STAGING POSÉ 16:44:26Z : 617 c974a14f12b0 → 650 4f0a3000a558 = attendu CTRL (0 écart clé par clé). err24 +15 après 16:59:26Z.
+- 2026-11-16T16:47:27Z (M6) V4.d err24 staging +2 (16:47:20Z) = 0. +15 après 16:59:26Z.
