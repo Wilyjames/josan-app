@@ -273,7 +273,9 @@ export function besetzungPruefen(bedarf, personal, optionen = {}) {
       p.schein = t.schein;
       if (t.urteil === "ungelesen") ungelesen = true;
       if (t.urteil === "abgelaufen") befunde.push({ code: "qualifikation_abgelaufen", stufe: STUFE.ABWEICHUNG, rolle: z.rolle, name: p.name, funktion: p.alsFunktion, schein: t.schein && t.schein.name, ablauf: t.schein && t.schein.ablauf });
-      if (t.urteil === "fehlt") befunde.push({ code: "qualifikation_nicht_hinterlegt", stufe: STUFE.HINWEIS, rolle: z.rolle, name: p.name, funktion: p.alsFunktion });
+      // Décision du 17.11.2026 : un poste de sécurité tenu sans justificatif au registre est une Abweichung, pas une simple remarque —
+      // le registre est la seule preuve que le module a ; elle se lève en inscrivant le justificatif ou en remplaçant la personne.
+      if (t.urteil === "fehlt") befunde.push({ code: "qualifikation_nicht_hinterlegt", stufe: STUFE.ABWEICHUNG, rolle: z.rolle, name: p.name, funktion: p.alsFunktion });
       if (p.ersatz) befunde.push({ code: "handschalter_durch_sipo", stufe: STUFE.HINWEIS, rolle: z.rolle, name: p.name });
     }
   }

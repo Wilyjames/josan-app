@@ -43,7 +43,7 @@ const SAETZE = {
   rolle_offen: "{rolle}: {ist} gesetzt, die geforderte Anzahl ist im Dossier noch offen (Qualifikation {qualifikation}).",
   person_qualifiziert: "{name} ({funktion}): gültiger Nachweis[ „{schein}“][ bis {ablauf}].",
   person_nachweis_abgelaufen: "{name}: der Nachweis für {funktion}[ „{schein}“] ist am Tag der Schicht abgelaufen[ (gültig bis {ablauf})].",
-  person_ohne_qualifikation: "{name}: ohne gültige Qualifikation {funktion}.",
+  person_ohne_qualifikation: "{name}: für {funktion} ist kein gültiger Nachweis hinterlegt. Nachweis eintragen oder Person ersetzen.",
   person_gesetzt: "{name} ({funktion}) ist gesetzt.",
   schicht_vergangen: "Die Schicht liegt in der Vergangenheit, Personal und Material werden nicht mehr geprüft.",
   kein_personal_aus_plan: "Aus der Projektierung ergibt sich kein Sicherungspersonal.",

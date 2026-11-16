@@ -111,7 +111,7 @@ describe("③ personnel", () => {
     expect(k.urteil).toBe("abweichung");
     const z = mit(k, "person_ohne_qualifikation");
     expect(z).toHaveLength(1);
-    expect(kontrolleSatz(z[0])).toBe("Cem Probe: ohne gültige Qualifikation 425 WS HFE.");
+    expect(kontrolleSatz(z[0])).toBe("Cem Probe: für 425 WS HFE ist kein gültiger Nachweis hinterlegt. Nachweis eintragen oder Person ersetzen.");
   });
   it("registre non lu : personne n'est jugée, le vert porte un Vorbehalt", () => {
     const k = pruefe({}, { qualis: null });
@@ -235,7 +235,7 @@ describe("⑨ les phrases", () => {
       expect(typeof HINWEIS_TEXT[k], k).toBeTruthy();
     }
     expect(KONTROLLE_TEXT.schicht_vor_geltung).toBeUndefined();
-    expect(KONTROLLE_TEXT.person_ohne_qualifikation({ name: "Cem Probe", funktion: "425 WS HFE" })).toBe("Cem Probe: ohne gültige Qualifikation 425 WS HFE.");
+    expect(KONTROLLE_TEXT.person_ohne_qualifikation({ name: "Cem Probe", funktion: "425 WS HFE" })).toBe("Cem Probe: für 425 WS HFE ist kein gültiger Nachweis hinterlegt. Nachweis eintragen oder Person ersetzen.");
     expect(urteilWort("abweichung", 1)).toBe("1 Abweichung vom Sicherungsplan");
     expect(urteilWort("abweichung", 3)).toBe("3 Abweichungen vom Sicherungsplan");
   });
