@@ -68,3 +68,69 @@ texte:.mx-srow:not(.st) .mx-tx b|<nom de chantier très long> (s4 seulement)
 porte le libellé long. Cela ne mesure **pas** la logique qui choisit l'état, ni que la prod
 produise un jour cette ligne. Le nom long posé est un **lieu** (gare, voie) — jamais une
 personne (E78). Tout chiffre de la section « pose déclarée » est annoncé comme posé.
+
+## 5. Bruit, avant de lire un seul écart
+
+Méthode à trois termes : arbre contre lui-même (passe 1 → passe 2), des **deux** côtés,
+puis arbre contre arbre. Le bruit est **nommé par la mesure**, pas choisi.
+
+* Série témoin (prod `852d1a0f0e` ×2 passes, correctif v1 `784a64150b` ×2 passes,
+  24 captures par arbre) : **bruit = le seul champ `.schritte[*]`** (la trace des étapes,
+  qui porte des millisecondes). **Aucun champ de mise en page n'est bruité.**
+* Les écarts donnés ci-dessous sont donc **exigés dans les deux passes** et hors bruit.
+
+## 6. Ce que le correctif change AU REPOS (statuts courts, la liste telle que mon monde la rend)
+
+Les 4 lignes de ma liste portent des statuts **courts** (`läuft heute`, `geplant` ×3).
+Le défaut du propriétaire n'est donc pas à l'écran — mais le correctif, lui, agit déjà.
+
+| largeur | mesure | prod `852d1a0f0e` | correctif v1 `784a64150b` |
+|---|---|---|---|
+| 390 | hauteur max de ligne | **60,6 px** | **88 px** |
+| 390 | nom sur plusieurs lignes | 0 | 0 |
+| 390 | disposition de la ligne | `flex` | `grid` `50px 208px 44px` |
+| 390 | largeur du nom | 117–135 px | **208 px** |
+| 360 | hauteur max de ligne | **82,3 px** | **88 px** |
+| 360 | **nom sur plusieurs lignes** | **1** | **0** |
+| 1440 | hauteur max de ligne | 59,1 px | 59,1 px |
+| 1440 | nom : `white-space` / `overflow` / `text-overflow` | `normal` / `visible` / `clip` | `nowrap` / `hidden` / `ellipsis` |
+| toutes | débordement horizontal de page | 0 | 0 |
+| toutes | nom coupé (`…` visible) | 0 | 0 |
+
+**Lecture, sans arrondir :**
+1. **Le correctif répare quelque chose de visible même sans statut long** : à 360, un nom
+   passait sur **2 lignes** (`hauteurMaxLigne` 82,3) ; avec le correctif il tient sur **1**.
+2. **Il a un coût, et je le nomme** : à **390**, la ligne passe de **60,6 à 88 px**, soit
+   **+27,4 px par ligne**, alors qu'aucun statut n'est long. Cause lue dans le CSS : la grille
+   de `@media (max-width:599px)` place **toujours** `.mx-mst` en `grid-row:2`, donc la ligne a
+   **toujours** deux rangées, statut court ou long. Sur une liste de 4 lignes : **+110 px**.
+   Ce n'est pas un défaut caché, c'est un choix à assumer : je le mesure, M4 tranche.
+3. À **1440** la géométrie ne bouge pas (59,1 px des deux côtés) : seules les trois propriétés
+   de texte du nom changent. Aucun nom n'est coupé dans mon jeu (noms de 13 caractères).
+
+## 7. La réserve de CTRL, prouvée dans le **paquet construit** (pas seulement dans la source)
+
+CTRL demandait que la règle `nowrap` ne touche plus les lignes `.st`. Je l'ai vérifié
+là où ça compte : dans le CSS **construit** du correctif v2, build local de `52ed64d87f`
+(`dist/assets/App-Cd9KVg7y.css`). Les **6** règles issues de `stunden-zeile.css` y sont,
+et **toutes les 6** portent `:not(.st)` :
+
+```
+.maapp.maapp .mx-srow:not(.st) .mx-tx b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.maapp.maapp .mx-srow:not(.st){column-gap:…;row-gap:…;grid-template-columns:auto minmax(0,1fr) auto;display:grid}
+.maapp.maapp .mx-srow:not(.st) .mx-sdt{grid-area:1/1/span 2;align-self:center}
+.maapp.maapp .mx-srow:not(.st) .mx-tx{grid-area:1/2}
+.maapp.maapp .mx-srow:not(.st) .mx-mst{grid-area:2/2;justify-self:start}
+.maapp.maapp .mx-srow:not(.st) .mx-hh{grid-area:1/3/span 2;align-self:center}
+```
+
+Dans le build de la prod `852d1a0f0e`, **aucune** règle `.mx-srow:not(.st)` n'existe (0 occurrence
+dans tous les `dist/assets/*.css`) : le correctif n'écrase donc rien d'existant, il ajoute.
+
+Différence v1 → v2, lue dans la source : **un seul sélecteur**,
+`.maapp.maapp .mx-srow .mx-tx b` → `.maapp.maapp .mx-srow:not(.st) .mx-tx b` (+ le commentaire).
+C'est exactement la réserve de CTRL.
+
+**Ce que cela ne prouve pas** : qu'une ligne `.st` se rende bien, puisque mon monde n'en
+produit aucune (§ 3). La preuve par le CSS, ci-dessus, est ce que je peux donner ; la preuve
+à l'écran demande une donnée que je n'ai pas.
