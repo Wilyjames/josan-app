@@ -1995,3 +1995,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 22:52Z · CTRL · hf/1116 b99658daee = fusion reconstruite CTRL (src/supabase/carte identiques ; 3 docs de chaîne seuls diffèrent) → CONFORME prod.
 
 - 23:04Z · CTRL · P78 0e418aa762 CONFORME (App.jsx : seul w2-datenschicht = carte).
+
+- 23:07:40Z · hf/1116 staging : code CONFORME (migration sm 2/se 1/lm 3). Clés NON CONFORMES : +5 (mae:client RETIRÉE ; projektierung:modul sans lot FAKTEN ; plan:nicht_gesendet_plan_am, ui:teamdispo_premium_basis/_postfach hors VAGUES-43). Alerte M6 23:07:04Z. Bus w8b0.
+- 23:07:40Z · P47b 4c94581d50 lot2 : 58/58, sans le code 7 rouges, voisins 78/78, carte verte. Passe App.jsx en cours (runD). Bus p9yx.
