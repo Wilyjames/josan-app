@@ -83,3 +83,12 @@ Ordre et dépendances :
 - `krank_df_zuruecknehmen` : 1 geste = 1 avis avec `durchfuehrung:krank_zurueck_melden` (H3), banc ba04-1-geste-1-avis.test.js. CORRIGÉ (paiea39-r fl01) : il n'y a JAMAIS d'avis double. H3 vaut déjà "an" depuis V3 (1 cloche = 1 avis). Dès que krank_df est EIN, krankZurueck.js l.29 (`if (status === "offen" && krankDfZuruecknehmenAn()) return false`) fait taire H3 sur « offen ». Avoir H3 en V3 et cette clé en V6 est sans risque. 2e lecteur de la clé : krankZurueck.js l.29. Elle peut passer n'importe où dans la V6.
 
 Relecture V6.r (14:56Z) : paiea39-r JUSTE (fl01 14:51Z) ; corrections a) md5 fc3611bb70a2, b) avis double, c) textes à 13 clés : FAITES par M5.
+
+## PRÉCISION V6.tb (M5, 16.11.2026 20:31Z, après le mois témoin réel de M6, travail/M6/T43/V6TB-resultat.md)
+- `lohn:bulletin_bis_heute` (#8) a DEUX formes, toutes deux nommées par la clé (PDF Lohnabrechnung du mois en cours seulement) :
+  1. **baisse** du Brutto du PDF (les Schichten d'après aujourd'hui sortent) ;
+  2. **refus** : si TOUTES les Schichten comptées d'une personne sont après aujourd'hui et qu'elle n'a aucune catégorie payée, le PDF n'est plus produit. L'app dit « Keine Einsätze für … in <Monat> » (App.jsx l.16147, gel 4672bbf22b). Témoin réel nov. 2026 : 1 personne.
+  Le Lohn-Monat, la Grundlage, le Nachweis, le Büro, les Abzüge et DATEV ne bougent pas.
+- `lohn:pruef_vertrag_volumen` (#10) : le champ interne `vertragStunden` de la ligne du Prüfassistent passe de 0 au volume du contrat pour CHAQUE personne qui en a un (pruefassistent.js l.159). La règle ⑨ ne parle que si les heures du mois dépassent STRICTEMENT ce volume (l.384). Sinon, rien de visible. Aucun montant. Témoin réel : oct. 15, nov. 8, déc. 2 personnes ; 0 Hinweis.
+- `abschluss.durchfuehrung_pflicht` (#1) : le point « Durchführung festgestellt » apparaît dans la liste de clôture de chaque mois, même avec 0 constat ouvert. Il ne refuse la clôture que s'il y a un constat ouvert (non exercé au staging).
+- V4T-V6T-A disait « 0 champ » pour ces 3 clés : mon banc ne calculait ni la liste de clôture, ni le Prüfassistent, ni le bulletin (section « Limites »). Ce n'est pas un écart non nommé.
