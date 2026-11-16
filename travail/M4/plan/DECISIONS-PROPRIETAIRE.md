@@ -983,3 +983,13 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T09:11:17Z (M4) — err24 prod 0.6 h : 2 lignes « permission denied for table app_config » à 08:43:33Z et 08:43:35Z. Ce sont deux GET 401 sur /rest/v1/app_config depuis UN navigateur de bureau sans session valide (jeton expiré ou anonyme). Depuis 433760 (42), app_config n'est plus lisible sans session : c'est le comportement voulu. Les lectures suivantes du même navigateur, connecté (09:07:51Z), sont en 200. CLASSÉ : pas un défaut du 43 (c'est du code 42, en prod) et pas un défaut d'app bloquant. Inscrit en APRES-43 (APPCONFIG-SANS-SESSION) : vérifier que l'app retombe proprement sur la carte par défaut sans session, et ne pas lire app_config avant la session (même famille que C1 AuthGate).
 
 - 2026-11-16T09:11:46Z (M4) — Réserve CTRL et9s sur le hotfix : TRANCHÉE, la règle nowrap passe sous :not(.st). Raison : le hotfix ne doit rien changer hors du défaut. M4 ajoute un commit sur m4/hotfix-stunden-1116 APRÈS la pose prod du 43 (wt-paie reste sur 4672bbf22b jusque-là). L'arbre attendu change donc : CTRL le recalcule. Le hotfix part comme FUSION 4672bbf22b + hotfix, jamais seul (M6 nmyh, retenu).
+
+- 2026-11-16T09:12:44Z — PROPRIÉTAIRE : « À part ça tu n'as rien oublié d'allumer ? Le module Projekte est déjà allumé ? Tu es sûr de n'avoir rien oublié ? » Contrôle M4, fait sur le code du gel 4672bbf22b : il y a TROIS clés Projekte, lues par le code, qui ne sont NI dans la carte prod NI dans VAGUES-43 :
+  * projekte:nachtrag_zahlung (PN-07/08 : paiements reçus et Nachweis d'un Nachtrag),
+  * projekte:nachtrag_storno (PN-10 : Storno d'un Nachtrag genehmigt),
+  * projekte:ist_korrektur_perioden (PN-19 : la correction de l'Ist change les tableaux KW/Monat/Jahr).
+  CAUSE : VAGUES-43 a été bâtie à partir d'ALLUMAGES-43 (le plan), pas à partir de TOUTES les clés que le code lit. La liste est donc INCOMPLÈTE par construction. DÉCIDÉ :
+  (1) CTRL fait l'INVENTAIRE EXHAUSTIF de toutes les clés read_from que le code du gel lit (constantes *_SCHALTER, read_from[...], schalterAn/luAn/lohnSchalter*, lies_zeile/schreib_zeile, clés serveur lues par les migrations en prod). Il les compare à la carte prod 07:20Z et à VAGUES-43. Chaque clé ni allumée ni dans une vague reçoit une ligne : POSER (avec sa vague) ou HORS (avec la cause : refus du propriétaire, ArbZG, coupure, geste, code absent…).
+  (2) Les 3 clés Projekte vont en V1 (sans paie), avec leur valeur lue dans le code.
+  (3) Aucune vague ne part avant cet inventaire.
+  (4) CORRECTION de mon message de 07:55Z au propriétaire : les droits du Teamleiter ne sont PLUS en V4 ; ils partent au 44, par l'écran (décision 08:23Z).
