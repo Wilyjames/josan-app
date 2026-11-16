@@ -1792,3 +1792,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 07:27Z — n°47 TERMINÉ (M4 7i1z) : err24 prod +15 = 0. 3 bis et alias au 44. Le 43 ne grossit plus.
 
 ## 07:31Z — 43 · recht-entzogen a3ae335ce0 : CONFORME. lauf4 sur tête simulée (arbre 013e4932d3) 244/244. 4/4 pièces DIAG CONFORMES. Tête attendue 013e4932d3 ; einstellungen aa21eee80f.
+
+## 07:59Z — tête 43 728535d2ea CONFORME : arbre 013e4932d3, 10 picks ligne droite, patch-id = DIAG. einstellungen attendu aa21eee80f.
+- Propriétaire (M4 ubyg 07:55Z) : tous les allumages DANS le 43, 4 vagues. CTRL prépare la liste exacte par vague + md5 carte cible (carte prod 07:20Z md5 5aa5ab24732f).
