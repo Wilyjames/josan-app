@@ -40,8 +40,7 @@ describe("41 P47 · la part écran du QCM P1, sous une seule clé", () => {
 
     const w1k3 = zeile("praesenzSchlag({");
     expect(w1k3, "W1K.3 — le schlag est appelé").toBeTruthy();
-    expect(w1k3, "W1K.3 est gardé").toMatch(/const pr=qcmP1SchirmAn\(\)\?await praesenzSchlag\(\{/);
-    expect(w1k3, "et sous AUS les deux portes sont rappelées à la main").toContain("await pS(weekTag,offenerKasten);");
+    expect(w1k3, "W1K.3 est gardé").toMatch(/if\(!qcmP1SchirmAn\(\)\)await planungRepository\.praesenzSetzen\(weekTag,offenerKasten\);else\{const pr=await praesenzSchlag\(\{/);
 
     const f15 = zeile('data-testid="konto-start-plan"');
     expect(f15, "F15 — la coche existe").toBeTruthy();
@@ -68,9 +67,14 @@ describe("41 P47 · la part écran du QCM P1, sous une seule clé", () => {
     expect(ROLES.split("\n").length, "roles.js").toBe(1902);
   });
 
-  it("⑤ la chaîne de la présence : plus un seul `await` DIRECT sur l'écriture", () => {
-    expect(APP.split("\n").filter((l) => /await\s+planungRepository\.praesenzSetzen\(/.test(l)))
-      .toEqual([]);   // c'était la chaîne : le refus du SETZEN mangeait le LESEN
+  it("⑤ la chaîne de la présence ne vit plus que sous AUS, et à un seul endroit", () => {
+    const kette = APP.split("\n").filter((l) => /await\s+planungRepository\.praesenzSetzen\(/.test(l));
+    expect(kette, "une seule").toHaveLength(1);
+    // Sous AUS la chaîne d'avant reste INTACTE — c'est ce qu'un lot éteint
+    // promet, et c'est aussi l'ancre que deux gardes du gel lisent. Sous AN,
+    // le schlag sépare les deux portes : plus rien n'enchaîne la lecture à
+    // l'écriture.
+    expect(kette[0]).toMatch(/^\s*if\(!qcmP1SchirmAn\(\)\)await planungRepository\.praesenzSetzen\(weekTag,offenerKasten\);else\{/);
   });
 
   it("⑥ roles.js : sans `wahl`, startAnsicht rend EXACTEMENT ce qu'il rendait", () => {

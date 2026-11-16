@@ -7060,7 +7060,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     let lebt=true;
     const stopp=praesenzTakt().start(weekTag,offenerKasten,{
       schlag:async()=>{
-        const pr=qcmP1SchirmAn()?await praesenzSchlag({praesenzSetzen:(t,k)=>planungRepository.praesenzSetzen(t,k),praesenzLesen:(t)=>planungRepository.praesenzLesen(t)},weekTag,offenerKasten):null;if(pr){if(pr.setzFehler||pr.leseFehler)console.warn("[plan] Präsenz",pr.setzFehler||"",pr.leseFehler||"");return Array.isArray(pr.liste)?pr.liste:[];}const pS=(t,k)=>planungRepository.praesenzSetzen(t,k);await pS(weekTag,offenerKasten);   /* QCM W1K.3 (T44 41 P47) RECALE : le jeton visait les l.7063-7065 d'avant le hotfix du 15.11.2026, qui a deplace le battement dans lib/planPraesenzTakt.js — `schlag` REND la liste au lieu de la poser, et ce fichier ne gagne aucune ligne. AUS : la chaine d'avant, mot pour mot — le refus du SETZEN mange encore le LESEN. */
+        if(!qcmP1SchirmAn())await planungRepository.praesenzSetzen(weekTag,offenerKasten);else{const pr=await praesenzSchlag({praesenzSetzen:(t,k)=>planungRepository.praesenzSetzen(t,k),praesenzLesen:(t)=>planungRepository.praesenzLesen(t)},weekTag,offenerKasten);if(pr.setzFehler||pr.leseFehler)console.warn("[plan] Präsenz",pr.setzFehler||"",pr.leseFehler||"");return Array.isArray(pr.liste)?pr.liste:[];}   /* QCM W1K.3 (T44 41 P47) — AUS = la chaine d'avant, ancre comprise */
         return planungRepository.praesenzLesen(weekTag);},
       verlassen:()=>planungRepository.praesenzVerlassen(weekTag),
       hoerer:(liste)=>{if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);}});

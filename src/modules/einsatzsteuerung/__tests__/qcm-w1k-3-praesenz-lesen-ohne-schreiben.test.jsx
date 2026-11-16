@@ -130,8 +130,18 @@ describe("QCM W1K.3 — die Lesung hängt nicht am Schreiben", () => {
     const i = alle.findIndex((l) => l.includes("praesenzSchlag({"));
     expect(alle[i + 1], "die lesende Tür, in ihrer eigenen Zeile").toContain("planungRepository.praesenzLesen(");
     expect(alle[i + 1]).toContain("weekTag");
+    // RECALAGE MOTIVÉ — T44 · 41 P47 : le geste est posé sous la clé
+    // `schale:qcm_p1_schirm`, ÉTEINTE. Sous AUS la chaîne d'avant doit rester
+    // INTACTE — c'est la définition même d'un lot livré éteint, et deux gardes
+    // du gel (w1k-waechter-gate, s9-presence-sans-boucle) ancrent leur fenêtre
+    // sur son texte exact. Il reste donc UNE chaîne, et une seule : celle de
+    // la branche AUS. L'assertion n'est pas affaiblie, elle est précisée —
+    // elle dit maintenant OÙ cette chaîne a le droit de vivre, et elle
+    // tomberait si une seconde apparaissait, ou si celle-ci sortait du `if`.
     const kette = APP.split("\n").filter((l) => /await\s+planungRepository\.praesenzSetzen\(/.test(l));
-    expect(kette, "kein `await` mehr DIREKT auf dem Schreiben — das war die Kette").toEqual([]);
+    expect(kette, "une seule chaîne, et seulement sous AUS").toHaveLength(1);
+    expect(kette[0], "elle vit dans la branche éteinte, jamais ailleurs")
+      .toMatch(/if\(!qcmP1SchirmAn\(\)\)await planungRepository\.praesenzSetzen\(weekTag,offenerKasten\);else\{/);
   });
 
   it("⑧ QUELLE — `praesenzLesen` bleibt `nurLesen`: eine Lesung wird nie verweigert", () => {
