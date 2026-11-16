@@ -7,3 +7,7 @@ Méthode : pour de vrais comptes actifs de profil Dispo (rôle seul, 4 premiers 
 | production (sans migration) | einsatzleiter | 3821 | true | **false** |
 | production (sans migration) | einsatzleiter | aabe | true | **false** |
 Lecture : la prod reproduit EXACTEMENT le défaut (state:wa ouvert, state:wa_ohne fermé → toast « Versand unvollständig ») ; le staging réparé ouvre state:wa_ohne. Contrôle négatif et positif sur la même requête.
+
+## Après HF2.e (prod, 14:27Z)
+| production (migration posée) | einsatzleiter | 3821 | true | **true** |
+| production (migration posée) | einsatzleiter | aabe | true | **true** |

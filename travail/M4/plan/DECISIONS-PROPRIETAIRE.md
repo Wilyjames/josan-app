@@ -1168,3 +1168,9 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T14:24Z · Übergabe partie 3 + correction V3.f–V6.f — DÉCIDÉ
 - Les étapes .f (« contrôle à l'écran au staging » par NAV37, interdit à une fenêtre) deviennent l'essai de geste R9 (DIAG banc + M4 juge serveur). Écart M4 (même faute que H8, répétée par le générateur) : relevé par le propriétaire sur la page.
 - suivi.mjs : commandes ajoute / modifie / decale (plus de script ad hoc).
+
+## 2026-11-16T14:27Z · HF2.e posé — B3 — DÉCIDÉ
+- HF2.e : migration 20261116140100 en PROD 14:27:04Z (juge prod wa_ohne true ×2) ; mae:client remis 14:27:24Z, prod 566 = 801220a38c1e (octet pour octet = après V1). err24 +2/+15 en cours, puis HF2 FAIT. → la chaîne d'ORIGINE revient (CTRL la remet dans VAGUES-43, M6 2e méthode) ; V2.g visera 0c3bc821d52a.
+- Le propriétaire peut refaire « Plan senden » (les 3 heures d'envoi manquantes s'écrivent).
+- B3.a/B3.b FAIT (CTRL q76a). Réserve bornage : notée « non attestée » au registre de pose (staging seul, retour immédiat possible). B3.c après HF2 +2.
+- Übergabe : M4 reste coordinateur jusqu'à la bascule annoncée par M6 (06b7) ; dossier complet poussé (ÜBERGABE COMPLÈTE).

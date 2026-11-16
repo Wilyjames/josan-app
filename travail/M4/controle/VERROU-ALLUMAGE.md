@@ -145,3 +145,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T14:08:47Z (M4) HF2.d STAGING : migration 20261116140100 (branche m6/hf2-wa-ohne-1116 @7c9ccd898a, CTRL qh82 CONFORME) ; retour sans DELETE = permission vidée. Puis mae:client au staging.
 - 2026-11-16T14:08:59Z (M4) HF2.d STAGING : migration posée + mae:client remis (staging 571, 337c8678b379).
 - 2026-11-16T14:26:53Z (M4) HF2.e PROD : départ (FEU M6 hgrx ; err24 staging +15 pleines 14:25:20Z = 0). 1) migration 20261116140100 ; 2) juge ; 3) mae:client AVANT e3d68702b159 → APRÈS 801220a38c1e.
+- 2026-11-16T14:27:24Z (M4) HF2.e PROD POSÉ : migration + mae:client ; md5 801220a38c1e. err24 prod +2 ~14:29Z, +15 ~14:43Z.

@@ -266,13 +266,13 @@
    "phase": "Hotfix (voie parallèle)",
    "quoi": "Staging : migration posée + mae:client remis (14:08Z) ; essai d'écriture M4 au juge serveur (staging true / prod false) ; err24 staging +2/+15",
    "qui": "M4",
-   "controle": "M6 + CTRL",
+   "controle": "M6 bok9 (+2) ; essai juge staging true",
    "apres": [
     "HF2.c"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T14:27:52Z",
+   "preuve": "travail/M4/pose/logs/hf2/staging-p2-p15-M4.txt",
    "prevu": "",
    "attendu": "",
    "type": "geste",
@@ -287,7 +287,7 @@
    "apres": [
     "HF2.d"
    ],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
    "preuve": "",
    "prevu": "",
@@ -731,13 +731,13 @@
    "phase": "B3 staging (demande du propriétaire)",
    "quoi": "Cartes B3 : staging revenu à 337c8678b379 (mae:client remis par HF2.d) → les cartes d'origine AUS 337c8678b379 / EIN ec6b7c6af4b7 (CTRL 5h9n) redeviennent valables ; capture NAV37 sur celles-là",
    "qui": "M6.nav37",
-   "controle": "CTRL",
+   "controle": "CTRL q76a (cartes octet, écran 0 diff)",
    "apres": [
     "V2.a"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T14:27:52Z",
+   "preuve": "travail/M6.datencenter/B3/carte-EIN-staging-B3.json",
    "prevu": "2026-11-16T14:30Z",
    "attendu": "",
    "type": "etape",
@@ -748,13 +748,13 @@
    "phase": "B3 staging (demande du propriétaire)",
    "quoi": "Verrou CTRL (4 conditions 7q6j) + journal 1 ligne",
    "qui": "M4",
-   "controle": "CTRL",
+   "controle": "CTRL verrou q76a ; bornage non attesté (noté)",
    "apres": [
     "B3.a"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T14:27:52Z",
+   "preuve": "inbox/M4/20261116T142333Z-M6_ctrl-M4-q76a.md",
    "prevu": "2026-11-16T14:30Z",
    "attendu": "",
    "type": "etape",
