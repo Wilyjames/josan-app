@@ -47,6 +47,18 @@ import { clean } from "../../lib/format.js";
  *  Startpunkt s'enregistre comme aujourd'hui. Toute lecture ratée vaut AUS. */
 export const STARTPUNKT_SCHALTER = "ma:startpunkt_meldung";
 
+/** T44.9 (16.11.2026, décision M6 c97p) — LA SECONDE CLÉ, CELLE DU PROFIL.
+ *  `ma:startpunkt_meldung` sera POSÉE en V5 : elle allume la cloche telle que
+ *  le train 41 l'a écrite. Le portage de T44.9 branche cette même cloche sur
+ *  l'écran VIVANT (ProfilMaquette) ; déployé après la pose de V5, il se serait
+ *  allumé tout seul et chaque changement de Startpunkt aurait sonné chez tout
+ *  le monde, sans que personne ne l'ait demandé.
+ *  La cloche du profil exige donc LES DEUX clés à « an ». Celle-ci est neuve
+ *  et AUS : tant qu'elle n'est pas posée, la pose de V5 ne change RIEN pour
+ *  l'écran vivant. Fiche : docs/schalter/ma.startpunkt_meldung.md.
+ */
+export const STARTPUNKT_PROFIL_SCHALTER = "ma:startpunkt_meldung_profil";
+
 export const STARTPUNKT_EMPFAENGER = Object.freeze([
   ["dispo:kraftstoff", "fuel"],
   ["dispo:einsatzleiter", "stamm"],
@@ -71,4 +83,32 @@ export function startpunktGeaendertNotif({ ma = null, name = null, zeit = null }
       + " die neue Adresse steht in den Stammdaten.",
     ziel: { view },
   }));
+}
+
+// ------------------------------------------------------------
+//  T44.9 · PORTAGE MQ_PROFIL — P60 (a). La DÉCISION d'envoyer, sortie de
+//  l'écran pour être mesurable sans monter le profil entier.
+//
+//  ⚠ CE QUE LA SOURCE FAISAIT, ET QUI NE POUVAIT PAS MARCHER. L'écran mort
+//  (App.jsx, MaProfil) lisait `kastenKarte(STARTPUNKT_SCHALTER) === "an"`.
+//  `readFromKarte()` ne prend AUCUN argument : elle rend la CARTE. La
+//  comparaison d'un objet à "an" est toujours fausse — la cloche n'aurait
+//  jamais sonné, même la clé allumée. On lit donc la carte PUIS la clé,
+//  comme partout ailleurs (App.jsx l.2601, l.4040).
+//
+//  Toute lecture ratée, et tout envoi qui tombe, valent AUS : le profil ne
+//  tombe jamais parce qu'un avis n'est pas parti. Rend le nombre d'avis mis
+//  en route (0 = rien n'est parti).
+// ------------------------------------------------------------
+export function startpunktMeldungSenden({ ma = null, name = null, zeit = null, karte = null, senden = null } = {}) {
+  try {
+    const k = (typeof karte === "function" ? karte() : karte) || {};
+    if (k[STARTPUNKT_SCHALTER] !== "an") return 0;
+    if (k[STARTPUNKT_PROFIL_SCHALTER] !== "an") return 0;   //  T44.9 : les DEUX, jamais une seule
+    const avis = startpunktGeaendertNotif({ ma, name, zeit });
+    if (!avis.length || typeof senden !== "function") return 0;
+    const p = senden(avis);
+    if (p && typeof p.catch === "function") p.catch((err) => console.warn("[b9] startpunkt", err));
+    return avis.length;
+  } catch (err) { console.warn("[b9] startpunkt", err); return 0; }
 }
