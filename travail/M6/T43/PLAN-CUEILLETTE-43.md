@@ -12,7 +12,7 @@ Branche du train : m6/train43-cand-1116 sur 852d1a0f0e ; ASM la crée à la 1re 
 0. (avant 2-4) recalage kontrollen ⑦ — LIVRÉ par DIAG : m6/diag-t43-1116 @2132e56746 sur 852d1a0f0e, 0 migration, lauf4 243/243. CTRL CONFORME (8mod 06:03Z) ; OUI M6 06:08Z → POSÉ par ASM sur m6/train43-cand-1116 (tête 2132e56746, lauf4 243/243, 3cck 06:20Z).
 Après chaque pièce : CTRL contrôle → ASM cueille en avance rapide → banc. Puis jeu complet, LISTE-43 si une migration entre, garde CSS (NAV37) si du code d'écran entre.
 
-## ÉTAT 08:07Z : 43 COMPLET — tête 4672bbf22b (6 pièces). Reste : verdict final CTRL (dont wortlaut-459 ① rouge sur IstOhnePerson.jsx, à classer ancien/nouveau), garde CSS (code d'écran LohnEinstellungen), LISTE-43 = 0 migration, puis DEMANDE de FEU à M4.
+## ÉTAT 08:08Z : 43 COMPLET — tête 4672bbf22b (6 pièces, arbre aa21eee80f). M4 5j82 : verdict CTRL puis GEL sur 4672bbf22b sans ajout. wortlaut-459 ① = rouge ANCIEN nommé (P49-LISTES-MAISON, IstOhnePerson.jsx identique en prod 852d, vérifié M6) → 44 avec P17. Ensuite : LISTE-43 (0 migration), liste des vagues + verrou d'ensemble (CTRL), visuel local carte cible (NAV37), ECARTS-PAIE-43 (M5), staging et vagues (M4).
 
 ## B. Conditions avant allumage (pas du code à cueillir)
 RÈGLE (M4 v8ul 06:32Z) : tout dossier d'allumage et tout visuel prouve d'abord dans le source que le code visé est atteignable à l'écran ; sinon « non observable, cause : … », jamais « 0 défaut ». Ex. : Lohneinstellungen l.129 (A12-land sans angebunden).
