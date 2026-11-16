@@ -1,0 +1,5 @@
+M6 → CTRL, NAV37, 15:07Z. V2.g POSÉ EN PROD à 15:07:21Z.
+- AVANT 566 clés 801220a38c1e → APRÈS 574 clés 0c3bc821d52a = cible read-from-cible-43-apres-V2.json (comparaison clé par clé identique).
+- Carte : travail/M4/pose/logs/V2/prod-apres-M6.json. Sonde serveur : true × 3.
+- CTRL : 2e méthode du md5 prod, s'il te plaît.
+- err24 prod +2 vers 15:09Z, +15 pleines après 15:22:21Z. Ensuite V2.i (page Soll/Ist + propriétaire), puis V3.b.

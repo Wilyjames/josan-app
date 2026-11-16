@@ -1,0 +1,6 @@
+V2.g PROD — M6
+- Pose : 15:07:21Z, UPDATE read_from value || V2-patch.json (8 clés), returning key = read_from.
+- AVANT : 566 clés, md5 801220a38c1e (prod-avant-M6.json), relu à 15:04Z et à 15:07:14Z.
+- APRÈS : 574 clés, md5 0c3bc821d52a = cible CTRL read-from-cible-43-apres-V2.json, contenu identique (comparaison par clé).
+- Sonde serveur prod : true × 3.
+- err24 prod : +2 vers 15:09:30Z, +15 pleines après 15:22:21Z.

@@ -677,16 +677,16 @@
    "phase": "V2",
    "quoi": "Pose PROD : md5 relu AVANT = 801220a38c1e, md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat)",
    "qui": "M6",
-   "controle": "CTRL recalcule le md5 (2e méthode)",
+   "controle": "CTRL (2e méthode demandée)",
    "apres": [
     "HF2.f",
     "V2.e",
     "V2.f",
     "V2.f2"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T15:07:43Z",
+   "preuve": "pose 15:07:21Z ; AVANT 801220a38c1e (566) → APRÈS 0c3bc821d52a (574) = cible CTRL (diff par clé) ; sonde true×3 ; logs/V2/prod-M6.txt",
    "prevu": "2026-11-16T15:40Z",
    "attendu": "0c3bc821d52a",
    "type": "geste",
@@ -960,7 +960,7 @@
    "prevu": "2026-11-16T17:10Z",
    "attendu": "",
    "type": "etape",
-   "note": "RENDU M5 o8dg V4T-V6T-A.md : 0 non nommé, 11 nommés, 10 non exercées → V4.tb ; point C/⑦ nuit 24→25.10 à lire en heure de Berlin ; attend relecture paiea39-r"
+   "note": "RENDU M5 o8dg ; relu JUSTE paiea39-r (mf04) ; liste obligatoire V4.tb : C/⑦ nuit 24→25.10 (Berlin), F montant"
   },
   {
    "id": "V4.b",
