@@ -1,0 +1,4 @@
+# FIGÉE par M6.CTRL 2026-11-16T08:09:33Z contre le GEL du 43 m6/train43-cand-1116 @4672bbf22b (arbre aa21eee80f ; M4 p1mr).
+# Mesure par commande : git diff --name-status 852d1a0f0e (prod) 4672bbf22b -- supabase → 0 fichier(s). git diff -- workers → 0 fichier(s).
+# 0 MIGRATION À POSER au 43. Rien à jouer en SQL pour le code du 43.
+# Les allumages du 43 (vagues V1..V4) sont des UPDATE de app_config.read_from en prod, sur phrase du propriétaire (M4 ubyg 07:55Z, DECISIONS 2026-11-16T07:55:38Z) : ils sont listés à part (travail/M4/controle/VAGUES-43.md), pas ici.
