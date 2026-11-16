@@ -10,6 +10,7 @@
 // ============================================================
 
 import { DEMO } from "../../lib/storage.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // T44 B9 : interrupteur de la maske, AUS par défaut
 
 export const DIAG_KEY = "diag:errors";
 export const DIAG_MAX = 50; // borne dure du journal (ring buffer)
@@ -116,10 +117,80 @@ const MAIL_RE = /[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[a-z]{2,}/gi;
 const ZAHL_RE = /\d{4,}/g;
 const URL_PARAM_RE = /([a-z][a-z0-9+.-]*:\/\/[^\s?#]*)[?#][^\s]*/gi;
 
+// ------------------------------------------------------------
+//  P2 B9 (14.11.2026, registre TRAIN-42.txt:33 ; verdict M6.CTRL : écrivain
+//  unique M3.plan-b, SANS interrupteur, relecture DIAG) — LES DEUX CHOSES QUE
+//  LE DERNIER FILET LAISSAIT PASSER.
+//
+//  Ce fichier est écrit pour être le dernier filet : « Nettoie un texte avant
+//  qu'il quitte l'appareil ». Les trois champs envoyés au serveur (`kategorie`,
+//  `quelle`, `message`, dans `anServer`) passent tous par lui. Il laissait
+//  pourtant sortir précisément les deux choses qui ouvrent une porte.
+//
+//  ① L'ADRESSE APPELÉE, AVEC SES PARAMÈTRES. `URL_PARAM_RE` exige un schéma —
+//     le `://` est obligatoire. Or une application à page unique ne fabrique
+//     presque jamais d'URL absolue : ses appels sont `/rest/v1/…?apikey=…`,
+//     `/auth/v1/token?grant_type=…`, et c'est exactement ce que porte le
+//     message d'un `fetch` qui échoue. Tout ce qui suit le `?` partait tel quel.
+//     `REL_PARAM_RE` coupe donc aussi les chemins relatifs — query ET fragment,
+//     car une route d'app peut porter un jeton après le `#`.
+//     CE QU'IL NE FAUT PAS CASSER : une phrase ordinaire. « Wo ist die Schicht?
+//     Sie fehlt im Plan » ne doit pas perdre sa fin sous prétexte qu'elle porte
+//     un point d'interrogation. D'où la frontière exigée devant le chemin
+//     (début de texte, espace, guillemet, parenthèse ou chevron) ET le `/` qui
+//     doit la suivre immédiatement : « und/oder? » ne bouge pas, parce que son
+//     `/` est collé à une lettre. Le CHEMIN, lui, reste lisible : un rapport
+//     d'erreur sans l'adresse appelée ne sert plus à rien.
+//
+//  ② LE JETON QUI L'AUTORISE. Rien ne masquait un JWT. On pourrait croire que
+//     `ZAHL_RE` (quatre chiffres ou plus) en abîme assez pour le rendre
+//     inutile : non. Un JWT est du base64url, surtout des lettres ; les suites
+//     de quatre chiffres y sont rares. Il arrivait au serveur quasiment entier
+//     — et un jeton entier, c'est une session que quelqu'un peut reprendre.
+//     `JWT_RE` demande la FORME d'un jeton : `eyJ…` (un en-tête JSON encodé),
+//     puis au moins deux parties base64url séparées par des points. Un mot
+//     allemand qui commence par « eyJ » n'en est pas un et reste lisible : un
+//     masque trop large rendrait les rapports illisibles, et on ne s'en
+//     apercevrait qu'au moment d'en avoir besoin.
+//
+//  ORDRE DES PASSES. Les URL d'abord (elles emportent souvent le jeton avec la
+//  query), le JWT ensuite, puis les règles d'avant — inchangées. Le jeton est
+//  traité AVANT `UUID_RE` et `ZAHL_RE` pour qu'aucune des deux ne le morde en
+//  chemin et ne l'empêche d'être reconnu comme jeton.
+// ------------------------------------------------------------
+//  Réserve de la relecture DIAG (14.11, …t7ap) : la frontière ne connaissait
+//  que l'espace, le guillemet, la parenthèse et le chevron. Un chemin collé à
+//  « = », « : », « [ », « , » ou à un accent grave gardait donc sa query —
+//  « url=/rest/v1/x?apikey=… », « GET:/auth/v1/token?refresh_token=… »,
+//  « [/rest/v1/plan?select=*] ». Le deuxième cas est le plus coûteux : un
+//  refresh token n'est PAS un JWT, `JWT_RE` ne le voit pas, et il sortait
+//  entier. Les crochets sont aussi exclus des deux classes de fin, pour qu'un
+//  « ] » fermant reste à sa place au lieu de partir avec la query.
+const REL_PARAM_RE = /(^|[\s"'(<=:,[`])(\/[^\s?#"'()<>[\]]*)[?#][^\s"'()<>[\]]*/g;
+const JWT_RE = /\beyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}(?:\.[A-Za-z0-9_-]{5,})?/g;
+
+// ------------------------------------------------------------
+//  T44 (reprise du lot 42 B9, ordre M3 jfoh du 16.11) — INTERRUPTEUR.
+//  Le correctif ci-dessus change CE QUI EST ÉCRIT dans le journal et ce qui
+//  part au serveur : c'est un comportement neuf, donc il passe derrière une
+//  clé et il est livré ÉTEINT. AUS = `fehlerBereinigen` rend mot pour mot ce
+//  qu'il rendait avant B9 (URL absolues, UUID, e-mail, nombres longs), au bit
+//  près. Le lecteur de la carte ne doit jamais faire tomber le dernier filet :
+//  s'il jette, on reste AUS.
+//  Fiche : docs/schalter/diagnose-fehlerlog-maske.md
+// ------------------------------------------------------------
+export const FEHLERLOG_MASKE_SCHALTER = "diagnose:fehlerlog_maske";
+export function fehlerlogMaskeAn() { try { return schalterAn(FEHLERLOG_MASKE_SCHALTER) === true; } catch { return false; } }
+
 /** Nettoie un texte avant qu'il quitte l'appareil. Fonction pure. */
 export function fehlerBereinigen(text, max = SERVER_TEXT_MAX) {
-  return String(text || "")
-    .replace(URL_PARAM_RE, "$1")
+  let t = String(text || "").replace(URL_PARAM_RE, "$1");
+  if (fehlerlogMaskeAn()) {                 //  AUS : on saute les deux passes neuves, rien d'autre ne change
+    t = t
+      .replace(REL_PARAM_RE, "$1$2")        //  B9 ① : les chemins relatifs aussi
+      .replace(JWT_RE, "{jwt}");            //  B9 ② : le jeton ne sort pas
+  }
+  return t
     .replace(UUID_RE, "{uuid}")
     .replace(MAIL_RE, "{email}")
     .replace(ZAHL_RE, "9")
