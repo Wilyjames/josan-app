@@ -2360,7 +2360,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 *Chantiers (semis P-\*)* — **P-4101 « Hanau-Nord »** (A-Nr `A-2026-4101`, DB InfraGO, Einsatzzeitraum 01.09→13.09.2026) · **P-4102 « Offenbach Süd »** (`A-2026-4102`, 07.09→20.09.2026) · **P-4103 « Frankfurt Ost Gleis 7 »** (`A-2026-4103`, 14.09→27.09.2026) · **P-4104 « Aschaffenburg Brücke »** (`A-2026-4104`, 21.09→30.09.2026) · **P-4105 « Darmstadt Nachtsperrung »** (`A-2026-4105`, 28.09→04.10.2026, Nachtschicht).
 
-*Hommes du terrain* — **M-201 Kadir Yıldız** (langue `tr`, Sicherungsposten, Sakra de P-4101) · **M-202 Tomasz Wójcik** (`pl`, SIPO) · **M-203 Ionuț Marinescu** (`ro`, SIPO, « mit Auto ») · **M-204 Dorian Hellmann** (`de`, BÜP/Sakra, conducteur JO-SA 214) · **M-205 Ayşe Demir** (`tr`, Teilzeit) · **M-206 Marek Nowak** (`pl`, Absperrposten). Grundlohn : Kadir 14,60 €/h · Tomasz 15,20 €/h · Ionuț 14,60 €/h · Dorian 16,80 €/h (Funktionszusatz Sakra 1,50 €/h) · Ayşe 14,20 €/h · Marek 14,60 €/h.
+*Hommes du terrain* — **M-201 Kadir Yıldız** (langue `tr`, Sicherungsposten, Sakra de P-4101) · **M-202 Tomasz Wójcik** (`pl`, SIPO) · **M-203 Ionuț Marinescu** (`ro`, SIPO, « mit Auto ») · **M-204 Enno Sandmark** (`de`, BÜP/Sakra, conducteur JO-SA 214) · **M-205 Ayşe Demir** (`tr`, Teilzeit) · **M-206 Marek Nowak** (`pl`, Absperrposten). Grundlohn : Kadir 14,60 €/h · Tomasz 15,20 €/h · Ionuț 14,60 €/h · Dorian 16,80 €/h (Funktionszusatz Sakra 1,50 €/h) · Ayşe 14,20 €/h · Marek 14,60 €/h.
 
 *Le bureau* — master **Proprietaire** · chefin **Sabine Kless** · teamleiter **Jörg Petrak** · einsatzleiter **Nina Brandt** · lohn **Petra Ohm** · lnb **Ralf Kaiser** · verwaltung **Meike Sander** · kraftstoff **Ercan Öz** · fuhrpark **Bernd Lutz** · material **Silke Arndt** · statistiker **Dr. Ana Popa** · projektmanager **Lukas Frei** · unterkunft **Hanna Wolf** · fahrgemeinschaft **Tobias Renn**.
 
@@ -2577,7 +2577,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S67 — Der LN, der seine Datei mitbringt
 
-- **Profils** : mitarbeiter (Dorian Hellmann) → lnb (Ralf Kaiser) → einsatzleiter (Nina Brandt) → material (Silke Arndt, voisine)
+- **Profils** : mitarbeiter (Enno Sandmark) → lnb (Ralf Kaiser) → einsatzleiter (Nina Brandt) → material (Silke Arndt, voisine)
 - **Modules touchés** : Dateien/Postfach · LN/Nachweis · Notifications · Chat · Datencenter · Statistik · Durchfuehrung · Verlauf · PWA/hors ligne
 - **Le terrain** :
   Vendredi 25.09.2026, **P-4103 « Frankfurt Ost Gleis 7 »**, Schicht `06:00–14:00`. Dorian est Sakra. 14 h 12, sur le quai, sous la pluie, il photographie le **Stundenzettel** signé par le chef de chantier DB (4 hommes, 32,00 h au total) et le dépose depuis l'onglet **LN** de son profil mitarbeiter. Le téléphone n'a pas de réseau : la pièce entre dans la file d'attente liée à son compte (`LN_P-4103_2026-09-25.jpg`, 2,1 Mo).
@@ -2792,7 +2792,7 @@ Vingt scenarios neufs, joues APRES la cloture de la V10. Ils ne rejouent aucun d
 
 ## S73 — Nichts klingelt zweimal — Push, Serverspiegel, Snooze
 
-- **Profils** : fuhrpark (Bernd Lutz) → mitarbeiter (Dorian Hellmann) → fahrgemeinschaft (Tobias Renn) → kraftstoff (Ercan Öz)
+- **Profils** : fuhrpark (Bernd Lutz) → mitarbeiter (Enno Sandmark) → fahrgemeinschaft (Tobias Renn) → kraftstoff (Ercan Öz)
 - **Modules touchés** : Notifications · Fuhrpark · PWA/push · Fahrgemeinschaft · Kraftstoff · Wochenplan · Chat (voisin) · Verlauf · Dateien
 - **Le terrain** :
   Vendredi 18.09.2026, 07 h 00. Le TÜV de **JO-SA 214** expire le **18.11.2026**. La sentinelle du Fuhrpark pose la 1ʳᵉ Meldung (2 mois avant) : cloche `wichtig` vers `dispo:fuhrpark` et vers le conducteur Dorian.

@@ -49,12 +49,12 @@ thèmes ouverts »).
    (namen-vorschlag.json) : DOUZE sont le même homme sous une autre
    orthographe et sont désormais dans la table NAMEN de dispo-nach-baukasten.mjs
    (Christ Tekoh, Hononore Nzoupet, Nya Wilfried, Artem Zutem, Arthem Zunten,
-   Mohammed Yusuf, Mohamed Yousuf, Yasser Yaman, Kohr Kohr, Ngaspard Ngamaleu,
-   Bashar Alsaleh → Bashar, Lilzim Krasnici → Lulzim). DIX sont des gens que le
-   registre n'a pas : Blend Lushaku (9 lignes), Medard Keitchoum Nyanda (9) et
+   Mohammed Fukude, Refig Yousuf, Yasser Yaman, Kohr Kohr, Ngaspard Ngamaleu,
+   Fuzobop Nedavur → Bashar, Kogugim Zilul → Lulzim). DIX sont des gens que le
+   registre n'a pas : Blend Lushaku (9 lignes), Rolatu Risesi Fugek (9) et
    Medars Keitchoum (1, même homme), Nabil Laamimach (5), Gette Jurij (4),
-   Ngankam Hendji Valery (2), Christian Kam (2), Herrman Ngaleu (1), Rochenel
-   Nguhla Tedjou (1), Abdel Karche (1). Créer leur fiche ou non = décision.
+   Puzeni Geseko Valery (2), Christian Kam (2), Herrman Ngaleu (1), Rochenel
+   Nguhla Tedjou (1), Ketuta Tikopav (1). Créer leur fiche ou non = décision.
 2. LES RÉGLAGES DE LA PRODUCTION APRÈS LE 16.09. Lus le 24.09 par la porte SQL
    (aucun écran) : Sperrregel « auch_fehlend » = STRENG (correct), kunden 6
    entrées, 450 FLAPO présent, doppelfunktionen null (= les six paires
@@ -99,16 +99,16 @@ thèmes ouverts »).
    warnungTage [30, 7] } — 16 types actifs. 450 FLAPO ferme donc désormais sa
    fonction, et elle seule. Cliché 70-dokumenttyp-450-flapo.png.
 RESTE, et c'est une décision : huit personnes de la Dispo que le registre des 77
-n'a pas (Blend Lushaku 9 lignes, Medard Keitchoum 9+1, Nabil Laamimach 5, Gette
-Jurij 4, Ngankam Hendji Valery 2, Herrman Ngaleu 1, Rochenel Nguhla Tedjou 1).
+n'a pas (Blend Lushaku 9 lignes, Rolatu Risesi 9+1, Nabil Laamimach 5, Gette
+Jurij 4, Puzeni Geseko Valery 2, Herrman Ngaleu 1, Rochenel Nguhla Tedjou 1).
 Créer leur fiche sans téléphone, point de départ ni contrat ferait des dossiers
 à moitié : cela attend son mot.
 
 24.09.2026, 13 h 46 — LES NOMS DE LA DISPO SONT CLOS. Proprietaire : « oui ce sont
 des vrais personnes il faut les anlegen ». Les NEUF fiches manquantes sont
 créées en production, à l'écran (profil db-anlage, accord du voisin) : Blend
-Lushaku, Medard Keitchoum Nyanda, Nabil Laamimach, Gette Jurij, Ngankam Hendji
-Valery, Christian Kam, Herrman Ngaleu, Rochenel Nguhla Tedjou, Abdel Karche.
+Lushaku, Rolatu Risesi Fugek, Nabil Laamimach, Gette Jurij, Puzeni Geseko
+Valery, Christian Kam, Herrman Ngaleu, Rochenel Nguhla Tedjou, Ketuta Tikopav.
 Le registre passe de 77 à 86 personnes. « Medars Keitchoum » (la seconde
 écriture du même homme) est ajouté à la table NAMEN du convertisseur.
 PREUVE, lue par la porte SQL après coup : les 56 noms de la Dispo trouvent tous

@@ -22,7 +22,7 @@ Base : `v2-socle 0e6139275` fusionné dans `claude/lauf4-m7-invarianten-276791`.
 | 4 | A | L'heure, sa provenance et sa trace s'écrivent en trois temps sans atomicité. | `zeitbefund/repository.js:389/391/395` |
 | 5 | M | Le monde du banc au 26.11 ne porte **aucune semaine** (`plan:index: []`) : huit invariants sans sujet. | `SCHNAPPSCHUSS-BANC-2026-11-26.json` |
 | 6 | M | `state:ist` vide au banc comme en production : la chaîne heures → paie → LN n'est jamais exercée. | `App.jsx:11418` |
-| 7 | M | Quatre cloches du semis de démo adressées à `ma:dorian-hellmann`, qui n'existe pas parmi les quinze. | `notifications/repository.js:146` |
+| 7 | M | Quatre cloches du semis de démo adressées à `ma:enno-sandmark`, qui n'existe pas parmi les quinze. | `notifications/repository.js:146` |
 
 **Déjà inscrit ailleurs, et le lauf doit le MONTRER** : le verrou du mois sur la facturation ne juge que le début du Leistungszeitraum (`:122` et `:163` depuis n°465) — `BEFUNDE.jsonl` du 12.10, décision de Proprietaire : après le test. L'invariant du mois clos interroge les deux bornes et nomme le constat, pour qu'un rouge du 07.12 ne passe pas pour une régression neuve.
 

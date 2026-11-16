@@ -132,7 +132,7 @@ passer à `?dev=ma&mid=`. C'est un **konto d'acteur** (`akteur.konto` des bancs,
 
 | `mid` | ancres | ce que l'écran montre |
 |---|---|---|
-| `dorian-hellmann` | **117** | le portail du salarié |
+| `enno-sandmark` | **117** | le portail du salarié |
 | `p-vt2609-m01` | **0** | « Kein Mitarbeiter-Datensatz — Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. » |
 
 **Et l'app ne se tait pas** : elle écrit la raison en clair. C'est à son crédit,
@@ -142,7 +142,7 @@ venait de mon attente, pas de l'app. Qui lira `profil_conseille` comme un `mid`
 tombera dedans.
 
 Au passage, mon relevé de la veille étiquetait son portail `p-vt2609-m01` alors
-que l'URL jouée était `dorian-hellmann`. L'étiquette était fausse, la mesure
+que l'URL jouée était `enno-sandmark`. L'étiquette était fausse, la mesure
 non ; l'étiquette est corrigée.
 
 ## Ce qui n'a pas été mesuré

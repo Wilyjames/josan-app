@@ -50,7 +50,7 @@ des deux bouts, et les bancs de domaine exigent les cinq cibles.
 | `lib/demoData.js` | 10 | 10 | donnees de demonstration par nom |
 | `chat/repository.js` | 5 | 5 | messages temoins du chat (semis) |
 | `ln/kanalRepository.js` | 3 | 4 | messages temoins du canal Sakra |
-| `notifications/repository.js` | 33 | 19 | bloc de semis (noms temoins : « Fabian Nack », « Bf Bruchsal », chiffres en dur) |
+| `notifications/repository.js` | 33 | 19 | bloc de semis (noms temoins : « Arvid Brachfeld », « Bf Bruchsal », chiffres en dur) |
 | `notifications/ereignisse.js` (partie) | ~3 | 2 | sondes `P-TEST17` de la campagne |
 | `koordination/repository.js` | 29 | 25 | todos du radar SEMES (« 3 Baustellen », chiffres en dur = demonstration) |
 | `bestaetigung/repository.js` | 3 | 3 | reponses temoins (« Bin krank — AU kommt ») |

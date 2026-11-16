@@ -1,6 +1,6 @@
 # FIX-TEAM · Team Mitarbeiter sur données réelles (nuit du 08 au 09.11.2026)
 
-Référence : `maquettes/kommunikation/p/team-app.html#ma` (coord/uebergabe). Monde réel local : `?dev=ma&mid=dorian-hellmann` (KV, comme la prod : `read_from.chat = kv`).
+Référence : `maquettes/kommunikation/p/team-app.html#ma` (coord/uebergabe). Monde réel local : `?dev=ma&mid=enno-sandmark` (KV, comme la prod : `read_from.chat = kv`).
 Captures : à gauche la maquette, à droite l'app (`*-maquette-app.png`) ; `app-*` = l'app seule.
 
 | Commit | Correction | Banc (mutant rouge) |

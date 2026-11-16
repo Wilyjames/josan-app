@@ -12,7 +12,7 @@ La Deutsche Bahn AG (Entscheiderkreis Vergabesperre, Zeichen FEG1/HLS/FWD, courr
 13.08.2026) examine une **Vergabesperre** contre Josan GmbH (§ 124 Abs. 1 Nr. 3 GWB).
 8 faits reprochés : BÜP-Ausweise absents/expirés (Kaiserslautern 03.06, Güdingen 03.07),
 fausse Sicherungsmeldung (Kandel 03.07, Bundespolizei saisie), attestations FIT falsifiées
-(Mannheim 07.07 + cas Reza Ansari/VDEF — bescheinigung retenue pour facture impayée),
+(Mannheim 07.07 + cas Tuzuro Dunetu/VDEF — bescheinigung retenue pour facture impayée),
 Fehlauswertung du Zugnachweis (Insheim 12.07), pas de GSM-R (Strecke 4000 09.07),
 retards à une Einweisung, Schichten 12 h (RE2634/RE2647/RE2449, ArbZG).
 **Stellungnahme attendue le 28.08.2026** (7 questions + Selbstreinigung § 125).
@@ -131,14 +131,14 @@ Base de travail imposée : **le .docx de Downloads** (`C:\Users\wilfr\Downloads\
 Unternehmensdarstellung-Massnahmenprogramm.docx`), PAS le script build (ses retouches
 manuelles doivent survivre → éditer le docx via unzip/document.xml, skill docx).
 Contexte révélé : il existe 8 lettres/Einzelstellungnahmen P1 à P8 par Sachverhalt (P2 =
-Azem Alija, Kandel, « seit mehreren Jahren erfahrenster Mitarbeiter » ; P3/P8 = Deumeni,
+Litun Niris, Kandel, « seit mehreren Jahren erfahrenster Mitarbeiter » ; P3/P8 = Deumeni,
 cf. docx dans le repo), un xlsx « Anlage 8 » Qualifikationsregister FIT/ELBA, une
 Baustellen-Checkliste JOS-CL-BAU-01, des Gesprächsprotokolle d'audit, et un Begleitschreiben/
 Mantel à rédiger (2-3 pages).
 A. BLOQUANTS : 1) p.59 supprimer la ligne interne « Terminangaben … zu bestätigen » ;
 2) § 125 : ajouter la **Bereitschaft zum Schadensausgleich** (une phrase, section 10 ou
-Begleitschreiben) — plus gros trou juridique ; 3) Abb. 3, 54, 60 (vrais noms dont Azem
-Alija et Annie Begue, « FÜHRERSCHEIN FEHLT ») et Abb. 87 (vraies adresses e-mail) :
+Begleitschreiben) — plus gros trou juridique ; 3) Abb. 3, 54, 60 (vrais noms dont Litun
+Niris et Sezopen Bugede, « FÜHRERSCHEIN FEHLT ») et Abb. 87 (vraies adresses e-mail) :
 refaire avec Testmitarbeiter ou flouter — contredit « nur Testdaten », DSGVO ;
 4) p.60 « ohne Beanstandung » → « weit überwiegend ohne Beanstandung » (le point 5 EST une
 Beanstandung d'une Sicherungsaufsicht), idem « beanstandungsfrei weiter » ; 5) chiffres :

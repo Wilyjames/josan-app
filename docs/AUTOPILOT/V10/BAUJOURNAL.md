@@ -2785,8 +2785,8 @@ au dossier) tient sur trois portes du Fuhrpark : Zuordnung SOFORT
 (`repository.js#zuordnen`), Zuordnung par période
 (`zuordnungPeriodeSpeichern`) et le protocole de prise en main
 (`protokollAnlegen`, art `uebernahme`, y compris le QR self-service).
-Jouée à l'écran en production sur la première (sélection de « Dorian
-Hellmann », sans permis, comme conducteur immédiat du véhicule libre
+Jouée à l'écran en production sur la première (sélection de « Enno
+Sandmark », sans permis, comme conducteur immédiat du véhicule libre
 DA-AB 1350) : refus exact, toast nommant l'homme, la lacune et
 l'endroit où la combler, aucune écriture laissée. Les deux autres
 portes n'ont pas été rejouées séparément — mais leur code appelle la
@@ -2816,10 +2816,10 @@ LA DEUXIÈME PORTE DU WORTLAUT 170, REJOUÉE À L'ÉCRAN, PAS SEULEMENT LUE
 AU CODE. Suite directe du tick précédent (ci-dessus) : la porte
 « Neue Periode (von–bis) » (`periodeSpeichern`, `FuhrparkBereich.jsx`
 l.438) a été jouée en production, séparément de la porte SOFORT.
-Geste : sur `DA-AB 1350`, ouvrir « Neue Periode », choisir « Dorian
-Hellmann » dans « Fahrer für Periode » (rendu par l'option
-`⛔ Dorian Hellmann — Kein Führerschein erfasst`), cliquer « ✓ Periode
-speichern ». Résultat lu à l'écran : toast `Dorian Hellmann · Kein
+Geste : sur `DA-AB 1350`, ouvrir « Neue Periode », choisir « Enno
+Sandmark » dans « Fahrer für Periode » (rendu par l'option
+`⛔ Enno Sandmark — Kein Führerschein erfasst`), cliquer « ✓ Periode
+speichern ». Résultat lu à l'écran : toast `Enno Sandmark · Kein
 Führerschein erfasst — Lücke in der Akte — im Fuhrpark unter
 „Führerscheine“ eintragen, dann erneut zuordnen.` — le même gabarit de
 refus que la porte SOFORT (l'homme, le manque, l'endroit où compléter),
@@ -2829,7 +2829,7 @@ apparue) — cohérent avec la lecture de code : `fsRefus(pMa)` rend
 AVANT `zuordnungPeriodeFehler` et avant tout appel à `zuordnenPeriode`.
 Preuve écrite (script `scripts/v10/oeil/r12-periode-fuehrerschein-probe.mjs`,
 sortie `docs/AUTOPILOT/V10/R12-PERIODE-FUEHRERSCHEIN-PROBE.json`,
-capture `l216-A-periode-refus-dorian-hellmann.jpeg` à la racine — non
+capture `l216-A-periode-refus-enno-sandmark.jpeg` à la racine — non
 committée, comme toutes les captures de la racine).
 
 CE QUI RESTE, NOMMÉMENT : la TROISIÈME porte, le protocole de prise en
@@ -3249,7 +3249,7 @@ qu'un tick antérieur avait DÉJÀ armé un témoin réel et attendait
 seulement que le calendrier de production le fasse mûrir. Trois lignes
 (l.180, l.221, la branche `alter` de l.21) portaient toutes la même
 échéance — **27.08.2026 12:44** — sur le même témoin natif
-(`P-TEST40-Kegel · T12-C`, 3 pièces chez Alex Nguefack, dehors depuis
+(`P-TEST40-Kegel · T12-C`, 3 pièces chez Pezun Kufof, dehors depuis
 le 20.08). Ce tick tombait le 28.08 : l'échéance était déjà passée.
 **Chercher ces dates avant de chercher du travail neuf coûte une
 lecture de fichier et rapporte une preuve d'écran gratuite** — aucun
@@ -3270,7 +3270,7 @@ lui qui porte « QR-Verfolgung », pas « Bestand & Radar »).
 RÉSULTAT : `RÜCKGABE-RADAR (1)` motif « letzter Stand älter als 7 Tage »,
 `VORSCHLÄGE DES RADARS (1)` détail EXACT « seit über 7 Tagen draußen
 (Einsatz läuft noch) », jamais « beendet » ; contre-épreuve homme
-(Wortlaut 163) tenue — la Mitarbeiter-Ansicht d'Alex Nguefack, cloche
+(Wortlaut 163) tenue — la Mitarbeiter-Ansicht d'Pezun Kufof, cloche
 ouverte, ne porte aucune mention neuve. Les DEUX branches du Vorschlag
 (`einsatz` prouvée le 22.08, `alter` prouvée ce jour) sont maintenant
 vertes à l'écran sur données réelles. Konstat `K-0070`, RETEST-QUEUE.md
@@ -3386,7 +3386,7 @@ note l'écart pour le prochain jugement du Wortlaut, sans y toucher
 R11 (Matériel et Lager), tick MESURE du 28.08 (quatrième main du
 dossier, suite à `5175f360`) : TEST 61 (Umbuchung A → B, entrée 124)
 joué à l'écran sur témoin natif — `P-TEST40-Kegel`, `T12-C` (3 chez
-Alex Nguefack) transféré vers `P-R11-BAU`. Les deux clauses de
+Pezun Kufof) transféré vers `P-R11-BAU`. Les deux clauses de
 l'entrée 124 sont vertes : sans destinataire ni chantier cible, la
 porte refuse (« Beide Baustellen angeben », formulaire resté ouvert,
 rien écrit) ; remplie et envoyée, la position source reste suivie
@@ -5196,8 +5196,8 @@ Le defaut n°393 est mort a l'ecran de production ce matin : le chip
 « ⚠ >10h » parait desormais sur la ligne au moment meme de la saisie, et
 la pastille « ⚠ » sur la carte du mosaique pendant la violation. Les deux
 se taisaient la veille. La cause tenait en une clef : le plan ecrivait
-`alain pierre nguemnang|5`, trois lecteurs sur quatre demandaient
-`Alain Pierre Nguemnang|5`.
+`mikep kabuza vegula|5`, trois lecteurs sur quatre demandaient
+`Mikep Kabuza Vegula|5`.
 
 CE QUI VAUT D'ETRE RETENU N'EST PAS LA CORRECTION, C'EST POURQUOI ELLE A
 MIS SI LONGTEMPS A VENIR. Quatre bancs couvraient ces lecteurs, et les

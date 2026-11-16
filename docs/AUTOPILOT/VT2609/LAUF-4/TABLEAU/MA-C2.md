@@ -18,7 +18,7 @@ Module : src/modules/ma-einreichen/. Référence : palette (maquettes/palette, c
 - Outils : scripts/maquette/klassen-mx-c2.cjs + ecrans/ma-c2-mx.json (classes c2- → mx-) ; conversion brute db39c76af7 (team.html#ma, script retiré).
 - Hôte : ma-c2-host.css = mise en page seule ; cadre fixe en style local (pas de portail : liste n°301 close) ; un onClick par bouton (audit-gesten).
 - Bancs : src/modules/ma-einreichen/__tests__/ma-c2-einreichen.test.jsx (7 cas). Rouges hérités de claude/ma-design (audit-gesten, audit-schirm, charte4b, klassen-existieren, schrift-einheitlich, r355, r3638) : pas de C2.
-- Capture locale : `npx vite --port 5173`, `?dev=ma&mid=dorian-hellmann`, onglet Team, `[data-anker="ma-einreichen"]`.
+- Capture locale : `npx vite --port 5173`, `?dev=ma&mid=enno-sandmark`, onglet Team, `[data-anker="ma-einreichen"]`.
 
 Dernier état : 2026-11-08 05:5xZ — tête 08e2d7ccaf (+ ce commit). En attente : jetons alfi.
 

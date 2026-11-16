@@ -31,7 +31,7 @@ s'affiche côté Mitarbeiter.
 `antragStellen`, `antragBearbeiten`, `antragLoeschen`,
 `checkinBuchen`. **`liste` n'existe pas.**
 
-**Reproduction** — profil Mitarbeiter (Dorian Hellmann) → Anträge → Vorschuss →
+**Reproduction** — profil Mitarbeiter (Enno Sandmark) → Anträge → Vorschuss →
 250 € → « Antrag senden » (l'écran confirme `BEANTRAGT`) → basculer sur le profil
 Lohnbuchhaltung → Lohn (automatisch) → Abzüge.
 
@@ -240,9 +240,9 @@ sans trace, sans que personne s'en aperçoive.
    le motif n'est pas exigé, mais le destinataire l'est toujours.
 
 **Vérifié au navigateur** (Bf Bruchsal, ATWS-Signalgeber) : 2 planifiés / 62
-autres dans deux `optgroup` ; sans destinataire → bouton bloqué ; Fabian Nack
+autres dans deux `optgroup` ; sans destinataire → bouton bloqué ; Arvid Brachfeld
 (non planifié) → champ motif affiché, bouton bloqué ; motif saisi → bouton
-libéré ; Dorian Hellmann (planifié) → champ motif retiré, bouton libéré.
+libéré ; Enno Sandmark (planifié) → champ motif retiré, bouton libéré.
 
 **Test** — `interaktion.material-empfaenger.test.js` (9 tests), dont la
 non-régression du transfert.
