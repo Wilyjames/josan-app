@@ -1,0 +1,5036 @@
+{
+ "saetze": [
+  {
+   "name": "noms",
+   "cle": "perf:ma_heute_wartet",
+   "basis": {},
+   "laeufe": [
+    {
+     "tag": "ein-n1-wochenplan-375-hell",
+     "nr": "n1-wochenplan",
+     "drole": "einsatzleiter",
+     "schritte": [
+      "tab:Wochenplan ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 87,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [
+       "dist-korr-auf",
+       "wm-dichte-detail"
+      ],
+      "breite": 375
+     },
+     "texte": "Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Notation & Stellungnahme Cockpit Baustelle Woche kopieren → +7 Tage Drucken Plan als PDF Excel (Baukasten) ✓ 1/5 Leute bestätigt · 23:00 h Datum wählen + Woche PLAN SENDEN 4 › PLANUNGSQUALITÄT 10 › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR 0 / 8 › UNTERKUNFT-FÄLLE 0 › PLAN / IST 1 / 11 › ZWILLING › FRAGE AN JOSAN › Filter 0 KW 47 Montag 16.11 – Sonntag 22.11.2026 Übersicht Normal Detail Tag Woche ⛔ 8 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo 16 1 Di 17 1 Mi 18 1 Do 19 1 Fr 20 1 Sa 21 1 So 22 2 Karlsruhe Gbf InfraGo · A-2270 MO–SO · 5 TAGE 5 unvollständig ＋ Schicht ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h ↑ ↓ Soll ⟳ Zwilling 🗑 Zeile 🗑 Baustelle 07:00-15:00 3 fehlt ⧉ ⟳ × SI Dorian Hellmann 🚗 SA Fabian Nack LN RE LO 1/2 BÜ Wiesloch Fwd · A-2280 FR–SA · DURCHGEHEND 2 unvollständig ＋ Schicht ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h ↑ ↓ Soll ⟳ Zwilling 🗑 Zeile 🗑 Baustelle ＋ Demo · Kusel Bf (fertig) InfraGo · A-9001 1 unvollständig ＋ Schicht ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h ↑ ↓ Soll ⟳ Zwilling 🗑 Zeile 🗑 Baustelle ＋ ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Schicht unvollständig Karlsruhe Gbf +6 ›",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 71
+     },
+     "lesungen": {
+      "appStateAller": 47,
+      "appStateClefs": 56,
+      "appStateOktett": 8540511,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 5,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 11,
+      "schwersterAller": 8325782
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 414,
+      "nCoupes": 0,
+      "nDehors": 23,
+      "contenuHauteur": 2642,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "wm-zl-plus",
+        "n": 18,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 160.5
+       },
+       {
+        "cls": "wm-kurz",
+        "n": 12,
+        "hauteurs": [
+         15,
+         17
+        ],
+        "largeurMax": 39
+       },
+       {
+        "cls": "dispo-falte-titel",
+        "n": 10,
+        "hauteurs": [
+         15
+        ],
+        "largeurMax": 295
+       },
+       {
+        "cls": "dispo-falte-pfeil",
+        "n": 10,
+        "hauteurs": [
+         14
+        ],
+        "largeurMax": 14
+       },
+       {
+        "cls": "dispo-falte",
+        "n": 9,
+        "hauteurs": [
+         44,
+         45
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "dispo-falte-kopf",
+        "n": 9,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "dispo-falte-koerper",
+        "n": 9,
+        "hauteurs": [
+         50.8,
+         102.8,
+         106.8,
+         162.8,
+         184,
+         194.5,
+         262.2
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "fns",
+        "n": 9,
+        "hauteurs": [
+         18.8,
+         75.4
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "geld-banner",
+        "n": 8,
+        "hauteurs": [
+         22.8,
+         74.8,
+         78.8,
+         156,
+         234.2
+        ],
+        "largeurMax": 323
+       },
+       {
+        "cls": "linkbtn",
+        "n": 8,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 323
+       },
+       {
+        "cls": "zentrale-glied",
+        "n": 7,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 179.9
+       },
+       {
+        "cls": "zentrale-glied-text",
+        "n": 7,
+        "hauteurs": [
+         16.9
+        ],
+        "largeurMax": 159.9
+       },
+       {
+        "cls": "zentrale-glied-t",
+        "n": 7,
+        "hauteurs": [
+         16.9
+        ],
+        "largeurMax": 159.9
+       },
+       {
+        "cls": "wm-tag-knopf",
+        "n": 7,
+        "hauteurs": [
+         55
+        ],
+        "largeurMax": 49
+       },
+       {
+        "cls": "wm-tag-zahl",
+        "n": 7,
+        "hauteurs": [
+         15
+        ],
+        "largeurMax": 19
+       },
+       {
+        "cls": "wm-tag-rot",
+        "n": 7,
+        "hauteurs": [
+         8
+        ],
+        "largeurMax": 8
+       },
+       {
+        "cls": "wchip",
+        "n": 6,
+        "hauteurs": [
+         22.8
+        ],
+        "largeurMax": 131.2
+       },
+       {
+        "cls": "btn-ghost",
+        "n": 5,
+        "hauteurs": [
+         44,
+         46.5,
+         48
+        ],
+        "largeurMax": 173.5
+       },
+       {
+        "cls": "dispo-falte-zahl",
+        "n": 5,
+        "hauteurs": [
+         16
+        ],
+        "largeurMax": 35
+       },
+       {
+        "cls": "pa2-chip",
+        "n": 5,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 82
+       },
+       {
+        "cls": "wm-band-tag",
+        "n": 5,
+        "hauteurs": [
+         15
+        ],
+        "largeurMax": 155.7
+       },
+       {
+        "cls": "wm-linie",
+        "n": 4,
+        "hauteurs": [
+         131,
+         356,
+         364,
+         460
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "wm-band",
+        "n": 4,
+        "hauteurs": [
+         61,
+         288,
+         296
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "wm-zl",
+        "n": 4,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 281
+       },
+       {
+        "cls": "wm-zl-name",
+        "n": 4,
+        "hauteurs": [
+         18.8
+        ],
+        "largeurMax": 172
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n1-wochenplan-375-dunkel",
+     "nr": "n1-wochenplan",
+     "drole": "einsatzleiter",
+     "schritte": [
+      "tab:Wochenplan ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 87,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [
+       "dist-korr-auf",
+       "wm-dichte-detail"
+      ],
+      "breite": 375
+     },
+     "texte": "Disposition Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Notation & Stellungnahme Cockpit Baustelle Woche kopieren → +7 Tage Drucken Plan als PDF Excel (Baukasten) ✓ 1/5 Leute bestätigt · 23:00 h Datum wählen + Woche PLAN SENDEN 4 › PLANUNGSQUALITÄT 10 › ENTFERNUNGS-MATRIX › PLANUNGSASSISTENT › REIHENFOLGE DER VORSCHLÄGE › OPTIMIERBAR 0 / 8 › UNTERKUNFT-FÄLLE 0 › PLAN / IST 1 / 11 › ZWILLING › FRAGE AN JOSAN › Filter 0 KW 47 Montag 16.11 – Sonntag 22.11.2026 Übersicht Normal Detail Tag Woche ⛔ 8 Schichten unvollständig Nächste ↓ Baustellen ▾ ↑ Anfang ↓ Ende Mo 16 1 Di 17 1 Mi 18 1 Do 19 1 Fr 20 1 Sa 21 1 So 22 2 Karlsruhe Gbf InfraGo · A-2270 MO–SO · 5 TAGE 5 unvollständig ＋ Schicht ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h ↑ ↓ Soll ⟳ Zwilling 🗑 Zeile 🗑 Baustelle 07:00-15:00 3 fehlt ⧉ ⟳ × SI Dorian Hellmann 🚗 SA Fabian Nack LN RE LO 1/2 BÜ Wiesloch Fwd · A-2280 FR–SA · DURCHGEHEND 2 unvollständig ＋ Schicht ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h ↑ ↓ Soll ⟳ Zwilling 🗑 Zeile 🗑 Baustelle ＋ Demo · Kusel Bf (fertig) InfraGo · A-9001 1 unvollständig ＋ Schicht ＋ Früh ＋ Spät ＋ Nacht ◷ 24 h ↑ ↓ Soll ⟳ Zwilling 🗑 Zeile 🗑 Baustelle ＋ ＋ Neue Baustelle am gewählten Tag ＋ BAUSTELLE Schicht unvollständig Karlsruhe Gbf +6 ›",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 36
+     },
+     "lesungen": {
+      "appStateAller": 24,
+      "appStateClefs": 54,
+      "appStateOktett": 219004,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 5,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 11,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 414,
+      "nCoupes": 0,
+      "nDehors": 23,
+      "contenuHauteur": 2642,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "wm-zl-plus",
+        "n": 18,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 160.5
+       },
+       {
+        "cls": "wm-kurz",
+        "n": 12,
+        "hauteurs": [
+         15,
+         17
+        ],
+        "largeurMax": 39
+       },
+       {
+        "cls": "dispo-falte-titel",
+        "n": 10,
+        "hauteurs": [
+         15
+        ],
+        "largeurMax": 295
+       },
+       {
+        "cls": "dispo-falte-pfeil",
+        "n": 10,
+        "hauteurs": [
+         14
+        ],
+        "largeurMax": 14
+       },
+       {
+        "cls": "dispo-falte",
+        "n": 9,
+        "hauteurs": [
+         44,
+         45
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "dispo-falte-kopf",
+        "n": 9,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "dispo-falte-koerper",
+        "n": 9,
+        "hauteurs": [
+         50.8,
+         102.8,
+         106.8,
+         162.8,
+         184,
+         194.5,
+         262.2
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "fns",
+        "n": 9,
+        "hauteurs": [
+         18.8,
+         75.4
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "geld-banner",
+        "n": 8,
+        "hauteurs": [
+         22.8,
+         74.8,
+         78.8,
+         156,
+         234.2
+        ],
+        "largeurMax": 323
+       },
+       {
+        "cls": "linkbtn",
+        "n": 8,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 323
+       },
+       {
+        "cls": "zentrale-glied",
+        "n": 7,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 179.9
+       },
+       {
+        "cls": "zentrale-glied-text",
+        "n": 7,
+        "hauteurs": [
+         16.9
+        ],
+        "largeurMax": 159.9
+       },
+       {
+        "cls": "zentrale-glied-t",
+        "n": 7,
+        "hauteurs": [
+         16.9
+        ],
+        "largeurMax": 159.9
+       },
+       {
+        "cls": "wm-tag-knopf",
+        "n": 7,
+        "hauteurs": [
+         55
+        ],
+        "largeurMax": 49
+       },
+       {
+        "cls": "wm-tag-zahl",
+        "n": 7,
+        "hauteurs": [
+         15
+        ],
+        "largeurMax": 19
+       },
+       {
+        "cls": "wm-tag-rot",
+        "n": 7,
+        "hauteurs": [
+         8
+        ],
+        "largeurMax": 8
+       },
+       {
+        "cls": "wchip",
+        "n": 6,
+        "hauteurs": [
+         22.8
+        ],
+        "largeurMax": 131.2
+       },
+       {
+        "cls": "btn-ghost",
+        "n": 5,
+        "hauteurs": [
+         44,
+         46.5,
+         48
+        ],
+        "largeurMax": 173.5
+       },
+       {
+        "cls": "dispo-falte-zahl",
+        "n": 5,
+        "hauteurs": [
+         16
+        ],
+        "largeurMax": 35
+       },
+       {
+        "cls": "pa2-chip",
+        "n": 5,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 82
+       },
+       {
+        "cls": "wm-band-tag",
+        "n": 5,
+        "hauteurs": [
+         15
+        ],
+        "largeurMax": 155.7
+       },
+       {
+        "cls": "wm-linie",
+        "n": 4,
+        "hauteurs": [
+         131,
+         356,
+         364,
+         460
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "wm-band",
+        "n": 4,
+        "hauteurs": [
+         61,
+         288,
+         296
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "wm-zl",
+        "n": 4,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 281
+       },
+       {
+        "cls": "wm-zl-name",
+        "n": 4,
+        "hauteurs": [
+         18.8
+        ],
+        "largeurMax": 172
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n1-wochenplan-1280-hell",
+     "nr": "n1-wochenplan",
+     "drole": "einsatzleiter",
+     "schritte": [
+      "tab:Wochenplan ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 121,
+      "kahl": [],
+      "kleber": [
+       "b.bst-nm-gruen ⊂ div[wochenplan.karte].wm-card.st-g | marge gauche 31 px, marge droite -3.2 px, texte 95×15 px, carte 124.8×178 px",
+       "b.bst-nm-gruen ⊂ div[wochenplan.karte].wm-card.st-g | marge gauche 31 px, marge droite -3.1 px, texte 95×15 px, carte 124.9×178 px",
+       "b ⊂ div[wochenplan.karte].wm-card.st-x | marge gauche 31 px, marge droite -3.1 px, texte 95×15 px, carte 124.9×178 px",
+       "b.bst-nm-orange ⊂ div[wochenplan.karte].wm-card.st-a | marge gauche 33.6 px, marge droite -9.8 px, texte 99×15 px, carte 124.9×178 px",
+       "b.bst-nm-gruen ⊂ div[wochenplan.karte].wm-card.st-b | marge gauche 31 px, marge droite -3.2 px, texte 95×15 px, carte 124.8×178 px"
+      ],
+      "ohne": [
+       "dist-korr-auf",
+       "wm-dichte-detail"
+      ],
+      "breite": 1000
+     },
+     "texte": "Disposition Wochenplan Die Woche planen: Baustellen, Teams, Schichten. Wochen-Übersicht Mehrere Wochen auf einen Blick. Wochenbilanz Was die Woche ergeben hat. Baustellen-Postfach Alles, was je Baustelle eingeht. Datencenter Alle Dateien und Nachweise der Baustellen. Notation & Stellungnahme Notationen und Stellungnahmen. Cockpit Der Tag auf einen Blick: Einsätze, Warnungen, Bestätigungen. Baustelle Woche kopieren → +7 Tage Drucken Plan als PDF Excel (Baukasten) ✓ 1/5 Leute bestätigt · 23:00 h Datum wählen + Woche Frage an Josan 🎤 Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App. PLANUNGSQUALITÄT 1 × Ersthelfer 1 × Am selben Tag mehrfach eingeplant 8 × Entfernung nicht berechnet ENTFERNUNGS-MATRIX 0 / 18 ≈ 0:20 Matrix füllen ▸ ✎ Entfernung korrigieren Planungsassistent Woche vorschlagen Entwurf zeigen Zu tun 0 Vorschlag Vergleich Einstellungen Für diese Woche ist nichts offen. Frei geworden durch eine stornierte Schicht Dorian Hellmann · Karlsruhe Gbf · Mi., 18.11. An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu. REIHENFOLGE DER VORSCHLÄGE Noch nichts gewählt: es gilt die übliche Abwägung Ausgewogen ▾ Feinjustierung Die übliche Abwägung des Hauses: Bereitschaft, Bewertung, Stundensatz und schon geleistete Zeit zählen nebeneinander. Nichts wird besonders betont. OPTIMIERBAR 0 / 8 Warum? 8× Fahrzeuganteil 8× Unterkunft 8× Kraftstoff UNTERKUNFT-FÄLLE 0 5× nicht beurteilbar PLAN / I",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 22,
+      "appStateClefs": 54,
+      "appStateOktett": 219000,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 5,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 11,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "zentrale-glied-u",
+        "n": 7,
+        "manquePx": [
+         136,
+         144,
+         154,
+         158,
+         206,
+         233,
+         293
+        ]
+       },
+       {
+        "cls": "wm-card.st-g",
+        "n": 3,
+        "manquePx": [
+         3,
+         3,
+         3
+        ]
+       },
+       {
+        "cls": "bst-nm-gruen",
+        "n": 3,
+        "manquePx": [
+         28,
+         28,
+         28
+        ]
+       },
+       {
+        "cls": "wm-card.st-r",
+        "n": 2,
+        "manquePx": [
+         3,
+         3
+        ]
+       },
+       {
+        "cls": "bst-nm-orange",
+        "n": 2,
+        "manquePx": [
+         2,
+         35
+        ]
+       },
+       {
+        "cls": "wm-card.st-x",
+        "n": 1,
+        "manquePx": [
+         3
+        ]
+       },
+       {
+        "cls": "",
+        "n": 1,
+        "manquePx": [
+         13
+        ]
+       },
+       {
+        "cls": "wm-card.st-a",
+        "n": 1,
+        "manquePx": [
+         3
+        ]
+       },
+       {
+        "cls": "wm-card.st-b",
+        "n": 1,
+        "manquePx": [
+         3
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 618,
+      "nCoupes": 21,
+      "nDehors": 0,
+      "contenuHauteur": 3046,
+      "contenuLargeur": 1000,
+      "classesFrequentes": [
+       {
+        "cls": "wm-zelle",
+        "n": 28,
+        "hauteurs": [
+         178,
+         188
+        ],
+        "largeurMax": 124.9
+       },
+       {
+        "cls": "wm-tick",
+        "n": 24,
+        "hauteurs": [
+         11
+        ],
+        "largeurMax": 16.9
+       },
+       {
+        "cls": "wm-fach",
+        "n": 21,
+        "hauteurs": [
+         178
+        ],
+        "largeurMax": 124.9
+       },
+       {
+        "cls": "wm-zl-plus",
+        "n": 18,
+        "hauteurs": [
+         32
+        ],
+        "largeurMax": 82
+       },
+       {
+        "cls": "wm-dup",
+        "n": 16,
+        "hauteurs": [
+         24
+        ],
+        "largeurMax": 24
+       },
+       {
+        "cls": "wm-tag-plus",
+        "n": 13,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 44
+       },
+       {
+        "cls": "wm-crow",
+        "n": 11,
+        "hauteurs": [
+         18
+        ],
+        "largeurMax": 109.9
+       },
+       {
+        "cls": "wm-fn",
+        "n": 11,
+        "hauteurs": [
+         13.5
+        ],
+        "largeurMax": 20.6
+       },
+       {
+        "cls": "fns",
+        "n": 9,
+        "hauteurs": [
+         17.4
+        ],
+        "largeurMax": 918
+       },
+       {
+        "cls": "geld-banner",
+        "n": 8,
+        "hauteurs": [
+         40.8,
+         51,
+         62,
+         169.8
+        ],
+        "largeurMax": 948
+       },
+       {
+        "cls": "linkbtn",
+        "n": 8,
+        "hauteurs": [
+         33,
+         44
+        ],
+        "largeurMax": 243
+       },
+       {
+        "cls": "wm-card",
+        "n": 8,
+        "hauteurs": [
+         178
+        ],
+        "largeurMax": 124.9
+       },
+       {
+        "cls": "wm-k1",
+        "n": 8,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 122.9
+       },
+       {
+        "cls": "wm-zeit",
+        "n": 8,
+        "hauteurs": [
+         15
+        ],
+        "largeurMax": 75.4
+       },
+       {
+        "cls": "wm-marke",
+        "n": 8,
+        "hauteurs": [
+         18
+        ],
+        "largeurMax": 36
+       },
+       {
+        "cls": "wm-del",
+        "n": 8,
+        "hauteurs": [
+         24
+        ],
+        "largeurMax": 24
+       },
+       {
+        "cls": "wm-crew",
+        "n": 8,
+        "hauteurs": [
+         67,
+         70,
+         82
+        ],
+        "largeurMax": 125.9
+       },
+       {
+        "cls": "wm-foot",
+        "n": 8,
+        "hauteurs": [
+         22,
+         25
+        ],
+        "largeurMax": 122.9
+       },
+       {
+        "cls": "wm-ticks",
+        "n": 8,
+        "hauteurs": [
+         11
+        ],
+        "largeurMax": 57.7
+       },
+       {
+        "cls": "wm-conf",
+        "n": 8,
+        "hauteurs": [
+         12
+        ],
+        "largeurMax": 27.8
+       },
+       {
+        "cls": "zentrale-glied",
+        "n": 7,
+        "hauteurs": [
+         34
+        ],
+        "largeurMax": 172
+       },
+       {
+        "cls": "zentrale-glied-text",
+        "n": 7,
+        "hauteurs": [
+         16.3
+        ],
+        "largeurMax": 152
+       },
+       {
+        "cls": "zentrale-glied-t",
+        "n": 7,
+        "hauteurs": [
+         16.3
+        ],
+        "largeurMax": 152
+       },
+       {
+        "cls": "zentrale-glied-u",
+        "n": 7,
+        "hauteurs": [
+         1
+        ],
+        "largeurMax": 1
+       },
+       {
+        "cls": "wm-dh",
+        "n": 7,
+        "hauteurs": [
+         38
+        ],
+        "largeurMax": 128.6
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n1-wochenplan-1280-dunkel",
+     "nr": "n1-wochenplan",
+     "drole": "einsatzleiter",
+     "schritte": [
+      "tab:Wochenplan ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 121,
+      "kahl": [],
+      "kleber": [
+       "b.bst-nm-gruen ⊂ div[wochenplan.karte].wm-card.st-g | marge gauche 31 px, marge droite -3.2 px, texte 95×15 px, carte 124.8×178 px",
+       "b.bst-nm-gruen ⊂ div[wochenplan.karte].wm-card.st-g | marge gauche 31 px, marge droite -3.1 px, texte 95×15 px, carte 124.9×178 px",
+       "b ⊂ div[wochenplan.karte].wm-card.st-x | marge gauche 31 px, marge droite -3.1 px, texte 95×15 px, carte 124.9×178 px",
+       "b.bst-nm-orange ⊂ div[wochenplan.karte].wm-card.st-a | marge gauche 33.6 px, marge droite -9.8 px, texte 99×15 px, carte 124.9×178 px",
+       "b.bst-nm-gruen ⊂ div[wochenplan.karte].wm-card.st-b | marge gauche 31 px, marge droite -3.2 px, texte 95×15 px, carte 124.8×178 px"
+      ],
+      "ohne": [
+       "dist-korr-auf",
+       "wm-dichte-detail"
+      ],
+      "breite": 1000
+     },
+     "texte": "Disposition Wochenplan Die Woche planen: Baustellen, Teams, Schichten. Wochen-Übersicht Mehrere Wochen auf einen Blick. Wochenbilanz Was die Woche ergeben hat. Baustellen-Postfach Alles, was je Baustelle eingeht. Datencenter Alle Dateien und Nachweise der Baustellen. Notation & Stellungnahme Notationen und Stellungnahmen. Cockpit Der Tag auf einen Blick: Einsätze, Warnungen, Bestätigungen. Baustelle Woche kopieren → +7 Tage Drucken Plan als PDF Excel (Baukasten) ✓ 1/5 Leute bestätigt · 23:00 h Datum wählen + Woche Frage an Josan 🎤 Fragen Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App. PLANUNGSQUALITÄT 1 × Ersthelfer 1 × Am selben Tag mehrfach eingeplant 8 × Entfernung nicht berechnet ENTFERNUNGS-MATRIX 0 / 18 ≈ 0:20 Matrix füllen ▸ ✎ Entfernung korrigieren Planungsassistent Woche vorschlagen Entwurf zeigen Zu tun 0 Vorschlag Vergleich Einstellungen Für diese Woche ist nichts offen. Frei geworden durch eine stornierte Schicht Dorian Hellmann · Karlsruhe Gbf · Mi., 18.11. An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu. REIHENFOLGE DER VORSCHLÄGE Noch nichts gewählt: es gilt die übliche Abwägung Ausgewogen ▾ Feinjustierung Die übliche Abwägung des Hauses: Bereitschaft, Bewertung, Stundensatz und schon geleistete Zeit zählen nebeneinander. Nichts wird besonders betont. OPTIMIERBAR 0 / 8 Warum? 8× Fahrzeuganteil 8× Unterkunft 8× Kraftstoff UNTERKUNFT-FÄLLE 0 5× nicht beurteilbar PLAN / I",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 22,
+      "appStateClefs": 54,
+      "appStateOktett": 219000,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 5,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 11,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "zentrale-glied-u",
+        "n": 7,
+        "manquePx": [
+         136,
+         144,
+         154,
+         158,
+         206,
+         233,
+         293
+        ]
+       },
+       {
+        "cls": "wm-card.st-g",
+        "n": 3,
+        "manquePx": [
+         3,
+         3,
+         3
+        ]
+       },
+       {
+        "cls": "bst-nm-gruen",
+        "n": 3,
+        "manquePx": [
+         28,
+         28,
+         28
+        ]
+       },
+       {
+        "cls": "wm-card.st-r",
+        "n": 2,
+        "manquePx": [
+         3,
+         3
+        ]
+       },
+       {
+        "cls": "bst-nm-orange",
+        "n": 2,
+        "manquePx": [
+         2,
+         35
+        ]
+       },
+       {
+        "cls": "wm-card.st-x",
+        "n": 1,
+        "manquePx": [
+         3
+        ]
+       },
+       {
+        "cls": "",
+        "n": 1,
+        "manquePx": [
+         13
+        ]
+       },
+       {
+        "cls": "wm-card.st-a",
+        "n": 1,
+        "manquePx": [
+         3
+        ]
+       },
+       {
+        "cls": "wm-card.st-b",
+        "n": 1,
+        "manquePx": [
+         3
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 619,
+      "nCoupes": 21,
+      "nDehors": 0,
+      "contenuHauteur": 3046,
+      "contenuLargeur": 1000,
+      "classesFrequentes": [
+       {
+        "cls": "wm-zelle",
+        "n": 28,
+        "hauteurs": [
+         178,
+         188
+        ],
+        "largeurMax": 124.9
+       },
+       {
+        "cls": "wm-tick",
+        "n": 24,
+        "hauteurs": [
+         11
+        ],
+        "largeurMax": 16.9
+       },
+       {
+        "cls": "wm-fach",
+        "n": 21,
+        "hauteurs": [
+         178
+        ],
+        "largeurMax": 124.9
+       },
+       {
+        "cls": "wm-zl-plus",
+        "n": 18,
+        "hauteurs": [
+         32
+        ],
+        "largeurMax": 82
+       },
+       {
+        "cls": "wm-dup",
+        "n": 16,
+        "hauteurs": [
+         24
+        ],
+        "largeurMax": 24
+       },
+       {
+        "cls": "wm-tag-plus",
+        "n": 13,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 44
+       },
+       {
+        "cls": "wm-crow",
+        "n": 11,
+        "hauteurs": [
+         18
+        ],
+        "largeurMax": 109.9
+       },
+       {
+        "cls": "wm-fn",
+        "n": 11,
+        "hauteurs": [
+         13.5
+        ],
+        "largeurMax": 20.6
+       },
+       {
+        "cls": "fns",
+        "n": 9,
+        "hauteurs": [
+         17.4
+        ],
+        "largeurMax": 918
+       },
+       {
+        "cls": "geld-banner",
+        "n": 8,
+        "hauteurs": [
+         40.8,
+         51,
+         62,
+         169.8
+        ],
+        "largeurMax": 948
+       },
+       {
+        "cls": "linkbtn",
+        "n": 8,
+        "hauteurs": [
+         33,
+         44
+        ],
+        "largeurMax": 243
+       },
+       {
+        "cls": "wm-card",
+        "n": 8,
+        "hauteurs": [
+         178
+        ],
+        "largeurMax": 124.9
+       },
+       {
+        "cls": "wm-k1",
+        "n": 8,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 122.9
+       },
+       {
+        "cls": "wm-zeit",
+        "n": 8,
+        "hauteurs": [
+         15
+        ],
+        "largeurMax": 75.4
+       },
+       {
+        "cls": "wm-marke",
+        "n": 8,
+        "hauteurs": [
+         18
+        ],
+        "largeurMax": 36
+       },
+       {
+        "cls": "wm-del",
+        "n": 8,
+        "hauteurs": [
+         24
+        ],
+        "largeurMax": 24
+       },
+       {
+        "cls": "wm-crew",
+        "n": 8,
+        "hauteurs": [
+         67,
+         70,
+         82
+        ],
+        "largeurMax": 125.9
+       },
+       {
+        "cls": "wm-foot",
+        "n": 8,
+        "hauteurs": [
+         22,
+         25
+        ],
+        "largeurMax": 122.9
+       },
+       {
+        "cls": "wm-ticks",
+        "n": 8,
+        "hauteurs": [
+         11
+        ],
+        "largeurMax": 57.7
+       },
+       {
+        "cls": "wm-conf",
+        "n": 8,
+        "hauteurs": [
+         12
+        ],
+        "largeurMax": 27.8
+       },
+       {
+        "cls": "zentrale-glied",
+        "n": 7,
+        "hauteurs": [
+         34
+        ],
+        "largeurMax": 172
+       },
+       {
+        "cls": "zentrale-glied-text",
+        "n": 7,
+        "hauteurs": [
+         16.3
+        ],
+        "largeurMax": 152
+       },
+       {
+        "cls": "zentrale-glied-t",
+        "n": 7,
+        "hauteurs": [
+         16.3
+        ],
+        "largeurMax": 152
+       },
+       {
+        "cls": "zentrale-glied-u",
+        "n": 7,
+        "hauteurs": [
+         1
+        ],
+        "largeurMax": 1
+       },
+       {
+        "cls": "wm-dh",
+        "n": 7,
+        "hauteurs": [
+         38
+        ],
+        "largeurMax": 128.6
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n2-team-375-hell",
+     "nr": "n2-team",
+     "drole": "master",
+     "schritte": [
+      "tab:Team ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 11,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 375
+     },
+     "texte": "Zurück Chats 8 Gerade niemand online DISPOSITION Ganzes Team MITARBEITER Alle Mitarbeiter 🎂 Heute hat Dorian Geburtstag – gratuliere jetzt! Schwarzes Brett 06:05 Geschäftsführung: Aushang: Wichtig Sakra-Kanal Noch keine Nachrichten BAUSTELLEN Karlsruhe Gbf 16.11. – 22.11. BÜ Wiesloch 20.11. – 21.11. Demo · Kusel Bf (fertig) 22.11.",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 36
+     },
+     "lesungen": {
+      "appStateAller": 23,
+      "appStateClefs": 54,
+      "appStateOktett": 235942,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 3,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "km-geb-pv",
+        "n": 1,
+        "manquePx": [
+         77
+        ]
+       },
+       {
+        "cls": "pv",
+        "n": 1,
+        "manquePx": [
+         48
+        ]
+       }
+      ],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 111,
+      "nCoupes": 2,
+      "nDehors": 0,
+      "contenuHauteur": 844,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "l",
+        "n": 14,
+        "hauteurs": [
+         20,
+         22,
+         44
+        ],
+        "largeurMax": 258
+       },
+       {
+        "cls": "row",
+        "n": 7,
+        "hauteurs": [
+         72
+        ],
+        "largeurMax": 359
+       },
+       {
+        "cls": "av",
+        "n": 7,
+        "hauteurs": [
+         49
+        ],
+        "largeurMax": 49
+       },
+       {
+        "cls": "body",
+        "n": 7,
+        "hauteurs": [
+         72
+        ],
+        "largeurMax": 273
+       },
+       {
+        "cls": "nm",
+        "n": 7,
+        "hauteurs": [
+         22
+        ],
+        "largeurMax": 252
+       },
+       {
+        "cls": "pv",
+        "n": 6,
+        "hauteurs": [
+         19.2
+        ],
+        "largeurMax": 252
+       },
+       {
+        "cls": "ics",
+        "n": 4,
+        "hauteurs": [
+         20,
+         44
+        ],
+        "largeurMax": 67
+       },
+       {
+        "cls": "ib",
+        "n": 3,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 60
+       },
+       {
+        "cls": "km-seite",
+        "n": 3,
+        "hauteurs": [
+         15.6
+        ],
+        "largeurMax": 335
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n2-team-375-dunkel",
+     "nr": "n2-team",
+     "drole": "master",
+     "schritte": [
+      "tab:Team ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 11,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 375
+     },
+     "texte": "Zurück Chats 8 Gerade niemand online DISPOSITION Ganzes Team MITARBEITER Alle Mitarbeiter 🎂 Heute hat Dorian Geburtstag – gratuliere jetzt! Schwarzes Brett 06:05 Geschäftsführung: Aushang: Wichtig Sakra-Kanal Noch keine Nachrichten BAUSTELLEN Karlsruhe Gbf 16.11. – 22.11. BÜ Wiesloch 20.11. – 21.11. Demo · Kusel Bf (fertig) 22.11.",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 28
+     },
+     "lesungen": {
+      "appStateAller": 19,
+      "appStateClefs": 51,
+      "appStateOktett": 235798,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 3,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "km-geb-pv",
+        "n": 1,
+        "manquePx": [
+         77
+        ]
+       },
+       {
+        "cls": "pv",
+        "n": 1,
+        "manquePx": [
+         48
+        ]
+       }
+      ],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 111,
+      "nCoupes": 2,
+      "nDehors": 0,
+      "contenuHauteur": 844,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "l",
+        "n": 14,
+        "hauteurs": [
+         20,
+         22,
+         44
+        ],
+        "largeurMax": 258
+       },
+       {
+        "cls": "row",
+        "n": 7,
+        "hauteurs": [
+         72
+        ],
+        "largeurMax": 359
+       },
+       {
+        "cls": "av",
+        "n": 7,
+        "hauteurs": [
+         49
+        ],
+        "largeurMax": 49
+       },
+       {
+        "cls": "body",
+        "n": 7,
+        "hauteurs": [
+         72
+        ],
+        "largeurMax": 273
+       },
+       {
+        "cls": "nm",
+        "n": 7,
+        "hauteurs": [
+         22
+        ],
+        "largeurMax": 252
+       },
+       {
+        "cls": "pv",
+        "n": 6,
+        "hauteurs": [
+         19.2
+        ],
+        "largeurMax": 252
+       },
+       {
+        "cls": "ics",
+        "n": 4,
+        "hauteurs": [
+         20,
+         44
+        ],
+        "largeurMax": 67
+       },
+       {
+        "cls": "ib",
+        "n": 3,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 60
+       },
+       {
+        "cls": "km-seite",
+        "n": 3,
+        "hauteurs": [
+         15.6
+        ],
+        "largeurMax": 335
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n2-team-1280-hell",
+     "nr": "n2-team",
+     "drole": "master",
+     "schritte": [
+      "tab:Team ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 23,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1280
+     },
+     "texte": "Zurück Chats 8 Gerade niemand online DISPOSITION Ganzes Team MITARBEITER Alle Mitarbeiter 🎂 Heute hat Dorian Geburtstag – gratuliere jetzt! Schwarzes Brett 06:05 Geschäftsführung: Aushang: Wichtig Sakra-Kanal Noch keine Nachrichten BAUSTELLEN Karlsruhe Gbf 16.11. – 22.11. BÜ Wiesloch 20.11. – 21.11. Demo · Kusel Bf (fertig) 22.11. Ganzes Team P-Rolle-Chefin, P-Rolle-Teamleiter, P-Rolle-Einsatzleiter, P-Rolle-Statistiker, P-Rolle-Kraftstoff, P-Rolle-Fuhrpark, P-Rolle-Verwaltung, P-Rolle-Lohn, P-Rolle-Material, P-Rolle-Lnb, P-Rolle-Projektmanager, P-Rolle-Unterkunft, P-Rolle-Fahrgemeinschaft, P-Rolle-Qm, Du 8 Nur Mitglieder dieses Teams sehen diese Nachrichten. Alles, was hier geschrieben wird, sieht das ganze Dispo-Team. Ganzes Team Nachricht Empfehlung Verweis Dringend Anhang",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 30
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 51,
+      "appStateOktett": 235778,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 3,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "km-geb-pv",
+        "n": 1,
+        "manquePx": [
+         5
+        ]
+       },
+       {
+        "cls": "",
+        "n": 1,
+        "manquePx": [
+         976
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 170,
+      "nCoupes": 2,
+      "nDehors": 0,
+      "contenuHauteur": 900,
+      "contenuLargeur": 1280,
+      "classesFrequentes": [
+       {
+        "cls": "l",
+        "n": 14,
+        "hauteurs": [
+         20,
+         22
+        ],
+        "largeurMax": 330
+       },
+       {
+        "cls": "av",
+        "n": 9,
+        "hauteurs": [
+         40,
+         49,
+         56
+        ],
+        "largeurMax": 56
+       },
+       {
+        "cls": "ib",
+        "n": 8,
+        "hauteurs": [
+         44,
+         59.4
+        ],
+        "largeurMax": 60
+       },
+       {
+        "cls": "row",
+        "n": 7,
+        "hauteurs": [
+         72
+        ],
+        "largeurMax": 431
+       },
+       {
+        "cls": "body",
+        "n": 7,
+        "hauteurs": [
+         72
+        ],
+        "largeurMax": 345
+       },
+       {
+        "cls": "nm",
+        "n": 7,
+        "hauteurs": [
+         22
+        ],
+        "largeurMax": 324
+       },
+       {
+        "cls": "pv",
+        "n": 6,
+        "hauteurs": [
+         19.2
+        ],
+        "largeurMax": 324
+       },
+       {
+        "cls": "ics",
+        "n": 4,
+        "hauteurs": [
+         20
+        ],
+        "largeurMax": 19
+       },
+       {
+        "cls": "km-seite",
+        "n": 3,
+        "hauteurs": [
+         15.6
+        ],
+        "largeurMax": 407
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n2-team-1280-dunkel",
+     "nr": "n2-team",
+     "drole": "master",
+     "schritte": [
+      "tab:Team ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 23,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1280
+     },
+     "texte": "Zurück Chats 8 Gerade niemand online DISPOSITION Ganzes Team MITARBEITER Alle Mitarbeiter 🎂 Heute hat Dorian Geburtstag – gratuliere jetzt! Schwarzes Brett 06:05 Geschäftsführung: Aushang: Wichtig Sakra-Kanal Noch keine Nachrichten BAUSTELLEN Karlsruhe Gbf 16.11. – 22.11. BÜ Wiesloch 20.11. – 21.11. Demo · Kusel Bf (fertig) 22.11. Ganzes Team P-Rolle-Chefin, P-Rolle-Teamleiter, P-Rolle-Einsatzleiter, P-Rolle-Statistiker, P-Rolle-Kraftstoff, P-Rolle-Fuhrpark, P-Rolle-Verwaltung, P-Rolle-Lohn, P-Rolle-Material, P-Rolle-Lnb, P-Rolle-Projektmanager, P-Rolle-Unterkunft, P-Rolle-Fahrgemeinschaft, P-Rolle-Qm, Du 8 Nur Mitglieder dieses Teams sehen diese Nachrichten. Alles, was hier geschrieben wird, sieht das ganze Dispo-Team. Ganzes Team Nachricht Empfehlung Verweis Dringend Anhang",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 29
+     },
+     "lesungen": {
+      "appStateAller": 20,
+      "appStateClefs": 51,
+      "appStateOktett": 235776,
+      "chatKonv": {
+       "aller": 1,
+       "clefs": 3,
+       "oktett": 2
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "km-geb-pv",
+        "n": 1,
+        "manquePx": [
+         5
+        ]
+       },
+       {
+        "cls": "",
+        "n": 1,
+        "manquePx": [
+         976
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 170,
+      "nCoupes": 2,
+      "nDehors": 0,
+      "contenuHauteur": 900,
+      "contenuLargeur": 1280,
+      "classesFrequentes": [
+       {
+        "cls": "l",
+        "n": 14,
+        "hauteurs": [
+         20,
+         22
+        ],
+        "largeurMax": 330
+       },
+       {
+        "cls": "av",
+        "n": 9,
+        "hauteurs": [
+         40,
+         49,
+         56
+        ],
+        "largeurMax": 56
+       },
+       {
+        "cls": "ib",
+        "n": 8,
+        "hauteurs": [
+         44,
+         59.4
+        ],
+        "largeurMax": 60
+       },
+       {
+        "cls": "row",
+        "n": 7,
+        "hauteurs": [
+         72
+        ],
+        "largeurMax": 431
+       },
+       {
+        "cls": "body",
+        "n": 7,
+        "hauteurs": [
+         72
+        ],
+        "largeurMax": 345
+       },
+       {
+        "cls": "nm",
+        "n": 7,
+        "hauteurs": [
+         22
+        ],
+        "largeurMax": 324
+       },
+       {
+        "cls": "pv",
+        "n": 6,
+        "hauteurs": [
+         19.2
+        ],
+        "largeurMax": 324
+       },
+       {
+        "cls": "ics",
+        "n": 4,
+        "hauteurs": [
+         20
+        ],
+        "largeurMax": 19
+       },
+       {
+        "cls": "km-seite",
+        "n": 3,
+        "hauteurs": [
+         15.6
+        ],
+        "largeurMax": 407
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n3-stamm-375-hell",
+     "nr": "n3-stamm",
+     "drole": "master",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [
+      "„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden. Erreicht der Versand sein Limit, hält der Sammelversand an und nennt, wer noch offen ist — dieselbe Schaltfläche nimmt die Übrigen später auf.",
+      "👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt Mein Konto."
+     ],
+     "mass": {
+      "knoepfe": 209,
+      "kahl": [],
+      "kleber": [
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -186 px, texte 79×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -168 px, texte 61×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -188 px, texte 81×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -169 px, texte 62×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -166 px, texte 59×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -200 px, texte 93×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -206 px, texte 99×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -164 px, texte 57×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -159 px, texte 52×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -173 px, texte 66×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -207 px, texte 100×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -234 px, texte 127×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -186 px, texte 79×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -168 px, texte 61×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -188 px, texte 81×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -169 px, texte 62×15 px, carte 355×797.1 px"
+      ],
+      "ohne": [
+       "fiche-luecken-liste",
+       "block-platzhalter"
+      ],
+      "breite": 375
+     },
+     "texte": "Verwaltung & System Stammdaten Speicher System-Health Arbeitszeitregelung (ArbZG-Prüfung) — an / aus Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre. An Aus Jetzt: Aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Mitarbeiter Nachweise Kunden Baustellen-Adressen Funktionen Regeln Parameter Rechte Excel DEMO-MODUS Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📥 Importierte Dateien (1) — 25 Wochen insgesamt: 📄 Einsatzplanung_2026_Q3_JulSep.xlsx 3 Wochen · 16.11.2026 Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. € PARAMETER Verbrauch l/100 km Verbrauch Bus l/100 km Kraftstoffpreis €/l Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche). → Kraftstoff Telefon Chefin (WhatsApp-Berichte) Ziel-Stunden/Woche (Auslastung) JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. Facebook Instagram TikTok PAUSENREGEL — FREI WÄHLBAR Eigene Stufen: „ab X Std Arbeit → Y Min Pause\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pau",
+     "fahrzeugRest": [],
+     "konsole": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 36,
+      "appStateOktett": 236914,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [
+      "POST /functions/v1/admin-accounts 404"
+     ],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "",
+        "n": 7,
+        "manquePx": [
+         329,
+         356,
+         493,
+         597,
+         699,
+         820,
+         823
+        ]
+       },
+       {
+        "cls": "inp",
+        "n": 3,
+        "manquePx": [
+         8,
+         23,
+         28
+        ]
+       },
+       {
+        "cls": "kst-titel.kst-sr",
+        "n": 1,
+        "manquePx": [
+         71
+        ]
+       }
+      ],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 8655,
+      "nCoupes": 11,
+      "nDehors": 3073,
+      "contenuHauteur": 32906,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "muted",
+        "n": 1126,
+        "hauteurs": [
+         12,
+         15,
+         17,
+         20,
+         20.1,
+         30,
+         34,
+         45
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "lbl",
+        "n": 901,
+        "hauteurs": [
+         30,
+         44,
+         59,
+         67.2
+        ],
+        "largeurMax": 1891
+       },
+       {
+        "cls": "inp",
+        "n": 118,
+        "hauteurs": [
+         44,
+         48.6,
+         103
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "jw",
+        "n": 94,
+        "hauteurs": [
+         44,
+         46
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "jw-knopf",
+        "n": 94,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "jw-wert",
+        "n": 94,
+        "hauteurs": [
+         17,
+         20.3,
+         34
+        ],
+        "largeurMax": 280
+       },
+       {
+        "cls": "jw-pfeil",
+        "n": 94,
+        "hauteurs": [
+         16,
+         18.8
+        ],
+        "largeurMax": 7
+       },
+       {
+        "cls": "fns",
+        "n": 76,
+        "hauteurs": [
+         15,
+         17.4,
+         34.8,
+         35.3,
+         49.8,
+         65.4,
+         70,
+         104.3
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "btn-ghost",
+        "n": 71,
+        "hauteurs": [
+         44,
+         47
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "r",
+        "n": 70,
+        "hauteurs": [
+         25.4,
+         34.5,
+         41.3,
+         46.8,
+         52.1,
+         66.5,
+         67
+        ],
+        "largeurMax": 295
+       },
+       {
+        "cls": "fnl-wahl-zeile",
+        "n": 65,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 293
+       },
+       {
+        "cls": "kf-item",
+        "n": 63,
+        "hauteurs": [
+         70,
+         86.8
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "wchip",
+        "n": 26,
+        "hauteurs": [
+         22.8,
+         39.6
+        ],
+        "largeurMax": 293
+       },
+       {
+        "cls": "no-print",
+        "n": 26,
+        "hauteurs": [
+         16,
+         44,
+         56
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "sec",
+        "n": 25,
+        "hauteurs": [
+         221,
+         229.5,
+         256.3,
+         278.7,
+         352.2,
+         401.5,
+         433.7,
+         484.6
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "sec-h",
+        "n": 25,
+        "hauteurs": [
+         52,
+         53,
+         62.8,
+         81.7,
+         105.8,
+         109
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "sec-n",
+        "n": 25,
+        "hauteurs": [
+         39,
+         52
+        ],
+        "largeurMax": 48.9
+       },
+       {
+        "cls": "sec-t",
+        "n": 25,
+        "hauteurs": [
+         42.9,
+         61.8,
+         80.7
+        ],
+        "largeurMax": 339
+       },
+       {
+        "cls": "sec-b",
+        "n": 25,
+        "hauteurs": [
+         76,
+         104,
+         140.6,
+         150.6,
+         160.3,
+         192.4,
+         276,
+         310.4
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "sec-sub",
+        "n": 21,
+        "hauteurs": [
+         51,
+         53.6,
+         70.5,
+         90,
+         109.5,
+         116,
+         129,
+         136.8
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "sec-ic",
+        "n": 20,
+        "hauteurs": [
+         32
+        ],
+        "largeurMax": 32
+       },
+       {
+        "cls": "hint",
+        "n": 17,
+        "hauteurs": [
+         60.3,
+         80.4,
+         100.6,
+         104.3,
+         107.5,
+         111.5,
+         120.7,
+         140.8
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "edp-del",
+        "n": 16,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 44
+       },
+       {
+        "cls": "psa-row",
+        "n": 13,
+        "hauteurs": [
+         242.1
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "psa-fn",
+        "n": 13,
+        "hauteurs": [
+         16
+        ],
+        "largeurMax": 321
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n3-stamm-375-dunkel",
+     "nr": "n3-stamm",
+     "drole": "master",
+     "schritte": [],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [
+      "„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden. Erreicht der Versand sein Limit, hält der Sammelversand an und nennt, wer noch offen ist — dieselbe Schaltfläche nimmt die Übrigen später auf.",
+      "👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt Mein Konto."
+     ],
+     "mass": {
+      "knoepfe": 209,
+      "kahl": [],
+      "kleber": [
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -186 px, texte 79×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -168 px, texte 61×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -188 px, texte 81×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -169 px, texte 62×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -166 px, texte 59×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -200 px, texte 93×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -206 px, texte 99×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -164 px, texte 57×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -159 px, texte 52×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -173 px, texte 66×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -207 px, texte 100×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -234 px, texte 127×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -186 px, texte 79×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -213 px, texte 106×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -168 px, texte 61×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -188 px, texte 81×15 px, carte 355×797.1 px",
+       "span ⊂ section[stammdaten.schreibrechte].sec | marge gauche 460 px, marge droite -169 px, texte 62×15 px, carte 355×797.1 px"
+      ],
+      "ohne": [
+       "fiche-luecken-liste",
+       "block-platzhalter"
+      ],
+      "breite": 375
+     },
+     "texte": "Verwaltung & System Stammdaten Speicher System-Health Arbeitszeitregelung (ArbZG-Prüfung) — an / aus Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre. An Aus Jetzt: Aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Mitarbeiter Nachweise Kunden Baustellen-Adressen Funktionen Regeln Parameter Rechte Excel DEMO-MODUS Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📥 Importierte Dateien (1) — 25 Wochen insgesamt: 📄 Einsatzplanung_2026_Q3_JulSep.xlsx 3 Wochen · 16.11.2026 Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. € PARAMETER Verbrauch l/100 km Verbrauch Bus l/100 km Kraftstoffpreis €/l Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche). → Kraftstoff Telefon Chefin (WhatsApp-Berichte) Ziel-Stunden/Woche (Auslastung) JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. Facebook Instagram TikTok PAUSENREGEL — FREI WÄHLBAR Eigene Stufen: „ab X Std Arbeit → Y Min Pause\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pau",
+     "fahrzeugRest": [],
+     "konsole": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 36,
+      "appStateOktett": 236914,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [
+      "POST /functions/v1/admin-accounts 404"
+     ],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "",
+        "n": 7,
+        "manquePx": [
+         329,
+         356,
+         493,
+         597,
+         699,
+         820,
+         823
+        ]
+       },
+       {
+        "cls": "inp",
+        "n": 3,
+        "manquePx": [
+         8,
+         23,
+         28
+        ]
+       },
+       {
+        "cls": "kst-titel.kst-sr",
+        "n": 1,
+        "manquePx": [
+         71
+        ]
+       }
+      ],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 8655,
+      "nCoupes": 11,
+      "nDehors": 3073,
+      "contenuHauteur": 32906,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "muted",
+        "n": 1126,
+        "hauteurs": [
+         12,
+         15,
+         17,
+         20,
+         20.1,
+         30,
+         34,
+         45
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "lbl",
+        "n": 901,
+        "hauteurs": [
+         30,
+         44,
+         59,
+         67.2
+        ],
+        "largeurMax": 1891
+       },
+       {
+        "cls": "inp",
+        "n": 118,
+        "hauteurs": [
+         44,
+         48.6,
+         103
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "jw",
+        "n": 94,
+        "hauteurs": [
+         44,
+         46
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "jw-knopf",
+        "n": 94,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "jw-wert",
+        "n": 94,
+        "hauteurs": [
+         17,
+         20.3,
+         34
+        ],
+        "largeurMax": 280
+       },
+       {
+        "cls": "jw-pfeil",
+        "n": 94,
+        "hauteurs": [
+         16,
+         18.8
+        ],
+        "largeurMax": 7
+       },
+       {
+        "cls": "fns",
+        "n": 76,
+        "hauteurs": [
+         15,
+         17.4,
+         34.8,
+         35.3,
+         49.8,
+         65.4,
+         70,
+         104.3
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "btn-ghost",
+        "n": 71,
+        "hauteurs": [
+         44,
+         47
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "r",
+        "n": 70,
+        "hauteurs": [
+         25.4,
+         34.5,
+         41.3,
+         46.8,
+         52.1,
+         66.5,
+         67
+        ],
+        "largeurMax": 295
+       },
+       {
+        "cls": "fnl-wahl-zeile",
+        "n": 65,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 293
+       },
+       {
+        "cls": "kf-item",
+        "n": 63,
+        "hauteurs": [
+         70,
+         86.8
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "wchip",
+        "n": 26,
+        "hauteurs": [
+         22.8,
+         39.6
+        ],
+        "largeurMax": 293
+       },
+       {
+        "cls": "no-print",
+        "n": 26,
+        "hauteurs": [
+         16,
+         44,
+         56
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "sec",
+        "n": 25,
+        "hauteurs": [
+         221,
+         229.5,
+         256.3,
+         278.7,
+         352.2,
+         401.5,
+         433.7,
+         484.6
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "sec-h",
+        "n": 25,
+        "hauteurs": [
+         52,
+         53,
+         62.8,
+         81.7,
+         105.8,
+         109
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "sec-n",
+        "n": 25,
+        "hauteurs": [
+         39,
+         52
+        ],
+        "largeurMax": 48.9
+       },
+       {
+        "cls": "sec-t",
+        "n": 25,
+        "hauteurs": [
+         42.9,
+         61.8,
+         80.7
+        ],
+        "largeurMax": 339
+       },
+       {
+        "cls": "sec-b",
+        "n": 25,
+        "hauteurs": [
+         76,
+         104,
+         140.6,
+         150.6,
+         160.3,
+         192.4,
+         276,
+         310.4
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "sec-sub",
+        "n": 21,
+        "hauteurs": [
+         51,
+         53.6,
+         70.5,
+         90,
+         109.5,
+         116,
+         129,
+         136.8
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "sec-ic",
+        "n": 20,
+        "hauteurs": [
+         32
+        ],
+        "largeurMax": 32
+       },
+       {
+        "cls": "hint",
+        "n": 17,
+        "hauteurs": [
+         60.3,
+         80.4,
+         100.6,
+         104.3,
+         107.5,
+         111.5,
+         120.7,
+         140.8
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "edp-del",
+        "n": 16,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 44
+       },
+       {
+        "cls": "psa-row",
+        "n": 13,
+        "hauteurs": [
+         242.1
+        ],
+        "largeurMax": 321
+       },
+       {
+        "cls": "psa-fn",
+        "n": 13,
+        "hauteurs": [
+         16
+        ],
+        "largeurMax": 321
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n3-stamm-1280-hell",
+     "nr": "n3-stamm",
+     "drole": "master",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [
+      "„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden. Erreicht der Versand sein Limit, hält der Sammelversand an und nennt, wer noch offen ist — dieselbe Schaltfläche nimmt die Übrigen später auf.",
+      "👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt Mein Konto."
+     ],
+     "mass": {
+      "knoepfe": 209,
+      "kahl": [],
+      "kleber": [
+       "td.r.fns ⊂ section.sec | marge gauche 988 px, marge droite -54 px, texte 12×15 px, carte 948×314 px"
+      ],
+      "ohne": [
+       "fiche-luecken-liste",
+       "block-platzhalter"
+      ],
+      "breite": 1000
+     },
+     "texte": "Verwaltung & System Stammdaten Stammdaten, Rechte und Einstellungen. Speicher Speicher und Sicherungen. System-Health System-Health: der Zustand der App. Arbeitszeitregelung (ArbZG-Prüfung) — an / aus Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre. An Aus Jetzt: Aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Mitarbeiter Nachweise Kunden Baustellen-Adressen Funktionen Regeln Parameter Rechte Excel DEMO-MODUS Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📥 Importierte Dateien (1) — 25 Wochen insgesamt: 📄 Einsatzplanung_2026_Q3_JulSep.xlsx 3 Wochen · 16.11.2026 Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. € PARAMETER Verbrauch l/100 km Verbrauch Bus l/100 km Kraftstoffpreis €/l Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche). → Kraftstoff Telefon Chefin (WhatsApp-Berichte) Ziel-Stunden/Woche (Auslastung) JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. Facebook Instagram TikTok PAUSENREGEL — FREI WÄHL",
+     "fahrzeugRest": [],
+     "konsole": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 25
+     },
+     "lesungen": {
+      "appStateAller": 18,
+      "appStateClefs": 36,
+      "appStateOktett": 236894,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [
+      "POST /functions/v1/admin-accounts 404"
+     ],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "inp.cell",
+        "n": 4,
+        "manquePx": [
+         13,
+         18,
+         30,
+         40
+        ]
+       },
+       {
+        "cls": "zentrale-glied-u",
+        "n": 3,
+        "manquePx": [
+         128,
+         176,
+         187
+        ]
+       },
+       {
+        "cls": "kst-titel.kst-sr",
+        "n": 1,
+        "manquePx": [
+         71
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 8677,
+      "nCoupes": 8,
+      "nDehors": 226,
+      "contenuHauteur": 23042,
+      "contenuLargeur": 1000,
+      "classesFrequentes": [
+       {
+        "cls": "muted",
+        "n": 1126,
+        "hauteurs": [
+         12,
+         15,
+         17,
+         18.6,
+         20,
+         30,
+         34,
+         51
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "lbl",
+        "n": 901,
+        "hauteurs": [
+         16,
+         19,
+         19.6,
+         33.9,
+         54,
+         60
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "inp",
+        "n": 118,
+        "hauteurs": [
+         38,
+         96
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "jw",
+        "n": 94,
+        "hauteurs": [
+         44,
+         46
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "jw-knopf",
+        "n": 94,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "jw-wert",
+        "n": 94,
+        "hauteurs": [
+         16,
+         18.8
+        ],
+        "largeurMax": 862
+       },
+       {
+        "cls": "jw-pfeil",
+        "n": 94,
+        "hauteurs": [
+         15,
+         17.4
+        ],
+        "largeurMax": 6
+       },
+       {
+        "cls": "fns",
+        "n": 76,
+        "hauteurs": [
+         14,
+         15.9,
+         32.9,
+         38,
+         44,
+         47.8
+        ],
+        "largeurMax": 872
+       },
+       {
+        "cls": "btn-ghost",
+        "n": 71,
+        "hauteurs": [
+         30,
+         37.4,
+         44,
+         47,
+         54.8
+        ],
+        "largeurMax": 210.7
+       },
+       {
+        "cls": "r",
+        "n": 70,
+        "hauteurs": [
+         33.5,
+         39.9,
+         45.3,
+         45.8,
+         60.5,
+         61,
+         66.7,
+         77.3
+        ],
+        "largeurMax": 203
+       },
+       {
+        "cls": "fnl-wahl-zeile",
+        "n": 65,
+        "hauteurs": [
+         19
+        ],
+        "largeurMax": 856
+       },
+       {
+        "cls": "kf-item",
+        "n": 63,
+        "hauteurs": [
+         46
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "wchip",
+        "n": 26,
+        "hauteurs": [
+         22.8,
+         39.6
+        ],
+        "largeurMax": 258
+       },
+       {
+        "cls": "no-print",
+        "n": 26,
+        "hauteurs": [
+         16,
+         44,
+         60.4,
+         60.9,
+         79.7
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "sec",
+        "n": 25,
+        "hauteurs": [
+         194.5,
+         196.9,
+         198.8,
+         237.8,
+         282.5,
+         289.2,
+         314,
+         328
+        ],
+        "largeurMax": 948
+       },
+       {
+        "cls": "sec-h",
+        "n": 25,
+        "hauteurs": [
+         52,
+         57
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "sec-n",
+        "n": 25,
+        "hauteurs": [
+         43,
+         56
+        ],
+        "largeurMax": 56
+       },
+       {
+        "cls": "sec-t",
+        "n": 25,
+        "hauteurs": [
+         46.9
+        ],
+        "largeurMax": 897.7
+       },
+       {
+        "cls": "sec-b",
+        "n": 25,
+        "hauteurs": [
+         84,
+         105.2,
+         107,
+         145.6,
+         182.8,
+         207.6,
+         223.5,
+         227.2
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "sec-sub",
+        "n": 21,
+        "hauteurs": [
+         32.8,
+         33.2,
+         51.5,
+         52.4,
+         70.3
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "sec-ic",
+        "n": 20,
+        "hauteurs": [
+         36
+        ],
+        "largeurMax": 36
+       },
+       {
+        "cls": "hint",
+        "n": 17,
+        "hauteurs": [
+         38.6,
+         40.6,
+         57.2,
+         64,
+         108.4
+        ],
+        "largeurMax": 948
+       },
+       {
+        "cls": "edp-del",
+        "n": 16,
+        "hauteurs": [
+         32,
+         44
+        ],
+        "largeurMax": 32
+       },
+       {
+        "cls": "psa-row",
+        "n": 13,
+        "hauteurs": [
+         96
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "psa-fn",
+        "n": 13,
+        "hauteurs": [
+         23
+        ],
+        "largeurMax": 150
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n3-stamm-1280-dunkel",
+     "nr": "n3-stamm",
+     "drole": "master",
+     "schritte": [],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [
+      "„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden. Erreicht der Versand sein Limit, hält der Sammelversand an und nennt, wer noch offen ist — dieselbe Schaltfläche nimmt die Übrigen später auf.",
+      "👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt Mein Konto."
+     ],
+     "mass": {
+      "knoepfe": 209,
+      "kahl": [],
+      "kleber": [
+       "td.r.fns ⊂ section.sec | marge gauche 988 px, marge droite -54 px, texte 12×15 px, carte 948×314 px"
+      ],
+      "ohne": [
+       "fiche-luecken-liste",
+       "block-platzhalter"
+      ],
+      "breite": 1000
+     },
+     "texte": "Verwaltung & System Stammdaten Stammdaten, Rechte und Einstellungen. Speicher Speicher und Sicherungen. System-Health System-Health: der Zustand der App. Arbeitszeitregelung (ArbZG-Prüfung) — an / aus Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre. An Aus Jetzt: Aus. Aus: keine ArbZG-Prüfung, keine ArbZG-Warnung, nichts wird gesperrt. Mitarbeiter Nachweise Kunden Baustellen-Adressen Funktionen Regeln Parameter Rechte Excel DEMO-MODUS Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📥 Importierte Dateien (1) — 25 Wochen insgesamt: 📄 Einsatzplanung_2026_Q3_JulSep.xlsx 3 Wochen · 16.11.2026 Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. € PARAMETER Verbrauch l/100 km Verbrauch Bus l/100 km Kraftstoffpreis €/l Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche). → Kraftstoff Telefon Chefin (WhatsApp-Berichte) Ziel-Stunden/Woche (Auslastung) JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. Facebook Instagram TikTok PAUSENREGEL — FREI WÄHL",
+     "fahrzeugRest": [],
+     "konsole": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+     ],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 24
+     },
+     "lesungen": {
+      "appStateAller": 17,
+      "appStateClefs": 36,
+      "appStateOktett": 236892,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [
+      "POST /functions/v1/admin-accounts 404"
+     ],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "inp.cell",
+        "n": 4,
+        "manquePx": [
+         13,
+         18,
+         30,
+         40
+        ]
+       },
+       {
+        "cls": "zentrale-glied-u",
+        "n": 3,
+        "manquePx": [
+         128,
+         176,
+         187
+        ]
+       },
+       {
+        "cls": "kst-titel.kst-sr",
+        "n": 1,
+        "manquePx": [
+         71
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 8678,
+      "nCoupes": 8,
+      "nDehors": 226,
+      "contenuHauteur": 23042,
+      "contenuLargeur": 1000,
+      "classesFrequentes": [
+       {
+        "cls": "muted",
+        "n": 1126,
+        "hauteurs": [
+         12,
+         15,
+         17,
+         18.6,
+         20,
+         30,
+         34,
+         51
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "lbl",
+        "n": 901,
+        "hauteurs": [
+         16,
+         19,
+         19.6,
+         33.9,
+         54,
+         60
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "inp",
+        "n": 118,
+        "hauteurs": [
+         38,
+         96
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "jw",
+        "n": 94,
+        "hauteurs": [
+         44,
+         46
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "jw-knopf",
+        "n": 94,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "jw-wert",
+        "n": 94,
+        "hauteurs": [
+         16,
+         18.8
+        ],
+        "largeurMax": 862
+       },
+       {
+        "cls": "jw-pfeil",
+        "n": 94,
+        "hauteurs": [
+         15,
+         17.4
+        ],
+        "largeurMax": 6
+       },
+       {
+        "cls": "fns",
+        "n": 76,
+        "hauteurs": [
+         14,
+         15.9,
+         32.9,
+         38,
+         44,
+         47.8
+        ],
+        "largeurMax": 872
+       },
+       {
+        "cls": "btn-ghost",
+        "n": 71,
+        "hauteurs": [
+         30,
+         37.4,
+         44,
+         47,
+         54.8
+        ],
+        "largeurMax": 210.7
+       },
+       {
+        "cls": "r",
+        "n": 70,
+        "hauteurs": [
+         33.5,
+         39.9,
+         45.3,
+         45.8,
+         60.5,
+         61,
+         66.7,
+         77.3
+        ],
+        "largeurMax": 203
+       },
+       {
+        "cls": "fnl-wahl-zeile",
+        "n": 65,
+        "hauteurs": [
+         19
+        ],
+        "largeurMax": 856
+       },
+       {
+        "cls": "kf-item",
+        "n": 63,
+        "hauteurs": [
+         46
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "wchip",
+        "n": 26,
+        "hauteurs": [
+         22.8,
+         39.6
+        ],
+        "largeurMax": 258
+       },
+       {
+        "cls": "no-print",
+        "n": 26,
+        "hauteurs": [
+         16,
+         44,
+         60.4,
+         60.9,
+         79.7
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "sec",
+        "n": 25,
+        "hauteurs": [
+         194.5,
+         196.9,
+         198.8,
+         237.8,
+         282.5,
+         289.2,
+         314,
+         328
+        ],
+        "largeurMax": 948
+       },
+       {
+        "cls": "sec-h",
+        "n": 25,
+        "hauteurs": [
+         52,
+         57
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "sec-n",
+        "n": 25,
+        "hauteurs": [
+         43,
+         56
+        ],
+        "largeurMax": 56
+       },
+       {
+        "cls": "sec-t",
+        "n": 25,
+        "hauteurs": [
+         46.9
+        ],
+        "largeurMax": 897.7
+       },
+       {
+        "cls": "sec-b",
+        "n": 25,
+        "hauteurs": [
+         84,
+         105.2,
+         107,
+         145.6,
+         182.8,
+         207.6,
+         223.5,
+         227.2
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "sec-sub",
+        "n": 21,
+        "hauteurs": [
+         32.8,
+         33.2,
+         51.5,
+         52.4,
+         70.3
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "sec-ic",
+        "n": 20,
+        "hauteurs": [
+         36
+        ],
+        "largeurMax": 36
+       },
+       {
+        "cls": "hint",
+        "n": 17,
+        "hauteurs": [
+         38.6,
+         40.6,
+         57.2,
+         64,
+         108.4
+        ],
+        "largeurMax": 948
+       },
+       {
+        "cls": "edp-del",
+        "n": 16,
+        "hauteurs": [
+         32,
+         44
+        ],
+        "largeurMax": 32
+       },
+       {
+        "cls": "psa-row",
+        "n": 13,
+        "hauteurs": [
+         96
+        ],
+        "largeurMax": 902
+       },
+       {
+        "cls": "psa-fn",
+        "n": 13,
+        "hauteurs": [
+         23
+        ],
+        "largeurMax": 150
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n4-ma-plan-375-hell",
+     "nr": "n4-ma-plan",
+     "drole": "mitarbeiter",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": false,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 6,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 375
+     },
+     "texte": "Heute Plan Stunden Team 1 Tank Material",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 13
+     },
+     "lesungen": {
+      "appStateAller": 9,
+      "appStateClefs": 32,
+      "appStateOktett": 3113,
+      "chatKonv": {
+       "aller": 2,
+       "clefs": 13,
+       "oktett": 4
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 11,
+      "schwersterAller": 1977
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "mx-wk",
+        "n": 1,
+        "manquePx": [
+         40
+        ]
+       }
+      ],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 184,
+      "nCoupes": 1,
+      "nDehors": 0,
+      "contenuHauteur": 1367,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "mx-pd",
+        "n": 7,
+        "hauteurs": [
+         46,
+         112.8,
+         151.1,
+         175.1
+        ],
+        "largeurMax": 343
+       },
+       {
+        "cls": "mx-pd-d",
+        "n": 7,
+        "hauteurs": [
+         42.8,
+         51.6,
+         64.8
+        ],
+        "largeurMax": 44
+       },
+       {
+        "cls": "mx-pd-c",
+        "n": 7,
+        "hauteurs": [
+         46,
+         112.8,
+         151.1,
+         175.1
+        ],
+        "largeurMax": 289
+       },
+       {
+        "cls": "mx-sc",
+        "n": 4,
+        "hauteurs": [
+         112.8,
+         151.1,
+         175.1
+        ],
+        "largeurMax": 289
+       },
+       {
+        "cls": "mx-sc-m",
+        "n": 4,
+        "hauteurs": [
+         112.8,
+         151.1,
+         175.1
+        ],
+        "largeurMax": 289
+       },
+       {
+        "cls": "mx-sc-t",
+        "n": 4,
+        "hauteurs": [
+         23.4,
+         24.6
+        ],
+        "largeurMax": 259
+       },
+       {
+        "cls": "mx-stc",
+        "n": 4,
+        "hauteurs": [
+         23.4
+        ],
+        "largeurMax": 111
+       },
+       {
+        "cls": "mx-sc-s",
+        "n": 4,
+        "hauteurs": [
+         21.8
+        ],
+        "largeurMax": 259
+       },
+       {
+        "cls": "mx-fnc",
+        "n": 4,
+        "hauteurs": [
+         21.4
+        ],
+        "largeurMax": 52.5
+       },
+       {
+        "cls": "mx-emo",
+        "n": 4,
+        "hauteurs": [
+         18,
+         30
+        ],
+        "largeurMax": 30
+       },
+       {
+        "cls": "mx-scrim",
+        "n": 4,
+        "hauteurs": [
+         844
+        ],
+        "largeurMax": 375
+       },
+       {
+        "cls": "mx-sheet",
+        "n": 4,
+        "hauteurs": [
+         13
+        ],
+        "largeurMax": 375
+       },
+       {
+        "cls": "mx-av",
+        "n": 3,
+        "hauteurs": [
+         24,
+         40
+        ],
+        "largeurMax": 40
+       },
+       {
+        "cls": "mx-sc-k",
+        "n": 3,
+        "hauteurs": [
+         21.4
+        ],
+        "largeurMax": 259
+       },
+       {
+        "cls": "mx-car",
+        "n": 3,
+        "hauteurs": [
+         32.3
+        ],
+        "largeurMax": 107
+       },
+       {
+        "cls": "mx-pd-free",
+        "n": 3,
+        "hauteurs": [
+         46
+        ],
+        "largeurMax": 289
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n4-ma-plan-375-dunkel",
+     "nr": "n4-ma-plan",
+     "drole": "mitarbeiter",
+     "schritte": [],
+     "thema": "dark",
+     "navigiert": false,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 6,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 375
+     },
+     "texte": "Heute Plan Stunden Team 1 Tank Material",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 19
+     },
+     "lesungen": {
+      "appStateAller": 12,
+      "appStateClefs": 39,
+      "appStateOktett": 3119,
+      "chatKonv": {
+       "aller": 2,
+       "clefs": 13,
+       "oktett": 4
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 11,
+      "schwersterAller": 1977
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "",
+        "n": 3,
+        "manquePx": [
+         4,
+         40,
+         40
+        ]
+       },
+       {
+        "cls": "mx-hero",
+        "n": 1,
+        "manquePx": [
+         18
+        ]
+       }
+      ],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 228,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "contenuHauteur": 1989,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "mx-tx",
+        "n": 10,
+        "hauteurs": [
+         39.3,
+         41.6,
+         58.2,
+         118.7,
+         140.4
+        ],
+        "largeurMax": 237
+       },
+       {
+        "cls": "mx-day",
+        "n": 7,
+        "hauteurs": [
+         77.1
+        ],
+        "largeurMax": 45.9
+       },
+       {
+        "cls": "mx-row",
+        "n": 6,
+        "hauteurs": [
+         61.6
+        ],
+        "largeurMax": 343
+       },
+       {
+        "cls": "mx-ri",
+        "n": 6,
+        "hauteurs": [
+         32
+        ],
+        "largeurMax": 32
+       },
+       {
+        "cls": "mx-card",
+        "n": 4,
+        "hauteurs": [
+         140.5,
+         303.2,
+         420.8,
+         527.8
+        ],
+        "largeurMax": 343
+       },
+       {
+        "cls": "mx-sec-h",
+        "n": 4,
+        "hauteurs": [
+         43.3,
+         56
+        ],
+        "largeurMax": 343
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n4-ma-plan-1280-hell",
+     "nr": "n4-ma-plan",
+     "drole": "mitarbeiter",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": false,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 7,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 232
+     },
+     "texte": "JOSAN COCKPIT Heute Plan Stunden Team 1 Tank Material DH Dorian Hellmann Profil",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 13
+     },
+     "lesungen": {
+      "appStateAller": 9,
+      "appStateClefs": 21,
+      "appStateOktett": 3113,
+      "chatKonv": {
+       "aller": 2,
+       "clefs": 13,
+       "oktett": 4
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 7,
+      "schwersterAller": 1977
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "mx-wk",
+        "n": 1,
+        "manquePx": [
+         40
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 336,
+      "nCoupes": 1,
+      "nDehors": 0,
+      "contenuHauteur": 1284,
+      "contenuLargeur": 1280,
+      "classesFrequentes": [
+       {
+        "cls": "mx-emo",
+        "n": 10,
+        "hauteurs": [
+         18,
+         30
+        ],
+        "largeurMax": 30
+       },
+       {
+        "cls": "mx-pd",
+        "n": 7,
+        "hauteurs": [
+         46,
+         91.1,
+         148.2,
+         172.2
+        ],
+        "largeurMax": 544.9
+       },
+       {
+        "cls": "mx-pd-d",
+        "n": 7,
+        "hauteurs": [
+         39.9,
+         48.7,
+         61.9
+        ],
+        "largeurMax": 44
+       },
+       {
+        "cls": "mx-pd-c",
+        "n": 7,
+        "hauteurs": [
+         46,
+         91.1,
+         148.2,
+         172.2
+        ],
+        "largeurMax": 490.9
+       },
+       {
+        "cls": "mx-av",
+        "n": 5,
+        "hauteurs": [
+         24,
+         30,
+         40
+        ],
+        "largeurMax": 40
+       },
+       {
+        "cls": "mx-stc",
+        "n": 5,
+        "hauteurs": [
+         21.9
+        ],
+        "largeurMax": 108
+       },
+       {
+        "cls": "mx-fnc",
+        "n": 5,
+        "hauteurs": [
+         19.9,
+         23.5
+        ],
+        "largeurMax": 211.5
+       },
+       {
+        "cls": "mx-sc",
+        "n": 4,
+        "hauteurs": [
+         91.1,
+         148.2,
+         172.2
+        ],
+        "largeurMax": 490.9
+       },
+       {
+        "cls": "mx-sc-m",
+        "n": 4,
+        "hauteurs": [
+         91.1,
+         148.2,
+         172.2
+        ],
+        "largeurMax": 490.9
+       },
+       {
+        "cls": "mx-sc-t",
+        "n": 4,
+        "hauteurs": [
+         21.9,
+         24.6
+        ],
+        "largeurMax": 460.9
+       },
+       {
+        "cls": "mx-sc-s",
+        "n": 4,
+        "hauteurs": [
+         21.8
+        ],
+        "largeurMax": 460.9
+       },
+       {
+        "cls": "mx-car",
+        "n": 4,
+        "hauteurs": [
+         30.8,
+         43.8
+        ],
+        "largeurMax": 391.1
+       },
+       {
+        "cls": "mx-sd-sec",
+        "n": 4,
+        "hauteurs": [
+         48.8,
+         94.8,
+         160.5,
+         176
+        ],
+        "largeurMax": 391.1
+       },
+       {
+        "cls": "mx-scrim",
+        "n": 4,
+        "hauteurs": [
+         900
+        ],
+        "largeurMax": 1280
+       },
+       {
+        "cls": "mx-sc-k",
+        "n": 3,
+        "hauteurs": [
+         19.9
+        ],
+        "largeurMax": 460.9
+       },
+       {
+        "cls": "mx-pd-free",
+        "n": 3,
+        "hauteurs": [
+         46
+        ],
+        "largeurMax": 490.9
+       },
+       {
+        "cls": "mx-sd-r",
+        "n": 3,
+        "hauteurs": [
+         57.1,
+         62
+        ],
+        "largeurMax": 367.1
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n4-ma-plan-1280-dunkel",
+     "nr": "n4-ma-plan",
+     "drole": "mitarbeiter",
+     "schritte": [],
+     "thema": "dark",
+     "navigiert": false,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 7,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 232
+     },
+     "texte": "JOSAN COCKPIT Heute Plan Stunden Team 1 Tank Material DH Dorian Hellmann Profil",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 19
+     },
+     "lesungen": {
+      "appStateAller": 12,
+      "appStateClefs": 28,
+      "appStateOktett": 3119,
+      "chatKonv": {
+       "aller": 2,
+       "clefs": 13,
+       "oktett": 4
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 2,
+       "clefs": 1,
+       "oktett": 1124
+      },
+      "groesserAller": 7,
+      "schwersterAller": 1977
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "",
+        "n": 3,
+        "manquePx": [
+         16,
+         16,
+         19
+        ]
+       },
+       {
+        "cls": "mx-hero",
+        "n": 1,
+        "manquePx": [
+         18
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 281,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "contenuHauteur": 1323,
+      "contenuLargeur": 1280,
+      "classesFrequentes": [
+       {
+        "cls": "mx-tx",
+        "n": 10,
+        "hauteurs": [
+         37.9,
+         40.1,
+         78.1
+        ],
+        "largeurMax": 377.5
+       },
+       {
+        "cls": "mx-day",
+        "n": 7,
+        "hauteurs": [
+         75.7
+        ],
+        "largeurMax": 58.1
+       },
+       {
+        "cls": "mx-card",
+        "n": 6,
+        "hauteurs": [
+         44,
+         68,
+         142.3,
+         280.2,
+         405.1,
+         415.5
+        ],
+        "largeurMax": 535.5
+       },
+       {
+        "cls": "mx-row",
+        "n": 6,
+        "hauteurs": [
+         60.1
+        ],
+        "largeurMax": 428.5
+       },
+       {
+        "cls": "mx-ri",
+        "n": 6,
+        "hauteurs": [
+         32
+        ],
+        "largeurMax": 32
+       },
+       {
+        "cls": "mx-sec-h",
+        "n": 5,
+        "hauteurs": [
+         46.6,
+         56
+        ],
+        "largeurMax": 535.5
+       },
+       {
+        "cls": "mx-lage-h",
+        "n": 3,
+        "hauteurs": [
+         92.5
+        ],
+        "largeurMax": 126.8
+       },
+       {
+        "cls": "mx-lage-d",
+        "n": 3,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 108
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n5-abwesenheiten-375-hell",
+     "nr": "n5-abwesenheiten",
+     "drole": "master",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 13,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [
+       "abw-filter"
+      ],
+      "breite": 375
+     },
+     "texte": "Kommunikation Team WhatsApp Bestätigungen Durchführung Anträge Abwesenheiten TEAM ONLINE Team & Nachrichten Gerade niemand sonst verbunden Sobald sich eine Kollegin oder ein Kollege der Disposition anmeldet, erscheint sie hier — ein Klick, und ihr schreibt euch. 👥 Übersicht 🕐 Zeiterfassung 🔍 ABWESENHEITEN — WER FEHLT WANN nur aktuelle & kommende Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen). Heute abwesend (0): niemand — alle an Bord 💪 Alle Mitarbeiter ▾ ⬇ CSV-Export 🖨 Drucken 🏖 URLAUB (GENEHMIGT) (1) MITARBEITER VON BIS STATUS Timon Neuber 26.11.26 26.11.26 · 1 Tag kommend 🤒 KRANK (BESTÄTIGT) (0) Niemand — zurzeit keine Einträge. ⛔ NICHT VERFÜGBAR (SELBST GEMELDET) (0) Niemand — zurzeit keine Einträge. JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 20
+     },
+     "lesungen": {
+      "appStateAller": 14,
+      "appStateClefs": 34,
+      "appStateOktett": 234660,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "",
+        "n": 1,
+        "manquePx": [
+         252
+        ]
+       }
+      ],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 146,
+      "nCoupes": 1,
+      "nDehors": 13,
+      "contenuHauteur": 1838,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "zentrale-glied",
+        "n": 6,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 117.3
+       },
+       {
+        "cls": "zentrale-glied-text",
+        "n": 6,
+        "hauteurs": [
+         16.9
+        ],
+        "largeurMax": 97.3
+       },
+       {
+        "cls": "zentrale-glied-t",
+        "n": 6,
+        "hauteurs": [
+         16.9
+        ],
+        "largeurMax": 97.3
+       },
+       {
+        "cls": "sec",
+        "n": 4,
+        "hauteurs": [
+         168,
+         279.2,
+         533.3
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "sec-h",
+        "n": 4,
+        "hauteurs": [
+         89.2,
+         143.2
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "sec-n",
+        "n": 4,
+        "hauteurs": [
+         36
+        ],
+        "largeurMax": 36
+       },
+       {
+        "cls": "sec-t",
+        "n": 4,
+        "hauteurs": [
+         18.2
+        ],
+        "largeurMax": 325
+       },
+       {
+        "cls": "sec-b",
+        "n": 4,
+        "hauteurs": [
+         76.8,
+         188,
+         388.1
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "hint",
+        "n": 3,
+        "hauteurs": [
+         40.8,
+         135.1
+        ],
+        "largeurMax": 325
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n5-abwesenheiten-375-dunkel",
+     "nr": "n5-abwesenheiten",
+     "drole": "master",
+     "schritte": [],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 13,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [
+       "abw-filter"
+      ],
+      "breite": 375
+     },
+     "texte": "Kommunikation Team WhatsApp Bestätigungen Durchführung Anträge Abwesenheiten TEAM ONLINE Team & Nachrichten Gerade niemand sonst verbunden Sobald sich eine Kollegin oder ein Kollege der Disposition anmeldet, erscheint sie hier — ein Klick, und ihr schreibt euch. 👥 Übersicht 🕐 Zeiterfassung 🔍 ABWESENHEITEN — WER FEHLT WANN nur aktuelle & kommende Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen). Heute abwesend (0): niemand — alle an Bord 💪 Alle Mitarbeiter ▾ ⬇ CSV-Export 🖨 Drucken 🏖 URLAUB (GENEHMIGT) (1) MITARBEITER VON BIS STATUS Timon Neuber 26.11.26 26.11.26 · 1 Tag kommend 🤒 KRANK (BESTÄTIGT) (0) Niemand — zurzeit keine Einträge. ⛔ NICHT VERFÜGBAR (SELBST GEMELDET) (0) Niemand — zurzeit keine Einträge. JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 20
+     },
+     "lesungen": {
+      "appStateAller": 14,
+      "appStateClefs": 34,
+      "appStateOktett": 234660,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "",
+        "n": 1,
+        "manquePx": [
+         252
+        ]
+       }
+      ],
+      "vw": 375,
+      "docW": 375,
+      "deborde": 0,
+      "nVisibles": 146,
+      "nCoupes": 1,
+      "nDehors": 13,
+      "contenuHauteur": 1838,
+      "contenuLargeur": 375,
+      "classesFrequentes": [
+       {
+        "cls": "zentrale-glied",
+        "n": 6,
+        "hauteurs": [
+         44
+        ],
+        "largeurMax": 117.3
+       },
+       {
+        "cls": "zentrale-glied-text",
+        "n": 6,
+        "hauteurs": [
+         16.9
+        ],
+        "largeurMax": 97.3
+       },
+       {
+        "cls": "zentrale-glied-t",
+        "n": 6,
+        "hauteurs": [
+         16.9
+        ],
+        "largeurMax": 97.3
+       },
+       {
+        "cls": "sec",
+        "n": 4,
+        "hauteurs": [
+         168,
+         279.2,
+         533.3
+        ],
+        "largeurMax": 355
+       },
+       {
+        "cls": "sec-h",
+        "n": 4,
+        "hauteurs": [
+         89.2,
+         143.2
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "sec-n",
+        "n": 4,
+        "hauteurs": [
+         36
+        ],
+        "largeurMax": 36
+       },
+       {
+        "cls": "sec-t",
+        "n": 4,
+        "hauteurs": [
+         18.2
+        ],
+        "largeurMax": 325
+       },
+       {
+        "cls": "sec-b",
+        "n": 4,
+        "hauteurs": [
+         76.8,
+         188,
+         388.1
+        ],
+        "largeurMax": 353
+       },
+       {
+        "cls": "hint",
+        "n": 3,
+        "hauteurs": [
+         40.8,
+         135.1
+        ],
+        "largeurMax": 325
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n5-abwesenheiten-1280-hell",
+     "nr": "n5-abwesenheiten",
+     "drole": "master",
+     "schritte": [],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 13,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [
+       "abw-filter"
+      ],
+      "breite": 1000
+     },
+     "texte": "Kommunikation Team Chats, Postfach und Anfragen der Mitarbeiter. WhatsApp Der Wochenplan für WhatsApp. Bestätigungen Wer seinen Einsatz noch nicht bestätigt hat. Durchführung Durchführungs-Board und Zeiterfassung. Anträge Anträge der Mitarbeiter. Abwesenheiten Urlaub, Krankheit, Abwesenheiten. TEAM ONLINE Team & Nachrichten Gerade niemand sonst verbunden Sobald sich eine Kollegin oder ein Kollege der Disposition anmeldet, erscheint sie hier — ein Klick, und ihr schreibt euch. 👥 Übersicht 🕐 Zeiterfassung 🔍 / ABWESENHEITEN — WER FEHLT WANN nur aktuelle & kommende Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen). Heute abwesend (0): niemand — alle an Bord 💪 Alle Mitarbeiter ▾ ⬇ CSV-Export 🖨 Drucken 🏖 URLAUB (GENEHMIGT) (1) MITARBEITER VON BIS QUELLE STATUS Timon Neuber 26.11.26 26.11.26 · 1 Tag vom Mitarbeiter beantragt kommend 🤒 KRANK (BESTÄTIGT) (0) Niemand — zurzeit keine Einträge. ⛔ NICHT VERFÜGBAR (SELBST GEMELDET) (0) Niemand — zurzeit keine Einträge. JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 21
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 34,
+      "appStateOktett": 234638,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "zentrale-glied-u",
+        "n": 6,
+        "manquePx": [
+         112,
+         150,
+         163,
+         197,
+         206,
+         218
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 173,
+      "nCoupes": 6,
+      "nDehors": 0,
+      "contenuHauteur": 1525,
+      "contenuLargeur": 1000,
+      "classesFrequentes": [
+       {
+        "cls": "zentrale-glied",
+        "n": 6,
+        "hauteurs": [
+         34
+        ],
+        "largeurMax": 111.4
+       },
+       {
+        "cls": "zentrale-glied-text",
+        "n": 6,
+        "hauteurs": [
+         16.3
+        ],
+        "largeurMax": 91.4
+       },
+       {
+        "cls": "zentrale-glied-t",
+        "n": 6,
+        "hauteurs": [
+         16.3
+        ],
+        "largeurMax": 91.4
+       },
+       {
+        "cls": "zentrale-glied-u",
+        "n": 6,
+        "hauteurs": [
+         1
+        ],
+        "largeurMax": 1
+       },
+       {
+        "cls": "mbt",
+        "n": 5,
+        "hauteurs": [
+         40
+        ],
+        "largeurMax": 40
+       },
+       {
+        "cls": "sec",
+        "n": 4,
+        "hauteurs": [
+         147.1,
+         180,
+         270.4
+        ],
+        "largeurMax": 948
+       },
+       {
+        "cls": "sec-h",
+        "n": 4,
+        "hauteurs": [
+         65
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "sec-n",
+        "n": 4,
+        "hauteurs": [
+         36
+        ],
+        "largeurMax": 36
+       },
+       {
+        "cls": "sec-t",
+        "n": 4,
+        "hauteurs": [
+         18.2
+        ],
+        "largeurMax": 860
+       },
+       {
+        "cls": "sec-b",
+        "n": 4,
+        "hauteurs": [
+         80.1,
+         113,
+         203.4
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "hint",
+        "n": 3,
+        "hauteurs": [
+         40.1,
+         76.4
+        ],
+        "largeurMax": 640
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    },
+    {
+     "tag": "ein-n5-abwesenheiten-1280-dunkel",
+     "nr": "n5-abwesenheiten",
+     "drole": "master",
+     "schritte": [],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 13,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [
+       "abw-filter"
+      ],
+      "breite": 1000
+     },
+     "texte": "Kommunikation Team Chats, Postfach und Anfragen der Mitarbeiter. WhatsApp Der Wochenplan für WhatsApp. Bestätigungen Wer seinen Einsatz noch nicht bestätigt hat. Durchführung Durchführungs-Board und Zeiterfassung. Anträge Anträge der Mitarbeiter. Abwesenheiten Urlaub, Krankheit, Abwesenheiten. TEAM ONLINE Team & Nachrichten Gerade niemand sonst verbunden Sobald sich eine Kollegin oder ein Kollege der Disposition anmeldet, erscheint sie hier — ein Klick, und ihr schreibt euch. 👥 Übersicht 🕐 Zeiterfassung 🔍 / ABWESENHEITEN — WER FEHLT WANN nur aktuelle & kommende Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen). Heute abwesend (0): niemand — alle an Bord 💪 Alle Mitarbeiter ▾ ⬇ CSV-Export 🖨 Drucken 🏖 URLAUB (GENEHMIGT) (1) MITARBEITER VON BIS QUELLE STATUS Timon Neuber 26.11.26 26.11.26 · 1 Tag vom Mitarbeiter beantragt kommend 🤒 KRANK (BESTÄTIGT) (0) Niemand — zurzeit keine Einträge. ⛔ NICHT VERFÜGBAR (SELBST GEMELDET) (0) Niemand — zurzeit keine Einträge. JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 21
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 34,
+      "appStateOktett": 234638,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "coupesListe": [
+       {
+        "cls": "zentrale-glied-u",
+        "n": 6,
+        "manquePx": [
+         112,
+         150,
+         163,
+         197,
+         206,
+         218
+        ]
+       }
+      ],
+      "vw": 1280,
+      "docW": 1280,
+      "deborde": 0,
+      "nVisibles": 174,
+      "nCoupes": 6,
+      "nDehors": 0,
+      "contenuHauteur": 1525,
+      "contenuLargeur": 1000,
+      "classesFrequentes": [
+       {
+        "cls": "zentrale-glied",
+        "n": 6,
+        "hauteurs": [
+         34
+        ],
+        "largeurMax": 111.4
+       },
+       {
+        "cls": "zentrale-glied-text",
+        "n": 6,
+        "hauteurs": [
+         16.3
+        ],
+        "largeurMax": 91.4
+       },
+       {
+        "cls": "zentrale-glied-t",
+        "n": 6,
+        "hauteurs": [
+         16.3
+        ],
+        "largeurMax": 91.4
+       },
+       {
+        "cls": "zentrale-glied-u",
+        "n": 6,
+        "hauteurs": [
+         1
+        ],
+        "largeurMax": 1
+       },
+       {
+        "cls": "mbt",
+        "n": 5,
+        "hauteurs": [
+         40
+        ],
+        "largeurMax": 40
+       },
+       {
+        "cls": "sec",
+        "n": 4,
+        "hauteurs": [
+         147.1,
+         180,
+         270.4
+        ],
+        "largeurMax": 948
+       },
+       {
+        "cls": "sec-h",
+        "n": 4,
+        "hauteurs": [
+         65
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "sec-n",
+        "n": 4,
+        "hauteurs": [
+         36
+        ],
+        "largeurMax": 36
+       },
+       {
+        "cls": "sec-t",
+        "n": 4,
+        "hauteurs": [
+         18.2
+        ],
+        "largeurMax": 860
+       },
+       {
+        "cls": "sec-b",
+        "n": 4,
+        "hauteurs": [
+         80.1,
+         113,
+         203.4
+        ],
+        "largeurMax": 946
+       },
+       {
+        "cls": "hint",
+        "n": 3,
+        "hauteurs": [
+         40.1,
+         76.4
+        ],
+        "largeurMax": 640
+       }
+      ]
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "aus"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+BRUIT MESURE (champs qui bougent d'une passe a l'autre, sur le MEME arbre) :
+    .lesungen.appStateAller
+    .lesungen.appStateOktett
+    .serverSah.fuhrparkLesungen
+    .texte
+   total ecarts de bruit : prod 19, gel 16
+
+=== PROD contre GEL FINAL, passe 1 : 32 ecart(s) HORS BRUIT (60 bruts) ===
+  ('noms', 'n2-team', "{'scroll': 1280, 'sicht': 1280}", 'dark', 7)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n2-team', "{'scroll': 1280, 'sicht': 1280}", 'light', 6)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n2-team', "{'scroll': 375, 'sicht': 375}", 'dark', 5)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n2-team', "{'scroll': 375, 'sicht': 375}", 'light', 4)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n3-stamm', "{'scroll': 1280, 'sicht': 1280}", 'dark', 11)
+      .mess.classesFrequentes[0].n           '1120' -> '1126'
+      .mess.nVisibles                        '8662' -> '8678'
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n3-stamm', "{'scroll': 1280, 'sicht': 1280}", 'light', 10)
+      .mess.classesFrequentes[0].n           '1120' -> '1126'
+      .mess.nVisibles                        '8661' -> '8677'
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n3-stamm', "{'scroll': 375, 'sicht': 375}", 'dark', 9)
+      .mess.classesFrequentes[0].n           '1120' -> '1126'
+      .mess.nVisibles                        '8639' -> '8655'
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n3-stamm', "{'scroll': 375, 'sicht': 375}", 'light', 8)
+      .mess.classesFrequentes[0].n           '1120' -> '1126'
+      .mess.nVisibles                        '8639' -> '8655'
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n5-abwesenheiten', "{'scroll': 1280, 'sicht': 1280}", 'dark', 19)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n5-abwesenheiten', "{'scroll': 1280, 'sicht': 1280}", 'light', 18)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n5-abwesenheiten', "{'scroll': 375, 'sicht': 375}", 'dark', 17)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n5-abwesenheiten', "{'scroll': 375, 'sicht': 375}", 'light', 16)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+
+=== PROD contre GEL FINAL, passe 2 : 32 ecart(s) HORS BRUIT (51 bruts) ===
+  ('noms', 'n2-team', "{'scroll': 1280, 'sicht': 1280}", 'dark', 7)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n2-team', "{'scroll': 1280, 'sicht': 1280}", 'light', 6)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n2-team', "{'scroll': 375, 'sicht': 375}", 'dark', 5)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n2-team', "{'scroll': 375, 'sicht': 375}", 'light', 4)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n3-stamm', "{'scroll': 1280, 'sicht': 1280}", 'dark', 11)
+      .mess.classesFrequentes[0].n           '1120' -> '1126'
+      .mess.nVisibles                        '8662' -> '8678'
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n3-stamm', "{'scroll': 1280, 'sicht': 1280}", 'light', 10)
+      .mess.classesFrequentes[0].n           '1120' -> '1126'
+      .mess.nVisibles                        '8661' -> '8677'
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n3-stamm', "{'scroll': 375, 'sicht': 375}", 'dark', 9)
+      .mess.classesFrequentes[0].n           '1120' -> '1126'
+      .mess.nVisibles                        '8639' -> '8655'
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n3-stamm', "{'scroll': 375, 'sicht': 375}", 'light', 8)
+      .mess.classesFrequentes[0].n           '1120' -> '1126'
+      .mess.nVisibles                        '8639' -> '8655'
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n5-abwesenheiten', "{'scroll': 1280, 'sicht': 1280}", 'dark', 19)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n5-abwesenheiten', "{'scroll': 1280, 'sicht': 1280}", 'light', 18)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n5-abwesenheiten', "{'scroll': 375, 'sicht': 375}", 'dark', 17)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
+  ('noms', 'n5-abwesenheiten', "{'scroll': 375, 'sicht': 375}", 'light', 16)
+      .nWarnSitzung                          '2' -> '1'
+      .warnSitzung.len                       '1' -> '0'
