@@ -142,3 +142,5 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T13:45:48Z (M4) RETOUR URGENT mae:client (V1) : capture du propriétaire « Versand unvollständig … Sendezeit nicht gespeichert » au clic Plan senden ; ce toast n'existe que sous mae:client (planSenden.js:905, branche maeAn). Retour écrit au journal V1 : value - 'mae:client', staging puis prod. Demande du propriétaire : « hotfix à traiter urgemment ».
 - 2026-11-16T13:45:49Z (M4) RETOUR mae:client FAIT staging + prod (prod 565 clés e3d68702b159). Plan senden revient au chemin du 38.
 - 2026-11-16T13:51:38Z (M4) V2.b VERROU : 8 clés (journal-allumage/V2.md, V2-patch.json) ; prod AVANT e3d68702b159 → APRÈS 9765349a5688 ; staging après B3.c ; V2.f2 (essai de geste) avant prod. Phrase propriétaire 07:55:38Z ; CTRL bh38.
+- 2026-11-16T14:08:47Z (M4) HF2.d STAGING : migration 20261116140100 (branche m6/hf2-wa-ohne-1116 @7c9ccd898a, CTRL qh82 CONFORME) ; retour sans DELETE = permission vidée. Puis mae:client au staging.
+- 2026-11-16T14:08:59Z (M4) HF2.d STAGING : migration posée + mae:client remis (staging 571, 337c8678b379).

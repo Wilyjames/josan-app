@@ -232,12 +232,12 @@
    "phase": "Hotfix (voie parallèle)",
    "quoi": "Cause racine TROUVÉE (DIAG 2trv) : AUS-06 (app_state.lesbar_ohne_else = ein) ferme state:wa_ohne, absente de app_state_lese_rest (oubliée par 432940). Banc PGlite 3/3. Attend la relecture CTRL.",
    "qui": "DIAG (via M6)",
-   "controle": "CTRL",
+   "controle": "CTRL qh82 relu (AUS-06 liste state:wa exact)",
    "apres": [
     "HF2.a"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T14:09:29Z",
    "preuve": "m6/diag-hf2b-1116 @e62c9597af",
    "prevu": "",
    "attendu": "",
@@ -249,13 +249,13 @@
    "phase": "Hotfix (voie parallèle)",
    "quoi": "Migration 1 ligne : insert into app_state_lese_rest ('state:wa_ohne','*',…) on conflict do nothing ; banc e62c9597af ; retour SANS DELETE (règle prod) ; CONFORME CTRL ; branche de hotfix, migration propre",
    "qui": "lot hotfix",
-   "controle": "CTRL",
+   "controle": "CTRL qh82 CONFORME",
    "apres": [
     "HF2.b"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T14:09:30Z",
+   "preuve": "m6/hf2-wa-ohne-1116 @7c9ccd898a",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -264,13 +264,13 @@
   {
    "id": "HF2.d",
    "phase": "Hotfix (voie parallèle)",
-   "quoi": "Staging : pose de la migration (poser.sh) + mae:client au staging ; essai « Plan senden » sur une semaine test (banc de geste) ; lecture state:wa_ohne",
+   "quoi": "Staging : migration 20261116140100 POSÉE + mae:client remis (14:08Z, 337c8678b379). Reste : essai « Plan senden » au staging (fenêtre autorisée ou propriétaire) + err24 staging",
    "qui": "M4",
    "controle": "M6 + CTRL",
    "apres": [
     "HF2.c"
    ],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
    "preuve": "",
    "prevu": "",
@@ -729,12 +729,11 @@
   {
    "id": "B3.a",
    "phase": "B3 staging (demande du propriétaire)",
-   "quoi": "Cartes B3 REFAITES sur le staging réel après retour mae:client (AUS 570 clés 6d6e49999f6b, EIN +1) puis capture NAV37",
+   "quoi": "Cartes B3 : staging revenu à 337c8678b379 (mae:client remis par HF2.d) → les cartes d'origine AUS 337c8678b379 / EIN ec6b7c6af4b7 (CTRL 5h9n) redeviennent valables ; capture NAV37 sur celles-là",
    "qui": "M6.nav37",
    "controle": "CTRL",
    "apres": [
-    "V2.a",
-    "HF2.a"
+    "V2.a"
    ],
    "etat": "A_FAIRE",
    "heure": "",

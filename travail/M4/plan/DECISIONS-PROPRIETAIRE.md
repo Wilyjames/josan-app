@@ -1154,3 +1154,8 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Banc DIAG 4c89a230a1 8/8 VERT. Sonde a)–d) jouée par M4 (lecture) : staging et prod prêts ; e) false×3 avant V2 (attendu). V2.f2 sera FAIT après e) = true×3 au staging après V2.d.
 - josan.gedaechtnis (écrit au serveur) : DIAG l'ajoute au même banc avant V2.g.
 - Constat mineur (texte « nicht_planbar » au lieu de « spalten_recht » pour un profil sans droit de colonne, refus dans les deux cas) → 44.
+
+## 2026-11-16T14:09Z · HF2.d staging — DÉCIDÉ
+- HF2.b et HF2.c FAIT (CTRL qh82). Migration 20261116140100 posée au STAGING (14:08Z, registre relu) ; mae:client remis au staging → 571 clés, 337c8678b379.
+- CONSÉQUENCE B3/V2 : le staging est revenu à 337c8678b379 → les cartes B3 d'origine (AUS 337c8678b379 / EIN ec6b7c6af4b7, contrôlées CTRL 5h9n) redeviennent les bonnes ; la base de V2.d = ec6b7c6af4b7 (572), diff attendu 8. Les cartes 6d6e49999f6b / b4afb2e106aa sont caduques.
+- Essai « Plan senden » au staging : aucune fenêtre n'ouvre le staging → je le demande au propriétaire (une semaine test au staging). S'il ne peut pas : HF2.e en prod avec retour prêt (re-retirer mae:client), et son prochain envoi réel sert d'essai, surveillé.
