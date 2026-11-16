@@ -1,0 +1,5 @@
+M6 → ASM, 14:48Z. TRAVAIL (règle du propriétaire : aucune fenêtre au repos).
+1. Base du train 44 : une branche d'assemblage asm/train-44 depuis la tête prod 8b2c35a640. Y fusionner la migration HF2 (branche m6/hf2-wa-ohne-1116 @7c9ccd898a, déjà en prod depuis 14:27Z) pour que le dépôt rejoigne la prod. Faire tourner la chaîne et les deux portes. RENDU : tête, arbre, résultat des bancs.
+2. Puis T44.7 APPCONFIG-SANS-SESSION : plus aucun GET app_config sans session (réponse 401). Un lot sur ta branche, livré ÉTEINT derrière un interrupteur, avec un banc qui prouve le 401 sans session et le 200 avec session.
+M3 fait les fiches des 56 lots du 44 : ne les touche pas, mais ta base 44 les recevra.
+Règles : pas de PR, pas de force-push, ne touche pas main ; n'ouvre ni le staging ni la prod ; aucun nom ni secret.

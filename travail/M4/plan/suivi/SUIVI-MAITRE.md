@@ -167,7 +167,7 @@
 | T44.4 | lohn:teamleiter_lesen : un seul geste, 3 droits par l'écran des droits, SANS rejouer 433690 | M6 (par l'écran) | M5 | A_FAIRE |  |  |
 | T44.5 | lohn:urlaub_kuerzung_entscheidung (par l'écran) | M6 | M5 | A_FAIRE |  |  |
 | T44.6 | NOMS-1, NOMS-2a, NOMS-3b (b10add90a6 CONFORME), NOMS-3b', NOMS-3c ; les 2 sources de noms sortent du dépôt | M5 / M1.liaison-m3 | CTRL | A_FAIRE |  |  |
-| T44.7 | APPCONFIG-SANS-SESSION : plus de GET app_config sans session (401) | lot 44 | CTRL | A_FAIRE |  |  |
+| T44.7 | APPCONFIG-SANS-SESSION : plus de GET app_config sans session (401) | ASM | CTRL | A_FAIRE |  |  |
 | T44.8 | Scanner v4 : lit aussi supabase/functions/ et les interrupteurs hors read_from (VITE_*, waechter_uhr, kollision_spur…) | CTRL | M6 gr5k 2e méthode + lecture M4 LECTURE-HORS-READ_FROM-M4.md | FAIT | 2026-11-16T11:21:08Z | travail/M4/controle/SCANNER-V4-HORS-READ_FROM.md |
 | T44.9 | Écran mort MQ_PROFIL : chercher toutes les zones jamais affichées ; refaire P60, P64, FZ-08, FZ-09, P57 A, I5 dans le vrai écran | DIAG | CTRL | A_FAIRE |  |  |
 | T44.10 | 12 portes C15 encore scharf=false : inventaire et décision | M6 | CTRL | A_FAIRE |  |  |

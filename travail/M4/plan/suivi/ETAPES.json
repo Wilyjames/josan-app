@@ -1790,7 +1790,7 @@
    "id": "T44.7",
    "phase": "Train 44",
    "quoi": "APPCONFIG-SANS-SESSION : plus de GET app_config sans session (401)",
-   "qui": "lot 44",
+   "qui": "ASM",
    "controle": "CTRL",
    "apres": [],
    "etat": "A_FAIRE",
