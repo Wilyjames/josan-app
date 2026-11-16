@@ -1,0 +1,459 @@
+{
+ "saetze": [
+  {
+   "name": "n91",
+   "cle": "lohn:einstellungen",
+   "basis": {},
+   "laeufe": [
+    {
+     "tag": "aus-n1-lohneinstellungen-375-hell",
+     "nr": "n1-lohneinstellungen",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": false,
+     "zeilen": [],
+     "mass": null,
+     "texte": null,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 124
+     },
+     "lesungen": {
+      "appStateAller": 80,
+      "appStateClefs": 57,
+      "appStateOktett": 8572013,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 8325758
+     },
+     "restFehler": [],
+     "mess": {
+      "lignes": [
+       {
+        "id": "A18-eur-max",
+        "da": false
+       },
+       {
+        "id": "A15-vma",
+        "da": false
+       },
+       {
+        "id": "A15-ln-vma-satz",
+        "da": false
+       },
+       {
+        "id": "A15-aussendienst",
+        "da": false
+       },
+       {
+        "id": "F1-minijob",
+        "da": false
+       }
+      ],
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 342,
+      "nCoupes": 1,
+      "nDehors": 53,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-n1-lohneinstellungen-1280-hell",
+     "nr": "n1-lohneinstellungen",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": false,
+     "zeilen": [],
+     "mass": null,
+     "texte": null,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 52,
+      "appStateOktett": 243258,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "lignes": [
+       {
+        "id": "A18-eur-max",
+        "da": false
+       },
+       {
+        "id": "A15-vma",
+        "da": false
+       },
+       {
+        "id": "A15-ln-vma-satz",
+        "da": false
+       },
+       {
+        "id": "A15-aussendienst",
+        "da": false
+       },
+       {
+        "id": "F1-minijob",
+        "da": false
+       }
+      ],
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 364,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "ein-n1-lohneinstellungen-375-hell",
+     "nr": "n1-lohneinstellungen",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 1,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 2057
+     },
+     "texte": "A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) →",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 53,
+      "appStateOktett": 243282,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "lignes": [
+       {
+        "id": "A18-eur-max",
+        "da": true,
+        "montants": [
+         "100 €"
+        ],
+        "nMontants": 1,
+        "h": 90,
+        "w": 2057.4,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": false,
+        "coupe": false
+       },
+       {
+        "id": "A15-vma",
+        "da": true,
+        "montants": [
+         "14 €"
+        ],
+        "nMontants": 1,
+        "h": 90,
+        "w": 2057.4,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": false,
+        "coupe": false
+       },
+       {
+        "id": "A15-ln-vma-satz",
+        "da": true,
+        "montants": [
+         "8 €"
+        ],
+        "nMontants": 1,
+        "h": 90,
+        "w": 2057.4,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": false,
+        "coupe": false
+       },
+       {
+        "id": "A15-aussendienst",
+        "da": true,
+        "montants": [
+         "8 €"
+        ],
+        "nMontants": 1,
+        "h": 90,
+        "w": 2057.4,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": false,
+        "coupe": false
+       },
+       {
+        "id": "F1-minijob",
+        "da": true,
+        "montants": [
+         "603 €"
+        ],
+        "nMontants": 1,
+        "h": 138.1,
+        "w": 2057.4,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": false,
+        "coupe": false
+       }
+      ],
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 422,
+      "nCoupes": 0,
+      "nDehors": 318,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 375,
+      "sicht": 375
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-n1-lohneinstellungen-1280-hell",
+     "nr": "n1-lohneinstellungen",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 1,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 902
+     },
+     "texte": "A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) →",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 36
+     },
+     "lesungen": {
+      "appStateAller": 23,
+      "appStateClefs": 53,
+      "appStateOktett": 243262,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "lignes": [
+       {
+        "id": "A18-eur-max",
+        "da": true,
+        "montants": [
+         "100 €"
+        ],
+        "nMontants": 1,
+        "h": 123.6,
+        "w": 902,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": true,
+        "coupe": false
+       },
+       {
+        "id": "A15-vma",
+        "da": true,
+        "montants": [
+         "14 €"
+        ],
+        "nMontants": 1,
+        "h": 142.2,
+        "w": 902,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": true,
+        "coupe": false
+       },
+       {
+        "id": "A15-ln-vma-satz",
+        "da": true,
+        "montants": [
+         "8 €"
+        ],
+        "nMontants": 1,
+        "h": 123.6,
+        "w": 902,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": true,
+        "coupe": false
+       },
+       {
+        "id": "A15-aussendienst",
+        "da": true,
+        "montants": [
+         "8 €"
+        ],
+        "nMontants": 1,
+        "h": 105,
+        "w": 902,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": true,
+        "coupe": false
+       },
+       {
+        "id": "F1-minijob",
+        "da": true,
+        "montants": [
+         "603 €"
+        ],
+        "nMontants": 1,
+        "h": 226,
+        "w": 902,
+        "fs": "13px",
+        "ff": "Inter, system-ui, -apple-sys",
+        "dansEcran": true,
+        "coupe": false
+       }
+      ],
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 444,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1280,
+      "sicht": 1280
+     },
+     "cleWert": "ein"
+    }
+   ]
+  }
+ ]
+}
