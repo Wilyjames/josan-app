@@ -1159,3 +1159,8 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - HF2.b et HF2.c FAIT (CTRL qh82). Migration 20261116140100 posée au STAGING (14:08Z, registre relu) ; mae:client remis au staging → 571 clés, 337c8678b379.
 - CONSÉQUENCE B3/V2 : le staging est revenu à 337c8678b379 → les cartes B3 d'origine (AUS 337c8678b379 / EIN ec6b7c6af4b7, contrôlées CTRL 5h9n) redeviennent les bonnes ; la base de V2.d = ec6b7c6af4b7 (572), diff attendu 8. Les cartes 6d6e49999f6b / b4afb2e106aa sont caduques.
 - Essai « Plan senden » au staging : aucune fenêtre n'ouvre le staging → je le demande au propriétaire (une semaine test au staging). S'il ne peut pas : HF2.e en prod avec retour prêt (re-retirer mae:client), et son prochain envoi réel sert d'essai, surveillé.
+
+## 2026-11-16T14:15Z · HF2 essai + suite — DÉCIDÉ (propriétaire : « je ne peux pas, fais-le toi-même »)
+- Essai fait par M4 au niveau du juge serveur (travail/M4/pose/logs/hf2/essai-ecriture-M4.md) : prod = défaut reproduit (wa_ohne false), staging réparé = true. Tient lieu de l'essai « Plan senden ».
+- HF2.e après err24 staging +15 (≈14:25Z) : migration en prod, relecture du juge (attendu true), puis mae:client remis en prod. Prod 565 → 566, md5 attendu 801220a38c1e (= V1 d'origine).
+- CHAÎNE : avec mae:client de retour, la chaîne d'ORIGINE revient (V1 801220a38c1e, V2 0c3bc821d52a, V3 aaab743c486c, V4 6ec8b969c1db, V5 eed6182cfd61, V5b.11/12 046df640b08f, V6 fc3611bb70a2) — c'est aussi la carte sur laquelle V2.a a été mesuré. CTRL la remet en vigueur dans VAGUES-43, M6 2e méthode, AVANT V2.g. V2.b : patch 8 clés inchangé, base 801220a38c1e.

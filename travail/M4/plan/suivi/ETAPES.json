@@ -264,7 +264,7 @@
   {
    "id": "HF2.d",
    "phase": "Hotfix (voie parallèle)",
-   "quoi": "Staging : migration 20261116140100 POSÉE + mae:client remis (14:08Z, 337c8678b379). Reste : essai « Plan senden » au staging (fenêtre autorisée ou propriétaire) + err24 staging",
+   "quoi": "Staging : migration posée + mae:client remis (14:08Z) ; essai d'écriture M4 au juge serveur (staging true / prod false) ; err24 staging +2/+15",
    "qui": "M4",
    "controle": "M6 + CTRL",
    "apres": [
@@ -281,7 +281,7 @@
   {
    "id": "HF2.e",
    "phase": "Hotfix (voie parallèle)",
-   "quoi": "Prod : réparation puis ré-allumage de mae:client (md5 avant/après, err24 +2/+15)",
+   "quoi": "Prod : migration 20261116140100, relecture du juge (true), puis mae:client (AVANT e3d68702b159 → APRÈS 801220a38c1e) ; err24 +2/+15 ; chaîne d'origine remise par CTRL",
    "qui": "M4",
    "controle": "M6 2e méthode",
    "apres": [
