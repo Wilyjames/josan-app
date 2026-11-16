@@ -1,0 +1,11 @@
+/* HOTFIX 16.11 (M4, capture du propriétaire) : au téléphone, une ligne « Geleistet » avec un statut long
+   (« zählt erst nach Prüfung ») écrasait le nom de la Baustelle à une lettre par ligne. Le statut passe
+   SOUS le nom (colonne 2, ligne 2), le nom tient sur une ligne avec « … ». Seules les lignes-boutons (pas .st). */
+.maapp.maapp .mx-srow .mx-tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:599px){
+  .maapp.maapp .mx-srow:not(.st){display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--sp-3);row-gap:var(--sp-1)}
+  .maapp.maapp .mx-srow:not(.st) .mx-sdt{grid-column:1;grid-row:1 / span 2;align-self:center}
+  .maapp.maapp .mx-srow:not(.st) .mx-tx{grid-column:2;grid-row:1}
+  .maapp.maapp .mx-srow:not(.st) .mx-mst{grid-column:2;grid-row:2;justify-self:start}
+  .maapp.maapp .mx-srow:not(.st) .mx-hh{grid-column:3;grid-row:1 / span 2;align-self:center}
+}
