@@ -1678,3 +1678,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - f7c262d49d : LvLosePanel.jsx + LvWaechter.jsx, chaque import coupé sur sa ligne ; ancienne ligne = 2 nouvelles jointes par un espace (cmp), commentaire T51 W6 gardé. 7c2c3296fc : banc neuf seul (48 lignes). Auteur ASM, E64 0.
 - Banc neuf : gel 2 rouges / 3 → 3/3. C'est un banc de TEXTE (lecture du source), pas de comportement : l'ASM le dit (M4 8cg7 « sinon le dire »).
 - 33 bancs qui importent les 2 écrans : 33/33 (244 tests). Build rc=0. echtzeit aktuell, kontrollen identique. Balayage espree : les 2 cas ont disparu.
+
+## 00:54Z — HeuteKarten 571db07832 (m6/asm-t42-heutekarten-esc-1116, base gel ceaf46e696) : CONFORME, attend NAV37 puis OUI
+- 4f0bdf9b1f : HeuteKarten.jsx seul (+2/−1). L'ancienne ligne = les 2 nouvelles jointes (cmp) ; le code AUS est identique aux 3 lignes de 643d (l.107-109). EIN et son commentaire inchangés. 571db07832 : banc de comportement neuf seul. Auteur ASM, E64 0.
+- Banc neuf : gel 1 rouge / 2 (① « Échap ferme ») → 2/2. Les 30 bancs qui importent HeuteKarten (+ le neuf) : 30/30 (263). j4 intact.
+- Build rc=0, ESLint 0, echtzeit aktuell. Balayage espree : HeuteKarten disparu.
+## 00:54Z — lauf4 ⑦ ⑧ rejoués seuls (M4 54ql) : 643d : ⑦ rouge, ⑧ vert. Gel ceaf46e696 : ⑦ rouge, ⑧ rouge. ⑦ = ANCIEN (nommé, 43) ; ⑧ = NEUF du 42 (bisect DIAG, M4 6rlk). Confirme DIAG anes.
