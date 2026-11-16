@@ -53,13 +53,22 @@ n'est codé pour elle.**
 - `src/modules/zeitbefund/repository.js` — `spiegelEintrag` appelle
   `zf06Wache` après l'écriture.
 
-## Banc
+## Bancs
 
-`src/__tests__/audit-remontee/p56-zf06-case-sans-ligne-miroir-pglite.test.js`,
-sur le harnais `r1-zf06-garde-server-pglite` (PGlite, migrations, REST simulé,
-`kv_spiegel.ist` allumé) : le témoin (le miroir pose la ligne), le trou nommé
-sans nom ni heure, l'absence de refus, AUS sans lecture ni journal, et le
-miroir illisible.
+Deux, et le second est celui que CTRL a demandé (réserve o04w) :
+
+- `src/__tests__/audit-remontee/p56-zf06-case-sans-ligne-miroir-pglite.test.js`,
+  sur le harnais `r1-zf06-garde-server-pglite` (PGlite, migrations, REST
+  simulé, `kv_spiegel.ist` allumé) : le témoin (le miroir pose la ligne), le
+  trou nommé sans nom ni heure, l'absence de refus, AUS sans lecture ni
+  journal, et le miroir illisible. Il appelle `zf06Nachpruefen`
+  **directement** : il ne prouve donc **pas** le branchement.
+- `src/modules/zeitbefund/__tests__/p56-zf06-ecriture-ist.test.js` — celui-là
+  passe par la **vraie porte**, `zeitbefundRepository.istSetzen`, qui écrit
+  `state:ist` par `spiegelEintrag` : le miroir lu, le trou nommé, l'écriture
+  qui passe quand même, le miroir complet sans faux rouge, AUS sans lecture,
+  et un guetteur qui casse sans coûter ses heures. **Rouge dès qu'on retire**
+  `zf06Wache` **de** `spiegelEintrag` : 4 cas tombent.
 
 ## Allumage
 
