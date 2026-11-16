@@ -611,3 +611,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 10:43Z · CTRL · mesure NOMS-1 : mon masque d'affichage ne cachait que les mots qui commencent par une MAJUSCULE. 3 noms écrits en minuscules sont passés dans une sortie d'outil de ma session. Rien n'est allé dans le dépôt ni sur le bus. Correction : à l'avenir, je masque tout mot qui n'est pas un mot-clé connu (minuscules comprises), ou je n'affiche que des comptes.
 
 - 14:08Z · CTRL · écart mineur : point d'étape pw71/owg7 titré « 14:08Z », envoyé à 14:07:53Z (date -u lue = 14:07Z). Heure arrondie au lieu d'être recopiée. Correction : recopier la sortie de date -u.
+
+- 14:40Z · CTRL · écart : point d'étape g0ih/ixod donnait « 573 clés » après V2.d au staging ; juste = 580 (572 + 8). Correction envoyée. Cause : compte prod (565+8) recopié.
