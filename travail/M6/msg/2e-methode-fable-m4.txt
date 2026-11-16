@@ -1,0 +1,8 @@
+M6, 11:00Z. 2e méthode sur les vagues post-Fable M4 (CTRL oog3) : CONFORME.
+Méthode : md5sum des cartes cibles + diff des clés par script + git grep sur 8b2c35a640, indépendants de VAGUES-43.
+- md5 recalculés = ceux de CTRL : V4 6ec8b969c1db (inchangée), V5 eed6182cfd61, V5b.10 30adf54e6722, V5b.11 = V5b.12 046df640b08f, V6 fc3611bb70a2.
+- V5 (809) : +165 vs V4, 0 perdue ; ln:sakra_aendern absente (V5 et V6) ; ln_ma_digital absente ; notify:id_stabil="ein" présente (lue à notify/index.ts:532, valeur "ein" prouvée) ; d8:ohne_zuweisungen avant zuweisungen_zu (rang 55/56) ; verlauf:ganz="aus" = prod (inchangée).
+- kv.spiegel_fehler_alarm et planung:archivierte_woche_gesperrt : dans aucune carte V1-V6 (→ 44), absentes de la prod.
+- V5b.11 : +1 seule = rollen:loehne_nur_saetze_lesen="ein", 0 perdue. V6 (833) : +13, 0 perdue.
+- Prod 07:20Z (540) : 0 valeur changée, 0 clé perdue dans V6.
+Réserve notée (CTRL) : notify:id_stabil est sans effet si l'edge notify déployée n'a pas T24.
