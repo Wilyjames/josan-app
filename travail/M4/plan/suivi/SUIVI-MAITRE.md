@@ -128,11 +128,11 @@
 |---|---|---|---|---|---|---|
 | V5.a | Grille visuelle « est-ce qu un écran casse ? » (pas de bissection) : AUS = carte après V4 (6ec8b969c1db) contre EIN = carte V5 (eed6182cfd61), écrans principaux, 2 passes, 390/1440, clair/sombre ; causes clé par clé seulement pour les écrans qui bougent | M6.nav37 | NAV37 (2 passes, ordres inversés) | FAIT | 2026-11-16T17:29:46Z | NAV37 phyi : 21 écrans, 0 cassé, 368 captures ; Postfach −7 actions (attribution en cours avant V5.d) ; QM +18 boutons ; verwaltung à mesurer avant V5.d |
 | V5.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 165 clés | M6 | CTRL (bfdu) | FAIT | 2026-11-16T17:29:46Z | journal V5.md + V5-patch.json ; RÉVISÉ 17:31Z : 164 clés sans ln:postfach_tafel ; prod cible 808 565c9943092c ; staging attendu 811 5191adca2029 ; CTRL à reconfirmer |
-| V5.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T18:40Z |  |
-| V5.d | Pose STAGING des 165 clés (écrans (165 clés)) par UPDATE read_from ; relire la carte | M6 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T18:40Z |  |
-| V5.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T18:40Z |  |
-| V5.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T18:40Z |  |
-| V5.g | Pose PROD : md5 relu AVANT = 6ec8b969c1db, md5 relu APRÈS = eed6182cfd61 (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T19:25Z |  |
+| V5.c | FEU écrit de M6 | M6 | M6 | FAIT | 2026-11-16T17:36:51Z | FEU travail/M6/msg/feu-v5.txt ; staging annoncé pour 17:41Z |
+| V5.d | Pose STAGING des 164 clés (écrans, sans ln:postfach_tafel) par UPDATE read_from ; relire la carte | M6 | CTRL (fichier attendu) | FAIT | 2026-11-16T17:42:21Z | staging 17:42:09Z 650→811 5191adca2029 = attendu CTRL |
+| V5.e | err24 staging +2 et +15 = 0 | M6 | M6 (err24) | FAIT | 2026-11-16T17:57:56Z | err24 staging +2 et +15 : 0 erreur d'app (1 ligne = requête de juge M6 mal découpée 17:43Z) |
+| V5.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | DIAG + M6 (juges staging) | FAIT | 2026-11-16T18:00:36Z | DIAG banc 13/13 @cc2f26ab57 ; juges staging J0-J5 verts ; J6 expliqué DIAG 0de0 : schreibbar = verdict d'avant par construction, enveloppe {value,version} normale, pfade 4 → 14 |
+| V5.g | Pose PROD : md5 relu AVANT = d2b98aed4eaa, md5 relu APRÈS = 4437a45f6aa1 (sinon retour immédiat) | M6 | CTRL (2e méthode demandée) | FAIT | 2026-11-16T18:04:44Z | prod 18:04:31Z 641 d2b98aed4eaa → 805 4437a45f6aa1 = cible |
 | V5.h | err24 prod +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T19:25Z |  |
 | V5.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T19:25Z |  |
 
@@ -165,7 +165,7 @@
 | V6.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.tb | (V6.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V6.t et ECARTS-PAIE-43 | M6 (calcul) + M5 (comparaison) | paiea39-r relit ; écart non nommé = vague rouge, pas de prod | A_FAIRE |  |  |
-| V6.g | Pose PROD : md5 relu AVANT = 046df640b08f, md5 relu APRÈS = fc3611bb70a2 (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T21:40Z |  |
+| V6.g | Pose PROD : md5 relu AVANT = 34f0a9eda1ff, md5 relu APRÈS = 8a23e6d47b31 (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T21:40Z |  |
 | V6.h | err24 prod +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T21:40Z |  |
 | V6.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T21:40Z |  |
 
@@ -197,6 +197,7 @@
 | T45.2 | HF3.c Tank-Anfrage : refus d'un jour avec son motif (champ par jour dans annehmen, ce que lit le Mitarbeiter, porte serveur + migration + banc PGlite), derrière une clé AUS | lot 45 | CTRL | A_FAIRE |  |  |
 | T45.3 | P60 (b) : part « ma » de state:buero dans app_state_eigen_spec (migration), puis bloc Bürotage du profil MA derrière ma:buerotage_anzeige AUS | lot 45 | CTRL | A_FAIRE |  |  |
 | T45.4 | Projektierung : droits serveur des clés state:projektierung_* (index, regelwerk, famille dossier) dans la matrice app_state (migration A.mig), avant tout allumage prod de projektierung:modul | lot 45 (A.mig) | CTRL | A_FAIRE |  |  |
+| T45.5 | Geschäftsführung : outils de pilotage PAR Abteilung (toutes sauf Disposition et Kommunikation), SANS retirer les menus ; capture montrée au propriétaire AVANT tout allumage | lot 45 | CTRL | A_FAIRE |  |  |
 
 ## Module Projektierung
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
