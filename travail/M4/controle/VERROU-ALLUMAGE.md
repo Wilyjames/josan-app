@@ -131,3 +131,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T09:22:42Z (M4) HOTFIX STUNDEN : nouvelle tête m4/hotfix-stunden-1116 @52ed64d87f (nowrap sous :not(.st)). Fusion attendue 4672bbf22b × 52ed64d87f = arbre f34665ce3d.
 - 2026-11-16T09:37:41Z (M4) 43 PROD : err24 prod +15 (09:37:03Z) = 0. **TRAIN 43 (code) TERMINÉ.**
 - 2026-11-16T10:34:15Z (M4) HOTFIX STUNDEN STAGING : 8b2c35a640 (arbre f34665ce3d), FEU M6 sm6v, visuel NAV37 VERT (CTRL 2j3z). Geste : npm run -s deploy:staging depuis wt-paie. 0 SQL, 0 app_config.
+- 2026-11-16T10:34:51Z (M4) HOTFIX STUNDEN AU STAGING 10:34:41Z : index-BEoAD5xm.js (8b2c35a640), version 2affe730. err24 +2/+15 en cours ; prod avant 11:04Z (porte).
