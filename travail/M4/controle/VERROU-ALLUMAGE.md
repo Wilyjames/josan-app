@@ -167,3 +167,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T16:44:42Z (M6) V4.d STAGING POSÉ 16:44:26Z : 617 c974a14f12b0 → 650 4f0a3000a558 = attendu CTRL (0 écart clé par clé). err24 +15 après 16:59:26Z.
 - 2026-11-16T16:47:27Z (M6) V4.d err24 staging +2 (16:47:20Z) = 0. +15 après 16:59:26Z.
 - 2026-11-16T16:59:49Z (M6) V4.e err24 staging +15 = 0 (lu 16:59:40Z, fenêtre 0.27 h depuis 16:43:28Z, couvre la pose 16:44:26Z).
+- 2026-11-16T17:00:59Z (M6) V4.f VERT : banc DIAG 17/17 ; juges serveur staging J0-J3 verts (J2 = 0 objet SQL lit une clé V4). Reste V4.tb avant V4.g.
