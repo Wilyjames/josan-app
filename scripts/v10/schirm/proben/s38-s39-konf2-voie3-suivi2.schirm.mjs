@@ -1,18 +1,22 @@
 // ============================================================
 //  05.09.2026, 21h35 — voie3, KONF2 · SUIVI 2. Deux derniers defauts
 //  d'INSTRUMENT trouves dans le suivi 1 : (1) le semis S38 avait pioche
-//  « Hayreddin Öztürk » (present au datalist k2-manames mais refuse par
+//  « Visufe Bodudo » (present au datalist k2-manames mais refuse par
 //  darfEingeplantWerden — le datalist n'est pas la verite des fiches
-//  valides) : on retente avec « Dorian Frei », fiche confirmee active
+//  valides) : on retente avec « le témoin (JOSAN_ZEUGE_S38) », fiche confirmee active
 //  aujourd'hui (document medical, dropdown Verwaltung) ; (2) le clic de
 //  purge S39 cherchait « frei » dans le texte de la LIGNE ARCHIVEE —
 //  cette ligne ne repete pas le nom (le panneau est deja filtre sur
-//  Dorian Frei), elle ne montre que le type de document : on prend la
+//  le témoin (JOSAN_ZEUGE_S38)), elle ne montre que le type de document : on prend la
 //  ligne UNIQUE (compteur « (1) » deja lu au suivi 1), sans filtre de nom.
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { klickText } from "../../gemeinsam.mjs";
 import { profilWechseln } from "./_s41-42-voie3-gemeinsam.mjs";
+import { zeuge } from "../../../privat/namen.mjs";
+//  16.11.2026 · NOMS-3f : le témoin vient de JOSAN_ZEUGE_S38, jamais du code.
+const ZEUGE = zeuge("JOSAN_ZEUGE_S38");
+const ZEUGE_RE = ZEUGE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const corps = (page) => page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " "));
 
@@ -54,7 +58,7 @@ async function frageBox(page, o, { texte, confirmer }) {
 export const probe = {
   nom: "s38-s39-konf2-voie3-suivi2",
   braucht: "sitzung",
-  origine: "KONF2 05.09 21h35 — suivi2 : S38 semis avec Dorian Frei, S39 purge sur la ligne archivee unique",
+  origine: "KONF2 05.09 21h35 — suivi2 : S38 semis avec le témoin (JOSAN_ZEUGE_S38), S39 purge sur la ligne archivee unique",
   joue: async (page, o) => {
     const akteS38 = [];
     const akteS39 = [];
@@ -64,7 +68,7 @@ export const probe = {
     if (!maison.ok) { o.mesure("akte_s38_v3", akteS38); o.mesure("akte_s39_v3", akteS39); return; }
     o.ok(await assurerAdministrator(page, o), "role Administrator actif au depart");
 
-    // ---- S38 : semis avec Dorian Frei sur une ligne NEUVE de B-A2-04.
+    // ---- S38 : semis avec le témoin (JOSAN_ZEUGE_S38) sur une ligne NEUVE de B-A2-04.
     let ligneCible = null;
     try {
       const navW = await naviZu(page, o, "PLANUNG", "Wochenplan");
@@ -81,7 +85,7 @@ export const probe = {
           btn.scrollIntoView({ block: "center" }); btn.click(); return { ok: true };
         });
         await o.attendre(1200);
-        const pose = await page.evaluate(() => {
+        const pose = await page.evaluate((ZEUGE) => {
           const det = document.getElementById("k2-detail");
           const day = det && det.querySelector(".k2-day");
           const rows = day ? [...day.querySelectorAll(".k2-team tbody tr")] : [];
@@ -89,11 +93,11 @@ export const probe = {
           const inp = derniere && derniere.querySelector("td:nth-child(2) input");
           if (!inp) return { ok: false, motif: "champ introuvable", nRows: rows.length };
           const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-          setter.call(inp, "Dorian Frei");
+          setter.call(inp, ZEUGE);
           inp.dispatchEvent(new Event("input", { bubbles: true }));
           inp.dispatchEvent(new Event("blur", { bubbles: true }));
           return { ok: true };
-        });
+        }, ZEUGE);
         await o.attendre(2500);
         const relu = await page.evaluate(() => {
           const det = document.getElementById("k2-detail");
@@ -104,15 +108,15 @@ export const probe = {
           return inp ? inp.value : null;
         });
         const cActuel = await corps(page);
-        const refuse = /Dorian Frei\s*kann nicht eingeplant werden/i.test(cActuel);
+        const refuse = new RegExp(ZEUGE_RE + "\\s*kann nicht eingeplant werden", "i").test(cActuel);
         o.mesure("s38_v3_seed", { addOk, pose, relu, refuse });
-        if (relu === "Dorian Frei" && !refuse) ligneCible = "Dorian Frei";
+        if (relu === ZEUGE && !refuse) ligneCible = ZEUGE;
         akteS38.push({
-          akt: "SUIVI2 SEMIS — « + Mitarbeiter » sur une ligne neuve de B-A2-04, saisie « Dorian Frei » (fiche confirmee active aujourd'hui), attente longue avant lecture",
+          akt: "SUIVI2 SEMIS — « + Mitarbeiter » sur une ligne neuve de B-A2-04, saisie « le témoin (JOSAN_ZEUGE_S38) » (fiche confirmee active aujourd'hui), attente longue avant lecture",
           bildschirm: "Wochenplan — Kasten B-A2-04",
-          knopf: `+ Mitarbeiter(${JSON.stringify(addOk)}) → saisie « Dorian Frei »`,
+          knopf: `+ Mitarbeiter(${JSON.stringify(addOk)}) → saisie « le témoin (JOSAN_ZEUGE_S38) »`,
           gelesen: `valeur relue: « ${relu} » ; refus detecte: ${refuse}`,
-          verdikt: ligneCible ? "VERT (semis) — « Dorian Frei » accepte, ligne non confirmee prete" : `ROUGE — semis echoue (relu: ${relu}, refuse: ${refuse})`,
+          verdikt: ligneCible ? "VERT (semis) — « le témoin (JOSAN_ZEUGE_S38) » accepte, ligne non confirmee prete" : `ROUGE — semis echoue (relu: ${relu}, refuse: ${refuse})`,
         });
       }
     } catch (e) {
@@ -188,7 +192,7 @@ export const probe = {
     o.mesure("akte_s38_v3", akteS38);
 
     // ---- S39 : purge sur la ligne archivee UNIQUE (pas de filtre de nom,
-    // le panneau Dokumente & Scheine est deja scope a Dorian Frei).
+    // le panneau Dokumente & Scheine est deja scope a le témoin (JOSAN_ZEUGE_S38)).
     try {
       await profilWechseln(page, o, "Administrator");
       const navD = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Befähigungen");
@@ -196,13 +200,13 @@ export const probe = {
       let cliquePurge = null, reponsePurge = null, archiveAvant = null, archiveApres = null;
       if (navD.ok) {
         await o.attendre(1500);
-        await page.evaluate(() => {
-          const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((op) => /Dorian Frei/.test(op.textContent || "")));
+        await page.evaluate((ZEUGE_RE) => {
+          const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((op) => new RegExp(ZEUGE_RE).test(op.textContent || "")));
           if (!sel) return;
-          const opt = [...sel.options].find((op) => /Dorian Frei/.test(op.textContent || ""));
+          const opt = [...sel.options].find((op) => new RegExp(ZEUGE_RE).test(op.textContent || ""));
           const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
           setter.call(sel, opt.value); sel.dispatchEvent(new Event("change", { bubbles: true }));
-        });
+        }, ZEUGE_RE);
         await o.attendre(1500);
         await page.evaluate(() => { const det = document.querySelector("details.vw-archiv"); if (det) det.open = true; });
         await o.attendre(700);
@@ -216,7 +220,7 @@ export const probe = {
           if (!det) return { ok: false, motif: "aucun <details> archive" };
           const items = [...det.querySelectorAll(".kf-item")];
           if (!items.length) return { ok: false, motif: "0 ligne archivee", nItems: 0 };
-          const item = items[0]; // panneau deja filtre sur Dorian Frei — pas d'autre filtre a appliquer
+          const item = items[0]; // panneau deja filtre sur le témoin (JOSAN_ZEUGE_S38) — pas d'autre filtre a appliquer
           const btn = [...item.querySelectorAll("button")].find((b) => /Endgültig löschen/i.test(b.innerText || ""));
           if (!btn) return { ok: false, motif: "bouton Endgültig löschen introuvable sur la ligne unique", ligneTexte: (item.innerText || "").slice(0, 200) };
           btn.scrollIntoView({ block: "center" }); btn.click();
@@ -245,11 +249,11 @@ export const probe = {
       }
       o.mesure("s39_v3_verlauf_apres_purge", { verlaufApresPurge, nomFuit });
       akteS39.push({
-        akt: "SUIVI2 — Dokumente & Scheine > Dorian Frei > Archivierte Dokumente, ligne UNIQUE (deja comptee « (1) » au passage precedent, pas de filtre de nom applique sur la ligne elle-meme), « 🗑 Endgültig löschen », motif, OK — purge REELLE",
+        akt: "SUIVI2 — Dokumente & Scheine > le témoin (JOSAN_ZEUGE_S38) > Archivierte Dokumente, ligne UNIQUE (deja comptee « (1) » au passage precedent, pas de filtre de nom applique sur la ligne elle-meme), « 🗑 Endgültig löschen », motif, OK — purge REELLE",
         bildschirm: "Dokumente & Scheine — Archivierte Dokumente → boite → Verlauf",
         knopf: cliquePurge ? `🗑 Endgültig löschen(${JSON.stringify(cliquePurge)}) → motif → OK(${JSON.stringify(reponsePurge && reponsePurge.resultat)})` : "condition prealable manquante",
         gelesen: `archive avant: ${archiveAvant} ; archive apres: ${archiveApres} ; Verlauf: ${JSON.stringify(verlaufApresPurge)} ; nom de fichier lisible pres de la ligne de purge: ${nomFuit}`,
-        verdikt: (cliquePurge && cliquePurge.ok && reponsePurge && reponsePurge.resultat && reponsePurge.resultat.ok && archiveApres === "aucune section archivee (liste vide)") ? "VERT — purge reelle executee, l'archive de Dorian Frei est desormais vide" : "ROUGE — la purge n'a pas abouti comme attendu",
+        verdikt: (cliquePurge && cliquePurge.ok && reponsePurge && reponsePurge.resultat && reponsePurge.resultat.ok && archiveApres === "aucune section archivee (liste vide)") ? "VERT — purge reelle executee, l'archive de le témoin (JOSAN_ZEUGE_S38) est desormais vide" : "ROUGE — la purge n'a pas abouti comme attendu",
       });
     } catch (e) {
       akteS39.push({ akt: "SUIVI2 S39 — purge", bildschirm: "Dokumente & Befähigungen", knopf: "n/a", gelesen: `EXCEPTION: ${String(e).slice(0, 250)}`, verdikt: "ROUGE — exception" });

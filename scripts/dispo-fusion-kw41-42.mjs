@@ -152,6 +152,15 @@ function tagFusionieren(A, d, X, xd, log) {
 
 const sich = JSON.parse(fs.readFileSync(sicherung, "utf8"));
 const excel = dispoLesen(XLSX.read(fs.readFileSync(datei), { type: "buffer" }), { von: "2026-10-05", bis: "2026-10-18" });
+//  16.11.2026 · NOMS-3f : le rapport et les semaines portent des noms de personnes réelles.
+//  Ils s'écrivent HORS du dépôt (privat/archiv/…, non suivi), jamais sous docs/.
+{
+  const racine = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+  const ziel = path.resolve(ausDir || "");
+  if (!ausDir || (ziel.startsWith(racine + path.sep) && !ziel.startsWith(path.join(racine, "privat") + path.sep))) {
+    console.error(`REFUS : ausDir doit être hors du dépôt ou sous privat/ (NOMS-3f) : ${ausDir || "(vide)"}`); process.exit(2);
+  }
+}
 fs.mkdirSync(ausDir, { recursive: true });
 const bericht = { was: "Fusion KW 41/42 à blanc — Excel fait foi, vécu gardé (choix de Proprietaire, 07.10.2026)", wochen: [] };
 

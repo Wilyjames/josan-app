@@ -1,6 +1,6 @@
 // ============================================================
 //  WORTLAUT 512 : LA TABLE DES LISTES, AVANT ET APRES, liste par liste.
-//  Lit docs/AUTOPILOT/LISTEN-512/revue-avant.json et revue-apres.json
+//  Lit privat/archiv/LISTEN-512/revue-avant.json et revue-apres.json (hors dépôt)
 //  (scripts/handbuch/wortlaut-512-listen-revue.mjs) et ecrit REVUE.md :
 //  une ligne par liste (ecran, ancre), au bureau et au telephone, la largeur
 //  de la feuille et le verdict avant, puis apres.
@@ -10,12 +10,16 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { privatDir } from "../privat/namen.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(ICI, "../../docs/AUTOPILOT/LISTEN-512");
-const lire = (n) => { const p = join(OUT, n); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null; };
+//  16.11.2026 · NOMS-3f : les relevés bruts (revue-avant/apres.json) portent des noms de
+//  personnes ; ils vivent hors dépôt, dans privat/archiv/LISTEN-512 (non suivi).
+const ROH = join(privatDir(), "archiv", "LISTEN-512");
+const lire = (n) => { const p = join(ROH, n); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null; };
 const avant = lire("revue-avant.json"), apres = lire("revue-apres.json");
-if (!avant) { console.error("revue-avant.json manque"); process.exit(1); }
+if (!avant) { console.error(`revue-avant.json manque dans ${ROH} (hors dépôt, NOMS-3f) — demande-le à M4`); process.exit(1); }
 
 /** La cle d une liste : profil, ecran, ancre, et son rang parmi les ancres jumelles de l ecran. */
 function schluessel(liste) {

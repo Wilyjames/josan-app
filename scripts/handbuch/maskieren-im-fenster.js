@@ -10,8 +10,8 @@
 //
 //  CE QUI A CHANGÉ DEPUIS, et pourquoi la liste ne bouge pas (02.10.2026). La
 //  clause 350 a remplacé les cinq noms de `src/lib/demoData.js` par des noms
-//  inventés (Dorian Hellmann, Timon Neuber, Fabian Nack, Milan Alder, Bertil
-//  Bornemann), et ce fichier n'en porte plus un seul vrai. Mesuré : zéro
+//  inventés (16.11 · NOMS-3e/3f : ils ne sont plus cités ici),
+//  et ce fichier n'en porte plus un seul vrai. Mesuré : zéro
 //  occurrence des cinq, cinquante et une des inventés.
 //
 //  On ne retire pourtant AUCUN nom de la liste ci-dessous, et c'est voulu. Les
@@ -53,15 +53,23 @@
 //    · la liste des noms vient de `src/lib/demoData.js` et doit être relue
 //      quand ce fichier change.
 //
+//  16.11.2026 · NOMS-3f (M4 rr69/mtyf/ixs4). LES NOMS NE SONT PLUS ICI. Ils
+//  vivent dans privat/noms/maske-namen.json ({ namen, vornamen }, non suivi,
+//  voir scripts/privat/namen.mjs). Le masque les reçoit en argument :
+//  `window.__maskieren(liste)`, ou, collé à la main dans une console,
+//  `window.__MASKE_NAMEN = <contenu du fichier>` d'abord. Sans liste, il
+//  REFUSE (un masque qui ne cherche rien ne prouve rien).
+//
 //  Écrit par la fenêtre 6, diffusé ici pour toutes les fenêtres.
 // ============================================================
-window.__maskieren = () => {
-  const NAMEN = ["Dorian Hellmann", "Fabian Nack", "Timon Neuber", "Milan Alder", "Bertil Bornemann"];
+window.__maskieren = (liste = window.__MASKE_NAMEN) => {
+  if (!liste || !Array.isArray(liste.namen) || !liste.namen.length) throw new Error("masque : liste absente (privat/noms/maske-namen.json) — rien n'est masqué");
+  const NAMEN = liste.namen;
   const ERS = NAMEN.map((_, i) => "Person " + "ABCDEFGHIJ"[i]);
   // 01.10.2026 (mesure de la fenêtre 5) : les PRÉNOMS du bureau de
   // demoData.js (dispoprofiles), dont celui de la page d'accueil
   // (« Guten Tag, … »). Remplacés en MOT ENTIER, jamais au milieu d'un mot.
-  const VORNAMEN = ["Proprietaire", "Annie", "Thierry", "Medard", "Leo"];
+  const VORNAMEN = Array.isArray(liste.vornamen) ? liste.vornamen : [];
   const VORN_ERS = VORNAMEN.map((_, i) => "Büro " + "ABCDEFGHIJ"[i]);
   // Les téléphones (+49 …, 0151 …) et les adresses de courriel, qui nomment
   // une personne aussi sûrement que son nom.
@@ -179,4 +187,4 @@ window.__maskieren = () => {
   };
   return zahl;
 };
-window.__maskieren();
+if (window.__MASKE_NAMEN) window.__maskieren();

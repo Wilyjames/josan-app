@@ -6,6 +6,7 @@
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { klickText } from "../../gemeinsam.mjs";
+import { privatLesen } from "../../../privat/namen.mjs";
 
 const corps = (page) => page.evaluate(() => ((document.querySelector(".main") || document.body).innerText || "").replace(/\s+/g, " ").slice(0, 8000));
 const boutonsLire = (page) => page.evaluate(() => [...(document.querySelector(".main") || document.body).querySelectorAll("button")]
@@ -27,7 +28,8 @@ export const probe = {
     if (navSt.ok) {
       await o.attendre(1500);
       const c = await corps(page);
-      const hommes = ["Kadir Yıldız", "Tomasz Wójcik", "Ionuț Marinescu", "Ayşe Demir", "Dorian Hellmann", "Marek Nowak"].filter((n) => c.includes(n));
+      //  16.11.2026 · NOMS-3f : la liste vit hors dépôt (privat/noms/s63-recon-hommes.json).
+      const hommes = privatLesen("s63-recon-hommes").filter((n) => c.includes(n));
       const chantiers = ["P-4101", "P-4102", "P-4103", "P-4104", "P-4105", "Hanau-Nord", "Offenbach Süd", "Frankfurt Ost", "Aschaffenburg Brücke"].filter((n) => c.includes(n));
       o.mesure("recon_hommes_presents", hommes);
       o.mesure("recon_chantiers_presents", chantiers);
