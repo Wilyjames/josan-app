@@ -1168,7 +1168,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Projektierung a committé lui-même migration kv_rechte + global.js (@50fbc1485f, ordre propriétaire) ; ASM vérifie l horodatage ; rendu final attendu ; puis CTRL → staging (M6 pose migration + clé) → capture menu → prod",
+   "note": "point 19:57Z : tête 01e1e4df6b, 1352 tests verts, essai 377 champs 372 identiques 0 différent ; touche App.jsx 3 lignes, SchichtDetail 2, storage.js 246, global.js 5, migration ; rejeu 3258 bancs maison en cours (3/10) ; RENDU FINAL ensuite → CTRL → staging → capture menu → prod",
    "id": "HF7",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
