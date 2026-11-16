@@ -1,14 +1,14 @@
 # ECARTS-PAIE-43 — écart ATTENDU entre AUS et AN, clé par clé, vagues de paie V3 (n°1, 2, 4, 5) et V4 (n°3 D14, n°54)
 
 M5 · 2026-11-16 08:19Z, sur l'ordre de M4 (jhcd, hwvn). Lu par git seul sur 852d1a0f0e. Entre 852d1a0f0e et le GEL 4672bbf22b, le code src ne change que pour 1 commentaire (dispoImport.js) et LohnEinstellungen.jsx (JosanWahl, écran seul) : les écarts valent aussi pour le gel.
-Préparé par un agent de M5 en lecture seule, puis revérifié par M5 sur les points clés (zf_mineurs, urlaub_mindest_teilzeit, 433690, lohn.js l.1405). Relecture à quatre yeux : paiea39-r (demandée).
+Préparé par un agent de M5 en lecture seule, puis revérifié par M5 sur les points clés (zf_mineurs, urlaub_mindest_teilzeit, 433690, lohn.js l.1405). Relecture à quatre yeux : paiea39-r, JUSTE avec 1 correction (zmup, 08:21Z), reportée au point 4.
 Contrôle sans nom passé avant le push : aucun nom de personne, aucun montant de personne.
 
 ## À LIRE D'ABORD — ce que M4 et CTRL doivent retirer ou ajouter AVANT les vagues
 1. **`zeit:zf_mineurs` (P17) est dans le dossier n°4. Elle SORT de la V3** : M4 hwvn, P17 → 44. Sinon, un Krank sur un week-end planifié devient payé (nachweis.js l.1174).
 2. **`lohn:urlaub_mindest_teilzeit` (n°4) n'est lue NULLE PART** à 852d (0 fichier src ni migration). Il ne faut pas l'écrire, car ce serait une clé morte dans la carte.
 3. **`kv_spiegel.azkeinstellungen` (n°4) n'est PAS une clé read_from** : elle vit dans app_config, ligne `kv_spiegel` (20261026230000_kv_spiegel_grundlage.sql l.100). Le geste read_from la laisserait éteinte, sans erreur. M4 choisit le bon geste.
-4. **`lohn:teamleiter_lesen` (n°54)** : côté serveur, la clé seule ne fait rien. Il faut rejouer la migration 433690 (son commentaire l.36-39). Les droits restent à donner par l'ÉCRAN, jamais en SQL.
+4. **`lohn:teamleiter_lesen` (n°54)** — CORRIGÉ 08:24Z (paiea39-r zmup). Côté serveur, la clé seule ne fait rien : il faut AUSSI les 3 droits de lecture du Teamleiter (lohn.select, lohnsatz.select, lohn.saetze_lesen). Rejouer 433690 et donner les droits par l'écran sont DEUX gestes ALTERNATIFS : on n'en fait qu'UN. Rejouer 433690 revient à donner ces droits EN SQL (l.61-65 : insert into role_permissions), sans trace au journal des droits. **Recommandation M5 : (ii) poser la clé, puis donner les 3 droits PAR L'ÉCRAN des droits (rechte_setzen, tracé), SANS rejouer 433690.** C'est conforme à ALLUMAGES-43 n°54 (« par l'écran des droits, JAMAIS en SQL ») et au même chemin que le retour (l.43). M4 tranche.
 5. **Deux mois témoins, pas un seul** : octobre 2026 rouvert ET décembre 2026. Les détails sont plus bas. Novembre seul ne montre ni #210, ni C, ni L19.
 6. **Ordre dans une vague** : section (c). Certaines clés doivent passer avant d'autres. Une clé « une à la fois » ne part pas en bloc avec sa voisine.
 
@@ -160,7 +160,7 @@ Conseil de mois témoin : **deux mois**. (1) **octobre 2026 rouvert** au staging
 1. **`lohn:urlaub_mindest_teilzeit`** (n°4, P54 b) : 0 occurrence dans src, supabase et docs. Rien ne la lit. L'allumer ne fait rien. À retirer du n°4 (ou attendre l'entrée de P54 b).
 2. **`kv_spiegel.azkeinstellungen`** (n°4, P26) : ce n'est PAS une clé `read_from`. Le serveur lit `app_config` ligne `key = 'kv_spiegel'`, entrée `"azkeinstellungen"` = `"an"` (`20261026230000_kv_spiegel_grundlage.sql:100` ; la fiche le dit aussi). Le geste modèle du n°4 (`read_from || {"kv_spiegel.azkeinstellungen":…}`) laisserait le miroir ÉTEINT, sans erreur. Il faut aussi `select public.kv_spiegel_angleichen('azkeinstellungen', true)` avant (fiche).
 3. **`schreib_zeile.azkeinstellungen`** (n°4) : lue (`backendFlag.js:318`, valeur `"ein"`), mais sans fiche et sans ligne ETAT-CIBLE. Le n°4 dit « voir migration » : la valeur est `"ein"`, pas `"an"`.
-4. **`lohn:teamleiter_lesen`** (n°54) : côté serveur, la clé seule ne fait RIEN. Le fichier 433690 doit être REJOUÉ après la pose de la clé (`:37-40`, `:58`). Sans rejeu : le menu s'ouvre (roles.js) mais les lectures serveur restent refusées.
+4. **`lohn:teamleiter_lesen`** (n°54) : côté serveur, la clé seule ne fait RIEN. Il faut AUSSI les 3 droits de lecture : rejeu de 433690 OU écran des droits, UN seul des deux (voir point 4, écran conseillé) (`:37-40`, `:58`). Sans rejeu : le menu s'ouvre (roles.js) mais les lectures serveur restent refusées.
 5. Valeurs `"ein"` (pas `"an"`) dans ces dossiers : `lohn.abzug_folgemonat`, `lohn_grundlage_ausgleich`, `lohn.abschluss_journal_nur_anfuegen`, `stunden_ohne_plan_write`, `lohn:einstellungen`, `schreib_zeile.azkeinstellungen`, `eigen_zeile*`, `eigen_eintrag*`. Les corrections de TRAIN-43.txt n'en citent que 2 de ce périmètre (`lohn.abzug_folgemonat`, `lohn_grundlage_ausgleich`) ; les 6 autres manquent au registre (les dossiers les donnent, sauf `stunden_ohne_plan_write` et `schreib_zeile…` = « voir fiche / migration »).
 6. Comptes : n°3 a **33** clés (13 + 7 + 6 + 7), pas 32. Toutes sont lues.
 
@@ -187,7 +187,7 @@ Conseil de mois témoin : **deux mois**. (1) **octobre 2026 rouvert** au staging
 9. `lohn:sperre_failclosed` et `lohn:buero_ueberlappung_server` **avant** `buero:monat_uebernehmen_sammel` (n°4) : l'envoi groupé reprend ces deux gardes.
 10. `stunden_ohne_plan_write` **avant** `eigen_zeile` **avant** `eigen_eintrag` (n°4 → n°5) ; 433300 et 433120 posés avant.
 11. `kv_spiegel` (ligne `kv_spiegel`) **avant** `schreib_zeile.azkeinstellungen` **avant** `lies_zeile.azkeinstellungen` (hors dossier) — 433680 `:25`.
-12. `lohn:teamleiter_lesen` : poser la clé PUIS rejouer 433690 ; la vue `loehne` dépend aussi de `rollen:loehne_nur_saetze_lesen` (hors dossier).
+12. `lohn:teamleiter_lesen` : poser la clé PUIS donner les 3 droits par l'écran (pas de rejeu de 433690, voir point 4) ; la vue `loehne` dépend aussi de `rollen:loehne_nur_saetze_lesen` (hors dossier).
 13. `lohn:vertragwechsel_rueckwirkend` et `lohn:vertrag_verlauf_nachtrag` écrivent le Verlauf du contrat ; `nachweis_feiertag_vertrag_am`, `nachweis_zuschlag_vertrag_tag`, `wochenstunden_vertrag_am`, `wartezeit_krank_baustelle` le LISENT. Ne pas faire de geste d'écriture de Verlauf pendant le témoin de ces lecteurs.
 
 ## (d) Clés qui ne changent AUCUN montant (hors mois témoin : contrôle d'écran, de droit ou de refus)
