@@ -692,7 +692,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // S073-3 : les jours feries de l ANNEE DE LA SCHICHT, pas d un tableau
   // arrete a 2026.
   // R3.3 : une Schicht du 31.12 vit aussi le 01.01 — l annee SUIVANTE compte.
-  const fey=feiertageArbeitsort(sd,e,base)||new Set([...feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null,sd),...(base?feiertageFuerJahr(Z.feiertage,base.getFullYear()+1,sd):[])]);   // T44 (16.11, lohn:feiertag_arbeitsort AUS) : AN → les fériés du Land du CHANTIER quand il est saisi et ≠ Land de l'entreprise (lib/feiertageLand.js) ; sinon la liste de la maison
+  const feyHaus=new Set([...feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null,sd),...(base?feiertageFuerJahr(Z.feiertage,base.getFullYear()+1,sd):[])]),fey=feiertageArbeitsort(sd,e,base,feyHaus)||feyHaus;   // T44 (16.11, lohn:feiertag_arbeitsort AUS) : AN → les fériés du Land du CHANTIER quand il est saisi et ≠ Land de l'entreprise (lib/feiertageLand.js) ; sinon la liste de la maison
   const res=[];const gel=gelebteMinuten(base,a,b0,brut,e.istTagVersatz);const ratio=Math.min(1,e.net/(gel.length||brut));
   // 04.11.2026 · LN-ABGLEICH (Entscheid 4) : in den Lohnnachweisen der Firma geht die GANZE Pause vom
   // Nacht-, Sonntags- bzw. Feiertagsteil ab (22:00–06:00, 45 min Pause → NZ 23–06 = 7 h − 0,75 = 6,25 h),

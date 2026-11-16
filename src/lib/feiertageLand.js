@@ -78,6 +78,8 @@ export function feiertageLand(jahr, land) {
   if (L === "TH" && j >= 2019) liste.push(d(9, 20));                                  // Weltkindertag
   if (IN(L, "BB", "MV", "SN", "ST", "TH") || (IN(L, "HB", "HH", "NI", "SH") && j >= 2018)) liste.push(d(10, 31));   // Reformationstag
   if (IN(L, "BW", "BY", "NW", "RP", "SL")) liste.push(d(11, 1));                       // Allerheiligen
+  if (j === 2017) liste.push(d(10, 31));                                             // Reformationstag 2017 : férié UNIQUE dans tous les Länder (500 ans)
+  if (L === "BE" && (j === 2020 || j === 2025)) liste.push(d(5, 8));                  // Tag der Befreiung : férié UNIQUE à Berlin (75 et 80 ans)
   if (L === "SN") { const t = Date.UTC(j, 10, 22), wd = new Date(t).getUTCDay(); liste.push(iso(t - ((wd - 3 + 7) % 7) * TAG)); }   // Buß- und Bettag : le mercredi avant le 23.11
   const sortiert = [...new Set(liste)].sort();
   if (MERK.size >= 500) MERK.clear();
@@ -85,29 +87,47 @@ export function feiertageLand(jahr, land) {
   return sortiert.slice();
 }
 
-/** Le Land saisi pour un chantier ("" si aucun). */
-export function baustellenBundesland(sd, baustelle) {
+/** Le jour local « AAAA-MM-JJ » d'une Date. */
+const isoLokal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** Le premier jour du mois en cours : la date d'effet par défaut d'une saisie
+ *  (paiea39-r s80h, réserve 1) — un mois PASSÉ, clos ou déjà en DATEV, ne
+ *  change jamais parce qu'on saisit un Land aujourd'hui. */
+export const bundeslandAbStandard = (heute = new Date()) => `${heute.getFullYear()}-${String(heute.getMonth() + 1).padStart(2, "0")}-01`;
+
+/** Le Land d'un chantier ("" si aucun). Avec `datumIso` : le Land EN VIGUEUR ce
+ *  jour-là, lu dans `bundeslandVerlauf` ([{ab, land}], trié ; land "" = effacé). */
+export function baustellenBundesland(sd, baustelle, datumIso) {
   const k = adressSchluessel(sd, baustelle);
   const f = k && sd && sd.baustellenAdrFelder && sd.baustellenAdrFelder[k];
-  const v = String((f && f.bundesland) || "").trim().toUpperCase();
+  if (!f) return "";
+  let v = f.bundesland;
+  if (datumIso && Array.isArray(f.bundeslandVerlauf) && f.bundeslandVerlauf.length) {
+    v = "";
+    for (const x of f.bundeslandVerlauf) if (x && String(x.ab || "") <= datumIso) v = x.land;
+  }
+  v = String(v || "").trim().toUpperCase();
   return LAENDER.includes(v) ? v : "";
 }
 
 /** ÉCRIRE le Land d'un chantier, à côté de son adresse (même groupe de droits
  *  que l'adresse : `baustellenAdrFelder`). Pur. "" efface. Le texte de
- *  l'adresse (`baustellenAdr`) ne bouge pas. */
-export function mitBaustellenBundesland(sd, baustelle, land) {
+ *  l'adresse (`baustellenAdr`) ne bouge pas. Chaque saisie est DATÉE (`ab`,
+ *  défaut : le 1er du mois en cours) et s'ajoute au `bundeslandVerlauf` : les
+ *  Schichten d'avant gardent le Land d'avant (ou la liste de la maison). */
+export function mitBaustellenBundesland(sd, baustelle, land, ab = bundeslandAbStandard()) {
   const k = adressSchluessel(sd, baustelle);
-  if (!k) return sd;
-  const v = String(land || "").trim().toUpperCase();
+  if (!k || !/^\d{4}-\d{2}-\d{2}$/.test(String(ab || ""))) return sd;
+  const roh = String(land || "").trim().toUpperCase();
+  const v = LAENDER.includes(roh) ? roh : "";
   const fb = { ...((sd && sd.baustellenAdrFelder) || {}) };
   const alt = fb[k] || null;
-  if (LAENDER.includes(v)) {
-    fb[k] = alt ? { ...alt, bundesland: v } : { bundesland: v };
-  } else if (alt && "bundesland" in alt) {
-    const { bundesland, ...rest } = alt;   // eslint-disable-line no-unused-vars
-    if (Object.keys(rest).length) fb[k] = rest; else delete fb[k];
-  } else return sd;
+  if (v === baustellenBundesland(sd, baustelle)) return sd;
+  const verlauf = [...((alt && Array.isArray(alt.bundeslandVerlauf)) ? alt.bundeslandVerlauf : [])].filter((x) => x && x.ab !== ab);
+  verlauf.push({ ab, land: v });
+  verlauf.sort((a, b) => String(a.ab).localeCompare(String(b.ab)));
+  const neu = { ...(alt || {}), bundeslandVerlauf: verlauf };
+  if (v) neu.bundesland = v; else delete neu.bundesland;
+  fb[k] = neu;
   return { ...(sd || {}), baustellenAdrFelder: fb };
 }
 
@@ -122,13 +142,21 @@ export function firmenLand(datum) {
 
 /** Le Set des fériés du LIEU DE TRAVAIL pour une Schicht, ou null = « garde la
  *  liste de la maison ». null quand : interrupteur AUS, pas de chantier, pas de
- *  Land saisi, ou Land = celui de l'entreprise.
- *  @param {object} sd Stammdaten · @param {object} e l'Einsatz (`e.baustelle`) · @param {Date|null} base le jour de début */
-export function feiertageArbeitsort(sd, e, base) {
+ *  Land en vigueur au jour de la Schicht, ou Land = celui de l'entreprise.
+ *  Le Set = les fériés LÉGAUX du Land + les jours que la MAISON a AJOUTÉS à sa
+ *  liste (ceux qui ne sont pas des fériés légaux du Land de l'entreprise) : un
+ *  jour offert par la maison l'est partout. Un jour que la maison a RETIRÉ de sa
+ *  liste ne retire rien à la loi d'un autre Land (s80h, réserve 3 — DÉCIDÉ M5).
+ *  @param {object} sd Stammdaten · @param {object} e l'Einsatz (`e.baustelle`)
+ *  @param {Date|null} base le jour de début · @param {Set<string>} [haus] la liste de la maison (années j et j+1) */
+export function feiertageArbeitsort(sd, e, base, haus) {
   if (!feiertagArbeitsortAn()) return null;
   if (!e || !e.baustelle || !(base instanceof Date) || isNaN(base)) return null;
-  const land = baustellenBundesland(sd, e.baustelle);
-  if (!land || land === firmenLand(base)) return null;
+  const land = baustellenBundesland(sd, e.baustelle, isoLokal(base));
+  const firma = firmenLand(base);
+  if (!land || land === firma) return null;
   const j = base.getFullYear();
-  return new Set([...feiertageLand(j, land), ...feiertageLand(j + 1, land)]);
+  const gesetzFirma = new Set([...feiertageLand(j, firma), ...feiertageLand(j + 1, firma)]);
+  const extra = [...(haus || [])].filter((d) => !gesetzFirma.has(d));
+  return new Set([...feiertageLand(j, land), ...feiertageLand(j + 1, land), ...extra]);
 }

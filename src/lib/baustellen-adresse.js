@@ -160,9 +160,9 @@ export function mitBaustellenAdresse(sd, baustelle, eingabe) {
   const geprueft = sauber(roh.geprueft) || (gleich ? alt.geprueft : "");
   const buch = { ...((sd && sd.baustellenAdr) || {}), [k]: text };
   const fb = { ...((sd && sd.baustellenAdrFelder) || {}) };
-  const bl = fb[k] && fb[k].bundesland; if (!text) { if (bl) fb[k] = { bundesland: bl }; else delete fb[k]; }   // T44 (16.11) : le Bundesland du chantier (lib/feiertageLand.js) survit à la réécriture de l'adresse
+  const bl = fb[k] && (fb[k].bundesland || fb[k].bundeslandVerlauf) ? { ...(fb[k].bundesland ? { bundesland: fb[k].bundesland } : {}), ...(fb[k].bundeslandVerlauf ? { bundeslandVerlauf: fb[k].bundeslandVerlauf } : {}) } : null; if (!text) { if (bl) fb[k] = bl; else delete fb[k]; }   // T44 (16.11) : le Bundesland du chantier (lib/feiertageLand.js) survit à la réécriture de l'adresse
   else fb[k] = { ...felder, land: felder.land || LAND_STANDARD,
-    ...(lat != null && lon != null ? { lat, lon } : {}), ...(geprueft ? { geprueft } : {}), ...(bl ? { bundesland: bl } : {}) };
+    ...(lat != null && lon != null ? { lat, lon } : {}), ...(geprueft ? { geprueft } : {}), ...(bl || {}) };
   return { ...(sd || {}), baustellenAdr: buch, baustellenAdrFelder: fb };
 }
 
