@@ -1643,3 +1643,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 23:43Z — LISTE-42 FIGÉE (travail/M4/pose/LISTE-42.txt, md5 du fichier ba0c6bda7302) contre le gel 98134ac433 : 25 migrations, 0 DELETE hors commentaire, 0 écriture de paie. A.mig confirme.
 - 23:45Z — M4 zvhc : le jeu complet sur 87eff8bbab VAUT pour le gel 98134ac433 (+ r29a rejoué sur le gel : 4/4, fait 23:39Z). a7-und-verlust-browser NOMMÉ ancien. Passation M4 → M6 annoncée (PASSATION-M6.md).
 - 23:51Z — GARDE 2 du 42 VERTE : A.mig confirme LISTE-42 (25/25 md5, ordre, 0 DELETE, 0 paie par SQL). 41 : err24 prod +15 = 0. Démo fusionnée avec le 42 : 46b7fb7a10 (M5), à contrôler plus tard (pas cette nuit).
+- 00:09Z — 42 ROUGE NEUF : lauf4/ecran-leseplan ④ (rouge au gel 98134ac433, vert à 643d et 9f6868d3eb). Bisect → 04321fa745 (DIAG, Drehbuch régénéré, plan de lecture non régénéré). GARDE 1 ROUGE. Signalé URGENT.
