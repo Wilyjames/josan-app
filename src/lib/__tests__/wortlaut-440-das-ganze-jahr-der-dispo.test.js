@@ -61,7 +61,7 @@ describe("① l'étiquette avec ses deux points, sa valeur dans la même cellule
   // « Trefpunkt » (9), « Ansprecchpartner » (30), « Ansprehpartner » (16).
   const w = lesen(({ titel, zeile }) => {
     titel(0, 29, "Kaiserslautern", "07:00-19:00", "FWD A613779");
-    zeile(0, 30, "BüP", "Yasar Yaman", "Milan Alder");
+    zeile(0, 30, "BüP", "Vefev Suneti", "Sverre Morgental");
     zeile(0, 33, "Treffpunkt: 07:00");
     titel(1, 29, "Osthofen", "07:00-19:00", "Infrago A434195");
     zeile(1, 31, "Ansprechpartner: Ismail Dagasan 0162 1956784");
@@ -93,7 +93,7 @@ describe("② le numéro de facture va dans la Rechnungs-Nr. du Kasten", () => {
   const w = lesen(({ titel, zeile }) => {
     for (const d of [0, 3]) {
       titel(d, 47, "Osthofen", "07:00-19:00", "Infrago. A434195");
-      zeile(d, 48, "SA", "Sebastian Piatek", "Sebastian Piatek");
+      zeile(d, 48, "SA", "Dinunug Fozeme", "Dinunug Fozeme");
     }
     zeile(0, 50, "Treffpunkt", "BÜ Osthofen", "RE2175");
     zeile(3, 50, "Treffpunkt", "BÜ Osthofen", "RE2205 01.01 -11.01");
@@ -148,7 +148,7 @@ describe("④ la fonction suivie d'un numéro ou d'un « + » garde sa fonction 
   const w = lesen(({ titel, zeile, setze }) => {
     titel(0, 160, "Stuttgart", "07:00-17:00", "Infrago A700001");
     zeile(0, 161, "SIPO 1 (07:00-17:00)", "Wagner, Dorian", "Wagner, Dorian");
-    zeile(0, 162, "SAS +6 STD Einweisung", "Timon Neuber", "Timon Neuber");
+    zeile(0, 162, "SAS +6 STD Einweisung", "Gutar Mipavab", "Gutar Mipavab");
     zeile(0, 163, "ATWS   200 M  TD  ");
     setze(SP(0) + 1, 163, "ATWS 2 (km34,330-34,530)200 M");
   });
@@ -156,10 +156,10 @@ describe("④ la fonction suivie d'un numéro ou d'un « + » garde sa fonction 
   it("SIPO et SAS, les deux noms, et le reste en remarque", () => {
     const p = leute(b, 0);
     expect(p.find((x) => x.gemeldet === "Wagner, Dorian")).toMatchObject({ funktion: "SIPO" });
-    expect(p.find((x) => x.gemeldet === "Timon Neuber")).toMatchObject({ funktion: "SAS" });
+    expect(p.find((x) => x.gemeldet === "Gutar Mipavab")).toMatchObject({ funktion: "SAS" });
     const bem = JSON.stringify(b.days[0].z.bemerkungen);
     expect(bem).toContain("1 (07:00-17:00): Wagner, Dorian");
-    expect(bem).toContain("+6 STD Einweisung: Timon Neuber");
+    expect(bem).toContain("+6 STD Einweisung: Gutar Mipavab");
   });
   it("« ATWS 200 M TD » n'est pas une fonction, et sa voisine n'est pas une croix", () => {
     expect(leute(b, 0)).toHaveLength(2);
@@ -168,36 +168,36 @@ describe("④ la fonction suivie d'un numéro ou d'un « + » garde sa fonction 
 });
 
 describe("⑤ Wortlaut 463 : Absperrposten est SIPO, le Helfer paie selon la légende de l'original", () => {
-  // 12.10!S26 et S27 « Absperrposten », W26/X26 « Artem, Zuentin », W27
-  // « Annie Begue », X27 « Frau von Juri » ; 02.02!A164 « Atws Helfer » ;
+  // 12.10!S26 et S27 « Absperrposten », W26/X26 « Vasaf, Bagunub », W27
+  // « Sezopen Bugede », X27 « Frau von Juri » ; 02.02!A164 « Atws Helfer » ;
   // 02.02!S159 « Helfer ATWS » ; 16.03!G190 « HFE Helfer » ; 09.03!AK136
   // « Helfer HFE ».
   const w = lesen(({ titel, zeile }) => {
     titel(3, 24, "Pforzheim Bf", "22:00-06:00", "Infrago A645599");
-    zeile(3, 25, "SA", "Juri Karavasileiadis Georgios", "Juri Karavasileiadis Georgios");
-    zeile(3, 26, "Absperrposten", "Artem, Zuentin", "Artem, Zuentin");
-    zeile(3, 27, "Absperrposten", "Annie Begue", "Frau von Juri");
-    zeile(3, 28, "Atws Helfer", "Noute Michel", "Noute Michel");
-    zeile(3, 29, "Helfer ATWS", "Honnore Nzoupet", "Honnore Nzoupet");
-    zeile(3, 30, "HFE Helfer", "Fabian Manga", "Fabian Manga");
-    zeile(3, 31, "Helfer HFE", "Engin Muhacir", "Engin Muhacir");
+    zeile(3, 25, "SA", "Vanuziv Tokifiz Tifis", "Vanuziv Tokifiz Tifis");
+    zeile(3, 26, "Absperrposten", "Vasaf, Bagunub", "Vasaf, Bagunub");
+    zeile(3, 27, "Absperrposten", "Sezopen Bugede", "Frau von Juri");
+    zeile(3, 28, "Atws Helfer", "Bivirev Mibil", "Bivirev Mibil");
+    zeile(3, 29, "Helfer ATWS", "Morugu Pobipu", "Morugu Pobipu");
+    zeile(3, 30, "HFE Helfer", "Dimul Togatib", "Dimul Togatib");
+    zeile(3, 31, "Helfer HFE", "Detuled Kumam", "Detuled Kumam");
     zeile(3, 32, "BED Zöllner", "Diffi Nidelle", "Diffi Nidelle");
   });
   const b = kasten(w, "Pforzheim Bf");
   const fn = (name) => leute(b, 3).find((x) => x.gemeldet === name);
   it("« oui » : les deux Absperrposten sont SIPO, code 100", () => {
-    expect(fn("Artem, Zuentin")).toMatchObject({ funktion: "100 SI", abgerechnet: "Artem, Zuentin" });
-    expect(fn("Annie Begue")).toMatchObject({ funktion: "100 SI", abgerechnet: "Frau von Juri" });
+    expect(fn("Vasaf, Bagunub")).toMatchObject({ funktion: "100 SI", abgerechnet: "Vasaf, Bagunub" });
+    expect(fn("Sezopen Bugede")).toMatchObject({ funktion: "100 SI", abgerechnet: "Frau von Juri" });
   });
   it("« Helfer » avec ATWS : 200 ARB, Arbeiter (Wortlaut 466 : « je crois  que Helfer atws = arbeiter »)", () => {
-    expect(funktionsCode(fn("Noute Michel").funktion)).toBe("200");
-    expect(funktionsCode(fn("Honnore Nzoupet").funktion)).toBe("200");
-    expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Helfer ATWS: Honnore Nzoupet");
-    expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Atws Helfer: Noute Michel");
+    expect(funktionsCode(fn("Bivirev Mibil").funktion)).toBe("200");
+    expect(funktionsCode(fn("Morugu Pobipu").funktion)).toBe("200");
+    expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Helfer ATWS: Morugu Pobipu");
+    expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Atws Helfer: Bivirev Mibil");
   });
   it("« Helfer » avec HFE : 425, la lettre « V: HFE-Bediener ATWS »", () => {
-    expect(fn("Fabian Manga").funktion).toMatch(/HFE/);
-    expect(fn("Engin Muhacir").funktion).toMatch(/HFE/);
+    expect(fn("Dimul Togatib").funktion).toMatch(/HFE/);
+    expect(fn("Detuled Kumam").funktion).toMatch(/HFE/);
   });
   it("« BED Zöllner » ne change pas : la fonction BED, « Zöllner » en remarque", () => {
     expect(fn("Diffi Nidelle").funktion).toBe("400 ATWS BED");
@@ -205,18 +205,18 @@ describe("⑤ Wortlaut 463 : Absperrposten est SIPO, le Helfer paie selon la lé
 });
 
 describe("⑥ les croix sans fonction, et les croix d'une ligne de rôle", () => {
-  // 26.01!K181 « | X | X | | Saron Afewerki | Saron Afewerki » ; « SA UVV »
+  // 26.01!K181 « | X | X | | Zumoma Tuvema | Zumoma Tuvema » ; « SA UVV »
   // avec ses trois croix (300 lignes sur l'année).
   const w = lesen(({ titel, zeile, setze }) => {
     titel(1, 180, "Bad Friedrichshall", "08:00-17:00", "Infrago A649170");
-    zeile(1, 181, "", "Saron Afewerki", "Saron Afewerki");
+    zeile(1, 181, "", "Zumoma Tuvema", "Zumoma Tuvema");
     setze(SP(1) + 1, 181, "X"); setze(SP(1) + 2, 181, "X");
-    zeile(1, 182, "SA UVV", "Ephraim Okbai", "Ephraim Okbai");
+    zeile(1, 182, "SA UVV", "Bodeso Dodudiv", "Bodeso Dodudiv");
     setze(SP(1) + 1, 182, "X"); setze(SP(1) + 2, 182, "X"); setze(SP(1) + 3, 182, "X");
   });
   const b = kasten(w, "Bad Friedrichshall");
   it("la personne aux croix entre sans fonction", () => {
-    expect(leute(b, 1).find((x) => x.gemeldet === "Saron Afewerki")).toMatchObject({ funktion: "" });
+    expect(leute(b, 1).find((x) => x.gemeldet === "Zumoma Tuvema")).toMatchObject({ funktion: "" });
   });
   it("les croix LN, LO, RE se posent sur le jour, et aucune ne reste à classifier", () => {
     expect(b.days[1]).toMatchObject({ ln: "X", lo: "X", re: "X" });
@@ -249,7 +249,7 @@ describe("⑦ ce qui reste se relit une dernière fois : contact, lieu, travaux,
   it("dans un Kasten : un contact, le nom à gauche d'un numéro seul, la Betra dans son champ", () => {
     const w = lesen(({ titel, zeile, setze }) => {
       titel(3, 24, "Pforzheim Bf", "22:00-06:00", "Infrago A645599");
-      zeile(3, 25, "SA", "Fabian Nack", "Fabian Nack");
+      zeile(3, 25, "SA", "Arvid Brachfeld", "Arvid Brachfeld");
       setze(SP(3) + 4, 31, " Marco Wahl  +49 6324 93678 - 22");
       zeile(3, 32, "", "Marwah Alqadhi", "01523-3361000");
       setze(SP(3), 33, "Betra Antrag-Nr.: 454655");
@@ -270,7 +270,7 @@ describe("⑧ la note juste au-dessus du premier titre d'un jour entre dans ce K
   const w = lesen(({ titel, zeile, setze }) => {
     setze(SP(5), 7, "NOCH ZU KLÄREN ");
     titel(5, 9, "Lohr Am Main", "21:00-07:45", "Infrago A639419");
-    zeile(5, 10, "SA", "Fabian Nack", "Fabian Nack");
+    zeile(5, 10, "SA", "Arvid Brachfeld", "Arvid Brachfeld");
     setze(SP(5), 2, "loin du titre");
   });
   it("elle est une consigne du samedi de Lohr, et non une cellule « kein Kasten »", () => {
@@ -306,9 +306,9 @@ describe("⑩ les groupes de colonnes se lisent sur la ligne 1 : le vendredi éc
   };
   const ws = blatt(({ titel, zeile }) => {
     titel(0, 31, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419", 1 + 6 * 6);
-    zeile(0, 32, "SA", "Fabian Nack", "Fabian Nack", 1 + 6 * 6);
+    zeile(0, 32, "SA", "Arvid Brachfeld", "Arvid Brachfeld", 1 + 6 * 6);
     titel(0, 31, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419", 1 + 7 * 6);
-    zeile(0, 32, "SA", "Fabian Nack", "Fabian Nack", 1 + 7 * 6);
+    zeile(0, 32, "SA", "Arvid Brachfeld", "Arvid Brachfeld", 1 + 7 * 6);
   }, kopf);
   it("dispoTagGruppen rend huit groupes, deux le vendredi, AK le samedi, AQ le dimanche", () => {
     expect(dispoTagGruppen(ws, new Date(2026, 7, 31))).toEqual([
@@ -320,7 +320,7 @@ describe("⑩ les groupes de colonnes se lisent sur la ligne 1 : le vendredi éc
     const b = kasten(w, "Lohr Am Main");
     expect(b.titles[5]).toBe("Lohr Am Main");
     expect(b.titles[6]).toBe("Lohr Am Main");
-    expect(leute(b, 6)[0]).toMatchObject({ funktion: "SA", gemeldet: "Fabian Nack" });
+    expect(leute(b, 6)[0]).toMatchObject({ funktion: "SA", gemeldet: "Arvid Brachfeld" });
   });
   it("sans en-tête (les fixtures, l'onglet du 02.03), la grille mesurée reste", () => {
     expect(dispoTagGruppen({}, new Date(2026, 2, 2)).map((g) => g.b)).toEqual([1, 7, 13, 19, 25, 31, 37]);
@@ -349,7 +349,7 @@ describe("⑫ un réimport sur la semaine écrite ne double plus personne", () =
   const w = lesen(({ titel, zeile, setze }) => {
     titel(0, 51, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419");
     zeile(0, 52, "SA ( KOORDINATOR )", "Mitarbeiter X", "Mitarbeiter X");
-    zeile(0, 53, "SIPO", "Mustafa Al Baroodi", "Mustafa Al Baroodi");
+    zeile(0, 53, "SIPO", "Tomizar Todab Runak", "Tomizar Todab Runak");
     setze(SP(0), 54, "SAP : 133733589");
     zeile(0, 55, "Treffpunkt", "", "RE2672");
   });
@@ -382,7 +382,7 @@ describe("⑬ ce qui ressemblait à du matériel et n'en est pas", () => {
 describe("⑭ l'invariant des comptes tient toujours", () => {
   const w = lesen(({ titel, zeile }) => {
     titel(0, 29, "Kaiserslautern", "07:00-19:00", "FWD A613779");
-    zeile(0, 30, "SIPO 1", "Yasar Yaman", "Milan Alder");
+    zeile(0, 30, "SIPO 1", "Vefev Suneti", "Sverre Morgental");
     zeile(0, 33, "Treffpunkt: 07:00", "", "RE2194");
   });
   it("gelesen = zugeordnet + struktur + ohneZiel", () => {

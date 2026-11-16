@@ -72,7 +72,7 @@ describe("② un rôle entre parenthèses ne fait pas disparaître la personne",
   const w = lesen(({ titel, zeile }) => {
     titel(0, 51, "Lohr Am Main", "21:00 - 07:45", "Infrago A639419");
     zeile(0, 52, "SA ( KOORDINATOR )", "Mitarbeiter X", "Mitarbeiter X");
-    zeile(0, 53, "SA", "Reza, Ansari", "Reza, Ansari");
+    zeile(0, 53, "SA", "Tuzuro, Dunetu", "Tuzuro, Dunetu");
   });
   const b = kasten(w, "Lohr Am Main");
   it("Mitarbeiter X est SA, et le rôle reste écrit dans le détail de la Schicht", () => {
@@ -84,15 +84,15 @@ describe("② un rôle entre parenthèses ne fait pas disparaître la personne",
 describe("③ un nom sous un mot qui n'est pas une fonction entre dans la Schicht", () => {
   const w = lesen(({ titel, zeile }) => {
     // 05.10!M22 « Fahrer » Foko Yannick ; A88 « Scheibensteller ? » Blend
-    // Lushaku ; A106 « BED Zöllner » Honore Kaptuemen Nzoupet.
+    // Lushaku ; A106 « BED Zöllner » Honore Kolamu Pobipu.
     titel(2, 9, "Niederbrechen/Bad Camberg", "22:00-06:00", "Infrago A837457");
-    zeile(2, 10, "SA", "Alain Nguemnang", "Alain Nguemnang");
+    zeile(2, 10, "SA", "Mikep Vegula", "Mikep Vegula");
     zeile(2, 11, "Fahrer", "Foko Yannick", "Foko Yannick");
     titel(0, 86, "FSG (NW)", "21:00 - 06:00", "FWD A831495");
     zeile(0, 87, "SA", "Behzad", "Behzad");
     zeile(0, 88, "Scheibensteller ?", "Blend Lushaku", "Blend Lushaku");
     titel(1, 60, "(FSG) Gelnhausen 5.17", "06:30 - 18:00", "Projekt");
-    zeile(1, 61, "BED Zöllner", "Honore Kaptuemen Nzoupet", "Honore Kaptuemen Nzoupet");
+    zeile(1, 61, "BED Zöllner", "Honore Kolamu Pobipu", "Honore Kolamu Pobipu");
   });
   it("le Fahrer entre avec la croix Auto, sans fonction inventée", () => {
     const foko = leute(kasten(w, "Niederbrechen/Bad Camberg"), 2).find((x) => x.gemeldet === "Foko Yannick");
@@ -105,14 +105,14 @@ describe("③ un nom sous un mot qui n'est pas une fonction entre dans la Schich
   });
   it("« BED Zöllner » : la fonction BED, et « Zöllner » en remarque", () => {
     const b = kasten(w, "(FSG) Gelnhausen 5.17");
-    expect(leute(b, 1)[0]).toMatchObject({ funktion: "400 ATWS BED", gemeldet: "Honore Kaptuemen Nzoupet" });
-    expect(JSON.stringify(b.days[1].z.bemerkungen)).toContain("Zöllner: Honore Kaptuemen Nzoupet");
+    expect(leute(b, 1)[0]).toMatchObject({ funktion: "400 ATWS BED", gemeldet: "Honore Kolamu Pobipu" });
+    expect(JSON.stringify(b.days[1].z.bemerkungen)).toContain("Zöllner: Honore Kolamu Pobipu");
   });
   it("une remarque libre dans la colonne des noms ne devient pas une personne", () => {
     // 05.10!M29 et Q29 : « FFM-16115 / DUA Stopfen », « Strecke 3610 Niederbrechen - Bad Camberg ».
     const w2 = lesen(({ titel, zeile }) => {
       titel(2, 9, "Niederbrechen/Bad Camberg", "22:00-06:00", "Infrago A837457");
-      zeile(2, 10, "SA", "Alain Nguemnang", "Alain Nguemnang");
+      zeile(2, 10, "SA", "Mikep Vegula", "Mikep Vegula");
       zeile(2, 29, "Strecke Niederbrechen", "Strecke 3610 Niederbrechen - Bad Camberg");
       zeile(2, 30, "Hinweis", "ACHTUNG  MAßNAHME IST NICHT VON JOSAN");
     });
@@ -163,7 +163,7 @@ describe("⑥ SAP, Share-ID et numéro de projet vont dans leurs champs", () => 
   it("posés sur le jour du Kasten", () => {
     const w = lesen(({ titel, zeile, setze }) => {
       titel(1, 15, "( FSG ) Bf Lambrecht (Pfalz)", "21:30 - 05:30", "FWD A830746");
-      zeile(1, 16, "SA", "Alain Nguemnang", "Alain Nguemnang");
+      zeile(1, 16, "SA", "Mikep Vegula", "Mikep Vegula");
       setze(SP(1), 23, "SAP:133088103");
       setze(SP(1), 24, "Share-ID :KAR-2271");
     });
@@ -175,7 +175,7 @@ describe("⑦ « Art de Arbeit », sans r, est la même étiquette", () => {
   // 05.10!AE45 « Art de Arbeit », AI45 « ASS ».
   const w = lesen(({ titel, zeile }) => {
     titel(5, 32, "FSG (Erzhausen)", "21:00 - 05:00", "FWD 833357");
-    zeile(5, 33, "SA", "Alain Pierre Nguemnang", "Alain Pierre Nguemnang");
+    zeile(5, 33, "SA", "Mikep Kabuza Vegula", "Mikep Kabuza Vegula");
     zeile(5, 45, "Art de Arbeit", "ASS");
   });
   it("sa valeur va dans « Art der Arbeit » du détail de la Schicht", () => {

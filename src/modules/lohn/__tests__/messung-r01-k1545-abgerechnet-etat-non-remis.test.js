@@ -47,12 +47,12 @@ import { describe, it, expect } from "vitest";
 // ---------- LE RÔLE RÉEL LU CE SOIR (bandeau_avant, RONDE2, assertion 6) —
 // aucun nom fabriqué : la liste vient telle quelle de SCHIRM-COULOIR-A-RONDE2.json.
 const ROLE_LU_A_L_ECRAN = [
-  "Alain Pierre Nguemnang", "Alex Nguefack", "Annie Begue", "Mitarbeiter X",
-  "Artem Zuentin", "Azem Alija", "Bertil Bornemann", "Besjan Berisha",
-  "Cemal Hüroglu", "Chris Tekoh", "Dorian Hellmann", "Diffo Eya´ane Lili Nidelle",
-  "Dino Islamovic", "Edem Sleima", "Emmanuele Waffo", "Ephraim Okbai",
-  "Fahad Ahmad", "Flaubert Patio", "Fabian Nack", "Garcia Lontsi",
-  "Gökhan Boybeyi", "Hayreddin Öztürk", "Hazir Aliaj", "Hiruy Mehari",
+  "Mikep Kabuza Vegula", "Pezun Kufof", "Sezopen Bugede", "Mitarbeiter X",
+  "Vasaf Bagunub", "Litun Niris", "Joris Fernbach", "Sorifuk Nigokin",
+  "Liluzi Gineme", "Fafones Sukava", "Enno Sandmark", "Diffo Eya´ane Lugomud Fumug",
+  "Neniti Nefodu", "Vumor Fiparen", "Bekera Lozed", "Bodeso Dodudiv",
+  "Zesefu Bavus", "Vafin Vusuvab", "Arvid Brachfeld", "Masetan Sokese",
+  "Fakel Ridege", "Visufe Bodudo", "Sizas Musol", "Buzisu Ketoz",
   "T4-MA-STORNO", "T14-MA-B", "T14-MA-C", "P-R01-WERKSTUDENT",
 ];
 const CANDIDAT = "P-R01-WERKSTUDENT";
