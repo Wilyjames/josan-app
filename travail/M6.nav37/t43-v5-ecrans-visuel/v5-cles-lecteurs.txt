@@ -1,0 +1,165 @@
+abwesenheit:zurueck_ehrlich                           1  src/modules/abwesenheit/luSchalter.js 
+anforderungen.antwort_vor_ort                         1  src/modules/anforderungen/fuerDichAnsicht.js 
+anforderungen.austritt_filter                         1  src/modules/anforderungen/dispoAnsicht.js 
+anmeldung:speicher_voll_raeumen                       2  src/data/backendFlag.js src/lib/sitzungsmagazin.js 
+antraege:gespraech_teamleiter                         1  src/modules/antraege/logic.js 
+antraege:vorschuss_storno_gleicher_monat              1  src/modules/antraege/schalter.js 
+app_state.datei_waise_eng                             0  
+app_state.fileindex_dispo_eng                         0  
+arbeitsunfall:unfall_ohne_fileindex                   1  src/lib/files.js 
+audit:kennzahlen_schirm                               3  src/modules/kennzahlenSchirm/KennzahlenSchirm.jsx src/modules/kennzahlenSchirm/schalter.js 
+audit:mappe_pdf                                       1  src/modules/audit/mappePdf.js 
+backfill:nur_leere                                    0  
+chat:alle_entfernen_leitung                           2  src/modules/chat/alleEntfernen.js src/lib/echtzeitKarte.js 
+cockpit:metier                                        3  src/modules/cockpitMetier/CockpitMetier.jsx src/modules/cockpitMetier/schalter.js 
+d8:buero_zeilen                                       0  
+d8:ohne_zuweisungen                                   0  
+d8:zuweisungen_zu                                     0  
+datei:eigene_mit_rolle                                0  
+datencenter:fakt_ohne_ids                             1  src/modules/datencenter/zurueckstellung.js 
+datencenter:nur_sichtbare_quellen                     1  src/modules/datencenter/quellenTeil.js 
+datencenter:plan_erledigt_bleibt                      1  src/modules/datencenter/planErledigt.js 
+db:pflichten                                          2  src/modules/ln/rechnungRepository.js src/modules/ln/rechnungLnPflicht.js 
+dokument:freigabe_je_fassung                          1  src/lib/dokument/lnL2Schalter.js 
+dokument:unterschrift_nach_freigabe                   1  src/lib/dokument/lnL2Schalter.js 
+dokumente:korrektur_feld_recht                        1  src/lib/dokument/korrekturFeldRecht.js 
+durchfuehrung.abschluss_pruefung                      1  src/modules/durchfuehrung/components/PraesenzKontrolle.jsx 
+durchfuehrung.befehl_ueberschreibungen                1  src/lib/befehle.metier.js 
+durchfuehrung.haken_mit_grund                         1  src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx 
+durchfuehrung.kontrolle_cadenas                       1  src/modules/durchfuehrung/repository.js 
+durchfuehrung.masse_gesehen                           1  src/modules/durchfuehrung/repository.js 
+durchfuehrung.wiederoeffnen_mit_grund                 1  src/modules/durchfuehrung/kontrolle.js 
+entscheidungen:quelle_label                           1  src/modules/koordination/quelleLabel.js 
+fahrgemeinschaft:handfahrten_ma                       2  src/modules/fahrgemeinschaft/repository.js src/legacy/App.jsx 
+fahrgemeinschaft:plaetze_deckel                       1  src/modules/fahrgemeinschaft/repository.js 
+fahrgemeinschaft_register_recht                       1  src/modules/fahrgemeinschaft/repository.js 
+flotte:fuelwk_treffpunkt                              1  src/lib/fuelwkTreffpunkt.js 
+fuhrpark.fiche_fassung                                1  src/modules/fuhrpark/repository.js 
+fuhrpark:fuehrerschein_nur_lesen                      1  src/modules/fuhrpark/components/FuhrparkBereich.jsx 
+fuhrpark:fz02_fristen_glocken                         1  src/modules/fuhrpark/fz02Schalter.js 
+fuhrpark:fz04_tuev_grenzen                            1  src/modules/fuhrpark/tuevNeu.js 
+fuhrpark:gf11_reparatur_freigabe                      1  src/modules/fuhrpark/reparaturFreigabe.js 
+fuhrpark:schaden_jedes_fahrzeug                       1  src/modules/fuhrpark/schadenMelden.js 
+fuhrpark:team_sicht                                   3  src/modules/fuhrpark/components/TeamFahrzeugeAnsicht.jsx src/lib/roles.js 
+geraet:berechtigungen                                 2  src/modules/geraet/GeraeteBerechtigungen.jsx src/modules/geraet/berechtigungen.js 
+glocke:erinnerung_homonym_refus                       1  src/modules/notifications/logic.js 
+glocke:stichtag_accuse_knopf                          1  src/modules/notifications/stichtag.js 
+heute:fg_abgefahren_weg                               1  src/modules/maHeute/fgAbgefahren.js 
+josan.dimensionen                                     2  src/modules/assistent/josanSchalter.js src/modules/assistent/dimensionen.js 
+ketten.ja_an_ersatz                                   1  src/lib/ketten/repository.js 
+ketten.vorbereitet_nicht_laeuft                       1  src/lib/ketten/ketteKompass.js 
+komm:abwesenheit_maske                                1  src/modules/dispoteam/komm/kommRubriken.js 
+komm:tl_ohne_dispo_faden                              2  src/modules/chat/schalter.js src/modules/chat/logic.js 
+konto.eine_fiche_ein_konto                            0  
+koordination:befund_wiederkehr                        1  src/modules/koordination/logic.js 
+koordination:bericht_kennzahlen                       2  src/modules/koordination/kachelKennzahlen.js src/modules/todo/components/BerichtKennzahlenBand.jsx 
+koordination:frist_pflicht_auftrag                    1  src/modules/koordination/logic.js 
+kraftstoff:anfrage_korrektur                          2  src/modules/maB3/TankMa.jsx src/modules/kraftstoff/anfrageKorrektur.js 
+kraftstoff:lohnabzug_recht_streng                     1  src/modules/kraftstoff/repository.js 
+kraftstoff:offline_wartet_netz                        1  src/modules/kraftstoff/offlineWartend.js 
+kraftstoff:pruefung_glocke_immer                      1  src/modules/kraftstoff/repository.js 
+kraftstoff:rueckzahlung_ausnahme                      2  src/modules/kraftstoff/components/RueckzahlungAusnahmen.jsx src/modules/kraftstoff/rueckzahlungAusnahme.js 
+kraftstoff:rueckzahlung_nur_genehmigt                 1  src/modules/kraftstoff/repository.js 
+leerstand:eine_regel                                  1  src/modules/statistik/sammler.js 
+lesen:fehler_gnade                                    2  src/lib/leseFehler.js src/lib/leseFehlerGnade.js 
+ln:annehmen_nach_zuordnung                            2  src/lib/dokument/lnL2Schalter.js src/lib/echtzeitKarte.js 
+ln:digital_hinweis                                    2  src/lib/dokument/lnL1Schalter.js src/lib/echtzeitKarte.js 
+ln:dossier_monatssperre                               2  src/modules/ln/dossierRepository.js src/lib/echtzeitKarte.js 
+ln:folge_ln                                           2  src/lib/dokument/lnL1Schalter.js src/lib/echtzeitKarte.js 
+ln:foto_pdf                                           2  src/lib/lnPapier.js src/lib/echtzeitKarte.js 
+ln:kompass_nur_gelesen                                2  src/modules/ln/kompassWoche.js src/lib/echtzeitKarte.js 
+ln:papier_pruefen                                     2  src/lib/dokument/lnL2Schalter.js src/lib/echtzeitKarte.js 
+ln:postfach_tafel                                     2  src/lib/dokument/lnL2Schalter.js src/lib/echtzeitKarte.js 
+ln:rechnung_rueckweg                                  2  src/modules/ln/rechnungRepository.js src/lib/echtzeitKarte.js 
+ln:zeitraum_baustelle                                 2  src/lib/lnZeitraumSchalter.js src/lib/echtzeitKarte.js 
+ma.psa_unterschrift_streng                            1  src/modules/ma/meineUnterschriften.js 
+ma:heute_karte                                        1  src/modules/einsatzsteuerung/maHeuteKarte.js 
+ma:meine_dokumente                                    1  src/modules/ma-profil/meineDokumente.js 
+ma:meine_meldungen                                    1  src/legacy/App.jsx 
+ma:nur_ansicht_ohne_tuer                              1  src/modules/audit/components/MaAbweichungMelden.jsx 
+ma:schichten_nur_versendet                            0  
+ma:startpunkt_meldung                                 1  src/modules/notifications/startpunktMeldung.js 
+ma:wa_ohne_verbergen                                  0  
+material.ausgabe_lot                                  1  src/modules/material/baustellenQr.js 
+material.fiche_fassung                                1  src/modules/material/repository.js 
+material.ma_verlust_melden                            1  src/modules/material/verlustNachtraeglich.js 
+material:entwurf_veraltet_pruefen                     1  src/modules/material/entwurfVeraltet.js 
+material:fehlschlag_wache_nur_schreiber               1  src/modules/material/fehlschlagWache.js 
+material:miete_formular_zeigen                        1  src/modules/material/mieteFormularZeigen.js 
+material:miete_menge_spalte                           1  src/modules/material/mieteMengeSpalte.js 
+material:transfer_grau_mit_grund                      1  src/modules/material/transferGrau.js 
+material:uebergabe_nur_empfaenger                     1  src/modules/material/repository.js 
+material_inventarfeld_recht                           1  src/modules/material/repository.js 
+material_teilannahme_fehlt                            1  src/modules/material/repository.js 
+nk:keine_doppel_massnahme                             1  src/lib/audit/nichtkonformitaeten.js 
+notation:abzug_nach_grund                             1  src/modules/durchfuehrung/repository.js 
+notation:bewertet_schliesst                           1  src/modules/notation/repository.js 
+notation:bitte_zur_karte                              1  src/modules/notation/repository.js 
+notation:dispo_ohne_stellungnahme                     0  
+notation:dispo_zusammenfassung                        0  
+notation:hilfe_objektiv                               1  src/modules/notation/components/StellungnahmeBereich.jsx 
+notation:objektiv_mit_punkten                         1  src/modules/notation/logic.js 
+notation:relecture_attendue                           1  src/modules/notation/hooks.js 
+notifications:postfach_ohne_ziel_kein_plan            1  src/modules/notifications/logic.js 
+notify:id_stabil                                      0  
+perf:akte_nur_mit_recht                               1  src/lib/imLeerlauf.js 
+perf:ma_heute_wartet                                  1  src/lib/maStartPlan.js 
+perf:profil_merken_5min                               1  src/lib/imLeerlauf.js 
+perf:start_nach_laden                                 1  src/lib/imLeerlauf.js 
+plan:kandidat_lohn_nur_recht                          1  src/legacy/App.jsx 
+plan:sicht_pro_zelle                                  0  
+plan:treffpunkt_nur_uk_kraft                          2  src/lib/treffpunktRecht.js src/lib/echtzeitKarte.js 
+planung:edit_monat_zu                                 1  src/legacy/App.jsx 
+planung:globale_demo_kv                               2  src/modules/demo/global.js src/data/repositories/planung.js 
+planung:globale_demo_sperre                           1  src/modules/demo/global.js 
+planung:lokaler_flag_nur_ohne_team                    1  src/data/repositories/planung.js 
+planung:nur_schreiben_plan                            0  
+postfach:lohn                                         2  src/modules/lohn/components/LohnPostfach.jsx src/modules/lohn/lohnPostfach.js 
+postfach:unterkunft                                   2  src/modules/unterkunft/components/UnterkunftPostfach.jsx src/modules/unterkunft/unterkunftPostfach.js 
+qm:kontrolle_je_besuch                                2  src/modules/phasec/PhaseCSchirme.jsx src/lib/kontrolle.js 
+qm:nk_bewertung_offen                                 2  src/lib/entscheidungen.js src/lib/audit/nichtkonformitaeten.js 
+qm:nk_eigene_glocke                                   1  src/lib/audit/nichtkonformitaeten.js 
+smart.band_sieben                                     2  src/modules/smart/schalter.js src/modules/smart/bandSieben.js 
+smart.erfahrung_verbunden                             1  src/modules/erfahrung/verbundenLehren.js 
+smart.ki_knopf                                        2  src/modules/smart/components/KiSchalter.jsx src/modules/smart/kiSchalter.js 
+smart.verbunden_alle                                  1  src/modules/smart/verbundenSchalter.js 
+smart:bilanz_luecke                                   1  src/modules/smart/schalter.js 
+stammdaten:start_suche                                1  src/modules/koordination/stammZiel.js 
+statistik.aktion_wartet_relesen                       1  src/modules/statistik/hooks.js 
+statistik.befund_nach_abschluss                       1  src/modules/statistik/befunde.js 
+statistik.entscheidung_frist_pflicht                  1  src/modules/statistik/wirtschaft.js 
+statistik.ergebnis_gemerkt                            1  src/modules/statistik/useFirmenErgebnisse.js 
+statistik.korrektur_nur_geaendert                     1  src/modules/statistik/entscheidungen.js 
+statistik.lohn_unbekannt_export                       1  src/modules/statistik/logic.js 
+statistik.perioden_berlin_tag                         1  src/modules/statistik/logic.js 
+statistik:eingang_gedeckelt                           1  src/modules/statistik/wirtschaft.js 
+statistik:lohnkosten_server                           1  src/modules/statistik/lohnkosten.js 
+suche:antraege_recht                                  1  src/lib/globalSuche.js 
+suche:rechnungen_nur_recht                            1  src/lib/globalSuche.js 
+team:entwurf_je_person                                1  src/modules/maTeamB1/entwurfPerson.js 
+todo:fremde_abteilung_sperre                          1  src/modules/todo/aufgabe.js 
+todo:frist_erinnerung                                 2  src/modules/koordination/components/KoordinationWaechter.jsx src/modules/todo/erinnerungsWaechter.js 
+todo:team_person_allein                               1  src/modules/todo/logic.js 
+tuer_nachtschicht_ende                                1  src/modules/einsatzsteuerung/logic.js 
+ui:bereich_pastille_ziel                              1  src/modules/gemeinsam/modulBereiche.js 
+ui:fehlerzustand                                      4  src/modules/gemeinsam/LeerZustand.jsx src/modules/gemeinsam/FehlerZustand.jsx 
+ui:responsive_gesamt                                  1  src/styles/responsiveGesamtSchalter.js 
+ui:toast_rueckgaengig                                 5  src/modules/stammdaten/archivRueckgaengig.js src/modules/stammdaten/BaustellenAdressenPanel.jsx 
+unterkunft:austritt_monat_zu                          1  src/modules/unterkunft/repository.js 
+unterkunft:kaution_schluessel                         2  src/modules/unterkunft/components/KautionSchluessel.jsx src/modules/unterkunft/kautionSchluessel.js 
+unterkunft:meldung_status                             3  src/modules/unterkunft/components/UkProbleme.jsx src/modules/unterkunft/problemFall.js 
+unterweisung:nur_eigene                               1  src/lib/unterweisungSchalter.js 
+verlauf.ein_lesen                                     1  src/lib/verlaufTabelle.js 
+verlauf:archiv_tabelle                                2  src/lib/verlauf.js src/lib/verlaufArchivTabelle.js 
+verwaltung:ablauf_j7_hoch                             1  src/modules/verwaltung/ablaufPrioritaet.js 
+verwaltung:av02_bestandsschutz_erneuerung             1  src/modules/verwaltung/bestandsschutzErneuerung.js 
+verwaltung:av17_schulung_monat_zu                     1  src/modules/verwaltung/schulungMonatZu.js 
+verwaltung:kosten_archiviert                          2  src/modules/verwaltung/components/VerwaltungBereich.jsx src/modules/verwaltung/kostenArchiv.js 
+verwaltung:medizin_name_bewahren                      1  src/modules/verwaltung/medizinOriginal.js 
+verwaltung:papierkorb_spur                            1  src/modules/verwaltung/papierkorbSpur.js 
+verwaltung:pflicht_freigabe_glocke                    1  src/modules/verwaltung/freigabeMelden.js 
+verwaltung:psa_zweite_lieferung                       1  src/modules/verwaltung/psaZweiteLieferung.js 
+verwaltung:urlaub_saisie_fest                         1  src/modules/verwaltung/urlaubSaisieFest.js 
+waechter:glocke_nur_mit_recht                         0  
+waechter:glocken_recht                                0  
+zeiten:ist_offen_bis_antwort                          1  src/modules/maDesign2/plan/istOffen.js 
