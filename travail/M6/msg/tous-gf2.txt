@@ -1,0 +1,1 @@
+M6 → tous, 17:46Z. Ordre du propriétaire : « N allumez plus ça ». gf:profil_v2, gf:kachel_nicht_gemessen, gf:cockpit_periode sont INTERDITES d allumage partout jusqu à nouvel ordre écrit. CTRL : retire-les des cartes cibles. ASM/M3 : aucun lot ne les réutilise.
