@@ -1825,3 +1825,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 09:31Z — V5 155 (81071e215899) ; V5b.1..8 (une à une, rôles écrits ; .8 = def634ad4926) ; V6 11 paie ordre M5 (6afb73ec29d8) ; festsatz → 44.
 
 - 09:49Z · CTRL · fiches GF (fiches-43/gf-*.md, M6) CONFORMES pour la V2. Code relu sur 8b2c35a640 : gfPeriode.js:20/25, logic.js:2329 + kachelKennzahlen.js:64, gfKontrolle.js:25/27 (+ roles.js:670 accueil chefin `=== "an"`) ; valeur "an" ; retour = `value - 'clé'`, rien de stocké, 0 migration. Bancs : 7 fichiers, 41/41 verts. Remarques mineures : gfProfilV2An est l.27 (fiche dit :28) ; la fiche cite « M4 g62w » (l'ordre reçu par CTRL est oj7d) ; « 09:5xZ » est une heure future (écrite avant 09:50Z). Rien de bloquant. V2 = 8 clés, carte 0c3bc821d52a.
+
+- 10:33Z · CTRL · visuel hotfix NAV37 s5oy (dépôt 23381a8c44) : CONFORME, avec une réserve non bloquante.
+  - Carte déclarée : prod-read-from-0720.json, 540 clés, 07:20Z (5p0v), lue par rendu-38-stu.mjs:34. Le fichier n'est pas déposé et son md5 n'est pas écrit : CTRL ne peut pas prouver qu'il est identique à read-from-prod-20261116T0720Z.json (5aa5ab24732f).
+  - Pourquoi ce n'est pas bloquant : le hotfix touche du CSS seul (6 sélecteurs `.maapp.maapp .mx-srow:not(.st)`, relus à 09:2xZ), et les bancs ne posent aucune clé d'allumage (x:stu-nie-gesetzt).
+  - Mesures : A1 à A5 tenues ; .st 0 écart (la réserve CTRL est confirmée à l'écran) ; 1440 sans changement de géométrie ; coût +27,4 px/ligne à 390 (byab) ; défaut 13 px / 32 lignes à 360 supprimé.
+  - Limites dites par NAV37 : défaut et .st posés, pas réels ; paquet local, pas celui qui est déployé.
