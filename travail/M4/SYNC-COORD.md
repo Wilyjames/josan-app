@@ -770,3 +770,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 2026-11-16T09:39:30Z synchro M4
 - TRAIN 43 (code) TERMINÉ : prod 09:22:08Z, err24 +2/+15 = 0. Hotfix fusionné 8b2c35a640 (f34665ce3d), en attente du visuel NAV37 puis du FEU. Inventaire v3 en cours (contre-contrôle M4 : 53, M6 : 3). Bilan 39-42 : MANQUANT → 44.
+
+## 2026-11-16T10:12:08Z synchro M4
+- Fausse alerte « coque MA » (build NAV37 sans env du banc) levée ; gel levé. Hotfix : visuel ~10:55Z. V1 : visuel 2 passes ~12:40Z. V2 avec gf:* (fiches conformes). V5b.11 = armement e18_01 (lu en prod : scharf false). V6 13 clés 1ca5a305bb14. NOMS-2a CONFORME ; NOMS-3 au 44. Page Soll/Ist du propriétaire publiée. RÈGLE NOUVELLE : toute liste CTRL (clés, bilans) a une 2e méthode indépendante (M6 ou M4).

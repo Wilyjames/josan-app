@@ -69,3 +69,9 @@ Règle 16.11 07:30Z : tout visuel d'allumage DÉCLARE sa carte read_from (fichie
 - PERF : ouverture à froid du téléphone ≈ 6,6 s depuis le jeton ; `dokumente_koepfe_stand_seit` (~0,4 s, réponse lourde) a disparu du démarrage depuis 546b ; trou de 2,9 s profiles→démarrage vu une fois à 17:27Z, PAS dû à 546b (M3) — à confirmer à la prochaine ouverture à froid.
 - Synchro M4 : tâche planifiée `Synchro coordinateurs (30 min)` liée à la session M4. M4 la garde jusqu'à ce que le propriétaire dise que M6 a repris ; ensuite M4 l'arrête.
 - Écarts M4 du jour, avoués : heure 13:50Z/13:47Z ; heure d'ouverture du 44 annoncée sans `date -u` ; « clé AUS » annoncée à tort pour P106 part 1 ; OUI ETAT-CIBLE retiré ; consigne H9 sans clé ; date du 43 corrigée.
+
+## 8. Ajouts 16.11 matin
+- Page Soll/Ist du propriétaire : https://claude.ai/artifact/KzMwCEj38pwyu8RKuaenNo (données : scratchpad M4 sollist/build.py → items.json, cles.json ; à republier à chaque vague).
+- md5 en vigueur : V1 801220a38c1e / V2 0c3bc821d52a / V3 aaab743c486c / V4 6ec8b969c1db / V5 39c26858aaf1 / V5b.10-11 a1076969d1c7 / V6 1ca5a305bb14.
+- Règle : toute liste CTRL passe par une 2e méthode indépendante (M6 ou M4).
+- NOMS-3 au 44 ; 51 MANQUANT → 44 (BILAN-39-42).
