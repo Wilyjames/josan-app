@@ -32,8 +32,14 @@ et je n'exclus pas qu'un JS du 43 change *quelles* lignes paraissent — ce n'es
 
 ## 2. Carte `read_from` déclarée (règle `6a8i`)
 
-`read_from` de la **prod**, carte `prod-read-from-0720.json`, **540 clés**, lue le **16.11 à 07:20Z**
-(carte `5p0v` de M4). Elle est posée SOUS les clés du banc. Ces bancs ne posent **aucune** clé
+`read_from` de la **prod**, **540 clés**, lue le **16.11 à 07:20Z** (carte `5p0v` de M4).
+**Carte déposée ici** : `carte-read-from-prod-20261116T0720Z.json`, **md5 `5aa5ab24732f`** — le
+fichier de référence de CTRL, bit pour bit (réserve de `8k88`, levée).
+Le fichier que le harnais lit est une **ré-sérialisation** du même contenu (md5 de fichier
+`fca9dc7853fd`) : contenu **identique clé par clé**, vérifié (540 clés des deux côtés, 0 clé en
+plus, 0 clé en moins, 0 valeur différente) ; md5 **canonique du contenu** (clés triées, compact) =
+**`8d946037a86e`**. C'est ce md5 de contenu que je mettrai en **garde dans le harnais**, parce que
+c'est le contenu qui compte, pas la mise en forme du fichier. Elle est posée SOUS les clés du banc. Ces bancs ne posent **aucune** clé
 d'allumage : la clé déclarée est `x:stu-nie-gesetzt` (jamais écrite dans le code) — ils mesurent
 l'écran **tel que la prod le rend**, pas un allumage.
 
