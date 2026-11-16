@@ -16,7 +16,8 @@
 //      « sperrt auch wenn fehlt », une ancienne graphie (n473) ;
 //   ② envoyer : app_state_schreibbar de state:msgs, state:wa, state:notifv2 ;
 //   ③ la Plansperre elle-même (le réglage par fonction vit dans state:verwaltung) ;
-//   ④ smart.auftragsbuch_server : smart_konto_schreiben / lesen.
+//   ④ smart.auftragsbuch_server : smart_konto_schreiben / lesen ;
+//   ⑤ josan.gedaechtnis : josan_gedaechtnis_schreiben / lesen (favoris).
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -82,14 +83,24 @@ const smart = (rolle) => probe(() => als(db, rolle, async () => {
   } catch (e) { return fehler(e); }
 }));
 
+// ⑤ josan.gedaechtnis (ajouté 16.11 14:2xZ, demande M4) : l'historique, les favoris et les veilles de l'assistant, par compte.
+const gedaechtnis = (rolle) => probe(() => als(db, rolle, async () => {
+  try {
+    const w = await versuch(() => q("select public.josan_gedaechtnis_schreiben('favoriten', '[\"Wer arbeitet heute?\"]'::jsonb, 0) r"));
+    const l = await versuch(() => q("select public.josan_gedaechtnis_lesen('favoriten') r"));
+    return { ok: true, schreiben: w[0].r, lesen: l[0].r };
+  } catch (e) { return fehler(e); }
+}));
+
 const messen = async () => {
-  const m = { plan: {}, senden: {}, verwaltung: {}, smart: {} };
+  const m = { plan: {}, senden: {}, verwaltung: {}, smart: {}, gedaechtnis: {} };
   for (const r of [...PLANER, ...ANDERE]) {
     m.plan[r] = {};
     for (const [k, fn] of [["planbar", "100 SI"], ["gesperrt", "100 SI"], ["streng", "200 HELFER"], ["hiba", "375 HIB"]]) m.plan[r][k] = await planen(r, k, fn);
     m.senden[r] = await schreibbar(r, SENDE_KEYS);
     m.verwaltung[r] = (await schreibbar(r, ["state:verwaltung"]))["state:verwaltung"];
     m.smart[r] = await smart(r);
+    m.gedaechtnis[r] = await gedaechtnis(r);
   }
   return m;
 };
@@ -159,6 +170,13 @@ describe.skipIf(!DA)("V2.f2 · le geste sous la carte V2 entière", () => {
       expect(V1.smart[r], r).toMatchObject({ ok: false, code: "42501" });
       expect(V2.smart[r].ok, `${r} ${JSON.stringify(V2.smart[r])}`).toBe(true);
       expect(V2.smart[r].lesen.wert, r).toEqual([{ id: "v2f2" }]);
+    }
+  });
+  it("⑤ josan.gedaechtnis : V1 refuse (42501, clé AUS), V2 écrit et relit les favoris sur le compte", () => {
+    for (const r of [...PLANER, ...ANDERE]) {
+      expect(V1.gedaechtnis[r], r).toMatchObject({ ok: false, code: "42501" });
+      expect(V2.gedaechtnis[r].ok, `${r} ${JSON.stringify(V2.gedaechtnis[r])}`).toBe(true);
+      expect(V2.gedaechtnis[r].lesen.wert, r).toEqual(["Wer arbeitet heute?"]);
     }
   });
 });
