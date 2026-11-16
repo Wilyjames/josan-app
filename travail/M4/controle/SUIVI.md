@@ -1933,3 +1933,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:40Z · CTRL · P56 e32d933a22 (réserve levée), C10 934a1ea1e0, PN-18 5fc427a00d, PN-20 c91cde60bd, P39 final 31ced7529e : CONFORMES.
 
 - 17:45Z · CTRL · HF4 f83e2c05f7 CONFORME (R9 staging). Écart : n124 rouge sur base/train-44 (window.confirm IstOhnePerson.jsx l.54).
+
+- 17:47Z · CTRL · V5.d staging 811 5191adca2029 CONFORME. RETOUR GF : chaîne refaite (V4 641 d2b98aed4eaa = prod, V5 805 4437a45f6aa1, V6 829 8a23e6d47b31), staging 808 148e55da6264 CONFORME.

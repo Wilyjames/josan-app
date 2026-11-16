@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **17:47Z : RETOUR PROD GF (M6 gy2n, phrase du propriétaire) — gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES (V2). Chaîne refaite : V2 571 c8ef21ace887 … V4 641 d2b98aed4eaa = prod-apres-retour-gf-M6.json OCTET POUR OCTET ; V5 805 4437a45f6aa1 (= calcul M6) ; V5b.11/12 816 34f0a9eda1ff ; V6 829 8a23e6d47b31. Les md5 d’avant 17:46Z sont caducs.**
 > **17:35Z : V5.b RÉVISÉ (M6 a0ub, NAV37 cvzd) — ln:postfach_tafel RETIRÉE de V5 et des vagues du 43 (posée seule, elle change le Postfach sans lecteur connu). V1–V4 inchangées (octet pour octet). Nouvelle chaîne : V5 565c9943092c (808) · V5b.1 b99a24b5036e · … · V5b.11 = V5b.12 25e293361053 (819) · V6 7cca724054fc (832). Staging attendu V5 : 811 clés md5 5191adca2029. Les md5 V5+ antérieurs (eed6…, …, fc3611bb70a2) sont CADUCS.**
 > **14:30Z : HF2.e (M4 j9fw) — migration lese_rest state:wa_ohne + mae:client REMISE en prod 14:27Z ; prod 566 clés md5 801220a38c1e = carte « après V1 » d'ORIGINE, OCTET POUR OCTET (journal prod-apres-hf2e.json). CHAÎNE D'ORIGINE REMISE : V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 eed6182cfd61 · V5b.11 = V5b.12 046df640b08f · V6 fc3611bb70a2 (833). Les 18 cartes recalculées = celles d'avant HF2.f, octet pour octet. La chaîne HF2.f (e3d6…/9765…/8a60…) est CADUQUE. 2e méthode : M6.**
 > **13:47Z : HF2.f (M4 ubf2) — mae:client RETIRÉE de la prod 13:45:49Z (hotfix Plan senden). V1 posée = 25 clés : prod actuelle 565 clés md5 e3d68702b159 = carte « après V1 » recalculée, OCTET POUR OCTET. Nouvelle chaîne : V2 9765349a5688 · V3 c04a50d27f08 · V4 1c2af1307ccc · V5 2b8e74f7f7bd · V5b.1..11 846ef066ee42 … a6889cf710dd · V6 8a606c364d59 (832). TOUS les md5 V1+ précédents (801220a38c1e, 0c3bc821d52a, aaab743c486c, 6ec8b969c1db, eed6182cfd61, 046df640b08f, fc3611bb70a2) sont REMPLACÉS. mae:client ne revient dans aucune vague tant que HF2 n'est pas clos.**
@@ -24,30 +25,30 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 292 = 832, V1–V6 ; mae:client remise par HF2.e 14:27Z ; ln:postfach_tafel RETIRÉE 17:31Z).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 289 = 829, V1–V6 ; gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES 17:44:39Z ; mae:client remise par HF2.e 14:27Z ; ln:postfach_tafel RETIRÉE 17:31Z).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
 | après | clés posées | total | md5 |
 |---|---|---|---|
 | V1 | 26 | 566 | 801220a38c1e |
-| V2 | 8 | 574 | 0c3bc821d52a |
-| V3 | 37 | 611 | aaab743c486c |
-| V4 | 33 | 644 | 6ec8b969c1db |
-| V5 | 164 | 808 | 565c9943092c |
-| V5b.1 | 1 | 809 | b99a24b5036e |
-| V5b.2 | 1 | 810 | 7d7db57d6acb |
-| V5b.3 | 1 | 811 | e28d43444a60 |
-| V5b.4 | 1 | 812 | bf3daa20c870 |
-| V5b.5 | 1 | 813 | 64bd4ed0c950 |
-| V5b.6 | 1 | 814 | 400f334321a6 |
-| V5b.7 | 1 | 815 | 60119553587b |
-| V5b.8 | 1 | 816 | 131016404309 |
-| V5b.9 | 1 | 817 | 44a28cfab8ed |
-| V5b.10 | 1 | 818 | ff51b623871f |
-| V5b.11 | 1 | 819 | 25e293361053 |
-| V5b.12 (porte e18_01) | 0 | 819 | 25e293361053 |
-| V6 | 13 | 832 | 7cca724054fc |
+| V2 | 5 | 571 | c8ef21ace887 |
+| V3 | 37 | 608 | f8f24eef8ce6 |
+| V4 | 33 | 641 | d2b98aed4eaa |
+| V5 | 164 | 805 | 4437a45f6aa1 |
+| V5b.1 | 1 | 806 | 33f2e1e53933 |
+| V5b.2 | 1 | 807 | fbff464987e5 |
+| V5b.3 | 1 | 808 | 179869d4b04a |
+| V5b.4 | 1 | 809 | 266048139b73 |
+| V5b.5 | 1 | 810 | d015c807b337 |
+| V5b.6 | 1 | 811 | 0b7fcc3090b9 |
+| V5b.7 | 1 | 812 | 9e478a8d5593 |
+| V5b.8 | 1 | 813 | 29406807ebcd |
+| V5b.9 | 1 | 814 | 9a62e4505d34 |
+| V5b.10 | 1 | 815 | afc22bc45fba |
+| V5b.11 | 1 | 816 | 34f0a9eda1ff |
+| V5b.12 (porte e18_01) | 0 | 816 | 34f0a9eda1ff |
+| V6 | 13 | 829 | 8a23e6d47b31 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -126,9 +127,9 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 18 | P109 | `plan.sperre_serveur` | `"ein"` | absente | POSER |
 | 18 | P109 | `plansperre.je_funktion` | `"ein"` | absente | POSER |
 | 18 | P109 | `funktion.code_normalisieren` | `"ein"` | absente | POSER |
-| oj7d | GF-01/02 | `gf:profil_v2` | `"an"` | absente | POSER |
-| oj7d | GF-06 | `gf:cockpit_periode` | `"an"` | absente | POSER |
-| oj7d | GF-07 | `gf:kachel_nicht_gemessen` | `"an"` | absente | POSER |
+| oj7d | GF-01/02 | `gf:profil_v2` | `"an"` | absente | RETIRÉE (retour prod 17:44:39Z, phrase du propriétaire, M6 gy2n) |
+| oj7d | GF-06 | `gf:cockpit_periode` | `"an"` | absente | RETIRÉE (retour prod 17:44:39Z, phrase du propriétaire, M6 gy2n) |
+| oj7d | GF-07 | `gf:kachel_nicht_gemessen` | `"an"` | absente | RETIRÉE (retour prod 17:44:39Z, phrase du propriétaire, M6 gy2n) |
 
 
 ### V3
