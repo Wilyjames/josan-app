@@ -1691,3 +1691,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Auteur M6.A.mig, E64 0. Bancs t42-sql + a-mig-1115 + c-eventlog + m2-s-realtime + l9-l15 : gel 2 rouges / 160 → 1 / 160 (app-state-stempel vert ; reste l9-l15 ②, STOP propriétaire). Banc kv-blob-aus-kommentar + stempel sur 0cbd : 23/23.
 - md5 : 100400 e44147fb8492 → 6f5789746d77 ; 100420 51635f4b8e3b → f69b96d701bc. Les 23 autres md5 identiques ; même ordre ; 25 ajoutées, 0 modifiée vs 643d. Nouvelle LISTE-42 PRÊTE, figée après l'avance rapide de l'ASM.
 ## 01:04Z — qcm-f8-prod-sicherungen rejoué seul (M4 y6pl ③) : rouge en prod 643d (1/21) ET au gel : ANCIEN.
+
+## 01:09Z — GEL 42 = 0cbd87fa97 (ASM, avance rapide depuis ceaf46e696, 2 commits Stempel CONFORME). LISTE-42 FIGÉE à nouveau, md5 fichier 225f08f32e7a (avant ba0c6bda7302). 25 md5 recalculés sur le gel = corps préparé ; seuls 100400 et 100420 changent. Garde 2 refaite côté CTRL ; A.mig confirme.
