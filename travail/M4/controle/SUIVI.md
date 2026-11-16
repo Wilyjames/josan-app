@@ -1969,3 +1969,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 21:04Z · CTRL · P44 : cueillir e6e6562c01 (contient 38c1) ; auth:ma_sitzung_id = sensible identité → décision M6. P47 337865a5c1 attente App. Projektierung 01e1e4df6b NON CONFORME (1 nom réel dans un .sql de docs). P78 hotfix-1113 vert rejoué.
 
 - 21:15Z · CTRL · V6.g PROD 828 cef7a7c4e5fc CONFORME (octet pour octet).
+
+- 21:30Z · CTRL · HF7 4059b9b368 NON CONFORME : hint SchichtDetail supprimé sous AUS ; 1 nom réel dans docs .sql. Migration CONFORME (3 lignes neuves de matrices, clés neuves seules). Bancs verts (hérités exclus).
