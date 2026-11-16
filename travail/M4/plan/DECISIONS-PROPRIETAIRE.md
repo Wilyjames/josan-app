@@ -914,3 +914,4 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T05:56:26Z (M4) — n°47 : verrou CTRL sur l'Ausgabe seule (recommandation retenue), dossier corrigé par M5. 43 pièce 1/4 kontrollen ⑦ 2132e56746 rendue (CTRL). eventlog-direkt-garde : rouge de base (woche-ersetzen-tabellen, même famille que qcm-f8), NOMMÉ ANCIEN, va avec SAUVEGARDE-PERF.
 
 - 2026-11-16T06:23:45Z (M4) — 43 nom neutre c0c600b2a1 CONFORME → cueilli au 43 par M6. Les AUTRES noms restés dans les fixtures sont traités comme RÉELS (même règle que la démo) et vont au lot NOMS (vagues PURGE-NOMS, 44+). Ils ne bloquent pas le 43, et personne ne les recopie.
+- 2026-11-16T06:27:29Z (M4) — NOMS-2 : la version de M5 vaut, sans tri réel/fictif (tous traités comme réels). Elle annule le « tri réel/fictif » proposé par M6 dans n82x. 43 DIAG 2/4 R2 CONFORME.
