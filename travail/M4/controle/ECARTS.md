@@ -597,6 +597,6 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 08:10Z — écart CTRL : import JosanWahl avalé par `//` (LohnEinstellungen.jsx l.14) non vu au 42
 - Mon scan d'imports avalés au 42 ne couvrait que le diff 41→42 (déjà noté trop étroit). Ce cas-là est passé en prod (852d1a0f0e), inatteignable car lohn:einstellungen AUS. Trouvé par NAV37, réparé au 43. Scan refait sur toute la tête 4672bbf22b : 0 réel.
 
-## 08:24Z — écart CTRL : verrou d'ensemble V3/V4 posé sur une liste INCOMPLÈTE
+## 08:20Z — écart CTRL : verrou d'ensemble V3/V4 posé sur une liste INCOMPLÈTE
 - La liste venait des clés visibles dans des lignes tronquées du plan (P65 « … ») : n°4 6 clés au lieu de 33, D14 31 au lieu de 33. Trouvé par croisement avec ECARTS-PAIE-43 (M5) 6 min après l'envoi. Rien n'était posé.
 - Correction : V3/V4 suspendus (bus), refaits depuis ECARTS-PAIE-43 + code. Leçon : une liste de clés ne se prend jamais d'une ligne de registre tronquée ; croiser avec le dossier du lot avant le verrou.
