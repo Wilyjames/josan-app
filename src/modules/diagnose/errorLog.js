@@ -10,6 +10,7 @@
 // ============================================================
 
 import { DEMO } from "../../lib/storage.js";
+import { schalterAn } from "../../lib/schalterKarte.js";   // T44 B9 : interrupteur de la maske, AUS par défaut
 
 export const DIAG_KEY = "diag:errors";
 export const DIAG_MAX = 50; // borne dure du journal (ring buffer)
@@ -168,12 +169,28 @@ const URL_PARAM_RE = /([a-z][a-z0-9+.-]*:\/\/[^\s?#]*)[?#][^\s]*/gi;
 const REL_PARAM_RE = /(^|[\s"'(<=:,[`])(\/[^\s?#"'()<>[\]]*)[?#][^\s"'()<>[\]]*/g;
 const JWT_RE = /\beyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}(?:\.[A-Za-z0-9_-]{5,})?/g;
 
+// ------------------------------------------------------------
+//  T44 (reprise du lot 42 B9, ordre M3 jfoh du 16.11) — INTERRUPTEUR.
+//  Le correctif ci-dessus change CE QUI EST ÉCRIT dans le journal et ce qui
+//  part au serveur : c'est un comportement neuf, donc il passe derrière une
+//  clé et il est livré ÉTEINT. AUS = `fehlerBereinigen` rend mot pour mot ce
+//  qu'il rendait avant B9 (URL absolues, UUID, e-mail, nombres longs), au bit
+//  près. Le lecteur de la carte ne doit jamais faire tomber le dernier filet :
+//  s'il jette, on reste AUS.
+//  Fiche : docs/schalter/diagnose-fehlerlog-maske.md
+// ------------------------------------------------------------
+export const FEHLERLOG_MASKE_SCHALTER = "diagnose:fehlerlog_maske";
+export function fehlerlogMaskeAn() { try { return schalterAn(FEHLERLOG_MASKE_SCHALTER) === true; } catch { return false; } }
+
 /** Nettoie un texte avant qu'il quitte l'appareil. Fonction pure. */
 export function fehlerBereinigen(text, max = SERVER_TEXT_MAX) {
-  return String(text || "")
-    .replace(URL_PARAM_RE, "$1")
-    .replace(REL_PARAM_RE, "$1$2")   //  B9 ① : les chemins relatifs aussi
-    .replace(JWT_RE, "{jwt}")        //  B9 ② : le jeton ne sort pas
+  let t = String(text || "").replace(URL_PARAM_RE, "$1");
+  if (fehlerlogMaskeAn()) {                 //  AUS : on saute les deux passes neuves, rien d'autre ne change
+    t = t
+      .replace(REL_PARAM_RE, "$1$2")        //  B9 ① : les chemins relatifs aussi
+      .replace(JWT_RE, "{jwt}");            //  B9 ② : le jeton ne sort pas
+  }
+  return t
     .replace(UUID_RE, "{uuid}")
     .replace(MAIL_RE, "{email}")
     .replace(ZAHL_RE, "9")

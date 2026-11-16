@@ -39,8 +39,16 @@
 //  CE BANC EST ÉCRIT AVANT LE CORRECTIF ET DOIT ÊTRE ROUGE.
 //  Les essais « TÉMOIN » tiennent ce qui marche déjà et ne doit pas bouger.
 // ============================================================
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { fehlerBereinigen } from "../../modules/diagnose/errorLog.js";
+import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
+
+//  T44 (reprise, ordre M3 jfoh du 16.11) — LE CORRECTIF EST DERRIÈRE UNE CLÉ,
+//  LIVRÉE ÉTEINTE : `diagnose:fehlerlog_maske`. Les essais ci-dessous décrivent
+//  le comportement ALLUMÉ ; aucune assertion n'a été retirée. Le dernier
+//  describe du fichier tient l'autre moitié du contrat : ÉTEINT, rien ne bouge.
+beforeEach(() => schalterLeserSetzen(() => ({ "diagnose:fehlerlog_maske": "an" })));
+afterEach(() => schalterLeserSetzen(null));
 
 //  Un JWT de forme réaliste, entièrement inventé (aucune donnée réelle).
 const JWT = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhYmMiLCJyb2xlIjoiYW5vbiJ9.QmFuY1NpZ25hdHVyZU51ckZ1ZXJEZW5CYW5j";
@@ -168,5 +176,55 @@ describe("B9 · TÉMOINS — les nettoyages d'avant ne bougent pas", () => {
   it("la coupe à la longueur maximale tient toujours", () => {
     expect(fehlerBereinigen("x".repeat(500)).length).toBeLessThanOrEqual(300);
     expect(fehlerBereinigen("x".repeat(500), 40).length).toBeLessThanOrEqual(40);
+  });
+});
+
+describe("B9 · T44 — ÉTEINT (défaut) : le texte sort exactement comme avant B9", () => {
+  //  La clé est livrée AUS. Sous AUS, `fehlerBereinigen` doit rendre MOT POUR
+  //  MOT ce que rendait la version en prod (8b2c35a640) : les quatre chaînes
+  //  ci-dessous ont été mesurées sur cette version-là et sont épinglées ici.
+  //  Si une seule bouge, c'est que le correctif fuit sous AUS.
+  const JWT_AUS = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhYmMiLCJyb2xlIjoiYW5vbiJ9.QmFuY1NpZ25hdHVyZU51ckZ1ZXJEZW5CYW5j";
+  const aus = () => schalterLeserSetzen(() => ({}));
+
+  it("clé absente : l'URL relative garde sa query, comme en prod", () => {
+    aus();
+    expect(fehlerBereinigen("Failed to fetch /rest/v1/mitarbeiter?select=*&apikey=geheim123"))
+      .toBe("Failed to fetch /rest/v1/mitarbeiter?select=*&apikey=geheim123");
+  });
+
+  it("clé absente : le refresh_token opaque sort entier, comme en prod", () => {
+    aus();
+    expect(fehlerBereinigen("GET:/auth/v1/token?grant_type=refresh_token&refresh_token=A1b2C3d4E5f6G7h8"))
+      .toBe("GET:/auth/v1/token?grant_type=refresh_token&refresh_token=A1b2C3d4E5f6G7h8");
+  });
+
+  it("clé absente : le JWT n'est pas masqué, comme en prod", () => {
+    aus();
+    expect(fehlerBereinigen(`Authorization Bearer ${JWT_AUS} abgelehnt`))
+      .toBe(`Authorization Bearer ${JWT_AUS} abgelehnt`);
+  });
+
+  it("clé absente : l'URL ABSOLUE est coupée et les vieux masques tiennent", () => {
+    aus();
+    expect(fehlerBereinigen("POST https://exemple.test/auth/v1/token?grant_type=password fehlgeschlagen"))
+      .toBe("POST https://exemple.test/auth/v1/token fehlgeschlagen");
+    const t = fehlerBereinigen("ma 123e4567-e89b-42d3-a456-426614174000 kontakt a@b.test nr 123456");
+    expect(t).toContain("{uuid}");
+    expect(t).toContain("{email}");
+    expect(t).not.toContain("123456");
+  });
+
+  it("clé à une autre valeur que « an » : toujours ÉTEINT", () => {
+    schalterLeserSetzen(() => ({ "diagnose:fehlerlog_maske": "aus" }));
+    expect(fehlerBereinigen("Failed to fetch /rest/v1/x?apikey=geheim123")).toContain("apikey=geheim123");
+    schalterLeserSetzen(() => ({ "diagnose:fehlerlog_maske": true }));
+    expect(fehlerBereinigen("Failed to fetch /rest/v1/x?apikey=geheim123")).toContain("apikey=geheim123");
+  });
+
+  it("le lecteur de la carte jette : on reste ÉTEINT, le filet ne tombe pas", () => {
+    schalterLeserSetzen(() => { throw new Error("carte injoignable"); });
+    expect(() => fehlerBereinigen("Failed to fetch /rest/v1/x?apikey=geheim123")).not.toThrow();
+    expect(fehlerBereinigen("Failed to fetch /rest/v1/x?apikey=geheim123")).toContain("apikey=geheim123");
   });
 });
