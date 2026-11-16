@@ -60,6 +60,17 @@ describe("P47b · l'enveloppe obéit au menu vivant (K3-FIX-W1M-RECHTE)", () => 
     expect(wahl.startAnsichtMitWahl(DROLE, wahl.PLAN_ANSICHT)).toBe(roles.startAnsicht(DROLE));
   });
 
+  it("③bis la COCHE n'est même plus offerte : `startPlanMoeglich` suit la même règle", async () => {
+    //  Ordre M3 fmcz (16.11) : la coche du profil ne doit pas s'afficher pour un
+    //  écran que la matrice a retiré. Sinon elle reste là, cochable, et inerte.
+    const { sp, roles, wahl, zeilen } = await frisch();
+    sp.setRechteZeilen(zeilen);
+    expect(wahl.startPlanMoeglich(DROLE), "témoin : table posée, la coche est offerte").toBe(true);
+    sp.setRechteZeilen(ohne(zeilen, DROLE, sp, "ansicht.plan"));
+    expect(roles.ansichtenVon(DROLE)).not.toContain(wahl.PLAN_ANSICHT);
+    expect(wahl.startPlanMoeglich(DROLE), "Plan retiré : plus de coche").toBe(false);
+  });
+
   it("④ sans table, rien ne change : le menu est la liste du code", async () => {
     const { roles, wahl, schalter } = await frisch();
     schalter.qcmP1SchirmSetzen(true);

@@ -30,7 +30,7 @@
 //
 //  Bank: src/modules/schale/__tests__/qcm-f15-start-auf-dem-plan.test.jsx
 // ============================================================
-import { DISPO_ALLOW, ansichtenVon, istProfil, startAnsicht } from "../../lib/roles.js";
+import { ansichtenVon, istProfil, startAnsicht } from "../../lib/roles.js";
 import { qcmP1SchirmAn } from "./qcmP1Schirm.js";
 
 // ------------------------------------------------------------
@@ -52,11 +52,16 @@ export const START_PLAN_FELD = "startPlan";
 /** Die E-Mail als Schlüssel der Profil-Karte (dieselbe Form wie `emLow`). */
 const schluessel = (email) => String(email || "").trim().toLowerCase();
 
-/** Darf dieses Profil den Plan überhaupt sehen? Nur dann hat der Haken Sinn. */
+/** Darf dieses Profil den Plan überhaupt sehen? Nur dann hat der Haken Sinn.
+ *  T44 · 41 P47b (ordre M3 fmcz) : le menu VIVANT (`ansichtenVon`,
+ *  role_permissions), la même règle que l'enveloppe — et pas `DISPO_ALLOW`,
+ *  le catalogue figé du code. Un écran que la matrice a retiré ne doit pas
+ *  laisser sa coche dans le profil : elle y resterait, cochable et inerte.
+ *  Sans table, le menu EST la liste du code : rien ne change. */
 export function startPlanMoeglich(drole) {
   if (!istProfil(drole)) return false;
-  const allow = DISPO_ALLOW[drole];
-  return Array.isArray(allow) && allow.includes(PLAN_ANSICHT);
+  const menu = ansichtenVon(drole);
+  return Array.isArray(menu) && menu.includes(PLAN_ANSICHT);
 }
 
 /** Hat dieser Zugang den Haken gesetzt? Nur ein echtes `true` zählt:
