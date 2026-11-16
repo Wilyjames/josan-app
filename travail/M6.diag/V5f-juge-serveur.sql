@@ -390,11 +390,17 @@ select count(*) as n from v5 join pg_proc p on p.prosrc like '%' || v5.k || '%';
 --      aufgehoben_am vide ; et la spec de state:notation porte ces 10 chemins.
 select id, pfad, gesetzt_am, aufgehoben_am from public.e7_432970_zusatz order by id;
 select jsonb_array_length(spec -> 'dispo' -> 'ohne' -> 0 -> 'pfade') as pfade_dispo_ohne
-  from public.app_state_eigen_spec where grundschluessel = 'state:notation';   -- attendu : celui d'avant la pose + 10
+  from public.app_state_eigen_spec where grundschluessel = 'state:notation';   -- attendu : celui d'avant la pose + 10 (au gel : 4 → 14)
 
 -- J6 · DE SESSION. Sous V5 un Dispo ne lit plus la ligne ENTIÈRE de state:fileindex,
 --      garde l'écriture, et lit sa PART par app_state_eigen_lesen.
---      Attendu par profil : zeile_sichtbar = 0, lesbar = false, schreibbar = true, part = un tableau (sans erreur).
+--      Attendu par profil : zeile_sichtbar = 0, lesbar = false, schreibbar = LA VALEUR D'AVANT LA POSE
+--      (corrigé 17:50Z : la porte V5 recalcule le verdict d'aujourd'hui ; au staging lnb, teamleiter et
+--      verwaltung sont false avant comme après), part = l'enveloppe {value, version} sans erreur, dont
+--      value est un tableau. Contrôles, dans la même transaction de session (avant le rollback) :
+--        select set_config('app.fileindex_dispo_frei', 'ja', true);
+--        select public.app_state_schreibbar('state:fileindex') as schreibbar_avant_v5;   -- = schreibbar ci-dessous
+--        select jsonb_typeof((public.app_state_eigen_lesen('state:fileindex') ->> 'value')::jsonb);   -- array
 begin;
 select set_config('request.jwt.claims', json_build_object('sub', '<UUID_material>', 'role', 'authenticated')::text, true);
 set local role authenticated;
