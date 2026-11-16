@@ -939,7 +939,7 @@
 1003. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aliluzi-gineme => [200] 
 1004. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Afafones-sukava => [200] 
 1005. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aenno-sandmark => [200] 
-1006. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Adiffo-eya-ane-lugomud-fumug => [200] 
+1006. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Abatedi-bomudet-ane-lugomud-fumug => [200] 
 1007. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Aneniti-nefodu => [200] 
 1008. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Avumor-fiparen => [200] 
 1009. [GET] https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.foto%3Abekera-lozed => [200] 

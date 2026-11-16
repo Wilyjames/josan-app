@@ -17,7 +17,7 @@ function woche(kaesten) {
 }
 const MA = [
   { id: "m1", name: "Mitarbeiter X" }, { id: "m2", name: "Dunetu Tuzuro" },
-  { id: "m3", name: "Arvid Brachfeld" }, { id: "m4", name: "Honoré Nzoupet" },
+  { id: "m3", name: "Arvid Brachfeld" }, { id: "m4", name: "Rameli Taluda" },
   { id: "m5", name: "Max Weber" }, { id: "m6", name: "Max Weber" },
 ];
 
@@ -35,11 +35,11 @@ describe("Wortlaut 527 · les noms selon la règle de l'application", () => {
     expect(r[0].art).toBe("umgestellt");
   });
   it("une faute de frappe n'est JAMAIS devinée : le nom reste, sans identifiant, avec ses fiches proches", () => {
-    const w = woche([{ titel: "Lohr", tage: [[2, "x", "A1"]], personen: [{ 2: "Hononore Nzoupet" }] }]);
+    const w = woche([{ titel: "Lohr", tage: [[2, "x", "A1"]], personen: [{ 2: "Ramemeli Taluda" }] }]);
     const r = namenZuordnen(w, MA);
-    expect(w.blocks[0].pers[0].perDay[2]).toMatchObject({ gemeldet: "Hononore Nzoupet" });
+    expect(w.blocks[0].pers[0].perDay[2]).toMatchObject({ gemeldet: "Ramemeli Taluda" });
     expect(w.blocks[0].pers[0].perDay[2].maId || "").toBe("");
-    expect(r[0]).toMatchObject({ art: "unbekannt", kandidaten: ["Honoré Nzoupet (m4)"] });
+    expect(r[0]).toMatchObject({ art: "unbekannt", kandidaten: ["Rameli Taluda (m4)"] });
   });
   it("un homonyme n'est pas choisi", () => {
     const w = woche([{ titel: "Lohr", tage: [[2, "x", "A1"]], personen: [{ 2: "Max Weber" }] }]);
