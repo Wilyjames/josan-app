@@ -754,3 +754,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - err24 prod 0.6 h = 0 réelle. n°47 TERMINÉ (prod 07:06:04Z, +15 = 0, croisé M6).
 - 43 : rueck CONFORME (CTRL) ; tête en ligne droite attendue 013e4932d3 ; einstellungen ensuite (aa21eee80f) ; recht-entzogen verdict final CTRL attendu. Alias + 3 bis → 44.
 - NAV37 : cartes de banc corrigées (carte prod 07:20Z) ; règle « carte déclarée ». n°48 en captures.
+
+## 2026-11-16T08:02:58Z synchro M4
+- Phrases du propriétaire : « J'autorise tous les allumages » (07:54Z) puis « Allume tout directement dans le 43 » (07:55Z) → 4 vagues staging puis prod avec le 43 (DECISIONS). P17 → 44. ArbZG éteint.
+- Tête 43 728535d2ea CONFORME ; einstellungen ensuite. E78 NAV37 corrigé, sans réécriture.
