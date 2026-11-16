@@ -42,3 +42,10 @@ os.makedirs(f"{P}/archiv/LISTEN-512", exist_ok=True)
 for f in ["revue-avant.json", "revue-apres.json"]:
     open(f"{P}/archiv/LISTEN-512/{f}", "wb").write(show(f"docs/AUTOPILOT/LISTEN-512/{f}"))
 print("privat/ reconstruit depuis", C)
+# Vérification : les md5 doivent être ceux de la section E de NOMS-3ef-roles.txt (à côté de ce script).
+import hashlib
+roles = os.path.join(os.path.dirname(os.path.abspath(__file__)), "NOMS-3ef-roles.txt")
+attendu = dict(re.findall(r"^   (privat/\S+) · ([0-9a-f]{32})$", open(roles, encoding="utf8").read(), re.M)) if os.path.exists(roles) else {}
+faux = [p for p, m in attendu.items() if not os.path.exists(p) or hashlib.md5(open(p, "rb").read()).hexdigest() != m]
+print(f"md5 : {len(attendu) - len(faux)}/{len(attendu)} identiques" + (f" — DIFFÉRENTS : {faux}" if faux else ""))
+sys.exit(1 if faux or not attendu else 0)
