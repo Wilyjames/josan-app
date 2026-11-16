@@ -1761,13 +1761,13 @@
    "phase": "V6",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 13 clés",
    "qui": "M6",
-   "controle": "CTRL verrou d'ensemble",
+   "controle": "CTRL 4pmm : 13 clés = V6-patch.json, 0 existante changée",
    "apres": [
     "V6.r"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T20:08:16Z",
+   "preuve": "journal par clé dans journal-allumage/V6.md (13 clés, toutes absentes avant) + ligne VERROU",
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
@@ -1782,9 +1782,9 @@
    "apres": [
     "V6.b"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T20:08:16Z",
+   "preuve": "FEU écrit dans V6.md : staging ; prod après V6.e/f/tb + capture V6.4",
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
@@ -1861,7 +1861,7 @@
   {
    "id": "V6.g",
    "phase": "V6",
-   "quoi": "Pose PROD : md5 relu AVANT = 4437a45f6aa1, md5 relu APRÈS = cef7a7c4e5fc (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 070b40f4bbfb (815, après V5b), md5 relu APRÈS = cef7a7c4e5fc (sinon retour immédiat)",
    "qui": "M6",
    "controle": "CTRL recalcule le md5 (2e méthode)",
    "apres": [
