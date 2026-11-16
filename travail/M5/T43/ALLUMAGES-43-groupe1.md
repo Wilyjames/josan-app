@@ -56,7 +56,7 @@ la surface est A ∪ B. Les importeurs indirects ne sont PAS comptés : l'écran
 
 PROCHAINE ÉTAPE : CTRL relit ce registre ; nav37 fait les captures du n°47 ; M4 joue le n°47 au staging dès le verrou CTRL.
 
-## Preuve d'atteignabilité (règle M4 jfhz) — M5, 06:37Z, sur la prod 852d1a0f0e, git seul
+## Preuve d'atteignabilité (règle M4 jfhz) — M5, 06:34Z, sur la prod 852d1a0f0e, git seul
 n°48 `kraftstoff:wochen_archiv` : ATTEIGNABLE. Trois chemins mènent à l'écran :
 1. src/legacy/App.jsx → KraftstoffLeitstand.jsx (l.35 importe KraftstoffDossier) → segment « verbrauch » (l.172) → KraftstoffDossier, qui lit `an = wochenArchivAn(readFromKarte())` à la l.108 ;
 2. App.jsx → KraftstoffBereich.jsx → VerbrauchMeineWoche.jsx l.111 → MeineKraftstoffWochen (KraftstoffDossier.jsx l.190, même lecture) ;
