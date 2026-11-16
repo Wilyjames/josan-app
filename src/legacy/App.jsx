@@ -19577,7 +19577,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
   const week=data.weeks[wi];
   // n°322 : la vue MITARBEITER compare déjà ses Einsätze par `gleicherName`
   // (l. 9004) ; son propre dossier, lui, se cherchait à l'octet près.
-  const me=(authSchalterAn("auth:ma_sitzung_id")&&maId&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x.id===maId))||(maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name));   // LAUF 4 · D3 tour 2 ; D5 (39) : sous mae:client. T-08 (P44) : AN, la session donne l id ; AUS, la ligne d hier mot pour mot
+  const me=(!viewAs&&authSchalterAn("auth:ma_sitzung_id")&&maId&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x.id===maId))||(maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name));   // LAUF 4 · D3 tour 2 ; D5 (39) : sous mae:client. T-08 (P44) : AN, la session donne l id — JAMAIS sous vue empruntee (garde S07 ⑧) ; AUS, la ligne d hier mot pour mot
   // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — LES DOCUMENTS DE LA JOURNÉE.
   // `undefined` = PAS ENCORE LU ; `[]` = lu et vide. La distinction voyage
   // jusqu'à la Mappe : un « aucun document » affiché sur une lecture qui n'a pas

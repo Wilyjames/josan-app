@@ -15,6 +15,15 @@ Immer (ohne Schalter, nimmt nichts weg) : jede `setSession({role:"ma",…})` tr�
 
 Kein Recht ändert sich ; die Lesung über die ID kann aber eine andere Akte zeigen als vorher (die richtige) — darum AUS.
 
+## Nachtrag T44 · 41 P44 (M3.ma-b, 16.11.2026) — `!viewAs&&`
+Die Zeile aus `travail/M4/lignes/T41/P44.txt` trug das Schloss der mae:client-Spur nicht.
+In der GELIEHENEN Ansicht (ein Disponent schaut auf eine Akte) hätte die eingeschaltete
+T-08-Spur die Akte der SITZUNG gezeigt statt der angeschauten — genau das, was
+`src/modules/lohn/__tests__/agenten-konf2-S07-…` (⑧) seit dem 06.11 verbietet.
+Die T-08-Spur beginnt darum mit demselben `!viewAs&&`. Gemessen in
+`src/__tests__/u-app3-1111/t08-ma-sitzung-id-schalter.test.js` (« AN sous vue
+empruntée ») und in S07 ⑧ selbst (beide Spuren tragen das Schloss).
+
 ## Bank
 `src/__tests__/u-app3-1111/t08-ma-sitzung-id-schalter.test.js` : alle Einstiegspunkte tragen eine ID ;
 AN = Homonym b liest b ; AN ohne ID = Name ; AUS = Name.

@@ -275,7 +275,7 @@ describe("KONF2 · S17 · SONDE — ce que ce banc élimine pour la main suivant
     // LAUF 4 · ma-erreichbarkeit (tour 2, bloquant 2) : `me` passe par meineFiche — le maId de la
     // SESSION d'abord, mais JAMAIS sous viewAs. 14.11 · P3 P44 : T-08 se greffe DEVANT, sous sa propre clé (AUS = la ligne d'hier, mot pour mot).
     expect(APP, "et la vue MA résout ce nom par maByName, comme la porte (viewAs : pas de maId de session)")
-      .toContain("const me=(authSchalterAn(\"auth:ma_sitzung_id\")&&maId&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x.id===maId))||(maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name));");   // D5 (39) sous mae:client + T-08 (41) sous auth:ma_sitzung_id
+      .toContain("const me=(!viewAs&&authSchalterAn(\"auth:ma_sitzung_id\")&&maId&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x.id===maId))||(maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name));");   // D5 (39) sous mae:client + T-08 (41) sous auth:ma_sitzung_id
     // 14.10.2026 (n°487 suite) : kontoId s'ajoute à côté, l'id lu reste me.id.
     expect(APP, "la cloche lue est donc celle de CET id")
       .toContain('<NotificationBell who={{art:"ma",id:me.id,kontoId}}');

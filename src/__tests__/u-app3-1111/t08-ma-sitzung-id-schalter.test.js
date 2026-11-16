@@ -15,11 +15,11 @@ const FICHES = { mitarbeiter: [{ id: "a", name: "Testa Muster" }, { id: "b", nam
 // konto.mitarbeiter_id) et s'indente de trois espaces, pas deux. T-08 se greffe DEVANT elle :
 // AN, la session donne l'id ; AUS, la ligne d'hier mot pour mot. Le banc joue donc la ligne
 // reelle, `mae:client` ETEINT — ce qui laisse exactement les trois cas qu'il mesurait.
-function meVon(schalter, maId, name) {
+function meVon(schalter, maId, name, viewAs = false) {
   const m = app.slice(app.indexOf("function MA({data:weltRoh")).match(/\n {2,4}const me=(.*?);[^\n]*\n/);
   expect(m, "ligne `const me=` de MA").toBeTruthy();
   return new Function("authSchalterAn", "maByName", "maeClientAn", "meineFiche", "konto", "viewAs", "data", "maId", "name", `return (${m[1]});`)(
-    (k) => k === "auth:ma_sitzung_id" && schalter, maByName, () => false, () => null, null, false, { stammdaten: FICHES }, maId, name);
+    (k) => k === "auth:ma_sitzung_id" && schalter, maByName, () => false, () => null, null, viewAs, { stammdaten: FICHES }, maId, name);
 }
 
 describe("T-08 · la session Mitarbeiter désigne une fiche, pas un nom", () => {
@@ -43,5 +43,13 @@ describe("T-08 · la session Mitarbeiter désigne une fiche, pas un nom", () => 
   });
   it("AUS : par nom, comme avant", () => {
     expect(meVon(false, "b", "Testa Muster").id).toBe("a");
+  });
+  //  T44 · 41 P44 (M3.ma-b, 16.11.2026) — LE VERROU QUE LA LIGNE DU DÉPÔT N'AVAIT PAS.
+  //  S07 ⑧ (modules/lohn) tient depuis le 06.11 que la vue empruntée montre la fiche du
+  //  salarié REGARDÉ, jamais celle de la session — c'est le rôle du `!viewAs&&` de la voie
+  //  mae:client. Allumée sans ce verrou, la voie T-08 l'aurait contredit. Elle le porte
+  //  donc aussi, et cet essai le mesure.
+  it("AN sous vue empruntée : la fiche reste celle du nom regardé (garde S07 ⑧)", () => {
+    expect(meVon(true, "b", "Testa Muster", true).id).toBe("a");
   });
 });

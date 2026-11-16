@@ -193,7 +193,7 @@ describe("App.jsx branche CES fabricants (la table du Kasten ne se rend pas seul
     //  la voie mae:client est recopiée MOT POUR MOT (deuxième essai ci-dessous), et
     //  les deux clés éteintes rendent exactement `maByName(data.stammdaten,name)`.
     //  0 assertion retirée, une de plus.
-    expect(APP).toMatch(/const me=\(authSchalterAn\("auth:ma_sitzung_id"\)&&maId&&\(\(data\.stammdaten&&data\.stammdaten\.mitarbeiter\)\|\|\[\]\)\.find\(x=>x\.id===maId\)\)\|\|\(maeClientAn\(\)\?meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\):maByName\(data\.stammdaten,name\)\);/);   // D5 (39) sous mae:client, précédé de T-08 (41 P44) sous auth:ma_sitzung_id
+    expect(APP).toMatch(/const me=\(!viewAs&&authSchalterAn\("auth:ma_sitzung_id"\)&&maId&&\(\(data\.stammdaten&&data\.stammdaten\.mitarbeiter\)\|\|\[\]\)\.find\(x=>x\.id===maId\)\)\|\|\(maeClientAn\(\)\?meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\):maByName\(data\.stammdaten,name\)\);/);   // D5 (39) sous mae:client, précédé de T-08 (41 P44) sous auth:ma_sitzung_id
     expect(APP).toContain("maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name)");   // T44 · 41 P44 : la ligne d'hier est intacte, mot pour mot — elle est seulement précédée, et mise entre parenthèses (son point-virgule passe donc après la parenthèse fermante)
     expect(APP).toMatch(/const ngS=nichtGesendet\.get\(`\$\{week\.tag\}_\$\{bi\}_\$\{d\}_\$\{pi\}`\)\|\|null;/);
     expect(APP).toMatch(/\{\.\.\.\(mae\?\{ausser:planAusser,/);   // D5 (39) : recalé sur la forme sous la clé mae:client
