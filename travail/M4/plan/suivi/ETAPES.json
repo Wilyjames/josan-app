@@ -2046,6 +2046,21 @@
    "note": "ma-a 411e : refus muet prouvé, banc fil tendu 4f02031294 ; staging avant prod"
   },
   {
+   "id": "T45.4",
+   "phase": "Train 45",
+   "quoi": "Projektierung : droits serveur des clés state:projektierung_* (index, regelwerk, famille dossier) dans la matrice app_state (migration A.mig), avant tout allumage prod de projektierung:modul",
+   "qui": "lot 45 (A.mig)",
+   "controle": "CTRL",
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "demande Projektierung 17:26Z ; aujourd hui lisibles par tout compte connecté"
+  },
+  {
    "id": "PJ1",
    "phase": "Module Projektierung",
    "quoi": "Conception ET code du module (fenêtre Fable 5.2 de M6, ordre direct du propriétaire) sur m6/projektierung-conception ; rien sur Supabase/staging/prod ; interrupteur read_from éteint",
