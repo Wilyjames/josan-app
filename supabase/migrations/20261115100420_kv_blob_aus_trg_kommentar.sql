@@ -7,7 +7,7 @@
 --   PT409 ; seul son commentaire « PT409 (HTTP 409), jamais 40001 » porte le motif.
 -- CE FICHIER : une GREFFE du corps en vigueur (pg_get_functiondef), comme 433270 / 433850 :
 --   ce commentaire seul devient « PT409 (HTTP 409), jamais le code de rejeu serialization_failure ».
---   Code, message, logique : à l'octet. Le déclencheur trg_zz_kv_blob_aus reste lié (create or
+--   Code, message, logique : à l'octet. Le déclencheur trg_99y_kv_blob_aus reste lié (create or
 --   replace garde la fonction) ; droits reposés tels quels (433660 : revoke public, anon, authenticated).
 --   Garde d'ordre : fonction absente ou motif absent (déjà greffée) → NOTICE, rien ;
 --   motif trouvé ≠ 1 fois → exception (rien n'est écrit).
