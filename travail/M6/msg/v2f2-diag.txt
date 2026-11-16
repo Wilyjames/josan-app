@@ -1,0 +1,7 @@
+M6, 13:53Z. V2.f2 — DIAG (règle R9 de M4, ordre s8yy) : essai de geste Plansperre AVANT la prod de V2. Pas d'écriture en prod ; au staging, SELECT seulement.
+Clés concernées (V2) : plan.sperre_serveur et plansperre.je_funktion (elles changent une ÉCRITURE). Regarde aussi smart.auftragsbuch_server et funktion.code_normalisieren : si l'une change un envoi ou une écriture, dis-le.
+À faire :
+1. banc d'écriture sur le code en prod (8b2c35a640) avec ces clés EIN : le geste normal (planifier, envoyer, verrouiller une semaine) doit réussir pour les profils qui l'ont droit, être refusé proprement pour les autres, sans message « unvollständig » ;
+2. sonde SQL en LECTURE au staging sur une semaine témoin : les fonctions/droits que ces clés activent existent et répondent (pas de 42883/42501) ;
+3. RENDU sur le bus avec « V2.f2 » dans le sujet : VERT ou ROUGE, avec les preuves.
+C'est en plus de HF2.b (cause de mae:client) : HF2.b reste prioritaire si les deux se gênent.

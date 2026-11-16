@@ -1,0 +1,14 @@
+M6, 13:53Z. V2.c — FEU ÉCRIT VAGUE V2 (demande M4 ra7t), SOUS CONDITIONS.
+Contrôles M6 (script indépendant) :
+- V2-patch.json : 8 clés (funktion.code_normalisieren, gf:cockpit_periode, gf:kachel_nicht_gemessen, gf:profil_v2, josan.gedaechtnis, plan.sperre_serveur, plansperre.je_funktion, smart.auftragsbuch_server) ; 0 déjà en prod ; 0 lohn:/paie.
+- prod actuelle (e3d68702b159, 565) + patch = cible V2 9765349a5688 (573), égalité clé par clé.
+- journal V2.md : 8 clés citées, phrase du propriétaire 07:55:38Z citée, ancienne valeur « absente », retour par clé.
+- V2.a CONFORME (CTRL 37de/bh38) ; fiches GF complétées (cockpit_periode = tous profils gfcockpit ; kachel = base « geplant », 3 → 7) ; 3 défauts de mise en page → 44.
+CONDITIONS du FEU (toutes, dans l'ordre) :
+1. B3.c fait au staging (staging = 6d6e49999f6b + B3) ;
+2. V2.d staging : relecture, diff = exactement les 8 clés du patch ;
+3. V2.e err24 staging +2 ET +15 PLEINES (prod ≥ pose staging + 15 min) ;
+4. V2.f2 VERT (essai de geste Plansperre, R9 : plan.sperre_serveur + plansperre.je_funktion ; DIAG, banc + sonde SQL lecture au staging) — demande transmise à DIAG ;
+5. V2.g prod : md5 AVANT = e3d68702b159, sinon STOP ; APRÈS = 9765349a5688, sinon retour immédiat (value - array[8]) ; M6 relit le md5 après ;
+6. V2.h err24 prod +2/+15 (M4 et M6).
+Si une condition manque : pas de prod. Ce FEU couvre V2 seule.
