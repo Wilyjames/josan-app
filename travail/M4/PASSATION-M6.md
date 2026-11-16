@@ -57,13 +57,10 @@ Aucun secret, jeton, nom de personne, donnée de paie, ni identifiant de modèle
 - Noms de personnes : inventaire 647 fichiers / ~20 500 occ. (minimum) ; vagues NOMS-1 (44) puis bancs, scripts, docs, registres (berichtigung par l'outil) ; mots seuls au cas par cas ; pas de réécriture git.
 - APRES-43 (registre) : SAUVEGARDE-HORS-DEPOT (haute, proposée au propriétaire pour le 45), ROLLEN-VRAIS-DROITS (fait au 44), NOMS-MOTS-SEULS, DATUMFELD-9PX, WM-CI-1280, A7-VERLUST-DATE, + la liste existante. **Le propriétaire valide l'ordre avant tout code.**
 
-## 6. Questions ouvertes au propriétaire
+## 6. Questions au propriétaire : AUCUNE (ordre durable 16.11 04:15Z)
 
-1. Les 5 personnes de la démo : réelles ou fictives ? (si fictives : la branche démo n'est pas cueillie)
-2. SAUVEGARDE-HORS-DEPOT : au 45, ou au 44 ?
-3. Allumages (43) : par quel groupe commencer (je proposais un premier groupe sans paie).
-4. Deux défauts d'app DÉJÀ EN PROD (imports avalés par un commentaire : LvLosePanel, LvWaechter ; écrans LV) : correctif prêt sur une branche à part. Hotfix à part, ou ajout au 42 ? (phrase requise)
-5. ~~l9-l15 GREFFEN~~ → RÉPONDU « Oui » le 16.11 à 04:14Z.
+ORDRE DU PROPRIÉTAIRE : « Plus jamais tu vas t'arrêter à cause d'une question. S'il y a un problème, tu tranches selon ta recommandation. » Le modérateur TRANCHE, l'écrit dans DECISIONS, le train continue. Restent : 0 DELETE prod, 0 paie SQL, staging avant prod, refus du propriétaire, UPDATE app_config en prod sur sa phrase (sans retenir aucun train).
+Tranché le 16.11 : démo = RÉELLES ; SAUVEGARDE-HORS-DEPOT = 45 ; allumages 43 = premier groupe sans paie (UPDATE sur phrase) ; LV imports = AU 42 ; l9-l15 GREFFEN = « Oui » du propriétaire (04:14Z).
 
 ## 7. Mesures et suivi
 
