@@ -1811,3 +1811,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 08:24Z — M4 c0z9 appliqué : 98 clés ; md5 V1 db2b7dcd073d, V2 333deceb9903, V3 8c95664de608, V4 4b529a3e6357. Verrou reposé.
 
 ## 09:01Z — garde CSS/NAV gel 43 (NAV37 cb6f68e749) ACCEPTÉE : carte 5aa5ab24732f vérifiée, 0 écart, bruit 0, l.133 EIN OK sur le gel, 0 nom. Rien ne s'oppose au FEU côté CTRL.
+
+## 09:10Z — hotfix Stunden 784a64150b CONFORME (E64, 0 nom, 0 hors Stunden, IIFE+maDesign2 80/80 285/285, echtzeit). Réserve : règle nowrap hors media et sans :not(.st). Fusion gel attendue 4dd87cae37.
