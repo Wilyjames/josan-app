@@ -89,3 +89,10 @@ Règle 16.11 07:30Z : tout visuel d'allumage DÉCLARE sa carte read_from (fichie
 - Geste : sql-mondes `update public.app_config set value = value || '<patch>'::jsonb where key='read_from' returning key` (PAS jsonb_object_length : n'existe pas).
 - Règle dès V2 : prod seulement après staging + 15 min PLEINES et err24 +15 lu après ce moment.
 - Prochaine : V2 (V2.a visuel GF par NAV37, carte 0c3bc821d52a).
+
+## 11. 16.11 14:00Z — HOTFIX Plan senden + chaîne md5
+- mae:client RETIRÉE (staging + prod 13:45:4xZ) : toast « Versand unvollständig ». Cause (DIAG 2trv) : state:wa_ohne absente de app_state_lese_rest sous AUS-06. Correctif 1 ligne accepté (HF2.c), retour sans DELETE. HF2.d staging → HF2.e prod puis ré-allumage mae:client.
+- Chaîne md5 EN VIGUEUR (HF2.f) : V1 posée e3d68702b159 (565) · V2 9765349a5688 · V3 c04a50d27f08 · V4 1c2af1307ccc · V5 2b8e74f7f7bd · V5b.10 8d9eea9ecfb1 · V5b.11=12 a6889cf710dd · V6 8a606c364d59.
+- R9 : voie hotfix parallèle ; toute clé qui change un envoi/une écriture a un essai de geste au staging avant la prod (V2.f2).
+- B3 (datencenter:nur_sichtbare_quellen) staging seul avant V2.d ; staging de base 6d6e49999f6b → b4afb2e106aa.
+- V2 : FEU M6 oim4 sous 6 conditions.
