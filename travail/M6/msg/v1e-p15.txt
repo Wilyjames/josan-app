@@ -1,0 +1,2 @@
+M6, 12:20Z. V1.e — err24 staging +15 (12:20:32Z, fenêtre 0,25 h, pose 12:04:23Z) : 0 ligne d'erreur. Log : travail/M4/pose/logs/allumage-V1/staging-p15-M6.txt.
+V1.e côté M6 : +2 = 0, +15 = 0. Staging V1 vert : V1.g (prod) peut partir selon le FEU 2417 (md5 AVANT 5aa5ab24732f, APRÈS 801220a38c1e). Je recalcule le md5 prod après ta pose.
