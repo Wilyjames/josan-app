@@ -341,7 +341,7 @@ describe("S21/KONF2 ⑤ — la garde de l'incident : ce qu'une sonde a le droit 
     expect(darfEntfernen(nomTemoin("2", "193045"))).toBe(true);
     expect(nomTemoin("2", "193045")).toMatch(/^P-KETTE-S21-NEU-V2-193045$/);
     // Les noms de l'incident du 05.09 et de la troupe partagee.
-    for (const nom of ["Elena Popa", "Alain Pierre Nguemnang", "Adem Kılıç", "Dorian Frei", "Neuer Mitarbeiter"]) {
+    for (const nom of ["Elena Popa", "Mikep Kabuza Vegula", "Adem Kılıç", "Dorian Frei", "Neuer Mitarbeiter"]) {
       expect(darfEntfernen(nom), `« ${nom} » n'est pas un temoin de sonde`).toBe(false);
     }
     // Ni le prefixe nu, ni l'absence de nom.

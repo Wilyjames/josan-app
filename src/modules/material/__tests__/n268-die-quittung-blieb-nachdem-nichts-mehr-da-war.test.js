@@ -14,7 +14,7 @@
 //      storniert · 03:39 ➡ mitgenommen ⊘ storniert · 03:41 ↩ Ausgabe storniert.
 //    Disposition ▸ Material ▸ QR-Verfolgung, au même instant :
 //      `RÜCKGABEN OFFEN (1)` — la SEULE position encore dehors est
-//      `P-TEST40-Kegel · T12-C · 6 draußen · zuletzt bei Alex Nguefack`.
+//      `P-TEST40-Kegel · T12-C · 6 draußen · zuletzt bei Pezun Kufof`.
 //      La position T10-BAU-CONFIRM n'y est plus.
 //
 //  DEUXIÈME OCCURRENCE DU MÊME MOTIF, mesurée dans le même tour :

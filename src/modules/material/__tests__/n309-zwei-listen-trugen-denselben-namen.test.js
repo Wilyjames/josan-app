@@ -118,7 +118,7 @@ const weeks = [
 const ARTIKEL = { id: "a-n309-kegel", name: "P-N309-Kegel", bestand: 10, kategorie: "sonstiges" };
 const BEWEGUNGEN = [{
   id: "b-n309-1", artikelId: ARTIKEL.id, typ: "ausgabe", baustelle: "T12-C", menge: 4,
-  ts: vorTagen(8), empfaenger: "Alex Nguefack", empfaengerId: "ma-alex",
+  ts: vorTagen(8), empfaenger: "Pezun Kufof", empfaengerId: "ma-alex",
 }];
 
 const planListe = () => MAT.planDraussenVorwochen(materialBestand(materialVerlauf(weeks)), NOW);
