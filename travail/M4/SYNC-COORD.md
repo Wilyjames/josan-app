@@ -727,3 +727,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ### Synchro M4 02:50Z
 - 42 : gel 1b8b87f61d (P104, HeuteKarten, audit2, E1 posés ; 95/95). Restent : n91 P49 (NAV37), registres liens, lauf4 complet, fin du jeu complet (148/171). l9-l15 et LV : propriétaire.
+
+### Synchro M4 03:52Z
+- 42 : gel db39e28edd (toutes les cueillettes faites, n91 compris). lauf4 sur ce gel : 241/243 ; liens ⑦ ⑧ en régénération (DIAG), kontrollen ⑦ ancien. Rejeu rc=124 : 110/150 verts. l9-l15 et LV : propriétaire.
