@@ -965,3 +965,10 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
   4. Valeurs d'allumage lues dans le code : kvs:dokumente = "tables" ; n°39 projekte:nachtrag_tracker = "an" ; smart.kette_kompass déjà EIN → hors vague.
   5. n°48 : rendu NAV37 66pt, carte 07:20Z déclarée, 0 défaut nouveau → preuve V1 acceptée. Écarts de lecture (appStateAller, fuhrparkLesungen, planIndex) : nommés, sans effet visible ; CTRL les garde en note.
   6. Écart CTRL (scan d'imports avalés limité à 41→42) noté ; le scan couvre désormais toute la tête.
+
+- 2026-11-16T08:23:57Z (M4) — Vagues du 43 (VAGUES-43.md, CTRL jlu1, 101 clés) : DÉCIDÉ selon ma recommandation.
+  1. smart.kein_modell : HORS. Mis à "ein", il COUPE le modèle d'IA : ce n'est pas une nouveauté, c'est un arrêt. La phrase « tout allumer » vise à ouvrir des fonctions, pas à en éteindre une. Elle est inscrite en APRES-43 avec sa question.
+  2. eigen_zeile / eigen_eintrag maîtres (effet large) : GARDÉS en V3, dans l'ordre de M5 (stunden_ohne_plan_write → eigen_zeile → eigen_eintrag), et vérifiés dans les deux mois témoins. Tout écart non nommé → retour de la V3 entière.
+  3. kv_spiegel.azkeinstellungen (+ schreib_zeile.azkeinstellungen) : HORS du 43. C'est une autre ligne d'app_config qui change le chemin d'écriture des réglages AZK : elle part au 44, en geste propre (staging d'abord, fiche, retour écrit).
+  4. n°54 lohn:teamleiter_lesen et lohn:urlaub_kuerzung_entscheidung : HORS des vagues du 43 → 44. Les deux demandent de REJOUER une migration en prod (433690, 433790), ce qui est un geste SQL. Or la règle est que les droits se donnent par l'écran, jamais par SQL. Le 44 en fera un geste vérifié.
+  5. Les 4 points ci-dessus changent V2 et V4 : CTRL recalcule les md5 cibles (V1 inchangé). Mois témoins de la paie : octobre 2026 rouvert et décembre 2026, AU STAGING seulement, calcul par l'app.
