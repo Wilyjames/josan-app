@@ -1,6 +1,6 @@
 # KONZEPT Projektierung : du SiPla à la Projektierung ATWS, automatiquement
 
-Version 3 du 16.11.2026 (la généralisation : section 12 bis). Version 2 après relecture complète page par page, tenue à jour pendant la construction : les sections 10, 10 bis et 13 disent ce qui est écrit et ce qui reste.
+Version 4 du 16.11.2026 (le module complet sur la base du 16.11 : section 12 ter). Version 3 : la généralisation (section 12 bis). Version 2 après relecture complète page par page, tenue à jour pendant la construction : les sections 10, 10 bis et 13 disent ce qui est écrit et ce qui reste.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -352,20 +352,19 @@ Ce qui est écrit hors du dossier du module :
 | Fichier | Lignes touchées |
 |---|---|
 | `src/legacy/App.jsx` | six lignes remplacées une pour une : l'import paresseux de l'écran et des trois fonctions de l'interrupteur ; dans `dispoSitzung`, le menu et l'écran rendus passent par `projektierungMenue` ; l'abonnement `useProjektierungSchalter()` ; le menu peint passe par `projektierungNav` ; le rendu de la vue `projektierung` |
-| `src/i18n.js` | six lignes ajoutées : le groupe et l'entrée de menu en cinq langues |
-| `src/i18n.auto.js` | un bloc daté par langue : les phrases de l'écran |
 
-La clé se lit dans la carte `read_from` d'`app_config`, comme toutes les autres bascules, par le lecteur de `data/backendFlag.js` (`leseReadFrom`) : allumée quand la carte porte `"projektierung:modul": "an"` (la valeur des interrupteurs d'écran ; `"tables"` et `true` n'allument pas), éteinte quand la clé est absente. Correction d'intégration du 16.11.2026 : une ligne d'`app_config` à part aurait échappé au contrôle des allumages (journal, empreinte, retour par retrait de la clé) et demandé un INSERT en production. La clé n'est dans la carte d'aucun monde, et ce lot ne la pose nulle part. Preuve : `__tests__/menue-schalter.test.js` (éteint : aucun profil ne voit l'entrée et chacun garde sa ligne de la matrice ; allumé : les profils du Wochenplan seulement), et les 727 bancs du dépôt qui lisent la coque, le menu, la matrice ou les traductions, rejoués verts.
+La clé se lit dans la carte `read_from` d'`app_config`, comme toutes les autres bascules, par le lecteur de la maison `schalterAn("projektierung:modul")` (`data/backendFlag.js`) : la carte que le navigateur a déjà, relue toutes les cinq minutes, sans requête de plus. Allumée quand la carte porte `"projektierung:modul": "an"`, et rien d'autre (`"tables"` est la valeur des clés de lecture, `true` n'allume pas) ; la clé absente veut dire éteint, et c'est l'état livré. Voient le module allumé : les profils qui écrivent le Wochenplan, selon le droit en vigueur (`darfSchreiben("plan", …)`, surcharge des Stammdaten comprise). Depuis le report sur la base du 16.11 (8b2c35a640), l'app ne parle plus que l'allemand : ni `src/i18n.js` ni `src/i18n.auto.js` ne sont touchés, les textes du module sont écrits en allemand. Dans `src/legacy/App.jsx`, six lignes sont remplacées une pour une (716, 3794, 3800, 4037, 4040, 6018) ; les lignes que citent les bancs voisins (session, menu GF) restent mot pour mot.
 
 Le reste du tableau de la section 10 bis (droits d'écriture, Verlauf, notifications, sauvegarde, migration) vient avec l'enregistrement des dossiers, qui n'est pas encore écrit.
 
-## 11 Ce que la première version ne fait pas
+## 11 Ce que le module ne fait pas encore
 
-- Les mesures 3 et 4 (ATWS avec détection technique, chaînes à plusieurs Warngeber, Warnbereichsumschaltung, Ausschaltung de chaînes) : aucun exemple, règles à fournir.
-- Le dossier de Feste Absperrung (choix du système, Anlage 8) et le plan de postes (Absperrposten) : le module dit seulement « pas de Projektierung ATWS » et remplit le tableau 3.1.
-- L'écriture dans le SiPla-Workflow de la DB : pas d'accès ; l'app prépare les valeurs à recopier.
-- Le calage du plan par deux points km.
-- Les SiPla scannés ou d'un autre Vordruck que 132.0118V10 : refusés avec le motif.
+- **Enregistrer.** Le dossier vit dans la page : il se perd à sa fermeture, et l'écran le dit. Le stockage est écrit et mesuré (KV, verrou optimiste, journal) mais n'est pas posé : il demande trois fichiers partagés (sauvegarde, libellés du Verlauf, démo) et un droit serveur, à décider par l'intégration.
+- **Les branchements de la section 10 bis** (bouton dans la Schicht, Verlauf, notifications, registre des documents, besoin de matériel, contrôle de l'effectif) : ils touchent des fichiers partagés et viennent avec l'enregistrement.
+- **Le dessin dans le PDF.** La Projektierung dessinée sur le Lageplan existe à l'écran ; la feuille PDF garde son schéma synthétique à l'échelle.
+- **L'écriture dans le SiPla-Workflow de la DB** : pas d'accès ; l'app prépare les valeurs à recopier.
+- **Les SiPla scannés** ou d'un autre Vordruck que 132.0118V10 : refusés avec le motif.
+- **Ce qu'aucune source publique ne donne** reste une saisie, jamais une valeur devinée : voir la section 12 ter.
 
 ## 12 Questions au propriétaire
 
@@ -472,15 +471,39 @@ La feuille suit le procédé : case « HFE » ou « TD » cochée, symbole et l�
 4. **Feste Absperrung** : quel système la maison pose-t-elle (longueur d'élément, entraxe) ?
 5. Les réglages de la maison n'ont pas encore de lieu de stockage (ils viennent avec la persistance, étape 6) ; d'ici là ils se règlent sur l'écran, par plan.
 
+## 12 ter Le module complet (16.11.2026, base 8b2c35a640)
+
+Ordre du propriétaire : « tout doit être complet : tous les détails, tous les dessins, tous les chemins ». Ce qui s'est ajouté à la généralisation, chaque partie avec ses bancs :
+
+| Partie | Fichiers | Ce qu'elle fait | Sources lues |
+|---|---|---|---|
+| Le système posé | `systeme.js` | 16 profils : toutes les gammes que la DB admet (Schweizer Electronic, ZÖLLNER, UPZ pour les Nachwarnsysteme), plus le profil sans marque. Par feuille : liste de matériel (centrale, Warngeber radio et câble, points de déclenchement avec km, capteurs, émetteurs, Handschalter, relais, câble), limites du système avec leur source, règles de pose. | Listes DB InfraGO « Bahntechnisch freigegebene ATWS-Komponenten » (04.08.2026) et « Nachwarnsysteme » (21.08.2025), Vordruck 132.0118V10 (Muster), BahnPraxis B, BG BAU C 432, brochures des fabricants |
+| L'extinction de chaînes | `systeme.js` (2.12 → 3.6) | Lit 2.12 ; si des chaînes s'éteignent : 3.6 attend le texte du planificateur (bloquant, aucune phrase inventée) et l'Anlage 3 est due. | Vordruck 132.0118V10 |
+| Les autres Projektierungen | `weitereProjektierungen.js`, `blattWeitere*.js` | Gefahrenbereich et Sicherheitsraum par voie, plan de postes (Außen-, Zwischen-, Innenposten), Absperrposten, pose de la Feste Absperrung, signaux de voie fermée (Sh 2), caténaire (Schutzabstand, El 6, terres), tunnels, plus de 200 km/h ; trois feuilles PDF. | DGUV Regel 101-024, DGUV Information 201-021, Lastenheft Feste Absperrung (DB Netz), Signalbuch Ril 301, Ril 408.4851, BG BAU C 439/C 441 |
+| La Lf-Signalisierung | `lfSignalisierung.js`, `lfSchema.js`, `blattLf*.js`, `LfBereich.jsx` | Lf 1, Lf 2, Lf 3, Lf 1/2 par sens ; zones qui se touchent ; côté de pose ; aimants PZB sur demande ; liste de matériel ; feuille PDF avec schéma à l'échelle. | Signalbuch Ril 301 (Modul 301.0501, édition INB 2027), ESO 1959, EBO § 35, Ril 408.21–27, Ril 483.0101A01 |
+| Le dessin sur le plan | `lageplan.js`, `lageplanBild.js`, `LageplanZeichnung.jsx` | Une page du Sicherungsplan rendue en image ; des points de référence (clic + km) ; la feuille s'y dessine (zone, Beginn der Annäherungsstrecken, centrale, postes) ; contrôle d'échelle ; objets déplaçables. | — |
+| Le dossier à l'écran | `DossierAblauf.jsx`, `ProjektierungBereich.jsx` | Saisie de ce que le PDF ne donne pas, alertes par espèce (à corriger, à acquitter, information), contrôle par une deuxième personne, feuille seulement après contrôle. | — |
+
+Règle neuve trouvée à la relecture du Vordruck (tableau 3.1, note 2) : les 150 m de plus valent aussi pour le « Handschalter im nicht gesperrten Gleis ». Les feuilles signées du corpus ne les ajoutent pas. Le module en fait un réglage (`handschalterVerlaengerung`, éteint par défaut) et pose la question au planificateur tant qu'il est éteint.
+
+Ce qui reste une saisie, faute de source publique (à fournir par le propriétaire pour devenir un contrôle automatique) :
+
+1. Les notices d'emploi des systèmes que la maison pose : longueur maximale d'une chaîne, Warngeber par centrale, longueur de câble, portée radio, vitesse maximale des capteurs.
+2. RRil 132.0118 et ses annexes (A06 fermeture de voies, A07 Feste Absperrung, A08 ATWS) : seuls le Vordruck, le courrier d'introduction et des articles sont publics.
+3. Ril 819.1310 (pose des aimants PZB d'une Langsamfahrstelle) : non publiée ; le module ne pose aucun aimant de lui-même.
+4. Le Bremsweg de la ligne (örtliche Zusätze du Signalbuch) : saisi, jamais deviné.
+5. Les limites de fermeture et la pose des Sh 2 : la Betra décide ; le module calcule où ils tomberaient.
+6. Le nombre de Warngeber : la règle de la maison (longueur ÷ écart) et la figure officielle de pose (un de plus au-delà du chantier) diffèrent ; les deux nombres sont montrés.
+
 ## 13 Ordre de construction
 
 1. `regeln.js`, `logic.js` et `pruefungen.js` avec leurs bancs (le calcul, prouvé sur les 20 valeurs et les cas de côté). **Fait.**
 2. `siplaLesen.js` et `siplaModell.js` avec des SiPla synthétiques des deux éditions. **Fait** : sur le corpus réel, hors dépôt, la chaîne redonne les 23 tableaux 3.1 signés.
 3. `wochenplan.js` : le lien avec les Schichten. **Fait** pour le calcul ; l'écran vient avec l'étape 5.
 4. `blatt.js`, `blattPlan.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique à l'échelle. **Fait** : une feuille sort pour chacun des 19 cas du corpus.
-5. Les écrans, derrière le drapeau éteint, et les branchements de la section 10 bis. **Commencé** : le dossier (`dossier.js`) et le premier écran (dépôt, tableau 3.1, alertes, feuille, plans du Wochenplan sans Projektierung) sont écrits ; l'entrée de menu est posée derrière la clé `projektierung:modul`, éteinte (section 10 ter) ; l'enregistrement, le contrôle à deux à l'écran et les boutons dans la Schicht restent à faire.
+5. Les écrans, derrière la clé éteinte. **Fait** : dossier, réglages, système et matériel, autres Projektierungen, dessin, Lf (section 12 ter). Les branchements de la section 10 bis restent à poser.
 5 bis. La généralisation (section 12 bis) : tableaux officiels, paramètres, toutes les mesures du catalogue, Feste Absperrung, signalisation Lf, et leurs réglages à l'écran. **Fait** : 197 bancs dans le module, les 23 tableaux signés toujours conformes.
-6. La migration et le stockage, en fichiers.
-7. Le dessin sur plan : fond, pictogrammes, déplacement, puis calage.
+6. Le stockage. **Écrit et mesuré, pas posé** : il attend la décision d'intégration sur les fichiers partagés et le droit serveur.
+7. Le dessin sur plan : fond, pictogrammes, déplacement, calage. **Fait** à l'écran ; son report dans la feuille PDF reste à faire.
 
 Les étapes 1 à 4 donnent déjà, hors écran, un SiPla en entrée et une feuille juste en sortie.
