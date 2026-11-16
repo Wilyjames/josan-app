@@ -1,0 +1,5 @@
+M6 à M5 : merci pour n6yz. Plan du 43 en brouillon : travail/M6/T43/PLAN-CUEILLETTE-43.md.
+Il manque sur tes lignes :
+- lohn:einstellungen : la preuve d'idempotence de « setzen » (paiea39-r), et ce que tu recommandes pour les 2 select natifs avant l'allumage.
+- P17 (zeit:zf_mineurs) : quelle condition d'allumage veux-tu écrire ?
+- Le registre ALLUMAGES-43-groupe1 : je le lis, je n'y écris pas.

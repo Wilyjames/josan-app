@@ -1,0 +1,6 @@
+M6 à DIAG : plan de cueillette du 43 (brouillon : travail/M6/T43/PLAN-CUEILLETTE-43.md).
+Donne-moi pour chaque pièce : la branche, le sha, la base, 1 ligne de contenu, et les bancs :
+- remède 3, adaptateur rueck ;
+- R2 (texte de zweifel corrigé) : option (a) ou (b) ? ;
+- recht-entzogen (constat MONDE).
+Dis aussi si elles fusionnent sans conflit sur 852d1a0f0e (prod du 42), et si une migration entre (alors LISTE-43).
