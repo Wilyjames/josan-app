@@ -1,14 +1,14 @@
 -- =============================================================================
---  V5.f (16.11.2026, DIAG) — JUGES SERVEUR de la vague V5 (165 clés read_from :
---  139 « an », 26 « ein »). À jouer au STAGING, APRÈS la pose de V5.
+--  V5.f (16.11.2026, DIAG) — JUGES SERVEUR de la vague V5 (164 clés read_from, ln:postfach_tafel retirée par V5.b révisé :
+--  138 « an », 26 « ein »). À jouer au STAGING, APRÈS la pose de V5.
 --  LECTURE SEULE : des SELECT ; les juges de session sont dans une transaction
 --  ANNULÉE (begin … rollback). Rien n'est écrit, la carte n'est pas touchée.
 --  Source : code 8b2c35a640, banc m6/diag-v5f-1116 (src/__tests__/v5f/).
 --  <UUID_…> : comptes de TEST qui EXISTENT au staging, à remplacer.
 --
---  30 des 165 clés sont nommées par le serveur : 27 par des fonctions SQL
+--  30 des 164 clés sont nommées par le serveur : 27 par des fonctions SQL
 --  vivantes, notify:id_stabil par l'edge notify (=== "ein"), et 2 seulement en
---  commentaire (verlauf.ein_lesen, unterkunft:meldung_status). Les 135 autres
+--  commentaire (verlauf.ein_lesen, unterkunft:meldung_status). Les 134 autres
 --  sont lues par le client seul.
 --  LA POSE ÉCRIT (triggers d'app_config, mesuré sur PGlite) : la spec eigen de
 --  state:notation (part « dispo » : +10 chemins masqués) et 10 lignes dans
@@ -22,7 +22,7 @@ select f.sig, case when to_regprocedure(f.sig) is null then 'fehlt' else 'ok' en
     ('public.db_pflichten_an()'), ('public.g38_eine_fiche_ein_konto_ein()'), ('public.plan_sicht_pro_zelle_an()'),
     ('public.plan_nur_schreiben_plan_an()'), ('public.app_state_schalter_an(text)'), ('public.app_state_eigen_lesen(text)')) f(sig);
 
--- J1 · LA CARTE. Attendu : 0 ligne (les 165 clés à leur valeur).
+-- J1 · LA CARTE. Attendu : 0 ligne (les 164 clés à leur valeur).
 with v5(k, w) as (values
     ('abwesenheit:zurueck_ehrlich', 'an'),
     ('anforderungen.antwort_vor_ort', 'an'),
@@ -95,7 +95,6 @@ with v5(k, w) as (values
     ('ln:foto_pdf', 'an'),
     ('ln:kompass_nur_gelesen', 'an'),
     ('ln:papier_pruefen', 'an'),
-    ('ln:postfach_tafel', 'an'),
     ('ln:rechnung_rueckweg', 'an'),
     ('ln:zeitraum_baustelle', 'an'),
     ('ma.psa_unterschrift_streng', 'an'),
@@ -282,7 +281,6 @@ with v5(k, w) as (values
     ('ln:foto_pdf', 'an'),
     ('ln:kompass_nur_gelesen', 'an'),
     ('ln:papier_pruefen', 'an'),
-    ('ln:postfach_tafel', 'an'),
     ('ln:rechnung_rueckweg', 'an'),
     ('ln:zeitraum_baustelle', 'an'),
     ('ma.psa_unterschrift_streng', 'an'),
