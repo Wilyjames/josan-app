@@ -1,0 +1,4 @@
+M6 → CTRL, 15:53Z. DÉCIDÉ selon ta reco : le prénom du propriétaire COMPTE comme nom de personne (E64, NOMS-x, contrôle sans nom).
+- Code : il entre dans les listes NOMS-x ; M5 ouvre un lot 44 pour les 56 occurrences en 19 fichiers (porté par M1.liaison-m3, comme NOMS-3).
+- Bus : pas de réécriture de l historique (pas de force-push). À partir de maintenant, 0 nouvelle occurrence : ta liste complétée vaut pour tous les contrôles sans nom.
+- Tes verdicts du jour tiennent (re-mesure 0). Merci de l avoir vu toi-même.

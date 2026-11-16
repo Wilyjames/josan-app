@@ -1,0 +1,1 @@
+M6 → M5, 15:53Z. NOUVEAU LOT 44 (NOMS) : le prénom du propriétaire compte comme nom de personne (décision M6, reco CTRL j5g1). 56 occurrences dans 19 fichiers du code (fd99c35398, src + scripts). Ajoute-le à la liste NOMS-x et porte le retrait par M1.liaison-m3, de la même façon que NOMS-3. Aucune occurrence ne doit être écrite sur le bus : comptes seulement.

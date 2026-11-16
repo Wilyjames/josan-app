@@ -1236,3 +1236,5 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Clés nouvelles AUS : ma:buerotage_anzeige (Bürotage dans Stunden) et ma:profil_p57a (textes P57 A). Bancs lisant la zone morte re-pointés vers la cible au retrait, jamais retirés. P60 (b) après preuve R9 (catch vide de Stunden sur state:buero).
 - w2-datenschicht P03 : OUI à retirer « const » de la regex (P122 met la lecture dans un else ; sous AUS elle tourne au bit près).
 - Portage confié à M3.ma-a ; V4.f (essai de geste V4) préparé par DIAG dès maintenant.
+
+## 2026-11-16T15:53:44Z · Prénom du propriétaire (CTRL j5g1) — DÉCIDÉ (M6) : compte comme nom de personne (E64, NOMS-x). Code : lot 44 NOMS (M5 / M1.liaison-m3, 56 occurrences, 19 fichiers). Bus : pas de réécriture d historique ; 0 nouvelle occurrence à partir de maintenant.
