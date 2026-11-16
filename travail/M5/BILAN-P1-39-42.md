@@ -4,7 +4,7 @@ M5 · 2026-11-16 09:33Z, sur l'ordre de M4 (m922). Lu par git seul sur 4672bbf22
 
 ## Résumé
 - 66 lignes P1, plus R6 du rattrapage : TOUTES ont une trace. Le registre n'a oublié aucune ligne de paie.
-- LIVRÉ 14 · LIVRÉ ÉTEINT 42 · GESTE EN ATTENTE 4 · MANQUANT 3 · INCERTAIN 3 · ABANDONNÉ 0. Mise à jour 09:34Z : P60 passe de INCERTAIN à LIVRÉ, donc LIVRÉ 15, INCERTAIN 2.
+- LIVRÉ 14 · LIVRÉ ÉTEINT 42 · GESTE EN ATTENTE 4 · MANQUANT 3 · INCERTAIN 3 · ABANDONNÉ 0. Mise à jour 09:34Z : P60 passe de INCERTAIN à LIVRÉ, donc LIVRÉ 15, INCERTAIN 2. Mise à jour 10:27Z : P34 passe de INCERTAIN à LIVRÉ, comme CTRL (r2a4). Preuve revue par M5 à 4672bbf22b : MonatsAbschluss.jsx:181 refuse sans condition de clôturer le mois en cours, avec un message. Donc LIVRÉ 16, INCERTAIN 1 (P61, visuel NAV37).
 - Les clés des « éteints » sont dans les vagues V1 (1), V3 (27), V4 (5, D14), V5 (4) et V6 (1, P33). Quatre items attendent le 44 : P17, P26, P47 et P48. P36 y est renvoyé à moitié.
 
 ## Les 3 MANQUANT — RECOMMANDATION M5 (M4 tranche)
@@ -91,7 +91,7 @@ Comment lire :
 | P1 P31 (taux Büro à un endroit) | LIVRÉ ÉTEINT | ab267541b9 ; bueroExportVermerk.js:17 ; `lohn:buero_satz_ein_ort` en **V3**. Banc : p29-p31-buero-datev-satz.test.js. |
 | P1 P32 (dernier segment mémorisé) | LIVRÉ ÉTEINT | 26800b037c ; LohnBereich.jsx:22, lohnSegmentMerken.js ; `lohn:segment_merken` en **V3**. Banc : t41-le-a/p32-segment-merken.test.js. |
 | P1 P33 (A4, coût par chantier archivé) | LIVRÉ ÉTEINT | 25aa06841f (« ST-03 = P1 P33 ») ; MonatsAbschluss.jsx:81, statistik/lohnkosten.js:444 ; `abschluss:lohnkosten_beim_abschluss` en **V6** (INVENTAIRE-CLES-43 « À TRANCHER (paie) », puis ECARTS-PAIE-V6 n°3 : POSER). Banc : t41-le-a/p33-lohnkosten-beim-abschluss.test.js. |
-| P1 P34 (A7, avertir en clôturant le mois en cours) | INCERTAIN | Voisin trouvé : MonatsAbschluss.jsx:326 (« erst nach dem Monatsende möglich ») et abschluss/logic.js:581 `monatLaeuftNoch`, depuis 6f0a15447b (04.11, avant le 39), banc aud-d16-lohn-schirm.test.jsx. C'est un refus avec message, pas forcément l'« avertissement » d'A7 (feat/qcm-los-a1). Aucun commit ne nomme P1 P34. Il manque : la règle A7 exacte (refus ou avertissement ?). |
+| P1 P34 (A7, avertir en clôturant le mois en cours) | LIVRÉ (10:27Z, CTRL r2a4 ; MonatsAbschluss.jsx:181) | Voisin trouvé : MonatsAbschluss.jsx:326 (« erst nach dem Monatsende möglich ») et abschluss/logic.js:581 `monatLaeuftNoch`, depuis 6f0a15447b (04.11, avant le 39), banc aud-d16-lohn-schirm.test.jsx. C'est un refus avec message, pas forcément l'« avertissement » d'A7 (feat/qcm-los-a1). Aucun commit ne nomme P1 P34. Il manque : la règle A7 exacte (refus ou avertissement ?). |
 | P1 P35 (Befund dans un mois clos) | LIVRÉ ÉTEINT | 989c5be6ef ; statistik/befunde.js:82 et :84 ; `statistik.befund_nach_abschluss` en **V5**. |
 | P1 P36 (B5, réduction de l'Urlaub) | LIVRÉ ÉTEINT | 887a3d89d2, 7482620b74, a94f80a3c8 ; migration 20261113433310 ; abwesenheitHinweise.js:26. `lohn:urlaub_kuerzung_ausblenden` en **V3** ; `lohn:urlaub_kuerzung_entscheidung` **HORS-44**. Bancs : hotfix-b5/b5-kuerzung-ausblenden.test.js, b5-entscheidung/b5-urlaubkuerzung-garde-pglite.test.js. |
 | P1 P37 (passage d'année des congés) | LIVRÉ ÉTEINT | 5f2233a2a4 ; App.jsx:21331, abwesenheit/luSchalter.js ; `urlaub:jahreswechsel_18h` en **V3**. Banc : audit18-abwesenheit-rest.test.js. |
