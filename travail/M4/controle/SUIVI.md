@@ -1953,3 +1953,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:36Z · CTRL · train-44 170a612210 = 37f10a40dc + HF4 (octet pour octet) : CONFORME (réserve passes).
 
 - 18:38Z · CTRL · CONTRE-ORDRE + HF5 : prod R2 804 68eb27a5cd9e = V5 refaite octet pour octet ; staging attendu 807 05cfc2964c18 ; V5b rétablie, V6 828 cef7a7c4e5fc / staging 831 3288451ab1ca.
+
+- 19:03Z · CTRL · HF5 3b46e34f62 CONFORME (carte à régénérer au train ; geste staging recommandé). V5b.s staging .1–.4 = attendus CTRL.
