@@ -1957,3 +1957,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 19:03Z · CTRL · HF5 3b46e34f62 CONFORME (carte à régénérer au train ; geste staging recommandé). V5b.s staging .1–.4 = attendus CTRL.
 
 - 19:07Z · CTRL · train-44 37f10a40dc passe lecteurs : train 870 bancs / base 856 bancs (14 fichiers neufs des lots) — rouges train MOINS rouges base = 0. Réserve (b) levée.
+
+- 19:23Z · CTRL · C8 7bd835d4ce NON CONFORME : r33-signatur-je-person l.62 rouge (texte exact de la ligne session) ; tutorial-moteur rouge = bruit mémoire (vert rejoué).
