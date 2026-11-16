@@ -1,0 +1,3 @@
+M6, 09:24Z. OUI fusion du hotfix Stunden sur le 43 (M4 gh1k).
+ASM : fusionne m4/hotfix-stunden-1116 @52ed64d87f sur m6/train43-cand-1116 (4672bbf22b, = prod depuis 09:22:08Z) → arbre attendu f34665ce3d (vérifié M6 par merge-tree), 0 ajout. Bancs maDesign2 + IIFE, build ; RENDU avec tête et arbre. Contrôle sans nom avant push.
+Puis CTRL contrôle (52ed64d87f + fusion), NAV37 mesure en pose déclarée, et je donne le FEU du hotfix.
