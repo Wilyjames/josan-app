@@ -221,3 +221,9 @@ Lu sur le gel 4672bbf22b : 20261110120000_ma_eigen_schreiben_nur_eigene_zeile.sq
 - La colonne « montant » de ces 2 clés se lit donc « oui (Nachweis ET Lohn-Monat) ».
 - Ce n'est pas un écart nouveau, seulement sa portée exacte. Relu par paiea39-r.
 
+## PRÉCISION #209 É1 (16:10Z, M5, banc V3T-209.md)
+- `lohn:bestaetigt_ein_richter`, cas É1 (conf2 avec aktuelleVersion ≠ v) :
+  - avec « nur bestätigt » VRAI (la Konfig du staging), le Brutto du Lohn-Monat NE BOUGE PAS, car la paie refusait déjà la Schicht. Les heures du NACHWEIS BAISSENT (il rejoint la paie) ;
+  - avec « nur bestätigt » FAUX, le Brutto BAISSE aussi.
+- Cas É4 : le Brutto MONTE, comme écrit. Le sens était nommé ; la condition est précisée ici.
+

@@ -1,0 +1,199 @@
+// V3.t-a — BANC TEMPORAIRE (non suivi) : mois témoins oct. 2026 / déc. 2026, carte AUS puis chaque clé V3 en AN, puis toutes.
+// Personnes FICTIVES « Mitarbeiter 1..6 », taux inventés. La sortie ne donne NI montant NI nom : seulement oui/non et des comptes.
+import { describe, it, expect } from "vitest";
+import { _readFromFuerBank } from "../data/backendFlag.js";   // la carte read_from de l'app (pose aussi les lecteurs schalterKarte, lohnEntscheide, dates…)
+import { normSd, netMinutes, statusWirkung, ZUSCHLAG_DEF } from "../lib/lohn.js";
+import { lohnMonatRechner } from "../modules/lohn/lohnMonatRezept.js";
+import { nachweisMonat, kategorienAusDaten } from "../modules/lohn/nachweis.js";
+import { bueroLohnMonat, bueroKategorienJeMa } from "../modules/lohn/buero.js";
+import { setBestaetigungsTor, weekEinsaetze, schnappschuss, fingerprint } from "../lib/woche.js";
+import { dayDate } from "../lib/dates.js";
+import { wKey, sKey } from "../modules/bestaetigung/logic.js";
+import { schluesselKarteNormalisieren } from "../lib/format.js";
+import { statusMapAlle } from "../modules/lohn/logic.js";
+import { bestaetigtEinRichterSetzen } from "../modules/lohn/bestaetigtRichter.js";
+import fs from "node:fs";
+const KDIR = "/tmp/claude-0/-home-user-josan-app/cf7c5220-9f3b-5218-b670-ce92b99deae8/scratchpad/bus/travail/M4/controle/";
+const KARTE_V2 = JSON.parse(fs.readFileSync(KDIR + "read-from-cible-43-apres-V2.json", "utf8"));
+const KARTE_V3 = JSON.parse(fs.readFileSync(KDIR + "read-from-cible-43-apres-V3.json", "utf8"));
+
+const V3 = {
+  "abwesenheit:resturlaub_spalte": "an", "antraege:gespraech_glocke": "an", "buero:alter_monat_sperre": "an", "buero:datev_vermerk_monat": "an",
+  "buero:monat_uebernehmen_sammel": "an", "durchfuehrung:krank_zurueck_melden": "an", "eigen_eintrag": "ein", "eigen_zeile": "ein",
+  "lohn.abschluss_journal_nur_anfuegen": "ein", "lohn:abrechnung_nur_lohn": "an", "lohn:algo_okt_1114": "an", "lohn:bestaetigt_ein_richter": "an",
+  "lohn:brutto_hinweis": "an", "lohn:buero_einsatz_rueckfrage_1114": "an", "lohn:buero_satz_ein_ort": "an", "lohn:buero_ueberlappung_server": "an",
+  "lohn:einstellungen": "ein", "lohn:export_gesamt_csv": "an", "lohn:feiertag_stundengenau": "an", "lohn:minijob_baustelle_mindest": "an",
+  "lohn:monat_geteilt": "an", "lohn:nachweis_eigene_zeilen_1114": "an", "lohn:segment_merken": "an", "lohn:sperre_failclosed": "an",
+  "lohn:urlaub_kuerzung_ausblenden": "an", "lohn:urlaub_ohne_vertrag_unbezahlt": "an", "lohn_grundlage_ausgleich": "ein", "stunden_ohne_plan_write": "ein",
+  "urlaub:jahreswechsel_18h": "an", "urlaub:kontojahr_anzeige": "an", "urlaub:op_id_einmal": "an", "urlaub:uebertrag_verfall_waechter": "an",
+  "verlauf:austritt_satz_maske": "an", "zeit:ist_hinweis_strikt": "an", "zeit:ist_person_zuordnen": "an", "zeit:nachmeldung_reklamation": "an",
+  "zeit:schicht_fahrt_nachtrag": "an",
+};
+
+// ---------- monde fictif ----------
+const M1 = { id: "m1", name: "Mitarbeiter 1", vertrag: "vollzeit_168" };                 // chantier, nuits (heure d'été, Noël), Krank, Urlaub
+const M2 = { id: "m2", name: "Mitarbeiter 2", vertrag: "geringfuegig_40" };              // Minijob de chantier < 8 h
+const M3 = { id: "m3", name: "Mitarbeiter 3", vertrag: "" };                             // sans Vertragsart, Urlaub genehmigt
+const M4 = { id: "m4", name: "Mitarbeiter 4", vertrag: "teilzeit_80" };                  // Schulung un samedi seul
+const M5 = { id: "m5", name: "Mitarbeiter 5", vertrag: "vollzeit_168", einsatzbereich: "buero", eintritt: "2026-10-16" };   // Büro, Eintritt après le 03.10
+const M6 = { id: "m6", name: "Mitarbeiter 6", vertrag: "vollzeit_168", einsatzbereich: "buero", eintritt: "2026-12-28" };   // Büro, Eintritt après Noël
+const M7 = { id: "m7", name: "Mitarbeiter 7", vertrag: "vollzeit_168" };                 // É4 : semaine confirmée sous clé à l'ANCIENNE graphie (octobre)
+const M8 = { id: "m8", name: "Mitarbeiter 8", vertrag: "vollzeit_168" };                 // É1 : conf2 bestätigt avec aktuelleVersion ≠ v (décembre)
+const LEUTE = [M1, M2, M3, M4, M5, M6, M7, M8];
+const SD = () => normSd({ mitarbeiter: LEUTE.map((m) => ({ ...m })), loehne: { m1: { std: 15 }, m2: { std: 13 }, m3: { std: 14 }, m4: { std: 14 }, m5: { std: 18 }, m6: { std: 18 }, m7: { std: 15 }, m8: { std: 15 } },
+  funktionsZusaetze: {}, zuschlaege: { ...ZUSCHLAG_DEF }, vertragStunden: {} });
+const lundi = (iso) => { const d = new Date(iso + "T00:00:00"); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); const p = (n) => String(n).padStart(2, "0"); return { monday: `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`, tag: wd }; };
+let lauf = 0;
+const s = (ma, iso, von = "07:00", bis = "15:30", funktion = "100 SI") => ({ id: "v3t-" + (++lauf), name: ma.name, funktion, ...lundi(iso), date: iso, von, bis, uhrzeit: `${von}-${bis}`,
+  net: netMinutes(von, bis, iso), status: "Erfolgreich", wirk: statusWirkung("Erfolgreich"), baustelle: "BV-V3T" });
+const tage = (ma, monat, liste) => liste.map((t) => s(ma, `${monat}-${t}`));
+const E = () => { lauf = 0; return [
+  // octobre
+  ...tage(M1, "2026-10", ["01", "02", "05", "06", "07", "08", "09", "14", "15", "16", "22", "23"]),
+  s(M1, "2026-10-24", "22:00", "06:00"),            // nuit du changement d'heure 24→25.10
+  s(M1, "2026-10-31", "22:00", "06:00"),
+  s(M2, "2026-10-20", "07:00", "12:00"), s(M2, "2026-10-27", "07:00", "13:00"),
+  ...tage(M3, "2026-10", ["05", "06", "07"]),
+  ...tage(M4, "2026-10", ["01", "02", "05", "06", "07", "08"]),
+  // décembre
+  ...tage(M1, "2026-12", ["01", "02", "03", "04", "07", "08", "09", "10", "11", "16", "17", "18", "21", "22"]),
+  s(M1, "2026-12-24", "20:00", "04:00"),            // veille de férié → férié
+  s(M1, "2026-12-25", "20:00", "04:00"),            // férié → férié
+  s(M1, "2026-12-26", "20:00", "04:00"),            // férié → jour normal
+  s(M1, "2026-12-31", "22:00", "06:00"),
+  s(M2, "2026-12-03", "07:00", "12:00"), s(M2, "2026-12-10", "07:00", "13:00"), s(M2, "2026-12-17", "07:00", "15:30"),
+  ...tage(M3, "2026-12", ["01", "02", "03"]),
+  ...tage(M4, "2026-12", ["01", "02", "03", "04", "07", "08"]),
+  // cas fictifs #209
+  ...tage(M7, "2026-10", ["05", "06", "07", "08", "09"]),     // É4 : une semaine (KW41)
+  ...tage(M8, "2026-12", ["07", "08", "09"]),                 // É1 : KW50
+]; };
+// ---------- les mêmes Schichten, rangées en SEMAINES (comme l'app) pour passer la porte TOR ----------
+const kw = (iso) => { const d = new Date(iso + "T00:00:00Z"); const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 3 - ((d.getUTCDay() + 6) % 7))); const j = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return "KW" + (1 + Math.round(((t - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7)); };
+function wochenAus(flach) {
+  const W = new Map();
+  for (const e of flach) {
+    if (!W.has(e.monday)) W.set(e.monday, { tag: kw(e.monday), monday: e.monday, blocks: [] });
+    W.get(e.monday).blocks.push({ addr: "", rechnr: "", titles: [0, 1, 2, 3, 4, 5, 6].map((d) => (d === e.tag ? e.baustelle : "")),
+      days: [0, 1, 2, 3, 4, 5, 6].map((d) => (d === e.tag ? { uhrzeit: e.uhrzeit, kunde: "OT", anr: "A-1", pnr: "P-1", ln: "", lo: "", re: "", status: e.status, kritisch: "", tp: "", ap: "" } : {})),
+      pers: [{ perDay: [0, 1, 2, 3, 4, 5, 6].map((d) => (d === e.tag ? { funktion: e.funktion, gemeldet: e.name, abgerechnet: "", auto: "" } : {})) }], mat: [] });
+  }
+  return [...W.values()];
+}
+const Str = () => "";
+// conf2 « comme le staging » : chaque Schicht confirmée à sa version, sous la clé normalisée — sauf les deux cas fictifs
+const ANDERE = "2026-12-08|07:00-15:30|Autre|OT|150 SA";
+function conf2Fuer(weeks) {
+  setBestaetigungsTor(null); const c2 = {};
+  for (const w of weeks) for (const e of weekEinsaetze(w)) {
+    const snap = schnappschuss(e, w.monday); const v = fingerprint(snap);
+    const eintrag = { st: "bestaetigt", ts: "2026-09-30T10:00:00Z", v, snap };
+    let key = wKey(w.tag, e.name);
+    if (e.name === M7.name) key = `${w.tag}_${e.name}`;                       // É4 : ancienne graphie (non normalisée)
+    if (e.name === M8.name && e.tag === 1) eintrag.aktuelleVersion = ANDERE;   // É1 : une Schicht (mardi) dont aktuelleVersion ≠ v
+    (c2[key] = c2[key] || { schichten: {} }).schichten[sKey(e)] = eintrag;
+  }
+  return c2;
+}
+const ANTRAEGE = [
+  { id: "a1", typ: "krank", status: "genehmigt", name: M1.name, maId: M1.id, von: "2026-10-12", bis: "2026-10-13" },
+  { id: "a2", typ: "urlaub", status: "genehmigt", name: M1.name, maId: M1.id, von: "2026-10-19", bis: "2026-10-21" },
+  { id: "a3", typ: "krank", status: "genehmigt", name: M1.name, maId: M1.id, von: "2026-12-14", bis: "2026-12-15" },
+  { id: "a4", typ: "urlaub", status: "genehmigt", name: M1.name, maId: M1.id, von: "2026-12-28", bis: "2026-12-30" },
+  { id: "a5", typ: "urlaub", status: "genehmigt", name: M3.name, maId: M3.id, von: "2026-10-26", bis: "2026-10-27" },
+  { id: "a6", typ: "urlaub", status: "genehmigt", name: M3.name, maId: M3.id, von: "2026-12-07", bis: "2026-12-08" },
+  { id: "a7", typ: "urlaub", status: "genehmigt", name: M5.name, maId: M5.id, von: "2026-12-21", bis: "2026-12-22" },
+  { id: "a8", typ: "krank", status: "genehmigt", name: M4.name, maId: M4.id, von: "2026-12-09", bis: "2026-12-10" },
+];
+const SCHULUNGEN = [
+  { id: "sch1", mitarbeiterId: M4.id, von: "2026-10-10", bis: "2026-10-10", stundenProTag: 8 },   // samedi seul
+  { id: "sch2", mitarbeiterId: M4.id, von: "2026-12-12", bis: "2026-12-12", stundenProTag: 8 },   // samedi seul
+  { id: "sch3", mitarbeiterId: M5.id, von: "2026-12-05", bis: "2026-12-05", stundenProTag: 8 },   // samedi seul, Büro
+];
+const b = (ma, datum, von, bis) => ({ id: `b-${ma.id}-${datum}`, maId: ma.id, datum, von, bis, stunden: Math.round(netMinutes(von, bis, datum) / 60 * 100) / 100, geprueft: true, akteur: "x", ts: "2026-11-01T00:00:00Z" });
+const BUERO = [
+  ...["19", "20", "21", "22", "23", "26", "27", "28", "29", "30"].map((t) => b(M5, `2026-10-${t}`, "08:00", "16:30")),
+  ...["01", "02", "03", "04", "07", "08", "09", "10", "11", "14", "15", "16", "17", "18"].map((t) => b(M5, `2026-12-${t}`, "08:00", "16:30")),
+  ...["28", "29", "30"].map((t) => b(M6, `2026-12-${t}`, "08:00", "16:30")),
+];
+
+// ---------- le calcul de l'app pour un mois, sous une carte ----------
+function rechne(karte, monat, nurBestaetigt = true) {
+  _readFromFuerBank({ ...karte }); bestaetigtEinRichterSetzen(null);   // la clé est lue sur la carte
+  const sd = SD(); const weeks = wochenAus(E()); const conf = {}; const conf2 = conf2Fuer(weeks);
+  setBestaetigungsTor({ conf: schluesselKarteNormalisieren(conf), conf2: schluesselKarteNormalisieren(conf2) });   // comme l'app (repository.js:161)
+  const einsaetze = weeks.flatMap((w) => weekEinsaetze(w).map((e) => ({ ...e, monday: w.monday, date: dayDate(w.monday, e.tag) })));
+  const statusMap = statusMapAlle({ weeks }, conf, conf2);   // cartes brutes, comme lohnMonatQuelle
+  const lager = { ist: {}, anwesen: {}, durchfuehrung: {}, antraege: ANTRAEGE, conf2, zeitbefunde: null, verwaltung: { schulungen: SCHULUNGEN },
+    azkEinstellungen: [], merk: {}, azkKorrekturen: [], abschluesse: {} };
+  const lm = lohnMonatRechner({ einsaetze, sd, konfig: { nurBestaetigt }, statusMap, lager })(monat);
+  const feiertage = (sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const nachweis = {}; const kats = {};
+  for (const ma of [M1, M2, M3, M4, M7, M8]) {
+    const k = kategorienAusDaten({ monat, ma, antraege: ANTRAEGE, schulungen: SCHULUNGEN, feiertage, einsaetze: einsaetze.filter((e) => e.name === ma.name), sd });
+    kats[ma.id] = k;
+    nachweis[ma.id] = nachweisMonat({ monat, name: ma.name, sd, einsaetze: einsaetze.filter((e) => e.name === ma.name), kategorien: k, ist: {} });
+  }
+  const bkat = bueroKategorienJeMa({ sd, monat, eintraege: BUERO, antraege: ANTRAEGE, schulungen: SCHULUNGEN, konfig: {}, einsaetze });
+  const buero = bueroLohnMonat(BUERO, sd, monat, {}, bkat);
+  const bkatO = {}; for (const [k, v] of bkat) bkatO[k] = v;
+  const rows = {}; for (const r of lm.rows) { const ma = LEUTE.find((m) => m.name === r.name || m.id === r.maId || m.id === r.id); rows[ma ? ma.id : "x" + Object.keys(rows).length] = r; }
+  setBestaetigungsTor(null);
+  return { lohnMonat: { rows }, nachweis, kategorien: kats, bueroKategorien: bkatO, buero };
+}
+
+// ---------- comparaison sans montant ----------
+function flach(o, p = "", out = {}, seen = new WeakSet()) {
+  if (o == null || typeof o !== "object") { if (typeof o !== "function") out[p] = o instanceof Date ? o.toISOString() : o; return out; }
+  if (o instanceof Date) { out[p] = isNaN(o) ? "NaN" : o.toISOString(); return out; }
+  if (seen.has(o)) return out; seen.add(o);
+  if (o instanceof Map) { for (const [k, v] of o) flach(v, `${p}.${k}`, out, seen); return out; }
+  for (const k of Object.keys(o)) if (typeof o[k] !== "function") flach(o[k], p ? `${p}.${k}` : k, out, seen);
+  return out;
+}
+// « ligne » = 1er niveau sous chaque bloc : lohnMonat.rows.<i>, nachweis.<ma>.<partie>.<i>, kategorien.<ma>.<i>, buero.<…>.<i>
+const ligneVon = (pfad) => { const t = pfad.split("."); const nIdx = t.findIndex((x, i) => i > 0 && /^\d+$/.test(x)); return t.slice(0, nIdx > 0 ? nIdx + 1 : Math.min(3, t.length)).join("."); };
+function vergleich(a, b2) {
+  const A = flach(a), B = flach(b2); const champs = []; const bloc = {};
+  for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) {
+    const x = A[k], y = B[k];
+    if (JSON.stringify(x) === JSON.stringify(y)) continue;
+    champs.push(k); const blk = k.split(".")[0]; bloc[blk] = (bloc[blk] || 0) + 1;
+  }
+  const lignes = new Set(champs.map(ligneVon));
+  return { ecart: champs.length > 0, champs: champs.length, lignes: lignes.size, bloc, chemins: champs.map((c) => c.replace(/\.(m\d)\b/g, ".<MA>")) };
+}
+
+const proMA = (chemins) => { const c = {}; for (const p of chemins) { const m = p.match(/\.(m\d)(\.|$)/); const k = m ? m[1] : "autre"; c[k] = (c[k] || 0) + 1; } return c; };
+const sensN = (aus, an, id) => { const x = (aus.nachweis[id] && aus.nachweis[id].kopf && aus.nachweis[id].kopf.gesLohnStunden) || 0, y = (an.nachweis[id] && an.nachweis[id].kopf && an.nachweis[id].kopf.gesLohnStunden) || 0; return y > x ? "monte" : y < x ? "baisse" : "égal"; };
+const sens = (aus, an, id) => { const a = aus.lohnMonat.rows[id], b2 = an.lohnMonat.rows[id]; const x = (a && a.brutto) || 0, y = (b2 && b2.brutto) || 0; return y > x ? "monte" : y < x ? "baisse" : "égal"; };
+function vergleichMA(a, b2) { const A = flach(a), B = flach(b2); const ch = []; for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) if (JSON.stringify(A[k]) !== JSON.stringify(B[k])) ch.push(k); return ch; }
+const lignesMA = (ch, id) => new Set(ch.filter((p) => p.includes("." + id + ".") || p.endsWith("." + id)).map((p) => { const t = p.split("."); const i = t.indexOf(id); return t.slice(0, Math.min(t.length, i + 3)).join("."); })).size;
+
+describe("#209 lohn:bestaetigt_ein_richter — preuve positive (É4 oct., É1 déc.)", () => {
+  it("calcule, compare, écrit la sortie", () => {
+    const AUS = { ...KARTE_V2 }; delete AUS["lohn:bestaetigt_ein_richter"];
+    const SEULE = { ...AUS, "lohn:bestaetigt_ein_richter": "an" };
+    const z = [`# mode=${process.env.MODE_209 || "vert"}`, `# carte AUS (après V2) : clé #209 présente=${"lohn:bestaetigt_ein_richter" in KARTE_V2 ? "oui" : "non"} ; carte V3 : clé #209=${KARTE_V3["lohn:bestaetigt_ein_richter"] === "an" ? "an" : "autre"}`,
+      "# porte TOR posée (conf/conf2 normalisés), statusMap sur cartes brutes, Konfig nurBestaetigt=vrai (sauf variante marquée)"];
+    const resultat = {};
+    for (const [monat, nur] of [["2026-10", true], ["2026-12", true], ["2026-12", false]]) {
+      const tag = `${monat}${nur ? "" : " [variante nurBestaetigt=FAUX]"}`;
+      const aus = rechne(AUS, monat, nur), aus2 = rechne(AUS, monat, nur);
+      for (const [nom, karte] of [["AUS contre AUS", null], ["AUS + #209 seule an", SEULE], ["carte V3 entière", KARTE_V3]]) {
+        const an = karte ? rechne(karte, monat, nur) : aus2;
+        const ch = vergleichMA(aus, an); const pm = proMA(ch);
+        const v = vergleich(aus, an);
+        z.push(`${tag}\t${nom}\técart=${ch.length ? "oui" : "non"}\tchamps=${ch.length}\tlignes=${v.lignes}\tpar personne=${JSON.stringify(pm)}\tsens M7=${sens(aus, an, "m7")}\tsens M8=${sens(aus, an, "m8")}\tNachweis-heures M7=${sensN(aus, an, "m7")} M8=${sensN(aus, an, "m8")}\tlignes M7=${lignesMA(ch, "m7")}\tlignes M8=${lignesMA(ch, "m8")}`);
+        resultat[`${tag}|${nom}`] = { ch, pm, s7: sens(aus, an, "m7"), s8: sens(aus, an, "m8") };
+        if (karte === SEULE && ch.length) z.push(`   motifs: ${[...new Set(ch.map((c) => c.replace(/\.\d+\./g, ".#.").replace(/\.\d+$/, ".#")))].slice(0, 30).join(" | ")}`);
+      }
+      z.push(`${tag}\tprésence M7 (Lohn-Monat)=${aus.lohnMonat.rows.m7 ? "oui" : "non"} M8=${aus.lohnMonat.rows.m8 ? "oui" : "non"} · personnes Lohn-Monat=${Object.keys(aus.lohnMonat.rows).length}`);
+    }
+    _readFromFuerBank({});
+    const txt = z.join("\n"); console.log(txt);
+    if (process.env.SORTIE_209) fs.appendFileSync(process.env.SORTIE_209, txt + "\n\n");
+    globalThis.__R209 = resultat;
+    expect(z.length).toBeGreaterThan(5);
+  });
+});
