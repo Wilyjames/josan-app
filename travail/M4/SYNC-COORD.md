@@ -743,3 +743,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ### Synchro M4 05:57Z
 - 42 EN PROD 05:32:01Z, TERMINÉ (err24 +15 = 0). HOTFIX LV en prod 05:01:08Z, terminé. 43 : DIAG 1/4 (kontrollen ⑦ 2132e56746) ; M5 JosanWahl 7ffeb118dc + setzen idempotent ; P17 classée paie. Allumages groupe 1 : n°47 en captures NAV37 (Ausgabe), puis 48 et 39.
+
+### Synchro M4 06:28Z
+- err24 prod : 0 erreur réelle. 43 : DIAG 1/4 et 2/4 CONFORMES, nom neutre CONFORME, M5 einstellungen 776d5ac40d SÛR (cueillette M6 PAR FUSION). Noms restants → NOMS-2 (réels). n°47 : captures NAV37, fin 06:40Z, puis verrou CTRL, puis pose M4.
