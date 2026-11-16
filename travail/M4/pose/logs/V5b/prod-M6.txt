@@ -26,3 +26,8 @@ V5b.8 19:43:02Z rechte.je_konto=ein → 39625a4d5f3d (attendu 39625a4d5f3d)
 V5b.9 19:45:16Z rechte:menue_erst_nach_tabelle=an → 5e659c4d5b2c (attendu 5e659c4d5b2c)
   err24 +2 : 0 ligne(s) d'app
 V5b.10 19:47:29Z ma:schutz_kontoart=an → c3a2fe516bb8 (attendu c3a2fe516bb8)
+  err24 +2 : 0 ligne(s) d'app
+V5b.11 19:49:42Z rollen:loehne_nur_saetze_lesen=ein → 070b40f4bbfb (attendu 070b40f4bbfb)
+  err24 +2 : 0 ligne(s) d'app
+V5b.12 19:51:56Z porte e18_01 : [{"tuer":"e18_01","scharf":true}]
+carte après porte : production read_from : 815 clés · md5 070b40f4bbfb
