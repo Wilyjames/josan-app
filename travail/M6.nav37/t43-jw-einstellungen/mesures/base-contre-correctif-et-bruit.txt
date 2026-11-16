@@ -1,0 +1,136 @@
+## BRUIT (les deux arbres, passe 1 -> passe 2) : 6
+    .lesungen.appStateAller
+    .lesungen.appStateClefs
+    .lesungen.appStateOktett
+    .lesungen.schwersterAller
+    .serverSah.fuhrparkLesungen
+    .texte
+
+## ECART ARBRE A -> ARBRE B, hors bruit, exige dans les DEUX passes
+  aus-j1-einstellungen-nue-1440-dunkel         p1=0 p2=0 stables=0
+  aus-j1-einstellungen-nue-1440-hell           p1=0 p2=0 stables=0
+  aus-j1-einstellungen-nue-390-dunkel          p1=0 p2=0 stables=0
+  aus-j1-einstellungen-nue-390-hell            p1=0 p2=0 stables=0
+  aus-j2-schalter-aendern-1440-dunkel          p1=0 p2=0 stables=0
+  aus-j2-schalter-aendern-1440-hell            p1=0 p2=0 stables=0
+  aus-j2-schalter-aendern-390-dunkel           p1=0 p2=0 stables=0
+  aus-j2-schalter-aendern-390-hell             p1=0 p2=0 stables=0
+  aus-j3-liste-dormante-1440-dunkel            p1=0 p2=0 stables=0
+  aus-j3-liste-dormante-1440-hell              p1=0 p2=0 stables=0
+  aus-j3-liste-dormante-390-dunkel             p1=0 p2=0 stables=0
+  aus-j3-liste-dormante-390-hell               p1=0 p2=0 stables=0
+  ein-j1-einstellungen-nue-1440-dunkel         p1=0 p2=0 stables=0
+  ein-j1-einstellungen-nue-1440-hell           p1=0 p2=0 stables=0
+  ein-j1-einstellungen-nue-390-dunkel          p1=0 p2=0 stables=0
+  ein-j1-einstellungen-nue-390-hell            p1=0 p2=0 stables=0
+  ein-j2-schalter-aendern-1440-dunkel          p1=23 p2=23 stables=23
+         .konsole.len : 1 -> 0
+         .konsoleSitzung.len : 1 -> 0
+         .mass.knoepfe : 6 -> 49
+         .mess.formOuvert : False -> True
+         .mess.josanWahl.len : 2 -> 3
+         .mess.ligneListe.anbindungFolgt : None -> True
+         .mess.ligneListe.da : False -> True
+         .mess.ligneListe.h : None -> 170.2
+         .mess.ligneListe.nKnopf : None -> 1
+         .mess.ligneListe.nKnopfBtnSm : None -> 0
+         .mess.ligneSchalter.anbindungFolgt : None -> False
+         .mess.ligneSchalter.da : False -> True
+         .mess.ligneSchalter.h : None -> 170.2
+         .mess.ligneSchalter.nKnopf : None -> 2
+         .mess.ligneSchalter.nKnopfBtnSm : None -> 1
+         .mess.nJosanWahl : 2 -> 3
+         .mess.nLignesTabelle : 0 -> 34
+         .mess.nVisibles : 84 -> 455
+         .nKonsoleSitzung : 1 -> 0
+         .nWarnSitzung : 5 -> 1
+         .nWarnungen : 4 -> 0
+         .warnSitzung.len : 4 -> 0
+         .warnungen.len : 4 -> 0
+  ein-j2-schalter-aendern-1440-hell            p1=23 p2=23 stables=23
+         .konsole.len : 1 -> 0
+         .konsoleSitzung.len : 1 -> 0
+         .mass.knoepfe : 6 -> 49
+         .mess.formOuvert : False -> True
+         .mess.josanWahl.len : 2 -> 3
+         .mess.ligneListe.anbindungFolgt : None -> True
+         .mess.ligneListe.da : False -> True
+         .mess.ligneListe.h : None -> 170.2
+         .mess.ligneListe.nKnopf : None -> 1
+         .mess.ligneListe.nKnopfBtnSm : None -> 0
+         .mess.ligneSchalter.anbindungFolgt : None -> False
+         .mess.ligneSchalter.da : False -> True
+         .mess.ligneSchalter.h : None -> 170.2
+         .mess.ligneSchalter.nKnopf : None -> 2
+         .mess.ligneSchalter.nKnopfBtnSm : None -> 1
+         .mess.nJosanWahl : 2 -> 3
+         .mess.nLignesTabelle : 0 -> 34
+         .mess.nVisibles : 83 -> 454
+         .nKonsoleSitzung : 1 -> 0
+         .nWarnSitzung : 5 -> 1
+         .nWarnungen : 4 -> 0
+         .warnSitzung.len : 4 -> 0
+         .warnungen.len : 4 -> 0
+  ein-j2-schalter-aendern-390-dunkel           p1=28 p2=28 stables=28
+         .konsole.len : 1 -> 0
+         .konsoleSitzung.len : 1 -> 0
+         .mass.kleber.len : 0 -> 20
+         .mass.knoepfe : 6 -> 49
+         .mess.formOuvert : False -> True
+         .mess.josanWahl[3].dansEcran : True -> False
+         .mess.josanWahl[3].fs : '12px' -> '14px'
+         .mess.josanWahl[3].h : 62 -> 44
+         .mess.josanWahl[3].w : 112.7 -> 1992.4
+         .mess.ligneListe.anbindungFolgt : None -> True
+         .mess.ligneListe.da : False -> True
+         .mess.ligneListe.h : None -> 138.1
+         .mess.ligneListe.nKnopf : None -> 1
+         .mess.ligneListe.nKnopfBtnSm : None -> 0
+         .mess.ligneSchalter.anbindungFolgt : None -> False
+         .mess.ligneSchalter.da : False -> True
+         .mess.ligneSchalter.h : None -> 138.1
+         .mess.ligneSchalter.nKnopf : None -> 2
+         .mess.ligneSchalter.nKnopfBtnSm : None -> 1
+         .mess.nDehors : 7 -> 327
+         .mess.nJosanWahl : 4 -> 5
+         .mess.nLignesTabelle : 0 -> 34
+         .mess.nVisibles : 63 -> 434
+         .nKonsoleSitzung : 1 -> 0
+         .nWarnSitzung : 5 -> 1
+         .nWarnungen : 4 -> 0
+         .warnSitzung.len : 4 -> 0
+         .warnungen.len : 4 -> 0
+  ein-j2-schalter-aendern-390-hell             p1=28 p2=28 stables=28
+         .konsole.len : 1 -> 0
+         .konsoleSitzung.len : 1 -> 0
+         .mass.kleber.len : 0 -> 20
+         .mass.knoepfe : 6 -> 49
+         .mess.formOuvert : False -> True
+         .mess.josanWahl[3].dansEcran : True -> False
+         .mess.josanWahl[3].fs : '12px' -> '14px'
+         .mess.josanWahl[3].h : 62 -> 44
+         .mess.josanWahl[3].w : 112.7 -> 1992.4
+         .mess.ligneListe.anbindungFolgt : None -> True
+         .mess.ligneListe.da : False -> True
+         .mess.ligneListe.h : None -> 138.1
+         .mess.ligneListe.nKnopf : None -> 1
+         .mess.ligneListe.nKnopfBtnSm : None -> 0
+         .mess.ligneSchalter.anbindungFolgt : None -> False
+         .mess.ligneSchalter.da : False -> True
+         .mess.ligneSchalter.h : None -> 138.1
+         .mess.ligneSchalter.nKnopf : None -> 2
+         .mess.ligneSchalter.nKnopfBtnSm : None -> 1
+         .mess.nDehors : 7 -> 327
+         .mess.nJosanWahl : 4 -> 5
+         .mess.nLignesTabelle : 0 -> 34
+         .mess.nVisibles : 63 -> 434
+         .nKonsoleSitzung : 1 -> 0
+         .nWarnSitzung : 5 -> 1
+         .nWarnungen : 4 -> 0
+         .warnSitzung.len : 4 -> 0
+         .warnungen.len : 4 -> 0
+  ein-j3-liste-dormante-1440-dunkel            p1=0 p2=0 stables=0
+  ein-j3-liste-dormante-1440-hell              p1=0 p2=0 stables=0
+  ein-j3-liste-dormante-390-dunkel             p1=0 p2=0 stables=0
+  ein-j3-liste-dormante-390-hell               p1=0 p2=0 stables=0
+TOTAL ecarts stables hors bruit: 102

@@ -1,0 +1,2941 @@
+{
+ "saetze": [
+  {
+   "name": "jw",
+   "cle": "lohn:einstellungen",
+   "basis": {},
+   "laeufe": [
+    {
+     "tag": "aus-j1-einstellungen-nue-390-hell",
+     "nr": "j1-einstellungen-nue",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": false,
+     "zeilen": [],
+     "mass": null,
+     "texte": null,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 121
+     },
+     "lesungen": {
+      "appStateAller": 77,
+      "appStateClefs": 56,
+      "appStateOktett": 8578204,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 8325782
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 6,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 330,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 342,
+      "nCoupes": 1,
+      "nDehors": 53,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j1-einstellungen-nue-390-dunkel",
+     "nr": "j1-einstellungen-nue",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": false,
+     "zeilen": [],
+     "mass": null,
+     "texte": null,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 33
+     },
+     "lesungen": {
+      "appStateAller": 20,
+      "appStateClefs": 52,
+      "appStateOktett": 243304,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 6,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 330,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 342,
+      "nCoupes": 1,
+      "nDehors": 53,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j1-einstellungen-nue-1440-hell",
+     "nr": "j1-einstellungen-nue",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": false,
+     "zeilen": [],
+     "mass": null,
+     "texte": null,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 52,
+      "appStateOktett": 243282,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 362,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j1-einstellungen-nue-1440-dunkel",
+     "nr": "j1-einstellungen-nue",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": false,
+     "zeilen": [],
+     "mass": null,
+     "texte": null,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 52,
+      "appStateOktett": 243282,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 363,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j2-schalter-aendern-390-hell",
+     "nr": "j2-schalter-aendern",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A9-fz-schicht\"] {\"da\":false}",
+      "warte:1000 ✓",
+      "tr[data-einstellung=\"A9-fz-schicht\"] button.btn.sm absent",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 31,
+      "kahl": [],
+      "kleber": [
+       "span.fns ⊂ section.sec | marge gauche 469 px, marge droite -297 px, texte 196×15 px, carte 370×507 px",
+       "b.tnum ⊂ section.sec | marge gauche 728 px, marge droite -379 px, texte 19×15 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 819 px, marge droite -463 px, texte 12×15 px, carte 370×507 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 1231.3 px, marge droite -882.3 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1268.7 px, marge droite -919.7 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1333.9 px, marge droite -1004.9 px, texte 39×16 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 469 px, marge droite -297 px, texte 196×15 px, carte 370×507 px",
+       "b.tnum ⊂ section.sec | marge gauche 728 px, marge droite -379 px, texte 19×15 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 819 px, marge droite -463 px, texte 12×15 px, carte 370×507 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 1231.3 px, marge droite -882.3 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1268.7 px, marge droite -919.7 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1333.9 px, marge droite -1004.9 px, texte 39×16 px, carte 370×507 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat Lohnabrechnungen Stundenlöhne Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen AZK-Einstellungen PRÜFASSISTENT · 2026-11 ⚠ 1 schwerer Punkt offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 1 Stunden ohne Durchführung Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 440,00 € Brutto gesamt 15 h Stunden + 8 h bezahlte Abwesenheit 0 Null-Euro-Schicht — gegenüber Vormonat: Monat läuft — Vergleich am Monatsende 15 h Ausfallschichten ✋ 34 Schichten nicht bestätigt — nicht bezahlt Nach Ursache Nach Person 1 Stunden ohne Durchführung › Zuständig: Einsatzleitung Mitarbeiter ••• ••• 1 Schichten nicht bestätigt › Zuständig: Einsatzleitung Mitarbeiter ••• ••• Kommt wieder · Erfahrung 👤 ••• ••• 3 / 3 Stunden ohne Durchführung · 2026-11, 2026-10, 2026-09 👤 ••• ••• 3 / 3 Schichten nicht bestätigt · 2026-11, 2026-10, 2026-09 Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH 🛠 Abrechnung Baustelle ‹ November 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün). Beza",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 33
+     },
+     "lesungen": {
+      "appStateAller": 20,
+      "appStateClefs": 52,
+      "appStateOktett": 243304,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 6,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 330,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 342,
+      "nCoupes": 1,
+      "nDehors": 53,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j2-schalter-aendern-390-dunkel",
+     "nr": "j2-schalter-aendern",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A9-fz-schicht\"] {\"da\":false}",
+      "warte:1000 ✓",
+      "tr[data-einstellung=\"A9-fz-schicht\"] button.btn.sm absent",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 31,
+      "kahl": [],
+      "kleber": [
+       "span.fns ⊂ section.sec | marge gauche 469 px, marge droite -297 px, texte 196×15 px, carte 370×507 px",
+       "b.tnum ⊂ section.sec | marge gauche 728 px, marge droite -379 px, texte 19×15 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 819 px, marge droite -463 px, texte 12×15 px, carte 370×507 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 1231.3 px, marge droite -882.3 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1268.7 px, marge droite -919.7 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1333.9 px, marge droite -1004.9 px, texte 39×16 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 469 px, marge droite -297 px, texte 196×15 px, carte 370×507 px",
+       "b.tnum ⊂ section.sec | marge gauche 728 px, marge droite -379 px, texte 19×15 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 819 px, marge droite -463 px, texte 12×15 px, carte 370×507 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 1231.3 px, marge droite -882.3 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1268.7 px, marge droite -919.7 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1333.9 px, marge droite -1004.9 px, texte 39×16 px, carte 370×507 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat Lohnabrechnungen Stundenlöhne Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen AZK-Einstellungen PRÜFASSISTENT · 2026-11 ⚠ 1 schwerer Punkt offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 1 Stunden ohne Durchführung Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 440,00 € Brutto gesamt 15 h Stunden + 8 h bezahlte Abwesenheit 0 Null-Euro-Schicht — gegenüber Vormonat: Monat läuft — Vergleich am Monatsende 15 h Ausfallschichten ✋ 34 Schichten nicht bestätigt — nicht bezahlt Nach Ursache Nach Person 1 Stunden ohne Durchführung › Zuständig: Einsatzleitung Mitarbeiter ••• ••• 1 Schichten nicht bestätigt › Zuständig: Einsatzleitung Mitarbeiter ••• ••• Kommt wieder · Erfahrung 👤 ••• ••• 3 / 3 Stunden ohne Durchführung · 2026-11, 2026-10, 2026-09 👤 ••• ••• 3 / 3 Schichten nicht bestätigt · 2026-11, 2026-10, 2026-09 Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH 🛠 Abrechnung Baustelle ‹ November 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün). Beza",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 33
+     },
+     "lesungen": {
+      "appStateAller": 20,
+      "appStateClefs": 52,
+      "appStateOktett": 243304,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 6,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 330,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 342,
+      "nCoupes": 1,
+      "nDehors": 53,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j2-schalter-aendern-1440-hell",
+     "nr": "j2-schalter-aendern",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A9-fz-schicht\"] {\"da\":false}",
+      "warte:1000 ✓",
+      "tr[data-einstellung=\"A9-fz-schicht\"] button.btn.sm absent",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 31,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen. Lohn-Monat Der Monat je Mitarbeiter. Lohnabrechnungen Die Lohnabrechnungen. Stundenlöhne Stundenlöhne und Sätze. Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen AZK-Einstellungen PRÜFASSISTENT · 2026-11 ⚠ 1 schwerer Punkt offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 1 Stunden ohne Durchführung Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 440,00 € Brutto gesamt 15 h Stunden + 8 h bezahlte Abwesenheit 0 Null-Euro-Schicht — gegenüber Vormonat: Monat läuft — Vergleich am Monatsende 15 h Ausfallschichten ✋ 34 Schichten nicht bestätigt — nicht bezahlt Nach Ursache Nach Person 1 Stunden ohne Durchführung › Zuständig: Einsatzleitung Mitarbeiter ••• ••• 1 Schichten nicht bestätigt › Zuständig: Einsatzleitung Mitarbeiter ••• ••• Kommt wieder · Erfahrung 👤 ••• ••• 3 / 3 Stunden ohne Durchführung · 2026-11, 2026-10, 2026-09 👤 ••• ••• 3 / 3 Schichten nicht bestätigt · 2026-11, 2026-10, 2026-09 Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH 🛠 Abrechnung Baustelle ‹ November 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Au",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 52,
+      "appStateOktett": 243282,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 362,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j2-schalter-aendern-1440-dunkel",
+     "nr": "j2-schalter-aendern",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A9-fz-schicht\"] {\"da\":false}",
+      "warte:1000 ✓",
+      "tr[data-einstellung=\"A9-fz-schicht\"] button.btn.sm absent",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 31,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen. Lohn-Monat Der Monat je Mitarbeiter. Lohnabrechnungen Die Lohnabrechnungen. Stundenlöhne Stundenlöhne und Sätze. Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen AZK-Einstellungen PRÜFASSISTENT · 2026-11 ⚠ 1 schwerer Punkt offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 1 Stunden ohne Durchführung Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 440,00 € Brutto gesamt 15 h Stunden + 8 h bezahlte Abwesenheit 0 Null-Euro-Schicht — gegenüber Vormonat: Monat läuft — Vergleich am Monatsende 15 h Ausfallschichten ✋ 34 Schichten nicht bestätigt — nicht bezahlt Nach Ursache Nach Person 1 Stunden ohne Durchführung › Zuständig: Einsatzleitung Mitarbeiter ••• ••• 1 Schichten nicht bestätigt › Zuständig: Einsatzleitung Mitarbeiter ••• ••• Kommt wieder · Erfahrung 👤 ••• ••• 3 / 3 Stunden ohne Durchführung · 2026-11, 2026-10, 2026-09 👤 ••• ••• 3 / 3 Schichten nicht bestätigt · 2026-11, 2026-10, 2026-09 Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH 🛠 Abrechnung Baustelle ‹ November 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Au",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 52,
+      "appStateOktett": 243282,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 363,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j3-liste-dormante-390-hell",
+     "nr": "j3-liste-dormante",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A12-land\"] {\"da\":false}",
+      "warte:1500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 31,
+      "kahl": [],
+      "kleber": [
+       "span.fns ⊂ section.sec | marge gauche 469 px, marge droite -297 px, texte 196×15 px, carte 370×507 px",
+       "b.tnum ⊂ section.sec | marge gauche 728 px, marge droite -379 px, texte 19×15 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 819 px, marge droite -463 px, texte 12×15 px, carte 370×507 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 1231.3 px, marge droite -882.3 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1268.7 px, marge droite -919.7 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1333.9 px, marge droite -1004.9 px, texte 39×16 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 469 px, marge droite -297 px, texte 196×15 px, carte 370×507 px",
+       "b.tnum ⊂ section.sec | marge gauche 728 px, marge droite -379 px, texte 19×15 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 819 px, marge droite -463 px, texte 12×15 px, carte 370×507 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 1231.3 px, marge droite -882.3 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1268.7 px, marge droite -919.7 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1333.9 px, marge droite -1004.9 px, texte 39×16 px, carte 370×507 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat Lohnabrechnungen Stundenlöhne Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen AZK-Einstellungen PRÜFASSISTENT · 2026-11 ⚠ 1 schwerer Punkt offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 1 Stunden ohne Durchführung Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 440,00 € Brutto gesamt 15 h Stunden + 8 h bezahlte Abwesenheit 0 Null-Euro-Schicht — gegenüber Vormonat: Monat läuft — Vergleich am Monatsende 15 h Ausfallschichten ✋ 34 Schichten nicht bestätigt — nicht bezahlt Nach Ursache Nach Person 1 Stunden ohne Durchführung › Zuständig: Einsatzleitung Mitarbeiter ••• ••• 1 Schichten nicht bestätigt › Zuständig: Einsatzleitung Mitarbeiter ••• ••• Kommt wieder · Erfahrung 👤 ••• ••• 3 / 3 Stunden ohne Durchführung · 2026-11, 2026-10, 2026-09 👤 ••• ••• 3 / 3 Schichten nicht bestätigt · 2026-11, 2026-10, 2026-09 Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH 🛠 Abrechnung Baustelle ‹ November 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün). Beza",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 33
+     },
+     "lesungen": {
+      "appStateAller": 20,
+      "appStateClefs": 52,
+      "appStateOktett": 243304,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 6,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 330,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 342,
+      "nCoupes": 1,
+      "nDehors": 53,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j3-liste-dormante-390-dunkel",
+     "nr": "j3-liste-dormante",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A12-land\"] {\"da\":false}",
+      "warte:1500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 31,
+      "kahl": [],
+      "kleber": [
+       "span.fns ⊂ section.sec | marge gauche 469 px, marge droite -297 px, texte 196×15 px, carte 370×507 px",
+       "b.tnum ⊂ section.sec | marge gauche 728 px, marge droite -379 px, texte 19×15 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 819 px, marge droite -463 px, texte 12×15 px, carte 370×507 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 1231.3 px, marge droite -882.3 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1268.7 px, marge droite -919.7 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1333.9 px, marge droite -1004.9 px, texte 39×16 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 469 px, marge droite -297 px, texte 196×15 px, carte 370×507 px",
+       "b.tnum ⊂ section.sec | marge gauche 728 px, marge droite -379 px, texte 19×15 px, carte 370×507 px",
+       "span.fns ⊂ section.sec | marge gauche 819 px, marge droite -463 px, texte 12×15 px, carte 370×507 px",
+       "td.r.tnum ⊂ section.sec | marge gauche 1231.3 px, marge droite -882.3 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1268.7 px, marge droite -919.7 px, texte 19×16 px, carte 370×507 px",
+       "b ⊂ section.sec | marge gauche 1333.9 px, marge droite -1004.9 px, texte 39×16 px, carte 370×507 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat Lohnabrechnungen Stundenlöhne Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen AZK-Einstellungen PRÜFASSISTENT · 2026-11 ⚠ 1 schwerer Punkt offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 1 Stunden ohne Durchführung Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 440,00 € Brutto gesamt 15 h Stunden + 8 h bezahlte Abwesenheit 0 Null-Euro-Schicht — gegenüber Vormonat: Monat läuft — Vergleich am Monatsende 15 h Ausfallschichten ✋ 34 Schichten nicht bestätigt — nicht bezahlt Nach Ursache Nach Person 1 Stunden ohne Durchführung › Zuständig: Einsatzleitung Mitarbeiter ••• ••• 1 Schichten nicht bestätigt › Zuständig: Einsatzleitung Mitarbeiter ••• ••• Kommt wieder · Erfahrung 👤 ••• ••• 3 / 3 Stunden ohne Durchführung · 2026-11, 2026-10, 2026-09 👤 ••• ••• 3 / 3 Schichten nicht bestätigt · 2026-11, 2026-10, 2026-09 Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH 🛠 Abrechnung Baustelle ‹ November 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün). Beza",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 33
+     },
+     "lesungen": {
+      "appStateAller": 20,
+      "appStateClefs": 52,
+      "appStateOktett": 243304,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 6,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 330,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 342,
+      "nCoupes": 1,
+      "nDehors": 53,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j3-liste-dormante-1440-hell",
+     "nr": "j3-liste-dormante",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A12-land\"] {\"da\":false}",
+      "warte:1500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 31,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen. Lohn-Monat Der Monat je Mitarbeiter. Lohnabrechnungen Die Lohnabrechnungen. Stundenlöhne Stundenlöhne und Sätze. Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen AZK-Einstellungen PRÜFASSISTENT · 2026-11 ⚠ 1 schwerer Punkt offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 1 Stunden ohne Durchführung Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 440,00 € Brutto gesamt 15 h Stunden + 8 h bezahlte Abwesenheit 0 Null-Euro-Schicht — gegenüber Vormonat: Monat läuft — Vergleich am Monatsende 15 h Ausfallschichten ✋ 34 Schichten nicht bestätigt — nicht bezahlt Nach Ursache Nach Person 1 Stunden ohne Durchführung › Zuständig: Einsatzleitung Mitarbeiter ••• ••• 1 Schichten nicht bestätigt › Zuständig: Einsatzleitung Mitarbeiter ••• ••• Kommt wieder · Erfahrung 👤 ••• ••• 3 / 3 Stunden ohne Durchführung · 2026-11, 2026-10, 2026-09 👤 ••• ••• 3 / 3 Schichten nicht bestätigt · 2026-11, 2026-10, 2026-09 Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH 🛠 Abrechnung Baustelle ‹ November 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Au",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 52,
+      "appStateOktett": 243282,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 362,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-j3-liste-dormante-1440-dunkel",
+     "nr": "j3-liste-dormante",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] absent",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A12-land\"] {\"da\":false}",
+      "warte:1500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 31,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen. Lohn-Monat Der Monat je Mitarbeiter. Lohnabrechnungen Die Lohnabrechnungen. Stundenlöhne Stundenlöhne und Sätze. Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen AZK-Einstellungen PRÜFASSISTENT · 2026-11 ⚠ 1 schwerer Punkt offen Assistent Der Monat ist ohne diese Punkte nicht abschließbar — nur erzwungen („Trotzdem schließen“): 1 Stunden ohne Durchführung Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 440,00 € Brutto gesamt 15 h Stunden + 8 h bezahlte Abwesenheit 0 Null-Euro-Schicht — gegenüber Vormonat: Monat läuft — Vergleich am Monatsende 15 h Ausfallschichten ✋ 34 Schichten nicht bestätigt — nicht bezahlt Nach Ursache Nach Person 1 Stunden ohne Durchführung › Zuständig: Einsatzleitung Mitarbeiter ••• ••• 1 Schichten nicht bestätigt › Zuständig: Einsatzleitung Mitarbeiter ••• ••• Kommt wieder · Erfahrung 👤 ••• ••• 3 / 3 Stunden ohne Durchführung · 2026-11, 2026-10, 2026-09 👤 ••• ••• 3 / 3 Schichten nicht bestätigt · 2026-11, 2026-10, 2026-09 Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen. € LOHN-MONAT — AUTOMATISCH 🛠 Abrechnung Baustelle ‹ November 2026 › PDF Excel CSV DATEV Gesamt Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Au",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 52,
+      "appStateOktett": 243282,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 302.2,
+        "fs": "13px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 363,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "ein-j1-einstellungen-nue-390-hell",
+     "nr": "j1-einstellungen-nue",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 1,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 2057
+     },
+     "texte": "A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) →",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 53,
+      "appStateOktett": 243306,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 62,
+        "w": 112.7,
+        "fs": "12px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": true,
+       "h": 138.1,
+       "nKnopf": 2,
+       "nKnopfBtnSm": 1,
+       "anbindungFolgt": false
+      },
+      "ligneListe": {
+       "da": true,
+       "h": 138.1,
+       "nKnopf": 1,
+       "nKnopfBtnSm": 0,
+       "anbindungFolgt": true
+      },
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 422,
+      "nCoupes": 0,
+      "nDehors": 318,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j1-einstellungen-nue-390-dunkel",
+     "nr": "j1-einstellungen-nue",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 1,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 2057
+     },
+     "texte": "A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) →",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 53,
+      "appStateOktett": 243306,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 62,
+        "w": 112.7,
+        "fs": "12px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": true,
+       "h": 138.1,
+       "nKnopf": 2,
+       "nKnopfBtnSm": 1,
+       "anbindungFolgt": false
+      },
+      "ligneListe": {
+       "da": true,
+       "h": 138.1,
+       "nKnopf": 1,
+       "nKnopfBtnSm": 0,
+       "anbindungFolgt": true
+      },
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 422,
+      "nCoupes": 0,
+      "nDehors": 318,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j1-einstellungen-nue-1440-hell",
+     "nr": "j1-einstellungen-nue",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 1,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1062
+     },
+     "texte": "A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) →",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 35
+     },
+     "lesungen": {
+      "appStateAller": 22,
+      "appStateClefs": 53,
+      "appStateOktett": 243284,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 2,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": true,
+       "h": 170.2,
+       "nKnopf": 2,
+       "nKnopfBtnSm": 1,
+       "anbindungFolgt": false
+      },
+      "ligneListe": {
+       "da": true,
+       "h": 170.2,
+       "nKnopf": 1,
+       "nKnopfBtnSm": 0,
+       "anbindungFolgt": true
+      },
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 442,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j1-einstellungen-nue-1440-dunkel",
+     "nr": "j1-einstellungen-nue",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 1,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1062
+     },
+     "texte": "A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) →",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 35
+     },
+     "lesungen": {
+      "appStateAller": 22,
+      "appStateClefs": 53,
+      "appStateOktett": 243284,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 2,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": true,
+       "h": 170.2,
+       "nKnopf": 2,
+       "nKnopfBtnSm": 1,
+       "anbindungFolgt": false
+      },
+      "ligneListe": {
+       "da": true,
+       "h": 170.2,
+       "nKnopf": 1,
+       "nKnopfBtnSm": 0,
+       "anbindungFolgt": true
+      },
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 443,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j2-schalter-aendern-390-hell",
+     "nr": "j2-schalter-aendern",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A9-fz-schicht\"] {\"da\":true,\"oben\":355,\"hoehe\":138}",
+      "warte:1000 ✓",
+      "tr[data-einstellung=\"A9-fz-schicht\"] button.btn.sm ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 6,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat Lohnabrechnungen Stundenlöhne Dieser Bereich konnte nicht geladen werden. Ein interner Fehler ist aufgetreten — bitte die Seite neu laden. Bleibt er, bitte den Admin informieren. Neu laden JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [
+      "ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (http://bank.staging.localhost:37385"
+     ],
+     "fremd": [],
+     "nWarnungen": 4,
+     "warnungen": [
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined",
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined"
+     ],
+     "nWarnSitzung": 5,
+     "warnSitzung": [
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined",
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined"
+     ],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [
+      "ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (http://bank.staging.localhost:37385"
+     ],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 37
+     },
+     "lesungen": {
+      "appStateAller": 23,
+      "appStateClefs": 54,
+      "appStateOktett": 250214,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 62,
+        "w": 112.7,
+        "fs": "12px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 63,
+      "nCoupes": 0,
+      "nDehors": 7,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j2-schalter-aendern-390-dunkel",
+     "nr": "j2-schalter-aendern",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A9-fz-schicht\"] {\"da\":true,\"oben\":355,\"hoehe\":138}",
+      "warte:1000 ✓",
+      "tr[data-einstellung=\"A9-fz-schicht\"] button.btn.sm ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 6,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat Lohnabrechnungen Stundenlöhne Dieser Bereich konnte nicht geladen werden. Ein interner Fehler ist aufgetreten — bitte die Seite neu laden. Bleibt er, bitte den Admin informieren. Neu laden JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [
+      "ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (http://bank.staging.localhost:37385"
+     ],
+     "fremd": [],
+     "nWarnungen": 4,
+     "warnungen": [
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined",
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined"
+     ],
+     "nWarnSitzung": 5,
+     "warnSitzung": [
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined",
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined"
+     ],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [
+      "ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (http://bank.staging.localhost:37385"
+     ],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 37
+     },
+     "lesungen": {
+      "appStateAller": 23,
+      "appStateClefs": 54,
+      "appStateOktett": 250884,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 62,
+        "w": 112.7,
+        "fs": "12px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 63,
+      "nCoupes": 0,
+      "nDehors": 7,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j2-schalter-aendern-1440-hell",
+     "nr": "j2-schalter-aendern",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A9-fz-schicht\"] {\"da\":true,\"oben\":405,\"hoehe\":170}",
+      "warte:1000 ✓",
+      "tr[data-einstellung=\"A9-fz-schicht\"] button.btn.sm ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 6,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen. Lohn-Monat Der Monat je Mitarbeiter. Lohnabrechnungen Die Lohnabrechnungen. Stundenlöhne Stundenlöhne und Sätze. Dieser Bereich konnte nicht geladen werden. Ein interner Fehler ist aufgetreten — bitte die Seite neu laden. Bleibt er, bitte den Admin informieren. Neu laden JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [
+      "ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (http://bank.staging.localhost:37385"
+     ],
+     "fremd": [],
+     "nWarnungen": 4,
+     "warnungen": [
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined",
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined"
+     ],
+     "nWarnSitzung": 5,
+     "warnSitzung": [
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined",
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined"
+     ],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [
+      "ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (http://bank.staging.localhost:37385"
+     ],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 38
+     },
+     "lesungen": {
+      "appStateAller": 24,
+      "appStateClefs": 54,
+      "appStateOktett": 244098,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 2,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 83,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j2-schalter-aendern-1440-dunkel",
+     "nr": "j2-schalter-aendern",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A9-fz-schicht\"] {\"da\":true,\"oben\":405,\"hoehe\":170}",
+      "warte:1000 ✓",
+      "tr[data-einstellung=\"A9-fz-schicht\"] button.btn.sm ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 6,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen. Lohn-Monat Der Monat je Mitarbeiter. Lohnabrechnungen Die Lohnabrechnungen. Stundenlöhne Stundenlöhne und Sätze. Dieser Bereich konnte nicht geladen werden. Ein interner Fehler ist aufgetreten — bitte die Seite neu laden. Bleibt er, bitte den Admin informieren. Neu laden JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 27 Lage öffnen",
+     "vignette": "ancre absente",
+     "fahrzeugRest": [],
+     "konsole": [
+      "ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (http://bank.staging.localhost:37385"
+     ],
+     "fremd": [],
+     "nWarnungen": 4,
+     "warnungen": [
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined",
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined"
+     ],
+     "nWarnSitzung": 5,
+     "warnSitzung": [
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined",
+      "[Grenze] Bereich nicht geladen: ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (htt",
+      "[fehler] Rohtext ersetzt: JosanWahl is not defined"
+     ],
+     "nKonsoleSitzung": 1,
+     "konsoleSitzung": [
+      "ReferenceError: JosanWahl is not defined\n    at http://bank.staging.localhost:37385/assets/LohnBereich-Dh0KZsNx.js:5:75749\n    at Array.map (<anonymous>)\n    at Ql (http://bank.staging.localhost:37385"
+     ],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 38
+     },
+     "lesungen": {
+      "appStateAller": 24,
+      "appStateClefs": 54,
+      "appStateOktett": 244433,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 2,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": false
+      },
+      "ligneListe": {
+       "da": false
+      },
+      "nLignesTabelle": 0,
+      "deborde": 0,
+      "nVisibles": 84,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j3-liste-dormante-390-hell",
+     "nr": "j3-liste-dormante",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A12-land\"] {\"da\":true,\"oben\":355,\"hoehe\":138}",
+      "warte:1500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 46,
+      "kahl": [],
+      "kleber": [
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -454 px, texte 739×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -974 px, texte 204×16 px, carte 370×878.1 px",
+       "span.wchip.blue ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1402 px, texte 88×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -91 px, texte 376×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -894 px, texte 124×16 px, carte 370×878.1 px",
+       "span.wchip.blue ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1402 px, texte 88×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -210 px, texte 495×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -902 px, texte 132×16 px, carte 370×878.1 px",
+       "span.wchip.blue ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1402 px, texte 88×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -296 px, texte 581×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -929 px, texte 159×16 px, carte 370×878.1 px",
+       "span.wchip.blue ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1402 px, texte 88×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -179 px, texte 464×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -547 px, texte 832×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -1210 px, texte 440×16 px, carte 370×878.1 px",
+       "span.wchip ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1376 px, texte 62×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -559 px, texte 844×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -520 px, texte 805×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -1099 px, texte 329×16 px, carte 370×878.1 px",
+       "span.wchip ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1434 px, texte 120×16 px, carte 370×878.1 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat Lohnabrechnungen Stundenlöhne Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen Einstellungen AZK-Einstellungen Lohn-Einstellungen 34 Einstellungen · davon 0 abweichend vom Standard · Bezugsmonat 11.2025 nur geänderte NR. EINSTELLUNG WERT QUELLE A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) → A1 Sonntagszuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit am Sonntag, als eigene Lohnart (8101). 50 % · Lohnart 8101 eigener Editor Zuschlagssätze (Konditionen) → A1 Feiertagszuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit an einem gesetzlichen Feiertag, als eigene Lohnart (8102). 125 % · Lohnart 8102 eigener Editor Zuschlagssätze (Konditionen) → A1 Samstagszuschlag Prozentsatz für Arbeit am Samstag (Lohnart 8103). Ist er aus, gibt es samstags keinen Zuschlag. 20 % (aus) · Lohnart 8103 eigener Editor Zuschlagssätze (Konditionen) → A2 LN-Zuschlagsversionen (eingespielt) Werden beim Laden wieder eingespielt; Änderung über die Zuschlagssätze. Die Sätze aus den Lohnnachweisen, die beim Laden wieder eingespielt werden. Nur zum Lesen; geändert wird über die Zuschlagssätze. NZ 23–06 25 % · SZ 50 % · FZ 100 % · ÜZ 25 % über 8 h · ab 01.09.2026 Code fest A3 Feiertagszuschlag:",
+     "vignette": true,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 53,
+      "appStateOktett": 244646,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 62,
+        "w": 112.7,
+        "fs": "12px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": true,
+       "h": 138.1,
+       "nKnopf": 2,
+       "nKnopfBtnSm": 1,
+       "anbindungFolgt": false
+      },
+      "ligneListe": {
+       "da": true,
+       "h": 138.1,
+       "nKnopf": 1,
+       "nKnopfBtnSm": 0,
+       "anbindungFolgt": true
+      },
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 422,
+      "nCoupes": 0,
+      "nDehors": 318,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j3-liste-dormante-390-dunkel",
+     "nr": "j3-liste-dormante",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A12-land\"] {\"da\":true,\"oben\":355,\"hoehe\":138}",
+      "warte:1500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 46,
+      "kahl": [],
+      "kleber": [
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -454 px, texte 739×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -974 px, texte 204×16 px, carte 370×878.1 px",
+       "span.wchip.blue ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1402 px, texte 88×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -91 px, texte 376×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -894 px, texte 124×16 px, carte 370×878.1 px",
+       "span.wchip.blue ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1402 px, texte 88×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -210 px, texte 495×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -902 px, texte 132×16 px, carte 370×878.1 px",
+       "span.wchip.blue ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1402 px, texte 88×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -296 px, texte 581×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -929 px, texte 159×16 px, carte 370×878.1 px",
+       "span.wchip.blue ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1402 px, texte 88×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -179 px, texte 464×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -547 px, texte 832×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -1210 px, texte 440×16 px, carte 370×878.1 px",
+       "span.wchip ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1376 px, texte 62×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -559 px, texte 844×16 px, carte 370×878.1 px",
+       "div.hint ⊂ section[lohn.einstellungen].sec | marge gauche 83 px, marge droite -520 px, texte 805×16 px, carte 370×878.1 px",
+       "td ⊂ section[lohn.einstellungen].sec | marge gauche 1138 px, marge droite -1099 px, texte 329×16 px, carte 370×878.1 px",
+       "span.wchip ⊂ section[lohn.einstellungen].sec | marge gauche 1682 px, marge droite -1434 px, texte 120×16 px, carte 370×878.1 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat Lohnabrechnungen Stundenlöhne Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen Einstellungen AZK-Einstellungen Lohn-Einstellungen 34 Einstellungen · davon 0 abweichend vom Standard · Bezugsmonat 11.2025 nur geänderte NR. EINSTELLUNG WERT QUELLE A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) → A1 Sonntagszuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit am Sonntag, als eigene Lohnart (8101). 50 % · Lohnart 8101 eigener Editor Zuschlagssätze (Konditionen) → A1 Feiertagszuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit an einem gesetzlichen Feiertag, als eigene Lohnart (8102). 125 % · Lohnart 8102 eigener Editor Zuschlagssätze (Konditionen) → A1 Samstagszuschlag Prozentsatz für Arbeit am Samstag (Lohnart 8103). Ist er aus, gibt es samstags keinen Zuschlag. 20 % (aus) · Lohnart 8103 eigener Editor Zuschlagssätze (Konditionen) → A2 LN-Zuschlagsversionen (eingespielt) Werden beim Laden wieder eingespielt; Änderung über die Zuschlagssätze. Die Sätze aus den Lohnnachweisen, die beim Laden wieder eingespielt werden. Nur zum Lesen; geändert wird über die Zuschlagssätze. NZ 23–06 25 % · SZ 50 % · FZ 100 % · ÜZ 25 % über 8 h · ab 01.09.2026 Code fest A3 Feiertagszuschlag:",
+     "vignette": true,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 34
+     },
+     "lesungen": {
+      "appStateAller": 21,
+      "appStateClefs": 53,
+      "appStateOktett": 244646,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 4,
+      "josanWahl": [
+       {
+        "h": 44,
+        "w": 290,
+        "fs": "14px",
+        "cible44": true,
+        "dansEcran": false
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "19px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 44,
+        "w": 44,
+        "fs": "13.3333px",
+        "cible44": true,
+        "dansEcran": true
+       },
+       {
+        "h": 62,
+        "w": 112.7,
+        "fs": "12px",
+        "cible44": true,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": true,
+       "h": 138.1,
+       "nKnopf": 2,
+       "nKnopfBtnSm": 1,
+       "anbindungFolgt": false
+      },
+      "ligneListe": {
+       "da": true,
+       "h": 138.1,
+       "nKnopf": 1,
+       "nKnopfBtnSm": 0,
+       "anbindungFolgt": true
+      },
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 422,
+      "nCoupes": 0,
+      "nDehors": 318,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j3-liste-dormante-1440-hell",
+     "nr": "j3-liste-dormante",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A12-land\"] {\"da\":true,\"oben\":405,\"hoehe\":170}",
+      "warte:1500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 46,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen. Lohn-Monat Der Monat je Mitarbeiter. Lohnabrechnungen Die Lohnabrechnungen. Stundenlöhne Stundenlöhne und Sätze. Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen Einstellungen AZK-Einstellungen Lohn-Einstellungen 34 Einstellungen · davon 0 abweichend vom Standard · Bezugsmonat 11.2025 nur geänderte NR. EINSTELLUNG WERT QUELLE A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) → A1 Sonntagszuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit am Sonntag, als eigene Lohnart (8101). 50 % · Lohnart 8101 eigener Editor Zuschlagssätze (Konditionen) → A1 Feiertagszuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit an einem gesetzlichen Feiertag, als eigene Lohnart (8102). 125 % · Lohnart 8102 eigener Editor Zuschlagssätze (Konditionen) → A1 Samstagszuschlag Prozentsatz für Arbeit am Samstag (Lohnart 8103). Ist er aus, gibt es samstags keinen Zuschlag. 20 % (aus) · Lohnart 8103 eigener Editor Zuschlagssätze (Konditionen) → A2 LN-Zuschlagsversionen (eingespielt) Werden beim Laden wieder eingespielt; Änderung über die Zuschlagssätze. Die Sätze aus den Lohnnachweisen, die beim Laden wieder eingespielt werden. Nur zum Lesen; geändert w",
+     "vignette": true,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 35
+     },
+     "lesungen": {
+      "appStateAller": 22,
+      "appStateClefs": 53,
+      "appStateOktett": 244624,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 2,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": true,
+       "h": 170.2,
+       "nKnopf": 2,
+       "nKnopfBtnSm": 1,
+       "anbindungFolgt": false
+      },
+      "ligneListe": {
+       "da": true,
+       "h": 170.2,
+       "nKnopf": 1,
+       "nKnopfBtnSm": 0,
+       "anbindungFolgt": true
+      },
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 442,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "ein"
+    },
+    {
+     "tag": "ein-j3-liste-dormante-1440-dunkel",
+     "nr": "j3-liste-dormante",
+     "drole": "master",
+     "schritte": [
+      "[data-anker=\"zentrale.lohn.lohnauto\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"lohn.reiter-einstellungen\"] ✓",
+      "warte:3000 ✓",
+      "sicht:tr[data-einstellung=\"A12-land\"] {\"da\":true,\"oben\":405,\"hoehe\":170}",
+      "warte:1500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 46,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Lohn & Gehalt Lohn (automatisch) Lohn-Monat, Nachweis, Büro, Abzüge, Klärung, Konditionen. Lohn-Monat Der Monat je Mitarbeiter. Lohnabrechnungen Die Lohnabrechnungen. Stundenlöhne Stundenlöhne und Sätze. Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen Einstellungen AZK-Einstellungen Lohn-Einstellungen 34 Einstellungen · davon 0 abweichend vom Standard · Bezugsmonat 11.2025 nur geänderte NR. EINSTELLUNG WERT QUELLE A1 Nachtzuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit in der Nacht. Gilt für jede Stunde im Nachtfenster und wird als eigene Lohnart (8100) abgerechnet. 25 % 22:00–06:00 · Lohnart 8100 eigener Editor Zuschlagssätze (Konditionen) → A1 Sonntagszuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit am Sonntag, als eigene Lohnart (8101). 50 % · Lohnart 8101 eigener Editor Zuschlagssätze (Konditionen) → A1 Feiertagszuschlag ⚠ §3b EStG: steuerfreie Grenzen beachten Prozentsatz für Arbeit an einem gesetzlichen Feiertag, als eigene Lohnart (8102). 125 % · Lohnart 8102 eigener Editor Zuschlagssätze (Konditionen) → A1 Samstagszuschlag Prozentsatz für Arbeit am Samstag (Lohnart 8103). Ist er aus, gibt es samstags keinen Zuschlag. 20 % (aus) · Lohnart 8103 eigener Editor Zuschlagssätze (Konditionen) → A2 LN-Zuschlagsversionen (eingespielt) Werden beim Laden wieder eingespielt; Änderung über die Zuschlagssätze. Die Sätze aus den Lohnnachweisen, die beim Laden wieder eingespielt werden. Nur zum Lesen; geändert w",
+     "vignette": true,
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 35
+     },
+     "lesungen": {
+      "appStateAller": 22,
+      "appStateClefs": 53,
+      "appStateOktett": 244624,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 10,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "formOuvert": false,
+      "nJosanWahl": 2,
+      "josanWahl": [
+       {
+        "h": 34,
+        "w": 246,
+        "fs": "13px",
+        "cible44": false,
+        "dansEcran": true
+       },
+       {
+        "h": 40,
+        "w": 40,
+        "fs": "13.3333px",
+        "cible44": false,
+        "dansEcran": true
+       }
+      ],
+      "nSelectNatif": 0,
+      "nListbox": 0,
+      "nOption": 0,
+      "ligneSchalter": {
+       "da": true,
+       "h": 170.2,
+       "nKnopf": 2,
+       "nKnopfBtnSm": 1,
+       "anbindungFolgt": false
+      },
+      "ligneListe": {
+       "da": true,
+       "h": 170.2,
+       "nKnopf": 1,
+       "nKnopfBtnSm": 0,
+       "anbindungFolgt": true
+      },
+      "nLignesTabelle": 34,
+      "deborde": 0,
+      "nVisibles": 443,
+      "nCoupes": 4,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "ein"
+    }
+   ]
+  }
+ ]
+}
