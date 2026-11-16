@@ -7,6 +7,7 @@
 // 056-5 — la question de suppression disait « 2026-11 ». Attendu : « November 2026 ».
 import { describe, it, expect } from "vitest";
 import { block, zeile, ausfuehren, klammerAb } from "../lot-c-app-1111/_app.js";
+import { lohnabrechnungenGruppen } from "../../modules/lohn/lohnabrechnungen.js";   // P12 (train 41)
 
 const upCode = block("const up=async()=>{const f=fRef.current?.files?.[0];", 'catch(err){toast(err.message,"err");}');
 function welt({ type = "application/pdf", lohn = [], langsam = false } = {}) {
@@ -73,14 +74,16 @@ describe("u-app1-d · 056-3 — un geste = un bulletin = une cloche", () => {
   });
 });
 describe("u-app1-d · 056-1 / P098-3 — le groupe porte le nom, la recherche le trouve", () => {
-  const zg = zeile("const grouped={};lohn.forEach(");
-  const kopfCode = zg.slice(zg.indexOf("const kopfName="), zg.indexOf("const grouped={}"));
-  const zl = zeile("{Object.keys(grouped).length?Object.entries(grouped)");
-  const a = zl.indexOf("Object.entries(grouped)"), kette = zl.slice(a, zl.lastIndexOf(".map("));
-  const liste = (q) => ausfuehren(`${kopfCode}\nreturn ${kette}.map(([k,list])=>kopfName(k,list));`, {
-    mas: [{ id: "id-zz9", name: "Bertil Bornemann" }, { id: "id-aa1", name: "Zora Zimmer" }],
-    grouped: { "id-aa1": [{ name: "Zora Zimmer" }], "id-zz9": [{ name: "Bertil B. (alt)" }], "Ohne Akte": [{ name: "Ohne Akte" }] },
-    passt: (n) => !q || String(n || "").toLowerCase().includes(q.toLowerCase()),
+  // P12 (train 41) : RÉÉCRIT, déclaré. Le groupement est sorti d'App.jsx dans modules/lohn/lohnabrechnungen.js ;
+  // l'écran l'APPELLE (ligne lue ci-dessous). Mêmes fixtures, mêmes attentes, 3 → 3 tests, 5 → 6 expect.
+  const zl = zeile("{lohn.length?lohnabrechnungenGruppen(lohn,mas,q).map(");
+  const kopf = zeile("const kopfName=(k,list)=>");
+  const lohn = [{ maId: "id-aa1", name: "Zora Zimmer" }, { maId: "id-zz9", name: "Bertil B. (alt)" }, { name: "Ohne Akte" }];
+  const mas = [{ id: "id-zz9", name: "Bertil Bornemann" }, { id: "id-aa1", name: "Zora Zimmer" }];
+  const liste = (q) => ausfuehren(`return lohnabrechnungenGruppen(lohn,mas,q).map((g)=>g.titel);`, { lohnabrechnungenGruppen, lohn, mas, q });
+  it("l'écran appelle la fonction, et l'en-tête garde kopfName (même règle de titre)", () => {
+    expect(zl).toContain("lohnabrechnungenGruppen(lohn,mas,q).map(({key:name,liste:list})=>(");
+    expect(kopf).toContain("const kopfName=(k,list)=>(mas.find(m=>m.id===k)||{}).name||(list[0]&&list[0].name)||k;");
   });
   it("titres = noms des Stammdaten (repli : le nom du bulletin), triés par nom", () => {
     expect(liste("")).toEqual(["Bertil Bornemann", "Ohne Akte", "Zora Zimmer"]);
