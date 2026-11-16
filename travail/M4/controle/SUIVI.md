@@ -1908,3 +1908,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:38Z · CTRL · **V4.b CONFORME** : patch 33 = cible V4 − V3 ; prod + patch = 6ec8b969c1db (644) ; staging attendu 650 md5 4f0a3000a558 (staging-attendu-V4-CTRL.json).
 
 - 16:45Z · CTRL · ma-b + P57A : CONFORMES P37, P53, SM-04, P57A, P38, P65 ; À TRANCHER P39 (visible sans clé), C8 (écriture sans clé) ; NON CONFORME P74 (ln:menage déjà "an" en prod → panneau visible au déploiement). Note noms p056 (préexistant).
+
+- 16:51Z · CTRL · **V4.d CONFORME** (staging) : avant c974a14f12b0 = après V3.d ; après 4f0a3000a558 (650) = carte attendue CTRL. C11 e8e7f73945 remesuré CONFORME (praefixliste verte, diagnose 182/182, C11 24/24, 17 rouges sans code).
