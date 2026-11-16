@@ -1881,3 +1881,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 15:16Z · CTRL · **T44.7 CONFORME** (@4a80614de5) : 0 trailer, 0 nom, banc 8/8 vert et 6 rouges sans le code, voisins 58/58, recalage off-l-03 motivé, clé netz:app_config_wache AUS par défaut et hors vagues.
 
 - 15:16Z · CTRL · base 44 asm/train-44 @7a74f357fd relue (ASM ii8t) : 1 commit sur 7c9ccd898a, M6.ASM-41-42, 0 trailer, 1 fichier LIENS-LAUF-4.json (7+/7−), arbre 647add10cf = annoncé.
+
+- 15:26Z · CTRL · **V3.b CONFORME** : patch 37 = cible V3 − V2 (clés et valeurs) ; prod + patch = aaab743c486c (611) ; staging attendu 617 md5 c974a14f12b0 (staging-attendu-V3-CTRL.json).
