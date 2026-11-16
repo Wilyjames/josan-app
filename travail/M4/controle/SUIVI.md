@@ -1888,3 +1888,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 - 15:31Z · CTRL · ma-a paquet 1 : A23 c36d368fdf CONFORME (bancs, 2 défauts waechter_uhr déclarés → corriger avant allumage) ; A24 72ad097001 CONFORME (SQL lecture seule, 5/5) ; B9 516f373cc4 CONFORME (22/22, 8 rouges sans code, clé AUS). Base 8b2c35a640.
 - 15:31Z · CTRL · incident : quota disque atteint pendant un worktree (wt-516f) ; banc B9 d'abord lancé dans le mauvais dossier (sans effet, fichier restauré) ; 5 worktrees anciens retirés ; B9 refait proprement.
+
+- 15:33Z · CTRL · **V3.d CONFORME** (staging 15:32:56Z) : avant c6f937c23963 = après V2.d ; après c974a14f12b0 (617) = carte attendue CTRL, octet pour octet.
