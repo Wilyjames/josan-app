@@ -1149,3 +1149,8 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Le retour proposé par DIAG est un DELETE : INTERDIT en prod. DIAG propose un retour sans DELETE (ex. update de la permission vers la valeur qui ferme), sinon le retour = re-retirer mae:client (suffisant : sans mae:client, wa_ohne n'est pas écrite).
 - Chemin : HF2.c migration + banc + CONFORME CTRL → HF2.d staging (pose + mae:client + essai Plan senden semaine test) → HF2.e prod (migration, puis mae:client, md5, err24). V2 n'attend pas HF2 (R9).
 - HF2.f FAIT (M6 msd7). V2.c FEU M6 sous 6 conditions (oim4).
+
+## 2026-11-16T14:01Z · V2.f2 — DÉCIDÉ
+- Banc DIAG 4c89a230a1 8/8 VERT. Sonde a)–d) jouée par M4 (lecture) : staging et prod prêts ; e) false×3 avant V2 (attendu). V2.f2 sera FAIT après e) = true×3 au staging après V2.d.
+- josan.gedaechtnis (écrit au serveur) : DIAG l'ajoute au même banc avant V2.g.
+- Constat mineur (texte « nicht_planbar » au lieu de « spalten_recht » pour un profil sans droit de colonne, refus dans les deux cas) → 44.
