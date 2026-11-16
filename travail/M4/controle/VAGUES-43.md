@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **14:30Z : HF2.e (M4 j9fw) — migration lese_rest state:wa_ohne + mae:client REMISE en prod 14:27Z ; prod 566 clés md5 801220a38c1e = carte « après V1 » d'ORIGINE, OCTET POUR OCTET (journal prod-apres-hf2e.json). CHAÎNE D'ORIGINE REMISE : V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 eed6182cfd61 · V5b.11 = V5b.12 046df640b08f · V6 fc3611bb70a2 (833). Les 18 cartes recalculées = celles d'avant HF2.f, octet pour octet. La chaîne HF2.f (e3d6…/9765…/8a60…) est CADUQUE. 2e méthode : M6.**
 > **13:47Z : HF2.f (M4 ubf2) — mae:client RETIRÉE de la prod 13:45:49Z (hotfix Plan senden). V1 posée = 25 clés : prod actuelle 565 clés md5 e3d68702b159 = carte « après V1 » recalculée, OCTET POUR OCTET. Nouvelle chaîne : V2 9765349a5688 · V3 c04a50d27f08 · V4 1c2af1307ccc · V5 2b8e74f7f7bd · V5b.1..11 846ef066ee42 … a6889cf710dd · V6 8a606c364d59 (832). TOUS les md5 V1+ précédents (801220a38c1e, 0c3bc821d52a, aaab743c486c, 6ec8b969c1db, eed6182cfd61, 046df640b08f, fc3611bb70a2) sont REMPLACÉS. mae:client ne revient dans aucune vague tant que HF2 n'est pas clos.**
 > **10:59Z : contrôle Fable M4 (125n), tranché CTRL : V5 −ln:sakra_aendern (→ 44, ordre 433490:25-26) +notify:id_stabil ("ein", edge notify/index.ts:532, fiche § 4 retour ; sans effet si l'edge déployée n'a pas T24) ; kv.spiegel_fehler_alarm ("ein") et planung:archivierte_woche_gesperrt ("an") : valeur PROUVÉE mais SANS fiche → 44. V1–V4 INCHANGÉS. md5 : V5 eed6182cfd61 … V5b.11/12 046df640b08f, V6 fc3611bb70a2 (833). md5 V5+ précédents REMPLACÉS.**
 > **10:41Z : contrôle Fable (M6 8tl3), tranché CTRL : V5 +d8:ohne_zuweisungen (avant zuweisungen_zu, 433090:23 ; le HORS était un drapeau automatique faux) −ln_ma_digital (frein inversé, actif par absence) ; V5b.11 = rollen:loehne_nur_saetze_lesen ("ein", fiche § Retour) ; la porte e18_01 devient V5b.12 (toujours dernière) ; 6 « valeur non prouvée » = freins actifs par absence, rien à poser. V1–V4 INCHANGÉS. md5 : V5 b9cfca1a2749 … V5b.11 15ebb1ac439a, V6 f767b913a1a7 (833). md5 V5+ précédents REMPLACÉS.**
@@ -22,30 +23,30 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 292 = 832, V1–V6 ; mae:client RETIRÉE par le hotfix HF2).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 293 = 833, V1–V6 ; mae:client remise par HF2.e 14:27Z).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
 | après | clés posées | total | md5 |
 |---|---|---|---|
-| V1 | 25 | 565 | e3d68702b159 |
-| V2 | 8 | 573 | 9765349a5688 |
-| V3 | 37 | 610 | c04a50d27f08 |
-| V4 | 33 | 643 | 1c2af1307ccc |
-| V5 | 165 | 808 | 2b8e74f7f7bd |
-| V5b.1 | 1 | 809 | 846ef066ee42 |
-| V5b.2 | 1 | 810 | 1e1c32fbf2b0 |
-| V5b.3 | 1 | 811 | 0d4502b4d378 |
-| V5b.4 | 1 | 812 | 854b54990bca |
-| V5b.5 | 1 | 813 | 18f7cbd74e11 |
-| V5b.6 | 1 | 814 | 8e378bb798e7 |
-| V5b.7 | 1 | 815 | 4373bc84e2c3 |
-| V5b.8 | 1 | 816 | 9716f6d4921a |
-| V5b.9 | 1 | 817 | ad51734be2dc |
-| V5b.10 | 1 | 818 | 8d9eea9ecfb1 |
-| V5b.11 | 1 | 819 | a6889cf710dd |
-| V5b.12 (porte e18_01) | 0 | 819 | a6889cf710dd |
-| V6 | 13 | 832 | 8a606c364d59 |
+| V1 | 26 | 566 | 801220a38c1e |
+| V2 | 8 | 574 | 0c3bc821d52a |
+| V3 | 37 | 611 | aaab743c486c |
+| V4 | 33 | 644 | 6ec8b969c1db |
+| V5 | 165 | 809 | eed6182cfd61 |
+| V5b.1 | 1 | 810 | 08c11f72e73f |
+| V5b.2 | 1 | 811 | 075c0a0e1372 |
+| V5b.3 | 1 | 812 | 51faff9ff42b |
+| V5b.4 | 1 | 813 | 14012418e3dd |
+| V5b.5 | 1 | 814 | d72dc80614a2 |
+| V5b.6 | 1 | 815 | a3cb9c25b759 |
+| V5b.7 | 1 | 816 | 3a8bb45a73ff |
+| V5b.8 | 1 | 817 | 763244b1d239 |
+| V5b.9 | 1 | 818 | 3f9aed1c1a0b |
+| V5b.10 | 1 | 819 | 30adf54e6722 |
+| V5b.11 | 1 | 820 | 046df640b08f |
+| V5b.12 (porte e18_01) | 0 | 820 | 046df640b08f |
+| V6 | 13 | 833 | fc3611bb70a2 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -96,7 +97,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 23 | P114 | `nk:zweite_meldung` | `"an"` | absente | POSER |
 | 23 | P114 | `dokumente:ma_beteiligt_schluessel` | `"ein"` | absente | POSER |
 | 24 | P115 | `kvs:dokumente` | `"tables"` | absente | POSER |
-| 19 | P110 | `mae:client` | `"an"` | absente | RETIRÉE 13:45:49Z (hotfix Plan senden, M4 ubf2 ; HF2) |
+| 19 | P110 | `mae:client` | `"an"` | absente | POSER |  <!-- posée V1 ; retirée 13:45:49Z (HF2), remise prod 14:27Z (HF2.e, M4 j9fw) -->
 | 27 | P118 | `planung:duplikat_neu_zuordnen` | `"an"` | absente | POSER |
 | 27 | P118 | `plan:storno_grund_pflicht` | `"an"` | absente | POSER |
 | 27 | P118 | `schicht:nach_versand_streng` | `"an"` | "an" | DÉJÀ |
