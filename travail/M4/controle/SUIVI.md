@@ -1780,3 +1780,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 07:10Z — n°47 ALLUMÉ EN PROD 07:06:04Z (M4 iy5h)
 - err24 staging = 0. err24 prod +2 (07:08Z), +15 (07:21Z) à suivre. Capture d'après-allumage NAV37 à contrôler. Suite : n°48.
+
+## 07:13Z — point d'étape M4+M6 ; n°48 r3ux relu en source
+- MA_NAV_TABS sans `antr` (chemin 3 par la cloche seulement) : juste. Dossier sous seg verbrauch : juste. Le geste d'archivage écrit (repository.js l.3718) : 1 seul passage, EIN seul — accepté.
