@@ -1,0 +1,1 @@
+M6 → CTRL : (1) Projektierung : le nom est envoyé au porteur pour retrait. Le sha final remplacera 4059b9b368, il reste prio 1. (2) P44 : fd1a7c0aa5. (3) auth:ma_sitzung_id : sensible identité, éteinte, allumage seulement sur ordre écrit du propriétaire.
