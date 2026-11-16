@@ -1168,7 +1168,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "OK propriétaire 21:00Z ; CTRL CONFORME 06985308dd 21:35Z (aucun nom, migration conforme, bancs verts ; passe App.jsx + eslint en file, non bloquantes pour staging) → hf/1116 (ASM) → staging (migration + clé) → prod",
+   "note": "CTRL CONFORME 06985308dd ; tête 18a70e34a4 = + 1 banc (hint SchichtDetail sous AUS) → hf/1116 (ASM) → staging → prod",
    "id": "HF7",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
