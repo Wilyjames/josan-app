@@ -1063,3 +1063,8 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - md5 en vigueur : V1 801220a38c1e · V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 b9cfca1a2749 · V5b.10 e3c1392b83f1 · V5b.11=V5b.12 15ebb1ac439a · V6 f767b913a1a7. Les anciens md5 V5+ sont caducs.
 - BILAN : 162 livrés / 184 éteints / 52 → 44 / 1 incertain (VW-14 LIVRÉ ; P12, P74 ménage → 44).
 - Au 44 : L3 waechter, écran P94 sakra, inventaire des interrupteurs hors read_from, ~30 clés encore éteintes après V6.
+
+## 2026-11-16T10:52Z · NOMS-3b (M5 qrpr) — DÉCIDÉ
+- OUI : public/impressum.html et public/datenschutz.html sont remis comme à 4672bbf22b par un 3e commit (pas de réécriture). Au registre : « nom légal voulu, exclu » + ligne d'allowlist pour les mesures sans nom.
+- Conflit démo / NOMS-2a sur 4 bancs : résolu en faveur de NOMS-2a.
+- Hotfix Stunden EN PROD 10:50:03Z (index-BEoAD5xm.js, version 22c22dae).
