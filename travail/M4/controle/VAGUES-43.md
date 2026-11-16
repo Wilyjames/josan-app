@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **09:50Z : M5 buom → V6.11 fuhrpark:bussgeld_abzug (montant selon données, 0 attendu si aucune entrée confirmée ; dépend FZ-06 ; M4 compte par l'app avant), V6.12 abwesenheit:krank_df_zuruecknehmen (aucun montant ; H3 durchfuehrung:krank_zurueck_melden est déjà en V3, donc allumé AVANT), V6.13 bulletin_bis_heute reste dernier. md5 V6 1ca5a305bb14 (832 clés), remplace cdbf911d2d3a. Relecture paiea39-r attendue avant verrou V6.**
 > **09:46Z : M4 u0ki → V5 +verlauf.ein_lesen (fiche § Retour) +fuhrpark:schaden_jedes_fahrzeug ; V5b.10 ma:schutz_kontoart ; kaskade_foto_h3 et homonym → 44 (fiches SANS § Zurück) ; bussgeld_abzug et krank_df_zuruecknehmen : V6 en ATTENTE M5 ; geld_sicht.doku/vorschuss/potenzial, archive_auf_abruf → 44. md5 : V5 39c26858aaf1 … V5b.10 a1076969d1c7, V6 cdbf911d2d3a. V1–V4 INCHANGÉS (801220a38c1e / 0c3bc821d52a / aaab743c486c / 6ec8b969c1db). md5 V5+ précédents REMPLACÉS.**
 > **09:44Z : M4 oj7d (demande du propriétaire, profil GF) → gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen passent de V5 en V2 ("an", roles.js:670 / gfPeriode.js:25 / GfCockpit.jsx:1269). Fiche § Zurück requise (M6), sinon V2b juste après. md5 : V2 0c3bc821d52a, V3 aaab743c486c, V4 6ec8b969c1db ; V5 et suivants INCHANGÉS (7ec3889fc3cf …). Les md5 V2 c8ef21ace887, V3 f8f24eef8ce6, V4 d2b98aed4eaa sont REMPLACÉS.**
 > **09:37Z : contre-liste M4 jcvr (53) classée (contre-m4/CLASSEMENT-53.md) : +11 clés en V5, +1 en V5b.9 (rechte:menue_erst_nach_tabelle). V1–V4 INCHANGÉS. md5 V5..V6 recalculés : V5 7ec3889fc3cf … V5b.9 6f7b96fbe244, V6 693d251418a7. Les md5 V5 81071e215899 … V6 6afb73ec29d8 sont REMPLACÉS.**
@@ -17,7 +18,7 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 290 = 830, V1–V6 ; + 2 en ATTENTE M5 pour V6).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 292 = 832, V1–V6).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
@@ -38,7 +39,7 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 | V5b.8 | 1 | 817 | 1f4d4cbfdc71 |
 | V5b.9 | 1 | 818 | 6cb2f595c4aa |
 | V5b.10 | 1 | 819 | a1076969d1c7 |
-| V6 | 11 | 830 | cdbf911d2d3a |
+| V6 | 13 | 832 | 1ca5a305bb14 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -498,7 +499,7 @@ Rôles touchés (fiche docs/schalter/ma-schutz-kontoart.md « Qui perd quoi à A
 | `unterweisung:fristen_server` | HORS | valeur non prouvée (lecteur : ) |
 | `verwaltung_dokumente` | HORS | valeur non prouvée (lecteur : ) |
 
-### V6 — paie (M5 ECARTS-PAIE-V6, relu paiea39-r ; M4 9g3q) — 11 clés, DANS CET ORDRE (bulletin_bis_heute en dernier : seul montant)
+### V6 — paie (M5 ECARTS-PAIE-V6, relu paiea39-r ; M4 9g3q) — 13 clés, DANS CET ORDRE (bulletin_bis_heute en dernier : seul montant)
 
 Valeurs vérifiées par CTRL sur 3 (aussendienst `=== "ein"` AussendienstKnopf.jsx:28 ; erzwungen_mit_notiz schalterAn@backendFlag repository.js:450 ; buero_freigabe_tueren schalterAn buero.js:1446) ; les 8 autres = L1 (schalterAn) selon M5. Mois témoin : le mois en cours, pour bulletin_bis_heute (PDF avant / après).
 
@@ -514,9 +515,9 @@ Valeurs vérifiées par CTRL sur 3 (aussendienst `=== "ein"` AussendienstKnopf.j
 | V6.8 | INV | `lohn:azk_vormonat_grund_folgemonat` | `"an"` | absente | POSER |
 | V6.9 | INV | `lohn:pruef_vertrag_volumen` | `"an"` | absente | POSER |
 | V6.10 | INV | `abschluss:lohnkosten_beim_abschluss` | `"an"` | absente | POSER |
-| V6.11 | INV | `lohn:bulletin_bis_heute` | `"an"` | absente | POSER |
-| V6.? | u0ki | `fuhrpark:bussgeld_abzug` | `"an"` (bussgeld.js:33 schalterAn) | absente | ATTENTE M5 (écart nommé + mois témoin, place dans l'ordre ; sinon 44) |
-| V6.? | u0ki | `abwesenheit:krank_df_zuruecknehmen` | `"an"` (krankDfSchalter.js:14 schalterAn) | absente | ATTENTE M5 (idem) |
+| V6.11 | buom | `fuhrpark:bussgeld_abzug` | `"an"` | absente | POSER |
+| V6.12 | buom | `abwesenheit:krank_df_zuruecknehmen` | `"an"` | absente | POSER |
+| V6.13 | INV | `lohn:bulletin_bis_heute` | `"an"` | absente | POSER |
 
 HORS V6 : `lohn_nachweis_festsatz_zeile` → 44 (M4 9g3q ; M5 : déplace de l'argent entre deux lignes du document remis au salarié, décision du propriétaire non tracée, limite connue).
 
