@@ -118,3 +118,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - État avant : read_from n'a pas la clé (staging 544 clés, prod 539).
 - Geste : update public.app_config set value = value || '{"material:stueck_familien":"an"}'::jsonb where key = 'read_from' returning ... ; staging, puis relecture, puis err24 staging après ≥ 6 min (relecture de la carte ≤ 5 min), puis prod, puis err24 +2/+15.
 - Retour : update public.app_config set value = value - 'material:stueck_familien' where key = 'read_from'. 0 DELETE, 0 paie.
+- staging FAIT 06:59:44Z : read_from.material:stueck_familien = "an" (545 clés). err24 staging à 07:06Z.

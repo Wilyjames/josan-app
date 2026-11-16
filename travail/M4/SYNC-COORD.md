@@ -746,3 +746,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ### Synchro M4 06:28Z
 - err24 prod : 0 erreur réelle. 43 : DIAG 1/4 et 2/4 CONFORMES, nom neutre CONFORME, M5 einstellungen 776d5ac40d SÛR (cueillette M6 PAR FUSION). Noms restants → NOMS-2 (réels). n°47 : captures NAV37, fin 06:40Z, puis verrou CTRL, puis pose M4.
+
+### Synchro M4 06:59Z
+- err24 prod 0. ALLUMAGE n°47 : staging 06:59:44Z ; prod après err24 staging. 43 : tête d9ea99059e (⑦ + nom neutre + R2) ; einstellungen à fusionner ; DIAG 3/4 et 4/4 à venir.
