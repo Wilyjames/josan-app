@@ -626,3 +626,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 2026-11-16T17:45:11Z (M6) gf:profil_v2 allumé en V2 sans montrer au propriétaire le menu qu'il produisait (fiche fondée sur une phrase mal comprise). Effet : menu GF réduit en prod de 15:07Z à 17:44Z. Retour fait sur sa phrase. RÈGLE NOUVELLE : toute clé qui retire ou réorganise un MENU ou un écran d'arrivée est montrée au propriétaire (capture) AVANT l'allumage prod, même sous « allume tout ».
 
 - 17:45Z · CTRL · n124-keine-systemfenster rouge sur 8b2c35a640 et asm/train-44 17f0f84d25 : window.confirm dans IstOhnePerson.jsx l.54 (14.11). Signalé M6 + ASM.
+
+- 17:57Z · CTRL · Faute de méthode : CONFORME rendus pour SM-04 et P38 alors que deux bancs qui lisent App.jsx (src/__tests__) étaient rouges ; mes voisins = dossiers des fichiers modifiés seulement. Correctif : pour tout lot qui touche App.jsx, passer les 1477 bancs qui le lisent, diff contre la base.
