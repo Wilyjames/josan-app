@@ -859,3 +859,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T01:46:34Z (M4) — 42 : gel 276edbe8d6 (gruppen). audit2 CONFORME → à cueillir. P104 CONFORME (86/86), attend NAV37. liens ⑧ : coupure VOULUE (840e7f4d3c, lecteur injecté, comportement identique) → OUI régénération par les outils (règle 3reg étendue à LIENS-LAUF-4 et LIENS-PLAN), faite EN DERNIER sur le gel final. Puis CTRL rejoue lauf4 complet sur le gel final ; un registre couvert pas à jour → régénéré par son outil ; un autre registre = STOP. APRES-43 : LIENS-LECTEUR-INJECTE.
 
 - 2026-11-16T01:49:05Z (M4) — 42 : app-faute-und-paritaet E1 = banc à numéros de ligne figés, décalé de 3 par PN-19 (texte identique, md5 9d6eef2cf72c) → OUI au recalage (de préférence ancré sur la signature de la fonction), avec un mutant rouge. Porteur ASM.
+
+- 2026-11-16T02:10:47Z (M4) — 42, écran P49 Lohneinstellungen : n91 (€ à la main ×5 dans katalog.js) CORRIGÉ au 42 par euro(), ASM, CTRL, NAV37. wortlaut-459 ① (2 select natifs, plafond) NOMMÉ pour le 43 (P49-LISTES-MAISON), le banc n'est pas touché. Anciens nommés : pr-tl-c-01, pr-tl-c-02-03, n124 ①, wortlaut-459 ②.
