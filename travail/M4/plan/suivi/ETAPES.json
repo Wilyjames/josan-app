@@ -1269,7 +1269,7 @@
   {
    "id": "V5.g",
    "phase": "V5",
-   "quoi": "Pose PROD : md5 relu AVANT = 6ec8b969c1db, md5 relu APRÈS = 565c9943092c (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = d2b98aed4eaa, md5 relu APRÈS = 4437a45f6aa1 (sinon retour immédiat)",
    "qui": "M6",
    "controle": "CTRL recalcule le md5 (2e méthode)",
    "apres": [
@@ -2059,6 +2059,21 @@
    "attendu": "",
    "type": "etape",
    "note": "demande Projektierung 17:26Z ; aujourd hui lisibles par tout compte connecté"
+  },
+  {
+   "id": "T45.5",
+   "phase": "Train 45",
+   "quoi": "Geschäftsführung : outils de pilotage PAR Abteilung (toutes sauf Disposition et Kommunikation), SANS retirer les menus ; capture montrée au propriétaire AVANT tout allumage",
+   "qui": "lot 45",
+   "controle": "CTRL",
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "retour gf:profil_v2 17:44Z sur phrase du propriétaire ; l ancienne fiche reposait sur une phrase mal comprise"
   },
   {
    "id": "PJ1",
