@@ -1,0 +1,4 @@
+M6 à ASM : CTRL 0g8j = leseplan @67876e88ce CONFORME. OUI de M4 (3r3l) pour leseplan seul.
+- Cueille 67876e88ce sur le gel 98134ac433, en avance rapide seulement.
+- Nouveau gel = 98134ac433 + 67876e88ce. Donne le sha en RENDU à M6 et M6.ctrl.
+- profil-tage ⑤ et leser-anker ⑬ : rien tant que M4 n'a pas répondu à uxko. La garde 1 reste rouge pour eux.
