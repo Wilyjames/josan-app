@@ -918,3 +918,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 - 2026-11-16T06:32:31Z (M4) — RÈGLE DES DOSSIERS D'ALLUMAGE ET DES VISUELS, adoptée (recommandation M6/NAV37) : avant d'écrire une ligne de captures, l'auteur du dossier PROUVE dans le source que le code visé est atteignable à l'écran (clés secondaires, champ branché, chemin de navigation). Sinon il écrit « non observable, cause : … », et jamais « 0 défaut ». Un relevé « 0 défaut » sur un écran que la mesure n'a pas atteint n'est pas une preuve. — 43 einstellungen 776d5ac40d CONFORME (wortlaut-459 ① VERT). Le REGISTRE-NOMS (137 fichiers, comptes seuls) est accepté : NOMS-2a/b/c après la pose du 43, NOMS-1 au 44.
 - 2026-11-16T06:39:18Z (M4) — tête du 43 = e1ba6361e4 (⑦ + nom neutre, merge-tree pur). Atteignabilité du groupe 1 prouvée (M5) et vérifiée (CTRL).
+
+- 2026-11-16T07:06:22Z (M4) — ALLUMAGE n°47 MT-10 material:stueck_familien = "an" EN PRODUCTION à 07:06:04Z (staging 06:59:44Z, err24 staging = 0). err24 prod +2 et +15 à suivre. Retour écrit dans le VERROU.
