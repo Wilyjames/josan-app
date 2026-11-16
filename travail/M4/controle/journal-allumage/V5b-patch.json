@@ -1,0 +1,13 @@
+{
+ "anschlaege:nur_besetzte_rollen": "an",
+ "auth:passwort_zehn": "an",
+ "koordination:loeschen_nur_poseur": "an",
+ "ma:schutz_kontoart": "an",
+ "material:bestand_streng": "an",
+ "rechte.je_konto": "ein",
+ "rechte:menue_erst_nach_tabelle": "an",
+ "rechte:modul_kein_gemeinsam": "an",
+ "rechte:verdienst_eigen_leer": "an",
+ "rollen:loehne_nur_saetze_lesen": "ein",
+ "unterkunft:schreibrechte": "an"
+}
