@@ -1056,3 +1056,10 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T10:21:55Z — PROPRIÉTAIRE : « Lance un agent chez M6 qui va me contrôler de façon plus poussée les manquants du train 39-42 ainsi que la liste des interrupteurs précise à allumer. Ça doit être un agent Fable 5.2. » FAIT par M4 : un agent Fable, indépendant de CTRL, M6 et M4, lancé en lecture seule. Il porte sur les manquants et un échantillon de livrés des trains 39 à 42, et sur sa propre liste de clés tirée du code de 8b2c35a640. Son rapport va au propriétaire, puis sur le bus (CTRL et M6) pour correction. M4 ne peut pas lancer d agent dans le compte de M6 (bus seulement) : M6 est prié de lancer, s il le peut, son propre contrôle Fable en parallèle.
 
 - 2026-11-16T10:29:04Z (M4) — Visuel du HOTFIX Stunden VERT (NAV37 dxnp, dépôt 23381a8c44) : le défaut est reproduit sous pose sur la prod (360 px : nom dans 13 px, sur 32 lignes) et supprimé dans la fusion (1 ligne, 88 px) ; lignes .st : 0 écart ; coût de +27,4 px par ligne à 390 confirmé (accepté). Les 5 assertions écrites avant sont tenues. FEU M6 demandé pour 8b2c35a640 : staging, puis err24, puis prod. NOMS (M5 ge74) noté.
+
+## 2026-11-16T10:44Z · Contrôle Fable 5.2 (M6 zra9) — DÉCIDÉ
+- Tranchage CTRL p77x accepté en bloc, 2e méthode M6 rc23 CONFORME.
+- V5 : +d8:ohne_zuweisungen (avant zuweisungen_zu), −ln_ma_digital (actif par absence). V5b.11 = rollen:loehne_nur_saetze_lesen "ein" ; porte e18_01 → V5b.12 (dernière).
+- md5 en vigueur : V1 801220a38c1e · V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 b9cfca1a2749 · V5b.10 e3c1392b83f1 · V5b.11=V5b.12 15ebb1ac439a · V6 f767b913a1a7. Les anciens md5 V5+ sont caducs.
+- BILAN : 162 livrés / 184 éteints / 52 → 44 / 1 incertain (VW-14 LIVRÉ ; P12, P74 ménage → 44).
+- Au 44 : L3 waechter, écran P94 sakra, inventaire des interrupteurs hors read_from, ~30 clés encore éteintes après V6.
