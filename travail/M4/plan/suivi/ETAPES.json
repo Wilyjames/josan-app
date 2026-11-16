@@ -1920,9 +1920,9 @@
    "apres": [
     "V6.g"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T21:26:00Z",
+   "preuve": "err24 prod +2 (21:13Z) 0 ; +15 (21:25Z) 0 d app (1 info Hook)",
    "prevu": "2026-11-16T21:40Z",
    "attendu": "",
    "type": "etape",
@@ -1937,9 +1937,9 @@
    "apres": [
     "V6.h"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T21:26:00Z",
+   "preuve": "V6 close : prod 828 cef7a7c4e5fc (CTRL CONFORME 21:15Z), puis HF8 → 827 3713d651f5b9 ; page republiée ; propriétaire informé",
    "prevu": "2026-11-16T21:40Z",
    "attendu": "",
    "type": "etape",
