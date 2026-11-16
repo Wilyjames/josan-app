@@ -1949,3 +1949,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:23Z · CTRL · RETOUR DROITS : 28 clés RETIRÉES, prod 777 68f39887f5e3 = V5 refaite octet pour octet ; staging 780 mêmes 28 ; V6 790 6aa3aabc9485 / staging 793 8ab2c28b2d7d ; aucune clé V6 ne dépend des 28.
 
 - 18:30Z · CTRL · train-44 37f10a40dc CONFORME sous réserve passes App.jsx + lecteurs ; B14 b0315a37aa NON CONFORME (n471 ④ confirmé). Méthode : bancs lecteurs par chemin ajoutés.
+
+- 18:36Z · CTRL · train-44 170a612210 = 37f10a40dc + HF4 (octet pour octet) : CONFORME (réserve passes).
