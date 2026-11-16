@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **21:31Z : HF8 (M6 88z4) — ui:zentrale_kopf (V1, P119) RETIRÉE (prod 21:18:06Z). Chaîne : V1 564 0029a7bfed02 … V5 803 7170859ac10b · V5b.11/12 814 defe80fc59d4 · V6 827 3713d651f5b9 = prod-apres-HF8-M6.json OCTET POUR OCTET. Staging : 831 − 1 = 830 9d50cc49f864 (= journal HF8). md5 d’avant 21:35Z caducs.**
 > **18:37Z : CONTRE-ORDRE (M6 l94j) + HF5 (M6 jq93) — les 28 clés de droits reviennent en POSER (prod rallumée 18:32:25Z), V5b RÉTABLIE (lignes d’avant 18:14Z, texte d’origine), mae:client RETIRÉE (HF5, aucune vague ce soir). Chaîne : V1 565 e3d68702b159 · V2 570 e966fd5820a4 · V3 607 f2249ab87f3f · V4 640 d1a1a47ca136 · V5 804 68eb27a5cd9e = prod-apres-R2-M6.json OCTET POUR OCTET · V5b.11/12 815 070b40f4bbfb · V6 828 cef7a7c4e5fc. Staging : 807 05cfc2964c18 (attendu, = M6) → V5b.11 818 c4e6f897422e → V6 831 3288451ab1ca (journal-allumage/staging-attendu-R2/). Tous les md5 d’avant 18:39Z sont caducs.**
 > **18:23Z : RETOUR DES DROITS (ordre du propriétaire, M6 n6g3) — 28 clés RETIRÉES (prod 18:20:59Z). Chaîne refaite : V1 561 819f225cb286 · V2 564 fd95888586c0 · V3 598 9fb53c10ae70 · V4 630 3b3344228ff1 · V5 777 68f39887f5e3 = prod-apres-retour-droits2-M6.json OCTET POUR OCTET · V6 790 6aa3aabc9485 ; staging 780 bf6df18c65a6 → V6 793 8ab2c28b2d7d (journal-allumage/staging-attendu-V6-CTRL.json). Tous les md5 d’avant 18:22Z sont caducs.**
 > **18:16Z : V5b ANNULÉE ENTIÈRE (ordre du propriétaire, M6 qf71 : « laisse les droits, ne touche rien ») — 11 clés de droits + porte e18_01 en ANNULÉE. V6 posée sur V5 : prod 805 4437a45f6aa1 → 818 17aae9467d6d ; staging 808 148e55da6264 → 821 073de22a5bed (journal-allumage/staging-attendu-V6-CTRL.json). V5 prod posée 18:04Z = 4437a45f6aa1 OCTET POUR OCTET. Aucune des 13 clés V6 ne change un droit (voir SUIVI).**
@@ -28,30 +29,30 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 288 = 828, V1–V6 ; 28 clés de droits RALLUMÉES 18:32:25Z et V5b RÉTABLIE (contre-ordre, M6 l94j) ; mae:client RETIRÉE HF5 18:31:31Z ; gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES 17:44:39Z ; mae:client remise par HF2.e 14:27Z ; ln:postfach_tafel RETIRÉE 17:31Z).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 287 = 827, V1–V6 ; ui:zentrale_kopf RETIRÉE HF8 21:18:06Z ; 28 clés de droits RALLUMÉES 18:32:25Z et V5b RÉTABLIE (contre-ordre, M6 l94j) ; mae:client RETIRÉE HF5 18:31:31Z ; gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES 17:44:39Z ; mae:client remise par HF2.e 14:27Z ; ln:postfach_tafel RETIRÉE 17:31Z).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
 | après | clés posées | total | md5 |
 |---|---|---|---|
-| V1 | 25 | 565 | e3d68702b159 |
-| V2 | 5 | 570 | e966fd5820a4 |
-| V3 | 37 | 607 | f2249ab87f3f |
-| V4 | 33 | 640 | d1a1a47ca136 |
-| V5 | 164 | 804 | 68eb27a5cd9e |
-| V5b.1 | 1 | 805 | b42de388979d |
-| V5b.2 | 1 | 806 | 8d2c006eaa5a |
-| V5b.3 | 1 | 807 | dfde6516fd7c |
-| V5b.4 | 1 | 808 | 510cdc23cfa9 |
-| V5b.5 | 1 | 809 | 8159325296dc |
-| V5b.6 | 1 | 810 | 8bc15c277d60 |
-| V5b.7 | 1 | 811 | 23af7012de8b |
-| V5b.8 | 1 | 812 | 39625a4d5f3d |
-| V5b.9 | 1 | 813 | 5e659c4d5b2c |
-| V5b.10 | 1 | 814 | c3a2fe516bb8 |
-| V5b.11 | 1 | 815 | 070b40f4bbfb |
-| V5b.12 (porte e18_01) | 0 | 815 | 070b40f4bbfb |
-| V6 | 13 | 828 | cef7a7c4e5fc |
+| V1 | 24 | 564 | 0029a7bfed02 |
+| V2 | 5 | 569 | ce4c4263c413 |
+| V3 | 37 | 606 | 04816cd37aeb |
+| V4 | 33 | 639 | 6a97eed4274a |
+| V5 | 164 | 803 | 7170859ac10b |
+| V5b.1 | 1 | 804 | 6a061e440e8c |
+| V5b.2 | 1 | 805 | af23809f8c9d |
+| V5b.3 | 1 | 806 | 0c8e5717f756 |
+| V5b.4 | 1 | 807 | 893bc0d9d7ca |
+| V5b.5 | 1 | 808 | 2bd1e545ec7e |
+| V5b.6 | 1 | 809 | 85c420bbbb05 |
+| V5b.7 | 1 | 810 | c349f2e84ac3 |
+| V5b.8 | 1 | 811 | fde90868861d |
+| V5b.9 | 1 | 812 | 2a0b75feb8eb |
+| V5b.10 | 1 | 813 | c772a2f287ea |
+| V5b.11 | 1 | 814 | defe80fc59d4 |
+| V5b.12 (porte e18_01) | 0 | 814 | defe80fc59d4 |
+| V6 | 13 | 827 | 3713d651f5b9 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -108,7 +109,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 27 | P118 | `schicht:nach_versand_streng` | `"an"` | "an" | DÉJÀ |
 | 28 | P119 | `audit:parcours_gefuehrt` | `"ein"` | absente | POSER |
 | 28 | P119 | `ui:barrierefrei` | `"an"` | absente | POSER |
-| 28 | P119 | `ui:zentrale_kopf` | `"an"` | absente | POSER |
+| 28 | P119 | `ui:zentrale_kopf` | `"an"` | absente | RETIRÉE (HF8, prod 21:18:06Z, M6 88z4 : l'en-tête sombre coupe l'écran Leistungsnachweise) |
 | 29 | P120 | `verlauf:antraege_wie_bildschirm` | `"an"` | absente | POSER |
 | 29 | P120 | `chat:nach_abschluss` | `"ein"` | "ein" | DÉJÀ |
 | 29 | P120 | `josan.antrag_arten` | `"ein"` | absente | POSER |
