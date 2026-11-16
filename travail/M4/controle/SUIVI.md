@@ -1904,3 +1904,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:12Z · CTRL · **festsatz CONFORME** (@eb5ae0c339) : garde !an en tête, lecteurs de lohnkosten.funktionen vérifiés (total = somme de toutes les lignes), 22/22, 6 rouges sans code, lohn 3477/3477, 0 nom.
 
 - 16:25Z · CTRL · **V3.g CONFORME** (prod 16:21:59Z) : avant 0c3bc821d52a = après V2.g ; après aaab743c486c (611) = cible V3, octet pour octet ; +37, 0/0 ; recalcul = après.
+
+- 16:38Z · CTRL · **V4.b CONFORME** : patch 33 = cible V4 − V3 ; prod + patch = 6ec8b969c1db (644) ; staging attendu 650 md5 4f0a3000a558 (staging-attendu-V4-CTRL.json).
