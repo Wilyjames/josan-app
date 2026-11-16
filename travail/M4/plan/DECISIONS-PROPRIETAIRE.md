@@ -1315,3 +1315,4 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 
 - 18:47Z DÉCIDÉ : « tout doit être rendu plus premium » → HF6 Postfach premium (DIAG, ce soir, clé AUS, capture) + T45.6 premium de toute l app au train 45 (Projektierung : inventaire + jetons, un écran par clé, capture au propriétaire avant prod).
 - 18:49Z Correction du propriétaire : pas de premium sur toute l app. Hotfix HF6 = tout l écran Postfach de la capture (barre d onglets, en-tête, groupes, lignes). T45.6 annulé.
+- 18:50Z Le propriétaire élargit HF6 : tout Team Dispo, menu par menu, en premium (menus et disposition des messages). Hotfix : une clé AUS par menu, CSS seule, capture avant prod.
