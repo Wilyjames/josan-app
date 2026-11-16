@@ -133,3 +133,17 @@ describe("⑤ les deux composants se peignent", () => {
     expect(schalter).toContain("KI-Hilfe einschalten");
   });
 });
+
+// 16.11.2026 (suite) : la longueur que le Vordruck laisse libre, ou vide.
+describe("la longueur de l'Arbeitsstelle sans nombre n'est pas une lecture manquée", () => {
+  it("feste Arbeitsstelle, « Länge der Arbeitsstelle (optional) » vide : freigestellt", () => {
+    const m = gelesen({ abschnitt1: { art: "fest", laengeM: "" } });
+    expect(m.abschnitte1[0]).toMatchObject({ art: "fest", laengeM: null });
+    expect(zeile(lesebericht(m), "abschnitte1.0.laengeM")).toMatchObject({ zustand: ZUSTAND.ENTFAELLT, grund: "optional_leer" });
+  });
+  it("wandernde Arbeitsstelle, libellé présent sans nombre : im Vordruck nicht ausgefüllt", () => {
+    const m = gelesen({ abschnitt1: { art: "wandernd", laengeM: "" } });
+    expect(m.abschnitte1[0]).toMatchObject({ art: "wandernd", laengeM: null });
+    expect(zeile(lesebericht(m), "abschnitte1.0.laengeM")).toMatchObject({ zustand: ZUSTAND.ENTFAELLT, grund: "im_vordruck_leer" });
+  });
+});

@@ -111,7 +111,7 @@ describe("③ personnel", () => {
     expect(k.urteil).toBe("abweichung");
     const z = mit(k, "person_ohne_qualifikation");
     expect(z).toHaveLength(1);
-    expect(kontrolleSatz(z[0])).toBe("Cem Probe: ohne gültige Qualifikation 425 WS HFE.");
+    expect(kontrolleSatz(z[0])).toBe("Cem Probe: für 425 WS HFE ist kein gültiger Nachweis hinterlegt. Nachweis eintragen oder Person ersetzen.");
   });
   it("registre non lu : personne n'est jugée, le vert porte un Vorbehalt", () => {
     const k = pruefe({}, { qualis: null });
@@ -235,7 +235,7 @@ describe("⑨ les phrases", () => {
       expect(typeof HINWEIS_TEXT[k], k).toBeTruthy();
     }
     expect(KONTROLLE_TEXT.schicht_vor_geltung).toBeUndefined();
-    expect(KONTROLLE_TEXT.person_ohne_qualifikation({ name: "Cem Probe", funktion: "425 WS HFE" })).toBe("Cem Probe: ohne gültige Qualifikation 425 WS HFE.");
+    expect(KONTROLLE_TEXT.person_ohne_qualifikation({ name: "Cem Probe", funktion: "425 WS HFE" })).toBe("Cem Probe: für 425 WS HFE ist kein gültiger Nachweis hinterlegt. Nachweis eintragen oder Person ersetzen.");
     expect(urteilWort("abweichung", 1)).toBe("1 Abweichung vom Sicherungsplan");
     expect(urteilWort("abweichung", 3)).toBe("3 Abweichungen vom Sicherungsplan");
   });
@@ -267,5 +267,30 @@ describe("⑩ les blocs à l'écran", () => {
     expect(html).toContain('data-anker="projektierung-planung-kontrolle-schicht"');
     expect(html).toContain('data-urteil="entspricht"');
     expect(renderToStaticMarkup(createElement(PlanungAusSipla, {}))).toBe("");
+  });
+});
+
+// 17.11.2026 : vu dans le navigateur — une Schicht passée, sans son personnel, sortait « Planung entspricht » en vert.
+describe("une Schicht passée ne s'affiche jamais en vert plein", () => {
+  const k = pruefe({ pers: VOLL.slice(0, 2), mat: [] }, { heute: "2026-11-17" });
+  it("le personnel et le matériel ne sont plus jugés, et c'est une réserve du verdict", () => {
+    expect(k.vergangen).toBe(true);
+    expect(mit(k, "schicht_vergangen")).toHaveLength(1);
+    expect(mit(k, "rolle_fehlt")).toEqual([]);
+    expect(k.vorbehalte).toContain("schicht_vergangen");
+  });
+  it("le mot du verdict le dit, et la puce n'est pas verte", () => {
+    expect(urteilWort("entspricht", 0, { vergangen: true })).toBe("Vergangene Schicht: Gültigkeit, Arbeitszeit und Ort entsprechen, Personal und Material nicht mehr geprüft");
+    expect(urteilWort("entspricht")).toBe("Planung entspricht dem Sicherungsplan");
+    const html = renderToStaticMarkup(createElement(KontrolleBlock, { kontrolle: k }));
+    expect(html).toContain("Vergangene Schicht");
+    expect(html).not.toContain("Planung entspricht dem Sicherungsplan");
+    expect(html).toMatch(/class="kf-chip grau"[^>]*data-anker="projektierung\.kontrolle\.urteil"/);
+    expect(html).toContain('data-vergangen="ja"');
+  });
+  it("une Schicht à venir, complète, garde son vert plein", () => {
+    const html = renderToStaticMarkup(createElement(KontrolleBlock, { kontrolle: pruefe() }));
+    expect(html).toContain("Planung entspricht dem Sicherungsplan");
+    expect(html).toMatch(/class="kf-chip gruen"[^>]*data-anker="projektierung\.kontrolle\.urteil"/);
   });
 });

@@ -30,7 +30,7 @@
 import { STUFE, arbeitszeiten, bindung, planOrt, schichtOrt } from "./wochenplanBindung.js";
 import { schichtSchluessel } from "./wochenplan.js";
 import { ROLLEN_CODES } from "./besetzung.js";
-import { bedarfVon as materialVon } from "./bedarf.js";
+import { materialGesamt } from "./bedarfGesamt.js";
 import { artikelFuerPosition } from "./bedarfLager.js";
 import { modellMitKorrekturen, planVon } from "./dossier.js";
 import { einheitFamilie } from "../material/materialName.js";
@@ -67,6 +67,8 @@ export const OFFEN_CODES = Object.freeze([
 export const VORBEHALT_CODES = Object.freeze([
   "qualis_nicht_gelesen", "material_nicht_eingetragen", "material_nicht_gelesen", "material_atws_pauschal", "material_soll_offen",
   "arbeitszeit_nicht_lesbar", "arbeitszeit_nicht_im_plan", "rolle_offen",
+  // Une Schicht passée : personnel et matériel ne sont plus jugés.
+  "schicht_vergangen",
 ]);
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
@@ -251,7 +253,8 @@ function vorbereiten({ dossier, plan, weeks, qualis, stammdaten, haus, heute, pa
   const rechnung = plan || planVon(dossier, { haus });
   const modell = modellMitKorrekturen(dossier.modell, dossier.korrekturen || {});
   const b = bindung({ dossier, plan: rechnung, weeks: weeks || [], heute, qualis, stammdaten, haus, parameter });
-  const material = materialVon(rechnung, { optionen: dossier.optionen || {}, modell });
+  // Le matériel ENTIER du dossier : plan calculé, Lf-Signalisierung, Feste Absperrung, cas spéciaux.
+  const material = materialGesamt(rechnung, { optionen: dossier.optionen || {}, modell, haus });
   const k = { betra: modell.kopf.betra || "", ort: planOrt(modell, rechnung), zeiten: arbeitszeiten(modell), material, modell, plan: rechnung };
   return { b, k };
 }

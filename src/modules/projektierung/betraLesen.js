@@ -16,6 +16,7 @@
 //  Le texte seul est jugé ici (fonction pure, au banc). pdf.js arrive en
 //  paramètre, comme dans siplaLesen.js.
 // ============================================================
+import { gestricheneMarkieren, glyphenUndStriche, teileBereinigen } from "./pdfStriche.js";
 import { zeilenBilden } from "./siplaLesen.js";
 import { betraLeer, isoDatum, uhrzeit } from "./betra.js";
 import { betraDbLesen, istDbBetra } from "./betraLesenDb.js";
@@ -58,7 +59,7 @@ const tagDanach = (iso) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86400000).t
  *   `betra` a la forme de betraLeer() ; `offen` = les champs restés vides ;
  *   `unklar` = les lignes qui parlent du sujet sans avoir été reconnues.
  */
-export function betraAusText(eingabe) {
+export function betraAusText(eingabe, { gestrichen = null } = {}) {
   const zeilen = betraZeilen(eingabe);
   const betra = betraLeer();
   const hinweise = [];
@@ -80,7 +81,7 @@ export function betraAusText(eingabe) {
 
   // La Betra de DB InfraGO se lit par rubriques (betraLesenDb.js) : ses lignes
   // ne passent pas par les formes libres ci-dessous.
-  const db = istDbBetra(zeilen) ? betraDbLesen(zeilen) : null;
+  const db = istDbBetra(zeilen) ? betraDbLesen(zeilen, { gestrichen }) : null;
   if (db) {
     Object.assign(betra, db.betra);
     erkannt += db.erkannt;
@@ -159,10 +160,12 @@ export function betraAusText(eingabe) {
 export async function betraPdfLesen(pdfjs, bytes) {
   const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), useWorkerFetch: false, isEvalSupported: false, disableFontFace: true, verbosity: 0 }).promise;
   const zeilen = [];
+  // Le texte barré (Berichtigung) : retiré caractère par caractère, d'après les traits dessinés (pdfStriche.js).
+  const gestrichen = { entfernt: 0, stellen: 0, unsicher: 0 };
   for (let nr = 1; nr <= doc.numPages; nr += 1) {
     const page = await doc.getPage(nr);
     const tc = await page.getTextContent();
-    const teile = [];
+    let teile = [];
     for (const it of tc.items || []) {
       const s = String(it.str || "");
       if (!s.trim()) continue;
@@ -170,12 +173,22 @@ export async function betraPdfLesen(pdfjs, bytes) {
       // Texte incliné (plans joints) : hors des lignes.
       if (Math.abs(b) > 0.01 * Math.abs(a || 1)) continue;
       const hoehe = Math.abs(d) || it.height || 9;
-      teile.push({ x0: e, x1: e + (it.width || 0), ym: f + hoehe * 0.33, text: s.replace(/\s+/g, " ").trim() });
+      teile.push({ x0: e, x1: e + (it.width || 0), y: f, ym: f + hoehe * 0.33, text: s.replace(/\s+/g, " ").trim() });
     }
+    try {
+      const { glyphen, striche, diagonalen } = glyphenUndStriche(await page.getOperatorList(), pdfjs.OPS);
+      const marke = striche.length || diagonalen.length ? gestricheneMarkieren(glyphen, striche, diagonalen) : { gestrichen: 0, einzelneDiagonalen: 0 };
+      gestrichen.unsicher += marke.einzelneDiagonalen;
+      if (marke.gestrichen) {
+        const r = teileBereinigen(teile, glyphen);
+        teile = r.teile;
+        gestrichen.entfernt += r.entfernt; gestrichen.unsicher += r.unsicher; gestrichen.stellen += r.stellen;
+      }
+    } catch { gestrichen.unsicher += 1; }
     // « a  |  b » (deux colonnes) se lit comme une seule ligne de texte.
     for (const z of zeilenBilden(teile)) zeilen.push(z.text.replace(/\s+\|\s+/g, " "));
   }
-  const r = betraAusText(zeilen);
+  const r = betraAusText(zeilen, { gestrichen });
   // Un PDF sans texte (scan) : rien à lire, tout se saisit à la main.
   if (!zeilen.length) return { ...r, hinweise: [{ code: "betra_pdf_ohne_text" }], seiten: doc.numPages };
   return { ...r, seiten: doc.numPages };

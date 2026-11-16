@@ -154,7 +154,7 @@ export function modellMitKorrekturen(modell, korrekturen = {}) {
       if (k[feld] == null || k[feld].wert == null) continue;
       neu[feld] = k[feld].wert;
       if (feld === "vArbeitKmh") behoben.add(`geschwindigkeit_2_9_fehlt|${g.art}${g.nr}`);
-      if (feld === "kmVon" || feld === "kmBis") behoben.add(`km_fehlt|${g.art}${g.nr}`);
+      if (feld === "kmVon" || feld === "kmBis") { behoben.add(`km_fehlt|${g.art}${g.nr}`); behoben.add(`km_aus_abschnitt_1|${g.art}${g.nr}`); }
       if (feld === "massnahme") { behoben.add(`keine_massnahme_angekreuzt|${g.art}${g.nr}`); behoben.add(`mehrere_massnahmen_angekreuzt|${g.art}${g.nr}`); }
     }
     return neu;

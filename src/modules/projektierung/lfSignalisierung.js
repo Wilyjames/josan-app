@@ -433,7 +433,8 @@ export function lfPlanen(stellen, optionen = {}) {
         if (z && z.richtung && z.richtung !== richtung) continue;
         if (km == null || e.lf12) { melden("lf_zusatzsignal_ausserhalb", ort); continue; }
         const zwei = { ...kopf, km: rund3(km), lichter: false, richtungspfeil: false, bue: false };
-        if (zwischen(km, lf1Km, lf2Km)) signale.push({ ...zwei, signal: "lf1", kennziffer: L.kz, zweck: "wiederholung", rang: 1 });
+        // Un Lf 1 répété « unmittelbar vor dem Lf 2 » se tient au km du Lf 2 (à un mètre) : c'est ainsi que la Betra l'écrit (« Lf 1w »).
+        if (zwischen(km, lf1Km, lf2Km) || Math.abs(km - lf2Km) <= 0.0015) signale.push({ ...zwei, signal: "lf1", kennziffer: L.kz, zweck: "wiederholung", rang: 1 });
         else if (zwischen(km, lf2Km, endeKm)) {
           signale.push({ ...zwei, signal: "lf1", kennziffer: L.kz, zweck: "innen", rang: 1 });
           signale.push({ ...zwei, signal: "lf2", kennziffer: null, zweck: "innen", rang: 2 });

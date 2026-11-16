@@ -123,6 +123,19 @@ function abschnitt1Lesen(zeilen) {
   return a;
 }
 
+/**
+ * Tous les km d'un texte, dans l'ordre. « von km 56,345 bis 57,025 » porte
+ * DEUX km : le second s'écrit parfois sans « km » (jamais suivi d'une unité).
+ */
+export function kmWerte(text) {
+  const aus = [];
+  for (const m of String(text || "").matchAll(/\bkm:?\s*(\d+[.,]\d+)(?:\s*(?:bis|–|-)\s*(\d+[.,]\d+)(?!\s*(?:km\/h|m\b|s\b|Uhr|%)|[.,:]?\d))?/gi)) {
+    aus.push(zahl(m[1]));
+    if (m[2] != null) aus.push(zahl(m[2]));
+  }
+  return aus;
+}
+
 function gleisLesen(art, nr, zeilen, hinweise) {
   const kopfRe = art === "agl" ? /^Arbeitsgleis \(Freie Strecke[^:]*:\s*/ : /^Nachbargleis \(Freie Strecke[^:]*:\s*/;
   const g = {
@@ -140,7 +153,7 @@ function gleisLesen(art, nr, zeilen, hinweise) {
   // (gare puis ligne) — la zone va alors du premier au dernier, s'ils en
   // sont bien les extrêmes, et le planificateur est prévenu.
   g.kmText = lage.map((z) => z.text).join(" ") || null;
-  const kms = [...(g.kmText || "").matchAll(/\bkm:?\s*(\d+[.,]\d+)/gi)].map((m) => zahl(m[1]));
+  const kms = kmWerte(g.kmText);
   if (kms.length >= 2) {
     const klein = Math.min(...kms);
     const gross = Math.max(...kms);
@@ -263,7 +276,7 @@ export function siplaModell(seiten, wahl = {}) {
     const erste = s.zeilen.slice(0, 2).map((z) => z.text).join(" ");
     if (/Anlage zu /.test(erste)) {
       const m = erste.match(/Anlage zu (Abschnitt \d)/);
-      anlagen.push({ seite: s.nr, zu: m ? m[1] : "Sicherungsplan", bilder: (s.bilder || []).length, pfade: s.pfade || 0, drehung: s.drehung || 0 });
+      anlagen.push({ seite: s.nr, zu: m ? m[1] : "Sicherungsplan", bilder: (s.bilder || []).length, pfade: s.pfade || 0, drehung: s.drehung || 0, ...(s.inhaltDrehung ? { inhaltDrehung: s.inhaltDrehung } : {}), ...(s.inhaltKasten ? { inhaltKasten: s.inhaltKasten } : {}) });
       continue;
     }
     if (anlagen.length) continue;
@@ -317,6 +330,9 @@ export function siplaModell(seiten, wahl = {}) {
   const von = (art) => stuecke.filter((s) => s.art === art).flatMap((s) => s.zeilen);
   const t28 = tabelleLesen(von("t28"), { vzul: /^v\s*zul/i });
   const t29 = tabelleLesen(von("t29"), { fahrten: /^Fahrten$/, v: /^Geschwindigkeit \[km\/h\]/ });
+  // Les km de l'Arbeitsstelle, s'ils sont les mêmes dans tous les Abschnitte 1 qui en portent.
+  const a1Alle = (abschnitte1 || []).filter((a) => a && a.kmVon != null && a.kmBis != null);
+  const a1Km = a1Alle.length && a1Alle.every((a) => a.kmVon === a1Alle[0].kmVon && a.kmBis === a1Alle[0].kmBis) ? a1Alle[0] : null;
   for (const g of gleise) {
     const k = `${g.art}${g.nr}`;
     g.vZulKmh = zahl(t28[k] && t28[k].vzul);
@@ -324,6 +340,16 @@ export function siplaModell(seiten, wahl = {}) {
     const f = t29[k] && t29[k].fahrten;
     g.fahrten = f == null ? null : /^Ja/.test(f) ? true : /^Nein/.test(f) ? false : null;
     if (g.massnahme === 5 && g.vArbeitKmh == null) hinweise.push({ code: "geschwindigkeit_2_9_fehlt", gleis: k });
+    // Un ARBEITSGLEIS circulé dont le bloc décrit la « Lage der Arbeitsstelle »
+    // par une aiguille ou des signaux (« Weiche 702 »), sans km : l'Arbeitsstelle
+    // EST dans cette voie. Ses km (Abschnitt 1, s'il n'y en a qu'UN jeu) sont
+    // PROPOSÉS, marqués douteux et à quittancer. Un Nachbargleis n'en reçoit
+    // pas : son « betroffener Bereich » peut dépasser l'Arbeitsstelle (« gesamter
+    // Bahnhof ») ; une voie fermée non plus : sa fermeture va d'un signal à l'autre.
+    if (g.art === "agl" && g.kmVon == null && g.kmBis == null && g.fahrten !== false && a1Km) {
+      g.kmVon = a1Km.kmVon; g.kmBis = a1Km.kmBis; g.kmAus = "abschnitt_1";
+      hinweise.push({ code: "km_aus_abschnitt_1", gleis: k, kmVon: a1Km.kmVon, kmBis: a1Km.kmBis });
+    }
     if (g.massnahme === 5 && g.kmVon == null) hinweise.push({ code: "km_fehlt", gleis: k });
   }
 
@@ -509,9 +535,9 @@ function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis }) {
     const angekreuzt = s.zeilen.find((z) => new RegExp(`^${g.massnahme} \\[X\\]`).test(z.text) || (g.massnahme === 8 && /^\[X\] Absperrposten|\[X\] Sicherungsposten/.test(z.text)));
     setze(`${p}.massnahme`, g.massnahme, angekreuzt ? angekreuzt.seite : s.zeilen[0].seite, massnahmeUnklar || g.angekreuzt.length > 1);
     const lageSeite = seiteVon(s.zeilen, /^(Lage der Arbeitsstelle|Betroffener Bereich des Nachbargleises)/);
-    const mehrere = [...(g.kmText || "").matchAll(/\bkm:?\s*(\d+[.,]\d+)/gi)].length > 2;
-    setze(`${p}.kmVon`, g.kmVon, lageSeite, mehrere);
-    setze(`${p}.kmBis`, g.kmBis, lageSeite, mehrere);
+    const mehrere = kmWerte(g.kmText).length > 2;
+    setze(`${p}.kmVon`, g.kmVon, lageSeite, mehrere || g.kmAus === "abschnitt_1");
+    setze(`${p}.kmBis`, g.kmBis, lageSeite, mehrere || g.kmAus === "abschnitt_1");
     setze(`${p}.name`, g.name, s.zeilen[0].seite);
     const roh28 = t28[k] && t28[k].vzul;
     const roh29 = t29[k] || {};

@@ -356,3 +356,71 @@ describe("⑦ mitLesung : la lecture rendue évidente", () => {
     expect(zeitraeumeLesen("01.01.2026 / 08:00 Uhr - 01.01.2026 / 16:00 Uhr; 02.01.2026 / 08:00 Uhr - 02.01.2026 / 16:00 Uhr").zeiten).toHaveLength(2);
   });
 });
+
+// ============================================================
+//  16.11.2026 (suite) · les km que le plan écrit autrement, ou n'écrit pas
+// ============================================================
+import { kmWerte } from "../siplaModell.js";
+import { lesebericht, ZUSTAND, ENTFAELLT_WORT } from "../lesebericht.js";
+import { HINWEIS_TEXT } from "../hinweisText.js";
+import { dossierAnlegen, korrigieren, modellMitKorrekturen } from "../dossier.js";
+
+describe("⑧ les km écrits autrement, proposés, ou absents du plan", () => {
+  const zeileVon = (b, pfad) => b.abschnitte.flatMap((a) => a.zeilen).find((x) => x.pfad === pfad);
+
+  it("kmWerte : « von km 56,345 bis 57,025 » porte deux km ; une vitesse ou une longueur n'en est pas un", () => {
+    expect(kmWerte("von km 56,345 bis 57,025 Gleis 213 von Asig N5 bis Ls 57")).toEqual([56.345, 57.025]);
+    expect(kmWerte("von km 12,400 bis km 13,000")).toEqual([12.4, 13]);
+    expect(kmWerte("Km: 12,400 - 12,650 und km 13,000")).toEqual([12.4, 12.65, 13]);
+    expect(kmWerte("km 12,400 bis 80,5 km/h")).toEqual([12.4]);
+    expect(kmWerte("km 12,400 - 15,5 m neben dem Gleis")).toEqual([12.4]);
+    expect(kmWerte("gesamter Bahnhof")).toEqual([]);
+    expect(kmWerte(null)).toEqual([]);
+  });
+  it("le second km sans « km » se lit dans le bloc d'une voie", () => {
+    const m = siplaModell(schulfall({ ngl1: { km: "von km 12,345 bis 12,925 Gleis 3 von Asig N3 bis Ls 3" } }));
+    expect(m.gleise[1]).toMatchObject({ kmVon: 12.345, kmBis: 12.925 });
+    expect(codes(m)).not.toContain("km_fehlt:ngl1");
+  });
+  it("un Arbeitsgleis CIRCULÉ décrit par une aiguille : les km de l'Arbeitsstelle sont proposés, douteux, à quittancer", () => {
+    const plan = schulfall({ agl: { km: "Weiche 702", massnahme: 2 } });
+    const m = siplaModell(plan, { mitLesung: true });
+    // Dans le cas d'école la voie de travail est fermée (Fahrten : Nein) : rien n'est proposé.
+    expect(m.gleise[0].fahrten).toBe(false);
+    expect(m.gleise[0]).toMatchObject({ kmVon: null, kmBis: null });
+    expect(m.gleise[0].kmAus).toBeUndefined();
+    const b = lesebericht(m, null, {});
+    expect(zeileVon(b, "gleise.agl1.kmVon")).toMatchObject({ zustand: ZUSTAND.ENTFAELLT, grund: "gesperrt_ohne_km" });
+    expect(zeileVon(b, "gleise.agl1.kmBis")).toMatchObject({ zustand: ZUSTAND.ENTFAELLT, grund: "gesperrt_ohne_km" });
+  });
+  it("le même Arbeitsgleis, circulé (Fahrten : Ja) : km proposés depuis l'Abschnitt 1, et dits", () => {
+    const tabellen = { v: { agl1: 20, ngl1: 110, ngl2: 0 }, fahrten: { agl1: "Ja, aus beiden", ngl1: "Ja, aus beiden", ngl2: "Nein" } };
+    const m = siplaModell(schulfall({ agl: { km: "Weiche 702", massnahme: 2 }, tabellen }), { mitLesung: true });
+    expect(m.gleise[0]).toMatchObject({ fahrten: true, kmVon: 12.4, kmBis: 13, kmAus: "abschnitt_1" });
+    expect(m.hinweise).toContainEqual({ code: "km_aus_abschnitt_1", gleis: "agl1", kmVon: 12.4, kmBis: 13 });
+    const b = lesebericht(m, null, {});
+    expect(zeileVon(b, "gleise.agl1.kmVon")).toMatchObject({ zustand: ZUSTAND.UNSICHER });
+    expect(zeileVon(b, "gleise.agl1.kmBis")).toMatchObject({ zustand: ZUSTAND.UNSICHER });
+    // Les km écrits dans le bloc de la voie ne sont jamais remplacés.
+    expect(siplaModell(schulfall({ tabellen })).gleise[0].kmAus).toBeUndefined();
+  });
+  it("un Nachbargleis sans km garde son alerte : son « betroffener Bereich » peut dépasser l'Arbeitsstelle", () => {
+    const m = siplaModell(schulfall({ ngl1: { km: "Auf Höhe von Weiche 211" } }), { mitLesung: true });
+    expect(m.gleise[1]).toMatchObject({ kmVon: null, kmBis: null });
+    expect(codes(m)).toContain("km_fehlt:ngl1");
+    expect(codes(m)).not.toContain("km_aus_abschnitt_1:ngl1");
+    expect(zeileVon(lesebericht(m, null, {}), "gleise.ngl1.kmVon")).toMatchObject({ zustand: ZUSTAND.ENTFAELLT, grund: "ohne_km_im_plan" });
+  });
+  it("les raisons neuves ont leurs mots, et l'alerte sa phrase chiffrée", () => {
+    for (const k of ["optional_leer", "gesperrt_ohne_km", "ohne_km_im_plan"]) expect(ENTFAELLT_WORT[k]).toMatch(/^im (Vordruck|Plan)/);
+    expect(HINWEIS_TEXT.km_aus_abschnitt_1({ kmVon: 69.95, kmBis: 70.2 })).toBe("Der Plan beschreibt die Lage dieses Gleises ohne Kilometer (durch Signale oder Weichen). Vorgeschlagen sind die Kilometer der Arbeitsstelle aus Abschnitt 1 (km 69,950 bis km 70,200), bitte prüfen und bei Bedarf korrigieren.");
+    expect(HINWEIS_TEXT.km_aus_abschnitt_1({})).not.toMatch(/undefined|NaN/);
+  });
+  it("corriger les km d'une voie retire la proposition à quittancer", () => {
+    const modell = { kopf: { nummer: "XX9-26-00001" }, abschnitte1: [], gleise: [{ art: "agl", nr: 1, kmVon: 69.95, kmBis: 70.2, kmAus: "abschnitt_1" }], hinweise: [{ code: "km_aus_abschnitt_1", gleis: "agl1", kmVon: 69.95, kmBis: 70.2 }] };
+    const d = dossierAnlegen({ id: "d", modell, datei: { name: "x.pdf" }, akteur: { id: "u1", name: "Planer Banc" }, zeit: "2026-11-16T10:00:00.000Z" }).dossier;
+    expect(modellMitKorrekturen(d.modell, d.korrekturen).hinweise).toHaveLength(1);
+    const k = korrigieren(d, { gleis: "agl1", feld: "kmVon", wert: 69.9, akteur: { id: "u1", name: "Planer Banc" }, zeit: "2026-11-16T10:01:00.000Z" }).dossier;
+    expect(modellMitKorrekturen(k.modell, k.korrekturen).hinweise).toEqual([]);
+  });
+});

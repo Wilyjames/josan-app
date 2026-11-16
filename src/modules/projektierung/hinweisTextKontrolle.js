@@ -43,7 +43,7 @@ const SAETZE = {
   rolle_offen: "{rolle}: {ist} gesetzt, die geforderte Anzahl ist im Dossier noch offen (Qualifikation {qualifikation}).",
   person_qualifiziert: "{name} ({funktion}): gültiger Nachweis[ „{schein}“][ bis {ablauf}].",
   person_nachweis_abgelaufen: "{name}: der Nachweis für {funktion}[ „{schein}“] ist am Tag der Schicht abgelaufen[ (gültig bis {ablauf})].",
-  person_ohne_qualifikation: "{name}: ohne gültige Qualifikation {funktion}.",
+  person_ohne_qualifikation: "{name}: für {funktion} ist kein gültiger Nachweis hinterlegt. Nachweis eintragen oder Person ersetzen.",
   person_gesetzt: "{name} ({funktion}) ist gesetzt.",
   schicht_vergangen: "Die Schicht liegt in der Vergangenheit, Personal und Material werden nicht mehr geprüft.",
   kein_personal_aus_plan: "Aus der Projektierung ergibt sich kein Sicherungspersonal.",
@@ -162,7 +162,13 @@ export function kontrolleSatz(zeile) {
 }
 
 /** Le titre du verdict. */
-export function urteilWort(urteil, abweichungen = 0) {
+/**
+ * Le verdict en mots. Une Schicht PASSÉE n'a plus son personnel ni son
+ * matériel contrôlés : son vert ne vaut que pour ce qui a été jugé, et se dit
+ * ainsi (`vergangen`) — jamais « Planung entspricht » tout court.
+ */
+export function urteilWort(urteil, abweichungen = 0, { vergangen = false } = {}) {
+  if (urteil === "entspricht" && vergangen) return "Vergangene Schicht: Gültigkeit, Arbeitszeit und Ort entsprechen, Personal und Material nicht mehr geprüft";
   if (urteil === "entspricht") return "Planung entspricht dem Sicherungsplan";
   if (urteil === "abweichung") return abweichungen === 1 ? "1 Abweichung vom Sicherungsplan" : `${abweichungen} Abweichungen vom Sicherungsplan`;
   return "Kontrolle offen";

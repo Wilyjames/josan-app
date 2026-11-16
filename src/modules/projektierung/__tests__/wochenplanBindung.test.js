@@ -63,7 +63,8 @@ describe("① le dossier retrouve ses Schichten et leurs écarts", () => {
   ];
 
   it("cas nominal : dossier contrôlé, Schicht dans la validité, personnel complet → rien à dire", () => {
-    const b = bindung({ dossier: geprueft(neu()), weeks, heute: "2026-03-08", qualis: [] });
+    const register = [["anna-beispiel", "150"], ["emil-probe", "400"], ["bert-muster", "425"], ["cem-probe", "425"]].map(([maId, code]) => ({ id: `q-${maId}`, maId, name: `Nachweis ${code}`, ablauf: "2027-12-31", fuerFunktionen: [code] }));
+    const b = bindung({ dossier: geprueft(neu()), weeks, heute: "2026-03-08", qualis: register });
     expect(b.schichten.map((s) => s.datum)).toEqual(["2026-03-09", "2026-03-10", "2026-03-13", "2026-03-19", "2026-03-20", "2026-03-21", "2026-03-22"]);
     const di = am(b, "2026-03-10");
     expect(di.lage).toBe("innerhalb");

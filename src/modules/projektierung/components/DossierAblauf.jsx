@@ -30,6 +30,7 @@
 //  rend le dossier modifié au parent par `onDossier(neu)`. Son seul état est
 //  celui des champs en cours de frappe.
 // ============================================================
+import { lageplanAnlage } from "../blattLageplan.js";
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
@@ -300,7 +301,7 @@ export default function DossierAblauf(props) {
   return <Ablauf {...props} />;
 }
 
-function Ablauf({ dossier, akteur, haus, onDossier, toast, firma }) {
+function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null }) {
   const [eingaben, setEingaben] = useState({});
   const [bemerkungen, setBemerkungen] = useState({});
   const [grund, setGrund] = useState("");
@@ -363,7 +364,10 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma }) {
     setLaeuft(true);
     try {
       const pdfLib = await import("pdf-lib");
-      const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte });
+      // Le plan de voies du Sicherungsplan sur la feuille, tant que son PDF est ouvert dans cette session.
+      const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
+      const lageplan = { planBytes, anlage: lageplanAnlage(dossier.modell, (dossier.zeichnungen || {})[0]) };
+      const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
       const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
       window.open(url, "_blank", "noopener");
       setTimeout(() => URL.revokeObjectURL(url), 60000);

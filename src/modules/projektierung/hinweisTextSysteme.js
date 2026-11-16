@@ -6,10 +6,18 @@
 //  s'affichent à côté d'elle (hinweisBezug).
 // ============================================================
 
+/** Ce que dit la règle officielle sur le nombre de Warngeber (lu le 17.11.2026) :
+ *  le Warnsignal doit être perçu dans TOUT le Signalempfangsbereich, au moins 3 dB(A) au-dessus du Störschall
+ *  à l'oreille ; l'écart des Warngeber vient de l'acoustique (env. 30 m ou moins), ils se posent au bord du
+ *  champ de travail et suivent l'avancement. Rien n'y lie leur nombre à l'Annäherungsstrecke : elle fixe
+ *  l'Einschaltstelle, pas la chaîne. Sources : BahnPraxis B 1/2016 (Modul 132.0118, Anhang 07, qui remplace
+ *  la Richtlinie 479), BahnPraxis B 2/2010, BahnPraxis B 4/2024. L'Anhang 07 lui-même n'est pas public. */
+export const WARNGEBER_REGEL = "Regel der DB (Modul 132.0118, Anhang 07): das Warnsignal muss im ganzen Bereich, in dem gearbeitet wird, mit mindestens 3 dB(A) über dem Störschall wahrnehmbar sein; die Zahl der Warngeber folgt aus diesem Bereich und dem Abstand, nicht aus der Annäherungsstrecke.";
+
 export const SYSTEM_TEXT = Object.freeze({
   // Règle du propriétaire (16.11.2026) : les deux autres comptages, pour comparer (logic.js).
   warngeber_andere_zaehlungen: (h) => `Warngeber nach Annäherungsstrecke gezählt: ${h && h.gesamt != null ? h.gesamt : "–"}. Zum Vergleich: Rechenregel des Hauses (Länge der Arbeitsstelle ÷ Abstand) ${h && h.hausregel != null ? h.hausregel : "– (Länge fehlt)"}, Aufstellregel ${h && h.aufstellregel != null ? h.aufstellregel : "– (Länge fehlt)"}.`,
-  warngeber_wie_blaetter: (h) => `Warngeber auf dem Blatt: ${h && h.gesamt != null ? h.gesamt : "–"}${h && h.grund === "punktuelle_warnung" ? " (punktuelle Warnung: einer je Richtung, wie auf den unterschriebenen Blättern des Hauses)" : h && h.grund === "auf_maschinen" ? " (Warngeber auf den Maschinen: Länge des Warnbereichs ÷ Abstand)" : " (Länge des Warnbereichs ÷ Abstand)"}. Nach der Regel Annäherungsstrecke ÷ Abstand wären es ${h && h.nachAnnaeherung != null ? h.nachAnnaeherung : "–"}; sie lässt sich in den Rechenregeln des Hauses einschalten oder je Blatt von Hand eintragen.`,
+  warngeber_wie_blaetter: (h) => `Warngeber auf dem Blatt: ${h && h.gesamt != null ? h.gesamt : "–"}${h && h.grund === "punktuelle_warnung" ? ` (punktuelle Warnung: einer je Richtung, wie auf den unterschriebenen Blättern des Hauses; sie decken${h.abstandM > 0 ? ` 2 × ${h.abstandM} m =` : ""}${h.abstandM > 0 ? ` ${2 * h.abstandM} m` : " den Bereich"} um den Arbeitsort und wandern mit ihm)` : h && h.grund === "auf_maschinen" ? " (Warngeber auf den Maschinen: Länge des Warnbereichs ÷ Abstand)" : " (Länge des Warnbereichs ÷ Abstand)"}. ${WARNGEBER_REGEL} Nach der Zählung Annäherungsstrecke ÷ Abstand (Vorgabe des Hauses, keine Regel der DB) wären es ${h && h.nachAnnaeherung != null ? h.nachAnnaeherung : "–"}; sie lässt sich in den Rechenregeln des Hauses einschalten oder je Blatt von Hand eintragen.`,
   system_profil_unbekannt: "Das gewählte Warnsystem ist nicht bekannt.",
   system_kein_warnsystem_blatt: "Dieses Blatt ist kein Blatt für ein Warnsystem, es gibt keine Stückliste.",
   system_abstand_fehlt: "Der Abstand der Warngeber fehlt, die Stückliste wird nicht berechnet.",

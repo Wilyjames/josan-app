@@ -59,6 +59,8 @@ export const BETRA_TEXT = Object.freeze({
   betra_geltung_mehrdeutig: "Das Dokument nennt mehrere Geltungsdauern, sie ist von Hand einzutragen.",
   betra_zeilen_nicht_erkannt: (h) => `${h.anzahl ?? "Einige"} Zeilen zu Sperrungen oder Geschwindigkeiten wurden nicht sicher erkannt, bitte von Hand prüfen.`,
   betra_ist_sicherungsplan: "Das Dokument ist ein Sicherungsplan und keine Betra. Bitte die Betra (Betriebs- und Bauanweisung) wählen.",
+  betra_berichtigung_gelesen: (h) => `Das Dokument ist die Berichtigung ${h.nr ?? ""} der Betra: der durchgestrichene Text${h.stellen ? ` (${h.stellen} Stellen)` : ""} wurde nicht übernommen, gelesen sind die berichtigten Angaben. Bitte Geltung, Arbeitszeit und Sperrzeiten mit dem Dokument vergleichen.`.replace("  ", " "),
+  betra_streichung_unsicher: "Im Dokument ist Text durchgestrichen oder durchkreuzt, der sich nicht sicher vom gültigen Text trennen ließ. Übernommen wurde nur die Nummer, die Angaben sind von Hand einzutragen.",
   betra_berichtigung: (h) => `Das Dokument ist die Berichtigung ${h.nr ?? ""} einer Betra: gestrichene und neue Angaben stehen im Text nebeneinander und lassen sich nicht unterscheiden. Es wurde nur die Nummer übernommen, die Zeiten sind von Hand einzutragen.`.replace("  ", " "),
   betra_zeitangabe_unsicher: (h) => `Abschnitt ${h.rubrik || "—"} der Betra: eine Zeitangabe ist nicht eindeutig lesbar, sie wurde nicht übernommen${h.text ? ` („${h.text}“)` : ""}.`,
   betra_wochentag_passt_nicht: (h) => `Abschnitt ${h.rubrik || "—"} der Betra: Datum und Wochentag passen nicht zusammen, die Zeile wurde nicht übernommen${h.text ? ` („${h.text}“)` : ""}.`,

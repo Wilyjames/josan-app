@@ -8,6 +8,7 @@
 //  le charge à la demande, il n'alourdit pas le reste de l'app.
 // ============================================================
 import { SEITE, blattPlan } from "./blattPlan.js";
+import { lageplanEinbetten } from "./blattLageplan.js";
 
 const FARBEN = {
   schwarz: [0, 0, 0], rot: [0.8, 0, 0], blau: [0.05, 0.3, 0.7], grau: [0.86, 0.86, 0.86],
@@ -36,8 +37,10 @@ export async function blattPdf(pdfLib, blaetter, optionen = {}) {
   const ueberlaeufe = [];
   doc.setTitle(`Projektierung ${blaetter[0] ? blaetter[0].sicherungsplanNr || "" : ""}`.trim());
 
+  // Le plan de voies du Sicherungsplan, s'il est là : incrusté une fois, repris dans la zone de dessin de chaque feuille.
+  const lp = await lageplanEinbetten(pdfLib, doc, optionen.lageplan);
   blaetter.forEach((blatt, i) => {
-    const plan = blattPlan(blatt, messen, { ...optionen, nr: i + 1, von: blaetter.length });
+    const plan = blattPlan(blatt, messen, { ...optionen, nr: i + 1, von: blaetter.length, lageplan: lp ? { breite: lp.breite, hoehe: lp.hoehe, seite: lp.nr } : null });
     for (const u of plan.ueberlaeufe) ueberlaeufe.push({ blatt: i + 1, ...u });
     const page = doc.addPage([SEITE.breite, SEITE.hoehe]);
     const y = (oben) => SEITE.hoehe - oben;
@@ -52,6 +55,13 @@ export async function blattPdf(pdfLib, blaetter, optionen = {}) {
           start: { x: e.x1, y: y(e.y1) }, end: { x: e.x2, y: y(e.y2) }, thickness: e.breite ?? 0.8,
           color: farbe(e.farbe), dashArray: e.gestrichelt ? [4, 3] : undefined,
         });
+      } else if (e.t === "hintergrund" && lp) {
+        // La page d'origine, tournée pour se lire droit (même pose que dossierPdfTeile.js elementeZeichnen).
+        const d = lp.drehung;
+        const k = e.w / (d === 90 || d === 270 ? lp.seite.height : lp.seite.width);
+        const X = e.x; const Y = y(e.y + e.h);
+        const lage = { 0: [X, Y, 0], 90: [X, Y + lp.seite.width * k, -90], 180: [X + lp.seite.width * k, Y + lp.seite.height * k, 180], 270: [X + lp.seite.height * k, Y, 90] }[d];
+        page.drawPage(lp.seite, { x: lage[0], y: lage[1], xScale: k, yScale: k, rotate: pdfLib.degrees(lage[2]) });
       } else if (e.t === "kreis") {
         page.drawCircle({ x: e.x, y: y(e.y), size: e.r, color: e.fill ? farbe(e.fill) : undefined, borderColor: farbe("schwarz"), borderWidth: 0.5 });
       } else if (e.t === "text") {

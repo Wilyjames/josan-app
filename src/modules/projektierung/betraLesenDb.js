@@ -26,7 +26,7 @@ const Z = "(\\d{1,2}[:.]\\d\\d)\\s*Uhr";
 const NACHT = "(\\d{1,2})\\.(?:(\\d{1,2})\\.)?\\s*\\/\\s*(\\d{1,2})\\.(\\d{1,2})\\.(\\d{2,4})";
 const BIS = "\\s*(?:bis|–|-)\\s*(?:zum\\s*)?";
 
-const RE_SPANNE = new RegExp(`(?:vom|von|ab)\\s+${D}${WT}[,\\s]*(?:um\\s*)?${Z}${BIS}${D}${WT}[,\\s]*(?:um\\s*)?${Z}`, "i");
+const RE_SPANNE = new RegExp(`(?:vom|von|ab|seit)\\s+${D}${WT}[,\\s]*(?:um\\s*)?${Z}${BIS}${D}${WT}[,\\s]*(?:um\\s*)?${Z}`, "i");
 const RE_NAECHTE = new RegExp(`in den N[äa]chten\\s+(?:vom\\s+)?${NACHT}${WT}${BIS}${NACHT}${WT}`, "i");
 const RE_NACHT = new RegExp(`in der Nacht\\s+(?:vom\\s+)?${NACHT}${WT}`, "i");
 const RE_UHR = new RegExp(`(?:jeweils\\s+)?von\\s+${Z}${BIS}${Z}`, "i");
@@ -79,7 +79,7 @@ export function istDbBetra(zeilen) {
  * @returns {{betra:object, unklar:string[], hinweise:Array<{code:string}>, erkannt:number}}
  *   `betra` : seulement ce qui a été lu (pas de nummer : betraLesen.js le lit pour tous les formats).
  */
-export function betraDbLesen(roh) {
+export function betraDbLesen(roh, { gestrichen = null } = {}) {
   const zeilen = roh.filter((z) => !RE_FUSS.test(z) && !RE_STRICH.test(z));
   const betra = { sperrungen: [], langsamfahrstellen: [] };
   const hinweise = []; const unklar = [];
@@ -92,7 +92,11 @@ export function betraDbLesen(roh) {
   if (ber) { betra.berichtigung = Number(ber[1]); melde("betra_berichtigung", { nr: Number(ber[1]) }); }
   const kraft = (wort) => {
     const re = new RegExp(`^${wort}\\s+Kraft ab\\s*:?\\s*${D}[,\\s]*(?:um\\s*)?(?:${Z})?`, "i");
-    const funde = zeilen.map((z) => re.exec(z)).filter(Boolean).map((m) => ({ datum: iso(m[1], m[2], m[3]), zeit: uhrzeit(m[4]) })).filter((f) => f.datum);
+    // Berichtigung : l'ancienne valeur, barrée, a été retirée de la ligne ; la nouvelle est écrite seule, à la ligne suivante.
+    const leer = new RegExp(`^${wort}\\s+Kraft ab\\s*:?\\s*$`, "i");
+    const allein = new RegExp(`^${D}[,\\s]*(?:um\\s*)?(?:${Z})?\\s*(?:Uhr)?\\s*$`, "i");
+    const funde = zeilen.map((z, i) => re.exec(z) || (leer.test(z) && zeilen[i + 1] ? allein.exec(zeilen[i + 1]) : null)).filter(Boolean)
+      .map((m) => ({ datum: iso(m[1], m[2], m[3]), zeit: uhrzeit(m[4]) })).filter((f) => f.datum);
     const verschieden = [...new Set(funde.map((f) => JSON.stringify(f)))];
     if (verschieden.length > 1) melde("betra_geltung_mehrdeutig");
     return verschieden.length === 1 ? funde[0] : null;
@@ -326,10 +330,21 @@ export function betraDbLesen(roh) {
   // Le texte barré et le texte nouveau sortent du PDF sans distinction : une
   // période barrée se lirait comme valable. Rien n'est donc repris, sauf le
   // numéro ; toutes les lignes de temps sont rendues pour la saisie à la main.
-  if (betra.berichtigung) {
+  // Le PDF a livré ses traits : le texte barré est retiré caractère par
+  // caractère (pdfStriche.js) et il en a été trouvé. La Berichtigung se lit
+  // alors comme la Betra qu'elle réécrit, avec ses valeurs corrigées.
+  const bereinigt = gestrichen && gestrichen.entfernt > 0 && !gestrichen.unsicher;
+  if (betra.berichtigung && bereinigt) {
+    const i = hinweise.findIndex((h) => h.code === "betra_berichtigung");
+    if (i >= 0) hinweise.splice(i, 1);
+    melde("betra_berichtigung_gelesen", { nr: betra.berichtigung, entfernt: gestrichen.entfernt, stellen: gestrichen.stellen ?? null });
+  } else if (betra.berichtigung) {
     const zeigen = teile.filter((t) => /^2\.[12](?:\.\d+)?$/.test(t.nr) || /^3\.1(?:\.1)?$/.test(t.nr))
       .flatMap((t) => [`${t.nr} ${t.titel}`, ...t.zeilen.filter((z) => RE_ZEITWERT.test(z) || /km\/h|Arbeitszeit|durchgehend|pausen/i.test(z))].filter((z, i, alle) => i > 0 || alle.length > 1));
-    return { betra: { sperrungen: [], langsamfahrstellen: [], berichtigung: betra.berichtigung }, unklar: [...new Set(zeigen)], hinweise: [{ code: "betra_berichtigung", nr: betra.berichtigung }], erkannt: 0 };
+    return {
+      betra: { sperrungen: [], langsamfahrstellen: [], berichtigung: betra.berichtigung }, unklar: [...new Set(zeigen)],
+      hinweise: [{ code: "betra_berichtigung", nr: betra.berichtigung }, ...(gestrichen && gestrichen.unsicher ? [{ code: "betra_streichung_unsicher", stellen: gestrichen.unsicher }] : [])], erkannt: 0,
+    };
   }
 
   return { betra, unklar, hinweise, erkannt };

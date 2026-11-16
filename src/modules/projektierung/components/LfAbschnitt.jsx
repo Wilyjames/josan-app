@@ -13,7 +13,8 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { lfAusPlan, lfGleiseMitLangsamfahrt, lfLeereEingabe, lfListe } from "../lfAusPlan.js";
+import { lfAusBetra, lfAusPlan, lfBerechnen, lfGleiseMitLangsamfahrt, lfLeereEingabe, lfListe } from "../lfAusPlan.js";
+import { hinweisText } from "../hinweisText.js";
 import { LfFormular } from "./LfBereich.jsx";
 
 /** Contrat des sections (règle 14) : seules les props utiles sont lues. */
@@ -45,6 +46,14 @@ export function LfAbschnitt({ plan, modell, optionen, setzen, nurLesen, toast, f
   const ersetzen = (neu, sofort) => { setListe(neu); if (sofort) speichern(neu); };
   const naechsteId = () => liste.reduce((max, x) => Math.max(max, Number(x.id) || 0), 0) + 1;
   const ausPlan = () => { const { eingabe } = lfAusPlan(modell, plan, { ...opt, lf: liste }); ersetzen([...liste, eingabe], true); setAktiv(liste.length); };
+  // La Betra du dossier porte des Langsamfahrstellen : elles deviennent une saisie, comparée ensuite à ses signaux.
+  const betraLa = ((opt.betra && opt.betra.langsamfahrstellen) || []).length;
+  const ausBetra = () => {
+    const { eingabe } = lfAusBetra(modell, plan, { ...opt, lf: liste });
+    if (!eingabe) { toast && toast(tt("Die erfasste Betra enthält keine vollständige Langsamfahrstelle.")); return; }
+    ersetzen([...liste, eingabe], true); setAktiv(liste.length);
+  };
+  const abgleich = betraLa > 0 && liste.length > 0 ? lfBerechnen(modell, plan, liste, opt.betra).hinweise.filter((h) => /^lf_betra_/.test(h.code)) : null;
   const leer = () => { ersetzen([...liste, lfLeereEingabe({ id: naechsteId() })], true); setAktiv(liste.length); };
   const entfernen = () => { ersetzen(liste.filter((_, i) => i !== index), true); setAktiv(Math.max(0, index - 1)); };
   const langsam = lfGleiseMitLangsamfahrt(modell).length;
@@ -55,11 +64,14 @@ export function LfAbschnitt({ plan, modell, optionen, setzen, nurLesen, toast, f
         <div className="sec-h"><span className="sec-n">🔻</span><span className="sec-t">{tt("LF-SIGNALISIERUNG")} ({liste.length})</span>
           {!zu && <div className="sec-act no-print">
             <button className="btn-prim" data-anker="projektierung-lfabschnitt-aus-plan" disabled={!modell} onClick={ausPlan}>{tt("Aus dem Sicherungsplan vorbelegen")}</button>{" "}
+            {betraLa > 0 && <><button className="btn-prim" data-anker="projektierung-lfabschnitt-aus-betra" onClick={ausBetra}>{tt("Aus der Betra übernehmen")} ({betraLa})</button>{" "}</>}
             <button className="btn-ghost" data-anker="projektierung-lfabschnitt-leer" onClick={leer}>{tt("Leere Lf-Signalisierung")}</button>
           </div>}</div>
         <div className="sec-b">
           {liste.length === 0 && <div className="hint" data-anker="projektierung-lfabschnitt-keine">
-            {langsam > 0
+            {betraLa > 0
+              ? tt("Die erfasste Betra nennt Langsamfahrstellen. Für dieses Dossier ist noch keine Lf-Signalisierung angelegt, sie lässt sich aus der Betra übernehmen.")
+              : langsam > 0
               ? tt("Der Sicherungsplan setzt die Geschwindigkeit an der Arbeitsstelle herab. Für dieses Dossier ist noch keine Lf-Signalisierung angelegt.")
               : tt("Für dieses Dossier ist keine Lf-Signalisierung angelegt.")}</div>}
           {liste.length > 0 && <div className="seg no-print" data-anker="projektierung-lfabschnitt-wahl">
@@ -70,6 +82,15 @@ export function LfAbschnitt({ plan, modell, optionen, setzen, nurLesen, toast, f
           <div className="fns">{tt("Die Lf-Signalisierungen werden mit dem Dossier gespeichert. Der Bremsweg der Strecke und die Fahrtrichtung stehen nicht im Sicherungsplan und werden eingegeben.")}</div>
         </div>
       </section>
+      {abgleich && <section className="sec" data-anker="projektierung-lfabschnitt-betra-abgleich" data-abweichungen={abgleich.length}>
+        <div className="sec-h"><span className="sec-n">⚖️</span><span className="sec-t">{tt("ABGLEICH MIT DEN SIGNALEN DER BETRA")}</span></div>
+        <div className="sec-b">
+          {abgleich.length === 0
+            ? <div className="hint"><span className="kf-chip gruen">{tt("stimmt überein")}</span>{" "}{tt("Jedes Signal, das die Betra für ihre Langsamfahrstellen nennt, steht in der Berechnung am selben Kilometer.")}</div>
+            : abgleich.map((h, i) => <div key={`${h.code}-${i}`} className="hint" data-anker={`projektierung-lfabschnitt-betra-abgleich-${h.code}`}>
+              <span className="kf-chip orange">{tt("weicht ab")}</span>{" "}{tt(hinweisText(h))}</div>)}
+        </div>
+      </section>}
       {liste[index] && <LfFormular key={liste[index].id ?? index} wert={liste[index]} nurLesen={zu} anker="projektierung-lfabschnitt-lf" toast={toast} firma={firma}
         titel={`${tt("LF-SIGNALISIERUNG")} ${index + 1} · ${tt("ANGABEN")}`}
         onWert={(neu, sofort) => ersetzen(liste.map((x, i) => (i === index ? neu : x)), sofort)} />}

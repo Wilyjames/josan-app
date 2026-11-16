@@ -32,11 +32,12 @@ import { seitenVon, weiterePdf } from "./blattWeitere.js";
 import { ZUSTAND, blattOptionen, modellMitKorrekturen, planVon } from "./dossier.js";
 import { berlinDatum, berlinZeit } from "../../lib/dates.js";
 import { lageplanEintraege, lageplanSeiten } from "./lageplanPdf.js";
+import { lageplanAnlage } from "./blattLageplan.js";
+import { materialGesamt } from "./bedarfGesamt.js";
 import {
   W, deckblattSeiten, elementeZeichnen, festeAbsperrungSeiten, fussElemente, hinweisSeiten, regelSeiten, schriftenLaden, tabelle31Seiten,
   unterschriftSeiten, warnsystemSeiten, weitereSeiten, bedarfSeiten,
 } from "./dossierPdfTeile.js";
-import { bedarfVon as materialVon } from "./bedarf.js";
 import { bedarfVon as personalVon } from "./besetzung.js";
 
 export const TEIL = Object.freeze({
@@ -121,7 +122,7 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
   const datum = optionen.datum || datumText(new Date().toISOString());
   // Le besoin : celui de l'écran (avec les listes Lf, FA, Sonderfälle) ou, sans lui, refait du plan.
   const bedarf = eingabe.bedarf || {};
-  const material = bedarf.material || materialVon(plan, { optionen: dossier.optionen || {}, modell });
+  const material = bedarf.material || materialGesamt(plan, { optionen: dossier.optionen || {}, modell, haus });
   const personal = bedarf.personal || personalVon(plan);
   const ctx = { dossier, plan, modell, firma, haus, kopf: { nummer, entwurf }, blattAngaben, datum, zeitText, datumText, material, personal };
 
@@ -145,7 +146,7 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
   // ── 1. Chaque partie se prépare : ses pages propres (mesurées) et ses feuilles reprises ──
   const bau = {
     [TEIL.TABELLE31]: async () => ({ eigene: tabelle31Seiten(ctx, messen) }),
-    [TEIL.BLAETTER]: async () => { const r = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben, handschalter: (dossier.optionen || {}).handschalter, werte: plan.regelwerk ? plan.regelwerk.werte : undefined }); merken(TEIL.BLAETTER, r); return { fremde: [await fremd(r.bytes)] }; },
+    [TEIL.BLAETTER]: async () => { const r = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben, handschalter: (dossier.optionen || {}).handschalter, werte: plan.regelwerk ? plan.regelwerk.werte : undefined, lageplan: { planBytes: eingabe.planBytes, anlage: lageplanAnlage(modell, (dossier.zeichnungen || {})[0]) } }); merken(TEIL.BLAETTER, r); return { fremde: [await fremd(r.bytes)] }; },
     [TEIL.WARNSYSTEM]: async () => ({ eigene: warnsystemSeiten(ctx, messen) }),
     [TEIL.BEDARF]: async () => ({ eigene: bedarfSeiten(ctx, messen) }),
     [TEIL.FESTE_ABSPERRUNG]: async () => {

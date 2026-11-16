@@ -65,8 +65,11 @@ describe("③ besoin contre posé", () => {
   const bedarf = bedarfVon(plan());
   const voll = [["150 SA", "Anna Beispiel"], ["400 ATWS BED", "Emil Probe"], ["425 WS HFE", "Bert Muster"], ["425 WS HFE", "Cem Probe"]];
 
+  // Le registre complet : un justificatif valable par personne, pour sa fonction.
+  const REGISTER = [["anna-beispiel", "150"], ["emil-probe", "400"], ["bert-muster", "425"], ["cem-probe", "425"]].map(([maId, code]) => ({ id: `q-${maId}`, maId, name: `Nachweis ${code}`, ablauf: "2027-12-31", fuerFunktionen: [code] }));
+
   it("cas nominal : tout est couvert, rien à dire", () => {
-    const r = besetzungPruefen(bedarf, personalDerSchicht(kasten(voll), 0), { datum: "2026-03-10", qualis: [], sipoAls425: false });
+    const r = besetzungPruefen(bedarf, personalDerSchicht(kasten(voll), 0), { datum: "2026-03-10", qualis: REGISTER, sipoAls425: false });
     expect(r.zeilen.map((z) => [z.rolle, z.ist, z.status])).toEqual([[ROLLE.AUFSICHT, 1, "gedeckt"], [ROLLE.BEDIENER, 1, "gedeckt"], [ROLLE.HFE, 2, "gedeckt"]]);
     expect(r.zaehler).toMatchObject({ fehlt: 0, ueberzaehlig: 0, abgelaufen: 0 });
     expect(r.befunde.filter((b) => b.stufe === "abweichung")).toEqual([]);
@@ -105,6 +108,16 @@ describe("③ besoin contre posé", () => {
     expect(r.zaehler.abgelaufen).toBe(1);
     // La veille, le titre vaut encore.
     expect(codes(besetzungPruefen(bedarf, leute, { datum: "2026-03-09", qualis, sipoAls425: false }))).not.toContain("qualifikation_abgelaufen");
+  });
+
+  it("registre lu, personne sans justificatif pour sa fonction : une Abweichung nommée (décision du 17.11.2026), pas une remarque", () => {
+    const r = besetzungPruefen(bedarf, personalDerSchicht(kasten(voll), 0), { datum: "2026-03-10", qualis: REGISTER.filter((q) => q.maId !== "cem-probe"), sipoAls425: false });
+    expect(r.befunde.filter((b) => b.code === "qualifikation_nicht_hinterlegt")).toEqual([{ code: "qualifikation_nicht_hinterlegt", stufe: "abweichung", rolle: ROLLE.HFE, name: "Cem Probe", funktion: "425 WS HFE" }]);
+    expect(r.zaehler.nichtHinterlegt).toBe(1);
+    expect(r.ok).toBe(false);
+    // Registre lu mais vide : chacun des quatre postes est sans preuve.
+    const leer = besetzungPruefen(bedarf, personalDerSchicht(kasten(voll), 0), { datum: "2026-03-10", qualis: [], sipoAls425: false });
+    expect(leer.befunde.filter((b) => b.code === "qualifikation_nicht_hinterlegt" && b.stufe === "abweichung")).toHaveLength(4);
   });
 
   it("registre des titres non lu : personne n'est jugé, un seul Hinweis", () => {
