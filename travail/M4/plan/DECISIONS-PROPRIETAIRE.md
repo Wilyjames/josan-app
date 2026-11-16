@@ -1093,3 +1093,6 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Seul M4 écrit ETAPES.json, et seulement par « suivi.mjs fait ». M6/CTRL envoient la preuve sur le bus ; M4 marque.
 - Chaque synchro : check ; ROUGE = URGENT à M6 et CTRL, la vague s'arrête.
 - Hotfix Stunden : err24 prod +15 (11:04:43Z) = 0 erreur d'app → FAIT.
+
+## 2026-11-16T11:16Z · Scanner v4 (CTRL lbxo) — DÉCIDÉ
+- Voir travail/M4/controle/LECTURE-HORS-READ_FROM-M4.md. notify.ohne_recht_nur_eigene, 8 VITE_*, rechte_nur_aktives_profil, schreib_quittung → 44 avec fiche et essai staging. Aucune ne change V1–V6.
