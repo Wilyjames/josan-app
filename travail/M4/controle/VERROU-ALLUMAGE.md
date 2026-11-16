@@ -154,3 +154,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T15:07:43Z (M6) V2.g PROD POSÉ 15:07:21Z : 566 801220a38c1e → 574 0c3bc821d52a = cible CTRL ; sonde true×3. err24 +2 ~15:09Z, +15 après 15:22:21Z.
 - 2026-11-16T15:23:37Z (M6) V2 FINIE : err24 prod +15 = 0 (15:23:28Z). Prod 574 0c3bc821d52a.
 - 2026-11-16T15:25:55Z (M6) V3.b : journal V3.md + V3-patch.json (37 clés, 0 changée, 0 perdue ; prod 574 0c3bc821d52a + patch = cible V3 aaab743c486c). Staging attendu : 580 c6f937c23963 → 617.
+- 2026-11-16T15:27:28Z (M6) V3.c FEU écrit (feu-v3.txt) ; V3.d staging annoncé pour 15:32Z aux porteurs de cartes.

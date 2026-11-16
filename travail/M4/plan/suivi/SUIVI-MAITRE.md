@@ -89,7 +89,7 @@
 |---|---|---|---|---|---|---|
 | V3.t | (V3.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V3 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r | FAIT | 2026-11-16T14:58:46Z | M5 fpq8 V3T-A.md md5 1a4f92e0883c : 0 écart non nommé ; relu JUSTE par paiea39-r (5ecf) |
 | V3.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 37 clés | M6 | CTRL (2e méthode demandée) | FAIT | 2026-11-16T15:25:56Z | journal-allumage/V3.md + V3-patch.json (37 ajouts, 0/0) ; prod+patch = cible V3 par script |
-| V3.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T15:40Z |  |
+| V3.c | FEU écrit de M6 | M6 | CTRL | FAIT | 2026-11-16T15:27:29Z | FEU M6 travail/M6/msg/feu-v3.txt (15:27Z) ; CTRL V3.b CONFORME 1tdj |
 | V3.d | Pose STAGING des 37 clés (paie 1/2/4/5) par UPDATE read_from ; relire la carte | M6 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T15:40Z |  |
 | V3.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T15:40Z |  |
 | V3.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T15:40Z |  |

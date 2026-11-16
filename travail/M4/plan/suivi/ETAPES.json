@@ -814,13 +814,13 @@
    "phase": "V3",
    "quoi": "FEU écrit de M6",
    "qui": "M6",
-   "controle": "—",
+   "controle": "CTRL",
    "apres": [
     "V3.b"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T15:27:29Z",
+   "preuve": "FEU M6 travail/M6/msg/feu-v3.txt (15:27Z) ; CTRL V3.b CONFORME 1tdj",
    "prevu": "2026-11-16T15:40Z",
    "attendu": "",
    "type": "etape",
