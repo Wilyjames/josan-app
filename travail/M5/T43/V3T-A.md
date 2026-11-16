@@ -43,3 +43,8 @@ Contrôle de stabilité : AUS contre AUS = 0 écart.
 - Les 3 clés NON EXERCÉES ci-dessus.
 - Les gardes serveur/SQL ne sont pas couvertes : abrechnung_nur_lohn, alter_monat_sperre, journal, stunden_ohne_plan_write, eigen_* entre deux écrivains.
 - Les écrans, le PDF et le CSV DATEV ne sont pas couverts.
+
+## Relecture paiea39-r : JUSTE (ux08, 14:53Z)
+Sortie rejouée par paiea39-r, md5 a8454abb1b35, identique.
+- **Remarque a), ajoutée :** algo_okt_1114 en octobre fait aussi bouger l'AZK de la personne à la Schulung (azk.ist, abbau.defizit, vorschlagRoh, kontrollen). C'est la suite de l'écart nommé (la Schulung entre dans l'Ist). Au staging, la lecture de l'AZK d'octobre n'est PAS un écart non nommé.
+- **Remarque b), OBLIGATOIRE pour V3.tb :** lohn:bestaetigt_ein_richter (#209) change un montant, et le banc ne l'exerce pas. V3.tb doit la couvrir NOMMÉMENT (É4, ancienne graphie conf/conf2 ; É1, aktuelleVersion ≠ v avec « nur bestätigt »). Sinon elle reste sans preuve, et V3 n'a pas de prod.

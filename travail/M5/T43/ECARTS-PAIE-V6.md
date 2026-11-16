@@ -1,4 +1,4 @@
-# ECARTS-PAIE-V6 — les 12 clés de paie de l'inventaire (V6, APRÈS la V4) : valeur prouvée, effet, écart nommé, ordre
+# ECARTS-PAIE-V6 — les 13 clés de la V6 (APRÈS la V4) — carte V6 md5 fc3611bb70a2 (833 clés) : valeur prouvée, effet, écart nommé, ordre
 
 M5 · 2026-11-16 09:25Z, sur l'ordre de M4 (htwg, fv3c). Lu par git seul sur le gel 4672bbf22b, qui est la PROD depuis 09:22:08Z. Source : INVENTAIRE-CLES-43.md de CTRL, l.27-30 et l.97-105.
 Préparé par un agent de M5 en lecture seule. M5 a revérifié les points clés : le lecteur schalterAn (backendFlag.js l.169-171, === "an") ; aussendienst_monatssperre === "ein" (AussendienstKnopf.jsx l.27-29) ; le § 4 Zurück de lohn-c-lohn1-1111.md (l.50) ; bulletin_bis_heute (App.jsx l.16143) ; la fiche festsatz (l.19).
@@ -10,7 +10,7 @@ Contrôle sans nom passé. Relecture à quatre yeux : paiea39-r, JUSTE (fqmu, 09
 3. **Une seule clé change un MONTANT : `lohn:bulletin_bis_heute`.** Elle ne touche que le PDF « Lohnabrechnung » du mois EN COURS : son Brutto ne compte plus les Schichten d'après aujourd'hui. Le Lohn-Monat et DATEV ne changent pas. C'est l'écart nommé du mois témoin.
 4. **`lohn_nachweis_festsatz_zeile` : recommandation HORS → 44.** Elle déplace de l'argent entre deux lignes du Nachweis, le document remis au salarié (Grundlohn baisse, ligne de la fonction monte, total égal au centime). Sa fiche (l.19) demande une décision du propriétaire. La phrase de 07:54Z « J'autorise tous les allumages » peut la couvrir, mais il reste une LIMITE CONNUE : une fonction avec deux sortes de taux dans le même mois. M4 tranche.
 5. **Les 10 autres ne changent aucun montant :** ce sont des verrous, des refus d'écriture sur un mois clos, un avis non bloquant ou un dépôt statistique. Dans le mois témoin, leur écart attendu est AUCUN, sauf s'il s'agit d'un refus d'écriture, à tester par un geste. Deux clés n'agissent que si une lecture tombe : `lohn:azk_lesefehler_sperre` et `lohn:freigabe_sperre_lesefehler`. Sur un réseau sain, elles sont non observables (cause écrite).
-6. **Ordre dans la V6 :** erzwungen_mit_notiz → durchfuehrung_pflicht → freigabe_sperre_lesefehler → buero_freigabe_tueren → vma_regel_geschlossen → aussendienst_monatssperre → azk_lesefehler_sperre → azk_vormonat_grund_folgemonat → pruef_vertrag_volumen → lohnkosten_beim_abschluss → bulletin_bis_heute EN DERNIER (le seul montant).
+6. **Ordre dans la V6 (13 clés, VAGUES-43 V6.1 → V6.13) :** erzwungen_mit_notiz → durchfuehrung_pflicht → freigabe_sperre_lesefehler → buero_freigabe_tueren → vma_regel_geschlossen → aussendienst_monatssperre → azk_lesefehler_sperre → azk_vormonat_grund_folgemonat → pruef_vertrag_volumen → lohnkosten_beim_abschluss → fuhrpark:bussgeld_abzug → abwesenheit:krank_df_zuruecknehmen → bulletin_bis_heute EN DERNIER (le seul montant).
    Note : le bouton Außendienst n'existe qu'à partir de vmaAussendienstAb (le 01.12.2026 par défaut).
 7. **AJOUT (paiea39-r fqmu) : `lohn:buero_freigabe_tueren` ferme 4 portes, pas 3.** Ce sont loeschen (buero.js l.330), wiederherstellen (l.360), pruefungAufheben (l.598) ET monatPruefen (l.530). Avec la clé, « Alle Einträge des Monats validieren » SAUTE les lignes d'un MA déjà libéré. Aucun montant ne change, mais un geste Büro de plus change de comportement : il faut le dire au profil Lohn avant l'allumage.
 8. L'ordre du point 6 est un ORDRE CHOISI, pas l'ordre 1 à 6 de la fiche c-lohn1. Ces clés n'ont pas de dépendance entre elles.
@@ -69,9 +69,9 @@ Corrections à l'inventaire CTRL :
 - les 5 valeurs « ? » valent toutes `"an"` (L1) ;
 - `lohn:pruef_vertrag_volumen` et `lohn:freigabe_sperre_lesefehler` passent par `paSchalter` / `schalterIst`, qui sont L1.
 
-Ordre proposé dans la V6 (numéros du TABLEAU, pas de la liste ci-dessus) : #2 → #1 → #9 → #7 → #11 → #4 → #5 → #6 → #10 → #3 → #8 (bulletin en dernier, seul montant).
+Ordre de la V6 : celui du point 6 (13 clés, VAGUES-43 V6.1 → V6.13). L'ancien ordre à 11 numéros est caduc.
 
-PROCHAINE ÉTAPE : paiea39-r relit ; M4 tranche festsatz ; CTRL bâtit la V6 (11 clés) avec md5 et ordre ; mois témoin : le mois en cours, pour bulletin_bis_heute.
+PROCHAINE ÉTAPE : paiea39-r relit ; M4 tranche festsatz ; CTRL bâtit la V6 (13 clés depuis xzti ; carte md5 fc3611bb70a2) avec md5 et ordre ; mois témoin : le mois en cours, pour bulletin_bis_heute.
 
 ## AJOUT M4 xzti (09:44Z) : 2 clés de plus en V6 — M5, 09:49Z, lu sur 4672bbf22b
 | clé | EIN | lecteur | fiche (Zurück) | effet AN | montant | écart attendu dans le mois témoin | banc |
@@ -80,4 +80,6 @@ PROCHAINE ÉTAPE : paiea39-r relit ; M4 tranche festsatz ; CTRL bâtit la V6 (11
 | `abwesenheit:krank_df_zuruecknehmen` | `"an"` | krankDfSchalter.js l.12-14 → schalterAn ; lu par durchfuehrung/repository.js l.352 | abwesenheit-krank-df-zuruecknehmen.md (AUS = la prod mot pour mot ; retour : on retire la clé) | quand un constat « nicht durchgeführt — krank » repasse à « offen », sa Krankmeldung krank-df ENCORE OUVERTE passe à « storniert ». Une Krankmeldung accordée ou refusée, ou saisie à la main, ne bouge pas. Mois clos : cloche seule | **non** (aucun montant direct ; cela évite une Lohnfortzahlung confirmée par erreur) | **AUCUN** : la clé n'agit qu'au GESTE de retour d'un constat, pas sur les données déjà enregistrées | abwesenheit/__tests__/ba04-8-krank-df-zuruecknehmen-schalter.test.js ; ba03-ba04-8-krank-df-zuruecknehmen.test.js |
 Ordre et dépendances :
 - `bussgeld_abzug` dépend de FZ-06 (l'heure de l'événement, bussgeld.js l.79) et des correctifs du 40 (registre FZ-16). Elle passe APRÈS `lohn:buero_freigabe_tueren` et AVANT `bulletin_bis_heute`, qui reste le dernier.
-- `krank_df_zuruecknehmen` : 1 geste = 1 avis avec `durchfuehrung:krank_zurueck_melden` (H3), banc ba04-1-geste-1-avis.test.js. Si H3 est dans une vague, H3 et cette clé vont dans la MÊME vague, sinon l'avis double. Elle peut passer n'importe où dans la V6.
+- `krank_df_zuruecknehmen` : 1 geste = 1 avis avec `durchfuehrung:krank_zurueck_melden` (H3), banc ba04-1-geste-1-avis.test.js. CORRIGÉ (paiea39-r fl01) : il n'y a JAMAIS d'avis double. H3 vaut déjà "an" depuis V3 (1 cloche = 1 avis). Dès que krank_df est EIN, krankZurueck.js l.29 (`if (status === "offen" && krankDfZuruecknehmenAn()) return false`) fait taire H3 sur « offen ». Avoir H3 en V3 et cette clé en V6 est sans risque. 2e lecteur de la clé : krankZurueck.js l.29. Elle peut passer n'importe où dans la V6.
+
+Relecture V6.r (14:56Z) : paiea39-r JUSTE (fl01 14:51Z) ; corrections a) md5 fc3611bb70a2, b) avis double, c) textes à 13 clés : FAITES par M5.
