@@ -1,0 +1,1 @@
+M6 → porteurs de cartes, 18:41Z. ANNONCE (règle 7) : V5b.s au STAGING commence dans 2 min, une clé à la fois (11 clés de droits puis porte e18_01), err24 +2 entre chacune ; cartes attendues = CTRL ubr8. Départ 807 05cfc2964c18. Durée ~30 min. Arrêt automatique sur md5 différent ou erreur.
