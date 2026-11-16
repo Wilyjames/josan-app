@@ -32,6 +32,17 @@ export function festsatzZeileAn() {
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
+// T44 (décision 16.11, option 1) — LA LIMITE CONNUE « deux taux, même fonction, même mois ».
+// Sous EIN seulement : quand une fonction a dans le mois des heures au taux EXPLICITE et des
+// heures au taux IMPLICITE (Grundlohn + Zusatz du code), sa ligne ne porte que la part
+// explicite ; la part implicite et SON Zusatz vont sur une ligne EN PLUS,
+// `funktionen[code + FESTSATZ_IMPLIZIT]`, imprimée « <code> - <Kürzel> (implizit) » par le
+// gabarit (nachweisVorlage.js) et l'écran (NachweisTab.jsx). Le Grundlohn garde les heures
+// implicites × taux de base. Sous AUS cette entrée n'existe jamais.
+export const FESTSATZ_IMPLIZIT = ":implizit";
+/** La ligne « (implizit) » d'un code, ou null (toujours null sous AUS). */
+export const festsatzImplizit = (funktionen, code) => (funktionen && funktionen[code + FESTSATZ_IMPLIZIT]) || null;
+
 /** Accumule une heure d'Einsatz payée à un taux explicite différent du Grundlohn. */
 export function festsatzMerken(fest, code, h, herkunft, grundsatz) {
   if (!code || !herkunft || herkunft.art !== "fest" || !(h > 0)) return;
@@ -49,7 +60,13 @@ export function festsatzAufteilen(lohnkosten, fest, { an = festsatzZeileAn(), st
   for (const code of codes) {
     const f = fest[code];
     const s = geldLinie(f.exakt);
-    const L = lohnkosten.funktionen[code] || (lohnkosten.funktionen[code] = { stunden: stunden[code] || R2(f.stunden), zusatz: 0, summe: 0 });
+    const vorher = lohnkosten.funktionen[code];
+    const L = vorher || (lohnkosten.funktionen[code] = { stunden: stunden[code] || R2(f.stunden), zusatz: 0, summe: 0 });
+    const hImpl = vorher ? R2(vorher.stunden - R2(f.stunden)) : 0;
+    if (hImpl > 0) {   // T44 : même fonction, même mois, deux taux — les heures au taux IMPLICITE et LEUR Zusatz ont leur ligne
+      lohnkosten.funktionen[code + FESTSATZ_IMPLIZIT] = { stunden: hImpl, zusatz: vorher.zusatz || (vorher.summe ? R2(vorher.summe / hImpl) : 0), summe: vorher.summe, implizit: code };
+      L.stunden = R2(f.stunden); L.zusatz = 0; L.summe = 0;
+    }
     L.fest = { stunden: R2(f.stunden), satz: f.satz, summe: s };
     L.summe = geldLinie(L.summe + s);
     summe += s; h += f.stunden;

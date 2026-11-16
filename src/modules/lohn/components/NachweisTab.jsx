@@ -23,7 +23,7 @@ import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azk
 import { azkKorrekturRepository, azkKorrekturenFuer } from "../azk.js"; import { azkEinstellungenFuer } from "../azkEinstellungenRegel.js"; import { azkGuthabenBezahlbarSchirm, azkKetteSchirm } from "../azkAuszahlungMonat.js"; import { azkVormonatGrundFragen, azkVormonatVerlaufGrund, AZK_VORMONAT_GRUND_FEHLT } from "../azkVormonatGrund.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
-import { vmaLabel, mindestLabel } from "../nachweisVorlage.js"; import NachweisSammelPdf from "./NachweisSammelPdf.jsx"; import AussendienstKnopf from "./nachweis/AussendienstKnopf.jsx";   // 15-M4 (W2-e)
+import { vmaLabel, mindestLabel } from "../nachweisVorlage.js"; import { festsatzImplizit } from "../nachweisFestsatz.js"; import NachweisSammelPdf from "./NachweisSammelPdf.jsx"; import AussendienstKnopf from "./nachweis/AussendienstKnopf.jsx";   // 15-M4 (W2-e)
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -417,11 +417,11 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                 </tr></thead><tbody>
                   {((n.lohnkosten.grundlohn.versionen || []).length > 1 ? n.lohnkosten.grundlohn.versionen : []).map((v, i) => (<tr key={"gv" + i}><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(v.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(v.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(v.summe)}</td></tr>))}{!((n.lohnkosten.grundlohn.versionen || []).length > 1) && (<tr><td className="b" data-lbl={tt("Funktion")}>{tt("Grundlohn")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.grundlohn.stunden)}</td>
                     <td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.grundlohn.satz)}</td><td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.grundlohn.summe)}</td></tr>)}   {/* lohn-mineurs m11/m11b (07.11) : deux taux → une ligne par taux, comme le PDF */}
-                  {FUNKTIONS_KATALOG.filter((f) => n.lohnkosten.funktionen[f.code]).map((f) => {
-                    const x = n.lohnkosten.funktionen[f.code];
-                    return (<tr key={f.code}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel}</td>
+                  {FUNKTIONS_KATALOG.filter((f) => n.lohnkosten.funktionen[f.code]).flatMap((f) => {
+                    const x = n.lohnkosten.funktionen[f.code]; const xi = festsatzImplizit(n.lohnkosten.funktionen, f.code);   // T44 (clé lohn_nachweis_festsatz_zeile, EIN seulement) : la part au taux implicite de la même fonction a SA ligne, comme au PDF
+                    return [(<tr key={f.code}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel}</td>
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{x.fest ? euro(x.fest.satz) : x.zusatz ? euro(x.zusatz) : "—"}</td>
-                      <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
+                      <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>), ...(xi ? [(<tr key={f.code + "-implizit"}><td data-lbl={tt("Funktion")}>{f.code} – {f.kuerzel} (implizit)</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(xi.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{xi.zusatz ? euro(xi.zusatz) : "—"}</td><td className="r tnum" data-lbl={tt("Summe")}>{xi.summe ? euro(xi.summe) : "—"}</td></tr>)] : [])];
                   })}
                   {ZEIT_KATEGORIEN.filter((z) => n.lohnkosten.kategorien[z.id]).map((z) => {
                     const x = n.lohnkosten.kategorien[z.id];

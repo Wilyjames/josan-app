@@ -13,8 +13,11 @@ Cas : Mitarbeiter au Stundenlohn 17,00 €, taux EXPLICITE 20,00 € pour une fo
   Données : `lohnkosten.funktionen[code].fest = {stunden, satz, summe}` et sa `summe` ; `lohnkosten.grundlohn.stunden`
   = heures restées au taux de base (= `stundenZumSatz`), `stundenGesamt` = toutes les heures payées (n°64).
   Total des lignes, Lohnkosten-Gesamt, Lohn-Monat, DATEV : inchangés au centime. Aucun Zusatz sur un taux fixe (LNS-002).
-Limite connue : une fonction qui, dans le même mois, a des heures au taux explicite ET des heures au taux composé
-(changement de barème daté) imprime la somme des deux sur sa ligne avec le taux explicite comme Menge.
+Deux taux, même fonction, même mois (T44, décision 16.11, option 1) : sous AN, la ligne de la fonction ne porte que
+les heures au taux explicite ; les heures au taux composé et LEUR Zusatz vont sur une ligne en plus « <code> - <Kürzel> (implizit) »,
+imprimée au PDF (nachweisVorlage.js) et à l'écran (NachweisTab.jsx). Somme des lignes = total. Sous AUS, rien ne change.
+Bancs : festsatz-zwei-saetze-eine-funktion.test.js, festsatz-zwei-saetze-papier.test.js. Avant tout allumage : capture du
+nouveau Nachweis montrée au propriétaire (document remis au salarié).
 
 Document remis au Mitarbeiter : changement visible → livré AUS, décision du propriétaire.
 
