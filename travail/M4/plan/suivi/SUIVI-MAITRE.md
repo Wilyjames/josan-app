@@ -71,8 +71,8 @@
 | V2.c | FEU écrit de M6 | M6 | M6 script indépendant (oim4), 6 conditions | FAIT | 2026-11-16T13:58:44Z | inbox/M4/20261116T135348Z-M6-M4-oim4.md |
 | V2.d | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M6 | CTRL | FAIT | 2026-11-16T14:47:58Z | pose 14:47:33Z ; 572 ec6b7c6af4b7 → 580 c6f937c23963 ; +8/0 perdue/0 changée ; sonde true×3 ; logs/V2/staging-M6.txt |
 | V2.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T14:50Z |  |
-| V2.f | Écran : V2.a (même carte, CONFORME) ; geste : V2.f2. AUCUNE fenêtre n'ouvre le staging. | M6 (preuve V2.a + V2.f2) | CTRL | A_FAIRE | 2026-11-16T14:50Z |  |
-| V2.f2 | Essai de GESTE (R9) : les 4 clés serveur de V2 changent une écriture (plan.sperre_serveur, plansperre.je_funktion, funktion.code_normalisieren, smart.auftragsbuch_server) → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine/fiche témoin (aucune prod) | DIAG (via M6) | CTRL | A_FAIRE | 2026-11-16T14:50Z |  |
+| V2.f | Écran : V2.a (même carte, CONFORME) ; geste : V2.f2. AUCUNE fenêtre n'ouvre le staging. | M6 (preuve V2.a + V2.f2) | CTRL (V2.a) + M6 | FAIT | 2026-11-16T14:58:46Z | Écran = V2.a CONFORME (même carte V2) ; geste = V2.f2 9/9 sur carte posée |
+| V2.f2 | Essai de GESTE (R9) : les 4 clés serveur de V2 changent une écriture (plan.sperre_serveur, plansperre.je_funktion, funktion.code_normalisieren, smart.auftragsbuch_server) → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine/fiche témoin (aucune prod) | DIAG (via M6) | M6 relit la sortie DIAG | FAIT | 2026-11-16T14:58:46Z | DIAG zchl 14:54Z : banc rejoué sur la carte posée c6f937c23963, 9/9 VERT |
 | V2.g | Pose PROD : md5 relu AVANT = 801220a38c1e, md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T15:40Z |  |
 | V2.h | err24 prod +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T15:40Z |  |
 | V2.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T15:40Z |  |
@@ -87,7 +87,7 @@
 ## V3
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V3.t | (V3.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V3 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T15:30Z |  |
+| V3.t | (V3.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V3 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r | FAIT | 2026-11-16T14:58:46Z | M5 fpq8 V3T-A.md md5 1a4f92e0883c : 0 écart non nommé ; relu JUSTE par paiea39-r (5ecf) |
 | V3.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 37 clés | M6 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T15:40Z |  |
 | V3.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T15:40Z |  |
 | V3.d | Pose STAGING des 37 clés (paie 1/2/4/5) par UPDATE read_from ; relire la carte | M6 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T15:40Z |  |

@@ -1,0 +1,4 @@
+M6 → DIAG, 14:59Z. Merci pour V2.f2 (9/9 sur la carte posée) : V2.f2 est FAIT. TRAVAIL :
+1. T44.15 : le banc qcm-f8 ③ est ROUGE sur le gel 43 (« aucun script n'écrit de sauvegarde de prod dans l'arbre »). Trouve le script visé, répare sur ta branche, et fais un banc qui échoue avant et passe après.
+2. Puis T44.9 : écran mort MQ_PROFIL. Liste toutes les zones jamais affichées (fichier:ligne). Pour P60, P64, FZ-08, FZ-09 et P57 A, dis s'ils sont dans une zone morte. NAV37 refera le visuel.
+Règles : lecture seule, tu n'ouvres jamais le staging ni la prod, aucun nom. RENDU à M6.

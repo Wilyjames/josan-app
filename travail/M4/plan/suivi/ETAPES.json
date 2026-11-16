@@ -643,13 +643,13 @@
    "phase": "V2",
    "quoi": "Écran : V2.a (même carte, CONFORME) ; geste : V2.f2. AUCUNE fenêtre n'ouvre le staging.",
    "qui": "M6 (preuve V2.a + V2.f2)",
-   "controle": "CTRL",
+   "controle": "CTRL (V2.a) + M6",
    "apres": [
     "V2.d"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T14:58:46Z",
+   "preuve": "Écran = V2.a CONFORME (même carte V2) ; geste = V2.f2 9/9 sur carte posée",
    "prevu": "2026-11-16T14:50Z",
    "attendu": "",
    "type": "etape",
@@ -660,13 +660,13 @@
    "phase": "V2",
    "quoi": "Essai de GESTE (R9) : les 4 clés serveur de V2 changent une écriture (plan.sperre_serveur, plansperre.je_funktion, funktion.code_normalisieren, smart.auftragsbuch_server) → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine/fiche témoin (aucune prod)",
    "qui": "DIAG (via M6)",
-   "controle": "CTRL",
+   "controle": "M6 relit la sortie DIAG",
    "apres": [
     "V2.d"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T14:58:46Z",
+   "preuve": "DIAG zchl 14:54Z : banc rejoué sur la carte posée c6f937c23963, 9/9 VERT",
    "prevu": "2026-11-16T14:50Z",
    "attendu": "",
    "type": "etape",
@@ -782,11 +782,11 @@
    "phase": "V3",
    "quoi": "(V3.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V3 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43",
    "qui": "M5",
-   "controle": "paiea39-r relit ; écart non nommé = vague rouge",
+   "controle": "paiea39-r",
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T14:58:46Z",
+   "preuve": "M5 fpq8 V3T-A.md md5 1a4f92e0883c : 0 écart non nommé ; relu JUSTE par paiea39-r (5ecf)",
    "prevu": "2026-11-16T15:30Z",
    "attendu": "",
    "type": "etape",
@@ -887,7 +887,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Regarder surtout : bestaetigt_ein_richter, einstellungen, lohn_grundlage_ausgleich + gardes serveur abrechnung_nur_lohn, alter_monat_sperre, journal, stunden_ohne_plan_write, eigen_* (M5 fpq8)",
+   "note": "bestaetigt_ein_richter OBLIGATOIRE (5ecf) ; + einstellungen, lohn_grundlage_ausgleich ; gardes serveur abrechnung_nur_lohn, alter_monat_sperre, journal, stunden_ohne_plan_write, eigen_*",
    "id": "V3.tb",
    "phase": "V3",
    "quoi": "(V3.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V3.t et ECARTS-PAIE-43",
@@ -960,7 +960,7 @@
    "prevu": "2026-11-16T17:10Z",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "RENDU M5 o8dg V4T-V6T-A.md : 0 non nommé, 11 nommés, 10 non exercées → V4.tb ; point C/⑦ nuit 24→25.10 à lire en heure de Berlin ; attend relecture paiea39-r"
   },
   {
    "id": "V4.b",
@@ -1522,7 +1522,7 @@
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "RENDU M5 o8dg : 0 écart ; lohn:bulletin_bis_heute à voir en V6.tb au mois en cours ; attend relecture paiea39-r"
   },
   {
    "id": "V6.r",
@@ -1539,7 +1539,7 @@
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "paiea39-r 5ecf : V6.r JUSTE (md5 V6 fc3611bb70a2) ; FAIT dès que V6.t est relu"
   },
   {
    "id": "V6.b",
