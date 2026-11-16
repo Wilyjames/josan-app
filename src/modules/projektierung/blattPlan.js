@@ -21,6 +21,7 @@
 //  Les signatures ne sont jamais fabriquées : la colonne reste vide.
 // ============================================================
 import { kmText, schema } from "./schema.js";
+import { AUFTRAGSORT_FREIE_STRECKE, EINSCHALTUNG_HFE, EINSCHALTUNG_TD } from "./blattWortlaut.js";
 
 export const SEITE = Object.freeze({ breite: 842, hoehe: 595 });
 
@@ -113,7 +114,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
   seite(15, 136, 220, vonName, blatt.links, "l");
   seite(727, 631, 538, nachName, blatt.rechts, "r");
   zelle(316, 58, 210, 13, "Auftragsort / Betriebsstelle", { fett: true, size: 8.5 });
-  zelle(316, 71, 210, 12, [blatt.auftragsort, blatt.auftragsort === "Freie Strecke" ? blatt.strecke : null].filter(Boolean).join(" · "), { size: 8, feld: "auftragsort" });
+  zelle(316, 71, 210, 12, [blatt.auftragsort, blatt.auftragsort === AUFTRAGSORT_FREIE_STRECKE ? blatt.strecke : null].filter(Boolean).join(" · "), { size: 8, feld: "auftragsort" });
   zelle(316, 83, 210, 11, "Arbeitsstellenausdehnung", { fett: true, size: 8 });
   zelle(316, 94, 210, 12, `${zahlText(blatt.ausdehnungM)} m`, { size: 8.5 });
 
@@ -192,8 +193,8 @@ export function blattPlan(blatt, messen, optionen = {}) {
   rechts(4, `Warngeber Ri. ${nachName || "rechts"}:`, zahlText(wg.jeRichtung), "Stück");
   rechts(5, "Abstand der Warngeber:", zahlText(wg.abstandM), "m");
   text("Art der Einschaltung:", 432, R0 + 6 * H + 8, { size: 8, anker: "r" });
-  text("HFE", 438, R0 + 6 * H + 8, { size: 8 }); kasten(456, R0 + 6 * H + 1, blatt.einschaltung === "HFE");
-  text("TD", 474, R0 + 6 * H + 8, { size: 8 }); kasten(488, R0 + 6 * H + 1, blatt.einschaltung === "TD");
+  text("HFE", 438, R0 + 6 * H + 8, { size: 8 }); kasten(456, R0 + 6 * H + 1, blatt.einschaltung === EINSCHALTUNG_HFE);
+  text("TD", 474, R0 + 6 * H + 8, { size: 8 }); kasten(488, R0 + 6 * H + 1, blatt.einschaltung === EINSCHALTUNG_TD);
   rechts(7, "Warnsignal:", blatt.warnsignal);
   rechts(8, "Warnsignalpegel bis:", zahlText(blatt.warnsignalpegelDbA), "dB(A)");
   linie(27, R0 + 10 * H, 505, R0 + 10 * H, { breite: 0.8 });

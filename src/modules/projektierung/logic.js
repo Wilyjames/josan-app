@@ -13,6 +13,7 @@
 import { STANDARD, blaetter, spalte31, warngeberAnzahl } from "./regeln.js";
 import { pruefen } from "./pruefungen.js";
 import { gleisStatus } from "./schema.js";
+import * as W from "./blattWortlaut.js";
 
 const SIGNAL_ZEILE = { "2.0": "Ro 5", 2023: "Wa 2" };
 
@@ -40,20 +41,20 @@ export function arbeitsstelle(abschnitte1) {
   let rot = null;
   let laengeM = null;
   if (wandernd) {
-    bemerkung = "kontinuierlich wandernde Arbeitsstelle\nwandernd der Arbeit, HFE werden dem Arbeitsfortschritt angepasst, ständige Kommunikation mit dem Sakra vor Ort.";
+    bemerkung = W.BEMERKUNG_WANDERND;
     laengeM = wandernd.laengeM;
-    rot = "Punktuelle Warnung im Arbeitsbereich"
+    rot = W.ROT_PUNKTUELLE_WARNUNG
       + (fest && fest.laengeM != null && laengeM != null
-        ? `\nArbeitsstelle wandernd ${m(laengeM)} m, Länge der festen Arbeitsstelle: ${m(fest.laengeM)} m`
+        ? `\n${W.rotWanderndUndFest(m(laengeM), m(fest.laengeM))}`
         : laengeM != null ? ` ${m(laengeM)} m` : "");
   } else if (punktuell) {
-    bemerkung = `punktuelle Arbeitsstelle (${punktuell.punkte.length} Arbeitsorte)\nHFE werden dem jeweiligen Arbeitsort angepasst, ständige Kommunikation mit dem Sakra vor Ort.`;
+    bemerkung = W.bemerkungPunktuell(punktuell.punkte.length);
     laengeM = punktuell.laengeM;
-    rot = `Punktuelle Warnung im Arbeitsbereich${laengeM != null ? ` ${m(laengeM)} m` : ""}`;
+    rot = `${W.ROT_PUNKTUELLE_WARNUNG}${laengeM != null ? ` ${m(laengeM)} m` : ""}`;
   } else if (fest) {
-    bemerkung = "feste Arbeitsstelle";
+    bemerkung = W.BEMERKUNG_FEST;
     laengeM = fest.laengeM;
-    rot = laengeM != null ? `Länge der festen Arbeitsstelle: ${m(laengeM)} m` : null;
+    rot = laengeM != null ? W.rotFest(m(laengeM)) : null;
   }
   return { art: wandernd ? "wandernd" : punktuell ? "punktuell" : fest ? "fest" : null, laengeM, bemerkung, rot, wandernd: Boolean(wandernd || punktuell) };
 }
@@ -76,14 +77,14 @@ export function planen(modell, optionen = {}) {
 
   const abschnitt3 = {
     nebenDemGleis: modell.abschnitte1.some((a) => a.nebenDemGleis),
-    "3.1": "siehe Tabelle nach Punkt 3.8",
-    "3.2": modell.gleise.some((g) => g.unter && g.unter.warngeberAufMaschinen) ? null : "entfällt",
+    "3.1": W.A3_SIEHE_TABELLE,
+    "3.2": modell.gleise.some((g) => g.unter && g.unter.warngeberAufMaschinen) ? null : W.A3_ENTFAELLT,
     "3.4": (modell.texte && modell.texte["2.10"]) || null,
-    "3.5": noetig ? "Siehe Projektierung" : "",
-    "3.6": "entfällt",
-    "3.7": absperrposten ? "Asp mit direktem Zugriff auf die Versicherten" : "",
+    "3.5": noetig ? W.A3_SIEHE_PROJEKTIERUNG : "",
+    "3.6": W.A3_ENTFAELLT,
+    "3.7": absperrposten ? W.A3_ABSPERRPOSTEN : "",
     "3.8": (modell.texte && modell.texte["2.11"]) || null,
-    anlagen: noetig ? "Projektierung ATWS" : "",
+    anlagen: noetig ? W.A3_ANLAGE : "",
     anlage9: noetig,
     signalZeile: SIGNAL_ZEILE[modell.kopf.ausgabe] || null,
   };
@@ -108,7 +109,7 @@ export function planen(modell, optionen = {}) {
         gleisbild,
         sicherungsplanNr: modell.kopf.nummer,
         gueltigVom: modell.kopf.inKraft, gueltigBis: modell.kopf.ausserKraft,
-        auftragsort: erstes.ort === "freie_strecke" ? "Freie Strecke" : erstes.betriebsstelle || null,
+        auftragsort: erstes.ort === "freie_strecke" ? W.AUFTRAGSORT_FREIE_STRECKE : erstes.betriebsstelle || null,
         strecke: erstes.strecke || null,
         arbeitsgleisbereich: (agl && agl.name) || erstes.strecke || null,
         vonNach: bornes,
@@ -116,8 +117,8 @@ export function planen(modell, optionen = {}) {
         warngeber: wg && !wg.fehler ? wg : { jeRichtung: STANDARD.warngeberJeRichtung, gesamt: 2, abstandM: abstand, abdeckungM: 2 * abstand },
         zentrale: STANDARD.zentrale, einschaltung: STANDARD.einschaltung,
         warnsignal: STANDARD.warnsignal, warnsignalpegelDbA: STANDARD.warnsignalpegelDbA,
-        stoerschallpegel: "siehe 1. Seite",
-        besonderheiten: "Projektierung umfasst die Gesamtausdehnung der Baustelle, die Position der Einschaltstellen müssen unter Berücksichtigung der Annäherungsstrecke dem Arbeitsabschnitt angepasst werden",
+        stoerschallpegel: W.STOERSCHALL_SIEHE_SEITE_1,
+        besonderheiten: W.BESONDERHEITEN,
       }));
     }
   }

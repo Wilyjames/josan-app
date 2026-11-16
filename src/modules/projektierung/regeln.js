@@ -19,6 +19,8 @@
 
 /** Les valeurs fixes de la maison (section 4.4). Elles iront dans une
  *  table de réglages ; d'ici là ce sont les valeurs par défaut. */
+import { EINSCHALTUNG_HFE, WARNSIGNAL_WA2, ZENTRALE_BEI_DEN_VERSICHERTEN } from "./blattWortlaut.js";
+
 export const STANDARD = Object.freeze({
   sicherheitszuschlagS: 25,
   raeumzeitS: 0,
@@ -26,10 +28,10 @@ export const STANDARD = Object.freeze({
   vMaxKmh: 160,
   warngeberJeRichtung: 1,
   abstandWarngeberM: 30,
-  einschaltung: "HFE",
-  warnsignal: "WA2",
+  einschaltung: EINSCHALTUNG_HFE,
+  warnsignal: WARNSIGNAL_WA2,
   warnsignalpegelDbA: 120,
-  zentrale: "bei den Versicherten",
+  zentrale: ZENTRALE_BEI_DEN_VERSICHERTEN,
 });
 
 /** Deux voies voisines sont « bout à bout » si elles se recouvrent de moins
