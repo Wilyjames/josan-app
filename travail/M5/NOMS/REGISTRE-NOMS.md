@@ -176,6 +176,10 @@ Vagues, toutes au 44, aucune ne bloque le 43 :
 - ALLOWLIST des mesures sans nom (nom légal voulu, exclu) : public/impressum.html ; public/datenschutz.html.
 - Exclus voulus : la migration appliquée supabase/migrations/20261021225500_* (jamais réécrite, à M4). 4 bancs attendent NOMS-A ou 3c. Les 22 restes des fichiers déjà en branche (NOMS-3b-restes-exclus.txt) iront en NOMS-3b' après la fusion par l'ASM.
 - NOMS-3e (après 3d, M4 rr69 10:18Z) : les 2 sources SORTENT du dépôt. Fichier non suivi + .gitignore, et un banc qui échoue si elles reviennent. L'historique n'est pas réécrit.
+- NOMS-3c (11:22Z) : m5/t44-noms-3c-1116 @a6c2db26f4, 60 scripts, CONFORME (M5). Se pose AVEC ou APRÈS la démo (table démo5). Les 17 JSON css-mobil seront régénérés par M2.nav37 après la pose. Rôles : travail/M5/NOMS/NOMS-3c-roles.txt.
+- NOMS-3f (M4 mtyf, 11:22Z) : les 9 scripts « clé réelle » sortent leurs listes du dépôt, avec NOMS-3e. Fichier local non suivi, .gitignore, banc qui échoue si elles reviennent. Le témoin passe par une variable, jamais par le code. Le navigateur reste à nav37.
+- qcm-f8 ③ rouge sur le gel 43 : DIAG au 44 (T44.15). Ce n'est pas un effet de NOMS.
+- NOMS-3d (docs) : GO, m5/t44-noms-3d-1116 sur 4672bbf22b.
 Écrivain unique des remplacements : M1.liaison-m3. M5 pilote, CTRL mesure.
 
 Colonnes : chemin · occurrences · catégorie · vague · registre.
