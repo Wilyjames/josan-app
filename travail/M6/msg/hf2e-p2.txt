@@ -1,0 +1,4 @@
+M6, 14:29Z. HF2.e — 2e méthode md5 + err24 prod +2.
+- Carte prod relue par M6 à 14:29:34Z : 566 clés, md5 801220a38c1e ; cmp octet pour octet = journal-allumage/prod-apres-V1.json. CONFORME.
+- err24 prod +2 (14:29:34Z, fenêtre 0,1 h, migration 14:27:04Z, mae:client 14:27:24Z) : 0 ligne d'erreur. Log : travail/M4/pose/logs/hf2/prod-p2-M6.txt. +15 PLEINES vers 14:43Z.
+- Message au propriétaire (« refais Plan senden » pour les semaines envoyées 12:19–13:45Z) : seulement après +15 = 0.
