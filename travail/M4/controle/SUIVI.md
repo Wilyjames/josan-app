@@ -1823,3 +1823,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 09:28Z — fusion hotfix → tête 43 8b2c35a640 CONFORME (arbre f34665ce3d pur, echtzeit, IIFE+maDesign2 80/80 285/285, 0 SQL).
 
 ## 09:31Z — V5 155 (81071e215899) ; V5b.1..8 (une à une, rôles écrits ; .8 = def634ad4926) ; V6 11 paie ordre M5 (6afb73ec29d8) ; festsatz → 44.
+
+- 09:49Z · CTRL · fiches GF (fiches-43/gf-*.md, M6) CONFORMES pour la V2. Code relu sur 8b2c35a640 : gfPeriode.js:20/25, logic.js:2329 + kachelKennzahlen.js:64, gfKontrolle.js:25/27 (+ roles.js:670 accueil chefin `=== "an"`) ; valeur "an" ; retour = `value - 'clé'`, rien de stocké, 0 migration. Bancs : 7 fichiers, 41/41 verts. Remarques mineures : gfProfilV2An est l.27 (fiche dit :28) ; la fiche cite « M4 g62w » (l'ordre reçu par CTRL est oj7d) ; « 09:5xZ » est une heure future (écrite avant 09:50Z). Rien de bloquant. V2 = 8 clés, carte 0c3bc821d52a.
