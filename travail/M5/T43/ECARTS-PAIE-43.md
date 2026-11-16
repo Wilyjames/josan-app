@@ -4,6 +4,8 @@ M5 · 2026-11-16 08:19Z, sur l'ordre de M4 (jhcd, hwvn). Lu par git seul sur 852
 Préparé par un agent de M5 en lecture seule, puis revérifié par M5 sur les points clés (zf_mineurs, urlaub_mindest_teilzeit, 433690, lohn.js l.1405). Relecture à quatre yeux : paiea39-r, JUSTE avec 1 correction (zmup, 08:21Z), reportée au point 4.
 Contrôle sans nom passé avant le push : aucun nom de personne, aucun montant de personne.
 
+**DÉCISIONS M4 du 08:23Z (coql), qui remplacent les points 3 et 4 ci-dessous :** HORS du 43 et renvoyés au 44 : `smart.kein_modell`, `kv_spiegel.azkeinstellungen`, `schreib_zeile.azkeinstellungen`, `lohn:teamleiter_lesen` (n°54) et `lohn:urlaub_kuerzung_entscheidung`. `eigen_zeile` et `eigen_eintrag` (clés maîtresses) restent en V3, dans l'ordre (c), et doivent être vérifiés dans les 2 mois témoins (au staging seulement). Liste de référence des clés : VAGUES-43.md de CTRL (98 clés).
+
 ## À LIRE D'ABORD — ce que M4 et CTRL doivent retirer ou ajouter AVANT les vagues
 1. **`zeit:zf_mineurs` (P17) est dans le dossier n°4. Elle SORT de la V3** : M4 hwvn, P17 → 44. Sinon, un Krank sur un week-end planifié devient payé (nachweis.js l.1174).
 2. **`lohn:urlaub_mindest_teilzeit` (n°4) n'est lue NULLE PART** à 852d (0 fichier src ni migration). Il ne faut pas l'écrire, car ce serait une clé morte dans la carte.
