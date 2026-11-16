@@ -38,8 +38,9 @@
 --     (un rejeu après 433670 ne la remet pas) ; 433670 la remplace.
 --     kv_zeilen_wert(key) : Stand depuis les lignes + forme, sous app_state_lesbar (revoke public, anon ;
 --     authenticated, service_role comme la source — appelée par kv_zeilen_setzen, INVOKER).
---   ④ public.kv_blob_aus_trg() + trg_zz_kv_blob_aus (BEFORE INSERT OR UPDATE sur public.app_state, dernier
---     BEFORE) : sans marque → « return new » dès « not exists (select 1 from kv_blob_aus) ». Avec marque : une
+--   ④ public.kv_blob_aus_trg() + trg_99y_kv_blob_aus (BEFORE INSERT OR UPDATE sur public.app_state, après les
+--     gardes BEFORE et AVANT le Stempel trg_99z_app_state_stempel (426000), qui reste le dernier BEFORE pour voir la
+--     valeur finale ; nom changé le 16.11 (M4 4jox), jamais posé sous l'ancien) : sans marque → « return new » dès « not exists (select 1 from kv_blob_aus) ». Avec marque : une
 --     écriture à côté de la porte n'agit que comme DELTA contre le blob gelé (collision → PT409, rien écrit),
 --     la forme suit, app_state.value reste gelé. Puis dokumente_probe_wachen_angleichen() (jumeau probe_*).
 --   ⑤ GREFFES : kv_zeilen_form_trg se tait si la marque existe (④ mène la forme) ; kv_zeilen_lesen rend
@@ -55,7 +56,7 @@
 -- ALLUMAGE (A seul, par domaine, staging d'abord) : poser les trois clés, puis (propriétaire)
 --   select public.kv_blob_aus_setzen('<d>'); — rendu {ok:true} ou la raison.
 -- ROLLBACK : par domaine marqué : select public.kv_blob_aus_zurueck('<d>'); puis
---   drop trigger if exists trg_zz_kv_blob_aus on public.app_state ; select public.dokumente_probe_wachen_angleichen();
+--   drop trigger if exists trg_99y_kv_blob_aus on public.app_state ; select public.dokumente_probe_wachen_angleichen();
 --   rejouer 20261031161100 (schreib_zeile_an), 20261101570000 (lies_zeile_an), 20261103176000 (kv_zeilen_form_trg),
 --   20261103120910 (kv_zeilen_lesen), 20261101565000 (kv_zeilen_setzen) ;
 --   drop function if exists public.kv_blob_aus_zurueck(text), public.kv_blob_aus_reparieren(text),
@@ -444,8 +445,8 @@ begin
 end;
 $$;
 revoke all on function public.kv_blob_aus_trg() from public, anon, authenticated;
-drop trigger if exists trg_zz_kv_blob_aus on public.app_state;
-create trigger trg_zz_kv_blob_aus before insert or update on public.app_state
+drop trigger if exists trg_99y_kv_blob_aus on public.app_state;
+create trigger trg_99y_kv_blob_aus before insert or update on public.app_state
   for each row execute function public.kv_blob_aus_trg();
 do $do$
 begin
@@ -462,7 +463,7 @@ declare
   v_def text := case when v_oid is not null then pg_get_functiondef(v_oid) end;
   v_alt text := $a$if v_dom.domaene is null or not public.lies_zeile_an(v_dom.domaene) then return null; end if;$a$;
   v_neu text := $n$if v_dom.domaene is null or not public.lies_zeile_an(v_dom.domaene) then return null; end if;
-  if public.kv_blob_aus_an(v_dom.domaene) then return null; end if;   /* 433660 E3 : Blob aus, trg_zz_kv_blob_aus mène la forme */$n$;
+  if public.kv_blob_aus_an(v_dom.domaene) then return null; end if;   /* 433660 E3 : Blob aus, trg_99y_kv_blob_aus mène la forme */$n$;
   v_n int;
 begin
   if v_def is null then raise notice '433660 : kv_zeilen_form_trg absente — rien greffé'; return; end if;

@@ -5,7 +5,7 @@
 //  (0) AVANT : le motif est dans prosrc (⑪ de wortlaut-532 est rouge pour cette fonction).
 //  (1) APRÈS : plus aucune fonction publique ne contient « 40001 » (la requête de ⑪ rend []).
 //  (2) le corps est celui d'avant à l'octet, au seul commentaire près ; PT409 toujours là.
-//  (3) le déclencheur trg_zz_kv_blob_aus reste lié à la fonction ; droits identiques.
+//  (3) le déclencheur trg_99y_kv_blob_aus reste lié à la fonction ; droits identiques.
 //  (4) rejouable.  (5) 0 DELETE / TRUNCATE / DROP dans le fichier.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -55,8 +55,8 @@ describe("433860 · kv_blob_aus_trg : le commentaire ne cite plus le code de rej
 
   it("(3) déclencheur toujours lié ; droits : ni anon ni authenticated", async () => {
     const t = await q(`select t.tgname, p.proname from pg_trigger t join pg_proc p on p.oid = t.tgfoid
-                        where t.tgrelid = 'public.app_state'::regclass and t.tgname = 'trg_zz_kv_blob_aus'`);
-    expect(t).toEqual([{ tgname: "trg_zz_kv_blob_aus", proname: "kv_blob_aus_trg" }]);
+                        where t.tgrelid = 'public.app_state'::regclass and t.tgname = 'trg_99y_kv_blob_aus'`);
+    expect(t).toEqual([{ tgname: "trg_99y_kv_blob_aus", proname: "kv_blob_aus_trg" }]);
     const g = (await q(`select has_function_privilege('authenticated', 'public.kv_blob_aus_trg()', 'EXECUTE') a,
                                has_function_privilege('anon', 'public.kv_blob_aus_trg()', 'EXECUTE') n`))[0];
     expect(g).toEqual({ a: false, n: false });

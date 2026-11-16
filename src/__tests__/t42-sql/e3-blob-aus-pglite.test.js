@@ -121,7 +121,7 @@ describe("E3/E4 · 433660/433670/433680 · Blob aus (inerte)", () => {
       expect([f, d.split("433660 E3").length - 1]).toEqual([f, 1]);
     }
     expect((await eins("select public.kv_blob_aus_hindernis('lohn') h")).h).toMatch(/nicht geprueft/);
-    expect((await eins("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_zz_kv_blob_aus'")).n).toBe(1);
+    expect((await eins("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname = 'trg_99y_kv_blob_aus'")).n).toBe(1);
     const fn = ["kv_blob_aus_setzen(text)", "kv_blob_aus_zurueck(text)", "kv_blob_aus_reparieren(text)", "kv_zeilen_wert_intern(text)",
       "kv_blob_aus_hindernis(text)", "kv_blob_aus_trg()", "kv_blob_aus_form_aus_zeilen(text,text,public.kv_zeilen_domaenen,jsonb)"];
     const x = await q(`select f, bool_or(has_function_privilege(r, 'public.' || f, 'EXECUTE')) e
