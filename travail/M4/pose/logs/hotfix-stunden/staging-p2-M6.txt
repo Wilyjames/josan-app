@@ -1,0 +1,2 @@
+Mon Nov 16 10:36:51 UTC 2026 (pose staging 10:34:41Z, +2)
+staging 0.25 h : 0 lignes d erreur (plafond 1000)
