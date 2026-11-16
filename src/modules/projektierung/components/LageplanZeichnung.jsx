@@ -154,7 +154,9 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
     if (!klickSetzt) return;
     // La fin d'un glissement arrive aussi comme un clic : ce n'est pas un point.
     if (ev.timeStamp - zugEnde.current < 400) return;
-    if (ev.target.closest && ev.target.closest("[data-objekt]")) return;
+    // Un point se pose aussi SUR un objet déjà dessiné (la zone couvre la voie,
+    // et c'est sur la voie qu'on cale) ; seulement pas sur un point déjà posé.
+    if (ev.target.closest && ev.target.closest("[data-referenz]")) return;
     const p = ortImBild(ev);
     if (p) senden(referenzSetzen(z, { x: zehntel(p.x), y: zehntel(p.y), km: null }));
   }
@@ -279,7 +281,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
             {stand.objekte.filter((o) => istLinie(o)).map(linieMalen)}
             {stand.objekte.filter((o) => !istLinie(o) && o.sichtbar).map(symbolMalen)}
             {referenzen.map((r, i) => (
-              <g key={i} data-objekt={`referenz-${i}`} data-anker={`projektierung-lageplan-referenz-${i}`} {...griff({ referenz: i, basisX: r.x, basisY: r.y })}>
+              <g key={i} data-referenz={i} data-anker={`projektierung-lageplan-referenz-${i}`} {...griff({ referenz: i, basisX: r.x, basisY: r.y })}>
                 <circle cx={zehntel(r.x)} cy={zehntel(r.y)} r={e * 0.42} fill={WEISS} fillOpacity="0.6" stroke={BLAU} strokeWidth={e * 0.09} strokeDasharray={strich(r.km == null)} />
                 <line x1={zehntel(r.x - e * 0.7)} y1={zehntel(r.y)} x2={zehntel(r.x + e * 0.7)} y2={zehntel(r.y)} stroke={BLAU} strokeWidth={e * 0.07} />
                 <line x1={zehntel(r.x)} y1={zehntel(r.y - e * 0.7)} x2={zehntel(r.x)} y2={zehntel(r.y + e * 0.7)} stroke={BLAU} strokeWidth={e * 0.07} />
