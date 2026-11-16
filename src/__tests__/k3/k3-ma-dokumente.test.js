@@ -178,3 +178,64 @@ describe("T44.9 P57 A — le portage est dans l'écran VIVANT, derrière ma:prof
     expect(p57aAn()).toBe(false);
   });
 });
+
+// ============================================================
+//  T44 · 42 I5 et 40 C7 — FERMÉS PAR P57 A, ET LA PREUVE EST MÉCANIQUE.
+//
+//  Les deux points demandaient exactement ce que P57 A a porté :
+//    · 42 I5 : « une photo illisible et un refus serveur ne sont plus
+//      confondus » (code mort App.jsx:21644-21649, d9c0e7cda9) → P57 A ② et ③ ;
+//    · 40 C7 : « passwortFehlerText côté salarié » (l'écran du salarié ne
+//      passait pas par le texte clair) → P57 A ④.
+//
+//  Plutôt que de l'affirmer, on le MESURE : la cible doit faire le même geste
+//  que le code mort, sur les mêmes mots. Si quelqu'un modifie l'un sans
+//  l'autre, ces clauses le disent.
+// ============================================================
+describe("T44 · 42 I5 — la photo illisible et le refus serveur, portés tels quels", () => {
+  const PM = lies("modules/ma-profil/ProfilMaquette.jsx");
+  const mort = APP.slice(APP.indexOf("const upFoto=async"), APP.indexOf("const fotoWeg=async"));
+
+  it("le code MORT faisait bien les deux pas séparément — c'est la référence", () => {
+    expect(mort).toMatch(/catch\{e\.target\.value="";return toast\(tt\("Foto konnte nicht verarbeitet werden"\),"err"\);\}/);
+    expect(mort).toMatch(/catch\(err\)\{toast\(tt\(schreibFehlerText\(err\)\),"err"\);\}/);
+  });
+
+  it("la CIBLE fait les mêmes deux pas, avec les mêmes mots (P57 A ②)", () => {
+    const vivant = PM.slice(PM.indexOf("const upFoto = async"), PM.indexOf("const fotoWeg = async"));
+    expect(vivant).toMatch(/catch \{ toast\(tt\("Foto konnte nicht verarbeitet werden"\), "err"\); e\.target\.value = ""; return; \}/);
+    expect(vivant).toMatch(/catch \(err\) \{ toast\(tt\(schreibFehlerText\(err\)\), "err"\); \}/);
+    //  et le chemin d'avant est gardé intact pour la position ÉTEINTE
+    expect(vivant).toMatch(/catch \{ toast\(tt\("Foto konnte nicht verarbeitet werden"\), "err"\); \}/);
+  });
+
+  it("I5 comprend aussi le bulletin : la cible passe par dateiLaden(merken) comme le code mort (P57 A ③)", () => {
+    expect(APP).toMatch(/dateiLaden\(l\.fileId,\{lesen:getFile,merken:true\}\)/);
+    expect(PM).toMatch(/dateiLaden\(l\.fileId, \{ lesen: getFile, merken: true \}\)/);
+  });
+});
+
+describe("T44 · 40 C7 — le texte clair du mot de passe atteint enfin le salarié", () => {
+  const PM = lies("modules/ma-profil/ProfilMaquette.jsx");
+
+  it("l'écran du salarié passe par passwortFehlerText (P57 A ④)", () => {
+    expect(PM).toMatch(/import \{[^}]*passwortFehlerText[^}]*\} from "\.\.\/\.\.\/ma\/profilHilfen\.js"/);
+    expect(PM).toMatch(/p57aAn\(\) \? tt\(passwortFehlerText\(error\)\)/);
+  });
+
+  it("le texte brut du serveur reste la position ÉTEINTE, pas la seule", () => {
+    expect(PM).toMatch(/\(error\.message \|\| tt\("Speichern fehlgeschlagen"\)\)/);
+  });
+
+  it("CONSTAT À ARBITRER : il existe DEUX passwortFehlerText, et ils ne disent pas la même chose", () => {
+    //  src/lib/kontenFehler.js en a un (cité par la fiche 40-C7), src/ma/profilHilfen.js
+    //  en a un autre (celui que l'écran du salarié utilise). Mêmes cas, phrases
+    //  différentes. On NE choisit pas ici : on épingle le doublon pour qu'il ne
+    //  se perde pas, et M6 tranche.
+    const konten = lies("lib/kontenFehler.js"), hilfen = lies("ma/profilHilfen.js");
+    expect(konten).toMatch(/export function passwortFehlerText/);
+    expect(hilfen).toMatch(/export function passwortFehlerText/);
+    expect(konten).toContain("Das neue Passwort muss sich vom alten unterscheiden.");
+    expect(hilfen).toContain("Das neue Passwort muss sich vom bisherigen unterscheiden.");
+  });
+});
