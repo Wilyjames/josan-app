@@ -170,6 +170,7 @@ Vagues, toutes au 44, aucune ne bloque le 43 :
 - NOMS-3b : bancs et fixtures. Avec le même contrôle « expect() égaux » que NOMS-2a.
 - NOMS-3c : scripts.
 - NOMS-3d : docs, dont docs/AUTOPILOT.
+- NOMS-3e (après 3d, M4 rr69 10:18Z) : les 2 sources SORTENT du dépôt. Fichier non suivi + .gitignore, et un banc qui échoue si elles reviennent. L'historique n'est pas réécrit.
 Écrivain unique des remplacements : M1.liaison-m3. M5 pilote, CTRL mesure.
 
 Colonnes : chemin · occurrences · catégorie · vague · registre.
