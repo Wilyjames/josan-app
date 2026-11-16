@@ -8,3 +8,62 @@ ROLLEN-VRAIS-DROITS | les 10 Stellen classées au 42 (6d9e6bce9e) passent à rec
 # INTERRUPTEUR D'OUTIL (M4 22:09Z) : app_config « dispo:import_namen ».an (forme A, NOMS-A) — HORS ETAT-CIBLE (gardes serveur seulement) ; trace = docs/schalter/dispo-import-alias-aus-daten.md + ce registre. Allumage = écrire la ligne en prod = PHRASE du propriétaire.
 # GARDE 44 précisée : l'essai à blanc staging des 2 outils d'import est fait par M4 (verrou), commande et sortie attendue écrites par liaison-m3.
 # NOMS-1 + (M4 22:22Z) : 1 ligne .gitignore « docs/AUTOPILOT/KW44-SAUVEGARDE-*.json » (preuve git check-ignore) — même but que NOMS-1.
+# --- 16.11 14:5xZ, M3 (T44.1, ordre M6 1s93) ---
+HF2 | migration 20261116140100_hf2_wa_ohne_lese_rest.sql : state:wa_ohne dans app_state_lese_rest (permission « * », comme state:wa) + banc hf2-wa-ohne-lese-rest-pglite | M6 | m6/hf2-wa-ohne-1116 @7c9ccd898a | POSÉE EN PROD 14:27Z (hors train, à porter dans le gel 44)
+# BILAN 39-42 (CTRL, travail/M4/controle/BILAN-39-42.md après corrections 10:41Z et 10:59Z) : 43 MANQUANT + 13 PARTIEL = 56 lots. Fiche de chaque lot : travail/M3/fiches/44/<clé>.md
+B44 P1 P12 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 P1 P44 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 P1 P56 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 C8 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 H5 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P37 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P38 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P39 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P48 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P53 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P60 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P64 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P65 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P73 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P74 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 SM-04 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 VW-06 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 FZ-08 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 A23 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 A24 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 B9 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 C10 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 C11 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 I1 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 I2 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 I4 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 K2 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 K3 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 L3 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 P92 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 P103 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 P122 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 PN-18 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 PN-20 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 ST-16 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 KS-03 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 KS-16 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 FZ-05 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 FZ-13 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 FZ-14 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 VW-15 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 SM-09 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 ST-19 | MANQUANT (BILAN 39-42) | fiche en cours | — | ouvert
+B44 P1 P54 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 40 C7 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P44 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P47 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P57 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P58 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 P78 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 VW-04 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 41 FZ-09 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 B14 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 I5 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 P90 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
+B44 42 P94 | PARTIEL (BILAN 39-42) | fiche en cours | — | ouvert
