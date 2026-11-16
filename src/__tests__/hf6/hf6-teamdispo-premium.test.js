@@ -72,6 +72,8 @@ describe("HF6 ② la feuille teamPremium.css", () => {
     const VUE = {
       postfach: ':has(#rail [data-anker="team.rail.post"][aria-current="true"])',
       chats: ':has(#rail [data-anker="team.rail.chats"][aria-current="true"])',
+      meldungen: ':has(#rail [data-anker="team.rail.bell"][aria-current="true"])',
+      aufgaben: ':has(#rail [data-anker="team.rail.aufg"][aria-current="true"])',
       antraege: ':has(#rail [data-anker="team.rail.antr"][aria-current="true"])',
       anforderung: ':has(#rail :is([data-anker="team.rail.outbox"],[data-anker="team.rail.anfr"])[aria-current="true"])',
     };
