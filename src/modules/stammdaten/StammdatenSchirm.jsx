@@ -29,7 +29,7 @@ import { STAMM_ORDNUNG, zielStundenNormal } from "./stammSchirm.js";
 import StammFaulBlock from "./StammFaulBlock.jsx";
 import StammKopf from "./StammKopf.jsx";
 import { StundensatzAbweichungen } from "../lohn/components/StundensatzMatrix.jsx";
-import { URLAUB_NICHT_ERFASST, urlaubAnspruchAusFiche, urlaubSaisieFestAn } from "../verwaltung/urlaubSaisieFest.js";
+import { URLAUB_NICHT_ERFASST, urlaubAnspruchAusFiche, urlaubSaisieFestAn, urlaubAnspruchVorschlag } from "../verwaltung/urlaubSaisieFest.js";
 import { VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_MIN, VORSCHAU_HORIZONT_STANDARD, vorschauHorizont } from "../../lib/vorschauAblauf.js";
 import { VORSCHAU_SATZ, regimeVorschau, registerFortschritt, vorschauSatz } from "../verwaltung/regimeVorschau.js";
 import VerbundenTiroir from "./VerbundenTiroir.jsx";
@@ -1140,7 +1140,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           {/* 26.10.2026 — la colonne « Sprache » (S21) est partie : la maison ne parle plus qu'allemand ; `m.sprache` reste en base, l'écran l'ignore. */}
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
-          <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={urlaubSaisieFestAn()?tt(URLAUB_NICHT_ERFASST):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))} title={urlaubSaisieFestAn()?tt("Urlaubsanspruch pro Jahr — leer = nicht erfasst (kein Wert aus dem Vertrag)"):tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
+          <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={urlaubSaisieFestAn()?(urlaubAnspruchVorschlag(m)==null?tt(URLAUB_NICHT_ERFASST):`${tt(URLAUB_NICHT_ERFASST)} · ${tt("Vorschlag")} ${urlaubAnspruchVorschlag(m)}`):(vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m)))} title={urlaubSaisieFestAn()?(urlaubAnspruchVorschlag(m)==null?tt("Urlaubsanspruch pro Jahr — leer = nicht erfasst (kein Wert aus dem Vertrag)"):`${tt("Urlaubsanspruch pro Jahr — leer = nicht erfasst; der Vertrag schlägt vor")}: ${urlaubAnspruchVorschlag(m)} (Lohn-Einstellungen)`):tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
             pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>{upd(m.id,"urlaubTage",zahlWert(v));urlaubAnspruchAusFiche(m.id,zahlWert(v)).catch((e)=>console.warn("[urlaub] Konto",e));}}/></td>{/* 25.10 (Wilfrid) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
           {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;if(stand.st==="doppelt")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
