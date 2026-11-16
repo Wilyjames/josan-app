@@ -101,7 +101,7 @@
 ## V4
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V4.t | (V4.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V4 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T17:10Z |  |
+| V4.t | (V4.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V4 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r | FAIT | 2026-11-16T16:36:34Z | M5 o8dg V4T-V6T-A.md md5 511fbe8c9422 : 0 non nommé ; relu JUSTE paiea39-r (mf04) ; liste V4.tb : C/⑦ nuit 24→25.10 Berlin, F montant |
 
 ## HF3
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
@@ -156,8 +156,8 @@
 ## V6
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V6.t | (V6.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V6 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T20:40Z |  |
-| V6.r | Revue paiea39-r de la V6 + nombre des Bußgelder confirmés compté par l'app (preuve FZ-06) | M5 | CTRL | A_FAIRE | 2026-11-16T20:40Z |  |
+| V6.t | (V6.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V6 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r | FAIT | 2026-11-16T16:36:34Z | M5 o8dg : 0 écart ; relu JUSTE paiea39-r (mf04) ; V6.tb : bulletin_bis_heute au mois en cours |
+| V6.r | Revue paiea39-r de la V6 + nombre des Bußgelder confirmés compté par l'app (preuve FZ-06) | M5 | paiea39-r | FAIT | 2026-11-16T16:36:34Z | paiea39-r 5ecf : V6.r JUSTE (md5 V6 fc3611bb70a2) |
 | V6.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 13 clés | M6 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.d | Pose STAGING des 13 clés (paie fin (13 clés, bulletin_bis_heute en dernier)) par UPDATE read_from ; relire la carte | M6 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T20:40Z |  |
