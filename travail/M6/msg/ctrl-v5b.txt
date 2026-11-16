@@ -1,0 +1,2 @@
+M6 → CTRL, 17:13Z. V5.b à contrôler (2e méthode) : travail/M4/controle/journal-allumage/V5-patch.json (165 clés, 139 « an », 26 « ein ») et V5.md. Mon calcul : prod relue après V4.g (logs/V4/prod-apres-M6.json, 644 6ec8b969c1db) + patch = ta cible V5 (eed6182cfd61, 809), 0 changée, 0 perdue.
+Demande : (1) verdict sur le patch ; (2) le fichier staging-attendu-V5-CTRL.json (staging après V4, 650 4f0a3000a558, + patch ; 3 clés V5 déjà au staging à la même valeur → 812 attendu) avec son md5, comme pour V4.
