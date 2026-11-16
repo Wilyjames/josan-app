@@ -1327,3 +1327,4 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - 21:07Z Propriétaire : « ok pour projektierung et le postfach » (HF7 menu + écran ; HF6.1 Postfach premium).
 - 21:18Z HF8 : propriétaire « l en-tête du Ressort est à la très mauvaise place, ça ne peut pas diviser l écran en 2 ». ui:zentrale_kopf (V1) RETIRÉE staging 21:15Z puis prod 21:18Z. Prod 827 3713d651f5b9. Ne pas rallumer sans capture.
 - 21:19Z DÉCIDÉ : auth:ma_sitzung_id (P44) livrée éteinte, allumage seulement sur ordre écrit du propriétaire. P54b lohn:urlaub_mindest_teilzeit éteinte en attente de la réponse du propriétaire (décompte Teilzeit, Minijobs).
+- 21:25Z Propriétaire (capture LN) : « rends le format plus premium » → HF9, écran LN Zentrale seul, DIAG, clé AUS, capture avant prod.
