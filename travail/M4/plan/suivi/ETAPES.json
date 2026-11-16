@@ -1089,7 +1089,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "témoin lancé 16:45Z en lecture seule, en avance sur V4.e ; marqué après V4.e",
+   "note": "témoin réel rendu 17:01Z (travail/M6/T43/V4TB-resultat.md) : 0 non nommé ; 19 clés non exercées (0 Schicht confirmée en oct.) ; seul écart buero_fixgehalt_unbezahlt (1 champ, payé inchangé) ; attente comparaison M5",
    "id": "V4.tb",
    "phase": "V4",
    "quoi": "(V4.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V4.t et ECARTS-PAIE-43",
