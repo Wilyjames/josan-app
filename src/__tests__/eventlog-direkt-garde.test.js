@@ -68,6 +68,7 @@ const SCHIRM = "sonde d'écran : l'app joue ses propres gestes ; la sonde LIT ou
 //  LECTEURS (et fichiers qui ne font que NOMMER le journal), chacun avec sa raison.
 export const LESER = {
   "scripts/db-test.mjs": "banc LOCAL (PGlite) : pose et efface des clés eventlog d'essai dans sa propre base, jamais une base réelle",
+  "scripts/dispo/woche-ersetzen-tabellen.mjs": "T44 (16.11) : écrivait sa trace dans le texte de state:eventlog ; la trace passe désormais par verlaufAnhaengen (profil nommé, essai à blanc avant, secours sinon) ; nomme le journal en commentaire seulement — banc src/__tests__/t44/woche-ersetzen-tabellen-verlauf.test.js",
   "scripts/domaenen/bestand.mjs": "mesure : regroupe les clés state:eventlog* par famille (select)",
   "scripts/domaenen/verlauf-messung.mjs": "mesure du Verlauf : compte les clés state:eventlog* (select)",
   "scripts/ext08-tarif/deeplink-druck-bank.mjs": "commentaire : le journal écrit par l'app après un geste",

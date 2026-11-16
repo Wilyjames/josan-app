@@ -30,7 +30,7 @@
 //       `anlegen: false`) ; la liste reste ce qu'elle est, l'outil imprime
 //       son compte avant et après (il ne touche jamais app:stammdaten).
 //       Un nom sans fiche reste écrit tel que le classeur le porte, SANS
-//       identifiant, listé pour que Wilfrid tranche.
+//       identifiant, listé pour que le Proprietaire tranche.
 //    ② LE MATÉRIEL est rattaché à l'article du Lager par l'autorité de la
 //       clause 555 (`artikelZuName`, modules/material/materialName.js) :
 //       l'identifiant est posé et le nom prend l'orthographe de
@@ -73,7 +73,13 @@ import * as XLSX from "xlsx";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
-import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+import { verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
+//  T44 · eventlog (16.11.2026, M6 me9p) : la trace ne s'écrit plus dans le texte de
+//  state:eventlog (invisible pour l'app quand read_from.verlauf = tables, R6) ; elle
+//  passe par verlaufAnhaengen (le cadre des réparations) : profil nommé, essai à
+//  blanc AVANT, trace APRÈS, sinon fichier de secours et rc 1.
+import { verlaufAnhaengen, verlaufPorte, verlaufProbe, akteurPruefen, Ende as RahmenEnde } from "../reparatur/_rahmen.mjs";
+import { secoursSchreiben } from "../lib/verlaufSecours.mjs";
 import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, alleNamenAufloesen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { artikelZuName, einheitlicherName } from "../../src/modules/material/materialName.js";
 import { planStandStempeln } from "../../src/lib/planStand.js";
@@ -159,6 +165,12 @@ async function main() {
   console.log(`argv : ${process.argv.slice(2).join(" ")}`);
   const weltKurz = argOf("welt");
   if (!["prod", "staging"].includes(weltKurz)) { console.error("REFUS : --welt=prod ou --welt=staging, sans valeur par défaut."); process.exit(2); }
+  //  T44 · eventlog : écrire = un profil NOMMÉ (il porte la trace au Verlauf) ;
+  //  refusé avant toute connexion, avant même la référence du .env.
+  if (hatFlag("anwenden") && !argOf("wiederherstellen") && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(argOf("akteur"))) {
+    console.error("REFUS : --akteur=<uuid> est obligatoire pour écrire (le profil qui porte l'écriture et sa trace au Verlauf, nommé). Rien n'est écrit.");
+    process.exit(2);
+  }
   const welt = REF_NAME[weltKurz];
   if (!refs[welt]) { console.error(`REFUS : aucune référence pour « ${welt} » dans le .env du dépôt.`); process.exit(2); }
 
@@ -247,7 +259,7 @@ async function main() {
   const sids = sidsUebernehmen(alt, neu);
 
   //  Le matériel, rattaché par l'autorité de la clause 555 — précédée des
-  //  noms que Wilfrid a DÉJÀ tranchés le 16.10 (« Rattache les 7 FA à FA
+  //  noms que le Proprietaire a DÉJÀ tranchés le 16.10 (« Rattache les 7 FA à FA
   //  Normal », « Rattache les 2 ATWS à ATWS Zollner »), gardés « pour les
   //  prochains classeurs » dans kw43-material-artikel.mjs. La clause 555
   //  les laisse exprès ambigus ; la décision, elle, est prise.
@@ -282,7 +294,7 @@ async function main() {
   console.log(`  avant    : ${vorher.kaesten} Kästen, ${vorher.schichten} Schichten, ${vorher.personen} affectations, ${vorher.material} matériels`);
   console.log(`  après    : ${nachher.kaesten} Kästen, ${nachher.schichten} Schichten, ${nachher.personen} affectations, ${nachher.material} matériels`);
   console.log(`  Baustellen après : ${nachher.baustellen.join(" · ")}`);
-  console.log(`\n  NOMS TRANCHÉS par Wilfrid (${entschieden.length} cases) :`);
+  console.log(`\n  NOMS TRANCHÉS par le Proprietaire (${entschieden.length} cases) :`);
   for (const n of entschieden) console.log(`    · Kasten ${n.bi}, jour ${n.d}, ${n.feld} : « ${n.von} » → « ${n.nach} »`);
   const nachArt = (a) => namen.filter((n) => n.art === a);
   const zaehl = (a) => nachArt(a).length;
@@ -292,13 +304,13 @@ async function main() {
   console.log(`\n  NOMS INCOMPLETS RELIÉS À LEUR SEULE FICHE PROCHE (${aufgeloest.verknuepft.length}) :`);
   for (const v of aufgeloest.verknuepft) console.log(`    · « ${v.roh} » → « ${v.nach} » (${v.maId}) × ${v.zellen}`);
   const offen = [...nachArt("unbekannt"), ...nachArt("mehrdeutig")];
-  console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Wilfrid — AUCUNE fiche créée (${offen.length}) :`);
+  console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par le Proprietaire — AUCUNE fiche créée (${offen.length}) :`);
   for (const n of offen) console.log(`    ! ${n.art.padEnd(10)} « ${n.roh} » × ${n.zellen}${n.kandidaten.length ? `   fiches proches : ${n.kandidaten.join(" ; ")}` : "   aucune fiche proche"}`);
   console.log(`\n  MATÉRIEL RATTACHÉ AU LAGER (${matZu.length} lignes) :`);
   const matCompte = {};
   for (const u of matZu) { const c = `« ${u.von} » → « ${u.nach} » (${u.artikelId}, ${u.weg})`; matCompte[c] = (matCompte[c] || 0) + 1; }
   for (const [c, n] of Object.entries(matCompte)) console.log(`    · ${n}× ${c}`);
-  console.log(`  MATÉRIEL LAISSÉ TEL QUEL, à trancher par Wilfrid (${matOffen.length} lignes) :`);
+  console.log(`  MATÉRIEL LAISSÉ TEL QUEL, à trancher par le Proprietaire (${matOffen.length} lignes) :`);
   const matOffenCompte = {};
   for (const g of matOffen) { const c = `« ${g.name} »${g.kandidaten.length ? ` — candidats : ${g.kandidaten.join(" ; ")}` : " — aucun article proche"}`; matOffenCompte[c] = (matOffenCompte[c] || 0) + 1; }
   for (const [c, n] of Object.entries(matOffenCompte)) console.log(`    ! ${n}× ${c}`);
@@ -315,8 +327,19 @@ async function main() {
 
   //  ⑥ LA PHOTO dans la base, relue, puis l'écriture.
   const photoKey = `${PHOTO_PREFIX}${ts}`;
+  //  T44 · eventlog : le profil nommé, puis la trace éprouvée à blanc (annulée)
+  //  AVANT la photo et toute écriture.
+  let akteurId;
+  try { akteurId = await akteurPruefen(verlaufPorte(sql, welt), argOf("akteur").toLowerCase()); }
+  catch (e) { if (e instanceof RahmenEnde) { console.error(e.message); process.exit(e.code || 2); } throw e; }
+  const spur = verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: klassor.split(/[\\/]/).pop() },
+    details: `${tag} posée depuis l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; ${matZu.length} matériels rattachés au Lager, ${matOffen.length} laissés ; aucune fiche créée ; photo ${photoKey}`,
+    grund: "Ordre du Proprietaire du 24.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` });
+  const vp = await verlaufProbe(verlaufPorte(sql, welt), akteurId, [spur]);
+  if (!vp.ok) { console.error(`REFUS : la trace serait refusée par la porte du Verlauf (essai à blanc annulé) : ${vp.fehler}\n  Rien n'est écrit.`); process.exit(2); }
+  console.log("  essai à blanc de la trace (verlauf_anhaengen, annulé) : acceptée");
   await anlegen(welt, photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG,
-    grund: "Ordre de Wilfrid du 24.10.2026 : la KW 44 remplacée par l'onglet du classeur Dispo (9)", tags: [tag],
+    grund: "Ordre du Proprietaire du 24.10.2026 : la KW 44 remplacée par l'onglet du classeur Dispo (9)", tags: [tag],
     schluessel: { "plan:index": { value: index.value, version: index.version },
       ...(kvWoche ? { [`plan:week:${tag}`]: { value: kvWoche.value, version: kvWoche.version } } : {}) },
     tabellen: { tag, monday: montagIso, woche: amServer ? amServer.woche : null } }));
@@ -341,18 +364,16 @@ async function main() {
     console.log(`  · plan:index : « ${tag} » ajouté à sa place chronologique`);
   }
 
-  try {
-    const log = await lesen(welt, EVENTLOG_KEY);
-    if (!log) console.log(`ATTENTION : ${EVENTLOG_KEY} absente, la trace n'est pas posée.`);
-    else {
-      const eintrag = verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: klassor.split(/[\\/]/).pop() },
-        details: `${tag} posée depuis l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; ${matZu.length} matériels rattachés au Lager, ${matOffen.length} laissés ; aucune fiche créée ; photo ${photoKey}`,
-        grund: "Ordre de Wilfrid du 24.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` });
-      const log2 = eventlogAnhaengen(Array.isArray(jsonOderNull(log.value)) ? jsonOderNull(log.value) : [], eintrag).neu;
-      await schreiben(welt, EVENTLOG_KEY, JSON.stringify(log2), log.version);
-      console.log("  · trace posée au Verlauf");
-    }
-  } catch (e) { console.log(`ATTENTION : la trace a échoué (${e && e.message ? e.message : e}). La semaine EST écrite.`); }
+  //  T44 · eventlog : la trace au Verlauf par la porte de l'app (verlauf_anhaengen,
+  //  relue dans event_log) ; un échec garde la trace COMPLÈTE au fichier de secours,
+  //  et l'outil finit en rc 1 après la relecture et le rapport.
+  let spurFehler = null;
+  try { await verlaufAnhaengen(verlaufPorte(sql, welt), akteurId, spur, { schonGetan: `La semaine ${tag} EST écrite. Photo ${photoKey}.` }); }
+  catch (e) {
+    spurFehler = e && e.message ? e.message : String(e);
+    try { secoursSchreiben({ weltKurz, ts, werkzeug: WERKZEUG, akteur: akteurId, photo: photoKey, fehler: spurFehler, spuren: [spur] }); }
+    catch (x) { console.error(`ÉCHEC : le fichier de secours n'a pas pu être écrit (${x && x.message ? x.message : x}). Trace attendue : ${spur.id} ${spur.aktion}`); }
+  }
 
   //  RELECTURE : la semaine telle que le serveur la rend désormais.
   const nachLesen = await wocheLesen(welt, tag);
@@ -367,6 +388,7 @@ async function main() {
     rueckweg: `node scripts/dispo/woche-ersetzen-tabellen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden` }, null, 2), "utf8");
   console.log(`\nFait. Rapport : ${rapport}`);
   console.log(`Retour possible : node scripts/dispo/woche-ersetzen-tabellen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);
+  if (spurFehler) { console.error(`ÉCHEC : la semaine ${tag} EST écrite, mais sa trace au Verlauf manque (fichier de secours ci-dessus).`); process.exit(1); }
   process.exit(0);
 }
 
