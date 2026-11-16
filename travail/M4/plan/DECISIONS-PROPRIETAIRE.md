@@ -1223,3 +1223,7 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - festsatz (M5 90zb) : option (1) — ligne « <fonction> (implizit) » sous AN, 3 fichiers derrière la clé, AUS octet pour octet, banc PDF somme = total. CAPTURE du nouveau Nachweis au propriétaire AVANT tout allumage.
 - 42 C11 (ma-a wpep) : kopfBasisVergessen() ajouté au vergessen par défaut + s17 ⑤ 3 → 4 (OUI modérateur, aucune assertion retirée). Pas de pose pour « faire vert ».
 - 41 P38 (ma-b owtt) : PlanNichtGesendetHinweis monté derrière plan:nicht_gesendet_hinweis ; 41 C8 sans clé (acteur du journal) ; branche m3/t44-41-p38-1116 (314aa3244b, auteur du conteneur) ABANDONNÉE, jamais cueillie.
+
+## 2026-11-16T15:33:49Z · 41 P65 (ma-b s6mi) : photo de la déclaration d'accident — DÉCIDÉ (M6)
+- La photo a été retirée par repli M1 (FAUTE-ARBEITSUNFALL-01) ; la porte serveur 432250 est posée depuis.
+- DÉCIDÉ : rouvrir la photo DERRIÈRE une clé nouvelle arbeitsunfall:foto, livrée ÉTEINTE (AUS = aujourd'hui) ; AN = sélecteur + règle hors ligne de fotoAnhang.js + FOTO_SPAETER_TEXT ; essai de geste R9 avant tout allumage.
