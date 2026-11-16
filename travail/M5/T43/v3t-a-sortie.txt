@@ -1,0 +1,92 @@
+# 2026-10 · stabilité AUS vs AUS : écart=non champs=0
+# 2026-10 · lignes Lohn-Monat=4 · lignes kategorien=7 · champs comparés=2023
+2026-10	abwesenheit:resturlaub_spalte	écart=non	champs=0	lignes=0	blocs={}
+2026-10	antraege:gespraech_glocke	écart=non	champs=0	lignes=0	blocs={}
+2026-10	buero:alter_monat_sperre	écart=non	champs=0	lignes=0	blocs={}
+2026-10	buero:datev_vermerk_monat	écart=non	champs=0	lignes=0	blocs={}
+2026-10	buero:monat_uebernehmen_sammel	écart=non	champs=0	lignes=0	blocs={}
+2026-10	durchfuehrung:krank_zurueck_melden	écart=non	champs=0	lignes=0	blocs={}
+2026-10	eigen_eintrag	écart=non	champs=0	lignes=0	blocs={}
+2026-10	eigen_zeile	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn.abschluss_journal_nur_anfuegen	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:abrechnung_nur_lohn	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:algo_okt_1114	écart=oui	champs=51	lignes=8	blocs={"lohnMonat":12,"nachweis":36,"kategorien":3}
+2026-10	lohn:bestaetigt_ein_richter	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:brutto_hinweis	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:buero_einsatz_rueckfrage_1114	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:buero_satz_ein_ort	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:buero_ueberlappung_server	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:einstellungen	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:export_gesamt_csv	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:feiertag_stundengenau	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:minijob_baustelle_mindest	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:monat_geteilt	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:nachweis_eigene_zeilen_1114	écart=oui	champs=8	lignes=4	blocs={"nachweis":8}
+2026-10	lohn:segment_merken	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:sperre_failclosed	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:urlaub_kuerzung_ausblenden	écart=non	champs=0	lignes=0	blocs={}
+2026-10	lohn:urlaub_ohne_vertrag_unbezahlt	écart=oui	champs=16	lignes=3	blocs={"lohnMonat":7,"nachweis":9}
+2026-10	lohn_grundlage_ausgleich	écart=non	champs=0	lignes=0	blocs={}
+2026-10	stunden_ohne_plan_write	écart=non	champs=0	lignes=0	blocs={}
+2026-10	urlaub:jahreswechsel_18h	écart=non	champs=0	lignes=0	blocs={}
+2026-10	urlaub:kontojahr_anzeige	écart=non	champs=0	lignes=0	blocs={}
+2026-10	urlaub:op_id_einmal	écart=non	champs=0	lignes=0	blocs={}
+2026-10	urlaub:uebertrag_verfall_waechter	écart=non	champs=0	lignes=0	blocs={}
+2026-10	verlauf:austritt_satz_maske	écart=non	champs=0	lignes=0	blocs={}
+2026-10	zeit:ist_hinweis_strikt	écart=non	champs=0	lignes=0	blocs={}
+2026-10	zeit:ist_person_zuordnen	écart=non	champs=0	lignes=0	blocs={}
+2026-10	zeit:nachmeldung_reklamation	écart=non	champs=0	lignes=0	blocs={}
+2026-10	zeit:schicht_fahrt_nachtrag	écart=non	champs=0	lignes=0	blocs={}
+2026-10	__TOUTES__	écart=oui	champs=71	lignes=13	blocs={"lohnMonat":19,"nachweis":49,"kategorien":3}
+# 2026-12 · stabilité AUS vs AUS : écart=non champs=0
+# 2026-12 · lignes Lohn-Monat=4 · lignes kategorien=9 · champs comparés=2382
+2026-12	abwesenheit:resturlaub_spalte	écart=non	champs=0	lignes=0	blocs={}
+2026-12	antraege:gespraech_glocke	écart=non	champs=0	lignes=0	blocs={}
+2026-12	buero:alter_monat_sperre	écart=non	champs=0	lignes=0	blocs={}
+2026-12	buero:datev_vermerk_monat	écart=non	champs=0	lignes=0	blocs={}
+2026-12	buero:monat_uebernehmen_sammel	écart=non	champs=0	lignes=0	blocs={}
+2026-12	durchfuehrung:krank_zurueck_melden	écart=non	champs=0	lignes=0	blocs={}
+2026-12	eigen_eintrag	écart=non	champs=0	lignes=0	blocs={}
+2026-12	eigen_zeile	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn.abschluss_journal_nur_anfuegen	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:abrechnung_nur_lohn	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:algo_okt_1114	écart=oui	champs=55	lignes=12	blocs={"nachweis":26,"bueroKategorien":10,"buero":8,"lohnMonat":8,"kategorien":3}
+2026-12	lohn:bestaetigt_ein_richter	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:brutto_hinweis	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:buero_einsatz_rueckfrage_1114	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:buero_satz_ein_ort	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:buero_ueberlappung_server	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:einstellungen	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:export_gesamt_csv	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:feiertag_stundengenau	écart=oui	champs=39	lignes=6	blocs={"lohnMonat":23,"nachweis":16}
+2026-12	lohn:minijob_baustelle_mindest	écart=oui	champs=10	lignes=2	blocs={"lohnMonat":6,"nachweis":4}
+2026-12	lohn:monat_geteilt	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:nachweis_eigene_zeilen_1114	écart=oui	champs=8	lignes=4	blocs={"nachweis":8}
+2026-12	lohn:segment_merken	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:sperre_failclosed	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:urlaub_kuerzung_ausblenden	écart=non	champs=0	lignes=0	blocs={}
+2026-12	lohn:urlaub_ohne_vertrag_unbezahlt	écart=oui	champs=16	lignes=3	blocs={"lohnMonat":7,"nachweis":9}
+2026-12	lohn_grundlage_ausgleich	écart=non	champs=0	lignes=0	blocs={}
+2026-12	stunden_ohne_plan_write	écart=non	champs=0	lignes=0	blocs={}
+2026-12	urlaub:jahreswechsel_18h	écart=non	champs=0	lignes=0	blocs={}
+2026-12	urlaub:kontojahr_anzeige	écart=non	champs=0	lignes=0	blocs={}
+2026-12	urlaub:op_id_einmal	écart=non	champs=0	lignes=0	blocs={}
+2026-12	urlaub:uebertrag_verfall_waechter	écart=non	champs=0	lignes=0	blocs={}
+2026-12	verlauf:austritt_satz_maske	écart=non	champs=0	lignes=0	blocs={}
+2026-12	zeit:ist_hinweis_strikt	écart=non	champs=0	lignes=0	blocs={}
+2026-12	zeit:ist_person_zuordnen	écart=non	champs=0	lignes=0	blocs={}
+2026-12	zeit:nachmeldung_reklamation	écart=non	champs=0	lignes=0	blocs={}
+2026-12	zeit:schicht_fahrt_nachtrag	écart=non	champs=0	lignes=0	blocs={}
+2026-12	__TOUTES__	écart=oui	champs=126	lignes=23	blocs={"lohnMonat":44,"nachweis":61,"bueroKategorien":10,"buero":8,"kategorien":3}
+
+# chemins (motifs) des champs qui changent — sans valeur :
+2026-10 lohn:algo_okt_1114: lohnMonat.rows.#.brutto | lohnMonat.rows.#.katStunden | lohnMonat.rows.#.katBetrag | lohnMonat.rows.#.bruttoGerundet | nachweis.<MA>.kopf.grundlohnStunden | nachweis.<MA>.kopf.gesLohnStunden | nachweis.<MA>.zaehler.kategorien.up | nachweis.<MA>.lohnkosten.grundlohn.stunden | nachweis.<MA>.lohnkosten.grundlohn.summe | nachweis.<MA>.lohnkosten.stdUndZulagen | nachweis.<MA>.lohnkosten.gesamt | nachweis.<MA>.azk.ist | nachweis.<MA>.azk.abbauOhneSaldo | nachweis.<MA>.azk.entscheid.abbau.defizit | nachweis.<MA>.azk.entscheid.abbau.vorschlagRoh | nachweis.<MA>.kontrollen.summeZeilen | nachweis.<MA>.kontrollen.summeZaehler | lohnMonat.rows.#.katJe.up.kuerzel | lohnMonat.rows.#.katJe.up.stunden | lohnMonat.rows.#.katJe.up.bezahlt | lohnMonat.rows.#.katJe.up.satz | lohnMonat.rows.#.katJe.up.summe | lohnMonat.rows.#.katTage.#.datum | lohnMonat.rows.#.katTage.#.kuerzel | lohnMonat.rows.#.katTage.#.stunden | nachweis.<MA>.zeilen.#.art | nachweis.<MA>.zeilen.#.datum | nachweis.<MA>.zeilen.#.tagKurz | nachweis.<MA>.zeilen.#.als | nachweis.<MA>.zeilen.#.code | nachweis.<MA>.zeilen.#.kategorie | nachweis.<MA>.zeilen.#.von | nachweis.<MA>.zeilen.#.bis | nachweis.<MA>.zeilen.#.pause | nachweis.<MA>.zeilen.#.std | nachweis.<MA>.zeilen.#.uez | nachweis.<MA>.zeilen.#.nz | nachweis.<MA>.zeilen.#.sz | nachweis.<MA>.zeilen.#.fz | nachweis.<MA>.zeilen.#.baustelle
+2026-10 lohn:nachweis_eigene_zeilen_1114: nachweis.<MA>.lohnkosten.grundlohn.stunden | nachweis.<MA>.lohnkosten.grundlohn.summe | nachweis.<MA>.lohnkosten.eigeneZeilen
+2026-10 lohn:urlaub_ohne_vertrag_unbezahlt: lohnMonat.rows.#.brutto | lohnMonat.rows.#.katStunden | lohnMonat.rows.#.katBetrag | lohnMonat.rows.#.katJe.urlaub.bezahlt | lohnMonat.rows.#.katJe.urlaub.satz | lohnMonat.rows.#.katJe.urlaub.summe | lohnMonat.rows.#.bruttoGerundet | nachweis.<MA>.kopf.grundlohnStunden | nachweis.<MA>.kopf.gesLohnStunden | nachweis.<MA>.lohnkosten.grundlohn.stunden | nachweis.<MA>.lohnkosten.grundlohn.summe | nachweis.<MA>.lohnkosten.kategorien.urlaub.bezahlt | nachweis.<MA>.lohnkosten.kategorien.urlaub.satz | nachweis.<MA>.lohnkosten.kategorien.urlaub.summe | nachweis.<MA>.lohnkosten.stdUndZulagen | nachweis.<MA>.lohnkosten.gesamt
+2026-10 __TOUTES__: lohnMonat.rows.#.brutto | lohnMonat.rows.#.katStunden | lohnMonat.rows.#.katBetrag | lohnMonat.rows.#.katJe.urlaub.bezahlt | lohnMonat.rows.#.katJe.urlaub.satz | lohnMonat.rows.#.katJe.urlaub.summe | lohnMonat.rows.#.bruttoGerundet | nachweis.<MA>.lohnkosten.grundlohn.stunden | nachweis.<MA>.lohnkosten.grundlohn.summe | nachweis.<MA>.kopf.grundlohnStunden | nachweis.<MA>.kopf.gesLohnStunden | nachweis.<MA>.lohnkosten.kategorien.urlaub.bezahlt | nachweis.<MA>.lohnkosten.kategorien.urlaub.satz | nachweis.<MA>.lohnkosten.kategorien.urlaub.summe | nachweis.<MA>.lohnkosten.stdUndZulagen | nachweis.<MA>.lohnkosten.gesamt | nachweis.<MA>.zaehler.kategorien.up | nachweis.<MA>.azk.ist | nachweis.<MA>.azk.abbauOhneSaldo | nachweis.<MA>.azk.entscheid.abbau.defizit | nachweis.<MA>.azk.entscheid.abbau.vorschlagRoh | nachweis.<MA>.kontrollen.summeZeilen | nachweis.<MA>.kontrollen.summeZaehler | lohnMonat.rows.#.katJe.up.kuerzel | lohnMonat.rows.#.katJe.up.stunden | lohnMonat.rows.#.katJe.up.bezahlt | lohnMonat.rows.#.katJe.up.satz | lohnMonat.rows.#.katJe.up.summe | lohnMonat.rows.#.katTage.#.datum | lohnMonat.rows.#.katTage.#.kuerzel | lohnMonat.rows.#.katTage.#.stunden | nachweis.<MA>.lohnkosten.eigeneZeilen | nachweis.<MA>.zeilen.#.art | nachweis.<MA>.zeilen.#.datum | nachweis.<MA>.zeilen.#.tagKurz | nachweis.<MA>.zeilen.#.als | nachweis.<MA>.zeilen.#.code | nachweis.<MA>.zeilen.#.kategorie | nachweis.<MA>.zeilen.#.von | nachweis.<MA>.zeilen.#.bis
+2026-12 lohn:algo_okt_1114: nachweis.<MA>.zaehler.kategorien.up | nachweis.<MA>.kontrollen.summeZeilen | nachweis.<MA>.kontrollen.summeZaehler | bueroKategorien.<MA>.#.datum | bueroKategorien.<MA>.#.kuerzel | bueroKategorien.<MA>.#.buero | buero.<MA>.betrag | buero.<MA>.abwesenheit.stunden | buero.<MA>.abwesenheit.betrag | lohnMonat.rows.#.katJe.up.kuerzel | lohnMonat.rows.#.katJe.up.stunden | lohnMonat.rows.#.katJe.up.bezahlt | lohnMonat.rows.#.katJe.up.satz | lohnMonat.rows.#.katJe.up.summe | lohnMonat.rows.#.katTage.#.datum | lohnMonat.rows.#.katTage.#.kuerzel | lohnMonat.rows.#.katTage.#.stunden | nachweis.<MA>.zeilen.#.art | nachweis.<MA>.zeilen.#.datum | nachweis.<MA>.zeilen.#.tagKurz | nachweis.<MA>.zeilen.#.als | nachweis.<MA>.zeilen.#.code | nachweis.<MA>.zeilen.#.kategorie | nachweis.<MA>.zeilen.#.von | nachweis.<MA>.zeilen.#.bis | nachweis.<MA>.zeilen.#.pause | nachweis.<MA>.zeilen.#.std | nachweis.<MA>.zeilen.#.uez | nachweis.<MA>.zeilen.#.nz | nachweis.<MA>.zeilen.#.sz | nachweis.<MA>.zeilen.#.fz | nachweis.<MA>.zeilen.#.baustelle | nachweis.<MA>.zeilen.#.vma | nachweis.<MA>.zeilen.#.verdraengt | nachweis.<MA>.zeilen.#.satz | nachweis.<MA>.lohnkosten.kategorien.up.kuerzel | nachweis.<MA>.lohnkosten.kategorien.up.stunden | nachweis.<MA>.lohnkosten.kategorien.up.bezahlt | nachweis.<MA>.lohnkosten.kategorien.up.satz | nachweis.<MA>.lohnkosten.kategorien.up.summe
+2026-12 lohn:feiertag_stundengenau: lohnMonat.rows.#.zuschlagSum | lohnMonat.rows.#.brutto | lohnMonat.rows.#.zuschlaege.Feiertagszuschlag.h | lohnMonat.rows.#.zuschlaege.Feiertagszuschlag.eur | lohnMonat.rows.#.rows.#.L.zuschlaege.sum | lohnMonat.rows.#.rows.#.L.brutto | lohnMonat.rows.#.rows.#.L.zuschlaege.list.#.h | lohnMonat.rows.#.rows.#.L.zuschlaege.list.#.eur | lohnMonat.rows.#.bruttoGerundet | nachweis.<MA>.zeilen.#.fz | nachweis.<MA>.zeilen.#.zuTeile.#.h | nachweis.<MA>.lohnkosten.zuschlaege.fz.stunden | nachweis.<MA>.lohnkosten.zuschlaege.fz.summe | nachweis.<MA>.lohnkosten.zuschlaege.fz.versionen.#.stunden | nachweis.<MA>.lohnkosten.zuschlaege.fz.versionen.#.summe | nachweis.<MA>.lohnkosten.stdUndZulagen | nachweis.<MA>.lohnkosten.gesamt | lohnMonat.rows.#.rows.#.L.zuschlaege.list.#.name | lohnMonat.rows.#.rows.#.L.zuschlaege.list.#.lohnart | lohnMonat.rows.#.rows.#.L.zuschlaege.list.#.proz | nachweis.<MA>.zeilen.#.zuTeile.#.spalte | nachweis.<MA>.zeilen.#.zuTeile.#.prozent
+2026-12 lohn:minijob_baustelle_mindest: lohnMonat.rows.#.brutto | lohnMonat.rows.#.bruttoGerundet | nachweis.<MA>.lohnkosten.gesamt | lohnMonat.rows.#.mindestTage | lohnMonat.rows.#.mindestMin | lohnMonat.rows.#.mindest | lohnMonat.rows.#.mindestLohnart | nachweis.<MA>.lohnkosten.mindest | nachweis.<MA>.lohnkosten.mindestTage | nachweis.<MA>.lohnkosten.mindestMin
+2026-12 lohn:nachweis_eigene_zeilen_1114: nachweis.<MA>.lohnkosten.grundlohn.stunden | nachweis.<MA>.lohnkosten.grundlohn.summe | nachweis.<MA>.lohnkosten.eigeneZeilen
+2026-12 lohn:urlaub_ohne_vertrag_unbezahlt: lohnMonat.rows.#.brutto | lohnMonat.rows.#.katStunden | lohnMonat.rows.#.katBetrag | lohnMonat.rows.#.katJe.urlaub.bezahlt | lohnMonat.rows.#.katJe.urlaub.satz | lohnMonat.rows.#.katJe.urlaub.summe | lohnMonat.rows.#.bruttoGerundet | nachweis.<MA>.kopf.grundlohnStunden | nachweis.<MA>.kopf.gesLohnStunden | nachweis.<MA>.lohnkosten.grundlohn.stunden | nachweis.<MA>.lohnkosten.grundlohn.summe | nachweis.<MA>.lohnkosten.kategorien.urlaub.bezahlt | nachweis.<MA>.lohnkosten.kategorien.urlaub.satz | nachweis.<MA>.lohnkosten.kategorien.urlaub.summe | nachweis.<MA>.lohnkosten.stdUndZulagen | nachweis.<MA>.lohnkosten.gesamt
+2026-12 __TOUTES__: lohnMonat.rows.#.zuschlagSum | lohnMonat.rows.#.brutto | lohnMonat.rows.#.zuschlaege.Feiertagszuschlag.h | lohnMonat.rows.#.zuschlaege.Feiertagszuschlag.eur | lohnMonat.rows.#.rows.#.L.zuschlaege.sum | lohnMonat.rows.#.rows.#.L.brutto | lohnMonat.rows.#.rows.#.L.zuschlaege.list.#.h | lohnMonat.rows.#.rows.#.L.zuschlaege.list.#.eur | lohnMonat.rows.#.bruttoGerundet | lohnMonat.rows.#.katStunden | lohnMonat.rows.#.katBetrag | lohnMonat.rows.#.katJe.urlaub.bezahlt | lohnMonat.rows.#.katJe.urlaub.satz | lohnMonat.rows.#.katJe.urlaub.summe | nachweis.<MA>.zeilen.#.fz | nachweis.<MA>.zeilen.#.zuTeile.#.h | nachweis.<MA>.lohnkosten.grundlohn.stunden | nachweis.<MA>.lohnkosten.grundlohn.summe | nachweis.<MA>.lohnkosten.zuschlaege.fz.stunden | nachweis.<MA>.lohnkosten.zuschlaege.fz.summe | nachweis.<MA>.lohnkosten.zuschlaege.fz.versionen.#.stunden | nachweis.<MA>.lohnkosten.zuschlaege.fz.versionen.#.summe | nachweis.<MA>.lohnkosten.stdUndZulagen | nachweis.<MA>.lohnkosten.gesamt | nachweis.<MA>.kopf.grundlohnStunden | nachweis.<MA>.kopf.gesLohnStunden | nachweis.<MA>.lohnkosten.kategorien.urlaub.bezahlt | nachweis.<MA>.lohnkosten.kategorien.urlaub.satz | nachweis.<MA>.lohnkosten.kategorien.urlaub.summe | nachweis.<MA>.zaehler.kategorien.up | nachweis.<MA>.kontrollen.summeZeilen | nachweis.<MA>.kontrollen.summeZaehler | bueroKategorien.<MA>.#.datum | bueroKategorien.<MA>.#.kuerzel | bueroKategorien.<MA>.#.buero | buero.<MA>.betrag | buero.<MA>.abwesenheit.stunden | buero.<MA>.abwesenheit.betrag | lohnMonat.rows.#.rows.#.L.zuschlaege.list.#.name | lohnMonat.rows.#.rows.#.L.zuschlaege.list.#.lohnart
