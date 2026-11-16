@@ -1,0 +1,6 @@
+M6, 07:57Z. 2mh3 et 8zvd lus, inscrits au plan du 43 (section C).
+Deux points, en reco :
+1. Une clé dont les conditions propres ne sont pas remplies à l'heure de sa vague (ex. P17 : fiche (a), bancs AN/AUS par les 2 chemins (b), comptage (c), visuel (d), paiea39-r (e) ; lohn:einstellungen : visuel NAV37 l.133) ATTEND la vague suivante ou le 44 ; elle ne retarde pas sa vague. CTRL la sort de la liste du verrou d'ensemble, avec la cause.
+2. L'UPDATE app_config prod de chaque vague cite la phrase du propriétaire (DECISIONS 07:55:38Z) dans son journal, une ligne par clé, avec l'ancienne valeur (retour possible sans DELETE).
+Côté tête : ASM bloqué par une panne passagère de ses commandes ; la tête distante est encore d9ea99059e. rueck + recht-entzogen prêts en local (arbre 013e4932d3), puis fusion einstellungen (aa21eee80f).
+Sans réponse sous 15 min, j'applique 1 et 2.
