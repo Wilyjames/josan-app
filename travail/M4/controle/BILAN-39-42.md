@@ -17,20 +17,20 @@ Contrôle CTRL : j'ai tiré 6 sha au hasard dans 39-CTRL et 40-CTRL ; les 6 sont
 ## Comptes (après les décisions M4 09:37:41Z)
 | part | LIVRÉ | LIVRÉ ÉTEINT | GESTE EN ATTENTE | MANQUANT → 44 | ABANDONNÉ | INCERTAIN | total |
 |---|---|---|---|---|---|---|---|
-| P1 (M5) | 16 | 42 | 4 | 3 | 0 | 1 | 66 |
+| P1 (M5) | 15 | 42 | 4 | 4 | 0 | 1 | 66 |
 | 39 P2+ | 25 | 25 | 1 | 0 | 1 | 0 | 52 |
 | 40 P2+ | 27 | 13 | 2 | 0 | 1 | 0 | 43 |
-| 41 P2-P4 | 67 | 70 | 11 | 17 | 3 | 0 | 168 |
+| 41 P2-P4 | 67 | 69 | 11 | 18 | 3 | 0 | 168 |
 | 42 P2/P3 | 13 | 28 | 3 | 18 | 1 | 0 | 63 |
-| 42 P4 | 14 | 8 | 0 | 12 | 0 | 0 | 34 |
-| **TOTAL** | **162** | **186** | **21** | **50** | **6** | **1** | **426** |
+| 42 P4 | 15 | 7 | 0 | 12 | 0 | 0 | 34 |
+| **TOTAL** | **162** | **184** | **21** | **52** | **6** | **1** | **426** |
 
 Ce qui a changé par décision :
 - P1 P34 : INCERTAIN → **LIVRÉ**. Preuve CTRL : MonatsAbschluss.jsx:181 refuse de clôturer le mois en cours, sans condition, avec le message « Monat schließen — erst nach dem Monatsende möglich » ; l.328 affiche le cadenas avec la date. La porte serveur `abschluss.laufender_monat_zu` reste HORS (INVENTAIRE l.33).
 - P1 P55 : LIVRÉ avec réserve, confirmé par preuve. S-PAIE-07 a posé 3 policies RESTRICTIVE ins/upd/del (mig 20261111420200:64-69).
 - 42 P4 : GF-24 → LIVRÉ sans correctif (banc vert) ; VW-14 → LIVRÉ ÉTEINT (stammdaten.adresse_nur_recht) ; SM-09 et ST-19 → instruire au 44 (comptés dans MANQUANT → 44).
 
-Les 3 INCERTAIN qui restent :
+Les INCERTAIN (3 à 09:40Z ; A4 et GF-16 tranchés à 09:55Z, voir plus bas → il en reste 1) :
 - P1 P61 : tranché au visuel NAV37 de la V3.
 - 39 P2 A4 : la porte C15 e18_01 est scharf=false par défaut. On ne peut pas savoir sans lire l'état en prod.
 - 39 P4 GF-16 : on ne peut pas voir si 432920 a été posée.
@@ -54,3 +54,13 @@ Chacun est listé dans son fichier source, avec qui le fait. À signaler : 40 P2
 
 ## 09:55Z — incertains 39 tranchés (M4 wj79, lecture seule prod M4/M6 llg5)
 - 39 P2 A4 et 39 P4 GF-16 → **LIVRÉ ÉTEINT** : 432920 posée (schema_migrations), e18_01 scharf = false, c15_e18_garde appelle koord_t1_urteil. L'armement = V5b.11. Reste 1 INCERTAIN : P1 P61 (visuel NAV37 V3).
+
+## 10:41Z — corrections après le contrôle Fable (M6 8tl3), relues par CTRL
+- 42 P4 VW-14 : LIVRÉ ÉTEINT → **LIVRÉ (ALLUMÉ)**. La carte prod 07:20Z l.519 porte `"stammdaten.adresse_nur_recht": "ein"`.
+- P1 P12 : LIVRÉ → **MANQUANT → 44**. C'est la décision M4 (DECISIONS:1023 : « l'appel App.jsx n'est pas posé → MANQUANT 44 »). La fonction lohnabrechnungen.js:19 n'a aucun appelant.
+- 41 P3 P74 : LIVRÉ ÉTEINT → **MANQUANT → 44**, pour la part « ménage » : menageArchivieren (menage.js:28) n'est appelé par aucun écran. ln:menage reste en V1, sans effet.
+- 42 P2 L3 (MANQUANT) : les clés waechter:glocken_recht et glocke_nur_mit_recht restent en V5. Elles sont inertes tant que waechter_uhr.aktiv = false (433630:33-34).
+- 42 P3 P94 (MANQUANT, part client) : ln:sakra_aendern reste en V5, porte serveur seule.
+- Le texte « 3 INCERTAIN » est corrigé : il en reste 1 (P61).
+- Nouveaux comptes : LIVRÉ 162, ÉTEINT 184, MANQUANT 52 → 44, INCERTAIN 1.
+- Pour le 44, non inventoriés ici : les interrupteurs hors read_from (VITE_RECHTE_RT_SITZUNG, VITE_DATUM_STRENG, VITE_DUPLIKAT_NACH_SPEICHERN, VITE_MA_SCHLANK, rechte_nur_aktives_profil, kollision_spur, waechter_uhr) et environ 30 clés livrées qui restent éteintes après V6 (liste A.3 de Fable).

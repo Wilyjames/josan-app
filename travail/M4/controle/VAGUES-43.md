@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **10:41Z : contrôle Fable (M6 8tl3), tranché CTRL : V5 +d8:ohne_zuweisungen (avant zuweisungen_zu, 433090:23 ; le HORS était un drapeau automatique faux) −ln_ma_digital (frein inversé, actif par absence) ; V5b.11 = rollen:loehne_nur_saetze_lesen ("ein", fiche § Retour) ; la porte e18_01 devient V5b.12 (toujours dernière) ; 6 « valeur non prouvée » = freins actifs par absence, rien à poser. V1–V4 INCHANGÉS. md5 : V5 b9cfca1a2749 … V5b.11 15ebb1ac439a, V6 f767b913a1a7 (833). md5 V5+ précédents REMPLACÉS.**
 > **09:55Z : M4 wj79 → V5b.11 = armement de la porte C15 e18_01 (scharf = true), dernier des droits ; pas une clé read_from : md5 inchangés (V5b.10 a1076969d1c7, V6 1ca5a305bb14). Rôles et retour écrits.**
 > **09:50Z : M5 buom → V6.11 fuhrpark:bussgeld_abzug (montant selon données, 0 attendu si aucune entrée confirmée ; dépend FZ-06 ; M4 compte par l'app avant), V6.12 abwesenheit:krank_df_zuruecknehmen (aucun montant ; H3 durchfuehrung:krank_zurueck_melden est déjà en V3, donc allumé AVANT), V6.13 bulletin_bis_heute reste dernier. md5 V6 1ca5a305bb14 (832 clés), remplace cdbf911d2d3a. Relecture paiea39-r attendue avant verrou V6.**
 > **09:46Z : M4 u0ki → V5 +verlauf.ein_lesen (fiche § Retour) +fuhrpark:schaden_jedes_fahrzeug ; V5b.10 ma:schutz_kontoart ; kaskade_foto_h3 et homonym → 44 (fiches SANS § Zurück) ; bussgeld_abzug et krank_df_zuruecknehmen : V6 en ATTENTE M5 ; geld_sicht.doku/vorschuss/potenzial, archive_auf_abruf → 44. md5 : V5 39c26858aaf1 … V5b.10 a1076969d1c7, V6 cdbf911d2d3a. V1–V4 INCHANGÉS (801220a38c1e / 0c3bc821d52a / aaab743c486c / 6ec8b969c1db). md5 V5+ précédents REMPLACÉS.**
@@ -19,7 +20,7 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 292 = 832, V1–V6).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 293 = 833, V1–V6).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
@@ -29,18 +30,20 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 | V2 | 8 | 574 | 0c3bc821d52a |
 | V3 | 37 | 611 | aaab743c486c |
 | V4 | 33 | 644 | 6ec8b969c1db |
-| V5 | 165 | 809 | 39c26858aaf1 |
-| V5b.1 | 1 | 810 | 655d964c38cf |
-| V5b.2 | 1 | 811 | 5e81a77e0f10 |
-| V5b.3 | 1 | 812 | 8c5c15ee8929 |
-| V5b.4 | 1 | 813 | 8ebb79f1e08e |
-| V5b.5 | 1 | 814 | ea53e1951932 |
-| V5b.6 | 1 | 815 | 3e0a2c8df452 |
-| V5b.7 | 1 | 816 | 06383a5d5699 |
-| V5b.8 | 1 | 817 | 1f4d4cbfdc71 |
-| V5b.9 | 1 | 818 | 6cb2f595c4aa |
-| V5b.10 | 1 | 819 | a1076969d1c7 |
-| V6 | 13 | 832 | 1ca5a305bb14 |
+| V5 | 165 | 809 | b9cfca1a2749 |
+| V5b.1 | 1 | 810 | 1e2ed5fdc56b |
+| V5b.2 | 1 | 811 | 42ecb4e31486 |
+| V5b.3 | 1 | 812 | cb77559244c5 |
+| V5b.4 | 1 | 813 | ed168c2f459d |
+| V5b.5 | 1 | 814 | b6fd6d0ef564 |
+| V5b.6 | 1 | 815 | b0f131245198 |
+| V5b.7 | 1 | 816 | 35e17d5ecb3f |
+| V5b.8 | 1 | 817 | d97e90b1e456 |
+| V5b.9 | 1 | 818 | 94e6e4acd717 |
+| V5b.10 | 1 | 819 | e3c1392b83f1 |
+| V5b.11 | 1 | 820 | 15ebb1ac439a |
+| V5b.12 (porte e18_01) | 0 | 820 | 15ebb1ac439a |
+| V6 | 13 | 833 | f767b913a1a7 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -361,11 +364,11 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `app_state.fileindex_dispo_eng` | `"ein"` | absente | POSER |
 | — | INV | `backfill:nur_leere` | `"an"` | absente | POSER |
 | — | INV | `d8:buero_zeilen` | `"an"` | absente | POSER |
+| — | 8tl3 | `d8:ohne_zuweisungen` | `"an"` | absente | POSER |
 | — | INV | `d8:zuweisungen_zu` | `"an"` | absente | POSER |
 | — | INV | `datei:eigene_mit_rolle` | `"an"` | absente | POSER |
 | — | INV | `konto.eine_fiche_ein_konto` | `"ein"` | absente | POSER |
 | — | INV | `ln:sakra_aendern` | `"an"` | absente | POSER |
-| — | INV | `ln_ma_digital` | `"ein"` | absente | POSER |
 | — | INV | `ma:meine_dokumente` | `"an"` | absente | POSER |
 | — | INV | `ma:schichten_nur_versendet` | `"an"` | absente | POSER |
 | — | INV | `ma:wa_ohne_verbergen` | `"an"` | absente | POSER |
@@ -473,11 +476,19 @@ Rôles touchés : TOUS les rôles (rechteSpeicher.js:142, MENUE_LESER = `schalte
 
 Rôles touchés (fiche docs/schalter/ma-schutz-kontoart.md « Qui perd quoi à AN ») : comptes Mitarbeiter → rien, ils restent protégés même si une ligne `mitarbeiter` existe ; comptes Dispo → inchangés ; qui a « Rechte ändern » → PERD le droit de cocher dans la colonne Mitarbeiter un droit non prévu pour le Mitarbeiter (42501) ; anon → rien. Valeur : client rechteMaSpalte.js:18 schalterAn, serveur 433010:65/92 `= 'an'`. Lecture seule avant : `select count(*) from role_permissions where rolle='mitarbeiter'`. Retour : § Basculer / retour.
 
-### V5b.11 — porte C15 e18_01 (M4 wj79) : PAS une clé read_from, la carte ne change pas (md5 = V5b.10 a1076969d1c7)
+### V5b.11
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.11 | lohn-04 (8tl3) | `rollen:loehne_nur_saetze_lesen` | `"ein"` | absente | POSER |
+
+Rôles touchés (fiche docs/schalter/rollen-loehne_nur_saetze_lesen.md, § Retour présent) : lecteur roles.js:570 loehneOhneRecht → rollenSchalterAn `=== "ein"`. PERDENT la vue « loehne » (Stammdaten › Stundenlöhne, même par lien) : QM et tout profil sans `lohn.saetze_lesen` à qui la matrice donne `ansicht.loehne`. INCHANGÉS : master, chefin, lohn (droit par défaut). « lohnauto » non touché. À lire avant : la matrice vivante donne-t-elle `ansicht.loehne` à QM ? Retour : `value - 'rollen:loehne_nur_saetze_lesen'` (relu en 5 min).
+
+### V5b.12 — porte C15 e18_01 (M4 wj79, ex-V5b.11, reste DERNIER des droits) : PAS une clé read_from, la carte ne change pas
 
 | n° | item | geste | valeur | prod (lu 09:53Z, M4/M6) | état |
 |---|---|---|---|---|---|
-| V5b.11 | D3/T1-R3 (A4, GF-16) | `update public.app_state_c15_schalter set scharf = true where tuer = 'e18_01'` | `scharf = true` | ligne présente, scharf = false ; 432920 posée | POSER (dernier des droits) |
+| V5b.12 | D3/T1-R3 (A4, GF-16) | `update public.app_state_c15_schalter set scharf = true where tuer = 'e18_01'` | `scharf = true` | ligne présente, scharf = false ; 432920 posée | POSER (dernier des droits) |
 
 Rôles touchés (fiche docs/schalter/koordination-aufgaben-garde.md § Qui perd quoi ; mig 432920 l.70-87) : session Dispo seulement, part `todos`/`berichte` de state:koordination. Ne perdent RIEN : administrator, geschaeftsfuehrung (sonder.koordination_ueber) ; teamleiter garde `pruefung_aufheben`. PERDENT, sur les Aufgaben qu'ils n'ont PAS données, les 13 profils avec schreiben.koordination (einsatzleiter, fahrgemeinschaft, fuhrpark, kraftstoff, ln_manager, lohn, materialwirtschaft, projektmanager, qualitaetsmanagement, statistiker, teamleiter, unterkunft, verwaltung) : validation finale, storno, réouverture d'un état final, changement de donneur, effacement ; et l'effacement des rapports d'une autre Abteilung → 42501. Ils gardent tout sur leurs tâches et l'« erledigt » de ce qu'ils portent. L'écran fait déjà ces contrôles côté client. Service_role et sessions MA : inchangés.
 Retour : `update public.app_state_c15_schalter set scharf = false where tuer = 'e18_01'` (fiche l.52) ; retour complet = ROLLBACK de l'en-tête de 432920. Contrôle : err24 +2 ; un essai Dispo (donneur ≠ porteur) au visuel NAV37 ; relire la ligne `select tuer, scharf from app_state_c15_schalter where tuer='e18_01'` avant/après.
@@ -489,6 +500,7 @@ Retour : `update public.app_state_c15_schalter set scharf = false where tuer = '
 | `planung:kaskade_foto_h3` | HORS → 44 | M4 u0ki : V5 seulement avec fiche Zurück ; la fiche planung-kaskade-foto-h3.md n'a PAS de § Zurück/Retour (CTRL) |
 | `ma:homonym_kein_namensrueckfall` | HORS → 44 | M4 u0ki : la fiche ma-homonym-kein-namensrueckfall.md n'a PAS de § Zurück (seulement « Allumage ») ; à AN, les nouvelles entrées s'écrivent « <tag>_<maId> » : le retour n'est pas neutre |
 | `geld_sicht.doku`, `geld_sicht.vorschuss`, `geld_sicht.potenzial`, `archive_auf_abruf` | → 44 | M4 u0ki |
+| `ln_ma_digital` | HORS (rien à poser) | frein INVERSÉ : 20261111306100:24 `is distinct from 'aus'` = actif par absence ; « ein » n'ajoute rien (Fable 8tl3, relu CTRL) |
 | `kaskade_journal` | HORS | domaine de STOCKAGE (kaskadeZeileAn → schreib_zeile.kaskade_journal) → bloc APRÈS-43 |
 | `notifv2` | HORS | domaine de STOCKAGE (notifZeileAn → schreib_zeile.notifv2) → bloc APRÈS-43 |
 | `plan_index` | HORS | domaine de STOCKAGE (zeileSchreibenAn → schreib_zeile.plan_index) → bloc APRÈS-43 |
@@ -496,17 +508,17 @@ Retour : `update public.app_state_c15_schalter set scharf = false where tuer = '
 | `potenzial` | HORS | pas une clé : la clé est `geld_sicht.potenzial` (geldSichtAn, === "ein", clé CONSTRUITE) ; famille geld_sicht.* voisine de UK-14 (abandon) → à instruire |
 | `vorschuss` | HORS | pas une clé : la clé est `geld_sicht.vorschuss` (geldSichtAn, === "ein", clé CONSTRUITE) ; famille geld_sicht.* → à instruire |
 | `akten` | HORS | valeur non prouvée (lecteur : ) |
-| `bestaetigung:erinnerung_ep_server` | HORS | valeur non prouvée (lecteur : ) |
-| `dokumente:fristen_server` | HORS | valeur non prouvée (lecteur : ) |
+| `bestaetigung:erinnerung_ep_server` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
+| `dokumente:fristen_server` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
 | `dossiers` | HORS | valeur non prouvée (lecteur : ) |
 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | HORS | serveur 20261113432330:182 'an' ; LIÉE à FZ-16 (type G, schaden_jedes_fahrzeug) → avec son geste, pas en vague |
 | `kv.spiegel_fehler_alarm` | HORS | valeur non prouvée (lecteur : ) |
-| `ln:unterschrift_server` | HORS | valeur non prouvée (lecteur : ) |
+| `ln:unterschrift_server` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
 | `plan_week` | HORS | valeur non prouvée (lecteur : ) |
 | `planung:archivierte_woche_gesperrt` | HORS | valeur non prouvée (lecteur : ) |
-| `push:abo_erinnerung` | HORS | valeur non prouvée (lecteur : ) |
-| `unterkunft:fristen_server` | HORS | valeur non prouvée (lecteur : ) |
-| `unterweisung:fristen_server` | HORS | valeur non prouvée (lecteur : ) |
+| `push:abo_erinnerung` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
+| `unterkunft:fristen_server` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
+| `unterweisung:fristen_server` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
 | `verwaltung_dokumente` | HORS | valeur non prouvée (lecteur : ) |
 
 ### V6 — paie (M5 ECARTS-PAIE-V6, relu paiea39-r ; M4 9g3q) — 13 clés, DANS CET ORDRE (bulletin_bis_heute en dernier : seul montant)
