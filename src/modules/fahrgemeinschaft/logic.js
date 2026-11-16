@@ -744,7 +744,7 @@ export function fuehrerscheinPruefen(fahrerId, fuehrerscheine, datumIso) {
   // « ABGELAUFEN » ET « FEHLT » NE SE VALENT PAS, et les confondre coûte cher.
   // Première version de ce correctif : tout ce qui n'était pas `fahrbereit`
   // était refusé. Mesuré aussitôt — la liste des Fahrer est indexée par slug
-  // (`alex-nguefack`) alors que la table des permis ne portait qu'une entrée
+  // (`mitarbeiter-79`) alors que la table des permis ne portait qu'une entrée
   // sous un autre id : `fuehrerscheine[fahrerId]` était `undefined` pour TOUT
   // LE MONDE, et le geste devenait impossible. Une règle juste qui interdit
   // tout n'est plus une règle, c'est une panne.

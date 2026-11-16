@@ -111,7 +111,7 @@ export const gleicherName=(a,b)=>namensSchluessel(a)===namensSchluessel(b);
 //  propre concaténation : le nom de la cellule ici, celui des Stammdaten
 //  là, le nom brut ailleurs. Un seul, celui des candidats libres de
 //  l'assistant, appelait l'autorité. « Mitarbeiter 113|5 » ne
-//  trouvait jamais « alain pierre nguemnang|5 » : mesuré à l'écran en
+//  trouvait jamais « mitarbeiter 113|5 » : mesuré à l'écran en
 //  production (K-0083, K-0089), le chip « ⚠ ArbZG » de la ligne et la
 //  pastille « ⚠ » de la carte du mosaïque se taisaient pendant une
 //  violation RÉELLE — douze heures de travail, puis dix heures de repos.

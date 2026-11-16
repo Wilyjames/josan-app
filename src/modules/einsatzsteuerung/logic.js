@@ -921,7 +921,7 @@ export function befund(kontext, entwurf) {
     // magasins ne l'ont pas ete — les re-cler par IDENTIFIANT reste un
     // chantier a part. Le n°393 n'a corrige que la CASSE de cette clé-ci
     // (`arbzgHinweise`, l'autorite du nom) : la lecture ci-dessous trouvait
-    // « Mitarbeiter 113|5 » la ou le plan avait ecrit « alain pierre
+    // « Mitarbeiter 113|5 » la ou le plan avait ecrit « mitarbeiter 113
     // nguemnang|5 », et ne trouvait donc jamais rien. L'homonymie, elle, est
     // toujours tenue par le garde-fou ci-dessous.
     //

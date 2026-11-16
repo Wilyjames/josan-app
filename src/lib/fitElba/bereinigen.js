@@ -106,7 +106,7 @@ export function fitAufJahresende(verwaltung, ziel = FIT_JAHRESENDE) {
   return { verwaltung: { ...verwaltung, maDokumente }, geaendert };
 }
 
-/** ③ Le doublon : deux fiches pour une personne (09.10, « Callicles Merlo
+/** ③ Le doublon : deux fiches pour une personne (09.10, « Mitarbeiter 107
  *  Nietcho » de l'import et « Mitarbeiter 25 » plus ancienne). On
  *  garde `behalten`, on y reporte les champs qu'elle n'a pas, on retire
  *  `weg`. Rien n'est écrasé : un champ déjà rempli garde sa valeur. */
