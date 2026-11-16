@@ -47,10 +47,19 @@ Relecture paiea39-r (15:56Z) : correctif festsatz SÛR (86se 15:50Z) ; 6 rouges 
 - La bascule va au propriétaire (argent).
 - Hors lot, au DIAG : les Minijobs (droit null aujourd'hui) ont aussi droit à 4 semaines selon le BUrlG ; et la question de l'unité (« Arbeitstage pro Woche ») reste posée au propriétaire (fgcy).
 
-## P1 P54 (c) congés par défaut en paramètre (M5, 16.11.2026 23:18Z) · clé lohn:urlaub_standard_parameter (AUS) · règle M5 (P54c relue)
+## P1 P54 (c) congés par défaut en paramètre — REMPLACÉ par P54 (d) (M6 6dh3)
+### (texte d'origine, M5, 16.11.2026 23:18Z) · clé lohn:urlaub_standard_parameter (AUS) · règle M5 (P54c relue)
 - AUS, ou paramètre vide : 24 (Vollzeit) / 12 (Teilzeit), à l'octet. Aucun écart.
 - AN : le paramètre (Lohn-Einstellungen, daté « gültig ab », lu au 1er janvier de l'année du compte) remplace 24 / 12.
   · Sous verwaltung:urlaub_saisie_fest AUS : le droit des personnes SANS saisie change → Resturlaub, Urlaubsabgeltung, Urlaubsentgelt.
   · Sous verwaltung:urlaub_saisie_fest EIN (la prod) : seulement le gris du champ « Urlaub/J. » et la valeur proposée. Le droit reste « nicht erfasst » sans saisie.
 - La saisie de la personne garde la priorité. Minijob : null.
 - Hors lot (DIAG) : abwesenheit/resturlaub.js:30 lit le défaut sans passer par saisie_fest (incohérent sous EIN, défaut d'avant).
+
+## P1 P54 (d) « Urlaubsregel » réglable (M5, 16.11.2026 23:31Z) · clé lohn:urlaub_regel (AUS) · relecture légale M5 (6dh3)
+- AUS : 24 / 12 et décompte lun–ven, à l'octet. Règle a avec les défauts sous AN = aujourd'hui, sauf « nicht erfasst » (voir plus bas).
+- Tout changement de règle ou de paramètre change le droit à congés des personnes SANS saisie à la main → Resturlaub, Urlaubsabgeltung à la sortie, Urlaubsentgelt.
+- Règles b et c, avec le décompte par jours de la personne (d2) : une semaine de congé coûte les jours travaillés de la personne, pas 5. Le Resturlaub de tout Teilzeit avec des cases change d'unité ; les soldes existants sont à convertir ou à figer au 31.12 (décision à prendre avant d2).
+- Sous verwaltung:urlaub_saisie_fest EIN (la prod) : les personnes « nicht erfasst » reçoivent le droit de la règle (reco M5). Changement visible à l'allumage : à montrer au propriétaire.
+- Date d'effet par Lohn-Einstellungen (gültig ab), lue au 1er janvier de l'année du compte : aucune année passée réécrite.
+- Minijob : droit légal aussi (BUrlG) ; option « einbeziehen », cochée par défaut recommandée.
