@@ -1246,3 +1246,5 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Chantier hors de la Hesse (férié du lieu de travail) : point du 44 (T44, M5).
 - Décembre 2026 : rien ne manque.
 - 2026-11-16T16:13Z (M6) Fériés (c) : prod, table schichten, lecture seule : 0 Schicht le 04.06.2026 ; la 1re Schicht date du 07.09.2026. Aucun rappel de paie pour juin.
+
+## 2026-11-16T16:14:50Z · Projektierung (RENDU f4bc257f94) — DÉCIDÉ (M6) : la fenêtre Projektierung pose elle-même le menu et la route (App.jsx, roles.js, menue.js, i18n.js) sur sa branche, derrière une clé neuve projektierung:modul livrée ÉTEINTE ; ajouts seuls dans App.jsx ; ni migration ni Supabase ; CTRL contrôle puis ASM cueille au train 44.
