@@ -103,3 +103,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - FAIT (2026-11-16T05:06:49Z) : staging migrations 25/25 rc=0 (05:04:49Z → 05:06:33Z), schema_migrations 25/25. Logs : travail/M4/pose/logs/pose-staging-42/. Front staging à venir (avec la garde 4).
 - err24 staging +2 (2026-11-16T05:07:41Z) : 1 ligne = FAUX POSITIF, vérifié. C'est le texte de la migration 433760 journalisé par Postgres (instruction DDL) : son commentaire contient « permission denied for function … », et err24 filtre « denied ». Ce n'est pas une erreur. Erreur réelle = 0.
 - 2026-11-16T05:12:33Z : front staging du 42 lancé depuis wt-paie @852d1a0f0e (garde 4 verte en l'état, fin 05:30Z ; la porte prod reste ouverte 30 min).
+- err24 prod +15 HOTFIX LV : production 0.3 h : 3 lignes d'erreur (plafond 1000). VERROU hotfix RENDU.
