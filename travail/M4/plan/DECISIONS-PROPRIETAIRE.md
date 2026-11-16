@@ -1113,3 +1113,6 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T12:35Z · V1 FAITE ; page Soll/Ist — DÉCIDÉ
 - V1.h : err24 prod +2 = 0, +15 pleines (12:34:49Z) = 0. V1 FAITE.
 - La page du plan (B7rumtEeLHZZbKJojQboFi) est republiée à chaque vague. La page Soll/Ist (KzMwCEj38pwyu8RKuaenNo) est rafraîchie après V2 puis après chaque vague de paie (ses lignes passent de LIVRÉ ÉTEINT à LIVRÉ) : une seule reconstruction pour V1+V2, moins de risque d'erreur de saisie.
+
+## 2026-11-16T13:11Z · Décalage — DÉCIDÉ
+- V2.a de NAV37 annoncé 13:45Z (au lieu de 12:40Z). Toutes les étapes V2 à V6 non faites sont décalées de +65 min dans ETAPES.json. Fin estimée de V6 : ≈20:35Z (21:35 Berlin).

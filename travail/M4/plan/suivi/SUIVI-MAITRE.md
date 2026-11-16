@@ -55,85 +55,85 @@
 ## V2
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V2.a | Contrôle visuel NAV37 au staging (profil GF) avec la carte déclarée par son md5 | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T12:40Z |  |
-| V2.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 8 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T12:40Z |  |
-| V2.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T12:40Z |  |
-| V2.d | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T12:40Z |  |
-| V2.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T12:40Z |  |
-| V2.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T12:40Z |  |
-| V2.g | Pose PROD : md5 relu AVANT = 801220a38c1e, md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T13:30Z |  |
-| V2.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T13:30Z |  |
-| V2.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T13:30Z |  |
+| V2.a | Contrôle visuel NAV37 au staging (profil GF) avec la carte déclarée par son md5 | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T13:45Z |  |
+| V2.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 8 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T13:45Z |  |
+| V2.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T13:45Z |  |
+| V2.d | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T13:45Z |  |
+| V2.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T13:45Z |  |
+| V2.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T13:45Z |  |
+| V2.g | Pose PROD : md5 relu AVANT = 801220a38c1e, md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T14:35Z |  |
+| V2.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:35Z |  |
+| V2.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T14:35Z |  |
 
 ## V3
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V3.t | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T13:30Z |  |
-| V3.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 37 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T13:30Z |  |
-| V3.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T13:30Z |  |
-| V3.d | Pose STAGING des 37 clés (paie 1/2/4/5) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T13:30Z |  |
-| V3.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T13:30Z |  |
-| V3.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T13:30Z |  |
-| V3.g | Pose PROD : md5 relu AVANT = 0c3bc821d52a, md5 relu APRÈS = aaab743c486c (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T15:00Z |  |
-| V3.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T15:00Z |  |
-| V3.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T15:00Z |  |
+| V3.t | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T14:35Z |  |
+| V3.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 37 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T14:35Z |  |
+| V3.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T14:35Z |  |
+| V3.d | Pose STAGING des 37 clés (paie 1/2/4/5) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T14:35Z |  |
+| V3.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:35Z |  |
+| V3.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:35Z |  |
+| V3.g | Pose PROD : md5 relu AVANT = 0c3bc821d52a, md5 relu APRÈS = aaab743c486c (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T16:05Z |  |
+| V3.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T16:05Z |  |
+| V3.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T16:05Z |  |
 
 ## V4
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V4.t | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T15:00Z |  |
-| V4.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T15:00Z |  |
-| V4.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T15:00Z |  |
-| V4.d | Pose STAGING des 33 clés (paie D14 + n°54) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T15:00Z |  |
-| V4.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T15:00Z |  |
-| V4.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T15:00Z |  |
-| V4.g | Pose PROD : md5 relu AVANT = aaab743c486c, md5 relu APRÈS = 6ec8b969c1db (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T16:30Z |  |
-| V4.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T16:30Z |  |
-| V4.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T16:30Z |  |
+| V4.t | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T16:05Z |  |
+| V4.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T16:05Z |  |
+| V4.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T16:05Z |  |
+| V4.d | Pose STAGING des 33 clés (paie D14 + n°54) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T16:05Z |  |
+| V4.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T16:05Z |  |
+| V4.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T16:05Z |  |
+| V4.g | Pose PROD : md5 relu AVANT = aaab743c486c, md5 relu APRÈS = 6ec8b969c1db (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T17:35Z |  |
+| V4.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T17:35Z |  |
+| V4.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T17:35Z |  |
 
 ## V5
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V5.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 165 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T16:30Z |  |
-| V5.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T16:30Z |  |
-| V5.d | Pose STAGING des 165 clés (écrans (165 clés)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T16:30Z |  |
-| V5.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T16:30Z |  |
-| V5.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T16:30Z |  |
-| V5.g | Pose PROD : md5 relu AVANT = 6ec8b969c1db, md5 relu APRÈS = eed6182cfd61 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T17:15Z |  |
-| V5.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T17:15Z |  |
-| V5.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T17:15Z |  |
+| V5.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 165 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T17:35Z |  |
+| V5.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T17:35Z |  |
+| V5.d | Pose STAGING des 165 clés (écrans (165 clés)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T17:35Z |  |
+| V5.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T17:35Z |  |
+| V5.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T17:35Z |  |
+| V5.g | Pose PROD : md5 relu AVANT = 6ec8b969c1db, md5 relu APRÈS = eed6182cfd61 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T18:20Z |  |
+| V5.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T18:20Z |  |
+| V5.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T18:20Z |  |
 
 ## V5b
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V5b.s | Staging : les 11 clés de droits une par une + porte e18_01, err24 +2 entre chacune ; contrôle à l'écran | M4 | M6.nav37 + CTRL | A_FAIRE | 2026-11-16T17:15Z |  |
-| V5b.1 | PROD : anschlaege:nur_besetzte_rollen ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.2 | PROD : rechte:verdienst_eigen_leer ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.3 | PROD : koordination:loeschen_nur_poseur ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.4 | PROD : auth:passwort_zehn ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.5 | PROD : material:bestand_streng ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.6 | PROD : unterkunft:schreibrechte ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.7 | PROD : rechte:modul_kein_gemeinsam ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.8 | PROD : rechte.je_konto ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.9 | PROD : rechte:menue_erst_nach_tabelle ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.10 | PROD : ma:schutz_kontoart ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.11 | PROD : rollen:loehne_nur_saetze_lesen ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T17:20Z |  |
-| V5b.12 | PROD : porte C15 e18_01 scharf=true (UPDATE app_state_c15_schalter ; retour scharf=false) — la dernière des droits | M4 | CTRL + M6 | A_FAIRE | 2026-11-16T18:25Z |  |
-| V5b.i | err24 prod +15 après V5b.12 ; page, PASSATION, propriétaire | M4 | M6 | A_FAIRE | 2026-11-16T18:30Z |  |
+| V5b.s | Staging : les 11 clés de droits une par une + porte e18_01, err24 +2 entre chacune ; contrôle à l'écran | M4 | M6.nav37 + CTRL | A_FAIRE | 2026-11-16T18:20Z |  |
+| V5b.1 | PROD : anschlaege:nur_besetzte_rollen ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.2 | PROD : rechte:verdienst_eigen_leer ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.3 | PROD : koordination:loeschen_nur_poseur ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.4 | PROD : auth:passwort_zehn ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.5 | PROD : material:bestand_streng ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.6 | PROD : unterkunft:schreibrechte ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.7 | PROD : rechte:modul_kein_gemeinsam ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.8 | PROD : rechte.je_konto ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.9 | PROD : rechte:menue_erst_nach_tabelle ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.10 | PROD : ma:schutz_kontoart ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.11 | PROD : rollen:loehne_nur_saetze_lesen ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | A_FAIRE | 2026-11-16T18:25Z |  |
+| V5b.12 | PROD : porte C15 e18_01 scharf=true (UPDATE app_state_c15_schalter ; retour scharf=false) — la dernière des droits | M4 | CTRL + M6 | A_FAIRE | 2026-11-16T19:30Z |  |
+| V5b.i | err24 prod +15 après V5b.12 ; page, PASSATION, propriétaire | M4 | M6 | A_FAIRE | 2026-11-16T19:35Z |  |
 
 ## V6
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V6.t | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T18:30Z |  |
-| V6.r | Revue paiea39-r de la V6 + nombre des Bußgelder confirmés compté par l'app (preuve FZ-06) | M5 | CTRL | A_FAIRE | 2026-11-16T18:30Z |  |
-| V6.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 13 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T18:30Z |  |
-| V6.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T18:30Z |  |
-| V6.d | Pose STAGING des 13 clés (paie fin (13 clés, bulletin_bis_heute en dernier)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T18:30Z |  |
-| V6.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T18:30Z |  |
-| V6.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T18:30Z |  |
-| V6.g | Pose PROD : md5 relu AVANT = 046df640b08f, md5 relu APRÈS = fc3611bb70a2 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T19:30Z |  |
-| V6.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T19:30Z |  |
-| V6.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T19:30Z |  |
+| V6.t | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T19:35Z |  |
+| V6.r | Revue paiea39-r de la V6 + nombre des Bußgelder confirmés compté par l'app (preuve FZ-06) | M5 | CTRL | A_FAIRE | 2026-11-16T19:35Z |  |
+| V6.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 13 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T19:35Z |  |
+| V6.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T19:35Z |  |
+| V6.d | Pose STAGING des 13 clés (paie fin (13 clés, bulletin_bis_heute en dernier)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T19:35Z |  |
+| V6.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T19:35Z |  |
+| V6.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T19:35Z |  |
+| V6.g | Pose PROD : md5 relu AVANT = 046df640b08f, md5 relu APRÈS = fc3611bb70a2 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T20:35Z |  |
+| V6.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T20:35Z |  |
+| V6.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T20:35Z |  |
 
 ## Train 44
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
