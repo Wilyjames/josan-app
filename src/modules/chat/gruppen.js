@@ -6,7 +6,8 @@
 //  règles d'affichage (pures) et le chemin vers le serveur, ou vers le magasin
 //  de démonstration (?demo=…, aucune donnée réelle, rien écrit au serveur).
 // ============================================================
-import { DEMO } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js";   // P101 A21 : l'interrupteur chat:teamchat_id_drossel import { geteiltLesen, geteiltSchreiben, LESE_FRISCH_MS } from "../../data/leseGeteilt.js";
+import { DEMO } from "../../lib/storage.js"; import { schalterAn } from "../../data/backendFlag.js";   // P101 A21 : l'interrupteur chat:teamchat_id_drossel
+import { geteiltLesen, geteiltSchreiben, LESE_FRISCH_MS } from "../../data/leseGeteilt.js";
 import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
 import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank, gruppeLesenSchlank } from "./bilderSchlank.js"; import { gruppeAnlegenEinmal } from "./gruppeAnlegen.js"; import { erstesZeichen } from "./zeichen.js";
 
