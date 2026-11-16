@@ -2,7 +2,7 @@
 //  09.11.2026 · MA-DESIGN-2c (A 00:17Z, recette APRÈS-A) — Stunden, MA sans aucune heure : graphique à zéros + bloc
 //  « Verlauf » presque vide, page de ~1500 px pour « 0:00 h ». Désormais une carte vide compacte (« Noch keine
 //  Stunden »), sans graphique ni Verlauf ; un MA à heures garde la page d'avant.
-//  Vide : MA-2 (palette) et milan-alder (démo) ; réel : MA-13 (palette) et dorian-hellmann (démo). 412 et 1440,
+//  Vide : MA-2 (palette) et sverre-morgental (démo) ; réel : MA-13 (palette) et enno-sandmark (démo). 412 et 1440,
 //  clair et sombre. Serveur de dev LOCAL — jamais staging ni prod.
 //  Usage : node scripts/css-mobil/ma-stunden-leer.mjs [url] [sortie.json] [--mutant]
 //   --mutant : Stunden.jsx servi sans la carte vide (ganzLeer = false, la page d'avant) → rouge.
@@ -12,8 +12,8 @@ import { createRequire } from "node:module"; import { writeFileSync } from "node
 const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-stunden-leer.json";
-const WELTEN = [["ma-2", "/ma/plan?dev=ma&welt=palette&mid=ma-2", true], ["milan-alder", "/?dev=ma&mid=milan-alder", true],
-  ["ma-13", "/ma/plan?dev=ma&welt=palette&mid=ma-13", false], ["dorian-hellmann", "/?dev=ma&mid=dorian-hellmann", false]];
+const WELTEN = [["ma-2", "/ma/plan?dev=ma&welt=palette&mid=ma-2", true], ["sverre-morgental", "/?dev=ma&mid=sverre-morgental", true],
+  ["ma-13", "/ma/plan?dev=ma&welt=palette&mid=ma-13", false], ["enno-sandmark", "/?dev=ma&mid=enno-sandmark", false]];
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
 for (const [mid, url, leer] of WELTEN) for (const w of [412, 1440]) for (const thema of ["hell", "dunkel"]) {
   const p = await b.newPage({ viewport: { width: w, height: 900 }, timezoneId: "Europe/Berlin" });
@@ -41,4 +41,4 @@ for (const [mid, url, leer] of WELTEN) for (const w of [412, 1440]) for (const t
   out.faelle[`${mid}-${w}-${thema}`] = { ...r, fehler }; rot += fehler.length; await p.close();
 }
 await b.close(); out.rot = rot;
-writeFileSync(AUS, JSON.stringify(out, null, 1) + "\n"); console.log(JSON.stringify({ mutant: MUTANT, rot, a: out.faelle["ma-2-412-hell"], b: out.faelle["dorian-hellmann-1440-dunkel"] })); process.exit(0);
+writeFileSync(AUS, JSON.stringify(out, null, 1) + "\n"); console.log(JSON.stringify({ mutant: MUTANT, rot, a: out.faelle["ma-2-412-hell"], b: out.faelle["enno-sandmark-1440-dunkel"] })); process.exit(0);

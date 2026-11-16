@@ -45,9 +45,9 @@ function messen() {
 const b = await chromium.launch(); const erg = []; let rot = 0;
 for (const [w, h] of GROESSEN) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900 }); const p = await ctx.newPage();
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1200);
-  await p.click('[data-anker="ma-chat.fil.a_verwaltung_dorian-hellmann"]'); await p.waitForTimeout(1200);
+  await p.click('[data-anker="ma-chat.fil.a_verwaltung_enno-sandmark"]'); await p.waitForTimeout(1200);
   if (!(await p.locator(".bub").count())) {
     const ta = p.locator("textarea.chat-ta").first();
     await ta.fill("Frage zum Urlaubsantrag — bitte kurz zurückrufen, danke."); await ta.press("Enter"); await p.waitForTimeout(1500);

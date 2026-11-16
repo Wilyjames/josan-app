@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · MA-DESIGN-2c (finitions, A 02:35Z) — Tank « Meine Woche Kraftstoff », tuile « Rest » (fond nachtblau) :
-//  un Rest négatif (b.neg, milan-alder : « -0,10 € ») gardait le rouge de jour, contraste 2,6 sur la nuit. Il prend le
-//  rouge de nuit (--mx-rot-nacht). milan-alder, 412 et 1440, clair et sombre : contraste ≥ 4,5.
+//  un Rest négatif (b.neg, sverre-morgental : « -0,10 € ») gardait le rouge de jour, contraste 2,6 sur la nuit. Il prend le
+//  rouge de nuit (--mx-rot-nacht). sverre-morgental, 412 et 1440, clair et sombre : contraste ≥ 4,5.
 //  Serveur de dev LOCAL — jamais staging ni prod.
 //  Usage : node scripts/css-mobil/ma-tank-rest-kontrast.mjs [url] [sortie.json] [--mutant]
 //   --mutant : la règle annulée (rouge de jour, --st-gefahr) → rouge.
@@ -14,7 +14,7 @@ const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-tank-
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
 for (const w of [412, 1440]) for (const thema of ["hell", "dunkel"]) {
   const p = await b.newPage({ viewport: { width: w, height: 900 } });
-  await p.goto(BASIS + "/?dev=ma&mid=milan-alder"); await p.waitForSelector('[data-anker="ma-tabbar"]', { timeout: 120000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?dev=ma&mid=sverre-morgental"); await p.waitForSelector('[data-anker="ma-tabbar"]', { timeout: 120000 }); await p.waitForTimeout(2500);
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await p.locator('[data-anker="ma-tab-tank"]').first().click(); await p.waitForTimeout(2000);
   if (MUTANT) await p.addStyleTag({ content: ".maapp .mx-tkwk button.mx-on b.neg{color:var(--st-gefahr)!important}" });

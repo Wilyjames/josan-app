@@ -1,7 +1,7 @@
 // 08.11.2026 · ma-v22-k5 (B.k5) · Nachweis option (a) : la carte « Unterweisungen im Team-Chat
 // (Lesebestätigung) » (GruppenNachweise, livrée par B.dispo, coord/ma-gruppen-nachweis bf32fbfa94)
 // MONTÉE dans MaProfil (jamais sous viewAs), vue sur l'app RÉELLE : dev `npx vite`,
-// ?dev=ma&mid=dorian-hellmann&welt=ma → Profil ; données de démonstration ERFUNDEN ; toute
+// ?dev=ma&mid=enno-sandmark&welt=ma → Profil ; données de démonstration ERFUNDEN ; toute
 // requête hors localhost est coupée. 14 tailles × clair/sombre.
 // Contrôles :
 //   fehlt     la carte n'est pas dans le Profil ;
@@ -53,7 +53,7 @@ for (const theme of ["light", "dark"]) for (const [w, h] of GROESSEN) {
   const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: true });
   await p.route("**/*", (r) => (new URL(r.request().url()).hostname === "localhost" ? r.continue() : r.abort()));
   const fe = []; p.on("pageerror", (e) => fe.push(e.message));
-  await p.goto(BASIS + "/?dev=ma&mid=dorian-hellmann&welt=ma", { waitUntil: "networkidle" });
+  await p.goto(BASIS + "/?dev=ma&mid=enno-sandmark&welt=ma", { waitUntil: "networkidle" });
   await p.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
   await p.getByRole("button", { name: /^Profil/ }).first().tap(); await p.waitForTimeout(1200);
   for (const x of await p.locator(".nbell-ruf .nbell-ruf-x").all()) await x.tap({ timeout: 1000 }).catch(() => {});   // le toast passager de la démo, fermé par son ×

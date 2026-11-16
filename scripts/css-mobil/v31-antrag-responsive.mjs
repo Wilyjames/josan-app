@@ -86,7 +86,7 @@ if (BILDER) mkdirSync(BILDER, { recursive: true });
 for (const [w, h] of GROESSEN) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900 });
   const p = await ctx.newPage();
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 });
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 });
   await warte(p, 2500);
   for (const typ of TYPEN) {
     await p.evaluate(() => { history.pushState({}, "", "/ma/antr" + location.search); window.dispatchEvent(new PopStateEvent("popstate", { state: {} })); });

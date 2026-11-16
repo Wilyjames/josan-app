@@ -67,7 +67,7 @@
 //         Kopf und Tab-Leiste, deckender Grund — nicht nur den Treffer, der
 //         « vakuum » grün war, wenn der Kopf weggescrollt ist.
 //
-//    node scripts/hotfix4/sakra-pad-360x740.mjs [--vp 360x740,844x390,740x360,667x375] [--mid fabian-nack] [--dump <dir>]
+//    node scripts/hotfix4/sakra-pad-360x740.mjs [--vp 360x740,844x390,740x360,667x375] [--mid arvid-brachfeld] [--dump <dir>]
 //
 //  Sortie 0 = tout vert · 1 = ROT (une mesure échoue) · 2 = banc cassé
 //  (pas de Chromium, vite ne part pas, l'écran n'arrive pas). On distingue
@@ -80,7 +80,7 @@ import process from "node:process";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 // B-04 K1E-15 : le couche (844 x 390, FEHLER 21 quer) fait partie du banc par defaut.
 const VP = arg("vp", "360x740,844x390,740x360,667x375").split(",").map((x) => x.split("x").map(Number));
-const MID = arg("mid", "fabian-nack");
+const MID = arg("mid", "arvid-brachfeld");
 const DUMP = arg("dump", "");
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));

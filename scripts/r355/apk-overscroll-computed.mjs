@@ -27,7 +27,7 @@ try {
     if (v) pruefen("Ladebildschirm (nur Inline-CSS)", v); else { bericht.push("BANK Ladebildschirm : evaluate ohne JS nicht möglich"); code = 2; }
     await ctx.close(); }
   // (b) nach dem Boot, je Rolle
-  for (const [rolle, url, warte] of [["Disposition/Administrator", "?dev=dispo", "[data-anker^='menue-eintrag-']"], ["Mitarbeiter", "?dev=ma&mid=milan-alder", "[data-anker^='ma-tab-']"]]) {
+  for (const [rolle, url, warte] of [["Disposition/Administrator", "?dev=dispo", "[data-anker^='menue-eintrag-']"], ["Mitarbeiter", "?dev=ma&mid=sverre-morgental", "[data-anker^='ma-tab-']"]]) {
     const ctx = await browser.newContext(opt); const page = await ctx.newPage();
     await ctx.route("**/*", (r) => (r.request().url().startsWith(APP) ? r.continue() : r.abort()));
     await page.goto(APP + url, { waitUntil: "domcontentloaded" });

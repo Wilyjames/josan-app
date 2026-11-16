@@ -8,7 +8,7 @@ const b = await chromium.launch(); const out = []; let rot = 0;
 for (const [w, h] of G) {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900 })).newPage();
   const fe = []; p.on("pageerror", (e) => fe.push(e.message));
-  await p.goto(process.argv[2] + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle" }); await p.waitForTimeout(2500);
+  await p.goto(process.argv[2] + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle" }); await p.waitForTimeout(2500);
   await p.evaluate(() => { history.pushState({}, "", "/ma/profil" + location.search); dispatchEvent(new PopStateEvent("popstate", { state: {} })); }); await p.waitForTimeout(1500);
   // le toast « Neue Benachrichtigung » de la démo : on le ferme comme un utilisateur (×), il est passager
   for (const x of await p.locator(".nbell-ruf .nbell-ruf-x").all()) await x.click({ timeout: 1000 }).catch(() => {});

@@ -28,7 +28,7 @@ const messen = () => {
 const b = await chromium.launch(); const erg = []; let rot = 0;
 for (const [w, h] of GROESSEN) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 900, hasTouch: w < 900 }); const p = await ctx.newPage();
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1500);
   await p.evaluate(() => { for (const x of document.querySelectorAll(".toast .x, .toast button, [data-anker=toast-zu]")) x.click(); });
   const m = await p.evaluate(messen);

@@ -1,5 +1,5 @@
 // ma-v22-k4 Plan P2 · mesure des CARTES (ouvertes ET repliées) dans la vraie app MA, 15 tailles, 2 semaines.
-// Compte démo : dorian-hellmann (coord/demo-schichten-dev). Contrôles par carte : le titre de la Baustelle
+// Compte démo : enno-sandmark (coord/demo-schichten-dev). Contrôles par carte : le titre de la Baustelle
 // mesure ≥ 60 px ; aucun descendant ne sort de la carte (pastille entière dedans) ; pas de défilement
 // horizontal ; en bas de page, le dernier bouton n'est pas couvert par la barre du bas. Exit 1 au moindre défaut.
 import { chromium } from "../lib/playwright-garde.mjs";
@@ -11,7 +11,7 @@ const PORT = 5211;
 const GROESSEN = [[320, 568], [360, 740], [375, 812], [390, 844], [414, 896], [430, 932], [568, 320], [844, 390],
   [600, 960], [768, 1024], [1024, 768], [1180, 820], [1280, 800], [1440, 900], [1920, 1080]];
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
-const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=${process.env.MA_MID || "dorian-hellmann"}&welt=ma`;
+const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=${process.env.MA_MID || "enno-sandmark"}&welt=ma`;
 for (let i = 0; i < 80; i++) { try { if ((await fetch(URL_MA)).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 
 const messen = ({ vw, vh }) => {

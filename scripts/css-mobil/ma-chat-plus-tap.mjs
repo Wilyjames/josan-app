@@ -20,10 +20,10 @@ for (const thema of ["hell", "dunkel"]) for (const [w, h] of G) {
   const mobil = w < 900;
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mobil, hasTouch: mobil, colorScheme: thema === "dunkel" ? "dark" : "light" });
   const p = await ctx.newPage(); const R = [];
-  await p.goto(BASIS + "/?demo=ma&mid=dorian-hellmann", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
+  await p.goto(BASIS + "/?demo=ma&mid=enno-sandmark", { waitUntil: "networkidle", timeout: 60000 }); await p.waitForTimeout(2500);
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await p.click('[data-anker="ma-tab-chat"]'); await p.waitForTimeout(1200);
-  await p.click('[data-anker="ma-chat.fil.a_verwaltung_dorian-hellmann"]'); await p.waitForTimeout(1200);
+  await p.click('[data-anker="ma-chat.fil.a_verwaltung_enno-sandmark"]'); await p.waitForTimeout(1200);
   await p.evaluate(() => { for (const x of document.querySelectorAll(".nbell-ruf")) x.remove(); });
   const mik = p.locator('[data-anker="ma-chat.sprache"]').first();
   if (!(await mik.count())) { out.push({ thema, w, h, R: [{ art: "kein-mikro" }] }); rot++; await ctx.close(); continue; }

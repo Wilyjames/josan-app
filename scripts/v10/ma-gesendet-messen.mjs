@@ -12,7 +12,7 @@ const GROESSEN = [[320, 568], [360, 740], [375, 812], [390, 844], [414, 896], [4
   [600, 960], [768, 1024], [1024, 768], [1180, 820], [1280, 800], [1440, 900], [1920, 1080]];
 const env = { ...process.env, VITE_SUPABASE_URL_STAGING: "http://127.0.0.1:9", VITE_SUPABASE_KEY_STAGING: "dummy" };
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore", env });
-const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=dorian-hellmann&welt=ma`;
+const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=enno-sandmark&welt=ma`;
 for (let i = 0; i < 80; i++) { try { if ((await fetch(URL_MA)).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 
 const messen = ({ vw }) => {

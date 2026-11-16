@@ -61,7 +61,7 @@ async function messe(nom, sel = null) {
 const klick = (anker) => page.evaluate((a) => { const b = document.querySelector(`[data-anker="${a}"]`); if (!b) return false; b.click(); return true; }, anker);
 
 try {
-  await page.goto(BASE + "/?dev=ma&mid=dorian-hellmann", { waitUntil: "domcontentloaded", timeout: 120000 });
+  await page.goto(BASE + "/?dev=ma&mid=enno-sandmark", { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForSelector('[data-anker="sakra-mappe"], [data-anker^="ma-tab-"]', { timeout: 90000 });
   await warte(4000);
   await messe("01-heute", '[data-anker="sakra-mappe"]');

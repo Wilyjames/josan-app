@@ -4,7 +4,7 @@
 //  au lieu de suivre la gouttière des cartes (412 : 16 → 396 ; 1440 : 264 → 1408). En palette la bande est cachée, la
 //  porte pixels ne la voyait pas. La bande n'ayant plus de phrase dans ces mondes (pilule Antrag retirée), la sonde y
 //  pose une phrase réelle (« Eine deiner Unterlagen läuft bald ab. ») pour la mesurer.
-//  dorian-hellmann et milan-alder, 412 et 1440 : bande (Material) et panneau (Heute → Frag Josan) dans la gouttière.
+//  enno-sandmark et sverre-morgental, 412 et 1440 : bande (Material) et panneau (Heute → Frag Josan) dans la gouttière.
 //  Serveur de dev LOCAL — jamais staging ni prod.
 //  Usage : node scripts/css-mobil/ma-josan-gouttiere.mjs [url] [sortie.json] [--mutant]
 //   --mutant : les marges retirées (bord à bord, l'état d'avant) → rouge.
@@ -16,7 +16,7 @@ const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTA
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-josan-gouttiere.json";
 const ALT = '.maapp .macontent>.jd-band-ende,.maapp .macontent>[data-anker="assistent.feld"]{margin-inline:0!important}';
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
-for (const mid of ["dorian-hellmann", "milan-alder"]) for (const w of [412, 1440]) {
+for (const mid of ["enno-sandmark", "sverre-morgental"]) for (const w of [412, 1440]) {
   const p = await b.newPage({ viewport: { width: w, height: 900 }, timezoneId: "Europe/Berlin" });
   await p.goto(BASIS + "/?dev=ma&mid=" + mid); await p.waitForSelector('[data-anker="ma-tabbar"]', { timeout: 120000 }); await p.waitForTimeout(2500);
   if (MUTANT) await p.addStyleTag({ content: ALT });

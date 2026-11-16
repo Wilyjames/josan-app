@@ -1,5 +1,5 @@
 // ma-v22-k4 Plan : l'état « une Schicht à confirmer » (bandeau SOMBRE) dans la vraie app, 15 tailles.
-// Il faut la démo coord/demo-schichten-dev (compte dorian-hellmann) : la semaine suivante a une Schicht offene.
+// Il faut la démo coord/demo-schichten-dev (compte enno-sandmark) : la semaine suivante a une Schicht offene.
 // Le banc avance d'une semaine (flèche › de la navigation) jusqu'à ce que le bandeau porte `bestaetigen` ou
 // `geaendert`, puis mesure : pas de défilement horizontal, le bandeau et ses boutons dans la fenêtre et
 // atteignables (centre = l'élément), l'ordre en-tête → bandeau → liste (sous 1100 px). Exit 1 au moindre défaut.
@@ -12,7 +12,7 @@ const PORT = 5198;
 const GROESSEN = [[320, 568], [360, 740], [375, 812], [390, 844], [414, 896], [430, 932], [568, 320], [844, 390],
   [600, 960], [768, 1024], [1024, 768], [1180, 820], [1280, 800], [1440, 900], [1920, 1080]];
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
-const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=${process.env.MA_MID || "dorian-hellmann"}&welt=ma`;
+const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=${process.env.MA_MID || "enno-sandmark"}&welt=ma`;
 for (let i = 0; i < 80; i++) { try { if ((await fetch(URL_MA)).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 
 const messen = ({ vw, vh }) => {

@@ -366,7 +366,7 @@ try {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin", ...telefon({ width: w }) });
     await ctx.route("**/*", (r) => (r.request().url().startsWith(`http://${HOST}:${vite.port}`) ? r.continue() : r.abort()));
     const page = await ctx.newPage();
-    await page.goto(`http://${HOST}:${vite.port}/?dev=ma&mid=milan-alder`, { waitUntil: "domcontentloaded" });
+    await page.goto(`http://${HOST}:${vite.port}/?dev=ma&mid=sverre-morgental`, { waitUntil: "domcontentloaded" });
     const da = await page.waitForSelector("[data-anker^='ma-tab-']", { state: "attached", timeout: 120000 }).catch(() => null);
     if (!da) { bericht.push(`BANK ${w}x${h} MA : MA-Ansicht erscheint nicht`); code = Math.max(code, 2); await ctx.close(); continue; }
     await page.waitForTimeout(2500);

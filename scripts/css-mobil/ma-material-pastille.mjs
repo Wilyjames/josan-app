@@ -2,7 +2,7 @@
 //  09.11.2026 · MA-DESIGN-2c (A 00:42Z, décision) — la pastille « Material » de la barre compte le matériel DU MA,
 //  comme l'écran (« Noch bei mir (n) ») : 0 → pas de pastille. Avant : 4 fixe dans le monde palette (MA-2 compris),
 //  et en vrai meinMaterial brut (MA-13 : 5 quand l'écran dit 4, une remise en cours comptée).
-//  MA-13 / MA-2 (palette), dorian-hellmann / milan-alder (démo), 412 et 1440 : pastille = n de « Noch bei mir », ou
+//  MA-13 / MA-2 (palette), enno-sandmark / sverre-morgental (démo), 412 et 1440 : pastille = n de « Noch bei mir », ou
 //  aucune à 0. Serveur de dev LOCAL — jamais staging ni prod.
 //  Usage : node scripts/css-mobil/ma-material-pastille.mjs [url] [sortie.json] [--mutant]
 //   --mutant : paletteKopf.js servi avec l'ancienne pastille fixe (Material 4) → rouge.
@@ -12,7 +12,7 @@ import { createRequire } from "node:module"; import { writeFileSync } from "node
 const require = createRequire(import.meta.url); const { chromium } = (await import("../lib/playwright-garde.mjs"));
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-material-pastille.json";
-const WELTEN = [["ma-13", "/ma/plan?dev=ma&welt=palette&mid=ma-13"], ["ma-2", "/ma/plan?dev=ma&welt=palette&mid=ma-2"], ["dorian-hellmann", "/?dev=ma&mid=dorian-hellmann"], ["milan-alder", "/?dev=ma&mid=milan-alder"]];
+const WELTEN = [["ma-13", "/ma/plan?dev=ma&welt=palette&mid=ma-13"], ["ma-2", "/ma/plan?dev=ma&welt=palette&mid=ma-2"], ["enno-sandmark", "/?dev=ma&mid=enno-sandmark"], ["sverre-morgental", "/?dev=ma&mid=sverre-morgental"]];
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
 for (const [mid, url] of WELTEN) for (const w of [412, 1440]) {
   const p = await b.newPage({ viewport: { width: w, height: 900 }, timezoneId: "Europe/Berlin" });

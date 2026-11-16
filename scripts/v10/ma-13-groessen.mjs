@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const PORT = 5197;
 const vite = spawn("npx", ["vite", "--port", String(PORT), "--host", "127.0.0.1", "--strictPort"], { cwd: ROOT, stdio: "ignore" });
-const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=timon-neuber&welt=ma`;
+const URL_MA = `http://127.0.0.1:${PORT}/?dev=ma&mid=gutar-mipavab&welt=ma`;
 for (let i = 0; i < 60; i++) { try { if ((await fetch(URL_MA)).ok) break; } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 const GROESSEN = [[320,568],[360,740],[390,844],[430,932],[568,320],[844,390],[600,960],[768,1024],[1024,768],[1180,820],[1280,800],[1440,900],[1920,1080]];
 const TABS = ["Heute","Plan","Stunden","Team","Tank","Material","Profil"];
