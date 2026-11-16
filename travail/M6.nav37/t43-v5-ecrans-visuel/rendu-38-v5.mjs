@@ -1713,6 +1713,16 @@ SAETZE.gf = { cle: V1_CLE, wert: V1_NEU[V1_CLE] || "an", mode: /./, nachSetzen: 
 // GESCHAEFTSFUEHRUNG (reduit a gfcockpit) et les trois de GF_NAV_BLEIBEN. Le banc stag_s04-todosall,
 // ecrit avant, mesure donc le cockpit GF sans le dire (navigiert=false, meme texteMd5 que s07).
 // Je ne retire pas s04 : je le garde et j'ajoute l'ecran qu'il ne couvre plus.
+// V5.a (2), demande M6 17:18Z : les ECRANS de la Verwaltung. « verwaltung » n'est PAS une vue —
+// c'est un ROLE ; mon banc verwaltung-master visait une vue inexistante, d'ou son navigiert=false.
+// VerwaltungBereich (App.jsx:6062) est monte pour SEPT vues, les voici. Role master, qui les a toutes.
+// Des 9 cles verwaltung:* de la vague, une seule a un lecteur de composant (verwaltung:kosten_archiviert,
+// dans VerwaltungBereich.jsx) ; urlaub_saisie_fest est importee par 4 autres ecrans ; les sept autres
+// ne vivent que dans des modules de logique, sans importeur .jsx : non observables par une capture.
+SAETZE.verwaltung7 = { cle: "perf:ma_heute_wartet", wert: "aus", mode: /^$/, nurEin: true,
+  schirme: ["dokumente", "schulungen", "urlaubverw", "bestaetigungen", "kosten", "psakleidung", "medizinisch"]
+    .map((v) => ({ nr: "verw-" + v, drole: "master", view: v, wurzel: "main.main .content" })) };
+
 SAETZE.todomaster = { cle: "perf:ma_heute_wartet", wert: "aus", mode: /^$/, nurEin: true,
   schirme: [{ nr: "todosall-master", drole: "master", view: "todosall", wurzel: "main.main .content" },
     { nr: "notation-master", drole: "master", view: "notation", wurzel: "main.main .content" },
