@@ -45,7 +45,7 @@ export default function BlattEingabenAbschnitt({ plan, nurLesen, onBlattWert }) 
               {FOLGE.filter((f) => b.felder[f] && (b.blattArt === "warnsystem" || !["warngeberLinks", "warngeberRechts", "abstandM", "zentraleOrt"].includes(f))).map((feld) => {
                 const f = b.felder[feld];
                 const eingegeben = f.herkunft === "eingegeben";
-                const system = eingegeben ? (f.berechnet != null ? f.berechnet : null) : f.wert;
+                const system = eingegeben ? (f.system !== undefined ? f.system : null) : f.wert;
                 const [farbe, wort] = HERKUNFT[f.herkunft] || HERKUNFT.berechnet;
                 const anker = `projektierung-blattwert-${b.blatt}-${feld}`;
                 const setzen = (wert) => onBlattWert(b.schluessel, feld, wert);

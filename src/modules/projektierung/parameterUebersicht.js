@@ -110,7 +110,7 @@ const zahl = (x) => String(Math.round(x * 1000) / 1000).replace(".", ",");
 const WAHL_TEXT = Object.freeze({
   tabelle: "nach amtlicher Tabelle", stufe: "nächste Stufe, dann Formel", formel: "genaue Geschwindigkeit, Formel",
   durchgehend: "auf der ganzen Annäherungsstrecke", arbeitsstelle: "nur an der Arbeitsstelle",
-  annaeherung: "Annäherungsstrecke ÷ Abstand", haus: "Länge der Arbeitsstelle ÷ Abstand", aufstellregel: "Aufstellregel (je Kette + 1)",
+  punktuell: "wie die Blätter des Hauses (punktuelle Warnung: einer je Richtung)", annaeherung: "Annäherungsstrecke ÷ Abstand", haus: "Länge der Arbeitsstelle ÷ Abstand", aufstellregel: "Aufstellregel (je Kette + 1)",
   naechster: "nur der nächste Warngeber", energetisch: "alle Warngeber, energetisch",
   handschalter: "Sicherungsposten mit Handschalter", technisch: "technische Detektion", posten: "Sicherungsposten ohne Warnsystem",
 });

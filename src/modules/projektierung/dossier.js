@@ -421,7 +421,9 @@ export function blattFelder(plan) {
       const e = eingaben[feld];
       const grenzen = { art: def.art, ...(def.min != null ? { min: def.min } : {}), ...(def.max != null ? { max: def.max } : {}), ...(def.einheit ? { einheit: def.einheit } : {}) };
       felder[feld] = e
-        ? { wert: e.wert, herkunft: "eingegeben", grenzen, quelle: Q_EINGABE, von: e.von || null, zeit: e.zeit || null, ...(feld.startsWith("warngeber") && wg && wg.berechnet != null ? { berechnet: wg.berechnet } : {}) }
+        ? { wert: e.wert, herkunft: "eingegeben", grenzen, quelle: Q_EINGABE, von: e.von || null, zeit: e.zeit || null, ...(feld.startsWith("warngeber") && wg && wg.berechnet != null ? { berechnet: wg.berechnet } : {}),
+          // La valeur du système avant la saisie, quand elle est connue (par sens pour les Warngeber).
+          ...(feld === "warngeberLinks" && wg && wg.berechnetRichtung ? { system: wg.berechnetRichtung.links } : feld === "warngeberRechts" && wg && wg.berechnetRichtung ? { system: wg.berechnetRichtung.rechts } : b.systemWerte && feld in b.systemWerte ? { system: b.systemWerte[feld] } : {}) }
         : { wert: rechnung[feld][0], herkunft: rechnung[feld][1], grenzen, quelle: def.quelle };
     }
     return { schluessel: (b.schutzgleise || []).join(" / "), blatt: i, blattArt: b.blattArt, felder };

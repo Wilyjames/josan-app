@@ -120,7 +120,7 @@ export const WEG_WORT = Object.freeze({
 /** Les sources des règles, affichées à côté d'une position. */
 export const QUELLE = Object.freeze({
   zentrale: "Stückliste des Projektierungsblattes: eine Zentrale je Warnsystem-Blatt, Projektierungsblatt der Firma",
-  warngeber: "Stückliste des Projektierungsblattes: Zählung nach der geltenden Rechenregel (Standard: Annäherungsstrecke ÷ Abstand der Warngeber, aufgerundet)",
+  warngeber: "Stückliste des Projektierungsblattes: Zählung nach der geltenden Rechenregel (Standard: punktuelle Warnung, ein Warngeber je Richtung; auf Maschinen und bei fester Arbeitsstelle Länge des Warnbereichs ÷ Abstand)",
   detektor: "Stückliste des Projektierungsblattes: Detektoren je Ein- und Ausschaltstelle nach dem gewählten Systemprofil; je Seite eine Einschaltstelle am Beginn der Annäherungsstrecke (Vordruck 132.0118V10, Tabelle 3.1)",
   sender: "Stückliste des Projektierungsblattes: bei technischer Einschaltung über Funk ein Sender je Ein- und Ausschaltstelle",
   handschalter: "Stückliste des Projektierungsblattes: je Einschaltstelle ein Handschalter (Vordruck 132.0118V10, 2.2 Nr. 5)",

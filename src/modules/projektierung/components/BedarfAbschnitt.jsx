@@ -142,7 +142,7 @@ export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data
                     {p.menge == null && p.fehlt ? <div className="fns">{tt(grundText(p.fehlt))}</div> : null}</td>
                   <td className="r tnum b">{p.menge == null || p.eingabe
                     ? <><span className="no-print"><ZahlFeld anker={`projektierung-bedarf-menge-${p.schluessel}`} wert={e.mengen[p.schluessel]} gesperrt={nurLesen} onWert={zahlSchreiben("menge", ["mengen", p.schluessel])} /></span>
-                      {p.menge == null ? <span className="kf-chip grau">{tt("Angabe fehlt")}</span> : null}</>
+                      {p.menge == null ? <div style={{ marginTop: 4 }}><span className="kf-chip grau">{tt("Angabe fehlt")}</span></div> : null}</>
                     : zahl(p.menge)}{p.bekannt != null ? <div className="fns">{tt("bekannt")} {zahl(p.bekannt)}</div> : null}</td>
                   <td className="r tnum">{p.reserve > 0 ? zahl(p.reserve) : "—"}</td>
                   <td className="r tnum b">{p.mengeMitReserve == null ? "—" : <>{zahl(p.mengeMitReserve)} {tt(p.einheit)}</>}</td>

@@ -161,9 +161,11 @@ function blattMitEingaben(blatt, blattWerte, hinweise) {
     const gesamt = richtung.links + richtung.rechts;
     neu.warngeber = {
       ...neu.warngeber, gesamt, jeRichtung: Math.max(richtung.links, richtung.rechts), richtung, abdeckungM: gesamt * neu.warngeber.abstandM,
-      berechnet: neu.warngeber.gesamt, zaehlung: "eingegeben",
+      berechnet: neu.warngeber.gesamt, berechnetRichtung: r, zaehlung: "eingegeben",
     };
   }
+  // Ce que le système donnait avant la saisie : l'écran le montre à côté de la valeur saisie.
+  neu.systemWerte = { vonLinks: (blatt.vonNach && blatt.vonNach[0]) || null, nachRechts: (blatt.vonNach && blatt.vonNach[1]) || null, zentraleOrt: blatt.zentrale ?? null, wandernd: Boolean(blatt.wanderndeBaustelle), besonderheiten: blatt.besonderheiten ?? null };
   if (eingaben.zentraleOrt && blatt.blattArt === "warnsystem") neu.zentrale = String(eingaben.zentraleOrt.wert);
   if (eingaben.vonLinks || eingaben.nachRechts) {
     const vn = blatt.vonNach || ["", ""];
