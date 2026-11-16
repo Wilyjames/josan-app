@@ -734,3 +734,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 ### Synchro M4 04:24Z
 - ORDRE DURABLE du propriétaire (04:15Z) : plus d'arrêt pour une question, M4 tranche. Réponses du propriétaire : démo réelles ; plus de sauvegarde (SAUVEGARDE-PERF au 45) ; allumages 43 sans paie accordés ; LV en hotfix.
 - GEL FINAL 42 = 6dc58cf70c. HOTFIX LV = b74d249a88 (attend CTRL + NAV37, puis pose front M4). 42 : attend VERDICT jeu complet + garde 4 refaite, puis staging.
+
+### Synchro M4 04:54Z
+- err24 prod : 0. HOTFIX LV b74d249a88 CONFORME (CTRL h5ka), attend le visuel LV NAV37. 42 : LIENS 852d1a0f0e (DIAG j1vw) à contrôler par CTRL, puis avance rapide ; reste le banc lourd v5 et la garde 4 sur le gel final.
