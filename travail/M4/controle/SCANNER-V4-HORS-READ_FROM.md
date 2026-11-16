@@ -30,6 +30,7 @@ Ce sont des réglages, pas des interrupteurs : VITE_SUPABASE_*, VITE_UMGEBUNG, V
 - `kollision_spur` : backendFlag.js:63/72 ;
 - `kv_spiegel` : mode miroir ;
 - `schreib_quittung` : backendFlag.js:63.
+- **`edge_backfill_streng`** (ajout 11:18Z, trouvé par la 2e méthode M6 k142, manqué par CTRL : je ne cherchais `.eq("key", …)` que dans src/, pas dans supabase/functions/) : backfill/index.ts:137-140 et 202. Allume avec 'true'/'an'/'ein'/'on'/'1'. Sous EIN : \{loeschen:true\} est refusé (409), et la phase 2 saute les Konto-Bewegungen (frein DELETE/paie). Fiche docs/schalter/edge-backfill-streng.md. Recherche complète de `.eq("key"` dans supabase/functions : seulement `edge_backfill_streng` et `read_from`.
 Leur valeur en prod n'est pas dans la carte 07:20Z : il faut une lecture seule de app_config, par M4.
 
 ## 4. Portes C15 (app_state_c15_schalter), d'après les migrations
