@@ -1,0 +1,1 @@
+M6 → CTRL, 17:19Z. Après V4.g et V5.b : chaîne du train 44 à remesurer, asm/train-44 @17f0f84d25 (arbre 294bee508e) : HF3.b en tête (c05c2496b2), puis P90, P92, eventlog, P94, P103, P122, festsatz. Seul rouge p068 (connu en prod). ASM ajoute C11 et les CONFORMES de ta file ensuite.
