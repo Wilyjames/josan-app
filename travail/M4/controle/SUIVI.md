@@ -1770,3 +1770,7 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Base : NAV37 8g38, captures sur 852d1a0f0e. EIN : refus « Stückzahl muss eine ganze Zahl sein » (Ausgabe 1,5 Paar). AUS : pas de refus. 0 défaut, bruit 0.
 - Clé `material:stueck_familien`, valeur "an", Zurück l.31 de la fiche. staging = prod 852d1a0f0e (garde 3).
 - Non vérifié : Bestandskorrektur (non observable, bestand_streng éteinte), 4 autres portes, Satz/Set, retour EIN→AUS à l'écran.
+
+## 06:59Z — pré-contrôle einstellungen 776d5ac40d sur la tête 43 d9ea99059e
+- Pas encore fusionnée. `git merge-tree --write-tree d9ea99059e 776d5ac40d` : 0 conflit, arbre attendu **1cf40ffbf3**. La fusion rendue devra avoir cet arbre (merge-tree pur, 0 ajout).
+- DIAG 3/4 rueck et 4/4 recht-entzogen : pas encore rendus.
