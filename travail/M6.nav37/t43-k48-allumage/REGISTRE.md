@@ -73,6 +73,12 @@ Les images déposées viennent d'une passe où le choix du Mitarbeiter et le « 
 
 Elle montre aussi une chose qu'il faut savoir avant de comparer deux captures faites à des heures différentes : la colonne Schätzung affiche « 3 × nicht berechnet » dans les passes du matin et « 2 × nicht berechnet » dans celle d'après — le monde de démonstration se construit autour de `new Date()`, et ce compte dépend de l'heure. **Seules les comparaisons faites dans le même processus valent.**
 
+## 5 ter. Ce que la passe masquée du geste ne prouve PAS
+
+`mesures/k48-passe-masquee-gb.json` porte quatre combinaisons du banc de geste. **Une seule a vraiment archivé** : la première. Les trois autres ont trouvé la bande déjà absente (le clic n'avait plus de bouton) et montrent donc **l'état d'après**, pas le geste. C'est exactement le piège que j'ai évité pour le verdict : la preuve du geste reste `k48-g1.json` et `k48-g2.json`, un passage par processus, deux processus. Je le dis plutôt que de présenter quatre captures comme quatre gestes.
+
+Images : les captures masquées existent (390 et 1440, clair et sombre, au repos et après le geste) et sont sans nom. Je ne les dépose pas — aucun de mes dépôts ne porte d'image — mais je les fournis si CTRL les veut.
+
 ## 6. Verdict
 
 **0 défaut nouveau** sur les deux chemins atteignables, au repos et sur le geste. Un chemin annoncé (`VerbrauchMeineWoche`) n'est **pas** atteignable par la barre d'onglets du MA : « non observable par la barre, cause : l'onglet `antr` n'est pas dans `MA_NAV_TABS` ; cloche seulement ».
