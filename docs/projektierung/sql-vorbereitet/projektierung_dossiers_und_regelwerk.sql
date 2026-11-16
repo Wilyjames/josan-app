@@ -7,7 +7,7 @@
 --  CETTE MIGRATION N'A ÉTÉ APPLIQUÉE SUR AUCUN MONDE, ET ELLE N'A PAS ÉTÉ
 --  JOUÉE : elle est livrée comme FICHIER, pour le jour où le domaine passera
 --  du magasin KV à ses tables. Le staging d'abord, puis la production par
---  Wilfrid, lui seul. Elle est ADDITIVE : rien n'est déversé,
+--  le propriétaire, lui seul. Elle est ADDITIVE : rien n'est déversé,
 --  `app_config.read_from` n'est pas touché, l'application continue de lire le
 --  magasin KV (`src/modules/projektierung/repository.js`).
 --
