@@ -169,20 +169,23 @@ export function gleisRechnung(gleis, optionen = {}) {
   const vOrt = istZahl(gleis.vZulKmh) ? gleis.vZulKmh : null;
   if (gleis.art === "agl" && e.art31 === "warnung" && Math.max(vOrt ?? 0, vHoch) > w.vMaxAglNichtGesperrtKmh) hinweise.push("agl_ueber_200_sperren");
 
+  let einschaltung = v.einschaltung;
+  if (einschaltung === "wahl") {
+    einschaltung = ["handschalter", "technisch", "posten"].includes(optionen.einschaltungWahl) ? optionen.einschaltungWahl : null;
+    if (!einschaltung) hinweise.push("einschaltung_waehlen");
+  }
+
   const as = annaeherungsstrecke(gleis.vArbeitKmh, frist, {
     asVerfahren: w.asVerfahren, stufeKmh: w.stufeKmh, laVerfahren: w.laVerfahren, vOrtKmh: vOrt,
-    zuschlagM: w.maschineneigeneWarnanlage ? w.maschinenWarnanlageM : 0,
+    // Note 2 du tableau 3.1 : installation propre à une machine, ou Handschalter
+    // dans une voie non fermée (ce second cas : réglage, éteint par défaut).
+    zuschlagM: w.maschineneigeneWarnanlage || (w.handschalterVerlaengerung && einschaltung === "handschalter") ? w.maschinenWarnanlageM : 0,
   });
   if (as.fehler) return { fehler: as.fehler };
   if (as.ausserhalbTabelle) hinweise.push("as_ausserhalb_tabelle");
   // La vitesse réduite ne vaut pour le calcul que si elle règne sur TOUTE
   // l'approche ; sinon c'est le tableau des Langsamfahrstellen (réglage).
   if (v.warnung && vOrt != null && vOrt > gleis.vArbeitKmh && w.laVerfahren !== "arbeitsstelle") hinweise.push("la_annaeherung_pruefen");
-  let einschaltung = v.einschaltung;
-  if (einschaltung === "wahl") {
-    einschaltung = ["handschalter", "technisch", "posten"].includes(optionen.einschaltungWahl) ? optionen.einschaltungWahl : null;
-    if (!einschaltung) hinweise.push("einschaltung_waehlen");
-  }
   return { ...e, einschaltung, raeumzeitS: raeumzeit, zuschlagS: zuschlag, fristS: frist, as, hinweise };
 }
 

@@ -1,11 +1,13 @@
 // ============================================================
 //  PROJEKTIERUNG · CE QUE L'ÉCRAN DIT D'UNE ALERTE
 //
-//  Une phrase par code d'alerte. Ce sont des textes d'ÉCRAN : ils passent par
-//  `tt()` et existent dans les cinq langues (banc i18n.logik). La phrase ne
+//  Une phrase par code d'alerte. Ce sont des textes d'ÉCRAN, en allemand (ils
+//  passent par `tt()`, comme tout texte d'écran de la maison). La phrase ne
 //  porte aucune valeur : la voie, le km ou le texte de la BzS s'affichent à
-//  côté d'elle, pour qu'elle se traduise une fois pour toutes.
+//  côté d'elle.
 // ============================================================
+import { SYSTEM_TEXT } from "./hinweisTextSysteme.js";
+import { WEITERE_TEXT } from "./hinweisTextWeitere.js";
 
 export const HINWEIS_TEXT = Object.freeze({
   kein_sicherungsplan: "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10.",
@@ -59,6 +61,8 @@ export const HINWEIS_TEXT = Object.freeze({
   lf_geschwindigkeit_kein_zehner: "Die Geschwindigkeit der Langsamfahrstelle ist kein Vielfaches von 10 km/h.",
   lf_richtung_unbekannt: "Die Fahrtrichtung der Langsamfahrstelle ist nicht angegeben.",
   lf_magnet_unvollstaendig: "Ein Gleismagnet ist unvollständig beschrieben.",
+  ...SYSTEM_TEXT,
+  ...WEITERE_TEXT,
 });
 
 const UNBEKANNT = "Hinweis ohne Beschreibung";
@@ -68,5 +72,5 @@ export const hinweisText = (code) => HINWEIS_TEXT[code] || UNBEKANNT;
 /** Ce que l'alerte vise, à afficher à côté de sa phrase. */
 export function hinweisBezug(h) {
   return [h.gleis, h.abschnitt, h.name, h.maschine, h.km != null ? `km ${String(h.km).replace(".", ",")}` : null,
-    h.vArbeitKmh != null ? `${h.vArbeitKmh} km/h` : null, h.text].filter(Boolean).join(" · ");
+    h.vArbeitKmh != null ? `${h.vArbeitKmh} km/h` : null, h.feld, h.text].filter(Boolean).join(" · ");
 }

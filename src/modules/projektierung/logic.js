@@ -16,6 +16,8 @@ import { festeAbsperrung } from "./festeAbsperrung.js";
 import { pruefen } from "./pruefungen.js";
 import { gleisStatus } from "./schema.js";
 import * as W from "./blattWortlaut.js";
+import { STANDARD_PROFIL, kettenAusschaltung, profilVon, systemPlanung } from "./systeme.js";
+import { weitereVon } from "./weitereProjektierungen.js";
 
 const SIGNAL_ZEILE = { "2.0": "Ro 5", 2023: "Wa 2" };
 
@@ -69,6 +71,9 @@ export function erkannteWerte(modell) {
   return zeiten.length ? { raeumzeitAglS: Math.max(...zeiten) } : {};
 }
 
+/** Les profils de système que la maison a complétés avec ses notices (hausProfil()). */
+const systemProfile = (haus) => (haus && haus.systemProfile && typeof haus.systemProfile === "object" ? haus.systemProfile : {});
+
 /**
  * @param {object} modell     rendu par siplaModell()
  * @param {object} optionen   le dossier : planKmAbsteigend, einschaltungWahl,
@@ -111,7 +116,7 @@ export function planen(modell, optionen = {}) {
     "3.2": modell.gleise.some((g) => g.unter && g.unter.warngeberAufMaschinen) ? null : W.A3_ENTFAELLT,
     "3.4": (modell.texte && modell.texte["2.10"]) || null,
     "3.5": noetig ? W.A3_SIEHE_PROJEKTIERUNG : "",
-    "3.6": W.A3_ENTFAELLT,
+    "3.6": W.A3_ENTFAELLT,   // posé plus bas, quand on sait si une feuille d'avertissement sort (2.12)
     "3.7": absperrposten ? W.A3_ABSPERRPOSTEN : "",
     "3.8": (modell.texte && modell.texte["2.11"]) || null,
     anlagen: noetig ? W.A3_ANLAGE : "",
@@ -154,10 +159,55 @@ export function planen(modell, optionen = {}) {
         stoerschallpegel: W.STOERSCHALL_SIEHE_SEITE_1,
         besonderheiten: W.BESONDERHEITEN,
       }));
+
+      // Le système posé (fabricant, gamme) : sa liste de matériel et ses limites.
+      // Sans choix : le profil sans marque, qui ne contrôle aucune limite.
+      const profil = profilVon(systemProfile(haus)[dossier.systemProfil] || dossier.systemProfil || STANDARD_PROFIL);
+      const laerm = modell.abschnitte1.flatMap((a) => (a.maschinen || []).map((x) => x.dbA)).filter((x) => typeof x === "number");
+      let ohneGrenzen = false;
+      liste = liste.map((b) => {
+        if (b.blattArt !== "warnsystem") return b;
+        const vKmh = Math.max(...modell.gleise.filter((g) => b.schutzgleise.includes(g.name || schluessel(g))).map((g) => g.vArbeitKmh).filter((x) => typeof x === "number"), 0);
+        const s = systemPlanung(b, profil || dossier.systemProfil, {
+          warnlaengeM: wg && !wg.fehler ? ort.laengeM : undefined, abstandM: abstand, vKmh: vKmh || undefined,
+          stoerschallDbA: laerm.length ? Math.max(...laerm) : undefined, pegelDbA: rw.werte.warnsignalpegelDbA,
+          detektor: dossier.systemDetektor, zentraleKm: dossier.zentraleKm, ausschaltstellen: dossier.ausschaltstellen,
+          katastermaschine: dossier.katastermaschine === true,
+        });
+        for (const h of s.hinweise) {
+          // Le réglage allumé a déjà ajouté les 150 m : la question ne se pose plus.
+          if (h.code === "handschalter_agl_150m_pruefen" && rw.werte.handschalterVerlaengerung) continue;
+          // Sans marque choisie, une seule ligne pour tout le plan, pas une par feuille.
+          if (h.code === "system_ohne_grenzen_geprueft") { ohneGrenzen = true; continue; }
+          hinweise.push({ ...h, gleis: h.gleis || b.schutzgleise.join(" / ") });
+        }
+        return { ...b, system: profil ? { id: profil.id, hersteller: profil.hersteller || null, baureihe: profil.baureihe || null } : null, stueckliste: s.stueckliste };
+      });
+      if (ohneGrenzen) hinweise.push({ code: "system_ohne_grenzen_geprueft" });
     }
   }
-  return {
+
+  // 2.12 → 3.6 : l'extinction de chaînes. Rien ne s'éteint (« entfällt ») : 3.6
+  // reste « entfällt ». Sinon 3.6 attend le texte du planificateur — le module
+  // n'invente aucune phrase — et l'Anlage 3 est due.
+  const mitWarnsystem = liste.some((b) => b.blattArt === "warnsystem");
+  const ketten = kettenAusschaltung(modell, { mitWarnsystem, kennzeichnung: dossier.kennzeichnung36 });
+  abschnitt3["3.6"] = ketten.abschnitt36;
+  abschnitt3.anlage3 = ketten.anlage3;
+  for (const h of ketten.hinweise) hinweise.push(h);
+  const ergebnis = {
     projektierungNoetig: noetig, tabelle31, abschnitt3, blaetter: liste, arbeitsstelle: ort, hinweise,
     festeAbsperrungen, rechnungen, regelwerk: { werte: rw.werte, herkunft: rw.herkunft },
+    kettenAusschaltung: { art: ketten.art, text: ketten.text, anlage3: ketten.anlage3 },
   };
+  // Tout ce qui se projette en dehors de la feuille d'avertissement : plan de
+  // postes, Absperrposten, Feste Absperrung, signaux de voie fermée, caténaire,
+  // tunnel, grande vitesse, Gefahrenbereich et Sicherheitsraum.
+  const weitere = weitereVon(modell, ergebnis, optionen);
+  for (const h of weitere.hinweise) {
+    const { gleis, ...rest } = h;
+    hinweise.push(gleis ? h : rest);
+  }
+  ergebnis.weitere = weitere;
+  return ergebnis;
 }

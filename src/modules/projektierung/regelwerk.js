@@ -63,6 +63,10 @@ export const PARAMETER = Object.freeze({
   /** Supplément quand une machine avertit par sa propre installation dans une voie non fermée. */
   maschinenWarnanlageM: { wert: 150, einheit: "m", min: 150, quelle: Q_FN2 },
   maschineneigeneWarnanlage: { wert: false, werte: [false, true], quelle: Q_FN2 },
+  /** La même note vaut pour le « Handschalter im nicht gesperrten Gleis ». Les feuilles signées
+   *  du corpus ne l'ajoutent pas : éteint par défaut, et l'alerte `handschalter_agl_150m_pruefen`
+   *  demande au planificateur de trancher tant que le réglage n'est pas allumé. */
+  handschalterVerlaengerung: { wert: false, werte: [false, true], quelle: Q_FN2 },
 
   // ── Limites de vitesse des procédés ─────────────────────────────────
   vMaxAbsperrpostenKmh: { wert: 160, einheit: "km/h", max: 160, quelle: Q_43 },

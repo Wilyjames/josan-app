@@ -33,9 +33,28 @@ const SPERREND = new Set([
   "raeumzeit_fehlt", "einschaltung_waehlen", "parameter_ausserhalb_regel", "besondere_massnahme_2_13",
   "agl_2_beide_unterkaestchen", "persoenliches_warngeraet_nicht_zugelassen",
   "la_geschwindigkeit_ueber_tabelle", "frist_ausserhalb_tabelle",
+  // Le système posé : une limite dépassée, ou un système qui ne convient pas.
+  "system_profil_unbekannt", "system_abstand_fehlt", "system_nicht_fuer_einschaltung", "warnbereich_ueber_systemgrenze",
+  "warngeber_ueber_systemgrenze", "einschaltstellen_ueber_systemgrenze", "detektor_geschwindigkeit_ueberschritten",
+  "kabel_ueber_systemgrenze", "pegel_106_nicht_bei_katastermaschinen",
+  // 2.12 éteint des chaînes : 3.6 attend le texte du planificateur.
+  "warnbereichsgrenzen_kennzeichnung_fehlt",
+  // Les autres Projektierungen : ce qu'une règle officielle exclut.
+  "absperrposten_agl_nicht_gesperrt", "absperrposten_gleisbereich_unter_2_50", "fa_abstand_unter_1_90", "fa_gbm_gleisabstand_unter_5",
+  "fa_holm_ueber_3_20", "fa_oeffnung_ausserhalb", "geschwindigkeit_ueber_280", "innenposten_mehr_als_einer", "zwischenposten_mehr_als_einer",
+  "tunnel_ohne_nischen_agl_sperren", "tunnel_ohne_nischen_ngl_ueber_120", "tunnel_sfs_agl_sperren", "tunnel_sfs_ngl_ueber_160",
+  "nennspannung_ueber_110", "arbeitsstelle_ausserhalb_schaltabschnitt", "erdung_ausserhalb_schaltabschnitt",
+  "kleingruppe_mehr_als_drei", "kleingruppe_raeumzeit_ueber_5", "kleingruppe_ueber_200",
 ]);
 /** Ce qui se lit sans rien demander. */
-const NUR_INFO = new Set(["mehrere_blaetter_schutzgleis_nennen", "ausgabe_unbekannt", "fa_element_fehlt"]);
+const NUR_INFO = new Set([
+  "mehrere_blaetter_schutzgleis_nennen", "ausgabe_unbekannt", "fa_element_fehlt",
+  "system_ohne_grenzen_geprueft", "systemgrenze_nicht_belegt", "profil_widerspruch_quellen", "atws_planung_handeinschaltung",
+  "warngeber_aufstellregel_mehr", "ketten_ausschaltung_vorgesehen",
+  // Rappels : la Betra décide, le module ne fait que calculer ou proposer.
+  "weg_gleisquerung_frist_20", "sh2_aufstellung_nach_betra", "sh2_sperrgrenzen_aus_betra", "sh2_bahnhof_grenze_festlegen",
+  "sh2_ausserhalb_tunnel", "el6_standort_nach_betra", "posten_wandern_mit", "posten_sicht_fehlt",
+]);
 
 export const HINWEIS_ART = Object.freeze({ SPERREND: "sperrend", ZU_QUITTIEREN: "zu_quittieren", INFO: "info" });
 
@@ -46,7 +65,9 @@ export function hinweisArt(code) {
 }
 
 /** L'identité d'une alerte : son code et ce qu'elle vise. */
-export const hinweisSchluessel = (h) => [h.code, h.gleis || h.abschnitt || h.name || h.maschine || (h.km != null ? String(h.km) : "")].join("|");
+export const hinweisSchluessel = (h) => [h.code, h.gleis || h.abschnitt || h.name || h.maschine || (h.km != null ? String(h.km) : "")].join("|")
+  // Deux limites non documentées de la même feuille restent deux alertes.
+  + (typeof h.feld === "string" && h.feld ? `|${h.feld}` : "");
 
 /** Les champs d'une voie que le planificateur peut saisir quand le PDF ne les donne pas. */
 export const KORREKTUR_FELDER = Object.freeze(["vArbeitKmh", "vZulKmh", "kmVon", "kmBis", "massnahme", "raeumzeitS"]);

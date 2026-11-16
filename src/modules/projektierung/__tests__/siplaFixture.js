@@ -154,12 +154,12 @@ export function tabellen28und29({ spalten28, spalten29, vzul, v, fahrten }) {
   ];
 }
 
-export function texte({ t210 = "Feldseitig, außerhalb des Gefahrenbereichs.", t211 = "Gleise sind zum Überqueren zu sperren.", t214 = "entfällt", t216 = "entfällt" } = {}) {
+export function texte({ t210 = "Feldseitig, außerhalb des Gefahrenbereichs.", t211 = "Gleise sind zum Überqueren zu sperren.", t212 = "entfällt", t214 = "entfällt", t216 = "entfällt" } = {}) {
   return [
     z("2.10 Lage des Sicherheitsraums (z. B. Feldseite; ggf. Skizze):"), z(t210),
     z("2.11 Folgende Sicherungsmaßnahmen für den Weg zur und von der Arbeitsstelle bzw. für Baustellenlogistik im"),
     z("Gleisbereich werden angeordnet (Angaben im Abschnitt 1.6 beachten!):"), z(t211),
-    z("2.12 Die Ausschaltung von einzelnen ATWS – Ketten ist aus Lärmschutzgründen wie folgt vorgesehen:"), z("entfällt"),
+    z("2.12 Die Ausschaltung von einzelnen ATWS – Ketten ist aus Lärmschutzgründen wie folgt vorgesehen:"), z(t212),
     z("2.13 Besondere Sicherungsmaßnahme (aus Abschnitt 2.2)"), z("entfällt"),
     z("2.14 Zusätzliche Sicherungsmaßnahmen (z.B. Öffnen von FA, Überschreiten von Gleisen etc.)"), z(t214),
     z("2.15 Ergänzende Regelungen bei festen Absperrungen im Geschwindigkeitsbereich 121 km/h bis 160 km/h"), z("entfällt"),
