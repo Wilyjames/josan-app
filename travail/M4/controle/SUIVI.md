@@ -1925,3 +1925,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 - 17:30Z · CTRL · P44 7eb1c21383 NON CONFORME (w3f rouge, vert sur base) + doublon maId avec C8 32aa05f4b3 → une seule clé, place de C8 (après email).
 - 17:30Z · CTRL · ECARTS : sortie brute d'un banc (diff vitest) a affiché un extrait d'App.jsx avec un nom de personne dans ma session (jamais au dépôt/bus).
+
+- 17:34Z · CTRL · P60a 0ef4057a85, P57A+I5/C7 12f3082d96, P60b 4f02031294 CONFORMES ; C8 32aa05f4b3 NON CONFORME (w3f l.136 exige le texte exact de l'appel acteur) ; correction : la place après email ne suffit pas, recalage motivé de w3f nécessaire.
