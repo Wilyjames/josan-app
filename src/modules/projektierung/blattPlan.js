@@ -76,13 +76,22 @@ export function blattPlan(blatt, messen, optionen = {}) {
   const ueberlaeufe = [];
   const rect = (x, y, w, h, mehr = {}) => el.push({ t: "rect", x, y, w, h, ...mehr });
   const linie = (x1, y1, x2, y2, mehr = {}) => el.push({ t: "linie", x1, y1, x2, y2, ...mehr });
-  const text = (wert, x, y, { size = 8, fett = false, anker = "l", farbe = "schwarz", max = null, feld = null } = {}) => {
+  const text = (wert, x, y, { size = 8, fett = false, anker = "l", farbe = "schwarz", max = null, feld = null, hoch = false } = {}) => {
     const s = String(wert ?? "");
     if (!s) return;
     let g = size;
     if (max != null) {
       while (g > KLEINSTE_SCHRIFT && messen(s, g, fett) > max) g -= 0.5;
       if (messen(s, g, fett) > max) {
+        // Avant de couper : deux lignes à la plus petite taille, autour de la
+        // ligne de base (un long nom de gare ou de voie reste lisible en entier).
+        const zwei = umbrechen(s, max, g, fett, messen);
+        if (zwei.length === 2 && zwei.every((z) => messen(z, g, fett) <= max)) {
+          // `hoch` : la seconde ligne reste sur la ligne de base, la première monte (ce qui est écrit dessous reste libre).
+          el.push({ t: "text", text: zwei[0], x, y: hoch ? y - g * 1.1 : y - g * 0.5, size: g, fett, anker, farbe });
+          el.push({ t: "text", text: zwei[1], x, y: hoch ? y : y + g * 0.55, size: g, fett, anker, farbe });
+          return;
+        }
         // Même à la plus petite taille le texte ne tient pas : il est coupé,
         // jamais écrit par-dessus la case voisine, et le débordement est rendu
         // pour que l'écran le montre au planificateur.
@@ -117,7 +126,12 @@ export function blattPlan(blatt, messen, optionen = {}) {
     linie(x, y + 15, x + 3, y + 22, { breite: 1.2 });
     linie(x, y + 9, x + 5, y + 12, { breite: 1 });
     rect(x + 4.5, y + 10.5, 3.5, 3.5, { fill: "rot", strich: 0.4 });
-    for (const [i, z] of String(etikett || "").split("\n").entries()) text(z, x, y + 28 + i * 6, { size: 5.2, anker: "m", fett: i === 0, max: 60, feld: "person" });
+    for (const [i, z] of String(etikett || "").split("\n").entries()) {
+      // Un fond blanc : l'étiquette reste lisible quand la première voie passe à sa hauteur.
+      const b = Math.min(60, messen(z, 5.2, i === 0)) + 3;
+      rect(x - b / 2, y + 23.4 + i * 6, b, 5.6, { fill: "weiss", strich: 0 });
+      text(z, x, y + 28 + i * 6, { size: 5.2, anker: "m", fett: i === 0, max: 60, feld: "person" });
+    }
   };
   const kasten = (x, y, an) => { rect(x, y, 9, 9, { strich: 1 }); if (an) text(AN, x + 4.5, y + 7.2, { size: 8, fett: true, anker: "m" }); };
 
@@ -155,7 +169,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
     for (const m of bild.marken) linie(m.x, bild.oben + 11, m.x, bild.achse.y - 4, { breite: 0.4, farbe: "dunkelgrau", gestrichelt: true });
     for (const g of bild.gleise) {
       linie(g.x0, g.y, g.x1, g.y, { breite: g.aufDiesemBlatt ? 1.8 : 0.9, farbe: g.status === "gesperrt" ? "dunkelgrau" : "schwarz", gestrichelt: g.status === "gesperrt" });
-      text(kurzGleis(g.name), g.nameX, g.y - 0.5, { size: 6.5, fett: g.aufDiesemBlatt, max: g.nameBreite, feld: "gleisname" });
+      text(kurzGleis(g.name), g.nameX, g.y - 0.5, { size: 6.5, fett: g.aufDiesemBlatt, max: g.nameBreite, feld: "gleisname", hoch: true });
       text(g.text, g.nameX, g.y + 6.5, { size: 5.5, farbe: g.aufDiesemBlatt ? "schwarz" : "dunkelgrau", fett: g.aufDiesemBlatt, max: g.nameBreite });
     }
     if (bild.zone.nebenDemGleis) text("Arbeitsstelle neben dem Gleis", bild.zone.nameX, bild.zone.y + 2, { size: 6.5, farbe: "rot" });

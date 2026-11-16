@@ -181,7 +181,12 @@ export function betraDbLesen(roh) {
     for (const z of t.zeilen) {
       const jahr = jahrBerichtigen(z.replace(/^[-–•]\s*/, ""));
       const kern = jahr.text;
-      if (jahr.geaendert.length) melde("betra_jahr_berichtigt", { rubrik: t.nr, text: z.slice(0, 160), geschrieben: jahr.geaendert[0].geschrieben, gelesen: jahr.geaendert[0].gelesen });
+      if (jahr.geaendert.length) {
+        // Une phrase par rubrique et par année : la même faute se répète de ligne en ligne.
+        const { geschrieben, gelesen } = jahr.geaendert[0];
+        const da = hinweise.find((h) => h.code === "betra_jahr_berichtigt" && h.rubrik === t.nr && h.geschrieben === geschrieben && h.gelesen === gelesen);
+        if (da) { da.anzahl += 1; delete da.text; } else melde("betra_jahr_berichtigt", { rubrik: t.nr, text: z.slice(0, 160), geschrieben, gelesen, anzahl: 1 });
+      }
       let m;
       if ((m = RE_NAECHTE.exec(kern))) {
         zeitGesehen = true;
