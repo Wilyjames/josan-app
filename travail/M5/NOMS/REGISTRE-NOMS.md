@@ -12,6 +12,8 @@ Vagues :
 - Registre : on ne réécrit jamais. On ajoute une berichtigung par schreibeEintrag, sur décision de M4, comme pour K-1979.
 Aucune vague ne bloque le 43 (M4, xrdi).
 
+**ÉCART TROUVÉ par M5 (09:50Z) :** un nom réel manque à la liste de 123 noms qui a servi aux comptes. C'est le 20e couple « Mot Mot », dans l'ordre alphabétique, de scripts/handbuch/inhalt/unterweisung/teilnehmer.mjs et de l'ALIASES de scripts/build-schein-archive.py. Il est dans **90 fichiers** du dépôt à 4672bbf22b, dont 1 seul sous src/ (le banc messung-r01). Les comptes ci-dessous ne le contiennent donc PAS. Ils sont un MINIMUM. Recomptage demandé à M1.liaison-m3, avec ces deux sources en plus de sa liste.
+
 ## Fichiers
 
 src/lib/dispoImport.js · 3 · 0 · app · NOMS-1 (44)

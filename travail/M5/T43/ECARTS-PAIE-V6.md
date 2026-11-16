@@ -73,7 +73,7 @@ Ordre proposé dans la V6 (numéros du TABLEAU, pas de la liste ci-dessus) : #2 
 
 PROCHAINE ÉTAPE : paiea39-r relit ; M4 tranche festsatz ; CTRL bâtit la V6 (11 clés) avec md5 et ordre ; mois témoin : le mois en cours, pour bulletin_bis_heute.
 
-## AJOUT M4 xzti (09:44Z) : 2 clés de plus en V6 — M5, 09:52Z, lu sur 4672bbf22b
+## AJOUT M4 xzti (09:44Z) : 2 clés de plus en V6 — M5, 09:49Z, lu sur 4672bbf22b
 | clé | EIN | lecteur | fiche (Zurück) | effet AN | montant | écart attendu dans le mois témoin | banc |
 |---|---|---|---|---|---|---|---|
 | `fuhrpark:bussgeld_abzug` | `"an"` | bussgeld.js l.31-33 `bussgeldAbzugAn()` → schalterAn ; lu par lohn/fuhrparkAbzug.js l.63, LohnBereich.jsx l.508, FuhrparkAbzuegeTeil.jsx l.28, dokumentation/repository.js l.721 | fuhrpark-bussgeld-abzug.md (§ Einschalten / Zurück : on retire la valeur ; rien n'est effacé) | nouveau type Bußgeld, la Fahrer zur Tatzeit est PROPOSÉE, une section Lohn › Lohnabzüge apparaît. Le Lohn-Monat, DATEV et la Dokumentation reçoivent une 3e source d'Abzug, mais SEULEMENT pour les entrées CONFIRMÉES par le Lohn (state:lohnabzug_fuhrpark). La proposition seule ne change aucun Lohn | **selon les données** | **AUCUN** si state:lohnabzug_fuhrpark n'a aucune entrée confirmée du mois (la clé n'a jamais été EIN en prod, donc c'est attendu). Sinon, chaque entrée confirmée du mois devient un Abzug, et le Netto baisse d'autant. M4 compte les entrées confirmées PAR L'APP avant la V6 : 0 = écart nul nommé | src/__tests__/t07-1112/t07-bussgeld-abzug.test.js |
