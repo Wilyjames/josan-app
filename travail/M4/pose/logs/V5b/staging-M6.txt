@@ -4,3 +4,5 @@ V5b.1 18:43:49Z anschlaege:nur_besetzte_rollen=an → 93bbde9d4480 (attendu 93bb
 V5b.2 18:46:02Z rechte:verdienst_eigen_leer=an → 19933a29b7ec (attendu 19933a29b7ec)
   err24 +2 : 0 ligne(s) d'app
 V5b.3 18:48:15Z koordination:loeschen_nur_poseur=an → a6ea484629cc (attendu a6ea484629cc)
+  err24 +2 : 0 ligne(s) d'app
+V5b.4 18:50:28Z auth:passwort_zehn=an → d3fa631be22b (attendu d3fa631be22b)
