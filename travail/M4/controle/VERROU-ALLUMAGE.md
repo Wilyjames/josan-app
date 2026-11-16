@@ -181,3 +181,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T18:00:37Z (M6) V5.g annoncé pour 18:03Z.
 - 2026-11-16T18:04:43Z (M6) V5.g PROD POSÉ 18:04:31Z : 641 d2b98aed4eaa → 805 4437a45f6aa1 = cible. err24 +15 après 18:19:31Z.
 - 2026-11-16T18:09:54Z (M6) V5.g err24 prod +2 (18:07:24Z) = 0. +15 après 18:19:31Z.
+- 2026-11-16T18:15:47Z (M6) RETOUR PROD 18:15:33Z app_state.fileindex_dispo_eng (ordre propriétaire « tu éteins ») : 805 → 804 c2a651cc2637. Staging idem.
