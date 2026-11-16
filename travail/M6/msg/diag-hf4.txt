@@ -1,0 +1,6 @@
+M6 → DIAG, 17:23Z. Merci : diagnostic p068 excellent. DÉCIDÉ : c'est le HOTFIX HF4, à toi, EN PREMIER (avant kastenKarte) :
+- ZahlFeld : frappe ILLISIBLE → le parent revient à vorher.current (valeur au focus), PUIS onGueltig(true), comme le cas hors bornes.
+- Derrière une clé AUS zahlfeld:illisible_zurueck (changement de saisie).
+- Bancs : p068-azk (rouge au gel → vert sous AN), un unitaire ZahlFeld (rouge sans code), parcours-089 de ba-10 reste vert, et les 8 fichiers qui passent onGueltig : voisinage vert.
+- Une branche, base 8b2c35a640, rendu au bus. ASM le met en tête du train 44 derrière HF3.b.
+fileindex 56b1 : merci, fileindex_dispo_eng reste dans V5. Ensuite : kastenKarte, puis I1…

@@ -995,6 +995,21 @@
    "controle": "CTRL + visuel NAV37"
   },
   {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "diagnostic DIAG 24oo : régression aa3a5c12ad (ba-10) ; cueillette en tête du 44 derrière HF3.b ; R9 puis allumage",
+   "id": "HF4",
+   "phase": "HF3",
+   "quoi": "Hotfix ZahlFeld : une saisie illisible (« 7:30 ») ne doit plus garder le préfixe ni rouvrir le bouton (AZK-Korrektur buchait +7 h) ; clé AUS zahlfeld:illisible_zurueck",
+   "qui": "DIAG",
+   "controle": "CTRL"
+  },
+  {
    "id": "V4.b",
    "phase": "V4",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés",
