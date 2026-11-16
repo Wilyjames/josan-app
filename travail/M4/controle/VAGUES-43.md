@@ -1,6 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
-> **08:25Z : M4 c0z9 → `smart.kein_modell`, `lohn:teamleiter_lesen`, `lohn:urlaub_kuerzung_entscheidung`, `kv_spiegel.azkeinstellungen`, `schreib_zeile.azkeinstellungen` HORS → 44. md5 V2/V3/V4 recalculés. Les md5 précédents (65991e90f42e, 6de6807ebf40, aceb76c7b0c2, ca28afa0a918, 0f2fb92dada4) sont FAUX.**
+> **08:24Z : M4 c0z9 → `smart.kein_modell`, `lohn:teamleiter_lesen`, `lohn:urlaub_kuerzung_entscheidung`, `kv_spiegel.azkeinstellungen`, `schreib_zeile.azkeinstellungen` HORS → 44. md5 V2/V3/V4 recalculés. Les md5 précédents (65991e90f42e, 6de6807ebf40, aceb76c7b0c2, ca28afa0a918, 0f2fb92dada4) sont FAUX.**
 > **08:20Z : V3/V4 suspendus (liste incomplète). REFAITS depuis ECARTS-PAIE-43 (M5) + code : voir V3/V4 ci-dessous et le tableau md5. Les anciens md5 V3 ca28afa0a918 et V4 0f2fb92dada4 sont FAUX.**
 
 Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DECISIONS 2026-11-16T07:55:38Z). Ordre M4 j06t : le CODE du 43 (gel **4672bbf22b**) en prod d'abord, PUIS V1 → V4, err24 après chaque vague ; une vague rouge = on retire SES clés seulement.
