@@ -764,3 +764,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - Verrou des vagues (r9ex) : 98 clés, V1 db2b7dcd073d / V2 333deceb9903 / V3 8c95664de608 / V4 4b529a3e6357. HORS → 44 : kein_modell, kv_spiegel, teamleiter_lesen, urlaub_kuerzung, P17.
 
 - 2026-11-16T08:33:17Z err24 prod 0.6 h : 0 erreur d app ; 1 ligne info auth « Email link is invalid or has expired » (un lien de connexion périmé côté utilisateur, niveau info, pas l app).
+
+## 2026-11-16T09:08:59Z synchro M4
+- 43 AU STAGING 09:06:35Z (4672bbf22b, index-CJ6DBRZy.js), +2 = 0 ; prod ~09:22Z. HOTFIX Stunden (propriétaire) m4/hotfix-stunden-1116 @784a64150b, visuel NAV37 en cours, après le 43.
