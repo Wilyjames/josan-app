@@ -610,7 +610,8 @@
    "qui": "M4",
    "controle": "diff de clés = liste de la vague (cible-43.cjs)",
    "apres": [
-    "V2.c"
+    "V2.c",
+    "B3.c"
    ],
    "etat": "A_FAIRE",
    "heure": "",
@@ -710,11 +711,12 @@
   {
    "id": "B3.a",
    "phase": "B3 staging (demande du propriétaire)",
-   "quoi": "Capture NAV37 B3 (Datencenter, AUS = staging 337c8678b379 / EIN +1, 390/1440, cartes déposées)",
+   "quoi": "Cartes B3 REFAITES sur le staging réel après retour mae:client (AUS 570 clés 6d6e49999f6b, EIN +1) puis capture NAV37",
    "qui": "M6.nav37",
    "controle": "CTRL",
    "apres": [
-    "V2.a"
+    "V2.a",
+    "HF2.a"
    ],
    "etat": "A_FAIRE",
    "heure": "",

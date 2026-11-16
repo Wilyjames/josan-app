@@ -1133,3 +1133,7 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Cause racine → DIAG (HF2.b), puis réparation, essai staging, ré-allumage (HF2.c–e). Chaîne md5 V2+ à recalculer par CTRL sans mae:client (HF2.f) avant V2.g.
 - NOUVELLE RÈGLE (demande du propriétaire) R9 : voie HOTFIX parallèle dans ETAPES.json ; un hotfix ne déplace pas les vagues, sauf s'il touche read_from (alors chaîne recalculée).
 - Écart : la capture V1.a (écran au repos) ne pouvait pas voir un défaut d'ENVOI ; l'essai d'un geste « Plan senden » au staging n'était pas prévu. À partir de V2 : chaque clé qui change un ENVOI ou une ÉCRITURE a un essai de geste au staging avant la prod (étape f élargie).
+
+## 2026-11-16T13:47Z · Ordre B3 / V2 — DÉCIDÉ
+- Voie (i) de CTRL : B3.c avant V2.d. MAIS le staging a changé à 13:45:48Z (retour mae:client) : 570 clés, md5 6d6e49999f6b. Les cartes B3 (AUS 337c8678b379) ne sont plus le staging réel → M6.datencenter les refait sur 6d6e49999f6b (+1), NAV37 capture dessus.
+- V2.a (NAV37 851a008187) reçu, fait avec une base contenant mae:client. CTRL juge si l'absence de mae:client change le verdict (mae:client ne touche pas les écrans GF au repos, à vérifier).

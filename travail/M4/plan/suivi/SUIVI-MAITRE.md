@@ -79,7 +79,7 @@
 ## B3 staging (demande du propriétaire)
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| B3.a | Capture NAV37 B3 (Datencenter, AUS = staging 337c8678b379 / EIN +1, 390/1440, cartes déposées) | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:30Z |  |
+| B3.a | Cartes B3 REFAITES sur le staging réel après retour mae:client (AUS 570 clés 6d6e49999f6b, EIN +1) puis capture NAV37 | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:30Z |  |
 | B3.b | Verrou CTRL (4 conditions 7q6j) + journal 1 ligne | M4 | CTRL | A_FAIRE | 2026-11-16T14:30Z |  |
 | B3.c | Pose STAGING SEUL de datencenter:nur_sichtbare_quellen = "an" ; lecture avant/après (diff 1, 0 perdue) ; err24 staging +2/+15 | M4 | M6 | A_FAIRE | 2026-11-16T14:30Z |  |
 
