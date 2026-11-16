@@ -3,8 +3,8 @@ Phrase du propriétaire : « Mets le 42 en production dès que tout est vert » 
 GEL FINAL = 852d1a0f0e (CTRL g7yn).
 1. Garde 1 VERTE (CTRL g7yn) : 0 rouge neuf ouvert ; anciens nommés.
 2. Garde 2 VERTE : LISTE-42 225f08f32e7a, 25 migrations, md5 recalculés identiques sur le gel final.
-3. Garde 3 : staging par M4 = __STAGING__ ; err24 staging +2 = __S2__, +15 = __S15__ (M6).
-4. Garde 4 : NAV37 = __G4__.
+3. Garde 3 : staging par M4 = migrations 25/25 posées 05:04:49Z → 05:06:33Z (rc=0), front 852d1a0f0e posé 05:12:59Z (index-jAkEbUYT.js) ; err24 staging +2 = 0 erreur réelle (05:16:56Z ; seule ligne = journal « statement » de la migration, mot « denied »), +15 = 0 ligne (05:28:18Z) (M6).
+4. Garde 4 : NAV37 = VERTE, 0 défaut nouveau (7gfb, 05:21Z) ; seuls écarts : 2 droits neufs (rechte.matrix) et l avertissement LV qui s éteint.
 5. Cette DEMANDE.
 6. Aucun UPDATE app_config, aucun allumage, aucun DELETE.
 Le hotfix LV (b74d249a88) est déjà en prod. Le 42 porte les mêmes commits.
