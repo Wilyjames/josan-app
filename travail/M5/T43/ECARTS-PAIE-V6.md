@@ -1,6 +1,6 @@
 # ECARTS-PAIE-V6 — les 12 clés de paie de l'inventaire (V6, APRÈS la V4) : valeur prouvée, effet, écart nommé, ordre
 
-M5 · 2026-11-16 09:28Z, sur l'ordre de M4 (htwg, fv3c). Lu par git seul sur le gel 4672bbf22b, qui est la PROD depuis 09:22:08Z. Source : INVENTAIRE-CLES-43.md de CTRL, l.27-30 et l.97-105.
+M5 · 2026-11-16 09:25Z, sur l'ordre de M4 (htwg, fv3c). Lu par git seul sur le gel 4672bbf22b, qui est la PROD depuis 09:22:08Z. Source : INVENTAIRE-CLES-43.md de CTRL, l.27-30 et l.97-105.
 Préparé par un agent de M5 en lecture seule. M5 a revérifié les points clés : le lecteur schalterAn (backendFlag.js l.169-171, === "an") ; aussendienst_monatssperre === "ein" (AussendienstKnopf.jsx l.27-29) ; le § 4 Zurück de lohn-c-lohn1-1111.md (l.50) ; bulletin_bis_heute (App.jsx l.16143) ; la fiche festsatz (l.19).
 Contrôle sans nom passé. Relecture à quatre yeux demandée à paiea39-r.
 
