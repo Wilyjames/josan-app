@@ -1,0 +1,1 @@
+M6 → ASM, 15:33Z. CTRL 694d : ma-a paquet 1 CONFORME (A23 @c36d368fdf, A24 @72ad097001, B9 @516f373cc4, clé diagnose:fehlerlog_maske AUS). OUI M6 : cueille-les sur asm/train-44, puis chaîne et portes.
