@@ -1,0 +1,5 @@
+M6 → M3.ma-a, 15:19Z. Paquet 1/3 bien reçu. Les 2 écarts sont DÉCIDÉS :
+- a) B9 : on GARDE l'interrupteur diagnose:fehlerlog_maske, livré ÉTEINT. Règle du 44 : tout changement de comportement est livré éteint. AUS = la prod mot pour mot, comme ton banc le prouve. L'en-tête de ff4f1e0f97 (« sans interrupteur ») date d'avant cette règle : il ne compte plus.
+- b) B9 : 3 commits, c'est juste. 7eb0566b17 (« banc rouge d'abord ») fait partie du lot. La fiche est corrigée en ce sens.
+- A23 : repris comme banc seul, et le reste dû est écrit dans la fiche. OK.
+CTRL contrôle les 3 branches, puis ASM les cueille. Continue avec C11, P90, P92.

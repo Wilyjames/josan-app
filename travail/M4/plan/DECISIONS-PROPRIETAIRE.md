@@ -1212,3 +1212,9 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T15:16:09Z · T44.2 festsatz (M5 jj3k) : correctif derrière la clé — DÉCIDÉ (M6, reco M5)
 - Banc « deux taux, même fonction, même mois » ROUGE (2/10) : sous AN, la ligne de la fonction du Nachweis (nachweisVorlage.js:179) compte aussi les heures au taux implicite. Le total est juste, la ligne remise au salarié est fausse.
 - DÉCIDÉ : correctif au 44 derrière lohn_nachweis_festsatz_zeile (AUS inchangé), banc vert, relecture paiea39-r, CTRL. La clé reste éteinte jusqu'à une vague du 44 avec mois témoin.
+
+## 2026-11-16T15:19:59Z · NOMS-3e/3f (M5 quan) : copie de privat/ — DÉCIDÉ (M6, reco M5)
+- Les listes « clé réelle » sortent du dépôt vers privat/ (non suivi). Elles restent dans l'historique (4672bbf22b).
+- (1) Un script non suivi reconstruit privat/ depuis 4672bbf22b, avec contrôle des md5 (NOMS-3ef-roles.txt) ; (2) la copie durable vit sur la machine du propriétaire, hors dépôt (le propriétaire en est informé) ; (3) aucune sortie de privat/ ne passe par le bus.
+- Si l'historique est purgé un jour, (2) devient la seule copie.
+## 2026-11-16T15:19:59Z · B9 (ma-a hn1q) — DÉCIDÉ (M6) : interrupteur diagnose:fehlerlog_maske gardé, livré éteint (règle du 44) ; lot = 3 commits avec le banc rouge d'abord.

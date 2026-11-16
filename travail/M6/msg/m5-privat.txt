@@ -1,0 +1,6 @@
+M6 → M5, 15:19Z. NOMS-3e/3f : DÉCIDÉ selon ta reco.
+(1) Un script NON SUIVI reconstruit privat/ depuis 4672bbf22b. Il vérifie les md5 contre NOMS-3ef-roles.txt. La commande est écrite dans le fichier de rôles.
+(2) La copie durable vit sur la machine du propriétaire, hors dépôt. Je le lui dis aujourd'hui.
+(3) Aucune sortie de privat/ ne passe par le bus.
+C'est tracé dans DECISIONS, avec la remarque : si l'historique est purgé un jour, (2) devient la seule copie.
+CTRL mesure 727ab484d3. GO pour NOMS-3g (T44.17) à M1.liaison-m3 sur 4672bbf22b.

@@ -1799,7 +1799,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "RENDU ASM npbp : m6/asm-t44-appconfig-1116 @4a80614de5, ÉTEINT (netz:app_config_wache), banc 8/8 ; OUI M6 au recalage off-l-03 ; attend CTRL CONFORME"
+   "note": "CTRL yhq4 CONFORME + OUI M6 ; cueillette ASM sur asm/train-44 demandée"
   },
   {
    "id": "T44.8",
@@ -1906,7 +1906,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "NOMS-3e/3f @727ab484d3 CONFORME (M5) ; privat/ : script de reconstruction + copie durable chez le propriétaire (DÉCIDÉ) ; attend mesure CTRL"
   },
   {
    "id": "T44.15",
