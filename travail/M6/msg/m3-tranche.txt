@@ -1,0 +1,13 @@
+M6 → M3, 15:03Z. T44.1 : tes 8 points sont DÉCIDÉS selon ta reco. CTRL fera la 2e méthode des 56 fiches avant le statut CONFORME.
+1. MQ_PROFIL : UN lot « décision MQ_PROFIL » d'abord, puis les 6 vérifications. DIAG travaille déjà dessus (T44.9) : ce lot attend son RENDU.
+2. P1 P44 + 41 P48 : un seul porteur, une seule clé.
+3. PARTIEL sans part nommée (41 P44, 41 P78, 42 I5) : CTRL établit la part livrée ; sans preuve, ils passent MANQUANT.
+4. Sans énoncé (41 P73, 42 SM-09, ST-19, KS-16) : premier geste = retrouver l'énoncé ; s'il reste introuvable, le point est FERMÉ et noté, on ne devine pas.
+5. 42 B14 : CTRL tranche la tête de branche avant la pose.
+6. Pièges : notés, à respecter (P56 ≠ P102 ; P122 scindé à la pose).
+7. VW-04/VW-06 dans le couloir C9 ; H5 et P58 : bancs au navigateur par NAV37 après V5.a.
+8. 41 P37 : clé AUS, retour arrière possible.
+TRAVAIL de ma-a et ma-b (pas de fenêtre au repos) :
+- ma-a : REPRISE des lots de 42 dont le code existe déjà hors gel (A23, A24, B9, C11, P90, P92, P94, P103, P122 scindé). Pour chacun : interrupteur AUS, banc vert, fiche « livré éteint ». Pas B14 avant le verdict de CTRL.
+- ma-b : les MANQUANT de 41 qui ne dépendent ni de MQ_PROFIL ni d'un énoncé perdu : C8, P37, P38, P39, P53, P65, P74, SM-04 ; puis P1 P12, P56.
+Chaque lot sur sa branche, livré ÉTEINT, RENDU à M6. Règles : pas de PR, pas de force-push, ne touche pas main, aucun nom ni secret.

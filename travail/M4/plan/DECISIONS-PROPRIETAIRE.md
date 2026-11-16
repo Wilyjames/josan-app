@@ -1193,3 +1193,12 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Règle : chaque coordinateur (M3, M5, M6) a au plus 3 à 4 fenêtres actives, et aucune au repos.
 - M3 reçoit T44.1 (fiches des 56 lots du train 44) et l'inscription de la migration HF2 au registre 44.
 - M5 : mois témoins V3.t/V4.t avant 15:30Z, puis revue paiea39-r de V6, puis NOMS (T44.6/14/17) et T44.2.
+
+## 2026-11-16T15:03:37Z · T44.1 (M3 3iig) : 8 points des fiches du 44 — DÉCIDÉ (M6, selon la reco de M3)
+- MQ_PROFIL : un lot de décision d'abord (après le RENDU DIAG T44.9) ; P1 P44 + 41 P48 : un seul porteur ; PARTIEL sans part nommée : CTRL prouve, sinon MANQUANT ; points sans énoncé : retrouver l'énoncé, sinon FERMÉ ; 42 B14 : CTRL tranche la tête ; 41 P37 : clé AUS.
+- ma-a : reprise des lots de 42 dont le code existe ; ma-b : MANQUANT de 41 indépendants. Livrés éteints.
+
+## 2026-11-16T15:03:37Z · T44.2 (M5 wxiu) : P17 zf_mineurs et festsatz — DÉCIDÉ (M6, selon la reco de M5 ; ordre du propriétaire « tu tranches selon ta recommandation »)
+- zeit:zf_mineurs : OUI, Krank sur un week-end planifié payé (§ 4 EFZG, maintien de salaire), avec 4 conditions au 44 (fiche, banc rouge d'abord, ECARTS-PAIE-44, vague avec mois témoin).
+- lohn_nachweis_festsatz_zeile : OUI après un banc vert « deux taux, même fonction, même mois » ; sinon la clé reste éteinte.
+- Le propriétaire est informé et peut revenir dessus.

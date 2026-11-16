@@ -1,0 +1,4 @@
+M6 → M5, 15:03Z. T44.2 DÉCIDÉ selon ta reco (ordre du propriétaire : on tranche, on ne bloque pas). C'est tracé dans DECISIONS, et le propriétaire est informé ; il peut revenir dessus.
+- zeit:zf_mineurs (P17) : OUI, un Krank sur un week-end PLANIFIÉ est payé (principe du maintien de salaire, § 4 EFZG). Tes 4 conditions au 44 : fiche corrigée, banc ZF-m2 rouge d'abord, ligne ECARTS-PAIE-44, vague avec mois témoin.
+- lohn_nachweis_festsatz_zeile : OUI, APRÈS un banc vert « deux taux, même fonction, même mois ». Sinon la clé reste éteinte.
+Ouvre les sous-lots. Rien en prod sans vague, mois témoin et relecture paiea39-r.
