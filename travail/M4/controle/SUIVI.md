@@ -2001,3 +2001,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 23:13:14Z · hf/1116 : prod code seul CONFORME (827 inchangée). Clés premium basis/postfach CONFORMES (ordre l.1327). Carte prod attendue 829 5cfa759c6af9. Les 3 autres clés AUS en prod, essais R9 au staging. P47b 3b72469e66 lot2 59/59, sans le code 7 rouges, voisins 78/78.
 - 23:32:04Z · prod hf/1116 829 5cfa759c6af9 = attendu CTRL, CONFORME. Réserve HF9 levée (hotfix-1113 104/104). HF7b 8df03ec8a7 : lot2 lancé. P47b : relecture M3.ma-a npql 0 rouge neuf ; passe App.jsx CTRL en cours.
 - 23:35:00Z · HF7b 8df03ec8a7 CONFORME (base 18a70e34a4) : 148/148, sans le code 23 rouges, voisins 1491, lecteurs 21, 0 écriture neuve.
+- 23:43:21Z · HF7b e262e545de CONFORME (remplace 8df0) : 188/188, sans le code 26 rouges, voisins 1492. Réserve : décisions Warngeber/Abweichung absentes de DECISIONS-PROPRIETAIRE.
