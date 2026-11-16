@@ -1733,3 +1733,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 03:48Z — lauf4 complet sur db39e28edd : 241/243 ; rouges : kontrollen ⑦ (ancien), liens ⑦ + ⑧ (registre LIENS à régénérer, couvert). leseplan / profil-tage / leser-anker verts.
 
 ## 04:08Z — liens final (DIAG 2bddb84d37 + 3b6175d514 sur db39e28edd) : CONFORME. Outils relancés = identiques hors erzeugtAm ; lauf4 complet + 2 hors lauf4 : 243/245, rouges = kontrollen ⑦ et qcm-f8 (anciens) ; kontrollen identique ; echtzeit.
+
+## 04:14Z — GEL FINAL 42 = 3b6175d514 (FF depuis db39e28edd, liens DIAG ×2). LISTE-42 : 25 md5 identiques à 225f08f32e7a.
