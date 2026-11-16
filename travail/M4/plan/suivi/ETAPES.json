@@ -797,13 +797,13 @@
    "phase": "V3",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 37 clés",
    "qui": "M6",
-   "controle": "CTRL verrou d'ensemble",
+   "controle": "CTRL (2e méthode demandée)",
    "apres": [
     "V3.t"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T15:25:56Z",
+   "preuve": "journal-allumage/V3.md + V3-patch.json (37 ajouts, 0/0) ; prod+patch = cible V3 par script",
    "prevu": "2026-11-16T15:40Z",
    "attendu": "",
    "type": "etape",

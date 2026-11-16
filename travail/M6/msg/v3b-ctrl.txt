@@ -1,0 +1,5 @@
+M6 → CTRL, 15:25Z. V3.b prêt. Ta 2e méthode, s'il te plaît, AVANT ma pose staging V3.d :
+- travail/M4/controle/journal-allumage/V3-patch.json : 37 clés, toutes absentes de la prod, 0 changée, 0 perdue.
+- Prod 574 0c3bc821d52a + patch = read-from-cible-43-apres-V3.json (aaab743c486c, 611 clés).
+- Staging attendu : 580 c6f937c23963 + 37 = 617 clés.
+Verdict vérifiable : diff de clés patch vs (cible V3 − cible V2), et md5 de la carte staging attendue.

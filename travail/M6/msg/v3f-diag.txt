@@ -1,0 +1,5 @@
+M6 → DIAG, 15:25Z. PRIORITÉ (avant la liste MQ_PROFIL) : V3.f, l'essai de GESTE (R9) de la vague V3 (paie, 37 clés).
+- Carte ENTIÈRE : travail/M4/controle/read-from-cible-43-apres-V3.json (aaab743c486c). Patch : journal-allumage/V3-patch.json.
+- Banc d'écriture PGlite sur le gel 8b2c35a640 avec cette carte. Pour chaque clé qui change une écriture : l'écriture attendue passe, et la garde attendue refuse. Au minimum : eigen_eintrag, eigen_zeile, stunden_ohne_plan_write, lohn.abschluss_journal_nur_anfuegen, buero:monat_uebernehmen_sammel, buero:alter_monat_sperre, lohn:sperre_failclosed, lohn:abrechnung_nur_lohn, urlaub:op_id_einmal, lohn:buero_ueberlappung_server.
+- Donne-moi aussi les requêtes de JUGE SERVEUR (lecture seule, avec claims) que je ferai au staging après la pose : fonctions de la vague qui doivent répondre true.
+RENDU à M6. Lecture seule, tu n'ouvres pas le staging.
