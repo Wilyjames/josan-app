@@ -139,7 +139,7 @@ describe("P1 P54 (c) · sous saisie_fest EIN (la prod) : un VORSCHLAG, pas un dr
     expect(urlaubAnspruchStandardFest(teilzeit()), "« nicht erfasst » — le contrat ne devine pas (12.11)").toBe(null);
     expect(urlaubAnspruchStandardFest(vollzeit()), "idem Vollzeit").toBe(null);
   });
-  it("Ⓞ et le GRIS du champ, lui, propose 14", () => {
+  it("Ⓞ et le VORSCHLAG, lui, vaut 14 — ce que le gris du champ devra dire", () => {
     SAISIE_FEST_EIN(); LES_DEUX(); lohnEinstellungenAnwenden([V(URLAUB_TEILZEIT_SCHLUESSEL, 14)]);
     expect(urlaubAnspruchVorschlag(teilzeit())).toBe(14);
     expect(urlaubAnspruchVorschlag(vollzeit()), "le Vollzeit garde son 24 du code").toBe(24);
