@@ -1094,7 +1094,8 @@
    "phase": "V4",
    "quoi": "(V4.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V4.t et ECARTS-PAIE-43",
    "qui": "M6 (calcul) + M5 (comparaison)",
-   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod"
+   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod",
+   "statut": "EN_COURS"
   },
   {
    "id": "V4.g",
