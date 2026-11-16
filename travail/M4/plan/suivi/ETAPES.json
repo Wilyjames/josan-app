@@ -1066,7 +1066,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "DIAG @bcd651553c COMPLET 19:29Z (7 menus, clés AUS, banc 11/11) → CTRL → branche hotfix hf/1116 (ASM) → déploiement → captures NAV37 au propriétaire → allumage staging puis prod menu par menu",
+   "note": "CTRL w1a9 CONFORME ; capture NAV37 9gu1 (contenu, noms floutés) envoyée au propriétaire 20:18Z ; attente de son avis",
    "id": "HF6.1",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
