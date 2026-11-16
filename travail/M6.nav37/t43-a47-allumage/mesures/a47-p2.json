@@ -1,0 +1,1847 @@
+{
+ "saetze": [
+  {
+   "name": "a47",
+   "cle": "material:stueck_familien",
+   "basis": {},
+   "laeufe": [
+    {
+     "tag": "aus-e1-ausgabe-1komma5-paar-390-hell",
+     "nr": "e1-ausgabe-1komma5-paar",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-verfolgung\"] ✓",
+      "warte:3000 ✓",
+      "[data-anker=\"material.verfolgung-tab-artikel\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] {\"da\":true,\"oben\":430,\"hoehe\":44}",
+      "warte:1000 ✓",
+      "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"material.ausgabe-starten\"] ✓",
+      "warte:2000 ✓",
+      "jwahl:[data-anker=\"material.ausgabe.baustelle\"]|1 ✓ nOptions=4",
+      "warte:1500 ✓",
+      "fuelle:[data-anker=\"material.ausgabe.menge\"]|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 0,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 338
+     },
+     "texte": "",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 113
+     },
+     "lesungen": {
+      "appStateAller": 75,
+      "appStateClefs": 40,
+      "appStateOktett": 8568582,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 8325782
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": true,
+        "longueur": 52,
+        "h": 63
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": "1,5",
+      "nKnopfPrimAus": 1,
+      "nKnopfPrim": 2,
+      "feuilleDa": true,
+      "deborde": 0,
+      "nVisibles": 598,
+      "nCoupes": 6,
+      "nDehors": 15,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-e1-ausgabe-1komma5-paar-390-dunkel",
+     "nr": "e1-ausgabe-1komma5-paar",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-verfolgung\"] ✓",
+      "warte:3000 ✓",
+      "[data-anker=\"material.verfolgung-tab-artikel\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] {\"da\":true,\"oben\":430,\"hoehe\":44}",
+      "warte:1000 ✓",
+      "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"material.ausgabe-starten\"] ✓",
+      "warte:2000 ✓",
+      "jwahl:[data-anker=\"material.ausgabe.baustelle\"]|1 ✓ nOptions=4",
+      "warte:1500 ✓",
+      "fuelle:[data-anker=\"material.ausgabe.menge\"]|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 0,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 338
+     },
+     "texte": "",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": true,
+        "longueur": 52,
+        "h": 63
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": "1,5",
+      "nKnopfPrimAus": 1,
+      "nKnopfPrim": 2,
+      "feuilleDa": true,
+      "deborde": 0,
+      "nVisibles": 598,
+      "nCoupes": 6,
+      "nDehors": 15,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-e1-ausgabe-1komma5-paar-1440-hell",
+     "nr": "e1-ausgabe-1komma5-paar",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-verfolgung\"] ✓",
+      "warte:3000 ✓",
+      "[data-anker=\"material.verfolgung-tab-artikel\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] {\"da\":true,\"oben\":472,\"hoehe\":36}",
+      "warte:1000 ✓",
+      "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"material.ausgabe-starten\"] ✓",
+      "warte:2000 ✓",
+      "jwahl:[data-anker=\"material.ausgabe.baustelle\"]|1 ✓ nOptions=4",
+      "warte:1500 ✓",
+      "fuelle:[data-anker=\"material.ausgabe.menge\"]|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 0,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 424
+     },
+     "texte": "",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": true,
+        "longueur": 52,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": "1,5",
+      "nKnopfPrimAus": 1,
+      "nKnopfPrim": 2,
+      "feuilleDa": true,
+      "deborde": 0,
+      "nVisibles": 642,
+      "nCoupes": 7,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-e1-ausgabe-1komma5-paar-1440-dunkel",
+     "nr": "e1-ausgabe-1komma5-paar",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-verfolgung\"] ✓",
+      "warte:3000 ✓",
+      "[data-anker=\"material.verfolgung-tab-artikel\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] {\"da\":true,\"oben\":472,\"hoehe\":36}",
+      "warte:1000 ✓",
+      "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"material.ausgabe-starten\"] ✓",
+      "warte:2000 ✓",
+      "jwahl:[data-anker=\"material.ausgabe.baustelle\"]|1 ✓ nOptions=4",
+      "warte:1500 ✓",
+      "fuelle:[data-anker=\"material.ausgabe.menge\"]|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 0,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 424
+     },
+     "texte": "",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": true,
+        "longueur": 52,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": "1,5",
+      "nKnopfPrimAus": 1,
+      "nKnopfPrim": 2,
+      "feuilleDa": true,
+      "deborde": 0,
+      "nVisibles": 643,
+      "nCoupes": 7,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-e2-bestand-1komma5-stck-390-hell",
+     "nr": "e2-bestand-1komma5-stck",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-lager\"] ✓",
+      "warte:3000 ✓",
+      "button.btn-addp ✓",
+      "warte:2500 ✓",
+      "feld:Bezeichnung|R47 Probe ✓",
+      "feld:Einheit|Stck ✓",
+      "feld:Gesamtbestand|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 94,
+      "kahl": [],
+      "kleber": [
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-buero-schrank-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 548.1 px, marge droite -188.1 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 672.3 px, marge droite -311.3 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 739.9 px, marge droite -378.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 831.9 px, marge droite -471.9 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 907.3 px, marge droite -547.2 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 974.9 px, marge droite -613.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 1001.9 px, marge droite -660.9 px, texte 27×15 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-atws-se-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 545.1 px, marge droite -185.1 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 672.3 px, marge droite -311.3 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 739.9 px, marge droite -378.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 831.9 px, marge droite -471.9 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 907.3 px, marge droite -547.2 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 974.9 px, marge droite -613.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 1001.9 px, marge droite -666.9 px, texte 33×15 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-atws-se-td-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Material Material Material-QR Planung & Ausgabe Material je Baustelle und Tag planen, ausgeben und zurücknehmen. Lager & Bestand Bestand, Radar und der Abgleich mit dem Lager. Lage & Verbrauch Wo das Material ist, was verbraucht wird, was es kostet. QR-Verfolgung & Verlauf Scans, Bewegungen und der Verlauf jeder Position. Mietmaterial Gemietetes Material: Kosten, Nutzungsdauer und Rückgabe an den Vermieter. 🔍 MATERIAL-POSTFACH nichts offen Postfach anzeigen Neue Rückgaben von Mitarbeitern (0) ▾ Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung. Bestand & Radar ⚖️ Lager-Abgleich ARTIKEL IM LAGER 25 AKTUELL DRAUSSEN 0 UNTER MINDEST 0 LAGERWERT 100,00 € INVENTAR — LAGERBESTAND (25) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. ⚠ Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel: M-MAGNET (FA Magnet / Gleismagnet bis 1000 Hz) Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar Bezeichnung * Kategorie Sonstiges ▾ Gruppe Einheit Gesamtbestand Mindestbestand Wert € / Einheit Standort im Lager Lager 🏗 Baustellen-Lager ▾ Anzahl Einzel-QR (optional) Speichern Abbrechen ARTIKEL KATEGORIE GRUPPE GESAMT DRAUSSEN DEFEKT VERFÜGBAR MINDEST WERT € STANDORT 🏢 Aktenschrank Büromöbel & Ausstattung Möbel Ni",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 22
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 35,
+      "appStateOktett": 241569,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": false,
+        "longueur": 120,
+        "h": 82.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": null,
+      "nKnopfPrimAus": 0,
+      "nKnopfPrim": 1,
+      "feuilleDa": false,
+      "deborde": 0,
+      "nVisibles": 769,
+      "nCoupes": 5,
+      "nDehors": 524,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-e2-bestand-1komma5-stck-390-dunkel",
+     "nr": "e2-bestand-1komma5-stck",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-lager\"] ✓",
+      "warte:3000 ✓",
+      "button.btn-addp ✓",
+      "warte:2500 ✓",
+      "feld:Bezeichnung|R47 Probe ✓",
+      "feld:Einheit|Stck ✓",
+      "feld:Gesamtbestand|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 94,
+      "kahl": [],
+      "kleber": [
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-buero-schrank-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 548.1 px, marge droite -188.1 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 672.3 px, marge droite -311.3 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 739.9 px, marge droite -378.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 831.9 px, marge droite -471.9 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 907.3 px, marge droite -547.2 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 974.9 px, marge droite -613.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 1001.9 px, marge droite -660.9 px, texte 27×15 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-atws-se-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 545.1 px, marge droite -185.1 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 672.3 px, marge droite -311.3 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 739.9 px, marge droite -378.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 831.9 px, marge droite -471.9 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 907.3 px, marge droite -547.2 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 974.9 px, marge droite -613.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 1001.9 px, marge droite -666.9 px, texte 33×15 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-atws-se-td-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Material Material Material-QR Planung & Ausgabe Material je Baustelle und Tag planen, ausgeben und zurücknehmen. Lager & Bestand Bestand, Radar und der Abgleich mit dem Lager. Lage & Verbrauch Wo das Material ist, was verbraucht wird, was es kostet. QR-Verfolgung & Verlauf Scans, Bewegungen und der Verlauf jeder Position. Mietmaterial Gemietetes Material: Kosten, Nutzungsdauer und Rückgabe an den Vermieter. 🔍 MATERIAL-POSTFACH nichts offen Postfach anzeigen Neue Rückgaben von Mitarbeitern (0) ▾ Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung. Bestand & Radar ⚖️ Lager-Abgleich ARTIKEL IM LAGER 25 AKTUELL DRAUSSEN 0 UNTER MINDEST 0 LAGERWERT 100,00 € INVENTAR — LAGERBESTAND (25) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. ⚠ Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel: M-MAGNET (FA Magnet / Gleismagnet bis 1000 Hz) Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar Bezeichnung * Kategorie Sonstiges ▾ Gruppe Einheit Gesamtbestand Mindestbestand Wert € / Einheit Standort im Lager Lager 🏗 Baustellen-Lager ▾ Anzahl Einzel-QR (optional) Speichern Abbrechen ARTIKEL KATEGORIE GRUPPE GESAMT DRAUSSEN DEFEKT VERFÜGBAR MINDEST WERT € STANDORT 🏢 Aktenschrank Büromöbel & Ausstattung Möbel Ni",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": false,
+        "longueur": 120,
+        "h": 82.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": null,
+      "nKnopfPrimAus": 0,
+      "nKnopfPrim": 1,
+      "feuilleDa": false,
+      "deborde": 0,
+      "nVisibles": 769,
+      "nCoupes": 5,
+      "nDehors": 524,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-e2-bestand-1komma5-stck-1440-hell",
+     "nr": "e2-bestand-1komma5-stck",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-lager\"] ✓",
+      "warte:3000 ✓",
+      "button.btn-addp ✓",
+      "warte:2500 ✓",
+      "feld:Bezeichnung|R47 Probe ✓",
+      "feld:Einheit|Stck ✓",
+      "feld:Gesamtbestand|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 95,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Material Material Material-QR MATERIAL · KW 47 · 16.11-22.11.26 Material 0 Positionen · 25 Artikel im Inventar 0 POSITIONEN QR-Verfolgung Planung & Ausgabe Material je Baustelle und Tag planen, ausgeben und zurücknehmen. Lager & Bestand Bestand, Radar und der Abgleich mit dem Lager. Lage & Verbrauch Wo das Material ist, was verbraucht wird, was es kostet. QR-Verfolgung & Verlauf Scans, Bewegungen und der Verlauf jeder Position. Mietmaterial Gemietetes Material: Kosten, Nutzungsdauer und Rückgabe an den Vermieter. 🔍 / MATERIAL-POSTFACH nichts offen Postfach anzeigen Neue Rückgaben von Mitarbeitern (0) ▾ Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung. Bestand & Radar ⚖️ Lager-Abgleich ARTIKEL IM LAGER 25 AKTUELL DRAUSSEN 0 UNTER MINDEST 0 LAGERWERT 100,00 € INVENTAR — LAGERBESTAND (25) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. ⚠ Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel: M-MAGNET (FA Magnet / Gleismagnet bis 1000 Hz) Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar Bezeichnung * Kategorie Sonstiges ▾ Gruppe Einheit Gesamtbestand Mindestbestand Wert € / Einheit Standort im Lager Lager 🏗 Baustellen-Lager ▾ Anzahl Einzel-QR (optional) Speichern Abbrechen ARTIKEL KATEGORIE GR",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": false,
+        "longueur": 120,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": null,
+      "nKnopfPrimAus": 0,
+      "nKnopfPrim": 1,
+      "feuilleDa": false,
+      "deborde": 0,
+      "nVisibles": 795,
+      "nCoupes": 6,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "aus-e2-bestand-1komma5-stck-1440-dunkel",
+     "nr": "e2-bestand-1komma5-stck",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-lager\"] ✓",
+      "warte:3000 ✓",
+      "button.btn-addp ✓",
+      "warte:2500 ✓",
+      "feld:Bezeichnung|R47 Probe ✓",
+      "feld:Einheit|Stck ✓",
+      "feld:Gesamtbestand|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 95,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Material Material Material-QR MATERIAL · KW 47 · 16.11-22.11.26 Material 0 Positionen · 25 Artikel im Inventar 0 POSITIONEN QR-Verfolgung Planung & Ausgabe Material je Baustelle und Tag planen, ausgeben und zurücknehmen. Lager & Bestand Bestand, Radar und der Abgleich mit dem Lager. Lage & Verbrauch Wo das Material ist, was verbraucht wird, was es kostet. QR-Verfolgung & Verlauf Scans, Bewegungen und der Verlauf jeder Position. Mietmaterial Gemietetes Material: Kosten, Nutzungsdauer und Rückgabe an den Vermieter. 🔍 / MATERIAL-POSTFACH nichts offen Postfach anzeigen Neue Rückgaben von Mitarbeitern (0) ▾ Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung. Bestand & Radar ⚖️ Lager-Abgleich ARTIKEL IM LAGER 25 AKTUELL DRAUSSEN 0 UNTER MINDEST 0 LAGERWERT 100,00 € INVENTAR — LAGERBESTAND (25) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. ⚠ Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel: M-MAGNET (FA Magnet / Gleismagnet bis 1000 Hz) Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar Bezeichnung * Kategorie Sonstiges ▾ Gruppe Einheit Gesamtbestand Mindestbestand Wert € / Einheit Standort im Lager Lager 🏗 Baustellen-Lager ▾ Anzahl Einzel-QR (optional) Speichern Abbrechen ARTIKEL KATEGORIE GR",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": false,
+        "longueur": 120,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": null,
+      "nKnopfPrimAus": 0,
+      "nKnopfPrim": 1,
+      "feuilleDa": false,
+      "deborde": 0,
+      "nVisibles": 796,
+      "nCoupes": 6,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": null
+    },
+    {
+     "tag": "ein-e1-ausgabe-1komma5-paar-390-hell",
+     "nr": "e1-ausgabe-1komma5-paar",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-verfolgung\"] ✓",
+      "warte:3000 ✓",
+      "[data-anker=\"material.verfolgung-tab-artikel\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] {\"da\":true,\"oben\":430,\"hoehe\":44}",
+      "warte:1000 ✓",
+      "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"material.ausgabe-starten\"] ✓",
+      "warte:2000 ✓",
+      "jwahl:[data-anker=\"material.ausgabe.baustelle\"]|1 ✓ nOptions=4",
+      "warte:1500 ✓",
+      "fuelle:[data-anker=\"material.ausgabe.menge\"]|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 0,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 338
+     },
+     "texte": "",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": true,
+      "nRefus": 1,
+      "refusBoite": {
+       "h": 16,
+       "w": 239,
+       "fs": "13px",
+       "col": "rgb(28, 32, 39)",
+       "dansEcran": true
+      },
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": true,
+        "estUnManque": false,
+        "longueur": 38,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": "1,5",
+      "nKnopfPrimAus": 1,
+      "nKnopfPrim": 2,
+      "feuilleDa": true,
+      "deborde": 0,
+      "nVisibles": 598,
+      "nCoupes": 6,
+      "nDehors": 15,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "an"
+    },
+    {
+     "tag": "ein-e1-ausgabe-1komma5-paar-390-dunkel",
+     "nr": "e1-ausgabe-1komma5-paar",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-verfolgung\"] ✓",
+      "warte:3000 ✓",
+      "[data-anker=\"material.verfolgung-tab-artikel\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] {\"da\":true,\"oben\":430,\"hoehe\":44}",
+      "warte:1000 ✓",
+      "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"material.ausgabe-starten\"] ✓",
+      "warte:2000 ✓",
+      "jwahl:[data-anker=\"material.ausgabe.baustelle\"]|1 ✓ nOptions=4",
+      "warte:1500 ✓",
+      "fuelle:[data-anker=\"material.ausgabe.menge\"]|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 0,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 338
+     },
+     "texte": "",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 22
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 35,
+      "appStateOktett": 241569,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": true,
+      "nRefus": 1,
+      "refusBoite": {
+       "h": 16,
+       "w": 239,
+       "fs": "13px",
+       "col": "rgb(205, 214, 226)",
+       "dansEcran": true
+      },
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": true,
+        "estUnManque": false,
+        "longueur": 38,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": "1,5",
+      "nKnopfPrimAus": 1,
+      "nKnopfPrim": 2,
+      "feuilleDa": true,
+      "deborde": 0,
+      "nVisibles": 598,
+      "nCoupes": 6,
+      "nDehors": 15,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "an"
+    },
+    {
+     "tag": "ein-e1-ausgabe-1komma5-paar-1440-hell",
+     "nr": "e1-ausgabe-1komma5-paar",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-verfolgung\"] ✓",
+      "warte:3000 ✓",
+      "[data-anker=\"material.verfolgung-tab-artikel\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] {\"da\":true,\"oben\":472,\"hoehe\":36}",
+      "warte:1000 ✓",
+      "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"material.ausgabe-starten\"] ✓",
+      "warte:2000 ✓",
+      "jwahl:[data-anker=\"material.ausgabe.baustelle\"]|1 ✓ nOptions=4",
+      "warte:1500 ✓",
+      "fuelle:[data-anker=\"material.ausgabe.menge\"]|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 0,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 424
+     },
+     "texte": "",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": true,
+      "nRefus": 1,
+      "refusBoite": {
+       "h": 16,
+       "w": 239,
+       "fs": "13px",
+       "col": "rgb(28, 32, 39)",
+       "dansEcran": true
+      },
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": true,
+        "estUnManque": false,
+        "longueur": 38,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": "1,5",
+      "nKnopfPrimAus": 1,
+      "nKnopfPrim": 2,
+      "feuilleDa": true,
+      "deborde": 0,
+      "nVisibles": 642,
+      "nCoupes": 7,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "an"
+    },
+    {
+     "tag": "ein-e1-ausgabe-1komma5-paar-1440-dunkel",
+     "nr": "e1-ausgabe-1komma5-paar",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-verfolgung\"] ✓",
+      "warte:3000 ✓",
+      "[data-anker=\"material.verfolgung-tab-artikel\"] ✓",
+      "warte:3000 ✓",
+      "sicht:[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] {\"da\":true,\"oben\":472,\"hoehe\":36}",
+      "warte:1000 ✓",
+      "[data-anker=\"material-ausgeben-direkt\"][data-artikel=\"r47-paar\"] ✓",
+      "warte:2500 ✓",
+      "[data-anker=\"material.ausgabe-starten\"] ✓",
+      "warte:2000 ✓",
+      "jwahl:[data-anker=\"material.ausgabe.baustelle\"]|1 ✓ nOptions=4",
+      "warte:1500 ✓",
+      "fuelle:[data-anker=\"material.ausgabe.menge\"]|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 0,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 424
+     },
+     "texte": "",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": true,
+      "nRefus": 1,
+      "refusBoite": {
+       "h": 16,
+       "w": 239,
+       "fs": "13px",
+       "col": "rgb(205, 214, 226)",
+       "dansEcran": true
+      },
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": true,
+        "estUnManque": false,
+        "longueur": 38,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": "1,5",
+      "nKnopfPrimAus": 1,
+      "nKnopfPrim": 2,
+      "feuilleDa": true,
+      "deborde": 0,
+      "nVisibles": 643,
+      "nCoupes": 7,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "an"
+    },
+    {
+     "tag": "ein-e2-bestand-1komma5-stck-390-hell",
+     "nr": "e2-bestand-1komma5-stck",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-lager\"] ✓",
+      "warte:3000 ✓",
+      "button.btn-addp ✓",
+      "warte:2500 ✓",
+      "feld:Bezeichnung|R47 Probe ✓",
+      "feld:Einheit|Stck ✓",
+      "feld:Gesamtbestand|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 94,
+      "kahl": [],
+      "kleber": [
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-buero-schrank-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 548.1 px, marge droite -188.1 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 672.3 px, marge droite -311.3 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 739.9 px, marge droite -378.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 831.9 px, marge droite -471.9 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 907.3 px, marge droite -547.2 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 974.9 px, marge droite -613.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 1001.9 px, marge droite -660.9 px, texte 27×15 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-atws-se-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 545.1 px, marge droite -185.1 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 672.3 px, marge droite -311.3 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 739.9 px, marge droite -378.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 831.9 px, marge droite -471.9 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 907.3 px, marge droite -547.2 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 974.9 px, marge droite -613.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 1001.9 px, marge droite -666.9 px, texte 33×15 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-atws-se-td-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Material Material Material-QR Planung & Ausgabe Material je Baustelle und Tag planen, ausgeben und zurücknehmen. Lager & Bestand Bestand, Radar und der Abgleich mit dem Lager. Lage & Verbrauch Wo das Material ist, was verbraucht wird, was es kostet. QR-Verfolgung & Verlauf Scans, Bewegungen und der Verlauf jeder Position. Mietmaterial Gemietetes Material: Kosten, Nutzungsdauer und Rückgabe an den Vermieter. 🔍 MATERIAL-POSTFACH nichts offen Postfach anzeigen Neue Rückgaben von Mitarbeitern (0) ▾ Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung. Bestand & Radar ⚖️ Lager-Abgleich ARTIKEL IM LAGER 25 AKTUELL DRAUSSEN 0 UNTER MINDEST 0 LAGERWERT 100,00 € INVENTAR — LAGERBESTAND (25) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. ⚠ Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel: M-MAGNET (FA Magnet / Gleismagnet bis 1000 Hz) Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar Bezeichnung * Kategorie Sonstiges ▾ Gruppe Einheit Gesamtbestand Mindestbestand Wert € / Einheit Standort im Lager Lager 🏗 Baustellen-Lager ▾ Anzahl Einzel-QR (optional) Speichern Abbrechen ARTIKEL KATEGORIE GRUPPE GESAMT DRAUSSEN DEFEKT VERFÜGBAR MINDEST WERT € STANDORT 🏢 Aktenschrank Büromöbel & Ausstattung Möbel Ni",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": false,
+        "longueur": 120,
+        "h": 82.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": null,
+      "nKnopfPrimAus": 0,
+      "nKnopfPrim": 1,
+      "feuilleDa": false,
+      "deborde": 0,
+      "nVisibles": 769,
+      "nCoupes": 5,
+      "nDehors": 524,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "an"
+    },
+    {
+     "tag": "ein-e2-bestand-1komma5-stck-390-dunkel",
+     "nr": "e2-bestand-1komma5-stck",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-lager\"] ✓",
+      "warte:3000 ✓",
+      "button.btn-addp ✓",
+      "warte:2500 ✓",
+      "feld:Bezeichnung|R47 Probe ✓",
+      "feld:Einheit|Stck ✓",
+      "feld:Gesamtbestand|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 94,
+      "kahl": [],
+      "kleber": [
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-buero-schrank-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 548.1 px, marge droite -188.1 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 672.3 px, marge droite -311.3 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 739.9 px, marge droite -378.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 831.9 px, marge droite -471.9 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 907.3 px, marge droite -547.2 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 974.9 px, marge droite -613.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 1001.9 px, marge droite -660.9 px, texte 27×15 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-atws-se-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 545.1 px, marge droite -185.1 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 672.3 px, marge droite -311.3 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 739.9 px, marge droite -378.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 831.9 px, marge droite -471.9 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 907.3 px, marge droite -547.2 px, texte 8×16 px, carte 370×1861.9 px",
+       "td.r.mono ⊂ section[mat.inventar].sec | marge gauche 974.9 px, marge droite -613.9 px, texte 7×16 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 1001.9 px, marge droite -666.9 px, texte 33×15 px, carte 370×1861.9 px",
+       "td.fns ⊂ section[mat.inventar].sec | marge gauche 362.5 px, marge droite -29.5 px, texte 35×15 px, carte 370×1861.9 px",
+       "span[mat-verbrauchsart-std-atws-se-td-offen].wchip.amber ⊂ section[mat.inventar].sec | marge gauche 372.5 px, marge droite -118.5 px, texte 114×16 px, carte 370×1861.9 px"
+      ],
+      "ohne": [],
+      "breite": 390
+     },
+     "texte": "Material Material Material-QR Planung & Ausgabe Material je Baustelle und Tag planen, ausgeben und zurücknehmen. Lager & Bestand Bestand, Radar und der Abgleich mit dem Lager. Lage & Verbrauch Wo das Material ist, was verbraucht wird, was es kostet. QR-Verfolgung & Verlauf Scans, Bewegungen und der Verlauf jeder Position. Mietmaterial Gemietetes Material: Kosten, Nutzungsdauer und Rückgabe an den Vermieter. 🔍 MATERIAL-POSTFACH nichts offen Postfach anzeigen Neue Rückgaben von Mitarbeitern (0) ▾ Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung. Bestand & Radar ⚖️ Lager-Abgleich ARTIKEL IM LAGER 25 AKTUELL DRAUSSEN 0 UNTER MINDEST 0 LAGERWERT 100,00 € INVENTAR — LAGERBESTAND (25) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. ⚠ Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel: M-MAGNET (FA Magnet / Gleismagnet bis 1000 Hz) Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar Bezeichnung * Kategorie Sonstiges ▾ Gruppe Einheit Gesamtbestand Mindestbestand Wert € / Einheit Standort im Lager Lager 🏗 Baustellen-Lager ▾ Anzahl Einzel-QR (optional) Speichern Abbrechen ARTIKEL KATEGORIE GRUPPE GESAMT DRAUSSEN DEFEKT VERFÜGBAR MINDEST WERT € STANDORT 🏢 Aktenschrank Büromöbel & Ausstattung Möbel Ni",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 22
+     },
+     "lesungen": {
+      "appStateAller": 15,
+      "appStateClefs": 35,
+      "appStateOktett": 241569,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": false,
+        "longueur": 120,
+        "h": 82.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": null,
+      "nKnopfPrimAus": 0,
+      "nKnopfPrim": 1,
+      "feuilleDa": false,
+      "deborde": 0,
+      "nVisibles": 769,
+      "nCoupes": 5,
+      "nDehors": 524,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 390,
+      "sicht": 390
+     },
+     "cleWert": "an"
+    },
+    {
+     "tag": "ein-e2-bestand-1komma5-stck-1440-hell",
+     "nr": "e2-bestand-1komma5-stck",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-lager\"] ✓",
+      "warte:3000 ✓",
+      "button.btn-addp ✓",
+      "warte:2500 ✓",
+      "feld:Bezeichnung|R47 Probe ✓",
+      "feld:Einheit|Stck ✓",
+      "feld:Gesamtbestand|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "light",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 95,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Material Material Material-QR MATERIAL · KW 47 · 16.11-22.11.26 Material 0 Positionen · 25 Artikel im Inventar 0 POSITIONEN QR-Verfolgung Planung & Ausgabe Material je Baustelle und Tag planen, ausgeben und zurücknehmen. Lager & Bestand Bestand, Radar und der Abgleich mit dem Lager. Lage & Verbrauch Wo das Material ist, was verbraucht wird, was es kostet. QR-Verfolgung & Verlauf Scans, Bewegungen und der Verlauf jeder Position. Mietmaterial Gemietetes Material: Kosten, Nutzungsdauer und Rückgabe an den Vermieter. 🔍 / MATERIAL-POSTFACH nichts offen Postfach anzeigen Neue Rückgaben von Mitarbeitern (0) ▾ Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung. Bestand & Radar ⚖️ Lager-Abgleich ARTIKEL IM LAGER 25 AKTUELL DRAUSSEN 0 UNTER MINDEST 0 LAGERWERT 100,00 € INVENTAR — LAGERBESTAND (25) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. ⚠ Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel: M-MAGNET (FA Magnet / Gleismagnet bis 1000 Hz) Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar Bezeichnung * Kategorie Sonstiges ▾ Gruppe Einheit Gesamtbestand Mindestbestand Wert € / Einheit Standort im Lager Lager 🏗 Baustellen-Lager ▾ Anzahl Einzel-QR (optional) Speichern Abbrechen ARTIKEL KATEGORIE GR",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": false,
+        "longueur": 120,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": null,
+      "nKnopfPrimAus": 0,
+      "nKnopfPrim": 1,
+      "feuilleDa": false,
+      "deborde": 0,
+      "nVisibles": 795,
+      "nCoupes": 6,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "an"
+    },
+    {
+     "tag": "ein-e2-bestand-1komma5-stck-1440-dunkel",
+     "nr": "e2-bestand-1komma5-stck",
+     "drole": "master",
+     "schritte": [
+      "warte:2500 ✓",
+      "[data-anker=\"material.bereich-lager\"] ✓",
+      "warte:3000 ✓",
+      "button.btn-addp ✓",
+      "warte:2500 ✓",
+      "feld:Bezeichnung|R47 Probe ✓",
+      "feld:Einheit|Stck ✓",
+      "feld:Gesamtbestand|1,5 ✓",
+      "warte:2500 ✓"
+     ],
+     "thema": "dark",
+     "navigiert": true,
+     "wurzel": true,
+     "zeilen": [],
+     "mass": {
+      "knoepfe": 95,
+      "kahl": [],
+      "kleber": [],
+      "ohne": [],
+      "breite": 1160
+     },
+     "texte": "Material Material Material-QR MATERIAL · KW 47 · 16.11-22.11.26 Material 0 Positionen · 25 Artikel im Inventar 0 POSITIONEN QR-Verfolgung Planung & Ausgabe Material je Baustelle und Tag planen, ausgeben und zurücknehmen. Lager & Bestand Bestand, Radar und der Abgleich mit dem Lager. Lage & Verbrauch Wo das Material ist, was verbraucht wird, was es kostet. QR-Verfolgung & Verlauf Scans, Bewegungen und der Verlauf jeder Position. Mietmaterial Gemietetes Material: Kosten, Nutzungsdauer und Rückgabe an den Vermieter. 🔍 / MATERIAL-POSTFACH nichts offen Postfach anzeigen Neue Rückgaben von Mitarbeitern (0) ▾ Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung. Bestand & Radar ⚖️ Lager-Abgleich ARTIKEL IM LAGER 25 AKTUELL DRAUSSEN 0 UNTER MINDEST 0 LAGERWERT 100,00 € INVENTAR — LAGERBESTAND (25) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. ⚠ Artikelcode nicht eindeutig — Etikett und Scan treffen mehrere Artikel: M-MAGNET (FA Magnet / Gleismagnet bis 1000 Hz) Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar Bezeichnung * Kategorie Sonstiges ▾ Gruppe Einheit Gesamtbestand Mindestbestand Wert € / Einheit Standort im Lager Lager 🏗 Baustellen-Lager ▾ Anzahl Einzel-QR (optional) Speichern Abbrechen ARTIKEL KATEGORIE GR",
+     "fahrzeugRest": [],
+     "konsole": [],
+     "fremd": [],
+     "nWarnungen": 0,
+     "warnungen": [],
+     "nWarnSitzung": 1,
+     "warnSitzung": [],
+     "nKonsoleSitzung": 0,
+     "konsoleSitzung": [],
+     "serverSah": {
+      "nummerKlar": false,
+      "nummerMaske": false,
+      "kostenKlar": false,
+      "fuhrparkLesungen": 23
+     },
+     "lesungen": {
+      "appStateAller": 16,
+      "appStateClefs": 35,
+      "appStateOktett": 241547,
+      "chatKonv": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planWeek": {
+       "aller": 0,
+       "clefs": 0,
+       "oktett": 0
+      },
+      "planIndex": {
+       "aller": 1,
+       "clefs": 1,
+       "oktett": 562
+      },
+      "groesserAller": 9,
+      "schwersterAller": 125367
+     },
+     "restFehler": [],
+     "mess": {
+      "refusVu": false,
+      "nRefus": 0,
+      "refusBoite": null,
+      "nWarnrow": 1,
+      "warnrow": [
+       {
+        "estLeRefus": false,
+        "estUnManque": false,
+        "longueur": 120,
+        "h": 43.5
+       }
+      ],
+      "nToast": 2,
+      "toasts": [
+       {
+        "estLeRefus": false,
+        "longueur": 0
+       },
+       {
+        "estLeRefus": false,
+        "longueur": 64
+       }
+      ],
+      "mengeValeur": null,
+      "nKnopfPrimAus": 0,
+      "nKnopfPrim": 1,
+      "feuilleDa": false,
+      "deborde": 0,
+      "nVisibles": 796,
+      "nCoupes": 6,
+      "nDehors": 0,
+      "nAusSansMotif": 0
+     },
+     "breite": {
+      "scroll": 1440,
+      "sicht": 1440
+     },
+     "cleWert": "an"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+# a47-p1.out : CLE ETEINTE contre CLE ALLUMEE, banc par banc (bruit exclu : .lesungen.appStateAller, .lesungen.appStateOktett, .lesungen.schwersterAller, .serverSah.fuhrparkLesungen, .texte)
+  ('e1-ausgabe-1komma5-paar', "{'scroll': 1440, 'sicht': 1440}", 'dark') 6 ecart(s)
+      .mess.nRefus                             '0' -> '1'
+      .mess.refusBoite                         'None' -> "{'h': 16, 'w': 239, 'fs': '13px', 'col': 'rgb(20"
+      .mess.refusVu                            'False' -> 'True'
+      .mess.warnrow[0].estLeRefus              'False' -> 'True'
+      .mess.warnrow[0].estUnManque             'True' -> 'False'
+      .mess.warnrow[0].longueur                '52' -> '38'
+  ('e1-ausgabe-1komma5-paar', "{'scroll': 1440, 'sicht': 1440}", 'light') 6 ecart(s)
+      .mess.nRefus                             '0' -> '1'
+      .mess.refusBoite                         'None' -> "{'h': 16, 'w': 239, 'fs': '13px', 'col': 'rgb(28"
+      .mess.refusVu                            'False' -> 'True'
+      .mess.warnrow[0].estLeRefus              'False' -> 'True'
+      .mess.warnrow[0].estUnManque             'True' -> 'False'
+      .mess.warnrow[0].longueur                '52' -> '38'
+  ('e1-ausgabe-1komma5-paar', "{'scroll': 390, 'sicht': 390}", 'dark') 7 ecart(s)
+      .mess.nRefus                             '0' -> '1'
+      .mess.refusBoite                         'None' -> "{'h': 16, 'w': 239, 'fs': '13px', 'col': 'rgb(20"
+      .mess.refusVu                            'False' -> 'True'
+      .mess.warnrow[0].estLeRefus              'False' -> 'True'
+      .mess.warnrow[0].estUnManque             'True' -> 'False'
+      .mess.warnrow[0].h                       '63' -> '43.5'
+      .mess.warnrow[0].longueur                '52' -> '38'
+  ('e1-ausgabe-1komma5-paar', "{'scroll': 390, 'sicht': 390}", 'light') 8 ecart(s)
+      .lesungen.appStateClefs                  '40' -> '35'
+      .mess.nRefus                             '0' -> '1'
+      .mess.refusBoite                         'None' -> "{'h': 16, 'w': 239, 'fs': '13px', 'col': 'rgb(28"
+      .mess.refusVu                            'False' -> 'True'
+      .mess.warnrow[0].estLeRefus              'False' -> 'True'
+      .mess.warnrow[0].estUnManque             'True' -> 'False'
+      .mess.warnrow[0].h                       '63' -> '43.5'
+      .mess.warnrow[0].longueur                '52' -> '38'
+  ('e2-bestand-1komma5-stck', "{'scroll': 1440, 'sicht': 1440}", 'dark') identique
+  ('e2-bestand-1komma5-stck', "{'scroll': 1440, 'sicht': 1440}", 'light') identique
+  ('e2-bestand-1komma5-stck', "{'scroll': 390, 'sicht': 390}", 'dark') identique
+  ('e2-bestand-1komma5-stck', "{'scroll': 390, 'sicht': 390}", 'light') identique
+TOTAL ECARTS HORS BRUIT = 27
