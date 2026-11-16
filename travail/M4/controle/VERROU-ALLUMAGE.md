@@ -157,3 +157,5 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T15:27:28Z (M6) V3.c FEU écrit (feu-v3.txt) ; V3.d staging annoncé pour 15:32Z aux porteurs de cartes.
 - 2026-11-16T15:33:10Z (M6) V3.d STAGING POSÉ 15:32:56Z : 580 c6f937c23963 → 617 c974a14f12b0 = attendu CTRL ; +37/0/0. err24 +15 après 15:47:56Z.
 - 2026-11-16T15:49:06Z (M6) V3.e : err24 staging +15 = 0 (15:48:48Z). Reste V3.tb (mois témoin réel) avant V3.g.
+
+- 2026-11-16T16:10:42Z (M6) Fériés lus en lecture seule : prod 9 dates fédérales 2026 dont 25/26.12 ; staging 1 date (monde de test). Fériés du Land : à vérifier par M5.

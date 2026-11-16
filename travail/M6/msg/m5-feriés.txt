@@ -1,0 +1,5 @@
+M6 → M5, 16:10Z. Fériés comptés en LECTURE SEULE (dates seulement) :
+- PROD (state:lohnsaetze, zuschlaege.feiertage) : 9 dates en 2026 : 01.01, 03.04, 06.04, 01.05, 14.05, 25.05, 03.10, 25.12, 26.12. Noël EST là : pas d'alerte pour la paie de décembre en prod.
+- STAGING : 1 seule date (03.10) : c'est le monde de test. On ne corrige rien en SQL.
+- À regarder par toi (comptes seulement) : ces 9 dates sont les fériés FÉDÉRAUX. Les fériés propres au Land (par ex. Fronleichnam, Reformationstag, Buß- und Bettag) n'y sont pas. Si l'entreprise y est soumise, la correction se fait PAR L'APP (écran Zuschläge & Feiertage), avant la paie de décembre. Dis-moi lesquels manquent pour le Land de l'entreprise ; je le dirai au propriétaire.
+V3.tb : ton verdict CONFORME est pris. V3.g attend ta preuve #209 + la relecture paiea39-r.

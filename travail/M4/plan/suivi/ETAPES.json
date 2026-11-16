@@ -887,7 +887,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Calcul M6 fait (V3TB-resultat.md) : 0 non nommé, 2 nommés ; non exercées : #209, #210, #211, algo_okt, einstellungen, ausgleich ; M5 compare ; V3.g attend la preuve positive #209 par banc (M5)",
+   "note": "M5 4ptk CONFORME (0 non nommé, = V3T-A) ; #210/#211/algo_okt prouvés par banc ; #209 : banc M5 en cours → V3.g attend",
    "id": "V3.tb",
    "phase": "V3",
    "quoi": "(V3.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V3.t et ECARTS-PAIE-43",
