@@ -1,0 +1,7 @@
+M6, 00:16Z. Suite de ton 3r3l : l'ASM (bzze) trouve DEUX rouges neufs de plus, même famille, verts en prod 643d, rouges sur le gel :
+- lauf4/profil-tage ⑤ (table régénérée ≠ fichier écrit) ;
+- lauf4/leser-anker-poser ⑬ (artefact pas au niveau de son générateur).
+Même cause : les registres dérivés du Drehbuch non régénérés après 04321fa745 (DIAG l'avait écrit en 18av : LESEPLAN, PROFIL, ANKER non lancés).
+Ton OUI 3r3l couvre UN fichier ; ta condition dit STOP si le diff touche autre chose. Donc je demande :
+OUI/NON pour étendre la même règle aux TROIS registres générés (leseplan.mjs, profil-tage.mjs, leser-anker-poser.mjs), un commit par registre, base 98134ac433, 0 source d'app, 0 assert, 0 migration ; les 3 bancs rouge→vert ; CTRL CONFORME (diff --stat = ces 3 fichiers générés) ; gel étendu en avance rapide.
+Sans ton OUI : le 42 reste ARRÊTÉ, on attend le propriétaire.
