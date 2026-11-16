@@ -28,6 +28,31 @@ export const STATUS_TEXT = Object.freeze({
   absperrposten: "Absperrposten", unklar: "nicht festgelegt",
 });
 
+/** Le texte d'une voie avertie suit ce qui déclenche réellement le signal. */
+export const WARNUNG_TEXT = Object.freeze({
+  handschalter: "Warnung (Handschalter)", technisch: "Warnung (technische Einschaltung)",
+  posten: "Warnung (Sicherungsposten)", asa: "Warnung (ASA)", unbekannt: "Warnung",
+});
+
+/** Le schéma trace au plus ce nombre de voies : celles de la feuille d'abord, puis leurs voisines. */
+export const SCHEMA_GLEISE_MAX = 5;
+
+/** Les voies tracées : toutes s'il y a la place ; sinon celles que la feuille protège, la voie
+ *  de travail, puis les voisines les plus proches, dans l'ordre du plan. */
+export function schemaGleise(blatt) {
+  const alle = (blatt && blatt.gleisbild) || [];
+  if (alle.length <= SCHEMA_GLEISE_MAX) return { liste: alle, weggelassen: 0 };
+  const schutz = (blatt.schutzgleise || []);
+  const kern = alle.map((g, i) => (schutz.includes(g.name) ? i : -1)).filter((i) => i >= 0);
+  const rang = alle.map((g, i) => {
+    if (kern.includes(i)) return 0;
+    if (g.art === "agl") return 0.5;
+    return kern.length ? Math.min(...kern.map((k) => Math.abs(k - i))) : i + 1;
+  });
+  const wahl = alle.map((g, i) => i).sort((a, b) => rang[a] - rang[b] || a - b).slice(0, SCHEMA_GLEISE_MAX).sort((a, b) => a - b);
+  return { liste: wahl.map((i) => alle[i]), weggelassen: alle.length - wahl.length };
+}
+
 /** L'état d'une voie d'après sa colonne du tableau 3.1. */
 export function gleisStatus(spalte) {
   if (!spalte || spalte.fehler) return GLEIS_STATUS.UNKLAR;
@@ -68,13 +93,16 @@ export function schema(blatt, rahmen) {
 
   // Les voies. Sans Arbeitsgleis (travaux à côté de la voie), la zone de
   // travail a sa propre rangée, sous les voies.
-  const liste = (blatt.gleisbild || []).slice(0, 5);
+  const { liste, weggelassen } = schemaGleise(blatt);
   const ohneAgl = !liste.some((g) => g.art === "agl");
   const reihen = liste.length + (ohneAgl ? 1 : 0);
   const schritt = reihen > 1 ? Math.min(24, (unten - oben) / (reihen - 1)) : 0;
   const start = (oben + unten) / 2 - (schritt * (reihen - 1)) / 2;
   const gleise = liste.map((g, i) => ({
-    name: g.name, art: g.art, status: g.status, text: STATUS_TEXT[g.status] || STATUS_TEXT.unklar,
+    name: g.name, art: g.art, status: g.status,
+    text: g.status === GLEIS_STATUS.GEWARNT
+      ? WARNUNG_TEXT[g.verfahren === "asa" ? "asa" : g.einschaltung || ((blatt.schutzgleise || []).includes(g.name) ? blatt.einschaltArt : null)] || WARNUNG_TEXT.unbekannt
+      : STATUS_TEXT[g.status] || STATUS_TEXT.unklar,
     y: start + i * schritt, x0: x0 - 18, x1: x1 + 18, nameX: rahmen.x + 4, nameBreite: NAMEN_BREITE,
     aufDiesemBlatt: g.status === GLEIS_STATUS.GEWARNT && (blatt.schutzgleise || []).includes(g.name),
   }));
@@ -100,6 +128,9 @@ export function schema(blatt, rahmen) {
   return {
     achse: { x0, x1, y: achseY, kmLinks: L.beginnKm, kmRechts: R.beginnKm },
     oben: symbolY, marken, zone, gleise,
+    // Voies du plan que le schéma ne trace pas, faute de place (0 = tout est tracé).
+    gleiseWeggelassen: weggelassen,
+    hinweise: weggelassen ? [{ code: "schema_gleisbild_gekuerzt", gezeichnet: liste.length, weggelassen }] : [],
     annaeherung: [
       { x0, x1: zone.x0, y: streckeY, meter: L.annaeherungsstreckeM },
       { x0: zone.x1, x1, y: streckeY, meter: R.annaeherungsstreckeM },

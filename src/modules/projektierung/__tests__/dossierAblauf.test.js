@@ -24,6 +24,8 @@ import { siplaModell } from "../siplaModell.js";
 import {
   KORREKTUR_FELDER, ZUSTAND, alsExportiertMarkieren, dossierAnlegen, hinweisArt, hinweiseVon, planVon, pruefungAbschliessen, zurPruefungGeben,
 } from "../dossier.js";
+import { korrigieren, neueLesungUebernehmen, neueVersion, optionSetzen, quittungZuruecknehmen, zurueckInEntwurf } from "../dossier.js";
+import { DOSSIER_TEXT } from "../hinweisTextDossier.js";
 import { HINWEIS_TEXT } from "../hinweisText.js";
 import { schulfall } from "./siplaFixture.js";
 
@@ -433,5 +435,81 @@ describe("⑥ les phrases de l'écran", () => {
   it("aucune phrase ne porte de valeur variable : tt() ne reçoit ni gabarit ni addition", () => {
     expect(QUELLE).not.toMatch(/\btt\(`/);
     expect(QUELLE).not.toMatch(/\btt\("[^"]*" \+/);
+  });
+});
+
+describe("⑦ les gestes neufs du cycle de vie, à l'écran (16.11.2026)", () => {
+  const DRITTER = { id: "u-3", name: "Dritter" };
+
+  it("entwurf : une alerte acquittée offre « Quittung zurücknehmen » ; retirée, elle se réacquitte et le fil le dit", () => {
+    const d = neu(MIT_RAEUMZEIT);
+    const [h] = hinweiseVon(d);
+    const q = ok(hinweisQuittieren(d, { schluessel: h.schluessel, bemerkung: "gelesen", akteur: PLANER, zeit: T(2) }));
+    const html = bild(q);
+    expect(anzahl(html, "projektierung-dossier-quittung-zurueck-")).toBe(1);
+    expect(html).toContain("Quittung zurücknehmen");
+    const zurueck = ok(quittungZuruecknehmen(q, { schluessel: h.schluessel, akteur: PLANER, zeit: T(3) }));
+    const danach = bild(zurueck);
+    expect(danach).not.toContain("projektierung-dossier-quittung-zurueck-");
+    expect(anzahl(danach, "projektierung-dossier-quittieren-")).toBe(1);
+    expect(spurZeilen(zurueck)[0]).toMatchObject({ wort: "Quittung zurückgenommen", hinweisCode: "raeumzeit_nicht_in_frist", quittung: { von: PLANER, bemerkung: "gelesen" } });
+    expect(danach).toContain("Quittung zurückgenommen");
+    // Chez le Planprüfer, un acquittement ne se retire pas.
+    expect(bild(ok(zurPruefungGeben(q, { akteur: PLANER, zeit: T(3) })), PRUEFER)).not.toContain("projektierung-dossier-quittung-zurueck-");
+  });
+
+  it("zur_pruefung : le Planer peut reprendre son dossier avec un motif ; la deuxième personne n'a que « Zurück an den Planer »", () => {
+    const beimPlaner = bild(inPruefung(), PLANER);
+    expect(marke(beimPlaner, "projektierung-dossier-zurueckholen")).toContain("disabled");
+    expect(marke(beimPlaner, "projektierung-dossier-zurueckholen-grund")).not.toBeNull();
+    expect(marke(bild(inPruefung(), PRUEFER), "projektierung-dossier-zurueckholen")).toBeNull();
+    const geholt = ok(zurueckInEntwurf(inPruefung(), { akteur: PLANER, zeit: T(3), grund: "Eingabe fehlt" }));
+    expect(spurZeilen(geholt)[0]).toMatchObject({ wort: "Vom Planer aus der Planprüfung zurückgeholt", grund: "Eingabe fehlt" });
+    // Repris par le Planer, ce n'est pas un renvoi du Planprüfer.
+    expect(letzteRueckgabe(geholt)).toBeNull();
+    expect(marke(bild(geholt), "projektierung-dossier-rueckgabe")).toBeNull();
+  });
+
+  it("qui a planifié ne contrôle pas : celui qui a réglé une valeur voit le contrôle refusé", () => {
+    const d = ok(zurPruefungGeben(ok(optionSetzen(neu(), { feld: "planKmAbsteigend", wert: true, akteur: PRUEFER, zeit: T(2) })), { akteur: PLANER, zeit: T(3) }));
+    expect(pruefRolle(d, PRUEFER)).toBe(ROLLE.PLANER);
+    expect(marke(bild(d, PRUEFER), "projektierung-dossier-pruefen")).toContain("disabled");
+    expect(pruefRolle(d, DRITTER)).toBe(ROLLE.ZWEITE_PERSON);
+    expect(marke(bild(d, DRITTER), "projektierung-dossier-pruefen")).not.toContain("disabled");
+    expect(ablaufAnsicht(d, DRITTER, {}).planende.map((p) => p.name).sort()).toEqual(["Planer", "Prüfer"]);
+  });
+
+  it("geprueft : « Neue Version anlegen » attend son motif ; la version contrôlée reste listée et se compare", () => {
+    const d = geprueft();
+    const html = bild(d, PLANER);
+    expect(marke(html, "projektierung-dossier-neue-version")).toContain("disabled");
+    expect(marke(html, "projektierung-dossier-neue-version")).toContain(FEHLER_SATZ.grund_neue_version_fehlt);
+    expect(marke(html, "projektierung-dossier-neue-version-grund")).not.toBeNull();
+    expect(marke(html, "projektierung-dossier-versionen")).toBeNull();
+    expect(marke(bild(d, null), "projektierung-dossier-neue-version")).toBeNull();
+    expect(marke(bild(neu()), "projektierung-dossier-neue-version")).toBeNull();
+    const v2 = ok(korrigieren(ok(neueVersion(d, { akteur: PLANER, zeit: T(4), grund: "Verlängerung der Betra" })), { gleis: "ngl1", feld: "kmVon", wert: 12.35, akteur: PLANER, zeit: T(5) }));
+    const neuBild = bild(v2, PLANER);
+    expect(neuBild).toContain("Geprüfte Versionen (1)");
+    expect(marke(neuBild, "projektierung-dossier-version-1")).not.toBeNull();
+    expect(marke(neuBild, "projektierung-dossier-version-vergleichen-1")).not.toBeNull();
+    expect(neuBild).toContain("Verlängerung der Betra");
+    expect(neuBild).toContain("Neue Version angelegt");
+    expect(neuBild).toContain("Planprüfer: <b>Prüfer</b>");
+    expect(spurZeilen(v2)[1]).toMatchObject({ wort: "Neue Version angelegt", grund: "Verlängerung der Betra", version: 2, aus: "geprueft" });
+  });
+
+  it("nouvelle lecture : ce qui n'a pas été repris est listé, et ses alertes ont leur phrase", () => {
+    const alt = ok(korrigieren(neu(), { gleis: "ngl1", feld: "kmVon", wert: 12.35, akteur: PLANER, zeit: T(2) }));
+    const r = neueLesungUebernehmen(alt, { id: "d-2", modell: siplaModell(schulfall({ ngl1: { km: "von km 12,400 bis km 13,200" }, tabellen: OHNE_LA })), datei: { name: "plan-v2.pdf" }, akteur: PLANER, zeit: T(5) });
+    const html = bild(r.dossier);
+    expect(marke(html, "projektierung-dossier-uebernahme")).not.toBeNull();
+    expect(html).toContain("Neue Lesung des Sicherungsplans");
+    expect(anzahl(html, 'data-anker="projektierung-dossier-nicht-uebernommen"')).toBe(1);
+    expect(html).toContain(DOSSIER_TEXT.uebernahme_korrektur_gleis_geaendert);
+    expect(html).not.toContain("Hinweis ohne Beschreibung");
+    expect(html).toContain("Aus der bisherigen Lesung des Plans übernommen");
+    expect(ablaufAnsicht(r.dossier, PLANER, {}).offen.map((h) => h.code)).toContain("uebernahme_korrektur_gleis_geaendert");
+    expect(marke(bild(neu()), "projektierung-dossier-uebernahme")).toBeNull();
   });
 });

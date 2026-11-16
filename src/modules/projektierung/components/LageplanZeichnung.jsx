@@ -39,7 +39,10 @@ import { kmText } from "../schema.js";
 import {
   LAGEPLAN_CODE as C, OBJEKT_ART, OBJEKT_ID, kmGerundet, kmLesen, leereZeichnung, objektVerschieben, objektZuruecksetzen,
   referenzAendern, referenzEntfernen, referenzSetzen, zeichnen,
+  freieObjekte, freiesObjektEntfernen, freiesObjektSetzen, freiesObjektVerschieben,
 } from "../lageplan.js";
+import { automatischEinzeichnen } from "../lageplanAuto.js";
+import { HANDSCHALTER_TEXT } from "../hinweisTextHandschalter.js";
 
 // Chaque code de lageplan.js a sa phrase ici (le banc lageplan.test.js le vérifie).
 const CODE_TEXT = {
@@ -71,7 +74,41 @@ const CODE_TEXT = {
   [C.EXTRAPOLIERT]: "Außerhalb der Referenzpunkte wird die Linie gerade verlängert: Die Lage dort ist unsicher.",
   [C.EINSCHALTUNG_FEHLT]: "Die Art der Einschaltung ist nicht festgelegt: Das Symbol am Beginn der Annäherungsstrecke trägt kein Kürzel.",
   [C.ANNAEHERUNG_PASST_NICHT]: "Die Länge der Annäherungsstrecke und die Kilometer des Blattes passen nicht zusammen.",
+  [C.FREI_UNBEKANNT]: "Dieses eingezeichnete Symbol gibt es nicht.",
+  [C.FREI_UNGUELTIG]: "Das Symbol hat keine gültige Art oder Lage.",
 };
+// Les objets libres : palette (pose à la main), légende, pose automatique.
+const FREI_WORT = {
+  [OBJEKT_ART.POSTEN_HFE]: "Posten mit Handschalter (ZFS)",
+  [OBJEKT_ART.HANDSCHALTER]: "Handschalter (HS)",
+  [OBJEKT_ART.EINSCHALTPUNKT]: "Einschaltpunkt (Beginn der Annäherungsstrecke)",
+  [OBJEKT_ART.WARNBEREICH_GRENZE]: "Grenze des Warnbereichs",
+  [OBJEKT_ART.WARNGEBER]: "Warngeber (WG)",
+  [OBJEKT_ART.ZENTRALE]: "Zentrale (ZP)",
+};
+const PALETTE = [OBJEKT_ART.POSTEN_HFE, OBJEKT_ART.HANDSCHALTER, OBJEKT_ART.WARNGEBER, OBJEKT_ART.ZENTRALE];
+const FREI_KURZ = { [OBJEKT_ART.POSTEN_HFE]: "ZFS", [OBJEKT_ART.HANDSCHALTER]: "HS", [OBJEKT_ART.WARNGEBER]: "WG", [OBJEKT_ART.ZENTRALE]: "ZP" };
+const ORANGE = "#f08a00";
+const hinweisSatz = (h) => { const t = HANDSCHALTER_TEXT[h.code]; return typeof t === "function" ? t(h) : t || null; };
+
+/** Le symbole d'un objet libre, autour de (x, y), de rayon r. Sert au plan et à la légende. */
+function freiSymbol(art, x, y, r, e) {
+  const p = (dx, dy) => `${Math.round((x + dx * r) * 10) / 10},${Math.round((y + dy * r) * 10) / 10}`;
+  if (art === OBJEKT_ART.POSTEN_HFE) return (<>
+    <circle cx={x} cy={y - r * 0.85} r={r * 0.33} fill="#1a1a1a" />
+    <polygon points={`${p(-0.55, 1.1)} ${p(-0.42, -0.4)} ${p(0.42, -0.4)} ${p(0.55, 1.1)}`} fill={ORANGE} stroke="#1a1a1a" strokeWidth={e * 0.08} strokeLinejoin="round" />
+    <line x1={x + r * 0.42} y1={y - r * 0.2} x2={x + r * 0.95} y2={y + r * 0.25} stroke="#1a1a1a" strokeWidth={e * 0.12} strokeLinecap="round" />
+    <rect x={x + r * 0.8} y={y + r * 0.15} width={r * 0.4} height={r * 0.4} fill="#c00000" stroke="#1a1a1a" strokeWidth={e * 0.05} />
+  </>);
+  if (art === OBJEKT_ART.HANDSCHALTER) return (<>
+    <rect x={x - r * 0.9} y={y - r * 0.65} width={r * 1.8} height={r * 1.3} rx={r * 0.25} fill="#ffffff" stroke="#1a1a1a" strokeWidth={e * 0.1} />
+    <circle cx={x} cy={y} r={r * 0.36} fill="#c00000" stroke="#1a1a1a" strokeWidth={e * 0.06} />
+  </>);
+  if (art === OBJEKT_ART.EINSCHALTPUNKT) return <polygon points={`${p(0, -0.6)} ${p(0.6, 0)} ${p(0, 0.6)} ${p(-0.6, 0)}`} fill="#c00000" stroke="#ffffff" strokeWidth={e * 0.06} />;
+  if (art === OBJEKT_ART.WARNBEREICH_GRENZE) return <line x1={x} y1={y - r} x2={x} y2={y + r} stroke="#c00000" strokeWidth={e * 0.16} strokeLinecap="round" />;
+  if (art === OBJEKT_ART.WARNGEBER) return <polygon points={`${p(0, -1)} ${p(1, 0.75)} ${p(-1, 0.75)}`} fill="#f5c400" stroke="#1a1a1a" strokeWidth={e * 0.1} strokeLinejoin="round" />;
+  return <rect x={x - r} y={y - r * 0.7} width={2 * r} height={1.4 * r} fill="#ffffff" stroke="#1a1a1a" strokeWidth={e * 0.1} />;
+}
 // Ce qui se lit sans rien demander ; ce qui demande un regard ; le reste est un refus.
 // « Il manque des points » n'est pas une faute : c'est l'état de départ.
 const NUR_INFO = new Set([C.ZU_WENIG_PUNKTE, C.MASSSTAB_UNGEPRUEFT, C.BEGINN_AUSSERHALB, C.PUNKT_OHNE_KM]);
@@ -120,7 +157,9 @@ function bezug(h) {
   return "";
 }
 
-export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnung, onZeichnung, nurLesen, fehler }) {
+export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnung, onZeichnung, nurLesen, fehler, handschalter, blattNr }) {
+  const [werkzeug, setWerkzeug] = useState(null);
+  const [autoHinweise, setAutoHinweise] = useState([]);
   const [klickWahl, setKlickWahl] = useState(null);
   const [meldung, setMeldung] = useState(null);
   const zug = useRef(null);
@@ -151,6 +190,19 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
   }
 
   function planKlick(ev) {
+    // La palette l'emporte : un outil choisi pose son symbole au clic.
+    if (werkzeug && !fest) {
+      const ende = zugEnde.current;
+      zugEnde.current = null;
+      if (ende && ev.timeStamp - ende.zeit < 400) return;
+      const ort = ortImBild(ev);
+      if (!ort) return;
+      const k = eich ? eich.punktZuKm(ort) : null;
+      const id = `m_${freieObjekte(z).length + 1}_${Math.round(ort.x)}_${Math.round(ort.y)}`;
+      senden(freiesObjektSetzen(z, { id, art: werkzeug, x: zehntel(ort.x), y: zehntel(ort.y), auto: false, km: k && !k.fehler ? Math.round(k.km * 1000) / 1000 : null, kuerzel: FREI_KURZ[werkzeug] || null }));
+      setWerkzeug(null);
+      return;
+    }
     if (!klickSetzt) return;
     // La fin d'un glissement arrive aussi comme un clic, au même endroit et
     // dans l'instant : ce n'est pas un point.
@@ -183,7 +235,9 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
     const dy = p.y - g.startY;
     if (!g.bewegt && Math.hypot(dx, dy) < e * 0.15) return;
     g.bewegt = true;
-    if (g.referenz != null) {
+    if (g.frei != null) {
+      senden(freiesObjektVerschieben(z, g.frei, { x: zehntel(Math.min(breite, Math.max(0, g.basisX + dx))), y: zehntel(Math.min(hoehe, Math.max(0, g.basisY + dy))) }));
+    } else if (g.referenz != null) {
       senden(referenzAendern(z, g.referenz, {
         x: zehntel(Math.min(breite, Math.max(0, g.basisX + dx))), y: zehntel(Math.min(hoehe, Math.max(0, g.basisY + dy))),
       }));
@@ -256,6 +310,29 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
       </g>);
   }
 
+  function freiMalen(o) {
+    const x = zehntel(o.x);
+    const y = zehntel(o.y);
+    const r = e * 0.72;
+    const text = o.etikett || o.kuerzel || "";
+    return (
+      <g key={o.id} data-frei={o.id} data-anker={`projektierung-lageplan-frei-${o.id}`} {...griff({ frei: o.id, basisX: o.x, basisY: o.y })}>
+        {o.anker && <line x1={zehntel(o.anker.x)} y1={zehntel(o.anker.y)} x2={x} y2={y} stroke={DUNKEL} strokeWidth={e * 0.06} strokeOpacity="0.7" strokeDasharray={strich(o.verschoben || o.schematisch)} />}
+        {freiSymbol(o.art, x, y, r, e)}
+        {text && <text x={zehntel(Math.min(breite - e * 4, Math.max(e * 4, o.x)))} y={zehntel(y + r + e * 1.0)} fill={o.ausserhalb ? ROT : DUNKEL} {...schrift}>{text}</text>}
+        {o.ausserhalb && o.pfeil && <polygon fill={ROT} transform={`translate(${x} ${y}) rotate(${zehntel((o.pfeil.winkel * 180) / Math.PI)})`}
+          points={`${zehntel(r + e * 0.45)},${zehntel(-e * 0.3)} ${zehntel(r + e * 1.1)},0 ${zehntel(r + e * 0.45)},${zehntel(e * 0.3)}`} />}
+      </g>);
+  }
+
+  function autoZeichnen() {
+    const r = automatischEinzeichnen(z, handschalter, { breite, hoehe }, { blatt: blattNr ?? 0 });
+    setAutoHinweise(r.hinweise);
+    if (r.gesetzt) senden(r.zeichnung);
+  }
+
+  const frei = freieObjekte(z);
+
   function lageWort(o) {
     if (!o.sichtbar) return tt("nicht im Bild");
     if (istLinie(o)) return o.gekappt ? tt("teilweise im Bild") : tt("im Bild");
@@ -288,6 +365,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
             {eich && <polyline points={punkteText(eich.punkte)} fill="none" stroke={BLAU} strokeWidth={e * 0.06} strokeOpacity="0.6" strokeDasharray={`${zehntel(e * 0.3)} ${zehntel(e * 0.3)}`} />}
             {stand.objekte.filter((o) => istLinie(o)).map(linieMalen)}
             {stand.objekte.filter((o) => !istLinie(o) && o.sichtbar).map(symbolMalen)}
+            {frei.map(freiMalen)}
             {referenzen.map((r, i) => (
               <g key={i} data-referenz={i} data-anker={`projektierung-lageplan-referenz-${i}`} {...griff({ referenz: i, basisX: r.x, basisY: r.y })}>
                 <circle cx={zehntel(r.x)} cy={zehntel(r.y)} r={e * 0.42} fill={WEISS} fillOpacity="0.6" stroke={BLAU} strokeWidth={e * 0.09} strokeDasharray={strich(r.km == null)} />
@@ -297,6 +375,30 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
               </g>))}
           </svg>
         </div>}
+
+        {hatBild && <div className="no-print" data-anker="projektierung-lageplan-palette">
+          {!fest && handschalter && <button className="btn-prim" data-anker="projektierung-lageplan-auto" onClick={autoZeichnen}>{tt("Handschalter und Warnmittel automatisch einzeichnen")}</button>}
+          {!fest && <div className="seg">{PALETTE.map((art) => (
+            <button key={art} className={werkzeug === art ? "on" : ""} data-anker={`projektierung-lageplan-werkzeug-${art}`} onClick={() => setWerkzeug(werkzeug === art ? null : art)}>{tt(FREI_WORT[art])}</button>))}</div>}
+          {!fest && werkzeug && <div className="hint">{tt("In den Plan klicken, um das gewählte Symbol zu setzen.")}</div>}
+        </div>}
+        {hatBild && <div className="table-scroll"><table className="tbl" data-anker="projektierung-lageplan-legende"><thead><tr><th>{tt("Symbol")}</th><th>{tt("Bedeutung")}</th></tr></thead>
+          <tbody>{Object.keys(FREI_WORT).map((art) => (
+            <tr key={art}><td><svg viewBox="0 0 40 40" width="28" height="28" role="img" aria-label={tt(FREI_WORT[art])}>{freiSymbol(art, 20, 22, 12, 14)}</svg></td><td>{tt(FREI_WORT[art])}</td></tr>))}</tbody></table></div>}
+        {autoHinweise.map((h, i) => (
+          <div key={`auto-${h.code}-${i}`} className="hint" data-anker={`projektierung-lageplan-auto-hinweis-${h.code}`}>
+            <span className="kf-chip grau">{tt("bitte prüfen")}</span>{" "}{hinweisSatz(h) || (CODE_TEXT[h.code] ? tt(CODE_TEXT[h.code]) : tt("Hinweis ohne Beschreibung"))}</div>))}
+        {frei.length > 0 && <div className="table-scroll"><table className="tbl" data-anker="projektierung-lageplan-freie"><thead><tr>
+          <th>{tt("Symbol")}</th><th className="r">{`km`}</th><th>{tt("Herkunft")}</th><th /></tr></thead>
+          <tbody>{frei.map((o) => (
+            <tr key={o.id}><td>{tt(FREI_WORT[o.art])}{o.etikett ? ` · ${o.etikett}` : ""}</td>
+              <td className="r tnum b">{o.km == null ? "—" : kmText(o.km)}</td>
+              <td><span className="kf-chip grau">{o.auto ? tt("automatisch") : tt("von Hand")}</span>
+                {o.schematisch && <>{" "}<span className="kf-chip orange">{tt("schematisch, ohne Eichung")}</span></>}
+                {o.ausserhalb && <>{" "}<span className="kf-chip grau">{o.ausserhalbM != null ? `${tt("am Bildrand, außerhalb des Bildes etwa")} ${o.ausserhalbM} m` : tt("am Bildrand")}</span></>}
+                {o.verschoben && <>{" "}<span className="kf-chip grau">{tt("verschoben")}</span></>}</td>
+              <td>{!fest && <button className="btn-dark no-print" data-anker={`projektierung-lageplan-frei-entfernen-${o.id}`} onClick={() => senden(freiesObjektEntfernen(z, o.id))}>{tt("Entfernen")}</button>}</td></tr>))}
+          </tbody></table></div>}
 
         {alarme.map((h, i) => { const stufe = stufeVon(h.code); return (
           <div key={`${h.code}-${i}`} className="hint" data-anker={`projektierung-lageplan-hinweis-${h.code}`}>

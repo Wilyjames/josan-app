@@ -79,8 +79,23 @@ export const QUELLEN = Object.freeze({
   bp_2010_11: quelle(Q_BP_2010, "11/2010", `${U_BP}/BahnPraxisB-2010_11.pdf`, "hersteller"),
   bp_2015_11: quelle(Q_BP_2015, "11/2015", `${U_BP}/BahnPraxisB-2015_11.pdf`, "hersteller"),
   bgbau_c432: quelle(Q_C432, "07/2021", "https://www.bgbau.de/fileadmin/Medien-Objekte/Medien/Bausteine/c_432/c_432.pdf", "regel"),
-  // Lue dans la copie déjà téléchargée par la session ; l'adresse d'origine n'a pas été notée.
-  dguv_101_024: quelle(Q_DGUV, "01/2008", null, "regel"),
+  dguv_101_024: quelle(Q_DGUV, "01/2008", "https://publikationen.dguv.de/widgets/pdf/download/article/1363", "regel"),
+  // Sources ajoutées par la recherche du 16.11.2026.
+  db_foliensatz_4: quelle("DB Netz AG: Foliensatz Arbeiten im Gleisbereich, Überarbeitung der RRil 132.0118", "16.01.2023", `${U_DB}/12613364/a0e378acab8571e04488c8b83a6cfb50/Foliensatz-fuer-alle-Aenderungen-132-0118-data.pdf`, "regel"),
+  db_merkblatt_v10: quelle("DB: Merkblatt Sicherungsplan 132.0118V10", "16.01.2023", `${U_DB}/12613366/5237c4ee77e0fd2902216d1096f93937/Merkblatt-Sicherungsplan-132-0118V10-data.pdf`, "regel"),
+  db_v15: quelle("DB: Vordruck 132.0118V15, Sicherungsplan für Arbeiten mit Großbaumaschinen", "ohne Datum", `${U_DB}/11161722/9d4cd181e351fa63dbc2f5b384b5adfc/FATWS-Sicherungsplan-data.pdf`, "regel"),
+  db_stoerschallkataster: quelle("DB: Störschallkataster", "11/2012", `${U_DB}/11161714/90d55fabd47b225cb079c3c5c759852a/Stoerschallkataster-data.pdf`, "regel"),
+  dguv_i_201_021: quelle("DGUV Information 201-021", "05/2013", "https://publikationen.dguv.de/widgets/pdf/download/article/811", "regel"),
+  hpa_sian_2025: quelle("Hamburg Port Authority: Sicherungsanweisung 16.8-40", "14.12.2025", "https://www.hamburg-port-authority.de/fileadmin/system/download/hafenbahn/de/Gefahrenbereich_Hafenbahn/16-8-40_-_Sicherungsanweisung_Grundmodul_-_Internet__14.12.2025_.pdf", "regel"),
+  hpa_sian_2019: quelle("Hamburg Port Authority: Sicherungsanweisung", "15.12.2019", "https://www.hamburg-port-authority.de/fileadmin/system/download/hafenbahn/de/Downloads_Hafenbahn/Sicherungsanweisung_HPA_ab_2019-12-15_01.pdf", "regel"),
+  db_v03_2012: quelle("DB Netz AG: Vordruck 132.0118V03 (früherer Sicherungsplan)", "10.06.2012", "https://hvbg.hessen.de/sites/hvbg.hessen.de/files/2022-09/sicherungsmassnahmen_im_gleisbereich_anlagen_1_bis_6.pdf", "regel"),
+  bp_2007_08: quelle("BahnPraxis 8/2007 (akustische Grundlagen, Maschinenwarnung)", "08/2007", `${U_BP}/BahnPraxisB-2007_08.pdf`, "regel"),
+  bp_2015_01: quelle("BahnPraxis B 1/2015 (Warnsignalgeber im Tunnel)", "01/2015", `${U_BP}/BahnPraxisB-2015_01.pdf`, "regel"),
+  zoellner_rn: quelle("ZÖLLNER: Beiträge und Broschüren auf railway-news.com", "2016–2024", "https://railway-news.com/suppliers/zollner-warning-systems/", "hersteller"),
+  se_lynx_lows: quelle("Schweizer Electronic AG: Produktseite MINIMEL Lynx LOWS", "16.11.2026", "https://schweizer-electronic.com/de/warnanlagen/temporaere-warnanlagen/minimel-lynx-lows-manuell-ausgeloestes-funkwarnsystem", "hersteller"),
+  se_aw126_l: quelle("Schweizer Electronic AG: Produktseite Warnmittel AW126-L", "16.11.2026", "https://schweizer-electronic.com/de/warnanlagen/produkte/warnmittel-aw126-l", "hersteller"),
+  zoellner_rn_kabel: quelle("ZÖLLNER: Track warning systems (Autoprowa hardwired system), railway-news.com", "2016–2024", "https://railway-news.com/track-warning-systems-the-perfect-solution-to-increase-safety-on-railway-worksites", "hersteller"),
+  zoellner_rn_mfw: quelle("ZÖLLNER: Mobile Radio Warning System, railway-news.com", "2016–2024", "https://railway-news.com/download/mobile-radio-warning-system-zoellner", "hersteller"),
   zoellner_mfw_broschuere: quelle(Q_Z_BROSCHUERE, "11/2024", "https://www.zoellner.de/files/public/Dokumente/Downloads_PDFs/Rail/06100156DE3_MFW_Broschuere_SCREEN.pdf", "hersteller"),
   zoellner_web: quelle(Q_Z_WEB, "16.11.2026", "https://www.zoellner.de/de/rail/loesungen/warnsysteme-am-gleis", "hersteller"),
   se_web: quelle(Q_SE_WEB, "16.11.2026", "https://schweizer-electronic.com/de/warnanlagen", "hersteller"),
@@ -451,7 +466,9 @@ const LISTE = [
       pegelMinDbA: w(97, "dB(A)", "db_atws_liste", `${S_L_MFW}, ZPW-11, ZPW-12, WGH-10 (Autoprowa+)`),
       pegelMaxDbA: w(126, "dB(A)", "zoellner_mfw_broschuere", "S. 13, ZPW126-10 (ZPW-12: 120 dB(A))"),
       // Posé mobile (ZFS, ZRC) : l'appareil avertit après 5 s sans mouvement.
-      zuschlagMannueberwachungS: w(5, "s", "bp_2010_11", "S. 7, Automatische Mannüberwachung"),
+      // Règle DB (A08) : aucun supplément en Mannüberwachung automatique, + 20 s en Mannüberwachung
+      // manuelle. Les 5 s de 2010 (BahnPraxis 11/2010, source fabricant) sont dépassées, gardées dans `auch`.
+      zuschlagMannueberwachungS: w(20, "s", "db_foliensatz_4", "RRil 132.0118 A08: Handschalter mit manueller Mannüberwachung + 20 s, mit automatischer Mannüberwachung kein zusätzlicher Mindestsicherheitszuschlag", null, [w(5, "s", "bp_2010_11", "S. 7, Automatische Mannüberwachung (überholt)")]),
     },
     // La liste de la DB limite à 25 groupes ; la brochure dit « unbegrenzte Anzahl ».
     widersprueche: Object.freeze([Object.freeze({ feld: "warngruppenMax", werte: [w(25, "Stück", "db_atws_liste", "ZPW126-10"), w(null, "Stück", "zoellner_mfw_broschuere", "S. 13: unbegrenzte Anzahl von Warngebergruppen")] })]),
@@ -486,7 +503,12 @@ const LISTE = [
   }),
 ];
 
-export const PROFILE = Object.freeze(Object.fromEntries(LISTE.map((p) => [p.id, p])));
+/** La maison n'emploie que Zöllner et Schweizer Electronic, en Handschalter (HFE) ou en détection
+ *  technique (TD) (propriétaire, 16.11.2026) : ces profils viennent en tête de liste. */
+const hausProfilZuerst = (p) => ((p.hersteller === H_Z || p.hersteller === H_SE) && p.typ === "atws" && !p.einsatz
+  && p.einschaltung.includes("handschalter") && p.einschaltung.includes("technisch") ? 0 : 1);
+export const HAUS_PROFILE = Object.freeze(LISTE.filter((p) => hausProfilZuerst(p) === 0).map((p) => p.id));
+export const PROFILE = Object.freeze(Object.fromEntries([...LISTE].sort((a, b) => hausProfilZuerst(a) - hausProfilZuerst(b)).map((p) => [p.id, p])));
 export const STANDARD_PROFIL = "generisch";
 
 /** Un profil par sa clé, ou tel quel s'il est déjà un objet (profil de la maison). */
@@ -881,6 +903,55 @@ export function aktiveKetten(ketten, arbeitsbereich, optionen = {}) {
   const hinweise = aus.filter((nr) => noetig.includes(nr)).map((nr) => ({ code: "kette_im_arbeitsbereich_aus", kette: nr }));
   return { ein: noetig, aus: (ketten || []).map((k) => k.nr).filter((nr) => !noetig.includes(nr)), hinweise };
 }
+
+/**
+ * Règles chiffrées de la RRil 132.0118 A08, citées par le Foliensatz DB du 16.01.2023.
+ * Posées comme valeurs sourcées ; `systemPruefen` ne les contrôle pas encore toutes.
+ */
+const S_A08_8 = "A08 Abschnitt 1 (8), Einsatzlängen";
+const S_A08_V17 = "A08, vereinfachte ATWS-Planung (Vordruck V17)";
+export const A08_REGELN = Object.freeze({
+  ketteLaengeMaxM: w(800, "m", "db_foliensatz_4", S_A08_8),
+  /** Toléré pour la première et/ou la dernière chaîne. */
+  ketteLaengeErsteLetzteMaxM: w(830, "m", "db_foliensatz_4", S_A08_8),
+  /** Quand la Warnung se reprend à la main (aucune Ausschaltstelle). */
+  ketteLaengeManuelleRuecknahmeMaxM: w(400, "m", "db_foliensatz_4", S_A08_8),
+  vereinfachtArbeitsstelleMaxM: w(400, "m", "db_foliensatz_4", S_A08_V17),
+  vereinfachtArbeitszeitMaxH: w(16, "h", "db_foliensatz_4", S_A08_V17),
+  vereinfachtEinschaltstellenMax: w(2, "Stück", "db_foliensatz_4", S_A08_V17),
+  mindestsicherheitszuschlagS: w(20, "s", "db_foliensatz_4", "A08, Mindestsicherheitszuschlag ATWS"),
+  mindestsicherheitszuschlagFunkBidirektionalS: w(15, "s", "db_foliensatz_4", "A08, mit Zustimmung der BzS"),
+  mindestsicherheitszuschlagKabelS: w(10, "s", "db_foliensatz_4", "A08, mit Zustimmung der BzS"),
+  zuschlagMannueberwachungManuellS: w(20, "s", "db_foliensatz_4", "A08, Handschalter mit manueller Mannüberwachung"),
+  zuschlagMannueberwachungAutomatischS: w(0, "s", "db_foliensatz_4", "A08, Handschalter mit automatischer Mannüberwachung"),
+  verlaengerungHandschalterAglM: w(150, "m", "db_foliensatz_4", "A08 Abschnitt 1 (13)", null, [w(150, "m", "dguv_i_201_021", "S. 100: halbe Länge der größten Fließbandmaschine")]),
+  wsgAbstandAladinM: w(15, "m", "bp_2015_11", "ALADIN / Autoprowa+: Aufstellabstand 15 m"),
+});
+
+/**
+ * Valeurs fabricant trouvées le 16.11.2026 (Zöllner et Schweizer, les deux seuls fabricants de
+ * la liste DB), par profil. Hors de `grenzen` pour ne changer aucun contrôle existant ; ce qui
+ * reste introuvable reste `null`.
+ */
+export const HERSTELLERWERTE = Object.freeze({
+  se_minimel_lynx: Object.freeze({
+    funkWarnmittelMaxJeZentrale: w(10, "Stück", "se_lynx_lows", "maximal 10 funkbasierte Warnmittel EWK-L je Zentrale EZE-L", "bis_zu"),
+    baustellenlaengeJeKetteM: w(450, "m", "se_lynx_lows", "EWK-L mit 16 AW126-L: maximale Baustellenlänge von 450 m", "bis_zu"),
+    pegelStufenAw126LDbA: w([108, 114, 120, 126], "dB(A)", "se_aw126_l", "Produktseite AW126-L"),
+    handtasterKabelMaxM: w(50, "m", "bp_2010_11", "S. 5: AW126-LT, Handtaster mit Kabel bis zu 50 m", "bis_zu"),
+    kabelMaxM: offen("m"),
+  }),
+  zoellner_autoprowa_kabel: Object.freeze({
+    baustellenlaengeMinM: w(50, "m", "zoellner_rn_kabel", "work sites from 50m to 1050m"),
+    baustellenlaengeMaxM: w(1050, "m", "zoellner_rn_kabel", "work sites from 50m to 1050m (Beitrag zum Einsatz in Frankreich; die DB-Regel begrenzt die Kette auf 800/830 m)", "bis_zu"),
+    geraeteMaxJeZentrale: offen("Stück"),
+    kabelMaxM: offen("m"),
+  }),
+  zoellner_mfw: Object.freeze({
+    detektorInduktivVMaxKmh: w(300, "km/h", "zoellner_rn_mfw", "sensors trigger approaching trains with a maximum train speed of 300 km/h", "bis_zu"),
+    funkreichweiteM: offen("m"),
+  }),
+});
 
 /** Tous les codes d'alerte que ce fichier peut rendre (le banc et hinweisText.js s'y mesurent). */
 export const SYSTEM_CODES = Object.freeze([

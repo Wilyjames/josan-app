@@ -67,12 +67,21 @@ export const LAGEPLAN_CODE = Object.freeze({
   EXTRAPOLIERT: "extrapoliert",
   EINSCHALTUNG_FEHLT: "einschaltung_fehlt",
   ANNAEHERUNG_PASST_NICHT: "annaeherung_passt_nicht",
+  // — objets libres (posés à la main ou par lageplanAuto.js)
+  FREI_UNBEKANNT: "freies_objekt_unbekannt",
+  FREI_UNGUELTIG: "freies_objekt_ungueltig",
 });
 const C = LAGEPLAN_CODE;
 
 export const OBJEKT_ART = Object.freeze({
   ARBEITSSTELLE: "arbeitsstelle", ANNAEHERUNG: "annaeherung", BEGINN: "beginn", WARNGEBER: "warngeber", ZENTRALE: "zentrale",
+  // Objets LIBRES (zeichnung.objekte) : Handschalter, poste avec HFE, point
+  // d'enclenchement, limite du Warnbereich. Warngeber et Zentrale existent aussi en libre.
+  HANDSCHALTER: "handschalter", POSTEN_HFE: "posten_hfe", EINSCHALTPUNKT: "einschaltpunkt", WARNBEREICH_GRENZE: "warnbereich_grenze",
 });
+
+/** Les arts qu'un objet libre peut porter (palette et pose automatique). */
+export const FREI_ARTEN = Object.freeze(["handschalter", "posten_hfe", "einschaltpunkt", "warnbereich_grenze", "warngeber", "zentrale"]);
 
 export const OBJEKT_ID = Object.freeze({
   ARBEITSSTELLE: "arbeitsstelle", AS_LINKS: "as_links", AS_RECHTS: "as_rechts",
@@ -616,7 +625,74 @@ export function zeichnungAnpassen(zeichnung, bild) {
   if (Math.abs(fx / fy - 1) > 0.01) return { fehler: C.BILD_ANDERES_FORMAT };
   const versatz = {};
   for (const [id, v] of Object.entries(z.versatz)) versatz[id] = { dx: v.dx * fx, dy: v.dy * fy };
-  return { ...z, referenzen: z.referenzen.map((r) => ({ x: r.x * fx, y: r.y * fy, km: r.km ?? null })), versatz, bild: ziel };
+  const objekte = freieObjekte(z).map((o) => ({ ...o, x: o.x * fx, y: o.y * fy, anker: o.anker ? { x: o.anker.x * fx, y: o.anker.y * fy } : null }));
+  return { ...z, referenzen: z.referenzen.map((r) => ({ x: r.x * fx, y: r.y * fy, km: r.km ?? null })), versatz, bild: ziel, ...(Array.isArray(z.objekte) ? { objekte } : {}) };
+}
+
+// ────────────────────────────────────────────────────────────
+//  LES OBJETS LIBRES : zeichnung.objekte = [{ id, art, x, y, auto, … }]
+//
+//  À côté des objets CALCULÉS d'une feuille (lageplanObjekte), le dessin garde
+//  des objets POSÉS : par le planificateur (palette, `auto: false`) ou par la
+//  pose automatique (lageplanAuto.js, `auto: true`). x, y en pixels de l'image ;
+//  `anker` = le point sur la voie (ou null) ; `km` = le km de la feuille, qui
+//  ne change pas quand on déplace le symbole. Un objet automatique déplacé
+//  reste `auto: true` et porte `verschoben: true` : la régénération garde son
+//  écart à l'ancre. Les objets manuels ne sont jamais touchés par elle.
+// ────────────────────────────────────────────────────────────
+
+const freiGueltig = (o) => Boolean(o) && typeof o.id === "string" && o.id !== "" && FREI_ARTEN.includes(o.art) && endlich(o.x) && endlich(o.y);
+
+/** Les objets libres d'un dessin (les entrées abîmées sont écartées). */
+export function freieObjekte(zeichnung) {
+  return zeichnung && Array.isArray(zeichnung.objekte) ? zeichnung.objekte.filter(freiGueltig) : [];
+}
+
+/** Pose un objet libre, ou remplace celui du même id. `auto` vaut false sauf s'il est dit. */
+export function freiesObjektSetzen(zeichnung, objekt) {
+  const z = geordnet(zeichnung);
+  if (!freiGueltig(objekt)) return { fehler: C.FREI_UNGUELTIG };
+  const neu = { ...objekt, auto: objekt.auto === true, anker: objekt.anker && endlich(objekt.anker.x) && endlich(objekt.anker.y) ? { x: objekt.anker.x, y: objekt.anker.y } : null };
+  const alt = freieObjekte(z);
+  return { ...z, objekte: alt.some((o) => o.id === neu.id) ? alt.map((o) => (o.id === neu.id ? neu : o)) : [...alt, neu] };
+}
+
+/** Déplace un objet libre à (x, y). SEULEMENT GRAPHIQUE : son km et son ancre restent. */
+export function freiesObjektVerschieben(zeichnung, id, ort) {
+  const z = geordnet(zeichnung);
+  const alt = freieObjekte(z);
+  if (!alt.some((o) => o.id === id)) return { fehler: C.FREI_UNBEKANNT };
+  if (!ort || !endlich(ort.x) || !endlich(ort.y)) return { fehler: C.VERSATZ_UNGUELTIG };
+  return { ...z, objekte: alt.map((o) => (o.id === id ? { ...o, x: ort.x, y: ort.y, verschoben: true } : o)) };
+}
+
+export function freiesObjektEntfernen(zeichnung, id) {
+  const z = geordnet(zeichnung);
+  const alt = freieObjekte(z);
+  if (!alt.some((o) => o.id === id)) return { fehler: C.FREI_UNBEKANNT };
+  return { ...z, objekte: alt.filter((o) => o.id !== id) };
+}
+
+/**
+ * La régénération : les objets `auto` sont remplacés par `neue`, les objets
+ * manuels restent tels quels et à leur place dans la liste. Un objet auto que
+ * le planificateur avait déplacé garde son écart à l'ancre (ou sa place, sans ancre).
+ * @param {Array} neue  objets libres valides ; ils sortent tous `auto: true`
+ */
+export function autoObjekteErsetzen(zeichnung, neue) {
+  const z = geordnet(zeichnung);
+  const liste = Array.isArray(neue) ? neue : [];
+  if (!liste.every(freiGueltig)) return { fehler: C.FREI_UNGUELTIG };
+  const alt = freieObjekte(z);
+  const manuell = alt.filter((o) => o.auto !== true);
+  const belegt = new Set(manuell.map((o) => o.id));
+  const auto = liste.filter((o) => !belegt.has(o.id)).map((o) => {
+    const vor = alt.find((a) => a.auto === true && a.id === o.id && a.verschoben);
+    if (!vor) return { ...o, auto: true };
+    const ort = vor.anker && o.anker ? { x: o.anker.x + (vor.x - vor.anker.x), y: o.anker.y + (vor.y - vor.anker.y) } : { x: vor.x, y: vor.y };
+    return { ...o, ...ort, auto: true, verschoben: true };
+  });
+  return { ...z, objekte: [...manuell, ...auto] };
 }
 
 /**

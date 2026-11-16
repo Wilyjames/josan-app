@@ -61,7 +61,7 @@ describe("① rien n'est deviné : chaque nombre a sa source", () => {
       if (q.url != null) expect(q.url, id).toMatch(/^https:\/\//);
     }
     // Seules la règle DGUV (copie locale) et la maison n'ont pas d'adresse.
-    expect(Object.entries(QUELLEN).filter(([, q]) => q.url == null).map(([id]) => id)).toEqual(["dguv_101_024", "haus"]);
+    expect(Object.entries(QUELLEN).filter(([, q]) => q.url == null).map(([id]) => id)).toEqual(["haus"]);
   });
 
   it("le profil générique existe, sans marque et sans aucune limite", () => {
@@ -278,7 +278,7 @@ describe("⑤ la feuille contre les limites du système", () => {
 
   it("Handschalter : 5 s de Mannüberwachung au MFW, 150 m dans une voie de travail non fermée", () => {
     const mfw = systemPruefen(blattVon(), "zoellner_mfw");
-    expect(mfw).toContainEqual({ code: "mannueberwachung_zuschlag_pruefen", zuschlagS: 5 });
+    expect(mfw).toContainEqual({ code: "mannueberwachung_zuschlag_pruefen", zuschlagS: 20 });
     expect(mfw).toContainEqual({ code: "profil_widerspruch_quellen", feld: "warngruppenMax" });
     expect(codes(mfw)).not.toContain("handschalter_agl_150m_pruefen");
     const agl = blattVon({ art: "agl", name: "Gleis 1", massnahme: 4, raeumzeitS: 10 });
@@ -416,5 +416,19 @@ describe("⑦ garde-fous du fichier", () => {
     expect([...rendus].filter((c) => !SYSTEM_CODES.includes(c) && !connus.includes(c) && !libres.includes(c))).toEqual([]);
     expect(new Set(SYSTEM_CODES).size).toBe(SYSTEM_CODES.length);
     expect(SYSTEM_CODES.every((c) => /^[a-z0-9_]+$/.test(c))).toBe(true);
+  });
+});
+
+describe("décisions du 16.11.2026 · règles de l'A08 et valeurs fabricant", () => {
+  it("chaque valeur porte une source de QUELLEN qui a une URL ; l'introuvable reste null", async () => {
+    const { A08_REGELN, HERSTELLERWERTE, QUELLEN: Q, PROFILE: P } = await import("../systeme.js");
+    const werte = [...Object.values(A08_REGELN), ...Object.values(HERSTELLERWERTE).flatMap((x) => Object.values(x))];
+    for (const x of werte) if (x.wert != null) expect(Q[x.quelle] && Q[x.quelle].url, x.stelle).toBeTruthy();
+    expect(Object.keys(HERSTELLERWERTE).every((id) => P[id])).toBe(true);
+    expect(A08_REGELN).toMatchObject({ ketteLaengeMaxM: { wert: 800 }, ketteLaengeErsteLetzteMaxM: { wert: 830 }, ketteLaengeManuelleRuecknahmeMaxM: { wert: 400 }, vereinfachtArbeitszeitMaxH: { wert: 16 }, vereinfachtEinschaltstellenMax: { wert: 2 } });
+    expect(HERSTELLERWERTE.se_minimel_lynx).toMatchObject({ funkWarnmittelMaxJeZentrale: { wert: 10 }, baustellenlaengeJeKetteM: { wert: 450 }, handtasterKabelMaxM: { wert: 50 }, kabelMaxM: { wert: null } });
+    expect(HERSTELLERWERTE.zoellner_autoprowa_kabel).toMatchObject({ baustellenlaengeMinM: { wert: 50 }, baustellenlaengeMaxM: { wert: 1050 } });
+    expect(Q.dguv_101_024.url).toBe("https://publikationen.dguv.de/widgets/pdf/download/article/1363");
+    expect(P.zoellner_mfw.grenzen.zuschlagMannueberwachungS).toMatchObject({ wert: 20, quelle: "db_foliensatz_4" });
   });
 });

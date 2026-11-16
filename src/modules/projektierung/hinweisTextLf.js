@@ -1,6 +1,6 @@
 // ============================================================
 //  PROJEKTIERUNG · LES PHRASES DES ALERTES DE LA LF-SIGNALISIERUNG
-//  (lfSignalisierung.js). Une phrase par code, en allemand, sans valeur variable.
+//  (lfSignalisierung.js et lfAusPlan.js). Une phrase par code, en allemand, sans valeur variable.
 // ============================================================
 
 export const LF_TEXT = Object.freeze({
@@ -27,6 +27,11 @@ export const LF_TEXT = Object.freeze({
   lf_magnet_bezug_ohne_signal: "Ein Gleismagnet bezieht sich auf ein Signal, das in dieser Fahrtrichtung nicht aufgestellt wird.",
   lf_km_negativ: "Das Lf 1 fällt vor Kilometer 0, bitte Kilometrierung und Streckenanfang prüfen.",
   lf_endscheibe_versetzt: "Die Endscheibe Lf 3 ist hinter das Ende der Langsamfahrstelle versetzt, das Signalbuch stellt sie an das Ende.",
+  lf_strecke_nicht_schneller: "Die Streckengeschwindigkeit liegt nicht über der Geschwindigkeit der Langsamfahrstelle, in dieser Fahrtrichtung ist keine Lf-Signalisierung nötig, bitte prüfen.",
+  lf_aus_plan_richtung_pruefen: "Die Vorbelegung aus dem Sicherungsplan gilt für beide Fahrtrichtungen, der Plan nennt die Fahrtrichtung nicht in Kilometern, bitte Fahrtrichtung und gewöhnliche Fahrtrichtung je Gleis prüfen.",
+  lf_aus_plan_ohne_geschwindigkeit: "Der Sicherungsplan nennt keine herabgesetzte Geschwindigkeit, die Geschwindigkeit der Langsamfahrstelle steht in der Betra oder in der La und wird eingegeben.",
+  lf_aus_plan_keine_gleise: "Der Sicherungsplan nennt kein befahrenes Gleis, die Langsamfahrstelle wird von Hand eingegeben.",
+  lf_plan_ohne_signalisierung: "Der Sicherungsplan setzt die Geschwindigkeit an der Arbeitsstelle herab, im Dossier ist dazu keine Lf-Signalisierung angelegt.",
   lf_signale_links_gegenrichtung: "Entgegen der gewöhnlichen Fahrtrichtung stehen die Signale auf der freien Strecke links vom Gleis.",
   lf3_entfaellt_anschluss: "Die Endscheibe Lf 3 entfällt, weil eine zweite Langsamfahrstelle unmittelbar anschließt.",
   lf1_unmittelbar_vor_lf2: "Die anschließende Langsamfahrstelle ist schneller, ihr Lf 1 steht unmittelbar vor ihrem Lf 2.",

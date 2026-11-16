@@ -9,16 +9,20 @@
 //  Le PDF n'est pas gardé : il se relit du fichier que l'écran tient encore.
 //  Après un rechargement de la page, le fichier se choisit de nouveau.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { lageplanSeite } from "../lageplanBild.js";
 import { leereZeichnung, seiteWaehlen } from "../lageplan.js";
 import LageplanZeichnung from "./LageplanZeichnung.jsx";
+import { handschalterPlan } from "../handschalter.js";
 
 const ZIELBREITE = 1600;
 
-export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl, blaetter, zeichnungen, onZeichnungen, nurLesen }) {
+// `modell`, `plan`, `optionen` sont en option : avec eux, la pose automatique connaît la
+// vitesse et les saisies (optionen.handschalter) ; sans eux, elle part des feuilles seules.
+export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl, blaetter, zeichnungen, onZeichnungen, nurLesen, modell, plan, optionen }) {
+  const hs = useMemo(() => handschalterPlan(modell || null, plan || { blaetter: blaetter || [] }, (optionen || {}).handschalter), [modell, plan, blaetter, optionen]);
   const seiten = (anlagen || []).map((a) => a.seite);
   // La page offerte d'abord : l'annexe la plus dessinée (un Lageplan est fait
   // de traits ou d'une image, une annexe de texte n'en a presque pas).
@@ -76,7 +80,7 @@ export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl,
         </div>
       </section>
       {datei && seite && aktuell && <LageplanZeichnung bild={aktuell.bild} breite={aktuell.breite} hoehe={aktuell.hoehe} fehler={aktuell.fehler}
-        blatt={blatt} zeichnung={zeichnung} onZeichnung={setzen} nurLesen={nurLesen} />}
+        blatt={blatt} zeichnung={zeichnung} onZeichnung={setzen} nurLesen={nurLesen} handschalter={hs} blattNr={Math.min(blattNr, blaetter.length - 1)} />}
     </div>
   );
 }

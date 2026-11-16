@@ -10,11 +10,11 @@
 //    · le Sicherheitszuschlag reste à 25 s ;
 //    · le nombre de Warngeber se calcule : un tous les 30 m, ou tous les 27 m.
 // ============================================================
-import { EINSCHALTUNG_WORT, STANDARD, blaetter, gleisRechnung, spalte31, warngeberAnzahl } from "./regeln.js";
+import { EINSCHALTUNG_WORT, STANDARD, blaetter, gleisRechnung, spalte31, warngeberAnzahl, warngeberNachAnnaeherung } from "./regeln.js";
 import { regelwerk } from "./regelwerk.js";
 import { festeAbsperrung } from "./festeAbsperrung.js";
 import { pruefen } from "./pruefungen.js";
-import { gleisStatus } from "./schema.js";
+import { gleisStatus, schemaGleise } from "./schema.js";
 import * as W from "./blattWortlaut.js";
 import { STANDARD_PROFIL, kettenAusschaltung, profilVon, systemPlanung } from "./systeme.js";
 import { weitereVon } from "./weitereProjektierungen.js";
@@ -131,15 +131,18 @@ export function planen(modell, optionen = {}) {
     else {
       for (const h of r.hinweise) hinweise.push({ code: h });
       const abstand = rw.werte.abstandWarngeberM;
-      const wg = ort.laengeM != null ? warngeberAnzahl(ort.laengeM, abstand) : null;
+      const zaehlung = rw.werte.warngeberZaehlung;
+      const wg = ort.laengeM != null ? warngeberAnzahl(ort.laengeM, abstand, zaehlung) : null;
       const mitSystem = r.blaetter.some((b) => b.blattArt === "warnsystem");
       if (!mitSystem) { /* des postes seuls : pas de Warngeber à compter */ } else if (!wg || wg.fehler) hinweise.push({ code: "warngeber_laenge_fehlt" });
       // Dès que le calcul sort de l'usage de la maison (1 + 1), le dire :
       // quatre feuilles signées gardent 1 + 1 pour 200 m de chantier mobile.
       else if (wg.jeRichtung > STANDARD.warngeberJeRichtung) hinweise.push({ code: "warngeber_berechnet", laengeM: ort.laengeM, abstandM: abstand, gesamt: wg.gesamt });
+      // La feuille montre toujours l'autre chiffre (règle de pose ↔ règle de la maison).
+      if (mitSystem && wg && !wg.fehler && zaehlung === "aufstellregel" && wg.nachHausregel !== wg.gesamt) hinweise.push({ code: "warngeber_hausregel_anders", aufstellregel: wg.gesamt, hausregel: wg.nachHausregel });
       const agl = modell.gleise.find((g) => g.art === "agl");
       const bornes = vonNach(erstes.gleis) || vonNach(erstes.strecke);
-      const gleisbild = modell.gleise.map((g, i) => ({ gleis: schluessel(g), name: g.name || schluessel(g), art: g.art, status: gleisStatus(tabelle31[i]) }));
+      const gleisbild = modell.gleise.map((g, i) => ({ gleis: schluessel(g), name: g.name || schluessel(g), art: g.art, status: gleisStatus(tabelle31[i]), einschaltung: rechnungen[i].einschaltung || null, verfahren: rechnungen[i].verfahren || null }));
       liste = r.blaetter.map((b) => ({
         ...b,
         gleisbild,
@@ -151,7 +154,9 @@ export function planen(modell, optionen = {}) {
         vonNach: bornes,
         bemerkung: ort.bemerkung, roteZeile: ort.rot, wanderndeBaustelle: ort.wandernd,
         // Un plan de postes n'a ni centrale ni Warngeber : ces cases restent vides.
+        // Règle du propriétaire (défaut) : ⌈Annäherungsstrecke ÷ Abstand⌉, sur la plus longue des deux.
         warngeber: b.blattArt !== "warnsystem" ? null
+          : zaehlung === "annaeherung" ? warngeberNachAnnaeherung(Math.max(b.links.annaeherungsstreckeM, b.rechts.annaeherungsstreckeM), abstand, ort.laengeM)
           : wg && !wg.fehler ? wg : { jeRichtung: STANDARD.warngeberJeRichtung, gesamt: 2, abstandM: abstand, abdeckungM: 2 * abstand },
         zentrale: b.blattArt === "warnsystem" ? STANDARD.zentrale : null,
         einschaltung: EINSCHALTUNG_WORT[b.einschaltArt] || null,
@@ -176,7 +181,8 @@ export function planen(modell, optionen = {}) {
         });
         for (const h of s.hinweise) {
           // Le réglage allumé a déjà ajouté les 150 m : la question ne se pose plus.
-          if (h.code === "handschalter_agl_150m_pruefen" && rw.werte.handschalterVerlaengerung) continue;
+          // La règle des 150 m se décide désormais dans regeln.js (verlaengerung150) : la question ne se pose plus.
+          if (h.code === "handschalter_agl_150m_pruefen") continue;
           // Sans marque choisie, une seule ligne pour tout le plan, pas une par feuille.
           if (h.code === "system_ohne_grenzen_geprueft") { ohneGrenzen = true; continue; }
           hinweise.push({ ...h, gleis: h.gleis || b.schutzgleise.join(" / ") });
@@ -209,5 +215,19 @@ export function planen(modell, optionen = {}) {
     hinweise.push(gleis ? h : rest);
   }
   ergebnis.weitere = weitere;
+  // Le schéma ne trace que cinq voies : la feuille dit quand elle en laisse.
+  for (const b of liste) {
+    const { weggelassen } = schemaGleise(b);
+    if (weggelassen) hinweise.push({ code: "schema_gleisbild_gekuerzt", gleis: b.schutzgleise.join(" / "), gezeichnet: (b.gleisbild || []).length - weggelassen, weggelassen });
+  }
+  // Une clé par Hinweis (elle sert à l'acquitter) : le côté entre dans la clé quand il
+  // distingue deux alertes de la même feuille, et un doublon exact ne sort qu'une fois.
+  const gesehen = new Set();
+  ergebnis.hinweise = hinweise.map((h) => (h.seite && !h.feld ? { ...h, feld: h.seite } : h)).filter((h) => {
+    const k = [h.code, h.gleis || h.abschnitt || h.name || h.maschine || (h.km != null ? String(h.km) : ""), typeof h.feld === "string" ? h.feld : ""].join("|");
+    if (gesehen.has(k)) return false;
+    gesehen.add(k);
+    return true;
+  });
   return ergebnis;
 }

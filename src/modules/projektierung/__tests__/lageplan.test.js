@@ -767,3 +767,29 @@ describe("⑬ chaque code a sa phrase à l'écran", () => {
     expect([...champs, ...dictionnaire].filter((t) => /^[A-ZÄÖÜ]/.test(t))).toEqual([]);
   });
 });
+
+// ⑭ les objets libres (palette et pose automatique) : poser, déplacer, retirer, régénérer.
+import { FREI_ARTEN, autoObjekteErsetzen, freieObjekte, freiesObjektEntfernen, freiesObjektSetzen, freiesObjektVerschieben } from "../lageplan.js";
+
+describe("⑭ les objets libres du dessin", () => {
+  const leer = { referenzen: [], versatz: {}, seite: 1 };
+  it("poser, déplacer (le km reste), retirer ; rien n'est muté", () => {
+    const a = freiesObjektSetzen(leer, { id: "m1", art: "handschalter", x: 10, y: 20, km: 12.3 });
+    expect(leer.objekte).toBeUndefined();
+    expect(freieObjekte(a)).toEqual([{ id: "m1", art: "handschalter", x: 10, y: 20, km: 12.3, auto: false, anker: null }]);
+    const b = freiesObjektVerschieben(a, "m1", { x: 50, y: 60 });
+    expect(freieObjekte(b)[0]).toMatchObject({ x: 50, y: 60, km: 12.3, verschoben: true });
+    expect(freieObjekte(freiesObjektEntfernen(b, "m1"))).toEqual([]);
+    expect(freiesObjektSetzen(leer, { id: "x", art: "inconnu", x: 1, y: 1 })).toEqual({ fehler: C.FREI_UNGUELTIG });
+    expect(freiesObjektVerschieben(a, "nix", { x: 1, y: 1 })).toEqual({ fehler: C.FREI_UNBEKANNT });
+    expect(freiesObjektEntfernen(a, "nix")).toEqual({ fehler: C.FREI_UNBEKANNT });
+    expect(FREI_ARTEN).toContain("posten_hfe");
+  });
+  it("la régénération remplace l'automatique et garde le manuel", () => {
+    const a = freiesObjektSetzen(leer, { id: "m1", art: "zentrale", x: 1, y: 2 });
+    const b = autoObjekteErsetzen(a, [{ id: "hs_0_A", art: "handschalter", x: 5, y: 5 }, { id: "alt", art: "warngeber", x: 9, y: 9 }]);
+    const c = autoObjekteErsetzen(b, [{ id: "hs_0_A", art: "handschalter", x: 7, y: 7 }]);
+    expect(freieObjekte(c).map((o) => [o.id, o.auto, o.x])).toEqual([["m1", false, 1], ["hs_0_A", true, 7]]);
+    expect(autoObjekteErsetzen(a, [{ id: "", art: "handschalter", x: 1, y: 1 }])).toEqual({ fehler: C.FREI_UNGUELTIG });
+  });
+});

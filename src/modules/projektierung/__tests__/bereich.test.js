@@ -44,7 +44,7 @@ describe("① la page, sans dossier", () => {
     const text = html(Bereich, { data: { weeks: [] }, akteur: "Planer" });
     expect(marke(text, "projektierung-datei")).toBe(true);
     expect(text).toContain("Sicherungsplan lesen (PDF)");
-    expect(marke(text, "projektierung-modus-lf")).toBe(true);
+    expect(text).toContain("projektierung.bereich-werkzeuge");
     for (const anker of ["projektierung-tabelle", "projektierung-dossier", "projektierung-regeln", "projektierung-system", "projektierung-weitere", "projektierung-lageplan-rahmen"]) expect(marke(text, anker), anker).toBe(false);
   });
 

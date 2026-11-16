@@ -1,0 +1,166 @@
+// ============================================================
+//  PROJEKTIERUNG · LIRE UNE BETRA OU UNE La (extraction PRUDENTE)
+//
+//  Une Betra n'est pas un formulaire à cases comme le Sicherungsplan : c'est
+//  un texte numéroté, dont la mise en page varie d'une région à l'autre. On
+//  ne lit donc que les lignes dont la forme ne laisse aucun doute :
+//    · « Betra Nr. … » ;
+//    · « gültig vom TT.MM.JJJJ[, HH:MM Uhr] bis TT.MM.JJJJ[, HH:MM Uhr] » ;
+//    · « Gleis … gesperrt von … bis … » (ou « am … von … bis … Uhr ») ;
+//    · « Lf / La … km … bis km … v = … km/h » ;
+//    · « Gleis … befahren … NN km/h » (voie voisine ouverte).
+//  Tout le reste — et tout ce qui se lit de DEUX façons — reste vide et se
+//  saisit à la main ; les lignes qui parlent du sujet sans être reconnues
+//  sont rendues telles quelles, pour que le planificateur les voie.
+//
+//  Le texte seul est jugé ici (fonction pure, au banc). pdf.js arrive en
+//  paramètre, comme dans siplaLesen.js.
+// ============================================================
+import { zeilenBilden } from "./siplaLesen.js";
+import { betraLeer, isoDatum, uhrzeit } from "./betra.js";
+
+const DATUM = "(\\d{1,2}\\.\\d{1,2}\\.\\d{4})";
+const ZEIT = "(?:[,\\s]*(?:um\\s*)?(\\d{1,2}[:.]\\d\\d)\\s*Uhr)?";
+const KM = "(\\d{1,3}[,.]\\d{1,3})";
+
+const RE_NUMMER = /\bBetra(?:\s*-?\s*Nr\.?|\s+Nummer)\s*:?\s*([A-Za-z0-9][A-Za-z0-9/.-]*)/gi;
+const RE_NUMMER_ZEILE = /\bBetra(?:\s*-?\s*Nr\.?|\s+Nummer)/i;
+const RE_GELTUNG = new RegExp(`(?:g[üu]ltig|Geltungsdauer|Geltungszeitraum)\\D{0,25}${DATUM}${ZEIT}\\s*(?:bis|–|-)\\s*(?:zum\\s*)?${DATUM}${ZEIT}`, "i");
+const RE_SPERRUNG = new RegExp(`\\bGleis\\s+(.+?)\\s*:?\\s+(?:ist\\s+|wird\\s+)?(durchgehend\\s+|täglich\\s+|jeweils\\s+)?gesperrt\\s+(durchgehend\\s+|täglich\\s+|jeweils\\s+)?(?:vom|von|ab)\\s+${DATUM}${ZEIT}\\s*(?:bis|–|-)\\s*(?:zum\\s*)?${DATUM}${ZEIT}`, "i");
+const RE_SPERRUNG_TAG = new RegExp(`\\bGleis\\s+(.+?)\\s*:?\\s+(?:ist\\s+|wird\\s+)?gesperrt\\s+am\\s+${DATUM}[,\\s]*von\\s+(\\d{1,2}[:.]\\d\\d)\\s*(?:Uhr\\s*)?bis\\s+(\\d{1,2}[:.]\\d\\d)\\s*Uhr`, "i");
+const RE_LA = new RegExp(`(?:^|[^A-Za-zÄÖÜäöüß])(?:Lf|La)\\b.*?\\bkm\\s*${KM}\\s*(?:bis|–|-)\\s*(?:km\\s*)?${KM}.*?\\bv\\s*(?:max)?\\s*=\\s*(\\d{1,3})\\s*km/h`, "i");
+const RE_GLEIS = /\bGleis\s+([A-Za-z0-9][A-Za-z0-9/-]*)/i;
+const RE_KMH = /(\d{1,3})\s*km\/h/gi;
+/** Une ligne qui parle du sujet : si elle n'est pas reconnue, on la montre. */
+const RE_THEMA = /gesperrt|Sperrung|Sperrpause|km\/h|Langsamfahr|\bLf\b|\bLa\b|g[üu]ltig|Geltung/i;
+
+const RE_ANGABE = /\bGleis\b|\d{1,2}\.\d{1,2}\.\d{4}|km\/h|\bkm\s*\d/i;
+
+const zahl = (s) => Number(String(s).replace(",", "."));
+
+/** Texte, liste de lignes, ou rendu de siplaSeiten() → des lignes de texte. */
+export function betraZeilen(eingabe) {
+  if (typeof eingabe === "string") return eingabe.split(/\r?\n/).map((z) => z.replace(/\s+/g, " ").trim()).filter(Boolean);
+  if (Array.isArray(eingabe)) return eingabe.flatMap((z) => betraZeilen(typeof z === "string" ? z : z && typeof z.text === "string" ? z.text : z && Array.isArray(z.zeilen) ? z.zeilen : ""));
+  if (eingabe && Array.isArray(eingabe.seiten)) return betraZeilen(eingabe.seiten);
+  return [];
+}
+
+/** Le jour d'après (pour une Sperrung de nuit donnée sur un seul jour). */
+const tagDanach = (iso) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+
+/**
+ * Ce qu'un texte de Betra / La dit sûrement.
+ * @param {string|Array} eingabe
+ * @returns {{art:"betra"|"la"|null, betra:object, offen:string[], unklar:string[], hinweise:Array<{code:string}>, erkannt:number}}
+ *   `betra` a la forme de betraLeer() ; `offen` = les champs restés vides ;
+ *   `unklar` = les lignes qui parlent du sujet sans avoir été reconnues.
+ */
+export function betraAusText(eingabe) {
+  const zeilen = betraZeilen(eingabe);
+  const betra = betraLeer();
+  const hinweise = [];
+  const unklar = [];
+  let erkannt = 0;
+  const ganz = zeilen.join("\n");
+  const art = /Zusammenstellung der vorübergehenden Langsamfahrstellen/i.test(ganz) ? "la" : /Betriebs- und Bauanweisung|\bBetra\b/i.test(ganz) ? "betra" : null;
+  if (!zeilen.length) hinweise.push({ code: "betra_text_leer" });
+  else if (!art) hinweise.push({ code: "betra_dokument_unbekannt" });
+
+  // Le numéro : celui que tout le document répète. Deux numéros différents : aucun.
+  const nummern = [...new Set([...ganz.matchAll(RE_NUMMER)].map((m) => m[1].replace(/[.-]+$/, "")).filter((n) => /\d/.test(n)))];
+  if (nummern.length === 1) { betra.nummer = nummern[0]; erkannt += 1; } else if (nummern.length > 1) hinweise.push({ code: "betra_nummer_mehrdeutig", werte: nummern });
+
+  const geltungen = [];
+  for (const z of zeilen) {
+    let m = RE_SPERRUNG.exec(z);
+    if (m) {
+      const vonDatum = isoDatum(m[4]); const bisDatum = isoDatum(m[6]);
+      const wort = String(m[2] || m[3] || "").trim().toLowerCase();
+      if (vonDatum && bisDatum && vonDatum <= bisDatum) {
+        betra.sperrungen.push({
+          gleis: m[1].trim(), planGleis: null, art: wort === "durchgehend" ? "durchgehend" : wort ? "taeglich" : null,
+          vonDatum, vonZeit: uhrzeit(m[5]), bisDatum, bisZeit: uhrzeit(m[7]), wochentage: [],
+        });
+        erkannt += 1;
+      } else unklar.push(z);
+      continue;
+    }
+    m = RE_SPERRUNG_TAG.exec(z);
+    if (m) {
+      const tag = isoDatum(m[2]); const a = uhrzeit(m[3]); const e = uhrzeit(m[4]);
+      if (tag && a && e) {
+        betra.sperrungen.push({ gleis: m[1].trim(), planGleis: null, art: "durchgehend", vonDatum: tag, vonZeit: a, bisDatum: e > a ? tag : tagDanach(tag), bisZeit: e, wochentage: [] });
+        erkannt += 1;
+      } else unklar.push(z);
+      continue;
+    }
+    m = RE_LA.exec(z);
+    if (m) {
+      const g = RE_GLEIS.exec(z);
+      const vKmh = Number(m[3]);
+      if (vKmh > 0) { betra.langsamfahrstellen.push({ gleis: g ? g[1] : null, planGleis: null, kmVon: zahl(m[1]), kmBis: zahl(m[2]), vKmh }); erkannt += 1; } else unklar.push(z);
+      continue;
+    }
+    m = RE_GELTUNG.exec(z);
+    if (m) {
+      const von = isoDatum(m[1]); const bis = isoDatum(m[3]);
+      if (von && bis && von <= bis) geltungen.push({ gueltigVon: von, gueltigVonZeit: uhrzeit(m[2]), gueltigBis: bis, gueltigBisZeit: uhrzeit(m[4]) });
+      else unklar.push(z);
+      continue;
+    }
+    // Voie voisine ouverte : une voie, UNE vitesse, et un mot qui dit qu'on y roule.
+    const g = RE_GLEIS.exec(z);
+    const kmh = [...z.matchAll(RE_KMH)].map((x) => Number(x[1]));
+    if (g && kmh.length === 1 && kmh[0] > 0 && /befahren|Nachbargleis|in Betrieb/i.test(z) && !/gesperrt/i.test(z)) {
+      betra.gleise.push({ gleis: g[1], planGleis: null, vKmh: kmh[0] });
+      erkannt += 1;
+      continue;
+    }
+    // Un titre (« 3 Sperrungen ») ne porte ni voie, ni date, ni vitesse : il ne se montre pas.
+    if (RE_THEMA.test(z) && RE_ANGABE.test(z) && !RE_NUMMER_ZEILE.test(z)) unklar.push(z);
+  }
+  const verschieden = [...new Set(geltungen.map((g) => JSON.stringify(g)))];
+  if (verschieden.length === 1) { Object.assign(betra, geltungen[0]); erkannt += 1; } else if (verschieden.length > 1) hinweise.push({ code: "betra_geltung_mehrdeutig" });
+
+  const offen = [];
+  if (!betra.nummer) offen.push("nummer");
+  if (!betra.gueltigVon) offen.push("geltung");
+  if (!betra.sperrungen.length) offen.push("sperrungen");
+  if (!betra.langsamfahrstellen.length) offen.push("langsamfahrstellen");
+  if (betra.sperrungen.some((s) => !s.art)) hinweise.push({ code: "betra_sperrart_offen" });
+  if (unklar.length) hinweise.push({ code: "betra_zeilen_nicht_erkannt", anzahl: unklar.length });
+  if (zeilen.length && !erkannt) hinweise.push({ code: "betra_nichts_erkannt" });
+  return { art, betra, offen, unklar, hinweise, erkannt };
+}
+
+/**
+ * Lit le texte d'un PDF de Betra / La et en tire ce qui est sûr.
+ * @param {object} pdfjs   le module pdf.js déjà chargé (lib/pdfjsLaden.js)
+ * @param {Uint8Array|ArrayBuffer} bytes
+ * @returns {Promise<ReturnType<typeof betraAusText> & {seiten:number}>}
+ */
+export async function betraPdfLesen(pdfjs, bytes) {
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), useWorkerFetch: false, isEvalSupported: false, disableFontFace: true, verbosity: 0 }).promise;
+  const zeilen = [];
+  for (let nr = 1; nr <= doc.numPages; nr += 1) {
+    const page = await doc.getPage(nr);
+    const tc = await page.getTextContent();
+    const teile = [];
+    for (const it of tc.items || []) {
+      const s = String(it.str || "");
+      if (!s.trim()) continue;
+      const [a, b, , d, e, f] = it.transform;
+      // Texte incliné (plans joints) : hors des lignes.
+      if (Math.abs(b) > 0.01 * Math.abs(a || 1)) continue;
+      const hoehe = Math.abs(d) || it.height || 9;
+      teile.push({ x0: e, x1: e + (it.width || 0), ym: f + hoehe * 0.33, text: s.replace(/\s+/g, " ").trim() });
+    }
+    // « a  |  b » (deux colonnes) se lit comme une seule ligne de texte.
+    for (const z of zeilenBilden(teile)) zeilen.push(z.text.replace(/\s+\|\s+/g, " "));
+  }
+  const r = betraAusText(zeilen);
+  // Un PDF sans texte (scan) : rien à lire, tout se saisit à la main.
+  if (!zeilen.length) return { ...r, hinweise: [{ code: "betra_pdf_ohne_text" }], seiten: doc.numPages };
+  return { ...r, seiten: doc.numPages };
+}

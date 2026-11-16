@@ -21,7 +21,7 @@ export const SYSTEM_TEXT = Object.freeze({
   profil_widerspruch_quellen: "Zu einer Grenze dieses Systems widersprechen sich zwei Quellen, bitte anhand der Betriebsanleitung klären.",
   atws_planung_handeinschaltung: "Bei Handeinschaltung kann die BzS auf die ATWS-Planung verzichten.",
   handschalter_agl_150m_pruefen: "Handschalter im nicht gesperrten Gleis: Der Vordruck verlangt eine verlängerte Annäherungsstrecke, bitte prüfen.",
-  mannueberwachung_zuschlag_pruefen: "Mobil getragene Geräte mit Mannüberwachung: Der Hersteller verlangt einen höheren Sicherheitszuschlag, bitte prüfen.",
+  mannueberwachung_zuschlag_pruefen: "Handschalter mit Mannüberwachung: bei automatischer Mannüberwachung kein zusätzlicher Mindestsicherheitszuschlag, bei manueller Mannüberwachung 20 s mehr (RRil 132.0118 A08), bitte prüfen.",
   warnbereich_ueber_systemgrenze: "Der Warnbereich ist länger, als das System abdeckt.",
   warnbereich_ueber_ueblicher_laenge: "Der Warnbereich ist länger als der übliche Warnbereich dieses Systems, bitte in Warnbereiche teilen.",
   systemgrenze_nicht_belegt: "Für diese Grenze des Systems gibt es keine öffentliche Quelle, bitte den Wert aus der Betriebsanleitung eintragen.",

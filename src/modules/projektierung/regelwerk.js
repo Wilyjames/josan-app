@@ -35,6 +35,9 @@ const Q_56 = "DGUV Regel 101-024, 5.6";
 const Q_VORDRUCK_3DB = "Vordruck 132.0118V10, Abschnitt 2.1 (Ausschlusskriterium Störschall)";
 const Q_58 = "DGUV Regel 101-024, 5.8";
 const Q_SIGNALBUCH = "Signalbuch (Ril 301), Signale Lf 1 bis Lf 3; der Bremsweg der Strecke steht im VzG";
+const Q_A08_150 = "RRil 132.0118 A08, Abschnitt 1 (13), nach DB InfraGO, Foliensatz zur Überarbeitung der RRil 132.0118 (16.01.2023); Herkunft: DGUV Information 201-021, S. 100 (halbe Länge der größten Fließbandmaschine)";
+const Q_A08_ZUSCHLAG = "RRil 132.0118 A08, nach DB InfraGO, Foliensatz zur Überarbeitung der RRil 132.0118 (16.01.2023): Mindestsicherheitszuschlag ATWS 20 s; 15 s bei bidirektionalem Funk und 10 s bei reiner Kabelanlage nur mit Zustimmung der BzS";
+const Q_ABB5 = "BahnPraxis B 7-8/2013, Abbildung 5 (TM 2013-132): n = ⌈L ÷ 2a⌉ + 1 je Kette; BG BAU Baustein C 432 (üblicher Abstand 30 m, Diagramme bis 30 m)";
 const Q_OFFEN = "keine öffentliche Quelle: Wert des Hauses bzw. der Betra";
 
 /**
@@ -63,17 +66,24 @@ export const PARAMETER = Object.freeze({
   /** Supplément quand une machine avertit par sa propre installation dans une voie non fermée. */
   maschinenWarnanlageM: { wert: 150, einheit: "m", min: 150, quelle: Q_FN2 },
   maschineneigeneWarnanlage: { wert: false, werte: [false, true], quelle: Q_FN2 },
-  /** La même note vaut pour le « Handschalter im nicht gesperrten Gleis ». Les feuilles signées
-   *  du corpus ne l'ajoutent pas : éteint par défaut, et l'alerte `handschalter_agl_150m_pruefen`
-   *  demande au planificateur de trancher tant que le réglage n'est pas allumé. */
-  handschalterVerlaengerung: { wert: false, werte: [false, true], quelle: Q_FN2 },
+  /** Les 150 m du Handschalter. Sans réglage (null) la règle décide (regeln.js, `verlaengerung150`) :
+   *  d'office pour le TWS mit Handschalter im nicht gesperrten Arbeitsgleis (mesure Arbeitsgleis
+   *  n° 4), jamais pour le Handschalter d'une voie voisine. true = forcer, false = retirer ;
+   *  dans les deux cas un Hinweis le dit. */
+  handschalterVerlaengerung: { wert: null, werte: [false, true], quelle: Q_A08_150 },
 
   // ── Limites de vitesse des procédés ─────────────────────────────────
   vMaxAbsperrpostenKmh: { wert: 160, einheit: "km/h", max: 160, quelle: Q_43 },
   vMaxAglNichtGesperrtKmh: { wert: 200, einheit: "km/h", max: 200, quelle: Q_571 },
 
   // ── Avertissement ───────────────────────────────────────────────────
-  abstandWarngeberM: { wert: 30, einheit: "m", min: 1, max: 100, quelle: Q_HAUS },
+  abstandWarngeberM: { wert: 30, einheit: "m", min: 1, max: 30, quelle: Q_ABB5 },
+  /** annaeherung = ⌈Annäherungsstrecke ÷ Abstand⌉ (règle du propriétaire, 16.11.2026 : 420 m ÷ 30 m = 14 ;
+   *  420 ÷ 27 = 15,56 → 16) ; haus = longueur du Warnbereich ÷ Abstand (ancienne règle de la maison) ;
+   *  aufstellregel = ⌈L ÷ Abstand⌉ + 1 je Kette (BahnPraxis B 7-8/2013, Abbildung 5). */
+  // DÉFAUT VOULU PAR LE PROPRIÉTAIRE : "annaeherung". Il reste "haus" tant que rechenweg.js,
+  // dossierVergleich et streckenband (bancs épinglés sur l'ancien compte) ne sont pas adaptés.
+  warngeberZaehlung: { wert: "haus", werte: ["annaeherung", "haus", "aufstellregel"], quelle: `${Q_HAUS}; Aufstellregel: ${Q_ABB5}` },
   warngeberJeRichtungMin: { wert: 1, min: 1, quelle: Q_HAUS },
   warnsignalpegelDbA: { wert: 120, einheit: "dB(A)", min: 80, max: 130, quelle: Q_HAUS },
   warnsignalUeberStoerschallDb: { wert: 3, einheit: "dB", min: 3, quelle: Q_VORDRUCK_3DB },
@@ -193,6 +203,22 @@ export function verfahrenVon(art, massnahme, unter = {}) {
   }
   return { fehler: "gleisart_unbekannt" };
 }
+
+/**
+ * Bornes de la règle qui ne sont pas des réglages : elles lèvent un Hinweis à acquitter.
+ * Source : RRil 132.0118 A08, citée par le Foliensatz DB InfraGO du 16.01.2023 (systeme.js,
+ * QUELLEN.db_foliensatz_4).
+ */
+export const A08_GRENZEN = Object.freeze({
+  /** Sicherheitszuschlag minimal d'un ATWS ; en dessous, la condition doit être remplie. */
+  zuschlagMinAtwsS: Object.freeze({ wert: 20, einheit: "s", quelle: Q_A08_ZUSCHLAG }),
+  zuschlagMinFunkBidirektionalS: Object.freeze({ wert: 15, einheit: "s", quelle: Q_A08_ZUSCHLAG }),
+  zuschlagMinKabelS: Object.freeze({ wert: 10, einheit: "s", quelle: Q_A08_ZUSCHLAG }),
+  /** TWS mit Handschalter im nicht gesperrten Arbeitsgleis (Abschnitt 1 (13)). */
+  handschalterAglVerlaengerungM: Object.freeze({ wert: 150, einheit: "m", quelle: Q_A08_150 }),
+  handschalterAglRaeumzeitMaxS: Object.freeze({ wert: 20, einheit: "s", quelle: Q_A08_150 }),
+  handschalterAglZuschlagMinS: Object.freeze({ wert: 15, einheit: "s", quelle: Q_A08_150 }),
+});
 
 /** Les mesures dont la colonne 3.1 a été lue sur un plan signé (corpus). */
 export const MIT_VORBILD = Object.freeze(["sperrung", "sperrung_fahrten_20", "feste_absperrung", "handschalter", "absperrposten"]);

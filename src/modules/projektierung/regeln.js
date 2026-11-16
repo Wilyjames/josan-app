@@ -21,7 +21,7 @@
 // ============================================================
 import { EINSCHALTUNG_HFE, EINSCHALTUNG_TD, WARNSIGNAL_WA2, ZENTRALE_BEI_DEN_VERSICHERTEN } from "./blattWortlaut.js";
 import { ausLaTabelle, ausTabelle, TABELLE_KMH } from "./annaeherungTabellen.js";
-import { MIT_VORBILD, PARAMETER, VERFAHREN, regelwerk, verfahrenVon } from "./regelwerk.js";
+import { A08_GRENZEN, MIT_VORBILD, PARAMETER, VERFAHREN, regelwerk, verfahrenVon } from "./regelwerk.js";
 
 /** Les valeurs par défaut, telles que le reste du module les lit. */
 export const STANDARD = Object.freeze({
@@ -141,6 +141,27 @@ export function entscheidung(art, massnahme, unter = {}) {
 }
 
 /**
+ * Les 150 m de la RRil 132.0118 A08, Abschnitt 1 (13). La règle se décide sur la NATURE de la
+ * voie, pas sur le nom du procédé (une voie voisine en mesure 5 avec Überwachungsposten porte la
+ * même clé `handschalter_ueberwachung` que l'Arbeitsgleis n° 4) :
+ *   - d'office : TWS mit Handschalter im nicht gesperrten Arbeitsgleis (Arbeitsgleis, mesure 4) ;
+ *   - d'office : installation d'avertissement propre à une Großbaumaschine (réglage `maschineneigeneWarnanlage`) ;
+ *   - jamais d'office pour le Handschalter d'une voie voisine.
+ * `handschalterVerlaengerung` (true/false) force ou retire, et un Hinweis le dit.
+ * @returns {{meter:number, grund:string|null, hinweise:string[]}}
+ */
+export function verlaengerung150(gleis, einschaltung, w) {
+  const regel = gleis.art === "agl" && gleis.massnahme === 4 && einschaltung === "handschalter";
+  const hinweise = [];
+  let hand = regel;
+  if (einschaltung === "handschalter" && w.handschalterVerlaengerung === true && !regel) { hand = true; hinweise.push("handschalter_150m_erzwungen"); }
+  if (w.handschalterVerlaengerung === false && regel) { hand = false; hinweise.push("handschalter_150m_abgewaehlt"); }
+  if (regel && hand) hinweise.push("handschalter_agl_aussenposten_verlaengerte_as", "handschalter_agl_sicherungsposten_berechnete_as");
+  const maschine = Boolean(w.maschineneigeneWarnanlage);
+  return { meter: hand || maschine ? w.maschinenWarnanlageM : 0, grund: maschine ? "maschineneigene_warnanlage" : hand ? (regel ? "handschalter_agl" : "handschalter_erzwungen") : null, regel, hinweise };
+}
+
+/**
  * Tout ce qui se calcule pour UNE voie : procédé, Räumzeit, Frist,
  * Annäherungsstrecke, et les alertes que les bornes officielles lèvent.
  * @returns {object | {fehler:string}}
@@ -175,18 +196,26 @@ export function gleisRechnung(gleis, optionen = {}) {
     if (!einschaltung) hinweise.push("einschaltung_waehlen");
   }
 
+  // RRil 132.0118 A08 : sous 20 s sur une feuille de système d'avertissement, la condition
+  // (15 s en radio bidirectionnelle, 10 s en câble seul, accord de la BzS) est à acquitter.
+  if (v.blatt === "warnsystem" && einschaltung !== "posten" && zuschlag < A08_GRENZEN.zuschlagMinAtwsS.wert) hinweise.push("sicherheitszuschlag_unter_atws_minimum");
+  // Note 2 du tableau 3.1 et A08 Abschnitt 1 (13) : les 150 m.
+  const plus = verlaengerung150(gleis, einschaltung, w);
+  hinweise.push(...plus.hinweise);
+  if (plus.regel && zuschlag < A08_GRENZEN.handschalterAglZuschlagMinS.wert) hinweise.push("handschalter_agl_zuschlag_unter_15");
   const as = annaeherungsstrecke(gleis.vArbeitKmh, frist, {
     asVerfahren: w.asVerfahren, stufeKmh: w.stufeKmh, laVerfahren: w.laVerfahren, vOrtKmh: vOrt,
-    // Note 2 du tableau 3.1 : installation propre à une machine, ou Handschalter
-    // dans une voie non fermée (ce second cas : réglage, éteint par défaut).
-    zuschlagM: w.maschineneigeneWarnanlage || (w.handschalterVerlaengerung && einschaltung === "handschalter") ? w.maschinenWarnanlageM : 0,
+    zuschlagM: plus.meter,
   });
   if (as.fehler) return { fehler: as.fehler };
   if (as.ausserhalbTabelle) hinweise.push("as_ausserhalb_tabelle");
   // La vitesse réduite ne vaut pour le calcul que si elle règne sur TOUTE
   // l'approche ; sinon c'est le tableau des Langsamfahrstellen (réglage).
   if (v.warnung && vOrt != null && vOrt > gleis.vArbeitKmh && w.laVerfahren !== "arbeitsstelle") hinweise.push("la_annaeherung_pruefen");
-  return { ...e, einschaltung, raeumzeitS: raeumzeit, zuschlagS: zuschlag, fristS: frist, as, hinweise };
+  // Le choix « posten » (mesure 2 de l'Arbeitsgleis) : des Sicherungsposten avertissent,
+  // la feuille est un plan de postes, sans centrale ni Warngeber.
+  const blatt = v.einschaltung === "wahl" && einschaltung === "posten" ? "postenplan" : e.blatt;
+  return { ...e, blatt, einschaltung, raeumzeitS: raeumzeit, zuschlagS: zuschlag, fristS: frist, as, verlaengerungM: plus.meter, verlaengerungGrund: plus.grund, hinweise };
 }
 
 /**
@@ -218,18 +247,42 @@ export function spalte31(gleis, optionen = {}) {
 }
 
 /**
- * Nombre de Warngeber pour une longueur à avertir : un tous les `abstandM`
- * mètres (30 m, ou 27 m sur une machine), sans dépasser la longueur, et
- * jamais moins d'un par direction. Règle donnée par le propriétaire le
- * 16.11.2026 ; elle redonne les feuilles signées (60 m à 30 m → 1 + 1 ;
- * 400 m à 27 m → 7 + 7).
+ * Nombre de Warngeber pour une longueur à avertir. Deux comptages :
+ *   "haus" (défaut de CETTE fonction, règle donnée par le propriétaire le 16.11.2026) : un tous
+ *     les `abstandM` mètres (30 m, ou 27 m sur une machine), jamais moins d'un par direction ;
+ *     elle redonne les feuilles signées (60 m à 30 m → 1 + 1 ; 400 m à 27 m → 7 + 7) ;
+ *   "aufstellregel" (BahnPraxis B 7-8/2013, Abbildung 5) : ⌈L ÷ Abstand⌉ + 1 par chaîne.
+ * Dans les deux cas le total est arrondi à la paire supérieure (autant par direction) : la
+ * couverture peut donc DÉPASSER la longueur (90 m à 30 m → 3 → 2 + 2 = 4, soit 120 m).
+ * `nachHausregel` et `nachAufstellregel` portent toujours les deux chiffres bruts.
  */
-export function warngeberAnzahl(laengeM, abstandM = STANDARD.abstandWarngeberM) {
+export function warngeberAnzahl(laengeM, abstandM = STANDARD.abstandWarngeberM, zaehlung = "haus") {
   if (typeof abstandM !== "number" || !(abstandM > 0)) return { fehler: "abstand_fehlt" };
   if (typeof laengeM !== "number" || !Number.isFinite(laengeM) || laengeM < 0) return { fehler: "laenge_fehlt" };
-  const gesamt = Math.max(2, Math.floor(laengeM / abstandM + 1e-9));
-  const jeRichtung = Math.ceil(gesamt / 2);
-  return { gesamt: jeRichtung * 2, jeRichtung, abstandM, abdeckungM: jeRichtung * 2 * abstandM };
+  const haus = Math.max(2, Math.floor(laengeM / abstandM + 1e-9));
+  if (zaehlung !== "aufstellregel") {
+    const jeRichtung = Math.ceil(haus / 2);
+    return { gesamt: jeRichtung * 2, jeRichtung, abstandM, abdeckungM: jeRichtung * 2 * abstandM };
+  }
+  const regel = Math.max(2, Math.ceil(laengeM / abstandM - 1e-9) + 1);
+  const jeRichtung = Math.ceil(regel / 2);
+  return { gesamt: jeRichtung * 2, jeRichtung, abstandM, abdeckungM: jeRichtung * 2 * abstandM, zaehlung: "aufstellregel", nachAufstellregel: regel, nachHausregel: Math.ceil(haus / 2) * 2 };
+}
+
+/**
+ * Règle du propriétaire (Vorgabe des Hauses, 16.11.2026) : nombre de Warngeber (« Box ») =
+ * Annäherungsstrecke ÷ Abstand, arrondi à l'entier supérieur (420 m à 30 m → 14 ; à 27 m → 16).
+ * Rend aussi les deux autres comptages quand la longueur du Warnbereich est connue.
+ */
+export function warngeberNachAnnaeherung(annaeherungsstreckeM, abstandM = STANDARD.abstandWarngeberM, laengeM = null) {
+  if (typeof abstandM !== "number" || !(abstandM > 0)) return { fehler: "abstand_fehlt" };
+  if (!istZahl(annaeherungsstreckeM) || annaeherungsstreckeM < 0) return { fehler: "annaeherungsstrecke_fehlt" };
+  const gesamt = Math.max(1, Math.ceil(annaeherungsstreckeM / abstandM - 1e-9));
+  const andere = istZahl(laengeM) && laengeM >= 0 ? warngeberAnzahl(laengeM, abstandM, "aufstellregel") : null;
+  return {
+    gesamt, jeRichtung: Math.ceil(gesamt / 2), abstandM, abdeckungM: gesamt * abstandM, zaehlung: "annaeherung", annaeherungsstreckeM,
+    nachHausregel: andere && !andere.fehler ? andere.nachHausregel : null, nachAufstellregel: andere && !andere.fehler ? andere.nachAufstellregel : null,
+  };
 }
 
 /** von/bis du SiPla (parfois dans le sens décroissant) → [klein, gross]. */
@@ -287,8 +340,14 @@ export function blaetter(gleise, optionen = {}) {
     const kette = ketten.find((k) => {
       const letzte = k[k.length - 1];
       const u = ueberlappung([letzte.klein, letzte.gross], [w.klein, w.gross]);
+      // Bout à bout = la suite de la MÊME voie : elle commence et finit plus loin, et ne recouvre
+      // la précédente que d'une petite part de la plus courte des deux. Deux voies voisines qui
+      // couvrent les mêmes km (chantier court ou ponctuel) sont parallèles : chacune sa feuille,
+      // sinon un côté perdrait la distance de la voie la plus rapide.
+      const kurz = Math.min(letzte.gross - letzte.klein, w.gross - w.klein);
+      const nacheinander = w.klein > letzte.klein && w.gross > letzte.gross && kurz > 0 && Math.max(u, 0) <= kurz / 2;
       return letzte.art === w.art && letzte.verfahren === w.verfahren && letzte.einschaltung === w.einschaltung
-        && u <= UEBERLAPPUNG_KETTE_KM && w.klein >= letzte.gross - UEBERLAPPUNG_KETTE_KM
+        && nacheinander && u <= UEBERLAPPUNG_KETTE_KM && w.klein >= letzte.gross - UEBERLAPPUNG_KETTE_KM
         && w.klein - letzte.gross <= UEBERLAPPUNG_KETTE_KM;
     });
     if (kette) kette.push(w); else ketten.push([w]);

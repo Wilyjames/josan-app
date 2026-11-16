@@ -24,10 +24,10 @@ describe("① l'écran se peint", () => {
     const b = emptyBlock();
     b.addr = "Musterstadt Gleismessung";
     b.days[0] = { ...b.days[0], uhrzeit: "08:00-16:00", z: { sipla: "SiPla XX9-26-00001" } };
-    const html = renderToStaticMarkup(createElement(SCHIRM.default, { data: { weeks: [{ tag: "09.03-15.03.26", monday: new Date("2026-03-09T00:00:00"), blocks: [b] }] }, oeffneZiel: () => {} }));
+    const html = renderToStaticMarkup(createElement(SCHIRM.default, { data: { weeks: [{ tag: "09.03-15.03.26", monday: new Date("2026-03-09T00:00:00"), blocks: [b] }] }, heute: "2026-03-02", oeffneZiel: () => {} }));
     expect(html).toContain("XX9-26-00001");
     expect(html).toContain("Musterstadt Gleismessung");
-    expect(html).toContain("2026-03-09");
+    expect(html).toContain("09.03.");   // la date de la Schicht, à l'allemande
     expect(html).toContain('data-anker="projektierung-datei"');
     expect(html).not.toContain('data-anker="projektierung-tabelle"');
   });

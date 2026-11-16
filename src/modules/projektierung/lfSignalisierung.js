@@ -68,6 +68,24 @@
 //  Geschwindigkeitswechsel (Lf 2, Lf 5, Lf 7, Zs 3) » et le dessinait ainsi.
 //  Le signal de référence de cet aimant n'a donc PAS de valeur par défaut.
 //
+//  Compléments du 16.11.2026 (2e passe), et ce qui reste paramètre :
+//    · « Lf 3 à la longueur de train » : NON. [SB] 301.0501, 2 (6) pose la
+//      Endscheibe à la fin de la section ; c'est le conducteur qui attend que
+//      son dernier véhicule l'ait quittée. `lfEndeVersatzM` reste un réglage
+//      (0 par défaut) et lève une alerte dès qu'il déplace le Lf 3.
+//    · distance Lf 1 → Lf 2 : le Bremsweg der Strecke, saisi. Les valeurs
+//      1 000 m et 700 m sont les plafonds de [EBO] ; 400 m se rencontre sur
+//      des Nebenbahnen. `LF_BREMSWEG_UEBLICH` ne sert qu'à proposer ces
+//      valeurs à la saisie : aucune n'est posée d'office, aucune table
+//      « vitesse de ligne → distance » n'est appliquée (aucun texte public lu
+//      n'en fixe pour les Lf-Signale).
+//    · vitesse de ligne (`vStreckeKmh`, facultative) : quand elle n'est pas
+//      supérieure à la vitesse de la zone, ce n'est pas une Langsamfahrstelle
+//      pour ce sens → alerte `lf_strecke_nicht_schneller`, rien n'est retiré.
+//    · Lf 4 / Lf 5 (et Lf 6 / Lf 7) : signaux ORTSFEST des ständige
+//      Langsamfahrstellen ([SB] 301.0501) ; une Langsamfahrstelle
+//      vorübergehend d'une Betra n'en pose pas. Hors périmètre, non calculés.
+//
 //  La kilométrie est supposée continue : un Kilometersprung ou une
 //  Fehllänge entre un signal et sa zone ne se voit pas ici.
 //
@@ -96,6 +114,13 @@ export const LF_PARAMETER = Object.freeze({
   /** Signal de référence du GM 500 Hz : aucune valeur par défaut (contradiction entre deux éditions). */
   pzbGm500Bezug: { wert: null, werte: ["lf1", "lf2"], quelle: Q_483_BEZUG },
 });
+
+/**
+ * Bremswege der Strecke proposés à la saisie (m). Proposition seulement : la
+ * valeur de la ligne vient des örtliche Zusätze. 1 000 et 700 : [EBO] § 35
+ * Abs. 4 ; 400 : rencontré sur des Nebenbahnen, sans texte public lu ici.
+ */
+export const LF_BREMSWEG_UEBLICH = Object.freeze([1000, 700, 400]);
 
 /** Les Kennziffern qui existent pour Lf 1 et Lf 1/2 ([SB] 301.0501, 2 (7) et 3 (4)). */
 export const LF_KENNZIFFERN = Object.freeze([0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
@@ -136,7 +161,7 @@ export const LF_HINWEIS_ART = Object.freeze({
   lf1_vor_ende_anderer_stelle: "zu_quittieren", lf_richtungspfeil_lf1: "zu_quittieren", lf_verzweigung_in_langsamfahrstelle: "zu_quittieren",
   lf12_nur_dv301_bahnhofsgleis: "zu_quittieren", lf_seite_pruefen: "zu_quittieren", lf_pzb_weicht_von_483_ab: "zu_quittieren",
   lf_pzb_500_bezug_offen: "zu_quittieren", lf_pzb_keine_regelanordnung: "zu_quittieren", lf_magnet_bezug_ohne_signal: "zu_quittieren",
-  lf_km_negativ: "zu_quittieren", lf_endscheibe_versetzt: "zu_quittieren",
+  lf_km_negativ: "zu_quittieren", lf_endscheibe_versetzt: "zu_quittieren", lf_strecke_nicht_schneller: "zu_quittieren",
   lf_signale_links_gegenrichtung: "info", lf3_entfaellt_anschluss: "info", lf1_unmittelbar_vor_lf2: "info",
   lf_hauptsignal_zwischen_lf1_lf2: "info", lf_anzeigegefuehrt_befehl: "info", lf_zweites_lf1_bekanntgeben: "info",
 });
@@ -252,6 +277,7 @@ function seiteVon(stelle, richtung) {
  * @param {Array<object>} stellen  une zone :
  *   gleis, kmVon, kmBis,
  *   vKmh            nombre, ou { steigend, fallend } quand la vitesse diffère par sens
+ *   vStreckeKmh     vitesse de la ligne à cet endroit, si elle est connue (contrôle seulement)
  *   richtungen      ["steigend"], ["fallend"] ; absent = les deux
  *   art             "lf12" = Langsamfahrbeginnscheibe au lieu de Lf 1 + Lf 2
  *   bremswegM       Bremsweg de CETTE ligne, s'il diffère du réglage commun
@@ -374,6 +400,8 @@ export function lfPlanen(stellen, optionen = {}) {
       const endeKm = rund3(L.ende);
       Object.assign(L, { lf1Km, lf2Km: e.lf12 ? null : lf2Km, lf12Km: e.lf12 ? lf2Km : null, lf3Km });
       if (L.seite === "links") melden("lf_signale_links_gegenrichtung", ort);
+      // La ligne n'est pas plus rapide que la zone : pas de Langsamfahrstelle dans ce sens.
+      if (istZahl(st.vStreckeKmh) && st.vStreckeKmh <= L.v) melden("lf_strecke_nicht_schneller", ort);
       if (lf1Km != null && lf1Km < 0) melden("lf_km_negativ", { ...ort, km: lf1Km });
 
       // La flèche de direction.

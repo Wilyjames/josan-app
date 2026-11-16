@@ -17,20 +17,21 @@ const FARBEN = {
 };
 
 /**
+ * Trace les pages d'une Lf-Signalisierung DANS un document pdf-lib existant
+ * (le dossier PDF complet les ajoute à la suite des siennes).
+ *
  * @param {object} pdfLib   le module pdf-lib déjà chargé
+ * @param {object} doc      un PDFDocument ouvert : les pages s'y ajoutent à la fin
  * @param {object} plan     ce que rend lfPlanen()
  * @param {object} optionen { status, kopf, bemerkung, absteigend, planer, pruefer }
- * @returns {Promise<{bytes: Uint8Array, seiten: number, ueberlaeufe: Array<{seite:number, feld:string, text:string}>}>}
+ * @returns {Promise<{seiten: number, ueberlaeufe: Array<{seite:number, feld:string, text:string}>}>}
  */
-export async function blattLfPdf(pdfLib, plan, optionen = {}) {
-  const { PDFDocument, StandardFonts, rgb } = pdfLib;
-  const doc = await PDFDocument.create();
+export async function lfSeiten(pdfLib, doc, plan, optionen = {}) {
+  const { StandardFonts, rgb } = pdfLib;
   const normal = await doc.embedFont(StandardFonts.Helvetica);
   const fett = await doc.embedFont(StandardFonts.HelveticaBold);
   const messen = (t, size, f) => (f ? fett : normal).widthOfTextAtSize(druckbar(t), size);
   const farbe = (name) => rgb(...(FARBEN[name] || FARBEN.schwarz));
-  const betra = optionen.kopf && optionen.kopf.betraNr;
-  doc.setTitle([LF_TITEL, betra].filter(Boolean).join(" "));
 
   const { seiten, ueberlaeufe } = blattLfPlan(plan, messen, optionen);
   for (const seite of seiten) {
@@ -63,5 +64,21 @@ export async function blattLfPdf(pdfLib, plan, optionen = {}) {
       }
     }
   }
-  return { bytes: await doc.save(), seiten: seiten.length, ueberlaeufe };
+  return { seiten: seiten.length, ueberlaeufe };
+}
+
+/**
+ * La feuille seule : un document neuf, ses pages, ses octets.
+ *
+ * @param {object} pdfLib   le module pdf-lib déjà chargé
+ * @param {object} plan     ce que rend lfPlanen()
+ * @param {object} optionen { status, kopf, bemerkung, absteigend, planer, pruefer }
+ * @returns {Promise<{bytes: Uint8Array, seiten: number, ueberlaeufe: Array<{seite:number, feld:string, text:string}>}>}
+ */
+export async function blattLfPdf(pdfLib, plan, optionen = {}) {
+  const doc = await pdfLib.PDFDocument.create();
+  const betra = optionen.kopf && optionen.kopf.betraNr;
+  doc.setTitle([LF_TITEL, betra].filter(Boolean).join(" "));
+  const { seiten, ueberlaeufe } = await lfSeiten(pdfLib, doc, plan, optionen);
+  return { bytes: await doc.save(), seiten, ueberlaeufe };
 }

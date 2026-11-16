@@ -35,9 +35,12 @@ import { tt } from "../../../i18n.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import {
   HINWEIS_ART, KORREKTUR_FELDER, ZUSTAND, alsExportiertMarkieren, blattOptionen, hinweiseVon, korrigieren,
-  offenVorPruefung, planVon, pruefungAbschliessen, quittieren, zurPruefungGeben,
+  neueVersion, offenVorPruefung, planVon, planende, pruefungAbschliessen, quittieren, quittungZuruecknehmen, versionLesen, versionenVon,
+  zurPruefungGeben, zurueckInEntwurf,
 } from "../dossier.js";
-import { hinweisBezug, hinweisText } from "../hinweisText.js";
+import { hinweisBezug, hinweisText as hinweisTextAllgemein } from "../hinweisText.js";
+import { ANGABE_WORT, DOSSIER_TEXT, PARAMETER_WORT } from "../hinweisTextDossier.js";
+import VersionVergleich from "./VersionVergleich.jsx";
 import { erkannteWerte } from "../logic.js";
 import { kmText } from "../schema.js";
 import { blattPdf } from "../blatt.js";
@@ -55,13 +58,16 @@ export const FELD_WORT = [
   ["kmVon", "von km"], ["kmBis", "bis km"], ["massnahme", "Sicherungsmaßnahme (Nummer)"], ["raeumzeitS", "Räumzeit [s]"],
 ];
 const istKmFeld = (feld) => feld === "kmVon" || feld === "kmBis";
+/** La phrase d'une alerte : celles de la reprise d'une lecture vivent dans hinweisTextDossier.js. */
+const hinweisText = (code) => DOSSIER_TEXT[code] || hinweisTextAllgemein(code);
 
 /** Les refus de `dossier.js`, nommés une fois ; les quatre derniers sont ceux de cet écran. */
 const REFUS = Object.freeze({
   AKTEUR: "akteur_fehlt", FELD: "feld_unbekannt", GLEIS: "gleis_unbekannt", WERT: "wert_ungueltig", REGEL: "wert_ausserhalb_regel",
   HINWEIS: "hinweis_unbekannt", SPERREND: "sperrend_nicht_quittierbar", OFFEN: "noch_offen", ZUSTAND: "falscher_zustand",
   SELBST: "planer_darf_nicht_pruefen", GRUND: "grund_fehlt", ERGEBNIS: "ergebnis_unbekannt", UNGEPRUEFT: "nicht_geprueft",
-  KEIN_PLAN: "kein_sicherungsplan", BEMERKUNG: "bemerkung_fehlt", BLATT: "blatt_nicht_erzeugt", UEBERLAUF: "blatt_ueberlauf", SONST: "abgelehnt",
+  KEIN_PLAN: "kein_sicherungsplan", ZU_GROSS: "wert_zu_gross", NICHT_QUITTIERT: "nicht_quittiert", VERSION: "version_unbekannt", VORGAENGER: "vorgaenger_fehlt",
+  ANDERER: "anderer_sicherungsplan", GLEICHER: "gleicher_sicherungsplan", KENNUNG: "gleiche_id", GRUND_VERSION: "grund_neue_version_fehlt", BEMERKUNG: "bemerkung_fehlt", BLATT: "blatt_nicht_erzeugt", UEBERLAUF: "blatt_ueberlauf", SONST: "abgelehnt",
 });
 /** La phrase de chaque refus : ce que l'écran dit à la place du code. */
 export const FEHLER_SATZ = {
@@ -79,6 +85,14 @@ export const FEHLER_SATZ = {
   [REFUS.ERGEBNIS]: "Das Ergebnis der Planprüfung wurde nicht erkannt.",
   [REFUS.UNGEPRUEFT]: "Das Blatt wird erst ausgegeben, wenn das Dossier geprüft ist.",
   [REFUS.KEIN_PLAN]: "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10.",
+  [REFUS.ZU_GROSS]: "Diese Angabe ist zu umfangreich und wurde nicht übernommen.",
+  [REFUS.NICHT_QUITTIERT]: "Dieser Hinweis ist nicht quittiert.",
+  [REFUS.VERSION]: "Diese Version des Dossiers gibt es nicht.",
+  [REFUS.VORGAENGER]: "Das bisherige Dossier fehlt, es wurde nichts übernommen.",
+  [REFUS.ANDERER]: "Die Datei gehört zu einem anderen Sicherungsplan, es wurde nichts übernommen.",
+  [REFUS.GLEICHER]: "Die Datei gehört zum selben Sicherungsplan, dafür gibt es die neue Lesung des Plans.",
+  [REFUS.KENNUNG]: "Das neue Dossier braucht eine eigene Kennung.",
+  [REFUS.GRUND_VERSION]: "Für eine neue Version ist ein Grund erforderlich.",
   [REFUS.BEMERKUNG]: "Dieser Hinweis betrifft einen amtlichen Grenzwert, zum Quittieren ist eine Bemerkung erforderlich.",
   [REFUS.BLATT]: "Das Blatt konnte nicht erzeugt werden.",
   [REFUS.UEBERLAUF]: "Ein Text passt nicht in sein Feld auf dem Blatt, bitte das Blatt prüfen.",
@@ -89,6 +103,8 @@ export const FEHLER_SATZ = {
 const AKTION = Object.freeze({
   ANGELEGT: "angelegt", KORRIGIERT: "korrigiert", ENTFERNT: "korrektur_entfernt", OPTION: "option_gesetzt", QUITTIERT: "quittiert",
   ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", ZURUECK: "zurueckgegeben", GEOEFFNET: "wieder_geoeffnet", EXPORTIERT: "exportiert", SONST: "unbekannt",
+  QUITTUNG_WEG: "quittung_zurueckgenommen", GEHOLT: "zurueckgeholt", NEUE_VERSION: "neue_version", ZEICHNUNG: "zeichnung_geaendert",
+  UEBERNOMMEN: "uebernommen", VORLAGE: "aus_vorlage",
 });
 export const SPUR_WORT = {
   [AKTION.ANGELEGT]: "Dossier angelegt",
@@ -101,6 +117,12 @@ export const SPUR_WORT = {
   [AKTION.ZURUECK]: "An den Planer zurückgegeben",
   [AKTION.GEOEFFNET]: "Dossier wieder geöffnet",
   [AKTION.EXPORTIERT]: "Blatt ausgegeben",
+  [AKTION.QUITTUNG_WEG]: "Quittung zurückgenommen",
+  [AKTION.GEHOLT]: "Vom Planer aus der Planprüfung zurückgeholt",
+  [AKTION.NEUE_VERSION]: "Neue Version angelegt",
+  [AKTION.ZEICHNUNG]: "Zeichnung im Lageplan geändert",
+  [AKTION.UEBERNOMMEN]: "Aus der bisherigen Lesung des Plans übernommen",
+  [AKTION.VORLAGE]: "Einstellungen aus einer Vorlage übernommen",
   [AKTION.SONST]: "Schritt ohne Beschreibung",
 };
 
@@ -144,7 +166,7 @@ export function gleisName(schluessel) {
  *  Ce n'est qu'un affichage : c'est `pruefungAbschliessen` qui tranche. */
 export function pruefRolle(dossier, akteur) {
   if (!akteur || !akteur.id) return ROLLE.OHNE_KONTO;
-  return dossier.planer && String(dossier.planer.id) === String(akteur.id) ? ROLLE.PLANER : ROLLE.ZWEITE_PERSON;
+  return planende(dossier).some((p) => String(p.id) === String(akteur.id)) ? ROLLE.PLANER : ROLLE.ZWEITE_PERSON;
 }
 
 /**
@@ -190,7 +212,7 @@ export function hinweisQuittieren(dossier, { schluessel, bemerkung, akteur, zeit
 /** Le dernier renvoi du Planprüfer, tant que le dossier n'est pas reparti. */
 export function letzteRueckgabe(dossier) {
   if (dossier.zustand !== ZUSTAND.ENTWURF) return null;
-  const wende = [AKTION.ZUR_PRUEFUNG, AKTION.ZURUECK, AKTION.GEPRUEFT, AKTION.GEOEFFNET];
+  const wende = [AKTION.ZUR_PRUEFUNG, AKTION.ZURUECK, AKTION.GEPRUEFT, AKTION.GEOEFFNET, AKTION.GEHOLT, AKTION.NEUE_VERSION];
   const letzter = [...(dossier.spur || [])].reverse().find((s) => wende.includes(s.aktion));
   return letzter && letzter.aktion === AKTION.ZURUECK ? letzter : null;
 }
@@ -204,6 +226,10 @@ export function spurZeilen(dossier) {
       aktion, wort: SPUR_WORT[aktion] || SPUR_WORT[AKTION.SONST], name: (s.von && s.von.name) || "", zeit: s.zeit, version: s.version,
       gleis: s.gleis || null, feld: s.feld || null, feldWort, wert: s.wert ?? null,
       hinweisCode: s.schluessel ? String(s.schluessel).split("|")[0] : null, grund: s.grund || null, aus: s.aus || null,
+      // Un réglage se nomme par son libellé ; une reprise dit combien est passé et combien non.
+      optionWort: s.aktion === AKTION.OPTION && s.feld ? PARAMETER_WORT[s.feld] || ANGABE_WORT[s.feld] || null : null,
+      quittung: s.quittung || null, uebernommen: typeof s.uebernommen === "number" ? s.uebernommen : null, offen: typeof s.offen === "number" ? s.offen : null,
+      vorlageNummer: s.vorlageNummer || null,
     };
   });
 }
@@ -235,6 +261,9 @@ export function ablaufAnsicht(dossier, akteur, haus) {
     offen: hinweise.filter((h) => offenSchluessel.has(h.schluessel)),
     gleise: gleisAnsicht(dossier),
     rueckgabe: letzteRueckgabe(dossier),
+    planende: planende(dossier),
+    versionen: versionenVon(dossier),
+    uebernahme: dossier.uebernahme || null,
     spur: spurZeilen(dossier),
   };
 }
@@ -242,6 +271,8 @@ export function ablaufAnsicht(dossier, akteur, haus) {
 // ── L'écran ──────────────────────────────────────────────────────────────
 
 const jetzt = () => new Date().toISOString();
+/** Le champ d'un élément non repris : libellé d'une saisie de voie, d'un paramètre ou d'un réglage. */
+const uebernahmeFeldWort = (feld) => (FELD_WORT.find(([f]) => f === feld) || [])[1] || PARAMETER_WORT[feld] || ANGABE_WORT[feld] || feld;
 /** La cible d'une alerte, la voie dite en clair plutôt que par sa clé. */
 function bezugText(h) {
   const g = h.gleis ? gleisName(h.gleis) : null;
@@ -269,6 +300,7 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma }) {
   const [korrekturOffen, setKorrekturOffen] = useState(false);
   const [meldung, setMeldung] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [vergleich, setVergleich] = useState(null);
   const sicht = useMemo(() => ablaufAnsicht(dossier, akteur, haus), [dossier, akteur, haus]);
   const { zustand, rolle, plan, optionen } = sicht;
 
@@ -303,6 +335,17 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma }) {
     if (anwenden(hinweisQuittieren(dossier, { schluessel, bemerkung: bemerkungen[schluessel], akteur, zeit: jetzt() }, optionen))) {
       setBemerkungen((alt) => { const neu = { ...alt }; delete neu[schluessel]; return neu; });
     }
+  }
+  function quittungZurueck(schluessel) {
+    anwenden(quittungZuruecknehmen(dossier, { schluessel, akteur, zeit: jetzt() }));
+  }
+  /** Retour en entwurf avec motif : le Planer reprend son dossier (la deuxième personne passe par « Zurück an den Planer »). */
+  function zurueckholen() {
+    if (anwenden(zurueckInEntwurf(dossier, { akteur, zeit: jetzt(), grund }))) setGrund("");
+  }
+  function versionAnlegen() {
+    if (!grund.trim()) { melden(fehlerSatz(REFUS.GRUND_VERSION)); return; }
+    if (anwenden(neueVersion(dossier, { akteur, zeit: jetzt(), grund }))) setGrund("");
   }
   function pruefen(ergebnis) {
     if (anwenden(pruefungAbschliessen(dossier, { akteur, zeit: jetzt(), ergebnis, grund }, optionen))) setGrund("");
@@ -369,10 +412,41 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma }) {
               onClick={() => pruefen("geprueft")}>{tt("Planprüfung bestätigen")}</button>{" "}
             <button className="btn-ghost" data-anker="projektierung-dossier-zurueck" disabled={!darfPruefen || !grund.trim()}
               title={darfPruefen ? tt(fehlerSatz(REFUS.GRUND)) : tt(pruefSperre)} onClick={() => pruefen("zurueck")}>{tt("Zurück an den Planer")}</button>
+            {rolle === ROLLE.PLANER && <div data-anker="projektierung-dossier-zurueckholen-rahmen">
+              <label>{tt("Grund für das Zurückholen in den Entwurf")}
+                <textarea className="inp ta" data-anker="projektierung-dossier-zurueckholen-grund" value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
+              <button className="btn-ghost" data-anker="projektierung-dossier-zurueckholen" disabled={!grund.trim()} onClick={zurueckholen}>{tt("In den Entwurf zurückholen")}</button></div>}
           </div>}
 
           {kontrolliert && <div className="hint" data-anker="projektierung-dossier-festgeschrieben">
             {tt("Die Berechnung ist festgeschrieben: ausgegeben wird, was geprüft wurde.")}</div>}
+          {kontrolliert && rolle !== ROLLE.OHNE_KONTO && <div className="no-print" data-anker="projektierung-dossier-neue-version-rahmen">
+            <div className="hint">{tt("Eine neue Version öffnet das Dossier im Entwurf. Die geprüfte Version bleibt unverändert lesbar, die Planprüfung ist für die neue Version zu wiederholen.")}</div>
+            <label>{tt("Grund der neuen Version")}
+              <textarea className="inp ta" data-anker="projektierung-dossier-neue-version-grund" value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
+            <button className="btn-ghost" data-anker="projektierung-dossier-neue-version" disabled={!grund.trim()} title={tt(fehlerSatz(REFUS.GRUND_VERSION))} onClick={versionAnlegen}>{tt("Neue Version anlegen")}</button></div>}
+          {sicht.versionen.length > 0 && <div data-anker="projektierung-dossier-versionen">
+            <div className="b">{tt("Geprüfte Versionen")} ({sicht.versionen.length})</div>
+            {sicht.versionen.map((v) => (
+              <div key={v.version} className="hint" data-anker={`projektierung-dossier-version-${v.version}`}>
+                <span className="kf-chip gruen">{tt(ZUSTAND_WORT[v.zustand] || "Geprüft")}</span>{" "}{tt("Version")} <span className="tnum">{v.version}</span>
+                {v.planer && <>{" · "}{tt("Planer")}: <b>{v.planer.name}</b></>}
+                {v.pruefer && <>{" · "}{tt("Planprüfer")}: <b>{v.pruefer.name}</b> <span className="tnum">{berlinZeit(v.pruefer.zeit)}</span></>}
+                {v.abgeloest && <div className="fns">{tt("abgelöst")}{" "}<span className="tnum">{berlinZeit(v.abgeloest.zeit)}</span>{v.abgeloest.von && <>{" · "}{v.abgeloest.von.name}</>}{v.abgeloest.grund && <>{" · "}{v.abgeloest.grund}</>}</div>}
+                <button className="linkbtn no-print" data-anker={`projektierung-dossier-version-vergleichen-${v.version}`}
+                  onClick={() => setVergleich(vergleich === v.version ? null : v.version)}>{vergleich === v.version ? tt("Vergleich schließen") : tt("Mit dem aktuellen Stand vergleichen")}</button>
+              </div>))}
+            {vergleich != null && !versionLesen(dossier, vergleich).fehler && <VersionVergleich alt={versionLesen(dossier, vergleich).dossier} neu={dossier} haus={haus} />}
+          </div>}
+          {sicht.uebernahme && <div className="hint" data-anker="projektierung-dossier-uebernahme">
+            <b>{sicht.uebernahme.art === "vorlage" ? tt("Aus einer Vorlage angelegt") : tt("Neue Lesung des Sicherungsplans")}</b>
+            {sicht.uebernahme.aus && <>{" · "}{sicht.uebernahme.aus.nummer}{" · "}{tt("Version")} <span className="tnum">{sicht.uebernahme.aus.version}</span></>}
+            <div>{tt("Übernommen")}: <span className="tnum">{(sicht.uebernahme.uebernommen || []).length}</span>{" · "}{tt("Nicht übernommen")}: <span className="tnum">{(sicht.uebernahme.offen || []).length}</span></div>
+            {(sicht.uebernahme.offen || []).map((o, i) => { const g = o.gleis ? gleisName(o.gleis) : null; return (
+              <div key={i} className="fns" data-anker="projektierung-dossier-nicht-uebernommen">{tt(hinweisText(o.code))}
+                {g && <>{" · "}{tt(g.wort)} {g.nr}</>}{o.feld && <>{" · "}{tt(uebernahmeFeldWort(o.feld))}</>}{o.hinweisCode && <>{" · "}{tt(hinweisText(o.hinweisCode))}</>}
+                {o.blatt != null && <>{" · "}{tt("Blatt")} <span className="tnum">{o.blatt + 1}</span></>}</div>); })}
+          </div>}
           {sicht.ohneProjektierung && <div className="hint" data-anker="projektierung-dossier-ohne-projektierung">{tt("Für diesen Plan ist keine Projektierung nötig.")}</div>}
           {!kontrolliert && plan.blaetter.length > 0 && <div className="no-print">
             <button className="btn-ghost sm" data-anker="projektierung-dossier-blatt-entwurf" disabled={laeuft} onClick={() => blattOeffnen(false)}>{tt("Blatt als PDF (Entwurf)")}</button></div>}
@@ -421,7 +495,9 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma }) {
                   <span className={ART_CHIP[h.art]}>{tt(ART_WORT[h.art])}</span>{" "}{tt(hinweisText(h.code))}
                   {bezugText(h) && <div className="fns">{bezugText(h)}</div>}
                   {h.quittiert && <div><span className="kf-chip gruen">{tt("quittiert")}</span>{" "}<b>{h.quittiert.von && h.quittiert.von.name}</b>
-                    {" · "}<span className="tnum">{berlinZeit(h.quittiert.zeit)}</span>{h.quittiert.bemerkung && <>{" · "}{h.quittiert.bemerkung}</>}</div>}
+                    {" · "}<span className="tnum">{berlinZeit(h.quittiert.zeit)}</span>{h.quittiert.bemerkung && <>{" · "}{h.quittiert.bemerkung}</>}
+                    {imEntwurf && <>{" "}<button className="linkbtn no-print" data-anker={`projektierung-dossier-quittung-zurueck-${g.art}-${i}`}
+                      onClick={() => quittungZurueck(h.schluessel)}>{tt("Quittung zurücknehmen")}</button></>}</div>}
                   {imEntwurf && h.art === HINWEIS_ART.ZU_QUITTIEREN && !h.quittiert && <div className="no-print">
                     {h.pflicht && <><span className="kf-chip orange">{tt("Bemerkung erforderlich")}</span>{" "}</>}
                     <input className="inp" aria-label={tt("Bemerkung")} placeholder={tt("Bemerkung")} data-anker={`projektierung-dossier-bemerkung-${g.art}-${i}`}
@@ -442,7 +518,9 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma }) {
               <tr key={i}><td className="tnum">{berlinZeit(s.zeit)}</td><td className="b">{s.name || "—"}</td>
                 <td>{tt(s.wort)}
                   {g && <div className="fns">{tt(g.wort)} {g.nr}{s.feldWort && <>{" · "}{tt(s.feldWort)}</>}{s.wert != null && <>{": "}<span className="tnum">{wertText(s.feld, s.wert)}</span></>}</div>}
-                  {!g && s.feld && <div className="fns">{s.feld}{s.wert != null && <>{": "}{String(s.wert)}</>}</div>}
+                  {!g && s.feld && <div className="fns">{s.optionWort ? tt(s.optionWort) : s.feld}{s.wert != null && typeof s.wert !== "object" && <>{": "}{String(s.wert)}</>}</div>}
+                  {s.quittung && <div className="fns">{tt("quittiert")}{s.quittung.von && <>{" · "}{s.quittung.von.name}</>}{s.quittung.zeit && <>{" · "}<span className="tnum">{berlinZeit(s.quittung.zeit)}</span></>}{s.quittung.bemerkung && <>{" · "}{s.quittung.bemerkung}</>}</div>}
+                  {s.uebernommen != null && <div className="fns">{s.vorlageNummer && <>{s.vorlageNummer}{" · "}</>}{tt("Übernommen")}: <span className="tnum">{s.uebernommen}</span>{" · "}{tt("Nicht übernommen")}: <span className="tnum">{s.offen || 0}</span></div>}
                   {s.hinweisCode && <div className="fns">{tt(hinweisText(s.hinweisCode))}</div>}
                   {s.grund && <div className="fns">{s.grund}</div>}
                   {s.aus && <div className="fns">{tt(ZUSTAND_WORT[s.aus])}</div>}

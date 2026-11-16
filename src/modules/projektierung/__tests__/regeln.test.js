@@ -139,3 +139,39 @@ describe("③ les feuilles : un Beginn der Annäherungsstrecke par côté", () =
     expect(kmZahl("Weiche 702")).toBeNull();
   });
 });
+
+describe("décisions du 16.11.2026 · comptage des Warngeber et les 150 m", () => {
+  it("règle de pose : ⌈L ÷ Abstand⌉ + 1 par chaîne, arrondi à la paire ; la règle de la maison reste le défaut de la fonction", async () => {
+    const { warngeberAnzahl, verlaengerung150 } = await import("../regeln.js");
+    const { regelwerk, PARAMETER, A08_GRENZEN } = await import("../regelwerk.js");
+    expect(warngeberAnzahl(60, 30)).toEqual({ gesamt: 2, jeRichtung: 1, abstandM: 30, abdeckungM: 60 });
+    expect(warngeberAnzahl(60, 30, "aufstellregel")).toMatchObject({ gesamt: 4, jeRichtung: 2, nachAufstellregel: 3, nachHausregel: 2 });
+    expect(warngeberAnzahl(0, 30, "aufstellregel")).toMatchObject({ gesamt: 2, nachAufstellregel: 2 });
+    expect(warngeberAnzahl(90, 30)).toMatchObject({ gesamt: 4, abdeckungM: 120 });
+    expect(PARAMETER.abstandWarngeberM).toMatchObject({ wert: 30, max: 30 });
+    expect(regelwerk({ abstandWarngeberM: 31 }).verstoesse).toEqual([{ code: "parameter_ausserhalb_regel", parameter: "abstandWarngeberM", wert: 31 }]);
+    expect(A08_GRENZEN.zuschlagMinAtwsS.wert).toBe(20);
+    const w = regelwerk().werte;
+    expect(w.handschalterVerlaengerung).toBeNull();
+    expect(verlaengerung150({ art: "agl", massnahme: 4 }, "handschalter", w)).toMatchObject({ meter: 150, grund: "handschalter_agl" });
+    expect(verlaengerung150({ art: "ngl", massnahme: 5 }, "handschalter", w)).toMatchObject({ meter: 0, grund: null });
+    expect(verlaengerung150({ art: "ngl", massnahme: 4 }, "technisch", { ...w, maschineneigeneWarnanlage: true })).toMatchObject({ meter: 150, grund: "maschineneigene_warnanlage" });
+  });
+});
+
+describe("règle du propriétaire (16.11.2026) · Warngeber = Annäherungsstrecke ÷ Abstand, arrondi au-dessus", () => {
+  it("420 m à 30 m → 14 ; à 27 m → 16 ; le paramètre a trois valeurs ; choisi au dossier, la feuille le porte", async () => {
+    const { warngeberNachAnnaeherung, annaeherungsstrecke } = await import("../regeln.js");
+    const { PARAMETER } = await import("../regelwerk.js");
+    const { HAUS_PROFILE, PROFILE } = await import("../systeme.js");
+    expect(annaeherungsstrecke(60, 25, { asVerfahren: "formel" }).meter).toBe(420);
+    expect(warngeberNachAnnaeherung(420, 30)).toMatchObject({ gesamt: 14, jeRichtung: 7, zaehlung: "annaeherung" });
+    expect(warngeberNachAnnaeherung(420, 27)).toMatchObject({ gesamt: 16, jeRichtung: 8 });
+    expect(warngeberNachAnnaeherung(420, 30, 60)).toMatchObject({ gesamt: 14, nachHausregel: 2, nachAufstellregel: 3 });
+    expect(warngeberNachAnnaeherung(null, 30)).toEqual({ fehler: "annaeherungsstrecke_fehlt" });
+    expect(PARAMETER.warngeberZaehlung.werte).toEqual(["annaeherung", "haus", "aufstellregel"]);
+    expect(PARAMETER.abstandWarngeberM.min).toBeLessThanOrEqual(27);
+    expect(Object.keys(PROFILE).slice(0, HAUS_PROFILE.length)).toEqual(HAUS_PROFILE);
+    expect(HAUS_PROFILE.every((id) => /Schweizer|ZÖLLNER/.test(PROFILE[id].hersteller))).toBe(true);
+  });
+});
