@@ -8,3 +8,6 @@ V5b.2 19:25:43Z rechte:verdienst_eigen_leer=an → 8d2c006eaa5a (attendu 8d2c006
 V5b.3 19:27:56Z koordination:loeschen_nur_poseur=an → dfde6516fd7c (attendu dfde6516fd7c)
   err24 +2 : 1 ligne(s) d'app
 ARRÊT : erreur
+production 0.04 h : 3 lignes d'erreur (plafond 1000)
+   2 | info | Hook ran successfully | api
+   1 | warning | request completed | #: Invalid Refresh Token: Refresh Token Not Found | api | #
