@@ -1,0 +1,3 @@
+M6, 07:35Z. 43 : OUI recht-entzogen a3ae335ce0 (CTRL CONFORME tyxv) — cerise -x sur la tête rueck a9e96ba1de → arbre attendu 013e4932d3.
+Puis OUI einstellungen m5/t43-einstellungen-idem-1116 @776d5ac40d : fusion en un bloc → arbre attendu aa21eee80f, 0 ajout.
+lauf4 + banc einstellungen ; RENDU avec tête et arbre à chaque pas. Après : jeu complet du 43 (build, CSS, LISTE-43 = 0 migration).
