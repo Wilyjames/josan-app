@@ -50,6 +50,7 @@ import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { schalterAn } from "../../data/backendFlag.js";
 import { meineMeldungen } from "../fuhrpark/meineMeldungen.js";
 import { meineFgMeldungen } from "../fahrgemeinschaft/meineMeldungen.js";
+import { meineMeldungenProfilAn } from "./meineMeldungenSchalter.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
@@ -150,11 +151,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   //  Clé `ma:meine_meldungen`, AUS. À AUS, rien n'est lu (enabled:false) et
   //  rien ne s'affiche. Toute lecture ratée de la carte vaut AUS.
   // ------------------------------------------------------------
-  const meldAnMa = (() => { try { return schalterAn("ma:meine_meldungen"); } catch { return false; } })();
+  const meldAnMa = meineMeldungenProfilAn();
   const FG_MELD_QK = ["fahrgemeinschaft", "meine-probleme", nm];
   const fgMeldQ = useQuery({ queryKey: FG_MELD_QK, queryFn: () => fgProblemRepository.liste(), enabled: meldAnMa && !!clean(nm) });
-  const meineMeld = meldAnMa ? meineMeldungen(fp, { maId: (me && me.id) || null, maName: (me && me.name) || "" }) : { pannen: [], anfragen: [] };
-  const meineFg = meldAnMa ? meineFgMeldungen(fgMeldQ.data || [], { maName: nm }) : [];
 
   // Unterweisungen : sous viewAs, le seul magasin (dossier du Mitarbeiter regardé),
   // jamais la table que la politique `schulungen_eigene_select` rend à la SESSION.
@@ -673,6 +672,15 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       </div>
     </section>);
   const tuev = meins ? maTuevChip(meins) : null;
+  //  T44.9 P64 + FZ-08 — LES DEUX RÉDUCTIONS SONT POSÉES ICI, À CÔTÉ DES CARTES
+  //  QUI LES CONSOMMENT, ET LOIN DES REQUÊTES. Ce n'est pas une question de goût :
+  //  `scripts/echtzeit-karte.mjs` lit les sources d'une requête dans une FENÊTRE DE
+  //  TEXTE qui suit son `queryFn`. Posées juste sous `fgMeldQ`, elles changeaient ce
+  //  que le relevé voyait, et la racine « fahrgemeinschaft » perdait quatre lecteurs
+  //  (app:stammdaten, state:qualis, state:verwaltung, foto:) : l'écran du MA pouvait
+  //  alors rester périmé après une écriture des Stammdaten. Mesuré, pas supposé.
+  const meineMeld = meldAnMa ? meineMeldungen(fp, { maId: (me && me.id) || null, maName: (me && me.name) || "" }) : { pannen: [], anfragen: [] };
+  const meineFg = meldAnMa ? meineFgMeldungen(fgMeldQ.data || [], { maName: nm }) : [];
   const sFz = (
     <section className="mx-card mx-pfs" id="pf-fz" data-anker="fuhrpark-qr-selfservice-ma" key="fz">
       <Kopf n="auto" t={tt("MEIN FAHRZEUG")} />
@@ -715,6 +723,16 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </div>
         </div> : (!nurLesen && <button className="mx-btn line full" data-anker="fuhrpark-anfrage-ma" onClick={fahrzeugAnfragen}>{tt("Fahrzeug anfragen")}</button>)}
         <p className="mx-hint2">{tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}</p>
+        {/*  T44.9 P64 + FZ-08 (a) — MES signalements Fahrzeug : pannes et demandes,
+             même source que la fiche. LECTURE SEULE, aucun bouton d'écriture.
+             AUS : rien du tout.  */}
+        {!fp.laedt && !fp.fehler && meldAnMa && (meineMeld.pannen.length || meineMeld.anfragen.length)
+          ? <div className="mx-prof-meld" data-anker="fuhrpark-meine-meldungen-ma">
+              <div className="lbl">{tt("Meine Meldungen")}</div>
+              {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt("Panne")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
+              {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
+            </div>
+          : null}
       </div>
     </section>);
   const sUnterk = (
@@ -738,16 +756,6 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
         </label>
         {!nurLesen && <button className="mx-btn line full" data-anker="ma-unterkunft-problem" disabled={ukSendet} title={ukSendet ? tt("Wird gesendet …") : undefined} onClick={problemMelden}>{ukSendet ? "⏳ " + tt("Wird gesendet …") : tt("Melden")}</button>}
-        {/*  T44.9 P64 + FZ-08 (a) — MES signalements Fahrzeug : pannes et demandes,
-             même source que la fiche. LECTURE SEULE, aucun bouton d'écriture.
-             AUS : rien du tout.  */}
-        {!fp.laedt && !fp.fehler && meldAnMa && (meineMeld.pannen.length || meineMeld.anfragen.length)
-          ? <div className="mx-prof-meld" data-anker="fuhrpark-meine-meldungen-ma">
-              <div className="lbl">{tt("Meine Meldungen")}</div>
-              {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt("Panne")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
-              {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
-            </div>
-          : null}
       </div>
     </section>);
   const sFg = (
