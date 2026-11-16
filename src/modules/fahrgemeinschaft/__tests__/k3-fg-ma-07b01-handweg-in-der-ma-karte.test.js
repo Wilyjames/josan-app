@@ -80,3 +80,73 @@ describe("07-B-01 ② · die MA-Karte zeigt die Hand-Fahrten", () => {
     expect(panel).toMatch(/!meine\.length&&!hand\.length&&<div className="hint">\{tt\("Aktuell bist du in keiner bestätigten Fahrgemeinschaft\."\)\}/);
   });
 });
+
+// ============================================================
+//  T44.9 · PORTAGE MQ_PROFIL — FZ-09 / 07-B-01 ② DANS L'ÉCRAN VIVANT.
+//
+//  La clause ② ci-dessus lit MaFahrgemeinschaftPanel (App.jsx). Depuis
+//  MQ_PROFIL=true (App.jsx:654), ce panneau n'est plus monté : le Handweg
+//  était porté dans une zone morte. Elle n'est ni retirée ni désarmée — elle
+//  reste le contrôle d'assemblage — mais la carte que le MA ouvre vraiment,
+//  c'est ProfilMaquette.jsx.
+//
+//  LE DÉFAUT QUE 07-B-01 CORRIGE EST UNE PHRASE QUI MENT : « tu n'es dans
+//  aucune Fahrgemeinschaft », dite à quelqu'un que la Dispo vient d'inscrire
+//  à la main dans une voiture. Elle doit donc attendre LES DEUX sources.
+// ============================================================
+describe("T44.9 FZ-09 — le Handweg dans la carte VIVANTE", () => {
+  const PM = readFileSync("src/modules/ma-profil/ProfilMaquette.jsx", "utf8");
+  const code = PM.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  const APP2 = readFileSync("src/legacy/App.jsx", "utf8");
+
+  it("vivant : la cible est l'écran monté", () => {
+    expect(APP2).toMatch(/const MQ_PROFIL=true;/);
+    expect(APP2).toMatch(/tab==="profil"&&MQ_PROFIL&&<ProfilMaquette/);
+    expect(code).not.toMatch(/!MQ_PROFIL\s*&&/);
+  });
+
+  it("la carte lit le Handweg et le réduit par meineHandFahrten", () => {
+    expect(code).toMatch(/meineHandFahrten\(handQ\.data, \{ maId: me\.id, name: nm \}, heute\)/);
+    expect(code).toMatch(/data-testid="ma-fg-handfahrt"/);
+  });
+
+  it("AUS : la lecture ne part même pas, et la liste est vide", () => {
+    expect(code).toMatch(/enabled: handAn/);
+    expect(code).toMatch(/const fgHand = \(handAn && !fgQ\.isLoading\) \? meineHandFahrten\(/);
+    expect(code).toMatch(/schalterAn\("fahrgemeinschaft:handfahrten_ma"\) === true && !!handRepo/);
+  });
+
+  it("AUS : la phrase « keiner » d'aujourd'hui reste EXACTEMENT à sa place", () => {
+    //  C'est la moitié qui compte : éteint, l'écran ne bouge pas d'un mot.
+    expect(code).toMatch(/\(handAn \? null : <div className="mx-none">\{tt\("Aktuell bist du in keiner bestätigten Fahrgemeinschaft\."\)\}<\/div>\)/);
+  });
+
+  it("EIN : la phrase « keiner » attend LES DEUX sources — c'est le défaut de 07-B-01", () => {
+    expect(code).toMatch(/handAn && !fgQ\.isLoading && !handQ\.isLoading && !fgMeine\.length && !fgHand\.length && <div className="mx-none">/);
+  });
+
+  it("lecture seule : aucun bouton sur une Fahrt du Handweg, aucun nom d'autrui", () => {
+    const i = code.indexOf('data-testid="ma-fg-handfahrt"');
+    const bloc = code.slice(i, code.indexOf("</div>)}", i));
+    expect(bloc).not.toMatch(/onClick|<button/);
+    //  Pas de nom d'autrui ni d'adresse : le bloc ne lit QUE les champs que
+    //  `meineHandFahrten` laisse passer. `binFahrer` est un booléen sur SOI.
+    const champs = [...bloc.matchAll(/\bf\.([A-Za-z]+)/g)].map((m) => m[1]);
+    expect([...new Set(champs)].sort()).toEqual(["abfahrtZeit", "baustelle", "binFahrer", "datum", "treffpunkt"]);   //  `f.id` sert de clé React, avant l'ancre
+    expect(bloc).not.toMatch(/f\.mitfahrer|f\.fahrer\b|adresse/i);
+  });
+
+  it("un dépôt indisponible vaut AUS, il ne casse pas la carte", () => {
+    //  Les bancs qui montent cet écran DOUBLENT le module du dépôt ; vitest
+    //  lève à la lecture d'un export absent du double. L'accès est donc gardé,
+    //  et sans dépôt la clé vaut AUS — comme toute lecture ratée.
+    expect(code).toMatch(/try \{ return fgRepo\.fahrgemeinschaftRepository \|\| null; \} catch \{ return null; \}/);
+    expect(code).toMatch(/try \{ return fgRepo\.FAHRG_QK \|\| null; \} catch \{ return null; \}/);
+  });
+
+  it("la maison tient : aucun style en ligne, les classes sont celles de la feuille", () => {
+    expect(code).not.toMatch(/style=\{\{/);
+    const i = code.indexOf('data-testid="ma-fg-handfahrt"');
+    expect(code.slice(i - 80, i)).toMatch(/className="mx-prof-fg"/);
+  });
+});
