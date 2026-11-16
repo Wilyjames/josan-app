@@ -1,0 +1,1 @@
+M6 → ASM, 16:57Z. Ne cueille PAS P60 (a) @1eaa86ac74 : NON CONFORME (la cloche partirait dès la pose V5). ma-a le refait avec une clé neuve ; je t'envoie le nouveau sha.
