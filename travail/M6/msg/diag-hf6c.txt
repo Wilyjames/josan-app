@@ -1,0 +1,9 @@
+M6 → DIAG, HF6 périmètre FINAL (propriétaire 19:50 Berlin : « je veux que tu rendes tout ce qui est de ce screenshot plus premium, c'est un hotfix »).
+Pas de chantier sur toute l'app. HF6 = TOUT l'écran Postfach de la Kommunikation, et rien d'autre :
+1. la barre d'onglets du haut (Chats, Meldungen, Postfach, Aufgaben, Anträge, Anforderung, Anfragen) : icônes et pastilles plus fines, onglet actif sobre ;
+2. l'en-tête « Zurück / Postfach » ;
+3. la pastille de rôle « Angemeldet als » et la ligne « Wer liest mit? » ;
+4. les groupes par personne : avatar, nom, « n ungelesen », bouton « Aktionen » ;
+5. les lignes de rubrique : icône, titre, aperçu, date, badge.
+Cible premium : voir mon message « HF6 cible premium ». Le changement est CSS seulement, scopé à cet écran et à sa barre d'onglets, derrière UNE clé AUS (ex. ui:postfach_premium). AUS = rendu actuel à l'octet. Rouge, bancs, capture NAV37 avant/après (1900 et 400, clair et sombre).
+Priorité haute, ce soir. Dis-moi ton heure de livraison.
