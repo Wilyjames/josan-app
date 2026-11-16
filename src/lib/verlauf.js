@@ -24,6 +24,7 @@
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
 import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
+import { schalterAn as _p44Schalter } from "../data/backendFlag.js";   // T44 P44 : la clé du journal, AUS
 import { queryClient } from "../data/queryClient.js"; import { verlaufGanzAus } from "./verlaufGanzAus.js";   // HOTFIX 15.11 (propriétaire) : le journal entier, éteint par read_from["verlauf:ganz"]
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js"; import { autorAnzeige } from "../modules/anschlaege/autorAnzeige.js";   // AUD-E1 (05.11.2026) : l'auteur du journal n'est jamais une adresse
 import { verlaufModus, tabelleAnhaengen, tabelleLesen, tabelleGezielt, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben, kvJournalOffen } from "./verlaufTabelle.js";
@@ -1780,3 +1781,24 @@ function verlaufOffline() {
   catch { return false; }
 }
 function verlaufOfflineFehler() { return new Error("network offline — die Verlauf-Zeile wartet auf dem Gerät (verlaufNachholen)"); }
+
+// ------------------------------------------------------------
+//  T44 · 41 P44 (ordre M3 ldwa, 16.11) — LA FICHE DU COMPTE DE BUREAU.
+//  Un compte de bureau porte désormais sa `maId` dans l'acteur du journal
+//  (App.jsx:1351), à la même source que la session MA (account.mitarbeiter_id).
+//  Ce qui est ÉCRIT dans le journal change, donc cela passe derrière une clé,
+//  livrée AUS. À AUS, l'acteur est exactement celui d'aujourd'hui : pas de
+//  champ `maId` du tout, pas une chaîne vide — le journal garde la même forme.
+//  Une lecture de carte qui échoue vaut AUS.
+//  Fiche : docs/schalter/verlauf-buero-maid.md
+// ------------------------------------------------------------
+export const P44_BUERO_MAID_SCHALTER = "verlauf:buero_maid";
+/** Rend `{ maId }` à poser dans l'acteur, ou `{}` — donc rien — sous AUS. */
+export function bueroMaIdFeld(mitarbeiterId) {
+  try {
+    if (!p44BueroMaIdAn()) return {};
+    const v = String(mitarbeiterId || "");
+    return v ? { maId: v } : {};
+  } catch { return {}; }
+}
+function p44BueroMaIdAn() { try { return _p44Schalter(P44_BUERO_MAID_SCHALTER) === true; } catch { return false; } }
