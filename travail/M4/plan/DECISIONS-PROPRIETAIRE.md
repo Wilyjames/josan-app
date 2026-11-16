@@ -1245,3 +1245,4 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - (c) Juin 2026 : M6 compte en lecture seule les Schichten du 04.06.2026 en prod. S'il y en a : rappel de paie proposé au propriétaire, PAR L'APP.
 - Chantier hors de la Hesse (férié du lieu de travail) : point du 44 (T44, M5).
 - Décembre 2026 : rien ne manque.
+- 2026-11-16T16:13Z (M6) Fériés (c) : prod, table schichten, lecture seule : 0 Schicht le 04.06.2026 ; la 1re Schicht date du 07.09.2026. Aucun rappel de paie pour juin.
