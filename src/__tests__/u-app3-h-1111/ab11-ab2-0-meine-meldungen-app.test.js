@@ -143,6 +143,19 @@ describe("T44.9 P64 + FZ-08 — la cible : ProfilMaquette", () => {
     expect(f).toMatch(/try \{ fgMeldQ\.refetch\(\); \} catch/);
   });
 
+  it("la maison tient : aucun style en ligne, la marge passe par l'échelle", () => {
+    //  La zone morte d'App.jsx écrivait `style={{marginTop:10}}`. Le Profil
+    //  n'admet aucun style en ligne ni px brut (banc design.px-brut-profil) :
+    //  copier la ligne telle quelle l'aurait fait virer au rouge.
+    const STIL = readFileSync("src/modules/ma-profil/profilStil.js", "utf8");
+    for (const ancre of ["fuhrpark-meine-meldungen-ma", "fg-meine-meldungen-ma"]) {
+      const i = code.indexOf(`data-anker="${ancre}"`);
+      expect(code.slice(i - 120, i)).toMatch(/className="mx-prof-meld"/);
+    }
+    expect(code).not.toMatch(/style=\{\{/);
+    expect(STIL).toMatch(/\.mx-prof-meld\{margin-top:var\(--sp-2\)\}/);
+  });
+
   it("aucun hook de plus n'est ajouté à cet écran partagé", () => {
     //  `useQueryClient` casserait les 7 bancs qui montent ProfilMaquette sans
     //  QueryClientProvider. Le rafraîchissement passe par la requête elle-même.
