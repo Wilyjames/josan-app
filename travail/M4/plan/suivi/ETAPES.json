@@ -1032,7 +1032,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "DIAG cherche une clé du jour en cause (sinon CSS compacte derrière clé AUS) ; capture NAV37 au propriétaire avant prod",
+   "note": "DIAG cherche une clé du jour en cause (sinon CSS compacte derrière clé AUS) ; capture NAV37 au propriétaire avant prod ; cible premium (demande propriétaire 19:48)",
    "id": "HF6",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
@@ -2106,6 +2106,23 @@
    "attendu": "",
    "type": "etape",
    "note": "retour gf:profil_v2 17:44Z sur phrase du propriétaire ; l ancienne fiche reposait sur une phrase mal comprise"
+  },
+  {
+   "id": "T45.6",
+   "phase": "Train 45",
+   "quoi": "Geschäftsführung : outils de pilotage PAR Abteilung (toutes sauf Disposition et Kommunikation), SANS retirer les menus ; capture montrée au propriétaire AVANT tout allumage",
+   "qui": "lot 45",
+   "controle": "CTRL",
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "DÉCIDÉ M6 19:49 : chantier train 45, Projektierung fait l inventaire et les jetons ; HF6 Postfach en tête",
+   "titre": "Rendu premium de toute l app (jetons CSS communs, écran par écran, clé AUS chacun, capture au propriétaire)",
+   "ctrl": ""
   },
   {
    "id": "PJ1",

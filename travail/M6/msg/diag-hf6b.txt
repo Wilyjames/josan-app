@@ -1,0 +1,8 @@
+M6 → DIAG, complément HF6. Propriétaire, 19:48 Berlin : « tout doit être rendu plus premium ».
+Pour HF6, la cible n'est donc pas seulement « plus petit ». Le Postfach doit avoir un rendu premium et sobre :
+- avatars 36 px en teinte douce, pas en couleurs vives pleines ;
+- nom en 15 px semi-gras, aperçu en 13 px gris sur une ligne avec ellipse ;
+- en-tête de personne léger (pas de gros bloc) ;
+- badges petits, date discrète ;
+- séparateurs fins, marges régulières, survol subtil.
+Mêmes jetons de couleur que le reste de l'app, clair et sombre. Toujours derrière une clé AUS, avec rouge et bancs.
