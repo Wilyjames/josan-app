@@ -1699,3 +1699,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - NEUF : app-jeton-audit2 S3 (texte d'App.jsx changé par 3288c4f57e P100 m-S3b, voulu ; banc de texte pas suivi).
 - NEUF : r3638/dokumente-ma-lesen-pglite (monde « heute » sans 566000 → ancre de 433650 absente → exception ; 20 sautés au gel, 20/20 en prod).
 - ANCIENS (rouges aussi en prod aujourd'hui, date) : postfach-start-kw ×2, p021-plan-fusion-kastenfelder. Faux rouge : verw-c-sondes (1 skipped seul).
+
+## 01:27Z — preuve P100 65c890ad46 (ASM, banc seul) : CONFORME. Vraies fonctions importées des mêmes modules qu'App.jsx ; 4/4 ; mutant sous AUS → 0/4. 2 écarts limites écrits (nom vide ; id 0) → M4. Recalage audit2 après OUI.
+## 01:27Z — INFO M3.ma-b 1ppy : 4 commits T42 P104 de M3 absents du gel (à M4 : périmètre ?).
