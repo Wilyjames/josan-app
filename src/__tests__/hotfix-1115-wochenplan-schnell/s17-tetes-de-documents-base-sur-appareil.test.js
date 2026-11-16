@@ -116,8 +116,14 @@ describe("s17 · la base du delta des têtes survit à un rechargement", () => {
     expect(m.schreibungen).toBe(0);
     expect(m.wert).toBe(undefined);
     const gate = readFileSync(new URL("../../AuthGate.jsx", import.meta.url), "utf8");
-    expect(gate.split("spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();").length - 1).toBe(3);
-    expect(gate.split("spiegelVergessen();").length - 1).toBe(3);   // partout où le miroir part, la base part
+    //  T44 (16.11, OUI du modérateur — verdict M6 d5me) : 3 → 4. C11
+    //  (lesen:spiegel_konto_marke, livré ÉTEINT) ajoute un 4e endroit où le
+    //  miroir part : le `vergessen` par défaut de spiegelKontoPruefen, au
+    //  changement de compte. La règle ne bouge pas d'un pouce — les DEUX
+    //  comptes restent ÉGAUX, donc la base du delta part toujours partout où
+    //  le miroir part. Aucune assertion n'est retirée ni affaiblie.
+    expect(gate.split("spiegelVergessen(); kontoWerteVergessen(); kopfBasisVergessen();").length - 1).toBe(4);
+    expect(gate.split("spiegelVergessen();").length - 1).toBe(4);   // partout où le miroir part, la base part
   });
 
   it("⑦ la réponse arrive APRÈS la déconnexion : la base de l'ancien compte n'est pas écrite (verdict du contrôle)", async () => {
