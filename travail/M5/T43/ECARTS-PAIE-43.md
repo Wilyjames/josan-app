@@ -215,3 +215,9 @@ Lu sur le gel 4672bbf22b : 20261110120000_ma_eigen_schreiben_nur_eigene_zeile.sq
 - ÉCART ATTENDU DANS LES 2 MOIS TÉMOINS (octobre rouvert et décembre, calcul par l'app sur les données déjà enregistrées) : **AUCUN**. Les totaux, chaque lohnart et chaque ligne du Nachweis sont identiques AUS et AN, à l'octet. La clé ne change pas le calcul : elle change seulement la façon d'ÉCRIRE quand deux comptes écrivent en même temps.
 - Donc : un mois témoin qui bouge après `eigen_zeile` ou `eigen_eintrag` = écart NON NOMMÉ = retour de la V3 (M4 coql).
 - Le vrai effet s'observe ailleurs : 2 MA qui écrivent en même temps leur ligne d'heures au staging. AUS : le second reçoit un conflit (version). AN : chacun garde sa ligne. Bancs : src/__tests__/sans-collision/sc1-ma-eigene-zeile-pglite.test.js, sc1-client-pglite.test.js.
+
+## PRÉCISION V4.t (14:55Z, M5, par le banc V4T-V6T-A)
+- `lohn:nachweis_feiertag_unbezahlte_schicht` et `lohn:nachweis_feiertag_vertrag_am` changent AUSSI le Lohn-Monat (Brutto), pas seulement le Nachweis : même ligne Feiertag, même sens.
+- La colonne « montant » de ces 2 clés se lit donc « oui (Nachweis ET Lohn-Monat) ».
+- Ce n'est pas un écart nouveau, seulement sa portée exacte. Relu par paiea39-r.
+
