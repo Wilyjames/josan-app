@@ -8,7 +8,7 @@ Règles : staging avant prod ; 0 DELETE ; 0 paie par SQL ; une migration neuve s
 2. rueck — remède 3 (adaptateur rueck), porteur DIAG. Pas encore écrit (DIAG, 05:42Z) ; une ligne droite sur 852d1a0f0e, sans migration.
 3. R2 — option (b), texte de zweifel corrigé, porteur DIAG. Pas encore écrit.
 4. recht-entzogen — constat (MONDE du banc), porteur DIAG. Pas encore écrit.
-0. (avant 2-4) recalage kontrollen ⑦ (ancien, nommé pour le 43), porteur DIAG.
+0. (avant 2-4) recalage kontrollen ⑦ — LIVRÉ par DIAG : m6/diag-t43-1116 @2132e56746 sur 852d1a0f0e, 0 migration, lauf4 243/243. Attend le verdict CTRL, puis ASM.
 Après chaque pièce : CTRL contrôle → ASM cueille en avance rapide → banc. Puis jeu complet, LISTE-43 si une migration entre, garde CSS (NAV37) si du code d'écran entre.
 
 ## B. Conditions avant allumage (pas du code à cueillir)
