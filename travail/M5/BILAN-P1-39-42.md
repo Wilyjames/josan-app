@@ -4,7 +4,7 @@ M5 · 2026-11-16 09:33Z, sur l'ordre de M4 (m922). Lu par git seul sur 4672bbf22
 
 ## Résumé
 - 66 lignes P1, plus R6 du rattrapage : TOUTES ont une trace. Le registre n'a oublié aucune ligne de paie.
-- LIVRÉ 14 · LIVRÉ ÉTEINT 42 · GESTE EN ATTENTE 4 · MANQUANT 3 · INCERTAIN 3 · ABANDONNÉ 0.
+- LIVRÉ 14 · LIVRÉ ÉTEINT 42 · GESTE EN ATTENTE 4 · MANQUANT 3 · INCERTAIN 3 · ABANDONNÉ 0. Mise à jour 09:34Z : P60 passe de INCERTAIN à LIVRÉ, donc LIVRÉ 15, INCERTAIN 2.
 - Les clés des « éteints » sont dans les vagues V1 (1), V3 (27), V4 (5, D14), V5 (4) et V6 (1, P33). Quatre items attendent le 44 : P17, P26, P47 et P48. P36 y est renvoyé à moitié.
 
 ## Les 3 MANQUANT — RECOMMANDATION M5 (M4 tranche)
@@ -14,7 +14,7 @@ M5 · 2026-11-16 09:33Z, sur l'ordre de M4 (m922). Lu par git seul sur 4672bbf22
 
 ## Les 3 INCERTAIN (git seul ne suffit pas)
 - **P34** : un refus avec message existe depuis le 04.11. M4 dit si l'« avertissement » A7 demande autre chose.
-- **P60** : il faut FAIRE TOURNER le banc R3.3. M5 le lance au prochain paquet.
+- **P60 → LIVRÉ (M5, 09:34Z)**. M5 a lancé les bancs sur le gel 4672bbf22b (worktree détaché, vitest, env -u) : statistik/__tests__/b-r33-lohnkosten-ablage-am-lohnmonat.test.jsx (R3.3), __tests__/d2-temoin-39/d2-temoin.test.js (L-M12) et lohn/__tests__/audit/audit-lohn-reste-statistik-ohne-abrechnung.test.js donnent 3 fichiers et 13 tests VERTS. Il reste à part : l'alignement de FinanzenView (P4 ST-15/ST-19), qui n'est pas une ligne de paie.
 - **P61** : l'essai réel de la feuille Vorschuss ne se prouve pas par git → visuel NAV37.
 
 ## Les 4 GESTES EN ATTENTE
