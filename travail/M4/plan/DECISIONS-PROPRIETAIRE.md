@@ -1174,3 +1174,6 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Le propriétaire peut refaire « Plan senden » (les 3 heures d'envoi manquantes s'écrivent).
 - B3.a/B3.b FAIT (CTRL q76a). Réserve bornage : notée « non attestée » au registre de pose (staging seul, retour immédiat possible). B3.c après HF2 +2.
 - Übergabe : M4 reste coordinateur jusqu'à la bascule annoncée par M6 (06b7) ; dossier complet poussé (ÜBERGABE COMPLÈTE).
+
+## 2026-11-16T14:30Z · ÉCART M4
+- J'ai dit au propriétaire « tu peux refaire Plan senden » à 14:28Z, AVANT err24 prod +15 (M6 cd52 : seulement après +15). Risque faible (+2 = 0, retour en secondes), mais contraire à la règle. Règle : aucun « c'est réparé, tu peux » au propriétaire avant +15 pleines.
