@@ -1321,13 +1321,13 @@
    "phase": "V5",
    "quoi": "Page Soll/Ist republiée, PASSATION, message au propriétaire",
    "qui": "M6",
-   "controle": "—",
+   "controle": "2e méthode : compte Soll/Ist 804 = carte-md5 prod 804 68eb27a5cd9e",
    "apres": [
     "V5.h"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T18:44:18Z",
+   "preuve": "Soll/Ist republié 19:42 Berlin : 892 clés, 804 ALLUMÉ = prod 68eb27a5cd9e, 4 RETIRÉE (3 gf interdites + mae:client HF5), 24 À ALLUMER, 60 HORS, 0 foto/chat:konv ; err24 prod +15 = 0",
    "prevu": "2026-11-16T19:25Z",
    "attendu": "",
    "type": "etape",
