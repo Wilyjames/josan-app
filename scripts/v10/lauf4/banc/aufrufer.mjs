@@ -1944,8 +1944,14 @@ export const AUFRUFER = {
   },
 
   //  9/14 · LES RÉPONSES DE SEMAINE (8 lignes).
-  "rueckRepository.erfassen": registerTor("rueck", ["week", "istEinsatzleiter"],
-    { sache: "Bestätigungen", sitzung: {}, huelle: "optionen" }),
+  //  16.11.2026 · remède 3 pas 2 — le nom du retour peut être un gabarit
+  //  « {{ma:m09.name}} » : B12 retire les noms du dépôt, le monde les garde
+  //  (namen-rollen.mjs), et la validation apparie le retour aux cellules PAR
+  //  LE NOM (gleicherName). Le gabarit se résout au monde ; sans gabarit,
+  //  l'entrée passe telle quelle (gabaritAufloesen rend la chaîne intacte).
+  "rueckRepository.erfassen": (e, ctx) => registerTor("rueck", ["week", "istEinsatzleiter"],
+    { sache: "Bestätigungen", sitzung: {}, huelle: "optionen" })(
+    e && e.rueck && typeof e.rueck === "object" ? { ...e, rueck: gabaritAufloesen(e.rueck, ctx) } : e, ctx),
 
   //  16.11.2026 · train 43, remède 3 (OUI M4 75yd) — LES DÉCISIONS SUR UN RETOUR
   //  REÇOIVENT LA SEMAINE DU MAGASIN, comme à l'écran (bestaetigung/befehle.js:338,
