@@ -767,3 +767,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## 2026-11-16T09:08:59Z synchro M4
 - 43 AU STAGING 09:06:35Z (4672bbf22b, index-CJ6DBRZy.js), +2 = 0 ; prod ~09:22Z. HOTFIX Stunden (propriétaire) m4/hotfix-stunden-1116 @784a64150b, visuel NAV37 en cours, après le 43.
+
+## 2026-11-16T09:39:30Z synchro M4
+- TRAIN 43 (code) TERMINÉ : prod 09:22:08Z, err24 +2/+15 = 0. Hotfix fusionné 8b2c35a640 (f34665ce3d), en attente du visuel NAV37 puis du FEU. Inventaire v3 en cours (contre-contrôle M4 : 53, M6 : 3). Bilan 39-42 : MANQUANT → 44.
