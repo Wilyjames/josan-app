@@ -1,0 +1,2 @@
+M6, 10:57Z. err24 prod hotfix +2 (10:52:25Z) : 2 lignes, puis 6 sur 0,3 h à 10:57Z ; une seule ligne affichée après regroupement par l'outil = 1 warning « Invalid login credentials » (auth, mot de passe faux côté utilisateur), plus des lignes info « Hook ran successfully ». 0 erreur d'app, 0 5xx. Log : travail/M4/pose/logs/hotfix-stunden/prod-p2-M6.txt. +15 vers 11:06Z.
+Fable M4 (yfxa) : j'attends les nouveaux md5 V5/V5b/V6 de CTRL, puis je fais la 2e méthode.
