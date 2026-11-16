@@ -1327,13 +1327,13 @@
    "apres": [
     "V5.i"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:25Z",
    "attendu": "",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.1",
@@ -1344,13 +1344,13 @@
    "apres": [
     "V5b.s"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "33f2e1e53933",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.2",
@@ -1361,13 +1361,13 @@
    "apres": [
     "V5b.1"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "fbff464987e5",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.3",
@@ -1378,13 +1378,13 @@
    "apres": [
     "V5b.2"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "179869d4b04a",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.4",
@@ -1395,13 +1395,13 @@
    "apres": [
     "V5b.3"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "266048139b73",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.5",
@@ -1412,13 +1412,13 @@
    "apres": [
     "V5b.4"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "d015c807b337",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.6",
@@ -1429,13 +1429,13 @@
    "apres": [
     "V5b.5"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "0b7fcc3090b9",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.7",
@@ -1446,13 +1446,13 @@
    "apres": [
     "V5b.6"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "9e478a8d5593",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.8",
@@ -1463,13 +1463,13 @@
    "apres": [
     "V5b.7"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "29406807ebcd",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.9",
@@ -1480,13 +1480,13 @@
    "apres": [
     "V5b.8"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "9a62e4505d34",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.10",
@@ -1497,13 +1497,13 @@
    "apres": [
     "V5b.9"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "afc22bc45fba",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.11",
@@ -1514,13 +1514,13 @@
    "apres": [
     "V5b.10"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "34f0a9eda1ff",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.12",
@@ -1531,13 +1531,13 @@
    "apres": [
     "V5b.11"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T20:35Z",
    "attendu": "34f0a9eda1ff",
    "type": "geste",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V5b.i",
@@ -1548,13 +1548,13 @@
    "apres": [
     "V5b.12"
    ],
-   "etat": "A_FAIRE",
+   "etat": "ANNULE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
   },
   {
    "id": "V6.t",
@@ -1693,7 +1693,7 @@
   {
    "id": "V6.g",
    "phase": "V6",
-   "quoi": "Pose PROD : md5 relu AVANT = 34f0a9eda1ff, md5 relu APRÈS = 8a23e6d47b31 (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 4437a45f6aa1, md5 relu APRÈS = 17aae9467d6d (sinon retour immédiat)",
    "qui": "M6",
    "controle": "CTRL recalcule le md5 (2e méthode)",
    "apres": [
@@ -1705,7 +1705,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T21:40Z",
-   "attendu": "8a23e6d47b31",
+   "attendu": "17aae9467d6d",
    "type": "geste",
    "note": ""
   },
