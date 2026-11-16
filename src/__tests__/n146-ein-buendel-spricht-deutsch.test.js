@@ -51,7 +51,7 @@ const alsMeldung = (n, i) => ({ id: "n" + i, typ: n.typ, titel: n.titel, baustel
  *  constructeurs, jamais inventées. C'est tout l'enjeu de ce banc. */
 const refus = (i) => alsMeldung(materialUebergabeAnnahmeNotif({
   artikel: "P-TEST40-Kegel", annahme: "abgelehnt", menge: 0, mengeAbgelehnt: 4,
-  baustelle: "T12-C", maName: "Alex Nguefack", notiz: "Material defekt" }), i);
+  baustelle: "T12-C", maName: "Pezun Kufof", notiz: "Material defekt" }), i);
 
 const SNAKE = /[a-z]+_[a-z_]+/;
 

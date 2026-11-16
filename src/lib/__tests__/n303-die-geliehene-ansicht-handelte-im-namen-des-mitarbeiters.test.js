@@ -447,18 +447,18 @@ describe("n303 KETTE aval — `lib/roles.js` → `bestaetigung/logic.js` + `mate
 
   // --- le fait n° 2 : ce qu'il détient (invariant MATERIAL) ---
   const inventar = [{ id: "kegel", name: "P-TEST40-Kegel", kategorie: "sicherung" }];
-  /** État mesuré le 21.08 au TEST 62 : 4 pièces chez Alex Nguefack sur T12-C. */
+  /** État mesuré le 21.08 au TEST 62 : 4 pièces chez Pezun Kufof sur T12-C. */
   const sol = () => ([{ id: "m1", typ: "ausgabe", artikelId: "kegel", baustelle: "T12-C",
-    empfaenger: "Alex Nguefack", menge: 4, ts: "2026-08-20T08:24:00.000Z" }]);
+    empfaenger: "Pezun Kufof", menge: 4, ts: "2026-08-20T08:24:00.000Z" }]);
 
   /** Le geste réel du scan QR : la garde d'abord, le mouvement ensuite. */
   const mitnehmen = (viewAs) => {
     const bew = sol();
     if (maAnsichtSchreibrecht(viewAs).darfSchreiben) {
       bew.push({ id: "m2", typ: "ausgabe", artikelId: "kegel", baustelle: "T12-C",
-        empfaenger: "Alex Nguefack", menge: 3, ts: "2026-08-21T10:00:00.000Z" });
+        empfaenger: "Pezun Kufof", menge: 3, ts: "2026-08-21T10:00:00.000Z" });
     }
-    return meinMaterial(inventar, bew, "Alex Nguefack");
+    return meinMaterial(inventar, bew, "Pezun Kufof");
   };
 
   it("㉔ MATERIAL — un scan sous des yeux étrangers ne charge PERSONNE : 4 restent 4", () => {

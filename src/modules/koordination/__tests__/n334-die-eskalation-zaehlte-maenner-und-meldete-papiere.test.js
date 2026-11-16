@@ -13,7 +13,7 @@
 //   · GF-Cockpit                          : « ⛔ 69 Mitarbeiter nicht planbar » ;
 //   · Lohn (automatisch)                  : « 🔒 Lohn-Freigabe gesperrt
 //     (Dokumente fehlen/abgelaufen/nicht kontrolliert) : … » ;
-//   · la porte du planning (`setP`)       : « ⛔ Alex Nguefack kann nicht
+//   · la porte du planning (`setP`)       : « ⛔ Pezun Kufof kann nicht
 //     eingeplant werden — Bahnarzt-Untersuchung (fehlt), … » .
 //
 //  Cinq surfaces pour un seul fait, et une seule le nommait de travers :

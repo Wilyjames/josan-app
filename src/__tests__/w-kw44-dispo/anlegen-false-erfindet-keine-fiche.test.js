@@ -18,7 +18,7 @@ import { describe, it, expect } from "vitest";
 import { alleNamenAufloesen } from "../../lib/dispo/wocheErsetzenPlan.js";
 
 const woche = (namen) => ({ blocks: [{ pers: namen.map((n) => ({ perDay: [{ gemeldet: n, abgerechnet: n }] })) }] });
-const FICHES = [{ id: "b1", name: "Behzad Rahimi" }, { id: "k1", name: "Kamal Soulimani" }];
+const FICHES = [{ id: "b1", name: "Behzad Rahimi" }, { id: "k1", name: "Pokuru Pinab" }];
 
 describe("P51 · anlegen:false — l'import n'invente aucune fiche", () => {
   it("un nom sans aucune fiche proche : RIEN n'est créé, le nom reste tel quel et part en offen", () => {

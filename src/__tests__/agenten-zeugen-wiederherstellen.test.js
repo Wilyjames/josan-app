@@ -21,7 +21,7 @@ const QUELLE = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", 
 
 const MZ = "w3a8s42", ECHT = "ma-echt-1", DOK = "dok-mz-1";
 const foto = () => ({
-  [STAMMDATEN_KEY]: { wert: { funktionen: ["150 SA"], mitarbeiter: [{ id: ECHT, name: "Alain Pierre Nguemnang" }, { id: MZ, name: "P-R01-VOLLZEIT" }] } },
+  [STAMMDATEN_KEY]: { wert: { funktionen: ["150 SA"], mitarbeiter: [{ id: ECHT, name: "Mikep Kabuza Vegula" }, { id: MZ, name: "P-R01-VOLLZEIT" }] } },
   [LOHNSAETZE_KEY]: { wert: { loehne: { [ECHT]: { std: "21,50" }, [MZ]: { std: "16,50" } }, zuschlaege: { nacht: "25" } } },
   [VERWALTUNG_KEY]: { wert: { maDokumente: [{ id: DOK, maId: MZ, typId: "t1", fileId: "f-mz" }, { id: "dok-echt", maId: ECHT }], urlaubKonto: { [MZ]: { anspruch: 20 }, [ECHT]: { anspruch: 25 } } } },
   [PERSONALAKTE_KEY]: { wert: { dokumente: { [DOK]: { fname: "mz.pdf" }, "dok-echt": { fname: "echt.pdf" } }, medizinischZugriffe: [{ maId: MZ, ts: "2026-08-01" }] } },
@@ -33,7 +33,7 @@ const foto = () => ({
   "state:jamais-vue": { wert: [{ ref: MZ }] },
 });
 const heute = () => ({
-  [STAMMDATEN_KEY]: { funktionen: ["150 SA"], mitarbeiter: [{ id: ECHT, name: "Alain Pierre Nguemnang" }] },
+  [STAMMDATEN_KEY]: { funktionen: ["150 SA"], mitarbeiter: [{ id: ECHT, name: "Mikep Kabuza Vegula" }] },
   [LOHNSAETZE_KEY]: { loehne: { [ECHT]: { std: "22,00" } }, zuschlaege: { nacht: "25" } },
   [VERWALTUNG_KEY]: { maDokumente: [{ id: "dok-echt", maId: ECHT }], urlaubKonto: { [ECHT]: { anspruch: 25 } } },
   [PERSONALAKTE_KEY]: { dokumente: { "dok-echt": { fname: "echt.pdf" } }, medizinischZugriffe: [] },
@@ -54,7 +54,7 @@ describe("zeugen-wiederherstellen · le plan pur", () => {
   it("remet la tranche du témoin dans chaque clef, sans toucher au réel ni écraser l'actuel", () => {
     const P = plan({ backups: foto(), aktuell: heute() });
     const neu = P.neu;
-    expect(neu[STAMMDATEN_KEY].mitarbeiter.map((m) => m.name)).toEqual(["Alain Pierre Nguemnang", "P-R01-VOLLZEIT"]);
+    expect(neu[STAMMDATEN_KEY].mitarbeiter.map((m) => m.name)).toEqual(["Mikep Kabuza Vegula", "P-R01-VOLLZEIT"]);
     expect(neu[LOHNSAETZE_KEY].loehne[ECHT]).toEqual({ std: "22,00" });      // l'actuel gagne
     expect(neu[LOHNSAETZE_KEY].loehne[MZ]).toEqual({ std: "16,50" });
     expect(neu[VERWALTUNG_KEY].maDokumente.map((d) => d.id)).toEqual(["dok-echt", DOK]);
@@ -81,7 +81,7 @@ describe("zeugen-wiederherstellen · le plan pur", () => {
     const backups = {
       ...foto(),
       ["plan:week:" + W]: { wert: { tag: W, monday: "2026-08-24", blocks: [
-        bloc("Ludwigshafen Hbf", [{ id: "p-echt", name: "Alain Pierre Nguemnang" }]),   // réel → coquille
+        bloc("Ludwigshafen Hbf", [{ id: "p-echt", name: "Mikep Kabuza Vegula" }]),   // réel → coquille
         bloc("P-R01-Gleis", [{ id: "p-mz", name: "P-R01-VOLLZEIT" }]),               // témoin → entier, index 1
       ] } },
       "plan:index": { wert: ["03.08-09.08.26", W, "07.09-13.09.26"] },

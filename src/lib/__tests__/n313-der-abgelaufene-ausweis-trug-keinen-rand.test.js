@@ -182,9 +182,9 @@ describe("n°313 · KETTE amont — ce que les modules voisins écrivent réelle
 
   it("⑬ Notifications : les builders réels d'`ereignisse.js` restent intacts", () => {
     const refus = materialUebergabeAnnahmeNotif({ artikel: "P-TEST40-Kegel", menge: 0,
-      mengeAbgelehnt: 2, maName: "Alex Nguefack", annahme: "abgelehnt" });
+      mengeAbgelehnt: 2, maName: "Pezun Kufof", annahme: "abgelehnt" });
     const ok = materialUebergabeAnnahmeNotif({ artikel: "P-TEST40-Kegel", menge: 2,
-      maName: "Alex Nguefack", annahme: "voll" });
+      maName: "Pezun Kufof", annahme: "voll" });
     expect(refus.prioritaet).toBe("wichtig");
     expect(ok.prioritaet).toBe("info");
     expect(prioKlasse(refus.prioritaet)).toBe("wichtig");

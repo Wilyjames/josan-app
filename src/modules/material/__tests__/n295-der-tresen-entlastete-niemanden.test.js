@@ -6,7 +6,7 @@
 //  `P-TEST40-Kegel × T12-C`, six pièces dehors, LES DEUX LECTURES CITÉES :
 //
 //    · `Material-QR ▸ RÜCKGABEN OFFEN` — « 6 draußen · 👤 noch bei
-//      **T4-MA-STORNO · 1** · 👤 noch bei **Alex Nguefack · 5** » ;
+//      **T4-MA-STORNO · 1** · 👤 noch bei **Pezun Kufof · 5** » ;
 //    · la carte d'Alex (vue Mitarbeiter) — « **6 Teile bei dir** », KPI
 //      « 1 offene Positionen · 6 Teile bei dir · 1 Baustellen ».
 //
@@ -73,8 +73,8 @@ const A = "a-kegel";
 const ART = { id: A, name: "P-TEST40-Kegel", bestand: 10, mindest: 2, standort: "Lager", kategorie: "absperrung" };
 const BAU = "T12-C";
 const ANDERE = "T12-A";
-const ALEX = "Alex Nguefack";
-const ID_ALEX = "alex-nguefack";
+const ALEX = "Pezun Kufof";
+const ID_ALEX = "pezun-kufof";
 const STORNO = "T4-MA-STORNO";
 const ID_STORNO = "74mhuf0";
 /** L'opérateur du comptoir : il tient le stylo, il n'a jamais rien porté. */

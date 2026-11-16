@@ -2,7 +2,7 @@
 
 Branche `m3/css-ma-1111`, née de `origin/coord/train-ecrans-5` @ f2390e145f.
 Source des défauts : `origin/m3/css-balayage-1111` → `m3-css-balayage/defauts.json`, filtre `wagon = W3-ma` (23 défauts : 3 G2 + 9 G3 + 11 G4).
-Tout est mesuré DANS L'APP RÉELLE (vite + Chromium, `?dev=ma&mid=timon-neuber&welt=ma`, réseau bloqué hors 127.0.0.1), clair ET sombre, 1440 / 1280 / 390.
+Tout est mesuré DANS L'APP RÉELLE (vite + Chromium, `?dev=ma&mid=gutar-mipavab&welt=ma`, réseau bloqué hors 127.0.0.1), clair ET sombre, 1440 / 1280 / 390.
 
 ## Banc
 

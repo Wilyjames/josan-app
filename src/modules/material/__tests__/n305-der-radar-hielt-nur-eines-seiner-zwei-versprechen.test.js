@@ -90,7 +90,7 @@ const planBis = (titel, iso) => [{
 // Une position dehors : une seule Ausgabe, jamais rendue.
 const draussenSeit = (baustelle, isoTs, menge = 3) => ([
   { id: "b-" + baustelle, artikelId: artikel.id, typ: "ausgabe", baustelle, menge, ts: isoTs,
-    empfaenger: "Alex Nguefack", empfaengerId: "ma-alex" },
+    empfaenger: "Pezun Kufof", empfaengerId: "ma-alex" },
 ]);
 
 const einePosition = (bew, weeks) => {
@@ -262,7 +262,7 @@ describe("n305 KETTE · du plan et du magasin jusqu'aux écrans et à la cloche"
     const offen = offeneRueckgaben([artikel], vieux, planBis("T12-C", "2027-02-15"), NOW);
     expect(offen[0].ueberfaellig).toBe(true);          // l'écran la montre…
     const notifs = rueckgabeFaelligNotifikationen(offen,
-      () => [{ id: "ma-alex", name: "Alex Nguefack", menge: 3 }]);
+      () => [{ id: "ma-alex", name: "Pezun Kufof", menge: 3 }]);
     // …l'HOMME se tait toujours — et depuis le n°357 (« q10a », Wortlaut
     // 172) la DISPO entend ce cas, au motif exact des 7 jours.
     expect(notifs.filter((n) => String(n.an).startsWith("ma:"))).toHaveLength(0);
@@ -278,7 +278,7 @@ describe("n305 KETTE · du plan et du magasin jusqu'aux écrans et à la cloche"
     expect(vor).toHaveLength(1);
     expect(vor[0].detail).toContain("Einsatz laut Plan beendet");   // et la phrase reste vraie
     const notifs = rueckgabeFaelligNotifikationen(offeneRueckgaben([artikel], vieux, plan, NOW),
-      () => [{ id: "ma-alex", name: "Alex Nguefack", menge: 3 }]);
+      () => [{ id: "ma-alex", name: "Pezun Kufof", menge: 3 }]);
     expect(notifs.length).toBeGreaterThan(0);
     expect(notifs.some((n) => String(n.an) === "ma:ma-alex")).toBe(true);
   });

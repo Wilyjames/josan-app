@@ -39,7 +39,7 @@
 //  CE CORRECTIF A ÉTÉ FAUX AVANT D'ÊTRE JUSTE, et le dire vaut mieux que
 //  le taire. Première version : tout Fahrer non `fahrbereit` était refusé —
 //  c'est-à-dire l'absent COMME le périmé. Mesuré aussitôt en production : la
-//  liste des Fahrer est indexée par slug (`alex-nguefack`) tandis que la
+//  liste des Fahrer est indexée par slug (`pezun-kufof`) tandis que la
 //  table des permis ne portait qu'UNE entrée, sous un autre id. Donc
 //  `fuehrerscheine[fahrerId]` valait `undefined` pour tout le monde, et le
 //  geste devenait impossible. Une règle juste qui interdit tout n'est plus

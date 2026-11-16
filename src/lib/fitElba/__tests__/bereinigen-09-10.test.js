@@ -22,7 +22,7 @@ describe("① les fiches retirées ne laissent rien derrière elles", () => {
       ],
       maFunktionen: { weg1: ["100 SI"], bleibt: ["150 SA"] },
     };
-    const stammdaten = { mitarbeiter: [{ id: "bleibt", name: "Lulzim Krasnici", notfallName: "Tugce Krasnici" }], austritte: { weg1: { name: "Tugce Krasnici" }, alt: { name: "Früher" } } };
+    const stammdaten = { mitarbeiter: [{ id: "bleibt", name: "Midani Kuzedum", notfallName: "Tugce Krasnici" }], austritte: { weg1: { name: "Tugce Krasnici" }, alt: { name: "Früher" } } };
     const notifv2 = [
       { id: "n1", titel: "Dokument läuft ab", text: "Tugce Krasnici · Prüfungsschein" },
       { id: "n2", titel: "Dein Dokument läuft ab", an: "ma:weg1" },
@@ -70,17 +70,17 @@ describe("② les FIT de 2026 valent jusqu'au 31.12.2026", () => {
 describe("③ le doublon Nietcho", () => {
   it("garde la fiche de l'import, y reporte PIN, langue et contrat, retire l'ancienne", () => {
     const sd = { mitarbeiter: [
-      { id: "ok1g861", name: "Callicles Merlo Nietcho", elbaId: "04282", tel: "4917682094434" },
-      { id: "nietcho-callicles-merlo", name: "Nietcho Callicles Merlo", pin: "4434", sprache: "de", vertrag: "vollzeit_168", notfallName: "", tel: "x" },
+      { id: "ok1g861", name: "Bazeti Posaf Fatesi", elbaId: "04282", tel: "4917682094434" },
+      { id: "fatesi-bazeti-posaf", name: "Fatesi Bazeti Posaf", pin: "4434", sprache: "de", vertrag: "vollzeit_168", notfallName: "", tel: "x" },
       { id: "autre", name: "Autre" },
     ] };
-    const r = dubletteZusammenfuehren(sd, "ok1g861", "nietcho-callicles-merlo");
+    const r = dubletteZusammenfuehren(sd, "ok1g861", "fatesi-bazeti-posaf");
     expect(r.uebernommen).toEqual(["pin", "sprache", "vertrag"]);
     expect(r.stammdaten.mitarbeiter.map((m) => m.id)).toEqual(["ok1g861", "autre"]);
     expect(r.stammdaten.mitarbeiter[0]).toMatchObject({ pin: "4434", sprache: "de", vertrag: "vollzeit_168", tel: "4917682094434" });
   });
   it("rejouer ne fait plus rien", () => {
-    const sd = { mitarbeiter: [{ id: "ok1g861", name: "Callicles Merlo Nietcho" }] };
-    expect(dubletteZusammenfuehren(sd, "ok1g861", "nietcho-callicles-merlo").entfernt).toBe(false);
+    const sd = { mitarbeiter: [{ id: "ok1g861", name: "Bazeti Posaf Fatesi" }] };
+    expect(dubletteZusammenfuehren(sd, "ok1g861", "fatesi-bazeti-posaf").entfernt).toBe(false);
   });
 });

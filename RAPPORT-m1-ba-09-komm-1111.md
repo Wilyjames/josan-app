@@ -23,7 +23,7 @@ Aucun fichier de `src/` modifié sur cette branche (voir « Corrections »). Auc
 | 6 | (119) barème de notation réglable, MA choisi dans une liste | Notation & Stellungnahme › ⚙ Bewertungsregeln ; `notation/logic.js:120-187` (sources désactivables), liste `JosanWahl` | OK | écran ouvert EL/TL/GF/Master |
 | 7 | (192) archivés tout en bas | `chat/logic.js:347` | OK | banc `archivierte-nach-unten` |
 | 8 | (203) seules les Abteilungen à lien direct ; exclus Statistiker, Teamleiter, Projektmanager | `chatAbteilungenFuer` : statistiker/teamleiter/projektmanager → **aucune** Abteilung (mesuré) | OK pour les boîtes d'Abteilung | — |
-| 9 | (203) même règle, fil « Disposition » du MA | Dispo › Kommunikation › Team : le **Teamleiter** voit sous MITARBEITER le fil « Dorian Hellmann » (fil Disposition du MA) ; le Statistiker non | **À TRANCHER** (droit d'un profil, module dispoteam + rechte, pas à moi) | F2 ci-dessous |
+| 9 | (203) même règle, fil « Disposition » du MA | Dispo › Kommunikation › Team : le **Teamleiter** voit sous MITARBEITER le fil « Enno Sandmark » (fil Disposition du MA) ; le Statistiker non | **À TRANCHER** (droit d'un profil, module dispoteam + rechte, pas à moi) | F2 ci-dessous |
 | 10 | (203) écran de réception Dispo, réponse, retour chez le MA | scénario bout en bout | OK | `docs/BA09-KOMM-1111/szenario-log.txt` |
 | 11 | Schwarzes Brett : avis + accusé de lecture | Dispo Team › Schwarzes Brett ; MA : avis déjà quittiert (`state:brettack`) donc absent de Heute — conforme | OK | — |
 
@@ -60,14 +60,14 @@ Base : prod ba579f7185 (express 32j) fusionnée.
 | G1 écrire au chat de chantier (MA) | MARCHE | Team › Karlsruhe Gbf › texte › Senden → `chat:konv:b_…` ×1, relu après rechargement | — |
 | G2 photo au chat (MA) | MARCHE | caméra → pièce affichée → Senden → `file:…` + `app_state_datei_kopf` | — |
 | G3 message vocal (MA) | MARCHE | 🎤 → « Sprachnachricht senden » → `ma_chat_sprache_ablegen` 200 (micro simulé par Chromium) | — |
-| G4 1:1 avec un collègue (MA) | MARCHE | ✉ Fabian → `chat:konv:d_…dorian-hellmann__fabian-nack` | **R1 corrigé** : 403 `team_reaktionen_lesen` en console à l'ouverture d'un 1:1 vide, puis toutes les 30 s (`chat/useReaktionen.js`) |
+| G4 1:1 avec un collègue (MA) | MARCHE | ✉ Fabian → `chat:konv:d_…enno-sandmark__arvid-brachfeld` | **R1 corrigé** : 403 `team_reaktionen_lesen` en console à l'ouverture d'un 1:1 vide, puis toutes les 30 s (`chat/useReaktionen.js`) |
 | G5 hors ligne puis reconnexion (MA) | MARCHE | message envoyé hors ligne → 1 seul exemplaire après reconnexion | — |
 | G6 la Dispo lit le fil de chantier et répond (GF) | MARCHE | réponse rangée, cloche « Neue Nachricht: Karlsruhe Gbf » chez le MA | — |
 | G7a publier au Schwarzes Brett (GF) | MARCHE | `state:anschlaege`, cloche « Neuer Aushang » chez le MA | — |
 | G7b le MA lit et signe l'Aushang | MARCHE (PARTIEL) | Heute › Aushänge zu bestätigen › Lesen → **liste Team** (pas l'avis) → Schwarzes Brett → « Gelesen & verstanden » → `state:anschlag_lesungen` | FAUTE G7b à M1 (ma-design/MaHeuteTor.jsx:80) |
 | G7c la Dispo voit qui a lu | **BLOQUÉ → corrigé** | « 0/5 gelesen » alors que la signature était lue par la GF ; après correction « 1/5 gelesen » (navigateur) | `anschlaege/hooks.js` : destinataires lus dans un `ref` posé après le rendu. WAGON EXPRESS `m1/ba-09-brett-zaehler-1111` @89533e8890 |
 | G9 cloche Team du MA | MARCHE | « Neue Nachricht: Karlsruhe Gbf · P-Rolle-Chefin: … · Öffnen » | push téléphone verrouillé : pas jouable au banc (service worker bloqué) ; circuit push déjà couvert par E5 |
-| G10a la Dispo écrit une Mitteilung au MA | MARCHE | Team › Neuer Chat › Dorian Hellmann › Senden → `state:msgs` | — |
+| G10a la Dispo écrit une Mitteilung au MA | MARCHE | Team › Neuer Chat › Enno Sandmark › Senden → `state:msgs` | — |
 | G10b le MA la reçoit, la lit | MARCHE | liste Team ×1, fil Disposition ×1, `rm: true` écrit | — |
 | G10c la Dispo voit l'accusé de lecture | PARTIEL | la bulle ne montre que l'heure | FAUTE G10c à A.hotfix-team-rubriken (dispoteam/komm/MaFaden.jsx:63), patch une ligne |
 | F2 (203) Teamleiter et fil Disposition du MA | tranché par M1 | règle + Mitteilungen-Zentrale derrière `komm:tl_ohne_dispo_faden` AUS (`docs/schalter/komm-tl-ohne-dispo-faden.md`) | branchements KommTeam.jsx:604 et App.jsx:13661 routés avec patch |

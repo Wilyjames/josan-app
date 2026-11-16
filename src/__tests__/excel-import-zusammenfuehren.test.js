@@ -27,11 +27,11 @@ function maison() {
     baustellenAdr: { "Lohr Am Main": "Bahnhofstr. 1" }, chefTel: "+49 170 1", fuelBudget: 500, zielStunden: 42,
     kunden: ["InfraGo", "Arge Stölting", "FWG"], funktionen: [{ code: "SAS", kuerzel: "SAS", name: "Sicherungsaufsicht" }],
     dokumentRegel: "auch_fehlend", istToleranz: 10, urlaubTage: 28, pausenregel: [{ h: 6, min: 30 }],
-    zuschlaege: [{ id: "z-nacht", proz: 25 }], loehne: { "reza-ansari": { std: 19 } },
+    zuschlaege: [{ id: "z-nacht", proz: 25 }], loehne: { "tuzuro-dunetu": { std: 19 } },
     imports: [{ name: "JOSAN_Einsatzplanung_DB_Import.xlsx", ts: "2026-09-14T07:42:56.564Z", n: 2 }],
     mitarbeiter: [
-      { id: "reza-ansari", name: "Reza Ansari", start: "Mannheim", tel: "+49 171 1", pin: "1111", geburtstag: "1990-01-01", sprache: "fr", email: "reza@example.org", vertrag: "vollzeit", setupOk: true },
-      { id: "pn1accl", name: "Proprietaire Romuald Nya", start: "", tel: "+49 172 2", pin: "2222", sprache: "de", email: "w@example.org" },
+      { id: "tuzuro-dunetu", name: "Tuzuro Dunetu", start: "Mannheim", tel: "+49 171 1", pin: "1111", geburtstag: "1990-01-01", sprache: "fr", email: "reza@example.org", vertrag: "vollzeit", setupOk: true },
+      { id: "pn1accl", name: "Gerugur Mefedi Giber", start: "", tel: "+49 172 2", pin: "2222", sprache: "de", email: "w@example.org" },
     ],
   };
 }
@@ -43,7 +43,7 @@ function ohneBlatt() {
 function mitBlatt() {
   return {
     stammdaten: { mitarbeiter: [
-      { id: "reza-ansari", name: "Reza Ansari", start: "Heidelberg", tel: "+49 171 9", pin: "1719", geburtstag: "", sprache: "", notfallName: "", notfallTel: "" },
+      { id: "tuzuro-dunetu", name: "Tuzuro Dunetu", start: "Heidelberg", tel: "+49 171 9", pin: "1719", geburtstag: "", sprache: "", notfallName: "", notfallTel: "" },
       { id: "neuer-mann", name: "Neuer Mann", start: "Köln", tel: "+49 173 3", pin: "7333", geburtstag: "", sprache: "", notfallName: "", notfallTel: "" },
     ], verbrauch: 7, preis: 2, dispoPin: "2026", loehne: {}, psa: {}, rollen: { ...ROLLEN_DEF } },
     blatt: { stammdaten: true, verbrauch: 7, preis: null },
@@ -82,12 +82,12 @@ describe("stammdatenZusammenfuehren — avec une feuille Stammdaten", () => {
   const p = mitBlatt();
   const neu = stammdatenZusammenfuehren(alt, p.stammdaten, { blatt: p.blatt, dateiName: "Dispo.xlsx", wochen: 1, jetzt: JETZT });
   it("un Mitarbeiter connu garde sa fiche ; les cellules non vides la mettent à jour ; son PIN reste", () => {
-    const reza = neu.mitarbeiter.find((m) => m.id === "reza-ansari");
-    expect(reza).toEqual({ id: "reza-ansari", name: "Reza Ansari", start: "Heidelberg", tel: "+49 171 9", pin: "1111",
+    const reza = neu.mitarbeiter.find((m) => m.id === "tuzuro-dunetu");
+    expect(reza).toEqual({ id: "tuzuro-dunetu", name: "Tuzuro Dunetu", start: "Heidelberg", tel: "+49 171 9", pin: "1111",
       geburtstag: "1990-01-01", sprache: "fr", email: "reza@example.org", vertrag: "vollzeit", setupOk: true });
   });
   it("une cellule vide n'efface jamais une valeur posée (langue, anniversaire)", () => {
-    const reza = neu.mitarbeiter.find((m) => m.id === "reza-ansari");
+    const reza = neu.mitarbeiter.find((m) => m.id === "tuzuro-dunetu");
     expect(reza.sprache).toBe("fr"); expect(reza.geburtstag).toBe("1990-01-01");
   });
   it("un Mitarbeiter nouveau entre tel quel, langue « de » à défaut", () => {
@@ -164,10 +164,10 @@ describe("parseWorkbook — ce que le classeur a VRAIMENT fourni", () => {
     expect(p.weeks.map((x) => x.tag)).toEqual(["07.09-13.09.26"]);
   });
   it("avec une feuille : S7 lu, S8 absent, la langue reste vide quand la colonne l'est", () => {
-    const p = parseWorkbook(classeur({ H4: { v: "Reza Ansari", t: "s" }, J4: { v: "0171 9", t: "s" }, S7: { v: 7, t: "n" } }));
+    const p = parseWorkbook(classeur({ H4: { v: "Tuzuro Dunetu", t: "s" }, J4: { v: "0171 9", t: "s" }, S7: { v: 7, t: "n" } }));
     expect(p.blatt).toEqual({ stammdaten: true, verbrauch: 7, preis: null });
     expect(p.stammdaten.verbrauch).toBe(7); expect(p.stammdaten.preis).toBe(2);
-    expect(p.stammdaten.mitarbeiter[0]).toMatchObject({ id: "reza-ansari", name: "Reza Ansari", sprache: "" });
+    expect(p.stammdaten.mitarbeiter[0]).toMatchObject({ id: "tuzuro-dunetu", name: "Tuzuro Dunetu", sprache: "" });
   });
   it("la clé de la photo est celle de la convention backup:<geste>:latest", () => {
     expect(EXCEL_IMPORT_BACKUP_KEY).toBe("backup:excel-import:latest");

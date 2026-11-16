@@ -31,8 +31,8 @@ describe("① la normalisation : casse, accents, ß, espaces, tirets", () => {
     expect(suchKompakt(" DEMO-B0714-DH ")).toBe("demob0714dh");
   });
   it("chaque mot au début d'un mot, dans n'importe quel ordre", () => {
-    expect(suchGewicht(["Honnore Nzoupet Kaptuemen"], "nzoupet hon")).toBeGreaterThan(0);
-    expect(suchGewicht(["Honnore Nzoupet Kaptuemen"], "oupet")).toBe(1); // dans la forme compacte seulement
+    expect(suchGewicht(["Morugu Pobipu Kolamu"], "pobipu mor")).toBeGreaterThan(0);
+    expect(suchGewicht(["Morugu Pobipu Kolamu"], "obipu")).toBe(1); // dans la forme compacte seulement
     expect(suchGewicht(["Crafter"], "x")).toBe(0); // une lettre ne cherche pas
     expect(suchGewicht([false, null, undefined], "fa")).toBe(0); // un champ absent n'est pas le mot « false »
   });

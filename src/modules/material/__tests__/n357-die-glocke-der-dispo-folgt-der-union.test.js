@@ -37,9 +37,9 @@ const planBis = (iso) => [{
 }];
 const draussenSeit = (isoTs, menge = 3) => ([
   { id: "b-n357", artikelId: artikel.id, typ: "ausgabe", baustelle: "T12-N357", menge, ts: isoTs,
-    empfaenger: "Alex Nguefack", empfaengerId: "ma-alex" },
+    empfaenger: "Pezun Kufof", empfaengerId: "ma-alex" },
 ]);
-const traeger = () => [{ id: "ma-alex", name: "Alex Nguefack", menge: 3 }];
+const traeger = () => [{ id: "ma-alex", name: "Pezun Kufof", menge: 3 }];
 const OFFEN = planBis("2027-02-15");   // le chantier tourne encore
 const FERTIG = planBis("2026-08-10");  // fini selon le plan
 const VIEUX = draussenSeit("2026-08-15T06:00:00.000Z"); // 12 jours dehors

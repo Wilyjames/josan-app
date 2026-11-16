@@ -17,7 +17,7 @@
 //  `namensSchluessel(nom)` — une clé en minuscules, décidée par le
 //  n°321 — et trois lecteurs sur quatre les REDEMANDENT sous le nom tel
 //  qu'il est écrit dans les Stammdaten ou dans la cellule. « Alain
-//  Pierre Nguemnang|5 » ne trouve jamais « alain pierre nguemnang|5 ».
+//  Kabuza Vegula|5 » ne trouve jamais « mikep kabuza vegula|5 ».
 //  Le seul lecteur juste était celui des candidats libres de
 //  l'assistant, corrigé en son temps par le n°321 ; les autres n'ont
 //  jamais été mis à l'épreuve d'un conflit réel, parce que le seul banc
@@ -47,7 +47,7 @@ import { befund, EBENE, HINWEIS } from "../modules/einsatzsteuerung/logic.js";
 
 //  Le nom est celui d'un vrai Mitarbeiter du Fuhrpark : c'est la casse
 //  humaine qui fait le défaut, pas un caractère exotique.
-const ALAIN = { id: "ma-alain", name: "Alain Pierre Nguemnang", start: "Beispielweg 7, Rodgau" };
+const ALAIN = { id: "ma-alain", name: "Mikep Kabuza Vegula", start: "Beispielweg 7, Rodgau" };
 const SD = { mitarbeiter: [ALAIN] };
 const MONTAG = new Date(2026, 7, 10);       // KW 33
 const SAMSTAG = 5, SONNTAG = 6;
