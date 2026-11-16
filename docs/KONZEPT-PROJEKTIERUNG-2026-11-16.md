@@ -96,11 +96,28 @@ Les 20 valeurs du corpus sortent toutes de cette formule. Le palier de 20 km/h e
 
 Constantes sur 18 des 19 feuilles : Zentrale « bei den Versicherten », 1 Warngeber par direction, Abstand 30 m, Einschaltung HFE, Warnsignalpegel jusqu'à 120 dB(A), Störschallpegel « siehe 1. Seite », wandernde Baustelle Ja, et le texte « Projektierung umfasst die Gesamtausdehnung der Baustelle, die Position der Einschaltstellen müssen unter Berücksichtigung der Annäherungsstrecke dem Arbeitsabschnitt angepasst werden ».
 
-La dix-neuvième (bourrage mécanique, autre planificateur) est une chaîne fixe : 7 Warngeber par direction à 27 m, Zentrale à un km donné, wandernd Nein. 14 × 27 m font 378 m, pour une TWS limitée à 400 m par la BzS. C'est un second gabarit.
+La dix-neuvième (FF5-26-01069, bourrage mécanique, autre planificateur) est un second gabarit : 7 Warngeber par direction à 27 m, posés sur la Stopfmaschine, un Überwachungsposten dessiné, toujours HFE. 14 × 27 m font 378 m, pour une TWS limitée à 400 m par la BzS. Cette feuille porte aussi trois points à éclaircir : « wandernde Baustelle : Nein » alors que le SiPla dit kontinuierlich wandernd et que la remarque demande d'adapter les HFE à l'avancement ; un km de Zentrale à 26,200, hors du chantier (54,000 à 60,030), à côté de la case « bei den Versicherten » cochée ; et la BzS a coché « Erhöhung der Sicherheitsfrist » sans que la Frist dépasse 25 s.
 
 ### 4.4 Les textes de l'Abschnitt 3 sont des reprises
 
-3.4 reprend 2.10 ; 3.8 reprend 2.11 ; 3.5 vaut « Siehe Projektierung » ; l'annexe vaut « Projektierung ATWS » ; 3.2 et 3.6 valent « entfällt ». La remarque de la feuille vient de l'Abschnitt 1 : « Punktuelle Warnung im Arbeitsbereich N m », où N est la Länge des wandernden Arbeitsbereiches.
+3.4 reprend 2.10 ; 3.8 reprend 2.11 ; 3.5 vaut « Siehe Projektierung » ; l'annexe vaut « Projektierung ATWS » ; 3.6 vaut « entfällt » ; 3.2 vaut « entfällt », sauf quand les Warngeber sont sur une machine (FF5-26-01069 : « Anbringung an der Stopfmaschine auf den dafür vorgesehen Standorten »). La case « Arbeiten finden neben dem Gleis statt » de 3.1 suit celle de l'Abschnitt 1.3. Les dates de validité de la feuille sont celles de l'en-tête (In Kraft / Außer Kraft), pas la durée des travaux de 1.4 : sur FF5-26-01069 les deux diffèrent, et la feuille suit l'en-tête. La remarque de la feuille vient de l'Abschnitt 1 : « Punktuelle Warnung im Arbeitsbereich N m », où N est la Länge des wandernden Arbeitsbereiches.
+
+### 4.5 Le cas sans réponse : NW1-26-03688
+
+C'est le seul `_a2` sans SiPla final : il n'a pas encore sa Projektierung. Travaux à côté de la voie, pas d'Arbeitsgleis, un Nachbargleis (5321, km 99,500 à 101,424) en mesure 5, circulations dans les deux sens à 110 km/h. Avec les règles ci-dessus le module sortirait :
+
+| Ligne | Valeur |
+|---|---|
+| Sperrung / Feste Absperrung | Nein / Nein |
+| Sicherheitszuschlag / Sicherheitsfrist | 25 s / 25 s |
+| Annäherungsstrecke | 840 m |
+| Signal (Ro 5) / Arbeitsunterbrechung | Ja / Nein |
+| Beginn der AS | km 98,660 et km 102,264 |
+| Arbeitsstellenausdehnung | 1,924 km |
+| Gültig | 26.10.2026 08:00 au 11.12.2026 18:00 |
+| 3.4 / 3.8 | repris de 2.10 et 2.11 |
+
+Deux points que le module ne tranche pas seul : la Länge des wandernden Arbeitsbereiches est vide, et côté Herrnberchtheim l'Annäherungsstrecke entre dans la gare, au-delà du tronçon pour lequel la BzS donne 110 km/h. Ce plan sert de premier essai : la feuille du module est à comparer à celle que la maison ferait.
 
 ## 5 Ce que les feuilles faites à la main contiennent d'erreurs
 
@@ -166,6 +183,8 @@ Sur les feuilles lues, le placement est schématique et non à l'échelle. La pr
 - Plus d'une mesure cochée pour une voie, ou aucune : arrêt, question au planificateur.
 - Störschallpegel d'une machine de l'Abschnitt 1 supérieur au Warnsignalpegel moins 3 dB(A) : alerte (un plan annonce 130 dB(A) pour des Handstopfgeräte).
 - Consignes de 2.14 et 2.16 affichées en regard de la feuille (« der Standort des Sicherungsposten mit Handschalter ist in der ATWS Planung genau zu kennzeichnen », « ZVW vorgegeben »).
+- L'Annäherungsstrecke sort du tronçon décrit en 2.2 (elle entre dans une gare ou un tronçon voisin) : la vitesse de 2.9 n'y est peut-être plus la bonne ; signalé pour décision.
+- Länge des wandernden Arbeitsbereiches vide dans l'Abschnitt 1 : la remarque « Punktuelle Warnung im Arbeitsbereich N m » ne peut pas se remplir seule ; demandée.
 - Si une Betra est jointe : dates de validité comparées, La trouvée dans la Betra comparée à la vitesse de 2.9.
 
 ## 10 Architecture dans l'app
@@ -211,6 +230,8 @@ Chaque réponse fixe une règle du module. En attendant, la valeur par défaut i
 7. **Qui s'en sert** : quels comptes sont Planer, lesquels Planprüfer ? (défaut : les rôles de planification existants)
 8. **Lien avec le reste de l'app** : le dossier se rattache-t-il à un projet du module Projekte et à l'Einsatzsteuerung, ou reste-t-il autonome au début ? (défaut : autonome, rattachement par le numéro de SiPla)
 9. **Mesures 3 et 4** : y a-t-il des exemples à fournir pour une deuxième version ?
+10. **« Erhöhung der Sicherheitsfrist » cochée par la BzS** (FF5-26-01069) : la Frist reste-t-elle à 25 s ? (défaut : 25 s, avec une alerte)
+11. **Annäherungsstrecke qui dépasse le tronçon de 2.2** (NW1-26-03688, côté gare) : garde-t-on la vitesse de 2.9, ou faut-il la vitesse du tronçon voisin ? (défaut : vitesse de 2.9, avec une alerte)
 
 ## 13 Ordre de construction
 
