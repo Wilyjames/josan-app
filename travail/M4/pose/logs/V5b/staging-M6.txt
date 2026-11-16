@@ -18,3 +18,5 @@ V5b.8 18:59:22Z rechte.je_konto=ein → de2d1e16f2d6 (attendu de2d1e16f2d6)
 V5b.9 19:01:35Z rechte:menue_erst_nach_tabelle=an → 39f24aba821d (attendu 39f24aba821d)
   err24 +2 : 0 ligne(s) d'app
 V5b.10 19:03:49Z ma:schutz_kontoart=an → 0a7e9d6053ed (attendu 0a7e9d6053ed)
+  err24 +2 : 0 ligne(s) d'app
+V5b.11 19:06:02Z rollen:loehne_nur_saetze_lesen=ein → c4e6f897422e (attendu c4e6f897422e)
