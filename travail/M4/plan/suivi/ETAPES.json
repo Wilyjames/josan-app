@@ -1202,7 +1202,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "demande propriétaire 21:24Z ; DIAG, clé AUS ui:ln_zentrale_premium ; capture NAV37 au propriétaire avant prod",
+   "note": "DIAG : livraison annoncée 23:15Z ; demandé 22:30Z en réduisant (tuiles, cartes, titre d abord ; Ressort HF8 en 2e push) ; capture au propriétaire avant prod",
    "id": "HF9",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
