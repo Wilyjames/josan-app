@@ -1068,3 +1068,14 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - OUI : public/impressum.html et public/datenschutz.html sont remis comme à 4672bbf22b par un 3e commit (pas de réécriture). Au registre : « nom légal voulu, exclu » + ligne d'allowlist pour les mesures sans nom.
 - Conflit démo / NOMS-2a sur 4 bancs : résolu en faveur de NOMS-2a.
 - Hotfix Stunden EN PROD 10:50:03Z (index-BEoAD5xm.js, version 22c22dae).
+
+## 2026-11-16T10:53Z · Contrôle Fable M4 (2e Fable, indépendant de celui de M6) — DÉCIDÉ
+Rapport : travail/M4/controle/FABLE-M4-RAPPORT.md. Il confirme M6/CTRL (ln_ma_digital, rollen:loehne_nur_saetze_lesen, 6 freins) et ajoute :
+1. Écran mort MQ_PROFIL (App.jsx:654) : MaProfil, Unterkunft- et Fahrgemeinschaft-Panel jamais montés. → 41 P3 P60, P3 P64, P4 FZ-08 passent de LIVRÉ ÉTEINT à MANQUANT 44 ; FZ-09, P57 part A, 42 P2 I5 = PARTIEL → 44. Les clés ma:startpunkt_meldung et ma:meine_meldungen restent en V5 (sans effet, sans risque). Recherche d'autres zones mortes = tâche 44.
+2. verlauf:ganz : reste « aus » (ordre propriétaire 15.11). Classée HORS-ORDRE. Les clés verlauf* des vagues restent posées mais sans effet visible ; on le dit au propriétaire.
+3. ln:sakra_aendern : SORTIE de V5 → 44, avec son écran P94 et après ma:schutz_kontoart (ordre de la migration 433490:25-26). Rien à ouvrir côté serveur sans geste dans l'app.
+4. notify:id_stabil (notify/index.ts:532, « ein ») : CTRL la classe avant V5 ; les scanners doivent lire supabase/functions/. Sans classement, elle attend.
+5. kv.spiegel_fehler_alarm et planung:archivierte_woche_gesperrt : CTRL vérifie leur place dans les vagues.
+6. BILAN : 42 P4 VW-13 → LIVRÉ ALLUMÉ ; 11 MANQUANT → PARTIEL ; 40 P2 C7 contestable → CTRL relit.
+7. 13 portes C15 scharf=false : seule e18_01 est armée (V5b.12) ; les 12 autres restent éteintes → inventaire 44.
+Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:id_stabil) → CTRL donne le nouveau md5 V5+, 2e méthode M6.
