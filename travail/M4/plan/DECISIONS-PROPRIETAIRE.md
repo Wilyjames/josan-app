@@ -874,3 +874,10 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 
 - 2026-11-16T04:14:20Z · PROPRIÉTAIRE, réponse à la question 5 : « Oui ». → l9-l15 ② : GREFFEN 296af8d39b (433720 + 433740, raisons écrites, 0 assert retiré, CTRL CONFORME go5h) ENTRE au 42. L'ASM cueille (rebase trivial, patch-id 52b9f326d531 vérifié), CTRL vérifie et rejoue l9-l15 sur le gel final. Cela ne vaut que pour la question 5. Les questions 1, 2, 3 et 4 (démo, sauvegarde, allumages, LV prod) restent ouvertes.
 - 2026-11-16T04:14:20Z (M4) — garde 4 : le gel final a reçu du code d'écran depuis le contrôle CSS de 98134ac433 (gruppen, P104, HeuteKarten, n91). NAV37 REFAIT la passe CSS complète (20 bancs × 2 passes) sur le gel final avant le staging.
+
+- 2026-11-16T04:15:50Z · ORDRE DU PROPRIÉTAIRE, durable : « Plus jamais tu vas t'arrêter à cause d'une question. S'il y a un problème, tu tranches selon ta recommandation. » → Fin de la règle « une garde rouge = STOP, on attend le propriétaire », et fin des conditions « STOP propriétaire » dans mes verdicts : désormais M4 TRANCHE selon sa recommandation, l'écrit ici, et le train continue. Restent en vigueur (règles posées par le propriétaire, ce ne sont pas des questions) : jamais de DELETE en prod, pas de paie par SQL, staging avant prod, refus du propriétaire, et un UPDATE app_config en prod (allumage) seulement sur sa phrase. Les allumages suivent leur propre voie et ne bloquent aucun train.
+- 2026-11-16T04:15:50Z (M4) — QUESTIONS OUVERTES TRANCHÉES selon ma recommandation :
+  1. Démo : les 5 personnes sont traitées comme RÉELLES (prénom et nom remplacés). C'est le choix sûr, la branche démo suit le 44 par fusion.
+  2. SAUVEGARDE-HORS-DEPOT : au TRAIN 45, en tête.
+  3. Allumages du 43 : premier groupe SANS PAIE (ALLUMAGES-43), préparé et contrôlé ; chaque UPDATE app_config attend la phrase du propriétaire, sans retenir le 43.
+  4. LV imports (LvLosePanel, LvWaechter, défauts déjà en prod) : ENTRENT AU 42. 7c2c3296fc CONFORME, cueilli après GREFFEN, NAV37 visuel des 2 écrans LV, puis garde 4 refaite sur ce gel final.
