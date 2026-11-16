@@ -149,6 +149,13 @@ describe("la puce et le raccord, derrière l'interrupteur", async () => {
       expect(an).toContain("Projektierung");
       expect(html(createElement(SchichtProjektierung, { z, drole: "lohn" }))).toBe("");
       expect(html(createElement(SchichtProjektierung, { z: { sipla: "4711" }, drole: "einsatzleiter" }))).toBe("");
+      // « Chaque planification commence par le Sicherungsplan » : dans le détail d'une Schicht (le personnel
+      // du jour est donné), une Schicht sans numéro de plan le dit ; pas pour un profil sans la vue.
+      const ohne = html(createElement(SchichtProjektierung, { z: { sipla: "" }, drole: "einsatzleiter", datum: "2026-03-10", personen: [] }));
+      expect(ohne).toContain('data-stand="ohne_sipla"');
+      expect(ohne).toContain("Kein Sicherungsplan eingetragen");
+      expect(ohne).toContain("Jede Planung beginnt mit dem Sicherungsplan");
+      expect(html(createElement(SchichtProjektierung, { z: { sipla: "" }, drole: "lohn", datum: "2026-03-10", personen: [] }))).toBe("");
       expect(html(createElement(ProjektierungAnschluss, { weeks: [], drole: "einsatzleiter", oeffneZiel: () => true }))).toBe("");
     } finally { _readFromFuerBank(null); }
   });
