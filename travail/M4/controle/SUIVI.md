@@ -1744,3 +1744,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 04:54Z — LIENS avec LV 852d1a0f0e (DIAG) : CONFORME (outil = commit ; lauf4 243/245, anciens seulement ; liens ⑦ ⑧ verts). register-v5-rendu-browser sur 6dc58cf70c : 104/104. GARDE 1 VERTE à la cueillette de 852d1a0f0e.
 
 ## 05:00Z — GARDE 1 VERTE. GEL FINAL 42 = 852d1a0f0e562b5fbf9c7be98a65159541a3950a (FF depuis 6dc58cf70c, même sha que le commit DIAG CONFORME). LISTE-42 : 25 md5 = 225f08f32e7a.
+
+## 05:09Z — INFO M4 : HOTFIX LV EN PRODUCTION 05:01:08Z (err24 +2 = 0). 42 staging : 25 migrations posées (rc=0, 25/25), front à venir avec la garde 4.
