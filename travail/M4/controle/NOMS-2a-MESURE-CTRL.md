@@ -1,0 +1,262 @@
+# NOMS-2a — mesure indépendante CTRL (2026-11-16T10:07:56Z) — chemins et comptes seuls, AUCUN nom
+
+## Méthode (reproductible, liste jamais écrite dans le dépôt ni le bus)
+- Liste CTRL = chaînes de ≥ 2 mots tirées de deux sources du dépôt à 4672bbf22b : scripts/handbuch/inhalt/unterweisung/teilnehmer.mjs (FERN_TEILNEHMER, 44) et l'ALIASES de scripts/build-schein-archive.py (clés + alias, 87). Union = 120 chaînes. 1 a été retirée : un gabarit « <mot> X » (dernier mot d'une lettre), qui n'est pas un nom → **119**.
+- Comptage : python, re.escape, sans casse, sur `git show <rev>:<fichier>` ; et `git grep -l -i -F -f` pour l'arbre entier.
+- Ce n'est PAS la liste de 123 noms de M5 (hors dépôt). Les deux mesures sont donc indépendantes.
+
+## Portée NOMS-2a (72 fichiers touchés, 4672bbf22b..70fd86d20a, 3 commits, base ancêtre OK)
+- Avant : **905** occurrences. Après : **1**, dans src/lib/dispo/__tests__/wortlaut-528-namen-entschieden.test.js. C'est le bloc déplacé voulu (NOMS-A), comme le dit M5.
+- **0 occurrence hors du 528. CONFORME**, en accord avec M5 e6rv.
+
+## HORS portée — À SIGNALER
+Sur l'arbre entier, des fichiers contiennent encore au moins une chaîne de la liste CTRL : **350 à 4672bbf22b → 309 à 70fd86d20a**. Parmi eux, **237 ne sont pas dans REGISTRE-NOMS.md**. Le registre ne couvre que les 140 fichiers du lot « nom neutre ».
+- Les noms viennent presque tous de l'ALIASES. Ils ne sont pas dans teilnehmer.mjs. Au total : 23 chaînes distinctes dans src/. Les 2 plus fréquentes sont dans 62 et 51 fichiers.
+- Répartition (70fd86d20a) : docs/AUTOPILOT 159 · src/modules 54 · src/__tests__ 43 · src/lib 18 · docs/TEST-ULTIME 10 · scripts/v10 4 · src/diagnose 2 · scripts/handbuch 2 · autres.
+- Dans src/, il y a aussi du CODE D'APP : src/legacy/App.jsx, src/lib/demoData.js, src/styles.js, des repositories (bestaetigung, lohn, material, unterkunft, verwaltung, fuhrpark, kraftstoff, notifications, fahrgemeinschaft), src/diagnose/*.json.
+- Contrôle des chemins : aucun chemin ne contient un mot (≥ 4 lettres) de la liste.
+
+Reco CTRL :
+- (1) NOMS-2a reste CONFORME dans sa portée.
+- (2) M5 étend le REGISTRE à l'arbre entier, avec sa liste de 123 + teilnehmer.mjs + ALIASES. Cela ouvre une vague NOMS-3 (app + bancs hors lot) au 44, avec le même seul écrivain.
+- (3) Le code d'app passe en premier.
+- Rien ne bloque le 43.
+
+## Liste des 237 chemins hors registre (70fd86d20a)
+- RAPPORT-m1-ba-04-chantier-2-1111.md
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X04-LOHNMONAT-LO-SETZEN/fix/rouge.txt
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/ABW-X14-ACCOUNT-02-O1/fix/rouge.txt
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/CATALOGUE-100SI-RELEVE/CATALOGUE-100SI-RELEVE-2026-10-22T12-07-39-044Z.json
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/M01-SCHICHT-FROID-V2/m01-froid-v2-2026-10-23T03-37-10-151Z.json
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/SUITE-COMPLETE-FUSION/suite-brute.txt
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/T15-objet/chefin.json
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/T15-objet/master.json
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/X16-LANG-HAUSWORT/fix/rouge.txt
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/chap3-journal/chap3-reprise-droits-2026-10-24T17-44-38-201Z.json
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/chap3-journal/chap3-reprise-droits-2026-10-24T17-50-46-760Z.json
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/chap3-journal/chap3-reprise-droits-2026-10-24T17-51-33-286Z.json
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/chap3-journal/chap8-verlauf-bonus-2026-10-22T12-21-41-402Z.json
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/t15-variants-detail/variants-detail-2026-10-25T08-12-15-510Z.json
+- docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/REGLE-DOPPELBELEGUNG.md
+- docs/AUTOPILOT/CLAUSE-377-FUSION-2026-10-07/bericht.json
+- docs/AUTOPILOT/CLAUSE-377-FUSION-2026-10-07T19-45-04Z/bericht.json
+- docs/AUTOPILOT/CPU-2210/ABW-CPU-SIGNAL-FANOUT/rouge.txt
+- docs/AUTOPILOT/EXT-11/RENDU-EXT-11.md
+- docs/AUTOPILOT/IMPORT-440-INVENTAR.md
+- docs/AUTOPILOT/INVENTAR-ANFORDERUNGEN-06-10-BIS-07-10.md
+- docs/AUTOPILOT/LISTEN-512/revue-apres.json
+- docs/AUTOPILOT/LISTEN-512/revue-avant.json
+- docs/AUTOPILOT/LN-511/apres-drei-schirme-mesure.json
+- docs/AUTOPILOT/REPRISE-2026-10-01/memoire/anhoerung-db-vergabesperre.md
+- docs/AUTOPILOT/REPRISE-2026-10-01/memoire/db-anlage-cockpit-reprise.md
+- docs/AUTOPILOT/REPRISE-2026-10-01/memoire/lexware-zuordnung-mecanique.md
+- docs/AUTOPILOT/REPRISE-2026-10-01/suite-6ed1c25b-34-rouges.txt
+- docs/AUTOPILOT/REPRISE-2026-10-02.md
+- docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/06.json
+- docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S07.confirm.json
+- docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S07.fix.json
+- docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S21.confirm.json
+- docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S21.fix.json
+- docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S36.confirm.json
+- docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S21.fix.json
+- docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.html
+- docs/AUTOPILOT/V10/ABBILDUNG/verwaltung.html
+- docs/AUTOPILOT/V10/BAUJOURNAL.md
+- docs/AUTOPILOT/V10/FEHLER-GESEHEN-2026-09-05.md
+- docs/AUTOPILOT/V10/KAMPAGNE-STAND.json
+- docs/AUTOPILOT/V10/R11-A2-CHIFFRE-SUIVI-PROBE.json
+- docs/AUTOPILOT/V10/R11-A5-QUANTITE-ZERO-PROBE.json
+- docs/AUTOPILOT/V10/R11-A5-RUECKGABE-PLAFOND-PROBE.json
+- docs/AUTOPILOT/V10/R11-DEUXIEME-PASSAGE-SEC.json
+- docs/AUTOPILOT/V10/R11-TEST61-UMBUCHUNG-PROBE.json
+- docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE3-A9.json
+- docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE4-A9.json
+- docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE4-R01.json
+- docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE5-NAVI.json
+- docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE9-R01.json
+- docs/AUTOPILOT/V10/SCHIRM-COULOIR-A-RONDE9-R07.json
+- docs/AUTOPILOT/V10/SCHIRM-DIAG-VOIE5.json
+- docs/AUTOPILOT/V10/SCHIRM-KONF-VOIE1-CHECK.json
+- docs/AUTOPILOT/V10/SCHIRM-N378-VERT.json
+- docs/AUTOPILOT/V10/SCHIRM-VOIE4-VERIF2.json
+- docs/AUTOPILOT/V10/VT10F-NEU-a9-r07-dokumente.json
+- docs/AUTOPILOT/VT2609/LAUF-4/BANC-ESSAI/SCHNAPPSCHUSS-BANC-2026-11-25.json
+- docs/AUTOPILOT/VT2609/LAUF-4/BANC-ESSAI/SCHNAPPSCHUSS-BANC-2026-11-26.json
+- docs/AUTOPILOT/VT2609/LAUF-4/BANC-ESSAI/SCHNAPPSCHUSS-BANC-2026-11-27.json
+- docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M3-HARMONIE-GROUPES.jsonl
+- docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M3-HARMONIE.jsonl
+- docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-2026-11-26.jsonl
+- docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-2026-11-27.jsonl
+- docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-2026-11-28.jsonl
+- docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-2026-11-29.jsonl
+- docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-2026-11-30.jsonl
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHIRM-HARMONIE.jsonl
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-11-25.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-11-26.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-11-27.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-11-28.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-11-29.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-11-30.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-01.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-02.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-03.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-04.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-05.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-06.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-07.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-08.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-09.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-10.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-11.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-12.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-13.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-14.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-15.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-16.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-24.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-25.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-26.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-12-31.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2027-01-04.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2027-01-06.json
+- docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2027-01-07.json
+- docs/AUTOPILOT/VT2609/PROBE/U-SCHIRME/BEWEIS-U-assistent-befehl.jsonl
+- docs/AUTOPILOT/VT2609/PROBE/U-SCHIRME/BEWEIS-U-datencenter-zu-klaeren.jsonl
+- docs/AUTOPILOT/VT2609/PROBE/U-SCHIRME/BEWEIS-U-machbarkeit.jsonl
+- docs/AUTOPILOT/VT2609/PROBE/U-SCHIRME/BEWEIS-U-zeiterfassung.jsonl
+- docs/BA04-LN-1111/g9d.mjs
+- docs/BA04-LN-1111/welt-ln.mjs
+- docs/EINSATZSTEUERUNG/JOURNAL.md
+- docs/FINAL-ACCEPTANCE-REPORT.md
+- docs/TEST-ULTIME/ABDECKUNG.md
+- docs/TEST-ULTIME/DATA-LINEAGE.md
+- docs/TEST-ULTIME/EVENT-EFFECT.md
+- docs/TEST-ULTIME/INVARIANTS.md
+- docs/TEST-ULTIME/PASS-REGISTRY.md
+- docs/TEST-ULTIME/RETEST-QUEUE.md
+- docs/TEST-ULTIME/STATE-DIFFS.md
+- docs/TEST-ULTIME/SZENARIEN.md
+- docs/TEST-ULTIME/TEST-DATA.md
+- docs/TEST-ULTIME/WORTLAUT-COVERAGE.md
+- docs/TRAIN6/NUR-PDF-UND-OEFFENBAR/exigence1-rouge-avant-correctif.txt
+- l208-sweep-F.json
+- scripts/css-mobil/a-kopf-vorher.json
+- scripts/css-mobil/a-kopf.json
+- scripts/dispo-fusion-kw41-42.mjs
+- scripts/ext11/befunde-captures.mjs
+- scripts/handbuch/maskieren-im-fenster.js
+- scripts/stammdaten/fit-bereinigen.mjs
+- scripts/v10/schirm/proben/lese-postfach-375-nach-311.schirm.mjs
+- scripts/v10/schirm/proben/s07-08-09-konf2-voie3.schirm.mjs
+- scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2b.schirm.mjs
+- scripts/v10/schirm/proben/s66-registerimport-voie4.schirm.mjs
+- src/__tests__/agenten-fix-app-boot-ablauf-und-refus-uebersetzt.test.js
+- src/__tests__/agenten-fix-m8-ronde9-k1949-tisch-ohne-messung-2026-09-04.test.js
+- src/__tests__/agenten-reset-september-werkzeug.test.js
+- src/__tests__/agenten-zeugen-wiederherstellen.test.js
+- src/__tests__/audit.storno-fahrgemeinschaft.test.js
+- src/__tests__/audit.storno-kraftstoff.test.js
+- src/__tests__/bugs947/l04/S079-7.test.js
+- src/__tests__/excel-import-zuruecknehmen.test.js
+- src/__tests__/excel-import-zusammenfuehren.test.js
+- src/__tests__/hotfix4-signatur-pad-layout.test.jsx
+- src/__tests__/interaktion.assistent-dokumente.test.js
+- src/__tests__/interaktion.fahrgemeinschaft-empfehlung.test.js
+- src/__tests__/interaktion.urlaub-freigabe.test.js
+- src/__tests__/interaktion.vortag-absenz.test.js
+- src/__tests__/l-revue-b-1111/p098-2-prepfile-erlaubt.test.js
+- src/__tests__/lauf4/befunde-08-die-glocke-der-antwort-ohne-identitaet.test.js
+- src/__tests__/lauf4/harmonie-coque-menu.test.js
+- src/__tests__/lauf500.familie01.test.js
+- src/__tests__/lauf500.familie01b.test.js
+- src/__tests__/m2-p067-6-1111/demo-tausch-eine-quelle-pglite.test.js
+- src/__tests__/mod-gemeinsam-1111/modulsuche-eine-kaputte-zeile.test.js
+- src/__tests__/mod-zeitbefund-1111/p062-korrektur-kategorie-tippen.test.js
+- src/__tests__/mod-zeitbefund-1111/p092-ist-zukunft-freigabe.test.js
+- src/__tests__/n393-der-arbzg-schluessel-wurde-nie-normalisiert.test.js
+- src/__tests__/parcours-029-1111/stamm-umbenennen-ohne-recht.test.js
+- src/__tests__/parcours-030-1111/lupe-antrag-roher-typ.test.js
+- src/__tests__/parcours-033-1111/rueckzahlung-fall-datum-und-grund.test.js
+- src/__tests__/parcours-033-1111/suche-tag-der-schicht.test.js
+- src/__tests__/parcours-092-1111/ist-zukunft-freigabe.test.js
+- src/__tests__/parcours-098-1111/lohnabrechnung-nur-pdf-foto.test.js
+- src/__tests__/preuves-1111/p068-azk-ungueltig.test.js
+- src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.sonde.mjs
+- src/__tests__/szenario200.02-plan.test.js
+- src/__tests__/szenario200.04-bureaux.test.js
+- src/__tests__/u-app1-d-1111/p056-lohnabrechnungen.test.js
+- src/__tests__/u-prep1-1111/p026-1.test.js
+- src/__tests__/u-prep1-1111/p026-4.test.js
+- src/__tests__/u-prep1-1111/p041-v2.test.js
+- src/__tests__/w-kw44-dispo/anlegen-false-erfindet-keine-fiche.test.js
+- src/__tests__/zero-ouv-1111/p030-lupe-antrag-roher-typ.test.js
+- src/__tests__/zero-ouv-1111/p033-rueckzahlung-fall-datum-und-grund.test.js
+- src/__tests__/zero-ouv-1111/p033-suche-tag-der-schicht.test.js
+- src/__tests__/zero-p051-075/p068-lohn-akteur-name.test.js
+- src/diagnose/gate-sweep.json
+- src/diagnose/seiten-abdeckung.json
+- src/legacy/App.jsx
+- src/lib/__tests__/bereitschaft.test.js
+- src/lib/__tests__/impakt.test.js
+- src/lib/__tests__/n325-der-stille-filter-nannte-seinen-grund-nicht.test.js
+- src/lib/__tests__/z6-was-zur-unterschrift-wartet.test.js
+- src/lib/__tests__/z8-ein-ln-umfasst-alle-kaesten.test.js
+- src/lib/demo/__tests__/wortlaut-484-die-demo-erklaert-die-app.test.js
+- src/lib/demo/altSchirme.demodata.js
+- src/lib/demo/zwillingKette.demodata.js
+- src/lib/demoData.js
+- src/lib/dispo/__tests__/kw42-klassor-8-alle-namen.test.js
+- src/lib/dispo/__tests__/kw42-klassor-8-hiba-ohne-wochenendkopf.test.js
+- src/lib/dispo/__tests__/okt-entscheidungen.test.js
+- src/lib/dispo/__tests__/wortlaut-528-namen-entschieden.test.js
+- src/lib/dispo/wocheErsetzenPlan.js
+- src/lib/fitElba/__tests__/bereinigen-09-10.test.js
+- src/lib/format.js
+- src/lib/sakra-mappe.js
+- src/modules/antraege/__tests__/agenten-axe-r03-a1-a4-a10-a12-a15-rechte-ausloeser-zeit-wortlaut.test.js
+- src/modules/antraege/__tests__/agenten-axe-r03-a3-a5-a6-vorschuss-leben-raender-wiederholung.test.js
+- src/modules/antraege/__tests__/ba09-e1-storno-gleicher-monat.test.js
+- src/modules/antraege/demoSonstige.js
+- src/modules/audit/__tests__/suche-quellen-qm.test.js
+- src/modules/bestaetigung/__tests__/agenten-axe-r09-a1-a13-a15-prokura-und-spur.test.js
+- src/modules/bestaetigung/__tests__/agenten-axe-r09-a2-a3-a11-a12-kette-leben-geld-zeit.test.js
+- src/modules/bestaetigung/__tests__/agenten-axe-r09-a4-a5-a6-a7-a10-a14-und-quer.test.js
+- src/modules/bestaetigung/__tests__/agenten-nachspiel-bestaetigung-erfassen-spur.test.js
+- src/modules/bestaetigung/__tests__/agenten-r09-nachtraegliche-woche.test.js
+- src/modules/bestaetigung/__tests__/einsatzleitung-entscheidet-und-nimmt-zurueck.test.js
+- src/modules/bestaetigung/__tests__/repository.test.js
+- src/modules/bestaetigung/__tests__/rueck.test.js
+- src/modules/dateien/__tests__/agenten-axe-r21-a2-a3-a13-die-verfolgte-datei.test.js
+- src/modules/dateien/__tests__/agenten-axe-r21-a4-a11-a12-a15-osmose-geld-zeit-wortlaut.test.js
+- src/modules/dateien/__tests__/logic.test.js
+- src/modules/datencenter/__tests__/sim5-x16-lang-ein-hauswort-wird-uebersetzt.test.jsx
+- src/modules/dispoteam/__tests__/p047-team-schirm-browser.test.js
+- src/modules/dokumentation/__tests__/dokumentation-logik.test.js
+- src/modules/einsatzsteuerung/logic.js
+- src/modules/fuhrpark/__tests__/logic.test.js
+- src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx
+- src/modules/ln/__tests__/agenten-ln-spur-einreichen.test.js
+- src/modules/ln/__tests__/wortlaut-nur-pdf-der-sakra-lud-ein-umbenanntes-foto-hoch.test.js
+- src/modules/lohn/__tests__/agenten-konf2-S07-die-glocke-lag-hinter-den-initialen.test.js
+- src/modules/maTeamB1/__tests__/team-gesendet-host.test.js
+- src/modules/material/__tests__/n261-die-reichweite-des-stornos-stand-nirgends.test.js
+- src/modules/material/__tests__/n264-eine-zeile-nannte-einen-traeger-fuer-zwei.test.js
+- src/modules/material/__tests__/n317-der-grund-wurde-fuer-ein-verweigertes-storno-verlangt.test.js
+- src/modules/material/components/MaterialVerfolgung.jsx
+- src/modules/material/logic.js
+- src/modules/mitteilungen/__tests__/chatListe.test.js
+- src/modules/notifications/__tests__/mod-notifications-1111-besen-krankmeldung.test.js
+- src/modules/notifications/__tests__/r33-zuruecknehmen-nur-wenn-etwas-offen.test.jsx
+- src/modules/unterkunft/__tests__/konzept-repository.test.js
+- src/modules/unterkunft/__tests__/r33-negative-ruhezeit-ist-doppeleinsatz.test.js
+- src/modules/unterkunft/__tests__/sim5-a15-freigegeben-sonne-chez-le-ma.test.js
+- src/modules/unterkunft/__tests__/sim5-a15-le-plan-decide-le-manager-cherche.test.js
+- src/modules/unterkunft/__tests__/suche-quellen-unterkunft.test.js
+- src/modules/verwaltung/__tests__/agenten-konf2-S21-die-spalte-die-die-sonde-nie-las.test.js
+- src/modules/verwaltung/__tests__/messung-k1728-ablaufmelden-nicht-am-boot.test.js
+- src/modules/verwaltung/__tests__/n215-das-erfundene-minus.test.js
+- src/modules/verwaltung/__tests__/r33-einladung-adresse-korrigiert-und-doppelt.test.js
+- src/modules/verwaltung/__tests__/r33-urlaubskonto-jahr-und-zuordnung.test.js
+- src/modules/verwaltung/__tests__/repository.test.js
+- src/modules/verwaltung/antragZuordnung.js
+- src/styles.js
