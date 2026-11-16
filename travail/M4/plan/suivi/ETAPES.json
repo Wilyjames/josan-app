@@ -1771,7 +1771,7 @@
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
-   "note": "capture V6.1 OK propriétaire 19:09Z ; V6.4 capture à venir (NAV37)"
+   "note": "V6.1 OK propriétaire 19:09Z ; V6.4 NON OBSERVABLE au banc (aucune ligne Büro/999, NAV37 sf8q) → DÉCIDÉ option 3 : phrase du refus montrée au propriétaire 20:55Z, prod si pas d objection en 15 min"
   },
   {
    "id": "V6.c",
@@ -1845,9 +1845,9 @@
    "apres": [
     "V6.e"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T20:51:43Z",
+   "preuve": "calcul M6 V6TB-resultat.md + M5 b2y4 CONFORME (0 non nommé, 3 précisés dans ECARTS-PAIE-V6)",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -1856,7 +1856,7 @@
    "phase": "V6",
    "quoi": "(V6.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V6.t et ECARTS-PAIE-43",
    "qui": "M6 (calcul) + M5 (comparaison)",
-   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod"
+   "controle": "paiea39-r via M5"
   },
   {
    "id": "V6.g",

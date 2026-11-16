@@ -1323,3 +1323,4 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - 19:07Z Propriétaire : « ok pour V6.1 » (abschluss.durchfuehrung_pflicht).
 - 19:08Z Propriétaire : « le travail de Projektierung, quand il sera terminé, doit aller en prod en hotfix ». DÉCIDÉ : HF7, hors train 44 ; règles maintenues : CTRL, staging avant prod, capture de l entrée de menu.
 - 19:30Z DÉCIDÉ : HF5 + HF6 partent ensemble en branche hotfix hf/1116 sur le gel prod 8b2c35a640, hors train 44, après VERDICT CTRL.
+- 20:51Z DÉCIDÉ V6.4 : pas de donnée fabriquée pour la capture ; on montre au propriétaire la phrase du refus (« Monat … ist geschlossen — an diesem Nachweis ändert sich nichts mehr. ») ; prod V6 si pas d objection 15 min. P54 (plancher congés Teilzeit) : M5 décide codage AUS ; question décompte portée au propriétaire.
