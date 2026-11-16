@@ -22,6 +22,7 @@ import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from 
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent, zahlAusDe } from "../../../lib/format.js";
+import { nachtraegeFuerStreifen, nachtragPeriodeAn } from "../nachtragPeriode.js";   // T44 · 42 PN-18 : le bandeau suit la période, ÉTEINT
 import { kostenZuordnen } from "../../../lib/befehle.metier.js";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js"; import { unterkunftBelegungenAufloesen } from "../sammler.js";
@@ -919,21 +920,23 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
 //  ausgewiesen ICI, à part — les colonnes des Baustellen restent le
 //  miroir exact des Rechnungen (l'invariant n°97 ne bouge pas).
 // ============================================================
-function NachtragErloesStreifen() {
+function NachtragErloesStreifen({ periode = null, anker = null } = {}) {
   const q = useQuery({ queryKey: [...PROJEKTE_QK, "erloes"], queryFn: async () => ({
     projekte: await projekteRepository.liste(),
     nachtraege: await projekteRepository.nachtraege(),
   }) });
   const zeilen = useMemo(() => {
     const projekte = (q.data && q.data.projekte) || [];
-    const genehmigt = ((q.data && q.data.nachtraege) || [])
-      .filter((n) => n.status === "genehmigt" || n.status === "abgerechnet");
+    //  T44 · 42 PN-18 : derrière `statistik:nachtrag_periode`. AUS : tous les
+    //  Zeiträume, exactement comme aujourd'hui. AN : la période choisie, jugée
+    //  par le MÊME `inPeriode` que les colonnes — une seule source.
+    const genehmigt = nachtraegeFuerStreifen((q.data && q.data.nachtraege) || [], periode && anker ? (d) => inPeriode(d, periode, anker) : null);
     return projekte.map((p) => {
       const eigene = genehmigt.filter((n) => n.projektId === p.id);
       const summe = eigene.reduce((s, n) => s + (n.betrag || 0), 0);
       return summe > 0 ? { id: p.id, label: p.titel || p.pnr || "—", kunde: p.kunde, summe, anzahl: eigene.length } : null;
     }).filter(Boolean);
-  }, [q.data]);
+  }, [q.data, periode, anker]);   /* des VALEURS, pas une fonction : une lambda neuve à chaque rendu relancerait le calcul à chaque rendu */
   if (!zeilen.length) return null;
   const gesamt = zeilen.reduce((s, z) => s + z.summe, 0);
   return (
@@ -954,7 +957,7 @@ function NachtragErloesStreifen() {
           <span className="tnum">{euro(z.summe)}</span>
         </div>
       ))}
-      <div className="fns">{tt("zusätzlicher Erlös der Maßnahmen (Modul Projekte)")} — {tt("alle Zeiträume, nicht auf die gewählte Periode begrenzt")}</div>
+      <div className="fns" data-anker="statistik.nachtrag-streifen-fuss">{tt("zusätzlicher Erlös der Maßnahmen (Modul Projekte)")} — {tt(nachtragPeriodeAn() && periode && anker ? "nur die gewählte Periode" : "alle Zeiträume, nicht auf die gewählte Periode begrenzt")}</div>
     </div>
   );
 }
@@ -1304,7 +1307,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
           {/* n°108 : les NACHTRÄGE genehmigt/abgerechnet — l'Erlös supplémentaire
               des Maßnahmen, ausgewiesen à part (les colonnes Baustellen restent
               le miroir exact des Rechnungen, n°97). */}
-          <NachtragErloesStreifen />
+          <NachtragErloesStreifen periode={periode} anker={anker} />
 
           {/* 03.09.2026 · K-1677 — la pastille se tient JUSTE AU-DESSUS du
               tableau dont la colonne « Kraftstoff » et sa Summe additionnent
