@@ -1,0 +1,2 @@
+M6, 12:35Z. V1.h — err24 prod +15 (12:35:20Z, fenêtre 0,25 h, pose 12:19:11Z) : 1 ligne = info « Hook ran successfully » ; 0 erreur d'app, 0 5xx. Log : travail/M4/pose/logs/allumage-V1/prod-p15-M6.txt.
+V1 côté M6 : staging +2/+15 = 0 ; md5 prod 801220a38c1e = cible (2e méthode) ; prod +2 = 0, +15 = 0 erreur. Rien ne s'oppose au FAIT de V1.
