@@ -266,7 +266,7 @@ export default function DokumentAnsicht({
   //   onKorrigieren(id, aenderungen, { von }) → { refus } | { geaendert: n }
   // Sans ce fil, le mode « Bearbeiten » n'existe pas — un bouton sans porte
   // serait un geste mort (audit des gestes morts).
-  onKorrigieren,
+  onKorrigieren, sakraPruefen = null, // P94 (T42) : `sakraPruefen(d)` → null | refus — le Sakra modifie sans `darfSchreiben` (sakraAendern.js) ; absent = hier
   // Wortlaut 263 ⑥ — le LN signé revient au Leistungsnachweis-Manager :
   //   onZurueckAnManager(id, { von }) → { refus } | { dateiId, gemeldet }
   // C'est le geste EXPLICITE du receveur ; le retour automatique de la
@@ -583,8 +583,8 @@ export default function DokumentAnsicht({
   // un « Bearbeiten » définitivement grisé qui répondrait « ce n'est pas un
   // Leistungsnachweis » serait du bruit, pas un motif.
   const istLnw = istLnwVorlage(G.id);
-  const korrekturNein = onKorrigieren && darfSchreiben && istLnw ? korrekturPruefen(G, d) : null;
-  const korrekturOffen = !!onKorrigieren && darfSchreiben && istLnw;
+  const korrekturNein = onKorrigieren && (darfSchreiben || sakraPruefen) && istLnw ? (sakraPruefen ? sakraPruefen(d) : korrekturPruefen(G, d)) : null;
+  const korrekturOffen = !!onKorrigieren && (darfSchreiben || typeof sakraPruefen === "function") && istLnw;
   const kannKorrigieren = korrekturOffen && !korrekturNein;
   // ------------------------------------------------------------
   //  Wortlaut 263 ⑥ — LE LN SIGNÉ REVIENT AU LEISTUNGSNACHWEIS-MANAGER.
