@@ -228,7 +228,7 @@ Lu sur le gel 4672bbf22b : 20261110120000_ma_eigen_schreiben_nur_eigene_zeile.sq
 - Cas É4 : le Brutto MONTE, comme écrit. Le sens était nommé ; la condition est précisée ici.
 
 
-## PRÉCISION V4.tb (M5, 16.11.2026 ~17:08Z, après le mois témoin réel de M6)
+## PRÉCISION V4.tb (M5, 16.11.2026 17:05Z, après le mois témoin réel de M6)
 - `lohn:buero_fixgehalt_unbezahlt` a DEUX formes, toutes deux nommées par la clé :
   1. **apparition** : sur la ligne Büro de TOUTE personne en Fixgehalt (`modus: "fix"`), le champ `fixgehalt` (base du retrait) apparaît. C'est un nombre, recopié de la Kondition (buero.js l.951, gel 4672bbf22b). Le payé (`betrag`) ne bouge pas. Aucun écran, PDF ni export ne lit ce champ : seul le retrait le lit (l.1305-1306).
   2. **baisse** : seulement s'il y a un jour ouvré non payé dans le mois (ligne 3 du tableau).
