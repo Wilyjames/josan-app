@@ -920,3 +920,9 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T06:39:18Z (M4) — tête du 43 = e1ba6361e4 (⑦ + nom neutre, merge-tree pur). Atteignabilité du groupe 1 prouvée (M5) et vérifiée (CTRL).
 
 - 2026-11-16T07:06:22Z (M4) — ALLUMAGE n°47 MT-10 material:stueck_familien = "an" EN PRODUCTION à 07:06:04Z (staging 06:59:44Z, err24 staging = 0). err24 prod +2 et +15 à suivre. Retour écrit dans le VERROU.
+
+- 2026-11-16T07:20:19Z (M4) — 43 :
+  1. Les 4 pièces DIAG sont rendues. rueck f64e1a7a61 et recht-entzogen a3ae335ce0 passent au contrôle de CTRL.
+  2. Les 10 cellules rueck du 29.11 en MONDE sont ACCEPTÉES. C'est honnête : la semaine n'existe pas encore au 28.11.
+  3. Le chantier des alias (personVon apprend « Mitarbeiter N » : 862 gestes, 22 jours) et la pièce 3 bis (erfassen-6) vont au TRAIN 44, dans l'ordre : banc rouge, puis personVon, puis rejeu des 22 jours, puis 3 bis si elle reste utile. Recommandation M6 retenue.
+  4. n°47 : la capture d'après-allumage existante (moitié ALLUMÉE de la série f00a207164) SUFFIT. Pour les allumages suivants, NAV37 reçoit la carte read_from EXACTE de la prod : travail/M4/controle/read-from-prod-20261116T0720Z.json (clés et valeurs d'interrupteur seules, vérifiées sans nom).
