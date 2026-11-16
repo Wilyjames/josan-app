@@ -126,5 +126,182 @@ Le propriétaire veut : des phrases courtes, en français simple, l'heure de Ber
 
 Jusqu'au signal du propriétaire « M6 reprend », M4 continue (HF2.e en premier). Au signal : M4 arrête tout geste, écrit l'heure exacte de l'arrêt et la dernière étape FAITE en bas de ce fichier (§ 12), et M6 reprend à l'étape suivante d'ETAPES.json.
 
-## 12. JOURNAL DE PASSAGE
+## 12. JOURNAL DE PASSAGE (voir aussi § 20)
 - 14:20Z : document rédigé et envoyé par M4. Dernière étape FAITE : V2.c (FEU V2) / HF2.c ; en cours : HF2.d (err24 +15 staging ≈14:25Z).
+
+---
+# PARTIE 2 — COMPLÉMENTS (demande du propriétaire 14:2xZ : « tu as oublié beaucoup de choses, complète »)
+
+## 13. HISTORIQUE COMPLET
+- **Tout mon Verlauf** (6 458 messages, nettoyé : noms masqués « <nom retiré> », 0 adresse, 0 jeton ; sorties brutes d'outils retirées) : `travail/M4/TRANSFERT/verlauf/M4-complet-1116.md`. Les Verlauf des autres fenêtres du compte M4 (au 14.11) : `travail/M4/TRANSFERT/verlauf/*.md`. Dossier de transfert du 14.11 : `travail/M4/TRANSFERT/LISEZMOI.md`, `PROMPT-M6.md`, `BRANCHES.txt`.
+- **Chronologie du 16.11 (Z)** :
+  - 04:15 ordre durable « plus jamais t'arrêter pour une question, tranche ».
+  - 05:01 hotfix LV (41) en prod ; 05:32 train 42 en prod (852d1a0f0e).
+  - 06:59–07:06 allumage n°47 material:stueck_familien.
+  - 07:20 carte read_from prod relue (540 clés, 5aa5ab24732f).
+  - 07:54 « J'autorise tous les allumages » ; 07:55:38 « Allume tout directement dans le 43 » → 4 vagues puis V5, V5b, V6.
+  - 08:xx le propriétaire demande « rien oublié ? » → inventaire depuis le code (v1→v3), contre-contrôle M4 (53), 3e passe M6 ; GF en V2, Projekte en V1.
+  - 09:06 front 43 au staging ; 09:22 front 43 en PROD (4672bbf22b, 0 migration) ; 09:37 err24 = 0, 43 TERMINÉ.
+  - 09:40 BILAN 39-42 (426 lignes).
+  - 10:2x hotfix Stunden (capture du propriétaire : nom de Baustelle écrasé par le badge) ; 10:34 staging ; 10:50:03 PROD (index-BEoAD5xm.js, 8b2c35a640) ; +15 = 0.
+  - 10:41 contrôle Fable M6 (10 écarts) ; 10:52 contrôle Fable M4 (7 écarts de plus) ; 11:00 chaîne md5 refaite, 2e méthode M6.
+  - 11:05 « tout suivi dans les moindres détails » → ETAPES.json + suivi.mjs + page du plan.
+  - 11:12–11:21 scanner v4 (hors read_from) ; NOMS-3b/3c/3d CONFORMES, pages légales remises.
+  - 11:47 V1.a CONFORME ; 12:04:23 V1 staging ; 12:19:11 V1 PROD (801220a38c1e) ; 12:34:49 V1 FAITE.
+  - 13:07 V2.a repoussée (NAV37) → plan décalé +65 min ; 13:28 module Projektierung (fenêtre Fable M6) ; 13:30 B3 au staging demandé par le propriétaire (via datencenter).
+  - ≈13:42 capture du propriétaire « Versand unvollständig » → 13:45:48/49 RETOUR mae:client staging+prod ; voie HOTFIX R9 ; 13:49 chaîne sans mae:client (HF2.f) ; 13:55 cause racine (DIAG) ; 14:03 correctif + banc ; 14:07 CTRL CONFORME ; 14:08 migration HF2 + mae:client au STAGING.
+  - 14:0x V2.f2 banc VERT + sonde M4 ; 14:1x essai d'écriture M4 (juge serveur) ; « je ne peux pas, fais-le toi-même » ; 14:17 demande d'Übergabe complète.
+- **Messages du propriétaire aujourd'hui (dans l'ordre)** : nouveautés des trains 39-42 ? · le 43 finit quand ? · après le 43 tout sera allumé ? · J'autorise tous les allumages · Allume tout directement dans le 43 · l'allumage finira quand ? · refais un contrôle d'interrupteurs · le profil Geschäftsführung n'est pas allumé, est-ce dans ton bilan ? · « je ne peux pas vous faire confiance » · où est ton plan de départ, Ist contre Soll ? · bilan contre le plan de départ · rien oublié d'allumer ? Projekte déjà allumé ? · rien oublié du 39 au 42 ? · [capture Stunden] Hotfix · à quoi sert CONTROL ? · lance un agent Fable 5.2 chez M6 · le interrupteur Rechnungsausgang est-il dans le contrôle ? (réponse : oui, déjà allumé : kvs:rechnreg, lies/schreib_zeile.rechnreg, rechnung.register_v5 ; 3 clés factures en V5) · plan complet et détaillé + système de suivi sans erreur · [capture Plan senden] hotfix urgent, prévoir la place du hotfix dans le plan · je ne peux pas, fais-le toi-même · Übergabe complète à M6 · tu as oublié beaucoup, complète.
+
+## 14. TOUT CE QUI EST OUVERT (liste exhaustive tirée d'ETAPES.json à la rédaction)
+| id | phase | quoi | qui | contrôle | après | état |
+|---|---|---|---|---|---|---|
+| HF2.d | Hotfix (voie parallèle) | Staging : migration posée + mae:client remis (14:08Z) ; essai d'écriture M4 au juge serveur (staging true / prod false) ; err24 staging +2/+15 | M4 | M6 + CTRL | HF2.c | EN_COURS |
+| HF2.e | Hotfix (voie parallèle) | Prod : migration 20261116140100, relecture du juge (true), puis mae:client (AVANT e3d68702b159 → APRÈS 801220a38c1e) ; err24 +2/+15 ; chaîne d'origine remise par CTRL | M4 | M6 2e méthode | HF2.d | A_FAIRE |
+| V2.d | V2 | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | V2.c, B3.c | A_FAIRE |
+| V2.e | V2 | err24 staging +2 et +15 = 0 | M4 | M6 relit | V2.d | A_FAIRE |
+| V2.f | V2 | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | V2.d | A_FAIRE |
+| V2.f2 | V2 | Essai de GESTE (R9) : les 4 clés serveur de V2 changent une écriture (plan.sperre_serveur, plansperre.je_funktion, funktion.code_normalisieren, smart.auftragsbuch_server) → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine/fiche témoin (aucune prod) | DIAG (via M6) | CTRL | V2.d | A_FAIRE |
+| V2.g | V2 | Pose PROD : md5 relu AVANT = e3d68702b159, md5 relu APRÈS = 9765349a5688 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | HF2.f, V2.e, V2.f, V2.f2 | A_FAIRE |
+| V2.h | V2 | err24 prod +2 et +15 = 0 | M4 | M6 relit | V2.g | A_FAIRE |
+| V2.i | V2 | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | V2.h | A_FAIRE |
+| B3.a | B3 staging (demande du propriétaire) | Cartes B3 : staging revenu à 337c8678b379 (mae:client remis par HF2.d) → les cartes d'origine AUS 337c8678b379 / EIN ec6b7c6af4b7 (CTRL 5h9n) redeviennent valables ; capture NAV37 sur celles-là | M6.nav37 | CTRL | V2.a | A_FAIRE |
+| B3.b | B3 staging (demande du propriétaire) | Verrou CTRL (4 conditions 7q6j) + journal 1 ligne | M4 | CTRL | B3.a | A_FAIRE |
+| B3.c | B3 staging (demande du propriétaire) | Pose STAGING SEUL de datencenter:nur_sichtbare_quellen = "an" ; lecture avant/après (diff 1, 0 perdue) ; err24 staging +2/+15 | M4 | M6 | B3.b | A_FAIRE |
+| V3.t | V3 | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | V2.i | A_FAIRE |
+| V3.b | V3 | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 37 clés | M4 | CTRL verrou d'ensemble | V3.t | A_FAIRE |
+| V3.c | V3 | FEU écrit de M6 | M6 | — | V3.b | A_FAIRE |
+| V3.d | V3 | Pose STAGING des 37 clés (paie 1/2/4/5) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | V3.c | A_FAIRE |
+| V3.e | V3 | err24 staging +2 et +15 = 0 | M4 | M6 relit | V3.d | A_FAIRE |
+| V3.f | V3 | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | V3.d | A_FAIRE |
+| V3.g | V3 | Pose PROD : md5 relu AVANT = 9765349a5688, md5 relu APRÈS = c04a50d27f08 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | V3.e, V3.f | A_FAIRE |
+| V3.h | V3 | err24 prod +2 et +15 = 0 | M4 | M6 relit | V3.g | A_FAIRE |
+| V3.i | V3 | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | V3.h | A_FAIRE |
+| V4.t | V4 | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | V3.i | A_FAIRE |
+| V4.b | V4 | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés | M4 | CTRL verrou d'ensemble | V4.t | A_FAIRE |
+| V4.c | V4 | FEU écrit de M6 | M6 | — | V4.b | A_FAIRE |
+| V4.d | V4 | Pose STAGING des 33 clés (paie D14 + n°54) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | V4.c | A_FAIRE |
+| V4.e | V4 | err24 staging +2 et +15 = 0 | M4 | M6 relit | V4.d | A_FAIRE |
+| V4.f | V4 | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | V4.d | A_FAIRE |
+| V4.g | V4 | Pose PROD : md5 relu AVANT = c04a50d27f08, md5 relu APRÈS = 1c2af1307ccc (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | V4.e, V4.f | A_FAIRE |
+| V4.h | V4 | err24 prod +2 et +15 = 0 | M4 | M6 relit | V4.g | A_FAIRE |
+| V4.i | V4 | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | V4.h | A_FAIRE |
+| V5.b | V5 | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 165 clés | M4 | CTRL verrou d'ensemble | V4.i | A_FAIRE |
+| V5.c | V5 | FEU écrit de M6 | M6 | — | V5.b | A_FAIRE |
+| V5.d | V5 | Pose STAGING des 165 clés (écrans (165 clés)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | V5.c | A_FAIRE |
+| V5.e | V5 | err24 staging +2 et +15 = 0 | M4 | M6 relit | V5.d | A_FAIRE |
+| V5.f | V5 | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | V5.d | A_FAIRE |
+| V5.g | V5 | Pose PROD : md5 relu AVANT = 1c2af1307ccc, md5 relu APRÈS = 2b8e74f7f7bd (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | V5.e, V5.f | A_FAIRE |
+| V5.h | V5 | err24 prod +2 et +15 = 0 | M4 | M6 relit | V5.g | A_FAIRE |
+| V5.i | V5 | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | V5.h | A_FAIRE |
+| V5b.s | V5b | Staging : les 11 clés de droits une par une + porte e18_01, err24 +2 entre chacune ; contrôle à l'écran | M4 | M6.nav37 + CTRL | V5.i | A_FAIRE |
+| V5b.1 | V5b | PROD : anschlaege:nur_besetzte_rollen ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.s | A_FAIRE |
+| V5b.2 | V5b | PROD : rechte:verdienst_eigen_leer ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.1 | A_FAIRE |
+| V5b.3 | V5b | PROD : koordination:loeschen_nur_poseur ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.2 | A_FAIRE |
+| V5b.4 | V5b | PROD : auth:passwort_zehn ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.3 | A_FAIRE |
+| V5b.5 | V5b | PROD : material:bestand_streng ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.4 | A_FAIRE |
+| V5b.6 | V5b | PROD : unterkunft:schreibrechte ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.5 | A_FAIRE |
+| V5b.7 | V5b | PROD : rechte:modul_kein_gemeinsam ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.6 | A_FAIRE |
+| V5b.8 | V5b | PROD : rechte.je_konto ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.7 | A_FAIRE |
+| V5b.9 | V5b | PROD : rechte:menue_erst_nach_tabelle ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.8 | A_FAIRE |
+| V5b.10 | V5b | PROD : ma:schutz_kontoart ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.9 | A_FAIRE |
+| V5b.11 | V5b | PROD : rollen:loehne_nur_saetze_lesen ; err24 +2 = 0 avant la suivante | M4 | md5 après = attendu (M6 recalcule) | V5b.10 | A_FAIRE |
+| V5b.12 | V5b | PROD : porte C15 e18_01 scharf=true (UPDATE app_state_c15_schalter ; retour scharf=false) — la dernière des droits | M4 | CTRL + M6 | V5b.11 | A_FAIRE |
+| V5b.i | V5b | err24 prod +15 après V5b.12 ; page, PASSATION, propriétaire | M4 | M6 | V5b.12 | A_FAIRE |
+| V6.t | V6 | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | V5b.i | A_FAIRE |
+| V6.r | V6 | Revue paiea39-r de la V6 + nombre des Bußgelder confirmés compté par l'app (preuve FZ-06) | M5 | CTRL | V6.t | A_FAIRE |
+| V6.b | V6 | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 13 clés | M4 | CTRL verrou d'ensemble | V6.r | A_FAIRE |
+| V6.c | V6 | FEU écrit de M6 | M6 | — | V6.b | A_FAIRE |
+| V6.d | V6 | Pose STAGING des 13 clés (paie fin (13 clés, bulletin_bis_heute en dernier)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | V6.c | A_FAIRE |
+| V6.e | V6 | err24 staging +2 et +15 = 0 | M4 | M6 relit | V6.d | A_FAIRE |
+| V6.f | V6 | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | V6.d | A_FAIRE |
+| V6.g | V6 | Pose PROD : md5 relu AVANT = a6889cf710dd, md5 relu APRÈS = 8a606c364d59 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | V6.e, V6.f | A_FAIRE |
+| V6.h | V6 | err24 prod +2 et +15 = 0 | M4 | M6 relit | V6.g | A_FAIRE |
+| V6.i | V6 | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | V6.h | A_FAIRE |
+| T44.1 | Train 44 | 56 points du BILAN (43 MANQUANT + 13 PARTIEL), un lot par point, CONFORME CTRL | M5/M6 lots | CTRL |  | A_FAIRE |
+| T44.2 | Train 44 | P17 zeit:zf_mineurs + lohn_nachweis_festsatz_zeile (décision du propriétaire tracée) | M5 | CTRL |  | A_FAIRE |
+| T44.3 | Train 44 | kv_spiegel azk (geste) → schreib_zeile/lies_zeile.azkeinstellungen | M4 | M5 |  | A_FAIRE |
+| T44.4 | Train 44 | lohn:teamleiter_lesen : un seul geste, 3 droits par l'écran des droits, SANS rejouer 433690 | M4 (par l'écran) | M5 |  | A_FAIRE |
+| T44.5 | Train 44 | lohn:urlaub_kuerzung_entscheidung (par l'écran) | M4 | M5 |  | A_FAIRE |
+| T44.6 | Train 44 | NOMS-1, NOMS-2a, NOMS-3b (b10add90a6 CONFORME), NOMS-3b', NOMS-3c ; les 2 sources de noms sortent du dépôt | M5 / M1.liaison-m3 | CTRL |  | A_FAIRE |
+| T44.7 | Train 44 | APPCONFIG-SANS-SESSION : plus de GET app_config sans session (401) | lot 44 | CTRL |  | A_FAIRE |
+| T44.9 | Train 44 | Écran mort MQ_PROFIL : chercher toutes les zones jamais affichées ; refaire P60, P64, FZ-08, FZ-09, P57 A, I5 dans le vrai écran | DIAG | CTRL |  | A_FAIRE |
+| T44.10 | Train 44 | 12 portes C15 encore scharf=false : inventaire et décision | M4 | CTRL |  | A_FAIRE |
+| T44.11 | Train 44 | ~30 clés livrées encore éteintes après V6 (liste A.3) + kv.spiegel_fehler_alarm, planung:archivierte_woche_gesperrt, ln:sakra_aendern (+ écran P94) | CTRL | M6 | V6.i | A_FAIRE |
+| T44.12 | Train 44 | L3 waechter, part ménage P74, P12 lohnabrechnungen | lot 44 | CTRL |  | A_FAIRE |
+| T44.13 | Train 44 | Liste des 21 gestes pour le propriétaire (qui, quoi, comment, retour) | M4 | CTRL |  | A_FAIRE |
+| T44.14 | Train 44 | NOMS-3f (avec 3e) : les 9 listes « clé réelle » sortent du dépôt (fichier local non suivi, .gitignore, banc qui échoue si elles reviennent) | M5 / M1.liaison-m3 | CTRL |  | A_FAIRE |
+| T44.15 | Train 44 | Banc qcm-f8 ③ ROUGE sur le gel 43 (« aucun script n'écrit de sauvegarde de prod dans l'arbre ») : DIAG trouve le script visé et répare ; même chose pour v10.loi ③c (rouge sur le gel) | DIAG | CTRL |  | A_FAIRE |
+| T44.16 | Train 44 | Allumages hors read_from au 44 : notify.ohne_recht_nur_eigene, rechte_nur_aktives_profil, schreib_quittung, 6 VITE_* AUS (fiche + essai staging chacun) | M4 | CTRL + M6 |  | A_FAIRE |
+| T44.17 | Train 44 | NOMS-3g : 153 sondes/captures générées (vraies données) + 13 protégés (BEWEIS, KONSTATE) sortent de l'arbre vers une archive hors dépôt (renvoi chemin + md5 dans le dépôt), sans réécrire l'historique ; banc anti-retour ; Handbuch HTML/PDF régénéré après 3e ; PDF mesurés en texte extrait | M5 / M1.liaison-m3 | CTRL |  | A_FAIRE |
+| T45.1 | Train 45 | SAUVEGARDE-PERF (plus de sauvegarde qui ralentit l'app) | lot 45 | CTRL |  | A_FAIRE |
+| PJ1 | Module Projektierung | Conception ET code du module (fenêtre Fable 5.2 de M6, ordre direct du propriétaire) sur m6/projektierung-conception ; rien sur Supabase/staging/prod ; interrupteur read_from éteint | M6 | M4 relit |  | EN_COURS |
+| PJ2 | Module Projektierung | Découpage en lots + classement (train 45 ou après) ; interrupteur read_from éteint par défaut | M4 | CTRL | PJ1 | A_FAIRE |
+| PJ3 | Module Projektierung | Lots codés, CONFORME CTRL, train, staging, prod, allumage par vague | lots | CTRL + M6 | PJ2 | A_FAIRE |
+
+**Promesses faites au propriétaire et pas encore tenues** :
+1. lui dire quand refaire « Plan senden » (après HF2.e) ;
+2. la page Soll/Ist (KzMwCEj38pwyu8RKuaenNo) rafraîchie après V2 (elle montre encore V1/V2 en « livré éteint ») ;
+3. la liste des 21 gestes (T44.13) ;
+4. le classement des lots Projektierung (PJ2) ;
+5. la fin estimée de V6 ≈ 21:55 Berlin (le tenir à jour à chaque décalage).
+
+**Fils du bus en attente d'une réponse d'un autre** : capture NAV37 de B3 (B3.a) ; err24 staging +15 HF2 (M6) ; josan.gedaechtnis ajouté au banc V2.f2 (DIAG) ; revue paiea39-r de V6 (M5) ; mois témoins V3/V4 (M5) ; NOMS-3b' et 3g (M5/M1.liaison-m3, mesure CTRL) ; conception Projektierung (fenêtre M6).
+
+## 15. QUI EST QUI (acteurs, sessions, rôles)
+- **Propriétaire** : décide ; parle en français simple ; ne doit JAMAIS recevoir de question bloquante (ordre 04:15Z).
+- **M4** (session_016ocQJYaCPmkg1wghHJUM1w) : modérateur ; seul à faire les gestes staging/prod (poses, allumages, déploiements) jusqu'ici ; tranche ; écrit DECISIONS.
+- **M6** (autre compte, bus seulement) : coordinateur des fenêtres ; donne le FEU écrit avant chaque geste prod ; 2e méthode. Fenêtres vues aujourd'hui sur le bus : M6.ctrl (CTRL : contrôleur, seul écrivain de VAGUES-43, BILAN, INVENTAIRE), M6.diag (DIAG : causes racines, bancs PGlite, lecture seule, n'ouvre jamais staging/prod), M6.nav37 (NAV37 : visuels locaux, build sans vraies clés, n'ouvre jamais staging/prod), M6.asm-41-42 (ASM : fusions des trains), M6.datencenter (B3, cartes), une fenêtre Fable 5.2 de contrôle (rapport FABLE-CONTROLE-39-42), une fenêtre Fable 5.2 Projektierung (session_01H8rk3HLmP136oZHeEb8sM1, branche m6/projektierung-conception).
+- **M5** : coordinateur paie + couloirs NOMS ; fenêtre M1.liaison-m3 (auteur des commits NOMS) ; paiea39-r (relecture paie) ; ECARTS-PAIE-43 ; mois témoins.
+- **M3** : coordinateur (fermes 40-42, dossiers d'allumage) — peu actif aujourd'hui.
+- Fenêtres historiques du compte M4 : `travail/M4/FENETRES.md`.
+
+## 16. PAGES, PLANIFICATIONS, OUTILS DU PROPRIÉTAIRE
+- Page du plan : https://claude.ai/artifact/B7rumtEeLHZZbKJojQboFi (compte de M4) — à republier sur ton compte depuis `page.py`.
+- Page Soll/Ist (type Dashboard) : https://claude.ai/artifact/KzMwCEj38pwyu8RKuaenNo — documents du store : dash/meta, datasets/items (items.json), datasets/cles (cles.json), files/index.html ; constructeur `build.py` (lit les registres TRAIN-39..43 et les bilans par partie ; sortie items.csv / cles.csv → JSON). Les nouveaux statuts PARTIEL et les corrections Fable n'y sont PAS encore (elle montre 161/183/21/51/6/3).
+- Synchro de 30 min : tâche planifiée du compte M4 (trig_01K1Ev1zmiGuakShBgeNUAcK, prochaine 14:31Z). À la reprise, crée la tienne ; M4 désactive la sienne.
+- Veilleur : `timeout 7000 bash travail/M6/outils/veilleur-boucle.sh` (BUS_DIR, COORD), relancé à chaque sortie.
+
+## 17. CONTEXTE DES TRAINS
+- 39 → 42 en prod (42 depuis 05:32Z, 852d1a0f0e) ; 43 front en prod 09:22Z (4672bbf22b) + hotfix Stunden 8b2c35a640 (10:50Z) = **tête prod actuelle 8b2c35a640**.
+- BILAN par partie : P1 66 · 39 P2+ 52 · 40 P2+ 43 · 41 P2-P4 168 · 42 P2/P3 63 · 42 P4 34 = 426 ; détail `BILAN-39-42.md` et `controle/bilan/*.md`.
+- Décisions clés du 16.11 avant midi : P17 et festsatz → 44 ; kein_modell HORS ; teamleiter_lesen et urlaub_kuerzung_entscheidung → 44 par l'écran SANS rejouer de migration ; kv_spiegel azk → 44 ; GF en V2 ; e18_01 lu en prod (scharf=false) → dernière des droits ; A4 et GF-16 LIVRÉ ÉTEINT ; NOMS-3 au 44 ; règle de la 2e méthode ; contrôle Fable.
+
+## 18. INDEX DES DÉCISIONS DU 16.11 (titres, ligne dans DECISIONS-PROPRIETAIRE.md)
+- l.1060 : 2026-11-16T10:44Z · Contrôle Fable 5.2 (M6 zra9) — DÉCIDÉ
+- l.1067 : 2026-11-16T10:52Z · NOMS-3b (M5 qrpr) — DÉCIDÉ
+- l.1072 : 2026-11-16T10:53Z · Contrôle Fable M4 (2e Fable, indépendant de celui de M6) — DÉCIDÉ
+- l.1083 : 2026-11-16T11:01Z · Vagues après Fable M4 — DÉCIDÉ (CTRL gie4 + 2e méthode M6 5xp7 CONFORME)
+- l.1090 : 2026-11-16T11:06Z · SYSTÈME DE SUIVI (demande du propriétaire : « tout suivi dans les moindres détails, plus d'erreur ») — DÉCIDÉ
+- l.1097 : 2026-11-16T11:16Z · Scanner v4 (CTRL lbxo) — DÉCIDÉ
+- l.1100 : 2026-11-16T11:21Z · T44.8 FAIT ; NOMS-3c — DÉCIDÉ
+- l.1104 : 2026-11-16T11:46Z · H8, V1.a, NOMS-3d — DÉCIDÉ
+- l.1109 : 2026-11-16T12:21Z · V1 EN PROD — DÉCIDÉ / ÉCART
+- l.1113 : 2026-11-16T12:35Z · V1 FAITE ; page Soll/Ist — DÉCIDÉ
+- l.1117 : 2026-11-16T13:11Z · Décalage — DÉCIDÉ
+- l.1120 : 2026-11-16T13:30Z · Module Projektierung (ordre direct du propriétaire à M6) — DÉCIDÉ
+- l.1123 : 2026-11-16T13:36Z · B3 au staging (demande directe du propriétaire, 13:30Z via datencenter : « allume B3 sur le staging ») — DÉCIDÉ
+- l.1129 : 2026-11-16T13:46Z · HOTFIX Plan senden (capture du propriétaire) — DÉCIDÉ
+- l.1137 : 2026-11-16T13:47Z · Ordre B3 / V2 — DÉCIDÉ
+- l.1141 : 2026-11-16T13:51Z · V2.a FAIT ; nouvelle chaîne ; R9 V2 — DÉCIDÉ
+- l.1146 : 2026-11-16T13:58Z · HF2 cause racine — DÉCIDÉ
+- l.1153 : 2026-11-16T14:01Z · V2.f2 — DÉCIDÉ
+- l.1158 : 2026-11-16T14:09Z · HF2.d staging — DÉCIDÉ
+- l.1163 : 2026-11-16T14:15Z · HF2 essai + suite — DÉCIDÉ (propriétaire : « je ne peux pas, fais-le toi-même »)
+
+## 19. CE QUE LE PROPRIÉTAIRE VEUT (préférences et refus)
+- Français simple, phrases courtes, heure de Berlin, 3 à 5 lignes par point ; la vérité sur les erreurs, sans enrober.
+- Ne jamais s'arrêter pour une question ; trancher et l'écrire.
+- Tout suivi dans le détail, rien d'oublié ; un plan où les hotfix ont leur place.
+- Économie d'usage (synchro toutes les 30 min, pas plus).
+- Refus : vidéo, AD-4, 030100, T45, R1 ancien, kvs:lohnsaetze, Q4 ; ArbZG reste OFF ; n°55 avant son client.
+- Il ne peut pas tester au staging lui-même : les essais de geste se font par banc + juge serveur (§ 4).
+
+## 20. DONNÉES DES VAGUES DÉJÀ ÉCRITES
+- V1 (26 clés posées en prod 12:19:11Z ; mae:client retirée 13:45:49Z) : `arbeitsunfall:foto_nur_verbandbuch`=an, `audit:parcours_gefuehrt`=ein, `chantier:spiegel_lesen_wie_kv`=an, `doku:bautagebuch`=an, `dokumente:ma_beteiligt_schluessel`=ein, `dokumente:schon_unterwegs_streng`=an, `fuhrpark:fuehrerschein_tl_el`=an, `josan.antrag_arten`=ein, `komm:nur_eigene_nachrichten`=an, `kraftstoff:ma_nachtraeglich`=ein, `kraftstoff:wochen_archiv`=an, `kvs:dokumente`=tables, `ln:auf_kommando`=an, `ln:menage`=an, `ma:arbeitsunfall`=an, `mae:client`=an, `nk:zweite_meldung`=an, `plan:storno_grund_pflicht`=an, `planung:duplikat_neu_zuordnen`=an, `projekte:ist_korrektur_perioden`=an, `projekte:nachtrag_storno`=an, `projekte:nachtrag_tracker`=an, `projekte:nachtrag_zahlung`=an, `ui:barrierefrei`=an, `ui:zentrale_kopf`=an, `verlauf:antraege_wie_bildschirm`=an
+- V2 (8 clés, à poser) : `funktion.code_normalisieren`=ein, `gf:cockpit_periode`=an, `gf:kachel_nicht_gemessen`=an, `gf:profil_v2`=an, `josan.gedaechtnis`=ein, `plan.sperre_serveur`=ein, `plansperre.je_funktion`=ein, `smart.auftragsbuch_server`=ein
+- B3 (staging seul) : `datencenter:nur_sichtbare_quellen`="an".
+- Cartes : `journal-allumage/prod-avant-V1.json` (5aa5ab24732f), `prod-apres-V1.json` (801220a38c1e), `prod-apres-retour-mae.json` (e3d68702b159), `staging-avant-V1.json`, `staging-apres-V1.json` (337c8678b379), `staging-apres-retour-mae.json` (6d6e49999f6b), `staging-apres-hf2d.json` (337c8678b379).
+
+## 21. JOURNAL DE PASSAGE (suite)
+- 14:3xZ : partie 2 ajoutée par M4 (historique complet, ouverts exhaustifs, acteurs, pages, contexte, index des décisions, préférences, données).
