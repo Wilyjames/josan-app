@@ -27,6 +27,7 @@ import {
   t, setLangue, bilderFehlen,
 } from "./gabarit.mjs";
 import { PROFILE_UNTERWEISUNG } from "./inhalt/unterweisung/register.mjs";
+import { FERN_TEILNEHMER_FIKTIV } from "./inhalt/unterweisung/teilnehmer.mjs";
 import { GEMEINSAM, HAUS, FRISTEN_STANDARD } from "./inhalt/unterweisung/gemeinsam.mjs";
 
 setLangue("de");
@@ -215,6 +216,10 @@ function unterweisung(P) {
     p("Zehn kurze Fragen. Sie werden nicht benotet, sie zeigen nur, ob etwas unklar geblieben ist. Wer eine Frage nicht beantworten kann, fragt nach, dafür ist die Unterweisung da.") +
     frageBogen(P.fragen));
   if (P.fernUnterweisung && P.teilnehmer && P.teilnehmer.length) {
+    //  NOMS-3e : la vraie liste vit dans privat/ ; sur la liste fictive, pas de heft (sauf essai).
+    if (FERN_TEILNEHMER_FIKTIV && process.env.HANDBUCH_FIKTIV !== "1") {
+      throw new Error("Fern-Unterweisung : privat/noms/fern-teilnehmer.json absent — le heft porterait des noms fictifs. Demande le fichier à M4 (ou HANDBUCH_FIKTIV=1 pour un essai).");
+    }
     ajouter("Unterweisungsnachweis", "Fern-Unterweisung, Teilnehmer und Bestätigung", fernBogen(P));
   } else {
     ajouter("Unterweisungsnachweis", "Kenntnisnahme und Unterschrift",

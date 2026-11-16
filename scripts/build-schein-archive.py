@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import csv
+import json
+import os
 import re
 import shutil
 import unicodedata
@@ -20,73 +22,22 @@ def key(value: str) -> str:
     return "".join(char for char in normalized if char.isalnum())
 
 
-ALIASES: dict[str, list[str]] = {
-    "Abdel Rahman Karche": ["Abdel Rahman Karche"],
-    "Ahmed Mohamoud Abdoullahi": ["Ahmed mohamoud abdoullahi"],
-    "Alain Emmanuel Hendji Ngankam": ["Alain Emmanuel Hendji Ngankam"],
-    "Alain Pierre Nguemnang": ["Alain Pierre Nguemnang"],
-    "Alex Bolzano Nguefack": ["Alex Bolzano Nguefack"],
-    "Annie Flore Begue Kouam": ["Annie Flore Begue Kouam"],
-    "Mitarbeiter X": ["Mitarbeiter X"],
-    "Artem Zuentin": ["Artem Zuentin", "Arten Zuentin"],
-    "Aziz Daoudi": ["Aziz Daoudi"],
-    "Bashar Alsaleh": ["Bashar Alsaleh"],
-    "Bertil Bornemann": ["Bertil Bornemann"],
-    "Brice Tchouami Yaho": ["Brice Tchouami Yaho", "Brice Tchouami"],
-    "Callicles Merlo Nietcho": ["Callicles Merlo Nietcho"],
-    "Cyrille Dubois Nono Nankap": ["Cyrille Dubois Nono Nankap"],
-    "Dorian Derr": ["Dorian Derr"],
-    "Deniz Kevin Bubrowski": ["Deniz Kevin Bubrowski"],
-    "Dino Islamovic": ["Dino Islamovic"],
-    "Edem Sleiman": ["Edem Sleiman"],
-    "Emmanuel Brice Wafo Fotso": ["Emmanuel Brice Wafo Fotso", "Emmanuel Wafo"],
-    "Ephraim Okbai": ["Ephraim Okbai"],
-    "Fahad Ahmad": ["Fahad Ahmad"],
-    "Flaubert Ngogang Patio": ["Flaubert Ngogang Patio", "Flaubert Ngogang"],
-    "Fabian-Victor Nack Tatchou": ["Fabian-Victor Nack Tatchou"],
-    "Gaspard Ngameleu": ["Gaspard Ngameleu", "Gaspard Ngemaleu", "Gaspard Mgameleu"],
-    "Georgios Karavasileiadis": ["Georgios Karavasileiadis"],
-    "Hiruy Mehari": ["Hiruy Mehari"],
-    "Honore Kaptchumem Nzoupet": ["Honore Kaptchumem Nzoupet"],
-    "Iljas Pirzada": ["Iljas Pirzada"],
-    "Ishaq Gran": ["Ishaq Gran"],
-    "Job Fabian Njanwouo Ndjampou": ["Job Fabian Njanwouo Ndjampou"],
-    "Kamal Soulimani": ["Kamal Soulimani"],
-    "Khodr Khodr": ["Khodr Khodr", "Khodr Hodr"],
-    "Kolbasar Alparslan": ["Kolbasar Alparslan"],
-    "Lili Nidelle Diffo Eyaane": ["Lili Nidelle Diffo Eyaane"],
-    "Lulzim Krasnici": ["Lulzim Krasnici"],
-    "Lutrin Keitchoum Nzouabet": ["Lutrin Keitchoum Nzouabet"],
-    "Marc Aurel Tatchim Kamgne": ["Marc Aurel Tatchim Kamgne", "Marc-Aurel-Tatchim-Kamgne"],
-    "Maslah Yusuf": ["Maslah Yusuf"],
-    "Medard Keitchoum Nyanda": ["Medard Keitchoum Nyanda"],
-    "Melih Mefettisoglu": ["Melih Mefettisoglu"],
-    "Milan Alder": ["Milan Alder"],
-    "Mike Wilhelm": ["Mike Wilhelm"],
-    "Moffo Abel Zephyrin": ["Moffo Abel Zephyrin"],
-    "Mohammad Aitmad Ahmad Khan": ["Mohammad Aitmad Ahmad Khan", "Mohammad-Aitmad-Ahmad-Khan"],
-    "Mohammad Haqnwaz Khan": ["Mohammad Haqnwaz Khan", "Mohammad-Haqnwaz-Khan"],
-    "Muhacir Engin": ["Muhacir Engin"],
-    "Mustafa Ahmed Zaki Al-Baroodi": ["Mustafa Ahmed Zaki Al-Baroodi", "Mustafa Al-Barood"],
-    "Nasri Mohamed Obsiye": ["Nasri Mohamed Obsiye", "Nasri Obsiye", "Nasri-Mohamed-Obsiye"],
-    "Reza Ansari": ["Reza Ansari", "Reza-Ansari"],
-    "Rodrigue Marc Wandji Nkami": ["Rodrigue Marc Wandji Nkami"],
-    "Roman Sayeedi": ["Roman Sayeedi", "Roman Sayeed"],
-    "Rudolf Danton Sihombing": ["Rudolf Danton Sihombing", "Rudolf-Danton-Sihombing", "Danto-Rudolph"],
-    "Saad Mohammed": ["Saad Mohammed"],
-    "Saron Afewerki": ["Saron Afewerki"],
-    "Simon Ntoumba Ngossa": ["Simon Ntoumba Ngossa"],
-    "Thierry Kaka Yaffo": ["Thierry Kaka Yaffo", "Thierry-Kaka-Yaffo"],
-    "Tobie Fabian Manga Ndi": ["Tobie Fabian Manga Ndi"],
-    "Proprietaire Romuald Nya": ["Proprietaire Romuald Nya", "Willfried Nya"],
-    "Yannick Fongang Ngomo": ["Yannick Fongang Ngomo"],
-    "Yasar Yaman": ["Yasar Yaman"],
-    "Yasser Bervary": ["Yasser Bervary"],
-    "Yusuf Mohamed": ["Yusuf Mohamed", "Yusuf-Mohamed"],
-    "Yvan Timon Neuber Kamgne": ["Yvan Timon Neuber Kamgne"],
-    "Yves Fabrice Ngassom Tchokouassi": ["Yves Fabrice Ngassom Tchokouassi"],
-    "Yves Mendoza Nganwoua Nanwa": ["Yves Mendoza Nganwoua Nanwa", "Yves Mendoza Nganwoua"],
-}
+# 16.11.2026 · NOMS-3e (M4 rr69/mtyf/ixs4) : les alias (Mitarbeiter -> formes
+# du nom dans les fichiers) ne sont plus dans le depot. Ils vivent dans
+# privat/noms/schein-aliases.json (non suivi, voir scripts/privat/namen.mjs).
+# Fichier absent : arret avec un message clair. JOSAN_PRIVAT change le dossier.
+PRIVAT = Path(os.environ.get("JOSAN_PRIVAT") or (ROOT / "privat"))
+ALIASES_PATH = PRIVAT / "noms" / "schein-aliases.json"
+
+
+def load_aliases() -> dict[str, list[str]]:
+    if not ALIASES_PATH.is_file():
+        raise SystemExit(
+            f"Liste privee absente : {ALIASES_PATH}\n"
+            "Elle vit hors du depot (privat/, dans .gitignore - NOMS-3e). Demande le fichier a M4 ; "
+            "aucun nom n'est ecrit dans le code."
+        )
+    return json.loads(ALIASES_PATH.read_text(encoding="utf-8"))
 
 
 CONTRACT_MARKERS = (
@@ -100,11 +51,15 @@ CONTRACT_MARKERS = (
 )
 
 
-alias_rows = sorted(
-    ((key(alias), canonical) for canonical, aliases in ALIASES.items() for alias in aliases),
-    key=lambda row: len(row[0]),
-    reverse=True,
-)
+alias_rows: list[tuple[str, str]] = []
+
+
+def build_alias_rows(aliases: dict[str, list[str]]) -> list[tuple[str, str]]:
+    return sorted(
+        ((key(alias), canonical) for canonical, names in aliases.items() for alias in names),
+        key=lambda row: len(row[0]),
+        reverse=True,
+    )
 
 
 def is_contract(path: Path) -> bool:
@@ -130,6 +85,7 @@ def unique_destination(directory: Path, filename: str) -> Path:
 
 
 def main() -> None:
+    alias_rows[:] = build_alias_rows(load_aliases())
     if not SOURCE.is_dir():
         raise SystemExit(f"Source directory not found: {SOURCE}")
     OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
