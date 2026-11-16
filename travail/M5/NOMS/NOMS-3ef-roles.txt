@@ -1,0 +1,46 @@
+NOMS-3e/3f — rôle de chaque fichier, avant / après. Chemins, comptes et md5 seuls. Branche m5/t44-noms-3ef-1116 @727ab484d3 (3 commits), base 4672bbf22b.
+
+A. NOMS-3e — les 2 sources
+   scripts/handbuch/inhalt/unterweisung/teilnehmer.mjs · avant : 44 noms en dur · après : lit privat/noms/fern-teilnehmer.json ; absent → 44 « Mitarbeiter NN » fictifs ; unterweisung.mjs refuse le heft sur la liste fictive (sauf HANDBUCH_FIKTIV=1)
+   scripts/build-schein-archive.py · avant : ALIASES en dur (65 Mitarbeiter) · après : lit privat/noms/schein-aliases.json ; absent → arrêt clair
+
+B. NOMS-3f — les 9 de NOMS-3c (B)
+   scripts/stammdaten/fit-bereinigen.mjs · avant : 21 fiches (id + nom) + doublon en dur · après : privat/noms/fit-entfernt.json + fit-doublon.json ; paramètres entfernt/doublon ; le banc k4/fit-bereinigen-glocke-pglite passe 21 fictifs (mêmes 27 expect)
+   scripts/handbuch/maskieren-im-fenster.js · avant : 5 noms + 5 prénoms · après : liste reçue en argument (window.__MASKE_NAMEN) ; sans liste, refuse
+   scripts/handbuch/revue-premium-30-09.mjs · lit privat/noms/maske-namen.json et la pose dans la page (lecteur du masque)
+   scripts/v10/schirm/proben/lese-postfach-375-nach-311.schirm.mjs · avant : 5 noms · après : privat/noms/maske-namen.json passé à page.evaluate
+   scripts/v10/schirm/proben/s66-registerimport-voie4.schirm.mjs · avant : 4 noms · après : privat/noms/s66-stammdaten-zeugen.json
+   scripts/v10/schirm/proben/s63-65-recon-voie4.schirm.mjs · avant : 6 noms · après : privat/noms/s63-recon-hommes.json
+   scripts/v10/oeil/r11-l21-relance-dispo-vs-homme-probe.mjs · avant : témoin en dur · après : JOSAN_ZEUGE_R11
+   scripts/v10/oeil/r12-periode-fuehrerschein-probe.mjs · avant : témoin en dur + nom dans un nom de capture · après : JOSAN_ZEUGE_R12, capture « …-zeuge.jpeg »
+   scripts/v10/oeil/r12-test71-permis-abgelaufen-probe.mjs · avant : 1 nom en commentaire · après : « le témoin R12 »
+   scripts/v10/schirm/proben/s38-s39-konf2-voie3-suivi2.schirm.mjs · avant : témoin en dur (saisie, regex, select) · après : JOSAN_ZEUGE_S38 passé aux page.evaluate ; textes d'akte « le témoin »
+
+C. NOMS-3f — les 9 de NOMS-3d (B)
+   docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/t15/t15-masquer.mjs · avant : 3 tiers + 1 adresse mail en dur · après : privat/noms/t15-tiers.json
+   docs/AUTOPILOT/CLAUSE-377-FUSION-2026-10-07/ (3 fichiers) et …T19-45-04Z/ (3 fichiers) · SORTIS de l'arbre → privat/archiv/ ; dispo-fusion-kw41-42.mjs refuse un ausDir dans le dépôt hors privat/
+   docs/AUTOPILOT/LISTEN-512/revue-avant.json, revue-apres.json · SORTIS → privat/archiv/LISTEN-512/ ; wortlaut-512-listen-revue/-tabelle y écrivent et y lisent ; REVUE.md se régénère à l'identique
+
+D. Nouveaux
+   scripts/privat/namen.mjs · privatLesen / zeuge / fiktiveNamen
+   src/__tests__/datenschutz/noms-3ef-privat-hors-depot.test.js · banc anti-retour (5 cas)
+   .gitignore · /privat/
+
+E. privat/ (NON SUIVI, sur la machine de M1.liaison-m3 seulement) — md5
+   privat/archiv/CLAUSE-377-FUSION-2026-10-07/bericht.json · 376de1d2a678f57bc9d5fe793c2e04fe
+   privat/archiv/CLAUSE-377-FUSION-2026-10-07/woche-05.10-11.10.26.json · 72c6fd553c160b46edfe8f4ad50e7a79
+   privat/archiv/CLAUSE-377-FUSION-2026-10-07/woche-12.10-18.10.26.json · 50604ce7318f2594f49d5161b6ecd707
+   privat/archiv/CLAUSE-377-FUSION-2026-10-07T19-45-04Z/bericht.json · f11a140672c124f8292c7e5c57b8b9d0
+   privat/archiv/CLAUSE-377-FUSION-2026-10-07T19-45-04Z/woche-05.10-11.10.26.json · de8640223313c741441aac2596102b05
+   privat/archiv/CLAUSE-377-FUSION-2026-10-07T19-45-04Z/woche-12.10-18.10.26.json · 1894858f8747bf5ed77e3726e959ba61
+   privat/archiv/LISTEN-512/revue-apres.json · cb48afe36c6f6afb2ba10759721cca65
+   privat/archiv/LISTEN-512/revue-avant.json · 751694c53d2e7cdba68ded42b7a85957
+   privat/noms/fern-teilnehmer.json · e034d3aa17e300457ce2e141ced2c8e8
+   privat/noms/fit-doublon.json · dd47e2ab80b0a95d612fd5e2d150cfe3
+   privat/noms/fit-entfernt.json · b87e44357ab342614401e687e1561a51
+   privat/noms/maske-namen.json · eaf9f92daa6db3b5f2827d37399bda42
+   privat/noms/s63-recon-hommes.json · dc2f9ea367077c8255b2753b7b77f1a0
+   privat/noms/s66-stammdaten-zeugen.json · cbe13ba7c2256f8f38335394818301f1
+   privat/noms/schein-aliases.json · e23bf7d02f464239d4dd40894159e0aa
+   privat/noms/t15-tiers.json · 0be0cd591186ee5a858dadf69e886558
+   privat/noms/zeugen.json · f1163fe73a8182564d68ef4ecdf79da2
