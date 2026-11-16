@@ -69,6 +69,7 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, NACHTRAG_MONAT_OFFEN,
   belegNorm, letzteAbrechnung } from "./abrechnung.js";
 import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
+import { zf06An, zf06Nachpruefen, spiegelKeyTeile } from "./zf06Spiegel.js";   // T44 P1 P56 (ZF-06) : une case sans ligne miroir se voit — cle zeitbefund:zf06_restrisiken, AUS
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -242,13 +243,32 @@ const leeresZusatz = (alt, { sid, tag, person, ort }) => ({
 // ------------------------------------------------------------
 async function spiegelEintrag(key, schluessel, wert) {
   if (!schluessel || !spiegelNoetig(key)) return null;
-  return sSeriell(key, async () => {
+  const neu = await sSeriell(key, async () => {
     const frisch = (await sGet(key, {})) || {};
-    const neu = { ...frisch };
-    if (wert == null) delete neu[schluessel]; else neu[schluessel] = wert;
-    await sSet(key, neu, wert == null && schluessel in frisch ? { entfernen: [schluessel] } : undefined);   // 3.5.4 (Listen-Wache) : le retrait est annoncé
-    return neu;
+    const n = { ...frisch };
+    if (wert == null) delete n[schluessel]; else n[schluessel] = wert;
+    await sSet(key, n, wert == null && schluessel in frisch ? { entfernen: [schluessel] } : undefined);   // 3.5.4 (Listen-Wache) : le retrait est annoncé
+    return n;
   });
+  //  T44 · P1 P56 (ZF-06, verdict M6 yftv) : APRÈS l écriture, une case de
+  //  state:ist qui n a pas sa ligne dans ist_zeiten est un ROUGE nommé. On
+  //  DÉTECTE et on JOURNALISE ; on ne refuse RIEN — un miroir en retard ne
+  //  doit pas coûter ses heures à un homme. Clé AUS : pas même une lecture.
+  await zf06Wache(key, schluessel, neu);
+  return neu;
+}
+
+//  Hors de la file du magasin, après coup, et incapable de faire échouer
+//  l écriture : tout y est avalé. Clé éteinte, la fonction rend la main avant
+//  d importer quoi que ce soit.
+async function zf06Wache(key, schluessel, istWert) {
+  if (key !== "state:ist" || !zf06An()) return;
+  try {
+    const t = spiegelKeyTeile(schluessel);
+    if (!t) return;
+    const { istSpiegelZeilen, zf06Journal } = await import("./zf06Leser.js");
+    await zf06Nachpruefen({ woche: t.woche, istWert, leser: istSpiegelZeilen, journal: zf06Journal });
+  } catch { /* le guetteur ne refuse jamais, et ne casse jamais une écriture */ }
 }
 
 // ------------------------------------------------------------
