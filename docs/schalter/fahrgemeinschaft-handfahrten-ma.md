@@ -25,3 +25,19 @@ Wirkt ohne Deploy (der Client liest `read_from` alle 5 Minuten neu).
 update public.app_config set value = value - 'fahrgemeinschaft:handfahrten_ma' where key = 'read_from';
 ```
 Keine Daten nachzuspielen: schon gesendete Glocken bleiben, neue kommen nicht mehr ; der Schalter löscht nichts.
+
+## T44.9 (16.11.2026) — das Portieren in den LEBENDEN Schirm
+
+Seit `MQ_PROFIL=true` (`src/legacy/App.jsx:654`) wird `MaFahrgemeinschaftPanel` **nicht mehr montiert**: der Handweg lag in der toten Zone Z4. Die Karte, die der Mitarbeiter wirklich öffnet, ist `src/modules/ma-profil/ProfilMaquette.jsx`, Abschnitt `sFg` — dort steht er jetzt.
+
+**AUS bleibt Wort für Wort AUS.** Die zusätzliche Lesung startet nicht (`enabled: handAn`), die Liste ist leer, und der Satz „Aktuell bist du in keiner bestätigten Fahrgemeinschaft." steht genau da, wo er heute steht.
+
+**EIN: der Satz wartet auf BEIDE Quellen.** `handAn && !fgQ.isLoading && !handQ.isLoading && !fgMeine.length && !fgHand.length`. Genau das ist der Fehler, den 07-B-01 behebt: ein Satz, der lügt — „du bist in keiner Fahrgemeinschaft", gesagt zu jemandem, den die Dispo gerade von Hand ins Auto eingetragen hat.
+
+**Nur Lesen.** Kein Knopf auf einer Fahrt des Handwegs, und keine fremden Namen: der Block liest ausschließlich die Felder, die `meineHandFahrten` durchlässt (`datum`, `baustelle`, `abfahrtZeit`, `treffpunkt`, `binFahrer`). Die Bank prüft die Feldliste selbst.
+
+**Zugriff auf das Depot ist gekapselt.** `fgRepo.fahrgemeinschaftRepository` und `fgRepo.FAHRG_QK` werden in einem `try` gelesen: Bänke, die diesen Schirm montieren, DOPPELN das Depot-Modul, und vitest wirft beim Lesen eines im Doppel fehlenden Exports — ein zusätzlicher benannter Import hätte alle sieben rot gemacht. Fehlt das Depot, gilt der Schalter als AUS, wie jede fehlgeschlagene Lesung.
+
+Der Platzdeckel an der Tür bleibt unberührt (`fahrgemeinschaft:plaetze_deckel`).
+
+Bank: die Klauseln `T44.9 FZ-09` in `src/modules/fahrgemeinschaft/__tests__/k3-fg-ma-07b01-handweg-in-der-ma-karte.test.js`. Die Klauseln, die `App.jsx` lesen, sind weder entfernt noch entschärft.
