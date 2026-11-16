@@ -58,7 +58,7 @@ const eigenerAnspruch = (ma) => {
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
 export const urlaubsAnspruchStandard = (ma) =>
-  eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null);
+  urlaubMindestTeilzeit(eigenerAnspruch(ma) ?? (istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null));   /* P1 P54 (b) : plancher de 20 jours derrière lohn:urlaub_mindest_teilzeit — AUS, la ligne d'hier octet pour octet (voir en fin de module) */
 /** Le défaut du CONTRAT seul (sans la saisie de la personne) — le gris du champ. */
 export const vertragsAnspruch = (ma) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null });
 
@@ -325,3 +325,54 @@ export function krankInWartezeit(ma, iso) {
   const d = new Date(ein + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 28);
   return t < d.toISOString().slice(0, 10);
 }
+
+// ============================================================
+//  16.11.2026 · P1 P54 (b) — LE PLANCHER DE CONGÉS, derrière
+//  `lohn:urlaub_mindest_teilzeit` (livrée ÉTEINTE).
+//  Règle décidée par M5 (VERDICT 20261116T203455Z-M5-M3-e4y7) ; aucune règle
+//  écrite du propriétaire n'existe, elle a été cherchée.
+//
+//  BUrlG §3 Abs. 1 : 24 Werktage par an sur six jours = QUATRE SEMAINES de
+//  congé. Pour un Teilzeit, le minimum reste quatre semaines — la loi ne
+//  connaît pas de « demi-droit » parce qu'on travaille moins de jours.
+//  L'UNITÉ DE CETTE APP : un jour d'Urlaub est un jour du lundi au vendredi,
+//  pour tout le monde (`verwaltung/logic.js` · `urlaubstageListe`). Une semaine
+//  de congé coûte donc CINQ jours, même à un Teilzeit qui travaille trois
+//  jours. Dans cette unité, quatre semaines font 20 jours — pour CHAQUE
+//  contrat, et sans champ « Arbeitstage pro Woche », que l'app n'a pas.
+//
+//  AN  : droit = max(droit d'aujourd'hui, 20). Vollzeit (24) ne bouge pas ;
+//        Teilzeit (12) passe à 20 ; une saisie à la main sous 20 passe à 20 ;
+//        une saisie au-dessus ne bouge pas.
+//  AUS : `urlaubsAnspruchStandard` d'aujourd'hui, OCTET POUR OCTET — la valeur
+//        est rendue telle qu'elle est entrée, sans conversion.
+//  ARRONDI : aucun. On n'arrondit jamais un droit vers le BAS. Si l'app
+//        proratise une année incomplète, le plancher se proratise au même
+//        endroit, avec l'arrondi qui s'y trouve déjà.
+//  PAS DE DROIT INVENTÉ : un contrat sans Urlaub (Minijob…) rend `null` ;
+//        `null` reste `null`. Un plancher ne crée pas un droit qui n'existe pas.
+//
+//  ⚠ ÉCART NOMMÉ (ECARTS-44) : allumée, cette clé fait MONTER le droit
+//  Teilzeit de 12 à 20 — et avec lui le Resturlaub, l'Urlaubsabgeltung à la
+//  sortie et l'Urlaubsentgelt des jours pris. C'est de l'argent : la bascule
+//  revient au propriétaire.
+//  Fiche : docs/schalter/lohn-urlaub-mindest-teilzeit.md
+// ============================================================
+export const URLAUB_MINDEST_SCHALTER = "lohn:urlaub_mindest_teilzeit";
+/** Quatre semaines dans l'unité de l'app : 4 × 5 jours lun–ven. */
+export const URLAUB_MINDEST_TAGE = 20;
+let URLAUB_MINDEST = null;   // forçage de banc seulement ; `null` = on lit la carte
+export function urlaubMindestTeilzeitSetzen(an) { URLAUB_MINDEST = an == null ? null : !!an; }
+export function urlaubMindestTeilzeitAn() {
+  if (URLAUB_MINDEST !== null) return URLAUB_MINDEST;
+  return vertragSchalterAn(URLAUB_MINDEST_SCHALTER);   // carte illisible ou absente = AUS (try/catch dans vertragSchalterAn)
+}
+/** Le plancher, appliqué à un droit annuel déjà calculé.
+ *  AUS, ou `null`, ou illisible : la valeur repart telle quelle. */
+export const urlaubMindestTeilzeit = (tage) => {
+  if (!urlaubMindestTeilzeitAn()) return tage;
+  if (tage == null) return tage;
+  const n = Number(tage);
+  if (!Number.isFinite(n)) return tage;
+  return n < URLAUB_MINDEST_TAGE ? URLAUB_MINDEST_TAGE : tage;   // jamais vers le bas, et la valeur d'origine n'est pas reformatée
+};
