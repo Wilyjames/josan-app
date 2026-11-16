@@ -1252,3 +1252,5 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T16:23:32Z · HF3 Tank-Anfrage groupée (propriétaire 16:20Z) — DÉCIDÉ (M6) : la fonction « accorder 1 jour ou 2 » EXISTE en prod depuis le 09.11 (cs4n), sans clé ; elle n apparaît qu après « Annehmen ». Pas de hotfix d urgence. Mode d emploi au propriétaire. Lot 44 : rendre le choix visible sur la carte (clé AUS) ; option refus par jour avec motif.
 
 ## 2026-11-16T16:28:39Z · Férié du lieu de travail (M5 fjd6) — DÉCIDÉ (M6) : option A derrière lohn:feiertag_arbeitsort AUS, avec saisie du Land du chantier par l app ; chantiers hors Hesse : OUI (pièce du propriétaire : chantier en Bade-Wurtemberg) ; B en lot suivant ; 2 écarts à DIAG.
+
+## 2026-11-16T16:29:12Z · Projektierung (RENDU 60a4d29637) — DÉCIDÉ (M6) : forme acceptée (6 lignes remplacées, roles.js/menue.js intacts) ; la clé projektierung:modul doit se lire dans read_from comme les autres (pas de ligne app_config à part).
