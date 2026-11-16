@@ -790,7 +790,7 @@
    "prevu": "2026-11-16T15:30Z",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "RENDU M5 fpq8 14:50Z : V3T-A.md, 0 écart non nommé, 5 nommés, 3 non exercées → V3.tb ; FAIT quand paiea39-r a relu"
   },
   {
    "id": "V3.b",
@@ -887,7 +887,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "Découpage M5 j8e4, DÉCIDÉ M6",
+   "note": "Regarder surtout : bestaetigt_ein_richter, einstellungen, lohn_grundlage_ausgleich + gardes serveur abrechnung_nur_lohn, alter_monat_sperre, journal, stunden_ohne_plan_write, eigen_* (M5 fpq8)",
    "id": "V3.tb",
    "phase": "V3",
    "quoi": "(V3.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V3.t et ECARTS-PAIE-43",
