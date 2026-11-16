@@ -1032,7 +1032,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "DIAG fait tout, menu par menu : basis+Postfach, Chats, Anträge, Meldungen, Aufgaben, Anforderung/Anfragen ; capture NAV37 avant prod",
+   "note": "DIAG @4f5106894e : basis + Postfach + Anträge + Anforderung/Anfragen poussés, banc hf6 15/15, voisins 1701 verts ; Chats ~20:10Z, Meldungen ~20:35Z, Aufgaben ~21:00Z ; captures NAV37 en cours (Postfach d abord)",
    "id": "HF6",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
