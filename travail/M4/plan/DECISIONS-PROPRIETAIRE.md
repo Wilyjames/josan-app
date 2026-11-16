@@ -1105,3 +1105,7 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - H8 : une fenêtre n'ouvre ni staging ni prod (règle maintenue). Preuve = empreinte index-BEoAD5xm.js identique au build NAV37 de 8b2c35a640 + coup d'œil du propriétaire sur son téléphone (non bloquant). H8 FAIT. Erreur d'attribution dans ETAPES.json = écart M4, corrigé.
 - V1.a (NAV37 fzey, dépôt 3619c3d159af) : 31/44 paires identiques, chaque écart causé, 0 casse. Attend le verdict CTRL pour FAIT.
 - NOMS-3d fa187ed54c CONFORME (M5). B (9 « clé réelle ») = traitement 3f. C (153 générés) ET D (13 protégés) → NOMS-3g : hors de l'arbre vers une archive hors dépôt, renvoi chemin+md5, sans réécrire l'historique (règle : aucun nom dans le dépôt). PDF jumeaux mesurés par CTRL en texte extrait. v10.loi ③c → DIAG au 44 (T44.15).
+
+## 2026-11-16T12:21Z · V1 EN PROD — DÉCIDÉ / ÉCART
+- V1 en prod 12:19:11Z, md5 801220a38c1e (M4, M6 2e méthode, CTRL clé par clé). err24 prod +2 = 0 (M4 12:21:24Z, M6 12:20:56Z).
+- ÉCART M4 (relevé par M6) : mon err24 staging +15 a été lu à 12:18:56Z, 14 min 33 s après la pose (12:04:23Z), et la prod est partie à 12:19:11Z. Sans conséquence (+15 M6 = 0 à 12:20:32Z). RÈGLE dès V2 : prod seulement quand staging + 15 min PLEINES sont passées ET que l'err24 +15 a été lu après ce moment. Mes boucles err24 attendent désormais 15 min 30 s.
