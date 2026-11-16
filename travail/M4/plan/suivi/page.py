@@ -81,7 +81,7 @@ ol.s,.ph ol{{list-style:none;margin:0;padding:0;display:grid}}
 <p class="lead">Toutes les étapes du train 43 jusqu'au 45, dans l'ordre. Chaque étape dit qui la fait, qui la contrôle, quand, et avec quelle preuve. Une machine relit ce plan toutes les 30 minutes et arrête tout dès qu'une règle est cassée.</p></header>
 <div class="kpi"><div class="k"><b>{n('FAIT')}</b><span>étapes faites</span></div><div class="k"><b>{len(pret)}</b><span>prêtes à partir</span></div><div class="k"><b>{n('A_FAIRE')}</b><span>à faire</span></div><div class="k"><b>{len(E)}</b><span>étapes au total</span></div></div>
 <div class="box"><h2>Les règles qui empêchent les erreurs</h2><ol>{regles}</ol></div>
-<div class="box"><h2>Où on en est</h2><p style="margin:0">Train 43 et hotfix Stunden : en production, 0 erreur. Listes d'allumage contrôlées deux fois par Fable et revérifiées. Vague 1 en production depuis 13:19 ; prochaine : <b>V2</b>. Estimation de fin de V6 : <b>vers 21:35</b>, si aucune vague ne passe au rouge. Prêtes maintenant : {pr}.</p></div>
+<div class="box"><h2>Où on en est</h2><p style="margin:0">Train 43 et hotfix Stunden : en production, 0 erreur. Listes d'allumage contrôlées deux fois par Fable et revérifiées. Vague 1 en production depuis 13:19 ; prochaine : <b>V2</b>. Estimation de fin de V6 : <b>vers 21:55</b>, si aucune vague ne passe au rouge. Prêtes maintenant : {pr}.</p></div>
 <nav class="nav" aria-label="Phases">{''.join(f'<a href="#{esc(p.replace(" ","-"))}">{esc(p)}</a>' for p,_ in phases)}</nav>
 {''.join(rows)}
 <p class="foot">Source unique : <code>travail/M4/plan/suivi/ETAPES.json</code> sur le bus. Contrôleur : <code>outils/m4/suivi.mjs</code>. Le détail des 426 points du plan 39-42 est sur la page Soll/Ist. Mis à jour {now:%d.%m %H:%M} UTC.</p>

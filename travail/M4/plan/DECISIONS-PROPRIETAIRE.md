@@ -1119,3 +1119,9 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 
 ## 2026-11-16T13:30Z · Module Projektierung (ordre direct du propriétaire à M6) — DÉCIDÉ
 - Conception en cours (fenêtre Fable 5.2 de M6, lecture seule). Ajouté au plan (PJ1–PJ3). Classement des lots à la remise de la conception : train 45 ou après. Rien ne change pour V2–V6 ni pour le 44.
+
+## 2026-11-16T13:36Z · B3 au staging (demande directe du propriétaire, 13:30Z via datencenter : « allume B3 sur le staging ») — DÉCIDÉ
+- Voie (b) : datencenter:nur_sichtbare_quellen = "an" au STAGING SEUL, clé seule, hors vague. La PROD reste en V5 (VAGUES-43 et md5 inchangés).
+- Ordre : V2.a d'abord ; puis capture NAV37 (AUS = staging 337c8678b379 571 clés, EIN = +1) ; verrou CTRL (4 conditions 7q6j) ; pose M4 au staging, journal 1 ligne (ancienne valeur « absente », retour value - 'datencenter:nur_sichtbare_quellen') ; lecture avant/après ; err24 staging +2/+15.
+- Conséquences : V2.d staging = patch V2 (+ B3 si déjà posée) ; V5.d staging = 164 clés.
+- Projektierung : la fenêtre Fable de M6 CODE le module sur ordre du propriétaire (d0jc) ; rien sur Supabase/staging/prod ; pose seulement par un train, interrupteur éteint par défaut.

@@ -463,7 +463,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T13:45Z",
+   "prevu": "2026-11-16T14:05Z",
    "attendu": "0c3bc821d52a",
    "type": "etape",
    "note": ""
@@ -480,7 +480,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T13:45Z",
+   "prevu": "2026-11-16T14:05Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -497,7 +497,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T13:45Z",
+   "prevu": "2026-11-16T14:05Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -514,7 +514,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T13:45Z",
+   "prevu": "2026-11-16T14:05Z",
    "attendu": "",
    "type": "geste",
    "note": ""
@@ -531,7 +531,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T13:45Z",
+   "prevu": "2026-11-16T14:05Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -548,7 +548,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T13:45Z",
+   "prevu": "2026-11-16T14:05Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -566,7 +566,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T14:35Z",
+   "prevu": "2026-11-16T14:55Z",
    "attendu": "0c3bc821d52a",
    "type": "geste",
    "note": ""
@@ -583,7 +583,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T14:35Z",
+   "prevu": "2026-11-16T14:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -600,9 +600,60 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T14:35Z",
+   "prevu": "2026-11-16T14:55Z",
    "attendu": "",
    "type": "etape",
+   "note": ""
+  },
+  {
+   "id": "B3.a",
+   "phase": "B3 staging (demande du propriétaire)",
+   "quoi": "Capture NAV37 B3 (Datencenter, AUS = staging 337c8678b379 / EIN +1, 390/1440, cartes déposées)",
+   "qui": "M6.nav37",
+   "controle": "CTRL",
+   "apres": [
+    "V2.a"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "2026-11-16T14:30Z",
+   "attendu": "",
+   "type": "etape",
+   "note": ""
+  },
+  {
+   "id": "B3.b",
+   "phase": "B3 staging (demande du propriétaire)",
+   "quoi": "Verrou CTRL (4 conditions 7q6j) + journal 1 ligne",
+   "qui": "M4",
+   "controle": "CTRL",
+   "apres": [
+    "B3.a"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "2026-11-16T14:30Z",
+   "attendu": "",
+   "type": "etape",
+   "note": ""
+  },
+  {
+   "id": "B3.c",
+   "phase": "B3 staging (demande du propriétaire)",
+   "quoi": "Pose STAGING SEUL de datencenter:nur_sichtbare_quellen = \"an\" ; lecture avant/après (diff 1, 0 perdue) ; err24 staging +2/+15",
+   "qui": "M4",
+   "controle": "M6",
+   "apres": [
+    "B3.b"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "2026-11-16T14:30Z",
+   "attendu": "",
+   "type": "geste",
    "note": ""
   },
   {
@@ -617,7 +668,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T14:35Z",
+   "prevu": "2026-11-16T14:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -634,7 +685,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T14:35Z",
+   "prevu": "2026-11-16T14:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -651,7 +702,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T14:35Z",
+   "prevu": "2026-11-16T14:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -668,7 +719,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T14:35Z",
+   "prevu": "2026-11-16T14:55Z",
    "attendu": "",
    "type": "geste",
    "note": ""
@@ -685,7 +736,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T14:35Z",
+   "prevu": "2026-11-16T14:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -702,7 +753,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T14:35Z",
+   "prevu": "2026-11-16T14:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -720,7 +771,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T16:05Z",
+   "prevu": "2026-11-16T16:25Z",
    "attendu": "aaab743c486c",
    "type": "geste",
    "note": ""
@@ -737,7 +788,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T16:05Z",
+   "prevu": "2026-11-16T16:25Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -754,7 +805,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T16:05Z",
+   "prevu": "2026-11-16T16:25Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -771,7 +822,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T16:05Z",
+   "prevu": "2026-11-16T16:25Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -788,7 +839,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T16:05Z",
+   "prevu": "2026-11-16T16:25Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -805,7 +856,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T16:05Z",
+   "prevu": "2026-11-16T16:25Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -822,7 +873,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T16:05Z",
+   "prevu": "2026-11-16T16:25Z",
    "attendu": "",
    "type": "geste",
    "note": ""
@@ -839,7 +890,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T16:05Z",
+   "prevu": "2026-11-16T16:25Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -856,7 +907,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T16:05Z",
+   "prevu": "2026-11-16T16:25Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -874,7 +925,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T17:35Z",
+   "prevu": "2026-11-16T17:55Z",
    "attendu": "6ec8b969c1db",
    "type": "geste",
    "note": ""
@@ -891,7 +942,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T17:35Z",
+   "prevu": "2026-11-16T17:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -908,7 +959,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T17:35Z",
+   "prevu": "2026-11-16T17:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -925,7 +976,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T17:35Z",
+   "prevu": "2026-11-16T17:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -942,7 +993,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T17:35Z",
+   "prevu": "2026-11-16T17:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -959,7 +1010,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T17:35Z",
+   "prevu": "2026-11-16T17:55Z",
    "attendu": "",
    "type": "geste",
    "note": ""
@@ -976,7 +1027,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T17:35Z",
+   "prevu": "2026-11-16T17:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -993,7 +1044,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T17:35Z",
+   "prevu": "2026-11-16T17:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1011,7 +1062,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:20Z",
+   "prevu": "2026-11-16T18:40Z",
    "attendu": "eed6182cfd61",
    "type": "geste",
    "note": ""
@@ -1028,7 +1079,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:20Z",
+   "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1045,7 +1096,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:20Z",
+   "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1062,7 +1113,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:20Z",
+   "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "geste",
    "note": ""
@@ -1079,7 +1130,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "08c11f72e73f",
    "type": "geste",
    "note": ""
@@ -1096,7 +1147,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "075c0a0e1372",
    "type": "geste",
    "note": ""
@@ -1113,7 +1164,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "51faff9ff42b",
    "type": "geste",
    "note": ""
@@ -1130,7 +1181,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "14012418e3dd",
    "type": "geste",
    "note": ""
@@ -1147,7 +1198,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "d72dc80614a2",
    "type": "geste",
    "note": ""
@@ -1164,7 +1215,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "a3cb9c25b759",
    "type": "geste",
    "note": ""
@@ -1181,7 +1232,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "3a8bb45a73ff",
    "type": "geste",
    "note": ""
@@ -1198,7 +1249,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "763244b1d239",
    "type": "geste",
    "note": ""
@@ -1215,7 +1266,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "3f9aed1c1a0b",
    "type": "geste",
    "note": ""
@@ -1232,7 +1283,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "30adf54e6722",
    "type": "geste",
    "note": ""
@@ -1249,7 +1300,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T18:25Z",
+   "prevu": "2026-11-16T18:45Z",
    "attendu": "046df640b08f",
    "type": "geste",
    "note": ""
@@ -1266,7 +1317,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T19:30Z",
+   "prevu": "2026-11-16T19:50Z",
    "attendu": "046df640b08f",
    "type": "geste",
    "note": ""
@@ -1283,7 +1334,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T19:35Z",
+   "prevu": "2026-11-16T19:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1300,7 +1351,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T19:35Z",
+   "prevu": "2026-11-16T19:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1317,7 +1368,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T19:35Z",
+   "prevu": "2026-11-16T19:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1334,7 +1385,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T19:35Z",
+   "prevu": "2026-11-16T19:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1351,7 +1402,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T19:35Z",
+   "prevu": "2026-11-16T19:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1368,7 +1419,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T19:35Z",
+   "prevu": "2026-11-16T19:55Z",
    "attendu": "",
    "type": "geste",
    "note": ""
@@ -1385,7 +1436,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T19:35Z",
+   "prevu": "2026-11-16T19:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1402,7 +1453,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T19:35Z",
+   "prevu": "2026-11-16T19:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1420,7 +1471,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T20:35Z",
+   "prevu": "2026-11-16T20:55Z",
    "attendu": "fc3611bb70a2",
    "type": "geste",
    "note": ""
@@ -1437,7 +1488,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T20:35Z",
+   "prevu": "2026-11-16T20:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1454,7 +1505,7 @@
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T20:35Z",
+   "prevu": "2026-11-16T20:55Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -1734,7 +1785,7 @@
   {
    "id": "PJ1",
    "phase": "Module Projektierung",
-   "quoi": "Conception (fenêtre Fable 5.2, lecture seule + questions au propriétaire) : docs/projektierung/CONCEPTION.md sur m6/projektierung-conception",
+   "quoi": "Conception ET code du module (fenêtre Fable 5.2 de M6, ordre direct du propriétaire) sur m6/projektierung-conception ; rien sur Supabase/staging/prod ; interrupteur read_from éteint",
    "qui": "M6",
    "controle": "M4 relit",
    "apres": [],
