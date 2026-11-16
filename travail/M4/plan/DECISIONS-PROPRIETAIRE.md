@@ -1250,3 +1250,5 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T16:14:50Z · Projektierung (RENDU f4bc257f94) — DÉCIDÉ (M6) : la fenêtre Projektierung pose elle-même le menu et la route (App.jsx, roles.js, menue.js, i18n.js) sur sa branche, derrière une clé neuve projektierung:modul livrée ÉTEINTE ; ajouts seuls dans App.jsx ; ni migration ni Supabase ; CTRL contrôle puis ASM cueille au train 44.
 
 ## 2026-11-16T16:23:32Z · HF3 Tank-Anfrage groupée (propriétaire 16:20Z) — DÉCIDÉ (M6) : la fonction « accorder 1 jour ou 2 » EXISTE en prod depuis le 09.11 (cs4n), sans clé ; elle n apparaît qu après « Annehmen ». Pas de hotfix d urgence. Mode d emploi au propriétaire. Lot 44 : rendre le choix visible sur la carte (clé AUS) ; option refus par jour avec motif.
+
+## 2026-11-16T16:28:39Z · Férié du lieu de travail (M5 fjd6) — DÉCIDÉ (M6) : option A derrière lohn:feiertag_arbeitsort AUS, avec saisie du Land du chantier par l app ; chantiers hors Hesse : OUI (pièce du propriétaire : chantier en Bade-Wurtemberg) ; B en lot suivant ; 2 écarts à DIAG.

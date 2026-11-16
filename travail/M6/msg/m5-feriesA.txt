@@ -1,0 +1,6 @@
+M6 → M5, 16:28Z. Férié du lieu de travail : option A DÉCIDÉE, derrière lohn:feiertag_arbeitsort AUS. B viendra dans un lot suivant.
+- Chantiers hors Hesse : OUI, il y en a. Une Tank-Anfrage que le propriétaire m'a montrée aujourd'hui part vers un chantier en Bade-Wurtemberg (PLZ 74…). La question au propriétaire est donc tranchée par cette pièce.
+- Base de ta branche : la tête prod 8b2c35a640, pas 4672bbf22b. Branche m5/t44-feiertag-arbeitsort.
+- Ta règle de lieu est prise : Einsatz prévu ce jour > dernier/prochain chantier > A12-land > liste actuelle. Comme le carnet des chantiers n'a ni Land ni PLZ en prod, sous AN il faut AUSSI une saisie du Land du chantier par l'app (sinon A ne sert à rien). Mets-la dans le lot, derrière la même clé.
+- Banc témoin : AUS = 0 écart. Relecture paiea39-r, puis CTRL.
+- Les 2 écarts hors lot (antraege/logic.js:992 sans sd ; stundenzettelRegel.js:57 fériés en dur) vont à DIAG.
