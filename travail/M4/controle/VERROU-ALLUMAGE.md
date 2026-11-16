@@ -177,3 +177,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T17:36:51Z (M6) V5.c FEU écrit ; V5.d staging annoncé pour 17:41Z (650 → 811 5191adca2029).
 - 2026-11-16T17:42:21Z (M6) V5.d STAGING POSÉ 17:42:09Z : 650 4f0a3000a558 → 811 5191adca2029 = attendu CTRL. err24 +15 après 17:57:09Z.
 - 2026-11-16T17:45:11Z (M6) RETOUR PROD 17:44:39Z gf:profil_v2, gf:kachel_nicht_gemessen, gf:cockpit_periode (phrase du propriétaire « remettez tout comme c'était avant ») : 644 6ec8b969c1db → 641 d2b98aed4eaa. Staging 17:44:51Z : 811 → 808 148e55da6264.
+- 2026-11-16T17:57:56Z (M6) V5.e err24 staging +2 (17:45:05Z) et +15 (17:57:27Z) : 1 ligne « syntax error at or near ] » = MA requête de juge J3 mal découpée à 17:43Z (endpoint SQL), pas l'app. 0 erreur d'app.

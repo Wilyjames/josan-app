@@ -1237,13 +1237,13 @@
    "phase": "V5",
    "quoi": "err24 staging +2 et +15 = 0",
    "qui": "M6",
-   "controle": "CTRL relit",
+   "controle": "M6 (err24)",
    "apres": [
     "V5.d"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T17:57:56Z",
+   "preuve": "err24 staging +2 et +15 : 0 erreur d'app (1 ligne = requête de juge M6 mal découpée 17:43Z)",
    "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "etape",
