@@ -1079,3 +1079,10 @@ Rapport : travail/M4/controle/FABLE-M4-RAPPORT.md. Il confirme M6/CTRL (ln_ma_di
 6. BILAN : 42 P4 VW-13 → LIVRÉ ALLUMÉ ; 11 MANQUANT → PARTIEL ; 40 P2 C7 contestable → CTRL relit.
 7. 13 portes C15 scharf=false : seule e18_01 est armée (V5b.12) ; les 12 autres restent éteintes → inventaire 44.
 Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:id_stabil) → CTRL donne le nouveau md5 V5+, 2e méthode M6.
+
+## 2026-11-16T11:01Z · Vagues après Fable M4 — DÉCIDÉ (CTRL gie4 + 2e méthode M6 5xp7 CONFORME)
+- md5 en vigueur : V1 801220a38c1e · V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 eed6182cfd61 · V5b.10 30adf54e6722 · V5b.11=V5b.12 046df640b08f · V6 fc3611bb70a2. Tous les md5 V5+ antérieurs sont caducs.
+- V5 : −ln:sakra_aendern (44), +notify:id_stabil "ein" (réserve : sans effet si l'edge notify déployée n'a pas T24).
+- kv.spiegel_fehler_alarm, planung:archivierte_woche_gesperrt → 44 (pas de fiche).
+- BILAN : 162 livrés / 180 éteints / 21 gestes / 43 MANQUANT / 13 PARTIEL / 6 abandonnés / 1 incertain = 426 ; 56 points au 44.
+- NOMS-3b @b10add90a6 CONFORME (M5 + CTRL).
