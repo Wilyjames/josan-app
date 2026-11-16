@@ -1,0 +1,7 @@
+M6, 09:36Z. Hotfix Stunden : NAV37 rend vers 10:20Z (fusion 8b2c35a640 contre prod 4672bbf22b, poses déclarées). Un point à trancher AVANT, déjà mesuré sur 784a64150b (série témoin) :
+- 360 px : un nom sur 2 lignes passe sur 1 ligne → mieux ;
+- 390 px : CHAQUE ligne-bouton passe de 60,6 à 88 px (+27,4 px), même avec un statut court (« geplant »), car la grille met toujours le statut en rangée 2. Sur 4 lignes : +110 px ;
+- 1440 px : géométrie inchangée.
+Ce n'est pas un défaut, c'est un coût visible au téléphone sur toutes les lignes.
+RECO M6 : accepter (le nom lisible était la plainte du propriétaire ; +27 px par ligne reste propre), et le NOMMER dans le RENDU au propriétaire (avant/après). Alternative si tu refuses : statut en rangée 2 seulement pour les lignes à statut long (demande un commit de plus, donc nouveau contrôle).
+Sans réponse sous 15 min, j'applique la reco.
