@@ -10,6 +10,7 @@
 //      fahrzeugId, fahrerId, fahrerName, plaetze,      — places PASSAGERS
 //      mitfahrer: [{ maId, name }] }
 // ============================================================
+import { wohnadresseAm } from "./adresseGiltAb.js";   // 42 FZ-14 (T44)
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 
 const norm = (s) => clean(s).toLowerCase();
@@ -692,7 +693,10 @@ export function startpunktVon({ ma, name, datum, unterkuenfte = [], manuell = nu
   if (uh && uh.unterkunft && String(uh.unterkunft.adresse || "").trim())
     return { adresse: uh.unterkunft.adresse, quelle: "unterkunft",
       unterkunftId: uh.unterkunft.id, unterkunftName: uh.unterkunft.name };
-  const wohnort = (ma && ma.start) || "";
+  // 42 FZ-14 (T44) : le domicile aussi porte sa date d'effet, derriere la cle
+  // `fahrgemeinschaft:adresse_gilt_ab` (ETEINTE). Sous AUS, et sans histoire
+  // dans la fiche, `wohnadresseAm` rend `ma.start` — la ligne d'avant.
+  const wohnort = wohnadresseAm(ma, datum);
   if (String(wohnort).trim()) return { adresse: wohnort, quelle: "wohnort" };
   return { adresse: "", quelle: "unbekannt" };
 }
