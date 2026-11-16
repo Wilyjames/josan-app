@@ -1,0 +1,35 @@
+LES 20 BANCS, GRANDEUR PAR GRANDEUR — prod 643d1e3cc2 / gel 98134ac433
+==============================================================================
+Un couple x/y = prod/gel. Aucune valeur de texte n'est consignee (E78).
+
+banc                                   deborde      coupes      dehors     console   sorties        visibles
+ein-n1-wochenplan-1280-dunkel              0/0       23/23         0/0         0/0       0/0         687/687
+ein-n1-wochenplan-1280-hell                0/0       23/23         0/0         0/0       0/0         686/686
+ein-n1-wochenplan-375-dunkel               0/0         0/0       25/25         0/0       0/0         444/444
+ein-n1-wochenplan-375-hell                 0/0         0/0       25/25         0/0       0/0         444/444
+ein-n2-team-1280-dunkel                    0/0         2/2         0/0         0/0       0/0         179/179
+ein-n2-team-1280-hell                      0/0         2/2         0/0         0/0       0/0         179/179
+ein-n2-team-375-dunkel                     0/0         2/2         0/0         0/0       0/0         120/120
+ein-n2-team-375-hell                       0/0         2/2         0/0         0/0       0/0         120/120
+ein-n3-stamm-1280-dunkel                   0/0       15/15     226/226         1/1       0/0       8677/8693
+ein-n3-stamm-1280-hell                     0/0       15/15     226/226         1/1       0/0       8676/8692
+ein-n3-stamm-375-dunkel                    0/0       11/11   3073/3073         1/1       0/0       8654/8670
+ein-n3-stamm-375-hell                      0/0       11/11   3073/3073         1/1       0/0       8654/8670
+ein-n4-ma-plan-1280-dunkel                 0/0         4/4         0/0         0/0       0/0         319/319
+ein-n4-ma-plan-1280-hell                   0/0         1/1         0/0         0/0       0/0         359/359
+ein-n4-ma-plan-375-dunkel                  0/0         7/7         0/0         0/0       0/0         266/266
+ein-n4-ma-plan-375-hell                    0/0         1/1         0/0         0/0       0/0         207/207
+ein-n5-abwesenheiten-1280-dunkel           0/0         6/6         0/0         0/0       0/0         174/174
+ein-n5-abwesenheiten-1280-hell             0/0         6/6         0/0         0/0       0/0         173/173
+ein-n5-abwesenheiten-375-dunkel            0/0         1/1       13/13         0/0       0/0         146/146
+ein-n5-abwesenheiten-375-hell              0/0         1/1       13/13         0/0       0/0         146/146
+
+TOTAUX  deborde 0/0   coupes 133/133   dehors 6674/6674   console 4/4   sorties 0/0
+
+Lecture : `deborde` = largeur du document moins la fenetre (une page qui deborde
+lateralement). `coupes` = elements dont le texte depasse SA boite ET dont la boite
+le coupe (overflow hidden/clip ou ellipsis). `dehors` = elements dont la boite sort
+de la fenetre horizontalement — avec deborde = 0, ils vivent dans des conteneurs a
+defilement interne (les grandes tables de Stammdaten a 375). Ces trois comptes sont
+des etats EXISTANTS de l'app : ce qui compte ici est qu'ils ne bougent pas d'un seul
+cran entre la prod et le gel.

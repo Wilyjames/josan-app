@@ -1,0 +1,30 @@
+==== ein-n1-wochenplan-1280-dunkel — 0 écart(s)
+==== ein-n1-wochenplan-1280-hell — 0 écart(s)
+==== ein-n1-wochenplan-375-dunkel — 0 écart(s)
+==== ein-n1-wochenplan-375-hell — 0 écart(s)
+==== ein-n2-team-1280-dunkel — 0 écart(s)
+==== ein-n2-team-1280-hell — 0 écart(s)
+==== ein-n2-team-375-dunkel — 0 écart(s)
+==== ein-n2-team-375-hell — 0 écart(s)
+==== ein-n3-stamm-1280-dunkel — 2 écart(s)
+  nVisibles : prod 8677 → gel 8693
+  classe .muted : n 1120 → 1126
+==== ein-n3-stamm-1280-hell — 2 écart(s)
+  nVisibles : prod 8676 → gel 8692
+  classe .muted : n 1120 → 1126
+==== ein-n3-stamm-375-dunkel — 2 écart(s)
+  nVisibles : prod 8654 → gel 8670
+  classe .muted : n 1120 → 1126
+==== ein-n3-stamm-375-hell — 2 écart(s)
+  nVisibles : prod 8654 → gel 8670
+  classe .muted : n 1120 → 1126
+==== ein-n4-ma-plan-1280-dunkel — 0 écart(s)
+==== ein-n4-ma-plan-1280-hell — 0 écart(s)
+==== ein-n4-ma-plan-375-dunkel — 0 écart(s)
+==== ein-n4-ma-plan-375-hell — 0 écart(s)
+==== ein-n5-abwesenheiten-1280-dunkel — 0 écart(s)
+==== ein-n5-abwesenheiten-1280-hell — 0 écart(s)
+==== ein-n5-abwesenheiten-375-dunkel — 0 écart(s)
+==== ein-n5-abwesenheiten-375-hell — 0 écart(s)
+
+TOTAL ÉCARTS : 8

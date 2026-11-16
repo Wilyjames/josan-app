@@ -1,0 +1,8 @@
+OU SONT LES 16 ELEMENTS EN PLUS — comptes par section ancree, ecran stamm, 1280 clair
+================================================================================
+
+ein-l1-stamm-1280-hell : visibles 8681 (prod) -> 8697 (gel)
+  section [data-anker="rechte.matrix"] : elements 2785 -> 2799 (+14)   dont .muted 1113 -> 1119 (+6)
+
+La sonde ne garde que les 60 sections les plus peuplees : +14 des +16 sont attribues,
+les 2 restants ne le sont pas par cette sonde. Je ne leur invente pas de place.
