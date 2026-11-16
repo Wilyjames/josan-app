@@ -43,8 +43,19 @@ export function hatBenutzerToken(headers) {
   } catch { return false; }
 }
 
-export function istBewacht(url) {
-  try { return BEWACHT.test(String(url && url.url ? url.url : url)); } catch { return false; }
+// T44.7 APPCONFIG-SANS-SESSION (16.11.2026, M6.ASM-41-42) — interrupteur `netz:app_config_wache`, AUS par défaut.
+// EIN : app_config entre AUSSI sous la garde (plus aucun GET/PATCH app_config sans jeton d'utilisateur ne sort ;
+// réponse 401 locale, la même que pour les autres tables). AUS : la règle d'avant, mot pour mot (app_config exclue).
+// Lu SANS import (n°98) dans la mémoire des interrupteurs de l'appareil (`v2:schalter_gemerkt`, backendFlag.js
+// GEMERKTE_SCHALTER) : la garde décide avant toute lecture de la carte, donc avant toute session. Fiche : docs/schalter/netz-app-config-wache.md
+export const APPCONFIG_WACHE_SCHALTER = "netz:app_config_wache";
+const BEWACHT_MIT_APPCONFIG = /\/rest\/v1\//;
+export function appConfigWacheAn() {
+  try { return typeof localStorage !== "undefined" && JSON.parse(localStorage.getItem("v2:schalter_gemerkt") || "{}")[APPCONFIG_WACHE_SCHALTER] === "an"; } catch { return false; }
+}
+
+export function istBewacht(url, { appConfig = false } = {}) {
+  try { return (appConfig ? BEWACHT_MIT_APPCONFIG : BEWACHT).test(String(url && url.url ? url.url : url)); } catch { return false; }
 }
 
 /** Le 401 que le serveur donnerait, sans le demander. */
@@ -58,10 +69,10 @@ let abgewiesen = 0;
 export function ohneSitzungZaehler() { return abgewiesen; }
 
 /** Enveloppe le `fetch` du client. `holen` rend le fetch réel À L'APPEL (les bancs le remplacent). */
-export function ohneSitzungFetch(holen) {
+export function ohneSitzungFetch(holen, { appConfigAn = appConfigWacheAn } = {}) {
   return function wachFetch(input, init) {
     const headers = (init && init.headers) || (input && typeof input === "object" && input.headers) || null;
-    if (istBewacht(input) && !hatBenutzerToken(headers)) { abgewiesen += 1; return Promise.resolve(ohneSitzungAntwort()); }
+    if (istBewacht(input, { appConfig: appConfigAn() }) && !hatBenutzerToken(headers)) { abgewiesen += 1; return Promise.resolve(ohneSitzungAntwort()); }
     const f = holen();
     return f(input, init);
   };

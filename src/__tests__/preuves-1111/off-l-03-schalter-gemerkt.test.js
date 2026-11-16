@@ -26,8 +26,11 @@ describe("off-l-03 ③ · start_wache_netz_tot se lit sans réseau (dernière va
     //    est pas encore lue, et un appareil hors ligne ne la lira pas du tout ;
     //  - offline:ausstand_verfall : le rejeu d'un appareil resté des jours sans
     //    réseau (G5) — c'est précisément là que la règle sert.
+    //  - netz:app_config_wache (16.11, T44.7) : la garde fetch décide AVANT toute carte
+    //    et toute session ; une valeur gardée après l'extinction ne fait que retenir des
+    //    requêtes sans session que le serveur refuse de toute façon (fiche netz-app-config-wache).
     expect([...GEMERKTE_SCHALTER]).toEqual([
-      "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall",
+      "start_wache_netz_tot", "anmeldung:speicher_voll_raeumen", "offline:ausstand_verfall", "netz:app_config_wache",
     ]);
   });
   it("carte lue avec « an » → gardé ; page rouverte sans carte (hors ligne) → EIN", () => {
