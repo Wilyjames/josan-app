@@ -633,3 +633,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 19:30Z V5b prod : arrêt automatique après V5b.3 (807 dfde6516fd7c conforme). Cause : 1 avertissement auth « Invalid Refresh Token: Refresh Token Not Found » (GoTrue, un appareil avec une session périmée), compté à tort comme erreur d app par mon filtre. La clé V5b.3 (koordination:loeschen_nur_poseur, koordination/hooks.js) ne touche pas l auth. DÉCIDÉ : hors app, même famille que « Invalid login credentials » ; filtre complété ; reprise à V5b.4 à 19:34Z avec annonce.
 
 - 21:04Z · CTRL · Affichage dans MA session (pas bus, pas dépôt) des 5 premières lettres d'un nom réel (grep -n | cut -c1-12 sur la ligne trouvée dans le .sql de Projektierung). Règle : toute ligne qui matche noms2 passe par le masque *** avant affichage, même coupée.
+
+- 21:32Z · CTRL · Fausse alerte HF7 (b6ca) : j'ai jugé sur une ligne de diff coupée à 260 caractères ; le hint était plus loin sur la même ligne. Règle : pour juger « supprimé », chercher le texte dans l'arbre (git grep) avant d'écrire, jamais sur un affichage coupé.

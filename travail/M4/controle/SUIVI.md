@@ -1973,3 +1973,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 21:30Z · CTRL · HF7 4059b9b368 NON CONFORME : hint SchichtDetail supprimé sous AUS ; 1 nom réel dans docs .sql. Migration CONFORME (3 lignes neuves de matrices, clés neuves seules). Bancs verts (hérités exclus).
 
 - 21:31Z · CTRL · HF8 CONFORME : prod 827 3713d651f5b9 = chaîne refaite sans ui:zentrale_kopf (octet pour octet) ; staging 830 9d50cc49f864.
+
+- 21:32Z · CTRL · HF7 06985308dd CONFORME (0 nom). CORRECTION : le hint SchichtDetail n'est PAS supprimé (même ligne, après le composant ; identique à la base) — mon point (1) de b6ca était faux (affichage coupé à 260 car.).
