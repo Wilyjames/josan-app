@@ -1765,3 +1765,8 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 06:38Z — 43 · tête e1ba6361e4 = merge-tree pur de 2132e56746 + c0c600b2a1 (0 ajout), E64 0.
 
 ## 06:43Z — 43 · tête d9ea99059e (cerise R2 (b), patch-id b4150ebb56cb = 5a0de0f524) vérifiée.
+
+## 06:57Z — VERROU n°47 MT-10 POSÉ (bus joyu → M4, aeww → M6)
+- Base : NAV37 8g38, captures sur 852d1a0f0e. EIN : refus « Stückzahl muss eine ganze Zahl sein » (Ausgabe 1,5 Paar). AUS : pas de refus. 0 défaut, bruit 0.
+- Clé `material:stueck_familien`, valeur "an", Zurück l.31 de la fiche. staging = prod 852d1a0f0e (garde 3).
+- Non vérifié : Bestandskorrektur (non observable, bestand_streng éteinte), 4 autres portes, Satz/Set, retour EIN→AUS à l'écran.
