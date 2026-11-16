@@ -1684,3 +1684,10 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Banc neuf : gel 1 rouge / 2 (① « Échap ferme ») → 2/2. Les 30 bancs qui importent HeuteKarten (+ le neuf) : 30/30 (263). j4 intact.
 - Build rc=0, ESLint 0, echtzeit aktuell. Balayage espree : HeuteKarten disparu.
 ## 00:54Z — lauf4 ⑦ ⑧ rejoués seuls (M4 54ql) : 643d : ⑦ rouge, ⑧ vert. Gel ceaf46e696 : ⑦ rouge, ⑧ rouge. ⑦ = ANCIEN (nommé, 43) ; ⑧ = NEUF du 42 (bisect DIAG, M4 6rlk). Confirme DIAG anes.
+
+## 01:04Z — Stempel 100400 (m6/a-mig-t42-stempel-1116 : 1badeb0bdf + 0cbd87fa97, base gel ceaf46e696) : CONFORME
+- 1badeb0bdf (patch-id 8cf60bd25634) : 5 fichiers. Hors du renommage trg_zz_kv_blob_aus → trg_99y_kv_blob_aus : 0 ligne changée dans les 3 bancs et le manifeste ; dans 100400, seulement l'en-tête ④ (« AVANT le Stempel »). expect 87 → 87.
+- 0cbd87fa97 (patch-id 74ddcb0b665e) : 100420, 1 ligne de commentaire SQL (« -- »), 0 ligne de code. Plus aucun « trg_zz_kv_blob_aus » dans le dépôt.
+- Auteur M6.A.mig, E64 0. Bancs t42-sql + a-mig-1115 + c-eventlog + m2-s-realtime + l9-l15 : gel 2 rouges / 160 → 1 / 160 (app-state-stempel vert ; reste l9-l15 ②, STOP propriétaire). Banc kv-blob-aus-kommentar + stempel sur 0cbd : 23/23.
+- md5 : 100400 e44147fb8492 → 6f5789746d77 ; 100420 51635f4b8e3b → f69b96d701bc. Les 23 autres md5 identiques ; même ordre ; 25 ajoutées, 0 modifiée vs 643d. Nouvelle LISTE-42 PRÊTE, figée après l'avance rapide de l'ASM.
+## 01:04Z — qcm-f8-prod-sicherungen rejoué seul (M4 y6pl ③) : rouge en prod 643d (1/21) ET au gel : ANCIEN.
