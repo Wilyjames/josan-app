@@ -1,4 +1,4 @@
-# `plan:senden_satz` — la phrase d'aide du bouton d'envoi
+# `plan:senden_hinweis` — la phrase d'aide du bouton d'envoi
 
 **État livré : AUS.** T44, lot 41 P3 P39, second geste. Décision M6 du
 16.11.2026 (message bus `20261116T163138Z-M6-M3_ma-b-cfhu`), sur écart relevé
@@ -29,7 +29,7 @@ traitement que `plan:wochenplan_ohne_griff` (P37), accepté par M6.
 
 ## Fichiers
 
-- `src/modules/einsatzsteuerung/sendenSatzSchalter.js` — la clé et sa garde.
+- `src/modules/einsatzsteuerung/sendenHinweisSchalter.js` — la clé et sa garde.
 - `src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx` — la phrase et
   le `title`, tous deux gardés.
 - `src/styles.js` — la classe, inerte sous AUS.

@@ -3,7 +3,7 @@
 //  La phrase d'aide vit à côté du libellé du bouton d'envoi, dans sa classe
 //  `.plansend-h` (masquée sous 1100 px, rendue au-dessus).
 //
-//  ELLE PASSE DERRIÈRE UNE CLÉ, `plan:senden_satz`, ÉTEINTE — verdict M6
+//  ELLE PASSE DERRIÈRE UNE CLÉ, `plan:senden_hinweis`, ÉTEINTE — verdict M6
 //  20261116T163138Z-M6-M3_ma-b-cfhu, sur écart CTRL nrli. Le premier geste
 //  l'avait posée sans clé, « c'est du pur texte » ; CTRL a eu raison : du
 //  texte en plus, c'est ce qu'on VOIT qui change, et la règle du 44 est que
@@ -19,7 +19,7 @@ import { readFileSync } from "node:fs";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import PlanSendenZeile from "../../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx";
-import { sendenSatzAn, sendenSatzSetzen } from "../../modules/einsatzsteuerung/sendenSatzSchalter.js";
+import { sendenHinweisAn, sendenHinweisSetzen } from "../../modules/einsatzsteuerung/sendenHinweisSchalter.js";
 
 const STYLES = readFileSync("src/styles.js", "utf8");
 const PHRASE = "Planen ist still — senden ist dein Klick";
@@ -33,8 +33,8 @@ const props = (x = {}) => ({ data, week, wi: 0, hinweise: {}, drole: "einsatzlei
   toast: () => {}, setMsgs: () => {}, setWaState: () => {}, waState: {}, ...x });
 
 describe("P39 · la phrase d'aide du bouton d'envoi, derrière sa clé", () => {
-  beforeEach(() => sendenSatzSetzen(true));
-  afterEach(() => sendenSatzSetzen(null));
+  beforeEach(() => sendenHinweisSetzen(true));
+  afterEach(() => sendenHinweisSetzen(null));
 
   it("elle est rendue à côté du libellé, dans sa classe", () => {
     const html = renderToStaticMarkup(h(PlanSendenZeile, props()));
@@ -59,12 +59,12 @@ describe("P39 · la phrase d'aide du bouton d'envoi, derrière sa clé", () => {
   });
 
   it("AUS par défaut : sans clé posée, la garde est fermée", () => {
-    sendenSatzSetzen(null);
-    expect(sendenSatzAn()).toBe(false);
+    sendenHinweisSetzen(null);
+    expect(sendenHinweisAn()).toBe(false);
   });
 
   it("AUS : le bouton d'avant, octet pour octet — ni phrase, ni classe, ni title", () => {
-    sendenSatzSetzen(false);
+    sendenHinweisSetzen(false);
     const html = renderToStaticMarkup(h(PlanSendenZeile, props()));
     expect(html).not.toContain("plansend-h");
     expect(html).not.toContain(PHRASE);

@@ -7,7 +7,7 @@
 //  change. Règle du 44 : tout changement de comportement est livré éteint,
 //  même quand il ne touche aucune donnée.
 //
-//  CLÉ NEUVE, ÉTEINTE : `plan:senden_satz`.
+//  CLÉ NEUVE, ÉTEINTE : `plan:senden_hinweis`.
 //   AUS (absente, autre valeur, carte illisible) : le bouton d'envoi
 //     d'aujourd'hui, octet pour octet — aucune phrase longue, aucun `title`.
 //   AN : « Planen ist still — senden ist dein Klick » à côté du bouton (et en
@@ -16,18 +16,18 @@
 //  La règle CSS `.plansend-h` (styles.js) reste en place sous AUS : rien ne la
 //  porte, donc rien ne s'affiche. Son retrait serait un 2e geste — même
 //  traitement que `plan:wochenplan_ohne_griff` (P37, accepté par M6).
-//  Fiche : docs/schalter/plan-senden-satz.md
+//  Fiche : docs/schalter/plan-senden-hinweis.md
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
 
-export const SENDEN_SATZ = "plan:senden_satz";
+export const SENDEN_HINWEIS = "plan:senden_hinweis";
 
 let forciert = null;
 
 /** Vrai seulement si la clé vaut « an » (ou si un banc l'a forcée). */
-export function sendenSatzAn() {
+export function sendenHinweisAn() {
   if (forciert !== null) return forciert;
-  try { return schalterAn(SENDEN_SATZ) === true; } catch { return false; }
+  try { return schalterAn(SENDEN_HINWEIS) === true; } catch { return false; }
 }
 /** Banc seulement : `true`/`false` force la clé, `null` rend la main à la carte. */
-export function sendenSatzSetzen(an) { forciert = an == null ? null : !!an; }
+export function sendenHinweisSetzen(an) { forciert = an == null ? null : !!an; }
