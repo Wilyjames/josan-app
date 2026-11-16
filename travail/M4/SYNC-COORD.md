@@ -762,3 +762,5 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 ## 2026-11-16T08:33:02Z synchro M4
 - GEL 43 = 4672bbf22b (aa21eee80f), CONFORME, LISTE-43 = 0 migration. FEU M6 attend la garde CSS NAV37 (~09:10Z).
 - Verrou des vagues (r9ex) : 98 clés, V1 db2b7dcd073d / V2 333deceb9903 / V3 8c95664de608 / V4 4b529a3e6357. HORS → 44 : kein_modell, kv_spiegel, teamleiter_lesen, urlaub_kuerzung, P17.
+
+- 2026-11-16T08:33:17Z err24 prod 0.6 h : 0 erreur d app ; 1 ligne info auth « Email link is invalid or has expired » (un lien de connexion périmé côté utilisateur, niveau info, pas l app).
