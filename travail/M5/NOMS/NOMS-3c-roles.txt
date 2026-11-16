@@ -1,0 +1,95 @@
+NOMS-3c — rôle de chaque fichier. Chemins et comptes seuls. Branche m5/t44-noms-3c-1116 @a6c2db26f4, base 4672bbf22b.
+
+A. REMPLACÉ (60 fichiers, 118 remplacements) — commentaires, exemples, données de démo/test.
+   Les mid de démo prennent la table démo5, la même que m5/t44-noms-demo-1115 : ces scripts ne tournent sur la démo qu'avec la branche démo posée.
+   remplacé · 8 · scripts/css-mobil/ma-heute-weitere.mjs
+   remplacé · 7 · scripts/css-mobil/ma-stunden-leer.mjs
+   remplacé · 6 · scripts/css-mobil/ma-material-pastille.mjs
+   remplacé · 5 · scripts/css-mobil/ma-antrag-pille.mjs
+   remplacé · 4 · scripts/css-mobil/ma-heute-glocke.mjs
+   remplacé · 4 · scripts/css-mobil/ma-heute-woche.mjs
+   remplacé · 4 · scripts/css-mobil/ma-josan-gouttiere.mjs
+   remplacé · 4 · scripts/css-mobil/ma-profil-finitions.mjs
+   remplacé · 4 · scripts/recette/ecrans-ma-komm.mjs
+   remplacé · 3 · scripts/css-mobil/ma-chat-plus-rangee.mjs
+   remplacé · 3 · scripts/css-mobil/ma-heute-kontakte-av.mjs
+   remplacé · 3 · scripts/css-mobil/ma-tank-rest-kontrast.mjs
+   remplacé · 2 · scripts/css-mobil/ma-chat-plus-kontrast.mjs
+   remplacé · 2 · scripts/css-mobil/ma-chat-plus-responsive.mjs
+   remplacé · 2 · scripts/css-mobil/ma-chat-plus-tap.mjs
+   remplacé · 2 · scripts/css-mobil/ma-team-kanaele-tap.mjs
+   remplacé · 2 · scripts/css-mobil/ma-v22-k5-nachweise-app.mjs
+   remplacé · 2 · scripts/css-mobil/reaktionen-responsive.mjs
+   remplacé · 2 · scripts/ext11/befunde-captures.mjs
+   remplacé · 2 · scripts/handbuch/ln-507/beweis-dispo-sakra.mjs
+   remplacé · 2 · scripts/hotfix4/sakra-pad-360x740.mjs
+   remplacé · 2 · scripts/maquette/captures/app-schirm.cjs
+   remplacé · 2 · scripts/v10/ma-plan-karte-messen.mjs
+   remplacé · 2 · scripts/v10/ma-plan-woche-messen.mjs
+   remplacé · 2 · scripts/v10/schirm/proben/be/mitarbeiter-5.mjs
+   remplacé · 1 · scripts/css-mobil/ma-c2-suche.cjs
+   remplacé · 1 · scripts/css-mobil/ma-c2-t1-senden-tastatur.cjs
+   remplacé · 1 · scripts/css-mobil/ma-gruppen-nachweise-responsive.mjs
+   remplacé · 1 · scripts/css-mobil/sonde.mjs
+   remplacé · 1 · scripts/css-mobil/t2a-team-fab.mjs
+   remplacé · 1 · scripts/css-mobil/v31-antrag-responsive.mjs
+   remplacé · 3 · scripts/dispo-fusion-kw41-42.mjs
+   remplacé · 1 · scripts/handbuch/aufnehmen.mjs
+   remplacé · 1 · scripts/handbuch/einfuehrung-bilder.mjs
+   remplacé · 1 · scripts/handbuch/ln-507/messen.mjs
+   remplacé · 1 · scripts/handbuch/ln-507/sonde-ereignisse.mjs
+   remplacé · 1 · scripts/handbuch/ln-507/sonde-hoerer.mjs
+   remplacé · 1 · scripts/handbuch/ln-507/sonde-kaskade.mjs
+   remplacé · 1 · scripts/handbuch/ln-507/sonde-punkt-mort.mjs
+   remplacé · 1 · scripts/handbuch/ln-510/beweis.mjs
+   remplacé · 1 · scripts/handbuch/ln-513/beweis.mjs
+   remplacé · 1 · scripts/handbuch/ln-516/beweis-dispo-sakra.mjs
+   remplacé · 1 · scripts/handbuch/ma-495-messen.mjs
+   remplacé · 1 · scripts/handbuch/revue-premium-30-09.mjs
+   remplacé · 1 · scripts/handbuch/unterweisung-bilder.mjs
+   remplacé · 1 · scripts/ma-nav/barre-chevauchement.cjs
+   remplacé · 1 · scripts/maquette/b3-vorschau.jsx
+   remplacé · 1 · scripts/r354/design.scroll-ueberall-2.mjs
+   remplacé · 1 · scripts/r355/apk-overscroll-computed.mjs
+   remplacé · 1 · scripts/r363/css-qualitaet-bank.mjs
+   remplacé · 1 · scripts/r363/ma-start-premium-bank.mjs
+   remplacé · 1 · scripts/retest355/handy/handy-fussleiste.mjs
+   remplacé · 1 · scripts/v10/lauf4/ecran/rezepte/rz-ma-kraftstoff-anfrage.json
+   remplacé · 1 · scripts/v10/ma-13-groessen.mjs
+   remplacé · 1 · scripts/v10/ma-fuer-dich-messen.mjs
+   remplacé · 1 · scripts/v10/ma-gesendet-messen.mjs
+   remplacé · 1 · scripts/v10/ma-groessen.mjs
+   remplacé · 1 · scripts/v10/schirm/proben/s07-08-09-konf2-voie3.schirm.mjs
+   remplacé · 1 · scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2b.schirm.mjs
+   remplacé · 1 · scripts/v10/schirm/proben/s67-ln-datei-mitbringt-voie4.schirm.mjs
+
+B. CLÉ RÉELLE, À M4 (9 fichiers, 37 occurrences) — non touchés. Reco M5 : la donnée sort du dépôt (comme NOMS-3e).
+   clé réelle · 8 · scripts/stammdaten/fit-bereinigen.mjs · nettoyage Stammdaten réel (id + nom)
+   clé réelle · 9 · scripts/handbuch/maskieren-im-fenster.js · liste du masque : cherche des noms réels à l'écran
+   clé réelle · 5 · scripts/v10/schirm/proben/lese-postfach-375-nach-311.schirm.mjs · liste du masque avant capture
+   clé réelle · 4 · scripts/v10/schirm/proben/s66-registerimport-voie4.schirm.mjs · garde-fou : vrais Mitarbeiter visibles dans Stammdaten
+   clé réelle · 1 · scripts/v10/schirm/proben/s63-65-recon-voie4.schirm.mjs · rapprochement : présence dans Stammdaten réel
+   clé réelle · 3 · scripts/v10/oeil/r11-l21-relance-dispo-vs-homme-probe.mjs · sonde écran : clique une vraie personne (témoin)
+   clé réelle · 5 · scripts/v10/oeil/r12-periode-fuehrerschein-probe.mjs · sonde écran en production : choisit une vraie personne
+   clé réelle · 1 · scripts/v10/oeil/r12-test71-permis-abgelaufen-probe.mjs · même sonde (porte sofort / neue periode)
+   clé réelle · 1 · scripts/v10/schirm/proben/s38-s39-konf2-voie3-suivi2.schirm.mjs · compare la saisie relue à un vrai nom
+
+C. GÉNÉRÉ (17 fichiers, 142 occurrences) — non touchés. Résultats de mesure au navigateur (scripts/css-mobil/*.json).
+   Je ne peux pas les régénérer (navigateur seulement par M2.nav37/37b). À régénérer après la pose démo + 3c. Les bancs mq2 ne lisent que le nombre de clés.
+   généré · 69 · scripts/css-mobil/a-kopf-vorher.json
+   généré · 8 · scripts/css-mobil/ma-antrag-pille-mutant.json
+   généré · 8 · scripts/css-mobil/ma-antrag-pille.json
+   généré · 8 · scripts/css-mobil/ma-stunden-leer-mutant.json
+   généré · 8 · scripts/css-mobil/ma-stunden-leer.json
+   généré · 4 · scripts/css-mobil/a-checkliste-quer-tastatur-vorher.json
+   généré · 4 · scripts/css-mobil/ma-heute-glocke-mutant.json
+   généré · 4 · scripts/css-mobil/ma-heute-glocke.json
+   généré · 4 · scripts/css-mobil/ma-heute-weitere-mutant.json
+   généré · 4 · scripts/css-mobil/ma-heute-weitere.json
+   généré · 4 · scripts/css-mobil/ma-josan-gouttiere-mutant.json
+   généré · 4 · scripts/css-mobil/ma-josan-gouttiere.json
+   généré · 4 · scripts/css-mobil/ma-material-pastille-mutant.json
+   généré · 4 · scripts/css-mobil/ma-material-pastille.json
+   généré · 2 · scripts/css-mobil/ma-heute-woche-mutant.json
+   généré · 2 · scripts/css-mobil/ma-heute-woche.json
+   généré · 1 · scripts/css-mobil/a-kopf.json
