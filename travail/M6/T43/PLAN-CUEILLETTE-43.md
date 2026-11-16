@@ -13,6 +13,7 @@ Branche du train : m6/train43-cand-1116 sur 852d1a0f0e ; ASM la crée à la 1re 
 Après chaque pièce : CTRL contrôle → ASM cueille en avance rapide → banc. Puis jeu complet, LISTE-43 si une migration entre, garde CSS (NAV37) si du code d'écran entre.
 
 ## B. Conditions avant allumage (pas du code à cueillir)
+RÈGLE (M4 v8ul 06:32Z) : tout dossier d'allumage et tout visuel prouve d'abord dans le source que le code visé est atteignable à l'écran ; sinon « non observable, cause : … », jamais « 0 défaut ». Ex. : Lohneinstellungen l.129 (A12-land sans angebunden).
 - lohn:einstellungen : la clé reste AUS. Idempotence de « setzen » PROUVÉE (M5, banc 40e63efa24, 4 tests, rouge d'abord). Select natifs CORRIGÉS en JosanWahl (7ffeb118dc NON par paiea39-r, import collé dans un commentaire → corrigé en 776d5ac40d + banc josanwahl-import, en relecture ; branche m5/t43-einstellungen-idem-1116, merge-tree 0, 76 tests verts). OUI au 43 (M4 xp1f). À cueillir APRÈS la revue de paiea39-r ; reste le visuel nav37 de l'écran sous EIN.
 - P17 (zeit:zf_mineurs) : CLÉ DE PAIE (nachweis.js l.37/l.1174 via zfMineursAn). Sort du groupe 1 → groupe AVEC paie. Conditions (M5 59ee) : (a) fiche corrigée 4 effets, (b) bancs nachweis AN+AUS par les deux chemins, (c) comptage agrégé Krank week-end planifié, (d) visuel nav37 Zeiterfassung, (e) paiea39-r, (f) groupe paie. TRANCHÉ M4 xp1f 05:52Z : PAIE, hors groupe 1.
 - PT409 : migration 433850 posée au 42 (en prod). Condition : lecture en prod de son effet (SELECT seulement), par A.mig.
