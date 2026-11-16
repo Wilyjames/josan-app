@@ -17,7 +17,7 @@ import { ALLE_PROFILE, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, ansichtenVon, profileMi
 import { tt, setActiveLang } from "../../../i18n.js";
 import {
   MENUE_EINTRAG, MENUE_GRUPPE, PROJEKTIERUNG_ANSICHT, SCHALTER_KEY, projektierungMenue, projektierungModulAn, projektierungNav,
-  schalterAbonnieren, schalterSetzen, schalterWert,
+  schalterAbonnieren, schalterAusKarte, schalterSetzen, schalterWert,
 } from "../schalter.js";
 
 const lies = (...teile) => fs.readFileSync(path.resolve(process.cwd(), "src", ...teile), "utf8");
@@ -98,10 +98,22 @@ describe("② AN : l'entrée pour les bons profils seulement", () => {
 });
 
 describe("③ la clé", () => {
-  it("seuls true et {an:true} allument ; l'absence de ligne veut dire éteint", () => {
-    expect(schalterWert(true)).toBe(true);
-    expect(schalterWert({ an: true })).toBe(true);
-    for (const v of [undefined, null, false, "true", 1, {}, { an: "ja" }, { an: false }, "tables"]) expect(schalterWert(v), JSON.stringify(v)).toBe(false);
+  it("la clé se lit dans la carte read_from : absente = éteint ; \"tables\" (ou true) = allumé", () => {
+    expect(schalterAusKarte({ planung: "tables" })).toBe(false);
+    expect(schalterAusKarte({})).toBe(false);
+    expect(schalterAusKarte(null)).toBe(false);
+    expect(schalterAusKarte({ [SCHALTER_KEY]: "kv" })).toBe(false);
+    expect(schalterAusKarte({ planung: "kv", [SCHALTER_KEY]: "tables" })).toBe(true);
+    expect(schalterAusKarte({ [SCHALTER_KEY]: true })).toBe(true);
+    for (const v of [undefined, null, false, "true", 1, {}, { an: true }, "kv", "an"]) expect(schalterWert(v), JSON.stringify(v)).toBe(false);
+  });
+
+  it("le module lit la carte par son lecteur, et ne lit aucune ligne d'app_config à part", () => {
+    const quelle = lies("modules", "projektierung", "schalter.js");
+    expect(quelle).toMatch(/leseReadFrom\(\)/);
+    expect(quelle).toMatch(/data\/backendFlag\.js/);
+    expect(quelle).not.toMatch(/\.from\("app_config"\)/);
+    expect(quelle).not.toMatch(/supabase\.js/);
   });
 
   it("allumer prévient l'écran une fois ; éteindre rend le menu d'avant", () => {

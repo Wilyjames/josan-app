@@ -15,10 +15,13 @@
 //      jamais insérer) — la coque appelle les trois fonctions ci-dessous sur
 //      des lignes qui existaient déjà.
 //
-//  Où la clé se lit : dans `app_config`, la table des décisions d'équipe déjà
-//  lue par `data/backendFlag.js` (lisible par tout compte, écrite par qui a
-//  `config.write`). La ligne `projektierung:modul` n'existe pas : c'est son
-//  absence qui veut dire éteint. Ce lot ne la pose sur aucun monde.
+//  Où la clé se lit : dans la carte `read_from` (app_config), comme toutes
+//  les autres bascules de la maison, par le lecteur de `data/backendFlag.js`.
+//  Décision d'intégration : un allumage passe ainsi par le même contrôle que
+//  les autres (journal, empreinte, retour par retrait de la clé), et aucune
+//  ligne d'app_config à part n'est à créer. La clé `projektierung:modul` est
+//  ABSENTE de la carte : c'est son absence qui veut dire éteint. Ce lot ne la
+//  pose sur aucun monde.
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { DEMO } from "../../lib/storage.js";
@@ -57,8 +60,12 @@ export function projektierungNav(nav, allow, icon) {
   return [...nav, [MENUE_GRUPPE, [[PROJEKTIERUNG_ANSICHT, MENUE_EINTRAG, icon]]]];
 }
 
-/** La valeur stockée veut-elle dire « allumé » ? Seuls `true` et `{an:true}`. */
-export const schalterWert = (value) => value === true || (value != null && typeof value === "object" && value.an === true);
+/** La valeur de la clé veut-elle dire « allumé » ? `"tables"`, la valeur
+ *  d'allumage de toute la carte, ou `true`. Tout le reste, et l'absence : éteint. */
+export const schalterWert = (value) => value === "tables" || value === true;
+
+/** L'état du module dans une carte `read_from` lue. */
+export const schalterAusKarte = (karte) => schalterWert(karte != null && typeof karte === "object" ? karte[SCHALTER_KEY] : undefined);
 
 export function schalterSetzen(wert) {
   const neu = wert === true;
@@ -72,16 +79,15 @@ export function schalterAbonnieren(f) {
   return () => hoerer.delete(f);
 }
 
-/** Lit la décision d'équipe, une fois. Sans base (démo, banc), ou en cas
- *  d'erreur, le module reste éteint. */
+/** Lit la carte `read_from`, une fois, par son lecteur. Sans base (démo,
+ *  banc), ou en cas d'erreur, le module reste éteint. */
 export async function schalterLaden() {
   if (geladen || DEMO || typeof window === "undefined" || !window.storage) return;
   geladen = true;
   try {
-    const { supabase } = await import("../../supabase.js");
-    const { data } = await supabase.from("app_config").select("value").eq("key", SCHALTER_KEY).maybeSingle();
-    schalterSetzen(schalterWert(data && data.value));
-  } catch { /* app_config indisponible : éteint */ }
+    const { leseReadFrom } = await import("../../data/backendFlag.js");
+    schalterSetzen(schalterAusKarte(await leseReadFrom()));
+  } catch { /* carte indisponible : éteint */ }
 }
 
 /** À appeler dans la coque : charge la clé et repeint le menu quand elle change. */
