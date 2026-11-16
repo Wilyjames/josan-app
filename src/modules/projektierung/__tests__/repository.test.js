@@ -20,7 +20,9 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo, versionVergessen } from "../../../lib/storage.js";
 import { verlaufListe, setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { siplaModell } from "../siplaModell.js";
-import { ZUSTAND, alsExportiertMarkieren, dossierAnlegen, optionSetzen, planVon, pruefungAbschliessen, zurPruefungGeben } from "../dossier.js";
+import { DOSSIER_ANGABEN_FREI, ZUSTAND, alsExportiertMarkieren, dossierAnlegen, kopfAngaben, optionSetzen, planVon, pruefungAbschliessen, zurPruefungGeben } from "../dossier.js";
+import { geltung } from "../wochenplan.js";
+import { PARAMETER_WEITERE } from "../weitereProjektierungen.js";
 import { regelwerk } from "../regelwerk.js";
 import { schulfall } from "./siplaFixture.js";
 import fs from "node:fs";
@@ -72,7 +74,13 @@ describe("① un dossier se range, se recharge et se liste", () => {
     expect(r.eintrag).toEqual({
       id: "d-1", nummer: d.nummer, zustand: "entwurf", version: 1, angelegt: T(1), geaendert: T(1),
       planer: PLANER, pruefer: null, revision: 1, gespeichert: T(1),
+      // L'en-tête (`kopfAngaben`), la validité (`geltung`) et les deux dates du Kopf.
+      ...kopfAngaben(d),
+      geltung: { von: "2026-03-09", bis: "2026-03-20", vonZeit: "08:00", bisZeit: "17:00" },
+      inKraft: { datum: "09.03.2026", uhrzeit: "08:00" }, ausserKraft: { datum: "20.03.2026", uhrzeit: "17:00" },
     });
+    expect(r.eintrag).toMatchObject({ gueltigVon: { datum: "09.03.2026", uhrzeit: "08:00" }, gueltigBis: { datum: "20.03.2026", uhrzeit: "17:00" }, lesung: 1, vorgaengerId: null, versionenGeprueft: 0 });
+    expect("beispiel" in r.eintrag).toBe(false);
     expect(MEM[PROJEKTIERUNG_INDEX_KEY]).toEqual([r.eintrag]);
     expect(JSON.stringify(MEM[PROJEKTIERUNG_INDEX_KEY])).not.toContain("gleise");
   });
@@ -333,7 +341,7 @@ describe("⑦ les réglages de la maison", () => {
   });
 
   it("rangés puis relus : la couche de la maison entre dans regelwerk()", async () => {
-    const r = ok(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15, asVerfahren: "stufe", raeumzeitAglS: null }, version: 0, akteur: PLANER, zeit: T(1) }));
+    const r = ok(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 15, asVerfahren: "stufe", raeumzeitAglS: null }, version: 0, akteur: PLANER, zeit: T(1) }));
     expect(r).toEqual({ werte: { sicherheitszuschlagS: 15, asVerfahren: "stufe" }, version: 1, geaendert: T(1), von: PLANER });
     const g = await repo.regelwerkLesen();
     expect(g).toEqual({ ...r, frisch: true });
@@ -344,26 +352,26 @@ describe("⑦ les réglages de la maison", () => {
   });
 
   it("une valeur hors bornes, une clef inconnue, un objet qui n'en est pas un : refusés, rien d'écrit", async () => {
-    expect(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 5 }, version: 0, akteur: PLANER }))
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 5 }, version: 0, akteur: PLANER }))
       .toEqual({ fehler: "wert_ausserhalb_regel", verstoesse: [{ code: "parameter_ausserhalb_regel", parameter: "sicherheitszuschlagS", wert: 5 }] });
-    expect((await repo.regelwerkSpeichern({ werte: { asVerfahren: "geraten" }, version: 0, akteur: PLANER })).fehler).toBe("wert_ausserhalb_regel");
-    expect((await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: "15" }, version: 0, akteur: PLANER })).fehler).toBe("wert_ausserhalb_regel");
+    expect((await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { asVerfahren: "geraten" }, version: 0, akteur: PLANER })).fehler).toBe("wert_ausserhalb_regel");
+    expect((await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: "15" }, version: 0, akteur: PLANER })).fehler).toBe("wert_ausserhalb_regel");
     // Une bonne valeur à côté d'une mauvaise ne passe pas à moitié.
-    expect((await repo.regelwerkSpeichern({ werte: { abstandWarngeberM: 25, raeumzeitMaxSipoS: 25 }, version: 0, akteur: PLANER })).fehler).toBe("wert_ausserhalb_regel");
-    expect(await repo.regelwerkSpeichern({ werte: { zuschlagS: 15 }, version: 0, akteur: PLANER })).toEqual({ fehler: "parameter_unbekannt", parameter: "zuschlagS" });
-    expect(await repo.regelwerkSpeichern({ werte: { constructor: 15 }, version: 0, akteur: PLANER })).toEqual({ fehler: "parameter_unbekannt", parameter: "constructor" });
-    for (const werte of [null, [], "x"]) expect(await repo.regelwerkSpeichern({ werte, version: 0, akteur: PLANER })).toEqual({ fehler: "werte_ungueltig" });
-    expect(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15 }, version: 0 })).toEqual({ fehler: "akteur_fehlt" });
+    expect((await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { abstandWarngeberM: 25, raeumzeitMaxSipoS: 25 }, version: 0, akteur: PLANER })).fehler).toBe("wert_ausserhalb_regel");
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { zuschlagS: 15 }, version: 0, akteur: PLANER })).toEqual({ fehler: "parameter_unbekannt", parameter: "zuschlagS" });
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { constructor: 15 }, version: 0, akteur: PLANER })).toEqual({ fehler: "parameter_unbekannt", parameter: "constructor" });
+    for (const werte of [null, [], "x"]) expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte, version: 0, akteur: PLANER })).toEqual({ fehler: "werte_ungueltig" });
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 15 }, version: 0 })).toEqual({ fehler: "akteur_fehlt" });
     expect(MEM[PROJEKTIERUNG_REGELWERK_KEY]).toBeUndefined();
   });
 
   it("la version chargée doit être celle qui est rangée ; le même contenu ne réécrit rien", async () => {
-    const r1 = ok(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: PLANER, zeit: T(1) }));
-    expect(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 20 }, version: 0, akteur: PRUEFER }))
+    const r1 = ok(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: PLANER, zeit: T(1) }));
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 20 }, version: 0, akteur: PRUEFER }))
       .toEqual({ fehler: "konflikt", gespeichert: { version: 1, geaendert: T(1) } });
-    expect(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 20 }, akteur: PRUEFER })).toMatchObject({ fehler: "konflikt" });
-    expect(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: PRUEFER, zeit: T(2) })).toEqual({ ...r1, unveraendert: true });
-    const r2 = ok(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 20 }, version: 1, akteur: PRUEFER, zeit: T(2) }));
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 20 }, akteur: PRUEFER })).toMatchObject({ fehler: "konflikt" });
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: PRUEFER, zeit: T(2) })).toEqual({ ...r1, unveraendert: true });
+    const r2 = ok(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 20 }, version: 1, akteur: PRUEFER, zeit: T(2) }));
     expect(r2).toMatchObject({ version: 2, von: PRUEFER });
     const lignes = await zeilen("projektierung_regelwerk_gespeichert");
     expect(lignes).toHaveLength(2);
@@ -372,7 +380,7 @@ describe("⑦ les réglages de la maison", () => {
 
   it("le chemin de retour : motif obligatoire, la maison revient aux valeurs par défaut, la version monte", async () => {
     expect(await repo.regelwerkZuruecksetzen({ version: 0, grund: "Probe", akteur: PLANER })).toMatchObject({ werte: {}, version: 0, unveraendert: true });
-    ok(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: PLANER, zeit: T(1) }));
+    ok(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: PLANER, zeit: T(1) }));
     expect(await repo.regelwerkZuruecksetzen({ version: 1, grund: " ", akteur: PLANER })).toEqual({ fehler: "grund_fehlt" });
     expect(await repo.regelwerkZuruecksetzen({ version: 0, grund: "Probe", akteur: PLANER })).toMatchObject({ fehler: "konflikt" });
     expect(ok(await repo.regelwerkZuruecksetzen({ version: 1, grund: "Probe beendet", akteur: PLANER, zeit: T(2) })))
@@ -384,7 +392,7 @@ describe("⑦ les réglages de la maison", () => {
   it("une valeur rangée qui n'est pas un jeu de réglages se dit illisible, et ne s'écrase pas", async () => {
     MEM[PROJEKTIERUNG_REGELWERK_KEY] = { werte: [], version: 1 };
     expect(await repo.regelwerkLesen()).toEqual({ fehler: "regelwerk_unlesbar" });
-    expect(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15 }, version: 1, akteur: PLANER })).toEqual({ fehler: "regelwerk_unlesbar" });
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 15 }, version: 1, akteur: PLANER })).toEqual({ fehler: "regelwerk_unlesbar" });
   });
 });
 
@@ -410,7 +418,7 @@ describe("⑧ la trace et le droit", () => {
     const r = await repo.speichern({ dossier: neu("d-2"), akteur: { id: "u-3", name: "C. Lohn" }, zeit: T(2) });
     expect(r.fehler).toBe("keine_berechtigung");
     expect(typeof r.grund).toBe("string");
-    expect((await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: { id: "u-3", name: "C. Lohn" } })).fehler).toBe("keine_berechtigung");
+    expect((await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: { id: "u-3", name: "C. Lohn" } })).fehler).toBe("keine_berechtigung");
     expect(MEM[dossierKey("d-2")]).toBeUndefined();
     expect(MEM[PROJEKTIERUNG_REGELWERK_KEY]).toBeUndefined();
     expect((await repo.auflisten()).eintraege.map((e) => e.id)).toEqual(["d-1"]);
@@ -548,7 +556,7 @@ describe("⑨ mode équipe : la course, l'index heurté, la lecture qui n'arrive
     const d2 = ok(optionSetzen(neu(id), { feld: "planKmAbsteigend", wert: true, akteur: PLANER, zeit: T(2) })).dossier;
     expect(await repo.speichern({ dossier: d2, stand: r.stand, akteur: PLANER, zeit: T(2) })).toEqual({ fehler: "nicht_frisch_gelesen" });
     expect(await repo.loeschen({ id, stand: r.stand, grund: "doppelt angelegt", akteur: PLANER })).toEqual({ fehler: "nicht_frisch_gelesen" });
-    expect(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: PLANER })).toEqual({ fehler: "nicht_frisch_gelesen" });
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 15 }, version: 0, akteur: PLANER })).toEqual({ fehler: "nicht_frisch_gelesen" });
     expect(await repo.indexNeuAufbauen({ akteur: PLANER })).toEqual({ fehler: "nicht_frisch_gelesen" });
     expect(server.geschrieben.length).toBe(avant);
     // La lecture, elle, rend le dernier état connu de cette page — et dit qu'il n'est pas frais.
@@ -561,5 +569,112 @@ describe("⑨ mode équipe : la course, l'index heurté, la lecture qui n'arrive
     server.fremd(PROJEKTIERUNG_INDEX_KEY, []);
     expect(ok(await repo.indexNeuAufbauen({ akteur: PLANER })).eintraege).toEqual([r.eintrag]);
     expect(server.wert(PROJEKTIERUNG_INDEX_KEY)).toEqual([r.eintrag]);
+  });
+});
+
+describe("⑩ la ligne d'index porte l'en-tête et la validité (16.11.2026)", () => {
+  const mitKopf = (id = "d-1") => {
+    const d = neu(id);
+    return { ...d, modell: { ...d.modell, beispiel: true, abschnitte1: [{ betriebsstelle: "Bf Musterstadt", strecke: "VzG-Strecke: 9999" }] },
+      vorgaenger: { id: "d-0", nummer: d.nummer }, versionen: [{ version: 1, zeit: T(1) }] };
+  };
+
+  it("Betriebsstelle, Strecke, validité, cas d'école : sous les noms que la liste, le tableau de bord et la puce lisent", async () => {
+    const d = mitKopf();
+    const e = ok(await repo.speichern({ dossier: d, akteur: PLANER, zeit: T(1) })).eintrag;
+    // components/DossierListe.jsx : betriebsstelle, strecke, betra, gueltigVon / gueltigBis ({ datum, uhrzeit }).
+    expect(e).toMatchObject({ betriebsstelle: "Bf Musterstadt", strecke: "VzG-Strecke: 9999", betra: d.modell.kopf.betra || null,
+      gueltigVon: { datum: "09.03.2026", uhrzeit: "08:00" }, gueltigBis: { datum: "20.03.2026", uhrzeit: "17:00" },
+      vorgaengerId: "d-0", versionenGeprueft: 1, beispiel: true });
+    // wochenplanBindung.js `tafel` et verbindung.js : `geltung` = geltung(kopf), { von, bis } en ISO ; `inKraft` / `ausserKraft` relisibles par geltung().
+    expect(e.geltung).toEqual(geltung(d.modell.kopf));
+    expect(geltung({ inKraft: e.inKraft, ausserKraft: e.ausserKraft })).toEqual(e.geltung);
+    expect(e.geltung.von).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect((await repo.auflisten()).eintraege).toEqual([e]);
+    expect(JSON.stringify(e)).not.toContain("gleise");
+  });
+
+  it("un Kopf sans dates : la ligne sort quand même, sans validité", async () => {
+    const d = neu();
+    const ohne = { ...d, modell: { ...d.modell, kopf: { ...d.modell.kopf, inKraft: null, ausserKraft: null } } };
+    const e = ok(await repo.speichern({ dossier: ohne, akteur: PLANER, zeit: T(1) })).eintrag;
+    expect(e).toMatchObject({ geltung: null, inKraft: null, ausserKraft: null, gueltigVon: null, gueltigBis: null });
+  });
+
+  it("indexNeuAufbauen rafraîchit une ligne d'avant, et speichern aussi au geste rejoué", async () => {
+    const r = ok(await repo.speichern({ dossier: mitKopf(), akteur: PLANER, zeit: T(1) }));
+    const { id, nummer, zustand, version, angelegt, geaendert, planer, pruefer, revision, gespeichert } = r.eintrag;
+    const alteZeile = { id, nummer, zustand, version, angelegt, geaendert, planer, pruefer, revision, gespeichert };
+    MEM[PROJEKTIERUNG_INDEX_KEY] = [alteZeile];
+    const neuGebaut = ok(await repo.indexNeuAufbauen({ akteur: PLANER }));
+    expect(neuGebaut.unveraendert).toBeUndefined();
+    expect(neuGebaut.eintraege).toEqual([r.eintrag]);
+    expect(MEM[PROJEKTIERUNG_INDEX_KEY]).toEqual([r.eintrag]);
+    expect(await repo.indexNeuAufbauen({ akteur: PLANER })).toEqual({ eintraege: [r.eintrag], unveraendert: true });
+    // Le même dossier rangé de nouveau sur une ligne d'avant : seul l'index se remet.
+    MEM[PROJEKTIERUNG_INDEX_KEY] = [alteZeile];
+    const wieder = ok(await repo.speichern({ dossier: mitKopf(), stand: r.stand, akteur: PLANER, zeit: T(2) }));
+    expect(wieder.stand).toEqual(r.stand);
+    expect(MEM[PROJEKTIERUNG_INDEX_KEY]).toEqual([r.eintrag]);
+  });
+});
+
+describe("⑪ les réglages : motif obligatoire à l'écriture, et les paramètres des autres Projektierungen", () => {
+  it("regelwerkSpeichern sans motif : refusé comme loeschen, rien d'écrit ; avec motif : la ligne du Verlauf le porte", async () => {
+    for (const grund of [undefined, "", "   "])
+      expect(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15 }, version: 0, grund, akteur: PLANER })).toEqual({ fehler: "grund_fehlt" });
+    expect(await repo.loeschen({ id: "d-1", grund: " ", akteur: PLANER })).toEqual({ fehler: "grund_fehlt" });
+    expect(MEM[PROJEKTIERUNG_REGELWERK_KEY]).toBeUndefined();
+    expect(await zeilen("projektierung_regelwerk_gespeichert")).toHaveLength(0);
+    ok(await repo.regelwerkSpeichern({ werte: { sicherheitszuschlagS: 15 }, version: 0, grund: "  Vorgabe der Hausleitung ", akteur: PLANER, zeit: T(1) }));
+    expect((await zeilen("projektierung_regelwerk_gespeichert"))[0]).toMatchObject({ grund: "Vorgabe der Hausleitung" });
+    ok(await repo.regelwerkZuruecksetzen({ version: 1, grund: "Probe beendet", akteur: PLANER, zeit: T(2) }));
+    expect((await zeilen("projektierung_regelwerk_zurueckgesetzt"))[0]).toMatchObject({ grund: "Probe beendet" });
+  });
+
+  it("une clef de PARAMETER_WEITERE entre, avec le même contrôle de bornes", async () => {
+    const k = "sicherheitsraumNebenGleisM";
+    expect(PARAMETER_WEITERE[k]).toMatchObject({ wert: 0.5, min: 0.5 });
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { [k]: 0.3 }, version: 0, akteur: PLANER }))
+      .toEqual({ fehler: "wert_ausserhalb_regel", verstoesse: [{ code: "parameter_ausserhalb_regel", parameter: k, wert: 0.3 }] });
+    expect((await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { [k]: "0.7" }, version: 0, akteur: PLANER })).fehler).toBe("wert_ausserhalb_regel");
+    // Une valeur de PARAMETER hors bornes à côté d'une valeur de PARAMETER_WEITERE juste : toujours refusé.
+    expect((await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { [k]: 0.7, sicherheitszuschlagS: 5 }, version: 0, akteur: PLANER })).fehler).toBe("wert_ausserhalb_regel");
+    expect(MEM[PROJEKTIERUNG_REGELWERK_KEY]).toBeUndefined();
+    const r = ok(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { [k]: 0.7, sicherheitszuschlagS: 15, sicherheitsraumHoeheM: null }, version: 0, akteur: PLANER, zeit: T(1) }));
+    expect(r.werte).toEqual({ [k]: 0.7, sicherheitszuschlagS: 15 });
+    expect((await repo.regelwerkLesen()).werte).toEqual({ [k]: 0.7, sicherheitszuschlagS: 15 });
+  });
+});
+
+describe("⑫ aller-retour : rien de ce que le dossier porte n'est filtré", () => {
+  it("herkunft, beispiel, versionen, uebernahme, vorgaenger, zeichnungen et les 15 champs libres reviennent tels quels", async () => {
+    expect(DOSSIER_ANGABEN_FREI).toHaveLength(15);
+    const d = neu();
+    const frei = Object.fromEntries(DOSSIER_ANGABEN_FREI.map((f, i) => [f, i % 2 ? [{ nr: i, text: `Angabe ${f}`, auto: true }] : { feld: f, liste: [i, null, "x"], tief: { an: false, zahl: 0.5 } }]));
+    const voll = {
+      ...d,
+      modell: { ...d.modell, beispiel: true, herkunft: { art: "import", quelle: "austausch", format: 1 } },
+      herkunft: { art: "import", datei: "beispiel.json", zeit: T(1), von: PLANER },
+      versionen: [{ version: 1, zustand: "geprueft", zeit: T(1), pruefer: PRUEFER, plan: { hinweise: [] } }],
+      uebernahme: { von: "d-0", uebernommen: [{ art: "angabe", feld: "betra" }], offen: [{ art: "zeichnung", blatt: 1, code: "uebernahme_zeichnung_blatt_geaendert" }], planende: [] },
+      vorgaenger: { id: "d-0", nummer: d.nummer, version: 2 },
+      zeichnungen: { "blatt-1": { referenzen: [{ x: 10, y: 20, km: "12,345" }, { x: 300, y: 20, km: "12,945" }], objekte: [{ id: "o-1", art: "posten", x: 5, y: 6, auto: true }, { id: "o-2", art: "text", text: "Sp", auto: false }] } },
+      optionen: { ...d.optionen, ...frei },
+    };
+    const r = ok(await repo.speichern({ dossier: voll, akteur: PLANER, zeit: T(1) }));
+    expect(r.dossier).toEqual(voll);
+    const g = ok(await repo.laden("d-1"));
+    expect(g.dossier).toEqual(voll);
+    expect(MEM[dossierKey("d-1")].dossier).toEqual(voll);
+    for (const f of DOSSIER_ANGABEN_FREI) expect(g.dossier.optionen[f]).toEqual(frei[f]);
+    expect(g.dossier.zeichnungen["blatt-1"].objekte[0].auto).toBe(true);
+    expect(g.dossier.modell).toMatchObject({ beispiel: true, herkunft: { art: "import" } });
+    // Une seconde écriture (stand rendu) ne perd rien non plus, et le second clic ne réécrit rien.
+    const zwei = { ...g.dossier, geaendert: T(2), optionen: { ...g.dossier.optionen, manuell: { notiz: "neu" } } };
+    const r2 = ok(await repo.speichern({ dossier: zwei, stand: g.stand, akteur: PLANER, zeit: T(2) }));
+    expect(ok(await repo.laden("d-1")).dossier).toEqual(zwei);
+    expect(await repo.speichern({ dossier: zwei, stand: r2.stand, akteur: PLANER })).toMatchObject({ unveraendert: true });
+    expect(r2.eintrag).toMatchObject({ beispiel: true, vorgaengerId: "d-0", versionenGeprueft: 1 });
   });
 });

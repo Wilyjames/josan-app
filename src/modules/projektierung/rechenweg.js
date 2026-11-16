@@ -21,7 +21,7 @@
 //  que la ligne se relise) ; le banc prouve que le dernier résultat de chaque
 //  Rechenweg est la valeur du plan, et une différence sort en Hinweis.
 // ============================================================
-import { annaeherungsstrecke, kmZahl, sicherheitsfrist, warngeberAnzahl, STANDARD } from "./regeln.js";
+import { annaeherungsstrecke, kmZahl, sicherheitsfrist, warngeberAnzahl, warngeberNachAnnaeherung, STANDARD } from "./regeln.js";
 import { PARAMETER } from "./regelwerk.js";
 import { ausLaTabelle, ausTabelle, fristZeile } from "./annaeherungTabellen.js";
 import { festeAbsperrung } from "./festeAbsperrung.js";
@@ -174,9 +174,24 @@ function beginnSchritt(seite, minus) {
 }
 
 /** Le nombre de Warngeber d'une feuille. */
-export function warngeberWeg(plan) {
+export function warngeberWeg(plan, blatt = null) {
   const laenge = plan.arbeitsstelle ? plan.arbeitsstelle.laengeM : null;
   const abstand = ((plan.regelwerk || {}).werte || {}).abstandWarngeberM;
+  // Comptage du propriétaire (16.11.2026) : Annäherungsstrecke ÷ Abstand, arrondi supérieur — 420 ÷ 30 = 14 ; 420 ÷ 27 = 15,56 → 16.
+  if (blatt && blatt.warngeber && blatt.warngeber.zaehlung === "annaeherung") {
+    const strecken = [blatt.links, blatt.rechts].map((s) => (s ? s.annaeherungsstreckeM : null)).filter(istZahl);
+    const as = strecken.length ? Math.max(...strecken) : null;
+    const wa = warngeberNachAnnaeherung(as, abstand);
+    if (!wa.fehler) {
+      const q = `${PARAMETER.warngeberZaehlung.quelle}; regeln.js, warngeberNachAnnaeherung`;
+      return { formelTitel: "Warngeber = Annäherungsstrecke ÷ Abstand der Warngeber", roh: { wert: as / abstand, einheit: "Stück" }, ergebnis: wa.gesamt, einheit: "Stück",
+        eingaben: [{ name: "Annäherungsstrecke (die längere des Blatts)", wert: as, einheit: "m", herkunft: "berechnet", eigen: false, quelle: q }, einstellung(plan, "abstandWarngeberM")],
+        schritte: [
+          schritt("Annäherungsstrecke durch Abstand teilen", "Annäherungsstrecke ÷ Abstand", `${zahlText(as)} ÷ ${zahlText(abstand)}`, as / abstand, "Stück", q),
+          schritt("Warngeber insgesamt", "aufgerundet auf ganze Warngeber, mindestens 1", zahlText(as / abstand), wa.gesamt, "Stück", q, { rundung: "auf", zeichen: "→", block: "rundung" }),
+        ] };
+    }
+  }
   const eingaben = [
     { name: "Länge der zu warnenden Arbeitsstelle", wert: laenge, einheit: "m", herkunft: "aus dem Sicherungsplan gelesen", eigen: false, quelle: Q_PLAN_1 },
     einstellung(plan, "abstandWarngeberM"),
@@ -277,7 +292,7 @@ export function rechenweg(modell, plan, eigene, mehr = {}) {
       if (weg.ergebnis !== s.annaeherungsstreckeM) hinweise.push({ code: "rechenweg_weicht_ab", titel: `Blatt ${i + 1} · ${s.gleis}`, rechenweg: zahlText(weg.ergebnis), plan: zahlText(s.annaeherungsstreckeM) });
     }
     if (b.warngeber) {
-      const weg = warngeberWeg(plan);
+      const weg = warngeberWeg(plan, b);
       if (weg.vorgabe && !hinweise.some((h) => h.code === "rechenweg_warngeber_vorgabe")) hinweise.push({ code: "rechenweg_warngeber_vorgabe" });
       fertig({ id: `blatt:${i}:warngeber`, art: "warngeber", blatt: i, titel: `Blatt ${i + 1} · Warngeber`, ...weg }, b.warngeber.gesamt);
     }

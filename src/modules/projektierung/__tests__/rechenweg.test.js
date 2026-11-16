@@ -169,6 +169,21 @@ describe("rechenweg : ce qu'une ligne porte", () => {
     expect(w.ergebnis).toBe(14);
   });
 
+  it("Warngeber, comptage « annaeherung » : le calcul réel, Annäherungsstrecke ÷ Abstand, arrondi supérieur dit", () => {
+    // Schulfall : 110 km/h → 840 m de chaque côté. 840 ÷ 30 = 28 (tombe juste) ; 840 ÷ 27 = 31,11 (27 × 31 = 837 < 840) → 32.
+    const w30 = fall({}, { warngeberZaehlung: "annaeherung" }).r.wege.find((x) => x.art === "warngeber");
+    expect(w30.formelTitel).toBe("Warngeber = Annäherungsstrecke ÷ Abstand der Warngeber");
+    expect(w30.schritte[0]).toMatchObject({ formel: "Annäherungsstrecke ÷ Abstand", eingesetzt: "840 ÷ 30", ergebnis: 28 });
+    expect(w30.schritte.at(-1)).toMatchObject({ eingesetzt: "28", ergebnis: 28, rundung: "auf" });
+    expect(w30.ergebnis).toBe(28);
+    const { r } = fall({}, { warngeberZaehlung: "annaeherung", abstandWarngeberM: 27 });
+    const w27 = r.wege.find((x) => x.art === "warngeber");
+    expect(w27.schritte[0].eingesetzt).toBe("840 ÷ 27");
+    expect(zahlText(w27.roh.wert)).toBe("31,11");
+    expect(w27.schritte.at(-1)).toMatchObject({ eingesetzt: "31,11", ergebnis: 32, rundung: "auf" });
+    expect(r.hinweise.filter((h) => h.code === "rechenweg_weicht_ab")).toEqual([]);
+  });
+
   it("Feste Absperrung : longueur, dépassement, éléments arrondis vers le haut", () => {
     const { plan, r } = fall({ ngl1: { massnahme: 3 } }, { faElementLaengeM: 2.5, faUeberstandM: 10 });
     const f = plan.festeAbsperrungen[0];

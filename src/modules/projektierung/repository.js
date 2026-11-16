@@ -77,8 +77,10 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
-import { ZUSTAND } from "./dossier.js";
+import { ZUSTAND, kopfAngaben } from "./dossier.js";
 import { PARAMETER, regelwerk } from "./regelwerk.js";
+import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js";
+import { geltung } from "./wochenplan.js";
 
 export const PROJEKTIERUNG_INDEX_KEY = "state:projektierung_index";
 // Une FAMILLE de clés (une par dossier) ne porte pas le préfixe `state:` : comme
@@ -169,13 +171,30 @@ const gleicherStand = (rangiert, geladen) => istObjekt(geladen)
   && rangiert.version === geladen.version && rangiert.geaendert === geladen.geaendert
   && (geladen.revision == null || rangiert.revision === geladen.revision);
 
-/** La ligne d'index d'un dossier rangé : de quoi lister sans tout charger. */
-const eintragVon = (h) => ({
-  id: h.dossier.id, nummer: h.dossier.nummer, zustand: h.dossier.zustand, version: h.dossier.version,
-  angelegt: h.dossier.angelegt, geaendert: h.dossier.geaendert,
-  planer: person(h.dossier.planer), pruefer: person(h.dossier.pruefer),
-  revision: h.revision, gespeichert: h.gespeichert,
-});
+/** Une date du Kopf telle que l'index la porte : { datum, uhrzeit } ou `null`. */
+const kopfZeit = (z) => (istObjekt(z) && z.datum ? { datum: z.datum, uhrzeit: z.uhrzeit || null } : null);
+
+/** La ligne d'index d'un dossier rangé : de quoi lister sans tout charger.
+ *  Avec l'en-tête (`kopfAngaben` : BETRA, Betriebsstelle, Strecke, gueltigVon,
+ *  gueltigBis, lesung, vorgaengerId, versionenGeprueft) pour la liste, la
+ *  validité (`geltung` : { von, bis, vonZeit, bisZeit } en ISO, ou `null`) pour
+ *  le tableau de bord et la puce de Schicht, et `beispiel` pour un cas d'école.
+ *  Un Kopf illisible ne casse pas la liste : la ligne sort sans validité. */
+const eintragVon = (h) => {
+  const d = h.dossier;
+  const kopf = istObjekt(d.modell) && istObjekt(d.modell.kopf) ? d.modell.kopf : {};
+  const sicher = (lesen, sonst) => { try { return lesen(); } catch { return sonst; } };
+  const angaben = sicher(() => kopfAngaben(d), {});
+  const g = sicher(() => geltung(kopf), null);
+  return {
+    id: d.id, nummer: d.nummer, zustand: d.zustand, version: d.version,
+    angelegt: d.angelegt, geaendert: d.geaendert,
+    planer: person(d.planer), pruefer: person(d.pruefer),
+    revision: h.revision, gespeichert: h.gespeichert,
+    ...angaben, geltung: g, inKraft: kopfZeit(kopf.inKraft), ausserKraft: kopfZeit(kopf.ausserKraft),
+    ...(istObjekt(d.modell) && d.modell.beispiel === true ? { beispiel: true } : {}),
+  };
+};
 
 const istEintrag = (e) => istObjekt(e) && dossierIdGueltig(e.id);
 const indexAus = (wert) => (Array.isArray(wert) ? wert.filter(istEintrag) : []);
@@ -212,15 +231,18 @@ function dossierMangel(d) {
 }
 
 /** Les réglages de la maison tels qu'ils se rangent : seulement des
- *  paramètres connus, dans leurs bornes. Une valeur `null` retire le réglage. */
+ *  paramètres connus (`PARAMETER` de regelwerk.js, `PARAMETER_WEITERE` de
+ *  weitereProjektierungen.js), dans leurs bornes. Une valeur `null` retire le
+ *  réglage. */
 function hausWerte(werte) {
   if (!istObjekt(werte)) return { fehler: F.WERTE_UNGUELTIG };
+  const eigen = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const rein = {};
   for (const [k, v] of Object.entries(werte)) {
-    if (!Object.prototype.hasOwnProperty.call(PARAMETER, k)) return { fehler: F.PARAMETER_UNBEKANNT, parameter: k };
+    if (!eigen(PARAMETER, k) && !eigen(PARAMETER_WEITERE, k)) return { fehler: F.PARAMETER_UNBEKANNT, parameter: k };
     if (v != null) rein[k] = v;
   }
-  const { verstoesse } = regelwerk(rein);
+  const verstoesse = [...regelwerk(rein).verstoesse, ...regelwerkWeitere(rein).verstoesse];
   if (verstoesse.length) return { fehler: F.WERT_AUSSERHALB, verstoesse };
   return { rein };
 }
@@ -385,12 +407,14 @@ const roh = {
   //  entière ; `version` est celle que `regelwerkLesen` a rendue (0 quand
   //  rien n'était rangé). Une clef inconnue ou une valeur hors des bornes
   //  de `regelwerk.js` est refusée : rien ne s'écrit.
+  //  Le motif (`grund`) est obligatoire, et il part au Verlauf.
   //
   //  @rueckweg regelwerkZuruecksetzen
   // ──────────────────────────────────────────────────────────
-  async regelwerkSpeichern({ werte, version = null, akteur, rolle = null, zeit = null } = {}) {
+  async regelwerkSpeichern({ werte, version = null, grund = "", akteur, rolle = null, zeit = null } = {}) {
     const von = wer(akteur);
     if (!von) return { fehler: F.AKTEUR_FEHLT };
+    if (!clean(grund)) return { fehler: F.GRUND_FEHLT };
     const geprueft = hausWerte(werte);
     if (geprueft.fehler) return geprueft;
     const rangiert = await lesen(PROJEKTIERUNG_REGELWERK_KEY);
@@ -403,7 +427,7 @@ const roh = {
     const neu = { format: SPEICHER_FORMAT, werte: geprueft.rein, version: alt.version + 1, geaendert: clean(zeit) || jetztIso(), von };
     await sSet(PROJEKTIERUNG_REGELWERK_KEY, neu);
     await spure({ aktion: "projektierung_regelwerk_gespeichert", akteur: von, rolle, ref: PROJEKTIERUNG_REGELWERK_KEY,
-      vorher: JSON.stringify(alt.werte), nachher: JSON.stringify(neu.werte),
+      grund: clean(grund), vorher: JSON.stringify(alt.werte), nachher: JSON.stringify(neu.werte),
       details: { version: neu.version, vorher: alt.werte, nachher: neu.werte } });
     invalidiere();
     return { werte: kopie(neu.werte), version: neu.version, geaendert: neu.geaendert, von };

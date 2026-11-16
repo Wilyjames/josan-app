@@ -6,11 +6,11 @@
 //  porte aucune valeur : la voie, le km ou le texte de la BzS s'affichent à
 //  côté d'elle.
 // ============================================================
-import { GRENZE_WORT, SYSTEM_TEXT } from "./hinweisTextSysteme.js";
-import { WEITERE_TEXT } from "./hinweisTextWeitere.js";
-import { LF_TEXT } from "./hinweisTextLf.js";
+import { GRENZE_WORT, SYSTEM_TEXT } from "./hinweisTextSysteme.js"; import { AKUSTIK_TEXT } from "./hinweisTextAkustik.js"; import { AUFBAU_TEXT } from "./hinweisTextAufbau.js"; import { AUSTAUSCH_TEXT } from "./hinweisTextAustausch.js"; import { BEDARF_TEXT } from "./hinweisTextBedarf.js"; import { BETRA_TEXT } from "./hinweisTextBetra.js";
+import { WEITERE_TEXT } from "./hinweisTextWeitere.js"; import { DOSSIER_TEXT } from "./hinweisTextDossier.js"; import { EINWEISUNG_TEXT } from "./hinweisTextEinweisung.js"; import { FA_TEXT } from "./hinweisTextFa.js"; import { HANDSCHALTER_TEXT } from "./hinweisTextHandschalter.js"; import { KALKULATION_TEXT } from "./hinweisTextKalkulation.js";
+import { LF_TEXT } from "./hinweisTextLf.js"; import { MANUELL_TEXT } from "./hinweisTextManuell.js"; import { PRUEFLISTE_TEXT } from "./hinweisTextPruefliste.js"; import { SONDER_TEXT } from "./hinweisTextSonder.js"; import { VERBINDUNG_TEXT } from "./hinweisTextVerbindung.js"; import { WOCHENPLAN_TEXT } from "./hinweisTextWochenplan.js"; import { RECHENWEG_TEXT } from "./rechenweg.js"; import { STRECKENBAND_TEXT } from "./streckenband.js";
 
-export const HINWEIS_TEXT = Object.freeze({
+export const HINWEIS_TEXT = Object.freeze({ ...AKUSTIK_TEXT, ...AUFBAU_TEXT, ...AUSTAUSCH_TEXT, ...BEDARF_TEXT, ...BETRA_TEXT, ...DOSSIER_TEXT, ...EINWEISUNG_TEXT, ...FA_TEXT, ...HANDSCHALTER_TEXT, ...KALKULATION_TEXT, ...MANUELL_TEXT, ...PRUEFLISTE_TEXT, ...SONDER_TEXT, ...VERBINDUNG_TEXT, ...WOCHENPLAN_TEXT, ...RECHENWEG_TEXT, ...STRECKENBAND_TEXT,
   kein_sicherungsplan: "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10.",
   ausgabe_unbekannt: "Die Ausgabe des Vordrucks wurde nicht erkannt.",
   mehrere_massnahmen_angekreuzt: "Für dieses Gleis sind mehrere Sicherungsmaßnahmen angekreuzt.",
@@ -75,8 +75,8 @@ export const HINWEIS_TEXT = Object.freeze({
 });
 
 const UNBEKANNT = "Hinweis ohne Beschreibung";
-
-export const hinweisText = (code) => HINWEIS_TEXT[code] || UNBEKANNT;
+// Phrase d'un code ou d'un Hinweis entier ; une phrase-fonction `(h) => phrase` reçoit le Hinweis (ou `{}`).
+export const hinweisText = (c, h) => { const o = c && typeof c === "object" ? c : null, s = HINWEIS_TEXT[o ? o.code : c]; return (typeof s === "function" ? s(o || h || {}) : s) || UNBEKANNT; };
 
 /** Ce que l'alerte vise, à afficher à côté de sa phrase. */
 export function hinweisBezug(h) {

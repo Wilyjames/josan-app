@@ -27,7 +27,7 @@ import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
-import { ZUSTAND, blattOptionen, dossierAnlegen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
+import { ZUSTAND, alsVorlageUebernehmen, blattOptionen, dossierAnlegen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { C } from "../../../styles.js";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -123,6 +123,8 @@ import ManuellErfassung, { HerkunftMarke } from "./ManuellErfassung.jsx";
 import FaAbschnitt from "./FaAbschnitt.jsx";
 import SonderAbschnitt from "./SonderAbschnitt.jsx";
 import RegelwerkEditor from "./RegelwerkEditor.jsx";
+import DossierListe from "./DossierListe.jsx";
+import { DOSSIER_FEHLER_SATZ } from "../hinweisTextDossier.js";
 import DossierPdfKnopf from "./DossierPdfKnopf.jsx";
 import WochenplanAbschnitt from "./WochenplanAbschnitt.jsx";
 import WochenplanTafel from "./WochenplanTafel.jsx";
@@ -140,6 +142,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   const [speicher, setSpeicher] = useState({ fehler: null, stand: null });
   const [manuell, setManuell] = useState(null);
   const [hausVersion, setHausVersion] = useState(0);
+  const [vorlage, setVorlage] = useState(null);
   const [reiter, setReiter] = useState("uebersicht");
   const dateiFeld = useRef(null);
   const stand = useRef(null);
@@ -244,18 +247,25 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       const pdfjs = await pdfjsLaden();
       const { seiten, unklareKaestchen } = await siplaSeiten(pdfjs, await f.arrayBuffer());
       const modell = siplaModell(seiten);
-      const r = dossierAnlegen({ id: dossierIdNeu(), modell, datei: { name: f.name }, akteur, zeit: jetzt() });
+      const neu = { id: dossierIdNeu(), modell, datei: { name: f.name }, akteur, zeit: jetzt() };
+      // Le même numéro est déjà là : la nouvelle lecture reprend ce qui vaut encore. Sinon le modèle choisi, sinon un dossier neuf.
+      const frueher = modell.kopf && modell.kopf.nummer ? liste.find((e) => e.nummer === modell.kopf.nummer) : null;
+      const altes = frueher ? await projektierungRepository.laden(frueher.id) : null;
+      const r = altes && !altes.fehler && altes.dossier ? neueLesungUebernehmen(altes.dossier, neu, { haus }) : vorlage ? alsVorlageUebernehmen(vorlage, neu) : dossierAnlegen(neu);
       if (r.fehler) {
-        if (toast) toast(tt(r.fehler === "akteur_fehlt" ? REFUS_SATZ.akteur_fehlt : "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10."));
+        if (toast) toast(tt(r.fehler === "akteur_fehlt" ? REFUS_SATZ.akteur_fehlt : DOSSIER_FEHLER_SATZ[r.fehler] || "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10."));
+        setManuell({ start: modell });   // la lecture n'a pas suffi : la saisie à la main s'ouvre, pré-remplie
         return;
       }
+      setVorlage(null);
       await kette.current;
       stand.current = null;
       setDatei(f);
       setDossier(r.dossier);
       setLesung({ unklar: unklareKaestchen.length, seitenzahl: seiten.length });
     } catch {
-      if (toast) toast(tt("Die Datei konnte nicht gelesen werden."));
+      if (toast) toast(tt("Die Datei konnte nicht gelesen werden. Der Sicherungsplan lässt sich von Hand erfassen."));
+      setManuell({ start: null });
     } finally { setLiest(false); }
   }
 
@@ -366,15 +376,22 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           </div>}
           {dossier && speicher.fehler && <div className="hint" data-anker="projektierung-nicht-gespeichert"><span className="kf-chip orange">{tt("nicht gespeichert")}</span>{" "}{tt(SPEICHER_SATZ[speicher.fehler] || SPEICHER_UNBEKANNT)}</div>}
           {dossier && !speicher.fehler && speicher.stand && <div className="hint" data-anker="projektierung-gespeichert">{tt("Gespeichert")}{speicher.stand.geaendert ? <>{" · "}<span className="tnum">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</div>}
-          {liste.length > 0 && <div className="table-scroll" data-anker="projektierung-liste"><table className="tbl"><thead><tr>
-            <th>{tt("Gespeicherte Projektierung")}</th><th>{tt("Zustand")}</th><th className="r">{tt("Version")}</th><th>{tt("Planer")}</th><th>{tt("Planprüfer")}</th><th>{tt("Geändert")}</th><th /></tr></thead>
-            <tbody>{liste.map((e) => (
-              <tr key={e.id}><td className="b">{e.nummer}</td><td>{tt(ZUSTAND_WORT[e.zustand] || "Entwurf")}</td><td className="r tnum">{e.version}</td>
-                <td>{e.planer ? e.planer.name : "—"}</td><td>{e.pruefer ? e.pruefer.name : "—"}</td><td className="tnum">{e.geaendert ? berlinZeit(e.geaendert) : "—"}</td>
-                <td>{dossier && dossier.id === e.id ? tt("geöffnet") : <button className="linkbtn" data-anker="projektierung-oeffnen" onClick={() => oeffnen(e.id)}>{tt("Öffnen")}</button>}</td></tr>))}
-            </tbody></table></div>}
         </div>
       </section>}
+
+      {aktiv === "uebersicht" && vorlage && <div className="hint no-print" data-anker="projektierung-vorlage">{tt("Vorlage gewählt")}: <b>{vorlage.nummer}</b>. {tt("Der nächste gelesene Sicherungsplan übernimmt ihre Einstellungen.")}{" "}
+        <button className="linkbtn" onClick={() => setVorlage(null)}>{tt("Vorlage verwerfen")}</button></div>}
+      {aktiv === "uebersicht" && <DossierListe zeilen={liste} aktivId={dossier ? dossier.id : null} nurLesen={!akteur}
+        onOeffnen={(z) => oeffnen(z.id)}
+        onDuplizieren={async (z) => { const r = await projektierungRepository.laden(z.id); if (!r.fehler && r.dossier) setVorlage(r.dossier); else if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); }}
+        onLoeschen={async (z, grund) => {
+          await kette.current;
+          const r = await projektierungRepository.loeschen({ id: z.id, stand: { revision: z.revision, version: z.version, geaendert: z.geaendert }, grund, akteur, rolle: drole || null });
+          if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); }
+          else if (dossier && dossier.id === z.id) { setDossierRoh(null); stand.current = null; }
+          listeLaden();
+        }}
+        onNeuAufbauen={async () => { const r = await projektierungRepository.indexNeuAufbauen({ akteur, rolle: drole || null }); if (!r.fehler) setListe(r.eintraege || []); }} />}
 
       {modus === "sipla" && dossier && zusatz[aktiv] && zusatz[aktiv]()}
 
@@ -471,7 +488,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         blattAngaben={blattOptionen(dossier, { firma: firma || "" })} />}
 
       {modus === "sipla" && aktiv === "lageplan" && plan && plan.blaetter.length > 0 && <LageplanAbschnitt modell={m} plan={plan} optionen={optionen} datei={datei} onDatei={planDateiWaehlen} anlagen={m.anlagen} seitenzahl={lesung ? lesung.seitenzahl : 0}
-        blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => setDossier({ ...dossier, zeichnungen: z })} nurLesen={gesperrt} />}
+        blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossier, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}
 
       {modus === "sipla" && aktiv === "uebersicht" && schichten && <section className="sec" data-anker="projektierung-schichten">
         <div className="sec-h"><span className="sec-n">🔗</span><span className="sec-t">{tt("SCHICHTEN ZU DIESEM PLAN")} ({schichten.schichten.length})</span></div>
