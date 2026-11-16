@@ -1774,3 +1774,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 06:59Z — pré-contrôle einstellungen 776d5ac40d sur la tête 43 d9ea99059e
 - Pas encore fusionnée. `git merge-tree --write-tree d9ea99059e 776d5ac40d` : 0 conflit, arbre attendu **1cf40ffbf3**. La fusion rendue devra avoir cet arbre (merge-tree pur, 0 ajout).
 - DIAG 3/4 rueck et 4/4 recht-entzogen : pas encore rendus.
+
+## 07:03Z — n°47 allumé au STAGING 06:59:44Z (M4 ubv3)
+- err24 staging à 07:06Z, puis prod. À contrôler : capture d'après-allumage NAV37 (Ausgabe 1,5 Paar sous EIN).
