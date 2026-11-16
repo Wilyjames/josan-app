@@ -1693,3 +1693,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 01:04Z — qcm-f8-prod-sicherungen rejoué seul (M4 y6pl ③) : rouge en prod 643d (1/21) ET au gel : ANCIEN.
 
 ## 01:09Z — GEL 42 = 0cbd87fa97 (ASM, avance rapide depuis ceaf46e696, 2 commits Stempel CONFORME). LISTE-42 FIGÉE à nouveau, md5 fichier 225f08f32e7a (avant ba0c6bda7302). 25 md5 recalculés sur le gel = corps préparé ; seuls 100400 et 100420 changent. Garde 2 refaite côté CTRL ; A.mig confirme.
+
+## 01:19Z — garde 2 refaite VERTE (A.mig 87au : LISTE-42 225f08f32e7a confirmée).
+## 01:19Z — jeu complet 73/171 : 6 candidats rejoués seuls (gel 0cbd87fa97 / prod 643d)
+- NEUF : app-jeton-audit2 S3 (texte d'App.jsx changé par 3288c4f57e P100 m-S3b, voulu ; banc de texte pas suivi).
+- NEUF : r3638/dokumente-ma-lesen-pglite (monde « heute » sans 566000 → ancre de 433650 absente → exception ; 20 sautés au gel, 20/20 en prod).
+- ANCIENS (rouges aussi en prod aujourd'hui, date) : postfach-start-kw ×2, p021-plan-fusion-kastenfelder. Faux rouge : verw-c-sondes (1 skipped seul).
