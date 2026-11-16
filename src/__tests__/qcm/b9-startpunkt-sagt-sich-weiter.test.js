@@ -32,7 +32,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { startpunktGeaendertNotif, STARTPUNKT_EMPFAENGER, startpunktMeldungSenden }
+import { startpunktGeaendertNotif, STARTPUNKT_EMPFAENGER, startpunktMeldungSenden, STARTPUNKT_SCHALTER, STARTPUNKT_PROFIL_SCHALTER }
   from "../../modules/notifications/startpunktMeldung.js";   // T44.9 P60 (a) : la décision d'envoyer
 import { passtZuWho, sicheresZiel } from "../../modules/notifications/logic.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
@@ -178,7 +178,7 @@ describe("T44.9 P60 (a) — la décision d'envoyer, mesurée", () => {
 
   it("ALLUMÉ : UN envoi, les deux destinataires, en une fois", () => {
     const envois = [];
-    expect(avec(() => ({ "ma:startpunkt_meldung": "an" }), (a) => { envois.push(a); })).toBe(2);
+    expect(avec(() => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" }), (a) => { envois.push(a); })).toBe(2);
     expect(envois).toHaveLength(1);                       //  une seule mise en route : pas de cloche en double
     expect(envois[0].map((n) => n.an)).toEqual(["dispo:kraftstoff", "dispo:einsatzleiter"]);
     expect(envois[0].every((n) => n.typ === "startpunkt_geaendert")).toBe(true);
@@ -187,8 +187,8 @@ describe("T44.9 P60 (a) — la décision d'envoyer, mesurée", () => {
   it("LE DÉFAUT DE LA SOURCE : lire la carte AVEC un argument ne donne jamais « an »", () => {
     //  C'est exactement ce que faisait App.jsx. Gardé ici pour que personne ne
     //  le réécrive : la carte se lit PUIS s'indexe.
-    const karteMitArg = (k) => ({ "ma:startpunkt_meldung": "an" })[k];   //  ce que la source CROYAIT appeler
-    const readFromKarteEchte = () => ({ "ma:startpunkt_meldung": "an" }); //  ce qu'elle appelait vraiment
+    const karteMitArg = (k) => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" })[k];   //  ce que la source CROYAIT appeler
+    const readFromKarteEchte = () => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" }); //  ce qu'elle appelait vraiment
     expect(karteMitArg("ma:startpunkt_meldung")).toBe("an");
     expect(readFromKarteEchte("ma:startpunkt_meldung")).not.toBe("an");
     //  et la vraie lecture, elle, marche :
@@ -197,12 +197,12 @@ describe("T44.9 P60 (a) — la décision d'envoyer, mesurée", () => {
 
   it("sans identité : aucun demi-événement, même allumé", () => {
     const envois = [];
-    expect(startpunktMeldungSenden({ ma: null, karte: () => ({ "ma:startpunkt_meldung": "an" }), senden: (a) => envois.push(a) })).toBe(0);
+    expect(startpunktMeldungSenden({ ma: null, karte: () => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" }), senden: (a) => envois.push(a) })).toBe(0);
     expect(envois).toHaveLength(0);
   });
 
   it("l'envoi qui tombe ne remonte pas : le profil ne casse pas pour un avis", () => {
-    expect(() => avec(() => ({ "ma:startpunkt_meldung": "an" }), () => Promise.reject(new Error("réseau")))).not.toThrow();
+    expect(() => avec(() => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" }), () => Promise.reject(new Error("réseau")))).not.toThrow();
     expect(() => avec(() => { throw new Error("carte injoignable"); }, () => {})).not.toThrow();
     expect(avec(() => { throw new Error("carte injoignable"); }, () => {})).toBe(0);
   });
@@ -231,5 +231,59 @@ describe("T44.9 P60 (a) — l'écran VIVANT l'appelle, et seulement après une �
     const sp = PM.slice(PM.indexOf("const speichern = ("), PM.indexOf("const feld = ("));
     expect(sp).toMatch(/else toast\(tt\(NICHT_GESPEICHERT\), "warn"\)/);
     expect(sp.indexOf("nachOk(r)")).toBeLessThan(sp.indexOf("else toast(tt(NICHT_GESPEICHERT)"));
+  });
+});
+
+// ============================================================
+//  T44.9 (décision M6 c97p, 16.11) — DEUX CLÉS, ET IL EN FAUT DEUX.
+//
+//  `ma:startpunkt_meldung` sera POSÉE en V5. Le portage de T44.9 branche la
+//  cloche sur l'écran VIVANT : déployé APRÈS cette pose, il se serait allumé
+//  tout seul, et chaque changement de Startpunkt aurait sonné chez tout le
+//  monde — sans que personne ne l'ait demandé. C'est la différence entre une
+//  clé qu'on allume et une clé qui s'allume toute seule sous vos pieds.
+//
+//  La cloche du profil exige donc LES DEUX à « an ». Les essais ci-dessous
+//  séparent les deux clés DANS LES DEUX SENS : aucune des deux, seule, ne
+//  suffit.
+// ============================================================
+describe("T44.9 · la cloche du profil exige LES DEUX clés", () => {
+  const ma = { id: "ma-7", name: "A. Beispiel" };
+  const essai = (karte) => { const envois = []; const n = startpunktMeldungSenden({ ma, zeit: "2026-11-16T10:00:00.000Z", karte: () => karte, senden: (a) => envois.push(a) }); return { n, envois }; };
+
+  it("les deux noms de clés sont ceux attendus", () => {
+    expect(STARTPUNKT_SCHALTER).toBe("ma:startpunkt_meldung");
+    expect(STARTPUNKT_PROFIL_SCHALTER).toBe("ma:startpunkt_meldung_profil");
+  });
+
+  it("LE CAS DE V5 : la clé du train 41 posée, celle du profil PAS — rien ne part", () => {
+    //  C'est exactement ce que CTRL a vu venir. Sans cet essai, la pose de V5
+    //  ce soir aurait suffi à faire sonner l'écran vivant.
+    const { n, envois } = essai({ "ma:startpunkt_meldung": "an" });
+    expect(n).toBe(0);
+    expect(envois).toHaveLength(0);
+  });
+
+  it("l'inverse : la clé du profil posée, celle du train 41 PAS — rien ne part non plus", () => {
+    const { n, envois } = essai({ "ma:startpunkt_meldung_profil": "an" });
+    expect(n).toBe(0);
+    expect(envois).toHaveLength(0);
+  });
+
+  it("les DEUX à « an » : la cloche part, UNE fois, aux deux destinataires", () => {
+    const { n, envois } = essai({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" });
+    expect(n).toBe(2);
+    expect(envois).toHaveLength(1);
+    expect(envois[0].map((x) => x.an)).toEqual(["dispo:kraftstoff", "dispo:einsatzleiter"]);
+  });
+
+  it("une autre valeur que « an » sur l'une OU l'autre ne suffit pas", () => {
+    expect(essai({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "ein" }).n).toBe(0);
+    expect(essai({ "ma:startpunkt_meldung": "ein", "ma:startpunkt_meldung_profil": "an" }).n).toBe(0);
+    expect(essai({ "ma:startpunkt_meldung": true, "ma:startpunkt_meldung_profil": true }).n).toBe(0);
+  });
+
+  it("carte vide (le défaut d'aujourd'hui) : rien ne part", () => {
+    expect(essai({}).n).toBe(0);
   });
 });

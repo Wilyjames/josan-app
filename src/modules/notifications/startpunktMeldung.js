@@ -47,6 +47,18 @@ import { clean } from "../../lib/format.js";
  *  Startpunkt s'enregistre comme aujourd'hui. Toute lecture ratée vaut AUS. */
 export const STARTPUNKT_SCHALTER = "ma:startpunkt_meldung";
 
+/** T44.9 (16.11.2026, décision M6 c97p) — LA SECONDE CLÉ, CELLE DU PROFIL.
+ *  `ma:startpunkt_meldung` sera POSÉE en V5 : elle allume la cloche telle que
+ *  le train 41 l'a écrite. Le portage de T44.9 branche cette même cloche sur
+ *  l'écran VIVANT (ProfilMaquette) ; déployé après la pose de V5, il se serait
+ *  allumé tout seul et chaque changement de Startpunkt aurait sonné chez tout
+ *  le monde, sans que personne ne l'ait demandé.
+ *  La cloche du profil exige donc LES DEUX clés à « an ». Celle-ci est neuve
+ *  et AUS : tant qu'elle n'est pas posée, la pose de V5 ne change RIEN pour
+ *  l'écran vivant. Fiche : docs/schalter/ma.startpunkt_meldung.md.
+ */
+export const STARTPUNKT_PROFIL_SCHALTER = "ma:startpunkt_meldung_profil";
+
 export const STARTPUNKT_EMPFAENGER = Object.freeze([
   ["dispo:kraftstoff", "fuel"],
   ["dispo:einsatzleiter", "stamm"],
@@ -92,6 +104,7 @@ export function startpunktMeldungSenden({ ma = null, name = null, zeit = null, k
   try {
     const k = (typeof karte === "function" ? karte() : karte) || {};
     if (k[STARTPUNKT_SCHALTER] !== "an") return 0;
+    if (k[STARTPUNKT_PROFIL_SCHALTER] !== "an") return 0;   //  T44.9 : les DEUX, jamais une seule
     const avis = startpunktGeaendertNotif({ ma, name, zeit });
     if (!avis.length || typeof senden !== "function") return 0;
     const p = senden(avis);
