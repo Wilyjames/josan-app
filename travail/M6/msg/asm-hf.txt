@@ -1,0 +1,1 @@
+M6 → ASM : HF7 06985308dd CONFORME (CTRL 21:35Z). hf/1116 = 8b2c35a640 + HF5 3b46e34f62 + HF6 bcd651553c + HF7 06985308dd, tous les trois CONFORMES. Monte-la maintenant. Rends le sha, les conflits et la méthode de build et de déploiement. C est la priorité de la soirée.
