@@ -202,7 +202,10 @@ describe("MSK.A ④ die Schale zeigt sie, die App schreibt sie", () => {
     // qu'avec l'interrupteur `ma:heute_karte` (AUS par défaut).
     expect(zeile).toContain("const maHeuteKonto=(nurLesen||viewAs)?null:kontoAktuell()");
     expect(zeile).toContain("if(!maHeuteKonto||!maHeuteAn)return");
-    expect(zeile).toContain("kastenKarte(HEUTE_KARTE_SCHALTER)===\"an\"");
+    // T44 · kastenKarte (16.11, DIAG) : `kastenKarte(HEUTE_KARTE_SCHALTER)==="an"` était TOUJOURS faux
+    // (kastenKarte = readFromKarte, sans argument). La lecture vraie : schalterAn + clé de lecture AUS.
+    expect(zeile).toContain("heuteKarteSchalterLesen(schalterAn)");
+    expect(zeile).not.toContain("kastenKarte(HEUTE_KARTE_SCHALTER)");
   });
 
   it("das Konto der Karte ist das ANGEMELDETE, aus der einen Quelle (s'allume quand M4 a posé la ligne)", () => {

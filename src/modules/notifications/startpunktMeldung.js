@@ -46,6 +46,15 @@ import { clean } from "../../lib/format.js";
  *  Lu par App.jsx au moment du changement ; éteint, aucun avis ne part et le
  *  Startpunkt s'enregistre comme aujourd'hui. Toute lecture ratée vaut AUS. */
 export const STARTPUNKT_SCHALTER = "ma:startpunkt_meldung";
+/** T44 · kastenKarte (16.11.2026, DIAG) : App.jsx lisait la clé par `kastenKarte(clé) === "an"`,
+ *  toujours faux. Lue désormais par schalterAn, derrière une clé de LECTURE neuve, AUS par
+ *  défaut (V5 pose déjà ma:startpunkt_meldung « an »). NB : au gel, le seul appel est dans
+ *  MaProfil (écran mort, MQ_PROFIL) ; le portage P60 a (M3) doit appeler CETTE fonction. */
+export const STARTPUNKT_LESUNG = "ma:startpunkt_meldung_lesung";
+/** `lese` = schalterAn (ou un lecteur de banc). Allumé seulement si les DEUX clés valent « an ». */
+export function startpunktMeldungAn(lese) {
+  try { return lese(STARTPUNKT_SCHALTER) === true && lese(STARTPUNKT_LESUNG) === true; } catch { return false; }
+}
 
 export const STARTPUNKT_EMPFAENGER = Object.freeze([
   ["dispo:kraftstoff", "fuel"],
