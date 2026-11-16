@@ -1185,7 +1185,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "RENDU 8df03ec8a7 (5 points du propriétaire faits, 1484 tests, 0 ligne hors dossier) → CTRL après P47b → hf/1117 (ASM) → staging → essai R9 → prod clé",
+   "note": "tête e262e545de (5 points + 2 décisions du propriétaire, 1485 tests, 0 ligne hors dossier) → CTRL → hf/1117 → staging → essai R9 → prod clé",
    "id": "HF7b",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
