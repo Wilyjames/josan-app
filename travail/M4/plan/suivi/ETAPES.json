@@ -1218,7 +1218,7 @@
   {
    "id": "V5.d",
    "phase": "V5",
-   "quoi": "Pose STAGING des 165 clés (écrans (165 clés)) par UPDATE read_from ; relire la carte",
+   "quoi": "Pose STAGING des 164 clés (écrans, sans ln:postfach_tafel) par UPDATE read_from ; relire la carte",
    "qui": "M6",
    "controle": "diff de clés = liste de la vague (cible-43.cjs)",
    "apres": [
@@ -1269,7 +1269,7 @@
   {
    "id": "V5.g",
    "phase": "V5",
-   "quoi": "Pose PROD : md5 relu AVANT = 6ec8b969c1db, md5 relu APRÈS = eed6182cfd61 (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 6ec8b969c1db, md5 relu APRÈS = 565c9943092c (sinon retour immédiat)",
    "qui": "M6",
    "controle": "CTRL recalcule le md5 (2e méthode)",
    "apres": [
@@ -1280,7 +1280,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:25Z",
-   "attendu": "eed6182cfd61",
+   "attendu": "565c9943092c",
    "type": "geste",
    "note": ""
   },
@@ -1348,7 +1348,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "08c11f72e73f",
+   "attendu": "b99a24b5036e",
    "type": "geste",
    "note": ""
   },
@@ -1365,7 +1365,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "075c0a0e1372",
+   "attendu": "7d7db57d6acb",
    "type": "geste",
    "note": ""
   },
@@ -1382,7 +1382,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "51faff9ff42b",
+   "attendu": "e28d43444a60",
    "type": "geste",
    "note": ""
   },
@@ -1399,7 +1399,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "14012418e3dd",
+   "attendu": "bf3daa20c870",
    "type": "geste",
    "note": ""
   },
@@ -1416,7 +1416,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "d72dc80614a2",
+   "attendu": "64bd4ed0c950",
    "type": "geste",
    "note": ""
   },
@@ -1433,7 +1433,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "a3cb9c25b759",
+   "attendu": "400f334321a6",
    "type": "geste",
    "note": ""
   },
@@ -1450,7 +1450,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "3a8bb45a73ff",
+   "attendu": "60119553587b",
    "type": "geste",
    "note": ""
   },
@@ -1467,7 +1467,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "763244b1d239",
+   "attendu": "131016404309",
    "type": "geste",
    "note": ""
   },
@@ -1484,7 +1484,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "3f9aed1c1a0b",
+   "attendu": "44a28cfab8ed",
    "type": "geste",
    "note": ""
   },
@@ -1501,7 +1501,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "30adf54e6722",
+   "attendu": "ff51b623871f",
    "type": "geste",
    "note": ""
   },
@@ -1518,7 +1518,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
-   "attendu": "046df640b08f",
+   "attendu": "25e293361053",
    "type": "geste",
    "note": ""
   },
@@ -1535,7 +1535,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T20:35Z",
-   "attendu": "046df640b08f",
+   "attendu": "25e293361053",
    "type": "geste",
    "note": ""
   },
@@ -1693,7 +1693,7 @@
   {
    "id": "V6.g",
    "phase": "V6",
-   "quoi": "Pose PROD : md5 relu AVANT = 046df640b08f, md5 relu APRÈS = fc3611bb70a2 (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 25e293361053, md5 relu APRÈS = 7cca724054fc (sinon retour immédiat)",
    "qui": "M6",
    "controle": "CTRL recalcule le md5 (2e méthode)",
    "apres": [
@@ -1705,7 +1705,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T21:40Z",
-   "attendu": "fc3611bb70a2",
+   "attendu": "7cca724054fc",
    "type": "geste",
    "note": ""
   },
