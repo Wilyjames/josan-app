@@ -27,7 +27,7 @@ vi.mock("../../../supabase.js", () => ({ supabase: { rpc: (...a) => spy.rpc(...a
 vi.mock("../../notifications/repository.js", () => ({ notificationsRepository: { sende: (...a) => spy.sende(...a) } }));
 vi.mock("../../../lib/verlauf.js", () => ({ logEreignis: (...a) => spy.log(...a), ohneWarten: async (x) => x }));
 vi.mock("../../../lib/files.js", async () => ({ prepFile: async (f) => ({ ...f, data: "data:image/jpeg;base64,AA" }),
-  anhangOderOhneNetz: async (id) => { await spy.save(id); return { gespeichert: true }; } }));
+  anhangOderOhneNetz: async (id) => (await spy.save(id)) || { gespeichert: true } }));   /* T44 P65 : le banc peut dire « sans réseau » en rendant { gespeichert: false } */
 vi.mock("../../ma-einreichen/c2Tasten.js", () => ({ useC2Escape: () => {} }));
 vi.mock("../../../lib/fehlerInSicht.js", () => ({ fehlerInSicht: () => {} }));
 
@@ -35,7 +35,8 @@ const { C2ProblemWahl } = await import("../../ma-einreichen/MaC2ProblemWahl.jsx"
 const { default: BlattFn } = await import("../../ma-einreichen/MaC2EinreichenBlatt.jsx");
 const { default: AntragFn } = await import("../../ma-einreichen/MaC2Antrag.jsx");
 const { verbandbuchPdf } = await import("../verbandbuchPdf.js");
-const { OHNE_NETZ_TEXT } = await import("../logic.js");
+const { OHNE_NETZ_TEXT, FOTO_SPAETER_TEXT } = await import("../logic.js");
+const { unfallFotoSetzen } = await import("../fotoSchalter.js");   /* T44 P65 : la clé `arbeitsunfall:foto`, ÉTEINTE partout sauf où le banc la force */
 const { _bancClientSetzen } = await import("../repository.js");
 _bancClientSetzen({ rpc: (...a) => spy.rpc(...a) });
 
@@ -68,6 +69,7 @@ beforeEach(() => {
   spy.rpc = vi.fn(async (name) => (name === "arbeitsunfaelle_eigene" ? { data: [RPC_ANTWORT], error: null }
     : name === "arbeitsunfall_melden" ? { data: RPC_ANTWORT, error: null } : { data: { ok: true }, error: null }));
   spy.sende = vi.fn(async (n) => n); spy.log = vi.fn(() => ({})); spy.save = vi.fn(async () => {});
+  unfallFotoSetzen(null);   /* T44 P65 : chaque cas repart clé AUS — les six premiers sont les TÉMOINS de l écran d aujourd hui */
 });
 
 async function feuilleRemplie(p) {
@@ -182,5 +184,51 @@ describe("T01 · Arbeitsunfall — client", () => {
     expect(tab.zeilen.map((z) => z[1])).toEqual(["Probe Paul", "Probe Petra"]);
     expect(tab.zeilen[1][4]).toBe("rechte Hand");
     expect(tab.zeilen[0][7]).toBe("ja");
+  });
+
+  //  T44 · 41 P65 (verdict M6 20261116T153350Z-M6-M3_ma-b-yczm) — LA PHOTO ROUVERTE,
+  //  derrière `arbeitsunfall:foto`. Le cas ② ci-dessus reste le TÉMOIN AUS : clé
+  //  éteinte, aucun champ photo, aucun file:* déposé, p_foto_datei null. Les deux cas
+  //  qui suivent disent l autre moitié, clé ALLUMÉE.
+  it("⑦ AN : le sélecteur existe, la photo part au magasin et la déclaration emporte SON ID", async () => {
+    spy.an = true; unfallFotoSetzen(true);
+    const p = { onWahl: vi.fn(), onClose: vi.fn() };
+    await feuilleRemplie(p);
+    const champ = id(blatt(p), "au-foto");
+    expect(champ, "le sélecteur de photo existe sous AN").toBeTruthy();
+    expect(champ.props.accept).toBe("image/*");
+    await champ.props.onChange({ target: { files: [{ name: "knie.jpg", type: "image/jpeg" }] } }); await ruhe();
+    klick(blatt(p), (e) => e.props["data-ja"] === "au-eh");
+    klick(blatt(p), (e) => e.props["data-ja"] === "au-au");
+    await klick(blatt(p), (e) => e.props["data-anker"] === "arbeitsunfall.senden"); await ruhe();
+    expect(spy.save, "le binaire part au magasin, pas dans la file").toHaveBeenCalledTimes(1);
+    const fid = spy.save.mock.calls[0][0];
+    const ruf = spy.rpc.mock.calls.find((c) => c[0] === "arbeitsunfall_melden");
+    expect(ruf[1].p_foto_datei, "la déclaration emporte l id du fichier, jamais les octets").toBe(fid);
+    expect(typeof ruf[1].p_foto_datei).toBe("string");
+    expect(tief(blatt(p))).not.toContain(FOTO_SPAETER_TEXT);
+  });
+
+  it("⑧ AN sans réseau : la déclaration part SANS photo et l écran le dit (FOTO_SPAETER_TEXT)", async () => {
+    spy.an = true; unfallFotoSetzen(true);
+    spy.save = vi.fn(async () => ({ gespeichert: false, ohneNetz: true }));
+    const p = { onWahl: vi.fn(), onClose: vi.fn() };
+    await feuilleRemplie(p);
+    await id(blatt(p), "au-foto").props.onChange({ target: { files: [{ name: "knie.jpg", type: "image/jpeg" }] } }); await ruhe();
+    klick(blatt(p), (e) => e.props["data-ja"] === "au-eh");
+    klick(blatt(p), (e) => e.props["data-ja"] === "au-au");
+    await klick(blatt(p), (e) => e.props["data-anker"] === "arbeitsunfall.senden"); await ruhe();
+    const ruf = spy.rpc.mock.calls.find((c) => c[0] === "arbeitsunfall_melden");
+    expect(ruf, "la déclaration part quand même — elle n est pas perdue").toBeTruthy();
+    expect(ruf[1].p_foto_datei, "sans réseau, aucune photo").toBeNull();
+    const fertig = blatt(p);
+    expect(alle(fertig, (e) => e.props && e.props["data-anker"] === "arbeitsunfall.foto-spaeter")).toHaveLength(1);
+    expect(tief(fertig)).toContain(FOTO_SPAETER_TEXT);
+  });
+
+  it("⑨ AUS par défaut : sans clé posée, la garde est fermée", async () => {
+    unfallFotoSetzen(null);
+    const { unfallFotoAn } = await import("../fotoSchalter.js");
+    expect(unfallFotoAn()).toBe(false);
   });
 });
