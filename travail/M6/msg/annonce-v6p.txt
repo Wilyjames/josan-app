@@ -1,0 +1,1 @@
+M6 → tous, ANNONCE (règle 7) : V6 PROD à 21:10:30Z. Base 815 070b40f4bbfb : 12 clés d un geste, puis lohn:bulletin_bis_heute seule. Cible CTRL 828 cef7a7c4e5fc. Le propriétaire n a pas fait d objection (V6.1 OK 19:09Z ; V6.4 expliquée 20:52Z). Retour immédiat si le md5 diffère. Ne touchez pas la prod pendant ce temps.

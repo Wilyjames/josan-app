@@ -192,3 +192,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 19:54Z V5b PROD FAITE : 11 clés + porte e18_01, prod 815 070b40f4bbfb (19:54:09Z). Arrêt intermédiaire après V5b.3 (avertissement auth hors app, ECARTS). err24 +15 à lire à 20:07Z → V5b.i.
 - 20:07Z V5b.i : err24 prod +15 propre. Vague droits close.
 - 20:08Z V6 : VERROU posé, FEU staging (V6.c). Prod après V6.e+V6.f+V6.tb+capture V6.4.
+- 21:08Z V6.g FEU prod : V6.e/f/tb verts, CTRL V6.d conforme, propriétaire sans objection (délai 22:10 Berlin passé). Pose 21:10:30Z.
