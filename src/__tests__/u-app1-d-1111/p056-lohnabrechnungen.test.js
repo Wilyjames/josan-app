@@ -105,9 +105,9 @@ describe("u-app1-d · 056-1 / P098-3 — le groupe porte le nom, la recherche le
 //  perdent pas une assertion, ils disent sous quelle clé. Les trois témoins qui
 //  suivent disent l autre moitié : AUS = l écran d avant, octet pour octet.
 describe("u-app1-d · T44 P12 · la clé lohn:abrechnungen_gruppen", () => {
-  const LOHN = [{ id: "1", maId: "id-aa1", name: "Zora Zimmer" }, { id: "2", maId: "id-zz9", name: "Bertil B. (alt)" },
+  const LOHN = [{ id: "1", maId: "id-aa1", name: "Zora Zimmer" }, { id: "2", maId: "id-zz9", name: "Berta B. (alt)" },
     { id: "3", name: "Ohne Akte" }, { id: "4", maId: "id-aa1", name: "Zora Zimmer" }];
-  const MAS = [{ id: "id-zz9", name: "Bertil Bornemann" }, { id: "id-aa1", name: "Zora Zimmer" }];
+  const MAS = [{ id: "id-zz9", name: "Berta Blume" }, { id: "id-aa1", name: "Zora Zimmer" }];
   const kopfName = (k, list) => (MAS.find((m) => m.id === k) || {}).name || (list[0] && list[0].name) || k;
   //  La VRAIE ligne d App.jsx, exécutée telle quelle : le banc ne réécrit pas le geste.
   const gruppen = (q, an) => ausfuehren(`${zeile("const passt=(n)=>")}
@@ -127,7 +127,7 @@ return abrGruppen;`,
   });
 
   it("AUS : exactement le groupement d avant — mêmes clés, mêmes listes, même ordre, recherche comprise", () => {
-    for (const q of ["", "zimm", "Bertil Bornemann", "Ohne", "xxx"]) {
+    for (const q of ["", "zimm", "Berta Blume", "Ohne", "xxx"]) {
       const a = gruppen(q, false), b = alt(q);
       expect(a.map(([k]) => k), `AUS, recherche « ${q} »`).toEqual(b.map(([k]) => k));
       expect(a.map(([, l]) => l.map((x) => x.id))).toEqual(b.map(([, l]) => l.map((x) => x.id)));
@@ -137,7 +137,7 @@ return abrGruppen;`,
   it("AN : le fabricant unique commande, et il donne la même forme [clé, liste]", () => {
     const a = gruppen("", true);
     expect(a.map(([k]) => kopfName(k, a.find(([x]) => x === k)[1])))
-      .toEqual(["Bertil Bornemann", "Ohne Akte", "Zora Zimmer"]);
+      .toEqual(["Berta Blume", "Ohne Akte", "Zora Zimmer"]);
     for (const [, l] of a) expect(Array.isArray(l)).toBe(true);
     expect(gruppen("zimm", true).map(([, l]) => l.map((x) => x.id))).toEqual([["1", "4"]]);
   });
