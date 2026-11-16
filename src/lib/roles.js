@@ -193,7 +193,7 @@ export function dispoEintragFaellig({email,drole,dispoProfiles,zuletzt}={}){
 // ses horizons, les sept dimensions et ses ordres à Josan. Le droit de la voir
 // est celui d'avoir un profil ; ce qu'elle MONTRE reste jugé fait par fait par
 // la file unique (entscheidungenFuer), jamais par l'entrée du menu.
-export const LAGE_ANSICHT="lage";
+export const LAGE_ANSICHT="lage"; export const PLAN_ANSICHT="plan";   // QCM F15 : l'écran que la Lage remplaça pour tous reste choisissable DANS le profil (modules/schale/startWahl.js), éteint par défaut
 export const STATS_BASE=[LAGE_ANSICHT,"plan","quartal","bilanz","monat","postfach","datencenter","dokumentation","abweichungen","assistent"];
 export const DISPO_ALLOW={
  // P5 : GF (chefin) refondue → atterrit sur le Zahlen-Cockpit (gfcockpit) ;
@@ -647,7 +647,7 @@ export const DROLE_START={
   // Proprietaire dira le contraire, cette ligne changera, et pas avant.
   qm:"qmcockpit"};   // QCM C9 · INHABER-ENTSCHEID 30.10.2026 : « écran QM comme écran métier » — la décision que la ligne ci-dessus attendait ; l atterrissage reste la Lage (startAnsicht), la Lage mène désormais à la QM-Übersicht
 /** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
-export function startAnsicht(drole){
+export function startAnsicht(drole,wahl){
   // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une
   // FONCTION — `allow.includes` levait alors une exception au lieu de replier
   // sur le menu du master. On demande un vrai profil, pas une réponse d'objet.
@@ -660,7 +660,7 @@ export function startAnsicht(drole){
   // reçoit plus le menu du Master par la bande — il rejoint KEIN_PROFIL.
   const allow=istProfil(drole)?DISPO_ALLOW[drole]:null;
   if(!allow)return "konto";
-  const s=DROLE_START[drole];
+  const s=DROLE_START[drole];  if(wahl===PLAN_ANSICHT&&allow.includes(PLAN_ANSICHT))return PLAN_ANSICHT;   // QCM F15 : « oui, en option dans son profil (désactivée par défaut) » — sans `wahl` rien ne change, et un écran que le profil ne voit pas n'est jamais rendu
   // 07.10.2026 · SMART v2, lot B (clause 384, réponse 1) — LA LAGE EST L'ÉCRAN
   // D'ARRIVÉE DE CHAQUE PROFIL. La règle du n°156 (« on entre par la porte que
   // la fiche annonce en premier ») est levée par cette décision de Proprietaire,

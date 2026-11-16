@@ -151,8 +151,8 @@ import { namenEintraege, texteEintraege } from "../modules/einsatzsteuerung/name
 //  W2 (clause 241 ②) : plusieurs planificateurs sur la même semaine. La
 //  question que la fusion ne tranche pas va à l'écran, jamais au hasard ; la
 //  pastille dit qui tient un Kasten en ce moment.
-import PlanKonflikte from "../modules/einsatzsteuerung/components/PlanKonflikte.jsx";
-import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.jsx";
+import PlanKonflikte from "../modules/einsatzsteuerung/components/PlanKonflikte.jsx"; import ErsatzListe from "../modules/einsatzsteuerung/components/ErsatzListe.jsx";   // QCM PK.1 (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
+import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.jsx"; import { praesenzSchlag } from "../modules/einsatzsteuerung/praesenzSchlag.js";   // QCM W1K.3 : le lecteur garde « wer plant gerade » (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
 //  W4 (clause 241 ④) : l'Assistent EXPLIQUE son classement et PROPOSE selon
 //  le style de la maison. Les trois libs sont pures ; le panneau n'écrit
 //  rien — ses deux gestes sortent et repassent par la porte de la saisie
@@ -433,7 +433,7 @@ import { useNkQuellen } from "../lib/audit/nkLage.js";
 import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/hooks.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
-import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js";   // T36 W3 : pultAntwortZiel/Senden/FadenInhaber partent avec MsgsView (modules/mitteilungen/MsgsView.jsx)
+import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js"; import { postAufbewahrungSatz } from "../modules/chat/postAufbewahrung.js";   /* QCM PK.2 (import posé sur une ligne existante — App.jsx est cité par numéro de ligne) */   // T36 W3 : pultAntwortZiel/Senden/FadenInhaber partent avec MsgsView (modules/mitteilungen/MsgsView.jsx)
 import { seedeDemoDateien } from "../modules/dateien/repository.js";
 import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; const FahrzeugProtokollSheet=faul(()=>import("../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx")); import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js"; import { meineMeldungen } from "../modules/fuhrpark/meineMeldungen.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
@@ -522,7 +522,7 @@ const GeoLauf=faul(()=>import("../modules/einsatzsteuerung/components/GeoLauf.js
 // de la Dispo apres elle, replies en une rangee de depliants.
 import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx"; import { useZwillingBlase } from "../modules/einsatzsteuerung/zwillingBlase.js"; // 06.11 hotfix (ordre de Proprietaire) : le Zwilling ne s'arrête que sur « Zwilling fertig »
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
-import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, GESPEICHERT_OHNE_NETZ } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
+import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE, GESPEICHERT_OHNE_NETZ } from "../modules/schale/mitteilung-themen.js"; import { START_PLAN_FELD, startPlanMoeglich, startPlanGewaehlt, startWahlAnsicht, startWahlSetzen } from "../modules/schale/startWahl.js"; import { qcmP1SchirmAn } from "../modules/schale/qcmP1Schirm.js";   /* QCM F15 + la clef UNIQUE de la part ecran du QCM P1, ETEINTE (T44 41 P47) — imports poses sur une ligne existante */ // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 const AdressenErfassen=faul(()=>import("../modules/einsatzsteuerung/components/AdressenErfassen.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
@@ -4033,7 +4033,7 @@ function Dispo(props){
   // est RENDU passe par `dispoSitzung`, qui confronte ce choix à la liste
   // fraîche du compte. Un droit retiré n'attend donc plus un tour de rendu :
   // le menu et l'écran tombent dans la même passe (trous (2) et (3) ci-dessus).
-  useRechteStand(drole);const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : la racine rend à chaque pose de la table des droits — menu, accueil et écran suivent un droit changé sans clic
+  useRechteStand(drole);const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));const startWahlGetan=useRef(false);useEffect(()=>{if(!qcmP1SchirmAn()||startWahlGetan.current)return;const w=startWahlAnsicht(props.dispoProfiles,props.account&&props.account.email,drole);if(!w)return;startWahlGetan.current=true;setView((alt)=>(alt===startAnsicht(drole)?startAnsicht(drole,w):alt));},[props.dispoProfiles,props.account,drole]);   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : la racine rend à chaque pose de la table des droits — menu, accueil et écran suivent un droit changé sans clic   /* QCM F15 : le profil qui a coché « direkt auf den Plan » y entre dès que sa fiche est lue ; sans la coche rien ne change, et un écran déjà quitté à la main n est jamais repris */
   const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
   const allow=sitzung.menu;
   const view=sitzung.ansicht;const[tabZiel,setTabZiel]=useState(null);   // W3f : l'onglet qu'un lien nomme (kurzwege.js)
@@ -7049,7 +7049,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   //  battements peuvent se perdre sans qu'un collègue disparaisse de l'écran.
   //  Best-effort de bout en bout : les deux portes ne lèvent jamais, elles
   //  RENDENT leur échec, et une présence qui ne s'écrit pas n'a jamais le
-  //  droit de manger une saisie.
+  //  droit de manger une saisie. QCM W1K.3 : ni de manger la LECTURE — « rendre l'indication aux profils en lecture seule » (praesenzSchlag.js).
   // ============================================================
   const[planPraesenz,setPlanPraesenz]=useState(null);
   const offenerKasten=openBi!=null&&week&&week.blocks[openBi]
@@ -7060,7 +7060,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     let lebt=true;
     const stopp=praesenzTakt().start(weekTag,offenerKasten,{
       schlag:async()=>{
-        await planungRepository.praesenzSetzen(weekTag,offenerKasten);
+        const pr=qcmP1SchirmAn()?await praesenzSchlag({praesenzSetzen:(t,k)=>planungRepository.praesenzSetzen(t,k),praesenzLesen:(t)=>planungRepository.praesenzLesen(t)},weekTag,offenerKasten):null;if(pr){if(pr.setzFehler||pr.leseFehler)console.warn("[plan] Präsenz",pr.setzFehler||"",pr.leseFehler||"");return Array.isArray(pr.liste)?pr.liste:[];}const pS=(t,k)=>planungRepository.praesenzSetzen(t,k);await pS(weekTag,offenerKasten);   /* QCM W1K.3 (T44 41 P47) RECALE : le jeton visait les l.7063-7065 d'avant le hotfix du 15.11.2026, qui a deplace le battement dans lib/planPraesenzTakt.js — `schlag` REND la liste au lieu de la poser, et ce fichier ne gagne aucune ligne. AUS : la chaine d'avant, mot pour mot — le refus du SETZEN mange encore le LESEN. */
         return planungRepository.praesenzLesen(weekTag);},
       verlassen:()=>planungRepository.praesenzVerlassen(weekTag),
       hoerer:(liste)=>{if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);}});
@@ -12179,7 +12179,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         if(r&&r.woche)updateWeek(weekTag,w=>{Object.assign(w,r.woche);});
         setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
-      onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}/></div>}
+      onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}/></div>}{/* QCM PK.1 : « seulement la liste des remplaçants » — une LECTURE, au plan, qui ne rend rien si personne n'a remplace personne */}{qcmP1SchirmAn()&&<ErsatzListe woche={week}/>}
     {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
     {/* 01.10.2026 · LE GARDE-FOU QUI CACHAIT LE MANQUE (mesuré par l'agent L3).
         `lnState||{}` transformait « le flux classique n'a pas été lu » en « lu,
@@ -17767,12 +17767,12 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const myProfile=(dispoProfiles||{})[em]||{};
   const[pName,setPName]=useState(myProfile.name||"");
   const[pTel,setPTel]=useState(myProfile.tel||"");
-  const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");
+  const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");const[pStartPlan,setPStartPlan]=useState(()=>startPlanGewaehlt(dispoProfiles,em));const startPlanDa=qcmP1SchirmAn()&&startPlanMoeglich(drole);   // QCM F15 : la coche « direkt auf den Plan », eteinte par defaut
   const[bump,setBump]=useState(0);
-  useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
+  useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");setPStartPlan(mp[START_PLAN_FELD]===true);
      },[em,dispoProfiles&&dispoProfiles[em]]);
   const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const kFehler=!kName?"Name fehlt":kName.length>80?"Name zu lang (höchstens 80 Zeichen)":(kTel&&(!/^[+0-9 /()-]*$/.test(kTel)||normTel(kTel).length<6||normTel(kTel).length>15))?"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567":(pGeb&&String(pGeb)>new Date().toISOString().slice(0,10))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit · P070-08 : un téléphone a 6 à 15 chiffres (normTel) — « 123 » n'est pas un numéro
-    const kNeu={...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}};const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);
+    const kBasis={...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}};const kNeu=qcmP1SchirmAn()?startWahlSetzen(kBasis,em,startPlanDa&&pStartPlan):kBasis;   /* T44 41 P47 — AUS : la carte du profil telle qu'avant ; le champ n'est ni pose ni retire */   /* QCM F15 : le haken est posé ou RETIRÉ par startWahlSetzen (modules/schale/startWahl.js) */const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);
     Promise.resolve(kW).then(ok=>{if(ok!==false||kGleich)toast&&toast(tt("Gespeichert"));});};   // P060-F4 (11.11) : « Gespeichert » seulement au verdict — un refus (409) a déjà son toast, plus deux messages contraires
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     try{const d=await compressImage(f,256,0.85);await sSet("foto:"+dpAvatarId(em),d);FOTO[dpAvatarId(em)]=d;setBump(b=>b+1);toast&&toast(tt("Profilfoto gespeichert"));}
@@ -17996,7 +17996,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
             <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 130px",margin:0}}>{tt("Telefon")}<input className="inp" value={pTel} onChange={e=>setPTel(e.target.value)} placeholder="+49 …"/></label>
             <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<DatumFeld className="inp" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
-          </div>
+          </div>{startPlanDa&&(<label className="k2-marke" data-testid="konto-start-plan" title={tt("Beim Öffnen der App direkt den Wochenplan zeigen statt der Lage.")}><input type="checkbox" checked={!!pStartPlan} onChange={e=>setPStartPlan(e.target.checked)}/>{tt("Direkt auf den Wochenplan starten")}</label>)}{/* QCM F15 : la coche vit dans la fiche du profil, eteinte par defaut ; `startPlanDa` porte deja la clef */}
           <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
             <span className="role-chip rf-verwaltung-konto-rolle" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Kein Profil")}</span>
             <span style={{color:kvFarbe(C.slate),fontSize:"var(--fs-md)",wordBreak:"break-all"}}>{account?.email||(demoOn?tt("demo@josan.app"):"—")}</span>
@@ -18244,7 +18244,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
         {feed.length?<div className="feed-scroll">{feed.map(PostCard)}</div>:<Empty>{tt("Noch keine Beiträge — schreib den ersten!")}</Empty>}
       </Sec>
     </>:
-      <Sec n="📥" t="Private Nachrichten" sub="Nachrichten, bei denen du Empfänger, in Kopie oder Absender bist.">
+      <Sec n="📥" t="Private Nachrichten" sub="Nachrichten, bei denen du Empfänger, in Kopie oder Absender bist.">{qcmP1SchirmAn()&&<div className="hint" data-testid="dispopost-aufbewahrung">{tt(postAufbewahrungSatz())}</div>}{/* QCM PK.2 : la duree de conservation, ecrite la ou la post se lit */}
         {inbox.length?<div className="feed-scroll">{inbox.map(m=>{const mine=emLow(m.from)===me;const unread=!mine&&!(m.readBy||[]).map(emLow).includes(me);
           return(<div key={m.id} style={{padding:"11px 0",borderTop:`1px solid ${C.line}`}}>
             <div style={{display:"flex",gap:9,alignItems:"flex-start"}}>
