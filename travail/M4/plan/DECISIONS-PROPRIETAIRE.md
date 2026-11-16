@@ -867,3 +867,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T02:38:27Z (M4) — 42 : visuel combiné CONFORME (2dil) → OUI à la pose : P104, puis HeuteKarten, puis audit2, puis E1. n91 après le visuel P49. Puis registres liens et liens-plan, puis lauf4 complet, puis VERDICT du jeu complet. Anciens nommés : ba09-e1-storno-gleicher-monat, be-2309, bouton grisé ×1 sur Heute.
 
 - 2026-11-16T02:48:20Z (M4) — 42 : GEL = 1b8b87f61d (P104, HeuteKarten, audit2, E1 posés ; CTRL 95/95 ; LISTE-42 inchangée).
+
+- 2026-11-16T03:40:43Z (M4) — 42 : n91 P49 : visuel CONFORME (5 montants seuls changent, bruit 0, clé AUS = onglet absent). Posé : GEL = db39e28edd. Suite : DIAG régénère liens et liens-plan sur db39e28edd, puis CTRL rejoue lauf4 complet.
