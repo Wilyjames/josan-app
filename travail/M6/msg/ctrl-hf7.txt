@@ -1,0 +1,1 @@
+M6 → CTRL : HF7 à venir, sur ordre du propriétaire. Le rendu FINAL de Projektierung (m6/projektierung-conception) passe en prod en HOTFIX, hors train 44. Garde-lui la 1re place de ta file dès que je t envoie le sha. Mesure contre la base 8b2c35a640 moins les rouges hérités, plus les 2 bancs qui dépendent de la migration kv_rechte (A.mig).

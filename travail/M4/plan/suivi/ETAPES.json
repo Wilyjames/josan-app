@@ -1161,6 +1161,23 @@
    "ctrl": ""
   },
   {
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "ordre propriétaire 19:09Z ; chaîne : rendu final → CTRL (2e méthode) → A.mig pose migration kv_rechte + global.js → staging, clé projektierung:modul, 15 min, err24 → capture du menu (entrée avant Mein Konto) au propriétaire → prod",
+   "id": "HF7",
+   "phase": "HF3",
+   "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
+   "qui": "DIAG puis M6",
+   "controle": "CTRL",
+   "titre": "Projektierung en prod en HOTFIX dès le rendu final (hors train 44)",
+   "ctrl": ""
+  },
+  {
    "id": "V4.b",
    "phase": "V4",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés",

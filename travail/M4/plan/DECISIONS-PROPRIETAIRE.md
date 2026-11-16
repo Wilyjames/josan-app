@@ -1321,3 +1321,4 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - 19:06Z DÉCIDÉ : captures HF6 masquées (aucun nom même fictif) ; zahlfeld:illisible_zurueck seule après train 44 (T44.18) ; V6.1 capture montrée au propriétaire, prod si pas d objection 15 min.
 - 19:07Z DÉCIDÉ : Projektierung e668d1e837 (1278 tests verts) NON envoyé à CTRL ; on attend le rendu final (5 porteurs en cours) ; migration + global.js livrés avec, repris par A.mig/ASM ; 2 bancs du module rouges tant que A.mig n a pas posé.
 - 19:07Z Propriétaire : « ok pour V6.1 » (abschluss.durchfuehrung_pflicht).
+- 19:08Z Propriétaire : « le travail de Projektierung, quand il sera terminé, doit aller en prod en hotfix ». DÉCIDÉ : HF7, hors train 44 ; règles maintenues : CTRL, staging avant prod, capture de l entrée de menu.
