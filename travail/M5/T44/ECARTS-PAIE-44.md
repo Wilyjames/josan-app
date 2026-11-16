@@ -1,0 +1,22 @@
+# ECARTS-PAIE-44 — écarts ATTENDUS AUS → AN, clés de paie du train 44
+
+M5 · 2026-11-16 15:14Z. Décisions T44.2 (M6, 15:03Z, tracées dans DECISIONS). Lu par git et bancs sur le gel 4672bbf22b. Aucun nom, aucun montant réel.
+
+| clé | valeur AN | lecteur / effet (fichier:ligne) | écart attendu | montant ? | condition dans un mois témoin | banc |
+|---|---|---|---|---|---|---|
+| `zeit:zf_mineurs` (P17) | `an` | lohnSchalter1114.js:29 ; **ZF-m2** nachweis.js l.1170-1174 ; aussi ZF-m1 abwesenheit/logic.js:696, ZF-m3 Zeiterfassung.jsx:375, ZF-m5 abwesenheit/wirkung.js:152 | un Krank qui couvre un samedi ou un dimanche PLANIFIÉ compte ce jour comme Krank payé : la **ligne Krank du Nachweis monte d'un jour**, et le total aussi. Week-end non planifié : inchangé. Jour de semaine : inchangé. | oui (monte) | un Krank sur un samedi/dimanche où la personne avait une Schicht planifiée | src/modules/lohn/__tests__/zf-m2-krank-wochenende-geplant.test.js (6 tests, rouge d'abord : 2 rouges si la ligne 1174 est neutralisée) — branche m5/t44-p17-festsatz-1116 @483ed810a7 |
+| `lohn_nachweis_festsatz_zeile` | `an` | nachweisFestsatz.js l.24-31, appel nachweis.js:523, ligne imprimée nachweisVorlage.js:179 | la part payée à un taux EXPLICITE quitte la ligne Grundlohn et va sur la ligne de sa fonction ; le total est inchangé | non (le total ne change pas) | une fonction payée à un taux explicite dans le mois | **RESTE ÉTEINTE** : le banc « deux taux, même fonction, même mois » est ROUGE (voir ci-dessous) |
+
+## festsatz : le banc des deux taux est ROUGE (la limite connue est confirmée)
+- Le monde du banc : une même fonction, d'abord au taux implicite, puis à un taux explicite par une Kondition datée « fest », dans le même mois.
+- **Ce qui est vert, 8 tests sur 10 :**
+  - le total est identique en AUS et en AN ;
+  - les heures fest sont justes ;
+  - le Grundlohn est juste ;
+  - la somme des lignes est égale au total ;
+  - aucune heure n'est perdue ni doublée.
+- **Ce qui est ROUGE :** sous AN, la ligne de la fonction (lohnkosten.funktionen[f], celle qu'imprime nachweisVorlage.js:179) compte TOUTES les heures de la fonction, les heures au taux implicite comprises.
+  - Sans Zusatz, la somme reste juste, mais la ligne imprime heures × taux faux.
+  - Avec un Zusatz, la somme garde aussi le Zusatz des heures implicites.
+- Le total reste juste, parce que le Grundlohn compense. Mais le document remis au salarié est FAUX ligne par ligne.
+- Banc gardé comme preuve, non commité : travail/M5/T44/festsatz-zwei-saetze-ROUGE.test.js.txt.
