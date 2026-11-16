@@ -615,3 +615,4 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 14:40Z · CTRL · écart : point d'étape g0ih/ixod donnait « 573 clés » après V2.d au staging ; juste = 580 (572 + 8). Correction envoyée. Cause : compte prod (565+8) recopié.
 
 - 2026-11-16T14:49Z (M6) Pose V2.d au staging sans prévenir AVANT les porteurs de cartes du staging (NAV37, datencenter, DIAG) ; prévenus à 14:49Z. Règle : avant tout geste, message « geste dans 5 min » à chaque porteur de carte du monde touché.
+- 2026-11-16T15:10Z (M6) V2.h marquée FAIT après le seul +2, avant le +15 ; remise EN_COURS 1 min après. Règle : « fait » d une étape err24 seulement avec le +15 lu.

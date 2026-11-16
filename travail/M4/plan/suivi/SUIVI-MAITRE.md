@@ -74,7 +74,7 @@
 | V2.f | Écran : V2.a (même carte, CONFORME) ; geste : V2.f2. AUCUNE fenêtre n'ouvre le staging. | M6 (preuve V2.a + V2.f2) | CTRL (V2.a) + M6 | FAIT | 2026-11-16T14:58:46Z | Écran = V2.a CONFORME (même carte V2) ; geste = V2.f2 9/9 sur carte posée |
 | V2.f2 | Essai de GESTE (R9) : les 4 clés serveur de V2 changent une écriture (plan.sperre_serveur, plansperre.je_funktion, funktion.code_normalisieren, smart.auftragsbuch_server) → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine/fiche témoin (aucune prod) | DIAG (via M6) | M6 relit la sortie DIAG | FAIT | 2026-11-16T14:58:46Z | DIAG zchl 14:54Z : banc rejoué sur la carte posée c6f937c23963, 9/9 VERT |
 | V2.g | Pose PROD : md5 relu AVANT = 801220a38c1e, md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat) | M6 | CTRL (2e méthode demandée) | FAIT | 2026-11-16T15:07:43Z | pose 15:07:21Z ; AVANT 801220a38c1e (566) → APRÈS 0c3bc821d52a (574) = cible CTRL (diff par clé) ; sonde true×3 ; logs/V2/prod-M6.txt |
-| V2.h | err24 prod +2 et +15 = 0 | M6 | CTRL | FAIT | 2026-11-16T15:10:39Z | err24 prod +2 (15:10:18Z) = 0 ; +15 en attente |
+| V2.h | err24 prod +2 et +15 = 0 | M6 | CTRL | EN_COURS | 2026-11-16T15:10:39Z |  |
 | V2.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T15:40Z |  |
 
 ## B3 staging (demande du propriétaire)

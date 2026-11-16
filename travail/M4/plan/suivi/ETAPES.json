@@ -701,13 +701,13 @@
    "apres": [
     "V2.g"
    ],
-   "etat": "FAIT",
+   "etat": "EN_COURS",
    "heure": "2026-11-16T15:10:39Z",
-   "preuve": "err24 prod +2 (15:10:18Z) = 0 ; +15 en attente",
+   "preuve": "",
    "prevu": "2026-11-16T15:40Z",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "err24 prod +2 (15:10:18Z) = 0 ; +15 pleines après 15:22:21Z (tâche bxbnfc6ck). Marquée FAIT par erreur à 15:10Z puis remise EN_COURS (écart noté)"
   },
   {
    "id": "V2.i",
