@@ -593,3 +593,6 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 07:28Z — écart CTRL : verrou n°47 posé sans vérifier la carte read_from déclarée
 - Mon verrou (06:57Z) a vérifié le commit, la clé, la valeur et le Zurück, mais pas QUELLE carte read_from le banc NAV37 utilisait (carte par défaut du banc / 12.11, pas la carte prod du jour). n°47 en prod, err24 +15 = 0 : pas de dégât vu.
 - Correction : chaque verrou suivant vérifie aussi la carte déclarée (fichier + heure) = travail/M4/controle/read-from-prod-20261116T0720Z.json ou plus récente. D'accord avec la reprise n°47 EIN sur la carte prod, en confirmation.
+
+## 08:10Z — écart CTRL : import JosanWahl avalé par `//` (LohnEinstellungen.jsx l.14) non vu au 42
+- Mon scan d'imports avalés au 42 ne couvrait que le diff 41→42 (déjà noté trop étroit). Ce cas-là est passé en prod (852d1a0f0e), inatteignable car lohn:einstellungen AUS. Trouvé par NAV37, réparé au 43. Scan refait sur toute la tête 4672bbf22b : 0 réel.
