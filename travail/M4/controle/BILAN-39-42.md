@@ -14,16 +14,18 @@ Base : gel 4672bbf22b, en PROD depuis 09:22:08Z. Lecture par git seul. Les déci
 
 Contrôle CTRL : j'ai tiré 6 sha au hasard dans 39-CTRL et 40-CTRL ; les 6 sont ancêtres de 4672bbf22b (6/6 OK). Les comptes ci-dessous sont recomptés sur les fichiers.
 
-## Comptes (après les décisions M4 09:37:41Z)
-| part | LIVRÉ | LIVRÉ ÉTEINT | GESTE EN ATTENTE | MANQUANT → 44 | ABANDONNÉ | INCERTAIN | total |
-|---|---|---|---|---|---|---|---|
-| P1 (M5) | 15 | 42 | 4 | 4 | 0 | 1 | 66 |
-| 39 P2+ | 25 | 25 | 1 | 0 | 1 | 0 | 52 |
-| 40 P2+ | 27 | 13 | 2 | 0 | 1 | 0 | 43 |
-| 41 P2-P4 | 67 | 69 | 11 | 18 | 3 | 0 | 168 |
-| 42 P2/P3 | 13 | 28 | 3 | 18 | 1 | 0 | 63 |
-| 42 P4 | 15 | 7 | 0 | 12 | 0 | 0 | 34 |
-| **TOTAL** | **162** | **184** | **21** | **52** | **6** | **1** | **426** |
+## Comptes (après les décisions M4 09:37:41Z, Fable M6 8tl3 et Fable M4 125n — 10:59Z)
+| part | LIVRÉ | LIVRÉ ÉTEINT | GESTE EN ATTENTE | MANQUANT → 44 | PARTIEL → 44 | ABANDONNÉ | INCERTAIN | total |
+|---|---|---|---|---|---|---|---|---|
+| P1 (M5) | 15 | 42 | 4 | 3 | 1 | 0 | 1 | 66 |
+| 39 P2+ | 25 | 25 | 1 | 0 | 0 | 1 | 0 | 52 |
+| 40 P2+ | 26 | 13 | 2 | 0 | 1 | 1 | 0 | 43 |
+| 41 P2-P4 | 67 | 65 | 11 | 15 | 7 | 3 | 0 | 168 |
+| 42 P2/P3 | 13 | 28 | 3 | 14 | 4 | 1 | 0 | 63 |
+| 42 P4 | 16 | 7 | 0 | 11 | 0 | 0 | 0 | 34 |
+| **TOTAL** | **162** | **180** | **21** | **43** | **13** | **6** | **1** | **426** |
+
+À faire au 44 : 43 MANQUANT + 13 PARTIEL = **56 points**.
 
 Ce qui a changé par décision :
 - P1 P34 : INCERTAIN → **LIVRÉ**. Preuve CTRL : MonatsAbschluss.jsx:181 refuse de clôturer le mois en cours, sans condition, avec le message « Monat schließen — erst nach dem Monatsende möglich » ; l.328 affiche le cadenas avec la date. La porte serveur `abschluss.laufender_monat_zu` reste HORS (INVENTAIRE l.33).
@@ -64,3 +66,13 @@ Chacun est listé dans son fichier source, avec qui le fait. À signaler : 40 P2
 - Le texte « 3 INCERTAIN » est corrigé : il en reste 1 (P61).
 - Nouveaux comptes : LIVRÉ 162, ÉTEINT 184, MANQUANT 52 → 44, INCERTAIN 1.
 - Pour le 44, non inventoriés ici : les interrupteurs hors read_from (VITE_RECHTE_RT_SITZUNG, VITE_DATUM_STRENG, VITE_DUPLIKAT_NACH_SPEICHERN, VITE_MA_SCHLANK, rechte_nur_aktives_profil, kollision_spur, waechter_uhr) et environ 30 clés livrées qui restent éteintes après V6 (liste A.3 de Fable).
+
+## 10:59Z — corrections après le contrôle Fable M4 (125n, DECISIONS § « Contrôle Fable M4 »), relues par CTRL dans le code
+- **Écran mort** : App.jsx:654 \`const MQ_PROFIL=true\`, et l.20045, 20053, 20057 \`!MQ_PROFIL&&\`. Conséquence : MaProfil, MaUnterkunftPanel et MaFahrgemeinschaftPanel ne sont jamais montés.
+  - 41 P3 P60, 41 P3 P64 et 41 P4 FZ-08 passent de LIVRÉ ÉTEINT à **MANQUANT → 44**.
+  - 41 P4 FZ-09 passe de LIVRÉ ÉTEINT à **PARTIEL → 44**.
+- **LIVRÉ EN PARTIE** : 11 points passent de MANQUANT à **PARTIEL → 44** : P1 P54, 41 P3 P44, P47, P57 (part A sans effet, écran mort), P58, P78, 41 P4 VW-04, 42 P2 B14, 42 P2 I5 (sans effet), 42 P3 P90, 42 P3 P94.
+- 42 P4 VW-13 : MANQUANT → **LIVRÉ (allumé)**. StammdatenSchirm.jsx:130 lit stamm:rechte_zu (déjà en prod).
+- 40 P2 C7 : LIVRÉ → **PARTIEL → 44**, relu par CTRL. passwortFehlerText de kontenFehler.js:162 n'est importé nulle part (App.jsx:314 n'importe que adminAntwortFehler). La version utilisée (profilHilfen.js, App.jsx:112 et 21654) vit dans MaProfil, qui est mort. L'écran du salarié (ProfilMaquette) ne passe pas par là. Le bureau est couvert (fehlerKlartext) ; le salarié ne l'est pas.
+- IMPOSSIBLE À DIRE pour Fable, gardés MANQUANT (décision M4 09:37:41Z : SM-09 et ST-19 à instruire au 44) : 41 P3 P73, 42 P4 SM-09, ST-19.
+- 12 portes C15 restent à scharf=false, hors e18_01 (V5b.12) → inventaire au 44.

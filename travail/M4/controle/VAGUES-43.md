@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **10:59Z : contrôle Fable M4 (125n), tranché CTRL : V5 −ln:sakra_aendern (→ 44, ordre 433490:25-26) +notify:id_stabil ("ein", edge notify/index.ts:532, fiche § 4 retour ; sans effet si l'edge déployée n'a pas T24) ; kv.spiegel_fehler_alarm ("ein") et planung:archivierte_woche_gesperrt ("an") : valeur PROUVÉE mais SANS fiche → 44. V1–V4 INCHANGÉS. md5 : V5 eed6182cfd61 … V5b.11/12 046df640b08f, V6 fc3611bb70a2 (833). md5 V5+ précédents REMPLACÉS.**
 > **10:41Z : contrôle Fable (M6 8tl3), tranché CTRL : V5 +d8:ohne_zuweisungen (avant zuweisungen_zu, 433090:23 ; le HORS était un drapeau automatique faux) −ln_ma_digital (frein inversé, actif par absence) ; V5b.11 = rollen:loehne_nur_saetze_lesen ("ein", fiche § Retour) ; la porte e18_01 devient V5b.12 (toujours dernière) ; 6 « valeur non prouvée » = freins actifs par absence, rien à poser. V1–V4 INCHANGÉS. md5 : V5 b9cfca1a2749 … V5b.11 15ebb1ac439a, V6 f767b913a1a7 (833). md5 V5+ précédents REMPLACÉS.**
 > **09:55Z : M4 wj79 → V5b.11 = armement de la porte C15 e18_01 (scharf = true), dernier des droits ; pas une clé read_from : md5 inchangés (V5b.10 a1076969d1c7, V6 1ca5a305bb14). Rôles et retour écrits.**
 > **09:50Z : M5 buom → V6.11 fuhrpark:bussgeld_abzug (montant selon données, 0 attendu si aucune entrée confirmée ; dépend FZ-06 ; M4 compte par l'app avant), V6.12 abwesenheit:krank_df_zuruecknehmen (aucun montant ; H3 durchfuehrung:krank_zurueck_melden est déjà en V3, donc allumé AVANT), V6.13 bulletin_bis_heute reste dernier. md5 V6 1ca5a305bb14 (832 clés), remplace cdbf911d2d3a. Relecture paiea39-r attendue avant verrou V6.**
@@ -30,20 +31,20 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 | V2 | 8 | 574 | 0c3bc821d52a |
 | V3 | 37 | 611 | aaab743c486c |
 | V4 | 33 | 644 | 6ec8b969c1db |
-| V5 | 165 | 809 | b9cfca1a2749 |
-| V5b.1 | 1 | 810 | 1e2ed5fdc56b |
-| V5b.2 | 1 | 811 | 42ecb4e31486 |
-| V5b.3 | 1 | 812 | cb77559244c5 |
-| V5b.4 | 1 | 813 | ed168c2f459d |
-| V5b.5 | 1 | 814 | b6fd6d0ef564 |
-| V5b.6 | 1 | 815 | b0f131245198 |
-| V5b.7 | 1 | 816 | 35e17d5ecb3f |
-| V5b.8 | 1 | 817 | d97e90b1e456 |
-| V5b.9 | 1 | 818 | 94e6e4acd717 |
-| V5b.10 | 1 | 819 | e3c1392b83f1 |
-| V5b.11 | 1 | 820 | 15ebb1ac439a |
-| V5b.12 (porte e18_01) | 0 | 820 | 15ebb1ac439a |
-| V6 | 13 | 833 | f767b913a1a7 |
+| V5 | 165 | 809 | eed6182cfd61 |
+| V5b.1 | 1 | 810 | 08c11f72e73f |
+| V5b.2 | 1 | 811 | 075c0a0e1372 |
+| V5b.3 | 1 | 812 | 51faff9ff42b |
+| V5b.4 | 1 | 813 | 14012418e3dd |
+| V5b.5 | 1 | 814 | d72dc80614a2 |
+| V5b.6 | 1 | 815 | a3cb9c25b759 |
+| V5b.7 | 1 | 816 | 3a8bb45a73ff |
+| V5b.8 | 1 | 817 | 763244b1d239 |
+| V5b.9 | 1 | 818 | 3f9aed1c1a0b |
+| V5b.10 | 1 | 819 | 30adf54e6722 |
+| V5b.11 | 1 | 820 | 046df640b08f |
+| V5b.12 (porte e18_01) | 0 | 820 | 046df640b08f |
+| V6 | 13 | 833 | fc3611bb70a2 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -368,7 +369,6 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `d8:zuweisungen_zu` | `"an"` | absente | POSER |
 | — | INV | `datei:eigene_mit_rolle` | `"an"` | absente | POSER |
 | — | INV | `konto.eine_fiche_ein_konto` | `"ein"` | absente | POSER |
-| — | INV | `ln:sakra_aendern` | `"an"` | absente | POSER |
 | — | INV | `ma:meine_dokumente` | `"an"` | absente | POSER |
 | — | INV | `ma:schichten_nur_versendet` | `"an"` | absente | POSER |
 | — | INV | `ma:wa_ohne_verbergen` | `"an"` | absente | POSER |
@@ -391,6 +391,7 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | jcvr | `perf:ma_heute_wartet` | `"an"` | absente | POSER |
 | — | u0ki | `verlauf.ein_lesen` | `"an"` | absente | POSER |
 | — | u0ki | `fuhrpark:schaden_jedes_fahrzeug` | `"an"` | absente | POSER |
+| — | 125n | `notify:id_stabil` | `"ein"` | absente | POSER |
 
 ### V5b — droits / connexion / écriture (M4 9g3q) : UNE clé à la fois, err24 +2 entre chaque, dans cet ordre
 
@@ -501,6 +502,7 @@ Retour : `update public.app_state_c15_schalter set scharf = false where tuer = '
 | `ma:homonym_kein_namensrueckfall` | HORS → 44 | M4 u0ki : la fiche ma-homonym-kein-namensrueckfall.md n'a PAS de § Zurück (seulement « Allumage ») ; à AN, les nouvelles entrées s'écrivent « <tag>_<maId> » : le retour n'est pas neutre |
 | `geld_sicht.doku`, `geld_sicht.vorschuss`, `geld_sicht.potenzial`, `archive_auf_abruf` | → 44 | M4 u0ki |
 | `ln_ma_digital` | HORS (rien à poser) | frein INVERSÉ : 20261111306100:24 `is distinct from 'aus'` = actif par absence ; « ein » n'ajoute rien (Fable 8tl3, relu CTRL) |
+| `ln:sakra_aendern` | HORS → 44 | M4 125n : ordre de la migration 433490:25-26 (ma:schutz_kontoart, puis le droit à l'écran, puis la clé) ; écran P94 absent |
 | `kaskade_journal` | HORS | domaine de STOCKAGE (kaskadeZeileAn → schreib_zeile.kaskade_journal) → bloc APRÈS-43 |
 | `notifv2` | HORS | domaine de STOCKAGE (notifZeileAn → schreib_zeile.notifv2) → bloc APRÈS-43 |
 | `plan_index` | HORS | domaine de STOCKAGE (zeileSchreibenAn → schreib_zeile.plan_index) → bloc APRÈS-43 |
@@ -512,10 +514,10 @@ Retour : `update public.app_state_c15_schalter set scharf = false where tuer = '
 | `dokumente:fristen_server` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
 | `dossiers` | HORS | valeur non prouvée (lecteur : ) |
 | `fuhrpark:schaden_nur_eigenes_fahrzeug` | HORS | serveur 20261113432330:182 'an' ; LIÉE à FZ-16 (type G, schaden_jedes_fahrzeug) → avec son geste, pas en vague |
-| `kv.spiegel_fehler_alarm` | HORS | valeur non prouvée (lecteur : ) |
+| `kv.spiegel_fehler_alarm` | HORS → 44 | valeur PROUVÉE "ein" (433230:105 `<> 'ein'`), mais aucune fiche docs/schalter (ETAT-CIBLE fiche: null), donc pas de § Retour ; elle envoie une cloche + push à dispo:chefin par pg_cron (M4 125n, tranché CTRL) |
 | `ln:unterschrift_server` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
 | `plan_week` | HORS | valeur non prouvée (lecteur : ) |
-| `planung:archivierte_woche_gesperrt` | HORS | valeur non prouvée (lecteur : ) |
+| `planung:archivierte_woche_gesperrt` | HORS → 44 | valeur PROUVÉE "an" (432890:35 `= 'an'`), mais la fiche citée par la migration n'existe pas (ETAT-CIBLE fiche: null) ; sans effet tant que planung:woche_archivieren = "aus" en prod (carte l.374) (M4 125n, tranché CTRL) |
 | `push:abo_erinnerung` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
 | `unterkunft:fristen_server` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
 | `unterweisung:fristen_server` | HORS (rien à poser) | frein actif par absence (Fable 8tl3) ; valeur d'allumage non prouvée |
