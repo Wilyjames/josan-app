@@ -1731,3 +1731,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 03:40Z — GEL 42 = db39e28edd (n91 P49, patch-id ee485c8e1727 = 4ef273fec5 ; 46/46 ; echtzeit). Gel d'avant liens ⑧.
 
 ## 03:48Z — lauf4 complet sur db39e28edd : 241/243 ; rouges : kontrollen ⑦ (ancien), liens ⑦ + ⑧ (registre LIENS à régénérer, couvert). leseplan / profil-tage / leser-anker verts.
+
+## 04:08Z — liens final (DIAG 2bddb84d37 + 3b6175d514 sur db39e28edd) : CONFORME. Outils relancés = identiques hors erzeugtAm ; lauf4 complet + 2 hors lauf4 : 243/245, rouges = kontrollen ⑦ et qcm-f8 (anciens) ; kontrollen identique ; echtzeit.
