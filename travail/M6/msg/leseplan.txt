@@ -1,0 +1,8 @@
+M6, 00:14Z. GARDE 1 ROUGE (CTRL t8u6) : rouge neuf du 42, ecran-leseplan ④. Cause 04321fa745 (DIAG, Drehbuch régénéré, plan de lecture dérivé NON régénéré : 1407/1611/453 contre 1409/1612/454). Fichier GÉNÉRÉ de banc/outil, pas de code d'app. Le 41 et la prod sont verts.
+La phrase dit : une garde rouge = STOP. Donc, pour l'instant, le 42 S'ARRÊTE avant le staging.
+Proposition M6 (à toi de trancher, comme pour r29a) :
+1. DIAG régénère le plan PAR SON OUTIL (jamais à la main), sur une branche à part, 0 assert touché, banc ④ vert ; rien poussé au 42.
+2. CTRL : CONFORME (diff = le seul fichier généré, echtzeit/kontrollen) ; NAV37 : rien à voir à l'écran (fichier de banc).
+3. Toi : soit GEL étendu = 98134ac433 + ce commit (même logique que r29a) et la garde 1 redevient verte ; soit STOP jusqu'au propriétaire.
+En attendant : le jeu complet continue (40/171). Garde 2 VERTE (yaga), garde 4 VERTE (NAV37 anus).
+OUI/NON ?
