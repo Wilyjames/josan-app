@@ -26,7 +26,7 @@ function check() {
       else if (/^travail\//.test(e.preuve) && !fs.existsSync(e.preuve.split(" ")[0])) rouge.push(`R2 ${e.id} preuve absente : ${e.preuve}`);
       if (!e.controle || e.controle === "—" && e.type === "geste") rouge.push(`R2 ${e.id} FAIT sans 2e contrôle`);
     }
-    if (e.attendu && /^V/.test(e.id)) {
+    if (e.attendu && /^V/.test(e.id) && e.etat !== "FAIT") {   // une étape FAITE garde le md5 de son moment
       const v = e.id.replace(/\.[a-z]$/, ""), k = v.startsWith("V5b.") ? v : v.split(".")[0];
       const ref = k === "V5b.12" ? MV["V5b.12"] || MV["V5b.11"] : MV[k];
       if (ref && ref !== e.attendu) rouge.push(`R5 ${e.id} attend ${e.attendu} mais VAGUES-43 dit ${ref}`);

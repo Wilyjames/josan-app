@@ -557,13 +557,13 @@
    "phase": "V2",
    "quoi": "Contrôle visuel NAV37 au staging (profil GF) avec la carte déclarée par son md5",
    "qui": "M6.nav37",
-   "controle": "CTRL",
+   "controle": "CTRL bh38 CONFORME (au repos)",
    "apres": [
     "V1.i"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T13:50:49Z",
+   "preuve": "travail/M6.nav37/t43-v2-gf-visuel/",
    "prevu": "2026-11-16T14:05Z",
    "attendu": "0c3bc821d52a",
    "type": "etape",
@@ -656,21 +656,39 @@
    "note": ""
   },
   {
+   "id": "V2.f2",
+   "phase": "V2",
+   "quoi": "Essai de GESTE (R9) : plan.sperre_serveur et plansperre.je_funktion changent une écriture → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine témoin (aucune prod)",
+   "qui": "DIAG (via M6)",
+   "controle": "CTRL",
+   "apres": [
+    "V2.d"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "2026-11-16T14:05Z",
+   "attendu": "",
+   "type": "etape",
+   "note": ""
+  },
+  {
    "id": "V2.g",
    "phase": "V2",
-   "quoi": "Pose PROD : md5 relu AVANT = e3d68702b159 (V1 sans mae:client), md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = e3d68702b159, md5 relu APRÈS = 9765349a5688 (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
+    "HF2.f",
     "V2.e",
     "V2.f",
-    "HF2.f"
+    "V2.f2"
    ],
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T14:55Z",
-   "attendu": "",
+   "attendu": "9765349a5688",
    "type": "geste",
    "note": "md5 cible à recalculer par CTRL (HF2.f)"
   },
@@ -865,7 +883,7 @@
   {
    "id": "V3.g",
    "phase": "V3",
-   "quoi": "Pose PROD : md5 relu AVANT = 0c3bc821d52a, md5 relu APRÈS = aaab743c486c (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 9765349a5688, md5 relu APRÈS = c04a50d27f08 (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
@@ -876,7 +894,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T16:25Z",
-   "attendu": "aaab743c486c",
+   "attendu": "c04a50d27f08",
    "type": "geste",
    "note": ""
   },
@@ -1019,7 +1037,7 @@
   {
    "id": "V4.g",
    "phase": "V4",
-   "quoi": "Pose PROD : md5 relu AVANT = aaab743c486c, md5 relu APRÈS = 6ec8b969c1db (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = c04a50d27f08, md5 relu APRÈS = 1c2af1307ccc (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
@@ -1030,7 +1048,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T17:55Z",
-   "attendu": "6ec8b969c1db",
+   "attendu": "1c2af1307ccc",
    "type": "geste",
    "note": ""
   },
@@ -1156,7 +1174,7 @@
   {
    "id": "V5.g",
    "phase": "V5",
-   "quoi": "Pose PROD : md5 relu AVANT = 6ec8b969c1db, md5 relu APRÈS = eed6182cfd61 (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = 1c2af1307ccc, md5 relu APRÈS = 2b8e74f7f7bd (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
@@ -1167,7 +1185,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:40Z",
-   "attendu": "eed6182cfd61",
+   "attendu": "2b8e74f7f7bd",
    "type": "geste",
    "note": ""
   },
@@ -1235,7 +1253,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "08c11f72e73f",
+   "attendu": "846ef066ee42",
    "type": "geste",
    "note": ""
   },
@@ -1252,7 +1270,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "075c0a0e1372",
+   "attendu": "1e1c32fbf2b0",
    "type": "geste",
    "note": ""
   },
@@ -1269,7 +1287,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "51faff9ff42b",
+   "attendu": "0d4502b4d378",
    "type": "geste",
    "note": ""
   },
@@ -1286,7 +1304,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "14012418e3dd",
+   "attendu": "854b54990bca",
    "type": "geste",
    "note": ""
   },
@@ -1303,7 +1321,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "d72dc80614a2",
+   "attendu": "18f7cbd74e11",
    "type": "geste",
    "note": ""
   },
@@ -1320,7 +1338,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "a3cb9c25b759",
+   "attendu": "8e378bb798e7",
    "type": "geste",
    "note": ""
   },
@@ -1337,7 +1355,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "3a8bb45a73ff",
+   "attendu": "4373bc84e2c3",
    "type": "geste",
    "note": ""
   },
@@ -1354,7 +1372,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "763244b1d239",
+   "attendu": "9716f6d4921a",
    "type": "geste",
    "note": ""
   },
@@ -1371,7 +1389,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "3f9aed1c1a0b",
+   "attendu": "ad51734be2dc",
    "type": "geste",
    "note": ""
   },
@@ -1388,7 +1406,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "30adf54e6722",
+   "attendu": "8d9eea9ecfb1",
    "type": "geste",
    "note": ""
   },
@@ -1405,7 +1423,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T18:45Z",
-   "attendu": "046df640b08f",
+   "attendu": "a6889cf710dd",
    "type": "geste",
    "note": ""
   },
@@ -1422,7 +1440,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:50Z",
-   "attendu": "046df640b08f",
+   "attendu": "a6889cf710dd",
    "type": "geste",
    "note": ""
   },
@@ -1565,7 +1583,7 @@
   {
    "id": "V6.g",
    "phase": "V6",
-   "quoi": "Pose PROD : md5 relu AVANT = 046df640b08f, md5 relu APRÈS = fc3611bb70a2 (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = a6889cf710dd, md5 relu APRÈS = 8a606c364d59 (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
@@ -1576,7 +1594,7 @@
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T20:55Z",
-   "attendu": "fc3611bb70a2",
+   "attendu": "8a606c364d59",
    "type": "geste",
    "note": ""
   },

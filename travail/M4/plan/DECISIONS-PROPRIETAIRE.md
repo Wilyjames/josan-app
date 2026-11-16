@@ -1137,3 +1137,8 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T13:47Z · Ordre B3 / V2 — DÉCIDÉ
 - Voie (i) de CTRL : B3.c avant V2.d. MAIS le staging a changé à 13:45:48Z (retour mae:client) : 570 clés, md5 6d6e49999f6b. Les cartes B3 (AUS 337c8678b379) ne sont plus le staging réel → M6.datencenter les refait sur 6d6e49999f6b (+1), NAV37 capture dessus.
 - V2.a (NAV37 851a008187) reçu, fait avec une base contenant mae:client. CTRL juge si l'absence de mae:client change le verdict (mae:client ne touche pas les écrans GF au repos, à vérifier).
+
+## 2026-11-16T13:51Z · V2.a FAIT ; nouvelle chaîne ; R9 V2 — DÉCIDÉ
+- V2.a CONFORME (CTRL bh38, rendu au repos ; mae:client n'agit que sur écriture/identité). Recos M6 w5d7 retenues : V2 allumée telle quelle ; fiches GF corrigées ; 3 défauts de mise en page → 44.
+- Chaîne md5 en vigueur (HF2.f, sans mae:client) : V1 posée e3d68702b159 · V2 9765349a5688 · V3 c04a50d27f08 · V4 1c2af1307ccc · V5 2b8e74f7f7bd · V5b.10 8d9eea9ecfb1 · V5b.11=12 a6889cf710dd · V6 8a606c364d59. ETAPES.json à jour ; le contrôleur ne compare plus les étapes FAITES (elles gardent le md5 de leur moment).
+- R9 V2 : étape V2.f2 ajoutée (essai de geste d'écriture Plansperre : banc sur le gel + sonde SQL staging, semaine témoin, aucune prod), par DIAG via M6, avant V2.g.
