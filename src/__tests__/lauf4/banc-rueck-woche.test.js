@@ -42,3 +42,30 @@ describe("banc · rueckRepository · la semaine vient du magasin", () => {
     });
   }
 });
+
+// ------------------------------------------------------------
+//  La saisie d'un retour (rueckRepository.erfassen) : le nom du Mitarbeiter
+//  peut être un GABARIT « {{ma:m09.name}} » (16.11.2026, remède 3 pas 2).
+//  B12 retire les noms de personne du dépôt ; le monde, lui, garde les noms
+//  (namen-rollen.mjs). La validation apparie le retour aux cellules du plan
+//  PAR LE NOM (gleicherName, repository.js validieren) : un retour qui porte
+//  « Mitarbeiter 9 » ne couvre aucune Schicht. Le gabarit se résout au monde,
+//  et aucun nom n'est écrit ici. Une entrée sans gabarit passe telle quelle.
+// ------------------------------------------------------------
+import { maVon } from "../vt2609/welt/welt.js";
+
+describe("banc · rueckRepository.erfassen · le nom du retour se résout au monde", () => {
+  const rueck = (name) => ({ id: "wr-2", tag: TAG, name, umfang: "woche", schichtKey: null, antwort: "bestaetigt", grund: "essai", quelle: "telefon", st: "offen" });
+  const optionen = { week: { tag: TAG, monday: "2026-11-30" }, istEinsatzleiter: true };
+  it("un gabarit {{ma:m09.name}} devient le nom que le monde porte", async () => {
+    const r = await AUFRUFER["rueckRepository.erfassen"]({ rueck: rueck("{{ma:m09.name}}"), optionen }, ctx);
+    expect(maVon("m09")).toBeTruthy();
+    expect(r.args[0].name).toBe(maVon("m09").name);
+    expect(r.args[0].name).not.toMatch(/\{\{/);
+  });
+  it("une entrée sans gabarit passe telle quelle", async () => {
+    const r = await AUFRUFER["rueckRepository.erfassen"]({ rueck: rueck("Mitarbeiter 7"), optionen }, ctx);
+    expect(r.args[0].name).toBe("Mitarbeiter 7");
+    expect(r.args[1]).toEqual({ week: optionen.week, istEinsatzleiter: true });
+  });
+});
