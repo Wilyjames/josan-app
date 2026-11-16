@@ -23,7 +23,9 @@
 //  WARUM KEIN ROLLENNAME. Die Rechte-Regel ③ des Inhabers (#20 6491613069,
 //  Wache src/__tests__/rechte/rollen-inventar-wache.test.js) verbietet, ein
 //  Recht im Code an einen Rollennamen zu binden. Die Wahl steht deshalb
-//  JEDEM Profil offen, das den Plan überhaupt sehen darf (DISPO_ALLOW) —
+//  JEDEM Profil offen, dem das LEBENDE Menü den Plan zeigt (`ansichtenVon`,
+//  role_permissions) — nicht der festen Tabelle DISPO_ALLOW: ein Schirm, den
+//  die Rechte entzogen haben, ist auch keine Wahl mehr —
 //  aus bei allen, bis einer sie für sich einschaltet. Die Einsatzleitung
 //  bekommt damit genau, was der Entscheid ihr gibt, und niemand bekommt
 //  etwas, das er nicht selbst gewählt hat.
@@ -39,9 +41,17 @@ import { qcmP1SchirmAn } from "./qcmP1Schirm.js";
 //  vivent donc ICI, et `roles.js` est rendu à l'OCTET : `startAnsicht(drole)`
 //  garde sa signature d'un seul argument et son corps d'avant-hier.
 //  Rien n'est perdu : ce que la l.663 de roles.js faisait sous sa clé,
-//  `startAnsichtMitWahl` le fait ici, sous la même clé, avec la même garde
-//  (`DISPO_ALLOW[drole]` doit contenir le Plan) — et le catalogue des droits
-//  n'est toujours lu que par `DISPO_ALLOW`, jamais réécrit.
+//  `startAnsichtMitWahl` le fait ici, sous la même clé — mais avec une garde
+//  PLUS JUSTE que celle de roles.js : le MENU VIVANT (`ansichtenVon`,
+//  role_permissions), et NON la table figée `DISPO_ALLOW`.
+//  C'est la correction de P47b (CTRL 4w92) : la règle K3-FIX-W1M-RECHTE dit
+//  « un écran retiré n'est plus jamais l'accueil ». Avec `DISPO_ALLOW`, un
+//  profil à qui les droits vivants ont RETIRÉ le Plan mais que la table garde
+//  serait quand même arrivé sur le Plan. Le catalogue des droits n'est ni lu
+//  ni réécrit ici : on lit le menu, pas le catalogue.
+//  ⚠ NE PAS « réaligner » ce code sur un commentaire plus ancien : c'est
+//  exactement la faille qui a été réparée. Le banc
+//  src/__tests__/t44-p47/p47b-enveloppe-menu-vivant.test.js la mesure.
 // ------------------------------------------------------------
 /** L'écran du Plan. Il vivait dans `roles.js` ; il vit ici depuis P47b. */
 export const PLAN_ANSICHT = "plan";
