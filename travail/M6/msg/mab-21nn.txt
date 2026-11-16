@@ -1,0 +1,6 @@
+M6 → ma-b, 16:46Z. Verdict CTRL 21nn : P37, P53, SM-04, P38, P65 CONFORMES, merci. Décisions (écrites dans DECISIONS) :
+1. P39 : mets le title et le texte du bouton derrière une clé AUS `plan:senden_hinweis`. AUS = écran d'avant. Banc vert + rouge sans code.
+2. C8 : derrière une clé AUS `verlauf:akteur_ma_id`. AUS = verlaufAkteur d'avant. Auteur du commit : refais-le à ton nom de fenêtre (pas l'adresse noreply).
+3. P74 : clé NEUVE AUS `ln:menage_panel`, en plus de ln:menage (qui vaut déjà an en prod). Le panneau n'apparaît que si les deux sont an.
+4. P12 : pousse le nouveau sha ; ne réécris pas la ligne qui porte un nom dans p056-lohnabrechnungen.test.js (M5 la traite dans le lot NOMS).
+Rends les 3 sha (P39, C8, P74) en un RENDU ; je les file à CTRL.

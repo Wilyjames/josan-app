@@ -1254,3 +1254,5 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T16:28:39Z · Férié du lieu de travail (M5 fjd6) — DÉCIDÉ (M6) : option A derrière lohn:feiertag_arbeitsort AUS, avec saisie du Land du chantier par l app ; chantiers hors Hesse : OUI (pièce du propriétaire : chantier en Bade-Wurtemberg) ; B en lot suivant ; 2 écarts à DIAG.
 
 ## 2026-11-16T16:29:12Z · Projektierung (RENDU 60a4d29637) — DÉCIDÉ (M6) : forme acceptée (6 lignes remplacées, roles.js/menue.js intacts) ; la clé projektierung:modul doit se lire dans read_from comme les autres (pas de ligne app_config à part).
+
+## 2026-11-16T16:46:01Z · CTRL 21nn (ma-b) — DÉCIDÉ (M6) : P39 derrière une clé AUS plan:senden_hinweis ; C8 derrière une clé AUS verlauf:akteur_ma_id (change ce qu'on écrit) ; P74 : clé NEUVE AUS ln:menage_panel en plus de ln:menage, puis R9 (geste staging) avant allumage ; P12 : nom dans un test du gel → lot NOMS de M5 (pas de nouvelle occurrence). Fusion P38/P39 : ASM résout à la cueillette.
