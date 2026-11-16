@@ -134,7 +134,7 @@ describe("③ Regel", () => {
     expect(verlaufVon(liste, "mindest.tagMinuten").map((v) => v.wert)).toEqual([460, 450, 420]);
   });
   it("angebunden ist nur, was der Rechnung wirklich ankommt (P1 P49 : A9) ; sonst Speichern unmöglich", () => {
-    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).map((e) => e.id).sort()).toEqual(["A11-pause-ab", "A14-mindest", "A15-ln-vma-satz", "A15-ln-vma-schwelle", "A5-basis-ab", "A6-ausfall-ab", "A9-fz-schicht", "F1-minijob", "H1-urlaub-teilzeit", "H1-urlaub-vollzeit"]);   // P1 P54 (c) : les deux lignes du droit à congés par défaut, lues par lib/vertrag.js#urlaubStandardTage
+    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).map((e) => e.id).sort()).toEqual(["A11-pause-ab", "A14-mindest", "A15-ln-vma-satz", "A15-ln-vma-schwelle", "A5-basis-ab", "A6-ausfall-ab", "A9-fz-schicht", "F1-minijob", "H0-urlaub-regel", "H1-urlaub-teilzeit", "H1-urlaub-vollzeit", "H2-urlaub-untergrenze", "H3-urlaub-rundung", "H4-urlaub-minijob"]);   // P1 P54 (d1) : les six lignes de la règle des congés, lues par lib/urlaubRegel.js#urlaubRegelTage
     expect(versionPruefen({ schluessel: "hinweis.mindestlohn", wert: 14, gueltigAb: "2027-01", grund: "x" }).fehler).toEqual([FEHLER.NICHT_EINSTELLBAR]);
   });
   const pr = (eingabe, ctx = {}) => versionPruefen({ schluessel: "mindest.tagMinuten", ...eingabe }, { eintrag: PROBE, ...ctx });

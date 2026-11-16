@@ -1,4 +1,4 @@
-import { schalterAn as uovSchalterAn } from "./schalterKarte.js"; import { lohnEinstellungWert } from "./lohnEinstellungenWirkung.js"; import { heuteIso } from "./dates.js";   /* P1 P54 (c) : les deux défauts de congés deviennent des réglages Lohn datés, derrière lohn:urlaub_standard_parameter (AUS) */ import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
+import { schalterAn as uovSchalterAn } from "./schalterKarte.js"; import { urlaubRegelTage, urlaubRegelAn, URLAUB_VOLLZEIT_STANDARD, URLAUB_TEILZEIT_STANDARD } from "./urlaubRegel.js";   /* P1 P54 (d1) : la règle du droit à congés, derrière lohn:urlaub_regel (AUS) — urlaubRegel.js n importe PAS vertrag.js : aucun cycle */ import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js"; import { lnAbgleichGilt } from "./lnAbgleich.js"; import { werkstudentOhneZulagen, VERTRAG_WERKSTUDENT_MIT_ZULAGEN } from "./lnOptimierung.js";   // 05.11.2026 · LN-KONFORMITÄT (Zuschläge / VMA je Vertrag) · 09.11.2026 · LN-OPTIMIERUNG ⑥   · Q4 (A 06:41Z) : uovSchalterAn = lohn:urlaub_ohne_vertrag_unbezahlt, lu dans app_config au moment du calcul
 // ============================================================
 //  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
 //
@@ -57,8 +57,8 @@ const eigenerAnspruch = (ma) => {
   const n = Number(kommaZahl(v));   // audit 11.11 (mod-lib K7, interrupteur vertrag_komma) : « 12,5 » est douze jours et demi, pas « illisible »
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
-export const urlaubsAnspruchStandard = (ma, datum = null) =>   /* P1 P54 (c) : `datum` FACULTATIF — sans lui, la version du jour */
-  eigenerAnspruch(ma) ?? (istVollzeit(ma) ? urlaubStandardTage(true, datum) : istTeilzeit(ma) ? urlaubStandardTage(false, datum) : null);
+export const urlaubsAnspruchStandard = (ma, datum = null) =>   /* P1 P54 (d1) : `datum` FACULTATIF — sans lui, l année courante. Le `??` est la garde ① : la saisie passe avant la règle */
+  eigenerAnspruch(ma) ?? urlaubStandardTage(vertragsArtFuerUrlaub(ma), datum);
 /** Le défaut du CONTRAT seul (sans la saisie de la personne) — le gris du champ. */
 export const vertragsAnspruch = (ma) => urlaubsAnspruchStandard({ ...(ma || {}), urlaubTage: null });
 
@@ -327,70 +327,49 @@ export function krankInWartezeit(ma, iso) {
 }
 
 // ============================================================
-//  17.11.2026 · P1 P54 (c) — LE DROIT À CONGÉS PAR DÉFAUT DEVIENT UN
-//  PARAMÈTRE, derrière `lohn:urlaub_standard_parameter` (livrée ÉTEINTE).
+//  17.11.2026 · P1 P54 (d1) — LE DROIT À CONGÉS PAR DÉFAUT SUIT UNE RÈGLE
+//  RÉGLABLE, derrière `lohn:urlaub_regel` (livrée ÉTEINTE).
 //
-//  LA DÉCISION. Le propriétaire, 16.11.2026 23:20Z : « je pense 12 jours, mais
-//  ça doit être réglable dans les paramètres ». M6 (VERDICT kpoy) : le plancher
-//  à 20 jours de P54(b) est ABANDONNÉ ; les deux défauts deviennent des
-//  réglages, là où sont déjà les réglages Lohn (Verwaltung).
+//  Toute la règle vit dans `lib/urlaubRegel.js`, avec son en-tête, ses options
+//  et sa part (d2) laissée dehors. Ici il ne reste que le BRANCHEMENT, et les
+//  deux garanties qui ne doivent jamais dépendre d'un réglage :
 //
-//  OÙ VIT LA VALEUR. Dans les Lohn-Einstellungen existantes
-//  (`state:lohneinstellungen`, versions datées, append-only) sous les clés
-//  `urlaub.tageVollzeit` et `urlaub.tageTeilzeit` — AUCUN magasin neuf, AUCUN
-//  droit neuf : le champ suit `lohn.einstellungen_pflegen`, le droit d'écriture
-//  des réglages Lohn, et `roles.js` n'est pas touché.
+//   ① LA SAISIE DE LA PERSONNE PASSE AVANT. `ma.urlaubTage` est une décision
+//     humaine ; aucune règle ne l'écrase. C'est le `??` de la l.60.
+//   ② ÉTEINT, C'EST LA LIGNE D'HIER. `urlaubRegelTage` rend `null`, et les
+//     deux constantes du code reprennent la main : Vollzeit 24, Teilzeit 12,
+//     tout le reste `null`. À l'octet.
 //
-//  DEUX INTERRUPTEURS, ET C'EST VOULU. La valeur n'est servie que si les DEUX
-//  sont allumés : `lohn:einstellungen` (« ein »), qui gouverne tout le magasin
-//  des réglages, et `lohn:urlaub_standard_parameter`, qui gouverne CE
-//  réglage-ci. L'un ou l'autre éteint : 24 et 12, à l'octet.
+//  ALLUMÉ, `null` garde son sens : la règle n'a rien à dire (un Minijob sans
+//  la case « Minijob einbeziehen », par exemple). Le droit reste alors « nicht
+//  erfasst » sous `verwaltung:urlaub_saisie_fest`, au lieu d'être deviné.
 //
-//  LA DATE (règle M5 a). `lohnEinstellungWert` sert la version dont le mois
-//  « gültig ab » est ≤ au mois demandé. Le droit à congés se lit au
-//  **1er janvier de l'année du compte Urlaub**, pas au jour où l'on regarde :
-//  un paramètre changé en mars ne réécrit pas le droit de l'année en cours, et
-//  une version « gültig ab 2027-01 » ne touche pas 2026.
-//  `urlaubsAnspruchStandard` accepte une date FACULTATIVE ; sans elle, c'est le
-//  1er janvier de l'année courante. Aucun des douze lecteurs n'en passe.
+//  LES DOUZE LECTEURS SUIVENT D'UN COUP, parce qu'ils passent tous par ici :
+//  verwaltung/urlaubSaisieFest.js · verwaltung/urlaubAnspruch.js ·
+//  verwaltung/components/VerwaltungBereich.jsx (5 appels) · verwaltung/logic.js ·
+//  abwesenheit/resturlaub.js · abwesenheit/urlaubGenehmigung.js ·
+//  abwesenheit/useUrlaubVorschau.js · lohn/components/AbwesenheitHinweise.jsx ·
+//  lohn/components/BueroPersonal.jsx · maDesign2/stunden/Stunden.jsx ·
+//  stammdaten/StammdatenSchirm.jsx · legacy/App.jsx:21329.
 //
-//  CE QUI NE CHANGE PAS. La saisie de la personne (`ma.urlaubTage`) passe
-//  TOUJOURS avant — c'est la décision humaine, et elle ne se laisse pas
-//  écraser par un défaut. Un contrat sans Urlaub (Minijob…) rend `null`, et
-//  `null` reste `null` : un paramètre ne crée pas un droit qui n'existe pas.
-//
-//  ⚠ ÉCART NOMMÉ (ECARTS-44) : sous les défauts, AUCUN. Mais changer un
-//  paramètre change le droit à congés, et avec lui le Resturlaub,
+//  ⚠ ÉCART NOMMÉ (ECARTS-PAIE-44) : sous les défauts, AUCUN. Mais changer la
+//  règle change le droit à congés, et avec lui le Resturlaub,
 //  l'Urlaubsabgeltung à la sortie et l'Urlaubsentgelt des jours pris. C'est de
-//  l'argent : l'écran de réglages va au propriétaire en capture avant la prod.
-//  Fiche : docs/schalter/lohn-urlaub-standard-parameter.md
+//  l'argent : l'écran va au propriétaire en capture avant la prod.
+//  Fiche : docs/schalter/lohn-urlaub-regel.md
 // ============================================================
-/** Les deux défauts d'aujourd'hui, lus par le catalogue des réglages. */
-export const URLAUB_VOLLZEIT_STANDARD = 24;
-export const URLAUB_TEILZEIT_STANDARD = 12;
-export const URLAUB_VOLLZEIT_SCHLUESSEL = "urlaub.tageVollzeit";
-export const URLAUB_TEILZEIT_SCHLUESSEL = "urlaub.tageTeilzeit";
-export const URLAUB_STANDARD_SCHALTER = "lohn:urlaub_standard_parameter";
-let URLAUB_STANDARD_PARAMETER = null;   // forçage de banc seulement ; `null` = on lit la carte
-export function urlaubStandardParameterSetzen(an) { URLAUB_STANDARD_PARAMETER = an == null ? null : !!an; }
-export function urlaubStandardParameterAn() {
-  if (URLAUB_STANDARD_PARAMETER !== null) return URLAUB_STANDARD_PARAMETER;
-  return vertragSchalterAn(URLAUB_STANDARD_SCHALTER);   // carte illisible ou absente = AUS
-}
-/** Le 1er janvier de l'année d'une date — le jour où se lit un droit à congés. */
-export const urlaubJahresAnfang = (datum = null) => {
-  const s = String(datum || heuteIso());
-  const m = /^(\d{4})/.exec(s);
-  return `${m ? m[1] : String(new Date().getFullYear())}-01-01`;
-};
-/** Le droit annuel par DÉFAUT d'un contrat, pour l'ANNÉE de `datum` (sinon
- *  l'année courante). AUS, sans version, ou valeur illisible : la constante du
- *  code, à l'octet. Demi-journées admises ; une valeur négative est refusée. */
-export function urlaubStandardTage(vollzeit, datum = null) {
-  const standard = vollzeit ? URLAUB_VOLLZEIT_STANDARD : URLAUB_TEILZEIT_STANDARD;
-  if (!urlaubStandardParameterAn()) return standard;
-  const roh = lohnEinstellungWert(vollzeit ? URLAUB_VOLLZEIT_SCHLUESSEL : URLAUB_TEILZEIT_SCHLUESSEL,
-    urlaubJahresAnfang(datum), standard);
-  const n = Number(roh);
-  return Number.isFinite(n) && n >= 0 ? n : standard;
+
+/** La sorte de contrat, telle que la règle la nomme. `null` = aucun contrat
+ *  servi par la règle (et le droit reste `null`, comme aujourd'hui). */
+export const istMinijob = (ma) => String((ma && ma.vertrag) || "").startsWith("geringfuegig");
+export const vertragsArtFuerUrlaub = (ma) =>
+  istVollzeit(ma) ? "vollzeit" : istTeilzeit(ma) ? "teilzeit" : istMinijob(ma) ? "minijob" : null;
+
+/** Le droit annuel par DÉFAUT d'une sorte de contrat, pour l'ANNÉE de `datum`
+ *  (sinon l'année courante). ÉTEINT : les constantes du code, à l'octet. */
+export function urlaubStandardTage(art, datum = null) {
+  const ausRegel = urlaubRegelTage(art, datum);
+  if (ausRegel != null) return ausRegel;
+  if (urlaubRegelAn()) return null;   // la règle a parlé : elle n'a rien pour ce contrat
+  return art === "vollzeit" ? URLAUB_VOLLZEIT_STANDARD : art === "teilzeit" ? URLAUB_TEILZEIT_STANDARD : null;
 }
