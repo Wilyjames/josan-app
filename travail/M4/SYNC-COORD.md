@@ -700,3 +700,6 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 - 41 : VERDICT PROD CONFORME (CTRL 22:54Z) ; DEMANDE de FEU M6 (22:57Z) ; FEU M4 écrit sous réserve de la PHRASE du propriétaire, demandée à 22:59Z. En attente.
 - 42 @87eff8bbab complet (re-visuel NAV37 CONFORME) ; jeu complet autorisé.
 - Prod : err24 0 ; téléphone 12 paires.
+
+## Synchro M4 00:14Z
+- 41 en prod, err24 +15 = 0, verrou rendu. 42 : gel 98134ac433, ARRÊTÉ avant staging (garde 1 : ecran-leseplan, régénération par l'outil en cours) ; gardes 2 et 4 vertes ; jeu ~40/171.
