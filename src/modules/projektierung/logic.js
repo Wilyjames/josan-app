@@ -12,6 +12,7 @@
 // ============================================================
 import { STANDARD, blaetter, spalte31, warngeberAnzahl } from "./regeln.js";
 import { pruefen } from "./pruefungen.js";
+import { gleisStatus } from "./schema.js";
 
 const SIGNAL_ZEILE = { "2.0": "Ro 5", 2023: "Wa 2" };
 
@@ -101,8 +102,10 @@ export function planen(modell, optionen = {}) {
       else if (wg.jeRichtung > STANDARD.warngeberJeRichtung) hinweise.push({ code: "warngeber_berechnet", laengeM: ort.laengeM, abstandM: abstand, gesamt: wg.gesamt });
       const agl = modell.gleise.find((g) => g.art === "agl");
       const bornes = vonNach(erstes.gleis) || vonNach(erstes.strecke);
+      const gleisbild = modell.gleise.map((g, i) => ({ gleis: schluessel(g), name: g.name || schluessel(g), art: g.art, status: gleisStatus(tabelle31[i]) }));
       liste = r.blaetter.map((b) => ({
         ...b,
+        gleisbild,
         sicherungsplanNr: modell.kopf.nummer,
         gueltigVom: modell.kopf.inKraft, gueltigBis: modell.kopf.ausserKraft,
         auftragsort: erstes.ort === "freie_strecke" ? "Freie Strecke" : erstes.betriebsstelle || null,

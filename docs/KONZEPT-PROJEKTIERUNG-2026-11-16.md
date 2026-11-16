@@ -199,14 +199,14 @@ Le SiPla lui-même contient des incohérences que le module relève sans les cor
 
 Le PDF du SiPla-Workflow est un vrai PDF texte, ce qui évite l'OCR. Les pièges rencontrés, un par un :
 
-1. **Les cases cochées sont des images**, pas du texte. Une case vide et une case cochée sont deux petites images répétées ; le lecteur relève chacune avec sa position et la rattache au texte qui suit sur la ligne. Essayé par programme sur tous les SiPla : les mesures retrouvées concordent avec les tableaux 3.1 signés.
-2. **Les tableaux 2.8, 2.9 et 3.1 sont sur des pages tournées de 90°.** Le lecteur redresse la page avant de reconstruire les colonnes.
+1. **Les cases cochées sont des images**, pas du texte. Une case vide et une case cochée sont deux petites images répétées, dont le nom change à chaque page ; le lecteur juge donc chacune à sa part d'encre (un cadre noir : environ 19 % de la surface ; un cadre et une croix bleue : environ 52 %), la relève avec sa position et la rattache au texte qui suit sur la ligne. Une case entre les deux seuils est dite douteuse, jamais vide. Essayé sur les 41 SiPla du corpus : le lecteur, le modèle et les règles redonnent les 23 tableaux 3.1 signés, sans un écart.
+2. **Les tableaux 2.8, 2.9 et 3.1 sont sur des pages tournées de 90°.** Mesuré en codant le lecteur : la rotation ne touche que l'affichage ; dans l'espace de la page le texte reste horizontal, et le lecteur lit cet espace-là sans rien redresser.
 3. **L'ordre des colonnes change d'un tableau à l'autre dans le même plan** : 2.8 et 2.9 donnent « Arbeitsgleis 1, Nachbargleis 1, Arbeitsgleis 2 », le tableau 3.1 « Arbeitsgleis 1, Arbeitsgleis 2, Nachbargleis 1 ». Le lecteur lit l'en-tête de chaque colonne, jamais sa position.
 4. **Le nombre de voies varie** (1 à 4 colonnes) ; les sections se numérotent alors 2.1.1, 2.1.2, 2.2.1… À quatre colonnes, 2.8 et 2.9 partagent une page et 2.9 continue sur la suivante.
 5. **Un bloc peut être coupé par un saut de page** (un 2.1.2 qui commence en bas d'une page), et le cadre de signature de l'Abschnitt 2 peut se retrouver seul sur une page.
 6. **Des champs attendus en nombre contiennent du texte** : effectif « 2-4 » ou « 2 Ma / 1 Trupp », Räumzeit « gesperrt » ou « Arbeiten neben dem Gleis », km « 139,136 (5321) », emplacement « Weiche 702 » sans km, voie voisine décrite par un quai. Le lecteur garde le texte et demande la valeur manquante.
 7. **Le nombre de pages de fin dépend de l'état du plan** : avant l'accord de la BzS, le PDF s'arrête à l'Abschnitt 4 et n'a ni Abschnitt 5 à 7 ni toutes les Anlagen.
-8. **Les annexes sont de toutes natures** : plans tournés, scans de travers, formulaires d'autres Vordrucke, lettres scannées, pages blanches.
+8. **Les annexes sont de toutes natures** : plans tournés, scans de travers, formulaires d'autres Vordrucke, lettres scannées, pages blanches. Une page peut être blanche à l'œil et pleine dans le fichier : celle d'un plan lu contient plusieurs milliers de tracés et des km masqués, qui ne sont pas ceux du chantier. Le lecteur ne conclut donc rien du nombre de tracés : il compte les images et laisse le planificateur juger du fond.
 
 L'app embarque déjà `pdfjs-dist` (lecture), `pdf-lib` et `jspdf` (écriture) : aucune dépendance nouvelle, et tout se fait dans le navigateur, sans envoyer le PDF à un service extérieur.
 
@@ -225,7 +225,7 @@ C'est la seule partie qui ne se déduit pas du texte. Ce que les 19 dessins mont
 
 Trois difficultés réelles, toutes rencontrées :
 
-1. **Le plan manque.** Dans quatre SiPla la page « Anlage zu Abschnitt 1 » est blanche alors que l'Abschnitt 1 dit « siehe Skizze » ; le fond de la feuille vient alors d'un fichier que le SiPla ne contient pas.
+1. **Le plan manque.** Dans quatre SiPla la page « Anlage zu Abschnitt 1 » est blanche à l'écran et à l'impression alors que l'Abschnitt 1 dit « siehe Skizze » ; le fond de la feuille vient alors d'un fichier que le SiPla ne montre pas.
 2. **Le plan est trop grand.** Une annexe est une bande de trente kilomètres réduite sur une page ; il faut la recadrer autour de la zone.
 3. **Le plan n'est pas orienté comme les km** (section 4.3).
 
@@ -287,11 +287,12 @@ Le module suit la forme des modules existants (`src/modules/<nom>/` avec `logic.
 
 ```
 src/modules/projektierung/
-  siplaLesen.js        PDF → lignes, cases, pages tournées (pdfjs-dist)
-  siplaModell.js       lignes → objet SiPla (édition, Abschnitt 1, voies, mesures, 2.8/2.9)
-  regeln.js            mesure → décision ; vitesse → Annäherungsstrecke ; côtés ; constantes
-  texte.js             reprises 2.10/2.11, remarques selon le type d'Arbeitsstelle
-  pruefungen.js        les contrôles de la section 9
+  siplaLesen.js        PDF → lignes, cases, pages tournées (pdfjs-dist)                       [écrit]
+  siplaModell.js       lignes → objet SiPla (édition, Abschnitt 1, voies, mesures, 2.8/2.9)   [écrit]
+  regeln.js            mesure → décision ; vitesse → Annäherungsstrecke ; côtés ; Warngeber   [écrit]
+  logic.js             SiPla lu → tableau 3.1, textes de l'Abschnitt 3, feuilles              [écrit]
+  pruefungen.js        les contrôles de la section 9                                          [écrit]
+  wochenplan.js        le lien avec les Schichten du Wochenplan (section 10 bis)              [écrit]
   schema.js            le schéma synthétique des voies
   blatt.js             objet Projektierung → PDF (pdf-lib), gabarit de la maison
   repository.js        lecture/écriture, derrière le drapeau
@@ -299,7 +300,7 @@ src/modules/projektierung/
   __tests__/
 ```
 
-- `regeln.js`, `texte.js` et `pruefungen.js` sont du calcul pur, sans réseau ni écran : c'est là que vivent les bancs.
+- `regeln.js`, `siplaModell.js`, `logic.js`, `pruefungen.js` et `wochenplan.js` sont du calcul pur, sans réseau ni écran : c'est là que vivent les bancs. Seul `siplaLesen.js` touche au PDF, et pdf.js lui est passé en paramètre.
 - **Interrupteur** : domaine `projektierung` dans `read_from` (`src/data/backendFlag.js`), éteint par défaut. Éteint, le module n'apparaît dans aucun menu.
 - **Données** : une table `projektierung_dossiers` (numéro de SiPla, état, objet lu, objet calculé, fond et positions des pictogrammes, Planer, Prüfer, versions) et un dossier de stockage privé pour les PDF. Écriture réservée aux rôles de planification, lecture aux Sicherungsaufsichten affectées. Les migrations sont livrées en fichiers ; rien n'est appliqué par ce lot.
 - **Constantes de la maison** (25 s, 30 m, 1 Warngeber, 120 dB(A), paliers de 20 km/h) : dans une table de réglages versionnée, pas dans le code.
@@ -317,31 +318,34 @@ src/modules/projektierung/
 
 Chaque réponse fixe une règle du module. En attendant, la valeur par défaut indiquée est celle des 19 feuilles, sauf là où elle est signalée comme une erreur.
 
-1. **Sicherheitszuschlag et Räumzeit** : toujours 25 s et 0, même quand l'Abschnitt 1 annonce une Räumzeit de 5 s ? (défaut : 25 et 0, avec une alerte)
+1. **Sicherheitszuschlag et Räumzeit** — *répondu le 16.11.2026 pour le Zuschlag : « Le zuschlag tu peux laisser à 25 ».* Reste ouvert : la Räumzeit de 5 s annoncée dans quatre plans entre-t-elle dans la Frist ? (défaut : 0, avec une alerte)
 2. **Paliers de vitesse** : le passage au palier de 20 km/h supérieur est-il la règle voulue, et que vaut-elle au-delà de 160 km/h ? (défaut : oui ; refus au-delà de 160)
 3. **Deux voies voisines bout à bout à des vitesses différentes** (NW1-26-04085) : une feuille à deux côtés différents (560 | 700), ou la plus grande valeur partout ? (défaut : par côté ; jamais la plus petite)
 4. **Deux voies voisines parallèles** (NW5-26-01876) : une feuille par voie, chacune nommant la voie protégée ? (défaut : oui)
 5. **Chantier ponctuel** : une feuille pour toute la plage de km, comme aujourd'hui, ou une par point ? Et quel texte de remarque ? (défaut : une feuille, remarque « punktuelle Arbeitsstelle », longueur du point)
-6. **Chaîne fixe** : quand prend-on le gabarit « 7 Warngeber à 27 m » au lieu de « 1 Warngeber à 30 m », et comment se calcule le nombre ? (défaut : gabarit standard ; chaîne saisie à la main)
+6. **Nombre de Warngeber** — *répondu le 16.11.2026 : « tt les 30 m tu pose 1 ou tt les 27 m ».* Le module calcule donc le nombre : un Warngeber tous les 30 m (27 m sur une machine), jamais moins d'un par direction. Appliqué à la longueur de la zone à avertir, le calcul redonne deux des trois cas signés (60 m → 1 + 1 ; 400 m à 27 m → 7 + 7) ; il donne 3 + 3 pour les 200 m du chantier mobile de Kitzingen, là où les huit feuilles signées portent 1 + 1. **Reste à confirmer : la longueur qui compte est-elle celle de la zone à avertir (défaut actuel), ou l'Annäherungsstrecke elle-même ?** Tant que ce n'est pas tranché, tout nombre supérieur à 1 + 1 est annoncé au planificateur avec son calcul.
 7. **Système imposé par la BzS en 2.14** : où doit-il figurer sur la feuille ? (défaut : dans Besonderheiten)
 8. **Dessin** : de quel côté des voies se posent les pictogrammes, et quel plan sert de fond quand le SiPla n'en contient pas ? (défaut : côté de la voie protégée ; schéma synthétique)
 9. **Barres saumon du plan DB** de Kitzingen : que marquent-elles ?
 10. **Signatures** : la feuille doit-elle porter l'image des signatures du Planer et du Planprüfer, ou seulement les noms et la date ? (défaut : noms et date)
 11. **Qui s'en sert** : quels comptes sont Planer, lesquels Planprüfer ? (défaut : les rôles de planification existants)
-12. **Lien avec le reste de l'app** : le dossier se rattache-t-il à un projet du module Projekte et à l'Einsatzsteuerung, ou reste-t-il autonome au début ? (défaut : autonome, rattachement par le numéro de SiPla)
+12. **Lien avec le reste de l'app** — *répondu le 16.11.2026 : « tout le module doit bien sûr être connecté au Wochenplan », puis « il doit être relié non seulement au Wochenplan mais à toute l'application ».* Voir la section 10 bis.
 13. **Mesures 3 et 4** : y a-t-il des exemples à fournir pour une deuxième version ?
 14. **« Erhöhung der Sicherheitsfrist » cochée par la BzS** (FF5-26-01069) : la Frist reste-t-elle à 25 s ? (défaut : 25 s, avec une alerte)
 15. **Annäherungsstrecke qui dépasse le tronçon de 2.2** (NW1-26-03688, côté gare) : garde-t-on la vitesse de 2.9, ou faut-il la vitesse du tronçon voisin ? (défaut : vitesse de 2.9, avec une alerte)
 
 La question de la version 1 sur « Ro 5 » ou « Wa 2 » est résolue par la lecture : c'est l'édition du formulaire qui fixe le libellé.
 
+Répondu aussi le 16.11.2026 : « La vitesse dépend toujours, donc ça varie ». Le module ne porte aucune vitesse par défaut : elle se lit dans le tableau 2.9 de chaque plan, et son absence arrête la feuille.
+
 ## 13 Ordre de construction
 
-1. `regeln.js`, `texte.js` et `pruefungen.js` avec leurs bancs (le calcul, prouvé sur les 20 valeurs et les cas de côté).
-2. `siplaLesen.js` et `siplaModell.js` avec des SiPla synthétiques des deux éditions.
-3. `blatt.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique.
-4. Les écrans, derrière le drapeau éteint.
-5. La migration et le stockage, en fichiers.
-6. Le dessin sur plan : fond, pictogrammes, déplacement, puis calage.
+1. `regeln.js`, `logic.js` et `pruefungen.js` avec leurs bancs (le calcul, prouvé sur les 20 valeurs et les cas de côté). **Fait.**
+2. `siplaLesen.js` et `siplaModell.js` avec des SiPla synthétiques des deux éditions. **Fait** : sur le corpus réel, hors dépôt, la chaîne redonne les 23 tableaux 3.1 signés.
+3. `wochenplan.js` : le lien avec les Schichten. **Fait** pour le calcul ; l'écran vient avec l'étape 5.
+4. `blatt.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique.
+5. Les écrans, derrière le drapeau éteint, et les branchements de la section 10 bis.
+6. La migration et le stockage, en fichiers.
+7. Le dessin sur plan : fond, pictogrammes, déplacement, puis calage.
 
-Les étapes 1 à 3 donnent déjà, hors écran, un SiPla en entrée et une feuille juste en sortie.
+Les étapes 1 à 4 donnent déjà, hors écran, un SiPla en entrée et une feuille juste en sortie.

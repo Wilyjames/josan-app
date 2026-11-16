@@ -1,0 +1,65 @@
+// ============================================================
+//  PROJEKTIERUNG · LA FEUILLE EN PDF
+//
+//  Trace le plan de `blattPlan.js`, sans rien décider : ce qui a été mesuré
+//  est ce qui est écrit. Une page A4 paysage par feuille.
+//
+//  pdf-lib est REÇU en paramètre, comme pdf.js dans siplaLesen.js : l'écran
+//  le charge à la demande, il n'alourdit pas le reste de l'app.
+// ============================================================
+import { SEITE, blattPlan } from "./blattPlan.js";
+
+const FARBEN = {
+  schwarz: [0, 0, 0], rot: [0.8, 0, 0], blau: [0.05, 0.3, 0.7], grau: [0.86, 0.86, 0.86],
+  dunkelgrau: [0.4, 0.4, 0.4], gelb: [1, 0.85, 0.2], weiss: [1, 1, 1],
+};
+
+/** La police standard ne connaît que WinAnsi : tout autre signe devient « ? »
+ *  plutôt que de faire échouer la feuille entière. */
+export function druckbar(text) {
+  return String(text ?? "").replace(/→/g, "->").replace(/[^\x20-\x7E\xA0-\xFF–—„“”‘’€…]/g, "?");
+}
+
+/**
+ * @param {object} pdfLib   le module pdf-lib déjà chargé
+ * @param {Array} blaetter  les feuilles de planen()
+ * @param {object} optionen { status, planer, pruefer }
+ * @returns {Promise<{bytes: Uint8Array, ueberlaeufe: Array<{blatt:number, feld:string, text:string}>}>}
+ */
+export async function blattPdf(pdfLib, blaetter, optionen = {}) {
+  const { PDFDocument, StandardFonts, rgb } = pdfLib;
+  const doc = await PDFDocument.create();
+  const normal = await doc.embedFont(StandardFonts.Helvetica);
+  const fett = await doc.embedFont(StandardFonts.HelveticaBold);
+  const messen = (t, size, f) => (f ? fett : normal).widthOfTextAtSize(druckbar(t), size);
+  const farbe = (name) => rgb(...(FARBEN[name] || FARBEN.schwarz));
+  const ueberlaeufe = [];
+  doc.setTitle(`Projektierung ${blaetter[0] ? blaetter[0].sicherungsplanNr || "" : ""}`.trim());
+
+  blaetter.forEach((blatt, i) => {
+    const plan = blattPlan(blatt, messen, { ...optionen, nr: i + 1, von: blaetter.length });
+    for (const u of plan.ueberlaeufe) ueberlaeufe.push({ blatt: i + 1, ...u });
+    const page = doc.addPage([SEITE.breite, SEITE.hoehe]);
+    const y = (oben) => SEITE.hoehe - oben;
+    for (const e of plan.elemente) {
+      if (e.t === "rect") {
+        page.drawRectangle({
+          x: e.x, y: y(e.y + e.h), width: e.w, height: e.h,
+          color: e.fill ? farbe(e.fill) : undefined, borderColor: farbe("schwarz"), borderWidth: e.strich ?? 0.8,
+        });
+      } else if (e.t === "linie") {
+        page.drawLine({
+          start: { x: e.x1, y: y(e.y1) }, end: { x: e.x2, y: y(e.y2) }, thickness: e.breite ?? 0.8,
+          color: farbe(e.farbe), dashArray: e.gestrichelt ? [4, 3] : undefined,
+        });
+      } else if (e.t === "text") {
+        const s = druckbar(e.text);
+        const schrift = e.fett ? fett : normal;
+        const w = schrift.widthOfTextAtSize(s, e.size);
+        const x = e.anker === "m" ? e.x - w / 2 : e.anker === "r" ? e.x - w : e.x;
+        page.drawText(s, { x, y: y(e.y), size: e.size, font: schrift, color: farbe(e.farbe) });
+      }
+    }
+  });
+  return { bytes: await doc.save(), ueberlaeufe };
+}

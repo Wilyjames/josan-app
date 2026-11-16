@@ -1,0 +1,234 @@
+// ============================================================
+//  PROJEKTIERUNG · LA FEUILLE, MESURÉE AVANT D'ÊTRE ÉCRITE (calcul pur)
+//
+//  Source : docs/KONZEPT-PROJEKTIERUNG-2026-11-16.md, section 2 (la feuille
+//  A4 paysage de la maison) et section 7 (le schéma).
+//
+//  Même règle que le moteur des documents sortants (lib/dokument/pdf.js) :
+//  on MESURE avant d'écrire. Ce fichier rend un plan — chaque trait, chaque
+//  cadre, chaque texte avec sa place et sa taille — et la liste des textes
+//  qui débordent de leur case. Il ne trace rien et n'importe pas pdf-lib :
+//  un banc le joue, l'écran peut l'afficher, et `blatt.js` le trace tel quel.
+//
+//  Ce que la feuille de l'app change par rapport à la feuille faite à la main,
+//  chaque fois pour une erreur relevée dans les plans lus (concept, section 5) :
+//    · la longueur est en mètres sous l'unité « m » (la feuille à la main
+//      écrivait des km, avec un signe moins) ;
+//    · l'Annäherungsstrecke est écrite PAR CÔTÉ ;
+//    · la voie avertie est nommée (deux feuilles d'un même plan ne se
+//      distinguaient pas) ;
+//    · tant que le dossier n'est pas contrôlé, la feuille porte « ENTWURF ».
+//  Les signatures ne sont jamais fabriquées : la colonne reste vide.
+// ============================================================
+import { kmText, schema } from "./schema.js";
+
+export const SEITE = Object.freeze({ breite: 842, hoehe: 595 });
+
+const KLEINSTE_SCHRIFT = 5;
+const AN = "X";
+
+const zahlText = (n) => (n == null ? "" : String(n).replace(".", ","));
+const meterText = (b) => (b.links.annaeherungsstreckeM === b.rechts.annaeherungsstreckeM
+  ? String(b.links.annaeherungsstreckeM) : `${b.links.annaeherungsstreckeM} / ${b.rechts.annaeherungsstreckeM}`);
+
+/** Découpe un texte en lignes qui tiennent dans `max`. Les sauts de ligne voulus restent. */
+export function umbrechen(text, max, size, fett, messen) {
+  const aus = [];
+  for (const absatz of String(text || "").split("\n")) {
+    let zeile = "";
+    for (const wort of absatz.split(/\s+/).filter(Boolean)) {
+      const probe = zeile ? `${zeile} ${wort}` : wort;
+      if (zeile && messen(probe, size, fett) > max) { aus.push(zeile); zeile = wort; } else zeile = probe;
+    }
+    aus.push(zeile);
+  }
+  return aus;
+}
+
+/**
+ * @param {object} blatt     une feuille de planen()
+ * @param {(text:string,size:number,fett:boolean)=>number} messen  largeur d'un texte, en points
+ * @param {object} optionen  { nr, von, status, planer:{firma,name,datum}, pruefer:{…} }
+ * @returns {{elemente:Array, ueberlaeufe:Array<{feld:string,text:string}>}}
+ */
+export function blattPlan(blatt, messen, optionen = {}) {
+  const el = [];
+  const ueberlaeufe = [];
+  const rect = (x, y, w, h, mehr = {}) => el.push({ t: "rect", x, y, w, h, ...mehr });
+  const linie = (x1, y1, x2, y2, mehr = {}) => el.push({ t: "linie", x1, y1, x2, y2, ...mehr });
+  const text = (wert, x, y, { size = 8, fett = false, anker = "l", farbe = "schwarz", max = null, feld = null } = {}) => {
+    const s = String(wert ?? "");
+    if (!s) return;
+    let g = size;
+    if (max != null) {
+      while (g > KLEINSTE_SCHRIFT && messen(s, g, fett) > max) g -= 0.5;
+      if (messen(s, g, fett) > max) {
+        // Même à la plus petite taille le texte ne tient pas : il est coupé,
+        // jamais écrit par-dessus la case voisine, et le débordement est rendu
+        // pour que l'écran le montre au planificateur.
+        ueberlaeufe.push({ feld: feld || s.slice(0, 24), text: s });
+        let kurz = s;
+        while (kurz.length > 1 && messen(`${kurz}…`, g, fett) > max) kurz = kurz.slice(0, -1);
+        el.push({ t: "text", text: `${kurz}…`, x, y, size: g, fett, anker, farbe });
+        return;
+      }
+    }
+    el.push({ t: "text", text: s, x, y, size: g, fett, anker, farbe });
+  };
+  /** Une case : cadre, fond gris au besoin, texte centré. */
+  const zelle = (x, y, w, h, wert, o = {}) => {
+    rect(x, y, w, h, { fill: o.grau ? "grau" : null, strich: o.strich ?? 0.8 });
+    const size = o.size ?? 8;
+    const anker = o.anker || "m";
+    const tx = anker === "m" ? x + w / 2 : anker === "r" ? x + w - 3 : x + 3;
+    text(wert, tx, y + h / 2 + size * 0.35, { ...o, size, anker, max: w - 5 });
+  };
+  const absatz = (wert, x, y, max, { size = 7, fett = false, farbe = "schwarz", zeilen = 3, anker = "l", feld = null } = {}) => {
+    const z = umbrechen(wert, max, size, fett, messen);
+    if (z.length > zeilen) ueberlaeufe.push({ feld: feld || "absatz", text: String(wert) });
+    z.slice(0, zeilen).forEach((s, i) => text(s, x, y + i * (size + 1.6), { size, fett, farbe, anker, max, feld }));
+  };
+  const kasten = (x, y, an) => { rect(x, y, 9, 9, { strich: 1 }); if (an) text(AN, x + 4.5, y + 7.2, { size: 8, fett: true, anker: "m" }); };
+
+  const [vonName, nachName] = blatt.vonNach || ["", ""];
+  const entwurf = optionen.status !== "geprueft" && optionen.status !== "exportiert";
+
+  // ── Titre au-dessus du cadre ──
+  const teil = optionen.von > 1 ? ` · Blatt ${optionen.nr} von ${optionen.von}` : "";
+  text(`Projektierung zum Sicherungsplan Nr. ${blatt.sicherungsplanNr || ""}${teil}`, 15, 50, { size: 10, fett: true, max: 560, feld: "titel" });
+  if (entwurf) text("ENTWURF – nicht geprüft", 827, 50, { size: 10, fett: true, anker: "r", farbe: "rot" });
+  rect(15, 58, 812, 527, { strich: 1.6 });
+
+  // ── En-tête : un côté, le centre, l'autre côté ──
+  const seite = (xVon, xBeginn, xStrecke, name, s, wo) => {
+    zelle(xVon, 58, 100, 24, "Von und Nach", { fett: true, size: 9 });
+    zelle(wo === "l" ? xVon : xVon - 12, 82, 112, 24, name, { fett: true, size: 9, feld: `vonNach_${wo}` });
+    zelle(xBeginn, 58, 75, 22, "Beginn der AS", { fett: true, size: 8 });
+    rect(xBeginn, 80, 75, 13, { strich: 0.8 });
+    text("km:", xBeginn + 3, 90, { size: 8, fett: true });
+    text(kmText(s.beginnKm), xBeginn + 47, 90, { size: 8, anker: "m" });
+    zelle(xStrecke, 58, 84, 22, "Annäherungsstrecke", { fett: true, size: 8 });
+    zelle(xStrecke, 80, 84, 13, `${s.annaeherungsstreckeM} m`, { size: 8.5 });
+  };
+  seite(15, 136, 220, vonName, blatt.links, "l");
+  seite(727, 631, 538, nachName, blatt.rechts, "r");
+  zelle(316, 58, 210, 13, "Auftragsort / Betriebsstelle", { fett: true, size: 8.5 });
+  zelle(316, 71, 210, 12, [blatt.auftragsort, blatt.auftragsort === "Freie Strecke" ? blatt.strecke : null].filter(Boolean).join(" · "), { size: 8, feld: "auftragsort" });
+  zelle(316, 83, 210, 11, "Arbeitsstellenausdehnung", { fett: true, size: 8 });
+  zelle(316, 94, 210, 12, `${zahlText(blatt.ausdehnungM)} m`, { size: 8.5 });
+
+  // ── Le schéma des voies ──
+  const bild = schema(blatt, { x: 27, y: 112, w: 788, h: 150 });
+  if (bild.fehler) text("Schema nicht darstellbar: km fehlt", 421, 190, { anker: "m", farbe: "rot" });
+  else {
+    for (const m of bild.marken) linie(m.x, bild.oben + 11, m.x, bild.achse.y - 4, { breite: 0.4, farbe: "dunkelgrau", gestrichelt: true });
+    for (const g of bild.gleise) {
+      linie(g.x0, g.y, g.x1, g.y, { breite: g.aufDiesemBlatt ? 1.8 : 0.9, farbe: g.status === "gesperrt" ? "dunkelgrau" : "schwarz", gestrichelt: g.status === "gesperrt" });
+      text(g.name, g.nameX, g.y - 0.5, { size: 6.5, fett: g.aufDiesemBlatt, max: g.nameBreite, feld: "gleisname" });
+      text(g.text, g.nameX, g.y + 6.5, { size: 5.5, farbe: g.aufDiesemBlatt ? "schwarz" : "dunkelgrau", fett: g.aufDiesemBlatt, max: g.nameBreite });
+    }
+    if (bild.zone.nebenDemGleis) text("Arbeitsstelle neben dem Gleis", bild.zone.nameX, bild.zone.y + 2, { size: 6.5, farbe: "rot" });
+    linie(bild.zone.x0, bild.zone.y, bild.zone.x1, bild.zone.y, { breite: 4, farbe: "rot" });
+    for (const a of bild.annaeherung) {
+      linie(a.x0, a.y, a.x1, a.y, { breite: 1, farbe: "blau" });
+      // Le nombre de mètres ne se coupe jamais : quand la place manque, c'est
+      // le mot qui raccourcit.
+      const platz = Math.max(20, Math.abs(a.x1 - a.x0) - 4);
+      const wort = [`Annäherungsstrecke ${a.meter} m`, `AS ${a.meter} m`, `${a.meter} m`].find((w) => messen(w, 6.5, false) <= platz) || `${a.meter} m`;
+      text(wort, (a.x0 + a.x1) / 2, a.y - 3, { size: 6.5, anker: "m", farbe: "blau", max: platz, feld: "annaeherung" });
+    }
+    text("Arbeitsstelle", (bild.zone.x0 + bild.zone.x1) / 2, bild.annaeherung[0].y - 3, { size: 6.5, anker: "m", farbe: "rot", max: Math.max(20, Math.abs(bild.zone.x1 - bild.zone.x0) - 4), feld: "arbeitsstelle" });
+    linie(bild.achse.x0, bild.achse.y, bild.achse.x1, bild.achse.y, { breite: 0.8 });
+    for (const m of bild.marken) {
+      linie(m.x, bild.achse.y - 4, m.x, bild.achse.y + 4, { breite: 0.8 });
+      if (m.label) text(`km ${m.label}`, m.labelX, bild.achse.y + 12, { size: 6.5, anker: "m", fett: m.art === "beginn_as" });
+    }
+    for (const s of bild.symbole) {
+      const b = s.art === "zentrale" ? 34 : 20;
+      rect(s.x - b / 2, s.y, b, 11, { fill: s.art === "posten" ? "weiss" : "gelb", strich: 0.8 });
+      text(s.kuerzel, s.x, s.y + 8, { size: 6.5, fett: true, anker: "m" });
+    }
+  }
+
+  // ── Remarque sous le dessin ──
+  rect(27, 268, 420, 40, { strich: 0.8 });
+  absatz(blatt.bemerkung, 31, 278, 412, { size: 7, fett: true, zeilen: 4, feld: "bemerkung" });
+  absatz("Schema: km-Achse maßstäblich. HFE = Sicherungsposten mit Handschalter am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere.", 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
+
+  // ── ATWS Konfiguration ──
+  const R0 = 327;
+  const H = 11;
+  rect(27, 316, 478, 141, { strich: 1.4 });
+  zelle(27, 316, 478, 11, "ATWS Konfiguration", { fett: true, size: 8.5 });
+  // Les deux désignations de voie prennent toute la largeur : ce sont les
+  // textes les plus longs de la feuille.
+  const breit = (i, label, wert) => {
+    text(label, 199, R0 + i * H + 8, { size: 8, anker: "r", max: 168, feld: label });
+    zelle(202, R0 + i * H, 303, H, wert, { grau: true, size: 7.5, anker: "l", feld: label });
+  };
+  const halb = (xLabel, xWert, bWert, bEinheit) => (i, label, wert, einheit) => {
+    const y = R0 + i * H;
+    text(label, xLabel, y + 8, { size: 8, anker: "r", max: 150, feld: label });
+    if (einheit == null) zelle(xWert, y, bWert + bEinheit, H, wert, { grau: true, size: 7.5, feld: label });
+    else { zelle(xWert, y, bWert, H, wert, { grau: true, size: 7.5, feld: label }); zelle(xWert + bWert, y, bEinheit, H, einheit, { size: 7.5 }); }
+  };
+  const links = halb(199, 202, 54, 30);
+  const rechts = halb(432, 435, 40, 30);
+  const wg = blatt.warngeber || {};
+  breit(0, "Arbeitsgleisbereich:", blatt.arbeitsgleisbereich);
+  breit(1, "Gewarnt vor Fahrten in:", (blatt.schutzgleise || []).join(" / "));
+  links(2, "Baustellenbereich von:", kmText(blatt.links.km), "km");
+  links(3, "bis:", kmText(blatt.rechts.km), "km");
+  links(4, "Länge der Arbeitsbereiche:", zahlText(blatt.ausdehnungM), "m");
+  links(5, "Annäherungsstrecke:", meterText(blatt), "m");
+  links(6, "Räumzeit:", zahlText(blatt.raeumzeitS), "s");
+  links(7, "Sicherheitszuschlag:", zahlText(blatt.zuschlagS), "s");
+  links(8, "Störschallpegel:", blatt.stoerschallpegel, "dB(A)");
+  text("Wandernde Baustelle:", 199, R0 + 9 * H + 8, { size: 8, anker: "r" });
+  text("Ja", 206, R0 + 9 * H + 8, { size: 8 }); kasten(218, R0 + 9 * H + 1, blatt.wanderndeBaustelle === true);
+  text("Nein", 238, R0 + 9 * H + 8, { size: 8 }); kasten(260, R0 + 9 * H + 1, blatt.wanderndeBaustelle === false);
+  rechts(2, "Aufbauort der Zentrale:", blatt.zentrale);
+  rechts(3, `Warngeber Ri. ${vonName || "links"}:`, zahlText(wg.jeRichtung), "Stück");
+  rechts(4, `Warngeber Ri. ${nachName || "rechts"}:`, zahlText(wg.jeRichtung), "Stück");
+  rechts(5, "Abstand der Warngeber:", zahlText(wg.abstandM), "m");
+  text("Art der Einschaltung:", 432, R0 + 6 * H + 8, { size: 8, anker: "r" });
+  text("HFE", 438, R0 + 6 * H + 8, { size: 8 }); kasten(456, R0 + 6 * H + 1, blatt.einschaltung === "HFE");
+  text("TD", 474, R0 + 6 * H + 8, { size: 8 }); kasten(488, R0 + 6 * H + 1, blatt.einschaltung === "TD");
+  rechts(7, "Warnsignal:", blatt.warnsignal);
+  rechts(8, "Warnsignalpegel bis:", zahlText(blatt.warnsignalpegelDbA), "dB(A)");
+  linie(27, R0 + 10 * H, 505, R0 + 10 * H, { breite: 0.8 });
+  text("Besonderheiten:", 199, R0 + 10 * H + 12, { size: 8, anker: "r" });
+  absatz(blatt.besonderheiten, 204, R0 + 10 * H + 8, 297, { size: 6.5, farbe: "rot", zeilen: 2, feld: "besonderheiten" });
+
+  // ── Angaben zur Projektierung ──
+  rect(512, 316, 301, 141, { strich: 1.4 });
+  zelle(512, 316, 301, 11, "Angaben zur Projektierung", { fett: true, size: 8.5 });
+  zelle(512, 327, 125, 22, "Sicherungsplan Nr.:", { size: 9 });
+  zelle(637, 327, 176, 22, blatt.sicherungsplanNr, { size: 13, feld: "sicherungsplanNr" });
+  zelle(512, 349, 150, 22, "Gültig vom", { size: 9 });
+  zelle(662, 349, 151, 22, "Gültig bis", { size: 9 });
+  const vom = blatt.gueltigVom || {};
+  const bis = blatt.gueltigBis || {};
+  [["Datum:", vom.datum, bis.datum, 371], ["Uhrzeit:", vom.uhrzeit, bis.uhrzeit, 393]].forEach(([label, a, b, y]) => {
+    zelle(512, y, 50, 22, label, { size: 8.5 }); zelle(562, y, 100, 22, a, { size: 9 });
+    zelle(662, y, 50, 22, label, { size: 8.5 }); zelle(712, y, 101, 22, b, { size: 9 });
+  });
+  absatz(blatt.roteZeile, 662.5, 430, 292, { size: 8.5, farbe: "rot", anker: "m", zeilen: 3, feld: "roteZeile" });
+
+  // ── Signatures : jamais fabriquées ──
+  rect(27, 464, 478, 107, { strich: 1.4 });
+  const spalten = [[100, 115, "Firma"], [215, 105, "Name"], [320, 75, "Datum"], [395, 110, "Unterschrift"]];
+  for (const [x, w, titel] of spalten) zelle(x, 464, w, 11, titel, { size: 8 });
+  const zeilen = [["Planer", optionen.planer], ["Planprüfer", optionen.pruefer], ["Montage / Funktionsprüfung", null], ["TFA", null]];
+  zeilen.forEach(([rolle, wer], i) => {
+    const y = 475 + i * 24;
+    zelle(27, y, 73, 24, rolle, { fett: true, size: rolle.length > 12 ? 6 : 8.5, feld: rolle });
+    const w = wer || {};
+    [w.firma, w.name, w.datum, ""].forEach((v, k) => zelle(spalten[k][0], y, spalten[k][1], 24, v, { size: 8.5, feld: `${rolle}_${spalten[k][2]}` }));
+  });
+  rect(512, 464, 150, 107, { strich: 1.4 });
+  rect(662, 464, 151, 107, { strich: 1.4 });
+  text("Anschrift", 668, 474, { size: 8, fett: true });
+
+  return { elemente: el, ueberlaeufe };
+}
