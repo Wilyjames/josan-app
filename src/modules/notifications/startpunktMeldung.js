@@ -41,6 +41,7 @@
 //  Bank : src/__tests__/qcm/b9-startpunkt-sagt-sich-weiter.test.js
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { schalterAn } from "../../data/backendFlag.js";
 
 /** L'INTERRUPTEUR de B9 — ÉTEINT par défaut (`read_from["ma:startpunkt_meldung"] = "an"`).
  *  Lu par App.jsx au moment du changement ; éteint, aucun avis ne part et le
@@ -93,18 +94,25 @@ export function startpunktGeaendertNotif({ ma = null, name = null, zeit = null }
 //  (App.jsx, MaProfil) lisait `kastenKarte(STARTPUNKT_SCHALTER) === "an"`.
 //  `readFromKarte()` ne prend AUCUN argument : elle rend la CARTE. La
 //  comparaison d'un objet à "an" est toujours fausse — la cloche n'aurait
-//  jamais sonné, même la clé allumée. On lit donc la carte PUIS la clé,
-//  comme partout ailleurs (App.jsx l.2601, l.4040).
+//  jamais sonné, même la clé allumée. DIAG l'a confirmé, et M6 (94ec) a
+//  tranché : on lit par `schalterAn(clé)`, la porte de la maison, et pas par
+//  la carte passée de main en main. L'écran n'a plus rien à transmettre.
 //
 //  Toute lecture ratée, et tout envoi qui tombe, valent AUS : le profil ne
 //  tombe jamais parce qu'un avis n'est pas parti. Rend le nombre d'avis mis
 //  en route (0 = rien n'est parti).
 // ------------------------------------------------------------
-export function startpunktMeldungSenden({ ma = null, name = null, zeit = null, karte = null, senden = null } = {}) {
+/** Les DEUX clés à « an », jamais une seule. Toute lecture ratée vaut AUS. */
+export function startpunktMeldungAn() {
   try {
-    const k = (typeof karte === "function" ? karte() : karte) || {};
-    if (k[STARTPUNKT_SCHALTER] !== "an") return 0;
-    if (k[STARTPUNKT_PROFIL_SCHALTER] !== "an") return 0;   //  T44.9 : les DEUX, jamais une seule
+    return schalterAn(STARTPUNKT_SCHALTER) === true
+      && schalterAn(STARTPUNKT_PROFIL_SCHALTER) === true;
+  } catch { return false; }
+}
+
+export function startpunktMeldungSenden({ ma = null, name = null, zeit = null, senden = null } = {}) {
+  try {
+    if (!startpunktMeldungAn()) return 0;
     const avis = startpunktGeaendertNotif({ ma, name, zeit });
     if (!avis.length || typeof senden !== "function") return 0;
     const p = senden(avis);

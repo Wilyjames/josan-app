@@ -52,3 +52,20 @@ Dans cet ordre, staging d'abord : `read_from["ma:startpunkt_meldung"] = "an"` (d
 Retirer `ma:startpunkt_meldung_profil` suffit à taire l'écran vivant, sans toucher à la clé du train 41.
 
 Banc : les clauses `T44.9 · la cloche du profil exige LES DEUX clés` dans `src/__tests__/qcm/b9-startpunkt-sagt-sich-weiter.test.js` — elles séparent les deux clés **dans les deux sens**.
+
+## T44.9 — la lecture passe par `schalterAn`, plus par la carte (M6 94ec)
+
+DIAG a confirmé ce que le portage avait trouvé : `kastenKarte(clé)` ignore son argument. `readFromKarte()` ne prend **aucun** argument et rend la carte entière — comparer un objet à `"an"` est toujours faux, donc la cloche de B9 n'aurait **jamais** sonné, même les clés posées.
+
+Les deux clés se lisent désormais par `schalterAn(clé) === true`, la porte de la maison. L'écran n'a plus de carte à transmettre : `startpunktMeldungSenden({ ma, zeit, senden })` ne prend plus de paramètre `karte`, et `ProfilMaquette` n'importe plus `readFromKarte`.
+
+Porte unique : `startpunktMeldungAn()` — les **deux** clés à `"an"`, jamais une seule.
+
+## Le banc, et un piège qu'il a lui-même révélé
+
+Les essais séparent les deux clés **dans les deux sens**, et nomment le cas de ce soir : `ma:startpunkt_meldung` posée en V5, `ma:startpunkt_meldung_profil` pas posée → rien ne part.
+
+En réécrivant le banc, un essai qui laissait la carte en panne (`krach`) n'était remis à neuf que dans son propre bloc : tous les blocs suivants lisaient une carte cassée et rendaient donc « rien ne part » — verts, mais pour la mauvaise raison. La remise à neuf est maintenant au niveau du fichier, avant **chaque** essai.
+
+## Banc
+`src/__tests__/qcm/b9-startpunkt-sagt-sich-weiter.test.js` (32 clauses).

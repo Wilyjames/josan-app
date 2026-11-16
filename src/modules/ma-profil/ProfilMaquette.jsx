@@ -47,7 +47,6 @@ import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
-import { readFromKarte as kastenKarte } from "../../data/backendFlag.js";
 import { startpunktMeldungSenden } from "../notifications/startpunktMeldung.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
@@ -192,11 +191,13 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   //  (App.jsx, MaProfil) ; l'écran vivant ne l'a jamais eu.
   //  ⚠ LA SOURCE NE POUVAIT PAS MARCHER : elle lisait `kastenKarte(SCHALTER)`,
   //  or `readFromKarte()` ne prend AUCUN argument et rend la CARTE — la
-  //  comparaison à "an" était donc toujours fausse. On lit ici comme partout
-  //  ailleurs dans App.jsx (l.2601, l.4040) : `kastenKarte()[SCHALTER]`.
-  //  Clé `ma:startpunkt_meldung`, AUS. Toute lecture ratée vaut AUS.
+  //  comparaison à "an" était donc toujours fausse : la cloche n'aurait jamais
+  //  sonné, même la clé posée. DIAG l'a confirmé et M6 (94ec) a tranché : la
+  //  porte lit par `schalterAn(clé)`. L'écran n'a plus de carte à transmettre.
+  //  DEUX clés, jamais une seule : `ma:startpunkt_meldung` (posée en V5 ce soir)
+  //  ET `ma:startpunkt_meldung_profil` (neuve, AUS). Toute lecture ratée vaut AUS.
   // ------------------------------------------------------------
-  const startpunktMelden = () => startpunktMeldungSenden({ ma: me, zeit: new Date().toISOString(), karte: kastenKarte, senden: (avis) => notificationsRepository.sendeAlle(avis) });
+  const startpunktMelden = () => startpunktMeldungSenden({ ma: me, zeit: new Date().toISOString(), senden: (avis) => notificationsRepository.sendeAlle(avis) });
   const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || ""), startpunktMelden); };
   // P010-3 : une saisie non vide qui n'est pas un numéro (6 à 15 chiffres, E.164) est refusée, rien n'est écrit ; vider reste possible.
   const telUngueltig = (roh, v) => String(roh || "").trim() !== "" && (v.length < 6 || v.length > 15);

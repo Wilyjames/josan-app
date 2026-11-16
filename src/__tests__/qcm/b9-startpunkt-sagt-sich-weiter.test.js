@@ -29,15 +29,30 @@
 //  genau die zwei Stellen der Antwort. B9 ist kein ⚠ retrait : kein Recht
 //  wird angefasst, keine Rolle steht im Code.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { startpunktGeaendertNotif, STARTPUNKT_EMPFAENGER, startpunktMeldungSenden, STARTPUNKT_SCHALTER, STARTPUNKT_PROFIL_SCHALTER }
+//  T44.9 · M6 94ec — les DEUX clés se lisent par `schalterAn(clé)`. On double
+//  donc la porte de la maison, et la carte du banc est une simple table.
+const karte = { wert: {}, krach: false };
+vi.mock("../../data/backendFlag.js", async () => {
+  const echt = await vi.importActual("../../data/backendFlag.js");
+  return {
+    ...echt,
+    schalterAn: (d) => { if (karte.krach) throw new Error("karte kaputt"); return karte.wert[d] === "an"; },
+  };
+});
+import { startpunktGeaendertNotif, STARTPUNKT_EMPFAENGER, startpunktMeldungSenden, startpunktMeldungAn, STARTPUNKT_SCHALTER, STARTPUNKT_PROFIL_SCHALTER }
   from "../../modules/notifications/startpunktMeldung.js";   // T44.9 P60 (a) : la décision d'envoyer
 import { passtZuWho, sicheresZiel } from "../../modules/notifications/logic.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 
 const APP = readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.meta.url)), "utf8");
+
+//  La carte du banc est remise à neuf avant CHAQUE essai du fichier, pas
+//  seulement d'un describe : un `krach` laissé allumé par le dernier essai
+//  d'un bloc éteignait silencieusement tous les suivants.
+beforeEach(() => { karte.wert = {}; karte.krach = false; });
 // ASSEMBLAGE (M3.ma-a, 14.11). Depuis l'ordre « fini les jetons » (10:52Z), mes lignes d'App.jsx
 // ne vivent plus dans ma branche : elles sont déposées dans travail/M4/lignes/ et c'est M4 qui
 // les pose au gel. Les clauses qui LISENT App.jsx jugent donc un fichier qui ne les a pas encore.
@@ -161,50 +176,82 @@ describe("B9 ④ Datenschutz und Ränder", () => {
 // ============================================================
 describe("T44.9 P60 (a) — la décision d'envoyer, mesurée", () => {
   const ma = { id: "ma-7", name: "A. Beispiel" };
-  const avec = (karte, senden) => startpunktMeldungSenden({ ma, zeit: "2026-11-16T10:00:00.000Z", karte, senden });
+  const V5 = "ma:startpunkt_meldung", PROFIL = "ma:startpunkt_meldung_profil";
+  const avec = (k, senden) => { karte.wert = k || {}; return startpunktMeldungSenden({ ma, zeit: "2026-11-16T10:00:00.000Z", senden }); };
+
+  it("les noms des deux clés sont ceux de la décision", () => {
+    expect(STARTPUNKT_SCHALTER).toBe(V5);
+    expect(STARTPUNKT_PROFIL_SCHALTER).toBe(PROFIL);
+  });
 
   it("ÉTEINT (défaut, carte vide) : rien ne part", () => {
     const envois = [];
-    expect(avec(() => ({}), (a) => { envois.push(a); })).toBe(0);
+    expect(avec({}, (a) => { envois.push(a); })).toBe(0);
     expect(envois).toHaveLength(0);
   });
 
-  it("clé à une autre valeur que « an » : rien ne part", () => {
+  //  LE CAS DE CE SOIR. `ma:startpunkt_meldung` est POSÉE en V5. Si la cloche du
+  //  profil ne tenait qu'à elle, chaque changement de Startpunkt se serait mis à
+  //  sonner chez le Kraftstoff et la Dispo le soir de la pose, sans que personne
+  //  ne l'ait demandé. La seconde clé est là pour ça, et pour rien d'autre.
+  it("V5 POSÉE, clé du profil PAS posée : RIEN ne part — c'est le cas de ce soir", () => {
     const envois = [];
-    expect(avec(() => ({ "ma:startpunkt_meldung": "ein" }), (a) => { envois.push(a); })).toBe(0);
-    expect(avec(() => ({ "ma:startpunkt_meldung": true }), (a) => { envois.push(a); })).toBe(0);
+    expect(avec({ [V5]: "an" }, (a) => { envois.push(a); })).toBe(0);
+    expect(startpunktMeldungAn()).toBe(false);
     expect(envois).toHaveLength(0);
   });
 
-  it("ALLUMÉ : UN envoi, les deux destinataires, en une fois", () => {
+  it("l'autre sens — clé du profil posée, V5 pas encore : rien ne part non plus", () => {
     const envois = [];
-    expect(avec(() => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" }), (a) => { envois.push(a); })).toBe(2);
+    expect(avec({ [PROFIL]: "an" }, (a) => { envois.push(a); })).toBe(0);
+    expect(envois).toHaveLength(0);
+  });
+
+  it("une valeur qui n'est pas exactement « an » n'allume rien", () => {
+    const envois = [];
+    for (const v of ["ein", true, 1, "AN", {}]) {
+      expect(avec({ [V5]: "an", [PROFIL]: v }, (a) => { envois.push(a); })).toBe(0);
+      expect(avec({ [V5]: v, [PROFIL]: "an" }, (a) => { envois.push(a); })).toBe(0);
+    }
+    expect(envois).toHaveLength(0);
+  });
+
+  it("LES DEUX ALLUMÉES : UN envoi, les deux destinataires, en une fois", () => {
+    const envois = [];
+    expect(avec({ [V5]: "an", [PROFIL]: "an" }, (a) => { envois.push(a); })).toBe(2);
     expect(envois).toHaveLength(1);                       //  une seule mise en route : pas de cloche en double
     expect(envois[0].map((n) => n.an)).toEqual(["dispo:kraftstoff", "dispo:einsatzleiter"]);
     expect(envois[0].every((n) => n.typ === "startpunkt_geaendert")).toBe(true);
   });
 
-  it("LE DÉFAUT DE LA SOURCE : lire la carte AVEC un argument ne donne jamais « an »", () => {
-    //  C'est exactement ce que faisait App.jsx. Gardé ici pour que personne ne
-    //  le réécrive : la carte se lit PUIS s'indexe.
-    const karteMitArg = (k) => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" })[k];   //  ce que la source CROYAIT appeler
-    const readFromKarteEchte = () => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" }); //  ce qu'elle appelait vraiment
-    expect(karteMitArg("ma:startpunkt_meldung")).toBe("an");
-    expect(readFromKarteEchte("ma:startpunkt_meldung")).not.toBe("an");
-    //  et la vraie lecture, elle, marche :
-    expect(avec(readFromKarteEchte, () => {})).toBe(2);
+  //  LE DÉFAUT DE LA SOURCE, gardé pour que personne ne le réécrive : App.jsx
+  //  appelait `kastenKarte(SCHALTER)`, or `readFromKarte()` ne prend AUCUN
+  //  argument et rend la CARTE. Comparer un objet à "an" est toujours faux.
+  //  M6 (94ec) a tranché : la porte lit par `schalterAn(clé)`, et la source du
+  //  module le montre — il n'y a plus de carte passée de main en main.
+  it("la lecture passe par schalterAn, et plus du tout par la carte", () => {
+    const brut = readFileSync(fileURLToPath(new URL("../../modules/notifications/startpunktMeldung.js", import.meta.url)), "utf8");
+    const SRC = brut.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    expect(SRC).toMatch(/schalterAn\(STARTPUNKT_SCHALTER\) === true/);
+    expect(SRC).toMatch(/schalterAn\(STARTPUNKT_PROFIL_SCHALTER\) === true/);
+    expect(SRC).not.toMatch(/kastenKarte|readFromKarte/);
+    //  et l'écran ne lui passe plus de carte
+    const PM0 = readFileSync(fileURLToPath(new URL("../../modules/ma-profil/ProfilMaquette.jsx", import.meta.url)), "utf8");
+    expect(PM0.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")).not.toMatch(/karte: kastenKarte|readFromKarte/);
   });
 
-  it("sans identité : aucun demi-événement, même allumé", () => {
+  it("sans identité : aucun demi-événement, même les deux allumées", () => {
     const envois = [];
-    expect(startpunktMeldungSenden({ ma: null, karte: () => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" }), senden: (a) => envois.push(a) })).toBe(0);
+    karte.wert = { [V5]: "an", [PROFIL]: "an" };
+    expect(startpunktMeldungSenden({ ma: null, senden: (a) => envois.push(a) })).toBe(0);
     expect(envois).toHaveLength(0);
   });
 
   it("l'envoi qui tombe ne remonte pas : le profil ne casse pas pour un avis", () => {
-    expect(() => avec(() => ({ "ma:startpunkt_meldung": "an", "ma:startpunkt_meldung_profil": "an" }), () => Promise.reject(new Error("réseau")))).not.toThrow();
-    expect(() => avec(() => { throw new Error("carte injoignable"); }, () => {})).not.toThrow();
-    expect(avec(() => { throw new Error("carte injoignable"); }, () => {})).toBe(0);
+    expect(() => avec({ [V5]: "an", [PROFIL]: "an" }, () => Promise.reject(new Error("réseau")))).not.toThrow();
+    karte.krach = true;
+    expect(() => startpunktMeldungSenden({ ma, senden: () => {} })).not.toThrow();
+    expect(startpunktMeldungSenden({ ma, senden: () => {} })).toBe(0);
   });
 });
 
@@ -249,7 +296,7 @@ describe("T44.9 P60 (a) — l'écran VIVANT l'appelle, et seulement après une �
 // ============================================================
 describe("T44.9 · la cloche du profil exige LES DEUX clés", () => {
   const ma = { id: "ma-7", name: "A. Beispiel" };
-  const essai = (karte) => { const envois = []; const n = startpunktMeldungSenden({ ma, zeit: "2026-11-16T10:00:00.000Z", karte: () => karte, senden: (a) => envois.push(a) }); return { n, envois }; };
+  const essai = (k) => { karte.wert = k || {}; const envois = []; const n = startpunktMeldungSenden({ ma, zeit: "2026-11-16T10:00:00.000Z", senden: (a) => envois.push(a) }); return { n, envois }; };
 
   it("les deux noms de clés sont ceux attendus", () => {
     expect(STARTPUNKT_SCHALTER).toBe("ma:startpunkt_meldung");
