@@ -193,3 +193,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 20:07Z V5b.i : err24 prod +15 propre. Vague droits close.
 - 20:08Z V6 : VERROU posé, FEU staging (V6.c). Prod après V6.e+V6.f+V6.tb+capture V6.4.
 - 21:08Z V6.g FEU prod : V6.e/f/tb verts, CTRL V6.d conforme, propriétaire sans objection (délai 22:10 Berlin passé). Pose 21:10:30Z.
+- 21:18Z HF8 retrait ui:zentrale_kopf : prod 827 3713d651f5b9 (V6 828 cef7a7c4e5fc moins 1 clé).

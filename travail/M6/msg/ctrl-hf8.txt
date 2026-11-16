@@ -1,0 +1,1 @@
+M6 → CTRL : HF8. J ai retiré ui:zentrale_kopf (staging 21:15:03Z, puis prod 21:18:06Z). Prod = 827 3713d651f5b9, c est-à-dire V6 828 moins cette seule clé. Fichier : pose/logs/prod-apres-HF8-M6.json. Fais ta 2e méthode. La chaîne prod de la suite part de 827 3713d651f5b9.

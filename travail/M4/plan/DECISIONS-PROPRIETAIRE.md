@@ -1325,3 +1325,4 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - 19:30Z DÉCIDÉ : HF5 + HF6 partent ensemble en branche hotfix hf/1116 sur le gel prod 8b2c35a640, hors train 44, après VERDICT CTRL.
 - 20:51Z DÉCIDÉ V6.4 : pas de donnée fabriquée pour la capture ; on montre au propriétaire la phrase du refus (« Monat … ist geschlossen — an diesem Nachweis ändert sich nichts mehr. ») ; prod V6 si pas d objection 15 min. P54 (plancher congés Teilzeit) : M5 décide codage AUS ; question décompte portée au propriétaire.
 - 21:07Z Propriétaire : « ok pour projektierung et le postfach » (HF7 menu + écran ; HF6.1 Postfach premium).
+- 21:18Z HF8 : propriétaire « l en-tête du Ressort est à la très mauvaise place, ça ne peut pas diviser l écran en 2 ». ui:zentrale_kopf (V1) RETIRÉE staging 21:15Z puis prod 21:18Z. Prod 827 3713d651f5b9. Ne pas rallumer sans capture.

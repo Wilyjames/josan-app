@@ -1178,6 +1178,23 @@
    "ctrl": ""
   },
   {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "remède : ui:zentrale_kopf RETIRÉE staging 21:15:03Z (830 9d50cc49f864, err24 +2 0) et prod 21:18:06Z (827 3713d651f5b9, seule clé retirée) ; placement à corriger par DIAG plus tard, capture au propriétaire avant tout rallumage",
+   "id": "HF8",
+   "phase": "HF3",
+   "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
+   "qui": "DIAG puis M6",
+   "controle": "CTRL",
+   "titre": "Hotfix en-tête « Ressort » qui coupe l écran (ui:zentrale_kopf)",
+   "ctrl": ""
+  },
+  {
    "id": "V4.b",
    "phase": "V4",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés",
