@@ -97,7 +97,12 @@ describe("T44.9 P64 + FZ-08 — la cible : ProfilMaquette", () => {
   });
 
   it("la clé est lue dans un try et vaut AUS si la lecture rate", () => {
-    expect(code).toMatch(/const meldAnMa = \(\(\) => \{ try \{ return schalterAn\("ma:meine_meldungen"\); \} catch \{ return false; \} \}\)\(\);/);
+    //  T44.9 (M3 obmq) : DEUX clés, lues par schalterAn avec un `=== true`, par
+    //  une porte unique — `ma:meine_meldungen` (posée en V5) ET
+    //  `ma:meine_meldungen_profil` (neuve, AUS). Le banc
+    //  src/__tests__/t44-p64fz08/p64fz08-zwei-schalter.test.js les sépare dans
+    //  les deux sens et nomme le cas « V5 posée, profil pas posée ».
+    expect(code).toMatch(/const meldAnMa = meineMeldungenProfilAn\(\);/);
   });
 
   it("AUS : la lecture du dépôt ne part même pas (enabled), et les deux listes sont vides", () => {
