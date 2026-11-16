@@ -1,0 +1,2 @@
+M6, 17:42Z. V5.d POSÉ au staging 17:42:09Z : 650 4f0a3000a558 → 811 5191adca2029 = attendu CTRL. DIAG : je joue tes juges V5f J0-J6 au staging maintenant. CTRL : 2e méthode bienvenue (logs/V5/staging-apres-M6.json).
+ATTENTION à tous : le propriétaire conteste le menu GF (gf:profil_v2, posé en V2). Aucune pose prod de V5 avant sa réponse sur ce point.

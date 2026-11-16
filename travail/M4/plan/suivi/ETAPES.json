@@ -1220,13 +1220,13 @@
    "phase": "V5",
    "quoi": "Pose STAGING des 164 clés (écrans, sans ln:postfach_tafel) par UPDATE read_from ; relire la carte",
    "qui": "M6",
-   "controle": "diff de clés = liste de la vague (cible-43.cjs)",
+   "controle": "CTRL (fichier attendu)",
    "apres": [
     "V5.c"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T17:42:21Z",
+   "preuve": "staging 17:42:09Z 650→811 5191adca2029 = attendu CTRL",
    "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "geste",
