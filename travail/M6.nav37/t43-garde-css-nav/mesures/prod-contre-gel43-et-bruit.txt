@@ -1,0 +1,28 @@
+## BRUIT (les deux arbres, passe 1 -> passe 2) : 0
+
+## ECART ARBRE A -> ARBRE B, hors bruit, exige dans les DEUX passes
+  aus-v1-nav-zentrale-1440-dunkel              p1=0 p2=0 stables=0
+  aus-v1-nav-zentrale-1440-hell                p1=0 p2=0 stables=0
+  aus-v1-nav-zentrale-390-dunkel               p1=0 p2=0 stables=0
+  aus-v1-nav-zentrale-390-hell                 p1=0 p2=0 stables=0
+  aus-v2-nav-ma-1440-dunkel                    p1=0 p2=0 stables=0
+  aus-v2-nav-ma-1440-hell                      p1=0 p2=0 stables=0
+  aus-v2-nav-ma-390-dunkel                     p1=0 p2=0 stables=0
+  aus-v2-nav-ma-390-hell                       p1=0 p2=0 stables=0
+  aus-v3-lohn-einstellungen-1440-dunkel        p1=0 p2=0 stables=0
+  aus-v3-lohn-einstellungen-1440-hell          p1=0 p2=0 stables=0
+  aus-v3-lohn-einstellungen-390-dunkel         p1=0 p2=0 stables=0
+  aus-v3-lohn-einstellungen-390-hell           p1=0 p2=0 stables=0
+  ein-v1-nav-zentrale-1440-dunkel              p1=0 p2=0 stables=0
+  ein-v1-nav-zentrale-1440-hell                p1=0 p2=0 stables=0
+  ein-v1-nav-zentrale-390-dunkel               p1=0 p2=0 stables=0
+  ein-v1-nav-zentrale-390-hell                 p1=0 p2=0 stables=0
+  ein-v2-nav-ma-1440-dunkel                    p1=0 p2=0 stables=0
+  ein-v2-nav-ma-1440-hell                      p1=0 p2=0 stables=0
+  ein-v2-nav-ma-390-dunkel                     p1=0 p2=0 stables=0
+  ein-v2-nav-ma-390-hell                       p1=0 p2=0 stables=0
+  ein-v3-lohn-einstellungen-1440-dunkel        p1=0 p2=0 stables=0
+  ein-v3-lohn-einstellungen-1440-hell          p1=0 p2=0 stables=0
+  ein-v3-lohn-einstellungen-390-dunkel         p1=0 p2=0 stables=0
+  ein-v3-lohn-einstellungen-390-hell           p1=0 p2=0 stables=0
+TOTAL ecarts stables hors bruit: 0

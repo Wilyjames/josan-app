@@ -1,0 +1,16 @@
+# nav43-gelfin-p1.out : CLE ETEINTE contre CLE ALLUMEE, banc par banc (bruit exclu : .lesungen.appStateAller, .lesungen.appStateOktett, .lesungen.schwersterAller, .serverSah.fuhrparkLesungen, .texte)
+  ('v1-nav-zentrale', "{'scroll': 1440, 'sicht': 1440}", 'dark') identique
+  ('v1-nav-zentrale', "{'scroll': 1440, 'sicht': 1440}", 'light') identique
+  ('v1-nav-zentrale', "{'scroll': 390, 'sicht': 390}", 'dark')   identique
+  ('v1-nav-zentrale', "{'scroll': 390, 'sicht': 390}", 'light')  2 ecart(s)
+      .mass.knoepfe                            '93' -> '91'
+      .mess.nVisibles                          '482' -> '477'
+  ('v2-nav-ma', "{'scroll': 1440, 'sicht': 1440}", 'dark')       identique
+  ('v2-nav-ma', "{'scroll': 1440, 'sicht': 1440}", 'light')      identique
+  ('v2-nav-ma', "{'scroll': 390, 'sicht': 390}", 'dark')         identique
+  ('v2-nav-ma', "{'scroll': 390, 'sicht': 390}", 'light')        identique
+  ('v3-lohn-einstellungen', "{'scroll': 1440, 'sicht': 1440}", 'dark') identique
+  ('v3-lohn-einstellungen', "{'scroll': 1440, 'sicht': 1440}", 'light') identique
+  ('v3-lohn-einstellungen', "{'scroll': 390, 'sicht': 390}", 'dark') identique
+  ('v3-lohn-einstellungen', "{'scroll': 390, 'sicht': 390}", 'light') identique
+TOTAL ECARTS HORS BRUIT = 2
