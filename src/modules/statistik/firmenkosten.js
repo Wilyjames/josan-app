@@ -25,6 +25,7 @@
 // ============================================================
 import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
+import { fixAbMonat } from "./fixAbMonat.js";
 import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { bueroEinsaetzeFuer } from "../../lib/lohnSchalter1117b1e.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js"; import { namensSchluessel } from "../../lib/format.js";
 import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell, lohnUnbekanntExportAn } from "./logic.js";
@@ -109,10 +110,15 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   for (const ma of ((sd && sd.mitarbeiter) || [])) {
     if (ma && ma.id && /^\d{4}-\d{2}-\d{2}$/.test(String(ma.eintritt || ""))) eintrittMonat[ma.id] = String(ma.eintritt).slice(0, 7);
   }
+  // 42 ST-16 (T44) : l'entree n'est pas une date d'effet non plus. Sous la cle
+  // `statistik:fix_nur_bezahlte_monate` (ETEINTE, donc rien ne bouge), le fixe
+  // commence au PLUS TARD de l'entree et de la prise d'effet de la condition :
+  // les mois d'avant, payes A L'HEURE, n'ajoutent plus un fixe jamais verse.
+  // AUS : la regle ST-05 ci-dessus, a la ligne pres. Calcul de COUTS seulement
+  // — la paie (BueroTab) appelle `bueroLohnMonat` avec sa propre configuration.
   for (const [maId, k] of Object.entries(bueroKonfig || {})) {
-    if (eintrittMonat[maId]) { abMonat[maId] = eintrittMonat[maId]; continue; }
-    const m = String((k && k.ts) || "").slice(0, 7);
-    if (m && (!abMonat[maId] || m < abMonat[maId])) abMonat[maId] = m;
+    const borne = fixAbMonat(k, eintrittMonat[maId], abMonat[maId]);
+    if (borne) abMonat[maId] = borne; else delete abMonat[maId];
   }
   for (const monat of monate) {
     const fixe = {};
