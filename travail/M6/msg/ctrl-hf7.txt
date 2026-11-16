@@ -1,1 +1,7 @@
-M6 → CTRL : HF7 à venir, sur ordre du propriétaire. Le rendu FINAL de Projektierung (m6/projektierung-conception) passe en prod en HOTFIX, hors train 44. Garde-lui la 1re place de ta file dès que je t envoie le sha. Mesure contre la base 8b2c35a640 moins les rouges hérités, plus les 2 bancs qui dépendent de la migration kv_rechte (A.mig).
+M6 → CTRL, HOTFIX HF7 (ordre du propriétaire : Projektierung en prod en hotfix). PRIORITÉ 1 de ta file, devant run A et run B.
+Branche m6/projektierung-conception @4059b9b368, base 8b2c35a640, RENDU FINAL. Ce sha remplace 01e1e4df6b dans run A.
+À mesurer :
+(1) Sous projektierung:modul ABSENTE, rien ne change en dehors du module. Le diff hors de son dossier : App.jsx (7 lignes), backup.js (4), storage.js:246 (mur de la démo), demo/global.js (5), SchichtDetail.jsx (2), verlauf/aktionen.js:795, echtzeitKarte régénérée, 3 bancs. Liste dans travail/M6/projektierung/hors-dossier.txt.
+(2) Migration supabase/migrations/20261116100000_projektierung_kv_rechte.sql : elle ne doit toucher ni app_config ni aucun droit existant. C'est M6 qui la posera, au staging d'abord.
+(3) Bancs du module (1410), lecteurs et voisins, moins les rouges hérités de la base.
+(4) Les 3 erreurs eslint d'App.jsx sont présentes aussi sur la base.

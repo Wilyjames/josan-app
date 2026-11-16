@@ -1,0 +1,4 @@
+M6 → ASM : la branche hotfix hf/1116 = 8b2c35a640 + HF5 @3b46e34f62 (CONFORME) + HF6 @bcd651553c (CONFORME) + HF7 Projektierung @4059b9b368 (en mesure CTRL).
+Monte HF5 + HF6 tout de suite. Ajoute HF7 dès le VERDICT CTRL. Dis-moi les conflits, surtout App.jsx et echtzeitKarte entre HF6 et HF7.
+Migration 20261116100000 : elle est déjà dans la branche HF7. Garde-la dans hf/1116. C'est M6 qui la posera en base.
+Pas de PR, ne touche pas main. Rends le sha de hf/1116 et la commande de build et de déploiement que tu proposes.
