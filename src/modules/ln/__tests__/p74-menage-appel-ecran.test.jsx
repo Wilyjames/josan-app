@@ -10,7 +10,8 @@
 //  auditoire Verwaltung + master, couloir `ln` accordé pour ce lot.
 //
 //   ① AUS : rien n'est visible, pour personne — et l'hôte ne monte rien.
-//   ② AN, mauvais profil : toujours rien (l'auditoire est une serrure).
+//   ② AN, sans le droit d'écriture « ln » : toujours rien — aucun droit neuf
+//     n'est créé, c'est celui de l'écran qui décide (décision M6 4f5o).
 //   ③ AN, Verwaltung : le panneau lit, compte, et N'ARCHIVE RIEN tant que la
 //     personne n'a pas confirmé — serrure n°2.
 //   ④ AN, confirmation donnée : `ablage.archivieren` est appelée, avec le
@@ -44,7 +45,8 @@ vi.mock("../../../lib/dokument/ablage.js", async (orig) => ({ ...(await orig()),
   dokumentAblage: { liste: async () => spy.liste(), archivieren: (...a) => spy.archivieren(...a) } }));
 
 const { default: PanelFn } = await import("../components/LnMenagePanel.jsx");
-const { menageSichtbar, MENAGE_DROLES } = await import("../menageSchalter.js");
+const { menageSichtbar } = await import("../menageSchalter.js");
+const { SCHREIB_BEREICHE } = await import("../../../lib/roles.js");
 const { MENAGE_GRUND } = await import("../../../lib/dokument/menage.js");
 const HOST = (await import("node:fs")).readFileSync(
   (await import("node:url")).fileURLToPath(new URL("../components/LnManagementView.jsx", import.meta.url)), "utf8");
@@ -80,21 +82,27 @@ beforeEach(() => {
 
 describe("T44 · P74 · le ménage a enfin un appelant, et il reste éteint", () => {
   it("① AUS : invisible pour TOUS les profils, et l'hôte ne monte rien", () => {
-    for (const d of [...MENAGE_DROLES, "chefin", "lnb", "einsatzleiter", "teamleiter", "mitarbeiter", null]) {
+    for (const d of ["master", "chefin", "lnb", "verwaltung", "einsatzleiter", "teamleiter", "mitarbeiter", null]) {
       expect(menageSichtbar(d), `AUS, profil ${d}`).toBe(false);
     }
     //  L'hôte : le montage existe, et il est gardé par `menageSichtbar(drole)`.
-    expect(HOST).toContain("menageSichtbar(drole) && <LnMenagePanel");
+    expect(HOST).toContain("menageSichtbar(drole, (data.stammdaten && data.stammdaten.schreibrechte) || null) && <LnMenagePanel");
     expect(HOST).toContain('import LnMenagePanel from "./LnMenagePanel.jsx"');
   });
 
-  it("② AN, mauvais profil : toujours rien — l'auditoire est une serrure", () => {
+  it("② AN : SEULS les profils qui ont déjà le droit d'écriture « ln » voient l'outil", () => {
     spy.an = true;
-    for (const d of ["chefin", "lnb", "einsatzleiter", "teamleiter", "mitarbeiter", "", null]) {
+    //  La décision M6 (4f5o) nomme Verwaltung ; la mesure dit qu'elle n'a pas ce
+    //  droit. Aucun droit n'est créé pour autant : elle ne voit donc PAS l'outil,
+    //  et ce banc le fige — le jour où le catalogue la lui donne, il bascule seul.
+    expect(SCHREIB_BEREICHE.ln.standard).toEqual(["master", "chefin", "lnb"]);
+    expect(menageSichtbar("verwaltung"), "Verwaltung n'a pas le droit d'écriture ln : absent").toBe(false);
+    expect(menageSichtbar("master"), "master l'a : présent").toBe(true);
+    for (const d of ["einsatzleiter", "teamleiter", "mitarbeiter", "", null]) {
       expect(menageSichtbar(d), `AN, profil ${d}`).toBe(false);
     }
-    for (const d of MENAGE_DROLES) expect(menageSichtbar(d), `AN, profil ${d}`).toBe(true);
-    expect([...MENAGE_DROLES].sort()).toEqual(["master", "verwaltung"]);
+    //  La surcharge des Stammdaten est la porte prévue : elle suffit, sans droit neuf.
+    expect(menageSichtbar("verwaltung", { ln: ["master", "verwaltung"] }), "surcharge Stammdaten : présent").toBe(true);
   });
 
   it("③ AN : fermé, la liste n'est même pas lue ; ouvert, il compte les pièces inutilisées — et n'archive rien", async () => {

@@ -11,13 +11,13 @@
 //  Le panneau n'est MONTÉ que si elle est allumée : AUS = rien à l'écran, et
 //  même aucune lecture de la liste des documents.
 //
-//  L'AUDITOIRE — décision M6 : Verwaltung et master SEULEMENT.
-//  ÉCART MESURÉ, déclaré : `SCHREIB_BEREICHE.ln.standard` (lib/roles.js:1159)
-//  vaut ["master","chefin","lnb"] — `verwaltung` n'y est PAS. Exiger en plus le
-//  droit d'écriture « ln » déjà en place sur l'écran rendrait la décision de M6
-//  inatteignable pour Verwaltung. L'auditoire est donc la liste nommée par M6,
-//  sans droit nouveau et sans toucher roles.js. La clé est AUS : rien ne change
-//  aujourd'hui, et M6 corrige en une ligne si elle voulait l'autre lecture.
+//  L'AUDITOIRE — décision M6 (16.11, message 4f5o, qui tranche l'écart que
+//  j'avais déclaré) : ON NE CRÉE AUCUN DROIT. L'outil n'est montré qu'aux
+//  profils qui ont DÉJÀ le droit d'écriture « ln » de cet écran
+//  (`darfSchreiben("ln", …)`, lib/roles.js) — et à personne d'autre.
+//  `SCHREIB_BEREICHE.ln.standard` vaut ["master","chefin","lnb"] : si la
+//  Verwaltung ne l'a pas, elle ne le voit pas. Rien n'est ajouté au
+//  catalogue, rien n'est touché dans roles.js.
 //
 //  Les TROIS SERRURES de lib/dokument/menage.js restent entières et au-dessous :
 //  la clé, `bestaetigt === true`, et le re-jugement de chaque id.
@@ -25,11 +25,9 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { SCHALTER_MENAGE } from "../../lib/lnZeitraum.js";
+import { darfSchreiben } from "../../lib/roles.js";
 
 export { SCHALTER_MENAGE };
-
-/** L'auditoire du ménage, nommé par M6. Aucun droit neuf, aucune entrée au catalogue. */
-export const MENAGE_DROLES = Object.freeze(["verwaltung", "master"]);
 
 let forciert = null;
 
@@ -41,7 +39,8 @@ export function menageAn() {
 /** Banc seulement : `true`/`false` force la clé, `null` rend la main à la carte. */
 export function menageSchalterSetzen(an) { forciert = an == null ? null : !!an; }
 
-/** Qui voit le panneau : la clé ET l'auditoire. Les deux, jamais l'un seul. */
-export function menageSichtbar(drole) {
-  return menageAn() && MENAGE_DROLES.includes(String(drole || ""));
+/** Qui voit le panneau : la clé ET le droit d'écriture « ln » déjà en place.
+ *  Les deux, jamais l'un seul — et pas un droit de plus. */
+export function menageSichtbar(drole, schreibrechte = null) {
+  return menageAn() && darfSchreiben("ln", drole || null, schreibrechte);
 }

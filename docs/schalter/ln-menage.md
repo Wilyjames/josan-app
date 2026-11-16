@@ -22,24 +22,22 @@ ménage. Décision M6 du 16.11.2026 (message bus
 3. **le re-jugement de chaque id** sur la liste du moment : une pièce devenue
    utilisée entre l'inventaire et le clic est sautée, jamais touchée.
 
-S'y ajoute **l'auditoire** : `MENAGE_DROLES = ["verwaltung", "master"]`.
+S’y ajoute **l’auditoire**, qui n’est pas un droit neuf : `darfSchreiben("ln", …)`, celui de l’écran (voir plus bas).
 
 Archivage **logique** (`ablage.archivieren`, état « archiviert », motif
 obligatoire `MENAGE_GRUND`, trace au Verlauf) : aucune ligne n'est effacée,
 rien ne passe par SQL.
 
-## Écart déclaré sur l'auditoire
+## L’auditoire : aucun droit neuf
 
-M6 écrit « Verwaltung et master SEULEMENT, par le droit déjà en place sur
-LnManagementView, sans droit nouveau ». Mesure : le droit déjà en place sur cet
-écran est `darfSchreiben("ln", …)`, et `SCHREIB_BEREICHE.ln.standard`
-(`src/lib/roles.js:1159`) vaut `["master", "chefin", "lnb"]` — **`verwaltung`
-n'y est pas**. Exiger les deux rendrait la décision de M6 inatteignable pour
-Verwaltung, et ouvrirait à `chefin` et `lnb`, qu'elle exclut.
-
-L'auditoire posé est donc **la liste que M6 nomme**, sans droit nouveau et sans
-toucher `roles.js`. La clé est AUS : rien ne change aujourd'hui, et M6 corrige
-en une ligne si elle voulait l'autre lecture.
+Décision M6 du 16.11 (message `20261116T161626Z-M6-M3_ma-b-4f5o`), qui tranche
+l’écart que j’avais déclaré : **on ne crée aucun droit**. L’outil n’est montré
+qu’aux profils qui ont **déjà** le droit d’écriture « ln » de cet écran
+(`darfSchreiben("ln", …)`). `SCHREIB_BEREICHE.ln.standard` vaut
+`["master", "chefin", "lnb"]` : **si la Verwaltung ne l’a pas, elle ne le voit
+pas**. Le banc le fige pour Verwaltung (absent) et pour master (présent) — et le
+jour où le catalogue, ou la surcharge des Stammdaten, donne ce droit à la
+Verwaltung, l’outil lui apparaît sans qu’une ligne bouge ici.
 
 ## Fichiers
 
