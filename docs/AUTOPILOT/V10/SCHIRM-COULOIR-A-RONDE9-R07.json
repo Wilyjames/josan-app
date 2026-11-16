@@ -65,7 +65,7 @@
         },
         {
           "ok": true,
-          "phrase": "apres avoir pousse la grille a droite, la colonne des noms reste LISIBLE (position CSS : sticky ; lu : {\"left\":27,\"right\":329,\"visible\":true,\"texte\":\"👤 Alain Pierre NguemnangGESPE\"})"
+          "phrase": "apres avoir pousse la grille a droite, la colonne des noms reste LISIBLE (position CSS : sticky ; lu : {\"left\":27,\"right\":329,\"visible\":true,\"texte\":\"👤 Mikep Kabuza NguemnangGESPE\"})"
         },
         {
           "ok": null,
@@ -139,7 +139,7 @@
             "left": 27,
             "right": 329,
             "visible": true,
-            "texte": "👤 Alain Pierre NguemnangGESPE"
+            "texte": "👤 Mikep Kabuza NguemnangGESPE"
           },
           "radar_ligne": "NICHT PLANBAR (71)"
         },

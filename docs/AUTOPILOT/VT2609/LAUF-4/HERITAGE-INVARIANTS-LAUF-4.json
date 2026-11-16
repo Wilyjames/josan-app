@@ -2716,7 +2716,7 @@
     "etat_source": "PROVED"
    },
    "etat": "jouable",
-   "formule": "acteur(refus) = Alex Nguefack sur Journal, Protokoll, cloche et Verlauf; mouvement compensatoire erfasst von le refuseur",
+   "formule": "acteur(refus) = Pezun Kufof sur Journal, Protokoll, cloche et Verlauf; mouvement compensatoire erfasst von le refuseur",
    "valeurs": [
     "le même objet (Schicht, Mitarbeiter, unité de Material, facture, véhicule) suivi par son identifiant dans chaque module qui le montre"
    ],

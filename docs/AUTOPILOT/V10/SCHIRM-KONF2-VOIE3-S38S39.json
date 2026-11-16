@@ -225,11 +225,11 @@
           "relu": "Yusuf Demir",
           "refuse": true
         },
-        "s38_seed_pose_Dorian_Frei": {
+        "s38_seed_pose_Ligimal_Tova": {
           "tente": {
             "ok": true
           },
-          "relu": "Dorian Frei",
+          "relu": "Ligimal Tova",
           "refuse": true
         },
         "s38_hint_avant_octroi": "⛔ Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen. · Bestätigungen (stellvertretend): Administrator, Geschäftsführung, Einsatzleitung",
@@ -262,7 +262,7 @@
             "verdikt": "ROUGE — aucune trace au Verlauf pour ce domaine"
           },
           {
-            "akt": "SEMIS — Wochenplan > B-A2-04 (Kasten deja present : true), « + Mitarbeiter » sur un jour, saisie du nom d'un temoin P-A2 (candidats : Yusuf Demir, Dorian Frei) dans « Gemeldet als »",
+            "akt": "SEMIS — Wochenplan > B-A2-04 (Kasten deja present : true), « + Mitarbeiter » sur un jour, saisie du nom d'un temoin P-A2 (candidats : Yusuf Demir, Ligimal Tova) dans « Gemeldet als »",
             "bildschirm": "Wochenplan — Kasten B-A2-04, detail du jour",
             "knopf": "+ Baustelle/+ Mitarbeiter ({\"ok\":true}) → saisie « Gemeldet als »",
             "gelesen": "aucun des candidats n'a ete accepte (voir mesures s38_seed_pose_*)",
@@ -378,9 +378,9 @@
         },
         "s39_semis_clic_speichern": false,
         "s39_kf_items_apres_semis": [
-          "MITARBEITER * — Mitarbeiter wählen — Alain Pierre Nguemnang Alex Nguefack Annie Begue Mitarbeiter X Artem Zuentin Azem ",
-          "🔒 Bahnarzt-Untersuchung 👤 ALAIN PIERRE NGUEMNANG 🔓 Öffnen (protokolliert) 🗑",
-          "🔒 Bahnarzt-Untersuchung 👤 ALAIN PIERRE NGUEMNANG 🔓 Öffnen (protokolliert) 🗑",
+          "MITARBEITER * — Mitarbeiter wählen — Mikep Kabuza Vegula Pezun Kufof Sezopen Bugede Mitarbeiter X Vasaf Bagunub Azem ",
+          "🔒 Bahnarzt-Untersuchung 👤 MIKEP KABUZA VEGULA 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 MIKEP KABUZA VEGULA 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Bahnarzt-Untersuchung 👤 T14-MA-B ⏳ 30.06.25 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Bahnarzt-Untersuchung 👤 T14-MA-B ⏳ 01.08.28 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Bahnarzt-Untersuchung 👤 P-R01-VOLLZEIT ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
@@ -395,22 +395,22 @@
           "🔒 Psychologische Untersuchung 👤 P-R01-BUERO ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Bahnarzt-Untersuchung 👤 P-R01-WERKSTUDENT ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Psychologische Untersuchung 👤 P-R01-WERKSTUDENT ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
-          "🔒 Bahnarzt-Untersuchung 👤 IONUȚ MARINESCU ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
-          "🔒 Psychologische Untersuchung 👤 IONUȚ MARINESCU ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
-          "🔒 Bahnarzt-Untersuchung 👤 AYŞE DEMIR ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
-          "🔒 Psychologische Untersuchung 👤 AYŞE DEMIR ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
-          "🔒 Bahnarzt-Untersuchung 👤 TOMASZ WÓJCIK ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
-          "🔒 Psychologische Untersuchung 👤 TOMASZ WÓJCIK ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
-          "🔒 Bahnarzt-Untersuchung 👤 P-A2-MA4 (DORIAN FREI) 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 PIDIN DOPIDUR ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 PIDIN DOPIDUR ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 SIGIL SADULIL ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 SIGIL SADULIL ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 LITEVUN FUFUN ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 LITEVUN FUFUN ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-A2-MA4 (LIGIMAL TOVA) 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Bahnarzt-Untersuchung 👤 NEUER MITARBEITER 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Bahnarzt-Untersuchung 👤 P-KETTE-S15-K2 🔓 Öffnen (protokolliert) 🗑",
           "🔒 Psychologische Untersuchung 👤 P-KETTE-S15-K2 🔓 Öffnen (protokolliert) 🗑"
         ],
-        "s39_verlauf_apres_saisie_extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 3 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Mitarbeiter X AZ Artem Zuentin AA Azem Alija BB Bertil Bornemann BB Besjan Berisha CH Cemal Hüroglu CT Chris Tekoh DH Dorian Hellmann DE Diffo Eya´ane Lili Nidelle DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Fabian Nack GL Garcia Lontsi GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Ha",
+        "s39_verlauf_apres_saisie_extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 3 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Mikep Kabuza Vegula AN Pezun Kufof AB Sezopen Bugede AK Mitarbeiter X AZ Vasaf Bagunub AA Litun Niris BB Joris Fernbach BB Sorifuk Nigokin CH Liluzi Gineme CT Fafones Sukava DH Enno Sandmark DE Batedi Bomudet´ane Lugomud Fumug DI Neniti Nefodu ES Vumor Fiparen EW Bekera Lozed EO Bodeso Dodudiv FA Zesefu Bavus FP Vafin Vusuvab FN Arvid Brachfeld GL Masetan Sokese GB Fakel Ridege HÖ Visufe Bodudo HA Ha",
         "s39_fuite_nom_fichier_a_la_saisie": null,
         "s39_clic_suppr": {
           "ok": false,
-          "motif": "kf-item Dorian Frei introuvable"
+          "motif": "kf-item Ligimal Tova introuvable"
         },
         "s39_reponse_suppr": null,
         "s39_items_apres_suppr": {
@@ -432,28 +432,28 @@
         },
         "akte_s39": [
           {
-            "akt": "SEMIS REEL — Medizin. Unterlagen > ＋ Hochladen, Mitarbeiter=Dorian Frei, Dokumenttyp=G25-Untersuchung, fichier REEL joint (P-KETTE-S39-KONF2-V3-g25.pdf), Speichern ; puis PROTOKOLL > Verlauf — recherche du nom du fichier dans la ligne dokument_erfasst",
+            "akt": "SEMIS REEL — Medizin. Unterlagen > ＋ Hochladen, Mitarbeiter=Ligimal Tova, Dokumenttyp=G25-Untersuchung, fichier REEL joint (P-KETTE-S39-KONF2-V3-g25.pdf), Speichern ; puis PROTOKOLL > Verlauf — recherche du nom du fichier dans la ligne dokument_erfasst",
             "bildschirm": "Medizin. Unterlagen (formulaire) puis Verlauf",
             "knopf": "＋ Hochladen(true) → upload(true) → Speichern(false)",
-            "gelesen": "document actif Dorian Frei present apres semis: true ; nom du fichier « P-KETTE-S39-KONF2-V3-g25.pdf » trouve dans le Verlauf a la saisie: false (extrait: null)",
+            "gelesen": "document actif Ligimal Tova present apres semis: true ; nom du fichier « P-KETTE-S39-KONF2-V3-g25.pdf » trouve dans le Verlauf a la saisie: false (extrait: null)",
             "verdikt": "ROUGE — le semis (upload) a echoue, impossible de lire la ligne 4"
           },
           {
-            "akt": "Administrator clique 🗑 sur la ligne « Dorian Frei », tape LÖSCHEN, clique OK — retrait REEL (le geste destructeur est joue, cible = temoin P-A2, pas un des 66 reels) ; puis Verlauf",
+            "akt": "Administrator clique 🗑 sur la ligne « Ligimal Tova », tape LÖSCHEN, clique OK — retrait REEL (le geste destructeur est joue, cible = temoin P-A2, pas un des 66 reels) ; puis Verlauf",
             "bildschirm": "Medizin. Unterlagen → boite « Medizinisches Dokument löschen? » → Verlauf",
-            "knopf": "🗑({\"ok\":false,\"motif\":\"kf-item Dorian Frei introuvable\"}) → LÖSCHEN → OK(null)",
+            "knopf": "🗑({\"ok\":false,\"motif\":\"kf-item Ligimal Tova introuvable\"}) → LÖSCHEN → OK(null)",
             "gelesen": "document retire de la liste active: true ; ligne Verlauf: null ; un acteur (« durch <Nom> ») est nomme: false",
             "verdikt": "ROUGE — retrait non confirme a l'ecran ou Verlauf sans acteur nomme"
           },
           {
-            "akt": "Recherche d'un ecran administrateur montrant la cloche recue par Dorian Frei (MA4) apres le retrait de SA piece",
-            "bildschirm": "aucun trouve — Dorian Frei n'a pas de compte de connexion propre (doctrine S10/S19-21, deja etablie aujourd'hui)",
+            "akt": "Recherche d'un ecran administrateur montrant la cloche recue par Ligimal Tova (MA4) apres le retrait de SA piece",
+            "bildschirm": "aucun trouve — Ligimal Tova n'a pas de compte de connexion propre (doctrine S10/S19-21, deja etablie aujourd'hui)",
             "knopf": "n/a",
             "gelesen": "aucun ecran de supervision des notifications par mitarbeiter localise avec les comptes Dispo disponibles",
             "verdikt": "kein Bildschirm — la cloche existe cote fonction (melde(), verifiee au banc) mais aucune surface d'ecran administrateur ne la rend lisible sans un compte de connexion propre au temoin"
           },
           {
-            "akt": "Dokumente & Scheine > Dorian Frei > Archivierte Dokumente > « 🗑 Endgültig löschen », motif obligatoire, confirmation OK — purge REELLE ; puis lecture de l'archive et du Verlauf pour verifier que « P-KETTE-S39-KONF2-V3-g25.pdf » a disparu PARTOUT",
+            "akt": "Dokumente & Scheine > Ligimal Tova > Archivierte Dokumente > « 🗑 Endgültig löschen », motif obligatoire, confirmation OK — purge REELLE ; puis lecture de l'archive et du Verlauf pour verifier que « P-KETTE-S39-KONF2-V3-g25.pdf » a disparu PARTOUT",
             "bildschirm": "Dokumente & Scheine — Archivierte Dokumente → boite « Dokument endgültig löschen? » → Verlauf",
             "knopf": "condition prealable manquante (archive non atteinte)",
             "gelesen": "archive apres purge: aucune section archivee (liste vide) ; nom du fichier absent de l'archive: true ; Verlauf: \"JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz B\" ; nom du fichier absent du Verlauf: true",
