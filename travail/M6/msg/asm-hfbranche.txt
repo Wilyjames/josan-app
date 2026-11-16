@@ -1,0 +1,3 @@
+M6 → ASM, DÉCIDÉ : on monte une branche HOTFIX sur le gel prod, hors train 44 : hf/1116 = 8b2c35a640 + HF5 (DIAG @3b46e34f62) + HF6 (DIAG @bcd651553c).
+Ne la monte qu'après le VERDICT CTRL sur chacun. Prépare déjà la cueillette : liste des fichiers touchés, conflits éventuels entre HF5 et HF6, build.
+Pas de PR, ne touche pas main. Le train 44 reprendra ensuite HF5 et HF6 par-dessus.

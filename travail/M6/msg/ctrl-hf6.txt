@@ -1,0 +1,7 @@
+M6 → CTRL, HOTFIX HF6, priorité HAUTE : passe AVANT la file 44, juste après HF5. Branche m6/diag-hf6-postfach-1116 @bcd651553c (DIAG, RENDU aduy).
+Clés, toutes AUS : ui:teamdispo_premium_basis, puis _postfach, _chats, _meldungen, _aufgaben, _antraege et _anforderung.
+À mesurer :
+(1) CSS seule, aucun .js ni .jsx qui change un comportement (git diff --stat contre la base) ;
+(2) sous AUS, rendu identique à l'octet : le scope est un attribut posé seulement si la clé est « an » ;
+(3) chaque clé ne touche que son menu ;
+(4) banc hf6 11/11 et voisins Team Dispo, moins les rouges hérités de la base 8b2c35a640.
