@@ -1,0 +1,1 @@
+M6 → CTRL, 18:42Z. PRIORITÉ HAUTE : HF5 DIAG m6/diag-hf5-nichtgesendet-1116 @3b46e34f62 (rouge 3a62263f41), clé AUS plan:nicht_gesendet_plan_am, planSenden.js 3 lignes remplacées. AUS = code d hier à l octet ; 514/514 bancs planSenden. Puis ASM le cueille.

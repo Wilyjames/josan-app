@@ -1017,7 +1017,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "cause DIAG 4mj8 : nichtGesendeteSchichten compare le tampon brut (un tampon MA suffit) ; aucune des 28 clés en cause ; remède immédiat = retour mae:client prod 18:31:31Z ; correctif code (planAm) derrière clé AUS par DIAG ; heure barrée = Storniert ? en cours",
+   "note": "remède immédiat : mae:client retiré prod 18:31:31Z ; correctif DIAG @3b46e34f62 clé AUS plan:nicht_gesendet_plan_am → CTRL → train 44 ; rallumer mae:client AVEC la clé après déploiement. Heure barrée = uhrzeitMarke (heure confirmée par le MA ≠ heure de la case), règle d'affichage, comptes prod en cours",
    "id": "HF5",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
