@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-16T07:07:47.712Z",
+ "erzeugtAm": "2026-11-16T22:40:36.624Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,20 +24,20 @@
   ]
  },
  "summe": {
-  "liens": 5378,
+  "liens": 5413,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8036,
   "gestesPorteurs": 5990,
   "liensOuverts": 5378,
   "liensFermes": 948,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 604,
+  "liensSansGeste": 35,
+  "portesSansGeste": 5,
+  "portesEcriture": 609,
   "chaines": 17,
   "portesCiteesInconnues": 54,
   "lectures": 14074,
-  "ancresIntrouvables": 217
+  "ancresIntrouvables": 213
  },
  "parJour": {
   "2026-11-26": {
@@ -125069,7 +125069,209 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "projektierungRepository.indexNeuAufbauen",
+   "modul": "projektierung",
+   "datei": "src/modules/projektierung/repository.js",
+   "zeile": 392,
+   "profile": [
+    "master",
+    "gf"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
+     "zeile": 537,
+     "ecran": "ProjektierungBereich",
+     "ansichten": [
+      "projekte"
+     ],
+     "ancres": [
+      "projektierung",
+      "projektierung-beispiel",
+      "projektierung-blatt",
+      "projektierung-datei",
+      "projektierung-fa",
+      "projektierung-gespeichert"
+     ]
+    }
+   ],
+   "liens": [
+    "projektierungRepository.indexNeuAufbauen>kv:state:eventlog",
+    "projektierungRepository.indexNeuAufbauen>lokal:verlauf:offen",
+    "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+    "projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+    "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+    "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+    "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions"
+   ]
+  },
+  {
+   "porte": "projektierungRepository.loeschen",
+   "modul": "projektierung",
+   "datei": "src/modules/projektierung/repository.js",
+   "zeile": 357,
+   "profile": [
+    "master",
+    "gf"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
+     "zeile": 532,
+     "ecran": "ProjektierungBereich",
+     "ansichten": [
+      "projekte"
+     ],
+     "ancres": [
+      "projektierung",
+      "projektierung-beispiel",
+      "projektierung-blatt",
+      "projektierung-datei",
+      "projektierung-fa",
+      "projektierung-gespeichert"
+     ]
+    }
+   ],
+   "liens": [
+    "projektierungRepository.loeschen>kv:state:eventlog",
+    "projektierungRepository.loeschen>lokal:verlauf:offen",
+    "projektierungRepository.loeschen>tabelle:app_state",
+    "projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+    "projektierungRepository.loeschen>tabelle:papierkorb",
+    "projektierungRepository.loeschen>tabelle:rechte_katalog",
+    "projektierungRepository.loeschen>tabelle:role_permissions"
+   ]
+  },
+  {
+   "porte": "projektierungRepository.regelwerkSpeichern",
+   "modul": "projektierung",
+   "datei": "src/modules/projektierung/repository.js",
+   "zeile": 422,
+   "profile": [
+    "master",
+    "gf"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
+     "zeile": 543,
+     "ecran": "ProjektierungBereich",
+     "ansichten": [
+      "projekte"
+     ],
+     "ancres": [
+      "projektierung",
+      "projektierung-beispiel",
+      "projektierung-blatt",
+      "projektierung-datei",
+      "projektierung-fa",
+      "projektierung-gespeichert"
+     ]
+    },
+    {
+     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
+     "zeile": 555,
+     "ecran": "ProjektierungBereich",
+     "ansichten": [
+      "projekte"
+     ],
+     "ancres": [
+      "projektierung",
+      "projektierung-beispiel",
+      "projektierung-blatt",
+      "projektierung-datei",
+      "projektierung-fa",
+      "projektierung-gespeichert"
+     ]
+    }
+   ],
+   "liens": [
+    "projektierungRepository.regelwerkSpeichern>kv:state:eventlog",
+    "projektierungRepository.regelwerkSpeichern>lokal:verlauf:offen",
+    "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+    "projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+    "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions"
+   ]
+  },
+  {
+   "porte": "projektierungRepository.regelwerkZuruecksetzen",
+   "modul": "projektierung",
+   "datei": "src/modules/projektierung/repository.js",
+   "zeile": 449,
+   "profile": [
+    "master",
+    "gf"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
+     "zeile": 548,
+     "ecran": "ProjektierungBereich",
+     "ansichten": [
+      "projekte"
+     ],
+     "ancres": [
+      "projektierung",
+      "projektierung-beispiel",
+      "projektierung-blatt",
+      "projektierung-datei",
+      "projektierung-fa",
+      "projektierung-gespeichert"
+     ]
+    }
+   ],
+   "liens": [
+    "projektierungRepository.regelwerkZuruecksetzen>kv:state:eventlog",
+    "projektierungRepository.regelwerkZuruecksetzen>lokal:verlauf:offen",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions"
+   ]
+  },
+  {
+   "porte": "projektierungRepository.speichern",
+   "modul": "projektierung",
+   "datei": "src/modules/projektierung/repository.js",
+   "zeile": 301,
+   "profile": [
+    "master",
+    "gf"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/projektierung/components/ProjektierungBereich.jsx",
+     "zeile": 249,
+     "ecran": "ProjektierungBereich",
+     "ansichten": [
+      "projekte"
+     ],
+     "ancres": [
+      "projektierung",
+      "projektierung-beispiel",
+      "projektierung-blatt",
+      "projektierung-datei",
+      "projektierung-fa",
+      "projektierung-gespeichert"
+     ]
+    }
+   ],
+   "liens": [
+    "projektierungRepository.speichern>kv:state:eventlog",
+    "projektierungRepository.speichern>lokal:verlauf:offen",
+    "projektierungRepository.speichern>tabelle:app_state",
+    "projektierungRepository.speichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.speichern>tabelle:papierkorb",
+    "projektierungRepository.speichern>tabelle:rechte_katalog",
+    "projektierungRepository.speichern>tabelle:role_permissions"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -127581,6 +127783,31 @@
     "projekteRepository.varianteVerwerfen>tabelle:papierkorb",
     "projekteRepository.varianteVerwerfen>tabelle:rechte_katalog",
     "projekteRepository.varianteVerwerfen>tabelle:role_permissions",
+    "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+    "projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+    "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+    "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+    "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>tabelle:app_state",
+    "projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+    "projektierungRepository.loeschen>tabelle:papierkorb",
+    "projektierungRepository.loeschen>tabelle:rechte_katalog",
+    "projektierungRepository.loeschen>tabelle:role_permissions",
+    "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+    "projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+    "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>tabelle:app_state",
+    "projektierungRepository.speichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.speichern>tabelle:papierkorb",
+    "projektierungRepository.speichern>tabelle:rechte_katalog",
+    "projektierungRepository.speichern>tabelle:role_permissions",
     "qmFreigabeRepository.freigabeErteilen>tabelle:app_state",
     "qmFreigabeRepository.freigabeErteilen>tabelle:kv_dateien_stand",
     "qmFreigabeRepository.freigabeErteilen>tabelle:papierkorb",
@@ -130670,6 +130897,31 @@
     "projekteRepository.varianteVerwerfen>tabelle:papierkorb",
     "projekteRepository.varianteVerwerfen>tabelle:rechte_katalog",
     "projekteRepository.varianteVerwerfen>tabelle:role_permissions",
+    "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+    "projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+    "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+    "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+    "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>tabelle:app_state",
+    "projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+    "projektierungRepository.loeschen>tabelle:papierkorb",
+    "projektierungRepository.loeschen>tabelle:rechte_katalog",
+    "projektierungRepository.loeschen>tabelle:role_permissions",
+    "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+    "projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+    "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>tabelle:app_state",
+    "projektierungRepository.speichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.speichern>tabelle:papierkorb",
+    "projektierungRepository.speichern>tabelle:rechte_katalog",
+    "projektierungRepository.speichern>tabelle:role_permissions",
     "qmFreigabeRepository.freigabeErteilen>tabelle:app_state",
     "qmFreigabeRepository.freigabeErteilen>tabelle:kv_dateien_stand",
     "qmFreigabeRepository.freigabeErteilen>tabelle:papierkorb",
@@ -133321,6 +133573,31 @@
     "projekteRepository.varianteVerwerfen>tabelle:papierkorb",
     "projekteRepository.varianteVerwerfen>tabelle:rechte_katalog",
     "projekteRepository.varianteVerwerfen>tabelle:role_permissions",
+    "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+    "projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+    "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+    "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+    "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>tabelle:app_state",
+    "projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+    "projektierungRepository.loeschen>tabelle:papierkorb",
+    "projektierungRepository.loeschen>tabelle:rechte_katalog",
+    "projektierungRepository.loeschen>tabelle:role_permissions",
+    "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+    "projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+    "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>tabelle:app_state",
+    "projektierungRepository.speichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.speichern>tabelle:papierkorb",
+    "projektierungRepository.speichern>tabelle:rechte_katalog",
+    "projektierungRepository.speichern>tabelle:role_permissions",
     "qmFreigabeRepository.freigabeErteilen>tabelle:app_state",
     "qmFreigabeRepository.freigabeErteilen>tabelle:kv_dateien_stand",
     "qmFreigabeRepository.freigabeErteilen>tabelle:papierkorb",
@@ -136858,6 +137135,31 @@
     "projekteRepository.varianteVerwerfen>tabelle:papierkorb",
     "projekteRepository.varianteVerwerfen>tabelle:rechte_katalog",
     "projekteRepository.varianteVerwerfen>tabelle:role_permissions",
+    "projektierungRepository.indexNeuAufbauen>tabelle:app_state",
+    "projektierungRepository.indexNeuAufbauen>tabelle:kv_dateien_stand",
+    "projektierungRepository.indexNeuAufbauen>tabelle:papierkorb",
+    "projektierungRepository.indexNeuAufbauen>tabelle:rechte_katalog",
+    "projektierungRepository.indexNeuAufbauen>tabelle:role_permissions",
+    "projektierungRepository.loeschen>tabelle:app_state",
+    "projektierungRepository.loeschen>tabelle:kv_dateien_stand",
+    "projektierungRepository.loeschen>tabelle:papierkorb",
+    "projektierungRepository.loeschen>tabelle:rechte_katalog",
+    "projektierungRepository.loeschen>tabelle:role_permissions",
+    "projektierungRepository.regelwerkSpeichern>tabelle:app_state",
+    "projektierungRepository.regelwerkSpeichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkSpeichern>tabelle:papierkorb",
+    "projektierungRepository.regelwerkSpeichern>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkSpeichern>tabelle:role_permissions",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:app_state",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:kv_dateien_stand",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:papierkorb",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:rechte_katalog",
+    "projektierungRepository.regelwerkZuruecksetzen>tabelle:role_permissions",
+    "projektierungRepository.speichern>tabelle:app_state",
+    "projektierungRepository.speichern>tabelle:kv_dateien_stand",
+    "projektierungRepository.speichern>tabelle:papierkorb",
+    "projektierungRepository.speichern>tabelle:rechte_katalog",
+    "projektierungRepository.speichern>tabelle:role_permissions",
     "qmFreigabeRepository.freigabeErteilen>tabelle:app_state",
     "qmFreigabeRepository.freigabeErteilen>tabelle:kv_dateien_stand",
     "qmFreigabeRepository.freigabeErteilen>tabelle:papierkorb",
@@ -138545,33 +138847,6 @@
   "kfa-r2": [
    "2026-11-27|mitarbeiter|funktion|kfa-r2#v3",
    "2026-12-01|mitarbeiter|tankgeld-mehrtaegig|M04#v3"
-  ],
-  "lohn-abzuege-vorschuss": [
-   "2026-11-26|gf|vorschuss-entscheiden|M01#v3",
-   "2026-11-26|gf|vorschuss-entscheiden|M14#v3",
-   "2026-11-26|teamleiter|funktion|teamleiter-antrag-urlaub#v3",
-   "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
-   "2026-11-27|gf|vorschuss-entscheiden|M07#v3",
-   "2026-11-28|mitarbeiter|funktion|mitarbeiter-vorschuss#v3"
-  ],
-  "lohn-buero-corbeille": [
-   "2026-11-26|gf|veraltet|bueroRepository.loeschen#kontrolle",
-   "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
-   "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle",
-   "2026-11-26|lohn|recht-entzogen|bueroRepository.loeschen#kontrolle",
-   "2026-11-26|lohn|recht-entzogen|bueroRepository.wiederherstellen#kontrolle",
-   "2026-11-26|qm|falscher-akteur|bueroRepository.loeschen#kontrolle"
-  ],
-  "lohn-stundenloehne": [
-   "2026-11-29|master|vue-oeffnen|loehne#v3",
-   "2026-12-03|lohn|lohnsatz-gueltig-ab|M03#v3",
-   "2026-12-03|lohn|lohnsatz-gueltig-ab|M08#v3",
-   "2026-12-03|lohn|t14-5-sigles-code|2026-11#v3",
-   "2026-12-03|lohn|t8-7-lohnsatz-schnitt|2026-12#v3",
-   "2026-12-07|qm|t7-9-lohn-lesen|2026-11#v3"
-  ],
-  "lohn-verlauf-exports": [
-   "2026-12-15|mitarbeiter|lohnabrechnung-lesen|M01#woche3"
   ],
   "machbarkeit.annehmen-0": [
    "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
