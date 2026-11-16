@@ -31,3 +31,6 @@ D. GÉNÉRÉ : 2 occurrences
    généré · 2 · src/diagnose/seiten-abdeckung.json — régénération par le gate-sweep (bloquée, DIAG)
 
 Total : 32 + 3 + 4 + 15 + 2 = 56.
+
+E. AJOUT M5 (5irx) — @78874b7fab
+   remplacé · 5 · src/__tests__/u-app1-d-1111/p056-lohnabrechnungen.test.js (4 lignes ; IDENTIQUE à la branche démo 2f5dc17e2c)

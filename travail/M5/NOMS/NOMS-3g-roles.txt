@@ -159,3 +159,5 @@ B. GARDÉ ET NEUTRALISÉ (83 fichiers, lus par un banc ou un script) — remplac
    neutralisé · 14 · docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2027-01-07.json · 80de92c1aed0be7aa024366267d6f861
    neutralisé · 8 · docs/AUTOPILOT/VT2609/LAUF-4/outils/K5/anker-welt.txt · 4a2d9f5fe2637918dde2d779a6f006ee
    neutralisé · 14 · docs/AUTOPILOT/f310-bericht-production-angewendet.json · a86164f71c3e7d104cc5d99762d8990d
+
+REMARQUE M5 (kr1l) : docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3-S38S39.json — une CLÉ de mesure contenait un nom ; elle est renommée (table fictive). Voulu, sans lecteur (s38-s39 écrit la clé, ne la lit pas).
