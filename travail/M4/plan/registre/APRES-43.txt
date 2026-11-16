@@ -42,3 +42,4 @@ A7-VERLUST-DATE | a7-und-verlust-browser rouge partout (prod comprise) depuis mi
 BANC-GRUPPE-BESTAETIGEN — banc NAV37 qui ouvre la conversation d'un groupe dans la Disposition jusqu'à la confirmation d'Unterweisung (16.11, M4)
 LIENS-LECTEUR-INJECTE — liens.mjs doit suivre schalterLeserSetzen (écritures réelles de v2:schalter_gemerkt invisibles depuis 840e7f4d3c) ; outil seul (16.11, M4)
 P49-LISTES-MAISON — LohnEinstellungen.jsx : 2 <select> natifs → composant maison (wortlaut-459 ①, rouge nommé au 42) (16.11, M4)
+PARCOURS-TITLE-ACTIF — 12 parcours.anforderung non désactivés portent « Noch keine Audit-Mappe angelegt. » (réserve 5.3 NAV37) ; infobulle seulement sur parcours.baustelle désactivé, ou texte neutre (16.11, M4)

@@ -861,3 +861,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T01:49:05Z (M4) — 42 : app-faute-und-paritaet E1 = banc à numéros de ligne figés, décalé de 3 par PN-19 (texte identique, md5 9d6eef2cf72c) → OUI au recalage (de préférence ancré sur la signature de la fonction), avec un mutant rouge. Porteur ASM.
 
 - 2026-11-16T02:10:47Z (M4) — 42, écran P49 Lohneinstellungen : n91 (€ à la main ×5 dans katalog.js) CORRIGÉ au 42 par euro(), ASM, CTRL, NAV37. wortlaut-459 ① (2 select natifs, plafond) NOMMÉ pour le 43 (P49-LISTES-MAISON), le banc n'est pas touché. Anciens nommés : pr-tl-c-01, pr-tl-c-02-03, n124 ①, wortlaut-459 ②.
+
+- 2026-11-16T02:27:16Z (M4) — 42 : NAV37 a renvoyé 5 corps de message vides (mauvais drapeau ; RÈGLE : relire la taille de chaque message après envoi). Visuel combiné : Échap réparé VU, compatibilité P104 et HeuteKarten VUE. « Für dich » ×1 et MaAbweichungMelden en Nur-Ansicht ACCEPTÉS SUR BANC (p104-*). Plaques : semis neutre en 20 min, sinon sur banc. Réserve 5.3 (infobulle sur des boutons actifs) NOMMÉE → APRES-43 PARCOURS-TITLE-ACTIF.
