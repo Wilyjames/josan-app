@@ -18,7 +18,7 @@ import LageplanZeichnung from "./LageplanZeichnung.jsx";
 
 const ZIELBREITE = 1600;
 
-export default function LageplanAbschnitt({ datei, anlagen, seitenzahl, blaetter, zeichnungen, onZeichnungen, nurLesen }) {
+export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl, blaetter, zeichnungen, onZeichnungen, nurLesen }) {
   const seiten = (anlagen || []).map((a) => a.seite);
   // La page offerte d'abord : l'annexe la plus dessinée (un Lageplan est fait
   // de traits ou d'une image, une annexe de texte n'en a presque pas).
@@ -60,6 +60,9 @@ export default function LageplanAbschnitt({ datei, anlagen, seitenzahl, blaetter
         <div className="sec-h"><span className="sec-n">🗺️</span><span className="sec-t">{tt("LAGEPLAN DES SICHERUNGSPLANS")}</span></div>
         <div className="sec-b">
           {!datei && <div className="hint">{tt("Zum Zeichnen im Lageplan bitte die Datei des Sicherungsplans erneut wählen. Sie wird nicht gespeichert.")}</div>}
+          {!datei && onDatei && <label>{tt("Sicherungsplan als PDF")}
+            <input className="inp" type="file" accept="application/pdf" data-anker="projektierung-lageplan-datei"
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; onDatei(f); }} /></label>}
           {datei && <>
             <label>{tt("Seite des Lageplans")}{" "}
               <select className="inp" data-anker="projektierung-lageplan-seite" value={seite || ""} onChange={(e) => seiteSetzen(Number(e.target.value) || null)}>

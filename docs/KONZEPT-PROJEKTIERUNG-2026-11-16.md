@@ -357,10 +357,28 @@ La clé se lit dans la carte `read_from` d'`app_config`, comme toutes les autres
 
 Le reste du tableau de la section 10 bis (droits d'écriture, Verlauf, notifications, sauvegarde, migration) vient avec l'enregistrement des dossiers, qui n'est pas encore écrit.
 
+## 10 quater Le stockage : clés, sauvegarde, droits
+
+Accord d'intégration du 16.11.2026 : stockage en KV maintenant, tables plus tard (avec la migration de droits). Le SQL préparé pour ces tables est rangé hors des migrations : `docs/projektierung/sql-vorbereitet/`. Aucune migration n'est livrée par ce lot.
+
+| Clé | Contenu | Lit | Écrit |
+|---|---|---|---|
+| `state:projektierung_index` | la liste légère des dossiers (numéro, état, version, Planer, Planprüfer, dates) | les profils qui voient le module | les profils qui écrivent le Wochenplan (`darfSchreiben("plan")` : master, chefin, einsatzleiter, et la surcharge des Stammdaten) |
+| `projektierung:dossier:<id>` | un dossier par clé : le plan lu, les saisies, les réglages, les acquittements, le fil, le plan contrôlé, le dessin. Jamais le PDF. | les mêmes | les mêmes |
+| `state:projektierung_regelwerk` | les réglages de la maison (paramètres de `regelwerk.js`, bornes contrôlées) | les mêmes | master et chefin (à décider avec la migration de droits ; aujourd'hui la même porte « plan ») |
+
+La famille des dossiers ne porte pas le préfixe `state:` : le garde-fou de sauvegarde n'admet sous ce préfixe que des clés fixes, et une famille entre dans la photo par son index, comme `chat:konv:*`. Trois fichiers partagés portent le stockage, sans une ligne de plus :
+
+- `src/lib/backup.js` : les deux clés fixes dans `ZUSATZ_BACKUP_KEYS` (sauvegardées, hors de la portée du reset) ; la famille emportée par son index dans `sammleBackup` ; à la restauration, un dossier est écrit avant l'index qui le désigne, et un dossier né après la photo s'en va (`schreibOrdnung`, `blobsDerFamilie`) ;
+- `src/modules/verlauf/aktionen.js` : cinq libellés `projektierung_*`, en allemand ;
+- banc : `src/modules/projektierung/__tests__/sicherung.test.js`.
+
+Écriture : une file par dossier, verrou optimiste (un dossier changé ailleurs entre-temps n'est jamais écrasé : l'écran le dit et cesse d'écrire), porte d'écriture « plan », une ligne au Verlauf par geste.
+
 ## 11 Ce que le module ne fait pas encore
 
-- **Enregistrer.** Le dossier vit dans la page : il se perd à sa fermeture, et l'écran le dit. Le stockage est écrit et mesuré (KV, verrou optimiste, journal) mais n'est pas posé : il demande trois fichiers partagés (sauvegarde, libellés du Verlauf, démo) et un droit serveur, à décider par l'intégration.
-- **Les branchements de la section 10 bis** (bouton dans la Schicht, Verlauf, notifications, registre des documents, besoin de matériel, contrôle de l'effectif) : ils touchent des fichiers partagés et viennent avec l'enregistrement.
+- **Le droit serveur du stockage.** Les dossiers s'enregistrent (section 10 quater), mais leurs clés ne sont encore dans aucune matrice de droits du serveur : tant que la migration de droits (lot à part) n'est pas posée, la clé `projektierung:modul` reste éteinte en production. La sortie d'usine ne vide pas encore les dossiers (`modules/demo/global.js` n'est pas touché).
+- **Les branchements de la section 10 bis** (bouton dans la Schicht, notifications, registre des documents, besoin de matériel, contrôle de l'effectif) : ils touchent des fichiers partagés et restent à poser.
 - **Le dessin dans le PDF.** La Projektierung dessinée sur le Lageplan existe à l'écran ; la feuille PDF garde son schéma synthétique à l'échelle.
 - **L'écriture dans le SiPla-Workflow de la DB** : pas d'accès ; l'app prépare les valeurs à recopier.
 - **Les SiPla scannés** ou d'un autre Vordruck que 132.0118V10 : refusés avec le motif.
@@ -503,7 +521,7 @@ Ce qui reste une saisie, faute de source publique (à fournir par le propriétai
 4. `blatt.js`, `blattPlan.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique à l'échelle. **Fait** : une feuille sort pour chacun des 19 cas du corpus.
 5. Les écrans, derrière la clé éteinte. **Fait** : dossier, réglages, système et matériel, autres Projektierungen, dessin, Lf (section 12 ter). Les branchements de la section 10 bis restent à poser.
 5 bis. La généralisation (section 12 bis) : tableaux officiels, paramètres, toutes les mesures du catalogue, Feste Absperrung, signalisation Lf, et leurs réglages à l'écran. **Fait** : 197 bancs dans le module, les 23 tableaux signés toujours conformes.
-6. Le stockage. **Écrit et mesuré, pas posé** : il attend la décision d'intégration sur les fichiers partagés et le droit serveur.
+6. Le stockage. **Fait** en KV (section 10 quater) ; le droit serveur et les tables viennent avec la migration de droits, lot à part.
 7. Le dessin sur plan : fond, pictogrammes, déplacement, calage. **Fait** à l'écran ; son report dans la feuille PDF reste à faire.
 
 Les étapes 1 à 4 donnent déjà, hors écran, un SiPla en entrée et une feuille juste en sortie.

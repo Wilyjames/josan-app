@@ -136,6 +136,8 @@ describe("④ le dessin sur le plan", () => {
     const text = html(LageplanAbschnitt, { datei: null, anlagen: [], seitenzahl: 0, blaetter: t.plan.blaetter, zeichnungen: {}, onZeichnungen: () => {} });
     expect(text).toContain("bitte die Datei des Sicherungsplans erneut wählen");
     expect(html(LageplanAbschnitt, { datei: null, anlagen: [], seitenzahl: 0, blaetter: [], zeichnungen: {}, onZeichnungen: () => {} })).toBe("");
+    // Un dossier rouvert n'a plus son PDF (il n'est jamais gardé) : l'écran offre de le choisir, pour le dessin seulement.
+    expect(marke(html(LageplanAbschnitt, { datei: null, onDatei: () => {}, anlagen: [], seitenzahl: 0, blaetter: t.plan.blaetter, zeichnungen: {}, onZeichnungen: () => {} }), "projektierung-lageplan-datei")).toBe(true);
   });
 });
 

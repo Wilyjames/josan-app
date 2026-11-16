@@ -792,7 +792,7 @@ export const AKTION_LABEL = {
   push_geraet_eingetragen: "Push auf diesem Gerät eingeschaltet",
   projekt_angelegt: "Projekt angelegt",
   projekt_geaendert: "Projekt geändert",
-  projekt_geloescht: "Projekt gelöscht",
+  projekt_geloescht: "Projekt gelöscht", projektierung_dossier_gespeichert: "Projektierung gespeichert", projektierung_dossier_geloescht: "Projektierung gelöscht", projektierung_index_neu_aufgebaut: "Liste der Projektierungen neu aufgebaut", projektierung_regelwerk_gespeichert: "Rechenregeln der Projektierung gespeichert", projektierung_regelwerk_zurueckgesetzt: "Rechenregeln der Projektierung zurückgesetzt",   // 16.11.2026 · Projektierung (modules/projektierung/repository.js)
   protokolle_geloescht: "Protokolle gelöscht",
   psa_artikel_angelegt: "PSA-Artikel angelegt",
   psa_artikel_geaendert: "PSA-Artikel geändert",

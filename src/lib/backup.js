@@ -352,7 +352,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   // se range ici. Hors de la photo, une restauration rendrait les tranches de
   // la sauvegarde avec le compteur de la maison écrasée, et la borne se
   // croirait déjà atteinte sur une fenêtre désormais vide.
-  "state:eventlog_stand", "state:wa_ohne",   // 06.11.2026 · LAUF 4 ma-erreichbarkeit tour 10 (MJ4) : state:wa_ohne, la liste des orphelines à l'envoi, compagne de state:wa (planSenden.js, 20261113432940 au 39, ex-20261106150500) — hors de la photo, une restauration rendrait les heures d'envoi SANS leurs listes (l'orpheline devenue livrable passerait pour reçue) ; sauvegarde seule, pas STATE_KEYS : la sortie d'usine remet state:wa à zéro, une liste sans clé d'envoi ne dit plus rien
+  "state:projektierung_index", "state:projektierung_regelwerk", /* 16.11.2026 · Projektierung : l'index des dossiers (leur famille projektierung:dossier:* suit par lui, comme chat:konv:*) et les réglages de la maison ; le reset n'y touche pas */ "state:eventlog_stand", "state:wa_ohne",   // 06.11.2026 · LAUF 4 ma-erreichbarkeit tour 10 (MJ4) : state:wa_ohne, la liste des orphelines à l'envoi, compagne de state:wa (planSenden.js, 20261113432940 au 39, ex-20261106150500) — hors de la photo, une restauration rendrait les heures d'envoi SANS leurs listes (l'orpheline devenue livrable passerait pour reçue) ; sauvegarde seule, pas STATE_KEYS : la sortie d'usine remet state:wa à zéro, une liste sans clé d'envoi ne dit plus rien
 ];
 
 /** Tout ce qu'une photo du KV doit emporter. */
@@ -823,7 +823,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   // Les pièces et les vignettes sont des blobs : vagues plus étroites.
   // F12a : une ligne { id, name } se lit par son id — plus de
   // « file:[object Object] », la pièce est emportée.
-  await mitnehmen(fileindexIds(keys["state:fileindex"]).map((fileId) => "file:" + fileId), 6);
+  await mitnehmen(fileindexIds(keys["state:fileindex"]).map((fileId) => "file:" + fileId), 6); await mitnehmen(fileindexIds(keys["state:projektierung_index"]).map((id) => "projektierung:dossier:" + id), 6);   // 16.11.2026 · Projektierung : un dossier par clé, emporté par son index
   await mitnehmen(((keys["app:stammdaten"] && keys["app:stammdaten"].mitarbeiter) || []).map((m) => "foto:" + m.id), 12);
   // R25 (03.09.2026, agents) — MÊME TROU QUE DANS LA PHOTOGRAPHIE DE LA DÉMO :
   //  sous `foto:` vivent DEUX familles, les Mitarbeiter (`foto:<ma.id>`,
@@ -1630,8 +1630,8 @@ export async function backupAbgelehnt({ grund, datei = null, wer = null, obj = n
 /** Les blobs d'abord, leurs index ensuite, l'index du plan en dernier : un
  *  lecteur qui arrive au milieu ne trouve jamais une référence morte. */
 const schreibOrdnung = (k) => {
-  if (k.startsWith("file:") || k.startsWith("chat:konv:") || k.startsWith("foto:")) return 0;
-  if (k === "state:fileindex" || k === "state:chatindex") return 2;
+  if (k.startsWith("file:") || k.startsWith("chat:konv:") || k.startsWith("foto:") || k.startsWith("projektierung:dossier:")) return 0;
+  if (k === "state:fileindex" || k === "state:chatindex" || k === "state:projektierung_index") return 2;
   if (k.startsWith("plan:week:")) return 3;
   if (k === "plan:index") return 4;
   return 1;
@@ -1821,7 +1821,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   if ("state:fileindex" in keys)
     blobsDerFamilie(await sGet("state:fileindex", []), keys["state:fileindex"], "file:");
   if ("state:chatindex" in keys)
-    blobsDerFamilie(await sGet("state:chatindex", []), keys["state:chatindex"], "chat:konv:");
+    blobsDerFamilie(await sGet("state:chatindex", []), keys["state:chatindex"], "chat:konv:"); if ("state:projektierung_index" in keys) blobsDerFamilie(await sGet("state:projektierung_index", []), keys["state:projektierung_index"], "projektierung:dossier:");   // 16.11.2026 · Projektierung : un dossier né après la photo part avec la restauration, comme un fil de chat
   if ("app:stammdaten" in keys) {
     const jetzt = ((await sGet("app:stammdaten", null) || {}).mitarbeiter || []).map((m) => m && m.id).filter(Boolean);
     const dann = (((keys["app:stammdaten"] || {}).mitarbeiter) || []).map((m) => m && m.id).filter(Boolean);

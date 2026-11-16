@@ -11,11 +11,14 @@
 //
 //  Tout passe par le DOSSIER (dossier.js) : ce que le planificateur saisit,
 //  règle ou acquitte y laisse une ligne, et la feuille ne sort qu'après le
-//  contrôle par une deuxième personne (DossierAblauf.jsx). Tant que
-//  l'enregistrement du module n'est pas posé, le dossier vit dans la page :
-//  il se perd à la fermeture, et l'écran le dit.
+//  contrôle par une deuxième personne (DossierAblauf.jsx).
+//
+//  Chaque changement du dossier est enregistré (repository.js) : l'un après
+//  l'autre, avec l'état lu, de sorte qu'un dossier changé entre-temps par
+//  quelqu'un d'autre n'est jamais écrasé — l'écran le dit et ne réécrit plus.
+//  Le PDF, lui, n'est jamais enregistré.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import SchirmKopf from "../../schale/components/SchirmKopf.jsx";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
@@ -27,6 +30,8 @@ import { hinweisText } from "../hinweisText.js";
 import { offeneSipla, schichtenZumPlan } from "../wochenplan.js";
 import { kmText } from "../schema.js";
 import { PARAMETER } from "../regelwerk.js";
+import { dossierIdNeu, projektierungRepository } from "../repository.js";
+import { berlinZeit } from "../../../lib/dates.js";
 import DossierAblauf from "./DossierAblauf.jsx";
 import SystemAbschnitt from "./SystemAbschnitt.jsx";
 import WeitereAbschnitt from "./WeitereAbschnitt.jsx";
@@ -65,28 +70,86 @@ const REFUS_SATZ = {
   akteur_fehlt: "Ohne den Namen des Bearbeiters wird nichts in das Dossier eingetragen.",
   feld_unbekannt: "Diese Angabe gehört nicht zum Dossier.",
 };
+// Ce que l'enregistrement refuse, dit à l'écran. Le dossier reste alors dans la page.
+const SPEICHER_SATZ = {
+  konflikt: "Dieses Dossier wurde inzwischen an anderer Stelle geändert. Es wird hier nicht mehr gespeichert, bitte neu öffnen.",
+  nicht_frisch_gelesen: "Der Speicher ist gerade nicht erreichbar, das Dossier wurde nicht gespeichert.",
+  keine_berechtigung: "Dieses Profil darf Projektierungen nicht speichern.",
+  zu_gross: "Das Dossier ist zu groß und wurde nicht gespeichert.",
+  nicht_gefunden: "Dieses Dossier gibt es im Speicher nicht mehr.",
+  dossier_unlesbar: "Das gespeicherte Dossier ist nicht lesbar.",
+  akteur_fehlt: "Ohne den Namen des Bearbeiters wird nichts in das Dossier eingetragen.",
+};
+const SPEICHER_UNBEKANNT = "Das Dossier wurde nicht gespeichert.";
+const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", geprueft: "geprüft", exportiert: "exportiert" };
 const zelle = (v) => (v == null ? "—" : v === "gestrichen" ? "—" : String(v));
 const jetzt = () => new Date().toISOString();
-const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `pj-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
-// Les réglages de la maison : vides tant que l'enregistrement du module n'est pas posé.
-const HAUS = Object.freeze({});
+const KEIN_HAUS = Object.freeze({});
 
-export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, firma }) {
-  const [dossier, setDossier] = useState(null);
+export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma }) {
+  const [dossier, setDossierRoh] = useState(null);
+  const [haus, setHaus] = useState(KEIN_HAUS);
+  const [liste, setListe] = useState([]);
+  const [speicher, setSpeicher] = useState({ fehler: null, stand: null });
+  const stand = useRef(null);
+  const kette = useRef(Promise.resolve());
   const [datei, setDatei] = useState(null);
   const [lesung, setLesung] = useState(null);
   const [liest, setLiest] = useState(false);
-  const [zeichnungen, setZeichnungen] = useState({});
   const akteur = useMemo(() => {
     const name = akteurPerson(akteurName) || akteurPerson(verlaufAkteur());
     return name ? { id: name, name } : null;
   }, [akteurName]);
   const weeks = useMemo(() => (data && Array.isArray(data.weeks) ? data.weeks : []), [data]);
   const offen = useMemo(() => offeneSipla(weeks, dossier ? [dossier.nummer] : []), [weeks, dossier]);
-  const plan = useMemo(() => (dossier ? planVon(dossier, { haus: HAUS }) : null), [dossier]);
+  const plan = useMemo(() => (dossier ? planVon(dossier, { haus }) : null), [dossier, haus]);
   const m = useMemo(() => (dossier ? modellMitKorrekturen(dossier.modell, dossier.korrekturen) : null), [dossier]);
   const schichten = useMemo(() => (dossier ? schichtenZumPlan(weeks, dossier.modell.kopf) : null), [weeks, dossier]);
   const optionen = (dossier && dossier.optionen) || {};
+  const zeichnungen = (dossier && dossier.zeichnungen) || {};
+
+  async function listeLaden() {
+    try { const r = await projektierungRepository.auflisten(); if (!r.fehler) setListe(r.eintraege || []); } catch { /* la liste reste celle d'avant */ }
+  }
+  // Au montage : les dossiers enregistrés et les réglages de la maison.
+  useEffect(() => {
+    let lebt = true;
+    (async () => {
+      try {
+        const [l, r] = await Promise.all([projektierungRepository.auflisten(), projektierungRepository.regelwerkLesen()]);
+        if (!lebt) return;
+        if (!l.fehler) setListe(l.eintraege || []);
+        if (!r.fehler && r.werte && Object.keys(r.werte).length) setHaus(r.werte);
+      } catch { /* sans stockage, l'écran calcule quand même */ }
+    })();
+    return () => { lebt = false; };
+  }, []);
+
+  /** Le dossier change : il se montre tout de suite et s'enregistre à la suite des précédents. */
+  function setDossier(neu) {
+    setDossierRoh(neu);
+    if (!neu) return;
+    kette.current = kette.current.then(async () => {
+      try {
+        const r = await projektierungRepository.speichern({ dossier: neu, stand: stand.current, akteur, rolle: drole || null });
+        if (r.fehler) { setSpeicher({ fehler: r.fehler, stand: stand.current }); return; }
+        stand.current = r.stand;
+        setSpeicher({ fehler: null, stand: r.stand });
+        if (!r.unveraendert) listeLaden();
+      } catch { setSpeicher({ fehler: "nicht_frisch_gelesen", stand: stand.current }); }
+    });
+  }
+
+  async function oeffnen(id) {
+    await kette.current;
+    try {
+      const r = await projektierungRepository.laden(id);
+      if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); listeLaden(); return; }
+      stand.current = r.stand;
+      setSpeicher({ fehler: null, stand: r.stand });
+      setDossierRoh(r.dossier); setDatei(null); setLesung(null);
+    } catch { if (toast) toast(tt(SPEICHER_SATZ.nicht_frisch_gelesen)); }
+  }
   const imEntwurf = Boolean(dossier) && dossier.zustand === ZUSTAND.ENTWURF;
   const gesperrt = !imEntwurf;
 
@@ -98,6 +161,17 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     return true;
   }
 
+  /** Le PDF d'un dossier rouvert, pour le dessin seulement : il n'est toujours pas gardé. */
+  async function planDateiWaehlen(f) {
+    if (!f) return;
+    try {
+      const pdfjs = await pdfjsLaden();
+      const doc = await pdfjs.getDocument({ data: new Uint8Array(await f.arrayBuffer()), verbosity: 0 }).promise;
+      setDatei(f);
+      setLesung({ unklar: 0, seitenzahl: doc.numPages });
+    } catch { if (toast) toast(tt("Die Datei konnte nicht gelesen werden.")); }
+  }
+
   async function dateiLesen(f) {
     if (!f) return;
     setLiest(true);
@@ -105,12 +179,15 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       const pdfjs = await pdfjsLaden();
       const { seiten, unklareKaestchen } = await siplaSeiten(pdfjs, await f.arrayBuffer());
       const modell = siplaModell(seiten);
-      const r = dossierAnlegen({ id: neueId(), modell, datei: { name: f.name }, akteur, zeit: jetzt() });
+      const r = dossierAnlegen({ id: dossierIdNeu(), modell, datei: { name: f.name }, akteur, zeit: jetzt() });
       if (r.fehler) {
         if (toast) toast(tt(r.fehler === "akteur_fehlt" ? REFUS_SATZ.akteur_fehlt : "Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10."));
         return;
       }
-      setDossier(r.dossier); setDatei(f); setZeichnungen({});
+      await kette.current;
+      stand.current = null;
+      setDatei(f);
+      setDossier(r.dossier);
       setLesung({ unklar: unklareKaestchen.length, seitenzahl: seiten.length });
     } catch {
       if (toast) toast(tt("Die Datei konnte nicht gelesen werden."));
@@ -120,7 +197,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   return (
     <div data-anker="projektierung">
       <SchirmKopf titel="Projektierung" anker="projektierung"
-        sub="Aus dem Sicherungsplan werden die Annäherungsstrecken, die Projektierungsblätter und die Stücklisten berechnet. Die Datei wird nur in diesem Browser gelesen und nicht gespeichert." />
+        sub="Aus dem Sicherungsplan werden die Annäherungsstrecken, die Projektierungsblätter und die Stücklisten berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon." />
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📅</span>
@@ -151,7 +228,15 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
             {m.kopf.inKraft && m.kopf.ausserKraft && <>{" · "}{tt("gültig")} {m.kopf.inKraft.datum} {m.kopf.inKraft.uhrzeit} – {m.kopf.ausserKraft.datum} {m.kopf.ausserKraft.uhrzeit}</>}
             {lesung && lesung.unklar > 0 && <>{" · "}<span className="kf-chip orange">{tt("Kästchen nicht eindeutig lesbar")}: {lesung.unklar}</span></>}
           </div>}
-          {dossier && <div className="hint" data-anker="projektierung-nicht-gespeichert">{tt("Dieses Dossier ist noch nicht gespeichert, es geht mit dem Schließen der Seite verloren.")}</div>}
+          {dossier && speicher.fehler && <div className="hint" data-anker="projektierung-nicht-gespeichert"><span className="kf-chip orange">{tt("nicht gespeichert")}</span>{" "}{tt(SPEICHER_SATZ[speicher.fehler] || SPEICHER_UNBEKANNT)}</div>}
+          {dossier && !speicher.fehler && speicher.stand && <div className="hint" data-anker="projektierung-gespeichert">{tt("Gespeichert")}{speicher.stand.geaendert ? <>{" · "}<span className="tnum">{berlinZeit(speicher.stand.geaendert)}</span></> : null}</div>}
+          {liste.length > 0 && <div className="table-scroll" data-anker="projektierung-liste"><table className="tbl"><thead><tr>
+            <th>{tt("Gespeicherte Projektierung")}</th><th>{tt("Zustand")}</th><th className="r">{tt("Version")}</th><th>{tt("Planer")}</th><th>{tt("Planprüfer")}</th><th>{tt("Geändert")}</th><th /></tr></thead>
+            <tbody>{liste.map((e) => (
+              <tr key={e.id}><td className="b">{e.nummer}</td><td>{tt(ZUSTAND_WORT[e.zustand] || "Entwurf")}</td><td className="r tnum">{e.version}</td>
+                <td>{e.planer ? e.planer.name : "—"}</td><td>{e.pruefer ? e.pruefer.name : "—"}</td><td className="tnum">{e.geaendert ? berlinZeit(e.geaendert) : "—"}</td>
+                <td>{dossier && dossier.id === e.id ? tt("geöffnet") : <button className="linkbtn" data-anker="projektierung-oeffnen" onClick={() => oeffnen(e.id)}>{tt("Öffnen")}</button>}</td></tr>))}
+            </tbody></table></div>}
         </div>
       </section>
 
@@ -169,7 +254,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         </div>
       </section>}
 
-      {dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={HAUS} onDossier={setDossier} toast={toast} firma={firma} />}
+      {dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={haus} onDossier={setDossier} toast={toast} firma={firma} />}
 
       {plan && <section className="sec" data-anker="projektierung-regeln">
         <div className="sec-h"><span className="sec-n">⚙️</span><span className="sec-t">{tt("RECHENREGELN")}</span></div>
@@ -235,8 +320,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       {plan && <WeitereAbschnitt modell={m} plan={plan} optionen={optionen} setzen={setzen} gesperrt={gesperrt} toast={toast}
         blattAngaben={blattOptionen(dossier, { firma: firma || "" })} />}
 
-      {plan && plan.blaetter.length > 0 && <LageplanAbschnitt datei={datei} anlagen={m.anlagen} seitenzahl={lesung ? lesung.seitenzahl : 0}
-        blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={setZeichnungen} nurLesen={false} />}
+      {plan && plan.blaetter.length > 0 && <LageplanAbschnitt datei={datei} onDatei={planDateiWaehlen} anlagen={m.anlagen} seitenzahl={lesung ? lesung.seitenzahl : 0}
+        blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => setDossier({ ...dossier, zeichnungen: z })} nurLesen={gesperrt} />}
 
       {schichten && <section className="sec" data-anker="projektierung-schichten">
         <div className="sec-h"><span className="sec-n">🔗</span><span className="sec-t">{tt("SCHICHTEN ZU DIESEM PLAN")} ({schichten.schichten.length})</span></div>
