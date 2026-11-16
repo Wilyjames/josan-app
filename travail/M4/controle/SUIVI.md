@@ -1706,3 +1706,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 01:31Z — r3638 monde 7748d479e6 (A.mig, banc seul, +433650 dans NACH_LOTB) : CONFORME. 0 assert ; 20 sautés → 20/20 ; b7 3/3 en monde complet (weltAufbauen). LISTE-42 inchangée.
 
 ## 01:33Z — GEL 42 = 7748d479e6 (avance rapide depuis 0cbd87fa97, 1 commit = r3638 monde CONFORME, OUI M4 ge26). Ancêtre vérifié. LISTE-42 inchangée (225f08f32e7a).
+
+## 01:41Z — recalage audit2 627dd4622d : CONFORME (patch-id preuve c3deb1367dcd identique ; 1 ligne ; 8/8).
+## 01:41Z — P104 8ae8eebee0 (6 cerises M3) : CONFORME. patch-id ×6 = sources ; E64 0 ; 0 migration ; 0 assert retiré ; graphe d'import changé (backendFlag) → 11 IIFE compris : 86/86 (510) ; build ; echtzeit ; ESLint 1 erreur ANCIENNE (saveFile, 643d aussi).
