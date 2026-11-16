@@ -3615,7 +3615,7 @@ function PasswordModal({onClose,toast,demo}){
       <button type="button" className="linkbtn" onClick={()=>setShow(s=>!s)}>{show?"🙈 "+tt("verbergen"):"👁 "+tt("Passwort anzeigen")}</button>
       {err&&<div className="hint" style={{color:kvFarbe(C.red)}}>{err}</div>}
       <div className="m-actions"><button className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
-        <button className="btn-prim" style={{width:"auto"}} disabled={busy} onClick={save}>{busy?"…":tt("Passwort speichern")}</button></div>
+        <button className="btn-prim" data-anker="konto-passwort-speichern" style={{width:"auto"}} disabled={busy} onClick={save}>{busy?"…":tt("Passwort speichern")}</button></div>
     </div></div>);
 }
 
@@ -9887,7 +9887,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(tagGeplant(D))act.push(d);}
     return(<div key={bi} id={`kasten-${wi}-${bi}`} className="bcard k2">
       <div className="k2-head"><span className="k2-rail"/>
-        <label className="k2-name-edit" title={tt("Baustellen-Name bearbeiten")}>
+        <label className="k2-name-edit" data-anker="einsatzleiter-plan-kasten-nommer" data-id={bi} title={tt("Baustellen-Name bearbeiten")}>
           <span className="k2-name-label">✎ {tt("Baustellen-Name")}</span>
           <StabilesFeld data-anker="kasten-titel" spaetMs={400} className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
             readOnly={nurLesen||!!kastenUrteil(bi)} title={kastenUrteil(bi)||(nurLesen?tt(NUR_LESEN_PLAN):undefined)} onFocus={e=>titelFokus(bi,e)} onBlur={e=>titelSitzt(bi,e)}

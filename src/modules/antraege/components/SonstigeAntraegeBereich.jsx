@@ -333,7 +333,7 @@ export function PapierkorbKarte({ a, sa, drole, toast, mitarbeiter = [] }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
-    <div className="kf-item grau">
+    <div className="kf-item grau" data-anker="antrag.papierkorb" data-id={a.id}>
       <div className="kf-item-h">
         <b className="kf-item-t">🗑 {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
         <span className="grow" />
