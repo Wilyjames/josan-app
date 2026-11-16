@@ -38,3 +38,10 @@ Relecture paiea39-r (15:56Z) : correctif festsatz SÛR (86se 15:50Z) ; 6 rouges 
 - RÈGLE DE PAIE DÉCIDÉE PAR M5 (à voir par M6 au CTRL) : un jour AJOUTÉ par la maison à sa liste vaut sur tous les chantiers ; un jour RETIRÉ par la maison ne retire rien à la loi d'un autre Land.
 - Mois passés : inchangés (le Land est daté, à partir du 1er du mois en cours ; pas de saisie rétroactive).
 - Sans Land saisi (prod d'aujourd'hui) : 0 écart.
+
+## P1 P54 (b) plancher des congés (M5, 16.11.2026 20:54Z) · m3/t44-p1-p54b-1116 @5d9a910bde · interrupteur lohn:urlaub_mindest_teilzeit (AUS)
+- Règle (DÉCIDÉ M5, e4y7) : droit annuel = max(droit d'aujourd'hui, 20), dans l'unité de l'app (1 jour = 1 jour du lundi au vendredi, pour tous ; verwaltung/logic.js:1093). 20 = 4 semaines (BUrlG §3). null reste null. Jamais d'arrondi vers le bas.
+- Sous AN, le droit MONTE pour : tout Teilzeit au défaut (12 → 20) ; toute saisie à la main sous 20, **Vollzeit compris** (conforme à la loi). Vollzeit au défaut (24) et saisies ≥ 20 : inchangés.
+- Montants touchés : Resturlaub, Urlaubsabgeltung à la sortie, Urlaubsentgelt des jours pris ; gris du champ dans les Stammdaten (vertragsAnspruch).
+- La bascule va au propriétaire (argent).
+- Hors lot, au DIAG : les Minijobs (droit null aujourd'hui) ont aussi droit à 4 semaines selon le BUrlG ; et la question de l'unité (« Arbeitstage pro Woche ») reste posée au propriétaire (fgcy).
