@@ -888,7 +888,7 @@ const _planungRepositoryRoh = {
   //  17 h 52, la KW 42 du classeur 8 effacée). Un lecteur qui ne remplace pas
   //  l'écran passe `{ basis: false }` ; l'écran qui adopte une semaine lue
   //  ainsi la retient par `planBasisUebernehmen`.
-  async readWeek(tag, { basis = true } = {}) {
+  async readWeek(tag, { basis = true } = {}) { const { ohneKv = false } = arguments[1] || {};   /* P122 : option lue comme writeWeekZusammengefuehrt lit les siennes — la signature ne bouge pas (bancs sim5 et umzug d9 la citent) */
     if ((await planungBackendBereit()) !== "tables") {
       const w = await kv.readWeek(tag); kvPanneWerfen(tag, w);   // F23 : une lecture tombée n'est pas une semaine absente
       if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
@@ -897,9 +897,12 @@ const _planungRepositoryRoh = {
     // Wortlaut 532 : la semaine relue des tables (et ses empreintes, gardées
     // pour l'écriture suivante). Une semaine pas encore dans les tables se lit
     const tabellenLesen = tabellenLesenOderGeraet;   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
-    const [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]);
-    const kvPanne = ausKv ? null : kvPanneFuer(tag); if (kvPanne && !w) throw kvPanne; if (kvPanne && !w[GERAETE_KOPIE]) { planAusGeraetVorbei(tag); if (basis) basisMerken(tag, w, { vomServer: !_kvOffen.has(tag) }); return w; } if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).   // F23 : copie KV illisible — les tables seules répondent, sans rapprochement ; ni tables ni KV → jamais « absente »
-    const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
+    const kvProbieren = ohneKv && planSchreibenEineLesungAn() && !_kvOffen.has(tag);   // P122 (lenteur 3.2) : AUS par defaut ; voir planSchreibenEineLesungAn
+    let w, ausKv, kvUebergehen = false;   /* a2-droits ① : on ne saute la copie KV QUE si les tables ont vraiment rendu la semaine ; sinon elle est lue comme avant (sans elle, une semaine absente des tables rendrait null et la sauvegarde pourrait l'ecraser) */
+    if (kvProbieren) { w = await tabellenLesen(tag); if (w) { ausKv = null; kvUebergehen = true; } else { ausKv = await kv.readWeek(tag); } }
+    else { [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]); }
+    const kvPanne = (ausKv || kvUebergehen) ? null : kvPanneFuer(tag);   /* P122 : une copie KV NON RELUE n'est pas une copie tombee */  if (kvPanne && !w) throw kvPanne; if (kvPanne && !w[GERAETE_KOPIE]) { planAusGeraetVorbei(tag); if (basis) basisMerken(tag, w, { vomServer: !_kvOffen.has(tag) }); return w; } if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).   // F23 : copie KV illisible — les tables seules répondent, sans rapprochement ; ni tables ni KV → jamais « absente »
+    const raus = (w && kvUebergehen) ? w : (w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv);   // P122 : sans copie KV relue, il n'y a rien a rapprocher   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
     if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
   },
@@ -950,7 +953,7 @@ const _planungRepositoryRoh = {
       return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: kvHinweise(tag) };
     }
     return sSeriell("plan:week:" + tag, async () => {
-      const server = await this.readWeek(tag); const meins = ausServer ? ausServer(server) : week; if (!meins) { basisZurueck(tag, basis); return { gespeichert: false, zusammengefuehrt: false, abgelehnt: true, woche: null, uebernommen: [], konflikte: [], hinweise: [] }; }   // K4-DUPLIKAT : deux postes dupliquent → le second ne fusionne pas sa copie par-dessus celle de l'autre
+      const server = await this.readWeek(tag, { ohneKv: true });   /* P122 : sous EIN, la sauvegarde ne relit pas la copie KV */ const meins = ausServer ? ausServer(server) : week; if (!meins) { basisZurueck(tag, basis); return { gespeichert: false, zusammengefuehrt: false, abgelehnt: true, woche: null, uebernommen: [], konflikte: [], hinweise: [] }; }   // K4-DUPLIKAT : deux postes dupliquent → le second ne fusionne pas sa copie par-dessus celle de l'autre
       // Le second enregistrement qui ne change rien ne part pas : il ne ferait
       // que consommer une version et réveiller le CAS du voisin (K1690).
       // Wortlaut 410 ① : les dates des Schichten sortent de la comparaison.
@@ -1552,7 +1555,7 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
 //  aujourd'hui. KASTEN-01 : inchangé (la copie EST la semaine du serveur).
 //  Ajouté EN FIN DE FICHIER : les lignes du haut sont citées par numéro.
 // ============================================================
-import { schreibZeile as _d9SchreibZeile, modusFuer as _d9Modus, konfigZuletzt as _t37Karte } from "../backendFlag.js";   // T37 : la carte read_from déjà lue, sans lecture ni attente (l.847)
+import { schreibZeile as _d9SchreibZeile, modusFuer as _d9Modus, konfigZuletzt as _t37Karte, schalterAn as _schalterAn } from "../backendFlag.js";   // T37 : la carte read_from déjà lue, sans lecture ni attente (l.847)
 import { schreibAbsichtMerken as _d9Absicht, versionVergessen as _d9VersionVergessen } from "../../lib/storage.js";
 const _d9KvServer = new Set();
 let _d9TuerFehlt = false;
@@ -2075,3 +2078,23 @@ function _hfIndexEinFlug(lesen) {
 }
 try { aufSchreiben((k) => { const s = String(k || ""); if (s === "plan:index" || s.startsWith("plan:week:")) _hfIndexFlug = null; }); } catch { /* bancs avec storage.js doublé : le partage reste borné au vol */ }
 export function _hfIndexFlugFuerBank() { _hfIndexFlug = null; } export { _hfIndexEinFlug as _hfIndexEinFlugFuerBank };
+
+// ------------------------------------------------------------
+//  P122 (audit-prod-0611 § 3.2, « chaque sauvegarde relit la semaine entière
+//  avant d'écrire »). La sauvegarde relit la semaine POUR FUSIONNER : cette
+//  relecture est la condition de la fusion (W2, clause 241 ②, n°428) et ne
+//  s'enlève pas. Ce qui s'enlève, c'est la SECONDE lecture faite dans la même
+//  foulée : la copie KV, jusqu'à 81 Ko, relue à chaque pause de frappe alors
+//  que le rapprochement a déjà eu lieu au chargement et que le serveur
+//  réécrit cette copie dans la MÊME transaction que l'écriture (§ 3.9).
+//  Sous EIN : la sauvegarde lit les tables seules — une requête de moins et
+//  jusqu'à 81 Ko de moins par pause de frappe. La base de la fusion reste la
+//  semaine relue des tables, inchangée.
+//  La lecture ordinaire (chargement, écrans, autres appelants) n'est PAS
+//  touchée : seule la sauvegarde passe `{ ohneKv: true }`.
+//  JAMAIS sautée si une panne de la copie KV est connue pour ce tag
+//  (`_kvOffen`) : là, le rapprochement a encore quelque chose à dire.
+//  AUS par défaut, et rien ne change tant qu'elle est éteinte.
+// ------------------------------------------------------------
+export const PLAN_SCHREIBEN_EINE_LESUNG = "plan:schreiben_eine_lesung";
+export function planSchreibenEineLesungAn() { try { return !DEMO && istTeamModus() && _schalterAn(PLAN_SCHREIBEN_EINE_LESUNG) === true; } catch { return false; } }   /* valeur d'allumage « an », comme toute clé read_from (backendFlag.schalterAn) */
