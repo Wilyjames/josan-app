@@ -6,10 +6,11 @@
 //  pour le refaire à la main. Rien n'est saisi ici, rien n'est gardé : la
 //  section ne fait que montrer rechenweg.js.
 // ============================================================
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { RECHENWEG_TEXT, rechenweg, zahlText } from "../rechenweg.js";
 import { Rechenweg } from "./Rechenweg.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const GRUPPEN = [["seite", "Blatt und Seite"], ["annaeherung", "Annäherungsstrecke je Gleis"], ["warngeber", "Warngeber"], ["feste_absperrung", "Feste Absperrung"]];
 const hinweisText = (h) => { const t = RECHENWEG_TEXT[h.code]; return typeof t === "function" ? t(h) : t || h.code; };
@@ -28,10 +29,10 @@ export function RechenwegAbschnitt({ plan, modell, optionen, haus }) {
         <div className="hint no-print">{tt("Jede Zahl des Plans mit gegebenen Werten, Formel, Berechnung, Rundung und Quelle – zum Nachrechnen von Hand.")}</div>
         {r.hinweise.map((h, i) => <div key={i} className="wchip" data-anker={`projektierung-rechenweg-hinweis-${h.code}`}>{tt(hinweisText(h))}</div>)}
         {r.wege.length > 0 && <div className="no-print fgrid"><label className="f2">{tt("Welche Zahl?")}
-          <select data-anker="projektierung-rechenweg-wahl" value={weg ? weg.id : ""} onChange={(e) => setGewaehlt(e.target.value)}>
+          <JosanWahl data-anker="projektierung-rechenweg-wahl" value={weg ? weg.id : ""} onChange={(e) => setGewaehlt(e.target.value)}>
             {GRUPPEN.map(([art, wort]) => { const liste = r.wege.filter((w) => w.art === art); return liste.length ? (
-              <optgroup key={art} label={tt(wort)}>{liste.map((w) => <option key={w.id} value={w.id}>{w.titel}</option>)}</optgroup>) : null; })}
-          </select></label></div>}
+              <Fragment key={art}><option disabled value={`gruppe-${art}`}>{`— ${tt(wort)} —`}</option>{liste.map((w) => <option key={w.id} value={w.id}>{w.titel}</option>)}</Fragment>) : null; })}
+          </JosanWahl></label></div>}
         {weg && <div data-anker="projektierung-rechenweg-weg">
           <p><strong>{weg.titel}</strong></p>
           {weg.vorFormel && <p className="fns">{weg.vorFormel}</p>}

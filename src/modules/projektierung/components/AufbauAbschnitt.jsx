@@ -16,6 +16,7 @@ import { AUFBAU_WORT, aufbauText } from "../hinweisTextAufbau.js";
 import { GRENZE_WORT } from "../hinweisTextSysteme.js";
 import { kmText } from "../schema.js";
 import { TextFeld, ZahlFeld } from "./felder.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const meterText = (v) => (v == null ? "—" : String(v).replace(".", ","));
 const schritt = (liste, nr) => { const i = liste.indexOf(nr); return i < 0 ? "—" : String(i + 1); };
@@ -73,10 +74,10 @@ export function AufbauAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen
         <div className="hint">{tt("Standorte aus der Stückliste: Warngeber über den Warnbereich verteilt, Einschaltstellen am Beginn der Annäherungsstrecke. Längen sind geometrisch, ohne Reserve.")}</div>
         <div className="no-print fgrid">
           <label>{tt("Gleisseite der Warngeberkette")}
-            <select className="inp" data-anker="projektierung-aufbau-seite" disabled={nurLesen} value={aufbau.seite || ""} onChange={(e) => feldSetzen("seite", e.target.value || undefined)}>
+            <JosanWahl className="inp" data-anker="projektierung-aufbau-seite" disabled={nurLesen} value={aufbau.seite || ""} onChange={(e) => feldSetzen("seite", e.target.value || undefined)}>
               <option value="">—</option>
               <option value="links">{tt("links der Gleisachse (in Richtung steigender Kilometer)")}</option>
-              <option value="rechts">{tt("rechts der Gleisachse (in Richtung steigender Kilometer)")}</option></select></label>
+              <option value="rechts">{tt("rechts der Gleisachse (in Richtung steigender Kilometer)")}</option></JosanWahl></label>
           <label>{tt("Beginn der Kette [km]")}<ZahlFeld anker="projektierung-aufbau-beginn" wert={aufbau.kettenBeginnKm} gesperrt={nurLesen} onWert={(v) => feldSetzen("kettenBeginnKm", v)} /></label>
           {mitAus && <label>{tt("Ausschaltstellen [km], durch Leerzeichen getrennt")}<TextFeld anker="projektierung-aufbau-ausschalt" wert={(aufbau.ausschaltKm || []).map((x) => String(x).replace(".", ",")).join(" ")} gesperrt={nurLesen} onWert={ausschaltSetzen} /></label>}
         </div>

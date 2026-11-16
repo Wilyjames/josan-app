@@ -7,6 +7,7 @@
 //  `onWert` rend `false` quand le dossier refuse : le champ reprend alors la
 //  valeur d'avant.
 // ============================================================
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const zahlLesen = (text) => {
   const t = String(text ?? "").trim().replace(",", ".");
@@ -41,10 +42,10 @@ export function TextFeld({ wert, onWert, anker, platzhalter, gesperrt }) {
 /** Oui / non / pas dit — pour ce que le plan laisse ouvert. */
 export function JaNein({ wert, onWert, anker, gesperrt, worte }) {
   return (
-    <select className="inp" data-anker={anker} disabled={gesperrt} value={wert === true ? "ja" : wert === false ? "nein" : ""}
+    <JosanWahl className="inp" data-anker={anker} disabled={gesperrt} value={wert === true ? "ja" : wert === false ? "nein" : ""}
       onChange={(e) => onWert(e.target.value === "ja" ? true : e.target.value === "nein" ? false : undefined)}>
       <option value="">—</option><option value="ja">{worte[0]}</option><option value="nein">{worte[1]}</option>
-    </select>
+    </JosanWahl>
   );
 }
 

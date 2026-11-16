@@ -12,6 +12,7 @@ import { sonderAuswerten, sonderMaterial } from "../sonderfaelle.js";
 import { BUEP_MITTEL, OHNE_RAUM_ORTE, SONDER_BLOECKE } from "../sonderfaelleDaten.js";
 import { SONDER_TEXT } from "../hinweisTextSonder.js";
 import { JaNein, TextFeld, ZahlFeld } from "./felder.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const zahl = (x) => (typeof x === "number" ? String(x).replace(".", ",") : "—");
 const satz = (h) => { const t = SONDER_TEXT[h.code]; return typeof t === "function" ? t(h) : t ? tt(t) : tt("Hinweis ohne Beschreibung"); };
@@ -81,8 +82,8 @@ function OhneRaumBlock({ e, r, feld, fest }) {
   return (<>
     <div className="fgrid" data-anker="projektierung-sonder-ohneraum-eingaben">
       <label>{tt("Art des Engpasses")}
-        <select className="inp" disabled={fest} value={e.ort || ""} data-anker="projektierung-sonder-ohneraum-ort" onChange={(ev) => feld({ ort: ev.target.value || undefined })}>
-          <option value="">—</option>{Object.entries(OHNE_RAUM_ORTE).map(([k, w]) => <option key={k} value={k}>{tt(w)}</option>)}</select></label>
+        <JosanWahl className="inp" disabled={fest} value={e.ort || ""} data-anker="projektierung-sonder-ohneraum-ort" onChange={(ev) => feld({ ort: ev.target.value || undefined })}>
+          <option value="">—</option>{Object.entries(OHNE_RAUM_ORTE).map(([k, w]) => <option key={k} value={k}>{tt(w)}</option>)}</JosanWahl></label>
       <label>{tt("Räumort (wohin wird geräumt)")}<TextFeld wert={e.raeumort} onWert={(v) => feld({ raeumort: v })} anker="projektierung-sonder-ohneraum-raeumort" gesperrt={fest} /></label>
       <label>{tt("Weg zum Räumort [m]")}<ZahlFeld wert={e.wegM} onWert={(v) => feld({ wegM: v })} anker="projektierung-sonder-ohneraum-weg" gesperrt={fest} /></label>
       <label>{tt("Geschwindigkeit [km/h]")}<ZahlFeld wert={e.vKmh} onWert={(v) => feld({ vKmh: v })} platzhalter={r.vHerkunft === "plan" ? r.vKmh : null} anker="projektierung-sonder-ohneraum-v" gesperrt={fest} /></label>

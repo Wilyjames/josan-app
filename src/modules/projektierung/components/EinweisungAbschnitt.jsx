@@ -10,6 +10,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { einweisungBloecke, einweisungFuerSchicht, einweisungenFuerSchichten } from "../einweisung.js";
 import { einweisungSeiten } from "../einweisungPdf.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const schichtName = (s) => {
   const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s.datum || ""));
@@ -50,9 +51,9 @@ export function EinweisungAbschnitt({ dossier, plan, modell, haus, schichten, to
         {sortiert.length > 0 && (
           <div className="fgrid no-print">
             <label>{tt("Schicht")}
-              <select className="inp" data-anker="projektierung-einweisung-schicht" value={Math.min(wahl, sortiert.length - 1)} onChange={(ev) => setWahl(Number(ev.target.value))}>
+              <JosanWahl className="inp" data-anker="projektierung-einweisung-schicht" value={Math.min(wahl, sortiert.length - 1)} onChange={(ev) => setWahl(Number(ev.target.value))}>
                 {sortiert.map((s, i) => <option key={`${s.wi}-${s.bi}-${s.tag}-${i}`} value={i}>{schichtName(s)}{s.imZeitraum === false ? ` — ${tt("außerhalb der Gültigkeit")}` : ""}</option>)}
-              </select></label>
+              </JosanWahl></label>
           </div>
         )}
         {fiche && (

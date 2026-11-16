@@ -151,6 +151,7 @@ import { einweisungenFuerSchichten } from "../einweisung.js";
 import { lfBerechnen } from "../lfAusPlan.js";
 import { faPlanung } from "../faPlanung.js";
 import { sonderMaterial } from "../sonderfaelle.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 const jetzt = () => new Date().toISOString();
 const KEIN_HAUS = Object.freeze({});
 
@@ -444,7 +445,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     sonder: () => <SonderAbschnitt {...eingabe} />,
     ...(plan.festeAbsperrungen.length > 0 ? { fa: () => <FaAbschnitt {...eingabe} /> } : {}),
     wochenplan: () => <WochenplanAbschnitt {...gemeinsam} heute={heute} nurLesen={gesperrt} oeffneZiel={oeffneZiel} qualis={qualis}
-      onWochenplan={updateWeek && !istBeispiel(dossier) ? wochenplanSchreiben : undefined} />,
+      onWochenplan={updateWeek && !istBeispiel(dossier) ? wochenplanSchreiben : undefined} updateWeek={updateWeek && !istBeispiel(dossier) ? updateWeek : undefined} drole={drole} akteur={akteur} beispiel={istBeispiel(dossier)} />,
     pdf: () => <DossierPdfKnopf dossier={dossier} plan={plan} modell={m} datei={datei} firma={firma} toast={toast} onPdf={pdfAblegen}
       zusatzTeile={zusatzTeile} bedarf={bedarf || undefined} lf={ersteLf ? { plan: ersteLf.plan } : undefined} />,
     ...(vorgaengerDossier ? { versionen: () => <VersionVergleich alt={vorgaengerDossier} neu={dossier} haus={haus} /> } : {}),
@@ -587,9 +588,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
                   <td className="fns">{PARAMETER[k].quelle}</td></tr>))}
               {REGEL_WAHLEN.map(([k, wort]) => (
                 <tr key={k}><td>{tt(wort)}</td>
-                  <td><select className="inp" data-anker={`projektierung-regel-${k}`} disabled={gesperrt} value={optionen[k] ?? (PARAMETER[k] ? plan.regelwerk.werte[k] : "")} onChange={(e) => setzen(k, e.target.value || undefined)}>
+                  <td><JosanWahl className="inp" data-anker={`projektierung-regel-${k}`} disabled={gesperrt} value={optionen[k] ?? (PARAMETER[k] ? plan.regelwerk.werte[k] : "")} onChange={(e) => setzen(k, e.target.value || undefined)}>
                     {!PARAMETER[k] && <option value="">—</option>}
-                    {WAHL_WERTE[k].map((w) => <option key={w} value={w}>{tt(WAHL_WORT[w])}</option>)}</select></td>
+                    {WAHL_WERTE[k].map((w) => <option key={w} value={w}>{tt(WAHL_WORT[w])}</option>)}</JosanWahl></td>
                   <td>{tt(HERKUNFT_WORT[optionen[k] != null ? 3 : 0])}</td>
                   <td className="fns">{PARAMETER[k] ? PARAMETER[k].quelle : ""}</td></tr>))}
               {REGEL_SCHALTER.map(([k, wort]) => (

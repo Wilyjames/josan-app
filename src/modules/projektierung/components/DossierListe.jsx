@@ -21,6 +21,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinZeit, heuteIso } from "../../../lib/dates.js";
 import { frage } from "../../../lib/frage.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 export const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "Zur Prüfung", geprueft: "Geprüft", exportiert: "Exportiert" };
 export const ZUSTAND_CHIP = { entwurf: "kf-chip grau", zur_pruefung: "kf-chip orange", geprueft: "kf-chip gruen", exportiert: "kf-chip gruen" };
@@ -132,8 +133,8 @@ export default function DossierListe({ zeilen, aktivId, onOeffnen, onLoeschen, o
             <label>{tt("Suche nach Nummer, Betriebsstelle oder Strecke")}
               <input className="inp" type="search" data-anker="projektierung-liste-suche" value={suche} onChange={(e) => setSuche(e.target.value)} /></label>
             <label>{tt("Sortierung")}
-              <select className="inp" data-anker="projektierung-liste-sortierung" value={sortierung} onChange={(e) => setSortierung(e.target.value)}>
-                {SORTIERUNG.map(([k, wort]) => <option key={k} value={k}>{tt(wort)}</option>)}</select></label>
+              <JosanWahl className="inp" data-anker="projektierung-liste-sortierung" value={sortierung} onChange={(e) => setSortierung(e.target.value)}>
+                {SORTIERUNG.map(([k, wort]) => <option key={k} value={k}>{tt(wort)}</option>)}</JosanWahl></label>
           </div>
           <div className="seg no-print" data-anker="projektierung-liste-filter">
             {FILTER.map(([k, wort]) => <button key={k} className={zustand === k ? "on" : ""} data-anker={`projektierung-liste-filter-${k}`} onClick={() => setZustand(k)}>{tt(wort)} ({sicht.anzahl[k]})</button>)}

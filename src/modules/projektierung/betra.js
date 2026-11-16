@@ -90,14 +90,32 @@ export function betraNormal(roh) {
   b.gueltigVon = isoDatum(roh.gueltigVon); b.gueltigVonZeit = uhrzeit(roh.gueltigVonZeit);
   b.gueltigBis = isoDatum(roh.gueltigBis); b.gueltigBisZeit = uhrzeit(roh.gueltigBisZeit);
   b.besonderheiten = text(roh.besonderheiten);
+  // Ce que la lecture d'une Betra de DB InfraGO ajoute (betraLesenDb.js) ne
+  // paraît que s'il est là : une Betra saisie à la main garde sa forme courte.
+  const spanne4 = (x) => (x && typeof x === "object" && isoDatum(x.vonDatum) && isoDatum(x.bisDatum)
+    ? { vonDatum: isoDatum(x.vonDatum), vonZeit: uhrzeit(x.vonZeit), bisDatum: isoDatum(x.bisDatum), bisZeit: uhrzeit(x.bisZeit) } : null);
+  if (Number.isInteger(roh.berichtigung) && roh.berichtigung > 0) b.berichtigung = roh.berichtigung;
+  if (spanne4(roh.arbeitszeit)) b.arbeitszeit = spanne4(roh.arbeitszeit);
+  if (roh.ohneLa === true) b.ohneLa = true;
+  if (roh.keineWarnung === true) b.keineWarnung = true;
+  if (istZahl(roh.gleisabstandM) && roh.gleisabstandM > 0) b.gleisabstandM = roh.gleisabstandM;
   b.sperrungen = liste(roh.sperrungen).map((s) => ({
     gleis: text(s.gleis), planGleis: text(s.planGleis), art: SPERR_ART.includes(s.art) ? s.art : null,
     vonDatum: isoDatum(s.vonDatum), vonZeit: uhrzeit(s.vonZeit), bisDatum: isoDatum(s.bisDatum), bisZeit: uhrzeit(s.bisZeit),
     wochentage: Array.isArray(s.wochentage) ? [...new Set(s.wochentage.filter((t) => Number.isInteger(t) && t >= 1 && t <= 7))].sort() : [],
+    ...(text(s.nr) ? { nr: text(s.nr) } : {}), ...(text(s.bezeichnung) ? { bezeichnung: text(s.bezeichnung) } : {}), ...(text(s.grenzen) ? { grenzen: text(s.grenzen) } : {}),
+    ...(kmZahl(s.kmVon) != null && kmZahl(s.kmBis) != null ? { kmVon: kmZahl(s.kmVon), kmBis: kmZahl(s.kmBis) } : {}),
+    ...(s.inPausen === true ? { inPausen: true } : {}), ...(s.baugleis === true ? { baugleis: true } : {}), ...(s.uv === true ? { uv: true } : {}),
+    ...(s.arbeitszeit === true ? { arbeitszeit: true } : {}),
   }));
   b.gleise = liste(roh.gleise).map((g) => ({ gleis: text(g.gleis), planGleis: text(g.planGleis), vKmh: istZahl(g.vKmh) && g.vKmh > 0 ? g.vKmh : null }));
   b.langsamfahrstellen = liste(roh.langsamfahrstellen).map((l) => ({
     gleis: text(l.gleis), planGleis: text(l.planGleis), kmVon: kmZahl(l.kmVon), kmBis: kmZahl(l.kmBis), vKmh: istZahl(l.vKmh) && l.vKmh > 0 ? l.vKmh : null,
+    ...(text(l.richtung) ? { richtung: text(l.richtung) } : {}), ...(text(l.bezeichnung) ? { bezeichnung: text(l.bezeichnung) } : {}),
+    ...(istZahl(l.laengeM) && l.laengeM > 0 ? { laengeM: l.laengeM } : {}), ...(spanne4(l) || {}),
+    ...(liste(l.signale).length ? { signale: liste(l.signale).filter((x) => text(x.signal) && kmZahl(x.km) != null).map((x) => ({
+      signal: text(x.signal), kennziffer: istZahl(x.kennziffer) ? x.kennziffer : null, km: kmZahl(x.km), ...(text(x.bemerkung) ? { bemerkung: text(x.bemerkung) } : {}),
+    })) } : {}),
   }));
   return b;
 }
@@ -124,7 +142,40 @@ export function gleisZuordnen(eintrag, modell) {
   const n = glatt(eintrag.gleis);
   if (!n) return null;
   const treffer = gleise.filter((g) => glatt(schluessel(g)) === n || glatt(g.name) === n || glatt(String(g.name || "").split(",")[0]) === n);
-  return treffer.length === 1 ? schluessel(treffer[0]) : null;
+  if (treffer.length) return treffer.length === 1 ? schluessel(treffer[0]) : null;
+  // Les limites de la Sperrung (« von Asig 7P3 bis Esig 7AA ») reprises telles
+  // quelles dans le nom de la voie du plan : la voie est celle-là.
+  const paare = grenzPaare(eintrag.grenzen);
+  const grenzTreffer = paare.length ? gleise.filter((g) => grenzPaare(g.name).some((p) => paare.includes(p))) : [];
+  if (grenzTreffer.length === 1) return schluessel(grenzTreffer[0]);
+  // La Betra dit « 2 », le plan « Bf Musterstadt Gleis 2 zwischen … » : le numéro
+  // de voie écrit dans le nom du plan, s'il ne désigne qu'UNE voie du plan.
+  const nrTreffer = /\d/.test(n) && n.length <= 8 ? gleise.filter((g) => gleisNummern(g.name).includes(n)) : [];
+  if (nrTreffer.length) return nrTreffer.length === 1 ? schluessel(nrTreffer[0]) : null;
+  // « Streckengleis von A nach B » : la voie du plan qui va de A à B, dans ce sens.
+  const weg = vonNach(eintrag.gleis);
+  const wegTreffer = weg ? gleise.filter((g) => { const w = vonNach(g.name); return w && w[0] === weg[0] && w[1] === weg[1]; }) : [];
+  return wegTreffer.length === 1 ? schluessel(wegTreffer[0]) : null;
+}
+
+const RE_GLEIS_NR = /\bGleis(?:e|es)?\s+((?:[A-Za-z]{0,2}\d[0-9A-Za-z]*)(?:\s*(?:,|und|u\.|\/|\+)\s*(?:[A-Za-z]{0,2}\d[0-9A-Za-z]*))*)/g;
+/** Les numéros de voie écrits dans un nom (« Gleis 702/712 » → 702, 712). */
+function gleisNummern(name) {
+  return [...String(name ?? "").matchAll(RE_GLEIS_NR)].flatMap((m) => m[1].split(/\s*(?:,|und|u\.|\/|\+)\s*/)).map(glatt).filter(Boolean);
+}
+/** « von A bis B », « zwischen A in km … und B » → « a|b » (les deux bouts triés), pour chaque paire écrite. */
+function grenzPaare(text) {
+  const ende = (x) => String(x).toLowerCase().replace(/\bin\s+km\s+[\d,.]+/g, "").replace(/[^a-zäöüß0-9]/g, "");
+  return [...String(text ?? "").matchAll(/(?:^|[\s;,(])(?:von|zwischen)\s+((?:(?!\s(?:von|nach|zwischen)\s).)+?)\s+(?:bis|und)\s+(.+?)(?=\s+(?:sowie|auf|mit|von|zwischen)\b|[;,]|$)/gi)]
+    .map((m) => [ende(m[1]), ende(m[2])]).filter(([a, b]) => a && b && a !== b).map((p) => p.sort().join("|"));
+}
+const ortGlatt = (s) => String(s).toLowerCase().replace(/\([^)]*\)/g, "").replace(/\b(?:bf|bahnhof|hbf|hp|abzw|üst)\b\.?/g, "").replace(/[^a-zäöüß0-9]/g, "");
+/** « (Strecken)gleis von A nach B » → [a, b], sans « Bf » ni parenthèses ; sinon null. */
+function vonNach(name) {
+  const m = /(?:^|[^A-Za-zÄÖÜäöüß])(?:Strecken)?gleis\s+von\s+(.+?)\s+nach\s+(.+?)(?=\s+(?:mit|von|zwischen|auf|bis)\b|\s*,|$)/i.exec(String(name ?? ""));
+  if (!m) return null;
+  const a = ortGlatt(m[1]); const b = ortGlatt(m[2]);
+  return a && b ? [a, b] : null;
 }
 
 /** Début et fin en minutes absolues ; une heure qui manque prend le bord du jour. */
@@ -156,7 +207,8 @@ function planGeltung(kopf) {
   return { von, vonZeit: kopf && kopf.inKraft ? uhrzeit(kopf.inKraft.uhrzeit) : null, bis, bisZeit: kopf && kopf.ausserKraft ? uhrzeit(kopf.ausserKraft.uhrzeit) : null };
 }
 
-const nummerGlatt = (s) => String(s ?? "").toUpperCase().replace(/^BETRA\s*-?\s*(NR\.?)?\s*/, "").replace(/\s+/g, "");
+/** « F 515570 26 » et « F515570-26 » sont la même Betra : seuls lettres et chiffres comptent. */
+const nummerGlatt = (s) => String(s ?? "").toUpperCase().replace(/^BETRA\s*-?\s*(NR\.?)?\s*/, "").replace(/[^A-Z0-9ÄÖÜ]/g, "");
 
 /** Ce que la voie du plan occupe, [petit, grand] en km, ou null. */
 function bereich(g) {
@@ -219,9 +271,12 @@ export function betraAbgleich(modell, plan, betra, { haus, schichten } = {}) {
   }
 
   // ---- 3. Les voies : fermées ici, ouvertes là ------------------------
+  // Une voie lue sur plusieurs lignes (une par période) n'est signalée qu'une fois.
+  const gemeldet = new Set();
   const zu = (liste, was) => liste.map((e, i) => {
     const k = gleisZuordnen(e, m);
-    if (!k) melde("betra_gleis_nicht_zugeordnet", "offen", { betraGleis: e.gleis || null, zeile: i + 1, was });
+    const marke = `${was}|${e.gleis || i}`;
+    if (!k && !gemeldet.has(marke)) { gemeldet.add(marke); melde("betra_gleis_nicht_zugeordnet", "offen", { betraGleis: e.gleis || null, zeile: i + 1, was }); }
     return { ...e, zugeordnet: k };
   });
   const sperrungen = zu(b.sperrungen, "sperrung");
@@ -252,8 +307,15 @@ export function betraAbgleich(modell, plan, betra, { haus, schichten } = {}) {
     const betraOffen = offene.filter((o) => o.zugeordnet === k);
     const betraGesperrt = betraSperrt ? true : betraOffen.length ? false : b.sperrungen.length ? false : null;
     if (betraSperrt && betraOffen.length) melde("betra_gleis_gesperrt_und_befahren", "abweichung", { gleis: k, name });
-    if (planGesperrt === true && betraGesperrt === false) melde("plan_gesperrt_betra_nicht", "abweichung", { gleis: k, name });
-    if (planGesperrt === false && betraSperrt) melde("betra_gesperrt_plan_nicht", "abweichung", { gleis: k, name });
+    // Tant qu'une Sperrung de la Betra n'est rattachée à aucune voie, « la Betra ne ferme pas cette voie » ne se dit pas.
+    const ohneZuordnung = sperrungen.some((s) => !s.zugeordnet);
+    if (planGesperrt === true && betraGesperrt === false) melde(ohneZuordnung ? "plan_gesperrt_betra_offen" : "plan_gesperrt_betra_nicht", ohneZuordnung ? "offen" : "abweichung", { gleis: k, name });
+    // La Betra ne ferme la voie qu'une partie de la validité du plan (une nuit,
+    // des Zugpausen) : hors de ces heures on y roule, le plan la protège à raison.
+    const meine = sperrungen.filter((s) => s.zugeordnet === k);
+    const ganzeZeit = spPlan && meine.some((s) => { const f = !s.inPausen && s.art === "durchgehend" ? spanne(s.vonDatum, s.vonZeit, s.bisDatum, s.bisZeit) : null; return f && f[0] <= spPlan[0] && f[1] >= spPlan[1]; });
+    if (planGesperrt === false && betraSperrt) melde(spPlan && !ganzeZeit ? "betra_gesperrt_zeitweise_plan_nicht" : "betra_gesperrt_plan_nicht", spPlan && !ganzeZeit ? "info" : "abweichung", { gleis: k, name });
+    if (planGesperrt === true && meine.length && meine.every((s) => s.inPausen)) melde("betra_sperrung_nur_in_pausen", "offen", { gleis: k, name });
 
     // ---- 4. La vitesse, et son effet sur l'Annäherungsstrecke ----------
     const vergleiche = [];
@@ -322,10 +384,13 @@ export function betraAbgleich(modell, plan, betra, { haus, schichten } = {}) {
     }
     if (mitZeit.length) {
       const alle = mitZeit.flatMap((sp) => fenster(sp, tag));
+      const fest = mitZeit.filter((sp) => !sp.inPausen).flatMap((sp) => fenster(sp, tag));
       e.geprueft = genau ? "uhrzeit" : "tag";
       // Avec les heures : la Schicht entière tient dans une fenêtre. Sans : le jour en touche une.
       e.inSperrzeit = genau ? alle.some((f) => dauer[0] >= f[0] && dauer[1] <= f[1]) : alle.some((f) => dauer[1] > f[0] && dauer[0] < f[1]);
       if (!e.inSperrzeit) melde("schicht_ausserhalb_sperrzeit", "abweichung", { datum, baustelle: e.baustelle, beginn: uhrzeit(s.beginn), ende: uhrzeit(s.ende), teilweise: genau && alle.some((f) => dauer[1] > f[0] && dauer[0] < f[1]) });
+      // Seule une Sperrung « in Zugpausen » couvre la Schicht : entre les trains seulement.
+      else if (!(genau ? fest.some((f) => dauer[0] >= f[0] && dauer[1] <= f[1]) : fest.some((f) => dauer[1] > f[0] && dauer[0] < f[1]))) { e.nurInPausen = true; melde("schicht_nur_in_zugpausen", "info", { datum, baustelle: e.baustelle }); }
     }
     return e;
   });

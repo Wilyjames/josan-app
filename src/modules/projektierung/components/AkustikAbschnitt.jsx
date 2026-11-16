@@ -12,6 +12,7 @@ import { akustik } from "../akustik.js";
 import { KATASTER_MASCHINEN } from "../akustikDaten.js";
 import { AKUSTIK_TEXT } from "../hinweisTextAkustik.js";
 import { JaNein, TextFeld, ZahlFeld } from "./felder.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const ROT = "#c00000";
 const DUNKEL = "#1a1a1a";
@@ -108,10 +109,10 @@ export function AkustikAbschnitt({ plan, modell, optionen, setzen, haus, nurLese
         {!gesperrt && (
           <div className="fgrid no-print">
             <label>{tt("Maschine aus dem Störschallkataster übernehmen")}
-              <select className="inp" data-anker="akustik-kataster" value="" onChange={(e) => { const k = KATASTER_MASCHINEN[Number(e.target.value)]; if (k) schreiben({ maschinen: [...eigene, { name: k.name, dbA: k.dbA }] }); }}>
+              <JosanWahl className="inp" data-anker="akustik-kataster" value="" onChange={(e) => { const k = KATASTER_MASCHINEN[Number(e.target.value)]; if (k) schreiben({ maschinen: [...eigene, { name: k.name, dbA: k.dbA }] }); }}>
                 <option value="">{tt("Bitte wählen")}</option>
                 {KATASTER_MASCHINEN.map((k, i) => <option key={i} value={i}>{`${k.name} · ${k.dbA} dB(A)`}</option>)}
-              </select>
+              </JosanWahl>
             </label>
             <label>{tt("Warnsignalpegel in 1 m [dB(A)]")}
               <ZahlFeld wert={eingabe.pegelDbA} gesperrt={gesperrt} anker="akustik-pegel" platzhalter={(a.blaetter[0] || {}).pegelDbA} onWert={(v) => schreiben({ pegelDbA: v })} />

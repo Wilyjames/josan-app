@@ -14,6 +14,7 @@ import { tt } from "../../../i18n.js";
 import { kmLesen } from "../lageplan.js";
 import { handschalterPlan } from "../handschalter.js";
 import { HANDSCHALTER_TEXT } from "../hinweisTextHandschalter.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const km3 = (x) => (typeof x === "number" ? x.toFixed(3).replace(".", ",") : "—");
 const STAND_WORT = { angekreuzt: "im Vordruck angekreuzt", gewaehlt: "im Dossier gewählt", widerspruch: "widersprüchlich", nein: "kein Handschalter" };
@@ -88,10 +89,10 @@ export function HandschalterAbschnitt({ plan, modell, optionen, setzen, haus, nu
                 defaultValue={b.zentraleAngenommen ? "" : km3(b.zentraleKm)} placeholder={km3(b.zentraleKm)} onBlur={(ev) => zentraleSetzen(b.blatt, ev.target.value)} /></label>))}
           {hs.blaetter.map((b) => (
             <label key={`r${b.blatt}`}>{tt("Fahrtrichtung")}{hs.blaetter.length > 1 ? ` · ${tt("Blatt")} ${b.blatt + 1}` : ""}
-              <select className="inp" data-anker={`projektierung-handschalter-richtung-${b.blatt}`} value={(eingaben.richtungen || {})[b.blatt] || ""}
+              <JosanWahl className="inp" data-anker={`projektierung-handschalter-richtung-${b.blatt}`} value={(eingaben.richtungen || {})[b.blatt] || ""}
                 onChange={(ev) => { const neu = { ...(eingaben.richtungen || {}) }; if (ev.target.value) neu[b.blatt] = ev.target.value; else delete neu[b.blatt]; schreiben({ richtungen: neu }); }}>
                 <option value="">—</option><option value="beide">{tt("beide Richtungen")}</option>
-                <option value="A">{tt(RICHTUNG_WORT.A)}</option><option value="B">{tt(RICHTUNG_WORT.B)}</option></select></label>))}
+                <option value="A">{tt(RICHTUNG_WORT.A)}</option><option value="B">{tt(RICHTUNG_WORT.B)}</option></JosanWahl></label>))}
         </div>}
 
         {blattWahl.length > 0 && <div data-anker="projektierung-weichen">
@@ -101,10 +102,10 @@ export function HandschalterAbschnitt({ plan, modell, optionen, setzen, haus, nu
             <th className="r">{tt("v [km/h]")}</th><th className="r">{tt("Weiche km")}</th>{!fest && <th />}</tr></thead>
             <tbody>{fahrwege.map((f, i) => (
               <tr key={f.id || i} data-anker={`projektierung-weichen-zeile-${i}`}>
-                {blattWahl.length > 1 && <td><select className="inp" disabled={fest} value={f.blatt ?? 0} onChange={(ev) => fahrwegSetzen(i, { blatt: Number(ev.target.value) })}>
-                  {blattWahl.map(({ i: bi }) => <option key={bi} value={bi}>{bi + 1}</option>)}</select></td>}
-                <td><select className="inp" disabled={fest} data-anker={`projektierung-weichen-seite-${i}`} value={f.seite || "links"} onChange={(ev) => fahrwegSetzen(i, { seite: ev.target.value })}>
-                  <option value="links">{tt("links im Plan")}</option><option value="rechts">{tt("rechts im Plan")}</option></select></td>
+                {blattWahl.length > 1 && <td><JosanWahl className="inp" disabled={fest} value={f.blatt ?? 0} onChange={(ev) => fahrwegSetzen(i, { blatt: Number(ev.target.value) })}>
+                  {blattWahl.map(({ i: bi }) => <option key={bi} value={bi}>{bi + 1}</option>)}</JosanWahl></td>}
+                <td><JosanWahl className="inp" disabled={fest} data-anker={`projektierung-weichen-seite-${i}`} value={f.seite || "links"} onChange={(ev) => fahrwegSetzen(i, { seite: ev.target.value })}>
+                  <option value="links">{tt("links im Plan")}</option><option value="rechts">{tt("rechts im Plan")}</option></JosanWahl></td>
                 <td><input className="inp" disabled={fest} data-anker={`projektierung-weichen-name-${i}`} defaultValue={f.name || ""} placeholder={tt("z. B. Gleis 3 über W 12")} onBlur={(ev) => fahrwegSetzen(i, { name: ev.target.value })} /></td>
                 <td><input className="inp" disabled={fest} data-anker={`projektierung-weichen-vonnach-${i}`} defaultValue={f.vonNach || ""} placeholder={tt("z. B. Asig N3")} onBlur={(ev) => fahrwegSetzen(i, { vonNach: ev.target.value })} /></td>
                 <td className="r"><input className="inp num" inputMode="decimal" disabled={fest} data-anker={`projektierung-weichen-v-${i}`} defaultValue={f.vKmh ?? ""} onBlur={(ev) => fahrwegSetzen(i, { vKmh: zahlLesen(ev.target.value) })} /></td>

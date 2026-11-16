@@ -189,12 +189,12 @@ export function planOrt(modell, plan) {
   return {
     kmKlein: zahlen.length ? Math.min(...zahlen) : null, kmGross: zahlen.length ? Math.max(...zahlen) : null,
     gleise: [...new Set(texte.flatMap((t) => funde(RE_GLEIS, t)).map((x) => x.toLowerCase()))],
-    worte: worte(ortTexte.filter(Boolean).join(" ")), text: ortTexte.filter(Boolean).map((t) => String(t).trim()).join(" · "),
+    worte: worte(ortTexte.filter(Boolean).join(" ")), text: [...new Set(ortTexte.filter(Boolean).map((t) => String(t).trim()))].join(" · "),
   };
 }
 
 /** Ce que la Schicht dit de son lieu, dans ses textes libres. */
-function schichtOrt(s) {
+export function schichtOrt(s) {
   const z = s.z || {};
   const alles = [s.baustelle, s.adresse, s.treffpunkt, z.artDerArbeit, z.sipla, z.unterlagen].filter(Boolean).join(" \n ");
   return {

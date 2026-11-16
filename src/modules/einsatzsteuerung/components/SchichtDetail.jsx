@@ -599,7 +599,7 @@ export default function SchichtDetail({
             à une Schicht, la Checkliste les reprend pour tous les jours de la
             même A-Nummer, et la phrase le dit à qui saisit. La ligne porte la
             même ancre que ses trois voisines (liste de P1). */}
-        <SchichtProjektierung z={zed} baustelleKey={baustelleKey} tag={tag} drole={(verlaufAkteur() || {}).drole} /><div className="hint">{tt("Betra und SiPla gelten für die Baustelle: an einer Schicht eingetragen, übernimmt die Checkliste sie für alle Tage derselben A-Nummer.")}</div>
+        <SchichtProjektierung z={zed} baustelleKey={baustelleKey} tag={tag} drole={(verlaufAkteur() || {}).drole} datum={datum || null} von={von} bis={bis} personen={personen} planMaterial={planMaterial} titel={(kasten && kasten.name) || ""} adresse={planOrt} /><div className="hint">{tt("Betra und SiPla gelten für die Baustelle: an einer Schicht eingetragen, übernimmt die Checkliste sie für alle Tage derselben A-Nummer.")}</div>
         <div className="sd-zeile" data-anker="schicht-detail.arbeit.feld" data-feld="betra">
           <span className="sd-wert sd-eigentum-f">{tt("Betra")}</span>
           {lesen

@@ -15,6 +15,7 @@ import { csvDownload, csvFeld } from "../../../lib/export/datev.js";
 import { KALK_GRUPPEN, kalkulation, kalkulationTabelle, kalkulationVergleich, schichtenMitStunden, variantePlanen } from "../kalkulation.js";
 import { kalkWort, kalkulationHinweisText } from "../hinweisTextKalkulation.js";
 import { ZahlFeld } from "./felder.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const zahl = (x, stellen) => (x == null ? "—" : x.toLocaleString("de-DE", stellen == null ? { maximumFractionDigits: 2 } : { minimumFractionDigits: stellen, maximumFractionDigits: stellen }));
 const euro = (x) => (x == null ? "—" : `${zahl(x, 2)} €`);
@@ -80,9 +81,9 @@ export function KalkulationAbschnitt({ dossier, plan, modell, optionen, setzen, 
 
         <div className="no-print fgrid">
           {echte > 0 && <label>{tt("Schichten aus")}
-            <select className="inp" data-anker="projektierung-kalkulation-quelle" disabled={gesperrt} value={k.schichtenQuelle === "eingabe" ? "eingabe" : ""}
+            <JosanWahl className="inp" data-anker="projektierung-kalkulation-quelle" disabled={gesperrt} value={k.schichtenQuelle === "eingabe" ? "eingabe" : ""}
               onChange={(ev) => feld("schichtenQuelle")(ev.target.value || undefined)}>
-              <option value="">{tt("Wochenplan")} ({echte})</option><option value="eingabe">{tt("Eingabe")}</option></select></label>}
+              <option value="">{tt("Wochenplan")} ({echte})</option><option value="eingabe">{tt("Eingabe")}</option></JosanWahl></label>}
           <label>{tt("Schichten (Anzahl)")}<ZahlFeld anker="projektierung-kalkulation-schichten" wert={k.schichtenAnzahl} gesperrt={gesperrt} onWert={feld("schichtenAnzahl")} /></label>
           <label>{tt("Stunden je Schicht")}<ZahlFeld anker="projektierung-kalkulation-stunden" wert={k.stundenJeSchicht} gesperrt={gesperrt} onWert={feld("stundenJeSchicht")} /></label>
           <label>{tt("Vorhaltetage Gerät")}<ZahlFeld anker="projektierung-kalkulation-tage" wert={k.tageAnzahl} platzhalter={e.basis.tageHerkunft === "wochenplan" ? e.basis.tage : undefined} gesperrt={gesperrt} onWert={feld("tageAnzahl")} /></label>

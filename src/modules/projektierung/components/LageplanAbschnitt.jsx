@@ -16,6 +16,7 @@ import { lageplanSeite } from "../lageplanBild.js";
 import { leereZeichnung, seiteWaehlen } from "../lageplan.js";
 import LageplanZeichnung from "./LageplanZeichnung.jsx";
 import { handschalterPlan } from "../handschalter.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const ZIELBREITE = 1600;
 
@@ -69,12 +70,12 @@ export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl,
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; onDatei(f); }} /></label>}
           {datei && <>
             <label>{tt("Seite des Lageplans")}{" "}
-              <select className="inp" data-anker="projektierung-lageplan-seite" value={seite || ""} onChange={(e) => seiteSetzen(Number(e.target.value) || null)}>
+              <JosanWahl className="inp" data-anker="projektierung-lageplan-seite" value={seite || ""} onChange={(e) => seiteSetzen(Number(e.target.value) || null)}>
                 <option value="">—</option>
-                {alleSeiten.map((nr) => <option key={nr} value={nr}>{nr}{seiten.includes(nr) ? ` · ${tt("Anlage")}` : ""}</option>)}</select></label>{" "}
+                {alleSeiten.map((nr) => <option key={nr} value={nr}>{nr}{seiten.includes(nr) ? ` · ${tt("Anlage")}` : ""}</option>)}</JosanWahl></label>{" "}
             {blaetter.length > 1 && <label>{tt("Blatt")}{" "}
-              <select className="inp" data-anker="projektierung-lageplan-blatt" value={schluessel} onChange={(e) => setBlattNr(Number(e.target.value))}>
-                {blaetter.map((b, i) => <option key={i} value={i}>{b.schutzgleise.join(" / ")}</option>)}</select></label>}
+              <JosanWahl className="inp" data-anker="projektierung-lageplan-blatt" value={schluessel} onChange={(e) => setBlattNr(Number(e.target.value))}>
+                {blaetter.map((b, i) => <option key={i} value={i}>{b.schutzgleise.join(" / ")}</option>)}</JosanWahl></label>}
             {seite && !aktuell && <div className="hint">{tt("Die Seite wird gezeichnet …")}</div>}
           </>}
         </div>

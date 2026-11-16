@@ -15,6 +15,7 @@ import { einschaltstellenVon } from "../weichen.js";
 import { kmText } from "../schema.js";
 import { GRENZE_WORT } from "../hinweisTextSysteme.js";
 import { TextFeld, ZahlFeld } from "./felder.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const SEITE_WORT = { links: "links", rechts: "rechts" };
 const EINSCHALTUNG_WORT = { handschalter: "HFE – Handschalter (Sicherungsposten ZFS)", technisch: "TD – technische Detektion" };
@@ -51,16 +52,16 @@ export default function SystemAbschnitt({ plan, optionen: optionenRoh, setzen, g
           {arten.length ? arten.map((a) => <span key={a} className="kf-chip gruen">{tt(EINSCHALTUNG_WORT[a] || a)}</span>) : <span className="kf-chip grau">{tt("nicht festgelegt")}</span>}</div>
         <div className="no-print fgrid">
           <label className="f2">{tt("Warnsystem")}
-            <select className="inp" data-anker="projektierung-system-profil" disabled={gesperrt} value={profil ? profil.id : ""}
+            <JosanWahl className="inp" data-anker="projektierung-system-profil" disabled={gesperrt} value={profil ? profil.id : ""}
               onChange={(e) => setzen("systemProfil", e.target.value === STANDARD_PROFIL ? undefined : e.target.value)}>
               {!profil && <option value="">—</option>}
-              <optgroup label={tt("Systeme des Hauses")}>{haus.map((p) => <option key={p.id} value={p.id}>{profilName(p)}</option>)}</optgroup>
-              <optgroup label={tt("weitere Systeme")}>{weitere.map((p) => <option key={p.id} value={p.id}>{profilName(p)}</option>)}</optgroup></select></label>
+              <option disabled value="gruppe-haus">{`— ${tt("Systeme des Hauses")} —`}</option>{haus.map((p) => <option key={p.id} value={p.id}>{profilName(p)}</option>)}
+              {weitere.length > 0 && <option disabled value="gruppe-weitere">{`— ${tt("weitere Systeme")} —`}</option>}{weitere.map((p) => <option key={p.id} value={p.id}>{profilName(p)}</option>)}</JosanWahl></label>
           {technisch && profil && profil.detektoren.length > 0 && <label>{tt("Zugdetektor")}
-            <select className="inp" data-anker="projektierung-system-detektor" disabled={gesperrt} value={optionen.systemDetektor || ""}
+            <JosanWahl className="inp" data-anker="projektierung-system-detektor" disabled={gesperrt} value={optionen.systemDetektor || ""}
               onChange={(e) => setzen("systemDetektor", e.target.value || undefined)}>
               <option value="">—</option>
-              {profil.detektoren.map((d) => <option key={d.bezeichnung} value={d.bezeichnung}>{d.bezeichnung}</option>)}</select></label>}
+              {profil.detektoren.map((d) => <option key={d.bezeichnung} value={d.bezeichnung}>{d.bezeichnung}</option>)}</JosanWahl></label>}
           <label>{tt("Standort der Zentrale [km]")}<ZahlFeld anker="projektierung-system-zentrale" wert={optionen.zentraleKm} gesperrt={gesperrt} onWert={(v) => setzen("zentraleKm", v)} /></label>
           {technisch && <label>{tt("Ausschaltstellen")}<ZahlFeld anker="projektierung-system-ausschaltstellen" wert={optionen.ausschaltstellen} gesperrt={gesperrt} onWert={(v) => setzen("ausschaltstellen", v)} /></label>}
         </div>

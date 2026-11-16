@@ -115,7 +115,8 @@ describe("③ les autres Projektierungen", () => {
     const t = teile(neu({ ngl1: { massnahme: 2 } }));
     const text = html(WeitereAbschnitt, { ...t, setzen: () => true, gesperrt: false, blattAngaben: { status: "entwurf" } });
     expect(marke(text, "projektierung-weitere-fa")).toBe(true);
-    expect(text).toContain("mit Reduzierung");
+    // La liste de la maison (JosanWahl, Wortlaut 459) ne peint que le choix fait : le champ se reconnaît à son ancre.
+    expect(marke(text, "projektierung-weitere-ngl1-reduzierung")).toBe(true);
   });
 
   it("caténaire et tunnel : cochés, leurs champs s'ouvrent, et le résultat se lit", () => {

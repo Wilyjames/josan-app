@@ -17,6 +17,7 @@ import { C } from "../../../styles.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { bindung, bindungPatch } from "../wochenplanBindung.js";
 import { DRINGLICHKEIT_WORT, FELD_WORT, ROLLE_WORT, datumDe, wochenplanText, wochenplanWerte } from "../hinweisTextWochenplan.js";
+import PlanungAusSipla from "./PlanungAusSipla.jsx";
 
 const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", geprueft: "geprüft", exportiert: "exportiert" };
 const LAGE_WORT = { innerhalb: "in der Gültigkeit", vor: "vor der Gültigkeit", nach: "nach der Gültigkeit", rand_vor: "vor dem Inkrafttreten", rand_nach: "nach dem Außerkrafttreten" };
@@ -25,7 +26,11 @@ const STUFE_WCHIP = { abweichung: "red", hinweis: "amber", ok: "green" };
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const sollText = (z) => (z.soll == null ? "?" : `${z.mindestens ? "≥ " : ""}${z.soll}${z.offen ? " + ?" : ""}`);
 
-export function WochenplanAbschnitt({ dossier, plan, haus, data, nurLesen, toast, oeffneZiel, onWochenplan, qualis, heute }) {
+// 16.11.2026 · « chaque planification commence par le SiPla » : en tête, les
+// Sollvorgaben du plan, le geste qui crée une Schicht, et le contrôle de
+// chaque Schicht (PlanungAusSipla.jsx). `updateWeek`, `drole`, `akteur`,
+// `beispiel` ne servent qu'à ce geste ; sans `updateWeek`, il n'apparaît pas actif.
+export function WochenplanAbschnitt({ dossier, plan, haus, data, nurLesen, toast, oeffneZiel, onWochenplan, qualis, heute, updateWeek, drole, akteur, beispiel }) {
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   const tag = heute || berlinTag(new Date());
   const b = useMemo(() => (dossier ? bindung({ dossier, plan, weeks: weeks || [], heute: tag, qualis: Array.isArray(qualis) ? qualis : null, stammdaten: data && data.stammdaten, haus }) : null),
@@ -40,7 +45,9 @@ export function WochenplanAbschnitt({ dossier, plan, haus, data, nurLesen, toast
   };
   const felder = b.vorschlag ? Object.entries(b.vorschlag.felder).filter(([, v]) => v) : [];
 
-  return (
+  return (<>
+    <PlanungAusSipla dossier={dossier} plan={plan} haus={haus} data={data} toast={toast} oeffneZiel={oeffneZiel} qualis={qualis} heute={heute}
+      updateWeek={updateWeek} drole={drole} akteur={akteur} beispiel={beispiel} />
     <section className="sec" data-anker="projektierung-wochenplan">
       <div className="sec-h"><span className="sec-n">🔗</span><span className="sec-t">{tt("WOCHENPLAN · SCHICHTEN ZU DIESEM PLAN")} ({b.schichten.length})</span>
         {onWochenplan && !nurLesen && z.uebernehmbar > 0 && <div className="sec-act no-print">
@@ -99,7 +106,7 @@ export function WochenplanAbschnitt({ dossier, plan, haus, data, nurLesen, toast
         {felder.length > 0 && <div className="hint">{tt("Ein ausgefülltes Feld der Schicht wird nie überschrieben, es wird als belegt angezeigt.")}</div>}
       </div>
     </section>
-  );
+  </>);
 }
 
 export default WochenplanAbschnitt;

@@ -22,7 +22,8 @@
 import { ZUSATZ_TEXTFELDER, textFeldSetzen } from "../einsatzsteuerung/zusatz.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { splitUhrzeit } from "../../lib/format.js";
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { markeSetzen, tagGeplant } from "../../lib/tagMarken.js";
+import { emptyBlock } from "../../lib/woche.js";
 import { istAtws } from "../../lib/atws.js";
 import { ROLLE, bedarfKurz, bedarfVon, personalDerSchicht } from "./besetzung.js";
 
@@ -380,4 +381,57 @@ export function wochenplanMutator(patch, weekTag, bericht = null) {
       melden({ geschrieben: r.gesetzt, konflikte: r.konflikte });
     }
   };
+}
+
+// ============================================================
+//  « CHAQUE PLANIFICATION COMMENCE PAR LE SIPLA » (16.11.2026)
+//
+//  Une Schicht neuve, née du plan : un Kasten de la maison (`emptyBlock`,
+//  le même que le bouton « + » du Wochenplan), le jour marqué « geplant »
+//  (`markeSetzen`, comme `addForDay`), le Zusatz rempli des champs du plan
+//  (SiPla, Betra, Art der Arbeit, Unterlagen), l'adresse du Kasten = lieu et
+//  km du plan, l'heure seulement quand l'Abschnitt 1.4 la dit sans doute.
+//  AUCUNE personne n'est posée : le planificateur les pose dans le Wochenplan,
+//  et le contrôle (planKontrolle.js) lui dit ce qui manque.
+// ============================================================
+
+/**
+ * Le geste d'écriture, refusé avec sa raison quand il ne doit pas se faire.
+ * @param {object} p
+ *   soll      rendu par planKontrolle.js `sollvorgaben()` / `planKontrolle().soll` ;
+ *   datum     jour ISO voulu ; heute : jour ISO (Berlin) ; weeks : `data.weeks` ;
+ *   darf      le profil écrit le Wochenplan (`darfSchreiben("plan", …)`) ;
+ *   beispiel  le dossier est un exemple ; akteur : qui agit.
+ * @returns {{fehler:string}|{weekTag:string, tag:number, datum:string, uhrzeit:string, mutator:Function}}
+ */
+export function schichtAusPlan({ soll, datum, heute = null, weeks = [], darf = false, beispiel = false, akteur = null } = {}) {
+  if (!soll || !soll.nummer) return { fehler: "anlegen_ohne_nummer" };
+  if (beispiel) return { fehler: "anlegen_beispiel" };
+  if (!darf) return { fehler: "anlegen_kein_recht" };
+  if (!akteur) return { fehler: "anlegen_akteur_fehlt" };
+  if (!/^\d{4}-\d\d-\d\d$/.test(String(datum || ""))) return { fehler: "anlegen_datum_fehlt" };
+  if (soll.geltung && (datum < soll.geltung.von || datum > soll.geltung.bis)) return { fehler: "anlegen_ausserhalb_geltung" };
+  if (heute && datum < heute) return { fehler: "anlegen_vergangen" };
+  let ziel = null;
+  for (const w of weeks || []) {
+    for (let d = 0; d < 7 && !ziel; d += 1) if (w && w.tag && isoDay(dayDate(w.monday, d)) === datum) ziel = { weekTag: w.tag, tag: d };
+    if (ziel) break;
+  }
+  if (!ziel) return { fehler: "anlegen_woche_fehlt" };
+  const uhrzeit = (soll.arbeitszeit && soll.arbeitszeit.uhrzeit) || "";
+  const felder = soll.felder || {};
+  const adresse = (soll.ort && soll.ort.adresse) || "";
+  const mutator = (week) => {
+    if (!week || !Array.isArray(week.blocks)) return;
+    const nb = emptyBlock();
+    nb.addr = adresse;
+    const D = nb.days[ziel.tag];
+    markeSetzen(D, "geplant", true);
+    if (uhrzeit) D.uhrzeit = uhrzeit;
+    let z = {};
+    for (const feld of ZUSATZ_TEXTFELDER) if (String(felder[feld] || "").trim()) z = textFeldSetzen(z, feld, felder[feld]);
+    D.z = z;
+    week.blocks.push(nb);
+  };
+  return { ...ziel, datum, uhrzeit, mutator };
 }

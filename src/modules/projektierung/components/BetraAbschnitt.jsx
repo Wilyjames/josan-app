@@ -14,6 +14,7 @@ import { SPERR_ART, betraAbgleich, betraIstLeer, betraNormal } from "../betra.js
 import { betraPdfLesen } from "../betraLesen.js";
 import { betraText } from "../hinweisTextBetra.js";
 import { TextFeld, ZahlFeld } from "./felder.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const STUFE_CHIP = { abweichung: "kf-chip orange", offen: "kf-chip grau", info: "kf-chip gruen" };
 const STUFE_WORT = { abweichung: "Abweichung", offen: "offen", info: "Hinweis" };
@@ -31,6 +32,7 @@ function zumSpeichern(b) {
 export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten, nurLesen, toast }) {
   const [laeuft, setLaeuft] = useState(false);
   const [unklar, setUnklar] = useState([]);
+  const [gelesen, setGelesen] = useState([]);
   const roh = (optionen || {}).betra;
   const betra = useMemo(() => betraNormal(roh), [roh]);
   const abgleich = useMemo(() => betraAbgleich(modell, plan, roh, { haus, schichten }), [modell, plan, roh, haus, schichten]);
@@ -57,18 +59,21 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
         gueltigBis: betra.gueltigBis || g.gueltigBis, gueltigBisZeit: betra.gueltigBisZeit || g.gueltigBisZeit,
         sperrungen: [...betra.sperrungen, ...g.sperrungen], gleise: [...betra.gleise, ...g.gleise],
         langsamfahrstellen: [...betra.langsamfahrstellen, ...g.langsamfahrstellen],
+        arbeitszeit: betra.arbeitszeit || g.arbeitszeit, berichtigung: betra.berichtigung || g.berichtigung,
+        ohneLa: betra.ohneLa || g.ohneLa, keineWarnung: betra.keineWarnung || g.keineWarnung, gleisabstandM: betra.gleisabstandM || g.gleisabstandM,
       });
       setUnklar(r.unklar);
+      setGelesen(r.hinweise);
       if (toast) toast(r.erkannt ? `${tt("Aus dem Dokument übernommen")}: ${r.erkannt}. ${tt("Bitte jede Angabe prüfen.")}` : tt("Im Dokument wurde nichts sicher erkannt, die Angaben sind von Hand einzutragen."));
     } catch { if (toast) toast(tt("Das Dokument konnte nicht gelesen werden.")); } finally { setLaeuft(false); }
   }
 
   const planGleis = (liste, i, z) => (
-    <select className="inp" disabled={nurLesen} data-anker={`projektierung-betra-${liste}-${i}-plangleis`} value={z.planGleis || ""}
+    <JosanWahl className="inp" disabled={nurLesen} data-anker={`projektierung-betra-${liste}-${i}-plangleis`} value={z.planGleis || ""}
       onChange={(e) => zeileSetzen(liste, i, "planGleis", e.target.value || null)}>
       <option value="">{tt("nach Name")}</option>
       {gleise.map((g) => <option key={`${g.art}${g.nr}`} value={`${g.art}${g.nr}`}>{g.name || `${g.art}${g.nr}`}</option>)}
-    </select>
+    </JosanWahl>
   );
   const datum = (liste, i, z, k) => (
     <input className="inp" type="date" disabled={nurLesen} data-anker={`projektierung-betra-${liste}-${i}-${k}`} value={z[k] || ""} onChange={(e) => zeileSetzen(liste, i, k, e.target.value || null)} />
@@ -79,6 +84,15 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
   const weg = (liste, i) => (!nurLesen && <button className="linkbtn" data-anker={`projektierung-betra-${liste}-${i}-weg`} onClick={() => zeileWeg(liste, i)}>{tt("Entfernen")}</button>);
   const neu = (liste, wort) => (!nurLesen && <button className="btn-ghost" data-anker={`projektierung-betra-${liste}-neu`} onClick={() => zeileNeu(liste)}>{tt(wort)}</button>);
   const vergleiche = abgleich.gleise.flatMap((g) => g.vergleiche.map((v) => ({ ...v, name: g.name })));
+  const tagWort = (iso) => { const t = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(iso || "")); return t ? `${t[3]}.${t[2]}.${t[1]}` : "—"; };
+  const spanneWort = (x) => `${tagWort(x.vonDatum)}${x.vonZeit ? `, ${x.vonZeit} ${tt("Uhr")}` : ""} ${tt("bis")} ${tagWort(x.bisDatum)}${x.bisZeit ? `, ${x.bisZeit} ${tt("Uhr")}` : ""}`;
+  // Ce que la Betra dit en plus et que le Sicherungsplan doit respecter.
+  const zusatz = [
+    betra.arbeitszeit && `${tt("Arbeitszeit laut Betra")}: ${spanneWort(betra.arbeitszeit)}`,
+    betra.gleisabstandM != null && `${tt("Geringster Gleisabstand laut Betra")}: ${m(betra.gleisabstandM)} m`,
+    betra.keineWarnung && tt("Laut Betra erfolgt im gesperrten Gleis keine Warnung durch ATWS oder Sicherungsposten."),
+    betra.ohneLa && tt("Laut Betra entfallen Geschwindigkeitseinschränkungen: keine Langsamfahrstelle."),
+  ].filter(Boolean);
 
   return (
     <section className="sec" data-anker="projektierung-betra">
@@ -98,19 +112,25 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
           {!nurLesen && <label>{tt("Betra oder La als PDF lesen")}<input className="inp" type="file" accept="application/pdf" data-anker="projektierung-betra-datei" disabled={laeuft}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; pdfLesen(f); }} /></label>}
         </div>
+        {zusatz.length > 0 && <div className="hint" data-anker="projektierung-betra-zusatz">{zusatz.map((z, i) => <div key={i}>{z}</div>)}</div>}
+        {gelesen.length > 0 && <div className="hint" data-anker="projektierung-betra-gelesen">{tt("Beim Lesen des Dokuments")}:
+          {gelesen.map((h, i) => <div key={i} className="fns">{betraText(h)}</div>)}</div>}
         {unklar.length > 0 && <div className="hint" data-anker="projektierung-betra-unklar">{tt("Nicht sicher erkannt, bitte von Hand eintragen")}:
           {unklar.map((z, i) => <div key={i} className="fns">{z}</div>)}</div>}
 
         <div className="table-scroll" data-anker="projektierung-betra-sperrungen"><table className="tbl"><thead><tr>
-          <th>{tt("Gesperrtes Gleis laut Betra")}</th><th>{tt("Gleis im Sicherungsplan")}</th><th>{tt("Sperrung")}</th><th>{tt("von")}</th><th>{tt("Uhrzeit")}</th><th>{tt("bis")}</th><th>{tt("Uhrzeit")}</th><th /></tr></thead>
+          <th>{tt("Gesperrtes Gleis laut Betra")}</th><th>{tt("Gleis im Sicherungsplan")}</th><th>{tt("Sperrung")}</th><th>{tt("nur in Zugpausen")}</th><th>{tt("von")}</th><th>{tt("Uhrzeit")}</th><th>{tt("bis")}</th><th>{tt("Uhrzeit")}</th><th /></tr></thead>
           <tbody>{betra.sperrungen.map((z, i) => (
-            <tr key={i}><td><TextFeld anker={`projektierung-betra-sperrungen-${i}-gleis`} wert={z.gleis} gesperrt={nurLesen} onWert={(v) => zeileSetzen("sperrungen", i, "gleis", v)} /></td>
+            <tr key={i}><td><TextFeld anker={`projektierung-betra-sperrungen-${i}-gleis`} wert={z.gleis} gesperrt={nurLesen} onWert={(v) => zeileSetzen("sperrungen", i, "gleis", v)} />
+              {(z.nr || z.bezeichnung) && <div className="fns">{[z.nr, z.bezeichnung, z.grenzen].filter(Boolean).join(" · ")}
+                {z.baugleis && <> <span className="kf-chip blau">{tt("Baugleis")}</span></>}{z.uv && <> <span className="kf-chip gruen">{tt("UV-Sperrung")}</span></>}</div>}</td>
               <td>{planGleis("sperrungen", i, z)}</td>
-              <td><select className="inp" disabled={nurLesen} data-anker={`projektierung-betra-sperrungen-${i}-art`} value={z.art || ""} onChange={(e) => zeileSetzen("sperrungen", i, "art", e.target.value || null)}>
-                <option value="">—</option>{SPERR_ART.map((a) => <option key={a} value={a}>{tt(ART_WORT[a])}</option>)}</select></td>
+              <td><JosanWahl className="inp" disabled={nurLesen} data-anker={`projektierung-betra-sperrungen-${i}-art`} value={z.art || ""} onChange={(e) => zeileSetzen("sperrungen", i, "art", e.target.value || null)}>
+                <option value="">—</option>{SPERR_ART.map((a) => <option key={a} value={a}>{tt(ART_WORT[a])}</option>)}</JosanWahl></td>
+              <td><input type="checkbox" disabled={nurLesen} data-anker={`projektierung-betra-sperrungen-${i}-pausen`} checked={z.inPausen === true} onChange={(e) => zeileSetzen("sperrungen", i, "inPausen", e.target.checked ? true : null)} /></td>
               <td>{datum("sperrungen", i, z, "vonDatum")}</td><td>{zeit("sperrungen", i, z, "vonZeit")}</td>
               <td>{datum("sperrungen", i, z, "bisDatum")}</td><td>{zeit("sperrungen", i, z, "bisZeit")}</td><td>{weg("sperrungen", i)}</td></tr>))}
-          {!betra.sperrungen.length && <tr><td colSpan={8} className="fns">{tt("Keine Sperrzeit erfasst.")}</td></tr>}
+          {!betra.sperrungen.length && <tr><td colSpan={9} className="fns">{tt("Keine Sperrzeit erfasst.")}</td></tr>}
           </tbody></table></div>
         <div className="no-print sec-act">{neu("sperrungen", "Sperrzeit hinzufügen")}</div>
 
@@ -127,7 +147,10 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
         <div className="table-scroll" data-anker="projektierung-betra-la"><table className="tbl"><thead><tr>
           <th>{tt("Langsamfahrstelle: Gleis laut La")}</th><th>{tt("Gleis im Sicherungsplan")}</th><th className="r">{tt("von [km]")}</th><th className="r">{tt("bis [km]")}</th><th className="r">{tt("Geschwindigkeit [km/h]")}</th><th /></tr></thead>
           <tbody>{betra.langsamfahrstellen.map((z, i) => (
-            <tr key={i}><td><TextFeld anker={`projektierung-betra-langsamfahrstellen-${i}-gleis`} wert={z.gleis} gesperrt={nurLesen} onWert={(v) => zeileSetzen("langsamfahrstellen", i, "gleis", v)} /></td>
+            <tr key={i}><td><TextFeld anker={`projektierung-betra-langsamfahrstellen-${i}-gleis`} wert={z.gleis} gesperrt={nurLesen} onWert={(v) => zeileSetzen("langsamfahrstellen", i, "gleis", v)} />
+              {(z.richtung || z.laengeM != null || z.vonDatum || (z.signale || []).length > 0) && <div className="fns">
+                {[z.bezeichnung, z.richtung && `${tt("Fahrtrichtung")} ${z.richtung}`, z.laengeM != null && `${m(z.laengeM)} m`, z.vonDatum && spanneWort(z)].filter(Boolean).join(" · ")}
+                {(z.signale || []).map((x, k) => <div key={k}>{x.signal}{x.kennziffer != null ? ` (${tt("Kennziffer")} ${x.kennziffer})` : ""}: km {m(x.km)}{x.bemerkung ? `, ${x.bemerkung}` : ""}</div>)}</div>}</td>
               <td>{planGleis("langsamfahrstellen", i, z)}</td>
               {["kmVon", "kmBis", "vKmh"].map((k) => <td key={k} className="r"><ZahlFeld anker={`projektierung-betra-langsamfahrstellen-${i}-${k}`} wert={z[k]} gesperrt={nurLesen} onWert={(v) => zeileSetzen("langsamfahrstellen", i, k, v)} /></td>)}
               <td>{weg("langsamfahrstellen", i)}</td></tr>))}

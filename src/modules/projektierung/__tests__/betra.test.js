@@ -310,9 +310,10 @@ describe("les Schichten dans les Sperrzeiten", () => {
 describe("chaque code a sa phrase", () => {
   const quelle = (f) => readFileSync(fileURLToPath(new URL(`../${f}`, import.meta.url)), "utf8");
   const gefunden = new Set();
-  for (const f of ["betra.js", "betraLesen.js"]) {
+  for (const f of ["betra.js", "betraLesen.js", "betraLesenDb.js"]) {
     const s = quelle(f);
     for (const m of s.matchAll(/melde\(\s*"([a-z0-9_]+)"/g)) gefunden.add(m[1]);
+    for (const m of s.matchAll(/zweifel\(\s*\w+,\s*"([a-z0-9_]+)"/g)) gefunden.add(m[1]);
     for (const m of s.matchAll(/code:\s*"([a-z0-9_]+)"/g)) gefunden.add(m[1]);
     for (const m of s.matchAll(/\?\s*"([a-z]+_[a-z0-9_]+)"\s*:\s*"([a-z]+_[a-z0-9_]+)"/g)) { gefunden.add(m[1]); gefunden.add(m[2]); }
   }

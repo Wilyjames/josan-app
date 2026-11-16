@@ -34,6 +34,7 @@ import { blattLfPdf } from "../blattLf.js";
 import { LF_SIGNAL, LF_SIGNAL_KURZ, lfMagnetName } from "../blattLfWortlaut.js";
 import { HINWEIS_TEXT, hinweisText } from "../hinweisText.js";
 import { kmText } from "../schema.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const KOPF_FELDER = [["strecke", "Strecke"], ["betriebsstelle", "Betriebsstelle oder Abschnitt"], ["betraNr", "Betra Nr."], ["gueltigVom", "Gültig vom"], ["gueltigBis", "Gültig bis"]];
 const ZAHL_FELDER = [["kmVon", "Beginn [km]"], ["kmBis", "Ende [km]"], ["vKmh", "Geschwindigkeit [km/h]"], ["vGegen", "abweichend in Richtung fallender Kilometer [km/h]"],
@@ -195,8 +196,8 @@ export function LfFormular({ wert, onWert, nurLesen, anker = "projektierung-lf",
               <div className="fgrid">
               <label>{tt("Gleis")}{" "}<input className="inp" data-anker={`${anker}-gleis-${n + 1}`} disabled={aus} value={z.gleis ?? ""} onChange={(e) => setze(z.id, "gleis", e.target.value)} />{" "}</label>
               {ZAHL_FELDER.map(([k, w]) => <label key={k}>{tt(w)}{" "}<input className="inp num" inputMode="decimal" data-anker={`${anker}-${k}-${n + 1}`} disabled={aus} value={z[k] ?? ""} onChange={(e) => setze(z.id, k, e.target.value)} />{" "}</label>)}
-              {WAHL_FELDER.map(([k, w]) => <label key={k}>{tt(w)}{" "}<select className="inp" data-anker={`${anker}-${k}-${n + 1}`} disabled={aus} value={z[k]} onChange={(e) => setze(z.id, k, e.target.value, true)}>
-                {WAHL_WORTE[k].map(([wahl, text]) => <option key={wahl} value={wahl}>{tt(text)}</option>)}</select>{" "}</label>)}
+              {WAHL_FELDER.map(([k, w]) => <label key={k}>{tt(w)}{" "}<JosanWahl className="inp" data-anker={`${anker}-${k}-${n + 1}`} disabled={aus} value={z[k]} onChange={(e) => setze(z.id, k, e.target.value, true)}>
+                {WAHL_WORTE[k].map(([wahl, text]) => <option key={wahl} value={wahl}>{tt(text)}</option>)}</JosanWahl>{" "}</label>)}
               {LISTEN_FELDER.map(([k, w]) => <label key={k}>{tt(w)}{" "}<input className="inp" data-anker={`${anker}-${k}-${n + 1}`} disabled={aus} value={z[k] ?? ""} placeholder="12,345; 12,900" onChange={(e) => setze(z.id, k, e.target.value)} />{" "}</label>)}
               </div>
               <div className="fgrid">
@@ -207,10 +208,10 @@ export function LfFormular({ wert, onWert, nurLesen, anker = "projektierung-lf",
                 {!aus && <button className="linkbtn no-print" data-anker={`${anker}-magnet-neu-${n + 1}`} onClick={() => setze(z.id, "magnete", [...(z.magnete || []), { art: "tausend", bezug: "lfeins", versatzM: "" }], true)}>{tt("Gleismagnet hinzufügen")}</button>}
                 {(z.magnete || []).map((m, i) => (
                   <div key={i} className="fgrid">
-                    <select className="inp" data-anker={`${anker}-magnet-art-${n + 1}-${i + 1}`} disabled={aus} value={m.art} onChange={(e) => magnetSetze(z.id, i, "art", e.target.value, true)}>
-                      {LF_MAGNET_WAHL.map(([wahl, text]) => <option key={wahl} value={wahl}>{text}</option>)}</select>{" "}
-                    <select className="inp" data-anker={`${anker}-magnet-bezug-${n + 1}-${i + 1}`} disabled={aus} value={m.bezug} onChange={(e) => magnetSetze(z.id, i, "bezug", e.target.value, true)}>
-                      {BEZUG_WAHL.map(([wahl, text]) => <option key={wahl} value={wahl}>{text}</option>)}</select>{" "}
+                    <JosanWahl className="inp" data-anker={`${anker}-magnet-art-${n + 1}-${i + 1}`} disabled={aus} value={m.art} onChange={(e) => magnetSetze(z.id, i, "art", e.target.value, true)}>
+                      {LF_MAGNET_WAHL.map(([wahl, text]) => <option key={wahl} value={wahl}>{text}</option>)}</JosanWahl>{" "}
+                    <JosanWahl className="inp" data-anker={`${anker}-magnet-bezug-${n + 1}-${i + 1}`} disabled={aus} value={m.bezug} onChange={(e) => magnetSetze(z.id, i, "bezug", e.target.value, true)}>
+                      {BEZUG_WAHL.map(([wahl, text]) => <option key={wahl} value={wahl}>{text}</option>)}</JosanWahl>{" "}
                     <label>{tt("Versatz in Fahrtrichtung [m], vor dem Signal negativ")}{" "}<input className="inp num" inputMode="decimal" data-anker={`${anker}-magnet-versatz-${n + 1}-${i + 1}`} disabled={aus} value={m.versatzM ?? ""} onChange={(e) => magnetSetze(z.id, i, "versatzM", e.target.value)} /></label>{" "}
                     {!aus && <button className="linkbtn no-print" data-anker={`${anker}-magnet-entfernen-${n + 1}-${i + 1}`} onClick={() => setze(z.id, "magnete", z.magnete.filter((_, k) => k !== i), true)}>{tt("Entfernen")}</button>}
                   </div>))}
@@ -274,8 +275,8 @@ export function LfFormular({ wert, onWert, nurLesen, anker = "projektierung-lf",
             <tbody>{REGEL_WORT.map(([k, w]) => { const schluessel = REGEL_SCHLUESSEL[k] || k; const quelle = LF_PARAMETER[schluessel] ? LF_PARAMETER[schluessel].quelle : LF_QUELLE_BREMSWEG; return (
               <tr key={k}><td>{tt(w)}</td>
                 <td className="tnum">{schluessel === "pzbGm500Bezug"
-                  ? <select className="inp" data-anker={`${anker}-bezug`} disabled={aus} value={bezug || "offen"} onChange={(e) => aendern({ bezug: e.target.value }, true)}>
-                    <option value="offen">{tt("noch nicht gewählt")}</option>{BEZUG_WAHL.slice(0, 2).map(([wahl, text]) => <option key={wahl} value={wahl}>{text}</option>)}</select>
+                  ? <JosanWahl className="inp" data-anker={`${anker}-bezug`} disabled={aus} value={bezug || "offen"} onChange={(e) => aendern({ bezug: e.target.value }, true)}>
+                    <option value="offen">{tt("noch nicht gewählt")}</option>{BEZUG_WAHL.slice(0, 2).map(([wahl, text]) => <option key={wahl} value={wahl}>{text}</option>)}</JosanWahl>
                   : (regelWerte[schluessel] ?? "—")}</td>
                 <td className="fns">{quelle}</td></tr>); })}
             </tbody></table></div>

@@ -20,6 +20,7 @@ import {
   leereAnlage, leereMaschine, leererAbschnitt1, leererPunkt, leeresFormular,
 } from "../siplaManuell.js";
 import { manuellSatz } from "../hinweisTextManuell.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const MASSNAHME_WORT = Object.freeze({
   agl: ["es finden keine Fahrten statt", "es finden Fahrten im Arbeitsgleis statt", "ATWS und Überwachungsposten", "Sicherungsposten mit Handschalter für Warnsystem",
@@ -77,9 +78,9 @@ export default function ManuellErfassung({ start, onFertig, onAbbruch, nurLesen 
   const feld = (pfad, wort, mehr = {}) => <label key={pfad} className={mehr.breit ? "f2" : undefined}>{tt(wort)}{" "}{eingabe(pfad, mehr.zahl, mehr.platzhalter)}{meldung(pfad)}</label>;
   const wahl = (pfad, wort, werte, worte) => (
     <label key={pfad}>{tt(wort)}{" "}
-      <select className="inp" data-anker={anker(pfad)} value={lesen(f, pfad) ?? ""} disabled={nurLesen} onChange={(e) => setze(pfad, e.target.value)}>
+      <JosanWahl className="inp" data-anker={anker(pfad)} value={lesen(f, pfad) ?? ""} disabled={nurLesen} onChange={(e) => setze(pfad, e.target.value)}>
         <option value="">—</option>{werte.map((w) => <option key={w} value={w}>{tt(worte[w] || w)}</option>)}
-      </select>{meldung(pfad)}
+      </JosanWahl>{meldung(pfad)}
     </label>
   );
   const kasten = (pfad, wort) => (
@@ -193,20 +194,20 @@ export default function ManuellErfassung({ start, onFertig, onAbbruch, nurLesen 
                 const p = `gleise.${i}`;
                 return (
                   <tr key={p} data-anker={anker(p)}>
-                    <td><select className="inp" data-anker={anker(`${p}.art`)} value={z.art} disabled={nurLesen} onChange={(e) => setze(`${p}.art`, e.target.value)}>
-                      <option value="agl">{tt("Arbeitsgleis")}</option><option value="ngl">{tt("Nachbargleis")}</option></select></td>
+                    <td><JosanWahl className="inp" data-anker={anker(`${p}.art`)} value={z.art} disabled={nurLesen} onChange={(e) => setze(`${p}.art`, e.target.value)}>
+                      <option value="agl">{tt("Arbeitsgleis")}</option><option value="ngl">{tt("Nachbargleis")}</option></JosanWahl></td>
                     <td>{eingabe(`${p}.name`)}{meldung(`${p}.name`)}</td>
                     <td>{eingabe(`${p}.kmVon`, true, "12,400")}{meldung(`${p}.kmVon`)}</td>
                     <td>{eingabe(`${p}.kmBis`, true, "13,000")}{meldung(`${p}.kmBis`)}</td>
-                    <td><select className="inp" data-anker={anker(`${p}.massnahme`)} value={massnahmeWert(z)} disabled={nurLesen} onChange={(e) => massnahmeSetzen(i, e.target.value)}>
+                    <td><JosanWahl className="inp" data-anker={anker(`${p}.massnahme`)} value={massnahmeWert(z)} disabled={nurLesen} onChange={(e) => massnahmeSetzen(i, e.target.value)}>
                       <option value="">—</option>
                       {z.angekreuzt.length > 1 && <option value="mehrere" disabled>{tt("mehrere angekreuzt")}</option>}
                       {MASSNAHME_WORT[z.art].slice(0, MASSNAHMEN_ANZAHL[z.art]).map((w, n) => <option key={w + n} value={String(n + 1)}>{`${n + 1} · ${tt(w)}`}</option>)}
-                    </select>{meldung(`${p}.angekreuzt`)}</td>
+                    </JosanWahl>{meldung(`${p}.angekreuzt`)}</td>
                     <td>{eingabe(`${p}.vZulKmh`, true)}{meldung(`${p}.vZulKmh`)}</td>
                     <td>{eingabe(`${p}.vArbeitKmh`, true)}{meldung(`${p}.vArbeitKmh`)}</td>
-                    <td><select className="inp" data-anker={anker(`${p}.fahrten`)} value={z.fahrten} disabled={nurLesen} onChange={(e) => setze(`${p}.fahrten`, e.target.value)}>
-                      <option value="">—</option><option value="ja">{tt("Ja")}</option><option value="nein">{tt("Nein")}</option></select></td>
+                    <td><JosanWahl className="inp" data-anker={anker(`${p}.fahrten`)} value={z.fahrten} disabled={nurLesen} onChange={(e) => setze(`${p}.fahrten`, e.target.value)}>
+                      <option value="">—</option><option value="ja">{tt("Ja")}</option><option value="nein">{tt("Nein")}</option></JosanWahl></td>
                     <td className="no-print">{!nurLesen && <>
                       <button type="button" className="linkbtn" data-anker={`${anker(p)}-doppeln`} onClick={() => setF((alt) => gleisDoppeln(alt, i))}>{tt("Duplizieren")}</button>{" "}
                       <button type="button" className="linkbtn" data-anker={`${anker(p)}-weg`} onClick={() => setF((alt) => gleisWeg(alt, i))}>{tt("Entfernen")}</button>

@@ -8,8 +8,11 @@
 //
 //    · `SchichtProjektierung` (export par défaut) : dans le détail d'une
 //      Schicht, une ligne par numéro de Sicherungsplan cité — l'état de sa
-//      Projektierung et le lien qui ouvre le module sur ce dossier (ou sur
-//      la lecture du plan quand aucun dossier n'existe) ;
+//      Projektierung, le lien qui ouvre le module sur ce dossier (ou sur
+//      la lecture du plan quand aucun dossier n'existe) et, depuis le
+//      16.11.2026 (« chaque planification commence par le SiPla »), le
+//      CONTRÔLE de cette Schicht contre le plan (planKontrolle.js) : verdict
+//      et une phrase par écart, rangées par thème (`KontrolleBlock`) ;
 //    · `ProjektierungAnschluss` : invisible, à monter une fois dans la coque
 //      de la Disposition. Il ouvre la vue quand un saut est demandé
 //      (sprung.js) et tient les Erinnerungen du module dans la cloche
@@ -34,6 +37,7 @@ import { STAND_WORT, nummernDerSchicht, nummernImPlan, schichtVerbindung, verbin
 import { MELDUNG_PRAEFIX, MELDUNG_TYP, meldungEmpfaenger, projektierungMeldungen } from "../meldungen.js";
 import { verbindungText } from "../hinweisTextVerbindung.js";
 import { SPRUNG_ANSICHT, sprungAbonnieren, sprungAnfordern, sprungNehmen } from "../sprung.js";
+import { THEMA_WORT, kontrolleSatz, urteilWort } from "../hinweisTextKontrolle.js";
 
 const STAND_CHIP = { fehlt: "kf-chip orange", entwurf: "kf-chip grau", zur_pruefung: "kf-chip orange", geprueft: "kf-chip gruen", abgelaufen: "kf-chip orange" };
 const EINE_MINUTE = 60_000;
@@ -44,13 +48,69 @@ async function lesen(nummern) {
   return verbindungLaden(nummern, projektierungRepository);
 }
 
+/**
+ * Le contrôle d'une Schicht contre son plan : le dossier se charge à la
+ * demande, avec les réglages de la maison et le calcul (rien de tout cela
+ * n'entre dans la coque tant que la clé est éteinte).
+ */
+async function kontrollieren(id, eingabe) {
+  const [{ projektierungRepository }, { schichtKontrolle, detailWoche, materialAmTag }] = await Promise.all([import("../repository.js"), import("../planKontrolle.js")]);
+  const [d, r] = await Promise.all([projektierungRepository.laden(id), projektierungRepository.regelwerkLesen().catch(() => null)]);
+  if (!d || d.fehler || !d.dossier) return { fehler: "dossier_nicht_gelesen" };
+  const haus = r && !r.fehler && r.werte ? r.werte : {};
+  const w = detailWoche({ ...eingabe, mat: materialAmTag(eingabe.planMaterial, eingabe.datum) });
+  if (!w) return { fehler: "datum_unbekannt" };
+  return { kontrolle: schichtKontrolle({ dossier: d.dossier, schicht: w.schicht, weeks: w.weeks, qualis: eingabe.qualis, haus, heute: eingabe.heute }) };
+}
+
+const URTEIL_CHIP = { entspricht: "kf-chip gruen", abweichung: "kf-chip orange", offen: "kf-chip grau" };
+const STUFE_CHIP = { abweichung: "kf-chip orange", hinweis: "kf-chip grau", ok: "kf-chip gruen" };
+const STUFE_WORT = { abweichung: "Abweichung", hinweis: "Hinweis", ok: "erfüllt" };
+
+/**
+ * Le verdict d'une Schicht et ses lignes, thème par thème. N'affiche que ce
+ * que planKontrolle.js rend ; `mitOk` montre aussi ce qui a été vérifié et tient.
+ * @param {object} p
+ * @param {object} p.kontrolle  rendu par `schichtKontrolle()`
+ */
+export function KontrolleBlock({ kontrolle, mitOk = true }) {
+  if (!kontrolle || !kontrolle.urteil) return null;
+  const z = kontrolle.zaehler || { abweichungen: 0 };
+  return (
+    <div data-anker="projektierung.kontrolle" data-urteil={kontrolle.urteil}>
+      <span className={URTEIL_CHIP[kontrolle.urteil] || "kf-chip grau"} data-anker="projektierung.kontrolle.urteil">{tt(urteilWort(kontrolle.urteil, z.abweichungen))}</span>
+      {(kontrolle.vorbehalte || []).length > 0 && kontrolle.urteil === "entspricht" && <div className="fns">{tt("Vorbehalt: nicht alles war hier prüfbar, siehe Hinweise.")}</div>}
+      {(kontrolle.themen || []).map((t) => {
+        const zeilen = t.zeilen.filter((x) => mitOk || x.stufe !== "ok");
+        if (!zeilen.length) return null;
+        return (
+          <div key={t.thema} data-anker="projektierung.kontrolle.thema" data-thema={t.thema}>
+            <div className="fns"><b>{tt(THEMA_WORT[t.thema] || t.thema)}</b></div>
+            {zeilen.map((x, i) => (
+              <div key={`${x.code}|${i}`} className="fns" data-anker="projektierung.kontrolle.zeile" data-stufe={x.stufe} data-code={x.code}>
+                <span className={STUFE_CHIP[x.stufe] || "kf-chip grau"}>{tt(STUFE_WORT[x.stufe] || "Hinweis")}</span>{" "}{tt(kontrolleSatz(x))}
+              </div>))}
+          </div>);
+      })}
+    </div>
+  );
+}
+
+function Kontrolle({ id, version, eingabe }) {
+  const schluessel = JSON.stringify([id, version, eingabe.datum, eingabe.von, eingabe.bis, eingabe.z, eingabe.personen, eingabe.planMaterial, eingabe.titel, eingabe.adresse, eingabe.heute, Array.isArray(eingabe.qualis) ? eingabe.qualis.length : null]);
+  const q = useQuery({ queryKey: ["projektierung", "kontrolle", schluessel], queryFn: () => kontrollieren(id, eingabe), enabled: Boolean(id), staleTime: EINE_MINUTE });
+  if (q.isLoading) return <div className="fns">{tt(kontrolleSatz({ code: "wird_geprueft" }))}</div>;
+  if (!q.isSuccess || !q.data || q.data.fehler) return <div className="fns">{tt(kontrolleSatz({ code: (q.data && q.data.fehler) || "dossier_nicht_gelesen" }))}</div>;
+  return <KontrolleBlock kontrolle={q.data.kontrolle} />;
+}
+
 /** Le jour de la Schicht, à partir de la clé de la Baustelle (`<weekTag>|<bi>`) et de l'index du jour. */
 function schichtTag(baustelleKey, tag) {
   const weekTag = String(baustelleKey || "").split("|")[0];
   return isoDay(dayDate(montagVonWeekTag(weekTag), tag)) || null;
 }
 
-function Zeilen({ z, datum, gehZu }) {
+function Zeilen({ z, datum, gehZu, eingabe }) {
   const nummern = useMemo(() => nummernDerSchicht(z), [z]);
   const q = useQuery({ queryKey: ["projektierung", "verbindung", nummern.join(",")], queryFn: () => lesen(nummern), enabled: nummern.length > 0, staleTime: EINE_MINUTE });
   if (!nummern.length) return null;
@@ -69,6 +129,8 @@ function Zeilen({ z, datum, gehZu }) {
             {tt(s.id ? "Projektierung öffnen" : "Sicherungsplan lesen")}
           </button>
           {s.hinweise.map((h) => <div key={h.code} className="fns">{tt(verbindungText(h.code))}</div>)}
+          {eingabe && s.id && <Kontrolle id={s.id} version={s.version} eingabe={eingabe} />}
+          {eingabe && !s.id && <div className="fns">{tt(kontrolleSatz({ code: "kein_dossier" }))}</div>}
         </div>
       ))}
     </div>
@@ -84,10 +146,18 @@ function Zeilen({ z, datum, gehZu }) {
  * @param {string} [p.datum]        le jour de la Schicht en ISO, s'il est déjà connu de l'appelant
  * @param {string} [p.drole]        profil courant
  * @param {Function} [p.gehZu]      reçoit `{ nummer, id }` ; sans elle, le saut est demandé à `ProjektierungAnschluss`
+ * Pour le contrôle (sans elles, seule la puce paraît) :
+ * @param {Array}  [p.personen]     les personnes du jour (SchichtDetail : `{ name, funktion, id }`)
+ * @param {string} [p.von]          début de la Schicht « HH:MM » ; [p.bis] fin
+ * @param {Array}  [p.planMaterial] le matériel du chantier (nachweis.js `materialAusPlan`) ; null = pas lu
+ * @param {string} [p.titel]        le nom du Kasten ; [p.adresse] son adresse (lieu, km)
+ * @param {Array}  [p.qualis]       le registre des titres ; absent = pas lu ici (dit comme Hinweis)
  */
-export default function SchichtProjektierung({ z, baustelleKey = "", tag = 0, datum = null, drole = null, gehZu = null }) {
+export default function SchichtProjektierung({ z, baustelleKey = "", tag = 0, datum = null, drole = null, gehZu = null, personen = null, von = "", bis = "", planMaterial = null, titel = "", adresse = "", qualis = null }) {
   if (!projektierungModulAn() || !projektierungDarf(drole)) return null;
-  return <Zeilen z={z} datum={datum || schichtTag(baustelleKey, tag)} gehZu={gehZu} />;
+  const tagIso = datum || schichtTag(baustelleKey, tag);
+  const eingabe = Array.isArray(personen) ? { z, datum: tagIso, tag, von, bis, personen, planMaterial, titel, adresse, qualis: Array.isArray(qualis) ? qualis : null, heute: berlinTag(new Date()) } : null;
+  return <Zeilen z={z} datum={tagIso} gehZu={gehZu} eingabe={eingabe} />;
 }
 
 function Anschluss({ weeks, oeffneZiel }) {

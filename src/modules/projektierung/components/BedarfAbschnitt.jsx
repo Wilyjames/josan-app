@@ -24,6 +24,7 @@ import { BEDARF_TEXT, FAMILIE_WORT, LAGE_CHIP, LAGE_WORT, POSITION_WORT, WEG_WOR
 import { hinweisText } from "../hinweisText.js";
 import { JaNein, ZahlFeld } from "./felder.jsx";
 import { bedarfListen, personalCsv } from "../dossierPdfTeile.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const zahl = (v) => (v == null ? "—" : String(v).replace(".", ","));
 const datumText = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : "—"; };
@@ -151,11 +152,11 @@ export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data
                     <LagerZahlen z={z} />
                     {(z.konflikte || []).length > 0 && z.gebunden > 0 ? <div className="fns">{tt("Zur selben Zeit geplant:")}{" "}{z.konflikte.map((k) => `${k.baustelle} (${zahl(k.menge)})`).join(", ")}</div> : null}</td>
                   <td className="no-print">{abgleich.lagerBekannt
-                    ? <><select className="inp" data-anker={`projektierung-bedarf-artikel-${p.schluessel}`} disabled={nurLesen} value={e.zuordnung[p.schluessel] || ""}
+                    ? <><JosanWahl className="inp" data-anker={`projektierung-bedarf-artikel-${p.schluessel}`} disabled={nurLesen} value={e.zuordnung[p.schluessel] || ""}
                       onChange={(ev) => schreiben(["zuordnung", p.schluessel], ev.target.value || undefined)}>
                       <option value="">{z.artikel && z.weg !== "manuell" ? `${z.artikel.name} (${tt("automatisch")})` : tt("— kein Artikel —")}</option>
                       {(z.kandidaten || []).map((a) => <option key={`k-${a.id}`} value={a.id}>{`★ ${a.name} (${a.einheit})`}</option>)}
-                      {artikelListe.map((a) => <option key={a.id} value={a.id}>{`${a.name} (${a.einheit || "Stück"})`}</option>)}</select>
+                      {artikelListe.map((a) => <option key={a.id} value={a.id}>{`${a.name} (${a.einheit || "Stück"})`}</option>)}</JosanWahl>
                       {z.weg ? <div className="fns">{tt(WEG_WORT[z.weg])}</div> : null}</>
                     : "—"}</td>
                 </tr>); })}</tbody></table></div>

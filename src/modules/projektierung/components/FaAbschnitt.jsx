@@ -14,6 +14,7 @@ import { kmZahl } from "../regeln.js";
 import { faPlanung } from "../faPlanung.js";
 import { FA_FELDER, FA_PROFILE } from "../faSysteme.js";
 import { FA_TEXT } from "../hinweisTextFa.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const de = (x, stellen = 2) => (typeof x === "number" ? x.toFixed(stellen).replace(".", ",") : "—");
 const km3 = (x) => de(x, 3);
@@ -62,8 +63,8 @@ export function FaAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen }) 
 
         <div className="fgrid" data-anker="projektierung-fa-system">
           <label>{tt("System der Festen Absperrung")}
-            <select className="inp" data-anker="projektierung-fa-system-wahl" disabled={fest} value={fa.system} onChange={(ev) => schreiben({ system: ev.target.value })}>
-              {Object.values(FA_PROFILE).map((p) => <option key={p.id} value={p.id}>{profilName(p)}</option>)}</select></label>
+            <JosanWahl className="inp" data-anker="projektierung-fa-system-wahl" disabled={fest} value={fa.system} onChange={(ev) => schreiben({ system: ev.target.value })}>
+              {Object.values(FA_PROFILE).map((p) => <option key={p.id} value={p.id}>{profilName(p)}</option>)}</JosanWahl></label>
           <label>{tt("Betriebsanleitung (Titel und Stand)")}
             <input className="inp" data-anker="projektierung-fa-betriebsanleitung" disabled={fest} key={eingaben.betriebsanleitung || ""} defaultValue={eingaben.betriebsanleitung || ""}
               onBlur={(ev) => schreiben({ betriebsanleitung: ev.target.value.trim() || undefined })} /></label>
@@ -120,8 +121,8 @@ export function FaAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen }) 
               <td className="no-print">{!fest && <button className="linkbtn" data-anker={`projektierung-fa-durchgang-weg-${i}`} onClick={() => schreiben({ durchgaenge: durchgaenge.filter((x, j) => j !== i) })}>{tt("Entfernen")}</button>}</td></tr>))}
             {durchgaenge.length === 0 && <tr><td colSpan={5} className="fns">{tt("Kein Durchgang eingetragen")}</td></tr>}
             {!fest && <tr className="no-print"><td>{tt("Neu")}</td>
-              <td><select className="inp cell" value={neu.gleis || (zeilen[0] || {}).gleis || ""} onChange={(ev) => setNeu({ ...neu, gleis: ev.target.value })}>
-                {zeilen.map((z) => <option key={z.gleis} value={z.gleis}>{z.gleis}</option>)}</select></td>
+              <td><JosanWahl className="inp cell" value={neu.gleis || (zeilen[0] || {}).gleis || ""} onChange={(ev) => setNeu({ ...neu, gleis: ev.target.value })}>
+                {zeilen.map((z) => <option key={z.gleis} value={z.gleis}>{z.gleis}</option>)}</JosanWahl></td>
               <td><input className="inp cell num" inputMode="decimal" data-anker="projektierung-fa-durchgang-km" value={neu.km} onChange={(ev) => setNeu({ ...neu, km: ev.target.value })} /></td>
               <td><input className="inp cell num" inputMode="decimal" data-anker="projektierung-fa-durchgang-breite" value={neu.breite} onChange={(ev) => setNeu({ ...neu, breite: ev.target.value })} /></td>
               <td><button className="btn-ghost" data-anker="projektierung-fa-durchgang-dazu" onClick={durchgangDazu}>{tt("Hinzufügen")}</button></td></tr>}
