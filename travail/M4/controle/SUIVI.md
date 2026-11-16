@@ -1977,3 +1977,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 21:32Z · CTRL · HF7 06985308dd CONFORME (0 nom). CORRECTION : le hint SchichtDetail n'est PAS supprimé (même ligne, après le composant ; identique à la base) — mon point (1) de b6ca était faux (affichage coupé à 260 car.).
 
 - 21:40Z · CTRL · train-44 170a612210 CONFORME sans réserve (App.jsx : 0 rouge apporté). HF7 18a70e34a4 CONFORME (+banc hint). P44 fd1a7c0aa5 sous réserve App.jsx.
+
+- 21:41Z · CTRL · P54(b) 5d9a910bde CONFORME (carte au train ; R9).
