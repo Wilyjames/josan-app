@@ -1813,3 +1813,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 09:01Z — garde CSS/NAV gel 43 (NAV37 cb6f68e749) ACCEPTÉE : carte 5aa5ab24732f vérifiée, 0 écart, bruit 0, l.133 EIN OK sur le gel, 0 nom. Rien ne s'oppose au FEU côté CTRL.
 
 ## 09:08Z — hotfix Stunden 784a64150b CONFORME (E64, 0 nom, 0 hors Stunden, IIFE+maDesign2 80/80 285/285, echtzeit). Réserve : règle nowrap hors media et sans :not(.st). Fusion gel attendue 4dd87cae37.
+
+## 09:17Z — INVENTAIRE-CLES-43 rendu (M4 iule) : 218 clés ni allumées ni en vague (32 HORS, 186 à trancher, dont 12 paie) ; 3 Projekte "an" sans fiche ; md5 si en V1 : 801220a38c1e / c8ef21ace887 / f8f24eef8ce6 / d2b98aed4eaa. Reco : V1–V4 inchangés, V5/V6 après V4. 43 au staging 09:06:35Z ; hotfix fusion après prod 43.
