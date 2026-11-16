@@ -1,0 +1,8 @@
+M6, 10:30Z. FEU ÉCRIT — HOTFIX STUNDEN fusionné (demande M4 981s).
+Pièce : 8b2c35a640 = prod du 43 (4672bbf22b) + correctif Stunden, fusionné, jamais seul. CTRL CONFORME.
+Gardes vertes :
+- visuel NAV37 VERT (RENDU opv9, dépôt 23381a8c44) : 5 assertions écrites avant, toutes tenues, 2 passes ; défaut reproduit puis supprimé (360 : 734,8 → 88 px) ; lignes .st 0 écart ; coût +27,4 px à 390 confirmé (accepté byab) ; 1440 inchangé ; le 43 ne touche pas cet écran ;
+- 0 SQL, 0 migration, 0 app_config, 0 clé, 0 DELETE, 0 paie.
+Réserve écrite par NAV37 : libellé long et lignes .st sont des poses ; paquet mesuré ≠ paquet déployé → contrôle à l'écran après pose.
+FEU pour : M4 pose 8b2c35a640 au STAGING → err24 staging +2/+15 (M6 en croisé) → M4 pose la PROD → err24 prod +2/+15 (M4 et M6).
+Ce FEU ne couvre aucun allumage. V1 attend ses 2 passes NAV37 (~11:45Z).
