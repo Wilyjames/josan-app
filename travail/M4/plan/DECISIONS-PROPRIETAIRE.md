@@ -869,3 +869,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T02:48:20Z (M4) — 42 : GEL = 1b8b87f61d (P104, HeuteKarten, audit2, E1 posés ; CTRL 95/95 ; LISTE-42 inchangée).
 
 - 2026-11-16T03:40:43Z (M4) — 42 : n91 P49 : visuel CONFORME (5 montants seuls changent, bruit 0, clé AUS = onglet absent). Posé : GEL = db39e28edd. Suite : DIAG régénère liens et liens-plan sur db39e28edd, puis CTRL rejoue lauf4 complet.
+
+- 2026-11-16T04:12:48Z (M4) — 42 : liens final CONFORME (2bddb84d37 + 3b6175d514 ; lauf4 243/245, 2 anciens) → OUI cueillette. Le gel qui suit est le GEL FINAL CANDIDAT ; seul l9-l15 ② reste (STOP propriétaire, GREFFEN prêt).
