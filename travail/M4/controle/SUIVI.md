@@ -1777,3 +1777,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 07:03Z — n°47 allumé au STAGING 06:59:44Z (M4 ubv3)
 - err24 staging à 07:06Z, puis prod. À contrôler : capture d'après-allumage NAV37 (Ausgabe 1,5 Paar sous EIN).
+
+## 07:10Z — n°47 ALLUMÉ EN PROD 07:06:04Z (M4 iy5h)
+- err24 staging = 0. err24 prod +2 (07:08Z), +15 (07:21Z) à suivre. Capture d'après-allumage NAV37 à contrôler. Suite : n°48.
