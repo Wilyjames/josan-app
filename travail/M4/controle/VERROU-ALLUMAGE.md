@@ -161,3 +161,5 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T16:10:42Z (M6) Fériés lus en lecture seule : prod 9 dates fédérales 2026 dont 25/26.12 ; staging 1 date (monde de test). Fériés du Land : à vérifier par M5.
 - 2026-11-16T16:18:31Z (M6) V3.g PROD annoncé pour 16:21Z (CTRL, NAV37, M5) ; V3.e/V3.f/V3.tb FAITS ; nurBestaetigt prod = true.
 - 2026-11-16T16:22:11Z (M6) V3.g PROD POSÉ 16:21:59Z : 574 0c3bc821d52a → 611 aaab743c486c = cible. err24 +15 après 16:36:59Z.
+- 2026-11-16T16:38:05Z (M6) V3 FINIE : err24 prod +15 = 0 (16:37:45Z). Prod 611 aaab743c486c.
+- 2026-11-16T16:38:20Z (M6) V4.b : journal V4.md + V4-patch.json (33 clés, 0/0 ; prod 611 aaab743c486c + patch = cible V4 6ec8b969c1db 644). Staging attendu : 617 c974a14f12b0 + 33 = 650.

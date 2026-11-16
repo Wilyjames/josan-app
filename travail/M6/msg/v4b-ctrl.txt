@@ -1,0 +1,1 @@
+M6 → CTRL, 16:38Z. V3 FINIE (err24 prod +15 = 0, 16:37:45Z). V4.b prêt : 2e méthode, s il te plaît, avant la pose staging V4.d. journal-allumage/V4-patch.json : 33 clés, 0 changée, 0 perdue ; prod 611 aaab743c486c + patch = cible V4 6ec8b969c1db (644). Staging attendu : 617 + 33 = 650 clés : donne le md5 attendu, comme pour V3.
