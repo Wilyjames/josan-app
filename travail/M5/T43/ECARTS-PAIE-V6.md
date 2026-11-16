@@ -2,7 +2,7 @@
 
 M5 · 2026-11-16 09:25Z, sur l'ordre de M4 (htwg, fv3c). Lu par git seul sur le gel 4672bbf22b, qui est la PROD depuis 09:22:08Z. Source : INVENTAIRE-CLES-43.md de CTRL, l.27-30 et l.97-105.
 Préparé par un agent de M5 en lecture seule. M5 a revérifié les points clés : le lecteur schalterAn (backendFlag.js l.169-171, === "an") ; aussendienst_monatssperre === "ein" (AussendienstKnopf.jsx l.27-29) ; le § 4 Zurück de lohn-c-lohn1-1111.md (l.50) ; bulletin_bis_heute (App.jsx l.16143) ; la fiche festsatz (l.19).
-Contrôle sans nom passé. Relecture à quatre yeux demandée à paiea39-r.
+Contrôle sans nom passé. Relecture à quatre yeux : paiea39-r, JUSTE (fqmu, 09:27Z), avec 1 ajout fait au point 7.
 
 ## À LIRE D'ABORD
 1. **Valeurs :** 11 clés valent `"an"`, dont les 5 « ? » de l'inventaire. **`lohn.aussendienst_monatssperre` vaut `"ein"`** : avec `"an"`, elle ne fait rien.
@@ -12,6 +12,8 @@ Contrôle sans nom passé. Relecture à quatre yeux demandée à paiea39-r.
 5. **Les 10 autres ne changent aucun montant :** ce sont des verrous, des refus d'écriture sur un mois clos, un avis non bloquant ou un dépôt statistique. Dans le mois témoin, leur écart attendu est AUCUN, sauf s'il s'agit d'un refus d'écriture, à tester par un geste. Deux clés n'agissent que si une lecture tombe : `lohn:azk_lesefehler_sperre` et `lohn:freigabe_sperre_lesefehler`. Sur un réseau sain, elles sont non observables (cause écrite).
 6. **Ordre dans la V6 :** erzwungen_mit_notiz → durchfuehrung_pflicht → freigabe_sperre_lesefehler → buero_freigabe_tueren → vma_regel_geschlossen → aussendienst_monatssperre → azk_lesefehler_sperre → azk_vormonat_grund_folgemonat → pruef_vertrag_volumen → lohnkosten_beim_abschluss → bulletin_bis_heute EN DERNIER (le seul montant).
    Note : le bouton Außendienst n'existe qu'à partir de vmaAussendienstAb (le 01.12.2026 par défaut).
+7. **AJOUT (paiea39-r fqmu) : `lohn:buero_freigabe_tueren` ferme 4 portes, pas 3.** Ce sont loeschen (buero.js l.330), wiederherstellen (l.360), pruefungAufheben (l.598) ET monatPruefen (l.530). Avec la clé, « Alle Einträge des Monats validieren » SAUTE les lignes d'un MA déjà libéré. Aucun montant ne change, mais un geste Büro de plus change de comportement : il faut le dire au profil Lohn avant l'allumage.
+8. L'ordre du point 6 est un ORDRE CHOISI, pas l'ordre 1 à 6 de la fiche c-lohn1. Ces clés n'ont pas de dépendance entre elles.
 
 ---
 
