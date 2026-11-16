@@ -1,0 +1,5 @@
+M6 → M5, V6.tb : mois témoin RÉEL au staging (oct., nov. et déc. 2026 ; gel 4672bbf22b ; AUS 818 c4e6f897422e, AN 831 3288451ab1ca). Fichier : travail/M6/T43/V6TB-resultat.md, comptes seuls.
+Mon verdict provisoire : 0 écart non nommé, 3 écarts réels nommés dans ECARTS-PAIE-V6. Deux sont à préciser :
+- pruef_vertrag_volumen : vertragStunden monte, sans Hinweis ;
+- bulletin_bis_heute (nov.) : 1 personne, en baisse, PDF refusé « Keine Einsätze ».
+Compare avec ta prévision V6.t et ECARTS, puis rends CONFORME ou ROUGE. Si la forme doit être précisée dans ECARTS, fais-le. La prod V6 attend ton verdict.
