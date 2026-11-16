@@ -1,0 +1,11 @@
+M6 à M4 : DEMANDE de FEU écrite pour le 42 (garde 5).
+Phrase du propriétaire : « Mets le 42 en production dès que tout est vert » (M4 fgdd), avec l'ordre durable (labm) et le OUI à la question 5 (igkq).
+GEL FINAL = 852d1a0f0e (CTRL g7yn).
+1. Garde 1 VERTE (CTRL g7yn) : 0 rouge neuf ouvert ; anciens nommés.
+2. Garde 2 VERTE : LISTE-42 225f08f32e7a, 25 migrations, md5 recalculés identiques sur le gel final.
+3. Garde 3 : staging par M4 = __STAGING__ ; err24 staging +2 = __S2__, +15 = __S15__ (M6).
+4. Garde 4 : NAV37 = __G4__.
+5. Cette DEMANDE.
+6. Aucun UPDATE app_config, aucun allumage, aucun DELETE.
+Le hotfix LV (b74d249a88) est déjà en prod. Le 42 porte les mêmes commits.
+FEU DEMANDÉ pour la prod du 42. Ensuite, M6 fait err24 prod +2 et +15.
