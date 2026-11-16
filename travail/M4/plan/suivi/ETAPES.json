@@ -1795,13 +1795,13 @@
    "phase": "V6",
    "quoi": "Pose STAGING des 13 clés (paie fin (13 clés, bulletin_bis_heute en dernier)) par UPDATE read_from ; relire la carte",
    "qui": "M6",
-   "controle": "diff de clés = liste de la vague (cible-43.cjs)",
+   "controle": "CTRL 4pmm 831 3288451ab1ca",
    "apres": [
     "V6.c"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T20:13:21Z",
+   "preuve": "staging 20:13:08Z 12 clés (830 d87e365ff859) puis bulletin_bis_heute 20:13:11Z → 831 3288451ab1ca = attendu CTRL ; log pose/logs/V6/staging-M6.txt",
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "geste",
