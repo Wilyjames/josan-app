@@ -21,11 +21,39 @@ const a = AG.indexOf("/*C11-START*/"), e = AG.indexOf("/*C11-ENDE*/");
 const CODE = AG.slice(a + "/*C11-START*/".length, e).replace(/\bexport\s+/g, "");
 
 function bauen({ schalter = false } = {}) {
-  const spiegelVergessen = vi.fn(), kontoWerteVergessen = vi.fn(), schalterAn = vi.fn(() => schalter);
-  const f = new Function("schalterAn", "spiegelVergessen", "kontoWerteVergessen", `${CODE}\nreturn { spiegelKontoPruefen, SPIEGEL_KONTO_SCHALTER, SPIEGEL_KONTO_KEY };`)(schalterAn, spiegelVergessen, kontoWerteVergessen);
-  return { ...f, spiegelVergessen, kontoWerteVergessen, schalterAn };
+  const spiegelVergessen = vi.fn(), kontoWerteVergessen = vi.fn(), kopfBasisVergessen = vi.fn(), schalterAn = vi.fn(() => schalter);   // T44 : kopfBasisVergessen injectee comme les deux autres (verdict M6 d5me)
+  const f = new Function("schalterAn", "spiegelVergessen", "kontoWerteVergessen", "kopfBasisVergessen", `${CODE}\nreturn { spiegelKontoPruefen, SPIEGEL_KONTO_SCHALTER, SPIEGEL_KONTO_KEY };`)(schalterAn, spiegelVergessen, kontoWerteVergessen, kopfBasisVergessen);
+  return { ...f, spiegelVergessen, kontoWerteVergessen, kopfBasisVergessen, schalterAn };
 }
 const speicher = (start = {}) => { const m = { ...start }; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, m }; };
+
+describe("C11 · T44 — la base du delta des tetes part AVEC le miroir", () => {
+  //  Verdict M6 d5me : C11 a ete ecrit le 14.11, kopfBasis est arrive le 15.11.
+  //  Sans ce geste, un changement de compte laissait sur l'appareil la base du
+  //  delta des tetes du compte precedent — la regle de s17 ⑤ : « partout ou le
+  //  miroir part, la base part ».
+  it("un AUTRE compte : les TROIS oublis partent ensemble, une fois chacun", () => {
+    const b = bauen({ schalter: true }), s = speicher({ "spiegel-konto": "compte-a" });
+    expect(b.spiegelKontoPruefen("compte-b", { speicher: s })).toBe(true);
+    expect(b.spiegelVergessen).toHaveBeenCalledTimes(1);
+    expect(b.kontoWerteVergessen).toHaveBeenCalledTimes(1);
+    expect(b.kopfBasisVergessen).toHaveBeenCalledTimes(1);
+    expect(s.m["spiegel-konto"]).toBe("compte-b");
+  });
+
+  it("le MEME compte : rien ne part, la base du delta non plus", () => {
+    const b = bauen({ schalter: true }), s = speicher({ "spiegel-konto": "compte-a" });
+    expect(b.spiegelKontoPruefen("compte-a", { speicher: s })).toBe(false);
+    expect(b.kopfBasisVergessen).not.toHaveBeenCalled();
+  });
+
+  it("interrupteur ETEINT : rien ne part du tout", () => {
+    const b = bauen({ schalter: false }), s = speicher({ "spiegel-konto": "compte-a" });
+    expect(b.spiegelKontoPruefen("compte-b", { speicher: s })).toBe(false);
+    expect(b.kopfBasisVergessen).not.toHaveBeenCalled();
+    expect(b.spiegelVergessen).not.toHaveBeenCalled();
+  });
+});
 
 describe("C11 · la fonction est dans AuthGate.jsx, entre ses marques", () => {
   it("les marques existent et le code se lit", () => {
