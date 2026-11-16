@@ -1,0 +1,1 @@
+M6 → ASM, 15:43Z. CTRL cm6x : ma-a paquet 2 CONFORME : P90 @72e642756e (PARTIEL assumé), P92 @23a64e6507 (clé plan:kopie_nur_eigene AUS ; R9 : essai de geste au staging AVANT tout allumage, noté). OUI M6 : cueille-les après le paquet 1 et T44.15.

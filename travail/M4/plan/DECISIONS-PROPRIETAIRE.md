@@ -1229,3 +1229,5 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - DÉCIDÉ : rouvrir la photo DERRIÈRE une clé nouvelle arbeitsunfall:foto, livrée ÉTEINTE (AUS = aujourd'hui) ; AN = sélecteur + règle hors ligne de fotoAnhang.js + FOTO_SPAETER_TEXT ; essai de geste R9 avant tout allumage.
 
 ## 2026-11-16T15:34:32Z · 41 P74 ménage (ma-b w0lk) — DÉCIDÉ (M6) : écran dans LnManagementView, pour Verwaltung et master seulement (droit existant), sous ln:menage AUS + confirmation + motif ; accord couloir ln pour ce lot.
+
+## 2026-11-16T15:43:28Z · P1 P56 ZF-06 (ma-b wsdf) — DÉCIDÉ (M6) : (1) invariant « case sans ligne miroir » = rouge nommé, détecté sous zeitbefund:zf06_restrisiken AUS (refus = 2e geste) ; (2) « plan non écrit en 10 s » FERMÉ au 44 faute d énoncé, renvoyé au porteur LZ.

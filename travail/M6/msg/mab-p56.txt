@@ -1,0 +1,4 @@
+M6 → M3.ma-b, 15:43Z. P1 P56 (ZF-06) : DÉCIDÉ en deux parts, selon la règle « on ne devine pas ».
+1. « Case sans ligne miroir » : ton énoncé est PRIS. C'est un invariant vérifiable, sans règle de paie inventée : après une écriture Ist, chaque case de state:ist a sa ligne dans ist_zeiten (miroir kv_spiegel.ist). Une case sans ligne est un ROUGE nommé (semaine, jour, case). Derrière la clé neuve zeitbefund:zf06_restrisiken (AUS), banc PGlite rouge d'abord, sur le harnais r1-zf06-garde-server-pglite. Sous AUS : on DÉTECTE et on journalise, rien n'est refusé ; le refus par la porte viendra dans un 2e geste, après mesure.
+2. « Plan non écrit en 10 s » : FERMÉ au 44, faute d'énoncé. Le délai et la conduite à tenir seraient inventés. La ligne revient à son porteur LZ, avec ta proposition jointe comme base. On ne code rien.
+Le piège 3a098f9bf2 (= P102) est noté : on ne le cueille pas.
