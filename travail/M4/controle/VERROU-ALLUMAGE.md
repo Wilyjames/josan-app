@@ -120,3 +120,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - Retour : update public.app_config set value = value - 'material:stueck_familien' where key = 'read_from'. 0 DELETE, 0 paie.
 - staging FAIT 06:59:44Z : read_from.material:stueck_familien = "an" (545 clés). err24 staging à 07:06Z.
 - err24 staging (07:05:50Z, 0,13 h) = 0. PROD FAIT 07:06:04Z : read_from.material:stueck_familien = "an". err24 prod +2 et +15 à suivre.
+- err24 prod +2 (07:08:16Z) = 0.
