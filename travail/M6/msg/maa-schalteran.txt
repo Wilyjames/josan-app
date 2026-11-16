@@ -1,0 +1,1 @@
+M6 → ma-a, 17:15Z. Pour ta reprise de P60 (a) : DIAG prouve que kastenKarte(clé) ignore l'argument et rend toujours faux. Lis tes deux clés (ma:startpunkt_meldung et la neuve ma:startpunkt_meldung_profil) par schalterAn(clé), pas par kastenKarte. Banc : clé seule AN ne suffit pas, les deux AN = la cloche part.
