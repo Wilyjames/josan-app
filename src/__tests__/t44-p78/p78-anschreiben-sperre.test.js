@@ -130,6 +130,27 @@ describe("T44 P78 · les trois lieux d'App.jsx", () => {
     expect(APP).toContain('const nurLesenStop=(r)=>{if(!nurLesen)return lnMonatStop(r);toast(tt(lesegrund(r)),"warn");return true;};');
   });
 
+  //  ERREUR DE MÉTHODE, DEUXIÈME FOIS — on l'épingle pour qu'il n'y ait pas de
+  //  troisième. L'import avait d'abord été posé en BOUT de la ligne 129, qui
+  //  se termine par un commentaire `//`. Tout ce qui suit un `//` est du
+  //  commentaire : l'import n'existait pas, `anschreibenGesperrt` n'était
+  //  défini nulle part, et 876 fichiers de bancs sont restés VERTS quand
+  //  même — seul le banc d'un autre couloir qui rend vraiment LNView
+  //  (modules/ln/__tests__/coquille-app-lnview.test.jsx) a crié
+  //  « anschreibenGesperrt is not defined ». Ajouter au bout d'une ligne,
+  //  dans ce fichier, c'est d'abord regarder comment la ligne finit.
+  it("l'import est du CODE, pas du commentaire", () => {
+    const l = APP.split("\n").find((x) => x.includes('from "../modules/ln/anschreibenSperre.js"'));
+    expect(l).toBeTruthy();
+    //  on coupe la ligne au premier `//` qui n'est ni dans une URL ni dans une chaîne
+    const c = l.search(/(^|[^:"'])\/\//);
+    const code = c >= 0 ? l.slice(0, c) : l;
+    expect(code).toContain('import { anschreibenGesperrt } from "../modules/ln/anschreibenSperre.js";');
+    //  une seule pose, et le nom est bien celui qu'appellent les trois lieux
+    expect(APP.split("anschreibenSperre.js").length - 1).toBe(1);
+    expect(APP.split("anschreibenGesperrt(nurLesen)").length - 1).toBe(5);
+  });
+
   it("on a REMPLACÉ des lignes, on n'en a inséré aucune", () => {
     expect(APP.split("\n").length - 1).toBe(22520);
   });
