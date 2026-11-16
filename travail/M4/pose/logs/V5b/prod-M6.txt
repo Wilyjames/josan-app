@@ -1,1 +1,4 @@
 V5b PROD — M6, une clé à la fois, err24 +2 entre chacune
+19:23:27Z err24 staging +15 : 0 ligne(s) d'app
+base prod : production read_from : 804 clés · md5 68eb27a5cd9e
+V5b.1 19:23:29Z anschlaege:nur_besetzte_rollen=an → b42de388979d (attendu b42de388979d)
