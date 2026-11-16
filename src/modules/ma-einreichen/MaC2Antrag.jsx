@@ -13,6 +13,7 @@ import { C2Krank, C2Gespraech, C2Sonst, C2Vorschuss } from "./MaC2Einreichen.jsx
 import { ANTRAG_LABEL, antragWerte, antragMitDatei, zurueckMelden } from "./ma-c2-verdrahtung.js";
 import "./ma-c2-host.css";
 import { schalterAn } from "../../data/backendFlag.js";
+import { antragVorlageNehmen, p57aAn } from "../../ma/profilHilfen.js";   // T44.9 P57 A ⑥ : le sonstiger Antrag s'ouvre rempli de son sujet (cle ma:profil_p57a, AUS)
 import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js";
 import { arbeitsunfallRepository } from "../arbeitsunfall/repository.js";
 import KrankUnfallFeld, { KRANK_UNFALL_WAEHLEN } from "../arbeitsunfall/components/KrankUnfallFeld.jsx";   // T01 (12.11) : la case « Arbeitsunfall », derrière read_from["ma:arbeitsunfall"]
@@ -24,6 +25,10 @@ const datumFehlerWort = (f) => (f && f.grund === "bis_vor_von" ? tt("Bis-Datum l
 export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   const Sicht = SICHT[typ];
   const [entwurfId] = useState(() => "a" + Date.now() + "-" + Math.random().toString(36).slice(2, 8));
+  //  Le relais est valable quelques secondes et se lit DEUX fois (initialiseur de
+  //  `useState` sous StrictMode) : il n'est donc pas vidé à la lecture, il expire.
+  //  AUS, ou tout autre type que « sonstige » : chaîne vide, le formulaire part blanc.
+  const [textAnfang] = useState(() => (typ === "sonstige" && p57aAn() ? antragVorlageNehmen() : ""));
   const sendetRef = useRef(false);
   const [busy, setBusy] = useState(false);
   const [fehler, setFehler] = useState("");
@@ -78,6 +83,6 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     } catch (err) { setFehler(String((err && err.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen."))); }
     sendetRef.current = false; setBusy(false);
   };
-  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} zusatz={unfallAn ? <KrankUnfallFeld wert={unfall} onWert={setUnfall} liste={unfaelle} /> : null} /></div>;
+  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} textAnfang={textAnfang} zusatz={unfallAn ? <KrankUnfallFeld wert={unfall} onWert={setUnfall} liste={unfaelle} /> : null} /></div>;
   return blatt;
 }

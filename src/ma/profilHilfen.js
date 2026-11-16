@@ -11,6 +11,18 @@
 
 import { kontoAktuell } from "../lib/storage.js";
 import { tt } from "../i18n.js";
+import { schalterAn } from "../data/backendFlag.js";
+
+// ------------------------------------------------------------
+//  T44.9 · PORTAGE MQ_PROFIL — P57 A (décision M6 9b4q du 16.11). Les neuf
+//  lignes ci-dessus vivaient dans l'écran MORT ; l'écran vivant ne les avait
+//  jamais reçues. Leur portage passe derrière CETTE clé, livrée AUS : à AUS,
+//  le profil se comporte exactement comme aujourd'hui, au mot près. Si le
+//  lecteur de la carte jette, on reste AUS — le profil ne tombe pas à cause
+//  d'une clé. Fiche : docs/schalter/ma-profil-p57a.md
+// ------------------------------------------------------------
+export const MA_PROFIL_P57A_SCHALTER = "ma:profil_p57a";
+export function p57aAn() { try { return schalterAn(MA_PROFIL_P57A_SCHALTER) === true; } catch { return false; } }
 
 /** 04-6 — jamais le texte brut (anglais) du serveur d'authentification. */
 export function passwortFehlerText(error) {
