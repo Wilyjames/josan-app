@@ -42,8 +42,8 @@
 ## V1
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V1.a | Contrôle visuel NAV37 au staging (2 passes) avec la carte déclarée par son md5 | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T11:45Z |  |
-| V1.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 26 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T11:45Z |  |
+| V1.a | Contrôle visuel NAV37 au staging (2 passes) avec la carte déclarée par son md5 | M6.nav37 | CTRL 6sx4 CONFORME (cartes octet pour octet) | FAIT | 2026-11-16T11:51:37Z | travail/M6.nav37/t43-v1-visuel/ |
+| V1.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 26 clés | M4 | CTRL verrou d'ensemble (6sx4) | FAIT | 2026-11-16T11:51:54Z | travail/M4/controle/journal-allumage/V1.md |
 | V1.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T11:45Z |  |
 | V1.d | Pose STAGING des 26 clés (groupe 1 + écrans sans paie (dont Projekte)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T11:45Z |  |
 | V1.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T11:45Z |  |
