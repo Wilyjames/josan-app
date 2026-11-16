@@ -66,13 +66,14 @@
 ## V2
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V2.a | Contrôle visuel NAV37 au staging (profil GF) avec la carte déclarée par son md5 | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:05Z |  |
-| V2.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 8 clés | M4 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T14:05Z |  |
+| V2.a | Contrôle visuel NAV37 au staging (profil GF) avec la carte déclarée par son md5 | M6.nav37 | CTRL bh38 CONFORME (au repos) | FAIT | 2026-11-16T13:50:49Z | travail/M6.nav37/t43-v2-gf-visuel/ |
+| V2.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 8 clés | M4 | CTRL verrou d'ensemble (bh38) | FAIT | 2026-11-16T13:51:38Z | travail/M4/controle/journal-allumage/V2.md |
 | V2.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.d | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:05Z |  |
-| V2.g | Pose PROD : md5 relu AVANT = e3d68702b159 (V1 sans mae:client), md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T14:55Z |  |
+| V2.f2 | Essai de GESTE (R9) : les 4 clés serveur de V2 changent une écriture (plan.sperre_serveur, plansperre.je_funktion, funktion.code_normalisieren, smart.auftragsbuch_server) → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine/fiche témoin (aucune prod) | DIAG (via M6) | CTRL | A_FAIRE | 2026-11-16T14:05Z |  |
+| V2.g | Pose PROD : md5 relu AVANT = e3d68702b159, md5 relu APRÈS = 9765349a5688 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T14:55Z |  |
 | V2.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:55Z |  |
 | V2.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T14:55Z |  |
 
@@ -92,7 +93,7 @@
 | V3.d | Pose STAGING des 37 clés (paie 1/2/4/5) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T14:55Z |  |
 | V3.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:55Z |  |
 | V3.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:55Z |  |
-| V3.g | Pose PROD : md5 relu AVANT = 0c3bc821d52a, md5 relu APRÈS = aaab743c486c (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T16:25Z |  |
+| V3.g | Pose PROD : md5 relu AVANT = 9765349a5688, md5 relu APRÈS = c04a50d27f08 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T16:25Z |  |
 | V3.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T16:25Z |  |
 | V3.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T16:25Z |  |
 
@@ -105,7 +106,7 @@
 | V4.d | Pose STAGING des 33 clés (paie D14 + n°54) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T16:25Z |  |
 | V4.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T16:25Z |  |
 | V4.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T16:25Z |  |
-| V4.g | Pose PROD : md5 relu AVANT = aaab743c486c, md5 relu APRÈS = 6ec8b969c1db (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T17:55Z |  |
+| V4.g | Pose PROD : md5 relu AVANT = c04a50d27f08, md5 relu APRÈS = 1c2af1307ccc (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T17:55Z |  |
 | V4.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T17:55Z |  |
 | V4.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T17:55Z |  |
 
@@ -117,7 +118,7 @@
 | V5.d | Pose STAGING des 165 clés (écrans (165 clés)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T17:55Z |  |
 | V5.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T17:55Z |  |
 | V5.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T17:55Z |  |
-| V5.g | Pose PROD : md5 relu AVANT = 6ec8b969c1db, md5 relu APRÈS = eed6182cfd61 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T18:40Z |  |
+| V5.g | Pose PROD : md5 relu AVANT = 1c2af1307ccc, md5 relu APRÈS = 2b8e74f7f7bd (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T18:40Z |  |
 | V5.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T18:40Z |  |
 | V5.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T18:40Z |  |
 
@@ -149,7 +150,7 @@
 | V6.d | Pose STAGING des 13 clés (paie fin (13 clés, bulletin_bis_heute en dernier)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T19:55Z |  |
 | V6.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T19:55Z |  |
 | V6.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T19:55Z |  |
-| V6.g | Pose PROD : md5 relu AVANT = 046df640b08f, md5 relu APRÈS = fc3611bb70a2 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T20:55Z |  |
+| V6.g | Pose PROD : md5 relu AVANT = a6889cf710dd, md5 relu APRÈS = 8a606c364d59 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T20:55Z |  |
 | V6.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T20:55Z |  |
 | V6.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T20:55Z |  |
 

@@ -574,13 +574,13 @@
    "phase": "V2",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 8 clés",
    "qui": "M4",
-   "controle": "CTRL verrou d'ensemble",
+   "controle": "CTRL verrou d'ensemble (bh38)",
    "apres": [
     "V2.a"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T13:51:38Z",
+   "preuve": "travail/M4/controle/journal-allumage/V2.md",
    "prevu": "2026-11-16T14:05Z",
    "attendu": "",
    "type": "etape",
@@ -658,7 +658,7 @@
   {
    "id": "V2.f2",
    "phase": "V2",
-   "quoi": "Essai de GESTE (R9) : plan.sperre_serveur et plansperre.je_funktion changent une écriture → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine témoin (aucune prod)",
+   "quoi": "Essai de GESTE (R9) : les 4 clés serveur de V2 changent une écriture (plan.sperre_serveur, plansperre.je_funktion, funktion.code_normalisieren, smart.auftragsbuch_server) → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine/fiche témoin (aucune prod)",
    "qui": "DIAG (via M6)",
    "controle": "CTRL",
    "apres": [
