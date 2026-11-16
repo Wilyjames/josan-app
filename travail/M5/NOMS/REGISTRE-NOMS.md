@@ -540,3 +540,32 @@ docs/TEST-ULTIME/TEST-DATA.md · 1 · docs · NOMS-3d (docs) · registre=non
 docs/TEST-ULTIME/WORTLAUT-COVERAGE.md · 1 · docs · NOMS-3d (docs) · registre=non
 docs/TRAIN6/NUR-PDF-UND-OEFFENBAR/exigence1-rouge-avant-correctif.txt · 3 · docs · NOMS-3d (docs) · registre=non
 docs/handbuch/unterweisung-mitarbeiter.html · 5 · docs · NOMS-3d (docs) · registre=oui
+
+## NOMS-4 — le PRÉNOM DU PROPRIÉTAIRE (M6 pcsc, 15:56Z ; reco CTRL j5g1)
+Le prénom seul du propriétaire compte comme nom de personne. Il fait exception à la règle « 2 mots ».
+Comptes M5 sur fd99c35398, src + scripts, insensible à la casse, mot entier : 19 fichiers, 56 lignes. Même compte que CTRL.
+Les pages légales (allowlist) ne sont pas dans la liste.
+Remplacement par « le propriétaire » / « Proprietaire », comme la passe noms v3b (a12030d918). Écrivain unique : M1.liaison-m3. Branche m5/t44-noms-4-1116.
+Bus : pas de réécriture de l'historique. Dans tout NOUVEAU message, on écrit « le propriétaire ».
+Contrôle M5 : 0 occurrence dans travail/M5 et dans les messages envoyés par M5.
+Colonnes : chemin · lignes.
+
+src/modules/stammdaten/StammdatenSchirm.jsx · 13
+src/__tests__/vt2609/welt/drehbuch-motive.mjs · 9
+scripts/dispo/woche-ersetzen-tabellen.mjs · 8
+src/modules/ma/MaPlan.jsx · 5
+src/__tests__/vt2609/welt/drehbuch-zusatz.mjs · 4
+src/modules/chat/components/DispoChatFaeden.jsx · 2
+src/diagnose/seiten-abdeckung.json · 2
+src/data/__tests__/wortlaut-225-der-block-hat-recht.test.js · 2
+src/styles/responsive-gesamt.js · 1
+src/modules/lohn/grundlohnVersionen.js · 1
+src/modules/lohn/__tests__/mineurs/m8-lohn-glocken-garde.test.js · 1
+src/modules/lohn/__tests__/mineurs/m11-grundlohn-zwei-saetze.test.js · 1
+src/modules/dispoteam/audio/__tests__/dispoteam-audio.test.jsx · 1
+src/modules/dispoteam/audio/__tests__/dispoteam-audio-branche.test.jsx · 1
+src/components/__tests__/linien-logo.test.jsx · 1
+src/__tests__/vt2609/welt/drehbuch.mjs · 1
+src/__tests__/vt2609/welt/drehbuch-ketten.mjs · 1
+src/__tests__/ma-erreichbarkeit/d5-push-einladung.test.js · 1
+src/AuthGate.jsx · 1
