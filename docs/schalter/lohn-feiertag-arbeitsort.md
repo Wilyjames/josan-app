@@ -33,6 +33,8 @@ suivants), Statistik ; LN seulement sous `lnw:zuschlaege_wie_paie` AN.
 - **Chaque saisie est DATÉE** : `bundeslandVerlauf: [{ab, land}]` (land "" = effacé), `ab` = le **1er du mois en cours**
   par défaut. Une Schicht se juge au Land en vigueur ce jour-là. Saisir un Land aujourd'hui ne change donc **aucun mois
   passé** (clos, ou déjà en DATEV) : relecture s80h, réserve 1.
+- L'écran ne propose PAS de date rétroactive : une saisie vaut toujours à partir du 1er du mois en cours (choix prudent).
+  Pour un mois encore ouvert avant celui-ci, le FZ reste celui de la liste de la maison.
 - Réécrire l'adresse garde le Land et son Verlauf (`mitBaustellenAdresse`). La lecture de l'adresse (`baustellenAdresseFelder`) ne change pas.
 
 ## Lecteurs (tous passent par `zuschlaegeFuer`, src/lib/lohn.js:695)
@@ -56,8 +58,8 @@ Retour : retirer la valeur (les Länder saisis restent, sans effet). Banc : `fei
 Registre : ligne générée de src/lib/echtzeitKarte.js.
 
 ## Banc
-src/lib/__tests__/t44-feiertag-arbeitsort.test.js — 16 tests. Rouges : 3 sans le branchement de lohn.js:695 ; 2 sans la
-date d'effet ; 1 sans les ajouts de la maison.
+src/lib/__tests__/t44-feiertag-arbeitsort.test.js — 16 tests. Rouges : 6 sans le branchement de lohn.js:695 ; 2 sans la
+date d'effet ; 1 sans les ajouts de la maison (rejoué par paiea39-r, etu9).
 
 ## Hors lot (DIAG)
 - src/modules/antraege/logic.js:992-996 : `deutscheFeiertage(j)` sans `sd`.
