@@ -1879,3 +1879,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 15:13Z · CTRL · racw rendu : registre 44 CONFORME (56 = 43 + 13, 2e méthode) ; 41 P44 / 41 P78 / 42 I5 PARTIEL tenus, parts nommées dans le gel ; B14 tête = 21791cbf0d (v2 4c353e2e69 remplacée, DECISIONS 17:51Z). Fichier CONTROLE-44-RACW.md.
 
 - 15:16Z · CTRL · **T44.7 CONFORME** (@4a80614de5) : 0 trailer, 0 nom, banc 8/8 vert et 6 rouges sans le code, voisins 58/58, recalage off-l-03 motivé, clé netz:app_config_wache AUS par défaut et hors vagues.
+
+- 15:16Z · CTRL · base 44 asm/train-44 @7a74f357fd relue (ASM ii8t) : 1 commit sur 7c9ccd898a, M6.ASM-41-42, 0 trailer, 1 fichier LIENS-LAUF-4.json (7+/7−), arbre 647add10cf = annoncé.
