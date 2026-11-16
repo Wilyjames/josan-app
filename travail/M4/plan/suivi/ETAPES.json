@@ -1342,13 +1342,13 @@
    "apres": [
     "V5.i"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:25Z",
    "attendu": "",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.1",
@@ -1359,13 +1359,13 @@
    "apres": [
     "V5b.s"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "33f2e1e53933",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.2",
@@ -1376,13 +1376,13 @@
    "apres": [
     "V5b.1"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "fbff464987e5",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.3",
@@ -1393,13 +1393,13 @@
    "apres": [
     "V5b.2"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "179869d4b04a",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.4",
@@ -1410,13 +1410,13 @@
    "apres": [
     "V5b.3"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "266048139b73",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.5",
@@ -1427,13 +1427,13 @@
    "apres": [
     "V5b.4"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "d015c807b337",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.6",
@@ -1444,13 +1444,13 @@
    "apres": [
     "V5b.5"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "0b7fcc3090b9",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.7",
@@ -1461,13 +1461,13 @@
    "apres": [
     "V5b.6"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "9e478a8d5593",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.8",
@@ -1478,13 +1478,13 @@
    "apres": [
     "V5b.7"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "29406807ebcd",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.9",
@@ -1495,13 +1495,13 @@
    "apres": [
     "V5b.8"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "9a62e4505d34",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.10",
@@ -1512,13 +1512,13 @@
    "apres": [
     "V5b.9"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "afc22bc45fba",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.11",
@@ -1529,13 +1529,13 @@
    "apres": [
     "V5b.10"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:30Z",
    "attendu": "34f0a9eda1ff",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.12",
@@ -1546,13 +1546,13 @@
    "apres": [
     "V5b.11"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T20:35Z",
    "attendu": "34f0a9eda1ff",
    "type": "geste",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V5b.i",
@@ -1563,13 +1563,13 @@
    "apres": [
     "V5b.12"
    ],
-   "etat": "ANNULE",
+   "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
-   "note": "ANNULÉ — ordre du propriétaire 18:14Z : « laisse les droits, ne touche rien »"
+   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
   },
   {
    "id": "V6.t",
