@@ -18,16 +18,20 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 
 ## Recommandation CTRL (M4 tranche)
 1. **Ne pas bloquer V1–V4** : leurs 98 clés sont vérifiées une à une ; l'inventaire ne les change pas (sauf les 3 Projekte si M4 les met en V1 → md5 ci-dessus).
-2. Les clés **HORS** ci-dessous (32) : cause nommée (drapeau du plan : refus / ArbZG / 44 / APRÈS-43 ; bascule de stockage ; ni fiche ni plan).
-3. Les **186 « À TRANCHER »** : fiche présente mais AUCUN item d'allumage dans VAGUES-43. Je ne les pose pas d'office : chacune demande la valeur prouvée dans le code (79 sans valeur lisible dans la fiche), le § Zurück, l'atteignabilité NAV37, et pour la paie (12) l'écart nommé M5. Proposition : une **V5 (écrans)** et une **V6 (paie)** APRÈS V4, bâties comme V1–V4, sur la liste que M4 retient ici.
+2. Les clés **HORS** ci-dessous (34) : cause nommée (drapeau du plan : refus / ArbZG / 44 / APRÈS-43 ; bascule de stockage ; ni fiche ni plan).
+3. Les **197 « À TRANCHER »** (185 écran, 12 paie) : fiche présente mais AUCUN item d'allumage dans VAGUES-43. Je ne les pose pas d'office : chacune demande la valeur prouvée dans le code (79 sans valeur lisible dans la fiche), le § Zurück, l'atteignabilité NAV37, et pour la paie (12) l'écart nommé M5. Proposition : une **V5 (écrans)** et une **V6 (paie)** APRÈS V4, bâties comme V1–V4, sur la liste que M4 retient ici.
 
-## Table (218 lignes)
-| clé | lecteur (1er) | lieu | fiche | Zurück | valeur (fiche) | proposition | cause |
+## Contre-liste M6 (travail/M6/T43/CONTRE-LISTE-CLES-43.md, 70 chaînes) — croisée
+- 49 → dans la table ci-dessous ; 7 → déjà dans VAGUES-43 (posées ou HORS-44) ; 5 → trouées par le scanner v1, maintenant dans la table ;
+- **9 → PAS UNE CLÉ read_from** (preuve dans le code du gel) : `chat:schreiben` (verrou d'écriture sSeriell, chat/repository.js:1444), `fuhrpark:einstellungen` (ref d'une trace, fuhrpark/repository.js:592), `josan:ankunft` (clé sessionStorage, lib/ankunft.js:16), `josan:anzeige` (clé locale UI_LOKAL_KEY, geraete-schluessel.js:27), `josan:kundenmodus` (KUNDENMODUS_KEY, geraete-schluessel.js:53), `josan:navigation` (MERK_KEY, navigation/merkliste.js:20), `josan:unterwegs` (nom d'événement, unterwegs-mappe.js:164), `team:alle` (schlüssel d'une RPC de réactions, dispoteam/kommServer.js:175), `unterkunft:problem_fall` (commentaire seul, unterkunft/repository.js:2542 ; aucune lecture client ni migration).
+
+## Table (231 lignes)
+| clé | lecteur (1er) | lieu | fiche | Zurück | valeur (fiche, sinon code) | proposition | cause |
 |---|---|---|---|---|---|---|---|
-| `abschluss.durchfuehrung_pflicht` | appel:schalterAn | src/modules/lohn/components/LohnBereich.jsx:553 | abschluss-durchfuehrung-pflicht.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
-| `abschluss.erzwungen_mit_notiz` | appel:schalterAn | src/modules/abschluss/repository.js:450 | abschluss-erzwungen-mit-notiz.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
+| `abschluss.durchfuehrung_pflicht` | appel:schalterAn | src/modules/lohn/components/LohnBereich.jsx:553 | abschluss-durchfuehrung-pflicht.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
+| `abschluss.erzwungen_mit_notiz` | appel:schalterAn | src/modules/abschluss/repository.js:450 | abschluss-erzwungen-mit-notiz.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
 | `abschluss.laufender_monat_zu` | appel:schalterAn | src/modules/abschluss/repository.js:462 | abschluss-laufender-monat-zu.md | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:293) |
-| `abschluss:lohnkosten_beim_abschluss` | appel:schalterAn | src/modules/statistik/lohnkosten.js:444 | abschluss-lohnkosten-beim-abschluss.md | oui | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
+| `abschluss:lohnkosten_beim_abschluss` | appel:schalterAn | src/modules/statistik/lohnkosten.js:444 | abschluss-lohnkosten-beim-abschluss.md | oui | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
 | `abwesenheit:krank_df_zuruecknehmen` | appel:schalterAn | src/modules/abwesenheit/krankDfSchalter.js:14 | abwesenheit-krank-df-zuruecknehmen.md | non | ? | **HORS** | drapeau plan : après 43 (M4/plan/DECISIONS-PROPRIETAIRE.md:160) |
 | `abwesenheit:zurueck_ehrlich` | appel:luAn | src/modules/abwesenheit/repository.js:260 | abwesenheit-zurueck-ehrlich.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `anforderungen.antwort_vor_ort` | appel:schalterAn | src/modules/anforderungen/fuerDichAnsicht.js:67 | anforderungen-antwort-vor-ort.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
@@ -37,15 +41,16 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `antraege:vorschuss_storno_gleicher_monat` | appel:schalterAn | src/modules/antraege/schalter.js:5 | antraege-vorschuss-storno-gleicher-monat.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `arbeitsunfall:unfall_ohne_fileindex` | appel:schalterAn | src/lib/files.js:112 | arbeitsunfall-unfall-ohne-fileindex.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `audit:kennzahlen_schirm` | appel:schalterAn | src/modules/kennzahlenSchirm/schalter.js:11 | audit-kennzahlen-schirm.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `audit:mappe_pdf` | appel:schalterAn | src/modules/audit/components/AuditMappe.jsx:520 | - | - | ? | **À TRANCHER** | fiche ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:303 |
+| `audit:mappe_pdf` | appel:schalterAn | src/modules/audit/components/AuditMappe.jsx:520 | - | - | ? | **À TRANCHER** | SANS fiche ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:303 |
 | `auth:passwort_zehn` | appel:authSchalterAn | src/legacy/App.jsx:129 | auth-passwort-zehn.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; plan M4/controle/VERLAUF-CTRL.md:5259 |
-| `chat:alle_entfernen_leitung` | appel:schalterAn | src/modules/chat/alleEntfernen.js:53 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:7270 |
+| `chat:alle_entfernen_leitung` | appel:schalterAn | src/modules/chat/alleEntfernen.js:53 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:7270 |
 | `cockpit:metier` | appel:schalterAn | src/modules/cockpitMetier/schalter.js:11 | cockpit-metier.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `datencenter:fakt_ohne_ids` | appel:schalterAn | src/modules/datencenter/zurueckstellung.js:77 | datencenter-fakt-ohne-ids.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `datencenter:nur_sichtbare_quellen` | appel:schalterAn | src/modules/datencenter/hooks.js:144 | datencenter-nur-sichtbare-quellen.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `datencenter:plan_erledigt_bleibt` | appel:schalterAn | src/modules/datencenter/components/DatencenterSituationen.jsx:62 | datencenter-plan-erledigt-bleibt.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `db:pflichten` | cmp:ein | src/modules/ln/rechnungLnPflicht.js:22 | ETAT-CIBLE.json | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:192 |
 | `doku` | appel:geldSichtAn | src/lib/geldSicht.js:61 | ETAT-CIBLE.json | oui | ? | **HORS** | drapeau plan : abandon,après 43,refus (M4/plan/PLAN-3-PLAN-MA-LN.md:26) |
-| `dokumente:koepfe` | index:readFromKarte() | src/lib/dokument/listenLeser.js:43 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
+| `dokumente:koepfe` | cmp:aus | src/lib/dokument/listenLeser.js:43 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
 | `dokumente:korrektur_feld_recht` | appel:schalterAn | src/lib/dokument/korrekturFeldRecht.js:53 | dokumente-korrektur-feld-recht.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:19169 |
 | `durchfuehrung.abschluss_pruefung` | appel:schalterAn | src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:724 | durchfuehrung-abschluss-pruefung.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `durchfuehrung.befehl_ueberschreibungen` | appel:schalterAn | src/lib/befehle.metier.js:375 | durchfuehrung-befehl-ueberschreibungen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
@@ -53,24 +58,26 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `durchfuehrung.kontrolle_cadenas` | appel:schalterAn | src/modules/durchfuehrung/repository.js:644 | durchfuehrung-kontrolle-cadenas.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `durchfuehrung.masse_gesehen` | appel:schalterAn | src/modules/durchfuehrung/repository.js:666 | durchfuehrung-masse-gesehen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `durchfuehrung.wiederoeffnen_mit_grund` | appel:schalterAn | src/modules/durchfuehrung/kontrolle.js:243 | durchfuehrung-wiederoeffnen-mit-grund.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `ecrire:direkt_part` | cmp:ein | src/supabase.js:1204 | ecrire-direkt-part.md | non | `"ein"` | **HORS** | drapeau plan : refus (M4/plan/PLAN-5-RATTRAPAGE.md:87) |
 | `entscheidungen:quelle_label` | appel:schalterAn | src/modules/koordination/components/Entscheidungsfeld.jsx:720 | entscheidungen-quelle-label.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:1405 |
 | `eventlog` | appel:schreibZeile | src/lib/verlaufTabelle.js:249 | ETAT-CIBLE.json | oui | ? | **HORS** | drapeau plan : exclu,refus (M4/plan/DECISIONS-PROPRIETAIRE.md:87) |
 | `fahrgemeinschaft:handfahrten_ma` | appel:schalterAn | src/legacy/App.jsx:20188 | fahrgemeinschaft-handfahrten-ma.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `fahrgemeinschaft:plaetze_deckel` | appel:fgSchalter | src/modules/fahrgemeinschaft/repository.js:122 | fahrgemeinschaft-plaetze-deckel.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `fahrgemeinschaft_register_recht` | appel:schalterAn | src/modules/fahrgemeinschaft/repository.js:108 | fahrgemeinschaft-register-recht.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `flotte:fuelwk_treffpunkt` | appel:fuelwkSchalterAn | src/lib/geld.js:626 | flotte-fuelwk-treffpunkt.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:177 |
+| `fuhrpark.fiche_fassung` | cmp:ein | src/modules/fuhrpark/repository.js:2084 | fuhrpark-fiche-fassung.md | oui | `"ein"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `fuhrpark:bedarf_glocke` | appel:schalterAn | src/modules/fuhrpark/planBedarf.js:196 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
 | `fuhrpark:bussgeld_abzug` | appel:schalterAn | src/modules/fuhrpark/bussgeld.js:33 | fuhrpark-bussgeld-abzug.md | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:142) |
 | `fuhrpark:fuehrerschein_nur_lesen` | appel:schalterAn | src/modules/fuhrpark/components/FuhrparkBereich.jsx:951 | fuhrpark-fuehrerschein-nur-lesen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:20574 |
 | `fuhrpark:fz02_fristen_glocken` | appel:schalterAn | src/modules/fuhrpark/fz02Schalter.js:12 | fuhrpark-fz02-fristen-glocken.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `fuhrpark:fz04_tuev_grenzen` | appel:schalterAn | src/modules/fuhrpark/tuevNeu.js:12 | fuhrpark-fz04-tuev-grenzen.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `fuhrpark:gf11_reparatur_freigabe` | appel:schalterAn | src/modules/fuhrpark/reparaturFreigabe.js:28 | fuhrpark-gf11-reparatur-freigabe.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `fuhrpark:schaden_jedes_fahrzeug` | appel:schalterAn | src/modules/fuhrpark/schadenMelden.js:45 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:357) |
-| `fuhrpark:team_sicht` | appel:rollenSchalterAn | src/lib/roles.js:570 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:22 |
-| `geraet:berechtigungen` | index:karte | src/modules/geraet/berechtigungen.js:22 | geraet-berechtigungen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `fuhrpark:schaden_jedes_fahrzeug` | appel:schalterAn | src/modules/fuhrpark/schadenMelden.js:45 | ETAT-CIBLE.json | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:357) |
+| `fuhrpark:team_sicht` | appel:rollenSchalterAn | src/lib/roles.js:570 | ETAT-CIBLE.json | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:22 |
+| `geraet:berechtigungen` | cmp:an | src/modules/geraet/berechtigungen.js:22 | geraet-berechtigungen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `gf:cockpit_periode` | appel:schalterAn | src/modules/koordination/gfPeriode.js:25 | gf-cockpit-periode.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:229 |
-| `gf:kachel_nicht_gemessen` | appel:schalterAn | src/modules/koordination/components/GfCockpit.jsx:1269 | antraege-gespraech-teamleiter.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `gf:profil_v2` | appel:schalterAn | src/modules/koordination/gfKontrolle.js:28 | antraege-gespraech-teamleiter.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:199 |
+| `gf:kachel_nicht_gemessen` | appel:schalterAn | src/modules/koordination/components/GfCockpit.jsx:1269 | antraege-gespraech-teamleiter.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `gf:profil_v2` | cmp:an | src/lib/roles.js:670 | antraege-gespraech-teamleiter.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:199 |
 | `glocke:erinnerung_homonym_refus` | appel:schalterAn | src/modules/notifications/logic.js:804 | glocke-erinnerung-homonym-refus.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `glocke:stichtag_accuse_knopf` | appel:schalterAn | src/modules/notifications/stichtag.js:45 | glocke-stichtag-accuse-knopf.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `heute:fg_abgefahren_weg` | appel:schalterAn | src/modules/maHeute/fgAbgefahren.js:9 | heute-fg-abgefahren-weg.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
@@ -85,30 +92,38 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `koordination:frist_pflicht_auftrag` | appel:schalterAn | src/modules/koordination/logic.js:2364 | koordination-frist-pflicht-auftrag.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `koordination:loeschen_nur_poseur` | appel:schalterAn | src/modules/koordination/hooks.js:105 | koordination-loeschen-nur-poseur.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:51 |
 | `kraftstoff:anforderung_schliessen` | appel:schalterAn | src/modules/kraftstoff/anforderungSchliessen.js:39 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
-| `kraftstoff:rueckzahlung_nur_genehmigt` | index:karte | src/modules/kraftstoff/repository.js:3748 | kraftstoff-rueckzahlung-nur-genehmigt.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:15 |
+| `kraftstoff:anfrage_korrektur` | cmp:ein | src/modules/kraftstoff/anfrageKorrektur.js:39 | ETAT-CIBLE.json | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `kraftstoff:lohnabzug_recht_streng` | cmp:ein | src/modules/kraftstoff/repository.js:3694 | kraftstoff-lohnabzug-recht-streng.md | non | `"ein"` (code) | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `kraftstoff:offline_wartet_netz` | cmp:ein | src/modules/kraftstoff/offlineWartend.js:14 | kraftstoff-offline-wartet-netz.md | non | `"ein"` (code) | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `kraftstoff:pruefung_glocke_immer` | cmp:ein | src/modules/kraftstoff/repository.js:3691 | kraftstoff-pruefung-glocke-immer.md | non | `"ein"` (code) | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `kraftstoff:rueckzahlung_ausnahme` | cmp:ein | src/modules/kraftstoff/rueckzahlungAusnahme.js:62 | kraftstoff-rueckzahlung-ausnahme.md | non | `"ein"` (code) | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:689 |
+| `kraftstoff:rueckzahlung_nur_genehmigt` | cmp:an | src/modules/kraftstoff/repository.js:3748 | kraftstoff-rueckzahlung-nur-genehmigt.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:15 |
 | `leerstand:eine_regel` | appel:leerSchalterAn | src/modules/statistik/sammler.js:36 | leerstand-eine-regel-statistik.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:14473 |
 | `lesen:fehler_gnade` | appel:schalterAn | src/lib/leseFehlerGnade.js:17 | lesen-fehler-gnade.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `lesen:team_buendel` | appel:schalterAn | src/modules/dispoteam/teamBuendel.js:151 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
-| `ln:dossier_monatssperre` | index:karte | src/modules/ln/dossierRepository.js:131 | ln-dossier-monatssperre.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `ln:dossier_monatssperre` | cmp:ein | src/modules/ln/dossierRepository.js:131 | ln-dossier-monatssperre.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `ln:foto_pdf` | appel:schalterAn | src/lib/lnPapier.js:173 | ln-foto-pdf.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/REPRISE-M3-PAR-M5.md:71 |
 | `ln:kompass_nur_gelesen` | appel:schalterAn | src/modules/ln/kompassWoche.js:33 | ln-kompass-nur-gelesen.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:228 |
 | `ln:rechnung_rueckweg` | appel:schalterAn | src/modules/ln/rechnungRepository.js:449 | ln-rechnung-rueckweg.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:228 |
 | `ln:zeitraum_baustelle` | appel:schalterAn | src/lib/lnZeitraumSchalter.js:24 | ln-zeitraum-baustelle.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `lohn.aussendienst_monatssperre` | index:karte | src/modules/lohn/components/nachweis/AussendienstKnopf.jsx:28 | lohn-aussendienst-monatssperre.md | non | `"ein"` | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
-| `lohn:azk_lesefehler_sperre` | appel:schalterAn | src/modules/lohn/useAzkAuszahlung.js:30 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
-| `lohn:azk_vormonat_grund_folgemonat` | appel:schalterAn | src/modules/lohn/azkVormonatGrund.js:54 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
-| `lohn:buero_freigabe_tueren` | appel:schalterAn | src/modules/lohn/buero.js:1450 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
-| `lohn:bulletin_bis_heute` | appel:stammSchalterAn | src/legacy/App.jsx:16143 | lohn-bulletin-bis-heute.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
-| `lohn:freigabe_sperre_lesefehler` | appel:schalterIst | src/modules/lohn/repository.js:499 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
-| `lohn:pruef_vertrag_volumen` | appel:paSchalter | src/modules/lohn/pruefassistent.js:159 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
-| `lohn:vma_regel_geschlossen` | appel:schalterAn | src/modules/lohn/repository.js:469 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
-| `lohn_nachweis_festsatz_zeile` | appel:schalterAn | src/modules/lohn/nachweisFestsatz.js:30 | lohn-nachweis-festsatz-zeile.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis avant toute vague |
+| `lohn.aussendienst_monatssperre` | cmp:ein | src/modules/lohn/components/nachweis/AussendienstKnopf.jsx:28 | lohn-aussendienst-monatssperre.md | non | `"ein"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
+| `lohn:azk_lesefehler_sperre` | appel:schalterAn | src/modules/lohn/useAzkAuszahlung.js:30 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis |
+| `lohn:azk_vormonat_grund_folgemonat` | appel:schalterAn | src/modules/lohn/azkVormonatGrund.js:54 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis |
+| `lohn:buero_freigabe_tueren` | appel:schalterAn | src/modules/lohn/buero.js:1450 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis |
+| `lohn:bulletin_bis_heute` | appel:stammSchalterAn | src/legacy/App.jsx:16143 | lohn-bulletin-bis-heute.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
+| `lohn:freigabe_sperre_lesefehler` | appel:schalterIst | src/modules/lohn/repository.js:499 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis |
+| `lohn:pruef_vertrag_volumen` | appel:paSchalter | src/modules/lohn/pruefassistent.js:159 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis |
+| `lohn:vma_regel_geschlossen` | appel:schalterAn | src/modules/lohn/repository.js:469 | lohn-c-lohn1-1111.md | non | ? | **À TRANCHER (paie)** | M5 : écart nommé requis |
+| `lohn_nachweis_festsatz_zeile` | appel:schalterAn | src/modules/lohn/nachweisFestsatz.js:30 | lohn-nachweis-festsatz-zeile.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
 | `lohnsaetze` | appel:lohnZeileAn | src/lib/lohnsaetze.js:1174 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : arbzg,refus (M4/plan/CONSIGNE-PLAN.md:15) |
 | `ma.psa_unterschrift_streng` | appel:schalterAn | src/modules/ma/MeineUnterschriften.jsx:16 | ma-psa-unterschrift-streng.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `ma:homonym_kein_namensrueckfall` | appel:schalterAn | src/modules/bestaetigung/homonymSchluessel.js:25 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : après 43 (M4/plan/DECISIONS-PROPRIETAIRE.md:156) |
 | `ma:meine_meldungen` | appel:schalterAn | src/legacy/App.jsx:20188 | ma-meine-meldungen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:362 |
 | `ma:nur_ansicht_ohne_tuer` | appel:schalterAn | src/modules/audit/components/MaAbweichungMelden.jsx:177 | ma-nur-ansicht-ohne-tuer.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `ma:schutz_kontoart` | appel:schalterAn | src/lib/rechteMaSpalte.js:18 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:179) |
+| `ma:schutz_kontoart` | appel:schalterAn | src/lib/rechteMaSpalte.js:18 | ETAT-CIBLE.json | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:179) |
+| `material.ausgabe_lot` | cmp:ein | src/modules/material/baustellenQr.js:228 | material-ausgabe-lot.md | oui | `"ein"` | **À TRANCHER** | fiche + Zurück ; hors plan |
+| `material.fiche_fassung` | cmp:ein | src/modules/material/repository.js:3726 | material-fiche-fassung.md | oui | `"ein"` | **À TRANCHER** | fiche + Zurück ; hors plan |
+| `material.ma_verlust_melden` | cmp:ein | src/modules/material/verlustNachtraeglich.js:148 | material-ma-verlust-melden.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `material:bestand_streng` | appel:schalterAn | src/modules/material/bestandStreng.js:28 | material-bestand-streng.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:912 |
 | `material:entwurf_veraltet_pruefen` | appel:schalterAn | src/modules/material/entwurfVeraltet.js:16 | material-entwurf-veraltet-pruefen.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `material:fehlschlag_wache_nur_schreiber` | appel:schalterAn | src/modules/material/fehlschlagWache.js:20 | material-fehlschlag-wache-nur-schreiber.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
@@ -134,30 +149,36 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `perf:start_nach_laden` | appel:perfSchalterAn | src/lib/imLeerlauf.js:85 | perf-start-nach-laden.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:3225 |
 | `plan:kandidat_lohn_nur_recht` | appel:stammSchalterAn | src/legacy/App.jsx:10454 | plan-kandidat_lohn_nur_recht.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `plan:treffpunkt_nur_uk_kraft` | appel:schalterAn | src/lib/treffpunktRecht.js:22 | plan-treffpunkt-nur-uk-kraft.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `plan_index` | appel:zeileSchreibenAn | src/lib/umzug/d6Anmelden.js:150 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:708 |
+| `plan:woche_jahr_garde` | cmp:ein | src/legacy/App.jsx:2601 | - | - | `"ein"` (code) | **HORS** | ni fiche ni plan → à instruire (44) |
+| `plan_index` | appel:zeileSchreibenAn | src/lib/umzug/d6Anmelden.js:150 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:708 |
 | `planung:arbzg_ausnahme_gf` | appel:schalter | src/lib/arbzgSchreiben.js:141 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
 | `planung:arbzg_nacht` | appel:schalterAn | src/lib/arbzgSchreiben.js:139 | planung-arbzg_nacht.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `planung:edit_monat_zu` | appel:stammSchalterAn | src/legacy/App.jsx:7917 | planung-edit-monat-zu.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `planung:globale_demo_kv` | appel:g13SchalterAn | src/data/repositories/planung.js:2056 | planung-globale-demo-kv.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-5-RATTRAPAGE.md:86 |
 | `planung:globale_demo_sperre` | appel:g13SchalterAn | src/modules/demo/global.js:1090 | planung-globale-demo-kv.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:8472 |
 | `planung:kaskade_foto_h3` | appel:schalterAn | src/lib/kaskadeFotoH3.js:36 | planung-kaskade-foto-h3.md | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:310) |
-| `postfach:lohn` | index:karte | src/modules/lohn/lohnPostfach.js:23 | postfach-lohn.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `postfach:unterkunft` | index:karte | src/modules/unterkunft/unterkunftPostfach.js:19 | postfach-unterkunft.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `planung:lokaler_flag_nur_ohne_team` | cmp:ein | src/data/repositories/planung.js:2009 | planung-lokaler-flag-nur-ohne-team.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `postfach:lohn` | cmp:an | src/modules/lohn/lohnPostfach.js:23 | postfach-lohn.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `postfach:unterkunft` | cmp:an | src/modules/unterkunft/unterkunftPostfach.js:19 | postfach-unterkunft.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `potenzial` | appel:geldSichtAn | src/lib/geldSicht.js:49 | geld-sicht.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `praesenz` | appel:zeileSchreibenAn | src/data/repositories/planung.js:1682 | zeile-lesen.md | non | ? | **HORS** | drapeau plan : apres-43 (M4/plan/PLAN-3-PLAN-MA-LN.md:72) |
-| `projekte:ist_korrektur_perioden` | appel:schalterAn | src/modules/projekte/logic.js:289 | - | - | ? | **À TRANCHER** | fiche ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:990 |
-| `projekte:nachtrag_storno` | appel:karteSchalterAn | src/modules/projekte/nachtrag.js:151 | - | - | ? | **À TRANCHER** | fiche ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:989 |
-| `projekte:nachtrag_zahlung` | appel:schalterAn | src/modules/projekte/components/ProjekteBereich.jsx:1130 | - | - | ? | **À TRANCHER** | fiche ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:988 |
+| `projekte:ist_korrektur_perioden` | appel:schalterAn | src/modules/projekte/logic.js:289 | - | - | ? | **À TRANCHER** | SANS fiche ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:990 |
+| `projekte:nachtrag_storno` | appel:karteSchalterAn | src/modules/projekte/nachtrag.js:151 | - | - | ? | **À TRANCHER** | SANS fiche ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:989 |
+| `projekte:nachtrag_zahlung` | appel:schalterAn | src/modules/projekte/components/ProjekteBereich.jsx:1130 | - | - | ? | **À TRANCHER** | SANS fiche ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:988 |
 | `qm:kontrolle_je_besuch` | appel:schalterAn | src/modules/phasec/PhaseCSchirme.jsx:563 | qm-kontrolle-je-besuch.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `qm:nk_bewertung_offen` | appel:schalterAn | src/lib/audit/nichtkonformitaeten.js:59 | qm-nk-bewertung-offen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `qm:nk_eigene_glocke` | appel:schalterAn | src/lib/audit/nichtkonformitaeten.js:59 | qm-nk-eigene-glocke.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `rechte.je_konto` | cmp:ein | src/lib/rechte.js:254 | ETAT-CIBLE.json | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `rechte:modul_kein_gemeinsam` | appel:schalterAn | src/modules/rechte/ModuleJeProfil.jsx:53 | rechte-modul-kein-gemeinsam.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:18 |
 | `rechte:verdienst_eigen_leer` | appel:schalterAn | src/lib/rechteKatalog.js:292 | rechte-verdienst-eigen-leer.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `smart.band_sieben` | dict:SMART_SCHALTER | ../../../../../../home/user/josan-app/src/(dict):0 | smart-band-sieben.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:74 |
-| `smart.ki_knopf` | index:karteVon() | src/modules/smart/kiSchalter.js:32 | smart-ki-knopf.md | oui | `"ein"` | **À TRANCHER** | fiche + Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:12 |
+| `schreib_zeile.eventlog` | cmp:ein | src/lib/verlauf.js:483 | - | - | `"ein"` (code) | **HORS** | bascule de STOCKAGE (kv/tables/zeile), pas un allumage d'écran → bloc APRÈS-43 |
+| `smart.band_sieben` | cmp:ein | src/modules/smart/bandSieben.js:45 | smart-band-sieben.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:74 |
+| `smart.erfahrung_verbunden` | cmp:ein | src/modules/erfahrung/verbundenLehren.js:37 | smart-erfahrung-verbunden.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:74 |
+| `smart.ki_knopf` | cmp:ein | src/modules/smart/kiSchalter.js:32 | smart-ki-knopf.md | oui | `"ein"` | **À TRANCHER** | fiche + Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:12 |
+| `smart.verbunden_alle` | cmp:ein | src/modules/smart/verbundenSchalter.js:20 | josan-dimensionen.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:74 |
 | `smart:bilanz_luecke` | appel:smartSchalterAn | src/modules/smart/components/BilanzWoche.jsx:56 | smart-bilanz-luecke.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:225 |
 | `stammdaten:start_suche` | appel:schalterAn | src/modules/koordination/stammZiel.js:32 | stammdaten-start-suche.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `start_wache_netz_tot` | appel:schalterAnGemerkt | src/components/StartWache.jsx:17 | offline-ausstand_verfall.md | non | ? | **HORS** | drapeau plan : refus (M4/plan/PLAN-2-DROITS-SERVEUR.md:124) |
+| `start_wache_netz_tot` | appel:schalterAnGemerkt | src/components/StartWache.jsx:17 | offline-ausstand_verfall.md | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/PLAN-2-DROITS-SERVEUR.md:124) |
 | `statistik.aktion_wartet_relesen` | appel:schalterAn | src/modules/statistik/hooks.js:288 | statistik-aktion-wartet-relesen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `statistik.befund_nach_abschluss` | appel:schalterAn | src/modules/statistik/befunde.js:84 | statistik-befund-nach-abschluss.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `statistik.entscheidung_frist_pflicht` | appel:wirtSchalterAn | src/modules/statistik/wirtschaft.js:366 | statistik-entscheidung-frist-pflicht.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
@@ -166,7 +187,7 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `statistik.lohn_unbekannt_export` | appel:statSchalterAn | src/modules/statistik/logic.js:1799 | statistik-lohn-unbekannt-export.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `statistik.perioden_berlin_tag` | appel:statSchalterAn | src/modules/statistik/logic.js:113 | statistik-perioden-berlin-tag.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `statistik:eingang_gedeckelt` | appel:eingSchalterAn | src/modules/statistik/wirtschaft.js:1418 | statistik-eingang-gedeckelt.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:15383 |
-| `statistik:lohnkosten_server` | appel:schalterAn | src/modules/statistik/lohnkosten.js:381 | ETAT-CIBLE.json | oui | ? | **À TRANCHER** | fiche + Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:214 |
+| `statistik:lohnkosten_server` | appel:schalterAn | src/modules/statistik/lohnkosten.js:381 | ETAT-CIBLE.json | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:214 |
 | `suche:antraege_recht` | appel:schalterAn | src/lib/globalSuche.js:37 | suche-antraege-recht.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `suche:rechnungen_nur_recht` | appel:schalterAn | src/lib/globalSuche.js:384 | suche-rechnungen_nur_recht.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `team:entwurf_je_person` | appel:schalterAn | src/modules/maTeamB1/entwurfPerson.js:8 | team-entwurf-je-person.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
@@ -175,70 +196,66 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `todo:team_person_allein` | appel:schalterAn | src/modules/todo/logic.js:615 | todo-team-person-allein.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `tuer_nachtschicht_ende` | appel:schalterAn | src/modules/einsatzsteuerung/logic.js:441 | tuer-nachtschicht-ende.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `ui:bereich_pastille_ziel` | appel:schalterAn | src/modules/gemeinsam/modulBereiche.js:85 | ui-bereich-pastille-ziel.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:182 |
-| `ui:fehlerzustand` | appel:schalterAn | src/modules/gemeinsam/FehlerZustand.jsx:24 | - | - | ? | **À TRANCHER** | fiche ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:42 |
+| `ui:fehlerzustand` | appel:schalterAn | src/modules/gemeinsam/FehlerZustand.jsx:24 | - | - | ? | **À TRANCHER** | SANS fiche ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:42 |
 | `ui:plan_leer_neu_laden` | appel:schalterAn | src/components/planLeerTuer.js:29 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
 | `ui:responsive_gesamt` | appel:schalterAn | src/styles/responsiveGesamtSchalter.js:30 | ui-responsive-gesamt.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:766 |
 | `ui:toast_rueckgaengig` | appel:schalterAn | src/modules/rueckgaengig/angebot.js:38 | todo-frist-erinnerung.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:37 |
-| `unterkunft:austritt_monat_zu` | appel:schalterAn | src/modules/unterkunft/repository.js:69 | - | - | ? | **À TRANCHER** | fiche ; plan M4/controle/VERLAUF-CTRL.md:4750 |
+| `unterkunft:austritt_monat_zu` | appel:schalterAn | src/modules/unterkunft/repository.js:69 | - | - | ? | **À TRANCHER** | SANS fiche ; plan M4/controle/VERLAUF-CTRL.md:4750 |
 | `unterkunft:kaution_schluessel` | appel:schalterAn | src/modules/unterkunft/kautionSchluessel.js:36 | unterkunft-kaution-schluessel.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:18 |
-| `unterkunft:meldung_status` | appel:schalterAn | src/modules/unterkunft/problemFall.js:10 | - | - | ? | **À TRANCHER** | fiche ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:206 |
+| `unterkunft:meldung_status` | appel:schalterAn | src/modules/unterkunft/problemFall.js:10 | - | - | ? | **À TRANCHER** | SANS fiche ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:206 |
 | `unterkunft:miete_anteilig` | appel:schalterAn | src/modules/unterkunft/logic.js:661 | - | - | ? | **HORS** | drapeau plan : après 43 (M4/plan/DECISIONS-PROPRIETAIRE.md:221) |
 | `unterkunft:problem_keine_dublette` | appel:schalterAn | src/modules/unterkunft/repository.js:2562 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
-| `unterkunft:schreibrechte` | appel:schalterAn | src/modules/unterkunft/ukSchreibRechte.js:31 | - | - | ? | **À TRANCHER** | fiche ; plan M4/controle/PORTEURS-PASSE3.md:72 |
+| `unterkunft:schreibrechte` | appel:schalterAn | src/modules/unterkunft/ukSchreibRechte.js:31 | - | - | ? | **À TRANCHER** | SANS fiche ; plan M4/controle/PORTEURS-PASSE3.md:72 |
 | `unterkunft:zahlung_monat_fallback` | appel:schalterAn | src/modules/unterkunft/repository.js:120 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
 | `unterweisung:nur_eigene` | appel:schalterAn | src/lib/unterweisungSchalter.js:6 | unterweisung-nur-eigene.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `verlauf.ein_lesen` | appel:schalterAn | src/lib/verlaufTabelle.js:343 | verlauf-ein-lesen.md | non | `"an"` | **HORS** | drapeau plan : abandon (M4/plan/DECISIONS-PROPRIETAIRE.md:184) |
-| `verlauf:archiv_tabelle` | index:readFromKarte() | src/lib/verlaufArchivTabelle.js:25 | verlauf-archiv-tabelle.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:186 |
+| `verlauf:archiv_tabelle` | cmp:an | src/lib/verlaufArchivTabelle.js:25 | verlauf-archiv-tabelle.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:186 |
 | `verwaltung:ablauf_j7_hoch` | appel:schalterAn | src/modules/verwaltung/ablaufPrioritaet.js:21 | verwaltung-ablauf-j7-hoch.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; hors plan |
-| `verwaltung:av02_bestandsschutz_erneuerung` | index:readFromKarte() | src/modules/verwaltung/bestandsschutzErneuerung.js:30 | verwaltung-av02-bestandsschutz-erneuerung.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:20 |
-| `verwaltung:av17_schulung_monat_zu` | index:readFromKarte() | src/modules/verwaltung/schulungMonatZu.js:22 | verwaltung-av17-schulung-monat-zu.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:20 |
+| `verwaltung:av02_bestandsschutz_erneuerung` | cmp:ein | src/modules/verwaltung/bestandsschutzErneuerung.js:30 | verwaltung-av02-bestandsschutz-erneuerung.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:20 |
+| `verwaltung:av17_schulung_monat_zu` | cmp:ein | src/modules/verwaltung/schulungMonatZu.js:22 | verwaltung-av17-schulung-monat-zu.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:20 |
 | `verwaltung:kosten_archiviert` | appel:schalterAn | src/modules/verwaltung/kostenArchiv.js:19 | verwaltung-kosten-archiviert.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:240 |
 | `verwaltung:medizin_name_bewahren` | appel:schalterAn | src/modules/verwaltung/medizinOriginal.js:22 | verwaltung-medizin-name-bewahren.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `verwaltung:papierkorb_spur` | appel:schalterAn | src/modules/verwaltung/papierkorbSpur.js:19 | verwaltung-papierkorb-spur.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `verwaltung:pflicht_freigabe_glocke` | appel:schalterAn | src/modules/verwaltung/freigabeMelden.js:21 | verwaltung-pflicht-freigabe-glocke.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `verwaltung:psa_zweite_lieferung` | appel:schalterAn | src/modules/verwaltung/psaZweiteLieferung.js:20 | verwaltung-psa-zweite-lieferung.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; hors plan |
-| `verwaltung:urlaub_saisie_fest` | index:readFromKarte() | src/modules/verwaltung/urlaubSaisieFest.js:31 | verwaltung-urlaub-saisie-fest.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `verwaltung:urlaub_saisie_fest` | cmp:ein | src/modules/verwaltung/urlaubSaisieFest.js:31 | verwaltung-urlaub-saisie-fest.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `vorschuss` | appel:geldSichtAn | src/modules/antraege/logic.js:404 | ETAT-CIBLE.json | oui | ? | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `zeiten:ist_offen_bis_antwort` | appel:schalterAn | src/modules/maDesign2/plan/istOffen.js:8 | zeiten-ist-offen-bis-antwort.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `akten` | serveur | 20261031171600:294 | ETAT-CIBLE.json | oui | ? | **À TRANCHER** | fiche + Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:390 |
-| `app_state.datei_waise_eng` | serveur | 20261113432750:88 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:913 |
-| `app_state.fileindex_dispo_eng` | serveur | 20261113432770:91 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:914 |
+| `app_state.datei_waise_eng` | serveur | 20261113432750:88 | ETAT-CIBLE.json | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:913 |
+| `app_state.fileindex_dispo_eng` | serveur | 20261113432770:91 | ETAT-CIBLE.json | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:914 |
 | `backfill:nur_leere` | serveur | 20261113433780:99 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `bestaetigung:erinnerung_ep_server` | serveur | 20261107180100:56 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-5-RATTRAPAGE.md:77 |
 | `chat:archiv_verrou` | serveur | 20261113433710:120 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
-| `d8:arbzg_zeilen` | serveur | 20261113433110:44 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : arbzg (M4/plan/TROUS.md:25) |
-| `d8:buero_zeilen` | serveur | 20261113433100:32 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `d8:ohne_zuweisungen` | serveur | 20261113433070:42 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : arbzg,reste aus (M4/plan/PLAN-2-DROITS-SERVEUR.md:82) |
-| `d8:zuweisungen_zu` | serveur | 20261113433090:40 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `d8:arbzg_zeilen` | serveur | 20261113433110:44 | ETAT-CIBLE.json | non | `"an"` | **HORS** | drapeau plan : arbzg (M4/plan/TROUS.md:25) |
+| `d8:buero_zeilen` | serveur | 20261113433100:32 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `d8:ohne_zuweisungen` | serveur | 20261113433070:42 | ETAT-CIBLE.json | non | `"an"` | **HORS** | drapeau plan : arbzg,reste aus (M4/plan/PLAN-2-DROITS-SERVEUR.md:82) |
+| `d8:zuweisungen_zu` | serveur | 20261113433090:40 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `datei:eigene_mit_rolle` | serveur | 20261113433720:45 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `db:pflichten` | serveur | 20261112431100:44 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:192 |
 | `dokumente` | serveur | 20261031010100:56 | ETAT-CIBLE.json | oui | ? | **HORS** | drapeau plan : abandon,après 43,refus (M4/plan/PLAN-3-PLAN-MA-LN.md:40) |
 | `dokumente:fristen_server` | serveur | 20261105040000:313 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `dossiers` | serveur | 20261031171600:422 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:247 |
-| `fuhrpark:schaden_nur_eigenes_fahrzeug` | serveur | 20261113432330:182 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:201 |
-| `konto.eine_fiche_ein_konto` | serveur | 20261113433220:61 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:66 |
-| `kraftstoff:anfrage_korrektur` | serveur | 20261113432670:105 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `fuhrpark:schaden_nur_eigenes_fahrzeug` | serveur | 20261113432330:182 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:201 |
+| `konto.eine_fiche_ein_konto` | serveur | 20261113433220:61 | ETAT-CIBLE.json | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:66 |
 | `kv.spiegel_fehler_alarm` | serveur | 20261113433230:105 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:86 |
 | `kvs:lohnsaetze` | serveur | 20261103120200:107 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : arbzg,refus (M4/plan/CONSIGNE-PLAN.md:15) |
-| `ln:sakra_aendern` | serveur | 20261113433490:165 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `ln:sakra_aendern` | serveur | 20261113433490:165 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `ln:unterschrift_server` | serveur | 20261105040200:57 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-5-RATTRAPAGE.md:75 |
-| `ln_ma_digital` | serveur | 20261111306000:47 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `ma:meine_dokumente` | serveur | 20261113433050:57 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:272 |
+| `ln_ma_digital` | serveur | 20261111306000:47 | ETAT-CIBLE.json | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `ma:meine_dokumente` | serveur | 20261113433050:57 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:272 |
 | `ma:schichten_nur_versendet` | serveur | 20261113433655:50 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `ma:wa_ohne_verbergen` | serveur | 20261113433650:25 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `monatsabschluss` | serveur | 20261031091000:139 | ETAT-CIBLE.json | oui | ? | **HORS** | drapeau plan : exclu (M4/plan/PLAN-1-PAIE.md:30) |
 | `notation:dispo_ohne_stellungnahme` | serveur | 20261113433620:113 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `notation:dispo_zusammenfassung` | serveur | 20261113432970:135 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:58 |
-| `notation:note_korrigieren_server` | serveur | 20261113432980:41 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : refus (M4/plan/PLAN-2-DROITS-SERVEUR.md:22) |
-| `plan:sicht_pro_zelle` | serveur | 20261113433810:46 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
+| `notation:dispo_zusammenfassung` | serveur | 20261113432970:135 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:58 |
+| `notation:note_korrigieren_server` | serveur | 20261113432980:41 | ETAT-CIBLE.json | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/PLAN-2-DROITS-SERVEUR.md:22) |
+| `plan:sicht_pro_zelle` | serveur | 20261113433810:46 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `plan_week` | serveur | 20261031540300:153 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:708 |
 | `planung:archivierte_woche_gesperrt` | serveur | 20261113432890:35 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-3-PLAN-MA-LN.md:66 |
 | `planung:nur_schreiben_plan` | serveur | 20261113433610:58 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:7998 |
 | `push:abo_erinnerung` | serveur | 20261106150350:119 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-5-RATTRAPAGE.md:76 |
-| `rechte.je_konto` | serveur | 20261113432720:127 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `schreib_zeile.eventlog` | serveur | 20261031161200:64 | - | - | ? | **HORS** | bascule de STOCKAGE (kv/tables/zeile), pas un allumage d'écran → bloc APRÈS-43, domaine par domaine |
 | `unterkunft:fristen_server` | serveur | 20261105010200:299 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `unterweisung:fristen_server` | serveur | 20261105040100:116 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `verwaltung_dokumente` | serveur | 20261031500000:202 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `waechter:glocke_nur_mit_recht` | serveur | 20261113433298:61 | ETAT-CIBLE.json | oui | ? | **À TRANCHER** | fiche + Zurück ; hors plan |
+| `waechter:glocke_nur_mit_recht` | serveur | 20261113433298:61 | ETAT-CIBLE.json | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `waechter:glocken_recht` | serveur | 20261113433630:65 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |

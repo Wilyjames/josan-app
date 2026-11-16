@@ -600,3 +600,6 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 08:20Z — écart CTRL : verrou d'ensemble V3/V4 posé sur une liste INCOMPLÈTE
 - La liste venait des clés visibles dans des lignes tronquées du plan (P65 « … ») : n°4 6 clés au lieu de 33, D14 31 au lieu de 33. Trouvé par croisement avec ECARTS-PAIE-43 (M5) 6 min après l'envoi. Rien n'était posé.
 - Correction : V3/V4 suspendus (bus), refaits depuis ECARTS-PAIE-43 + code. Leçon : une liste de clés ne se prend jamais d'une ligne de registre tronquée ; croiser avec le dossier du lot avant le verrou.
+
+## 09:19Z — écart CTRL : scanner d'inventaire v1 troué (31 clés lues manquées)
+- v1 ne reconnaissait ni `(karte || readFromKarte())[X]` ni `k["clé"] === "ein"` sur un objet au nom quelconque. Trouvé en croisant la contre-liste M6 (5 clés kraftstoff/planung manquantes). v2 corrigé : +31 clés ; 231 au lieu de 218 à trancher. Limite restante déclarée : clé construite par concaténation, lecteur au nom inédit sans comparaison littérale.

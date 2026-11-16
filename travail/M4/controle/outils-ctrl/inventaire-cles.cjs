@@ -18,9 +18,11 @@ const res={};const add=(k,t,f,l)=>{if(typeof k!=='string')return;if(t.startsWith
 const val=(x)=>{if(!x)return null;if(x.type==='Literal')return x.value;if(x.type==='Identifier')return consts[x.name]??null;
  if(x.type==='MemberExpression'&&x.object.type==='Identifier'&&dicts[x.object.name]){const p=x.computed?(x.property.value):x.property.name;return dicts[x.object.name][p]??null;}return null;};
 for(const [f,a] of asts)walk(a,n=>{
+ if(n.type==='BinaryExpression'&&/^[!=]==?$/.test(n.operator)){for(const [x,y] of [[n.left,n.right],[n.right,n.left]]){
+  if(x.type==='MemberExpression'&&x.computed&&y.type==='Literal'&&['an','ein','tables','dual','aus'].includes(y.value)){const v=val(x.property);if(v)add(v,'cmp:'+y.value,f,n.loc.start.line);}}}
  if(n.type==='CallExpression'){const c=n.callee;const nm=c.type==='Identifier'?c.name:(c.type==='MemberExpression'&&!c.computed?c.property.name:'');
   if(READER.test(nm)&&n.arguments[0]){const v=val(n.arguments[0]);if(v)add(v,'appel:'+nm,f,n.loc.start.line);}}
- if(n.type==='MemberExpression'&&n.computed){const o=n.object;const on=o.type==='Identifier'?o.name:(o.type==='CallExpression'&&o.callee.type==='Identifier'?o.callee.name+'()':(o.type==='LogicalExpression'?'(..)':''));
+ if(n.type==='MemberExpression'&&n.computed){const o=n.object;const on=o.type==='Identifier'?o.name:(o.type==='CallExpression'&&o.callee.type==='Identifier'?o.callee.name+'()':(o.type==='LogicalExpression'?('('+[o.left,o.right].map(z=>z.type==='Identifier'?z.name:(z.type==='CallExpression'&&z.callee.type==='Identifier'?z.callee.name+'()':'')).join('||')+')'):''));
   if(OBJ.test(on)||/readFrom|Karte|konfig/.test(on)){const v=val(n.property);if(v)add(v,'index:'+on,f,n.loc.start.line);}}});
 for(const d in dicts)for(const k in dicts[d])add(dicts[d][k],'dict:'+d,'src/(dict)',0);
 for(const k of Object.keys(res).sort())console.log([k,[...res[k].t].slice(0,3).join(','),res[k].w,res[k].n].join('\t'));
