@@ -2,7 +2,7 @@
 // cloches de paie (Monatsabschluss, Lohn-Klärung…) ne vont qu'au profil Lohn ; le master en garde la copie ; la chefin
 // ne reçoit plus le Monatsabschluss. Le Vorschuss-ANTRAG (décidé par Geschäftsführung et Lohn) n'est pas une cloche de paie.
 // Wortlaut l.50 : une notification « qui concerne exclusivement un profil (lohn) » n'est reçue que par lui. Mais l.155
-// et la décision de Wilfrid du 11.08 (notifications/logic.js:60, SIEHT_ALLE_DISPO) : « l'Administrator voit tout ».
+// et la décision de Proprietaire du 11.08 (notifications/logic.js:60, SIEHT_ALLE_DISPO) : « l'Administrator voit tout ».
 // La chefin porte les droits Lohn (vues lohn, lohnmonat, loehne : master, chefin, lohn) ; la cloche du Monatsabschluss
 // ne porte AUCUN montant (abschlussMeldungText : fichiers · personnes). Ce banc tient la frontière : une cloche
 // `dispo:lohn` n'atteint que lohn et master ; aucun autre profil ; et le texte du Monatsabschluss reste sans €.

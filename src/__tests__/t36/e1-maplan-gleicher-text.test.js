@@ -7,11 +7,11 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 import { analyse, APP_DATEI } from "./_analyse.js";
-import { P18_MAPLAN_TEXT } from "./_p18-maplan.js"; import { J1_MAPLAN_TEXT } from "./_j1-maplan.js"; import { H1115_MAPLAN_TEXT } from "./_h1115-maplan.js";   // HOTFIX 15.11 : marque « corrigé » retirée, delta nommé (t36/_h1115-maplan.js) · J1 (t41) gardé — combinaison des deux côtés, ASM-41-42   // P18 (ordre M4 16:54Z) : les 4 lignes posées après le déplacement, ramenées à leur forme d'avant
+import { P18_MAPLAN_TEXT } from "./_p18-maplan.js"; import { J1_MAPLAN_TEXT } from "./_j1-maplan.js"; import { H1115_MAPLAN_TEXT } from "./_h1115-maplan.js"; import { noms4Rueck } from "./_noms4-rueck.js";   // HOTFIX 15.11 : marque « corrigé » retirée, delta nommé (t36/_h1115-maplan.js) · J1 (t41) gardé — combinaison des deux côtés, ASM-41-42   // P18 (ordre M4 16:54Z) : les 4 lignes posées après le déplacement, ramenées à leur forme d'avant
 
 const MODUL = "src/modules/ma/MaPlan.jsx";
 const FIX = new URL("./fixtures/maplan-e1.json", import.meta.url);
-const a = analyse("MaPlan", MODUL, [], [...P18_MAPLAN_TEXT, ...J1_MAPLAN_TEXT, ...H1115_MAPLAN_TEXT]);   // P18 : fixture d'avant gardée, delta P18 nommé (t36/_p18-maplan.js)
+const a = analyse("MaPlan", MODUL, [], [...noms4Rueck(MODUL), ...P18_MAPLAN_TEXT, ...J1_MAPLAN_TEXT, ...H1115_MAPLAN_TEXT]);   // P18 : fixture d'avant gardée, delta P18 nommé (t36/_p18-maplan.js)
 if (process.env.T36_FIXTURE === "schreiben") writeFileSync(FIX, JSON.stringify({ sha: a.sha, zeilen: a.text.split("\n").length, aufloesung: a.aufloesung }, null, 1) + "\n");
 const soll = JSON.parse(readFileSync(FIX, "utf8"));
 

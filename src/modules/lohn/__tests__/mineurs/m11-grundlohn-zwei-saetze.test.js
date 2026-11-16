@@ -1,7 +1,7 @@
 // 07.11.2026 · MINEURS PAIE m11 (AUDIT-lohn AS-4) — le Stundenzettel d'un mois à deux Grundlohn imprime deux lignes.
 // Recette de l'audit : taux 20 → 22 € le 15.10 ; nuit du 14.10 (7,5 h) à 20 €, 15.10 (8 h) à 22 € : paie 326,00 €.
 // Avant : « 15,5 h · 22,00 € · 326,00 € » (15,5 × 22 = 341). Après : 7,5 h × 20 € = 150 € et 8 h × 22 € = 176 €.
-// Esprit de la décision 39 (Wilfrid, 06.09) : « le papier dit ce que la paie a fait ». MONDE INVENTÉ.
+// Esprit de la décision 39 (Proprietaire, 06.09) : « le papier dit ce que la paie a fait ». MONDE INVENTÉ.
 import "../../../../__tests__/_ln-abgleich-aus.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { lohnMineureAlleSetzen } from "../../../../lib/lohnMineurs.js";

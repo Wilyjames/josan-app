@@ -7,7 +7,7 @@
 //  que sur « Heute » — et depuis le 03.11 (Inhaber) l'app de la MA s'ouvre sur
 //  « Plan » (MA_START_REITER). À la connexion, la MA ne la voit donc pas ; et
 //  « Später » la taisait 14 jours.
-//  Règle (06.11, Wilfrid) : à la connexion d'une MA sans abonnement, une invite
+//  Règle (06.11, Proprietaire) : à la connexion d'une MA sans abonnement, une invite
 //  claire en allemand, AU PLUS une fois par jour. Donc : montée sur l'écran
 //  d'arrivée (MaPlan), le jour où elle s'est montrée est noté, et « Später »
 //  la tait jusqu'au lendemain (jour de Berlin), pas 14 jours.

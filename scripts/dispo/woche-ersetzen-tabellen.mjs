@@ -1,5 +1,5 @@
 // ============================================================
-//  24.10.2026 · ORDRE DE WILFRID — LA KW 44 DEPUIS LE CLASSEUR DISPO (9),
+//  24.10.2026 · ORDRE DE PROPRIETAIRE — LA KW 44 DEPUIS LE CLASSEUR DISPO (9),
 //  À L'ÈRE DES TABLES, SANS UNE FICHE DE PLUS ET SANS UNE CLOCHE.
 //
 //  « tres urgent... plannen le kw44... fait attention aux fautes
@@ -30,7 +30,7 @@
 //       `anlegen: false`) ; la liste reste ce qu'elle est, l'outil imprime
 //       son compte avant et après (il ne touche jamais app:stammdaten).
 //       Un nom sans fiche reste écrit tel que le classeur le porte, SANS
-//       identifiant, listé pour que Wilfrid tranche.
+//       identifiant, listé pour que Proprietaire tranche.
 //    ② LE MATÉRIEL est rattaché à l'article du Lager par l'autorité de la
 //       clause 555 (`artikelZuName`, modules/material/materialName.js) :
 //       l'identifiant est posé et le nom prend l'orthographe de
@@ -247,7 +247,7 @@ async function main() {
   const sids = sidsUebernehmen(alt, neu);
 
   //  Le matériel, rattaché par l'autorité de la clause 555 — précédée des
-  //  noms que Wilfrid a DÉJÀ tranchés le 16.10 (« Rattache les 7 FA à FA
+  //  noms que Proprietaire a DÉJÀ tranchés le 16.10 (« Rattache les 7 FA à FA
   //  Normal », « Rattache les 2 ATWS à ATWS Zollner »), gardés « pour les
   //  prochains classeurs » dans kw43-material-artikel.mjs. La clause 555
   //  les laisse exprès ambigus ; la décision, elle, est prise.
@@ -282,7 +282,7 @@ async function main() {
   console.log(`  avant    : ${vorher.kaesten} Kästen, ${vorher.schichten} Schichten, ${vorher.personen} affectations, ${vorher.material} matériels`);
   console.log(`  après    : ${nachher.kaesten} Kästen, ${nachher.schichten} Schichten, ${nachher.personen} affectations, ${nachher.material} matériels`);
   console.log(`  Baustellen après : ${nachher.baustellen.join(" · ")}`);
-  console.log(`\n  NOMS TRANCHÉS par Wilfrid (${entschieden.length} cases) :`);
+  console.log(`\n  NOMS TRANCHÉS par Proprietaire (${entschieden.length} cases) :`);
   for (const n of entschieden) console.log(`    · Kasten ${n.bi}, jour ${n.d}, ${n.feld} : « ${n.von} » → « ${n.nach} »`);
   const nachArt = (a) => namen.filter((n) => n.art === a);
   const zaehl = (a) => nachArt(a).length;
@@ -292,13 +292,13 @@ async function main() {
   console.log(`\n  NOMS INCOMPLETS RELIÉS À LEUR SEULE FICHE PROCHE (${aufgeloest.verknuepft.length}) :`);
   for (const v of aufgeloest.verknuepft) console.log(`    · « ${v.roh} » → « ${v.nach} » (${v.maId}) × ${v.zellen}`);
   const offen = [...nachArt("unbekannt"), ...nachArt("mehrdeutig")];
-  console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Wilfrid — AUCUNE fiche créée (${offen.length}) :`);
+  console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Proprietaire — AUCUNE fiche créée (${offen.length}) :`);
   for (const n of offen) console.log(`    ! ${n.art.padEnd(10)} « ${n.roh} » × ${n.zellen}${n.kandidaten.length ? `   fiches proches : ${n.kandidaten.join(" ; ")}` : "   aucune fiche proche"}`);
   console.log(`\n  MATÉRIEL RATTACHÉ AU LAGER (${matZu.length} lignes) :`);
   const matCompte = {};
   for (const u of matZu) { const c = `« ${u.von} » → « ${u.nach} » (${u.artikelId}, ${u.weg})`; matCompte[c] = (matCompte[c] || 0) + 1; }
   for (const [c, n] of Object.entries(matCompte)) console.log(`    · ${n}× ${c}`);
-  console.log(`  MATÉRIEL LAISSÉ TEL QUEL, à trancher par Wilfrid (${matOffen.length} lignes) :`);
+  console.log(`  MATÉRIEL LAISSÉ TEL QUEL, à trancher par Proprietaire (${matOffen.length} lignes) :`);
   const matOffenCompte = {};
   for (const g of matOffen) { const c = `« ${g.name} »${g.kandidaten.length ? ` — candidats : ${g.kandidaten.join(" ; ")}` : " — aucun article proche"}`; matOffenCompte[c] = (matOffenCompte[c] || 0) + 1; }
   for (const [c, n] of Object.entries(matOffenCompte)) console.log(`    ! ${n}× ${c}`);
@@ -316,7 +316,7 @@ async function main() {
   //  ⑥ LA PHOTO dans la base, relue, puis l'écriture.
   const photoKey = `${PHOTO_PREFIX}${ts}`;
   await anlegen(welt, photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG,
-    grund: "Ordre de Wilfrid du 24.10.2026 : la KW 44 remplacée par l'onglet du classeur Dispo (9)", tags: [tag],
+    grund: "Ordre de Proprietaire du 24.10.2026 : la KW 44 remplacée par l'onglet du classeur Dispo (9)", tags: [tag],
     schluessel: { "plan:index": { value: index.value, version: index.version },
       ...(kvWoche ? { [`plan:week:${tag}`]: { value: kvWoche.value, version: kvWoche.version } } : {}) },
     tabellen: { tag, monday: montagIso, woche: amServer ? amServer.woche : null } }));
@@ -347,7 +347,7 @@ async function main() {
     else {
       const eintrag = verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: klassor.split(/[\\/]/).pop() },
         details: `${tag} posée depuis l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; ${matZu.length} matériels rattachés au Lager, ${matOffen.length} laissés ; aucune fiche créée ; photo ${photoKey}`,
-        grund: "Ordre de Wilfrid du 24.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` });
+        grund: "Ordre de Proprietaire du 24.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` });
       const log2 = eventlogAnhaengen(Array.isArray(jsonOderNull(log.value)) ? jsonOderNull(log.value) : [], eintrag).neu;
       await schreiben(welt, EVENTLOG_KEY, JSON.stringify(log2), log.version);
       console.log("  · trace posée au Verlauf");
