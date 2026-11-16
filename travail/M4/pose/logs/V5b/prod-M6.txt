@@ -11,3 +11,4 @@ ARRÊT : erreur
 production 0.04 h : 3 lignes d'erreur (plafond 1000)
    2 | info | Hook ran successfully | api
    1 | warning | request completed | #: Invalid Refresh Token: Refresh Token Not Found | api | #
+REPRISE V5b.4 (arrêt V5b.3 sur avertissement auth Refresh Token Not Found, hors app)
