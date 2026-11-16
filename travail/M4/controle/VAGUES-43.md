@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **08:25Z : M4 c0z9 → `smart.kein_modell`, `lohn:teamleiter_lesen`, `lohn:urlaub_kuerzung_entscheidung`, `kv_spiegel.azkeinstellungen`, `schreib_zeile.azkeinstellungen` HORS → 44. md5 V2/V3/V4 recalculés. Les md5 précédents (65991e90f42e, 6de6807ebf40, aceb76c7b0c2, ca28afa0a918, 0f2fb92dada4) sont FAUX.**
 > **08:20Z : V3/V4 suspendus (liste incomplète). REFAITS depuis ECARTS-PAIE-43 (M5) + code : voir V3/V4 ci-dessous et le tableau md5. Les anciens md5 V3 ca28afa0a918 et V4 0f2fb92dada4 sont FAUX.**
 
 Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DECISIONS 2026-11-16T07:55:38Z). Ordre M4 j06t : le CODE du 43 (gel **4672bbf22b**) en prod d'abord, PUIS V1 → V4, err24 après chaque vague ; une vague rouge = on retire SES clés seulement.
@@ -12,16 +13,16 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 101 = 641).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 98 = 638).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
 | après | clés posées | total | md5 |
 |---|---|---|---|
 | V1 | 23 | 563 | db2b7dcd073d |
-| V2 | 6 | 569 | 65991e90f42e |
-| V3 | 38 | 607 | 6de6807ebf40 |
-| V4 | 34 | 641 | aceb76c7b0c2 |
+| V2 | 5 | 568 | 333deceb9903 |
+| V3 | 37 | 605 | 8c95664de608 |
+| V4 | 33 | 638 | 4b529a3e6357 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -48,7 +49,7 @@ Note P66 : `eigen_zeile` et `eigen_eintrag` sont AUSSI des clés maîtresses (`c
 n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nuit) ; n°55 `chat:teamchat_id_drossel` (client d'abord) ; P17 `zeit:zf_mineurs` (au 44) ; tous les gestes G et abandons X ; SM-07/SM-08 (type G).
 
 ## Les tables
-### V1 — 34 lignes : POSER 23, DÉJÀ 11, HORS 0
+### V1
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
@@ -87,19 +88,19 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 40 | PN-17 | `chantier:spiegel_lesen_wie_kv` | `"an"` | absente | POSER |
 | 7 | A10 | `fuhrpark:fuehrerschein_tl_el` | `"an"` | absente | POSER |
 
-### V2 — 6 lignes : POSER 6, DÉJÀ 0, HORS 0
+### V2
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
 | 32 | SM-05 | `smart.auftragsbuch_server` | `"ein"` | absente | POSER |
 | 33 | SM-06 | `josan.gedaechtnis` | `"ein"` | absente | POSER |
-| 36 | SM-10 | `smart.kein_modell` | `"ein"` | absente | POSER |
+| 36 | SM-10 | `smart.kein_modell` | `"ein"` | absente | HORS-44 (M4 c0z9) |
 | 18 | P109 | `plan.sperre_serveur` | `"ein"` | absente | POSER |
 | 18 | P109 | `plansperre.je_funktion` | `"ein"` | absente | POSER |
 | 18 | P109 | `funktion.code_normalisieren` | `"ein"` | absente | POSER |
 
 
-### V3 — 39 lignes : POSER 38, DÉJÀ 1
+### V3
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
@@ -130,7 +131,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 4 | P65 | `buero:monat_uebernehmen_sammel` | `"an"` | absente | POSER |
 | 4 | P65 | `lohn:buero_satz_ein_ort` | `"an"` | absente | POSER |
 | 4 | P65 | `lohn:segment_merken` | `"an"` | absente | POSER |
-| 4 | P65 | `lohn:urlaub_kuerzung_entscheidung` | `"an"` | absente | POSER |
+| 4 | P65 | `lohn:urlaub_kuerzung_entscheidung` | `"an"` | absente | HORS-44 (M4 c0z9) |
 | 4 | P65 | `lohn:urlaub_kuerzung_ausblenden` | `"an"` | absente | POSER |
 | 4 | P65 | `urlaub:jahreswechsel_18h` | `"an"` | absente | POSER |
 | 4 | P65 | `urlaub:kontojahr_anzeige` | `"an"` | absente | POSER |
@@ -143,7 +144,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 5 | P66 | `eigen_zeile` | `"ein"` | absente | POSER |
 | 5 | P66 | `eigen_eintrag` | `"ein"` | absente | POSER |
 
-### V4 — 34 lignes : POSER 34, DÉJÀ 0
+### V4
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
@@ -180,7 +181,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 3 | P64 D14 | `lohn:entscheide_1111_werkstudent_okt` | `"an"` | absente | POSER |
 | 3 | P64 D14 | `lohn:entscheide_1111_lohngruppe_vertrag` | `"an"` | absente | POSER |
 | 3 | P64 D14 | `lohn:entscheide_1111_beginn_ende` | `"an"` | absente | POSER |
-| 54 | P47/A11 | `lohn:teamleiter_lesen` | `"an"` | absente | POSER |
+| 54 | P47/A11 | `lohn:teamleiter_lesen` | `"an"` | absente | HORS-44 (M4 c0z9) |
 
 ### HORS V3/V4
 
