@@ -3,6 +3,7 @@
 //  (lfSignalisierung.js et lfAusPlan.js). Une phrase par code, en allemand, sans valeur variable.
 // ============================================================
 
+const km = (x) => (typeof x === "number" && Number.isFinite(x) ? x.toFixed(3).replace(".", ",") : "—");
 export const LF_TEXT = Object.freeze({
   lf_geschwindigkeit_fehlt: "Die Geschwindigkeit der Langsamfahrstelle fehlt.",
   lf_geschwindigkeit_kein_zehner: "Für diese Geschwindigkeit gibt es keine Kennziffer, zulässig sind 5 km/h und Vielfache von 10 km/h.",
@@ -31,6 +32,14 @@ export const LF_TEXT = Object.freeze({
   lf_aus_plan_richtung_pruefen: "Die Vorbelegung aus dem Sicherungsplan gilt für beide Fahrtrichtungen, der Plan nennt die Fahrtrichtung nicht in Kilometern, bitte Fahrtrichtung und gewöhnliche Fahrtrichtung je Gleis prüfen.",
   lf_aus_plan_ohne_geschwindigkeit: "Der Sicherungsplan nennt keine herabgesetzte Geschwindigkeit, die Geschwindigkeit der Langsamfahrstelle steht in der Betra oder in der La und wird eingegeben.",
   lf_aus_plan_keine_gleise: "Der Sicherungsplan nennt kein befahrenes Gleis, die Langsamfahrstelle wird von Hand eingegeben.",
+  lf_aus_betra_pruefen: "Die Vorbelegung stammt aus den Langsamfahrstellen der Betra, bitte Kilometer, Geschwindigkeit und Fahrtrichtung je Zeile mit der Betra vergleichen.",
+  lf_aus_betra_richtung_offen: "Die Fahrtrichtung einer Langsamfahrstelle ließ sich aus den Signalstandorten der Betra nicht ableiten, die Zeile gilt für beide Fahrtrichtungen, bitte prüfen.",
+  lf_aus_betra_gleis_offen: "Die Betra nennt das Gleis der Langsamfahrstelle nicht, bitte das Gleis je Zeile eintragen.",
+  lf_aus_betra_keine_la: "Die erfasste Betra enthält keine vollständige Langsamfahrstelle (Kilometer von, bis und Geschwindigkeit).",
+  lf_betra_ohne_signalisierung: (h) => `Die Betra nennt eine Langsamfahrstelle von km ${km(h.kmVon)} bis km ${km(h.kmBis)}${h.vKmh ? ` mit ${h.vKmh} km/h` : ""}, im Dossier ist dazu keine Lf-Signalisierung berechnet.`,
+  lf_betra_signal_weicht_ab: (h) => `Die Betra stellt das Signal ${h.signal || "—"} bei km ${km(h.km)} auf, berechnet ist km ${km(h.berechnetKm)} (Unterschied ${h.differenzM ?? "—"} m).`,
+  lf_betra_signal_fehlt: (h) => `Die Betra stellt das Signal ${h.signal || "—"} bei km ${km(h.km)} auf, die Berechnung enthält dieses Signal nicht.`,
+  lf_betra_kennziffer_weicht_ab: (h) => `Die Betra nennt für das Signal ${h.signal || "—"} bei km ${km(h.km)} die Kennziffer ${h.kennziffer ?? "—"}, berechnet ist die Kennziffer ${h.berechnet ?? "—"}.`,
   lf_plan_ohne_signalisierung: "Der Sicherungsplan setzt die Geschwindigkeit an der Arbeitsstelle herab, im Dossier ist dazu keine Lf-Signalisierung angelegt.",
   lf_signale_links_gegenrichtung: "Entgegen der gewöhnlichen Fahrtrichtung stehen die Signale auf der freien Strecke links vom Gleis.",
   lf3_entfaellt_anschluss: "Die Endscheibe Lf 3 entfällt, weil eine zweite Langsamfahrstelle unmittelbar anschließt.",

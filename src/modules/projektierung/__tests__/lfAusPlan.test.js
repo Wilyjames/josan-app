@@ -106,7 +106,8 @@ describe("② le calcul du dossier et le matériel", () => {
 
   it("chaque alerte neuve a son poids et sa phrase", () => {
     for (const code of [...Object.keys(LF_AUS_PLAN_ART), "lf_strecke_nicht_schneller"]) {
-      expect(LF_TEXT[code], code).toMatch(/\.$/);
+      // Une phrase chiffrée (comparaison avec la Betra) est une fonction : elle se lit avec ses valeurs.
+      expect(typeof LF_TEXT[code] === "function" ? LF_TEXT[code]({}) : LF_TEXT[code], code).toMatch(/\.$/);
       expect(HINWEIS_TEXT[code], code).toBe(LF_TEXT[code]);
       expect(["zu_quittieren", "info"]).toContain(lfGewicht(code));
     }

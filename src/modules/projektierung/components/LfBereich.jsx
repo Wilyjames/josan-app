@@ -229,7 +229,7 @@ export function LfFormular({ wert, onWert, nurLesen, anker = "projektierung-lf",
         <div className="sec-b">
           {hinweise.map((h, i) => { const art = lfGewicht(h.code); return (
             <div key={`${h.code}-${i}`} className="hint" data-anker={`${anker}-hinweis-${h.code}`}>
-              <span className={art === "sperrend" ? "kf-chip orange" : "kf-chip grau"}>{wort(ART_WORT, buchstaben(art))}</span>{" "}{tt(hinweisText(h.code))}
+              <span className={art === "sperrend" ? "kf-chip orange" : "kf-chip grau"}>{wort(ART_WORT, buchstaben(art))}</span>{" "}{tt(hinweisText(h))}
               {bezugText(h) && <div className="fns">{bezugText(h)}</div>}
               {/* Une alerte sans phrase reste reconnaissable à son code. */}
               {!HINWEIS_TEXT[h.code] && <div className="fns">{h.code}</div>}

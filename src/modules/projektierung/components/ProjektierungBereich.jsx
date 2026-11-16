@@ -149,8 +149,7 @@ import { protokollePdf } from "../protokollePdf.js";
 import { einweisungSeiten } from "../einweisungPdf.js";
 import { einweisungenFuerSchichten } from "../einweisung.js";
 import { lfBerechnen } from "../lfAusPlan.js";
-import { faPlanung } from "../faPlanung.js";
-import { sonderMaterial } from "../sonderfaelle.js";
+import { weitereListenVon } from "../bedarfGesamt.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 const jetzt = () => new Date().toISOString();
 const KEIN_HAUS = Object.freeze({});
@@ -357,12 +356,10 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   }, [vorgaengerId]);
 
   // Les autres listes de matériel du dossier (Lf, Feste Absperrung, Sonderfälle), pour l'étape Material.
-  const lfErgebnis = useMemo(() => (plan && m ? lfBerechnen(m, plan, optionen.lf) : null), [plan, m, optionen.lf]);
+  const lfErgebnis = useMemo(() => (plan && m ? lfBerechnen(m, plan, optionen.lf, optionen.betra) : null), [plan, m, optionen.lf, optionen.betra]);
   const weitereListen = useMemo(() => {
-    if (!plan || !m) return null;
-    const fa = plan.festeAbsperrungen.length ? faPlanung(m, plan, optionen.fa, { haus }).material : [];
-    return { lf: lfErgebnis ? lfErgebnis.material : [], fa, sonder: sonderMaterial(m, plan, optionen.sonder, { haus }) };
-  }, [plan, m, optionen.fa, optionen.sonder, haus, lfErgebnis]);
+    return weitereListenVon(m, plan, optionen, { haus, lfErgebnis });
+  }, [plan, m, optionen, haus, lfErgebnis]);
   const ersteLf = lfErgebnis && lfErgebnis.signalisierungen[0];
   // Le besoin en matériel et en personnel : les mêmes listes pour l'Übersicht, l'étape Material et le PDF.
   const bedarf = useMemo(() => (plan ? {
