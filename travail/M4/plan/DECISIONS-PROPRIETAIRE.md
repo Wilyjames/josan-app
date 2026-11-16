@@ -1142,3 +1142,10 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - V2.a CONFORME (CTRL bh38, rendu au repos ; mae:client n'agit que sur écriture/identité). Recos M6 w5d7 retenues : V2 allumée telle quelle ; fiches GF corrigées ; 3 défauts de mise en page → 44.
 - Chaîne md5 en vigueur (HF2.f, sans mae:client) : V1 posée e3d68702b159 · V2 9765349a5688 · V3 c04a50d27f08 · V4 1c2af1307ccc · V5 2b8e74f7f7bd · V5b.10 8d9eea9ecfb1 · V5b.11=12 a6889cf710dd · V6 8a606c364d59. ETAPES.json à jour ; le contrôleur ne compare plus les étapes FAITES (elles gardent le md5 de leur moment).
 - R9 V2 : étape V2.f2 ajoutée (essai de geste d'écriture Plansperre : banc sur le gel + sonde SQL staging, semaine témoin, aucune prod), par DIAG via M6, avant V2.g.
+
+## 2026-11-16T13:58Z · HF2 cause racine — DÉCIDÉ
+- Cause (DIAG 2trv, banc e62c9597af 3/3) : AUS-06 ferme toute clé sans ligne dans app_state_lese_rest ; state:wa_ohne (432940) n'y a jamais été mise → écriture refusée pour tous les profils qui envoient, dès que mae:client est EIN.
+- Correctif ACCEPTÉ : migration de données 1 ligne (insert app_state_lese_rest 'state:wa_ohne','*', on conflict do nothing). PAS l'alternative lesbar_ohne_else → AUS (rouvrirait 97 clés).
+- Le retour proposé par DIAG est un DELETE : INTERDIT en prod. DIAG propose un retour sans DELETE (ex. update de la permission vers la valeur qui ferme), sinon le retour = re-retirer mae:client (suffisant : sans mae:client, wa_ohne n'est pas écrite).
+- Chemin : HF2.c migration + banc + CONFORME CTRL → HF2.d staging (pose + mae:client + essai Plan senden semaine test) → HF2.e prod (migration, puis mae:client, md5, err24). V2 n'attend pas HF2 (R9).
+- HF2.f FAIT (M6 msd7). V2.c FEU M6 sous 6 conditions (oim4).

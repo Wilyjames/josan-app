@@ -35,11 +35,11 @@
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
 | HF2.a | RETOUR urgent de mae:client (V1) au staging puis en prod : « Versand unvollständig » au clic Plan senden | M4 | journal V1 + relecture carte | FAIT | 2026-11-16T13:45:49Z | travail/M4/controle/journal-allumage/prod-apres-retour-mae.json |
-| HF2.b | Cause racine : pourquoi l'écriture de state:wa_ohne ou state:wa est refusée sous mae:client (droit du profil ? schreibmatrix ? kv_spiegel wa ?) | DIAG (via M6) | CTRL | A_FAIRE |  |  |
-| HF2.c | Réparation (code ou migration) + banc qui reproduit le refus ; CONFORME CTRL | lot hotfix | CTRL | A_FAIRE |  |  |
-| HF2.d | Staging : pose de la réparation + mae:client au staging ; essai Plan senden par l'app (une semaine témoin) | M4 | M6 + CTRL | A_FAIRE |  |  |
+| HF2.b | Cause racine TROUVÉE (DIAG 2trv) : AUS-06 (app_state.lesbar_ohne_else = ein) ferme state:wa_ohne, absente de app_state_lese_rest (oubliée par 432940). Banc PGlite 3/3. Attend la relecture CTRL. | DIAG (via M6) | CTRL | EN_COURS |  | m6/diag-hf2b-1116 @e62c9597af |
+| HF2.c | Migration 1 ligne : insert into app_state_lese_rest ('state:wa_ohne','*',…) on conflict do nothing ; banc e62c9597af ; retour SANS DELETE (règle prod) ; CONFORME CTRL ; branche de hotfix, migration propre | lot hotfix | CTRL | A_FAIRE |  |  |
+| HF2.d | Staging : pose de la migration (poser.sh) + mae:client au staging ; essai « Plan senden » sur une semaine test (banc de geste) ; lecture state:wa_ohne | M4 | M6 + CTRL | A_FAIRE |  |  |
 | HF2.e | Prod : réparation puis ré-allumage de mae:client (md5 avant/après, err24 +2/+15) | M4 | M6 2e méthode | A_FAIRE |  |  |
-| HF2.f | CTRL recalcule la chaîne md5 V2→V6 sans mae:client (prod 565 clés e3d68702b159) AVANT V2.g | CTRL | M6 2e méthode | A_FAIRE |  |  |
+| HF2.f | CTRL recalcule la chaîne md5 V2→V6 sans mae:client (prod 565 clés e3d68702b159) AVANT V2.g | CTRL | M6 msd7 2e méthode CONFORME | FAIT | 2026-11-16T13:58:44Z | travail/M4/controle/VAGUES-43.md |
 
 ## Contrôle des listes
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
@@ -68,7 +68,7 @@
 |---|---|---|---|---|---|---|
 | V2.a | Contrôle visuel NAV37 au staging (profil GF) avec la carte déclarée par son md5 | M6.nav37 | CTRL bh38 CONFORME (au repos) | FAIT | 2026-11-16T13:50:49Z | travail/M6.nav37/t43-v2-gf-visuel/ |
 | V2.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 8 clés | M4 | CTRL verrou d'ensemble (bh38) | FAIT | 2026-11-16T13:51:38Z | travail/M4/controle/journal-allumage/V2.md |
-| V2.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T14:05Z |  |
+| V2.c | FEU écrit de M6 | M6 | M6 script indépendant (oim4), 6 conditions | FAIT | 2026-11-16T13:58:44Z | inbox/M4/20261116T135348Z-M6-M4-oim4.md |
 | V2.d | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:05Z |  |

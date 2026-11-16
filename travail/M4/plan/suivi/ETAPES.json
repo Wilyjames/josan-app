@@ -230,15 +230,15 @@
   {
    "id": "HF2.b",
    "phase": "Hotfix (voie parallèle)",
-   "quoi": "Cause racine : pourquoi l'écriture de state:wa_ohne ou state:wa est refusée sous mae:client (droit du profil ? schreibmatrix ? kv_spiegel wa ?)",
+   "quoi": "Cause racine TROUVÉE (DIAG 2trv) : AUS-06 (app_state.lesbar_ohne_else = ein) ferme state:wa_ohne, absente de app_state_lese_rest (oubliée par 432940). Banc PGlite 3/3. Attend la relecture CTRL.",
    "qui": "DIAG (via M6)",
    "controle": "CTRL",
    "apres": [
     "HF2.a"
    ],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
-   "preuve": "",
+   "preuve": "m6/diag-hf2b-1116 @e62c9597af",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -247,7 +247,7 @@
   {
    "id": "HF2.c",
    "phase": "Hotfix (voie parallèle)",
-   "quoi": "Réparation (code ou migration) + banc qui reproduit le refus ; CONFORME CTRL",
+   "quoi": "Migration 1 ligne : insert into app_state_lese_rest ('state:wa_ohne','*',…) on conflict do nothing ; banc e62c9597af ; retour SANS DELETE (règle prod) ; CONFORME CTRL ; branche de hotfix, migration propre",
    "qui": "lot hotfix",
    "controle": "CTRL",
    "apres": [
@@ -264,7 +264,7 @@
   {
    "id": "HF2.d",
    "phase": "Hotfix (voie parallèle)",
-   "quoi": "Staging : pose de la réparation + mae:client au staging ; essai Plan senden par l'app (une semaine témoin)",
+   "quoi": "Staging : pose de la migration (poser.sh) + mae:client au staging ; essai « Plan senden » sur une semaine test (banc de geste) ; lecture state:wa_ohne",
    "qui": "M4",
    "controle": "M6 + CTRL",
    "apres": [
@@ -300,13 +300,13 @@
    "phase": "Hotfix (voie parallèle)",
    "quoi": "CTRL recalcule la chaîne md5 V2→V6 sans mae:client (prod 565 clés e3d68702b159) AVANT V2.g",
    "qui": "CTRL",
-   "controle": "M6 2e méthode",
+   "controle": "M6 msd7 2e méthode CONFORME",
    "apres": [
     "HF2.a"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T13:58:44Z",
+   "preuve": "travail/M4/controle/VAGUES-43.md",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -591,13 +591,13 @@
    "phase": "V2",
    "quoi": "FEU écrit de M6",
    "qui": "M6",
-   "controle": "—",
+   "controle": "M6 script indépendant (oim4), 6 conditions",
    "apres": [
     "V2.b"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T13:58:44Z",
+   "preuve": "inbox/M4/20261116T135348Z-M6-M4-oim4.md",
    "prevu": "2026-11-16T14:05Z",
    "attendu": "",
    "type": "etape",
