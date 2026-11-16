@@ -112,3 +112,14 @@ describe("④ le Verlauf", () => {
     }
   });
 });
+
+describe("⑤ la sortie d'usine", () => {
+  it("ne touche pas encore aux dossiers : l'index n'est pas dans la liste des magasins vidés", async () => {
+    // Le garde-fou de la maison exige qu'une clé vidée à la sortie d'usine soit nommée par une
+    // migration ; ce lot n'en livre aucune. Le vidage des dossiers vient donc avec la migration
+    // de droits, et ce banc rougira ce jour-là pour qu'on écrive alors le vrai essai.
+    const { KOMPLETT_LEEREN } = await import("../../demo/global.js");
+    expect(KOMPLETT_LEEREN).not.toContain(PROJEKTIERUNG_INDEX_KEY);
+    expect(KOMPLETT_LEEREN).not.toContain(PROJEKTIERUNG_REGELWERK_KEY);
+  });
+});
