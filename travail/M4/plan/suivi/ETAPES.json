@@ -1050,13 +1050,13 @@
    "phase": "V4",
    "quoi": "err24 staging +2 et +15 = 0",
    "qui": "M6",
-   "controle": "CTRL relit",
+   "controle": "M6 (err24)",
    "apres": [
     "V4.d"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T16:59:49Z",
+   "preuve": "err24 staging +2 = 0 (16:47:20Z) ; +15 = 0 (16:59:40Z, 0.27 h)",
    "prevu": "2026-11-16T17:10Z",
    "attendu": "",
    "type": "etape",
@@ -1083,7 +1083,7 @@
    "apres": [
     "V4.e"
    ],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
    "preuve": "",
    "prevu": "",
