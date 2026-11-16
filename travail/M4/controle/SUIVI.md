@@ -1890,3 +1890,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 15:31Z · CTRL · incident : quota disque atteint pendant un worktree (wt-516f) ; banc B9 d'abord lancé dans le mauvais dossier (sans effet, fichier restauré) ; 5 worktrees anciens retirés ; B9 refait proprement.
 
 - 15:33Z · CTRL · **V3.d CONFORME** (staging 15:32:56Z) : avant c6f937c23963 = après V2.d ; après c974a14f12b0 (617) = carte attendue CTRL, octet pour octet.
+
+- 15:34Z · CTRL · **T44.15 CONFORME** (@a8de1be78c) : 0 trailer, 0 nom, sicherungZiel hors dépôt, qcm-f8 22/22, 2 rouges sans le code.
