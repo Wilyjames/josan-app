@@ -26,7 +26,7 @@
 //  après la vérification d'un humain, parle aux hommes.
 // ============================================================
 import { frage } from "../../lib/frage.js"; import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { schalterAn as karteSchalterAn } from "../../lib/schalterKarte.js"; export const NICHT_GESENDET_PLAN_AM = "plan:nicht_gesendet_plan_am"; const planAmAn = () => { try { return karteSchalterAn(NICHT_GESENDET_PLAN_AM) === true; } catch { return false; } };   // HF5 (16.11) : AUS = la marque d'hier
 import { uid, namensSchluessel, gleicherName } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
@@ -424,8 +424,8 @@ export function nichtGesendeteSchichten({ week, waState, stammdaten, ausser = nu
     const gesendet = waZelleGesendet(ws, week, kanon[i], stammdaten, kanon);   //  Tour 8 (m1)
     const b = (week.blocks || [])[e.block];
     const D = b && Array.isArray(b.days) ? b.days[e.tag] : null;
-    const am = D && D.stand && D.stand.am;
-    const grund = !gesendet ? "neu" : (am && am > gesendet) ? "geaendert" : null;
+    const neuRegel = planAmAn(); const am = neuRegel ? (D ? planAm(D.stand) : null) : D && D.stand && D.stand.am;   // HF5 : sous plan:nicht_gesendet_plan_am, le tampon d'un MA ne compte pas (planAm, comme la Lage)
+    const grund = !gesendet ? "neu" : (am && (neuRegel ? amVergleich(am, gesendet) > 0 : am > gesendet)) ? "geaendert" : null;
     if (grund) out.set(`${week.tag}_${e.block}_${e.tag}_${e.pi}`, grund);
   });
   return out;
