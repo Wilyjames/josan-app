@@ -1,6 +1,6 @@
 # CLASSEMENT des 53 chaînes NON-CLASSEES-8b2c (CTRL, 2026-11-16T09:38:08Z, ordre M4 jcvr)
 
-Code : 8b2c35a640. Total : **12 POSER · 16 HORS · 25 PAS UNE CLÉ = 53** (09:41Z : verlauf_nutzung passe de PAS UNE CLÉ à HORS, après la 3e passe M6 yddn et M4 2bi8). Résultat : 0 chaîne non classée.
+Code : 8b2c35a640. Total : **12 POSER · 16 HORS · 25 PAS UNE CLÉ = 53** (09:38Z, heure du commit : verlauf_nutzung passe de PAS UNE CLÉ à HORS, après la 3e passe M6 yddn et M4 2bi8). Résultat : 0 chaîne non classée.
 
 ## POSER (12) — toutes absentes de la carte prod 07:20Z, aucune déjà dans VAGUES-43
 | chaîne | valeur | preuve (lecteur exécuté) | vague |

@@ -603,3 +603,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 09:19Z — écart CTRL : scanner d'inventaire v1 troué (31 clés lues manquées)
 - v1 ne reconnaissait ni `(karte || readFromKarte())[X]` ni `k["clé"] === "ein"` sur un objet au nom quelconque. Trouvé en croisant la contre-liste M6 (5 clés kraftstoff/planung manquantes). v2 corrigé : +31 clés ; 231 au lieu de 218 à trancher. Limite restante déclarée : clé construite par concaténation, lecteur au nom inédit sans comparaison littérale.
+
+- 09:40Z · CTRL · heure écrite sans `date -u` : CLASSEMENT-53 « 09:41Z » (vrai : 09:38Z, commit) et notes d'ack « lu CTRL 09:42Z » (vrai : ~09:39Z). Corrigé dans le fichier ; acks laissés tels quels (bus).
