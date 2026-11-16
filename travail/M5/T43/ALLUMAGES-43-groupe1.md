@@ -55,3 +55,18 @@ la surface est A ∪ B. Les importeurs indirects ne sont PAS comptés : l'écran
 - G et X : voir LISTE-G-X.md et LISTE-G-app37.md (M3). Le n°30 P121 ArbZG RESTE AUS (ordre du propriétaire).
 
 PROCHAINE ÉTAPE : CTRL relit ce registre ; nav37 fait les captures du n°47 ; M4 joue le n°47 au staging dès le verrou CTRL.
+
+## Preuve d'atteignabilité (règle M4 jfhz) — M5, 06:37Z, sur la prod 852d1a0f0e, git seul
+n°48 `kraftstoff:wochen_archiv` : ATTEIGNABLE. Trois chemins mènent à l'écran :
+1. src/legacy/App.jsx → KraftstoffLeitstand.jsx (l.35 importe KraftstoffDossier) → segment « verbrauch » (l.172) → KraftstoffDossier, qui lit `an = wochenArchivAn(readFromKarte())` à la l.108 ;
+2. App.jsx → KraftstoffBereich.jsx → VerbrauchMeineWoche.jsx l.111 → MeineKraftstoffWochen (KraftstoffDossier.jsx l.190, même lecture) ;
+3. App.jsx → maB3/KraftstoffEinstieg.jsx → maB3/TankMa.jsx l.203 (carte), puis l.339 et l.347 → MeineKraftstoffWochen.
+Condition de données : avant EIN, l'archive est vide (sonde du dossier : 0/0). Sous EIN, une semaine PASSÉE doit exister dans le jeu local (zuArchivieren, wochenArchiv.js l.126), sinon l'écran reste vide. Dans ce cas, NAV37 écrit « vide, cause : aucune semaine passée », jamais « 0 défaut ».
+n°39 `projekte:nachtrag_tracker` : ATTEIGNABLE. Les chemins :
+1. App.jsx → ProjekteBereich.jsx :
+   · TrackerRegister, TrackerMengeGenehmigt et TrackerLosWahl (l.36 ; l.1041 sous schalterAn(NACHTRAG_TRACKER_SCHALTER)) ;
+   · mengenGenehmigt au moment de la décision (l.360) ;
+   · LvLosePanel.jsx → TrackerCockpit et TrackerAntrag.
+2. App.jsx → ProjektFacette.jsx et EinsatzProjektChip.jsx (constante B).
+Logique sans écran propre : alarmZentrale.js, export.js, ntAntrag.js, trackerEinstellungen.js et trackerStatus.js. On les observe à travers les écrans ci-dessus (alarmes, export, demande).
+Condition de données : un projet AVEC des Lose (LV) et au moins un Nachtrag. Sans Lose, le cockpit et le choix du Los restent vides. Dans ce cas, NAV37 écrit « non observable, cause : aucun Los », jamais « 0 défaut ».
