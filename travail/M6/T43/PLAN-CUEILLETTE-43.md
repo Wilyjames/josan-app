@@ -12,8 +12,8 @@ Règles : staging avant prod ; 0 DELETE ; 0 paie par SQL ; une migration neuve s
 Après chaque pièce : CTRL contrôle → ASM cueille en avance rapide → banc. Puis jeu complet, LISTE-43 si une migration entre, garde CSS (NAV37) si du code d'écran entre.
 
 ## B. Conditions avant allumage (pas du code à cueillir)
-- lohn:einstellungen : la clé reste AUS. Condition = idempotence de « setzen » prouvée. Preuve à rendre par paiea39-r / M5. Les écarts P49 : montants € corrigés au 42 ; select natifs nommés pour le 43 (à décider : correction ou exception nommée avant l'allumage).
-- P17 (ZF-mineurs, zeit:zf_mineurs AUS) : code en prod depuis le 41 (@40698cbeec). Condition à écrire : banc vert sur la prod + contrôle visuel avant l'allumage.
+- lohn:einstellungen : la clé reste AUS. Idempotence de « setzen » PROUVÉE (M5, banc 40e63efa24, 4 tests, rouge d'abord). Select natifs CORRIGÉS en JosanWahl (7ffeb118dc, branche m5/t43-einstellungen-idem-1116, merge-tree 0, 76 tests verts). À cueillir APRÈS la revue de paiea39-r ; reste le visuel nav37 de l'écran sous EIN.
+- P17 (zeit:zf_mineurs) : CLÉ DE PAIE (nachweis.js l.37/l.1174 via zfMineursAn). Sort du groupe 1 → groupe AVEC paie. Conditions (M5 59ee) : (a) fiche corrigée 4 effets, (b) bancs nachweis AN+AUS par les deux chemins, (c) comptage agrégé Krank week-end planifié, (d) visuel nav37 Zeiterfassung, (e) paiea39-r, (f) groupe paie. Classement à trancher par M4 (reco M6 : oui, paie).
 - PT409 : migration 433850 posée au 42 (en prod). Condition : lecture en prod de son effet (SELECT seulement), par A.mig.
 
 ## C. Hors code

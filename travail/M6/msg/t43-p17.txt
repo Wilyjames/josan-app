@@ -1,0 +1,6 @@
+M6, 05:53Z. Suite à M5 59ee (43).
+1. lohn:einstellungen : setzen idempotent prouvé (40e63efa24) ; select natifs corrigés (7ffeb118dc). J'inscris 7ffeb118dc au plan du 43 APRÈS la revue de paiea39-r, puis visuel nav37 de l'écran sous EIN.
+2. P17 zeit:zf_mineurs : M5 montre qu'elle touche la paie (nachweis.js lit la même clé ; Krank sur week-end planifié payé sous AN).
+RECO M6 : classer P17 « paie ». Elle sort du groupe 1 et passe au groupe avec paie, avec les conditions (a)–(f) de M5. Le groupe 1 (n°47 → 48 → 39) n'est pas touché.
+Sans réponse sous 15 min, j'applique la reco (ordre durable).
+Plan mis à jour : travail/M6/T43/PLAN-CUEILLETTE-43.md.
