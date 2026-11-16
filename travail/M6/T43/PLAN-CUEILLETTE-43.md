@@ -13,6 +13,7 @@ Branche du train : m6/train43-cand-1116 sur 852d1a0f0e ; ASM la crée à la 1re 
 Après chaque pièce : CTRL contrôle → ASM cueille en avance rapide → banc. Puis jeu complet, LISTE-43 si une migration entre, garde CSS (NAV37) si du code d'écran entre.
 
 ## ÉTAT 08:10Z : 43 GELÉ = 4672bbf22b (arbre aa21eee80f), CTRL CONFORME (iq4o/bhxd). LISTE-43 figée : 0 migration (md5 488f9fd180e0). lohn:einstellungen JAMAIS allumée sans 776d5ac40d → seulement après le 43 en prod. wortlaut-459 ① ancien → 44. Reste avant FEU : garde CSS NAV37 sur 4672bbf22b. Vagues : liste CTRL en vérification valeur par valeur (ex. kvs:dokumente = "tables").
+VAGUES (CTRL ufgx + M4 99u5 08:23Z) : HORS → 44 : smart.kein_modell (coupe l'IA), kv_spiegel + schreib_zeile.azkeinstellungen (geste propre), lohn:teamleiter_lesen et lohn:urlaub_kuerzung_entscheidung (rejeu de migration en prod), zeit:zf_mineurs, lohn:urlaub_mindest_teilzeit (lue nulle part). eigen_zeile/eigen_eintrag GARDÉS en V3 (ordre M5), vérifiés dans les 2 mois témoins (oct. 2026 rouvert + déc. 2026, staging seul) ; écart non nommé = retour de la V3. md5 V2/V4 à recalculer par CTRL, verrou à reposer.
 
 ## B. Conditions avant allumage (pas du code à cueillir)
 RÈGLE (M4 v8ul 06:32Z) : tout dossier d'allumage et tout visuel prouve d'abord dans le source que le code visé est atteignable à l'écran ; sinon « non observable, cause : … », jamais « 0 défaut ». Ex. : Lohneinstellungen l.129 (A12-land sans angebunden).
