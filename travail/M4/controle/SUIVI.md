@@ -1985,3 +1985,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 22:12Z · CTRL · C8 8dad3c6e64 CONFORME ; P39 9c6b8ad3af CONFORME (carte au train) ; P47 337865a5c1 NON CONFORME (roles.js : allow fixe au lieu du menu vivant, faille sous AN). Liste unique des rouges hérités publiée.
 
 - 22:18Z · CTRL · HF9 876b3e093d CONFORME (0 effet sous AUS ; CSS 54/54 [data-lnp] ; 2 écrans LN ; capture propriétaire) — réserve : hotfix-1113 rejoué seul en cours.
+
+- 22:39Z · CTRL · SM-04 95b32bfbcb CONFORME (App.jsx 0 neuf).
