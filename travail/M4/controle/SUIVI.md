@@ -1719,3 +1719,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 01:53Z — recalage E1 2bf478b80d (ASM, banc seul) : CONFORME. Ancre sur la signature ; expect +1 garde, 0 retiré ; gel 12/13 → 13/13 ; mutant → rouge.
 
 ## 02:06Z — jeu complet 109/171 : NEUFS n91 ① et wortlaut-459 ① (écran P49 Lohneinstellungen, c7613a4175 : 5 € à la main, 2 <select> natifs). ANCIENS : pr-tl-c-01, pr-tl-c-02-03, n124 ①, wortlaut-459 ②. → M4.
+
+## 02:17Z — n91 P49 4ef273fec5 (ASM, katalog.js seul) : CONFORME. 5 remplacements → euro(…) + 1 import ; IIFE compris 46/46 (407) ; build ; ESLint ; echtzeit. select natifs : nommés pour le 43 (M4 f1av).
