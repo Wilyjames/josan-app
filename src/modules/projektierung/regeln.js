@@ -128,6 +128,21 @@ export function spalte31(gleis, optionen = {}) {
   };
 }
 
+/**
+ * Nombre de Warngeber pour une longueur à avertir : un tous les `abstandM`
+ * mètres (30 m, ou 27 m sur une machine), sans dépasser la longueur, et
+ * jamais moins d'un par direction. Règle donnée par le propriétaire le
+ * 16.11.2026 ; elle redonne les feuilles signées (60 m à 30 m → 1 + 1 ;
+ * 400 m à 27 m → 7 + 7).
+ */
+export function warngeberAnzahl(laengeM, abstandM = STANDARD.abstandWarngeberM) {
+  if (typeof abstandM !== "number" || !(abstandM > 0)) return { fehler: "abstand_fehlt" };
+  if (typeof laengeM !== "number" || !Number.isFinite(laengeM) || laengeM < 0) return { fehler: "laenge_fehlt" };
+  const gesamt = Math.max(2, Math.floor(laengeM / abstandM + 1e-9));
+  const jeRichtung = Math.ceil(gesamt / 2);
+  return { gesamt: jeRichtung * 2, jeRichtung, abstandM, abdeckungM: jeRichtung * 2 * abstandM };
+}
+
 /** von/bis du SiPla (parfois dans le sens décroissant) → [klein, gross]. */
 function bereich(gleis) {
   const a = kmZahl(gleis.kmVon);
