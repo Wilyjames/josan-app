@@ -31575,7 +31575,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung",
-    "quelle": "src/modules/zeitbefund/repository.js:1355"
+    "quelle": "src/modules/zeitbefund/repository.js:1391"
    },
    "lesen": [
     {
@@ -31597,7 +31597,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung",
-     "quelle": "src/modules/zeitbefund/repository.js:1355"
+     "quelle": "src/modules/zeitbefund/repository.js:1391"
     }
    ],
    "deckt": [
@@ -31645,7 +31645,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ok: false",
-    "quelle": "src/modules/abwesenheit/repository.js:399"
+    "quelle": "src/modules/abwesenheit/repository.js:415"
    },
    "lesen": [
     {
@@ -31667,7 +31667,7 @@
      "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
      "ergebnis": "refus",
      "motif": "ok: false",
-     "quelle": "src/modules/abwesenheit/repository.js:399",
+     "quelle": "src/modules/abwesenheit/repository.js:415",
      "erwartung": "M2 : la porte ne lit pas le verrou du mois ; elle rejuge les jours passés à l'accord (repository.js:413, aenderung.js:51 et :62). Essai le 04.12 : accord tenté sur la demande de M15 déjà tranchée le 30.11 : la porte rend { ok: false, keine: true } (l.404), le refus vient de l'absence de demande ouverte, pas du mois. Une demande encore offen sur ce congé serait, elle, refusée à l'accord par la règle des jours passés (l.413, aenderung.js:51)"
     }
    ],
@@ -34522,7 +34522,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
-      "quelle": "src/modules/zeitbefund/repository.js:1351"
+      "quelle": "src/modules/zeitbefund/repository.js:1387"
      },
      "gelesen": "une seule reprise effective : le premier appel marque l'entrée zurueckgenommen ; le second ne retrouve plus de cible non reprise (le filtre exclut !k.zurueckgenommen) et échoue avant toute écriture"
     },
@@ -34721,7 +34721,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
-    "quelle": "src/modules/zeitbefund/repository.js:1351",
+    "quelle": "src/modules/zeitbefund/repository.js:1387",
     "werte": [
      {
       "was": "collision du magasin",
@@ -34761,7 +34761,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
-     "quelle": "src/modules/zeitbefund/repository.js:1351",
+     "quelle": "src/modules/zeitbefund/repository.js:1387",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",

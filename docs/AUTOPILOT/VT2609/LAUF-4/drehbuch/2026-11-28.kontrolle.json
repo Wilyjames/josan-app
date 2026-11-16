@@ -12073,7 +12073,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Tankbeleg nicht prüfbar (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1802"
+      "quelle": "src/modules/kraftstoff/repository.js:1840"
      },
      "gelesen": "une seule Prüfung : une seule bewegung korrektur, une seule ligne tankbeleg_geprueft au Verlauf, une seule Zuordnung proposée ; le second appel lit le statut geprueft"
     },
@@ -12265,7 +12265,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Tankbeleg nicht prüfbar (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1802",
+    "quelle": "src/modules/kraftstoff/repository.js:1840",
     "werte": [
      {
       "was": "collision du magasin",
@@ -12305,7 +12305,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Tankbeleg nicht prüfbar (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1802",
+     "quelle": "src/modules/kraftstoff/repository.js:1840",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -12692,7 +12692,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für den zweiten Beleg fehlt",
-    "quelle": "src/modules/kraftstoff/repository.js:3550"
+    "quelle": "src/modules/kraftstoff/repository.js:3632"
    },
    "lesen": [
     {
@@ -12714,7 +12714,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für den zweiten Beleg fehlt",
-     "quelle": "src/modules/kraftstoff/repository.js:3550"
+     "quelle": "src/modules/kraftstoff/repository.js:3632"
     }
    ],
    "deckt": [
@@ -12820,7 +12820,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3541"
+      "quelle": "src/modules/kraftstoff/repository.js:3623"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule libération, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_freigegeben"
     },
@@ -12985,7 +12985,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3541",
+    "quelle": "src/modules/kraftstoff/repository.js:3623",
     "werte": [
      {
       "was": "collision du magasin",
@@ -13025,7 +13025,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3541",
+     "quelle": "src/modules/kraftstoff/repository.js:3623",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -42668,7 +42668,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2203"
+    "quelle": "src/modules/kraftstoff/repository.js:2285"
    },
    "lesen": [
     {
@@ -42690,7 +42690,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2203"
+     "quelle": "src/modules/kraftstoff/repository.js:2285"
     }
    ],
    "deckt": [
@@ -43093,7 +43093,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für das Verwerfen fehlt",
-    "quelle": "src/modules/kraftstoff/repository.js:3579"
+    "quelle": "src/modules/kraftstoff/repository.js:3661"
    },
    "lesen": [
     {
@@ -43115,7 +43115,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für das Verwerfen fehlt",
-     "quelle": "src/modules/kraftstoff/repository.js:3579"
+     "quelle": "src/modules/kraftstoff/repository.js:3661"
     }
    ],
    "deckt": [
@@ -43222,7 +43222,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3578"
+      "quelle": "src/modules/kraftstoff/repository.js:3660"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_verworfen"
     },
@@ -43413,7 +43413,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3578",
+    "quelle": "src/modules/kraftstoff/repository.js:3660",
     "werte": [
      {
       "was": "collision du magasin",
@@ -43453,7 +43453,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3578",
+     "quelle": "src/modules/kraftstoff/repository.js:3660",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -43807,7 +43807,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le Beleg déjà rouvert, la porte relit l'état et refuse (le statut n'est plus geprueft) : aucune seconde ligne de revisionen, aucun second avis",
-     "quelle": "src/modules/kraftstoff/repository.js:2071"
+     "quelle": "src/modules/kraftstoff/repository.js:2153"
     },
     {
      "porte": "kraftstoffRepository.pruefungWiederOeffnen",

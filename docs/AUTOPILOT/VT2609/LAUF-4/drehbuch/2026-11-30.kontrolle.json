@@ -8462,7 +8462,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Grund der Aufhebung ist Pflicht",
-    "quelle": "src/modules/material/repository.js:2026"
+    "quelle": "src/modules/material/repository.js:2082"
    },
    "lesen": [
     {
@@ -8484,7 +8484,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund der Aufhebung ist Pflicht",
-     "quelle": "src/modules/material/repository.js:2026"
+     "quelle": "src/modules/material/repository.js:2082"
     }
    ],
    "deckt": [
@@ -14369,7 +14369,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Vertrag ist bereits storniert.",
-      "quelle": "src/modules/unterkunft/logic.js:1988"
+      "quelle": "src/modules/unterkunft/logic.js:2096"
      },
      "gelesen": "un seul contrat Storniert et une seule ligne vertrag_storniert : le second clic relit le contrat déjà storniert et vertragStornoFehler le refuse (logic.js) ; avec la même clientRequestId, la porte rend le contrat sans rien écrire (l.1579)"
     },
@@ -14539,7 +14539,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Vertrag ist bereits storniert.",
-    "quelle": "src/modules/unterkunft/logic.js:1988",
+    "quelle": "src/modules/unterkunft/logic.js:2096",
     "werte": [
      {
       "was": "collision du magasin",
@@ -14579,7 +14579,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Vertrag ist bereits storniert.",
-     "quelle": "src/modules/unterkunft/logic.js:1988",
+     "quelle": "src/modules/unterkunft/logic.js:2096",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -17942,7 +17942,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "ok: false",
-      "quelle": "src/modules/abwesenheit/repository.js:399"
+      "quelle": "src/modules/abwesenheit/repository.js:415"
      },
      "gelesen": "une seule décision et une seule ligne urlaub_aenderung_abgelehnt : le second appel, sérialisé, relit l'état frais, ne trouve plus de demande offen et rend { ok: false, keine: true } SANS écrire (repository.js:404, forme du refus l.399) ; le banc lit ce retour comme « ok: false » (scripts/v10/lauf4/banc/ergebnis.mjs:104). À l'écran les deux boutons sont morts pendant l'envoi (laeuft, UrlaubAenderungen.jsx:33 et :62-63) et le second clic dirait « Keine offene Änderung mehr » (l.45)"
     },
@@ -18114,7 +18114,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ok: false",
-    "quelle": "src/modules/abwesenheit/repository.js:399",
+    "quelle": "src/modules/abwesenheit/repository.js:415",
     "werte": [
      {
       "was": "collision du magasin",
@@ -18154,7 +18154,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "ok: false",
-     "quelle": "src/modules/abwesenheit/repository.js:399",
+     "quelle": "src/modules/abwesenheit/repository.js:415",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -34992,7 +34992,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2071"
+    "quelle": "src/modules/kraftstoff/repository.js:2153"
    },
    "lesen": [
     {
@@ -35014,7 +35014,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2071"
+     "quelle": "src/modules/kraftstoff/repository.js:2153"
     }
    ],
    "deckt": [
@@ -35256,7 +35256,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:931"
+    "quelle": "src/modules/kraftstoff/repository.js:956"
    },
    "lesen": [
     {
@@ -35278,7 +35278,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:931"
+     "quelle": "src/modules/kraftstoff/repository.js:956"
     }
    ],
    "deckt": [
@@ -36709,7 +36709,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht",
-    "quelle": "src/modules/material/repository.js:874"
+    "quelle": "src/modules/material/repository.js:882"
    },
    "lesen": [
     {
@@ -36731,7 +36731,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht",
-     "quelle": "src/modules/material/repository.js:874"
+     "quelle": "src/modules/material/repository.js:882"
     }
    ],
    "deckt": [
@@ -45284,7 +45284,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ok: false",
-    "quelle": "src/modules/abwesenheit/repository.js:399"
+    "quelle": "src/modules/abwesenheit/repository.js:415"
    },
    "lesen": [
     {
@@ -45306,7 +45306,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "ok: false",
-     "quelle": "src/modules/abwesenheit/repository.js:399",
+     "quelle": "src/modules/abwesenheit/repository.js:415",
      "erwartung": "R2 contredit la source : une décision ne se reprend pas par la même porte. Rejouée avec l'autre valeur (annehmen après ablehnen), la porte ne trouve plus de demande offen et rend { ok: false, keine: true } (repository.js:404). Aucune porte ne défait une décision d'Änderung ; le Mitarbeiter peut seulement redemander (beantragen ne lit pas l'ancienne demande, aenderung.js:44-65)"
     }
    ],

@@ -9448,7 +9448,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Lohnabzug bereits bearbeitet",
-      "quelle": "src/modules/kraftstoff/repository.js:1924"
+      "quelle": "src/modules/kraftstoff/repository.js:2006"
      },
      "gelesen": "une seule confirmation : une seule bewegung lohnabzug au konto, une seule paire de cloches, une seule ligne lohnabzug_bestaetigt ; le second appel lit le statut bestaetigt"
     },
@@ -9629,7 +9629,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Lohnabzug bereits bearbeitet",
-    "quelle": "src/modules/kraftstoff/repository.js:1924",
+    "quelle": "src/modules/kraftstoff/repository.js:2006",
     "werte": [
      {
       "was": "collision du magasin",
@@ -9669,7 +9669,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Lohnabzug bereits bearbeitet",
-     "quelle": "src/modules/kraftstoff/repository.js:1924",
+     "quelle": "src/modules/kraftstoff/repository.js:2006",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",

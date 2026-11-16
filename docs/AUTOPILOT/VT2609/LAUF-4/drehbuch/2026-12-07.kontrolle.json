@@ -8249,7 +8249,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/unterkunft/repository.js:70"
+    "quelle": "src/modules/unterkunft/repository.js:92"
    },
    "lesen": [
     {
@@ -8271,7 +8271,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/unterkunft/repository.js:70"
+     "quelle": "src/modules/unterkunft/repository.js:92"
     }
    ],
    "deckt": [
