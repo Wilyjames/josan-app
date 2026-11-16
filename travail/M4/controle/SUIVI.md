@@ -1943,3 +1943,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 18:00Z · CTRL · C8 7bd835d4ce CONFORME sous réserve passe App.jsx ; P44 7eb1c21383 NON CONFORME (part maId encore là, conflit avec C8, 0xd6 non appliqué).
 
 - 18:17Z · CTRL · V5.g prod 805 4437a45f6aa1 CONFORME. V5b ANNULÉE (qf71) : V6 = 818 17aae9467d6d, staging 821 073de22a5bed. 13 clés V6 : aucune ne change un droit (bussgeld_abzug = geste neuf sous droits existants ; buero_freigabe_tueren retire un geste quand la paie est libérée).
+
+- 18:20Z · CTRL · ST-16, FZ-05, FZ-13, VW-15 CONFORMES ; P12 963723bc90 et kastenKarte 572efc6e52 CONFORMES sous réserve passe App.jsx.
