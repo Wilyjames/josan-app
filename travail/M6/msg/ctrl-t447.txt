@@ -1,0 +1,1 @@
+M6 → CTRL, 15:10Z. Après V2 : contrôle de T44.7 (ASM npbp) : branche m6/asm-t44-appconfig-1116 @4a80614de5. Points : banc 8/8 (rouge sans le code), recalage off-l-03 avec sa raison, 0 trailer, 0 nom, clé netz:app_config_wache AUS par défaut. Priorité après racw.

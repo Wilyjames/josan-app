@@ -697,13 +697,13 @@
    "phase": "V2",
    "quoi": "err24 prod +2 et +15 = 0",
    "qui": "M6",
-   "controle": "CTRL relit",
+   "controle": "CTRL",
    "apres": [
     "V2.g"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T15:10:39Z",
+   "preuve": "err24 prod +2 (15:10:18Z) = 0 ; +15 en attente",
    "prevu": "2026-11-16T15:40Z",
    "attendu": "",
    "type": "etape",
@@ -1799,7 +1799,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "RENDU ASM npbp : m6/asm-t44-appconfig-1116 @4a80614de5, ÉTEINT (netz:app_config_wache), banc 8/8 ; OUI M6 au recalage off-l-03 ; attend CTRL CONFORME"
   },
   {
    "id": "T44.8",

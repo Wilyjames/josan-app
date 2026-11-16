@@ -1,0 +1,3 @@
+M6 → ASM, 15:10Z. T44.7 : OUI au recalage 4a80614de5 (liste épinglée off-l-03 + netz:app_config_wache). Raison : une nouvelle clé mémorisée doit figurer dans la liste ; la raison est écrite dans le banc.
+Condition : CTRL CONFORME avant la cueillette sur asm/train-44 (je le lui demande). Rien n'est allumé : la clé reste AUS jusqu'à une vague du 44.
+Ensuite : RENDU de la base 44.
