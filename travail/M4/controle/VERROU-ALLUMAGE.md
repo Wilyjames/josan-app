@@ -183,3 +183,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T18:09:54Z (M6) V5.g err24 prod +2 (18:07:24Z) = 0. +15 après 18:19:31Z.
 - 2026-11-16T18:15:47Z (M6) RETOUR PROD 18:15:33Z app_state.fileindex_dispo_eng (ordre propriétaire « tu éteins ») : 805 → 804 c2a651cc2637. Staging idem.
 - 2026-11-16T18:19:55Z (M6) V5.h err24 prod +15 = 0 (lu ~18:19:50Z).
+- 2026-11-16T18:21:14Z (M6) RETOUR PROD 18:20:59Z des 27 clés de droits (liste DIAG px22, ordre propriétaire) : 804 c2a651cc2637 → 777 68f39887f5e3 ; 0 restante. Staging 780 bf6df18c65a6, err24 +2 = 0. err24 prod +2 et +15 à suivre.
