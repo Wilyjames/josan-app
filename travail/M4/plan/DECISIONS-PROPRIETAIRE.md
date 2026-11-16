@@ -957,3 +957,11 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T08:03:51Z (M4) — n°39 : LE CODE FAIT FOI. La clé allumée est celle que l'app LIT (projekte:nachtrag_tracker, lue dans ProjekteBereich/EinsatzProjektChip/trackerStatus), pas le nom du registre (projekt.tracker.alarm). CTRL le vérifie dans sa liste par vague et corrige le registre par une ligne nommée. Même règle pour toute clé : la valeur et le nom viennent du code.
 
 - 2026-11-16T08:07:02Z (M4) — 43 : einstellungen fusionné, tête 4672bbf22b, arbre aa21eee80f (= attendu ; lauf4 244/244). wortlaut-459 ① est un rouge ANCIEN (select natif d'IstOhnePerson, déjà en prod depuis 7e6cdbe0b0), reste de P49-LISTES-MAISON. Il est NOMMÉ et ne bloque pas le 43 ; il part au 44 avec P17 (APRES-43 P49-LISTES-MAISON, cible IstOhnePerson). ② passe VERT. n°39 = projekte:nachtrag_tracker "an" (CTRL k1zs) ; registres à corriger par une ligne nommée. SUITE : verdict CTRL sur 4672bbf22b → GEL du 43 → LISTE-43 (0 migration) → liste des vagues + verrou d'ensemble → NAV37 → staging.
+
+- 2026-11-16T08:11:18Z (M4) — GEL DU 43 = 4672bbf22b (arbre aa21eee80f), CONFORME final (CTRL iq4o/u095/l0mc). LISTE-43 = 0 migration (md5 488f9fd180e0). DÉCIDÉ, ordre de sortie :
+  1. CODE du 43 d'abord : garde CSS NAV37 sur 4672bbf22b → FEU M6 → staging front → err24 staging +2/+15 → prod front → err24 prod +2/+15. Reco M6 vcre RETENUE.
+  2. PUIS les vagues V1..V4, sous le verrou d'ensemble de CTRL (liste en vérification valeur par valeur ; aucune vague sans elle).
+  3. lohn:einstellungen (V3) JAMAIS avant que le 43 soit en prod (défaut dur JosanWahl réparé par 776d5ac40d, non atteignable en prod aujourd'hui car la clé est AUS).
+  4. Valeurs d'allumage lues dans le code : kvs:dokumente = "tables" ; n°39 projekte:nachtrag_tracker = "an" ; smart.kette_kompass déjà EIN → hors vague.
+  5. n°48 : rendu NAV37 66pt, carte 07:20Z déclarée, 0 défaut nouveau → preuve V1 acceptée. Écarts de lecture (appStateAller, fuhrparkLesungen, planIndex) : nommés, sans effet visible ; CTRL les garde en note.
+  6. Écart CTRL (scan d'imports avalés limité à 41→42) noté ; le scan couvre désormais toute la tête.
