@@ -68409,18 +68409,10 @@
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
    "torOrt": "src/modules/antraege/repository.js:1765",
    "eingabe": {
-    "id": "<id du Vorschuss de 300 € de M01, rendu par 2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.antragStellen#kontrolle>",
-    "status": "genehmigt",
-    "notiz": "LAUF 4, essai : 300 € accordés, coupe au salaire du 15.12.",
-    "bearbeitetVon": "chefin",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:sonstige_antraege"
-     }
-    }
+    "id": "vt2609-av-m03-vorschuss-papierkorb",
+    "status": "abgelehnt",
+    "notiz": "LAUF 4, essai R2 : refus avec motif, le Vorschuss de M03 n'est pas accordé",
+    "bearbeitetVon": "chefin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -68444,7 +68436,7 @@
      "grund": "R2",
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "erwartung": "R2 : refuser un Vorschuss (abgelehnt, avec motif), puis reposer l'état précédent par la même porte avec status pruefung (abgelehnt vers pruefung est le chemin nommé de timeline.js) ; l'écran Anträge relit « in Prüfung » ; un accord genehmigt ne revient pas par cette porte, il passe par genehmigungZuruecknehmen"
+     "erwartung": "R2 (voie (b), M4 p8vj/ljwd, train 43) : l'aller est un REFUS avec motif du Vorschuss de M03 (beantragt vers abgelehnt, notiz remplie, timeline.js:70), puis la même porte repose l'état d'avant avec status pruefung (abgelehnt vers pruefung, le seul chemin nommé, timeline.js:76) ; l'écran Anträge relit « in Prüfung ». Aucun montant n'est lu ni coupé (avis de paie de M5) : le Vorschuss de M01 et son vorschussAbziehen du 30.11 ne sont pas touchés. Un accord genehmigt ne revient pas par cette porte (genehmigt ne va que vers abgezogen, umgesetzt, entfallen, timeline.js:75), il passe par genehmigungZuruecknehmen"
     }
    ],
    "deckt": [
@@ -68457,7 +68449,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "RÜCKWEG (R2) de sonstigeAntraegeRepository.antragBearbeiten : R2 : refuser un Vorschuss (abgelehnt, avec motif), puis reposer l'état précédent par la même porte avec status pruefung (abgelehnt vers pruefung est le chemin nommé de timeline.js) ; l'écran Anträge relit « in Prüfung » ; un accord genehmigt ne revient pas par cette porte, il passe par genehmigungZuruecknehmen",
+   "text": "RÜCKWEG (R2) de sonstigeAntraegeRepository.antragBearbeiten : R2 (voie (b), M4 p8vj/ljwd, train 43) : l'aller est un REFUS avec motif du Vorschuss de M03 (beantragt vers abgelehnt, notiz remplie, timeline.js:70), puis la même porte repose l'état d'avant avec status pruefung (abgelehnt vers pruefung, le seul chemin nommé, timeline.js:76) ; l'écran Anträge relit « in Prüfung ». Aucun montant n'est lu ni coupé (avis de paie de M5) : le Vorschuss de M01 et son vorschussAbziehen du 30.11 ne sont pas touchés. Un accord genehmigt ne revient pas par cette porte (genehmigt ne va que vers abgezogen, umgesetzt, entfallen, timeline.js:75), il passe par genehmigungZuruecknehmen",
    "rezept": {
     "schirm": "antr",
     "anker": [
@@ -68470,14 +68462,13 @@
     "BE|teamleiter|teamleiter-antrag-urlaub"
    ],
    "nach": [
-    "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
-    "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.antragStellen#kontrolle"
+    "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragBearbeiten#kontrolle"
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
      "tor": "sonstigeAntraegeRepository.antragBearbeiten",
      "eingabe": {
-      "id": "vt2609-av-m12-vorschuss",
+      "id": "vt2609-av-m03-vorschuss-papierkorb",
       "status": "pruefung",
       "notiz": "LAUF 4, essai R2 : la décision est rouverte",
       "bearbeitetVon": "chefin"
