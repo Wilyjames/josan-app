@@ -46,6 +46,7 @@ import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNF
 import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "../fahrgemeinschaft/repository.js"; import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
+import { handfahrtenProfilAn, handfahrtenRepo } from "../fahrgemeinschaft/handfahrtenProfil.js";
 import { meineHandFahrten } from "../fahrgemeinschaft/meineFahrten.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import DatumFeld from "../../components/DatumFeld.jsx";
@@ -157,9 +158,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   //  forcément ces deux-là, et vitest LÈVE à la lecture d'un export absent du
   //  double — un import nommé de plus aurait fait tomber les sept bancs qui
   //  montent cet écran. Absent : la clé vaut AUS, comme toute lecture ratée.
-  const handRepo = (() => { try { return fgRepo.fahrgemeinschaftRepository || null; } catch { return null; } })();
-  const handQK = (() => { try { return fgRepo.FAHRG_QK || null; } catch { return null; } })() || ["fahrgemeinschaft", "handweg-nicht-verfuegbar"];
-  const handAn = (() => { try { return schalterAn("fahrgemeinschaft:handfahrten_ma") === true && !!handRepo; } catch { return false; } })();
+  const handRepo = handfahrtenRepo(fgRepo);
+  const handQK = ["fahrgemeinschaft", "handweg"];   /*  racine littérale : le relevé echtzeit-karte.mjs doit pouvoir la LIRE, sinon quatre liens d'invalidation tombent (voir la fiche)  */
+  const handAn = handfahrtenProfilAn(handRepo);
   const handQ = useQuery({ queryKey: handQK, queryFn: () => handRepo.liste(), enabled: handAn });
 
   // Unterweisungen : sous viewAs, le seul magasin (dossier du Mitarbeiter regardé),

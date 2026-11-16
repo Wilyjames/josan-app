@@ -113,7 +113,10 @@ describe("T44.9 FZ-09 — le Handweg dans la carte VIVANTE", () => {
   it("AUS : la lecture ne part même pas, et la liste est vide", () => {
     expect(code).toMatch(/enabled: handAn/);
     expect(code).toMatch(/const fgHand = \(handAn && !fgQ\.isLoading\) \? meineHandFahrten\(/);
-    expect(code).toMatch(/schalterAn\("fahrgemeinschaft:handfahrten_ma"\) === true && !!handRepo/);
+    //  T44.9 (M3 obmq) : DEUX clés, lues par schalterAn — la porte unique est
+    //  `handfahrtenProfilAn`, et le banc fz09-profil-zwei-schalter les sépare
+    //  dans les deux sens. L'écran ne lit plus la clé V5 tout seul.
+    expect(code).toMatch(/const handAn = handfahrtenProfilAn\(handRepo\);/);
   });
 
   it("AUS : la phrase « keiner » d'aujourd'hui reste EXACTEMENT à sa place", () => {
@@ -140,8 +143,13 @@ describe("T44.9 FZ-09 — le Handweg dans la carte VIVANTE", () => {
     //  Les bancs qui montent cet écran DOUBLENT le module du dépôt ; vitest
     //  lève à la lecture d'un export absent du double. L'accès est donc gardé,
     //  et sans dépôt la clé vaut AUS — comme toute lecture ratée.
-    expect(code).toMatch(/try \{ return fgRepo\.fahrgemeinschaftRepository \|\| null; \} catch \{ return null; \}/);
-    expect(code).toMatch(/try \{ return fgRepo\.FAHRG_QK \|\| null; \} catch \{ return null; \}/);
+    //  T44.9 : la garde a déménagé dans la porte unique `handfahrtenRepo`,
+    //  qui rend `null` plutôt que de lever — l'écran lui passe l'espace de noms.
+    //  La queryKey, elle, est redevenue littérale : écrite derrière un appel,
+    //  le relevé echtzeit-karte.mjs ne lisait plus sa racine et la racine
+    //  « fahrgemeinschaft » perdait quatre liens d'invalidation.
+    expect(code).toMatch(/const handRepo = handfahrtenRepo\(fgRepo\);/);
+    expect(code).toMatch(/const handQK = \["fahrgemeinschaft", "handweg"\];/);
   });
 
   it("la maison tient : aucun style en ligne, les classes sont celles de la feuille", () => {
