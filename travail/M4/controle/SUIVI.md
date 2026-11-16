@@ -1757,3 +1757,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 06:03Z — 43 · DIAG 1/4 kontrollen ⑦ 2132e56746 : CONFORME (numéros de ligne seuls, outil = commit, pruefen identique hors numéros, lauf4 243/243).
 
 ## 06:19Z — 43 · nom neutre c0c600b2a1 : CONFORME (merge-tree propre sur 852d ; String seuls, 0 code ; app = commentaires ; 6/6 bancs). Remarque : d'autres noms de personnes restent dans des fixtures (non cités) → NOMS / M4.
+
+## 06:25Z — 43 · DIAG 2/4 R2 (b) 5a0de0f524 : CONFORME (outil = commit ; pruefen nachErgaenzt 394→393 seul ; lauf4 243/243 ; rejeu 26.11 non refait, sur parole DIAG).
