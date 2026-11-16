@@ -1,0 +1,7 @@
+Mon Nov 16 05:16:56 UTC 2026
+staging 0.25 h : 1 lignes d'erreur (plafond 1000)
+   1 | statement: -- =============================================================================
+-- # · H# (train #) — LES FAMILLES DE CLÉS app_state SONT RELEVÉES, JAMAIS SUPPRIMÉES.
+-
+
+LECTURE M6 : la seule ligne est le même journal « statement: » de la migration de 05:06Z (mot « denied » dans le texte), encore dans la fenêtre de 0,25 h. Ce n est pas une erreur. Erreurs réelles après le front = 0.
