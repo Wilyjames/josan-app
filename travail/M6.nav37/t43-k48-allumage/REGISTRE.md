@@ -67,6 +67,12 @@ Je les nomme sans leur inventer de cause.
 `fremd`, `konsole`, `nKonsoleSitzung` (9 → 6 chez la Leitung), `lesungen.appStateOktett`, `lesungen.schwersterAller`, `mass.kleber[*]`, `mess.deborde`, `mess.nVisibles` (−9 chez la Leitung, des deux côtés de la clé), `texte`.
 **Donc** : `nVisibles` **bouge** d'une passe à l'autre ici (ce n'était pas le cas à la garde 4). L'écart de la clé (+434) reste deux ordres de grandeur au-dessus. Je l'écris parce qu'une mesure qui tait son bruit ne vaut rien.
 
+## 5 bis. Une troisième passe, masquée, pour les images
+
+Les images déposées viennent d'une passe où le choix du Mitarbeiter et le « qui » de la colonne Stand sont remplacés par `•••` **dans le DOM, avant la photo** (pas de retouche d'image). Cette passe est un troisième processus, donc un troisième monde : elle **confirme** les faits (dossier absent/présent, bande « 18 … », 25 lignes = 18 + 7, carte MA présente) et elle redit le bruit (`nVisibles` 280 → 271 chez la Leitung).
+
+Elle montre aussi une chose qu'il faut savoir avant de comparer deux captures faites à des heures différentes : la colonne Schätzung affiche « 3 × nicht berechnet » dans les passes du matin et « 2 × nicht berechnet » dans celle d'après — le monde de démonstration se construit autour de `new Date()`, et ce compte dépend de l'heure. **Seules les comparaisons faites dans le même processus valent.**
+
 ## 6. Verdict
 
 **0 défaut nouveau** sur les deux chemins atteignables, au repos et sur le geste. Un chemin annoncé (`VerbrauchMeineWoche`) n'est **pas** atteignable par la barre d'onglets du MA : « non observable par la barre, cause : l'onglet `antr` n'est pas dans `MA_NAV_TABS` ; cloche seulement ».
