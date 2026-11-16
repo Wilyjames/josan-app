@@ -25,7 +25,7 @@ export const FERN_TEILNEHMER = [
   "Alparslan, Kolbasar",
   "Amer, Bervary",
   "Annie Flore, Begue Kouam",
-  "Antoine, Tchatchueng Kamdem",
+  "Mitarbeiter X",
   "Artem, Zuentin",
   "Aziz, Daoudi",
   "Bashar, Alsaleh",

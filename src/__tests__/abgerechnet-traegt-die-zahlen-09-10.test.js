@@ -8,25 +8,25 @@ import { zellenEntscheidung } from "../modules/einsatzsteuerung/logic.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 const zelle = (anker) => { const i = APP.indexOf(`anker="${anker}"`); return APP.slice(i, APP.indexOf("</td>", i)); };
-const SD = { mitarbeiter: [{ id: "a", name: "Antoine Kamdem" }, { id: "f", name: "Fabian Nack" }, { id: "r", name: "Reza Ansari" }] };
+const SD = { mitarbeiter: [{ id: "a", name: "Mitarbeiter X" }, { id: "f", name: "Fabian Nack" }, { id: "r", name: "Reza Ansari" }] };
 
 describe("la personne effective est « Abgerechnet als », sans alternative", () => {
   it("abgerechnet décide dès qu'il est écrit, même contre gemeldet", () => {
-    expect(effektiveZelle({ gemeldet: "Antoine Kamdem", abgerechnet: "Reza Ansari", abMaId: "r" })).toEqual({ name: "Reza Ansari", maId: "r", quelle: "abgerechnet" });
+    expect(effektiveZelle({ gemeldet: "Mitarbeiter X", abgerechnet: "Reza Ansari", abMaId: "r" })).toEqual({ name: "Reza Ansari", maId: "r", quelle: "abgerechnet" });
   });
 
   it("écrire « Gemeldet als » recopie le nom dans « Abgerechnet als » vide", () => {
-    const e = zellenEntscheidung({ zelle: {}, feld: "gemeldet", wert: "Antoine Kamdem", stammdaten: SD });
-    expect(e.patch).toMatchObject({ gemeldet: "Antoine Kamdem", maId: "a", abgerechnet: "Antoine Kamdem", abMaId: "a" });
+    const e = zellenEntscheidung({ zelle: {}, feld: "gemeldet", wert: "Mitarbeiter X", stammdaten: SD });
+    expect(e.patch).toMatchObject({ gemeldet: "Mitarbeiter X", maId: "a", abgerechnet: "Mitarbeiter X", abMaId: "a" });
   });
 
   it("… et le suit quand il portait l'ancien nom", () => {
-    const e = zellenEntscheidung({ zelle: { gemeldet: "Antoine Kamdem", maId: "a", abgerechnet: "Antoine Kamdem", abMaId: "a" }, feld: "gemeldet", wert: "Fabian Nack", stammdaten: SD });
+    const e = zellenEntscheidung({ zelle: { gemeldet: "Mitarbeiter X", maId: "a", abgerechnet: "Mitarbeiter X", abMaId: "a" }, feld: "gemeldet", wert: "Fabian Nack", stammdaten: SD });
     expect(e.patch).toMatchObject({ gemeldet: "Fabian Nack", abgerechnet: "Fabian Nack", abMaId: "f" });
   });
 
   it("… mais n'écrase jamais un remplaçant déjà écrit", () => {
-    const e = zellenEntscheidung({ zelle: { gemeldet: "Antoine Kamdem", maId: "a", abgerechnet: "Reza Ansari", abMaId: "r" }, feld: "gemeldet", wert: "Fabian Nack", stammdaten: SD });
+    const e = zellenEntscheidung({ zelle: { gemeldet: "Mitarbeiter X", maId: "a", abgerechnet: "Reza Ansari", abMaId: "r" }, feld: "gemeldet", wert: "Fabian Nack", stammdaten: SD });
     expect(e.patch.abgerechnet).toBeUndefined();
   });
 });

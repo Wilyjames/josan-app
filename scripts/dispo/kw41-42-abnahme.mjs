@@ -59,8 +59,8 @@ const PERTES = [
   },
   {
     cle: "sa-koordinator",
-    mot: "« SA ( KOORDINATOR ) » : Antoine Kamdem disparaît de Lohr am Main (A639419)",
-    person: "Kamdem",
+    mot: "« SA ( KOORDINATOR ) » : Mitarbeiter X disparaît de Lohr am Main (A639419)",
+    person: "Mitarbeiter X",
     anr: "A639419",
   },
   {

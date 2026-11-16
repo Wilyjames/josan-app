@@ -16,16 +16,16 @@ function woche(kaesten) {
   }) };
 }
 const MA = [
-  { id: "m1", name: "Antoine Kamdem" }, { id: "m2", name: "Ansari Reza" },
+  { id: "m1", name: "Mitarbeiter X" }, { id: "m2", name: "Ansari Reza" },
   { id: "m3", name: "Fabian Nack" }, { id: "m4", name: "Honoré Nzoupet" },
   { id: "m5", name: "Max Weber" }, { id: "m6", name: "Max Weber" },
 ];
 
 describe("Wortlaut 527 · les noms selon la règle de l'application", () => {
   it("un nom égal à une seule fiche prend le nom de la fiche et son identifiant", () => {
-    const w = woche([{ titel: "Lohr", tage: [[2, "21:00-07:45", "A1"]], personen: [{ 2: "antoine  kamdem" }] }]);
+    const w = woche([{ titel: "Lohr", tage: [[2, "21:00-07:45", "A1"]], personen: [{ 2: "mitarbeiter  x" }] }]);
     const r = namenZuordnen(w, MA);
-    expect(w.blocks[0].pers[0].perDay[2]).toMatchObject({ gemeldet: "Antoine Kamdem", maId: "m1", abgerechnet: "Antoine Kamdem", abMaId: "m1" });
+    expect(w.blocks[0].pers[0].perDay[2]).toMatchObject({ gemeldet: "Mitarbeiter X", maId: "m1", abgerechnet: "Mitarbeiter X", abMaId: "m1" });
     expect(r.every((n) => n.art === "gleich")).toBe(true);
   });
   it("les mêmes mots dans un autre ordre, virgule comprise, désignent la fiche", () => {
