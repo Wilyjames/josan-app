@@ -1672,3 +1672,9 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Neuf au 42 : gruppen.js:9 (correctif 45420d7fb2) et HeuteKarten.jsx:109 (OUI M4 ffjp, ASM). 3 autres touches = prose (rechteKatalog:178, sammler:36, unterkunft/logic:24).
 - Ancien en prod : LvLosePanel.jsx:19, LvWaechter.jsx:23 (déjà nommés), bestaetigung/repository.js:38 (sans effet). Rien d'autre.
 - Méthode : espree ; ① déclaration avalée dont le nom est utilisé mais jamais déclaré ; ② instruction avalée absente du reste du fichier ; le reste relu à la main (prose).
+
+## 00:44Z — GEL 42 = ceaf46e696 (ASM, avance rapide : 67876e88ce + a3dc187187 + ceaf46e696, registres ⑤ ⑬ CONFORME). Vérifié : ancêtre OK, 2 commits.
+## 00:44Z — LV imports 7c2c3296fc (m6/asm-lv-imports-1116, base 67876e88ce) : CONFORME, NON cueilli (phrase du propriétaire)
+- f7c262d49d : LvLosePanel.jsx + LvWaechter.jsx, chaque import coupé sur sa ligne ; ancienne ligne = 2 nouvelles jointes par un espace (cmp), commentaire T51 W6 gardé. 7c2c3296fc : banc neuf seul (48 lignes). Auteur ASM, E64 0.
+- Banc neuf : gel 2 rouges / 3 → 3/3. C'est un banc de TEXTE (lecture du source), pas de comportement : l'ASM le dit (M4 8cg7 « sinon le dire »).
+- 33 bancs qui importent les 2 écrans : 33/33 (244 tests). Build rc=0. echtzeit aktuell, kontrollen identique. Balayage espree : les 2 cas ont disparu.
