@@ -5,7 +5,7 @@ M5 · 2026-11-16 15:14Z. Décisions T44.2 (M6, 15:03Z, tracées dans DECISIONS).
 | clé | valeur AN | lecteur / effet (fichier:ligne) | écart attendu | montant ? | condition dans un mois témoin | banc |
 |---|---|---|---|---|---|---|
 | `zeit:zf_mineurs` (P17) | `an` | lohnSchalter1114.js:29 ; **ZF-m2** nachweis.js l.1170-1174 ; aussi ZF-m1 abwesenheit/logic.js:696, ZF-m3 src/modules/zeitbefund/components/Zeiterfassung.jsx:375, ZF-m5 abwesenheit/wirkung.js:152 | un Krank qui couvre un samedi ou un dimanche PLANIFIÉ compte ce jour comme Krank payé : la **ligne Krank monte d'un jour dans le Nachweis ET dans le Lohn-Monat** (même kategorienAusDaten : lohnMonatQuelle.js l.76, lohnMonatRezept.js l.80), donc aussi dans DATEV ; le total aussi. Un Ausfall encore OUVERT compte comme planifié. Week-end non planifié : inchangé. Jour de semaine : inchangé. | oui (monte) | un Krank sur un samedi/dimanche où la personne avait une Schicht planifiée | src/modules/lohn/__tests__/zf-m2-krank-wochenende-geplant.test.js (6 tests, rouge d'abord : 2 rouges si la ligne 1174 est neutralisée) — branche m5/t44-p17-festsatz-1116, tête **69f7c845bd** (banc depuis 483ed810a7, fiche à jour en 69f7c845bd) |
-| `lohn_nachweis_festsatz_zeile` | `an` | nachweisFestsatz.js l.24-31, appel nachweis.js:523, ligne imprimée nachweisVorlage.js:179 | la part payée à un taux EXPLICITE quitte la ligne Grundlohn et va sur la ligne de sa fonction ; le total est inchangé | non (le total ne change pas) | une fonction payée à un taux explicite dans le mois | **RESTE ÉTEINTE** : le banc « deux taux, même fonction, même mois » est ROUGE (voir ci-dessous) |
+| `lohn_nachweis_festsatz_zeile` | `an` | nachweisFestsatz.js l.24-31, appel nachweis.js:523, ligne imprimée nachweisVorlage.js:179 | la part payée à un taux EXPLICITE quitte la ligne Grundlohn et va sur la ligne de sa fonction ; le total est inchangé | non (le total ne change pas) | une fonction payée à un taux explicite dans le mois | festsatz-zwei-saetze-eine-funktion.test.js 10/10 + festsatz-zwei-saetze-papier.test.js 6/6 (rouge d'abord : 4/6 rouges sans correctif) — tête **eb5ae0c339**. RESTE ÉTEINTE jusqu'à une vague du 44 avec mois témoin + capture au propriétaire |
 
 ## festsatz : le banc des deux taux est ROUGE (la limite connue est confirmée)
 - Le monde du banc : une même fonction, d'abord au taux implicite, puis à un taux explicite par une Kondition datée « fest », dans le même mois.
@@ -22,3 +22,10 @@ M5 · 2026-11-16 15:14Z. Décisions T44.2 (M6, 15:03Z, tracées dans DECISIONS).
 - Banc gardé comme preuve, non commité : travail/M5/T44/festsatz-zwei-saetze-ROUGE.test.js.txt.
 
 Relecture paiea39-r (15:21Z) : 483ed810a7 SÛR, ECARTS-PAIE-44 JUSTE (hskx 15:17Z) ; ajouts a), b) et chemin complet FAITS. Festsatz : correctif derrière la clé, OUI de M6 (31o0 15:16Z), en cours.
+
+## festsatz : correctif option (1) FAIT (15:41Z)
+- Commit 68e945a40c (correctif, 3 fichiers de production derrière la clé, et 2 bancs). Fiche mise à jour en eb5ae0c339.
+- Sous AN, quand une fonction a des heures aux deux taux, la ligne de la fonction ne porte que les heures explicites. Une ligne « <code> (implizit) » porte les heures implicites et LEUR Zusatz, au PDF et à l'écran. Somme des lignes imprimées = total.
+- Écart attendu, nouveau sous AN : cette ligne « (implizit) » en plus. L'en-tête « Zus. Lohnk. Stunden » compte maintenant les heures implicites qui portent un Zusatz. Total, Lohn-Monat et DATEV : inchangés.
+- AUS : identique octet pour octet, sur le calcul, le texte du PDF et le HTML de l'écran (18 cas, même sha256).
+- src/modules/lohn : 3477 verts, 0 rouge, 0 test disparu.
