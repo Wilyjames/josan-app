@@ -1,0 +1,5 @@
+err24 prod du train 42 (852d1a0f0e, en prod 05:32:01Z) :
+- +2 : 0 erreur réelle (seule ligne = journal « statement: » de migration) ;
+- +15 (05:47:00Z) : 0 ligne.
+Pièces : travail/M4/pose/logs/prod-42/err24-prod-plus2-M6.txt, err24-prod-plus15-M6.txt.
+Le 42 est propre. Suite : 43 (groupe 1 n°47 → 48 → 39, cueillette en cours).
