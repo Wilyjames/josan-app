@@ -1941,3 +1941,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 17:57Z · CTRL · SM-04 75a7f16ba5 et P38 703a4fac29 : CONFORME RETIRÉ (rouges ASM confirmés : brouillon-et-minute, lesefehler-statt-leere-liste). Méthode : voisins ne prenaient pas les bancs App.jsx de src/__tests__ ; 13 lots App.jsx repassés.
 
 - 18:00Z · CTRL · C8 7bd835d4ce CONFORME sous réserve passe App.jsx ; P44 7eb1c21383 NON CONFORME (part maId encore là, conflit avec C8, 0xd6 non appliqué).
+
+- 18:17Z · CTRL · V5.g prod 805 4437a45f6aa1 CONFORME. V5b ANNULÉE (qf71) : V6 = 818 17aae9467d6d, staging 821 073de22a5bed. 13 clés V6 : aucune ne change un droit (bussgeld_abzug = geste neuf sous droits existants ; buero_freigabe_tueren retire un geste quand la paie est libérée).

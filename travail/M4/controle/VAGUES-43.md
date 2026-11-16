@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **18:16Z : V5b ANNULÉE ENTIÈRE (ordre du propriétaire, M6 qf71 : « laisse les droits, ne touche rien ») — 11 clés de droits + porte e18_01 en ANNULÉE. V6 posée sur V5 : prod 805 4437a45f6aa1 → 818 17aae9467d6d ; staging 808 148e55da6264 → 821 073de22a5bed (journal-allumage/staging-attendu-V6-CTRL.json). V5 prod posée 18:04Z = 4437a45f6aa1 OCTET POUR OCTET. Aucune des 13 clés V6 ne change un droit (voir SUIVI).**
 > **17:47Z : RETOUR PROD GF (M6 gy2n, phrase du propriétaire) — gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES (V2). Chaîne refaite : V2 571 c8ef21ace887 … V4 641 d2b98aed4eaa = prod-apres-retour-gf-M6.json OCTET POUR OCTET ; V5 805 4437a45f6aa1 (= calcul M6) ; V5b.11/12 816 34f0a9eda1ff ; V6 829 8a23e6d47b31. Les md5 d’avant 17:46Z sont caducs.**
 > **17:35Z : V5.b RÉVISÉ (M6 a0ub, NAV37 cvzd) — ln:postfach_tafel RETIRÉE de V5 et des vagues du 43 (posée seule, elle change le Postfach sans lecteur connu). V1–V4 inchangées (octet pour octet). Nouvelle chaîne : V5 565c9943092c (808) · V5b.1 b99a24b5036e · … · V5b.11 = V5b.12 25e293361053 (819) · V6 7cca724054fc (832). Staging attendu V5 : 811 clés md5 5191adca2029. Les md5 V5+ antérieurs (eed6…, …, fc3611bb70a2) sont CADUCS.**
 > **14:30Z : HF2.e (M4 j9fw) — migration lese_rest state:wa_ohne + mae:client REMISE en prod 14:27Z ; prod 566 clés md5 801220a38c1e = carte « après V1 » d'ORIGINE, OCTET POUR OCTET (journal prod-apres-hf2e.json). CHAÎNE D'ORIGINE REMISE : V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 eed6182cfd61 · V5b.11 = V5b.12 046df640b08f · V6 fc3611bb70a2 (833). Les 18 cartes recalculées = celles d'avant HF2.f, octet pour octet. La chaîne HF2.f (e3d6…/9765…/8a60…) est CADUQUE. 2e méthode : M6.**
@@ -25,7 +26,7 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 289 = 829, V1–V6 ; gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES 17:44:39Z ; mae:client remise par HF2.e 14:27Z ; ln:postfach_tafel RETIRÉE 17:31Z).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 278 = 818, V1–V6 ; V5b ENTIÈRE ANNULÉE 18:14Z (droits intouchés) ; gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES 17:44:39Z ; mae:client remise par HF2.e 14:27Z ; ln:postfach_tafel RETIRÉE 17:31Z).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
@@ -36,19 +37,19 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 | V3 | 37 | 608 | f8f24eef8ce6 |
 | V4 | 33 | 641 | d2b98aed4eaa |
 | V5 | 164 | 805 | 4437a45f6aa1 |
-| V5b.1 | 1 | 806 | 33f2e1e53933 |
-| V5b.2 | 1 | 807 | fbff464987e5 |
-| V5b.3 | 1 | 808 | 179869d4b04a |
-| V5b.4 | 1 | 809 | 266048139b73 |
-| V5b.5 | 1 | 810 | d015c807b337 |
-| V5b.6 | 1 | 811 | 0b7fcc3090b9 |
-| V5b.7 | 1 | 812 | 9e478a8d5593 |
-| V5b.8 | 1 | 813 | 29406807ebcd |
-| V5b.9 | 1 | 814 | 9a62e4505d34 |
-| V5b.10 | 1 | 815 | afc22bc45fba |
-| V5b.11 | 1 | 816 | 34f0a9eda1ff |
-| V5b.12 (porte e18_01) | 0 | 816 | 34f0a9eda1ff |
-| V6 | 13 | 829 | 8a23e6d47b31 |
+| V5b.1 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.2 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.3 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.4 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.5 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.6 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.7 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.8 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.9 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.10 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.11 | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V5b.12 (porte e18_01) | 0 | 805 | 4437a45f6aa1 (ANNULÉE) |
+| V6 | 13 | 818 | 17aae9467d6d |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -405,7 +406,7 @@ Ordre : du moins risqué au plus large. Chaque pas a son md5 (tableau des md5).
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.1 | INV | `anschlaege:nur_besetzte_rollen` | `"an"` | absente | POSER |
+| V5b.1 | INV | `anschlaege:nur_besetzte_rollen` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés : Schwarzes Brett : les RÔLES sans titulaire sont écartés des destinataires (SchwarzesBrett.jsx, anschlaege/logic.js besetzteRollen). Personne ne perd un droit ; ceux qui publient voient moins de rôles cibles.
 
@@ -413,7 +414,7 @@ Rôles touchés : Schwarzes Brett : les RÔLES sans titulaire sont écartés des
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.2 | INV | `rechte:verdienst_eigen_leer` | `"an"` | absente | POSER |
+| V5b.2 | INV | `rechte:verdienst_eigen_leer` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés : Le standard du droit `sonder.verdienst_eigen` (Mitarbeiter-App) devient vide dans l'éditeur. Aucun écran ni garde ne le lit (fiche, banc ⑤) → 0 effet visible ; change ce que l'éditeur propose.
 
@@ -421,7 +422,7 @@ Rôles touchés : Le standard du droit `sonder.verdienst_eigen` (Mitarbeiter-App
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.3 | INV | `koordination:loeschen_nur_poseur` | `"an"` | absente | POSER |
+| V5b.3 | INV | `koordination:loeschen_nur_poseur` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés : Tâches (Koordination) : SEUL le profil qui a donné la tâche peut la supprimer (hooks.js todoLoeschen). PERDENT : tous les autres profils qui voient la corbeille (aujourd'hui ils pouvaient supprimer la tâche d'un autre).
 
@@ -429,7 +430,7 @@ Rôles touchés : Tâches (Koordination) : SEUL le profil qui a donné la tâche
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.4 | INV | `auth:passwort_zehn` | `"an"` | absente | POSER |
+| V5b.4 | INV | `auth:passwort_zehn` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés : Changement de mot de passe (2 chemins de App.jsx) : minimum 10 caractères au lieu de 6. TOUS les comptes, au moment où ils changent leur mot de passe ; les mots de passe existants et la connexion ne changent pas.
 
@@ -437,7 +438,7 @@ Rôles touchés : Changement de mot de passe (2 chemins de App.jsx) : minimum 10
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.5 | INV | `material:bestand_streng` | `"an"` | absente | POSER |
+| V5b.5 | INV | `material:bestand_streng` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés : Material, inventaire (fiche ✎ et champ bestand de la table) : un Gesamtbestand incohérent est REFUSÉ à l'écriture (bestandStreng.js). PERDENT : les profils qui écrivent l'inventaire (écriture refusée si incohérente). Rend aussi la Bestandskorrektur du n°47 observable.
 
@@ -445,7 +446,7 @@ Rôles touchés : Material, inventaire (fiche ✎ et champ bestand de la table) 
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.6 | INV | `unterkunft:schreibrechte` | `"an"` | absente | POSER |
+| V5b.6 | INV | `unterkunft:schreibrechte` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés : Unterkunft : la surcharge des droits d'écriture des Stammdaten (ukSchreibRechte) est passée aux écrans UK (Übersicht, Häuser, Entscheidung). Profils Verwaltung / Unterkunft : l'écriture suit la surcharge au lieu du défaut.
 
@@ -453,7 +454,7 @@ Rôles touchés : Unterkunft : la surcharge des droits d'écriture des Stammdate
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.7 | INV | `rechte:modul_kein_gemeinsam` | `"an"` | absente | POSER |
+| V5b.7 | INV | `rechte:modul_kein_gemeinsam` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés : Éditeur « Module je Profil » : quand l'administration met TOUS les modules d'un Bereich partagé sur Kein/Lesen, l'écriture est VRAIMENT retirée (avant : elle revenait sur « Schreiben » à l'enregistrement). PERDENT : les profils visés par ce réglage.
 
@@ -461,7 +462,7 @@ Rôles touchés : Éditeur « Module je Profil » : quand l'administration met T
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.8 | INV | `rechte.je_konto` | `"ein"` | absente | POSER |
+| V5b.8 | INV | `rechte.je_konto` | `"ein"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés : Droits PAR COMPTE (lib/rechte.js jeKontoGilt + onglet RechteJeKonto ; serveur 20261113432720) : la ligne du compte connecté s'AJOUTE aux droits du rôle. GAGNENT : les comptes qui ont une ligne propre. Valeur "ein" (pas "an").
 
@@ -469,7 +470,7 @@ Rôles touchés : Droits PAR COMPTE (lib/rechte.js jeKontoGilt + onglet RechteJe
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.9 | jcvr | `rechte:menue_erst_nach_tabelle` | `"an"` | absente | POSER |
+| V5b.9 | jcvr | `rechte:menue_erst_nach_tabelle` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés : TOUS les rôles (rechteSpeicher.js:142, MENUE_LESER = `schalterAn(d) === true`) : le menu ne s'affiche qu'après lecture de la table des droits. PERDENT : rien d'autorisé ; risque = menu vide si la table ne se lit pas → err24 +2 et visuel NAV37 sur 2 rôles.
 
@@ -477,7 +478,7 @@ Rôles touchés : TOUS les rôles (rechteSpeicher.js:142, MENUE_LESER = `schalte
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.10 | u0ki | `ma:schutz_kontoart` | `"an"` | absente | POSER |
+| V5b.10 | u0ki | `ma:schutz_kontoart` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés (fiche docs/schalter/ma-schutz-kontoart.md « Qui perd quoi à AN ») : comptes Mitarbeiter → rien, ils restent protégés même si une ligne `mitarbeiter` existe ; comptes Dispo → inchangés ; qui a « Rechte ändern » → PERD le droit de cocher dans la colonne Mitarbeiter un droit non prévu pour le Mitarbeiter (42501) ; anon → rien. Valeur : client rechteMaSpalte.js:18 schalterAn, serveur 433010:65/92 `= 'an'`. Lecture seule avant : `select count(*) from role_permissions where rolle='mitarbeiter'`. Retour : § Basculer / retour.
 
@@ -485,7 +486,7 @@ Rôles touchés (fiche docs/schalter/ma-schutz-kontoart.md « Qui perd quoi à A
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.11 | lohn-04 (8tl3) | `rollen:loehne_nur_saetze_lesen` | `"ein"` | absente | POSER |
+| V5b.11 | lohn-04 (8tl3) | `rollen:loehne_nur_saetze_lesen` | `"ein"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
 
 Rôles touchés (fiche docs/schalter/rollen-loehne_nur_saetze_lesen.md, § Retour présent) : lecteur roles.js:570 loehneOhneRecht → rollenSchalterAn `=== "ein"`. PERDENT la vue « loehne » (Stammdaten › Stundenlöhne, même par lien) : QM et tout profil sans `lohn.saetze_lesen` à qui la matrice donne `ansicht.loehne`. INCHANGÉS : master, chefin, lohn (droit par défaut). « lohnauto » non touché. À lire avant : la matrice vivante donne-t-elle `ansicht.loehne` à QM ? Retour : `value - 'rollen:loehne_nur_saetze_lesen'` (relu en 5 min).
 
@@ -493,7 +494,7 @@ Rôles touchés (fiche docs/schalter/rollen-loehne_nur_saetze_lesen.md, § Retou
 
 | n° | item | geste | valeur | prod (lu 09:53Z, M4/M6) | état |
 |---|---|---|---|---|---|
-| V5b.12 | D3/T1-R3 (A4, GF-16) | `update public.app_state_c15_schalter set scharf = true where tuer = 'e18_01'` | `scharf = true` | ligne présente, scharf = false ; 432920 posée | POSER (dernier des droits) |
+| V5b.12 | D3/T1-R3 (A4, GF-16) | `update public.app_state_c15_schalter set scharf = true where tuer = 'e18_01'` | `scharf = true` | ligne présente, scharf = false ; 432920 posée | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés ; était « dernier des droits ») |
 
 Rôles touchés (fiche docs/schalter/koordination-aufgaben-garde.md § Qui perd quoi ; mig 432920 l.70-87) : session Dispo seulement, part `todos`/`berichte` de state:koordination. Ne perdent RIEN : administrator, geschaeftsfuehrung (sonder.koordination_ueber) ; teamleiter garde `pruefung_aufheben`. PERDENT, sur les Aufgaben qu'ils n'ont PAS données, les 13 profils avec schreiben.koordination (einsatzleiter, fahrgemeinschaft, fuhrpark, kraftstoff, ln_manager, lohn, materialwirtschaft, projektmanager, qualitaetsmanagement, statistiker, teamleiter, unterkunft, verwaltung) : validation finale, storno, réouverture d'un état final, changement de donneur, effacement ; et l'effacement des rapports d'une autre Abteilung → 42501. Ils gardent tout sur leurs tâches et l'« erledigt » de ce qu'ils portent. L'écran fait déjà ces contrôles côté client. Service_role et sessions MA : inchangés.
 Retour : `update public.app_state_c15_schalter set scharf = false where tuer = 'e18_01'` (fiche l.52) ; retour complet = ROLLBACK de l'en-tête de 432920. Contrôle : err24 +2 ; un essai Dispo (donneur ≠ porteur) au visuel NAV37 ; relire la ligne `select tuer, scharf from app_state_c15_schalter where tuer='e18_01'` avant/après.
