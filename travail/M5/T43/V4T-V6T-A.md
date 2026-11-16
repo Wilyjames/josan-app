@@ -51,3 +51,11 @@ POINT OUVERT, l'interaction C / ⑦ :
 - Le banc compte les champs qui changent, pas le sens de l'écart.
 - La marque lohnZaehltNicht est posée par le banc ; dans l'app, c'est lohnZaehltMarkiert.
 - Rien n'est calculé côté PDF, écrans, serveur, DATEV, LN ou Statistik.
+
+## Relecture paiea39-r : JUSTE (7zgi, 15:02Z)
+Sorties rejouées identiques (Berlin 270da2f5f6dd, UTC 0ffe7c2cfe5c). La PRÉCISION d'ECARTS-PAIE-43 est confirmée par le code (nachweis.js l.1219 et l.1225 → kategorienAusDaten → Lohn-Monat).
+
+### Liste OBLIGATOIRE pour V4.tb (M6, au staging, fuseau Berlin)
+- a) **C / ⑦ n'est que partiellement fermé par le code.** lohn.js l.1405 saute ⑦ quand C est EIN, mais dates.js l.683 (minutenSeitBasis) lit ⑦ sans regarder C. Lire la nuit du 24→25.10 avec les deux clés allumées.
+- b) **F (entscheide_1111_lohngruppe_vertrag) : la partie « montant » n'est PAS exercée.** Il la faut sur une fiche dont la Lohngruppe du contrat a un taux différent de celui de la fonction.
+- Plus les 10 clés non exercées listées ci-dessus.
