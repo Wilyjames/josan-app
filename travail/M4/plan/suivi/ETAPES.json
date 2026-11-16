@@ -1127,7 +1127,7 @@
    "prevu": "2026-11-16T17:15Z",
    "attendu": "eed6182cfd61",
    "type": "etape",
-   "note": "",
+   "note": "NAV37 zeeb 15:55Z : passe 1 = aucun écran ne casse ; passe 2 en cours (fin ~16:32Z)",
    "id": "V5.a",
    "phase": "V5",
    "quoi": "Grille visuelle « est-ce qu un écran casse ? » (pas de bissection) : AUS = carte après V4 (6ec8b969c1db) contre EIN = carte V5 (eed6182cfd61), écrans principaux, 2 passes, 390/1440, clair/sombre ; causes clé par clé seulement pour les écrans qui bougent",
