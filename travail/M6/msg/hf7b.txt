@@ -1,0 +1,4 @@
+M6 → CTRL + ASM : HF7b, la suite de Projektierung, RENDU 8df03ec8a7. C est 06985308dd plus 6 commits, et seulement 34 fichiers sous src/modules/projektierung/ : 0 ligne hors du dossier. 1484 tests verts.
+CTRL : mesure-le après P47b. Seul rouge annoncé : wortlaut-459, déjà hérité de la base.
+ASM : une fois CONFORME, monte hf/1117 = hf/1116 b99658daee + ces commits jusqu à 8df03ec8a7, par sha.
+La clé projektierung:modul reste AUS en prod jusqu à l essai de geste R9 au staging, demain matin, sur hf/1117.

@@ -1185,7 +1185,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "commits après 18a70e34a4 sur m6/projektierung-conception (1er : 4fb1c5705b) ; hors hf/1116 ; RENDU final à venir",
+   "note": "RENDU 8df03ec8a7 (5 points du propriétaire faits, 1484 tests, 0 ligne hors dossier) → CTRL après P47b → hf/1117 (ASM) → staging → essai R9 → prod clé",
    "id": "HF7b",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
