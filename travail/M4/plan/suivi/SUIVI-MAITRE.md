@@ -87,12 +87,13 @@
 ## V3
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V3.t | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T15:40Z |  |
+| V3.t | (V3.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V3 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T15:30Z |  |
 | V3.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 37 clés | M6 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T15:40Z |  |
 | V3.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T15:40Z |  |
 | V3.d | Pose STAGING des 37 clés (paie 1/2/4/5) par UPDATE read_from ; relire la carte | M6 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T15:40Z |  |
 | V3.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T15:40Z |  |
 | V3.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T15:40Z |  |
+| V3.tb | (V3.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V3.t et ECARTS-PAIE-43 | M6 (calcul) + M5 (comparaison) | paiea39-r relit ; écart non nommé = vague rouge, pas de prod | A_FAIRE |  |  |
 | V3.g | Pose PROD : md5 relu AVANT = 0c3bc821d52a, md5 relu APRÈS = aaab743c486c (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T17:10Z |  |
 | V3.h | err24 prod +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T17:10Z |  |
 | V3.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T17:10Z |  |
@@ -100,12 +101,13 @@
 ## V4
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V4.t | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T17:10Z |  |
+| V4.t | (V4.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V4 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T17:10Z |  |
 | V4.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés | M6 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T17:10Z |  |
 | V4.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T17:10Z |  |
 | V4.d | Pose STAGING des 33 clés (paie D14 + n°54) par UPDATE read_from ; relire la carte | M6 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T17:10Z |  |
 | V4.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T17:10Z |  |
 | V4.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T17:10Z |  |
+| V4.tb | (V4.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V4.t et ECARTS-PAIE-43 | M6 (calcul) + M5 (comparaison) | paiea39-r relit ; écart non nommé = vague rouge, pas de prod | A_FAIRE |  |  |
 | V4.g | Pose PROD : md5 relu AVANT = aaab743c486c, md5 relu APRÈS = 6ec8b969c1db (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T18:40Z |  |
 | V4.h | err24 prod +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T18:40Z |  |
 | V4.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T18:40Z |  |
@@ -144,13 +146,14 @@
 ## V6
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
-| V6.t | Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T20:40Z |  |
+| V6.t | (V6.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V6 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43 | M5 | paiea39-r relit ; écart non nommé = vague rouge | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.r | Revue paiea39-r de la V6 + nombre des Bußgelder confirmés compté par l'app (preuve FZ-06) | M5 | CTRL | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 13 clés | M6 | CTRL verrou d'ensemble | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.d | Pose STAGING des 13 clés (paie fin (13 clés, bulletin_bis_heute en dernier)) par UPDATE read_from ; relire la carte | M6 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T20:40Z |  |
+| V6.tb | (V6.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V6.t et ECARTS-PAIE-43 | M6 (calcul) + M5 (comparaison) | paiea39-r relit ; écart non nommé = vague rouge, pas de prod | A_FAIRE |  |  |
 | V6.g | Pose PROD : md5 relu AVANT = 046df640b08f, md5 relu APRÈS = fc3611bb70a2 (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T21:40Z |  |
 | V6.h | err24 prod +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T21:40Z |  |
 | V6.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T21:40Z |  |

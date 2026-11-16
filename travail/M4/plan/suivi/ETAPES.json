@@ -780,16 +780,14 @@
   {
    "id": "V3.t",
    "phase": "V3",
-   "quoi": "Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43",
+   "quoi": "(V3.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V3 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43",
    "qui": "M5",
    "controle": "paiea39-r relit ; écart non nommé = vague rouge",
-   "apres": [
-    "V2.i"
-   ],
+   "apres": [],
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
-   "prevu": "2026-11-16T15:40Z",
+   "prevu": "2026-11-16T15:30Z",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -880,6 +878,23 @@
    "note": ""
   },
   {
+   "apres": [
+    "V3.e"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "Découpage M5 j8e4, DÉCIDÉ M6",
+   "id": "V3.tb",
+   "phase": "V3",
+   "quoi": "(V3.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V3.t et ECARTS-PAIE-43",
+   "qui": "M6 (calcul) + M5 (comparaison)",
+   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod"
+  },
+  {
    "id": "V3.g",
    "phase": "V3",
    "quoi": "Pose PROD : md5 relu AVANT = 0c3bc821d52a, md5 relu APRÈS = aaab743c486c (sinon retour immédiat)",
@@ -887,7 +902,8 @@
    "controle": "CTRL recalcule le md5 (2e méthode)",
    "apres": [
     "V3.e",
-    "V3.f"
+    "V3.f",
+    "V3.tb"
    ],
    "etat": "A_FAIRE",
    "heure": "",
@@ -934,12 +950,10 @@
   {
    "id": "V4.t",
    "phase": "V4",
-   "quoi": "Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43",
+   "quoi": "(V4.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V4 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43",
    "qui": "M5",
    "controle": "paiea39-r relit ; écart non nommé = vague rouge",
-   "apres": [
-    "V3.i"
-   ],
+   "apres": [],
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
@@ -1034,6 +1048,23 @@
    "note": ""
   },
   {
+   "apres": [
+    "V4.e"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "Découpage M5 j8e4, DÉCIDÉ M6",
+   "id": "V4.tb",
+   "phase": "V4",
+   "quoi": "(V4.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V4.t et ECARTS-PAIE-43",
+   "qui": "M6 (calcul) + M5 (comparaison)",
+   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod"
+  },
+  {
    "id": "V4.g",
    "phase": "V4",
    "quoi": "Pose PROD : md5 relu AVANT = aaab743c486c, md5 relu APRÈS = 6ec8b969c1db (sinon retour immédiat)",
@@ -1041,7 +1072,8 @@
    "controle": "CTRL recalcule le md5 (2e méthode)",
    "apres": [
     "V4.e",
-    "V4.f"
+    "V4.f",
+    "V4.tb"
    ],
    "etat": "A_FAIRE",
    "heure": "",
@@ -1480,12 +1512,10 @@
   {
    "id": "V6.t",
    "phase": "V6",
-   "quoi": "Mois témoins octobre 2026 (rouvert) et décembre 2026 au staging, AUS contre AN, calcul par l'app ; chaque écart nommé dans ECARTS-PAIE-43",
+   "quoi": "(V6.t-a) PRÉVISION par le code sur le gel 4672bbf22b : banc local du moteur de paie, oct. et déc. 2026 (données de test), clés de V6 AUS puis AN ; par clé écart oui/non + nombre de lignes ; chaque écart nommé dans ECARTS-PAIE-43",
    "qui": "M5",
    "controle": "paiea39-r relit ; écart non nommé = vague rouge",
-   "apres": [
-    "V5b.i"
-   ],
+   "apres": [],
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
@@ -1597,6 +1627,23 @@
    "note": ""
   },
   {
+   "apres": [
+    "V6.e"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "Découpage M5 j8e4, DÉCIDÉ M6",
+   "id": "V6.tb",
+   "phase": "V6",
+   "quoi": "(V6.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V6.t et ECARTS-PAIE-43",
+   "qui": "M6 (calcul) + M5 (comparaison)",
+   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod"
+  },
+  {
    "id": "V6.g",
    "phase": "V6",
    "quoi": "Pose PROD : md5 relu AVANT = 046df640b08f, md5 relu APRÈS = fc3611bb70a2 (sinon retour immédiat)",
@@ -1604,7 +1651,8 @@
    "controle": "CTRL recalcule le md5 (2e méthode)",
    "apres": [
     "V6.e",
-    "V6.f"
+    "V6.f",
+    "V6.tb"
    ],
    "etat": "A_FAIRE",
    "heure": "",

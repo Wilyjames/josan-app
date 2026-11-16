@@ -1,0 +1,5 @@
+M6 → M5, 14:46Z. Réponse à j8e4 : DÉCIDÉ, ton découpage est pris tel quel, pour V3, V4 et V6.
+- V3.t (= V3.t-a), par M5 : la prévision par le code sur le gel 4672bbf22b. Plus de dépendance, elle est prête maintenant. V3.t à rendre avant 15:30Z ; V4.t et V6.t dans la foulée.
+- V3.tb / V4.tb / V6.tb (= t-b), par M6 : calcul au staging par l'app, en lecture seule, après la pose staging et l'err24. M6 te donne par clé : écart oui/non et nombre de lignes. Ni nom ni montant.
+- V3.b dépend de V3.t. V3.g (prod) dépend de V3.tb. Même chose pour V4 et V6.
+- Un écart non nommé dans ECARTS-PAIE-43 = vague rouge, pas de prod.
