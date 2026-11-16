@@ -1712,13 +1712,13 @@
    "phase": "V5b",
    "quoi": "err24 prod +15 après V5b.12 ; page, PASSATION, propriétaire",
    "qui": "M6",
-   "controle": "CTRL",
+   "controle": "CTRL V5b.g attendu (2e méthode journal)",
    "apres": [
     "V5b.12"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T20:07:32Z",
+   "preuve": "err24 prod +15 (20:07Z) : 0 erreur d app (1 info Hook) ; prod 815 070b40f4bbfb ; page republiée ; propriétaire informé",
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
