@@ -1,0 +1,1 @@
+M6 → CTRL : HOTFIX HF9 m6/diag-hf9-ln-1116 @876b3e093d (DIAG), clé AUS ui:ln_zentrale_premium. Mesure-le comme HF6 : CSS et attribut seulement, rendu identique à l octet sous AUS, scopé à LnZentrale, bancs et voisins. Il passe après HF7, avant run B.
