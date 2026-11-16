@@ -1,0 +1,164 @@
+// ============================================================
+//  PROJEKTIERUNG · L'ÉCRAN
+//
+//  Ordre du propriétaire (16.11.2026) : sur un SiPla, déterminer et faire la
+//  Projektierung automatiquement ; le tout relié au Wochenplan et à l'app.
+//
+//  L'écran ne calcule rien : il dépose le PDF, appelle le lecteur, le modèle
+//  et les règles, et montre ce qui en sort — voie par voie, chiffre par
+//  chiffre, alerte par alerte. Le PDF est lu DANS le navigateur : il ne part
+//  vers aucun service, et il n'est pas gardé (il porte des noms).
+//
+//  Première étape de l'écran : lecture, calcul, alertes, feuille en ENTWURF,
+//  et la liste des plans que le Wochenplan cite sans Projektierung. Le
+//  contrôle par une deuxième personne et l'enregistrement viennent avec les
+//  tables du module.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import SchirmKopf from "../../schale/components/SchirmKopf.jsx";
+import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
+import { siplaSeiten } from "../siplaLesen.js";
+import { siplaModell } from "../siplaModell.js";
+import { planen } from "../logic.js";
+import { hinweisArt, hinweisSchluessel, HINWEIS_ART } from "../dossier.js";
+import { hinweisBezug, hinweisText } from "../hinweisText.js";
+import { offeneSipla, schichtenZumPlan } from "../wochenplan.js";
+import { kmText } from "../schema.js";
+import { blattPdf } from "../blatt.js";
+
+const REIHEN = [
+  ["sperrung", "Sperrung"], ["festeAbsperrung", "Feste Absperrung"], ["raeumzeit", "Räumzeit [s]"],
+  ["zuschlag", "Sicherheitszuschlag [s]"], ["frist", "Sicherheitsfrist [s]"], ["annaeherungsstrecke", "Annäherungsstrecke [m]"],
+  ["signal", "Warnsignal"], ["arbeitsunterbrechung", "Arbeitsunterbrechung"],
+];
+const ART_CHIP = { [HINWEIS_ART.SPERREND]: "kf-chip orange", [HINWEIS_ART.ZU_QUITTIEREN]: "kf-chip grau", [HINWEIS_ART.INFO]: "kf-chip grau" };
+const ART_WORT = { [HINWEIS_ART.SPERREND]: "muss korrigiert werden", [HINWEIS_ART.ZU_QUITTIEREN]: "bitte prüfen", [HINWEIS_ART.INFO]: "zur Kenntnis" };
+const zelle = (v) => (v == null ? "—" : v === "gestrichen" ? "—" : String(v));
+
+export default function ProjektierungBereich({ data, toast, oeffneZiel }) {
+  const [lesung, setLesung] = useState(null);
+  const [liest, setLiest] = useState(false);
+  const [absteigend, setAbsteigend] = useState(false);
+  const weeks = useMemo(() => (data && Array.isArray(data.weeks) ? data.weeks : []), [data]);
+  const offen = useMemo(() => offeneSipla(weeks, lesung && lesung.modell.kopf.nummer ? [lesung.modell.kopf.nummer] : []), [weeks, lesung]);
+  const plan = useMemo(() => (lesung ? planen(lesung.modell, { planKmAbsteigend: absteigend }) : null), [lesung, absteigend]);
+  const schichten = useMemo(() => (lesung ? schichtenZumPlan(weeks, lesung.modell.kopf) : null), [weeks, lesung]);
+
+  async function dateiLesen(datei) {
+    if (!datei) return;
+    setLiest(true);
+    try {
+      const pdfjs = await pdfjsLaden();
+      const { seiten, unklareKaestchen } = await siplaSeiten(pdfjs, await datei.arrayBuffer());
+      const modell = siplaModell(seiten);
+      if (!modell.kopf.nummer) { toast && toast(tt("Diese Datei ist kein Sicherungsplan nach Vordruck 132.0118V10.")); setLesung(null); return; }
+      setLesung({ name: datei.name, modell, unklar: unklareKaestchen.length });
+    } catch {
+      toast && toast(tt("Die Datei konnte nicht gelesen werden."));
+      setLesung(null);
+    } finally { setLiest(false); }
+  }
+
+  async function blattOeffnen() {
+    const pdfLib = await import("pdf-lib");
+    const { bytes } = await blattPdf(pdfLib, plan.blaetter, { status: "entwurf" });
+    const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+    window.open(url, "_blank", "noopener");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  const m = lesung && lesung.modell;
+  return (
+    <div data-anker="projektierung">
+      <SchirmKopf titel="Projektierung" anker="projektierung"
+        sub="Aus dem Sicherungsplan werden die Annäherungsstrecken und das Projektierungsblatt berechnet. Die Datei wird nur in diesem Browser gelesen und nicht gespeichert." />
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📅</span>
+          <span className="sec-t">{tt("IM WOCHENPLAN OHNE PROJEKTIERUNG")} ({offen.length})</span></div>
+        <div className="sec-b">
+          {!offen.length && <div className="hint">{tt("Keine Schicht im Wochenplan nennt einen Sicherungsplan ohne Projektierung.")}</div>}
+          {offen.length > 0 && <div className="table-scroll"><table className="tbl"><thead><tr>
+            <th>{tt("Sicherungsplan Nr.")}</th><th>{tt("Baustelle")}</th><th>{tt("Erste Schicht")}</th><th className="r">{tt("Schichten")}</th><th /></tr></thead>
+            <tbody>{offen.map((o) => (
+              <tr key={o.nummer}><td className="b">{o.nummer}</td><td>{o.baustelle}</td><td className="tnum">{o.ersterTag}</td>
+                <td className="r tnum">{o.schichten.length}</td>
+                <td>{oeffneZiel && <button className="linkbtn" data-anker="projektierung-zur-schicht"
+                  onClick={() => oeffneZiel({ view: "plan", weekTag: weeks[o.schichten[0].wi].tag, bi: o.schichten[0].bi })}>{tt("Zur Schicht")}</button>}</td></tr>))}
+            </tbody></table></div>}
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📄</span><span className="sec-t">{tt("SICHERUNGSPLAN LESEN")}</span></div>
+        <div className="sec-b">
+          <label className="no-print">{tt("Sicherungsplan als PDF (nach Abschnitt 2)")}
+            <input className="inp" type="file" accept="application/pdf" data-anker="projektierung-datei" disabled={liest}
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; dateiLesen(f); }} /></label>
+          {liest && <div className="hint">{tt("Der Sicherungsplan wird gelesen …")}</div>}
+          {m && <div className="hint" data-anker="projektierung-kopf">
+            <b>{m.kopf.nummer}</b>{" · "}{lesung.name}
+            {m.kopf.inKraft && m.kopf.ausserKraft && <>{" · "}{tt("gültig")} {m.kopf.inKraft.datum} {m.kopf.inKraft.uhrzeit} – {m.kopf.ausserKraft.datum} {m.kopf.ausserKraft.uhrzeit}</>}
+            {lesung.unklar > 0 && <>{" · "}<span className="kf-chip orange">{tt("Kästchen nicht eindeutig lesbar")}: {lesung.unklar}</span></>}
+          </div>}
+        </div>
+      </section>
+
+      {plan && <section className="sec" data-anker="projektierung-tabelle">
+        <div className="sec-h"><span className="sec-n">🧮</span><span className="sec-t">{tt("TABELLE 3.1 · ERMITTLUNG DER ANNÄHERUNGSSTRECKEN")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{plan.projektierungNoetig ? tt("Für diesen Plan ist eine Projektierung nötig.") : tt("Für diesen Plan ist keine Projektierung nötig.")}</div>
+          <div className="table-scroll"><table className="tbl"><thead><tr><th />
+            {plan.tabelle31.map((s, i) => <th key={s.gleis}>{m.gleise[i].art === "agl" ? tt("Arbeitsgleis") : tt("Nachbargleis")} {m.gleise[i].nr}<div className="fns">{s.name}</div></th>)}</tr></thead>
+            <tbody>
+              <tr><td>{tt("km von – bis")}</td>{m.gleise.map((g) => <td key={g.art + g.nr} className="tnum">{kmText(g.kmVon) || "—"} – {kmText(g.kmBis) || "—"}</td>)}</tr>
+              <tr><td>{tt("Geschwindigkeit aus 2.9 [km/h]")}</td>{m.gleise.map((g) => <td key={g.art + g.nr} className="tnum">{zelle(g.vArbeitKmh)}</td>)}</tr>
+              {REIHEN.map(([feld, wort]) => <tr key={feld}><td>{tt(wort)}</td>{plan.tabelle31.map((s) => <td key={s.gleis} className="tnum">{zelle(s[feld])}</td>)}</tr>)}
+            </tbody></table></div>
+        </div>
+      </section>}
+
+      {plan && plan.hinweise.length > 0 && <section className="sec" data-anker="projektierung-hinweise">
+        <div className="sec-h"><span className="sec-n">⚠️</span><span className="sec-t">{tt("HINWEISE")} ({plan.hinweise.length})</span></div>
+        <div className="sec-b">
+          {plan.hinweise.map((h) => { const art = hinweisArt(h.code); return (
+            <div key={hinweisSchluessel(h) + h.code} className="hint">
+              <span className={ART_CHIP[art]}>{tt(ART_WORT[art])}</span>{" "}{tt(hinweisText(h.code))}
+              {hinweisBezug(h) && <div className="fns">{hinweisBezug(h)}</div>}
+            </div>); })}
+        </div>
+      </section>}
+
+      {plan && plan.blaetter.length > 0 && <section className="sec" data-anker="projektierung-blatt">
+        <div className="sec-h"><span className="sec-n">📐</span><span className="sec-t">{tt("PROJEKTIERUNGSBLATT")} ({plan.blaetter.length})</span>
+          <div className="sec-act no-print"><button className="btn-dark" data-anker="projektierung-blatt-pdf" onClick={blattOeffnen}>{tt("Blatt als PDF (Entwurf)")}</button></div></div>
+        <div className="sec-b">
+          <label className="no-print"><input type="checkbox" checked={absteigend} onChange={(e) => setAbsteigend(e.target.checked)} />{" "}
+            {tt("Im Lageplan fallen die Kilometer von links nach rechts")}</label>
+          <div className="table-scroll"><table className="tbl"><thead><tr>
+            <th>{tt("Gewarnt vor Fahrten in")}</th><th className="r">{tt("Beginn der AS links")}</th><th className="r">{tt("AS links [m]")}</th>
+            <th className="r">{tt("Arbeitsstelle [m]")}</th><th className="r">{tt("AS rechts [m]")}</th><th className="r">{tt("Beginn der AS rechts")}</th>
+            <th className="r">{tt("Warngeber je Richtung")}</th></tr></thead>
+            <tbody>{plan.blaetter.map((b, i) => (
+              <tr key={i}><td>{b.schutzgleise.join(" / ")}</td><td className="r tnum b">{kmText(b.links.beginnKm)}</td><td className="r tnum">{b.links.annaeherungsstreckeM}</td>
+                <td className="r tnum">{b.ausdehnungM}</td><td className="r tnum">{b.rechts.annaeherungsstreckeM}</td><td className="r tnum b">{kmText(b.rechts.beginnKm)}</td>
+                <td className="r tnum">{b.warngeber.jeRichtung}</td></tr>))}
+            </tbody></table></div>
+        </div>
+      </section>}
+
+      {schichten && <section className="sec" data-anker="projektierung-schichten">
+        <div className="sec-h"><span className="sec-n">🔗</span><span className="sec-t">{tt("SCHICHTEN ZU DIESEM PLAN")} ({schichten.schichten.length})</span></div>
+        <div className="sec-b">
+          {!schichten.schichten.length && <div className="hint">{tt("Keine Schicht im Wochenplan nennt diesen Sicherungsplan.")}</div>}
+          {schichten.schichten.map((s) => (
+            <div key={`${s.wi}|${s.bi}|${s.tag}`} className="hint">
+              <span className="tnum">{s.datum}</span>{" · "}{s.baustelle}
+              {s.imZeitraum === false && <>{" "}<span className="kf-chip orange">{tt("außerhalb der Gültigkeit des Plans")}</span></>}
+            </div>))}
+        </div>
+      </section>}
+    </div>
+  );
+}

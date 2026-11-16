@@ -27,7 +27,7 @@ export const ZUSTAND = Object.freeze({ ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pr
 const SPERREND = new Set([
   "kein_sicherungsplan", "mehrere_massnahmen_angekreuzt", "keine_massnahme_angekreuzt", "geschwindigkeit_2_9_fehlt",
   "geschwindigkeit_fehlt", "geschwindigkeit_ueber_grenze", "km_fehlt", "sicherheitsfrist_fehlt",
-  "ngl_massnahme_ohne_regel", "agl_massnahme_ohne_regel",
+  "ngl_massnahme_ohne_regel", "agl_massnahme_ohne_regel", "gleisart_unbekannt",
 ]);
 /** Ce qui se lit sans rien demander. */
 const NUR_INFO = new Set(["mehrere_blaetter_schutzgleis_nennen", "ausgabe_unbekannt"]);
