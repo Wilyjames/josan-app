@@ -106,7 +106,8 @@ export function AllesZurSchicht({ ms, chatUngelesen = 0, onChat, onDokument, sta
   useEffect(() => { zuRef.current = () => setOffen(null); });   // la fermeture DU MOMENT, hors rendu (jamais l'ancienne fonction)
   useEffect(() => {
     if (!offen || typeof document === "undefined") return undefined;
-    if (barrierefreiAn()) return sheetOeffnen({ doc: document, zuRef, knopf: xRef.current });   // EIN : une seule ecoute d'Echap pour la vie de la feuille, focus sur « Schliessen », rendu a l'element d'avant const esc = (ev) => { if (ev.key === "Escape") setOffen(null); }; document.addEventListener("keydown", esc); return () => document.removeEventListener("keydown", esc);   // AUS : l'Echap d'aujourd'hui, mot pour mot
+    if (barrierefreiAn()) return sheetOeffnen({ doc: document, zuRef, knopf: xRef.current });   // EIN : une seule ecoute d'Echap pour la vie de la feuille, focus sur « Schliessen », rendu a l'element d'avant
+    const esc = (ev) => { if (ev.key === "Escape") setOffen(null); }; document.addEventListener("keydown", esc); return () => document.removeEventListener("keydown", esc);   // AUS : l'Echap d'aujourd'hui, mot pour mot
   }, [offen]);
   const zeilen = alleszurSchichtZeilen(ms, { chatUngelesen });
   if (!zeilen.length) return null;
