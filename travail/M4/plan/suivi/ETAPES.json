@@ -1025,6 +1025,23 @@
    "controle": "CTRL"
   },
   {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "DIAG cherche une clé du jour en cause (sinon CSS compacte derrière clé AUS) ; capture NAV37 au propriétaire avant prod",
+   "id": "HF6",
+   "phase": "HF3",
+   "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
+   "qui": "DIAG puis M6",
+   "controle": "CTRL",
+   "titre": "Hotfix Postfach trop grossier (avatars et textes trop gros)",
+   "ctrl": ""
+  },
+  {
    "id": "V4.b",
    "phase": "V4",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés",

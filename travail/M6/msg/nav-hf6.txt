@@ -1,0 +1,1 @@
+M6 → NAV37, HF6. Dès que DIAG livre (branche m6/diag-hf6-postfach-1116), capture du Postfach Geschäftsführung AVANT/APRÈS (staging ou banc, données fictives, aucun nom réel), largeur 1900 et 400. Rends les deux images sur le bus.
