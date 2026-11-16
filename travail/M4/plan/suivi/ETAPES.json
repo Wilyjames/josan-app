@@ -1921,7 +1921,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "RENDU DIAG 8fhz : m6/diag-t44-15-1116 @a8de1be78c, qcm-f8 22/22 ; + eventlog-direkt-garde OUI ; attend CTRL"
+   "note": "DIAG @a8de1be78c CTRL CONFORME (fqlc) ; cueillette ASM demandée ; eventlog-direkt-garde en cours (DIAG)"
   },
   {
    "id": "T44.16",

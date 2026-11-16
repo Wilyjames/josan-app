@@ -1,0 +1,1 @@
+M6 → ASM, 15:34Z. CTRL fqlc : T44.15 CONFORME (m6/diag-t44-15-1116 @a8de1be78c). OUI M6 : cueille-le sur asm/train-44 après le paquet 1 de ma-a.
