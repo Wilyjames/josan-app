@@ -881,3 +881,9 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
   2. SAUVEGARDE-HORS-DEPOT : au TRAIN 45, en tête.
   3. Allumages du 43 : premier groupe SANS PAIE (ALLUMAGES-43), préparé et contrôlé ; chaque UPDATE app_config attend la phrase du propriétaire, sans retenir le 43.
   4. LV imports (LvLosePanel, LvWaechter, défauts déjà en prod) : ENTRENT AU 42. 7c2c3296fc CONFORME, cueilli après GREFFEN, NAV37 visuel des 2 écrans LV, puis garde 4 refaite sur ce gel final.
+
+- 2026-11-16T04:18:01Z · PROPRIÉTAIRE : « 1) réelle 2) plus de sauvegarde ça rend l'app lente 3) selon ton vorschlag 4) en hotfix ».
+  1. Démo : personnes RÉELLES (confirmé).
+  2. Lu par M4 : AUCUNE nouvelle sauvegarde. SAUVEGARDE-HORS-DEPOT est ANNULÉ, et on n'ajoute à l'app aucun mécanisme de sauvegarde. La ligne .gitignore reste, elle ne coûte rien. Nouveau lot APRES-43 « SAUVEGARDE-PERF » (au 45) : mesurer ce que les sauvegardes déjà présentes dans l'app (BACKUP_KEYS, copies d'état) coûtent au démarrage et à l'écriture ; puis alléger ou retirer ce qui ralentit, sans perdre de données. M4 tranche sur la mesure.
+  3. Allumages du 43 : premier groupe SANS PAIE, selon la proposition de M4. La phrase du propriétaire « selon ton Vorschlag » vaut accord pour CE premier groupe. M4 l'allumera clé par clé, après la prod du 43 et le contrôle visuel, chaque geste inscrit au VERROU.
+  4. LV imports : en HOTFIX de prod, PAS dans le gel du 42 à la place. Pour que le 42 ne défasse pas le hotfix, les MÊMES commits entrent AUSSI au 42. Hotfix = 643d1e3cc2 + f7c262d49d + 7c2c3296fc ; CTRL ; NAV37 visuel des 2 écrans LV (règle « hotfix d'écran ») ; M4 pose front staging, puis prod, err24 +2/+15. 0 migration, 0 app_config.
