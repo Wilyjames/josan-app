@@ -12,10 +12,11 @@
 --  magasin KV (`src/modules/projektierung/repository.js`).
 --
 --  LE FAIT. Un dossier de Projektierung vit aujourd'hui dans le magasin KV,
---  une clef par dossier (`state:projektierung_dossier_<id>`), avec une liste
+--  une clef par dossier (famille `projektierung:dossier:<id>`), avec une liste
 --  légère (`state:projektierung_index`) et les réglages de la maison
 --  (`state:projektierung_regelwerk`). Les deux tables ci-dessous en sont la
---  forme par ligne.
+--  forme par ligne. Le droit serveur de ces clefs KV est posé par la migration
+--  20261116100000_projektierung_kv_rechte.sql (16.11.2026).
 --
 --  ① `projektierung_dossiers` : UNE LIGNE PAR DOSSIER. Les colonnes simples
 --    sont ce que la liste montre (numéro du Sicherungsplan, état, version,
@@ -46,19 +47,27 @@
 --  vit dans `dossier.js`, la porte du magasin la répète, et la contrainte
 --  `projektierung_dossiers_vier_augen` la tient dans la table.
 --
---  LES DROITS SONT CEUX DU WOCHENPLAN, SANS EN INVENTER D'AUTRES (concept,
---  section 10 : « écriture réservée aux rôles de planification, lecture aux
---  profils qui voient le Wochenplan ») : `plan.select` lit, `plan.write`
---  écrit. Un droit propre au module attend la réponse à la question 11.
+--  LES DROITS SONT CEUX DES CLEFS KV, MOT POUR MOT (migration 20261116100000,
+--  concept section 10 quater) : lecture ET écriture aux profils qui écrivent le
+--  Wochenplan, par le droit nommé `schreiben.plan` (standard master, chefin,
+--  einsatzleiter, et la surcharge des Stammdaten) ; rien pour les autres.
+--  PAS `plan.select` ni `plan.write`, que ce fichier portait avant le 16.11 :
+--  `plan.select` ouvrirait les dossiers à tous les profils qui voient le
+--  Wochenplan, et `plan.write` est aussi donné à teamleiter,
+--  materialwirtschaft, kraftstoff, fuhrpark et ln_manager pour la RLS du
+--  planning (20260718990000) — cinq profils qui ne voient pas le module. Deux
+--  étages qui ne donnent pas le même droit sur la même donnée divergent le
+--  jour de la bascule. Un droit propre au module attend la question 11.
 --
 --  LES CLASSES. Un dossier est de la SAISIE : `betrieb`. Les réglages de la
 --  maison sont du PARAMÉTRAGE : `referenz`, ils restent à la sortie d'usine.
---  La clef d'origine des dossiers reste NULLE pour l'instant, et c'est dit :
---  les dossiers vivent dans une FAMILLE de clefs, que la sortie d'usine
---  (`KOMPLETT_LEEREN`) et la sauvegarde ne nomment pas encore. Elle se posera
---  le jour où ces listes connaîtront la famille, pas avant : une table de
---  saisie qui se réclamerait d'une clef que la sortie d'usine ne vide pas
---  ferait diverger les deux étages.
+--  La clef d'origine des dossiers est `state:projektierung_index` : depuis le
+--  16.11.2026 la sortie d'usine le vide (`KOMPLETT_LEEREN`,
+--  src/modules/demo/global.js) et efface par lui chaque dossier de la famille
+--  `projektierung:dossier:<id>` ; la sauvegarde l'emporte de la même façon
+--  (src/lib/backup.js). Les deux étages disent donc la même chose : la clef
+--  part, la table est de la saisie (garde wache2 ①). `state:projektierung_regelwerk`
+--  n'est PAS dans `KOMPLETT_LEEREN` : sa table reste `referenz`.
 --
 --  IDEMPOTENTE : `create table if not exists`, `create index if not exists`,
 --  `drop policy if exists`, `on conflict`. Rejouée, elle ne lève pas et ne
@@ -74,7 +83,8 @@
 -- ① ---------------------------------------------------------------------------
 create table if not exists public.projektierung_dossiers (
   -- L'identifiant du dossier, celui que l'application lui a donné et qui
-  -- termine le nom de sa clef KV. Rangé tel quel : une seule forme se compare.
+  -- termine le nom de sa clef KV (projektierung:dossier:<id>). Rangé tel quel :
+  -- une seule forme se compare.
   id              text primary key,
   nummer          text not null,                          -- numéro du Sicherungsplan (modell.kopf.nummer)
   zustand         text not null default 'entwurf'
@@ -128,8 +138,8 @@ create index if not exists projektierung_dossiers_zustand_idx on public.projekti
 create index if not exists projektierung_dossiers_geaendert_idx on public.projektierung_dossiers (geaendert);
 
 comment on table public.projektierung_dossiers is
-  'Un dossier de Projektierung par ligne (concept du 16.11.2026, section 10). Forme par ligne du magasin KV '
-  'state:projektierung_dossier_<id>. Le PDF du Sicherungsplan n y est pas : seulement son nom et son empreinte.';
+  'Un dossier de Projektierung par ligne (concept du 16.11.2026, section 10). Forme par ligne de la famille KV '
+  'projektierung:dossier:<id>. Le PDF du Sicherungsplan n y est pas : seulement son nom et son empreinte.';
 comment on column public.projektierung_dossiers.revision is
   'Compteur du rangement : +1 a chaque ecriture. Une ecriture oppose la revision qu elle a lue ; differente, elle est refusee.';
 comment on column public.projektierung_dossiers.geprueft_plan is
@@ -145,11 +155,11 @@ alter table public.projektierung_dossiers enable row level security;
 
 drop policy if exists projektierung_dossiers_select on public.projektierung_dossiers;
 create policy projektierung_dossiers_select on public.projektierung_dossiers for select to authenticated
-  using ((select public.authorize('plan.select')));
+  using ((select public.authorize('schreiben.plan')));
 drop policy if exists projektierung_dossiers_schreiben on public.projektierung_dossiers;
 create policy projektierung_dossiers_schreiben on public.projektierung_dossiers for all to authenticated
-  using ((select public.authorize('plan.write')))
-  with check ((select public.authorize('plan.write')));
+  using ((select public.authorize('schreiben.plan')))
+  with check ((select public.authorize('schreiben.plan')));
 
 revoke all on public.projektierung_dossiers from anon;
 grant select, insert, update, delete on public.projektierung_dossiers to authenticated;
@@ -181,26 +191,27 @@ alter table public.projektierung_regelwerk enable row level security;
 -- suppression, donc une version rangée ne se réécrit pas par la porte REST.
 drop policy if exists projektierung_regelwerk_select on public.projektierung_regelwerk;
 create policy projektierung_regelwerk_select on public.projektierung_regelwerk for select to authenticated
-  using ((select public.authorize('plan.select')));
+  using ((select public.authorize('schreiben.plan')));
 drop policy if exists projektierung_regelwerk_einfuegen on public.projektierung_regelwerk;
 create policy projektierung_regelwerk_einfuegen on public.projektierung_regelwerk for insert to authenticated
-  with check ((select public.authorize('plan.write')));
+  with check ((select public.authorize('schreiben.plan')));
 
 revoke all on public.projektierung_regelwerk from anon;
 grant select, insert on public.projektierung_regelwerk to authenticated;
 
 -- ---------------------------------------------------------------------------
---  LES CLASSES. La clef d'origine des dossiers reste nulle (voir l'en-tête) ;
---  celle des réglages est nommée, et elle n'est pas dans la sortie d'usine.
+--  LES CLASSES. La clef d'origine des dossiers est leur index, que la sortie
+--  d'usine vide (voir l'en-tête) ; celle des réglages est nommée, et elle
+--  n'est pas dans la sortie d'usine.
 -- ---------------------------------------------------------------------------
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
 values
   ('projektierung_dossiers', 'betrieb',
    'Concept Projektierung du 16.11.2026, section 10. Un dossier est de la saisie : un Sicherungsplan lu, les corrections '
    'du Planer, les alertes acquittees, le controle du Planpruefer. Il part a la sortie d usine et entre dans la sauvegarde. '
-   'Clef d origine non posee : les dossiers vivent dans la famille state:projektierung_dossier_<id>, que les listes de la '
-   'sortie d usine et de la sauvegarde ne nomment pas encore.',
-   null),
+   'Clef d origine : state:projektierung_index, que la sortie d usine vide (KOMPLETT_LEEREN) et par lequel elle efface '
+   'chaque dossier de la famille projektierung:dossier:<id>.',
+   'state:projektierung_index'),
   ('projektierung_regelwerk', 'referenz',
    'Concept Projektierung du 16.11.2026, sections 10 et 12 bis. Les reglages de la maison (Sicherheitszuschlag, ecart des '
    'Warngeber, facon de calculer l Annaeherungsstrecke) sont du parametrage : ils restent a la sortie d usine. Aucune '

@@ -1,0 +1,23 @@
+# Projektierung — src/modules/demo/global.js : 5 lignes remplacées 1:1 (aucune ligne ajoutée)
+# À poser par le porteur A.mig avec supabase/migrations/20261116100000_projektierung_kv_rechte.sql (contenu : mig-kv-rechte.sql).
+# Bancs qui en dépendent sur m6/projektierung-conception : src/modules/projektierung/__tests__/sicherung.test.js (5), droit-serveur-pglite.test.js
+
+diff --git a/src/modules/demo/global.js b/src/modules/demo/global.js
+index f87548d584..ea10d23444 100644
+--- a/src/modules/demo/global.js
++++ b/src/modules/demo/global.js
+@@ -194 +194 @@ async function demoWeltFotografieren(akteur) {
+-  }
++  } for (const id of fileindexIds(await sGet("state:projektierung_index", []))) { const v = await sGet("projektierung:dossier:" + id, null); if (v != null) { await sSet("demo:projektierung:dossier:" + id, tief(v)); kopierteDateien++; } }   // 16.11.2026 · Projektierung : la troisième famille portée par un index (un dossier par clé) est photographiée comme les deux autres — sans elle, l'index copié par BACKUP_KEYS nommerait des dossiers que la démo n'a pas
+@@ -467 +467 @@ export const KOMPLETT_LEEREN = [
+-  "state:fileindex",                             // les blobs file: partent avec (§2bis)
++  "state:projektierung_index", "state:fileindex",                             // les blobs file: partent avec (§2bis) ; 16.11.2026 · Projektierung : l'index des dossiers part, et chaque blob projektierung:dossier:* avec lui (§2bis aussi) — ce sont des SAISIES. Les réglages de la maison (state:projektierung_regelwerk) se PARAMÈTRENT : ils RESTENT, comme unterkunft_regeln et fahrgemeinschaft_regeln juste au-dessus. Nommée par la migration 20261116100000 (garde des deux étages ④)
+@@ -480 +480 @@ const LEER_LISTE = new Set([
+-  "state:lnanfragen", "state:fileindex",
++  "state:lnanfragen", "state:fileindex", "state:projektierung_index",   // 16.11.2026 · Projektierung : l'index des dossiers est une LISTE (repository.js `indexAus`)
+@@ -560 +560 @@ export async function demoRaumLeeren() {
+-  for (const fileId of fileindexIds(await beideIndizes("state:fileindex"))) await leer("file:" + fileId);   // 11.11.2026 : idem, lignes anciennes { id, name }
++  for (const fileId of fileindexIds(await beideIndizes("state:fileindex"))) await leer("file:" + fileId); for (const id of fileindexIds(await beideIndizes("state:projektierung_index"))) await leer("projektierung:dossier:" + id);   // 11.11.2026 : idem, lignes anciennes { id, name } · 16.11.2026 · Projektierung : les dossiers de l'espace démo partent par le même chemin (l'index des DEUX mondes)
+@@ -717 +717 @@ export async function werksReset(akteur, rolle, grund) {
+-  }
++  } for (const id of fileindexIds(await sGet("state:projektierung_index", []))) { if ((await sGet("projektierung:dossier:" + id, null)) == null) continue; await sSet("projektierung:dossier:" + id, null); geloeschteBlobs++; }   // 16.11.2026 · Projektierung : même loi que les deux boucles au-dessus — l'index est le chemin que la SAUVEGARDE a suivi (backup.js `mitnehmen`), donc tout dossier effacé ici est dans la photo ; l'index lui-même se vide à l'étape 2 (KOMPLETT_LEEREN). On ne compte que ce qui existait
