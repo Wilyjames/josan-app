@@ -38,7 +38,7 @@
 //    · `zeichnungenSetzen`      le dessin laisse lui aussi sa ligne au fil.
 //  Tous rendent `{ dossier }` ou `{ fehler }`, sans rien muter.
 // ============================================================
-import { erkannteWerte, planen } from "./logic.js";
+import { blattGleise, erkannteWerte, planen } from "./logic.js";
 import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js";
 import { PARAMETER, regelwerk } from "./regelwerk.js";
 import { prueflisteAuswerten } from "./pruefliste.js";
@@ -80,7 +80,7 @@ const NUR_INFO = new Set([
   "sh2_ausserhalb_tunnel", "el6_standort_nach_betra", "posten_wandern_mit", "posten_sicht_fehlt",
   // 16.11.2026 : le schéma tronqué, les autres comptages des Warngeber, une valeur de feuille
   // saisie à la main (elle se voit), la liste de contrôle pas encore lue.
-  "schema_gleisbild_gekuerzt", "warngeber_hausregel_anders", "warngeber_andere_zaehlungen", "blatt_wert_eingegeben",
+  "schema_gleisbild_gekuerzt", "warngeber_hausregel_anders", "warngeber_andere_zaehlungen", "warngeber_wie_blaetter", "blatt_wert_eingegeben",
   "pruefliste_nicht_gelesen", "pruefliste_pruefer_offen",
   // Le besoin en matériel (bedarf.js) : ce que son tableau marque « info ».
   ...Object.keys(BEDARF_HINWEIS_ART).filter((c) => BEDARF_HINWEIS_ART[c] === "info"),
@@ -349,6 +349,9 @@ export const BLATT_FELDER = Object.freeze({
   zuschlagS: { art: "zahl", min: PARAMETER.sicherheitszuschlagS.min, max: PARAMETER.sicherheitszuschlagS.max, einheit: "s", quelle: PARAMETER.sicherheitszuschlagS.quelle },
   raeumzeitS: { art: "zahl", min: PARAMETER.raeumzeitNglS.min, max: PARAMETER.raeumzeitNglS.max, einheit: "s", quelle: PARAMETER.raeumzeitNglS.quelle },
   zentraleOrt: { art: "text", max: 200, quelle: Q_EINGABE },
+  // « Von und Nach » des deux bouts (gare, signal) : lus dans l'Abschnitt 1 quand il les nomme, sinon saisis.
+  vonLinks: { art: "text", max: 80, quelle: Q_EINGABE },
+  nachRechts: { art: "text", max: 80, quelle: Q_EINGABE },
   wandernd: { art: "ja_nein", quelle: Q_EINGABE },
   besonderheiten: { art: "text", max: 2000, quelle: Q_EINGABE },
 });
@@ -371,8 +374,8 @@ export function blattWertSetzen(dossier, { blatt, feld, wert, akteur, zeit }) {
   if (dossier.archiv) return { fehler: "archiv_nur_lesen" };
   const def = BLATT_FELDER[feld];
   if (!def) return { fehler: "feld_unbekannt" };
-  const namen = new Set((dossier.modell.gleise || []).map((g) => g.name || `${g.art}${g.nr}`));
-  if (typeof blatt !== "string" || !blatt || !blatt.split(" / ").every((n) => namen.has(n))) return { fehler: "blatt_unbekannt" };
+  // La clé se décompose en noms de voies connus (un nom réel contient lui-même « / »).
+  if (!blattGleise(blatt, (dossier.modell.gleise || []).map((g) => g.name || `${g.art}${g.nr}`))) return { fehler: "blatt_unbekannt" };
   const loeschen = wert === undefined || wert === null;
   if (!loeschen && !blattWertGueltig(def, wert)) return { fehler: def.art === "text" || def.art === "ja_nein" ? "wert_ungueltig" : "wert_ausserhalb_regel" };
   const basis = geoeffnet(dossier, akteur, zeit);
@@ -408,6 +411,8 @@ export function blattFelder(plan) {
       zuschlagS: [b.zuschlagS ?? null, "berechnet"],
       raeumzeitS: [b.raeumzeitS ?? null, gelesenRaeum ? "gelesen" : "berechnet"],
       zentraleOrt: [b.zentrale ?? null, "berechnet"],
+      vonLinks: [(b.vonNach && b.vonNach[0]) || null, "gelesen"],
+      nachRechts: [(b.vonNach && b.vonNach[1]) || null, "gelesen"],
       wandernd: [Boolean(b.wanderndeBaustelle), "gelesen"],
       besonderheiten: [b.besonderheiten ?? null, "berechnet"],
     };

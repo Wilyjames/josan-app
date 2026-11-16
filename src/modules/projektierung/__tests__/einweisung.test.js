@@ -46,7 +46,7 @@ describe("einweisung · la fiche d'une Schicht", () => {
 
   it("Warnsystem, postes, comportement : repris du plan, rien d'inventé", () => {
     const e = fiche(geprueft(neu()), schicht("2026-03-12"));
-    expect(e.warnsystem.blaetter[0]).toMatchObject({ einschaltung: "HFE", warngeberGesamt: 28, warngeberJeRichtung: 14, /* ⌈840 ÷ 30⌉ = 28 → 14 + 14 */ zentrale: "bei den Versicherten", warnsignal: "WA2" });
+    expect(e.warnsystem.blaetter[0]).toMatchObject({ einschaltung: "HFE", warngeberGesamt: 2, warngeberJeRichtung: 1, /* wandernd, 60 m → punktuelle Warnung : 1 + 1 */ zentrale: "bei den Versicherten", warnsignal: "WA2" });
     // Le plan d'école ne nomme ni Ro 1, ni Ro 2, ni Ro 3 : la fiche le dit, elle n'en choisit pas un.
     expect(e.warnsystem.roSignale).toEqual([]);
     expect(e.hinweise.find((h) => h.code === "ro_signal_nicht_im_plan")).toMatchObject({ wortlaut: "Ro 5" });

@@ -283,7 +283,21 @@ describe("propriétés · Warngeber", () => {
     for (const abstandWarngeberM of [30, 27]) {
       let vor = 0;
       for (let laengeM = 0; laengeM <= 5000; laengeM += 10) {
-        const b = rechnen({ laengeM, art: "fest", optionen: { abstandWarngeberM } }).plan.blaetter[0];
+        const wg = rechnen({ laengeM, art: "fest", optionen: { abstandWarngeberM } }).plan.blaetter[0].warngeber;
+        // Défaut « punktuell », chantier fest : max(2, ⌊L ÷ Abstand⌋), arrondi à la paire (attente refaite à la main).
+        const haus = Math.max(2, Math.floor(laengeM / abstandWarngeberM + 1e-9));
+        expect(wg.gesamt).toBe(Math.ceil(haus / 2) * 2);
+        expect(wg.gesamt).toBeGreaterThanOrEqual(vor);
+        vor = wg.gesamt;
+      }
+    }
+  });
+
+  it("règle « Annäherungsstrecke ÷ Abstand » réglée au dossier : le nombre ne bouge pas de 0 m à 5 km (30 m et 27 m)", () => {
+    for (const abstandWarngeberM of [30, 27]) {
+      let vor = 0;
+      for (let laengeM = 0; laengeM <= 5000; laengeM += 10) {
+        const b = rechnen({ laengeM, art: "fest", optionen: { abstandWarngeberM, warngeberZaehlung: "annaeherung" } }).plan.blaetter[0];
         const wg = b.warngeber;
         // Règle du propriétaire (16.11.2026) : ⌈plus longue AS ÷ Abstand⌉, la longueur n'y entre pas :
         // le nombre est le même de 0 m à 5 km (attente refaite à la main, pas lue dans le code).
@@ -294,12 +308,28 @@ describe("propriétés · Warngeber", () => {
     }
   });
 
-  it("la liste de matériel suit la feuille : même nombre de Warngeber, une Zentrale", () => {
+  // DÉFAUT 6 — logic.js planen(), appel de systemPlanung : `warnlaengeM` n'est retenu que pour les comptages
+  // autres que "annaeherung"/"eingegeben" ; sous le défaut "punktuell" avec grund "punktuelle_warnung" (1 + 1),
+  // la liste de matériel recompte d'après la longueur (wandernd 400 m → ⌊400 ÷ 30⌋ = 13 → 14 ; 5000 m → 166)
+  // alors que la feuille porte 2. Le banc dit ce qui devrait être vrai.
+  it("corrigé (DÉFAUT 6) · la liste de matériel suit la feuille : même nombre de Warngeber, une Zentrale", () => {
     for (const laengeM of [10, 60, 400, 5000]) {
       for (const system of Object.keys(PROFILE)) {
         const b = rechnen({ laengeM, system }).plan.blaetter[0];
         expect(b.stueckliste.warngeber.gesamt).toBe(b.warngeber.gesamt);
         expect(b.stueckliste.zentralen).toBeGreaterThanOrEqual(1);
+      }
+    }
+  });
+
+  it("la liste de matériel suit la feuille sous la règle « Annäherungsstrecke ÷ Abstand » et sur chantier fest", () => {
+    for (const laengeM of [10, 60, 400, 5000]) {
+      for (const system of Object.keys(PROFILE)) {
+        for (const spec of [{ optionen: { warngeberZaehlung: "annaeherung" } }, { art: "fest" }]) {
+          const b = rechnen({ laengeM, system, ...spec }).plan.blaetter[0];
+          expect(b.stueckliste.warngeber.gesamt).toBe(b.warngeber.gesamt);
+          expect(b.stueckliste.zentralen).toBeGreaterThanOrEqual(1);
+        }
       }
     }
   });

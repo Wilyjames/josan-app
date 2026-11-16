@@ -44,7 +44,7 @@ const NAME = Object.freeze({
   sicherheitszuschlagS: "Sicherheitszuschlag", raeumzeitNglS: "Räumzeit im Nachbargleis", raeumzeitAglS: "Räumzeit im Arbeitsgleis",
   asVerfahren: "Verfahren der Annäherungsstrecke", stufeKmh: "Geschwindigkeitsstufe", laVerfahren: "Langsamfahrstelle",
   maschinenWarnanlageM: "Zuschlag maschineneigene Warnanlage", maschineneigeneWarnanlage: "Maschineneigene Warnanlage",
-  handschalterVerlaengerung: "Verlängerung bei Handschalter", abstandWarngeberM: "Abstand der Warngeber",
+  handschalterVerlaengerung: "Verlängerung bei Handschalter", abstandWarngeberM: "Abstand der Warngeber", abstandWarngeberMaschineM: "Abstand der Warngeber auf Maschinen",
   faUeberstandM: "Überstand der Festen Absperrung", faElementLaengeM: "Länge eines Elements", faPfostenAbstandM: "Abstand der Pfosten",
   faHoeheMinM: "Mindesthöhe der Festen Absperrung",
 });
@@ -190,8 +190,11 @@ function eingabeZeile(name, e, einheit) {
 export function warngeberWeg(plan, blatt = null) {
   const laenge = plan.arbeitsstelle ? plan.arbeitsstelle.laengeM : null;
   const eingaben0 = (blatt && blatt.eingaben) || {};
-  const abstand = eingaben0.abstandM ? eingaben0.abstandM.wert : ((plan.regelwerk || {}).werte || {}).abstandWarngeberM;
-  const abstandZeile = eingaben0.abstandM ? eingabeZeile("Abstand der Warngeber", eingaben0.abstandM, "m") : einstellung(plan, "abstandWarngeberM");
+  const werte0 = (plan.regelwerk || {}).werte || {};
+  // Sur machine la feuille porte l'écart de la machine (27 m) : le Rechenweg suit la feuille.
+  const maschine = !eingaben0.abstandM && blatt && blatt.warngeber && blatt.warngeber.grund === "auf_maschinen" && blatt.warngeber.abstandM === werte0.abstandWarngeberMaschineM;
+  const abstand = eingaben0.abstandM ? eingaben0.abstandM.wert : maschine ? werte0.abstandWarngeberMaschineM : werte0.abstandWarngeberM;
+  const abstandZeile = eingaben0.abstandM ? eingabeZeile("Abstand der Warngeber", eingaben0.abstandM, "m") : einstellung(plan, maschine ? "abstandWarngeberMaschineM" : "abstandWarngeberM");
   // Nombre saisi à la main par sens (« punktuelle Warnung » : 1 + 1) : pas de formule, qui et quand.
   if (blatt && blatt.warngeber && blatt.warngeber.zaehlung === "eingegeben") {
     const r = blatt.warngeber.richtung;
@@ -223,6 +226,21 @@ export function warngeberWeg(plan, blatt = null) {
           schritt("Aufteilung je Richtung", "die Seite mit der längeren Annäherungsstrecke zuerst, Summe = insgesamt", `${zahlText(wa.richtung.links)} + ${zahlText(wa.richtung.rechts)}`, wa.gesamt, "Stück", q, { block: "rundung", gegenprobe: true }),
         ] };
     }
+  }
+  // Comptage des feuilles signées (défaut) : chantier mobile ou ponctuel → Warnung ponctuelle, un Warngeber par sens.
+  if (blatt && blatt.warngeber && blatt.warngeber.zaehlung === "punktuell" && blatt.warngeber.grund === "punktuelle_warnung") {
+    const je = STANDARD.warngeberJeRichtung;
+    const q = PARAMETER.warngeberZaehlung.quelle;
+    const as = blatt.warngeber.annaeherungsstreckeM;
+    const vergleich = istZahl(as) && istZahl(blatt.warngeber.nachAnnaeherung)
+      ? [schritt("Zum Vergleich: Annäherungsstrecke ÷ Abstand", "Annäherungsstrecke ÷ Abstand, aufgerundet (nicht angewandt)", `${zahlText(as)} ÷ ${zahlText(abstand)}`, blatt.warngeber.nachAnnaeherung, "Stück", q, { block: "rundung", gegenprobe: true, bedingung: "nur zum Vergleich; in den Rechenregeln des Hauses einschaltbar" })] : [];
+    return { formelTitel: "Warngeber = punktuelle Warnung, einer je Richtung", roh: null, vorgabe: true, ergebnis: blatt.warngeber.gesamt, einheit: "Stück",
+      eingaben: [{ name: "Art der Arbeitsstelle", wert: plan.arbeitsstelle && plan.arbeitsstelle.art === "punktuell" ? "punktuell" : "wandernd", einheit: "", herkunft: "aus dem Sicherungsplan gelesen", eigen: false, quelle: Q_PLAN_1 }, abstandZeile],
+      schritte: [
+        schritt("Warngeber je Richtung", "punktuelle Warnung im Arbeitsbereich: die Warngeber wandern mit den Beschäftigten", zahlText(je), je, "Stück", q, { bedingung: "wie auf den unterschriebenen Blättern des Hauses" }),
+        schritt("Warngeber insgesamt", "je Richtung × 2", `${zahlText(je)} × 2`, blatt.warngeber.gesamt, "Stück", q, { block: "rundung" }),
+        ...vergleich,
+      ] };
   }
   const eingaben = [
     { name: "Länge der zu warnenden Arbeitsstelle", wert: laenge, einheit: "m", herkunft: "aus dem Sicherungsplan gelesen", eigen: false, quelle: Q_PLAN_1 },

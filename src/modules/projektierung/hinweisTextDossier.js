@@ -42,6 +42,7 @@ export const DOSSIER_TEXT = Object.freeze({
 export const BLATT_FELD_WORT = Object.freeze({
   warngeberLinks: "Warngeber linke Seite", warngeberRechts: "Warngeber rechte Seite", abstandM: "Abstand der Warngeber",
   zuschlagS: "Sicherheitszuschlag", raeumzeitS: "Räumzeit", zentraleOrt: "Aufbauort der Zentrale",
+  vonLinks: "Von und Nach, linke Seite", nachRechts: "Von und Nach, rechte Seite",
   wandernd: "Wandernde Baustelle", besonderheiten: "Besonderheiten",
 });
 
@@ -75,7 +76,7 @@ export const PARAMETER_WORT = Object.freeze({
   handschalterVerlaengerung: "Zuschlag bei Handschalter im nicht gesperrten Gleis",
   vMaxAbsperrpostenKmh: "Höchste Geschwindigkeit im Nachbargleis für Absperrposten",
   vMaxAglNichtGesperrtKmh: "Höchste Geschwindigkeit im nicht gesperrten Arbeitsgleis",
-  abstandWarngeberM: "Abstand der Warngeber",
+  abstandWarngeberM: "Abstand der Warngeber", abstandWarngeberMaschineM: "Abstand der Warngeber auf Maschinen",
   warngeberZaehlung: "Zählung der Warngeber",
   warngeberJeRichtungMin: "Warngeber je Richtung, mindestens",
   warnsignalpegelDbA: "Warnsignalpegel",

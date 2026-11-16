@@ -300,10 +300,10 @@ describe("scénarios · chaque profil de systeme.js", () => {
         expect(abgelehnt).toEqual([]);
         const b = plan.blaetter[0];
         expect(b.system.id).toBe(id);
-        // Règle du propriétaire : 110 km/h, 25 s → AS 840 m (Anhang 4.1) ; ⌈840 ÷ 30⌉ = 28, 14 par direction
-        expect(b.warngeber).toMatchObject({ gesamt: 28, jeRichtung: 14 });
+        // wandernd, 60 m, pas de Warngeber sur machine → punktuelle Warnung : 1 + 1
+        expect(b.warngeber).toMatchObject({ gesamt: 2, jeRichtung: 1 });
         expect(b.stueckliste).toBeTruthy();
-        expect(b.stueckliste.warngeber.gesamt).toBe(28);
+        expect(b.stueckliste.warngeber.gesamt).toBe(2);
         expect(codes(plan)).not.toContain("system_profil_unbekannt");
         // Un système qui n'est pas une installation de pleine voie le dit.
         if (PROFILE[id].typ !== "atws") expect(codes(plan)).toContain("system_nicht_als_feldanlage");
@@ -342,19 +342,24 @@ describe("scénarios · longueur de l'Arbeitsstelle", () => {
   it("très courte (10 m) : deux Warngeber au moins, distances intactes", () => {
     const { plan } = rechnen({ km: [12.4, 12.41], laengeM: 10, art: "fest", v: 120 });
     const b = plan.blaetter[0];
-    // ⌈840 ÷ 30⌉ = 28 (la longueur de 10 m n'y entre pas) ; 12,410 + 0,840 = 13,250
-    expect(b.warngeber).toMatchObject({ gesamt: 28, jeRichtung: 14 });
+    // fest, 10 m : max(2, ⌊10 ÷ 30⌋ = 0) = 2 → 1 + 1 ; 12,410 + 0,840 = 13,250
+    expect(b.warngeber).toMatchObject({ gesamt: 2, jeRichtung: 1 });
     expect([b.ausdehnungM, b.links.beginnKm, b.rechts.beginnKm]).toEqual([10, 11.56, 13.25]);
   });
 
   it("très longue (5 km) : 166 Warngeber, et le calcul le dit", () => {
     const { plan } = rechnen({ km: [10, 15], laengeM: 5000, art: "fest", v: 120 });
     const b = plan.blaetter[0];
-    // ⌈840 ÷ 30⌉ = 28 → 14 par direction, même pour 5 km ; 10,000 − 0,840 = 9,160 ; 15,000 + 0,840 = 15,840
-    expect(b.warngeber).toMatchObject({ gesamt: 28, jeRichtung: 14 });
+    // fest, 5000 m : ⌊5000 ÷ 30⌋ = 166 → 83 + 83 ; 10,000 − 0,840 = 9,160 ; 15,000 + 0,840 = 15,840
+    expect(b.warngeber).toMatchObject({ gesamt: 166, jeRichtung: 83, grund: "laenge" });
     expect([b.ausdehnungM, b.links.beginnKm, b.rechts.beginnKm]).toEqual([5000, 9.16, 15.84]);
-    // Pour comparer : Hausregel ⌊5000 ÷ 30⌋ = 166 ; Aufstellregel ⌈5000 ÷ 30⌉ + 1 = 167 + 1 = 168.
-    expect(plan.hinweise).toContainEqual({ code: "warngeber_andere_zaehlungen", gesamt: 28, hausregel: 166, aufstellregel: 168 });
+    // Le Hinweis informatif dit le nombre posé et ce que donnerait ⌈840 ÷ 30⌉ = 28.
+    expect(plan.hinweise).toContainEqual({ code: "warngeber_wie_blaetter", gesamt: 166, nachAnnaeherung: 28, grund: "laenge", abstandM: 30 });
+    // Règle « Annäherungsstrecke ÷ Abstand » réglée au dossier : ⌈840 ÷ 30⌉ = 28 → 14 par direction, même pour 5 km ;
+    // pour comparer : Hausregel ⌊5000 ÷ 30⌋ = 166 ; Aufstellregel ⌈5000 ÷ 30⌉ + 1 = 167 + 1 = 168.
+    const nachAs = rechnen({ km: [10, 15], laengeM: 5000, art: "fest", v: 120, optionen: { warngeberZaehlung: "annaeherung" } }).plan;
+    expect(nachAs.blaetter[0].warngeber).toMatchObject({ gesamt: 28, jeRichtung: 14 });
+    expect(nachAs.hinweise).toContainEqual({ code: "warngeber_andere_zaehlungen", gesamt: 28, hausregel: 166, aufstellregel: 168 });
   });
 
   it("chantier ponctuel (von = bis) : la feuille se calcule, les deux Beginn s'écartent du point", () => {
@@ -435,12 +440,16 @@ describe("scénarios · valeurs manquantes → Hinweis bloquant, jamais d'except
   });
 
   it("longueur de l'Arbeitsstelle absente : le compte reste sur l'Annäherungsstrecke (28)", () => {
-    const { plan } = rechnen({ laengeM: null, art: "fest" });
-    // Règle du propriétaire : la longueur n'entre pas dans le compte, ⌈840 ÷ 30⌉ = 28 ; seuls les
+    const { plan } = rechnen({ laengeM: null, art: "fest", optionen: { warngeberZaehlung: "annaeherung" } });
+    // Règle du propriétaire (réglée au dossier) : la longueur n'entre pas dans le compte, ⌈840 ÷ 30⌉ = 28 ; seuls les
     // deux comptages de comparaison (qui en ont besoin) restent sans chiffre.
     expect(codes(plan)).not.toContain("warngeber_laenge_fehlt");
     expect(plan.hinweise).toContainEqual({ code: "warngeber_andere_zaehlungen", gesamt: 28, hausregel: null, aufstellregel: null });
     expect(plan.blaetter[0].warngeber).toMatchObject({ gesamt: 28, jeRichtung: 14 });
+    // Défaut « punktuell » : longueur inconnue, pas de Warngeber sur machine → punktuelle Warnung : 1 + 1, rien de bloquant.
+    const ohne = rechnen({ laengeM: null, art: "fest" }).plan;
+    expect(ohne.blaetter[0].warngeber).toMatchObject({ gesamt: 2, jeRichtung: 1, grund: "punktuelle_warnung", nachAnnaeherung: 28 });
+    expect(codes(ohne)).not.toContain("warngeber_laenge_fehlt");
   });
 
   it("la valeur saisie par le planificateur lève le blocage (korrigieren → planVon)", () => {

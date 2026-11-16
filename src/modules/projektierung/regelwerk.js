@@ -83,7 +83,15 @@ export const PARAMETER = Object.freeze({
    *  aufstellregel = ⌈L ÷ Abstand⌉ + 1 je Kette (BahnPraxis B 7-8/2013, Abbildung 5). */
   // Défaut voulu par le propriétaire (16.11.2026) : "annaeherung". Une feuille peut porter un
   // nombre saisi à la main (dossier.js, blattWertSetzen : « punktuelle Warnung » 1 + 1), qui passe devant.
-  warngeberZaehlung: { wert: "annaeherung", werte: ["annaeherung", "haus", "aufstellregel"], quelle: `${Q_HAUS}; Aufstellregel: ${Q_ABB5}` },
+  // 16.11.2026, essai plan par plan contre les 19 feuilles signées de la maison (ordre du propriétaire :
+  // « tester un par un et voir si ça donne vraiment la même chose ») : 18 feuilles portent 1 + 1
+  // (« Punktuelle Warnung im Arbeitsbereich »), la 19e 7 + 7 à 27 m sur la Stopfmaschine. « annaeherung »
+  // n'en redonne aucune, « haus » neuf. Le défaut redonne donc les feuilles : punktuell = 1 par sens sur
+  // un chantier mobile ou ponctuel ; sur machine ou chantier fixe, longueur ÷ Abstand. La règle
+  // « Annäherungsstrecke ÷ Abstand » reste calculée et montrée à côté (blatt.warngeber.nachAnnaeherung).
+  warngeberZaehlung: { wert: "punktuell", werte: ["punktuell", "annaeherung", "haus", "aufstellregel"], quelle: `${Q_HAUS}; Aufstellregel: ${Q_ABB5}` },
+  /** Warngeber posés sur les machines (Abschnitt 2.14 / 3.2) : 27 m (feuille signée FF5 ; « tt les 30 m tu pose 1 ou tt les 27 m »). */
+  abstandWarngeberMaschineM: { wert: 27, einheit: "m", min: 1, max: 30, quelle: Q_HAUS },
   warngeberJeRichtungMin: { wert: 1, min: 1, quelle: Q_HAUS },
   warnsignalpegelDbA: { wert: 120, einheit: "dB(A)", min: 80, max: 130, quelle: Q_HAUS },
   warnsignalUeberStoerschallDb: { wert: 3, einheit: "dB", min: 3, quelle: Q_VORDRUCK_3DB },

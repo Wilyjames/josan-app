@@ -160,7 +160,7 @@ describe("décisions du 16.11.2026 · comptage des Warngeber et les 150 m", () =
 });
 
 describe("règle du propriétaire (16.11.2026) · Warngeber = Annäherungsstrecke ÷ Abstand, arrondi au-dessus", () => {
-  it("420 m à 30 m → 14 ; à 27 m → 16 ; le paramètre a trois valeurs ; choisi au dossier, la feuille le porte", async () => {
+  it("420 m à 30 m → 14 ; à 27 m → 16 ; le paramètre a quatre valeurs ; choisi au dossier, la feuille le porte", async () => {
     const { warngeberNachAnnaeherung, annaeherungsstrecke } = await import("../regeln.js");
     const { PARAMETER } = await import("../regelwerk.js");
     const { HAUS_PROFILE, PROFILE } = await import("../systeme.js");
@@ -169,7 +169,10 @@ describe("règle du propriétaire (16.11.2026) · Warngeber = Annäherungsstreck
     expect(warngeberNachAnnaeherung(420, 27)).toMatchObject({ gesamt: 16, jeRichtung: 8 });
     expect(warngeberNachAnnaeherung(420, 30, 60)).toMatchObject({ gesamt: 14, nachHausregel: 2, nachAufstellregel: 3 });
     expect(warngeberNachAnnaeherung(null, 30)).toEqual({ fehler: "annaeherungsstrecke_fehlt" });
-    expect(PARAMETER.warngeberZaehlung.werte).toEqual(["annaeherung", "haus", "aufstellregel"]);
+    // Essai du 16.11.2026 contre les 19 feuilles signées de la maison : 18 portent 1 + 1 (« Punktuelle Warnung »),
+    // la 19e 7 + 7 à 27 m sur machine ; « annaeherung » n'en redonne aucune → défaut "punktuell", la règle reste réglable.
+    expect(PARAMETER.warngeberZaehlung.werte).toEqual(["punktuell", "annaeherung", "haus", "aufstellregel"]);
+    expect(PARAMETER.warngeberZaehlung.wert).toBe("punktuell");
     expect(PARAMETER.abstandWarngeberM.min).toBeLessThanOrEqual(27);
     expect(Object.keys(PROFILE).slice(0, HAUS_PROFILE.length)).toEqual(HAUS_PROFILE);
     expect(HAUS_PROFILE.every((id) => /Schweizer|ZÖLLNER/.test(PROFILE[id].hersteller))).toBe(true);

@@ -288,7 +288,8 @@ describe("③ les alertes, par espèce ; une borne officielle ne s'acquitte pas 
     expect(sicht.offen.map((h) => h.code)).toEqual(["feste_absperrung_121_160"]);
     const pret = ablaufAnsicht(neu(), PLANER, {});
     expect(pret.gruppen.map((g) => g.art)).toEqual(["info"]);
-    expect(pret.gruppen[0].hinweise.map((h) => h.code)).toEqual(expect.arrayContaining(["warngeber_andere_zaehlungen", "system_ohne_grenzen_geprueft"]));
+    // Défaut « punktuell » : le comptage des feuilles signées se dit en information (warngeber_wie_blaetter).
+    expect(pret.gruppen[0].hinweise.map((h) => h.code)).toEqual(expect.arrayContaining(["warngeber_wie_blaetter", "system_ohne_grenzen_geprueft"]));
     expect(pret.offen).toEqual([]);
   });
 

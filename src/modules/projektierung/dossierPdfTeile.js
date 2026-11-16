@@ -417,7 +417,7 @@ export const REGEL_WORT = Object.freeze({
   handschalterVerlaengerung: "Handschalter im nicht gesperrten Gleis (Verlängerung)",
   vMaxAbsperrpostenKmh: "Höchste Geschwindigkeit im Nachbargleis mit Absperrposten",
   vMaxAglNichtGesperrtKmh: "Höchste Geschwindigkeit im nicht gesperrten Arbeitsgleis",
-  abstandWarngeberM: "Abstand der Warngeber",
+  abstandWarngeberM: "Abstand der Warngeber", abstandWarngeberMaschineM: "Abstand der Warngeber auf Maschinen",
   warngeberJeRichtungMin: "Warngeber je Richtung, mindestens",
   warngeberZaehlung: "Zählung der Warngeber",
   warnsignalpegelDbA: "Warnsignalpegel",

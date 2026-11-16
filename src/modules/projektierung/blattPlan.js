@@ -66,6 +66,11 @@ const LEGENDE = Object.freeze({
   posten: W_LEGENDE_SIPO,
 });
 
+/** Le nom d'une voie de pleine ligne tel que le Vordruck l'écrit (« 5102-1 / VzG-Strecke: … Gleis der freien
+ *  Strecke von A nach B ») ne tient pas dans une case de la feuille : on garde le numéro et le sens
+ *  (« 5102-1, von A nach B »), comme les feuilles de la maison. Tout autre nom reste tel quel. */
+export const kurzGleis = (name) => (name == null ? name : String(name).replace(/\s*\/\s*VzG-Strecke:.*?\bGleis der freien Strecke\s+/, ", ").replace(/,\s*$/, ""));
+
 export function blattPlan(blatt, messen, optionen = {}) {
   const el = [];
   const ueberlaeufe = [];
@@ -150,7 +155,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
     for (const m of bild.marken) linie(m.x, bild.oben + 11, m.x, bild.achse.y - 4, { breite: 0.4, farbe: "dunkelgrau", gestrichelt: true });
     for (const g of bild.gleise) {
       linie(g.x0, g.y, g.x1, g.y, { breite: g.aufDiesemBlatt ? 1.8 : 0.9, farbe: g.status === "gesperrt" ? "dunkelgrau" : "schwarz", gestrichelt: g.status === "gesperrt" });
-      text(g.name, g.nameX, g.y - 0.5, { size: 6.5, fett: g.aufDiesemBlatt, max: g.nameBreite, feld: "gleisname" });
+      text(kurzGleis(g.name), g.nameX, g.y - 0.5, { size: 6.5, fett: g.aufDiesemBlatt, max: g.nameBreite, feld: "gleisname" });
       text(g.text, g.nameX, g.y + 6.5, { size: 5.5, farbe: g.aufDiesemBlatt ? "schwarz" : "dunkelgrau", fett: g.aufDiesemBlatt, max: g.nameBreite });
     }
     if (bild.zone.nebenDemGleis) text("Arbeitsstelle neben dem Gleis", bild.zone.nameX, bild.zone.y + 2, { size: 6.5, farbe: "rot" });
@@ -217,8 +222,8 @@ export function blattPlan(blatt, messen, optionen = {}) {
   const links = halb(199, 202, 54, 30);
   const rechts = halb(432, 435, 40, 30);
   const wg = blatt.warngeber || {};
-  breit(0, "Arbeitsgleisbereich:", blatt.arbeitsgleisbereich);
-  breit(1, "Gewarnt vor Fahrten in:", (blatt.schutzgleise || []).join(" / "));
+  breit(0, "Arbeitsgleisbereich:", kurzGleis(blatt.arbeitsgleisbereich));
+  breit(1, "Gewarnt vor Fahrten in:", (blatt.schutzgleise || []).map(kurzGleis).join(" / "));
   links(2, "Baustellenbereich von:", kmText(blatt.links.km), "km");
   links(3, "bis:", kmText(blatt.rechts.km), "km");
   links(4, "Länge der Arbeitsbereiche:", zahlText(blatt.ausdehnungM), "m");

@@ -116,7 +116,7 @@ describe("④ ce que le dossier propose à la Schicht", () => {
       artDerArbeit: "Gleismessung (Banc)",
     });
     expect(vorschlag.bedarf).toEqual([{
-      schutzgleise: ["9999-2, von Beispielheim nach Musterstadt"], zentrale: 1, postenMitHandschalter: 2, warngeber: 28, abstandWarngeberM: 30, // ⌈840 ÷ 30⌉ = 28
+      schutzgleise: ["9999-2, von Beispielheim nach Musterstadt"], zentrale: 1, postenMitHandschalter: 2, warngeber: 2, abstandWarngeberM: 30, // wandernd, 60 m → punktuelle Warnung : 1 + 1
     }]);
   });
 

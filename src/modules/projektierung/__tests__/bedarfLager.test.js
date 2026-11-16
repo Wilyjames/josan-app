@@ -98,8 +98,9 @@ describe("② suffisant, insuffisant, à louer", () => {
   it("10 Sh 2 au Lager pour 2 : couvert", () => {
     expect(z(abgleich, "sh2")).toMatchObject({ bedarf: 2, imLager: 10, ausLager: 2, fehlt: 0, zuMieten: 0, lage: "gedeckt" });
   });
-  it("1 Warngeber possédé pour 28 (⌈840 ÷ 30⌉) : il en manque 27, à louer", () => {
-    expect(z(abgleich, "warngeber_funk")).toMatchObject({ bedarf: 28, imLager: 1, fehlt: 27, zuMieten: 27, gebunden: 0, lage: "teilweise" });
+  it("1 Warngeber possédé pour 2 (punktuelle Warnung 1 + 1) : il en manque 1, à louer", () => {
+    // wandernd, 60 m → punktuelle Warnung : 1 + 1 = 2 ; 2 − 1 au Lager = 1 à louer
+    expect(z(abgleich, "warngeber_funk")).toMatchObject({ bedarf: 2, imLager: 1, fehlt: 1, zuMieten: 1, gebunden: 0, lage: "teilweise" });
     expect(abgleich.summe).toMatchObject({ fehlt: 1, zuMieten: 1 }); // une position (la somme compte des lignes)
     expect(abgleich.hinweise.map((h) => h.code)).toEqual(expect.arrayContaining(["bedarf_lager_reicht_nicht", "bedarf_zu_mieten"]));
     for (const h of abgleich.hinweise) expect(BEDARF_TEXT[h.code], h.code).toBeTruthy();
@@ -107,8 +108,8 @@ describe("② suffisant, insuffisant, à louer", () => {
   it("ce qui est déjà sur la Baustelle, et une location ouverte, comptent", () => {
     const lager = { inventar: INVENTAR, bewegungen: [{ id: "b1", artikelId: "a-wg", typ: "ausgabe", menge: 1, baustelle: "Musterstadt Nord" }],
       miete: [{ id: "m1", bezeichnung: "Warngeber", menge: 1, baustelle: "Musterstadt Nord", beginn: "2026-03-09", rueckgabeGeplant: "2026-03-13" }] };
-    // 28 demandés − 1 déjà sur place − 1 loué = 26 manquent
-    expect(z(rechne({ lager }).abgleich, "warngeber_funk")).toMatchObject({ imLager: 0, schonDort: 1, gemietet: 1, fehlt: 26 });
+    // wandernd, 60 m → punktuelle Warnung : 1 + 1 = 2 demandés − 1 déjà sur place − 1 loué = 0 manquent
+    expect(z(rechne({ lager }).abgleich, "warngeber_funk")).toMatchObject({ bedarf: 2, imLager: 0, schonDort: 1, gemietet: 1, fehlt: 0 });
   });
   it("sans Lager chargé : la liste sort, sans rapprochement", () => {
     const r = rechne({ lager: null }).abgleich;
@@ -145,7 +146,7 @@ describe("④ la demande prête et le CSV", () => {
     expect(sh2.map((x) => [x.wi, x.bi, x.tag])).toEqual([[0, 0, 0], [0, 0, 2]]);
     expect(sh2[0].zeile).toEqual({ tag: 0, artikelId: "a-sh2", name: "SH2 Scheibe", menge: "2", einheit: "Stück", status: "", standort: "" });
     expect(sh2[0].wochenTag).toBe("2026-03-09");
-    expect(m.miete).toContainEqual(expect.objectContaining({ bezeichnung: "Warngeber", menge: 27 /* 28 − 1 au Lager */, beginn: "2026-03-09", rueckgabeGeplant: "2026-03-11" }));
+    expect(m.miete).toContainEqual(expect.objectContaining({ bezeichnung: "Warngeber", menge: 1 /* punktuelle Warnung 1 + 1 = 2, − 1 au Lager */, beginn: "2026-03-09", rueckgabeGeplant: "2026-03-11" }));
     expect(m.ausgelassen).toContainEqual({ schluessel: "fa_element", grund: "angabe_fehlt" });
     const bleibt = rechne({ optionen: { bedarf: { bleibtLiegen: true } } });
     expect(lagerMeldung(bleibt.abgleich, bleibt.liste, { weeks: WEEKS }).zeilen.filter((x) => x.schluessel === "sh2")).toHaveLength(1);

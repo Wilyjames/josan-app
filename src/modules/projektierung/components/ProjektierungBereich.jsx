@@ -27,7 +27,7 @@ import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
-import { ZUSTAND, alsVorlageUebernehmen, blattOptionen, dossierAnlegen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
+import { ZUSTAND, alsVorlageUebernehmen, blattOptionen, blattWertSetzen, dossierAnlegen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { C } from "../../../styles.js";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -91,7 +91,7 @@ const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", gep
 const BEREICHE = Object.freeze([
   { id: "uebersicht", icon: "cockpit", titel: "Übersicht", unter: "Sicherungsplan lesen, Kennzahlen, Tabelle 3.1 und Projektierungsblätter.", segs: ["uebersicht"] },
   { id: "pruefung", icon: "check", titel: "Planprüfung", unter: "Hinweise quittieren, Lesebericht, alle Parameter, Prüfliste, Rechenweg, Betra und Rechenregeln.", segs: ["dossier", "lesebericht", "parameter", "pruefliste", "rechenweg", "betra", "regeln"] },
-  { id: "warnsystem", icon: "glocke", titel: "Warnsystem", unter: "System und Stückliste, Handschalter, Aufstellplan, Protokolle und Akustik.", segs: ["system", "handschalter", "aufbau", "akustik"] },
+  { id: "warnsystem", icon: "glocke", titel: "Warnsystem", unter: "System und Stückliste, Handschalter, Aufstellplan, Protokolle und Akustik.", segs: ["system", "blatt", "handschalter", "aufbau", "akustik"] },
   { id: "massnahmen", icon: "schild", titel: "Maßnahmen", unter: "Posten und weitere Projektierungen, Feste Absperrung, Sonderfälle, Lf-Signalisierung.", segs: ["weitere", "fa", "sonder", "lf"] },
   { id: "plaene", icon: "pin", titel: "Pläne", unter: "Lageplan mit automatischer Einzeichnung und Streckenband.", segs: ["lageplan", "streckenband"] },
   { id: "einsatz", icon: "plan", titel: "Einsatz", unter: "Wochenplan, Einweisung der Schicht, Material und Kalkulation.", segs: ["wochenplan", "einweisung", "bedarf", "kalkulation"] },
@@ -100,7 +100,7 @@ const BEREICHE = Object.freeze([
 ]);
 const REITER_WORT = {
   uebersicht: "Übersicht", dossier: "Dossier und Hinweise", parameter: "Alle Parameter", lesebericht: "Lesebericht", pruefliste: "Prüfliste", rechenweg: "Rechenweg", betra: "Betra und La", regeln: "Rechenregeln",
-  system: "System und Stückliste", handschalter: "Handschalter", aufbau: "Aufstellplan und Protokolle", akustik: "Akustik",
+  system: "System und Stückliste", blatt: "Angaben am Blatt", handschalter: "Handschalter", aufbau: "Aufstellplan und Protokolle", akustik: "Akustik",
   weitere: "Weitere Projektierungen", fa: "Feste Absperrung", sonder: "Sonderfälle", lf: "Lf-Signalisierung",
   lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Wochenplan", einweisung: "Einweisung", bedarf: "Material", kalkulation: "Kalkulation",
   pdf: "Dossier als PDF", austausch: "Export und Import", versionen: "Versionen", lffrei: "Lf-Signalisierung", hausregeln: "Rechenregeln des Hauses",
@@ -112,6 +112,7 @@ import RechenwegAbschnitt from "./RechenwegAbschnitt.jsx";
 import { BetraAbschnitt } from "./BetraAbschnitt.jsx";
 import HandschalterAbschnitt from "./HandschalterAbschnitt.jsx";
 import AufbauAbschnitt from "./AufbauAbschnitt.jsx";
+import BlattEingabenAbschnitt from "./BlattEingabenAbschnitt.jsx";
 import AkustikAbschnitt from "./AkustikAbschnitt.jsx";
 import LfAbschnitt from "./LfAbschnitt.jsx";
 import StreckenbandAbschnitt from "./StreckenbandAbschnitt.jsx";
@@ -274,6 +275,14 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     return true;
   }
 
+  /** Une saisie à la main sur une feuille (champ « en noir ») ; `undefined` rend la valeur du système. */
+  function blattWert(blatt, feld, wert) {
+    const r = blattWertSetzen(dossier, { blatt, feld, wert, akteur, zeit: jetzt() });
+    if (r.fehler) { if (toast) toast(tt(REFUS_SATZ[r.fehler] || DOSSIER_FEHLER_SATZ[r.fehler] || hinweisText(r.fehler))); return false; }
+    setDossier(r.dossier);
+    return true;
+  }
+
   /** Le PDF d'un dossier rouvert, pour le dessin seulement : il n'est toujours pas gardé. */
   async function planDateiWaehlen(f) {
     if (!f) return;
@@ -422,6 +431,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     lesebericht: () => <LeseberichtAbschnitt {...gemeinsam} nurLesen={gesperrt} akteur={akteur} onDossier={setDossier} />,
     parameter: () => <ParameterAbschnitt {...gemeinsam} onZiel={setReiter} zielWort={REITER_WORT} />,
     rechenweg: () => <RechenwegAbschnitt {...gemeinsam} />,
+    blatt: () => <BlattEingabenAbschnitt plan={plan} nurLesen={gesperrt} onBlattWert={blattWert} />,
     betra: () => <BetraAbschnitt {...eingabe} />,
     handschalter: () => <HandschalterAbschnitt {...eingabe} einschaltstellenMax={hsEinschaltMax} ausschaltstellen={optionen.ausschaltstellen} />,
     ...(mitSystem ? { aufbau: () => <AufbauAbschnitt {...eingabe} /> } : {}),

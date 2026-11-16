@@ -9,6 +9,7 @@
 export const SYSTEM_TEXT = Object.freeze({
   // Règle du propriétaire (16.11.2026) : les deux autres comptages, pour comparer (logic.js).
   warngeber_andere_zaehlungen: (h) => `Warngeber nach Annäherungsstrecke gezählt: ${h && h.gesamt != null ? h.gesamt : "–"}. Zum Vergleich: Rechenregel des Hauses (Länge der Arbeitsstelle ÷ Abstand) ${h && h.hausregel != null ? h.hausregel : "– (Länge fehlt)"}, Aufstellregel ${h && h.aufstellregel != null ? h.aufstellregel : "– (Länge fehlt)"}.`,
+  warngeber_wie_blaetter: (h) => `Warngeber auf dem Blatt: ${h && h.gesamt != null ? h.gesamt : "–"}${h && h.grund === "punktuelle_warnung" ? " (punktuelle Warnung: einer je Richtung, wie auf den unterschriebenen Blättern des Hauses)" : h && h.grund === "auf_maschinen" ? " (Warngeber auf den Maschinen: Länge des Warnbereichs ÷ Abstand)" : " (Länge des Warnbereichs ÷ Abstand)"}. Nach der Regel Annäherungsstrecke ÷ Abstand wären es ${h && h.nachAnnaeherung != null ? h.nachAnnaeherung : "–"}; sie lässt sich in den Rechenregeln des Hauses einschalten oder je Blatt von Hand eintragen.`,
   system_profil_unbekannt: "Das gewählte Warnsystem ist nicht bekannt.",
   system_kein_warnsystem_blatt: "Dieses Blatt ist kein Blatt für ein Warnsystem, es gibt keine Stückliste.",
   system_abstand_fehlt: "Der Abstand der Warngeber fehlt, die Stückliste wird nicht berechnet.",

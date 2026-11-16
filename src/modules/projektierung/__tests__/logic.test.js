@@ -13,7 +13,9 @@ import { pruefen } from "../pruefungen.js";
 import { blattFelder, blattWertSetzen, dossierAnlegen, hinweisArt, modellErsetzen, planVon, pruefungAbschliessen } from "../dossier.js";
 import { rechenweg } from "../rechenweg.js";
 import { warngeberAnzahl } from "../regeln.js";
+import { hinweisText } from "../hinweisText.js";
 import { schulfall } from "./siplaFixture.js";
+import { agl, ngl, planMit, rechnen } from "./szenarienFixture.js";
 
 const codes = (liste) => liste.map((h) => h.code);
 
@@ -52,23 +54,25 @@ describe("① du SiPla à la Projektierung, d'un trait", () => {
       auftragsort: "Freie Strecke", vonNach: ["11A", "22B"], wanderndeBaustelle: true,
       einschaltung: "HFE", warnsignal: "WA2", warnsignalpegelDbA: 120,
       roteZeile: "Punktuelle Warnung im Arbeitsbereich 60 m",
-      // Règle du propriétaire (16.11.2026) : ⌈AS ÷ Abstand⌉ = ⌈840 ÷ 30⌉ = 28, soit 14 + 14
-      // (la longueur du chantier, 60 m, n'y entre plus).
-      warngeber: { jeRichtung: 14, gesamt: 28, abstandM: 30, richtung: { links: 14, rechts: 14 }, zaehlung: "annaeherung" },
+      // wandernd, 60 m, pas de Warngeber sur machine → punktuelle Warnung : 1 + 1 ; à côté ⌈840 ÷ 30⌉ = 28
+      warngeber: {
+        jeRichtung: 1, gesamt: 2, abstandM: 30, richtung: { links: 1, rechts: 1 }, zaehlung: "punktuell", grund: "punktuelle_warnung",
+        nachAnnaeherung: 28, annaeherungsstreckeM: 840, laengeM: 60,
+      },
     });
     expect(b.gueltigVom).toEqual({ datum: "09.03.2026", uhrzeit: "08:00" });
     expect(b).toMatchObject({ verfahren: "handschalter", einschaltArt: "handschalter", blattArt: "warnsystem", quelle: "DGUV Regel 101-024, Anhang 4.1" });
     // 110 km/h pendant les travaux sous 120 km/h autorisés : une seule alerte,
     // celle qui demande si la vitesse réduite vaut sur toute l'approche.
     expect(plan.hinweise.filter((h) => hinweisArt(h.code) !== "info")).toEqual([{ code: "la_annaeherung_pruefen", gleis: "ngl1" }]);
-    // Le reste se lit sans rien demander : les deux autres comptages des Warngeber (règle du
-    // propriétaire : 28 sur l'AS ; Hausregel max(2, ⌊60 ÷ 30⌋) = 2 ; Aufstellregel ⌈60 ÷ 30⌉ + 1 = 3),
-    // aucune marque de système n'est choisie, et les rappels des voies fermées (la Betra décide
-    // des Sh 2) et de la traversée des voies.
+    // Le reste se lit sans rien demander : le comptage des feuilles signées (1 + 1 = 2 posés, 28 selon
+    // ⌈840 ÷ 30⌉), aucune marque de système n'est choisie, et les rappels des voies fermées (la Betra
+    // décide des Sh 2) et de la traversée des voies. La liste de matériel suit la feuille (punktuelle
+    // Warnung : pas de recomptage sur la longueur, donc pas de warngeber_aufstellregel_mehr).
     expect([...new Set(plan.hinweise.filter((h) => hinweisArt(h.code) === "info").map((h) => h.code))].sort()).toEqual([
-      "sh2_aufstellung_nach_betra", "sh2_sperrgrenzen_aus_betra", "system_ohne_grenzen_geprueft", "warngeber_andere_zaehlungen", "weg_gleisquerung_frist_20",
+      "sh2_aufstellung_nach_betra", "sh2_sperrgrenzen_aus_betra", "system_ohne_grenzen_geprueft", "warngeber_wie_blaetter", "weg_gleisquerung_frist_20",
     ]);
-    expect(plan.hinweise).toContainEqual({ code: "warngeber_andere_zaehlungen", gesamt: 28, hausregel: 2, aufstellregel: 3 });
+    expect(plan.hinweise).toContainEqual({ code: "warngeber_wie_blaetter", gesamt: 2, nachAnnaeherung: 28, grund: "punktuelle_warnung", abstandM: 30 });
   });
 
   it("édition 2023 : la ligne du signal s'appelle « Wa 2 »", () => {
@@ -141,8 +145,8 @@ describe("④ le nombre de Warngeber : un tous les 30 m, ou tous les 27 m", () =
   });
 
   it("une zone de 400 m à 27 m : ⌈840 ÷ 27⌉ = 32 (16 + 16) sur la feuille ; les deux autres comptages en info", () => {
-    const plan = planen(siplaModell(schulfall({ abschnitt1: { laengeM: "400,00" } })), { abstandWarngeberM: 27 });
-    // 840 ÷ 27 = 31,11 → 32 ; 32 ÷ 2 = 16 par sens.
+    const plan = planen(siplaModell(schulfall({ abschnitt1: { laengeM: "400,00" } })), { abstandWarngeberM: 27, warngeberZaehlung: "annaeherung" });
+    // Règle « Annäherungsstrecke ÷ Abstand », réglée au dossier : 840 ÷ 27 = 31,11 → 32 ; 32 ÷ 2 = 16 par sens.
     expect(plan.blaetter[0].warngeber).toMatchObject({ jeRichtung: 16, gesamt: 32, abstandM: 27, richtung: { links: 16, rechts: 16 } });
     // Hausregel : ⌊400 ÷ 27⌋ = 14 (7 + 7) ; Aufstellregel : ⌈400 ÷ 27⌉ + 1 = 15 + 1 = 16.
     expect(plan.hinweise).toContainEqual({ code: "warngeber_andere_zaehlungen", gesamt: 32, hausregel: 14, aufstellregel: 16 });
@@ -277,11 +281,13 @@ describe("⑨ les champs « en noir » d'une feuille, saisis à la main (16.11.2
   const d0 = () => dossierAnlegen({ id: "d-1", modell: siplaModell(schulfall()), akteur: A, zeit: "2026-03-01T10:00:00.000Z" }).dossier;
   const BLATT = "9999-2, von Beispielheim nach Musterstadt";
   const setz = (d, feld, wert) => blattWertSetzen(d, { blatt: BLATT, feld, wert, akteur: A, zeit: "2026-03-02T10:00:00.000Z" });
+  // Ces bancs comparent la saisie à la règle « Annäherungsstrecke ÷ Abstand » : la maison la règle.
+  const ANN = { haus: { warngeberZaehlung: "annaeherung" } };
 
   it("punktuelle Warnung : 1 + 1 saisis passent devant ⌈840 ÷ 30⌉ = 28, se voient et lèvent un Hinweis informatif", () => {
     let d = setz(d0(), "warngeberLinks", 1).dossier;
     d = setz(d, "warngeberRechts", 1).dossier;
-    const plan = planVon(d);
+    const plan = planVon(d, ANN);
     expect(plan.blaetter[0].warngeber).toMatchObject({ gesamt: 2, richtung: { links: 1, rechts: 1 }, berechnet: 28, zaehlung: "eingegeben" });
     const h = plan.hinweise.filter((x) => x.code === "blatt_wert_eingegeben");
     expect(h).toHaveLength(2);
@@ -296,21 +302,21 @@ describe("⑨ les champs « en noir » d'une feuille, saisis à la main (16.11.2
     expect(w.stimmt).toBe(true);
     // undefined efface : retour au compte de la règle.
     d = setz(setz(d, "warngeberLinks", undefined).dossier, "warngeberRechts", undefined).dossier;
-    expect(planVon(d).blaetter[0].warngeber.gesamt).toBe(28);
+    expect(planVon(d, ANN).blaetter[0].warngeber.gesamt).toBe(28);
     expect(d.optionen.blattWerte).toBeUndefined();
   });
 
   it("Abstand 27 m saisi : ⌈840 ÷ 27⌉ = 32 ; Zuschlag 30 s : Frist 0 + 30 = 30 s ; bornes et feuille inconnue refusées", () => {
     let d = setz(d0(), "abstandM", 27).dossier;
-    expect(planVon(d).blaetter[0].warngeber).toMatchObject({ gesamt: 32, abstandM: 27 });
+    expect(planVon(d, ANN).blaetter[0].warngeber).toMatchObject({ gesamt: 32, abstandM: 27 });
     d = setz(d, "zuschlagS", 30).dossier;
-    expect(planVon(d).blaetter[0]).toMatchObject({ zuschlagS: 30, fristS: 30 });
+    expect(planVon(d, ANN).blaetter[0]).toMatchObject({ zuschlagS: 30, fristS: 30 });
     expect(setz(d0(), "abstandM", 31).fehler).toBe("wert_ausserhalb_regel");
     expect(setz(d0(), "warngeberLinks", 1.5).fehler).toBe("wert_ausserhalb_regel");
     expect(blattWertSetzen(d0(), { blatt: "Gleis 99", feld: "abstandM", wert: 27, akteur: A, zeit: "x" }).fehler).toBe("blatt_unbekannt");
     expect(setz({ ...d0(), archiv: true }, "abstandM", 27).fehler).toBe("archiv_nur_lesen");
     const z = setz(d0(), "zentraleOrt", "km 12,700 feldseitig").dossier;
-    expect(planVon(z).blaetter[0].zentrale).toBe("km 12,700 feldseitig");
+    expect(planVon(z, ANN).blaetter[0].zentrale).toBe("km 12,700 feldseitig");
     expect(z.spur.at(-1)).toMatchObject({ aktion: "blatt_wert_gesetzt", blatt: BLATT, feld: "zentraleOrt", von: A });
   });
 
@@ -321,5 +327,57 @@ describe("⑨ les champs « en noir » d'une feuille, saisis à la main (16.11.2
     expect(r.dossier.spur.at(-1).aktion).toBe("modell_ersetzt");
     expect(modellErsetzen(d, { modell: { ...d.modell, kopf: { nummer: "ANDERS" } }, akteur: A, zeit: "x" }).fehler).toBe("anderer_sicherungsplan");
     expect(pruefungAbschliessen(d, { akteur: { id: "u-2", name: "B" }, zeit: "x", ergebnis: "geprueft" }).fehler).toBe("falscher_zustand");
+  });
+});
+
+describe("⑩ comptage des feuilles signées (défaut « punktuell », essai du 16.11.2026 contre les 19 feuilles)", () => {
+  // planMit : une voie voisine à 110 km/h, mesure 5, Frist 25 s → AS 840 m de chaque côté.
+  const wanderndUndFest = () => {
+    const m = planMit({ laengeM: 200, art: "wandernd" });
+    return { ...m, abschnitte1: [...m.abschnitte1, { ...m.abschnitte1[0], art: "fest", laengeM: 15, fortschrittMProStd: null }] };
+  };
+  const MASCHINE = "Die Warngeber der TWS können an den Gleisbaumaschinen angebracht werden.";
+
+  it("(a) wandernd 200 m + fest 15 m : punktuelle Warnung 1 + 1 ; nachAnnaeherung = ⌈840 ÷ 30⌉ = 28", () => {
+    const b = rechnen({ modell: wanderndUndFest() }).plan.blaetter[0];
+    expect(b.links.annaeherungsstreckeM).toBe(840);
+    // wandernd (le fest de 15 m n'y change rien), pas de machine → 1 par sens ; ⌈840 ÷ 30⌉ = 28 à côté
+    expect(b.warngeber).toMatchObject({ gesamt: 2, jeRichtung: 1, richtung: { links: 1, rechts: 1 }, zaehlung: "punktuell", grund: "punktuelle_warnung", nachAnnaeherung: 28, annaeherungsstreckeM: 840, laengeM: 200 });
+  });
+
+  it("(b) fest 300 m : ⌊300 ÷ 30⌋ = 10 → 5 + 5", () => {
+    const b = rechnen({ laengeM: 300, art: "fest" }).plan.blaetter[0];
+    expect(b.warngeber).toMatchObject({ gesamt: 10, jeRichtung: 5, richtung: { links: 5, rechts: 5 }, abstandM: 30, grund: "laenge", nachAnnaeherung: 28 });
+  });
+
+  it("(c) 2.14 « Warngeber … an den Gleisbaumaschinen » + wandernd 400 m : Abstand 27, ⌊400 ÷ 27⌋ = 14 → 7 + 7", () => {
+    const b = rechnen({ laengeM: 400, art: "wandernd", texte: { "2.14": MASCHINE } }).plan.blaetter[0];
+    // 400 ÷ 27 = 14,81 → 14 → 7 + 7 ; à côté ⌈840 ÷ 27⌉ = ⌈31,11⌉ = 32
+    expect(b.warngeber).toMatchObject({ gesamt: 14, jeRichtung: 7, richtung: { links: 7, rechts: 7 }, abstandM: 27, grund: "auf_maschinen", nachAnnaeherung: 32 });
+  });
+
+  it("(d) le Hinweis warngeber_wie_blaetter sort une fois, et sa phrase est entière", () => {
+    for (const spec of [{ modell: wanderndUndFest() }, { laengeM: 300, art: "fest" }, { laengeM: 400, texte: { "2.14": MASCHINE } }, { laengeM: null }]) {
+      const { plan } = rechnen(spec);
+      const h = plan.hinweise.filter((x) => x.code === "warngeber_wie_blaetter");
+      expect(h).toHaveLength(1);
+      expect(hinweisArt("warngeber_wie_blaetter")).toBe("info");
+      expect(plan.hinweise.map((x) => x.code)).not.toContain("warngeber_andere_zaehlungen");
+      const satz = hinweisText(h[0]);
+      expect(satz).not.toMatch(/undefined|NaN/);
+      expect(satz).toContain(`Warngeber auf dem Blatt: ${h[0].gesamt}`);
+    }
+    // Deux voies voisines, deux feuilles (12,4–13 et 20–21) : un seul Hinweis, la somme des deux (1 + 1) × 2 = 4.
+    const zwei = rechnen({ gleise: [agl(), ngl({ nr: 1 }), ngl({ nr: 2, km: [20, 21] })] }).plan;
+    expect(zwei.blaetter.filter((b) => b.blattArt === "warnsystem")).toHaveLength(2);
+    expect(zwei.hinweise.filter((x) => x.code === "warngeber_wie_blaetter")).toEqual([{ code: "warngeber_wie_blaetter", gesamt: 4, nachAnnaeherung: 56, grund: "punktuelle_warnung", abstandM: 30 }]);
+  });
+
+  it("(e) haus: { warngeberZaehlung: \"annaeherung\" } : 60 km/h → AS 420 m → ⌈420 ÷ 30⌉ = 14", () => {
+    const { plan } = rechnen({ v: 60, haus: { warngeberZaehlung: "annaeherung" } });
+    expect(plan.blaetter[0].warngeber).toMatchObject({ gesamt: 14, jeRichtung: 7, zaehlung: "annaeherung" });
+    expect(plan.hinweise.map((x) => x.code)).not.toContain("warngeber_wie_blaetter");
+    // Hausregel max(2, ⌊60 ÷ 30⌋) = 2 ; Aufstellregel ⌈60 ÷ 30⌉ + 1 = 3.
+    expect(plan.hinweise).toContainEqual({ code: "warngeber_andere_zaehlungen", gesamt: 14, hausregel: 2, aufstellregel: 3 });
   });
 });

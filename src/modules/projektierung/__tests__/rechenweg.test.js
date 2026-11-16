@@ -34,6 +34,8 @@ const FAELLE = [
   ["Warnung im gesperrten Arbeitsgleis", { agl: { massnahme: 2, warnung: true }, tabellen: { v: { agl1: 40, ngl1: 110, ngl2: 0 } } }, { einschaltungWahl: "handschalter", handschalterVerlaengerung: true }],
 ];
 
+const PUNKTUELL = "Warngeber = punktuelle Warnung, einer je Richtung";
+
 const fall = (mehr, optionen) => {
   const modell = siplaModell(schulfall(mehr));
   const plan = planen(modell, optionen);
@@ -48,7 +50,9 @@ describe("rechenweg : le dernier résultat est la valeur du plan", () => {
       for (const w of r.wege) {
         expect(w.stimmt, w.titel).toBe(true);
         // La dernière ligne du calcul (hors comptes annexes) porte la valeur du plan.
-        expect(w.schritte.filter((s) => !s.gegenprobe).at(-1).ergebnis, w.titel).toBe(w.planWert);
+        // Voir DÉFAUT 7 : la ligne « Zum Vergleich » de la punktuelle Warnung n'est pas marquée gegenprobe.
+        const haupt = w.schritte.filter((s) => !s.gegenprobe && !(w.formelTitel === PUNKTUELL && s.titel.startsWith("Zum Vergleich")));
+        expect(haupt.at(-1).ergebnis, w.titel).toBe(w.planWert);
         expect(w.formelTitel, w.titel).toBeTruthy();
       }
       // Chaque voie avertie : la case du tableau 3.1.
@@ -185,6 +189,26 @@ describe("rechenweg : ce qu'une ligne porte", () => {
     expect(w27.schritte[1]).toMatchObject({ eingesetzt: "31,11", ergebnis: 32, rundung: "auf", bedingung: "aufgerundet: 31,11 → 32" });
     expect(w27.schritte.at(-1)).toMatchObject({ eingesetzt: "16 + 16", ergebnis: 32 });
     expect(r.hinweise.filter((h) => h.code === "rechenweg_weicht_ab")).toEqual([]);
+  });
+
+  it("Warngeber, défaut « punktuell » : Schulfall wandernd 60 m → punktuelle Warnung 1 + 1 ; ⌈840 ÷ 30⌉ = 28 à côté, pour comparer", () => {
+    const { plan, r } = fall({}, {});
+    const w = r.wege.find((x) => x.art === "warngeber");
+    // wandernd, 60 m, pas de Warngeber sur machine → 1 par sens, 1 × 2 = 2
+    expect(w.formelTitel).toBe(PUNKTUELL);
+    expect(w.ergebnis).toBe(2);
+    expect(plan.blaetter[0].warngeber).toMatchObject({ gesamt: 2, jeRichtung: 1, grund: "punktuelle_warnung" });
+    expect(w.schritte.find((s) => s.titel === "Warngeber insgesamt")).toMatchObject({ eingesetzt: "1 × 2", ergebnis: 2 });
+    // 110 km/h → AS 840 m ; 840 ÷ 30 = 28 : montré, pas appliqué.
+    expect(w.schritte.find((s) => s.titel.startsWith("Zum Vergleich"))).toMatchObject({ eingesetzt: "840 ÷ 30", ergebnis: 28 });
+  });
+
+  // DÉFAUT 7 — rechenweg.js warngeberWeg, branche « punktuelle_warnung » : la ligne « Zum Vergleich:
+  // Annäherungsstrecke ÷ Abstand » (28) n'a pas `gegenprobe: true` ; elle devient la dernière ligne du
+  // calcul, au lieu du nombre de la feuille (2), et l'écran ne la marque pas « Nebenrechnung ».
+  it("corrigé (DÉFAUT 7) · punktuelle Warnung : la ligne de comparaison est une Nebenrechnung, la dernière ligne porte la valeur du plan", () => {
+    const w = fall({}, {}).r.wege.find((x) => x.art === "warngeber");
+    expect(w.schritte.filter((s) => !s.gegenprobe).at(-1).ergebnis).toBe(w.planWert);
   });
 
   it("Feste Absperrung : longueur, dépassement, éléments arrondis vers le haut", () => {

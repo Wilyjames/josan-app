@@ -76,6 +76,23 @@ const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
 const BLATT_TRENNER = " / ";
 /** La clé d'une feuille dans `optionen.blattWerte` : ses voies protégées, dans l'ordre de la feuille. */
 export const blattSchluessel = (b) => (b && Array.isArray(b.schutzgleise) ? b.schutzgleise.join(BLATT_TRENNER) : "");
+/**
+ * Les voies d'une clé de feuille. Un nom de voie réel contient lui-même « / » (« NKN / Bf Kitzingen,
+ * Gleis 22G101 ») : couper la clé au séparateur la casserait. On la décompose donc en noms CONNUS.
+ * @returns {string[]|null} les noms, dans l'ordre de la clé ; `null` si la clé ne se décompose pas.
+ */
+export function blattGleise(schluessel, namen) {
+  if (typeof schluessel !== "string" || !schluessel) return null;
+  const liste = [...new Set(namen)].filter((n) => typeof n === "string" && n).sort((a, b) => b.length - a.length);
+  const zerlegen = (rest) => {
+    for (const n of liste) {
+      if (rest === n) return [n];
+      if (rest.startsWith(n + BLATT_TRENNER)) { const r = zerlegen(rest.slice(n.length + BLATT_TRENNER.length)); if (r) return [n, ...r]; }
+    }
+    return null;
+  };
+  return zerlegen(schluessel);
+}
 /** La valeur saisie d'un champ de feuille ({ wert, von, zeit }) ou undefined. */
 const eingabe = (bw, feld) => (bw && bw[feld] && bw[feld].wert !== undefined && bw[feld].wert !== null ? bw[feld] : undefined);
 
@@ -83,8 +100,9 @@ const eingabe = (bw, feld) => (bw && bw[feld] && bw[feld].wert !== undefined && 
 function blattWerteAufGleise(modell, blattWerte) {
   if (!blattWerte || typeof blattWerte !== "object" || !Array.isArray(modell.gleise)) return modell;
   const proGleis = new Map();
+  const namen = modell.gleise.map((g) => g.name || `${g.art}${g.nr}`);
   for (const [k, bw] of Object.entries(blattWerte)) {
-    for (const name of k.split(BLATT_TRENNER)) {
+    for (const name of blattGleise(k, namen) || []) {
       const r = eingabe(bw, "raeumzeitS");
       const z = eingabe(bw, "zuschlagS");
       if (r || z) proGleis.set(name, { ...(r ? { raeumzeitS: r.wert } : {}), ...(z ? { zuschlagS: z.wert } : {}) });
@@ -100,13 +118,28 @@ function abstandVon(b, abstand, blattWerte) {
   return e ? e.wert : abstand;
 }
 
+/** Les Warngeber sont-ils posés sur les machines ? La case de la mesure, ou le texte de la BzS (2.14) /
+ *  du Sicherungsunternehmen (3.2) : « Warngeber … an den Gleisbaumaschinen », « Anbringung an der Stopfmaschine ». */
+export function warngeberAufMaschinen(modell) {
+  if ((modell.gleise || []).some((g) => g.unter && g.unter.warngeberAufMaschinen)) return true;
+  const texte = [modell.texte && modell.texte["2.14"], modell.abschnitt3 && modell.abschnitt3["3.2"]].filter((t) => typeof t === "string");
+  return texte.some((t) => /Warn(signal)?geber[^.]*\b(an|auf)\s+(den|der|dem)\s+[\wäöüÄÖÜß-]*maschine/i.test(t) || /Anbringung\s+(an|auf)\s+(den|der|dem)\s+[\wäöüÄÖÜß-]*maschine/i.test(t));
+}
+
 /** Le nombre de Warngeber d'une feuille selon le comptage réglé (avant les saisies par sens). */
-function warngeberDesBlatts(b, zaehlung, abstand, laengeM, wg) {
+function warngeberDesBlatts(b, zaehlung, abstand, laengeM, wg, ort = {}, aufMaschinen = false) {
   const as = { links: b.links.annaeherungsstreckeM, rechts: b.rechts.annaeherungsstreckeM };
-  if (zaehlung === "annaeherung") return warngeberNachAnnaeherung(Math.max(as.links, as.rechts), abstand, laengeM, as);
-  const r = laengeM != null ? warngeberAnzahl(laengeM, abstand, zaehlung) : wg;
+  const nachAs = warngeberNachAnnaeherung(Math.max(as.links, as.rechts), abstand, laengeM, as);
+  if (zaehlung === "annaeherung") return nachAs;
+  // « punktuell » (défaut, les feuilles signées) : chantier mobile ou ponctuel sans Warngeber sur machine
+  // → la Warnung est ponctuelle, 1 par sens ; sinon la longueur avertie ÷ Abstand.
+  const einJeRichtung = zaehlung === "punktuell" && !aufMaschinen && (ort.art === "wandernd" || ort.art === "punktuell" || laengeM == null);
+  const r = einJeRichtung ? null : laengeM != null ? warngeberAnzahl(laengeM, abstand, zaehlung === "punktuell" ? "haus" : zaehlung) : wg;
   const basis = r && !r.fehler ? r : { jeRichtung: STANDARD.warngeberJeRichtung, gesamt: 2, abstandM: abstand, abdeckungM: 2 * abstand };
-  return { ...basis, richtung: { links: basis.jeRichtung, rechts: basis.jeRichtung } };
+  return {
+    ...basis, richtung: { links: basis.jeRichtung, rechts: basis.jeRichtung },
+    ...(zaehlung === "punktuell" ? { zaehlung: "punktuell", grund: einJeRichtung ? "punktuelle_warnung" : aufMaschinen ? "auf_maschinen" : "laenge", laengeM: laengeM ?? null, nachAnnaeherung: nachAs.fehler ? null : nachAs.gesamt, annaeherungsstreckeM: Math.max(as.links, as.rechts) } : {}),
+  };
 }
 
 /** Champs d'une feuille saisis à la main (dossier.js, BLATT_FELDER) → ce qui passe devant le calcul. */
@@ -132,6 +165,10 @@ function blattMitEingaben(blatt, blattWerte, hinweise) {
     };
   }
   if (eingaben.zentraleOrt && blatt.blattArt === "warnsystem") neu.zentrale = String(eingaben.zentraleOrt.wert);
+  if (eingaben.vonLinks || eingaben.nachRechts) {
+    const vn = blatt.vonNach || ["", ""];
+    neu.vonNach = [eingaben.vonLinks ? String(eingaben.vonLinks.wert) : vn[0], eingaben.nachRechts ? String(eingaben.nachRechts.wert) : vn[1]];
+  }
   if (eingaben.wandernd) neu.wanderndeBaustelle = eingaben.wandernd.wert === true;
   if (eingaben.besonderheiten) neu.besonderheiten = String(eingaben.besonderheiten.wert);
   return neu;
@@ -205,13 +242,15 @@ export function planen(modellGelesen, optionen = {}) {
     if (r.fehler) hinweise.push({ code: r.fehler, gleis: r.gleis });
     else {
       for (const h of r.hinweise) hinweise.push({ code: h });
-      const abstand = rw.werte.abstandWarngeberM;
+      // Sur machine : l'écart de la machine (27 m), sauf si le dossier a réglé l'écart lui-même.
+      const aufMaschinen = warngeberAufMaschinen(modell);
+      const abstand = aufMaschinen && dossier.abstandWarngeberM == null ? rw.werte.abstandWarngeberMaschineM : rw.werte.abstandWarngeberM;
       const zaehlung = rw.werte.warngeberZaehlung;
-      const wg = ort.laengeM != null ? warngeberAnzahl(ort.laengeM, abstand, zaehlung === "annaeherung" ? "haus" : zaehlung) : null;
+      const wg = ort.laengeM != null ? warngeberAnzahl(ort.laengeM, abstand, zaehlung === "annaeherung" || zaehlung === "punktuell" ? "haus" : zaehlung) : null;
       const mitSystem = r.blaetter.some((b) => b.blattArt === "warnsystem");
       // Règle du propriétaire (défaut) : le nombre vient de l'Annäherungsstrecke, la longueur
       // du chantier n'y entre pas — ni « longueur manquante » ni « calculé d'après la longueur ».
-      if (!mitSystem || zaehlung === "annaeherung") { /* rien à dire ici : voir warngeber_andere_zaehlungen */ } else if (!wg || wg.fehler) hinweise.push({ code: "warngeber_laenge_fehlt" });
+      if (!mitSystem || zaehlung === "annaeherung" || zaehlung === "punktuell") { /* rien à dire ici : voir warngeber_andere_zaehlungen / warngeber_wie_blaetter */ } else if (!wg || wg.fehler) hinweise.push({ code: "warngeber_laenge_fehlt" });
       // Dès que le calcul sort de l'usage de la maison (1 + 1), le dire :
       // quatre feuilles signées gardent 1 + 1 pour 200 m de chantier mobile.
       else if (wg.jeRichtung > STANDARD.warngeberJeRichtung) hinweise.push({ code: "warngeber_berechnet", laengeM: ort.laengeM, abstandM: abstand, gesamt: wg.gesamt });
@@ -232,7 +271,7 @@ export function planen(modellGelesen, optionen = {}) {
         bemerkung: ort.bemerkung, roteZeile: ort.rot, wanderndeBaustelle: ort.wandernd,
         // Un plan de postes n'a ni centrale ni Warngeber : ces cases restent vides.
         // Règle du propriétaire (défaut) : ⌈Annäherungsstrecke ÷ Abstand⌉, sur la plus longue des deux.
-        warngeber: b.blattArt !== "warnsystem" ? null : warngeberDesBlatts(b, zaehlung, abstandVon(b, abstand, dossier.blattWerte), ort.laengeM, wg),
+        warngeber: b.blattArt !== "warnsystem" ? null : warngeberDesBlatts(b, zaehlung, abstandVon(b, abstand, dossier.blattWerte), ort.laengeM, wg, ort, aufMaschinen),
         zentrale: b.blattArt === "warnsystem" ? STANDARD.zentrale : null,
         einschaltung: EINSCHALTUNG_WORT[b.einschaltArt] || null,
         warnsignal: STANDARD.warnsignal, warnsignalpegelDbA: rw.werte.warnsignalpegelDbA,
@@ -246,6 +285,13 @@ export function planen(modellGelesen, optionen = {}) {
         hinweise.push({ code: "warngeber_andere_zaehlungen", gesamt: summe("gesamt"), hausregel: summe("nachHausregel"), aufstellregel: summe("nachAufstellregel") });
       }
 
+      // Comptage des feuilles signées (défaut) : dire le nombre posé, pourquoi, et ce que donnerait la règle « AS ÷ Abstand ».
+      const wieBlaetter = liste.filter((b) => b.warngeber && b.warngeber.zaehlung === "punktuell");
+      if (zaehlung === "punktuell" && wieBlaetter.length) {
+        const summe = (f) => (wieBlaetter.every((b) => istZahl(b.warngeber[f])) ? wieBlaetter.reduce((a, b) => a + b.warngeber[f], 0) : null);
+        hinweise.push({ code: "warngeber_wie_blaetter", gesamt: summe("gesamt"), nachAnnaeherung: summe("nachAnnaeherung"), grund: wieBlaetter[0].warngeber.grund, abstandM: wieBlaetter[0].warngeber.abstandM });
+      }
+
       // Le système posé (fabricant, gamme) : sa liste de matériel et ses limites.
       // Sans choix : le profil sans marque, qui ne contrôle aucune limite.
       const profil = profilVon(systemProfile(haus)[dossier.systemProfil] || dossier.systemProfil || STANDARD_PROFIL);
@@ -256,7 +302,7 @@ export function planen(modellGelesen, optionen = {}) {
         const vKmh = Math.max(...modell.gleise.filter((g) => b.schutzgleise.includes(g.name || schluessel(g))).map((g) => g.vArbeitKmh).filter((x) => typeof x === "number"), 0);
         const s = systemPlanung(b, profil || dossier.systemProfil, {
           // Compté sur l'AS ou saisi : la liste de matériel reprend le nombre de la feuille.
-          warnlaengeM: wg && !wg.fehler && !["annaeherung", "eingegeben"].includes((b.warngeber || {}).zaehlung) ? ort.laengeM : undefined, abstandM: abstandVon(b, abstand, dossier.blattWerte), vKmh: vKmh || undefined,
+          warnlaengeM: wg && !wg.fehler && !["annaeherung", "eingegeben"].includes((b.warngeber || {}).zaehlung) && (b.warngeber || {}).grund !== "punktuelle_warnung" ? ort.laengeM : undefined, abstandM: abstandVon(b, abstand, dossier.blattWerte), vKmh: vKmh || undefined,
           stoerschallDbA: laerm.length ? Math.max(...laerm) : undefined, pegelDbA: rw.werte.warnsignalpegelDbA,
           detektor: dossier.systemDetektor, zentraleKm: dossier.zentraleKm, ausschaltstellen: dossier.ausschaltstellen,
           katastermaschine: dossier.katastermaschine === true,
