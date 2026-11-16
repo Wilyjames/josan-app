@@ -1,0 +1,33 @@
+NOMS-4 — le prénom du propriétaire. Rôle par fichier, comptes seuls (le prénom n'est écrit nulle part ici).
+Branche m5/t44-noms-4-1116 @cd257dab22, base fd99c35398. Registre : 19 fichiers, 56 lignes.
+
+A. REMPLACÉ (9 fichiers, 32 occurrences) → Proprietaire / PROPRIETAIRE / proprietaire, commentaires et chaînes
+   remplacé · 13 · src/modules/stammdaten/StammdatenSchirm.jsx
+   remplacé · 8 · scripts/dispo/woche-ersetzen-tabellen.mjs (dont 6 dans des console.log / grund)
+   remplacé · 5 · src/modules/ma/MaPlan.jsx
+   remplacé · 1 · src/data/__tests__/wortlaut-225-der-block-hat-recht.test.js (commentaire l.5)
+   remplacé · 1 · src/styles/responsive-gesamt.js
+   remplacé · 1 · src/modules/lohn/grundlohnVersionen.js
+   remplacé · 1 · src/modules/lohn/__tests__/mineurs/m8-lohn-glocken-garde.test.js
+   remplacé · 1 · src/modules/lohn/__tests__/mineurs/m11-grundlohn-zwei-saetze.test.js
+   remplacé · 1 · src/__tests__/ma-erreichbarkeit/d5-push-einladung.test.js
+   + src/__tests__/t36/_noms4-rueck.js (nouveau) et e1-maplan / e1-stammdaten-gleicher-text : les lignes changées sont ramenées à leur forme d'avant en relisant l'historique (git diff contre fd99c35398) ; le prénom n'est pas écrit ; fixtures non régénérées ; expect inchangés.
+
+B. CLÉ RÉELLE, à M6 (non touchés)
+   clé réelle · 1 · src/AuthGate.jsx l.1188 — crédit affiché « Entwickelt von » (nom complet du développeur, voulu comme les pages légales ?)
+   clé réelle · 1 · src/components/__tests__/linien-logo.test.jsx l.85 — le banc attend ce crédit
+   clé réelle · 1 · src/data/__tests__/wortlaut-225-der-block-hat-recht.test.js l.78 — regex qui attend le texte d'une MIGRATION APPLIQUÉE (supabase/migrations/20260929003000…, hors src/scripts, jamais réécrite)
+   gardé par banc · 2 · src/modules/chat/components/DispoChatFaeden.jsx — le banc ma-chat-sprache-ui ⑥ exige que ce fichier ne change que dans son « Entwurf » (rouge si on touche les commentaires)
+   gardé par banc · 1 · src/modules/dispoteam/audio/__tests__/dispoteam-audio.test.jsx — même garde ⑥ (dispoteam/audio intouché)
+   gardé par banc · 1 · src/modules/dispoteam/audio/__tests__/dispoteam-audio-branche.test.jsx — même garde ⑥
+
+C. PROTÉGÉ (drehbuch, jamais pris) : 15 occurrences
+   protégé · 9 · src/__tests__/vt2609/welt/drehbuch-motive.mjs
+   protégé · 4 · src/__tests__/vt2609/welt/drehbuch-zusatz.mjs
+   protégé · 1 · src/__tests__/vt2609/welt/drehbuch.mjs
+   protégé · 1 · src/__tests__/vt2609/welt/drehbuch-ketten.mjs
+
+D. GÉNÉRÉ : 2 occurrences
+   généré · 2 · src/diagnose/seiten-abdeckung.json — régénération par le gate-sweep (bloquée, DIAG)
+
+Total : 32 + 3 + 4 + 15 + 2 = 56.
