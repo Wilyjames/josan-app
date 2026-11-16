@@ -831,13 +831,13 @@
    "phase": "V3",
    "quoi": "Pose STAGING des 37 clés (paie 1/2/4/5) par UPDATE read_from ; relire la carte",
    "qui": "M6",
-   "controle": "diff de clés = liste de la vague (cible-43.cjs)",
+   "controle": "CTRL (attendu calculé avant, 1tdj)",
    "apres": [
     "V3.c"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T15:33:10Z",
+   "preuve": "pose 15:32:56Z ; 580 c6f937c23963 → 617 c974a14f12b0 = attendu CTRL (comparaison clé par clé) ; +37/0/0 ; logs/V3/staging-M6.txt",
    "prevu": "2026-11-16T15:40Z",
    "attendu": "",
    "type": "geste",

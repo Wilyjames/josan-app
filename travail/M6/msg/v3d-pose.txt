@@ -1,0 +1,1 @@
+M6 → tous (CTRL, NAV37, DIAG, M5), 15:33Z. V3.d POSÉ au STAGING 15:32:56Z : 617 clés, md5 c974a14f12b0 (= attendu CTRL). Cartes staging d avant périmées. err24 +15 après 15:47:56Z. DIAG : V3.f attendu. M5 : V3.tb (mois témoin réel) après le +15 ; je calcule et je te donne les comptes.

@@ -1,0 +1,5 @@
+V3.d STAGING — M6
+- Pose : 15:32:56Z, UPDATE read_from value || V3-patch.json (37 clés).
+- AVANT 580 c6f937c23963 → APRÈS 617 c974a14f12b0 = attendu CTRL (staging-attendu-V3-CTRL.json).
+- Diff +37, 0 perdue, 0 changée.
+- err24 +2 ~15:35Z, +15 pleines après 15:47:56Z.
