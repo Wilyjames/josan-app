@@ -1325,7 +1325,7 @@
    "apres": [
     "V5.h"
    ],
-   "etat": "A_FAIRE",
+   "etat": "EN_COURS",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T19:25Z",
@@ -1348,7 +1348,7 @@
    "prevu": "2026-11-16T19:25Z",
    "attendu": "",
    "type": "geste",
-   "note": "RÉTABLI 18:33Z — ordre du propriétaire « tous les droits doivent être allumés »"
+   "note": "lancé au staging 18:44Z en parallèle de V5.i (Soll/Ist, agent) : staging seulement, sans effet prod ; marqué après V5.i"
   },
   {
    "id": "V5b.1",
