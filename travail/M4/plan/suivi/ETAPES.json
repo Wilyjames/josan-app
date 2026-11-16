@@ -1168,7 +1168,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "CTRL CONFORME 06985308dd ; tête 18a70e34a4 = + 1 banc (hint SchichtDetail sous AUS) → hf/1116 (ASM) → staging → prod",
+   "note": "CTRL CONFORME (06985308dd + banc 18a70e34a4) ; gate-sweep : inventaire en retard, 0 trou de garde (CTRL 21:50Z), régénérer au train ; hf/1116 montée par ASM sans conflit, bancs en cours",
    "id": "HF7",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
