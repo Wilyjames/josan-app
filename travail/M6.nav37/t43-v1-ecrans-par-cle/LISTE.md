@@ -45,3 +45,22 @@ Elle dit **où la clé est lue** et **quelle sorte d'effet** elle a. Elle ne dit
 ## D. Ce que je demande avant d'aller plus loin
 1. Le registre `ALLUMAGES-43.md` donne pour le **n°7** une clé qui n'existe dans aucun fichier `src/` hors bancs. Même nature que le n°39 : à corriger, le code fait foi.
 2. Les lignes « à prouver » sont les miennes : je les prouve écran par écran avant de capturer. Je ne capture pas une clé dont je ne sais pas encore ce qu'elle ouvre.
+
+---
+
+## E. Les 3 clés Projekte du V1 (ajout demandé par M4 `8kgi` / `eev4`, lu le 16.11)
+
+Même méthode : je lis le code d'abord, je dis où la clé est lue et ce qu'un
+écran peut montrer. Tant que je n'ai pas mesuré, la condition de données est
+annoncée comme telle.
+
+| # | clé | famille | où elle est lue (gel 43) | ce qu'une capture peut montrer | condition de données |
+|---|---|---|---|---|---|
+| — | `projekte:nachtrag_zahlung` | **A — écran** | `nachtrag.js:350` (`NACHTRAG_ZAHLUNG_SCHALTER`) ; **monté** `ProjekteBereich.jsx:1130` : `schalterAn(…) && <NachtragZahlung …>` puis `&& <NachtragNachweis …>` ; composants `NachtragZahlung.jsx:16`, `NachtragNachweis.jsx:18` ; porte serveur `repository.js:864/897` | Projekte → un projet → Nachträge → **ouvrir la ligne d'un Nachtrag** : deux blocs apparaissent (Zahlungseingang, Nachweis). AUS = rien du tout (le commentaire du code le dit : « AUS = rien ») | un projet **avec un Nachtrag**, et la ligne **dépliée** |
+| — | `projekte:nachtrag_storno` | **B — règle / geste** | `nachtrag.js:151` (`NACHTRAG_STORNO_SCHALTER`) ; lu par `nachtragNaechste(n.status)` appelé en `ProjekteBereich.jsx:1076` | la **liste des suites possibles** d'un Nachtrag gagne « storniert » (PN-10 : genehmigt → storniert). La capture doit viser le menu/les boutons de la ligne, pas un écran neuf | un Nachtrag **au statut `genehmigt`** |
+| — | `projekte:ist_korrektur_perioden` | **B — règle / chiffres** | `logic.js:23` (`PN19_SCHALTER`) ; `logic.js:322` : `if (!korrigiert \|\| !mitPerioden \|\| !basis.perioden) return basis;` sinon `periodenKorrigiert(…)` (`logic.js:335`) | les chiffres des **tableaux KW / Monat / Jahr** (`ProjekteBereich.jsx:665` : `ist.perioden[ansicht]`) : la correction se répartit au prorata. Aucun bloc neuf : c'est un écart de **valeurs**, pas de mise en page | un projet avec un **Ist corrigé** (`korr` non vide) **et** des heures déjà portées sur les périodes par ce code — sinon, dit par le code lui-même, « seul le total la montre » |
+
+### Ce que cela change pour mon visuel V1
+* `nachtrag_zahlung` entre dans la liste des clés qui méritent une capture au repos (deux blocs qui naissent).
+* `nachtrag_storno` et `ist_korrektur_perioden` ne se voient **pas** au repos : mon banc `p1-projekte` du visuel V1 les pose avec les 22 autres, donc il mesure leur **absence d'effet de mise en page** — ce qui est le bon résultat à écrire, et non « 0 défaut » sur un écran qui ne les montre pas. Pour les voir il faut un geste (ouvrir la ligne, dérouler le statut) et une donnée (`genehmigt`, `korr`), que je n'ai pas encore prouvée dans mon monde local.
+* Si l'un des deux doit être **vu**, je le dirai en le mesurant sur un banc à geste, avec la condition de données **lue** et non supposée.
