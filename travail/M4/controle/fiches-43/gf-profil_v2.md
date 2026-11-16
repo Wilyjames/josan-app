@@ -1,6 +1,6 @@
 # Interrupteur `gf:profil_v2` — profil Geschäftsführung (menu GF, GF-01/02, gf38)
 
-Fiche écrite par M6 (16.11, 09:5xZ) sur le gel 8b2c35a640 (= prod du 43 + hotfix), pour la V2 (M4 g62w, demande du propriétaire « profil GF »). À reporter dans docs/schalter/ au 44.
+Fiche écrite par M6 (16.11, 09:48Z) sur 8b2c35a640 (= prod du 43 + hotfix Stunden, hotfix pas encore posé ; les fichiers GF sont identiques à la prod 4672bbf22b), pour la V2 (M4 g62w, demande du propriétaire « profil GF »). À reporter dans docs/schalter/ au 44.
 **Position par défaut : AUS.** Écran GF (pas de paie, aucun droit ajouté ni retiré). Valeur d'allumage lue dans le code : `"an"` (`koordination/gfKontrolle.js:25` GF_PROFIL_SCHALTER, lu `:28` gfProfilV2An ; menu `legacy/App.jsx:4040` gfMenuGruppe ; accueil `lib/roles.js:670`, via `schalterAn` de data/backendFlag.js).
 
 ## Ce qu'il change

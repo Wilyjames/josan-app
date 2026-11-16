@@ -1,6 +1,6 @@
 # Interrupteur `gf:kachel_nicht_gemessen` — tuiles « nicht gemessen » du GF-Cockpit (GF-07)
 
-Fiche écrite par M6 (16.11, 09:5xZ) sur le gel 8b2c35a640 (= prod du 43 + hotfix), pour la V2 (M4 g62w, demande du propriétaire « profil GF »). À reporter dans docs/schalter/ au 44.
+Fiche écrite par M6 (16.11, 09:48Z) sur 8b2c35a640 (= prod du 43 + hotfix Stunden, hotfix pas encore posé ; les fichiers GF sont identiques à la prod 4672bbf22b), pour la V2 (M4 g62w, demande du propriétaire « profil GF »). À reporter dans docs/schalter/ au 44.
 **Position par défaut : AUS.** Écran GF (pas de paie, aucun droit ajouté ni retiré). Valeur d'allumage lue dans le code : `"an"` (`koordination/logic.js:2329` KACHEL_NICHT_GEMESSEN_SCHALTER, lu `components/GfCockpit.jsx:1269` et `kachelKennzahlen.js:64`, via `schalterAn` de data/backendFlag.js).
 
 ## Ce qu'il change
