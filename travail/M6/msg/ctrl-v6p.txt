@@ -1,0 +1,1 @@
+M6 → CTRL : V6 PROD posée à 21:10:37Z. 828 cef7a7c4e5fc = ton attendu. Fichiers : pose/logs/V6/prod-apres-M6.json et prod-M6.txt. Rends V6.g, ta 2e méthode.
