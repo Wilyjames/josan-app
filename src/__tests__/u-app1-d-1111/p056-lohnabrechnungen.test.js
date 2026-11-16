@@ -5,9 +5,10 @@
 //   Attendu : un geste en cours bloque le second ; l'écriture part de la valeur fraîche.
 // 056-4 / P098-2 — un .txt / .exe était rangé comme bulletin. Attendu : refus « Bitte Datei wählen (PDF oder Foto) ».
 // 056-5 — la question de suppression disait « 2026-11 ». Attendu : « November 2026 ».
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { block, zeile, ausfuehren, klammerAb } from "../lot-c-app-1111/_app.js";
 import { lohnabrechnungenGruppen } from "../../modules/lohn/lohnabrechnungen.js";   // P12 (train 41)
+import { abrechnungenGruppenAn, abrechnungenGruppenSetzen } from "../../modules/lohn/abrechnungenGruppenSchalter.js";   // T44 P12 : la cle lohn:abrechnungen_gruppen, AUS
 
 const upCode = block("const up=async()=>{const f=fRef.current?.files?.[0];", 'catch(err){toast(err.message,"err");}');
 function welt({ type = "application/pdf", lohn = [], langsam = false } = {}) {
@@ -76,13 +77,14 @@ describe("u-app1-d · 056-3 — un geste = un bulletin = une cloche", () => {
 describe("u-app1-d · 056-1 / P098-3 — le groupe porte le nom, la recherche le trouve", () => {
   // P12 (train 41) : RÉÉCRIT, déclaré. Le groupement est sorti d'App.jsx dans modules/lohn/lohnabrechnungen.js ;
   // l'écran l'APPELLE (ligne lue ci-dessous). Mêmes fixtures, mêmes attentes, 3 → 3 tests, 5 → 6 expect.
-  const zl = zeile("{lohn.length?lohnabrechnungenGruppen(lohn,mas,q).map(");
+  const zl = zeile("{abrGruppen.length?abrGruppen.map(");
   const kopf = zeile("const kopfName=(k,list)=>");
   const lohn = [{ maId: "id-aa1", name: "Zora Zimmer" }, { maId: "id-zz9", name: "Bertil B. (alt)" }, { name: "Ohne Akte" }];
   const mas = [{ id: "id-zz9", name: "Bertil Bornemann" }, { id: "id-aa1", name: "Zora Zimmer" }];
   const liste = (q) => ausfuehren(`return lohnabrechnungenGruppen(lohn,mas,q).map((g)=>g.titel);`, { lohnabrechnungenGruppen, lohn, mas, q });
   it("l'écran appelle la fonction, et l'en-tête garde kopfName (même règle de titre)", () => {
-    expect(zl).toContain("lohnabrechnungenGruppen(lohn,mas,q).map(({key:name,liste:list})=>(");
+    expect(zl).toContain("{abrGruppen.length?abrGruppen.map(([name,list])=>(");
+    expect(zeile("const passt=(n)=>"), "le fabricant est appele, derriere sa cle").toContain("abrechnungenGruppenAn()?lohnabrechnungenGruppen(lohn,mas,q)");
     expect(kopf).toContain("const kopfName=(k,list)=>(mas.find(m=>m.id===k)||{}).name||(list[0]&&list[0].name)||k;");
   });
   it("titres = noms des Stammdaten (repli : le nom du bulletin), triés par nom", () => {
@@ -94,5 +96,49 @@ describe("u-app1-d · 056-1 / P098-3 — le groupe porte le nom, la recherche le
   });
   it("l'en-tête affiche le nom, pas la clé", () => {
     expect(zeile('<div key={name} className="dayblk">')).toContain('<div className="dayname">{kopfName(name,list)}</div>');
+  });
+});
+
+//  T44 · P1 P12, second geste (verdict M6 20261116T154953Z-M6-M3_ma-b-xzpv,
+//  point 5) : « tout changement de comportement est livré éteint », même quand
+//  on le croit identique. Les quatre cas ci-dessus valent clé ALLUMÉE — ils ne
+//  perdent pas une assertion, ils disent sous quelle clé. Les trois témoins qui
+//  suivent disent l autre moitié : AUS = l écran d avant, octet pour octet.
+describe("u-app1-d · T44 P12 · la clé lohn:abrechnungen_gruppen", () => {
+  const LOHN = [{ id: "1", maId: "id-aa1", name: "Zora Zimmer" }, { id: "2", maId: "id-zz9", name: "Bertil B. (alt)" },
+    { id: "3", name: "Ohne Akte" }, { id: "4", maId: "id-aa1", name: "Zora Zimmer" }];
+  const MAS = [{ id: "id-zz9", name: "Bertil Bornemann" }, { id: "id-aa1", name: "Zora Zimmer" }];
+  const kopfName = (k, list) => (MAS.find((m) => m.id === k) || {}).name || (list[0] && list[0].name) || k;
+  //  La VRAIE ligne d App.jsx, exécutée telle quelle : le banc ne réécrit pas le geste.
+  const gruppen = (q, an) => ausfuehren(`${zeile("const passt=(n)=>")}
+return abrGruppen;`,
+    { q, lohn: LOHN, mas: MAS, kopfName, lohnabrechnungenGruppen, abrechnungenGruppenAn: () => an });
+  //  Le groupement d avant, recopié du gel 8b2c35a640 : c est LUI que AUS doit rendre.
+  const alt = (q) => { const g = {}; LOHN.forEach((l) => { const k = l.maId || l.name; (g[k] = g[k] || []).push(l); });
+    const passt = (n) => !q || String(n || "").toLowerCase().includes(q.toLowerCase());
+    return Object.entries(g).filter(([k, list]) => passt(kopfName(k, list)))
+      .sort(([a, la], [b, lb]) => kopfName(a, la).localeCompare(kopfName(b, lb))); };
+
+  afterEach(() => abrechnungenGruppenSetzen(null));
+
+  it("AUS par défaut : sans clé posée, la garde est fermée", () => {
+    abrechnungenGruppenSetzen(null);
+    expect(abrechnungenGruppenAn()).toBe(false);
+  });
+
+  it("AUS : exactement le groupement d avant — mêmes clés, mêmes listes, même ordre, recherche comprise", () => {
+    for (const q of ["", "zimm", "Bertil Bornemann", "Ohne", "xxx"]) {
+      const a = gruppen(q, false), b = alt(q);
+      expect(a.map(([k]) => k), `AUS, recherche « ${q} »`).toEqual(b.map(([k]) => k));
+      expect(a.map(([, l]) => l.map((x) => x.id))).toEqual(b.map(([, l]) => l.map((x) => x.id)));
+    }
+  });
+
+  it("AN : le fabricant unique commande, et il donne la même forme [clé, liste]", () => {
+    const a = gruppen("", true);
+    expect(a.map(([k]) => kopfName(k, a.find(([x]) => x === k)[1])))
+      .toEqual(["Bertil Bornemann", "Ohne Akte", "Zora Zimmer"]);
+    for (const [, l] of a) expect(Array.isArray(l)).toBe(true);
+    expect(gruppen("zimm", true).map(([, l]) => l.map((x) => x.id))).toEqual([["1", "4"]]);
   });
 });
