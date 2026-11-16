@@ -44,3 +44,7 @@ E. privat/ (NON SUIVI, sur la machine de M1.liaison-m3 seulement) — md5
    privat/noms/schein-aliases.json · e23bf7d02f464239d4dd40894159e0aa
    privat/noms/t15-tiers.json · 0be0cd591186ee5a858dadf69e886558
    privat/noms/zeugen.json · f1163fe73a8182564d68ef4ecdf79da2
+
+F. RECONSTRUIRE privat/ (reco M5 (1)) : à la racine d'un clone, python3 travail/M5/NOMS/NOMS-3ef-privat-rebuild.py 4672bbf22b
+   Lit l'historique (git show), écrit privat/ ; 0 nom dans le script. Vérifié : les 17 md5 de E sont IDENTIQUES.
+   Ne marche plus si l'historique est purgé : alors la copie durable (2) est la seule.
