@@ -18,5 +18,8 @@ Retirer la clé arrête d'écrire le champ, mais **les lignes déjà écrites le
 ## Allumage / retour arrière
 `read_from["verlauf:buero_maid"] = "an"`, staging d'abord. Retour : retirer la clé.
 
+## La place du champ dans la ligne
+Le dépôt de lignes de M4 posait `maId` **en fin** de ligne. Or le banc `r33-signatur-je-person` (couloir `anschlaege`) épingle exactement cette fin : `droles:droleList,email:account?.email||""});`. Poser le champ au bout l'aurait fait virer au rouge. Il est donc placé **avant `droles:`** : aucune collision de clé, donc l'objet construit est identique, et le banc de l'autre couloir n'est pas touché. Une clause du banc épingle ce placement pour qu'il ne se défasse pas.
+
 ## Banc
 Les clauses `T44 P44` de `src/__tests__/t44-p44/p44-buero-maid.test.js`.
