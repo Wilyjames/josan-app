@@ -2001,6 +2001,36 @@
    "note": ""
   },
   {
+   "id": "T45.2",
+   "phase": "Train 45",
+   "quoi": "HF3.c Tank-Anfrage : refus d'un jour avec son motif (champ par jour dans annehmen, ce que lit le Mitarbeiter, porte serveur + migration + banc PGlite), derrière une clé AUS",
+   "qui": "lot 45",
+   "controle": "CTRL",
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "demande du propriétaire 16:20Z ; fiche travail/M3/fiches/44/HF3b.md"
+  },
+  {
+   "id": "T45.3",
+   "phase": "Train 45",
+   "quoi": "P60 (b) : part « ma » de state:buero dans app_state_eigen_spec (migration), puis bloc Bürotage du profil MA derrière ma:buerotage_anzeige AUS",
+   "qui": "lot 45",
+   "controle": "CTRL",
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "ma-a 411e : refus muet prouvé, banc fil tendu 4f02031294 ; staging avant prod"
+  },
+  {
    "id": "PJ1",
    "phase": "Module Projektierung",
    "quoi": "Conception ET code du module (fenêtre Fable 5.2 de M6, ordre direct du propriétaire) sur m6/projektierung-conception ; rien sur Supabase/staging/prod ; interrupteur read_from éteint",
