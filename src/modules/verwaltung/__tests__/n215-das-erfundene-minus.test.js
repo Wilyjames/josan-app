@@ -13,7 +13,7 @@
 //  MESURÉ EN PRODUCTION le 17.08.2026, profil Administrator, tableau général
 //  de l'Urlaub-Verwaltung — 69 lignes, dont :
 //
-//    Alain Pierre Nguemnang   ANSPRUCH 0 · GENOMMEN 0 · ÜBERTRAG 0 · REST 12
+//    Mikep Kabuza Vegula   ANSPRUCH 0 · GENOMMEN 0 · ÜBERTRAG 0 · REST 12
 //    T14-MA-B                 ANSPRUCH 0 · GENOMMEN 5 · ÜBERTRAG 0 · REST −5
 //
 //  DEUX VISAGES D'UN MÊME DÉFAUT :

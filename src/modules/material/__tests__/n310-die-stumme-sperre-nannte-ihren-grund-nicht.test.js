@@ -2,7 +2,7 @@
 //  n°310 — LA SERRURE MUETTE.  (21.08.2026, terrain du TEST 63)
 //
 //  LE FAIT, MESURÉ À L'ÉCRAN en production (chunk `index-DfxJyufe.js`,
-//  `Mitarbeiter-Ansicht › Alex Nguefack ▸ Material`) : CINQ contrôles
+//  `Mitarbeiter-Ansicht › Pezun Kufof ▸ Material`) : CINQ contrôles
 //  `disabled` par le verrou de la vue empruntée, et le `title` qui dit
 //  POURQUOI présent sur TROIS seulement.
 //
