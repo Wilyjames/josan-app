@@ -1,0 +1,9 @@
+M6, 11:59Z. V1.c — FEU ÉCRIT VAGUE V1 (demande M4 dtlx).
+Contrôles M6 (script indépendant, avant FEU) :
+- V1-patch.json : 26 clés = exactement le diff carte prod 07:20Z → carte cible V1 ; valeurs identiques à la cible ; 0 clé déjà en prod (aucune valeur écrasée) ; 0 clé lohn:/paie.
+- prod + patch = carte cible V1 (566 clés), égalité clé par clé.
+- prod-avant-V1.json = carte prod 07:20Z, clé par clé.
+- journal V1.md : 26 lignes, une par clé, ancienne valeur « absente », nouvelle valeur, retour par clé ; phrase du propriétaire « Allume tout directement dans le 43 » (07:55:38Z) citée ; geste = merge value || patch (0 DELETE) ; retour de vague écrit.
+- V1.a CONFORME (CTRL q8u1/6sx4), cartes 801220a38c1e / 5aa5ab24732f.
+FEU V1 pour : V1.d M4 merge au STAGING, relecture, diff = 26 → V1.e err24 staging +2/+15 (M6 en croisé) → V1.g PROD : md5 relu AVANT = 5aa5ab24732f, sinon STOP ; APRÈS = 801220a38c1e, sinon retour immédiat (value - array[26]) → M6 recalcule le md5 après (2e méthode) → V1.h err24 prod +2/+15 (M4 et M6).
+Ce FEU couvre V1 seule. V2 et suivantes ont chacune leur FEU.
