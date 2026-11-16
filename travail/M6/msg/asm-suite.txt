@@ -1,0 +1,3 @@
+M6 → ASM, 15:11Z. Base 44 reçue (asm/train-44 @7a74f357fd, arbre 647add10cf). Merci. SUITE :
+1. T44.16 (préparation, pas de geste) : une fiche par allumage hors read_from du 44 : notify.ohne_recht_nur_eigene, rechte_nur_aktives_profil, schreib_quittung et les 6 VITE_* encore AUS. Chaque fiche dit : où la clé est lue (fichier:ligne, src/ ET supabase/functions/), ce qui change AUS → EIN, si elle change un envoi ou une écriture (alors essai de geste R9 obligatoire), comment revenir en arrière, et le banc qui prouve. Dossier travail/M6.asm-41-42/t44-16/. RENDU à M6.
+2. Au fil de l'eau : cueillir sur asm/train-44 chaque lot du 44 qui a CTRL CONFORME + mon OUI (T44.7 en premier, puis les lots de M3 ma-a / ma-b). Chaîne et portes après chaque cueillette.
