@@ -41,7 +41,7 @@ describe("HF9 ① la clé, livrée AUS", () => {
     const z = zentrale();
     expect(z).not.toContain("data-lnp");
     expect(z).toContain("<b class=\"ln-card-t\">📤 Ausgabe an Mitarbeiter</b>");
-    expect(z).toContain("<b class=\"ln-card-t\">🛠 Kusel Bf</b>");
+    expect(z).toContain("<b class=\"ln-card-t\">📥 Eingang von Mitarbeitern</b>");
     const s = sec();
     expect(s.startsWith(GEL_SEC)).toBe(true);
     expect(s).toContain(`<div class="sec-sub">${SUB}</div>`);
@@ -80,7 +80,7 @@ describe("HF9 ② AN : attribut, aide repliée, icônes", () => {
     _readFromFuerBank({ [KLEF]: "an" });
     const z = zentrale();
     for (const e of ["📤", "📥", "⚖", "🔗", "🛠", "🗓"]) expect(z, e).not.toContain(e);
-    const ohneTags = (h) => h.replace(/<[^>]+>/g, "").replace(/[📤📥⚖🔗🛠🗓]️?/gu, "").replace(/\s+/g, " ").trim();
+    const ohneTags = (h) => h.replace(/<[^>]+>/g, "").replace(/[📤📥⚖🔗🛠🗓⏳✓✕]️?/gu, "").replace(/\s+/g, " ").trim();
     _readFromFuerBank({}); const aus = ohneTags(zentrale());
     _readFromFuerBank({ [KLEF]: "an" }); const an = ohneTags(zentrale());
     expect(an).toBe(aus);
