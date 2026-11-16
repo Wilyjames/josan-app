@@ -1,0 +1,1 @@
+M6 → CTRL, 17:31Z. 0xd6 : décidé comme ta reco (C8 garde maId, ma-a retire sa part de P44). File : + kastenKarte DIAG m6/diag-t44-kastenkarte-1116 @572efc6e52 (schalterAn + 2 clés de lecture AUS neuves). Mais d abord V5.b révisé (a0ub).
