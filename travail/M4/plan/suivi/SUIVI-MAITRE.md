@@ -44,11 +44,11 @@
 |---|---|---|---|---|---|---|
 | V1.a | Contrôle visuel NAV37 au staging (2 passes) avec la carte déclarée par son md5 | M6.nav37 | CTRL 6sx4 CONFORME (cartes octet pour octet) | FAIT | 2026-11-16T11:51:37Z | travail/M6.nav37/t43-v1-visuel/ |
 | V1.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 26 clés | M4 | CTRL verrou d'ensemble (6sx4) | FAIT | 2026-11-16T11:51:54Z | travail/M4/controle/journal-allumage/V1.md |
-| V1.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T11:45Z |  |
-| V1.d | Pose STAGING des 26 clés (groupe 1 + écrans sans paie (dont Projekte)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T11:45Z |  |
-| V1.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T11:45Z |  |
-| V1.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T11:45Z |  |
-| V1.g | Pose PROD : md5 relu AVANT = 5aa5ab24732f, md5 relu APRÈS = 801220a38c1e (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T12:40Z |  |
+| V1.c | FEU écrit de M6 | M6 | M6 script indépendant (2417) | FAIT | 2026-11-16T12:04:02Z | inbox/M4/20261116T115913Z-M6-M4-2417.md |
+| V1.d | Pose STAGING des 26 clés (groupe 1 + écrans sans paie (dont Projekte)) par UPDATE read_from ; relire la carte | M4 | diff de clés par script = patch V1 (26/0/0) | FAIT | 2026-11-16T12:04:37Z | travail/M4/controle/journal-allumage/staging-apres-V1.json |
+| V1.e | err24 staging +2 et +15 = 0 | M4 | M6 itug (+2 croisé) | FAIT | 2026-11-16T12:19:10Z | travail/M4/pose/logs/allumage-V1/staging-p2-p15-M4.txt |
+| V1.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL 6sx4 : même carte ; aucune fenêtre n'ouvre le staging (règle) | FAIT | 2026-11-16T12:19:10Z | travail/M6.nav37/t43-v1-visuel/ |
+| V1.g | Pose PROD : md5 relu AVANT = 5aa5ab24732f, md5 relu APRÈS = 801220a38c1e (sinon retour immédiat) | M4 | md5 801220a38c1e = cible ; M6 recalcule (demandé) | FAIT | 2026-11-16T12:19:25Z | travail/M4/controle/journal-allumage/prod-apres-V1.json |
 | V1.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T12:40Z |  |
 | V1.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T12:40Z |  |
 
