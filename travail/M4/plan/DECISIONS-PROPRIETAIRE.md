@@ -993,3 +993,7 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
   (2) Les 3 clés Projekte vont en V1 (sans paie), avec leur valeur lue dans le code.
   (3) Aucune vague ne part avant cet inventaire.
   (4) CORRECTION de mon message de 07:55Z au propriétaire : les droits du Teamleiter ne sont PLUS en V4 ; ils partent au 44, par l'écran (décision 08:23Z).
+
+- 2026-11-16T09:14:59Z — PROPRIÉTAIRE : « Et rien n'a été oublié du train 39 au 42 ? » CONSTAT M4 : je ne peux pas le garantir aujourd'hui. Le tableau SUIVI (CTRL) n'est pas tenu à jour : 426 lignes des trains 39 à 42 sont encore « PRÉVU », alors que ces trains sont en prod. Aucune pièce ne prouve, item par item, que chaque point des registres TRAIN-39..42 (≈ 420 items) est bien dans le code en prod. DÉCIDÉ : BILAN D'ATTERRISSAGE, avec preuve par item, sur le gel 4672bbf22b (= prod 852d + 43). Pour chaque item des registres TRAIN-39, 40, 41, 42 et AJOUTS-RATTRAPAGE, une ligne :
+  LIVRÉ (commit + fichier:ligne, ou banc qui le nomme) / LIVRÉ ÉTEINT (clé → renvoi à INVENTAIRE-CLES-43) / GESTE EN ATTENTE (type G, qui le fait) / MANQUANT (→ train 44, avec la cause) / ABANDONNÉ (décision citée).
+  Répartition : CTRL fait 39 et 40 et tient le fichier travail/M4/controle/BILAN-39-42.md ; M5 fait les lignes P1 (paie) des 4 trains ; M6 répartit 41 et 42 entre ses fenêtres libres (DIAG, ASM). Chaque « LIVRÉ » porte une preuve, jamais une parole. L'INVENTAIRE-CLES-43 passe en premier, car il conditionne les vagues ; le BILAN suit, sans bloquer la prod du code 43 ni le hotfix.
