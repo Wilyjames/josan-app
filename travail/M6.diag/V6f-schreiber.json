@@ -1,0 +1,41 @@
+{
+ "state:fuhrpark": [
+  "master",
+  "chefin",
+  "teamleiter",
+  "einsatzleiter",
+  "fuhrpark",
+  "verwaltung"
+ ],
+ "state:lohnabzug_fuhrpark": [
+  "master",
+  "chefin",
+  "lohn"
+ ],
+ "state:buero": [
+  "master",
+  "chefin",
+  "lohn"
+ ],
+ "state:lohnfreigabe": [
+  "master",
+  "chefin",
+  "lohn"
+ ],
+ "state:monatsabschluss": [
+  "master",
+  "chefin",
+  "teamleiter",
+  "lohn"
+ ],
+ "app:stammdaten": [
+  "master",
+  "chefin",
+  "teamleiter",
+  "einsatzleiter",
+  "unterkunft",
+  "lohn",
+  "kraftstoff",
+  "verwaltung"
+ ]
+}
