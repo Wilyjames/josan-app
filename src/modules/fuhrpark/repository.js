@@ -25,6 +25,7 @@ import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } 
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
 import { queryClient } from "../../data/queryClient.js"; import { readFromKarte as verwCKarte } from "../../data/backendFlag.js";   // PR-verw-c-08 (12.11) : interrupteur fuhrpark.fiche_fassung (fin du fichier)
 import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js"; import { genutzteFahrzeuge, schadenFehler, schadenTuerSenden, SCHADEN_ART_WORT } from "./schadenMelden.js";   // T02 (12.11)
+import { aktuellerMaSchreibenAn, aktuellerMaFeld } from "./aktuellerMaSchalter.js";   // 42 FZ-13 (T44)
 import { clean, euro } from "../../lib/format.js";
 // Q58 (02.09.2026) — la Rückgabe ne se signe pas par n'importe qui : le rôle
 // qui écrit sur le Fuhrpark est nommé une seule fois, dans roles.js.
@@ -1651,11 +1652,28 @@ async function sb() {
   return m.supabase;
 }
 
+/** 42 FZ-13 (T44) : la correspondance fiche -> uuid, celle que la migration E3
+ *  utilise aussi (`mitarbeiter.source_key = maId`). Muette : sans
+ *  correspondance, `null` — jamais une erreur rendue au geste. */
+async function maUuidFinden(maId) {
+  if (!maId) return null;
+  try {
+    const supabase = await sb();
+    const { data } = await supabase.from("mitarbeiter").select("id").eq("source_key", maId).maybeSingle();
+    return data ? data.id : null;
+  } catch { return null; }
+}
+
 async function tSpeichern(f) {
   const supabase = await sb();
-  // aktueller_mitarbeiter_id volontairement absent : le mapping
-  // mitarbeiter v1 ↔ uuid arrive avec la bascule tables.
+  // 42 FZ-13 (T44) : la colonne ne suivait AUCUNE attribution quand le double
+  // ecrivain tient la ligne — « le mapping arrive avec la bascule » n'est plus
+  // vrai, il est cable. Sous AUS : aucun champ, aucune requete de
+  // correspondance, la ligne d'aujourd'hui a la colonne pres.
+  const maFeld = aktuellerMaSchreibenAn()
+    ? aktuellerMaFeld(await maUuidFinden(f.mitarbeiterId), f.mitarbeiterId || null) : {};
   const { error } = await supabase.from("fahrzeuge").upsert({
+    ...maFeld,
     source_key: f.id,
     kennzeichen: f.kennzeichen,
     typ: f.typ,
@@ -1666,6 +1684,22 @@ async function tSpeichern(f) {
   }, { onConflict: "source_key" });
   if (error) throw new Error("fahrzeuge upsert: " + error.message);
 }
+
+/** 42 FZ-13 : l'attribution pose la colonne, et RIEN d'autre de la ligne
+ *  (un `update` cible, pas un upsert : on ne recouvre pas ce qu'on ne tient pas).
+ *  Meme main que `tSpeichern` — jamais une seconde main sur la colonne. */
+async function tAktuellerMa(fahrzeugId, maId) {
+  if (!aktuellerMaSchreibenAn() || !fahrzeugId) return false;
+  const feld = aktuellerMaFeld(await maUuidFinden(maId), maId || null);
+  if (!("aktueller_mitarbeiter_id" in feld)) return false;   // correspondance introuvable : on n'ecrit rien
+  const supabase = await sb();
+  const { error } = await supabase.from("fahrzeuge").update(feld).eq("source_key", fahrzeugId);
+  if (error) throw new Error("fahrzeuge aktueller_mitarbeiter_id: " + error.message);
+  return true;
+}
+
+/** La main du double ecrivain, nommee une seule fois (repository.js:1693). */
+const tabellenHand = () => dualSchreiben() && !d5EinSchreiber("fuhrpark");
 
 async function tEinstellungen(e) {
   const supabase = await sb();
@@ -1712,12 +1746,27 @@ const _fuhrparkRepositoryRoh = {
     // sauté tant que le mapping mitarbeiter v1 ↔ uuid n'est pas câblé.
     if (fuhrparkBackend() === "tables")
       console.warn("[fuhrpark] Zuordnung tables übersprungen — mitarbeiter-uuid fehlt (Mapping kommt mit der Bascule tables)");
-    return kv.zuordnen(args);
+    const r = await kv.zuordnen(args);
+    // 42 FZ-13 (T44), ETEINT : la colonne suit l'attribution quand le double
+    // ecrivain tient la ligne. Best-effort, comme les autres miroirs : un
+    // miroir qui tombe ne defait pas le geste deja ecrit au KV.
+    if (aktuellerMaSchreibenAn() && tabellenHand())
+      await tAktuellerMa(args && args.fahrzeugId, (r && r.mitarbeiterId) || null)
+        .catch((e) => console.error("[fuhrpark] tables", e));
+    return r;
   },
 
   // Zuordnung par période précise (Wortlaut §126) — KV modèle de lecture ; le
   // miroir tables (fahrzeug_zuordnungen von/bis) arrive avec la bascule.
-  async zuordnungPeriodeSpeichern(args) { return kv.zuordnungPeriodeSpeichern(args); },
+  async zuordnungPeriodeSpeichern(args) {
+    const r = await kv.zuordnungPeriodeSpeichern(args);
+    // 42 FZ-13 : SEULE une periode OUVERTE (`bis` vide) deplace le conducteur
+    // courant — une periode bornee est de l'histoire, elle ne touche pas la colonne.
+    if (aktuellerMaSchreibenAn() && !(args && args.bis) && tabellenHand())
+      await tAktuellerMa(args && args.fahrzeugId, (r && r.mitarbeiterId) || null)
+        .catch((e) => console.error("[fuhrpark] tables", e));
+    return r;
+  },
   async zuordnungPeriodeBearbeiten(args) { return kv.zuordnungPeriodeBearbeiten(args); },
   async zuordnungPeriodeLoeschen(args) { return kv.zuordnungPeriodeLoeschen(args); },
 
