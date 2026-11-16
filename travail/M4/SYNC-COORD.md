@@ -703,3 +703,14 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ## Synchro M4 00:14Z
 - 41 en prod, err24 +15 = 0, verrou rendu. 42 : gel 98134ac433, ARRÊTÉ avant staging (garde 1 : ecran-leseplan, régénération par l'outil en cours) ; gardes 2 et 4 vertes ; jeu ~40/171.
+
+### Synchro M4 00:46Z
+- err24 production 0,6 h : 0 erreur (3 lignes « info »). La prod 643d est saine.
+- 42 : gel ceaf46e696 (98134ac433 + 3 registres). Garde 1 ROUGE. Restent ouverts :
+  - gruppen.js (CONFORME, attend NAV37) ;
+  - HeuteKarten @571db07832 (attend CTRL et NAV37) ;
+  - app-state-stempel (correction de 100400 par A.mig, garde 2 à refaire) ;
+  - liens ⑧ (bisect DIAG) ;
+  - l9-l15 (STOP, décision du propriétaire, GREFFEN 296af8d39b CONFORME).
+- LV prod : 7c2c3296fc CONFORME, non cueilli (phrase du propriétaire).
+- Questions au propriétaire : 5 (passation §6).
