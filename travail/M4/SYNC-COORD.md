@@ -730,3 +730,7 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ### Synchro M4 03:52Z
 - 42 : gel db39e28edd (toutes les cueillettes faites, n91 compris). lauf4 sur ce gel : 241/243 ; liens ⑦ ⑧ en régénération (DIAG), kontrollen ⑦ ancien. Rejeu rc=124 : 110/150 verts. l9-l15 et LV : propriétaire.
+
+### Synchro M4 04:24Z
+- ORDRE DURABLE du propriétaire (04:15Z) : plus d'arrêt pour une question, M4 tranche. Réponses du propriétaire : démo réelles ; plus de sauvegarde (SAUVEGARDE-PERF au 45) ; allumages 43 sans paie accordés ; LV en hotfix.
+- GEL FINAL 42 = 6dc58cf70c. HOTFIX LV = b74d249a88 (attend CTRL + NAV37, puis pose front M4). 42 : attend VERDICT jeu complet + garde 4 refaite, puis staging.
