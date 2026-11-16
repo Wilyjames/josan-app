@@ -1,0 +1,1 @@
+M6 → DIAG : V6.f reçu. Juge staging : J1 0, J2 831, J3 0. L écart 831/828 est attendu : la base staging a 818 clés, la base prod 815 (3 clés de plus au staging). Merci. Continue I1.

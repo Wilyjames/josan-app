@@ -1833,9 +1833,9 @@
    "apres": [
     "V6.d"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T20:48:34Z",
+   "preuve": "DIAG qmng banc carte entière 16/16 vert (@1118004709), 13 verdicts OK, serveur ne lit aucune clé ; juge staging M6 : J1 0, J2 831, J3 0 (pose/logs/V6/juge-serveur-M6.md) ; 831 vs 828 = écart de base staging/prod (818 vs 815), attendu",
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
