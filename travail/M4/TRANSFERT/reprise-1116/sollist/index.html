@@ -1,0 +1,289 @@
+<meta name="dash-one-writer">
+<style>
+.si-wrap{display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.si-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;text-wrap:balance}
+.si-lead{margin:var(--cds-gap-sm) 0 0;max-width:68ch;line-height:1.5}
+.si-lead b{font-variant-numeric:tabular-nums}
+.si-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 0}
+.si-sec h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.si-sec p.si-sub{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);max-width:70ch;line-height:1.45}
+.si-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.si-tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs)}
+.si-tile span.si-k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);letter-spacing:.02em}
+.si-tile b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.si-tile.bad b{color:var(--color-bad)}.si-tile.ok b{color:var(--color-ok)}.si-tile.warn b{color:var(--color-warn)}
+.si-scroll{overflow-x:auto}
+.si-t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-body)}
+.si-t th,.si-t td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.si-t th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.si-t td.n,.si-t th.n{text-align:right}
+.si-t td.pr{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);max-width:46ch;word-break:break-word}
+.si-t td.su{max-width:42ch}
+.si-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--cds-font-size-caption);white-space:nowrap;border:1px solid var(--color-border-line)}
+.si-pill.LIVRE{color:var(--color-ok)}.si-pill.MANQUANT{color:var(--color-bad);border-color:var(--color-bad)}.si-pill.ETEINT{color:var(--color-warn)}.si-pill.GESTE{color:var(--color-warn)}
+.si-filters{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-sm);align-items:center}
+.si-count{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.si-bars{position:relative;min-height:180px}
+.si-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
+.si-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.si-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.si-bars text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+</style>
+
+<div class="si-wrap">
+  <header class="si-head" id="haut">
+    <h1>Soll / Ist des trains 39 à 43</h1>
+    <p class="si-lead" data-read lang="fr">Sur <b data-draw="soll" data-source="parTrain">—</b> points prévus aux trains 39 à 42, <b data-draw="livre" data-source="parTrain">—</b> sont livrés et actifs, <b data-draw="eteint" data-source="parTrain">—</b> sont livrés mais encore éteints, et <b data-draw="manquant" data-source="parTrain">—</b> manquent dans le code (ils partent au train 44).</p>
+    <p class="si-note">Chaque point porte sa preuve (commit, fichier:ligne ou banc), lue dans le code du train 43 en production. Données arrêtées le 16.11 à 10:47 (Berlin) ; M4 republie à chaque vague terminée.</p>
+  </header>
+
+  <section class="si-sec" id="resume">
+    <h2>Où en est le plan</h2>
+    <div class="si-tiles">
+      <div class="si-tile"><span class="si-k">Points prévus (39–42)</span><b data-draw="t-soll" data-source="parTrain">—</b></div>
+      <div class="si-tile ok"><span class="si-k">Livrés et actifs</span><b data-draw="t-livre" data-source="parTrain">—</b></div>
+      <div class="si-tile warn"><span class="si-k">Livrés, encore éteints</span><b data-draw="t-eteint" data-source="parTrain">—</b></div>
+      <div class="si-tile warn"><span class="si-k">Geste encore à faire</span><b data-draw="t-geste" data-source="parTrain">—</b></div>
+      <div class="si-tile bad"><span class="si-k">Manquants → train 44</span><b data-draw="t-manquant" data-source="parTrain">—</b></div>
+      <div class="si-tile"><span class="si-k">Interrupteurs à allumer</span><b data-draw="t-cles" data-source="parVague">—</b></div>
+    </div>
+  </section>
+
+  <section class="si-sec" id="trains">
+    <h2>Soll / Ist par train</h2>
+    <p class="si-sub">Soll = les points du registre de chaque train. Ist = ce que la preuve montre dans le code. Le train 43 est en cours : son code est en production depuis 10:22, ses allumages partent en vagues.</p>
+    <div class="si-bars" data-draw="barres" data-source="parTrain" id="graphe-trains"></div>
+    <div class="si-legend">
+      <span><i style="background:var(--color-ok)"></i>Livré, actif</span>
+      <span><i style="background:var(--color-warn)"></i>Livré, éteint</span>
+      <span><i style="background:var(--cds-chart-muted)"></i>Geste à faire</span>
+      <span><i style="background:var(--color-bad)"></i>Manquant → 44</span>
+      <span><i style="background:var(--cds-chart-grid)"></i>Abandonné / incertain / en cours</span>
+    </div>
+    <div class="si-scroll">
+      <table class="si-t" data-source="parTrain" data-row-key="train" id="table-trains">
+        <thead><tr><th data-field="train">Train</th><th class="n" data-field="soll">Soll</th><th class="n" data-field="livre">Livré</th><th class="n" data-field="eteint">Éteint</th><th class="n" data-field="geste">Geste</th><th class="n" data-field="manquant">Manquant</th><th class="n" data-field="abandonne">Abandonné</th><th class="n" data-field="incertain">Incertain</th><th class="n" data-field="encours">En cours</th></tr></thead>
+        <tbody data-draw="rows-trains"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="si-sec" id="interrupteurs">
+    <h2>Interrupteurs</h2>
+    <p class="si-sub">Tous les interrupteurs que le code lit, contrôlés trois fois (CTRL, M4, M6). Allumé = déjà allumé en production. Les vagues partent une par une, staging puis production. « Hors » = reste éteint, avec sa raison.</p>
+    <div class="si-scroll">
+      <table class="si-t" data-source="parVague" data-row-key="vague" id="table-vagues">
+        <thead><tr><th data-field="vague">Vague</th><th data-field="libelle">Contenu</th><th class="n" data-field="n">Interrupteurs</th></tr></thead>
+        <tbody data-draw="rows-vagues"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="si-sec" id="points">
+    <h2>Tous les points, un par un</h2>
+    <div class="si-filters">
+      <select class="dash-select" id="f-train" aria-label="Train" data-draw="f-train"></select>
+      <select class="dash-select" id="f-etat" aria-label="État" data-draw="f-etat"></select>
+      <span class="si-count" data-draw="n-points" data-source="items">—</span>
+    </div>
+    <div class="si-scroll">
+      <table class="si-t" data-source="items" data-row-key="id" id="table-points">
+        <thead><tr><th data-field="train">Train</th><th data-field="id">Point</th><th data-field="sujet">Ce qui était prévu</th><th data-field="etat">État</th><th data-field="preuve">Preuve</th></tr></thead>
+        <tbody data-draw="rows-points"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="si-sec" id="liste-cles">
+    <h2>Interrupteurs pas encore allumés</h2>
+    <div class="si-filters">
+      <select class="dash-select" id="f-vague" aria-label="Vague" data-draw="f-vague"></select>
+      <span class="si-count" data-draw="n-cles" data-source="cles">—</span>
+    </div>
+    <div class="si-scroll">
+      <table class="si-t" data-source="cles" data-row-key="cle" id="table-cles">
+        <thead><tr><th data-field="cle">Interrupteur</th><th data-field="vague">Vague</th><th data-field="detail">Détail</th></tr></thead>
+        <tbody data-draw="rows-cles"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const ETATS = [['LIVRÉ','livre'],['LIVRÉ ÉTEINT','eteint'],['GESTE EN ATTENTE','geste'],['MANQUANT','manquant'],['ABANDONNÉ','abandonne'],['INCERTAIN','incertain'],['EN COURS (43)','encours']];
+dash.calc('parTrain', {
+  inputs: ['items'],
+  title: 'Soll / Ist par train',
+  description: 'Compte des points du registre de chaque train, par état prouvé ; la ligne « 39–42 » est leur total.',
+  fn: (items) => {
+    const out = {};
+    const keys = ['livre','eteint','geste','manquant','abandonne','incertain','encours'];
+    for (const r of items) {
+      const t = r.train;
+      out[t] = out[t] || {train: t, soll: 0, livre: 0, eteint: 0, geste: 0, manquant: 0, abandonne: 0, incertain: 0, encours: 0};
+      out[t].soll += 1;
+      const e = ETATS.find((x) => x[0] === r.etat);
+      if (e) out[t][e[1]] += 1;
+    }
+    const rows = Object.values(out).sort((a, b) => a.train.localeCompare(b.train));
+    const tot = {train: '39–42', soll: 0, livre: 0, eteint: 0, geste: 0, manquant: 0, abandonne: 0, incertain: 0, encours: 0};
+    for (const r of rows) if (r.train !== '43') { tot.soll += r.soll; for (const k of keys) tot[k] += r[k]; }
+    rows.push(tot);
+    return rows;
+  }
+});
+const LIBELLES = {prod: 'Déjà allumés en production', V1: 'Écrans sans paie, archive carburant, Projekte', V2: 'Josan/Smart, Plansperre, profil Geschäftsführung', V3: 'Paie, premiers groupes', V4: 'Paie D14', V5: 'Écrans (inventaire complet)', V5b: 'Droits, connexion, écriture — un par un', V6: 'Paie (inventaire complet)', '—': 'Hors : restent éteints, avec leur raison'};
+const ORDRE = ['prod','V1','V2','V3','V4','V5','V5b','V6','—'];
+dash.calc('parVague', {
+  inputs: ['cles'],
+  title: 'Interrupteurs par vague',
+  description: 'Nombre d’interrupteurs déjà allumés, par vague à venir, et hors vague.',
+  fn: (cles) => {
+    const c = {};
+    for (const r of cles) { const v = String(r.vague).replace(/\.\d+$/, ''); c[v] = (c[v] || 0) + 1; }
+    return ORDRE.filter((v) => c[v]).map((v) => ({vague: v === '—' ? 'Hors' : v === 'prod' ? 'Allumé' : v, libelle: LIBELLES[v], n: c[v]}));
+  }
+});
+window.siFmt = d3.format(',');
+window.siF = {train: '', etat: '', vague: ''};
+function siTot(k) {
+  const d = dash.data('parTrain');
+  if (d.status !== 'ok' || !d.data) return null;
+  const r = d.data.find((x) => x.train === '39–42');
+  return r ? r[k] : null;
+}
+function siNum(el, v, row) {
+  el.textContent = v == null ? '—' : siFmt(v);
+  el.dataset.field = el.dataset.field || '';
+}
+[['soll','soll'],['livre','livre'],['eteint','eteint'],['manquant','manquant'],['t-soll','soll'],['t-livre','livre'],['t-eteint','eteint'],['t-geste','geste'],['t-manquant','manquant']].forEach(([name, k]) => {
+  dash.draw(name, (el) => {
+    el.setAttribute('data-field', k);
+    const d = dash.data('parTrain');
+    if (d.status === 'ok' && d.data) el.setAttribute('data-row', String(d.data.findIndex((x) => x.train === '39–42')));
+    const v = siTot(k);
+    el.textContent = v == null ? '—' : siFmt(v);
+  });
+});
+dash.draw('t-cles', (el) => {
+  const d = dash.data('cles');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  el.textContent = siFmt(d.data.filter((r) => r.etat === 'À ALLUMER').length);
+});
+</script>
+
+<script>
+dash.draw('rows-trains', (tb) => {
+  const d = dash.data('parTrain');
+  tb.replaceChildren();
+  if (d.status !== 'ok' || !d.data) return;
+  for (const r of d.data) {
+    const tr = document.createElement('tr');
+    for (const k of ['train','soll','livre','eteint','geste','manquant','abandonne','incertain','encours']) {
+      const td = document.createElement('td');
+      if (k !== 'train') td.className = 'n';
+      td.textContent = k === 'train' ? (r.train === '39–42' ? 'Total 39–42' : 'Train ' + r.train) : siFmt(r[k]);
+      if (r.train === '39–42') td.style.fontWeight = 'var(--cds-font-weight-medium)';
+      tr.appendChild(td);
+    }
+    tr.dataset.key = r.train;
+    tb.appendChild(tr);
+  }
+});
+
+dash.draw('rows-vagues', (tb) => {
+  const d = dash.data('parVague');
+  tb.replaceChildren();
+  if (d.status !== 'ok' || !d.data) return;
+  for (const r of d.data) {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.vague;
+    for (const k of ['vague','libelle','n']) { const td = document.createElement('td'); if (k === 'n') td.className = 'n'; td.textContent = k === 'n' ? siFmt(r.n) : r[k]; tr.appendChild(td); }
+    tb.appendChild(tr);
+  }
+});
+
+dash.draw('barres', {
+  mount: (el) => {
+    const tip = document.createElement('div'); tip.className = 'si-tip'; tip.hidden = true;
+    el.appendChild(tip);
+    return {tip};
+  },
+  update: (el, {tip}) => {
+    el.querySelectorAll('svg').forEach((s) => s.remove());
+    const d = dash.data('parTrain');
+    if (d.status === 'error') { const p = document.createElement('p'); p.textContent = 'Échec du chargement'; p.className = 'si-note'; el.querySelectorAll('p').forEach((x) => x.remove()); el.appendChild(p); return; }
+    if (d.status !== 'ok' || !d.data) return;
+    const rows = d.data.filter((r) => r.train !== '39–42');
+    const parts = [['livre','var(--color-ok)','Livré, actif'],['eteint','var(--color-warn)','Livré, éteint'],['geste','var(--cds-chart-muted)','Geste à faire'],['manquant','var(--color-bad)','Manquant → 44'],['reste','var(--cds-chart-grid)','Abandonné / incertain / en cours']];
+    rows.forEach((r) => { r.reste = r.abandonne + r.incertain + r.encours; });
+    const W = el.clientWidth || 600, rowH = 30, left = 70, right = 44, H = rows.length * rowH + 24;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.soll) || 1]).range([left, W - right]);
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Points prévus par train, découpés par état : livré, éteint, geste, manquant, autre');
+    rows.forEach((r, i) => {
+      const y = 8 + i * rowH;
+      svg.append('text').attr('x', left - 8).attr('y', y + 15).attr('text-anchor', 'end').text('Train ' + r.train);
+      let acc = 0;
+      for (const [k, col, lab] of parts) {
+        const v = r[k]; if (!v) continue;
+        svg.append('rect').attr('x', x(acc)).attr('y', y).attr('height', rowH - 10).attr('width', Math.max(0, x(acc + v) - x(acc))).style('fill', col)
+          .on('pointermove', (ev) => { tip.hidden = false; tip.textContent = `Train ${r.train} — ${lab} : ${v} sur ${r.soll}`; const b = el.getBoundingClientRect(); let lx = ev.clientX - b.left + 10; lx = Math.min(lx, b.width - tip.offsetWidth - 4); tip.style.left = Math.max(0, lx) + 'px'; tip.style.top = (ev.clientY - b.top - 34) + 'px'; })
+          .on('pointerleave', () => { tip.hidden = true; });
+        acc += v;
+      }
+      svg.append('text').attr('x', x(acc) + 6).attr('y', y + 15).text(r.soll);
+    });
+  }
+});
+</script>
+
+<script>
+function siSel(sel, opts, key) {
+  sel.replaceChildren(...opts.map(([v, l]) => new Option(l, v)));
+  sel.value = siF[key];
+  sel.onchange = () => { siF[key] = sel.value; dash.draw(key === 'vague' ? 'rows-cles' : 'rows-points'); dash.draw(key === 'vague' ? 'n-cles' : 'n-points'); };
+}
+dash.draw('f-train', (sel) => siSel(sel, [['', 'Tous les trains'], ['39', 'Train 39'], ['40', 'Train 40'], ['41', 'Train 41'], ['42', 'Train 42'], ['43', 'Train 43']], 'train'));
+dash.draw('f-etat', (sel) => siSel(sel, [['', 'Tous les états'], ['MANQUANT', 'Manquant → 44'], ['LIVRÉ ÉTEINT', 'Livré, éteint'], ['GESTE EN ATTENTE', 'Geste à faire'], ['INCERTAIN', 'Incertain'], ['LIVRÉ', 'Livré, actif'], ['ABANDONNÉ', 'Abandonné'], ['EN COURS (43)', 'En cours (43)']], 'etat'));
+dash.draw('f-vague', (sel) => siSel(sel, [['', 'Toutes les vagues'], ['V1', 'V1'], ['V2', 'V2'], ['V3', 'V3'], ['V4', 'V4'], ['V5', 'V5'], ['V5b', 'V5b (droits)'], ['V6', 'V6'], ['—', 'Hors']], 'vague'));
+function siPoints() {
+  const d = dash.data('items');
+  if (d.status !== 'ok') return null;
+  return d.data.filter((r) => (!siF.train || r.train === siF.train) && (!siF.etat || r.etat === siF.etat));
+}
+function siCles() {
+  const d = dash.data('cles');
+  if (d.status !== 'ok') return null;
+  return d.data.filter((r) => r.etat !== 'ALLUMÉ' && (!siF.vague || String(r.vague).replace(/\.\d+$/, '') === siF.vague));
+}
+const PILL = {'LIVRÉ': 'LIVRE', 'LIVRÉ ÉTEINT': 'ETEINT', 'GESTE EN ATTENTE': 'GESTE', 'MANQUANT': 'MANQUANT'};
+dash.draw('rows-points', (tb) => {
+  const rows = siPoints();
+  tb.replaceChildren();
+  if (!rows) return;
+  for (const r of rows) {
+    const tr = document.createElement('tr'); tr.dataset.key = r.id;
+    const a = document.createElement('td'); a.textContent = r.train;
+    const b = document.createElement('td'); b.textContent = r.id; b.style.whiteSpace = 'nowrap';
+    const c = document.createElement('td'); c.className = 'su'; c.textContent = r.sujet;
+    const e = document.createElement('td'); const p = document.createElement('span'); p.className = 'si-pill ' + (PILL[r.etat] || ''); p.textContent = r.etat; e.appendChild(p);
+    const f = document.createElement('td'); f.className = 'pr'; f.textContent = r.preuve;
+    tr.append(a, b, c, e, f); tb.appendChild(tr);
+  }
+});
+dash.draw('n-points', (el) => { const r = siPoints(); el.textContent = r ? r.length + ' points' : '—'; });
+dash.draw('rows-cles', (tb) => {
+  const rows = siCles();
+  tb.replaceChildren();
+  if (!rows) return;
+  for (const r of rows) {
+    const tr = document.createElement('tr'); tr.dataset.key = r.cle;
+    const a = document.createElement('td'); a.textContent = r.cle; a.style.fontFamily = 'ui-monospace, monospace'; a.style.fontSize = 'var(--cds-font-size-caption)';
+    const b = document.createElement('td'); b.textContent = r.vague === '—' ? 'Hors' : r.vague;
+    const c = document.createElement('td'); c.className = 'pr'; c.textContent = r.detail;
+    tr.append(a, b, c); tb.appendChild(tr);
+  }
+});
+dash.draw('n-cles', (el) => { const r = siCles(); el.textContent = r ? r.length + ' interrupteurs' : '—'; });
+</script>
