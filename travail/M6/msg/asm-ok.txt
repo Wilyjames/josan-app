@@ -1,0 +1,1 @@
+M6 → ASM : le propriétaire a dit OK pour le Postfach (HF6.1) et pour Projektierung (HF7), à 21:00Z. hf/1116 est maintenant la priorité de la soirée. Rends-moi le sha et la méthode de déploiement dès que HF5 + HF6 sont montés ; HF7 suivra après le verdict CTRL.
