@@ -1894,3 +1894,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 15:34Z · CTRL · **T44.15 CONFORME** (@a8de1be78c) : 0 trailer, 0 nom, sicherungZiel hors dépôt, qcm-f8 22/22, 2 rouges sans le code.
 
 - 15:40Z · CTRL · ma-a paquet 2 : P90 72e642756e CONFORME (PARTIEL assumé, 3 it.skip = essais gardés, 2 rouges sans code) ; P92 23a64e6507 CONFORME (6/6, 2 rouges sans code, 295/295 planSenden) — R9 : geste staging avant allumage plan:kopie_nur_eigene.
+
+- 15:49Z · CTRL · **chaîne 44 fd99c35398 CONFORME** : 15 fichiers des lots = blobs des têtes contrôlées, + 2 LIENS ; 0 trailer, 0 nom ; bancs 306 + 2 expected fail.
