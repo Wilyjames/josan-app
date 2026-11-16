@@ -106,12 +106,12 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {lage.veraltet.length === 1 ? tt("Änderung noch nicht gesendet") : tt("Änderungen noch nicht gesendet")}</span>}
         {unvollstaendig.length > 0 && <span className="wchip red" data-testid="plan-senden-unvollstaendig"
           title={unvollstaendig.join(", ")}>⚠ {tt("Versand unvollständig")} ({unvollstaendig.length})</span>}
-        {n > 0 && <button className="linkbtn" onClick={() => {
+        {n > 0 && <button className="linkbtn" title={tt("Planen ist still — senden ist dein Klick")} onClick={() => {
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
             eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState,
             freigabenStand: pruefung })   // tour 6 (M1') : le clic suit l'état de lecture de la ligne
             .catch((e) => toast(e && e.message ? e.message : String(e), "err")); }}>
-          {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n})</button>}
+          {schonGesendet ? tt("Nicht gesendete Schichten senden") : tt("Plan an alle senden")} ({n}) <span className="plansend-h">{tt("Planen ist still — senden ist dein Klick")}</span></button>}
       </div>
     </DispoFalte>);
 }
