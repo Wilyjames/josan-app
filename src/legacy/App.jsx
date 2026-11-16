@@ -40,7 +40,7 @@ import { DAYS, DAYS_S, isoWeek, isoJahr, dateLabel, isoDay, weekTagFor, montagVo
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
 // même source que le board des Bestätigungen (UnbestaetigtBoard l.130).
-import { setVerlaufAkteur, akteurErwarten, logEreignis, verlaufAkteur, akteurPerson, verlaufListe, verlaufScheibenCache, verlaufScheibenVergessen, EVENTLOG_TAG_PRAEFIX, bueroMaIdFeld } from "../lib/verlauf.js"; import { fotoLader } from "../lib/fotoLader.js"; import { verlaufFuerBilanz, bilanzBezuege } from "../lib/verlaufMarke.js"; // 26.10.2026 PERF WP3 : même ligne (App.jsx est cité par numéro de ligne)
+import { setVerlaufAkteur, akteurErwarten, logEreignis, verlaufAkteur, akteurPerson, verlaufListe, verlaufScheibenCache, verlaufScheibenVergessen, EVENTLOG_TAG_PRAEFIX } from "../lib/verlauf.js"; import { fotoLader } from "../lib/fotoLader.js"; import { verlaufFuerBilanz, bilanzBezuege } from "../lib/verlaufMarke.js"; // 26.10.2026 PERF WP3 : même ligne (App.jsx est cité par numéro de ligne)
 import { schichtStatusSpur } from "../lib/planspur.js";
 // 05.09.2026 (nuit) · S18 KONF2 — NOMMER une Baustelle est un acte, et il
 // n'en restait aucune trace (sa suppression en laissait une, son baptême
@@ -1348,7 +1348,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // (planung.writeWeek, bestaetigung.antwort) ; `rolle` reste l'étiquette du journal.
     if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter",drole:"mitarbeiter",maId:account?.mitarbeiter_id||(maByName(data?.stammdaten,session.name)||{}).id||""});/* R3.3 27.10.2026 Inhaber : la maId de la SESSION (erklaerungAbgeben), jamais celle d un appelant */
     else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||dispoName(account?.email,dispoProfiles,null),
-      rolle:session.drole||"dispo",drole:session.drole||"",...bueroMaIdFeld(account?.mitarbeiter_id),droles:droleList,email:account?.email||""});   /* T44 P44 : le champ passe par bueroMaIdFeld (cle verlauf:buero_maid, AUS) — AUS : aucun champ maId, la forme d'aujourd'hui. S2 client (M2 t1lt) : le compte de bureau porte sa fiche — même source que la session MA (account.mitarbeiter_id) */
+      rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||""});
   },[session,account,dispoProfiles,data?.stammdaten]);
   // ============================================================
   //  08.10.2026 · WORTLAUT 507 ② et 452 — LES DOCUMENTS NAISSENT DU PLAN,
