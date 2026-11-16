@@ -152,3 +152,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T14:47:58Z (M6) V2.d STAGING POSÉ 14:47:33Z : 580 clés, md5 c6f937c23963, +8/0/0 ; sonde serveur true×3. err24 +2 ~14:50Z, +15 après 15:02:33Z.
 - 2026-11-16T15:04:17Z (M6) V2.g PROD : annonce aux porteurs de cartes (CTRL, NAV37) ; err24 staging +15 = 0 (15:03:32Z) ; CTRL V2.d CONFORME rm4d ; V2.f2 9/9.
 - 2026-11-16T15:07:43Z (M6) V2.g PROD POSÉ 15:07:21Z : 566 801220a38c1e → 574 0c3bc821d52a = cible CTRL ; sonde true×3. err24 +2 ~15:09Z, +15 après 15:22:21Z.
+- 2026-11-16T15:23:37Z (M6) V2 FINIE : err24 prod +15 = 0 (15:23:28Z). Prod 574 0c3bc821d52a.
