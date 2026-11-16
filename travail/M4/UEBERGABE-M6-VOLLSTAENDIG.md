@@ -360,3 +360,12 @@ Toujours :
 
 ## 26. JOURNAL (suite)
 - 14:2xZ : partie 3 (mode d'emploi) ajoutée. Corrigé dans ETAPES.json : étapes V3.f–V6.f qui attribuaient à NAV37 un « contrôle à l'écran au staging » (interdit à une fenêtre) → essai de geste R9 (DIAG banc + M4 juge serveur). Nouvelles commandes `suivi.mjs ajoute | modifie | decale`.
+
+## 27. ARRÊT DE M4 — BASCULE (phrase du propriétaire à M6, 14:38:02Z : « M6 reprend »)
+- **Heure d'arrêt de M4 : 2026-11-16T14:42:46Z.** Dernier geste de M4 : B3.c posé au staging 14:30:21Z (ec6b7c6af4b7). Avant : HF2.e en prod 14:27:04Z (migration) et 14:27:24Z (mae:client, 801220a38c1e).
+- **Dernières étapes FAITES par M4** : HF2.d, B3.a, B3.b (14:27Z). EN_COURS laissées à M6 : HF2.e (attend err24 prod +15 ≈14:43Z), B3.c (attend err24 staging +15 ≈14:46Z), PJ1. Prochaine étape : V2.d staging (base ec6b7c6af4b7 572 → 580, diff = V2-patch 8 clés), FEU V2 v2 zy6u.
+- V2.md mis à jour sur la chaîne d'origine (AVANT 801220a38c1e → APRÈS 0c3bc821d52a), patch vérifié inchangé. V5.a ajoutée (NAV37 42r5).
+- Tâche planifiée « Synchro coordinateurs (30 min) » (trig_01K1Ev1zmiGuakShBgeNUAcK) : DÉSACTIVÉE par M4 à l'arrêt.
+- Boucles err24 de M4 encore en cours (lecture seule) : HF2.e prod (+2 = 0 à 14:29:39Z ; +15 ≈14:44Z) et B3.c staging (+15 ≈14:46Z) — résultats envoyés à M6 à leur fin. Aucun autre geste de M4.
+- Page du plan (compte M4) : https://claude.ai/artifact/B7rumtEeLHZZbKJojQboFi — figée à cette heure ; M6 publie la sienne depuis page.py.
+- M4 reste joignable sur le bus pour les questions de reprise (relecture sur demande).
