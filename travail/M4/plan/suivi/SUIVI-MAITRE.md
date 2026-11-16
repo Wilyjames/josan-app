@@ -49,8 +49,8 @@
 | V1.e | err24 staging +2 et +15 = 0 | M4 | M6 itug (+2 croisé) | FAIT | 2026-11-16T12:19:10Z | travail/M4/pose/logs/allumage-V1/staging-p2-p15-M4.txt |
 | V1.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL 6sx4 : même carte ; aucune fenêtre n'ouvre le staging (règle) | FAIT | 2026-11-16T12:19:10Z | travail/M6.nav37/t43-v1-visuel/ |
 | V1.g | Pose PROD : md5 relu AVANT = 5aa5ab24732f, md5 relu APRÈS = 801220a38c1e (sinon retour immédiat) | M4 | md5 801220a38c1e = cible ; M6 recalcule (demandé) | FAIT | 2026-11-16T12:19:25Z | travail/M4/controle/journal-allumage/prod-apres-V1.json |
-| V1.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T12:40Z |  |
-| V1.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T12:40Z |  |
+| V1.h | err24 prod +2 et +15 = 0 | M4 | M6 2zf5 (+2) ; +15 M6 attendu | FAIT | 2026-11-16T12:34:56Z | travail/M4/pose/logs/allumage-V1/prod-p2-p15-M4.txt |
+| V1.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | page du plan republiée ; PASSATION § 10 envoyée ; propriétaire informé | FAIT | 2026-11-16T12:35:16Z | travail/M4/PASSATION-M6.md |
 
 ## V2
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |

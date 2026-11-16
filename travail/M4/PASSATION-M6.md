@@ -82,3 +82,10 @@ Règle 16.11 07:30Z : tout visuel d'allumage DÉCLARE sa carte read_from (fichie
 - Chaîne md5 en vigueur : V1 801220a38c1e · V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 eed6182cfd61 · V5b.10 30adf54e6722 · V5b.11=V5b.12 046df640b08f · V6 fc3611bb70a2.
 - BILAN : 162/180/21/43/13/6/1 = 426 ; 56 points au 44. Fable M6 + Fable M4 tranchés.
 - 44 : notify.ohne_recht_nur_eigene, 8 VITE_*, rechte_nur_aktives_profil, schreib_quittung (LECTURE-HORS-READ_FROM-M4.md).
+
+## 10. V1 EN PROD (16.11 12:19:11Z)
+- md5 prod 801220a38c1e (566 clés) ; err24 prod +2/+15 = 0. Journal : travail/M4/controle/journal-allumage/V1.md ; cartes avant/après dans le même dossier.
+- Outil : outils/m4/carte-md5.mjs <production|staging> [sortie] (lecture seule, format VAGUES-43, sans retour à la ligne final).
+- Geste : sql-mondes `update public.app_config set value = value || '<patch>'::jsonb where key='read_from' returning key` (PAS jsonb_object_length : n'existe pas).
+- Règle dès V2 : prod seulement après staging + 15 min PLEINES et err24 +15 lu après ce moment.
+- Prochaine : V2 (V2.a visuel GF par NAV37, carte 0c3bc821d52a).

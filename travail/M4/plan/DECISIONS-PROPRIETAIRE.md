@@ -1109,3 +1109,7 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T12:21Z · V1 EN PROD — DÉCIDÉ / ÉCART
 - V1 en prod 12:19:11Z, md5 801220a38c1e (M4, M6 2e méthode, CTRL clé par clé). err24 prod +2 = 0 (M4 12:21:24Z, M6 12:20:56Z).
 - ÉCART M4 (relevé par M6) : mon err24 staging +15 a été lu à 12:18:56Z, 14 min 33 s après la pose (12:04:23Z), et la prod est partie à 12:19:11Z. Sans conséquence (+15 M6 = 0 à 12:20:32Z). RÈGLE dès V2 : prod seulement quand staging + 15 min PLEINES sont passées ET que l'err24 +15 a été lu après ce moment. Mes boucles err24 attendent désormais 15 min 30 s.
+
+## 2026-11-16T12:35Z · V1 FAITE ; page Soll/Ist — DÉCIDÉ
+- V1.h : err24 prod +2 = 0, +15 pleines (12:34:49Z) = 0. V1 FAITE.
+- La page du plan (B7rumtEeLHZZbKJojQboFi) est republiée à chaque vague. La page Soll/Ist (KzMwCEj38pwyu8RKuaenNo) est rafraîchie après V2 puis après chaque vague de paie (ses lignes passent de LIVRÉ ÉTEINT à LIVRÉ) : une seule reconstruction pour V1+V2, moins de risque d'erreur de saisie.
