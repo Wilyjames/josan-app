@@ -42,3 +42,25 @@ AUS bleibt AUS: die zusätzliche Lesung der FG-Probleme startet gar nicht (`enab
 **Auffrischen nach einem Melden** läuft über `fgMeldQ.refetch()`, in einem `try`, NACH dem Schreiben und VOR der Bestätigung: fällt es aus, ist die Meldung trotzdem raus und der Mitarbeiter erfährt es. Bewusst **kein** `useQueryClient`: dieser Schirm wird von sieben Bänken ohne `QueryClientProvider` montiert, ein zusätzlicher Hook hätte sie alle rot gemacht.
 
 Bank: die Klauseln `T44.9 P64 + FZ-08` in `src/__tests__/u-app3-h-1111/ab11-ab2-0-meine-meldungen-app.test.js`. Die Klauseln, die `App.jsx` lesen, sind weder entfernt noch entschärft: sie bleiben die Montagekontrolle der toten Zone.
+
+## T44.9 — LA SECONDE CLÉ : `ma:meine_meldungen_profil` (décision M3 obmq, sur CTRL ik69)
+
+`ma:meine_meldungen` est **posée en V5 ce soir**. Elle allume les deux listes telles que le train 41 les a écrites — dans l'écran mort (`MaFahrzeugPanel`, `MaFahrgemeinschaftPanel`), que plus personne ne monte depuis `MQ_PROFIL=true`. Le portage T44.9 branche les mêmes listes sur la carte que le MA ouvre vraiment. Livré derrière cette seule clé, il se serait allumé **tout seul** le soir de la pose.
+
+L'écran vivant exige donc **les deux** clés à `"an"` :
+
+- `ma:meine_meldungen` — celle du 41, posée en V5 ;
+- `ma:meine_meldungen_profil` — **neuve, AUS**, celle de l'écran vivant.
+
+Porte unique : `meineMeldungenProfilAn()` dans `src/modules/ma-profil/meineMeldungenSchalter.js`, les deux lues par `schalterAn(clé) === true` (M6 94ec). Le banc nomme le cas de ce soir — V5 posée, clé du profil pas posée → rien ne change — et le vérifie aussi dans l'autre sens.
+
+## Une liste était dans la mauvaise carte
+
+En relisant ma propre livraison : le bloc « MES signalements **Fahrzeug** » (pannes et demandes de véhicule) était posé dans la carte **MEINE UNTERKUNFT**, juste après le bouton « Problem in der Unterkunft melden ». Le banc d'origine épinglait l'**ancre**, pas la carte qui la contient — il restait donc vert avec les pannes de véhicule affichées sous « Unterkunft ». Le bloc est remis dans `sFz` (`id="pf-fz"`), et deux clauses épinglent désormais chaque liste **dans sa carte**, par l'identifiant de la section. Vérifié rouge sur l'ancien code avant correction.
+
+## Où vivent les deux réductions, et pourquoi là
+
+`meineMeld` et `meineFg` sont posées juste avant les cartes qui les consomment, **loin des requêtes**. Ce n'est pas une question de goût : `scripts/echtzeit-karte.mjs` lit les sources d'une requête dans une fenêtre de texte qui suit son `queryFn`. Posées juste sous `fgMeldQ`, elles changeaient ce que le relevé voyait, et la racine `fahrgemeinschaft` perdait quatre lecteurs — `app:stammdaten`, `state:qualis`, `state:verwaltung`, `foto:` — donc l'écran du MA pouvait rester périmé après une écriture des Stammdaten. Mesuré par bissection, pas supposé. À leur place actuelle, la carte se régénère à l'identique.
+
+## Banc
+`src/__tests__/t44-p64fz08/p64fz08-zwei-schalter.test.js` (12 clauses) et les clauses T44.9 de `ab11-ab2-0-meine-meldungen-app.test.js`.
