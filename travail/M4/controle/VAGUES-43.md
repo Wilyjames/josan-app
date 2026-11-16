@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **09:24Z : 3 clés Projekte entrées en V1 (fiches contrôlées) → md5 V1..V5 recalculés : 801220a38c1e / c8ef21ace887 / f8f24eef8ce6 / d2b98aed4eaa / def634ad4926. Les md5 db2b7dcd073d, 333deceb9903, 8c95664de608, 4b529a3e6357, 9845c38c2459 sont REMPLACÉS.**
 > **08:24Z : M4 c0z9 → `smart.kein_modell`, `lohn:teamleiter_lesen`, `lohn:urlaub_kuerzung_entscheidung`, `kv_spiegel.azkeinstellungen`, `schreib_zeile.azkeinstellungen` HORS → 44. md5 V2/V3/V4 recalculés. Les md5 précédents (65991e90f42e, 6de6807ebf40, aceb76c7b0c2, ca28afa0a918, 0f2fb92dada4) sont FAUX.**
 > **08:20Z : V3/V4 suspendus (liste incomplète). REFAITS depuis ECARTS-PAIE-43 (M5) + code : voir V3/V4 ci-dessous et le tableau md5. Les anciens md5 V3 ca28afa0a918 et V4 0f2fb92dada4 sont FAUX.**
 
@@ -13,17 +14,17 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 98 = 638).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 264 = 804, V1–V5).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
 | après | clés posées | total | md5 |
 |---|---|---|---|
-| V1 | 23 | 563 | db2b7dcd073d |
-| V2 | 5 | 568 | 333deceb9903 |
-| V3 | 37 | 605 | 8c95664de608 |
-| V4 | 33 | 638 | 4b529a3e6357 |
-| V5 | 163 | 801 | 9845c38c2459 |
+| V1 | 26 | 566 | 801220a38c1e |
+| V2 | 5 | 571 | c8ef21ace887 |
+| V3 | 37 | 608 | f8f24eef8ce6 |
+| V4 | 33 | 641 | d2b98aed4eaa |
+| V5 | 163 | 804 | def634ad4926 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -88,6 +89,9 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 49 | KS-14 | `kraftstoff:ma_nachtraeglich` | `"ein"` | absente | POSER |
 | 40 | PN-17 | `chantier:spiegel_lesen_wie_kv` | `"an"` | absente | POSER |
 | 7 | A10 | `fuhrpark:fuehrerschein_tl_el` | `"an"` | absente | POSER |
+| 39b | PN-07/08 | `projekte:nachtrag_zahlung` | `"an"` | absente | POSER |
+| 39b | PN-10 | `projekte:nachtrag_storno` | `"an"` | absente | POSER |
+| 39b | PN-19 | `projekte:ist_korrektur_perioden` | `"an"` | absente | POSER |
 
 ### V2
 
@@ -195,7 +199,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 
 ### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 163 clés POSER
 
-Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKarte → "an" ; smartSchalterAn@modules/smart/schalter.js et josanSchalterAn → "ein" ; comparaison `=== "x"` ; migration `= 'x'`). Les 3 clés Projekte sont en V1 SI leur fiche § Zurück existe, sinon ici (non comptées ci-dessous).
+Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKarte → "an" ; smartSchalterAn@modules/smart/schalter.js et josanSchalterAn → "ein" ; comparaison `=== "x"` ; migration `= 'x'`). Les 3 clés Projekte sont en V1 (fiches § retour contrôlées par CTRL : travail/M4/controle/fiches-43/, bancs pn07/pn08/pn10/pn-19 21/21 sur le gel).
 **À SURVEILLER en premier (droits / connexion / écriture)** : `material:bestand_streng` (n°47 : rend Bestandskorrektur active (NAV37 : l'écriture passait sans elle)), `auth:passwort_zehn` (mot de passe ≥ 10 : touche la connexion), `rechte.je_konto` (droits par compte), `rechte:modul_kein_gemeinsam` (droits), `rechte:verdienst_eigen_leer` (droits), `unterkunft:schreibrechte` (droits), `koordination:loeschen_nur_poseur` (droit de suppression), `anschlaege:nur_besetzte_rollen` (rôles).
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
