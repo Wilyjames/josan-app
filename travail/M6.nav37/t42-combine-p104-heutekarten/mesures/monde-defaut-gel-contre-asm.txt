@@ -1,0 +1,20 @@
+==== aus-m1-heute-offen-1280-hell — 0 écart(s)
+==== aus-m1-heute-offen-375-hell — 0 écart(s)
+==== aus-m2-heute-echap-1280-hell — 0 écart(s)
+==== aus-m2-heute-echap-375-hell — 0 écart(s)
+==== ein-k1-profil-1280-hell — 1 écart(s)
+  mess.tnStand : gel 'unlesbar' -> asm 'keine'
+==== ein-k1-profil-375-hell — 1 écart(s)
+  mess.tnStand : gel 'unlesbar' -> asm 'keine'
+==== ein-k2-heute-offen-1280-hell — 0 écart(s)
+==== ein-k2-heute-offen-375-hell — 0 écart(s)
+==== ein-k3-heute-echap-1280-hell — 0 écart(s)
+==== ein-k3-heute-echap-375-hell — 0 écart(s)
+==== ein-k4-heute-nu-1280-hell — 0 écart(s)
+==== ein-k4-heute-nu-375-hell — 0 écart(s)
+==== ein-m1-heute-offen-1280-hell — 0 écart(s)
+==== ein-m1-heute-offen-375-hell — 0 écart(s)
+==== ein-m2-heute-echap-1280-hell — 0 écart(s)
+==== ein-m2-heute-echap-375-hell — 0 écart(s)
+
+TOTAL ÉCARTS : 2

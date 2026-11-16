@@ -1,0 +1,24 @@
+==== ein-a1-feuille-ouverte-1280-hell — 0 écart(s)
+==== ein-a1-feuille-ouverte-375-hell — 0 écart(s)
+==== ein-a2-echap-ferme-1280-hell — 8 écart(s)
+  mess.boite.dansEcran : gel True -> heutekarten-seul None
+  mess.boite.h : gel 111.1 -> heutekarten-seul None
+  mess.boite.oben : gel 394 -> heutekarten-seul None
+  mess.boite.w : gel 640 -> heutekarten-seul None
+  mess.dialogDa : gel True -> heutekarten-seul False
+  mess.feuilleDa : gel True -> heutekarten-seul False
+  mess.nDialoge : gel 1 -> heutekarten-seul 0
+  mess.nSchliessen : gel 1 -> heutekarten-seul 0
+==== ein-a2-echap-ferme-375-hell — 8 écart(s)
+  mess.boite.dansEcran : gel True -> heutekarten-seul None
+  mess.boite.h : gel 113.6 -> heutekarten-seul None
+  mess.boite.oben : gel 730 -> heutekarten-seul None
+  mess.boite.w : gel 375 -> heutekarten-seul None
+  mess.dialogDa : gel True -> heutekarten-seul False
+  mess.feuilleDa : gel True -> heutekarten-seul False
+  mess.nDialoge : gel 1 -> heutekarten-seul 0
+  mess.nSchliessen : gel 1 -> heutekarten-seul 0
+==== ein-a3-schliessen-ferme-1280-hell — 0 écart(s)
+==== ein-a3-schliessen-ferme-375-hell — 0 écart(s)
+
+TOTAL ÉCARTS : 16

@@ -1,0 +1,17 @@
+==== ein-q1-plaque-longue-1280-hell — 4 écart(s)
+  mess.nPlakClasse : gel 0 -> asm 1
+  mess.plaques[1].classe : gel '' -> asm 'mx-plak'
+  mess.plaques[1].ws : gel 'normal' -> asm 'nowrap'
+  mess.tnStand : gel 'unlesbar' -> asm 'keine'
+==== ein-q1-plaque-longue-320-hell — 4 écart(s)
+  mess.nPlakClasse : gel 0 -> asm 1
+  mess.plaques[1].classe : gel '' -> asm 'mx-plak'
+  mess.plaques[1].ws : gel 'normal' -> asm 'nowrap'
+  mess.tnStand : gel 'unlesbar' -> asm 'keine'
+==== ein-q1-plaque-longue-375-hell — 4 écart(s)
+  mess.nPlakClasse : gel 0 -> asm 1
+  mess.plaques[1].classe : gel '' -> asm 'mx-plak'
+  mess.plaques[1].ws : gel 'normal' -> asm 'nowrap'
+  mess.tnStand : gel 'unlesbar' -> asm 'keine'
+
+TOTAL ÉCARTS : 12

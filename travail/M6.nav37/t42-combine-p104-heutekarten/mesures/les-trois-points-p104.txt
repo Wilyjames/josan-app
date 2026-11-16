@@ -1,0 +1,46 @@
+LES TROIS POINTS P104 : CE QUE J'AI VU, CE QUE JE N'AI PAS VU
+==============================================================
+
+(a) LA CÉSURE DES PLAQUES — LA RÈGLE EST POSÉE, LA COUPURE N'EST PAS REPRODUITE
+------------------------------------------------------------------------------
+Semis local d'un véhicule pour le MA du banc, puis Profil › MEIN FAHRZEUG.
+
+                                 gel          arbre ASM
+  éléments `b.mx-plak`            0               1
+  `white-space` du Kennzeichen  normal        nowrap
+  lignes occupées                 1               1
+
+La classe et sa règle existent sur l'arbre corrigé et pas sur le gel : la
+protection EST posée, et je l'ai lue sur l'élément, pas dans la feuille.
+
+MAIS je n'ai pas reproduit la coupure elle-même. Second essai avec une plaque
+longue (« RB-RSX 1234567 ») et une largeur de plus (320, 375, 1280) : sur les
+TROIS largeurs et sur les DEUX arbres, la valeur tient sur UNE ligne. Le
+conteneur reste assez large pour elle ; le cas qui cassait ne se présente pas
+dans ce monde.
+
+Je ne dis donc pas « la coupure est réparée ». Je dis : la règle qui l'empêche
+est posée et mesurée, et la coupure reste à voir. M4 l'accepte sur banc (j6gl).
+
+(e) UN SEUL « FÜR DICH » — NON OBSERVABLE
+-----------------------------------------
+Compte des éléments-feuilles dont le texte est exactement « Für dich » sur
+l'écran Heute : ZÉRO, sur les deux arbres, dans les deux mondes (défaut et
+`ma.heute = alt`), aux deux largeurs. Le titre n'apparaît pas du tout : le cas
+du défaut est « SANS Schicht », et le MA du banc a une Schicht aujourd'hui.
+
+Fabriquer ce cas demanderait de toucher au plan du monde local. Je ne l'ai pas
+fait et je ne prétends pas avoir vu ce point. Accepté sur banc (j6gl).
+
+(b) MaAbweichungMelden EN NUR-ANSICHT — NON OBSERVABLE
+------------------------------------------------------
+La Nur-Ansicht, c'est `viewAs` : un profil de la Disposition qui REGARDE un
+Mitarbeiter. Un compte `mitarbeiter` seul ne l'atteint pas.
+
+Ce que j'ai pu relever sous AUS, sur l'écran Heute : `ma.abweichung.oeffnen`
+est présent (1 élément), NON grisé, sans infobulle, de hauteur nulle — l'écran
+d'aujourd'hui. Identique sur les deux arbres.
+
+Le compte de boutons grisés SANS MOTIF vaut 1 sur l'écran Heute, sur les DEUX
+arbres : c'est un état existant, pas un défaut neuf du 42. Je le note sans le
+porter au débit de P104.
