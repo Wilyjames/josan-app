@@ -305,3 +305,58 @@ Jusqu'au signal du propriétaire « M6 reprend », M4 continue (HF2.e en premier
 
 ## 21. JOURNAL DE PASSAGE (suite)
 - 14:3xZ : partie 2 ajoutée par M4 (historique complet, ouverts exhaustifs, acteurs, pages, contexte, index des décisions, préférences, données).
+
+---
+# PARTIE 3 — MODE D'EMPLOI (demande du propriétaire : « sait-il comment mettre à jour le plan ? le suivi des hotfix, la stratégie pour ne plus faire d'erreur, comment travailler avec CTRL ? »)
+
+## 22. METTRE À JOUR LE PLAN (ETAPES.json) — UNIQUEMENT PAR LE CONTRÔLEUR
+Depuis la racine du bus. Le fichier ne s'édite JAMAIS à la main ni par `gen.py`.
+| je veux… | commande |
+|---|---|
+| voir l'état, les rouges, les retards, les étapes prêtes | `node outils/m4/suivi.mjs check` |
+| marquer une étape FAITE | `node outils/m4/suivi.mjs fait <id> <preuve : fichier du bus ou sha> "<qui a contrôlé + comment>"` — refusé si un prérequis n'est pas FAIT ou s'il manque preuve/contrôle |
+| ajouter une étape | `node outils/m4/suivi.mjs ajoute '{"id":"HF3.a","phase":"Hotfix (voie parallèle)","quoi":"…","qui":"…","controle":"…","apres":["…"],"prevu":"2026-11-16T15:00Z","type":"geste"}' avant <id>` |
+| changer un champ (qui, quoi, controle, prevu, attendu, apres, etat EN_COURS/BLOQUE) | `node outils/m4/suivi.mjs modifie <id> <champ> <valeur>` (apres = liste « a,b,c ») ; FAIT seulement par `fait` |
+| décaler un retard | `node outils/m4/suivi.mjs decale V2,V3,V4,V5,V5b,V6 <minutes>` (étapes non faites) — puis corriger la fin estimée dans `page.py` (ligne « Estimation de fin ») |
+| quand CTRL change un md5 de VAGUES-43 | `check` le signale (R5 rouge) → `modifie <id> attendu <md5>` et le texte « md5 relu AVANT/APRÈS » de l'étape .g |
+| régénérer le tableau et la page | `node outils/m4/suivi.mjs md` puis `python3 -I travail/M4/plan/suivi/page.py travail/M4/plan/suivi/ETAPES.json <ton fichier>.html` et republier la page |
+Quand : à CHAQUE preuve reçue, à chaque décision qui ajoute/déplace du travail, à chaque synchro. Commit + push du bus juste après. Une seule personne écrit (le modérateur).
+
+## 23. SUIVI DES HOTFIX (voie parallèle R9)
+Dès qu'un défaut arrive du propriétaire (capture, phrase) :
+1. **Comprendre en 5 min** : chercher le texte exact dans le code (`git grep -n "<texte du message>"`) ; regarder si une clé allumée récemment ouvre cette branche du code (le défaut HF2 venait de mae:client, allumée 1 h 30 avant).
+2. **Couper le mal tout de suite** si c'est une clé : retour `value - '<clé>'` staging PUIS prod, ligne VERROU, carte relue, propriétaire prévenu (« refais X »). Si c'est du code : hotfix de code (branche, banc, CTRL, staging, prod) comme Stunden.
+3. **Ouvrir la file HFn** dans ETAPES.json, phase « Hotfix (voie parallèle) » : HFn.a coupure (FAIT) · HFn.b cause racine (DIAG, banc qui REPRODUIT) · HFn.c réparation + banc + CONFORME CTRL (retour SANS DELETE) · HFn.d staging + essai de geste (juge serveur / banc) + err24 · HFn.e prod + err24 + rallumage éventuel · HFn.f si read_from a changé : CTRL recalcule la chaîne md5, 2e méthode M6, AVANT la prochaine prod de vague.
+4. **Le hotfix ne bloque pas les vagues** (il avance à côté) SAUF s'il change read_from du monde où une vague est en cours : prévenir AVANT le geste tous ceux qui ont une carte de ce monde en main (B3, V2.d…).
+5. **Clore** : le correctif entre dans le registre du train suivant (le dépôt doit porter la migration).
+Hotfix passés : Stunden (code, FAIT 10:50Z), HF2 Plan senden (en cours, voir § 4).
+
+## 24. STRATÉGIE POUR NE PLUS FAIRE D'ERREUR (la check-list à lire avant CHAQUE geste)
+Avant le geste :
+- [ ] La liste vient du CODE (fichier:ligne), pas du plan ni de la mémoire ; elle a une 2e méthode indépendante (M6/M4) ; CTRL l'a déclarée CONFORME.
+- [ ] `suivi.mjs check` = 0 rouge, et l'étape est « PRÊTE » (tous ses prérequis FAITS).
+- [ ] La carte du monde relue maintenant a le md5 « AVANT » attendu (contenu, pas seulement format). Sinon STOP.
+- [ ] Personne d'autre n'a une carte de ce monde en cours (sinon le prévenir AVANT).
+- [ ] Si une clé change un ENVOI/une ÉCRITURE : essai de geste fait (banc avec la carte ENTIÈRE + juge serveur avec claims d'un vrai compte). Le visuel au repos NE SUFFIT PAS.
+- [ ] Ligne VERROU écrite et poussée ; FEU écrit de M6 reçu ; phrase du propriétaire citée.
+- [ ] Commande essayée à blanc (migrations : sans `--anwenden` ; SQL : vérifier fonctions et apostrophes).
+- [ ] L'exécutant a le DROIT de faire l'étape (une fenêtre n'ouvre ni staging ni prod ; DIAG ne lit pas le staging).
+Après le geste :
+- [ ] Carte relue = cible (octet pour octet), diff = patch, 0 changée, 0 perdue ; 2e méthode M6 du md5.
+- [ ] err24 +2 puis +15 PLEINES ; prod seulement après staging +15 pleines et lu.
+- [ ] `suivi.mjs fait`, DECISIONS, journal, page, message au propriétaire (vérité, heure de Berlin).
+Toujours :
+- Ne rien annoncer comme livré sans preuve sur la tête en prod. Dire ses erreurs au propriétaire, avec la règle qui en sort.
+- Planning : marge pour NAV37/DIAG ; un retard → `decale` tout de suite et le dire.
+- Les 12 erreurs du § 7 et leurs règles sont la base ; chaque nouvelle erreur → une ligne dans `controle/ECARTS.md` + une règle ici.
+
+## 25. TRAVAILLER AVEC CTRL (M6.ctrl)
+- **CTRL est le seul écrivain** de : VAGUES-43.md (listes + chaîne md5), BILAN-39-42.md, INVENTAIRE-CLES-43.md, fiches-43/, SCANNER-V4-HORS-READ_FROM.md, SUIVI.md (son journal). Personne d'autre ne les modifie : on lui DEMANDE.
+- **Ce que CTRL fait** : verdict CONFORME / NON CONFORME sur chaque commit (auteur, trailer, noms, lignes égales, bancs), sur chaque carte (cmp octet), chaque patch, chaque visuel (cartes déposées exigées) ; il recalcule la chaîne md5 quand read_from change ; il donne le « verrou d'ensemble » d'une vague ; il fait un point d'étape ≈ toutes les 30 min (rouges/jaunes de `suivi.mjs`).
+- **Ce que CTRL ne fait pas** : aucun geste staging/prod, aucune décision (il RECOMMANDE ; le modérateur tranche et écrit DÉCIDÉ).
+- **Règle de défiance (16.11)** : toute liste/chiffre de CTRL passe une **2e méthode indépendante** (M6 ou M4) AVANT usage ; chaque erreur CTRL est comptée dans ECARTS ; si elles continuent, M6 remplace CTRL. Erreurs CTRL du 16.11 : listes V3/V4 tronquées (md5 faux), scanners limités à src/ (manquaient supabase/functions → notify:id_stabil, edge_backfill_streng), SUIVI non tenu, masque d'affichage.
+- **Comment lui parler** : message bus `--a M6.ctrl`, sujet avec l'**id d'étape** (ex. « V2.d … »), corps = sha / fichiers / md5 attendus ; lui demander un verdict précis (« cmp octet de X contre Y »). Il répond VERDICT avec l'id dans le sujet → on marque l'étape avec `fait`.
+- **Ordre type d'une vague avec CTRL** : (a) NAV37 visuel local (CTRL exige les cartes déposées) → CTRL CONFORME ; (b) M4 journal + patch → CTRL vérifie patch = cible − prod ; (c) FEU M6 ; (d) staging → CTRL lit le diff ; (f) essai de geste → CTRL ; (g) prod → CTRL compare clé par clé la carte prod à la cible ; M6 2e méthode md5.
+
+## 26. JOURNAL (suite)
+- 14:2xZ : partie 3 (mode d'emploi) ajoutée. Corrigé dans ETAPES.json : étapes V3.f–V6.f qui attribuaient à NAV37 un « contrôle à l'écran au staging » (interdit à une fenêtre) → essai de geste R9 (DIAG banc + M4 juge serveur). Nouvelles commandes `suivi.mjs ajoute | modifie | decale`.

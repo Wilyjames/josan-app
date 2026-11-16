@@ -37,8 +37,8 @@
 | HF2.a | RETOUR urgent de mae:client (V1) au staging puis en prod : « Versand unvollständig » au clic Plan senden | M4 | journal V1 + relecture carte | FAIT | 2026-11-16T13:45:49Z | travail/M4/controle/journal-allumage/prod-apres-retour-mae.json |
 | HF2.b | Cause racine TROUVÉE (DIAG 2trv) : AUS-06 (app_state.lesbar_ohne_else = ein) ferme state:wa_ohne, absente de app_state_lese_rest (oubliée par 432940). Banc PGlite 3/3. Attend la relecture CTRL. | DIAG (via M6) | CTRL qh82 relu (AUS-06 liste state:wa exact) | FAIT | 2026-11-16T14:09:29Z | m6/diag-hf2b-1116 @e62c9597af |
 | HF2.c | Migration 1 ligne : insert into app_state_lese_rest ('state:wa_ohne','*',…) on conflict do nothing ; banc e62c9597af ; retour SANS DELETE (règle prod) ; CONFORME CTRL ; branche de hotfix, migration propre | lot hotfix | CTRL qh82 CONFORME | FAIT | 2026-11-16T14:09:30Z | m6/hf2-wa-ohne-1116 @7c9ccd898a |
-| HF2.d | Staging : migration 20261116140100 POSÉE + mae:client remis (14:08Z, 337c8678b379). Reste : essai « Plan senden » au staging (fenêtre autorisée ou propriétaire) + err24 staging | M4 | M6 + CTRL | EN_COURS |  |  |
-| HF2.e | Prod : réparation puis ré-allumage de mae:client (md5 avant/après, err24 +2/+15) | M4 | M6 2e méthode | A_FAIRE |  |  |
+| HF2.d | Staging : migration posée + mae:client remis (14:08Z) ; essai d'écriture M4 au juge serveur (staging true / prod false) ; err24 staging +2/+15 | M4 | M6 + CTRL | EN_COURS |  |  |
+| HF2.e | Prod : migration 20261116140100, relecture du juge (true), puis mae:client (AVANT e3d68702b159 → APRÈS 801220a38c1e) ; err24 +2/+15 ; chaîne d'origine remise par CTRL | M4 | M6 2e méthode | A_FAIRE |  |  |
 | HF2.f | CTRL recalcule la chaîne md5 V2→V6 sans mae:client (prod 565 clés e3d68702b159) AVANT V2.g | CTRL | M6 msd7 2e méthode CONFORME | FAIT | 2026-11-16T13:58:44Z | travail/M4/controle/VAGUES-43.md |
 
 ## Contrôle des listes
@@ -71,7 +71,7 @@
 | V2.c | FEU écrit de M6 | M6 | M6 script indépendant (oim4), 6 conditions | FAIT | 2026-11-16T13:58:44Z | inbox/M4/20261116T135348Z-M6-M4-oim4.md |
 | V2.d | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:05Z |  |
-| V2.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:05Z |  |
+| V2.f | Écran : V2.a (même carte, CONFORME) ; geste : V2.f2. AUCUNE fenêtre n'ouvre le staging. | M4 (preuve V2.a + V2.f2) | CTRL | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.f2 | Essai de GESTE (R9) : les 4 clés serveur de V2 changent une écriture (plan.sperre_serveur, plansperre.je_funktion, funktion.code_normalisieren, smart.auftragsbuch_server) → banc d'écriture sur le gel avec les clés EIN + sonde SQL au staging sur une semaine/fiche témoin (aucune prod) | DIAG (via M6) | CTRL | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.g | Pose PROD : md5 relu AVANT = e3d68702b159, md5 relu APRÈS = 9765349a5688 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T14:55Z |  |
 | V2.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:55Z |  |
@@ -92,7 +92,7 @@
 | V3.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T14:55Z |  |
 | V3.d | Pose STAGING des 37 clés (paie 1/2/4/5) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T14:55Z |  |
 | V3.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:55Z |  |
-| V3.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:55Z |  |
+| V3.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M4 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T14:55Z |  |
 | V3.g | Pose PROD : md5 relu AVANT = 9765349a5688, md5 relu APRÈS = c04a50d27f08 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T16:25Z |  |
 | V3.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T16:25Z |  |
 | V3.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T16:25Z |  |
@@ -105,7 +105,7 @@
 | V4.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T16:25Z |  |
 | V4.d | Pose STAGING des 33 clés (paie D14 + n°54) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T16:25Z |  |
 | V4.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T16:25Z |  |
-| V4.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T16:25Z |  |
+| V4.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M4 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T16:25Z |  |
 | V4.g | Pose PROD : md5 relu AVANT = c04a50d27f08, md5 relu APRÈS = 1c2af1307ccc (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T17:55Z |  |
 | V4.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T17:55Z |  |
 | V4.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T17:55Z |  |
@@ -117,7 +117,7 @@
 | V5.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T17:55Z |  |
 | V5.d | Pose STAGING des 165 clés (écrans (165 clés)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T17:55Z |  |
 | V5.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T17:55Z |  |
-| V5.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T17:55Z |  |
+| V5.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M4 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T17:55Z |  |
 | V5.g | Pose PROD : md5 relu AVANT = 1c2af1307ccc, md5 relu APRÈS = 2b8e74f7f7bd (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T18:40Z |  |
 | V5.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T18:40Z |  |
 | V5.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T18:40Z |  |
@@ -149,7 +149,7 @@
 | V6.c | FEU écrit de M6 | M6 | — | A_FAIRE | 2026-11-16T19:55Z |  |
 | V6.d | Pose STAGING des 13 clés (paie fin (13 clés, bulletin_bis_heute en dernier)) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T19:55Z |  |
 | V6.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T19:55Z |  |
-| V6.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T19:55Z |  |
+| V6.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M4 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T19:55Z |  |
 | V6.g | Pose PROD : md5 relu AVANT = a6889cf710dd, md5 relu APRÈS = 8a606c364d59 (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T20:55Z |  |
 | V6.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T20:55Z |  |
 | V6.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T20:55Z |  |

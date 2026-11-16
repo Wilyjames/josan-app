@@ -3,6 +3,7 @@
 //   node outils/m4/suivi.mjs fait <id> <preuve> <controle>   -> marque FAIT (heure = maintenant UTC) puis check
 //   node outils/m4/suivi.mjs suivant          -> les étapes prêtes à partir
 //   node outils/m4/suivi.mjs md               -> écrit travail/M4/plan/suivi/SUIVI-MAITRE.md
+//   node outils/m4/suivi.mjs ajoute '<json>' [avant <id>] | modifie <id> <champ> <valeur> | decale <phases> <minutes>
 import fs from "node:fs";
 const F = "travail/M4/plan/suivi/ETAPES.json";
 const J = JSON.parse(fs.readFileSync(F, "utf8"));
@@ -42,6 +43,23 @@ if (cmd === "fait") {
   const bloque = e.apres.filter((p) => by[p].etat !== "FAIT"); if (bloque.length) { console.error(`REFUS R3 : ${id} attend ${bloque.join(", ")}`); process.exit(1); }
   if (!preuve || !controle) { console.error("REFUS R2 : preuve et contrôle obligatoires"); process.exit(1); }
   Object.assign(e, { etat: "FAIT", heure: now.toISOString().slice(0, 19) + "Z", preuve, controle });
+  fs.writeFileSync(F, JSON.stringify(J, null, 1));
+}
+if (cmd === "ajoute") {   // node suivi.mjs ajoute '<json étape>' [avant <id>]
+  const e = Object.assign({ apres: [], etat: "A_FAIRE", heure: "", preuve: "", prevu: "", attendu: "", type: "etape", note: "" }, JSON.parse(a[0]));
+  for (const c of ["id", "phase", "quoi", "qui", "controle"]) if (!e[c]) { console.error("REFUS : champ " + c + " obligatoire"); process.exit(1); }
+  if (by[e.id]) { console.error("REFUS : id déjà pris"); process.exit(1); }
+  const i = a[1] === "avant" && by[a[2]] ? E.indexOf(by[a[2]]) : E.length; E.splice(i, 0, e); by[e.id] = e;
+  fs.writeFileSync(F, JSON.stringify(J, null, 1));
+}
+if (cmd === "modifie") {   // node suivi.mjs modifie <id> <champ> <valeur>   (apres : liste séparée par des virgules ; etat FAIT interdit ici → utiliser « fait »)
+  const [id, champ, val] = a; const e = by[id]; if (!e) { console.error("id inconnu"); process.exit(2); }
+  if (champ === "etat" && val === "FAIT") { console.error("REFUS : FAIT seulement par « fait » (preuve + contrôle)"); process.exit(1); }
+  e[champ] = champ === "apres" ? val.split(",").filter(Boolean) : val; fs.writeFileSync(F, JSON.stringify(J, null, 1));
+}
+if (cmd === "decale") {   // node suivi.mjs decale <phase1,phase2,…> <minutes>   (étapes non FAITES seulement)
+  const ph = a[0].split(","), m = Number(a[1]);
+  for (const e of E) if (ph.includes(e.phase) && e.etat !== "FAIT" && e.prevu) { const d = new Date(e.prevu.replace(/Z$/, ":00Z")); d.setUTCMinutes(d.getUTCMinutes() + m); e.prevu = d.toISOString().slice(0, 16) + "Z"; }
   fs.writeFileSync(F, JSON.stringify(J, null, 1));
 }
 if (cmd === "md") {

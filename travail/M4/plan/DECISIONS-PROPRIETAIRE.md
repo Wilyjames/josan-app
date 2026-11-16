@@ -1164,3 +1164,7 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Essai fait par M4 au niveau du juge serveur (travail/M4/pose/logs/hf2/essai-ecriture-M4.md) : prod = défaut reproduit (wa_ohne false), staging réparé = true. Tient lieu de l'essai « Plan senden ».
 - HF2.e après err24 staging +15 (≈14:25Z) : migration en prod, relecture du juge (attendu true), puis mae:client remis en prod. Prod 565 → 566, md5 attendu 801220a38c1e (= V1 d'origine).
 - CHAÎNE : avec mae:client de retour, la chaîne d'ORIGINE revient (V1 801220a38c1e, V2 0c3bc821d52a, V3 aaab743c486c, V4 6ec8b969c1db, V5 eed6182cfd61, V5b.11/12 046df640b08f, V6 fc3611bb70a2) — c'est aussi la carte sur laquelle V2.a a été mesuré. CTRL la remet en vigueur dans VAGUES-43, M6 2e méthode, AVANT V2.g. V2.b : patch 8 clés inchangé, base 801220a38c1e.
+
+## 2026-11-16T14:24Z · Übergabe partie 3 + correction V3.f–V6.f — DÉCIDÉ
+- Les étapes .f (« contrôle à l'écran au staging » par NAV37, interdit à une fenêtre) deviennent l'essai de geste R9 (DIAG banc + M4 juge serveur). Écart M4 (même faute que H8, répétée par le générateur) : relevé par le propriétaire sur la page.
+- suivi.mjs : commandes ajoute / modifie / decale (plus de script ad hoc).

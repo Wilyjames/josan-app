@@ -641,8 +641,8 @@
   {
    "id": "V2.f",
    "phase": "V2",
-   "quoi": "Contrôle à l'écran au staging après pose",
-   "qui": "M6.nav37",
+   "quoi": "Écran : V2.a (même carte, CONFORME) ; geste : V2.f2. AUCUNE fenêtre n'ouvre le staging.",
+   "qui": "M4 (preuve V2.a + V2.f2)",
    "controle": "CTRL",
    "apres": [
     "V2.d"
@@ -865,8 +865,8 @@
   {
    "id": "V3.f",
    "phase": "V3",
-   "quoi": "Contrôle à l'écran au staging après pose",
-   "qui": "M6.nav37",
+   "quoi": "Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging.",
+   "qui": "M6.diag (banc d'écriture, carte ENTIÈRE) + M4 (juge serveur au staging, claims d'un vrai compte)",
    "controle": "CTRL",
    "apres": [
     "V3.d"
@@ -1019,8 +1019,8 @@
   {
    "id": "V4.f",
    "phase": "V4",
-   "quoi": "Contrôle à l'écran au staging après pose",
-   "qui": "M6.nav37",
+   "quoi": "Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging.",
+   "qui": "M6.diag (banc d'écriture, carte ENTIÈRE) + M4 (juge serveur au staging, claims d'un vrai compte)",
    "controle": "CTRL",
    "apres": [
     "V4.d"
@@ -1156,8 +1156,8 @@
   {
    "id": "V5.f",
    "phase": "V5",
-   "quoi": "Contrôle à l'écran au staging après pose",
-   "qui": "M6.nav37",
+   "quoi": "Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging.",
+   "qui": "M6.diag (banc d'écriture, carte ENTIÈRE) + M4 (juge serveur au staging, claims d'un vrai compte)",
    "controle": "CTRL",
    "apres": [
     "V5.d"
@@ -1565,8 +1565,8 @@
   {
    "id": "V6.f",
    "phase": "V6",
-   "quoi": "Contrôle à l'écran au staging après pose",
-   "qui": "M6.nav37",
+   "quoi": "Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging.",
+   "qui": "M6.diag (banc d'écriture, carte ENTIÈRE) + M4 (juge serveur au staging, claims d'un vrai compte)",
    "controle": "CTRL",
    "apres": [
     "V6.d"
