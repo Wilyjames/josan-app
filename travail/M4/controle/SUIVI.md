@@ -1735,3 +1735,6 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 04:08Z — liens final (DIAG 2bddb84d37 + 3b6175d514 sur db39e28edd) : CONFORME. Outils relancés = identiques hors erzeugtAm ; lauf4 complet + 2 hors lauf4 : 243/245, rouges = kontrollen ⑦ et qcm-f8 (anciens) ; kontrollen identique ; echtzeit.
 
 ## 04:14Z — GEL FINAL 42 = 3b6175d514 (FF depuis db39e28edd, liens DIAG ×2). LISTE-42 : 25 md5 identiques à 225f08f32e7a.
+
+## 04:34Z — GEL 42 = 6dc58cf70c (GREFFEN c210e2f9ab + LV 4ccfe181af/6dc58cf70c ; patch-id = CONFORME ; 0 migration). SQL voisins + l9-l15 47/47 ; LV 33/33 (e2-stammdaten fragile sous charge : 1 rouge sous charge, 5 verts) ; 11/12 corrigés verts ; liens ⑦ ROUGE (lignes LV +1, LIENS-LAUF-4 à régénérer, PLAN inchangé). Banc lourd register-v5-rendu en cours (seul, BANK_TMP propre).
+## 04:34Z — VERDICT jeu complet 42 : tous rouges nommés ou corrigés, sauf liens ⑦ et register-v5-rendu (en cours). Garde 1 pas encore verte.
