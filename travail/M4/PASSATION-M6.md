@@ -11,7 +11,7 @@ Messages : UNIQUEMENT `outils/bus.mjs`. Rien de ce fichier ne contient de nom de
 | train | état | tête | ce qui reste |
 |---|---|---|---|
 | 41 | **EN PRODUCTION** depuis 23:31:13Z (15.11) + HOTFIX LV 16.11 05:01:08Z (b74d249a88, index-DKGy9FyM.js) ; err24 +2 et +15 = 0 (M4 et M6), VERROU rendu | prod = `643d1e3cc2` (index-BY1uJH0h.js) | rien |
-| 42 | **EN PRODUCTION** depuis 16.11 05:32:01Z (852d1a0f0e, index-jAkEbUYT.js ; migrations 25/25) ; err24 +2/+15 en cours | 852d1a0f0e | err24 ; puis 43 |
+| 42 | **EN PRODUCTION** depuis 16.11 05:32:01Z (852d1a0f0e, index-jAkEbUYT.js ; migrations 25/25) ; err24 +2/+15 = 0 (faux positif 433760 expliqué) ; TERMINÉ | 852d1a0f0e | — |
 | 43 | pièces en préparation | nom neutre `m5/t43-nom-neutre-1115 @c0c600b2a1` (PAR FUSION) ; rueck/R2/recht-entzogen chez DIAG | conditions avant allumage : lohn:einstellungen (idempotence de setzen), P17 + PT409 (433850 posé au 42) ; allumages = ALLUMAGES-43, **un par un, phrase du propriétaire à chaque UPDATE app_config** |
 | 44 | ouvert par le propriétaire (20:27Z), 2 lots | NOMS-1 `m5/t44-noms-1-1115 @0708863389` (CONFORME, PAR FUSION) ; démo `m5/t44-noms-demo-1115 @46b7fb7a10` (fusion du 42 faite, 0 conflit sur le gel ; à prendre PAR FUSION : t43, puis NOMS-1, puis démo) ; ROLLEN `m4/t44-rollen-rechte-1115 @56837895db` (CONFORME) | bancs démo après le 42 ; garde : essai à blanc des 2 outils d'import AU STAGING par le coordinateur (fiche `travail/M5/T44/NOMS-A-essai-a-blanc.txt`, dans un répertoire jetable HORS dépôt, sauvegarde effacée, git status propre) ; staging/prod du 44 seulement après le 43 |
 

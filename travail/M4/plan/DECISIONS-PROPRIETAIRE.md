@@ -903,3 +903,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T05:32:17Z (M4) — **TRAIN 42 EN PRODUCTION** : migrations 25/25 (05:29:45Z → 05:31:29Z), front 05:32:01Z (852d1a0f0e, index-jAkEbUYT.js). Contient le hotfix LV. err24 en cours.
 
 - 2026-11-16T05:43:27Z (M4) — ALLUMAGES-43, GROUPE 1 SANS PAIE (accord du propriétaire « selon ton Vorschlag », 16.11) : n°47 MT-10 material:stueck_familien, puis n°48 KS-13 kraftstoff:wochen_archiv, puis n°39 PN-13 projekte:nachtrag_tracker. Le code de chacun est déjà en prod (852d), ils ne dépendent donc pas du code du 43 et peuvent partir dès maintenant. Pour chacun : captures NAV37 AUS/EIN, VERROU CTRL, VERROU M4, UPDATE staging, err24, UPDATE prod, err24 +2/+15. Un à la fois. Hors groupe : tout ce qui touche la paie, PN-17, KS-14, SM-05/06/10, P3, A10, P121 (ArbZG AUS). Cueillette du 43 : un seul écrivain, M6.
+
+- 2026-11-16T05:47:17Z (M4) — 42 : err24 prod +15 = 0 erreur réelle. TRAIN 42 TERMINÉ. Plan DIAG du 43 accepté : ⑦ recalage, puis R2 (b), puis rueck, puis recht-entzogen, une branche par pièce en ligne droite sur 852d1a0f0e, 0 migration.

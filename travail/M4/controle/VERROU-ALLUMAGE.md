@@ -111,3 +111,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - sha : 852d1a0f0e. Gestes : 25 migrations en prod (vérif md5 + registre vide, à blanc puis --anwenden, arrêt au 1er rc ≠ 0) ; front prod @852d1a0f0e (porte jusqu'à 05:42:59Z, sinon front staging reposé d'abord) ; err24 prod +2/+15.
 - FAIT (2026-11-16T05:32:17Z) : prod migrations 25/25 rc=0 (05:29:45Z → 05:31:29Z), schema_migrations 25/25 ; front PROD 05:32:01Z (version 9c5a4050…, josan-cockpit.de sert index-jAkEbUYT.js). err24 +2 à 05:34Z, +15 à 05:47Z. Logs : travail/M4/pose/logs/pose-prod-42/.
 - err24 prod +2 (05:33:42Z) : 1 ligne = le même FAUX POSITIF qu'au staging (texte de la migration 433760, mot « denied » dans un commentaire). Erreur réelle = 0.
+- err24 prod +15 du 42 (05:46:58Z, fenêtre 0,27 h) : 1 ligne = le même faux positif (texte de 433760). Erreur réelle = 0. VERROU prod 42 RENDU.
