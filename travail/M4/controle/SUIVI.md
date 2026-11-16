@@ -1815,3 +1815,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 09:08Z — hotfix Stunden 784a64150b CONFORME (E64, 0 nom, 0 hors Stunden, IIFE+maDesign2 80/80 285/285, echtzeit). Réserve : règle nowrap hors media et sans :not(.st). Fusion gel attendue 4dd87cae37.
 
 ## 09:17Z — INVENTAIRE-CLES-43 rendu (M4 iule) : 218 clés ni allumées ni en vague (32 HORS, 186 à trancher, dont 12 paie) ; 3 Projekte "an" sans fiche ; md5 si en V1 : 801220a38c1e / c8ef21ace887 / f8f24eef8ce6 / d2b98aed4eaa. Reco : V1–V4 inchangés, V5/V6 après V4. 43 au staging 09:06:35Z ; hotfix fusion après prod 43.
+
+## 09:23Z — V5 écrans bâtie : 163 POSER (valeurs prouvées), md5 9845c38c2459 ; 19 HORS (arbzg_nacht EXCLU retiré à la main). Bilan 39/40 délégué (agent, lecture seule), vérification par échantillon à venir.
