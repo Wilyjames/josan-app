@@ -1803,3 +1803,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - Vagues : 1re table d'agent fausse sur smart.kette_kompass ; revérification stricte en cours.
 
 ## 08:12Z — wortlaut-459 ① : prod 852d 2 rouges, gel 4672 1 rouge (IstOhnePerson, identique) → ancien, au 44. Verdict final GEL 4672bbf22b CONFORME.
+
+## 08:20Z — VAGUES-43.md poussé ; VERROU D'ENSEMBLE posé sous conditions (code 43 en prod d'abord ; md5 relu avant/après chaque vague). 77 clés : V1 23, V2 6, V3 16, V4 32. Cibles db2b7dcd073d / 65991e90f42e / ca28afa0a918 / 0f2fb92dada4. À trancher M4 : smart.kein_modell, familles eigen_*, kv_spiegel.
