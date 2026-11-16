@@ -63,7 +63,7 @@ export async function urlaubAnspruchAusFiche(maId, urlaubTage, akteur = null) {
 //  fiche (`ma.urlaubTage`). Le contrat n'est pas une saisie.
 //  Banc : verwaltung/__tests__/banc-conges-1111-nicht-erfasst.test.js.
 // ============================================================
-import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
+import { urlaubsAnspruchStandard, vertragsAnspruch, urlaubStandardParameterAn } from "../../lib/vertrag.js";
 
 /** Le mot affiché (Verwaltung, Büro, B5, App) — toujours par `tt(…)`. */
 export const URLAUB_NICHT_ERFASST = "nicht erfasst";
@@ -75,4 +75,24 @@ export const URLAUB_NICHT_ERFASST = "nicht erfasst";
 export function urlaubAnspruchStandardFest(ma) {
   if (!urlaubSaisieFestAn()) return urlaubsAnspruchStandard(ma);
   return urlaubsAnspruchStandard({ urlaubTage: ma ? ma.urlaubTage : null });
+}
+
+// ------------------------------------------------------------
+//  T44 · P1 P54 (c) — LE VORSCHLAG, ET SEULEMENT LE VORSCHLAG (règle M5 c).
+//  Sous `verwaltung:urlaub_saisie_fest` EIN (la prod), le paramètre des
+//  réglages Lohn NE S'APPLIQUE PAS en silence : une personne sans saisie reste
+//  « nicht erfasst », et c'est `urlaubAnspruchStandardFest` ci-dessus qui le
+//  dit — elle ne passe PAS le contrat, donc elle rend `null`, et ce lot n'y
+//  change rien. Le paramètre ne sert qu'à PROPOSER : le gris du champ
+//  « Urlaub/J. » et la valeur offerte quand on saisit quelqu'un.
+//  La règle du 12.11 tient : « le contrat ne devine pas ».
+//  Éteinte (`lohn:urlaub_standard_parameter` AUS), cette fonction rend `null`
+//  et l'écran est exactement celui d'aujourd'hui.
+// ------------------------------------------------------------
+/** Ce que le contrat PROPOSE, jamais ce que la personne a. `null` = rien à
+ *  proposer (clé éteinte, ou contrat sans Urlaub). N'entre dans AUCUN calcul. */
+export function urlaubAnspruchVorschlag(ma) {
+  if (!urlaubStandardParameterAn()) return null;
+  const v = vertragsAnspruch(ma);
+  return v == null ? null : v;
 }
