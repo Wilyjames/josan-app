@@ -174,3 +174,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T17:15:49Z (M6) V4.g err24 prod +2 (17:14:54Z) = 0. +15 après 17:27:07Z.
 - 2026-11-16T17:27:50Z (M6) V4 FINIE : err24 prod +15 = 0 (17:27:37Z, 0.27 h depuis 17:11:25Z). Prod 644 6ec8b969c1db.
 - 2026-11-16T17:31:01Z (M6) V5.b révisé : ln:postfach_tafel retirée ; patch 164 ; prod cible 808 565c9943092c ; staging attendu 811 5191adca2029 (CTRL à confirmer).
+- 2026-11-16T17:36:51Z (M6) V5.c FEU écrit ; V5.d staging annoncé pour 17:41Z (650 → 811 5191adca2029).

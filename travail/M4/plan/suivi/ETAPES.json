@@ -1203,13 +1203,13 @@
    "phase": "V5",
    "quoi": "FEU écrit de M6",
    "qui": "M6",
-   "controle": "—",
+   "controle": "M6",
    "apres": [
     "V5.b"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T17:36:51Z",
+   "preuve": "FEU travail/M6/msg/feu-v5.txt ; staging annoncé pour 17:41Z",
    "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "etape",
