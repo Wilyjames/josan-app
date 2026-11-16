@@ -1152,13 +1152,13 @@
    "phase": "V4",
    "quoi": "Page Soll/Ist republiée, PASSATION, message au propriétaire",
    "qui": "M6",
-   "controle": "—",
+   "controle": "M6 (relu dans l'artifact)",
    "apres": [
     "V4.h"
    ],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T17:29:46Z",
+   "preuve": "Soll/Ist republiée 17:29Z : ALLUMÉ 644, À ALLUMER 186, HORS 61, RETIRÉ 0 ; texte M6",
    "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "etape",
@@ -1168,9 +1168,9 @@
    "apres": [
     "V4.i"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T17:29:46Z",
+   "preuve": "NAV37 phyi : 21 écrans, 0 cassé, 368 captures ; Postfach −7 actions (attribution en cours avant V5.d) ; QM +18 boutons ; verwaltung à mesurer avant V5.d",
    "prevu": "2026-11-16T17:15Z",
    "attendu": "eed6182cfd61",
    "type": "etape",
@@ -1179,20 +1179,20 @@
    "phase": "V5",
    "quoi": "Grille visuelle « est-ce qu un écran casse ? » (pas de bissection) : AUS = carte après V4 (6ec8b969c1db) contre EIN = carte V5 (eed6182cfd61), écrans principaux, 2 passes, 390/1440, clair/sombre ; causes clé par clé seulement pour les écrans qui bougent",
    "qui": "M6.nav37",
-   "controle": "CTRL (cartes déposées)"
+   "controle": "NAV37 (2 passes, ordres inversés)"
   },
   {
    "id": "V5.b",
    "phase": "V5",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 165 clés",
    "qui": "M6",
-   "controle": "CTRL verrou d'ensemble",
+   "controle": "CTRL (bfdu)",
    "apres": [
     "V5.a"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T17:29:46Z",
+   "preuve": "journal V5.md + V5-patch.json 165 clés ; CTRL CONFORME ; staging attendu 812 22a914f2a246",
    "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "etape",
