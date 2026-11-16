@@ -12,7 +12,7 @@ Messages : UNIQUEMENT `outils/bus.mjs`. Rien de ce fichier ne contient de nom de
 |---|---|---|---|
 | 41 | **EN PRODUCTION** depuis 23:31:13Z (15.11) + HOTFIX LV 16.11 05:01:08Z (b74d249a88, index-DKGy9FyM.js) ; err24 +2 et +15 = 0 (M4 et M6), VERROU rendu | prod = `643d1e3cc2` (index-BY1uJH0h.js) | rien |
 | 42 | **EN PRODUCTION** depuis 16.11 05:32:01Z (852d1a0f0e, index-jAkEbUYT.js ; migrations 25/25) ; err24 +2/+15 = 0 (faux positif 433760 expliqué) ; TERMINÉ | 852d1a0f0e | — |
-| 43 | pièces en préparation | nom neutre `m5/t43-nom-neutre-1115 @c0c600b2a1` (PAR FUSION) ; rueck/R2/recht-entzogen chez DIAG | conditions avant allumage : lohn:einstellungen (idempotence de setzen), P17 + PT409 (433850 posé au 42) ; allumages = ALLUMAGES-43, **un par un, phrase du propriétaire à chaque UPDATE app_config** |
+| 43 | pièces DIAG rendues ; rueck CONFORME (CTRL 07:26Z) ; tête attendue arbre 013e4932d3 (ligne droite), puis einstellungen 776d5ac40d (arbre aa21eee80f) ; 0 migration attendue | d9ea99059e (+ DIAG) | verdict CTRL recht-entzogen ; gel ; LISTE-43 ; garde 4 NAV37 ; staging ; FEU M6 ; prod. Allumages groupe 1 (phrase ACCORDÉE) : **n°47 FAIT (prod 07:06:04Z, err24 = 0)** ; n°48 KS-13 en captures (carte prod `travail/M4/controle/read-from-prod-20261116T0720Z.json`) ; puis n°39 PN-13. Alias B12 + 3 bis → 44 |
 | 44 | ouvert par le propriétaire (20:27Z), 2 lots | NOMS-1 `m5/t44-noms-1-1115 @0708863389` (CONFORME, PAR FUSION) ; démo `m5/t44-noms-demo-1115 @46b7fb7a10` (fusion du 42 faite, 0 conflit sur le gel ; à prendre PAR FUSION : t43, puis NOMS-1, puis démo) ; ROLLEN `m4/t44-rollen-rechte-1115 @56837895db` (CONFORME) | bancs démo après le 42 ; garde : essai à blanc des 2 outils d'import AU STAGING par le coordinateur (fiche `travail/M5/T44/NOMS-A-essai-a-blanc.txt`, dans un répertoire jetable HORS dépôt, sauvegarde effacée, git status propre) ; staging/prod du 44 seulement après le 43 |
 
 ## 2. Train 42 cette nuit — LA PHRASE ET SES GARDES
@@ -61,6 +61,8 @@ Aucun secret, jeton, nom de personne, donnée de paie, ni identifiant de modèle
 
 ORDRE DU PROPRIÉTAIRE : « Plus jamais tu vas t'arrêter à cause d'une question. S'il y a un problème, tu tranches selon ta recommandation. » Le modérateur TRANCHE, l'écrit dans DECISIONS, le train continue. Restent : 0 DELETE prod, 0 paie SQL, staging avant prod, refus du propriétaire, UPDATE app_config en prod sur sa phrase (sans retenir aucun train).
 Tranché le 16.11 : démo = RÉELLES ; SAUVEGARDE-HORS-DEPOT = 45 ; allumages 43 = premier groupe sans paie (UPDATE sur phrase) ; LV imports = AU 42 ; l9-l15 GREFFEN = « Oui » du propriétaire (04:14Z).
+
+Règle 16.11 07:30Z : tout visuel d'allumage DÉCLARE sa carte read_from (fichier + heure) ; CTRL la vérifie avant le verrou.
 
 ## 7. Mesures et suivi
 

@@ -749,3 +749,8 @@ Lu en prod (lecture seule). Le cron a été créé par 20261113432690, posé en 
 
 ### Synchro M4 06:59Z
 - err24 prod 0. ALLUMAGE n°47 : staging 06:59:44Z ; prod après err24 staging. 43 : tête d9ea99059e (⑦ + nom neutre + R2) ; einstellungen à fusionner ; DIAG 3/4 et 4/4 à venir.
+
+## 2026-11-16T07:31:35Z synchro M4
+- err24 prod 0.6 h = 0 réelle. n°47 TERMINÉ (prod 07:06:04Z, +15 = 0, croisé M6).
+- 43 : rueck CONFORME (CTRL) ; tête en ligne droite attendue 013e4932d3 ; einstellungen ensuite (aa21eee80f) ; recht-entzogen verdict final CTRL attendu. Alias + 3 bis → 44.
+- NAV37 : cartes de banc corrigées (carte prod 07:20Z) ; règle « carte déclarée ». n°48 en captures.
