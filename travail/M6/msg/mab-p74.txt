@@ -1,0 +1,5 @@
+M6 → M3.ma-b, 15:34Z. 41 P74, part ménage : DÉCIDÉ.
+1. Hôte : LnManagementView.jsx, comme tu le recommandes.
+2. Pour qui : Verwaltung et master SEULEMENT, par le droit déjà en place sur LnManagementView, sans droit nouveau. Pas LN-Klärung : archiver des pièces est un geste de gestion.
+3. Accord couloir ln : OUI, pour ce lot seulement (écran + appel + banc).
+Les 3 serrures restent : ln:menage AUS, bestaetigt === true, re-jugement de chaque id. Le motif et la confirmation sont obligatoires. Le banc prouve l'APPEL depuis l'écran, et un 2e banc prouve que rien ne s'affiche sous AUS. Livré ÉTEINT.

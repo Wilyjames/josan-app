@@ -1227,3 +1227,5 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T15:33:49Z · 41 P65 (ma-b s6mi) : photo de la déclaration d'accident — DÉCIDÉ (M6)
 - La photo a été retirée par repli M1 (FAUTE-ARBEITSUNFALL-01) ; la porte serveur 432250 est posée depuis.
 - DÉCIDÉ : rouvrir la photo DERRIÈRE une clé nouvelle arbeitsunfall:foto, livrée ÉTEINTE (AUS = aujourd'hui) ; AN = sélecteur + règle hors ligne de fotoAnhang.js + FOTO_SPAETER_TEXT ; essai de geste R9 avant tout allumage.
+
+## 2026-11-16T15:34:32Z · 41 P74 ménage (ma-b w0lk) — DÉCIDÉ (M6) : écran dans LnManagementView, pour Verwaltung et master seulement (droit existant), sous ln:menage AUS + confirmation + motif ; accord couloir ln pour ce lot.
