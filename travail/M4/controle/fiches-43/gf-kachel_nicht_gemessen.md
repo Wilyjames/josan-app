@@ -1,0 +1,22 @@
+# Interrupteur `gf:kachel_nicht_gemessen` — tuiles « nicht gemessen » du GF-Cockpit (GF-07)
+
+Fiche écrite par M6 (16.11, 09:5xZ) sur le gel 8b2c35a640 (= prod du 43 + hotfix), pour la V2 (M4 g62w, demande du propriétaire « profil GF »). À reporter dans docs/schalter/ au 44.
+**Position par défaut : AUS.** Écran GF (pas de paie, aucun droit ajouté ni retiré). Valeur d'allumage lue dans le code : `"an"` (`koordination/logic.js:2329` KACHEL_NICHT_GEMESSEN_SCHALTER, lu `components/GfCockpit.jsx:1269` et `kachelKennzahlen.js:64`, via `schalterAn` de data/backendFlag.js).
+
+## Ce qu'il change
+| | AUS (aujourd'hui) | AN |
+|---|---|---|
+| Écran | écran d'aujourd'hui, au bit près | une tuile sans mesure dit « nicht gemessen » au lieu d'un chiffre ; les Schichten suivent la règle de la tuile (prévu au lieu de computeWeek, gf08/gf20) |
+0 migration, aucune donnée écrite à la bascule.
+
+## Bascule et retour arrière
+```sql
+-- AN
+update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"gf:kachel_nicht_gemessen":"an"}'::jsonb where key = 'read_from';
+-- AUS (retour)
+update public.app_config set value = value - 'gf:kachel_nicht_gemessen' where key = 'read_from';
+```
+Retour : les tuiles reviennent à l'affichage d'avant ; rien n'est stocké. Absent ou autre valeur que `"an"` : AUS.
+
+## Bancs
+`src/modules/koordination/__tests__/gf07-kachel-nicht-gemessen.test.jsx`, `gf08-einsatz-geplante-schichten.test.js`, `gf20-bericht-kennzahlen.test.js`.
