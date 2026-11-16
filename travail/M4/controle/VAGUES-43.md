@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **09:37Z : contre-liste M4 jcvr (53) classée (contre-m4/CLASSEMENT-53.md) : +11 clés en V5, +1 en V5b.9 (rechte:menue_erst_nach_tabelle). V1–V4 INCHANGÉS. md5 V5..V6 recalculés : V5 7ec3889fc3cf … V5b.9 6f7b96fbe244, V6 693d251418a7. Les md5 V5 81071e215899 … V6 6afb73ec29d8 sont REMPLACÉS.**
 > **09:24Z : 3 clés Projekte entrées en V1 (fiches contrôlées) → md5 V1..V5 recalculés : 801220a38c1e / c8ef21ace887 / f8f24eef8ce6 / d2b98aed4eaa / def634ad4926. Les md5 db2b7dcd073d, 333deceb9903, 8c95664de608, 4b529a3e6357, 9845c38c2459 sont REMPLACÉS.**
 > **08:24Z : M4 c0z9 → `smart.kein_modell`, `lohn:teamleiter_lesen`, `lohn:urlaub_kuerzung_entscheidung`, `kv_spiegel.azkeinstellungen`, `schreib_zeile.azkeinstellungen` HORS → 44. md5 V2/V3/V4 recalculés. Les md5 précédents (65991e90f42e, 6de6807ebf40, aceb76c7b0c2, ca28afa0a918, 0f2fb92dada4) sont FAUX.**
 > **08:20Z : V3/V4 suspendus (liste incomplète). REFAITS depuis ECARTS-PAIE-43 (M5) + code : voir V3/V4 ci-dessous et le tableau md5. Les anciens md5 V3 ca28afa0a918 et V4 0f2fb92dada4 sont FAUX.**
@@ -14,7 +15,7 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 275 = 815, V1–V6).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 287 = 827, V1–V6).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
@@ -24,16 +25,17 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 | V2 | 5 | 571 | c8ef21ace887 |
 | V3 | 37 | 608 | f8f24eef8ce6 |
 | V4 | 33 | 641 | d2b98aed4eaa |
-| V5 | 155 | 796 | 81071e215899 |
-| V5b.1 | 1 | 797 | 72894b327d8f |
-| V5b.2 | 1 | 798 | 76f782d899e6 |
-| V5b.3 | 1 | 799 | 74aff476be1a |
-| V5b.4 | 1 | 800 | b4072813f779 |
-| V5b.5 | 1 | 801 | 33ea10074d70 |
-| V5b.6 | 1 | 802 | 2c4a2e8ec07b |
-| V5b.7 | 1 | 803 | bcec33260d93 |
-| V5b.8 | 1 | 804 | def634ad4926 |
-| V6 | 11 | 815 | 6afb73ec29d8 |
+| V5 | 166 | 807 | 7ec3889fc3cf |
+| V5b.1 | 1 | 808 | 7c053dfcee90 |
+| V5b.2 | 1 | 809 | 6c0784b85cff |
+| V5b.3 | 1 | 810 | 25850b83599e |
+| V5b.4 | 1 | 811 | 3e4c43a22d0a |
+| V5b.5 | 1 | 812 | c87795d14572 |
+| V5b.6 | 1 | 813 | 7ba709f9825f |
+| V5b.7 | 1 | 814 | 4725ab3a9b61 |
+| V5b.8 | 1 | 815 | 1e7f5a07a541 |
+| V5b.9 | 1 | 816 | 6f7b96fbe244 |
+| V6 | 11 | 827 | 693d251418a7 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -206,7 +208,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 4 | `schreib_zeile.azkeinstellungen` | attend le geste `kv_spiegel` (ordre M5 (c) 11 : kv_spiegel → schreib_zeile → lies_zeile) |
 | 4 | `lohn:urlaub_mindest_teilzeit` | lue nulle part (M5 ; CTRL : 0 lecteur src ni migration) |
 
-### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 155 clés POSER (les 8 clés de droits sont en V5b)
+### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 166 clés POSER (155 + 11 de la contre-liste M4 jcvr ; les 9 clés de droits sont en V5b)
 
 Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKarte → "an" ; smartSchalterAn@modules/smart/schalter.js et josanSchalterAn → "ein" ; comparaison `=== "x"` ; migration `= 'x'`). Les 3 clés Projekte sont en V1 (fiches § retour contrôlées par CTRL : travail/M4/controle/fiches-43/, bancs pn07/pn08/pn10/pn-19 21/21 sur le gel).
 **À SURVEILLER en premier (droits / connexion / écriture)** : `material:bestand_streng` (n°47 : rend Bestandskorrektur active (NAV37 : l'écriture passait sans elle)), `auth:passwort_zehn` (mot de passe ≥ 10 : touche la connexion), `rechte.je_konto` (droits par compte), `rechte:modul_kein_gemeinsam` (droits), `rechte:verdienst_eigen_leer` (droits), `unterkunft:schreibrechte` (droits), `koordination:loeschen_nur_poseur` (droit de suppression), `anschlaege:nur_besetzte_rollen` (rôles).
@@ -368,6 +370,17 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `planung:nur_schreiben_plan` | `"an"` | absente | POSER |
 | — | INV | `waechter:glocke_nur_mit_recht` | `"an"` | absente | POSER |
 | — | INV | `waechter:glocken_recht` | `"an"` | absente | POSER |
+| — | jcvr | `anmeldung:speicher_voll_raeumen` | `"an"` | absente | POSER |
+| — | jcvr | `dokument:freigabe_je_fassung` | `"an"` | absente | POSER |
+| — | jcvr | `dokument:unterschrift_nach_freigabe` | `"an"` | absente | POSER |
+| — | jcvr | `ln:annehmen_nach_zuordnung` | `"an"` | absente | POSER |
+| — | jcvr | `ln:digital_hinweis` | `"an"` | absente | POSER |
+| — | jcvr | `ln:folge_ln` | `"an"` | absente | POSER |
+| — | jcvr | `ln:papier_pruefen` | `"an"` | absente | POSER |
+| — | jcvr | `ln:postfach_tafel` | `"an"` | absente | POSER |
+| — | jcvr | `ma:heute_karte` | `"an"` | absente | POSER |
+| — | jcvr | `ma:startpunkt_meldung` | `"an"` | absente | POSER |
+| — | jcvr | `perf:ma_heute_wartet` | `"an"` | absente | POSER |
 
 ### V5b — droits / connexion / écriture (M4 9g3q) : UNE clé à la fois, err24 +2 entre chaque, dans cet ordre
 
@@ -436,6 +449,14 @@ Rôles touchés : Éditeur « Module je Profil » : quand l'administration met T
 | V5b.8 | INV | `rechte.je_konto` | `"ein"` | absente | POSER |
 
 Rôles touchés : Droits PAR COMPTE (lib/rechte.js jeKontoGilt + onglet RechteJeKonto ; serveur 20261113432720) : la ligne du compte connecté s'AJOUTE aux droits du rôle. GAGNENT : les comptes qui ont une ligne propre. Valeur "ein" (pas "an").
+
+### V5b.9
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.9 | jcvr | `rechte:menue_erst_nach_tabelle` | `"an"` | absente | POSER |
+
+Rôles touchés : TOUS les rôles (rechteSpeicher.js:142, MENUE_LESER = `schalterAn(d) === true`) : le menu ne s'affiche qu'après lecture de la table des droits. PERDENT : rien d'autorisé ; risque = menu vide si la table ne se lit pas → err24 +2 et visuel NAV37 sur 2 rôles.
 
 ### HORS V5 (19)
 
