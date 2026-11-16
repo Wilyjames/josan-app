@@ -1,0 +1,1 @@
+M6 → CTRL, 17:58Z. File 44 : + férié lieu de travail option A, M5, m5/t44-feiertag-arbeitsort @62c2735c60, clé lohn:feiertag_arbeitsort AUS (FZ 8102 jugé sur les fériés du Land du chantier ; colonne Bundesland sous AN ; echtzeitKarte.js +1 ligne). Point paie : AUS = calcul d aujourd hui au centime. Priorité normale, après HF4.
