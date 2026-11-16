@@ -30,7 +30,7 @@
 //
 //  Bank: src/modules/schale/__tests__/qcm-f15-start-auf-dem-plan.test.jsx
 // ============================================================
-import { DISPO_ALLOW, istProfil, startAnsicht } from "../../lib/roles.js";
+import { DISPO_ALLOW, ansichtenVon, istProfil, startAnsicht } from "../../lib/roles.js";
 import { qcmP1SchirmAn } from "./qcmP1Schirm.js";
 
 // ------------------------------------------------------------
@@ -82,7 +82,15 @@ export function startWahlAnsicht(profile, email, drole) {
  *  EXACTEMENT ce que `startAnsicht(drole)` rendait : aucun appelant ne change de
  *  réponse tant que `schale:qcm_p1_schirm` est éteinte. */
 export function startAnsichtMitWahl(drole, wahl) {
-  if (wahl === PLAN_ANSICHT && qcmP1SchirmAn() && startPlanMoeglich(drole)) return PLAN_ANSICHT;
+  //  K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M1, complément CTRL 4w92) :
+  //  le menu VIVANT (`ansichtenVon`, role_permissions), jamais `DISPO_ALLOW`,
+  //  qui est le catalogue FIGÉ du code et que la matrice ne touche pas.
+  //  Un écran retiré à un profil n'est jamais son accueil : la coche ne
+  //  rouvre pas ce que la Disposition vient de fermer. Sans table, le menu
+  //  EST la liste du code, et rien ne change. C'est la règle que
+  //  `roles.js#startAnsicht` suit déjà pour lui-même.
+  //  Banc : src/__tests__/t44-p47/p47b-enveloppe-menu-vivant.test.js
+  if (wahl === PLAN_ANSICHT && qcmP1SchirmAn() && ansichtenVon(drole).includes(PLAN_ANSICHT)) return PLAN_ANSICHT;
   return startAnsicht(drole);
 }
 
