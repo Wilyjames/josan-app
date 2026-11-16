@@ -107,17 +107,17 @@
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
 | HF3.a | HOTFIX demandé par le propriétaire (16:20Z) : Tank-Anfrage groupée — le Kraftstoff-Manager répond pour 1 seul jour ou 2, au choix. Recherche : la fonction existe-t-elle éteinte ? (agent M6, lecture seule) | M6 | M6 relit le code (2e lecture de l'agent) | FAIT | 2026-11-16T16:23:32Z | Fonction EXISTANTE en prod depuis le 09.11 (cs4n, 419539034c), sans clé : FreigabeFahrten.jsx:14-46, LeitstandAnfragen.jsx:539-541 (visible après « Annehmen »), repository.js annehmen l.1282-1345 ; vérifié par M6 dans 8b2c35a640 |
-| HF3.b | Train 44 (pas en urgence) : rendre le choix des jours VISIBLE sur la carte de la Tank-Anfrage avant le clic « Annehmen » (interface seule, LeitstandAnfragen.jsx l.411/539), derrière une clé AUS ; option : vrai refus par jour avec motif | M3 (lot 44) | CTRL + visuel NAV37 | A_FAIRE |  |  |
+| HF3.b | Train 44 (pas en urgence) : rendre le choix des jours VISIBLE sur la carte de la Tank-Anfrage avant le clic « Annehmen » (interface seule, LeitstandAnfragen.jsx l.411/539), derrière une clé AUS ; option : vrai refus par jour avec motif | M3 (lot 44) | CTRL + visuel NAV37 | EN_COURS |  |  |
 
 ## V4
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
 | V4.b | Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés | M6 | CTRL (2e méthode demandée) | FAIT | 2026-11-16T16:38:20Z | journal-allumage/V4.md + V4-patch.json (33 ajouts, 0/0) ; prod+patch = cible V4 par script |
 | V4.c | FEU écrit de M6 | M6 | CTRL | FAIT | 2026-11-16T16:39:23Z | FEU M6 travail/M6/msg/feu-v4.txt (16:39Z) ; CTRL V4.b CONFORME |
-| V4.d | Pose STAGING des 33 clés (paie D14 + n°54) par UPDATE read_from ; relire la carte | M6 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T17:10Z |  |
-| V4.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T17:10Z |  |
-| V4.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T17:10Z |  |
-| V4.tb | (V4.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V4.t et ECARTS-PAIE-43 | M6 (calcul) + M5 (comparaison) | paiea39-r relit ; écart non nommé = vague rouge, pas de prod | A_FAIRE |  |  |
+| V4.d | Pose STAGING des 33 clés (paie D14 + n°54) par UPDATE read_from ; relire la carte | M6 | CTRL (fichier attendu) | FAIT | 2026-11-16T16:44:42Z | staging 16:44:26Z 617→650 4f0a3000a558 = attendu CTRL, 0 écart |
+| V4.e | err24 staging +2 et +15 = 0 | M6 | M6 (err24) | FAIT | 2026-11-16T16:59:49Z | err24 staging +2 = 0 (16:47:20Z) ; +15 = 0 (16:59:40Z, 0.27 h) |
+| V4.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | DIAG + M6 (juges serveur) | FAIT | 2026-11-16T17:00:59Z | DIAG banc 17/17 @5eb5460e70 (16/16 sur cartes staging) ; juges serveur M6 au staging J0-J3 VERTS, J2 = 0 objet SQL ; C devant ⑦ : nuit 24→25.10 = 450 min, NZ 6 h |
+| V4.tb | (V4.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V4.t et ECARTS-PAIE-43 | M6 (calcul) + M5 (comparaison) | paiea39-r relit ; écart non nommé = vague rouge, pas de prod | EN_COURS |  |  |
 | V4.g | Pose PROD : md5 relu AVANT = aaab743c486c, md5 relu APRÈS = 6ec8b969c1db (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T18:40Z |  |
 | V4.h | err24 prod +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T18:40Z |  |
 | V4.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T18:40Z |  |
@@ -193,6 +193,8 @@
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
 |---|---|---|---|---|---|---|
 | T45.1 | SAUVEGARDE-PERF (plus de sauvegarde qui ralentit l'app) | lot 45 | CTRL | A_FAIRE |  |  |
+| T45.2 | HF3.c Tank-Anfrage : refus d'un jour avec son motif (champ par jour dans annehmen, ce que lit le Mitarbeiter, porte serveur + migration + banc PGlite), derrière une clé AUS | lot 45 | CTRL | A_FAIRE |  |  |
+| T45.3 | P60 (b) : part « ma » de state:buero dans app_state_eigen_spec (migration), puis bloc Bürotage du profil MA derrière ma:buerotage_anzeige AUS | lot 45 | CTRL | A_FAIRE |  |  |
 
 ## Module Projektierung
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
