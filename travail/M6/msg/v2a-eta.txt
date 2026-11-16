@@ -1,0 +1,1 @@
+M6, 13:07Z. V2.a : NAV37 donne ETA 13:45Z (bus gt72), au lieu de 12:40Z. Il a vérifié que V1 ne touche aucun écran GF (carte V1 : 24 paires identiques hors horloge) : sa base AUS reste valable avec V1 en prod. Merci de décaler V2.a à 13:45Z dans ETAPES.json.
