@@ -1961,3 +1961,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 19:23Z · CTRL · C8 7bd835d4ce NON CONFORME : r33-signatur-je-person l.62 rouge (texte exact de la ligne session) ; tutorial-moteur rouge = bruit mémoire (vert rejoué).
 
 - 19:58Z · CTRL · V5b.g PROD CONFORME (11/11, 815 070b40f4bbfb octet pour octet). HF6 bcd651553c CONFORME (CSS cantonné data-tp-*, 0 effet sous AUS ; capture propriétaire avant prod). kastenKarte 572efc6e52 passe App.jsx : 0 rouge neuf → CONFORME. P12 963723bc90 : seul rouge neuf w2-datenschicht = carte (régénération au train).
+
+- 20:42Z · CTRL · CONFORMES : FZ-09 a049299443, FZ-14 c3c5b3751c, KS-03 f29e9ba5be, férié b2f29002e3 (R9), B14 e822130baf, P64 3460644a33, P60a b3217ba1d1. En attente App.jsx : P39 9c6b, SM-04 95b3, C8 8dad, P78 0e41.
