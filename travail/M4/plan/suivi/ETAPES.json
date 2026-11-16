@@ -963,6 +963,21 @@
    "note": "RENDU M5 o8dg ; relu JUSTE paiea39-r (mf04) ; liste obligatoire V4.tb : C/⑦ nuit 24→25.10 (Berlin), F montant"
   },
   {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "2026-11-16T16:35Z",
+   "attendu": "",
+   "type": "etape",
+   "note": "Si elle existe éteinte : allumage staging → +15 → prod. Sinon : hotfix codé derrière une clé, banc, staging, prod.",
+   "id": "HF3.a",
+   "phase": "HF3",
+   "quoi": "HOTFIX demandé par le propriétaire (16:20Z) : Tank-Anfrage groupée — le Kraftstoff-Manager répond pour 1 seul jour ou 2, au choix. Recherche : la fonction existe-t-elle éteinte ? (agent M6, lecture seule)",
+   "qui": "M6",
+   "controle": "CTRL"
+  },
+  {
    "id": "V4.b",
    "phase": "V4",
    "quoi": "Ligne VERROU + journal par clé (ancienne valeur, phrase du propriétaire 07:55:38Z) — 33 clés",
