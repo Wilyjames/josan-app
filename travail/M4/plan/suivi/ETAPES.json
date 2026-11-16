@@ -1185,7 +1185,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "FIGÉ 0b43279b37 (5 points + 2 décisions + plan agrandi, 1488 tests, 0 hors dossier) → CTRL → hf/1117 → staging → essai R9 → prod clé",
+   "note": "hf/1117 459db4964f (contient 0b43279b37) poussée 23:58Z par ASM → CTRL mesure → staging → essai R9 → prod",
    "id": "HF7b",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
