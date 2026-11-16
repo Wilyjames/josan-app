@@ -1096,3 +1096,7 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 
 ## 2026-11-16T11:16Z · Scanner v4 (CTRL lbxo) — DÉCIDÉ
 - Voir travail/M4/controle/LECTURE-HORS-READ_FROM-M4.md. notify.ohne_recht_nur_eigene, 8 VITE_*, rechte_nur_aktives_profil, schreib_quittung → 44 avec fiche et essai staging. Aucune ne change V1–V6.
+
+## 2026-11-16T11:21Z · T44.8 FAIT ; NOMS-3c — DÉCIDÉ
+- edge_backfill_streng = "ein" en prod (déjà allumé). VITE_MA_SCHLANK AN par le code en prod ; DIAG_BACKFILL AUS.
+- NOMS-3c a6c2db26f4 CONFORME (M5). NOMS-3f OUI (9 listes « clé réelle » hors dépôt, avec 3e). qcm-f8 ③ rouge du gel → DIAG au 44 (T44.15). NOMS-3d GO sur 4672bbf22b.

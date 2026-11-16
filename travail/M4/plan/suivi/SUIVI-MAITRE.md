@@ -145,12 +145,15 @@
 | T44.5 | lohn:urlaub_kuerzung_entscheidung (par l'écran) | M4 | M5 | A_FAIRE |  |  |
 | T44.6 | NOMS-1, NOMS-2a, NOMS-3b (b10add90a6 CONFORME), NOMS-3b', NOMS-3c ; les 2 sources de noms sortent du dépôt | M5 / M1.liaison-m3 | CTRL | A_FAIRE |  |  |
 | T44.7 | APPCONFIG-SANS-SESSION : plus de GET app_config sans session (401) | lot 44 | CTRL | A_FAIRE |  |  |
-| T44.8 | Scanner v4 : lit aussi supabase/functions/ et les interrupteurs hors read_from (VITE_*, waechter_uhr, kollision_spur…) | CTRL | M6 2e méthode | A_FAIRE |  |  |
+| T44.8 | Scanner v4 : lit aussi supabase/functions/ et les interrupteurs hors read_from (VITE_*, waechter_uhr, kollision_spur…) | CTRL | M6 gr5k 2e méthode + lecture M4 LECTURE-HORS-READ_FROM-M4.md | FAIT | 2026-11-16T11:21:08Z | travail/M4/controle/SCANNER-V4-HORS-READ_FROM.md |
 | T44.9 | Écran mort MQ_PROFIL : chercher toutes les zones jamais affichées ; refaire P60, P64, FZ-08, FZ-09, P57 A, I5 dans le vrai écran | DIAG | CTRL | A_FAIRE |  |  |
 | T44.10 | 12 portes C15 encore scharf=false : inventaire et décision | M4 | CTRL | A_FAIRE |  |  |
 | T44.11 | ~30 clés livrées encore éteintes après V6 (liste A.3) + kv.spiegel_fehler_alarm, planung:archivierte_woche_gesperrt, ln:sakra_aendern (+ écran P94) | CTRL | M6 | A_FAIRE |  |  |
 | T44.12 | L3 waechter, part ménage P74, P12 lohnabrechnungen | lot 44 | CTRL | A_FAIRE |  |  |
 | T44.13 | Liste des 21 gestes pour le propriétaire (qui, quoi, comment, retour) | M4 | CTRL | A_FAIRE |  |  |
+| T44.14 | NOMS-3f (avec 3e) : les 9 listes « clé réelle » sortent du dépôt (fichier local non suivi, .gitignore, banc qui échoue si elles reviennent) | M5 / M1.liaison-m3 | CTRL | A_FAIRE |  |  |
+| T44.15 | Banc qcm-f8 ③ ROUGE sur le gel 43 (« aucun script n'écrit de sauvegarde de prod dans l'arbre ») : DIAG trouve le script visé et répare | DIAG | CTRL | A_FAIRE |  |  |
+| T44.16 | Allumages hors read_from au 44 : notify.ohne_recht_nur_eigene, rechte_nur_aktives_profil, schreib_quittung, 6 VITE_* AUS (fiche + essai staging chacun) | M4 | CTRL + M6 | A_FAIRE |  |  |
 
 ## Train 45
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
