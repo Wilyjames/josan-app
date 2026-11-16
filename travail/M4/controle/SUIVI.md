@@ -1723,3 +1723,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 02:17Z — n91 P49 4ef273fec5 (ASM, katalog.js seul) : CONFORME. 5 remplacements → euro(…) + 1 import ; IIFE compris 46/46 (407) ; build ; ESLint ; echtzeit. select natifs : nommés pour le 43 (M4 f1av).
 
 ## 02:19Z — jeu complet 135/171 : 2 candidats rejoués seuls ; ROUGES AUSSI en prod 643d (même test) → ANCIENS : antraege/ba09-e1-storno-gleicher-monat (« fällig erst im Lohn 2026-12 », date), chat/be-2309-die-lesungen-stehen-nicht-in-der-schlange (nachrichten « attend »).
+
+## 02:47Z — GEL 42 = 1b8b87f61d (P104 ×6, HeuteKarten ×2, audit2 ×2, E1 ; 11 patch-id = CONFORME ; 0 migration). Combinaison 95/95 (579) ; build ; echtzeit.
