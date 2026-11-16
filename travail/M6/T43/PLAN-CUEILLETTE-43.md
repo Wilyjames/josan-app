@@ -1,0 +1,23 @@
+# PLAN DE CUEILLETTE DU 43 — M6 (brouillon 05:4xZ, 16.11)
+
+Base : la prod du 42 = 852d1a0f0e. Seul écrivain de ce fichier : M6. Registre des allumages : travail/M5/T43/ALLUMAGES-43-groupe1.md (M5).
+Règles : staging avant prod ; 0 DELETE ; 0 paie par SQL ; une migration neuve s'inscrit dans NUMEROS ; un UPDATE app_config en prod = phrase du propriétaire, une clé à la fois.
+
+## A. Code à cueillir (ordre)
+1. Nom neutre — m5/t43-nom-neutre-1115 @c0c600b2a1 (M5), PAR FUSION. merge-tree sur 852d1a0f0e = 0 conflit (M5 n6yz). Contenu : commentaire l.836 neutre et inventaires de noms (des comptes seulement). À VÉRIFIER par CTRL : 0 nom de personne dans le diff, E64 = 0.
+2. rueck — remède 3 (adaptateur rueck), porteur DIAG. Branche et sha : À DONNER par DIAG.
+3. R2 — texte de zweifel corrigé, porteur DIAG. Branche et sha : À DONNER. Option (a) ou (b) : À CONFIRMER (deux traces disent l'une et l'autre).
+4. recht-entzogen — constat (MONDE du banc), porteur DIAG. Branche et sha : À DONNER.
+Après chaque pièce : CTRL contrôle → ASM cueille en avance rapide → banc. Puis jeu complet, LISTE-43 si une migration entre, garde CSS (NAV37) si du code d'écran entre.
+
+## B. Conditions avant allumage (pas du code à cueillir)
+- lohn:einstellungen : la clé reste AUS. Condition = idempotence de « setzen » prouvée. Preuve à rendre par paiea39-r / M5. Les écarts P49 : montants € corrigés au 42 ; select natifs nommés pour le 43 (à décider : correction ou exception nommée avant l'allumage).
+- P17 (ZF-mineurs, zeit:zf_mineurs AUS) : code en prod depuis le 41 (@40698cbeec). Condition à écrire : banc vert sur la prod + contrôle visuel avant l'allumage.
+- PT409 : migration 433850 posée au 42 (en prod). Condition : lecture en prod de son effet (SELECT seulement), par A.mig.
+
+## C. Hors code
+- Allumages : ALLUMAGES-43 groupe 1 sans paie (M5 : n°47, n°48, n°39). Un par un, phrase du propriétaire à chaque UPDATE app_config.
+- H9 mesure finale sur la prod du 42 (PERF ; lecture M6).
+
+## D. Questions ouvertes (à M4 avec recommandation)
+- R2 : (a) ou (b) ? Recommandation M6 : celle que DIAG a livrée et que CTRL a contrôlée ; sinon (b), la dernière décision écrite de M4.
