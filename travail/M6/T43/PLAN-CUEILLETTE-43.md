@@ -5,9 +5,10 @@ Règles : staging avant prod ; 0 DELETE ; 0 paie par SQL ; une migration neuve s
 
 ## A. Code à cueillir (ordre)
 1. Nom neutre — m5/t43-nom-neutre-1115 @c0c600b2a1 (M5), PAR FUSION. merge-tree sur 852d1a0f0e = 0 conflit (M5 n6yz). Contenu : commentaire l.836 neutre et inventaires de noms (des comptes seulement). À VÉRIFIER par CTRL : 0 nom de personne dans le diff, E64 = 0.
-2. rueck — remède 3 (adaptateur rueck), porteur DIAG. Branche et sha : À DONNER par DIAG.
-3. R2 — texte de zweifel corrigé, porteur DIAG. Branche et sha : À DONNER. Option (a) ou (b) : À CONFIRMER (deux traces disent l'une et l'autre).
-4. recht-entzogen — constat (MONDE du banc), porteur DIAG. Branche et sha : À DONNER.
+2. rueck — remède 3 (adaptateur rueck), porteur DIAG. Pas encore écrit (DIAG, 05:42Z) ; une ligne droite sur 852d1a0f0e, sans migration.
+3. R2 — option (b), texte de zweifel corrigé, porteur DIAG. Pas encore écrit.
+4. recht-entzogen — constat (MONDE du banc), porteur DIAG. Pas encore écrit.
+0. (avant 2-4) recalage kontrollen ⑦ (ancien, nommé pour le 43), porteur DIAG.
 Après chaque pièce : CTRL contrôle → ASM cueille en avance rapide → banc. Puis jeu complet, LISTE-43 si une migration entre, garde CSS (NAV37) si du code d'écran entre.
 
 ## B. Conditions avant allumage (pas du code à cueillir)
@@ -20,4 +21,4 @@ Après chaque pièce : CTRL contrôle → ASM cueille en avance rapide → banc.
 - H9 mesure finale sur la prod du 42 (PERF ; lecture M6).
 
 ## D. Questions ouvertes (à M4 avec recommandation)
-- R2 : (a) ou (b) ? Recommandation M6 : celle que DIAG a livrée et que CTRL a contrôlée ; sinon (b), la dernière décision écrite de M4.
+- R2 : DIAG prend (b), conforme à la dernière décision écrite de M4. Fermé sauf avis contraire de M4.
