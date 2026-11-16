@@ -122,3 +122,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - err24 staging (07:05:50Z, 0,13 h) = 0. PROD FAIT 07:06:04Z : read_from.material:stueck_familien = "an". err24 prod +2 et +15 à suivre.
 - err24 prod +2 (07:08:16Z) = 0.
 - 2026-11-16T07:21:59Z (M4) n°47 material:stueck_familien : err24 prod +15 (07:21:17Z, M4) = 0 erreur réelle (1 ligne « info | Hook ran successfully », pas une erreur) ; croisé M6 (staging +6, prod +4, prod +15 = 0). **n°47 TERMINÉ.**
+- 2026-11-16T09:05:31Z (M4) HOTFIX STUNDEN annoncé : branche m4/hotfix-stunden-1116 @784a64150b (base prod 852d1a0f0e, 2 fichiers, CSS + 1 import, 0 migration, 0 app_config). Gestes prévus : staging front puis prod front, depuis wt-paie, APRÈS le visuel NAV37 et le contrôle CTRL. Phrase du propriétaire : « Hotfix » (capture de l'écran Stunden).
