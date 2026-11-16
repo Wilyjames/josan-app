@@ -34,12 +34,22 @@
 //
 //  ERFUNDENE DATEN: E-Mails „…@muster.test".
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { afterEach, beforeEach, describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { DISPO_ALLOW, KEIN_PROFIL, LAGE_ANSICHT, PLAN_ANSICHT, metierAnsicht, startAnsicht }
+import { DISPO_ALLOW, KEIN_PROFIL, LAGE_ANSICHT, metierAnsicht, startAnsicht }
   from "../../../lib/roles.js";
-import { START_PLAN_FELD, startPlanGewaehlt, startPlanMoeglich, startWahlAnsicht, startWahlSetzen }
+import { PLAN_ANSICHT, START_PLAN_FELD, startAnsichtMitWahl, startPlanGewaehlt, startPlanMoeglich, startWahlAnsicht, startWahlSetzen }
   from "../startWahl.js";
+import { qcmP1SchirmSetzen } from "../qcmP1Schirm.js";
+
+//  T44 · 41 P47b (16.11.2026) — `roles.js` est rendu à l'OCTET : la constante du
+//  Plan et la règle du choix vivent dans `startWahl.js`, et l'enveloppe
+//  `startAnsichtMitWahl` est GARDÉE par `schale:qcm_p1_schirm`. Les essais de ce
+//  banc décrivent le geste ALLUMÉ : la clé est donc allumée pour eux, et un essai
+//  neuf (①bis) tient la position ÉTEINTE, que ce banc ne disait pas avant.
+//  Aucune assertion n'est retirée ni affaiblie.
+beforeEach(() => qcmP1SchirmSetzen(true));
+afterEach(() => qcmP1SchirmSetzen(null));
 
 const APP = readFileSync("src/legacy/App.jsx", "utf8");
 const ROLES = readFileSync("src/lib/roles.js", "utf8");
@@ -54,28 +64,34 @@ describe("QCM F15 — der Plan als Einstieg, als Wahl im Profil", () => {
   it("① OHNE WAHL ändert sich nichts: jedes Profil entsteht auf der Lage, wie vorher", () => {
     expect(PROFILE.length, "15 Profile").toBe(15);
     for (const d of PROFILE) expect(startAnsicht(d), d).toBe(LAGE_ANSICHT);
-    for (const d of PROFILE) expect(startAnsicht(d, null), d).toBe(LAGE_ANSICHT);
-    for (const d of PROFILE) expect(startAnsicht(d, undefined), d).toBe(LAGE_ANSICHT);
-    for (const d of PROFILE) expect(startAnsicht(d, false), d).toBe(LAGE_ANSICHT);
+    for (const d of PROFILE) expect(startAnsichtMitWahl(d, null), d).toBe(LAGE_ANSICHT);
+    for (const d of PROFILE) expect(startAnsichtMitWahl(d, undefined), d).toBe(LAGE_ANSICHT);
+    for (const d of PROFILE) expect(startAnsichtMitWahl(d, false), d).toBe(LAGE_ANSICHT);
+  });
+
+  it("①bis OHNE SCHLÜSSEL ändert sich auch nichts: `schale:qcm_p1_schirm` ist aus", () => {
+    qcmP1SchirmSetzen(null);
+    for (const d of PROFILE) expect(startAnsichtMitWahl(d, PLAN_ANSICHT), d).toBe(startAnsicht(d));
+    expect(startAnsichtMitWahl("einsatzleiter", PLAN_ANSICHT)).toBe(LAGE_ANSICHT);
   });
 
   it("② mit der Wahl entsteht das Profil auf dem Plan", () => {
     for (const d of PROFILE) {
       expect(startPlanMoeglich(d), d + " darf den Plan sehen").toBe(true);
-      expect(startAnsicht(d, PLAN_ANSICHT), d).toBe(PLAN_ANSICHT);
+      expect(startAnsichtMitWahl(d, PLAN_ANSICHT), d).toBe(PLAN_ANSICHT);
     }
   });
 
   it("③ die Wahl gilt NUR für den Plan — kein freier Einstieg", () => {
-    expect(startAnsicht("lohn", "lohnauto")).toBe(LAGE_ANSICHT);
-    expect(startAnsicht("master", "datencenter")).toBe(LAGE_ANSICHT);
-    expect(startAnsicht("einsatzleiter", "cockpit")).toBe(LAGE_ANSICHT);
-    expect(startAnsicht("einsatzleiter", "konto")).toBe(LAGE_ANSICHT);
+    expect(startAnsichtMitWahl("lohn", "lohnauto")).toBe(LAGE_ANSICHT);
+    expect(startAnsichtMitWahl("master", "datencenter")).toBe(LAGE_ANSICHT);
+    expect(startAnsichtMitWahl("einsatzleiter", "cockpit")).toBe(LAGE_ANSICHT);
+    expect(startAnsichtMitWahl("einsatzleiter", "konto")).toBe(LAGE_ANSICHT);
   });
 
   it("④ nie ein Schirm ohne Recht: ohne Profil bleibt es das eigene Konto", () => {
-    expect(startAnsicht(KEIN_PROFIL, PLAN_ANSICHT)).toBe("konto");
-    expect(startAnsicht("gibtesnicht", PLAN_ANSICHT)).toBe("konto");
+    expect(startAnsichtMitWahl(KEIN_PROFIL, PLAN_ANSICHT)).toBe("konto");
+    expect(startAnsichtMitWahl("gibtesnicht", PLAN_ANSICHT)).toBe("konto");
     expect(startPlanMoeglich(KEIN_PROFIL)).toBe(false);
     expect(startPlanMoeglich("gibtesnicht")).toBe(false);
     expect(startPlanMoeglich(undefined)).toBe(false);
@@ -105,7 +121,7 @@ describe("QCM F15 — der Plan als Einstieg, als Wahl im Profil", () => {
       "ohne drole wird nur die Wahl gelesen").toBe(PLAN_ANSICHT);
     // und am Ende derselbe Schirm wie über startAnsicht
     const w = startWahlAnsicht(KARTE({ [START_PLAN_FELD]: true }), EM, "einsatzleiter");
-    expect(startAnsicht("einsatzleiter", w)).toBe(PLAN_ANSICHT);
+    expect(startAnsichtMitWahl("einsatzleiter", w)).toBe(PLAN_ANSICHT);
   });
 
   it("⑦ der Haken wird gesetzt UND wieder entfernt, ohne den Rest anzufassen", () => {
@@ -131,6 +147,7 @@ describe("QCM F15 — der Plan als Einstieg, als Wahl im Profil", () => {
     expect(metierAnsicht("einsatzleiter")).toBe("cockpit");
     expect(metierAnsicht("master")).toBe("datencenter");
     expect(ROLES, "metierAnsicht nimmt keine Wahl").toMatch(/export function metierAnsicht\(drole\)\{/);
+    expect(ROLES, "und startAnsicht auch nicht mehr — roles.js ist unberührt (P47b)").toMatch(/export function startAnsicht\(drole\)\{/);
   });
 
   it("⑨ QUELLE — der Einstieg liest die Wahl des Profils, einmal", () => {

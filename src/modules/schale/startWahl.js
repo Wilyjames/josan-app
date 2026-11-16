@@ -30,7 +30,21 @@
 //
 //  Bank: src/modules/schale/__tests__/qcm-f15-start-auf-dem-plan.test.jsx
 // ============================================================
-import { DISPO_ALLOW, PLAN_ANSICHT, istProfil } from "../../lib/roles.js";
+import { DISPO_ALLOW, istProfil, startAnsicht } from "../../lib/roles.js";
+import { qcmP1SchirmAn } from "./qcmP1Schirm.js";
+
+// ------------------------------------------------------------
+//  T44 · 41 P47b (ordre M3 ueiy, 16.11.2026) — `src/lib/roles.js` NE BOUGE PLUS.
+//  Le lot T44 interdit d'y toucher. La constante du Plan et la règle du choix
+//  vivent donc ICI, et `roles.js` est rendu à l'OCTET : `startAnsicht(drole)`
+//  garde sa signature d'un seul argument et son corps d'avant-hier.
+//  Rien n'est perdu : ce que la l.663 de roles.js faisait sous sa clé,
+//  `startAnsichtMitWahl` le fait ici, sous la même clé, avec la même garde
+//  (`DISPO_ALLOW[drole]` doit contenir le Plan) — et le catalogue des droits
+//  n'est toujours lu que par `DISPO_ALLOW`, jamais réécrit.
+// ------------------------------------------------------------
+/** L'écran du Plan. Il vivait dans `roles.js` ; il vit ici depuis P47b. */
+export const PLAN_ANSICHT = "plan";
 
 /** Das Feld im Profil-Eintrag. Fehlt es, ist die Wahl aus. */
 export const START_PLAN_FELD = "startPlan";
@@ -61,6 +75,15 @@ export function startWahlAnsicht(profile, email, drole) {
   if (!startPlanGewaehlt(profile, email)) return null;
   if (drole !== undefined && !startPlanMoeglich(drole)) return null;
   return PLAN_ANSICHT;
+}
+
+/** L'écran d'arrivée, le choix du profil compris — l'ENVELOPPE de `startAnsicht`.
+ *  Sans la clé, sans choix, ou pour un profil qui ne voit pas le Plan, elle rend
+ *  EXACTEMENT ce que `startAnsicht(drole)` rendait : aucun appelant ne change de
+ *  réponse tant que `schale:qcm_p1_schirm` est éteinte. */
+export function startAnsichtMitWahl(drole, wahl) {
+  if (wahl === PLAN_ANSICHT && qcmP1SchirmAn() && startPlanMoeglich(drole)) return PLAN_ANSICHT;
+  return startAnsicht(drole);
 }
 
 /** Die Profil-Karte mit gesetztem oder gelöschtem Haken — immer ein NEUES

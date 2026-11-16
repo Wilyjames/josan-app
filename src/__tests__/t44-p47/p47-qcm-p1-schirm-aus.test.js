@@ -13,7 +13,8 @@
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { startAnsicht, LAGE_ANSICHT, PLAN_ANSICHT } from "../../lib/roles.js";
+import { startAnsicht, LAGE_ANSICHT } from "../../lib/roles.js";
+import { PLAN_ANSICHT, startAnsichtMitWahl } from "../../modules/schale/startWahl.js";
 import { qcmP1SchirmAn, qcmP1SchirmSetzen, QCM_P1_SCHIRM_SCHALTER }
   from "../../modules/schale/qcmP1Schirm.js";
 
@@ -77,13 +78,32 @@ describe("41 P47 · la part écran du QCM P1, sous une seule clé", () => {
     expect(kette[0]).toMatch(/^\s*if\(!qcmP1SchirmAn\(\)\)await planungRepository\.praesenzSetzen\(weekTag,offenerKasten\);else\{/);
   });
 
-  it("⑥ roles.js : sans `wahl`, startAnsicht rend EXACTEMENT ce qu'il rendait", () => {
+  //  T44 · 41 P47b (ordre M3 ueiy, 16.11.2026) — `roles.js` NE BOUGE PLUS DU TOUT.
+  //  Le lot T44 interdit d'y toucher ; la version précédente de ce lot lui avait
+  //  ajouté `PLAN_ANSICHT` et un second argument `wahl`. Les deux vivent désormais
+  //  dans `modules/schale/startWahl.js`, et `roles.js` est rendu à l'OCTET.
+  //  L'essai n'est pas affaibli, il est RENFORCÉ : la signature d'un seul argument
+  //  est épinglée, l'absence de toute trace du Plan dans `roles.js` aussi, et
+  //  l'enveloppe est mesurée là où elle vit — clé ÉTEINTE comprise, ce que la
+  //  version d'avant ne pouvait pas dire (sa branche `wahl` ignorait la clé).
+  it("⑥ roles.js ne bouge pas : sans `wahl`, l'arrivée est EXACTEMENT celle d'avant", () => {
     for (const d of ["einsatzleiter", "lohn", "master", "verwaltung"]) {
       expect(startAnsicht(d), d).toBe(LAGE_ANSICHT);
-      expect(startAnsicht(d, null), d).toBe(LAGE_ANSICHT);
-      expect(startAnsicht(d, undefined), d).toBe(LAGE_ANSICHT);
+      expect(startAnsichtMitWahl(d, null), d).toBe(LAGE_ANSICHT);
+      expect(startAnsichtMitWahl(d, undefined), d).toBe(LAGE_ANSICHT);
     }
     expect(PLAN_ANSICHT).toBe("plan");
-    expect(ROLES, "la signature porte la wahl").toContain("export function startAnsicht(drole,wahl){");
+    expect(ROLES, "la signature n'a QU'UN argument, comme au gel").toContain("export function startAnsicht(drole){");
+    expect(ROLES, "aucune trace du Plan dans roles.js").not.toContain("PLAN_ANSICHT");
+  });
+
+  it("⑥bis l'enveloppe est GARDÉE par la clé : éteinte, le choix du Plan ne vaut rien", () => {
+    qcmP1SchirmSetzen(null);
+    expect(startAnsichtMitWahl("einsatzleiter", PLAN_ANSICHT), "éteinte").toBe(LAGE_ANSICHT);
+    qcmP1SchirmSetzen(true);
+    expect(startAnsichtMitWahl("einsatzleiter", PLAN_ANSICHT), "allumée").toBe(PLAN_ANSICHT);
+    //  Les quinze profils voient tous le Plan (DISPO_ALLOW) : « ne pas le voir »
+    //  ne peut donc être qu'un NON-profil, et il retombe sur son propre compte.
+    expect(startAnsichtMitWahl("gibtesnicht", PLAN_ANSICHT), "sans profil, jamais le Plan").toBe("konto");
   });
 });
