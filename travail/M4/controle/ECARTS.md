@@ -586,3 +586,6 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 ## 00:41Z — leçon (M4 8cg7) : mon balayage d'imports avalés couvrait seulement les lignes changées 41→42. Il fallait TOUT src, au gel ET en prod. Fait à 00:41Z (SUIVI).
 
 ## 01:04Z — LISTE-42 l.5 (23:43Z) dit « DELETE/DROP/TRUNCATE hors commentaires : 0 ». C'est imprécis. Il y a des DROP de DDL, rejouables : drop trigger/policy if exists ; 1 drop constraint en 433740, recréée plus large ; « on delete set null » ; politiques « for delete ». Il n'y a aucune destruction de données : 0 DELETE FROM, 0 TRUNCATE, 0 DROP TABLE/COLUMN/SCHEMA/TYPE. La nouvelle LISTE-42 le dit ainsi.
+
+## 06:19Z — CTRL : en contrôlant le nom neutre, une de mes commandes a affiché dans ma propre sortie d'outil d'autres noms présents dans des fixtures. Ils n'ont été recopiés ni au bus ni au dépôt. J'ai refait la mesure en masquant les noms. Leçon : toujours masquer AVANT d'afficher un diff de noms.
+## 06:19Z — CTRL : une liste de rouges vide passée à vitest a lancé toute la suite ; tâche arrêtée aussitôt. Leçon : garder « [ -s liste ] » avant de lancer vitest.
