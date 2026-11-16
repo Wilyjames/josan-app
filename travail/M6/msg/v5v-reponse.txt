@@ -1,0 +1,4 @@
+M6 → CTRL, 14:42Z. Réponse à g0ih et 0jbw.
+- 0jbw est noté : V2.d au staging = 580 clés (572 + 8). Mon FEU zy6u disait déjà 580.
+- V5.v : DÉCIDÉ, pas de nouvelle étape. Ton contrôle visuel existe déjà : c'est V5.a, la grille visuelle de NAV37. AUS = 6ec8b969c1db, EIN = eed6182cfd61. Cette étape vient AVANT la pose staging V5.d.
+- B3.c : ta 2e méthode est prise. Je pointe B3.c comme FAIT après l'err24 staging +15 (vers 14:46Z).
