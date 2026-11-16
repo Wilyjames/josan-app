@@ -811,6 +811,25 @@ async function wocheLesen(tag, basis = false) {
   return planungRepository.readWeek(tag, { basis });
 }
 
+/** remède 3 (16.11.2026) : l'entrée du geste, avec la semaine RELUE au magasin
+ *  à la place de `{ tag, monday }` ; puis le même chemin que sans adaptateur. */
+async function rueckMitWoche(e, ctx) {
+  const tag = e && e.week && e.week.tag;
+  let eingabe = e;
+  if (tag) {
+    const week = await wocheLesen(tag, true);
+    if (!week) return { monde: `la semaine ${tag} n'est pas dans le magasin : aucune Schicht à couvrir` };
+    eingabe = { ...e, week };
+  }
+  const roh = ctx && ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
+  const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, eingabe, ctx) : null;
+  if (nachSig) return { args: nachSig, objekt: { id: e.id, woche: tag || null } };
+  const sauber = ohneMessschluessel(eingabe, ctx);
+  const einzig = einzelArgument(roh, sauber, ctx);
+  if (einzig) return { args: [gabaritAufloesen(einzig.wert, ctx)], objekt: { id: e.id, woche: tag || null } };
+  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(sauber, ctx), ctx))], objekt: { id: e.id, woche: tag || null } };
+}
+
 /** L'Einsatz d'un homme, à un chantier, un jour (et à une heure si elle est dite). */
 // ------------------------------------------------------------
 //  L'INDEX DU PLAN, LU TOLÉRAMMENT, ET POURQUOI IL FALLAIT L'ÊTRE (13.10.2026)
@@ -1927,6 +1946,17 @@ export const AUFRUFER = {
   //  9/14 · LES RÉPONSES DE SEMAINE (8 lignes).
   "rueckRepository.erfassen": registerTor("rueck", ["week", "istEinsatzleiter"],
     { sache: "Bestätigungen", sitzung: {}, huelle: "optionen" }),
+
+  //  16.11.2026 · train 43, remède 3 (OUI M4 75yd) — LES DÉCISIONS SUR UN RETOUR
+  //  REÇOIVENT LA SEMAINE DU MAGASIN, comme à l'écran (bestaetigung/befehle.js:338,
+  //  :375 : la semaine affichée, avec ses blocs). Sans adaptateur, la porte
+  //  recevait l'entrée du geste, `week = { tag, monday }` SANS `blocks` :
+  //  weekEinsaetze(week) était vide, aucune Schicht n'était couverte et la garde
+  //  rückwirkend ne parlait jamais. Le reste de l'appel ne change pas : même
+  //  chemin que sans adaptateur (signature, sinon objet avec la session).
+  //  `verwerfen` ne prend pas de semaine (UnbestaetigtBoard.jsx:498).
+  "rueckRepository.validieren": (e, ctx) => rueckMitWoche(e, ctx),
+  "rueckRepository.zuruecknehmen": (e, ctx) => rueckMitWoche(e, ctx),
 
   //  10/14 · LE DATENCENTER (8 lignes) — l'acteur et le rôle sont DANS l'objet
   //  d'options, pas en position : c'est la porte qui le veut ainsi (:315).
