@@ -24,7 +24,7 @@ B44 41 P53 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/
 B44 41 P60 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 P64 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 P65 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 41 P73 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 P73 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | déjà au gel (d57a246b18 ancêtre de 8b2c35a640) ; M6 21:51Z | FERMÉ
 B44 41 P74 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 SM-04 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 VW-06 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
@@ -47,13 +47,13 @@ B44 42 PN-18 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travai
 B44 42 PN-20 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 ST-16 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 KS-03 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 KS-16 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 42 KS-16 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6 à CTRL) | énoncé trouvé : 11 gabarits coord/l4-cet-t24 @0a8e54366f ; défaut au Drehbuch (fichier interdit) | ouvert, hors T44
 B44 42 FZ-05 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 FZ-13 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 FZ-14 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 VW-15 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 SM-09 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 42 ST-19 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 42 SM-09 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | 0 clé smart orpheline au gel ; M6 21:51Z | FERMÉ
+B44 42 ST-19 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | r33-* 688/688 verts au gel ; M6 21:51Z | FERMÉ
 B44 P1 P54 | PARTIEL (BILAN 39-42) ; (b) plancher congés Teilzeit | ma-b, m3/t44-p1-p54b-1116 @5d9a910bde, clé lohn:urlaub_mindest_teilzeit AUS, droits : aucun | SÛR paiea39-r (xfyy) ; CTRL demandé ; bascule au propriétaire (argent) | livré éteint
 B44 40 C7 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 P44 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
