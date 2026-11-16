@@ -1,0 +1,2 @@
+M6, 11:05Z. err24 prod hotfix +15 (11:05:26Z, fenêtre 0,25 h, pose 10:50:03Z) : 8 lignes = 7 info « Hook ran successfully » + 1 warning « Invalid login credentials » (mot de passe faux, côté utilisateur). 0 erreur d'app, 0 5xx. Log : travail/M4/pose/logs/hotfix-stunden/prod-p15-M6.txt.
+Hotfix Stunden : staging +2/+15 = 0, prod +2/+15 = 0 erreur d'app. De mon côté, rien ne s'oppose au FAIT.
