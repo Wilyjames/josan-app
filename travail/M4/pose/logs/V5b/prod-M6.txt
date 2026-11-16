@@ -20,3 +20,5 @@ V5b.5 19:36:22Z material:bestand_streng=an → 8159325296dc (attendu 8159325296d
 V5b.6 19:38:35Z unterkunft:schreibrechte=an → 8bc15c277d60 (attendu 8bc15c277d60)
   err24 +2 : 0 ligne(s) d'app
 V5b.7 19:40:48Z rechte:modul_kein_gemeinsam=an → 23af7012de8b (attendu 23af7012de8b)
+  err24 +2 : 0 ligne(s) d'app
+V5b.8 19:43:02Z rechte.je_konto=ein → 39625a4d5f3d (attendu 39625a4d5f3d)
