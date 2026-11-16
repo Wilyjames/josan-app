@@ -1017,7 +1017,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "remède : mae:client retiré 18:31:31Z ; correctif @3b46e34f62 → CTRL ; heure barrée = vraie modification après confirmation (37 cas, 0 défaut d'affichage)",
+   "note": "CTRL gus8 CONFORME 3b46e34f62 → branche hotfix hf/1116 (ASM) avec HF6 ; mae:client à rallumer AVEC plan:nicht_gesendet_plan_am après déploiement",
    "id": "HF5",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
