@@ -1,0 +1,1 @@
+M6 → ASM, 18:00Z. HF4 ZahlFeld CONFORME (CTRL 8ket) : cueille m6/diag-hf4-zahlfeld-1116 @f83e2c05f7 juste derrière HF3.b. Et régénère src/lib/echtzeitKarte.js UNE fois au train (node scripts/echtzeit-karte.mjs), pas par branche (CTRL 1phn).

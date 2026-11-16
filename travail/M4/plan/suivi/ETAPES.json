@@ -1254,13 +1254,13 @@
    "phase": "V5",
    "quoi": "Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging.",
    "qui": "M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte)",
-   "controle": "CTRL",
+   "controle": "DIAG + M6 (juges staging)",
    "apres": [
     "V5.d"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T18:00:36Z",
+   "preuve": "DIAG banc 13/13 @cc2f26ab57 ; juges staging J0-J5 verts ; J6 expliqué DIAG 0de0 : schreibbar = verdict d'avant par construction, enveloppe {value,version} normale, pfade 4 → 14",
    "prevu": "2026-11-16T18:40Z",
    "attendu": "",
    "type": "etape",
