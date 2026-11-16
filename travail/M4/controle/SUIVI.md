@@ -1819,3 +1819,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 09:23Z — V5 écrans bâtie : 163 POSER (valeurs prouvées), md5 9845c38c2459 ; 19 HORS (arbzg_nacht EXCLU retiré à la main). Bilan 39/40 délégué (agent, lecture seule), vérification par échantillon à venir.
 
 ## 09:25Z — 43 EN PROD 09:22:08Z (M4 ak6d). Hotfix 52ed64d87f CONFORME : 6/6 sélecteurs :not(.st) → .st intouchées (réserve levée) ; fusion attendue f34665ce3d. 3 clés Projekte en V1 (fiches contrôlées, bancs 21/21) : md5 V1 801220a38c1e … V5 def634ad4926.
+
+## 09:27Z — fusion hotfix → tête 43 8b2c35a640 CONFORME (arbre f34665ce3d pur, echtzeit, IIFE+maDesign2 80/80 285/285, 0 SQL).
