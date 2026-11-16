@@ -46,4 +46,4 @@ PARCOURS-TITLE-ACTIF — 12 parcours.anforderung non désactivés portent « Noc
 SAUVEGARDE-PERF (45) — mesurer le coût des sauvegardes déjà présentes dans l'app (BACKUP_KEYS, copies d'état) ; alléger ou retirer ce qui ralentit, sans perte de données ; aucune nouvelle sauvegarde (propriétaire 16.11)
 SMART-KEIN-MODELL | smart.kein_modell = "ein" coupe le modèle d'IA (sens inversé) : à décider avec la fiche, hors du 43 | 44 | — | smart.kein_modell
 KV-SPIEGEL-AZK | kv_spiegel.azkeinstellungen + schreib_zeile.azkeinstellungen : geste propre (staging d'abord, fiche, retour) | 44 | — | ligne app_config kv_spiegel
-TEAMLEITER-LESEN-GESTE | lohn:teamleiter_lesen + rejouer 433690 ; lohn:urlaub_kuerzung_entscheidung après D1 + rejouer 433790 : geste vérifié, droits par l'écran | 44 | SQL | lohn:teamleiter_lesen, lohn:urlaub_kuerzung_entscheidung
+TEAMLEITER-LESEN-GESTE | lohn:teamleiter_lesen : poser la clé puis donner lohn.select, lohnsatz.select, lohn.saetze_lesen PAR L ÉCRAN des droits, SANS rejeu de 433690 ; lohn:urlaub_kuerzung_entscheidung après D1, droit par l écran, sans rejeu de 433790 | 44 | — | lohn:teamleiter_lesen, lohn:urlaub_kuerzung_entscheidung

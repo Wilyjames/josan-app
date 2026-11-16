@@ -972,3 +972,7 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
   3. kv_spiegel.azkeinstellungen (+ schreib_zeile.azkeinstellungen) : HORS du 43. C'est une autre ligne d'app_config qui change le chemin d'écriture des réglages AZK : elle part au 44, en geste propre (staging d'abord, fiche, retour écrit).
   4. n°54 lohn:teamleiter_lesen et lohn:urlaub_kuerzung_entscheidung : HORS des vagues du 43 → 44. Les deux demandent de REJOUER une migration en prod (433690, 433790), ce qui est un geste SQL. Or la règle est que les droits se donnent par l'écran, jamais par SQL. Le 44 en fera un geste vérifié.
   5. Les 4 points ci-dessus changent V2 et V4 : CTRL recalcule les md5 cibles (V1 inchangé). Mois témoins de la paie : octobre 2026 rouvert et décembre 2026, AU STAGING seulement, calcul par l'app.
+
+- 2026-11-16T08:27:59Z (M4) — Verrou des vagues du 43 REPOSÉ (CTRL r9ex) : 98 clés. md5 cibles : V1 db2b7dcd073d, V2 333deceb9903, V3 8c95664de608, V4 4b529a3e6357. Tous les autres md5 sont FAUX.
+  * Reco M6 orwl 2 RETENUE : eigen_zeile passe EN DERNIER dans la V3, et seulement si les 2 mois témoins nomment son écart. Sinon elle attend.
+  * n°54 (au 44) : reco M5/paiea39-r zl9p RETENUE. UN seul geste : poser la clé, puis donner les 3 droits PAR L'ÉCRAN des droits. Aucun rejeu de 433690. Même logique pour urlaub_kuerzung (433790) au 44. APRES-43 TEAMLEITER-LESEN-GESTE est corrigé dans ce sens.
