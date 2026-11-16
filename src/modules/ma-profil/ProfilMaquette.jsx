@@ -19,7 +19,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../i18n.js";
+import { tt, ttSatz } from "../../i18n.js";
 import { supabase } from "../../supabase.js";
 import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl, anhangOderOhneNetz } from "../../lib/files.js";
@@ -47,6 +47,8 @@ import * as ukRepo from "../unterkunft/repository.js"; import * as fgRepo from "
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
 import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
+import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen } from "../../ma/profilHilfen.js";
+export { p57aAn, MA_PROFIL_P57A_SCHALTER };
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
@@ -102,7 +104,21 @@ const Kopf = ({ n, t, sub }) => (
     </span>
   </div>);
 
-export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, mutiereStammdaten = null, fotos = {} , aktionen = null, unterschriften = null}) {
+// ============================================================
+//  T44.9 · PORTAGE MQ_PROFIL — P57 A (entrée DIAG travail/M6.diag/MQ-PROFIL-PORTAGE.md,
+//  décision M6 9b4q du 16.11). Neuf lignes qui vivaient dans l'écran MORT
+//  (App.jsx, sous !MQ_PROFIL) et que l'écran VIVANT n'avait jamais reçues :
+//  trois phrases au lieu d'une quand une pièce ne s'ouvre pas, un refus
+//  d'écriture qui ne se fait plus passer pour une photo illisible, le dernier
+//  bulletin gardé en mémoire, l'erreur de mot de passe en allemand, et la
+//  phrase « noch N Tage » passée par ttSatz.
+//  TOUT est derrière `ma:profil_p57a`, livrée AUS : à AUS, cet écran se
+//  comporte exactement comme aujourd'hui, au mot près. Si le lecteur de la
+//  carte jette, on reste AUS — le profil ne tombe pas à cause d'une clé.
+//  Fiche : docs/schalter/ma-profil-p57a.md
+// ============================================================
+
+export default function ProfilMaquette({ me, name = "", data, lohn = [], setStammdaten, toast, qualis, setQualis, verf, setVerf, viewAs, ui: uiRoh, setUi, onTutorial = null, onAbmelden = null, onProfilwahl = null, nurLesen = false, mutiereStammdaten = null, fotos = {} , aktionen = null, onAntrag = null, unterschriften = null}) {
   const ui = uiRoh || {};
   // Règle viewAs de A (08.11) : sous nurLesen une action impossible est ABSENTE ({!nurLesen && …}), jamais « disabled » ; les champs restent lisibles
   // (nurLesenFeld), les cases de Verfügbarkeit restent visibles en affichage seul (div, sans onClick ni tabIndex).
@@ -234,12 +250,28 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // ---------- Lohnabrechnungen (ST-03) ----------
   const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id));
   const lohnNeu = glocken.some((n) => n.typ === "lohn_verfuegbar" && !n.gelesen_am);
-  const maAnsehen = async (fileId, nom) => { const f = await getFile(fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); setMaVorschau({ ...f, name: f.name || nom }); };
-  const down = async (l) => { const f = await getFile(l.fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); downloadDataUrl(f.name || `Lohn_${l.monat}.pdf`, f.data); };
+  //  P57 A ① et ③ — hors ligne, absent et refusé ne se confondent plus, et le
+  //  dernier bulletin ouvert reste en mémoire (lié au COMPTE). AUS : getFile nu
+  //  et la phrase unique d'aujourd'hui.
+  const maAnsehen = async (fileId, nom) => {
+    if (p57aAn()) { const r = await dateiLaden(fileId, { lesen: getFile }); if (r.fehler) return toast(tt(r.fehler), "err"); return setMaVorschau({ ...r.datei, name: r.datei.name || nom }); }
+    const f = await getFile(fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); setMaVorschau({ ...f, name: f.name || nom });
+  };
+  const down = async (l) => {
+    if (p57aAn()) { const r = await dateiLaden(l.fileId, { lesen: getFile, merken: true }); if (r.fehler) return toast(tt(r.fehler), "err"); return downloadDataUrl(r.datei.name || `Lohn_${l.monat}.pdf`, r.datei.data); }
+    const f = await getFile(l.fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); downloadDataUrl(f.name || `Lohn_${l.monat}.pdf`, f.data);
+  };
   // ---------- Foto (NW-04) ----------
   const upFoto = async (e) => {
     const f = e.target.files?.[0]; if (!f) return;
     if (nurLesen) { e.target.value = ""; return sperrHinweis(); }
+    //  P57 A ② — un REFUS D'ÉCRITURE ne doit pas s'afficher comme « photo
+    //  illisible » : les deux pas ont leur propre phrase. AUS : le catch unique.
+    if (p57aAn()) {
+      let d; try { d = await compressImage(f, 256, 0.85); } catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); e.target.value = ""; return; }
+      try { await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
+      e.target.value = ""; return;
+    }
     try { const d = await compressImage(f, 256, 0.85); await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); }
     catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); }
     e.target.value = "";
@@ -256,7 +288,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (p1 !== p2) { markBad("pw2"); return toast(tt("Passwörter stimmen nicht überein"), "warn"); }
     if (pwSendetRef.current) return; pwSendetRef.current = true; setBusyPw(true); let error;   // AUDIT 1111 : un appel qui LÈVE ne laisse plus le bouton sur « … » ; double tap = un appel
     try { ({ error } = await supabase.auth.updateUser({ password: p1 })); } catch (e) { error = e || {}; } finally { pwSendetRef.current = false; setBusyPw(false); }
-    if (error) return toast(error.message || tt("Speichern fehlgeschlagen"), "warn"); setP1(""); setP2(""); toast(tt("Passwort geändert"));
+    if (error) return toast(p57aAn() ? tt(passwortFehlerText(error)) : (error.message || tt("Speichern fehlgeschlagen")), "warn");   /*  P57 A ④ : jamais le texte anglais brut du serveur d'authentification  */ setP1(""); setP2(""); toast(tt("Passwort geändert"));
   };
   const pushUmschalten = async () => {
     if (viewAs || pushBusy) return;
@@ -455,6 +487,13 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </label>
           {!nurLesen && <button className="mx-btn line sm2" onClick={saveStart}>{tt("Speichern")}</button>}
         </div>
+        {/*  P57 A ⑥ — « Änderung melden » : le sonstiger Antrag s'ouvre DÉJÀ REMPLI de son
+            sujet (nom, banque, classe d'impôt, adresse, permis). Le relais `antragVorlageSetzen`
+            existe depuis le 30.10 mais n'avait AUCUN appelant hors bancs : le pré-remplissage
+            n'a jamais marché. AUS : pas de bouton, rien ne change.  */}
+        {p57aAn() && !nurLesen && !viewAs && onAntrag && <div className="mx-prof-fr">
+          <button className="mx-btn line sm2" data-anker="mitarbeiter-aenderung-melden" onClick={() => { antragVorlageSetzen(AENDERUNG_VORLAGE); onAntrag("sonstige"); }}>{tt("Änderung melden")}</button>
+        </div>}
         <div className="mx-prof-fr">
           <label className="mx-fld">
             {tt("Telefon")}
@@ -480,7 +519,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </div>)}
         {meineQ === null ? <div className="mx-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
           const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
-          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
+          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : (p57aAn() ? ttSatz(`noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`) : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`)]   /*  P57 A ⑤ : la phrase ENTIÈRE passe par ttSatz  */ : ["g", "gültig"];
           const pr = verwMa ? nachweisPruefung(q, verwMa.verw, [...glocken, ...verwMa.eigene]) : null;   // TERRAIN documents (ba-04) : le verdict du bureau — nachweisStand.js ①
           return <div className="mx-mat" key={q.id}>
             <span className="mx-tx">

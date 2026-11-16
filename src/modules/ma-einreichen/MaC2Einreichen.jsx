@@ -266,7 +266,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
   );
 }
 
-export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "" }) { useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
+export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFeld, busy = false, dateiAnfang = "", textAnfang = "" }) {   /* T44.9 P57 A ⑥ : textAnfang = le sujet pre-rempli par « Änderung melden » ; vide = le formulaire d'aujourd'hui */ useC2Escape(onAktion); const [datei, setDatei] = useState(dateiAnfang);
   return (
     <div>
       <div id="wsheet" className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onAktion) onAktion({ a: "hintergrund", v: null }); }}>
@@ -309,7 +309,7 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
                 Dein Anliegen
                 <i>*</i>
               </span>
-              <textarea id="wf-anl" rows="2" placeholder="Worum geht es?" aria-label="Dein Anliegen" aria-required="true" aria-invalid={fehlerFeld.includes("wf-anl") ? "true" : undefined} />
+              <textarea id="wf-anl" rows="2" defaultValue={textAnfang} placeholder="Worum geht es?" aria-label="Dein Anliegen" aria-required="true" aria-invalid={fehlerFeld.includes("wf-anl") ? "true" : undefined} />
             </div>
             <label className={"mx-file mx-c2-body" + (datei ? " ok" : "")} id="wf-file-l">
               <input id="wf-file" type="file" accept="image/*,application/pdf" hidden onChange={(e) => setDatei(dateiName(e))} />
