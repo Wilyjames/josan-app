@@ -18,12 +18,12 @@ Contrôle CTRL : j'ai tiré 6 sha au hasard dans 39-CTRL et 40-CTRL ; les 6 sont
 | part | LIVRÉ | LIVRÉ ÉTEINT | GESTE EN ATTENTE | MANQUANT → 44 | ABANDONNÉ | INCERTAIN | total |
 |---|---|---|---|---|---|---|---|
 | P1 (M5) | 16 | 42 | 4 | 3 | 0 | 1 | 66 |
-| 39 P2+ | 25 | 23 | 1 | 0 | 1 | 2 | 52 |
+| 39 P2+ | 25 | 25 | 1 | 0 | 1 | 0 | 52 |
 | 40 P2+ | 27 | 13 | 2 | 0 | 1 | 0 | 43 |
 | 41 P2-P4 | 67 | 70 | 11 | 17 | 3 | 0 | 168 |
 | 42 P2/P3 | 13 | 28 | 3 | 18 | 1 | 0 | 63 |
 | 42 P4 | 14 | 8 | 0 | 12 | 0 | 0 | 34 |
-| **TOTAL** | **162** | **184** | **21** | **50** | **6** | **3** | **426** |
+| **TOTAL** | **162** | **186** | **21** | **50** | **6** | **1** | **426** |
 
 Ce qui a changé par décision :
 - P1 P34 : INCERTAIN → **LIVRÉ**. Preuve CTRL : MonatsAbschluss.jsx:181 refuse de clôturer le mois en cours, sans condition, avec le message « Monat schließen — erst nach dem Monatsende möglich » ; l.328 affiche le cadenas avec la date. La porte serveur `abschluss.laufender_monat_zu` reste HORS (INVENTAIRE l.33).
@@ -51,3 +51,6 @@ Chacun est listé dans son fichier source, avec qui le fait. À signaler : 40 P2
 - 39 P4 VW-01 : la clé « av12 » n'existe pas dans le code.
 - 40 P3 P32 : il est arrivé au 41 (9e8c3547dc), pas au 40.
 - DIAG 41 : les lignes 111 et 190 de l'INVENTAIRE citent DECISIONS sans la bonne source. Elles seront corrigées dans l'INVENTAIRE v3 (DIAG 6wwl).
+
+## 09:55Z — incertains 39 tranchés (M4 wj79, lecture seule prod M4/M6 llg5)
+- 39 P2 A4 et 39 P4 GF-16 → **LIVRÉ ÉTEINT** : 432920 posée (schema_migrations), e18_01 scharf = false, c15_e18_garde appelle koord_t1_urteil. L'armement = V5b.11. Reste 1 INCERTAIN : P1 P61 (visuel NAV37 V3).

@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **09:55Z : M4 wj79 → V5b.11 = armement de la porte C15 e18_01 (scharf = true), dernier des droits ; pas une clé read_from : md5 inchangés (V5b.10 a1076969d1c7, V6 1ca5a305bb14). Rôles et retour écrits.**
 > **09:50Z : M5 buom → V6.11 fuhrpark:bussgeld_abzug (montant selon données, 0 attendu si aucune entrée confirmée ; dépend FZ-06 ; M4 compte par l'app avant), V6.12 abwesenheit:krank_df_zuruecknehmen (aucun montant ; H3 durchfuehrung:krank_zurueck_melden est déjà en V3, donc allumé AVANT), V6.13 bulletin_bis_heute reste dernier. md5 V6 1ca5a305bb14 (832 clés), remplace cdbf911d2d3a. Relecture paiea39-r attendue avant verrou V6.**
 > **09:46Z : M4 u0ki → V5 +verlauf.ein_lesen (fiche § Retour) +fuhrpark:schaden_jedes_fahrzeug ; V5b.10 ma:schutz_kontoart ; kaskade_foto_h3 et homonym → 44 (fiches SANS § Zurück) ; bussgeld_abzug et krank_df_zuruecknehmen : V6 en ATTENTE M5 ; geld_sicht.doku/vorschuss/potenzial, archive_auf_abruf → 44. md5 : V5 39c26858aaf1 … V5b.10 a1076969d1c7, V6 cdbf911d2d3a. V1–V4 INCHANGÉS (801220a38c1e / 0c3bc821d52a / aaab743c486c / 6ec8b969c1db). md5 V5+ précédents REMPLACÉS.**
 > **09:44Z : M4 oj7d (demande du propriétaire, profil GF) → gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen passent de V5 en V2 ("an", roles.js:670 / gfPeriode.js:25 / GfCockpit.jsx:1269). Fiche § Zurück requise (M6), sinon V2b juste après. md5 : V2 0c3bc821d52a, V3 aaab743c486c, V4 6ec8b969c1db ; V5 et suivants INCHANGÉS (7ec3889fc3cf …). Les md5 V2 c8ef21ace887, V3 f8f24eef8ce6, V4 d2b98aed4eaa sont REMPLACÉS.**
@@ -471,6 +472,15 @@ Rôles touchés : TOUS les rôles (rechteSpeicher.js:142, MENUE_LESER = `schalte
 | V5b.10 | u0ki | `ma:schutz_kontoart` | `"an"` | absente | POSER |
 
 Rôles touchés (fiche docs/schalter/ma-schutz-kontoart.md « Qui perd quoi à AN ») : comptes Mitarbeiter → rien, ils restent protégés même si une ligne `mitarbeiter` existe ; comptes Dispo → inchangés ; qui a « Rechte ändern » → PERD le droit de cocher dans la colonne Mitarbeiter un droit non prévu pour le Mitarbeiter (42501) ; anon → rien. Valeur : client rechteMaSpalte.js:18 schalterAn, serveur 433010:65/92 `= 'an'`. Lecture seule avant : `select count(*) from role_permissions where rolle='mitarbeiter'`. Retour : § Basculer / retour.
+
+### V5b.11 — porte C15 e18_01 (M4 wj79) : PAS une clé read_from, la carte ne change pas (md5 = V5b.10 a1076969d1c7)
+
+| n° | item | geste | valeur | prod (lu 09:53Z, M4/M6) | état |
+|---|---|---|---|---|---|
+| V5b.11 | D3/T1-R3 (A4, GF-16) | `update public.app_state_c15_schalter set scharf = true where tuer = 'e18_01'` | `scharf = true` | ligne présente, scharf = false ; 432920 posée | POSER (dernier des droits) |
+
+Rôles touchés (fiche docs/schalter/koordination-aufgaben-garde.md § Qui perd quoi ; mig 432920 l.70-87) : session Dispo seulement, part `todos`/`berichte` de state:koordination. Ne perdent RIEN : administrator, geschaeftsfuehrung (sonder.koordination_ueber) ; teamleiter garde `pruefung_aufheben`. PERDENT, sur les Aufgaben qu'ils n'ont PAS données, les 13 profils avec schreiben.koordination (einsatzleiter, fahrgemeinschaft, fuhrpark, kraftstoff, ln_manager, lohn, materialwirtschaft, projektmanager, qualitaetsmanagement, statistiker, teamleiter, unterkunft, verwaltung) : validation finale, storno, réouverture d'un état final, changement de donneur, effacement ; et l'effacement des rapports d'une autre Abteilung → 42501. Ils gardent tout sur leurs tâches et l'« erledigt » de ce qu'ils portent. L'écran fait déjà ces contrôles côté client. Service_role et sessions MA : inchangés.
+Retour : `update public.app_state_c15_schalter set scharf = false where tuer = 'e18_01'` (fiche l.52) ; retour complet = ROLLBACK de l'en-tête de 432920. Contrôle : err24 +2 ; un essai Dispo (donneur ≠ porteur) au visuel NAV37 ; relire la ligne `select tuer, scharf from app_state_c15_schalter where tuer='e18_01'` avant/après.
 
 ### HORS V5 (19)
 
