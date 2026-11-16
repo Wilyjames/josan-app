@@ -1816,9 +1816,9 @@
    "apres": [
     "V6.d"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T20:28:44Z",
+   "preuve": "err24 staging +2 (20:15Z) = 0 ; +15 (20:28Z) = 0",
    "prevu": "2026-11-16T20:40Z",
    "attendu": "",
    "type": "etape",
