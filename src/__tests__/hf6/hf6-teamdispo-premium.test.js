@@ -61,11 +61,25 @@ describe("HF6 ② la feuille teamPremium.css", () => {
   });
   it("CHAQUE sélecteur commence par #komm-maquette×7.teamapp[data-tp-<menu connu>] (ou [data-theme=dark] devant)", () => {
     const falsch = [];
-    for (const r of regeln()) for (const s of r.sel.split(",").map((x) => x.trim())) {
+    for (const r of regeln()) for (const s of r.sel.split(/,(?![^(]*\))/).map((x) => x.trim())) {
       const rest = s.startsWith("[data-theme=dark] ") ? s.slice("[data-theme=dark] ".length) : s;
       const m = rest.startsWith(P) && rest.slice(P.length).match(/^([a-z]+)\]/);
       if (!m || !MENUES.includes(m[1])) falsch.push(s);
     }
+    expect(falsch).toEqual([]);
+  });
+  it("chaque règle de MENU est scopée à SA vue active (:has du bouton du #rail en aria-current) — une clé ne touche que son menu", () => {
+    const VUE = {
+      postfach: ':has(#rail [data-anker="team.rail.post"][aria-current="true"])',
+      antraege: ':has(#rail [data-anker="team.rail.antr"][aria-current="true"])',
+      anforderung: ':has(#rail :is([data-anker="team.rail.outbox"],[data-anker="team.rail.anfr"])[aria-current="true"])',
+    };
+    const falsch = []; let n = 0;
+    for (const r of regeln()) for (const s of r.sel.split(/,(?![^(]*\))/).map((x) => x.trim())) {
+      const m = s.match(/\[data-tp-([a-z]+)\]/); if (!m || m[1] === "basis" || !VUE[m[1]]) continue;
+      n++; if (!s.includes(`[data-tp-${m[1]}]${VUE[m[1]]}`)) falsch.push(s);
+    }
+    expect(n).toBeGreaterThan(60);
     expect(falsch).toEqual([]);
   });
   it("CSS de présentation seulement : ni content, ni display:none, ni visibility, ni order", () => {
@@ -74,7 +88,7 @@ describe("HF6 ② la feuille teamPremium.css", () => {
   it("les jetons de la maison, en clair ET en sombre", () => {
     expect(CSS).toMatch(/--tp-ink:var\(--tinte\)/);
     expect(CSS).toMatch(/\[data-theme=dark\] #komm-maquette[^{]*\[data-tp-basis\]\{--tp-badge-bg/);
-    expect(CSS).toMatch(/\[data-theme=dark\] #komm-maquette[^{]*\[data-tp-postfach\] \.row\.pf-t \.av\.km-abt/);
+    expect(CSS).toMatch(/\[data-theme=dark\] #komm-maquette[^{]*\[data-tp-postfach\][^{]* \.row\.pf-t \.av\.km-abt/);
   });
 });
 
