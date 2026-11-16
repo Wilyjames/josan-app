@@ -889,3 +889,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
   4. LV imports : en HOTFIX de prod, PAS dans le gel du 42 à la place. Pour que le 42 ne défasse pas le hotfix, les MÊMES commits entrent AUSSI au 42. Hotfix = 643d1e3cc2 + f7c262d49d + 7c2c3296fc ; CTRL ; NAV37 visuel des 2 écrans LV (règle « hotfix d'écran ») ; M4 pose front staging, puis prod, err24 +2/+15. 0 migration, 0 app_config.
 
 - 2026-11-16T04:23:24Z (M4) — GEL FINAL 42 = 6dc58cf70c (+ GREFFEN c210e2f9ab + LV). HOTFIX LV = b74d249a88 (643d + 2 cerises). audit-schirm-rendu unterkunft ×2 NOMMÉS ANCIENS.
+
+- 2026-11-16T04:30:10Z (M4) — garde 4 : on compte AUSSI les avertissements de console (recommandation NAV37 ; un gardien LV n'échoue qu'en console.warn). Visuel LV sur le correctif isolé : accepté (patch-id identique dans le hotfix et le gel).
