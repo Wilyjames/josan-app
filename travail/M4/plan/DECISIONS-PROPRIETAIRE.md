@@ -1238,3 +1238,10 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Portage confié à M3.ma-a ; V4.f (essai de geste V4) préparé par DIAG dès maintenant.
 
 ## 2026-11-16T15:53:44Z · Prénom du propriétaire (CTRL j5g1) — DÉCIDÉ (M6) : compte comme nom de personne (E64, NOMS-x). Code : lot 44 NOMS (M5 / M1.liaison-m3, 56 occurrences, 19 fichiers). Bus : pas de réécriture d historique ; 0 nouvelle occurrence à partir de maintenant.
+
+## 2026-11-16T16:12:38Z · Fériés du Land (M5 v09i) — DÉCIDÉ (M6, sans bloquer ; le propriétaire peut revenir dessus)
+- (a) Land retenu : HESSE (déduit du code postal de l'impressum) — à confirmer par le propriétaire.
+- (b) Fronleichnam (04.06) manque à la liste de la prod : RECOMMANDATION au propriétaire de l'ajouter PAR L'APP (écran Zuschläge & Feiertage) pour 2027 et la suite. Jamais par SQL. Ostersonntag / Pfingstsonntag (dimanches) : laissés tels quels.
+- (c) Juin 2026 : M6 compte en lecture seule les Schichten du 04.06.2026 en prod. S'il y en a : rappel de paie proposé au propriétaire, PAR L'APP.
+- Chantier hors de la Hesse (férié du lieu de travail) : point du 44 (T44, M5).
+- Décembre 2026 : rien ne manque.
