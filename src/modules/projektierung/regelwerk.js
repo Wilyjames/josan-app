@@ -102,7 +102,8 @@ export function regelwerk(...schichten) {
   for (const [k, p] of Object.entries(PARAMETER)) { werte[k] = p.wert; herkunft[k] = 0; }
   schichten.forEach((schicht, i) => {
     for (const [k, v] of Object.entries(schicht || {})) {
-      const p = PARAMETER[k];
+      // Propre à PARAMETER seulement : « constructor » ou « toString » ne sont pas des règles.
+      const p = Object.hasOwn(PARAMETER, k) ? PARAMETER[k] : null;
       if (!p) continue; // les autres options du dossier (sens du plan…) ne sont pas des règles
       if (v == null) continue;
       const fehler = p.werte ? !p.werte.includes(v)

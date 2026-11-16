@@ -112,6 +112,13 @@ describe("② les paramètres : défauts, étages, bornes", () => {
     expect(plan.tabelle31[1].zuschlag).toBe(25);
   });
 
+  it("un nom hérité de tout objet (constructor, toString) n'est pas un paramètre", () => {
+    const r = regelwerk({ constructor: 5, toString: 7, hasOwnProperty: 1 });
+    expect(r.verstoesse).toEqual([]);
+    expect(Object.hasOwn(r.werte, "constructor")).toBe(false);
+    expect(Object.keys(r.werte).sort()).toEqual(Object.keys(PARAMETER).sort());
+  });
+
   it("au dossier : tout paramètre se règle, une valeur hors bornes n'entre pas", () => {
     for (const k of Object.keys(PARAMETER)) expect(OPTION_FELDER).toContain(k);
     const akteur = { id: "u-1", name: "Planer" };

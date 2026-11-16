@@ -91,7 +91,10 @@ export function hinweiseVon(dossier, optionen) {
 }
 
 const wer = (akteur) => (akteur && akteur.id ? { id: String(akteur.id), name: akteur.name || "" } : null);
-const spur = (dossier, aktion, akteur, zeit, mehr = {}) => [...(dossier.spur || []), { aktion, von: wer(akteur), zeit, version: dossier.version, ...mehr }];
+// Le fil du DOSSIER, pas le Verlauf de la maison : ces gestes vivent dans le
+// dossier et l'écran du parcours les nomme (DossierAblauf.jsx). Le nom évite
+// `fadenMit(…)`, qui est dans la maison une porte d'écriture du Verlauf.
+const fadenMit = (dossier, aktion, akteur, zeit, mehr = {}) => [...(dossier.spur || []), { aktion, von: wer(akteur), zeit, version: dossier.version, ...mehr }];
 
 /**
  * Un dossier neuf, à partir d'un plan lu.
@@ -106,7 +109,7 @@ export function dossierAnlegen({ id, modell, datei, akteur, zeit }) {
     datei: datei ? { name: datei.name || "", sha256: datei.sha256 || "" } : null,
     planer: wer(akteur), pruefer: null, gepruefterPlan: null, angelegt: zeit, geaendert: zeit, spur: [],
   };
-  dossier.spur = spur(dossier, "angelegt", akteur, zeit);
+  dossier.spur = fadenMit(dossier, "angelegt", akteur, zeit);
   return { dossier };
 }
 
@@ -115,7 +118,7 @@ export function dossierAnlegen({ id, modell, datei, akteur, zeit }) {
 function geoeffnet(dossier, akteur, zeit) {
   if (dossier.zustand === ZUSTAND.ENTWURF) return dossier;
   const neu = { ...dossier, zustand: ZUSTAND.ENTWURF, version: dossier.version + 1, pruefer: null, gepruefterPlan: null };
-  neu.spur = spur(neu, "wieder_geoeffnet", akteur, zeit, { aus: dossier.zustand });
+  neu.spur = fadenMit(neu, "wieder_geoeffnet", akteur, zeit, { aus: dossier.zustand });
   return neu;
 }
 
@@ -131,7 +134,7 @@ export function korrigieren(dossier, { gleis, feld, wert, akteur, zeit }) {
   const korrekturen = { ...basis.korrekturen, [gleis]: jeGleis };
   if (!Object.keys(jeGleis).length) delete korrekturen[gleis];
   const neu = { ...basis, korrekturen, planer: wer(akteur), geaendert: zeit };
-  neu.spur = spur(neu, "korrigiert", akteur, zeit, { gleis, feld, wert });
+  neu.spur = fadenMit(neu, "korrigiert", akteur, zeit, { gleis, feld, wert });
   return { dossier: neu };
 }
 
@@ -143,7 +146,7 @@ export function optionSetzen(dossier, { feld, wert, akteur, zeit }) {
   if (PARAMETER[feld] && wert != null && regelwerk({ [feld]: wert }).verstoesse.length) return { fehler: "wert_ausserhalb_regel" };
   const basis = geoeffnet(dossier, akteur, zeit);
   const neu = { ...basis, optionen: { ...basis.optionen, [feld]: wert }, planer: wer(akteur), geaendert: zeit };
-  neu.spur = spur(neu, "option_gesetzt", akteur, zeit, { feld, wert });
+  neu.spur = fadenMit(neu, "option_gesetzt", akteur, zeit, { feld, wert });
   return { dossier: neu };
 }
 
@@ -155,7 +158,7 @@ export function quittieren(dossier, { schluessel, bemerkung, akteur, zeit }, opt
   if (h.art === HINWEIS_ART.SPERREND) return { fehler: "sperrend_nicht_quittierbar" };
   const basis = geoeffnet(dossier, akteur, zeit);
   const neu = { ...basis, quittiert: { ...basis.quittiert, [schluessel]: { von: wer(akteur), zeit, bemerkung: String(bemerkung || "").trim() } }, geaendert: zeit };
-  neu.spur = spur(neu, "quittiert", akteur, zeit, { schluessel });
+  neu.spur = fadenMit(neu, "quittiert", akteur, zeit, { schluessel });
   return { dossier: neu };
 }
 
@@ -172,7 +175,7 @@ export function zurPruefungGeben(dossier, { akteur, zeit }, optionen) {
   const offen = offenVorPruefung(dossier, optionen);
   if (offen.length) return { fehler: "noch_offen", offen };
   const neu = { ...dossier, zustand: ZUSTAND.ZUR_PRUEFUNG, planer: wer(akteur), geaendert: zeit };
-  neu.spur = spur(neu, "zur_pruefung", akteur, zeit);
+  neu.spur = fadenMit(neu, "zur_pruefung", akteur, zeit);
   return { dossier: neu };
 }
 
@@ -189,12 +192,12 @@ export function pruefungAbschliessen(dossier, { akteur, zeit, ergebnis, grund },
     const motiv = String(grund || "").trim();
     if (!motiv) return { fehler: "grund_fehlt" };
     const neu = { ...dossier, zustand: ZUSTAND.ENTWURF, geaendert: zeit };
-    neu.spur = spur(neu, "zurueckgegeben", akteur, zeit, { grund: motiv });
+    neu.spur = fadenMit(neu, "zurueckgegeben", akteur, zeit, { grund: motiv });
     return { dossier: neu };
   }
   if (ergebnis !== "geprueft") return { fehler: "ergebnis_unbekannt" };
   const neu = { ...dossier, zustand: ZUSTAND.GEPRUEFT, pruefer: { ...pruefer, zeit }, gepruefterPlan: planVon({ ...dossier, gepruefterPlan: null }, optionen), geaendert: zeit };
-  neu.spur = spur(neu, "geprueft", akteur, zeit);
+  neu.spur = fadenMit(neu, "geprueft", akteur, zeit);
   return { dossier: neu };
 }
 
@@ -203,7 +206,7 @@ export function alsExportiertMarkieren(dossier, { akteur, zeit }) {
   if (!wer(akteur)) return { fehler: "akteur_fehlt" };
   if (dossier.zustand !== ZUSTAND.GEPRUEFT && dossier.zustand !== ZUSTAND.EXPORTIERT) return { fehler: "nicht_geprueft" };
   const neu = { ...dossier, zustand: ZUSTAND.EXPORTIERT, geaendert: zeit };
-  neu.spur = spur(neu, "exportiert", akteur, zeit);
+  neu.spur = fadenMit(neu, "exportiert", akteur, zeit);
   return { dossier: neu };
 }
 
