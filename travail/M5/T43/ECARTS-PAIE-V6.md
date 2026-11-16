@@ -84,7 +84,7 @@ Ordre et dépendances :
 
 Relecture V6.r (14:56Z) : paiea39-r JUSTE (fl01 14:51Z) ; corrections a) md5 fc3611bb70a2, b) avis double, c) textes à 13 clés : FAITES par M5.
 
-## PRÉCISION V6.tb (M5, 16.11.2026 20:31Z, après le mois témoin réel de M6, travail/M6/T43/V6TB-resultat.md)
+## PRÉCISION V6.tb (M5, 16.11.2026 20:28Z, après le mois témoin réel de M6, travail/M6/T43/V6TB-resultat.md)
 - `lohn:bulletin_bis_heute` (#8) a DEUX formes, toutes deux nommées par la clé (PDF Lohnabrechnung du mois en cours seulement) :
   1. **baisse** du Brutto du PDF (les Schichten d'après aujourd'hui sortent) ;
   2. **refus** : si TOUTES les Schichten comptées d'une personne sont après aujourd'hui et qu'elle n'a aucune catégorie payée, le PDF n'est plus produit. L'app dit « Keine Einsätze für … in <Monat> » (App.jsx l.16147, gel 4672bbf22b). Témoin réel nov. 2026 : 1 personne.
