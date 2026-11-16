@@ -891,3 +891,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T04:23:24Z (M4) — GEL FINAL 42 = 6dc58cf70c (+ GREFFEN c210e2f9ab + LV). HOTFIX LV = b74d249a88 (643d + 2 cerises). audit-schirm-rendu unterkunft ×2 NOMMÉS ANCIENS.
 
 - 2026-11-16T04:30:10Z (M4) — garde 4 : on compte AUSSI les avertissements de console (recommandation NAV37 ; un gardien LV n'échoue qu'en console.warn). Visuel LV sur le correctif isolé : accepté (patch-id identique dans le hotfix et le gel).
+
+- 2026-11-16T04:33:47Z (M4) — LV au 42 décale 5 lignes de LIENS-LAUF-4 (liens ⑦) → régénéré par l'outil sur 6dc58cf70c, 1 commit (pas de plan). La garde 4 vaut pour le nouveau sha (fichier généré seul).
