@@ -1450,6 +1450,30 @@ const AUSSEN_TPL = function () {
     nBoutons: document.querySelectorAll("button").length };
 };
 
+// ============================================================
+//  SONDE TEAM DISPO (HF6) — E78 : aucun texte d ecran n est rendu.
+//  Elle decrit le rail par ses CLES statiques (team.rail.<k>), dit quel
+//  panneau est courant, compte les lignes et les elements. Rien d autre.
+// ============================================================
+const DISPO_TPL = function () {
+  const q = (s) => document.querySelector(s);
+  const rail = [...document.querySelectorAll('[data-anker^="team.rail."]')]
+    .map((e) => ({ k: (e.getAttribute("data-anker") || "").slice("team.rail.".length),
+                   courant: e.getAttribute("aria-current") === "true" }));
+  const app = q("#app");
+  const gauche = q("#left");
+  return {
+    teamDa: !!q('[data-anker="team.chat"]'),
+    rail: rail.map((r) => r.k), nRail: rail.length,
+    courant: (rail.find((r) => r.courant) || {}).k || null,
+    vue: app ? app.getAttribute("data-view") : null,
+    sansFaden: app ? app.hasAttribute("data-ohne-faden") : null,
+    nGauche: gauche ? gauche.querySelectorAll("button, [role=button], li").length : null,
+    nElemsGauche: gauche ? gauche.querySelectorAll("*").length : null,
+    nElems: document.querySelectorAll("*").length,
+    nBoutons: document.querySelectorAll("button").length };
+};
+
 const NAV_TPL = function () {
   const r1 = (n) => Math.round(n * 10) / 10;
   const vw = document.documentElement.clientWidth;
@@ -1507,6 +1531,20 @@ SAETZE.v64 = { cle: "lohn.aussendienst_monatssperre", wert: "ein", mode: /./, nu
   { nr: "v64-nachweis-repos", drole: "master", view: "lohnauto",
     schritte: ["text=Lohn (automatisch)", "warte:2500", ".lohn-bar .seg2 button:nth-of-type(3)", "warte:3500"],
     wurzel: "main.main .content", mess: AUSSEN_TPL, clipAnker: ".toasts" }] };
+
+// HF6 — Team Dispo (vue `showroom` -> TeamChat -> KommTeam, App.jsx:6136).
+// Les sept rubriques du rail, par leur ancre statique `team.rail.<k>` :
+//   chats · bell (Meldungen) · post (Postfach) · aufg · antr · outbox
+//   (Anforderung) · anfr (Anfragen)    — KommTeam.jsx l.1211-1218.
+// Course de DIAGNOSTIC : 1440 clair seulement, pour voir OU les noms
+// apparaissent avant de masquer quoi que ce soit. Aucune image deposee
+// tant que ce point n est pas regle.
+SAETZE.dispo7 = { cle: "x:hf6-nie-gesetzt", wert: "an", mode: /./, nurEin: true, schirme:
+  [["chats", "Chats"], ["bell", "Meldungen"], ["post", "Postfach"], ["aufg", "Aufgaben"],
+   ["antr", "Antraege"], ["outbox", "Anforderung"], ["anfr", "Anfragen"]].map(([k, nom]) => ({
+    nr: `hf6-${k}`, drole: "master", view: "showroom",
+    schritte: ["warte:3500", `[data-anker="team.rail.${k}"]`, "warte:2500"],
+    wurzel: '[data-anker="team.chat"]', mess: DISPO_TPL })) };
 
 SAETZE.navg = { cle: "x:navg-nie-gesetzt", wert: "an", mode: /./, nurEin: false, schirme: [
   { nr: "v1-nav-zentrale", drole: "master", view: "plan", schritte: ["warte:3000"], wurzel: "body", mess: NAV_TPL },

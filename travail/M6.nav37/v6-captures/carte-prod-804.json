@@ -1,5 +1,4 @@
 {
-"abschluss.durchfuehrung_pflicht": "an",
 "abwesenheit:aenderung_nach_genehmigung": "an",
 "abwesenheit:resturlaub_spalte": "an",
 "abwesenheit:selbstrueckzug": "an",
@@ -496,7 +495,6 @@
 "ma:startpunkt_meldung": "an",
 "ma:wa_ohne_verbergen": "an",
 "ma_wochen_index": "an",
-"mae:client": "an",
 "material": "kv",
 "material.ausgabe_lot": "ein",
 "material.fiche_fassung": "ein",
