@@ -20,7 +20,7 @@
 //    · tant que le dossier n'est pas contrôlé, la feuille porte « ENTWURF ».
 //  Les signatures ne sont jamais fabriquées : la colonne reste vide.
 // ============================================================
-import { kmText, schema } from "./schema.js";
+import { kmText, schema, schemaGleise } from "./schema.js";
 import { einschaltstellenVon } from "./weichen.js";
 import {
   AUFTRAGSORT_FREIE_STRECKE, EINSCHALTUNG_HFE, EINSCHALTUNG_TD,
@@ -38,6 +38,10 @@ const LEER = "—";
 const oderStrich = (t) => (t == null || String(t).trim() === "" ? LEER : t);
 const meterText = (b) => (b.links.annaeherungsstreckeM === b.rechts.annaeherungsstreckeM
   ? String(b.links.annaeherungsstreckeM) : `${b.links.annaeherungsstreckeM} / ${b.rechts.annaeherungsstreckeM}`);
+
+/** La place du plan de voies sur la feuille : de sa légende (y 114) au tableau « ATWS Konfiguration » (y 316),
+ *  à droite d'un schéma dont l'axe des km garde au moins `achseMin` points. */
+export const LAGEPLAN = Object.freeze({ oben: 118, hoehe: 188, achseMin: 188, namenSchmal: 170, namenBreit: 240 });
 
 /** La largeur d'une ligne de l'étiquette sous un poste (« ZFS … », « km … »). */
 const PERSON_BREITE = 84;
@@ -174,17 +178,23 @@ export function blattPlan(blatt, messen, optionen = {}) {
   zelle(316, 94, 210, 12, `${zahlText(blatt.ausdehnungM)} m`, { size: 8.5 });
 
   // ── Le plan de voies du Sicherungsplan, à droite, comme sur la feuille de la maison ──
-  // Le schéma (km, Annäherungsstrecken) garde la gauche ; le plan réel prend ce qu'il lui faut, au plus 300 points.
+  // Il prend toute la hauteur libre à droite, du haut du dessin jusqu'au tableau « ATWS Konfiguration »
+  // (la légende du schéma lui cède sa place et descend sous les noms de voie). Le schéma (km,
+  // Annäherungsstrecken) garde la gauche : sa colonne de noms se resserre quand tous les noms y tiennent.
   const lp = optionen.lageplan && optionen.lageplan.breite > 0 && optionen.lageplan.hoehe > 0 ? optionen.lageplan : null;
   let schemaBreite = 788;
+  let namenBreite = null;
   if (lp) {
-    const k = Math.min(300 / lp.breite, 136 / lp.hoehe);
+    const tient = (s, max) => { if (messen(s, KLEINSTE_SCHRIFT, true) <= max) return true; const z = umbrechen(s, max, KLEINSTE_SCHRIFT, true, messen); return z.length === 2 && z.every((t) => messen(t, KLEINSTE_SCHRIFT, true) <= max); };
+    namenBreite = schemaGleise(blatt).liste.every((g) => tient(kurzGleis(g.name) ?? "", LAGEPLAN.namenSchmal)) ? LAGEPLAN.namenSchmal : LAGEPLAN.namenBreit;
+    const platz = 815 - (27 + namenBreite + 26 + LAGEPLAN.achseMin + 30 + 14);
+    const k = Math.min(platz / lp.breite, LAGEPLAN.hoehe / lp.hoehe);
     const w = lp.breite * k; const h = lp.hoehe * k;
-    const x = 815 - w; const y = 112 + 12 + (136 - h) / 2;
+    const x = 815 - w; const y = LAGEPLAN.oben + (LAGEPLAN.hoehe - h) / 2;
     schemaBreite = x - 27 - 14;
     el.push({ t: "hintergrund", x, y, w, h });
     rect(x, y, w, h, { strich: 0.5 });
-    text(`Lageplanskizze (Anlage, Seite ${lp.seite}) · Posten schematisch eingetragen`, x + w / 2, 119, { size: 5.5, anker: "m", farbe: "dunkelgrau", max: Math.max(w, 150), feld: "lageplan" });
+    text(`Lageplanskizze (Anlage, Seite ${lp.seite}) · Posten schematisch eingetragen`, x + w / 2, LAGEPLAN.oben - 4, { size: 5.5, anker: "m", farbe: "dunkelgrau", max: Math.max(w, 150), feld: "lageplan" });
     // Les postes aux deux bouts et la Zentrale au milieu, comme la maison les pose sur son plan.
     if (blatt.blattArt !== "postenplan" && ["handschalter", "technisch"].includes(blatt.einschaltArt)) {
       const td = blatt.einschaltArt === "technisch";
@@ -201,7 +211,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
   }
 
   // ── Le schéma des voies ──
-  const bild = schema(blatt, { x: 27, y: 112, w: schemaBreite, h: 150 });
+  const bild = schema(blatt, { x: 27, y: 112, w: schemaBreite, h: 150, namenBreite });
   if (bild.fehler) text("Schema nicht darstellbar: km fehlt", 27 + schemaBreite / 2, 190, { anker: "m", farbe: "rot" });
   else {
     for (const m of bild.marken) linie(m.x, bild.oben + 11, m.x, bild.achse.y - 4, { breite: 0.4, farbe: "dunkelgrau", gestrichelt: true });
@@ -226,10 +236,14 @@ export function blattPlan(blatt, messen, optionen = {}) {
       linie(m.x, bild.achse.y - 4, m.x, bild.achse.y + 4, { breite: 0.8 });
       if (m.label) text(`km ${m.label}`, m.labelX, bild.achse.y + 12, { size: 6.5, anker: "m", fett: m.art === "beginn_as" });
     }
+    // Zone courte sur l'axe : les deux Warngeber s'écartent de la Zentrale au lieu de la recouvrir
+    // (leur trait de km, lui, reste à sa place).
+    const zentrale = bild.symbole.find((s) => s.art === "zentrale");
     for (const s of bild.symbole) {
       const b = s.art === "zentrale" ? 34 : 20;
-      rect(s.x - b / 2, s.y, b, 11, { fill: s.art === "posten" ? "weiss" : "gelb", strich: 0.8 });
-      text(s.art === "zentrale" ? "ZP" : s.kuerzel, s.x, s.y + 8, { size: 6.5, fett: true, anker: "m" });
+      const sx = s.art === "warngeber" && zentrale ? (s.x <= zentrale.x ? Math.min(s.x, zentrale.x - 27) : Math.max(s.x, zentrale.x + 27)) : s.x;
+      rect(sx - b / 2, s.y, b, 11, { fill: s.art === "posten" ? "weiss" : "gelb", strich: 0.8 });
+      text(s.art === "zentrale" ? "ZP" : s.kuerzel, sx, s.y + 8, { size: 6.5, fett: true, anker: "m" });
     }
     // Les personnages au Beginn der AS : un par point d'enclenchement, itinéraires par aiguilles compris (weichen.js).
     if (blatt.blattArt !== "postenplan" && ["handschalter", "technisch"].includes(blatt.einschaltArt)) {
@@ -252,7 +266,10 @@ export function blattPlan(blatt, messen, optionen = {}) {
   // ── Remarque sous le dessin ──
   rect(27, 268, 420, 40, { strich: 0.8 });
   absatz(blatt.bemerkung, 31, 278, 412, { size: 7, fett: true, zeilen: 4, feld: "bemerkung" });
-  absatz(LEGENDE[blatt.blattArt === "postenplan" ? "posten" : blatt.einschaltArt] || LEGENDE.handschalter, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
+  const legende = LEGENDE[blatt.blattArt === "postenplan" ? "posten" : blatt.einschaltArt] || LEGENDE.handschalter;
+  // Avec le plan de voies, la légende descend sous les noms de voie, à gauche de l'axe des km.
+  if (lp) absatz(legende, 31, 236, namenBreite - 6, { size: 5.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
+  else absatz(legende, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
 
   // ── ATWS Konfiguration ──
   const R0 = 327;
