@@ -1073,7 +1073,7 @@
    "qui": "DIAG puis M6",
    "controle": "CTRL hf/1116 CONFORME 22:53Z ; carte à mesurer",
    "titre": "Team Dispo : Postfach premium",
-   "ctrl": ""
+   "ctrl": "CTRL 1vri : carte prod 829 5cfa759c6af9 = attendu octet pour octet"
   },
   {
    "apres": [],
@@ -1219,7 +1219,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "CTRL CONFORME 22:18Z (réserve : 1 banc navigateur rejoué) ; captures montrées au propriétaire 22:00Z, attente OK ; → hf/1116 si OK",
+   "note": "CTRL CONFORME, réserve levée 23:32Z (banc browser 104/104) ; attente OK propriétaire sur captures ; → hotfix suivant",
    "id": "HF9",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
