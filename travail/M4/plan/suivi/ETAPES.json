@@ -964,9 +964,9 @@
   },
   {
    "apres": [],
-   "etat": "EN_COURS",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T16:23:32Z",
+   "preuve": "Fonction EXISTANTE en prod depuis le 09.11 (cs4n, 419539034c), sans clé : FreigabeFahrten.jsx:14-46, LeitstandAnfragen.jsx:539-541 (visible après « Annehmen »), repository.js annehmen l.1282-1345 ; vérifié par M6 dans 8b2c35a640",
    "prevu": "2026-11-16T16:35Z",
    "attendu": "",
    "type": "etape",
@@ -975,7 +975,24 @@
    "phase": "HF3",
    "quoi": "HOTFIX demandé par le propriétaire (16:20Z) : Tank-Anfrage groupée — le Kraftstoff-Manager répond pour 1 seul jour ou 2, au choix. Recherche : la fonction existe-t-elle éteinte ? (agent M6, lecture seule)",
    "qui": "M6",
-   "controle": "CTRL"
+   "controle": "M6 relit le code (2e lecture de l'agent)"
+  },
+  {
+   "apres": [
+    "HF3.a"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "La fonction marche déjà en prod : mode d emploi donné au propriétaire 16:25Z",
+   "id": "HF3.b",
+   "phase": "HF3",
+   "quoi": "Train 44 (pas en urgence) : rendre le choix des jours VISIBLE sur la carte de la Tank-Anfrage avant le clic « Annehmen » (interface seule, LeitstandAnfragen.jsx l.411/539), derrière une clé AUS ; option : vrai refus par jour avec motif",
+   "qui": "M3 (lot 44)",
+   "controle": "CTRL + visuel NAV37"
   },
   {
    "id": "V4.b",
