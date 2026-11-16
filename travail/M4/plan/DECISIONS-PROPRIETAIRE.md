@@ -849,3 +849,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T01:08:29Z (M4) — 42 : Stempel CONFORME (1badeb0bdf + 0cbd87fa97) → l'ASM cueille en avance rapide, puis CTRL fige la LISTE-42 et A.mig confirme (garde 2). qcm-f8-prod-sicherungen NOMMÉ ANCIEN (rouge en prod), avec SAUVEGARDE-HORS-DEPOT. L'écart CTRL « 0 DROP » est accepté avec la nouvelle formule (0 destruction de données).
 
 - 2026-11-16T01:13:29Z (M4) — 42 : GEL = 0cbd87fa97. GARDE 2 REFAITE, VERTE : LISTE-42 md5 225f08f32e7a (CTRL dry7, A.mig gi1g), 25 migrations, 2 md5 changés (100400, 100420), 0 destruction de données, 0 paie, 0 app_config.
+
+- 2026-11-16T01:24:50Z (M4) — 42 : app-jeton-audit2 S3 (banc de texte, P100 3288c4f57e) : OUI au recalage de l'assert APRÈS une preuve de comportement sous AUS (banc neuf, alias neutres). Si le comportement diffère : STOP. r3638 dokumente-ma-lesen (monde du banc sans 566000) : preuve M4 en base, l'ancre existe au staging et en prod. OUI : sauter 433650 dans le monde « heute » avec raison écrite, ou ajouter 566000, selon le choix d'A.mig. postfach-start-kw ×2 et p021 : NOMMÉS ANCIENS (date), avec A7-VERLUST-DATE.
