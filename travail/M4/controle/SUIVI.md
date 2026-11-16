@@ -1838,3 +1838,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
   - Liste CTRL (119) : format.js passe de 1 à 0 ; les 3 autres fichiers sont à 0 avant et après. Ces 3 noms viennent de la liste de 128, qui manque à la mienne. Ma liste reste donc un MINIMUM.
 
 - 10:53Z · CTRL · NOMS-3b @9ee8fabb6e (04b5f2f3b9 + 9ee8fabb6e, auteur M1.liaison-m3, sans trailer, base 4672bbf22b ancêtre) : 61 fichiers ; liste CTRL (119) 44 → 0 ; lignes inégales 0/61. **CONFORME** sur la mesure. Les 2 pages LÉGALES (public/impressum.html, public/datenschutz.html) : reco CTRL = M5 (les remettre comme à 4672bbf22b, exclues des mesures par allowlist) → M4 tranche.
+
+- 11:00Z · CTRL · NOMS-3b @b10add90a6 : 3e commit (M1.liaison-m3, sans trailer) touche SEULEMENT public/impressum.html et public/datenschutz.html, tous deux IDENTIQUES à 4672bbf22b (git diff vide). Tête = 59 fichiers vs gel (61 − 2). Mesure 9ee8fabb6e (44→0) inchangée pour les 59. **CONFORME** ; les 2 pages légales sont exclues des mesures (allowlist).
