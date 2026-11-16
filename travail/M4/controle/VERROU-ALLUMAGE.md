@@ -129,3 +129,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T09:21:43Z (M4) 43 PROD : err24 staging +15 (09:21:32Z) = 0, croisé M6 +4 = 0. FEU kdau. Geste : npm run -s deploy depuis wt-paie (4672bbf22b). 0 SQL, 0 app_config, 0 DELETE.
 - 2026-11-16T09:22:42Z (M4) 43 EN PROD 09:22:08Z : index-CJ6DBRZy.js (4672bbf22b), version 46e06024. err24 prod +2 : voir logs/pose-prod-43/err24-plus2.txt. +15 vers 09:37Z.
 - 2026-11-16T09:22:42Z (M4) HOTFIX STUNDEN : nouvelle tête m4/hotfix-stunden-1116 @52ed64d87f (nowrap sous :not(.st)). Fusion attendue 4672bbf22b × 52ed64d87f = arbre f34665ce3d.
+- 2026-11-16T09:37:41Z (M4) 43 PROD : err24 prod +15 (09:37:03Z) = 0. **TRAIN 43 (code) TERMINÉ.**
