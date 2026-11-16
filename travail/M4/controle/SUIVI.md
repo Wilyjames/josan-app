@@ -1848,3 +1848,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:49Z · CTRL · NOMS-3d @fa187ed54c (1 commit, parent 4672bbf22b, M1.liaison-m3, sans trailer) : 67 fichiers (liste A) ; liste CTRL 172 → 0 ; lignes inégales 0/67. À la tête, 147 fichiers docs/ portent encore une chaîne : les 147 sont TOUS dans NOMS-3d-roles.txt (B clé réelle → 3f, C généré / D protégé → 3g). 0 sans rôle. **CONFORME.**
 
 - 12:06Z · CTRL · V1.b/V1.d contrôlés : V1-patch.json = exactement les 26 clés (cible 801220a38c1e − prod 5aa5ab24732f), mêmes valeurs ; staging 545→571, diff = patch, 0 perdue ; prod-avant-V1.json (relu 11:52Z) = md5 5aa5ab24732f, contenu identique à la carte 07:20Z → la prod n'a pas bougé depuis 07:20Z. Prêt pour V1.g : CTRL attend la carte prod APRÈS, md5 801220a38c1e attendu.
+
+- 12:20Z · CTRL · **V1.g CONFORME** : prod-apres-V1.json md5 801220a38c1e, identique OCTET POUR OCTET à read-from-cible-43-apres-V1.json ; clé par clé : 566 = 566, 0 clé en plus/en moins, 0 valeur différente ; contre prod-avant-V1 : 0 perdue, 0 changée, +26.
