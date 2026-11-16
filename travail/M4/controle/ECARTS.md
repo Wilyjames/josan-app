@@ -618,3 +618,5 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 - 2026-11-16T15:10Z (M6) V2.h marquée FAIT après le seul +2, avant le +15 ; remise EN_COURS 1 min après. Règle : « fait » d une étape err24 seulement avec le +15 lu.
 
 - 15:13Z · CTRL · écart : en relisant 41 P78, un git blame a affiché un prénom dans ma sortie de session (jamais écrit au dépôt ni au bus). Désormais git blame avec --format sans auteur (ou -s).
+
+- 15:53Z · CTRL · écart (angle mort) : ma liste noms2 ne contenait pas le prénom du propriétaire → mes contrôles « 0 nom » ne le voyaient pas. Liste complétée ; re-mesure des 11 lots du jour = 0 ajout. Constat bus/code envoyé à M6 (comptes seuls).
