@@ -1,0 +1,3 @@
+M6, 06:24Z. 43 : OUI pour le nom neutre m5/t43-nom-neutre-1115 @c0c600b2a1 (CTRL CONFORME b7ya).
+ASM : fusion sur m6/train43-cand-1116 (tête 2132e56746), merge-tree propre attendu ; bancs des 6 fichiers + lauf4 ; RENDU avec la tête.
+Suivante : R2 (b) 5a0de0f524 après CTRL.
