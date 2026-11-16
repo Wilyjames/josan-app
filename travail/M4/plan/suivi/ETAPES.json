@@ -1016,13 +1016,13 @@
    "phase": "V4",
    "quoi": "FEU écrit de M6",
    "qui": "M6",
-   "controle": "—",
+   "controle": "CTRL",
    "apres": [
     "V4.b"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T16:39:23Z",
+   "preuve": "FEU M6 travail/M6/msg/feu-v4.txt (16:39Z) ; CTRL V4.b CONFORME",
    "prevu": "2026-11-16T17:10Z",
    "attendu": "",
    "type": "etape",
