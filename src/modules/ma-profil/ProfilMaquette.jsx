@@ -742,7 +742,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
              même source que la fiche. LECTURE SEULE, aucun bouton d'écriture.
              AUS : rien du tout.  */}
         {!fp.laedt && !fp.fehler && meldAnMa && (meineMeld.pannen.length || meineMeld.anfragen.length)
-          ? <div data-anker="fuhrpark-meine-meldungen-ma" style={{ marginTop: 10 }}>
+          ? <div className="mx-prof-meld" data-anker="fuhrpark-meine-meldungen-ma">
               <div className="lbl">{tt("Meine Meldungen")}</div>
               {meineMeld.pannen.map((x) => <div key={"p" + x.id} className="hint" data-id={x.id}>{"⚠ "}{tt("Panne")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.beschreibung ? " · " + x.beschreibung : ""}{" — "}<b>{tt(x.status)}</b></div>)}
               {meineMeld.anfragen.map((x) => <div key={"a" + x.id} className="hint" data-id={x.id}>{"🙋 "}{tt("Fahrzeug-Anfrage")}{x.kennzeichen ? " · " + x.kennzeichen : ""}{x.grund ? " · " + x.grund : ""}{" — "}<b>{tt(x.status)}</b>{x.antwort ? <>{" · "}{x.antwort}</> : null}</div>)}
@@ -791,7 +791,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
              signale (`fgProblemRepository.melden(…, nm)`), sinon le MA ne verrait
              jamais ce qu'il vient d'envoyer. AUS : rien n'est lu, rien ne s'affiche.  */}
         {meldAnMa && meineFg.length
-          ? <div data-anker="fg-meine-meldungen-ma" style={{ marginTop: 10 }}>
+          ? <div className="mx-prof-meld" data-anker="fg-meine-meldungen-ma">
               <div className="lbl">{tt("Meine Meldungen")}</div>
               {meineFg.map((x) => <div key={x.id} className="hint" data-id={x.id}>{"⚠ "}{tt(x.art)}{x.text ? " · " + x.text : ""}{" — "}<b>{tt(x.status)}</b></div>)}
             </div>
