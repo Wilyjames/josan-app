@@ -109,6 +109,7 @@
 | HF3.a | HOTFIX demandé par le propriétaire (16:20Z) : Tank-Anfrage groupée — le Kraftstoff-Manager répond pour 1 seul jour ou 2, au choix. Recherche : la fonction existe-t-elle éteinte ? (agent M6, lecture seule) | M6 | M6 relit le code (2e lecture de l'agent) | FAIT | 2026-11-16T16:23:32Z | Fonction EXISTANTE en prod depuis le 09.11 (cs4n, 419539034c), sans clé : FreigabeFahrten.jsx:14-46, LeitstandAnfragen.jsx:539-541 (visible après « Annehmen »), repository.js annehmen l.1282-1345 ; vérifié par M6 dans 8b2c35a640 |
 | HF3.b | Train 44 (pas en urgence) : rendre le choix des jours VISIBLE sur la carte de la Tank-Anfrage avant le clic « Annehmen » (interface seule, LeitstandAnfragen.jsx l.411/539), derrière une clé AUS ; option : vrai refus par jour avec motif | M3 (lot 44) | CTRL + visuel NAV37 | EN_COURS |  |  |
 | HF4 | Hotfix ZahlFeld : une saisie illisible (« 7:30 ») ne doit plus garder le préfixe ni rouvrir le bouton (AZK-Korrektur buchait +7 h) ; clé AUS zahlfeld:illisible_zurueck | DIAG | CTRL | EN_COURS |  |  |
+| HF5 | Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet) | DIAG puis M6 | CTRL | EN_COURS |  |  |
 
 ## V4
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
@@ -133,7 +134,7 @@
 | V5.e | err24 staging +2 et +15 = 0 | M6 | M6 (err24) | FAIT | 2026-11-16T17:57:56Z | err24 staging +2 et +15 : 0 erreur d'app (1 ligne = requête de juge M6 mal découpée 17:43Z) |
 | V5.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | DIAG + M6 (juges staging) | FAIT | 2026-11-16T18:00:36Z | DIAG banc 13/13 @cc2f26ab57 ; juges staging J0-J5 verts ; J6 expliqué DIAG 0de0 : schreibbar = verdict d'avant par construction, enveloppe {value,version} normale, pfade 4 → 14 |
 | V5.g | Pose PROD : md5 relu AVANT = d2b98aed4eaa, md5 relu APRÈS = 4437a45f6aa1 (sinon retour immédiat) | M6 | CTRL (2e méthode demandée) | FAIT | 2026-11-16T18:04:44Z | prod 18:04:31Z 641 d2b98aed4eaa → 805 4437a45f6aa1 = cible |
-| V5.h | err24 prod +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T19:25Z |  |
+| V5.h | err24 prod +2 et +15 = 0 | M6 | M6 (err24) | FAIT | 2026-11-16T18:19:55Z | err24 prod +2 = 0 (18:07:24Z) ; +15 = 0 (~18:19:50Z) |
 | V5.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T19:25Z |  |
 
 ## V5b
@@ -165,7 +166,7 @@
 | V6.e | err24 staging +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.f | Essai de GESTE (R9) après la pose staging : banc d'écriture sur le gel avec la carte ENTIÈRE de la vague + juge serveur au staging avec les claims d'un vrai compte (app_state_schreibbar / fonctions de la vague). AUCUNE fenêtre n'ouvre le staging. | M6.diag (banc d'écriture, carte ENTIÈRE) + M6 (juge serveur au staging, claims d'un vrai compte) | CTRL | A_FAIRE | 2026-11-16T20:40Z |  |
 | V6.tb | (V6.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V6.t et ECARTS-PAIE-43 | M6 (calcul) + M5 (comparaison) | paiea39-r relit ; écart non nommé = vague rouge, pas de prod | A_FAIRE |  |  |
-| V6.g | Pose PROD : md5 relu AVANT = 34f0a9eda1ff, md5 relu APRÈS = 8a23e6d47b31 (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T21:40Z |  |
+| V6.g | Pose PROD : md5 relu AVANT = 4437a45f6aa1, md5 relu APRÈS = 17aae9467d6d (sinon retour immédiat) | M6 | CTRL recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T21:40Z |  |
 | V6.h | err24 prod +2 et +15 = 0 | M6 | CTRL relit | A_FAIRE | 2026-11-16T21:40Z |  |
 | V6.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M6 | — | A_FAIRE | 2026-11-16T21:40Z |  |
 
