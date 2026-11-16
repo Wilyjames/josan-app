@@ -665,6 +665,15 @@ export function stueckliste(blatt, profilWahl, optionen = {}) {
       detektoren: technisch ? jeEin : 0, handschalter: technisch ? 0 : 1,
     };
   });
+  // Les itinéraires par aiguilles (weichen.js, einschaltstellenVon) : un point de plus chacun.
+  for (const z of Array.isArray(optionen.zusatzEinschaltstellen) ? optionen.zusatzEinschaltstellen : []) {
+    const km = istZahl(z.km) ? z.km : null;
+    einschaltstellen.push({
+      seite: ["links", "rechts"].includes(z.seite) ? z.seite : "links", gleis: z.name ?? null, fahrweg: z.fahrweg ?? null, km, art: blatt.einschaltArt,
+      entfernungZurZentraleM: zentraleKm != null && km != null ? Math.abs(meter(km) - meter(zentraleKm)) : null,
+      detektoren: technisch ? jeEin : 0, handschalter: technisch ? 0 : 1,
+    });
+  }
   const anzahlAus = istZahl(optionen.ausschaltstellen) ? optionen.ausschaltstellen : 0;
   const jeAus = det ? zahlVon(det.jeAusschaltstelle) : null;
   const detektoren = !technisch ? 0 : jeEin == null || (anzahlAus > 0 && jeAus == null) ? null : einschaltstellen.length * jeEin + anzahlAus * jeAus;

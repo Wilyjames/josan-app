@@ -41,7 +41,8 @@ export function autoObjekte(hs, zeichnung, bild, opt = {}) {
   const hinweise = [];
   if (!bild || !endlich(bild.breite) || !endlich(bild.hoehe) || bild.breite <= 0 || bild.hoehe <= 0) return { objekte: [], hinweise: [{ code: "auto_bild_fehlt" }], schematisch: false };
   const blatt = opt.blatt ?? 0;
-  const zeilen = (hs && Array.isArray(hs.zeilen) ? hs.zeilen : []).filter((z) => z.blatt === blatt);
+  // Un point par itinéraire (weichen.js) ; un itinéraire couvert par le point de la voie n'a pas le sien.
+  const zeilen = (hs && Array.isArray(hs.zeilen) ? hs.zeilen : []).filter((z) => z.blatt === blatt && !z.gemeinsam);
   const info = (hs && Array.isArray(hs.blaetter) ? hs.blaetter : []).find((b) => b.blatt === blatt) || null;
   if (!zeilen.length) return { objekte: [], hinweise: [{ code: "auto_nichts_zu_zeichnen", blatt }], schematisch: false };
   const e = einheitVon(bild);
@@ -55,15 +56,25 @@ export function autoObjekte(hs, zeichnung, bild, opt = {}) {
     const mitOrt = referenzen.filter((r) => r && endlich(r.x) && endlich(r.y));
     const y = mitOrt.length ? mitOrt.reduce((s, r) => s + r.y, 0) / mitOrt.length : bild.hoehe / 2;
     const schema = (id, art, x, dy, mehr) => objekte.push({ id, art, auto: true, schematisch: true, anker: { x, y }, ...klemmen({ x, y: y + dy * e }), ...mehr });
+    const reihe = { links: 0, rechts: 0 };
     for (const z of zeilen) {
       const x = z.seite === "links" ? 2.4 * e : bild.breite - 2.4 * e;
-      schema(`posten_${z.id}`, OBJEKT_ART.POSTEN_HFE, x, 2.6, { km: z.einschaltKm, kuerzel: HS_KUERZEL.posten, etikett: `${HS_KUERZEL.posten} km ${kmWort(z.einschaltKm)}`, seite: z.seite, richtung: z.richtung, vonNach: z.vonNach ?? null });
-      schema(`hs_${z.id}`, OBJEKT_ART.HANDSCHALTER, x, 4.8, { km: z.einschaltKm, kuerzel: HS_KUERZEL.handschalter, etikett: z.etikett, seite: z.seite, richtung: z.richtung });
+      // Plusieurs itinéraires du même côté : l'un sous l'autre, comme sur la feuille de la maison.
+      const dy = 6 * (reihe[z.seite]++);
+      for (const o of punktObjekte(z)) schema(o.id, o.art, x, o.dy + dy, { km: z.einschaltKm, ...o.mehr });
     }
     if (info) {
+      if (info.warngeber && endlich(info.warngeber.gesamt) && info.warngeber.gesamt > 2) hinweise.push({ code: "auto_warngeber_verteilt", blatt, gesamt: info.warngeber.gesamt, abstandM: info.warngeber.abstandM ?? null });
       schema(`zentrale_${blatt}`, OBJEKT_ART.ZENTRALE, bild.breite / 2, -4.4, { km: info.zentraleKm, kuerzel: HS_KUERZEL.zentrale, etikett: `${HS_KUERZEL.zentrale} km ${kmWort(info.zentraleKm)}`, angenommen: info.zentraleAngenommen });
-      schema(`wg_${blatt}_links`, OBJEKT_ART.WARNGEBER, bild.breite / 2 - 4 * e, -2.2, { km: null, kuerzel: HS_KUERZEL.warngeber, etikett: HS_KUERZEL.warngeber, seite: "links" });
-      schema(`wg_${blatt}_rechts`, OBJEKT_ART.WARNGEBER, bild.breite / 2 + 4 * e, -2.2, { km: null, kuerzel: HS_KUERZEL.warngeber, etikett: HS_KUERZEL.warngeber, seite: "rechts" });
+      // Warngeber : le compte de la feuille (blatt.warngeber.gesamt), répartis à l'écart de la feuille autour de la Zentrale.
+      const n = info.warngeber && endlich(info.warngeber.gesamt) && info.warngeber.gesamt > 0 ? Math.min(info.warngeber.gesamt, 60) : 2;
+      const schritt = Math.min(2 * e, (bild.breite - 12 * e) / Math.max(1, n));
+      for (let i = 0; i < n; i++) {
+        const x = bild.breite / 2 + (i - (n - 1) / 2) * schritt;
+        const seite = x < bild.breite / 2 ? "links" : "rechts";
+        const id = n === 2 ? `wg_${blatt}_${i === 0 ? "links" : "rechts"}` : `wg_${blatt}_${i + 1}`;
+        schema(id, OBJEKT_ART.WARNGEBER, n === 2 ? bild.breite / 2 + (i === 0 ? -4 : 4) * e : x, -2.2, { km: null, kuerzel: HS_KUERZEL.warngeber, etikett: n > 2 ? `${HS_KUERZEL.warngeber} ${i + 1}` : HS_KUERZEL.warngeber, seite });
+      }
     }
     hinweise.push({ code: "auto_eichung_fehlt", grund: eich.fehler });
     return { objekte, hinweise, schematisch: true };
@@ -99,14 +110,28 @@ export function autoObjekte(hs, zeichnung, bild, opt = {}) {
   for (const z of zeilen) {
     setzen(`wb_${blatt}_${z.seite}`, OBJEKT_ART.WARNBEREICH_GRENZE, z.grenzeKm, mitte, { seite: z.seite, etikett: `km ${kmWort(z.grenzeKm)}` });
     setzen(`ep_${z.id}`, OBJEKT_ART.EINSCHALTPUNKT, z.einschaltKm, z.grenzeKm, { seite: z.seite, richtung: z.richtung, etikett: `km ${kmWort(z.einschaltKm)}` });
-    setzen(`posten_${z.id}`, OBJEKT_ART.POSTEN_HFE, z.einschaltKm, z.grenzeKm, { seite: z.seite, richtung: z.richtung, kuerzel: HS_KUERZEL.posten, etikett: `${HS_KUERZEL.posten} km ${kmWort(z.einschaltKm)}`, vonNach: z.vonNach ?? null });
-    setzen(`hs_${z.id}`, OBJEKT_ART.HANDSCHALTER, z.einschaltKm, z.grenzeKm, { seite: z.seite, richtung: z.richtung, kuerzel: HS_KUERZEL.handschalter, etikett: z.etikett });
+    if (!endlich(z.einschaltKm)) continue;
+    for (const o of punktObjekte(z)) setzen(o.id, o.art, z.einschaltKm, z.grenzeKm, o.mehr);
   }
   if (info && !info.zentraleAngenommen) setzen(`zentrale_${blatt}`, OBJEKT_ART.ZENTRALE, info.zentraleKm, mitte, { kuerzel: HS_KUERZEL.zentrale, etikett: `${HS_KUERZEL.zentrale} km ${kmWort(info.zentraleKm)}` });
   if (info && info.warngeberKm && info.warngeberKm.length) info.warngeberKm.forEach((km, i) => setzen(`wg_${blatt}_${i + 1}`, OBJEKT_ART.WARNGEBER, km, mitte, { kuerzel: HS_KUERZEL.warngeber, etikett: `${HS_KUERZEL.warngeber} km ${kmWort(km)}` }));
   else if (info && info.warngeber && info.warngeber.gesamt > 2) hinweise.push({ code: "auto_warngeber_km_fehlen", blatt, gesamt: info.warngeber.gesamt });
   if (objekte.some((o) => o.extrapoliert)) hinweise.push({ code: "auto_extrapoliert" });
   return { objekte, hinweise, schematisch: false };
+}
+
+/** Les objets d'UN point d'enclenchement : poste ZFS + Handschalter (HFE), ou le point TD. */
+function punktObjekte(z) {
+  const km = endlich(z.einschaltKm) ? ` km ${kmWort(z.einschaltKm)}` : "";
+  const marke = z.vonNach || z.fahrwegName || "";
+  const basis = { seite: z.seite, richtung: z.richtung, vonNach: z.vonNach ?? null, fahrweg: z.fahrweg ?? null };
+  if (z.einschaltung === "technisch") {
+    return [{ id: `td_${z.id}`, art: OBJEKT_ART.EINSCHALTPUNKT, dy: 2.6, mehr: { ...basis, kuerzel: HS_KUERZEL.detektion, etikett: `${HS_KUERZEL.detektion} ${marke}${km}`.replace(/\s+/g, " ") } }];
+  }
+  return [
+    { id: `posten_${z.id}`, art: OBJEKT_ART.POSTEN_HFE, dy: 2.6, mehr: { ...basis, kuerzel: HS_KUERZEL.posten, etikett: `${HS_KUERZEL.posten} ${marke}${km}`.replace(/\s+/g, " ") } },
+    { id: `hs_${z.id}`, art: OBJEKT_ART.HANDSCHALTER, dy: 4.8, mehr: { ...basis, kuerzel: HS_KUERZEL.handschalter, etikett: z.etikett } },
+  ];
 }
 
 /**

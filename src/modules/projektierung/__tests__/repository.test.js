@@ -359,6 +359,9 @@ describe("⑦ les réglages de la maison", () => {
     // Une bonne valeur à côté d'une mauvaise ne passe pas à moitié.
     expect((await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { abstandWarngeberM: 25, raeumzeitMaxSipoS: 25 }, version: 0, akteur: PLANER })).fehler).toBe("wert_ausserhalb_regel");
     expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { zuschlagS: 15 }, version: 0, akteur: PLANER })).toEqual({ fehler: "parameter_unbekannt", parameter: "zuschlagS" });
+    // L'aide KI en option : un seul réglage admis, { an: true|false } ; toute autre forme est refusée.
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { ki: { an: true, anbieter: "x" } }, version: 0, akteur: PLANER })).toEqual({ fehler: "werte_ungueltig", parameter: "ki" });
+    expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { ki: "an" }, version: 0, akteur: PLANER })).toEqual({ fehler: "werte_ungueltig", parameter: "ki" });
     expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { constructor: 15 }, version: 0, akteur: PLANER })).toEqual({ fehler: "parameter_unbekannt", parameter: "constructor" });
     for (const werte of [null, [], "x"]) expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte, version: 0, akteur: PLANER })).toEqual({ fehler: "werte_ungueltig" });
     expect(await repo.regelwerkSpeichern({ grund: "Hausregel", werte: { sicherheitszuschlagS: 15 }, version: 0 })).toEqual({ fehler: "akteur_fehlt" });

@@ -18,8 +18,8 @@ export const EINWEISUNG_TEXT = Object.freeze({
   geltung_unbekannt: "Die Gültigkeit des Sicherungsplans ist nicht lesbar, bitte gegen den Sicherungsplan prüfen.",
   schicht_ohne_datum: "Die Schicht hat kein Datum, die Gültigkeit des Sicherungsplans ist nicht prüfbar.",
   schicht_am_grenztag: (h) => (h.art === "ab"
-    ? `Der Sicherungsplan gilt an diesem Tag erst ab ${h.uhrzeit} Uhr.`
-    : `Der Sicherungsplan gilt an diesem Tag nur bis ${h.uhrzeit} Uhr${h.abUhrzeit ? ` (und erst ab ${h.abUhrzeit} Uhr)` : ""}.`),
+    ? `Der Sicherungsplan gilt an diesem Tag erst ab ${h.uhrzeit ? `${h.uhrzeit} Uhr` : "einer späteren Uhrzeit"}.`
+    : `Der Sicherungsplan gilt an diesem Tag nur ${h.uhrzeit ? `bis ${h.uhrzeit} Uhr` : "für einen Teil des Tages"}${h.abUhrzeit ? ` (und erst ab ${h.abUhrzeit} Uhr)` : ""}.`),
   schichtzeit_fehlt: "Die Schichtzeit steht nicht im Wochenplan, bitte von Hand eintragen.",
   betra_fehlt: "Der Sicherungsplan nennt keine Betra, bitte von Hand eintragen oder streichen.",
   massnahme_unbekannt: (h) => `Für das Gleis ${h.gleis || ""} ist keine Sicherungsmaßnahme berechnet.`.replace("  ", " "),

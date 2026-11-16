@@ -10,7 +10,8 @@ import { describe, it, expect } from "vitest";
 import { siplaModell } from "../siplaModell.js";
 import { arbeitsstelle, planen, vonNach } from "../logic.js";
 import { pruefen } from "../pruefungen.js";
-import { hinweisArt } from "../dossier.js";
+import { blattFelder, blattWertSetzen, dossierAnlegen, hinweisArt, modellErsetzen, planVon, pruefungAbschliessen } from "../dossier.js";
+import { rechenweg } from "../rechenweg.js";
 import { warngeberAnzahl } from "../regeln.js";
 import { schulfall } from "./siplaFixture.js";
 
@@ -51,19 +52,23 @@ describe("① du SiPla à la Projektierung, d'un trait", () => {
       auftragsort: "Freie Strecke", vonNach: ["11A", "22B"], wanderndeBaustelle: true,
       einschaltung: "HFE", warnsignal: "WA2", warnsignalpegelDbA: 120,
       roteZeile: "Punktuelle Warnung im Arbeitsbereich 60 m",
-      warngeber: { jeRichtung: 1, gesamt: 2, abstandM: 30 },
+      // Règle du propriétaire (16.11.2026) : ⌈AS ÷ Abstand⌉ = ⌈840 ÷ 30⌉ = 28, soit 14 + 14
+      // (la longueur du chantier, 60 m, n'y entre plus).
+      warngeber: { jeRichtung: 14, gesamt: 28, abstandM: 30, richtung: { links: 14, rechts: 14 }, zaehlung: "annaeherung" },
     });
     expect(b.gueltigVom).toEqual({ datum: "09.03.2026", uhrzeit: "08:00" });
     expect(b).toMatchObject({ verfahren: "handschalter", einschaltArt: "handschalter", blattArt: "warnsystem", quelle: "DGUV Regel 101-024, Anhang 4.1" });
     // 110 km/h pendant les travaux sous 120 km/h autorisés : une seule alerte,
     // celle qui demande si la vitesse réduite vaut sur toute l'approche.
     expect(plan.hinweise.filter((h) => hinweisArt(h.code) !== "info")).toEqual([{ code: "la_annaeherung_pruefen", gleis: "ngl1" }]);
-    // Le reste se lit sans rien demander : la figure officielle de pose compte un Warngeber de
-    // plus que la règle de la maison, aucune marque de système n'est choisie, et les rappels
-    // des voies fermées (la Betra décide des Sh 2) et de la traversée des voies.
+    // Le reste se lit sans rien demander : les deux autres comptages des Warngeber (règle du
+    // propriétaire : 28 sur l'AS ; Hausregel max(2, ⌊60 ÷ 30⌋) = 2 ; Aufstellregel ⌈60 ÷ 30⌉ + 1 = 3),
+    // aucune marque de système n'est choisie, et les rappels des voies fermées (la Betra décide
+    // des Sh 2) et de la traversée des voies.
     expect([...new Set(plan.hinweise.filter((h) => hinweisArt(h.code) === "info").map((h) => h.code))].sort()).toEqual([
-      "sh2_aufstellung_nach_betra", "sh2_sperrgrenzen_aus_betra", "system_ohne_grenzen_geprueft", "warngeber_aufstellregel_mehr", "weg_gleisquerung_frist_20",
+      "sh2_aufstellung_nach_betra", "sh2_sperrgrenzen_aus_betra", "system_ohne_grenzen_geprueft", "warngeber_andere_zaehlungen", "weg_gleisquerung_frist_20",
     ]);
+    expect(plan.hinweise).toContainEqual({ code: "warngeber_andere_zaehlungen", gesamt: 28, hausregel: 2, aufstellregel: 3 });
   });
 
   it("édition 2023 : la ligne du signal s'appelle « Wa 2 »", () => {
@@ -135,10 +140,17 @@ describe("④ le nombre de Warngeber : un tous les 30 m, ou tous les 27 m", () =
     expect(warngeberAnzahl(60, 0).fehler).toBe("abstand_fehlt");
   });
 
-  it("une zone de 400 m à 27 m : 7 + 7 sur la feuille, et le calcul est annoncé", () => {
+  it("une zone de 400 m à 27 m : ⌈840 ÷ 27⌉ = 32 (16 + 16) sur la feuille ; les deux autres comptages en info", () => {
     const plan = planen(siplaModell(schulfall({ abschnitt1: { laengeM: "400,00" } })), { abstandWarngeberM: 27 });
-    expect(plan.blaetter[0].warngeber).toMatchObject({ jeRichtung: 7, gesamt: 14, abstandM: 27 });
-    expect(plan.hinweise).toContainEqual({ code: "warngeber_berechnet", laengeM: 400, abstandM: 27, gesamt: 14 });
+    // 840 ÷ 27 = 31,11 → 32 ; 32 ÷ 2 = 16 par sens.
+    expect(plan.blaetter[0].warngeber).toMatchObject({ jeRichtung: 16, gesamt: 32, abstandM: 27, richtung: { links: 16, rechts: 16 } });
+    // Hausregel : ⌊400 ÷ 27⌋ = 14 (7 + 7) ; Aufstellregel : ⌈400 ÷ 27⌉ + 1 = 15 + 1 = 16.
+    expect(plan.hinweise).toContainEqual({ code: "warngeber_andere_zaehlungen", gesamt: 32, hausregel: 14, aufstellregel: 16 });
+    expect(plan.hinweise.map((h) => h.code)).not.toContain("warngeber_berechnet");
+    // L'ancienne règle reste réglable : 7 + 7 et le calcul annoncé.
+    const haus = planen(siplaModell(schulfall({ abschnitt1: { laengeM: "400,00" } })), { abstandWarngeberM: 27, warngeberZaehlung: "haus" });
+    expect(haus.blaetter[0].warngeber).toMatchObject({ jeRichtung: 7, gesamt: 14, abstandM: 27 });
+    expect(haus.hinweise).toContainEqual({ code: "warngeber_berechnet", laengeM: 400, abstandM: 27, gesamt: 14 });
   });
 });
 
@@ -257,5 +269,57 @@ describe("⑧ le système posé et l'extinction de chaînes", () => {
     expect(an.blaetter[0].links.annaeherungsstreckeM).toBe(aus.blaetter[0].links.annaeherungsstreckeM + 150);
     expect(an.blaetter[0].rechts.annaeherungsstreckeM).toBe(aus.blaetter[0].rechts.annaeherungsstreckeM + 150);
     expect(codes(an)).not.toContain("handschalter_agl_150m_pruefen");
+  });
+});
+
+describe("⑨ les champs « en noir » d'une feuille, saisis à la main (16.11.2026)", () => {
+  const A = { id: "u-1", name: "A. Planer" };
+  const d0 = () => dossierAnlegen({ id: "d-1", modell: siplaModell(schulfall()), akteur: A, zeit: "2026-03-01T10:00:00.000Z" }).dossier;
+  const BLATT = "9999-2, von Beispielheim nach Musterstadt";
+  const setz = (d, feld, wert) => blattWertSetzen(d, { blatt: BLATT, feld, wert, akteur: A, zeit: "2026-03-02T10:00:00.000Z" });
+
+  it("punktuelle Warnung : 1 + 1 saisis passent devant ⌈840 ÷ 30⌉ = 28, se voient et lèvent un Hinweis informatif", () => {
+    let d = setz(d0(), "warngeberLinks", 1).dossier;
+    d = setz(d, "warngeberRechts", 1).dossier;
+    const plan = planVon(d);
+    expect(plan.blaetter[0].warngeber).toMatchObject({ gesamt: 2, richtung: { links: 1, rechts: 1 }, berechnet: 28, zaehlung: "eingegeben" });
+    const h = plan.hinweise.filter((x) => x.code === "blatt_wert_eingegeben");
+    expect(h).toHaveLength(2);
+    expect(hinweisArt("blatt_wert_eingegeben")).toBe("info");
+    const f = blattFelder(plan)[0].felder;
+    expect(f.warngeberLinks).toMatchObject({ wert: 1, herkunft: "eingegeben", von: A, berechnet: 28 });
+    expect(f.abstandM).toMatchObject({ wert: 30, herkunft: "berechnet", grenzen: { min: 1, max: 30, einheit: "m" } });
+    expect(f.wandernd).toMatchObject({ wert: true, herkunft: "gelesen" });
+    const w = rechenweg(d.modell, plan, undefined).wege.find((x) => x.art === "warngeber");
+    expect(w.ergebnis).toBe(2);
+    expect(w.schritte[0].formel).toBe("eingegeben von A. Planer am 02.03.2026");
+    expect(w.stimmt).toBe(true);
+    // undefined efface : retour au compte de la règle.
+    d = setz(setz(d, "warngeberLinks", undefined).dossier, "warngeberRechts", undefined).dossier;
+    expect(planVon(d).blaetter[0].warngeber.gesamt).toBe(28);
+    expect(d.optionen.blattWerte).toBeUndefined();
+  });
+
+  it("Abstand 27 m saisi : ⌈840 ÷ 27⌉ = 32 ; Zuschlag 30 s : Frist 0 + 30 = 30 s ; bornes et feuille inconnue refusées", () => {
+    let d = setz(d0(), "abstandM", 27).dossier;
+    expect(planVon(d).blaetter[0].warngeber).toMatchObject({ gesamt: 32, abstandM: 27 });
+    d = setz(d, "zuschlagS", 30).dossier;
+    expect(planVon(d).blaetter[0]).toMatchObject({ zuschlagS: 30, fristS: 30 });
+    expect(setz(d0(), "abstandM", 31).fehler).toBe("wert_ausserhalb_regel");
+    expect(setz(d0(), "warngeberLinks", 1.5).fehler).toBe("wert_ausserhalb_regel");
+    expect(blattWertSetzen(d0(), { blatt: "Gleis 99", feld: "abstandM", wert: 27, akteur: A, zeit: "x" }).fehler).toBe("blatt_unbekannt");
+    expect(setz({ ...d0(), archiv: true }, "abstandM", 27).fehler).toBe("archiv_nur_lesen");
+    const z = setz(d0(), "zentraleOrt", "km 12,700 feldseitig").dossier;
+    expect(planVon(z).blaetter[0].zentrale).toBe("km 12,700 feldseitig");
+    expect(z.spur.at(-1)).toMatchObject({ aktion: "blatt_wert_gesetzt", blatt: BLATT, feld: "zentraleOrt", von: A });
+  });
+
+  it("modellErsetzen garde le dossier ; pruefungAbschliessen sans Prüfliste ouverte reste possible", () => {
+    const d = d0();
+    const r = modellErsetzen(d, { modell: { ...d.modell, herkunft: "ergaenzt" }, akteur: A, zeit: "2026-03-03T10:00:00.000Z" });
+    expect(r.dossier).toMatchObject({ id: "d-1", modell: { herkunft: "ergaenzt" } });
+    expect(r.dossier.spur.at(-1).aktion).toBe("modell_ersetzt");
+    expect(modellErsetzen(d, { modell: { ...d.modell, kopf: { nummer: "ANDERS" } }, akteur: A, zeit: "x" }).fehler).toBe("anderer_sicherungsplan");
+    expect(pruefungAbschliessen(d, { akteur: { id: "u-2", name: "B" }, zeit: "x", ergebnis: "geprueft" }).fehler).toBe("falscher_zustand");
   });
 });

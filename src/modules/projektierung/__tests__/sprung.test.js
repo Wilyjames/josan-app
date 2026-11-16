@@ -4,9 +4,10 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   SPRUNG_ANSICHT, SPRUNG_FRIST_MS, _sprungLeeren, springen, sprungAbonnieren, sprungAnfordern, sprungAnsehen,
-  sprungAusMeldung, sprungEintrag, sprungNehmen, sprungZiel,
+  sprungAusMeldung, sprungEintrag, sprungNehmen, sprungZiel, projektierungTitel,
 } from "../sprung.js";
-import { PROJEKTIERUNG_ANSICHT } from "../schalter.js";
+import { MENUE_EINTRAG, PROJEKTIERUNG_ANSICHT, SCHALTER_KEY } from "../schalter.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
 
 beforeEach(() => _sprungLeeren());
 
@@ -93,5 +94,21 @@ describe("la cible d'un clic de cloche (prêt, pas posé)", () => {
     expect(sprungAusMeldung({ typ: "lv_alarm", ziel: { view: "projekte" } }, sicher, true)).toBe(sicher);
     expect(sprungAusMeldung(null, null, true)).toBeNull();
     expect(sprungAnsehen()).toBeNull();
+  });
+});
+
+describe("le titre de la barre du haut (App.jsx, `label`)", () => {
+  it("clé éteinte : vide, comme avant, pour toute vue", () => {
+    _readFromFuerBank(null);
+    expect(projektierungTitel("projektierung")).toBe("");
+    expect(projektierungTitel("plan")).toBe("");
+  });
+  it("clé allumée : le mot du menu pour la vue du module, et rien pour les autres vues", () => {
+    _readFromFuerBank({ [SCHALTER_KEY]: "an" });
+    try {
+      expect(projektierungTitel("projektierung")).toBe(MENUE_EINTRAG);
+      expect(projektierungTitel("plan")).toBe("");
+      expect(projektierungTitel(undefined)).toBe("");
+    } finally { _readFromFuerBank(null); }
   });
 });

@@ -1,6 +1,6 @@
 # KONZEPT Projektierung : du SiPla à la Projektierung ATWS, automatiquement
 
-Version 4 du 16.11.2026 (le module complet sur la base du 16.11 : section 12 ter). Version 3 : la généralisation (section 12 bis). Version 2 après relecture complète page par page, tenue à jour pendant la construction : les sections 10, 10 bis et 13 disent ce qui est écrit et ce qui reste.
+Version 5 du 16.11.2026, soir (toutes les parties livrées le 16.11, ce que chacune fait et ne fait pas, la fiche des clés et des droits, les ordres du propriétaire et où chacun est tenu, la lecture rendue évidente et la KI en option : sections 10 à 13, en particulier 12 quater). Version 4 : le module complet sur la base du 16.11 (section 12 ter). Version 3 : la généralisation (section 12 bis). Version 2 après relecture complète page par page, tenue à jour pendant la construction : les sections 10, 10 bis et 13 disent ce qui est écrit et ce qui reste.
 
 ## 0 Le Wortlaut qui fait foi
 
@@ -302,8 +302,10 @@ src/modules/projektierung/
   dossier.js           états, saisies signées, alertes acquittées, contrôle à deux            [écrit]
   hinweisText.js       la phrase d'écran de chaque alerte                                     [écrit]
   components/ProjektierungBereich.jsx   le premier écran                                      [écrit]
-  repository.js        lecture/écriture sur la table du module                                [à faire]
-  components/          Pruefung, Zeichnung (dessin sur plan), boutons dans la Schicht         [à faire]
+  repository.js        lecture/écriture des clés du module (KV, section 10 quater)            [écrit]
+  lesebericht.js       ce qui a été lu, où, avec quelle certitude (section 12 quater)         [écrit, V5]
+  kiHilfe.js           la KI en option, éteinte par défaut : propositions seulement           [écrit, V5]
+  components/          une section par partie (section 12 quater), montées par ProjektierungBereich.jsx [écrit]
   __tests__/
 ```
 
@@ -359,7 +361,9 @@ Le reste du tableau de la section 10 bis (droits d'écriture, Verlauf, notificat
 
 ## 10 quater Le stockage : clés, sauvegarde, droits
 
-Accord d'intégration du 16.11.2026 : stockage en KV maintenant, tables plus tard (avec la migration de droits). Le SQL préparé pour ces tables est rangé hors des migrations : `docs/projektierung/sql-vorbereitet/`. Aucune migration n'est livrée par ce lot.
+Accord d'intégration du 16.11.2026 : stockage en KV maintenant, tables plus tard. Le SQL préparé pour ces tables est rangé hors des migrations : `docs/projektierung/sql-vorbereitet/`.
+
+**Fiche des droits (Version 5).** La migration `supabase/migrations/20261116100000_projektierung_kv_rechte.sql` pose le droit serveur `schreiben.plan` sur les trois clés ci-dessous (l'index, le Regelwerk, la famille `projektierung:dossier:*`) ; elle n'allume aucune clé. Le brief de consolidation la disait « écrite mais non commitée » ; au moment de cette version, `git log` la montre dans le commit 50fbc1485f (avec la sortie d'usine de `src/modules/demo/global.js` et le SQL préparé). Elle n'est appliquée sur aucune base par ce lot : au propriétaire de la jouer. Le mur de la démo globale (`src/lib/storage.js`, `inDemoWelt`) connaît désormais le préfixe `projektierung:` dans l'arbre de travail (modification non commitée à cette heure) ; sans elle, en démo globale, un dossier s'écrirait dans le monde réel.
 
 | Clé | Contenu | Lit | Écrit |
 |---|---|---|---|
@@ -377,11 +381,20 @@ La famille des dossiers ne porte pas le préfixe `state:` : le garde-fou de sauv
 
 ## 11 Ce que le module ne fait pas encore
 
-- **Le droit serveur du stockage.** Les dossiers s'enregistrent (section 10 quater), mais leurs clés ne sont encore dans aucune matrice de droits du serveur : tant que la migration de droits (lot à part) n'est pas posée, la clé `projektierung:modul` reste éteinte en production. La sortie d'usine ne vide pas encore les dossiers (`modules/demo/global.js` n'est pas touché).
-- **Les branchements de la section 10 bis** (bouton dans la Schicht, notifications, registre des documents, besoin de matériel, contrôle de l'effectif) : ils touchent des fichiers partagés et restent à poser.
-- **Le dessin dans le PDF.** La Projektierung dessinée sur le Lageplan existe à l'écran ; la feuille PDF garde son schéma synthétique à l'échelle.
+État à la Version 5 (16.11.2026, soir). Ce qui suit est vrai dans le code ; ce qui n'a pas été vu à l'écran le dit.
+
+- **Clé éteinte en production.** Tant que la migration de droits n'est pas appliquée et que `projektierung:modul` n'est pas allumée, rien du module n'apparaît. Les composants posés hors de l'écran du module (Schicht, cloche, Wochenplan) sont éteints avec elle.
+- **Branchements en attente d'une ligne** : `ablage.js` (`blattAblegen`) n'est appelé par personne (le bouton PDF ne range pas encore la feuille au registre) ; `meldungen.js` n'envoie rien tant que l'appelant n'est pas posé ; l'écriture du besoin de matériel au Wochenplan n'a pas de chemin exporté ; la puce « Beispiel » de l'en-tête manque.
+- **Le dessin dans le PDF** : les symboles libres du Lageplan (`freiSymbol`) ne sont pas exportés ; la feuille garde son schéma synthétique.
+- **Contrôles posés mais non câblés** : `A08_GRENZEN`, `A08_REGELN`, `HERSTELLERWERTE` (agent cœur) sont écrits, aucun contrôle ne les lit encore.
+- **Temps de montage** : `haus.aufbau.montageMinuten` n'existe nulle part ; le temps de montage est toujours vide.
+- **Saisie du nombre de Warngeber par feuille** : `blattOptionen` ne rend que l'état, le Planer et le Prüfer ; la saisie manuelle qui passerait devant le calcul (« punktuelle Warnung » 1 + 1) n'est pas faite.
+- **Dette de textes** : 27 phrases-fonctions rendent encore « undefined » ou « NaN » sur un Hinweis vide (liste dans `schirm.test.js`) ; une dizaine d'appelants passent encore le code seul au lieu du Hinweis entier ; huit codes portent le même nom dans deux parties (à arbitrer).
+- **Doublons à arbitrer** : `faplan_*` (weitereProjektierungen.js) contre `fa_*` (faPlanung.js), et deux saisies des ouvertures de Feste Absperrung.
 - **L'écriture dans le SiPla-Workflow de la DB** : pas d'accès ; l'app prépare les valeurs à recopier.
-- **Les SiPla scannés** ou d'un autre Vordruck que 132.0118V10 : refusés avec le motif.
+- **Les SiPla scannés** ou d'un autre Vordruck que 132.0118V10 : la lecture ne les comprend pas ; la saisie à la main (`ManuellErfassung.jsx`) s'ouvre, pré-remplie de ce qui a pu être lu.
+- **La KI** : l'interface existe, éteinte ; aucun fournisseur n'est branché (section 12 quater, partie lesung).
+- **Non vérifié à l'écran par cette version** : le Lesebericht et l'interrupteur de la KI ne sont pas encore montés dans `ProjektierungBereich.jsx` ; ils n'ont été vus que par leurs bancs.
 - **Ce qu'aucune source publique ne donne** reste une saisie, jamais une valeur devinée : voir la section 12 ter.
 
 ## 12 Questions au propriétaire
@@ -405,6 +418,9 @@ Chaque réponse fixe une règle du module. En attendant, la valeur par défaut i
 15. **Annäherungsstrecke qui dépasse le tronçon de 2.2** (NW1-26-03688, côté gare) : garde-t-on la vitesse de 2.9, ou faut-il la vitesse du tronçon voisin ? (défaut : vitesse de 2.9, avec une alerte)
 
 16. **Matériel** : quels articles du catalogue correspondent à la centrale, aux Warngeber et aux Handschalter ? Le catalogue n'a aujourd'hui que quatre articles ATWS comptés au mètre. (défaut : le besoin est écrit en clair sur le Kasten, sans réserver d'article)
+
+17. **KI-Hilfe** — *demandé le 16.11.2026 : « Faut-il une KI pour analyser en profondeur le Sicherungsplan ? Peut-on avoir une option pour ajouter une KI gratuite ? », puis « ça doit être en option ».* Réponse posée : la lecture du Vordruck reste déterministe ; la KI est une option, éteinte, qui ne fait que proposer (section 12 quater). **Reste ouvert** : faut-il une fonction serveur dédiée sur la passerelle gratuite de la maison (Cloudflare Workers AI), et la frontière des données (CH13, « aucun modèle » en V5 §15 contre l'appel du 27.10) le permet-elle pour un Sicherungsplan qui porte des noms ?
+18. **Ausschlusskriterien** : un plan du corpus a une mesure plus basse choisie sans critère lu pour une mesure au-dessus (`lesung_ausschluss_begruendung_fehlt`, information). Oubli du plan ou case mal lue : non vérifié sur la page.
 
 La question de la version 1 sur « Ro 5 » ou « Wa 2 » est résolue par la lecture : c'est l'édition du formulaire qui fixe le libellé.
 
@@ -513,6 +529,43 @@ Ce qui reste une saisie, faute de source publique (à fournir par le propriétai
 5. Les limites de fermeture et la pose des Sh 2 : la Betra décide ; le module calcule où ils tomberaient.
 6. Le nombre de Warngeber : la règle de la maison (longueur ÷ écart) et la figure officielle de pose (un de plus au-delà du chantier) diffèrent ; les deux nombres sont montrés.
 
+## 12 quater Les parties livrées le 16.11.2026 (Version 5)
+
+Le module a été construit le 16.11.2026 par parties, chacune dans ses fichiers, avec ses bancs, puis montée dans `components/ProjektierungBereich.jsx` (en-tête de la maison, Bereiche et Reiter). Chaque partie garde ses saisies dans UN champ de `dossier.optionen` portant son nom (inscrit dans `DOSSIER_ANGABEN_FREI`, dossier.js) et ses phrases dans `hinweisText<Partie>.js`, étalées dans `HINWEIS_TEXT`. État au soir : le module entier passait ses bancs (52 fichiers, 1278 bancs) avant la vague de consolidation ; le corpus redonne les 23 tableaux 3.1 signés, 0 écart.
+
+| Partie | Ce qu'elle fait | Ce qu'elle NE fait PAS |
+|---|---|---|
+| cœur (`regeln.js`, `logic.js`, `regelwerk.js`) | Décision par mesure, Annäherungsstrecke, côtés, tableau 3.1 ; 150 m d'office pour l'AGL mesure 4 avec Handschalter et machine ; Warngeber = ⌈Annäherungsstrecke ÷ Abstand⌉ (défaut `warngeberZaehlung: "annaeherung"`) | `A08_*`, `HERSTELLERWERTE` non câblés en contrôles |
+| handschalter (+ `weichen.js`) | Un point d'enclenchement (HS ou TD) par itinéraire par aiguille, avec sa propre Annäherungsstrecke ; postes ZFS | La position fine sur le Lageplan reste à vérifier à l'écran |
+| aufbau, akustik, protokolle | Plan de pose, protocoles, audibilité du Warnsignal | Temps de montage (paramètre inexistant) |
+| betra, lf, sonder, fa | Betra et La, Lf-Signalisierung, cas particuliers (Weichenbereich…), Feste Absperrung | Doublons FA à arbitrer |
+| bedarf, kalkulation | Besoin de matériel (avec lager), calcul de prix | Écriture au Wochenplan sans chemin exporté |
+| wochenplan, coque, einweisung | Lien Schicht ↔ dossier, tableau du Wochenplan, saut depuis la Schicht, fiche d'Einweisung | Notifications non envoyées tant que `meldungen.js` n'est pas appelé |
+| dossier, index, austausch | Versions, quittances, reprise d'une nouvelle lecture, modèle, export/import CSV, liste des dossiers | `indexNeuAufbauen` à jouer une fois sur les données existantes |
+| pdf, streckenband, lageplan | Dossier PDF, Streckenband A3, dessin automatique | Rangement au registre (`ablage.js`) non appelé ; symboles libres non exportés |
+| manuell, beispiel, pruefliste, rechenweg | Saisie à la main, exemples, Prüfliste du Vordruck, Rechenweg chiffre par chiffre | Puce « Beispiel » de l'en-tête |
+| serveur | Migration de droits, sortie d'usine, SQL préparé (section 10 quater) | Non appliquée sur une base |
+| **lesung (V5)** | `lesebericht.js` et `LeseberichtAbschnitt.jsx` : chaque rubrique avec valeur, page, état (sicher gelesen, unsicher, nicht gefunden, von Hand korrigiert, von Hand erfasst ; « ohne Fundstelle » pour un plan lu avant), les rubriques qui pilotent le calcul en tête, les cases douteuses avec leur part d'encre. Lecture plus profonde, en champ neuf `modell.lesung` (option `siplaModell(seiten, { mitLesung: true })`) : sens des circulations (« Ja, aus beiden »), Ausschlusskriterien des blocs 2.1/2.2 rattachés à leur mesure, durée des travaux par voie et en 1.4, Betriebsstellen « von … nach ». `kiHilfe.js`, `KiHilfeEinstellung.jsx` : la KI en option | Ne change aucun champ existant du modèle ; ne lit pas les km des limites de Betriebsstelle (le Vordruck ne les porte pas) ; aucun fournisseur de KI branché ; pas encore monté à l'écran |
+
+**Les ordres du propriétaire du 16.11.2026 et où chacun est tenu.**
+
+| Ordre | Où | État |
+|---|---|---|
+| Seuls Zöllner et Schweizer Electronic, en Handschalter (HFE) ou détection technique (TD) | `systeme.js`, `parameterUebersicht.js` (source « DB-Freigabeliste ATWS (Zöllner, Schweizer Electronic) ») | Les profils des autres gammes existent encore dans `systeme.js` : la restriction aux deux marques n'est pas vérifiée par cette version |
+| HS/TD dépendent des Weichen, une AS par itinéraire | `weichen.js`, `handschalter.js`, `sonderfaelle.js` (bloc Weichenbereich) | Écrit ; non vérifié à l'écran par cette version |
+| Box = ⌈AS ÷ Abstand⌉ (420 ÷ 27 → 16 ; 60 km/h, 25 s → 420 m) | `regeln.js`, défaut `warngeberZaehlung: "annaeherung"` de `regelwerk.js`, `rechenweg.js` | Écrit (défaut basculé) |
+| Champs « en noir » saisis à la main, AS calculée, postes ZFS posés sur les rails | `handschalter.js`, `lageplanAuto.js`, `blattPlan.js` | Écrit ; pose sur les rails non vérifiée à l'écran |
+| En-tête de la maison avec sous-menus, « du concret », toutes les Anforderungen | `ModulKopf`, `ModulBereiche`, `parameterUebersicht.js`, Prüfliste | Fait |
+| Entrée de menu juste avant « Mein Konto » | `src/legacy/App.jsx` (lignes remplacées une pour une) | Fait |
+| « Tout le module relié au Wochenplan et à toute l'application » | `wochenplan*.js`, `SchichtProjektierung.jsx`, `sprung.js`, `verbindung.js` | Lignes à poser dans App.jsx et SchichtDetail.jsx (brief d'intégration) |
+| KI : « ça doit être en option » | `kiHilfe.js` : trois verrous (`haus.ki.an`, fournisseur autre que « aus », `smart.kein_modell` pas sur « ein ») | Éteinte ; aucun appel réseau (banc) |
+
+**La KI en option : ce qu'elle apporterait, ce qu'elle n'apporte pas.** Le Vordruck 132.0118V10 du SiPla-Workflow est un PDF texte : la lecture déterministe est exacte et vérifiable (23 tableaux signés retrouvés sur 23), une KI n'y ajouterait rien et pourrait y ajouter des erreurs. Une KI aiderait vraiment pour : un plan **scanné** (image sans texte : il faut d'abord une reconnaissance de caractères, que le module n'a pas) ; les **annexes en image** (Lageplan, plan de voies) où elle peut proposer des km, des noms d'aiguilles ou de signaux — à vérifier toujours ; les **textes libres** (2.13, 2.14, 2.16, 3.4) où elle peut résumer ou repérer une contrainte. Elle n'apporte rien au calcul (Annäherungsstrecke, Warngeber, tableau 3.1 : des règles écrites), et ne peut rien décider : elle propose, une personne accepte une valeur à la fois (`korrigieren`, trace « Vorschlag der KI übernommen » dans le fil). La passerelle gratuite de la maison existe (`supabase/functions/assistent-ki`, Cloudflare Workers AI) mais n'a qu'un métier (reformuler une phrase de 400 signes) ; s'en servir ici demande une fonction serveur neuve. Un Sicherungsplan porte des noms : la phrase de protection des données le dit avant l'allumage.
+
+**Sources neuves de la Version 5.** Le Vordruck 132.0118V10 lui-même, relu pour la colonne « Ausschlusskriterium » (titres centrés à x ≈ 137 et 403, cases des mesures à x ≈ 61–105, cases des critères à x ≈ 317) et la ligne « Dauer der Arbeiten » ; les mesures sur le corpus (hors dépôt, rien n'en est recopié) : « Fahrten » ne porte que « Nein » ou « Ja, aus beiden » ; la case « persönliche Warnung (derzeit nicht zugelassen) » est cochée sur tous les blocs 2.1 lus ; sur les 41 fichiers lus, 8 cases douteuses, toutes dans des pages d'annexe, aucune dans le formulaire.
+
+**Questions encore ouvertes** : section 12, questions 1 à 5, 7 à 11, 13 à 18 ; section 12 bis « Ce qui reste ouvert » ; section 12 ter, liste des saisies faute de source.
+
 ## 13 Ordre de construction
 
 1. `regeln.js`, `logic.js` et `pruefungen.js` avec leurs bancs (le calcul, prouvé sur les 20 valeurs et les cas de côté). **Fait.**
@@ -521,7 +574,10 @@ Ce qui reste une saisie, faute de source publique (à fournir par le propriétai
 4. `blatt.js`, `blattPlan.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique à l'échelle. **Fait** : une feuille sort pour chacun des 19 cas du corpus.
 5. Les écrans, derrière la clé éteinte. **Fait** : dossier, réglages, système et matériel, autres Projektierungen, dessin, Lf (section 12 ter). Les branchements de la section 10 bis restent à poser.
 5 bis. La généralisation (section 12 bis) : tableaux officiels, paramètres, toutes les mesures du catalogue, Feste Absperrung, signalisation Lf, et leurs réglages à l'écran. **Fait** : 197 bancs dans le module, les 23 tableaux signés toujours conformes.
-6. Le stockage. **Fait** en KV (section 10 quater) ; le droit serveur et les tables viennent avec la migration de droits, lot à part.
+6. Le stockage. **Fait** en KV (section 10 quater) ; la migration de droits est écrite (commit 50fbc1485f), non appliquée ; les tables viennent plus tard.
 7. Le dessin sur plan : fond, pictogrammes, déplacement, calage. **Fait** à l'écran ; son report dans la feuille PDF reste à faire.
+
+8. Les parties du 16.11.2026 (section 12 quater). **Fait**, montées à l'écran derrière la clé ; restent les lignes à poser hors du module (section 11).
+9. La lecture rendue évidente (Lesebericht) et la KI en option. **Fait** en calcul et composants, avec bancs ; montage à l'écran et fournisseur de KI à faire.
 
 Les étapes 1 à 4 donnent déjà, hors écran, un SiPla en entrée et une feuille juste en sortie.

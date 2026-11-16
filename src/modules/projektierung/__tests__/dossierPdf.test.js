@@ -113,7 +113,7 @@ describe("③ les cas", () => {
       { titel: "Streckenband", seiten: async () => fremd.save() },
       { titel: "Protokoll", seiten: async () => { throw new Error("en chantier"); } },
     ];
-    const r = await dossierPdfBericht(pdfLib, { dossier, zusatzTeile }, { teile: { [TEIL.BLAETTER]: false, [TEIL.REGELN]: false, [TEIL.WEITERE]: false, [TEIL.WARNSYSTEM]: false, [TEIL.TABELLE31]: false, [TEIL.LAGEPLAENE]: false } });
+    const r = await dossierPdfBericht(pdfLib, { dossier, zusatzTeile }, { teile: { [TEIL.BLAETTER]: false, [TEIL.REGELN]: false, [TEIL.WEITERE]: false, [TEIL.WARNSYSTEM]: false, [TEIL.TABELLE31]: false, [TEIL.LAGEPLAENE]: false, [TEIL.BEDARF]: false } });
     expect(r.inhalt.map((t) => t.titel)).toEqual(["Deckblatt", "Streckenband", "Hinweise und Quittungen", "Unterschriften"]);
     expect(r.inhalt[1]).toMatchObject({ seite: 2, seiten: 2 });
     expect(r.fehlend.find((f) => f.titel === "Protokoll").grund).toBe("konnte nicht erzeugt werden");

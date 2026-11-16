@@ -12,7 +12,7 @@ import { describe, it, expect } from "vitest";
 import { Buffer } from "node:buffer";
 import { deflateSync } from "node:zlib";
 import { PDFDocument, StandardFonts } from "pdf-lib";
-import { KASTEN_AN, KASTEN_AUS, KASTEN_UNKLAR, kastenZustand, siplaSeiten, tintenAnteil, zeilenBilden } from "../siplaLesen.js";
+import { ANTEIL_AN, ANTEIL_AUS, KASTEN_AN, KASTEN_AUS, KASTEN_UNKLAR, kastenZustand, siplaSeiten, tintenAnteil, zeilenBilden } from "../siplaLesen.js";
 
 const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
 
@@ -138,5 +138,32 @@ describe("③ le PDF relu par pdf.js", () => {
     expect(seiten[1].zeilen.map((z) => z.text)).toEqual(["Geschwindigkeit [km/h]  |  110"]);
     expect(seiten[1].bilder).toHaveLength(1);
     expect(seiten[1].bilder[0]).toMatchObject({ breite: 300, hoehe: 200 });
+  }, 30000);
+});
+
+describe("④ 16.11.2026 · une case douteuse : ce qui a été vu est gardé", () => {
+  it("part d'encre et position, dans la liste et sur la page ; une page sans doute n'a pas le champ", async () => {
+    // Un cadre épais : ≈ 34 % d'encre, entre les deux seuils.
+    const zweifel = kastenBild(false, 16);
+    const anteil = tintenAnteil(zweifel);
+    expect(anteil).toBeGreaterThan(ANTEIL_AUS);
+    expect(anteil).toBeLessThan(ANTEIL_AN);
+    const doc = await PDFDocument.create();
+    const schrift = await doc.embedFont(StandardFonts.Helvetica);
+    const bild = await doc.embedPng(png(zweifel));
+    const p1 = doc.addPage([595, 842]);
+    p1.drawText("4", { x: 30, y: 700, size: 9, font: schrift });
+    p1.drawImage(bild, { x: 40, y: 698, width: 9, height: 9 });
+    p1.drawText("ATWS", { x: 52, y: 700, size: 9, font: schrift });
+    const p2 = doc.addPage([595, 842]);
+    p2.drawText("Seite ohne Kästchen", { x: 30, y: 700, size: 9, font: schrift });
+    const { seiten, unklareKaestchen } = await siplaSeiten(pdfjs, await doc.save());
+    expect(seiten[0].zeilen.map((z) => z.text)).toEqual([`4 ${KASTEN_UNKLAR} ATWS`]);
+    expect(unklareKaestchen).toHaveLength(1);
+    expect(unklareKaestchen[0]).toMatchObject({ seite: 1, x: 40, y: 698 });
+    expect(unklareKaestchen[0].anteil).toBeCloseTo(anteil, 2);
+    expect(Math.abs(unklareKaestchen[0].ym - seiten[0].zeilen[0].y)).toBeLessThanOrEqual(6);
+    expect(seiten[0].unklareKaestchen).toEqual(unklareKaestchen);
+    expect("unklareKaestchen" in seiten[1]).toBe(false);
   }, 30000);
 });

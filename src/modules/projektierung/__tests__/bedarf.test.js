@@ -77,13 +77,14 @@ describe("③ la réserve", () => {
     expect(BEDARF_PARAMETER.reserveStueck.wert).toBe(0);
     const { liste } = rechne(GEMISCHT);
     expect(liste.summe.reserve).toBe(0);
-    expect(pos(liste, "warngeber_funk").mengeMitReserve).toBe(2);
+    expect(pos(liste, "warngeber_funk").mengeMitReserve).toBe(28); // ngl1 110 km/h : AS 840 m, ⌈840 ÷ 30⌉ = 28
   });
   it("+10 % arrondi vers le haut, +1 pièce pour ce qui se compte à la pièce", () => {
     expect(reserveVon(2, "Stück", { reserveProzent: 10, reserveStueck: 1 })).toBe(2);
     expect(reserveVon(600, "Meter", { reserveProzent: 10, reserveStueck: 1 })).toBe(60);
     const { liste } = rechne(GEMISCHT, { bedarf: { reserveProzent: 10, reserveStueck: 1 } });
-    expect(pos(liste, "warngeber_funk")).toMatchObject({ menge: 2, reserve: 2, mengeMitReserve: 4 });
+    // 28 Warngeber (⌈840 ÷ 30⌉) : ⌈28 × 1,1⌉ − 28 = ⌈30,8⌉ − 28 = 3, + 1 pièce = 4 → 32
+    expect(pos(liste, "warngeber_funk")).toMatchObject({ menge: 28, reserve: 4, mengeMitReserve: 32 });
     expect(pos(liste, "fa_meter")).toMatchObject({ menge: 600, reserve: 60, mengeMitReserve: 660 });
     expect(pos(liste, "atws_strecke").reserve).toBe(0);
   });

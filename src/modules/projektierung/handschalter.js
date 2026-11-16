@@ -24,6 +24,9 @@
 //  renvoie au contrôle sur place.
 // ============================================================
 
+import { weichenPlan } from "./weichen.js";
+import { A08_REGELN } from "./systeme.js";
+
 const V10 = "Vordruck 132.0118V10";
 
 /** Les cases du Vordruck qui disent « Handschalter », avec leur source. */
@@ -35,7 +38,7 @@ export const HS_FELD = Object.freeze({
 /** Les règles que ce fichier applique, chacune avec sa source (comme regelwerk.js). */
 export const HS_REGEL = Object.freeze({
   // Le poste à Handschalter se tient au Beginn der Annäherungsstrecke.
-  postenAmBeginn: Object.freeze({ wert: true, quelle: "Projektierungsblatt der Firma, Legende: HFE = Sicherungsposten mit Handschalter am Beginn der Annäherungsstrecke (blattWortlaut.js)" }),
+  postenAmBeginn: Object.freeze({ wert: true, quelle: "Projektierungsblatt der Firma, Legende: HFE = Sicherungsposten mit Handschalter am Beginn der Annäherungsstrecke " }),
   // Un Handschalter par point d'enclenchement.
   jeEinschaltstelle: Object.freeze({ wert: 1, quelle: `Stückliste des Projektierungsblattes: je Einschaltstelle ein Handschalter (${V10}, 2.2 Nr. 5)` }),
   // Sans vue sur le Beginn der Annäherungsstrecke, la mesure est exclue.
@@ -45,7 +48,7 @@ export const HS_REGEL = Object.freeze({
 });
 
 /** Les sigles de la maison sur la feuille. */
-export const HS_KUERZEL = Object.freeze({ posten: "ZFS", zentrale: "ZP", handschalter: "HS", warngeber: "WG" });
+export const HS_KUERZEL = Object.freeze({ posten: "ZFS", zentrale: "ZP", handschalter: "HS", warngeber: "WG", detektion: "TD" });
 export const RICHTUNG = Object.freeze({ A: "A", B: "B" });
 export const VERBINDUNG = Object.freeze(["kabel", "funk"]);
 
@@ -107,9 +110,10 @@ export function handschalterErkennung(modell, plan) {
  *   }
  * @returns {{ erkennung, zeilen: Array, anzahlHandschalter: number, blaetter: Array, hinweise: Array<{code:string}> }}
  */
-export function handschalterPlan(modell, plan, eingaben, { haus } = {}) {
-  void haus; // aucun réglage de la maison n'entre ici pour l'instant
+export function handschalterPlan(modell, plan, eingaben, { haus, einschaltstellenMax = null, ausschaltstellen = null } = {}) {
   const e = eingaben && typeof eingaben === "object" ? eingaben : {};
+  // Les itinéraires par aiguilles (weichen.js) : un point de plus par itinéraire et par côté.
+  const weichen = weichenPlan(modell, plan, e, { haus, einschaltstellenMax });
   const erkennung = handschalterErkennung(modell, plan);
   const hinweise = [...erkennung.hinweise];
   const gleise = (modell && Array.isArray(modell.gleise) ? modell.gleise : []);
@@ -119,7 +123,9 @@ export function handschalterPlan(modell, plan, eingaben, { haus } = {}) {
   const blaetter = [];
 
   alle.forEach((b, blatt) => {
-    if (!b || b.einschaltArt !== "handschalter" || !b.links || !b.rechts) return;
+    if (!b || !["handschalter", "technisch"].includes(b.einschaltArt) || !b.links || !b.rechts) return;
+    const td = b.einschaltArt === "technisch";
+    const wb = weichen.blaetter.find((x) => x.blatt === blatt) || null;
     const seiten = [["links", b.links], ["rechts", b.rechts]];
     if (!seiten.every(([, s]) => zahl(s.km) && zahl(s.annaeherungsstreckeM))) { hinweise.push({ code: "hs_blatt_km_fehlt", blatt }); return; }
     const kmKlein = Math.min(b.links.km, b.rechts.km);
@@ -155,37 +161,83 @@ export function handschalterPlan(modell, plan, eingaben, { haus } = {}) {
       if (andereBetriebsstelle) hinweise.push({ code: "hs_einschaltpunkt_andere_betriebsstelle", blatt, richtung, km: einschaltKm });
       const vonNach = Array.isArray(b.vonNach) ? b.vonNach[seite === "links" ? 0 : 1] ?? null : null;
       const zeile = {
-        id: `${blatt}_${richtung}`, blatt, seite, richtung, gleis: key, kurz: key ? gleisKurz(key) : `Bl. ${blatt + 1}`, name: s.gleis || null,
+        id: `${blatt}_${richtung}`, einschaltung: b.einschaltArt, fahrweg: null, gemeinsam: false, lage: "arbeitsgleis", blatt, seite, richtung, gleis: key, kurz: key ? gleisKurz(key) : `Bl. ${blatt + 1}`, name: s.gleis || null,
         vKmh: g && zahl(g.vArbeitKmh) ? g.vArbeitKmh : null,
         annaeherungsstreckeM: s.annaeherungsstreckeM, grenzeKm: s.km, einschaltKm, vonNach,
-        posten: { art: "sicherungsposten_mit_handschalter", kuerzel: HS_KUERZEL.posten, km: einschaltKm, quelle: HS_REGEL.postenAmBeginn.quelle },
-        sicht: { gefordert: true, aufKm: einschaltKm, geprueft: false, quelle: HS_REGEL.sichtAufBeginn.quelle },
-        handschalter: HS_REGEL.jeEinschaltstelle.wert,
+        posten: td ? { art: "technische_detektion", kuerzel: HS_KUERZEL.detektion, km: einschaltKm, quelle: null }
+          : { art: "sicherungsposten_mit_handschalter", kuerzel: HS_KUERZEL.posten, km: einschaltKm, quelle: HS_REGEL.postenAmBeginn.quelle },
+        sicht: { gefordert: !td, aufKm: einschaltKm, geprueft: false, quelle: td ? null : HS_REGEL.sichtAufBeginn.quelle },
+        handschalter: td ? 0 : HS_REGEL.jeEinschaltstelle.wert, detektion: td ? 1 : 0,
         verbindung: { art: verbindung, zentraleKm, laengeM: Math.round(Math.abs(einschaltKm - zentraleKm) * 1000), zentraleAngenommen: zWahl == null },
         ausserhalbPlan, andereBetriebsstelle,
-        etikett: `${HS_KUERZEL.handschalter} ${key ? gleisKurz(key) : `Bl. ${blatt + 1}`} Ri. ${richtung} km ${einschaltKm.toFixed(3).replace(".", ",")}`,
+        etikett: `${td ? HS_KUERZEL.detektion : HS_KUERZEL.handschalter} ${key ? gleisKurz(key) : `Bl. ${blatt + 1}`} Ri. ${richtung} km ${einschaltKm.toFixed(3).replace(".", ",")}`,
       };
       if (zeile.vKmh == null) hinweise.push({ code: "hs_geschwindigkeit_fehlt", blatt, richtung });
       eigene.push(zeile);
       zeilen.push(zeile);
+      // Les itinéraires saisis de ce côté : chacun son point, sauf s'il est commun.
+      for (const p of (wb ? wb.punkte : []).filter((x) => x.seite === seite)) {
+        const km = p.beginnKm;
+        const fz = {
+          ...zeile, id: `${blatt}_${richtung}_${p.fahrweg}`, fahrweg: p.fahrweg, fahrwegName: p.name, gemeinsam: p.gemeinsam, lage: p.lage,
+          vKmh: p.vKmh, annaeherungsstreckeM: p.annaeherungsstreckeM, einschaltKm: km, weicheKm: p.weicheKm, restM: p.restM ?? null,
+          vonNach: p.vonNach || zeile.vonNach, kurz: p.name, name: p.name,
+          posten: { ...zeile.posten, km }, sicht: { ...zeile.sicht, aufKm: km },
+          handschalter: p.gemeinsam || td ? 0 : 1, detektion: p.gemeinsam || !td ? 0 : 1,
+          verbindung: { ...zeile.verbindung, laengeM: zahl(km) ? Math.round(Math.abs(km - zentraleKm) * 1000) : null },
+          ausserhalbPlan: zahl(km) && zahl(e.planKmVon) && zahl(e.planKmBis) ? km < Math.min(e.planKmVon, e.planKmBis) || km > Math.max(e.planKmVon, e.planKmBis) : null,
+          andereBetriebsstelle: null,
+          etikett: `${td ? HS_KUERZEL.detektion : HS_KUERZEL.handschalter} ${p.vonNach || p.name} km ${zahl(km) ? km.toFixed(3).replace(".", ",") : "?"}`,
+        };
+        eigene.push(fz);
+        zeilen.push(fz);
+      }
     }
     if (!mitGrenzenGesetzt(e) && ort && ort.ort && ort.ort !== "freie_strecke") hinweise.push({ code: "hs_betriebsstelle_pruefen", blatt });
     if (b.wanderndeBaustelle) hinweise.push({ code: "hs_wandernde_arbeitsstelle", blatt });
     blaetter.push({
       blatt, schutzgleise: b.schutzgleise || [], kmKlein, kmGross, absteigend, zentraleKm, zentraleAngenommen: zWahl == null,
-      wandernd: Boolean(b.wanderndeBaustelle), anzahlHandschalter: eigene.length,
+      wandernd: Boolean(b.wanderndeBaustelle), einschaltArt: b.einschaltArt,
+      anzahlHandschalter: eigene.reduce((n, z) => n + z.handschalter, 0), anzahlEinschaltstellen: eigene.filter((z) => !z.gemeinsam).length,
       warngeber: b.warngeber || null, warngeberKm: Array.isArray(b.warngeberKm) ? b.warngeberKm.filter(zahl) : null,
     });
+    hinweise.push(...ketteA08(b, blatt, { ausschaltstellen }));
   });
 
-  if (zeilen.length) {
+  hinweise.push(...weichen.hinweise);
+  const hfe = zeilen.filter((z) => z.einschaltung === "handschalter");
+  if (hfe.length) {
     hinweise.push({ code: "hs_sicht_vor_ort_pruefen" });
     if (!VERBINDUNG.includes(e.verbindung)) hinweise.push({ code: "hs_verbindung_waehlen" });
     if (!(zahl(e.planKmVon) && zahl(e.planKmBis))) hinweise.push({ code: "hs_plan_km_unbekannt" });
   } else if (erkennung.erkannt) hinweise.push({ code: "hs_erkannt_ohne_blatt" });
   else if (!erkennung.widerspruch) hinweise.push({ code: "hs_nicht_angekreuzt" });
 
-  return { erkennung, zeilen, blaetter, anzahlHandschalter: zeilen.reduce((n, z) => n + z.handschalter, 0), hinweise };
+  const stellen = zeilen.filter((z) => !z.gemeinsam);
+  return {
+    erkennung, zeilen, blaetter, weichen, hinweise,
+    anzahlHandschalter: zeilen.reduce((n, z) => n + z.handschalter, 0),
+    anzahlDetektion: zeilen.reduce((n, z) => n + z.detektion, 0),
+    anzahlPosten: stellen.filter((z) => z.einschaltung === "handschalter").length,
+    anzahlEinschaltstellen: stellen.length,
+  };
+}
+
+/**
+ * Longueur de chaîne contre la RRil 132.0118 A08 Abschnitt 1 (8) : 800 m,
+ * 830 m pour la première/dernière chaîne, 400 m quand la Warnung se reprend
+ * à la main (aucune Ausschaltstelle saisie). Des Hinweise, rien n'est coupé.
+ */
+export function ketteA08(b, blatt, e = {}) {
+  const laenge = b && zahl(b.ausdehnungM) ? b.ausdehnungM : null;
+  if (laenge == null) return [];
+  const aus = [];
+  const R = A08_REGELN;
+  if (laenge > R.ketteLaengeErsteLetzteMaxM.wert) aus.push({ code: "hs_kette_ueber_830", blatt, laengeM: laenge, maxM: R.ketteLaengeErsteLetzteMaxM.wert, quelle: R.ketteLaengeMaxM.stelle || null });
+  else if (laenge > R.ketteLaengeMaxM.wert) aus.push({ code: "hs_kette_800_830", blatt, laengeM: laenge });
+  const ausschalt = zahl(e.ausschaltstellen) ? e.ausschaltstellen : 0;
+  if (!ausschalt && laenge > R.ketteLaengeManuelleRuecknahmeMaxM.wert && laenge <= R.ketteLaengeErsteLetzteMaxM.wert) aus.push({ code: "hs_kette_ueber_400_manuell", blatt, laengeM: laenge });
+  return aus;
 }
 
 function mitGrenzenGesetzt(e) { return zahl(e.betriebsstelleKmVon) && zahl(e.betriebsstelleKmBis); }

@@ -90,7 +90,12 @@ export function annaeherungsstrecke(vKmh, fristS = sicherheitsfrist(), optionen 
   const mehr = optionen.zuschlagM ?? 0;
   if (!istZahl(vKmh) || vKmh <= 0) return { fehler: "geschwindigkeit_fehlt" };
   if (!istZahl(fristS) || fristS <= 0) return { fehler: "sicherheitsfrist_fehlt" };
-  const fertig = (r) => ({ ...r, meter: r.meter + mehr, fristS, verfahren, ...(mehr ? { zuschlagM: mehr } : {}) });
+  // Intermédiaires exposés pour le Rechenweg (16.11.2026) : `rohM` = v × t / 3,6 avant tout arrondi
+  // (la Gegenprobe d'une valeur lue), `weg` = le chemin pris, `zuschlagGrund` = pourquoi `zuschlagM`.
+  const fertig = (r, weg) => ({
+    ...r, meter: r.meter + mehr, fristS, verfahren, weg, rohM: istZahl(r.vStufeKmh) ? (r.vStufeKmh / 3.6) * fristS : null,
+    ...(mehr ? { zuschlagM: mehr, zuschlagGrund: optionen.zuschlagGrund ?? null } : {}),
+  });
 
   if (verfahren === "tabelle") {
     const durchgehend = ausTabelle(vKmh, fristS);
@@ -104,14 +109,14 @@ export function annaeherungsstrecke(vKmh, fristS = sicherheitsfrist(), optionen 
       // valeurs majorent la distance réelle ; la plus petite suffit.
       const ohne = ausTabelle(optionen.vOrtKmh, fristS);
       const r = !ohne.fehler && ohne.meter < la.meter ? ohne : la;
-      return fertig({ meter: r.meter, vStufeKmh: r.vTabelleKmh, vLaKmh: r.vLaTabelleKmh ?? null, fristTabelleS: r.fristTabelleS, quelle: r.quelle });
+      return fertig({ meter: r.meter, vStufeKmh: r.vTabelleKmh, vLaKmh: r.vLaTabelleKmh ?? null, fristTabelleS: r.fristTabelleS, quelle: r.quelle }, r === la ? "la_tabelle" : "tabelle");
     }
     if (durchgehend.fehler === "frist_ausserhalb_tabelle") {
       // Au-delà de 45 s le tableau s'arrête ; sa loi (v × t / 3,6) continue.
       const v = TABELLE_KMH.find((x) => x >= vKmh - 1e-9);
-      return fertig({ meter: zehner((v / 3.6) * fristS), vStufeKmh: v, fristTabelleS: null, ausserhalbTabelle: true, quelle: null });
+      return fertig({ meter: zehner((v / 3.6) * fristS), vStufeKmh: v, fristTabelleS: null, ausserhalbTabelle: true, quelle: null }, "tabelle_fortgesetzt");
     }
-    return fertig({ meter: durchgehend.meter, vStufeKmh: durchgehend.vTabelleKmh, fristTabelleS: durchgehend.fristTabelleS, quelle: durchgehend.quelle });
+    return fertig({ meter: durchgehend.meter, vStufeKmh: durchgehend.vTabelleKmh, fristTabelleS: durchgehend.fristTabelleS, quelle: durchgehend.quelle }, "tabelle");
   }
 
   if (vKmh > vMax) return { fehler: "geschwindigkeit_ueber_grenze", vMaxKmh: vMax };
@@ -119,7 +124,7 @@ export function annaeherungsstrecke(vKmh, fristS = sicherheitsfrist(), optionen 
   const vStufe = verfahren === "stufe" ? Math.ceil(vKmh / stufe - 1e-9) * stufe : vKmh;
   // Le millième retranché avant l'arrondi protège des restes binaires
   // (une valeur déjà ronde ne doit pas sauter à la dizaine suivante).
-  return fertig({ meter: zehner((vStufe / 3.6) * fristS), vStufeKmh: vStufe, quelle: null });
+  return fertig({ meter: zehner((vStufe / 3.6) * fristS), vStufeKmh: vStufe, quelle: null }, verfahren === "stufe" ? "stufe" : "formel");
 }
 
 /**
@@ -183,7 +188,8 @@ export function gleisRechnung(gleis, optionen = {}) {
 
   const raeumzeit = istZahl(gleis.raeumzeitS) ? gleis.raeumzeitS : gleis.art === "agl" ? w.raeumzeitAglS : w.raeumzeitNglS;
   if (!istZahl(raeumzeit)) return { fehler: "raeumzeit_fehlt" };
-  const zuschlag = w.sicherheitszuschlagS;
+  // Un Sicherheitszuschlag saisi pour la feuille de cette voie (dossier.js, blattWerte) passe devant.
+  const zuschlag = istZahl(gleis.zuschlagS) ? gleis.zuschlagS : w.sicherheitszuschlagS;
   const frist = sicherheitsfrist(raeumzeit, zuschlag);
   if (gleis.art === "agl" && v.raeumzeitMax && raeumzeit > w[v.raeumzeitMax]) hinweise.push("raeumzeit_ueber_grenze");
   if (v.ueberwachung && (frist < w.fristMinUeberwachungspostenS || frist > w.fristMaxUeberwachungspostenS)) hinweise.push("frist_ausserhalb_ueberwachungsposten");
@@ -205,7 +211,7 @@ export function gleisRechnung(gleis, optionen = {}) {
   if (plus.regel && zuschlag < A08_GRENZEN.handschalterAglZuschlagMinS.wert) hinweise.push("handschalter_agl_zuschlag_unter_15");
   const as = annaeherungsstrecke(gleis.vArbeitKmh, frist, {
     asVerfahren: w.asVerfahren, stufeKmh: w.stufeKmh, laVerfahren: w.laVerfahren, vOrtKmh: vOrt,
-    zuschlagM: plus.meter,
+    zuschlagM: plus.meter, zuschlagGrund: plus.grund ?? null,
   });
   if (as.fehler) return { fehler: as.fehler };
   if (as.ausserhalbTabelle) hinweise.push("as_ausserhalb_tabelle");
@@ -274,13 +280,17 @@ export function warngeberAnzahl(laengeM, abstandM = STANDARD.abstandWarngeberM, 
  * Annäherungsstrecke ÷ Abstand, arrondi à l'entier supérieur (420 m à 30 m → 14 ; à 27 m → 16).
  * Rend aussi les deux autres comptages quand la longueur du Warnbereich est connue.
  */
-export function warngeberNachAnnaeherung(annaeherungsstreckeM, abstandM = STANDARD.abstandWarngeberM, laengeM = null) {
+export function warngeberNachAnnaeherung(annaeherungsstreckeM, abstandM = STANDARD.abstandWarngeberM, laengeM = null, seiten = null) {
   if (typeof abstandM !== "number" || !(abstandM > 0)) return { fehler: "abstand_fehlt" };
   if (!istZahl(annaeherungsstreckeM) || annaeherungsstreckeM < 0) return { fehler: "annaeherungsstrecke_fehlt" };
   const gesamt = Math.max(1, Math.ceil(annaeherungsstreckeM / abstandM - 1e-9));
   const andere = istZahl(laengeM) && laengeM >= 0 ? warngeberAnzahl(laengeM, abstandM, "aufstellregel") : null;
+  // Répartition par sens : la somme des deux est le total ; le côté à la plus longue AS
+  // prend le Warngeber de plus quand le total est impair (`seiten` = { links, rechts } en m).
+  const mehr = Math.ceil(gesamt / 2);
+  const linksMehr = !seiten || !(seiten.rechts > seiten.links);
   return {
-    gesamt, jeRichtung: Math.ceil(gesamt / 2), abstandM, abdeckungM: gesamt * abstandM, zaehlung: "annaeherung", annaeherungsstreckeM,
+    gesamt, jeRichtung: mehr, richtung: { links: linksMehr ? mehr : gesamt - mehr, rechts: linksMehr ? gesamt - mehr : mehr }, abstandM, abdeckungM: gesamt * abstandM, zaehlung: "annaeherung", annaeherungsstreckeM,
     nachHausregel: andere && !andere.fehler ? andere.nachHausregel : null, nachAufstellregel: andere && !andere.fehler ? andere.nachAufstellregel : null,
   };
 }

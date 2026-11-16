@@ -238,13 +238,21 @@ function hausWerte(werte) {
   if (!istObjekt(werte)) return { fehler: F.WERTE_UNGUELTIG };
   const eigen = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const rein = {};
+  // `ki` : l'aide KI en option (kiHilfe.js). Un seul réglage admis, `{ an: true|false }` ; absent = éteint.
+  let ki;
   for (const [k, v] of Object.entries(werte)) {
+    if (k === "ki") {
+      if (v == null) continue;
+      if (!istObjekt(v) || Object.keys(v).length !== 1 || typeof v.an !== "boolean") return { fehler: F.WERTE_UNGUELTIG, parameter: k };
+      ki = { an: v.an };
+      continue;
+    }
     if (!eigen(PARAMETER, k) && !eigen(PARAMETER_WEITERE, k)) return { fehler: F.PARAMETER_UNBEKANNT, parameter: k };
     if (v != null) rein[k] = v;
   }
   const verstoesse = [...regelwerk(rein).verstoesse, ...regelwerkWeitere(rein).verstoesse];
   if (verstoesse.length) return { fehler: F.WERT_AUSSERHALB, verstoesse };
-  return { rein };
+  return { rein: ki ? { ...rein, ki } : rein };
 }
 
 const LEERES_REGELWERK = Object.freeze({ werte: {}, version: 0, geaendert: null, von: null });

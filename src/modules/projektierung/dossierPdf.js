@@ -34,17 +34,19 @@ import { berlinDatum, berlinZeit } from "../../lib/dates.js";
 import { lageplanEintraege, lageplanSeiten } from "./lageplanPdf.js";
 import {
   W, deckblattSeiten, elementeZeichnen, festeAbsperrungSeiten, fussElemente, hinweisSeiten, regelSeiten, schriftenLaden, tabelle31Seiten,
-  unterschriftSeiten, warnsystemSeiten, weitereSeiten,
+  unterschriftSeiten, warnsystemSeiten, weitereSeiten, bedarfSeiten,
 } from "./dossierPdfTeile.js";
+import { bedarfVon as materialVon } from "./bedarf.js";
+import { bedarfVon as personalVon } from "./besetzung.js";
 
 export const TEIL = Object.freeze({
-  DECKBLATT: "deckblatt", TABELLE31: "tabelle31", BLAETTER: "blaetter", WARNSYSTEM: "warnsystem", FESTE_ABSPERRUNG: "festeAbsperrung",
+  DECKBLATT: "deckblatt", TABELLE31: "tabelle31", BLAETTER: "blaetter", WARNSYSTEM: "warnsystem", BEDARF: "bedarf", FESTE_ABSPERRUNG: "festeAbsperrung",
   WEITERE: "weitere", LAGEPLAENE: "lageplaene", LF: "lf", ZUSATZ: "zusatz", HINWEISE: "hinweise", REGELN: "regeln", UNTERSCHRIFTEN: "unterschriften",
 });
 /** Les parties, dans l'ordre du document, avec le titre du sommaire. */
 export const DOSSIER_TEILE = Object.freeze([
   [TEIL.DECKBLATT, "Deckblatt"], [TEIL.TABELLE31, "Tabelle 3.1 · Annäherungsstrecken"], [TEIL.BLAETTER, "Projektierungsblätter"],
-  [TEIL.WARNSYSTEM, "Warnsystem und Stückliste"], [TEIL.FESTE_ABSPERRUNG, "Feste Absperrung"], [TEIL.WEITERE, "Weitere Projektierungen"],
+  [TEIL.WARNSYSTEM, "Warnsystem und Stückliste"], [TEIL.BEDARF, "Material- und Personalbedarf"], [TEIL.FESTE_ABSPERRUNG, "Feste Absperrung"], [TEIL.WEITERE, "Weitere Projektierungen"],
   [TEIL.LAGEPLAENE, "Lagepläne"], [TEIL.LF, "Lf-Signalisierung"], [TEIL.ZUSATZ, "Weitere Anlagen"], [TEIL.HINWEISE, "Hinweise und Quittungen"],
   [TEIL.REGELN, "Rechenregeln und Quellen"], [TEIL.UNTERSCHRIFTEN, "Unterschriften"],
 ]);
@@ -78,6 +80,7 @@ export function teileVon(eingabe) {
     [TEIL.TABELLE31]: Boolean(plan) && (plan.tabelle31 || []).length > 0,
     [TEIL.BLAETTER]: blaetter.length > 0,
     [TEIL.WARNSYSTEM]: blaetter.some(istWarnsystem),
+    [TEIL.BEDARF]: Boolean(plan),
     [TEIL.FESTE_ABSPERRUNG]: Boolean(plan) && (plan.festeAbsperrungen || []).length > 0,
     [TEIL.WEITERE]: (weitere.anwendbar || []).some((x) => x !== "feste_absperrung"),
     [TEIL.LAGEPLAENE]: lageplanEintraege(blaetter, dossier && dossier.zeichnungen).eintraege.length > 0,
@@ -116,7 +119,11 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
   const entwurf = dossier.zustand !== ZUSTAND.GEPRUEFT && dossier.zustand !== ZUSTAND.EXPORTIERT;
   const nummer = dossier.nummer || (modell.kopf && modell.kopf.nummer) || "";
   const datum = optionen.datum || datumText(new Date().toISOString());
-  const ctx = { dossier, plan, modell, firma, haus, kopf: { nummer, entwurf }, blattAngaben, datum, zeitText, datumText };
+  // Le besoin : celui de l'écran (avec les listes Lf, FA, Sonderfälle) ou, sans lui, refait du plan.
+  const bedarf = eingabe.bedarf || {};
+  const material = bedarf.material || materialVon(plan, { optionen: dossier.optionen || {}, modell });
+  const personal = bedarf.personal || personalVon(plan);
+  const ctx = { dossier, plan, modell, firma, haus, kopf: { nummer, entwurf }, blattAngaben, datum, zeitText, datumText, material, personal };
 
   const gewaehlt = (teil) => (Array.isArray(optionen.teile) ? optionen.teile.includes(teil) : !optionen.teile || optionen.teile[teil] !== false);
   const { PDFDocument } = pdfLib;
@@ -138,8 +145,9 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
   // ── 1. Chaque partie se prépare : ses pages propres (mesurées) et ses feuilles reprises ──
   const bau = {
     [TEIL.TABELLE31]: async () => ({ eigene: tabelle31Seiten(ctx, messen) }),
-    [TEIL.BLAETTER]: async () => { const r = await blattPdf(pdfLib, plan.blaetter, blattAngaben); merken(TEIL.BLAETTER, r); return { fremde: [await fremd(r.bytes)] }; },
+    [TEIL.BLAETTER]: async () => { const r = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben, handschalter: (dossier.optionen || {}).handschalter, werte: plan.regelwerk ? plan.regelwerk.werte : undefined }); merken(TEIL.BLAETTER, r); return { fremde: [await fremd(r.bytes)] }; },
     [TEIL.WARNSYSTEM]: async () => ({ eigene: warnsystemSeiten(ctx, messen) }),
+    [TEIL.BEDARF]: async () => ({ eigene: bedarfSeiten(ctx, messen) }),
     [TEIL.FESTE_ABSPERRUNG]: async () => {
       const blaetter = weitereSeitenListe.filter((s) => s.art === "feste_absperrung");
       const r = blaetter.length ? await weiterePdf(pdfLib, blaetter, weitereOpt) : null;
@@ -221,4 +229,13 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
  */
 export async function dossierPdf(pdfLib, eingabe, optionen = {}) {
   return (await dossierPdfBericht(pdfLib, eingabe, optionen)).bytes;
+}
+
+/**
+ * Nur die Material- und Personalliste, als eigenes PDF (Reiter « Material »).
+ * @returns {Promise<{bytes:Uint8Array, seiten:number, dateiname:string}>}
+ */
+export async function bedarfPdf(pdfLib, eingabe, optionen = {}) {
+  const r = await dossierPdfBericht(pdfLib, eingabe, { ...optionen, teile: [TEIL.BEDARF] });
+  return { ...r, dateiname: r.dateiname.replace(/^Projektierung_/, "Material_und_Personal_") };
 }

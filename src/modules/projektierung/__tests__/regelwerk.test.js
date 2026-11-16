@@ -318,7 +318,7 @@ describe("⑥ bis — la feuille PDF suit le procédé", () => {
     expect(worte[0]).not.toContain("Zentrale");
     expect(worte[0]).not.toContain("WG");
     expect(worte[1].join(" ")).toContain("TD = technische Detektion");
-    expect(worte[1]).toEqual(expect.arrayContaining(["TD", "WG", "Zentrale"]));
+    expect(worte[1]).toEqual(expect.arrayContaining(["TD", "WG", "ZP"]));
     const { bytes } = await blattPdf(pdfLib, plan.blaetter, { status: "entwurf" });
     expect(bytes.length).toBeGreaterThan(2000);
   });

@@ -1600,7 +1600,7 @@ const PFADE = {
   "src/lib/backup.js : `josan-backup_${…}-${…}-${…}_${…}${…}.json`": "le nom du fichier de sauvegarde que le navigateur télécharge : jamais un chemin de module",
   "src/lib/dokument/nachweisPaket.js : `Nachweis-Paket_${…}-${…}_${…}_${…}.json`": "le nom du paquet de preuves que le navigateur télécharge : jamais un chemin de module",
   "src/modules/diagnose/components/DiagnoseView.jsx : \"application/json,.json\"": "l'attribut accept du champ de fichier de la restauration : un type de fichier, pas un chemin",
-  "src/styles.js : `…ERO DE LIGNE par LAUF-4 (HERITAGE-LAUF-4.json, PORTE-3, K16V, ANC2/ANC3 : l.1…`": "un commentaire de la feuille de styles (un gabarit CSS) qui nomme un fichier du cahier : du texte",
+  "src/styles.js : `…ERO DE LIGNE par LAUF-4 (HERITAGE-LAUF-4.json, PORTE-3, K16V, ANC2/ANC3 : l.1…`": "un commentaire de la feuille de styles (un gabarit CSS) qui nomme un fichier du cahier : du texte", "src/modules/projektierung/austauschCsv.js : `${…}${…}.json`": "le nom du fichier d'échange d'un dossier de Projektierung que le navigateur télécharge (austauschCsv.js:100, `<basis>[_anonym].json`) : un nom de fichier produit, jamais un chemin de module ni un registre", "src/modules/projektierung/components/AustauschAbschnitt.jsx : \".json,application/json\"": "l'attribut accept du champ de fichier de l'import d'un dossier de Projektierung (AustauschAbschnitt.jsx:91) : un type de fichier, pas un chemin, même famille que DiagnoseView",
 };
 
 /** Les extensions que Vite essaie (resolve.extensions par défaut). */

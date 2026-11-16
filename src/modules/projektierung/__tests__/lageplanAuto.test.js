@@ -30,17 +30,21 @@ describe("① sans calage", () => {
   it("pose schématique : poste de gauche au bord gauche, de droite au bord droit, à mi-hauteur", () => {
     const r = autoObjekte(hs, leereZeichnung(5), BILD);
     expect(r.schematisch).toBe(true);
-    expect(codes(r)).toEqual(["auto_eichung_fehlt"]);
+    expect(codes(r).filter((c) => c !== "auto_warngeber_verteilt")).toEqual(["auto_eichung_fehlt"]);
     const l = von(r.objekte, "posten_0_A");
     const d = von(r.objekte, "posten_0_B");
-    expect(l).toMatchObject({ art: "posten_hfe", auto: true, schematisch: true, km: 11.56, kuerzel: "ZFS", etikett: "ZFS km 11,560", seite: "links" });
+    expect(l).toMatchObject({ art: "posten_hfe", auto: true, schematisch: true, km: 11.56, kuerzel: "ZFS", seite: "links" });
+    // repère « Von und Nach » + km (propriétaire : le personnage porte son signal)
+    expect(l.etikett).toBe(`ZFS ${hs.zeilen[0].vonNach ? `${hs.zeilen[0].vonNach} ` : ""}km 11,560`);
     expect(l.x).toBeCloseTo(2.4 * E, 6);
     expect(l.anker.y).toBe(300);
     expect(d.x).toBeCloseTo(1000 - 2.4 * E, 6);
-    expect(d.etikett).toBe("ZFS km 13,840");
+    expect(d.etikett).toMatch(/^ZFS .*km 13,840$/);
     expect(von(r.objekte, "hs_0_A").etikett).toBe("HS Ngl. 1 Ri. A km 11,560");
     expect(von(r.objekte, "zentrale_0")).toMatchObject({ art: "zentrale", kuerzel: "ZP", angenommen: true });
-    expect(r.objekte.filter((o) => o.art === "warngeber")).toHaveLength(2);
+    // le compte de la feuille (blatt.warngeber.gesamt), pas deux symboles fixes
+    const n = hs.blaetter[0].warngeber && hs.blaetter[0].warngeber.gesamt > 2 ? hs.blaetter[0].warngeber.gesamt : 2;
+    expect(r.objekte.filter((o) => o.art === "warngeber")).toHaveLength(n);
   });
   it("un point de référence posé donne la hauteur de la voie", () => {
     const r = autoObjekte(hs, mitRef({ x: 400, y: 420, km: null }), BILD);

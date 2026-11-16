@@ -243,7 +243,7 @@ const GLOBAL_DEMO_PREFIX="demo:";
 // d'être recopié à l'activation de la démo (il se remplit de nouveau au
 // premier calcul manqué) : l'isolement par préfixe suffit, pas de liste
 // supplémentaire à tenir dans modules/demo/global.js.
-const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:|geo:|route:)/.test(key)
+const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:|geo:|route:|projektierung:)/.test(key)
   &&!key.startsWith(GLOBAL_DEMO_PREFIX);
 const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 

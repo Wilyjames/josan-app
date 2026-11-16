@@ -30,6 +30,7 @@ const Q_FRIST = "DGUV Regel 101-024, 4.5.7";
 const Q_LESEREGEL = "DGUV Regel 101-024, 4.5.9";
 const Q_GEGENPROBE = "Bildungsgesetz der Anhänge 4.1 und 4.3 (v × t / 3,6, auf volle 10 m aufgerundet); maßgebend bleibt die Tabelle";
 const Q_BEGINN = "Rechenregel des Moduls (regeln.js, blaetter): der Beginn liegt je Seite um die Annäherungsstrecke vor dem Ende des Schutzbereichs";
+const Q_EINGABE = "Eingabe des Planers auf dem Blatt (Vorgabe des Hauses, 16.11.2026)";
 const Q_WARNGEBER = "Rechenregel des Hauses (16.11.2026), regeln.js, warngeberAnzahl";
 const Q_PLAN_29 = "Sicherungsplan, Tabelle 2.9 (Geschwindigkeit während der Arbeiten)";
 const Q_PLAN_28 = "Sicherungsplan, Tabelle 2.8 (örtlich zulässige Geschwindigkeit)";
@@ -51,8 +52,8 @@ const NAME = Object.freeze({
 /** Les textes des Hinweise (clé = code), comme hinweisTextWeitere.js. */
 export const RECHENWEG_TEXT = Object.freeze({
   rechenweg_ohne_plan: "Ohne berechneten Plan gibt es keinen Rechenweg.",
-  rechenweg_weicht_ab: (h) => `Der Rechenweg „${h.titel}“ ergibt ${h.rechenweg}, im Plan steht ${h.plan}: bitte nicht freigeben und melden.`,
-  rechenweg_gleis_fehler: (h) => `Für ${h.gleis} lässt sich kein Rechenweg zeigen (${h.grund}).`,
+  rechenweg_weicht_ab: (h) => `Der Rechenweg${h.titel ? ` „${h.titel}“` : ""} ergibt ${h.rechenweg != null ? h.rechenweg : "einen anderen Wert"}${h.plan != null ? `, im Plan steht ${h.plan}` : " als der Plan"}: bitte nicht freigeben und melden.`,
+  rechenweg_gleis_fehler: (h) => `Für ${h.gleis || "dieses Gleis"} lässt sich kein Rechenweg zeigen${h.grund ? ` (${h.grund})` : ""}.`,
   rechenweg_warngeber_vorgabe: "Die Länge der Arbeitsstelle fehlt: die Zahl der Warngeber ist die Vorgabe des Hauses und nicht gerechnet.",
 });
 
@@ -173,28 +174,59 @@ function beginnSchritt(seite, minus) {
     { block: "rundung", rundung: "kaufmännisch auf 1 m", bedingung: minus ? "Seite des kleineren Kilometers: der Beginn liegt davor" : "Seite des größeren Kilometers: der Beginn liegt dahinter" });
 }
 
+/** « eingegeben von … am … » : une valeur de feuille saisie à la main (dossier.js, blattWertSetzen). */
+export function eingegebenText(e) {
+  const wer = e && e.von && e.von.name ? e.von.name : "unbekannt";
+  const wann = e && e.zeit ? String(e.zeit).slice(0, 10).split("-").reverse().join(".") : "unbekannt";
+  return `eingegeben von ${wer} am ${wann}`;
+}
+
+/** Une entrée de Rechenweg pour une valeur saisie sur la feuille. */
+function eingabeZeile(name, e, einheit) {
+  return { name, wert: e.wert, einheit, herkunft: "eingegeben", eigen: true, quelle: eingegebenText(e), eingegeben: { von: e.von || null, zeit: e.zeit || null } };
+}
+
 /** Le nombre de Warngeber d'une feuille. */
 export function warngeberWeg(plan, blatt = null) {
   const laenge = plan.arbeitsstelle ? plan.arbeitsstelle.laengeM : null;
-  const abstand = ((plan.regelwerk || {}).werte || {}).abstandWarngeberM;
+  const eingaben0 = (blatt && blatt.eingaben) || {};
+  const abstand = eingaben0.abstandM ? eingaben0.abstandM.wert : ((plan.regelwerk || {}).werte || {}).abstandWarngeberM;
+  const abstandZeile = eingaben0.abstandM ? eingabeZeile("Abstand der Warngeber", eingaben0.abstandM, "m") : einstellung(plan, "abstandWarngeberM");
+  // Nombre saisi à la main par sens (« punktuelle Warnung » : 1 + 1) : pas de formule, qui et quand.
+  if (blatt && blatt.warngeber && blatt.warngeber.zaehlung === "eingegeben") {
+    const r = blatt.warngeber.richtung;
+    const zeilen = [];
+    const schritte = [];
+    for (const [feld, seite] of [["warngeberLinks", "links"], ["warngeberRechts", "rechts"]]) {
+      const e = eingaben0[feld];
+      const name = `Warngeber ${seite === "links" ? "linke" : "rechte"} Seite`;
+      if (e) zeilen.push(eingabeZeile(name, e, "Stück"));
+      schritte.push(schritt(name, e ? eingegebenText(e) : "berechnet (Annäherungsstrecke ÷ Abstand, verteilt)", e ? zahlText(e.wert) : zahlText(r[seite]), r[seite], "Stück", e ? eingegebenText(e) : PARAMETER.warngeberZaehlung.quelle));
+    }
+    schritte.push(schritt("Warngeber insgesamt", "linke Seite + rechte Seite", `${zahlText(r.links)} + ${zahlText(r.rechts)}`, blatt.warngeber.gesamt, "Stück", Q_EINGABE,
+      { block: "rundung", bedingung: blatt.warngeber.berechnet != null ? `berechnet wären ${blatt.warngeber.berechnet}` : undefined }));
+    return { formelTitel: "Warngeber = von Hand eingegeben (je Richtung)", roh: null, ergebnis: blatt.warngeber.gesamt, einheit: "Stück", eingegeben: true, eingaben: zeilen, schritte };
+  }
   // Comptage du propriétaire (16.11.2026) : Annäherungsstrecke ÷ Abstand, arrondi supérieur — 420 ÷ 30 = 14 ; 420 ÷ 27 = 15,56 → 16.
   if (blatt && blatt.warngeber && blatt.warngeber.zaehlung === "annaeherung") {
     const strecken = [blatt.links, blatt.rechts].map((s) => (s ? s.annaeherungsstreckeM : null)).filter(istZahl);
     const as = strecken.length ? Math.max(...strecken) : null;
-    const wa = warngeberNachAnnaeherung(as, abstand);
+    const wa = warngeberNachAnnaeherung(as, abstand, null, { links: blatt.links ? blatt.links.annaeherungsstreckeM : null, rechts: blatt.rechts ? blatt.rechts.annaeherungsstreckeM : null });
     if (!wa.fehler) {
       const q = `${PARAMETER.warngeberZaehlung.quelle}; regeln.js, warngeberNachAnnaeherung`;
       return { formelTitel: "Warngeber = Annäherungsstrecke ÷ Abstand der Warngeber", roh: { wert: as / abstand, einheit: "Stück" }, ergebnis: wa.gesamt, einheit: "Stück",
-        eingaben: [{ name: "Annäherungsstrecke (die längere des Blatts)", wert: as, einheit: "m", herkunft: "berechnet", eigen: false, quelle: q }, einstellung(plan, "abstandWarngeberM")],
+        eingaben: [{ name: "Annäherungsstrecke (die längere des Blatts)", wert: as, einheit: "m", herkunft: "berechnet", eigen: false, quelle: q }, abstandZeile],
         schritte: [
           schritt("Annäherungsstrecke durch Abstand teilen", "Annäherungsstrecke ÷ Abstand", `${zahlText(as)} ÷ ${zahlText(abstand)}`, as / abstand, "Stück", q),
-          schritt("Warngeber insgesamt", "aufgerundet auf ganze Warngeber, mindestens 1", zahlText(as / abstand), wa.gesamt, "Stück", q, { rundung: "auf", zeichen: "→", block: "rundung" }),
+          schritt("Warngeber insgesamt", "aufgerundet auf ganze Warngeber, mindestens 1", zahlText(as / abstand), wa.gesamt, "Stück", q,
+            { rundung: "auf", zeichen: "→", block: "rundung", bedingung: Number.isInteger(Math.round((as / abstand) * 1e6) / 1e6) ? "geht auf, keine Rundung" : `aufgerundet: ${zahlText(as / abstand)} → ${wa.gesamt}` }),
+          schritt("Aufteilung je Richtung", "die Seite mit der längeren Annäherungsstrecke zuerst, Summe = insgesamt", `${zahlText(wa.richtung.links)} + ${zahlText(wa.richtung.rechts)}`, wa.gesamt, "Stück", q, { block: "rundung", gegenprobe: true }),
         ] };
     }
   }
   const eingaben = [
     { name: "Länge der zu warnenden Arbeitsstelle", wert: laenge, einheit: "m", herkunft: "aus dem Sicherungsplan gelesen", eigen: false, quelle: Q_PLAN_1 },
-    einstellung(plan, "abstandWarngeberM"),
+    abstandZeile,
   ];
   const wg = laenge != null ? warngeberAnzahl(laenge, abstand) : { fehler: "laenge_fehlt" };
   if (wg.fehler) {
@@ -269,6 +301,10 @@ export function rechenweg(modell, plan, eigene, mehr = {}) {
     if (!r || r.fehler || !r.as) return;
     const weg = annaeherungWeg(g, r, plan);
     if (weg.fehler) { hinweise.push({ code: "rechenweg_gleis_fehler", gleis: nameVon(g), grund: weg.fehler }); return; }
+    // Zuschlag ou Räumzeit saisis sur la feuille de cette voie : l'entrée le dit (qui, quand).
+    const be = ((plan.blaetter || []).find((b) => (b.schutzgleise || []).includes(nameVon(g))) || {}).eingaben || {};
+    weg.eingaben = weg.eingaben.map((z) => (be.zuschlagS && z.parameter === "sicherheitszuschlagS" ? eingabeZeile("Sicherheitszuschlag", be.zuschlagS, "s")
+      : be.raeumzeitS && (z.parameter === "raeumzeitAglS" || z.parameter === "raeumzeitNglS" || z.name === "Räumzeit") ? eingabeZeile("Räumzeit", be.raeumzeitS, "s") : z));
     jeGleis.set(nameVon(g), weg);
     fertig({ id: `as:${schluessel(g)}`, art: "annaeherung", titel: `Annäherungsstrecke · ${nameVon(g)}`, gleis: nameVon(g), ...weg }, r.as.meter);
   });

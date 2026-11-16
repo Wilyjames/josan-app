@@ -22,7 +22,7 @@ export const MANUELL_TEXT = Object.freeze({
   zahl_format: "Hier wird eine Zahl erwartet, Dezimalstellen mit Komma.",
   zahl_negativ: "Der Wert darf nicht negativ sein.",
   geschwindigkeit_format: "Die Geschwindigkeit bitte als Zahl in km/h schreiben.",
-  geschwindigkeit_ausserhalb: (h) => `Die Geschwindigkeit liegt außerhalb von ${h.minKmh} bis ${h.maxKmh} km/h (${h.quelle}).`,
+  geschwindigkeit_ausserhalb: (h) => (h.minKmh != null && h.maxKmh != null ? `Die Geschwindigkeit liegt außerhalb von ${h.minKmh} bis ${h.maxKmh} km/h${h.quelle ? ` (${h.quelle})` : ""}.` : "Die Geschwindigkeit liegt außerhalb des zulässigen Bereichs."),
   geschwindigkeit_ueber_vzul: "Die Geschwindigkeit für die Dauer der Arbeiten (2.9) liegt über der zulässigen Geschwindigkeit (2.8).",
   raeumzeit_einheit: "Die Räumzeit bitte mit Einheit schreiben, zum Beispiel „15 s“, oder „gesperrt“.",
   gleis_name_fehlt: "Die Bezeichnung des Gleises fehlt.",

@@ -123,9 +123,9 @@ describe("④ le résultat calculé", () => {
 
   it("chantier plus long : le nombre de Warngeber ; voie fermée : la feuille disparaît, plus de Projektierung", () => {
     const lang = ergebnisVergleich(planVon(neu()), planVon(neu({ abschnitt1: { laengeM: "200,00" } })));
-    expect(eine(lang, "warngeber_summe")).toMatchObject({ was: "Warngeber aller Blätter", alt: "2" });
-    expect(Number(eine(lang, "warngeber_summe").neu)).toBeGreaterThan(2);
-    expect(eine(lang, "warngeber")).toBeTruthy();
+    // Règle du propriétaire : ⌈840 ÷ 30⌉ = 28 à 60 m comme à 200 m — la longueur ne change plus le compte.
+    expect(eine(lang, "warngeber_summe")).toBeUndefined();
+    expect(eine(lang, "warngeber")).toBeUndefined();
     const zu = ergebnisVergleich(planVon(neu()), planVon(neu({ ngl1: { massnahme: 1 } })));
     expect(eine(zu, "projektierung_noetig").text).toBe("Projektierung nötig geändert von ja auf nein.");
     expect(eine(zu, "blaetter_anzahl")).toMatchObject({ alt: "1", neu: "0" });

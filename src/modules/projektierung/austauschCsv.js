@@ -66,7 +66,7 @@ export function stuecklisteCsv(plan) {
 const ART_WORT = { sperrend: "sperrend", zu_quittieren: "zu quittieren", info: "Information" };
 const KOPF_HINWEISE = ["Code", "Art", "Bezug", "Hinweis", "Quittiert von", "Quittiert am", "Bemerkung"];
 /** @param {Array} hinweise  rendu de `hinweiseVon(dossier)` ; `text(h)` rend la phrase d'un Hinweis */
-export function hinweiseCsv(hinweise, text = (h) => hinweisText(h.code)) {
+export function hinweiseCsv(hinweise, text = (h) => hinweisText(h)) {
   return csvText(KOPF_HINWEISE, (hinweise || []).map((h) => {
     const q = h.quittiert;
     return [h.code, ART_WORT[h.art] || h.art || "", hinweisBezug(h), text(h), q && q.von ? q.von.name || "" : "", q ? q.zeit || "" : "", q ? q.bemerkung || "" : ""];

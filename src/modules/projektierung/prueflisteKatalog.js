@@ -113,7 +113,7 @@ export const PRUEFPUNKTE = Object.freeze([
   P("c_36", "3", "3.6", "Warnsystem gefordert: ist 3.6 ausgefüllt (Kennzeichnung der Warnbereichsgrenzen oder „entfällt“)?", S, "text36", V("2.12 und 3.6"), { bereits: ["warnbereichsgrenzen_kennzeichnung_fehlt"] }),
   P("c_37", "3", "3.7", "Absperrposten gewählt: ist 3.7 ausgefüllt?", Q, "text37", V("3.7"), { bereits: ["absperrposten_agl_nicht_gesperrt"], verweis: ["absperrposten_zuordnung_begruenden"] }),
   P("c_38", "3", "3.8", "Stimmt 3.8 (Weg zur Arbeitsstelle) mit 2.11 überein?", Q, "text38", V("2.11 und 3.8")),
-  P("c_system", "3", "3.5", "Hält das gewählte Warnsystem seine Grenzen ein?", S, "nurCodes", "Liste der Systemgrenzen (systeme.js)", { bereits: ["system_profil_unbekannt", "system_abstand_fehlt", "system_nicht_fuer_einschaltung", "warnbereich_ueber_systemgrenze", "warngeber_ueber_systemgrenze", "einschaltstellen_ueber_systemgrenze", "detektor_geschwindigkeit_ueberschritten", "kabel_ueber_systemgrenze", "einschaltung_waehlen"] }),
+  P("c_system", "3", "3.5", "Hält das gewählte Warnsystem seine Grenzen ein?", S, "nurCodes", "Liste der Systemgrenzen des gewählten Warnsystems", { bereits: ["system_profil_unbekannt", "system_abstand_fehlt", "system_nicht_fuer_einschaltung", "warnbereich_ueber_systemgrenze", "warngeber_ueber_systemgrenze", "einschaltstellen_ueber_systemgrenze", "detektor_geschwindigkeit_ueberschritten", "kabel_ueber_systemgrenze", "einschaltung_waehlen"] }),
 
   // ── Anlagen ───────────────────────────────────────────────
   P("d_projektierung", "anlagen", "Anlagen", "Warnsystem oder Sicherungsposten gewählt: liegt die Projektierung als Anlage vor und ist sie im Feld „Anlagen“ genannt?", S, "anlageProjektierung", V("3.5 und Anlagen")),

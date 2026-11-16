@@ -21,6 +21,7 @@
 //  Les signatures ne sont jamais fabriquées : la colonne reste vide.
 // ============================================================
 import { kmText, schema } from "./schema.js";
+import { einschaltstellenVon } from "./weichen.js";
 import {
   AUFTRAGSORT_FREIE_STRECKE, EINSCHALTUNG_HFE, EINSCHALTUNG_TD,
   LEGENDE_HFE as W_LEGENDE_HFE, LEGENDE_SIPO as W_LEGENDE_SIPO, LEGENDE_TD as W_LEGENDE_TD,
@@ -32,6 +33,9 @@ const KLEINSTE_SCHRIFT = 5;
 const AN = "X";
 
 const zahlText = (n) => (n == null ? "" : String(n).replace(".", ","));
+/** Inconnu : un trait, jamais une valeur inventée. */
+const LEER = "—";
+const oderStrich = (t) => (t == null || String(t).trim() === "" ? LEER : t);
 const meterText = (b) => (b.links.annaeherungsstreckeM === b.rechts.annaeherungsstreckeM
   ? String(b.links.annaeherungsstreckeM) : `${b.links.annaeherungsstreckeM} / ${b.rechts.annaeherungsstreckeM}`);
 
@@ -99,6 +103,17 @@ export function blattPlan(blatt, messen, optionen = {}) {
     if (z.length > zeilen) ueberlaeufe.push({ feld: feld || "absatz", text: String(wert) });
     z.slice(0, zeilen).forEach((s, i) => text(s, x, y + i * (size + 1.6), { size, fett, farbe, anker, max, feld }));
   };
+  const kreis = (x, y, r, mehr = {}) => el.push({ t: "kreis", x, y, r, ...mehr });
+  /** Le personnage de la feuille de la maison : poste avec émetteur (ZFS), debout au bord de la voie. */
+  const person = (x, y, etikett) => {
+    kreis(x, y + 3, 2.6, { fill: "schwarz" });
+    linie(x, y + 6, x, y + 15, { breite: 1.4 });
+    linie(x, y + 15, x - 3, y + 22, { breite: 1.2 });
+    linie(x, y + 15, x + 3, y + 22, { breite: 1.2 });
+    linie(x, y + 9, x + 5, y + 12, { breite: 1 });
+    rect(x + 4.5, y + 10.5, 3.5, 3.5, { fill: "rot", strich: 0.4 });
+    for (const [i, z] of String(etikett || "").split("\n").entries()) text(z, x, y + 28 + i * 6, { size: 5.2, anker: "m", fett: i === 0, max: 60, feld: "person" });
+  };
   const kasten = (x, y, an) => { rect(x, y, 9, 9, { strich: 1 }); if (an) text(AN, x + 4.5, y + 7.2, { size: 8, fett: true, anker: "m" }); };
 
   const [vonName, nachName] = blatt.vonNach || ["", ""];
@@ -157,7 +172,23 @@ export function blattPlan(blatt, messen, optionen = {}) {
     for (const s of bild.symbole) {
       const b = s.art === "zentrale" ? 34 : 20;
       rect(s.x - b / 2, s.y, b, 11, { fill: s.art === "posten" ? "weiss" : "gelb", strich: 0.8 });
-      text(s.kuerzel, s.x, s.y + 8, { size: 6.5, fett: true, anker: "m" });
+      text(s.art === "zentrale" ? "ZP" : s.kuerzel, s.x, s.y + 8, { size: 6.5, fett: true, anker: "m" });
+    }
+    // Les personnages au Beginn der AS : un par point d'enclenchement, itinéraires par aiguilles compris (weichen.js).
+    if (blatt.blattArt !== "postenplan" && ["handschalter", "technisch"].includes(blatt.einschaltArt)) {
+      const posten = bild.symbole.filter((s) => s.art === "posten");
+      const extra = einschaltstellenVon(blatt, (optionen.nr || 1) - 1, optionen.handschalter, { werte: optionen.werte }).punkte;
+      const td = blatt.einschaltArt === "technisch";
+      [["links", posten[0], vonName, 1], ["rechts", posten[posten.length - 1], nachName, -1]].forEach(([seite, s, name, innen]) => {
+        if (!s) return;
+        const punkte = [{ vonNach: name, beginnKm: blatt[seite].beginnKm }, ...extra.filter((p) => p.seite === seite)];
+        punkte.forEach((p, k) => {
+          const x = s.x + innen * (16 + k * 34);
+          const etikett = `${td ? "TD" : "ZFS"}${p.vonNach ? ` ${p.vonNach}` : p.name ? ` ${p.name}` : ""}\nkm ${p.beginnKm == null ? LEER : kmText(p.beginnKm)}`;
+          if (td) { rect(x - 3, bild.oben + 6, 6, 6, { fill: "rot", strich: 0.6 }); for (const [i, z] of etikett.split("\n").entries()) text(z, x, bild.oben + 20 + i * 6, { size: 5.2, anker: "m", fett: i === 0, max: 60, feld: "person" }); }
+          else person(x, bild.oben - 4, etikett);
+        });
+      });
     }
   }
 
@@ -175,13 +206,13 @@ export function blattPlan(blatt, messen, optionen = {}) {
   // textes les plus longs de la feuille.
   const breit = (i, label, wert) => {
     text(label, 199, R0 + i * H + 8, { size: 8, anker: "r", max: 168, feld: label });
-    zelle(202, R0 + i * H, 303, H, wert, { grau: true, size: 7.5, anker: "l", feld: label });
+    zelle(202, R0 + i * H, 303, H, oderStrich(wert), { grau: true, size: 7.5, anker: "l", feld: label });
   };
   const halb = (xLabel, xWert, bWert, bEinheit) => (i, label, wert, einheit) => {
     const y = R0 + i * H;
     text(label, xLabel, y + 8, { size: 8, anker: "r", max: 150, feld: label });
-    if (einheit == null) zelle(xWert, y, bWert + bEinheit, H, wert, { grau: true, size: 7.5, feld: label });
-    else { zelle(xWert, y, bWert, H, wert, { grau: true, size: 7.5, feld: label }); zelle(xWert + bWert, y, bEinheit, H, einheit, { size: 7.5 }); }
+    if (einheit == null) zelle(xWert, y, bWert + bEinheit, H, oderStrich(wert), { grau: true, size: 7.5, feld: label });
+    else { zelle(xWert, y, bWert, H, oderStrich(wert), { grau: true, size: 7.5, feld: label }); zelle(xWert + bWert, y, bEinheit, H, einheit, { size: 7.5 }); }
   };
   const links = halb(199, 202, 54, 30);
   const rechts = halb(432, 435, 40, 30);
@@ -198,9 +229,12 @@ export function blattPlan(blatt, messen, optionen = {}) {
   text("Wandernde Baustelle:", 199, R0 + 9 * H + 8, { size: 8, anker: "r" });
   text("Ja", 206, R0 + 9 * H + 8, { size: 8 }); kasten(218, R0 + 9 * H + 1, blatt.wanderndeBaustelle === true);
   text("Nein", 238, R0 + 9 * H + 8, { size: 8 }); kasten(260, R0 + 9 * H + 1, blatt.wanderndeBaustelle === false);
-  rechts(2, "Aufbauort der Zentrale:", blatt.zentrale);
-  rechts(3, `Warngeber Ri. ${vonName || "links"}:`, zahlText(wg.jeRichtung), "Stück");
-  rechts(4, `Warngeber Ri. ${nachName || "rechts"}:`, zahlText(wg.jeRichtung), "Stück");
+  const zKm = optionen.handschalter && optionen.handschalter.zentraleKm ? optionen.handschalter.zentraleKm[(optionen.nr || 1) - 1] : null;
+  rechts(2, "Aufbauort der Zentrale:", typeof zKm === "number" ? `km ${kmText(zKm)}` : blatt.zentrale);
+  // Une ligne par sens, nommée par le repère « Von und Nach » ; le nombre est celui de la feuille calculée.
+  const jeRi = (seite) => (wg[seite] && wg[seite].anzahl != null ? wg[seite].anzahl : wg.jeRichtung);
+  rechts(3, `Anz Warngeber in Richtung ${vonName || "links"}:`, oderStrich(zahlText(jeRi("links"))), "Stück");
+  rechts(4, `Anz Warngeber in Richtung ${nachName || "rechts"}:`, oderStrich(zahlText(jeRi("rechts"))), "Stück");
   rechts(5, "Abstand der Warngeber:", zahlText(wg.abstandM), "m");
   text("Art der Einschaltung:", 432, R0 + 6 * H + 8, { size: 8, anker: "r" });
   text("HFE", 438, R0 + 6 * H + 8, { size: 8 }); kasten(456, R0 + 6 * H + 1, blatt.einschaltung === EINSCHALTUNG_HFE);
@@ -209,7 +243,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
   rechts(8, "Warnsignalpegel bis:", zahlText(blatt.warnsignalpegelDbA), "dB(A)");
   linie(27, R0 + 10 * H, 505, R0 + 10 * H, { breite: 0.8 });
   text("Besonderheiten:", 199, R0 + 10 * H + 12, { size: 8, anker: "r" });
-  absatz(blatt.besonderheiten, 204, R0 + 10 * H + 8, 297, { size: 6.5, farbe: "rot", zeilen: 2, feld: "besonderheiten" });
+  absatz(oderStrich(blatt.besonderheiten), 204, R0 + 10 * H + 8, 297, { size: 6.5, farbe: "rot", zeilen: 2, feld: "besonderheiten" });
 
   // ── Angaben zur Projektierung ──
   rect(512, 316, 301, 141, { strich: 1.4 });
@@ -221,8 +255,8 @@ export function blattPlan(blatt, messen, optionen = {}) {
   const vom = blatt.gueltigVom || {};
   const bis = blatt.gueltigBis || {};
   [["Datum:", vom.datum, bis.datum, 371], ["Uhrzeit:", vom.uhrzeit, bis.uhrzeit, 393]].forEach(([label, a, b, y]) => {
-    zelle(512, y, 50, 22, label, { size: 8.5 }); zelle(562, y, 100, 22, a, { size: 9 });
-    zelle(662, y, 50, 22, label, { size: 8.5 }); zelle(712, y, 101, 22, b, { size: 9 });
+    zelle(512, y, 50, 22, label, { size: 8.5 }); zelle(562, y, 100, 22, oderStrich(a), { size: 9 });
+    zelle(662, y, 50, 22, label, { size: 8.5 }); zelle(712, y, 101, 22, oderStrich(b), { size: 9 });
   });
   absatz(blatt.roteZeile, 662.5, 430, 292, { size: 8.5, farbe: "rot", anker: "m", zeilen: 3, feld: "roteZeile" });
 

@@ -25,8 +25,8 @@ export const STOERSCHALL_SIEHE_SEITE_1 = "siehe 1. Seite";
 export const AUFTRAGSORT_FREIE_STRECKE = "Freie Strecke";
 
 /** La légende sous le dessin, selon ce qui déclenche le signal. */
-export const LEGENDE_HFE = "Schema: km-Achse maßstäblich. HFE = Sicherungsposten mit Handschalter am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere.";
-export const LEGENDE_TD = "Schema: km-Achse maßstäblich. TD = technische Detektion (Einschaltpunkt) am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere.";
+export const LEGENDE_HFE = "Schema: km-Achse maßstäblich. HFE = Sicherungsposten mit Handschalter am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere, ZP = Zentrale.";
+export const LEGENDE_TD = "Schema: km-Achse maßstäblich. TD = technische Detektion (Einschaltpunkt) am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere, ZP = Zentrale.";
 export const LEGENDE_SIPO = "Schema: km-Achse maßstäblich. Sipo = Sicherungsposten: Außenposten am Beginn der Annäherungsstrecke, Innenposten bei den Versicherten.";
 
 export const BESONDERHEITEN = "Projektierung umfasst die Gesamtausdehnung der Baustelle, die Position der Einschaltstellen müssen unter Berücksichtigung der Annäherungsstrecke dem Arbeitsabschnitt angepasst werden";

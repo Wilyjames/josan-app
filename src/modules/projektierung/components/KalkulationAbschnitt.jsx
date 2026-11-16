@@ -102,7 +102,7 @@ export function KalkulationAbschnitt({ dossier, plan, modell, optionen, setzen, 
           <th className="r">{tt("Satz [€ je Einheit]")}</th><th className="r">{tt("Betrag")}</th></tr></thead>
           <tbody>
             {KALK_GRUPPEN.map((g) => [
-              <tr key={g}><td colSpan={7}><b>{tt(kalkWort(g))}</b></td></tr>,
+              <tr key={`gruppe-${g}`}><td colSpan={7}><b>{tt(kalkWort(g))}</b></td></tr>,
               ...zeilen.filter((z) => z.gruppe === g).map((z) => (
                 <tr key={z.id} data-anker={`projektierung-kalkulation-zeile-${z.id}`}>
                   <td>{tt(kalkWort(z.id, true))}{z.herkunft ? <div className="fns">{tt(HERKUNFT_WORT[z.herkunft])}</div> : null}</td>

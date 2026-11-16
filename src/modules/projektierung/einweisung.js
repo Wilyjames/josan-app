@@ -232,7 +232,7 @@ export function einweisungFuerSchicht(dossier, plan, modell, schicht, { haus } =
     const q = quittiert[k];
     if (!q || gesehen.has(k) || hinweisArt(h.code) !== HINWEIS_ART.ZU_QUITTIEREN || NUR_PAPIER.test(h.code)) continue;
     gesehen.add(k);
-    quittierteHinweise.push({ code: h.code, schluessel: k, bezug: hinweisBezug(h), text: hinweisText(h.code), bemerkung: text(q.bemerkung) });
+    quittierteHinweise.push({ code: h.code, schluessel: k, bezug: hinweisBezug(h), text: hinweisText(h), bemerkung: text(q.bemerkung) });
   }
 
   // ── À la main, et la liste de présence ─────────────────────

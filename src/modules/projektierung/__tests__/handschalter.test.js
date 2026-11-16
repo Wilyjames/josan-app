@@ -98,14 +98,18 @@ describe("③ deux voies", () => {
     { einschaltArt: "handschalter", schutzgleise: ["Gleis A"], links: seite(20, 420, 19.58, "Gleis A"), rechts: seite(20.3, 420, 20.72, "Gleis A") },
     { einschaltArt: "technisch", schutzgleise: ["X"], links: seite(1, 100, 0.9, "X"), rechts: seite(2, 100, 2.1, "X") },
     { einschaltArt: "handschalter", schutzgleise: ["Gleis N"], links: seite(20, 840, 19.16, "Gleis N"), rechts: seite(20.3, 840, 21.14, "Gleis N") }] };
-  it("un Handschalter par sens et par voie, la feuille « technisch » n'en a pas", () => {
+  it("un Handschalter par sens et par voie, la feuille « technisch » a ses points TD (sans Handschalter)", () => {
     const r = handschalterPlan(modell, plan, { verbindung: "kabel", zentraleKm: { 0: 20.1 }, richtungen: { 0: "beide", 2: "B" } });
-    expect(r.zeilen.map((z) => z.id)).toEqual(["0_A", "0_B", "2_B"]);
+    expect(r.zeilen.map((z) => z.id)).toEqual(["0_A", "0_B", "1_A", "1_B", "2_B"]);
     expect(r.anzahlHandschalter).toBe(3);
+    expect(r.anzahlDetektion).toBe(2);
+    expect(r.anzahlPosten).toBe(3);
+    expect(r.zeilen[2]).toMatchObject({ einschaltung: "technisch", handschalter: 0, detektion: 1 });
+    expect(r.zeilen[2].posten.kuerzel).toBe("TD");
     expect(r.zeilen[0]).toMatchObject({ gleis: "agl1", vKmh: 60, einschaltKm: 19.58 });
     expect(r.zeilen[0].verbindung).toEqual({ art: "kabel", zentraleKm: 20.1, laengeM: 520, zentraleAngenommen: false });
-    expect(r.zeilen[2]).toMatchObject({ gleis: "ngl1", vKmh: 120, einschaltKm: 21.14 });
-    expect(r.zeilen[2].verbindung).toMatchObject({ zentraleKm: 20.15, laengeM: 990, zentraleAngenommen: true });
+    expect(r.zeilen[4]).toMatchObject({ gleis: "ngl1", vKmh: 120, einschaltKm: 21.14 });
+    expect(r.zeilen[4].verbindung).toMatchObject({ zentraleKm: 20.15, laengeM: 990, zentraleAngenommen: true });
     expect(codes(r)).not.toContain("hs_verbindung_waehlen");
     expect(codes(r)).toContain("hs_betriebsstelle_pruefen");
   });
@@ -115,7 +119,8 @@ describe("③ deux voies", () => {
     expect(z["0_A"]).toMatchObject({ ausserhalbPlan: false, andereBetriebsstelle: false });
     expect(z["2_A"]).toMatchObject({ ausserhalbPlan: true, andereBetriebsstelle: false });
     expect(z["2_B"]).toMatchObject({ ausserhalbPlan: true, andereBetriebsstelle: true });
-    expect(codes(r).filter((c) => c === "hs_einschaltpunkt_ausserhalb_plan")).toHaveLength(2);
+    // deux points HFE de la feuille 2 et deux points TD de la feuille 1 (km 0,8 / 2,2)
+    expect(codes(r).filter((c) => c === "hs_einschaltpunkt_ausserhalb_plan")).toHaveLength(4);
     expect(codes(r)).toContain("hs_einschaltpunkt_andere_betriebsstelle");
     expect(codes(r)).not.toContain("hs_betriebsstelle_pruefen");
     expect(handschalterPlan(modell, plan, {}).zeilen[0].ausserhalbPlan).toBeNull();

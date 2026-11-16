@@ -836,7 +836,7 @@ export function hinweisSeiten(ctx, messen) {
       return [
         String(i + 1),
         { text: W.H_ART_WORT[h.art], fett: h.art === HINWEIS_ART.SPERREND, farbe: h.art === HINWEIS_ART.SPERREND ? "rot" : "schwarz" },
-        [hinweisText(h.code), bezug ? { text: bezug, farbe: "dunkelgrau" } : null],
+        [hinweisText(h), bezug ? { text: bezug, farbe: "dunkelgrau" } : null],
         h.quittiert ? quittung(h.quittiert)
           : h.art === HINWEIS_ART.SPERREND ? { text: W.H_SPERREND, farbe: "rot" }
             : h.art === HINWEIS_ART.ZU_QUITTIEREN ? { text: W.H_OFFEN, fett: true } : { text: W.H_INFO, farbe: "dunkelgrau" },
@@ -846,7 +846,7 @@ export function hinweisSeiten(ctx, messen) {
   if (verwaist.length) {
     b.ueberschrift(W.H_VERWAIST);
     b.tabelle(spalten, verwaist.map((v, i) => [
-      String(i + 1), "", [hinweisText(v.code), { text: v.schluessel.split("|").slice(1).filter(Boolean).map(gleisWort).join(" · "), farbe: "dunkelgrau" }], quittung(v.quittiert || {}),
+      String(i + 1), "", [hinweisText(v), { text: v.schluessel.split("|").slice(1).filter(Boolean).map(gleisWort).join(" · "), farbe: "dunkelgrau" }], quittung(v.quittiert || {}),
     ]), { feld: "quittungen" });
   }
   return b.fertig();
@@ -990,4 +990,69 @@ export function elementeZeichnen(pdfLib, page, elemente, schrift, mehr = {}) {
       page.drawPage(seite, { x: lage[0], y: lage[1], xScale: s, yScale: s, rotate: degrees(lage[2]) });
     }
   }
+}
+
+// ─────────────────────────────────────────────────────────────────────
+//  5. Le besoin en personnel et en matériel (ordre du propriétaire, 16.11.2026 :
+//  « le matériel requis et le personnel doivent sortir »). Rien n'est recalculé :
+//  le personnel vient de besetzung.js, le matériel de bedarf.js (Warngeber = blatt.warngeber.gesamt).
+// ─────────────────────────────────────────────────────────────────────
+
+/** Le nom imprimé de chaque rôle de besetzung.js. */
+export const ROLLE_WORT = Object.freeze({
+  sicherungsaufsicht: "Sicherungsaufsicht", bediener_warnsystem: "Bediener des Warnsystems (ATWS)",
+  posten_handschalter: "Sicherungsposten mit Handschalter (HFE)", sicherungsposten: "Sicherungsposten",
+  absperrposten: "Absperrposten", bahnerder: "Bahnerder",
+});
+const FAMILIE_TITEL = Object.freeze({
+  warnsystem: "Warnsystem", festeAbsperrung: "Feste Absperrung", feste_absperrung: "Feste Absperrung", signalisierung: "Signalisierung",
+  posten: "Ausrüstung der Posten", oberleitung: "Oberleitung", lf: "Lf-Signalisierung", weitere: "Weitere Listen",
+});
+const familieTitel = (f) => FAMILIE_TITEL[f] || (f ? String(f).charAt(0).toUpperCase() + String(f).slice(1) : "Weiteres");
+const herkunftText = (p) => (Array.isArray(p.herkunft) ? p.herkunft.map((h) => [h.ort || h.gleis, h.menge != null ? zahl(h.menge) : null].filter(Boolean).join(": ")).filter(Boolean).join(" · ") : "");
+
+/**
+ * Les deux listes, prêtes à imprimer ou à montrer.
+ * @param {{rollen?:Array}} personal  besetzung.js bedarfVon(plan)
+ * @param {{positionen?:Array}} material  bedarf.js bedarfVon(plan, …)
+ * @returns {{personal:Array<{rolle, wort, anzahl, offen, codes, quelle}>, material:Array<{familie, titel, bezeichnung, menge, einheit, reserve, gesamt, herkunft, quelle, offen}>}}
+ */
+export function bedarfListen(personal, material) {
+  const p = ((personal && personal.rollen) || []).filter((r) => r && (r.anzahl == null || r.anzahl > 0 || r.offen)).map((r) => ({
+    rolle: r.rolle, wort: ROLLE_WORT[r.rolle] || r.rolle, anzahl: r.anzahl ?? null, offen: Boolean(r.offen),
+    codes: (r.codes || []).join(", "), quelle: r.quelle || "",
+  }));
+  const m = ((material && material.positionen) || []).map((x) => ({
+    familie: x.familie, titel: familieTitel(x.familie), bezeichnung: x.bezeichnung || x.art || "", menge: x.menge ?? null,
+    einheit: x.einheit === "meter" ? "m" : x.einheit === "stueck" ? "Stück" : x.einheit || "", reserve: x.reserve || 0,
+    gesamt: x.mengeMitReserve ?? x.menge ?? null, herkunft: herkunftText(x), quelle: x.quelle || "", offen: x.menge == null,
+  }));
+  return { personal: p, material: m };
+}
+
+/** La partie « Material- und Personalbedarf » : le personnel d'abord, le matériel ensuite. */
+export function bedarfSeiten(ctx, messen) {
+  const { personal, material } = bedarfListen(ctx.personal, ctx.material);
+  const b = seitenBauer(messen, titelVon(ctx, "Material- und Personalbedarf"));
+  b.absatz("Aus dem berechneten Plan abgeleitet: Personal je Schicht nach Rolle, Material mit Menge, Reserve und Herkunft. Eine Menge, die der Plan nicht berechnet, steht als „Angabe fehlt“ und wird nicht angenommen.", { farbe: "dunkelgrau" });
+  b.ueberschrift("Personalbedarf je Schicht");
+  if (!personal.length) b.absatz("Der Plan verlangt kein Sicherungspersonal.");
+  else b.tabelle([{ titel: "Rolle", w: 220 }, { titel: "Anzahl", w: 60, anker: "r" }, { titel: "Funktion", w: 70 }, { titel: "Quelle", w: null }],
+    personal.map((r) => [r.wort, { text: r.anzahl == null ? "Angabe fehlt" : `${r.anzahl}${r.offen ? " +" : ""}`, fett: true }, r.codes || STRICH, r.quelle]), { size: 7.5, feld: "personal" });
+  b.ueberschrift("Materialbedarf");
+  if (!material.length) b.absatz("Der Plan verlangt kein Material.");
+  for (const titel of [...new Set(material.map((x) => x.titel))]) {
+    b.absatz(titel, { fett: true, size: 8.5 });
+    b.tabelle([{ titel: "Position", w: 200 }, { titel: "Menge", w: 55, anker: "r" }, { titel: "Reserve", w: 50, anker: "r" }, { titel: "Gesamt", w: 70, anker: "r" }, { titel: "Herkunft", w: 150 }, { titel: "Quelle", w: null }],
+      material.filter((x) => x.titel === titel).map((x) => [x.bezeichnung, x.menge == null ? { text: "Angabe fehlt", farbe: "rot" } : zahl(x.menge),
+        x.reserve ? zahl(x.reserve) : STRICH, x.gesamt == null ? STRICH : { text: `${zahl(x.gesamt)} ${x.einheit}`.trim(), fett: true }, x.herkunft || STRICH, x.quelle]), { size: 7, feld: "material" });
+  }
+  return b.fertig();
+}
+
+/** Les lignes de personnel du CSV : rôle, nombre, fonction, source. */
+export function personalCsv(personal) {
+  const feld = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const zeilen = bedarfListen(personal, null).personal.map((r) => [r.wort, r.anzahl == null ? "Angabe fehlt" : `${r.anzahl}${r.offen ? "+" : ""}`, r.codes, r.quelle].map(feld).join(";"));
+  return ["Personalbedarf je Schicht", ["Rolle", "Anzahl", "Funktion", "Quelle"].map(feld).join(";"), ...zeilen, "", ""].join("\r\n");
 }

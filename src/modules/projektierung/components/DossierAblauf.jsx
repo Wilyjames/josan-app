@@ -68,9 +68,13 @@ const REFUS = Object.freeze({
   SELBST: "planer_darf_nicht_pruefen", GRUND: "grund_fehlt", ERGEBNIS: "ergebnis_unbekannt", UNGEPRUEFT: "nicht_geprueft",
   KEIN_PLAN: "kein_sicherungsplan", ZU_GROSS: "wert_zu_gross", NICHT_QUITTIERT: "nicht_quittiert", VERSION: "version_unbekannt", VORGAENGER: "vorgaenger_fehlt",
   ANDERER: "anderer_sicherungsplan", GLEICHER: "gleicher_sicherungsplan", KENNUNG: "gleiche_id", GRUND_VERSION: "grund_neue_version_fehlt", BEMERKUNG: "bemerkung_fehlt", BLATT: "blatt_nicht_erzeugt", UEBERLAUF: "blatt_ueberlauf", SONST: "abgelehnt",
+  PRUEFLISTE: "pruefliste_offen", ARCHIV: "archiv_nur_lesen", BLATT_UNBEKANNT: "blatt_unbekannt",
 });
 /** La phrase de chaque refus : ce que l'écran dit à la place du code. */
 export const FEHLER_SATZ = {
+  [REFUS.PRUEFLISTE]: "Die Prüfliste hat noch offene oder abweichende Punkte, die Planprüfung lässt sich nicht abschließen.",
+  [REFUS.ARCHIV]: "Eine frühere Version wird nur gelesen, an ihr wird nichts geändert.",
+  [REFUS.BLATT_UNBEKANNT]: "Dieses Blatt gibt es in der Projektierung nicht.",
   [REFUS.AKTEUR]: "Ohne angemeldetes Konto wird am Dossier nichts geändert.",
   [REFUS.FELD]: "Diese Angabe lässt sich am Dossier nicht ändern.",
   [REFUS.GLEIS]: "Dieses Gleis steht nicht im gelesenen Sicherungsplan.",
@@ -104,7 +108,7 @@ const AKTION = Object.freeze({
   ANGELEGT: "angelegt", KORRIGIERT: "korrigiert", ENTFERNT: "korrektur_entfernt", OPTION: "option_gesetzt", QUITTIERT: "quittiert",
   ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", ZURUECK: "zurueckgegeben", GEOEFFNET: "wieder_geoeffnet", EXPORTIERT: "exportiert", SONST: "unbekannt",
   QUITTUNG_WEG: "quittung_zurueckgenommen", GEHOLT: "zurueckgeholt", NEUE_VERSION: "neue_version", ZEICHNUNG: "zeichnung_geaendert",
-  UEBERNOMMEN: "uebernommen", VORLAGE: "aus_vorlage",
+  UEBERNOMMEN: "uebernommen", VORLAGE: "aus_vorlage", IMPORTIERT: "importiert", BLATT_WERT: "blatt_wert_gesetzt", MODELL: "modell_ersetzt",
 });
 export const SPUR_WORT = {
   [AKTION.ANGELEGT]: "Dossier angelegt",
@@ -123,6 +127,9 @@ export const SPUR_WORT = {
   [AKTION.ZEICHNUNG]: "Zeichnung im Lageplan geändert",
   [AKTION.UEBERNOMMEN]: "Aus der bisherigen Lesung des Plans übernommen",
   [AKTION.VORLAGE]: "Einstellungen aus einer Vorlage übernommen",
+  [AKTION.IMPORTIERT]: "Dossier aus einer Austauschdatei eingelesen",
+  [AKTION.BLATT_WERT]: "Wert auf dem Blatt von Hand eingegeben",
+  [AKTION.MODELL]: "Plan von Hand ergänzt",
   [AKTION.SONST]: "Schritt ohne Beschreibung",
 };
 
@@ -356,7 +363,7 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma }) {
     setLaeuft(true);
     try {
       const pdfLib = await import("pdf-lib");
-      const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, blattAngaben(dossier, firma));
+      const { bytes, ueberlaeufe } = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben(dossier, firma), handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte });
       const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
       window.open(url, "_blank", "noopener");
       setTimeout(() => URL.revokeObjectURL(url), 60000);

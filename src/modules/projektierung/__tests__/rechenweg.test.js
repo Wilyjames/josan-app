@@ -159,8 +159,8 @@ describe("rechenweg : ce qu'une ligne porte", () => {
     expect(ab.r.wege.find((x) => x.id === "blatt:0:links").schritte.at(-1).eingesetzt).toContain("+");
   });
 
-  it("Warngeber : 400 m à 27 m → 14,81 arrondi vers le bas, 7 par direction", () => {
-    const { r } = fall({ abschnitt1: { laengeM: "400,00" } }, { abstandWarngeberM: 27 });
+  it("Warngeber (ancienne règle « haus », réglée) : 400 m à 27 m → 14,81 arrondi vers le bas, 7 par direction", () => {
+    const { r } = fall({ abschnitt1: { laengeM: "400,00" } }, { abstandWarngeberM: 27, warngeberZaehlung: "haus" });
     const w = r.wege.find((x) => x.art === "warngeber");
     expect(w.schritte[0].eingesetzt).toBe("400 ÷ 27");
     expect(zahlText(w.roh.wert)).toBe("14,81");
@@ -174,13 +174,16 @@ describe("rechenweg : ce qu'une ligne porte", () => {
     const w30 = fall({}, { warngeberZaehlung: "annaeherung" }).r.wege.find((x) => x.art === "warngeber");
     expect(w30.formelTitel).toBe("Warngeber = Annäherungsstrecke ÷ Abstand der Warngeber");
     expect(w30.schritte[0]).toMatchObject({ formel: "Annäherungsstrecke ÷ Abstand", eingesetzt: "840 ÷ 30", ergebnis: 28 });
-    expect(w30.schritte.at(-1)).toMatchObject({ eingesetzt: "28", ergebnis: 28, rundung: "auf" });
+    expect(w30.schritte[1]).toMatchObject({ eingesetzt: "28", ergebnis: 28, rundung: "auf", bedingung: "geht auf, keine Rundung" });
+    // Répartition par sens : 28 = 14 + 14.
+    expect(w30.schritte.at(-1)).toMatchObject({ eingesetzt: "14 + 14", ergebnis: 28 });
     expect(w30.ergebnis).toBe(28);
     const { r } = fall({}, { warngeberZaehlung: "annaeherung", abstandWarngeberM: 27 });
     const w27 = r.wege.find((x) => x.art === "warngeber");
     expect(w27.schritte[0].eingesetzt).toBe("840 ÷ 27");
     expect(zahlText(w27.roh.wert)).toBe("31,11");
-    expect(w27.schritte.at(-1)).toMatchObject({ eingesetzt: "31,11", ergebnis: 32, rundung: "auf" });
+    expect(w27.schritte[1]).toMatchObject({ eingesetzt: "31,11", ergebnis: 32, rundung: "auf", bedingung: "aufgerundet: 31,11 → 32" });
+    expect(w27.schritte.at(-1)).toMatchObject({ eingesetzt: "16 + 16", ergebnis: 32 });
     expect(r.hinweise.filter((h) => h.code === "rechenweg_weicht_ab")).toEqual([]);
   });
 

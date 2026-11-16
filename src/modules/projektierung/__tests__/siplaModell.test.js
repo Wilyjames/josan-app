@@ -220,3 +220,128 @@ describe("les deux petits outils", () => {
     expect(siplaModell([seite(1, [...kopf(), ...texte()])]).gleise).toEqual([]);
   });
 });
+
+// ============================================================
+//  16.11.2026 · ⑦ `mitLesung` : où chaque rubrique a été lue, et la lecture
+//  plus profonde (sens, Ausschlusskriterien, durée par voie, Betriebsstellen).
+//  Les pages sont fabriquées ICI : le tableau du formulaire porte la colonne
+//  « Ausschlusskriterium » à droite (titres centrés, cases à gauche des libellés).
+// ============================================================
+import { betriebsstellenLesen, kaestchenDerZeile, zeitraeumeLesen, SICHERHEIT } from "../siplaModell.js";
+import { zeilenBilden } from "../siplaLesen.js";
+
+/** Une ligne de morceaux posés à la main : [[x0, texte], …]. */
+const zx = (...stuecke) => zeilenBilden(stuecke.map(([x0, text]) => ({ x0, x1: x0 + text.length * 4, ym: 0, text })))[0];
+/** Bloc 2.1 tel que le vrai formulaire le pose : mesures à x 61, critères à x 317. */
+function arbeitsgleisTief({ massnahme = 4, kriterien = { 1: "X", 2: "X", 3: "X" }, unklar = {}, dauer = "09.03.2026 / 22:00 Uhr - 10.03.2026 / 05:00 Uhr, Nachtschicht" } = {}) {
+  const k = (n) => `[${unklar[n] ? "?" : n === massnahme ? "X" : " "}]`;
+  const kr = (n) => `[${kriterien[n] || " "}]`;
+  return [
+    z("Arbeitsgleis (Freie Strecke von/nach; Bahnhof Gleis Nr.): 9999-1, von Musterstadt nach Beispielheim"),
+    z("Lage der Arbeitsstelle (km von/bis):"),
+    z("von km 12,400 bis km 13,000"),
+    z("Dauer der Arbeiten (am/von - bis, Datum, Uhrzeit):"),
+    ...(dauer == null ? [] : [z(dauer)]),
+    zx([137, "Sicherungsmaßnahme"], [403, "Ausschlusskriterium"]),
+    zx([54, "1"], [61, k(1)], [73, "es finden keine Fahrten statt"], [317, kr(1)], [329, "Baustellenspezifische Gründe"]),
+    zx([54, "2"], [61, k(2)], [73, "es finden Fahrten im Arbeitsgleis statt"], [317, kr(2)], [329, "Belastung des Fahrdienstleiters"]),
+    zx([75, "[ ]"], [86, "Warnung mittels ATWS/Sipo"]),
+    zx([54, "3"], [61, k(3)], [73, "ATWS und Überwachungsposten"], [317, kr(3)], [329, "tGefährdung größer tBauzeit"]),
+    zx([54, "4"], [61, k(4)], [73, "Sicherungsposten mit Handschalter"], [317, "[ ]"], [329, "Baustellenspezifische Gründe"]),
+    zx([54, "6"], [61, "[ ]"], [73, "persönliches Warngerät"], [317, "[X]"], [329, "persönliche Warnung (derzeit nicht zugelassen)"]),
+  ];
+}
+function tiefPlan(agl = {}, tabellen = {}) {
+  return [
+    seite(1, [...kopf(), ...abschnitt1({ art: "fest", laengeM: "15,00" })]),
+    seite(2, [z("2.1 Sicherungsmaßnahmen vor Fahrten im Arbeitsgleis:"), ...arbeitsgleisTief(agl), z("2.2 Sicherungsmaßnahmen vor Fahrten im Nachbargleis:"), ...nachbargleis(), z("2.3 Durchführung der Sicherungsmaßnahme"), z("Banc Sicherung GmbH")]),
+    seite(3, tabellen28und29({
+      spalten28: [["agl1", 250], ["ngl1", 400]], spalten29: [["agl1", 250], ["ngl1", 400]],
+      vzul: { agl1: 120, ngl1: 120 }, v: { agl1: 0, ngl1: 110 }, fahrten: { agl1: "Nein", ngl1: "Ja, aus beiden" }, ...tabellen,
+    })),
+  ];
+}
+
+describe("⑦ mitLesung : la lecture rendue évidente", () => {
+  it("sans l'option, le modèle est exactement celui d'avant (aucun champ neuf)", () => {
+    const ohne = siplaModell(schulfall());
+    expect("lesung" in ohne).toBe(false);
+    const { lesung, ...rest } = siplaModell(schulfall(), { mitLesung: true });
+    expect(rest).toStrictEqual(ohne);
+    expect(lesung.version).toBe(1);
+  });
+
+  it("page et certitude par rubrique : en-tête p. 1, mesure p. 2, vitesses p. 3 ; ce qui manque se dit", () => {
+    const { lesung } = siplaModell(tiefPlan(), { mitLesung: true });
+    expect(lesung.felder["kopf.nummer"]).toEqual({ seite: 1, sicherheit: SICHERHEIT.SICHER });
+    expect(lesung.felder["kopf.betra"]).toEqual({ seite: 1, sicherheit: SICHERHEIT.FEHLT });
+    expect(lesung.felder["gleise.agl1.massnahme"]).toEqual({ seite: 2, sicherheit: "sicher" });
+    expect(lesung.felder["gleise.ngl1.vArbeitKmh"]).toEqual({ seite: 3, sicherheit: "sicher" });
+    expect(lesung.felder["gleise.ngl1.fahrten"]).toEqual({ seite: 3, sicherheit: "sicher" });
+    expect(lesung.felder["abschnitte1.0.raeumzeitS"]).toEqual({ seite: 1, sicherheit: "sicher" });
+  });
+
+  it("une case douteuse dans la colonne des mesures rend la mesure « unsicher » et se montre", () => {
+    const { lesung, gleise } = siplaModell(tiefPlan({ massnahme: 4, unklar: { 3: true } }), { mitLesung: true });
+    expect(gleise[0].massnahme).toBe(4);
+    expect(lesung.felder["gleise.agl1.massnahme"].sicherheit).toBe("unsicher");
+    expect(lesung.unklar).toHaveLength(1);
+    expect(lesung.unklar[0]).toMatchObject({ seite: 2, bereich: "agl1" });
+    expect(lesung.unklar[0].zeile).toMatch(/^3 \[\?\] ATWS/);
+  });
+
+  it("le sens : « Ja, aus beiden » est lu ; un autre « Ja … » ne l'est pas et se dit", () => {
+    expect(siplaModell(tiefPlan(), { mitLesung: true }).lesung.gleise.ngl1).toMatchObject({ richtung: "beide", fahrtenText: "Ja, aus beiden" });
+    const { lesung } = siplaModell(tiefPlan({}, { fahrten: { agl1: "Nein", ngl1: "Ja, Richtung Ost" } }), { mitLesung: true });
+    expect(lesung.gleise.ngl1.richtung).toBeNull();
+    expect(lesung.felder["gleise.ngl1.richtung"].sicherheit).toBe("unsicher");
+    expect(lesung.hinweise).toContainEqual({ code: "lesung_fahrtrichtung_nicht_lesbar", gleis: "ngl1", text: "Ja, Richtung Ost" });
+    expect(lesung.gleise.agl1.richtung).toBeNull();
+    expect(lesung.felder["gleise.agl1.richtung"]).toBeUndefined();
+  });
+
+  it("les Ausschlusskriterien : rattachés à la mesure au-dessus, la case « persönliche Warnung » marquée", () => {
+    const { lesung } = siplaModell(tiefPlan(), { mitLesung: true });
+    const a = lesung.gleise.agl1.ausschluss;
+    expect(a.gelesen).toBe(true);
+    expect(a.angekreuzt.map((e) => [e.massnahme, e.kriterium, e.seite])).toEqual([
+      [1, "Baustellenspezifische Gründe", 2], [2, "Belastung des Fahrdienstleiters", 2], [3, "tGefährdung größer tBauzeit", 2],
+      [6, "persönliche Warnung (derzeit nicht zugelassen)", 2],
+    ]);
+    expect(a.angekreuzt[3].immer).toBe(true);
+    expect(lesung.hinweise.map((h) => h.code)).not.toContain("lesung_ausschluss_begruendung_fehlt");
+    // Le bloc 2.2 du fixture n'a pas l'en-tête de colonne : rien n'est lu, rien n'est deviné.
+    expect(lesung.gleise.ngl1.ausschluss).toEqual({ gelesen: false, angekreuzt: [], unklar: [] });
+  });
+
+  it("hiérarchie : une mesure plus haute sans critère coché se signale ; une case de critère douteuse aussi", () => {
+    const { lesung } = siplaModell(tiefPlan({ kriterien: { 1: "X", 2: "?" } }), { mitLesung: true });
+    expect(lesung.gleise.agl1.ausschluss.unklar).toEqual([{ massnahme: 2, kriterium: "Belastung des Fahrdienstleiters", seite: 2 }]);
+    expect(lesung.hinweise).toContainEqual({ code: "lesung_ausschluss_unklar", gleis: "agl1", anzahl: 1 });
+    expect(lesung.hinweise).toContainEqual({ code: "lesung_ausschluss_begruendung_fehlt", gleis: "agl1", massnahme: 4, ohne: [2, 3] });
+  });
+
+  it("la durée par voie : intervalle et reste ; ligne vide ou illisible se dit", () => {
+    const { lesung } = siplaModell(tiefPlan(), { mitLesung: true });
+    expect(lesung.gleise.agl1.dauer).toEqual({
+      text: "09.03.2026 / 22:00 Uhr - 10.03.2026 / 05:00 Uhr, Nachtschicht",
+      zeiten: [{ von: { datum: "09.03.2026", uhrzeit: "22:00" }, bis: { datum: "10.03.2026", uhrzeit: "05:00" } }], zusatz: "Nachtschicht",
+    });
+    expect(lesung.abschnitte1[0].dauer.zeiten).toHaveLength(1);
+    expect(siplaModell(tiefPlan({ dauer: null }), { mitLesung: true }).lesung.hinweise).toContainEqual({ code: "lesung_dauer_leer", gleis: "agl1" });
+    const krumm = siplaModell(tiefPlan({ dauer: "ab Montag nachts" }), { mitLesung: true }).lesung;
+    expect(krumm.hinweise).toContainEqual({ code: "lesung_dauer_nicht_lesbar", gleis: "agl1" });
+    expect(krumm.felder["gleise.agl1.dauer"].sicherheit).toBe("unsicher");
+  });
+
+  it("les Betriebsstellen qui bornent la voie (« von … nach … ») ; autre forme : null", () => {
+    expect(siplaModell(tiefPlan(), { mitLesung: true }).lesung.gleise.agl1.betriebsstellen).toEqual({ streckeNr: "9999-1", von: "Musterstadt", nach: "Beispielheim" });
+    expect(betriebsstellenLesen("Gleis 7")).toBeNull();
+  });
+
+  it("outils : cases d'une ligne (morceau seul ou noyé dans le texte), intervalles", () => {
+    expect(kaestchenDerZeile(z("5 [X] Benachrichtigung [ ] Gleis im Bahnhof")).map((k) => [k.an, k.text])).toEqual([[true, "Benachrichtigung"], [false, "Gleis im Bahnhof"]]);
+    expect(zeitraeumeLesen("")).toBeNull();
+    expect(zeitraeumeLesen("01.01.2026 / 08:00 Uhr - 01.01.2026 / 16:00 Uhr; 02.01.2026 / 08:00 Uhr - 02.01.2026 / 16:00 Uhr").zeiten).toHaveLength(2);
+  });
+});

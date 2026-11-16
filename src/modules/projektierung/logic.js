@@ -18,6 +18,7 @@ import { gleisStatus, schemaGleise } from "./schema.js";
 import * as W from "./blattWortlaut.js";
 import { STANDARD_PROFIL, kettenAusschaltung, profilVon, systemPlanung } from "./systeme.js";
 import { weitereVon } from "./weitereProjektierungen.js";
+import { einschaltstellenVon } from "./weichen.js";
 
 const SIGNAL_ZEILE = { "2.0": "Ro 5", 2023: "Wa 2" };
 
@@ -71,6 +72,77 @@ export function erkannteWerte(modell) {
   return zeiten.length ? { raeumzeitAglS: Math.max(...zeiten) } : {};
 }
 
+const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
+const BLATT_TRENNER = " / ";
+/** La clé d'une feuille dans `optionen.blattWerte` : ses voies protégées, dans l'ordre de la feuille. */
+export const blattSchluessel = (b) => (b && Array.isArray(b.schutzgleise) ? b.schutzgleise.join(BLATT_TRENNER) : "");
+/** La valeur saisie d'un champ de feuille ({ wert, von, zeit }) ou undefined. */
+const eingabe = (bw, feld) => (bw && bw[feld] && bw[feld].wert !== undefined && bw[feld].wert !== null ? bw[feld] : undefined);
+
+/** Räumzeit et Sicherheitszuschlag saisis pour une feuille → sur chacune de ses voies. */
+function blattWerteAufGleise(modell, blattWerte) {
+  if (!blattWerte || typeof blattWerte !== "object" || !Array.isArray(modell.gleise)) return modell;
+  const proGleis = new Map();
+  for (const [k, bw] of Object.entries(blattWerte)) {
+    for (const name of k.split(BLATT_TRENNER)) {
+      const r = eingabe(bw, "raeumzeitS");
+      const z = eingabe(bw, "zuschlagS");
+      if (r || z) proGleis.set(name, { ...(r ? { raeumzeitS: r.wert } : {}), ...(z ? { zuschlagS: z.wert } : {}) });
+    }
+  }
+  if (!proGleis.size) return modell;
+  return { ...modell, gleise: modell.gleise.map((g) => ({ ...g, ...(proGleis.get(g.name || `${g.art}${g.nr}`) || {}) })) };
+}
+
+/** L'écart des Warngeber d'une feuille : la saisie de la feuille, sinon le réglage. */
+function abstandVon(b, abstand, blattWerte) {
+  const e = eingabe((blattWerte && blattWerte[blattSchluessel(b)]) || null, "abstandM");
+  return e ? e.wert : abstand;
+}
+
+/** Le nombre de Warngeber d'une feuille selon le comptage réglé (avant les saisies par sens). */
+function warngeberDesBlatts(b, zaehlung, abstand, laengeM, wg) {
+  const as = { links: b.links.annaeherungsstreckeM, rechts: b.rechts.annaeherungsstreckeM };
+  if (zaehlung === "annaeherung") return warngeberNachAnnaeherung(Math.max(as.links, as.rechts), abstand, laengeM, as);
+  const r = laengeM != null ? warngeberAnzahl(laengeM, abstand, zaehlung) : wg;
+  const basis = r && !r.fehler ? r : { jeRichtung: STANDARD.warngeberJeRichtung, gesamt: 2, abstandM: abstand, abdeckungM: 2 * abstand };
+  return { ...basis, richtung: { links: basis.jeRichtung, rechts: basis.jeRichtung } };
+}
+
+/** Champs d'une feuille saisis à la main (dossier.js, BLATT_FELDER) → ce qui passe devant le calcul. */
+function blattMitEingaben(blatt, blattWerte, hinweise) {
+  const bw = (blattWerte && blattWerte[blattSchluessel(blatt)]) || null;
+  if (!bw) return blatt;
+  const eingaben = {};
+  for (const feld of Object.keys(bw)) if (eingabe(bw, feld)) eingaben[feld] = bw[feld];
+  if (!Object.keys(eingaben).length) return blatt;
+  const neu = { ...blatt, eingaben };
+  const gleis = blattSchluessel(blatt);
+  for (const [feld, e] of Object.entries(eingaben)) hinweise.push({ code: "blatt_wert_eingegeben", gleis, feld, wert: e.wert, von: e.von ? e.von.name : null, zeit: e.zeit || null });
+  // (L'écart saisi est déjà entré dans le compte : abstandVon.)
+  const links = eingaben.warngeberLinks;
+  const rechts = eingaben.warngeberRechts;
+  if (neu.warngeber && (links || rechts)) {
+    const r = neu.warngeber.richtung || { links: neu.warngeber.jeRichtung, rechts: neu.warngeber.jeRichtung };
+    const richtung = { links: links ? links.wert : r.links, rechts: rechts ? rechts.wert : r.rechts };
+    const gesamt = richtung.links + richtung.rechts;
+    neu.warngeber = {
+      ...neu.warngeber, gesamt, jeRichtung: Math.max(richtung.links, richtung.rechts), richtung, abdeckungM: gesamt * neu.warngeber.abstandM,
+      berechnet: neu.warngeber.gesamt, zaehlung: "eingegeben",
+    };
+  }
+  if (eingaben.zentraleOrt && blatt.blattArt === "warnsystem") neu.zentrale = String(eingaben.zentraleOrt.wert);
+  if (eingaben.wandernd) neu.wanderndeBaustelle = eingaben.wandernd.wert === true;
+  if (eingaben.besonderheiten) neu.besonderheiten = String(eingaben.besonderheiten.wert);
+  return neu;
+}
+
+/** Le nombre vient de la feuille (AS ou saisie) : la longueur avertie reste une mesure de la liste. */
+function mitWarnlaenge(liste, laengeM) {
+  if (!liste || !liste.warngeber || liste.warngeber.laengeM != null || !istZahl(laengeM)) return liste;
+  return { ...liste, warngeber: { ...liste.warngeber, laengeM } };
+}
+
 /** Les profils de système que la maison a complétés avec ses notices (hausProfil()). */
 const systemProfile = (haus) => (haus && haus.systemProfile && typeof haus.systemProfile === "object" ? haus.systemProfile : {});
 
@@ -80,10 +152,13 @@ const systemProfile = (haus) => (haus && haus.systemProfile && typeof haus.syste
  *                            eigenerName, et tout paramètre de regelwerk.js ;
  *                            `haus` = les réglages de la maison (même forme)
  */
-export function planen(modell, optionen = {}) {
+export function planen(modellGelesen, optionen = {}) {
   // Trois étages, du plus général au plus précis : la maison, ce que le plan
   // dit lui-même, puis ce que le planificateur a réglé sur ce dossier.
   const { haus, ...dossier } = optionen;
+  // Les saisies par feuille (dossier.js, blattWerte) : Räumzeit et Sicherheitszuschlag
+  // de la feuille passent devant la règle pour chacune de ses voies.
+  const modell = blattWerteAufGleise(modellGelesen, dossier.blattWerte);
   const rw = regelwerk(haus, erkannteWerte(modell), {
     sicherheitszuschlagS: dossier.zuschlagS, raeumzeitNglS: dossier.raeumzeitS, ...dossier,
   });
@@ -132,9 +207,11 @@ export function planen(modell, optionen = {}) {
       for (const h of r.hinweise) hinweise.push({ code: h });
       const abstand = rw.werte.abstandWarngeberM;
       const zaehlung = rw.werte.warngeberZaehlung;
-      const wg = ort.laengeM != null ? warngeberAnzahl(ort.laengeM, abstand, zaehlung) : null;
+      const wg = ort.laengeM != null ? warngeberAnzahl(ort.laengeM, abstand, zaehlung === "annaeherung" ? "haus" : zaehlung) : null;
       const mitSystem = r.blaetter.some((b) => b.blattArt === "warnsystem");
-      if (!mitSystem) { /* des postes seuls : pas de Warngeber à compter */ } else if (!wg || wg.fehler) hinweise.push({ code: "warngeber_laenge_fehlt" });
+      // Règle du propriétaire (défaut) : le nombre vient de l'Annäherungsstrecke, la longueur
+      // du chantier n'y entre pas — ni « longueur manquante » ni « calculé d'après la longueur ».
+      if (!mitSystem || zaehlung === "annaeherung") { /* rien à dire ici : voir warngeber_andere_zaehlungen */ } else if (!wg || wg.fehler) hinweise.push({ code: "warngeber_laenge_fehlt" });
       // Dès que le calcul sort de l'usage de la maison (1 + 1), le dire :
       // quatre feuilles signées gardent 1 + 1 pour 200 m de chantier mobile.
       else if (wg.jeRichtung > STANDARD.warngeberJeRichtung) hinweise.push({ code: "warngeber_berechnet", laengeM: ort.laengeM, abstandM: abstand, gesamt: wg.gesamt });
@@ -143,7 +220,7 @@ export function planen(modell, optionen = {}) {
       const agl = modell.gleise.find((g) => g.art === "agl");
       const bornes = vonNach(erstes.gleis) || vonNach(erstes.strecke);
       const gleisbild = modell.gleise.map((g, i) => ({ gleis: schluessel(g), name: g.name || schluessel(g), art: g.art, status: gleisStatus(tabelle31[i]), einschaltung: rechnungen[i].einschaltung || null, verfahren: rechnungen[i].verfahren || null }));
-      liste = r.blaetter.map((b) => ({
+      liste = r.blaetter.map((b) => blattMitEingaben({
         ...b,
         gleisbild,
         sicherungsplanNr: modell.kopf.nummer,
@@ -155,29 +232,36 @@ export function planen(modell, optionen = {}) {
         bemerkung: ort.bemerkung, roteZeile: ort.rot, wanderndeBaustelle: ort.wandernd,
         // Un plan de postes n'a ni centrale ni Warngeber : ces cases restent vides.
         // Règle du propriétaire (défaut) : ⌈Annäherungsstrecke ÷ Abstand⌉, sur la plus longue des deux.
-        warngeber: b.blattArt !== "warnsystem" ? null
-          : zaehlung === "annaeherung" ? warngeberNachAnnaeherung(Math.max(b.links.annaeherungsstreckeM, b.rechts.annaeherungsstreckeM), abstand, ort.laengeM)
-          : wg && !wg.fehler ? wg : { jeRichtung: STANDARD.warngeberJeRichtung, gesamt: 2, abstandM: abstand, abdeckungM: 2 * abstand },
+        warngeber: b.blattArt !== "warnsystem" ? null : warngeberDesBlatts(b, zaehlung, abstandVon(b, abstand, dossier.blattWerte), ort.laengeM, wg),
         zentrale: b.blattArt === "warnsystem" ? STANDARD.zentrale : null,
         einschaltung: EINSCHALTUNG_WORT[b.einschaltArt] || null,
         warnsignal: STANDARD.warnsignal, warnsignalpegelDbA: rw.werte.warnsignalpegelDbA,
         stoerschallpegel: W.STOERSCHALL_SIEHE_SEITE_1,
         besonderheiten: W.BESONDERHEITEN,
-      }));
+      }, dossier.blattWerte, hinweise));
+      // Un seul Hinweis informatif par plan : les deux autres comptages, pour comparer.
+      const gezaehlt = liste.filter((b) => b.warngeber && b.warngeber.zaehlung === "annaeherung");
+      if (zaehlung === "annaeherung" && gezaehlt.length) {
+        const summe = (f) => (gezaehlt.every((b) => istZahl(b.warngeber[f])) ? gezaehlt.reduce((a, b) => a + b.warngeber[f], 0) : null);
+        hinweise.push({ code: "warngeber_andere_zaehlungen", gesamt: summe("gesamt"), hausregel: summe("nachHausregel"), aufstellregel: summe("nachAufstellregel") });
+      }
 
       // Le système posé (fabricant, gamme) : sa liste de matériel et ses limites.
       // Sans choix : le profil sans marque, qui ne contrôle aucune limite.
       const profil = profilVon(systemProfile(haus)[dossier.systemProfil] || dossier.systemProfil || STANDARD_PROFIL);
       const laerm = modell.abschnitte1.flatMap((a) => (a.maschinen || []).map((x) => x.dbA)).filter((x) => typeof x === "number");
       let ohneGrenzen = false;
-      liste = liste.map((b) => {
+      liste = liste.map((b, blattIndex) => {
         if (b.blattArt !== "warnsystem") return b;
         const vKmh = Math.max(...modell.gleise.filter((g) => b.schutzgleise.includes(g.name || schluessel(g))).map((g) => g.vArbeitKmh).filter((x) => typeof x === "number"), 0);
         const s = systemPlanung(b, profil || dossier.systemProfil, {
-          warnlaengeM: wg && !wg.fehler ? ort.laengeM : undefined, abstandM: abstand, vKmh: vKmh || undefined,
+          // Compté sur l'AS ou saisi : la liste de matériel reprend le nombre de la feuille.
+          warnlaengeM: wg && !wg.fehler && !["annaeherung", "eingegeben"].includes((b.warngeber || {}).zaehlung) ? ort.laengeM : undefined, abstandM: abstandVon(b, abstand, dossier.blattWerte), vKmh: vKmh || undefined,
           stoerschallDbA: laerm.length ? Math.max(...laerm) : undefined, pegelDbA: rw.werte.warnsignalpegelDbA,
           detektor: dossier.systemDetektor, zentraleKm: dossier.zentraleKm, ausschaltstellen: dossier.ausschaltstellen,
           katastermaschine: dossier.katastermaschine === true,
+          // Les itinéraires par aiguilles (weichen.js) : leurs points d'enclenchement comptent dans la Stückliste.
+          zusatzEinschaltstellen: einschaltstellenVon(b, blattIndex, dossier.handschalter, { werte: rw.werte }).punkte,
         });
         for (const h of s.hinweise) {
           // Le réglage allumé a déjà ajouté les 150 m : la question ne se pose plus.
@@ -187,7 +271,7 @@ export function planen(modell, optionen = {}) {
           if (h.code === "system_ohne_grenzen_geprueft") { ohneGrenzen = true; continue; }
           hinweise.push({ ...h, gleis: h.gleis || b.schutzgleise.join(" / ") });
         }
-        return { ...b, system: profil ? { id: profil.id, hersteller: profil.hersteller || null, baureihe: profil.baureihe || null } : null, stueckliste: s.stueckliste };
+        return { ...b, system: profil ? { id: profil.id, hersteller: profil.hersteller || null, baureihe: profil.baureihe || null } : null, stueckliste: mitWarnlaenge(s.stueckliste, ort.laengeM) };
       });
       if (ohneGrenzen) hinweise.push({ code: "system_ohne_grenzen_geprueft" });
     }

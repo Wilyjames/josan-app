@@ -34,7 +34,7 @@ export const STRECKENBAND_TEXT = Object.freeze({
   streckenband_zentrale_lage_vorschlag: "Der Standort der Zentrale ist im Dossier nicht eingetragen: Im Streckenband steht sie in der Mitte der Warngeberkette (Vorschlag).",
   streckenband_fahrtrichtung_nicht_im_plan: "Der Sicherungsplan nennt die Fahrtrichtung je Gleis nicht: Das Streckenband zeigt Fahrten aus beiden Richtungen.",
   streckenband_bstgrenze_nicht_im_plan: "Die Kilometer der Betriebsstellengrenzen stehen nicht im Sicherungsplan: Das Streckenband nennt nur die Betriebsstelle, keine Grenze.",
-  streckenband_mehrere_seiten: (h) => `Das Streckenband ist auf ${h.seiten} Seiten geteilt, weil die Arbeitsstelle ${h.laengeM} m lang ist.`,
+  streckenband_mehrere_seiten: (h) => `Das Streckenband ist auf ${h.seiten != null ? h.seiten : "mehrere"} Seiten geteilt, weil die Arbeitsstelle ${h.laengeM != null ? `${h.laengeM} m` : "sehr"} lang ist.`,
 });
 
 export const STRECKENBAND = Object.freeze({ breite: 1150, namenBreite: 250, gleisAbstand: 36, meterJeSeite: 2000, seitenMax: 12 });

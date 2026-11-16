@@ -34,16 +34,16 @@ const posten = (h) => (Array.isArray(h.posten) ? h.posten : [h.posten]).map((p) 
 export const KALKULATION_TEXT = Object.freeze({
   kalk_schichten_fehlen: "Die Anzahl der Schichten fehlt, ohne sie werden keine Personenstunden berechnet.",
   kalk_schichtstunden_fehlen: "Die Stunden je Schicht fehlen, ohne sie werden keine Personenstunden berechnet.",
-  kalk_schichten_aus_wochenplan: (h) => `Gerechnet wird mit den ${h.wochenplan} Schichten des Wochenplans, eingegeben sind ${h.eingabe}.`,
+  kalk_schichten_aus_wochenplan: (h) => `Gerechnet wird mit den ${h.wochenplan == null ? "" : `${h.wochenplan} `}Schichten des Wochenplans${h.eingabe == null ? ", nicht mit der Eingabe" : `, eingegeben sind ${h.eingabe}`}.`,
   kalk_anzahl_fehlt: (h) => `${posten(h)}: Die Anzahl geht aus dem Sicherungsplan nicht hervor, bitte eingeben.`,
   kalk_anzahl_offen: (h) => `${posten(h)}: Die Anzahl ist in der Projektierung noch offen und fehlt in der Kalkulation.`,
   kalk_tage_fehlen: "Die Vorhaltetage fehlen, ohne sie werden keine Gerätetage berechnet.",
-  kalk_tage_aus_schichten: (h) => `Vorhaltetage nicht angegeben, angesetzt sind die ${h.tage} Kalendertage der Schichten. Standzeiten zwischen den Schichten sind nicht enthalten.`,
+  kalk_tage_aus_schichten: (h) => `Vorhaltetage nicht angegeben, angesetzt sind die ${h.tage == null ? "" : `${h.tage} `}Kalendertage der Schichten. Standzeiten zwischen den Schichten sind nicht enthalten.`,
   kalk_montage_fehlt: "Die Stunden für Auf- und Abbau fehlen.",
   kalk_satz_fehlt: (h) => `Ohne Satz, im Betrag nicht enthalten: ${posten(h)}.`,
   kalk_satz_ungueltig: (h) => `${posten(h)}: Der Satz ist keine gültige Zahl und wird nicht gerechnet.`,
   kalk_zuschlag_prozent_fehlt: (h) => `${h.art === "nacht" ? "Nachtschichten" : "Sonntagsschichten"} sind angegeben, der Zuschlag in Prozent fehlt.`,
-  kalk_zuschlag_schichten_zu_viele: (h) => `Es sind mehr ${h.art === "nacht" ? "Nachtschichten" : "Sonntagsschichten"} angegeben (${h.schichten}) als Schichten (${h.von}), gerechnet wird mit ${h.von}.`,
+  kalk_zuschlag_schichten_zu_viele: (h) => `Es sind mehr ${h.art === "nacht" ? "Nachtschichten" : "Sonntagsschichten"} angegeben${h.schichten == null ? "" : ` (${h.schichten})`} als Schichten${h.von == null ? "" : ` (${h.von})`}, gerechnet wird mit ${h.von == null ? "der Zahl der Schichten" : h.von}.`,
 });
 
 /** La phrase d'une alerte de la Kalkulation ; le code nu quand il est inconnu. */

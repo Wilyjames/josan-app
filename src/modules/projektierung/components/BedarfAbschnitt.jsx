@@ -23,6 +23,7 @@ import { bedarfCsv, lagerAbgleich, lagerMeldung } from "../bedarfLager.js";
 import { BEDARF_TEXT, FAMILIE_WORT, LAGE_CHIP, LAGE_WORT, POSITION_WORT, WEG_WORT } from "../hinweisTextBedarf.js";
 import { hinweisText } from "../hinweisText.js";
 import { JaNein, ZahlFeld } from "./felder.jsx";
+import { bedarfListen, personalCsv } from "../dossierPdfTeile.js";
 
 const zahl = (v) => (v == null ? "—" : String(v).replace(".", ","));
 const datumText = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : "—"; };
@@ -67,7 +68,7 @@ function LagerZahlen({ z }) {
  *   onLagerBedarf(meldung)   reçoit la demande prête (bedarfLager.js `lagerMeldung`) ; absent = pas de bouton
  *   zuordnung                table de correspondance de la maison (bedarfLager.js `zuordnungTabelle`)
  */
-export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data, schichten, nurLesen, lager, lfPlan, weitereListen, onLagerBedarf, zuordnung }) {
+export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data, schichten, nurLesen, lager, lfPlan, weitereListen, onLagerBedarf, zuordnung, personal, onPdf }) {
   const schreibe = setzen || onOption;
   const opt = useMemo(() => optionen || {}, [optionen]);
   const weeks = useMemo(() => (data && Array.isArray(data.weeks) ? data.weeks : []), [data]);
@@ -89,11 +90,25 @@ export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data
   const hinweise = [...liste.hinweise.filter((h) => h.code !== "bedarf_angabe_fehlt" && h.code !== "bedarf_nicht_berechnet"), ...abgleich.hinweise.filter((h) => !h.name)];
   const nummer = (modell && modell.kopf && modell.kopf.nummer) || "plan";
 
+  const rollen = bedarfListen(personal, null).personal;
   return (
+    <>
+    {personal && <section className="sec" data-anker="projektierung-personalbedarf">
+      <div className="sec-h"><span className="sec-n">👷</span><span className="sec-t">{tt("PERSONALBEDARF JE SCHICHT")} ({rollen.length})</span></div>
+      <div className="sec-b">
+        {!rollen.length && <div className="hint">{tt("Der Plan verlangt kein Sicherungspersonal.")}</div>}
+        {rollen.length > 0 && <div className="table-scroll"><table className="tbl"><thead><tr>
+          <th>{tt("Rolle")}</th><th className="r">{tt("Anzahl je Schicht")}</th><th>{tt("Funktion")}</th><th>{tt("Quelle")}</th></tr></thead>
+          <tbody>{rollen.map((r) => <tr key={r.rolle} data-anker={`projektierung-personal-${r.rolle}`}><td>{tt(r.wort)}</td>
+            <td className="r tnum b">{r.anzahl == null ? <span className="kf-chip orange">{tt("Angabe fehlt")}</span> : `${r.anzahl}${r.offen ? " +" : ""}`}</td>
+            <td className="tnum">{r.codes || "—"}</td><td className="fns">{r.quelle}</td></tr>)}</tbody></table></div>}
+      </div>
+    </section>}
     <section className="sec" data-anker="projektierung-bedarf">
       <div className="sec-h"><span className="sec-n">📦</span><span className="sec-t">{tt("MATERIALBEDARF")} ({s.positionen})</span>
         <span className="sec-act no-print">
-          <button className="linkbtn" data-anker="projektierung-bedarf-csv" onClick={() => downloadText(`materialbedarf_${nummer}.csv`, BOM + bedarfCsv(abgleich, FAMILIE_WORT), "text/csv;charset=utf-8")}>{tt("Liste exportieren (CSV)")}</button>
+          <button className="linkbtn" data-anker="projektierung-bedarf-csv" onClick={() => downloadText(`materialbedarf_${nummer}.csv`, BOM + (personal ? personalCsv(personal) : "") + bedarfCsv(abgleich, FAMILIE_WORT), "text/csv;charset=utf-8")}>{tt("Liste exportieren (CSV)")}</button>
+          {onPdf && <>{" "}<button className="linkbtn" data-anker="projektierung-bedarf-pdf" onClick={onPdf}>{tt("Material- und Personalliste (PDF)")}</button></>}
           {onLagerBedarf && <>{" "}<button className="linkbtn" data-anker="projektierung-bedarf-melden" disabled={!meldung.zeilen.length} onClick={() => onLagerBedarf(meldung)}>{tt("An das Lager melden")}</button></>}
         </span></div>
       <div className="sec-b">
@@ -161,6 +176,7 @@ export function BedarfAbschnitt({ plan, modell, optionen, setzen, onOption, data
           <b>{tt("Zu mieten")}</b>{": "}{meldung.miete.map((m) => `${m.bezeichnung} ${zahl(m.menge)} ${m.einheit}`).join(" · ")}</div>}
       </div>
     </section>
+    </>
   );
 }
 

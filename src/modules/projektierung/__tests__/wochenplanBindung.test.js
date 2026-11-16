@@ -154,9 +154,9 @@ describe("③ la proposition d'écriture", () => {
 
   it("la ligne compacte et les quatre champs, d'un dossier contrôlé", () => {
     const b = bindung({ dossier: d, weeks, heute: "2026-03-08", qualis: [] });
-    expect(b.vorschlag.kurz.text).toBe("Warnsystem mit Handschalter (HFE), 1 ATWS BED, 2 Sipo HFE, AS 840 m, 2 WG");
+    expect(b.vorschlag.kurz.text).toBe("Warnsystem mit Handschalter (HFE), 1 ATWS BED, 2 Sipo HFE, AS 840 m, 28 WG"); // ⌈840 ÷ 30⌉ = 28
     expect(b.vorschlag.felder).toEqual({
-      sipla: `SiPla ${NR} — Warnsystem mit Handschalter (HFE), 1 ATWS BED, 2 Sipo HFE, AS 840 m, 2 WG — gültig 09.03.2026 08:00 – 20.03.2026 17:00`,
+      sipla: `SiPla ${NR} — Warnsystem mit Handschalter (HFE), 1 ATWS BED, 2 Sipo HFE, AS 840 m, 28 WG — gültig 09.03.2026 08:00 – 20.03.2026 17:00`,
       betra: "4711/26", artDerArbeit: "Gleismessung (Banc)", unterlagen: `Sicherungsplan ${NR}, Projektierungsblatt (1), Betra 4711/26`,
     });
   });

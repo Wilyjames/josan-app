@@ -21,7 +21,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { TEIL, dossierPdfBericht, teileVon } from "../dossierPdf.js";
 
-export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, toast, onPdf, lf, zusatzTeile }) {
+export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, toast, onPdf, lf, zusatzTeile, bedarf }) {
   const [abgewaehlt, setAbgewaehlt] = useState({});
   const [laeuft, setLaeuft] = useState(false);
   if (!dossier || !plan) return null;
@@ -33,7 +33,7 @@ export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, t
     try {
       const pdfLib = await import("pdf-lib");
       const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
-      const r = await dossierPdfBericht(pdfLib, { dossier, plan, modell, planBytes, firma, lf, zusatzTeile },
+      const r = await dossierPdfBericht(pdfLib, { dossier, plan, modell, planBytes, firma, lf, zusatzTeile, bedarf },
         { teile: Object.fromEntries(teile.map((t) => [t.teil, !abgewaehlt[t.teil]])) });
       const url = URL.createObjectURL(new Blob([r.bytes], { type: "application/pdf" }));
       window.open(url, "_blank", "noopener");
@@ -51,7 +51,7 @@ export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, t
         <div className="sec-act"><button className="btn-prim" data-anker="projektierung-dossier-pdf-knopf" disabled={laeuft} onClick={erzeugen}>
           {laeuft ? tt("Das Dossier wird erzeugt …") : tt("Dossier als PDF")}</button></div></div>
       <div className="sec-b">
-        <div className="hint">{tt("Das ganze Dossier in einer Datei: Deckblatt, Tabelle 3.1, Blätter, Stückliste, Lagepläne, Hinweise mit Quittungen, Rechenregeln und Unterschriften. Die Teile lassen sich abwählen.")}</div>
+        <div className="hint">{tt("Das ganze Dossier in einer Datei: Deckblatt, Tabelle 3.1, Blätter, Stückliste, Material- und Personalbedarf, Lagepläne, Hinweise mit Quittungen, Rechenregeln und Unterschriften. Die Teile lassen sich abwählen.")}</div>
         {teile.map((t) => (
           <div key={t.teil}><label><input type="checkbox" data-anker={`projektierung-dossier-pdf-teil-${t.teil}`} disabled={!t.vorhanden || laeuft}
             checked={t.vorhanden && !abgewaehlt[t.teil]} onChange={(e) => setAbgewaehlt((alt) => ({ ...alt, [t.teil]: !e.target.checked }))} />{" "}{tt(t.titel)}</label>

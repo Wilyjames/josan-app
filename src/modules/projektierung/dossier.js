@@ -41,6 +41,8 @@
 import { erkannteWerte, planen } from "./logic.js";
 import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js";
 import { PARAMETER, regelwerk } from "./regelwerk.js";
+import { prueflisteAuswerten } from "./pruefliste.js";
+import { BEDARF_HINWEIS_ART } from "./hinweisTextBedarf.js";
 
 export const ZUSTAND = Object.freeze({ ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", EXPORTIERT: "exportiert" });
 
@@ -65,6 +67,8 @@ const SPERREND = new Set([
   "tunnel_ohne_nischen_agl_sperren", "tunnel_ohne_nischen_ngl_ueber_120", "tunnel_sfs_agl_sperren", "tunnel_sfs_ngl_ueber_160",
   "nennspannung_ueber_110", "arbeitsstelle_ausserhalb_schaltabschnitt", "erdung_ausserhalb_schaltabschnitt",
   "kleingruppe_mehr_als_drei", "kleingruppe_raeumzeit_ueber_5", "kleingruppe_ueber_200",
+  // La liste de contrôle du Prüfer (pruefliste.js) : un écart grave, une donnée qui manque.
+  "pruefliste_abweichung_sperrend", "pruefliste_angabe_fehlt_sperrend",
 ]);
 /** Ce qui se lit sans rien demander. */
 const NUR_INFO = new Set([
@@ -74,6 +78,12 @@ const NUR_INFO = new Set([
   // Rappels : la Betra décide, le module ne fait que calculer ou proposer.
   "weg_gleisquerung_frist_20", "sh2_aufstellung_nach_betra", "sh2_sperrgrenzen_aus_betra", "sh2_bahnhof_grenze_festlegen",
   "sh2_ausserhalb_tunnel", "el6_standort_nach_betra", "posten_wandern_mit", "posten_sicht_fehlt",
+  // 16.11.2026 : le schéma tronqué, les autres comptages des Warngeber, une valeur de feuille
+  // saisie à la main (elle se voit), la liste de contrôle pas encore lue.
+  "schema_gleisbild_gekuerzt", "warngeber_hausregel_anders", "warngeber_andere_zaehlungen", "blatt_wert_eingegeben",
+  "pruefliste_nicht_gelesen", "pruefliste_pruefer_offen",
+  // Le besoin en matériel (bedarf.js) : ce que son tableau marque « info ».
+  ...Object.keys(BEDARF_HINWEIS_ART).filter((c) => BEDARF_HINWEIS_ART[c] === "info"),
 ]);
 
 export const HINWEIS_ART = Object.freeze({ SPERREND: "sperrend", ZU_QUITTIEREN: "zu_quittieren", INFO: "info" });
@@ -125,7 +135,7 @@ export const DOSSIER_ANGABEN_FREI = Object.freeze([
 export const ANGABE_FREI_MAX_ZEICHEN = 20000;
 export const DOSSIER_ANGABEN = Object.freeze([
   "systemProfil", "systemDetektor", "zentraleKm", "ausschaltstellen", "katastermaschine", "kennzeichnung36",
-  "gleisWerte", "versicherte", "posten", "faOeffnungen", "sperrung", "tunnel", "oberleitung", "ort",
+  "gleisWerte", "versicherte", "posten", "faOeffnungen", "sperrung", "tunnel", "oberleitung", "ort", "blattWerte",
   ...DOSSIER_ANGABEN_FREI,
 ]);
 export const OPTION_FELDER = Object.freeze([
@@ -217,10 +227,14 @@ export function korrigieren(dossier, { gleis, feld, wert, akteur, zeit }) {
   return { dossier: neu };
 }
 
+const OHNE_WIEDEROEFFNEN = new Set(["bedarf", "kalkulation"]);
+
 /** Change un réglage du dossier (sens des km du plan, écart des Warngeber). */
 export function optionSetzen(dossier, { feld, wert, akteur, zeit }) {
   if (!wer(akteur)) return { fehler: "akteur_fehlt" };
   if (!OPTION_FELDER.includes(feld)) return { fehler: "feld_unbekannt" };
+  // Les saisies par feuille passent, champ par champ et tracées, par blattWertSetzen.
+  if (feld === "blattWerte") return { fehler: "feld_unbekannt" };
   // Une valeur hors des bornes d'une règle officielle n'entre pas au dossier.
   if (PARAMETER[feld] && wert != null && regelwerk({ [feld]: wert }).verstoesse.length) return { fehler: "wert_ausserhalb_regel" };
   if (PARAMETER_WEITERE[feld] && wert != null && regelwerkWeitere({ [feld]: wert }).verstoesse.length) return { fehler: "wert_ausserhalb_regel" };
@@ -231,7 +245,9 @@ export function optionSetzen(dossier, { feld, wert, akteur, zeit }) {
     try { zeichen = JSON.stringify(wert).length; } catch { return { fehler: "wert_ungueltig" }; }
     if (zeichen > ANGABE_FREI_MAX_ZEICHEN) return { fehler: "wert_zu_gross" };
   }
-  const basis = geoeffnet(dossier, akteur, zeit);
+  // Le besoin en matériel et la calculation ne touchent pas la sécurité : ils s'écrivent
+  // sans rouvrir un dossier remis ou contrôlé (les autres champs libres le rouvrent).
+  const basis = OHNE_WIEDEROEFFNEN.has(feld) ? dossier : geoeffnet(dossier, akteur, zeit);
   const optionen = { ...basis.optionen, [feld]: frei && wert != null ? JSON.parse(JSON.stringify(wert)) : wert };
   if (frei && wert == null) delete optionen[feld];
   const neu = { ...basis, optionen, planer: wer(akteur), geaendert: zeit };
@@ -289,6 +305,11 @@ export function pruefungAbschliessen(dossier, { akteur, zeit, ergebnis, grund },
     return { dossier: neu };
   }
   if (ergebnis !== "geprueft") return { fehler: "ergebnis_unbekannt" };
+  // La liste de contrôle du Prüfer (pruefliste.js) : dès qu'elle est ouverte sur ce dossier,
+  // tant qu'un point bloque, pas de « geprüft » (le refus nomme les points).
+  const pl = !(dossier.optionen || {}).pruefliste ? { abschliessbar: true } : prueflisteAuswerten(modellMitKorrekturen(dossier.modell, dossier.korrekturen), planVon({ ...dossier, gepruefterPlan: null }, optionen),
+    (dossier.optionen || {}).pruefliste, { haus: optionen && optionen.haus });
+  if (!pl.abschliessbar) return { fehler: "pruefliste_offen", offen: pl.blockiert };
   const neu = { ...dossier, zustand: ZUSTAND.GEPRUEFT, pruefer: { ...pruefer, zeit }, gepruefterPlan: planVon({ ...dossier, gepruefterPlan: null }, optionen), geaendert: zeit };
   neu.spur = fadenMit(neu, "geprueft", akteur, zeit);
   return { dossier: neu };
@@ -312,6 +333,112 @@ export function blattOptionen(dossier, { firma = "", datum = (zeit) => String(ze
     planer: dossier.zustand === ZUSTAND.ENTWURF ? null : zeile(dossier.planer, planZeit && planZeit.zeit),
     pruefer: dossier.pruefer ? zeile(dossier.pruefer, dossier.pruefer.zeit) : null,
   };
+}
+
+// ════════════════════════════════════════════════════════════
+//  LES SAISIES PAR FEUILLE (16.11.2026, « champs en noir » du propriétaire)
+// ════════════════════════════════════════════════════════════
+
+const Q_EINGABE = "Eingabe des Planers auf dem Blatt (Vorgabe des Hauses, 16.11.2026)";
+/** Les champs d'une feuille que le planificateur saisit à la main ; la saisie passe devant le
+ *  calcul (logic.js). Bornes tirées de regelwerk.js quand la règle en a. */
+export const BLATT_FELDER = Object.freeze({
+  warngeberLinks: { art: "anzahl", min: PARAMETER.warngeberJeRichtungMin.min, max: 500, einheit: "Stück", quelle: PARAMETER.warngeberZaehlung.quelle },
+  warngeberRechts: { art: "anzahl", min: PARAMETER.warngeberJeRichtungMin.min, max: 500, einheit: "Stück", quelle: PARAMETER.warngeberZaehlung.quelle },
+  abstandM: { art: "zahl", min: PARAMETER.abstandWarngeberM.min, max: PARAMETER.abstandWarngeberM.max, einheit: "m", quelle: PARAMETER.abstandWarngeberM.quelle },
+  zuschlagS: { art: "zahl", min: PARAMETER.sicherheitszuschlagS.min, max: PARAMETER.sicherheitszuschlagS.max, einheit: "s", quelle: PARAMETER.sicherheitszuschlagS.quelle },
+  raeumzeitS: { art: "zahl", min: PARAMETER.raeumzeitNglS.min, max: PARAMETER.raeumzeitNglS.max, einheit: "s", quelle: PARAMETER.raeumzeitNglS.quelle },
+  zentraleOrt: { art: "text", max: 200, quelle: Q_EINGABE },
+  wandernd: { art: "ja_nein", quelle: Q_EINGABE },
+  besonderheiten: { art: "text", max: 2000, quelle: Q_EINGABE },
+});
+
+function blattWertGueltig(def, wert) {
+  if (def.art === "ja_nein") return typeof wert === "boolean";
+  if (def.art === "text") return typeof wert === "string" && wert.trim().length > 0 && wert.length <= def.max;
+  if (typeof wert !== "number" || !Number.isFinite(wert)) return false;
+  if (def.art === "anzahl" && !Number.isInteger(wert)) return false;
+  return wert >= def.min && wert <= def.max;
+}
+
+/**
+ * Saisit (ou efface, `wert` undefined/null) un champ d'une feuille. `blatt` = la clé de la feuille
+ * (logic.js, blattSchluessel : ses voies protégées jointes par « / »). Tracé (qui, quand), borné
+ * (BLATT_FELDER), refusé sur une version archivée ; rouvre un dossier remis comme toute saisie.
+ */
+export function blattWertSetzen(dossier, { blatt, feld, wert, akteur, zeit }) {
+  if (!wer(akteur)) return { fehler: "akteur_fehlt" };
+  if (dossier.archiv) return { fehler: "archiv_nur_lesen" };
+  const def = BLATT_FELDER[feld];
+  if (!def) return { fehler: "feld_unbekannt" };
+  const namen = new Set((dossier.modell.gleise || []).map((g) => g.name || `${g.art}${g.nr}`));
+  if (typeof blatt !== "string" || !blatt || !blatt.split(" / ").every((n) => namen.has(n))) return { fehler: "blatt_unbekannt" };
+  const loeschen = wert === undefined || wert === null;
+  if (!loeschen && !blattWertGueltig(def, wert)) return { fehler: def.art === "text" || def.art === "ja_nein" ? "wert_ungueltig" : "wert_ausserhalb_regel" };
+  const basis = geoeffnet(dossier, akteur, zeit);
+  const alle = { ...((basis.optionen || {}).blattWerte || {}) };
+  const jeBlatt = { ...(alle[blatt] || {}) };
+  if (loeschen) delete jeBlatt[feld]; else jeBlatt[feld] = { wert: def.art === "text" ? wert.trim() : wert, von: wer(akteur), zeit };
+  if (Object.keys(jeBlatt).length) alle[blatt] = jeBlatt; else delete alle[blatt];
+  const optionen = { ...basis.optionen, blattWerte: alle };
+  if (!Object.keys(alle).length) delete optionen.blattWerte;
+  const neu = { ...basis, optionen, planer: wer(akteur), geaendert: zeit };
+  neu.spur = fadenMit(neu, "blatt_wert_gesetzt", akteur, zeit, { blatt, feld, wert: loeschen ? null : jeBlatt[feld].wert });
+  return { dossier: neu };
+}
+
+/**
+ * Pour l'écran : par feuille du plan calculé, chaque champ « en noir » avec sa valeur et
+ * d'où elle vient. Pur, ne lit que le plan (les saisies y sont posées par logic.js).
+ * @returns {Array<{schluessel:string, blatt:number, blattArt:string, felder:Object<string,
+ *   {wert:any, herkunft:"berechnet"|"gelesen"|"eingegeben", grenzen:{min?,max?,einheit?,art}, quelle:string, von?:{id,name}, zeit?:string, berechnet?:any}>}>}
+ */
+export function blattFelder(plan) {
+  const werte = ((plan && plan.regelwerk) || {}).werte || {};
+  const herkunftR = ((plan && plan.regelwerk) || {}).herkunft || {};
+  return ((plan && plan.blaetter) || []).map((b, i) => {
+    const eingaben = b.eingaben || {};
+    const wg = b.warngeber || null;
+    const richtung = wg ? wg.richtung || { links: wg.jeRichtung, rechts: wg.jeRichtung } : null;
+    const gelesenRaeum = b.schutzgleisArt === "agl" && herkunftR.raeumzeitAglS === 2 // regelwerk.js : 2 = lu dans le plan;
+    const rechnung = {
+      warngeberLinks: [richtung ? richtung.links : null, "berechnet"],
+      warngeberRechts: [richtung ? richtung.rechts : null, "berechnet"],
+      abstandM: [wg ? wg.abstandM : werte.abstandWarngeberM ?? null, "berechnet"],
+      zuschlagS: [b.zuschlagS ?? null, "berechnet"],
+      raeumzeitS: [b.raeumzeitS ?? null, gelesenRaeum ? "gelesen" : "berechnet"],
+      zentraleOrt: [b.zentrale ?? null, "berechnet"],
+      wandernd: [Boolean(b.wanderndeBaustelle), "gelesen"],
+      besonderheiten: [b.besonderheiten ?? null, "berechnet"],
+    };
+    const felder = {};
+    for (const [feld, def] of Object.entries(BLATT_FELDER)) {
+      const e = eingaben[feld];
+      const grenzen = { art: def.art, ...(def.min != null ? { min: def.min } : {}), ...(def.max != null ? { max: def.max } : {}), ...(def.einheit ? { einheit: def.einheit } : {}) };
+      felder[feld] = e
+        ? { wert: e.wert, herkunft: "eingegeben", grenzen, quelle: Q_EINGABE, von: e.von || null, zeit: e.zeit || null, ...(feld.startsWith("warngeber") && wg && wg.berechnet != null ? { berechnet: wg.berechnet } : {}) }
+        : { wert: rechnung[feld][0], herkunft: rechnung[feld][1], grenzen, quelle: def.quelle };
+    }
+    return { schluessel: (b.schutzgleise || []).join(" / "), blatt: i, blattArt: b.blattArt, felder };
+  });
+}
+
+/**
+ * Remplace le plan lu d'un dossier existant (saisie manuelle complétée, agent « manuell ») sans
+ * recréer le dossier : même id, même fil ; un dossier remis ou contrôlé se rouvre. Le numéro
+ * du Sicherungsplan doit rester le même ; les saisies des voies disparues tombent.
+ */
+export function modellErsetzen(dossier, { modell, akteur, zeit }) {
+  if (!wer(akteur)) return { fehler: "akteur_fehlt" };
+  if (dossier.archiv) return { fehler: "archiv_nur_lesen" };
+  if (!modell || !modell.kopf || !modell.kopf.nummer || !Array.isArray(modell.gleise)) return { fehler: "kein_sicherungsplan" };
+  if (modell.kopf.nummer !== dossier.nummer) return { fehler: DOSSIER_FEHLER.ANDERER_PLAN };
+  const basis = geoeffnet(dossier, akteur, zeit);
+  const da = new Set(modell.gleise.map((g) => `${g.art}${g.nr}`));
+  const korrekturen = Object.fromEntries(Object.entries(basis.korrekturen || {}).filter(([g]) => da.has(g)));
+  const neu = { ...basis, modell, korrekturen, planer: wer(akteur), geaendert: zeit };
+  neu.spur = fadenMit(neu, "modell_ersetzt", akteur, zeit, { herkunft: modell.herkunft || null });
+  return { dossier: neu };
 }
 
 // ════════════════════════════════════════════════════════════
@@ -366,7 +493,7 @@ export function quittungZuruecknehmen(dossier, { schluessel, grund, akteur, zeit
 
 /** Les gestes du fil qui sont de la planification. Créer le dossier, le
  *  renvoyer, le rouvrir ou sortir la feuille n'en sont pas. */
-const PLAN_GESTEN = new Set(["korrigiert", "option_gesetzt", "quittiert", "quittung_zurueckgenommen", "zeichnung_geaendert", "zur_pruefung", "zurueckgeholt"]);
+const PLAN_GESTEN = new Set(["korrigiert", "option_gesetzt", "blatt_wert_gesetzt", "modell_ersetzt", "quittiert", "quittung_zurueckgenommen", "zeichnung_geaendert", "zur_pruefung", "zurueckgeholt"]);
 
 /**
  * Ceux qui ont planifié ce qui attend le contrôle : le Planer du dossier, et
@@ -498,6 +625,8 @@ export const ANGABE_BEZUG = Object.freeze({
   katastermaschine: BEZUG.ABSCHNITT1, kennzeichnung36: BEZUG.TEXT_2_12,
   gleisWerte: BEZUG.GLEIS, sperrung: BEZUG.GLEIS, versicherte: BEZUG.ABSCHNITT1, posten: BEZUG.LAGE,
   faOeffnungen: BEZUG.LAGE, tunnel: BEZUG.LAGE, oberleitung: BEZUG.LAGE, ort: BEZUG.ABSCHNITT1,
+  // Les saisies par feuille visent les feuilles telles que les voies et les km les font.
+  blattWerte: BEZUG.LAGE,
 });
 /** Un paramètre de règle ne vise rien du plan, sauf celui que le plan donne lui-même (`erkennung`). */
 export function angabeBezug(feld) {

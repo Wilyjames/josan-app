@@ -90,7 +90,7 @@ const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", gep
 // Un Reiter sans composant monté, ou sans objet dans ce dossier, ne s'affiche pas.
 const BEREICHE = Object.freeze([
   { id: "uebersicht", icon: "cockpit", titel: "Übersicht", unter: "Sicherungsplan lesen, Kennzahlen, Tabelle 3.1 und Projektierungsblätter.", segs: ["uebersicht"] },
-  { id: "pruefung", icon: "check", titel: "Planprüfung", unter: "Hinweise quittieren, Prüfliste, Rechenweg, Betra und Rechenregeln.", segs: ["dossier", "pruefliste", "rechenweg", "betra", "regeln"] },
+  { id: "pruefung", icon: "check", titel: "Planprüfung", unter: "Hinweise quittieren, Lesebericht, alle Parameter, Prüfliste, Rechenweg, Betra und Rechenregeln.", segs: ["dossier", "lesebericht", "parameter", "pruefliste", "rechenweg", "betra", "regeln"] },
   { id: "warnsystem", icon: "glocke", titel: "Warnsystem", unter: "System und Stückliste, Handschalter, Aufstellplan, Protokolle und Akustik.", segs: ["system", "handschalter", "aufbau", "akustik"] },
   { id: "massnahmen", icon: "schild", titel: "Maßnahmen", unter: "Posten und weitere Projektierungen, Feste Absperrung, Sonderfälle, Lf-Signalisierung.", segs: ["weitere", "fa", "sonder", "lf"] },
   { id: "plaene", icon: "pin", titel: "Pläne", unter: "Lageplan mit automatischer Einzeichnung und Streckenband.", segs: ["lageplan", "streckenband"] },
@@ -99,7 +99,7 @@ const BEREICHE = Object.freeze([
   { id: "werkzeuge", icon: "werkzeug", titel: "Werkzeuge", unter: "Rechenregeln des Hauses und Lf-Signalisierung ohne Sicherungsplan.", segs: ["hausregeln", "lffrei"] },
 ]);
 const REITER_WORT = {
-  uebersicht: "Übersicht", dossier: "Dossier und Hinweise", pruefliste: "Prüfliste", rechenweg: "Rechenweg", betra: "Betra und La", regeln: "Rechenregeln",
+  uebersicht: "Übersicht", dossier: "Dossier und Hinweise", parameter: "Alle Parameter", lesebericht: "Lesebericht", pruefliste: "Prüfliste", rechenweg: "Rechenweg", betra: "Betra und La", regeln: "Rechenregeln",
   system: "System und Stückliste", handschalter: "Handschalter", aufbau: "Aufstellplan und Protokolle", akustik: "Akustik",
   weitere: "Weitere Projektierungen", fa: "Feste Absperrung", sonder: "Sonderfälle", lf: "Lf-Signalisierung",
   lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Wochenplan", einweisung: "Einweisung", bedarf: "Material", kalkulation: "Kalkulation",
@@ -132,8 +132,53 @@ import { BeispielWahl } from "./BeispielWahl.jsx";
 import { ErsteSchritte } from "./ErsteSchritte.jsx";
 import { istBeispiel } from "../beispiel.js";
 import { sprungEintrag, sprungNehmen } from "../sprung.js";
+import ParameterAbschnitt from "./ParameterAbschnitt.jsx";
+import { bedarfVon as materialVon } from "../bedarf.js";
+import { bedarfVon as personalVon } from "../besetzung.js";
+import { bedarfListen } from "../dossierPdfTeile.js";
+import { bedarfPdf } from "../dossierPdf.js";
+import LeseberichtAbschnitt from "./LeseberichtAbschnitt.jsx";
+import KiHilfeEinstellung from "./KiHilfeEinstellung.jsx";
+import { STANDARD_PROFIL, profilVon } from "../systeme.js";
+import VersionVergleich from "./VersionVergleich.jsx";
+import { blattAblegen } from "../ablage.js";
+import { streckenbandPdf } from "../streckenbandPdf.js";
+import { protokolle as protokolleVon } from "../protokolle.js";
+import { protokollePdf } from "../protokollePdf.js";
+import { einweisungSeiten } from "../einweisungPdf.js";
+import { einweisungenFuerSchichten } from "../einweisung.js";
+import { lfBerechnen } from "../lfAusPlan.js";
+import { faPlanung } from "../faPlanung.js";
+import { sonderMaterial } from "../sonderfaelle.js";
 const jetzt = () => new Date().toISOString();
 const KEIN_HAUS = Object.freeze({});
+
+// Le matériel et le personnel en un coup d'œil, dès qu'un plan est calculé.
+const HAUPT_FAMILIEN = ["warnsystem", "festeAbsperrung", "feste_absperrung", "signalisierung", "posten"];
+export function BedarfKurz({ bedarf, onBedarf }) {
+  const { personal, material } = bedarfListen(bedarf.personal, bedarf.material);
+  const haupt = [...material.filter((x) => HAUPT_FAMILIEN.includes(x.familie)), ...material.filter((x) => !HAUPT_FAMILIEN.includes(x.familie))]
+    .filter((x) => x.gesamt != null).slice(0, 8);
+  const offen = material.filter((x) => x.gesamt == null).length;
+  return (
+    <section className="sec" data-anker="projektierung-bedarf-uebersicht">
+      <div className="sec-h"><span className="sec-n">📦</span><span className="sec-t">{tt("MATERIAL- UND PERSONALBEDARF")}</span>
+        <div className="sec-act no-print"><button className="linkbtn" data-anker="projektierung-bedarf-oeffnen" onClick={onBedarf}>{tt("Ganze Liste")}</button></div></div>
+      <div className="sec-b">
+        <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Personal je Schicht")}</th><th className="r">{tt("Anzahl")}</th><th>{tt("Material")}</th><th className="r">{tt("Menge")}</th></tr></thead>
+          <tbody>{Array.from({ length: Math.max(personal.length, haupt.length, 1) }, (_, i) => {
+            const r = personal[i]; const x = haupt[i];
+            return <tr key={i}>
+              <td>{r ? tt(r.wort) : i === 0 ? <span className="fns">{tt("kein Sicherungspersonal")}</span> : ""}</td>
+              <td className="r tnum b">{r ? (r.anzahl == null ? tt("Angabe fehlt") : `${r.anzahl}${r.offen ? " +" : ""}`) : ""}</td>
+              <td>{x ? tt(x.bezeichnung) : i === 0 ? <span className="fns">{tt("kein Material berechnet")}</span> : ""}</td>
+              <td className="r tnum b">{x ? `${String(x.gesamt).replace(".", ",")} ${tt(x.einheit)}` : ""}</td></tr>;
+          })}</tbody></table></div>
+        {offen > 0 && <div className="hint"><span className="kf-chip orange">{tt("Angabe fehlt")}</span>{" "}{offen} {tt(offen === 1 ? "Position ohne berechnete Menge, in der ganzen Liste einzutragen." : "Positionen ohne berechnete Menge, in der ganzen Liste einzutragen.")}</div>}
+      </div>
+    </section>
+  );
+}
 
 export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek, qualis, heute }) {
   const [dossier, setDossierRoh] = useState(null);
@@ -158,7 +203,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   const plan = useMemo(() => (dossier ? planVon(dossier, { haus }) : null), [dossier, haus]);
   const m = useMemo(() => (dossier ? modellMitKorrekturen(dossier.modell, dossier.korrekturen) : null), [dossier]);
   const schichten = useMemo(() => (dossier ? schichtenZumPlan(weeks, dossier.modell.kopf) : null), [weeks, dossier]);
-  const optionen = (dossier && dossier.optionen) || {};
+  const optionen = useMemo(() => (dossier && dossier.optionen) || {}, [dossier]);
   const zeichnungen = (dossier && dossier.zeichnungen) || {};
   // Les chiffres qu'on cherche d'abord, en tête du dossier.
   const kennzahlen = useMemo(() => {
@@ -246,7 +291,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     try {
       const pdfjs = await pdfjsLaden();
       const { seiten, unklareKaestchen } = await siplaSeiten(pdfjs, await f.arrayBuffer());
-      const modell = siplaModell(seiten);
+      const modell = siplaModell(seiten, { mitLesung: true });
       const neu = { id: dossierIdNeu(), modell, datei: { name: f.name }, akteur, zeit: jetzt() };
       // Le même numéro est déjà là : la nouvelle lecture reprend ce qui vaut encore. Sinon le modèle choisi, sinon un dossier neuf.
       const frueher = modell.kopf && modell.kopf.nummer ? liste.find((e) => e.nummer === modell.kopf.nummer) : null;
@@ -290,26 +335,109 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     return bericht;
   }
 
+  // L'ancienne lecture du même plan, pour la comparer à celle-ci (dossier.vorgaenger ne garde que l'en-tête).
+  const [vorgaengerGeladen, setVorgaengerGeladen] = useState(null);
+  const vorgaengerId = dossier && dossier.vorgaenger ? dossier.vorgaenger.id : null;
+  const vorgaengerDossier = vorgaengerGeladen && vorgaengerGeladen.id === vorgaengerId ? vorgaengerGeladen.dossier : null;
+  useEffect(() => {
+    let lebt = true;
+    if (!vorgaengerId) return undefined;
+    projektierungRepository.laden(vorgaengerId).then((r) => { if (lebt && r && !r.fehler && r.dossier) setVorgaengerGeladen({ id: vorgaengerId, dossier: r.dossier }); }).catch(() => {});
+    return () => { lebt = false; };
+  }, [vorgaengerId]);
+
+  // Les autres listes de matériel du dossier (Lf, Feste Absperrung, Sonderfälle), pour l'étape Material.
+  const lfErgebnis = useMemo(() => (plan && m ? lfBerechnen(m, plan, optionen.lf) : null), [plan, m, optionen.lf]);
+  const weitereListen = useMemo(() => {
+    if (!plan || !m) return null;
+    const fa = plan.festeAbsperrungen.length ? faPlanung(m, plan, optionen.fa, { haus }).material : [];
+    return { lf: lfErgebnis ? lfErgebnis.material : [], fa, sonder: sonderMaterial(m, plan, optionen.sonder, { haus }) };
+  }, [plan, m, optionen.fa, optionen.sonder, haus, lfErgebnis]);
+  const ersteLf = lfErgebnis && lfErgebnis.signalisierungen[0];
+  // Le besoin en matériel et en personnel : les mêmes listes pour l'Übersicht, l'étape Material et le PDF.
+  const bedarf = useMemo(() => (plan ? {
+    material: materialVon(plan, { optionen, modell: m, weitereListen, schichten: (schichten && schichten.schichten) || [] }),
+    personal: personalVon(plan),
+  } : null), [plan, optionen, m, weitereListen, schichten]);
+  async function bedarfPdfOeffnen() {
+    try {
+      const pdfLib = await import("pdf-lib");
+      const r = await bedarfPdf(pdfLib, { dossier, plan, modell: m, firma, bedarf });
+      const url = URL.createObjectURL(new Blob([r.bytes], { type: "application/pdf" }));
+      window.open(url, "_blank", "noopener");
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch { if (toast) toast(tt("Die Material- und Personalliste konnte nicht erzeugt werden.")); }
+  }
+
+  // Les parties du dossier PDF que d'autres fichiers fabriquent.
+  const zusatzTeile = useMemo(() => {
+    if (!plan || !m) return [];
+    const teile = [{ titel: "Streckenband", seiten: async (pdfLib) => (await streckenbandPdf(pdfLib, m, plan)).bytes }];
+    if (mitSystem) {
+      const p = protokolleVon(m, plan, optionen.aufbau, { haus, optionen }).protokolle;
+      if (p.length) teile.push({ titel: "Protokolle des Warnsystems", seiten: async (pdfLib) => (await protokollePdf(pdfLib, p, { firma })).bytes });
+    }
+    const liste = schichten && schichten.schichten && schichten.schichten.length ? einweisungenFuerSchichten(dossier, plan, m, schichten.schichten, { haus }).filter((e) => e && !e.fehler) : [];
+    if (liste.length) teile.push({ titel: "Einweisungen der Schichten", seiten: async (pdfLib) => (await einweisungSeiten(pdfLib, liste, { firma })).bytes });
+    return teile;
+  }, [plan, m, mitSystem, optionen, haus, schichten, dossier, firma]);
+
+  // Le dossier PDF va au registre des documents de la maison ; un exemple n'y va jamais.
+  async function pdfAblegen(bytes) {
+    if (!dossier || istBeispiel(dossier) || !akteur) return;
+    try {
+      const r = await blattAblegen({ bytes, dossier, art: "blatt", weeks, akteur, zeit: jetzt() });
+      if (toast) toast(tt(r && !r.fehler ? "Das Dossier liegt in den Dokumenten des Hauses." : "Das Dossier wurde erzeugt, aber nicht in den Dokumenten des Hauses abgelegt."));
+    } catch { if (toast) toast(tt("Das Dossier wurde erzeugt, aber nicht in den Dokumenten des Hauses abgelegt.")); }
+  }
+
+  // Le besoin du dossier, en lignes de matériel des Schichten : le chemin de la maison (`updateWeek`), une semaine à la fois.
+  function lagerMelden(meldung) {
+    const jeWoche = new Map();
+    for (const z of (meldung && meldung.zeilen) || []) {
+      const ziel = z.wochenTag != null ? z.wochenTag : z.wi;
+      if (!jeWoche.has(ziel)) jeWoche.set(ziel, []);
+      jeWoche.get(ziel).push(z);
+    }
+    for (const [ziel, zeilen] of jeWoche) updateWeek(ziel, (w) => {
+      for (const z of zeilen) { const b = w && w.blocks && w.blocks[z.bi]; if (b && Array.isArray(b.mat)) b.mat.push({ ...z.zeile }); }
+    });
+    if (toast) toast(tt("Der Materialbedarf steht in den Schichten des Wochenplans."));
+  }
+  // La limite d'Einschaltstellen du système choisi, pour la pose des Handschalter.
+  const hsEinschaltMax = useMemo(() => {
+    const id = optionen.systemProfil || STANDARD_PROFIL;
+    const hp = haus && haus.systemProfile && typeof haus.systemProfile === "object" ? haus.systemProfile : {};
+    const p = profilVon(hp[id] || id);
+    const f = p && p.grenzen && p.grenzen.einschaltstellenMax;
+    return f && typeof f.wert === "number" ? f.wert : null;
+  }, [optionen.systemProfil, haus]);
+  const darfMelden = Boolean(updateWeek) && Boolean(dossier) && !istBeispiel(dossier) && Boolean(akteur);
+
   // ---- l'en-tête : Bereiche, Reiter, sections ----
   const gemeinsam = { dossier, plan, modell: m, optionen, haus, data, schichten, toast, firma };
   const eingabe = { ...gemeinsam, setzen, nurLesen: gesperrt };
   const zusatz = !plan ? {} : {
-    pruefliste: () => <PrueflisteAbschnitt {...eingabe} akteur={akteur ? akteur.name : undefined} />,
+    pruefliste: () => <PrueflisteAbschnitt {...eingabe} planKmAbsteigend={optionen.planKmAbsteigend === true} akteur={akteur ? akteur.name : undefined} />,
+    lesebericht: () => <LeseberichtAbschnitt {...gemeinsam} nurLesen={gesperrt} akteur={akteur} onDossier={setDossier} />,
+    parameter: () => <ParameterAbschnitt {...gemeinsam} onZiel={setReiter} zielWort={REITER_WORT} />,
     rechenweg: () => <RechenwegAbschnitt {...gemeinsam} />,
     betra: () => <BetraAbschnitt {...eingabe} />,
-    handschalter: () => <HandschalterAbschnitt {...eingabe} />,
+    handschalter: () => <HandschalterAbschnitt {...eingabe} einschaltstellenMax={hsEinschaltMax} ausschaltstellen={optionen.ausschaltstellen} />,
     ...(mitSystem ? { aufbau: () => <AufbauAbschnitt {...eingabe} /> } : {}),
     akustik: () => <AkustikAbschnitt {...eingabe} />,
     lf: () => <LfAbschnitt key={dossier.id} {...eingabe} />,
     streckenband: () => <StreckenbandAbschnitt {...gemeinsam} />,
     einweisung: () => <EinweisungAbschnitt {...gemeinsam} />,
-    bedarf: () => <BedarfAbschnittMitLager {...eingabe} />,
+    bedarf: () => <BedarfAbschnittMitLager {...eingabe} weitereListen={weitereListen} personal={bedarf ? bedarf.personal : null} onPdf={bedarfPdfOeffnen} onLagerBedarf={darfMelden ? lagerMelden : undefined} />,
     kalkulation: () => <KalkulationAbschnitt {...eingabe} />,
     sonder: () => <SonderAbschnitt {...eingabe} />,
     ...(plan.festeAbsperrungen.length > 0 ? { fa: () => <FaAbschnitt {...eingabe} /> } : {}),
     wochenplan: () => <WochenplanAbschnitt {...gemeinsam} heute={heute} nurLesen={gesperrt} oeffneZiel={oeffneZiel} qualis={qualis}
       onWochenplan={updateWeek && !istBeispiel(dossier) ? wochenplanSchreiben : undefined} />,
-    pdf: () => <DossierPdfKnopf dossier={dossier} plan={plan} modell={m} datei={datei} firma={firma} toast={toast} />,
+    pdf: () => <DossierPdfKnopf dossier={dossier} plan={plan} modell={m} datei={datei} firma={firma} toast={toast} onPdf={pdfAblegen}
+      zusatzTeile={zusatzTeile} bedarf={bedarf || undefined} lf={ersteLf ? { plan: ersteLf.plan } : undefined} />,
+    ...(vorgaengerDossier ? { versionen: () => <VersionVergleich alt={vorgaengerDossier} neu={dossier} haus={haus} /> } : {}),
     austausch: () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />,
   };
   const fest = { uebersicht: true, lffrei: true, hausregeln: true, dossier: Boolean(dossier), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
@@ -320,10 +448,11 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   const reiterAktiv = (BEREICHE.find((b) => b.id === bereichAktiv) || BEREICHE[0]).segs.filter(da);
   const modus = aktiv === "lffrei" ? "lf" : "sipla";
 
+  const wochenplanTafel = <WochenplanTafel data={data} heute={heute} eintraege={liste} onOeffnen={oeffnen} oeffneZiel={oeffneZiel} geoeffnetId={dossier ? dossier.id : undefined} />;
   return (
     <div data-anker="projektierung">
       <ModulKopf anker="projektierung" ueber={tt("Sicherungsplanung")} titel="Projektierung"
-        satz={dossier ? `${dossier.nummer} · ${tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf")} · ${tt("Version")} ${dossier.version}`
+        satz={dossier ? `${istBeispiel(dossier) ? `${tt("Beispiel")} · ` : ""}${dossier.nummer} · ${tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf")} · ${tt("Version")} ${dossier.version}`
           : tt("Aus dem Sicherungsplan werden Annäherungsstrecken, Projektierungsblätter, Stücklisten und Pläne berechnet. Die PDF-Datei wird nur in diesem Browser gelesen und nie gespeichert, das Dossier schon.")}
         kennzahl={{ wert: liste.length, label: "Projektierungen" }}
         aktionen={[
@@ -358,9 +487,11 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           <div className="kl">{tt("Offen vor der Planprüfung")}</div></div>
       </div>}
 
+      {aktiv === "uebersicht" && bedarf && <BedarfKurz bedarf={bedarf} onBedarf={() => setReiter("bedarf")} />}
       {aktiv === "uebersicht" && !dossier && <ErsteSchritte schritt="lesen" />}
-      {aktiv === "uebersicht" && <WochenplanTafel data={data} heute={heute} eintraege={liste} onOeffnen={oeffnen} oeffneZiel={oeffneZiel} geoeffnetId={dossier ? dossier.id : undefined} />}
+      {/* Sans dossier : d'abord ce que fait le module et les exemples, puis le Wochenplan. */}
       {aktiv === "uebersicht" && !dossier && !manuell && <BeispielWahl onWahl={(modell, titel, b) => manuellFertig(modell, b && b.optionen)} />}
+      {aktiv === "uebersicht" && !dossier && wochenplanTafel}
 
       {aktiv === "uebersicht" && <section className="sec">
         <div className="sec-h"><span className="sec-n">📄</span><span className="sec-t">{tt("SICHERUNGSPLAN")}</span>
@@ -370,6 +501,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           {!dossier && !liest && <div className="hint">{tt("Sicherungsplan nach Abschnitt 2 als PDF wählen. Gelesen werden Gleise, Maßnahmen, Geschwindigkeiten und Anlagen, berechnet wird sofort.")}</div>}
           {!akteur && <div className="hint"><span className="kf-chip orange">{tt("muss korrigiert werden")}</span>{" "}{tt(REFUS_SATZ.akteur_fehlt)}</div>}
           {dossier && <div className="hint" data-anker="projektierung-kopf">
+            {istBeispiel(dossier) && <><span className="kf-chip grau" data-anker="projektierung-beispiel">{tt("Beispiel")}</span>{" "}</>}
             <b>{dossier.nummer}</b>{dossier.datei && dossier.datei.name ? <>{" · "}{dossier.datei.name}</> : null}
             {m.kopf.inKraft && m.kopf.ausserKraft && <>{" · "}{tt("gültig")} {m.kopf.inKraft.datum} {m.kopf.inKraft.uhrzeit} – {m.kopf.ausserKraft.datum} {m.kopf.ausserKraft.uhrzeit}</>}
             {lesung && lesung.unklar > 0 && <>{" · "}<span className="kf-chip orange">{tt("Kästchen nicht eindeutig lesbar")}: {lesung.unklar}</span></>}
@@ -407,6 +539,13 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           setHaus(KEIN_HAUS); setHausVersion(r.version); return true;
         }} />}
 
+      {aktiv === "hausregeln" && <KiHilfeEinstellung haus={haus} darfAendern={Boolean(akteur)} toast={toast}
+        onSpeichern={async ({ an }) => {
+          const r = await projektierungRepository.regelwerkSpeichern({ werte: { ...haus, ki: { an: an === true } }, version: hausVersion, grund: an ? "KI-Hilfe eingeschaltet" : "KI-Hilfe ausgeschaltet", akteur, rolle: drole || null });
+          if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); return false; }
+          setHaus(r.werte || KEIN_HAUS); setHausVersion(r.version); return true;
+        }} />}
+
       {modus === "sipla" && aktiv === "uebersicht" && plan && <section className="sec" data-anker="projektierung-tabelle">
         <div className="sec-h"><span className="sec-n">🧮</span><span className="sec-t">{tt("TABELLE 3.1 · ERMITTLUNG DER ANNÄHERUNGSSTRECKEN")}</span></div>
         <div className="sec-b">
@@ -415,7 +554,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
             {plan.tabelle31.map((s, i) => <th key={s.gleis}>{m.gleise[i].art === "agl" ? tt("Arbeitsgleis") : tt("Nachbargleis")} {m.gleise[i].nr}<div className="fns">{s.name}</div></th>)}</tr></thead>
             <tbody>
               <tr><td>{tt("km von – bis")}</td>{m.gleise.map((g) => <td key={g.art + g.nr} className="tnum">{kmText(g.kmVon) || "—"} – {kmText(g.kmBis) || "—"}</td>)}</tr>
-              <tr><td>{tt("Geschwindigkeit aus 2.9 [km/h]")}</td>{m.gleise.map((g) => <td key={g.art + g.nr} className="tnum">{zelle(g.vArbeitKmh)}</td>)}</tr>
+              <tr><td>{tt("Geschwindigkeit aus 2.9 [km/h]")}</td>{m.gleise.map((g) => <td key={g.art + g.nr} className="tnum">{(plan.tabelle31.find((s) => s.gleis === `${g.art}${g.nr}`) || {}).sperrung === "Ja" ? tt("gesperrt") : zelle(g.vArbeitKmh)}</td>)}</tr>
               {REIHEN.map(([feld, wort]) => <tr key={feld}><td>{tt(wort)}</td>{plan.tabelle31.map((s) => <td key={s.gleis} className="tnum">{zelle(s[feld])}</td>)}</tr>)}
             </tbody></table></div>
         </div>
@@ -457,14 +596,14 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           <label className="no-print"><input type="checkbox" data-anker="projektierung-km-absteigend" disabled={gesperrt} checked={optionen.planKmAbsteigend === true} onChange={(e) => setzen("planKmAbsteigend", e.target.checked ? true : undefined)} />{" "}
             {tt("Im Lageplan fallen die Kilometer von links nach rechts")}</label>
           <div className="table-scroll"><table className="tbl"><thead><tr>
-            <th>{tt("Gewarnt vor Fahrten in")}</th><th className="r">{tt("Beginn der AS links")}</th><th className="r">{tt("AS links [m]")}</th>
-            <th className="r">{tt("Arbeitsstelle [m]")}</th><th className="r">{tt("AS rechts [m]")}</th><th className="r">{tt("Beginn der AS rechts")}</th>
-            <th className="r">{tt("Warngeber je Richtung")}</th><th>{tt("Einschaltung")}</th><th>{tt("Quelle")}</th></tr></thead>
+            <th>{tt("Gewarnt vor Fahrten in")}</th><th className="r">{tt("AS-Beginn links")}</th><th className="r">{tt("AS links [m]")}</th>
+            <th className="r">{tt("Arbeitsstelle [m]")}</th><th className="r">{tt("AS rechts [m]")}</th><th className="r">{tt("AS-Beginn rechts")}</th>
+            <th className="r">{tt("Warngeber je Seite")}</th><th>{tt("Einschaltung")}</th></tr></thead>
             <tbody>{plan.blaetter.map((b, i) => (
-              <tr key={i}><td>{b.schutzgleise.join(" / ")}</td><td className="r tnum b">{kmText(b.links.beginnKm)}</td><td className="r tnum">{b.links.annaeherungsstreckeM}</td>
+              <tr key={i}><td>{b.schutzgleise.join(" / ")}{b.quelle ? <div className="fns">{b.quelle}</div> : null}</td><td className="r tnum b">{kmText(b.links.beginnKm)}</td><td className="r tnum">{b.links.annaeherungsstreckeM}</td>
                 <td className="r tnum">{b.ausdehnungM}</td><td className="r tnum">{b.rechts.annaeherungsstreckeM}</td><td className="r tnum b">{kmText(b.rechts.beginnKm)}</td>
                 <td className="r tnum">{b.warngeber ? b.warngeber.jeRichtung : "—"}</td>
-                <td>{b.einschaltArt ? tt(WAHL_WORT[b.einschaltArt]) : "—"}</td><td className="fns">{b.quelle || "—"}</td></tr>))}
+                <td>{b.einschaltArt ? tt(WAHL_WORT[b.einschaltArt]) : "—"}</td></tr>))}
             </tbody></table></div>
         </div>
       </section>}
@@ -501,6 +640,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
             </div>))}
         </div>
       </section>}
+
+      {/* Un dossier ouvert : d'abord ses chiffres et son plan, puis le Wochenplan de toute la maison. */}
+      {aktiv === "uebersicht" && dossier && wochenplanTafel}
 
       {modus === "lf" && <LfBereich toast={toast} firma={firma} />}
     </div>

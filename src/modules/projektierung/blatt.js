@@ -23,7 +23,7 @@ export function druckbar(text) {
 /**
  * @param {object} pdfLib   le module pdf-lib déjà chargé
  * @param {Array} blaetter  les feuilles de planen()
- * @param {object} optionen { status, planer, pruefer }
+ * @param {object} optionen { status, planer, pruefer, handschalter? (optionen.handschalter : itinéraires par aiguilles), werte? }
  * @returns {Promise<{bytes: Uint8Array, ueberlaeufe: Array<{blatt:number, feld:string, text:string}>}>}
  */
 export async function blattPdf(pdfLib, blaetter, optionen = {}) {
@@ -52,6 +52,8 @@ export async function blattPdf(pdfLib, blaetter, optionen = {}) {
           start: { x: e.x1, y: y(e.y1) }, end: { x: e.x2, y: y(e.y2) }, thickness: e.breite ?? 0.8,
           color: farbe(e.farbe), dashArray: e.gestrichelt ? [4, 3] : undefined,
         });
+      } else if (e.t === "kreis") {
+        page.drawCircle({ x: e.x, y: y(e.y), size: e.r, color: e.fill ? farbe(e.fill) : undefined, borderColor: farbe("schwarz"), borderWidth: 0.5 });
       } else if (e.t === "text") {
         const s = druckbar(e.text);
         const schrift = e.fett ? fett : normal;

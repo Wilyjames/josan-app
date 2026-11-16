@@ -268,7 +268,8 @@ describe("propriétés · Warngeber", () => {
       for (const b of rechnen(spec).plan.blaetter) {
         if (b.blattArt === "warnsystem") {
           expect(b.warngeber.jeRichtung).toBeGreaterThanOrEqual(1);
-          expect(b.warngeber.gesamt).toBe(2 * b.warngeber.jeRichtung);
+          // Règle du propriétaire : total = ⌈AS ÷ Abstand⌉, réparti par sens ; la somme des deux sens est le total.
+          expect(b.warngeber.richtung.links + b.warngeber.richtung.rechts).toBe(b.warngeber.gesamt);
           expect(b.zentrale).toBeTruthy();
         } else {
           expect(b.warngeber).toBeNull();
@@ -282,10 +283,12 @@ describe("propriétés · Warngeber", () => {
     for (const abstandWarngeberM of [30, 27]) {
       let vor = 0;
       for (let laengeM = 0; laengeM <= 5000; laengeM += 10) {
-        const wg = rechnen({ laengeM, art: "fest", optionen: { abstandWarngeberM } }).plan.blaetter[0].warngeber;
-        expect(wg.gesamt).toBeGreaterThanOrEqual(Math.max(2, vor));
-        // Jamais moins que la règle ne le demande : un tous les `abstand` mètres.
-        expect(wg.gesamt).toBeGreaterThanOrEqual(Math.floor(laengeM / abstandWarngeberM));
+        const b = rechnen({ laengeM, art: "fest", optionen: { abstandWarngeberM } }).plan.blaetter[0];
+        const wg = b.warngeber;
+        // Règle du propriétaire (16.11.2026) : ⌈plus longue AS ÷ Abstand⌉, la longueur n'y entre pas :
+        // le nombre est le même de 0 m à 5 km (attente refaite à la main, pas lue dans le code).
+        expect(wg.gesamt).toBe(Math.ceil(Math.max(b.links.annaeherungsstreckeM, b.rechts.annaeherungsstreckeM) / abstandWarngeberM - 1e-9));
+        if (vor) expect(wg.gesamt).toBe(vor);
         vor = wg.gesamt;
       }
     }

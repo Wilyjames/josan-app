@@ -24,9 +24,10 @@
 //  Banc : src/modules/projektierung/__tests__/sprung.test.js
 // ============================================================
 
-/** La vue du module dans la coque (la même valeur que `PROJEKTIERUNG_ANSICHT`
- *  de schalter.js ; répétée ici pour que ce fichier n'importe rien). */
-export const SPRUNG_ANSICHT = "projektierung";
+import { MENUE_EINTRAG, PROJEKTIERUNG_ANSICHT, projektierungModulAn } from "./schalter.js";
+
+/** La vue du module dans la coque (`PROJEKTIERUNG_ANSICHT` de schalter.js). */
+export const SPRUNG_ANSICHT = PROJEKTIERUNG_ANSICHT;
 
 /** Durée de vie d'une cible que personne n'a prise. Valeur de ce module, sans
  *  source réglementaire : le temps d'un changement d'écran, largement. */
@@ -137,6 +138,16 @@ export function sprungAusMeldung(n, sicher, erlaubt, { zeit = Date.now() } = {})
   if (!z || erlaubt !== true) return sicher;
   wartend = { ...z, zeit };
   return { view: SPRUNG_ANSICHT };
+}
+
+/**
+ * Le titre de l'écran dans la barre du haut de la coque (App.jsx, `label`) :
+ * le menu statique `NAVG` ne porte pas l'entrée du module (schalter.js), le
+ * titre restait vide. Rend le mot du menu pour la vue du module, clé allumée ;
+ * sinon "" — exactement la valeur d'avant.
+ */
+export function projektierungTitel(view) {
+  return view === SPRUNG_ANSICHT && projektierungModulAn() ? MENUE_EINTRAG : "";
 }
 
 /** Banc : remet la mémoire à zéro. */

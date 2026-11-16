@@ -5,8 +5,9 @@
 //  Textes d'écran, en allemand.
 // ============================================================
 
+const leer = (x) => (x == null || x === "" || (typeof x === "number" && !Number.isFinite(x)));
 export const SONDER_TEXT = Object.freeze({
-  sonder_wert_ausserhalb: (h) => `Der eingegebene Wert ${h.wert} liegt außerhalb des zulässigen Bereichs und wird nicht verwendet.`,
+  sonder_wert_ausserhalb: (h) => `Der eingegebene Wert${leer(h.wert) ? "" : ` ${h.wert}`} liegt außerhalb des zulässigen Bereichs und wird nicht verwendet.`,
 
   // ── Bahnübergangsposten ─────────────────────────────────────────────
   buep_anordnung_massgebend: "Anzahl der Posten, Mittel und Schließzeit richten sich nach der betrieblichen Anordnung des Infrastrukturbetreibers, die Berechnung ersetzt sie nicht.",
@@ -16,7 +17,7 @@ export const SONDER_TEXT = Object.freeze({
   buep_richtungen_offen: "Ob jedes Gleis in beiden Richtungen befahren wird, ist nicht angegeben, es werden beide Richtungen gezählt.",
   buep_strecke_nicht_berechenbar: "Die Ankündigungsstrecke lässt sich mit diesen Angaben nicht berechnen.",
   buep_sichtweite_fehlt: "Die Sichtweite vom Bahnübergang auf die Strecke fehlt, ob der Posten die Fahrt rechtzeitig sieht, bleibt offen.",
-  buep_sicht_reicht_nicht: (h) => `Die Sichtweite ist um ${h.fehltM} m kürzer als die Ankündigungsstrecke, die Fahrten müssen dem Posten angekündigt werden.`,
+  buep_sicht_reicht_nicht: (h) => `Die Sichtweite ist${leer(h.fehltM) ? "" : ` um ${h.fehltM} m`} kürzer als die Ankündigungsstrecke, die Fahrten müssen dem Posten angekündigt werden.`,
   buep_posten_fehlen: "Die Anzahl der Bahnübergangsposten fehlt, sie wird nicht angenommen.",
   buep_mittel_fehlen: "Für die Bahnübergangsposten sind keine Mittel ausgewählt.",
 
@@ -24,9 +25,9 @@ export const SONDER_TEXT = Object.freeze({
   weiche_fahrwege_pruefen: "Alle Fahrwege, über die die Arbeitsstelle erreicht werden kann, sind aufzuführen, die Geschwindigkeit je Fahrweg steht im VzG bzw. in der Betra.",
   weiche_raeumzeit_fehlt: "Die Räumzeit fehlt, ohne Sicherheitsfrist wird keine Annäherungsstrecke berechnet.",
   weiche_zweige_fehlen: "Für den Weichenbereich sind mindestens zwei Fahrwege anzugeben.",
-  weiche_geschwindigkeit_fehlt: (h) => `Für ${h.zweig} fehlt die Geschwindigkeit.`,
-  weiche_strecke_nicht_berechenbar: (h) => `Für ${h.zweig} lässt sich die Annäherungsstrecke nicht berechnen.`,
-  weiche_v_ueber_plan: (h) => `Ein Fahrweg wird mit ${h.vKmh} km/h befahren, der Sicherungsplan nennt höchstens ${h.vPlanKmh} km/h, maßgebend ist die höhere Geschwindigkeit.`,
+  weiche_geschwindigkeit_fehlt: (h) => `Für ${leer(h.zweig) ? "einen Fahrweg" : h.zweig} fehlt die Geschwindigkeit.`,
+  weiche_strecke_nicht_berechenbar: (h) => `Für ${leer(h.zweig) ? "einen Fahrweg" : h.zweig} lässt sich die Annäherungsstrecke nicht berechnen.`,
+  weiche_v_ueber_plan: (h) => `Ein Fahrweg wird ${leer(h.vKmh) ? "schneller" : `mit ${h.vKmh} km/h`} befahren${leer(h.vPlanKmh) ? " als im Sicherungsplan genannt" : `, der Sicherungsplan nennt höchstens ${h.vPlanKmh} km/h`}, maßgebend ist die höhere Geschwindigkeit.`,
 
   // ── Ohne seitlichen Sicherheitsraum ─────────────────────────────────
   ohne_raum_ort_fehlt: "Die Art des Engpasses ist nicht angegeben.",
@@ -35,15 +36,15 @@ export const SONDER_TEXT = Object.freeze({
   ohne_raum_regel_raeumzeit_fehlt: "Die Räumzeit ohne Engpass ist nicht bekannt, der Vergleich bleibt offen.",
   ohne_raum_raeumzeit_fehlt: "Die verlängerte Räumzeit fehlt, sie wird vom Unternehmer festgelegt und nicht angenommen.",
   ohne_raum_strecke_nicht_berechenbar: "Die Annäherungsstrecke lässt sich mit diesen Angaben nicht berechnen.",
-  ohne_raum_raeumzeit_ueber_sipo: (h) => `Die Räumzeit liegt über ${h.maxS} s, eine Sicherung durch Sicherungsposten im nicht gesperrten Arbeitsgleis ist damit ausgeschlossen.`,
-  ohne_raum_raeumzeit_ueber_atws: (h) => `Die Räumzeit liegt über ${h.maxS} s, im nicht gesperrten Arbeitsgleis ist damit auch die Warnung durch ein Warnsystem ausgeschlossen, das Gleis ist zu sperren.`,
+  ohne_raum_raeumzeit_ueber_sipo: (h) => `Die Räumzeit liegt über ${leer(h.maxS) ? "der Höchstgrenze" : `${h.maxS} s`}, eine Sicherung durch Sicherungsposten im nicht gesperrten Arbeitsgleis ist damit ausgeschlossen.`,
+  ohne_raum_raeumzeit_ueber_atws: (h) => `Die Räumzeit liegt über ${leer(h.maxS) ? "der Höchstgrenze" : `${h.maxS} s`}, im nicht gesperrten Arbeitsgleis ist damit auch die Warnung durch ein Warnsystem ausgeschlossen, das Gleis ist zu sperren.`,
   ohne_raum_raeumzeit_kuerzer: "Die verlängerte Räumzeit ist kürzer als die Räumzeit ohne Engpass, bitte prüfen.",
 
   // ── Zwischen Gleisen ────────────────────────────────────────────────
   zwischen_gleisabstand_fehlt: "Der Gleisabstand fehlt.",
   zwischen_geschwindigkeit_fehlt: "Für die Prüfung zwischen den Gleisen werden die Geschwindigkeiten beider Gleise gebraucht.",
   zwischen_nicht_berechenbar: "Der Raum zwischen den Gleisen lässt sich mit diesen Angaben nicht berechnen.",
-  zwischen_kein_aufenthalt: (h) => `Zwischen den Gefahrenbereichen bleiben ${String(h.zwischenraumM).replace(".", ",")} m, erforderlich sind ${String(h.erforderlichM).replace(".", ",")} m, der Aufenthalt zwischen den Gleisen ist nicht zulässig.`,
+  zwischen_kein_aufenthalt: (h) => `Zwischen den Gefahrenbereichen bleibt ${leer(h.zwischenraumM) ? "zu wenig Raum" : `${String(h.zwischenraumM).replace(".", ",")} m`}${leer(h.erforderlichM) ? "" : `, erforderlich sind ${String(h.erforderlichM).replace(".", ",")} m`}, der Aufenthalt zwischen den Gleisen ist nicht zulässig.`,
 
   // ── Rangierbetrieb ──────────────────────────────────────────────────
   rangier_oertlich_massgebend: "Geschwindigkeit und Ankündigung der Rangierfahrten richten sich nach den örtlichen Regeln des Betreibers, die Berechnung ersetzt sie nicht.",
@@ -52,8 +53,8 @@ export const SONDER_TEXT = Object.freeze({
   rangier_strecke_nicht_berechenbar: "Die Annäherungsstrecke lässt sich mit diesen Angaben nicht berechnen.",
   rangier_ankuendigung_fehlt: "Wer die Rangierfahrten ankündigt, ist nicht angegeben.",
   rangier_sichtweite_fehlt: "Ohne Ankündigung muss die Annäherungsstrecke eingesehen werden, die Sichtweite fehlt.",
-  rangier_sicht_reicht_nicht: (h) => `Die Sichtweite ist um ${h.fehltM} m kürzer als die Annäherungsstrecke und eine Ankündigung ist nicht angegeben.`,
-  rangier_sicht_kurz_ankuendigung_noetig: (h) => `Die Sichtweite ist um ${h.fehltM} m kürzer als die Annäherungsstrecke, die Sicherung hängt an der Ankündigung der Rangierfahrten.`,
+  rangier_sicht_reicht_nicht: (h) => `Die Sichtweite ist${leer(h.fehltM) ? "" : ` um ${h.fehltM} m`} kürzer als die Annäherungsstrecke und eine Ankündigung ist nicht angegeben.`,
+  rangier_sicht_kurz_ankuendigung_noetig: (h) => `Die Sichtweite ist${leer(h.fehltM) ? "" : ` um ${h.fehltM} m`} kürzer als die Annäherungsstrecke, die Sicherung hängt an der Ankündigung der Rangierfahrten.`,
 
   // ── Stromschiene ────────────────────────────────────────────────────
   strom_betreiber_massgebend: "Abschaltung, Schutzabstand und Abdeckungen richten sich nach den Regeln des Betreibers der Stromschiene, die Berechnung ersetzt sie nicht.",

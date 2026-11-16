@@ -140,3 +140,24 @@ describe("③ le PDF, relu par pdf.js", () => {
     expect(druckbar("A → B ≥ 3 „x“ – ü")).toBe("A -> B ? 3 „x“ – ü");
   });
 });
+
+describe("16.11.2026 · la feuille de la maison : personnages, itinéraires, une ligne de Warngeber par sens", () => {
+  it("PDF rechargeable ; champs de la feuille présents ; un ZFS par Beginn et par itinéraire saisi ; inconnu = trait", async () => {
+    const b = blattVon();
+    const handschalter = { fahrwege: [{ id: "a", seite: "links", name: "Gleis 3 über W 12", vonNach: "Asig N3", vKmh: 40 }, { id: "b", seite: "links", name: "Gleis 5", vonNach: "Asig N5", vKmh: 60 }] };
+    const { bytes } = await blattPdf(pdfLib, [b], { handschalter });
+    const [s1] = await pdfText(bytes);
+    const seite = s1.texte.join(" | ");
+    for (const feld of ["Von und Nach", "Beginn der AS", "Annäherungsstrecke", "Auftragsort / Betriebsstelle", "Arbeitsstellenausdehnung", "ATWS Konfiguration",
+      "Arbeitsgleisbereich:", "Baustellenbereich von:", "Länge der Arbeitsbereiche:", "Räumzeit:", "Sicherheitszuschlag:", "Störschallpegel:", "Wandernde Baustelle:",
+      "Aufbauort der Zentrale:", "Anz Warngeber in Richtung", "Abstand der Warngeber:", "Art der Einschaltung:", "HFE", "TD", "Warnsignal:", "Warnsignalpegel bis:",
+      "Besonderheiten:", "Angaben zur Projektierung", "Sicherungsplan Nr.:", "Gültig vom", "Gültig bis", "Planer", "Planprüfer", "Montage / Funktionsprüfung", "TFA", "Anschrift"]) expect(seite, feld).toContain(feld);
+    expect((seite.match(/Anz Warngeber in Richtung/g) || []).length).toBe(2);
+    // deux bouts + deux itinéraires à gauche = quatre personnages ZFS
+    expect((seite.match(/ZFS/g) || []).length).toBeGreaterThanOrEqual(4);
+    expect(seite).toContain("ZFS Asig N3");
+    expect(seite).toContain("ZP");
+    const ohne = texte(blattPlan({ ...b, besonderheiten: null }, messen, {}));
+    expect(ohne).toContain("—");
+  });
+});

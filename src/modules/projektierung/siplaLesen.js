@@ -28,9 +28,10 @@ export const KASTEN_AUS = "[ ]";
 export const KASTEN_UNKLAR = "[?]";
 
 /** Part d'encre au-dessus de laquelle une case est cochée, au-dessous de
- *  laquelle elle est vide. Entre les deux : douteuse, donc signalée. */
-const ANTEIL_AN = 0.38;
-const ANTEIL_AUS = 0.30;
+ *  laquelle elle est vide. Entre les deux : douteuse, donc signalée.
+ *  Exportées (16.11.2026) pour que le Lesebericht dise le seuil. */
+export const ANTEIL_AN = 0.38;
+export const ANTEIL_AUS = 0.30;
 /** Une case mesure ≈ 9 points de côté sur la page. */
 const KASTEN_MAX_PT = 14;
 /** Deux morceaux sont sur la même ligne si leurs milieux diffèrent de moins. */
@@ -118,7 +119,7 @@ export function zeilenBilden(teile) {
  * Lit un PDF de SiPla.
  * @param {object} pdfjs   le module pdf.js déjà chargé
  * @param {Uint8Array|ArrayBuffer} bytes
- * @returns {Promise<{seiten: Array<{nr:number, breite:number, hoehe:number, drehung:number, zeilen:Array, bilder:Array, pfade:number}>, unklareKaestchen: Array<{seite:number,x:number,y:number}>}>}
+ * @returns {Promise<{seiten: Array<{nr:number, breite:number, hoehe:number, drehung:number, zeilen:Array, bilder:Array, pfade:number, unklareKaestchen?:Array}>, unklareKaestchen: Array<{seite:number,x:number,y:number,ym:number,anteil:number|null}>}>}
  */
 export async function siplaSeiten(pdfjs, bytes) {
   const doc = await pdfjs.getDocument({
@@ -149,6 +150,8 @@ export async function siplaSeiten(pdfjs, bytes) {
     const bilder = [];
     let pfade = 0;
     const zustand = new Map();
+    const anteile = new Map();
+    const seiteUnklar = [];
     let ctm = [1, 0, 0, 1, 0, 0];
     const stapel = [];
     for (let i = 0; i < ops.fnArray.length; i += 1) {
@@ -167,13 +170,28 @@ export async function siplaSeiten(pdfjs, bytes) {
           if (w > 40 || h > 40) bilder.push({ x: ctm[4], y: ctm[5], breite: w, hoehe: h });
           continue;
         }
-        if (!zustand.has(name)) zustand.set(name, kastenZustand(tintenAnteil(await bildHolen(page, name))));
+        if (!zustand.has(name)) {
+          const anteil = tintenAnteil(await bildHolen(page, name));
+          zustand.set(name, kastenZustand(anteil));
+          anteile.set(name, anteil);
+        }
         const an = zustand.get(name);
-        if (an == null) unklar.push({ seite: nr, x: Math.round(ctm[4]), y: Math.round(ctm[5]) });
+        if (an == null) {
+          // Ce qui a été vu, pour le Lesebericht : la part d'encre (null =
+          // image illisible) et le milieu de la case, à comparer aux lignes.
+          const roh = anteile.get(name);
+          const fall = { seite: nr, x: Math.round(ctm[4]), y: Math.round(ctm[5]), ym: Math.round((ctm[5] + h / 2) * 10) / 10, anteil: roh == null ? null : Math.round(roh * 1000) / 1000 };
+          unklar.push(fall);
+          seiteUnklar.push(fall);
+        }
         teile.push({ x0: ctm[4], x1: ctm[4] + w, ym: ctm[5] + h / 2, text: an == null ? KASTEN_UNKLAR : an ? KASTEN_AN : KASTEN_AUS });
       }
     }
-    seiten.push({ nr, breite: x1 - x0, hoehe: y1 - y0, drehung: page.rotate || 0, zeilen: zeilenBilden(teile), bilder, pfade });
+    const blatt = { nr, breite: x1 - x0, hoehe: y1 - y0, drehung: page.rotate || 0, zeilen: zeilenBilden(teile), bilder, pfade };
+    // 16.11.2026 (Lesebericht) : champ NEUF, présent seulement s'il y a une
+    // case douteuse sur la page — siplaModell(…, { mitLesung }) le relie aux lignes.
+    if (seiteUnklar.length) blatt.unklareKaestchen = seiteUnklar;
+    seiten.push(blatt);
   }
   return { seiten, unklareKaestchen: unklar };
 }

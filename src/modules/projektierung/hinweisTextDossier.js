@@ -30,6 +30,19 @@ export const DOSSIER_TEXT = Object.freeze({
   uebernahme_zeichnung_seite_geaendert: "Die Zeichnung im Lageplan wurde nicht übernommen, die Seite des Lageplans hat sich geändert.",
   uebernahme_quittung_hinweis_geaendert: "Eine Quittung wurde nicht übernommen, der Hinweis hat sich geändert und ist wieder offen.",
   uebernahme_quittung_hinweis_entfallen: "Eine Quittung wurde nicht übernommen, den Hinweis gibt es nicht mehr.",
+  // Une valeur de feuille saisie à la main (dossier.js, blattWertSetzen) : elle se voit comme telle.
+  blatt_wert_eingegeben: "Auf dem Blatt ist ein Wert von Hand eingegeben, er gilt statt der Berechnung.",
+  // Refus de dossier.js qui peuvent s'afficher comme alerte.
+  pruefliste_offen: "Die Prüfliste hat noch offene oder abweichende Punkte, die Planprüfung lässt sich nicht abschließen.",
+  archiv_nur_lesen: "Eine frühere Version wird nur gelesen, an ihr wird nichts geändert.",
+  blatt_unbekannt: "Dieses Blatt gibt es in der Projektierung nicht.",
+});
+
+/** Les champs d'une feuille saisis à la main (dossier.js, BLATT_FELDER). */
+export const BLATT_FELD_WORT = Object.freeze({
+  warngeberLinks: "Warngeber linke Seite", warngeberRechts: "Warngeber rechte Seite", abstandM: "Abstand der Warngeber",
+  zuschlagS: "Sicherheitszuschlag", raeumzeitS: "Räumzeit", zentraleOrt: "Aufbauort der Zentrale",
+  wandernd: "Wandernde Baustelle", besonderheiten: "Besonderheiten",
 });
 
 /** Les refus des gestes neufs de `dossier.js` (DOSSIER_FEHLER), en phrases. */
@@ -116,6 +129,7 @@ export const ANGABE_WORT = Object.freeze({
   katastermaschine: "Arbeiten mit Katastermaschinen",
   kennzeichnung36: "Kennzeichnung der Warnbereichsgrenzen (Abschnitt 3.6)",
   gleisWerte: "Angaben zum Gleis",
+  blattWerte: "Von Hand eingegebene Werte der Blätter",
   versicherte: "Versicherte an der Arbeitsstelle",
   posten: "Angaben zum Postenplan",
   faOeffnungen: "Öffnungen der Festen Absperrung",

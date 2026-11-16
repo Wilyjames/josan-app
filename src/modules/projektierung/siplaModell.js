@@ -242,11 +242,15 @@ function texteLesen(zeilen) {
 
 /**
  * @param {Array} seiten  ce que rend siplaSeiten()
+ * @param {{mitLesung?:boolean}} [wahl]  `mitLesung` (16.11.2026) : ajoute le
+ *   champ NEUF `lesung` (où chaque rubrique a été lue, avec quelle certitude,
+ *   et la lecture plus profonde). Sans lui, le modèle est exactement celui
+ *   d'avant — la saisie à la main (siplaManuell.js) refait ce modèle-là.
  * @returns {{kopf:object, abschnitte1:Array, gleise:Array, keinArbeitsgleis:boolean, keinNachbargleis:boolean,
  *            sicherungsunternehmen:string|null, texte:object, tabelle31:object|null, abschnitt3:object|null,
- *            anlagen:Array, hinweise:Array}}
+ *            anlagen:Array, hinweise:Array, lesung?:object}}
  */
-export function siplaModell(seiten) {
+export function siplaModell(seiten, wahl = {}) {
   const hinweise = [];
   const kopf = kopfLesen(seiten);
   if (!kopf.nummer) hinweise.push({ code: "kein_sicherungsplan" });
@@ -331,9 +335,220 @@ export function siplaModell(seiten) {
     anlagen: feld(a3, /^Anlagen:/, /^$/),
   } : null;
 
-  return {
+  const ergebnis = {
     kopf, abschnitte1, gleise, keinArbeitsgleis, keinNachbargleis,
     sicherungsunternehmen: k23.length > 1 ? k23[1].text : null,
     texte, tabelle31, abschnitt3, anlagen, hinweise,
   };
+  if (wahl && wahl.mitLesung) ergebnis.lesung = lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis });
+  return ergebnis;
+}
+
+// ============================================================
+//  16.11.2026 · LA LECTURE RENDUE ÉVIDENTE (`modell.lesung`)
+//
+//  Pour chaque rubrique que le lecteur connaît : la page où elle a été lue
+//  et la certitude (« sicher » / « unsicher » / « fehlt »). Puis ce que la
+//  lecture plus profonde sait dire en plus, chaque fois en champ NEUF :
+//    · le sens des circulations (tableau 2.9 « Ja, aus beiden … ») ;
+//    · les cases « Ausschlusskriterium » des blocs 2.1 / 2.2 ;
+//    · la durée des travaux par voie (« Dauer der Arbeiten ») et en 1.4 ;
+//    · les deux Betriebsstellen qui bornent la voie (« von … nach … »).
+//  Rien de ce qui précède n'est changé ; les Hinweise de cette lecture vont
+//  dans `lesung.hinweise` (textes : hinweisTextLesung.js), pas dans
+//  `modell.hinweise`, que tout le module lit déjà.
+// ============================================================
+export const SICHERHEIT = Object.freeze({ SICHER: "sicher", UNSICHER: "unsicher", FEHLT: "fehlt" });
+const UNKLAR_TEXT = /\[\?\]/;
+const ZEITRAUM = /(\d\d\.\d\d\.\d{4})\s*\/?\s*(\d\d:\d\d)\s*Uhr\s*[-–]\s*(\d\d\.\d\d\.\d{4})\s*\/?\s*(\d\d:\d\d)\s*Uhr/g;
+
+/** « 09.03.2026 / 08:00 Uhr - 20.03.2026 / 17:00 Uhr, Nachtschicht » → les intervalles et le reste. */
+export function zeitraeumeLesen(text) {
+  if (text == null || !String(text).trim()) return null;
+  const t = String(text);
+  const zeiten = [...t.matchAll(ZEITRAUM)].map((m) => ({ von: { datum: m[1], uhrzeit: m[2] }, bis: { datum: m[3], uhrzeit: m[4] } }));
+  const zusatz = t.replace(ZEITRAUM, " ").replace(/^[\s,;]+|[\s,;]+$/g, "").replace(/\s+/g, " ") || null;
+  return { text: t.trim(), zeiten, zusatz };
+}
+
+/** Les cases d'une ligne, avec leur abscisse (une case peut être un morceau
+ *  à elle seule, ou noyée dans un morceau de texte) et le texte qui la suit. */
+export function kaestchenDerZeile(zeile) {
+  const stuecke = [];
+  for (const t of (zeile && zeile.teile) || []) {
+    const s = String(t.text || "");
+    const breite = s.length ? (t.x1 - t.x0) / s.length : 0;
+    const re = /\[(X| |\?)\]/g;
+    let m;
+    let ab = 0;
+    while ((m = re.exec(s))) {
+      const vor = s.slice(ab, m.index).trim();
+      if (vor) stuecke.push({ x: t.x0 + ab * breite, text: vor });
+      stuecke.push({ x: t.x0 + m.index * breite, kasten: m[1] === "X" ? true : m[1] === " " ? false : null });
+      ab = m.index + 3;
+    }
+    const rest = s.slice(ab).trim();
+    if (rest) stuecke.push({ x: t.x0 + ab * breite, text: rest });
+  }
+  const aus = [];
+  stuecke.forEach((st, i) => {
+    if (!("kasten" in st)) return;
+    const text = [];
+    for (let k = i + 1; k < stuecke.length && !("kasten" in stuecke[k]); k += 1) text.push(stuecke[k].text);
+    aus.push({ x: st.x, an: st.kasten, text: text.join(" ").trim() });
+  });
+  return aus;
+}
+
+const GELEGENTLICH = /^(UV - Sperrung|Benachrichtigung von Arbeitsstellen\s*$|Erhöhung der Sicherheitsfrist)/;
+const KOPF_AUSSCHLUSS = /^Sicherungsmaßnahme\s*\|\s*Ausschlusskriterium/;
+/** Les deux titres sont centrés sur leur colonne : la frontière est à mi-chemin
+ *  (mesuré sur le formulaire : titres à x ≈ 137 et 403, cases à 61–105 et 317). */
+function spaltenGrenze(kopf) {
+  const links = kopf && (kopf.teile || []).find((t) => /^Sicherungsmaßnahme/.test(t.text));
+  const rechts = kopf && (kopf.teile || []).find((t) => /^Ausschlusskriterium/.test(t.text));
+  return links && rechts ? (links.x0 + rechts.x0) / 2 : null;
+}
+
+/** La colonne « Ausschlusskriterium » d'un bloc de voie : chaque case de la
+ *  colonne de droite appartient à la dernière mesure numérotée au-dessus. */
+function ausschlussLesen(zeilen) {
+  const kopf = zeilen.find((z) => KOPF_AUSSCHLUSS.test(z.text));
+  const grenze = spaltenGrenze(kopf);
+  if (grenze == null) return { gelesen: false, angekreuzt: [], unklar: [] };
+  const a = { gelesen: true, angekreuzt: [], unklar: [] };
+  let massnahme = null;
+  for (const z of zeilen.slice(zeilen.indexOf(kopf) + 1)) {
+    const m = z.text.match(/^([1-8]) (\[|Absperrposten|Sicherungsposten)/);
+    if (m) massnahme = Number(m[1]);
+    if (massnahme == null) continue;
+    for (const k of kaestchenDerZeile(z)) {
+      if (k.x < grenze) continue;
+      // Les cases « gelegentlich » (2.2) partagent la colonne : ce ne sont pas des critères.
+      if (GELEGENTLICH.test(k.text)) continue;
+      const eintrag = { massnahme, kriterium: k.text || null, seite: z.seite ?? null };
+      // « persönliche Warnung (derzeit nicht zugelassen) » : cochée sur tous les plans lus (53 sur 53).
+      if (/persönliche Warnung/.test(k.text)) eintrag.immer = true;
+      if (k.an === true) a.angekreuzt.push(eintrag);
+      else if (k.an == null) a.unklar.push(eintrag);
+    }
+  }
+  return a;
+}
+
+/** « 9999-1, von Musterstadt nach Beispielheim » → { streckeNr, von, nach } ; sinon null. */
+export function betriebsstellenLesen(name) {
+  const m = String(name || "").match(/^\s*([\d-]+)?\s*,?\s*von\s+(.+?)\s+nach\s+(.+?)\s*$/);
+  return m ? { streckeNr: m[1] || null, von: m[2], nach: m[3] } : null;
+}
+
+function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis }) {
+  const felder = {};
+  const hinweise = [];
+  const seiteVon = (liste, re) => { const z = (liste || []).find((x) => re.test(x.text)); return z ? z.seite ?? null : null; };
+  const setze = (pfad, wert, seite, unsicher = false) => {
+    felder[pfad] = { seite: seite ?? null, sicherheit: wert == null ? (unsicher ? SICHERHEIT.UNSICHER : SICHERHEIT.FEHLT) : unsicher ? SICHERHEIT.UNSICHER : SICHERHEIT.SICHER };
+  };
+  const { kopf } = ergebnis;
+  const erste = (seiten[0] ? seiten[0].zeilen : []).map((z) => ({ ...z, seite: seiten[0].nr }));
+  setze("kopf.nummer", kopf.nummer, seiteVon(erste, /^Sicherungsplan Nr\./));
+  setze("kopf.betra", kopf.betra, seiteVon(erste, /zu Betra Nr\./));
+  setze("kopf.inKraft", kopf.inKraft, seiteVon(erste, /^In Kraft ab/), seiteVon(erste, /^In Kraft ab/) != null && !kopf.inKraft);
+  setze("kopf.ausserKraft", kopf.ausserKraft, seiteVon(erste, /^Außer Kraft ab/), seiteVon(erste, /^Außer Kraft ab/) != null && !kopf.ausserKraft);
+  setze("kopf.ausgabe", kopf.ausgabe, kopf.ausgabe ? 1 : null);
+
+  const abschnitte1 = [];
+  stuecke.filter((s) => s.art === "a1").forEach((s, i) => {
+    const a = ergebnis.abschnitte1[i];
+    const p = `abschnitte1.${i}`;
+    const hatKm = seiteVon(s.zeilen, /^von km/);
+    setze(`${p}.kmVon`, a.kmVon, hatKm, hatKm != null && a.kmVon == null);
+    setze(`${p}.kmBis`, a.kmBis, hatKm, hatKm != null && a.kmBis == null);
+    const artZeile = seiteVon(s.zeilen, /^Art der Arbeitsstelle/);
+    setze(`${p}.art`, a.art, artZeile, s.zeilen.some((z) => /^Art der Arbeitsstelle/.test(z.text)) && s.zeilen.some((z) => UNKLAR_TEXT.test(z.text) && /Arbeitsstelle/.test(z.text)));
+    setze(`${p}.laengeM`, a.laengeM, seiteVon(s.zeilen, /Länge (der Arbeitsstelle|des wandernden)/) ?? artZeile, a.art === "punktuell" && a.laengeM == null && a.punkte.length > 1);
+    const rz = seiteVon(s.zeilen, /^Räumzeit \(Arbeitsgleis\)/);
+    const rzText = a.raeumzeitText || "";
+    // « gesperrt » / « entfällt » : lu sûrement, sans nombre ; tout autre texte sans nombre : douteux.
+    setze(`${p}.raeumzeitS`, a.raeumzeitS ?? (rzText && /^(gesperrt|entfällt|-)/i.test(rzText) ? rzText : null), rz, rzText !== "" && a.raeumzeitS == null && !/^(gesperrt|entfällt|-)/i.test(rzText));
+    setze(`${p}.arbeiten`, a.arbeiten, seiteVon(s.zeilen, /^1\.2 Art der Arbeiten/));
+    setze(`${p}.betriebsstelle`, a.betriebsstelle, seiteVon(s.zeilen, /^Betriebsstelle:/));
+    setze(`${p}.strecke`, a.strecke, seiteVon(s.zeilen, /^VzG-Strecken Nr\./));
+    const dauerSeite = seiteVon(s.zeilen, /^1\.4 Dauer der Arbeiten/);
+    const dauer = zeitraeumeLesen(a.dauer);
+    setze(`${p}.dauer`, a.dauer, dauerSeite, dauerSeite != null && (!dauer || !dauer.zeiten.length));
+    if (dauerSeite != null && (!dauer || !dauer.zeiten.length)) hinweise.push({ code: dauer ? "lesung_dauer_nicht_lesbar" : "lesung_dauer_leer", abschnitt: i + 1 });
+    abschnitte1.push({ dauer });
+  });
+
+  const gleise = {};
+  const zaehler = { agl: 0, ngl: 0 };
+  const tabSeite = (art, re) => { const z = stuecke.filter((x) => x.art === art).flatMap((x) => x.zeilen).find((y) => re.test(y.text)); return z ? z.seite ?? null : null; };
+  for (const s of stuecke) {
+    if (s.art !== "agl" && s.art !== "ngl") continue;
+    zaehler[s.art] += 1;
+    const k = `${s.art}${zaehler[s.art]}`;
+    const g = ergebnis.gleise.find((x) => `${x.art}${x.nr}` === k);
+    if (!g) continue;
+    const p = `gleise.${k}`;
+    const ausschluss = ausschlussLesen(s.zeilen);
+    // Une case douteuse dans la colonne des mesures rend la mesure douteuse.
+    const grenze = spaltenGrenze(s.zeilen.find((z) => KOPF_AUSSCHLUSS.test(z.text))) ?? Infinity;
+    const massnahmeUnklar = s.zeilen.some((z) => /^[1-8] /.test(z.text) || /Absperrposten/.test(z.text) ? kaestchenDerZeile(z).some((kk) => kk.an == null && kk.x < grenze) : false);
+    const angekreuzt = s.zeilen.find((z) => new RegExp(`^${g.massnahme} \\[X\\]`).test(z.text) || (g.massnahme === 8 && /^\[X\] Absperrposten|\[X\] Sicherungsposten/.test(z.text)));
+    setze(`${p}.massnahme`, g.massnahme, angekreuzt ? angekreuzt.seite : s.zeilen[0].seite, massnahmeUnklar || g.angekreuzt.length > 1);
+    const lageSeite = seiteVon(s.zeilen, /^(Lage der Arbeitsstelle|Betroffener Bereich des Nachbargleises)/);
+    const mehrere = [...(g.kmText || "").matchAll(/\bkm:?\s*(\d+[.,]\d+)/gi)].length > 2;
+    setze(`${p}.kmVon`, g.kmVon, lageSeite, mehrere);
+    setze(`${p}.kmBis`, g.kmBis, lageSeite, mehrere);
+    setze(`${p}.name`, g.name, s.zeilen[0].seite);
+    const roh28 = t28[k] && t28[k].vzul;
+    const roh29 = t29[k] || {};
+    setze(`${p}.vZulKmh`, g.vZulKmh, tabSeite("t28", /^v\s*zul/i), roh28 != null && g.vZulKmh == null);
+    setze(`${p}.vArbeitKmh`, g.vArbeitKmh, tabSeite("t29", /^Geschwindigkeit \[km\/h\]/), roh29.v != null && g.vArbeitKmh == null);
+    setze(`${p}.fahrten`, g.fahrten, tabSeite("t29", /^Fahrten(?!\s+entgegen)\b/), roh29.fahrten != null && g.fahrten == null);
+    // Le sens : le formulaire écrit « Ja, aus beiden (Richtungen) » ; tout autre « Ja … » n'est pas lu.
+    const ft = roh29.fahrten == null ? null : String(roh29.fahrten);
+    let richtung = null;
+    if (ft != null && /^Ja\b/.test(ft)) {
+      if (/beiden/i.test(ft)) richtung = "beide";
+      else hinweise.push({ code: "lesung_fahrtrichtung_nicht_lesbar", gleis: k, text: ft });
+    }
+    if (ft != null && /^Ja\b/.test(ft)) setze(`${p}.richtung`, richtung, tabSeite("t29", /^Fahrten(?!\s+entgegen)\b/), /^Ja\b/.test(ft) && richtung == null);
+    let dauer = null;
+    const di = s.zeilen.findIndex((z) => /^Dauer der Arbeiten/.test(z.text));
+    if (di >= 0) {
+      const teile = [s.zeilen[di].text.replace(/^Dauer der Arbeiten[^:]*:?\s*/, "")];
+      for (let i = di + 1; i < s.zeilen.length && !/^(Sicherungsmaßnahme|Die Arbeiten werden|[1-8] \[|\[)/.test(s.zeilen[i].text); i += 1) teile.push(s.zeilen[i].text);
+      dauer = zeitraeumeLesen(teile.filter(Boolean).join(" "));
+      setze(`${p}.dauer`, dauer && dauer.zeiten.length ? dauer.text : null, s.zeilen[di].seite, Boolean(dauer) && !dauer.zeiten.length);
+      if (!dauer || !dauer.zeiten.length) hinweise.push({ code: dauer ? "lesung_dauer_nicht_lesbar" : "lesung_dauer_leer", gleis: k });
+    }
+    if (ausschluss.unklar.length) hinweise.push({ code: "lesung_ausschluss_unklar", gleis: k, anzahl: ausschluss.unklar.length });
+    // La hiérarchie du Vordruck : une mesure de rang plus bas ne se choisit
+    // qu'avec un Ausschlusskriterium coché pour chaque mesure au-dessus.
+    if (ausschluss.gelesen && g.massnahme > 1) {
+      const begruendet = new Set(ausschluss.angekreuzt.filter((e) => !e.immer).map((e) => e.massnahme));
+      const offen = [];
+      for (let n = 1; n < g.massnahme; n += 1) if (!begruendet.has(n)) offen.push(n);
+      if (offen.length) hinweise.push({ code: "lesung_ausschluss_begruendung_fehlt", gleis: k, massnahme: g.massnahme, ohne: offen });
+    }
+    const stellen = betriebsstellenLesen(g.name);
+    gleise[k] = { richtung, fahrtenText: ft, ausschluss, dauer, betriebsstellen: stellen };
+  }
+
+  // Ce qui a été vu des cases douteuses : la ligne, et la part d'encre si
+  // le lecteur l'a gardée (siplaLesen.js, champ de page `unklareKaestchen`).
+  const unklar = [];
+  for (const z of zeilen) {
+    if (!UNKLAR_TEXT.test(z.text)) continue;
+    const stueck = [...stuecke].reverse().find((x) => x.zeilen.includes(z));
+    const seite = seiten.find((x) => x.nr === z.seite);
+    const roh = seite && seite.unklareKaestchen ? seite.unklareKaestchen.filter((b) => Math.abs((b.ym ?? b.y) - z.y) <= 6) : [];
+    let bereich = stueck ? stueck.art : null;
+    if (stueck && (stueck.art === "agl" || stueck.art === "ngl")) bereich = `${stueck.art}${stuecke.filter((x) => x.art === stueck.art && x.ab <= stueck.ab).length}`;
+    unklar.push({ seite: z.seite ?? null, zeile: z.text, bereich, anteile: roh.map((b) => b.anteil) });
+  }
+
+  return { version: 1, felder, abschnitte1, gleise, unklar, hinweise };
 }

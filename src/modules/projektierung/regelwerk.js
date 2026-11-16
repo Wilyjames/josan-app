@@ -81,9 +81,9 @@ export const PARAMETER = Object.freeze({
   /** annaeherung = ⌈Annäherungsstrecke ÷ Abstand⌉ (règle du propriétaire, 16.11.2026 : 420 m ÷ 30 m = 14 ;
    *  420 ÷ 27 = 15,56 → 16) ; haus = longueur du Warnbereich ÷ Abstand (ancienne règle de la maison) ;
    *  aufstellregel = ⌈L ÷ Abstand⌉ + 1 je Kette (BahnPraxis B 7-8/2013, Abbildung 5). */
-  // DÉFAUT VOULU PAR LE PROPRIÉTAIRE : "annaeherung". Il reste "haus" tant que rechenweg.js,
-  // dossierVergleich et streckenband (bancs épinglés sur l'ancien compte) ne sont pas adaptés.
-  warngeberZaehlung: { wert: "haus", werte: ["annaeherung", "haus", "aufstellregel"], quelle: `${Q_HAUS}; Aufstellregel: ${Q_ABB5}` },
+  // Défaut voulu par le propriétaire (16.11.2026) : "annaeherung". Une feuille peut porter un
+  // nombre saisi à la main (dossier.js, blattWertSetzen : « punktuelle Warnung » 1 + 1), qui passe devant.
+  warngeberZaehlung: { wert: "annaeherung", werte: ["annaeherung", "haus", "aufstellregel"], quelle: `${Q_HAUS}; Aufstellregel: ${Q_ABB5}` },
   warngeberJeRichtungMin: { wert: 1, min: 1, quelle: Q_HAUS },
   warnsignalpegelDbA: { wert: 120, einheit: "dB(A)", min: 80, max: 130, quelle: Q_HAUS },
   warnsignalUeberStoerschallDb: { wert: 3, einheit: "dB", min: 3, quelle: Q_VORDRUCK_3DB },

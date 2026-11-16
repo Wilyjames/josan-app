@@ -94,7 +94,8 @@ describe("② les éléments", () => {
     expect(haupt(band, "einschaltpunkt").map((p) => p.km).sort()).toEqual([11.56, 13.84]);
     // Les points d'enclenchement sont sur la voie avertie.
     expect(new Set(haupt(band, "einschaltpunkt").map((p) => p.punkte[1][1] - 2))).toEqual(new Set([gleise[1].y1]));
-    expect(haupt(band, "warngeber")).toHaveLength(2);
+    // Règle du propriétaire : ⌈840 ÷ 30⌉ = 28 Warngeber.
+    expect(haupt(band, "warngeber")).toHaveLength(28);
     expect(haupt(band, "zentrale")).toHaveLength(1);
     // Deux voies fermées : deux Sh 2 chacune, à leurs km.
     expect(haupt(band, "sh2").map((s) => s.km).sort()).toEqual([12.35, 12.35, 13.05, 13.05]);

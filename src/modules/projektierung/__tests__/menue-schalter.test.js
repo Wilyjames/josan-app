@@ -178,12 +178,15 @@ describe("④ la coque", () => {
     expect(APP).toContain("useProjektierungSchalter();const sitzung=dispoSitzung(");
     expect(APP).toContain("const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(");
     expect(APP).toContain(".filter(g=>g[1].length).flatMap(projektierungEinreihen(allow,I.doc));");
-    expect(APP).toContain('{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel} drole={drole} akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)}/>}');
+    expect(APP).toContain('{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel} drole={drole} akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} updateWeek={props.updateWeek} qualis={props.qualis}/>}<ProjektierungAnschluss weeks={data.weeks} drole={drole} oeffneZiel={oeffneZiel}/>');
+    // Les liens (16.11.2026, agent « liens ») : le raccord invisible, la puce de la Schicht, le titre de la barre du haut.
+    expect(APP).toContain('import{ProjektierungAnschluss}from"../modules/projektierung/components/SchichtProjektierung.jsx";import{projektierungTitel}from"../modules/projektierung/sprung.js";');
+    expect(APP).toContain('const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||projektierungTitel(view);');
     expect(APP).toContain('faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"))');
   });
 
   it("le module n'est nommé dans la coque que sur ces lignes-là", () => {
-    expect(APP.split("\n").filter((z) => /rojektierung/.test(z)).length).toBe(6);
+    expect(APP.split("\n").filter((z) => /rojektierung/.test(z)).length).toBe(7);
   });
 
   it("ni la matrice ni le menu statique ne nomment le module", () => {

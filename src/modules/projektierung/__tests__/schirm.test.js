@@ -65,14 +65,7 @@ describe("② chaque alerte a sa phrase", () => {
   });
 });
 
-const OHNE_WERT_UNVOLLSTAENDIG = [
-  "akustik_maschine_ohne_pegel", "akustik_parameter_ausserhalb", "akustik_parameter_unbekannt", "akustik_signal_reicht_nicht", "akustik_unter_kataster",
-  "buep_sicht_reicht_nicht", "dossier_ungueltig", "feld_unbekannt", "geschwindigkeit_ausserhalb", "kalk_schichten_aus_wochenplan",
-  "kalk_tage_aus_schichten", "kalk_zuschlag_schichten_zu_viele", "ohne_raum_raeumzeit_ueber_atws", "ohne_raum_raeumzeit_ueber_sipo", "rangier_sicht_kurz_ankuendigung_noetig",
-  "rangier_sicht_reicht_nicht", "rechenweg_gleis_fehler", "rechenweg_weicht_ab", "schema_zu_neu", "schicht_am_grenztag",
-  "sonder_wert_ausserhalb", "streckenband_mehrere_seiten", "weiche_geschwindigkeit_fehlt", "weiche_strecke_nicht_berechenbar", "weiche_v_ueber_plan",
-  "wert_ausserhalb_regel", "zwischen_kein_aufenthalt",
-];
+const OHNE_WERT_UNVOLLSTAENDIG = [];
 
 describe("③ des phrases entières, en allemand", () => {
   it("chaque phrase d'alerte est une phrase, pas un code", () => {
