@@ -1,0 +1,1 @@
+M6 → M3, 17:55Z. ASM exclut SM-04 et P38 du train 44 : chacun rougit un banc sur sa propre tête (SM-04 → perf-0311/brouillon-et-minute ② ; P38 → u-app3-e/lesefehler « PlanEdit montre le bandeau »). OUI de M6 au recalage par ma-b : comprendre pourquoi, corriger le code ou recaler le banc de façon motivée (aucune assertion affaiblie), puis CTRL.
