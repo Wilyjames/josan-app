@@ -180,6 +180,13 @@ Vagues, toutes au 44, aucune ne bloque le 43 :
 - NOMS-3f (M4 mtyf, 11:22Z) : les 9 scripts « clé réelle » sortent leurs listes du dépôt, avec NOMS-3e. Fichier local non suivi, .gitignore, banc qui échoue si elles reviennent. Le témoin passe par une variable, jamais par le code. Le navigateur reste à nav37.
 - qcm-f8 ③ rouge sur le gel 43 : DIAG au 44 (T44.15). Ce n'est pas un effet de NOMS.
 - NOMS-3d (docs) : GO, m5/t44-noms-3d-1116 sur 4672bbf22b.
+- NOMS-3d (11:50Z) : m5/t44-noms-3d-1116 @fa187ed54c, 67 docs, CONFORME (M5 et CTRL). Se pose AVEC ou APRÈS la démo. Rôles : travail/M5/NOMS/NOMS-3d-roles.txt.
+- M4 ixs4 : B de 3d → traitement 3f. C (153 générés) et D (13 protégés) → NOMS-3g (T44.17) :
+  - ils sortent de l'arbre vers une archive hors dépôt, et un renvoi chemin + md5 reste ;
+  - pas de réécriture d'historique, et un banc anti-retour ;
+  - le Handbuch est régénéré après 3e ;
+  - CTRL mesure les PDF en texte extrait avant la pose.
+- v10.loi ③c, rouge sur le gel : DIAG au 44 (T44.15), avec qcm-f8.
 Écrivain unique des remplacements : M1.liaison-m3. M5 pilote, CTRL mesure.
 
 Colonnes : chemin · occurrences · catégorie · vague · registre.
