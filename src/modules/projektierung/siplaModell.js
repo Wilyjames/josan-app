@@ -1,0 +1,339 @@
+// ============================================================
+//  PROJEKTIERUNG · DES LIGNES → UN SIPLA (calcul pur)
+//
+//  Source : docs/KONZEPT-PROJEKTIERUNG-2026-11-16.md, section 6.
+//  Entrée : les pages rendues par siplaLesen.js (lignes, morceaux, cases
+//  « [X] » / « [ ] »). Sortie : ce que la Projektierung doit savoir.
+//
+//  Ce que la lecture des plans réels a imposé :
+//    · il peut y avoir DEUX Abschnitt 1 ;
+//    · les voies se comptent dans l'ordre d'apparition (le titre « 2.2.1 »
+//      manque quand il n'y a qu'une voie voisine) ;
+//    · un bloc de voie peut enjamber un saut de page : les en-têtes et pieds
+//      de page sont donc ôtés AVANT de découper ;
+//    · les colonnes de 2.8, 2.9 et 3.1 ne sont pas dans le même ordre : on
+//      lit l'en-tête de colonne (« Nachbargleis 2 »), jamais la position ;
+//    · von km peut être supérieur à bis km, et suivi d'un texte libre ;
+//    · un champ attendu en nombre peut porter du texte (« 2 Ma / 1 Trupp »,
+//      « gesperrt ») : le texte est gardé, le nombre reste `null`.
+//
+//  Rien n'est deviné : ce qui manque vaut `null` et s'ajoute aux `hinweise`.
+// ============================================================
+import { KASTEN_AN } from "./siplaLesen.js";
+
+const AN = KASTEN_AN.replace(/[[\]]/g, "\\$&");
+const an = (muster) => new RegExp(`${AN} ${muster}`);
+
+/** « 1.234,50 » ou « 15,00 » → nombre ; sinon null. */
+export function zahl(wert) {
+  if (wert == null) return null;
+  const t = String(wert).trim().replace(/\.(?=\d{3}\b)/g, "").replace(",", ".");
+  return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null;
+}
+
+/** Morceaux voisins → cellules (deux morceaux à plus de 25 points se séparent). */
+export function zellen(zeile) {
+  const aus = [];
+  for (const t of zeile.teile || []) {
+    const letzte = aus[aus.length - 1];
+    if (letzte && t.x0 - letzte.x1 <= 25) {
+      letzte.text += (t.x0 - letzte.x1 > 0.8 ? " " : "") + t.text;
+      letzte.x1 = Math.max(letzte.x1, t.x1);
+    } else aus.push({ x0: t.x0, x1: t.x1, text: t.text });
+  }
+  return aus;
+}
+
+const KOPF_FUSS = [/^Eingangsdatum:/, /^Sicherungsplan Nr\. \S+.*zu Betra Nr\./, /^Seite \d+\b/, /^Fachautor:/, /^132\.0118V10 Sicherungsplan/, /^Gültig ab: \d\d\.\d\d\.\d{4}$/];
+
+function kopfLesen(seiten) {
+  const kopf = { nummer: null, betra: null, inKraft: null, ausserKraft: null, eingang: null, ausgabe: null };
+  const erste = seiten[0] ? seiten[0].zeilen.map((z) => z.text) : [];
+  for (const t of erste) {
+    let m = t.match(/^Sicherungsplan Nr\.\s*(\S+)\s*(?:\|\s*)?zu Betra Nr\.\s*(.*)$/);
+    if (m) { kopf.nummer = m[1]; kopf.betra = m[2].trim() || null; }
+    m = t.match(/^In Kraft ab\s*(\d\d\.\d\d\.\d{4}).*?(\d\d:\d\d)/);
+    if (m) kopf.inKraft = { datum: m[1], uhrzeit: m[2] };
+    m = t.match(/^Außer Kraft ab\s*(\d\d\.\d\d\.\d{4}).*?(\d\d:\d\d)/);
+    if (m) kopf.ausserKraft = { datum: m[1], uhrzeit: m[2] };
+    m = t.match(/^Eingangsdatum:\s*(\d\d\.\d\d\.\d{4})/);
+    if (m) kopf.eingang = m[1];
+    if (/Version 2\.0/.test(t)) kopf.ausgabe = "2.0";
+    else if (!kopf.ausgabe && /Gültig ab: 16\.01\.2023/.test(t)) kopf.ausgabe = "2023";
+  }
+  return kopf;
+}
+
+/** Le texte après un libellé, prolongé par les lignes suivantes jusqu'à `ende`. */
+function feld(zeilen, start, ende) {
+  const i = zeilen.findIndex((z) => start.test(z.text));
+  if (i < 0) return null;
+  const teile = [zeilen[i].text.replace(start, "").replace(/^\s*\|\s*/, "").trim()];
+  for (let k = i + 1; k < zeilen.length && !ende.test(zeilen[k].text); k += 1) teile.push(zeilen[k].text);
+  return teile.filter(Boolean).join(" ").trim() || null;
+}
+
+function abschnitt1Lesen(zeilen) {
+  const hat = (re) => zeilen.some((z) => re.test(z.text));
+  const erstes = (re) => { for (const z of zeilen) { const m = z.text.match(re); if (m) return m; } return null; };
+  const a = {
+    arbeiten: feld(zeilen, /^1\.2 Art der Arbeiten/, /^1\.3 /),
+    ort: hat(an("Bahnhof")) ? "bahnhof" : hat(an("Freie Strecke")) ? "freie_strecke" : null,
+    nebenDemGleis: hat(an("Arbeiten neben dem Gleis")),
+    betriebsstelle: feld(zeilen, /^Betriebsstelle:/, /^Gleis/),
+    strecke: feld(zeilen, /^VzG-Strecken Nr\.:/, /^Gleis/),
+    gleis: feld(zeilen, /^Gleis\(e\)\/Weiche\(n\)\/Signal\(e\) Nr\./, /^von km/)
+      || feld(zeilen, /^Gleis \(v\.\/n\. Bf\.\) \/ Weiche \/ Signal/, /^von km/),
+    kmVon: null, kmBis: null,
+    art: null, laengeM: null, fortschrittMProStd: null, punkte: [],
+    dauer: feld(zeilen, /^Maschinen\/Geräten innerhalb der Arbeitsstelle.*$/, /^1\.5 /),
+    beschaeftigte: null, raeumzeitText: null, raeumzeitS: null, maschinen: [],
+  };
+  const km = erstes(/^von km:?\s*([\d.,]*)\s*\|?\s*bis km:?\s*([\d.,]*)/);
+  if (km) { a.kmVon = zahl(km[1]); a.kmBis = zahl(km[2]); }
+  if (hat(an("feste Arbeitsstelle"))) {
+    a.art = "fest";
+    const m = erstes(/Länge der Arbeitsstelle \(optional\):\s*([\d.,]+)\s*m/);
+    a.laengeM = m ? zahl(m[1]) : null;
+  } else if (hat(an("kontinuierlich wandernde"))) {
+    a.art = "wandernd";
+    const f = erstes(/Arbeitsfortschritt:\s*([\d.,]+)\s*m pro Std/);
+    const l = erstes(/Länge des wandernden Arbeitsbereiches\s*([\d.,]+)\s*m/);
+    a.fortschrittMProStd = f ? zahl(f[1]) : null;
+    a.laengeM = l ? zahl(l[1]) : null;
+  } else if (hat(an("punktuelle Arbeitsstelle"))) {
+    a.art = "punktuell";
+    for (const z of zeilen) {
+      const m = z.text.match(/^(\d+,\d+)\s*\|\s*(\d+(?:,\d+)?)\s*\|\s*(\d+(?:,\d+)?)(?:\s*\|\s*(.*))?$/);
+      if (m) a.punkte.push({ km: zahl(m[1]), laengeM: zahl(m[2]), dauerMin: zahl(m[3]), weg: m[4] || null });
+    }
+    const laengen = [...new Set(a.punkte.map((p) => p.laengeM))];
+    a.laengeM = laengen.length === 1 ? laengen[0] : null;
+  }
+  const b = erstes(/anwesende Beschäftigte:\s*(.*)$/);
+  if (b) a.beschaeftigte = b[1].trim() || null;
+  const r = erstes(/^Räumzeit \(Arbeitsgleis\):\s*(.*)$/);
+  if (r) { a.raeumzeitText = r[1].trim() || null; const s = r[1].match(/^(\d+)\s*s\b/); a.raeumzeitS = s ? Number(s[1]) : null; }
+  const kopf = zeilen.findIndex((z) => /^Anzahl\s*\|\s*Maschine\s*\|\s*Störschallpegel/.test(z.text));
+  for (let k = kopf + 1; kopf >= 0 && k < zeilen.length; k += 1) {
+    const m = zeilen[k].text.match(/^(\d+)\s+(.*?)\s*\|\s*(\d+)$/);
+    if (!m) break;
+    a.maschinen.push({ anzahl: Number(m[1]), maschine: m[2], dbA: Number(m[3]) });
+  }
+  return a;
+}
+
+function gleisLesen(art, nr, zeilen, hinweise) {
+  const kopfRe = art === "agl" ? /^Arbeitsgleis \(Freie Strecke[^:]*:\s*/ : /^Nachbargleis \(Freie Strecke[^:]*:\s*/;
+  const g = {
+    art, nr,
+    name: feld(zeilen, kopfRe, /^(Lage der Arbeitsstelle|Betroffener Bereich des Nachbargleises)/),
+    kmVon: null, kmBis: null, kmText: null,
+    massnahme: null, angekreuzt: [], unter: {},
+    vZulKmh: null, vArbeitKmh: null, fahrten: null,
+  };
+  const ab = zeilen.findIndex((z) => /^(Lage der Arbeitsstelle|Betroffener Bereich des Nachbargleises)/.test(z.text));
+  const bis = zeilen.findIndex((z) => /^(Dauer der Arbeiten|Die Arbeiten werden durchgeführt)/.test(z.text));
+  const lage = zeilen.slice(ab < 0 ? 0 : ab + 1, bis < 0 ? Math.min(zeilen.length, 8) : bis);
+  // Tous les « km 12,345 » du bloc, dans l'ordre : le plus souvent deux
+  // (von/bis) ; parfois quatre, quand la voie est décrite en deux tronçons
+  // (gare puis ligne) — la zone va alors du premier au dernier, s'ils en
+  // sont bien les extrêmes, et le planificateur est prévenu.
+  g.kmText = lage.map((z) => z.text).join(" ") || null;
+  const kms = [...(g.kmText || "").matchAll(/\bkm:?\s*(\d+[.,]\d+)/gi)].map((m) => zahl(m[1]));
+  if (kms.length >= 2) {
+    const klein = Math.min(...kms);
+    const gross = Math.max(...kms);
+    const erster = kms[0];
+    const letzter = kms[kms.length - 1];
+    const aussen = (erster === klein && letzter === gross) || (erster === gross && letzter === klein);
+    g.kmVon = aussen ? erster : klein;
+    g.kmBis = aussen ? letzter : gross;
+    if (kms.length > 2) hinweise.push({ code: "km_mehrere_abschnitte", gleis: `${art}${nr}` });
+  }
+
+  zeilen.forEach((z, i) => {
+    const m = z.text.match(/^([1-7]) \[(X| )\]/);
+    if (m && m[2] === "X") g.angekreuzt.push(Number(m[1]));
+    if (/^8 Absperrposten oder Sicherungsposten/.test(z.text)) {
+      const w = (zeilen[i + 1] || {}).text || "";
+      const p = w.match(/^\[(X| )\] Absperrposten\b.*?\[(X| )\] Sicherungsposten/);
+      // Deux mesures de même rang sous le numéro 8 : l'une ou l'autre.
+      if (p && (p[1] === "X" || p[2] === "X")) g.angekreuzt.push(8);
+      if (p && p[1] === "X") g.unter.absperrposten = true;
+      if (p && p[2] === "X") g.unter.sicherungspostenOhneWarnsystem = true;
+    }
+  });
+  if (g.angekreuzt.length === 1) [g.massnahme] = g.angekreuzt;
+  else hinweise.push({ code: g.angekreuzt.length ? "mehrere_massnahmen_angekreuzt" : "keine_massnahme_angekreuzt", gleis: `${art}${nr}` });
+
+  const hat = (re) => zeilen.some((z) => re.test(z.text));
+  if (hat(an("Fahren mit höchstens 20 km/h"))) g.unter.hoechstens20 = true;
+  if (hat(an("Warnung mittels ATWS/Sipo"))) g.unter.warnungAtwsSipo = true;
+  if (hat(an("bei wandernden Arbeitsstellen"))) g.unter.wandernd = true;
+  if (hat(an("zusätzlich Überwachungsposten"))) g.unter.ueberwachungsposten = true;
+  if (hat(an("zusätzliche Warnsignalgeber auf den"))) g.unter.warngeberAufMaschinen = true;
+  // Au-dessus du catalogue : l'installation de la ligne, ou une mesure
+  // particulière décrite en 2.13.
+  if (hat(an("Signalabhängige Arbeitsstellen-Sicherungsanlage"))) g.unter.asa = true;
+  if (hat(an("siehe Abschnitt 2\\.13"))) g.unter.besondere = true;
+  if (art === "ngl") {
+    g.lage = hat(an("im gesperrten Arbeitsgleis oder im Baugleis")) ? "im_gesperrten_agl"
+      : hat(an("im nicht gesperrten Arbeitsgleis")) ? "im_nicht_gesperrten_agl"
+        : hat(an("neben dem Gleis")) ? "neben_dem_gleis" : null;
+    g.gelegentlich = {
+      uvSperrung: hat(an("UV - Sperrung")),
+      benachrichtigung: hat(an("Benachrichtigung von Arbeitsstellen\\s*(\\||$)")),
+      erhoehungSicherheitsfrist: hat(an("Erhöhung der Sicherheitsfrist")),
+    };
+    g.zusatzIn214 = hat(an("im Abschnitt 2\\.14 sind zusätzliche"));
+  }
+  return g;
+}
+
+const SPALTE = /^(Arbeitsgleis|Nachbargleis) (\d+)$/;
+
+/**
+ * Un tableau à colonnes de voies (2.8, 2.9, 3.1) : pour chaque ligne dont le
+ * libellé est connu, la valeur de chaque voie. L'en-tête de colonne peut se
+ * répéter (suite du tableau sur la page suivante) : il fait foi à chaque fois.
+ */
+function tabelleLesen(zeilen, reihen) {
+  const werte = {};
+  let spalten = null;
+  for (const z of zeilen) {
+    const zz = zellen(z);
+    const kopf = zz.filter((c) => SPALTE.test(c.text));
+    if (kopf.length && kopf.length === zz.length) {
+      spalten = kopf.map((c) => { const m = c.text.match(SPALTE); return { schluessel: (m[1] === "Arbeitsgleis" ? "agl" : "ngl") + m[2], xm: (c.x0 + c.x1) / 2 }; });
+      continue;
+    }
+    if (!spalten || !zz.length) continue;
+    const reihe = Object.keys(reihen).find((k) => reihen[k].test(zz[0].text));
+    if (!reihe) continue;
+    const grenze = spalten.length > 1 ? Math.abs(spalten[1].xm - spalten[0].xm) / 2 : 90;
+    for (const c of zz.slice(1)) {
+      const xm = (c.x0 + c.x1) / 2;
+      const ziel = spalten.reduce((b, s) => (Math.abs(s.xm - xm) < Math.abs(b.xm - xm) ? s : b), spalten[0]);
+      if (Math.abs(ziel.xm - xm) > grenze) continue;
+      werte[ziel.schluessel] = werte[ziel.schluessel] || {};
+      if (werte[ziel.schluessel][reihe] == null) werte[ziel.schluessel][reihe] = c.text;
+    }
+  }
+  return werte;
+}
+
+const TEXT_KOPF = /^2\.(1[0-6]) /;
+const TEXT_FORTSETZUNG = [/^Gleisbereich werden angeordnet/, /^zusätzliche Warnsignalgeber auf Fahrzeugen/];
+
+function texteLesen(zeilen) {
+  const texte = {};
+  let nr = null;
+  for (const z of zeilen) {
+    const m = z.text.match(TEXT_KOPF);
+    if (m) { nr = `2.${m[1]}`; texte[nr] = []; continue; }
+    if (/^(Nur bei Fristunterschreitung|Für die sachliche Richtigkeit)/.test(z.text)) break;
+    if (!nr || TEXT_FORTSETZUNG.some((re) => re.test(z.text))) continue;
+    texte[nr].push(z.text);
+  }
+  for (const k of Object.keys(texte)) texte[k] = texte[k].join("\n");
+  return texte;
+}
+
+/**
+ * @param {Array} seiten  ce que rend siplaSeiten()
+ * @returns {{kopf:object, abschnitte1:Array, gleise:Array, keinArbeitsgleis:boolean, keinNachbargleis:boolean,
+ *            sicherungsunternehmen:string|null, texte:object, tabelle31:object|null, abschnitt3:object|null,
+ *            anlagen:Array, hinweise:Array}}
+ */
+export function siplaModell(seiten) {
+  const hinweise = [];
+  const kopf = kopfLesen(seiten);
+  if (!kopf.nummer) hinweise.push({ code: "kein_sicherungsplan" });
+  if (kopf.nummer && !kopf.ausgabe) hinweise.push({ code: "ausgabe_unbekannt" });
+
+  // Le formulaire s'arrête à la première page d'annexe.
+  const anlagen = [];
+  const zeilen = [];
+  for (const s of seiten) {
+    const erste = s.zeilen.slice(0, 2).map((z) => z.text).join(" ");
+    if (/Anlage zu /.test(erste)) {
+      const m = erste.match(/Anlage zu (Abschnitt \d)/);
+      anlagen.push({ seite: s.nr, zu: m ? m[1] : "Sicherungsplan", bilder: (s.bilder || []).length, pfade: s.pfade || 0, drehung: s.drehung || 0 });
+      continue;
+    }
+    if (anlagen.length) continue;
+    for (const z of s.zeilen) if (!KOPF_FUSS.some((re) => re.test(z.text))) zeilen.push({ ...z, seite: s.nr });
+  }
+
+  // Découpe : une marque ouvre un morceau, la suivante le ferme.
+  const marken = [
+    ["a1", /^1\. Angaben des ausführenden Unternehmens/],
+    ["agl", /^Arbeitsgleis \(Freie Strecke/],
+    ["ngl", /^Nachbargleis \(Freie Strecke/],
+    ["k22", /^2\.2 Sicherungsmaßnahmen vor Fahrten im Nachbargleis/],
+    ["k23", /^2\.3 Durchführung der Sicherungsmaßnahme/],
+    ["t28", /^2\.8 Zulässige Geschwindigkeit/],
+    ["t29", /^2\.9 Für die Dauer der Arbeiten/],
+    ["txt", /^2\.10 /],
+    ["a3", /^3\. Sicherungsplanung gemäß/],
+    ["t31", /^Angaben des für die Sicherungsplanung Verantwortlichen zu Punkt 3\.1/],
+    ["a4", /^4\. Durchführung der Sicherungsmaßnahmen/],
+  ];
+  const stuecke = [];
+  zeilen.forEach((z, i) => {
+    const m = marken.find(([, re]) => re.test(z.text));
+    if (m) stuecke.push({ art: m[0], ab: i });
+  });
+  stuecke.forEach((s, i) => { s.zeilen = zeilen.slice(s.ab, i + 1 < stuecke.length ? stuecke[i + 1].ab : zeilen.length); });
+
+  const abschnitte1 = stuecke.filter((s) => s.art === "a1").map((s) => abschnitt1Lesen(s.zeilen));
+  const gleise = [];
+  const zaehler = { agl: 0, ngl: 0 };
+  for (const s of stuecke) {
+    if (s.art !== "agl" && s.art !== "ngl") continue;
+    zaehler[s.art] += 1;
+    gleise.push(gleisLesen(s.art, zaehler[s.art], s.zeilen, hinweise));
+  }
+  const ganz = zeilen.map((z) => z.text);
+  const keinArbeitsgleis = ganz.some((t) => /^Es ist kein Arbeitsgleis vorhanden/.test(t));
+  const keinNachbargleis = ganz.some((t) => /^Es ist kein Nachbargleis vorhanden/.test(t));
+
+  const von = (art) => stuecke.filter((s) => s.art === art).flatMap((s) => s.zeilen);
+  const t28 = tabelleLesen(von("t28"), { vzul: /^v\s*zul/i });
+  const t29 = tabelleLesen(von("t29"), { fahrten: /^Fahrten$/, v: /^Geschwindigkeit \[km\/h\]/ });
+  for (const g of gleise) {
+    const k = `${g.art}${g.nr}`;
+    g.vZulKmh = zahl(t28[k] && t28[k].vzul);
+    g.vArbeitKmh = zahl(t29[k] && t29[k].v);
+    const f = t29[k] && t29[k].fahrten;
+    g.fahrten = f == null ? null : /^Ja/.test(f) ? true : /^Nein/.test(f) ? false : null;
+    if (g.massnahme === 5 && g.vArbeitKmh == null) hinweise.push({ code: "geschwindigkeit_2_9_fehlt", gleis: k });
+    if (g.massnahme === 5 && g.kmVon == null) hinweise.push({ code: "km_fehlt", gleis: k });
+  }
+
+  const k23 = von("k23");
+  const texte = texteLesen(von("txt"));
+
+  const t31 = von("t31");
+  const tabelle31 = t31.length ? tabelleLesen(t31, {
+    sperrung: /^Sperrung$/, festeAbsperrung: /^Feste Absperrung$/, raeumzeit: /^Räumzeit \[s\]/,
+    zuschlag: /^Sicherheitszuschlag \[s\]/, frist: /^Sicherheitsfrist \[s\]/, annaeherungsstrecke: /^Annäherungsstrecke \[m\]/,
+    signal: /^(Ro 5|Wa 2)\b/, arbeitsunterbrechung: /^Arbeitsunterbrechung$/,
+  }) : null;
+
+  const a3 = von("a3");
+  const abschnitt3 = a3.length ? {
+    nebenDemGleis: a3.some((z) => an("Arbeiten finden neben dem Gleis statt").test(z.text)),
+    "3.2": feld(a3, /^3\.2 Folgende Fahrzeuge werden mit Warnsignalgeber ausgestattet:/, /^3\.3 /),
+    "3.4": feld(a3, /^3\.4 Festlegen des Sicherheitsraums \(Austrittseite\):/, /^3\.5 /),
+    "3.5": feld(a3, /^der ATWS-Signalgeber \(Planung beifügen\):/, /^3\.6 /),
+    anlagen: feld(a3, /^Anlagen:/, /^$/),
+  } : null;
+
+  return {
+    kopf, abschnitte1, gleise, keinArbeitsgleis, keinNachbargleis,
+    sicherungsunternehmen: k23.length > 1 ? k23[1].text : null,
+    texte, tabelle31, abschnitt3, anlagen, hinweise,
+  };
+}
