@@ -1912,3 +1912,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:51Z · CTRL · **V4.d CONFORME** (staging) : avant c974a14f12b0 = après V3.d ; après 4f0a3000a558 (650) = carte attendue CTRL. C11 e8e7f73945 remesuré CONFORME (praefixliste verte, diagnose 182/182, C11 24/24, 17 rouges sans code).
 
 - 16:54Z · CTRL · **HF3.b CONFORME** (@7af77e2b2b) : AUS = carte d'aujourd'hui (seul bloc conditionnel), Annehmen intouché, 6/6, 3 rouges sans code, kraftstoff 1546/1546.
+
+- 16:55Z · CTRL · P122 9f496271c3 CONFORME ; P56 59fbc0a587 CONFORME avec réserve (branchement repository non couvert) ; **P60(a) 1eaa86ac74 NON CONFORME** (ma:startpunkt_meldung POSER en V5 → envoi à tous dès V5 en prod).
