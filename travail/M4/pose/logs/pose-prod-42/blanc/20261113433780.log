@@ -1,0 +1,9 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433780_d11_plan_backfill_nur_leere_zeilen.sql
+Contenu  : 234 lignes, dont 177 qui agissent
+Fonctions: backfill_schicht_leer, backfill_nur_leere_an, backfill_woche_probe
+Registre : 20261113433780 · d11_plan_backfill_nur_leere_zeilen (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+RIEN N'A ÉTÉ ÉCRIT. Pour poser la migration, réécrire la même ligne
+en ajoutant  --anwenden  à la fin.

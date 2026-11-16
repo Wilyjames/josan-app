@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433760_h10_kv_familien_befunde.sql
+Contenu  : 108 lignes, dont 64 qui agissent
+Fonctions: kv_familien_befund_markieren
+Registre : 20261113433760 · h10_kv_familien_befunde (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : kv_familien_befund_markieren existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433760 inscrit dans supabase_migrations.schema_migrations, et relu.

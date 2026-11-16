@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433315_p49_lohneinstellungen.sql
+Contenu  : 213 lignes, dont 142 qui agissent
+Fonctions: lohneinstellungen_garde
+Registre : 20261113433315 · p49_lohneinstellungen (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : lohneinstellungen_garde existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433315 inscrit dans supabase_migrations.schema_migrations, et relu.

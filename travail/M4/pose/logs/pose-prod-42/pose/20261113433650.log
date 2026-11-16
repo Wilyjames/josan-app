@@ -1,0 +1,9 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433650_b7_wa_ohne_ma_verborgen.sql
+Contenu  : 39 lignes, dont 21 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113433650 · b7_wa_ohne_ma_verborgen (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113433650 inscrit dans supabase_migrations.schema_migrations, et relu.

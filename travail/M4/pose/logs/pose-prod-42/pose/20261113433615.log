@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433615_a16_rest_spalten_garde.sql
+Contenu  : 69 lignes, dont 35 qui agissent
+Fonctions: plan_a16_rest_spalten_garde
+Registre : 20261113433615 · a16_rest_spalten_garde (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : plan_a16_rest_spalten_garde existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433615 inscrit dans supabase_migrations.schema_migrations, et relu.

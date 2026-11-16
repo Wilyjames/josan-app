@@ -1,0 +1,15 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433610_a16_plan_nur_schreiben_plan.sql
+Contenu  : 290 lignes, dont 223 qui agissent
+Fonctions: plan_nur_schreiben_plan_an, plan_schreiben_plan_ok, plan_leer_normal, plan_spalten_ohne, plan_woche_nur_eigene_spalten
+Registre : 20261113433610 · a16_plan_nur_schreiben_plan (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : plan_nur_schreiben_plan_an existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : plan_schreiben_plan_ok existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : plan_spalten_ohne existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+État     : plan_woche_nur_eigene_spalten existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : plan_leer_normal existe · security definer NON · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433610 inscrit dans supabase_migrations.schema_migrations, et relu.

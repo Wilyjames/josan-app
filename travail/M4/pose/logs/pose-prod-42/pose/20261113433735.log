@@ -1,0 +1,9 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433735_a22_wkarte_maid_schluessel.sql
+Contenu  : 58 lignes, dont 31 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113433735 · a22_wkarte_maid_schluessel (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113433735 inscrit dans supabase_migrations.schema_migrations, et relu.

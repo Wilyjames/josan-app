@@ -1,0 +1,9 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433655_b6_schichten_unversendet_projektion.sql
+Contenu  : 114 lignes, dont 75 qui agissent
+Fonctions: app_state_b6_woche_sichtbar, app_state_b6_woche_leer
+Registre : 20261113433655 · b6_schichten_unversendet_projektion (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+RIEN N'A ÉTÉ ÉCRIT. Pour poser la migration, réécrire la même ligne
+en ajoutant  --anwenden  à la fin.

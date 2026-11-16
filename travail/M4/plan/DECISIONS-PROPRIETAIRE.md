@@ -899,3 +899,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
 - 2026-11-16T05:03:21Z (M4) — HOTFIX LV EN PRODUCTION à 05:01:08Z (b74d249a88, index-DKGy9FyM.js). err24 +2 = 0. Le 42 contient les mêmes commits.
 
 - 2026-11-16T05:25:57Z (M4) — 42 : GARDE 4 VERTE (NAV37 7gfb : gel final contre prod, 0 défaut nouveau, 2 faits expliqués). Gardes 1, 2, 4 vertes ; garde 3 : staging migrations + front faits, err24 +2 = 0, +15 à 05:28Z ; garde 5 : FEU M6 attendu ; garde 6 : 0 app_config, 0 allumage, 0 DELETE.
+
+- 2026-11-16T05:32:17Z (M4) — **TRAIN 42 EN PRODUCTION** : migrations 25/25 (05:29:45Z → 05:31:29Z), front 05:32:01Z (852d1a0f0e, index-jAkEbUYT.js). Contient le hotfix LV. err24 en cours.

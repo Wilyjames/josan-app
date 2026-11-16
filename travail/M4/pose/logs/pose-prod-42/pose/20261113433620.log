@@ -1,0 +1,12 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433620_b15_notation_dispo_ohne_stellungnahme.sql
+Contenu  : 176 lignes, dont 131 qui agissent
+Fonctions: b15_notation_stellungnahme_schalten, b15_notation_stellungnahme_folgen
+Registre : 20261113433620 · b15_notation_dispo_ohne_stellungnahme (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : b15_notation_stellungnahme_schalten existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : b15_notation_stellungnahme_folgen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433620 inscrit dans supabase_migrations.schema_migrations, et relu.

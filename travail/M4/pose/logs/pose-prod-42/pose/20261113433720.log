@@ -1,0 +1,13 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433720_a20_file_a1_claims.sql
+Contenu  : 155 lignes, dont 110 qui agissent
+Fonctions: app_state_a20_an, app_state_a20_rolle_fehlt, app_state_a20_datei_belegt
+Registre : 20261113433720 · a20_file_a1_claims (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : app_state_a20_an existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_a20_rolle_fehlt existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_a20_datei_belegt existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433720 inscrit dans supabase_migrations.schema_migrations, et relu.

@@ -1,0 +1,11 @@
+Monde    : production
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433730_a22_restes_audit_droits.sql
+Contenu  : 78 lignes, dont 39 qui agissent
+Fonctions: app_state_a22_name_ok
+Registre : 20261113433730 · a22_restes_audit_droits (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : app_state_a22_name_ok existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433730 inscrit dans supabase_migrations.schema_migrations, et relu.
