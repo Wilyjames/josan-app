@@ -31,3 +31,10 @@ Relecture paiea39-r (15:21Z) : 483ed810a7 SÛR, ECARTS-PAIE-44 JUSTE (hskx 15:17
 - src/modules/lohn : 3477 verts, 0 rouge, 0 test disparu.
 
 Relecture paiea39-r (15:56Z) : correctif festsatz SÛR (86se 15:50Z) ; 6 rouges sur 16 sans correctif, 25 verts avec. Le contrôle AUS octet pour octet (18 cas) n'est pas dans les bancs commités : AUS est garanti par le code (sortie l.57 si !an).
+
+## T44 férié du lieu de travail — option A (M5, 16.11.2026 18:17Z) · branche m5/t44-feiertag-arbeitsort @b2f29002e3 · interrupteur lohn:feiertag_arbeitsort (AUS)
+- Sous AN, au premier Land ≠ HE saisi sur un chantier : le FZ (8102) **monte** les jours fériés légaux de ce Land absents de la liste de la maison ; il **baisse** les jours de la liste de la maison qui ne sont ni légaux dans ce Land ni ajoutés par la maison (ex. Fronleichnam à HH).
+- Touchés : Nachweis (Zuschlag), Lohn-Monat / Brutto, DATEV 8102, Urlaubsentgelt (moyenne des Zuschläge), Statistik ; le LN seulement sous lnw:zuschlaege_wie_paie AN.
+- RÈGLE DE PAIE DÉCIDÉE PAR M5 (à voir par M6 au CTRL) : un jour AJOUTÉ par la maison à sa liste vaut sur tous les chantiers ; un jour RETIRÉ par la maison ne retire rien à la loi d'un autre Land.
+- Mois passés : inchangés (le Land est daté, à partir du 1er du mois en cours ; pas de saisie rétroactive).
+- Sans Land saisi (prod d'aujourd'hui) : 0 écart.
