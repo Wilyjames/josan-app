@@ -14,7 +14,7 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 264 = 804, V1–V5).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 275 = 815, V1–V6).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
@@ -24,7 +24,16 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 | V2 | 5 | 571 | c8ef21ace887 |
 | V3 | 37 | 608 | f8f24eef8ce6 |
 | V4 | 33 | 641 | d2b98aed4eaa |
-| V5 | 163 | 804 | def634ad4926 |
+| V5 | 155 | 796 | 81071e215899 |
+| V5b.1 | 1 | 797 | 72894b327d8f |
+| V5b.2 | 1 | 798 | 76f782d899e6 |
+| V5b.3 | 1 | 799 | 74aff476be1a |
+| V5b.4 | 1 | 800 | b4072813f779 |
+| V5b.5 | 1 | 801 | 33ea10074d70 |
+| V5b.6 | 1 | 802 | 2c4a2e8ec07b |
+| V5b.7 | 1 | 803 | bcec33260d93 |
+| V5b.8 | 1 | 804 | def634ad4926 |
+| V6 | 11 | 815 | 6afb73ec29d8 |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -197,7 +206,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 4 | `schreib_zeile.azkeinstellungen` | attend le geste `kv_spiegel` (ordre M5 (c) 11 : kv_spiegel → schreib_zeile → lies_zeile) |
 | 4 | `lohn:urlaub_mindest_teilzeit` | lue nulle part (M5 ; CTRL : 0 lecteur src ni migration) |
 
-### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 163 clés POSER
+### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 155 clés POSER (les 8 clés de droits sont en V5b)
 
 Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKarte → "an" ; smartSchalterAn@modules/smart/schalter.js et josanSchalterAn → "ein" ; comparaison `=== "x"` ; migration `= 'x'`). Les 3 clés Projekte sont en V1 (fiches § retour contrôlées par CTRL : travail/M4/controle/fiches-43/, bancs pn07/pn08/pn10/pn-19 21/21 sur le gel).
 **À SURVEILLER en premier (droits / connexion / écriture)** : `material:bestand_streng` (n°47 : rend Bestandskorrektur active (NAV37 : l'écriture passait sans elle)), `auth:passwort_zehn` (mot de passe ≥ 10 : touche la connexion), `rechte.je_konto` (droits par compte), `rechte:modul_kein_gemeinsam` (droits), `rechte:verdienst_eigen_leer` (droits), `unterkunft:schreibrechte` (droits), `koordination:loeschen_nur_poseur` (droit de suppression), `anschlaege:nur_besetzte_rollen` (rôles).
@@ -207,13 +216,11 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `abwesenheit:zurueck_ehrlich` | `"an"` | absente | POSER |
 | — | INV | `anforderungen.antwort_vor_ort` | `"an"` | absente | POSER |
 | — | INV | `anforderungen.austritt_filter` | `"an"` | absente | POSER |
-| — | INV | `anschlaege:nur_besetzte_rollen` | `"an"` | absente | POSER |
 | — | INV | `antraege:gespraech_teamleiter` | `"an"` | absente | POSER |
 | — | INV | `antraege:vorschuss_storno_gleicher_monat` | `"an"` | absente | POSER |
 | — | INV | `arbeitsunfall:unfall_ohne_fileindex` | `"an"` | absente | POSER |
 | — | INV | `audit:kennzahlen_schirm` | `"an"` | absente | POSER |
 | — | INV | `audit:mappe_pdf` | `"an"` | absente | POSER |
-| — | INV | `auth:passwort_zehn` | `"an"` | absente | POSER |
 | — | INV | `chat:alle_entfernen_leitung` | `"an"` | absente | POSER |
 | — | INV | `cockpit:metier` | `"an"` | absente | POSER |
 | — | INV | `datencenter:fakt_ohne_ids` | `"an"` | absente | POSER |
@@ -253,7 +260,6 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `koordination:befund_wiederkehr` | `"an"` | absente | POSER |
 | — | INV | `koordination:bericht_kennzahlen` | `"an"` | absente | POSER |
 | — | INV | `koordination:frist_pflicht_auftrag` | `"an"` | absente | POSER |
-| — | INV | `koordination:loeschen_nur_poseur` | `"an"` | absente | POSER |
 | — | INV | `kraftstoff:anfrage_korrektur` | `"ein"` | absente | POSER |
 | — | INV | `kraftstoff:lohnabzug_recht_streng` | `"ein"` | absente | POSER |
 | — | INV | `kraftstoff:offline_wartet_netz` | `"ein"` | absente | POSER |
@@ -273,7 +279,6 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `material.ausgabe_lot` | `"ein"` | absente | POSER |
 | — | INV | `material.fiche_fassung` | `"ein"` | absente | POSER |
 | — | INV | `material.ma_verlust_melden` | `"ein"` | absente | POSER |
-| — | INV | `material:bestand_streng` | `"an"` | absente | POSER |
 | — | INV | `material:entwurf_veraltet_pruefen` | `"an"` | absente | POSER |
 | — | INV | `material:fehlschlag_wache_nur_schreiber` | `"an"` | absente | POSER |
 | — | INV | `material:miete_formular_zeigen` | `"an"` | absente | POSER |
@@ -304,9 +309,6 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `qm:kontrolle_je_besuch` | `"an"` | absente | POSER |
 | — | INV | `qm:nk_bewertung_offen` | `"an"` | absente | POSER |
 | — | INV | `qm:nk_eigene_glocke` | `"an"` | absente | POSER |
-| — | INV | `rechte.je_konto` | `"ein"` | absente | POSER |
-| — | INV | `rechte:modul_kein_gemeinsam` | `"an"` | absente | POSER |
-| — | INV | `rechte:verdienst_eigen_leer` | `"an"` | absente | POSER |
 | — | INV | `smart.band_sieben` | `"ein"` | absente | POSER |
 | — | INV | `smart.erfahrung_verbunden` | `"ein"` | absente | POSER |
 | — | INV | `smart.ki_knopf` | `"ein"` | absente | POSER |
@@ -336,7 +338,6 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `unterkunft:austritt_monat_zu` | `"an"` | absente | POSER |
 | — | INV | `unterkunft:kaution_schluessel` | `"an"` | absente | POSER |
 | — | INV | `unterkunft:meldung_status` | `"an"` | absente | POSER |
-| — | INV | `unterkunft:schreibrechte` | `"an"` | absente | POSER |
 | — | INV | `unterweisung:nur_eigene` | `"an"` | absente | POSER |
 | — | INV | `verlauf:archiv_tabelle` | `"an"` | absente | POSER |
 | — | INV | `verwaltung:ablauf_j7_hoch` | `"an"` | absente | POSER |
@@ -368,6 +369,74 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `waechter:glocke_nur_mit_recht` | `"an"` | absente | POSER |
 | — | INV | `waechter:glocken_recht` | `"an"` | absente | POSER |
 
+### V5b — droits / connexion / écriture (M4 9g3q) : UNE clé à la fois, err24 +2 entre chaque, dans cet ordre
+
+Ordre : du moins risqué au plus large. Chaque pas a son md5 (tableau des md5).
+
+### V5b.1
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.1 | INV | `anschlaege:nur_besetzte_rollen` | `"an"` | absente | POSER |
+
+Rôles touchés : Schwarzes Brett : les RÔLES sans titulaire sont écartés des destinataires (SchwarzesBrett.jsx, anschlaege/logic.js besetzteRollen). Personne ne perd un droit ; ceux qui publient voient moins de rôles cibles.
+
+### V5b.2
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.2 | INV | `rechte:verdienst_eigen_leer` | `"an"` | absente | POSER |
+
+Rôles touchés : Le standard du droit `sonder.verdienst_eigen` (Mitarbeiter-App) devient vide dans l'éditeur. Aucun écran ni garde ne le lit (fiche, banc ⑤) → 0 effet visible ; change ce que l'éditeur propose.
+
+### V5b.3
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.3 | INV | `koordination:loeschen_nur_poseur` | `"an"` | absente | POSER |
+
+Rôles touchés : Tâches (Koordination) : SEUL le profil qui a donné la tâche peut la supprimer (hooks.js todoLoeschen). PERDENT : tous les autres profils qui voient la corbeille (aujourd'hui ils pouvaient supprimer la tâche d'un autre).
+
+### V5b.4
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.4 | INV | `auth:passwort_zehn` | `"an"` | absente | POSER |
+
+Rôles touchés : Changement de mot de passe (2 chemins de App.jsx) : minimum 10 caractères au lieu de 6. TOUS les comptes, au moment où ils changent leur mot de passe ; les mots de passe existants et la connexion ne changent pas.
+
+### V5b.5
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.5 | INV | `material:bestand_streng` | `"an"` | absente | POSER |
+
+Rôles touchés : Material, inventaire (fiche ✎ et champ bestand de la table) : un Gesamtbestand incohérent est REFUSÉ à l'écriture (bestandStreng.js). PERDENT : les profils qui écrivent l'inventaire (écriture refusée si incohérente). Rend aussi la Bestandskorrektur du n°47 observable.
+
+### V5b.6
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.6 | INV | `unterkunft:schreibrechte` | `"an"` | absente | POSER |
+
+Rôles touchés : Unterkunft : la surcharge des droits d'écriture des Stammdaten (ukSchreibRechte) est passée aux écrans UK (Übersicht, Häuser, Entscheidung). Profils Verwaltung / Unterkunft : l'écriture suit la surcharge au lieu du défaut.
+
+### V5b.7
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.7 | INV | `rechte:modul_kein_gemeinsam` | `"an"` | absente | POSER |
+
+Rôles touchés : Éditeur « Module je Profil » : quand l'administration met TOUS les modules d'un Bereich partagé sur Kein/Lesen, l'écriture est VRAIMENT retirée (avant : elle revenait sur « Schreiben » à l'enregistrement). PERDENT : les profils visés par ce réglage.
+
+### V5b.8
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.8 | INV | `rechte.je_konto` | `"ein"` | absente | POSER |
+
+Rôles touchés : Droits PAR COMPTE (lib/rechte.js jeKontoGilt + onglet RechteJeKonto ; serveur 20261113432720) : la ligne du compte connecté s'AJOUTE aux droits du rôle. GAGNENT : les comptes qui ont une ligne propre. Valeur "ein" (pas "an").
+
 ### HORS V5 (19)
 
 | clé | état | cause |
@@ -392,7 +461,25 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | `unterweisung:fristen_server` | HORS | valeur non prouvée (lecteur : ) |
 | `verwaltung_dokumente` | HORS | valeur non prouvée (lecteur : ) |
 
-### V6 — paie : M5 (ECARTS-PAIE-V6), 12 clés, après V5.
+### V6 — paie (M5 ECARTS-PAIE-V6, relu paiea39-r ; M4 9g3q) — 11 clés, DANS CET ORDRE (bulletin_bis_heute en dernier : seul montant)
+
+Valeurs vérifiées par CTRL sur 3 (aussendienst `=== "ein"` AussendienstKnopf.jsx:28 ; erzwungen_mit_notiz schalterAn@backendFlag repository.js:450 ; buero_freigabe_tueren schalterAn buero.js:1446) ; les 8 autres = L1 (schalterAn) selon M5. Mois témoin : le mois en cours, pour bulletin_bis_heute (PDF avant / après).
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V6.1 | INV | `abschluss.erzwungen_mit_notiz` | `"an"` | absente | POSER |
+| V6.2 | INV | `abschluss.durchfuehrung_pflicht` | `"an"` | absente | POSER |
+| V6.3 | INV | `lohn:freigabe_sperre_lesefehler` | `"an"` | absente | POSER |
+| V6.4 | INV | `lohn:buero_freigabe_tueren` | `"an"` | absente | POSER |
+| V6.5 | INV | `lohn:vma_regel_geschlossen` | `"an"` | absente | POSER |
+| V6.6 | INV | `lohn.aussendienst_monatssperre` | `"ein"` | absente | POSER |
+| V6.7 | INV | `lohn:azk_lesefehler_sperre` | `"an"` | absente | POSER |
+| V6.8 | INV | `lohn:azk_vormonat_grund_folgemonat` | `"an"` | absente | POSER |
+| V6.9 | INV | `lohn:pruef_vertrag_volumen` | `"an"` | absente | POSER |
+| V6.10 | INV | `abschluss:lohnkosten_beim_abschluss` | `"an"` | absente | POSER |
+| V6.11 | INV | `lohn:bulletin_bis_heute` | `"an"` | absente | POSER |
+
+HORS V6 : `lohn_nachweis_festsatz_zeile` → 44 (M4 9g3q ; M5 : déplace de l'argent entre deux lignes du document remis au salarié, décision du propriétaire non tracée, limite connue).
 
 ## Ordre INTERNE de V3/V4 (M5, ECARTS-PAIE-43 § (c)) — à suivre clé par clé dans la vague
 1. `lohn:abrechnung_nur_lohn` (V3) avant `zeitbefund:abrechnung_ohne_sid` (V4) — tenu par l'ordre des vagues.
