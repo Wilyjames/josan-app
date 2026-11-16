@@ -8,11 +8,11 @@ import { zellenEntscheidung } from "../modules/einsatzsteuerung/logic.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 const zelle = (anker) => { const i = APP.indexOf(`anker="${anker}"`); return APP.slice(i, APP.indexOf("</td>", i)); };
-const SD = { mitarbeiter: [{ id: "a", name: "Mitarbeiter X" }, { id: "f", name: "Fabian Nack" }, { id: "r", name: "Reza Ansari" }] };
+const SD = { mitarbeiter: [{ id: "a", name: "Mitarbeiter X" }, { id: "f", name: "Arvid Brachfeld" }, { id: "r", name: "Tuzuro Dunetu" }] };
 
 describe("la personne effective est « Abgerechnet als », sans alternative", () => {
   it("abgerechnet décide dès qu'il est écrit, même contre gemeldet", () => {
-    expect(effektiveZelle({ gemeldet: "Mitarbeiter X", abgerechnet: "Reza Ansari", abMaId: "r" })).toEqual({ name: "Reza Ansari", maId: "r", quelle: "abgerechnet" });
+    expect(effektiveZelle({ gemeldet: "Mitarbeiter X", abgerechnet: "Tuzuro Dunetu", abMaId: "r" })).toEqual({ name: "Tuzuro Dunetu", maId: "r", quelle: "abgerechnet" });
   });
 
   it("écrire « Gemeldet als » recopie le nom dans « Abgerechnet als » vide", () => {
@@ -21,12 +21,12 @@ describe("la personne effective est « Abgerechnet als », sans alternative", ()
   });
 
   it("… et le suit quand il portait l'ancien nom", () => {
-    const e = zellenEntscheidung({ zelle: { gemeldet: "Mitarbeiter X", maId: "a", abgerechnet: "Mitarbeiter X", abMaId: "a" }, feld: "gemeldet", wert: "Fabian Nack", stammdaten: SD });
-    expect(e.patch).toMatchObject({ gemeldet: "Fabian Nack", abgerechnet: "Fabian Nack", abMaId: "f" });
+    const e = zellenEntscheidung({ zelle: { gemeldet: "Mitarbeiter X", maId: "a", abgerechnet: "Mitarbeiter X", abMaId: "a" }, feld: "gemeldet", wert: "Arvid Brachfeld", stammdaten: SD });
+    expect(e.patch).toMatchObject({ gemeldet: "Arvid Brachfeld", abgerechnet: "Arvid Brachfeld", abMaId: "f" });
   });
 
   it("… mais n'écrase jamais un remplaçant déjà écrit", () => {
-    const e = zellenEntscheidung({ zelle: { gemeldet: "Mitarbeiter X", maId: "a", abgerechnet: "Reza Ansari", abMaId: "r" }, feld: "gemeldet", wert: "Fabian Nack", stammdaten: SD });
+    const e = zellenEntscheidung({ zelle: { gemeldet: "Mitarbeiter X", maId: "a", abgerechnet: "Tuzuro Dunetu", abMaId: "r" }, feld: "gemeldet", wert: "Arvid Brachfeld", stammdaten: SD });
     expect(e.patch.abgerechnet).toBeUndefined();
   });
 });
