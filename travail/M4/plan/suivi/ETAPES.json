@@ -1032,7 +1032,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "DIAG : basis + Postfach + Anträge + Anforderung/Anfragen ; Projektierung : Chats + Meldungen + Aufgaben ; capture NAV37 au propriétaire avant prod",
+   "note": "DIAG : basis + Postfach ~19:40–20:00Z (20:40–21:00 Berlin), Anträge ~21:00Z, Anforderung/Anfragen ~21:45Z ; Projektierung : Chats/Meldungen/Aufgaben, heure attendue ; CSS sous attribut posé seulement si clé an ; capture NAV37 avant prod",
    "id": "HF6",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
