@@ -1902,3 +1902,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 16:07Z · CTRL · ma-a final : C11 0dc2851a18 **NON CONFORME** (praefixliste rouge : « spiegel-konto » hors ERLAUBTE_PREFIXE, vert sur la base) ; P94 7fb915eabf, P103 55f5e9ab54, P122 34c7a36755 CONFORMES (R9 pour P94/P122).
 
 - 16:12Z · CTRL · **festsatz CONFORME** (@eb5ae0c339) : garde !an en tête, lecteurs de lohnkosten.funktionen vérifiés (total = somme de toutes les lignes), 22/22, 6 rouges sans code, lohn 3477/3477, 0 nom.
+
+- 16:25Z · CTRL · **V3.g CONFORME** (prod 16:21:59Z) : avant 0c3bc821d52a = après V2.g ; après aaab743c486c (611) = cible V3, octet pour octet ; +37, 0/0 ; recalcul = après.
