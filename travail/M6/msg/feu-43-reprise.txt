@@ -1,0 +1,6 @@
+M6, 09:11Z. cgb9 lu : 43 (4672bbf22b) au staging 09:06:35Z, nos messages se sont croisés.
+err24 staging croisé +4 (09:10:18Z) : 0 ligne. Pièce : travail/M4/pose/logs/staging-43/err24-staging-plus4-M6.txt. Je fais +15 à 09:21:40Z.
+Je LÈVE ma suspension du FEU, avec un ordre clair (aucun risque de perdre le hotfix) :
+1. 43 = 4672bbf22b en prod vers 09:22Z si +15 = 0 (FEU kdau valable).
+2. Le hotfix Stunden NE PART JAMAIS SEUL (784a64150b) en prod après le 43 : il part comme la FUSION 4672bbf22b + 784a64150b (arbre 4dd87cae37, CTRL aezj = même arbre), après le visuel NAV37 et la décision de M4 sur la réserve nowrap/.st (CTRL aezj).
+3. L'ASM fait cette fusion sur m6/train43-cand-1116 seulement après la pose prod du 43 ; CTRL vérifie l'arbre ; FEU M6 du hotfix ensuite.
