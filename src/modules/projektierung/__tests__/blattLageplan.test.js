@@ -20,7 +20,7 @@ import { siplaSeiten, inhaltDrehungVon, VORDRUCK_RAND } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { planen } from "../logic.js";
 import { lageplanAnlage, lageplanEinbetten, lageplanMass } from "../blattLageplan.js";
-import { blattPlan } from "../blattPlan.js";
+import { blattPlan, LAGEPLAN } from "../blattPlan.js";
 import { blattPdf } from "../blatt.js";
 import { schulfall } from "./siplaFixture.js";
 
@@ -185,11 +185,17 @@ describe("④ la feuille", () => {
     expect(bilder).toHaveLength(1);
     const [b] = bilder;
     expect(b.w / b.h).toBeCloseTo(720 / 380, 6);
-    expect(b.w).toBeLessThanOrEqual(300 + 1e-9);
-    expect(b.h).toBeLessThanOrEqual(136 + 1e-9);
+    // Toute la hauteur libre à droite : de sa légende jusqu'au tableau « ATWS Konfiguration » (y 316).
+    expect(LAGEPLAN).toEqual({ oben: 118, hoehe: 188, achseMin: 188, namenSchmal: 170, namenBreit: 240 });
+    expect(b.w).toBeCloseTo(356.21, 1);            // 720 × 380 : la hauteur commande (188 ÷ 380)
+    expect(b.h).toBeCloseTo(188, 6);
     expect(b.x + b.w).toBeCloseTo(815, 6);
-    expect(b.y).toBeGreaterThanOrEqual(124 - 1e-9);
-    expect(b.y + b.h).toBeLessThanOrEqual(260 + 1e-9);
+    expect(b.y).toBeCloseTo(118, 6);
+    expect(b.y + b.h).toBeLessThanOrEqual(306 + 1e-9);
+    // La Zentrale posée sur son bord bas ne touche pas le tableau.
+    const zp = plan.elemente.filter((e) => e.t === "rect" && e.fill === "gelb" && e.y > 250);
+    expect(zp).toHaveLength(1);
+    expect(zp[0].y + zp[0].h).toBeLessThan(316);
     const texte = plan.elemente.filter((e) => e.t === "text").map((e) => e.text);
     expect(texte).toContain("Lageplanskizze (Anlage, Seite 20) · Posten schematisch eingetragen");
     expect(texte.filter((t) => t === "ZFS")).toHaveLength(2);
@@ -210,11 +216,40 @@ describe("④ la feuille", () => {
     for (const l of linien) if (Math.max(l.x1, l.x2) > bild.x) expect(Math.min(l.x1, l.x2), "une ligne à droite du bord du plan appartient au plan").toBeGreaterThanOrEqual(bild.x - 1e-9);
   });
 
+  it("avec plan : la légende du schéma lui cède sa place et descend sous les noms de voie", () => {
+    const legende = (plan) => plan.elemente.find((e) => e.t === "text" && /^Schema: /.test(e.text));
+    const ohne = legende(blattPlan(blattVon(), messen));
+    const mit = legende(blattPlan(blattVon(), messen, { lageplan: LP }));
+    expect([ohne.x, ohne.y]).toEqual([455, 278]);
+    expect([mit.x, mit.y]).toEqual([31, 236]);
+    const bild = blattPlan(blattVon(), messen, { lageplan: LP }).elemente.find((e) => e.t === "hintergrund");
+    expect(mit.x + 170).toBeLessThan(bild.x);
+  });
+
+  it("des noms de voie trop longs pour la colonne resserrée : elle garde ses 240 points, le plan cède de la largeur", () => {
+    const lang = "9999-1, von Musterstadt Hauptbahnhof Nordkopf über Abzweig Beispielheim Süd nach Beispielheim Güterbahnhof Westseite Gleisgruppe";
+    const b = planen(siplaModell(schulfall({ ngl1: { name: lang } }))).blaetter[0];
+    const plan = blattPlan(b, messen, { lageplan: { breite: 715, hoehe: 90, seite: 17 } });
+    expect(plan.elemente.find((e) => e.t === "hintergrund").w).toBeCloseTo(290, 6);
+    expect(plan.ueberlaeufe).toEqual(blattPlan(b, messen).ueberlaeufe);
+  });
+
+  it("zone courte sur l'axe : les Warngeber s'écartent de la Zentrale, sans plan comme avec", () => {
+    const b = planen(siplaModell(schulfall({ ngl1: { km: "von km 12,400 bis km 12,410" } }))).blaetter[0];
+    for (const optionen of [{}, { lageplan: LP }]) {
+      const gelb = blattPlan(b, messen, optionen).elemente.filter((e) => e.t === "rect" && e.fill === "gelb" && e.h === 11).sort((a, c) => a.x - c.x);
+      expect(gelb).toHaveLength(3);
+      expect(gelb[0].x + gelb[0].w).toBeLessThanOrEqual(gelb[1].x + 1e-9);
+      expect(gelb[1].x + gelb[1].w).toBeLessThanOrEqual(gelb[2].x + 1e-9);
+    }
+  });
+
   it("un plan très étroit (715 × 90) garde ses proportions et reste lisible dans la zone", () => {
     const plan = blattPlan(blattVon(), messen, { lageplan: { breite: 715, hoehe: 90, seite: 17 } });
     const b = plan.elemente.find((e) => e.t === "hintergrund");
-    expect(b.w).toBeCloseTo(300, 6);
+    expect(b.w).toBeCloseTo(360, 6);               // la largeur commande : 815 − (27 + 170 + 26 + 188 + 30 + 14)
     expect(b.w / b.h).toBeCloseTo(715 / 90, 6);
+    expect(b.y + b.h / 2).toBeCloseTo(118 + 188 / 2, 6);
     expect(plan.ueberlaeufe).toEqual([]);
   });
 

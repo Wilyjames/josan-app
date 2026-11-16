@@ -71,7 +71,7 @@ const NAMEN_BREITE = 240;
  * Le cadre se lit de haut en bas : la rangée des appareils, les voies (leur
  * nom à gauche, hors de l'échelle), les deux Annäherungsstrecken, l'axe des km.
  * @param {object} blatt   une feuille rendue par planen() (links, rechts, gleisbild)
- * @param {{x:number,y:number,w:number,h:number}} rahmen  cadre, y vers le BAS
+ * @param {{x:number,y:number,w:number,h:number,namenBreite?:number}} rahmen  cadre, y vers le BAS
  * @returns positions prêtes à tracer, ou {fehler}
  */
 /** Ce que le dessin écrit au-dessus d'un poste, selon ce qui déclenche le signal. */
@@ -81,7 +81,9 @@ export function schema(blatt, rahmen) {
   const L = blatt && blatt.links;
   const R = blatt && blatt.rechts;
   if (!L || !R || typeof L.beginnKm !== "number" || typeof R.beginnKm !== "number" || L.beginnKm === R.beginnKm) return { fehler: "km_fehlt" };
-  const x0 = rahmen.x + NAMEN_BREITE + 26;
+  // La colonne des noms : 240 points, ou ce que le cadre demande (feuille qui porte aussi le plan de voies).
+  const namen = rahmen.namenBreite > 0 ? rahmen.namenBreite : NAMEN_BREITE;
+  const x0 = rahmen.x + namen + 26;
   const x1 = rahmen.x + rahmen.w - 30;
   const xVonKm = (km) => x0 + ((km - L.beginnKm) / (R.beginnKm - L.beginnKm)) * (x1 - x0);
 
@@ -103,7 +105,7 @@ export function schema(blatt, rahmen) {
     text: g.status === GLEIS_STATUS.GEWARNT
       ? WARNUNG_TEXT[g.verfahren === "asa" ? "asa" : g.einschaltung || ((blatt.schutzgleise || []).includes(g.name) ? blatt.einschaltArt : null)] || WARNUNG_TEXT.unbekannt
       : STATUS_TEXT[g.status] || STATUS_TEXT.unklar,
-    y: start + i * schritt, x0: x0 - 18, x1: x1 + 18, nameX: rahmen.x + 4, nameBreite: NAMEN_BREITE,
+    y: start + i * schritt, x0: x0 - 18, x1: x1 + 18, nameX: rahmen.x + 4, nameBreite: namen,
     aufDiesemBlatt: g.status === GLEIS_STATUS.GEWARNT && (blatt.schutzgleise || []).includes(g.name),
   }));
   const agl = gleise.find((g) => g.art === "agl");
