@@ -196,3 +196,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 21:18Z HF8 retrait ui:zentrale_kopf : prod 827 3713d651f5b9 (V6 828 cef7a7c4e5fc moins 1 clé).
 - 21:26Z V6 close (err24 +15 propre). Prod actuelle 827 3713d651f5b9 (après HF8).
 - 23:14Z HOTFIX hf/1116 b99658daee en PROD 23:12:00Z (CTRL CONFORME). Clés prod : ui:teamdispo_premium_basis + _postfach (OK propriétaire) → 829 5cfa759c6af9. projektierung:modul, mae:client, plan:nicht_gesendet_plan_am : staging seulement, R9 essai de geste avant prod. Migration 20261116100000 : staging seulement.
+- 23:29Z Hotfix prod : err24 +15 propre. Prod 829 5cfa759c6af9.
