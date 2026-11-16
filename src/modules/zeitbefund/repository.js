@@ -70,6 +70,7 @@ import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   belegNorm, letzteAbrechnung } from "./abrechnung.js";
 import { schichtFahrtNachtragAn } from "./schichtFahrtNachtrag.js";   // T41 P1 P19
 import { zf06An, zf06Nachpruefen, spiegelKeyTeile } from "./zf06Spiegel.js";   // T44 P1 P56 (ZF-06) : une case sans ligne miroir se voit — cle zeitbefund:zf06_restrisiken, AUS
+import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // T44 · 42 PN-20 : réveiller l'Abschluss, ÉTEINT
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -132,6 +133,9 @@ const invalidiere = () => {
   try {
     queryClient.invalidateQueries({ queryKey: ZEITBEFUND_QK });
     queryClient.invalidateQueries({ queryKey: ["durchfuehrung"] });
+    //  T44 · 42 PN-20 : un Ist validé réveille l'onglet Abschluss resté ouvert,
+    //  derrière `abschluss:monat_veraendert_hinweis`. AUS : aucune relecture de plus.
+    abschlussWecken(queryClient);
   } catch { /* hors React */ }
 };
 
