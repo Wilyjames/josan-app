@@ -96,3 +96,7 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - sha : b74d249a88 = 643d1e3cc2 + aeb8cdc560 + b74d249a88 (LvLosePanel.jsx, LvWaechter.jsx, 1 banc). 0 migration, 0 app_config, 0 DELETE.
 - Gestes : depuis wt-paie @b74d249a88 : npm run -s deploy:staging → err24 staging ; npm run -s deploy (prod, porte < 30 min) → err24 prod +2 et +15.
 - FAIT (2026-11-16T05:03:21Z) : front staging 04:58:45Z (index-DKGy9FyM.js, version 494045c3…), err24 staging +2 = 0 ; front PROD 05:01:08Z (version a4b469b6…, josan-cockpit.de sert index-DKGy9FyM.js), err24 prod +2 = 0. +15 à 05:16Z. Logs : travail/M4/pose/logs/hotfix-lv/.
+
+## 2026-11-16T05:04:17Z · VERROU M4 — TRAIN 42, STAGING (garde 3)
+- Phrase : « Mets le 42 en production dès que tout est vert » ; garde 1 VERTE (CTRL vvzt, gel final 852d1a0f0e) ; garde 2 VERTE (LISTE-42 225f08f32e7a, 25/25 md5 vérifiés par M4 sur 852d1a0f0e ; aucune déjà au staging).
+- Gestes : migrations 25, ordre LISTE-42, à blanc puis --anwenden, arrêt au premier rc ≠ 0 ; puis front staging @852d1a0f0e (quand la garde 4 approche, porte prod 30 min) ; err24 staging +2/+15. 0 DELETE, 0 app_config, 0 paie SQL.
