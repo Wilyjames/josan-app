@@ -1729,3 +1729,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 ## 02:52Z — jeu complet kopf42 FINI (171/171 tranches ; 3 en rc=124 : tr.027, tr.074, tr.134 → 150 fichiers rejoués par 10, en cours, tâche bgq7kwctm). Candidat stammdaten/perf-stamm-1111/stamm-oeffnen-browser (EIN requêtes ≤ 4) : rouge AUSSI en prod 643d, même test → ANCIEN.
 
 ## 03:40Z — GEL 42 = db39e28edd (n91 P49, patch-id ee485c8e1727 = 4ef273fec5 ; 46/46 ; echtzeit). Gel d'avant liens ⑧.
+
+## 03:48Z — lauf4 complet sur db39e28edd : 241/243 ; rouges : kontrollen ⑦ (ancien), liens ⑦ + ⑧ (registre LIENS à régénérer, couvert). leseplan / profil-tage / leser-anker verts.
