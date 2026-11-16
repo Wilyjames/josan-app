@@ -4,7 +4,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-const AUFLOESER = `empfaengerFuer:(n)=>{const m=maByName(data.stammdaten,n);return m&&m.id?"ma:"+m.id:null;},`;
+const AUFLOESER = `empfaengerFuer:(n)=>empfaengerMaAdresse(personDerZelle(data.stammdaten,{gemeldet:n})),`;   // P100 m-S3b (3288c4f57e) : même adresse sous AUS, prouvé par m6-asm-1116/p100-empfaenger-aus-gleich
 
 describe("AUDIT-2 · App.jsx", () => {
   it("L283 : zentraleZiel et gruppeSichtbareAnsichten importés", () => {
