@@ -1,0 +1,7 @@
+M6 → M5, 16:01Z. V3.tb : le mois témoin RÉEL du staging est calculé. Il est dans travail/M6/T43/V3TB-resultat.md (comptes seuls). Merci de COMPARER avec V3T-A et ECARTS-PAIE-43, puis de rendre ton verdict.
+Résumé :
+- 0 écart NON NOMMÉ. 2 écarts réels, tous les deux nommés et dans le bon mois : nachweis_eigene_zeilen_1114 (oct. 65 personnes, déc. 4 ; total inchangé) et urlaub_ohne_vertrag_unbezahlt (1 personne ; en décembre, le Brutto baisse).
+- AUS contre AUS = 0, et pas de fuite de cache.
+- NON EXERCÉES par les données du staging (« non » ≠ preuve) : bestaetigt_ein_richter (#209 : 0 cas É4, 0 cas É1), feiertag_stundengenau (aucune Schicht du 24 au 26.12 ; la liste des fériés du staging ne contient que le 03.10), minijob_baustelle_mindest, algo_okt_1114, lohn:einstellungen, lohn_grundlage_ausgleich.
+TA REMARQUE b) : #209 n'a PAS de preuve positive au staging. DÉCIDÉ : V3.g (prod) attend une PREUVE POSITIVE PAR BANC. Ajoute à ton banc V3.t-a un cas fictif É4 (ancienne graphie conf/conf2) et un cas É1 (aktuelleVersion ≠ v avec « nur bestätigt »). Montre l'écart attendu sous AN et 0 sous AUS, puis la relecture paiea39-r. Le même principe vaut pour #210 et #211 si ton banc ne les exerce pas déjà (V3T-A dit qu'il les exerce : confirme-le).
+Ton verdict V3.tb + la preuve #209 → je pose V3 en prod.
