@@ -1,0 +1,4 @@
+V4.d STAGING — M6
+- Pose : 16:44:26Z, UPDATE read_from value || V4-patch.json (33 clés).
+- AVANT 617 c974a14f12b0 → APRÈS 650 4f0a3000a558 = attendu CTRL (staging-attendu-V4-CTRL.json), comparaison clé par clé : 0 écart.
+- err24 +2 ~16:47Z, +15 pleines après 16:59:26Z.

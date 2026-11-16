@@ -1033,13 +1033,13 @@
    "phase": "V4",
    "quoi": "Pose STAGING des 33 clés (paie D14 + n°54) par UPDATE read_from ; relire la carte",
    "qui": "M6",
-   "controle": "diff de clés = liste de la vague (cible-43.cjs)",
+   "controle": "CTRL (fichier attendu)",
    "apres": [
     "V4.c"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T16:44:42Z",
+   "preuve": "staging 16:44:26Z 617→650 4f0a3000a558 = attendu CTRL, 0 écart",
    "prevu": "2026-11-16T17:10Z",
    "attendu": "",
    "type": "geste",
