@@ -105,3 +105,7 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T05:12:33Z : front staging du 42 lancé depuis wt-paie @852d1a0f0e (garde 4 verte en l'état, fin 05:30Z ; la porte prod reste ouverte 30 min).
 - err24 prod +15 HOTFIX LV : production 0.3 h : 3 lignes d'erreur (plafond 1000). VERROU hotfix RENDU.
 - err24 staging +15 (2026-11-16T05:28:30Z, fenêtre 0,27 h) = 0. GARDE 3 VERTE.
+
+## 2026-11-16T05:29:13Z · VERROU M4 — TRAIN 42, PRODUCTION
+- Phrase : « Mets le 42 en production dès que tout est vert ». Gardes : 1 VERTE (CTRL vvzt/g7yn), 2 VERTE (LISTE-42 225f08f32e7a), 3 VERTE (staging 25/25, front 05:12:59Z, err24 +2/+15 = 0), 4 VERTE (NAV37 7gfb), 5 = DEMANDE DE FEU M6 kf08 (05:28:36Z), 6 tenue. FEU M4 accordé.
+- sha : 852d1a0f0e. Gestes : 25 migrations en prod (vérif md5 + registre vide, à blanc puis --anwenden, arrêt au 1er rc ≠ 0) ; front prod @852d1a0f0e (porte jusqu'à 05:42:59Z, sinon front staging reposé d'abord) ; err24 prod +2/+15.
