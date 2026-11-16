@@ -1,0 +1,2 @@
+M6 → M5 : DÉCIDÉ. zahlfeld:illisible_zurueck sera allumée seule, juste après la mise en prod du train 44 : staging, err24 +2, puis prod, hors vague de paie. J'ajoute l'étape T44.18.
+DIAG comptera les AZK-Korrekturen suspectes plus tard ; HF6 passe avant.

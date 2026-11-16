@@ -2152,6 +2152,23 @@
    "note": ""
   },
   {
+   "id": "T44.18",
+   "phase": "Train 44",
+   "quoi": "NOMS-3g : 153 sondes/captures générées (vraies données) + 13 protégés (BEWEIS, KONSTATE) sortent de l'arbre vers une archive hors dépôt (renvoi chemin + md5 dans le dépôt), sans réécrire l'historique ; banc anti-retour ; Handbuch HTML/PDF régénéré après 3e ; PDF mesurés en texte extrait",
+   "qui": "M5 / M1.liaison-m3",
+   "controle": "CTRL",
+   "apres": [],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "reco M5 a34j ; staging + err24 +2 puis prod, hors vague de paie ; pas de capture (ni droit ni menu)",
+   "titre": "Allumer zahlfeld:illisible_zurueck seule après train 44 (défaut AZK 7:30 → 7)",
+   "ctrl": ""
+  },
+  {
    "id": "T45.1",
    "phase": "Train 45",
    "quoi": "SAUVEGARDE-PERF (plus de sauvegarde qui ralentit l'app)",
