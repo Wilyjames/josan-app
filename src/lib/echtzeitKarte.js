@@ -235,6 +235,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "demo:push",
   "demo:team-chat-archiv",
   "file:foto-ablage-lkw7",
+  "ln:anschreiben_sperre",
   "ln:auf_kommando",
   "ln:menage",
   "ln:ordre_css",
