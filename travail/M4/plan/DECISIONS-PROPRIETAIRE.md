@@ -1035,3 +1035,5 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
   * fuhrpark:schaden_jedes_fahrzeug (allumage décidé au 38, jamais fait) → V5 ;
   * geld_sicht.doku, vorschuss, potenzial → 44 ; material = abandon UK-14 ; archive_auf_abruf → 44 (pas de fiche).
   CTRL recalcule les md5 V5 à V6. V5 se verrouille après la 3e passe de M6 sur la v3 et le visuel NAV37.
+
+- 2026-11-16T09:49:36Z (M4) — md5 en vigueur : V1 801220a38c1e / V2 0c3bc821d52a (avec gf:*) / V3 aaab743c486c / V4 6ec8b969c1db / V5 39c26858aaf1 / V5b.9 6cb2f595c4aa / V5b.10 a1076969d1c7 / V6 cdbf911d2d3a. kaskade_foto_h3 et homonym → 44 (pas de Zurück). 3e passe M6 = 0 non classée : condition remplie. Visuel V1 de NAV37 rendu vers 12:10Z. Page Soll/Ist pour le propriétaire : https://claude.ai/artifact/KzMwCEj38pwyu8RKuaenNo (M4 la republie à chaque vague).
