@@ -1,0 +1,29 @@
+# V1 (26 cles) — ou chaque cle est LUE dans le client, gel 4672bbf22b
+# fichiers src/ hors bancs ; la colonne de droite signale les lecteurs PARTAGES (gemeinsam, lib, components)
+
+arbeitsunfall:foto_nur_verbandbuch          0 fichiers  
+audit:parcours_gefuehrt                     6 fichiers  
+chantier:spiegel_lesen_wie_kv               0 fichiers  
+doku:bautagebuch                            6 fichiers  
+dokumente:ma_beteiligt_schluessel           0 fichiers  
+dokumente:schon_unterwegs_streng            1 fichiers  src/lib/dokument/schonUnterwegsStreng.js 
+fuhrpark:fuehrerschein_tl_el                0 fichiers  
+josan.antrag_arten                          5 fichiers  src/lib/assistent/grammatik.js src/lib/assistent/auftragKatalog.js 
+komm:nur_eigene_nachrichten                 2 fichiers  
+kraftstoff:ma_nachtraeglich                 3 fichiers  
+kraftstoff:wochen_archiv                    6 fichiers  
+kvs:dokumente                               7 fichiers  src/lib/dokument/einDokument.js src/lib/dokument/useEinDokument.js src/lib/dokument/dokumenteFrisch.js src/lib/dokument/kopfWache.js src/lib/dokument/listenLeser.js src/components/MaDokument.jsx 
+ln:auf_kommando                             5 fichiers  src/lib/dokument/planFolger.js src/lib/lnZeitraumSchalter.js src/lib/lnZeitraum.js src/lib/echtzeitKarte.js 
+ln:menage                                   4 fichiers  src/lib/dokument/menage.js src/lib/lnZeitraumSchalter.js src/lib/lnZeitraum.js src/lib/echtzeitKarte.js 
+ma:arbeitsunfall                            9 fichiers  
+mae:client                                 10 fichiers  src/lib/befehle.js src/lib/bugs947/umbenennen.js 
+nk:zweite_meldung                           0 fichiers  
+plan:storno_grund_pflicht                   1 fichiers  
+planung:duplikat_neu_zuordnen               3 fichiers  src/lib/duplikationFrisch.js src/lib/duplikatNeuZuordnen.js 
+projekte:ist_korrektur_perioden             1 fichiers  
+projekte:nachtrag_storno                    2 fichiers  
+projekte:nachtrag_tracker                  18 fichiers  
+projekte:nachtrag_zahlung                   6 fichiers  
+ui:barrierefrei                             4 fichiers  src/modules/gemeinsam/barrierefrei.js src/lib/dialogFokus.js 
+ui:zentrale_kopf                            4 fichiers  src/modules/gemeinsam/ZentraleKopf.jsx src/modules/gemeinsam/zentraleKopf.js 
+verlauf:antraege_wie_bildschirm             1 fichiers  src/lib/rechteKatalog.js 
