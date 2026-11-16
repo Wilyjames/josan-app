@@ -1002,7 +1002,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "DIAG rendu f83e2c05f7 (rouge ea9c050582), clé zahlfeld:illisible_zurueck AUS ; CTRL en cours ; puis cueillette derrière HF3.b, R9, allumage",
+   "note": "CONFORME CTRL 8ket ; dans le train 44 (fusion 9b54318cb9, chaîne 170a612210) ; reste : déploiement, R9 staging, allumage zahlfeld:illisible_zurueck",
    "id": "HF4",
    "phase": "HF3",
    "quoi": "Hotfix ZahlFeld : une saisie illisible (« 7:30 ») ne doit plus garder le préfixe ni rouvrir le bouton (AZK-Korrektur buchait +7 h) ; clé AUS zahlfeld:illisible_zurueck",
