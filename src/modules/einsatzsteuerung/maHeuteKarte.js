@@ -86,6 +86,15 @@ export function heuteKarteBauen({ zeilen = [], konto = null, heute = null } = {}
  *  téléphone, la coque ne trouve donc rien et montre exactement ce qu'elle
  *  montrait avant MSK.A. Toute erreur de lecture vaut AUS. */
 export const HEUTE_KARTE_SCHALTER = "ma:heute_karte";
+/** T44 · kastenKarte (16.11.2026, DIAG) : App.jsx lisait la clé par `kastenKarte(clé) === "an"`,
+ *  toujours faux (kastenKarte = readFromKarte, sans argument). Lue désormais par schalterAn,
+ *  derrière une clé de LECTURE neuve, AUS par défaut (V5 pose déjà ma:heute_karte « an » :
+ *  sans elle, le correctif allumerait au déploiement un geste jamais essayé). */
+export const HEUTE_KARTE_LESUNG = "ma:heute_karte_lesung";
+/** `lese` = schalterAn (ou un lecteur de banc). Allumé seulement si les DEUX clés valent « an ». */
+export function heuteKarteSchalterLesen(lese) {
+  try { return lese(HEUTE_KARTE_SCHALTER) === true && lese(HEUTE_KARTE_LESUNG) === true; } catch { return false; }
+}
 /** `schalter` vient de l'appelant (App.jsx lit `schalterAn(HEUTE_KARTE_SCHALTER)`,
  *  une bank passe un booléen). Rien de lisible = AUS : jamais d'allumage par défaut. */
 export function heuteKarteAn(schalter) { return schalter === true; }
