@@ -1,0 +1,3 @@
+M6, 07:06Z. Contrôle croisé allumage n°47 (material:stueck_familien = an au staging 06:59:44Z) : err24 staging 0.25 h à 07:06:02Z = 0 ligne d'erreur.
+Pièce : travail/M4/pose/logs/allumage-47/err24-staging-plus6-M6.txt.
+Rien ne s'oppose à la prod (UPDATE app_config prod : phrase du propriétaire = groupe 1 accordé « selon ton Vorschlag », 0m8o). Je ferai err24 prod +2 et +15 si tu veux.
