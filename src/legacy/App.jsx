@@ -713,7 +713,7 @@ const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — la documentation téléchargeable de CHAQUE Abteilung.
 const DokumentationBereich=faul(()=>import("../modules/dokumentation/components/DokumentationBereich.jsx"));
 const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
-const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx"));const ProjektierungBereich=faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"));import{useProjektierungSchalter,projektierungMenue,projektierungNav}from"../modules/projektierung/schalter.js"; // n°108 · 16.11.2026 : module Projektierung, derrière la clé projektierung:modul (éteinte)
+const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx"));const ProjektierungBereich=faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"));import{useProjektierungSchalter,projektierungMenue,projektierungEinreihen}from"../modules/projektierung/schalter.js"; // n°108 · 16.11.2026 : module Projektierung, derrière la clé projektierung:modul (éteinte)
 const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));
 const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx")); import * as MaCab from "../modules/maHeute/cablage.js"; /* 07.11 LAUF 4 MA : le câblage MA (barre, en-tête, Schicht) — jeton A L718 */
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
@@ -4037,7 +4037,7 @@ function Dispo(props){
   useProjektierungSchalter();const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
   const allow=sitzung.menu;
   const view=sitzung.ansicht;const[tabZiel,setTabZiel]=useState(null);   // W3f : l'onglet qu'un lien nomme (kurzwege.js)
-  const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(grp==="SMART"&&kastenKarte()["smart.radar_lage"]==="ein"?[...items,["auditmappe","Audit-Probe",I.check]]:items),I).filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length).concat(projektierungNav([],allow,I.doc));   /* GF-04 gf38 L6 : sous gf:profil_v2 "an", le menu de la chefin = le cockpit GF (4 onglets), PLANUNG, KOMMUNIKATION, UNTERKUNFT & FAHRTEN ; AUS : items lui-même */   // SMART CH6 (12.11, M2.smart-f2) : V5 §15 r.2 — l'Audit-Probe entre au groupe SMART (sans quitter QUALITÄT) quand smart.radar_lage est EIN ; AUS : le menu d'hier
+  const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(grp==="SMART"&&kastenKarte()["smart.radar_lage"]==="ein"?[...items,["auditmappe","Audit-Probe",I.check]]:items),I).filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length).flatMap(projektierungEinreihen(allow,I.doc));   /* GF-04 gf38 L6 : sous gf:profil_v2 "an", le menu de la chefin = le cockpit GF (4 onglets), PLANUNG, KOMMUNIKATION, UNTERKUNFT & FAHRTEN ; AUS : items lui-même */   // SMART CH6 (12.11, M2.smart-f2) : V5 §15 r.2 — l'Audit-Probe entre au groupe SMART (sans quitter QUALITÄT) quand smart.radar_lage est EIN ; AUS : le menu d'hier
   const[menuOpen,setMenuOpen]=useState(false);
   // ============================================================
   //  05.09.2026 — COQUILLE PREMIUM · LE FOCUS REVIENT AU ☰.

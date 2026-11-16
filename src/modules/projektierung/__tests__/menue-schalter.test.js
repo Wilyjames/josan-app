@@ -16,7 +16,7 @@ import process from "node:process";
 import { ALLE_PROFILE, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, ansichtenVon, profileMitAnsicht, setSchreibRechteAktuell, startAnsicht } from "../../../lib/roles.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import {
-  MENUE_EINTRAG, MENUE_GRUPPE, PROJEKTIERUNG_ANSICHT, SCHALTER_KEY, projektierungDarf, projektierungMenue, projektierungModulAn, projektierungNav,
+  MENUE_EINTRAG, MENUE_GRUPPE, PROJEKTIERUNG_ANSICHT, SCHALTER_KEY, projektierungDarf, projektierungMenue, projektierungModulAn, projektierungNav, projektierungEinreihen,
 } from "../schalter.js";
 
 const lies = (...teile) => fs.readFileSync(path.resolve(process.cwd(), "src", ...teile), "utf8");
@@ -28,11 +28,11 @@ const karte = (k) => _readFromFuerBank(k);
 const AN = { planung: "tables", [SCHALTER_KEY]: "an" };
 
 /** Le menu peint pour un profil, comme la coque le calcule. */
-const NAVG = [["PLANUNG", [["plan", "Wochenplan", "i"]]], ["PROTOKOLL", [["verlauf", "Verlauf", "i"]]]];
+const NAVG = [["PLANUNG", [["plan", "Wochenplan", "i"]]], ["PROTOKOLL", [["verlauf", "Verlauf", "i"]]], ["TEAM", [["konto", "Mein Konto", "i"]]]];
 function gemalt(profil) {
   const allow = projektierungMenue(ansichtenVon(profil), profil);
   const nav = NAVG.map(([grp, items]) => [grp, items.filter((it) => allow.includes(it[0]))]).filter((g) => g[1].length);
-  return { allow, nav: projektierungNav(nav, allow, "icon") };
+  return { allow, nav: nav.flatMap(projektierungEinreihen(allow, "icon")) };
 }
 const hatEintrag = (nav) => nav.some(([, items]) => items.some((it) => it[0] === PROJEKTIERUNG_ANSICHT));
 
@@ -65,6 +65,20 @@ describe("① AUS : l'app d'avant, pour tous les profils", () => {
     expect(projektierungMenue(undefined, "master")).toBeUndefined();
   });
 
+  it("allumée, le groupe se range juste avant « Mein Konto », qui reste le dernier point du menu", () => {
+    karte(AN);
+    const { nav } = gemalt("master");
+    const namen = nav.map((g) => g[0]);
+    expect(namen.indexOf(MENUE_GRUPPE)).toBe(namen.length - 2);
+    expect(nav[nav.length - 1][1][0][0]).toBe("konto");
+    // la fonction directe range de la même façon ; sans « Mein Konto », le groupe vient en dernier
+    const direkt = projektierungNav([["PLANUNG", [["plan", "Wochenplan", "i"]]], ["TEAM", [["konto", "Mein Konto", "i"]]]], ["plan", "konto", PROJEKTIERUNG_ANSICHT], "icon");
+    expect(direkt.map((g) => g[0])).toEqual(["PLANUNG", MENUE_GRUPPE, "TEAM"]);
+    const ohne = [["PLANUNG", [["plan", "Wochenplan", "i"]]]];
+    expect(projektierungNav(ohne, ["plan", PROJEKTIERUNG_ANSICHT], "icon").map((g) => g[0])).toEqual(["PLANUNG", MENUE_GRUPPE]);
+    expect(ohne.flatMap(projektierungEinreihen(["plan", PROJEKTIERUNG_ANSICHT], "icon")).map((g) => g[0])).toEqual(["PLANUNG", MENUE_GRUPPE]);
+  });
+
   it("la vue n'est dans la matrice d'aucun profil, et n'est l'écran d'accueil de personne", () => {
     expect(profileMitAnsicht(PROJEKTIERUNG_ANSICHT)).toEqual([]);
     for (const profil of ALLE_PROFILE) {
@@ -75,14 +89,15 @@ describe("① AUS : l'app d'avant, pour tous les profils", () => {
 });
 
 describe("② AN : l'entrée pour les bons profils seulement", () => {
-  it("les profils qui écrivent le Wochenplan la voient, en dernier groupe de leur menu", () => {
+  it("les profils qui écrivent le Wochenplan la voient, juste avant « Mein Konto »", () => {
     karte(AN);
     expect(projektierungModulAn()).toBe(true);
     expect(DISPO_PLAN_SCHREIBT.length).toBeGreaterThan(0);
     for (const profil of DISPO_PLAN_SCHREIBT) {
       const { allow, nav } = gemalt(profil);
       expect(allow, profil).toEqual([...ansichtenVon(profil), PROJEKTIERUNG_ANSICHT]);
-      expect(nav.at(-1), profil).toEqual([MENUE_GRUPPE, [[PROJEKTIERUNG_ANSICHT, MENUE_EINTRAG, "icon"]]]);
+      expect(nav.at(-2), profil).toEqual([MENUE_GRUPPE, [[PROJEKTIERUNG_ANSICHT, MENUE_EINTRAG, "icon"]]]);
+      expect(nav.at(-1)[0], profil).toBe("TEAM");
     }
   });
 
@@ -162,7 +177,7 @@ describe("④ la coque", () => {
     expect(APP).toContain("  }))(projektierungMenue(menu,wirksam));\n");
     expect(APP).toContain("useProjektierungSchalter();const sitzung=dispoSitzung(");
     expect(APP).toContain("const NAV=NAVG.map(([grp,items])=>[grp,gfMenuGruppe(drole,grp,(");
-    expect(APP).toContain(".filter(g=>g[1].length).concat(projektierungNav([],allow,I.doc));");
+    expect(APP).toContain(".filter(g=>g[1].length).flatMap(projektierungEinreihen(allow,I.doc));");
     expect(APP).toContain('{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel} drole={drole} akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)}/>}');
     expect(APP).toContain('faul(()=>import("../modules/projektierung/components/ProjektierungBereich.jsx"))');
   });

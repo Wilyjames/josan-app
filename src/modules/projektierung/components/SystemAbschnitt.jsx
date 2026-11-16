@@ -29,20 +29,22 @@ export default function SystemAbschnitt({ plan, optionen, setzen, gesperrt }) {
       <div className="sec-h"><span className="sec-n">📡</span><span className="sec-t">{tt("WARNSYSTEM UND STÜCKLISTE")}</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Zur Wahl stehen die Systeme der DB-Liste der bahntechnisch freigegebenen ATWS-Komponenten. Grenzen ohne öffentliche Quelle bleiben leer und stehen in der Betriebsanleitung.")}</div>
-        <div className="no-print">
-          <label>{tt("Warnsystem")}{" "}
+        <div className="no-print fgrid">
+          <label className="f2">{tt("Warnsystem")}
             <select className="inp" data-anker="projektierung-system-profil" disabled={gesperrt} value={profil ? profil.id : ""}
               onChange={(e) => setzen("systemProfil", e.target.value === STANDARD_PROFIL ? undefined : e.target.value)}>
               {!profil && <option value="">—</option>}
-              {Object.values(PROFILE).map((p) => <option key={p.id} value={p.id}>{profilName(p)}</option>)}</select></label>{" "}
-          {technisch && profil && profil.detektoren.length > 0 && <label>{tt("Zugdetektor")}{" "}
+              {Object.values(PROFILE).map((p) => <option key={p.id} value={p.id}>{profilName(p)}</option>)}</select></label>
+          {technisch && profil && profil.detektoren.length > 0 && <label>{tt("Zugdetektor")}
             <select className="inp" data-anker="projektierung-system-detektor" disabled={gesperrt} value={optionen.systemDetektor || ""}
               onChange={(e) => setzen("systemDetektor", e.target.value || undefined)}>
               <option value="">—</option>
-              {profil.detektoren.map((d) => <option key={d.bezeichnung} value={d.bezeichnung}>{d.bezeichnung}</option>)}</select></label>}{" "}
-          <label>{tt("Standort der Zentrale [km]")}{" "}<ZahlFeld anker="projektierung-system-zentrale" wert={optionen.zentraleKm} gesperrt={gesperrt} onWert={(v) => setzen("zentraleKm", v)} /></label>{" "}
-          {technisch && <label>{tt("Ausschaltstellen")}{" "}<ZahlFeld anker="projektierung-system-ausschaltstellen" wert={optionen.ausschaltstellen} gesperrt={gesperrt} onWert={(v) => setzen("ausschaltstellen", v)} /></label>}{" "}
-          <label><input type="checkbox" data-anker="projektierung-system-kataster" disabled={gesperrt} checked={optionen.katastermaschine === true}
+              {profil.detektoren.map((d) => <option key={d.bezeichnung} value={d.bezeichnung}>{d.bezeichnung}</option>)}</select></label>}
+          <label>{tt("Standort der Zentrale [km]")}<ZahlFeld anker="projektierung-system-zentrale" wert={optionen.zentraleKm} gesperrt={gesperrt} onWert={(v) => setzen("zentraleKm", v)} /></label>
+          {technisch && <label>{tt("Ausschaltstellen")}<ZahlFeld anker="projektierung-system-ausschaltstellen" wert={optionen.ausschaltstellen} gesperrt={gesperrt} onWert={(v) => setzen("ausschaltstellen", v)} /></label>}
+        </div>
+        <div className="no-print">
+          <label className="chk"><input type="checkbox" data-anker="projektierung-system-kataster" disabled={gesperrt} checked={optionen.katastermaschine === true}
             onChange={(e) => setzen("katastermaschine", e.target.checked ? true : undefined)} />{" "}{tt("Eine Maschine des Störschallkatasters arbeitet mit")}</label>
         </div>
 

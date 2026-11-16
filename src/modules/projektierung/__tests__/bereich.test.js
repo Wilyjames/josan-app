@@ -43,8 +43,8 @@ describe("① la page, sans dossier", () => {
   it("se peint, demande le Sicherungsplan, et offre déjà la Lf-Signalisierung", () => {
     const text = html(Bereich, { data: { weeks: [] }, akteur: "Planer" });
     expect(marke(text, "projektierung-datei")).toBe(true);
-    expect(text).toContain("SICHERUNGSPLAN LESEN");
-    expect(text).toContain("Lf");
+    expect(text).toContain("Sicherungsplan lesen (PDF)");
+    expect(marke(text, "projektierung-modus-lf")).toBe(true);
     for (const anker of ["projektierung-tabelle", "projektierung-dossier", "projektierung-regeln", "projektierung-system", "projektierung-weitere", "projektierung-lageplan-rahmen"]) expect(marke(text, anker), anker).toBe(false);
   });
 

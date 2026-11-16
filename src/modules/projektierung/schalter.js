@@ -56,10 +56,31 @@ export function projektierungMenue(menu, drole) {
   return [...menu, PROJEKTIERUNG_ANSICHT];
 }
 
-/** Le menu peint, avec le groupe du module quand la vue est permise. */
+/** Le groupe du module, tel que le menu le peint. */
+const gruppe = (icon) => [MENUE_GRUPPE, [[PROJEKTIERUNG_ANSICHT, MENUE_EINTRAG, icon]]];
+const hatKonto = (g) => Array.isArray(g) && Array.isArray(g[1]) && g[1].some((it) => it && it[0] === "konto");
+
+/**
+ * Le menu peint, avec le groupe du module quand la vue est permise.
+ * Sa place (décision du propriétaire, 16.11.2026) : juste AVANT « Mein
+ * Konto », qui reste le dernier point du menu. Sans « Mein Konto » dans le
+ * menu reçu, le groupe vient en dernier.
+ */
 export function projektierungNav(nav, allow, icon) {
-  if (!Array.isArray(allow) || !allow.includes(PROJEKTIERUNG_ANSICHT)) return nav;
-  return [...nav, [MENUE_GRUPPE, [[PROJEKTIERUNG_ANSICHT, MENUE_EINTRAG, icon]]]];
+  if (!Array.isArray(nav) || !Array.isArray(allow) || !allow.includes(PROJEKTIERUNG_ANSICHT)) return nav;
+  const k = nav.findIndex(hatKonto);
+  return k === -1 ? [...nav, gruppe(icon)] : [...nav.slice(0, k), gruppe(icon), ...nav.slice(k)];
+}
+
+/** La même règle, pour la chaîne de la coque : `.flatMap(projektierungEinreihen(allow, icon))`. */
+export function projektierungEinreihen(allow, icon) {
+  const an = Array.isArray(allow) && allow.includes(PROJEKTIERUNG_ANSICHT);
+  return (g, i, alle) => {
+    if (!an) return [g];
+    const k = alle.findIndex(hatKonto);
+    if (k === -1) return i === alle.length - 1 ? [g, gruppe(icon)] : [g];
+    return i === k ? [gruppe(icon), g] : [g];
+  };
 }
 
 /** La carte arrive après le premier rendu : la coque est prévenue une fois,

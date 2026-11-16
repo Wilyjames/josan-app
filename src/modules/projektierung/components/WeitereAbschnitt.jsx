@@ -74,14 +74,14 @@ export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gespe
               <td className="fns">{r && !r.fehler ? <>{tt("Gleisbereich")} {urteil(r.seitlich.ok)}{" · "}{tt("Arbeitsbreite")} {urteil(r.arbeitsbreite.ok)}{" · "}{tt("Sicherheitsraum")} {urteil(r.sicherheitsraum.ok)}</> : "—"}</td></tr>); })}
           </tbody></table></div>
 
-        <div className="no-print" data-anker="projektierung-weitere-angaben">
-          <label>{tt("Versicherte an der Arbeitsstelle")}{" "}<ZahlFeld anker="projektierung-weitere-versicherte" wert={optionen.versicherte} platzhalter={w.versicherte} gesperrt={gesperrt} onWert={(v) => setzen("versicherte", v)} /></label>{" "}
+        <div className="no-print fgrid" data-anker="projektierung-weitere-angaben">
+          <label>{tt("Versicherte an der Arbeitsstelle")}<ZahlFeld anker="projektierung-weitere-versicherte" wert={optionen.versicherte} platzhalter={w.versicherte} gesperrt={gesperrt} onWert={(v) => setzen("versicherte", v)} /></label>
           {(w.postenplaene.length > 0 || w.ueberwachung.length > 0) && <>
-            {POSTEN_FELDER.map(([k, wort]) => <label key={k}>{tt(wort)}{" "}<ZahlFeld anker={`projektierung-weitere-posten-${k}`} wert={posten[k]} gesperrt={gesperrt} onWert={(v) => teilSetzen("posten", posten, k, v)} />{" "}</label>)}
-            <label>{tt("Reichweite der Sicht- und Hörverbindung zwischen Posten [m]")}{" "}<ZahlFeld anker="projektierung-weitere-verbindung" wert={optionen.postenVerbindungM} gesperrt={gesperrt} onWert={(v) => setzen("postenVerbindungM", v)} /></label>{" "}
-            <label><input type="checkbox" data-anker="projektierung-weitere-nacht" disabled={gesperrt} checked={posten.nacht === true} onChange={(e) => teilSetzen("posten", posten, "nacht", e.target.checked ? true : undefined)} />{" "}{tt("Arbeiten bei Dunkelheit")}</label>
+            {POSTEN_FELDER.map(([k, wort]) => <label key={k}>{tt(wort)}<ZahlFeld anker={`projektierung-weitere-posten-${k}`} wert={posten[k]} gesperrt={gesperrt} onWert={(v) => teilSetzen("posten", posten, k, v)} /></label>)}
+            <label className="f2">{tt("Reichweite der Sicht- und Hörverbindung zwischen Posten [m]")}<ZahlFeld anker="projektierung-weitere-verbindung" wert={optionen.postenVerbindungM} gesperrt={gesperrt} onWert={(v) => setzen("postenVerbindungM", v)} /></label>
           </>}
         </div>
+        {(w.postenplaene.length > 0 || w.ueberwachung.length > 0) && <div className="no-print"><label className="chk"><input type="checkbox" data-anker="projektierung-weitere-nacht" disabled={gesperrt} checked={posten.nacht === true} onChange={(e) => teilSetzen("posten", posten, "nacht", e.target.checked ? true : undefined)} />{" "}{tt("Arbeiten bei Dunkelheit")}</label></div>}
 
         {w.postenplaene.length > 0 && <div className="table-scroll" data-anker="projektierung-weitere-posten"><table className="tbl"><thead><tr>
           <th>{tt("Postenplan für")}</th><th className="r">{tt("Außenposten")}</th><th className="r">{tt("Zwischenposten")}</th><th className="r">{tt("Sicherungsposten an der Arbeitsstelle")}</th><th className="r">{tt("Überwachungsposten")}</th><th className="r">{tt("Posten gesamt")}</th></tr></thead>
@@ -119,14 +119,14 @@ export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gespe
           </tbody></table></div>}
 
         <div className="no-print" data-anker="projektierung-weitere-oberleitung">
-          <label><input type="checkbox" data-anker="projektierung-weitere-ol" disabled={gesperrt} checked={Boolean(optionen.oberleitung)} onChange={(e) => setzen("oberleitung", e.target.checked ? {} : undefined)} />{" "}{tt("Arbeiten im Bereich der Oberleitung")}</label>{" "}
-          {optionen.oberleitung && <>
-            <label>{tt("Oberleitung ausgeschaltet")}{" "}<JaNein anker="projektierung-weitere-ol-aus" wert={optionen.oberleitung.ausgeschaltet} gesperrt={gesperrt} worte={JA_NEIN.map((x) => tt(x))} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "ausgeschaltet", v)} /></label>{" "}
+          <label className="chk"><input type="checkbox" data-anker="projektierung-weitere-ol" disabled={gesperrt} checked={Boolean(optionen.oberleitung)} onChange={(e) => setzen("oberleitung", e.target.checked ? {} : undefined)} />{" "}{tt("Arbeiten im Bereich der Oberleitung")}</label>{" "}
+          {optionen.oberleitung && <div className="fgrid">
+            <label>{tt("Oberleitung ausgeschaltet")}<JaNein anker="projektierung-weitere-ol-aus" wert={optionen.oberleitung.ausgeschaltet} gesperrt={gesperrt} worte={JA_NEIN.map((x) => tt(x))} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "ausgeschaltet", v)} /></label>{" "}
             {optionen.oberleitung.ausgeschaltet === true && <>
-              <label>{tt("Schaltabschnitt von [km]")}{" "}<ZahlFeld anker="projektierung-weitere-ol-von" wert={optionen.oberleitung.schaltKmVon} gesperrt={gesperrt} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "schaltKmVon", v)} /></label>{" "}
-              <label>{tt("Schaltabschnitt bis [km]")}{" "}<ZahlFeld anker="projektierung-weitere-ol-bis" wert={optionen.oberleitung.schaltKmBis} gesperrt={gesperrt} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "schaltKmBis", v)} /></label>
+              <label>{tt("Schaltabschnitt von [km]")}<ZahlFeld anker="projektierung-weitere-ol-von" wert={optionen.oberleitung.schaltKmVon} gesperrt={gesperrt} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "schaltKmVon", v)} /></label>{" "}
+              <label>{tt("Schaltabschnitt bis [km]")}<ZahlFeld anker="projektierung-weitere-ol-bis" wert={optionen.oberleitung.schaltKmBis} gesperrt={gesperrt} onWert={(v) => teilSetzen("oberleitung", optionen.oberleitung, "schaltKmBis", v)} /></label>
             </>}
-          </>}
+          </div>}
         </div>
         {w.oberleitung && !w.oberleitung.fehler && <div className="hint" data-anker="projektierung-weitere-ol-ergebnis">
           {tt("Schutzabstand zur Oberleitung")}: <b className="tnum">{meter(w.oberleitung.schutzabstandM)} m</b>{" · "}{tt("Nennspannung")} <span className="tnum">{w.oberleitung.nennspannungKV} kV</span>
@@ -134,12 +134,12 @@ export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gespe
         </div>}
 
         <div className="no-print" data-anker="projektierung-weitere-tunnel">
-          <label><input type="checkbox" data-anker="projektierung-weitere-tunnel-an" disabled={gesperrt} checked={Boolean(optionen.tunnel)} onChange={(e) => setzen("tunnel", e.target.checked ? {} : undefined)} />{" "}{tt("Die Arbeitsstelle liegt in einem Tunnel oder in dessen Nähe")}</label>{" "}
-          {optionen.tunnel && <>
-            <label>{tt("Tunnel von [km]")}{" "}<ZahlFeld anker="projektierung-weitere-tunnel-von" wert={optionen.tunnel.kmVon} gesperrt={gesperrt} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "kmVon", v)} /></label>{" "}
-            <label>{tt("Tunnel bis [km]")}{" "}<ZahlFeld anker="projektierung-weitere-tunnel-bis" wert={optionen.tunnel.kmBis} gesperrt={gesperrt} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "kmBis", v)} /></label>{" "}
-            <label>{tt("Nischen oder Sicherheitsraum vorhanden")}{" "}<JaNein anker="projektierung-weitere-tunnel-nischen" wert={optionen.tunnel.nischen} gesperrt={gesperrt} worte={JA_NEIN.map((x) => tt(x))} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "nischen", v)} /></label>
-          </>}
+          <label className="chk"><input type="checkbox" data-anker="projektierung-weitere-tunnel-an" disabled={gesperrt} checked={Boolean(optionen.tunnel)} onChange={(e) => setzen("tunnel", e.target.checked ? {} : undefined)} />{" "}{tt("Die Arbeitsstelle liegt in einem Tunnel oder in dessen Nähe")}</label>{" "}
+          {optionen.tunnel && <div className="fgrid">
+            <label>{tt("Tunnel von [km]")}<ZahlFeld anker="projektierung-weitere-tunnel-von" wert={optionen.tunnel.kmVon} gesperrt={gesperrt} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "kmVon", v)} /></label>{" "}
+            <label>{tt("Tunnel bis [km]")}<ZahlFeld anker="projektierung-weitere-tunnel-bis" wert={optionen.tunnel.kmBis} gesperrt={gesperrt} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "kmBis", v)} /></label>{" "}
+            <label>{tt("Nischen oder Sicherheitsraum vorhanden")}<JaNein anker="projektierung-weitere-tunnel-nischen" wert={optionen.tunnel.nischen} gesperrt={gesperrt} worte={JA_NEIN.map((x) => tt(x))} onWert={(v) => teilSetzen("tunnel", optionen.tunnel, "nischen", v)} /></label>
+          </div>}
         </div>
       </div>
     </section>
