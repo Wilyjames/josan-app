@@ -1,6 +1,27 @@
-# INVENTAIRE EXHAUSTIF des clés read_from lues par le gel 4672bbf22b (CTRL, 2026-11-16T09:16:25Z)
+# INVENTAIRE EXHAUSTIF des clés read_from — v3 (CTRL, 2026-11-16T09:43:37Z) — gel 4672bbf22b + hotfix 8b2c35a640
 
 Demande : M4 iule (09:12Z), phrase du propriétaire « Tu es sûr de n'avoir rien oublié d'allumer ? ».
+
+## v3 (2026-11-16T09:43:37Z) : ce qui change (M4 jcvr, M6 yddn, DIAG 6wwl)
+- **Scanner v3** : outils-ctrl/inventaire-cles.cjs, sur 8b2c35a640. 443 chaînes client. Il voit maintenant :
+  - (1) les constantes importées sous un autre nom ;
+  - (2) les constantes `*_SCHALTER` exportées et lues ailleurs (ln:*, dokument:*, ma:heute_karte, ma:startpunkt_meldung, perf:ma_heute_wartet, rechte:menue_erst_nach_tabelle, anmeldung:speicher_voll_raeumen) ;
+  - (3) les listes `*SCHALTER*`/`*LESER*` (Object.freeze([...]), new Set) ;
+  - (4) les accès par propriété `readFromKarte().x`, `read_from.x`, `konfig.x`, `value.x` ;
+  - (5) les valeurs non-chaîne (`=== true`) ;
+  - (6) les clés construites, `"préfixe." + param` ou `` `préfixe.${param}` ``, dans un lecteur, avec les arguments littéraux des appels.
+- **Résultat contre l'inventaire v2, VAGUES-43, CLASSEMENT-53 et la carte prod** : 35 chaînes nouvelles. Une seule est une vraie clé.
+  - `geld_sicht.doku` (geldSicht.js:35-36 `=== "ein"`, lue l.61) : **HORS**, famille geld_sicht (voir plus bas).
+  - 20 noms de RPC (frische.js:100 TEAM_LESER), 7 domaines temps réel (echtzeitKarte.js:227 ECHTZEIT_OHNE_LESER), 2 droits Kraftstoff (KRAFTSTOFF_LESERECHTE) : **PAS UNE CLÉ**.
+  - `muster`, `rundung` (objet konfig Lohn, pas read_from) et `size`, `slice`, `values` (méthodes de Map/Array) : **PAS UNE CLÉ**.
+- **Clés lues par propriété (M6 yddn)** :
+  - `archive_auf_abruf` (planung.js:133, `=== true`, booléen JSON) : V5 seulement avec une fiche, sinon 44 (M4 2bi8). Reco CTRL : **44**.
+  - `verlauf_marke` (verlaufMarke.js:49) et `verlauf_nutzung` (verlaufNutzung.js:61) : coupe-circuits `=== "aus"`, **HORS**.
+- **geld_sicht.<teil>** : les valeurs de teil sont GELD_SICHT_TEILE (geldSicht.js:32) = material, vorschuss, potenzial, doku. Les 4 clés `geld_sicht.*` s'allument avec `"ein"`. material = UK-14 ABANDON ; vorschuss, potenzial et doku = HORS, à instruire au 44.
+- **Contre-liste M4 (53)** : classée dans contre-m4/CLASSEMENT-53.md (12 POSER, 16 HORS, 25 PAS UNE CLÉ). **0 chaîne non classée.**
+- **Citations corrigées** : les 10 lignes à drapeau automatique ont été relues contre DECISIONS. 9 étaient fausses. Elles sont corrigées dans la table : l.33, 35, 63, 70, 75, 120, 123, 159, 211. Seule l.206 (UK-05, « après 43 », DECISIONS:221) était juste.
+  - À signaler : `fuhrpark:schaden_jedes_fahrzeug` a une décision d'allumage (n°7, train 38). Elle est absente de prod, donc c'est un GESTE du propriétaire en attente.
+- Limite qui reste : une clé construite hors d'un lecteur reconnu (préfixe + variable dans une fonction sans nom de lecteur) peut manquer.
 
 ## Méthode (reproductible)
 - **Client** : `node travail/M4/controle/outils-ctrl/inventaire-cles.cjs <worktree au gel>` — analyse AST (espree) de src/ hors bancs : appels de lecteurs (schalterAn, luAn, lohnMineurAn, lohnEntscheidAn, smartSchalterAn, *SchalterAn, modusFuer, backendFuer, kvAus, schreibZeile, liesZeile…) avec argument littéral OU constante résolue ; accès `konfig[…]`/`karte[…]`/`readFrom…[…]` ; dictionnaires `*SCHALTER*`/`*MINEURS*`. Contrôle : il retrouve les 3 clés Projekte de M4, kvs:dokumente (modusFuer), material:stueck_familien, les clés via luAn / lohnSchalter1114.
@@ -30,9 +51,9 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 |---|---|---|---|---|---|---|---|
 | `abschluss.durchfuehrung_pflicht` | appel:schalterAn | src/modules/lohn/components/LohnBereich.jsx:553 | abschluss-durchfuehrung-pflicht.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
 | `abschluss.erzwungen_mit_notiz` | appel:schalterAn | src/modules/abschluss/repository.js:450 | abschluss-erzwungen-mit-notiz.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
-| `abschluss.laufender_monat_zu` | appel:schalterAn | src/modules/abschluss/repository.js:462 | abschluss-laufender-monat-zu.md | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:293) |
+| `abschluss.laufender_monat_zu` | appel:schalterAn | src/modules/abschluss/repository.js:462 | abschluss-laufender-monat-zu.md | non | `"an"` | **HORS** | v3 : citation corrigée. DECISIONS:293 dit « ST-04 COUVERT pour l'écran : la clôture du mois courant est déjà refusée au gel ». C'est le COMPORTEMENT, pas un refus de la clé. Reste HORS : le geste est déjà au gel (MonatsAbschluss.jsx:181). |
 | `abschluss:lohnkosten_beim_abschluss` | appel:schalterAn | src/modules/statistik/lohnkosten.js:444 | abschluss-lohnkosten-beim-abschluss.md | oui | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
-| `abwesenheit:krank_df_zuruecknehmen` | appel:schalterAn | src/modules/abwesenheit/krankDfSchalter.js:14 | abwesenheit-krank-df-zuruecknehmen.md | non | ? | **HORS** | drapeau plan : après 43 (M4/plan/DECISIONS-PROPRIETAIRE.md:160) |
+| `abwesenheit:krank_df_zuruecknehmen` | appel:schalterAn | src/modules/abwesenheit/krankDfSchalter.js:14 | abwesenheit-krank-df-zuruecknehmen.md | non | ? | **À TRANCHER (paie)** | v3 : citation corrigée. DECISIONS:160 dit « derrière une clé AUS, AUS = la prod d'aujourd'hui ». Ce n'est pas « après 43 ». |
 | `abwesenheit:zurueck_ehrlich` | appel:luAn | src/modules/abwesenheit/repository.js:260 | abwesenheit-zurueck-ehrlich.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `anforderungen.antwort_vor_ort` | appel:schalterAn | src/modules/anforderungen/fuerDichAnsicht.js:67 | anforderungen-antwort-vor-ort.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `anforderungen.austritt_filter` | appel:schalterAn | src/modules/anforderungen/components/DispoAnforderungen.jsx:50 | anforderungen-austritt-filter.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
@@ -60,19 +81,19 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `durchfuehrung.wiederoeffnen_mit_grund` | appel:schalterAn | src/modules/durchfuehrung/kontrolle.js:243 | durchfuehrung-wiederoeffnen-mit-grund.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `ecrire:direkt_part` | cmp:ein | src/supabase.js:1204 | ecrire-direkt-part.md | non | `"ein"` | **HORS** | drapeau plan : refus (M4/plan/PLAN-5-RATTRAPAGE.md:87) |
 | `entscheidungen:quelle_label` | appel:schalterAn | src/modules/koordination/components/Entscheidungsfeld.jsx:720 | entscheidungen-quelle-label.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:1405 |
-| `eventlog` | appel:schreibZeile | src/lib/verlaufTabelle.js:249 | ETAT-CIBLE.json | oui | ? | **HORS** | drapeau plan : exclu,refus (M4/plan/DECISIONS-PROPRIETAIRE.md:87) |
+| `eventlog` | appel:schreibZeile | src/lib/verlaufTabelle.js:249 | ETAT-CIBLE.json | oui | ? | **PAS UNE CLÉ ?** | v3 : citation corrigée. DECISIONS:87 parle du registre c-eventlog (trg_12), pas d'une exclusion. À revoir : eventlog est un domaine de stockage. |
 | `fahrgemeinschaft:handfahrten_ma` | appel:schalterAn | src/legacy/App.jsx:20188 | fahrgemeinschaft-handfahrten-ma.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `fahrgemeinschaft:plaetze_deckel` | appel:fgSchalter | src/modules/fahrgemeinschaft/repository.js:122 | fahrgemeinschaft-plaetze-deckel.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `fahrgemeinschaft_register_recht` | appel:schalterAn | src/modules/fahrgemeinschaft/repository.js:108 | fahrgemeinschaft-register-recht.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `flotte:fuelwk_treffpunkt` | appel:fuelwkSchalterAn | src/lib/geld.js:626 | flotte-fuelwk-treffpunkt.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:177 |
 | `fuhrpark.fiche_fassung` | cmp:ein | src/modules/fuhrpark/repository.js:2084 | fuhrpark-fiche-fassung.md | oui | `"ein"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `fuhrpark:bedarf_glocke` | appel:schalterAn | src/modules/fuhrpark/planBedarf.js:196 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
-| `fuhrpark:bussgeld_abzug` | appel:schalterAn | src/modules/fuhrpark/bussgeld.js:33 | fuhrpark-bussgeld-abzug.md | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:142) |
+| `fuhrpark:bussgeld_abzug` | appel:schalterAn | src/modules/fuhrpark/bussgeld.js:33 | fuhrpark-bussgeld-abzug.md | non | `"an"` | **À TRANCHER (paie)** | v3 : citation corrigée. DECISIONS:142 dit « derrière fuhrpark:bussgeld_abzug AUS, n'entre pas sans clé ». Ce n'est pas un refus. |
 | `fuhrpark:fuehrerschein_nur_lesen` | appel:schalterAn | src/modules/fuhrpark/components/FuhrparkBereich.jsx:951 | fuhrpark-fuehrerschein-nur-lesen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:20574 |
 | `fuhrpark:fz02_fristen_glocken` | appel:schalterAn | src/modules/fuhrpark/fz02Schalter.js:12 | fuhrpark-fz02-fristen-glocken.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `fuhrpark:fz04_tuev_grenzen` | appel:schalterAn | src/modules/fuhrpark/tuevNeu.js:12 | fuhrpark-fz04-tuev-grenzen.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `fuhrpark:gf11_reparatur_freigabe` | appel:schalterAn | src/modules/fuhrpark/reparaturFreigabe.js:28 | fuhrpark-gf11-reparatur-freigabe.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `fuhrpark:schaden_jedes_fahrzeug` | appel:schalterAn | src/modules/fuhrpark/schadenMelden.js:45 | ETAT-CIBLE.json | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:357) |
+| `fuhrpark:schaden_jedes_fahrzeug` | appel:schalterAn | src/modules/fuhrpark/schadenMelden.js:45 | ETAT-CIBLE.json | non | `"an"` | **GESTE EN ATTENTE** | v3 : citation corrigée. DECISIONS:357 DÉCIDE l'allumage (n°7) : STAGING seul, puis preuve de la fiche par le PROPRIÉTAIRE, puis prod. La clé est absente de prod : le geste du propriétaire est en attente. |
 | `fuhrpark:team_sicht` | appel:rollenSchalterAn | src/lib/roles.js:570 | ETAT-CIBLE.json | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:22 |
 | `geraet:berechtigungen` | cmp:an | src/modules/geraet/berechtigungen.js:22 | geraet-berechtigungen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `gf:cockpit_periode` | appel:schalterAn | src/modules/koordination/gfPeriode.js:25 | gf-cockpit-periode.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:229 |
@@ -117,10 +138,10 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `lohn_nachweis_festsatz_zeile` | appel:schalterAn | src/modules/lohn/nachweisFestsatz.js:30 | lohn-nachweis-festsatz-zeile.md | non | `"an"` | **À TRANCHER (paie)** | M5 : écart nommé requis |
 | `lohnsaetze` | appel:lohnZeileAn | src/lib/lohnsaetze.js:1174 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : arbzg,refus (M4/plan/CONSIGNE-PLAN.md:15) |
 | `ma.psa_unterschrift_streng` | appel:schalterAn | src/modules/ma/MeineUnterschriften.jsx:16 | ma-psa-unterschrift-streng.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `ma:homonym_kein_namensrueckfall` | appel:schalterAn | src/modules/bestaetigung/homonymSchluessel.js:25 | ETAT-CIBLE.json | non | ? | **HORS** | drapeau plan : après 43 (M4/plan/DECISIONS-PROPRIETAIRE.md:156) |
+| `ma:homonym_kein_namensrueckfall` | appel:schalterAn | src/modules/bestaetigung/homonymSchluessel.js:25 | ETAT-CIBLE.json | non | ? | **À TRANCHER** | v3 : citation corrigée. DECISIONS:156 = OUI à 433735 sous cette clé (conditions : banc homonymes, quatre yeux). Rien ne dit « après ». |
 | `ma:meine_meldungen` | appel:schalterAn | src/legacy/App.jsx:20188 | ma-meine-meldungen.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/DECISIONS-PROPRIETAIRE.md:362 |
 | `ma:nur_ansicht_ohne_tuer` | appel:schalterAn | src/modules/audit/components/MaAbweichungMelden.jsx:177 | ma-nur-ansicht-ohne-tuer.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `ma:schutz_kontoart` | appel:schalterAn | src/lib/rechteMaSpalte.js:18 | ETAT-CIBLE.json | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:179) |
+| `ma:schutz_kontoart` | appel:schalterAn | src/lib/rechteMaSpalte.js:18 | ETAT-CIBLE.json | non | `"an"` | **À TRANCHER (droit)** | v3 : citation corrigée (DIAG 6wwl). DECISIONS:179 dit « 433010 et 433130 sont ACCEPTÉES ». Ce n'est pas un refus. Si elle est posée : V5b, une à la fois. |
 | `material.ausgabe_lot` | cmp:ein | src/modules/material/baustellenQr.js:228 | material-ausgabe-lot.md | oui | `"ein"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `material.fiche_fassung` | cmp:ein | src/modules/material/repository.js:3726 | material-fiche-fassung.md | oui | `"ein"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `material.ma_verlust_melden` | cmp:ein | src/modules/material/verlustNachtraeglich.js:148 | material-ma-verlust-melden.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
@@ -156,7 +177,7 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `planung:edit_monat_zu` | appel:stammSchalterAn | src/legacy/App.jsx:7917 | planung-edit-monat-zu.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `planung:globale_demo_kv` | appel:g13SchalterAn | src/data/repositories/planung.js:2056 | planung-globale-demo-kv.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-5-RATTRAPAGE.md:86 |
 | `planung:globale_demo_sperre` | appel:g13SchalterAn | src/modules/demo/global.js:1090 | planung-globale-demo-kv.md | non | ? | **À TRANCHER** | fiche SANS Zurück ; plan M4/controle/VERLAUF-CTRL.md:8472 |
-| `planung:kaskade_foto_h3` | appel:schalterAn | src/lib/kaskadeFotoH3.js:36 | planung-kaskade-foto-h3.md | non | `"an"` | **HORS** | drapeau plan : refus (M4/plan/DECISIONS-PROPRIETAIRE.md:310) |
+| `planung:kaskade_foto_h3` | appel:schalterAn | src/lib/kaskadeFotoH3.js:36 | planung-kaskade-foto-h3.md | non | `"an"` | **À TRANCHER** | v3 : citation corrigée. DECISIONS:310 = F8 sous une clé AUS, « au 42 rien ne sort ». Ce n'est pas un refus. |
 | `planung:lokaler_flag_nur_ohne_team` | cmp:ein | src/data/repositories/planung.js:2009 | planung-lokaler-flag-nur-ohne-team.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `postfach:lohn` | cmp:an | src/modules/lohn/lohnPostfach.js:23 | postfach-lohn.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
 | `postfach:unterkunft` | cmp:an | src/modules/unterkunft/unterkunftPostfach.js:19 | postfach-unterkunft.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
@@ -208,7 +229,7 @@ md5 PRÉ-CALCULÉS si elles entrent en V1 : V1 **801220a38c1e** · V2 c8ef21ace8
 | `unterkunft:schreibrechte` | appel:schalterAn | src/modules/unterkunft/ukSchreibRechte.js:31 | - | - | ? | **À TRANCHER** | SANS fiche ; plan M4/controle/PORTEURS-PASSE3.md:72 |
 | `unterkunft:zahlung_monat_fallback` | appel:schalterAn | src/modules/unterkunft/repository.js:120 | - | - | ? | **HORS** | ni fiche ni plan → à instruire (44) |
 | `unterweisung:nur_eigene` | appel:schalterAn | src/lib/unterweisungSchalter.js:6 | unterweisung-nur-eigene.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; hors plan |
-| `verlauf.ein_lesen` | appel:schalterAn | src/lib/verlaufTabelle.js:343 | verlauf-ein-lesen.md | non | `"an"` | **HORS** | drapeau plan : abandon (M4/plan/DECISIONS-PROPRIETAIRE.md:184) |
+| `verlauf.ein_lesen` | appel:schalterAn | src/lib/verlaufTabelle.js:343 | verlauf-ein-lesen.md | non | `"an"` | **À TRANCHER** | v3 : citation corrigée (DIAG 6wwl). DECISIONS:184 = « fiche docs/schalter par VERLAUF » et 207 = « migration: null + fiche, OUI ». Ce n'est pas un abandon. |
 | `verlauf:archiv_tabelle` | cmp:an | src/lib/verlaufArchivTabelle.js:25 | verlauf-archiv-tabelle.md | non | `"an"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-2-DROITS-SERVEUR.md:186 |
 | `verwaltung:ablauf_j7_hoch` | appel:schalterAn | src/modules/verwaltung/ablaufPrioritaet.js:21 | verwaltung-ablauf-j7-hoch.md | oui | `"an"` | **À TRANCHER** | fiche + Zurück ; hors plan |
 | `verwaltung:av02_bestandsschutz_erneuerung` | cmp:ein | src/modules/verwaltung/bestandsschutzErneuerung.js:30 | verwaltung-av02-bestandsschutz-erneuerung.md | non | `"ein"` | **À TRANCHER** | fiche SANS Zurück ; plan M4/plan/PLAN-4-GF-SMART-PROJEKT-METIER.md:20 |
