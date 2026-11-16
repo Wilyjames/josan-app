@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero · B10 : un bouton qui refuse dit pourquoi (banc src/__tests__/audit-knopf-ohne-grund.test.js) — mots deja a l ecran de ce fichier (l.137 et l.145 "Vorschau", l.137 "Grund (Pflicht)", l.138 la case "Ich habe die Änderung gelesen und will sie"), aucun calcul ni ecriture de paie touche
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // C11 (15.11.2026) : le champ de date de la maison, pose sur une ligne existante pour ne decaler aucun numero · B10 : un bouton qui refuse dit pourquoi (banc src/__tests__/audit-knopf-ohne-grund.test.js) — mots deja a l ecran de ce fichier (l.137 et l.145 "Vorschau", l.137 "Grund (Pflicht)", l.138 la case "Ich habe die Änderung gelesen und will sie"), aucun calcul ni ecriture de paie touche
 import { heuteIso } from "../../../lib/dates.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
@@ -126,11 +126,11 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
                     <tr key={`${e.id}-a`}><td /><td colSpan={4}>
                       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                         {e.typ === "liste"
-                          ? <select className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")}><option value="">—</option>{(e.optionen || []).map((o) => <option key={o} value={o}>{o}</option>)}</select>
+                          ? <JosanWahl className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")}><option value="">—</option>{(e.optionen || []).map((o) => <option key={o} value={o}>{o}</option>)}</JosanWahl>
                           : e.typ === "datum"
                           ? <DatumFeld className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")} />
                           : e.typ === "schalter"
-                          ? <select className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")}><option value="">—</option><option value="an">{tt("an")}</option><option value="aus">{tt("aus")}</option></select>
+                          ? <JosanWahl className="inp" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")}><option value="">—</option><option value="an">{tt("an")}</option><option value="aus">{tt("aus")}</option></JosanWahl>
                           : <input className="inp w-menge" inputMode="decimal" value={form.wert} onChange={(ev) => setForm({ ...form, wert: ev.target.value })} aria-label={tt("Neuer Wert")} />}
                         <input className="inp" type="month" min={ersterOffen || undefined} value={form.gueltigAb} onChange={(ev) => setForm({ ...form, gueltigAb: ev.target.value })} aria-label={tt("Gültig ab")} />
                         <input className="inp w-text" value={form.grund} onChange={(ev) => setForm({ ...form, grund: ev.target.value })} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} />
