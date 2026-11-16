@@ -1,0 +1,78 @@
+/* ============================================================
+   HF6 (16.11.2026, DIAG) — TEAM DISPO « PREMIUM ». Voir teamPremium.js.
+   RÈGLE DU FICHIER : chaque sélecteur commence par
+   #komm-maquette×7.teamapp[data-tp-…] (ou [data-theme=dark] devant) : 7 identifiants, un de plus que la règle la plus forte de Team (6, kommRahmen.css). Sans
+   l'attribut (clé AUS), rien ne s'applique. Le banc
+   src/__tests__/hf6/hf6-teamdispo-premium.test.js le vérifie règle par règle.
+   Jetons : ceux de la maison (--tinte, --tx-muted, --flaeche, --linie,
+   --akzent, --grund), qui basculent déjà en sombre.
+   ============================================================ */
+
+/* ---------- HF6.0 · BASIS : jetons communs ---------- */
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis]{
+  --tp-ink:var(--tinte);
+  --tp-muted:var(--tx-muted);
+  --tp-line:color-mix(in srgb,var(--linie) 70%,transparent);
+  --tp-hover:color-mix(in srgb,var(--tinte) 4%,transparent);
+  --tp-sel:color-mix(in srgb,var(--wa-knopf,var(--akzent)) 10%,transparent);
+  --tp-badge-bg:color-mix(in srgb,var(--wa-knopf,var(--akzent)) 15%,var(--flaeche));
+  --tp-badge-fg:var(--wa-knopf,var(--akzent));
+  --tp-r:10px;
+  --tp-av:36px;
+  --tp-fs-titel:15px;
+  --tp-fs-text:13px;
+  --tp-fs-klein:12px;
+  --tp-fs-mini:11px;
+}
+
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis]{--tp-badge-bg:color-mix(in srgb,var(--wa-knopf,var(--akzent)) 34%,var(--flaeche));--tp-badge-fg:color-mix(in srgb,var(--wa-knopf,var(--akzent)) 35%,var(--tinte));--tp-hover:color-mix(in srgb,var(--tinte) 6%,transparent)}
+
+/* ---------- HF6.0 · BASIS : la barre d'onglets du haut (#rail) ---------- */
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail{box-shadow:inset 0 -1px 0 var(--tp-line)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb{background:transparent;box-shadow:none;transition:background-color .15s ease,color .15s ease}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb:hover{background:var(--tp-hover)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb .rpill{background:transparent;box-shadow:none;color:var(--tp-muted)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb svg{width:18px;height:18px;stroke-width:1.7}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb .lb{font-size:var(--tp-fs-klein);font-weight:500;letter-spacing:.01em;color:var(--tp-muted)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb .c{min-width:16px;height:16px;padding:0 5px;border:0;border-radius:999px;font-size:10px;font-weight:600;line-height:16px;background:var(--tp-badge-bg);color:var(--tp-badge-fg);box-shadow:0 0 0 2px var(--grund)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb .c[data-r]{background:var(--st-gefahr);color:var(--tm-auf-nacht)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb[aria-current="true"]{background:transparent;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb[aria-current="true"] .rpill{background:var(--tp-sel);border-radius:8px;color:var(--tp-ink)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb[aria-current="true"] .lb{color:var(--tp-ink);font-weight:600}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb[aria-current="true"] .c{background:var(--tp-badge-bg);color:var(--tp-badge-fg)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb[aria-current="true"] .c[data-r]{background:var(--st-gefahr);color:var(--tm-auf-nacht)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis] .rail .rb:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}
+
+/* ---------- HF6.1 · POSTFACH ---------- */
+/* l'en-tête « Zurück / Postfach » */
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .km-voll-knopf{font-size:var(--tp-fs-text);font-weight:500;color:var(--tp-muted)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .km-voll-knopf:hover{color:var(--tp-ink);background:var(--tp-hover)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .lh h1{font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--tp-ink)}
+/* « Angemeldet als » et « Wer liest mit? » */
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-role{gap:8px}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-role .sel{height:26px;padding:0 10px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px var(--tp-line);font-size:var(--tp-fs-klein);color:var(--tp-ink)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-role small{font-size:var(--tp-fs-klein);color:var(--tp-muted)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .rq-lead{font-size:var(--tp-fs-klein);color:var(--tp-muted);padding-bottom:12px}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .km-post-erkl{font-size:var(--tp-fs-klein);font-weight:500}
+/* le groupe par personne : en-tête léger */
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-h{padding:16px 16px 6px;border-top:1px solid var(--tp-line);background:transparent;gap:12px}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-h .av{--s:32px;width:32px;height:32px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--ab,var(--akzent)) 16%,var(--flaeche));color:color-mix(in srgb,var(--ab,var(--akzent)) 75%,var(--tinte));box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-h b{font-size:14px;font-weight:600;color:var(--tp-ink)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-h small{font-size:var(--tp-fs-klein);color:var(--tp-muted)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-akte{padding:4px 10px;font-size:var(--tp-fs-klein);font-weight:500;color:var(--tp-ink);box-shadow:inset 0 0 0 1px var(--tp-line);background:transparent}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-akte:hover{background:var(--tp-hover)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-akte svg{width:14px;height:14px}
+/* les lignes de rubrique */
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t{min-height:60px;padding:8px 16px 8px 20px;border-radius:var(--tp-r);margin:0 8px;gap:12px;background:transparent}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t+.row.pf-t{box-shadow:0 -1px 0 var(--tp-line)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t:hover{background:var(--tp-hover)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t .av{--s:var(--tp-av);width:var(--tp-av);height:var(--tp-av);flex:0 0 var(--tp-av);box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t .av.km-abt{background:color-mix(in srgb,var(--ab) 13%,var(--flaeche));color:color-mix(in srgb,var(--ab) 85%,var(--tinte))}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t .av svg{width:18px;height:18px}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t .nm{font-size:var(--tp-fs-titel);font-weight:600;color:var(--tp-ink)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t .pv{font-size:var(--tp-fs-text);color:var(--tp-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t .tm{font-size:var(--tp-fs-mini);font-weight:400;color:var(--tp-muted)}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t.unread .tm{color:var(--tp-badge-fg);font-weight:600}
+#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t .badge{min-width:18px;height:18px;padding:0 6px;font-size:var(--tp-fs-mini);font-weight:600;line-height:18px;background:var(--tp-badge-bg);color:var(--tp-badge-fg)}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .row.pf-t .av.km-abt{background:color-mix(in srgb,var(--ab) 24%,var(--flaeche));color:color-mix(in srgb,var(--ab) 55%,var(--tinte))}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-postfach] .pf-h .av{background:color-mix(in srgb,var(--ab,var(--akzent)) 26%,var(--flaeche));color:color-mix(in srgb,var(--ab,var(--akzent)) 50%,var(--tinte))}
