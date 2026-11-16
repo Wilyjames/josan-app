@@ -68,7 +68,7 @@ Chacun est listé dans son fichier source, avec qui le fait. À signaler : 40 P2
 - Pour le 44, non inventoriés ici : les interrupteurs hors read_from (VITE_RECHTE_RT_SITZUNG, VITE_DATUM_STRENG, VITE_DUPLIKAT_NACH_SPEICHERN, VITE_MA_SCHLANK, rechte_nur_aktives_profil, kollision_spur, waechter_uhr) et environ 30 clés livrées qui restent éteintes après V6 (liste A.3 de Fable).
 
 ## 10:59Z — corrections après le contrôle Fable M4 (125n, DECISIONS § « Contrôle Fable M4 »), relues par CTRL dans le code
-- **Écran mort** : App.jsx:654 \`const MQ_PROFIL=true\`, et l.20045, 20053, 20057 \`!MQ_PROFIL&&\`. Conséquence : MaProfil, MaUnterkunftPanel et MaFahrgemeinschaftPanel ne sont jamais montés.
+- **Écran mort** : App.jsx:654 `const MQ_PROFIL=true`, et l.20045, 20053, 20057 `!MQ_PROFIL&&`. Conséquence : MaProfil, MaUnterkunftPanel et MaFahrgemeinschaftPanel ne sont jamais montés.
   - 41 P3 P60, 41 P3 P64 et 41 P4 FZ-08 passent de LIVRÉ ÉTEINT à **MANQUANT → 44**.
   - 41 P4 FZ-09 passe de LIVRÉ ÉTEINT à **PARTIEL → 44**.
 - **LIVRÉ EN PARTIE** : 11 points passent de MANQUANT à **PARTIEL → 44** : P1 P54, 41 P3 P44, P47, P57 (part A sans effet, écran mort), P58, P78, 41 P4 VW-04, 42 P2 B14, 42 P2 I5 (sans effet), 42 P3 P90, 42 P3 P94.
