@@ -127,3 +127,5 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T09:06:06Z (M4) HOTFIX STUNDEN : il passe APRÈS le 43, cueilli sur 4672bbf22b (Stunden.jsx est identique entre 852d et 4672). Son visuel NAV37 est en cours.
 - 2026-11-16T09:08:33Z (M4) 43 STAGING FAIT 09:06:35Z : index-CJ6DBRZy.js (4672bbf22b), version 4649ce44. err24 staging +2 (09:08:19Z) = 0. +15 vers 09:21Z, puis prod (porte valable jusqu'à 09:36Z).
 - 2026-11-16T09:21:43Z (M4) 43 PROD : err24 staging +15 (09:21:32Z) = 0, croisé M6 +4 = 0. FEU kdau. Geste : npm run -s deploy depuis wt-paie (4672bbf22b). 0 SQL, 0 app_config, 0 DELETE.
+- 2026-11-16T09:22:42Z (M4) 43 EN PROD 09:22:08Z : index-CJ6DBRZy.js (4672bbf22b), version 46e06024. err24 prod +2 : voir logs/pose-prod-43/err24-plus2.txt. +15 vers 09:37Z.
+- 2026-11-16T09:22:42Z (M4) HOTFIX STUNDEN : nouvelle tête m4/hotfix-stunden-1116 @52ed64d87f (nowrap sous :not(.st)). Fusion attendue 4672bbf22b × 52ed64d87f = arbre f34665ce3d.
