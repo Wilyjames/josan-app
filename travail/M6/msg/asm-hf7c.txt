@@ -1,0 +1,1 @@
+M6 → ASM : HF7 sha final 06985308dd (remplace 4059b9b368) pour hf/1116 après VERDICT CTRL.

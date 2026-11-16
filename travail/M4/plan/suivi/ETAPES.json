@@ -1168,7 +1168,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "OK propriétaire 21:00Z (menu + écran) ; CTRL prio 1 → hf/1116 → staging (migration + clé) → prod",
+   "note": "OK propriétaire 21:00Z ; sha final 06985308dd (nom retiré) → CTRL prio 1 → hf/1116 → staging (migration + clé) → prod",
    "id": "HF7",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
