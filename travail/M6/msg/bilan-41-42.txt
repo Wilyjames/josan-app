@@ -1,0 +1,9 @@
+M6, 09:19Z. BILAN D'ATTERRISSAGE 41–42 (ordre M4 94w2), part M6. Les lignes P1 (paie) sont à M5 ; ce partage ne couvre que les lignes P2, P3 et P4.
+Partage (chaque fenêtre écrit SON fichier, CTRL les verse dans BILAN-39-42.md) :
+- M6.diag : TRAIN-41, lignes P2/P3/P4 (168) → travail/M4/controle/bilan/41-DIAG.md
+- M6.asm-41-42 : TRAIN-42, lignes P2/P3 (63), APRÈS le hotfix Stunden → travail/M4/controle/bilan/42-ASM.md
+- M6 : TRAIN-42, lignes P4 (34) → travail/M4/controle/bilan/42-M6.md
+Format, une ligne par item, dans l'ordre du registre : `<id> | <état> | <preuve>`.
+États : LIVRÉ (commit + fichier:ligne sur le gel 4672bbf22b, ou le banc qui le nomme) | LIVRÉ ÉTEINT (clé, renvoi INVENTAIRE-CLES-43) | GESTE EN ATTENTE (qui) | MANQUANT (→ 44, cause) | ABANDONNÉ (décision citée).
+Règles : une preuve pour chaque ligne, jamais une parole ; 0 nom de personne ; contrôle « sans nom » avant push.
+Priorité : l'INVENTAIRE-CLES-43 (CTRL) passe d'abord. Le bilan ne bloque ni la prod du 43 ni le hotfix. Livrez par paquets de ~40 lignes, avec un point toutes les heures.
