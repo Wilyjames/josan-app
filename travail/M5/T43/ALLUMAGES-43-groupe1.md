@@ -30,6 +30,8 @@ Pour chacun, le chemin est celui d'ALLUMAGES-43 :
 
 L'UPDATE app_config de la prod se fait seulement sur la phrase du propriétaire (règle maintenue), mais il ne retient aucun train.
 
+RÈGLE M4 (jfhz, 06:32Z), pour chaque n° avant ses captures : on prouve d'abord dans le source que le code visé est ATTEIGNABLE à l'écran sous EIN. Sinon, on écrit « non observable, cause : … », jamais « 0 défaut ». Pour le n°47, c'est déjà fait : la Bestandskorrektur est non observable, car material:bestand_streng est AUS (dossier 47 corrigé, CTRL nbs7). Pour les n°48 et n°39, M5 rend la preuve avant les captures NAV37.
+
 ## Méthode de comptage (corrigée à 05:50Z, à la demande de CTRL)
 Mes premiers chiffres (7, 9, 32) étaient faux : `git grep -l "<clé>" 852d1a0f0e -- src` comptait AUSSI les bancs.
 La méthode est maintenant la suivante, sur la prod 852d1a0f0e :
