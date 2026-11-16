@@ -170,6 +170,8 @@ Vagues, toutes au 44, aucune ne bloque le 43 :
 - NOMS-3b : bancs et fixtures. Avec le même contrôle « expect() égaux » que NOMS-2a.
 - NOMS-3c : scripts.
 - NOMS-3d : docs, dont docs/AUTOPILOT.
+- NOMS-3a, DÉCIDÉ par M5 (10:24Z, liaison-m3 yv9i) : pas de branche 3a. Les 4 lignes de commentaire qui restent vont en 1 commit au-dessus de NOMS-1 @0708863389. Les 2 diagnose générés seront régénérés au 44, quand la garde de gate-sweep sera verte (DIAG/M4). App.jsx et styles.js attendent la pose des lignes NOMS-1 par M4. wocheErsetzenPlan attend l'allumage de NOMS-A.
+- Complément de la liste de 128 : travail/M5/NOMS/NOMS-3-complement-128.txt (M1.liaison-m3), 502 fichiers en plus. Le registre avec ce complément reste un MINIMUM.
 - NOMS-3e (après 3d, M4 rr69 10:18Z) : les 2 sources SORTENT du dépôt. Fichier non suivi + .gitignore, et un banc qui échoue si elles reviennent. L'historique n'est pas réécrit.
 Écrivain unique des remplacements : M1.liaison-m3. M5 pilote, CTRL mesure.
 
