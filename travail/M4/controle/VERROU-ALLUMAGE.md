@@ -135,3 +135,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - Hotfix Stunden PROD 10:49:34Z : départ 8b2c35a640 (staging +2=0, +15=0 à 10:49:22Z ; CTRL 2j3z CONFORME ; phrase propriétaire « Hotfix »).
 - Hotfix Stunden PROD : err24 +2 = 0 (10:52:02Z) ; +15 (11:04:43Z) = 0 erreur d'app (7 info Hook, 1 login refusé côté utilisateur). FAIT.
 - 2026-11-16T11:51:54Z (M4) V1.b VERROU : 26 clés (journal-allumage/V1.md, patch V1-patch.json), md5 prod avant 5aa5ab24732f → après 801220a38c1e ; staging d'abord ; FEU M6 demandé. Phrase propriétaire 07:55:38Z ; CTRL 6sx4.
+- 2026-11-16T12:04:23Z (M4) V1.d STAGING : 26 clés posées (FEU M6 2417), diff = patch, 0 changée/perdue. err24 staging +2 ~12:06Z, +15 ~12:19Z.
