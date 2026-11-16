@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433710_a19_chat_archiv_verrou_serveur.sql
+Contenu  : 134 lignes, dont 94 qui agissent
+Fonctions: chat_archiv_verrou_pruefen
+Registre : 20261113433710 · a19_chat_archiv_verrou_serveur (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : chat_archiv_verrou_pruefen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433710 inscrit dans supabase_migrations.schema_migrations, et relu.

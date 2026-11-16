@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433680_e4_azkeinstellungen_zeilen.sql
+Contenu  : 46 lignes, dont 13 qui agissent
+Fonctions: (aucune create or replace function)
+Registre : 20261113433680 · e4_azkeinstellungen_zeilen (inscrit APRES une application reussie)
+
+… application …
+appliqué. Relecture :
+Registre : 20261113433680 inscrit dans supabase_migrations.schema_migrations, et relu.

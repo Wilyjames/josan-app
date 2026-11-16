@@ -1,0 +1,12 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433810_p89_schicht_sicht_pro_zelle.sql
+Contenu  : 249 lignes, dont 182 qui agissent
+Fonctions: plan_sicht_pro_zelle_an, schicht_sicht_fuer_ma
+Registre : 20261113433810 · p89_schicht_sicht_pro_zelle (inscrit APRES une application reussie)
+État     : schicht_sicht_fuer_ma existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : plan_sicht_pro_zelle_an existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : schicht_sicht_fuer_ma existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433810 inscrit dans supabase_migrations.schema_migrations, et relu.

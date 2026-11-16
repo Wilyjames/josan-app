@@ -1,0 +1,19 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261115100400_e3_zeile_c_blob_aus.sql
+Contenu  : 541 lignes, dont 439 qui agissent
+Fonctions: kv_blob_aus_an, kv_zeilen_wert, kv_zeilen_wert_intern, kv_blob_aus_form_aus_zeilen, kv_blob_aus_hindernis, kv_blob_aus_setzen, kv_blob_aus_reparieren, kv_blob_aus_zurueck, kv_blob_aus_trg
+Registre : 20261115100400 · e3_zeile_c_blob_aus (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : kv_blob_aus_an existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : kv_zeilen_wert existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role, authenticated
+État     : kv_zeilen_wert_intern existe · security definer oui · search_path=public, pg_temp · execute: postgres
+État     : kv_blob_aus_form_aus_zeilen existe · security definer oui · search_path=public, pg_temp · execute: postgres
+État     : kv_blob_aus_hindernis existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : kv_blob_aus_setzen existe · security definer oui · search_path=public, pg_temp · execute: postgres
+État     : kv_blob_aus_reparieren existe · security definer oui · search_path=public, pg_temp · execute: postgres
+État     : kv_blob_aus_zurueck existe · security definer oui · search_path=public, pg_temp · execute: postgres
+État     : kv_blob_aus_trg existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261115100400 inscrit dans supabase_migrations.schema_migrations, et relu.

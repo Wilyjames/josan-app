@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433800_ks02_rueckzahlung_storniert_wieder.sql
+Contenu  : 91 lignes, dont 64 qui agissent
+Fonctions: kraftstoff_rueckzahlung_genehmigt_pruefen
+Registre : 20261113433800 · ks02_rueckzahlung_storniert_wieder (inscrit APRES une application reussie)
+État     : kraftstoff_rueckzahlung_genehmigt_pruefen existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+RIEN N'A ÉTÉ ÉCRIT. Pour poser la migration, réécrire la même ligne
+en ajoutant  --anwenden  à la fin.

@@ -1,0 +1,12 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433490_p94_sakra_ln_aendern.sql
+Contenu  : 187 lignes, dont 138 qui agissent
+Fonctions: ln_sakra_fassung_grund, app_state_ma_dokumente
+Registre : 20261113433490 · p94_sakra_ln_aendern (inscrit APRES une application reussie)
+État     : app_state_ma_dokumente existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+
+… application …
+appliqué. Relecture :
+État     : ln_sakra_fassung_grund existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+État     : app_state_ma_dokumente existe · security definer oui · search_path=public, pg_temp · execute: postgres, service_role
+Registre : 20261113433490 inscrit dans supabase_migrations.schema_migrations, et relu.

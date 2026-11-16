@@ -1,0 +1,11 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433745_p101_alle_entfernen_leitung.sql
+Contenu  : 90 lignes, dont 43 qui agissent
+Fonctions: team_alle_entfernen
+Registre : 20261113433745 · p101_alle_entfernen_leitung (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+… application …
+appliqué. Relecture :
+État     : team_alle_entfernen existe · security definer oui · search_path="" · execute: postgres, service_role, authenticated
+Registre : 20261113433745 inscrit dans supabase_migrations.schema_migrations, et relu.

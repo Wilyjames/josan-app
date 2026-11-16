@@ -1,0 +1,9 @@
+Monde    : staging
+Fichier  : /tmp/claude-0/-home-user-josan-app/650e19a6-a0cb-5dcc-b172-ea896d88bdda/scratchpad/mig42/20261113433720_a20_file_a1_claims.sql
+Contenu  : 155 lignes, dont 110 qui agissent
+Fonctions: app_state_a20_an, app_state_a20_rolle_fehlt, app_state_a20_datei_belegt
+Registre : 20261113433720 · a20_file_a1_claims (inscrit APRES une application reussie)
+État     : la ou les fonctions n'existent PAS encore dans ce monde
+
+RIEN N'A ÉTÉ ÉCRIT. Pour poser la migration, réécrire la même ligne
+en ajoutant  --anwenden  à la fin.
