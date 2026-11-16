@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **18:37Z : CONTRE-ORDRE (M6 l94j) + HF5 (M6 jq93) — les 28 clés de droits reviennent en POSER (prod rallumée 18:32:25Z), V5b RÉTABLIE (lignes d’avant 18:14Z, texte d’origine), mae:client RETIRÉE (HF5, aucune vague ce soir). Chaîne : V1 565 e3d68702b159 · V2 570 e966fd5820a4 · V3 607 f2249ab87f3f · V4 640 d1a1a47ca136 · V5 804 68eb27a5cd9e = prod-apres-R2-M6.json OCTET POUR OCTET · V5b.11/12 815 070b40f4bbfb · V6 828 cef7a7c4e5fc. Staging : 807 05cfc2964c18 (attendu, = M6) → V5b.11 818 c4e6f897422e → V6 831 3288451ab1ca (journal-allumage/staging-attendu-R2/). Tous les md5 d’avant 18:39Z sont caducs.**
 > **18:23Z : RETOUR DES DROITS (ordre du propriétaire, M6 n6g3) — 28 clés RETIRÉES (prod 18:20:59Z). Chaîne refaite : V1 561 819f225cb286 · V2 564 fd95888586c0 · V3 598 9fb53c10ae70 · V4 630 3b3344228ff1 · V5 777 68f39887f5e3 = prod-apres-retour-droits2-M6.json OCTET POUR OCTET · V6 790 6aa3aabc9485 ; staging 780 bf6df18c65a6 → V6 793 8ab2c28b2d7d (journal-allumage/staging-attendu-V6-CTRL.json). Tous les md5 d’avant 18:22Z sont caducs.**
 > **18:16Z : V5b ANNULÉE ENTIÈRE (ordre du propriétaire, M6 qf71 : « laisse les droits, ne touche rien ») — 11 clés de droits + porte e18_01 en ANNULÉE. V6 posée sur V5 : prod 805 4437a45f6aa1 → 818 17aae9467d6d ; staging 808 148e55da6264 → 821 073de22a5bed (journal-allumage/staging-attendu-V6-CTRL.json). V5 prod posée 18:04Z = 4437a45f6aa1 OCTET POUR OCTET. Aucune des 13 clés V6 ne change un droit (voir SUIVI).**
 > **17:47Z : RETOUR PROD GF (M6 gy2n, phrase du propriétaire) — gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES (V2). Chaîne refaite : V2 571 c8ef21ace887 … V4 641 d2b98aed4eaa = prod-apres-retour-gf-M6.json OCTET POUR OCTET ; V5 805 4437a45f6aa1 (= calcul M6) ; V5b.11/12 816 34f0a9eda1ff ; V6 829 8a23e6d47b31. Les md5 d’avant 17:46Z sont caducs.**
@@ -27,30 +28,30 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 250 = 790, V1–V6 ; 28 clés de droits RETIRÉES 18:20:59Z (M6 n6g3) ; V5b ENTIÈRE ANNULÉE 18:14Z (droits intouchés) ; gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES 17:44:39Z ; mae:client remise par HF2.e 14:27Z ; ln:postfach_tafel RETIRÉE 17:31Z).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 288 = 828, V1–V6 ; 28 clés de droits RALLUMÉES 18:32:25Z et V5b RÉTABLIE (contre-ordre, M6 l94j) ; mae:client RETIRÉE HF5 18:31:31Z ; gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen RETIRÉES 17:44:39Z ; mae:client remise par HF2.e 14:27Z ; ln:postfach_tafel RETIRÉE 17:31Z).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
 | après | clés posées | total | md5 |
 |---|---|---|---|
-| V1 | 21 | 561 | 819f225cb286 |
-| V2 | 3 | 564 | fd95888586c0 |
-| V3 | 34 | 598 | 9fb53c10ae70 |
-| V4 | 32 | 630 | 3b3344228ff1 |
-| V5 | 147 | 777 | 68f39887f5e3 |
-| V5b.1 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.2 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.3 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.4 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.5 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.6 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.7 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.8 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.9 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.10 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.11 | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V5b.12 (porte e18_01) | 0 | 777 | 68f39887f5e3 (ANNULÉE) |
-| V6 | 13 | 790 | 6aa3aabc9485 |
+| V1 | 25 | 565 | e3d68702b159 |
+| V2 | 5 | 570 | e966fd5820a4 |
+| V3 | 37 | 607 | f2249ab87f3f |
+| V4 | 33 | 640 | d1a1a47ca136 |
+| V5 | 164 | 804 | 68eb27a5cd9e |
+| V5b.1 | 1 | 805 | b42de388979d |
+| V5b.2 | 1 | 806 | 8d2c006eaa5a |
+| V5b.3 | 1 | 807 | dfde6516fd7c |
+| V5b.4 | 1 | 808 | 510cdc23cfa9 |
+| V5b.5 | 1 | 809 | 8159325296dc |
+| V5b.6 | 1 | 810 | 8bc15c277d60 |
+| V5b.7 | 1 | 811 | 23af7012de8b |
+| V5b.8 | 1 | 812 | 39625a4d5f3d |
+| V5b.9 | 1 | 813 | 5e659c4d5b2c |
+| V5b.10 | 1 | 814 | c3a2fe516bb8 |
+| V5b.11 | 1 | 815 | 070b40f4bbfb |
+| V5b.12 (porte e18_01) | 0 | 815 | 070b40f4bbfb |
+| V6 | 13 | 828 | cef7a7c4e5fc |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -85,8 +86,8 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 39 | PN-13 | `projekte:nachtrag_tracker` | `"an"` | absente | POSER |
 | 21 | P112 | `doku:bautagebuch` | `"an"` | absente | POSER |
 | 22 | P113 | `ma:arbeitsunfall` | `"an"` | absente | POSER |
-| 22 | P113 | `arbeitsunfall:foto_nur_verbandbuch` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| 20 | P111 | `komm:nur_eigene_nachrichten` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| 22 | P113 | `arbeitsunfall:foto_nur_verbandbuch` | `"an"` | absente | POSER |
+| 20 | P111 | `komm:nur_eigene_nachrichten` | `"an"` | absente | POSER |
 | 26 | P117 | `dokumente:schon_unterwegs_streng` | `"an"` | absente | POSER |
 | 25 | P116 | `ln:vorbereitet_nur_auf_wunsch` | `"an"` | "an" | DÉJÀ |
 | 25 | P116 | `ln:auf_kommando` | `"an"` | absente | POSER |
@@ -99,9 +100,9 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 25 | P116 | `ln:ordre_unterschrift` | `"an"` | "an" | DÉJÀ |
 | 25 | P116 | `ln:ordre_zutun` | `"an"` | "an" | DÉJÀ |
 | 23 | P114 | `nk:zweite_meldung` | `"an"` | absente | POSER |
-| 23 | P114 | `dokumente:ma_beteiligt_schluessel` | `"ein"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| 23 | P114 | `dokumente:ma_beteiligt_schluessel` | `"ein"` | absente | POSER |
 | 24 | P115 | `kvs:dokumente` | `"tables"` | absente | POSER |
-| 19 | P110 | `mae:client` | `"an"` | absente | POSER |  <!-- posée V1 ; retirée 13:45:49Z (HF2), remise prod 14:27Z (HF2.e, M4 j9fw) -->
+| 19 | P110 | `mae:client` | `"an"` | absente | RETIRÉE (HF5, prod 18:31:31Z, M6 jq93 : jeton « Änderung nicht gesendet » ; ne revient dans aucune vague ce soir) |  <!-- posée V1 ; retirée 13:45:49Z (HF2), remise prod 14:27Z (HF2.e, M4 j9fw) -->
 | 27 | P118 | `planung:duplikat_neu_zuordnen` | `"an"` | absente | POSER |
 | 27 | P118 | `plan:storno_grund_pflicht` | `"an"` | absente | POSER |
 | 27 | P118 | `schicht:nach_versand_streng` | `"an"` | "an" | DÉJÀ |
@@ -113,8 +114,8 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 29 | P120 | `josan.antrag_arten` | `"ein"` | absente | POSER |
 | 29 | P120 | `c15:e23` | `"an"` | "an" | DÉJÀ |
 | 49 | KS-14 | `kraftstoff:ma_nachtraeglich` | `"ein"` | absente | POSER |
-| 40 | PN-17 | `chantier:spiegel_lesen_wie_kv` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| 7 | A10 | `fuhrpark:fuehrerschein_tl_el` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| 40 | PN-17 | `chantier:spiegel_lesen_wie_kv` | `"an"` | absente | POSER |
+| 7 | A10 | `fuhrpark:fuehrerschein_tl_el` | `"an"` | absente | POSER |
 | 39b | PN-07/08 | `projekte:nachtrag_zahlung` | `"an"` | absente | POSER |
 | 39b | PN-10 | `projekte:nachtrag_storno` | `"an"` | absente | POSER |
 | 39b | PN-19 | `projekte:ist_korrektur_perioden` | `"an"` | absente | POSER |
@@ -123,8 +124,8 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| 32 | SM-05 | `smart.auftragsbuch_server` | `"ein"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| 33 | SM-06 | `josan.gedaechtnis` | `"ein"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| 32 | SM-05 | `smart.auftragsbuch_server` | `"ein"` | absente | POSER |
+| 33 | SM-06 | `josan.gedaechtnis` | `"ein"` | absente | POSER |
 | 36 | SM-10 | `smart.kein_modell` | `"ein"` | absente | HORS-44 (M4 c0z9) |
 | 18 | P109 | `plan.sperre_serveur` | `"ein"` | absente | POSER |
 | 18 | P109 | `plansperre.je_funktion` | `"ein"` | absente | POSER |
@@ -138,7 +139,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| 1 | P62 | `lohn:abrechnung_nur_lohn` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| 1 | P62 | `lohn:abrechnung_nur_lohn` | `"an"` | absente | POSER |
 | 1 | P62 | `buero:alter_monat_sperre` | `"an"` | absente | POSER |
 | 1 | P62 | `lohn.abzug_folgemonat` | `"ein"` | "ein" | DÉJÀ |
 | 2 | P63 | `lohn:feiertag_stundengenau` | `"an"` | absente | POSER |
@@ -146,8 +147,8 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 2 | P63 | `lohn_grundlage_ausgleich` | `"ein"` | absente | POSER |
 | 2 | P63 | `lohn:bestaetigt_ein_richter` | `"an"` | absente | POSER |
 | 2 | P63 | `lohn:urlaub_ohne_vertrag_unbezahlt` | `"an"` | absente | POSER |
-| 4 | P65 | `lohn.abschluss_journal_nur_anfuegen` | `"ein"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| 4 | P65 | `stunden_ohne_plan_write` | `"ein"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| 4 | P65 | `lohn.abschluss_journal_nur_anfuegen` | `"ein"` | absente | POSER |
+| 4 | P65 | `stunden_ohne_plan_write` | `"ein"` | absente | POSER |
 | 4 | P65 | `verlauf:austritt_satz_maske` | `"an"` | absente | POSER |
 | 4 | P65 | `lohn:export_gesamt_csv` | `"an"` | absente | POSER |
 | 4 | P65 | `zeit:nachmeldung_reklamation` | `"an"` | absente | POSER |
@@ -199,7 +200,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 3 | P64 D14 | `lohn:uez_je_tag` | `"an"` | absente | POSER |
 | 3 | P64 D14 | `lohn:buero_fixgehalt_unbezahlt` | `"an"` | absente | POSER |
 | 3 | P64 D14 | `lohn:grundlohn_je_satz` | `"an"` | absente | POSER |
-| 3 | P64 D14 | `lohn:glocken_nur_lohn` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| 3 | P64 D14 | `lohn:glocken_nur_lohn` | `"an"` | absente | POSER |
 | 3 | P64 D14 | `lohn:vertrag_verlauf_nachtrag` | `"an"` | absente | POSER |
 | 3 | P64 D14 | `lohn:pruefassistent_mineurs` | `"an"` | absente | POSER |
 | 3 | P64 D14 | `lohn:lnw_zuschlaege_wie_paie` | `"an"` | absente | POSER |
@@ -236,17 +237,17 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `abwesenheit:zurueck_ehrlich` | `"an"` | absente | POSER |
 | — | INV | `anforderungen.antwort_vor_ort` | `"an"` | absente | POSER |
 | — | INV | `anforderungen.austritt_filter` | `"an"` | absente | POSER |
-| — | INV | `antraege:gespraech_teamleiter` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `antraege:gespraech_teamleiter` | `"an"` | absente | POSER |
 | — | INV | `antraege:vorschuss_storno_gleicher_monat` | `"an"` | absente | POSER |
 | — | INV | `arbeitsunfall:unfall_ohne_fileindex` | `"an"` | absente | POSER |
 | — | INV | `audit:kennzahlen_schirm` | `"an"` | absente | POSER |
 | — | INV | `audit:mappe_pdf` | `"an"` | absente | POSER |
-| — | INV | `chat:alle_entfernen_leitung` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `chat:alle_entfernen_leitung` | `"an"` | absente | POSER |
 | — | INV | `cockpit:metier` | `"an"` | absente | POSER |
 | — | INV | `datencenter:fakt_ohne_ids` | `"an"` | absente | POSER |
 | — | INV | `datencenter:nur_sichtbare_quellen` | `"an"` | absente | POSER |
 | — | INV | `datencenter:plan_erledigt_bleibt` | `"an"` | absente | POSER |
-| — | INV | `db:pflichten` | `"ein"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `db:pflichten` | `"ein"` | absente | POSER |
 | — | INV | `dokumente:korrektur_feld_recht` | `"an"` | absente | POSER |
 | — | INV | `durchfuehrung.abschluss_pruefung` | `"an"` | absente | POSER |
 | — | INV | `durchfuehrung.befehl_ueberschreibungen` | `"an"` | absente | POSER |
@@ -260,11 +261,11 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `fahrgemeinschaft_register_recht` | `"an"` | absente | POSER |
 | — | INV | `flotte:fuelwk_treffpunkt` | `"an"` | absente | POSER |
 | — | INV | `fuhrpark.fiche_fassung` | `"ein"` | absente | POSER |
-| — | INV | `fuhrpark:fuehrerschein_nur_lesen` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `fuhrpark:fuehrerschein_nur_lesen` | `"an"` | absente | POSER |
 | — | INV | `fuhrpark:fz02_fristen_glocken` | `"an"` | absente | POSER |
 | — | INV | `fuhrpark:fz04_tuev_grenzen` | `"an"` | absente | POSER |
 | — | INV | `fuhrpark:gf11_reparatur_freigabe` | `"an"` | absente | POSER |
-| — | INV | `fuhrpark:team_sicht` | `"ein"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `fuhrpark:team_sicht` | `"ein"` | absente | POSER |
 | — | INV | `geraet:berechtigungen` | `"an"` | absente | POSER |
 | — | INV | `glocke:erinnerung_homonym_refus` | `"an"` | absente | POSER |
 | — | INV | `glocke:stichtag_accuse_knopf` | `"an"` | absente | POSER |
@@ -315,7 +316,7 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `perf:akte_nur_mit_recht` | `"an"` | absente | POSER |
 | — | INV | `perf:profil_merken_5min` | `"an"` | absente | POSER |
 | — | INV | `perf:start_nach_laden` | `"an"` | absente | POSER |
-| — | INV | `plan:kandidat_lohn_nur_recht` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `plan:kandidat_lohn_nur_recht` | `"an"` | absente | POSER |
 | — | INV | `plan:treffpunkt_nur_uk_kraft` | `"an"` | absente | POSER |
 | — | INV | `planung:edit_monat_zu` | `"an"` | absente | POSER |
 | — | INV | `planung:globale_demo_kv` | `"an"` | absente | POSER |
@@ -367,23 +368,23 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | INV | `verwaltung:psa_zweite_lieferung` | `"an"` | absente | POSER |
 | — | INV | `verwaltung:urlaub_saisie_fest` | `"ein"` | absente | POSER |
 | — | INV | `zeiten:ist_offen_bis_antwort` | `"an"` | absente | POSER |
-| — | INV | `app_state.datei_waise_eng` | `"ein"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| — | INV | `app_state.fileindex_dispo_eng` | `"ein"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `app_state.datei_waise_eng` | `"ein"` | absente | POSER |
+| — | INV | `app_state.fileindex_dispo_eng` | `"ein"` | absente | POSER |
 | — | INV | `backfill:nur_leere` | `"an"` | absente | POSER |
 | — | INV | `d8:buero_zeilen` | `"an"` | absente | POSER |
 | — | 8tl3 | `d8:ohne_zuweisungen` | `"an"` | absente | POSER |
 | — | INV | `d8:zuweisungen_zu` | `"an"` | absente | POSER |
-| — | INV | `datei:eigene_mit_rolle` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `datei:eigene_mit_rolle` | `"an"` | absente | POSER |
 | — | INV | `konto.eine_fiche_ein_konto` | `"ein"` | absente | POSER |
-| — | INV | `ma:meine_dokumente` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| — | INV | `ma:schichten_nur_versendet` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| — | INV | `ma:wa_ohne_verbergen` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `ma:meine_dokumente` | `"an"` | absente | POSER |
+| — | INV | `ma:schichten_nur_versendet` | `"an"` | absente | POSER |
+| — | INV | `ma:wa_ohne_verbergen` | `"an"` | absente | POSER |
 | — | INV | `notation:dispo_ohne_stellungnahme` | `"an"` | absente | POSER |
 | — | INV | `notation:dispo_zusammenfassung` | `"an"` | absente | POSER |
-| — | INV | `plan:sicht_pro_zelle` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| — | INV | `planung:nur_schreiben_plan` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| — | INV | `waechter:glocke_nur_mit_recht` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
-| — | INV | `waechter:glocken_recht` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | INV | `plan:sicht_pro_zelle` | `"an"` | absente | POSER |
+| — | INV | `planung:nur_schreiben_plan` | `"an"` | absente | POSER |
+| — | INV | `waechter:glocke_nur_mit_recht` | `"an"` | absente | POSER |
+| — | INV | `waechter:glocken_recht` | `"an"` | absente | POSER |
 | — | jcvr | `anmeldung:speicher_voll_raeumen` | `"an"` | absente | POSER |
 | — | jcvr | `dokument:freigabe_je_fassung` | `"an"` | absente | POSER |
 | — | jcvr | `dokument:unterschrift_nach_freigabe` | `"an"` | absente | POSER |
@@ -396,7 +397,7 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | jcvr | `ma:startpunkt_meldung` | `"an"` | absente | POSER |
 | — | jcvr | `perf:ma_heute_wartet` | `"an"` | absente | POSER |
 | — | u0ki | `verlauf.ein_lesen` | `"an"` | absente | POSER |
-| — | u0ki | `fuhrpark:schaden_jedes_fahrzeug` | `"an"` | absente | RETIRÉE (retour des droits, ordre du propriétaire, prod 18:20:59Z, M6 n6g3) |
+| — | u0ki | `fuhrpark:schaden_jedes_fahrzeug` | `"an"` | absente | POSER |
 | — | 125n | `notify:id_stabil` | `"ein"` | absente | POSER |
 
 ### V5b — droits / connexion / écriture (M4 9g3q) : UNE clé à la fois, err24 +2 entre chaque, dans cet ordre
@@ -407,7 +408,7 @@ Ordre : du moins risqué au plus large. Chaque pas a son md5 (tableau des md5).
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.1 | INV | `anschlaege:nur_besetzte_rollen` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.1 | INV | `anschlaege:nur_besetzte_rollen` | `"an"` | absente | POSER |
 
 Rôles touchés : Schwarzes Brett : les RÔLES sans titulaire sont écartés des destinataires (SchwarzesBrett.jsx, anschlaege/logic.js besetzteRollen). Personne ne perd un droit ; ceux qui publient voient moins de rôles cibles.
 
@@ -415,7 +416,7 @@ Rôles touchés : Schwarzes Brett : les RÔLES sans titulaire sont écartés des
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.2 | INV | `rechte:verdienst_eigen_leer` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.2 | INV | `rechte:verdienst_eigen_leer` | `"an"` | absente | POSER |
 
 Rôles touchés : Le standard du droit `sonder.verdienst_eigen` (Mitarbeiter-App) devient vide dans l'éditeur. Aucun écran ni garde ne le lit (fiche, banc ⑤) → 0 effet visible ; change ce que l'éditeur propose.
 
@@ -423,7 +424,7 @@ Rôles touchés : Le standard du droit `sonder.verdienst_eigen` (Mitarbeiter-App
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.3 | INV | `koordination:loeschen_nur_poseur` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.3 | INV | `koordination:loeschen_nur_poseur` | `"an"` | absente | POSER |
 
 Rôles touchés : Tâches (Koordination) : SEUL le profil qui a donné la tâche peut la supprimer (hooks.js todoLoeschen). PERDENT : tous les autres profils qui voient la corbeille (aujourd'hui ils pouvaient supprimer la tâche d'un autre).
 
@@ -431,7 +432,7 @@ Rôles touchés : Tâches (Koordination) : SEUL le profil qui a donné la tâche
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.4 | INV | `auth:passwort_zehn` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.4 | INV | `auth:passwort_zehn` | `"an"` | absente | POSER |
 
 Rôles touchés : Changement de mot de passe (2 chemins de App.jsx) : minimum 10 caractères au lieu de 6. TOUS les comptes, au moment où ils changent leur mot de passe ; les mots de passe existants et la connexion ne changent pas.
 
@@ -439,7 +440,7 @@ Rôles touchés : Changement de mot de passe (2 chemins de App.jsx) : minimum 10
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.5 | INV | `material:bestand_streng` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.5 | INV | `material:bestand_streng` | `"an"` | absente | POSER |
 
 Rôles touchés : Material, inventaire (fiche ✎ et champ bestand de la table) : un Gesamtbestand incohérent est REFUSÉ à l'écriture (bestandStreng.js). PERDENT : les profils qui écrivent l'inventaire (écriture refusée si incohérente). Rend aussi la Bestandskorrektur du n°47 observable.
 
@@ -447,7 +448,7 @@ Rôles touchés : Material, inventaire (fiche ✎ et champ bestand de la table) 
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.6 | INV | `unterkunft:schreibrechte` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.6 | INV | `unterkunft:schreibrechte` | `"an"` | absente | POSER |
 
 Rôles touchés : Unterkunft : la surcharge des droits d'écriture des Stammdaten (ukSchreibRechte) est passée aux écrans UK (Übersicht, Häuser, Entscheidung). Profils Verwaltung / Unterkunft : l'écriture suit la surcharge au lieu du défaut.
 
@@ -455,7 +456,7 @@ Rôles touchés : Unterkunft : la surcharge des droits d'écriture des Stammdate
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.7 | INV | `rechte:modul_kein_gemeinsam` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.7 | INV | `rechte:modul_kein_gemeinsam` | `"an"` | absente | POSER |
 
 Rôles touchés : Éditeur « Module je Profil » : quand l'administration met TOUS les modules d'un Bereich partagé sur Kein/Lesen, l'écriture est VRAIMENT retirée (avant : elle revenait sur « Schreiben » à l'enregistrement). PERDENT : les profils visés par ce réglage.
 
@@ -463,7 +464,7 @@ Rôles touchés : Éditeur « Module je Profil » : quand l'administration met T
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.8 | INV | `rechte.je_konto` | `"ein"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.8 | INV | `rechte.je_konto` | `"ein"` | absente | POSER |
 
 Rôles touchés : Droits PAR COMPTE (lib/rechte.js jeKontoGilt + onglet RechteJeKonto ; serveur 20261113432720) : la ligne du compte connecté s'AJOUTE aux droits du rôle. GAGNENT : les comptes qui ont une ligne propre. Valeur "ein" (pas "an").
 
@@ -471,7 +472,7 @@ Rôles touchés : Droits PAR COMPTE (lib/rechte.js jeKontoGilt + onglet RechteJe
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.9 | jcvr | `rechte:menue_erst_nach_tabelle` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.9 | jcvr | `rechte:menue_erst_nach_tabelle` | `"an"` | absente | POSER |
 
 Rôles touchés : TOUS les rôles (rechteSpeicher.js:142, MENUE_LESER = `schalterAn(d) === true`) : le menu ne s'affiche qu'après lecture de la table des droits. PERDENT : rien d'autorisé ; risque = menu vide si la table ne se lit pas → err24 +2 et visuel NAV37 sur 2 rôles.
 
@@ -479,7 +480,7 @@ Rôles touchés : TOUS les rôles (rechteSpeicher.js:142, MENUE_LESER = `schalte
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.10 | u0ki | `ma:schutz_kontoart` | `"an"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.10 | u0ki | `ma:schutz_kontoart` | `"an"` | absente | POSER |
 
 Rôles touchés (fiche docs/schalter/ma-schutz-kontoart.md « Qui perd quoi à AN ») : comptes Mitarbeiter → rien, ils restent protégés même si une ligne `mitarbeiter` existe ; comptes Dispo → inchangés ; qui a « Rechte ändern » → PERD le droit de cocher dans la colonne Mitarbeiter un droit non prévu pour le Mitarbeiter (42501) ; anon → rien. Valeur : client rechteMaSpalte.js:18 schalterAn, serveur 433010:65/92 `= 'an'`. Lecture seule avant : `select count(*) from role_permissions where rolle='mitarbeiter'`. Retour : § Basculer / retour.
 
@@ -487,7 +488,7 @@ Rôles touchés (fiche docs/schalter/ma-schutz-kontoart.md « Qui perd quoi à A
 
 | n° | item | clé | valeur qui allume | prod 07:20Z | état |
 |---|---|---|---|---|---|
-| V5b.11 | lohn-04 (8tl3) | `rollen:loehne_nur_saetze_lesen` | `"ein"` | absente | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés) |
+| V5b.11 | lohn-04 (8tl3) | `rollen:loehne_nur_saetze_lesen` | `"ein"` | absente | POSER |
 
 Rôles touchés (fiche docs/schalter/rollen-loehne_nur_saetze_lesen.md, § Retour présent) : lecteur roles.js:570 loehneOhneRecht → rollenSchalterAn `=== "ein"`. PERDENT la vue « loehne » (Stammdaten › Stundenlöhne, même par lien) : QM et tout profil sans `lohn.saetze_lesen` à qui la matrice donne `ansicht.loehne`. INCHANGÉS : master, chefin, lohn (droit par défaut). « lohnauto » non touché. À lire avant : la matrice vivante donne-t-elle `ansicht.loehne` à QM ? Retour : `value - 'rollen:loehne_nur_saetze_lesen'` (relu en 5 min).
 
@@ -495,7 +496,7 @@ Rôles touchés (fiche docs/schalter/rollen-loehne_nur_saetze_lesen.md, § Retou
 
 | n° | item | geste | valeur | prod (lu 09:53Z, M4/M6) | état |
 |---|---|---|---|---|---|
-| V5b.12 | D3/T1-R3 (A4, GF-16) | `update public.app_state_c15_schalter set scharf = true where tuer = 'e18_01'` | `scharf = true` | ligne présente, scharf = false ; 432920 posée | ANNULÉE (ordre du propriétaire 18:14Z, M6 qf71 : droits intouchés ; était « dernier des droits ») |
+| V5b.12 | D3/T1-R3 (A4, GF-16) | `update public.app_state_c15_schalter set scharf = true where tuer = 'e18_01'` | `scharf = true` | ligne présente, scharf = false ; 432920 posée | POSER (dernier des droits) |
 
 Rôles touchés (fiche docs/schalter/koordination-aufgaben-garde.md § Qui perd quoi ; mig 432920 l.70-87) : session Dispo seulement, part `todos`/`berichte` de state:koordination. Ne perdent RIEN : administrator, geschaeftsfuehrung (sonder.koordination_ueber) ; teamleiter garde `pruefung_aufheben`. PERDENT, sur les Aufgaben qu'ils n'ont PAS données, les 13 profils avec schreiben.koordination (einsatzleiter, fahrgemeinschaft, fuhrpark, kraftstoff, ln_manager, lohn, materialwirtschaft, projektmanager, qualitaetsmanagement, statistiker, teamleiter, unterkunft, verwaltung) : validation finale, storno, réouverture d'un état final, changement de donneur, effacement ; et l'effacement des rapports d'une autre Abteilung → 42501. Ils gardent tout sur leurs tâches et l'« erledigt » de ce qu'ils portent. L'écran fait déjà ces contrôles côté client. Service_role et sessions MA : inchangés.
 Retour : `update public.app_state_c15_schalter set scharf = false where tuer = 'e18_01'` (fiche l.52) ; retour complet = ROLLBACK de l'en-tête de 432920. Contrôle : err24 +2 ; un essai Dispo (donneur ≠ porteur) au visuel NAV37 ; relire la ligne `select tuer, scharf from app_state_c15_schalter where tuer='e18_01'` avant/après.
