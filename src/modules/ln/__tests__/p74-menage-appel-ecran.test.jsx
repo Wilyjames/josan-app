@@ -40,12 +40,12 @@ vi.mock("../../../i18n.js", async (orig) => ({ ...(await orig()), tt: (s) => s }
 vi.mock("../../../lib/frage.js", () => ({ frage: (...a) => spy.frage(...a) }));
 //  La clé `ln:menage` est lue ICI par le module de garde ET par `menageAktiv`
 //  (import dynamique) : UNE seule source, donc une seule bascule dans le banc.
-vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => k === "ln:menage" && spy.an }));
+vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => (k === "ln:menage" || k === "ln:menage_panel") && spy.an }));   /* T44 : DEUX cles ; le cas qui les separe est plus bas, par le forceur */
 vi.mock("../../../lib/dokument/ablage.js", async (orig) => ({ ...(await orig()),
   dokumentAblage: { liste: async () => spy.liste(), archivieren: (...a) => spy.archivieren(...a) } }));
 
 const { default: PanelFn } = await import("../components/LnMenagePanel.jsx");
-const { menageSichtbar } = await import("../menageSchalter.js");
+const { menageSichtbar, menageSchalterSetzen, menagePanelSetzen, MENAGE_PANEL } = await import("../menageSchalter.js");
 const { SCHREIB_BEREICHE } = await import("../../../lib/roles.js");
 const { MENAGE_GRUND } = await import("../../../lib/dokument/menage.js");
 const HOST = (await import("node:fs")).readFileSync(
@@ -78,6 +78,7 @@ beforeEach(() => {
   spy.archivieren = vi.fn(async () => ({ ok: true }));
   spy.frage = vi.fn(async () => ({ ok: true }));
   spy.toast = vi.fn(); spy.invalid = vi.fn();
+  menageSchalterSetzen(null); menagePanelSetzen(null);
 });
 
 describe("T44 · P74 · le ménage a enfin un appelant, et il reste éteint", () => {
@@ -141,5 +142,21 @@ describe("T44 · P74 · le ménage a enfin un appelant, et il reste éteint", ()
     expect(r.refus.code, "serrure n°1 : la clé").toBe("schalter_aus");
     expect(r.archiviert).toHaveLength(0);
     expect(spy.archivieren).not.toHaveBeenCalled();
+  });
+
+  //  T44 (verdict CTRL 21nn, M6 7y87 point 3) — DEUX CLÉS, parce que
+  //  `ln:menage` vaut DÉJÀ « an » en prod : elle a été posée le 11.11 pour le
+  //  fabricant, quand aucun écran ne l'appelait. S'y fier seule aurait fait
+  //  apparaître le panneau au premier déploiement.
+  it("⑥ ln:menage seule ne suffit PAS : sans ln:menage_panel, rien n'apparaît", () => {
+    expect(MENAGE_PANEL).toBe("ln:menage_panel");
+    menageSchalterSetzen(true); menagePanelSetzen(false);
+    expect(menageSichtbar("master"), "le fabricant allumé, l'écran éteint : rien").toBe(false);
+    menageSchalterSetzen(false); menagePanelSetzen(true);
+    expect(menageSichtbar("master"), "l'écran allumé, le fabricant éteint : rien").toBe(false);
+    menageSchalterSetzen(true); menagePanelSetzen(true);
+    expect(menageSichtbar("master"), "les deux allumées, et le droit : présent").toBe(true);
+    expect(menageSichtbar("verwaltung"), "les deux allumées, mais pas le droit : rien").toBe(false);
+    menageSchalterSetzen(null); menagePanelSetzen(null);
   });
 });

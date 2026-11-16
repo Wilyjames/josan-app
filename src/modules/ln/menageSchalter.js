@@ -39,8 +39,28 @@ export function menageAn() {
 /** Banc seulement : `true`/`false` force la clé, `null` rend la main à la carte. */
 export function menageSchalterSetzen(an) { forciert = an == null ? null : !!an; }
 
-/** Qui voit le panneau : la clé ET le droit d'écriture « ln » déjà en place.
- *  Les deux, jamais l'un seul — et pas un droit de plus. */
+//  LA SECONDE CLÉ, et pourquoi elle existe (verdict CTRL 21nn, message M6
+//  20261116T164611Z-M6-M3_ma-b-7y87, point 3) : `ln:menage` vaut DÉJÀ « an »
+//  en prod — elle a été posée le 11.11 pour le fabricant, quand aucun écran
+//  ne l'appelait. S'y fier seule aurait fait apparaître le panneau au premier
+//  déploiement : le lot n'aurait pas été livré éteint du tout.
+//  `ln:menage_panel` est donc NEUVE et ÉTEINTE, et le panneau n'apparaît que
+//  si LES DEUX sont « an » : le fabricant (ln:menage, sa serrure n°1) et
+//  l'écran (ln:menage_panel).
+export const MENAGE_PANEL = "ln:menage_panel";
+
+let forciertPanel = null;
+
+/** Vrai seulement si `ln:menage_panel` vaut « an » (ou si un banc l'a forcée). */
+export function menagePanelAn() {
+  if (forciertPanel !== null) return forciertPanel;
+  try { return schalterAn(MENAGE_PANEL) === true; } catch { return false; }
+}
+/** Banc seulement : `true`/`false` force la clé, `null` rend la main à la carte. */
+export function menagePanelSetzen(an) { forciertPanel = an == null ? null : !!an; }
+
+/** Qui voit le panneau : LES DEUX clés ET le droit d'écriture « ln » déjà en
+ *  place. Les trois, jamais l'une seule. */
 export function menageSichtbar(drole, schreibrechte = null) {
-  return menageAn() && darfSchreiben("ln", drole || null, schreibrechte);
+  return menageAn() && menagePanelAn() && darfSchreiben("ln", drole || null, schreibrechte);
 }
