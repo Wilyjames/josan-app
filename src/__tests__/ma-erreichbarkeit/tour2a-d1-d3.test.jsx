@@ -185,7 +185,16 @@ describe("M4 · M6 — l'écran se rend", () => {
 describe("App.jsx branche CES fabricants (la table du Kasten ne se rend pas seule : la ligne qui décide est épinglée)", () => {
   it("le setter de state:wa EST verdiktSetter ; `me` EST meineFiche (jamais sous viewAs) ; la cellule du Kasten lit la Map", () => {
     expect(APP).toMatch(/const setWaState=\(v\)=>\{if\(typeof v==="function"\|\|!v\|\|typeof v!=="object"\)return frischRejouer\("state:wa","waState",v,setWaStateS,\{\}\);/);   // D5 (39) : le setter du 39 (PR-dispo-c-07/14, rejoué après collision) REND déjà son verdict — c'était le bloquant 1 ; verdiktSetter n'est pas reposé par-dessus (il perdrait le rejeu)
-    expect(APP).toMatch(/const me=maeClientAn\(\)\?meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\):maByName\(data\.stammdaten,name\);/);   // D5 (39) : recalé sur la forme sous la clé mae:client
+    //  T44 · 41 P44 (M3.ma-b, 16.11.2026) — RE-ANCRAGE, pour la même raison que
+    //  le banc S17 que le dépôt de lignes recale lui aussi (P44-bancs.txt, l.278).
+    //  T-08 (audit transverse, MAJEURE : deux fiches de même nom, le second salarié
+    //  voyait la fiche du premier) greffe sa voie DEVANT, sous sa propre clé
+    //  `auth:ma_sitzung_id`, livrée ÉTEINTE. Ce que cette ligne gardait est gardé :
+    //  la voie mae:client est recopiée MOT POUR MOT (deuxième essai ci-dessous), et
+    //  les deux clés éteintes rendent exactement `maByName(data.stammdaten,name)`.
+    //  0 assertion retirée, une de plus.
+    expect(APP).toMatch(/const me=\(authSchalterAn\("auth:ma_sitzung_id"\)&&maId&&\(\(data\.stammdaten&&data\.stammdaten\.mitarbeiter\)\|\|\[\]\)\.find\(x=>x\.id===maId\)\)\|\|\(maeClientAn\(\)\?meineFiche\(data\.stammdaten,name,!viewAs&&konto&&konto\.mitarbeiter_id\):maByName\(data\.stammdaten,name\)\);/);   // D5 (39) sous mae:client, précédé de T-08 (41 P44) sous auth:ma_sitzung_id
+    expect(APP).toContain("maeClientAn()?meineFiche(data.stammdaten,name,!viewAs&&konto&&konto.mitarbeiter_id):maByName(data.stammdaten,name)");   // T44 · 41 P44 : la ligne d'hier est intacte, mot pour mot — elle est seulement précédée, et mise entre parenthèses (son point-virgule passe donc après la parenthèse fermante)
     expect(APP).toMatch(/const ngS=nichtGesendet\.get\(`\$\{week\.tag\}_\$\{bi\}_\$\{d\}_\$\{pi\}`\)\|\|null;/);
     expect(APP).toMatch(/\{\.\.\.\(mae\?\{ausser:planAusser,/);   // D5 (39) : recalé sur la forme sous la clé mae:client
     expect(APP.split("\n").length - (APP.endsWith("\n") ? 1 : 0)).toBe(22520);
