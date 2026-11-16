@@ -1,12 +1,14 @@
 # KONZEPT Projektierung : du SiPla à la Projektierung ATWS, automatiquement
 
-Version 2 du 16.11.2026, après relecture complète page par page. Proposition de produit et d'architecture : ce document ne construit rien.
+Version 2 du 16.11.2026, après relecture complète page par page, tenue à jour pendant la construction : les sections 10, 10 bis et 13 disent ce qui est écrit et ce qui reste.
 
 ## 0 Le Wortlaut qui fait foi
 
 Ordre du propriétaire du 16.11.2026, mot pour mot : « sur un sipla le module doit etre capable de determiner et faire le projktierung automatiquement .. regarde, analyse comprend tout les documentx 1 par 1 en profondeur .. lit tout ne saute rien et sort moi le concept du module ».
 
 Puis, sur la version 1 : « tu dois recommencer la lecture de tout les document et tu ne saute aucun detail .. meme le dessins tu dois tout les lire et comprendre ».
+
+Puis, pendant la construction, le même jour : « La vitesse dépend tjrs dc ça varie. Le zuschlag tu peux laisser à 25. Warngeber ce calcule ds lors que tu as trouvé le Annäherungstrecke en metre dc tu peux dire tt les 30 m tu pose 1 ou tt les 27 m » ; « tout le module tout biensure etre connecter au wochenplan » ; « il doit etre relier non seulement au wochenplan mais a toute l application ».
 
 ## 1 Ce qui a été lu, et comment
 
@@ -293,18 +295,44 @@ src/modules/projektierung/
   logic.js             SiPla lu → tableau 3.1, textes de l'Abschnitt 3, feuilles              [écrit]
   pruefungen.js        les contrôles de la section 9                                          [écrit]
   wochenplan.js        le lien avec les Schichten du Wochenplan (section 10 bis)              [écrit]
-  schema.js            le schéma synthétique des voies
-  blatt.js             objet Projektierung → PDF (pdf-lib), gabarit de la maison
+  schema.js            le schéma synthétique des voies, à l'échelle des km                    [écrit]
+  blattPlan.js         la feuille mesurée avant d'être écrite                                 [écrit]
+  blattWortlaut.js     le texte allemand imprimé, et lui seul                                 [écrit]
+  blatt.js             plan de la feuille → PDF (pdf-lib), gabarit de la maison               [écrit]
   repository.js        lecture/écriture, derrière le drapeau
   components/          Ablage, Lesung, Berechnung, Zeichnung, Pruefung, Ausgabe
   __tests__/
 ```
 
 - `regeln.js`, `siplaModell.js`, `logic.js`, `pruefungen.js` et `wochenplan.js` sont du calcul pur, sans réseau ni écran : c'est là que vivent les bancs. Seul `siplaLesen.js` touche au PDF, et pdf.js lui est passé en paramètre.
-- **Interrupteur** : domaine `projektierung` dans `read_from` (`src/data/backendFlag.js`), éteint par défaut. Éteint, le module n'apparaît dans aucun menu.
-- **Données** : une table `projektierung_dossiers` (numéro de SiPla, état, objet lu, objet calculé, fond et positions des pictogrammes, Planer, Prüfer, versions) et un dossier de stockage privé pour les PDF. Écriture réservée aux rôles de planification, lecture aux Sicherungsaufsichten affectées. Les migrations sont livrées en fichiers ; rien n'est appliqué par ce lot.
+- **Interrupteur** : domaine `projektierung` dans `read_from` (`src/data/backendFlag.js`), éteint par défaut. Relevé dans le code : ce drapeau ne connaît que deux valeurs, `kv` (défaut) et `tables`, et ne cache aucun menu par lui-même. Le module s'en sert ainsi : il n'a pas de passé dans le magasin unique, donc `kv` veut dire « pas encore posé » (aucun menu, aucun bouton), et `tables` « posé sur ses tables ». Le menu, lui, se règle dans `src/lib/roles.js` : l'entrée n'y figure que pour les profils de la section 10 bis, et n'est montrée que drapeau allumé.
+- **Données** : une table `projektierung_dossiers` (numéro de SiPla, état, objet lu, objet calculé, positions des pictogrammes, Planer, Prüfer, versions). Écriture réservée aux rôles de planification, lecture aux profils qui voient le Wochenplan. Les migrations sont livrées en fichiers ; rien n'est appliqué par ce lot.
+- **Fichiers** : l'app n'a pas de dossier de stockage ; un fichier y est rangé par `saveFile` (`src/lib/files.js`), limité à environ 2,5 Mo. La feuille produite pèse quelques kilo-octets et s'y range sans peine. Le PDF du SiPla, lui, n'est pas gardé : il porte des noms et des téléphones, et l'app n'en a pas besoin après la lecture. Le dossier garde son nom de fichier et son empreinte, pour prouver quel fichier a été lu.
 - **Constantes de la maison** (25 s, 30 m, 1 Warngeber, 120 dB(A), paliers de 20 km/h) : dans une table de réglages versionnée, pas dans le code.
 - **Bancs** : le corpus réel ne peut pas entrer dans le dépôt. Les bancs portent des SiPla synthétiques fabriqués sur le même gabarit, les 20 couples vitesse → Annäherungsstrecke du corpus, et les cas de la section 4.3 réduits à leurs nombres (von supérieur à bis, plan à km décroissants, deux voies voisines bout à bout, deux voies parallèles).
+
+## 10 bis Le module dans l'application
+
+Ordre du propriétaire : le module est relié au Wochenplan et à toute l'application. Relevé fait dans le code le 16.11.2026 : l'app n'a pas de routeur de modules ; un module s'y branche par une douzaine de listes tenues à la main, et des bancs échouent quand l'une d'elles est oubliée. Le tableau dit, lien par lien, ce qui passe et dans quel sens.
+
+| Avec quoi | Ce qui passe | Par où dans le code | État |
+|---|---|---|---|
+| **Wochenplan, Schicht** | Le numéro du plan écrit dans une Schicht ouvre son dossier ; un plan cité sans dossier est une Projektierung à faire ; le dossier retrouve ses Schichten, signale celles hors validité, et propose le texte SiPla, la Betra et l'Art der Arbeit sans jamais écraser un texte saisi | champ `z.sipla` de la cellule de jour (`einsatzsteuerung/zusatz.js`) ; `projektierung/wochenplan.js` | calcul écrit et prouvé ; boutons à l'écran à faire |
+| **Fiche de la Schicht côté Mitarbeiter, message du plan, image du plan** | Le texte du SiPla posé par le dossier s'y affiche sans rien changer : ces trois endroits lisent déjà `z.sipla` | `components/MaSchichtInfo.jsx`, `lib/planNachricht.js`, `lib/planBild.js` | acquis par le lien précédent |
+| **Checkliste de la Baustelle, Baustellenkontrolle, Audit-Mappe** | Les positions « SiPla » et « Betra » de la Checkliste, l'annexe « SiPla-Referenz » de la Kontrolle et le maillon « Sicherungsplan » de la chaîne de preuve se remplissent du même champ | `lib/checkliste.js`, `lib/kontrolle.js`, `lib/audit/auditMappe.js` | acquis par le lien précédent |
+| **Personnel de la Schicht** | La feuille demande un poste à Handschalter de chaque côté ; le plan de la Schicht porte la fonction 425 « WS HFE » : l'app compare et dit s'il en manque | catalogue `lib/funktionen.js`, `weekEinsaetze` | à faire |
+| **Matériel** | Le besoin (centrale, Warngeber, Handschalter) est proposé sur le Kasten | `block.mat`, catalogue `material/logic.js` | **bloqué par une question** : le catalogue ne connaît que quatre articles ATWS au mètre, ni Warngeber ni centrale (question 16) |
+| **Documents de la Baustelle** | La feuille PDF est rangée et rattachée au Kasten, à la Schicht et à l'Akte ; elle se retrouve dans les fichiers de la Baustelle | `lib/files.js` (`saveFile`), registre `datencenter/registerRepository.js` | à faire |
+| **Menu et adresses** | Une entrée « Projektierung », une adresse par dossier, l'ouverture depuis une notification ou une Schicht | `NAVG` et `oeffneZiel` de `legacy/App.jsx`, `lib/navigation/adresse.js` | à faire |
+| **Droits** | Qui voit, qui planifie, qui contrôle ; le Planer ne peut pas être son propre Planprüfer | `DISPO_ALLOW` et `SCHREIB_BEREICHE` de `lib/roles.js`, garde `lib/torwache.js` | à faire (question 11) |
+| **Verlauf** | Chaque geste : dossier créé, plan lu, envoyé au contrôle, contrôlé, refusé, feuille sortie, repris dans le Wochenplan | `logEreignis` (`lib/verlauf.js`), libellés `verlauf/aktionen.js` | à faire |
+| **Notifications et To-dos** | Au Planprüfer quand un dossier attend ; au Planer quand il est contrôlé ou refusé ; à la Dispo quand une Schicht approche avec un plan sans Projektierung | `notificationsRepository.sende`, `koordinationRepository.todoSpeichern` | à faire |
+| **Sauvegarde, remise à zéro, suppression d'une Baustelle** | Les dossiers suivent les sauvegardes et ne survivent pas à leur Baustelle sans le dire | `lib/backup.js`, `demo/global.js`, `lib/baustelleCascade.js` | à faire |
+| **Recherche, Datencenter** | Un dossier se trouve par son numéro de plan | `lib/globalSuche.js`, `datencenter/domaenen.js` | à faire |
+| **Langues** | Tout ce que l'écran dit passe par `tt()` en cinq langues ; le texte imprimé sur la feuille reste allemand (`blattWortlaut.js`) | `i18n.js`, `i18n.auto.js` | texte imprimé isolé ; écran à faire |
+| **Tutoriel, documentation interne, assistant** | Un chapitre pour le Planer, une entrée dans le livre de documentation | `lib/tutorial/kapitel/`, `dokumentation/repository.js` | à faire en dernier |
+
+Ce que ce relevé a corrigé dans le concept : l'interrupteur `read_from` ne cache pas un menu, et l'app n'a pas de dossier de stockage (section 10).
 
 ## 11 Ce que la première version ne fait pas
 
@@ -334,6 +362,8 @@ Chaque réponse fixe une règle du module. En attendant, la valeur par défaut i
 14. **« Erhöhung der Sicherheitsfrist » cochée par la BzS** (FF5-26-01069) : la Frist reste-t-elle à 25 s ? (défaut : 25 s, avec une alerte)
 15. **Annäherungsstrecke qui dépasse le tronçon de 2.2** (NW1-26-03688, côté gare) : garde-t-on la vitesse de 2.9, ou faut-il la vitesse du tronçon voisin ? (défaut : vitesse de 2.9, avec une alerte)
 
+16. **Matériel** : quels articles du catalogue correspondent à la centrale, aux Warngeber et aux Handschalter ? Le catalogue n'a aujourd'hui que quatre articles ATWS comptés au mètre. (défaut : le besoin est écrit en clair sur le Kasten, sans réserver d'article)
+
 La question de la version 1 sur « Ro 5 » ou « Wa 2 » est résolue par la lecture : c'est l'édition du formulaire qui fixe le libellé.
 
 Répondu aussi le 16.11.2026 : « La vitesse dépend toujours, donc ça varie ». Le module ne porte aucune vitesse par défaut : elle se lit dans le tableau 2.9 de chaque plan, et son absence arrête la feuille.
@@ -343,7 +373,7 @@ Répondu aussi le 16.11.2026 : « La vitesse dépend toujours, donc ça varie »
 1. `regeln.js`, `logic.js` et `pruefungen.js` avec leurs bancs (le calcul, prouvé sur les 20 valeurs et les cas de côté). **Fait.**
 2. `siplaLesen.js` et `siplaModell.js` avec des SiPla synthétiques des deux éditions. **Fait** : sur le corpus réel, hors dépôt, la chaîne redonne les 23 tableaux 3.1 signés.
 3. `wochenplan.js` : le lien avec les Schichten. **Fait** pour le calcul ; l'écran vient avec l'étape 5.
-4. `blatt.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique.
+4. `blatt.js`, `blattPlan.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique à l'échelle. **Fait** : une feuille sort pour chacun des 19 cas du corpus.
 5. Les écrans, derrière le drapeau éteint, et les branchements de la section 10 bis.
 6. La migration et le stockage, en fichiers.
 7. Le dessin sur plan : fond, pictogrammes, déplacement, puis calage.
