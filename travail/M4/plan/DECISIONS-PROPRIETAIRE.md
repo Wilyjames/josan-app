@@ -1182,3 +1182,8 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - CTRL b7fu : chaîne d'ORIGINE remise (V1 801220a38c1e · V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 eed6182cfd61 · V5b.11=12 046df640b08f · V6 fc3611bb70a2). Chaîne HF2.f caduque. ETAPES.json recalé (le contrôleur avait mis 17 ROUGE R5 : le mécanisme a marché). M6 : 2e méthode.
 - B3 : réserve bornage levée (banc 14/14 CTRL).
 - NAV37 42r5 : OUI, étape V5.a ajoutée (grille « est-ce qu'un écran casse ? », AUS 6ec8b969c1db / EIN eed6182cfd61, ≈1 h 30, sans bissection), avant V5.b. Raison : chaque regard à l'écran de V1/V2 a trouvé ce que ni le code ni err24 ne voyaient.
+
+## 2026-11-16T14:38:02Z · BASCULE M4 → M6 — DÉCIDÉ (phrase du propriétaire)
+- Phrase du propriétaire à M6 : « M6 reprend » (14:38Z). Auparavant (≈14:18Z) : « la coordination te revient … continuer son travail exactement où il s'est arrêté » puis « la passation, tu attends d'avoir reçu tout de l'autre compte ».
+- Übergabe complète reçue avant la bascule : UEBERGABE-M6-VOLLSTAENDIG.md (parties 1-3), TRANSFERT/reprise-1116/ (sources des pages, scripts), TRANSFERT/verlauf/M4-1116.md ; lecture indépendante M6 : travail/M6/T43/REPRISE-M4.md.
+- Dès 14:38:02Z : M6 coordinateur et modérateur, seul écrivain d'ETAPES.json, VERROU-ALLUMAGE.md, DECISIONS-PROPRIETAIRE.md, journal-allumage/ ; M6 fait les gestes ; CTRL = 2e méthode de chaque geste ; M4 arrête tout geste et sa synchro (bus h4ok).
