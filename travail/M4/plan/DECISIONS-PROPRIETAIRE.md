@@ -945,3 +945,10 @@ Pas d'interrupteur pour 3 et 4 (même résultat, moins d'appels) ; 1 et 2 : banc
   * CTRL rend UN verrou pour l'ensemble (liste des clés + md5 de la carte cible).
   * PROD : front 43, puis les mêmes 4 vagues, err24 +2 entre les vagues, +15 à la fin. Une vague rouge = on retire SES clés seulement (retour par vague), cause nommée, les autres vagues restent.
   * Le n°48 seul n'est plus allumé à part : il entre dans la V1 (ses captures servent au contrôle d'ensemble).
+
+- 2026-11-16T08:00:00Z (M4) — Allumages dans le 43, précisions :
+  1. Reco M6 gqgr RETENUE : une clé dont les conditions ne sont pas réunies à l'heure de sa vague ATTEND la vague suivante ou le 44, sans retarder sa vague ; CTRL la sort du verrou d'ensemble, avec la cause.
+  2. Reco M6 gqgr RETENUE : le journal de l'UPDATE prod de chaque vague cite la phrase du propriétaire (07:55:38Z), une ligne par clé, avec l'ANCIENNE valeur (retour sans DELETE).
+  3. Reco M5 5rzp RETENUE : P17 zeit:zf_mineurs reste ÉTEINTE au 43 (fiche ZF-m2 à corriger, règle de paie non tranchée) → 44. M5 rend ECARTS-PAIE-43.md, relu par paiea39-r ; tout écart non nommé dans le mois témoin = vague rouge.
+  4. Tête 43 728535d2ea CONFORME (CTRL n5lt, arbre 013e4932d3). Suite : einstellungen (aa21eee80f).
+  5. E78 NAV37 (tw1n) : des prénoms du jeu de démonstration se trouvaient dans 6 relevés de la garde 4 du 42 ; corrigé par 404f3752cd. DÉCIDÉ : PAS de réécriture d'historique ni de force-push (règle dure). Le propriétaire en est informé. Écart avoué, la sonde est corrigée. RÈGLE pour tous les postes : contrôle « sans nom » de chaque dépôt AVANT de pousser, et les sondes ne lisent pas le texte entier d'un écran qui porte des noms.
