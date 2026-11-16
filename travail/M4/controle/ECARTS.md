@@ -589,3 +589,7 @@ Entre ~17:59Z et 18:05Z réels, j'ai daté plusieurs messages aux fenêtres sans
 
 ## 06:19Z — CTRL : en contrôlant le nom neutre, une de mes commandes a affiché dans ma propre sortie d'outil d'autres noms présents dans des fixtures. Ils n'ont été recopiés ni au bus ni au dépôt. J'ai refait la mesure en masquant les noms. Leçon : toujours masquer AVANT d'afficher un diff de noms.
 ## 06:19Z — CTRL : une liste de rouges vide passée à vitest a lancé toute la suite ; tâche arrêtée aussitôt. Leçon : garder « [ -s liste ] » avant de lancer vitest.
+
+## 07:28Z — écart CTRL : verrou n°47 posé sans vérifier la carte read_from déclarée
+- Mon verrou (06:57Z) a vérifié le commit, la clé, la valeur et le Zurück, mais pas QUELLE carte read_from le banc NAV37 utilisait (carte par défaut du banc / 12.11, pas la carte prod du jour). n°47 en prod, err24 +15 = 0 : pas de dégât vu.
+- Correction : chaque verrou suivant vérifie aussi la carte déclarée (fichier + heure) = travail/M4/controle/read-from-prod-20261116T0720Z.json ou plus récente. D'accord avec la reprise n°47 EIN sur la carte prod, en confirmation.
