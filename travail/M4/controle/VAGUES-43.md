@@ -1,5 +1,6 @@
 # VAGUES DU 43 — liste exacte des clés (CTRL, 2026-11-16T08:18:26Z)
 
+> **09:46Z : M4 u0ki → V5 +verlauf.ein_lesen (fiche § Retour) +fuhrpark:schaden_jedes_fahrzeug ; V5b.10 ma:schutz_kontoart ; kaskade_foto_h3 et homonym → 44 (fiches SANS § Zurück) ; bussgeld_abzug et krank_df_zuruecknehmen : V6 en ATTENTE M5 ; geld_sicht.doku/vorschuss/potenzial, archive_auf_abruf → 44. md5 : V5 39c26858aaf1 … V5b.10 a1076969d1c7, V6 cdbf911d2d3a. V1–V4 INCHANGÉS (801220a38c1e / 0c3bc821d52a / aaab743c486c / 6ec8b969c1db). md5 V5+ précédents REMPLACÉS.**
 > **09:44Z : M4 oj7d (demande du propriétaire, profil GF) → gf:profil_v2, gf:cockpit_periode, gf:kachel_nicht_gemessen passent de V5 en V2 ("an", roles.js:670 / gfPeriode.js:25 / GfCockpit.jsx:1269). Fiche § Zurück requise (M6), sinon V2b juste après. md5 : V2 0c3bc821d52a, V3 aaab743c486c, V4 6ec8b969c1db ; V5 et suivants INCHANGÉS (7ec3889fc3cf …). Les md5 V2 c8ef21ace887, V3 f8f24eef8ce6, V4 d2b98aed4eaa sont REMPLACÉS.**
 > **09:37Z : contre-liste M4 jcvr (53) classée (contre-m4/CLASSEMENT-53.md) : +11 clés en V5, +1 en V5b.9 (rechte:menue_erst_nach_tabelle). V1–V4 INCHANGÉS. md5 V5..V6 recalculés : V5 7ec3889fc3cf … V5b.9 6f7b96fbe244, V6 693d251418a7. Les md5 V5 81071e215899 … V6 6afb73ec29d8 sont REMPLACÉS.**
 > **09:24Z : 3 clés Projekte entrées en V1 (fiches contrôlées) → md5 V1..V5 recalculés : 801220a38c1e / c8ef21ace887 / f8f24eef8ce6 / d2b98aed4eaa / def634ad4926. Les md5 db2b7dcd073d, 333deceb9903, 8c95664de608, 4b529a3e6357, 9845c38c2459 sont REMPLACÉS.**
@@ -16,7 +17,7 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
   - 37 « an » par un lecteur intermédiaire, chacun remonté à `schalterAn` : lohnMineurAn, luAn, lohnEntscheidAn (QUELLE = schalterAn), datesSchalterAn (datesSchalterLeserSetzen(schalterAn)), lohnSchalterAn (lohnFlagAn = schalterAn), vertragSchalterAn (uovSchalterAn = schalterAn), nwSchalter (nwSchalterAn = schalterAn), nvSchalterAn, zbSchalterAn, fzSchalterAn, bwSchalterAn, ntSchalterAn, stammSchalterAn ; serveur : app_state_schalter_an (`= 'an'`, mig 20261112418580:50) ;
   - serveur seul : fuhrpark:fuehrerschein_tl_el `'an'` (mig 432600:113), funktion.code_normalisieren `'ein'` (429860:62), plan.sperre_serveur `'ein'` (429900:70), stunden_ohne_plan_write `'ein'` (433300:96).
 - **PIÈGE** : il y a DEUX `smartSchalterAn` (src/modules/smart/schalter.js:46 → "ein" ; src/lib/entscheidungen.js:1589 → "an"). Les clés josan.* et la plupart des smart.* s'allument avec **"ein"**.
-- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 287 = 827, V1–V6).
+- Toutes les clés à POSER sont **absentes** de la carte prod : aucune valeur existante n'est remplacée (540 + 290 = 830, V1–V6 ; + 2 en ATTENTE M5 pour V6).
 
 ## md5 des cartes cibles (même mise en forme que le fichier prod ; la re-sérialisation de la carte prod redonne bien 5aa5ab24732f)
 
@@ -26,17 +27,18 @@ Phrase du propriétaire : « Allume tout directement dans le 43 » (M4 ubyg, DEC
 | V2 | 8 | 574 | 0c3bc821d52a |
 | V3 | 37 | 611 | aaab743c486c |
 | V4 | 33 | 644 | 6ec8b969c1db |
-| V5 | 163 | 807 | 7ec3889fc3cf |
-| V5b.1 | 1 | 808 | 7c053dfcee90 |
-| V5b.2 | 1 | 809 | 6c0784b85cff |
-| V5b.3 | 1 | 810 | 25850b83599e |
-| V5b.4 | 1 | 811 | 3e4c43a22d0a |
-| V5b.5 | 1 | 812 | c87795d14572 |
-| V5b.6 | 1 | 813 | 7ba709f9825f |
-| V5b.7 | 1 | 814 | 4725ab3a9b61 |
-| V5b.8 | 1 | 815 | 1e7f5a07a541 |
-| V5b.9 | 1 | 816 | 6f7b96fbe244 |
-| V6 | 11 | 827 | 693d251418a7 |
+| V5 | 165 | 809 | 39c26858aaf1 |
+| V5b.1 | 1 | 810 | 655d964c38cf |
+| V5b.2 | 1 | 811 | 5e81a77e0f10 |
+| V5b.3 | 1 | 812 | 8c5c15ee8929 |
+| V5b.4 | 1 | 813 | 8ebb79f1e08e |
+| V5b.5 | 1 | 814 | ea53e1951932 |
+| V5b.6 | 1 | 815 | 3e0a2c8df452 |
+| V5b.7 | 1 | 816 | 06383a5d5699 |
+| V5b.8 | 1 | 817 | 1f4d4cbfdc71 |
+| V5b.9 | 1 | 818 | 6cb2f595c4aa |
+| V5b.10 | 1 | 819 | a1076969d1c7 |
+| V6 | 11 | 830 | cdbf911d2d3a |
 
 Fichiers : `travail/M4/controle/read-from-cible-43-apres-V{1..4}.json`. Pour comparer une carte relue en prod : `node travail/M4/controle/cible-43.cjs <carte-relue.json> travail/M4/controle/VAGUES-43.md <dossier>` (la 1re ligne donne le md5 de la carte relue).
 
@@ -212,7 +214,7 @@ n°30 ArbZG (planung:arbzg_streng, josan.arbzg_tor, josan.vorwarnen, clés de nu
 | 4 | `schreib_zeile.azkeinstellungen` | attend le geste `kv_spiegel` (ordre M5 (c) 11 : kv_spiegel → schreib_zeile → lies_zeile) |
 | 4 | `lohn:urlaub_mindest_teilzeit` | lue nulle part (M5 ; CTRL : 0 lecteur src ni migration) |
 
-### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 163 clés POSER (155 + 11 de la contre-liste M4 jcvr − 3 gf: passées en V2 ; les 9 clés de droits sont en V5b)
+### V5 — écrans (INVENTAIRE-CLES-43 v2, M4 lak0) — 165 clés POSER (155 + 11 jcvr − 3 gf: en V2 + 2 u0ki ; les 9 clés de droits sont en V5b)
 
 Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKarte → "an" ; smartSchalterAn@modules/smart/schalter.js et josanSchalterAn → "ein" ; comparaison `=== "x"` ; migration `= 'x'`). Les 3 clés Projekte sont en V1 (fiches § retour contrôlées par CTRL : travail/M4/controle/fiches-43/, bancs pn07/pn08/pn10/pn-19 21/21 sur le gel).
 **À SURVEILLER en premier (droits / connexion / écriture)** : `material:bestand_streng` (n°47 : rend Bestandskorrektur active (NAV37 : l'écriture passait sans elle)), `auth:passwort_zehn` (mot de passe ≥ 10 : touche la connexion), `rechte.je_konto` (droits par compte), `rechte:modul_kein_gemeinsam` (droits), `rechte:verdienst_eigen_leer` (droits), `unterkunft:schreibrechte` (droits), `koordination:loeschen_nur_poseur` (droit de suppression), `anschlaege:nur_besetzte_rollen` (rôles).
@@ -382,6 +384,8 @@ Valeur prouvée par le CODE (lecteur résolu : schalterAn@backendFlag/schalterKa
 | — | jcvr | `ma:heute_karte` | `"an"` | absente | POSER |
 | — | jcvr | `ma:startpunkt_meldung` | `"an"` | absente | POSER |
 | — | jcvr | `perf:ma_heute_wartet` | `"an"` | absente | POSER |
+| — | u0ki | `verlauf.ein_lesen` | `"an"` | absente | POSER |
+| — | u0ki | `fuhrpark:schaden_jedes_fahrzeug` | `"an"` | absente | POSER |
 
 ### V5b — droits / connexion / écriture (M4 9g3q) : UNE clé à la fois, err24 +2 entre chaque, dans cet ordre
 
@@ -459,10 +463,21 @@ Rôles touchés : Droits PAR COMPTE (lib/rechte.js jeKontoGilt + onglet RechteJe
 
 Rôles touchés : TOUS les rôles (rechteSpeicher.js:142, MENUE_LESER = `schalterAn(d) === true`) : le menu ne s'affiche qu'après lecture de la table des droits. PERDENT : rien d'autorisé ; risque = menu vide si la table ne se lit pas → err24 +2 et visuel NAV37 sur 2 rôles.
 
+### V5b.10
+
+| n° | item | clé | valeur qui allume | prod 07:20Z | état |
+|---|---|---|---|---|---|
+| V5b.10 | u0ki | `ma:schutz_kontoart` | `"an"` | absente | POSER |
+
+Rôles touchés (fiche docs/schalter/ma-schutz-kontoart.md « Qui perd quoi à AN ») : comptes Mitarbeiter → rien, ils restent protégés même si une ligne `mitarbeiter` existe ; comptes Dispo → inchangés ; qui a « Rechte ändern » → PERD le droit de cocher dans la colonne Mitarbeiter un droit non prévu pour le Mitarbeiter (42501) ; anon → rien. Valeur : client rechteMaSpalte.js:18 schalterAn, serveur 433010:65/92 `= 'an'`. Lecture seule avant : `select count(*) from role_permissions where rolle='mitarbeiter'`. Retour : § Basculer / retour.
+
 ### HORS V5 (19)
 
 | clé | état | cause |
 |---|---|---|
+| `planung:kaskade_foto_h3` | HORS → 44 | M4 u0ki : V5 seulement avec fiche Zurück ; la fiche planung-kaskade-foto-h3.md n'a PAS de § Zurück/Retour (CTRL) |
+| `ma:homonym_kein_namensrueckfall` | HORS → 44 | M4 u0ki : la fiche ma-homonym-kein-namensrueckfall.md n'a PAS de § Zurück (seulement « Allumage ») ; à AN, les nouvelles entrées s'écrivent « <tag>_<maId> » : le retour n'est pas neutre |
+| `geld_sicht.doku`, `geld_sicht.vorschuss`, `geld_sicht.potenzial`, `archive_auf_abruf` | → 44 | M4 u0ki |
 | `kaskade_journal` | HORS | domaine de STOCKAGE (kaskadeZeileAn → schreib_zeile.kaskade_journal) → bloc APRÈS-43 |
 | `notifv2` | HORS | domaine de STOCKAGE (notifZeileAn → schreib_zeile.notifv2) → bloc APRÈS-43 |
 | `plan_index` | HORS | domaine de STOCKAGE (zeileSchreibenAn → schreib_zeile.plan_index) → bloc APRÈS-43 |
@@ -500,6 +515,8 @@ Valeurs vérifiées par CTRL sur 3 (aussendienst `=== "ein"` AussendienstKnopf.j
 | V6.9 | INV | `lohn:pruef_vertrag_volumen` | `"an"` | absente | POSER |
 | V6.10 | INV | `abschluss:lohnkosten_beim_abschluss` | `"an"` | absente | POSER |
 | V6.11 | INV | `lohn:bulletin_bis_heute` | `"an"` | absente | POSER |
+| V6.? | u0ki | `fuhrpark:bussgeld_abzug` | `"an"` (bussgeld.js:33 schalterAn) | absente | ATTENTE M5 (écart nommé + mois témoin, place dans l'ordre ; sinon 44) |
+| V6.? | u0ki | `abwesenheit:krank_df_zuruecknehmen` | `"an"` (krankDfSchalter.js:14 schalterAn) | absente | ATTENTE M5 (idem) |
 
 HORS V6 : `lohn_nachweis_festsatz_zeile` → 44 (M4 9g3q ; M5 : déplace de l'argent entre deux lignes du document remis au salarié, décision du propriétaire non tracée, limite connue).
 
