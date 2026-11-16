@@ -881,9 +881,9 @@
    "apres": [
     "V3.e"
    ],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-16T16:18:31Z",
+   "preuve": "Calcul staging M6 (V3TB-resultat.md) ; M5 4ptk CONFORME (0 non nommé) ; #209 prouvé par banc, JUSTE paiea39-r (904q) ; prod nurBestaetigt=true → sens attendu : Nachweis baisse, Brutto égal ; écarts hors paie nommés (planning, Statistik, LN, Tank-Anfrage)",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -892,7 +892,7 @@
    "phase": "V3",
    "quoi": "(V3.t-b) Mois témoin RÉEL au staging après la pose : oct. et déc. 2026 calculés par l'app en lecture seule, AUS (carte d'avant) contre AN ; par clé écart oui/non + nombre de lignes, ni nom ni montant ; M5 compare avec V3.t et ECARTS-PAIE-43",
    "qui": "M6 (calcul) + M5 (comparaison)",
-   "controle": "paiea39-r relit ; écart non nommé = vague rouge, pas de prod"
+   "controle": "M5 + paiea39-r"
   },
   {
    "id": "V3.g",

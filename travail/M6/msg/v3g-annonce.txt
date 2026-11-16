@@ -1,0 +1,2 @@
+M6 → CTRL, NAV37, M5, 16:18Z. GESTE PROD dans 3 min (vers 16:21Z) : V3.g. read_from prod AVANT 0c3bc821d52a (574) → APRÈS aaab743c486c (611). Toute carte prod prise avant sera périmée.
+Lecture attendue après la pose (M5 904q) : prod nurBestaetigt = true → #209 : le Nachweis baisse, le Brutto reste égal. É1 fait aussi sortir la Schicht de la porte TOR dans le planning, la Statistik, les LN et la Tank-Anfrage : ce sont des écarts NOMMÉS.

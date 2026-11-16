@@ -159,3 +159,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T15:49:06Z (M6) V3.e : err24 staging +15 = 0 (15:48:48Z). Reste V3.tb (mois témoin réel) avant V3.g.
 
 - 2026-11-16T16:10:42Z (M6) Fériés lus en lecture seule : prod 9 dates fédérales 2026 dont 25/26.12 ; staging 1 date (monde de test). Fériés du Land : à vérifier par M5.
+- 2026-11-16T16:18:31Z (M6) V3.g PROD annoncé pour 16:21Z (CTRL, NAV37, M5) ; V3.e/V3.f/V3.tb FAITS ; nurBestaetigt prod = true.
