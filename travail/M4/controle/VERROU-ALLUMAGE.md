@@ -139,3 +139,5 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T12:19:11Z (M4) V1.g PROD : départ ; md5 relu AVANT = 5aa5ab24732f (attendu). FEU M6 2417.
 - 2026-11-16T12:19:11Z (M4) V1.g PROD POSÉ : 566 clés, md5 801220a38c1e = cible (octet pour octet). err24 prod +2 ~12:21Z, +15 ~12:34Z.
 - 2026-11-16T12:34:49Z (M4) V1.h : err24 prod +2 = 0 (12:21:24Z), +15 pleines = 0 erreur d'app (12:34:49Z). VAGUE V1 FAITE.
+- 2026-11-16T13:45:48Z (M4) RETOUR URGENT mae:client (V1) : capture du propriétaire « Versand unvollständig … Sendezeit nicht gespeichert » au clic Plan senden ; ce toast n'existe que sous mae:client (planSenden.js:905, branche maeAn). Retour écrit au journal V1 : value - 'mae:client', staging puis prod. Demande du propriétaire : « hotfix à traiter urgemment ».
+- 2026-11-16T13:45:49Z (M4) RETOUR mae:client FAIT staging + prod (prod 565 clés e3d68702b159). Plan senden revient au chemin du 38.

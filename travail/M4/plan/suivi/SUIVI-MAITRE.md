@@ -8,6 +8,7 @@
 - R6 Étape en retard de plus de 30 min = signalée à chaque synchro.
 - R7 Toute liste de CTRL a une 2e méthode avant usage ; chaque erreur CTRL est comptée.
 - R8 La synchro de 30 min lance le contrôleur ; rouge = message URGENT à M6 et CTRL, la vague s'arrête.
+- R9 Voie HOTFIX à part : un hotfix a sa propre file (HF…), en parallèle des vagues. Il ne bloque une vague que s'il touche read_from ; alors CTRL recalcule la chaîne md5 avant la vague suivante.
 
 
 ## Train 43
@@ -29,6 +30,16 @@
 | H6 | err24 prod +2 | M4 | M6 m2cd (1 login refusé = utilisateur) | FAIT | 2026-11-16T10:52:02Z | travail/M4/pose/logs/hotfix-stunden/prod-p2-M6.txt |
 | H7 | err24 prod +15 | M4 | M6 relit (m2cd pour +2) | FAIT | 2026-11-16T11:05:06Z | travail/M4/pose/logs/hotfix-stunden/prod-p2-p15-M4.txt |
 | H8 | Preuve d'écran du hotfix : empreinte index-BEoAD5xm.js = build NAV37 de 8b2c35a640 ; coup d'œil du propriétaire sur son téléphone (prod, même bundle). Une fenêtre n'ouvre ni staging ni prod. | M4 (empreinte NAV37 + coup d'œil du propriétaire, non bloquant) | M6 im8q relit l'empreinte ; coup d'œil propriétaire demandé | FAIT | 2026-11-16T11:46:17Z | travail/M6.nav37/t43-v1-visuel/ |
+
+## Hotfix (voie parallèle)
+| id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
+|---|---|---|---|---|---|---|
+| HF2.a | RETOUR urgent de mae:client (V1) au staging puis en prod : « Versand unvollständig » au clic Plan senden | M4 | journal V1 + relecture carte | FAIT | 2026-11-16T13:45:49Z | travail/M4/controle/journal-allumage/prod-apres-retour-mae.json |
+| HF2.b | Cause racine : pourquoi l'écriture de state:wa_ohne ou state:wa est refusée sous mae:client (droit du profil ? schreibmatrix ? kv_spiegel wa ?) | DIAG (via M6) | CTRL | A_FAIRE |  |  |
+| HF2.c | Réparation (code ou migration) + banc qui reproduit le refus ; CONFORME CTRL | lot hotfix | CTRL | A_FAIRE |  |  |
+| HF2.d | Staging : pose de la réparation + mae:client au staging ; essai Plan senden par l'app (une semaine témoin) | M4 | M6 + CTRL | A_FAIRE |  |  |
+| HF2.e | Prod : réparation puis ré-allumage de mae:client (md5 avant/après, err24 +2/+15) | M4 | M6 2e méthode | A_FAIRE |  |  |
+| HF2.f | CTRL recalcule la chaîne md5 V2→V6 sans mae:client (prod 565 clés e3d68702b159) AVANT V2.g | CTRL | M6 2e méthode | A_FAIRE |  |  |
 
 ## Contrôle des listes
 | id | quoi | qui | 2e contrôle | état | heure / prévu | preuve |
@@ -61,7 +72,7 @@
 | V2.d | Pose STAGING des 8 clés (smart + Plansperre + profil Geschäftsführung) par UPDATE read_from ; relire la carte | M4 | diff de clés = liste de la vague (cible-43.cjs) | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.e | err24 staging +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:05Z |  |
 | V2.f | Contrôle à l'écran au staging après pose | M6.nav37 | CTRL | A_FAIRE | 2026-11-16T14:05Z |  |
-| V2.g | Pose PROD : md5 relu AVANT = 801220a38c1e, md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T14:55Z |  |
+| V2.g | Pose PROD : md5 relu AVANT = e3d68702b159 (V1 sans mae:client), md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat) | M4 | M6 recalcule le md5 (2e méthode) | A_FAIRE | 2026-11-16T14:55Z |  |
 | V2.h | err24 prod +2 et +15 = 0 | M4 | M6 relit | A_FAIRE | 2026-11-16T14:55Z |  |
 | V2.i | Page Soll/Ist republiée, PASSATION, message au propriétaire | M4 | — | A_FAIRE | 2026-11-16T14:55Z |  |
 

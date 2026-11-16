@@ -1125,3 +1125,11 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - Ordre : V2.a d'abord ; puis capture NAV37 (AUS = staging 337c8678b379 571 clés, EIN = +1) ; verrou CTRL (4 conditions 7q6j) ; pose M4 au staging, journal 1 ligne (ancienne valeur « absente », retour value - 'datencenter:nur_sichtbare_quellen') ; lecture avant/après ; err24 staging +2/+15.
 - Conséquences : V2.d staging = patch V2 (+ B3 si déjà posée) ; V5.d staging = 164 clés.
 - Projektierung : la fenêtre Fable de M6 CODE le module sur ordre du propriétaire (d0jc) ; rien sur Supabase/staging/prod ; pose seulement par un train, interrupteur éteint par défaut.
+
+## 2026-11-16T13:46Z · HOTFIX Plan senden (capture du propriétaire) — DÉCIDÉ
+- Symptôme : « Versand unvollständig : 3 Mitteilungen gesendet, aber die Sendezeit wurde nicht gespeichert — die Bestätigung bleibt gesperrt ». Ce toast n'existe que sous mae:client (planSenden.js:905), allumé par V1 à 12:19Z.
+- RETOUR immédiat de mae:client, staging 13:45:48Z puis prod 13:45:49Z (retour écrit au journal V1 ; FEU 2417 couvre le retour). Prod 565 clés e3d68702b159. Plan senden revient au chemin d'avant V1.
+- Les Mitteilungen du clic du propriétaire sont PARTIES ; seule l'heure d'envoi (state:wa) manque pour ces 3 personnes → refaire « Plan senden » maintenant (chemin d'avant).
+- Cause racine → DIAG (HF2.b), puis réparation, essai staging, ré-allumage (HF2.c–e). Chaîne md5 V2+ à recalculer par CTRL sans mae:client (HF2.f) avant V2.g.
+- NOUVELLE RÈGLE (demande du propriétaire) R9 : voie HOTFIX parallèle dans ETAPES.json ; un hotfix ne déplace pas les vagues, sauf s'il touche read_from (alors chaîne recalculée).
+- Écart : la capture V1.a (écran au repos) ne pouvait pas voir un défaut d'ENVOI ; l'essai d'un geste « Plan senden » au staging n'était pas prévu. À partir de V2 : chaque clé qui change un ENVOI ou une ÉCRITURE a un essai de geste au staging avant la prod (étape f élargie).

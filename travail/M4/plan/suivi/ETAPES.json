@@ -8,7 +8,8 @@
   "R5 Les md5 attendus doivent être ceux de VAGUES-43 (contrôlé par la machine).",
   "R6 Étape en retard de plus de 30 min = signalée à chaque synchro.",
   "R7 Toute liste de CTRL a une 2e méthode avant usage ; chaque erreur CTRL est comptée.",
-  "R8 La synchro de 30 min lance le contrôleur ; rouge = message URGENT à M6 et CTRL, la vague s'arrête."
+  "R8 La synchro de 30 min lance le contrôleur ; rouge = message URGENT à M6 et CTRL, la vague s'arrête.",
+  "R9 Voie HOTFIX à part : un hotfix a sa propre file (HF…), en parallèle des vagues. Il ne bloque une vague que s'il touche read_from ; alors CTRL recalcule la chaîne md5 avant la vague suivante."
  ],
  "etapes": [
   {
@@ -207,6 +208,106 @@
    "heure": "2026-11-16T11:46:17Z",
    "preuve": "travail/M6.nav37/t43-v1-visuel/",
    "prevu": "2026-11-16T11:30Z",
+   "attendu": "",
+   "type": "etape",
+   "note": ""
+  },
+  {
+   "id": "HF2.a",
+   "phase": "Hotfix (voie parallèle)",
+   "quoi": "RETOUR urgent de mae:client (V1) au staging puis en prod : « Versand unvollständig » au clic Plan senden",
+   "qui": "M4",
+   "controle": "journal V1 + relecture carte",
+   "apres": [],
+   "etat": "FAIT",
+   "heure": "2026-11-16T13:45:49Z",
+   "preuve": "travail/M4/controle/journal-allumage/prod-apres-retour-mae.json",
+   "prevu": "",
+   "attendu": "",
+   "type": "geste",
+   "note": ""
+  },
+  {
+   "id": "HF2.b",
+   "phase": "Hotfix (voie parallèle)",
+   "quoi": "Cause racine : pourquoi l'écriture de state:wa_ohne ou state:wa est refusée sous mae:client (droit du profil ? schreibmatrix ? kv_spiegel wa ?)",
+   "qui": "DIAG (via M6)",
+   "controle": "CTRL",
+   "apres": [
+    "HF2.a"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": ""
+  },
+  {
+   "id": "HF2.c",
+   "phase": "Hotfix (voie parallèle)",
+   "quoi": "Réparation (code ou migration) + banc qui reproduit le refus ; CONFORME CTRL",
+   "qui": "lot hotfix",
+   "controle": "CTRL",
+   "apres": [
+    "HF2.b"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": ""
+  },
+  {
+   "id": "HF2.d",
+   "phase": "Hotfix (voie parallèle)",
+   "quoi": "Staging : pose de la réparation + mae:client au staging ; essai Plan senden par l'app (une semaine témoin)",
+   "qui": "M4",
+   "controle": "M6 + CTRL",
+   "apres": [
+    "HF2.c"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "geste",
+   "note": ""
+  },
+  {
+   "id": "HF2.e",
+   "phase": "Hotfix (voie parallèle)",
+   "quoi": "Prod : réparation puis ré-allumage de mae:client (md5 avant/après, err24 +2/+15)",
+   "qui": "M4",
+   "controle": "M6 2e méthode",
+   "apres": [
+    "HF2.d"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "geste",
+   "note": ""
+  },
+  {
+   "id": "HF2.f",
+   "phase": "Hotfix (voie parallèle)",
+   "quoi": "CTRL recalcule la chaîne md5 V2→V6 sans mae:client (prod 565 clés e3d68702b159) AVANT V2.g",
+   "qui": "CTRL",
+   "controle": "M6 2e méthode",
+   "apres": [
+    "HF2.a"
+   ],
+   "etat": "A_FAIRE",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
    "attendu": "",
    "type": "etape",
    "note": ""
@@ -556,20 +657,21 @@
   {
    "id": "V2.g",
    "phase": "V2",
-   "quoi": "Pose PROD : md5 relu AVANT = 801220a38c1e, md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat)",
+   "quoi": "Pose PROD : md5 relu AVANT = e3d68702b159 (V1 sans mae:client), md5 relu APRÈS = 0c3bc821d52a (sinon retour immédiat)",
    "qui": "M4",
    "controle": "M6 recalcule le md5 (2e méthode)",
    "apres": [
     "V2.e",
-    "V2.f"
+    "V2.f",
+    "HF2.f"
    ],
    "etat": "A_FAIRE",
    "heure": "",
    "preuve": "",
    "prevu": "2026-11-16T14:55Z",
-   "attendu": "0c3bc821d52a",
+   "attendu": "",
    "type": "geste",
-   "note": ""
+   "note": "md5 cible à recalculer par CTRL (HF2.f)"
   },
   {
    "id": "V2.h",
