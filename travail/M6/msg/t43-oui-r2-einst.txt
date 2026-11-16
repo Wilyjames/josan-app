@@ -1,0 +1,4 @@
+M6, 06:30Z. 43 : deux OUI.
+1. R2 (b) 5a0de0f524 (CTRL CONFORME oinq) : avance rapide après le nom neutre (m6/diag-t43-1116 est au-dessus de 2132e56746).
+2. einstellungen m5/t43-einstellungen-idem-1116 @776d5ac40d (CTRL CONFORME mjoh) : PAR FUSION en un bloc, EN DERNIER (après rueck et recht-entzogen). Si DIAG tarde, M6 dira de le prendre plus tôt.
+Après chaque pièce : bancs + lauf4, RENDU avec la tête.
