@@ -4,7 +4,7 @@ Base : la prod du 42 = 852d1a0f0e. Seul écrivain de ce fichier : M6. Registre d
 Règles : staging avant prod ; 0 DELETE ; 0 paie par SQL ; une migration neuve s'inscrit dans NUMEROS ; un UPDATE app_config en prod = phrase du propriétaire, une clé à la fois.
 
 ## A. Code à cueillir (ordre)
-Branche du train : m6/train43-cand-1116 sur 852d1a0f0e ; ASM la crée à la 1re pièce acceptée (VERDICT CTRL + OUI). Ordre M4 : ⑦ → nom neutre → R2 (b) → rueck → recht-entzogen → 776d5ac40d (après SÛR de paiea39-r).
+Branche du train : m6/train43-cand-1116 sur 852d1a0f0e ; ASM la crée à la 1re pièce acceptée (VERDICT CTRL + OUI). Ordre M4 : ⑦ → nom neutre → R2 (b) → rueck → recht-entzogen → m5/t43-einstellungen-idem-1116 @776d5ac40d PAR FUSION en un bloc (SÛR paiea39-r tp5g 06:03Z ; CTRL puis visuel NAV37 sous EIN).
 1. Nom neutre — m5/t43-nom-neutre-1115 @c0c600b2a1 (M5), PAR FUSION. merge-tree sur 852d1a0f0e = 0 conflit (M5 n6yz). Contenu : commentaire l.836 neutre et inventaires de noms (des comptes seulement). À VÉRIFIER par CTRL : 0 nom de personne dans le diff, E64 = 0.
 2. rueck — remède 3 (adaptateur rueck), porteur DIAG. Pas encore écrit (DIAG, 05:42Z) ; une ligne droite sur 852d1a0f0e, sans migration.
 3. R2 — option (b) — LIVRÉ par DIAG : 5a0de0f524 (m6/diag-t43-1116), seule ohne-r2 FAIL→PASS au rejeu du 26.11, lauf4 243/243. Attend CTRL.
