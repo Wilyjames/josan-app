@@ -1298,3 +1298,5 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 ## 2026-11-16T18:00:36Z · DÉCIDÉ (M6) : NAV37 u600 : seule clé de V5 qui touche un menu = fuhrpark:team_sicht (AJOUTE « Fahrzeuge meines Teams » au Teamleiter, lecture seule, ni retrait ni atterrissage) : gardée dans V5, signalée au propriétaire. CTRL 1phn : echtzeitKarte.js régénéré UNE fois par ASM au train 44 (pas par branche). HF4 CONFORME (8ket) : ASM le cueille derrière HF3.b. V5.g : préavis 3 min puis pose prod 641 d2b98aed4eaa → 805 4437a45f6aa1.
 
 ## 2026-11-16T18:12:50Z · Projektierung ccd2593eb4 — DÉCIDÉ (M6) : famille projektierung:dossier:<id> hors du préfixe state: acceptée (suit son index, comme chat:konv:*) ; demo/global.js non touché accepté (la sortie d'usine ne vide pas les dossiers). → CTRL.
+
+## 2026-11-16T18:13:19Z · PROPRIÉTAIRE : « oui pour les deux » — accord pour V5b.9 rechte:menue_erst_nach_tabelle et V5b.11 rollen:loehne_nur_saetze_lesen (retraits de menu expliqués en clair à 18:08Z). Les captures NAV37 restent demandées pour le dossier, elles ne bloquent plus la pose.
