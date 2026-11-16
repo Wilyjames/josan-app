@@ -1,18 +1,25 @@
 // ============================================================
 //  T44 · P3 P39 — « Planen ist still — senden ist dein Klick ».
 //  La phrase d'aide vit à côté du libellé du bouton d'envoi, dans sa classe
-//  `.plansend-h` (masquée sous 1100 px, rendue au-dessus). Elle ne change
-//  AUCUN comportement : ni la garde, ni le compte, ni le clic. C'est pourquoi
-//  elle ne passe derrière aucune clé (fiche 41-P39, « aucun SI c'est du pur
-//  texte » — vérifié : je n'ai repris de la branche ancienne que la phrase
-//  et sa classe, pas sa logique d'envoi).
+//  `.plansend-h` (masquée sous 1100 px, rendue au-dessus).
+//
+//  ELLE PASSE DERRIÈRE UNE CLÉ, `plan:senden_satz`, ÉTEINTE — verdict M6
+//  20261116T163138Z-M6-M3_ma-b-cfhu, sur écart CTRL nrli. Le premier geste
+//  l'avait posée sans clé, « c'est du pur texte » ; CTRL a eu raison : du
+//  texte en plus, c'est ce qu'on VOIT qui change, et la règle du 44 est que
+//  tout changement de comportement est livré éteint.
+//
+//  Les trois premiers cas valent clé ALLUMÉE — ils ne perdent pas une
+//  assertion, ils disent sous quelle clé. Les deux témoins du bas disent
+//  l'autre moitié : AUS = le bouton d'avant, octet pour octet.
 //  ROUGE sur la base 8b2c35a640 : ni la phrase ni la classe n'y existent.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import PlanSendenZeile from "../../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx";
+import { sendenSatzAn, sendenSatzSetzen } from "../../modules/einsatzsteuerung/sendenSatzSchalter.js";
 
 const STYLES = readFileSync("src/styles.js", "utf8");
 const PHRASE = "Planen ist still — senden ist dein Klick";
@@ -25,7 +32,10 @@ const week = {
 const props = (x = {}) => ({ data, week, wi: 0, hinweise: {}, drole: "einsatzleiter",
   toast: () => {}, setMsgs: () => {}, setWaState: () => {}, waState: {}, ...x });
 
-describe("P39 · la phrase d'aide du bouton d'envoi", () => {
+describe("P39 · la phrase d'aide du bouton d'envoi, derrière sa clé", () => {
+  beforeEach(() => sendenSatzSetzen(true));
+  afterEach(() => sendenSatzSetzen(null));
+
   it("elle est rendue à côté du libellé, dans sa classe", () => {
     const html = renderToStaticMarkup(h(PlanSendenZeile, props()));
     expect(html).toContain('class="plansend-h"');
@@ -46,5 +56,21 @@ describe("P39 · la phrase d'aide du bouton d'envoi", () => {
   it("témoin : rien d'autre ne bouge — pas de personne à servir, pas de bouton, donc pas de phrase", () => {
     const html = renderToStaticMarkup(h(PlanSendenZeile, props({ week: { tag: "x", monday: week.monday, blocks: [] } })));
     expect(html).not.toContain("plansend-h");
+  });
+
+  it("AUS par défaut : sans clé posée, la garde est fermée", () => {
+    sendenSatzSetzen(null);
+    expect(sendenSatzAn()).toBe(false);
+  });
+
+  it("AUS : le bouton d'avant, octet pour octet — ni phrase, ni classe, ni title", () => {
+    sendenSatzSetzen(false);
+    const html = renderToStaticMarkup(h(PlanSendenZeile, props()));
+    expect(html).not.toContain("plansend-h");
+    expect(html).not.toContain(PHRASE);
+    expect(html).not.toContain("title=");
+    //  …et le bouton lui-même n'a pas bougé : le compte et le libellé restent.
+    expect(html).toContain("Plan an alle senden");
+    expect(html).toContain("(1)");
   });
 });
