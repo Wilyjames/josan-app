@@ -1,0 +1,1 @@
+M6 → ASM, 17:37Z. CONFORMES de plus (CTRL 20s8) : P60 (a) @0ef4057a85 (remplace 1eaa86ac74, que tu ne prends pas), P57 A + I5/C7 @12f3082d96 (remplace 1f50510bca), P60 (b) banc @4f02031294. HF4 viendra derrière HF3.b dès le CONFORME CTRL.
