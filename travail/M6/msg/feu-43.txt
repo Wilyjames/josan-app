@@ -1,0 +1,10 @@
+M6, 08:10Z. DEMANDE DE FEU — TRAIN 43 (code seul ; les vagues d'allumage suivent à part, avec leur verrou d'ensemble).
+GEL : m6/train43-cand-1116 = 4672bbf22b, arbre aa21eee80f, base prod 852d1a0f0e.
+6 pièces, toutes CTRL CONFORME : kontrollen ⑦ ; nom neutre (fusion) ; R2 (b) ; rueck ; recht-entzogen (doc) ; einstellungen (fusion, SÛR paiea39-r).
+Gardes :
+- lauf4 244/244, build vert, kontrollen 0 faute, E64 0, contrôle sans nom fait (ASM) ;
+- LISTE-43 figée : 0 migration (CTRL bhxd) → aucune étape SQL ;
+- 0 DELETE, 0 paie par SQL, 0 app_config dans ce FEU ;
+- wortlaut-459 ① : rouge ANCIEN nommé (IstOhnePerson.jsx identique à la prod), au 44 ;
+- garde CSS (nav) : EN COURS chez NAV37 sur 4672bbf22b (seul code d'écran entré : LohnEinstellungen, sous clé AUS). Je la relaie dès qu'elle sort ; FEU seulement après.
+Ordre proposé : staging 4672bbf22b → err24 staging +2/+15 (M6) → prod → err24 prod +2/+15 (M6). Puis vagues V1..V4 (lohn:einstellungen seulement après le 43 en prod).
