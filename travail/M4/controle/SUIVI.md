@@ -1645,3 +1645,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 23:51Z — GARDE 2 du 42 VERTE : A.mig confirme LISTE-42 (25/25 md5, ordre, 0 DELETE, 0 paie par SQL). 41 : err24 prod +15 = 0. Démo fusionnée avec le 42 : 46b7fb7a10 (M5), à contrôler plus tard (pas cette nuit).
 - 00:09Z — 42 ROUGE NEUF : lauf4/ecran-leseplan ④ (rouge au gel 98134ac433, vert à 643d et 9f6868d3eb). Bisect → 04321fa745 (DIAG, Drehbuch régénéré, plan de lecture non régénéré). GARDE 1 ROUGE. Signalé URGENT.
 - 00:17Z — 42 leseplan @67876e88ce (DIAG) : CONFORME. 1 fichier généré ; régénéré par l'outil = identique sauf « erzeugt » ; banc 9/9 ; echtzeit aktuell ; kontrollen identiques.
+- 00:18Z — 42 : +2 rouges neufs (ASM g8jr) : lauf4/profil-tage ⑤ et lauf4/leser-anker-poser ⑬, rouges au gel, verts à 643d. Même famille que leseplan (registres non régénérés après 04321fa745). Garde 1 ROUGE.
