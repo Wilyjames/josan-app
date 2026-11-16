@@ -54,7 +54,7 @@ B44 42 FZ-14 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travai
 B44 42 VW-15 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 SM-09 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 42 ST-19 | MANQUANT (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
-B44 P1 P54 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 P1 P54 | PARTIEL (BILAN 39-42) ; (b) plancher congés Teilzeit | ma-b, m3/t44-p1-p54b-1116 @5d9a910bde, clé lohn:urlaub_mindest_teilzeit AUS, droits : aucun | SÛR paiea39-r (xfyy) ; CTRL demandé ; bascule au propriétaire (argent) | livré éteint
 B44 40 C7 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 P44 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
 B44 41 P47 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
