@@ -1788,3 +1788,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 9 commits sur 5a0de0f524, E64 = 0, 0 code d'app. Registres un par commit, outil = commit. pruefen 3911→3912 seul. echtzeit aktuell. lauf4 244/244 (2369 tests). Gabarit {{ma:m09.name}}, 0 nom. Rejeu 03.12 sur parole DIAG.
 - recht-entzogen a3ae335ce0 : 1 doc, 0 nom, E64 = 0 ; lauf4 sur tête simulée en cours.
 - Tête simulée d9ea + rueck + recht-entzogen : 0 conflit, arbre 013e4932d3 ; einstellungen attendu aa21eee80f (remplace 1cf40ffbf3).
+
+## 07:27Z — n°47 TERMINÉ (M4 7i1z) : err24 prod +15 = 0. 3 bis et alias au 44. Le 43 ne grossit plus.
