@@ -11,7 +11,7 @@ Messages : UNIQUEMENT `outils/bus.mjs`. Rien de ce fichier ne contient de nom de
 | train | état | tête | ce qui reste |
 |---|---|---|---|
 | 41 | **EN PRODUCTION** depuis 23:31:13Z (15.11) ; err24 +2 et +15 = 0 (M4 et M6), VERROU rendu | prod = `643d1e3cc2` (index-BY1uJH0h.js) | rien |
-| 42 | GEL @67876e88ce (98134ac433 + leseplan) ; ARRÊTÉ avant staging : garde 1 ROUGE = (a) profil-tage ⑤ et leser-anker ⑬ à régénérer ; (b) DÉFAUT D'APP gruppen.js l.9 (import avalé par un commentaire, fusion ef3259e76b), OUI M4 00:25Z au correctif d'1 ligne + NAV37 ; (c) l9-l15-rejeu-ordre-pglite ② (bisect 8928fcedb2) : A.mig apporte la preuve, M4 décide greffe ou correction. OUI M4 00:19Z (3reg) : DIAG régénère par l'outil, CTRL, ASM cueille en avance rapide, gel étendu ; garde 2 VERTE (LISTE-42 25, md5 ba0c6bda7302) ; garde 4 VERTE (NAV37) ; jeu complet ~40/171, fin ~04:30Z | 98134ac433 (+ 3 registres) | gardes 1, 3, 5 ; un 4e registre ou tout autre diff : STOP |
+| 42 | GEL @67876e88ce (98134ac433 + leseplan) ; ARRÊTÉ avant staging : garde 1 ROUGE = (a) registres ⑤ ⑬ faits (ceaf46e696), contrôle CTRL puis cueillette ; (b) DÉFAUT D'APP gruppen.js l.9 (import avalé par un commentaire, fusion ef3259e76b), OUI M4 00:25Z au correctif d'1 ligne + NAV37 ; (c) l9-l15 ② : 2 greffes rejouables (433720, 433740), remède GREFFEN préparé à part → STOP, DÉCISION DU PROPRIÉTAIRE (question 5) ; (d) kontrollen ⑦ / liens ⑧ : neufs ou anciens, CTRL rejoue en prod. OUI M4 00:19Z (3reg) : DIAG régénère par l'outil, CTRL, ASM cueille en avance rapide, gel étendu ; garde 2 VERTE (LISTE-42 25, md5 ba0c6bda7302) ; garde 4 VERTE (NAV37) ; jeu complet ~40/171, fin ~04:30Z | 98134ac433 (+ 3 registres) | gardes 1, 3, 5 ; un 4e registre ou tout autre diff : STOP |
 | 43 | pièces en préparation | nom neutre `m5/t43-nom-neutre-1115 @c0c600b2a1` (PAR FUSION) ; rueck/R2/recht-entzogen chez DIAG | conditions avant allumage : lohn:einstellungen (idempotence de setzen), P17 + PT409 (433850 posé au 42) ; allumages = ALLUMAGES-43, **un par un, phrase du propriétaire à chaque UPDATE app_config** |
 | 44 | ouvert par le propriétaire (20:27Z), 2 lots | NOMS-1 `m5/t44-noms-1-1115 @0708863389` (CONFORME, PAR FUSION) ; démo `m5/t44-noms-demo-1115 @46b7fb7a10` (fusion du 42 faite, 0 conflit sur le gel ; à prendre PAR FUSION : t43, puis NOMS-1, puis démo) ; ROLLEN `m4/t44-rollen-rechte-1115 @56837895db` (CONFORME) | bancs démo après le 42 ; garde : essai à blanc des 2 outils d'import AU STAGING par le coordinateur (fiche `travail/M5/T44/NOMS-A-essai-a-blanc.txt`, dans un répertoire jetable HORS dépôt, sauvegarde effacée, git status propre) ; staging/prod du 44 seulement après le 43 |
 
@@ -63,6 +63,7 @@ Aucun secret, jeton, nom de personne, donnée de paie, ni identifiant de modèle
 2. SAUVEGARDE-HORS-DEPOT : au 45, ou au 44 ?
 3. Allumages (43) : par quel groupe commencer (je proposais un premier groupe sans paie).
 4. Deux défauts d'app DÉJÀ EN PROD (imports avalés par un commentaire : LvLosePanel, LvWaechter ; écrans LV) : correctif prêt sur une branche à part. Hotfix à part, ou ajout au 42 ? (phrase requise)
+5. 42, banc l9-l15 ② : 2 migrations du 42 (433720, 433740) sont des greffes rejouables. Remède : les inscrire dans la liste GREFFEN du banc (comme 402160), 0 assert retiré. OUI/NON ? (le 42 attend ce point)
 
 ## 7. Mesures et suivi
 
