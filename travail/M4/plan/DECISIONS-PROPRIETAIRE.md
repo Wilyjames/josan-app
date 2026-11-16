@@ -1202,3 +1202,9 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - zeit:zf_mineurs : OUI, Krank sur un week-end planifié payé (§ 4 EFZG, maintien de salaire), avec 4 conditions au 44 (fiche, banc rouge d'abord, ECARTS-PAIE-44, vague avec mois témoin).
 - lohn_nachweis_festsatz_zeile : OUI après un banc vert « deux taux, même fonction, même mois » ; sinon la clé reste éteinte.
 - Le propriétaire est informé et peut revenir dessus.
+
+## 2026-11-16T15:12:18Z · T44.9 écran mort MQ_PROFIL (DIAG 8fhz) — DÉCIDÉ (M6)
+- App.jsx:654 MQ_PROFIL=true est une constante : MaProfil, MaUnterkunftPanel, MaFahrgemeinschaftPanel, section MEIN FAHRZEUG et MaStunden ne sont jamais affichés.
+- 41 P60, P64, FZ-08, FZ-09 et 9 lignes de P57 A sont donc invisibles même allumés.
+- DÉCIDÉ : PORTER ces fonctions dans les écrans vivants (ProfilMaquette, Stunden maDesign2, Fahrgemeinschaft), lots livrés éteints (M3) ; retrait des zones mortes dans un lot séparé APRÈS. Pas de retour à l'ancien écran.
+- T44.15 : eventlog-direkt-garde corrigé aussi en T44 (OUI M6 à la reco DIAG).

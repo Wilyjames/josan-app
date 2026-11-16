@@ -1829,7 +1829,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "RENDU DIAG 8fhz : P60, P64, FZ-08, FZ-09 morts, P57 A 9/11 morts ; DÉCIDÉ : portage dans les écrans vivants (M3), retrait des zones mortes après"
   },
   {
    "id": "T44.10",
@@ -1921,7 +1921,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": ""
+   "note": "RENDU DIAG 8fhz : m6/diag-t44-15-1116 @a8de1be78c, qcm-f8 22/22 ; + eventlog-direkt-garde OUI ; attend CTRL"
   },
   {
    "id": "T44.16",
