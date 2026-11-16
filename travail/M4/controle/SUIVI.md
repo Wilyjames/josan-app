@@ -1795,3 +1795,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 
 ## 07:59Z — tête 43 728535d2ea CONFORME : arbre 013e4932d3, 10 picks ligne droite, patch-id = DIAG. einstellungen attendu aa21eee80f.
 - Propriétaire (M4 ubyg 07:55Z) : tous les allumages DANS le 43, 4 vagues. CTRL prépare la liste exacte par vague + md5 carte cible (carte prod 07:20Z md5 5aa5ab24732f).
+
+## 08:05Z — n°39 tranché : clé projekte:nachtrag_tracker "an" ; projekt.tracker.alarm = champ du projet (lvLose l.182), pas une clé. Registre à corriger. P17 au 44. NAV37 prénoms garde 4 corrigés (404f3752cd), historique non réécrit.
