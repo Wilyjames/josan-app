@@ -49,7 +49,7 @@ import { describe, it, expect } from "vitest";
 const ROLE_LU_A_L_ECRAN = [
   "Mikep Kabuza Vegula", "Pezun Kufof", "Sezopen Bugede", "Mitarbeiter X",
   "Vasaf Bagunub", "Litun Niris", "Joris Fernbach", "Sorifuk Nigokin",
-  "Liluzi Gineme", "Fafones Sukava", "Enno Sandmark", "Diffo Eya´ane Lugomud Fumug",
+  "Liluzi Gineme", "Fafones Sukava", "Enno Sandmark", "Batedi Bomudet´ane Lugomud Fumug",
   "Neniti Nefodu", "Vumor Fiparen", "Bekera Lozed", "Bodeso Dodudiv",
   "Zesefu Bavus", "Vafin Vusuvab", "Arvid Brachfeld", "Masetan Sokese",
   "Fakel Ridege", "Visufe Bodudo", "Sizas Musol", "Buzisu Ketoz",
