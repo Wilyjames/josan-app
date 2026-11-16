@@ -12,15 +12,15 @@ porteuse sont dans la prod 852d1a0f0e ; (c) fiche docs/schalter présente ; (d) 
 
 | ordre | n° | item | clé exacte | valeur EIN | lue par (prod 852d) | fiche | ETAT-CIBLE | dossier |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 47 | P4 MT-10 | `material:stueck_familien` | `"an"` | client seul, 7 fichiers src | material-stueck-familien.md | — (clé client, correct) | 47-MT-10.md |
-| 2 | 48 | P4 KS-13 | `kraftstoff:wochen_archiv` | `"an"` | client 9 fichiers + migration 20261112431150 (en prod) | kraftstoff-wochen-archiv.md | oui (l.1008) | 48-KS-13.md |
-| 3 | 39 | P4 PN-13 | `projekte:nachtrag_tracker` | `"an"` | client seul, 32 fichiers src | projekte-nachtrag-tracker.md | — (clé client, correct) | 39-PN-13.md |
+| 1 | 47 | P4 MT-10 | `material:stueck_familien` | `"an"` | client seul, 2 fichiers src (+5 bancs) | material-stueck-familien.md | — (clé client, correct) | 47-MT-10.md |
+| 2 | 48 | P4 KS-13 | `kraftstoff:wochen_archiv` | `"an"` | client 6 fichiers src (+3 bancs) + migration 20261112431150 (en prod) | kraftstoff-wochen-archiv.md | oui (l.1008) | 48-KS-13.md |
+| 3 | 39 | P4 PN-13 | `projekte:nachtrag_tracker` | `"an"` | client seul, 20 fichiers src (+13 bancs) | projekte-nachtrag-tracker.md | — (clé client, correct) | 39-PN-13.md |
 
 Condition du n°39 levée : `nachtragEinreichen`/`pruefen` transmet `mengenGenehmigt` dans la prod
 (src/lib/befehle.metier.js l.224 et l.254-256 @852d1a0f0e). Les montants d'un Nachtrag sont ceux du client, pas de la paie.
 
 Pourquoi cet ordre : le plus petit d'abord (client seul, rien retiré), puis la seule clé avec une
-migration (déjà en prod), puis la plus large (32 fichiers).
+migration (déjà en prod), puis la plus large (20 fichiers).
 
 Pour chacun, le chemin est celui d'ALLUMAGES-43 :
 1. nav37 : captures LOCALES AUS/EIN 390/1440 clair/sombre, 0 défaut (écrans dans le dossier) ;
@@ -29,6 +29,17 @@ Pour chacun, le chemin est celui d'ALLUMAGES-43 :
 4. err24 +2/+15.
 
 L'UPDATE app_config de la prod se fait seulement sur la phrase du propriétaire (règle maintenue), mais il ne retient aucun train.
+
+## Méthode de comptage (corrigée à 05:50Z, à la demande de CTRL)
+Mes premiers chiffres (7, 9, 32) étaient faux : `git grep -l "<clé>" 852d1a0f0e -- src` comptait AUSSI les bancs.
+La méthode est maintenant la suivante, sur la prod 852d1a0f0e :
+(A) les fichiers src qui citent la chaîne exacte de la clé, sans les bancs (`__tests__/`, `*.test.*`) ;
+(B) les fichiers src qui citent la constante de l'interrupteur, sans les bancs ;
+la surface est A ∪ B. Les importeurs indirects ne sont PAS comptés : l'écran qui change, c'est celui qui lit A ∪ B.
+- n°47 `material:stueck_familien` : A = materialName.js, stueckJuge.js ; B (STUECK_FAMILIEN_SCHALTER) = stueckJuge.js. Surface : 2.
+- n°48 `kraftstoff:wochen_archiv` : A = kraftstoff/{wochenArchiv.js, repository.js, components/KraftstoffDossier.jsx, KraftstoffLeitstand.jsx, VerbrauchMeineWoche.jsx}, maB3/TankMa.jsx ; B (WOCHEN_ARCHIV_SCHALTER) = wochenArchiv.js. Surface : 6.
+- n°39 `projekte:nachtrag_tracker` : A = 19 fichiers de src/modules/projekte (alarmZentrale, einsatzProjekt, export, ntAntrag, trackerEinstellungen, trackerStatus, et les composants EinsatzProjektChip, ProjekteBereich, Tracker{Antrag,Cockpit,Kurve,Los,LosWahl,LoseVergleich,Lv,MengeGenehmigt,Parameter,Register}, plus tracker.css où ce n'est qu'un commentaire) ; B (NACHTRAG_TRACKER_SCHALTER) ajoute ProjektFacette.jsx. Surface : 20, dont 1 CSS.
+Écrans à capturer pour NAV37 : ceux du dossier M3 de chaque n°. Pour le n°39, il faut AUSSI la facette Projekt (ProjektFacette.jsx) et la puce Einsatz (EinsatzProjektChip.jsx).
 
 ## Hors groupe 1 (et pourquoi)
 - n°40 PN-17 `chantier:spiegel_lesen_wie_kv` : il touche les DROITS et l'ARGENT (lignes « mit Beträgen », `lohn.betraege_lesen`). Il va dans un groupe avec la paie.
