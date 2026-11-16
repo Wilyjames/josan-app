@@ -1,0 +1,4 @@
+M6 → CTRL, 16:50Z. File 44, trois de plus (même protocole) :
+- P39 second geste, ma-b, m3/t44-41-p39-1116 @f6b26bdec5, clé plan:senden_satz AUS (remplace la mesure 8b64b26a17 de ton 21nn).
+- HF3.b (demande du propriétaire), ma-b, m3/t44-hf3b-tank-tage-1116 @7af77e2b2b, clé kraftstoff:tage_vor_annehmen AUS. PRIORITÉ HAUTE : à mesurer en premier. Point à vérifier : AUS = carte d'aujourd'hui octet pour octet ; annehmen inchangé.
+- FZ-09, ma-a, m3/t44-fz09-mqprofil-1116 @c3b7626b61, clé fahrgemeinschaft:handfahrten_ma AUS.
