@@ -6,10 +6,10 @@
   "mandat": "ordre Proprietaire 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
   "akte": [
     {
-      "akt": "Genere le PDF Stundenzettel de Marek Nowak (P-KETTE-TZ80) sous le role Lohnbuchhaltung, bouton « PDF (Vorlage) » ; puis lit PROTOKOLL > Verlauf ; puis tente de lire la cloche personnelle de Marek via la vue empruntee Mitarbeiter-Ansicht (master).",
+      "akt": "Genere le PDF Stundenzettel de Tiven Menin (P-KETTE-TZ80) sous le role Lohnbuchhaltung, bouton « PDF (Vorlage) » ; puis lit PROTOKOLL > Verlauf ; puis tente de lire la cloche personnelle de Marek via la vue empruntee Mitarbeiter-Ansicht (master).",
       "bildschirm": "VERWALTUNG > Lohn (automatisch) > onglet Nachweis ; PROTOKOLL > Verlauf (wer hat was getan) ; PLANUNG > Wochenplan > groupe Mitarbeiter-Ansicht",
       "knopf": "PDF (Vorlage)",
-      "gelesen": "VERLAUF (VRAI) : ligne fraiche, lue immediatement apres le clic — « 💶 Lohn Stundenzettel erzeugt 👤 ma-4@example.invalid · Lohnbuchhaltung — → Nachweis_Marek_Nowak_2026-09.pdf », id deterministe nachweis-erzeugt:2026-09|xfym8af, horodatee 05.09.2026 19:39-19:41 (== l'instant du clic). Correspond mot pour mot a ce que repariert[0] promet (libelle « Stundenzettel erzeugt », domaine lohn, akteur nomme, cible+mois dans l'id). CLOCHE (NON LUE) : le groupe « Mitarbeiter-Ansicht » (PLANUNG>Wochenplan, master) s'ouvre et offre une liste ALPHABETIQUE COMPLETE de Mitarbeiter — 30 premieres entrees lues, toutes des employes REELS (Alain Pierre Nguemnang, Alex Nguefack, Annie Begue … Jojo Marco Taguela Vougmo) — Marek Nowak (P-KETTE-TZ80) n'y figure pas. Aucune autre porte accessible a ce mesureur ne restitue la cloche personnelle d'un temoin P-KETTE : ni confirmee, ni contredite — la porte d'acces manque POUR CE TEMOIN.",
+      "gelesen": "VERLAUF (VRAI) : ligne fraiche, lue immediatement apres le clic — « 💶 Lohn Stundenzettel erzeugt 👤 ma-4@example.invalid · Lohnbuchhaltung — → Nachweis_Tiven_Menin_2026-09.pdf », id deterministe nachweis-erzeugt:2026-09|xfym8af, horodatee 05.09.2026 19:39-19:41 (== l'instant du clic). Correspond mot pour mot a ce que repariert[0] promet (libelle « Stundenzettel erzeugt », domaine lohn, akteur nomme, cible+mois dans l'id). CLOCHE (NON LUE) : le groupe « Mitarbeiter-Ansicht » (PLANUNG>Wochenplan, master) s'ouvre et offre une liste ALPHABETIQUE COMPLETE de Mitarbeiter — 30 premieres entrees lues, toutes des employes REELS (Mikep Kabuza Vegula, Pezun Kufof, Sezopen Bugede … Gutag Tepip Rozidop Zemuf) — Tiven Menin (P-KETTE-TZ80) n'y figure pas. Aucune autre porte accessible a ce mesureur ne restitue la cloche personnelle d'un temoin P-KETTE : ni confirmee, ni contredite — la porte d'acces manque POUR CE TEMOIN.",
       "verdikt": "PARTIEL — Verlauf VRAI ; cloche NON LISIBLE (ecran_manquant pour ce temoin)"
     }
   ],
@@ -17,10 +17,10 @@
     {
       "was": "la cloche envoyee AU Mitarbeiter par lohnRepository.nachweisErzeugt (an: ma:<id>)",
       "wo": "Mitarbeiter-Ansicht (PLANUNG > Wochenplan > groupe « Mitarbeiter-Ansicht »), seule fenetre du cadre de mesure sur la cloche personnelle d'un salarie precis",
-      "erwartet": "Marek Nowak selectionnable dans la liste des Mitarbeiter, puis sa cloche personnelle lisible avec une entree « Stundenzettel … bereit »",
+      "erwartet": "Tiven Menin selectionnable dans la liste des Mitarbeiter, puis sa cloche personnelle lisible avec une entree « Stundenzettel … bereit »",
       "gelesen": "liste complete des Mitarbeiter offerts par le groupe (ordre alphabetique, aucune troncature de lecture) ne contient AUCUN temoin P-KETTE — seuls les 66 Mitarbeiter reels y figurent",
       "ecran_manquant": true
     }
   ],
-  "notes": "Le geste d'ecriture (bouton PDF) et sa trace Verlauf sont confirmes de maniere directe et non ambigue — l'id deterministe et l'horodatage collent exactement a l'instant du clic. Le seul point non confirme est la cloche, et la raison est nommee : Mitarbeiter-Ansicht ne liste que les employes reels, jamais les temoins P-KETTE — ce n'est pas specifique a nachweisErzeugt, c'est une limite de la porte de verification elle-meme pour CE type d'acteur. Aucune donnee n'a ete detruite ; le seul ecrit de cette mesure est le PDF genere pour Marek Nowak (comportement attendu du bouton, deja ouvert a Lohnbuchhaltung/master/chefin/einsatzleiter)."
+  "notes": "Le geste d'ecriture (bouton PDF) et sa trace Verlauf sont confirmes de maniere directe et non ambigue — l'id deterministe et l'horodatage collent exactement a l'instant du clic. Le seul point non confirme est la cloche, et la raison est nommee : Mitarbeiter-Ansicht ne liste que les employes reels, jamais les temoins P-KETTE — ce n'est pas specifique a nachweisErzeugt, c'est une limite de la porte de verification elle-meme pour CE type d'acteur. Aucune donnee n'a ete detruite ; le seul ecrit de cette mesure est le PDF genere pour Tiven Menin (comportement attendu du bouton, deja ouvert a Lohnbuchhaltung/master/chefin/einsatzleiter)."
 }

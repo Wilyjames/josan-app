@@ -3,7 +3,7 @@
   "rolle": "correcteur (Opus) — remesure S21 du 05.09.2026",
   "repariert": [
     {
-      "was": "L'Unterlagenkasten de « Dokumente & Scheine » ouvrait TOUT SEUL le dossier d'un salarie reel (le premier de la liste) — c'est la porte par laquelle les deux documents de l'incident sont entres sur la Personalakte d'Alain Pierre Nguemnang. Le tiroir demarre desormais sur PERSONNE ; le choix est un clic (selecteur « — Mitarbeiter wählen — » ou ligne de l'Uebersicht), et le formulaire de depot ne se monte pas tant que personne n'est designe.",
+      "was": "L'Unterlagenkasten de « Dokumente & Scheine » ouvrait TOUT SEUL le dossier d'un salarie reel (le premier de la liste) — c'est la porte par laquelle les deux documents de l'incident sont entres sur la Personalakte d'Mikep Kabuza Vegula. Le tiroir demarre desormais sur PERSONNE ; le choix est un clic (selecteur « — Mitarbeiter wählen — » ou ligne de l'Uebersicht), et le formulaire de depot ne se monte pas tant que personne n'est designe.",
       "wo": "src/modules/verwaltung/components/VerwaltungBereich.jsx — DokumenteTab, `const [maId, setMaId] = useState(\"\")` (etait `useState((mitarbeiter[0] && mitarbeiter[0].id) || \"\")`) + option vide et hint `Erst einen Mitarbeiter wählen.`",
       "beweis": "banc agenten-szenario-s21-der-neue-mann-tuer-und-sprache.test.js ①② — VERT ; 53 fichiers / 596 verts sur src/modules/verwaltung + agenten-responsive-legacy-dispo"
     },
@@ -36,9 +36,9 @@
   "offen": [
     {
       "quoi": "INCIDENT NON RESOLU — deux documents fictifs restent sur le dossier d'un salarie REEL",
-      "detail": "Deux « Bahnarzt-Untersuchung » (categorie MEDIZINISCH, Art. 9 DSGVO), statut NOCH NICHT KONTROLLIERT, dates factices, avec un fichier temoin, ont ete enregistrees le 05.09 sur la Personalakte d'Alain Pierre Nguemnang par la sonde S21. Le correcteur n'ecrit pas dans la base d'exploitation : le retrait appartient a Proprietaire.",
-      "chemin_de_retrait": "VERWALTUNG > Dokumente & Scheine > UNTERLAGENKASTEN — JE MITARBEITER > choisir « Alain Pierre Nguemnang » > sur chaque piece « Bahnarzt-Untersuchung » du 05.09 : bouton 🗑 (question « Dokument wirklich entfernen? » qui nomme type · porteur · echeance). Si elles apparaissent aussi sous VERWALTUNG > Medizin. Unterlagen : bouton 🗑 « Dokument löschen » avec le mot LÖSCHEN a taper. Le retrait pose un `deletedAt` et reste lisible au Verlauf — rien n'est efface en silence.",
-      "verification": "PROTOKOLL > Verlauf, 05.09, `dokument_hinzugefuegt` sur ref Alain Pierre Nguemnang — deux lignes ; apres retrait, deux `dokument_geloescht` en regard."
+      "detail": "Deux « Bahnarzt-Untersuchung » (categorie MEDIZINISCH, Art. 9 DSGVO), statut NOCH NICHT KONTROLLIERT, dates factices, avec un fichier temoin, ont ete enregistrees le 05.09 sur la Personalakte d'Mikep Kabuza Vegula par la sonde S21. Le correcteur n'ecrit pas dans la base d'exploitation : le retrait appartient a Proprietaire.",
+      "chemin_de_retrait": "VERWALTUNG > Dokumente & Scheine > UNTERLAGENKASTEN — JE MITARBEITER > choisir « Mikep Kabuza Vegula » > sur chaque piece « Bahnarzt-Untersuchung » du 05.09 : bouton 🗑 (question « Dokument wirklich entfernen? » qui nomme type · porteur · echeance). Si elles apparaissent aussi sous VERWALTUNG > Medizin. Unterlagen : bouton 🗑 « Dokument löschen » avec le mot LÖSCHEN a taper. Le retrait pose un `deletedAt` et reste lisible au Verlauf — rien n'est efface en silence.",
+      "verification": "PROTOKOLL > Verlauf, 05.09, `dokument_hinzugefuegt` sur ref Mikep Kabuza Vegula — deux lignes ; apres retrait, deux `dokument_geloescht` en regard."
     },
     {
       "quoi": "ROUGE ETRANGER — i18n.coverage rouge par un autre chantier de la nuit",

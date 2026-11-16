@@ -3,7 +3,7 @@
  "phase": "nachher",
  "base": "http://127.0.0.1:5262",
  "fenster": "375x812@3",
- "mid": "dorian-hellmann",
+ "mid": "enno-sandmark",
  "quelle": "scripts/handbuch/ma-495-messen.mjs",
  "klausel": 495,
  "zeilen": [
@@ -30,7 +30,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -358,7 +358,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -686,7 +686,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -1057,7 +1057,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -1428,7 +1428,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -1736,7 +1736,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -2044,7 +2044,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -2352,7 +2352,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -2644,7 +2644,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -3014,7 +3014,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -3369,7 +3369,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -3635,7 +3635,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -3901,7 +3901,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [
@@ -4369,7 +4369,7 @@
       "k": "div.ma-name",
       "fs": 17,
       "lh": "21.25px",
-      "text": "Dorian Hellmann"
+      "text": "Enno Sandmark"
      }
     ],
     "gestes": [

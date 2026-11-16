@@ -4018,7 +4018,7 @@
       "code": [
         "src/data/repositories/planung.js:46"
       ],
-      "pruefen": "À l'écran, sous master : Un nom avec accents allemands ou turcs (Gökhan Boybeyi) donne un slug propre (gokhan-boybeyi).",
+      "pruefen": "À l'écran, sous master : Un nom avec accents allemands ou turcs (Fakel Ridege) donne un slug propre (fakel-ridege).",
       "methode": "porte",
       "score": 0
     },
