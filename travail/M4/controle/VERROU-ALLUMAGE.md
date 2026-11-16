@@ -144,3 +144,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 2026-11-16T13:51:38Z (M4) V2.b VERROU : 8 clés (journal-allumage/V2.md, V2-patch.json) ; prod AVANT e3d68702b159 → APRÈS 9765349a5688 ; staging après B3.c ; V2.f2 (essai de geste) avant prod. Phrase propriétaire 07:55:38Z ; CTRL bh38.
 - 2026-11-16T14:08:47Z (M4) HF2.d STAGING : migration 20261116140100 (branche m6/hf2-wa-ohne-1116 @7c9ccd898a, CTRL qh82 CONFORME) ; retour sans DELETE = permission vidée. Puis mae:client au staging.
 - 2026-11-16T14:08:59Z (M4) HF2.d STAGING : migration posée + mae:client remis (staging 571, 337c8678b379).
+- 2026-11-16T14:26:53Z (M4) HF2.e PROD : départ (FEU M6 hgrx ; err24 staging +15 pleines 14:25:20Z = 0). 1) migration 20261116140100 ; 2) juge ; 3) mae:client AVANT e3d68702b159 → APRÈS 801220a38c1e.
