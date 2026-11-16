@@ -1,49 +1,67 @@
 # KONZEPT Projektierung : du SiPla à la Projektierung ATWS, automatiquement
 
-Version 1 du 16.11.2026. Proposition de produit et d'architecture : ce document ne construit rien.
+Version 2 du 16.11.2026, après relecture complète page par page. Proposition de produit et d'architecture : ce document ne construit rien.
 
 ## 0 Le Wortlaut qui fait foi
 
 Ordre du propriétaire du 16.11.2026, mot pour mot : « sur un sipla le module doit etre capable de determiner et faire le projktierung automatiquement .. regarde, analyse comprend tout les documentx 1 par 1 en profondeur .. lit tout ne saute rien et sort moi le concept du module ».
 
-## 1 Ce qui a été lu
+Puis, sur la version 1 : « tu dois recommencer la lecture de tout les document et tu ne saute aucun detail .. meme le dessins tu dois tout les lire et comprendre ».
+
+## 1 Ce qui a été lu, et comment
 
 Trois archives, 64 fichiers, 51 documents distincts (les autres sont des doublons exacts, vérifiés par empreinte).
 
 | Nature | Nombre | Rôle pour le module |
 |---|---|---|
-| SiPla finaux (`*_sipla.pdf`) | 23 | l'entrée complète **et** la sortie attendue : Abschnitt 1 à 7, avec l'Abschnitt 3 rempli par Josan et la Projektierung en annexe |
-| SiPla « après Abschnitt 2 » (`*_a2.pdf`) | 18 | l'entrée réelle du module : ce que Josan reçoit de la BzS avant de planifier |
+| SiPla finaux (`*_sipla.pdf`) | 23 | l'entrée complète **et** la sortie attendue : Abschnitt 1 à 7, avec l'Abschnitt 3 rempli et la Projektierung en annexe |
+| SiPla « après Abschnitt 2 » (`*_a2.pdf`) | 18 | l'entrée réelle du module : ce que la maison reçoit de la BzS avant de planifier |
 | Feuilles « Projektierung Sipla » isolées | 5 | la sortie, telle qu'elle sort du modèle Excel de la maison |
 | Betra (dont une Berichtigung) | 4 | le contexte d'exploitation : Sperrungen, Baugleis, La, horaires |
 | Avis de virement bancaire | 1 | sans rapport ; ignoré, rien n'en est repris |
 
-Vérifié par programme : chacun des 17 `_a2` qui a son `_sipla` y est contenu ligne pour ligne. Le SiPla final est donc l'`_a2` plus l'Abschnitt 3 et suivants. C'est ce qui rend l'automatisation prouvable : chaque paire donne l'entrée et la bonne réponse.
+**Méthode de la version 2.** Chaque page a été regardée en image, pas seulement en texte extrait : les 23 SiPla finaux, le SiPla sans version finale (NW1-26-03688), les 4 Betra avec tous leurs croquis. Les plans d'annexe et les feuilles de Projektierung ont été rendus en haute résolution et lus en gros plan ; un plan en bande de trente kilomètres, illisible à la taille de la page, a été découpé en six morceaux. Deux raccourcis, tous deux prouvés et non supposés :
 
-Répartition des 23 SiPla finaux : 18 avec Projektierung ATWS (19 feuilles, un plan en porte deux), 5 sans (UV-Sperrung seule, Feste Absperrung, Absperrposten).
+- les pages de formulaire vierges (Abschnitt 6 et 7, Anlage 1 et 2) ont été vues une fois, puis comparées pixel par pixel dans les autres plans : identiques sous la bande d'en-tête ;
+- les 17 `_a2` qui ont leur SiPla final sont identiques à lui page pour page (comparaison de pixels), sauf quatre pages, qui ont été vues : elles ne portent que le cadre de signature de l'Abschnitt 2.
+
+Le SiPla final est donc l'`_a2` plus l'Abschnitt 3 et suivants. Chaque paire donne l'entrée et la bonne réponse : c'est ce qui rend l'automatisation prouvable.
+
+Répartition des 23 SiPla finaux : 18 avec Projektierung ATWS (19 feuilles, un plan en porte deux), 5 sans (UV-Sperrung seule, circulation à 20 km/h, Feste Absperrung, Absperrposten). Dans trois des cinq « sans », la maison n'est pas le Sicherungsunternehmen : ce sont des plans de contexte.
 
 Aucun de ces documents n'entre dans le dépôt : ils portent des noms de personnes et des numéros de téléphone.
 
 ## 2 Ce qu'est la Projektierung
 
-Le Sicherungsplan (Vordruck 132.0118V10, version 2.0) est un formulaire en sept parties, produit par le SiPla-Workflow de la DB :
+Le Sicherungsplan (Vordruck 132.0118V10) est un formulaire en sept parties, produit par le SiPla-Workflow de la DB :
 
-1. **Abschnitt 1**, l'entreprise qui travaille : quoi, où (Betriebsstelle, Gleis, km), fixe ou wandernd, combien de personnes, largeur de travail, machines et leur Störschallpegel. Il peut y en avoir plusieurs par plan (deux entreprises sur le même chantier).
-2. **Abschnitt 2**, la BzS : pour chaque Arbeitsgleis (2.1) et chaque Nachbargleis (2.2), la mesure de sécurité retenue dans un catalogue coché, puis les vitesses (2.8, 2.9), les distances et les consignes libres (2.10 à 2.16).
-3. **Abschnitt 3**, Josan : le tableau des Annäherungsstrecken (3.1), le Sicherheitsraum (3.4), les postes et Warngeber (3.5), les compléments (3.8), et en annexe la **Projektierung ATWS**.
-4. Abschnitt 4 à 7 : signatures, Plausibilitätsprüfung, Einweisung, Sicherungsüberwachung.
+1. **Abschnitt 1**, l'entreprise qui travaille : quoi, où (Betriebsstelle, Gleis, km), type d'Arbeitsstelle, effectif, largeur de travail, Räumzeit, machines et Störschallpegel. Il peut y en avoir deux par plan, chacun avec sa propre Lageplanskizze en annexe.
+2. **Abschnitt 2**, la BzS : pour chaque Arbeitsgleis (2.1) et chaque Nachbargleis (2.2), la mesure de sécurité retenue dans un catalogue coché avec ses critères d'exclusion, puis les vitesses (2.8, 2.9), les distances et les consignes libres (2.10 à 2.16).
+3. **Abschnitt 3**, la maison : le tableau des Annäherungsstrecken (3.1), le Sicherheitsraum (3.4), les postes et Warngeber (3.5), les Absperrposten (3.7), les compléments (3.8), et en annexe la **Projektierung ATWS**.
+4. Abschnitt 4 à 7 et Anlagen : signatures, Plausibilitätsprüfung, Einweisung, Sicherungsüberwachung, formulaires de chantier.
+
+**Trois types d'Arbeitsstelle** existent dans l'Abschnitt 1.3, et le corpus les contient tous :
+
+| Type | Ce que le SiPla donne | Vu dans |
+|---|---|---|
+| feste Arbeitsstelle | une longueur (15 m) ou rien | Kitzingen (premier Abschnitt 1), Lohr, Kandel, Lambrecht |
+| kontinuierlich wandernd | une vitesse d'avancement (10 à 1000 m/h) et la Länge des wandernden Arbeitsbereiches (60, 200, 400 m) | Kitzingen (second Abschnitt 1), Heidingsfeld, Würzburg, Bad Neustadt, Niederbrechen |
+| punktuelle Arbeitsstelle | une liste de points : km, longueur (10 m), durée (5 min), chemin vers le point suivant | les quatre plans de visite des installations de signalisation (Schweinfurt) |
+
+**Deux éditions du formulaire** circulent : celle de 2023 (pied « Gültig ab 16.01.2023 ») et la version 2.0 (« Gültig ab 01.05.2026 »). Elles diffèrent par le libellé de la ligne du signal dans le tableau 3.1 (« Wa 2 Gefahrenraum räumen und meiden » en 2023, « Ro 5 » en 2.0), par les puces du catalogue et par la numérotation des pages. Le lecteur reconnaît l'édition au pied de page.
 
 La Projektierung est une feuille A4 paysage, toujours la même :
 
 - **En-tête** : de chaque côté « Von und Nach », le km du Beginn der Annäherungsstrecke et la longueur de l'Annäherungsstrecke ; au centre l'Auftragsort et l'Arbeitsstellenausdehnung.
-- **Dessin** : la Lageplanskizze du SiPla, avec les pictogrammes posés dessus (ZFS aux deux bouts, ZPW et centrale près des Versicherten).
-- **ATWS Konfiguration** : Arbeitsgleisbereich, von/bis, longueur, Annäherungsstrecke, Räumzeit, Sicherheitszuschlag, Störschallpegel, wandernd oui/non, Aufbauort der Zentrale, nombre de Warngeber par direction, Abstand der Warngeber, Art der Einschaltung (HFE ou TD), Warnsignal, Warnsignalpegel.
-- **Angaben zur Projektierung** : numéro du SiPla, Gültig vom/bis (date et heure), remarque (« Punktuelle Warnung im Arbeitsbereich 60 m »).
-- **Signatures** : Planer, Planprüfer, Montage/Funktionsprüfung, TFA.
+- **Dessin** : un plan des voies avec cinq pictogrammes (section 7).
+- **Remarque** sous le dessin : le type de chantier.
+- **ATWS Konfiguration** : Arbeitsgleisbereich, von/bis, longueur, Annäherungsstrecke, Räumzeit, Sicherheitszuschlag, Störschallpegel, wandernd oui/non, Aufbauort der Zentrale, nombre de Warngeber par direction, Abstand der Warngeber, Art der Einschaltung (HFE ou TD), Warnsignal, Warnsignalpegel, Besonderheiten.
+- **Angaben zur Projektierung** : numéro du SiPla, Gültig vom/bis (date et heure), remarque en rouge.
+- **Signatures** : Planer, Planprüfer, puis Montage/Funktionsprüfung et TFA, laissés vides pour le chantier ; un cadre « Anschrift », toujours vide.
 
 ## 3 Ce que le module fait
 
-**Entrée** : un PDF de SiPla après Abschnitt 2, déposé dans l'app. En option, la Betra.
+**Entrée** : un PDF de SiPla après Abschnitt 2, déposé dans l'app. En option, la Betra et un plan des voies.
 
 **Sortie** :
 
@@ -54,26 +72,30 @@ La Projektierung est une feuille A4 paysage, toujours la même :
 
 Le planificateur ne saisit plus rien ; il vérifie, corrige au besoin le placement des pictogrammes, et fait contrôler par une deuxième personne.
 
+**Pourquoi cela presse.** Plusieurs plans sont planifiés à la dernière minute : un Abschnitt 3 signé à 01 h 18 et accepté par la BzS à 07 h 38 pour une entrée en vigueur à 08 h 00 ; un plan reçu trois jours avant le début. C'est dans ces plans-là que se trouvent les erreurs de la section 5.
+
 ## 4 Les règles, tirées des 23 plans
 
 ### 4.1 La mesure cochée décide de tout
 
-| Voie | Mesure cochée par la BzS | Tableau 3.1 | Projektierung |
-|---|---|---|---|
-| Arbeitsgleis | 1, pas de circulation (UV-Sperrung) | Sperrung Ja, tout le reste « entfällt » | non |
-| Arbeitsgleis | 2, circulations à 20 km/h au plus | Sperrung Ja, « entfällt » | non |
-| Nachbargleis | 1, UV-Sperrung | Sperrung Ja, FA Nein, « entfällt » | non |
-| Nachbargleis | 2, Feste Absperrung | Sperrung Nein, FA Ja, « entfällt » | non (c'est un plan de FA) |
-| Nachbargleis | 5, Sicherungsposten mit Handschalter für Warnsystem | Sperrung Nein, FA Nein, Zuschlag, Frist, Annäherungsstrecke, signal Ja | **oui** |
-| Nachbargleis | 8, Absperrposten | Sperrung Nein, « entfällt » | non |
-| Nachbargleis | 3 et 4, ATWS (avec ou sans FA) | à calculer | oui, mais **aucun exemple** dans le corpus |
+| Voie | Mesure cochée par la BzS | Tableau 3.1 | Reste de l'Abschnitt 3 | Projektierung |
+|---|---|---|---|---|
+| Arbeitsgleis | 1, pas de circulation | Sperrung Ja, FA barré, tout « entfällt », signal Nein | | non |
+| Arbeitsgleis | 2 avec « Fahren mit höchstens 20 km/h », sans avertissement | Sperrung Ja, FA barré, « entfällt » | 3.5 et 3.7 « entfällt » | non |
+| Nachbargleis | 1, UV-Sperrung | Sperrung Ja, FA Nein, « entfällt », signal Nein | | non |
+| Nachbargleis | 2, Feste Absperrung | Sperrung Nein, **FA Ja**, « entfällt » | Anlage 8 (Freigabe du système de FA) | non (c'est un dossier de FA) |
+| Nachbargleis | 5, Sicherungsposten mit Handschalter für Warnsystem | Sperrung Nein, FA Nein, Zuschlag 25, Frist 25, Annäherungsstrecke, **signal Ja**, Arbeitsunterbrechung Nein | 3.5 « Siehe Projektierung », Anlage 9 | **oui** |
+| Nachbargleis | 8, Absperrposten | Sperrung Nein, FA Nein, « entfällt », signal Nein | 3.7 « Asp mit direktem Zugriff auf die Versicherten », pas d'Anlage 9 | non |
+| Nachbargleis | 3 et 4, ATWS (avec ou sans FA) | à calculer | | oui, mais **aucun exemple** dans le corpus |
 
-Dans le corpus : 18 plans ont au moins une voie en mesure 5, donc une Projektierung ; 5 n'en ont pas.
+Pas de voie voisine du tout (« Es ist kein Nachbargleis vorhanden ») ou pas d'Arbeitsgleis (« Es ist kein Arbeitsgleis vorhanden », travaux à côté de la voie) : la colonne n'existe pas, le reste s'applique tel quel.
+
+L'origine de la deuxième ligne se lit dans les Betra : « Es erfolgt keine Warnung von Beschäftigten mittels ATWS oder Sicherungsposten in den gesperrten Gleisen … Der Triebfahrzeugführer fährt mit höchstens 20 km/h ». Une voie déclarée Baugleis n'a donc jamais de Projektierung ; c'est la voie voisine restée en service qui en décide.
 
 ### 4.2 Le calcul de l'Annäherungsstrecke
 
-- **Vitesse** : celle de 2.9, « Für die Dauer der Arbeiten gilt », et non la vzul de 2.8. Preuve : un plan a vzul 100 et vitesse de chantier 80, et l'Annäherungsstrecke retenue est celle de 80.
-- **Sicherheitsfrist** = Räumzeit + Sicherheitszuschlag. Dans les 18 plans : Räumzeit 0, Zuschlag 25 s, Frist 25 s, y compris là où l'Abschnitt 1 annonce une Räumzeit de 5 s et là où la BzS coche « Erhöhung der Sicherheitsfrist ».
+- **Vitesse** : celle de 2.9, « Für die Dauer der Arbeiten gilt », et non la vzul de 2.8. Preuve directe (NW1-26-04086) : vzul 100, vitesse pendant les travaux 80, Annäherungsstrecke signée 560 m, celle de 80 ; 100 aurait donné 700. La raison se lit dans une Betra : une Langsamfahrstelle abaisse la vitesse réelle de la voie voisine pendant le chantier.
+- **Sicherheitsfrist** = Räumzeit + Sicherheitszuschlag. Dans les 18 plans : Zuschlag 25 s, Frist 25 s, case Räumzeit laissée vide en 3.1 et 0 sur la feuille, y compris dans les quatre plans où l'Abschnitt 1 annonce une Räumzeit de 5 s, et là où la BzS coche « Erhöhung der Sicherheitsfrist ».
 - **Formule** : la vitesse est montée au palier de 20 km/h supérieur, convertie en m/s, multipliée par la Frist, puis arrondie à la dizaine de mètres supérieure.
 
 | Vitesse 2.9 (km/h) | Palier | Annäherungsstrecke (m) | Vu dans |
@@ -88,23 +110,52 @@ Dans le corpus : 18 plans ont au moins une voie en mesure 5, donc une Projektier
 
 Les 20 valeurs du corpus sortent toutes de cette formule. Le palier de 20 km/h est prouvé par 110 → 840 et 150 → 1120 ; sans palier on aurait 770 et 1050.
 
-- **Beginn der Annäherungsstrecke** : km le plus bas moins l'Annäherungsstrecke d'un côté, km le plus haut plus l'Annäherungsstrecke de l'autre.
-- **Arbeitsstellenausdehnung** : l'écart entre von et bis.
-- **Plusieurs voies en mesure 5 avec des vitesses différentes** : une feuille par Annäherungsstrecke (un plan en porte deux, 1120 et 980).
+### 4.3 Du km du SiPla aux deux côtés de la feuille
 
-### 4.3 Les valeurs fixes de la maison
+Trois faits lus sur les plans changent la règle « km le plus bas moins l'AS, km le plus haut plus l'AS » de la version 1 :
 
-Constantes sur 18 des 19 feuilles : Zentrale « bei den Versicherten », 1 Warngeber par direction, Abstand 30 m, Einschaltung HFE, Warnsignalpegel jusqu'à 120 dB(A), Störschallpegel « siehe 1. Seite », wandernde Baustelle Ja, et le texte « Projektierung umfasst die Gesamtausdehnung der Baustelle, die Position der Einschaltstellen müssen unter Berücksichtigung der Annäherungsstrecke dem Arbeitsabschnitt angepasst werden ».
+1. **Les km viennent de l'Abschnitt 2, pas de l'Abschnitt 1.** Dans plusieurs plans le km de début de 1.3 est vide ; la feuille prend von/bis dans 2.1 ou 2.2.
+2. **Le SiPla écrit parfois « von » plus grand que « bis »** (voie décrite dans le sens décroissant). Il faut d'abord ordonner.
+3. **Le côté gauche de la feuille n'est pas toujours le petit km.** Il suit l'orientation du plan : à Heidingsfeld et Würzburg le plan a ses km décroissants de gauche à droite, et la feuille porte à gauche 135,515 + 0,840 = 136,355 et à droite 133,605 − 0,840 = 132,765.
 
-La dix-neuvième (FF5-26-01069, bourrage mécanique, autre planificateur) est un second gabarit : 7 Warngeber par direction à 27 m, posés sur la Stopfmaschine, un Überwachungsposten dessiné, toujours HFE. 14 × 27 m font 378 m, pour une TWS limitée à 400 m par la BzS. Cette feuille porte aussi trois points à éclaircir : « wandernde Baustelle : Nein » alors que le SiPla dit kontinuierlich wandernd et que la remarque demande d'adapter les HFE à l'avancement ; un km de Zentrale à 26,200, hors du chantier (54,000 à 60,030), à côté de la case « bei den Versicherten » cochée ; et la BzS a coché « Erhöhung der Sicherheitsfrist » sans que la Frist dépasse 25 s.
+Règle : la zone a deux extrémités ; à chacune, le Beginn der Annäherungsstrecke est l'extrémité **éloignée de la zone** de la longueur de l'Annäherungsstrecke. L'orientation gauche/droite est celle du plan choisi comme fond.
 
-### 4.4 Les textes de l'Abschnitt 3 sont des reprises
+**L'Annäherungsstrecke se détermine par côté.** NW1-26-04085 a deux voies voisines en mesure 5 bout à bout, la même voie physique qui change de nom et de vitesse au km 139,005 : 80 km/h (560 m) côté Würzburg Hbf, 100 km/h (700 m) côté Heidingsfeld. La feuille faite à la main porte 560 des deux côtés ; côté Heidingsfeld il manque 140 m. Le module prend, à chaque extrémité, l'Annäherungsstrecke de la voie voisine qui borde cette extrémité, et la feuille devient 560 | 700.
 
-3.4 reprend 2.10 ; 3.8 reprend 2.11 ; 3.5 vaut « Siehe Projektierung » ; l'annexe vaut « Projektierung ATWS » ; 3.6 vaut « entfällt » ; 3.2 vaut « entfällt », sauf quand les Warngeber sont sur une machine (FF5-26-01069 : « Anbringung an der Stopfmaschine auf den dafür vorgesehen Standorten »). La case « Arbeiten finden neben dem Gleis statt » de 3.1 suit celle de l'Abschnitt 1.3. Les dates de validité de la feuille sont celles de l'en-tête (In Kraft / Außer Kraft), pas la durée des travaux de 1.4 : sur FF5-26-01069 les deux diffèrent, et la feuille suit l'en-tête. La remarque de la feuille vient de l'Abschnitt 1 : « Punktuelle Warnung im Arbeitsbereich N m », où N est la Länge des wandernden Arbeitsbereiches.
+**Deux voies voisines parallèles** (NW5-26-01876 : on travaille dans une voie puis dans l'autre, chacune étant la voisine de l'autre) : une feuille par voie voisine, 1120 et 980. Les deux feuilles faites à la main portent le même Arbeitsgleisbereich, sans dire laquelle vaut pour quelle voie ; le module nomme sur chaque feuille la voie protégée.
 
-### 4.5 Le cas sans réponse : NW1-26-03688
+Autres champs :
 
-C'est le seul `_a2` sans SiPla final : il n'a pas encore sa Projektierung. Travaux à côté de la voie, pas d'Arbeitsgleis, un Nachbargleis (5321, km 99,500 à 101,424) en mesure 5, circulations dans les deux sens à 110 km/h. Avec les règles ci-dessus le module sortirait :
+- **Arbeitsstellenausdehnung** et **Länge der Arbeitsbereiche** : l'écart entre les deux km, en mètres.
+- **Arbeitsgleisbereich** : la désignation de l'Arbeitsgleis (« Gleis 22G101 ») ; sans Arbeitsgleis, la Strecke.
+- **Von und Nach** : les deux bornes citées en 1.3 : sur la ligne, les deux gares qui nomment le tronçon ou la ligne ; en gare, les deux signaux (« Gl. 7 von Vsig … bis Vsig … »).
+- **Auftragsort / Betriebsstelle** : la Betriebsstelle de 1.3, ou « Freie Strecke » avec le numéro de ligne. Quatre feuilles de chantiers en gare portent seulement « Bahnhof », sans dire lequel.
+
+### 4.4 Les valeurs fixes de la maison
+
+Constantes sur 18 des 19 feuilles : Zentrale « bei den Versicherten », 1 Warngeber par direction, Abstand 30 m, Einschaltung HFE, signal WA2, Warnsignalpegel jusqu'à 120 dB(A), Störschallpegel « siehe 1. Seite », Räumzeit 0, Zuschlag 25, wandernde Baustelle Ja, et le texte « Projektierung umfasst die Gesamtausdehnung der Baustelle, die Position der Einschaltstellen müssen unter Berücksichtigung der Annäherungsstrecke dem Arbeitsabschnitt angepasst werden ».
+
+La dix-neuvième (FF5-26-01069, bourrage mécanique, autre planificateur) est un second gabarit : 7 Warngeber par direction à 27 m, posés sur la Stopfmaschine, un Überwachungsposten dessiné, toujours HFE. 14 × 27 m font 378 m, pour une TWS limitée à 400 m par la BzS. Son dessin reprend les trois tronçons réels de bourrage, en cadres bleus avec leurs km. Cette feuille porte trois points à éclaircir : « wandernde Baustelle : Nein » alors que le SiPla dit kontinuierlich wandernd ; un km de Zentrale à 26,200, hors du chantier (54,000 à 60,030) ; et « Erhöhung der Sicherheitsfrist » cochée sans que la Frist dépasse 25 s.
+
+### 4.5 Les textes sont des reprises
+
+- 3.4 reprend 2.10 et 3.8 reprend 2.11, caractère pour caractère : un tiret initial ou une virgule finale parasite de la BzS se retrouvent tels quels dans l'Abschnitt 3.
+- 3.5 vaut « Siehe Projektierung », l'annexe « Projektierung ATWS », 3.6 « entfällt », 3.2 « entfällt » sauf quand les Warngeber sont sur une machine (« Anbringung an der Stopfmaschine auf den dafür vorgesehen Standorten »).
+- La case « Arbeiten finden neben dem Gleis statt » de 3.1 suit celle de 1.3.
+- Les dates de la feuille sont celles de l'en-tête du SiPla (In Kraft / Außer Kraft), pas la durée des travaux de 1.4.
+- La remarque sous le dessin et la ligne rouge viennent du type d'Arbeitsstelle de 1.3 :
+
+| Type en 1.3 | Remarque sous le dessin | Ligne rouge |
+|---|---|---|
+| kontinuierlich wandernd, longueur N | « kontinuierlich wandernde Arbeitsstelle … HFE werden dem Arbeitsfortschritt angepasst … » | « Punktuelle Warnung im Arbeitsbereich N m » |
+| deux Abschnitt 1, l'un fixe (15 m), l'autre wandernd (200 m) | idem | « Arbeitsstelle wandernd 200 m, Länge der festen Arbeitsstelle : 15 m » |
+| punktuelle Arbeitsstelle, points de L m | à écrire : chantier ponctuel, liste des points | « Punktuelle Warnung im Arbeitsbereich L m » |
+
+Les quatre feuilles de chantier ponctuel faites à la main gardent le texte « kontinuierlich wandernde » et « 60 m », alors que le SiPla dit punktuell et 10 m.
+
+### 4.6 Le cas sans réponse : NW1-26-03688
+
+C'est le seul `_a2` sans SiPla final : il n'a pas encore sa Projektierung. Travaux à côté de la voie, pas d'Arbeitsgleis, un Nachbargleis (5321, km 99,500 à 101,424) en mesure 5, circulations dans les deux sens à 110 km/h, avancement 1000 m/h. Avec les règles ci-dessus le module sortirait :
 
 | Ligne | Valeur |
 |---|---|
@@ -113,53 +164,79 @@ C'est le seul `_a2` sans SiPla final : il n'a pas encore sa Projektierung. Trava
 | Annäherungsstrecke | 840 m |
 | Signal (Ro 5) / Arbeitsunterbrechung | Ja / Nein |
 | Beginn der AS | km 98,660 et km 102,264 |
-| Arbeitsstellenausdehnung | 1,924 km |
+| Arbeitsstellenausdehnung | 1 924 m |
 | Gültig | 26.10.2026 08:00 au 11.12.2026 18:00 |
+| 3.1, case « neben dem Gleis » | cochée |
 | 3.4 / 3.8 | repris de 2.10 et 2.11 |
 
-Deux points que le module ne tranche pas seul : la Länge des wandernden Arbeitsbereiches est vide, et côté Herrnberchtheim l'Annäherungsstrecke entre dans la gare, au-delà du tronçon pour lequel la BzS donne 110 km/h. Ce plan sert de premier essai : la feuille du module est à comparer à celle que la maison ferait.
+Trois points que le module ne tranche pas seul : la Länge des wandernden Arbeitsbereiches est vide ; côté gare, l'Annäherungsstrecke entre dans un tronçon où le plan affiche 140 et 160 km/h, au-delà de celui pour lequel la BzS donne 110 ; et la BzS écrit en 2.14 que l'emplacement du poste à Handschalter doit être marqué précisément dans la planification, ce que le dessin schématique actuel ne fait pas. Ce plan sert de premier essai.
 
 ## 5 Ce que les feuilles faites à la main contiennent d'erreurs
 
-Relevé en recalculant les 19 feuilles :
+Relevé en recalculant et en relisant les 19 feuilles :
 
-| Feuille | Écart |
-|---|---|
-| NW1-26-04027 | Beginn der AS 71,002 au lieu de 71,020 (chiffres intervertis) ; la feuille sœur 04062 porte bien 71,020 |
-| NW1-26-04038 et 04061 | Beginn der AS 71,821 au lieu de 70,981 (l'Annäherungsstrecke ajoutée au lieu d'être retranchée) |
-| NW1-26-04085 | deux Nachbargleise, 560 m et 700 m ; une seule feuille, à 560 m |
-| NW5-26-01875 | numéro de plan écrit NW1-26-01875 |
-| NW5-26-01889 | Arbeitsgleisbereich « Gleis 90G302 », resté d'un autre plan |
-| NW1-26-04085 et 04086 | « Strecke 5221 » pour 5321 |
-| 8 feuilles (Kitzingen) | « Kititzingen » |
-| les 19 feuilles | la longueur de l'Arbeitsbereich est donnée en km sous l'unité « meter », avec un signe tantôt négatif, tantôt positif |
+| Feuille | Écart | Gravité |
+|---|---|---|
+| NW1-26-04027 | Beginn der AS 71,002 au lieu de 71,020 (chiffres intervertis) ; la feuille sœur 04062 porte bien 71,020 | chiffre de sécurité |
+| NW1-26-04038 et 04061 | Beginn der AS 71,821 au lieu de 70,981 (l'Annäherungsstrecke ajoutée au lieu d'être retranchée) | chiffre de sécurité |
+| NW1-26-04085 | deux voies voisines, 560 m et 700 m ; une seule valeur, 560, des deux côtés | chiffre de sécurité |
+| NW5-26-01875, 01876 (2 feuilles), 01889, 01890 | remarque « kontinuierlich wandernde » et « 60 m » pour un chantier ponctuel à points de 10 m | description fausse |
+| NW5-26-01842 | la BzS impose en 2.14 un système d'avertissement précis ; la feuille n'en dit rien | consigne non reprise |
+| NW1-26-04061 | « Länge der festen Arbeitsstelle 15 m » resté d'un autre plan : ce SiPla n'a pas de chantier fixe | reste de copie |
+| NW5-26-01875 | numéro de plan écrit NW1-26-01875 ; « Anlagen » de l'Abschnitt 3 laissé vide | désignation |
+| NW5-26-01889 | Arbeitsgleisbereich « Gleis 90G302 », resté d'un plan d'une autre gare | désignation |
+| NW1-26-04085 et 04086 | « Strecke 5221 » pour 5321 | désignation |
+| NW1-26-04083, 04084, NW5-26-01889, 01890 | Auftragsort « Bahnhof », sans le nom de la gare | désignation |
+| NW5-26-01876 | deux feuilles (1120 et 980) impossibles à distinguer par leur Arbeitsgleisbereich | ambiguïté |
+| 8 feuilles (Kitzingen) | « Kititzingen » | orthographe |
+| les 18 feuilles standard | la longueur de l'Arbeitsbereich est donnée en km sous l'unité « meter », avec un signe négatif quand von est inférieur à bis | unité |
 
-Quatre feuilles sur dix-neuf portent une erreur sur un chiffre de sécurité (km du Beginn der AS, ou Annäherungsstrecke manquante), et quatre une erreur de désignation (numéro de plan, voie, Strecke). Le module calcule, donc ces erreurs disparaissent ; il les signale aussi quand on lui donne une ancienne feuille à comparer.
+Quatre feuilles sur dix-neuf portent une erreur sur un chiffre de sécurité. Presque toutes les autres erreurs ont la même cause : une feuille copiée d'un plan précédent. Le module part du SiPla et non d'une ancienne feuille : ces erreurs ne peuvent plus se produire. Il les signale aussi quand on lui donne une ancienne feuille à comparer.
+
+Le SiPla lui-même contient des incohérences que le module relève sans les corriger : un point de travail hors de la plage de km annoncée, une même voie donnée à 140 km/h dans une colonne et 160 dans une autre, un champ « numéro de ligne » rempli par un nom de Betriebsstelle, des années fausses dans une Betra (corrigées ensuite par Berichtigung).
 
 ## 6 Lire le SiPla
 
-Le PDF du SiPla-Workflow est un vrai PDF texte (iText), ce qui évite l'OCR. Trois pièges, tous résolus à l'essai :
+Le PDF du SiPla-Workflow est un vrai PDF texte, ce qui évite l'OCR. Les pièges rencontrés, un par un :
 
-1. **Les cases cochées sont des images**, pas du texte. Une case vide et une case cochée sont deux images de 170 × 170 points répétées. Le lecteur relève chaque image avec sa position et la rattache au texte qui suit sur la ligne. Essayé sur les 41 SiPla : les mesures retrouvées concordent avec les tableaux 3.1 signés.
+1. **Les cases cochées sont des images**, pas du texte. Une case vide et une case cochée sont deux petites images répétées ; le lecteur relève chacune avec sa position et la rattache au texte qui suit sur la ligne. Essayé par programme sur tous les SiPla : les mesures retrouvées concordent avec les tableaux 3.1 signés.
 2. **Les tableaux 2.8, 2.9 et 3.1 sont sur des pages tournées de 90°.** Le lecteur redresse la page avant de reconstruire les colonnes.
-3. **Le nombre de voies varie** (de 1 à 4 colonnes, Arbeitsgleis 1 et 2, Nachbargleis 1 à 4) ; les sections 2.1 et 2.2 se numérotent alors 2.1.1, 2.1.2, 2.2.1…
+3. **L'ordre des colonnes change d'un tableau à l'autre dans le même plan** : 2.8 et 2.9 donnent « Arbeitsgleis 1, Nachbargleis 1, Arbeitsgleis 2 », le tableau 3.1 « Arbeitsgleis 1, Arbeitsgleis 2, Nachbargleis 1 ». Le lecteur lit l'en-tête de chaque colonne, jamais sa position.
+4. **Le nombre de voies varie** (1 à 4 colonnes) ; les sections se numérotent alors 2.1.1, 2.1.2, 2.2.1… À quatre colonnes, 2.8 et 2.9 partagent une page et 2.9 continue sur la suivante.
+5. **Un bloc peut être coupé par un saut de page** (un 2.1.2 qui commence en bas d'une page), et le cadre de signature de l'Abschnitt 2 peut se retrouver seul sur une page.
+6. **Des champs attendus en nombre contiennent du texte** : effectif « 2-4 » ou « 2 Ma / 1 Trupp », Räumzeit « gesperrt » ou « Arbeiten neben dem Gleis », km « 139,136 (5321) », emplacement « Weiche 702 » sans km, voie voisine décrite par un quai. Le lecteur garde le texte et demande la valeur manquante.
+7. **Le nombre de pages de fin dépend de l'état du plan** : avant l'accord de la BzS, le PDF s'arrête à l'Abschnitt 4 et n'a ni Abschnitt 5 à 7 ni toutes les Anlagen.
+8. **Les annexes sont de toutes natures** : plans tournés, scans de travers, formulaires d'autres Vordrucke, lettres scannées, pages blanches.
 
 L'app embarque déjà `pdfjs-dist` (lecture), `pdf-lib` et `jspdf` (écriture) : aucune dépendance nouvelle, et tout se fait dans le navigateur, sans envoyer le PDF à un service extérieur.
 
-Ce que le lecteur extrait : numéro du plan, In Kraft / Außer Kraft, chaque Abschnitt 1 (travaux, lieu, km, type et longueurs d'Arbeitsstelle, effectif, Räumzeit, machines et dB(A)), chaque voie de 2.1 et 2.2 (désignation, km, mesure cochée et sous-cases), 2.8 et 2.9 par voie, les textes 2.10 à 2.16, et les pages d'annexe qui portent la Lageplanskizze.
+Ce que le lecteur extrait : édition du formulaire, numéro du plan, numéro de Betra s'il y est, In Kraft / Außer Kraft, chaque Abschnitt 1 (travaux, lieu, km, type d'Arbeitsstelle avec ses longueurs ou sa liste de points, effectif, Räumzeit, machines et dB(A)), chaque voie de 2.1 et 2.2 (désignation, km, mesure cochée, sous-cases, critères d'exclusion), 2.8 et 2.9 par voie, les textes 2.10 à 2.16, et les pages d'annexe qui portent un plan.
 
 Chaque valeur extraite garde sa provenance (page, ligne). Une valeur absente ou ambiguë n'est jamais devinée : elle est demandée à l'écran.
 
 ## 7 Le dessin
 
-C'est la seule partie qui ne se déduit pas du texte.
+C'est la seule partie qui ne se déduit pas du texte. Ce que les 19 dessins montrent, vus en gros plan :
 
-- **Fond** : la page d'annexe « Anlage zu Abschnitt 1 » est rendue en image, redressée et recadrée par le planificateur.
-- **Pictogrammes** : ZFS aux deux extrémités, ZPW et centrale au milieu, posés d'office, puis déplacés à la souris ou au doigt.
-- **Zone de travail** : surlignée entre von et bis.
-- **Étape suivante** (hors première version) : caler deux points km sur le plan pour que les pictogrammes se placent seuls au bon km.
+- **Fond** : une copie d'écran d'un plan des voies, collée dans la feuille, de taille et de position variables. Quand le SiPla a deux Abschnitt 1, c'est le plan du second (celui qui porte un trait rouge et la légende « Arbeitsbereich Gleis … ») qui est pris.
+- **Cinq pictogrammes**, toujours les mêmes : deux postes « ZFS » (personnage avec boîtier et antenne), deux Warngeber jaunes, une centrale « ZPW ».
+- **Placement** : les deux Warngeber aux extrémités de la zone de travail, la centrale entre eux, un ZFS de chaque côté. Le placement est schématique : le km du Beginn der Annäherungsstrecke tombe le plus souvent hors du plan collé.
+- **Pas de règle de côté** : les pictogrammes sont tantôt du côté de la voie protégée, tantôt du côté de la voie de travail, là où le plan laisse de la place. Ils recouvrent parfois des étiquettes du plan.
 
-Sur les feuilles lues, le placement est schématique et non à l'échelle. La première version fait donc aussi bien que la main.
+Trois difficultés réelles, toutes rencontrées :
+
+1. **Le plan manque.** Dans quatre SiPla la page « Anlage zu Abschnitt 1 » est blanche alors que l'Abschnitt 1 dit « siehe Skizze » ; le fond de la feuille vient alors d'un fichier que le SiPla ne contient pas.
+2. **Le plan est trop grand.** Une annexe est une bande de trente kilomètres réduite sur une page ; il faut la recadrer autour de la zone.
+3. **Le plan n'est pas orienté comme les km** (section 4.3).
+
+Ce que le module propose :
+
+- **Fond** : la page d'annexe du SiPla, redressée et recadrée par le planificateur ; ou un plan déposé à part ; ou, s'il n'y a rien, un **schéma synthétique** tracé par l'app (une ligne par voie citée en 2.1 et 2.2, graduée en km, zone de travail surlignée, Beginn der AS marqués à l'échelle).
+- **Pictogrammes** : posés d'office, puis déplacés à la souris ou au doigt ; ils ne masquent pas le texte (fond transparent, étiquette déportée).
+- **Zone de travail** : surlignée entre les deux km.
+- **Calage** (seconde étape) : deux points km cliqués sur le plan suffisent pour que l'app place seule la zone et les pictogrammes, et marque le Beginn der AS quand il est dans le cadre.
+
+Les plans DB et les Betra ont leurs propres codes, que l'app ne doit pas imiter par erreur : trait rouge ou surlignage rose pour la zone de travail, vert pour une UV-Sperrung, rouge pour un Baugleis, hachure jaune pour une voie fermée, une couleur par Baugleis quand il y en a plusieurs. Le plan DB de Kitzingen porte en plus des barres saumon avec des km rouges, sans légende ; leur sens est à demander.
 
 ## 8 Le parcours à l'écran
 
@@ -173,19 +250,36 @@ Sur les feuilles lues, le placement est schématique et non à l'échelle. La pr
 
 États d'un dossier : `entwurf` → `zur_pruefung` → `geprueft` → `exportiert`. Toute correction après `geprueft` renvoie en `entwurf` et garde l'ancienne version.
 
+**Prolongation.** Une Betra lue a été prolongée par Berichtigung (fin repoussée d'un jour). Le dossier permet donc une nouvelle version de la feuille où seules les dates changent, avec trace.
+
 ## 9 Les contrôles automatiques
 
-- Beginn der AS recalculé des deux côtés, sens des km vérifié.
+Calcul :
+
+- Beginn der AS recalculé à chaque extrémité, vers l'extérieur de la zone ; sens des km et orientation du plan vérifiés.
 - Vitesse prise en 2.9 ; alerte si 2.9 est vide ou supérieure à 2.8.
-- Une feuille par Annäherungsstrecke distincte.
-- Numéro du plan et dates repris de l'en-tête du PDF, jamais saisis.
-- Mesure 5 cochée mais « Fahrten : Nein » en 2.9, ou l'inverse : incohérence signalée.
+- Plusieurs voies voisines en mesure 5 : Annäherungsstrecke par côté, ou une feuille par voie ; jamais une valeur unique sans justification affichée.
+- Räumzeit annoncée en 1.5.1 (5 s dans quatre plans) et non reprise dans la Frist : signalé pour décision.
+- L'Annäherungsstrecke sort du tronçon décrit en 2.2 (elle entre dans une gare ou un tronçon voisin) : la vitesse de 2.9 n'y est peut-être plus la bonne ; signalé.
+
+Cohérence du SiPla :
+
 - Plus d'une mesure cochée pour une voie, ou aucune : arrêt, question au planificateur.
+- Mesure 5 cochée mais « Fahrten : Nein » en 2.9, ou l'inverse.
+- Tous les points d'une punktuelle Arbeitsstelle sont dans la plage de km annoncée.
+- Une même voie porte deux vitesses dans deux colonnes.
+- Länge des wandernden Arbeitsbereiches vide.
+
+Cohérence de la feuille avec le SiPla :
+
+- Numéro du plan et dates repris de l'en-tête du PDF, jamais saisis.
+- La remarque correspond au type d'Arbeitsstelle de 1.3 ; la longueur citée est celle de 1.3.
+- Toute consigne de 2.14 et 2.16 qui nomme un système ou une exigence de planification (« Standort des Sicherungsposten mit Handschalter in der ATWS Planung genau kennzeichnen », un système imposé, « HFE muss jederzeit den Annäherungspunkt sehen », « TWS höchstens 400 m ») est affichée en regard de la feuille et doit être acquittée.
 - Störschallpegel d'une machine de l'Abschnitt 1 supérieur au Warnsignalpegel moins 3 dB(A) : alerte (un plan annonce 130 dB(A) pour des Handstopfgeräte).
-- Consignes de 2.14 et 2.16 affichées en regard de la feuille (« der Standort des Sicherungsposten mit Handschalter ist in der ATWS Planung genau zu kennzeichnen », « ZVW vorgegeben »).
-- L'Annäherungsstrecke sort du tronçon décrit en 2.2 (elle entre dans une gare ou un tronçon voisin) : la vitesse de 2.9 n'y est peut-être plus la bonne ; signalé pour décision.
-- Länge des wandernden Arbeitsbereiches vide dans l'Abschnitt 1 : la remarque « Punktuelle Warnung im Arbeitsbereich N m » ne peut pas se remplir seule ; demandée.
-- Si une Betra est jointe : dates de validité comparées, La trouvée dans la Betra comparée à la vitesse de 2.9.
+- « Anlagen » de l'Abschnitt 3 non vide quand une feuille existe ; Anlage 9 à cocher.
+- La maison est-elle le Sicherungsunternehmen de 2.3 ? Sinon le plan est seulement consulté.
+
+Avec une Betra jointe : dates de validité comparées, Langsamfahrstelle comparée à la vitesse de 2.9, voies déclarées Baugleis comparées aux Arbeitsgleise.
 
 ## 10 Architecture dans l'app
 
@@ -194,52 +288,60 @@ Le module suit la forme des modules existants (`src/modules/<nom>/` avec `logic.
 ```
 src/modules/projektierung/
   siplaLesen.js        PDF → lignes, cases, pages tournées (pdfjs-dist)
-  siplaModell.js       lignes → objet SiPla (Abschnitt 1, voies, mesures, 2.8/2.9)
-  regeln.js            mesure → décision ; vitesse → Annäherungsstrecke ; constantes de la maison
+  siplaModell.js       lignes → objet SiPla (édition, Abschnitt 1, voies, mesures, 2.8/2.9)
+  regeln.js            mesure → décision ; vitesse → Annäherungsstrecke ; côtés ; constantes
+  texte.js             reprises 2.10/2.11, remarques selon le type d'Arbeitsstelle
   pruefungen.js        les contrôles de la section 9
+  schema.js            le schéma synthétique des voies
   blatt.js             objet Projektierung → PDF (pdf-lib), gabarit de la maison
   repository.js        lecture/écriture, derrière le drapeau
   components/          Ablage, Lesung, Berechnung, Zeichnung, Pruefung, Ausgabe
   __tests__/
 ```
 
-- `regeln.js` et `pruefungen.js` sont du calcul pur, sans réseau ni écran : c'est là que vivent les bancs.
+- `regeln.js`, `texte.js` et `pruefungen.js` sont du calcul pur, sans réseau ni écran : c'est là que vivent les bancs.
 - **Interrupteur** : domaine `projektierung` dans `read_from` (`src/data/backendFlag.js`), éteint par défaut. Éteint, le module n'apparaît dans aucun menu.
-- **Données** : une table `projektierung_dossiers` (numéro de SiPla, état, objet lu, objet calculé, positions des pictogrammes, Planer, Prüfer, versions) et un dossier de stockage privé pour les PDF. Écriture réservée aux rôles de planification, lecture aux Sicherungsaufsichten affectées. Les migrations sont livrées en fichiers ; rien n'est appliqué par ce lot.
-- **Constantes de la maison** (25 s, 30 m, 1 Warngeber, 120 dB(A), paliers de 20 km/h) : dans une table de réglages versionnée, pas dans le code, pour qu'un changement de règle ne demande pas de déploiement.
-- **Bancs** : le corpus réel ne peut pas entrer dans le dépôt. Les bancs portent donc des SiPla synthétiques, fabriqués sur le même gabarit, et les 20 couples vitesse → Annäherungsstrecke du corpus, qui ne sont que des nombres.
+- **Données** : une table `projektierung_dossiers` (numéro de SiPla, état, objet lu, objet calculé, fond et positions des pictogrammes, Planer, Prüfer, versions) et un dossier de stockage privé pour les PDF. Écriture réservée aux rôles de planification, lecture aux Sicherungsaufsichten affectées. Les migrations sont livrées en fichiers ; rien n'est appliqué par ce lot.
+- **Constantes de la maison** (25 s, 30 m, 1 Warngeber, 120 dB(A), paliers de 20 km/h) : dans une table de réglages versionnée, pas dans le code.
+- **Bancs** : le corpus réel ne peut pas entrer dans le dépôt. Les bancs portent des SiPla synthétiques fabriqués sur le même gabarit, les 20 couples vitesse → Annäherungsstrecke du corpus, et les cas de la section 4.3 réduits à leurs nombres (von supérieur à bis, plan à km décroissants, deux voies voisines bout à bout, deux voies parallèles).
 
 ## 11 Ce que la première version ne fait pas
 
 - Les mesures 3 et 4 (ATWS avec détection technique, chaînes à plusieurs Warngeber, Warnbereichsumschaltung, Ausschaltung de chaînes) : aucun exemple, règles à fournir.
-- Le plan de Feste Absperrung et le plan de postes (Absperrposten) : le module dit seulement « pas de Projektierung ATWS ».
+- Le dossier de Feste Absperrung (choix du système, Anlage 8) et le plan de postes (Absperrposten) : le module dit seulement « pas de Projektierung ATWS » et remplit le tableau 3.1.
 - L'écriture dans le SiPla-Workflow de la DB : pas d'accès ; l'app prépare les valeurs à recopier.
-- Le placement des pictogrammes à l'échelle.
-- Les SiPla scannés ou d'un autre gabarit que 132.0118V10 version 2.0 : refusés avec le motif.
+- Le calage du plan par deux points km.
+- Les SiPla scannés ou d'un autre Vordruck que 132.0118V10 : refusés avec le motif.
 
 ## 12 Questions au propriétaire
 
-Chaque réponse fixe une règle du module. En attendant, la valeur par défaut indiquée est celle des 19 feuilles.
+Chaque réponse fixe une règle du module. En attendant, la valeur par défaut indiquée est celle des 19 feuilles, sauf là où elle est signalée comme une erreur.
 
-1. **Sicherheitszuschlag** : toujours 25 s, Räumzeit toujours 0 ? Sinon, de quoi dépendent-ils ? (défaut : 25 et 0)
+1. **Sicherheitszuschlag et Räumzeit** : toujours 25 s et 0, même quand l'Abschnitt 1 annonce une Räumzeit de 5 s ? (défaut : 25 et 0, avec une alerte)
 2. **Paliers de vitesse** : le passage au palier de 20 km/h supérieur est-il la règle voulue, et que vaut-elle au-delà de 160 km/h ? (défaut : oui ; refus au-delà de 160)
-3. **Deux Annäherungsstrecken différentes** : une feuille par valeur (comme NW5-26-01876), ou une seule feuille à la plus grande ? (défaut : une par valeur)
-4. **Chaîne fixe** : quand prend-on le gabarit « 7 Warngeber à 27 m » au lieu de « 1 Warngeber à 30 m », et comment se calcule le nombre ? (défaut : gabarit HFE wandernd ; chaîne fixe saisie à la main)
-5. **Ligne du signal en 3.1** : elle s'appelle « Ro 5 » sur certains plans et « Wa 2 » sur d'autres ; qui choisit, et selon quoi ? (défaut : repris tel que le formulaire l'affiche)
-6. **Signatures** : la feuille doit-elle porter l'image des signatures du Planer et du Planprüfer, ou seulement les noms et la date ? (défaut : noms et date)
-7. **Qui s'en sert** : quels comptes sont Planer, lesquels Planprüfer ? (défaut : les rôles de planification existants)
-8. **Lien avec le reste de l'app** : le dossier se rattache-t-il à un projet du module Projekte et à l'Einsatzsteuerung, ou reste-t-il autonome au début ? (défaut : autonome, rattachement par le numéro de SiPla)
-9. **Mesures 3 et 4** : y a-t-il des exemples à fournir pour une deuxième version ?
-10. **« Erhöhung der Sicherheitsfrist » cochée par la BzS** (FF5-26-01069) : la Frist reste-t-elle à 25 s ? (défaut : 25 s, avec une alerte)
-11. **Annäherungsstrecke qui dépasse le tronçon de 2.2** (NW1-26-03688, côté gare) : garde-t-on la vitesse de 2.9, ou faut-il la vitesse du tronçon voisin ? (défaut : vitesse de 2.9, avec une alerte)
+3. **Deux voies voisines bout à bout à des vitesses différentes** (NW1-26-04085) : une feuille à deux côtés différents (560 | 700), ou la plus grande valeur partout ? (défaut : par côté ; jamais la plus petite)
+4. **Deux voies voisines parallèles** (NW5-26-01876) : une feuille par voie, chacune nommant la voie protégée ? (défaut : oui)
+5. **Chantier ponctuel** : une feuille pour toute la plage de km, comme aujourd'hui, ou une par point ? Et quel texte de remarque ? (défaut : une feuille, remarque « punktuelle Arbeitsstelle », longueur du point)
+6. **Chaîne fixe** : quand prend-on le gabarit « 7 Warngeber à 27 m » au lieu de « 1 Warngeber à 30 m », et comment se calcule le nombre ? (défaut : gabarit standard ; chaîne saisie à la main)
+7. **Système imposé par la BzS en 2.14** : où doit-il figurer sur la feuille ? (défaut : dans Besonderheiten)
+8. **Dessin** : de quel côté des voies se posent les pictogrammes, et quel plan sert de fond quand le SiPla n'en contient pas ? (défaut : côté de la voie protégée ; schéma synthétique)
+9. **Barres saumon du plan DB** de Kitzingen : que marquent-elles ?
+10. **Signatures** : la feuille doit-elle porter l'image des signatures du Planer et du Planprüfer, ou seulement les noms et la date ? (défaut : noms et date)
+11. **Qui s'en sert** : quels comptes sont Planer, lesquels Planprüfer ? (défaut : les rôles de planification existants)
+12. **Lien avec le reste de l'app** : le dossier se rattache-t-il à un projet du module Projekte et à l'Einsatzsteuerung, ou reste-t-il autonome au début ? (défaut : autonome, rattachement par le numéro de SiPla)
+13. **Mesures 3 et 4** : y a-t-il des exemples à fournir pour une deuxième version ?
+14. **« Erhöhung der Sicherheitsfrist » cochée par la BzS** (FF5-26-01069) : la Frist reste-t-elle à 25 s ? (défaut : 25 s, avec une alerte)
+15. **Annäherungsstrecke qui dépasse le tronçon de 2.2** (NW1-26-03688, côté gare) : garde-t-on la vitesse de 2.9, ou faut-il la vitesse du tronçon voisin ? (défaut : vitesse de 2.9, avec une alerte)
+
+La question de la version 1 sur « Ro 5 » ou « Wa 2 » est résolue par la lecture : c'est l'édition du formulaire qui fixe le libellé.
 
 ## 13 Ordre de construction
 
-1. `regeln.js` et `pruefungen.js` avec leurs bancs (le calcul, prouvé sur les 20 valeurs).
-2. `siplaLesen.js` et `siplaModell.js` avec des SiPla synthétiques.
-3. `blatt.js` : la feuille PDF au gabarit de la maison.
+1. `regeln.js`, `texte.js` et `pruefungen.js` avec leurs bancs (le calcul, prouvé sur les 20 valeurs et les cas de côté).
+2. `siplaLesen.js` et `siplaModell.js` avec des SiPla synthétiques des deux éditions.
+3. `blatt.js` et `schema.js` : la feuille PDF au gabarit de la maison, avec schéma synthétique.
 4. Les écrans, derrière le drapeau éteint.
 5. La migration et le stockage, en fichiers.
-6. Le dessin : fond, pictogrammes, déplacement.
+6. Le dessin sur plan : fond, pictogrammes, déplacement, puis calage.
 
 Les étapes 1 à 3 donnent déjà, hors écran, un SiPla en entrée et une feuille juste en sortie.
