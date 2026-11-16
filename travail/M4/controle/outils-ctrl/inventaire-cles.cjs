@@ -1,0 +1,26 @@
+// node inventaire.cjs <worktree>  → TSV : clé \t type \t fichier:ligne (premier) \t nb
+const fs=require('fs'),path=require('path');const W=process.argv[2];
+const espree=require(path.join(W,'node_modules/espree'));
+const opt={ecmaVersion:'latest',sourceType:'module',ecmaFeatures:{jsx:true},loc:true};
+const files=[];(function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);
+ if(e.isDirectory()){if(/__tests__|node_modules/.test(e.name))continue;walk(p)}else if(/\.(m?js|jsx)$/.test(e.name)&&!/\.test\./.test(e.name))files.push(p)}})(path.join(W,'src'));
+const KEY=/^[a-z][a-z0-9_]*([:.][a-z0-9_]+)+$|^[a-z][a-z0-9]*_[a-z0-9_]+$/;
+const consts={},dicts={};const asts=[];
+const walk=(n,f,parent)=>{if(!n||typeof n.type!=='string')return;f(n,parent);for(const k in n){if(k==='loc'||k==='range')continue;const v=n[k];if(Array.isArray(v))v.forEach(c=>walk(c,f,n));else if(v&&typeof v.type==='string')walk(v,f,n);}};
+for(const f of files){let a;try{a=espree.parse(fs.readFileSync(f,'utf8'),opt)}catch(e){continue}asts.push([f,a]);
+ walk(a,n=>{if(n.type==='VariableDeclarator'&&n.id.type==='Identifier'&&n.init){
+   if(n.init.type==='Literal'&&typeof n.init.value==='string')consts[n.id.name]=n.init.value;
+   let o=n.init; if(o.type==='CallExpression'&&o.arguments[0])o=o.arguments[0];
+   if(o.type==='ObjectExpression'&&/SCHALTER|MINEURS|_1114|SWITCH/i.test(n.id.name)){dicts[n.id.name]={};for(const p of o.properties)if(p.value&&p.value.type==='Literal'&&typeof p.value.value==='string'&&p.key)dicts[n.id.name][p.key.name||p.key.value]=p.value.value;}}});}
+const READER=/^(backendFuer|modusFuer|kvAus|dateienModus|casJeEintrag|verlaufKvAus|istVerdrahtet|tablesWeicheVeraltet)$|schalter|Schalter|^luAn$|lohnMineurAn|lohnEntscheidAn|readFrom|getReadFrom|Gemerkt|schreibZeile|liesZeile|flagAn|FlagAn|zeileAn|ZeileAn|domainMode|lesenAn|An$/;
+const OBJ=/konfig|karte|Karte|readFrom|read_from|rf$|cfg|flags|schalterMap/;
+const res={};const add=(k,t,f,l)=>{if(typeof k!=='string')return;if(t.startsWith('dict:')?!KEY.test(k):!/^[a-z][a-z0-9_]*([.:][a-z0-9_]+)*$/.test(k))return;const r=res[k]??={t:new Set(),w:`${path.relative(W,f)}:${l}`,n:0};r.t.add(t);r.n++;};
+const val=(x)=>{if(!x)return null;if(x.type==='Literal')return x.value;if(x.type==='Identifier')return consts[x.name]??null;
+ if(x.type==='MemberExpression'&&x.object.type==='Identifier'&&dicts[x.object.name]){const p=x.computed?(x.property.value):x.property.name;return dicts[x.object.name][p]??null;}return null;};
+for(const [f,a] of asts)walk(a,n=>{
+ if(n.type==='CallExpression'){const c=n.callee;const nm=c.type==='Identifier'?c.name:(c.type==='MemberExpression'&&!c.computed?c.property.name:'');
+  if(READER.test(nm)&&n.arguments[0]){const v=val(n.arguments[0]);if(v)add(v,'appel:'+nm,f,n.loc.start.line);}}
+ if(n.type==='MemberExpression'&&n.computed){const o=n.object;const on=o.type==='Identifier'?o.name:(o.type==='CallExpression'&&o.callee.type==='Identifier'?o.callee.name+'()':(o.type==='LogicalExpression'?'(..)':''));
+  if(OBJ.test(on)||/readFrom|Karte|konfig/.test(on)){const v=val(n.property);if(v)add(v,'index:'+on,f,n.loc.start.line);}}});
+for(const d in dicts)for(const k in dicts[d])add(dicts[d][k],'dict:'+d,'src/(dict)',0);
+for(const k of Object.keys(res).sort())console.log([k,[...res[k].t].slice(0,3).join(','),res[k].w,res[k].n].join('\t'));
