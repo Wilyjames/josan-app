@@ -1989,3 +1989,5 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 22:39Z · CTRL · SM-04 95b32bfbcb CONFORME (App.jsx 0 neuf).
 
 - 22:44Z · CTRL · HF9 : rejeu hotfix-1113-register-v5-rendu-browser coupé à 25 min (machine chargée par runB) — réserve MAINTENUE, rejeu seul après runB.
+
+- 22:49Z · CTRL · hf/1116 b99658daee CONFORME pour staging (lots identiques, carte verte, liens ④⑩ = inventaire gate-sweep en retard, pas un trou).
