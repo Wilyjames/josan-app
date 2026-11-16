@@ -98,14 +98,26 @@ describe("② AN : l'entrée pour les bons profils seulement", () => {
 });
 
 describe("③ la clé", () => {
-  it("la clé se lit dans la carte read_from : absente = éteint ; \"tables\" (ou true) = allumé", () => {
+  it("la clé se lit dans la carte read_from : absente = éteint ; \"an\" = allumé ; \"tables\" et true n'allument pas", () => {
     expect(schalterAusKarte({ planung: "tables" })).toBe(false);
     expect(schalterAusKarte({})).toBe(false);
     expect(schalterAusKarte(null)).toBe(false);
+    expect(schalterAusKarte({ planung: "kv", [SCHALTER_KEY]: "an" })).toBe(true);
+    // "tables" est la valeur des clés de lecture, pas celle d'un interrupteur d'écran.
+    expect(schalterAusKarte({ [SCHALTER_KEY]: "tables" })).toBe(false);
+    expect(schalterAusKarte({ [SCHALTER_KEY]: true })).toBe(false);
     expect(schalterAusKarte({ [SCHALTER_KEY]: "kv" })).toBe(false);
-    expect(schalterAusKarte({ planung: "kv", [SCHALTER_KEY]: "tables" })).toBe(true);
-    expect(schalterAusKarte({ [SCHALTER_KEY]: true })).toBe(true);
-    for (const v of [undefined, null, false, "true", 1, {}, { an: true }, "kv", "an"]) expect(schalterWert(v), JSON.stringify(v)).toBe(false);
+    for (const v of [undefined, null, false, true, "true", 1, {}, { an: true }, "kv", "tables", "AN", "aus"]) expect(schalterWert(v), JSON.stringify(v)).toBe(false);
+    expect(schalterWert("an")).toBe(true);
+  });
+
+  it("de la carte au menu : absente → caché, \"an\" → visible, \"tables\" → caché, true → caché", () => {
+    const menu = ansichtenVon("teamleiter");
+    const sichtbar = (karte) => { schalterSetzen(schalterAusKarte(karte)); return projektierungMenue(menu, "teamleiter").includes(PROJEKTIERUNG_ANSICHT); };
+    expect(sichtbar({})).toBe(false);
+    expect(sichtbar({ [SCHALTER_KEY]: "an" })).toBe(true);
+    expect(sichtbar({ [SCHALTER_KEY]: "tables" })).toBe(false);
+    expect(sichtbar({ [SCHALTER_KEY]: true })).toBe(false);
   });
 
   it("le module lit la carte par son lecteur, et ne lit aucune ligne d'app_config à part", () => {

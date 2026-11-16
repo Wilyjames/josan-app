@@ -19,9 +19,9 @@
 //  les autres bascules de la maison, par le lecteur de `data/backendFlag.js`.
 //  Décision d'intégration : un allumage passe ainsi par le même contrôle que
 //  les autres (journal, empreinte, retour par retrait de la clé), et aucune
-//  ligne d'app_config à part n'est à créer. La clé `projektierung:modul` est
-//  ABSENTE de la carte : c'est son absence qui veut dire éteint. Ce lot ne la
-//  pose sur aucun monde.
+//  ligne d'app_config à part n'est à créer. Allumée = la carte porte la clé
+//  à "an". La clé `projektierung:modul` est ABSENTE de la carte : c'est son
+//  absence qui veut dire éteint. Ce lot ne la pose sur aucun monde.
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { DEMO } from "../../lib/storage.js";
@@ -60,9 +60,10 @@ export function projektierungNav(nav, allow, icon) {
   return [...nav, [MENUE_GRUPPE, [[PROJEKTIERUNG_ANSICHT, MENUE_EINTRAG, icon]]]];
 }
 
-/** La valeur de la clé veut-elle dire « allumé » ? `"tables"`, la valeur
- *  d'allumage de toute la carte, ou `true`. Tout le reste, et l'absence : éteint. */
-export const schalterWert = (value) => value === "tables" || value === true;
+/** La valeur de la clé veut-elle dire « allumé » ? Seulement `"an"`, la valeur
+ *  d'allumage des interrupteurs d'écran de la carte (`"tables"` est réservé
+ *  aux clés de lecture `kvs:*`). Tout le reste, et l'absence : éteint. */
+export const schalterWert = (value) => value === "an";
 
 /** L'état du module dans une carte `read_from` lue. */
 export const schalterAusKarte = (karte) => schalterWert(karte != null && typeof karte === "object" ? karte[SCHALTER_KEY] : undefined);
