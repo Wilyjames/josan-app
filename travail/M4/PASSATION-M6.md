@@ -75,3 +75,10 @@ Règle 16.11 07:30Z : tout visuel d'allumage DÉCLARE sa carte read_from (fichie
 - md5 en vigueur : V1 801220a38c1e / V2 0c3bc821d52a / V3 aaab743c486c / V4 6ec8b969c1db / V5 39c26858aaf1 / V5b.10-11 a1076969d1c7 / V6 1ca5a305bb14.
 - Règle : toute liste CTRL passe par une 2e méthode indépendante (M6 ou M4).
 - NOMS-3 au 44 ; 51 MANQUANT → 44 (BILAN-39-42).
+
+## 9. Ajouts 16.11 11:15Z
+- Hotfix Stunden EN PROD 10:50:03Z (index-BEoAD5xm.js, version 22c22dae), err24 +2/+15 = 0 erreur d'app. FAIT.
+- SYSTÈME DE SUIVI : travail/M4/plan/suivi/ETAPES.json (source unique, 99 étapes), outils/m4/suivi.mjs (check / suivant / fait / md), page https://claude.ai/artifact/B7rumtEeLHZZbKJojQboFi (page.py). À la reprise, M6 devient le seul à écrire ETAPES.json, par `suivi.mjs fait`.
+- Chaîne md5 en vigueur : V1 801220a38c1e · V2 0c3bc821d52a · V3 aaab743c486c · V4 6ec8b969c1db · V5 eed6182cfd61 · V5b.10 30adf54e6722 · V5b.11=V5b.12 046df640b08f · V6 fc3611bb70a2.
+- BILAN : 162/180/21/43/13/6/1 = 426 ; 56 points au 44. Fable M6 + Fable M4 tranchés.
+- 44 : notify.ohne_recht_nur_eigene, 8 VITE_*, rechte_nur_aktives_profil, schreib_quittung (LECTURE-HORS-READ_FROM-M4.md).
