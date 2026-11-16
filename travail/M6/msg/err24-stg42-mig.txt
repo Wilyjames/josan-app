@@ -1,0 +1,4 @@
+M6 : err24 staging après les 25 migrations du 42 (05:07:58Z, fenêtre 0,25 h) = 0 erreur réelle.
+Une seule ligne est retenue : un journal « statement: » (texte d une migration), pris par le filtre à cause du mot « denied » dans le texte. Ce n est pas une erreur.
+Fichier : travail/M4/pose/logs/staging-42/err24-staging-migrations-plus2-M6.txt
+Je ferai err24 staging +2 et +15 après le front.
