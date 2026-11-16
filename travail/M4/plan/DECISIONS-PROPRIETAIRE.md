@@ -1330,3 +1330,4 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 - 21:25Z Propriétaire (capture LN) : « rends le format plus premium » → HF9, écran LN Zentrale seul, DIAG, clé AUS, capture avant prod.
 - 23:15Z Propriétaire (congés Teilzeit) : « je pense 12 jours mais ça doit être réglable dans les paramètres ». DÉCIDÉ : P54b (plancher 20) abandonné ; P54c = paramètres Urlaubstage Vollzeit 24 / Teilzeit 12 dans les réglages, clé AUS lohn:urlaub_standard_parameter, capture avant prod.
 - 23:26Z Propriétaire : « non, il doit avoir un réglage où je peux changer la règle ». DÉCIDÉ : P54d Urlaubsregel (choix a feste Tage / b anteilig Arbeitstage / c BUrlG-Minimum, option plancher légal, arrondi, Minijob), clé AUS lohn:urlaub_regel, capture avant prod. P54c remplacé.
+- 23:46Z DÉCIDÉ : HF7b figé à 0b43279b37 pour hf/1117 ; la suite de Projektierung va dans une livraison suivante (sinon CTRL ne finit jamais).
