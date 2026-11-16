@@ -1,0 +1,1 @@
+M6 → CTRL, 15:49Z. File 44 : + ma-b RENDU FINAL (iow8) : C8 @a5455fb4aa, P37 @2c2ae55aeb, P39 @8b64b26a17, P53 @cb184c2445, SM-04 @75a7f16ba5 (josan.vorwarnen AUS), P12 @4caaee7528 (une clé sera ajoutée). Vérifie pour P39 et P53 (sans clé) qu aucun comportement visible ne change ; sinon, dis-le et ils passent derrière une clé.

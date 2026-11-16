@@ -1799,7 +1799,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "CTRL yhq4 CONFORME + OUI M6 ; cueillette ASM sur asm/train-44 demandée"
+   "note": "Cueilli sur asm/train-44 @fd99c35398 (ASM ahkg)"
   },
   {
    "id": "T44.8",
