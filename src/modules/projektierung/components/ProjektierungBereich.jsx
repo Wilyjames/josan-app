@@ -568,7 +568,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         </div>
       </section>}
 
-      {modus === "sipla" && aktiv === "dossier" && dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={haus} onDossier={setDossier} toast={toast} firma={firma} />}
+      {modus === "sipla" && aktiv === "dossier" && dossier && <DossierAblauf key={dossier.id} dossier={dossier} akteur={akteur} haus={haus} onDossier={setDossier} toast={toast} firma={firma} datei={datei} />}
 
       {modus === "sipla" && aktiv === "regeln" && plan && <section className="sec" data-anker="projektierung-regeln">
         <div className="sec-h"><span className="sec-n">⚙️</span><span className="sec-t">{tt("RECHENREGELN")}</span></div>

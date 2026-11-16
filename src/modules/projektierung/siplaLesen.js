@@ -107,6 +107,22 @@ export function ohneEinzelneKaestchen(zeilen) {
   return { zeilen: rest, verworfen };
 }
 
+/** L'en-tête (« Sicherungsplan Nr. … ») et le pied (« Seite n ») du Vordruck, en points depuis le bord. */
+export const VORDRUCK_RAND = Object.freeze({ oben: 70, unten: 40 });
+
+/**
+ * De combien tourner une page (sens horaire, 90 ou 270) pour lire son contenu
+ * droit, d'après le nombre de lettres écrites dans chaque sens ; 0 si le
+ * texte droit domine ou s'il n'y a presque rien à lire couché.
+ * @param {{gerade:number, auf:number, ab:number}} lettern  `auf` : texte qui se lit de bas en haut
+ */
+export function inhaltDrehungVon(lettern) {
+  const { gerade = 0, auf = 0, ab = 0 } = lettern || {};
+  const gedreht = Math.max(auf, ab);
+  if (gedreht < 20 || gedreht <= gerade) return 0;
+  return auf >= ab ? 90 : 270;
+}
+
 export function zeilenBilden(teile) {
   const sortiert = [...teile].sort((a, b) => b.ym - a.ym || a.x0 - b.x0);
   const zeilen = [];
@@ -157,10 +173,13 @@ export async function siplaSeiten(pdfjs, bytes) {
     const [x0, y0, x1, y1] = page.view;
     const teile = [];
     const tc = await page.getTextContent();
+    const lettern = { gerade: 0, auf: 0, ab: 0 };
     for (const it of tc.items) {
       const s = String(it.str || "");
       if (!s.trim()) continue;
       const [a, b, , d, e, f] = it.transform;
+      // Le sens du texte : un plan de voies joint est souvent dessiné couché sur sa page.
+      if (Math.abs(b) > 2 * Math.abs(a)) { if (b > 0) lettern.auf += s.trim().length; else lettern.ab += s.trim().length; } else if (a > 0) lettern.gerade += s.trim().length;
       // Texte incliné (annexes scannées, plans) : hors des lignes du formulaire.
       if (Math.abs(b) > 0.01 * Math.abs(a || 1)) continue;
       const hoehe = Math.abs(d) || it.height || 9;
@@ -175,9 +194,61 @@ export async function siplaSeiten(pdfjs, bytes) {
     const seiteUnklar = [];
     let ctm = [1, 0, 0, 1, 0, 0];
     const stapel = [];
+    // Le cadre de ce qui est DESSINÉ (tracés et grandes images), repère des formulaires incorporés compris,
+    // hors en-tête et pied du Vordruck : il dit où est le plan sur sa page, et s'il y est couché.
+    let voll = [1, 0, 0, 1, 0, 0];
+    const vollStapel = [];
+    const kasten = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity, n: 0 };
+    let bildDrehung = 0; let bildFlaeche = 0;
+    // La découpe du formulaire incorporé en cours (son BBox, dans le repère de la page) : ce qui est tracé
+    // hors d'elle n'est pas peint — un plan posé hors de sa découpe laisse une page blanche, pas un dessin.
+    let schnitt = null;
+    const schnittStapel = [];
+    const merke = (ax, ay, bx, by, bild = false) => {
+      if (schnitt) {
+        const [cx, dx, cy, dy] = [Math.max(Math.min(ax, bx), schnitt.x0), Math.min(Math.max(ax, bx), schnitt.x1), Math.max(Math.min(ay, by), schnitt.y0), Math.min(Math.max(ay, by), schnitt.y1)];
+        if (cx > dx || cy > dy) return;
+        ax = cx; bx = dx; ay = cy; by = dy;
+      }
+      let lx = Math.min(ax, bx) - x0; let rx = Math.max(ax, bx) - x0; let uy = Math.min(ay, by) - y0; let oy = Math.max(ay, by) - y0;
+      const B = x1 - x0; const H = y1 - y0;
+      if (!(rx > lx || oy > uy) || rx - lx > 0.97 * B && oy - uy > 0.97 * H) return;            // rien, ou le cadre de la page (découpe)
+      // Une grande image (le plan collé) peut mordre sur l'en-tête : elle est ramenée dans la page, pas écartée.
+      if (bild) { lx = Math.max(0, lx); rx = Math.min(B, rx); uy = Math.max(VORDRUCK_RAND.unten, uy); oy = Math.min(H - VORDRUCK_RAND.oben, oy); if (rx - lx < 40 || oy - uy < 40) return; }
+      if (oy > H - VORDRUCK_RAND.oben || uy < VORDRUCK_RAND.unten || lx < 0 || rx > B) return;      // en-tête, pied, hors page
+      kasten.x0 = Math.min(kasten.x0, lx); kasten.x1 = Math.max(kasten.x1, rx); kasten.y0 = Math.min(kasten.y0, uy); kasten.y1 = Math.max(kasten.y1, oy); kasten.n += bild ? 3 : 1;
+    };
+    const ecke = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
     for (let i = 0; i < ops.fnArray.length; i += 1) {
       const fn = ops.fnArray[i];
       const arg = ops.argsArray[i];
+      if (fn === pdfjs.OPS.save) vollStapel.push(voll);
+      else if (fn === pdfjs.OPS.restore) voll = vollStapel.pop() || voll;
+      else if (fn === pdfjs.OPS.transform) voll = mal(voll, arg);
+      else if (fn === pdfjs.OPS.paintFormXObjectBegin) {
+        vollStapel.push(voll); schnittStapel.push(schnitt);
+        if (arg && arg[0] && arg[0].length === 6) voll = mal(voll, Array.from(arg[0]));
+        const bb = arg && arg[1] && arg[1].length === 4 ? Array.from(arg[1]) : null;
+        if (bb && bb.every(Number.isFinite)) {
+          const e = [ecke(voll, bb[0], bb[1]), ecke(voll, bb[2], bb[1]), ecke(voll, bb[0], bb[3]), ecke(voll, bb[2], bb[3])];
+          const neu = { x0: Math.min(...e.map((q) => q[0])), x1: Math.max(...e.map((q) => q[0])), y0: Math.min(...e.map((q) => q[1])), y1: Math.max(...e.map((q) => q[1])) };
+          schnitt = schnitt ? { x0: Math.max(schnitt.x0, neu.x0), x1: Math.min(schnitt.x1, neu.x1), y0: Math.max(schnitt.y0, neu.y0), y1: Math.min(schnitt.y1, neu.y1) } : neu;
+        }
+      } else if (fn === pdfjs.OPS.paintFormXObjectEnd) { voll = vollStapel.pop() || voll; schnitt = schnittStapel.pop() || null; }
+      else if (fn === pdfjs.OPS.constructPath && arg && arg[0] !== pdfjs.OPS.endPath && arg[2] && arg[2].length === 4) {
+        const [ax, ay] = ecke(voll, arg[2][0], arg[2][1]); const [bx, by] = ecke(voll, arg[2][2], arg[2][3]);
+        merke(ax, ay, bx, by);
+      } else if (fn === pdfjs.OPS.paintImageXObject) {
+        const [ax, ay] = ecke(voll, 0, 0); const [bx, by] = ecke(voll, 1, 1);
+        // Une image d'un point étirée sur la page (le calque vide d'une annexe sans plan) n'est pas un dessin.
+        const punkte = (Number(arg && arg[1]) || 0) * (Number(arg && arg[2]) || 0);
+        if ((Math.abs(bx - ax) > 40 || Math.abs(by - ay) > 40) && !(punkte > 0 && punkte < 64)) {
+          merke(ax, ay, bx, by, true);
+          // La plus grande image dit le sens du plan : collée tournée, son axe des x monte ou descend.
+          const flaeche = Math.abs(bx - ax) * Math.abs(by - ay);
+          if (flaeche > bildFlaeche) { bildFlaeche = flaeche; bildDrehung = Math.abs(voll[1]) > 2 * Math.abs(voll[0]) ? (voll[1] > 0 ? 90 : 270) : 0; }
+        }
+      }
       if (fn === pdfjs.OPS.save) stapel.push(ctm);
       else if (fn === pdfjs.OPS.restore) ctm = stapel.pop() || ctm;
       else if (fn === pdfjs.OPS.transform) ctm = mal(ctm, arg);
@@ -222,6 +293,14 @@ export async function siplaSeiten(pdfjs, bytes) {
     // 16.11.2026 (Lesebericht) : champ NEUF, présent seulement s'il y a une
     // case douteuse sur la page — siplaModell(…, { mitLesung }) le relie aux lignes.
     if (seiteUnklar.length) blatt.unklareKaestchen = seiteUnklar;
+    // 17.11.2026 : champ NEUF, présent seulement quand le contenu de la page est couché — de combien la
+    // tourner (sens horaire) pour le lire droit. Sert au Lageplan repris sur le Projektierungsblatt.
+    const gezeichnet = kasten.n >= 3 && kasten.x1 - kasten.x0 > 60 && kasten.y1 - kasten.y0 > 60
+      ? { x0: Math.round(kasten.x0), y0: Math.round(kasten.y0), x1: Math.round(kasten.x1), y1: Math.round(kasten.y1) } : null;
+    if (gezeichnet) blatt.inhaltKasten = gezeichnet;
+    // Sans texte couché lisible : un dessin nettement plus haut que large sur sa page est un plan couché.
+    const gedreht = inhaltDrehungVon(lettern) || bildDrehung || (gezeichnet && lettern.gerade < 400 && gezeichnet.y1 - gezeichnet.y0 > 1.25 * (gezeichnet.x1 - gezeichnet.x0) ? 90 : 0);
+    if (gedreht) blatt.inhaltDrehung = gedreht;
     seiten.push(blatt);
   }
   return { seiten, unklareKaestchen: unklar };

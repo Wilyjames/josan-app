@@ -276,7 +276,7 @@ export function siplaModell(seiten, wahl = {}) {
     const erste = s.zeilen.slice(0, 2).map((z) => z.text).join(" ");
     if (/Anlage zu /.test(erste)) {
       const m = erste.match(/Anlage zu (Abschnitt \d)/);
-      anlagen.push({ seite: s.nr, zu: m ? m[1] : "Sicherungsplan", bilder: (s.bilder || []).length, pfade: s.pfade || 0, drehung: s.drehung || 0 });
+      anlagen.push({ seite: s.nr, zu: m ? m[1] : "Sicherungsplan", bilder: (s.bilder || []).length, pfade: s.pfade || 0, drehung: s.drehung || 0, ...(s.inhaltDrehung ? { inhaltDrehung: s.inhaltDrehung } : {}), ...(s.inhaltKasten ? { inhaltKasten: s.inhaltKasten } : {}) });
       continue;
     }
     if (anlagen.length) continue;

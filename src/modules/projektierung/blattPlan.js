@@ -39,6 +39,9 @@ const oderStrich = (t) => (t == null || String(t).trim() === "" ? LEER : t);
 const meterText = (b) => (b.links.annaeherungsstreckeM === b.rechts.annaeherungsstreckeM
   ? String(b.links.annaeherungsstreckeM) : `${b.links.annaeherungsstreckeM} / ${b.rechts.annaeherungsstreckeM}`);
 
+/** La largeur d'une ligne de l'étiquette sous un poste (« ZFS … », « km … »). */
+const PERSON_BREITE = 84;
+
 /** Découpe un texte en lignes qui tiennent dans `max`. Les sauts de ligne voulus restent. */
 export function umbrechen(text, max, size, fett, messen) {
   const aus = [];
@@ -126,11 +129,19 @@ export function blattPlan(blatt, messen, optionen = {}) {
     linie(x, y + 15, x + 3, y + 22, { breite: 1.2 });
     linie(x, y + 9, x + 5, y + 12, { breite: 1 });
     rect(x + 4.5, y + 10.5, 3.5, 3.5, { fill: "rot", strich: 0.4 });
+    // Un nom trop long pour une ligne prend SA ligne suivante : le km écrit dessous descend d'autant,
+    // il n'est jamais recouvert (« ZFS Prellbock Gleis 22G109 » puis « km 71,320 »).
+    const reihen = [];
     for (const [i, z] of String(etikett || "").split("\n").entries()) {
+      const fett = i === 0;
+      const teile = messen(z, KLEINSTE_SCHRIFT, fett) > PERSON_BREITE ? umbrechen(z, PERSON_BREITE, KLEINSTE_SCHRIFT, fett, messen) : [z];
+      for (const t of teile) reihen.push([t, fett]);
+    }
+    for (const [i, [z, fett]] of reihen.entries()) {
       // Un fond blanc : l'étiquette reste lisible quand la première voie passe à sa hauteur.
-      const b = Math.min(60, messen(z, 5.2, i === 0)) + 3;
+      const b = Math.min(PERSON_BREITE, messen(z, 5.2, fett)) + 3;
       rect(x - b / 2, y + 23.4 + i * 6, b, 5.6, { fill: "weiss", strich: 0 });
-      text(z, x, y + 28 + i * 6, { size: 5.2, anker: "m", fett: i === 0, max: 60, feld: "person" });
+      text(z, x, y + 28 + i * 6, { size: 5.2, anker: "m", fett, max: PERSON_BREITE, feld: "person" });
     }
   };
   const kasten = (x, y, an) => { rect(x, y, 9, 9, { strich: 1 }); if (an) text(AN, x + 4.5, y + 7.2, { size: 8, fett: true, anker: "m" }); };
@@ -162,9 +173,36 @@ export function blattPlan(blatt, messen, optionen = {}) {
   zelle(316, 83, 210, 11, "Arbeitsstellenausdehnung", { fett: true, size: 8 });
   zelle(316, 94, 210, 12, `${zahlText(blatt.ausdehnungM)} m`, { size: 8.5 });
 
+  // ── Le plan de voies du Sicherungsplan, à droite, comme sur la feuille de la maison ──
+  // Le schéma (km, Annäherungsstrecken) garde la gauche ; le plan réel prend ce qu'il lui faut, au plus 300 points.
+  const lp = optionen.lageplan && optionen.lageplan.breite > 0 && optionen.lageplan.hoehe > 0 ? optionen.lageplan : null;
+  let schemaBreite = 788;
+  if (lp) {
+    const k = Math.min(300 / lp.breite, 136 / lp.hoehe);
+    const w = lp.breite * k; const h = lp.hoehe * k;
+    const x = 815 - w; const y = 112 + 12 + (136 - h) / 2;
+    schemaBreite = x - 27 - 14;
+    el.push({ t: "hintergrund", x, y, w, h });
+    rect(x, y, w, h, { strich: 0.5 });
+    text(`Lageplanskizze (Anlage, Seite ${lp.seite}) · Posten schematisch eingetragen`, x + w / 2, 119, { size: 5.5, anker: "m", farbe: "dunkelgrau", max: Math.max(w, 150), feld: "lageplan" });
+    // Les postes aux deux bouts et la Zentrale au milieu, comme la maison les pose sur son plan.
+    if (blatt.blattArt !== "postenplan" && ["handschalter", "technisch"].includes(blatt.einschaltArt)) {
+      const td = blatt.einschaltArt === "technisch";
+      const kurz = td ? "TD" : "ZFS";
+      const my = y + h / 2 - 12;
+      for (const px of [x + 9, x + w - 9]) {
+        if (td) { rect(px - 3, my + 8, 6, 6, { fill: "rot", strich: 0.6 }); rect(px - 8, my + 16, 16, 6, { fill: "weiss", strich: 0 }); text(kurz, px, my + 21, { size: 5.5, fett: true, anker: "m" }); }
+        else person(px, my, kurz);
+      }
+      // La Zentrale : à cheval sur le bord bas du plan, pour ne couvrir ni son titre ni ses voies.
+      rect(x + w / 2 - 12, y + h - 5, 24, 10, { fill: "gelb", strich: 0.8 });
+      text("ZP", x + w / 2, y + h + 2.5, { size: 6.5, fett: true, anker: "m" });
+    }
+  }
+
   // ── Le schéma des voies ──
-  const bild = schema(blatt, { x: 27, y: 112, w: 788, h: 150 });
-  if (bild.fehler) text("Schema nicht darstellbar: km fehlt", 421, 190, { anker: "m", farbe: "rot" });
+  const bild = schema(blatt, { x: 27, y: 112, w: schemaBreite, h: 150 });
+  if (bild.fehler) text("Schema nicht darstellbar: km fehlt", 27 + schemaBreite / 2, 190, { anker: "m", farbe: "rot" });
   else {
     for (const m of bild.marken) linie(m.x, bild.oben + 11, m.x, bild.achse.y - 4, { breite: 0.4, farbe: "dunkelgrau", gestrichelt: true });
     for (const g of bild.gleise) {
