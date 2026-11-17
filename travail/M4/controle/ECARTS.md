@@ -650,3 +650,6 @@ Les bancs globaux sur hf/1118 b4d6 sortent audit-knopf-ohne-grund ROUGE NEUF (11
 - À faire dans hf/1127 : Gate Sweep complet rejoué et committé, tables ecran-leseplan / liens / profil-tage refaites, 21 cellules sceaux-morts rejouées ; PROJ fiches l.109 → l.110.
 - Aucune des 7 portes ne s'allume avant cette dette payée.
 - Les 7 portes (liens.mjs sur be77e6e64c) : bestaetigungRepository.antwortDurchIstzeit, lnDrehenRepository.lnDrehen, projektierungRepository.indexNeuAufbauen, .loeschen, .regelwerkSpeichern, .regelwerkZuruecksetzen, .speichern.
+
+## 2026-11-17T21:18:45Z · hf/1125e 788bb2dd00 en prod avec 3 gardes rouges au banc
+hf15-pflicht-liste-schirm, hf16-pflicht-liste-typ (compteur de lignes LnManagementView.jsx 1851 → 1854, P74), s01-quellen-register ② (citation planung.wocheLesen, P122). Comportement jugé CONFORME ; seules les gardes ont dérivé. Dette : le recalage DIAG (gardes seules) entre dans hf/1126 cand5 et au prochain candidat de la ligne hf/1125e. Contrôle : suite complète tête vs base sur chaque candidat (le trou glob.sh est fermé).
