@@ -17,9 +17,9 @@ import { DEMO } from "../../lib/storage.js"; import { darfSchreiben, schreibRech
 import { NOTATION_REGELN_STANDARD } from "../notation/logic.js";
 
 export const CHECKIN_STATUS = [
-  { key: "unterwegs", api: "unterwegs", label: "🚗 unterwegs", toast: "🚗 unterwegs gemeldet" },
-  { key: "vorort", api: "vor_ort", label: "🟢 vor Ort", toast: "🟢 vor Ort gemeldet" },
-  { key: "feierabend", api: "feierabend", label: "🏁 feierabend", toast: "🏁 Feierabend gemeldet" },
+  { key: "unterwegs", api: "unterwegs", label: "🚗 Unterwegs", toast: "🚗 Unterwegs gemeldet" },
+  { key: "vorort", api: "vor_ort", label: "🟢 Vor Ort", toast: "🟢 Vor Ort gemeldet" },
+  { key: "feierabend", api: "feierabend", label: "🏁 Feierabend", toast: "🏁 Feierabend gemeldet" },
 ];
 
 /** La classe de ponctualité de la carte du jour. `toleranz` = celle des règles de notation. */
