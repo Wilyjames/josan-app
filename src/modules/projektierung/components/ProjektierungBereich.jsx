@@ -36,7 +36,7 @@ import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, dossierAnlegen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
-import { heuteZuTunAn, materialHausregelnAn } from "../schalter.js";
+import { heuteZuTunAn, materialHausregelnAn, neueFassungAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -136,6 +136,7 @@ import DossierPdfKnopf from "./DossierPdfKnopf.jsx";
 import WochenplanAbschnitt from "./WochenplanAbschnitt.jsx";
 import WochenplanTafel from "./WochenplanTafel.jsx";
 import HeuteZuTun from "./HeuteZuTun.jsx";
+import NeueFassung from "./NeueFassung.jsx";
 import { abgleichErgebnisSetzen } from "../abgleichStand.js";
 import { istBeispiel } from "../beispiel.js";
 import { sprungEintrag, sprungNehmen } from "../sprung.js";
@@ -578,6 +579,10 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
 
       {/* L'écran des équipes et du matériel déduits du Sicherungsplan. */}
       {aktiv === "personal" && dossier && bedarf && <PersonalMaterialSeite dossier={dossier} bedarf={bedarf} onZiel={setReiter} onPdf={bedarfPdfLaden} />}
+
+      {/* Baustein 6 (17.11.2026) : un plan relu recontrôle les Schichten déjà planifiées, derrière sa clé (éteinte). */}
+      {aktiv === "uebersicht" && dossier && plan && vorgaengerDossier && neueFassungAn() && <NeueFassung alt={vorgaengerDossier} neu={dossier} data={data} qualis={qualis} haus={haus} heute={heute}
+        oeffneZiel={oeffneZiel} onVergleich={() => setReiter("versionen")} />}
 
       {/* Un dossier ouvert : le résultat, sur un seul écran. */}
       {aktiv === "uebersicht" && dossier && plan && <ErgebnisSeite dossier={dossier} plan={plan} modell={m} eintrag={eintrag} kennzahlen={kennzahlen} bedarf={bedarf || undefined} firma={firma} datei={datei} toast={toast}

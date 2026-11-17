@@ -87,6 +87,16 @@ export function heuteZuTunAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_HEUTE_ZU_TUN) === true; } catch { return false; }
 }
 
+/**
+ * Une nouvelle édition du Sicherungsplan recontrôle les Schichten déjà planifiées (17.11.2026,
+ * Baustein 6) : une clé à part, ÉTEINTE par défaut. Éteinte, la relecture se compare comme avant
+ * (onglet « Versionen »), sans le bloc en tête du résultat.
+ */
+export const SCHALTER_NEUE_FASSUNG = "projektierung:neue_fassung";
+export function neueFassungAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_NEUE_FASSUNG) === true; } catch { return false; }
+}
+
 /** Qui voit le module allumé : les profils qui écrivent le Wochenplan, selon
  *  le droit en vigueur (le standard de la maison ou sa surcharge des
  *  Stammdaten), et eux seuls. */

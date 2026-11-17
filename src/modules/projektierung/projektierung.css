@@ -500,6 +500,15 @@
 .pj .pj-zutun .pj-knopf.wahl { margin-top: 8px; width: auto; align-self: flex-start; }
 .pj .pj-zutun-zeile .pj-knopf { justify-self: end; }
 
+/* ── La nouvelle édition du plan et les Schichten planifiées (17.11.2026, Baustein 6) ── */
+.pj .pj-fassung .sec-b { display: flex; flex-direction: column; gap: 14px; }
+.pj .pj-fassung-teil { display: flex; flex-direction: column; gap: 8px; }
+.pj .pj-fassung-titel { font-size: 14.5px; font-weight: 650; color: var(--pj-tinte); }
+.pj .pj-fassung-liste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; line-height: 1.5; color: var(--tx-body, #3D4756); }
+.pj .pj-fassung-liste li { padding-left: 14px; position: relative; overflow-wrap: anywhere; }
+.pj .pj-fassung-liste li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--pj-akzent); }
+.pj .pj-fassung-gesten { display: flex; flex-wrap: wrap; gap: 8px; }
+
 /* ── Les postes du plan et la proposition de personnel (17.11.2026, Baustein 4) ──
    Sous la Schicht incomplète de l'Abgleich, sur toute sa largeur : ce qui manque dans les
    fonctions du Wochenplan, deux gestes, puis la proposition de la maison, un poste par ligne. */
@@ -677,6 +686,7 @@
   .pj .pj-zutun-wann { flex-direction: row; align-items: baseline; gap: 10px; }
   .pj .pj-zutun-zeile .pj-knopf { width: 100%; min-height: 48px; justify-content: space-between; }
   .pj .pj-zutun .pj-knopf.wahl { width: 100%; min-height: 46px; justify-content: center; }
+  .pj .pj-fassung-gesten .pj-knopf { flex: 1 1 100%; min-height: 46px; justify-content: space-between; }
   .pj .pj-vorschlag-gesten { flex-direction: column; align-items: stretch; }
   .pj .pj-vorschlag-gesten .btn-prim, .pj .pj-vorschlag-gesten .pj-knopf { width: 100%; min-height: 48px; justify-content: center; }
   .pj .pj-vorschlag-zeile { grid-template-columns: minmax(0, 1fr); gap: 2px; }
