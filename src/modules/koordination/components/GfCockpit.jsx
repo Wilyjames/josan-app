@@ -91,7 +91,7 @@ import {
   // BUGS-947 S139-8 — la regle « une heure n'est pas un euro » vit dans la
   // logique, pas en double dans les deux ecrans qui montrent les MEMES
   // Kennzahlen des MEMES Berichte.
-  kennzahlWert, berichtText, NICHT_GEMESSEN_KACHEL, KACHEL_NICHT_GEMESSEN_SCHALTER, KACHEL_GELD_ROLLEN,   // GF-07 K23.16
+  kennzahlWert, berichtText, NICHT_GEMESSEN_KACHEL, KACHEL_NICHT_GEMESSEN_SCHALTER, KACHEL_GELD_DOMAENEN,   // GF-07 K23.16
 } from "../logic.js";
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
@@ -1272,7 +1272,7 @@ export function kachelNichtGemessenAn() { try { return schalterAn(KACHEL_NICHT_G
 // hors traduction (constat n°336 ⑧, inchangé). Exporté pour le banc.
 export function kachelLuecke(c, geldStumm) {
   if (!c) return null;
-  if (geldStumm && KACHEL_GELD_ROLLEN.includes(c.rolle)) return tt(NICHT_GEMESSEN_KACHEL);
+  if (geldStumm && KACHEL_GELD_DOMAENEN.includes(c.rolle)) return tt(NICHT_GEMESSEN_KACHEL);
   return c.haupt === NICHT_GEMESSEN_KACHEL ? tt(c.haupt) : null;
 }
 

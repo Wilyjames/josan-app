@@ -28,11 +28,11 @@ export const GF11_REPARATUR_FREIGABE_SCHALTER = "fuhrpark:gf11_reparatur_freigab
 export function gf11ReparaturFreigabeAn() { try { return schalterAn(GF11_REPARATUR_FREIGABE_SCHALTER); } catch { return false; } }
 
 export const REPARATUR_FREIGABE_RECHT = "sonder.reparatur_freigeben";
-/** Le standard du catalogue (rechteKatalog.js) — le banc W4 compare les deux. */
-export const REPARATUR_FREIGABE_STANDARD = ["master", "chefin"];
+/** Le standard du catalogue (rechteKatalog.js) — le banc W4 compare les deux.
+ *  ROLLEN-VRAIS-DROITS (17.11) : la liste est passée en place à rechtOderStandard (plus de constante de rôles). */
 
 export const darfReparaturFreigeben = (drole) =>
-  rechtOderStandard("sonder.reparatur_freigeben", drole, REPARATUR_FREIGABE_STANDARD);
+  rechtOderStandard("sonder.reparatur_freigeben", drole, ["master", "chefin"]);
 
 const ENTSCHEIDUNG = { freigegeben: "freigegeben", abgelehnt: "abgelehnt" };
 /** GF-11 : les deux statuts de la décision n'existent que sous la clé EIN (PANNE_STATUS reste les quatre d'aujourd'hui). */

@@ -19,7 +19,7 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { kraftstoffRepository, kraftstoffAusnahme, FUELREQ_KEY } from "../repository.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
-import { AUSNAHME_ZEUGEN, AUSNAHME_ERLEDIGT_TEXT } from "../rueckzahlungAusnahme.js";
+import { ausnahmeZeugen, AUSNAHME_ERLEDIGT_TEXT } from "../rueckzahlungAusnahme.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 
 const MA = { id: "ma-fiktiv", name: "Fiktiv Fahrerin" };
@@ -50,7 +50,7 @@ async function erledigteForderung(art, mitLohn) {
 const ausnahmeGlocken = async () => {
   const beimMa = await notificationsRepository.list({ art: "ma", id: MA.id });
   const zeugen = [];
-  for (const d of AUSNAHME_ZEUGEN) zeugen.push(...await notificationsRepository.list({ art: "dispo", drole: d }));
+  for (const d of ausnahmeZeugen()) zeugen.push(...await notificationsRepository.list({ art: "dispo", drole: d }));
   return [...beimMa.filter((n) => n.titel === "Keine Rückzahlung nötig"),
     ...zeugen.filter((n) => n.typ === "kraftstoff_rueckzahlung_ausnahme")];
 };
