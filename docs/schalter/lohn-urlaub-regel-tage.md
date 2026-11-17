@@ -79,13 +79,13 @@ qui l'aurait avalé en silence.
    « Les soldes » plus bas. Ce qui n'est PAS fait, et qui ne doit pas l'être
    ici : **la conversion n'a été exécutée nulle part**. La fonction existe,
    éteinte, avec son banc idempotent (M5, `gsb5`).
-2. **Les règles b et c** à l'écran, et **les cases** sur la fiche. Reco de ma-a
-   (§ 9.3) et de M3 : **Lohn → Büro-Personal** (`BueroPersonal.jsx`, à côté de
-   « Urlaub/J. ») — ni Stammdaten, bloqué par la preuve d'identité T36, ni
-   App.jsx. **M6 tranche.**
+2. ~~Les cases sur la fiche~~ — **livré, tranche (c)**, voir « Les cases »
+   plus bas. M6 a tranché (`rv0j`) : **Lohn → Büro-Personal**, à côté de
+   « Urlaub/J. ». Reste hors lot : **les règles b et c** elles-mêmes (une seule
+   règle existe, `feste_tage`) et **la capture au propriétaire**.
 
-Elles ne sont pas « oubliées » : elles sont nommées ici pour qu'on voie ce qui
-manque. **Tant qu'elles manquent, la clé ne doit pas s'allumer.**
+Ce qui manque est nommé ici pour qu'on le voie. **Tant que la capture au
+propriétaire n'a pas eu lieu, la clé ne doit pas s'allumer.**
 
 ## La porte de réservation (livrée, tranche 2/3)
 
@@ -206,6 +206,61 @@ maintenant.
 neuve, aucun droit donné ni retiré, `roles.js` intact.** Le contrôle est
 facultatif (`drole` absent = l'appelant l'a déjà fait, comme ailleurs dans ce
 module) et **refuse** quand il est demandé et manquant.
+
+## Les cases « Arbeitstage » (livré, tranche c)
+
+**Où** : Lohn › Büro-Personal, à côté de « Urlaub/J. » (M6, `rv0j`). Ni
+Stammdaten — bloqué par la preuve d'identité T36 — ni App.jsx.
+
+**Six cases, Mo…Sa. Le dimanche n'est pas offert** : un congé dominical
+n'existe pas dans cette maison, et l'offrir inviterait à l'erreur.
+
+**La clé commande aussi LE CHAMP**, et c'est la partie qui compte :
+
+| | clé AUS | clé AN |
+|---|---|---|
+| les cases, dans le formulaire | absentes | affichées |
+| la colonne « Arbeitstage » | absente | affichée (`Mo–Fr` grisé si rien) |
+| `arbeitstage` dans les champs de la fiche | **non** | oui |
+| la porte d'écriture (création **et** correction) | **jette le champ** | écrit |
+
+Éteinte, un formulaire rempli avant l'extinction **n'écrit rien** : ni
+`bueroFicheFelder` (la normalisation) ni la boucle du patch ne connaissent le
+champ. Allumée, la valeur fait l'aller-retour jusqu'à `arbeitstageWirksam` —
+celle que le décompte des congés lit vraiment.
+
+**Rien n'est écrit pour dire l'état d'aujourd'hui.** Décocher le samedi d'une
+semaine complète rend `null`, pas `[1,2,3,4,5]` : « absent = lun–ven ».
+Décocher le dernier jour rend `null` aussi — une fiche ne reste jamais sans
+aucun jour de travail. Une saisie illisible retombe sur `null`.
+
+**Les jours se comparent par VALEUR.** `[2,6] !== [2,6]` : sans
+`arbeitstageGleich`, chaque enregistrement aurait réécrit la fiche et posé une
+ligne de Verlauf pour rien. Un banc le tient.
+
+**Trace** : la ligne `mitarbeiter_geaendert` du Verlauf, celle de tous les
+autres champs de cette porte, avec `feld: "arbeitstage"`, « — » → « 2,6 ».
+
+**Droits : aucun de neuf.** Le champ suit `darfFicheAendern`, exactement comme
+« Urlaubsanspruch » juste au-dessus. `roles.js` intact (1902), aucune
+migration : `ma.arbeitstage` est un champ de premier niveau, rangé par `rest`
+dans le groupe `mitarbeiter` (voir « Droits » plus haut).
+
+**Fichiers** : `lohn/arbeitstageFeld.js` (pur), `lohn/components/ArbeitstageKaesten.jsx`
+(les six cases). `BueroPersonal.jsx` gagne **6 lignes** et aucune logique ;
+`lohn/bueroPersonal.js` gagne l'import, 1 ligne de normalisation et 2 lignes de
+patch — `FICHE_FELDER`, qui est gelé et exporté, **n'est pas touché**.
+
+**Banc** : `lohn/__tests__/p1-p54d2-cases.test.jsx`, **20 cas** (① l'éteint :
+le champ n'existe dans aucune des deux portes · ② l'aller-retour, la trace, la
+non-réécriture, l'illisible, le droit · ③ les six cases, le dimanche absent,
+le retour au standard, le verrou, la colonne · ④ la source de l'écran : les
+deux gardes de clé, et aucun droit neuf).
+**Rouge d'abord, prouvé** sur `8b2c35a640`, le neuf greffé et le branchement
+NON posé : **5 rouges**, tous pour la bonne raison (rien d'écrit, rien de
+tracé, et l'écran sans ses gardes). Les cas « éteint » et les fonctions pures
+sont verts des deux côtés, comme ils doivent l'être.
+**Passe** : **113** bancs — **1941 verts, 1 ignoré, 0 rouge**.
 
 ## Allumage
 
