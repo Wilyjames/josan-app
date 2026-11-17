@@ -424,7 +424,7 @@ import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import
 // la maison l'exporte depuis `ln/logic.js` l.29 depuis longtemps. Avec elle,
 // `klassischNurLesen` (le motif de la lecture seule de Klassisch, décision 15)
 // et les deux portes du dossier.
-import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js"; import { seedeDemoSakraKanal } from "../modules/ln/kanalRepository.js"; import { istSakra, istLnPflichtig, lnKey, lnRecMitInhalt } from "../modules/ln/logic.js"; import { tankbelegDateien } from "../modules/ln/management.js"; import { rechnungRepository } from "../modules/ln/rechnungRepository.js"; import { klassischNurLesen } from "../modules/ln/dossier.js"; import { lnDossierRepository } from "../modules/ln/dossierRepository.js";
+import { seedeDemoLn } from "../modules/ln/repository.js"; import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js"; import { seedeDemoSakraKanal } from "../modules/ln/kanalRepository.js"; import { istSakra, istLnPflichtig, lnKey, lnRecMitInhalt } from "../modules/ln/logic.js"; import { tankbelegDateien } from "../modules/ln/management.js"; import { rechnungRepository } from "../modules/ln/rechnungRepository.js"; import { klassischNurLesen } from "../modules/ln/dossier.js"; import { lnDossierRepository } from "../modules/ln/dossierRepository.js"; import { anschreibenGesperrt } from "../modules/ln/anschreibenSperre.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
@@ -14392,14 +14392,14 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     lnNotify(r,true);
     lnLog(r,"ln_erhalten");
     toast(tt("LN als per WhatsApp erhalten markiert ✓"));};
-  const sakraAn=(title,dd,team,sakName)=>{const ziel=sakName?team.filter(e=>e.name===sakName):team;
+  const sakraAn=(title,dd,team,sakName,ort)=>{if(anschreibenGesperrt(nurLesen)){toast(tt(lesegrund(ort)),"warn");return;}const ziel=sakName?team.filter(e=>e.name===sakName):team;
     const now=new Date().toISOString();const add=[];
     ziel.forEach(e=>{const m=maByName(data.stammdaten,e.name);if(!m)return;
       add.push({id:uid(),maId:m.id,name:e.name,from:"dispo",topic:"ln",
         text:`📄 LN fehlt: ${title} · ${dd?dateLabel(dd):""} — bitte den Leistungsnachweis in der App hochladen oder ein Foto an die Disposition senden. Danke!`,ts:now,rd:true,rm:false});});
     if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(`Nachricht an ${sakName||add.length+" Teammitglieder"} gesendet`);}
     else toast(tt("Kein Mitarbeiter gefunden"),"warn");};
-  const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak);
+  const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak,r);
   // ============================================================
   //  04.09.2026, ronde ABC — `lnEntscheider` ÉCRIT EN DUR DANS L'ÉCRAN.
   //  Le domaine `ln` est entré dans `SCHREIB_BEREICHE` à la ronde 7 : la
@@ -14685,7 +14685,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
                 pièce non ouverte ensuite. */}
             {r.rec&&r.rec.st&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined)} onClick={()=>pruefen(r)}>{tt("✓ geprüft")}</button>}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&r.team.length>0&&
-              <button className="linkbtn" style={{marginLeft:8}} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
+              <button className="linkbtn" style={{marginLeft:8}} disabled={anschreibenGesperrt(nurLesen)} title={anschreibenGesperrt(nurLesen)?tt(lesegrund(r)):undefined} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
             {/* BOUTON ⑤ */}
             {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:"var(--st-gefahr)"}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined)} onClick={()=>ablehnen(r)}>{tt("ablehnen")}</button>}
             {/* E3 · LE LIEN VERS LE DOSSIER. Il ne paraît QUE si l'hôte a
@@ -14705,7 +14705,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
         const sak=team.find(e=>isSakraEinsatz(e));
         return(<div key={i} className="drow"><span className="b w150">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
           <span className="grow fns">{b.kunde}{sak?` · ⭐ ${sak.name}`:""}</span>
-          {team.length>0&&<button className="linkbtn" onClick={()=>sakraAn(b.name,dayDate(week.monday,b.tag),team,sak?sak.name:"")}>📨 {sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
+          {team.length>0&&<button className="linkbtn" disabled={anschreibenGesperrt(nurLesen)} title={anschreibenGesperrt(nurLesen)?tt(lesegrund({bi:b.block,d:b.tag})):undefined} onClick={()=>sakraAn(b.name,dayDate(week.monday,b.tag),team,sak?sak.name:"")}>📨 {sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
           {/* BOUTON ⑥ */}
           <button className="linkbtn" disabled={nurLesen}
             title={nurLesen?tt(lesegrund({bi:b.block,d:b.tag})):undefined}
