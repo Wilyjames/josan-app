@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-11-17T11:23:05.035Z",
+  "erzeugtAm": "2026-11-17T11:43:31.587Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -36171,10 +36171,10 @@
     {"modul":"lib","fonction":"rechteLaden","datei":"src/lib/rechte.js","zeile":68,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"select"},
     {"modul":"anforderungen","fonction":"rpc","datei":"src/modules/anforderungen/tauschRepository.js","zeile":64,"profile":["mitarbeiter"],"weg":"rpc","rpc":"team_tausch_lesen"},
     {"modul":"anforderungen","fonction":"tauschRepository","datei":"src/modules/anforderungen/tauschRepository.js","zeile":78,"profile":["mitarbeiter"],"weg":"aufruf","via":["src/modules/anforderungen/tauschRepository.js#rpc"]},
-    {"modul":"antraege","fonction":"statusLesen","datei":"src/modules/antraege/checkinStatus.js","zeile":71,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"rpc","rpc":"ma_status_lesen"},
-    {"modul":"antraege","fonction":"statusLesenFuer","datei":"src/modules/antraege/checkinStatus.js","zeile":92,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/antraege/checkinStatus.js#statusLesen"]},
+    {"modul":"antraege","fonction":"statusLesen","datei":"src/modules/antraege/checkinStatus.js","zeile":71,"profile":[],"weg":"rpc","rpc":"ma_status_lesen"},
+    {"modul":"antraege","fonction":"statusLesenFuer","datei":"src/modules/antraege/checkinStatus.js","zeile":92,"profile":[],"weg":"aufruf","via":["src/modules/antraege/checkinStatus.js#statusLesen"]},
     {"modul":"antraege","ecran":"MaSonstigeAntraege","datei":"src/modules/antraege/components/MaSonstigeAntraege.jsx","zeile":341,"profile":["mitarbeiter"],"weg":"aufruf","via":["planungRepository.readWeek","src/data/schichtTor.js#schichtLage","sonstigeAntraegeRepository.uebersicht","src/modules/antraege/hooks.js#useSonstigeAntraege"]},
-    {"modul":"antraege","ecran":"StatusHeute","datei":"src/modules/antraege/components/SonstigeAntraegeBereich.jsx","zeile":452,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["src/modules/antraege/checkinStatus.js#statusLesen","src/modules/antraege/checkinStatus.js#statusLesenFuer"]},
+    {"modul":"antraege","ecran":"STATUS_HEUTE_TAKT_MS","datei":"src/modules/antraege/components/SonstigeAntraegeBereich.jsx","zeile":452,"profile":[],"weg":"aufruf","via":["src/modules/antraege/checkinStatus.js#statusLesen","src/modules/antraege/checkinStatus.js#statusLesenFuer"]},
     {"modul":"antraege","ecran":"SonstigeAntraegeBereich","datei":"src/modules/antraege/components/SonstigeAntraegeBereich.jsx","zeile":484,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","qm"],"weg":"aufruf","via":["planungRepository.readWeek","src/data/schichtTor.js#schichtLage","sonstigeAntraegeRepository.uebersicht","src/modules/antraege/hooks.js#useSonstigeAntraege"]},
     {"modul":"antraege","fonction":"useSonstigeAntraege","datei":"src/modules/antraege/hooks.js","zeile":16,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["planungRepository.readWeek","src/data/schichtTor.js#schichtLage","sonstigeAntraegeRepository.uebersicht"]},
     {"modul":"antraege","fonction":"checkinAbwesenheitFehler","datei":"src/modules/antraege/repository.js","zeile":57,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["planungRepository.readWeek","src/data/schichtTor.js#schichtLage"]},
