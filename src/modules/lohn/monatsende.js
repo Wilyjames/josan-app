@@ -41,7 +41,7 @@ export function nachweisBaustelleFuer({ ma, monat, sd, einsaetze = [], ist = {},
   const q = quellen || {};
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   const katVon = (m) => kategorienAusDaten({ monat: m, ma, antraege: q.antraege || [],
-    schulungen: (q.verwaltung && q.verwaltung.schulungen) || [], buero: q.buero || [], feiertage, einsaetze, sd });
+    schulungen: (q.verwaltung && q.verwaltung.schulungen) || [], buero: q.buero || [], feiertage, einsaetze, sd, ist, befund });
   const aufteilung = nachweisAufteilung({ monat, name: ma.name, kategorien: katVon(monat), einsaetze });
   if (aufteilung.nurBuero) return null;
   const merk = q.merk || {};

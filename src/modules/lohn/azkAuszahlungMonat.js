@@ -41,7 +41,7 @@ export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist 
   if (!ma || !azkBrauchtGuthaben(sd, monat)) return null;
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   const kategorienVon = (m) => {
-    const alle = kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd });
+    const alle = kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd, ist });
     return bereich !== "buero" ? alle.filter((k) => !istBueroKategorie(k)) : (nurBuero ? alle : alle.filter(istBueroKategorie));
   };
   return azkGuthabenBezahlbarFuer({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, bereich, sollStunden, azkKorrekturen, azkEinstellungen });
@@ -52,7 +52,7 @@ export function azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze = [], ist 
 export function azkKetteSchirm({ monat, ma, sd, einsaetze = [], ist = {}, merk = {}, azkEinstellungen = null, azkKorrekturen = null, antraege = [], schulungen = [], buero = [] } = {}) {
   if (!ma) return { vormonatAufbau: 0, bezahlbar: 0 };
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
-  const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd }).filter((k) => !istBueroKategorie(k));
+  const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege, schulungen, buero, feiertage, einsaetze, sd, ist }).filter((k) => !istBueroKategorie(k));
   const k = azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, kategorienVon, merk, maId: ma.id, ist, bereich: "baustelle", azkKorrekturen, azkEinstellungen, mitAufbau: true });
   return { vormonatAufbau: k.vormonatAufbau, bezahlbar: k.bezahlbar };
 }
@@ -159,14 +159,14 @@ export function azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist = {}
  *  mit denselben Kategorien je Monat wie `kategorienJeMaBauer`
  *  (LohnBereich.jsx — dort in docs zitiert, daher hier gespiegelt ; der Bank
  *  `b13-folge` prüft, dass beide dieselbe Karte geben). */
-export function azkKategorienJeMaBauer({ antraege = null, schulungen = [], sd, einsaetze = [] } = {}) {
+export function azkKategorienJeMaBauer({ antraege = null, schulungen = [], sd, einsaetze = [], ist = null, befund = null } = {}) {
   const jeMonat = new Map();
   return (monat) => {
     if (jeMonat.has(monat)) return jeMonat.get(monat);
     const map = new Map();
     const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
     for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {
-      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], feiertage, einsaetze, sd });
+      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], feiertage, einsaetze, sd, ist, befund });
       if (kats.length) map.set(namensSchluessel(ma.name), kats);
     }
     jeMonat.set(monat, map);
@@ -198,7 +198,7 @@ export function azkAuszahlungSumme(fuer, monate = []) {
 export function azkAuszahlungStatistik({ sd, einsaetze = [], antraege = [], schulungen = [], ist = {}, befund = null,
   merk = {}, azkKorrekturen = [], azkEinstellungen = [], monate = [] } = {}) {
   if (!azkAuszahlungEinstellungen(sd).abbauBezahlt || !(monate || []).length) return { betrag: 0, abbauStunden: 0, jeMonat: {} };
-  const kategorienJeMaFuer = azkKategorienJeMaBauer({ antraege, schulungen, sd, einsaetze });
+  const kategorienJeMaFuer = azkKategorienJeMaBauer({ antraege, schulungen, sd, einsaetze, ist, befund });
   const fuer = azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstellungen, azkKorrekturen, merk });
   return azkAuszahlungSumme(fuer, monate);
 }

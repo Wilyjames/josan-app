@@ -77,9 +77,9 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // CHANTIER. Un férié travaillé est payé par ses heures + le FZ (① — déjà
       // le n°111) ; un férié chômé au chantier ne vaut RIEN (②) ; seul le côté
       // BÜRO en reçoit une, marquée `buero:true` (③, règle propre du n°143).
-      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, stundenProTag: bueroNachweisStundenProTag(ma, (quellen.bkonfig || {})[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
+      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroNachweisStundenProTag(ma, (quellen.bkonfig || {})[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
     });
-  }, [ma, monat, quellen, sd, einsaetze]);
+  }, [ma, monat, quellen, sd, einsaetze, ist, befund]);
 
   // « Appartient au document Büro » — le jour Büro lui-même, et la journée de
   // férié que le n°272 lui réserve. Ce prédicat est la répartition du n°143.
@@ -119,7 +119,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
         buero: quellen.buero || [],
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund });
       // Chaque chaîne remonte le temps avec SES seules sources.
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
@@ -128,7 +128,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       kategorienVon, merk: quellen.merk || {}, maId: ma.id, bereich: aktiv,
       sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
-  }, [ma, monat, sd, einsaetze, ist, quellen, handWert, aktiv, nurBuero, sollAktiv]);
+  }, [ma, monat, sd, einsaetze, ist, befund, quellen, handWert, aktiv, nurBuero, sollAktiv]);
   const azkKetteLn = useMemo(() => (!ma || aktiv === "buero") ? { vormonatAufbau: 0, bezahlbar: 0 } : azkKetteSchirm({ monat, ma, sd, einsaetze, ist, merk: quellen.merk || {}, antraege: quellen.antraege || [], schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], buero: quellen.buero || [], azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) }), [ma, monat, sd, einsaetze, ist, quellen, aktiv]); const azkVormonatAufbau = azkKetteLn.vormonatAufbau, azkBezahlbar = azkKetteLn.bezahlbar;   /* LN-ABGLEICH 04.11.2026 : der Aufbau des Vormonats (in diesem Monat ausgezahlt) und der bezahlbare Saldo — nur Baustelle */ const azkVormonat = handWert != null ? handWert : (autoWert || 0); const azkGuthaben = useMemo(() => azkGuthabenBezahlbarSchirm({ monat, ma, sd, einsaetze, ist, merk: quellen.merk || {}, bereich: aktiv, nurBuero, sollStunden: sollAktiv, azkEinstellungen: ma ? azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }) : [], azkKorrekturen: ma ? azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) : [], antraege: quellen.antraege || [], schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], buero: quellen.buero || [] }), [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);   // 31.10.2026 · B-13 (K1E-17) : das bezahlbare AZK-Guthaben (nur wenn der Lohn-Manager den Abbau bezahlen lässt ; sonst null, keine Rechnung)
 
   // n°228 : la décision (« poser » ou « champ vidé = la chaîne reprend la
@@ -234,7 +234,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         antraege: quellen.antraege || [],
         schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
         buero: quellen.buero || [],
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund });
       if (aktiv !== "buero") return alle.filter((k) => !istBueroKategorie(k));
       return nurBuero ? alle : alle.filter(istBueroKategorie);
     };
@@ -242,7 +242,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       merk: quellen.merk || {}, maId: ma.id, bisMonat: monat,
       bereich: aktiv, sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
-  }, [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);
+  }, [ma, monat, sd, einsaetze, ist, befund, quellen, aktiv, nurBuero, sollAktiv]);
 
   const monate = useMemo(() => {
     const s = new Set([monat]);
