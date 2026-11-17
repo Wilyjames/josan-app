@@ -26,8 +26,8 @@ describe("checkinStatusStufe", () => {
 
 describe("aktuellerStatus · les trois statuts de la maquette", () => {
   it("le dernier geste fait", () => {
-    expect(CHECKIN_STATUS.map((s) => s.label)).toEqual(["🚗 unterwegs", "🟢 vor Ort", "🏁 feierabend"]);
-    expect(CHECKIN_STATUS.map((s) => s.toast)).toEqual(["🚗 unterwegs gemeldet", "🟢 vor Ort gemeldet", "🏁 Feierabend gemeldet"]);
+    expect(CHECKIN_STATUS.map((s) => s.label)).toEqual(["🚗 Unterwegs", "🟢 Vor Ort", "🏁 Feierabend"]);   // HF11 (17.11.2026, propriétaire) : la majuscule allemande, partout
+    expect(CHECKIN_STATUS.map((s) => s.toast)).toEqual(["🚗 Unterwegs gemeldet", "🟢 Vor Ort gemeldet", "🏁 Feierabend gemeldet"]);
     expect(aktuellerStatus(null)).toBeNull();
     expect(aktuellerStatus({ unterwegsAm: "x" })).toBe("unterwegs");
     expect(aktuellerStatus({ unterwegsAm: "x", vorOrtAm: "y" })).toBe("vorort");

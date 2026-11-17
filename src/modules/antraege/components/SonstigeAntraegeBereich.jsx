@@ -458,7 +458,7 @@ export const STATUS_HEUTE_TAKT_MS = 60000; function StatusHeute({ mitarbeiter, d
       <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
         <span className="sec-t">{tt("STATUS DER MITARBEITER")} ({liste.length})</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("unterwegs · vor Ort · feierabend — vom Mitarbeiter gemeldet, vom Server mit Uhrzeit versehen.")}</div>
+        <div className="hint">{tt("Unterwegs · Vor Ort · Feierabend — vom Mitarbeiter gemeldet, vom Server mit Uhrzeit versehen.")}</div>
         {!liste.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{tt("Heute noch keine Meldung.")}</div>}
         <div className="kf-liste" style={{ marginTop: "var(--sp-2)" }}>
           {liste.map((z) => {
