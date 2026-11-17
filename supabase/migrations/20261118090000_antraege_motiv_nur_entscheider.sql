@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261117100000 (17.11.2026, DIAG, décision de M6) — LE MOTIF D'UN ANTRAG
+-- 20261118090000 (17.11.2026, DIAG, décision de M6) — LE MOTIF D'UN ANTRAG
 -- (Urlaub, Gespräch, Sonstige) RESTE à son auteur et à qui le DÉCIDE.
 --
 -- CONSTAT (hotfix komm:alle_sehen, RENDU 5g6v) : state:antraege arrive au
@@ -87,13 +87,13 @@ as $$
     select 1 from unnest(string_to_array(coalesce(p_permission, ''), '|')) as t(p)
      where btrim(t.p) <> ''
        and case when btrim(t.p) in ('antraege.motiv_urlaub', 'antraege.motiv_sonstige')
-                then public.antraege_motiv_recht(substr(btrim(t.p), 16))   -- 17.11.2026 (20261117100000)
+                then public.antraege_motiv_recht(substr(btrim(t.p), 16))   -- 17.11.2026 (20261118090000)
                 else public.authorize(btrim(t.p)) end);
 $$;
 revoke all on function public.app_state_lese_recht(text) from public, anon;
 grant execute on function public.app_state_lese_recht(text) to authenticated, service_role;
 comment on function public.app_state_lese_recht(text) is
-  'W4 27.10.2026 : le droit d''une ligne de app_state_lesematrix. « a|b » = une des permissions nommées suffit (jamais de liste de rôles). 17.11.2026 : les jetons antraege.motiv_urlaub / antraege.motiv_sonstige = antraege_motiv_recht (vrai tant que read_from["antraege:motiv_nur_entscheider"] n''est pas ''an'' ; 20261117100000).';
+  'W4 27.10.2026 : le droit d''une ligne de app_state_lesematrix. « a|b » = une des permissions nommées suffit (jamais de liste de rôles). 17.11.2026 : les jetons antraege.motiv_urlaub / antraege.motiv_sonstige = antraege_motiv_recht (vrai tant que read_from["antraege:motiv_nur_entscheider"] n''est pas ''an'' ; 20261118090000).';
 
 update public.app_state_eigen_spec
    set spec = jsonb_set(spec, '{ohne}',

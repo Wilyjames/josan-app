@@ -164,7 +164,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     // le Rückweg ne la rouvre pas (même règle que B1, KV-DROITS, LN-L123) : elle reste celle de 132500, sans « ma » de plus.
     const NACH_STICHTAG_ENGER = ["state:notation", "state:fuelreq", ...LOT_L_1111];   // train 33 : + state:fuelreq (20261111422100, S-FLOTTE-03)   // lot L (20261111111300) : state:monatsabschluss, la part MA = le statut seul
     for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k) && k !== "state:antraege") expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);   // state:antraege : acte de registre 17.11 ci-dessous
-    // ACTE DE REGISTRE (17.11.2026, décision de M6) — 20261117100000 (le motif d'un Antrag reste à son auteur et à son décideur)
+    // ACTE DE REGISTRE (17.11.2026, décision de M6) — 20261118090000 (le motif d'un Antrag reste à son auteur et à son décideur)
     // resserre APRÈS le Stichtag state:antraege : elle n'ajoute QUE trois règles « ohne » marquées motiv1117 (urlaub, gespraech,
     // sonstige ; jetons antraege.motiv_*, sautées tant que read_from["antraege:motiv_nur_entscheider"] n'est pas « an »).
     // Le Rückweg ne les retire pas. Ôtées ces trois règles, state:antraege est le Stichtag à l'identique.
