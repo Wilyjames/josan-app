@@ -2092,3 +2092,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 15:02Z · ASM : liste corrigée sha par sha (t44a = P38/P39 9c6b/C8/SM-04/P78/P44/P47b/K2/I4/K3/Férié seulement). CONFORME : P54 2f26 (+d1), P54b 5d9a, P39 31ce, P56 e32d, C10 934a, PN-18 5fc4, PN-20 c91c, ST-16 750a, FZ-05 f4a9, FZ-13 44bd, VW-15 345e, P12 9637, kastenKarte 572e. Non fini : t45 1192, I1 b5e0 (App.jsx). Non jugés : 16 lots, ordre bdb4, 4b19, I2, 4ad0, R9 HF4/5, reste.
 - 15:03Z · réveil styles : déjà fait (réserve levée 15:00Z, bus bilx). ack M5 hp1i (hf/1125d SUR AUS ; seul D1 prêt à allumer).
 - 15:08Z · PROD hf/1125d 4ed3 15:07:07Z sans allumage : carte prod-apres-HF1125d-M6.json = prod-attendu-HF1124d-CTRL.json octet par octet (851, 609dd420f468). CONTRÔLÉ. +15 à 15:22Z.
+- 15:08Z · attendu vague 1 prod : journal-allumage/prod-attendu-1125d-V1-CTRL.json (857).
