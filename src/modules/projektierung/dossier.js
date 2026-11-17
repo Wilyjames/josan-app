@@ -683,6 +683,29 @@ export function versionLesen(dossier, version) {
   };
 }
 
+// ── La page du Lageplan gardée (lageplanAblage.js) ───────────────────────
+
+/**
+ * Pose ou retire le RENVOI vers la page du Lageplan gardée au magasin de fichiers.
+ * En entwurf seulement. `zeiger: null` le retire. Jamais d'octets dans le dossier.
+ */
+export function lageplanDateiSetzen(dossier, { zeiger, akteur, zeit }) {
+  const person = wer(akteur);
+  if (!person) return { fehler: "akteur_fehlt" };
+  if (dossier.zustand !== ZUSTAND.ENTWURF) return { fehler: "falscher_zustand" };
+  if (zeiger != null) {
+    const gut = typeof zeiger === "object" && typeof zeiger.dateiId === "string" && zeiger.dateiId && Array.isArray(zeiger.seiten) && zeiger.seiten.length > 0
+      && zeiger.seiten.every((n) => Number.isInteger(n) && n >= 1) && !("data" in zeiger) && !("bytes" in zeiger);
+    if (!gut) return { fehler: "wert_ungueltig" };
+  } else if (!dossier.lageplanDatei) return { dossier };
+  const neu = { ...dossier, geaendert: zeit };
+  if (zeiger) {
+    neu.lageplanDatei = { dateiId: zeiger.dateiId, sha256: zeiger.sha256 || null, seiten: [...zeiger.seiten], seitenzahl: zeiger.seitenzahl || null, groesse: zeiger.groesse || null, name: zeiger.name || null, zeit: zeiger.zeit || zeit };
+  } else delete neu.lageplanDatei;
+  neu.spur = fadenMit(neu, zeiger ? "lageplan_gespeichert" : "lageplan_entfernt", akteur, zeit, zeiger ? { seiten: [...zeiger.seiten] } : {});
+  return { dossier: neu };
+}
+
 // ── Le dessin laisse sa ligne ────────────────────────────────────────────
 
 /** Range le dessin du Lageplan. En entwurf seulement ; une suite de retouches

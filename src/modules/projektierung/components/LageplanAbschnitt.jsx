@@ -23,7 +23,11 @@ const ZIELBREITE = 1600;
 
 // `modell`, `plan`, `optionen` sont en option : avec eux, la pose automatique connaît la
 // vitesse et les saisies (optionen.handschalter) ; sans eux, elle part des feuilles seules.
-export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl, blaetter, zeichnungen, onZeichnungen, nurLesen, modell, plan, optionen }) {
+/**
+ * `behalten` (clé projektierung:lageplan_behalten, lageplanAblage.js) : absent, l'écran est celui d'avant.
+ * { zeiger, ausAuszug, laeuft, onBehalten(seite), onEntfernen() } — `ausAuszug` : le fichier montré est la page gardée, pas le plan entier.
+ */
+export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl, blaetter, zeichnungen, onZeichnungen, nurLesen, modell, plan, optionen, behalten = null }) {
   const hs = useMemo(() => handschalterPlan(modell || null, plan || { blaetter: blaetter || [] }, (optionen || {}).handschalter), [modell, plan, blaetter, optionen]);
   const seiten = (anlagen || []).map((a) => a.seite);
   // La page offerte d'abord : l'annexe la plus dessinée (un Lageplan est fait
@@ -60,7 +64,10 @@ export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl,
   const zeichnung = (zeichnungen && zeichnungen[schluessel]) || leereZeichnung(seite);
   const setzen = (z) => onZeichnungen({ ...(zeichnungen || {}), [schluessel]: z });
   const seiteSetzen = (nr) => { setSeite(nr); if (zeichnung.seite !== nr) setzen(seiteWaehlen(zeichnung, nr)); };
-  const alleSeiten = Array.from({ length: seitenzahl || 0 }, (_, i) => i + 1);
+  // Depuis la page gardée, seules les pages gardées s'offrent : les autres sont vides dans l'extrait.
+  const ausAuszug = Boolean(behalten && behalten.ausAuszug && behalten.zeiger);
+  const alleSeiten = ausAuszug ? [...behalten.zeiger.seiten] : Array.from({ length: seitenzahl || 0 }, (_, i) => i + 1);
+  const mb = (n) => `${(n / 1048576).toFixed(1).replace(".", ",")} MB`;
 
   return (
     <div data-anker="projektierung-lageplan-rahmen">
@@ -81,6 +88,20 @@ export default function LageplanAbschnitt({ datei, onDatei, anlagen, seitenzahl,
                 {blaetter.map((b, i) => <option key={i} value={i}>{b.schutzgleise.join(" / ")}</option>)}</JosanWahl></label>}
             {seite && !aktuell && <div className="hint">{tt("Die Seite wird gezeichnet …")}</div>}
           </>}
+          {/* la page gardée avec le dossier : ce qui est gardé, le geste pour garder, le geste pour retirer */}
+          {behalten && <div data-anker="projektierung-lageplan-behalten">
+            {behalten.zeiger && <div className="hint" data-anker="projektierung-lageplan-behalten-stand">
+              {tt("Mit der Projektierung gespeichert")}: {tt("Seite")} <span className="tnum">{behalten.zeiger.seiten.join(", ")}</span>{behalten.zeiger.groesse ? <> · <span className="tnum">{mb(behalten.zeiger.groesse)}</span></> : null}.{" "}
+              {ausAuszug ? tt("Der Lageplan wird aus dieser gespeicherten Seite gezeigt. Für eine andere Seite bitte den Sicherungsplan erneut wählen.") : tt("Beim nächsten Öffnen muss die Datei nicht erneut gewählt werden.")}
+              {!nurLesen && behalten.onEntfernen && <>{" "}<button className="linkbtn del" data-anker="projektierung-lageplan-behalten-entfernen" disabled={Boolean(behalten.laeuft)} title={behalten.laeuft ? tt("Die Lageplan-Seite wird gerade gespeichert.") : ""} onClick={() => behalten.onEntfernen()}>{tt("Gespeicherte Seite entfernen")}</button></>}
+            </div>}
+            {datei && !ausAuszug && seite && !nurLesen && behalten.onBehalten && (!behalten.zeiger || !behalten.zeiger.seiten.includes(seite)) &&
+              <button className="btn-ghost sm" data-anker="projektierung-lageplan-behalten-knopf" disabled={Boolean(behalten.laeuft)} title={behalten.laeuft ? tt("Die Lageplan-Seite wird gerade gespeichert.") : tt("Nur diese Seite wird gespeichert, nicht der ganze Sicherungsplan.")} onClick={() => behalten.onBehalten(seite)}>
+                {behalten.laeuft ? tt("Die Lageplan-Seite wird gespeichert …") : tt("Diese Lageplan-Seite mit der Projektierung speichern")}</button>}
+            {ausAuszug && onDatei && <label>{tt("Sicherungsplan als PDF")}
+              <input className="inp" type="file" accept="application/pdf" data-anker="projektierung-lageplan-datei-neu"
+                onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; onDatei(f); }} /></label>}
+          </div>}
         </div>
       </section>
       {datei && seite && aktuell && <LageplanZeichnung bild={aktuell.bild} breite={aktuell.breite} hoehe={aktuell.hoehe} fehler={aktuell.fehler}

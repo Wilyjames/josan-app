@@ -115,9 +115,12 @@ const AKTION = Object.freeze({
   ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", ZURUECK: "zurueckgegeben", GEOEFFNET: "wieder_geoeffnet", EXPORTIERT: "exportiert", SONST: "unbekannt",
   QUITTUNG_WEG: "quittung_zurueckgenommen", GEHOLT: "zurueckgeholt", NEUE_VERSION: "neue_version", ZEICHNUNG: "zeichnung_geaendert",
   UEBERNOMMEN: "uebernommen", VORLAGE: "aus_vorlage", IMPORTIERT: "importiert", BLATT_WERT: "blatt_wert_gesetzt", MODELL: "modell_ersetzt", UNTERSCHRIFT: "unterschrift_gesetzt",
+  LAGEPLAN_DA: "lageplan_gespeichert", LAGEPLAN_WEG: "lageplan_entfernt",
 });
 export const SPUR_WORT = {
   [AKTION.UNTERSCHRIFT]: "Unterschriften des Blatts geändert",
+  [AKTION.LAGEPLAN_DA]: "Lageplan-Seite mit der Projektierung gespeichert",
+  [AKTION.LAGEPLAN_WEG]: "Gespeicherte Lageplan-Seite entfernt",
   [AKTION.ANGELEGT]: "Dossier angelegt",
   [AKTION.KORRIGIERT]: "Wert eingegeben",
   [AKTION.ENTFERNT]: "Eingabe entfernt",
