@@ -2127,7 +2127,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "15:21Z V1 (6), 15:45Z VA (6) en prod ; VB (6 gardes) 15:48Z ; V2 écritures R9 staging en cours ; paie après R9 ; exclusions DECISIONS 15:27Z/15:33Z ; geld_sicht.material NON (propriétaire)"
+   "note": "Prod 17.11 : V1 15:21Z, VA 15:45Z, VB 15:49Z, C1+C2+V2a 16:09Z (884). Coupées : ui:responsive_gesamt 15:52Z (propriétaire), fuhrpark:bedarf_glocke 16:42Z (ping-pong, correctif cdad). En attente : HF13/HF14/HF16 (R9), paie (R9 LOHN + M5), notify.ohne_recht_nur_eigene, teamchat_id_drossel."
   },
   {
    "id": "T44.12",
