@@ -136,6 +136,8 @@ import SonderAbschnitt from "./SonderAbschnitt.jsx";
 import RegelwerkEditor from "./RegelwerkEditor.jsx";
 import DossierListe from "./DossierListe.jsx";
 import { planBezug } from "../planBezug.js";
+import { FA_FALL, faFall } from "../faFall.js";
+import FaOhneProjektierung from "./FaOhneProjektierung.jsx";
 import { LAGEPLAN_ABLAGE_TEXT, lageplanBehalten, lageplanHolen, lageplanSeitenVon } from "../lageplanAblage.js";
 import { DOSSIER_FEHLER_SATZ } from "../hinweisTextDossier.js";
 import DossierPdfKnopf from "./DossierPdfKnopf.jsx";
@@ -555,7 +557,11 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   // ---- l'en-tête : étapes, Reiter, sections ----
   const gemeinsam = { dossier, plan, modell: m, optionen, haus, data, schichten, toast, firma };
   const eingabe = { ...gemeinsam, setzen, nurLesen: gesperrt };
+  // Le cas « Feste Absperrung » (clé fa_nur_abschnitt1, faFall.js) : l'Abschnitt 1 à remplir, et rien d'autre ;
+  // ou, pour le plan « Auf- und Abbau » lui-même, la seule phrase « keine Projektierung nötig ».
+  const faNur = dossier && plan && faNurAbschnitt1An() ? faFall(m, plan) : null;
   const zusatz = !plan ? {} : {
+    ...(faNur === FA_FALL.AUF_ABBAU ? { fa_ohne: () => <FaOhneProjektierung nummer={dossier.nummer} bezug={planBezug(liste, dossier.id)} onPlanOeffnen={oeffnen} /> } : {}),
     pruefliste: () => <PrueflisteAbschnitt {...eingabe} planKmAbsteigend={optionen.planKmAbsteigend === true} akteur={akteur ? akteur.name : undefined} />,
     lesebericht: () => <LeseberichtAbschnitt {...gemeinsam} nurLesen={gesperrt} akteur={akteur} onDossier={setDossier} />,
     parameter: () => <ParameterAbschnitt {...gemeinsam} onZiel={setReiter} zielWort={REITER_WORT} />,
@@ -582,9 +588,10 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     ...(unterschriftenAn() ? { unterschrift: () => <UnterschriftenAbschnitt dossier={dossier} blatt={blattOptionen(dossier, { firma: firma || "", haus })} heute={heute} onUnterschrift={unterschrift} onZiel={setReiter} /> } : {}),
   };
   const fest = { uebersicht: true, funktionen: true, abgleich: true, personal: Boolean(plan) && Boolean(dossier), tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), angaben: Boolean(dossier) && Boolean(plan) && hinweisBearbeitenAn(), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
-  const da = (k) => Boolean(fest[k] || zusatz[k]);
+  const faZiel = faNur === FA_FALL.ABSCHNITT1 ? "fa1" : faNur === FA_FALL.AUF_ABBAU ? "fa_ohne" : null;
+  const da = (k) => (faZiel ? k === faZiel : Boolean(fest[k] || zusatz[k]));
   const bereiche = BEREICHE.filter((b) => b.segs.some(da));
-  const aktiv = da(reiter) ? reiter : "uebersicht";
+  const aktiv = faZiel || (da(reiter) ? reiter : "uebersicht");
   const bereichAktiv = bereichVonSeg(BEREICHE, aktiv, "uebersicht");
   const modus = aktiv === "lffrei" ? "lf" : "sipla";
 
@@ -627,8 +634,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <button type="button" className="pj-knopf zurueck" data-anker="projektierung-telefon-zur-liste" onClick={zurListe}>{tt("Alle Projektierungen")}</button>
         <span className="pj-telefon-nummer tnum">{dossier.nummer}</span>
       </div>}
-      <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />
-      {bereichAktiv === "werkzeuge" && aktiv !== "funktionen" && <div className="pj-pfad no-print" data-anker="projektierung-pfad">
+      {!faZiel && <Schritte schritte={schrittListe} werkzeuge={werkzeugBereich} aktiv={bereichAktiv} stand={schrittStand} onWahl={zumBereich} />}
+      {!faZiel && bereichAktiv === "werkzeuge" && aktiv !== "funktionen" && <div className="pj-pfad no-print" data-anker="projektierung-pfad">
         <button type="button" className="pj-knopf zurueck" data-anker="projektierung-pfad-funktionen" onClick={() => setReiter("funktionen")}>{tt("Alle Funktionen")}</button>
         <span className="pj-pfad-titel">{tt(REITER_WORT[aktiv] || aktiv)}</span>
         {dossier && <button type="button" className="pj-knopf" data-anker="projektierung-pfad-ergebnis" onClick={() => setReiter("uebersicht")}>{tt("Zum Ergebnis")}</button>}
