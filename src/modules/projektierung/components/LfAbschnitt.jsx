@@ -63,7 +63,7 @@ export function LfAbschnitt({ plan, modell, optionen, setzen, nurLesen, toast, f
       <section className="sec" data-anker="projektierung-lfabschnitt-liste">
         <div className="sec-h"><span className="sec-n">🔻</span><span className="sec-t">{tt("LF-SIGNALISIERUNG")} ({liste.length})</span>
           {!zu && <div className="sec-act no-print">
-            <button className="btn-prim" data-anker="projektierung-lfabschnitt-aus-plan" disabled={!modell} onClick={ausPlan}>{tt("Aus dem Sicherungsplan vorbelegen")}</button>{" "}
+            <button className="btn-prim" data-anker="projektierung-lfabschnitt-aus-plan" disabled={!modell} title={!modell ? tt("In diesem Dossier liegt kein gelesener Sicherungsplan.") : ""} onClick={ausPlan}>{tt("Aus dem Sicherungsplan vorbelegen")}</button>{" "}
             {betraLa > 0 && <><button className="btn-prim" data-anker="projektierung-lfabschnitt-aus-betra" onClick={ausBetra}>{tt("Aus der Betra übernehmen")} ({betraLa})</button>{" "}</>}
             <button className="btn-ghost" data-anker="projektierung-lfabschnitt-leer" onClick={leer}>{tt("Leere Lf-Signalisierung")}</button>
           </div>}</div>

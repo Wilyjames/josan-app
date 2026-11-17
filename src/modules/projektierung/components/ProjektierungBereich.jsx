@@ -562,7 +562,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <span className="pj-ablage-titel">{liest ? tt("Der Sicherungsplan wird gelesen …") : tt("Sicherungsplan (PDF) hier ablegen")}</span>
         <span className="pj-ablage-satz">{tt("Das Ergebnis erscheint sofort auf einer Seite: Zeichnung, Personal, Material, Kontrolle des Wochenplans – und die Projektierung als PDF zum Herunterladen.")}</span>
         <div className="pj-start-gesten no-print">
-          <button type="button" className="btn-dark" data-anker="projektierung-start-lesen" disabled={liest} onClick={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }}>{tt("Datei wählen")}</button>
+          <button type="button" className="btn-dark" data-anker="projektierung-start-lesen" disabled={liest} title={liest ? tt("Der Sicherungsplan wird gerade gelesen.") : ""} onClick={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }}>{tt("Datei wählen")}</button>
           <button type="button" className="linkbtn" data-anker="projektierung-manuell-oeffnen" onClick={() => setManuell({ start: null })}>{tt("Kein PDF? Von Hand erfassen")}</button>
         </div>
         <ol className="pj-ablauf" aria-label={tt("So geht es")}>

@@ -240,7 +240,7 @@ export function LfFormular({ wert, onWert, nurLesen, anker = "projektierung-lf",
 
       {tabelle.length > 0 && <section className="sec" data-anker={`${anker}-tabelle`}>
         <div className="sec-h"><span className="sec-n">🚦</span><span className="sec-t">{tt("SIGNALE UND GLEISMAGNETE")} ({tabelle.length})</span>
-          <div className="sec-act no-print"><button className="btn-dark" data-anker={`${anker}-pdf`} disabled={sperrend > 0} onClick={blattOeffnen}>{tt("Blatt als PDF (Entwurf)")}</button></div></div>
+          <div className="sec-act no-print"><button className="btn-dark" data-anker={`${anker}-pdf`} disabled={sperrend > 0} title={sperrend > 0 ? tt("Zuerst korrigieren, was unter „muss korrigiert werden“ steht.") : ""} onClick={blattOeffnen}>{tt("Blatt als PDF (Entwurf)")}</button></div></div>
         <div className="sec-b">
           {sperrend > 0 && <div className="hint">{tt("Das Blatt wird erst ausgegeben, wenn kein Hinweis mehr korrigiert werden muss.")}</div>}
           <div className="table-scroll"><table className="tbl"><thead><tr>
