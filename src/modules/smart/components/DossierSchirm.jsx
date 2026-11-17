@@ -31,7 +31,7 @@
 //  Les noms et les nombres voyagent à CÔTÉ des phrases, jamais dedans : c'est
 //  ce qui rend le texte traduisible dans les six langues.
 // ============================================================
-import { useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { DOSSIER_GRUND, dossierStandLesen } from "../../../lib/smart/dossier.js";
@@ -210,7 +210,7 @@ function Gesten({ akte, onGeste, traeger, mitKette, jetzt }) {
       if (r && r.refus) setQuittung({ ok: false, text: r.refus.text });
       else { setQuittung({ ok: true, text: "Gespeichert und im Verlauf eingetragen." }); setOffen(null); }
     } catch (e) {
-      setQuittung({ ok: false, text: (e && e.message) || "Nicht gespeichert." });
+      setQuittung({ ok: false, text: klartextBreit((e && e.message) || "Nicht gespeichert.") });
     } finally { setBusy(false); }
   };
   if (!gesten.length) return null;

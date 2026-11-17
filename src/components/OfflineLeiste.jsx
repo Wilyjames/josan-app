@@ -11,7 +11,7 @@
 //  Il ne s'affiche QUE s'il y a quelque chose à dire. Un bandeau permanent
 //  finit par ne plus être lu.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { klartextBreit } from "../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";
@@ -265,7 +265,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       if (!ja) return;
       const r = await baustelleKaskadeWiederaufnehmen(id, { vorschau: v });
       setMeldung(r && r.kaskadeGeschlossen ? tt("Löschung abgeschlossen.") : tt("Nachgeholt — die Löschung bleibt offen."));
-    } catch (e) { setMeldung(tt((e && e.message) || "Nichts wurde nachgeholt")); } finally {
+    } catch (e) { setMeldung(klartextBreit(tt((e && e.message) || "Nichts wurde nachgeholt"))); } finally {
       setBusy(false);
       offeneKaskadenHinweise().then((l) => setKaskaden(Array.isArray(l) ? l : [])).catch(() => { /* l'avis attend la prochaine lecture */ });
     }

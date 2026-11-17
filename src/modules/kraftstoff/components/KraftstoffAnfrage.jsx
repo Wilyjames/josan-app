@@ -6,7 +6,7 @@
 //  « Vorschlag — wird von der Disposition geprüft » ; hors-ligne
 //  l'Anfrage part sans km (« Berechnung folgt »).
 // ============================================================
-import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
 import { tt } from "../../../i18n.js";
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
@@ -667,7 +667,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // comme les controles locaux le font deja.
     } catch (err) {
       // après la confirmation (cloche, Verlauf) : la demande est enregistrée, rien à défaire
-      if (!quittiert) { toast && toast(tt(err.message), "err"); setFehler(String(err && err.message || err || "")); }
+      if (!quittiert) { toast && toast(tt(err.message), "err"); setFehler(klartextBreit(String(err && err.message || err || ""))); }
       else console.warn("[kraftstoff] nach dem Senden", err);
     }
     if (!quittiert) setBusy(false);

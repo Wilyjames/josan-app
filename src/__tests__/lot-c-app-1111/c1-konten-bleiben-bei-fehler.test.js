@@ -2,6 +2,7 @@
 // tous les comptes disparaissaient avec leurs boutons. Attendu : la liste d'avant reste, l'erreur se dit.
 import { describe, it, expect } from "vitest";
 import { APP, ausfuehren, zustand } from "./_app.js";
+import { klartextBreit } from "../../lib/klartextBreit.js";   // T44-I1 : setKontenFehler passe par klartextBreit (fehler:klartext_breit, AUS = identité)
 
 const stellen = APP.map((l, i) => (l.includes("const loadKonten=async()=>{try{") ? i : -1)).filter((i) => i >= 0);
 
@@ -15,7 +16,7 @@ describe("LOT C · C1 — une relecture des comptes ratée ne vide pas la table"
       const code = `${APP[i]}\n${APP[i + 1]}\nreturn loadKonten;`;
       const loadKonten = ausfuehren(code, { drole: "master", demoOn: false, kontenCacheBinden: () => {}, supabase: {},
         callAdmin: async () => { throw new Error("Failed to fetch"); }, kontenMerken: (_s, l) => l,
-        setKonten: konten.setzen, setKontenFehler: fehler.setzen, tt: (x) => x, toast: (t, a) => toasts.push([t, a]) });
+        setKonten: konten.setzen, setKontenFehler: fehler.setzen, klartextBreit, tt: (x) => x, toast: (t, a) => toasts.push([t, a]) });
       await loadKonten();
       expect(konten.wert.map((k) => k.id), "les comptes sont toujours là").toEqual(["u1", "u2"]);
       expect(fehler.wert).toBe("Failed to fetch");
@@ -25,7 +26,7 @@ describe("LOT C · C1 — une relecture des comptes ratée ne vide pas la table"
       const konten = zustand(null); const fehler = zustand("");
       const loadKonten = ausfuehren(`${APP[i]}\n${APP[i + 1]}\nreturn loadKonten;`, { drole: "master", demoOn: false, kontenCacheBinden: () => {}, supabase: {},
         callAdmin: async () => { throw new Error("Failed to fetch"); }, kontenMerken: (_s, l) => l,
-        setKonten: konten.setzen, setKontenFehler: fehler.setzen, tt: (x) => x, toast: () => {} });
+        setKonten: konten.setzen, setKontenFehler: fehler.setzen, klartextBreit, tt: (x) => x, toast: () => {} });
       await loadKonten();
       expect(konten.wert).toEqual([]);
       expect(fehler.wert).toBe("Failed to fetch");

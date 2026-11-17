@@ -6,7 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
-import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -118,7 +118,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       // Le sheet NE SE FERME PAS (il ne se fermait déjà pas) — mais désormais
       // il PARLE : le motif de la porte s'écrit sous le formulaire. Le toast
       // demeure : il alerte, il ne remplace pas l'écrit.
-      setFehler(tt(e && e.message ? e.message : "Nicht gespeichert"));
+      setFehler(klartextBreit(tt(e && e.message ? e.message : "Nicht gespeichert")));
       toast && toast(tt(e.message), "err");
     }
     finally { laeuft.current = false; setBusy(false); }
@@ -200,7 +200,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand des Fahrzeugs (wird zugestimmt)")} *
               <textarea className="inp ta" rows={3} value={zustand} onChange={(e) => setZustand(e.target.value)} placeholder={tt("z. B. sauber, keine neuen Kratzer, Warnweste vorhanden")} /></label>
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Mängel / vorhandene Schäden")}
-              <textarea className="inp ta" rows={3} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label> <label className="lbl" style={{ gridColumn: "1 / -1" }} data-anker="fz-protokoll-fotos">{tt("Fotos (Zustand / Schäden)")} <span className="hint">{fotos.length}/{FZ_FOTOS_MAX}</span> <input className="inp" type="file" accept="image/*" capture="environment" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(tt(x.message)); } }} /> {fotos.length > 0 && <span className="hint">{fotos.map((f) => f.name).join(" · ")} <button type="button" className="linkbtn" onClick={() => setFotos([])}>{tt("Fotos entfernen")}</button></span>}</label>
+              <textarea className="inp ta" rows={3} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label> <label className="lbl" style={{ gridColumn: "1 / -1" }} data-anker="fz-protokoll-fotos">{tt("Fotos (Zustand / Schäden)")} <span className="hint">{fotos.length}/{FZ_FOTOS_MAX}</span> <input className="inp" type="file" accept="image/*" capture="environment" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} /> {fotos.length > 0 && <span className="hint">{fotos.map((f) => f.name).join(" · ")} <button type="button" className="linkbtn" onClick={() => setFotos([])}>{tt("Fotos entfernen")}</button></span>}</label>
             {art === "uebernahme" && <>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Schriftliche Bedingungen")}
                 <textarea className="inp ta" rows={4} value={bedingungen} onChange={(e) => setBedingungen(e.target.value)}

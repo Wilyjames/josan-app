@@ -4,7 +4,7 @@
 //  | "brett" (Schwarzes Brett). Composants de la palette MA, jetons MA seuls (M1/M2 de C.rel-k4).
 //  viewAs (`nurLesen`) : ni confirmation, ni envoi, ni « lu » ; le geste dit pourquoi.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { klartextBreit } from "../../lib/klartextBreit.js"; import { useEffect, useMemo, useRef, useState } from "react";
 // HOTFIX 13.11 : team-b2.css (palette MA + ce qu'elle ne dit pas) est importée par les CONTENEURS (TeamMaB1, harnais __vorschau__) — le Team bureau (KommTeam) monte ce sous-écran sans créer de feuille partagée de plus (MAX_ASSETS 140)
 import TeamGruppe from "./TeamGruppe.jsx";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
@@ -136,7 +136,7 @@ function BrettSchirm({ me, istSakra, nurLesen, jetzt, onZurueck }) {
   const [hinweis, setHinweis] = useState(null);
   const mitLauf = async (aid, f) => {
     setLaeuft(aid);
-    try { await f(); setHinweis(null); } catch (e) { setHinweis((e && e.message) || "Speichern fehlgeschlagen."); } finally { setLaeuft(null); }
+    try { await f(); setHinweis(null); } catch (e) { setHinweis(klartextBreit((e && e.message) || "Speichern fehlgeschlagen.")); } finally { setLaeuft(null); }
   };
   // n°302 : en viewAs aucun bouton ne se monte ; la garde est redoublée ici.
   const onBestaetigen = (aid) => (nurLesen ? undefined : mitLauf(aid, () => an.alsGelesen(aid)));

@@ -8,7 +8,7 @@
 //  (Baustelle oder Büro) in die Wirkung fiele. Recht : `darfEinsatzbereich`
 //  (mitarbeiter.write ∪ lohn.write, wie am Server).
 // ============================================================
-import { useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
@@ -30,7 +30,7 @@ export default function EinsatzbereichFeld({ ma, sd, drole, mutiere, toast = nul
       if (!r.ok) { setFehler(r.fehler || ""); return; }
       toast && toast(`✓ ${ma.name} · ${tt("Einsatzbereich")}: ${tt(EINSATZBEREICH_LABEL[ziel])}`);
       setZiel(null); if (nachher) nachher(ziel);
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    } catch (e) { setFehler(klartextBreit(e && e.message ? e.message : String(e))); }
     finally { setLaeuft(false); }
   };
   return (
@@ -65,7 +65,7 @@ export function BueroHinweis({ sd, eintraege, drole, mutiere, toast = null }) {
       const r = await einsatzbereichSetzen({ sd, maId: m.id, ziel: "buero", ab: heuteIso(), mutiere, drole });
       if (!r.ok) { setFehler(r.fehler || ""); return; }
       toast && toast(`✓ ${m.name} · ${tt("als Büro-Personal geführt")}`);
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }   // 11.11.2026 · revue lohn2 (P-2) : un rejet de la porte restait muet (try sans catch) — même forme que `umstellen` plus haut
+    } catch (e) { setFehler(klartextBreit(e && e.message ? e.message : String(e))); }   // 11.11.2026 · revue lohn2 (P-2) : un rejet de la porte restait muet (try sans catch) — même forme que `umstellen` plus haut
     finally { setLaeuft(""); }
   };
   return (

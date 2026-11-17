@@ -10,7 +10,7 @@
 //  La maquette v22 ne montre pas cette fonction (seule la maquette Team, en
 //  pause, en porte une) : écran sobre proposé dans le style v22 (RENDU).
 // ============================================================
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { aufnahmeErstellen, FEHLER_TEXTE, HINWEIS_STOPPT } from "../sprache/aufnahme.js";
 import { SPRACHE_MAX_MS, dauerText } from "../sprache/vertrag.js";
 import { spracheRepository } from "../sprache/repository.js";
@@ -101,7 +101,7 @@ export default function SpracheAufnahme({ tt = (s) => s, onSenden, onPhase = nul
       await ref.current.abbrechen();   // envoyée : l'enregistreur revient au repos
       setBalken([]);
     } catch (err) {
-      setFehler(String((err && err.message) || "Das hat nicht geklappt — bitte erneut versuchen."));
+      setFehler(klartextBreit(String((err && err.message) || "Das hat nicht geklappt — bitte erneut versuchen.")));
     } finally { busyRef.current = false; setBusy(false); }
   }, [zustand, onSenden]);
   return (

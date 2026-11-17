@@ -24,7 +24,7 @@
 //  Projekte passent par leur magasin ; tant qu'une requête n'a pas répondu,
 //  l'écran dit « Wird geladen … », et si elle échoue, « nicht gelesen ».
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -287,7 +287,7 @@ function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null,
       qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] }).catch(() => {}); await qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK });   // R3.4 Q3 : les maillons relus — REV-AUDIT 3 (11.11.2026) : sans les ATTENDRE (tout le plan + six magasins, des secondes de `busy` pour un geste qui n'en change aucun)
       return r;
     } catch (e) {
-      setMeldung(tt("Nicht gespeichert") + ": " + String((e && e.message) || e));
+      setMeldung(klartextBreit(tt("Nicht gespeichert") + ": " + String((e && e.message) || e)));
       return null;
     } finally { setBusy(false); }
   };
@@ -517,7 +517,7 @@ function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null,
                 <span className="amp-z amp-z-stumm">{pakete.summe.ungemessen}</span><span>{tt("nicht gemessen")}</span>
               </div>
               : null}
-            <p className="amp-satz">{tt("Das Nachweis-Paket aus dieser Mappe trägt ihren Umfang (die Kästen ihrer Baustellen im Zeitraum) und jedes Glied als Prüfpunkt: Lücken und nicht Gemessenes stehen im Manifest, nichts wird verschwiegen.")}</p><button type="button" className="amp-btn" data-anker="auditmappe.paket.vorbereiten" onClick={paketAusMappe} disabled={paketLauf || !ketten.length} title={!ketten.length ? tt("Noch kein Umfang festgelegt.") : tt("JSON-Manifest mit Prüfsummen und PDF-Fassung herunterladen")}>{paketLauf ? tt("Wird vorbereitet …") : tt("Nachweis-Paket aus dieser Mappe")}</button>{paketStand ? <p className="amp-satz" role="status" data-anker="auditmappe.paket.stand">{paketStand.kaesten != null ? `${tt("Nachweis-Paket vorbereitet")}: ${paketStand.kaesten} ${tt("Kästen")} · ${tt("Lücken")}: ${paketStand.luecken} · ${paketStand.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}` : null}{paketStand.fehler ? <span className="amp-warn"> {tt(paketStand.fehler)}</span> : null}</p> : null}{schalterAn(MAPPE_PDF_SCHALTER) ? <button type="button" className="amp-btn" data-anker="auditmappe.pdf" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined} onClick={() => mappePdfHerunterladen({ mappe, ketten, lueckenListe, pakete, stichtag }).catch((e) => setMeldung(tt("PDF nicht erstellt") + ": " + String((e && e.message) || e)))}> {tt("Als PDF")}</button> : null}
+            <p className="amp-satz">{tt("Das Nachweis-Paket aus dieser Mappe trägt ihren Umfang (die Kästen ihrer Baustellen im Zeitraum) und jedes Glied als Prüfpunkt: Lücken und nicht Gemessenes stehen im Manifest, nichts wird verschwiegen.")}</p><button type="button" className="amp-btn" data-anker="auditmappe.paket.vorbereiten" onClick={paketAusMappe} disabled={paketLauf || !ketten.length} title={!ketten.length ? tt("Noch kein Umfang festgelegt.") : tt("JSON-Manifest mit Prüfsummen und PDF-Fassung herunterladen")}>{paketLauf ? tt("Wird vorbereitet …") : tt("Nachweis-Paket aus dieser Mappe")}</button>{paketStand ? <p className="amp-satz" role="status" data-anker="auditmappe.paket.stand">{paketStand.kaesten != null ? `${tt("Nachweis-Paket vorbereitet")}: ${paketStand.kaesten} ${tt("Kästen")} · ${tt("Lücken")}: ${paketStand.luecken} · ${paketStand.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}` : null}{paketStand.fehler ? <span className="amp-warn"> {tt(paketStand.fehler)}</span> : null}</p> : null}{schalterAn(MAPPE_PDF_SCHALTER) ? <button type="button" className="amp-btn" data-anker="auditmappe.pdf" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined} onClick={() => mappePdfHerunterladen({ mappe, ketten, lueckenListe, pakete, stichtag }).catch((e) => setMeldung(klartextBreit(tt("PDF nicht erstellt") + ": " + String((e && e.message) || e))))}> {tt("Als PDF")}</button> : null}
             {onGehZu
               ? <button type="button" className="amp-btn" data-anker="auditmappe.paket.datencenter"
                 onClick={() => onGehZu("datencenter")}>{tt("Zum Datencenter")}</button>

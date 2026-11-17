@@ -32,7 +32,7 @@
 //  `.stand`, `.wahl.<josan|fremd|unbekannt>`, `.firma`, `.fehler`. Une recette
 //  les vise par leur nom, jamais par un mot traduit.
 // ============================================================
-import { useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
@@ -57,7 +57,7 @@ export default function BaustelleEigentum({ eigentum = null, onChange, nurLesen 
     if (lesen) return;
     setFehler("");
     try { onChange(kastenEigentumSetzen(e, feld, w)); }
-    catch (err) { setFehler(tt(err && err.message ? err.message : "Unbekannter Fehler")); }
+    catch (err) { setFehler(klartextBreit(tt(err && err.message ? err.message : "Unbekannter Fehler"))); }
   };
 
   // 01.10.2026 · Wortlaut 293 — Proprietaire : « laisser le choix a l entete du

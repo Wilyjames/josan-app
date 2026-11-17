@@ -7,7 +7,7 @@
 //  Rendu NUL si l'une des deux clés est éteinte (verlustMaAn) ou en lecture
 //  seule : l'écran MA d'aujourd'hui, à l'identique.
 // ============================================================
-import { useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -60,7 +60,7 @@ export function VerlustMaBlatt({ maName, weeks = [], toast, onClose, daten: date
       const wort = "✓ " + tt(VERLUST_MA_TEXTE.gesendet) + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
       setErfolg(wort);
       if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
-    } catch (e) { setFehler(tt(e.message)); }
+    } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { setBusy(false); }
   };
   const standWort = (m) => { const e = verlustMaStand(m, entscheide); return e ? tt(VERLUST_MA_TEXTE[e.entscheid] || e.entscheid) + (e.grund ? " — " + e.grund : "") : tt(VERLUST_MA_TEXTE.offen); };

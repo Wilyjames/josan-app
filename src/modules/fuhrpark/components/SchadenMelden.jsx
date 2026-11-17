@@ -4,7 +4,7 @@
 //  MEIN FAHRZEUG du profil. Rien sans l'interrupteur fuhrpark:schaden_jedes_fahrzeug.
 //  La règle vit dans schadenMelden.js ; la porte la rejuge.
 // ============================================================
-import { useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -39,7 +39,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], me = {
       queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
       toast && toast("✓ " + tt(`${SCHADEN_ART_WORT[art]} gemeldet — der Fuhrpark wurde benachrichtigt`) + (fa.ohneNetz ? " · " + tt(FZ_FOTO_OHNE_NETZ_TEXT) : ""), fa.ohneNetz ? "warn" : undefined);
       setOffen(false); setText(""); setSpaet(""); setOrt(""); setFoto(null);
-    } catch (e) { setFehler(tt(e.message)); }
+    } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { setBusy(false); }
   };
   return (
@@ -60,7 +60,7 @@ export default function SchadenMelden({ fp = {}, fahrgemeinschaften = [], me = {
         <label className="mx-fld">{tt(SCHADEN_TEXTE.beschreibungPflicht)}<textarea className="mx-inp2" rows={3} value={text} onChange={(e) => setText(e.target.value)} /></label>
         <label className="mx-btn line" data-anker="fuhrpark-schaden-foto-ma">📷 {foto ? tt("Foto gewählt") : tt("Foto")}
           <input type="file" accept="image/*" capture="environment" hidden onChange={async (e) => { const f = (e.target.files || [])[0]; e.target.value = ""; if (!f) return;
-            try { const [v] = await fotosVorbereiten([f]); setFoto(v); } catch (x) { setFehler(tt(x.message)); } }} /></label>
+            try { const [v] = await fotosVorbereiten([f]); setFoto(v); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} /></label>
         {fehler && <p className="mx-hint2" role="alert">{fehler}</p>}
       </>}
       <div className="mx-fg-a">

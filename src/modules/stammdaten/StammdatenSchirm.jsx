@@ -7,7 +7,7 @@
 // cycle ESM sain, rien n’est lu à l’évaluation du module. App.jsx les exporte par une liste sur la l.6933,
 // importe cet écran (l.14) et le réexporte (l.6933) ; ses imports devenus muets restent (même ordre d’évaluation).
 // ============================================================
-import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
+import { klartextBreit } from "../../lib/klartextBreit.js"; import { AUSTRITT_PLAN_GRUND, austrittOffeneZusagen, austrittSchichten, austrittZelleLeeren } from "../einsatzsteuerung/logic.js";
 import BearbeitetGerade from "../dispoteam/components/BearbeitetGerade.jsx";
 import { C } from "../../styles.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../verwaltung/logic.js";
@@ -554,7 +554,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     if(d&&d.error)throw new Error(d.error);return d;};
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
   const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
-    catch(e){setKonten(k=>k||[]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));if(!(typeof konten!=="undefined"&&konten===null))toast&&toast(e.message,"warn");}};   /* A1 anciens-39 (14.11) : la lecture d'OUVERTURE (liste encore jamais lue : konten === null) ne lance plus de toast par-dessus l'écran (il couvrait « Baustelle → Büro umstellen » à 390) ; son échec se lit à sa place (l.1193). Une relecture ratée, liste déjà là, garde son toast (C1). `typeof` : les bancs qui découpent loadKonten (lot-c C1, k4 ⑧) ne passent pas `konten` — ils gardent le toast d'avant. */
+    catch(e){setKonten(k=>k||[]);setKontenFehler(klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden.")));if(!(typeof konten!=="undefined"&&konten===null))toast&&toast(e.message,"warn");}};   /* A1 anciens-39 (14.11) : la lecture d'OUVERTURE (liste encore jamais lue : konten === null) ne lance plus de toast par-dessus l'écran (il couvrait « Baustelle → Büro umstellen » à 390) ; son échec se lit à sa place (l.1193). Une relecture ratée, liste déjà là, garde son toast (C1). `typeof` : les bancs qui découpent loadKonten (lot-c C1, k4 ⑧) ne passent pas `konten` — ils gardent le toast d'avant. */
   useEffect(()=>{if(isAdmin||darfEinladen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);
   const accOf=(m)=>kontoDerAdresse((konten||[]).filter(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&mailGleich(p.email,m.email))),m);   // R29A-6 (11.11) : la clé de la maison (trim + NFKC + casse), comme inviteMA · r33 : apres une adresse corrigee, deux comptes portent la fiche — celui de l adresse ACTUELLE d abord (verwaltung/logic.js)
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");

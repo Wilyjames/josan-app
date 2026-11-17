@@ -54,7 +54,7 @@
 //
 //  Gardes : src/modules/verwaltung/__tests__/w7-funktionsliste-schirm.test.jsx
 // ============================================================
-import { useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -164,7 +164,7 @@ export default function FunktionsListe({
       // tout était à refaire sous un message d'erreur. On rend donc le verdict.
       return true;
     } catch (e) {
-      setRefusText(tt((e && e.message) || "Nicht möglich"));
+      setRefusText(klartextBreit(tt((e && e.message) || "Nicht möglich")));
       return false;
     } finally {
       setLaeuft("");

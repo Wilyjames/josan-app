@@ -43,7 +43,7 @@
 //  composant qui porte son nom (`<ErfahrungAbschnitt`). Deux fichiers auraient
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
-import { useId, useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useId, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -238,7 +238,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
       });
       if (r && r.refus) { setRefus(r.refus.text || ""); return; }
       setRefus(""); setText("");
-    } catch (e) { setRefus((e && e.message) || "Aktion fehlgeschlagen"); }
+    } catch (e) { setRefus(klartextBreit((e && e.message) || "Aktion fehlgeschlagen")); }
     finally { setLaeuft(false); }
   };
   // r3638 · K1-BAU-MATUX : `eingebettet` — dasselbe Formular, ohne eigenes Aufklappen

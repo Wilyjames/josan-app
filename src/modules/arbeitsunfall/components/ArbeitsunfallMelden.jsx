@@ -6,7 +6,7 @@
 //  effacée après l'envoi, sous l'uid du déclarant) et l'écran le dit (WARTET_UNFALL_TEXT) ; si l'appareil ne
 //  peut rien garder, l'envoi refuse avec OHNE_NETZ_TEXT et la saisie reste à l'écran.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository, neueUnfallId } from "../repository.js";
 import { frage } from "../../../lib/frage.js";
@@ -53,7 +53,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
       setFertig(r);
       toast && toast(tt(r && r.wartet ? WARTET_UNFALL_TEXT : GESENDET_TEXT), r && r.wartet ? "warn" : undefined);
     } catch (e) {
-      setFehler({ feld: "", text: (e && e.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.") });
+      setFehler({ feld: "", text: klartextBreit((e && e.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.")) });
     } finally { laeuft.current = false; setBusy(false); }
   };
 

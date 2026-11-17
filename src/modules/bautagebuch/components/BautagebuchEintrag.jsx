@@ -6,7 +6,7 @@
 //  Hors ligne : l'entrée reste sur l'appareil et part à la reconnexion ; une photo sans réseau
 //  ne part pas (n°416) et l'écran dit « Fotos nachreichen » (modèle K1-OFFLINE).
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
 import { isoDay } from "../../../lib/dates.js";
@@ -71,7 +71,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
         const an = await anhangOderOhneNetz(datei, pf);
         if (!an.gespeichert) { ohne += 1; continue; }
         setF((x) => ({ ...x, fotos: [...x.fotos, { id, datei, name: file.name || "Foto" }] }));
-      } catch (e) { setFehler((e && e.message) || tt("Foto nicht gespeichert")); }
+      } catch (e) { setFehler(klartextBreit((e && e.message) || tt("Foto nicht gespeichert"))); }
     }
     if (ohne) { setNachreichen((n) => n + ohne); toast && toast(tt(FOTOS_NACHREICHEN_TEXT)); }
   };
@@ -88,7 +88,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
       else toast && toast(tt(OHNE_NETZ_TEXT));
       setFertig(true);
     } catch (e) {
-      setFehler((e && e.message) || tt("Speichern fehlgeschlagen. Bitte erneut versuchen."));
+      setFehler(klartextBreit((e && e.message) || tt("Speichern fehlgeschlagen. Bitte erneut versuchen.")));
     } finally { laeuft.current = false; setBusy(false); }
   };
 

@@ -8,7 +8,7 @@
 //  bewertet » : une distance inconnue ne devient pas un petit nombre, et le
 //  confort n est pas note, on montre les faits qui le fondent.
 // ============================================================
-import { useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { szenarienHinRueck } from "../szenarien.js";
@@ -87,7 +87,7 @@ export default function FgSzenarien({ eingabeBauen, regeln = {}, gewaehlt = "" }
   const vergleichen = () => {
     setFehler("");
     try { setErg(szenarienHinRueck(eingabeBauen(), regeln)); }
-    catch (e) { setErg(null); setFehler(e.message || String(e)); }
+    catch (e) { setErg(null); setFehler(klartextBreit(e.message || String(e))); }
   };
   return (
     <div className="uk-karte" data-anker="fg.szenarien">

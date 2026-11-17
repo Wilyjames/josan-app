@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -330,7 +330,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
       if (verlassen.current) return;
       // Le formulaire NE SE FERME PAS et garde la saisie : l'homme corrige ce
       // qu'on vient de lui nommer, il ne retape pas huit champs.
-      setFehler(tt(e && e.message ? e.message : "Fahrzeug nicht gespeichert"));
+      setFehler(klartextBreit(tt(e && e.message ? e.message : "Fahrzeug nicht gespeichert")));
       // BUGS-947 S136-2 : `tt(undefined)` rend undefined — un rejet qui porte
       // une chaine nue (ou null) donnait un toast VIDE, et `e.message` sur un
       // rejet `null` jetait DANS le catch, laissant `busy` accroche. Le toast

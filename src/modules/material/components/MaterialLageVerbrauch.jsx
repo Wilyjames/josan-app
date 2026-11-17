@@ -31,7 +31,7 @@
 //  LES ANCRES. Chaque zone et chaque geste porte un `data-anker` stable ;
 //  la liste et la recette sont dans le rapport (registre F7).
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -233,7 +233,7 @@ export default function MaterialLageVerbrauch({
         menge: neu.menge, einheit: gewaehlt.einheit, schicht,
         geplant: gewaehlt.geplant, ereignisId: sendung.current });
       setNeu({ schluessel: "", menge: "" });
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    } catch (e) { setFehler(klartextBreit(e && e.message ? e.message : String(e))); }
   };
 
   const zurueck = async (id) => {
@@ -244,7 +244,7 @@ export default function MaterialLageVerbrauch({
     try {
       await onVerbrauchZuruecknehmen(id, stornoGrund);
       setStornoId(""); setStornoGrund("");
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    } catch (e) { setFehler(klartextBreit(e && e.message ? e.message : String(e))); }
   };
 
   return (

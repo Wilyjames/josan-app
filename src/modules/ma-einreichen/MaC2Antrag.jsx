@@ -4,7 +4,7 @@
 // contrôles, même identité de brouillon (entwurfId née avec le formulaire), même
 // verrou par ref, même prepFile 1400 px, même payload vers onSubmit (= submit d'App).
 // Aucune lecture d'identité ici : onSubmit garde ses gardes viewAs.
-import { useEffect, useRef, useState } from "react";
+import { klartextBreit } from "../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { prepFile } from "../../lib/files.js";
 import { fehlerInSicht } from "../../lib/fehlerInSicht.js";
@@ -62,7 +62,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     let fileAtt;
     if (antragMitDatei(typ) && datei) {
       try { fileAtt = await prepFile(datei, 1400); }
-      catch (err) { sendetRef.current = false; setBusy(false); return setFehler(err.message); }
+      catch (err) { sendetRef.current = false; setBusy(false); return setFehler(klartextBreit(err.message)); }
     }
     try { await onSubmit(typ, {   // revue 25 H4 : un envoi qui échoue ne laisse plus le bouton verrouillé
       entwurfId, erstellt,
@@ -75,7 +75,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     });
     // T01 : la Krankmeldung partie, la case la lie à SA déclaration (best-effort : la Krankmeldung ne tombe jamais pour le lien).
     if (unfallAn && unfall.an && unfall.id) { try { await arbeitsunfallRepository.krankVerknuepfen(unfall.id, entwurfId); } catch (e) { console.warn("[arbeitsunfall] Krankmeldung verknüpfen", e); } }
-    } catch (err) { setFehler(String((err && err.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen."))); }
+    } catch (err) { setFehler(klartextBreit(String((err && err.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen.")))); }
     sendetRef.current = false; setBusy(false);
   };
   const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} zusatz={unfallAn ? <KrankUnfallFeld wert={unfall} onWert={setUnfall} liste={unfaelle} /> : null} /></div>;

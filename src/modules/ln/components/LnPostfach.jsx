@@ -64,7 +64,7 @@
 //  `.lnp-`), jetons de P0, aucune couleur en dur, une colonne sous 390 px,
 //  cibles de 44 px, focus visible. Chaque texte passe par `tt()`.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import PdfSeiten from "../../../components/PdfSeiten.jsx";   // 02.11.2026 · HOTFIX : <object> PDF refusé en prod (object-src 'none')
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { clean } from "../../../lib/format.js";
@@ -936,7 +936,7 @@ export default function LnPostfach({
                   //  Le format est juge AVANT `prepFile` : rien n est range, pas
                   //  meme en memoire, d un fichier qui n est pas un PDF.
                   try { const fPdf = await lnFotosAlsPdf(f); await nurPdfPruefen(fPdf); await papierAnlegen(await prepFile(fPdf)); }   // P75 · QCM D9 (AUS ln:foto_pdf : f tel quel)
-                  catch (err) { setFehler(err.nurPdf ? tt(err.message) + (err.datei ? ` · ${err.datei}` : "") : schreibFehlerText(err)); }
+                  catch (err) { setFehler(klartextBreit(err.nurPdf ? tt(err.message) + (err.datei ? ` · ${err.datei}` : "") : schreibFehlerText(err))); }
                   finally { e.target.value = ""; }
                 }} />
             </label>

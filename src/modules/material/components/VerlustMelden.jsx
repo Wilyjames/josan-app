@@ -7,7 +7,7 @@
 //  La règle (sortie ouverte → verlustBuchen ; sinon écriture nachträglich)
 //  est celle de verlustNachtraeglich.js ; la porte la rejuge.
 // ============================================================
-import { useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -74,7 +74,7 @@ export function VerlustBlatt({ weeks = [], toast, akteur, onClose, daten: datenV
         + (ohneNetz ? " · " + tt("Foto ohne Netz nicht hochgeladen") : "");
       if (toast) { toast(wort, ohneNetz ? "warn" : undefined); onClose && onClose(); }
       else { setErfolg(wort); setGrund(""); setFoto(null); }   // Lage n'a pas de toast : la feuille le dit elle-même
-    } catch (e) { setFehler(tt(e.message)); }
+    } catch (e) { setFehler(klartextBreit(tt(e.message))); }
     finally { setBusy(false); }
   };
   const stornieren = async (v) => {

@@ -30,7 +30,7 @@
 //  qu'ils appartiennent à l'un de ses six espaces, et les règles qu'aucun
 //  espace ne range. Un rangement qui cache son reste est un rangement qui ment.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
 import { qmLage } from "../qmLage.js";
@@ -156,7 +156,7 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
       //  est fabrique par interpolation (ecart
       //  TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01, route le 23.10) : `tt()`
       //  le rend tel quel plutot que de le taire.
-      setMeldung({ ok: false, text: (e && e.message) || "Nachfassen fehlgeschlagen" });
+      setMeldung({ ok: false, text: klartextBreit((e && e.message) || "Nachfassen fehlgeschlagen") });
     } finally { setLaeuft(""); }
   };
 
@@ -274,7 +274,7 @@ function NachfassUrlaub({ profil, antraege = null }) {
         ? "Schon nachgefasst — nichts Neues geschickt."
         : gelaeutet ? "Nachgefasst ✓" : "Nachgefasst — die Erinnerung ist nicht zugestellt." });
     } catch (e) {
-      setMeldung({ ok: false, text: (e && e.message) || "Nachfassen fehlgeschlagen" });
+      setMeldung({ ok: false, text: klartextBreit((e && e.message) || "Nachfassen fehlgeschlagen") });
     } finally { setLaeuft(""); }
   };
 

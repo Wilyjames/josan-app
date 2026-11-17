@@ -65,7 +65,7 @@
 //  de 44 px, mode sombre complet, chaque statut dans sa pastille. Chaque texte
 //  passe par `tt()` (cinq langues).
 // ============================================================
-import { useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 // L'heure d'un contrôle se LIT avec le lecteur de la maison — `tsLabel` :
@@ -391,7 +391,7 @@ export default function Checkliste({
 
   const geste = (fn) => {
     setFehler("");
-    try { fn(); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    try { fn(); } catch (e) { setFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
 
   // LA COLONNE OK, D'UN SEUL TENANT. Les huit tables la reçoivent identique :
