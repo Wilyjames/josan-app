@@ -7,7 +7,7 @@
 //  une personne à choisir par ligne (le Vorschlag, s'il est unique, est déjà
 //  choisi), puis « Zuordnen ». L'écriture passe par la RPC ist_person_zuordnen.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { frage } from "../../../lib/frage.js";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import { clean } from "../../../lib/format.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste déroulante native
@@ -50,8 +50,8 @@ export default function IstOhnePerson({ drole = null, karte = null, toast = null
   const zuordnen = async () => {
     if (laeuft || !gewaehlt.length) return;
     const n = gewaehlt.length;
-    if (typeof window !== "undefined" && typeof window.confirm === "function"
-        && !window.confirm(tt("{n} Stunde(n) werden der gewählten Person zugeordnet. Fortfahren?").replace("{n}", String(n)))) return;
+    if (!(await frage({ titel: tt("Stunden zuordnen?"), okLabel: tt("Zuordnen"),   // n124 : la boîte de la maison, plus la fenêtre système (décision du 10.08)
+        text: tt("{n} Stunde(n) werden der gewählten Person zugeordnet. Fortfahren?").replace("{n}", String(n)) }))) return;
     setLaeuft(true); setMeldung("");
     const r = await personenZuordnen(gewaehlt.map(([key, maId]) => ({ key, maId })), rpc ? { rpc } : undefined);
     setLaeuft(false);
