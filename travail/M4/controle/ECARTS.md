@@ -667,3 +667,6 @@ hf15-pflicht-liste-schirm, hf16-pflicht-liste-typ (compteur de lignes LnManageme
 state:ln écrit par src/modules/ln/lnDrehen.js (HF22) absent de l'inventaire d'écriture par lignes. ln:drehen AUS : effet 0. Interdit d'allumer ln:drehen avant recalage (inventaire ou chemin) + banc vert + R9.
 ## 2026-11-17T22:07:42Z · LOHN ist-schritte : migration 8974c1baeb refusée
 Elle élargirait les droits serveur du rôle lohn (state:erinner, state:planungsfaelle) sans besoin du geste. Voie retenue (hf/1128) : repository propre sur state:conf2, garde durchfuehrung, fiche d3ec réécrite. Le banc josan-v2-001 ⑥ reste rouge d'ici là (dette ci-dessus, 21:36Z).
+
+## 2026-11-17T22:37:48Z · projektierung:lesung_erweitert allumée sans preuve staging
+Aucun Sicherungsplan lu au staging ; PASS seulement chez PROJ (Lesebericht). La clé change la lecture du plan → valeurs du dossier. Condition : 1er Sipla lu en prod comparé par PROJ à son Lesebericht (1.1, 1.7, 2.4–2.7, 3.3) ; au 1er écart, clé → AUS.
