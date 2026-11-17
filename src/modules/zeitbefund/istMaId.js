@@ -103,7 +103,7 @@ export function istKarteMitMaId(neu, alt, wochen) {
     else soll = (v.zugeordnet === true && hat && hat === vorher) ? hat : "";   // D6 (14.11) : une case rattachée (« Stunden ohne Person », marque zugeordnet) garde sa personne quand la cellule n'en a pas
     if (hat === soll) continue;
     if (aus === neu) aus = { ...neu };
-    if (soll) { const { zugeordnet: _marke, ...ohneMarke } = v; aus[k] = { ...ohneMarke, maId: soll }; }   // D6 : la cellule gagne → la marque tombe
+    if (soll) { const ohneMarke = { ...v }; delete ohneMarke.zugeordnet; aus[k] = { ...ohneMarke, maId: soll }; }   // D6 : la cellule gagne → la marque tombe
     else { const ohne = { ...v }; delete ohne.maId; delete ohne.zugeordnet; aus[k] = ohne; }
   }
   return aus;

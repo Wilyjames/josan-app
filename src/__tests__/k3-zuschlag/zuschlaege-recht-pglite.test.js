@@ -17,7 +17,6 @@
 //    OFFEN beim Inhaber — sagt er „B1.7 geht vor", fällt diese Klausel wieder.
 //  ROT OHNE DIE MIGRATION : K3_ZS_OHNE=1.
 // ============================================================
-/* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";

@@ -72,7 +72,7 @@ describe("PR-lohn-c-02 · une Freigabe écrite après la clôture du mois", () =
       await setzeStart(neu); await oeffnen(neu); await schliessen(neu, "2026-10");
       const zurueck = { ...START, "2026-10|bert-b": { ...START["2026-10|bert-b"], status: "zurückgenommen", freigabeZurueckGrund: "Fehler" } };
       expect((await schreiben(neu, "lohn", zurueck)).code).toBe("42501");
-      const { ["2026-10|bert-b"]: _weg, ...ohne } = START;
+      const ohne = { ...START }; delete ohne["2026-10|bert-b"];
       expect((await schreiben(neu, "lohn", ohne)).code).toBe("42501");
       expect(await schreiben(neu, "lohn", { ...START, "2026-11|anna-a": rec("2026-11", "anna-a") })).toBe("ok");
       expect((await lesen(neu))["2026-11|anna-a"]).toBeTruthy();

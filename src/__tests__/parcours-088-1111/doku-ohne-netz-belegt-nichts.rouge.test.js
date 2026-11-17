@@ -1,4 +1,3 @@
-/* global process */
 // ROUGE VOULU : hors ligne, « Inhalt anzeigen » de la Dokumentation tourne ~35 s puis rend une pièce « In diesem Zeitraum wurde in dieser Abteilung nichts erfasst. Das Dokument bleibt gültig: es belegt, dass keine Vorgänge vorliegen. » bâtie sur des lectures TOMBÉES, et ouvre PDF et Senden — à verdir par la correction dans src/modules/dokumentation/repository.js (zusammenstellen, l. 1005 et 1111, import l. 23) et src/modules/dokumentation/components/DokumentationBereich.jsx (anzeigen, l. 110)
 // ============================================================
 //  PARCOURS 088 (11.11.2026) — Material / Lager · Dokumentation (le « Buch »

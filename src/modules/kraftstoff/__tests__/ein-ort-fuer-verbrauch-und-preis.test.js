@@ -8,8 +8,6 @@
 //  FuelSec sans droit d'écrire.)
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { quelle } from "../../../__tests__/_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const APP = quelle();

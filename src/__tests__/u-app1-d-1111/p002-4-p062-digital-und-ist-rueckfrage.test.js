@@ -6,7 +6,7 @@
 // Schicht ne le fait pas (Beginn / Ende inversés) ou qui dépasse la borne plausible. Attendu : l'app
 // demande (« So speichern? »), elle ne bloque pas — la même règle `istRueckfrage` que Zeiterfassung.jsx.
 import { describe, it, expect } from "vitest";
-import { APP, zeile, zeileNr, ausfuehren, klammerAb } from "../lot-c-app-1111/_app.js";
+import { APP, zeile, zeileNr, ausfuehren } from "../lot-c-app-1111/_app.js";
 import { istRueckfrage } from "../../modules/zeitbefund/zeiterfassung.js";
 
 describe("u-app1-d · P002-4 — « digital erfasst ✓ » seulement si la porte l'admet", () => {

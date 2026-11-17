@@ -45,7 +45,6 @@
 //  le rôle qui a le droit, ABSENT pour les autres.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)

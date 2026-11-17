@@ -164,7 +164,7 @@ describe("LOT J · 109100 — écritures, interrupteurs AUS = avant le lot", () 
   it("témoin : la grille écrit vraiment (des écritures acceptées et des refus, sur les deux clés)", () => {
     const v = Object.entries(stand.vorher);
     expect(v.length).toBe(KONTEN.length * 2 * 3 * 4);
-    const geaendert = v.filter(([k, x]) => x.gespeichert.version > 1);
+    const geaendert = v.filter(([, x]) => x.gespeichert.version > 1);
     expect(geaendert.some(([k]) => k.includes(MAT)), "au moins une écriture acceptée sur state:material").toBe(true);
     expect(geaendert.some(([k]) => k.includes(SON)), "au moins une écriture acceptée sur state:sonstige_antraege").toBe(true);
     expect(v.some(([, x]) => x.gespeichert.version === 1), "au moins un refus ou une ligne non touchée").toBe(true);

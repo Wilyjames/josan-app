@@ -14,7 +14,6 @@
 //  et une ligne au Verlauf par document. Rien n'est détruit.
 // ------------------------------------------------------------
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { verwaltungRepository } from "../repository.js";

@@ -30,7 +30,6 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
-import { readFileSync } from "node:fs";
 import { quelle } from "../../../__tests__/_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const APP = quelle();

@@ -45,7 +45,7 @@ const setzen = (d) => d.query("insert into public.app_state (key, value, version
 /** tout ce que ce profil reçoit de state:verwaltung : la ligne REST et la part « dispo » */
 const empfang = (d, wer) => als(d, wer, async () => {
   const rest = (await d.query("select value from public.app_state where key = $1", [VK])).rows.map((x) => x.value).join("");
-  let teil = "";
+  let teil;
   try { const r = (await d.query("select public.app_state_eigen_lesen($1) r", [VK])).rows[0].r; teil = JSON.stringify(r); } catch { teil = ""; }
   return { rest, teil, alles: rest + teil };
 });
