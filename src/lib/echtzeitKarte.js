@@ -38,6 +38,7 @@ export const ECHTZEIT_KARTE = {
   "ln:rechnung_rueckweg": [["alle-profil"],["kraftstoff"],["ln"],["projekte"]],
   "ln:signatur_konto": [["dokumente"]],
   "ln:vorbereitet_nur_auf_wunsch": [["alle-profil"],["eventlog"],["kraftstoff"],["ln"]],
+  "lohn:abrechnung_gilt_bestaetigt_1117": [["abschluss"],["lohn"],["nachweis"],["verwaltung"]],
   "lohn:algo_okt_1114": [["antraege"],["lohn"],["nachweis"]],
   "lohn:azk_kette_befund_1117": [["antraege"],["nachweis"]],
   "lohn:azk_lesefehler_sperre": [["abschluss"],["antraege"],["nachweis"],["verwaltung"]],
@@ -214,7 +215,7 @@ export const ECHTZEIT_KARTE = {
   "state:wa_ohne": [["durchfuehrung"],["einsatzsteuerung"]],
   "state:warueck": [["abschluss"],["bestaetigung"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:woerterbuch": [["smart"]],
-  "state:zeitbefunde": [["bestaetigung"],["lohn"],["unbestaetigt"],["zeitbefund"]],
+  "state:zeitbefunde": [["abschluss"],["antraege"],["bestaetigung"],["lohn"],["nachweis"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
 };
 
 /** Familles (préfixe) → queryKeys de leurs lecteurs. */
