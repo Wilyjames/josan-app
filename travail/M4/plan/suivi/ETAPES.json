@@ -1202,7 +1202,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "565b45c894 CTRL CONFORME (emma), dans hf/1117, staging 01:33Z ; clé ui:zentrale_kopf_kompakt AUS jusqu'à l'OK du propriétaire (captures 00:19Z)",
+   "note": "565b45c894 dans hf/1117 (staging 01:46Z) ; OK propriétaire sur la capture 05:53Z ; clé ui:zentrale_kopf_kompakt à allumer avec la prod de hf/1117",
    "id": "HF8",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
