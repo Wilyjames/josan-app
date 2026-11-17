@@ -8,7 +8,7 @@
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
 
-export const LN_VORBEREITET_SCHALTER = "ln:vorbereitet_nur_auf_wunsch";
+export const LN_VORBEREITET_SCHALTER = "ln:vorbereitet_nur_auf_wunsch"; export const LN_BESTELLUNG_GEBIERT_SCHALTER = "ln:bestellung_gebiert"; let BG_ERZWUNGEN; export function lnBestellungGebiertSetzen(an) { BG_ERZWUNGEN = an == null ? undefined : !!an; } /** HF18 (17.11) : AN (et sous ln:vorbereitet_nur_auf_wunsch) — la commande au Kasten suffit pour que le LN NAISSE, même sous ln:auf_kommando. AUS par défaut. docs/schalter/ln-bestellung-gebiert.md */ export function lnBestellungGebiert() { if (BG_ERZWUNGEN !== undefined) return BG_ERZWUNGEN; try { return schalterAn(LN_BESTELLUNG_GEBIERT_SCHALTER) === true; } catch { return false; } }
 let ERZWUNGEN;   // undefined = la carte ; true/false = forcé par un banc
 /** Banc seulement : true/false force, null rend la main à la carte read_from. */
 export function lnVorbereitetNurAufWunschSetzen(an) { ERZWUNGEN = an == null ? undefined : !!an; }
