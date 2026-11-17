@@ -85,6 +85,18 @@ export function lesungErweitertAn() {
  * La page du Lageplan gardée avec le dossier (17.11.2026, lageplanAblage.js) : une clé à part, ÉTEINTE
  * par défaut. Éteinte, rien ne se garde et rien ne se lit : le fichier se re-choisit, comme avant.
  */
+/**
+ * La Feste Absperrung sans Projektierung (propriétaire, 17.11.2026 : « Il ne doit pas avoir de Projektierung en
+ * ce qui concerne les FA. Seulement le Abschnitt 1, c'est tout. ») : une clé à part, ÉTEINTE par défaut.
+ * Allumée, le calcul du dossier ne porte plus ni longueurs, ni éléments, ni poteaux, ni feuille, ni matériel de
+ * Feste Absperrung (logic.js : ohneFaProjektierung), et l'Abschnitt 1 « Auf-/Abbau Feste Absperrung » s'offre.
+ * Éteinte, tout est comme avant.
+ */
+export const SCHALTER_FA_NUR_ABSCHNITT1 = "projektierung:fa_nur_abschnitt1";
+export function faNurAbschnitt1An() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_FA_NUR_ABSCHNITT1) === true; } catch { return false; }
+}
+
 export const SCHALTER_LAGEPLAN_BEHALTEN = "projektierung:lageplan_behalten";
 export function lageplanBehaltenAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_LAGEPLAN_BEHALTEN) === true; } catch { return false; }

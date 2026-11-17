@@ -191,6 +191,31 @@ const systemProfile = (haus) => (haus && haus.systemProfile && typeof haus.syste
  *                            eigenerName, et tout paramètre de regelwerk.js ;
  *                            `haus` = les réglages de la maison (même forme)
  */
+/**
+ * Le calcul d'un dossier SANS Projektierung de la Feste Absperrung (propriétaire, 17.11.2026 : « Il ne doit pas
+ * avoir de Projektierung en ce qui concerne les FA. Seulement le Abschnitt 1, c'est tout. »).
+ * Ce qui part : les longueurs, éléments et poteaux (`festeAbsperrungen`, `weitere.festeAbsperrungen`) et les
+ * alertes que ce calcul avait levées. Ce qui reste : ce que le Sicherungsplan dit lui-même (tabelle31, le
+ * procédé de chaque voie) et `faGleise`, les voies à Feste Absperrung — l'Abschnitt 1 (faAbschnitt1.js) en part.
+ * Un calcul déjà passé par ici, ou sans Feste Absperrung, est rendu tel quel.
+ * @param {object} plan  rendu par planen()
+ */
+export function ohneFaProjektierung(plan) {
+  if (!plan || typeof plan !== "object" || Array.isArray(plan.faGleise)) return plan;
+  const fa = Array.isArray(plan.festeAbsperrungen) ? plan.festeAbsperrungen : [];
+  const reich = plan.weitere && Array.isArray(plan.weitere.festeAbsperrungen) ? plan.weitere.festeAbsperrungen : [];
+  if (!fa.length && !reich.length) return plan;
+  const eigene = new Set();
+  for (const f of fa) for (const code of [f.fehler, ...(f.hinweise || [])]) if (code) eigene.add(`${f.gleis}|${code}`);
+  const bleibt = (h) => !h || (h.typ !== "feste_absperrung" && !eigene.has(`${h.gleis}|${h.code}`));
+  const gleise = new Map();
+  for (const f of [...fa, ...reich]) if (f && f.gleis && !gleise.has(f.gleis)) gleise.set(f.gleis, { gleis: f.gleis, name: f.name || f.gleis });
+  return {
+    ...plan, festeAbsperrungen: [], faGleise: [...gleise.values()], hinweise: (plan.hinweise || []).filter(bleibt),
+    ...(plan.weitere ? { weitere: { ...plan.weitere, festeAbsperrungen: [], hinweise: (plan.weitere.hinweise || []).filter(bleibt) } } : {}),
+  };
+}
+
 export function planen(modellGelesen, optionen = {}) {
   // Trois étages, du plus général au plus précis : la maison, ce que le plan
   // dit lui-même, puis ce que le planificateur a réglé sur ce dossier.
