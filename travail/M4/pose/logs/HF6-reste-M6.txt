@@ -1,2 +1,7 @@
 06:20:31Z staging avant : staging read_from : 835 clés · md5 8c50f53b1862
 06:20:34Z STAGING 5 clés HF6 = an ; après : staging read_from : 840 clés · md5 ace907ae2995
+06:35:53Z err24 staging +15 : staging 0.27 h : 0 lignes d'erreur (plafond 1000) ; lignes hors filtre : 0
+06:35:53Z prod avant : production read_from : 834 clés · md5 001d6a9022a3
+06:35:55Z PROD 5 clés HF6 = an ; après : production read_from : 839 clés · md5 559cacbeba59
+diff prod : ajout ['ui:teamdispo_premium_anforderung', 'ui:teamdispo_premium_antraege', 'ui:teamdispo_premium_aufgaben', 'ui:teamdispo_premium_chats', 'ui:teamdispo_premium_meldungen'] perdu [] change []
+06:38:02Z err24 prod +2 : production 0.04 h : 0 lignes d'erreur (plafond 1000) ; hors filtre 0
