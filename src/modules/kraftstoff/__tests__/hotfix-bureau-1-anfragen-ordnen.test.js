@@ -34,7 +34,7 @@ describe("① Anfragen — Freigabe, rangées par le jour de la Schicht", () => 
   });
   it("l'écran range ses cartes par cette règle, avec le sélecteur", () => {
     const s = readFileSync(new URL("../components/LeitstandAnfragen.jsx", import.meta.url), "utf8");
-    expect(s).toMatch(/anfragenNachZeit\(sortiert, ordnung, anfrageZeitpunkt\)/);
+    expect(s).toMatch(/anfragenNachZeit\(sortiert, ordnung, anfrageZeitpunkt, \{ heute: berlinHeute \|\| null \}\)/);   // acte de registre 17.11 (M6.DIAG, kraftstoff:chronologisch_heute_zuerst) : les MÊMES trois arguments, plus l'aujourd'hui de Berlin que la règle AN lit ; AUS l'ignore
     expect(s).toMatch(/<ZeitOrdnungWahl wert=\{ordnung\}/);
     expect(s).not.toMatch(/\{sortiert\.map\(\(a\) => \(\s*<AnfrageKarte/);
   });
