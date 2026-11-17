@@ -346,3 +346,67 @@ describe("P1 P54 (d1) · Ⓣ delta M5 (3) : l'écran NOMME la règle", () => {
     expect(anspruchHinweis(teilzeit(), 2027)).toBe("Leer = aus der Urlaubsregel (14)");
   });
 });
+
+// ------------------------------------------------------------
+//  Ⓣ M5 (jmxz) — LA LISTE DES ABSENCES, EN COMPORTEMENT.
+//
+//  M5 : « la branche AN de `resturlaub.js` n'est tenue que par la garde de
+//  source ». C'est exact, et je dis pourquoi elle ne peut pas être tenue
+//  autrement AUJOURD'HUI, parce que c'est une mesure, pas une excuse :
+//
+//    urlaubAnspruchStandardFest(ma, jahr)
+//      · saisie_fest AUS            → urlaubsAnspruchStandard(ma, jahr)
+//      · saisie_fest EIN + règle AN → urlaubsAnspruchStandard(ma, jahr)
+//      · saisie_fest EIN + règle AUS→ urlaubsAnspruchStandard({ urlaubTage })
+//
+//  Sous la règle ALLUMÉE, les deux côtés du ternaire de `resturlaub.js:30`
+//  rendent donc **la même chose**, à l'octet. Une mutation du côté AN ne peut
+//  pas mordre : il n'y a rien à distinguer. Le ternaire n'est pas inutile pour
+//  autant — c'est son côté ÉTEINT qui porte tout le poids (correction 1gag :
+//  sans lui, la colonne changerait DÈS LE DÉPLOIEMENT, la clé du lot éteinte),
+//  et ce côté-là, lui, est tenu par un banc qui mord.
+//
+//  Ces cas-ci sont donc des cas de COMPORTEMENT, pas des gardes : ils disent ce
+//  que la colonne « reste de congés » montre vraiment sous la règle, par le
+//  vrai lecteur, pour que le jour où `…Fest` gagnera une branche propre à la
+//  règle, l'écart se voie ici et pas en production.
+// ------------------------------------------------------------
+describe("P1 P54 (d1) · Ⓣ M5 (jmxz) : la liste des absences sous la règle", () => {
+  const fiche = (vertrag, urlaubTage = null) => ({ id: "ma-1", name: "MA-Test", vertrag, urlaubTage });
+  const rest = (m) => resturlaubJeName({ mitarbeiter: [m], now: new Date("2026-11-17T12:00:00Z"),
+    urlaubKonto: { "ma-1": { jahr: 2026, anspruch: "", genommen: 0, uebertrag: 0 } } }).get("MA-Test");
+
+  it("clé AN + saisie_fest EIN, personne SANS saisie : la colonne montre la valeur de la RÈGLE", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14), V(URLAUB_VOLLZEIT_SCHLUESSEL, 26));
+    const t = rest(fiche("teilzeit_80"));
+    expect(t.wert, "la ligne Teilzeit de la règle").toBe(14);
+    expect(t.unbekannt, "PAS « nicht erfasst » : la règle a répondu").toBe(false);
+    expect(rest(fiche("vollzeit_168")).wert, "la ligne Vollzeit").toBe(26);
+  });
+
+  it("un MINIJOB sans la case « Minijob einbeziehen » reste « nicht erfasst »", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14), V(URLAUB_VOLLZEIT_SCHLUESSEL, 26));
+    expect(rest(fiche("geringfuegig_36")).unbekannt, "la règle se tait, et la colonne ne devine pas").toBe(true);
+    expect(URLAUB_NICHT_ERFASST, "le mot que l'écran montre alors").toBe("nicht erfasst");
+  });
+
+  it("la case cochée, le même Minijob prend la ligne Teilzeit — réserve légale de M5 (8ozg)", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14), V(URLAUB_MINIJOB_SCHLUESSEL, true));
+    const r = rest(fiche("geringfuegig_36"));
+    expect(r.wert).toBe(14);
+    expect(r.unbekannt).toBe(false);
+  });
+
+  it("la SAISIE de la personne passe avant la règle, ici aussi", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14));
+    expect(rest(fiche("teilzeit_80", 25)).wert, "le `??` de vertrag.js, vu depuis la liste").toBe(25);
+  });
+
+  it("et la MESURE qui explique le reste : sous la règle, les deux côtés du ternaire sont égaux", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14));
+    for (const m of [fiche("teilzeit_80"), fiche("vollzeit_168"), fiche("geringfuegig_36"), fiche("teilzeit_80", 25)]) {
+      expect(urlaubAnspruchStandardFest(m, 2026), m.vertrag + " — identiques sous AN, c'est pour cela qu'aucune mutation ne mord de ce côté")
+        .toBe(urlaubsAnspruchStandard(m, 2026));
+    }
+  });
+});
