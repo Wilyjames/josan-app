@@ -46,7 +46,7 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte d'écran passe par `tt()`.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import { nachfuehrenAufKommandoAn } from "../../../lib/dokument/nachfuehrenAufKommando.js";
 // 08.10.2026 · Wortlaut 452 : la préparation suit le plan, en temps réel.
 import {
   nachfuehrEntscheid, planStaendeDesKastens, vorbereitungInhalt,
@@ -144,7 +144,7 @@ export default function KontrolleVorbereiten({
     if (nachgefuehrt.current === zeichen) nachgefuehrt.current = "";
   };
   useEffect(() => {
-    if (!darfVorbereiten || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;
+    if (nachfuehrenAufKommandoAn()) return; if (!darfVorbereiten || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;   // 17.11 · dokument:nachfuehren_auf_kommando : AN, plus de suivi seul — le bouton de la personne
     if (!aktuellesDokument || !schonDa.some((d) => d && d.id === aktuellesDokument.id)) return;
     const u = nachfuehrEntscheid({
       letzte: aktuellesDokument, entwurf: erfassungUebernehmen(entwurf, aktuellesDokument) /* R34 : la saisie suit, sans version de plus */, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],
