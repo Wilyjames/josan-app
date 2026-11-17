@@ -20,7 +20,7 @@ import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, l
 import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAnzeige,
   gruppenZaehler, ohneKlammer, gruppenOrdnen, mobbarAnsichten } from "../lib/menue.js"; import { verlaufNutzungLesen } from "../lib/verlaufNutzung.js"; // r3638 TEMPO : le compteur du menu vient du serveur (même ligne)
 // La file unique (F5, D1) : un chiffre par module, une seule source.
-import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js"; import { wmOhneGriff } from "../modules/einsatzsteuerung/wmGriffSchalter.js";   // P37 (train 44) : la poignee du Wochenplan, derriere sa cle
+import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js"; import { wmOhneGriff } from "../modules/einsatzsteuerung/wmGriffSchalter.js"; import { bandMitVorwarnen } from "../modules/assistent/bandVorwarnen.js";   // P37 (train 44) : la poignee du Wochenplan, derriere sa cle ; SM-04 (train 44) : la bande de l ecran vise porte aussi les Vorwarnungen (josan.vorwarnen, AUS)
 // Clause 407 (N1, N3) : la file du profil, pour retrouver un dossier par son empreinte et pour la loupe.
 import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
@@ -5213,9 +5213,9 @@ function Dispo(props){
   // Wortlaut 474 : le Beifahrer de la bande, lu une fois ; la coque le montre
   // en tête d écran, ou le passe au Wochenplan au téléphone (`bandUnten`).
   const bandUnten=bandInDerReihe(telefonHoch,view);
-  const beifahrerJetzt=()=>beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,hierOffen:view==="antr"?openA:0,
+  const beifahrerJetzt=()=>bandMitVorwarnen(beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,hierOffen:view==="antr"?openA:0,
     // lot J partie 2 : le Beifahrer du plan (sur le plan seulement) et les leçons de l'Erfahrung.
-    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen,mischen:bandSiebenEin?(b)=>bandSiebenMischen(b,bandSiebenSaetze(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,quellen:{ketten:lageZusatz.ketten,varianten:lageZusatz.varianten,auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen}}),{an:true}):undefined});const josanBeifahrer=beifahrerJetzt();   /* CH1 : AUS = pas de « mischen », la bande d'hier */
+    planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen,mischen:bandSiebenEin?(b)=>bandSiebenMischen(b,bandSiebenSaetze(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,quellen:{ketten:lageZusatz.ketten,varianten:lageZusatz.varianten,auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen}}),{an:true}):undefined}),view,{drole,week,jetzt:new Date().toISOString()});const josanBeifahrer=beifahrerJetzt();   /* CH1 : AUS = pas de « mischen », la bande d'hier */
   return(<div className="shell">
     {/* ============================================================
         PHASE C · 29.09.2026 (clause 219) — L'HÔTE DES QUATRE ÉCRANS.
