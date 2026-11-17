@@ -19,8 +19,12 @@
 //      remplacé quand la page change ;
 //    · le dossier n'en porte que le RENVOI (`lageplanDatei` : id, empreinte,
 //      pages, taille) — jamais d'octets.
-//  Rien ne se garde sans le geste du planificateur ; « Entfernen » retire le
-//  fichier et le renvoi ; la suppression du dossier retire le fichier.
+//  Rien ne se garde sans le geste du planificateur. « Entfernen » retire le
+//  RENVOI du dossier, pas le fichier : comme pour les versions d'un document
+//  ailleurs dans l'app, ce qui a été rangé au magasin n'en est jamais
+//  supprimé d'ici (17.11.2026, remarque de la coordinatrice). Supprimer le
+//  dossier ne supprime pas le fichier non plus. Ce module n'a aucune porte de
+//  suppression.
 //
 //  Les refus sont des valeurs (`{ fehler: "lageplan_…" }`).
 //  Banc : src/modules/projektierung/__tests__/lageplanAblage.test.js
@@ -92,7 +96,7 @@ export async function lageplanAuszug(pdfLib, planBytes, seiten) {
 /** Les portes du magasin de fichiers, chargées à la demande. */
 export async function lageplanTueren() {
   const dateien = await import("../../lib/files.js");
-  return { saveFile: dateien.saveFile, getFileStand: dateien.getFileStand, dateiEntfernen: dateien.dateiEntfernen };
+  return { saveFile: dateien.saveFile, getFileStand: dateien.getFileStand };
 }
 
 /**
@@ -129,16 +133,4 @@ export async function lageplanHolen(zeiger, tueren = null) {
     for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
     return { bytes, name: datei.name || zeiger.name || "Lageplan.pdf", seiten: zeiger.seiten || [], seitenzahl: zeiger.seitenzahl || 0 };
   } catch { return { fehler: F.NICHT_DA }; }
-}
-
-/** Retire le fichier gardé d'un dossier (« Entfernen », suppression du dossier). Ne lève jamais. */
-export async function lageplanVergessen(dossierId, tueren = null) {
-  if (!dossierId) return { entfernt: false };
-  try {
-    const t = tueren || await lageplanTueren();
-    const { stand } = await t.getFileStand(lageplanDateiId(dossierId));
-    if (stand !== "da") return { entfernt: false };
-    await t.dateiEntfernen(lageplanDateiId(dossierId));
-    return { entfernt: true };
-  } catch { return { entfernt: false }; }
 }
