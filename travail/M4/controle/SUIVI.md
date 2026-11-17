@@ -2033,3 +2033,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 06:22:25Z · HF7d de0541acd9 CONFORME (25/25, sans le code 1 rouge, voisins 1508).
 - 06:46:54Z · hf/1118 b4d6a29b15 CONFORME (blobs identiques, conflit LnZentrale exact, 293 fichiers verts, p068 hérité) ; réserve banc browser HF9 en cours.
 - 06:55:12Z · hf/1118 : réserve browser HF9 LEVÉE (104/104 sur la fusion). CONFORME sans réserve.
+- 06:57:09Z · Prod HF5 834 et HF6r 839 CONFORMES (R9 HF5 lu). Attendu hf/1118 prod 842 62ca571b00d8. HF7e 2ca996177b lot2 en cours, puis base hf/1118.
