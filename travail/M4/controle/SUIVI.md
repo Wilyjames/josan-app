@@ -2040,3 +2040,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 07:22:50Z · globaux hf/1118 b4d6 : 2 NEUFS. klassen-existieren (connu) + audit-knopf-ohne-grund (11 boutons Projektierung, rouge depuis HF7, ergonomie). M6 + projektierung prévenus.
 - 07:34:27Z · HF7e f5446c1964 : NON CONFORME (design.sektionen-koerper NEUF, ErgebnisSeite.jsx:73 sans sec-b ; visuel seul). Correction 1 ligne demandée.
 - 07:41:55Z · point : globaux hf/1118 (u8b1 knopf), HF7e NON CONFORME (mi9v), hf/1119 4280 structure CONFORME, 9379 en cours ; App c2 en pause sur ordre M6.
+- 07:56:07Z · 9379d82510 NON CONFORME : +7 lignes styles.js (gel 21440, 15 bancs) + sektionen-koerper 4 sections. hf/1119 eb91f6b6f1 structure CONFORME (refaite).
