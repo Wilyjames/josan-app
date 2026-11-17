@@ -1,0 +1,21 @@
+HF13 arriéré PROD — M6, 17.11. Runbook m6/docs-1117 docs/r9/HF13-ARRIERE.sql. R9 staging : HF13-arriere-R9-M6.txt. CTRL pas de STOP 13:14Z.
+err24 prod +15 après hf/1124 : 0.
+⓪ 13:44:46Z :
+[ { "version": 7614, "octets": 7683801, "fiches": 851 }]
+[ { "veraltet": false }]
+[ { "version": 7614, "laenge": 7683801 }]
+[ { "kopf": 851 }]
+[ { "z": 851 }]
+[ { "n": 1173 }]
+[ { "v": { "key": "state:dokumente", "gesamt": 851, "ketten": 302, "geltend": 302, "version": 7614, "gehalten": 15, "auslagerbar": 534, "bytes_archiv": 5133402, "bytes_vorher": 7683801, "haltegruende": { "umlauf": 9, "ausgabe": 3, "unterschrift": 3 }, "bytes_nachher": 2549865, "schon_archiviert": 1173 } }]
+② 13:45:09Z lauf prod-hf13-1 (version 7614, attendu 534) : ok, ausgelagert 534, geblieben 317, 7 683 801 → 2 549 865 octets. Aucun DELETE.
+③ :
+[{"version":7615,"octets":2549865,"fiches":317}]
+[{"kv_version_vorher":7614,"kv_version_nachher":7615,"anzahl_vorher":851,"anzahl_ausgelagert":534,"bytes_vorher":7683801,"bytes_nachher":2549865,"sicherung_ganz":true}]
+[{"n":534}]
+[{"veraltet":false}]
+[{"version":7615,"laenge":2549865}]
+[{"kopf":317}]
+[{"z":317}]
+[{"wurzeln_ohne_kopf":0}]
+err24 après : 0. Retour NON utilisé en prod (DELETE). Contrôle « Versionen anzeigen » au navigateur : PAS fait par M6 (pas de session prod) — à faire par le propriétaire ou une fenêtre avec accès écran.
