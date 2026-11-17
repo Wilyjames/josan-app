@@ -63,7 +63,7 @@ function PruefZelle({ zeile, darf, schreiben }) {
 
 export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, mutiereStammdaten = null, drole = "", toast = null }) {
   const [zeigeArchiv, setZeigeArchiv] = useState(false); const [entwurf, setEntwurf] = useState({}); const ohneEntwurf = (name) => setEntwurf((e) => { if (!(name in e)) return e; const n = { ...e }; delete n[name]; return n; });   /* rev 11.11 : une saisie refusée reste à l'écran */ const alleZeilen = useMemo(() => adressZeilen({ weeks, stammdaten }), [weeks, stammdaten]); const archiviert = alleZeilen.filter((z) => istBaustelleArchiviert(stammdaten, z.name)); const zeilen = zeigeArchiv ? alleZeilen : alleZeilen.filter((z) => !istBaustelleArchiviert(stammdaten, z.name));   // audit 10.11 LN m1 : une Baustelle archivée se cache, se montre sur demande
-  const stand = adressStand(zeilen);
+  const stand = adressStand(zeilen); const blAn = feiertagArbeitsortAn();   // T44 (16.11) : la colonne « Bundesland » n'existe que sous lohn:feiertag_arbeitsort AN
   const darf = darfBaustellenAdresseBearbeiten(drole) && typeof mutiereStammdaten === "function"; const darfArchiv = (darfSchreiben("plan", drole, schreibRechteAktuell()) || darfSchreiben("verwaltung", drole, schreibRechteAktuell())) && typeof mutiereStammdaten === "function";
   // T29 12.11 : l'état se relit par une référence TENUE À JOUR — « Rückgängig » clique jusqu'à 8 s plus tard et doit
   // comparer les Stammdaten d'ALORS, pas ceux figés à la naissance de l'offre (garde de `dupRueckgaengig`).
@@ -102,14 +102,14 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
       {!darf ? <div className="hint" role="note" data-anker="baustellen-adressen.nur-lesen">🔒 {tt("Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div> : jeKontoFreigabe("baustellen.adresse_bearbeiten", drole) && <div className="hint" role="note" data-anker="baustellen-adressen.freigegeben">{tt("Freigegeben für dich")}</div>}{archiviert.length > 0 && <div><button type="button" className="btn-ghost sm" data-testid="baustellen-archiv-zeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((v) => !v)}>🗄 {zeigeArchiv ? tt("Archivierte ausblenden") : tt("Archivierte zeigen")} ({archiviert.length})</button></div>}
       {/* r363.6 (O4) : am Telefon Karten statt einer quer rollenden 7-Spalten-Tabelle (tbl-karten + data-lbl) */}
       {zeilen.length ? <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
-        <thead><tr><th>{tt("Baustelle")}</th>{FELDER.map((f) => <th key={f.k}>{tt(f.label)}</th>)}<th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th><th>{tt("Archiv")}</th></tr></thead>
+        <thead><tr><th>{tt("Baustelle")}</th>{FELDER.map((f) => <th key={f.k}>{tt(f.label)}</th>)}{blAn && <th>{tt("Bundesland")}</th>}<th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th><th>{tt("Archiv")}</th></tr></thead>
         <tbody>{zeilen.map((z) => (
           <tr key={z.name} data-status={z.status}>
             <td className="b">{z.name}{entwurf[z.name] && <span className="wchip amber" data-anker="baustellen-adressen.nicht-gespeichert" style={{ marginLeft: 6 }}>⚠ {tt("Nicht gespeichert.")}</span>}</td>
             {FELDER.map((f) => (
               <td key={f.k} data-lbl={tt(f.label)}><input key={(entwurf[z.name] || z.felder)[f.k] || ""} className="inp cell" data-feld={f.k} aria-label={`${z.name} · ${tt(f.label)}`}
                 defaultValue={(entwurf[z.name] || z.felder)[f.k] || ""} placeholder={f.ph} disabled={!darf}
-                onBlur={beimVerlassen(z)} /></td>))}
+                onBlur={beimVerlassen(z)} /></td>))}{blAn && <td data-lbl={tt("Bundesland")}><JosanWahl className="inp cell" data-feld="bundesland" data-anker="baustellen-adressen.bundesland" aria-label={`${z.name} · ${tt("Bundesland")}`} value={baustellenBundesland(stammdaten, z.name)} disabled={!darf} onChange={(ev) => { const v = ev.target.value; if (darf) Promise.resolve(mutiereStammdaten((sd) => mitBaustellenBundesland(sd, z.name, v))).catch((e) => { if (toast) toast((e && e.message) || tt("Bundesland nicht gespeichert."), "warn"); }); }}><option value="">—</option>{LAENDER.map((l) => <option key={l} value={l}>{l}</option>)}</JosanWahl></td>}
             <td data-lbl={tt("Prüfung")}><PruefZelle key={z.felder.text} zeile={z} darf={darf} schreiben={schreiben} /></td>
             <td className="r fns" data-lbl={tt("Einsätze")}>{z.einsaetze}</td><td data-lbl={tt("Archiv")}><button type="button" className="btn-ghost sm" data-testid="baustelle-archivieren" disabled={!darfArchiv} title={darfArchiv ? "" : tt("Archivieren dürfen nur Profile, die den Plan oder die Verwaltung schreiben.")} onClick={() => archivUmschalten(z.name)}>{istBaustelleArchiviert(stammdaten, z.name) ? `↩ ${tt("Zurückholen")}` : `🗄 ${tt("Archivieren")}`}</button></td>
           </tr>))}</tbody></table></div>
@@ -118,3 +118,4 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
   );
 }
 import { jeKontoFreigabe } from "../../lib/rechte.js";   // Q6 (20261113432720) : « Freigegeben für dich » — import en bas, les lignes du haut sont citées par numéro
+import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import { feiertagArbeitsortAn, baustellenBundesland, mitBaustellenBundesland, LAENDER } from "../../lib/feiertageLand.js";   // T44 (16.11) : le Land du chantier pour le férié du lieu de travail — import en bas, les lignes du haut sont citées par numéro
