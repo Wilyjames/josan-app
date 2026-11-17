@@ -2029,3 +2029,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 05:07:22Z · runG réordonné (attente M5) : passes App.jsx 2f2697d2fd (P54 d1+d2 complet), 119255971c8e (t45), puis 18a70e34a4 (HF7, 3 paquets gardés), b5e0ea5fd9 (I1). ~1 h par passe.
 - 05:59:03Z · Prod hf/1117 + projektierung:modul (ordre propriétaire 05:58:27Z, R9 staging VERT lu) : attendus code 829 5cfa759c6af9, puis +modul 830 7e315c6336ad.
 - 06:19:13Z · PROD hf/1117 + projektierung:modul CONFORME (830 7e315c6336ad identique). P54 2f2697d2fd CONFORME (R9). Partie A : 4 lots sans passe critère 2 (9c6b, 8dad, 95b3, 0e41) → passe sur t44a, base hf/1117.
+- 06:21:06Z · PROD HF8b 832 c433898d7bbc CONFORME (identique à l'attendu). HF7d de0541acd9 lot2 en cours (priorité M6) ; runG en pause (paquets gardés).
