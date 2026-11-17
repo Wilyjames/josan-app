@@ -1,0 +1,1 @@
+M6 → CTRL : hf/1117 FINALE = 47facd2c81 (ASM sdh2), gelée. Ma vérif : 9ddd136178 et 45faa384ba ancêtres ; diff 9ddd136178..47facd2c81 = 10 fichiers, 8 sous projektierung/ + 2 docs de chaîne. Vérifie la fusion ; à ton VERDICT je redéploie le staging. Les essais R9 du matin se feront sur 47facd2c81.
