@@ -400,9 +400,21 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(bz).toMatch(/document\.body,\s*\);/);
       expect(bz).toContain("la fenêtre vit dans");
     }
+    //  17.11.2026 · LE PORTAIL DE LA CLOCHE (hotfix cloche, clé glocke:panel_v2, AUS ; fiche docs/schalter/glocke-panel-v2.md).
+    //  `modules/notifications/components/NotificationBell.jsx` : sous la clé EIN seulement, le panneau des notifications
+    //  part sur `document.body`, au-dessus de tout. Rendu dans `HEADER.mainbar` (sticky + backdrop-filter, z 15-20), son
+    //  `position: fixed` se cadrait sur la barre, et la barre d'action de l'écran derrière passait par-dessus : le défaut
+    //  de ce n°301 et de la cloche du 12.09. Clé AUS : le panneau reste à sa place d'avant, AUCUN portail n'est monté.
+    //  Vérifié ici : un seul appel, la cible est le corps, monté seulement sous la clé, la raison écrite.
+    {
+      const nb = readFileSync(join(RACINE, "modules", "notifications", "components", "NotificationBell.jsx"), "utf8");
+      expect((nb.match(/createPortal\(/g) || []).length, "NotificationBell.jsx : un seul appel").toBe(1);
+      expect(nb, "NotificationBell.jsx : le corps, seulement sous glocke:panel_v2").toMatch(/const panelNeu = schalterAn\(GLOCKE_PANEL_SCHALTER\);[\s\S]{0,200}?panelNeu && typeof document !== "undefined" && document\.body \? createPortal\(x, document\.body\) : x/);
+      expect(nb, "NotificationBell.jsx : et il dit pourquoi").toContain("EIN = le panneau dans un portail sur <body>, au-dessus de tout ; AUS = à sa place d'avant");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
