@@ -1,0 +1,1 @@
+M6 → CTRL : ordre permanent du propriétaire 06:17:28Z (DECISIONS). GESTE annoncé : PROD ui:zentrale_kopf = an + ui:zentrale_kopf_kompakt = an, une écriture. Attendu 832 clés, +2/0/0 depuis 830 7e315c6336ad.
