@@ -11,6 +11,7 @@
 //    A  a1 Entwurf avec une Ausgabe                  → gardée
 //    H  h1 Entwurf, un champ rempli à la main        → gardée
 //    Q  q1 « zu ergänzen », une Pflicht quittancée    → gardée
+//    K  k1 « zu ergänzen », son Kasten a un LN papier reçu (state:ln) → gardée (décision M6, par prudence)
 //    T  t1 déjà archivée                             → inchangée
 //    C  c1 Checkliste Entwurf                        → pas un LNW : inchangée
 //   ① Vorschau : 3 chaînes / 4 fiches, rien d'écrit ; ② non rempli, compte faux, LN commandé → refus, rien d'écrit ;
@@ -46,6 +47,7 @@ const LISTE = [
   fiche("dok-a1", { mehr: { ausgabe: { am: "2026-10-30T10:00:00.000Z", an: "TEST" } } }),
   fiche("dok-h1", { felder: { bemerkung: { wert: "von Hand", schicht: "hand" } } }),
   fiche("dok-q1", { zustand: "zu ergänzen", mehr: { zuErgaenzen: [{ feld: "sakra", label: "Sakra", pflicht: true, quittung: { motiv: "geklärt", am: "2026-10-30T10:00:00.000Z" } }] } }),
+  fiche("dok-k1", { zustand: "zu ergänzen", mehr: { baustelle: "19.10-25.10.26|4" } }),
   fiche("dok-t1", { zustand: "archiviert" }),
   fiche("dok-c1", { vorlage: "JOS-QM-CL-BAU-001" }),
 ];
@@ -57,7 +59,9 @@ const liste = async () => { await q("select public.dokumente_blob_nachziehen($1)
 const spielen = async (sql) => { try { await db.exec(sql); return null; } catch (e) { await db.exec("rollback").catch(() => {}); return { code: e.code, message: String(e.message || e) }; } };
 const laeufe = async () => (await q("select count(*)::int n from public.audit_q14c_laeufe"))[0].n;
 
-beforeAll(async () => { db = await r32Base(); await setzen(db, KEY, LISTE); }, 300000);
+const LN = { "19.10-25.10.26|4|2": { st: "whatsapp", ts: "2026-10-22T08:00:00.000Z" }, "19.10-25.10.26|4|box": { typ: "vorschlag" }, "26.10-01.11.26|0|lnart": { art: "papier" },
+  "26.10-01.11.26|dok-u1|3": { ts: "2026-10-29T08:00:00.000Z" } };   // un rec SANS statut ne protège rien : u1 est archivée quand même
+beforeAll(async () => { db = await r32Base(); await setzen(db, KEY, LISTE); await setzen(db, "state:ln", LN); }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
 describe("HF17 · vorbereitete LN aufräumen — le runbook joué tel quel", () => {
@@ -69,6 +73,7 @@ describe("HF17 · vorbereitete LN aufräumen — le runbook joué tel quel", () 
     expect(z["1"]).toMatchObject({ ketten: 2, fiches: 3 });   // S (2 fiches) et G
     expect(z["2"]).toMatchObject({ ketten: 1, fiches: 1 });   // A
     expect(z["3"]).toMatchObject({ ketten: 2, fiches: 2 });   // H et Q
+    expect(z["4"]).toMatchObject({ ketten: 1, fiches: 1 });   // K : le papier du même Kasten
     expect((await q("select version, value from public.app_state where key = $1", [KEY]))[0]).toEqual(vorher);
   });
   it("② non rempli, ou compte faux : refus, rien d'écrit", async () => {
@@ -79,11 +84,11 @@ describe("HF17 · vorbereitete LN aufräumen — le runbook joué tel quel", () 
     expect((await liste()).filter((d) => d.zustand === "archiviert").map((d) => d.id)).toEqual(["dok-t1"]);
   });
   it("② un LN vorbereitet commandé (choix du LN-Manager) : refus, rien d'écrit", async () => {
-    await setzen(db, "state:ln", { "26.10-01.11.26|0|lnart": { art: "vorbereitet", ts: "2026-11-13T08:00:00.000Z" } });
+    await setzen(db, "state:ln", { ...LN, "26.10-01.11.26|0|lnart": { art: "vorbereitet", ts: "2026-11-13T08:00:00.000Z" } });
     const r = await spielen(passage("TEST-ln-bestellt", 3, 4));
     expect(r.code, r.message).toBe("P0001"); expect(r.message).toContain("commandé");
     expect(await laeufe()).toBe(0);
-    await setzen(db, "state:ln", { "26.10-01.11.26|0|lnart": { art: "papier", ts: "2026-11-13T08:00:00.000Z" } });
+    await setzen(db, "state:ln", LN);
   });
   it("③ le passage : sauvegarde, puis « archiviert » — aucune fiche ne sort, le reste au caractère près", async () => {
     const vor = Object.fromEntries((await liste()).map((d) => [d.id, JSON.stringify(d)]));
