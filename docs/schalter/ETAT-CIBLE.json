@@ -38,6 +38,14 @@
   },
   {
    "quelle": "c15",
+   "cle": "e19_01",
+   "prod": false,
+   "staging": false,
+   "fiche": "docs/schalter/c15-e19-01-chat-abteilung-schreiben.md",
+   "migration": "20261117110000_c15_e19_01_chat_abteilung_schreiben.sql"
+  },
+  {
+   "quelle": "c15",
    "cle": "e20",
    "prod": false,
    "staging": false,
@@ -498,7 +506,7 @@
   {
    "quelle": "read_from",
    "cle": "komm:antraege_ansicht",
-   "prod": null,
+   "prod": "eigene",
    "staging": null,
    "valeur_ein": "eigene",
    "fiche": "docs/schalter/komm-antraege-ansicht.md",

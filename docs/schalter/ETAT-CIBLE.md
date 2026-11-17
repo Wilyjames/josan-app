@@ -25,3 +25,5 @@ Le banc échoue si une migration lit une garde absente du fichier, ou si le fich
 
 ## Gardes ajoutées après le train 34
 - `read_from` `komm:antraege_ansicht` (AUS, `valeur_ein` = `eigene`), lue par 20261112431180 (Anträge eigene), fiche `docs/schalter/komm-antraege-ansicht.md`.
+- porte `c15` `e19_01` (AUS : `scharf = false`), posée par 20261117110000 (e19b : chat d'Abteilung, écriture à l'Abteilung ; lecture des boîtes lohn / verwaltung / chefin), fiche `docs/schalter/c15-e19-01-chat-abteilung-schreiben.md`.
+- `read_from` `komm:antraege_ansicht` : **prod = `eigene`** (lu par M6 le 17.11.2026 à 12:30Z ; bascule déjà faite, la ligne suit la prod). Staging : non lu, reste `null`.
