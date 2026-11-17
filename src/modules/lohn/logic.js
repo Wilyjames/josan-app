@@ -48,7 +48,7 @@ import { minijobBaustelleMindest } from "./minijobMindest.js";   // T47 d)
 // n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
 // Pour un euro de LIGNE de paie, c'est `geldLinie` (lib/lohn.js) qui porte le
 // sens métier — elle délègue au même calcul.
-import { rund2 } from "../../lib/format.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+import { rund2 } from "../../lib/format.js"; import { verlaufJahrSummeAn, jahrGeldAusMonaten } from "./verlaufJahrSumme.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 export { rund2 };
 
 // ============================================================
@@ -521,9 +521,9 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
  *  `abzugMonate` (03.09.2026) dit SEULEMENT dans quels mois (« YYYY-MM ») de
  *  l'argent a été coupé à cet homme : l'ENDROIT, jamais le montant — celui-ci
  *  reste l'affaire de `abzuegeJeKey`, une seule autorité par centime. */
-export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode = "monat",
+export function maVerlauf(alles = {}) { const { einsaetze = [], sd, konfig, ist = {}, name, periode = "monat",
   statusMap = null, abzuegeJeKey = null, kategorien = null, abzugMonate = null,
-  befund = null, sonderfaelle = undefined, monatsZeile = null, geldMonate = null } = {}) {   // paie A4 : `monatsZeile(monat)` — la ligne du Lohn-Monat de cet homme (l'unique agrégateur) ; `geldMonate` — les mois à lui demander
+  befund = null, sonderfaelle = undefined, monatsZeile = null, geldMonate = null } = alles;   // paie A4 : `monatsZeile(monat)` — la ligne du Lohn-Monat de cet homme (l'unique agrégateur) ; `geldMonate` — les mois à lui demander
   const K = normLohnKonfig(konfig);
   const karte = karteOder(befund, { ist });   // Z3 — voir `berechneLohnMonat`
   const groups = {};
@@ -654,7 +654,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     g.zuschlagSum = geldLinie(Object.values(g.zuschlaege || {}).reduce((s, z) => s + z.eur, 0));
     g.brutto = geldLinie(g.grund + g.zuschlagSum + (g.katBetrag || 0) + (g.mindest || 0) + (g.azkAuszahlung || 0) + (g.ausgleich || 0));   // paie A4 : + le AZK-Geld, comme `berechneLohnMonat`
   }
-  const rows = Object.values(groups)
+  if (periode === "jahr" && verlaufJahrSummeAn()) jahrGeldAusMonaten(groups, maVerlauf({ ...alles, periode: "monat" }).rows); const rows = Object.values(groups)   // D6 (17.11.2026) : sous clé, l'argent de la rangée Jahr = Σ des rangées Monat
     .sort((a, b) => String(a.key).localeCompare(String(b.key)))
     // Le montant retenu sur CETTE période, et ce qu'il reste à verser.
     // On arrondit au cent : deux montants d'argent affichés côte à côte ne
