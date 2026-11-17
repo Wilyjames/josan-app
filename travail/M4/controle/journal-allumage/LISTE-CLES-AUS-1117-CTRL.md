@@ -48,3 +48,9 @@ Trouvées en croisant TOUTES les fiches docs/schalter (316) avec la carte 886. M
 - PAIE (R9 LOHN + OK écrit M5) : lohn:azk_kette_befund_1117 · lohn:buero_arbeit_vor_urlaub_1117 · lohn:fz_beginn_plantag_1117 · lohn:fz_ganze_schicht_okt_1117 · lohn:nz_ohne_pause_1117 · lohn:urlaub_arbeit_mit_ist_1117 · lohn:urlaub_kuerzung_entscheidung
 - RESTE AUS (M5) : lohn:doppelzeile_einmal_1117
 Limite : une clé SANS fiche n'est pas dans cette liste.
+
+## G. CORRECTIONS (22:20Z, DECISIONS-PROPRIETAIRE relayées par M6)
+- JAMAIS allumées : gf:kachel_nicht_gemessen (comme gf:profil_v2, gf:cockpit_periode) · planung:arbzg_nacht (ArbZG OFF) · auth:ma_sitzung_id · smart.kein_modell.
+- netz:app_config_wache : en DERNIER et SEULE, après un staging où read_from reste écrivable.
+- ma:heute_karte_lesung, ma:startpunkt_meldung_lesung : PAS bloquées pour écriture (0 écriture serveur, d'accord avec DIAG). Raison du soin : chacune n'est qu'une 2e clé ; comme ma:heute_karte (et la clé startpunkt) sont DÉJÀ « an » en prod (V5), l'allumer active À L'INSTANT un geste MA jamais essayé en prod (carte du jour posée sur le téléphone ; message de point de départ). R9 = compte MA au téléphone (390 px) : carte et message justes pour 1 jour connu ; aucune cloche en double.
+- plan:schreiben_eine_lesung : ÉCRITURE du plan (la sauvegarde ne relit plus la copie KV). R9 = deux sauvegardes du même Wochenplan depuis 2 sessions, puis relire : aucune perte (fusion W2 intacte).
