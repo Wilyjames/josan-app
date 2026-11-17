@@ -1185,7 +1185,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "hf/1117 9ddd136178 (HF7b 0b43279b37 + HF8 565b45c894, clé kompakt AUS) CTRL CONFORME (oo7h) ; STAGING 01:33Z (5a0d9873), carte 835 inchangée ; err24 +15 vers 01:49Z ; essais R9 au matin → prod",
+   "note": "hf/1117 FINALE 47facd2c81 gelée (HF7b + HF8 + HF7c), CTRL CONFORME (1f48) ; STAGING 01:46Z (1b2ce427), carte 835 inchangée ; err24 +15 vers 02:02Z ; essais R9 au matin sur 47facd2c81 → migration prod → prod",
    "id": "HF7b",
    "phase": "HF3",
    "quoi": "Hotfix Planung : jeton « Änderung nicht gesendet » + heure barrée sur chaque ligne alors que le plan a été envoyé (prod) ; le jeton vient du chemin mae:client (nichtGesendet)",
