@@ -332,7 +332,7 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
     expect(bloc[0], "…et la règle du Zusatz vide aussi").toContain("zusatzLeer");
     expect(APP).toContain("const zz=zusatzZusammenfassen(D.z);");
     expect(APP).toContain("onClick={()=>setZDetail({bi,d})}");
-    expect(APP).toContain("import SchichtDetail from \"../modules/einsatzsteuerung/components/SchichtDetail.jsx\"");
+    expect(APP).toContain("const SchichtDetail=faul(()=>import(\"../modules/einsatzsteuerung/components/SchichtDetail.jsx\"));");   // u-app1-f : L-PERF-C2 ② — le même écran, chargé à la demande
     // L'état vide DIT POURQUOI — il n'affiche pas un tiret.
     expect(APP).toContain("Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.");
   });
