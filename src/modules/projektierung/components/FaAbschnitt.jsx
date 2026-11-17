@@ -108,9 +108,13 @@ export function FaAbschnitt({ plan, modell, optionen, setzen, haus, nurLesen }) 
                   onBlur={(ev) => gleisSetzen(z.gleis, { abstandM: zahlLesen(ev.target.value) ?? undefined })} /></label>
               <label>{tt("Gleisabstand [m]")}
                 <input className="inp num" inputMode="decimal" key={`g|${je.gleisabstandM ?? ""}`} defaultValue={je.gleisabstandM != null ? de(je.gleisabstandM) : ""}
+                  placeholder={z.gleisabstandLautPlanM != null ? de(z.gleisabstandLautPlanM) : undefined}
                   onBlur={(ev) => gleisSetzen(z.gleis, { gleisabstandM: zahlLesen(ev.target.value) ?? undefined })} /></label>
+              {(z.gleisabstandLautPlanM != null || z.reduzierungLautPlan != null) && <div className="fns" data-anker={`projektierung-fa-lautplan-${z.gleis}`}>{tt("Laut Sicherungsplan")}{": "}
+                {[z.gleisabstandLautPlanM != null ? `${tt("Gleisabstand")} ${de(z.gleisabstandLautPlanM)} m` : null,
+                  z.reduzierungLautPlan != null ? tt(z.reduzierungLautPlan ? "mit Reduzierung des seitlichen Gleisbereichs" : "ohne Reduzierung des seitlichen Gleisbereichs") : null].filter(Boolean).join(" · ")}</div>}
               <div className="seg">
-                <button className={je.mitReduzierung === true ? "on" : ""} onClick={() => gleisSetzen(z.gleis, { mitReduzierung: je.mitReduzierung !== true })}>{tt("mit Reduzierung")}</button>
+                <button className={(z.mitReduzierung ?? je.mitReduzierung === true) ? "on" : ""} onClick={() => gleisSetzen(z.gleis, { mitReduzierung: !(z.mitReduzierung ?? je.mitReduzierung === true) })}>{tt("mit Reduzierung")}</button>
                 <button className={je.gbm === true ? "on" : ""} onClick={() => gleisSetzen(z.gleis, { gbm: je.gbm !== true })}>{tt("Gleisbaumaschinen")}</button></div></div>); })}
         </div>}
 
