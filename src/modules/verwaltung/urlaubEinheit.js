@@ -143,3 +143,30 @@ export function kontoUmstellen(konto, ma, jetzt = new Date().toISOString(), rege
   return { ...k, genommen: mess.neu, einheit: EINHEIT_PERSON, convertiAm: jetzt,
     ...(regel ? { convertiRegel: String(regel) } : {}) };
 }
+
+export const GRUND_LEER = "compte vide";
+
+/** LE TROU QUE M5 A LU DANS LE CODE (5bcw), et il avait raison.
+ *
+ *  L'exception du compte vide fait réserver dans l'unité de la PERSONNE — mais
+ *  rien n'écrivait le marqueur. Après cette première demande, le compte n'est
+ *  plus vide : `kontoLeer` devient faux, `kontoFolgtPerson` aussi, et le compte
+ *  se relit en lun–ven alors que sa première demande a été comptée en jours de
+ *  la personne. **Deux unités sur le même compte** — exactement ce que la garde
+ *  interdit.
+ *
+ *  Donc : la réservation qui profite de l'exception fige SON unité DANS LA MÊME
+ *  ÉCRITURE. Rendu en spread, pour se poser sur une ligne existante.
+ *
+ *  LES TROIS GARDES, et chacune a sa raison :
+ *   · `ma` manquant → `{}` : sans fiche, la porte a compté lun–ven (c'est le cas
+ *     de `bueroUrlaubHalbtag`), et marquer « personne » mentirait sur ce qui
+ *     vient d'être écrit ;
+ *   · rien de décompté → `{}` : une demande à zéro jour ne décide de rien ;
+ *   · déjà « personne » → `{}` : on ne réécrit pas `convertiAm` (idempotence). */
+export function einheitBeiErsterBuchung(konto, ma, etwasGebucht = true, jetzt = null) {
+  if (!etwasGebucht || !ma) return {};
+  if (!kontoFolgtPerson(konto)) return {};
+  if (kontoEinheit(konto) === EINHEIT_PERSON) return {};
+  return { einheit: EINHEIT_PERSON, convertiAm: jetzt || new Date().toISOString(), convertiRegel: GRUND_LEER };
+}
