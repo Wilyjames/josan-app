@@ -50,6 +50,20 @@ un avis juridique**.
 Soll de la semaine servie : c'est une identité comptable, et la casser d'un
 côté déséquilibre l'AZK. Banc ③.
 
+## Le régime d'une semaine est celui de son LUNDI
+
+Décidé par M5 (`az0p` point 2, cas relevé par paiea39-r) : **une semaine se
+calcule avec UN SEUL régime, celui de son lundi — pour la liste ET pour le
+diviseur.** Quelqu'un qui passe de 5 à 3 jours un **mercredi** ne coupe pas sa
+semaine en deux : la semaine du changement est entière à 5, la suivante à 3.
+Le changement vaut **à partir de la semaine qui suit**.
+
+C'est déjà la date à laquelle se lit le Soll
+(`vertragsWochenstunden(sd, ma, lundi)`), donc la paire reste une identité :
+`AT jours × h/AT = h`. Lire les jours au jour le jour donnerait, sur la semaine
+du changement, une **liste à 3 jours contre un diviseur à 5** — l'AZK
+repartirait de travers exactement comme dans le bug 03-M1. Bancs ⑧bis.
+
 ## Les gardes
 
 - **sans heures de contrat** (`vertragsWochenstunden.fehlt` : `h` est le défaut

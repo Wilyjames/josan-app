@@ -58,7 +58,7 @@
 // ============================================================
 import { isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { vertragsWochenstunden, STUNDENKONTO_STANDARD } from "./vertragsWochen.js";
-import { urlaubstageListeLunVen, urlaubstageListeVon, arbeitstageAnzahl } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : LA PAIE SORT ENTIÈREMENT DE (d2) (M5, gsb5 point 3), et ne pas toucher ce fichier NE SUFFIT PAS — il appelait `urlaubstageListe`, qui suit maintenant la personne. Il lui faut sa liste lun–ven, parce que le crédit ci-dessous et sa liste forment une PAIRE : 5 jours × h/5 = h. Les découpler créditerait h/5 là où la journée vaut h/3 — le bug 03-M1 que ce fichier a été écrit pour fermer. · T45 (17.11.2026) : la paire se déplace ENSEMBLE sous `lohn:gutschrift_personentage` — `urlaubstageListeVon` + `arbeitstageAnzahl`. Clé ÉTEINTE, on reste sur `urlaubstageListeLunVen` et sur le ÷ 5, à l'octet. ⚠ NE PAS « réaligner » ce fichier sur l'un des deux termes seulement */
+import { urlaubstageListeLunVen, istArbeitstag, arbeitstageAnzahl } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : LA PAIE SORT ENTIÈREMENT DE (d2) (M5, gsb5 point 3), et ne pas toucher ce fichier NE SUFFIT PAS — il appelait `urlaubstageListe`, qui suit maintenant la personne. Il lui faut sa liste lun–ven, parce que le crédit ci-dessous et sa liste forment une PAIRE : 5 jours × h/5 = h. Les découpler créditerait h/5 là où la journée vaut h/3 — le bug 03-M1 que ce fichier a été écrit pour fermer. · T45 (17.11.2026) : la paire se déplace ENSEMBLE sous `lohn:gutschrift_personentage` — `urlaubstageListeVon` + `arbeitstageAnzahl`. Clé ÉTEINTE, on reste sur `urlaubstageListeLunVen` et sur le ÷ 5, à l'octet. ⚠ NE PAS « réaligner » ce fichier sur l'un des deux termes seulement */
 import { schalterAn } from "../../lib/schalterKarte.js";   /* T45 : la carte, comme lib/arbeitstage.js — pas backendFlag directement */
 import { antragGehoertZu } from "../verwaltung/antragZuordnung.js";
 import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
@@ -80,11 +80,52 @@ export function gutschriftPersonentageAn() {
 //  nommés dans ce fichier, et il a raison de le faire : c'est ce qui empêche
 //  qu'on rebranche la liste qui suit la personne sans toucher au diviseur.
 
+//  LE RÉGIME D'UNE SEMAINE EST CELUI DE SON LUNDI (M5, verdict
+//  20261117T020158Z-M5-M3_ma-a-az0p point 2, cas relevé par paiea39-r).
+//  Quelqu'un qui passe de 5 à 3 jours un MERCREDI ne coupe pas sa semaine en
+//  deux : la semaine entière se calcule à 5, et la suivante à 3. C'est déjà
+//  la date à laquelle se lit le Soll (`vertragsWochenstunden(sd, ma, lundi)`),
+//  donc la paire liste / diviseur reste une IDENTITÉ : AT jours × h/AT = h.
+//  Lire les jours au jour le jour donnerait, sur la semaine du changement, une
+//  liste à 3 jours contre un diviseur à 5 — l'AZK repartirait de travers
+//  exactement comme dans le bug 03-M1.
+
+/** Le lundi de la semaine d'un jour ISO. Jour illisible : `null`. */
+function montagVonTag(iso) {
+  const t = String(iso || "").slice(0, 10);
+  const d = new Date(t + "T12:00:00");
+  if (!t || isNaN(d)) return null;
+  const wd = d.getDay();                         // 0 = dimanche
+  d.setDate(d.getDate() - (wd === 0 ? 6 : wd - 1));
+  return d.toISOString().slice(0, 10);
+}
+
+/** Les jours d'une période, bornes comprises. Période illisible : `[]`.
+ *  Même règle que `tageZwischen` de lib/arbeitstage.js — on n'en exporte pas
+ *  une deuxième depuis la paie. */
+function tageZwischen(vonIso, bisIso) {
+  const von = String(vonIso || "").slice(0, 10);
+  const bis = String(bisIso || vonIso || "").slice(0, 10);
+  if (!von) return [];
+  const a = new Date(von + "T12:00:00"), b = new Date((bis || von) + "T12:00:00");
+  if (isNaN(a) || isNaN(b) || b < a) return [];
+  const out = [];
+  for (const d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) out.push(d.toISOString().slice(0, 10));
+  return out;
+}
+
+/** Les jours d'une période qui sont des jours de travail de `ma`, chacun jugé
+ *  au RÉGIME DE SON LUNDI. Clés de (d2) éteintes : `istArbeitstag` retombe
+ *  lui-même sur lundi–vendredi, à l'octet. */
+function tageDerPerson(ma, vonIso, bisIso) {
+  return tageZwischen(vonIso, bisIso).filter((t) => istArbeitstag(ma, t, montagVonTag(t) || t));
+}
+
 /** Le diviseur d'une semaine : les jours de la personne, 5 sinon.
  *  `fehlt` = aucune heure de contrat connue — on ne divise pas un défaut. */
-function teilerVon(ma, vw, tagIso) {
+function teilerVon(ma, vw, montagIso) {
   if (!gutschriftPersonentageAn() || !ma || (vw && vw.fehlt)) return 5;
-  const n = arbeitstageAnzahl(ma, tagIso || null);
+  const n = arbeitstageAnzahl(ma, montagIso || null);   /* le LUNDI de la semaine — même régime que la liste */
   return n > 0 ? n : 5;
 }
 
@@ -96,11 +137,11 @@ export function abwesenheitsTage({ ma, antraege = [], feiertage = [] }) {
   const out = {};
   for (const f of feiertage || []) {
     const iso = String(f || "").slice(0, 10);
-    for (const t of (an && ma ? urlaubstageListeVon(iso, iso, ma) : urlaubstageListeLunVen(iso, iso))) out[t] = "Feiertag";
+    for (const t of (an && ma ? tageDerPerson(ma, iso, iso) : urlaubstageListeLunVen(iso, iso))) out[t] = "Feiertag";
   }
   for (const a of antraege || []) {
     if (!a || !ARTEN[a.typ] || !abwesenheitInKraft(a) || !antragGehoertZu(a, ma)) continue;
-    for (const t of (an && ma ? urlaubstageListeVon(a.von, a.bis, ma) : urlaubstageListeLunVen(a.von, a.bis))) if (!out[t]) out[t] = ARTEN[a.typ];
+    for (const t of (an && ma ? tageDerPerson(ma, a.von, a.bis) : urlaubstageListeLunVen(a.von, a.bis))) if (!out[t]) out[t] = ARTEN[a.typ];
   }
   return out;
 }
@@ -123,7 +164,7 @@ export function stundenkontoGutschrift(sd, ma, einsaetze, tage, bis, standard = 
     const so = new Date(mo); so.setDate(so.getDate() + 6);
     const vw = vertragsWochenstunden(sd, ma, isoDay(mo), standard); const h = vw.stunden;
     const teiler = teilerVon(ma, vw, isoDay(mo));
-    for (const t of (an && ma ? urlaubstageListeVon(isoDay(mo), isoDay(so), ma) : urlaubstageListeLunVen(isoDay(mo), isoDay(so)))) {
+    for (const t of (an && ma ? tageDerPerson(ma, isoDay(mo), isoDay(so)) : urlaubstageListeLunVen(isoDay(mo), isoDay(so)))) {
       const art = tage && tage[t];
       if (!art || t >= bisIso || gearbeitet.has(t)) continue;
       liste.push({ tag: t, art, minuten: Math.round((h * 60) / teiler) });
