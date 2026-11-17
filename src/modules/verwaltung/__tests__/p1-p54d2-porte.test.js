@@ -322,3 +322,30 @@ describe("P1 P54 (d2) · ㉗ le samedi gratuit", () => {
     expect((await lager()).einheit).toBe("personne");
   });
 });
+
+// ------------------------------------------------------------
+//  ㉘ SOUS AUS, RIEN NE CHANGE — MÊME UNE ERREUR (M5, ioeq 3b).
+//
+//  En faisant descendre la porte de deux lignes (elle doit avoir LU le compte
+//  pour suivre son unité), j'avais déplacé AUSSI le chemin d'erreur : sous la
+//  clé éteinte, une demande sans jour ouvré lisait désormais le magasin avant
+//  de rendre 0. Un magasin illisible ne se comportait donc plus comme hier.
+//
+//  La règle est plus forte que le cas : sous AUS, rien ne change, pas même la
+//  façon d'échouer. La porte d'hier est restée à sa place, gardée par la clé.
+// ------------------------------------------------------------
+describe("P1 P54 (d2) · ㉘ le chemin d'erreur sous AUS", () => {
+  const DIMANCHE = "2026-11-22";
+  it("clé ÉTEINTE, magasin illisible, demande sans jour ouvré : 0 jour, et pas une erreur", async () => {
+    //  Le magasin ne se lit PAS DU TOUT : toute lecture jette. C'est la seule
+    //  façon de prouver que la porte rend AVANT de lire, et pas après.
+    Object.defineProperty(MEM, VERWALTUNG_KEY, { configurable: true, get() { throw new Error("magasin illisible"); } });
+    const r = await verwaltungRepository.urlaubVerbuchen({ ma: MA, maId: MA.id, antragId: "a-1", von: DIMANCHE, bis: DIMANCHE, akteur: LOHN });
+    expect(r, "exactement la réponse d'hier").toEqual({ tage: 0, konto: null });
+  });
+  it("et le même refus sur un magasin sain, clé éteinte", async () => {
+    const r = await verwaltungRepository.urlaubVerbuchen({ ma: MA, maId: MA.id, antragId: "a-1", von: DIMANCHE, bis: DIMANCHE, akteur: LOHN });
+    expect(r.tage).toBe(0);
+    expect(r.konto).toBe(null);
+  });
+});

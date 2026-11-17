@@ -261,3 +261,23 @@ describe("P1 P54 (d2) (c) · ⑤ les cases sont DATÉES", () => {
     expect(arbeitstageAb("2026-03-17"), "jamais rétroactif : le 1er du mois de la saisie").toBe("2026-03-01");
   });
 });
+
+// ------------------------------------------------------------
+//  ⑥ « ab » SE LIT À L'HEURE LOCALE (M5, ioeq 5b).
+//
+//  `toISOString` donne l'heure UTC. Le 1er janvier à 00h30 à Berlin, l'UTC est
+//  encore le 31 décembre : la borne du Verlauf aurait figé un mois de trop, et
+//  un mois CLOS aurait changé. L'Allemagne est toujours en avance sur UTC —
+//  +1 l'hiver, +2 l'été — donc le défaut vaut toute l'année.
+// ------------------------------------------------------------
+describe("P1 P54 (d2) (c) · ⑥ « ab » à l'heure locale", () => {
+  it("le 1er du mois à 00h30 : le mois EN COURS, hiver comme été", () => {
+    expect(arbeitstageAb(new Date("2026-01-01T00:30:00+01:00")), "hiver (UTC+1) : l'UTC est encore le 31 décembre").toBe("2026-01-01");
+    expect(arbeitstageAb(new Date("2026-07-01T00:30:00+02:00")), "été (UTC+2) : l'UTC est encore le 30 juin").toBe("2026-07-01");
+  });
+  it("en plein mois, et sur une date écrite, rien ne change", () => {
+    expect(arbeitstageAb(new Date("2026-03-17T12:00:00+01:00"))).toBe("2026-03-01");
+    expect(arbeitstageAb("2026-03-17"), "une date écrite se lit telle quelle").toBe("2026-03-01");
+    expect(arbeitstageAb(), "et sans rien : le 1er du mois en cours").toBe("2026-11-01");
+  });
+});

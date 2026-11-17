@@ -349,17 +349,35 @@ bouge pas (il ne suit jamais la personne), le **férié** lu à sa date reste ju
 avec les jours de l'époque, et la **mesure** d'une demande ancienne compte les
 jours de l'époque.
 
+### 6. Deux derniers points (M5 `ioeq`, après le SÛR de `paiea39-r`)
+
+**`ab` se lit à l'heure LOCALE, jamais par `toISOString`.** Le 1er janvier à
+00h30 à Berlin, l'UTC est encore le 31 décembre : la borne du Verlauf aurait
+figé un mois de trop, et **un mois clos aurait changé**. L'Allemagne est
+toujours en avance sur UTC — +1 l'hiver, +2 l'été — donc le défaut valait toute
+l'année. Banc horloge : le 1er à 00h30, en hiver **et** en été.
+
+**Sous AUS, rien ne change — pas même la façon d'échouer.** En faisant
+descendre la porte de deux lignes (elle doit avoir lu le compte pour suivre son
+unité), j'avais déplacé aussi le chemin d'erreur : une demande sans jour ouvré
+lisait désormais le magasin avant de rendre 0. La porte d'hier est donc restée
+à sa place, gardée par `!urlaubRegelTageAn()`, et rend **avant toute lecture**.
+Sous AN, c'est la porte de la ligne `const konto` qui décide. Banc : clé
+éteinte, magasin dont **toute lecture jette**, demande sans jour ouvré → 0 jour
+et pas une erreur.
+
 ### Bancs du delta
 
-`p1-p54d2-einheit.test.js` **26 cas**, `p1-p54d2-porte.test.js` **22 cas**,
-`p1-p54d2-cases.test.jsx` **28 cas**.
+`p1-p54d2-einheit.test.js` **26 cas**, `p1-p54d2-porte.test.js` **24 cas**,
+`p1-p54d2-cases.test.jsx` **30 cas**.
 **Mordant par mutation**, à chaque fois sur le bon banc : plus de filtre
 d'année → 3 rouges ; l'ancienne formule (le recompte remplace) → 2 rouges ;
 plus de garde d'incohérence → 1 rouge ; la porte qui suit la clé seule → le
 samedi gratuit revient ; les cases écrites à plat → 5 rouges ; la première
 saisie qui ne garde pas lun–ven → 5 rouges ; la borne du mois réécrite → 2
-rouges.
-**Passe** : 113 bancs — **1962 verts, 1 ignoré, 0 rouge**. Lignes verrouillées
+rouges ; `ab` revenu à `toISOString` → le banc horloge ; la porte d'hier retirée de
+sa place → les deux bancs du chemin d'erreur.
+**Passe** : 113 bancs — **1966 verts, 1 ignoré, 0 rouge**. Lignes verrouillées
 revues à l'unité : 4122 / 1473 / 3114 / 2082 / 77 / 1902.
 
 ## Allumage
