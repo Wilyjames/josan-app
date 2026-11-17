@@ -2101,3 +2101,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 15:30Z · VAGUE A staging (M6 15:29:24Z) : 6 clés, valeurs conformes au code (smart:* = ein, lu === "ein" ; 4 autres an). lesen:team_buendel exige la RPC team_buendel_lesen (migration 20261111431000) en prod. Attendu prod VA : journal-allumage/prod-attendu-1125d-VA-CTRL.json (863).
 - 15:30Z · ROLLEN 036a banc 63/63 (14 rouges sans code) ; t45 f912 banc 28/28 (2 rouges sans code). Voisins : liste cassée (outil), refaite à la main (t45 137, ROLLEN 387), relancés. 6e redémarrage ~15:30Z.
 - 15:30Z · ack M5 md79 : D2 verfuegbar 5599 SUR AUS, garde !!rId non testée (pas prêt) → pour hf/1126.
+- 15:31Z · staging après VA (865 d8cb54f52606) vs après V1 (858) : +7 = 6 clés VA + dokument:akte_mit_checkliste (HF14, vague 2, geste R9 en cours). 0 retrait, 0 changement. team_buendel_lesen présente staging + prod (M6).
