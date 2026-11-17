@@ -86,6 +86,37 @@ describe("Istzeit libérée = Schicht confirmée (« nur bestätigt »)", () => 
     expect(k.get(id(0)).st).toBe("geaendert");
     expect(statusMapMitIst(new Map(), IST).get(id(0))).toMatchObject({ st: "bestaetigt", durchIst: true });
   });
+  it("AN : « geaendert » + Istzeit libérée → hors paie, mais SIGNALÉ (« Schicht geändert, aber Istzeit freigegeben — bitte bestätigen »)", () => {
+    lohnEntscheidSetzen(IST_GILT_SCHALTER, true);
+    const k = statusMapMitIst(new Map([[id(0), { st: "geaendert" }], [id(1), { st: "geaendert" }]]), IST);
+    const res = paie(k);
+    expect(namen(res)).toEqual([]);
+    expect(res.abgelehntMitIst.map((x) => [x.name, x.stand])).toEqual([[A, "geaendert"]]);   // B : Istzeit non libérée → pas de signal
+    const an = lohnAnomalien(lohnZeilenAus({ res, statusMap: k, sd }), null, "2026-10-31").filter((a) => a.typ === "abgelehnt_mit_istzeit");
+    expect(an.map((a) => [a.name, a.schwere, a.text])).toEqual([[A, "mittel", "2026-10-12: Schicht geändert, aber Istzeit freigegeben — bitte bestätigen"]]);
+  });
+  it("le signal ne se perd pas : les appels de lohnAnomalien du module Lohn reçoivent la liste NON FILTRÉE de lohnZeilenAus", () => {
+    const panel = quelle("modules/lohn/components/PruefassistentPanel.jsx"), bereich = quelle("modules/lohn/components/LohnBereich.jsx");
+    // ① le panneau : `zeilen` est exactement le résultat de lohnZeilenAus, et lohnAnomalien le reçoit tel quel
+    expect(panel).toMatch(/const zeilen = useMemo\(\s*\(\) => lohnZeilenAus\(\{ res, vorschuesse, kraftstoff, statusMap, sd \}\),/);
+    expect(panel).toMatch(/\[\.\.\.lohnAnomalien\(zeilen, null, heuteIso\(\)\),/);
+    expect(panel).toMatch(/anomalien: lohnAnomalien\(lohnZeilenAus\(\{ res: v\.res,/);
+    // ② le verrou de clôture (LohnBereich)
+    expect(bereich).toMatch(/lohnAnomalien\(\s*lohnZeilenAus\(\{ res, vorschuesse: vorschuesseOffen,/);
+    // ③ aucun autre appel dans le module Lohn, et aucun `.filter(` / `.slice(` / `.map(` entre lohnZeilenAus et lohnAnomalien
+    const alle = [panel, bereich].flatMap((s) => [...s.matchAll(/lohnAnomalien\(([^;]{0,160})/g)].map((m) => m[1]));
+    expect(alle).toHaveLength(3);
+    for (const arg of alle) expect(arg.split(/, null,|,\s*null,/)[0]).not.toMatch(/\.(filter|slice|map|concat)\(/);
+    // exception connue et voulue : la vue par personne (lib/smart/verbunden.js) filtre sur UN nom — le signal n'y paraît pas
+    expect(quelle("lib/smart/verbunden.js")).toMatch(/const meine = zeilen\.filter\(\(z\) => gleicherName\(z\.name, name\)\);\s*const anomalien = lohnAnomalien\(meine,/);
+  });
+  it("un filtre posé avant lohnAnomalien perd le signal — c'est ce que le cas précédent interdit", () => {
+    lohnEntscheidSetzen(IST_GILT_SCHALTER, true);
+    const res = paie(statusMapMitIst(new Map([[id(0), { st: "abgelehnt" }]]), IST));
+    const zeilen = lohnZeilenAus({ res, statusMap: null, sd });
+    expect(lohnAnomalien(zeilen, null, "2026-10-31").some((a) => a.typ === "abgelehnt_mit_istzeit")).toBe(true);
+    expect(lohnAnomalien(zeilen.filter(() => true), null, "2026-10-31").some((a) => a.typ === "abgelehnt_mit_istzeit")).toBe(false);
+  });
   it("AUS : une Schicht refusée avec Istzeit n'est pas signalée (rien ne change)", () => {
     const res = paie(new Map([[id(0), { st: "abgelehnt" }]]));
     expect(res.abgelehntMitIst).toBeUndefined();
