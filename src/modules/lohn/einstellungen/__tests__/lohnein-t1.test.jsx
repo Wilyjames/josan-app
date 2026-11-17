@@ -134,7 +134,7 @@ describe("③ Regel", () => {
     expect(verlaufVon(liste, "mindest.tagMinuten").map((v) => v.wert)).toEqual([460, 450, 420]);
   });
   it("angebunden ist nur, was der Rechnung wirklich ankommt (P1 P49 : A9) ; sonst Speichern unmöglich", () => {
-    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).map((e) => e.id).sort()).toEqual(["A11-pause-ab", "A14-mindest", "A15-ln-vma-satz", "A15-ln-vma-schwelle", "A5-basis-ab", "A6-ausfall-ab", "A9-fz-schicht", "F1-minijob"]);
+    expect(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).map((e) => e.id).sort()).toEqual(["A11-pause-ab", "A14-mindest", "A15-ln-vma-satz", "A15-ln-vma-schwelle", "A20-up-teilzeit", "A5-basis-ab", "A6-ausfall-ab", "A9-fz-schicht", "F1-minijob"]);
     expect(versionPruefen({ schluessel: "hinweis.mindestlohn", wert: 14, gueltigAb: "2027-01", grund: "x" }).fehler).toEqual([FEHLER.NICHT_EINSTELLBAR]);
   });
   const pr = (eingabe, ctx = {}) => versionPruefen({ schluessel: "mindest.tagMinuten", ...eingabe }, { eintrag: PROBE, ...ctx });
@@ -245,7 +245,7 @@ describe("⑧ Schirm, erster Rendu", () => {
     expect(h).toContain("Anbindung folgt");
   });
   it("« Ändern » nur an einer angebundenen Zeile (P1 P49 : A9) und nur mit dem Recht", () => {
-    for (const r of ["master", "lohn"]) expect((html(r).match(/>Ändern</g) || []).length, r).toBe(8);   // P1 P49 : les 8 réglages reliés au calcul
+    for (const r of ["master", "lohn"]) expect((html(r).match(/>Ändern</g) || []).length, r).toBe(9);   // P1 P49 : les 8 réglages reliés au calcul · 17.11 : + A20 (UP-Tag Teilzeit)
     expect(html("chefin")).not.toMatch(/>Ändern</);
   });
   it("erster offener Monat", () => {
