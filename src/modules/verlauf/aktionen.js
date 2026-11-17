@@ -1338,6 +1338,9 @@ export const AKTION_LABEL = {
   zeitbefund_qualifizierung_zurueck: "Qualifizierung der Anwesenheit zurückgenommen",
   zeitbefund_abwesenheit_zurueck: "Abwesenheit zurückgenommen",
   zeitbefund_nach_plan_zurueck: "Planzeiten als Ist zurückgenommen",
+  // 17.11.2026 · P56 ZF-06 (zeitbefund/zf06Leser.js:23) : un trou du miroir des Ist-Zeiten, une entrée de Verlauf ; le balayage lit aussi le repli « zeitbefund » de la ligne domaene. Libellés passés par tt() comme les autres (K-1676 ②④).
+  zf06_spiegel_luecke: "Zeitspiegel-Lücke erkannt",
+  zeitbefund: "Zeitbefund",
   // ============================================================
   //  07.10.2026 · Wortlaut 374 et 375 — LES GESTES DU WOCHENPLAN EN LIGNES.
   //
