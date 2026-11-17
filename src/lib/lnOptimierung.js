@@ -175,10 +175,14 @@ export function schichtmodellPauseMin(von, bis, { quelle = null, tafel = null } 
 }
 
 // ---------- ④ ⑤ Nacht und Feiertag (aus zuschlaegeFuer, je Regel) ----------
+export const NZ_OHNE_PAUSE_SCHALTER = "lohn:nz_ohne_pause_1117", NZ_OHNE_PAUSE_AB = "2026-10-01";
+/** 17.11.2026 : gilt « NZ ohne Pausenabzug, höchstens 6 h » an diesem Tag ? Nur mit dem Schalter (AUS im Standard) und ab dem 01.10.2026 ; ein unlesbarer Tag : NEIN. */
+export function nzOhnePauseGilt(datum) { if (!lohnEntscheidAn(NZ_OHNE_PAUSE_SCHALTER)) return false; const t = datum == null || datum === "" ? "" : lnTag(datum); return !!t && t >= NZ_OHNE_PAUSE_AB; }
 /** Die Stunden einer Regel nach den neuen Regeln, sonst `alt`. `ctx` : m, mNach (Minuten im Fenster, davon nach
  *  Mitternacht), mitternacht, pauseMin, net (Minuten), fey (Set), startTag (ISO des ersten gelebten Tages), fensterLos. */
 export function zuschlagStundenOpt(sd, r, base, ctx, alt) {
   if (!r || !ctx) return alt;
+  if (r.typ === "nacht" && nzOhnePauseGilt(base)) return ctx.m > 0 ? Math.max(0, Math.min(+ctx.net || 0, NZ_MAX_STUNDEN * 60, ctx.m)) / 60 : 0;   // 17.11.2026 · Inhaber (QCM) : « Pause non retirée du NZ » — die Stunden im Nachtfenster, höchstens 6 h, ohne Pausenabzug (20:00–05:00 P30 = 6 h) ; Schalter lohn:nz_ohne_pause_1117, AUS = wie bisher
   if (r.typ === "nacht" && NZ_MAX_6H && lnOptGilt(sd, "nachtDeckelAb", base)) {
     if (!(ctx.m > 0)) return 0;
     const roh = ctx.mitternacht ? (ctx.m - ctx.mNach) + Math.max(0, ctx.mNach - (+ctx.pauseMin || 0)) : ctx.m;
