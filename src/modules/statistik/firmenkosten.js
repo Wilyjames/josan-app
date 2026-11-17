@@ -25,7 +25,7 @@
 // ============================================================
 import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
-import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
+import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { bueroEinsaetzeFuer } from "../../lib/lohnSchalter1117b1e.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js"; import { namensSchluessel } from "../../lib/format.js";
 import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell, lohnUnbekanntExportAn } from "./logic.js";
 import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
@@ -123,7 +123,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     // (BueroTab : bueroAbwesenheitDazu(bueroLohnMonat, bueroKategorienJeMa)) — Urlaub au
     // Soll/Tag, Krank payé (R355 Nachtrag), rien en plus du Fixgehalt. Les absences
     // gardent le filtre de la période (une semaine ne porte que ses jours).
-    const katsRoh = bueroKategorienJeMa({ sd, monat, eintraege: buero || [], antraege: antraege || [], schulungen: schulungen || [], konfig: bueroKonfig || {} });
+    const katsRoh = bueroKategorienJeMa({ sd, monat, eintraege: buero || [], antraege: antraege || [], schulungen: schulungen || [], konfig: bueroKonfig || {}, einsaetze: bueroEinsaetzeFuer(einsaetze), ist, befund });
     const kats = new Map(); for (const [maId, liste] of katsRoh) { const l = (liste || []).filter((k) => k && drin(k.datum)); if (l.length) kats.set(maId, l); }
     const je = bueroAbwesenheitDazu(bueroLohnMonat(imTag, sd, monat, fixe), sd, monat, kats);
     for (const v of Object.values(je)) bueroEur += geldLinie(v.betrag);
