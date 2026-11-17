@@ -2415,7 +2415,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "sans eslint 7d5b/0502/f564 (→ hf/1127). Réf. CTRL 76a5a898d5. Toutes clés neuves AUS ; R9 avant allumage",
+   "note": "variante B be77e6e64c (OK CTRL 18:53Z) ; bloquant n450/C10 (M3.ma-b) + globals CTRL ; dette Gate Sweep → hf/1127 (ECARTS 18:53Z)",
    "id": "HF1126",
    "phase": "HF",
    "quoi": "hf/1126 : LOHN (C3→2305, d407, A2, C2 bulletin, A1 fond), fz-bedarf cdad, PROJ jusqu à 6c10 + Sipla 5c9d, HF22 LN drehen (→8fdb), HF13 b5a3+d18b, 7 fiches de faits",
@@ -2463,7 +2463,7 @@
    "note": "3 gardes 28/28 vertes avec f37c",
    "id": "HF1127",
    "phase": "HF",
-   "quoi": "hf/1127 : eslint central PROJEKTIERUNG (7d5b→0502→f564→f37c)",
+   "quoi": "hf/1127 : Gate Sweep complet + 21 cellules sceaux-morts + PROJ l.110 (AVANT tout allumage de lnDrehen, antwortDurchIstzeit, projektierungRepository.*) ; eslint PROJ f37c ; Sonstiges 35d2 ; Lageplan",
    "qui": "ASM",
    "controle": "CTRL"
   },
