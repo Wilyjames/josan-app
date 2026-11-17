@@ -109,6 +109,21 @@ function feld(zeilen, start, ende) {
   return teile.filter(Boolean).join(" ").trim() || null;
 }
 
+/** Numéro de Sicherungsplan du SiPla-Workflow (la même forme que wochenplan.js) : AB1-26-00001. */
+const PLAN_NUMMER = /(?<![A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;
+export const planNummernIn = (text) => [...new Set([...String(text || "").matchAll(PLAN_NUMMER)].map((m) => `${m[1].toUpperCase()}-${m[2]}-${m[3]}`))];
+
+/**
+ * 1.7 « Weitere Angaben » : ce que le plan écrit sous le libellé imprimé, sans le libellé.
+ * C'est là qu'un plan « Auf- und Abbau Feste Absperrung » cite le plan des travaux qu'il sert.
+ */
+export function weitereAngabenLesen(zeilen) {
+  const roh = feld(zeilen, /^1\.7 Weitere Angaben/, /^1\.8 /);
+  if (!roh) return null;
+  const text = roh.replace(/^.*?Auf- und Abrüsten von Maschinen\):\s*/, "").replace(/^\(z\. B\..*?\):\s*/, "").trim();
+  return text || null;
+}
+
 function abschnitt1Lesen(zeilen) {
   const hat = (re) => zeilen.some((z) => re.test(z.text));
   const erstes = (re) => { for (const z of zeilen) { const m = z.text.match(re); if (m) return m; } return null; };
@@ -417,6 +432,10 @@ export function siplaModell(seiten, wahl = {}) {
     // « Betra-Antrag 123456 » en 1.4 : la demande, pas la Betra — un champ à part, si toutes les citations s'accordent.
     const antraege = [...new Set(abschnitte1.flatMap((a) => [...String((a && a.dauer) || "").matchAll(/Betra-?\s*[Aa]ntrag\s*(?:-?\s*Nr\.?)?\s*:?\s*(\d{5,})/g)].map((m) => m[1])))];
     if (antraege.length === 1) [kopf.betraAntrag] = antraege;
+    // 1.7 : les indications libres, et les AUTRES plans qu'elles citent (le plan des travaux d'une Feste Absperrung).
+    stuecke.filter((s) => s.art === "a1").forEach((s, i) => { const w = weitereAngabenLesen(s.zeilen); if (w) abschnitte1[i].weitereAngaben = w; });
+    const bezug = [...new Set(abschnitte1.flatMap((a) => planNummernIn(a && a.weitereAngaben)))].filter((n) => n !== String(kopf.nummer || "").toUpperCase());
+    if (bezug.length) kopf.bezugPlaene = bezug;
   }
   // L'en-tête « zu Betra Nr. » reste souvent vide alors que l'Abschnitt 1.4
   // nomme la Betra (« …, Betra F75 1332 26, Arbeiten an einzelnen Tagen ») :
@@ -647,6 +666,7 @@ function lesungBauen({ seiten, zeilen, stuecke, t28, t29, ergebnis, erweitert = 
   setze("kopf.ausserKraft", kopf.ausserKraft, seiteVon(erste, /^Außer Kraft ab/), seiteVon(erste, /^Außer Kraft ab/) != null && !kopf.ausserKraft);
   setze("kopf.ausgabe", kopf.ausgabe, kopf.ausgabe ? 1 : null);
   if (erweitert && kopf.betraAntrag) setze("kopf.betraAntrag", kopf.betraAntrag, seiteVon(zeilen, /Betra-?\s*[Aa]ntrag/));
+  if (erweitert && kopf.bezugPlaene) setze("kopf.bezugPlaene", kopf.bezugPlaene, seiteVon(zeilen, /^1\.7 Weitere Angaben/));
 
   const abschnitte1 = [];
   stuecke.filter((s) => s.art === "a1").forEach((s, i) => {

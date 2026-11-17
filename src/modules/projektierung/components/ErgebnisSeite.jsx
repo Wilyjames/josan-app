@@ -36,7 +36,7 @@ import { Zeichen } from "./Zeichen.jsx";
 const zahl = (x) => String(x).replace(".", ",");
 const anzahlText = (r) => (r.anzahl == null ? tt("offen") : `${r.mindestens ? `${tt("mindestens")} ` : ""}${r.anzahl}${r.offen ? " + ?" : ""}`);
 
-export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, bedarf, firma, datei, onDatei, toast, onZiel, zielVon = null, onHinweisZiel = null, oeffneZiel, onPdf, onDossier, lf, zusatzTeile, fuss = null, beispiel = false, schichtenZahl = 0, planung = {} }) {
+export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, bedarf, firma, datei, onDatei, toast, onZiel, zielVon = null, onHinweisZiel = null, oeffneZiel, onPdf, onDossier, lf, zusatzTeile, fuss = null, beispiel = false, schichtenZahl = 0, planung = {}, bezug = null, onPlanOeffnen = null }) {
   const [laeuft, setLaeuft] = useState(null);
   const planFeld = useRef(null);
   const soll = useMemo(() => (dossier && plan ? sollvorgaben({ dossier, plan, haus: planung.haus }) : null), [dossier, plan, planung.haus]);
@@ -84,6 +84,14 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
           <span className="pj-zf-ueber">{tt("Ergebnis")}{beispiel ? ` · ${tt("Beispiel")}` : ""}</span>
           <span className="pj-zf-nr">{dossier.nummer}</span>
           {eintrag && (eintrag.betriebsstelle || eintrag.strecke) ? <span className="pj-zf-ort">{[eintrag.betriebsstelle, eintrag.strecke].filter(Boolean).join(" · ")}</span> : null}
+          {/* les plans qui vont ensemble (planBezug.js) : le plan cité en 1.7, et les plans qui citent celui-ci */}
+          {bezug && bezug.zu.map((b) => (
+            <span key={`zu-${b.nummer}`} className="pj-zf-ort" data-anker="projektierung-bezug-zu">{tt("gehört zu Sicherungsplan")}{" "}
+              {b.id && onPlanOeffnen ? <button type="button" className="linkbtn" data-anker="projektierung-bezug-zu-oeffnen" onClick={() => onPlanOeffnen(b.id)}>{b.nummer}</button> : <span className="tnum">{b.nummer}</span>}
+              {!b.id ? ` (${tt("noch nicht eingelesen")})` : ""}</span>))}
+          {bezug && bezug.von.map((b) => (
+            <span key={`von-${b.id}`} className="pj-zf-ort" data-anker="projektierung-bezug-von">{tt("zugehöriger Sicherungsplan")}{" "}
+              {onPlanOeffnen ? <button type="button" className="linkbtn" data-anker="projektierung-bezug-von-oeffnen" onClick={() => onPlanOeffnen(b.id)}>{b.nummer}</button> : <span className="tnum">{b.nummer}</span>}</span>))}
         </div>
         <div className="pj-laden no-print">
           <button type="button" className="btn-prim pj-haupt pj-laden-knopf" data-anker="projektierung-herunterladen" disabled={Boolean(laeuft)} title={laeuft ? tt("Ein PDF wird gerade erzeugt.") : ""} onClick={dossierLaden}>

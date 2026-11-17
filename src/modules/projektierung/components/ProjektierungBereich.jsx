@@ -134,6 +134,7 @@ import FaAbschnitt1 from "./FaAbschnitt1.jsx";
 import SonderAbschnitt from "./SonderAbschnitt.jsx";
 import RegelwerkEditor from "./RegelwerkEditor.jsx";
 import DossierListe from "./DossierListe.jsx";
+import { planBezug } from "../planBezug.js";
 import { DOSSIER_FEHLER_SATZ } from "../hinweisTextDossier.js";
 import DossierPdfKnopf from "./DossierPdfKnopf.jsx";
 import WochenplanAbschnitt from "./WochenplanAbschnitt.jsx";
@@ -608,7 +609,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         oeffneZiel={oeffneZiel} onVergleich={() => setReiter("versionen")} />}
 
       {/* Un dossier ouvert : le résultat, sur un seul écran. */}
-      {aktiv === "uebersicht" && dossier && plan && <ErgebnisSeite dossier={dossier} plan={plan} modell={m} eintrag={eintrag} kennzahlen={kennzahlen} bedarf={bedarf || undefined} firma={firma} datei={datei} onDatei={istBeispiel(dossier) ? undefined : planDateiWaehlen} toast={toast}
+      {aktiv === "uebersicht" && dossier && plan && <ErgebnisSeite dossier={dossier} plan={plan} modell={m} eintrag={eintrag} bezug={planBezug(liste, dossier.id)} onPlanOeffnen={oeffnen} kennzahlen={kennzahlen} bedarf={bedarf || undefined} firma={firma} datei={datei} onDatei={istBeispiel(dossier) ? undefined : planDateiWaehlen} toast={toast}
         onZiel={setReiter} zielVon={bearbeitenAn ? zielVon : undefined} onHinweisZiel={bearbeitenAn ? hinweisOeffnen : undefined} oeffneZiel={oeffneZiel} onPdf={pdfAblegen} onDossier={setDossier} lf={ersteLf ? { plan: ersteLf.plan } : undefined} zusatzTeile={zusatzTeile} beispiel={istBeispiel(dossier)}
         schichtenZahl={schichten && schichten.schichten ? schichten.schichten.length : 0}
         planung={{ haus, data, toast, qualis, heute, drole, akteur, updateWeek: updateWeek && !istBeispiel(dossier) ? updateWeek : undefined }}
