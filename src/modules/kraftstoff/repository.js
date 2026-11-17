@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { betragDerAnfrage } from "./logic.js"; import { AUSNAHME_STATUS, AUSNAHME_ZEUGEN, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen } from "./rueckzahlungAusnahme.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus, istGenehmigt } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { betragDerAnfrage } from "./logic.js"; import { AUSNAHME_STATUS, ausnahmeZeugen, AUSNAHME_AUS_TEXT, AUSNAHME_ERLEDIGT_TEXT, ausnahmeAn, ausnahmeBasis, ausnahmeEintrag, ausnahmeGrundFehler, ausnahmeNachAbschluss, ausnahmeSetzen } from "./rueckzahlungAusnahme.js"; // KS-08 · 10-K4 · 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -3796,7 +3796,7 @@ async function rueckzahlungAusnahmeGewaehrenRoh({ anfrageId, grund, forderungGru
     betrag: aAG.betragFreigegeben != null ? +aAG.betragFreigegeben : betragDerAnfrage(aAG), forderungGrund, grund, wer: bearbeiter || null });
   if (!(neu.betrag > 0)) throw new Error("Betrag fehlt");
   await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: ausnahmeSetzen(S.rueckzahlungen, neu, basis) });
-  for (const drolle of AUSNAHME_ZEUGEN) {   // un id par destinataire : une cloche partagée se marquerait lue chez les autres
+  for (const drolle of ausnahmeZeugen()) {   // un id par destinataire : une cloche partagée se marquerait lue chez les autres
     await melde({ an: "dispo:" + drolle, typ: "kraftstoff_rueckzahlung_ausnahme", prioritaet: "wichtig", id: "ks-ausnahme:" + anfrageId + ":" + drolle,
       titel: "Tank-Rückzahlung: Ausnahme genehmigt", text: `${neu.maName || neu.maId} · ${euro(neu.betrag.toFixed(2))} — ${neu.ausnahmeGrund}`, ziel: { view: "fuel" } });
   }

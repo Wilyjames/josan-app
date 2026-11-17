@@ -35,8 +35,8 @@ import { AZK_AUSZAHLUNG_AB_STANDARD, AZK_ABBAU_BEZAHLT_STANDARD, AZK_ABBAU_OHNE_
 export const LOHN_EINSTELLUNGEN_KEY = "state:lohneinstellungen";
 export const LOHN_EINSTELLUNGEN_SCHALTER = "lohn:einstellungen";
 export const LOHN_EINSTELLUNGEN_RECHT = "lohn.einstellungen_pflegen";
-/** Wer schreibt, solange die Rechte-Tabelle nicht gelesen ist : Administrator + Lohnbuchhaltung (Lohnmanager). */
-export const LOHN_EINSTELLUNGEN_RECHT_STANDARD = Object.freeze(["master", "lohn"]);
+/** Wer schreibt, solange die Rechte-Tabelle nicht gelesen ist : Administrator + Lohnbuchhaltung (Lohnmanager).
+ *  ROLLEN-VRAIS-DROITS (17.11) : die Liste steht im Aufruf (repository.js, darfLohnEinstellungen), keine Rollen-Konstante mehr. */
 
 /** Die 7 Entscheidungen des Inhabers (Konzept §5), getroffen am 14.11.2026 (QCM 07:17Z, Punkte 3.1–3.7) — Text am Band.
  *  P1 P49 : vorher « Entscheidung offen » (Tranche 1). */
