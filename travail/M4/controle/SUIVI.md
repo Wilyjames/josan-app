@@ -2038,3 +2038,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 07:12:19Z · DIAG a86b266b18 CONFORME (banc design, témoin ajouté, 5/5) → hf/1119 avec HF7e.
 - 07:17:23Z · t44a 46ec95c32c : fusion CONFORME (refaite, résolution App.jsx = P47b exact) ; passes App.jsx + globaux en file.
 - 07:22:50Z · globaux hf/1118 b4d6 : 2 NEUFS. klassen-existieren (connu) + audit-knopf-ohne-grund (11 boutons Projektierung, rouge depuis HF7, ergonomie). M6 + projektierung prévenus.
+- 07:34:27Z · HF7e f5446c1964 : NON CONFORME (design.sektionen-koerper NEUF, ErgebnisSeite.jsx:73 sans sec-b ; visuel seul). Correction 1 ligne demandée.
