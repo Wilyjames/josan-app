@@ -38,6 +38,7 @@ export const ECHTZEIT_KARTE = {
   "ln:rechnung_rueckweg": [["alle-profil"],["kraftstoff"],["ln"],["projekte"]],
   "ln:signatur_konto": [["dokumente"]],
   "ln:vorbereitet_nur_auf_wunsch": [["alle-profil"],["eventlog"],["kraftstoff"],["ln"]],
+  "lohn:abrechnung_fenster_nur_ok_1117": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "lohn:algo_okt_1114": [["antraege"],["lohn"],["nachweis"]],
   "lohn:azk_kette_befund_1117": [["antraege"],["nachweis"]],
   "lohn:azk_lesefehler_sperre": [["abschluss"],["antraege"],["nachweis"],["verwaltung"]],
