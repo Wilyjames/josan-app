@@ -108,7 +108,17 @@ export async function zf06Nachpruefen({ woche, istWert, leser, journal = null } 
   const luecken = spiegelLuecken(hier, zeilen);
   if (luecken.length && typeof journal === "function") {
     for (const l of luecken) {
-      try { await journal({ bereich: "zeitbefund", aktion: "zf06_spiegel_luecke", ref_text: l.key, text: l.text, woche: l.woche }); }
+      //  L'entrée est NOMMÉE avant l'appel, et ce n'est pas du style. Le balayage
+      //  du banc K-1676 connaît une porte POSITIONNELLE appelée journal (le
+      //  legacy : code en premier argument) ; ce paramètre-ci porte le même nom
+      //  mais reçoit un OBJET, et le balayage récoltait alors toute chaîne du
+      //  premier argument — dont le domaine (bereich), qui n'est pas une action.
+      //  Il réclamait donc un libellé pour un code qui n'existe pas.
+      //  Ici journal n'est qu'un écrivain INJECTÉ ; le vrai émetteur est
+      //  `zf06Journal` (zf06Leser.js), où le balayage voit le code par son
+      //  `logEreignis`. Nommer l'entrée retire le faux code sans en cacher un vrai.
+      const eintrag = { bereich: "zeitbefund", aktion: "zf06_spiegel_luecke", ref_text: l.key, text: l.text, woche: l.woche };
+      try { await journal(eintrag); }
       catch { /* journaliser n'est pas refuser : un échec du Verlauf ne coûte rien à personne */ }
     }
   }

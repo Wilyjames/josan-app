@@ -1338,6 +1338,17 @@ export const AKTION_LABEL = {
   zeitbefund_qualifizierung_zurueck: "Qualifizierung der Anwesenheit zurückgenommen",
   zeitbefund_abwesenheit_zurueck: "Abwesenheit zurückgenommen",
   zeitbefund_nach_plan_zurueck: "Planzeiten als Ist zurückgenommen",
+  // ------------------------------------------------------------
+  //  17.11.2026 · T44 P1 P56 (ZF-06, risques résiduels) — LA CASE IST QUI N'A
+  //  PAS SA LIGNE MIROIR. Émis par `modules/zeitbefund/zf06Leser.js`
+  //  (`zf06Journal`), clé `zeitbefund:zf06_restrisiken`, ÉTEINTE : la table le
+  //  nomme quand même, sinon le premier allumage écrit au Verlauf un code sans
+  //  libellé — le défaut K-1676 lui-même.
+  //  Le libellé reprend MOT POUR MOT l'allemand que le lot écrit déjà dans le
+  //  texte de l'entrée (`spiegelLuecken` : « Ist ohne Spiegelzeile · Woche … »),
+  //  pour que la colonne Action et la colonne Texte ne se contredisent pas.
+  // ------------------------------------------------------------
+  zf06_spiegel_luecke: "Ist ohne Spiegelzeile",
   // ============================================================
   //  07.10.2026 · Wortlaut 374 et 375 — LES GESTES DU WOCHENPLAN EN LIGNES.
   //
