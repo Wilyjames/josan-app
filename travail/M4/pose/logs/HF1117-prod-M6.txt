@@ -10,3 +10,4 @@
 06:15:14Z err24 prod +15 : production 0.27 h : 3 lignes d'erreur (plafond 1000)  ; carte production read_from : 830 clés · md5 7e315c6336ad
 06:17:47Z PROD ui:zentrale_kopf + ui:zentrale_kopf_kompakt = an ; après : production read_from : 832 clés · md5 c433898d7bbc
 06:19:56Z err24 prod +2 (kompakt) : production 0.04 h : 0 lignes d'erreur (plafond 1000) 
+06:33:18Z err24 prod +15 (kompakt) : production 0.27 h : 2 lignes d'erreur (plafond 1000)  ; carte production read_from : 834 clés · md5 001d6a9022a3

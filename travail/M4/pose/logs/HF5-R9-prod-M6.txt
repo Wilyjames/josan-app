@@ -5,3 +5,4 @@
 06:30:21Z prod avant : production read_from : 832 clés · md5 c433898d7bbc
 06:30:23Z PROD mae:client + plan:nicht_gesendet_plan_am = an ; après : production read_from : 834 clés · md5 001d6a9022a3
 diff : ajout ['mae:client', 'plan:nicht_gesendet_plan_am'] perdu [] change []
+06:32:33Z err24 prod +2 : production 0.04 h : 2 lignes d'erreur (plafond 1000) | 
