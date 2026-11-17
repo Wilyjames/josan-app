@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-17T21:20:43.291Z",
+ "erzeugtAm": "2026-11-17T21:34:45.089Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 4768,
+  "ancresDansLeCode": 4770,
   "vues": 78,
   "ancresIntrouvables": 217,
   "avecCandidate": 48,
@@ -43052,72 +43052,82 @@
    {
     "anker": "projektierung-fa1",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 122
+    "zeile": 155
+   },
+   {
+    "anker": "projektierung-fa1-aendern",
+    "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
+    "zeile": 227
    },
    {
     "anker": "projektierung-fa1-alles-kopieren",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 189
+    "zeile": 226
+   },
+   {
+    "anker": "projektierung-fa1-freiwillig",
+    "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
+    "zeile": 236
    },
    {
     "anker": "projektierung-fa1-gruppe",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 201
+    "zeile": 241
    },
    {
     "anker": "projektierung-fa1-pdf",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 188
+    "zeile": 225
    },
    {
     "anker": "projektierung-fa1-stand",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 192
+    "zeile": 231
    },
    {
     "anker": "projektierung-fa1-unterschrift",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 87
+    "zeile": 111
    },
    {
     "anker": "projektierung-fa1-unterschrift-abbrechen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 105
+    "zeile": 129
    },
    {
     "anker": "projektierung-fa1-unterschrift-bild",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 93
+    "zeile": 117
    },
    {
     "anker": "projektierung-fa1-unterschrift-entfernen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 102
+    "zeile": 126
    },
    {
     "anker": "projektierung-fa1-unterschrift-oeffnen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 100
+    "zeile": 124
    },
    {
     "anker": "projektierung-fa1-unterschrift-pad",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 95
+    "zeile": 119
    },
    {
     "anker": "projektierung-fa1-unterschrift-uebernehmen",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 103
+    "zeile": 127
    },
    {
     "anker": "projektierung-fa1-zur-fa",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 220
+    "zeile": 260
    },
    {
     "anker": "projektierung-fa1-zurueck",
     "datei": "src/modules/projektierung/components/FaAbschnitt1.jsx",
-    "zeile": 190
+    "zeile": 229
    },
    {
     "anker": "projektierung-funktionen",
@@ -54471,7 +54481,7 @@
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
      "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3"
     ],
-    "ancresDeLaVue": 563,
+    "ancresDeLaVue": 565,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -55174,7 +55184,7 @@
      "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
      "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle"
     ],
-    "ancresDeLaVue": 563,
+    "ancresDeLaVue": 565,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -55227,7 +55237,7 @@
      "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
      "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle"
     ],
-    "ancresDeLaVue": 563,
+    "ancresDeLaVue": 565,
     "candidates": [
      {
       "anker": "machbarkeit.anfrage",
@@ -55727,7 +55737,7 @@
      "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragStatus#kontrolle",
      "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle"
     ],
-    "ancresDeLaVue": 563,
+    "ancresDeLaVue": 565,
     "candidates": [
      {
       "anker": "chefin-nachtrag",
