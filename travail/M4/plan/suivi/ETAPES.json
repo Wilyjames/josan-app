@@ -2511,6 +2511,21 @@
    "quoi": "projektierung:lesung_erweitert : au 1er Sipla lu en prod, valeurs 1.1/1.7/2.4-2.7/3.3 à PROJ ; 1er écart → clé AUS",
    "qui": "M6",
    "controle": "CTRL"
+  },
+  {
+   "apres": [],
+   "etat": "EN_COURS",
+   "heure": "",
+   "preuve": "",
+   "prevu": "",
+   "attendu": "",
+   "type": "etape",
+   "note": "",
+   "id": "SURV-FEIERTAG",
+   "phase": "Nuit 17.11",
+   "quoi": "lohn:feiertag_alteditor_kalender_1117 : au 1er clic + Feiertag réel en prod, relire l année (calendrier + jour, sans doublon) ; écart → AUS",
+   "qui": "M6",
+   "controle": "CTRL"
   }
  ]
 }

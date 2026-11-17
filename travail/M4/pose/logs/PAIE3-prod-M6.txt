@@ -1,0 +1,4 @@
+PAIE3 prod — M6 — 17.11.2026
+23:45:38Z read_from prod += lohn:azk_journal_berlintag_1117, lohn:feiertag_zusatz_behaelt_kalender_1117, lohn:feiertag_alteditor_kalender_1117 = an
+23:45:39Z carte 898 · md5 59a5b0fb8cfd · sha256 56256681eef5 = attendu CTRL paie3-898 IDENTIQUE
+OK M5 2y2s : comptage prod + code à la place du R9 (staging sans paie). Condition : 1er clic « + Feiertag » réel → relire l année ; écart → AUS.
