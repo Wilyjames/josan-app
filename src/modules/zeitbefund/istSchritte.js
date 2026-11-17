@@ -1,0 +1,60 @@
+// ============================================================
+//  17.11.2026 · LOHN-PRÜFUNG — DIE ISTZEIT DER LOHNBUCHHALTUNG HOLT DIE FEHLENDEN SCHRITTE NACH.
+//  Entscheid des Inhabers (17.11.2026) : « si le Lohnbuchhaltung met le Istzeit ça doit faire automatiquement
+//  toutes les étapes intermédiaires non faites, c.-à-d. bestätigen le Schicht, accepter le Durchführung usw. »
+//  Regeln (M6, 17.11.) : eigener Schalter, AUS ; nur die bestehenden Türen (bestaetigungRepository.antwort über
+//  `antwortDurchIstzeit` — die Wache urteilt dort nach dem Schreibrecht « Durchführung », das die Rolle lohn hat ;
+//  durchfuehrungRepository.setzen) — kein SQL ; der Grund steht im Verlauf (« durch Lohnbuchhaltung (Istzeit) ») ;
+//  ein Stand, den ein Mensch schon gesetzt hat, wird NIE überschrieben (nur « offen » wird nachgeholt) ;
+//  zweimal dieselbe Istzeit schreibt nichts zweimal ; nur die KÜNFTIGE Eingabe über den Kanal « lohn » —
+//  kein Nachholen des Oktobers durch Schreiben (das deckt die Lesung : lohn:ist_gilt_bestaetigt_1117).
+//  Ein Schritt, der scheitert (Recht, geschlossener Monat, Netz), nimmt die Istzeit nicht zurück : er steht im Bericht.
+//  Schalter lohn:ist_schritte_schreiben_1117 (app_config.read_from = "an") ; AUS = nichts, wie heute.
+// ============================================================
+import { lohnEntscheidAn } from "../../lib/lohnEntscheide1111.js";
+import { clean } from "../../lib/format.js";
+
+export const IST_SCHRITTE_SCHALTER = "lohn:ist_schritte_schreiben_1117";
+export const IST_SCHRITTE_GRUND = "durch Lohnbuchhaltung (Istzeit)";
+export function istSchritteAn() { return lohnEntscheidAn(IST_SCHRITTE_SCHALTER); }
+
+/** Die stellvertretende Bestätigung dieses Laufs : die Tür der Bestätigung lässt sie unter dem Schalter für die
+ *  Rolle « lohn » durch (sonst : Schreibrecht « Bestätigungen (stellvertretend) », wie bisher). */
+export function istSchrittBestaetigung(args, drole) {
+  return !!(istSchritteAn() && args && args.durchIstzeit === true && args.status === "bestaetigt" && args.stellvertretend === true && clean(drole) === "lohn");
+}
+
+/** Holt für die Zelle `ort` nach, was noch « offen » ist. Rendert `null` (AUS, anderer Kanal, Istzeit nicht
+ *  freigegeben) oder `{ bestaetigung, durchfuehrung }` mit « gesetzt » | « schon » | « fehler: … ». */
+export async function istSchritteNachholen({ ort, wert, kanal, akteur, rolle } = {}) {
+  if (!istSchritteAn() || kanal !== "lohn" || !ort || !wert || clean(wert.st) !== "ok" || !wert.von || !wert.bis) return null;
+  const [{ planungRepository }, { weekEinsaetze, schnappschuss }, { bestaetigungRepository }, { wochenStatus, sKey, alleSchichtenVon }, { durchfuehrungRepository }, { statusVon, dsKey }, { dayDate, isoDay }] = await Promise.all([
+    import("../../data/repositories/planung.js"), import("../../lib/woche.js"), import("../bestaetigung/repository.js"), import("../bestaetigung/logic.js"),
+    import("../durchfuehrung/repository.js"), import("../durchfuehrung/logic.js"), import("../../lib/dates.js")]);
+  const week = await planungRepository.readWeek(ort.weekTag);
+  const e = week ? weekEinsaetze(week).find((x) => x && x.id === `${ort.weekTag}_${ort.bi}_${ort.d}_${ort.pi}`) : null;
+  if (!e) return { bestaetigung: "fehler: Schicht nicht gefunden", durchfuehrung: "fehler: Schicht nicht gefunden" };
+  const out = {};
+  try {
+    const d = await bestaetigungRepository.list(week.tag);
+    const st = wochenStatus(week, d.conf, d.conf2).get(e.id);
+    if (st && st.st !== "offen") out.bestaetigung = "schon";
+    else {
+      await bestaetigungRepository.antwortDurchIstzeit({ tag: week.tag, name: e.name, monday: week.monday, schichtKey: sKey(e), status: "bestaetigt", grund: IST_SCHRITTE_GRUND,
+        quelle: "manuell", gesteTs: new Date().toISOString(), erfasstVon: clean(akteur), snap: schnappschuss(e, week.monday), alleSchichten: alleSchichtenVon(week, e.name),
+        zuweisungId: e.zuweisungId || null, maId: e.maId || null, baustelle: e.baustelle, ziel: { weekTag: week.tag, bi: e.block, tag: e.tag } });
+      out.bestaetigung = "gesetzt";
+    }
+  } catch (x) { out.bestaetigung = "fehler: " + clean(x && x.message); }
+  try {
+    const S = await durchfuehrungRepository.list();
+    if (statusVon(S, week.tag, e.name, dsKey(e)) !== "offen") out.durchfuehrung = "schon";
+    else {
+      const tagDate = dayDate(week.monday, e.tag);
+      await durchfuehrungRepository.setzen({ tag: week.tag, name: e.name, maId: e.maId || null, schichtKey: dsKey(e), status: "durchgefuehrt", notiz: IST_SCHRITTE_GRUND,
+        akteur: clean(akteur), rolle, baustelle: e.baustelle, schichtDatum: tagDate ? isoDay(tagDate) : null, gesehen: "offen" });
+      out.durchfuehrung = "gesetzt";
+    }
+  } catch (x) { out.durchfuehrung = "fehler: " + clean(x && x.message); }
+  return out;
+}
