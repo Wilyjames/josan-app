@@ -151,7 +151,7 @@ export async function dossierPdfBericht(pdfLib, eingabe, optionen = {}) {
   // ── 1. Chaque partie se prépare : ses pages propres (mesurées) et ses feuilles reprises ──
   const bau = {
     [TEIL.TABELLE31]: async () => ({ eigene: tabelle31Seiten(ctx, messen) }),
-    [TEIL.BLAETTER]: async () => { const r = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben, handschalter: (dossier.optionen || {}).handschalter, werte: plan.regelwerk ? plan.regelwerk.werte : undefined, lageplan: { planBytes: eingabe.planBytes, anlage: lageplanAnlage(modell, (dossier.zeichnungen || {})[0]) } }); merken(TEIL.BLAETTER, r); return { fremde: [await fremd(r.bytes)] }; },
+    [TEIL.BLAETTER]: async () => { const r = await blattPdf(pdfLib, plan.blaetter, { ...blattAngaben, handschalter: (dossier.optionen || {}).handschalter, werte: plan.regelwerk ? plan.regelwerk.werte : undefined, lageplan: { planBytes: eingabe.planBytes, anlage: lageplanAnlage(modell, (dossier.zeichnungen || {})[0]), zeichnungen: dossier.zeichnungen || null } }); merken(TEIL.BLAETTER, r); return { fremde: [await fremd(r.bytes)] }; },
     [TEIL.WARNSYSTEM]: async () => ({ eigene: warnsystemSeiten(ctx, messen) }),
     [TEIL.BEDARF]: async () => ({ eigene: bedarfSeiten(ctx, messen) }),
     [TEIL.FESTE_ABSPERRUNG]: async () => {

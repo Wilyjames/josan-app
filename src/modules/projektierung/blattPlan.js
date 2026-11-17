@@ -281,7 +281,7 @@ export function blattPlan(blatt, messen, optionen = {}) {
   const legende = LEGENDE[blatt.blattArt === "postenplan" ? "posten" : blatt.einschaltArt] || LEGENDE.handschalter;
   // La légende du schéma ne vaut que pour lui : avec le plan de voies, les symboles portent leur nom et leur km.
   if (!lp) absatz(legende, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
-  else absatz(`${LEGENDE_LAGEPLAN} (Anlage, Seite ${lp.seite}): ZFS = Sicherungsposten mit Handschalter (HFE) am Beginn der Annäherungsstrecke, WG = Warngeber, ZP = Zentrale. Die Symbole sind schematisch in den Lageplan eingetragen.`, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
+  else absatz(`${LEGENDE_LAGEPLAN} (Anlage, Seite ${lp.seite}): ZFS = Sicherungsposten mit Handschalter (HFE) am Beginn der Annäherungsstrecke, WG = Warngeber, ZP = Zentrale. ${lp.orte && Object.keys(lp.orte).length === Object.keys(LAGEPLAN_ORTE).length ? "Die Symbole stehen dort, wo sie im Lageplan eingezeichnet wurden." : lp.orte ? "Eingezeichnete Symbole stehen an ihrem Ort, die übrigen schematisch." : "Die Symbole sind schematisch in den Lageplan eingetragen."}`, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
 
   // ── ATWS Konfiguration ──
   const R0 = 327;

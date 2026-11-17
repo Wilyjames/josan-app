@@ -13,6 +13,8 @@
 //       maison posés dessus avec leur km, rien qui déborde — et le schéma,
 //       seul, quand il n'y a pas de plan ;
 //    ⑤ le cadre d'un plan numérisé : la part encrée de l'image, pas sa page.
+//    ⑥ les symboles posés par le planificateur dans la fonction Lageplan
+//       arrivent sur la feuille à la même place (image → page → découpe → plan droit).
 //  Tout est inventé : pages fabriquées ici avec pdf-lib.
 // ============================================================
 import { describe, it, expect } from "vitest";
@@ -21,7 +23,8 @@ import * as pdfLib from "pdf-lib";
 import { siplaSeiten, inhaltDrehungVon, tintenKasten, VORDRUCK_RAND } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { planen } from "../logic.js";
-import { lageplanAnlage, lageplanEinbetten, lageplanMass } from "../blattLageplan.js";
+import { ORT_VON_OBJEKT, lageplanAnlage, lageplanEinbetten, lageplanMass, lageplanOrte } from "../blattLageplan.js";
+import { zeichnen } from "../lageplan.js";
 import { blattPlan, LAGEPLAN, LAGEPLAN_ORTE, SYMBOL_MASS } from "../blattPlan.js";
 import { SYMBOL_BILD, symbolBytes, symbolUrl } from "../symbolBilder.js";
 import { blattPdf } from "../blatt.js";
@@ -355,5 +358,92 @@ describe("⑤ le cadre d'un plan numérisé, et les symboles", () => {
     }
     expect(symbolBytes("inconnu")).toBeNull();
     expect(symbolUrl("inconnu")).toBeNull();
+  });
+});
+
+describe("⑥ les places prises au dessin du planificateur (fonction Lageplan)", () => {
+  const blatt = blattVon();
+  const BILD = { breite: 1000, hoehe: 1414 };
+  const kmA = Math.min(blatt.links.beginnKm, blatt.rechts.beginnKm);
+  const kmB = Math.max(blatt.links.beginnKm, blatt.rechts.beginnKm);
+  // Le plan calé d'un bord à l'autre de l'image, sur une ligne à mi-hauteur.
+  const zeichnung = { seite: 1, bild: BILD, versatz: {}, referenzen: [{ x: 100, y: 700, km: kmA }, { x: 900, y: 700, km: kmB }] };
+  /** La page entière comme découpe : les fractions se lisent directement. */
+  const ganz = (drehung) => ({ nr: 1, drehung, feld: { links: 0, unten: 0, rechts: 595, oben: 842, seiteX: 0, seiteY: 0, seiteBreite: 595, seiteHoehe: 842 } });
+  const gezeichnet = zeichnen(blatt, zeichnung, BILD);
+  const objekt = (id) => gezeichnet.objekte.find((o) => o.id === id);
+
+  it("le dessin calé donne ses cinq symboles ; chacun garde sa place, plan droit", () => {
+    expect(gezeichnet.fehler).toBeNull();
+    const orte = lageplanOrte(blatt, zeichnung, ganz(0));
+    expect(Object.keys(orte).sort()).toEqual(Object.keys(ORT_VON_OBJEKT).sort());
+    for (const [ort, id] of Object.entries(ORT_VON_OBJEKT)) {
+      expect(orte[ort].x, ort).toBeCloseTo(objekt(id).x / BILD.breite, 6);
+      expect(orte[ort].y, ort).toBeCloseTo(objekt(id).y / BILD.hoehe, 6);
+    }
+    // Les deux postes sont aux deux bouts du calage, la Zentrale entre eux.
+    const xs = [orte.zfs_links.x, orte.zp.x, orte.zfs_rechts.x];
+    expect(Math.min(xs[0], xs[2])).toBeLessThan(xs[1]);
+    expect(Math.max(xs[0], xs[2])).toBeGreaterThan(xs[1]);
+  });
+
+  it("un plan couché : le point tourne avec lui (90, 180, 270)", () => {
+    const o = objekt(ORT_VON_OBJEKT.zp);
+    const u = o.x / BILD.breite; const unten = o.y / BILD.hoehe;
+    expect(lageplanOrte(blatt, zeichnung, ganz(90)).zp).toEqual({ x: expect.closeTo(1 - unten, 6), y: expect.closeTo(u, 6) });
+    expect(lageplanOrte(blatt, zeichnung, ganz(180)).zp).toEqual({ x: expect.closeTo(1 - u, 6), y: expect.closeTo(1 - unten, 6) });
+    expect(lageplanOrte(blatt, zeichnung, ganz(270)).zp).toEqual({ x: expect.closeTo(unten, 6), y: expect.closeTo(1 - u, 6) });
+  });
+
+  it("la découpe du plan : la place se compte dans la découpe ; un symbole hors d'elle n'est pas rendu", () => {
+    // La moitié gauche de la page seulement.
+    const halb = { nr: 1, drehung: 0, feld: { links: 0, unten: 0, rechts: 297.5, oben: 842, seiteX: 0, seiteY: 0, seiteBreite: 595, seiteHoehe: 842 } };
+    const orte = lageplanOrte(blatt, zeichnung, halb);
+    for (const [ort, id] of Object.entries(ORT_VON_OBJEKT)) {
+      const u = objekt(id).x / BILD.breite;
+      if (u <= 0.5) expect(orte[ort].x, ort).toBeCloseTo(u * 2, 6); else expect(orte && orte[ort], ort).toBeUndefined();
+    }
+    expect(Object.keys(orte).length).toBeGreaterThan(0);
+    expect(Object.keys(orte).length).toBeLessThan(5);
+  });
+
+  it("un symbole déplacé à la main suit sur la feuille", () => {
+    const verschoben = { ...zeichnung, versatz: { zentrale: { dx: 50, dy: -100 } } };
+    const vor = lageplanOrte(blatt, zeichnung, ganz(0)).zp;
+    const nach = lageplanOrte(blatt, verschoben, ganz(0)).zp;
+    expect(nach.x - vor.x).toBeCloseTo(50 / BILD.breite, 6);
+    expect(nach.y - vor.y).toBeCloseTo(-100 / BILD.hoehe, 6);
+  });
+
+  it("la légende de la feuille dit d'où viennent les places : schématiques, dessinées, ou en partie", () => {
+    const legende = (orte) => blattPlan(blatt, messen, { lageplan: { breite: 600, hoehe: 200, seite: 1, orte } }).elemente.filter((e) => e.t === "text").map((e) => e.text).join(" ");
+    expect(legende(null)).toContain("schematisch in den Lageplan eingetragen");
+    expect(legende(lageplanOrte(blatt, zeichnung, ganz(0)))).toContain("wo sie im Lageplan eingezeichnet wurden");
+    expect(legende({ zp: { x: 0.5, y: 0.5 } })).toContain("die übrigen schematisch");
+  });
+
+  it("rien à reprendre : pas de dessin, une autre page, pas de dimensions, plan non calé, pas de découpe", () => {
+    expect(lageplanOrte(blatt, null, ganz(0))).toBeNull();
+    expect(lageplanOrte(blatt, { ...zeichnung, seite: 2 }, ganz(0))).toBeNull();
+    expect(lageplanOrte(blatt, { ...zeichnung, seite: null }, ganz(0))).toBeNull();
+    expect(lageplanOrte(blatt, { ...zeichnung, bild: undefined }, ganz(0))).toBeNull();
+    expect(lageplanOrte(blatt, { ...zeichnung, referenzen: [zeichnung.referenzen[0]] }, ganz(0))).toBeNull();
+    expect(lageplanOrte(blatt, zeichnung, null)).toBeNull();
+    expect(lageplanOrte(blatt, zeichnung, { nr: 1, drehung: 0 })).toBeNull();
+    expect(lageplanOrte(null, zeichnung, ganz(0))).toBeNull();
+  });
+
+  it("de bout en bout : la feuille sort avec le dessin du planificateur, sans rien qui déborde", async () => {
+    const anlage = { seite: 1, drehung: 0, inhaltDrehung: 90, kasten: { x0: 200, y0: 100, x1: 400, y1: 700 } };
+    const doc = await PDFDocument.create();
+    const lp = await lageplanEinbetten(pdfLib, doc, { planBytes: await seiteMitPlan(), anlage });
+    expect(lp.feld).toMatchObject({ links: 196, rechts: 404, unten: 96, oben: 704, seiteBreite: 595, seiteHoehe: 842 });
+    const mit = await blattPdf(pdfLib, [blatt], { status: "entwurf", lageplan: { planBytes: await seiteMitPlan(), anlage, zeichnungen: { 0: zeichnung } } });
+    const ohne = await blattPdf(pdfLib, [blatt], { status: "entwurf", lageplan: { planBytes: await seiteMitPlan(), anlage } });
+    expect(mit.ueberlaeufe).toEqual([]);
+    expect(new TextDecoder().decode(mit.bytes.slice(0, 5))).toBe("%PDF-");
+    // Un dessin d'une autre page ne change rien à la feuille.
+    const fremd = await blattPdf(pdfLib, [blatt], { status: "entwurf", lageplan: { planBytes: await seiteMitPlan(), anlage, zeichnungen: { 0: { ...zeichnung, seite: 9 } } } });
+    expect(fremd.bytes.length).toBe(ohne.bytes.length);
   });
 });

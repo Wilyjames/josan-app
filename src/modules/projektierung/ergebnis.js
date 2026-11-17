@@ -15,7 +15,7 @@ import { qualifikationVon } from "./planKontrolle.js";
 /** Les octets de la feuille : les mêmes que « Blatt als PDF ». */
 export async function blattBytes(pdfLib, { dossier, plan, datei, angaben }) {
   const planBytes = datei && typeof datei.arrayBuffer === "function" ? await datei.arrayBuffer() : null;
-  const lageplan = { planBytes, anlage: lageplanAnlage(dossier.modell, (dossier.zeichnungen || {})[0]) };
+  const lageplan = { planBytes, anlage: lageplanAnlage(dossier.modell, (dossier.zeichnungen || {})[0]), zeichnungen: dossier.zeichnungen || null };
   return blattPdf(pdfLib, plan.blaetter, { ...angaben, handschalter: (dossier.optionen || {}).handschalter, werte: (plan.regelwerk || {}).werte, lageplan });
 }
 
