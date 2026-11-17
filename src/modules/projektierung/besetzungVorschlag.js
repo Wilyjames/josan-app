@@ -130,19 +130,31 @@ export function besetzungVorschlag({ schicht, weeks = [], ctxFuer = null, sipoAl
   // La semaine telle qu'elle serait après le geste : les postes ouverts en plus, sur une copie.
   const probe = { ...week, blocks: week.blocks.map((b, i) => (i === ort.bi && b ? { ...b, pers: (b.pers || []).map((z) => ({ ...z, perDay: (z.perDay || []).map((c) => ({ ...c })) })) } : b)) };
   positionenMutator(ort.bi, ort.tag, positionen)(probe);
-  const r = wochenVorschlag({ week: probe, ctxFuer, tage: [ort.tag], kaesten: [ort.bi] });
-  if (!r.gemessen) return { gemessen: false, grund: r.grund || "kontext_ungelesen" };
-  // Un poste de Sicherung ne se propose qu'à quelqu'un dont le titre est au registre et valable :
-  // la maison, elle, propose aussi quand aucun titre n'est enregistré (« un fichier muet ne
+  // Un poste de Sicherung ne se propose qu'à quelqu'un dont le titre est au registre et valable. La
+  // maison, elle, propose aussi quand AUCUN candidat libre ne porte le titre (« un fichier muet ne
   // déclasse personne ») — ici ce serait proposer un écart que l'Abgleich signalerait aussitôt.
-  const zeilen = r.zeilen.filter((z) => !z.virtuell).map((z) => {
-    const reihe = [z.vorschlag ? { name: z.vorschlag, fakten: z.fakten } : null, ...(z.alternativen || [])].filter((k) => k && k.fakten && k.fakten.schein === "ja");
+  // Un tel poste reste donc vide, ET il est retiré du brouillon avant de le rejouer : sinon la personne
+  // sans titre y resterait « prise » et manquerait au poste suivant, où elle est peut-être qualifiée.
+  const qualifiziert = (z) => [z.vorschlag ? { name: z.vorschlag, fakten: z.fakten } : null, ...(z.alternativen || [])].filter((k) => k && k.fakten && k.fakten.schein === "ja");
+  const ohneTitel = new Map();   // pi → la ligne du poste resté sans titulaire
+  let r = null;
+  for (let runde = 0; runde <= probe.blocks[ort.bi].pers.length; runde += 1) {
+    r = wochenVorschlag({ week: probe, ctxFuer, tage: [ort.tag], kaesten: [ort.bi] });
+    if (!r.gemessen) return { gemessen: false, grund: r.grund || "kontext_ungelesen" };
+    // UN poste par tour, le premier : ceux d'après ont pu perdre leur titulaire à cause de lui.
+    const z = r.zeilen.find((x) => !x.virtuell && x.vorschlag && !qualifiziert(x).length);
+    if (!z) break;
+    ohneTitel.set(z.pi, z);
+    probe.blocks[ort.bi].pers[z.pi].perDay[ort.tag].funktion = "";
+  }
+  const zeilen = [...r.zeilen.filter((z) => !z.virtuell), ...ohneTitel.values()].sort((a, b) => a.pi - b.pi).map((z) => {
+    const reihe = ohneTitel.has(z.pi) ? [] : qualifiziert(z);
     const erste = reihe[0] || null;
     return {
       funktion: z.funktion, vorschlag: erste ? erste.name : null,
       gruende: erste ? vorschlagGruende(erste.fakten, t).map((g) => g.text) : [],
       weitere: reihe.slice(1).map((k) => k.name),
-      offen: erste ? "" : offenText(z.vorschlag ? { offenGrund: OFFEN_GRUND.KEIN_NACHWEIS } : z, t),
+      offen: erste ? "" : offenText(ohneTitel.has(z.pi) ? { offenGrund: OFFEN_GRUND.KEIN_NACHWEIS } : z, t),
     };
   });
   const vorgeschlagen = zeilen.filter((z) => z.vorschlag).length;

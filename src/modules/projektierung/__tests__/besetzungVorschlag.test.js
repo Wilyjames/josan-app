@@ -131,6 +131,17 @@ describe("④ la proposition de la maison", () => {
     expect(r.zahl).toEqual({ offen: 3, vorgeschlagen: 3, leer: 0 });
     expect(r.zeilen[0].gruende).toContain("Nachweis gültig");
   });
+  it("un poste sans titulaire ne « prend » personne : celui qui porte le titre du poste suivant y est proposé", () => {
+    // Personne n'est posé, et personne ne porte le titre 150 : la maison proposerait quand même quelqu'un pour le 150 SA.
+    const weeks = woche([]);
+    // Seuls trois hommes sont libres, chacun titulaire d'un des postes suivants : celui que la maison poserait sur le 150 SA manquerait plus bas.
+    const drei = { mitarbeiter: STAMM.mitarbeiter.filter((m) => ["Emil Probe", "Bert Muster", "Cem Probe"].includes(m.name)) };
+    const ohne150 = () => ({ ...ctxFuer(), sd: drei, stammdaten: drei, namen: drei.mitarbeiter.map((m) => m.name), qualis: QUALIS.filter((q) => !q.fuerFunktionen.includes("150")) });
+    const r = besetzungVorschlag({ schicht: schichtVon(weeks), weeks, ctxFuer: ohne150, sipoAls425: false });
+    expect(r.zeilen.map((z) => [z.funktion.slice(0, 3), z.vorschlag])).toEqual([["150", null], ["400", "Emil Probe"], ["425", "Bert Muster"], ["425", "Cem Probe"]]);
+    expect(r.zeilen[0].offen).toBe("Niemand mit gültigem Nachweis für diese Funktion ist frei.");
+    expect(r.zahl).toEqual({ offen: 4, vorgeschlagen: 3, leer: 1 });
+  });
   it("personne ne porte le titre : le poste reste vide, avec la phrase de la maison", () => {
     const weeks = woche();
     const ohne = () => ({ ...ctxFuer(), qualis: QUALIS.filter((q) => !q.fuerFunktionen.includes("400")) });
