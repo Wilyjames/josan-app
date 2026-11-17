@@ -6,3 +6,5 @@ ajout ['kraftstoff:tage_vor_annehmen', 'ui:ln_zentrale_premium', 'zahlfeld:illis
 06:59:54Z PROD code b4d6a29b15 ; Current Version ID: f61a54fa-2901-40de-8b80-bc7f7a2c1d92 ; carte production read_from : 839 clés · md5 559cacbeba59
 06:59:56Z PROD 3 clés = an ; après : production read_from : 842 clés · md5 62ca571b00d8
 diff prod : ajout ['kraftstoff:tage_vor_annehmen', 'ui:ln_zentrale_premium', 'zahlfeld:illisible_zurueck'] perdu [] change []
+07:02:03Z err24 prod +2 : production 0.04 h : 0 lignes d'erreur (plafond 1000) ; hors filtre 0
+07:15:26Z err24 prod +15 : production 0.27 h : 0 lignes d'erreur (plafond 1000) ; hors filtre 0  ; carte production read_from : 842 clés · md5 62ca571b00d8
