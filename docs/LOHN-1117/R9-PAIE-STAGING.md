@@ -82,6 +82,9 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 - Nachweis PDF et AZK de P7 : une seule ligne ce jour-là. Les autres personnes du Kasten : identiques.
 - Connu, hors lot : l'ancienne impression Lohnabrechnung (App.jsx) compte encore les deux lignes.
 
+### 2.5b-bis `lohn:doppelzeile_einmal_1117`, suite (C2 : l'impression « Lohnabrechnung »)
+- P7, clé déjà AN : imprimer la Lohnabrechnung d'octobre (ancien écran Lohn) → la seconde ligne du 19.10 **n'est plus imprimée**, « Brutto gesamt » = le Brutto du Lohn-Monat. AUS : les deux lignes, comme avant.
+
 ### 2.5c `lohn:feiertag_im_urlaub_1117` (B3 : un férié dans un congé est un Feiertag) — mois d'essai : décembre 2026
 - P8 (Teilzeit) : Urlaub de décembre **9 jours → 8 jours** (= le compte de congés) ; le 25.12 devient **Feiertag** ; heures et euros du mois **inchangés**.
 - P8b (Minijob) : même règle, même argent.
@@ -142,6 +145,14 @@ Ce relevé est la référence : **après chaque allumage, tout ce qui n'est pas 
 - Au staging seulement : dans l'ANCIEN éditeur (Stammdaten › Zuschläge) ajouter « 01.11.2027 ». AUS : Lohn › Konditionen › Feiertage 2027 ne montre plus que ce jour, une Schicht du 01.01.2027 n'a plus de FZ. AN : **le calendrier 2027 est là, plus le jour ajouté** ; FZ du 01.01.2027 revenu.
 - Une année écrite par la porte neuve (un jour retiré) : identique AN / AUS. 2026 : identique.
 
+### 2.5d-quaterdecies `lohn:feiertag_alteditor_kalender_1117` (A1 de fond : l'ancien éditeur écrit le calendrier)
+- Au staging : dans l'ANCIEN éditeur (Stammdaten › Zuschläge) ajouter « 02.11.2027 ». AN : Lohn › Konditionen › Feiertage 2027 montre **le calendrier complet plus ce jour** ; FZ du 01.01.2027 présent. Ajouter ensuite « 03.11.2027 » : seul ce jour s'ajoute.
+- 2026 et toute année déjà écrite par la maison : inchangées.
+
+### 2.5d-quindecies `lohn:ln_versionen_marke_1117` (A2 : une version LN-ABGLEICH supprimée ne revient plus)
+- Au staging seulement : Stammdaten › Zuschläge, supprimer les trois versions LN-ABGLEICH (ÜZ, FZ 150 %, NZ 20–06), **recharger avec un second navigateur**. AUS : les trois sont revenues. AN : **elles restent supprimées** ; `app:stammdaten` porte `lnAbgleichRegeln` (vérifier que le champ est bien enregistré et relu — non prouvé en banc serveur).
+- Supprimer une règle de la maison : aucun champ en plus. Remettre ensuite le staging à la Sicherung.
+
 ### 2.5e `lohn:ist_schritte_schreiben_1117` (écriture : la saisie du Lohn rattrape les étapes) — session du rôle **Lohn**
 - P10 : dans Lohn, poser et **libérer** l'Istzeit 07:00–15:30 → la Bestätigung passe à « bestätigt » (en procuration, au nom de la personne du Lohn), la Durchführung à « durchgeführt » ; Verlauf : deux lignes avec le motif « durch Lohnbuchhaltung (Istzeit) ».
 - Reposer la même Istzeit, puis la corriger (15:45) : aucune nouvelle ligne de Bestätigung ni de Durchführung.
@@ -173,4 +184,4 @@ Tous les écarts constatés sont dans la liste, aucun autre ; le retour arrière
 
 ## Hors de ce R9 (pas encore corrigé)
 
-Décisions du propriétaire du 17.11 : l'Istzeit saisie avec la fin décalée de la pause continue telle quelle (rien à changer) ; les jours Büro d'octobre sont à saisir dans l'app par le Büro (pas de code). Reste ouvert (jeton App.jsx) : l'ancienne impression Lohnabrechnung pour C2 ; A2 ; l'ancien éditeur de Feiertage (A1 de fond). Q3 : pas de lot — la règle « qui libère une Istzeit » tient par les droits (banc q3-ist-freigabe-rechte) ; une garde serveur reste à décider par M6. VMA 25 € Büro / 8 € chantier : réglage de l'app (Lohn › Konditionen), posé par le propriétaire.
+Décisions du propriétaire du 17.11 : l'Istzeit saisie avec la fin décalée de la pause continue telle quelle (rien à changer) ; les jours Büro d'octobre sont à saisir dans l'app par le Büro (pas de code). Q3 : pas de lot — la règle « qui libère une Istzeit » tient par les droits (banc q3-ist-freigabe-rechte) ; une garde serveur reste à décider par M6. VMA 25 € Büro / 8 € chantier : réglage de l'app (Lohn › Konditionen), posé par le propriétaire.
