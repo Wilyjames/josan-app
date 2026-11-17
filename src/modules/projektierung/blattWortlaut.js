@@ -20,11 +20,15 @@
 export const EINSCHALTUNG_HFE = "HFE";
 export const EINSCHALTUNG_TD = "TD";
 export const WARNSIGNAL_WA2 = "WA2";
+/** La maison, écrite par défaut dans la colonne « Firma » des lignes Planer et Planprüfer (ordre du propriétaire, 17.11.2026). */
+export const FIRMA_VORGABE = "Josan GmbH";
 export const ZENTRALE_BEI_DEN_VERSICHERTEN = "bei den Versicherten";
 export const STOERSCHALL_SIEHE_SEITE_1 = "siehe 1. Seite";
 export const AUFTRAGSORT_FREIE_STRECKE = "Freie Strecke";
 
 /** La légende sous le dessin, selon ce qui déclenche le signal. */
+/** La légende du plan de voies repris du Sicherungsplan, avec les symboles de la maison posés dessus. */
+export const LEGENDE_LAGEPLAN = "Lageplanskizze";
 export const LEGENDE_HFE = "Schema: km-Achse maßstäblich. HFE = Sicherungsposten mit Handschalter am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere, ZP = Zentrale.";
 export const LEGENDE_TD = "Schema: km-Achse maßstäblich. TD = technische Detektion (Einschaltpunkt) am Beginn der Annäherungsstrecke, WG = Warngeber, je Richtung einer oder mehrere, ZP = Zentrale.";
 export const LEGENDE_SIPO = "Schema: km-Achse maßstäblich. Sipo = Sicherungsposten: Außenposten am Beginn der Annäherungsstrecke, Innenposten bei den Versicherten.";
