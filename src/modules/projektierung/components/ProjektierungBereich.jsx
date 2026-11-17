@@ -35,9 +35,9 @@ import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
-import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, unterschriftSetzen, dossierAnlegen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
+import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, unterschriftSetzen, dossierAnlegen, lageplanDateiSetzen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
-import { faAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
+import { faAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, lageplanBehaltenAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -135,6 +135,7 @@ import SonderAbschnitt from "./SonderAbschnitt.jsx";
 import RegelwerkEditor from "./RegelwerkEditor.jsx";
 import DossierListe from "./DossierListe.jsx";
 import { planBezug } from "../planBezug.js";
+import { LAGEPLAN_ABLAGE_TEXT, lageplanBehalten, lageplanHolen, lageplanSeitenVon, lageplanVergessen } from "../lageplanAblage.js";
 import { DOSSIER_FEHLER_SATZ } from "../hinweisTextDossier.js";
 import DossierPdfKnopf from "./DossierPdfKnopf.jsx";
 import WochenplanAbschnitt from "./WochenplanAbschnitt.jsx";
@@ -206,6 +207,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   const stand = useRef(null);
   const kette = useRef(Promise.resolve());
   const [datei, setDatei] = useState(null);
+  // La page du Lageplan gardée avec le dossier (clé lageplan_behalten) : `auszug` dit que `datei` est cette page, pas le plan entier.
+  const [auszug, setAuszug] = useState(false);
+  const [behaltenLaeuft, setBehaltenLaeuft] = useState(false);
   const [lesung, setLesung] = useState(null);
   const [liest, setLiest] = useState(false);
   const [zieht, setZieht] = useState(false);
@@ -288,8 +292,36 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); listeLaden(); return; }
       stand.current = r.stand;
       setSpeicher({ fehler: null, stand: r.stand });
-      setDossierRoh(r.dossier); setDatei(null); setLesung(null);
+      setDossierRoh(r.dossier); setDatei(null); setLesung(null); setAuszug(false);
+      // La page gardée se charge d'elle-même : le fichier n'a pas à être re-choisi. Sans clé, rien n'est lu.
+      if (lageplanBehaltenAn() && r.dossier && r.dossier.lageplanDatei) {
+        const g = await lageplanHolen(r.dossier.lageplanDatei);
+        if (g.fehler) { if (toast) toast(tt(LAGEPLAN_ABLAGE_TEXT[g.fehler])); }
+        else if (stand.current === r.stand) { setDatei(new File([g.bytes], g.name, { type: "application/pdf" })); setLesung({ unklar: 0, seitenzahl: g.seitenzahl }); setAuszug(true); }
+      }
     } catch { if (toast) toast(tt(SPEICHER_SATZ.nicht_frisch_gelesen)); }
+  }
+  /** Garde la page du Lageplan (celle qu'on regarde, et celles des dessins) au magasin de fichiers ; le dossier n'en porte que le renvoi. */
+  async function lageplanSeiteBehalten(seite) {
+    if (!dossier || !datei || auszug || behaltenLaeuft) return;
+    setBehaltenLaeuft(true);
+    try {
+      const seiten = [...new Set([...lageplanSeitenVon(dossier, dossier.modell), ...(Number.isInteger(seite) ? [seite] : [])])];
+      const r = await lageplanBehalten({ pdfLib: await import("pdf-lib"), planBytes: await datei.arrayBuffer(), dossier, seiten, zeit: jetzt() });
+      if (r.fehler) { if (toast) toast(tt(LAGEPLAN_ABLAGE_TEXT[r.fehler])); return; }
+      const d = lageplanDateiSetzen(dossier, { zeiger: r.zeiger, akteur, zeit: jetzt() });
+      if (d.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[d.fehler] || REFUS_SATZ[d.fehler] || hinweisText(d.fehler))); return; }
+      setDossier(d.dossier);
+      if (toast) toast(tt("Die Lageplan-Seite ist mit der Projektierung gespeichert."));
+    } finally { setBehaltenLaeuft(false); }
+  }
+  async function lageplanSeiteEntfernen() {
+    if (!dossier || !dossier.lageplanDatei || behaltenLaeuft) return;
+    const d = lageplanDateiSetzen(dossier, { zeiger: null, akteur, zeit: jetzt() });
+    if (d.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[d.fehler] || REFUS_SATZ[d.fehler] || hinweisText(d.fehler))); return; }
+    setDossier(d.dossier);
+    await lageplanVergessen(dossier.id);
+    if (auszug) { setDatei(null); setLesung(null); setAuszug(false); }
   }
   const imEntwurf = Boolean(dossier) && dossier.zustand === ZUSTAND.ENTWURF;
   const gesperrt = !imEntwurf;
@@ -343,7 +375,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         const aufgabe = pdfjs.getDocument({ data: new Uint8Array(bytes.slice(0)), verbosity: 0, ...(worker ? { worker } : {}) });
         try { return (await aufgabe.promise).numPages; } finally { try { await aufgabe.destroy(); } catch { /* déjà refermé */ } }
       });
-      setDatei(f);
+      setDatei(f); setAuszug(false);
       setLesung({ unklar: 0, seitenzahl });
     } catch { if (toast) toast(tt("Die Datei konnte nicht gelesen werden.")); }
   }
@@ -369,7 +401,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       setVorlage(null);
       await kette.current;
       stand.current = null;
-      setDatei(f);
+      setDatei(f); setAuszug(false);
       setDossier(r.dossier);
       setLesung({ unklar: unklareKaestchen.length, seitenzahl: seiten.length });
     } catch {
@@ -568,7 +600,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     setReiter(z.reiter);
   }
   const eintrag = dossier ? liste.find((e) => e.id === dossier.id) || null : null;
-  async function zurListe() { letzteProjektierung.merken(null); await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setReiter("uebersicht"); listeLaden(); }
+  async function zurListe() { letzteProjektierung.merken(null); await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setAuszug(false); setReiter("uebersicht"); listeLaden(); }
 
   const wochenplanTafel = <WochenplanTafel data={data} heute={heute} eintraege={liste} onOeffnen={oeffnen} oeffneZiel={oeffneZiel} geoeffnetId={dossier ? dossier.id : undefined} />;
   return (
@@ -650,6 +682,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           await kette.current;
           const r = await projektierungRepository.loeschen({ id: z.id, stand: { revision: z.revision, version: z.version, geaendert: z.geaendert }, grund, akteur, rolle: drole || null });
           if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); }
+          // Le dossier parti, sa page de Lageplan gardée part avec lui (sous la clé seulement ; sans fichier, rien ne se passe).
+          else if (lageplanBehaltenAn()) await lageplanVergessen(z.id);
           listeLaden();
         }}
         onNeuAufbauen={async () => { const r = await projektierungRepository.indexNeuAufbauen({ akteur, rolle: drole || null }); if (!r.fehler) setListe(r.eintraege || []); }} />}
@@ -753,6 +787,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         blattAngaben={blattOptionen(dossier, { firma: firma || "", haus, status: ausgabe })} />}
 
       {modus === "sipla" && aktiv === "lageplan" && plan && plan.blaetter.length > 0 && <LageplanAbschnitt modell={m} plan={plan} optionen={optionen} datei={datei} onDatei={planDateiWaehlen} anlagen={m.anlagen} seitenzahl={lesung ? lesung.seitenzahl : 0}
+        behalten={lageplanBehaltenAn() ? { zeiger: dossier.lageplanDatei || null, ausAuszug: auszug, laeuft: behaltenLaeuft, onBehalten: lageplanSeiteBehalten, onEntfernen: lageplanSeiteEntfernen } : null}
         blaetter={plan.blaetter} zeichnungen={zeichnungen} onZeichnungen={(z) => { const r = zeichnungenSetzen(dossier, { zeichnungen: z, akteur, zeit: jetzt() }); if (r.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[r.fehler] || REFUS_SATZ[r.fehler] || hinweisText(r.fehler))); } else setDossier(r.dossier); }} nurLesen={gesperrt} />}
 
       {modus === "lf" && <LfBereich toast={toast} firma={firma} />}

@@ -82,6 +82,15 @@ export function lesungErweitertAn() {
 }
 
 /**
+ * La page du Lageplan gardée avec le dossier (17.11.2026, lageplanAblage.js) : une clé à part, ÉTEINTE
+ * par défaut. Éteinte, rien ne se garde et rien ne se lit : le fichier se re-choisit, comme avant.
+ */
+export const SCHALTER_LAGEPLAN_BEHALTEN = "projektierung:lageplan_behalten";
+export function lageplanBehaltenAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_LAGEPLAN_BEHALTEN) === true; } catch { return false; }
+}
+
+/**
  * Toutes les Schichten de la Gültigkeit en un geste (17.11.2026, Baustein 2) : une clé à part,
  * ÉTEINTE par défaut. Éteinte, l'écran n'offre que la Schicht d'un jour, comme avant.
  */
