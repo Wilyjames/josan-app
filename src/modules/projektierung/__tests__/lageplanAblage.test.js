@@ -13,7 +13,9 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as pdfLib from "pdf-lib";
-import { LAGEPLAN_ABLAGE_FEHLER as F, LAGEPLAN_ABLAGE_TEXT, lageplanAuszug, lageplanBehalten, lageplanDateiId, lageplanHolen, lageplanSeitenVon, lageplanVergessen } from "../lageplanAblage.js";
+import * as ABLAGE from "../lageplanAblage.js";
+import { lageplanTueren } from "../lageplanAblage.js";
+import { LAGEPLAN_ABLAGE_FEHLER as F, LAGEPLAN_ABLAGE_TEXT, lageplanAuszug, lageplanBehalten, lageplanDateiId, lageplanHolen, lageplanSeitenVon } from "../lageplanAblage.js";
 import { dossierAnlegen, lageplanDateiSetzen, ZUSTAND } from "../dossier.js";
 import { siplaModell } from "../siplaModell.js";
 import { SCHALTER_LAGEPLAN_BEHALTEN, lageplanBehaltenAn } from "../schalter.js";
@@ -99,17 +101,18 @@ describe("② garder, relire, retirer", () => {
     // garder de nouveau remplace le même fichier
     await lageplanBehalten({ pdfLib, planBytes: await planPdf(), dossier, seiten: [2, 4] }, m.tueren);
     expect(m.dateien.size).toBe(1);
-    expect(await lageplanVergessen(dossier.id, m.tueren)).toEqual({ entfernt: true });
-    expect(m.dateien.size).toBe(0);
-    expect(await lageplanVergessen(dossier.id, m.tueren)).toEqual({ entfernt: false });
-    expect(await lageplanHolen(r.zeiger, m.tueren)).toEqual({ fehler: F.NICHT_DA });
+    // « Entfernen » ne retire que le renvoi du dossier : ce module n'a aucune porte de suppression, le fichier reste au magasin.
+    expect(Object.keys(await lageplanTueren()).sort()).toEqual(["getFileStand", "saveFile"]);
+    expect(Object.keys(ABLAGE).some((k) => /vergessen|entfernen|loeschen/i.test(k))).toBe(false);
+    expect(m.dateien.size).toBe(1);
+    expect((await lageplanHolen(r.zeiger, m.tueren)).bytes.length).toBeGreaterThan(0);
+    expect(await lageplanHolen({ dateiId: "pj-lageplan-inconnu" }, m.tueren)).toEqual({ fehler: F.NICHT_DA });
     expect(await lageplanHolen(null, m.tueren)).toEqual({ fehler: F.NICHT_DA });
   });
   it("un magasin qui refuse, une page trop lourde : rien n'est gardé et c'est dit", async () => {
     const dossier = dossierNeu();
     const kaputt = { saveFile: async () => { throw new Error("Keine Berechtigung"); }, getFileStand: async () => { throw new Error("réseau"); }, dateiEntfernen: async () => {} };
     expect(await lageplanBehalten({ pdfLib, planBytes: await planPdf(), dossier, seiten: [4] }, kaputt)).toMatchObject({ fehler: F.SPEICHER });
-    expect(await lageplanVergessen(dossier.id, kaputt)).toEqual({ entfernt: false });
     expect(await lageplanHolen({ dateiId: "x" }, kaputt)).toEqual({ fehler: F.NICHT_DA });
     // une page lourde : une image de bruit de 3 Mo collée sur la page
     const doc = await PDFDocument.create();
