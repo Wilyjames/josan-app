@@ -68,4 +68,4 @@ B44 42 I5 | FERMÉ par P57A (preuve 12f3082d96) | m3/t44-p57a-mqprofil-1116 @12f
 B44 42 P90 | CTRL CONFORME (PARTIEL assumé) | m3/t44-p90-1116 @f5a02971cc | chaîne 44 17f0f84d25 CONFORME | cueilli
 B44 42 P94 | CTRL CONFORME | m3/t44-p94-1116 @7fb915eabf (ln:sakra_aendern) | chaîne 44 17f0f84d25 CONFORME | cueilli
 T45 Gutschrift | SÛR paiea39-r ; CTRL lot2 vert | m3/t45-gutschrift-1117 @119255971c (lohn:gutschrift_personentage AUS) | fusion propre sur 2f2697d2fd, banc t45 + src/lib verts (666/666) 06:29Z, pas de rebase | cueillir APRÈS P54 (train 45)
-T45 Hinweis minimum | LIVRÉ éteint, RENDU f2c3 ; M5 reçu (efld), relecture paiea39-r puis CTRL | ma-b : m3/t45-urlaub-minimum-1117 @dc8e3c0e05 sur 2f2697d2fd, clé AUS | texte allemand validé sur la capture propriétaire avant allumage | à juger
+T45 Hinweis minimum | LIVRÉ éteint + delta M5 h72w (date min(aujourd hui, 31.12), non numérique = 0) | ma-b : m3/t45-urlaub-minimum-1117 @f91214d25c sur 2f2697d2fd, clé AUS, App.jsx 0 ligne | paiea39-r relit le delta, puis M5 porte à CTRL | à juger
