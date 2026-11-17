@@ -39,8 +39,16 @@ export async function blattPdf(pdfLib, blaetter, optionen = {}) {
 
   // Le plan de voies du Sicherungsplan, s'il est là : incrusté une fois, repris dans la zone de dessin de chaque feuille.
   const lp = await lageplanEinbetten(pdfLib, doc, optionen.lageplan);
-  blaetter.forEach((blatt, i) => {
-    const plan = blattPlan(blatt, messen, { ...optionen, nr: i + 1, von: blaetter.length, lageplan: lp ? { breite: lp.breite, hoehe: lp.hoehe, seite: lp.nr } : null });
+  const orte = optionen.lageplan && optionen.lageplan.orte ? optionen.lageplan.orte : null;
+  const plaene = blaetter.map((blatt, i) => blattPlan(blatt, messen, { ...optionen, nr: i + 1, von: blaetter.length, lageplan: lp ? { breite: lp.breite, hoehe: lp.hoehe, seite: lp.nr, orte: orte && orte[i] ? orte[i] : null } : null }));
+  // Les symboles de la maison (poste, Warngeber, Zentrale) : incrustés une fois, seulement si une feuille en porte.
+  const symbole = {};
+  const arten = [...new Set(plaene.flatMap((p) => p.elemente.filter((e) => e.t === "bild").map((e) => e.art)))];
+  if (arten.length) {
+    const { SYMBOL_BILD, symbolBytes } = await import("./symbolBilder.js");
+    for (const art of arten) if (SYMBOL_BILD[art]) symbole[art] = SYMBOL_BILD[art].typ === "png" ? await doc.embedPng(symbolBytes(art)) : await doc.embedJpg(symbolBytes(art));
+  }
+  plaene.forEach((plan, i) => {
     for (const u of plan.ueberlaeufe) ueberlaeufe.push({ blatt: i + 1, ...u });
     const page = doc.addPage([SEITE.breite, SEITE.hoehe]);
     const y = (oben) => SEITE.hoehe - oben;
@@ -62,8 +70,8 @@ export async function blattPdf(pdfLib, blaetter, optionen = {}) {
         const X = e.x; const Y = y(e.y + e.h);
         const lage = { 0: [X, Y, 0], 90: [X, Y + lp.seite.width * k, -90], 180: [X + lp.seite.width * k, Y + lp.seite.height * k, 180], 270: [X + lp.seite.height * k, Y, 90] }[d];
         page.drawPage(lp.seite, { x: lage[0], y: lage[1], xScale: k, yScale: k, rotate: pdfLib.degrees(lage[2]) });
-      } else if (e.t === "kreis") {
-        page.drawCircle({ x: e.x, y: y(e.y), size: e.r, color: e.fill ? farbe(e.fill) : undefined, borderColor: farbe("schwarz"), borderWidth: 0.5 });
+      } else if (e.t === "bild") {
+        if (symbole[e.art]) page.drawImage(symbole[e.art], { x: e.x, y: y(e.y + e.h), width: e.w, height: e.h });
       } else if (e.t === "text") {
         const s = druckbar(e.text);
         const schrift = e.fett ? fett : normal;

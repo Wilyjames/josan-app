@@ -20,11 +20,11 @@
 //    · tant que le dossier n'est pas contrôlé, la feuille porte « ENTWURF ».
 //  Les signatures ne sont jamais fabriquées : la colonne reste vide.
 // ============================================================
-import { kmText, schema, schemaGleise } from "./schema.js";
+import { kmText, schema } from "./schema.js";
 import { istEntwurf } from "./ausgabeStatus.js";
 import { einschaltstellenVon } from "./weichen.js";
 import {
-  AUFTRAGSORT_FREIE_STRECKE, EINSCHALTUNG_HFE, EINSCHALTUNG_TD,
+  AUFTRAGSORT_FREIE_STRECKE, EINSCHALTUNG_HFE, EINSCHALTUNG_TD, FIRMA_VORGABE, LEGENDE_LAGEPLAN, WARNSIGNAL_WA2,
   LEGENDE_HFE as W_LEGENDE_HFE, LEGENDE_SIPO as W_LEGENDE_SIPO, LEGENDE_TD as W_LEGENDE_TD,
 } from "./blattWortlaut.js";
 
@@ -40,9 +40,16 @@ const oderStrich = (t) => (t == null || String(t).trim() === "" ? LEER : t);
 const meterText = (b) => (b.links.annaeherungsstreckeM === b.rechts.annaeherungsstreckeM
   ? String(b.links.annaeherungsstreckeM) : `${b.links.annaeherungsstreckeM} / ${b.rechts.annaeherungsstreckeM}`);
 
-/** La place du plan de voies sur la feuille : de sa légende (y 114) au tableau « ATWS Konfiguration » (y 316),
- *  à droite d'un schéma dont l'axe des km garde au moins `achseMin` points. */
-export const LAGEPLAN = Object.freeze({ oben: 118, hoehe: 188, achseMin: 188, namenSchmal: 170, namenBreit: 240 });
+/** La place du plan de voies sur la feuille (17.11.2026, le propriétaire devant les feuilles de la maison :
+ *  « tout ce qui est fait sur le schéma doit être superposé sur le Lageplan ») : toute la zone de dessin,
+ *  de l'en-tête à la remarque. Le plan y garde ses proportions, centré ; le schéma synthétique ne se
+ *  dessine plus que sans plan. */
+export const LAGEPLAN = Object.freeze({ links: 19, rechts: 823, oben: 109, hoehe: 156 });
+/** Où la maison pose ses symboles sur le plan quand personne ne les a déplacés : en parts de la largeur
+ *  et de la hauteur du plan (postes aux deux bouts, Warngeber de part et d'autre, Zentrale au milieu). */
+export const LAGEPLAN_ORTE = Object.freeze({ zfs_links: { x: 0.07, y: 0.42 }, wg_links: { x: 0.36, y: 0.42 }, zp: { x: 0.5, y: 0.42 }, wg_rechts: { x: 0.64, y: 0.42 }, zfs_rechts: { x: 0.93, y: 0.42 } });
+/** Hauteur d'un symbole sur le plan (points), et sa largeur par rapport à sa hauteur (symbolBilder.js). */
+export const SYMBOL_MASS = Object.freeze({ zfs: { hoehe: 42, verhaeltnis: 87 / 147 }, wg: { hoehe: 32, verhaeltnis: 170 / 256 }, zp: { hoehe: 32, verhaeltnis: 92 / 125 } });
 
 /** La largeur d'une ligne de l'étiquette sous un poste (« ZFS … », « km … »). */
 const PERSON_BREITE = 84;
@@ -125,15 +132,11 @@ export function blattPlan(blatt, messen, optionen = {}) {
     if (z.length > zeilen) ueberlaeufe.push({ feld: feld || "absatz", text: String(wert) });
     z.slice(0, zeilen).forEach((s, i) => text(s, x, y + i * (size + 1.6), { size, fett, farbe, anker, max, feld }));
   };
-  const kreis = (x, y, r, mehr = {}) => el.push({ t: "kreis", x, y, r, ...mehr });
   /** Le personnage de la feuille de la maison : poste avec émetteur (ZFS), debout au bord de la voie. */
+  const bildEl = (art, x, y, w, h) => el.push({ t: "bild", art, x, y, w, h });
   const person = (x, y, etikett) => {
-    kreis(x, y + 3, 2.6, { fill: "schwarz" });
-    linie(x, y + 6, x, y + 15, { breite: 1.4 });
-    linie(x, y + 15, x - 3, y + 22, { breite: 1.2 });
-    linie(x, y + 15, x + 3, y + 22, { breite: 1.2 });
-    linie(x, y + 9, x + 5, y + 12, { breite: 1 });
-    rect(x + 4.5, y + 10.5, 3.5, 3.5, { fill: "rot", strich: 0.4 });
+    // Le poste de la feuille de la maison : l'homme qui porte l'émetteur (symbolBilder.js), 24 points de haut.
+    bildEl("zfs", x - 12 * SYMBOL_MASS.zfs.verhaeltnis, y - 1.5, 24 * SYMBOL_MASS.zfs.verhaeltnis, 24);
     // Un nom trop long pour une ligne prend SA ligne suivante : le km écrit dessous descend d'autant,
     // il n'est jamais recouvert (« ZFS Prellbock Gleis 22G109 » puis « km 71,320 »).
     const reihen = [];
@@ -178,42 +181,49 @@ export function blattPlan(blatt, messen, optionen = {}) {
   zelle(316, 83, 210, 11, "Arbeitsstellenausdehnung", { fett: true, size: 8 });
   zelle(316, 94, 210, 12, `${zahlText(blatt.ausdehnungM)} m`, { size: 8.5 });
 
-  // ── Le plan de voies du Sicherungsplan, à droite, comme sur la feuille de la maison ──
-  // Il prend toute la hauteur libre à droite, du haut du dessin jusqu'au tableau « ATWS Konfiguration »
-  // (la légende du schéma lui cède sa place et descend sous les noms de voie). Le schéma (km,
-  // Annäherungsstrecken) garde la gauche : sa colonne de noms se resserre quand tous les noms y tiennent.
+  // ── Le plan de voies du Sicherungsplan, dans toute la zone de dessin, comme sur la feuille de la maison ──
+  // Les symboles de la maison (poste avec émetteur, Warngeber, Zentrale) sont posés DESSUS, chacun avec
+  // son km : ce que le schéma synthétique montrait est ici sur le vrai plan. Sans plan, le schéma reste.
   const lp = optionen.lageplan && optionen.lageplan.breite > 0 && optionen.lageplan.hoehe > 0 ? optionen.lageplan : null;
-  let schemaBreite = 788;
-  let namenBreite = null;
   if (lp) {
-    const tient = (s, max) => { if (messen(s, KLEINSTE_SCHRIFT, true) <= max) return true; const z = umbrechen(s, max, KLEINSTE_SCHRIFT, true, messen); return z.length === 2 && z.every((t) => messen(t, KLEINSTE_SCHRIFT, true) <= max); };
-    namenBreite = schemaGleise(blatt).liste.every((g) => tient(kurzGleis(g.name) ?? "", LAGEPLAN.namenSchmal)) ? LAGEPLAN.namenSchmal : LAGEPLAN.namenBreit;
-    const platz = 815 - (27 + namenBreite + 26 + LAGEPLAN.achseMin + 30 + 14);
-    const k = Math.min(platz / lp.breite, LAGEPLAN.hoehe / lp.hoehe);
+    const k = Math.min((LAGEPLAN.rechts - LAGEPLAN.links) / lp.breite, LAGEPLAN.hoehe / lp.hoehe);
     const w = lp.breite * k; const h = lp.hoehe * k;
-    const x = 815 - w; const y = LAGEPLAN.oben + (LAGEPLAN.hoehe - h) / 2;
-    schemaBreite = x - 27 - 14;
+    const x = (LAGEPLAN.links + LAGEPLAN.rechts) / 2 - w / 2; const y = LAGEPLAN.oben + (LAGEPLAN.hoehe - h) / 2;
     el.push({ t: "hintergrund", x, y, w, h });
-    rect(x, y, w, h, { strich: 0.5 });
-    text(`Lageplanskizze (Anlage, Seite ${lp.seite}) · Posten schematisch eingetragen`, x + w / 2, LAGEPLAN.oben - 4, { size: 5.5, anker: "m", farbe: "dunkelgrau", max: Math.max(w, 150), feld: "lageplan" });
-    // Les postes aux deux bouts et la Zentrale au milieu, comme la maison les pose sur son plan.
     if (blatt.blattArt !== "postenplan" && ["handschalter", "technisch"].includes(blatt.einschaltArt)) {
       const td = blatt.einschaltArt === "technisch";
-      const kurz = td ? "TD" : "ZFS";
-      const my = y + h / 2 - 12;
-      for (const px of [x + 9, x + w - 9]) {
-        if (td) { rect(px - 3, my + 8, 6, 6, { fill: "rot", strich: 0.6 }); rect(px - 8, my + 16, 16, 6, { fill: "weiss", strich: 0 }); text(kurz, px, my + 21, { size: 5.5, fett: true, anker: "m" }); }
-        else person(px, my, kurz);
-      }
-      // La Zentrale : à cheval sur le bord bas du plan, pour ne couvrir ni son titre ni ses voies.
-      rect(x + w / 2 - 12, y + h - 5, 24, 10, { fill: "gelb", strich: 0.8 });
-      text("ZP", x + w / 2, y + h + 2.5, { size: 6.5, fett: true, anker: "m" });
+      const orte = { ...LAGEPLAN_ORTE, ...(lp.orte || {}) };
+      // Une étiquette : fond blanc, pour rester lisible sur les voies du plan.
+      const etikett = (cx, oben, zeilen) => zeilen.filter(Boolean).forEach((z, i) => {
+        const fett = i === 0; const size = fett ? 6.5 : 5.2;
+        const b = messen(z, size, fett) + 3;
+        rect(cx - b / 2, oben + i * 6.6, b, 6.2, { fill: "weiss", strich: 0 });
+        text(z, cx, oben + 5 + i * 6.6, { size, fett, anker: "m" });
+      });
+      const symbol = (art, id, zeilen) => {
+        const o = orte[id]; const m = SYMBOL_MASS[art];
+        const sh = Math.min(m.hoehe, h * 0.5); const sw = sh * m.verhaeltnis;
+        // Le symbole et son étiquette restent dans le cadre de la zone de dessin, même posés au bord du plan.
+        const cx = Math.min(LAGEPLAN.rechts - sw / 2 - 2, Math.max(LAGEPLAN.links + sw / 2 + 2, x + o.x * w));
+        const oben = Math.min(LAGEPLAN.oben + LAGEPLAN.hoehe - sh - 14, Math.max(LAGEPLAN.oben, y + o.y * h - sh / 2));
+        if (art === "td") rect(cx - 4, oben + sh / 2 - 4, 8, 8, { fill: "rot", strich: 0.6 });
+        else bildEl(art, cx - sw / 2, oben, sw, sh);
+        etikett(cx, oben + sh + 0.8, zeilen);
+      };
+      const kmZeile = (km) => (km == null ? null : `km ${kmText(km)}`);
+      symbol(td ? "td" : "zfs", "zfs_links", [td ? "TD" : "ZFS", kmZeile(blatt.links.beginnKm)]);
+      symbol(td ? "td" : "zfs", "zfs_rechts", [td ? "TD" : "ZFS", kmZeile(blatt.rechts.beginnKm)]);
+      symbol("wg", "wg_links", ["WG", kmZeile(blatt.links.km)]);
+      symbol("wg", "wg_rechts", ["WG", kmZeile(blatt.rechts.km)]);
+      const zentraleKm = optionen.handschalter && optionen.handschalter.zentraleKm ? optionen.handschalter.zentraleKm[(optionen.nr || 1) - 1] : null;
+      symbol("zp", "zp", ["ZP", typeof zentraleKm === "number" ? kmZeile(zentraleKm) : null]);
     }
   }
 
-  // ── Le schéma des voies ──
-  const bild = schema(blatt, { x: 27, y: 112, w: schemaBreite, h: 150, namenBreite });
-  if (bild.fehler) text("Schema nicht darstellbar: km fehlt", 27 + schemaBreite / 2, 190, { anker: "m", farbe: "rot" });
+  // ── Le schéma des voies : seulement sans plan de voies ──
+  const bild = lp ? null : schema(blatt, { x: 27, y: 112, w: 788, h: 150 });
+  if (!bild) { /* le plan de voies tient la zone de dessin */ }
+  else if (bild.fehler) text("Schema nicht darstellbar: km fehlt", 27 + 788 / 2, 190, { anker: "m", farbe: "rot" });
   else {
     for (const m of bild.marken) linie(m.x, bild.oben + 11, m.x, bild.achse.y - 4, { breite: 0.4, farbe: "dunkelgrau", gestrichelt: true });
     for (const g of bild.gleise) {
@@ -268,9 +278,9 @@ export function blattPlan(blatt, messen, optionen = {}) {
   rect(27, 268, 420, 40, { strich: 0.8 });
   absatz(blatt.bemerkung, 31, 278, 412, { size: 7, fett: true, zeilen: 4, feld: "bemerkung" });
   const legende = LEGENDE[blatt.blattArt === "postenplan" ? "posten" : blatt.einschaltArt] || LEGENDE.handschalter;
-  // Avec le plan de voies, la légende descend sous les noms de voie, à gauche de l'axe des km.
-  if (lp) absatz(legende, 31, 236, namenBreite - 6, { size: 5.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
-  else absatz(legende, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
+  // La légende du schéma ne vaut que pour lui : avec le plan de voies, les symboles portent leur nom et leur km.
+  if (!lp) absatz(legende, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
+  else absatz(`${LEGENDE_LAGEPLAN} (Anlage, Seite ${lp.seite}): ZFS = Sicherungsposten mit Handschalter (HFE) am Beginn der Annäherungsstrecke, WG = Warngeber, ZP = Zentrale. Die Symbole sind schematisch in den Lageplan eingetragen.`, 455, 278, 355, { size: 6.5, zeilen: 4, farbe: "dunkelgrau", feld: "legende" });
 
   // ── ATWS Konfiguration ──
   const R0 = 327;
@@ -314,7 +324,10 @@ export function blattPlan(blatt, messen, optionen = {}) {
   text("Art der Einschaltung:", 432, R0 + 6 * H + 8, { size: 8, anker: "r" });
   text("HFE", 438, R0 + 6 * H + 8, { size: 8 }); kasten(456, R0 + 6 * H + 1, blatt.einschaltung === EINSCHALTUNG_HFE);
   text("TD", 474, R0 + 6 * H + 8, { size: 8 }); kasten(488, R0 + 6 * H + 1, blatt.einschaltung === EINSCHALTUNG_TD);
-  rechts(7, "Warnsignal:", blatt.warnsignal);
+  // « Warnsignal » : une case cochée, comme sur la feuille de la maison (jamais une valeur inventée : sans signal, un trait).
+  text("Warnsignal:", 432, R0 + 7 * H + 8, { size: 8, anker: "r" });
+  if (blatt.warnsignal) { text(blatt.warnsignal, 438, R0 + 7 * H + 8, { size: 8, max: 34, feld: "Warnsignal:" }); kasten(blatt.warnsignal === WARNSIGNAL_WA2 ? 458 : 476, R0 + 7 * H + 1, true); }
+  else text(LEER, 438, R0 + 7 * H + 8, { size: 8 });
   rechts(8, "Warnsignalpegel bis:", zahlText(blatt.warnsignalpegelDbA), "dB(A)");
   linie(27, R0 + 10 * H, 505, R0 + 10 * H, { breite: 0.8 });
   text("Besonderheiten:", 199, R0 + 10 * H + 12, { size: 8, anker: "r" });
@@ -344,7 +357,9 @@ export function blattPlan(blatt, messen, optionen = {}) {
     const y = 475 + i * 24;
     zelle(27, y, 73, 24, rolle, { fett: true, size: rolle.length > 12 ? 6 : 8.5, feld: rolle });
     const w = wer || {};
-    [w.firma, w.name, w.datum, ""].forEach((v, k) => zelle(spalten[k][0], y, spalten[k][1], 24, v, { size: 8.5, feld: `${rolle}_${spalten[k][2]}` }));
+    // « Firma » : la maison par défaut sur les lignes Planer et Planprüfer (17.11.2026) ; nom, date et signature ne sont jamais fabriqués.
+    const firma = w.firma || (i < 2 ? FIRMA_VORGABE : "");
+    [firma, w.name, w.datum, ""].forEach((v, k) => zelle(spalten[k][0], y, spalten[k][1], 24, v, { size: 8.5, feld: `${rolle}_${spalten[k][2]}` }));
   });
   rect(512, 464, 150, 107, { strich: 1.4 });
   rect(662, 464, 151, 107, { strich: 1.4 });

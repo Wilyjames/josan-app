@@ -26,7 +26,8 @@ const drehungVon = (winkel) => (((Math.round((winkel || 0) / 90) * 90) % 360) + 
  */
 export function lageplanAnlage(modell, zeichnung = null) {
   const anlagen = ((modell && modell.anlagen) || []).filter((a) => a && Number.isInteger(a.seite));
-  const von = (a) => ({ seite: a.seite, drehung: drehungVon(a.drehung), inhaltDrehung: drehungVon(a.inhaltDrehung), kasten: kastenOk(a.inhaltKasten) ? a.inhaltKasten : null });
+  // Le cadre des images du plan (un plan collé) est plus juste que celui de tout le dessin : il prime.
+  const von = (a) => ({ seite: a.seite, drehung: drehungVon(a.drehung), inhaltDrehung: drehungVon(a.inhaltDrehung), kasten: kastenOk(a.bildKasten) ? a.bildKasten : kastenOk(a.inhaltKasten) ? a.inhaltKasten : null });
   // La page que le planificateur a choisie prime.
   if (zeichnung && Number.isInteger(zeichnung.seite)) {
     const a = anlagen.find((x) => x.seite === zeichnung.seite);

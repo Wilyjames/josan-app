@@ -9,18 +9,21 @@
 //       point étiré) n'est pas prise pour un dessin ;
 //    ② quelle page est le plan de voies (blattLageplan.js) ;
 //    ③ l'incrustation : la page d'origine, découpée à son cadre ;
-//    ④ la feuille : le plan à droite, le schéma à gauche, rien qui déborde —
-//       et la feuille d'avant, à l'élément près, quand il n'y a pas de plan.
+//    ④ la feuille : le plan dans toute la zone de dessin, les symboles de la
+//       maison posés dessus avec leur km, rien qui déborde — et le schéma,
+//       seul, quand il n'y a pas de plan ;
+//    ⑤ le cadre d'un plan numérisé : la part encrée de l'image, pas sa page.
 //  Tout est inventé : pages fabriquées ici avec pdf-lib.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { Buffer } from "node:buffer";
 import * as pdfLib from "pdf-lib";
-import { siplaSeiten, inhaltDrehungVon, VORDRUCK_RAND } from "../siplaLesen.js";
+import { siplaSeiten, inhaltDrehungVon, tintenKasten, VORDRUCK_RAND } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { planen } from "../logic.js";
 import { lageplanAnlage, lageplanEinbetten, lageplanMass } from "../blattLageplan.js";
-import { blattPlan, LAGEPLAN } from "../blattPlan.js";
+import { blattPlan, LAGEPLAN, LAGEPLAN_ORTE, SYMBOL_MASS } from "../blattPlan.js";
+import { SYMBOL_BILD, symbolBytes, symbolUrl } from "../symbolBilder.js";
 import { blattPdf } from "../blatt.js";
 import { schulfall } from "./siplaFixture.js";
 
@@ -179,78 +182,97 @@ describe("④ la feuille", () => {
     expect(ohne.elemente.some((e) => e.t === "text" && /Lageplanskizze/.test(e.text))).toBe(false);
   });
 
-  it("avec plan : le plan à droite, à ses proportions, dans la zone de dessin ; sa légende, deux ZFS, la ZP", () => {
+  // 17.11.2026, le propriétaire devant les feuilles de la maison : « tout ce qui est fait sur le schéma doit
+  // être superposé sur le Lageplan, exactement avec les mêmes symboles (un homme qui porte le Anlage…) ».
+  it("avec plan : il tient toute la zone de dessin, à ses proportions, centré ; le schéma ne se dessine plus", () => {
     const plan = blattPlan(blattVon(), messen, { lageplan: LP });
     const bilder = plan.elemente.filter((e) => e.t === "hintergrund");
     expect(bilder).toHaveLength(1);
     const [b] = bilder;
+    expect(LAGEPLAN).toEqual({ links: 19, rechts: 823, oben: 109, hoehe: 156 });
     expect(b.w / b.h).toBeCloseTo(720 / 380, 6);
-    // Toute la hauteur libre à droite : de sa légende jusqu'au tableau « ATWS Konfiguration » (y 316).
-    expect(LAGEPLAN).toEqual({ oben: 118, hoehe: 188, achseMin: 188, namenSchmal: 170, namenBreit: 240 });
-    expect(b.w).toBeCloseTo(356.21, 1);            // 720 × 380 : la hauteur commande (188 ÷ 380)
-    expect(b.h).toBeCloseTo(188, 6);
-    expect(b.x + b.w).toBeCloseTo(815, 6);
-    expect(b.y).toBeCloseTo(118, 6);
-    expect(b.y + b.h).toBeLessThanOrEqual(306 + 1e-9);
-    // La Zentrale posée sur son bord bas ne touche pas le tableau.
-    const zp = plan.elemente.filter((e) => e.t === "rect" && e.fill === "gelb" && e.y > 250);
-    expect(zp).toHaveLength(1);
-    expect(zp[0].y + zp[0].h).toBeLessThan(316);
+    expect(b.h).toBeCloseTo(156, 6);                       // 720 × 380 : la hauteur commande
+    expect(b.x + b.w / 2).toBeCloseTo((19 + 823) / 2, 6);
+    expect(b.y).toBeCloseTo(109, 6);                       // sous l'en-tête (106)
+    expect(b.y + b.h).toBeLessThanOrEqual(265 + 1e-9);     // la remarque commence à 268
     const texte = plan.elemente.filter((e) => e.t === "text").map((e) => e.text);
-    expect(texte).toContain("Lageplanskizze (Anlage, Seite 20) · Posten schematisch eingetragen");
-    expect(texte.filter((t) => t === "ZFS")).toHaveLength(2);
-    expect(texte.filter((t) => t === "ZP").length).toBeGreaterThanOrEqual(2);       // celle du schéma, celle du plan
+    expect(texte.some((t) => t.startsWith("Lageplanskizze (Anlage, Seite 20): ZFS = "))).toBe(true);
+    // Plus rien du schéma : ni axe des km, ni « Annäherungsstrecke … m » en bleu, ni sa légende.
+    expect(texte.some((t) => /^Schema: /.test(t))).toBe(false);
+    expect(plan.elemente.some((e) => e.t === "text" && e.farbe === "blau")).toBe(false);
+    expect(plan.elemente.some((e) => e.t === "rect" && e.fill === "gelb")).toBe(false);
     expect(plan.ueberlaeufe).toEqual([]);
   });
 
-  it("avec plan : le schéma se serre à gauche, ses km restent ceux de la feuille sans plan", () => {
+  it("avec plan : les symboles de la maison dessus — deux postes, deux Warngeber, la Zentrale, chacun avec son km", () => {
     const b = blattVon();
-    const ohne = blattPlan(b, messen);
-    const mit = blattPlan(b, messen, { lageplan: LP });
-    const bild = mit.elemente.find((e) => e.t === "hintergrund");
-    const kmVon = (plan) => plan.elemente.filter((e) => e.t === "text" && /^(km )?\d+,\d{3}/.test(e.text)).map((e) => e.text);
-    expect(kmVon(mit)).toEqual(kmVon(ohne));
-    // Aucune ligne du schéma ne passe sous le plan.
-    const linien = mit.elemente.filter((e) => e.t === "linie" && e.y1 > 124 && e.y1 < 262 && e.y2 > 124 && e.y2 < 262);
-    expect(linien.length).toBeGreaterThan(0);
-    for (const l of linien) if (Math.max(l.x1, l.x2) > bild.x) expect(Math.min(l.x1, l.x2), "une ligne à droite du bord du plan appartient au plan").toBeGreaterThanOrEqual(bild.x - 1e-9);
-  });
-
-  it("avec plan : la légende du schéma lui cède sa place et descend sous les noms de voie", () => {
-    const legende = (plan) => plan.elemente.find((e) => e.t === "text" && /^Schema: /.test(e.text));
-    const ohne = legende(blattPlan(blattVon(), messen));
-    const mit = legende(blattPlan(blattVon(), messen, { lageplan: LP }));
-    expect([ohne.x, ohne.y]).toEqual([455, 278]);
-    expect([mit.x, mit.y]).toEqual([31, 236]);
-    const bild = blattPlan(blattVon(), messen, { lageplan: LP }).elemente.find((e) => e.t === "hintergrund");
-    expect(mit.x + 170).toBeLessThan(bild.x);
-  });
-
-  it("des noms de voie trop longs pour la colonne resserrée : elle garde ses 240 points, le plan cède de la largeur", () => {
-    const lang = "9999-1, von Musterstadt Hauptbahnhof Nordkopf über Abzweig Beispielheim Süd nach Beispielheim Güterbahnhof Westseite Gleisgruppe";
-    const b = planen(siplaModell(schulfall({ ngl1: { name: lang } }))).blaetter[0];
-    const plan = blattPlan(b, messen, { lageplan: { breite: 715, hoehe: 90, seite: 17 } });
-    expect(plan.elemente.find((e) => e.t === "hintergrund").w).toBeCloseTo(290, 6);
-    expect(plan.ueberlaeufe).toEqual(blattPlan(b, messen).ueberlaeufe);
-  });
-
-  it("zone courte sur l'axe : les Warngeber s'écartent de la Zentrale, sans plan comme avec", () => {
-    const b = planen(siplaModell(schulfall({ ngl1: { km: "von km 12,400 bis km 12,410" } }))).blaetter[0];
-    for (const optionen of [{}, { lageplan: LP }]) {
-      const gelb = blattPlan(b, messen, optionen).elemente.filter((e) => e.t === "rect" && e.fill === "gelb" && e.h === 11).sort((a, c) => a.x - c.x);
-      expect(gelb).toHaveLength(3);
-      expect(gelb[0].x + gelb[0].w).toBeLessThanOrEqual(gelb[1].x + 1e-9);
-      expect(gelb[1].x + gelb[1].w).toBeLessThanOrEqual(gelb[2].x + 1e-9);
+    const plan = blattPlan(b, messen, { lageplan: LP });
+    const hg = plan.elemente.find((e) => e.t === "hintergrund");
+    const sym = plan.elemente.filter((e) => e.t === "bild");
+    expect(sym.map((e) => e.art).sort()).toEqual(["wg", "wg", "zfs", "zfs", "zp"]);
+    for (const e of sym) {
+      expect(e.w / e.h, e.art).toBeCloseTo(SYMBOL_MASS[e.art].verhaeltnis, 6);
+      expect(e.x).toBeGreaterThanOrEqual(19); expect(e.x + e.w).toBeLessThanOrEqual(823);
+      expect(e.y).toBeGreaterThanOrEqual(109); expect(e.y + e.h).toBeLessThanOrEqual(265);
     }
+    // À la place que la maison leur donne, en parts du plan : poste à gauche, Warngeber, Zentrale, Warngeber, poste à droite.
+    const mitte = (e) => (e.x + e.w / 2 - hg.x) / hg.w;
+    const zfs = sym.filter((e) => e.art === "zfs").map(mitte).sort((x, y) => x - y);
+    expect(zfs[0]).toBeCloseTo(LAGEPLAN_ORTE.zfs_links.x, 2); expect(zfs[1]).toBeCloseTo(LAGEPLAN_ORTE.zfs_rechts.x, 2);
+    expect(mitte(sym.find((e) => e.art === "zp"))).toBeCloseTo(0.5, 2);
+    const texte = plan.elemente.filter((e) => e.t === "text").map((e) => e.text);
+    expect(texte.filter((t) => t === "ZFS")).toHaveLength(2);
+    expect(texte.filter((t) => t === "WG")).toHaveLength(2);
+    expect(texte.filter((t) => t === "ZP")).toHaveLength(1);
+    const km = (z) => `km ${String(z.toFixed(3)).replace(".", ",")}`;
+    for (const z of [b.links.beginnKm, b.rechts.beginnKm, b.links.km, b.rechts.km]) expect(texte, km(z)).toContain(km(z));
   });
 
-  it("un plan très étroit (715 × 90) garde ses proportions et reste lisible dans la zone", () => {
+  it("avec plan : un symbole déplacé par le planificateur est posé où il l'a mis", () => {
+    const hg = (p) => p.elemente.find((e) => e.t === "hintergrund");
+    const plan = blattPlan(blattVon(), messen, { lageplan: { ...LP, orte: { zp: { x: 0.25, y: 0.5 } } } });
+    const zp = plan.elemente.find((e) => e.t === "bild" && e.art === "zp");
+    expect((zp.x + zp.w / 2 - hg(plan).x) / hg(plan).w).toBeCloseTo(0.25, 6);
+    expect((zp.y + zp.h / 2 - hg(plan).y) / hg(plan).h).toBeCloseTo(0.5, 6);
+  });
+
+  it("sans plan : le schéma, avec le poste de la maison à la place du bonhomme en traits", () => {
+    const ohne = blattPlan(blattVon(), messen);
+    expect(ohne.elemente.filter((e) => e.t === "bild").map((e) => e.art)).toEqual(["zfs", "zfs"]);
+    expect(ohne.elemente.some((e) => e.t === "kreis")).toBe(false);
+    expect(ohne.elemente.some((e) => e.t === "text" && /^Schema: /.test(e.text))).toBe(true);
+    expect(ohne.elemente.filter((e) => e.t === "rect" && e.fill === "gelb" && e.h === 11)).toHaveLength(3);
+  });
+
+  it("Postenplan : aucun symbole d'ATWS sur le plan", () => {
+    const b = { ...blattVon(), blattArt: "postenplan" };
+    expect(blattPlan(b, messen, { lageplan: LP }).elemente.some((e) => e.t === "bild")).toBe(false);
+  });
+
+  it("un plan très étroit (715 × 90) garde ses proportions : la largeur commande", () => {
     const plan = blattPlan(blattVon(), messen, { lageplan: { breite: 715, hoehe: 90, seite: 17 } });
     const b = plan.elemente.find((e) => e.t === "hintergrund");
-    expect(b.w).toBeCloseTo(360, 6);               // la largeur commande : 815 − (27 + 170 + 26 + 188 + 30 + 14)
+    expect(b.w).toBeCloseTo(804, 6);
     expect(b.w / b.h).toBeCloseTo(715 / 90, 6);
-    expect(b.y + b.h / 2).toBeCloseTo(118 + 188 / 2, 6);
+    expect(b.y + b.h / 2).toBeCloseTo(109 + 156 / 2, 6);
+    for (const e of plan.elemente.filter((x) => x.t === "bild")) { expect(e.y).toBeGreaterThanOrEqual(109); expect(e.y + e.h).toBeLessThanOrEqual(265); }
     expect(plan.ueberlaeufe).toEqual([]);
+  });
+
+  it("« Warnsignal » : une case cochée comme sur la feuille de la maison ; « Firma » : la maison par défaut", () => {
+    const plan = blattPlan(blattVon(), messen);
+    const t = plan.elemente.filter((e) => e.t === "text");
+    const wa = t.find((e) => e.text === "WA2");
+    expect(wa).toBeTruthy();
+    const kasten = plan.elemente.find((e) => e.t === "rect" && e.w === 9 && e.h === 9 && Math.abs(e.y - (wa.y - 7)) < 1.5 && e.x > wa.x);
+    expect(kasten, "la case à droite de WA2").toBeTruthy();
+    expect(t.some((e) => e.text === "X" && Math.abs(e.x - (kasten.x + 4.5)) < 0.1 && Math.abs(e.y - (kasten.y + 7.2)) < 0.1)).toBe(true);
+    // Firma : « Josan GmbH » sur Planer et Planprüfer, rien sur Montage et TFA ; nom et date jamais fabriqués.
+    expect(t.filter((e) => e.text === "Josan GmbH")).toHaveLength(2);
+    const mit = blattPlan(blattVon(), messen, { planer: { firma: "Banc GmbH", name: "Planerin Banc", datum: "05.03.2026" } });
+    const tm = mit.elemente.filter((e) => e.t === "text").map((e) => e.text);
+    expect(tm.filter((x) => x === "Josan GmbH")).toHaveLength(1);
+    expect(tm).toContain("Banc GmbH");
   });
 
   it("le PDF : la légende y est avec le fichier du plan, pas sans lui ; rien ne déborde", async () => {
@@ -259,20 +281,77 @@ describe("④ la feuille", () => {
       const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), useWorkerFetch: false, isEvalSupported: false, disableFontFace: true, verbosity: 0 }).promise;
       const page = await doc.getPage(1);
       const ops = await page.getOperatorList();
-      return { text: (await page.getTextContent()).items.map((i) => i.str).join(" "), formulare: ops.fnArray.filter((fn) => fn === pdfjs.OPS.paintFormXObjectBegin).length };
+      return { text: (await page.getTextContent()).items.map((i) => i.str).join(" "), formulare: ops.fnArray.filter((fn) => fn === pdfjs.OPS.paintFormXObjectBegin).length,
+        bilder: ops.fnArray.filter((fn) => fn === pdfjs.OPS.paintImageXObject).length };
     };
     const mit = await blattPdf(pdfLib, [blattVon()], { status: "entwurf", lageplan: { planBytes: await seiteMitPlan(), anlage } });
     expect(mit.ueberlaeufe).toEqual([]);
     const a = await lesen(mit.bytes);
     expect(a.text).toContain("Lageplanskizze (Anlage, Seite 1)");
     expect(a.formulare).toBe(1);
+    expect(a.bilder, "les symboles de la maison sont incrustés : poste ×2, Warngeber ×2, Zentrale").toBe(5);
     expect(a.text, "les libellés du plan d'origine sont sur la feuille : la page est incrustée, pas redessinée").toContain("Gleis Beispiel 12");
 
     const ohne = await blattPdf(pdfLib, [blattVon()], { status: "entwurf", lageplan: { planBytes: null, anlage } });
     const o = await lesen(ohne.bytes);
     expect(o.text).not.toContain("Lageplanskizze");
     expect(o.formulare).toBe(0);
+    expect(o.bilder, "sans plan : les deux postes du schéma").toBe(2);
     const nackt = await lesen((await blattPdf(pdfLib, [blattVon()], { status: "entwurf" })).bytes);
     expect(o.text).toBe(nackt.text);
+  });
+});
+
+describe("⑤ le cadre d'un plan numérisé, et les symboles", () => {
+  /** Une image blanche de 200 × 100 avec de l'encre dans le rectangle donné. */
+  const bild = (felder, kanal = 3) => {
+    const B = 200; const H = 100; const d = new Uint8Array(B * H * kanal).fill(255);
+    for (const [x0, y0, x1, y1] of felder) for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) { const k = (y * B + x) * kanal; d[k] = 0; d[k + 1] = 0; d[k + 2] = 0; }
+    return { data: d, width: B, height: H };
+  };
+
+  it("la bande encrée d'une page numérisée, avec sa marge de 4 %", () => {
+    const k = tintenKasten(bild([[20, 40, 180, 70]]));
+    expect(k.x0).toBeCloseTo(0.1 - 0.04, 2); expect(k.x1).toBeCloseTo(0.9 + 0.04, 2);
+    expect(k.y0).toBeCloseTo(0.4 - 0.04, 2); expect(k.y1).toBeCloseTo(0.7 + 0.04, 2);
+  });
+
+  it("le titre du plan, un peu à l'écart des voies, reste dedans ; une marque de perforation au bord reste dehors", () => {
+    const k = tintenKasten(bild([[20, 40, 180, 70], [90, 33, 110, 35], [60, 95, 62, 97]]));
+    expect(k.y0).toBeLessThan(0.33);          // le titre, à 5 % au-dessus des voies
+    expect(k.y1).toBeLessThan(0.8);           // la marque à 95 % de la hauteur n'élargit pas le cadre
+  });
+
+  it("une image pleine d'encre, une image vide, une image sans octets : rien à resserrer", () => {
+    expect(tintenKasten(bild([[0, 0, 200, 100]]))).toBeNull();
+    expect(tintenKasten(bild([]))).toBeNull();
+    expect(tintenKasten(null)).toBeNull();
+    expect(tintenKasten({ width: 10, height: 10 })).toBeNull();
+    // RGBA : opaque, l'encre compte comme en RGB ; transparente (le calque vide d'un plan), elle ne compte pas.
+    const rgba = bild([[20, 40, 180, 70]], 4);
+    expect(tintenKasten(rgba)).toEqual(tintenKasten(bild([[20, 40, 180, 70]])));
+    for (let k = 3; k < rgba.data.length; k += 4) rgba.data[k] = 0;
+    expect(tintenKasten(rgba)).toBeNull();
+  });
+
+  it("le cadre des images du plan prime sur celui de tout le dessin", () => {
+    const a = { seite: 22, zu: "Abschnitt 1", bilder: 2, pfade: 11, drehung: 0, inhaltDrehung: 90, inhaltKasten: { x0: 46, y0: 53, x1: 561, y1: 772 }, bildKasten: { x0: 190, y0: 53, x1: 452, y1: 772 } };
+    expect(lageplanAnlage({ anlagen: [a] }).kasten).toEqual(a.bildKasten);
+    expect(lageplanMass(lageplanAnlage({ anlagen: [a] }))).toEqual({ breite: 719, hoehe: 262 });
+    const ohne = { ...a }; delete ohne.bildKasten;
+    expect(lageplanAnlage({ anlagen: [ohne] }).kasten).toEqual(a.inhaltKasten);
+  });
+
+  it("les trois symboles de la maison : des images lisibles, à leurs proportions", () => {
+    expect(Object.keys(SYMBOL_BILD).sort()).toEqual(["wg", "zfs", "zp"]);
+    for (const art of ["zfs", "wg", "zp"]) {
+      const s = SYMBOL_BILD[art]; const b = symbolBytes(art);
+      expect(s.breite / s.hoehe, art).toBeCloseTo(SYMBOL_MASS[art].verhaeltnis, 6);
+      if (s.typ === "png") expect([...b.slice(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+      else expect([...b.slice(0, 2)]).toEqual([0xff, 0xd8]);
+      expect(symbolUrl(art)).toMatch(/^data:image\/(png|jpeg);base64,/);
+    }
+    expect(symbolBytes("inconnu")).toBeNull();
+    expect(symbolUrl("inconnu")).toBeNull();
   });
 });
