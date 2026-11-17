@@ -154,7 +154,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       .filter((t) => t && t.datum && istAbwesenheit(t.kuerzel) && tageMitStunden.has(t.datum))
       .map((t) => String(t.datum)))].sort();
     return {
-      maId: r.maId, name: r.name,
+      maId: r.maId, name: r.name, ...(r.doppelzeilen ? { doppelzeilen: r.doppelzeilen } : {}),   // C2 (17.11)
       stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum, katStunden: Math.round((+r.katStunden || 0) * 100) / 100,   // 27.10.2026 : les heures d'absence PAYÉES voyagent avec le brut qu'elles font
       vertragStunden: ma.vertragStunden || (paSchalter(PRUEF_VERTRAG_VOLUMEN_SCHALTER) ? (vertragMitVolumen(ma, sd) || {}).stunden : 0) || 0,   // Z2 (c-lohn1, 11.11) : ⑨ était morte (`ma.vertragStunden` jamais écrit)
       // « L'avance à moitié coupée revient ENTIÈRE à l'écran d'avant-clôture »
@@ -316,6 +316,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
         if (!doppelteSchicht) doppelteSchicht = s;
       }
     }
+    for (const dz of z.doppelzeilen || []) { doppelteSaetze.push(`${dz.datum} (${dz.funktion || "zweite Zeile"}, nicht bezahlt)`); if (!doppelteSchicht) doppelteSchicht = dz; }   // C2 (17.11) : die nicht bezahlte Zweitzeile bleibt gemeldet
     if (doppelteSaetze.length)
       add(z, "doppelte_stunden", "hoch",
         `identische Erfassung: ${doppelteSaetze.join(", ")} — Doppelerfassung?`,
