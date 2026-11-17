@@ -293,14 +293,16 @@ export function blattPlan(blatt, messen, optionen = {}) {
     text(label, 199, R0 + i * H + 8, { size: 8, anker: "r", max: 168, feld: label });
     zelle(202, R0 + i * H, 303, H, oderStrich(wert), { grau: true, size: 7.5, anker: "l", feld: label });
   };
-  const halb = (xLabel, xWert, bWert, bEinheit) => (i, label, wert, einheit) => {
+  // `platz` : la largeur libre à gauche du libellé — il rétrécit plutôt que de mordre sur la case voisine.
+  const halb = (xLabel, xWert, bWert, bEinheit, platz) => (i, label, wert, einheit) => {
     const y = R0 + i * H;
-    text(label, xLabel, y + 8, { size: 8, anker: "r", max: 150, feld: label });
+    text(label, xLabel, y + 8, { size: 8, anker: "r", max: platz, feld: label });
     if (einheit == null) zelle(xWert, y, bWert + bEinheit, H, oderStrich(wert), { grau: true, size: 7.5, feld: label });
     else { zelle(xWert, y, bWert, H, oderStrich(wert), { grau: true, size: 7.5, feld: label }); zelle(xWert + bWert, y, bEinheit, H, einheit, { size: 7.5 }); }
   };
-  const links = halb(199, 202, 54, 30);
-  const rechts = halb(432, 435, 40, 30);
+  const links = halb(199, 202, 54, 30, 166);
+  // À droite, le libellé commence après la case d'unité de la colonne de gauche (qui finit à 286).
+  const rechts = halb(432, 435, 40, 30, 141);
   const wg = blatt.warngeber || {};
   breit(0, "Arbeitsgleisbereich:", kurzGleis(blatt.arbeitsgleisbereich));
   breit(1, "Gewarnt vor Fahrten in:", (blatt.schutzgleise || []).map(kurzGleis).join(" / "));
@@ -321,12 +323,13 @@ export function blattPlan(blatt, messen, optionen = {}) {
   rechts(3, `Anz Warngeber in Richtung ${vonName || "links"}:`, oderStrich(zahlText(jeRi("links"))), "Stück");
   rechts(4, `Anz Warngeber in Richtung ${nachName || "rechts"}:`, oderStrich(zahlText(jeRi("rechts"))), "Stück");
   rechts(5, "Abstand der Warngeber:", zahlText(wg.abstandM), "m");
+  // Les cases de « Art der Einschaltung » et de « Warnsignal » sont l'une sous l'autre, à la même abscisse.
   text("Art der Einschaltung:", 432, R0 + 6 * H + 8, { size: 8, anker: "r" });
-  text("HFE", 438, R0 + 6 * H + 8, { size: 8 }); kasten(456, R0 + 6 * H + 1, blatt.einschaltung === EINSCHALTUNG_HFE);
-  text("TD", 474, R0 + 6 * H + 8, { size: 8 }); kasten(488, R0 + 6 * H + 1, blatt.einschaltung === EINSCHALTUNG_TD);
+  text("HFE", 438, R0 + 6 * H + 8, { size: 8 }); kasten(459, R0 + 6 * H + 1, blatt.einschaltung === EINSCHALTUNG_HFE);
+  text("TD", 476, R0 + 6 * H + 8, { size: 8 }); kasten(490, R0 + 6 * H + 1, blatt.einschaltung === EINSCHALTUNG_TD);
   // « Warnsignal » : une case cochée, comme sur la feuille de la maison (jamais une valeur inventée : sans signal, un trait).
   text("Warnsignal:", 432, R0 + 7 * H + 8, { size: 8, anker: "r" });
-  if (blatt.warnsignal) { text(blatt.warnsignal, 438, R0 + 7 * H + 8, { size: 8, max: 34, feld: "Warnsignal:" }); kasten(blatt.warnsignal === WARNSIGNAL_WA2 ? 458 : 476, R0 + 7 * H + 1, true); }
+  if (blatt.warnsignal) { text(blatt.warnsignal, 438, R0 + 7 * H + 8, { size: 8, max: blatt.warnsignal === WARNSIGNAL_WA2 ? 20 : 50, feld: "Warnsignal:" }); kasten(blatt.warnsignal === WARNSIGNAL_WA2 ? 459 : 490, R0 + 7 * H + 1, true); }
   else text(LEER, 438, R0 + 7 * H + 8, { size: 8 });
   rechts(8, "Warnsignalpegel bis:", zahlText(blatt.warnsignalpegelDbA), "dB(A)");
   linie(27, R0 + 10 * H, 505, R0 + 10 * H, { breite: 0.8 });
