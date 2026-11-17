@@ -9,6 +9,7 @@
 // ============================================================
 import { sGetStand } from "../../lib/storage.js";
 import { bueroArbeitVorUrlaubAn } from "../../lib/lohnSchalter1117b1e.js";
+import { statusMapMitIst } from "./istGilt.js";
 
 /** `{ einsaetze, ist }` für bueroKategorienJeMa, oder `{}` (Schalter AUS). */
 export async function bueroEinsaetzeGelesen(sd, lies = sGetStand) {
@@ -21,6 +22,6 @@ export async function bueroEinsaetzeGelesen(sd, lies = sGetStand) {
   const weeks = (await wochenLesen(Array.isArray(index) ? index : [], { werfen: true })).filter(Boolean);
   const data = { weeks, stammdaten: sd };
   const konfig = lohnMonatKonfig(konfigRoh || {});
-  const statusMap = konfig.nurBestaetigt ? statusMapAlle(data, conf || {}, conf2 || {}) : null;
+  const statusMap = konfig.nurBestaetigt ? statusMapMitIst(statusMapAlle(data, conf || {}, conf2 || {}), ist) : null;   // 17.11 : unter lohn:ist_gilt_bestaetigt_1117
   return { einsaetze: lohnZaehltMarkiert(lohnEinsaetzeAus(data), konfig, statusMap), ist: ist && typeof ist === "object" ? ist : {} };
 }
