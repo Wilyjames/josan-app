@@ -23,7 +23,52 @@ import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js";
+
+// ============================================================
+//  M1.ba-02 · F-BA02-03 (12.11.2026, faute terrain de ba-04 routée par M1) —
+//  AU TÉLÉPHONE, LE PLAN NON ENVOYÉ SE VOIT.
+//  La ligne vit dans un dépliant après la grille (Wortlaut 474). Au
+//  téléphone, elle était FERMÉE même quand des hommes attendaient leur plan.
+//  Or sans cet envoi, personne ne voit sa Schicht (planKopie). Donc :
+//  (1) s'il reste quelqu'un à servir, le dépliant s'ouvre de lui-même
+//      (comme le Zwilling allumé) ;
+//  (2) `PlanNichtGesendetHinweis`, posé en haut du Wochenplan, dit
+//      « Plan noch nicht gesendet (n) » et mène au bouton : il ouvre le
+//      dépliant et l'amène à l'écran.
+//  Même garde, même compte (`planSendenLage`) que la ligne : les deux ne
+//  peuvent pas se contredire.
+// ============================================================
+const ANKER_ZEILE = "plan.senden-zeile";
+
+function useSendeLage({ data, week, waState, drole, ausser = null }) {
+  const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
+  //  Tour 9 (D5, sous mae:client) : la liste des orphelines (state:wa_ohne) entre dans la vue ; la ligne se recalcule à sa lecture. AUS : rien de lu, la vue du 38.
+  const maeAn = maeClientAn();
+  const waOhne = useWaOhne();
+  const lage = useMemo(() => planSendenLage({ week, waState: maeAn ? waSicht(waState, waOhne) : waState, stammdaten: data && data.stammdaten, ...(maeAn ? { ausser } : {}) }),
+    [week, waState, waOhne, data, ausser, maeAn]);
+  return { darf, lage, maeAn };
+}
+
+/** Le signal du haut : rien quand personne n'attend, ou pour qui n'envoie pas. */
+export function PlanNichtGesendetHinweis({ data, week, waState, drole, ausser = null }) {
+  const { darf, lage } = useSendeLage({ data, week, waState, drole, ausser });
+  const n = (lage && lage.zuSenden && lage.zuSenden.length) || 0;
+  //  T44 · P38 : signal NEUF, donc ÉTEINT — sans la clé `plan:nicht_gesendet_hinweis`, l'écran est celui d'aujourd'hui.
+  if (!nichtGesendetHinweisAn() || !darf || !week || !n) return null;
+  const hin = () => {
+    if (typeof document === "undefined") return;
+    const falte = document.querySelector('details[data-falte="plan-senden"]');
+    if (falte) falte.open = true;
+    const ziel = document.querySelector(`[data-anker="${ANKER_ZEILE}"]`) || falte;
+    if (ziel && ziel.scrollIntoView) ziel.scrollIntoView({ block: "center", behavior: "smooth" });
+  };
+  return (
+    <button type="button" className="conf-pill wchip amber no-print" data-anker="plan.nicht-gesendet"
+      title={tt("Ohne Senden sieht niemand seine Schicht — zum Knopf „Plan an alle senden“")}
+      onClick={hin}>📨 {tt("Plan noch nicht gesendet")} ({n})</button>);
+}
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
   setMsgs, setWaState, waState, telefon = false, schreibtPlan = false, ausser = null, pruefung = "gelesen" }) {
@@ -36,12 +81,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   // SCHREIB_BEREICHE.plan) — role_permissions `schreiben.plan` zuerst, sonst die Surcharge der
   // Stammdaten, sonst der Standard. Vorher fragte die Zeile `hatRecht("schreiben.plan")` ohne
   // Surcharge : wer schreiben durfte, sah die Zeile manchmal ohne ein Wort verschwinden.
-  const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
-  //  Tour 9 (D5, sous mae:client) : la liste des orphelines (state:wa_ohne) entre dans la vue ; la ligne se recalcule à sa lecture. AUS : rien de lu, la vue du 38.
-  const maeAn = maeClientAn();
-  const waOhne = useWaOhne();
-  const lage = useMemo(() => planSendenLage({ week, waState: maeAn ? waSicht(waState, waOhne) : waState, stammdaten: data && data.stammdaten, ...(maeAn ? { ausser } : {}) }),
-    [week, waState, waOhne, data, ausser, maeAn]);
+  const { darf, lage, maeAn } = useSendeLage({ data, week, waState, drole, ausser });
   //  URGENCE KW44, second temps (ordre de Proprietaire, 24.10 au soir) : la garde
   //  lisait `mitFiche`. Si AUCUN eingeplanter n'avait de fiche, la ligne
   //  entière disparaissait — et avec elle la seule phrase qui dit que ces
@@ -92,8 +132,8 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   const schonGesendet = maeAn && lage.mitFiche.length > lage.offen.length;   // D5 : AUS → le libellé du 38
   const unvollstaendig = maeAn ? versandUnvollstaendig(week && week.tag) : [];
   return (
-    <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null}>
-      <div className="geld-banner no-print reihe">
+    <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null} offen={nichtGesendetHinweisAn() && n > 0}>
+      <div className="geld-banner no-print reihe" data-anker={ANKER_ZEILE}>
         <b>📨 {tt("Plan senden")}</b>
         <span className="fns">{n
           ? `${n} / ${lage.mitFiche.length} ${lage.veraltet.length ? tt("haben den aktuellen Plan noch nicht erhalten") : tt("haben den Plan noch nicht erhalten")}`   // revue 11.11 TRANCHÉ : la phrase reste vraie quand le compteur porte aussi les modifications
