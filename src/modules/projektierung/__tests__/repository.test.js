@@ -651,8 +651,8 @@ describe("⑪ les réglages : motif obligatoire à l'écriture, et les paramètr
 });
 
 describe("⑫ aller-retour : rien de ce que le dossier porte n'est filtré", () => {
-  it("herkunft, beispiel, versionen, uebernahme, vorgaenger, zeichnungen et les 15 champs libres reviennent tels quels", async () => {
-    expect(DOSSIER_ANGABEN_FREI).toHaveLength(15);
+  it("herkunft, beispiel, versionen, uebernahme, vorgaenger, zeichnungen et les 16 champs libres reviennent tels quels", async () => {
+    expect(DOSSIER_ANGABEN_FREI).toHaveLength(16);
     const d = neu();
     const frei = Object.fromEntries(DOSSIER_ANGABEN_FREI.map((f, i) => [f, i % 2 ? [{ nr: i, text: `Angabe ${f}`, auto: true }] : { feld: f, liste: [i, null, "x"], tief: { an: false, zahl: 0.5 } }]));
     const voll = {
