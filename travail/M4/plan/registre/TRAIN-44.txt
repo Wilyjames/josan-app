@@ -12,7 +12,7 @@ ROLLEN-VRAIS-DROITS | les 10 Stellen classées au 42 (6d9e6bce9e) passent à rec
 HF2 | migration 20261116140100_hf2_wa_ohne_lese_rest.sql : state:wa_ohne dans app_state_lese_rest (permission « * », comme state:wa) + banc hf2-wa-ohne-lese-rest-pglite | M6 | m6/hf2-wa-ohne-1116 @7c9ccd898a | POSÉE EN PROD 14:27Z (hors train, à porter dans le gel 44)
 # BILAN 39-42 (CTRL, travail/M4/controle/BILAN-39-42.md après corrections 10:41Z et 10:59Z) : 43 MANQUANT + 13 PARTIEL = 56 lots. Fiche de chaque lot : travail/M3/fiches/44/<clé>.md
 B44 P1 P12 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
-B44 P1 P44 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
+B44 P1 P44 | CODÉ avec P48 | m3/t44-41-p48-p44-1116 @52fb6e2297, clé abwesenheit:kollision_zukunft_abgelehnt AUS | verdicts CTRL sur cette tête | à cueillir
 B44 P1 P56 | CODÉ, branche m3/t44-* (voir RENDU M3 cz6c) | M3 | — | à cueillir
 B44 41 C8 | MANQUANT (BILAN 39-42) | ma-b, m3/t44-41-c8-1116b @8dad3c6e64 | CTRL CONFORME 22:12Z (passe App.jsx 0 rouge neuf) | livré éteint
 B44 41 H5 | LIVRÉ (RENDU 6voi 07:12Z), attend CTRL | ma-a : m3/t44-h5-1117 @ade5bb7072, sans clé ; entrée -40 907 o ; 0 rouge neuf | Plan/Stunden l.376 laissés de côté | à juger
@@ -56,7 +56,7 @@ B44 42 SM-09 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | 0 cl�
 B44 42 ST-19 | MANQUANT (BILAN 39-42) | ma-a, lecture seule (RENDU 2tb6) | r33-* 688/688 verts au gel ; M6 21:51Z | FERMÉ
 B44 P1 P54 | CTRL CONFORME 06:19Z (d1+d2 complet) ; (b) ABANDONNÉ, ne pas cueillir 5d9a910bde ; (c) absorbé | ma-b : m3/t44-p1-p54d2-1116 @2f2697d2fd (d1 inclus) ; clés lohn:urlaub_regel + lohn:urlaub_regel_tage AUS | R9 paie staging + capture propriétaire avant tout allumage ; réserves conversion, marqueur compte vide, cas datés | prêt à cueillir, clés AUS
 B44 40 C7 | FERMÉ par P57A (preuve 12f3082d96) | m3/t44-p57a-mqprofil-1116 @12f3082d96 | train 44 @37f10a40dc CONFORME (App.jsx fusionné) | codé
-B44 41 P44 | PARTIEL (BILAN 39-42) | porteur à nommer par M6 (fiche : travail/M3/fiches/44) | — | fiche écrite
+B44 41 P44 | CODÉ, CTRL : cueillir e6e6562c01 | m3/t44-41-p44-1116 @e6e6562c01 (contient @38c112904d), clé planung:zutun_abgelehnt AUS ; part maId retirée (ly7c) ; P44b @fd1a7c0aa5 auth:ma_sitzung_id à décider (ordre écrit propriétaire) | verdict CTRL « P44 : cueillir e6e6562c01 » | à cueillir
 B44 41 P47 | PARTIEL (BILAN 39-42) | ma-b, m3/t44-41-p47b-1116 @61db0cc4ac, clé schale:qcm_p1_schirm AUS ; roles.js à l octet ; ne pas cueillir 337865a5c1 | CTRL CONFORME 04:22Z (critère 2, 1955 bancs, 0 rouge neuf) ; capture OK propriétaire 05:53Z ; allumage avec le train 44 | livré éteint
 B44 41 P57 | CODÉ (P57A) | m3/t44-p57a-mqprofil-1116 @12f3082d96 | train 44 @37f10a40dc CONFORME (App.jsx + ProfilMaquette fusionnés) | codé
 B44 41 P58 | LIVRÉ (b) seul, attend CTRL | ma-a : m3/t44-p58-1117 @5242dd73f4, cible 48 px AUS ; (a) teilVorab déjà au gel sous le nom eigenVorab | 6 boutons sur 7 sous 48 px | à juger
