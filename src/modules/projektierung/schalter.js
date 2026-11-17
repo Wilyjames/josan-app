@@ -188,3 +188,14 @@ export const SCHALTER_UNTERSCHRIFTEN = "projektierung:unterschriften";
 export function unterschriftenAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_UNTERSCHRIFTEN) === true; } catch { return false; }
 }
+
+/**
+ * L'Abschnitt 1 pour l'Auf- und Abbau d'une Feste Absperrung (17.11.2026, le propriétaire : « pour les FA le
+ * système doit pouvoir faire le Abschnitt 1 du SiPla »). L'écran prépare l'Abschnitt 1 à partir du plan lu,
+ * garde les saisies au dossier (optionen.faAbschnitt1) et le sort en PDF. Une clé à part, ÉTEINTE par
+ * défaut : éteinte, ni écran ni carte.
+ */
+export const SCHALTER_FA_ABSCHNITT1 = "projektierung:fa_abschnitt1";
+export function faAbschnitt1An() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_FA_ABSCHNITT1) === true; } catch { return false; }
+}

@@ -430,7 +430,7 @@ describe("⑩ un dossier sert de modèle au plan voisin", () => {
 
 describe("⑪ les champs libres des autres chantiers, le dessin, et la ligne de liste", () => {
   it("chaque champ libre s'écrit en entier, s'efface, et survit à un aller-retour JSON", () => {
-    expect([...DOSSIER_ANGABEN_FREI]).toEqual(["betra", "aufbau", "akustik", "lf", "kalkulation", "pruefliste", "sonder", "fa", "bedarf", "handschalter", "wochenplan", "einweisung", "streckenband", "austausch", "manuell"]);
+    expect([...DOSSIER_ANGABEN_FREI]).toEqual(["betra", "aufbau", "akustik", "lf", "kalkulation", "pruefliste", "sonder", "fa", "bedarf", "handschalter", "wochenplan", "einweisung", "streckenband", "austausch", "manuell", "faAbschnitt1"]);
     let d = neu();
     for (const feld of DOSSIER_ANGABEN_FREI) {
       expect(DOSSIER_ANGABEN, feld).toContain(feld);
