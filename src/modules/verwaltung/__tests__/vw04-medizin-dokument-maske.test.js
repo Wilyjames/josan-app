@@ -2,6 +2,7 @@
 // droit santé. Repris de feat/qcm-pa1 @9642d99804 (K09.15b, clauses ①–⑨ telles quelles) SOUS l'interrupteur
 // personal:medizin_dokument_maske (AUS par défaut : retrait de vue). Les clauses « AUS » prouvent la vue d'hier.
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";   // ⑩ : les deux lignes de l écran, ajoutées à la cueillette
 import * as MS from "../medizinSicht.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 
@@ -136,5 +137,41 @@ describe("VW-04 · AUS (défaut) : la vue d'hier", () => {
   it("un lecteur qui jette : AUS", () => {
     schalterLeserSetzen(() => { throw new Error("carte illisible"); });
     expect(MS.medizinSicht(vw, "qm").maDokumente).toBe(DOK);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑩ L'ÉCRAN — les deux lignes qui MONTRENT le masque.
+//
+//  Ajouté à la cueillette (ma-b, 17.11.2026) : les ⑨ cas d'origine prouvent le
+//  masque dans `medizinSicht.js`, mais les deux lignes de
+//  `VerwaltungBereich.jsx` qui le rendent VISIBLE n'avaient aucun banc. Sans
+//  elles, un nom retiré s'afficherait « ohne Namen » — « il n'y avait personne »
+//  au lieu de « vous ne lisez pas ce nom ». C'est le mensonge que ce lot évite,
+//  et c'est précisément ce qui ne se voit pas dans une passe verte.
+//
+//  AUCUNE assertion d'origine n'est touchée ; celles-ci s'ajoutent.
+// ------------------------------------------------------------
+describe("VW-04 · ⑩ l'écran dit « verdeckt », pas « ohne Namen »", () => {
+  const SCHIRM = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
+  const ligne = (stueck) => { const t = SCHIRM.split("\n").filter((l) => l.includes(stueck)); expect(t.length, stueck).toBe(1); return t[0]; };
+
+  it("le nom masqué se dit « verdeckt » — et « ohne Namen » reste pour un vrai vide", () => {
+    const l = ligne("d.pruefung.werMaskiert");
+    expect(l, 'le nom masque prend SA branche').toContain('d.pruefung.werMaskiert ? ` · ${tt("verdeckt")}');
+    expect(l, 'et la branche non masquee garde son texte A L OCTET — la garde de source n471 ④ le cite, et une garde s EVITE')
+      .toContain('${d.pruefung.wer || tt("ohne Namen")}');
+  });
+  it("la note masquée laisse sa place NOMMÉE, à côté de la vraie note", () => {
+    expect(ligne("d.pruefung.notizMaskiert")).toContain("MEDIZIN_NOTIZ_MASKE_HINWEIS");
+    expect(SCHIRM).toContain("{d.pruefung && d.pruefung.notiz && <div className=\"kf-item-g\">🔎 {d.pruefung.notiz}</div>}");
+  });
+  it("l'écran reste à 3114 lignes : on remplace, on n'insère jamais", () => {
+    expect(SCHIRM.split("\n").length, "ce fichier est cité par numéro de ligne (bancs SIM5 « le 1:1 »)").toBe(3114);
+  });
+  it("droits : aucun — aucune clé de droit neuve", () => {
+    const roles = readFileSync(new URL("../../../lib/roles.js", import.meta.url), "utf8");
+    expect(roles).not.toContain("medizin_dokument_maske");
+    expect(roles.split("\n").length).toBe(1902);
   });
 });

@@ -1391,7 +1391,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                       plus d'heure du tout. Elle reste, et l'absence de nom se
                       lit au lieu de se deviner. */}
                   {d.pruefung && d.pruefung.am
-                    ? ` · ${d.pruefung.wer || tt(d.pruefung.werMaskiert ? "verdeckt" : "ohne Namen")} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
+                    ? (d.pruefung.werMaskiert ? ` · ${tt("verdeckt")} · ${berlinZeit(d.pruefung.am)}` : ` · ${d.pruefung.wer || tt("ohne Namen")} · ${berlinZeit(d.pruefung.am)}`) : ""}</span>   {/* VW-04 (cueilli, ma-b 17.11) : le nom MASQUE se dit « verdeckt », jamais « ohne Namen » — « il n y avait personne » serait un mensonge. La branche non masquee garde SON texte a l octet : la garde de source n471 ④ le cite, et une garde s EVITE, elle ne se reecrit pas. */}
                 <span className="grow" />
                 <span className="no-print" style={{ display: "inline-flex", flexWrap: "wrap", gap: 10 }}>
                   {!wacheFehler && pr !== "geprueft" && <button className="linkbtn" data-anker="verwaltung.dokument-geprueft" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
