@@ -101,7 +101,7 @@ describe("A11 · 433690 · Teamleiter lit la paie, sans écrire", () => {
     // les lignes entières à € par personne restent fermées (lohn.betraege_lesen / freigabe_brutto_lesen absents)
     for (const k of ["state:monatsabschluss", "state:buerokonfig", "state:bueroabschluss", "state:lohnfreigabe"]) expect(u[k].l, k).toBe(false);
     const tab = await als(db, "teamleiter", async () => ({
-      konfig: (await q("select count(*)::int n from public.lohn_konfig").then((r) => "ok", (e) => e.code)),
+      konfig: (await q("select count(*)::int n from public.lohn_konfig").then(() => "ok", (e) => e.code)),
       zuschlag: (await q("select count(*)::int n from public.lohn_zuschlagsregeln").then(() => "ok", (e) => e.code)),
       a: (await q("select public.authorize('lohn.select') a, public.authorize('lohnsatz.select') b, public.authorize('lohn.saetze_lesen') c"))[0],
     }));

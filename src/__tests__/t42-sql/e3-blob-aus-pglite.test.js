@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll } from "vitest";
-import { weltAufbauen, KONTEN, als, code } from "../m2-s-droits/_welt.js";
+import { weltAufbauen, als, code } from "../m2-s-droits/_welt.js";
 
 const lies = (v) => fs.readFileSync(path.join(process.cwd(), "supabase/migrations", v), "utf8");
 const M660 = () => lies("20261115100400_e3_zeile_c_blob_aus.sql");   // ex-20261113433660 (renumérotée 15.11, M4 20nz)

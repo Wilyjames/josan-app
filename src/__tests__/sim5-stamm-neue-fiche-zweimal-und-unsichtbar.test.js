@@ -29,7 +29,6 @@
 //     carte neuve vient sous les yeux avec le curseur dans son Name.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { mitarbeiterAlphabetisch, NEUER_MITARBEITER_NAME } from "../lib/stammdaten.js";
 import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 

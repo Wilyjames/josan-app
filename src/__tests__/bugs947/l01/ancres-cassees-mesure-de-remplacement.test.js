@@ -44,7 +44,6 @@
 //       Forme perimee : le memo a gagne son battement de minute.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
 import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const APP = quelle();

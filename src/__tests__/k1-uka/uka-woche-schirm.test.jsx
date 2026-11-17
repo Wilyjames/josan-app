@@ -3,7 +3,6 @@
 //  « 📍 Baustellen-Adressen » im Modul Unterkunft: KW-Schalter der gemeinsamen
 //  Navigation, Suche, Filter, Belegung je Haus, Bedarf aus dem Plan.
 // ============================================================
-/* global process */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";

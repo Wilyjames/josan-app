@@ -50,7 +50,7 @@
 //     la RLS éteinte — c'est-à-dire pire que l'arrêt franc. Le correctif doit
 //     rendre l'ÉTAT, pas seulement le silence.
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -58,7 +58,6 @@ import process from "node:process";
 const ROOT = process.cwd();
 /** Ce fichier-ci : la clause ④ cite la forme qu'elle interdit, et ne peut
  *  donc pas se dénoncer elle-même. */
-const p0 = "t10-lohn-miroir-und-migrationsordnung.test.js";
 
 // ============================================================
 //  ① — le miroir ne part plus, double-écrit ARMÉ.

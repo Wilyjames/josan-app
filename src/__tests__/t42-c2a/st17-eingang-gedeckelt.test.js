@@ -45,7 +45,7 @@ describe("ST-17 · eingegangen ≤ fakturiert", () => {
     ] };
     const roh = buildGeld({ weeks: [], stammdaten: {} }, {}, { rechnreg, nurErloes: true });
     // sans Einsatz, aucune affectation : la part se lit au nom du chantier (lecteur sans `anteile`)
-    const g = { ...roh, rechnungen: roh.rechnungen.map(({ anteile: _ohne, ...r }) => r) };
+    const g = { ...roh, rechnungen: roh.rechnungen.map((e) => { const r = { ...e }; delete r.anteile; return r; }) };
     const r = (g.rechnungen || []).find((x) => x.nr === "RE-1");
     expect(r && r.netto).toBe(800);
     const bew = erloesBewegungen(g, [], "Nord");

@@ -6,7 +6,6 @@
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { readFileSync } from "node:fs";
 import { ficheLuecken, ficheLueckenListe } from "../../modules/stammdaten/ficheLuecken.js";
 import FicheLueckenHinweis from "../../modules/stammdaten/FicheLueckenHinweis.jsx";
 import { quelle, appAllein } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)

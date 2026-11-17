@@ -1,4 +1,4 @@
-// ============================================================
+/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
 //  12.11.2026 · T28 (M3.t28) — UNE PANNE N'EST PAS « RIEN À FAIRE ».
 //
 //  Un écran qui lit ses données et ne les reçoit pas (réseau, 5xx, délai)

@@ -205,7 +205,7 @@ describe("zéro Plansperre serveur · constat sur la prod (sans 20261111429900)"
 
 describe("20261111429900 · AUS = la prod mot pour mot", () => {
   it("mêmes réponses, mêmes lignes, même verdict", () => {
-    const ohne = ({ verdikt, ...rest }) => rest;
+    const ohne = (e) => { const rest = { ...e }; delete rest.verdikt; return rest; };
     expect(ohne(AUS)).toEqual(ohne(VOR));
   });
 });
@@ -283,7 +283,7 @@ describe("20261111429900 · cohérence n473 et porte du client", () => {
 describe("20261111429900 · rejeu, retour AUS, droits", () => {
   it("rejouable : aucune définition ne bouge", () => { expect(DEFS2).toEqual(DEFS); });
   it("retour AUS : la prod mot pour mot", () => {
-    const ohne = ({ verdikt, ...rest }) => rest;
+    const ohne = (e) => { const rest = { ...e }; delete rest.verdikt; return rest; };
     expect(ohne(ZURUECK)).toEqual(ohne(VOR));
   });
   it("le verdict et le contrôle ne sont pas appelables par une session", () => {

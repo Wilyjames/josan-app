@@ -14,7 +14,6 @@
 //  porte, puis la porte arrive (conf/conf2 neufs, MÊME semaine).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { gleicherName } from "../../lib/format.js";
 import { demoData } from "../../lib/demoData.js";

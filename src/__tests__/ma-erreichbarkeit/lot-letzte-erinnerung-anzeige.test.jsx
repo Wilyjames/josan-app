@@ -5,7 +5,6 @@
 //  (20261106150200, banc pglite lot-d4-abwesenheit-letzte).
 //  DONNÉES INVENTÉES.
 // ============================================================
-/* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect } from "vitest";
 import { vi } from "vitest";

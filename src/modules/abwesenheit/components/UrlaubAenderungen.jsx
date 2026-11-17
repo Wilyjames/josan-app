@@ -1,4 +1,4 @@
-// ============================================================
+/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
 //  12.11.2026 · T06 (M1.ba-02) — LE BUREAU TRANCHE LES ÄNDERUNGEN D'URLAUB.
 //  Monté par `AbwesenheitenView` (à côté de « AU fehlt »). N'EXISTE que derrière
 //  read_from["abwesenheit:aenderung_nach_genehmigung"] = "an" (STANDARD AUS) et

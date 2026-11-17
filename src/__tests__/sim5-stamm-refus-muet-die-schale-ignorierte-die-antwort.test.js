@@ -66,7 +66,7 @@ describe("STAMM-REFUS-MUET · la coque ne jette plus la reponse de la porte", ()
     // Le corps, borne par la DECLARATION SUIVANTE de meme indentation — jamais
     // par une fenetre de taille fixe (le chantier des fenetres du 17.10).
     const apres = APP.slice(i);
-    const fin = apres.search(/\n  \/\/ =+\n|\n  const [a-zA-Z]+=(?!useCallback\(\(mutation\))/);
+    const fin = apres.search(/\n {2}\/\/ =+\n|\n {2}const [a-zA-Z]+=(?!useCallback\(\(mutation\))/);
     const corps = fin > 0 ? apres.slice(0, fin) : apres;
     expect(corps).toContain("stammdatenSchreiben(");
     expect(corps, "la valeur rendue par la porte doit etre LUE, pas jetee")

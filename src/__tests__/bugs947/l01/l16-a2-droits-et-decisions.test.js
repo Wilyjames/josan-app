@@ -6,7 +6,6 @@
 //  A.2/LL3063 · A.2/L~3924
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
 import { statusWirkung } from "../../../lib/lohn.js";
 import { istAdmin, DROLE_ORDER } from "../../../lib/roles.js";
 import { quelle } from "../../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)

@@ -13,7 +13,6 @@
 //  m10 : « Letzte Erinnerung » rattachée aussi par le nom (cellule sans maId).
 //  DONNÉES INVENTÉES.
 // ============================================================
-/* global process */
 process.env.TZ = "Europe/Berlin";
 import { describe, it, expect, afterEach } from "vitest";
 import { vi } from "vitest";

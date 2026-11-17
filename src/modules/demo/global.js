@@ -1087,10 +1087,10 @@ const G13_PLAN_WERTE = ["kv", "dual", "tables"];
 export const G13_SPERRE_SCHALTER = "planung:globale_demo_sperre";
 export function g13PlanungKarte(readFrom) {
   if (!readFrom || typeof readFrom !== "object") return readFrom;
-  let sperre = false; try { sperre = g13SchalterAn(G13_SPERRE_SCHALTER) === true; } catch { sperre = false; }
+  let sperre; try { sperre = g13SchalterAn(G13_SPERRE_SCHALTER) === true; } catch { sperre = false; }
   if (!sperre) return readFrom;   // AUS par défaut : la garde se tait, la démo s'allume comme aujourd'hui.
   if (G13_PLAN_WERTE.includes(readFrom.planung)) return readFrom;
   if (readFrom["planung:globale_demo_kv"] === "an") return readFrom;
-  let team = false; try { team = g13IstTeamModus() === true; } catch { team = false; }
+  let team; try { team = g13IstTeamModus() === true; } catch { team = false; }
   return team ? { ...readFrom, planung: "tables" } : readFrom;
 }

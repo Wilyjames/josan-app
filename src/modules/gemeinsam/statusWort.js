@@ -199,7 +199,7 @@ export function istRohschluessel(text) {
  *  @returns {string[]} les mots-machine lus, sans doublon, dans l'ordre
  */
 export function rohSchluesselImRendu(rendu) {
-  let text = "";
+  let text;
   if (rendu && typeof rendu === "object" && typeof rendu.textContent === "string") {
     text = rendu.textContent;
   } else {

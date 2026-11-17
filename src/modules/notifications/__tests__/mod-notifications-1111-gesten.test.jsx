@@ -12,7 +12,6 @@
 //     Jetzt : solange das Schreiben EINER Glocke läuft, zählt der zweite
 //     Tipp auf derselben Glocke nicht.
 // ============================================================
-/* global process */
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
