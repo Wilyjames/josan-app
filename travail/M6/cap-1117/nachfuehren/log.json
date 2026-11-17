@@ -1,0 +1,106 @@
+[
+ [
+  "Administrator",
+  "AUS",
+  true,
+  false,
+  null,
+  [],
+  []
+ ],
+ [
+  "Administrator",
+  "AN",
+  true,
+  true,
+  [
+   {
+    "aus": false,
+    "title": "Neue Version nach dem aktuellen Plan anlegen"
+   },
+   {
+    "aus": false,
+    "title": "Neue Version nach dem aktuellen Plan anlegen"
+   },
+   {
+    "aus": false,
+    "title": "Neue Version nach dem aktuellen Plan anlegen"
+   }
+  ],
+  [],
+  []
+ ],
+ [
+  "klick-AN",
+  [
+   "Keine Änderung gegenüber der letzten Version — nichts neu erzeugt."
+  ],
+  []
+ ],
+ [
+  "Qualitätsmanagement",
+  "AUS",
+  true,
+  false,
+  null,
+  [],
+  []
+ ],
+ [
+  "Qualitätsmanagement",
+  "AN",
+  true,
+  true,
+  [
+   {
+    "aus": true,
+    "title": "Kein Schreibrecht für Dokumente (dateien)."
+   },
+   {
+    "aus": true,
+    "title": "Kein Schreibrecht für Dokumente (dateien)."
+   },
+   {
+    "aus": true,
+    "title": "Kein Schreibrecht für Dokumente (dateien)."
+   }
+  ],
+  [
+   "Kein Schreibrecht für Dokumente (dateien).",
+   "Kein Schreibrecht für Dokumente (dateien).",
+   "Kein Schreibrecht für Dokumente (dateien)."
+  ],
+  []
+ ],
+ [
+  "Unterkunft",
+  "AUS",
+  true,
+  false,
+  null,
+  [],
+  []
+ ],
+ [
+  "Unterkunft",
+  "AN",
+  true,
+  true,
+  [
+   {
+    "aus": false,
+    "title": "Neue Version nach dem aktuellen Plan anlegen"
+   },
+   {
+    "aus": false,
+    "title": "Neue Version nach dem aktuellen Plan anlegen"
+   },
+   {
+    "aus": false,
+    "title": "Neue Version nach dem aktuellen Plan anlegen"
+   }
+  ],
+  [],
+  []
+ ]
+]
