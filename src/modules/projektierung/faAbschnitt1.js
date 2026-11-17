@@ -72,7 +72,7 @@ const sauber = (x) => String(x ?? "").replace(/\s+/g, " ").trim();
 const km3 = (x) => (typeof x === "number" && Number.isFinite(x) ? x.toFixed(3).replace(".", ",") : "");
 const schluessel = (g) => `${g.art}${g.nr}`;
 
-/** « NKN / Bf Kitzingen, Gleis 22G101 » → « Gleis 22G101 ». */
+/** « XMS / Bf Musterstadt, Gleis 22G101 » → « Gleis 22G101 ». */
 export function gleisKurz(name) {
   const t = sauber(name);
   const m = t.match(/Gleis\s+\S+(?:\s?G\d+)?/);
