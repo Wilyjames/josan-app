@@ -10,7 +10,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : aucune liste déroulante native
 import { istSchluesselTeile } from "../istMaId.js";
 import { IST_KEY, ohnePersonListe, personenZuordnen, zuordnenSichtbar } from "../istOhnePerson.js";
 
@@ -87,11 +87,11 @@ export default function IstOhnePerson({ drole = null, karte = null, toast = null
                     <span style={{ minWidth: 140 }}>{f.name || tt("(ohne Name)")}</span>
                     <label style={{ display: "flex", gap: 6, alignItems: "center", flex: "1 1 200px" }}>
                       <span className="muted">{tt("Person")}</span>
-                      <select value={wahl[f.key] || ""} onChange={(e) => setWahl((w) => ({ ...w, [f.key]: e.target.value }))}
+                      <JosanWahl value={wahl[f.key] || ""} onChange={(e) => setWahl((w) => ({ ...w, [f.key]: e.target.value }))}
                         aria-label={tt("Person für") + " " + f.weekTag}>
                         <option value="">{tt("— wählen —")}</option>
                         {fiches.map((m) => <option key={clean(m.id)} value={clean(m.id)}>{clean(m.name)}</option>)}
-                      </select>
+                      </JosanWahl>
                     </label>
                     {!f.vorschlag && GRUND[f.vorschlagGrund] ? <span className="muted">{tt(GRUND[f.vorschlagGrund])}</span> : null}
                   </div>
