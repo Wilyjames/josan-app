@@ -40,7 +40,7 @@ import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { istGlobalDemo } from "../../../lib/storage.js"; import DivergenzAufheben from "./DivergenzAufheben.jsx"; import { wirksameLesequelle, kvKopieAus, lesequelleHinweis } from "../lesequelle.js";   // M1.ba-08 11.11 : Audit K4 30 #6, G29 (30 #1, #2, #11) — posés sur une ligne existante (fichier cité par numéro)
-import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
+import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { nichtGelesenHinweis } from "../nichtGelesenMagazine.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
@@ -976,7 +976,7 @@ export default function DiagnoseView(props) {
     finally { setBkBusy(false); }
   };
 
-  const [busy6, setBusy6] = useState(false);
+  const [busy6, setBusy6] = useState(false); const [h3Hinweis, setH3Hinweis] = useState(null);   // T44 K2 : les magasins non relus du dernier Werksreset (diagnose:nicht_gelesen_magazine, AUS : toujours null)
   const demoAn = istGlobalDemo();
   const demoSchalten = async () => {
     // 03.09.2026 — Q3 bis : LES TROIS GESTES LES PLUS LOURDS SIGNAIENT
@@ -1073,7 +1073,7 @@ export default function DiagnoseView(props) {
       const r = await werksReset(adminName() || "Administrator", "master", a.text);
       const photo = await sGet(r.backup || WERKSRESET_BACKUP_KEY, null);
       const zeile = werksresetToastZeile(photo, seit);
-      const h3Ng = werksResetNichtGelesenText(r); toast && toast(h3Ng ? zeile.text + " ⚠ " + h3Ng : zeile.text, h3Ng ? "err" : zeile.art);   // H3 · tour 6 : un magasin non réécrit se dit à l'écran (werksResetSicher.js)
+      const h3Ng = werksResetNichtGelesenText(r); toast && toast(h3Ng ? zeile.text + " ⚠ " + h3Ng : zeile.text, h3Ng ? "err" : zeile.art); setH3Hinweis(nichtGelesenHinweis(r));   // H3 · tour 6 : un magasin non réécrit se dit à l'écran (werksResetSicher.js)
       setBump((b) => b + 1);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy6(false);
@@ -1128,7 +1128,7 @@ export default function DiagnoseView(props) {
                 sert. Le tiret est écrit ici, la mesure du voisin reste juste. */}
             <span className="grow fns">{tt("Werksreset: alle Bewegungsdaten weg (auch echte), Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || (props.nurLesen ? tt("Inhalt nur für den Administrator") : "—")}</span>
             <button className="btn-mini red" disabled={busy6 || demoAn} title={demoAn ? tt("Erst die Demo ausschalten") : ""}
-              onClick={resetStarten}>{tt("Werksreset ausführen")}</button>
+              onClick={resetStarten}>{tt("Werksreset ausführen")}</button>{h3Hinweis && <div className="hint rot" role="alert" data-anker="diagnose.werksreset.nicht-gelesen">⚠ {h3Hinweis.text}</div>}
           </div>
         </div>
       </section>
