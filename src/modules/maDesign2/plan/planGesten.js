@@ -25,7 +25,7 @@ import { lnLohnWirkungText, lnNachAbschlussText } from "../../ln/lnMonatSperre.j
 import { dateiEntfernen } from "../../../lib/files.js";
 import { entfernenAnkuendigen } from "../../../lib/schrumpfRefus.js";
 import { logEreignis } from "../../../lib/verlauf.js";
-import { schreibFehlerText } from "../../../lib/storage.js";
+import { schreibFehlerText } from "../../../lib/storage.js"; import { readFromKarte } from "../../../data/backendFlag.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository } from "../../fahrgemeinschaft/repository.js";
 
 const jetzt = () => new Date().toISOString();
@@ -87,17 +87,17 @@ export async function ablehnen({ e, antworte }) {
 }
 
 /** Präsenz des Tages (PR-02, D2) : state:anwesen + ma_checkin_status. */
-export async function praesenz({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden = statusMeldenEcht }) {
-  mutiereAnwesen(e.id, { st: s, ts: jetzt(), name }).catch(() => {});
+export async function praesenz({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden = statusMeldenEcht, anw = null }) { if (UNTERWEGS.has(e.id)) return; UNTERWEGS.add(e.id); try { await praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden, anw }); } finally { UNTERWEGS.delete(e.id); } }
+/** HF11 (17.11.2026) : le même statut redonné garde sa première heure (le serveur fait de même : coalesce) ; sous `ma:status_ehrlich`, un Feierabend que le serveur refuse (« erst vor Ort melden ») n'entre plus dans state:anwesen. */ export const STATUS_EHRLICH_SCHALTER = "ma:status_ehrlich"; const UNTERWEGS = new Set(), ERST_VOR_ORT = "Bitte zuerst „vor Ort“ melden."; export const statusUhr = (ts) => { const d = ts ? new Date(ts) : null; return d && !Number.isNaN(d.getTime()) ? String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") : ""; }; const statusEhrlichAn = () => { try { return readFromKarte()[STATUS_EHRLICH_SCHALTER] === "ein"; } catch { return false; } };
+async function praesenzSenden({ e, s, week, me, name, mutiereAnwesen, toast, statusMelden, anw }) { const schreibe = () => mutiereAnwesen(e.id, { st: s, ts: (anw && anw.st === s && anw.ts) || jetzt(), name }).catch(() => {}), erstServer = s === "feierabend" && statusEhrlichAn(); if (!erstServer) schreibe();
   const dd = week && week.monday ? new Date(week.monday) : null;
   if (dd) dd.setDate(dd.getDate() + e.tag);
   let r;
   try {
     r = await statusMelden({ ref: checkinRef(week, e, me && me.id), status: s,
       startIso: dd && (e.von || abZeit(e.uhrzeit)) ? schichtStartIso(dd, e.von || abZeit(e.uhrzeit)) : null, baustelle: e.baustelle || null });   // AUDIT2-1113 A2-ma-04 : « ab 09:00 » → 09:00 ; sans heure, rien n'est mesuré
-  } catch (err) { r = { ok: false, fehler: err && err.message }; }
-  if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler || "Status nicht gespeichert"), "warn");
-}
+  } catch (err) { r = { ok: false, fehler: err && err.message }; } if (erstServer && !(r && !r.ok && r.fehler === ERST_VOR_ORT)) schreibe();
+  if (r && !r.ok && r.fehler !== "Demo") toast(tt(r.fehler || "Status nicht gespeichert"), "warn"); }
 
 /** Sakra meldet sein Team (PR-04) — gleiche Schlüssel wie die Präsenz-Kontrolle. */
 export function sakraMelden({ e, k2, s, d, dd, week, name, anwesen, mutiereAnwesen, toast = null }) { /* AUDIT2-1113 A2-ma-10 : le refus de la Sakra-Meldung (Durchführung) se dit — state:anwesen le disait déjà (App) */ const nichtGespeichert = (err) => { if (err && err.message !== "Demo" && toast) toast(tt("Status nicht gespeichert"), "warn"); };

@@ -932,9 +932,9 @@ export const MA_APP_CSS = `
 .maapp .mx-bst-band{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 12px;border-radius:14px;background:var(--mx-info-fl);color:var(--tinte);font-size:var(--mx-fs-md)}
 .maapp .mx-bst-band small{flex-basis:100%;color:var(--tx-muted)}
 .maapp .mx-bst-band .mx-mini{margin-left:auto}
-.maapp .mx-pres{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.maapp .mx-pres button{height:40px;border-radius:12px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);font-weight:var(--fw-text);font-size:var(--mx-fs-md)}
-.maapp .mx-pres button[aria-pressed="true"]{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}
+.maapp .mx-pres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.maapp .mx-pres button{height:40px;border-radius:12px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);font-weight:var(--fw-text);font-size:var(--mx-fs-md)}.maapp .mx-pres[role="group"] button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:62px;height:62px;padding:5px 2px;line-height:1.2;white-space:nowrap}.maapp .mx-pres[role="group"] button .mx-i{flex:none;width:18px;height:18px}.maapp .mx-pres[role="group"] button>span{max-width:100%;overflow:hidden;text-overflow:ellipsis}.maapp .mx-pres-um{font-size:var(--mx-fs-xs);font-variant-numeric:tabular-nums;opacity:.85}
+.maapp .mx-pres button[aria-pressed="true"]{background:var(--mx-nacht);color:var(--mx-auf-nacht);box-shadow:none}.maapp .mx-pres[role="group"] button[aria-pressed="true"]{font-weight:var(--mx-fw-stark)}.maapp .mx-pres[role="group"] button:disabled{opacity:.55}[data-theme="dark"] .maapp .mx-pres[role="group"] button[aria-pressed="true"]{background:var(--mx-auf-nacht);color:var(--mx-nacht)}@media (max-width:359px){.maapp .mx-pres[role="group"] button{font-size:var(--mx-fs-xs)}}
 .maapp .mx-sd-r em.dif{display:block;font-style:normal;font-size:var(--mx-fs-sm);color:var(--st-warn);margin-top:2px}
 .maapp .mx-fg .mx-kv2{margin:6px 0}
 .maapp .mx-fg-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}

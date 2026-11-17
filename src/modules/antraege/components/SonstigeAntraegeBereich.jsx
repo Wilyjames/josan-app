@@ -445,12 +445,12 @@ function CheckinKorrektur({ c, sa, drole, toast }) {
 
 // 07.11.2026 · ma-checkin-ns (c) — LE STATUT DU JOUR, lu par l'Einsatzleitung
 // (ma_status_lesen : schreiben.plan). Rien sans droit, en démo ou en panne.
-function StatusHeute({ mitarbeiter, drole }) {   // P015-F5 : rien n'est demandé au serveur sans le droit du plan
+export const STATUS_HEUTE_TAKT_MS = 60000; function StatusHeute({ mitarbeiter, drole }) {   // P015-F5 : rien n'est demandé au serveur sans le droit du plan
   const [liste, setListe] = useState(null);
   useEffect(() => {
     let lebt = true;
-    statusLesenFuer(drole).then((l) => { if (lebt) setListe(l); }, () => {});
-    return () => { lebt = false; };
+    const lies = () => { if (typeof document !== "undefined" && document.hidden) return; statusLesenFuer(drole).then((l) => { if (lebt && l) setListe(l); }, () => {}); }; lies();   // HF11 (17.11.2026) : le statut du téléphone arrive sans recharger l'écran — relu toutes les 60 s et au retour sur l'onglet
+    const takt = setInterval(lies, STATUS_HEUTE_TAKT_MS); if (typeof document !== "undefined") document.addEventListener("visibilitychange", lies); return () => { lebt = false; clearInterval(takt); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", lies); };
   }, [drole]);
   if (!liste) return null;
   return (
