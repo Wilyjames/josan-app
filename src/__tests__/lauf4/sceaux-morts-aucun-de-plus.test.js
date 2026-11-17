@@ -281,6 +281,23 @@ const CONNUS = new Map(Object.entries({
   "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle": "unterkunft (STALE VERSION/CAS gruen au registre ; remplaçant 2026-11-27|mitarbeiter|veraltet|unterkunft.problemMelden, non rejoué)",
   "2026-11-27|mitarbeiter|ohne-r2|unterkunft.problemMelden#kontrolle": "unterkunft (RÜCKWEG rot R1 au registre, jugé dans le passage ; remplaçant 2026-11-27|mitarbeiter|passage|unterkunft.problemMelden, non rejoué)",
   "2026-11-29|fahrgemeinschaft|ohne-r2|fahrgemeinschaftRepository.einsteigen#kontrolle": "fahrgemeinschaft (bloc rueckweg tor = aussteigen, 28dda0a054 ; remplaçant 2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aussteigen, non rejoué)",
+  // 17.11.2026, hf/1127 (M6.DIAG, base 3f409186fe) — NEUF CLEFS NÉES DE LA RÉGÉNÉRATION DU GATE SWEEP DE LA CHAÎNE
+  // hf/1127 (3f409186fe). Banc ET écran (BEWEIS-BANC-2026-11-28:740 / BEWEIS-2026-11-28:830 ; BEWEIS-BANC-2026-11-29:493-500 /
+  // BEWEIS-2026-11-29:672-679). DÉCLARÉES sur décision de M6 (pose de ce soir), pas rejouées ; pas de marque.
+  // · 29.11, huit clefs : le LIVE RIGHT REMOVED du domaine durchfuehrung se joue désormais au 03.12 (jour le plus tardif
+  //   de ses portes, même règle que urlaubkonto au 30.10). Les huit remplaçants sont VIVANTS au Drehbuch du 03.12 ;
+  //   le REJEU du 03.12 (banc-jourjeu depuis SCHNAPPSCHUSS-BANC-2026-12-02, ~45 min) est une DETTE NOMMÉE pour hf/1128.
+  // · 28.11, chatSenden ohne-r2 : le RÜCKWEG de la porte est « rot R1 » au Gate Sweep régénéré ; le générateur ne fait
+  //   plus de geste R2, AUCUN remplaçant. L'ancien sceau ne scellait rien de vert (NICHT_SPIELBAR). Rien à rejouer.
+  "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle": "kraftstoff (RÜCKWEG rot R1 au Gate Sweep de 3f409186fe, plus de geste R2 ; AUCUN remplaçant ; ancien verdict NICHT_SPIELBAR, ne scellait rien)",
+  "2026-11-29|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.alleDurchgefuehrt#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|durchfuehrungRepository.alleDurchgefuehrt#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.setzen#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|durchfuehrungRepository.setzen#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|kontrolleRepository.setzen#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|kontrolleRepository.setzen#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|klaerungRepository.antworten#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|klaerungRepository.antworten#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
+  "2026-11-29|einsatzleiter|recht-entzogen|lohnKlaerungRepository.antworten#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|einsatzleiter|recht-entzogen|lohnKlaerungRepository.antworten#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict NICHT_SPIELBAR)",
+  "2026-11-29|master|rechte-rueckgabe|durchfuehrung|einsatzleiter#kontrolle": "durchfuehrung (LIVE RIGHT REMOVED déplacé au 03.12 ; remplaçant 2026-12-03|master|rechte-rueckgabe|durchfuehrung|einsatzleiter#kontrolle vivant, NON REJOUÉ (dette hf/1128) ; ancien verdict PASS)",
 }));
 
 //  LA SOURCE EST LE GÉNÉRATEUR, PAS UN BALAYAGE À MOI. `beweiseLaden()` lit
