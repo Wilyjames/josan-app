@@ -206,3 +206,4 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 - 14:10:04Z PROD hf/1124d 03aaf252f9 (déploiement sans coupure DIAG c40f + ASSETS_OHNE_LUECKE an ; CTRL CONFORME 13:54Z ; staging 13:52:59Z +15 propre) : 96 anciens assets repris, anciens chunks 200 JS, inconnu 404. 14:11Z boot_auto_neu_laden = an en prod (read_from).
 
 - 17.11 15:07:07Z · PROD hf/1125d 4ed30914fe (CTRL CONFORME 14:49Z + styles 15:01Z ; staging 14:50:13Z +15 err 0) · version 0c35fa2d · carte 851 609dd420f468 inchangée · aucun allumage prod (vague 1 au staging seulement).
+- 17.11 15:21:44Z · PROD VAGUE 1 (hf/1125d) : glocke:panel_v2, komm:alle_sehen, ln:pflicht_liste, ui:ma_ln_suivi_v2, plan:material_veraltet = "an", ma:status_ehrlich = "ein" · carte 857 5c0f26d68189 = attendu CTRL · visuel DIAG local 4ed3 vu par M6 · +15 à 15:37Z.
