@@ -85,7 +85,31 @@
 .pj .tbl td.tnum:first-child:not(.r) { text-align: left; white-space: nowrap; }
 .pj .tbl tbody tr:hover td { background: color-mix(in srgb, var(--pj-akzent) 5%, transparent) !important; }
 .pj .tbl .linkbtn { white-space: nowrap; }
-
+/* Les listes du Lageplan : le texte passe à la ligne entre les mots au lieu de sortir du cadre
+   (au téléphone, la règle générale de l'app donne à toute table sa largeur maximale et la fait défiler).
+   Les listes en lignes (.pj-zeilen) se lisent alors sans tableau : le nom d'abord, sur toute la largeur,
+   puis le kilomètre, l'état et le bouton. */
+.pj .table-scroll.pj-umbruch table { min-width: 0; width: 100%; }
+.pj .table-scroll.pj-umbruch .tbl td { white-space: normal; overflow-wrap: break-word; }
+.pj .table-scroll.pj-umbruch .tbl td.tnum, .pj .table-scroll.pj-umbruch .tbl button { white-space: nowrap; }
+.pj .table-scroll.pj-umbruch .tbl .kf-chip { white-space: normal; }
+.pj .table-scroll.pj-umbruch .tbl .inp { min-width: 120px; }
+.pj .pj-schmal-wort { display: none; }
+@media (max-width: 620px) {
+  .pj .table-scroll.pj-zeilen .tbl, .pj .table-scroll.pj-zeilen .tbl tbody { display: block; }
+  .pj .table-scroll.pj-zeilen .tbl thead { display: none; }
+  .pj .table-scroll.pj-zeilen .tbl tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 0; border-bottom: 1px solid var(--pj-linie); }
+  .pj .table-scroll.pj-zeilen .tbl tr:last-child { border-bottom: 0; }
+  .pj .table-scroll.pj-zeilen .tbl td { display: block; padding: 0; border: 0; text-align: left; }
+  .pj .table-scroll.pj-zeilen .tbl td:first-child { flex: 1 1 100%; font-weight: 600; }
+  .pj .table-scroll.pj-zeilen .tbl td:last-child { margin-left: auto; }
+  .pj .table-scroll.pj-zeilen .tbl td:empty { display: none; }
+  /* La liste des points de référence : « Punkt 1 », son kilomètre et le bouton sur une seule ligne. */
+  .pj .table-scroll.pj-punkte .tbl td:first-child { flex: 0 0 auto; }
+  .pj .table-scroll.pj-punkte .tbl td:nth-child(2) { flex: 1 1 96px; }
+  .pj .table-scroll.pj-punkte .tbl .inp { min-width: 96px; }
+  .pj .table-scroll.pj-punkte .pj-schmal-wort { display: inline; }
+}
 /* ── Le résumé du dossier ouvert ── */
 .pj .pj-zf-kopf { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; }
 .pj .pj-zf-plan { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
