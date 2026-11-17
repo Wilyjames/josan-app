@@ -245,7 +245,7 @@ describe("⑧ Schirm, erster Rendu", () => {
     expect(h).toContain("Anbindung folgt");
   });
   it("« Ändern » nur an einer angebundenen Zeile (P1 P49 : A9) und nur mit dem Recht", () => {
-    for (const r of ["master", "lohn"]) expect((html(r).match(/>Ändern</g) || []).length, r).toBe(LOHN_EINSTELLUNGEN.filter((e) => e.angebunden).length);   // P1 P49 : les réglages reliés au calcul — P1 P54 (c) : comptés sur le catalogue (l'inventaire est épinglé au ③), plus à la main
+    for (const r of ["master", "lohn"]) expect((html(r).match(/>Ändern</g) || []).length, r).toBe(14);   // P1 P49 : les 8 réglages reliés au calcul — P1 P54 (d1) : + les 6 lignes de la règle des congés = 14 (compté par M5.paiea39-r, verdict 2xnd · 5 ; l'inventaire nommé est épinglé au ③)
     expect(html("chefin")).not.toMatch(/>Ändern</);
   });
   it("erster offener Monat", () => {

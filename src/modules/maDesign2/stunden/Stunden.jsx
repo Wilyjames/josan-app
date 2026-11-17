@@ -223,7 +223,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const ma = maByName(sd, name);
   const kontoRoh = (vwMa.urlaubKonto || {})[ma && ma.id] || {};
   const now = new Date(jetztMin * 60000);
-  const std = urlaubAnspruchStandardFest(ma || {}); const belegtU = belegteTageAusFakten({ ma, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, kontoRoh), einsaetze: all });   // audit 10.11 Urlaub B1 : un jour travaillé (Schicht payée) n'est pas un jour de congé pris · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
+  const std = urlaubAnspruchStandardFest(ma || {}, kontoRoh.jahr);   /* P1 P54 (d1) delta M5 (2xnd · 1) : l'ANNÉE DU COMPTE, pour que le droit se lise à SA date */ const belegtU = belegteTageAusFakten({ ma, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, kontoRoh), einsaetze: all });   // audit 10.11 Urlaub B1 : un jour travaillé (Schicht payée) n'est pas un jour de congé pris · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
   const { konto, yr } = urlaubMaKonto(kontoRoh, now, { standard: std, belegt: belegtU });   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année ; AUS = la lecture d'avant, mot pour mot
   const anz = urlaubAnspruchAnzeige(konto, std);
   // VW-18 : `yr` vient de urlaubMaKonto (l.226) — AUS : « uebernommen ? année courante : année écrite », comme avant.

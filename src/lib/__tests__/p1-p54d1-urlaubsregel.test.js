@@ -30,8 +30,10 @@ import {
   URLAUB_UNTERGRENZE_TAGE, URLAUB_MINIMUM_WOCHEN, ZAEHLUNG_TAGE_JE_WOCHE,
 } from "../urlaubRegel.js";
 import { _readFromFuerBank } from "../../data/backendFlag.js";
-import { URLAUB_SAISIE_FEST_SCHALTER, urlaubSaisieFestAn, urlaubAnspruchStandardFest } from "../../modules/verwaltung/urlaubSaisieFest.js";
+import { URLAUB_SAISIE_FEST_SCHALTER, urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../../modules/verwaltung/urlaubSaisieFest.js";
 import { urlaubstageListe } from "../../modules/verwaltung/logic.js";
+import { resturlaubJeName } from "../../modules/abwesenheit/resturlaub.js";
+import { anspruchQuelle, anspruchHinweis } from "../../modules/verwaltung/urlaubAnspruch.js";
 
 const vollzeit = (urlaubTage = null) => ({ vertrag: "vollzeit_168", urlaubTage });
 const teilzeit = (urlaubTage = null) => ({ vertrag: "teilzeit_80", urlaubTage });
@@ -267,5 +269,64 @@ describe("P1 P54 (d1) · ⑨ l'écran : six lignes, AUCUN droit neuf", () => {
     expect(roles).not.toContain("urlaub_regel");
     expect(roles).not.toContain("urlaub.tageVollzeit");
     expect(roles.split("\n").length, "1901 lignes + la ligne vide finale, comme à la base").toBe(1902);
+  });
+});
+
+// ------------------------------------------------------------
+//  Ⓣ DELTA M5 (verdict 2xnd) — ce que la relecture de paie a exigé AVANT
+//  tout allumage : l'année du compte doit arriver jusqu'aux lecteurs, et
+//  l'écran doit NOMMER la règle au lieu de dire « nicht erfasst ».
+// ------------------------------------------------------------
+describe("P1 P54 (d1) · Ⓣ delta M5 (1) : l'ANNÉE DU COMPTE arrive aux lecteurs", () => {
+  it("la porte « nicht erfasst » transmet l'année", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14, "2027-01"));
+    expect(urlaubAnspruchStandardFest(teilzeit(), 2026), "le compte 2026 garde le droit de 2026").toBe(12);
+    expect(urlaubAnspruchStandardFest(teilzeit(), 2027), "le compte 2027 prend la version 2027").toBe(14);
+    expect(urlaubAnspruchStandardFest(teilzeit()), "sans année : l'année d'aujourd'hui, comme avant").toBe(12);
+  });
+  it("EN JANVIER 2027, le Resturlaub de 2026 se calcule avec la version 2026", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14, "2027-01"));
+    const ma = { id: "ma-1", name: "MA-Test", vertrag: "teilzeit_80", urlaubTage: null };
+    const rest = (jahr) => resturlaubJeName({ mitarbeiter: [ma], now: new Date("2027-01-15T12:00:00Z"),
+      urlaubKonto: { "ma-1": { jahr, anspruch: "", genommen: 0, uebertrag: 0 } } }).get("MA-Test");
+    expect(rest(2026).wert, "le compte de 2026, lu en 2027 : douze, pas quatorze").toBe(12);
+    expect(rest(2027).wert, "le compte de 2027 : quatorze").toBe(14);
+  });
+  it("sous la clé ÉTEINTE, l'année ne change rien", () => {
+    SAISIE_FEST_EIN(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14, "2027-01"));
+    expect(urlaubAnspruchStandardFest(teilzeit(), 2027), "« nicht erfasst », comme la prod d'aujourd'hui").toBe(null);
+    expect(urlaubAnspruchStandardFest(teilzeit(), 2026)).toBe(null);
+  });
+});
+
+describe("P1 P54 (d1) · Ⓣ delta M5 (3) : l'écran NOMME la règle", () => {
+  it("sous la règle, la source est la Urlaubsregel — plus « nicht erfasst »", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14));
+    expect(anspruchQuelle(teilzeit())).toEqual({ wert: 14, quelle: "der Urlaubsregel" });
+    expect(anspruchHinweis(teilzeit())).toBe("Leer = aus der Urlaubsregel (14)");
+  });
+  it("la saisie de la personne reste la source nommée en premier", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14));
+    expect(anspruchQuelle(teilzeit(25))).toEqual({ wert: 25, quelle: "Stammdaten „Urlaub/J.“" });
+  });
+  it("quand la règle n'a rien à dire, « nicht erfasst » revient", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14));
+    expect(anspruchQuelle(minijob()), "la case Minijob est décochée").toEqual({ wert: null, quelle: null });
+    expect(anspruchHinweis(minijob())).toBe(`Leer = ${URLAUB_NICHT_ERFASST} (kein Wert aus dem Vertrag)`);
+  });
+  it("RÈGLE ÉTEINTE : la ligne d'hier, mot pour mot", () => {
+    SAISIE_FEST_EIN(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14));
+    expect(anspruchQuelle(teilzeit())).toEqual({ wert: null, quelle: null });
+    expect(anspruchHinweis(teilzeit())).toBe(`Leer = ${URLAUB_NICHT_ERFASST} (kein Wert aus dem Vertrag)`);
+  });
+  it("saisie_fest AUS : le Vertrag reste le Vertrag, règle allumée ou non", () => {
+    LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14));
+    expect(anspruchQuelle(teilzeit())).toEqual({ wert: 14, quelle: "Vertrag" });
+    expect(anspruchHinweis(teilzeit())).toBe("Leer oder 14 = aus Vertrag");
+  });
+  it("l'année passe aussi par le hinweis", () => {
+    SAISIE_FEST_EIN(); LES_DEUX(); POSER(V(URLAUB_TEILZEIT_SCHLUESSEL, 14, "2027-01"));
+    expect(anspruchHinweis(teilzeit(), 2026)).toBe("Leer = aus der Urlaubsregel (12)");
+    expect(anspruchHinweis(teilzeit(), 2027)).toBe("Leer = aus der Urlaubsregel (14)");
   });
 });
