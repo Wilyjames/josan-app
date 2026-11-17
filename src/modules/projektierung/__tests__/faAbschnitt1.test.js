@@ -340,6 +340,34 @@ describe("⑤ la clé et l'écran", () => {
     expect(seite).not.toMatch(/kf-chip|badge|pill/);
   });
 
+  it("c'est le système qui remplit : les valeurs se lisent, les cases sont cochées, rien n'est à saisir", () => {
+    // Le propriétaire, 17.11.2026 : « c'est le système qui remplit l'Abschnitt 1 ».
+    const f = fall();
+    const seite = html(f);
+    expect(seite).toContain("hat das System ausgefüllt");
+    expect(seite).toContain("Sie müssen nichts eintragen");
+    // Une valeur lue ou de la maison est un texte, pas une case de saisie.
+    expect(seite).toMatch(/data-anker="projektierung-fa1-feld-arbeiten" data-lesen="ja">Auf- und Abbau Feste Absperrung</);
+    expect(seite).toMatch(/data-anker="projektierung-fa1-feld-beschaeftigte" data-lesen="ja">6</);
+    // Un choix du formulaire : deux cases, celle du système est cochée.
+    const kreuze = seite.match(/<div class="pj-fa1-kreuze"[^>]*data-anker="projektierung-fa1-feld-nebenDemGleis"[^>]*>.*?<\/div>/)[0];
+    expect(kreuze).toContain('data-wert="Nein"');
+    expect(kreuze).toMatch(/data-an="nein"><span class="pj-fa1-kasten" aria-hidden="true"><\/span>Ja</);
+    expect(kreuze).toMatch(/data-an="ja"><span class="pj-fa1-kasten" aria-hidden="true"><\/span>Nein</);
+    expect(kreuze).not.toContain("<button");
+    // Seules cases de saisie : ce que le plan ne dit pas et que le formulaire n'exige pas.
+    const offeneFelder = [...seite.matchAll(/<textarea[^>]*data-anker="projektierung-fa1-feld-([a-zA-Z]+)"/g)].map((m) => m[1]).sort();
+    const erwartet = faAbschnitt1(f.modell, f.plan, {}, {}).felder.filter((x) => x.herkunft === "eingabe").map((x) => x.id).sort();
+    expect(offeneFelder).toEqual(erwartet);
+    for (const id of offeneFelder) expect(FA1_FELDER.find((x) => x.id === id).frei, id).toBe(true);
+    expect(seite).toContain("freiwillig · steht nicht im Sicherungsplan");
+    expect(seite).toContain('data-anker="projektierung-fa1-freiwillig"');
+    expect(seite).not.toContain("bitte eintragen");
+    expect(seite).toContain('data-anker="projektierung-fa1-aendern"');
+    // Avec le nom du compte, le nom se lit aussi.
+    expect(html(f, { akteurName: "Planerin Banc" })).toMatch(/data-anker="projektierung-fa1-feld-name" data-lesen="ja">Planerin Banc</);
+  });
+
   it("une saisie se voit et se retire ; une ligne vide désactive sa copie avec sa raison ; archivé, rien ne s'écrit", () => {
     const f = fall();
     const seite = html(f, { optionen: { faAbschnitt1: { ngl2: { beschaeftigte: "3", dauer: "" } } } });
@@ -349,7 +377,10 @@ describe("⑤ la clé et l'écran", () => {
     expect(seite).toContain("1 Angabe fehlt noch");
     expect(seite).toMatch(/data-anker="projektierung-fa1-kopieren-dauer" disabled="" title="Diese Angabe ist noch leer\."/);
     const archiv = html(f, { nurLesen: true, optionen: { faAbschnitt1: { ngl2: { beschaeftigte: "3" } } } });
-    expect(archiv).toMatch(/data-anker="projektierung-fa1-feld-beschaeftigte"[^>]* disabled=""/);
+    // Archivé : aucune case de saisie, la valeur se lit ; « Angaben ändern » est éteint, avec sa raison.
+    expect(archiv).not.toContain("<textarea");
+    expect(archiv).toMatch(/data-anker="projektierung-fa1-feld-beschaeftigte" data-lesen="ja">3</);
+    expect(archiv).toMatch(/data-anker="projektierung-fa1-aendern"[^>]* disabled="" title="Ein archiviertes Dossier wird nicht mehr geändert\."/);
     expect(archiv).toMatch(/data-anker="projektierung-fa1-zurueck" disabled="" title="Ein archiviertes Dossier wird nicht mehr geändert\."/);
   });
 
