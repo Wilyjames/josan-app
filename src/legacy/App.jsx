@@ -11,7 +11,7 @@ import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CO
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js"; import { dialogA11y } from "../lib/dialogFokus.js";   // T31 (13.11) : rôle dialog, nom, focus, Tab piégé
-import React from "react"; import { createPortal } from "react-dom"; import { Stammdaten } from "../modules/stammdaten/StammdatenSchirm.jsx";   // KOMM-11 : l'ex-écran Mitteilungen rendu dans Team › Anfragen (audit de parité A, 09.11)
+import React from "react"; import { createPortal } from "react-dom"; import { Stammdaten } from "../modules/stammdaten/StammdatenSchirm.jsx"; import { nameLeerUrteil } from "../modules/konto/nameLeerHinweis.js";   /* T44 konto:name_leer_hinweis (M6 wsyh) — pose AVANT le commentaire de fin de ligne, sinon le // l avale en silence */   // KOMM-11 : l'ex-écran Mitteilungen rendu dans Team › Anfragen (audit de parité A, 09.11)
 import { C, css, FONT_STACK } from "../styles.js"; import { AppStil } from "../hooks/useAppStil.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
 import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben, anzeigeAnwenderMelden } from "../lib/ui-schrift.js";
 // 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
@@ -17768,10 +17768,10 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[pName,setPName]=useState(myProfile.name||"");
   const[pTel,setPTel]=useState(myProfile.tel||"");
   const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");
-  const[bump,setBump]=useState(0);
+   const[bump,setBump]=useState(0);const[kNameHinweis,setKNameHinweis]=useState("");const nameRef=useRef(null);   /* T44 konto:name_leer_hinweis : le message qui RESTE sous les yeux, et le champ a atteindre. Pose sur une ligne existante — App.jsx ne gagne aucune ligne. */
   useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
      },[em,dispoProfiles&&dispoProfiles[em]]);
-  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const kFehler=!kName?"Name fehlt":kName.length>80?"Name zu lang (höchstens 80 Zeichen)":(kTel&&(!/^[+0-9 /()-]*$/.test(kTel)||normTel(kTel).length<6||normTel(kTel).length>15))?"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567":(pGeb&&String(pGeb)>new Date().toISOString().slice(0,10))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit · P070-08 : un téléphone a 6 à 15 chiffres (normTel) — « 123 » n'est pas un numéro
+  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const kLeer=nameLeerUrteil(kName);if(kLeer.leer){setKNameHinweis(kLeer.hinweis);if(kLeer.fokus&&nameRef.current)nameRef.current.focus();if(kLeer.glocke)toast&&toast(tt(kLeer.glocke),"warn");return;}setKNameHinweis("");const kFehler=kName.length>80?"Name zu lang (höchstens 80 Zeichen)":(kTel&&(!/^[+0-9 /()-]*$/.test(kTel)||normTel(kTel).length<6||normTel(kTel).length>15))?"Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567":(pGeb&&String(pGeb)>new Date().toISOString().slice(0,10))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit · P070-08 : un téléphone a 6 à 15 chiffres (normTel) — « 123 » n'est pas un numéro   /* T44 konto:name_leer_hinweis (M6 wsyh) : ETEINT, la cloche « Name fehlt » d hier a l octet ; ALLUME, un message qui RESTE a cote du bouton et le focus sur le champ. Rien n est ecrit dans les deux cas — ce lot ne change aucune ecriture. */
     const kNeu={...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}};const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);
     Promise.resolve(kW).then(ok=>{if(ok!==false||kGleich)toast&&toast(tt("Gespeichert"));});};   // P060-F4 (11.11) : « Gespeichert » seulement au verdict — un refus (409) a déjà son toast, plus deux messages contraires
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
@@ -17992,7 +17992,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           {FOTO[dpAvatarId(em)]&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={delFoto}>🗑 {tt("entfernen")}</button>}
         </div>
         <div style={{flex:"1 1 260px",display:"flex",flexDirection:"column",gap:10,minWidth:220}}>
-          <label className="lbl rf-verwaltung-konto-feld" style={{margin:0}}>{tt("Name")}<input className="inp" value={pName} onChange={e=>setPName(e.target.value)} placeholder={tt("Vor- und Nachname")}/></label>
+          <label className="lbl rf-verwaltung-konto-feld" style={{margin:0}}>{tt("Name")}<input ref={nameRef} className="inp" value={pName} onChange={e=>setPName(e.target.value)} placeholder={tt("Vor- und Nachname")}/></label>
           <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
             <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 130px",margin:0}}>{tt("Telefon")}<input className="inp" value={pTel} onChange={e=>setPTel(e.target.value)} placeholder="+49 …"/></label>
             <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<DatumFeld className="inp" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
@@ -18002,7 +18002,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             <span style={{color:kvFarbe(C.slate),fontSize:"var(--fs-md)",wordBreak:"break-all"}}>{account?.email||(demoOn?tt("demo@josan.app"):"—")}</span>
           </div>
           <div className="rowbtns" style={{marginTop:2}}>
-            <button className="btn-prim" style={{width:"auto"}} onClick={saveInfo}>{tt("Speichern")}</button>
+            <button className="btn-prim" style={{width:"auto"}} onClick={saveInfo}>{tt("Speichern")}</button>{kNameHinweis&&<span className="hint rot" role="alert" data-anker="konto.name-leer">{tt(kNameHinweis)}</span>}
             <button className="btn-ghost" style={{width:"auto"}} onClick={openPw}>🔑 {tt("Passwort ändern")}</button>
             {mehrProfile&&<button className="btn-ghost" style={{width:"auto"}} onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button>}</div>
           {mehrDispo&&<div className="hint" style={{marginTop:2}}>{tt("Dein Konto hat mehrere Profile")}: {droleList.map(d=>tt(DROLE_LABEL[d]||d)).join(" · ")}.</div>}

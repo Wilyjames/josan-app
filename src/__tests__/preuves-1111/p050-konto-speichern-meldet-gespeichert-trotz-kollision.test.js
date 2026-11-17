@@ -16,6 +16,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { normTel } from "../../lib/format.js";
+import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : voir le commentaire du harnais ci-dessous
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const a = APP.indexOf("  const saveInfo=");
@@ -26,10 +27,15 @@ const KORPUS = APP.slice(a, b);
 const sjA = APP.indexOf("export const stableJson=(v)=>{"); const sjB = APP.indexOf("\n};", sjA) + 3;
 const stableJson = new Function(APP.slice(sjA, sjB).replace("export ", "") + "\nreturn stableJson;")();
 function saveInfoBauen(setDispoProfiles, toasts) {
+  //  T44 konto:name_leer_hinweis : harnais complété — les trois noms neufs de
+  //  saveInfo, clé ÉTEINTE (`nameLeerUrteil` lit la carte, AUS au banc).
+  //  Aucune assertion touchée.
   const fabrik = new Function("em", "account", "drole", "pName", "pTel", "pGeb", "dispoProfiles", "setDispoProfiles", "toast", "tt", "stableJson", "normTel",
+    "nameLeerUrteil", "setKNameHinweis", "nameRef",
     KORPUS + "\nreturn saveInfo;");
   return fabrik("vera@bank.test", { email: "vera@bank.test" }, "verwaltung", "Vera Probe A", "", "", {},
-    setDispoProfiles, (m, art) => toasts.push([m, art || "ok"]), (s) => s, stableJson, normTel);
+    setDispoProfiles, (m, art) => toasts.push([m, art || "ok"]), (s) => s, stableJson, normTel,
+    nameLeerUrteil, () => {}, { current: null });
 }
 const ruhe = () => new Promise((r) => setTimeout(r, 0));
 

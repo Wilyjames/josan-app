@@ -3,6 +3,7 @@
 // téléphone « abc », anniversaire futur étaient enregistrés sans un mot. Ce banc EXÉCUTE les trois vraies lignes.
 import { describe, it, expect } from "vitest";
 import { APP, ausfuehren } from "./_app.js"; import { normTel } from "../../lib/format.js";   // u-app1-d : saveInfo lit normTel depuis P070-08
+import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : harnais complété — les trois noms neufs de saveInfo, clé ÉTEINTE (nameLeerUrteil lit la carte, AUS au banc). Aucune assertion touchée.
 // `stableJson` d'App.jsx, lu dans le fichier (l'importer monterait toute l'app).
 const sj = APP.findIndex((l) => l.startsWith("export const stableJson=(v)=>{"));
 const sjEnde = APP.findIndex((l, k) => k > sj && l === "};");
@@ -13,6 +14,7 @@ function saveInfo({ name = "Erfunden Eins", tel = "+49 170 000000", geb = "1990-
   const quelle = APP.slice(i, i + 3).join("\n");
   const toasts = [], schreib = [];
   const f = ausfuehren(`${quelle}\nreturn saveInfo;`, {
+    nameLeerUrteil, setKNameHinweis: () => {}, nameRef: { current: null }, 
     em: "x@example.invalid", normTel, toast: (t, k) => toasts.push([t, k || "ok"]), tt: (s) => s, pName: name, pTel: tel, pGeb: geb,
     dispoProfiles: profile, account: { email: "x@example.invalid" }, drole: "einsatzleiter", stableJson,
     setDispoProfiles: (v) => { schreib.push(v); return antwort; },

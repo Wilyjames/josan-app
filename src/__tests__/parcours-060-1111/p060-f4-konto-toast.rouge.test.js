@@ -6,6 +6,7 @@
 // Rouge sur coord/train-ecrans-5 @fddbebab1e (LOTC_APP=<son App.jsx>) ; vert sur la prod c600df34a1 (P060-F4 posé par u-app1).
 import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "../lot-c-app-1111/_app.js";
+import { nameLeerUrteil } from "../../modules/konto/nameLeerHinweis.js";   // T44 konto:name_leer_hinweis : harnais complété — les trois noms neufs de saveInfo, clé ÉTEINTE (nameLeerUrteil lit la carte, AUS au banc). Aucune assertion touchée.
 
 const ROH = block("const saveInfo=()=>{if(!em)", 'toast&&toast(tt("Gespeichert"));');
 const CODE = ROH.slice(0, ROH.lastIndexOf("};") + 2) + "\nreturn saveInfo;";   // 11.11 : vise la ligne de la prod (P060-F4/F5, u-app1)
@@ -16,6 +17,7 @@ function spielen(antwort) {
   const toasts = [];
   const schreibe = [];
   const saveInfo = ausfuehren(CODE, {
+    nameLeerUrteil, setKNameHinweis: () => {}, nameRef: { current: null }, 
     em: "ma@example.org", account: { email: "ma@example.org" }, drole: "dispo",
     dispoProfiles: {}, pName: "Name", pTel: "0171 1234567", pGeb: "",
     tt: (s) => s, normTel: (s) => String(s || ""), stableJson,
