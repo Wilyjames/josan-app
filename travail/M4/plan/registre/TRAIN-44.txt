@@ -15,7 +15,7 @@ B44 P1 P12 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 
 B44 P1 P44 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 P1 P56 | CODÉ, branche m3/t44-* (voir RENDU M3 cz6c) | M3 | — | à cueillir
 B44 41 C8 | MANQUANT (BILAN 39-42) | ma-b, m3/t44-41-c8-1116b @8dad3c6e64 | CTRL CONFORME 22:12Z (passe App.jsx 0 rouge neuf) | livré éteint
-B44 41 H5 | À CODER | ma-a : m3/t44-h5-1117 (cueillir a/u-app1-f-1111 @806a725da7), sans clé | verrou App.jsx = ma-a | en cours 17.11
+B44 41 H5 | LIVRÉ (RENDU 6voi 07:12Z), attend CTRL | ma-a : m3/t44-h5-1117 @ade5bb7072, sans clé ; entrée -40 907 o ; 0 rouge neuf | Plan/Stunden l.376 laissés de côté | à juger
 B44 41 P37 | voir RENDU M3 cz6c (06:31Z) : codé sauf H5, VW-04, VW-06, P58, L3 | M3 | — | à jour 17.11
 B44 41 P38 | MANQUANT (BILAN 39-42) | ma-b, 1116b @8233cf97cc | CTRL CONFORME 22:12Z (porté par P39) ; cueillir avant P39 | livré éteint
 B44 41 P39 | MANQUANT (BILAN 39-42) | ma-b, 1116c @9c6b8ad3af, clé plan:senden_hinweis | CTRL CONFORME 22:12Z ; carte régénérée au train | livré éteint
