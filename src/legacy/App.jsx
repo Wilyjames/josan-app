@@ -16135,12 +16135,12 @@ function printEinsatzplan(week,sagen){
 // contredirait l'écran qui l'a ouvert. `null` = l'appelant n'en a pas passé,
 // et `karteOder` retombe alors sur le seul magasin `ist`, ce qui EST le
 // comportement d'hier, nommé et non deviné.
-import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
+import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   const bef=karteOder(befund,{ist});
   // n°320 — LE BULLETIN DE PAIE. Une espace surnuméraire et le PDF sortait
   // vide : zéro ligne, zéro heure, pour un homme qui a travaillé.
-  const bisK=stammSchalterAn("lohn:bulletin_bis_heute")?lohnMonatKonfigBulletin(null):null;   /* AUDIT3 A3-app-T6-01 : sous interrupteur AUS, le bulletin ne paie plus une Schicht d'après aujourd'hui (ni celle du jour pas encore finie) — même porte que la table LOHN-GRUNDLAGE ; fiche docs/schalter/lohn-bulletin-bis-heute.md */ const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&gleicherName(e.name,name)&&monthKey(e.date)===mk&&(!bisK||zaehltMitBulletin(e,bisK,null))).sort((a,b)=>a.date-b.date);
+  const bisK=stammSchalterAn("lohn:bulletin_bis_heute")?lohnMonatKonfigBulletin(null):null;   /* AUDIT3 A3-app-T6-01 : sous interrupteur AUS, le bulletin ne paie plus une Schicht d'après aujourd'hui (ni celle du jour pas encore finie) — même porte que la table LOHN-GRUNDLAGE ; fiche docs/schalter/lohn-bulletin-bis-heute.md */ const all=ohneDoppelzeilenBulletin(allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&gleicherName(e.name,name)&&monthKey(e.date)===mk&&(!bisK||zaehltMitBulletin(e,bisK,null))).sort((a,b)=>a.date-b.date));   /* C2 (17.11.2026) : unter lohn:doppelzeile_einmal_1117 druckt das Bulletin die Zweitzeile nicht mehr — wie der Lohn-Monat */
   const maK=maByName(sd,name);
   const kl=(kategorien&&kategorien.length&&maK)?kategorienLohn(sd,maK,kategorien):null;
   const katSum=kl?geldLinie(Object.values(kl.je).filter(k=>k.summe>0).reduce((s,k)=>s+k.summe,0)):0;
