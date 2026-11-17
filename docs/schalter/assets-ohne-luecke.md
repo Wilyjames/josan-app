@@ -6,6 +6,10 @@
 - Code : `workers/assets-tor.js` (la porte), `scripts/deploy-alte-assets.mjs` (la reprise), scripts npm `deploy*`.
 - Banc : `src/__tests__/deploiement-sans-coupure-1117/a-serveur-alte-assets.test.js`.
 
+## État
+17.11.2026, décision M6 : `"an"` dans `wrangler.staging.jsonc` ET `wrangler.jsonc` (staging déployé d'abord).
+Le banc ⑥ exige désormais « an » (acte de registre).
+
 ## Le constat
 Après un déploiement, les `/assets/` du build précédent n'existent plus. Le repli SPA
 (`not_found_handling: "single-page-application"`) répondait à `/assets/index-cv2uzlL9.js` par index.html, en 200.

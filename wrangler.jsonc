@@ -25,7 +25,7 @@
   // « an » = le 404 propre ET la reprise des fichiers du build précédent
   // (scripts/deploy-alte-assets.mjs, avant `wrangler deploy`). Fiche docs/schalter/assets-ohne-luecke.md.
   "main": "./workers/assets-tor.js",
-  "vars": { "ASSETS_OHNE_LUECKE": "aus" },
+  "vars": { "ASSETS_OHNE_LUECKE": "an" },   // 17.11.2026 · décision M6 : allumée (staging puis prod)
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
