@@ -34,6 +34,12 @@ const BIS = new Date(2026, 5, 8);        // lundi suivant, exclu
 const ZIEL = 40;
 
 const tag = (iso) => ({ weekTag: WT, date: new Date(`${iso}T12:00:00`) });
+const WT2 = "8.6-14.6.26";               // lundi 08.06.2026 → dimanche 14.06.2026
+const MO2 = "2026-06-08", DI2 = "2026-06-09", FR2 = "2026-06-12";
+const tag2 = (iso) => ({ weekTag: WT2, date: new Date(`${iso}T12:00:00`) });
+const gut2 = (sd, ma, gearbeitet, feiertage, antraege = []) =>
+  stundenkontoGutschrift(sd, ma, gearbeitet.map(tag2),
+    abwesenheitsTage({ ma, antraege, feiertage }), new Date(2026, 5, 15), ZIEL);
 /** Un Mitarbeiter à 24 h/semaine, dont les jours sont `jours` (1 = lundi). */
 const mann = (jours) => ({ id: "m1", name: "Testperson", arbeitstage: jours });
 const stamm = { zielStunden: ZIEL, vertragsWochenstunden: { m1: [{ ab: "2020-01-01", stunden: 24 }] } };
@@ -175,6 +181,61 @@ describe("T45 · ⑧ les jours se lisent à LEUR date, pas à celle d'aujourd'hu
     expect(r.minuten).toBe(288);               // h/5, pas h/3
     // et le vendredi est encore un de ses jours à cette date-là
     expect(Object.keys(abwesenheitsTage({ ma, feiertage: [FR] }))).toEqual([FR]);
+  });
+});
+
+describe("T45 · ⑧bis LE RÉGIME D'UNE SEMAINE EST CELUI DE SON LUNDI", () => {
+  //  M5, verdict az0p point 2 (cas relevé par paiea39-r) : quelqu'un qui passe
+  //  de 5 à 3 jours un MERCREDI ne coupe pas sa semaine en deux. La semaine du
+  //  changement se calcule ENTIÈRE à 5, la suivante à 3. Sinon la liste serait
+  //  à 3 jours contre un diviseur à 5 — l'AZK repartirait de travers.
+  //  Passage au mercredi 03.06 : l'ancien régime vaut jusqu'au mardi 02.06.
+  const bascule = { id: "m1", name: "Testperson", arbeitstage: [1, 2, 3],
+    arbeitstageVerlauf: [{ bis: "2026-06-02", arbeitstage: [1, 2, 3, 4, 5] }] };
+
+  it("la semaine du changement reste ENTIÈRE à 5 jours — le vendredi compte encore", () => {
+    d2An(); gutschriftPersonentageSetzen(true);
+    const r = gut(stamm, bascule, [MO, DI, MI], [FR]);
+    expect(r.tage.map((x) => x.tag)).toEqual([FR]);   // jugé au lundi 01.06, encore un jour à elle
+    expect(r.minuten).toBe(288);                      // h/5, pas h/3, et pas 0
+  });
+  it("la semaine SUIVANTE est à 3 jours — le vendredi ne compte plus", () => {
+    d2An(); gutschriftPersonentageSetzen(true);
+    const r = gut2(stamm, bascule, [MO2, DI2], [FR2]);
+    expect(r.tage).toEqual([]);
+    expect(r.minuten).toBe(0);
+  });
+  it("la semaine SUIVANTE divise par 3", () => {
+    d2An(); gutschriftPersonentageSetzen(true);
+    const r = gut2(stamm, bascule, [DI2], [MO2]);
+    expect(r.tage.map((x) => x.tag)).toEqual([MO2]);
+    expect(r.minuten).toBe(480);                      // h/3
+  });
+  //  La borne juste AVANT un lundi : le régime change le lundi 08.06, donc
+  //  l'ancien vaut jusqu'au dimanche 07.06. Ce cas attrape un « lundi » calculé
+  //  d'un jour trop tôt (le dimanche de la veille).
+  it("le lundi est bien le LUNDI, pas le dimanche d'avant", () => {
+    d2An(); gutschriftPersonentageSetzen(true);
+    const ma = { id: "m1", name: "Testperson", arbeitstage: [1, 2, 3],
+      arbeitstageVerlauf: [{ bis: "2026-06-07", arbeitstage: [1, 2, 3, 4, 5] }] };
+    // semaine du 08.06 : déjà le nouveau régime à 3 jours
+    expect(gut2(stamm, ma, [MO2, DI2], [FR2]).tage).toEqual([]);
+    expect(gut2(stamm, ma, [DI2], [MO2]).minuten).toBe(480);   // h/3
+    // et la semaine d'avant (01.06) est encore entière à 5 jours
+    expect(gut(stamm, ma, [MO, DI, MI], [FR]).minuten).toBe(288);
+  });
+
+  it("liste et diviseur sont au MÊME régime : AT jours × h/AT = h, les deux semaines", () => {
+    d2An(); gutschriftPersonentageSetzen(true);
+    const antraege = [{ maId: "m1", typ: "urlaub", status: "genehmigt", von: MO, bis: FR2 }];
+    //  Chaque semaine est SERVIE par un Einsatz du SAMEDI — qui n'est un jour
+    //  d'elle dans aucun des deux régimes, donc il ne change aucun crédit. Une
+    //  semaine ENTIÈREMENT absente resterait neutre (hors Soll, hors
+    //  Gutschrift), et ne prouverait rien.
+    // semaine du changement : 5 jours à elle, créditée h entier
+    expect(gut(stamm, bascule, [SA], [], antraege).minuten).toBe(24 * 60);
+    // semaine suivante : 3 jours à elle, créditée h entier aussi
+    expect(gut2(stamm, bascule, ["2026-06-13"], [], antraege).minuten).toBe(24 * 60);
   });
 });
 
