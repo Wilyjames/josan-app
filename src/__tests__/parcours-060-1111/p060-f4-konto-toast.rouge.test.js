@@ -6,6 +6,15 @@
 // Rouge sur coord/train-ecrans-5 @fddbebab1e (LOTC_APP=<son App.jsx>) ; vert sur la prod c600df34a1 (P060-F4 posé par u-app1).
 import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "../lot-c-app-1111/_app.js";
+import { startWahlSetzen } from "../../modules/schale/startWahl.js";   // T44 · 41 P47b : voir le harnais, plus bas
+
+// T44 · 41 P47b (correctif CTRL 0nzf) : MÊME GESTE QUE LE HARNAIS p050, même
+// raison. `saveInfo` lit maintenant quatre noms de plus, ceux de la coche F15
+// (QCM du 30.10.2026), posée sous la clé `schale:qcm_p1_schirm` — ÉTEINTE.
+// Le harnais est COMPLÉTÉ, pas allégé : aucune assertion n'est touchée, et la
+// clé est injectée ÉTEINTE, donc le corps mesuré est exactement celui d'avant
+// (`kNeu` vaut `kBasis`). `startWahlSetzen` est la VRAIE fonction du module :
+// si le code se mettait à écrire la coche sans sa clé, ce banc tomberait.
 
 const ROH = block("const saveInfo=()=>{if(!em)", 'toast&&toast(tt("Gespeichert"));');
 const CODE = ROH.slice(0, ROH.lastIndexOf("};") + 2) + "\nreturn saveInfo;";   // 11.11 : vise la ligne de la prod (P060-F4/F5, u-app1)
@@ -21,6 +30,7 @@ function spielen(antwort) {
     tt: (s) => s, normTel: (s) => String(s || ""), stableJson,
     toast: (t, art) => toasts.push([t, art]),
     setDispoProfiles: (x) => { schreibe.push(x); return antwort; },
+    qcmP1SchirmAn: () => false, startWahlSetzen, startPlanDa: false, pStartPlan: false,   // T44 · 41 P47b : la clé ÉTEINTE, la coche non offerte et non cochée — l'écran d'avant
   });
   saveInfo();
   return { toasts, schreibe };
