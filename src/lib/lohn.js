@@ -838,11 +838,11 @@ export function istTagVersatz(planVon,planBis,istVon,istBis){
   if(dp>d0&&dp>dm)return 1;if(dm>d0&&dm>dp)return -1;return 0;}
 const mitVersatz=(e,v)=>{if(!v){if(e&&e.istTagVersatz!=null){const r={...e};delete r.istTagVersatz;return r;}return e;}return{...e,istTagVersatz:v};};
 const tagPlus=(datum,v)=>{if(!v||!datum)return datum;const d=revDate(datum);return d?isoDay(new Date(d.getFullYear(),d.getMonth(),d.getDate()+v)):datum;};
-export function istEinsatz(e,istRec,datum){
+export const ABRECHNUNG_FENSTER_SCHALTER="lohn:abrechnung_fenster_nur_ok_1117"; export function istEinsatz(e,istRec,datum){
   const abr=istRec&&istRec.abrechnung?istRec.abrechnung:null;
   if(e&&abr&&Number.isInteger(abr.minuten)&&abr.minuten>=0){
-    const von=clean(istRec.von)||e.von;
-    return{e:mitVersatz({...e,von,bis:clean(istRec.bis)||e.bis,net:abr.minuten},clean(istRec.von)?istTagVersatz(e.von,e.bis,von,clean(istRec.bis)||e.bis):0),ist:true,abrechnung:true};}
+    const frei=!lohnEntscheidAn(ABRECHNUNG_FENSTER_SCHALTER)||istMarke(istRec)==="ok",iv=frei?clean(istRec.von):"",ib=frei?clean(istRec.bis):"",von=iv||e.von;   // C1 (17.11.2026) : unter lohn:abrechnung_fenster_nur_ok_1117 gibt nur eine FREIGEGEBENE Istzeit die Grenzen (wie der Vorschlag, zeitbefund/abrechnung.js §④) ; AUS = jede Istzeit, wie bisher
+    return{e:mitVersatz({...e,von,bis:ib||e.bis,net:abr.minuten},iv?istTagVersatz(e.von,e.bis,von,ib||e.bis):0),ist:true,abrechnung:true};}
   if(e&&istRec&&istMarke(istRec)==="ok"&&istRec.von&&istRec.bis){
     const v=istTagVersatz(e.von,e.bis,istRec.von,istRec.bis);
     const n=netMinutes(istRec.von,istRec.bis,tagPlus(datum||(e&&(e.date||e.datum))||null,v),e&&e.uhrzeit);   // R3.3 : la nuit du changement d heure se compte en minutes VECUES, comme le plan (woche.js) et le Vorschlag · ZF-01 : au jour VÉCU de l Ist · hotfix 13.11 : la cellule du plan suit l Ist (poste « ohne Pause »)
