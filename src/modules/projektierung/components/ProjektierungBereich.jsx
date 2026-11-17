@@ -37,7 +37,7 @@ import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, unterschriftSetzen, dossierAnlegen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
-import { heuteZuTunAn, hinweisBearbeitenAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
+import { faAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -108,7 +108,7 @@ const BEREICHE = Object.freeze([
 const REITER_WORT = {
   uebersicht: "Ergebnis", personal: "Personal und Material", funktionen: "Alle Funktionen", tabelle: "Tabelle 3.1 · Annäherungsstrecken", dossier: "Prüfen und freigeben", parameter: "Alle Parameter", lesebericht: "Lesebericht", pruefliste: "Prüfliste", rechenweg: "Rechenweg", betra: "Betra und La", regeln: "Rechenregeln",
   system: "Warnsystem und Stückliste", blatt: "Projektierungsblatt und Angaben von Hand", handschalter: "Handschalter", aufbau: "Aufstellplan und Protokolle", akustik: "Akustik",
-  weitere: "Weitere Maßnahmen", fa: "Feste Absperrung", sonder: "Sonderfälle", lf: "Lf-Signalisierung",
+  weitere: "Weitere Maßnahmen", fa: "Feste Absperrung", fa1: "Abschnitt 1 · Auf- und Abbau Feste Absperrung", sonder: "Sonderfälle", lf: "Lf-Signalisierung",
   lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Wochenplan: Schichten und Übernahme", abgleich: "Besetzung vor Schichtbeginn", einweisung: "Einweisung", bedarf: "Material: Reserve, Mengen, Schichten", kalkulation: "Kalkulation",
   unterschrift: "Unterschriften", pdf: "Dossier als PDF", austausch: "Export und Import", versionen: "Versionen", lffrei: "Lf ohne Sicherungsplan", hausregeln: "Rechenregeln des Hauses",
   angaben: "Angaben des Sicherungsplans bearbeiten",
@@ -130,6 +130,7 @@ import KalkulationAbschnitt from "./KalkulationAbschnitt.jsx";
 import AustauschAbschnitt from "./AustauschAbschnitt.jsx";
 import ManuellErfassung, { HerkunftMarke } from "./ManuellErfassung.jsx";
 import FaAbschnitt from "./FaAbschnitt.jsx";
+import FaAbschnitt1 from "./FaAbschnitt1.jsx";
 import SonderAbschnitt from "./SonderAbschnitt.jsx";
 import RegelwerkEditor from "./RegelwerkEditor.jsx";
 import DossierListe from "./DossierListe.jsx";
@@ -532,6 +533,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     kalkulation: () => <KalkulationAbschnitt {...eingabe} />,
     sonder: () => <SonderAbschnitt {...eingabe} />,
     ...(plan.festeAbsperrungen.length > 0 ? { fa: () => <FaAbschnitt {...eingabe} /> } : {}),
+    ...(faAbschnitt1An() && plan.festeAbsperrungen.length > 0 ? { fa1: () => <FaAbschnitt1 {...gemeinsam} setzen={setzen} nurLesen={Boolean(dossier.archiv)} heute={heute} akteurName={akteur ? akteur.name : undefined} onZiel={setReiter} /> } : {}),
     wochenplan: () => <WochenplanAbschnitt {...gemeinsam} heute={heute} nurLesen={gesperrt} oeffneZiel={oeffneZiel} qualis={qualis}
       onWochenplan={updateWeek && !istBeispiel(dossier) ? wochenplanSchreiben : undefined} updateWeek={updateWeek && !istBeispiel(dossier) ? updateWeek : undefined} drole={drole} akteur={akteur} beispiel={istBeispiel(dossier)} />,
     pdf: () => <DossierPdfKnopf dossier={dossier} plan={plan} modell={m} datei={datei} firma={firma} haus={haus} toast={toast} onPdf={pdfAblegen}
@@ -593,7 +595,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         {dossier && <button type="button" className="pj-knopf" data-anker="projektierung-pfad-ergebnis" onClick={() => setReiter("uebersicht")}>{tt("Zum Ergebnis")}</button>}
       </div>}
       {aktiv === "funktionen" && <FunktionenVerzeichnis da={(k) => k !== "funktionen" && da(k)} wort={REITER_WORT} onWahl={setReiter} mitDossier={Boolean(dossier)}
-        gibt={(k) => (k !== "angaben" || hinweisBearbeitenAn()) && (k !== "unterschrift" || unterschriftenAn())} onListe={() => setReiter("uebersicht")} liest={liest}
+        gibt={(k) => (k !== "angaben" || hinweisBearbeitenAn()) && (k !== "unterschrift" || unterschriftenAn()) && (k !== "fa1" || faAbschnitt1An())} onListe={() => setReiter("uebersicht")} liest={liest}
         onLesen={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }} />}
 
       {manuell && <ManuellErfassung start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}
