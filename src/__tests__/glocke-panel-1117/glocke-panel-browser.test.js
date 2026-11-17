@@ -78,7 +78,7 @@ function messen(sel) {
     const knoepfe = [...c.querySelectorAll(".nc-aktionen .nc-akt")].filter(sichtbar).map((b) => {
       const q = b.getBoundingClientRect(); const bs = getComputedStyle(b);
       return { text: b.textContent.trim(), h: q.height, mitte: q.top + q.height / 2, pl: parseFloat(bs.paddingLeft), bg: bs.backgroundColor, img: bs.backgroundImage, fg: bs.color,
-        emoji: EMOJI.test(b.textContent), inGruppe: !!b.closest(".gl2-erinnern"), anker: b.getAttribute("data-anker") };
+        emoji: EMOJI.test(b.textContent), inGruppe: !!b.closest('.nc-aktionen > [role="group"]'), anker: b.getAttribute("data-anker") };
     });
     return { pl: cs.paddingLeft, pr: cs.paddingRight, pt: cs.paddingTop, bl: cs.borderLeftWidth, mb: cs.marginBottom, knoepfe, hoch: !!c.querySelector('[data-testid="glocke.hochgeholt"]') };
   });

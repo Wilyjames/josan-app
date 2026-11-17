@@ -24,7 +24,7 @@ export function usePanelLage(aktiv, wrapRef) {
     z.ref = ref;
     z.setzen = () => {
       const p = ref.current, w = wrapRef.current;   // wrapRef : un useRef, stable
-      if (!p || !w || typeof window === "undefined" || !p.classList || !p.classList.contains("gl2")) return;   // clé AUS : le panneau d'avant n'est pas touché
+      if (!p || !w || typeof window === "undefined" || !p.hasAttribute || !p.hasAttribute("data-gl2")) return;   // clé AUS : le panneau d'avant n'est pas touché
       const k = (w.querySelector(".nbell") || w).getBoundingClientRect();
       const vv = window.visualViewport;
       const l = panelLage(k, { breite: window.innerWidth, hoehe: vv ? vv.height : window.innerHeight });

@@ -313,7 +313,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               recouvrait la barre d'un calque z-index 40 : un clic sur un autre
               outil de la barre lui était pris. Retiré ; la fermeture reste où
               elle a toujours été, au-dessus. */}
-          <div className={"nbell-panel" + (panelNeu ? " gl2" : "")} ref={panelRef} data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
+          <div className="nbell-panel" data-gl2={panelNeu ? "" : undefined} ref={panelRef} data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
             <PushErreichbarkeit aktiv={open && !!who && who.art === "dispo" && quittiert} />
             <AnrufStammdaten.Provider value={who && who.art === "ma" ? null : stammdaten}><NotificationCenter
               list={pf.liste || list} laedt={laedt || pf.laedt}
