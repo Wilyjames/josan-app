@@ -131,6 +131,19 @@ Tranché : **oui.** Une lecture seule de l'écart d'AZK **par personne et par mo
 - l'ordre : **d2 livré et vert**, puis ce lot remplace **les deux termes ensemble** (banc 3) ;
 - le banc 10 **des deux côtés** (ici et dans P54d2).
 
+### 10.7 Le régime d'une semaine est celui de son LUNDI (M5 `az0p` point 2)
+
+Cas relevé par paiea39-r : **une semaine se calcule avec un seul régime, celui
+de son lundi, pour la liste ET pour le diviseur.** Un passage de 5 à 3 jours un
+**mercredi** ne coupe pas la semaine en deux — elle reste entière à 5, et la
+suivante est à 3 ; le changement vaut à partir de la semaine qui suit. C'est
+déjà la date à laquelle se lit le Soll (`vertragsWochenstunden(sd, ma, lundi)`),
+donc la paire `AT × h/AT = h` reste une identité. Lire les jours au jour le
+jour donnerait, sur la semaine du changement, une **liste à 3 jours contre un
+diviseur à 5**, et l'AZK repartirait de travers comme dans le bug 03-M1.
+Bancs ⑧bis : la semaine du changement entière à 5, la suivante à 3, le diviseur
+qui suit, et la borne dimanche/lundi (un « lundi » calculé un jour trop tôt).
+
 ### 10.6 Reste ouvert, pour M6 seul
 - **Adosser ou non la clé à celle de d2** (§ 6) — M5 ne l'a pas tranché, c'est une question d'orchestration.
 - **À qui revient le lot** (M5 : « M6 décide à qui il revient »).
