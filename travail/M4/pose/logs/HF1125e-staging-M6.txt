@@ -2,3 +2,4 @@
 === hf/1125e 788bb2dd00 (OK CTRL 21:07Z) ===
 21:08:10Z migration 20261116140100 HF2 posée staging ; relu state:wa_ohne permission * (= state:wa)
 21:10:19Z déployé staging index-DTvqkwKs.js ; carte staging avant 888 md5 5e09a7192212
+21:10:49Z staging : kraftstoff:chronologisch_heute_zuerst = an
