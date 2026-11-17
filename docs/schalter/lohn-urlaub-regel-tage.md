@@ -81,13 +81,41 @@ qui l'aurait avalé en silence.
    exact depuis `tageListe`), détaillé § 10 de la fiche `P54d2.md` de ma-a.
    **Tant que la conversion n'a pas tourné, un compte reste dans son unité** —
    c'est ce marqueur qui rend l'allumage inoffensif pour les soldes.
-2. **La porte de réservation** `repository.js#urlaubVerbuchen` et
-   `urlaubStornieren` : elles doivent recevoir `ma` de leurs appelants
-   (`abwesenheit/wirkung.js`).
-3. **Les règles b et c** à l'écran, et **les cases** sur la fiche.
+2. **Les règles b et c** à l'écran, et **les cases** sur la fiche. Reco de ma-a
+   (§ 9.3) et de M3 : **Lohn → Büro-Personal** (`BueroPersonal.jsx`, à côté de
+   « Urlaub/J. ») — ni Stammdaten, bloqué par la preuve d'identité T36, ni
+   App.jsx. **M6 tranche.**
 
 Elles ne sont pas « oubliées » : elles sont nommées ici pour qu'on voie ce qui
 manque. **Tant qu'elles manquent, la clé ne doit pas s'allumer.**
+
+## La porte de réservation (livrée, tranche 2/3)
+
+`urlaubVerbuchen` refuse tout net quand `urlaubstage(von, bis) <= 0` — sa
+première ligne utile. Tant que cette porte comptait lun–ven, une personne qui
+travaille le **samedi** ne pouvait pas poser son samedi : la demande était
+rejetée **avant** d'atteindre la liste des jours, et le défaut ne se voyait
+nulle part. C'est pour cela que `urlaubstage` suit la personne elle aussi.
+
+`urlaubVerbuchen` et `urlaubStornieren` prennent un `ma` **facultatif** ; sans
+lui, lun–ven, à l'octet. `abwesenheit/wirkung.js` le passe à ses trois appels.
+
+`lohn/bueroUrlaubHalbtag.js` **ne le passe pas** : il ne connaît que
+`kalender.maId`, pas la fiche. Ses demi-journées du Büro-Kalender restent donc
+sur lun–ven — elles portent de toute façon **un jour explicite**, choisi à la
+main dans le calendrier, et non une période à décompter. Si cela doit changer,
+il faudra lui donner la fiche, et c'est un lot à part.
+
+`verwaltung/repository.js` est cité **par numéro de ligne** lui aussi
+(**4122 lignes** exactement) : tout y est en remplacement sur place. Idem
+`verwaltung/logic.js` (1473) et `VerwaltungBereich.jsx` (3114).
+
+### Une garde de source ÉVITÉE plutôt que modifiée
+
+`n217-ein-tag-zaehlt-einmal` cherche le texte `urlaubVerbuchen({ maId: m.id`
+dans `wirkung.js` pour prouver que la porte d'approbation existe. Mon premier
+jet écrivait `{ ma: m, maId: m.id` et la cassait. `maId` est donc resté en
+premier : la garde retrouve sa ligne, et **aucune assertion n'a été touchée**.
 
 ## Allumage
 
