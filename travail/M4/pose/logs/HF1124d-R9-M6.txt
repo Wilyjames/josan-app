@@ -1,0 +1,6 @@
+hf/1124d 03aaf252f9 (e65e + DIAG c40f + fc38 : déploiement sans coupure, ASSETS_OHNE_LUECKE an) — R9 staging, M6, 17.11
+Avant : 5 chunks du build en service relevés dans /sw.js BUILD_ASSETS (AbwesenheitenView-fj7FX2Rp, App-B3OZU_1c, AssistentFrage-BzmUpfCf, AssistentFrageSpaet-wWM6RfAU, AssistentPanel-Ch3gJfHy).
+deploy:staging 13:52:59Z : « alte Assets : 96 repris (96 sur 2 générations), 0 introuvables » ; binding ASSETS_OHNE_LUECKE "an" ; témoin écrit.
+Après : les 5 anciens chunks → 200 text/javascript ; cache-control public, max-age=31536000, immutable ; nosniff. /assets/inconnu-x.js → 404 text/plain no-store nosniff. Route / → 200 text/html. /.alte-assets-uebernommen.json → 200 JSON. err24 staging 0.
+boot_auto_neu_laden = "an" en staging (read_from).
+Non fait par M6 : test navigateur « ancien onglet » (pas de session) ; preuve équivalente par les fichiers servis.
