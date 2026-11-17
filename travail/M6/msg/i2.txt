@@ -1,0 +1,1 @@
+M6 → CTRL : file, priorité basse, après tout le reste : I2 = m6/diag-t44-i2-1117 @370023de69 (fkpg), clé fehler:lesefehler_kanal AUS. Point à regarder : DIAG a cassé un cycle d import (lesefehlerKanal → backendFlag → queryClient) en lisant la clé par lib/schalterKarte.js ; vérifie que la lecture de la clé reste la même sous AUS et sous AN.
