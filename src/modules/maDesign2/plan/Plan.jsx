@@ -26,7 +26,7 @@ import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../b
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
-import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
+import { kannNicht, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -671,11 +671,11 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
           <div className="mx-sd-sec">
             <h4>{PIN}{tt("Heute")}{" "}<small>{tt("nur am Tag der Schicht")}</small></h4>
             <div className="mx-pres" role="group" aria-label={tt("Dein Status")}>
-              {[["unterwegs", <Emo z="🚗" />, "unterwegs"], ["vorort", <Emo z="🟢" />, "vor Ort"], ["feierabend", <Emo z="🏁" />, "feierabend"]].map(([s, z, l]) => (
-                <button key={s} aria-pressed={!!(anw && anw.st === s)} disabled={nurLesen} title={lesenGrund(nurLesen)}
+              {[["unterwegs", AUTO, "Unterwegs"], ["vorort", PIN, "Vor Ort"], ["feierabend", FAHNE, "Feierabend"]].map(([s, z, l]) => { const an = !!(anw && anw.st === s), um = an ? statusUhr(anw.ts) : ""; return (   /* HF11 : icônes au trait, coche et heure sur l'actif */
+                <button key={s} aria-pressed={an} disabled={nurLesen} title={lesenGrund(nurLesen)}
                   data-anker={"ma-anwesenheit-" + s} data-schicht={e.id} data-baustelle={e.baustelle || ""} data-uhrzeit={e.uhrzeit || ""}
-                  onClick={() => praesenz({ e, s, week, me, name, mutiereAnwesen, toast })}>{z} {tt(l)}</button>
-              ))}
+                  onClick={() => praesenz({ e, s, week, me, name, mutiereAnwesen, toast, anw })}>{an ? OK : z}<span>{tt(l)}</span>{um && <small className="mx-pres-um">{um}</small>}</button>
+              ); })}
             </div>
             {binSakra && heute && team.length > 0 && (   /* l'annonce Sakra reste au jour du calendrier (`heute` part au serveur) */
               <div data-anker="mitarbeiter-sakra-team">
