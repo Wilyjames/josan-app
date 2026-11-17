@@ -252,13 +252,13 @@ describe("⑤ Le jeton du Cockpit « HEUTE IM EINSATZ » (App.jsx:6308) est vert
 
   it("et tout état qui n'est ni `vorort` ni `unterwegs` est nommé « Feierabend »", () => {
     const bloc = blocLesen();
-    expect(bloc).toMatch(/a\.st==="vorort"\?"🟢 vor Ort":a\.st==="unterwegs"\?"🚗 unterwegs":"🏁 Feierabend"/);
+    expect(bloc).toMatch(/a\.st==="vorort"\?"🟢 Vor Ort":a\.st==="unterwegs"\?"🚗 Unterwegs":"🏁 Feierabend"/);
     // Conséquence, par la table de vérité de ce ternaire : un `abwesend`
     // constaté par la porte de présence s'affiche « 🏁 Feierabend » en vert.
-    const libelle = (st) => (st === "vorort" ? "🟢 vor Ort"
-      : st === "unterwegs" ? "🚗 unterwegs" : "🏁 Feierabend");
+    const libelle = (st) => (st === "vorort" ? "🟢 Vor Ort"
+      : st === "unterwegs" ? "🚗 Unterwegs" : "🏁 Feierabend");
     expect(libelle("abwesend")).toBe("🏁 Feierabend");
     expect(libelle("anwesend")).toBe("🏁 Feierabend");
-    expect(libelle("unterwegs")).toBe("🚗 unterwegs");
+    expect(libelle("unterwegs")).toBe("🚗 Unterwegs");   // 17.11.2026 · HF11 (suite, jeton M6) : la majuscule, comme au téléphone
   });
 });
