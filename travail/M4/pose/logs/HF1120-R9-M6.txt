@@ -1,0 +1,4 @@
+# HF1120 / HF6 — R9 staging (M6)
+09:05:18Z staging hf/1120 9ffa58e2d0 (témoin index-Bhr7HFBP.js) ; carte staging avant 843 981b6d9eecfa.
+HF6 change seulement le jugement d affichage (planSenden.js:428, sous plan:nicht_gesendet_plan_am) ; écriture et envoi inchangés (diff planSenden.js = 1 ligne).
+09:05:35Z R9 staging : juge d envoi HF5 rejoué (2 comptes Disposition, choisis par sous-requête, aucun id) : wa, wa_ohne, msgs, notifv2, week = LS et écriture ok, les deux ; transaction annulée par exception. VERDICT M6 : R9 VERT.

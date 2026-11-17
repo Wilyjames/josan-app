@@ -1,0 +1,9 @@
+Tue Nov 17 09:04:56 UTC 2026
+9ffa58e2d0 Hotfix hf/1120 : chaîne après HF6 2bc94d581b et d07b896f40 (LIENS-LAUF-4, LIENS-PLAN)
+Uploaded josan-app-staging (5.98 sec)
+Deployed josan-app-staging triggers (0.42 sec)
+  https://josan-app-staging.josan-cockpit.workers.dev
+Current Version ID: 7b23cada-7b46-4cb7-8837-4d88b1834136
+✓ Témoin écrit : le staging a reçu index-Bhr7HFBP.js (9ffa58e2d0) à 2026-11-17T09:05:18.589Z.
+  La porte de production l'acceptera pendant trente minutes.
+Tue Nov 17 09:05:18 UTC 2026
