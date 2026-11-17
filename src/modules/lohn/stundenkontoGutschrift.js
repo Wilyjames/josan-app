@@ -19,7 +19,7 @@
 // ============================================================
 import { isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { vertragsWochenstunden, STUNDENKONTO_STANDARD } from "./vertragsWochen.js";
-import { urlaubstageListe } from "../verwaltung/logic.js";
+import { urlaubstageListeLunVen } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : LA PAIE SORT ENTIÈREMENT DE (d2) (M5, gsb5 point 3), et ne pas toucher ce fichier NE SUFFIT PAS — il appelait `urlaubstageListe`, qui suit maintenant la personne. Il lui faut sa liste lun–ven, parce que le crédit ci-dessous divise par 5 EN DUR (l.61) : les deux forment une paire, 5 jours × h/5 = h. Les découpler créditerait h/5 là où la journée vaut h/3 — le bug 03-M1 que ce fichier a été écrit pour fermer */
 import { antragGehoertZu } from "../verwaltung/antragZuordnung.js";
 import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 
@@ -30,11 +30,11 @@ export function abwesenheitsTage({ ma, antraege = [], feiertage = [] }) {
   const out = {};
   for (const f of feiertage || []) {
     const iso = String(f || "").slice(0, 10);
-    for (const t of urlaubstageListe(iso, iso)) out[t] = "Feiertag";
+    for (const t of urlaubstageListeLunVen(iso, iso)) out[t] = "Feiertag";
   }
   for (const a of antraege || []) {
     if (!a || !ARTEN[a.typ] || !abwesenheitInKraft(a) || !antragGehoertZu(a, ma)) continue;
-    for (const t of urlaubstageListe(a.von, a.bis)) if (!out[t]) out[t] = ARTEN[a.typ];
+    for (const t of urlaubstageListeLunVen(a.von, a.bis)) if (!out[t]) out[t] = ARTEN[a.typ];
   }
   return out;
 }
@@ -55,7 +55,7 @@ export function stundenkontoGutschrift(sd, ma, einsaetze, tage, bis, standard = 
     if (!mo) continue;
     const so = new Date(mo); so.setDate(so.getDate() + 6);
     const h = vertragsWochenstunden(sd, ma, isoDay(mo), standard).stunden;
-    for (const t of urlaubstageListe(isoDay(mo), isoDay(so))) {
+    for (const t of urlaubstageListeLunVen(isoDay(mo), isoDay(so))) {
       const art = tage && tage[t];
       if (!art || t >= bisIso || gearbeitet.has(t)) continue;
       liste.push({ tag: t, art, minuten: Math.round((h * 60) / 5) });
