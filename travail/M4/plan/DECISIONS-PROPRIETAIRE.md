@@ -1357,3 +1357,5 @@ Ordre : « tous les profils doivent pouvoir voir les Anträge et le Postfach, ma
 1 = A : une Istzeit posée par la Lohnbuchhaltung fait compter le poste à la paie même non bestätigt / constat ouvert ; « ça doit faire automatiquement toutes les étapes intermédiaires ». DÉCIDÉ M6 : lot LECTURE d'abord (clé AUS, hf/1126), puis lot ÉCRITURE des étapes (clé séparée AUS, porte existante, trace Verlauf, jamais d'écrasement humain, R9 staging).
 2 = A : Istzeit avec fin décalée de la pause : inchangé.
 3 = B : jours Büro d'octobre saisis dans l'app par le propriétaire / le Büro (pas de code).
+
+- 17.11 14:37Z · M6 DÉCIDÉ : lot ÉCRITURE LOHN ee5b836364 (clé lohn:ist_schritte_schreiben_1117 AUS) — droit étroit antwortDurchIstzeit gardé (clé AN + rôle lohn + bestaetigt en procuration), matrice des droits inchangée ; R9 P10/P10b + RPC double écriture avant allumage.
