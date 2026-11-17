@@ -6,3 +6,5 @@
 05:59:32Z migration 20261116100000 posée en PROD ; relu [{"sm":2,"se":1,"lm":3}]
 05:59:33Z juge serveur PROD : [{"rolle":"disposition","schreibbar":false,"lesbar":false,"n":22},{"rolle":"disposition","schreibbar":true,"lesbar":true,"n":7},{"rolle":"mitarbeiter","schreibbar":false,"lesbar":false,"n":86}]
 05:59:48Z PROD projektierung:modul = an ; après : production read_from : 830 clés · md5 7e315c6336ad
+06:01:51Z err24 prod +2 : production 0.04 h : 2 lignes d'erreur (plafond 1000) 
+06:15:14Z err24 prod +15 : production 0.27 h : 3 lignes d'erreur (plafond 1000)  ; carte production read_from : 830 clés · md5 7e315c6336ad

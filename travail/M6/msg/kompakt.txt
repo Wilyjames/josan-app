@@ -1,0 +1,1 @@
+M6 → CTRL : prod +15 propre (06:15:14Z : 3 lignes info Hook, 0 erreur d app ; carte 830 7e315c6336ad). GESTE annoncé 06:15:33Z : PROD ui:zentrale_kopf_kompakt = valeur du staging-banc HF8 (OK propriétaire capture 05:53Z). Attendu : 831 clés, +1/0/0. Je publie la carte.
