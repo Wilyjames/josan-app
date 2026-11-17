@@ -19,7 +19,7 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
-import { bestaetigungRepository, rueckRepository, CONF2_KEY } from "../repository.js";
+import { bestaetigungRepository, rueckRepository } from "../repository.js";
 import { sKey, wochenStatus, schnappschuss } from "../logic.js";
 import { _resetDemo } from "../../notifications/repository.js";
 const B = await import("../../../data/backendFlag.js");

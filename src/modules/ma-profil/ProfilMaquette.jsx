@@ -51,7 +51,7 @@ import { handfahrtenProfilAn, handfahrtenRepo } from "../fahrgemeinschaft/handfa
 import { meineHandFahrten } from "../fahrgemeinschaft/meineFahrten.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { passwortFehlerText, dateiLaden, p57aAn, MA_PROFIL_P57A_SCHALTER, AENDERUNG_VORLAGE, antragVorlageSetzen } from "../../ma/profilHilfen.js";
-export { p57aAn, MA_PROFIL_P57A_SCHALTER };
+export { p57aAn, MA_PROFIL_P57A_SCHALTER }; // eslint-disable-line react-refresh/only-export-components -- les helpers restent ici, bancs lisant la source
 import { readFromKarte as kastenKarte } from "../../data/backendFlag.js";
 import { startpunktMeldungSenden } from "../notifications/startpunktMeldung.js";
 import DatumFeld from "../../components/DatumFeld.jsx";
