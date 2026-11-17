@@ -133,7 +133,27 @@ describe("W3f · la lecture du démarrage précède le profil (ordre réel de l'
   it("l'app donne à l'acteur TOUS les rôles du compte", () => {
     const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     // R3.3 : plus l'e-mail du compte (Signatur je Person, Anschläge).
-    expect(APP).toContain('rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,email:account?.email||""});');
+    //
+    // RECALAGE MOTIVÉ — T44 · 41 C8 (décision M6 du 16.11.2026, 17:37Z).
+    // L'appel porte un champ de plus, le `maId` de l'acteur, derrière la clé
+    // `verlauf:akteur_ma_id` (livrée ÉTEINTE). L'assertion d'avant épinglait le
+    // TEXTE EXACT jusqu'au `});` final : tout champ ajouté la cassait, même un
+    // champ éteint qui ne pose rien. Elle est RECALÉE, pas affaiblie —
+    // comparez ligne à ligne :
+    //  · les trois rôles sont toujours vérifiés, dans le même ordre (①) ;
+    //  · l'e-mail aussi, et toujours ACCROCHÉ à `droles:droleList,` : il ne
+    //    peut pas avoir glissé ailleurs dans le fichier (②) ;
+    //  · le `});` final est toujours épinglé, avec ce qui le précède
+    //    désormais vraiment (③) — donc un champ ajouté en SILENCE casse
+    //    encore ce banc, exactement comme avant. Rien n'est devenu permis.
+    // Ce que ce banc ne peut pas dire, parce qu'il LIT le source sans
+    // l'exécuter : que le champ reste absent sous AUS et n'apparaît que sous
+    // AN. Cela est mesuré là où ça s'exécute —
+    // src/__tests__/u-app3-f-1111/verlauf-akteur-buero-maid.test.js, qui
+    // évalue CETTE ligne d'App.jsx avec la clé éteinte puis allumée.
+    expect(APP).toContain('rolle:session.drole||"dispo",drole:session.drole||"",droles:droleList,');   // ①
+    expect(APP).toContain('droles:droleList,email:account?.email||""');   // ②
+    expect(APP).toContain('email:account?.email||"",...(akteurMaIdAn()?{maId:account?.mitarbeiter_id||""}:{})});');   // ③
   });
   it("hors app (rien d'annoncé) : sans profil, le serveur reste juge, comme avant", async () => {
     setVerlaufAkteur(null);
