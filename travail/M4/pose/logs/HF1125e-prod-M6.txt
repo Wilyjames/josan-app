@@ -1,0 +1,5 @@
+
+=== hf/1125e PROD ===
+21:26:38Z migration HF2 posée prod ; relu state:wa_ohne * (= state:wa)
+21:27:45Z déployé prod 788bb2dd00 index-DTvqkwKs.js (= staging) ; carte 885 md5 d72eb1b52868 sha256 d1eba2b49d84 (inchangée)
+21:28:03Z kraftstoff:chronologisch_heute_zuerst = an ; carte 886 (voir prod-apres-kraftstoff-chrono-M6.json)

@@ -219,3 +219,8 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 17:37:39Z M6 prod : dokument:akte_mit_checkliste = "an" (HF14, R9 staging OK 6760a698b1, OK CTRL 17:36Z). Avant : ln:auf_kommando an, akten 9, Checklisten ouvertes 164 dont 0 sur un chantier ayant une Akte. Carte 885 md5 d72eb1b52868 sha256 d1eba2b49d84 = attendu CTRL. err24 1 h avant : 0.
 17:54Z M6 err24 prod 0,3 h après HF14 : 0 ligne, 42501 = 0. Checklisten 168 versions, 1 avec akte (inchangé).
 18:47Z M6 +1 h HF14 : err24 prod 1,2 h 0 après filtre, 42501 0, Checklisten 164 / 1 avec akte (inchangé). Carte 885 d72eb1b52868.
+
+=== hf/1125e PROD ===
+21:26:38Z migration HF2 posée prod ; relu state:wa_ohne * (= state:wa)
+21:27:45Z déployé prod 788bb2dd00 index-DTvqkwKs.js (= staging) ; carte 885 md5 d72eb1b52868 sha256 d1eba2b49d84 (inchangée)
+21:28:03Z kraftstoff:chronologisch_heute_zuerst = an ; carte 886 (voir prod-apres-kraftstoff-chrono-M6.json)
