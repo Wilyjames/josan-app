@@ -10,7 +10,10 @@
 //       se saisit, le Hinweis disparaît, le dossier garde son fil ;
 //    ④ les deux listes de Hinweise portent le bouton.
 // ============================================================
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { hinweisBearbeitenAn } from "../schalter.js";
+import fs from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ANGABEN_REITER, ZIEL_ART, ZIEL_KNOPF, hinweisZiel, infoMitZiel } from "../hinweisZiel.js";
@@ -122,5 +125,23 @@ describe("④ les deux listes de Hinweise portent le bouton", () => {
     const html = renderToStaticMarkup(createElement(HinweiseKlaeren, { dossier: d, akteur: WER, haus: {}, onDossier: () => {}, onZiel: () => {}, zielVon, onHinweisZiel: () => {} }));
     expect(html).toMatch(/data-anker="projektierung-hinweis-korrigieren-0" data-ziel="[a-z]+"/);
     expect(Object.values(ZIEL_KNOPF).some((k) => html.includes(k))).toBe(true);
+  });
+});
+
+describe("la clé projektierung:hinweis_bearbeiten", () => {
+  afterEach(() => _readFromFuerBank(null));
+  it("éteinte par défaut ; le module seul ne l'allume pas", () => {
+    expect(hinweisBearbeitenAn()).toBe(false);
+    _readFromFuerBank({ "projektierung:modul": "an" });
+    expect(hinweisBearbeitenAn()).toBe(false);
+    _readFromFuerBank({ "projektierung:modul": "an", "projektierung:hinweis_bearbeiten": "an" });
+    expect(hinweisBearbeitenAn()).toBe(true);
+  });
+  it("éteinte : l'écran du dossier ne reçoit ni cible ni geste, il ne montre ni bouton par Hinweis ni « Angaben … bearbeiten »", () => {
+    const quelle = fs.readFileSync(new URL("../components/ProjektierungBereich.jsx", import.meta.url), "utf8");
+    expect(quelle).toContain("onAngaben={bearbeitenAn ? () => setReiter(ANGABEN_REITER) : undefined}");
+    expect(quelle).toContain("angaben: Boolean(dossier) && Boolean(plan) && hinweisBearbeitenAn()");
+    expect(quelle).toContain("aktiv === ANGABEN_REITER && dossier && bearbeitenAn && <ManuellErfassung");
+    expect((quelle.match(/onHinweisZiel=\{bearbeitenAn \? hinweisOeffnen : undefined\}/g) || []).length).toBe(2);
   });
 });

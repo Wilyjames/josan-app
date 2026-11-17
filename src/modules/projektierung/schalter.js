@@ -50,6 +50,16 @@ export function kastenSiplaAn() {
 }
 
 /**
+ * Corriger ou compléter le plan lu depuis un Hinweis (17.11.2026) : le bouton par Hinweis qui mène
+ * à l'endroit où il se règle, et l'écran « Angaben des Sicherungsplans bearbeiten », qui ÉCRIT le
+ * dossier. Une clé à part, ÉTEINTE par défaut : éteinte, ni bouton ni écran, comme avant.
+ */
+export const SCHALTER_HINWEIS_BEARBEITEN = "projektierung:hinweis_bearbeiten";
+export function hinweisBearbeitenAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_HINWEIS_BEARBEITEN) === true; } catch { return false; }
+}
+
+/**
  * Toutes les Schichten de la Gültigkeit en un geste (17.11.2026, Baustein 2) : une clé à part,
  * ÉTEINTE par défaut. Éteinte, l'écran n'offre que la Schicht d'un jour, comme avant.
  */
