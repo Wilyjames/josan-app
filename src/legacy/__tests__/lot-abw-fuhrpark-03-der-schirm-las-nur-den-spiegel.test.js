@@ -110,7 +110,7 @@ function ausdruckHinweis() {
  *  `MaFahrzeugPanel` a sous la main — et RIEN d'autre : une expression qui
  *  irait chercher ailleurs lèverait ici, au lieu de passer en silence. */
 function auswerten(ausdruck, { fp, me }) {
-  // eslint-disable-next-line no-new-func
+
   const f = new Function("fp", "me", "tt", "meinFahrzeug", "meineFahrzeugProtokolle",
     `"use strict"; return (${ausdruck});`);
   return f(fp, me, (s) => s, meinFahrzeug, meineFahrzeugProtokolle);

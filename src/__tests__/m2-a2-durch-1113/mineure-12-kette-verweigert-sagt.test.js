@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 
 const H = readFileSync(new URL("../../modules/ketten/components/ErsatzKetteHost.jsx", import.meta.url), "utf8");
 const body = H.slice(H.indexOf("const refusText = (r) => {"), H.indexOf("/** L identifiant du remplaçant choisi."));
-// eslint-disable-next-line no-new-func
+
 const refusText = new Function("fehlerText", "FEHLER_WORT", body.replace("const refusText = ", "return ").replace(/;\s*$/, ""))(() => "", { unbekannt: "?" });
 
 describe("FAUTE-A2-partiels-12 · le « non » sans refus se dit", () => {

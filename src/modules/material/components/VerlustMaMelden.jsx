@@ -35,7 +35,7 @@ export default function VerlustMaMelden({ maName = "", weeks = [], toast, nurLes
 export function VerlustMaBlatt({ maName, weeks = [], toast, onClose, daten: datenVorgabe = null }) {
   const q = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht(), enabled: !datenVorgabe });
   const d = datenVorgabe || q.data || {};
-  const inventar = d.inventar || [], bewegungen = d.bewegungen || [];
+  const inventar = d.inventar || []; const bewegungen = useMemo(() => d.bewegungen || [], [d.bewegungen]);
   const heute = berlinTag(new Date());
   const [bs, setBs] = useState(""), [artikelId, setArtikelId] = useState(""), [menge, setMenge] = useState("1");
   const [feststellung, setFeststellung] = useState(heute), [grund, setGrund] = useState(""), [foto, setFoto] = useState(null);

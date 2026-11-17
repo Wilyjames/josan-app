@@ -12,7 +12,7 @@ const zeile = src.split("\n").find((l) => l.includes("for(const welle of inBloec
 const kern = () => {
   const a = zeile.indexOf("for(const welle");
   const b = zeile.indexOf("indexStand.current=alle;") + "indexStand.current=alle;".length;
-  // eslint-disable-next-line no-new-func
+
   return new Function("planungRepository", "wochenLesen", "inBloecken", "inTipparbeit", "planBasisUebernehmen", "idx", "alle", "indexStand", "weeks",
     "return (async()=>{" + zeile.slice(a, b) + "})();");
 };

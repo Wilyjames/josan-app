@@ -203,7 +203,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
       kategorien: aufteilung.baustelleKategorien, azkVormonat, azkVormonatAufbau, azkBezahlbar, azkGuthabenBezahlbar: aktiv !== "buero" ? azkGuthaben : null, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) });
-  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, azkVormonatAufbau, azkBezahlbar, aktiv, azkGuthaben, nurBuero, quellen, sonderfaelle]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
+  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, azkVormonatAufbau, azkBezahlbar, aktiv, azkGuthaben, nurBuero, quellen, sonderfaelle]);   /* eslint-disable-line react-hooks/exhaustive-deps -- voulu (R3.3) : la carte des Sonderfälle n'est pas lue ici, mais son arrivée doit relancer le calcul */ // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;

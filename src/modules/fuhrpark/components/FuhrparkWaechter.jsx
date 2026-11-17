@@ -101,7 +101,7 @@ export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {
       for (const k of neueKeys) gesendet.current.add(k);
       await notificationsRepository.raeumeAuf({ praefix: "fz-tuev:", typen: ["fz_tuev"], sollIds: soll });
     }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
-  }, [fp.fahrzeuge, fp.protokolle, fp.geladen, tag]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
+  }, [fp.fahrzeuge, fp.protokolle, fp.geladen, tag, tor]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
 
   useFahrzeugBedarfGlocke({ fp, data, mitarbeiter: mitarbeiter || (data && data.stammdaten && data.stammdaten.mitarbeiter) || [] }); return <FuehrerscheinWaechter fp={fp} />;   // FZ-02 (09-K6) : le permis sonne comme le TÜV (AUS : rend null, aucune cloche)
 }
