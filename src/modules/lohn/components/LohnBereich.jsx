@@ -67,7 +67,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js"; import { med
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
 import { funktionenVon } from "../../verwaltung/logic.js"; import StundensatzMatrix, { StundensatzAbweichungen } from "./StundensatzMatrix.jsx";   // Inhaber 30.10.2026 : die Matrix liest Stundenlöhne
-import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY } from "../azkEinstellungenRegel.js"; import AzkEinstellungen from "./AzkEinstellungen.jsx"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js"; import { mindestJeTag } from "../logic.js"; import { geldLinie } from "../../../lib/lohn.js";   // AUD-D16-G5-003
+import { tabelleMitGeldSpalten } from "../monatExportSpalten.js"; import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY } from "../azkEinstellungenRegel.js"; import AzkEinstellungen from "./AzkEinstellungen.jsx"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js"; import { mindestJeTag } from "../logic.js"; import { geldLinie } from "../../../lib/lohn.js";   // AUD-D16-G5-003
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
@@ -961,7 +961,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // n°224 : la colonne « Abw. bez. » (catégories payées, Grundlohn nu) —
   // sans elle, Grundlohn + Zuschläge n'expliquait plus le Brutto exporté.
   const lohnKopf = [tt("Mitarbeiter"), tt("Einsätze"), tt("Netto-Std"), tt("Grundlohn"), tt("Zuschläge"),
-    tt("Abw. bez."), tt("Brutto"), tt("Abzüge"), tt("Auszahlung €")];
+    tt("Abw. bez."), tt("Brutto"), tt("Abzüge"), tt("Auszahlung €")], geldKopf = [tt("AZK-Geld"), tt("Ausgleich"), tt("VMA")];   // D5 (17.11.2026) : colonnes sous clé, voir ../monatExportSpalten.js
   const brutto = (A) => (A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto);
   const pdf = async () => {
     try {
@@ -983,7 +983,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             { label: tt("Netto-Stunden"), wert: exStundenDez(stundenDezSumme(A0.rows) * 60) },
             { label: tt("Brutto-Summe"), wert: exEuro(S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto) },
           ]),
-          tabelleBlock({
+          tabelleBlock(tabelleMitGeldSpalten({
             titel: tt("LOHN-MONAT — AUTOMATISCH"),
             kopf: mitAufstockung(lohnKopf, miAn, tt("Aufstockung 8 h")), ausrichtung: mitAufstockung(["l", "r", "r", "r", "r", "r", "r", "r", "r"], miAn, "r"),
             zeilen: A0.rows.map((A) => mitAufstockung([A.name, A.count, exStundenDez(stundenDez(A) * 60),
@@ -995,7 +995,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               exEuro(S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto),
               S.abzuege ? "−" + exEuro(S.abzuege) : "–",
               exEuro(S.auszahlung)], miAn, exEuro(aufstockungSumme(A0.rows))),
-          }),
+          }, A0.rows, { kopf: geldKopf, fmt: exEuro, meta: { ausrichtung: "r" } })),
           textBlock(tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln. Storniert & unbezahlter Ausfall zählen nicht.") +
             (konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""), "hinweis"),
           // La mention ne paraît QUE sur un fichier amputé — « rien quand ils
@@ -1019,7 +1019,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       const untertitel = monthLabel(mk) + (vmk ? " · " + vmk : "") + (bruttoHinweisAn() ? " · " + tt(LOHN_BRUTTO_HINWEIS) : "");   // P24 (K18.25) : dans l'en-tête de l'Excel ; AUS = l'en-tête d'avant
       await erzeugePremiumExcel({
         titel: tt("Lohn-Monat"), untertitel, dateiname: dateiName("Lohn", "xlsx", mk),
-        blaetter: [{
+        blaetter: [tabelleMitGeldSpalten({
           name: tt("Lohn"), titel: tt("Lohn-Monat"), untertitel,
           kopf: mitAufstockung(lohnKopf, miAn, tt("Aufstockung 8 h")), format: mitAufstockung(["text", "int", "num2", "euro", "euro", "euro", "euro", "euro", "euro"], miAn, "euro"),
           breiten: mitAufstockung([28, 10, 12, 14, 14, 14, 14, 14, 16], miAn, 14),
@@ -1029,7 +1029,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
             S.grund, S.zuschlagSum, S.katBetrag || 0,
             S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto,
             -S.abzuege, S.auszahlung], miAn, aufstockungSumme(A0.rows)),
-        }],
+        }, A0.rows, { kopf: geldKopf, meta: { format: "euro", breiten: 14 } })],
       });
       exportSpur("excel", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "xlsx", mk),
         mitarbeiter: A0.rows.length, ohneFreigabe: A0.ohneFreigabe.length }, { toast });
