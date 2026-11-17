@@ -4,8 +4,9 @@
 import { tt } from "../../i18n.js";
 import ModulKopf from "./ModulKopf.jsx";
 import { zentraleKopfAn } from "./zentraleKopf.js";
+import { zentraleKopfKompaktAn } from "./zentraleKopfKompakt.js";   // HF8
 
 export default function ZentraleKopf({ anker, titel, satz = "", kennzahl = null }) {
   if (!zentraleKopfAn()) return null;
-  return <ModulKopf anker={anker} ueber={tt("Ressort")} titel={titel} satz={satz} kennzahl={kennzahl} />;
+  return <ModulKopf anker={anker} ueber={tt("Ressort")} titel={titel} satz={satz} kennzahl={kennzahl} kompakt={zentraleKopfKompaktAn()} />;
 }
