@@ -10,17 +10,19 @@ import { tt } from "../../../i18n.js";
 
 //  Tour 7 (MJ1) · « ohneAkte » — la cellule ne peut partir vers personne (sans maId
 //  ni fiche) : elle ne bloque plus l'envoi des autres, elle se DIT ici.
+//  HF8 (17.11.2026, ordre du propriétaire : « les Kasten doivent avoir la même taille uniforme ») —
+//  LA MARQUE EST UNE ICÔNE SEULE, sur la ligne du nom ; ses mots sont dans `aria-label` (lecteur
+//  d'écran) et `title` (survol). Elle n'ajoute plus de ligne, ni dans la carte ni dans la table.
 export default function NichtGesendetMarke({ grund }) {
-  if (grund === "ohneAkte") return (
-    <span className="wchip red" data-nicht-gesendet="ohneAkte"
-      title={tt("Keine Mitarbeiter-Akte: diese Schicht kann an niemanden gesendet werden.")}>
-      📵 {tt("nicht zustellbar (ohne Akte)")}</span>);
+  if (grund === "ohneAkte") { const wort = tt("nicht zustellbar (ohne Akte)"); return (
+    <span className="wchip red" data-nicht-gesendet="ohneAkte" role="img" aria-label={wort}
+      title={wort + " — " + tt("Keine Mitarbeiter-Akte: diese Schicht kann an niemanden gesendet werden.")}>📵</span>); }
   if (grund !== "neu" && grund !== "geaendert") return null;
   const neu = grund === "neu";
+  const wort = neu ? tt("nicht gesendet") : tt("Änderung nicht gesendet");
   return (
-    <span className="wchip amber" data-nicht-gesendet={grund}
-      title={neu
+    <span className="wchip amber" data-nicht-gesendet={grund} role="img" aria-label={wort}
+      title={wort + " — " + (neu
         ? tt("Nach dem letzten „Plan senden“ hinzugefügt — noch nicht an den Mitarbeiter gesendet.")
-        : tt("Die Schicht oder ihr Team wurde nach dem letzten Senden geändert — der Mitarbeiter hat den neuen Stand noch nicht.")}>
-      📨 {neu ? tt("nicht gesendet") : tt("Änderung nicht gesendet")}</span>);
+        : tt("Die Schicht oder ihr Team wurde nach dem letzten Senden geändert — der Mitarbeiter hat den neuen Stand noch nicht."))}>📨</span>);
 }
