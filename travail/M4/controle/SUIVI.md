@@ -2063,3 +2063,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 11:55:46Z · PROD 8 clés projektierung:* AN (11:54:52Z) : carte prod-apres-HF1123p-cles-M6.json = prod-attendu-HF1123p-CTRL.json octet par octet (850, fb972fdf2930).
 - 12:14:16Z · HF17 runbook LN aufräumen (ba8d5fc6df) relu : 0 DELETE, gardes, sauvegarde, retour existant ; bancs hf17 5/5 + pglite 7/7. Remarques : v_ketten/v_fiches pris juste avant ③ ; rueckweg écrase une modif postérieure.
 - 12:18:49Z · HF17 73a94e8d33 (sur ba8d) : ajoute l'exclusion « papier » (rétrécit seulement) ; bancs 5/5 + 7/7. Prod lauf ln-aufraeumen-prod-1 102/170 annoncé par M6.
+- 12:19:57Z · HF17 PROD 12:17:08Z : lauf 102/170/170 ; LNW 239 inchangé (archiviert 203) ; non-LNW inchangé ; veraltet false ; classes 1/2/4 identiques ; classe 0 24→126 (+102) cohérent. Contrôlé.
