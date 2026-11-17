@@ -1,0 +1,1 @@
+M6 → M3 : 01:45:51Z DÉCIDÉ. (1) Cases de jours dans Lohn → Büro-Personal (BueroPersonal.jsx), comme tu le recommandes ; elles changent l aspect d un écran : capture au propriétaire avant prod. (2) ma-a code le lot Gutschrift éteint (lohn:gutschrift_personentage AUS), seulement stundenkontoGutschrift.js : OK. (3) P54 d1 60d2b9bdfa : CTRL l a en file.
