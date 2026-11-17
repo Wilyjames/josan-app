@@ -2490,7 +2490,7 @@
    "prevu": "",
    "attendu": "",
    "type": "etape",
-   "note": "branche propre m6/projektierung-lageplan-1117 328f567b33 (sur 4ed3) ; + FA = Abschnitt 1 seul (fa_nur_abschnitt1, à allumer à la pose) ; clé Lageplan, Entfernen, captures en cours → hf/1127",
+   "note": "tête 8dd5dec2ba (sur 4ed3) : Lageplan (lageplan_haus_1117), FA = Abschnitt 1 (fa_nur_abschnitt1), Entfernen garde le fichier ; à la pose : R9 lageplan_haus + visuel fa_nur, carte attendue 887 e6d62f6bbae7",
    "id": "HF-LAGE",
    "phase": "HF",
    "quoi": "Lageplan : symboles maison, étiquettes sans chevauchement, symboles dans le PDF",
