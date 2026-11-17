@@ -120,6 +120,7 @@ export function wertText(feld, wert) {
   if (feld === "faMitReduzierung") return wert === true ? "mit Reduzierung" : wert === false ? "ohne Reduzierung" : String(wert);
   if (feld === "art") return ART_WORT[wert] || String(wert);
   if (feld === "inKraft" || feld === "ausserKraft") return zeitText(wert);
+  if (feld === "bezugPlaene") return Array.isArray(wert) ? wert.join(", ") || null : String(wert);
   return String(wert);
 }
 
@@ -135,6 +136,7 @@ function rubriken(modell) {
     ["kopf.ausserKraft", "Außer Kraft ab", "ausserKraft", true],
     ["kopf.betra", "Betra Nr.", "betra", false],
     ...(gelesen["kopf.betraAntrag"] ? [["kopf.betraAntrag", "Betra-Antrag (1.4)", "betraAntrag", false]] : []),
+    ...(gelesen["kopf.bezugPlaene"] ? [["kopf.bezugPlaene", "Gehört zu Sicherungsplan (1.7)", "bezugPlaene", false]] : []),
     ["kopf.ausgabe", "Ausgabe des Vordrucks", "ausgabe", false],
   ] };
   r.push(kopf);

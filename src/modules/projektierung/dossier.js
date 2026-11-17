@@ -949,5 +949,7 @@ export function kopfAngaben(dossier) {
     gueltigVon: zeit(kopf.inKraft), gueltigBis: zeit(kopf.ausserKraft),
     lesung: (dossier && dossier.lesung) || 1, vorgaengerId: (dossier && dossier.vorgaenger && dossier.vorgaenger.id) || null,
     versionenGeprueft: ((dossier && dossier.versionen) || []).length,
+    // Les plans que ce plan cite en 1.7 (lecture élargie) : seulement s'il y en a — une ligne d'avant reste la même.
+    ...(Array.isArray(kopf.bezugPlaene) && kopf.bezugPlaene.length ? { bezugPlaene: kopf.bezugPlaene.map(String) } : {}),
   };
 }
