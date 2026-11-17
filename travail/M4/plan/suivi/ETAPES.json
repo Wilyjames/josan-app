@@ -2454,9 +2454,9 @@
   },
   {
    "apres": [],
-   "etat": "A_FAIRE",
-   "heure": "",
-   "preuve": "",
+   "etat": "FAIT",
+   "heure": "2026-11-17T22:40:50Z",
+   "preuve": "prod 22:39Z c046ac6de7 index-5zla04P6.js, 7 clés an, carte 893 30c7c853e4fb/52676ebbeb95 (logs/HF1127-prod-M6.txt)",
    "prevu": "",
    "attendu": "",
    "type": "etape",
@@ -2465,7 +2465,7 @@
    "phase": "HF",
    "quoi": "hf/1127 : Gate Sweep complet + 21 cellules sceaux-morts + PROJ l.110 (AVANT tout allumage de lnDrehen, antwortDurchIstzeit, projektierungRepository.*) ; eslint PROJ f37c ; Sonstiges 35d2 ; Lageplan",
    "qui": "ASM",
-   "controle": "CTRL"
+   "controle": "CTRL carte attendue 893 IDENTIQUE"
   },
   {
    "apres": [],
