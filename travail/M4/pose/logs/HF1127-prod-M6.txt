@@ -1,0 +1,8 @@
+HF1127 prod — M6 — 17.11.2026
+build c046ac6de7 (asm/hf-1127-cand), bundle index-5zla04P6.js
+22:37:58Z deploy:staging (témoin renouvelé, même code que le R9)
+22:38:02Z–22:38:55Z deploy prod ; bundle vu en prod (cache-buster) index-5zla04P6.js
+22:39:26Z read_from prod += projektierung:lageplan_haus_1117, fa_nur_abschnitt1, fa_abschnitt1, unterschriften, lesung_erweitert, lageplan_behalten, kasten:sonstiges_auch_mit_typ = an (un geste)
+22:39:28Z carte 893 · md5 30c7c853e4fb · sha256 52676ebbeb95 = attendu CTRL prod-attendu-hf1127-893-CTRL.json : IDENTIQUE
+R9 staging : b OK (écart : effet Größer/Kleiner non vu), c/d/e/f/g PASS, h non prouvé au staging (PASS PROJ sur serveur de test) ; 0 erreur console ; err24 staging 0
+0 migration. err24 +15 : à suivre.
