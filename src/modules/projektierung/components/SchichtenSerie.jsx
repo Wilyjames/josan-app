@@ -85,23 +85,25 @@ export default function SchichtenSerie({ dossier, soll, schichten = [], weeks = 
           {tt("Bitte die Tage ankreuzen, an denen gearbeitet wird. Je Woche entsteht ein Kasten, ohne Personal.")}</span>
       </div>
       <div className="pj-serie-wahl">
-        <button type="button" className="pj-knopf klein" data-anker="projektierung-serie-alle" onClick={() => setze(() => true)}>{tt("Alle Tage")}</button>
-        <button type="button" className="pj-knopf klein" data-anker="projektierung-serie-werktage" onClick={() => setze((t) => t.wt < 5)}>{tt("Montag bis Freitag")}</button>
-        <button type="button" className="pj-knopf klein" data-anker="projektierung-serie-keine" onClick={() => setze(() => false)}>{tt("Keine")}</button>
+        <button type="button" className="pj-knopf klein wahl" data-anker="projektierung-serie-alle" onClick={() => setze(() => true)}>{tt("Alle Tage")}</button>
+        <button type="button" className="pj-knopf klein wahl" data-anker="projektierung-serie-werktage" onClick={() => setze((t) => t.wt < 5)}>{tt("Montag bis Freitag")}</button>
+        <button type="button" className="pj-knopf klein wahl" data-anker="projektierung-serie-keine" onClick={() => setze(() => false)}>{tt("Keine")}</button>
       </div>
       <div className="pj-serie-wochen">
         {wochen.map((w) => (
           <div key={`${w.kw}-${w.tage[0].datum}`} className="pj-serie-woche" data-anker="projektierung-serie-woche">
             <span className="pj-serie-kw tnum">{tt("KW")} {w.kw}</span>
-            <div className="pj-serie-tage">
+            {w.tage.every((t) => t.grund === SERIE_GRUND.WOCHE)
+              ? <span className="pj-serie-woche-satz" data-anker="projektierung-serie-woche-fehlt">{tt("Diese Woche ist im Wochenplan noch nicht angelegt. Sobald sie dort besteht, lassen sich ihre Tage hier wählen.")}</span>
+              : <div className="pj-serie-tage">
               {w.tage.map((t) => (
-                <label key={t.datum} className={"pj-serie-tag" + (t.grund ? " aus" : gewaehlt.has(t.datum) ? " an" : "")} data-anker="projektierung-serie-tag" data-datum={t.datum} data-grund={t.grund || undefined}
+                <label key={t.datum} className={"pj-serie-tag" + (t.grund ? " aus" : gewaehlt.has(t.datum) ? " an" : "")} data-anker="projektierung-serie-tag" data-datum={t.datum} data-wt={t.wt} data-grund={t.grund || undefined}
                   title={t.grund ? tt(kontrolleSatz({ code: t.grund })) : undefined}>
                   <input type="checkbox" checked={!t.grund && gewaehlt.has(t.datum)} disabled={Boolean(t.grund)} onChange={() => umschalten(t.datum)} />
                   <span className="pj-serie-tag-name">{tt(TAGE[t.wt])} <span className="tnum">{datumDe(t.datum).slice(0, 6)}</span></span>
                   {t.grund ? <span className="pj-serie-tag-grund">{tt(GRUND_KURZ[t.grund] || "nicht möglich")}</span> : null}
                 </label>))}
-            </div>
+            </div>}
           </div>))}
       </div>
       <div className="pj-serie-fuss">

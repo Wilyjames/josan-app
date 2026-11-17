@@ -136,11 +136,17 @@ describe("⑤ l'écran", () => {
     expect(html).toContain("Mehrere Schichten auf einmal anlegen");
     expect(html).toContain("KW 11");
     expect(html).toContain("KW 12");
-    expect(html).toContain('data-datum="2026-03-10" data-grund="serie_schon_angelegt"');
+    expect(html).toContain('data-datum="2026-03-10" data-wt="1" data-grund="serie_schon_angelegt"');
     expect(html).toContain("schon angelegt");
     expect(html).toContain("0 Schichten im Wochenplan anlegen");
     expect(html).toContain("Bitte zuerst die Tage wählen.");
     expect(html).not.toMatch(/kf-chip|wchip/);
+  });
+  it("une semaine entière absente du Wochenplan : une phrase, pas sept cases fermées", () => {
+    const html = renderToStaticMarkup(createElement(SchichtenSerie, { ...props, weeks: [WEEKS[0]] }));
+    expect(html.split('data-anker="projektierung-serie-woche-fehlt"').length - 1).toBe(1);
+    expect(html).not.toContain('data-datum="2026-03-17"');
+    expect(html).toContain('data-datum="2026-03-11"');
   });
   it("sans droit d'écriture : le bouton refuse et le dit", () => {
     const html = renderToStaticMarkup(createElement(SchichtenSerie, { ...props, darf: false }));

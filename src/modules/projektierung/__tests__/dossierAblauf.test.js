@@ -328,10 +328,10 @@ describe("③ les alertes, par espèce ; une borne officielle ne s'acquitte pas 
   it("à l'écran : la remarque exigée est annoncée ; acquittée, l'alerte montre qui, quand et la remarque", () => {
     const d = neu(FA_140);
     const html = bild(d);
-    expect(anzahl(html, "Bemerkung erforderlich")).toBe(1);
+    expect(anzahl(html, "Bemerkung (erforderlich)")).toBe(1);   // 17.11.2026 : annoncée dans le champ même (cartes des Hinweise)
     expect(anzahl(html, "projektierung-dossier-quittieren-")).toBe(1);
     expect(marke(html, "projektierung-dossier-zur-pruefung")).toContain("disabled");
-    expect(bild(neu(MIT_RAEUMZEIT))).not.toContain("Bemerkung erforderlich");
+    expect(bild(neu(MIT_RAEUMZEIT))).not.toContain("Bemerkung (erforderlich)");
     const h = hinweiseVon(d).find((x) => x.code === "feste_absperrung_121_160");
     const d2 = ok(hinweisQuittieren(d, { schluessel: h.schluessel, bemerkung: "Regelungen aus 2.15 liegen vor", akteur: PLANER, zeit: T(2) }));
     const danach = bild(d2);

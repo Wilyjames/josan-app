@@ -41,8 +41,8 @@ import {
 } from "../dossier.js";
 import { hinweisBezug, hinweisText as hinweisTextAllgemein } from "../hinweisText.js";
 import { ANGABE_WORT, DOSSIER_TEXT, PARAMETER_WORT } from "../hinweisTextDossier.js";
-import { infoMitZiel } from "../hinweisZiel.js";
 import VersionVergleich from "./VersionVergleich.jsx";
+import HinweisKarten from "./HinweisKarten.jsx";
 import { erkannteWerte } from "../logic.js";
 import { kmText } from "../schema.js";
 import { blattPdf } from "../blatt.js";
@@ -50,8 +50,6 @@ import { blattPdf } from "../blatt.js";
 // ── Les mots de l'écran, déclarés ici pour que le banc les retrouve ──────
 const ZUSTAND_WORT = { [ZUSTAND.ENTWURF]: "Entwurf", [ZUSTAND.ZUR_PRUEFUNG]: "Zur Prüfung", [ZUSTAND.GEPRUEFT]: "Geprüft", [ZUSTAND.EXPORTIERT]: "Exportiert" };
 const ZUSTAND_CHIP = { [ZUSTAND.ENTWURF]: "kf-chip grau", [ZUSTAND.ZUR_PRUEFUNG]: "kf-chip orange", [ZUSTAND.GEPRUEFT]: "kf-chip gruen", [ZUSTAND.EXPORTIERT]: "kf-chip gruen" };
-const ART_CHIP = { [HINWEIS_ART.SPERREND]: "kf-chip orange", [HINWEIS_ART.ZU_QUITTIEREN]: "kf-chip grau", [HINWEIS_ART.INFO]: "kf-chip grau" };
-const ART_WORT = { [HINWEIS_ART.SPERREND]: "muss korrigiert werden", [HINWEIS_ART.ZU_QUITTIEREN]: "bitte prüfen", [HINWEIS_ART.INFO]: "zur Kenntnis" };
 const ART_FOLGE = [HINWEIS_ART.SPERREND, HINWEIS_ART.ZU_QUITTIEREN, HINWEIS_ART.INFO];
 const GLEIS_WORT = [["agl", "Arbeitsgleis"], ["ngl", "Nachbargleis"]];
 /** Un libellé par champ de KORREKTUR_FELDER (le banc vérifie qu'il n'en manque aucun). */
@@ -475,30 +473,10 @@ function Ablauf({ dossier, akteur, haus, onDossier, toast, firma, datei = null, 
       <section className="sec" data-anker="projektierung-dossier-hinweise">
         <div className="sec-h"><span className="sec-n">⚠️</span><span className="sec-t">{tt("HINWEISE")} ({sicht.gruppen.reduce((n, g) => n + g.hinweise.length, 0)})</span></div>
         <div className="sec-b">
-          {!sicht.gruppen.length && <div className="hint">{tt("Keine Hinweise zu diesem Plan.")}</div>}
-          {sicht.gruppen.length > 0 && onHinweisZiel && <div className="hint" data-anker="projektierung-dossier-hinweise-wie">{tt("Jeder Hinweis nennt, wo er sich klären lässt: Der Knopf am Hinweis öffnet die Stelle, an der die Angabe berichtigt oder ergänzt wird. Was sich nicht ändern lässt, wird mit Bemerkung quittiert.")}</div>}
-          {sicht.gruppen.map((g) => (
-            <div key={g.art} data-anker={`projektierung-dossier-hinweise-${g.art}`}>
-              <div className="b">{tt(ART_WORT[g.art])} ({g.hinweise.length})</div>
-              {g.hinweise.map((h, i) => (
-                <div key={`${h.schluessel}#${i}`} className="hint">
-                  <span className={ART_CHIP[h.art]}>{tt(ART_WORT[h.art])}</span>{" "}{tt(hinweisText(h.code))}
-                  {bezugText(h) && <div className="fns">{bezugText(h)}</div>}
-                  {(() => { const z = onHinweisZiel && zielVon && !h.quittiert && (h.art !== HINWEIS_ART.INFO || infoMitZiel(h)) ? zielVon(h) : null;
-                    return z ? <div className="no-print pj-hinweis-ziel"><button type="button" className="pj-knopf klein" data-anker={`projektierung-dossier-hinweis-ziel-${g.art}-${i}`} data-ziel={z.reiter}
-                      onClick={() => onHinweisZiel(h)}>{tt(z.knopf)}</button></div> : null; })()}
-                  {h.quittiert && <div><span className="kf-chip gruen">{tt("quittiert")}</span>{" "}<b>{h.quittiert.von && h.quittiert.von.name}</b>
-                    {" · "}<span className="tnum">{berlinZeit(h.quittiert.zeit)}</span>{h.quittiert.bemerkung && <>{" · "}{h.quittiert.bemerkung}</>}
-                    {imEntwurf && <>{" "}<button className="linkbtn no-print" data-anker={`projektierung-dossier-quittung-zurueck-${g.art}-${i}`}
-                      onClick={() => quittungZurueck(h.schluessel)}>{tt("Quittung zurücknehmen")}</button></>}</div>}
-                  {imEntwurf && h.art === HINWEIS_ART.ZU_QUITTIEREN && !h.quittiert && <div className="no-print">
-                    {h.pflicht && <><span className="kf-chip orange">{tt("Bemerkung erforderlich")}</span>{" "}</>}
-                    <input className="inp" aria-label={tt("Bemerkung")} placeholder={tt("Bemerkung")} data-anker={`projektierung-dossier-bemerkung-${g.art}-${i}`}
-                      value={bemerkungen[h.schluessel] ?? ""} onChange={(e) => setBemerkungen((alt) => ({ ...alt, [h.schluessel]: e.target.value }))} />{" "}
-                    <button className="btn-ghost sm" data-anker={`projektierung-dossier-quittieren-${g.art}-${i}`} onClick={() => quittierenKlick(h.schluessel)}>{tt("Quittieren")}</button>
-                  </div>}
-                </div>))}
-            </div>))}
+          <HinweisKarten gruppen={sicht.gruppen} imEntwurf={imEntwurf} bemerkungen={bemerkungen}
+            onBemerkung={(schluessel, text) => setBemerkungen((alt) => ({ ...alt, [schluessel]: text }))}
+            onQuittieren={quittierenKlick} onQuittungZurueck={quittungZurueck}
+            textVon={hinweisText} bezugVon={bezugText} zielVon={zielVon} onHinweisZiel={onHinweisZiel} />
         </div>
       </section>
 
