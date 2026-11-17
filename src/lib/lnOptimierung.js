@@ -180,20 +180,21 @@ export const NZ_OHNE_PAUSE_SCHALTER = "lohn:nz_ohne_pause_1117", NZ_OHNE_PAUSE_A
 export function nzOhnePauseGilt(datum) { if (!lohnEntscheidAn(NZ_OHNE_PAUSE_SCHALTER)) return false; const t = datum == null || datum === "" ? "" : lnTag(datum); return !!t && t >= NZ_OHNE_PAUSE_AB; }
 export const FZ_GANZE_SCHICHT_OKT_SCHALTER = "lohn:fz_ganze_schicht_okt_1117", FZ_GANZE_SCHICHT_OKT_AB = "2026-10-01";
 /** 17.11.2026 : gilt « FZ auf die ganze am Feiertag beginnende Schicht » an diesem Tag ? Nur mit dem Schalter (AUS im Standard) und ab dem 01.10.2026 ; ein unlesbarer Tag : NEIN. */
+/* A4 (17.11.2026) : der Beginntag der Schicht ist der PLAN-Tag, nicht der erste gestempelte Tag — Schalter lohn:fz_beginn_plantag_1117, AUS = wie bisher */ export const FZ_BEGINN_PLANTAG_SCHALTER = "lohn:fz_beginn_plantag_1117"; export function fzBeginnTag(ctx, base) { const plan = base && lohnEntscheidAn(FZ_BEGINN_PLANTAG_SCHALTER) ? lnTag(base) : ""; return plan || (ctx && ctx.startTag) || ""; }
 export function fzGanzeSchichtOktGilt(datum) { if (!lohnEntscheidAn(FZ_GANZE_SCHICHT_OKT_SCHALTER)) return false; const t = datum == null || datum === "" ? "" : lnTag(datum); return !!t && t >= FZ_GANZE_SCHICHT_OKT_AB; }
 /** Die Stunden einer Regel nach den neuen Regeln, sonst `alt`. `ctx` : m, mNach (Minuten im Fenster, davon nach
  *  Mitternacht), mitternacht, pauseMin, net (Minuten), fey (Set), startTag (ISO des ersten gelebten Tages), fensterLos. */
 export function zuschlagStundenOpt(sd, r, base, ctx, alt) {
   if (!r || !ctx) return alt;
   if (r.typ === "nacht" && nzOhnePauseGilt(base)) return ctx.m > 0 ? Math.max(0, Math.min(+ctx.net || 0, NZ_MAX_STUNDEN * 60, ctx.m)) / 60 : 0;   // 17.11.2026 · Inhaber (QCM) : « Pause non retirée du NZ » — die Stunden im Nachtfenster, höchstens 6 h, ohne Pausenabzug (20:00–05:00 P30 = 6 h) ; Schalter lohn:nz_ohne_pause_1117, AUS = wie bisher
-  if (r.typ === "feiertag" && ctx.fensterLos && fzGanzeSchichtOktGilt(base)) return ctx.fey && ctx.startTag && ctx.fey.has(ctx.startTag) ? Math.max(0, +ctx.net || 0) / 60 : 0;   // 17.11.2026 · Inhaber (QCM) : die GANZE Schicht, die am Feiertag beginnt, trägt FZ, die vom Vorabend nichts — schon ab 01.10.2026 und VOR « stundengenau » (T47, 12.11) ; Schalter lohn:fz_ganze_schicht_okt_1117, AUS = wie bisher
+  if (r.typ === "feiertag" && ctx.fensterLos && fzGanzeSchichtOktGilt(base)) return ctx.fey && fzBeginnTag(ctx, base) && ctx.fey.has(fzBeginnTag(ctx, base)) ? Math.max(0, +ctx.net || 0) / 60 : 0;   // 17.11.2026 · Inhaber (QCM) : die GANZE Schicht, die am Feiertag beginnt, trägt FZ, die vom Vorabend nichts — schon ab 01.10.2026 und VOR « stundengenau » (T47, 12.11) ; Schalter lohn:fz_ganze_schicht_okt_1117, AUS = wie bisher
   if (r.typ === "nacht" && NZ_MAX_6H && lnOptGilt(sd, "nachtDeckelAb", base)) {
     if (!(ctx.m > 0)) return 0;
     const roh = ctx.mitternacht ? (ctx.m - ctx.mNach) + Math.max(0, ctx.mNach - (+ctx.pauseMin || 0)) : ctx.m;
     return Math.max(0, Math.min(+ctx.net || 0, NZ_MAX_STUNDEN * 60, roh)) / 60;
   }
   if (r.typ === "nacht" && NZ_DECKEL_6H && lohnEntscheidAn(LOHN_ENTSCHEIDE_SCHALTER.nz6h) && lnOptGilt(sd, "nachtDeckelAb", base)) return Math.min(+alt || 0, NZ_MAX_STUNDEN); if (r.typ === "feiertag" && lohnEinstellungWert("fz.ganzeSchicht", base, FZ_GANZE_SCHICHT) && ctx.fensterLos && lnOptGilt(sd, "feiertagGanzeSchichtAb", base)) { if (feiertagStundengenau()) return alt;   // (A) 11.11.2026 : nur der Deckel, die Stunden (Pause inklusive) wie bisher   // T47 (propriétaire, correction 12.11 12:21Z) : AN, le FZ = les heures faites pendant un jour réglé férié, coupées à minuit, la pause retirée SELON LES RÉGLAGES de l'app (`alt` de zuschlaegeFuer) ; AUS, ⑤ à l'identique
-    return ctx.fey && ctx.startTag && ctx.fey.has(ctx.startTag) ? Math.max(0, +ctx.net || 0) / 60 : 0;
+    return ctx.fey && fzBeginnTag(ctx, base) && ctx.fey.has(fzBeginnTag(ctx, base)) ? Math.max(0, +ctx.net || 0) / 60 : 0;
   }
   return alt;
 }
