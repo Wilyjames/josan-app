@@ -162,6 +162,15 @@
 .pj .pj-fn-titel { font-size: 14px; font-weight: 600; color: var(--pj-tinte); }
 .pj .pj-fn:hover .pj-fn-titel { color: var(--akzent-tx, #6F5926); }
 .pj .pj-fn-satz { font-size: 12.5px; color: var(--pj-leise); line-height: 1.45; }
+/* Sans Projektierung ouverte : la fonction qui exige un plan reste visible, en gris, avec sa raison. */
+.pj .pj-fn.grau { background: color-mix(in srgb, var(--pj-linie) 26%, var(--pj-flaeche)); border-style: dashed; box-shadow: none; }
+.pj .pj-fn.grau::after { color: var(--pj-leise); }
+.pj .pj-fn.grau .pj-fn-titel, .pj .pj-fn.grau:hover .pj-fn-titel { color: var(--pj-leise); }
+.pj .pj-fn.grau:hover, .pj .pj-fn.grau:focus-visible { border-color: var(--pj-leise); background: color-mix(in srgb, var(--pj-linie) 40%, var(--pj-flaeche)); box-shadow: none; }
+.pj .pj-fn-grund { margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--pj-tinte); }
+.pj .pj-fn-erst { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 14px 16px; border: 1px solid var(--pj-linie); border-radius: 12px; background: var(--pj-flaeche); }
+.pj .pj-fn-erst-satz { flex: 1 1 320px; font-size: 13.5px; line-height: 1.5; color: var(--pj-tinte); }
+.pj .pj-fn-erst-gesten { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ── La feuille de Projektierung : la voie en une ligne (AS · Arbeitsstelle · AS) ── */
 .pj .pj-blatt { display: flex; flex-direction: column; gap: 14px; padding: 16px 0 4px; border-top: 1px solid var(--pj-linie); }
@@ -710,6 +719,8 @@
   .pj .pj-anlegen-datum .inp { width: 100%; min-height: 46px; }
   .pj .pj-fn-liste { grid-template-columns: minmax(0, 1fr); }
   .pj .pj-fn { min-height: 56px; }
+  .pj .pj-fn-erst-gesten { width: 100%; }
+  .pj .pj-fn-erst-gesten > button { flex: 1 1 100%; min-height: 48px; justify-content: center; }
   .pj .pj-pfad { align-items: center; }
   .pj .pj-pfad-titel { flex: 1 1 100%; order: 3; font-size: 16px; }
   .pj .pj-pm-titel { font-size: 22px; }

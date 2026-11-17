@@ -581,7 +581,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
         <span className="pj-pfad-titel">{tt(REITER_WORT[aktiv] || aktiv)}</span>
         {dossier && <button type="button" className="pj-knopf" data-anker="projektierung-pfad-ergebnis" onClick={() => setReiter("uebersicht")}>{tt("Zum Ergebnis")}</button>}
       </div>}
-      {aktiv === "funktionen" && <FunktionenVerzeichnis da={(k) => k !== "funktionen" && da(k)} wort={REITER_WORT} onWahl={setReiter} mitDossier={Boolean(dossier)} />}
+      {aktiv === "funktionen" && <FunktionenVerzeichnis da={(k) => k !== "funktionen" && da(k)} wort={REITER_WORT} onWahl={setReiter} mitDossier={Boolean(dossier)}
+        gibt={(k) => k !== "angaben" || hinweisBearbeitenAn()} onListe={() => setReiter("uebersicht")} liest={liest}
+        onLesen={() => { if (!liest && dateiFeld.current) dateiFeld.current.click(); }} />}
 
       {manuell && <ManuellErfassung start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}
 
