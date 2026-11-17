@@ -20,6 +20,8 @@
 --     eingang, sammelverantwortlicher) ;
 --   · une quittance d'une Pflichtangabe ;
 --   · un champ rempli à la main (couche autre que plan / befund / beleg).
+-- ET quand aucun de ses Kästen n'a de LN papier reçu dans state:ln (un rec avec
+-- un statut sous « <Kasten>|<jour> ») : décision M6 du 17.11, par prudence.
 -- C'est la règle de lnZeitraum.js#benutztGruende (le ménage existant), jugée sur
 -- TOUTE la chaîne. Une chaîne qui porte un seul de ces signes n'est pas touchée.
 --
@@ -33,8 +35,8 @@
 -- 0, NE PAS LANCER et me le dire (il faudra exclure ces Kästen).
 --
 -- MESURE PROD (lecture seule, 17.11 12:2xZ) : 138 chaînes LNW ; 24 déjà
--- archivées ; 9 utilisées (gardées) ; 105 jamais utilisées = 184 fiches à
--- archiver, ~2,0 Mo des 7,6 Mo de la liste.
+-- archivées ; 9 utilisées (gardées) ; 3 gardées pour un papier du même Kasten
+-- (14 fiches) ; 102 jamais utilisées = 170 fiches à archiver, ~1,8 Mo des 7,6 Mo.
 --
 -- ORDRE : staging d'abord (⓪ → ① → ② → ③, puis ④ pour prouver le retour, puis ②
 -- de nouveau si l'on veut laisser le staging rangé), ensuite la prod.
@@ -84,17 +86,22 @@ m as (
              where jsonb_typeof(e.value) = 'object' and coalesce(e.value ->> 'wert', '') <> ''
                and coalesce(e.value ->> 'schicht', '') not in ('plan', 'befund', 'beleg')) as hand,
     exists (select 1 from jsonb_array_elements(case when jsonb_typeof(f.d -> 'zuErgaenzen') = 'array' then f.d -> 'zuErgaenzen' else '[]'::jsonb end) q
-             where (q ? 'quittung' and q -> 'quittung' <> 'null'::jsonb) or q ->> 'quittiert' = 'true' or q ->> 'erledigt' = 'true') as quit
+             where (q ? 'quittung' and q -> 'quittung' <> 'null'::jsonb) or q ->> 'quittiert' = 'true' or q ->> 'erledigt' = 'true') as quit,
+    exists (select 1 from public.app_state a, jsonb_each(a.value::jsonb) e
+             where a.key = 'state:ln' and jsonb_typeof(e.value) = 'object' and coalesce(e.value ->> 'st', '') <> ''
+               and coalesce(f.d ->> 'baustelle', '') <> '' and left(e.key, length(f.d ->> 'baustelle') + 1) = (f.d ->> 'baustelle') || '|'
+               and substr(e.key, length(f.d ->> 'baustelle') + 2) ~ '^[0-9]+$') as papier
     from f),
 k as (
   select w, bool_and(z = 'archiviert') as tot,
          bool_or(sig) as sig, bool_or(z not in ('Entwurf', 'zu ergänzen', 'archiviert')) as zust,
-         bool_or(uml) as uml, bool_or(hand) as hand, bool_or(quit) as quit
+         bool_or(uml) as uml, bool_or(hand) as hand, bool_or(quit) as quit, bool_or(papier) as papier
     from m group by w)
 select case when k.tot then '0 schon archiviert'
             when k.sig or k.zust then '1 BLEIBT signiert / gesendet / entschieden'
             when k.uml then '2 BLEIBT Ausgabe / Umlauf / Eingang'
             when k.quit or k.hand then '3 BLEIBT von Hand ausgefüllt / quittiert'
+            when k.papier then '4 BLEIBT Papier-LN desselben Kastens liegt vor'
             else '6 UNBENUTZT → archivieren' end                       as klasse,
        count(distinct k.w)                                             as ketten,
        count(*) filter (where m.z <> 'archiviert')                     as fiches,
@@ -121,8 +128,8 @@ begin;
 do $$
 declare
   v_lauf    text    := 'ln-aufraeumen-REMPLIR';   -- ← à remplir
-  v_ketten  integer := -1;                        -- ← à remplir (prod 17.11 : 105)
-  v_fiches  integer := -1;                        -- ← à remplir (prod 17.11 : 184)
+  v_ketten  integer := -1;                        -- ← à remplir (prod 17.11 : 102)
+  v_fiches  integer := -1;                        -- ← à remplir (prod 17.11 : 170)
   v_key     text    := 'state:dokumente';
   v_grund   text    := 'Vorbereitete LN aufräumen (Eigentümer 17.11.2026): automatisch vorbereitet, nie benutzt — archiviert, nicht gelöscht';
   v_jetzt   text    := to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"');
@@ -168,13 +175,17 @@ begin
                where jsonb_typeof(e.value) = 'object' and coalesce(e.value ->> 'wert', '') <> ''
                  and coalesce(e.value ->> 'schicht', '') not in ('plan', 'befund', 'beleg')) as hand,
       exists (select 1 from jsonb_array_elements(case when jsonb_typeof(f.d -> 'zuErgaenzen') = 'array' then f.d -> 'zuErgaenzen' else '[]'::jsonb end) q
-               where (q ? 'quittung' and q -> 'quittung' <> 'null'::jsonb) or q ->> 'quittiert' = 'true' or q ->> 'erledigt' = 'true') as quit
+               where (q ? 'quittung' and q -> 'quittung' <> 'null'::jsonb) or q ->> 'quittiert' = 'true' or q ->> 'erledigt' = 'true') as quit,
+      exists (select 1 from public.app_state a, jsonb_each(a.value::jsonb) e
+                 where a.key = 'state:ln' and jsonb_typeof(e.value) = 'object' and coalesce(e.value ->> 'st', '') <> ''
+                   and coalesce(f.d ->> 'baustelle', '') <> '' and left(e.key, length(f.d ->> 'baustelle') + 1) = (f.d ->> 'baustelle') || '|'
+                   and substr(e.key, length(f.d ->> 'baustelle') + 2) ~ '^[0-9]+$') as papier
       from f),
   k as (
     select w from m group by w
     having not bool_and(z = 'archiviert')
        and not bool_or(sig) and not bool_or(z not in ('Entwurf', 'zu ergänzen', 'archiviert'))
-       and not bool_or(uml) and not bool_or(hand) and not bool_or(quit))
+       and not bool_or(uml) and not bool_or(hand) and not bool_or(quit) and not bool_or(papier))
   select m.id, m.w as wurzel, m.z as zustand, m.daten_text
     from m join k on k.w = m.w where m.z <> 'archiviert';
 
