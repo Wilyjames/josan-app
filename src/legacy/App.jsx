@@ -196,7 +196,7 @@ import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, 
   // libelle recopie divergerait au premier correctif de la porte.
   , SPERRE } from "../modules/einsatzsteuerung/logic.js"; /* eslint-enable no-unused-vars */
 import GlobalSearch from "../components/GlobalSearch.jsx";
-import DateiVorschau from "../components/DateiVorschau.jsx";
+import DateiVorschau from "../components/DateiVorschau.jsx"; import LnDateiVorschau from "../modules/ln/components/LnDrehAnsicht.jsx";   /* HF22 : l'aperçu LN de l'ancien écran porte l'outil « drehen » (clé ln:drehen) */
 import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
 import DatumFeld from "../components/DatumFeld.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
 // 15.11 · ordre du propriétaire : le Wochenplan ne lit plus l'historique (marques « corrigé » retirées du plan) — ligne neutre
@@ -14580,7 +14580,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
   const download=async(r)=>{if(!r.rec||!r.rec.fileId)return;
     const f=await getFile(r.rec.fileId);
     if(!f)return toast(tt("Datei nicht gefunden (evtl. freigegeben)"),"err");setSeen(s=>new Set(s).add(lnKey(week.tag,r.bi,r.d)));
-    setLnVorschau({...f,name:lnName(r.title,r.dd,f.name)});};/* 23.10 : `setSeen` ci-dessus debloque `lnMustRead` (n°209) — il reste POSE */
+    setLnVorschau({...f,name:lnName(r.title,r.dd,f.name),fileId:r.rec.fileId});};/* 23.10 : `setSeen` ci-dessus debloque `lnMustRead` (n°209) — il reste POSE */
   // S06 (KONF2) : on n'annonce que ce qu'on peut envoyer. Une ligne sans
   // Sakra NI équipe nommée (celles que la table montre depuis aujourd'hui,
   // parce que le Nachweis existe sans plan) n'a aucun destinataire : la
@@ -14739,7 +14739,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
               <button className="linkbtn" style={{marginLeft:8}} data-anker="ln-verlauf-dossier"
                 onClick={()=>onDossier(klassischNurLesen({weekTag:v.tag,bi:v.bi,d:v.d}).ziel)}>{tt("Im Dossier öffnen")}</button>}</td></tr>))}
         </tbody></table></div>:<Empty>{tt("Noch keine LN erfasst.")}</Empty>}
-    </Sec>}{lnVorschau&&<DateiVorschau file={lnVorschau} name={lnVorschau.name} onClose={()=>setLnVorschau(null)}/>}
+    </Sec>}{lnVorschau&&<LnDateiVorschau file={lnVorschau} name={lnVorschau.name} onClose={()=>setLnVorschau(null)} setLnState={setLnState} toast={toast}/>}
   </div>);
 }
 
