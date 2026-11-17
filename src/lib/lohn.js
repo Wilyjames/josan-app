@@ -1028,7 +1028,7 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
 //  Stammdaten-Zeile `lnAbgleichRegeln` : eine danach gelöschte Version kommt nicht wieder.
 // ============================================================
 export const LN_ZUSCHLAG_IDS=Object.freeze({nacht:"ln-z-nacht",sonntag:"ln-z-so",feiertag:"ln-z-fei",uez:"ln-z-uez"});
-export const LN_ZUSCHLAG_MARKE="eingespielt";
+export const LN_ZUSCHLAG_MARKE="eingespielt"; export const LN_VERSIONEN_UEZ_SCHUTZ_SCHALTER="lohn:ln_versionen_uez_schutz_1117";
 const lnZuschlagFlag=(sd)=>(sd&&sd.lnAbgleichRegeln?{lnAbgleichRegeln:sd.lnAbgleichRegeln}:{});   // nur was gespeichert ist : normSd erfindet keinen Schlüssel (sonst schreibt die nächste Fiche den Lohnteil, K3-KOLL-LOHN)
 export function lnZuschlagVersionen(regeln,sd){
   const alle=Array.isArray(regeln)?regeln.slice():[];
@@ -1040,11 +1040,11 @@ export function lnZuschlagVersionen(regeln,sd){
   const neu=(id,r,feld)=>{if(hat(id))return;alle.push({...r,...feld,id,gueltigAb:ab,aktiv:true,lohnart:lohnartFuerRegel(r,alle.indexOf(r)),herkunft:"ln-abgleich"});};
   const nz=basis((r)=>r.typ==="nacht");
   if(nz&&(clean(nz.von)!=="23:00"||clean(nz.bis)!=="06:00"||prozentSatz(nz.proz)!==25||eurProStundeVon(nz)!=null))neu(LN_ZUSCHLAG_IDS.nacht,nz,{von:"23:00",bis:"06:00",proz:25,einheit:"proz"});
-  const so=basis((r)=>r.typ==="tag"&&Array.isArray(r.tage)&&r.tage.includes(6));
+  const schutz=lohnEntscheidAn(LN_VERSIONEN_UEZ_SCHUTZ_SCHALTER),uezTag=(r)=>!!r&&r.typ==="tag"&&/^\s*(Ü|UEZ|UEBERSTUND)/i.test(String(r.name||""))&&Array.isArray(r.tage)&&[0,1,2,3,4,5,6].every((d)=>r.tage.map(Number).includes(d)),so=basis((r)=>r.typ==="tag"&&Array.isArray(r.tage)&&r.tage.includes(6)&&!(schutz&&uezTag(r)));   // A3 (17.11.2026) : unter lohn:ln_versionen_uez_schutz_1117 ist eine ÜZ-Regel « Wochentag Mo–So » (zuschlagSaetze.js#uezAlsWochentag) weder die Sonntags-Basis noch unsichtbar für die ÜZ-Version ; AUS = wie bisher
   if(so&&(clean(so.von)||clean(so.bis)||prozentSatz(so.proz)!==50||eurProStundeVon(so)!=null))neu(LN_ZUSCHLAG_IDS.sonntag,so,{von:"",bis:"",proz:50,einheit:"proz"});
   const fz=basis((r)=>r.typ==="feiertag");
   if(fz&&(clean(fz.von)||clean(fz.bis)||prozentSatz(fz.proz)!==100||eurProStundeVon(fz)!=null))neu(LN_ZUSCHLAG_IDS.feiertag,fz,{von:"",bis:"",proz:100,einheit:"proz"});
-  if(!alle.some((r)=>r&&r.typ===UEZ_TYP)&&!hat(LN_ZUSCHLAG_IDS.uez)){const la=naechsteFreieLohnart(alle);
+  if(!alle.some((r)=>r&&r.typ===UEZ_TYP)&&!(schutz&&alle.some((r)=>r&&r.aktiv&&uezTag(r)))&&!hat(LN_ZUSCHLAG_IDS.uez)){const la=naechsteFreieLohnart(alle);
     alle.push({id:LN_ZUSCHLAG_IDS.uez,name:"Überstundenzuschlag",proz:25,typ:UEZ_TYP,referenzStunden:8,von:"",bis:"",tage:[],aktiv:true,lohnart:la,gueltigAb:ab,herkunft:"ln-abgleich"});}
   return alle;}
 // Wortlaut 04.08 : le CODE fait foi, plus l'orthographe. 150/175 = le Sakra
