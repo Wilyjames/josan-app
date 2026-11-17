@@ -15,7 +15,7 @@
 //    ⑤ ce à quoi le module est relié dans l'app, avec le chemin pour y aller.
 //  L'écran ne calcule rien : planKontrolle.js (`sollvorgaben`), dossierPdf.js.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { TEIL, dossierPdfBericht, teileVon } from "../dossierPdf.js";
 import { sollvorgaben } from "../planKontrolle.js";
@@ -29,14 +29,16 @@ import { blattAngaben } from "./DossierAblauf.jsx";
 import { blattBytes, dateiSpeichern, standWort, verbindungen } from "../ergebnis.js";
 import { ausgabeStatus } from "../dossier.js";
 import { istEntwurf } from "../ausgabeStatus.js";
+import { lageplanAnlage } from "../blattLageplan.js";
 import HinweiseKlaeren from "./HinweiseKlaeren.jsx";
 import { Zeichen } from "./Zeichen.jsx";
 
 const zahl = (x) => String(x).replace(".", ",");
 const anzahlText = (r) => (r.anzahl == null ? tt("offen") : `${r.mindestens ? `${tt("mindestens")} ` : ""}${r.anzahl}${r.offen ? " + ?" : ""}`);
 
-export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, bedarf, firma, datei, toast, onZiel, zielVon = null, onHinweisZiel = null, oeffneZiel, onPdf, onDossier, lf, zusatzTeile, fuss = null, beispiel = false, schichtenZahl = 0, planung = {} }) {
+export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, bedarf, firma, datei, onDatei, toast, onZiel, zielVon = null, onHinweisZiel = null, oeffneZiel, onPdf, onDossier, lf, zusatzTeile, fuss = null, beispiel = false, schichtenZahl = 0, planung = {} }) {
   const [laeuft, setLaeuft] = useState(null);
+  const planFeld = useRef(null);
   const soll = useMemo(() => (dossier && plan ? sollvorgaben({ dossier, plan, haus: planung.haus }) : null), [dossier, plan, planung.haus]);
   // L'état de ce qui sort : « Entwurf » seulement tant qu'un Hinweis reste ouvert (ausgabeStatus.js).
   const status = useMemo(() => (dossier ? ausgabeStatus(dossier, { haus: planung.haus }) : null), [dossier, planung.haus]);
@@ -124,6 +126,15 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
             </div>
           </div>))}
         <BlattVorschau dossier={dossier} plan={plan} firma={firma} datei={datei} haus={planung.haus} onOeffnen={() => blattLaden(true)} />
+        {/* Un dossier rouvert n'a plus le PDF du plan (il n'est jamais gardé) : la feuille sort alors sans Lageplan.
+            Le rechoisir ici le remet sur la feuille, sans relire le plan ni rien écrire. */}
+        {!datei && typeof onDatei === "function" && blaetter.length > 0 && lageplanAnlage(m, (dossier.zeichnungen || {})[0]) && (
+          <div className="pj-blatt-plan no-print" data-anker="projektierung-blatt-ohne-lageplan">
+            <span className="pj-blatt-plan-satz"><b>{tt("Das Blatt steht hier ohne Lageplan.")}</b>{" "}{tt("Die PDF-Datei des Sicherungsplans wird nicht gespeichert. Wählen Sie sie erneut, dann erscheint der Lageplan mit den Symbolen auf dem Blatt und im PDF.")}</span>
+            <button type="button" className="pj-knopf" data-anker="projektierung-blatt-plan-waehlen" onClick={() => { if (planFeld.current) planFeld.current.click(); }}>{tt("Sicherungsplan-PDF wählen")}</button>
+            <input ref={planFeld} type="file" accept="application/pdf" hidden data-anker="projektierung-blatt-plan-datei"
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) onDatei(f); }} />
+          </div>)}
       </div>
     </section>
 
