@@ -37,7 +37,7 @@ import { siplaSeiten } from "../siplaLesen.js";
 import { siplaModell } from "../siplaModell.js";
 import { ZUSTAND, alsVorlageUebernehmen, ausgabeStatus, blattOptionen, blattWertSetzen, unterschriftSetzen, dossierAnlegen, lageplanDateiSetzen, modellErsetzen, neueLesungUebernehmen, zeichnungenSetzen, modellMitKorrekturen, offenVorPruefung, optionSetzen, planVon } from "../dossier.js";
 import { ANGABEN_REITER, ZIEL_ART, hinweisZiel } from "../hinweisZiel.js";
-import { faAbschnitt1An, faNurAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, lageplanBehaltenAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
+import { faAbschnitt1An, faNurAbschnitt1An, heuteZuTunAn, hinweisBearbeitenAn, lageplanBehaltenAn, lageplanHausAn, lesungErweitertAn, materialHausregelnAn, neueFassungAn, unterschriftenAn } from "../schalter.js";
 import MaterialHausregeln from "./MaterialHausregeln.jsx";
 import { hinweisText } from "../hinweisText.js";
 import { schichtenZumPlan, wochenplanMutator } from "../wochenplan.js";
@@ -48,7 +48,8 @@ import { berlinZeit } from "../../../lib/dates.js";
 import DossierAblauf from "./DossierAblauf.jsx";
 import SystemAbschnitt from "./SystemAbschnitt.jsx";
 import WeitereAbschnitt from "./WeitereAbschnitt.jsx";
-import LageplanAbschnitt from "./LageplanAbschnitt.jsx";
+import LageplanAbschnittHeute from "./LageplanAbschnitt.jsx";
+import LageplanAbschnittVorher from "../lageplanVorher/LageplanAbschnitt.jsx";
 import LfBereich from "./LfBereich.jsx";
 import { ZahlFeld } from "./felder.jsx";
 
@@ -135,7 +136,7 @@ import SonderAbschnitt from "./SonderAbschnitt.jsx";
 import RegelwerkEditor from "./RegelwerkEditor.jsx";
 import DossierListe from "./DossierListe.jsx";
 import { planBezug } from "../planBezug.js";
-import { LAGEPLAN_ABLAGE_TEXT, lageplanBehalten, lageplanHolen, lageplanSeitenVon, lageplanVergessen } from "../lageplanAblage.js";
+import { LAGEPLAN_ABLAGE_TEXT, lageplanBehalten, lageplanHolen, lageplanSeitenVon } from "../lageplanAblage.js";
 import { DOSSIER_FEHLER_SATZ } from "../hinweisTextDossier.js";
 import DossierPdfKnopf from "./DossierPdfKnopf.jsx";
 import WochenplanAbschnitt from "./WochenplanAbschnitt.jsx";
@@ -191,6 +192,11 @@ export function BedarfKurz({ bedarf, onBedarf }) {
       </div>
     </section>
   );
+}
+
+/** Le Lageplan du jour, ou celui d'avant gardé mot pour mot (clé projektierung:lageplan_haus_1117, éteinte par défaut). */
+function LageplanAbschnitt(props) {
+  return lageplanHausAn() ? <LageplanAbschnittHeute {...props} /> : <LageplanAbschnittVorher {...props} />;
 }
 
 export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: akteurName, drole, firma, updateWeek, qualis, heute, verf, antraege }) {
@@ -320,7 +326,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     const d = lageplanDateiSetzen(dossier, { zeiger: null, akteur, zeit: jetzt() });
     if (d.fehler) { if (toast) toast(tt(DOSSIER_FEHLER_SATZ[d.fehler] || REFUS_SATZ[d.fehler] || hinweisText(d.fehler))); return; }
     setDossier(d.dossier);
-    await lageplanVergessen(dossier.id);
+    // Seul le renvoi part : le fichier reste au magasin (lageplanAblage.js).
     if (auszug) { setDatei(null); setLesung(null); setAuszug(false); }
   }
   const imEntwurf = Boolean(dossier) && dossier.zustand === ZUSTAND.ENTWURF;
@@ -682,8 +688,6 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
           await kette.current;
           const r = await projektierungRepository.loeschen({ id: z.id, stand: { revision: z.revision, version: z.version, geaendert: z.geaendert }, grund, akteur, rolle: drole || null });
           if (r.fehler) { if (toast) toast(tt(SPEICHER_SATZ[r.fehler] || SPEICHER_UNBEKANNT)); }
-          // Le dossier parti, sa page de Lageplan gardée part avec lui (sous la clé seulement ; sans fichier, rien ne se passe).
-          else if (lageplanBehaltenAn()) await lageplanVergessen(z.id);
           listeLaden();
         }}
         onNeuAufbauen={async () => { const r = await projektierungRepository.indexNeuAufbauen({ akteur, rolle: drole || null }); if (!r.fehler) setListe(r.eintraege || []); }} />}
