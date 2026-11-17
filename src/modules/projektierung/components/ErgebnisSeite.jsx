@@ -126,22 +126,28 @@ export function ErgebnisSeite({ dossier, plan, modell, eintrag, kennzahlen, beda
     {/* ③ les équipes et le matériel */}
     {soll && <div className="pj-paar">
       <section className="sec" data-anker="projektierung-ergebnis-personal">
-        <div className="sec-h"><span className="sec-t">{tt("PERSONAL JE SCHICHT")}</span></div>
+        <div className="sec-h"><span className="sec-t">{tt("PERSONAL JE SCHICHT")}</span>
+          <div className="sec-act no-print"><button type="button" className="linkbtn" data-anker="projektierung-personal-oeffnen" onClick={() => onZiel && onZiel("personal")}>{tt("Personal und Material öffnen")}</button></div></div>
         <div className="sec-b">
-          <table className="tbl"><thead><tr><th>{tt("Funktion")}</th><th className="r">{tt("Anzahl")}</th><th>{tt("Qualifikation")}</th></tr></thead>
-            <tbody>{soll.personal.length ? soll.personal.map((r) => (
-              <tr key={r.rolle}><td className="b">{tt(ROLLE_WORT[r.rolle] || r.rolle)}</td><td className="r tnum b">{anzahlText(r)}</td><td>{r.qualifikation}</td></tr>))
-              : <tr><td colSpan={3}>{tt(kontrolleSatz({ code: "kein_personal_aus_plan" }))}</td></tr>}</tbody></table>
+          {!soll.personal.length && <div className="hint">{tt(kontrolleSatz({ code: "kein_personal_aus_plan" }))}</div>}
+          <ul className="pj-pm-liste kompakt">{soll.personal.map((r) => (
+            <li key={r.rolle} className="pj-pm-zeile" data-anker="projektierung-ergebnis-rolle">
+              <span className="pj-pm-was"><span className="pj-pm-name">{tt(ROLLE_WORT[r.rolle] || r.rolle)}</span>
+                {r.qualifikation ? <span className="pj-pm-unter">{tt("Qualifikation")}: <b>{r.qualifikation}</b></span> : null}</span>
+              <span className="pj-pm-menge rechts tnum">{anzahlText(r)}</span>
+            </li>))}</ul>
         </div>
       </section>
       <section className="sec" data-anker="projektierung-ergebnis-material">
         <div className="sec-h"><span className="sec-t">{tt("MATERIAL JE SCHICHT")}</span>
-          <div className="sec-act no-print"><button type="button" className="linkbtn" data-anker="projektierung-bedarf-oeffnen" onClick={() => onZiel && onZiel("bedarf")}>{tt("Ganze Liste, Reserve, PDF")}</button></div></div>
+          <div className="sec-act no-print"><button type="button" className="linkbtn" data-anker="projektierung-bedarf-oeffnen" onClick={() => onZiel && onZiel("personal")}>{tt("Ganze Liste")}</button></div></div>
         <div className="sec-b">
-          <table className="tbl"><thead><tr><th>{tt("Material")}</th><th className="r">{tt("Menge")}</th></tr></thead>
-            <tbody>{soll.material.length ? soll.material.map((p) => (
-              <tr key={p.schluessel}><td className="b">{p.bezeichnung}</td><td className={"r tnum" + (p.menge == null ? "" : " b")}>{p.menge == null ? tt("Menge offen") : `${zahl(p.menge)} ${p.einheit}`}</td></tr>))
-              : <tr><td colSpan={2}>{tt(kontrolleSatz({ code: "material_kein_soll" }))}</td></tr>}</tbody></table>
+          {!soll.material.length && <div className="hint">{tt(kontrolleSatz({ code: "material_kein_soll" }))}</div>}
+          <ul className="pj-pm-liste kompakt">{soll.material.map((p) => (
+            <li key={p.schluessel} className={"pj-pm-zeile" + (p.menge == null ? " offen" : "")} data-anker="projektierung-ergebnis-position">
+              <span className="pj-pm-was"><span className="pj-pm-name">{p.bezeichnung}</span></span>
+              <span className="pj-pm-menge rechts tnum">{p.menge == null ? <span className="pj-pm-offen">{tt("Menge offen")}</span> : <>{zahl(p.menge)} <span className="pj-pm-einheit">{p.einheit}</span></>}</span>
+            </li>))}</ul>
         </div>
       </section>
     </div>}

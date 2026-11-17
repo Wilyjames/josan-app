@@ -53,6 +53,7 @@ export function BlattVorschau({ dossier, plan, firma, datei, onOeffnen }) {
         <button key={i} type="button" className="pj-vorschau-blatt" title={tt("Blatt als PDF öffnen")} onClick={onOeffnen} disabled={!onOeffnen}>
           <img src={s.bild} alt={`${tt("Projektierungsblatt")} ${i + 1}`} width={s.breite} height={s.hoehe} draggable={false} />
         </button>))}
+      {stand.bilder && onOeffnen && <div className="pj-vorschau-unter no-print">{tt("Zum Vergrößern antippen: Das Blatt öffnet sich als PDF.")}</div>}
       {stand.bilder && zahl > stand.bilder.length && <div className="pj-vorschau-warten">{zahl - stand.bilder.length} {tt("weitere Blätter stehen im PDF.")}</div>}
     </div>
   );

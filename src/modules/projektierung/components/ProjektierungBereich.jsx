@@ -26,6 +26,8 @@ import { Schritte } from "./Schritte.jsx";
 import { FunktionenVerzeichnis } from "./FunktionenVerzeichnis.jsx";
 import { FUNKTIONEN } from "../ergebnis.js";
 import ErgebnisSeite from "./ErgebnisSeite.jsx";
+import PersonalMaterialSeite from "./PersonalMaterialSeite.jsx";
+import { dateiSpeichern, personalMaterial } from "../ergebnis.js";
 import "../projektierung.css";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { mitPdfWorker, pdfWorkerVorwaermen } from "../pdfWorker.js";
@@ -95,14 +97,15 @@ const ZUSTAND_WORT = { entwurf: "Entwurf", zur_pruefung: "zur Planprüfung", gep
 // Une fonction sans composant monté, ou sans objet dans ce dossier, ne s'affiche pas.
 const BEREICHE = Object.freeze([
   { id: "uebersicht", titel: "Ergebnis", segs: ["uebersicht"] },
+  { id: "einsatz", titel: "Personal und Material", segs: ["personal"] },
   { id: "pruefung", titel: "Prüfen und freigeben", segs: ["dossier"] },
   { id: "werkzeuge", titel: "Alle Funktionen", segs: ["funktionen", ...FUNKTIONEN.flatMap((g) => g.segs)] },
 ]);
 const REITER_WORT = {
-  uebersicht: "Ergebnis", funktionen: "Alle Funktionen", tabelle: "Tabelle 3.1 · Annäherungsstrecken", dossier: "Prüfen und freigeben", parameter: "Alle Parameter", lesebericht: "Lesebericht", pruefliste: "Prüfliste", rechenweg: "Rechenweg", betra: "Betra und La", regeln: "Rechenregeln",
+  uebersicht: "Ergebnis", personal: "Personal und Material", funktionen: "Alle Funktionen", tabelle: "Tabelle 3.1 · Annäherungsstrecken", dossier: "Prüfen und freigeben", parameter: "Alle Parameter", lesebericht: "Lesebericht", pruefliste: "Prüfliste", rechenweg: "Rechenweg", betra: "Betra und La", regeln: "Rechenregeln",
   system: "Warnsystem und Stückliste", blatt: "Projektierungsblatt und Angaben von Hand", handschalter: "Handschalter", aufbau: "Aufstellplan und Protokolle", akustik: "Akustik",
   weitere: "Weitere Maßnahmen", fa: "Feste Absperrung", sonder: "Sonderfälle", lf: "Lf-Signalisierung",
-  lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Wochenplan: Schichten und Übernahme", einweisung: "Einweisung", bedarf: "Personal und Material", kalkulation: "Kalkulation",
+  lageplan: "Lageplan", streckenband: "Streckenband", wochenplan: "Wochenplan: Schichten und Übernahme", einweisung: "Einweisung", bedarf: "Material: Reserve, Mengen, Schichten", kalkulation: "Kalkulation",
   pdf: "Dossier als PDF", austausch: "Export und Import", versionen: "Versionen", lffrei: "Lf ohne Sicherungsplan", hausregeln: "Rechenregeln des Hauses",
 };
 const zelle = (v) => (v == null ? "—" : v === "gestrichen" ? "—" : String(v));
@@ -384,6 +387,14 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     } catch { if (toast) toast(tt("Die Material- und Personalliste konnte nicht erzeugt werden.")); }
   }
 
+  /** La liste Personal + Material, remise comme fichier (l'écran « Personal und Material »). */
+  async function bedarfPdfLaden() {
+    try {
+      const r = await bedarfPdf(await import("pdf-lib"), { dossier, plan, modell: m, firma, bedarf });
+      dateiSpeichern(r.bytes, r.dateiname);
+    } catch { if (toast) toast(tt("Die Material- und Personalliste konnte nicht erzeugt werden.")); }
+  }
+
   // Les parties du dossier PDF que d'autres fichiers fabriquent.
   const zusatzTeile = useMemo(() => {
     if (!plan || !m) return [];
@@ -486,7 +497,7 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
     ...(vorgaengerDossier ? { versionen: () => <VersionVergleich alt={vorgaengerDossier} neu={dossier} haus={haus} /> } : {}),
     austausch: () => <AustauschAbschnitt {...gemeinsam} akteur={akteur} vorhandeneIds={liste.map((e) => e.id)} onImport={dossierUebernehmen} />,
   };
-  const fest = { uebersicht: true, funktionen: true, tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
+  const fest = { uebersicht: true, funktionen: true, personal: Boolean(plan) && Boolean(dossier), tabelle: Boolean(plan), lffrei: true, hausregeln: true, dossier: Boolean(dossier), regeln: Boolean(plan), system: mitSystem, weitere: Boolean(plan), lageplan: Boolean(plan) && plan.blaetter.length > 0 };
   const da = (k) => Boolean(fest[k] || zusatz[k]);
   const bereiche = BEREICHE.filter((b) => b.segs.some(da));
   const aktiv = da(reiter) ? reiter : "uebersicht";
@@ -497,7 +508,8 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   const schrittListe = dossier ? bereiche.filter((b) => b.id !== "werkzeuge") : [{ id: "uebersicht", titel: "Projektierungen" }];
   const werkzeugBereich = bereiche.find((b) => b.id === "werkzeuge") || null;
   const offenZahl = kennzahlen ? kennzahlen.offen : 0;
-  const schrittStand = !dossier ? {} : { pruefung: offenZahl > 0 ? `${offenZahl} ${tt("offen")}` : tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf") };
+  const pm = dossier && bedarf ? personalMaterial(bedarf) : null;
+  const schrittStand = !dossier ? {} : { einsatz: pm ? `${pm.koepfe.mindestens ? "≥ " : ""}${pm.koepfe.zahl} ${tt(pm.koepfe.zahl === 1 ? "Person" : "Personen")} · ${pm.positionen} ${tt(pm.positionen === 1 ? "Position" : "Positionen")}` : "", pruefung: offenZahl > 0 ? `${offenZahl} ${tt("offen")}` : tt(ZUSTAND_WORT[dossier.zustand] || "Entwurf") };
   const zumBereich = (id) => setReiter(bereichZiel(bereiche, id, da, null));
   const eintrag = dossier ? liste.find((e) => e.id === dossier.id) || null : null;
   async function zurListe() { await kette.current; stand.current = null; setDossierRoh(null); setDatei(null); setLesung(null); setReiter("uebersicht"); listeLaden(); }
@@ -524,6 +536,9 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
       {aktiv === "funktionen" && <FunktionenVerzeichnis da={(k) => k !== "funktionen" && da(k)} wort={REITER_WORT} onWahl={setReiter} mitDossier={Boolean(dossier)} />}
 
       {manuell && <ManuellErfassung start={manuell.start} onFertig={manuellFertig} onAbbruch={() => setManuell(null)} />}
+
+      {/* L'écran des équipes et du matériel déduits du Sicherungsplan. */}
+      {aktiv === "personal" && dossier && bedarf && <PersonalMaterialSeite dossier={dossier} bedarf={bedarf} onZiel={setReiter} onPdf={bedarfPdfLaden} />}
 
       {/* Un dossier ouvert : le résultat, sur un seul écran. */}
       {aktiv === "uebersicht" && dossier && plan && <ErgebnisSeite dossier={dossier} plan={plan} modell={m} eintrag={eintrag} kennzahlen={kennzahlen} bedarf={bedarf || undefined} firma={firma} datei={datei} toast={toast}

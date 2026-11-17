@@ -9,6 +9,8 @@
 // ============================================================
 import { blattPdf } from "./blatt.js";
 import { lageplanAnlage } from "./blattLageplan.js";
+import { bedarfListen } from "./dossierPdfTeile.js";
+import { qualifikationVon } from "./planKontrolle.js";
 
 /** Les octets de la feuille : les mêmes que « Blatt als PDF ». */
 export async function blattBytes(pdfLib, { dossier, plan, datei, angaben }) {
@@ -69,7 +71,7 @@ export const FUNKTION_SATZ = Object.freeze({
   lesebericht: "Was aus dem PDF gelesen wurde, Feld für Feld, und was unklar blieb.",
   betra: "Betra und La einlesen und mit dem Sicherungsplan abgleichen.",
   wochenplan: "Schichten aus dem Plan anlegen, jede Schicht prüfen, Felder in den Wochenplan übernehmen.",
-  bedarf: "Ganze Personal- und Materialliste mit Reserve, als PDF, und in die Schichten schreiben.",
+  bedarf: "Reserve und Mengen setzen, Material auf die Schichten verteilen und in den Wochenplan schreiben.",
   einweisung: "Die Einweisung der Schichten als Unterlage.",
   pdf: "Das Dossier als PDF, mit Auswahl der Teile.",
   austausch: "Ein Dossier als Datei weitergeben oder übernehmen.",
@@ -87,3 +89,22 @@ export const FUNKTION_SATZ = Object.freeze({
   kalkulation: "Die Kosten der Sicherung kalkulieren.",
   lffrei: "Eine Lf-Signalisierung ohne Sicherungsplan berechnen.",
 });
+
+/** Les deux listes, prêtes pour l'écran : le personnel avec sa qualification, le matériel par famille. */
+export function personalMaterial(bedarf) {
+  const { personal, material } = bedarfListen(bedarf && bedarf.personal, bedarf && bedarf.material);
+  const rollen = ((bedarf && bedarf.personal && bedarf.personal.rollen) || []);
+  const personen = personal.map((r) => ({ ...r, mindestens: Boolean((rollen.find((x) => x.rolle === r.rolle) || {}).mindestens), qualifikation: qualifikationVon(r.rolle) }));
+  const familien = [];
+  for (const x of material) {
+    let f = familien.find((y) => y.familie === x.familie);
+    if (!f) { f = { familie: x.familie, titel: x.titel, positionen: [] }; familien.push(f); }
+    f.positionen.push(x);
+  }
+  const summe = personen.reduce((a, r) => a + (r.anzahl || 0), 0);
+  return {
+    personen, familien,
+    koepfe: { zahl: summe, mindestens: personen.some((r) => r.mindestens || r.offen || r.anzahl == null) },
+    positionen: material.length, offen: material.filter((x) => x.offen).length,
+  };
+}
