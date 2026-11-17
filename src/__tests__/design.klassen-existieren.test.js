@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { css } from "../styles.js"; import { PW_STIL } from "../components/profilWahlStil.js"; // design-profil : feuille propre à l'écran, posée en <style> (App.jsx:3535)
+import { css } from "../styles.js"; import { PW_STIL } from "../components/profilWahlStil.js"; import { SUIVI_STIL } from "../modules/ln/sakraLnSuivi.js"; /* HF21 (17.11.2026) : la feuille propre au suivi LN du Mitarbeiter, posée en <style> par SakraLnSuivi.jsx */ // design-profil : feuille propre à l'écran, posée en <style> (App.jsx:3535)
 
 const SRC = path.resolve(process.cwd(), "src");
 // Banc élargi (décision de B, 08.11.2026) : deux feuilles posées dans <head> À L'EXÉCUTION par leur module,
@@ -47,7 +47,7 @@ import { POSTFACH_TELEFON_CSS } from "../modules/dateien/postfachTelefon.js";
 // LnZentrale importé en statique par LnManagementView.jsx:82, qui rend LnSec) — Vite la pose au chargement du module, donc absente
 // de `css`. Lue ici comme les feuilles Team. Elle définit .lnp-mehr (le « Mehr » de LnSec.jsx:18), sous [data-lnp] seulement.
 const LNP_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/lnZentralePremium.css"), "utf8");
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+const STYLE = css + PW_STIL + SUIVI_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + KME_CSS + POSTFACH_TELEFON_CSS + LNP_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
