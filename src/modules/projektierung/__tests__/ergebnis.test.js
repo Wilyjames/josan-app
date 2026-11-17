@@ -139,6 +139,20 @@ describe("② l'écran de résultat", () => {
     expect(bild).not.toContain("wchip");
     expect(html(ErgebnisSeite, {})).toBe("");
   });
+  it("dossier rouvert, sans le PDF du plan : la feuille dit qu'elle sort sans Lageplan et offre de le rechoisir (17.11.2026)", () => {
+    const anlagen = [{ seite: 3, zu: "Abschnitt 1", drehung: 0, inhaltDrehung: 0, inhaltKasten: { x0: 40, y0: 40, x1: 540, y1: 400 } }];
+    const mitPlan = { ...dossier, modell: { ...dossier.modell, anlagen } };
+    const p = planVon(mitPlan, { haus: {} });
+    const invite = 'data-anker="projektierung-blatt-ohne-lageplan"';
+    const rouvert = html(ErgebnisSeite, { dossier: mitPlan, plan: p, onZiel() {}, onDatei() {} });
+    expect(rouvert).toContain(invite);
+    expect(rouvert).toContain("Das Blatt steht hier ohne Lageplan.");
+    expect(rouvert).toContain('data-anker="projektierung-blatt-plan-waehlen"');
+    // Le PDF est là, ou personne ne peut le recevoir, ou le plan n'a pas de Lageplan : pas d'invite.
+    expect(html(ErgebnisSeite, { dossier: mitPlan, plan: p, onZiel() {}, onDatei() {}, datei: { arrayBuffer: async () => new ArrayBuffer(0) } })).not.toContain(invite);
+    expect(html(ErgebnisSeite, { dossier: mitPlan, plan: p, onZiel() {} })).not.toContain(invite);
+    expect(html(ErgebnisSeite, { dossier, plan, onZiel() {}, onDatei() {} })).not.toContain(invite);
+  });
 });
 
 describe("②bis les boutons de l'écran (17.11.2026 : « corriger les boutons, CSS ultra premium »)", () => {

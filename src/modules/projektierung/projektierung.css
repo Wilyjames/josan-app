@@ -134,6 +134,8 @@
 .pj .pj-laden-knopf { font-size: 15px; padding: 13px 22px; }
 .pj .pj-laden-unter { font-size: 12.5px; color: var(--pj-leise); line-height: 1.45; }
 .pj .pj-vorschau { display: flex; flex-direction: column; gap: 14px; }
+.pj .pj-blatt-plan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-top: 14px; padding: 12px 16px; border: 1px solid var(--pj-linie); border-left: 3px solid var(--pj-akzent); border-radius: 10px; background: color-mix(in srgb, var(--pj-akzent) 5%, var(--pj-flaeche)); }
+.pj .pj-blatt-plan-satz { flex: 1 1 320px; font-size: 13.5px; line-height: 1.5; color: var(--pj-tinte); }
 .pj .pj-vorschau-warten { padding: 28px 16px; text-align: center; font-size: 13px; color: var(--pj-leise); border: 1px dashed var(--pj-linie); border-radius: 10px; }
 .pj .pj-vorschau-blatt { display: block; width: 100%; padding: 0; background: #fff; border: 1px solid var(--pj-linie); border-radius: 8px; overflow: hidden; cursor: zoom-in; }
 .pj .pj-vorschau-blatt:disabled { cursor: default; }
