@@ -18,9 +18,11 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
 import { URLAUB_REGEL_SCHALTER } from "../../../lib/urlaubRegel.js";
-import { URLAUB_REGEL_TAGE_SCHALTER, arbeitstageWirksam, ARBEITSTAGE_STANDARD } from "../../../lib/arbeitstage.js";
+import { URLAUB_REGEL_TAGE_SCHALTER, arbeitstageWirksam, ARBEITSTAGE_STANDARD, arbeitstageAm, istArbeitstag, istArbeitstagRoh } from "../../../lib/arbeitstage.js";
+import { eintragNeuZaehlen } from "../../verwaltung/urlaubEinheit.js";
+import { abwesenheitsTage } from "../stundenkontoGutschrift.js";
 import { ARBEITSTAGE_WAHL, ARBEITSTAGE_KURZ, ARBEITSTAGE_FELD, ficheFelderMitTagen,
-  arbeitstageUmschalten, arbeitstageText, arbeitstagAn, arbeitstageGleich } from "../arbeitstageFeld.js";
+  arbeitstageUmschalten, arbeitstageText, arbeitstagAn, arbeitstageGleich, arbeitstageAb } from "../arbeitstageFeld.js";
 import ArbeitstageKaesten from "../components/ArbeitstageKaesten.jsx";
 import { bueroFicheAendern, bueroFicheFelder, FICHE_FELDER } from "../bueroPersonal.js";
 
@@ -173,5 +175,89 @@ describe("P1 P54 (d2) (c) · ④ l'écran, et AUCUN droit neuf", () => {
     const roles = readFileSync(new URL("../../../lib/roles.js", import.meta.url), "utf8");
     expect(roles).not.toContain("arbeitstage");
     expect(roles.split("\n").length, "roles.js intact, à la ligne près").toBe(1902);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑤ LES CASES S'ÉCRIVENT DATÉES, JAMAIS À PLAT (M5, jxcx — BLOQUANT).
+//
+//  Une case cochée aujourd'hui ne doit pas changer un mois passé : ni le
+//  crédit AZK de t45, ni le férié lu à sa date, ni la mesure d'une demande
+//  ancienne. `bueroFicheAendern` passe donc par `arbeitstageWechsel` : les
+//  anciens jours valent jusqu'à la VEILLE du 1er du mois en cours, dans
+//  `arbeitstageVerlauf` — exactement comme `vertragVerlauf` (bug L-B4).
+//
+//  Première saisie sur une fiche qui n'avait rien : le Verlauf garde
+//  **lun–ven** jusqu'à la veille. C'est ce que cette fiche décomptait jusque-là.
+// ------------------------------------------------------------
+describe("P1 P54 (d2) (c) · ⑤ les cases sont DATÉES", () => {
+  const AB = "2026-11-01", VEILLE = "2026-10-31";
+  const PASSE = "2026-10-05";   // un LUNDI d'octobre : un mois déjà passé
+  beforeEach(() => { LES_DEUX(); });
+
+  it("première saisie : le Verlauf garde lun–ven jusqu'à la veille du 1er du mois", async () => {
+    expect(arbeitstageAb(), "le 1er du mois en cours, comme le Land de T44").toBe(AB);
+    await aendern({ arbeitstage: [2, 6] });
+    expect(fiche().arbeitstage).toEqual([2, 6]);
+    expect(fiche().arbeitstageVerlauf).toEqual([{ bis: VEILLE, arbeitstage: ARBEITSTAGE_STANDARD }]);
+    expect(arbeitstageAm(fiche(), PASSE), "octobre n'a pas changé").toEqual(ARBEITSTAGE_STANDARD);
+    expect(arbeitstageAm(fiche()), "et aujourd'hui, ce sont les nouveaux jours").toEqual([2, 6]);
+  });
+
+  it("(b) le FÉRIÉ lu à sa date : un lundi d'octobre reste un jour de travail", async () => {
+    await aendern({ arbeitstage: [2, 6] });
+    expect(istArbeitstagRoh(fiche(), PASSE), "la mesure, qui ne consulte pas les clés").toBe(true);
+    expect(istArbeitstag(fiche(), PASSE), "et le lecteur sous clé").toBe(true);
+    expect(istArbeitstag(fiche(), "2026-11-23"), "tandis qu'un lundi de ce mois-ci ne l'est plus").toBe(false);
+  });
+
+  it("(c) la MESURE d'une demande ancienne compte les jours de l'époque", async () => {
+    await aendern({ arbeitstage: [2, 6] });
+    const ancienne = { tageListe: ["2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09"] };
+    expect(eintragNeuZaehlen(ancienne, fiche(), 2026), "cinq jours lun–ven, comme ils ont été réservés").toBe(5);
+    const neuve = { tageListe: ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"] };
+    expect(eintragNeuZaehlen(neuve, fiche(), 2026), "et la semaine de ce mois-ci : le mardi seul").toBe(1);
+  });
+
+  it("(a) le crédit AZK de t45 ne bouge pas : il ne suit JAMAIS la personne", async () => {
+    await aendern({ arbeitstage: [2, 6] });
+    //  Le samedi 10.10 n'entre pas, et le lundi 05.10 entre — que la fiche
+    //  porte [2,6] ou non. La paire « liste lun–ven + ÷ 5 » reste entière
+    //  (bug 03-M1), et un mois passé ne bouge pas d'une minute.
+    const tage = abwesenheitsTage({ ma: fiche(), feiertage: ["2026-10-05", "2026-10-10"] });
+    expect(Object.keys(tage), "le lundi oui, le samedi non — cases ou pas").toEqual(["2026-10-05"]);
+  });
+
+  it("décocher jusqu'à lun–ven passe AUSSI par le Verlauf, pas par un effacement", async () => {
+    await aendern({ arbeitstage: [2, 6] });
+    const r = await aendern({ arbeitstage: null });
+    expect(r.ok).toBe(true);
+    expect(fiche().arbeitstage, "null = lun–ven à partir d'aujourd'hui").toBe(null);
+    expect(fiche().arbeitstageVerlauf, "et le mois passé garde ce qu'il a vraiment connu").toEqual([{ bis: VEILLE, arbeitstage: ARBEITSTAGE_STANDARD }]);
+  });
+
+  it("deux changements le même mois : la borne du mois tient, elle n'est pas réécrite", async () => {
+    await aendern({ arbeitstage: [2, 6] });
+    await aendern({ arbeitstage: [1, 2, 3] });
+    expect(fiche().arbeitstage).toEqual([1, 2, 3]);
+    expect(fiche().arbeitstageVerlauf, "octobre a connu lun–ven, et pas [2,6] qui n'a duré qu'en novembre")
+      .toEqual([{ bis: VEILLE, arbeitstage: ARBEITSTAGE_STANDARD }]);
+    expect(arbeitstageAm(fiche(), PASSE)).toEqual(ARBEITSTAGE_STANDARD);
+  });
+
+  it("la trace du Verlauf dit « ab », et le Verlauf de la fiche n'y fait pas une seconde ligne", async () => {
+    await aendern({ arbeitstage: [2, 6] });
+    const toutes = await verlaufListe("stammdaten");
+    const s = toutes.filter((e) => (e.details || {}).feld === ARBEITSTAGE_FELD);
+    expect(s).toHaveLength(1);
+    expect(s[0].details.ab).toBe(AB);
+    expect(toutes.filter((e) => (e.details || {}).feld === "arbeitstageVerlauf"), "pas de ligne pour le Verlauf lui-même").toHaveLength(0);
+  });
+
+  it("l'écran ne propose AUCUNE date : le 1er du mois, ou rien", () => {
+    expect(SCHIRM).not.toContain("arbeitstageAb");
+    expect(SCHIRM.includes("DatumFeld") && SCHIRM.includes("ArbeitstageKaesten"), "les cases n'ont pas de champ de date à côté").toBe(true);
+    expect(SCHIRM).not.toContain("arbeitstageVerlauf");
+    expect(arbeitstageAb("2026-03-17"), "jamais rétroactif : le 1er du mois de la saisie").toBe("2026-03-01");
   });
 });

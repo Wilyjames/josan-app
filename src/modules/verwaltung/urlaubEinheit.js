@@ -52,6 +52,13 @@ export const kontoEinheit = (konto) => ((konto && konto.einheit) === EINHEIT_PER
 
 const zahl = (v) => { const n = Number(v); return Number.isFinite(n) ? n : null; };
 const leer = (v) => v == null || String(v).trim() === "";
+const runden = (n) => Math.round(n * 100) / 100;
+/** L'ANNÉE DU COMPTE, et elle règle DEUX défauts d'un seul filtre (M5 b46b) :
+ *  une demande d'une année CLOSE ne se recompte pas, et les jours de janvier
+ *  d'une demande à cheval sur le 31.12 non plus — ils attendent dans
+ *  `genommenJahre` de l'année suivante, et on ne réécrit jamais une année
+ *  passée. */
+const imJahr = (iso, jahr) => (jahr == null ? true : Number(String(iso).slice(0, 4)) === jahr);
 
 /** Un compte qui n'a RIEN À PERDRE : aucune demande au registre, rien de pris,
  *  aucun report. Il n'est pas « dans l'ancienne unité » — il n'est dans aucune.
@@ -79,23 +86,35 @@ export const kontoFolgtPerson = (konto) => urlaubRegelTageAn() && (kontoEinheit(
 /** Le recompte d'une entrée du registre : combien de ses jours gelés sont des
  *  jours de travail de la personne, À LEUR date. `null` = pas de `tageListe`,
  *  donc rien à recompter — et surtout rien à deviner. */
-export function eintragNeuZaehlen(eintrag, ma) {
+export function eintragNeuZaehlen(eintrag, ma, jahr = null) {
   if (!eintrag || !Array.isArray(eintrag.tageListe)) return null;
   const halbW = eintrag.halb ? 0.5 : 1;
   //  SANS la clé : la mesure doit dire la vérité pendant qu'elle est éteinte.
-  return eintrag.tageListe.filter((iso) => istArbeitstagRoh(ma, iso)).length * halbW;
+  return eintrag.tageListe.filter((iso) => imJahr(iso, jahr) && istArbeitstagRoh(ma, iso)).length * halbW;
+}
+
+/** Ce que cette entrée a COÛTÉ au compte de cette année-là, telle qu'elle a été
+ *  réservée. C'est la part de `genommen` qui lui revient : les jours gelés de
+ *  l'année du compte, au poids de la demande. (`urlaubVerbuchen` ne compte pas
+ *  autrement : `jeJahr[jahrKonto] * halbW`.) */
+export function eintragAltZaehlen(eintrag, jahr = null) {
+  if (!eintrag || !Array.isArray(eintrag.tageListe)) return null;
+  const halbW = eintrag.halb ? 0.5 : 1;
+  return eintrag.tageListe.filter((iso) => imJahr(iso, jahr)).length * halbW;
 }
 
 export const GRUND_OK = "recompte";
 export const GRUND_SCHON = "deja en jours-personne";
 export const GRUND_KEINE_LISTE = "aucune demande datee — reste dans l ancienne unite";
 export const GRUND_ANSPRUCH_SAISI = "anspruch saisi a la main — ancienne unite, a re-decider";
+export const GRUND_UNSTIMMIG = "solde plus petit que ses propres demandes datees — a re-decider";
 
 /** CE QUE LA CONVERSION FERAIT d'un compte — sans rien écrire.
  *  Rend toujours une ligne lisible : l'ancien, le nouveau, l'écart, la raison. */
 export function kontoMessen(konto, ma, jetzt = null) {
   const k = konto || {};
   const alt = zahl(k.genommen) || 0;
+  const jahr = +k.jahr || new Date().getFullYear();   // comme `urlaubVerbuchen` : sans année posée, le compte est celui de l'année en cours
   const schon = kontoEinheit(k) === EINHEIT_PERSON;
   const eintraege = Object.entries(k.gebuchteAntraege || {});
   const mitListe = eintraege.filter(([, e]) => e && Array.isArray(e.tageListe));
@@ -105,9 +124,22 @@ export function kontoMessen(konto, ma, jetzt = null) {
   if (!schon && !mitListe.length) return { alt, neu: alt, abweichung: 0, grund: GRUND_KEINE_LISTE, umstellbar: false, anspruchSaisi };
   if (schon) return { alt, neu: alt, abweichung: 0, grund: GRUND_SCHON, umstellbar: false, anspruchSaisi };
 
-  const neu = mitListe.reduce((s, [, e]) => s + (eintragNeuZaehlen(e, ma) || 0), 0);
-  return { alt, neu, abweichung: Math.round((neu - alt) * 100) / 100, grund: GRUND_OK, umstellbar: true,
-    anspruchSaisi, ...(jetzt ? { jetzt } : {}) };
+  //  LE COMPTE MIXTE (M5 b46b, formule de paiea39-r). On ne REMPLACE pas
+  //  `genommen` par le recompte : on en retire ce que les demandes DATÉES de
+  //  cette année-là ont coûté, et on y remet ce qu'elles coûtent en jours de la
+  //  personne. Ce qui a été saisi à la main, ou posé sans demande datée, reste
+  //  donc TEL QUEL — sinon la conversion l'effacerait en silence.
+  const datiert = runden(mitListe.reduce((s, [, e]) => s + (eintragAltZaehlen(e, jahr) || 0), 0));
+  const neuDatiert = runden(mitListe.reduce((s, [, e]) => s + (eintragNeuZaehlen(e, ma, jahr) || 0), 0));
+
+  //  Donnée incohérente : le solde est plus petit que ce que ses propres
+  //  demandes datées ont coûté. On ne devine rien — le compte reste lun–ven,
+  //  et il se voit.
+  if (datiert - alt > 1e-9) return { alt, neu: alt, abweichung: 0, grund: GRUND_UNSTIMMIG, umstellbar: false, anspruchSaisi, datiert };
+
+  const neu = runden(alt - datiert + neuDatiert);
+  return { alt, neu, abweichung: runden(neu - alt), grund: GRUND_OK, umstellbar: true,
+    anspruchSaisi, datiert, ...(jetzt ? { jetzt } : {}) };
 }
 
 /** LA MESURE, en lecture seule, pour la capture au propriétaire.
@@ -123,6 +155,7 @@ export function umstellungMessen({ mitarbeiter = [], urlaubKonto = {} } = {}) {
   return { zeilen,
     umstellbar: zeilen.filter((z) => z.umstellbar).length,
     ohneListe: zeilen.filter((z) => z.grund === GRUND_KEINE_LISTE).length,
+    unstimmig: zeilen.filter((z) => z.grund === GRUND_UNSTIMMIG).length,
     anspruchSaisi: zeilen.filter((z) => z.anspruchSaisi).length,
     abweichung: Math.round(zeilen.reduce((s, z) => s + z.abweichung, 0) * 100) / 100 };
 }
