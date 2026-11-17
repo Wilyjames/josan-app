@@ -152,27 +152,61 @@ export function zeilenBilden(teile) {
   });
 }
 
+/** Les réglages de pdf.js pour lire un plan. Sans `isOffscreenCanvasSupported: false` le navigateur rend des
+ *  ImageBitmap, dont on ne lit pas les pixels : on veut le tableau d'octets, ici comme sous Node. */
+const LESE_OPTIONEN = Object.freeze({ isOffscreenCanvasSupported: false, useWorkerFetch: false, isEvalSupported: false, disableFontFace: true, verbosity: 0 });
+
+/** Pages demandées à la fois au même document. pdf.js les lit dans UN fil (son worker) : les demander
+ *  d'avance lui évite d'attendre notre réponse entre deux pages (mesuré dans le navigateur : 21 pages en
+ *  0,25 s au lieu de 0,34 s). Borné, pour ne pas garder tous les tracés d'un gros plan en mémoire à la fois. */
+export const SEITEN_ZUGLEICH = 6;
+
 /**
  * Lit un PDF de SiPla.
+ * Les pages sont indépendantes : elles sont demandées à la file (au plus `SEITEN_ZUGLEICH` en cours) et le
+ * résultat est rangé par numéro de page — le même, à l'octet près, que page après page.
+ * Le document est refermé à la fin, lecture réussie ou non. Le worker, lui, peut être GARDÉ d'une lecture à
+ * l'autre (`optionen.worker`, voir pdfWorker.js) : pdf.js en démarre sinon un neuf à chaque lecture
+ * (mesuré : 0,43 s par plan), et ne le rend jamais.
+ * (Mesuré aussi, et écarté : plusieurs documents ouverts sur les mêmes octets, un worker chacun — plus LENT,
+ * chaque worker de plus coûte son démarrage et relit les polices.)
  * @param {object} pdfjs   le module pdf.js déjà chargé
  * @param {Uint8Array|ArrayBuffer} bytes
+ * @param {{worker?: object|null, zugleich?: number}} [optionen]  le worker gardé ; le nombre de pages en cours (bancs)
  * @returns {Promise<{seiten: Array<{nr:number, breite:number, hoehe:number, drehung:number, zeilen:Array, bilder:Array, pfade:number, unklareKaestchen?:Array}>, unklareKaestchen: Array<{seite:number,x:number,y:number,ym:number,anteil:number|null}>}>}
  */
-export async function siplaSeiten(pdfjs, bytes) {
-  const doc = await pdfjs.getDocument({
-    data: new Uint8Array(bytes),
-    // Sans cela le navigateur rend des ImageBitmap, dont on ne lit pas les
-    // pixels : on veut le tableau d'octets, ici comme sous Node.
-    isOffscreenCanvasSupported: false,
-    useWorkerFetch: false, isEvalSupported: false, disableFontFace: true, verbosity: 0,
-  }).promise;
-  const seiten = [];
+export async function siplaSeiten(pdfjs, bytes, { worker = null, zugleich = SEITEN_ZUGLEICH } = {}) {
+  // Une COPIE des octets : pdf.js cède les siens à son worker, et l'appelant peut avoir à relire le même fichier.
+  const daten = bytes instanceof ArrayBuffer ? new Uint8Array(bytes.slice(0)) : new Uint8Array(bytes);
+  const aufgabe = pdfjs.getDocument({ data: daten, ...LESE_OPTIONEN, ...(worker ? { worker } : {}) });
+  try {
+    const doc = await aufgabe.promise;
+    const n = doc.numPages;
+    const gelesen = new Array(n);
+    let naechste = 1;
+    const faden = async () => {
+      for (;;) {
+        const nr = naechste; naechste += 1;
+        if (nr > n) return;
+        gelesen[nr - 1] = await seiteLesen(pdfjs, doc, nr);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(Number.isInteger(zugleich) ? zugleich : SEITEN_ZUGLEICH, n)) }, faden));
+    return { seiten: gelesen.map((g) => g.blatt), unklareKaestchen: gelesen.flatMap((g) => g.unklar) };
+  } finally {
+    try { await aufgabe.destroy(); } catch { /* déjà refermé */ }
+  }
+}
+
+/** Une page d'un plan : ses lignes, ses cases, ce qui y est dessiné. Ne dépend d'aucune autre page. */
+async function seiteLesen(pdfjs, doc, nr) {
   const unklar = [];
-  for (let nr = 1; nr <= doc.numPages; nr += 1) {
+  {
     const page = await doc.getPage(nr);
     const [x0, y0, x1, y1] = page.view;
     const teile = [];
-    const tc = await page.getTextContent();
+    // Le texte et les tracés se demandent ensemble : le worker enchaîne, sans attendre notre réponse entre les deux.
+    const [tc, ops] = await Promise.all([page.getTextContent(), page.getOperatorList()]);
     const lettern = { gerade: 0, auf: 0, ab: 0 };
     for (const it of tc.items) {
       const s = String(it.str || "");
@@ -186,7 +220,6 @@ export async function siplaSeiten(pdfjs, bytes) {
       teile.push({ x0: e, x1: e + (it.width || 0), ym: f + hoehe * 0.33, text: s.replace(/\s+/g, " ").trim() });
     }
 
-    const ops = await page.getOperatorList();
     const bilder = [];
     let pfade = 0;
     const zustand = new Map();
@@ -301,7 +334,6 @@ export async function siplaSeiten(pdfjs, bytes) {
     // Sans texte couché lisible : un dessin nettement plus haut que large sur sa page est un plan couché.
     const gedreht = inhaltDrehungVon(lettern) || bildDrehung || (gezeichnet && lettern.gerade < 400 && gezeichnet.y1 - gezeichnet.y0 > 1.25 * (gezeichnet.x1 - gezeichnet.x0) ? 90 : 0);
     if (gedreht) blatt.inhaltDrehung = gedreht;
-    seiten.push(blatt);
+    return { blatt, unklar };
   }
-  return { seiten, unklareKaestchen: unklar };
 }

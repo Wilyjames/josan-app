@@ -12,6 +12,7 @@ import { tt } from "../../../i18n.js";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
 import { SPERR_ART, betraAbgleich, betraIstLeer, betraNormal } from "../betra.js";
 import { betraPdfLesen } from "../betraLesen.js";
+import { mitPdfWorker } from "../pdfWorker.js";
 import { betraText } from "../hinweisTextBetra.js";
 import { TextFeld, ZahlFeld } from "./felder.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -48,7 +49,8 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
     setLaeuft(true);
     try {
       const pdfjs = await pdfjsLaden();
-      const r = await betraPdfLesen(pdfjs, await datei.arrayBuffer());
+      const bytes = await datei.arrayBuffer();
+      const r = await mitPdfWorker(pdfjs, (worker) => betraPdfLesen(pdfjs, bytes, { worker }));
       // Ce qui est déjà saisi reste : la lecture ne remplit que les champs vides
       // et ajoute ses lignes à la suite.
       const g = r.betra;

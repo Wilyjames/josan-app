@@ -155,10 +155,17 @@ export function betraAusText(eingabe, { gestrichen = null } = {}) {
  * Lit le texte d'un PDF de Betra / La et en tire ce qui est sûr.
  * @param {object} pdfjs   le module pdf.js déjà chargé (lib/pdfjsLaden.js)
  * @param {Uint8Array|ArrayBuffer} bytes
+ * @param {{worker?: object|null}} [optionen]  le worker gardé du module (pdfWorker.js)
  * @returns {Promise<ReturnType<typeof betraAusText> & {seiten:number}>}
  */
-export async function betraPdfLesen(pdfjs, bytes) {
-  const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), useWorkerFetch: false, isEvalSupported: false, disableFontFace: true, verbosity: 0 }).promise;
+export async function betraPdfLesen(pdfjs, bytes, { worker = null } = {}) {
+  const daten = bytes instanceof ArrayBuffer ? new Uint8Array(bytes.slice(0)) : new Uint8Array(bytes);
+  const aufgabe = pdfjs.getDocument({ data: daten, useWorkerFetch: false, isEvalSupported: false, disableFontFace: true, verbosity: 0, ...(worker ? { worker } : {}) });
+  // Le document est refermé à la fin, lecture réussie ou non.
+  try { return await betraSeitenLesen(pdfjs, await aufgabe.promise); } finally { try { await aufgabe.destroy(); } catch { /* déjà refermé */ } }
+}
+
+async function betraSeitenLesen(pdfjs, doc) {
   const zeilen = [];
   // Le texte barré (Berichtigung) : retiré caractère par caractère, d'après les traits dessinés (pdfStriche.js).
   const gestrichen = { entfernt: 0, stellen: 0, unsicher: 0 };
