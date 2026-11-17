@@ -6015,7 +6015,7 @@ function Dispo(props){
           mitarbeiter={(data.stammdaten&&data.stammdaten.mitarbeiter)||[]} toast={props.toast}/></div>}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
           akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
-          verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel} drole={drole} akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} updateWeek={props.updateWeek} qualis={props.qualis}/>}<ProjektierungAnschluss weeks={data.weeks} drole={drole} oeffneZiel={oeffneZiel} qualis={props.qualis}/>
+          verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}{view==="projektierung"&&<ProjektierungBereich data={data} toast={props.toast} oeffneZiel={oeffneZiel} drole={drole} akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} updateWeek={props.updateWeek} qualis={props.qualis} verf={props.verf} antraege={props.antraege}/>}<ProjektierungAnschluss weeks={data.weeks} drole={drole} oeffneZiel={oeffneZiel} qualis={props.qualis}/>
         {view==="stamm"&&arbzgRegelungRecht("sonder.arbzg_regelung",drole)&&<Sec anker="stammdaten.arbzg_regelung" n="⏱" t={ARBZG_REGELUNG_TEXT.titel} sub="Prüft der Wochenplan das Arbeitszeitgesetz? Aus: keine Prüfung, keine Warnung, keine Sperre."><ArbzgRegelungSchalter toast={props.toast}/></Sec>}{view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport} onZiel={oeffneZiel}/>}
         {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
             §« aucun écran de Verlauf pour … verwaltung … alors que les
