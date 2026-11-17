@@ -1320,8 +1320,8 @@ export function bueroFixAbzugHinweis(fa) {
  *  dieselben Schlüssel wie der Schirm (`state:antraege`, die Schulungen aus
  *  `state:verwaltung`). Schlägt eine Lesung fehl, wird nichts geschlossen. */
 export async function bueroKategorienGelesen(eintraege, sd, monat, konfig) {
-  const [antraege, vw] = await Promise.all([sGet("state:antraege", []), sGet("state:verwaltung", null)]);
-  return bueroKategorienJeMa({ sd, monat, eintraege, antraege: Array.isArray(antraege) ? antraege : [], schulungen: (vw && Array.isArray(vw.schulungen)) ? vw.schulungen : [], konfig });
+  const [antraege, vw, ein] = await Promise.all([sGet("state:antraege", []), sGet("state:verwaltung", null), import("./bueroEinsaetze.js").then((m) => m.bueroEinsaetzeGelesen(sd))]);   // B1e (17.11) : unter lohn:buero_arbeit_vor_urlaub_1117 auch die Einsätze + das Ist ; AUS = {}
+  return bueroKategorienJeMa({ sd, monat, eintraege, antraege: Array.isArray(antraege) ? antraege : [], schulungen: (vw && Array.isArray(vw.schulungen)) ? vw.schulungen : [], konfig, ...ein });
 }
 
 /** `bueroLohnMonat` mit den gelesenen Abwesenheiten. */
