@@ -1,0 +1,104 @@
+// ============================================================
+//  T45 · LE HINWEIS « SOUS LE MINIMUM LÉGAL » — ON LE DIT, ON NE TOUCHE À RIEN.
+//
+//  DEUX CONTRAINTES DURES, et tout le module est écrit autour :
+//   · ON NE RELÈVE JAMAIS LA VALEUR. La saisie de la personne garde la
+//     priorité — c'est la règle du propriétaire (`6dh3`). L'Untergrenze de d1
+//     ne s'applique qu'au DÉFAUT ;
+//   · ON NE REFUSE JAMAIS LA SAISIE. Ce module ne touche NI `urlaubFehler`
+//     (`logic.js:1340`, le canal de refus qui garde « Speichern »), NI aucune
+//     garde de sauvegarde. Il ne rend que des mots.
+//
+//  LE MINIMUM, et c'est M5 qui l'a écrit ainsi (`mq6g` point 1) : **4 semaines
+//  du décompte DE LA PERSONNE**, pas 4 semaines de son contrat. Écrit en
+//  semaines, la formule suit P54d2 toute seule :
+//   · décompte lun–ven (tout le monde tant que les cases dorment) : 4 × 5 = 20 ;
+//   · décompte par cases : 4 × le nombre de cases cochées.
+//  Et ce n'est pas « trop haut » pour un 3 j/sem : décomptés lun–ven, ses 12
+//  jours ne lui donnent que 2,4 semaines d'absence. Le Hinweis est juste pour
+//  lui AUSSI, et c'est le cœur de la décision de M5.
+//
+//  LE DÉFAUT COMPTE (M5 `mq6g` point 2) : le Hinweis juge la valeur EFFECTIVE,
+//  d'où qu'elle vienne — c'est elle que la loi regarde, pas la façon dont on
+//  l'a saisie. Il DIT d'où elle vient, sinon il envoie corriger le mauvais
+//  écran.
+//
+//  Fiche : docs/schalter/verwaltung-urlaub-unter-minimum.md
+// ============================================================
+import { schalterAn } from "../../lib/schalterKarte.js";
+import { URLAUB_MINIMUM_WOCHEN } from "../../lib/urlaubRegel.js";
+import { arbeitstageAnzahl } from "../../lib/arbeitstage.js";
+import { anspruchQuelle } from "./urlaubAnspruch.js";
+
+export const URLAUB_MINIMUM_SCHALTER = "verwaltung:urlaub_unter_minimum";
+
+/** D'où vient la valeur jugée. Le Hinweis le dit, pour qu'on corrige au bon
+ *  endroit : le compte et la fiche ne se saisissent pas sur le même écran. */
+export const FELD_KONTO = "konto";     // Verwaltung › Urlaub, cellule « Anspruch »
+export const FELD_FICHE = "fiche";     // Stammdaten / Büro-Personal, « Urlaub/J. »
+export const FELD_STANDARD = "standard";   // le contrat, ou la Urlaubsregel
+
+let MINIMUM_HINWEIS = null;   // forçage de banc seulement ; `null` = on lit la carte
+export function urlaubMinimumHinweisSetzen(an) { MINIMUM_HINWEIS = an == null ? null : !!an; }
+
+export function urlaubMinimumHinweisAn() {
+  if (MINIMUM_HINWEIS !== null) return MINIMUM_HINWEIS;
+  try { return schalterAn(URLAUB_MINIMUM_SCHALTER) === true; } catch { return false; }
+}
+
+const leer = (v) => v == null || String(v).trim() === "";
+const zahl = (v) => { const n = Number(String(v).trim()); return Number.isFinite(n) ? n : null; };
+
+/** Les jours de décompte d'une semaine, pour CETTE personne. Suit les cases de
+ *  P54d2 dès que leur clé est allumée, et vaut 5 sinon. */
+export const zaehlTageJeWoche = (ma, datum = null) => arbeitstageAnzahl(ma, datum);
+
+/** LE MINIMUM LÉGAL, en jours de décompte de cette personne. */
+export const urlaubMinimumTage = (ma, datum = null) => URLAUB_MINIMUM_WOCHEN * zaehlTageJeWoche(ma, datum);
+
+/** LA VALEUR EFFECTIVE et SA SOURCE — le même ordre que `urlaubAnspruchAnzeige`
+ *  (`logic.js:993`) et `anspruchQuelle` : le compte s'il porte un nombre, sinon
+ *  la fiche, sinon le défaut. Un banc tient cette égalité : le Hinweis doit
+ *  juger LE chiffre que l'écran montre, jamais un autre. */
+export function urlaubWertEffektiv(ma, konto = null, jahr = null) {
+  const roh = konto && konto.anspruch;
+  if (!leer(roh) && zahl(roh) != null) return { wert: zahl(roh), feld: FELD_KONTO, quelle: "Urlaubskonto" };
+  const q = anspruchQuelle(ma, jahr);
+  if (q.wert == null) return { wert: null, feld: null, quelle: null };   // « nicht erfasst » : rien à juger
+  const ausFiche = !leer(ma && ma.urlaubTage) && zahl(ma && ma.urlaubTage) != null;
+  return { wert: q.wert, feld: ausFiche ? FELD_FICHE : FELD_STANDARD, quelle: q.quelle };
+}
+
+/** La phrase. Elle dit le chiffre, la règle, la source — et que RIEN n'est
+ *  changé, parce que c'est la première question qu'on se pose en la lisant. */
+export function unterMinimumSatz({ wert, minimum, tageJeWoche, quelle, feld }) {
+  const wochen = Math.round((wert / tageJeWoche) * 100) / 100;
+  const woher = feld === FELD_KONTO ? "im Urlaubskonto"
+    : feld === FELD_FICHE ? "aus „Urlaub/J.“ der Stammdaten"
+    : `aus ${quelle}`;
+  const dazu = feld === FELD_STANDARD
+    ? " Der Wert kommt aus dem Standard — die Option „Gesetzliches Minimum als Untergrenze“ hebt ihn an."
+    : " Der Wert bleibt unverändert; nichts wird gespeichert.";
+  return `${wert} Tage ${woher} = ${wochen} Wochen bei ${tageJeWoche} Zähltagen je Woche. `
+    + `Das gesetzliche Minimum sind ${URLAUB_MINIMUM_WOCHEN} Wochen (${minimum} Tage).${dazu}`;
+}
+
+/** LE HINWEIS, ou `null`. Lecture seule : il n'écrit rien, ne lit aucun
+ *  magasin, et ne juge que ce qu'on lui passe.
+ *
+ *  `null` aussi quand il n'y a AUCUNE valeur (« nicht erfasst ») : il n'y a
+ *  alors rien à comparer, et l'écran le dit déjà autrement.
+ *  Le seuil est STRICTEMENT en dessous : 20 ne se signale pas, 19,5 si. */
+export function urlaubUnterMinimum(ma, konto = null, jahr = null, datum = null) {
+  if (!urlaubMinimumHinweisAn()) return null;
+  const e = urlaubWertEffektiv(ma, konto, jahr);
+  if (e.wert == null) return null;
+  const tageJeWoche = zaehlTageJeWoche(ma, datum);
+  const minimum = URLAUB_MINIMUM_WOCHEN * tageJeWoche;
+  if (!(e.wert < minimum)) return null;
+  const kern = { wert: e.wert, minimum, wochen: URLAUB_MINIMUM_WOCHEN, tageJeWoche, feld: e.feld, quelle: e.quelle };
+  return { ...kern, satz: unterMinimumSatz(kern) };
+}
+
+/** Le mot court, à côté du chiffre. Le long est dans le `title`. */
+export const UNTER_MINIMUM_CHIP = "unter 4 Wochen";
