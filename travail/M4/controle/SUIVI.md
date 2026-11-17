@@ -2050,3 +2050,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 08:59:42Z · title d07b896f40 CONFORME (audit-knopf vert seul, 73/73, globaux 0 neuf) : réserve hf/1119 levée à l'entrée en prod de hf/1120.
 - 09:11:48Z · 3039 nom écrasé CONFORME (15/15, sans code 5 rouges, styles 0 neuf, globaux 0 neuf).
 - 09:23:23Z · hf/1120 9ffa58e2d0 CONFORME prod (globaux 0 neuf vs 5a8b, audit-knopf vert ; carte 842 62ca).
+- 09:30:10Z · PROD hf/1120 9ffa58e2d0 : carte prod-apres-HF1120-M6.json = attendue octet par octet (842, 62ca571b00d8). Réserve audit-knopf levée en prod.
