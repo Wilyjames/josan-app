@@ -37,7 +37,7 @@ import { belegFehlt } from "./logic.js"; import { motivPflichtAn } from "./motiv
 
 export const NACHTRAEGLICH_SCHALTER = "kraftstoff:ma_nachtraeglich";
 export const NOTFALL_TITEL = "Nachträgliche Tankung — zu prüfen";
-export const AUS_TEXT = "Diese Funktion ist noch nicht freigeschaltet"; export const NOTFALL_MOTIV_TEXT = "Grund aus der Liste wählen (Materialabholung, Werkstatt, Fahrt für das Büro, Sonstiges)"; /** HF7 v2 (17.11) : le motif de la liste fermée, choisi par le Mitarbeiter dans le formulaire ; "" = il vaut. */ export const notfallMotivFehler = (motiv) => (FAHRT_MOTIVE.some((m) => m.id === motiv) ? "" : NOTFALL_MOTIV_TEXT);
+export const AUS_TEXT = "Diese Funktion ist noch nicht freigeschaltet"; export const NOTFALL_MOTIV_TEXT = "Grund aus der Liste wählen (Materialabholung, Werkstatt, Fahrt für das Büro, Sonstiges)"; /** HF7 v2 (17.11) : le motif de la liste fermée, choisi par le Mitarbeiter dans le formulaire ; "" = il vaut. */ export const notfallMotivFehler = (motiv) => (FAHRT_MOTIVE.some((m) => m.id === motiv) ? "" : NOTFALL_MOTIV_TEXT); /** HF9 : « 2026-11-17 » → « 17.11.2026 » ; tout autre texte est rendu tel quel. */ export const datumKurz = (x) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : String(x || ""); };
 
 /** L'interrupteur : « ein » seulement. */
 export function nachtraeglichAn(karte = null) {

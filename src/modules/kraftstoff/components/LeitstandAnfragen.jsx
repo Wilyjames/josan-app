@@ -25,7 +25,7 @@ import { frage } from "../../../lib/frage.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
 import DateiLink from "./DateiLink.jsx";
-import { fahrzeugGeplant } from "../verbrauchSchaetzung.js";   // Q13b (04.11.2026) : « kein Fahrzeug eingeplant » à l'Annahme, sans bloquer
+import { fahrzeugGeplant, motivInfo } from "../verbrauchSchaetzung.js"; import { datumKurz } from "../maNachtraeglich.js";   // Q13b (04.11.2026) : « kein Fahrzeug eingeplant » à l'Annahme, sans bloquer
 // WORTLAUT 269 — « Ce contrôle doit être fait avant de se mettre à
 // überweisen de l'argent aux gens à tort et à travers. » La carte où le
 // montant se libère est l'endroit où la Chefin veut que l'on regarde.
@@ -317,7 +317,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               {tt(p.grund)}</span>))}
         </div>}
       <div className="kf-item-g">
-        {a.nachtraeglich && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-nachtraeglich">⚠ {tt("Nachträglich, zu prüfen")}: {euro(a.nachtraeglich.betrag)} · {String(a.nachtraeglich.liter).replace(".", ",")} l{a.nachtraeglich.getanktAm ? " · " + a.nachtraeglich.getanktAm : ""} </span>}{a.belegVerlustGemeldet && !a.belegVerlust && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-verlust-gemeldet">⚠ {tt("Beleg verloren gemeldet")}: „{a.belegVerlustGemeldet.grund}“ </span>}{a.zurueckgezogen && <span className="kf-chip grau" data-anker="kraftstoff.anfrage-zurueckgezogen">{tt("Vom Mitarbeiter zurückgezogen")} </span>}
+        {a.nachtraeglich && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-nachtraeglich">⚠ {tt("Nachträglich, zu prüfen")}: {euro(a.nachtraeglich.betrag)} · {String(a.nachtraeglich.liter).replace(".", ",")} l{a.nachtraeglich.getanktAm ? " · " + datumKurz(a.nachtraeglich.getanktAm) : ""}{motivInfo(a.motiv) ? " · " + tt(motivInfo(a.motiv).wort) : ""} </span>}{a.belegVerlustGemeldet && !a.belegVerlust && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-verlust-gemeldet">⚠ {tt("Beleg verloren gemeldet")}: „{a.belegVerlustGemeldet.grund}“ </span>}{a.zurueckgezogen && <span className="kf-chip grau" data-anker="kraftstoff.anfrage-zurueckgezogen">{tt("Vom Mitarbeiter zurückgezogen")} </span>}
         {a.besonderheit
           ? <>⭐ {tt("Besonderheit")}: „{a.besonderheitGrund}“</>
           : <>🛠 {tt("Schicht")}: {(a.schichtInfo && `${a.schichtInfo.baustelle} · ${tt(a.schichtInfo.tagLabel || "")} ${a.schichtInfo.datum || ""} · ${a.schichtInfo.uhrzeit || ""}`) || "—"}</>}
@@ -336,7 +336,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         {a.korrektur && a.status === "eingereicht" && <span className="kf-chip orange" data-anker="kraftstoff.anfrage-korrigiert" title={tt("Vom Mitarbeiter korrigiert — du siehst die neue Fassung; die Änderung steht im Verlauf")}>{tt("korrigiert")}{+a.korrektur.anzahl > 1 ? " ×" + a.korrektur.anzahl : ""}</span>}{/* HOTFIX TANK (C) 13.11 */}{tuevHinweis(a, fahrzeuge) && <span className="kf-chip rot">{tuevHinweis(a, fahrzeuge)}</span>}{schonFrei && <span className="kf-chip rot" data-anker="kraftstoff.schicht-schon-freigegeben">⚠ {tt("Schicht schon bezahlt")}: {euro(schonFrei.betragFreigegeben ?? 0)}</span>}{ohneFahrzeug && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.kein-fahrzeug" title={ohneFahrzeugText}>⚠ {tt("Kein Fahrzeug im Plan")}</span>}
         {fahrtenText(fahrtenDerAnfrage(a)) && <span data-testid="kf-lt-fahrten">{fahrtenText(fahrtenDerAnfrage(a))}</span>}{fahrtenFreigabeAbweichung(a) && <span className="kf-chip gruen" data-testid="kf-lt-fahrten-frei" data-anker="kraftstoff.fahrten-freigegeben">✓ {tt("freigegeben")}: {fahrtenFreigabeAbweichung(a)}</span>}{a.kmBerechnet != null
           ? <span>≈ {String(a.kmBerechnet).replace(".", ",")} km</span>
-          : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
+          : a.nachtraeglich ? null : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
         {alleDateien.map((id, i) => (
           <DateiLink key={id} dateiId={id}
             name={(a.dateiNamen && a.dateiNamen[i]) || (i === 0 ? a.dateiName : null) || `${tt("Dokument")} ${i + 1}`}
