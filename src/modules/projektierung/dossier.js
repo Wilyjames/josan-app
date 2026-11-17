@@ -337,7 +337,71 @@ export function alsExportiertMarkieren(dossier, { akteur, zeit }) {
   return { dossier: neu };
 }
 
-/** Ce que la feuille imprime dans ses cases « Planer » et « Planprüfer ». */
+// ════════════════════════════════════════════════════════════
+//  LES SIGNATURES DE LA FEUILLE (17.11.2026)
+// ════════════════════════════════════════════════════════════
+
+/** Les quatre lignes du cadre des signatures, dans l'ordre de la feuille. */
+export const UNTERSCHRIFT_ROLLEN = Object.freeze(["planer", "pruefer", "montage", "tfa"]);
+export const UNTERSCHRIFT_GRENZEN = Object.freeze({ firma: 60, name: 60, bild: 120000 });
+const BILD_ANFANG = "data:image/png;base64,";
+const istDatum = (t) => /^\d{4}-\d{2}-\d{2}$/.test(t) && !Number.isNaN(Date.parse(`${t}T12:00:00Z`));
+
+/**
+ * Une ligne du cadre des signatures : Firma, Name, Datum, Unterschrift. Seuls les champs donnés changent ;
+ * une chaîne vide (ou null) efface le champ. La signature est l'image tracée dans l'app (PNG), jamais
+ * fabriquée. Permis dans tout état du dossier (on signe après le contrôle, et encore sur le chantier),
+ * sauf sur une version archivée. Le fil garde qui a écrit quelle ligne — sans l'image.
+ * @param {object} dossier
+ * @param {{rolle:string, werte:{firma?:string|null, name?:string|null, datum?:string|null, bild?:string|null}, akteur:object, zeit:string}} p
+ */
+export function unterschriftSetzen(dossier, { rolle, werte, akteur, zeit }) {
+  if (!wer(akteur)) return { fehler: "akteur_fehlt" };
+  if (dossier.archiv) return { fehler: "archiv_nur_lesen" };
+  if (!UNTERSCHRIFT_ROLLEN.includes(rolle)) return { fehler: "unterschrift_rolle_unbekannt" };
+  if (!werte || typeof werte !== "object" || Array.isArray(werte)) return { fehler: "wert_ungueltig" };
+  const zeile = { ...(((dossier.unterschriften || {})[rolle]) || {}) };
+  const geaendert = [];
+  for (const feld of ["firma", "name", "datum", "bild"]) {
+    if (!(feld in werte)) continue;
+    const roh = werte[feld];
+    const leer = roh == null || (typeof roh === "string" && roh.trim() === "");
+    if (!leer && typeof roh !== "string") return { fehler: "wert_ungueltig" };
+    const wert = leer ? null : feld === "bild" ? roh : roh.trim();
+    if (wert != null) {
+      if ((feld === "firma" || feld === "name") && wert.length > UNTERSCHRIFT_GRENZEN[feld]) return { fehler: "unterschrift_text_zu_lang" };
+      if (feld === "datum" && !istDatum(wert)) return { fehler: "unterschrift_datum_ungueltig" };
+      if (feld === "bild" && (!wert.startsWith(BILD_ANFANG) || wert.length <= BILD_ANFANG.length || wert.length > UNTERSCHRIFT_GRENZEN.bild)) return { fehler: "unterschrift_bild_ungueltig" };
+    }
+    if ((zeile[feld] ?? null) === wert) continue;
+    if (wert == null) delete zeile[feld]; else zeile[feld] = wert;
+    geaendert.push(feld);
+  }
+  if (!geaendert.length) return { dossier };
+  // Qui a posé la signature, et quand : sur la ligne elle-même, pour l'écran.
+  if (geaendert.includes("bild")) { if (zeile.bild) { zeile.bildVon = wer(akteur); zeile.bildZeit = zeit; } else { delete zeile.bildVon; delete zeile.bildZeit; } }
+  const alle = { ...(dossier.unterschriften || {}) };
+  if (Object.keys(zeile).length) alle[rolle] = zeile; else delete alle[rolle];
+  const neu = { ...dossier, geaendert: zeit };
+  if (Object.keys(alle).length) neu.unterschriften = alle; else delete neu.unterschriften;
+  neu.spur = fadenMit(neu, "unterschrift_gesetzt", akteur, zeit, { rolle, felder: geaendert, unterschrieben: Boolean(zeile.bild) });
+  return { dossier: neu };
+}
+
+const datumDeutsch = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || "")); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
+/** Une ligne de la feuille : ce que le déroulement du dossier donne, puis ce qui a été saisi par-dessus. */
+function zeileMitUnterschrift(basis, eintrag) {
+  if (!eintrag) return basis;
+  const z = { ...(basis || {}) };
+  if (eintrag.firma) z.firma = eintrag.firma;
+  if (eintrag.name) z.name = eintrag.name;
+  if (eintrag.datum) z.datum = datumDeutsch(eintrag.datum);
+  if (eintrag.bild) z.bild = eintrag.bild;
+  return Object.keys(z).length ? z : null;
+}
+
+/** Ce que la feuille imprime dans le cadre des signatures : Planer et Planprüfer d'après le déroulement
+ *  du dossier, et par-dessus ce qui a été saisi et signé dans l'app (`unterschriftSetzen`). */
 export function blattOptionen(dossier, { firma = "", datum = (zeit) => String(zeit || "").slice(0, 10), haus, status } = {}) {
   const zeile = (p, zeit) => (p ? { firma, name: p.name, datum: datum(zeit) } : null);
   const planZeit = [...(dossier.spur || [])].reverse().find((s) => s.aktion === "zur_pruefung");
@@ -345,10 +409,13 @@ export function blattOptionen(dossier, { firma = "", datum = (zeit) => String(ze
   // La case « Planer » : remplie dès que la planification est terminée (date de la remise à la
   // Planprüfung, ou sans remise celle de la dernière écriture) ; vide tant que c'est un Entwurf.
   const fertig = stand === STATUS_VOLLSTAENDIG && dossier.zustand === ZUSTAND.ENTWURF;
+  const u = dossier.unterschriften || {};
+  const montage = zeileMitUnterschrift(null, u.montage); const tfa = zeileMitUnterschrift(null, u.tfa);
   return {
     status: stand,
-    planer: fertig ? zeile(dossier.planer, dossier.geaendert || dossier.angelegt) : dossier.zustand === ZUSTAND.ENTWURF ? null : zeile(dossier.planer, planZeit && planZeit.zeit),
-    pruefer: dossier.pruefer ? zeile(dossier.pruefer, dossier.pruefer.zeit) : null,
+    planer: zeileMitUnterschrift(fertig ? zeile(dossier.planer, dossier.geaendert || dossier.angelegt) : dossier.zustand === ZUSTAND.ENTWURF ? null : zeile(dossier.planer, planZeit && planZeit.zeit), u.planer),
+    pruefer: zeileMitUnterschrift(dossier.pruefer ? zeile(dossier.pruefer, dossier.pruefer.zeit) : null, u.pruefer),
+    ...(montage ? { montage } : {}), ...(tfa ? { tfa } : {}),
   };
 }
 

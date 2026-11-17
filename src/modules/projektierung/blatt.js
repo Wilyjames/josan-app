@@ -48,6 +48,12 @@ export async function blattPdf(pdfLib, blaetter, optionen = {}) {
     const { SYMBOL_BILD, symbolBytes } = await import("./symbolBilder.js");
     for (const art of arten) if (SYMBOL_BILD[art]) symbole[art] = SYMBOL_BILD[art].typ === "png" ? await doc.embedPng(symbolBytes(art)) : await doc.embedJpg(symbolBytes(art));
   }
+  // Les signatures tracées dans l'app : chaque image une fois ; une image illisible laisse sa case vide.
+  const signaturen = new Map();
+  for (const e of plaene.flatMap((p) => p.elemente.filter((x) => x.t === "signatur"))) {
+    if (signaturen.has(e.bild)) continue;
+    try { signaturen.set(e.bild, await doc.embedPng(e.bild)); } catch { signaturen.set(e.bild, null); }
+  }
   plaene.forEach((plan, i) => {
     for (const u of plan.ueberlaeufe) ueberlaeufe.push({ blatt: i + 1, ...u });
     const page = doc.addPage([SEITE.breite, SEITE.hoehe]);
@@ -70,6 +76,13 @@ export async function blattPdf(pdfLib, blaetter, optionen = {}) {
         const X = e.x; const Y = y(e.y + e.h);
         const lage = { 0: [X, Y, 0], 90: [X, Y + lp.seite.width * k, -90], 180: [X + lp.seite.width * k, Y + lp.seite.height * k, 180], 270: [X + lp.seite.height * k, Y, 90] }[d];
         page.drawPage(lp.seite, { x: lage[0], y: lage[1], xScale: k, yScale: k, rotate: pdfLib.degrees(lage[2]) });
+      } else if (e.t === "signatur") {
+        const bild = signaturen.get(e.bild);
+        if (bild) {
+          // À ses proportions, centrée dans sa case.
+          const k = Math.min(e.w / bild.width, e.h / bild.height);
+          page.drawImage(bild, { x: e.x + (e.w - bild.width * k) / 2, y: y(e.y + e.h) + (e.h - bild.height * k) / 2, width: bild.width * k, height: bild.height * k });
+        }
       } else if (e.t === "bild") {
         if (symbole[e.art]) page.drawImage(symbole[e.art], { x: e.x, y: y(e.y + e.h), width: e.w, height: e.h });
       } else if (e.t === "text") {
