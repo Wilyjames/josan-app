@@ -52,7 +52,7 @@ const CODE_TEXT = {
   [C.ZU_WENIG_PUNKTE]: "Für die Eichung fehlen Referenzpunkte: mindestens zwei Punkte mit Kilometer.",
   [C.PUNKT_UNGUELTIG]: "Ein Referenzpunkt hat keine gültige Lage im Bild.",
   [C.KM_UNGUELTIG]: "Der Kilometer ist keine Zahl.",
-  [C.KM_DOPPELT]: "Zwei Referenzpunkte tragen denselben Kilometer.",
+  [C.KM_DOPPELT]: "Zwei Referenzpunkte tragen denselben Kilometer. Das geht nur bei einem Plan in mehreren Zeilen: am Ende einer Zeile und am Anfang der nächsten, mit je einem weiteren Punkt in beiden Zeilen.",
   [C.PUNKT_DOPPELT]: "Zwei Referenzpunkte liegen an derselben Stelle.",
   [C.KM_NICHT_MONOTON]: "Die Kilometer laufen entlang der Linie nicht in einer Richtung: Ein Kilometer ist falsch eingetragen oder ein Punkt falsch gesetzt. Bei einem Bogen von mehr als 90° einen Zwischenpunkt setzen.",
   [C.PUNKT_UNBEKANNT]: "Diesen Referenzpunkt gibt es nicht.",
@@ -87,6 +87,9 @@ const FREI_WORT = {
   [OBJEKT_ART.WARNGEBER]: "Warngeber (WG)",
   [OBJEKT_ART.ZENTRALE]: "Zentrale (ZP)",
 };
+/** Les tailles du plan à l'écran : 0 = tout le plan dans la largeur ; sinon un facteur, jamais sous la largeur lisible. */
+const GROESSEN = [0, 1, 1.5, 2.25, 3.4];
+const LESBAR_PX = 760;
 const PALETTE = [OBJEKT_ART.POSTEN_HFE, OBJEKT_ART.HANDSCHALTER, OBJEKT_ART.WARNGEBER, OBJEKT_ART.ZENTRALE];
 const FREI_KURZ = { [OBJEKT_ART.POSTEN_HFE]: "ZFS", [OBJEKT_ART.HANDSCHALTER]: "HS", [OBJEKT_ART.WARNGEBER]: "WG", [OBJEKT_ART.ZENTRALE]: "ZP" };
 const ORANGE = "#f08a00";
@@ -190,6 +193,9 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
   const [autoHinweise, setAutoHinweise] = useState([]);
   const [klickWahl, setKlickWahl] = useState(null);
   const [meldung, setMeldung] = useState(null);
+  // La taille du plan à l'écran : sur un petit écran il garde une largeur lisible et se fait défiler (propriétaire,
+  // 17.11.2026 : « si le dessin est petit, tu dois d'abord agrandir le dessin »). 0 = le plan entier dans la largeur.
+  const [stufe, setStufe] = useState(1);
   const zug = useRef(null);
   const zugEnde = useRef(null);
   const haus = useHausSymbole();
@@ -394,17 +400,25 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
       <div className="sec-b">
         {!hatBild && <div className="hint" data-anker="projektierung-lageplan-ohne-bild">{tt("Kein Lageplan vorhanden.")}</div>}
         {hatBild && !fest && <div className="hint no-print">
-          {tt("Im Plan mindestens zwei Stellen mit bekanntem Kilometer anklicken und den Kilometer in der Liste eintragen. Danach werden Arbeitsstelle, Annäherungsstrecken und Symbole eingezeichnet.")}
+          {tt("Im Plan mindestens zwei Stellen mit bekanntem Kilometer anklicken und den Kilometer in der Liste eintragen. Danach werden Arbeitsstelle, Annäherungsstrecken und Symbole eingezeichnet.")}{" "}
+          {tt("Ist der Plan in zwei Zeilen gezeichnet: das Ende der oberen Zeile und den Anfang der unteren Zeile mit demselben Kilometer setzen, dazu je einen weiteren Punkt in jeder Zeile.")}
         </div>}
         {hatBild && !fest && <label className="no-print"><input type="checkbox" data-anker="projektierung-lageplan-klick" checked={klickSetzt}
           onChange={(ev) => setKlickWahl(ev.target.checked)} />{" "}{tt("Ein Klick in den Plan setzt einen Referenzpunkt")}</label>}
 
-        {hatBild && <div data-anker="projektierung-lageplan-bild" style={{ position: "relative", lineHeight: 0, maxWidth: "100%", border: "1px solid #c8c8c8" }}>
+        {hatBild && <div className="no-print" data-anker="projektierung-lageplan-groesse" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", margin: "8px 0" }}>
+          <button className="btn-ghost sm" data-anker="projektierung-lageplan-kleiner" disabled={stufe === 0} title={stufe === 0 ? tt("Der Plan ist bereits ganz zu sehen.") : tt("Zeigt den Plan kleiner.")}
+            onClick={() => setStufe((x) => Math.max(0, x - 1))}>{tt("Kleiner")}</button>
+          <button className="btn-ghost sm" data-anker="projektierung-lageplan-groesser" disabled={stufe === GROESSEN.length - 1} title={stufe === GROESSEN.length - 1 ? tt("Der Plan ist bereits in der größten Stufe.") : tt("Zeigt den Plan größer. Der Plan lässt sich dann verschieben.")}
+            onClick={() => setStufe((x) => Math.min(GROESSEN.length - 1, x + 1))}>{tt("Größer")}</button>
+        </div>}
+        {hatBild && <div data-anker="projektierung-lageplan-fenster" style={{ overflow: "auto", maxWidth: "100%", WebkitOverflowScrolling: "touch" }}>
+        <div data-anker="projektierung-lageplan-bild" data-stufe={stufe} style={{ position: "relative", lineHeight: 0, width: GROESSEN[stufe] === 0 ? "100%" : `max(${GROESSEN[stufe] * 100}%, ${Math.round(LESBAR_PX * GROESSEN[stufe])}px)`, border: "1px solid #c8c8c8" }}>
           <img src={bild} alt={tt("Lageplan")} width={breite} height={hoehe} draggable={false} style={{ display: "block", width: "100%", height: "auto" }} />
           <svg viewBox={`0 0 ${breite} ${hoehe}`} data-anker="projektierung-lageplan-zeichnung" role="img" aria-label={tt("PROJEKTIERUNG IM LAGEPLAN")}
             style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", cursor: klickSetzt ? "crosshair" : "default" }}
             onClick={planKlick} onPointerMove={zugBewegen} onPointerUp={zugBeenden} onPointerCancel={zugBeenden}>
-            {eich && <polyline points={punkteText(eich.punkte)} fill="none" stroke={BLAU} strokeWidth={e * 0.06} strokeOpacity="0.6" strokeDasharray={`${zehntel(e * 0.3)} ${zehntel(e * 0.3)}`} />}
+            {eich && (eich.zeilen || [eich.punkte]).map((zeile, i) => <polyline key={`zeile-${i}`} points={punkteText(zeile)} fill="none" stroke={BLAU} strokeWidth={e * 0.06} strokeOpacity="0.6" strokeDasharray={`${zehntel(e * 0.3)} ${zehntel(e * 0.3)}`} />)}
             {stand.objekte.filter((o) => istLinie(o)).map(linieMalen)}
             {dessin.fest.map(symbolMalen)}
             {frei.map(freiMalen)}
@@ -416,6 +430,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
                 <text x={zehntel(Math.min(breite - e * 3, Math.max(e * 3, r.x)))} y={zehntel(r.y < e * 2 ? r.y + e * 1.5 : r.y - e * 0.95)} fill={BLAU} {...schrift}>{r.km == null ? `${i + 1} · km ?` : `${i + 1} · km ${kmText(r.km)}`}</text>
               </g>))}
           </svg>
+        </div>
         </div>}
 
         {hatBild && <div className="no-print" data-anker="projektierung-lageplan-palette">

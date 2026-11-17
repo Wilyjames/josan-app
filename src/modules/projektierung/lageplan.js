@@ -131,6 +131,8 @@ export const etikettBreite = (text) => String(text || "").length * 0.37;
 export const MASSSTAB_TOLERANZ = 0.15;
 /** Deux points de référence plus proches que cela, en pixels, sont le même. */
 const MIN_ABSTAND_PX = 1;
+/** Un changement de rangée : la rangée suivante est à au moins tant d'unités du dessin à côté de la précédente. */
+const ZEILEN_ABSTAND_MIN = 3;
 /** Au-delà d'une fois la longueur calée, le prolongement est dit « lointain ». */
 const EXTRAPOLATION_WEIT = 1;
 /** Écart toléré, en mètres, entre la longueur écrite et les deux km d'un côté. */
@@ -199,6 +201,15 @@ function massstabPruefen(abschnitte) {
  *
  * Un point sans km (posé, pas encore renseigné) est ignoré et compté.
  *
+ * LE PLAN EN PLUSIEURS RANGÉES (17.11.2026). Un plan de voies long se dessine
+ * en deux rangées : la voie finit à droite de la rangée du haut et reprend, au
+ * MÊME km, à gauche de la rangée du bas. Deux points qui portent le même km à
+ * deux endroits écartés disent ce changement de rangée (`sprung`) : la ligne
+ * ne les relie pas, rien ne se trace entre eux, et chaque rangée garde son
+ * échelle. Pour que ce ne soit jamais une faute de saisie prise pour un plan,
+ * il faut un point avant et un point après, deux rangées qui vont dans le même
+ * sens, et la seconde nettement à côté de la première ; sinon « km_doppelt ».
+ *
  * @param {Array<{x:number,y:number,km:number|null}>} referenzen
  * @param {{breite:number,hoehe:number}} [bild]  pour dire ce qui sort de l'image
  * @returns le calage, ou un refus {fehler, …} — jamais un calage deviné
@@ -217,36 +228,66 @@ export function eichung(referenzen, bild) {
   if (punkte.length < 2) return { fehler: C.ZU_WENIG_PUNKTE, anzahl: punkte.length, offen: offen.length };
   punkte.sort((a, b) => a.km - b.km);
 
+  // Les changements de rangée : `spruenge` tient l'indice du point qui FINIT une rangée.
+  const spruenge = new Set();
+  const weg = (p, q) => Math.hypot(q.x - p.x, q.y - p.y);
+  for (let i = 0; i + 1 < punkte.length; i += 1) {
+    if (punkte[i].km !== punkte[i + 1].km) continue;
+    const doppelt = { fehler: C.KM_DOPPELT, km: punkte[i].km, indizes: [punkte[i].index, punkte[i + 1].index] };
+    if (i === 0 || i + 2 >= punkte.length || punkte[i + 2].km === punkte[i].km) return doppelt;
+    const vor = punkte[i - 1];
+    const nach = punkte[i + 2];
+    // Lequel des deux finit la rangée d'avant ? Celui qui laisse les deux rangées les plus longues.
+    let [erst, zweit] = [punkte[i], punkte[i + 1]];
+    if (weg(vor, zweit) + weg(erst, nach) > weg(vor, erst) + weg(zweit, nach)) [erst, zweit] = [zweit, erst];
+    const r1 = { x: erst.x - vor.x, y: erst.y - vor.y };
+    const r2 = { x: nach.x - zweit.x, y: nach.y - zweit.y };
+    const l1 = Math.hypot(r1.x, r1.y);
+    const l2 = Math.hypot(r2.x, r2.y);
+    if (l1 < MIN_ABSTAND_PX || l2 < MIN_ABSTAND_PX) return doppelt;
+    const daneben = Math.abs((zweit.x - vor.x) * r1.y - (zweit.y - vor.y) * r1.x) / l1;
+    if (r1.x * r2.x + r1.y * r2.y <= 0 || daneben < ZEILEN_ABSTAND_MIN * einheit(bild)) return doppelt;
+    punkte[i] = erst;
+    punkte[i + 1] = zweit;
+    spruenge.add(i);
+  }
+  /** La rangée de chaque point de référence (0 = la première). */
+  let rang = 0;
+  if (spruenge.size) punkte.forEach((p, i) => { p.zeile = rang; if (spruenge.has(i)) rang += 1; });
+
   const abschnitte = [];
   for (let i = 0; i + 1 < punkte.length; i += 1) {
     const a = punkte[i];
     const b = punkte[i + 1];
-    if (a.km === b.km) return { fehler: C.KM_DOPPELT, km: a.km, indizes: [a.index, b.index] };
     const laengePx = Math.hypot(b.x - a.x, b.y - a.y);
     if (laengePx < MIN_ABSTAND_PX) return { fehler: C.PUNKT_DOPPELT, indizes: [a.index, b.index] };
+    if (spruenge.has(i)) { abschnitte.push({ von: a, bis: b, kmVon: a.km, kmBis: b.km, laengePx, meter: 0, mProPx: null, tx: 0, ty: 0, sprung: true }); continue; }
     const meter = (b.km - a.km) * 1000;
     abschnitte.push({ von: a, bis: b, kmVon: a.km, kmBis: b.km, laengePx, meter, mProPx: meter / laengePx, tx: (b.x - a.x) / laengePx, ty: (b.y - a.y) / laengePx });
   }
   for (let i = 0; i + 1 < abschnitte.length; i += 1) {
     const s = abschnitte[i];
     const t = abschnitte[i + 1];
+    if (s.sprung || t.sprung) continue;
     if (s.tx * t.tx + s.ty * t.ty <= 0) return { fehler: C.KM_NICHT_MONOTON, km: s.kmBis, index: s.bis.index };
   }
+  const strecken = abschnitte.filter((a) => !a.sprung);
 
   // Le côté « positif » d'un décalage latéral : vers le HAUT de l'image (vers
   // la gauche pour une voie verticale), fixé une fois sur la corde de la ligne
   // pour qu'un symbole ne saute pas d'un côté à l'autre d'un tronçon au suivant.
   const erster = punkte[0];
   const letzter = punkte[punkte.length - 1];
-  const cx = letzter.x - erster.x;
-  const cy = letzter.y - erster.y;
+  // (sur un plan en rangées, la corde se prend rangée par rangée : le retour à la ligne ne compte pas)
+  const cx = spruenge.size ? strecken.reduce((x, a) => x + (a.bis.x - a.von.x), 0) : letzter.x - erster.x;
+  const cy = spruenge.size ? strecken.reduce((y, a) => y + (a.bis.y - a.von.y), 0) : letzter.y - erster.y;
   const seite = cx > 0 ? 1 : cx < 0 ? -1 : cy > 0 ? -1 : 1;
   for (const a of abschnitte) { a.nx = a.ty * seite; a.ny = -a.tx * seite; }
 
   const kmVon = erster.km;
   const kmBis = letzter.km;
   const meter = (kmBis - kmVon) * 1000;
-  const laengePx = abschnitte.reduce((s, a) => s + a.laengePx, 0);
+  const laengePx = strecken.reduce((s, a) => s + a.laengePx, 0);
   const letzterIndex = abschnitte.length - 1;
   const abschnittVon = (km) => {
     if (km <= kmVon) return 0;
@@ -272,6 +313,7 @@ export function eichung(referenzen, bild) {
     if (!punkt || !endlich(punkt.x) || !endlich(punkt.y)) return { fehler: C.PUNKT_UNGUELTIG };
     let beste = null;
     abschnitte.forEach((a, i) => {
+      if (a.sprung) return;
       let t = ((punkt.x - a.von.x) * a.tx + (punkt.y - a.von.y) * a.ty) / a.laengePx;
       if (i > 0) t = Math.max(0, t);
       if (i < letzterIndex) t = Math.min(1, t);
@@ -290,7 +332,7 @@ export function eichung(referenzen, bild) {
     const i = abschnittVon(km);
     const a = abschnitte[i];
     const nachbar = km === a.kmBis && i < letzterIndex ? abschnitte[i + 1] : km === a.kmVon && i > 0 ? abschnitte[i - 1] : null;
-    if (!nachbar) return { nx: a.nx, ny: a.ny, tx: a.tx, ty: a.ty };
+    if (!nachbar || nachbar.sprung) return { nx: a.nx, ny: a.ny, tx: a.tx, ty: a.ty };
     const sx = a.nx + nachbar.nx;
     const sy = a.ny + nachbar.ny;
     const f = 2 / (sx * sx + sy * sy);
@@ -302,21 +344,38 @@ export function eichung(referenzen, bild) {
   function pfad(kmA, kmB) {
     const klein = Math.min(kmA, kmB);
     const gross = Math.max(kmA, kmB);
-    const innen = punkte.filter((p) => p.km > klein && p.km < gross).map((p) => ({ x: p.x, y: p.y, km: p.km }));
-    const a = kmZuPunkt(klein);
-    const b = kmZuPunkt(gross);
-    const liste = [{ x: a.x, y: a.y, km: klein }, ...innen, { x: b.x, y: b.y, km: gross }];
-    return kmA <= kmB ? liste : liste.reverse();
+    if (!spruenge.size) {
+      const innen = punkte.filter((p) => p.km > klein && p.km < gross).map((p) => ({ x: p.x, y: p.y, km: p.km }));
+      const a = kmZuPunkt(klein);
+      const b = kmZuPunkt(gross);
+      const liste = [{ x: a.x, y: a.y, km: klein }, ...innen, { x: b.x, y: b.y, km: gross }];
+      return kmA <= kmB ? liste : liste.reverse();
+    }
+    // En rangées : chaque point porte sa rangée ; le premier point d'une autre rangée porte `sprung`,
+    // et linieKappen ne trace rien jusqu'à lui. Un km de changement de rangée finit la rangée d'avant
+    // quand il termine le chemin, et commence la suivante quand il l'ouvre.
+    const rangVon = (km, anfang) => [...spruenge].filter((i) => (anfang ? punkte[i].km <= km : punkte[i].km < km)).length;
+    const beginn = [...spruenge].map((i) => punkte[i + 1]).find((p) => p.km === klein) || kmZuPunkt(klein);
+    const ende = kmZuPunkt(gross);
+    const liste = [
+      { x: beginn.x, y: beginn.y, km: klein, zeile: rangVon(klein, true) },
+      ...punkte.filter((p) => p.km > klein && p.km < gross).map((p) => ({ x: p.x, y: p.y, km: p.km, zeile: p.zeile })),
+      { x: ende.x, y: ende.y, km: gross, zeile: rangVon(gross, false) },
+    ];
+    if (kmA > kmB) liste.reverse();
+    return liste.map((p, i) => { const { zeile, ...rest } = p; return i > 0 && liste[i - 1].zeile !== zeile ? { ...rest, sprung: true } : rest; });
   }
 
-  const hinweise = massstabPruefen(abschnitte);
+  const hinweise = massstabPruefen(strecken);
   if (offen.length) hinweise.push({ code: C.PUNKT_OHNE_KM, anzahl: offen.length, indizes: offen });
   const draussen = punkte.filter((p) => imBild(p, bild) === false).map((p) => p.index);
   if (draussen.length) hinweise.push({ code: C.PUNKT_AUSSERHALB_BILD, indizes: draussen });
 
   return {
     punkte, abschnitte, kmVon, kmBis, meter, laengePx, mProPx: meter / laengePx,
-    massstabGeprueft: abschnitte.length > 1, offen: offen.length,
+    // Les rangées du plan, chacune avec ses points (une seule sur un plan d'un seul tenant).
+    zeilen: spruenge.size ? Array.from({ length: rang + 1 }, (_, z) => punkte.filter((p) => p.zeile === z)) : [punkte],
+    massstabGeprueft: strecken.length > 1, offen: offen.length,
     kmZuPunkt, punktZuKm, normaleBei, pfad, hinweise,
   };
 }
@@ -364,6 +423,7 @@ export function linieKappen(punkte, bild) {
   for (let i = 0; i + 1 < (punkte || []).length; i += 1) {
     const a = punkte[i];
     const b = punkte[i + 1];
+    if (b.sprung) { aktuell = null; continue; }      // changement de rangée (eichung) : rien ne relie les deux rangées
     const k = strichKappen(a, b, bild);
     if (!k) { aktuell = null; continue; }
     const [t0, t1] = k;
@@ -460,7 +520,7 @@ export function lageplanObjekte(blatt, eich, optionen = {}) {
     const grenzen = klein === gross ? [] : [klein, ...[eich.kmVon, eich.kmBis].filter((k) => k > klein && k < gross), gross];
     const stuecke = [];
     for (let i = 0; i + 1 < grenzen.length; i += 1) {
-      const versetzt = eich.pfad(grenzen[i], grenzen[i + 1]).map((p) => { const n = eich.normaleBei(p.km); return { x: p.x + n.nx * abstand, y: p.y + n.ny * abstand, km: p.km }; });
+      const versetzt = eich.pfad(grenzen[i], grenzen[i + 1]).map((p) => { const n = eich.normaleBei(p.km); return { x: p.x + n.nx * abstand, y: p.y + n.ny * abstand, km: p.km, ...(p.sprung ? { sprung: true } : {}) }; });
       const extrapoliert = ausserhalbEichung((grenzen[i] + grenzen[i + 1]) / 2);
       for (const s of linieKappen(versetzt, bild)) stuecke.push({ ...s, extrapoliert });
     }
@@ -597,7 +657,8 @@ export function referenzSetzen(zeichnung, punkt) {
   if (!punkt || !endlich(punkt.x) || !endlich(punkt.y)) return { fehler: C.PUNKT_UNGUELTIG };
   const km = punkt.km ?? null;
   if (km != null && !endlich(km)) return { fehler: C.KM_UNGUELTIG };
-  if (km != null && z.referenzen.some((r) => r.km === km)) return { fehler: C.KM_DOPPELT, km };
+  // Le même km deux fois dit un changement de rangée (eichung) ; trois fois, jamais.
+  if (km != null && z.referenzen.filter((r) => r.km === km).length >= 2) return { fehler: C.KM_DOPPELT, km };
   return { ...z, referenzen: [...z.referenzen, { x: punkt.x, y: punkt.y, km }] };
 }
 
@@ -609,7 +670,7 @@ export function referenzAendern(zeichnung, index, teil) {
   const neu = { x: alt.x, y: alt.y, km: alt.km ?? null, ...(teil || {}) };
   if (!endlich(neu.x) || !endlich(neu.y)) return { fehler: C.PUNKT_UNGUELTIG };
   if (neu.km != null && !endlich(neu.km)) return { fehler: C.KM_UNGUELTIG };
-  if (neu.km != null && z.referenzen.some((r, i) => i !== index && r.km === neu.km)) return { fehler: C.KM_DOPPELT, km: neu.km };
+  if (neu.km != null && z.referenzen.filter((r, i) => i !== index && r.km === neu.km).length >= 2) return { fehler: C.KM_DOPPELT, km: neu.km };
   return { ...z, referenzen: z.referenzen.map((r, i) => (i === index ? { x: neu.x, y: neu.y, km: neu.km } : r)) };
 }
 

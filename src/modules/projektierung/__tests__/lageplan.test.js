@@ -483,11 +483,16 @@ describe("⑨ le dessin du planificateur", () => {
     expect(referenzSetzen(undefined, { x: 1, y: 2, km: 3 }).referenzen).toHaveLength(1);
   });
 
-  it("poser est refusé : sans place, km illisible, km déjà pris", () => {
+  it("poser est refusé : sans place, km illisible, km déjà pris deux fois", () => {
     const z = referenzSetzen(leereZeichnung(), GERADE[0]);
     expect(referenzSetzen(z, { x: 1 }).fehler).toBe(C.PUNKT_UNGUELTIG);
     expect(referenzSetzen(z, { x: 1, y: 2, km: "12" }).fehler).toBe(C.KM_UNGUELTIG);
-    expect(referenzSetzen(z, { x: 1, y: 2, km: 12.2 })).toEqual({ fehler: C.KM_DOPPELT, km: 12.2 });
+    // 17.11.2026 : le même km se pose DEUX fois (un changement de rangée, que le calage vérifie), jamais trois.
+    const zwei = referenzSetzen(z, { x: 1, y: 2, km: 12.2 });
+    expect(zwei.referenzen.map((r) => r.km)).toEqual([12.2, 12.2]);
+    expect(referenzSetzen(zwei, { x: 5, y: 9, km: 12.2 })).toEqual({ fehler: C.KM_DOPPELT, km: 12.2 });
+    // deux points au même km sans rangée de part et d'autre : le calage le refuse, comme avant
+    expect(eichung(zwei.referenzen, BILD)).toMatchObject({ fehler: C.KM_DOPPELT, km: 12.2 });
   });
 
   it("changer le km ou la place d'un point ; retirer un point", () => {
@@ -495,7 +500,9 @@ describe("⑨ le dessin du planificateur", () => {
     z = referenzAendern(z, 1, { km: 12.8 });
     expect(z.referenzen).toEqual(GERADE);
     expect(referenzAendern(z, 0, { x: 210, y: 305 }).referenzen[0]).toEqual({ x: 210, y: 305, km: 12.2 });
-    expect(referenzAendern(z, 1, { km: 12.2 })).toEqual({ fehler: C.KM_DOPPELT, km: 12.2 });
+    expect(referenzAendern(z, 1, { km: 12.2 }).referenzen.map((r) => r.km)).toEqual([12.2, 12.2]);
+    const drei = referenzSetzen(referenzAendern(z, 1, { km: 12.2 }), { x: 400, y: 600, km: 13 });
+    expect(referenzAendern(drei, 2, { km: 12.2 })).toEqual({ fehler: C.KM_DOPPELT, km: 12.2 });
     expect(referenzAendern(z, 1, { km: null }).referenzen[1].km).toBeNull();
     expect(referenzAendern(z, 5, { km: 1 }).fehler).toBe(C.PUNKT_UNBEKANNT);
     expect(referenzAendern(z, 0, { x: Infinity }).fehler).toBe(C.PUNKT_UNGUELTIG);
@@ -722,12 +729,13 @@ describe("⑫ l'écran se peint", () => {
     expect(zweifel).toContain("projektierung-lageplan-objekt-arbeitsstelle");
   });
 
-  it("nurLesen : le dessin, sans saisie ni bouton", () => {
+  it("nurLesen : le dessin, sans saisie ni bouton (sauf les deux gestes de taille, qui ne changent rien au dessin)", () => {
     const html = malen({ nurLesen: true, zeichnung: { referenzen: GERADE, versatz: { zentrale: { dx: 5, dy: 5 } }, seite: 7 } });
     expect(html).toContain("projektierung-lageplan-objekt-zentrale");
     expect(html).toContain("12,200");
     expect(html).not.toContain("<input");
-    expect(html).not.toContain("<button");
+    expect([...html.matchAll(/<button[^>]*data-anker="([^"]+)"/g)].map((m) => m[1])).toEqual(["projektierung-lageplan-kleiner", "projektierung-lageplan-groesser"]);
+    expect((html.match(/<button/g) || []).length).toBe(2);
     expect(html).not.toContain("cursor:grab");
     expect(malen({ zeichnung: { referenzen: GERADE, versatz: {}, seite: 7 } })).toContain("cursor:grab");
   });

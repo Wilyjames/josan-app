@@ -27,6 +27,7 @@
 //  arrive ici avec une longueur nulle : c'est refusé, pas deviné.
 // ============================================================
 import { LAGEPLAN_CODE, seitenMass } from "./lageplan.js";
+import { ansichtMass, ansichtOrdnen } from "./lageplanAnsicht.js";
 
 const C = LAGEPLAN_CODE;
 
@@ -42,12 +43,16 @@ function kopie(bytes) {
  * @param {Uint8Array|ArrayBuffer} bytes  le PDF ; n'est pas consommé
  * @param {number} seitenNr     numéro de la page, à partir de 1 (modell.anlagen[i].seite)
  * @param {number} zielBreite   largeur de l'image en pixels, de 1 à ZIELBREITE_MAX
- * @param {{leinwand?: (breite:number, hoehe:number) => object}} [optionen]
+ * @param {{leinwand?: (breite:number, hoehe:number) => object, ansicht?: object|((seite:object) => object)}} [optionen]
  *        `leinwand` : fabrique d'un canvas (getContext, toDataURL) ; par
  *        défaut `document.createElement("canvas")`
+ *        `ansicht` : la vue à rendre (lageplanAnsicht.js : contenu tourné pour se lire droit, page
+ *        découpée au cadre du plan), ou une fonction qui la choisit d'après la page
+ *        ({breite, hoehe, drehung} en points). Absente : la page entière, comme avant.
  * @returns {Promise<{bild:string, breite:number, hoehe:number, drehung:number, massstab:number, seite:number}|{fehler:string}>}
  *        `breite` × `hoehe` : les pixels de l'image, rotation appliquée —
- *        ce sont les dimensions à donner à LageplanZeichnung.
+ *        ce sont les dimensions à donner à LageplanZeichnung. Avec `ansicht` : en plus
+ *        `ansicht` (la vue rendue) et `seitenMass` (la page en points, pour porter un dessin d'une vue à l'autre).
  */
 export async function lageplanSeite(pdfjs, bytes, seitenNr, zielBreite, optionen = {}) {
   const leinwand = optionen.leinwand || (typeof document !== "undefined" && document.createElement
@@ -68,6 +73,19 @@ export async function lageplanSeite(pdfjs, bytes, seitenNr, zielBreite, optionen
     const [x0, y0, x1, y1] = page.view;
     const mass = seitenMass(x1 - x0, y1 - y0, page.rotate || 0, zielBreite);
     if (mass.fehler) return mass;
+    if (optionen.ansicht) {
+      // La vue : la page tournée pour se lire droit, puis seulement le cadre du plan, à la largeur demandée.
+      const seitenGroesse = { breite: x1 - x0, hoehe: y1 - y0, drehung: mass.drehung };
+      const ansicht = ansichtOrdnen(typeof optionen.ansicht === "function" ? optionen.ansicht(seitenGroesse) : optionen.ansicht);
+      const sicht = ansichtMass(seitenGroesse, ansicht, zielBreite);
+      const ganz = page.getViewport({ scale: sicht.massstab, rotation: sicht.drehung });
+      const [ax, ay] = ganz.convertToViewportPoint(x0 + sicht.feld.links, y0 + sicht.feld.unten);
+      const [bx, by] = ganz.convertToViewportPoint(x0 + sicht.feld.rechts, y0 + sicht.feld.oben);
+      const fenster = page.getViewport({ scale: sicht.massstab, rotation: sicht.drehung, offsetX: -Math.min(ax, bx), offsetY: -Math.min(ay, by) });
+      const flaeche = leinwand(sicht.breite, sicht.hoehe);
+      await page.render({ canvasContext: flaeche.getContext("2d"), viewport: fenster, canvas: flaeche, intent: "print" }).promise;
+      return { bild: flaeche.toDataURL("image/png"), breite: sicht.breite, hoehe: sicht.hoehe, drehung: sicht.drehung, massstab: sicht.massstab, seite: seitenNr, ansicht, seitenMass: seitenGroesse };
+    }
     // Sans `rotation`, pdf.js applique celle de la page : c'est ce qu'on veut.
     const viewport = page.getViewport({ scale: mass.massstab });
     const canvas = leinwand(mass.breite, mass.hoehe);
