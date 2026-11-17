@@ -20,9 +20,28 @@
 // ============================================================
 import { offeneErgaenzungen, Z_ZU_ERGAENZEN } from "../../lib/dokument/objekt.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
+import { kundeFuer, kundeSetzen, kundenStammVon, istMusterTyp, refusKunde } from "../../lib/kunden.js";
 
 export const PFLICHT_LISTE_SCHALTER = "ln:pflicht_liste";
 export const pflichtListeAn = () => { try { return schalterAn(PFLICHT_LISTE_SCHALTER) === true; } catch { return false; } };
+
+
+// 17.11.2026 · HF16 — LE LNW-TYP D'UN KUNDE, CONFIRMÉ DEPUIS LA LISTE. Sous-clé séparée (AUS) : le geste écrit UNE
+// fiche des Kundenstammdaten, et tous les LN de ce Kunde suivent au prochain passage du plan. Fiche : docs/schalter/ln-pflicht-liste-typ.md.
+export const PFLICHT_TYP_SCHALTER = "ln:pflicht_liste_typ";
+export const pflichtTypAn = () => { try { return pflichtListeAn() && schalterAn(PFLICHT_TYP_SCHALTER) === true; } catch { return false; } };
+/**
+ *  La porte pure : rend `{ stammdaten }` (objet neuf, seule la fiche du Kunde change) ou `{ refus }`.
+ *  Elle passe par `kundeSetzen`, la porte de l'écran des Kunden, et n'accepte que les trois modèles
+ *  (FWD, FSG, InfraGO) : « manuell » et « andere » ne règlent rien au LN.
+ */
+export function kundenTypSetzen(sd, kunde, typ) {
+  const n = String(kunde == null ? "" : kunde).trim(), t = String(typ == null ? "" : typ).trim();
+  if (!n) return { refus: refusKunde("kein_kunde") };
+  if (!istMusterTyp(t)) return { refus: refusKunde("unbekannter_typ", { lnwTyp: t }) };
+  const r = kundeSetzen(kundenStammVon(sd) || [], { ...(kundeFuer(sd, n) || { name: n }), lnwTyp: t });
+  return r.refus ? { refus: r.refus } : { stammdaten: { ...(sd || {}), kundenStammdaten: r.liste } };
+}
 
 /** Les natures, dans l'ordre où l'écran les propose. */
 export const PFLICHT_ARTEN = Object.freeze(["lnwTyp", "sakra", "auftraggeber", "anr", "akte", "eigentum", "ausfall", "funktion", "sonst"]);
@@ -56,6 +75,15 @@ export function pflichtArt(z) {
   return "sonst";
 }
 
+// 17.11.2026 · HF16 — LE KUNDE D'UNE PIÈCE. Mesuré en prod (lecture seule) : les 34 pièces qui portent « LNW-Typ
+// des Kunden bestätigen » ont toutes `kunde` vide en tête ; 26 portent le nom dans `felder.auftraggeber.wert`
+// (5 Kunden), 8 n'ont aucun Kunde au plan. Or une TÊTE de liste ne garde de `felder` que anr, lnNr et baustelle
+// (kopfWache.js) : sous tables, le nom n'est lisible que dans la fiche entière. `brauchtFiche` désigne ces pièces
+// à l'écran, qui les charge complètes (useVolleDokumente) ; `kundeVon` lit le nom là où il est.
+export const kundeVon = (d) => txt(d && d.kunde) || txt(d && d.felder && d.felder.auftraggeber && d.felder.auftraggeber.wert);
+export const brauchtFiche = (d) => !!d && d.zustand === Z_ZU_ERGAENZEN && !kundeVon(d)
+  && offeneErgaenzungen(d).some((z) => z.pflicht && !z.quittung && pflichtArt(z) === "lnwTyp");
+
 const LEER = Object.freeze({ dokumente: 0, gruppen: [], arten: {}, kundenOhneTyp: [] });
 const zaehle = (o, k) => { o[k] = (o[k] || 0) + 1; };
 const artenOrdnung = (o) => Object.fromEntries(PFLICHT_ARTEN.filter((a) => o[a]).map((a) => [a, o[a]]));
@@ -82,7 +110,7 @@ export function pflichtListe(dokumente, { art = null } = {}) {
     if (!pflicht.length) continue;
     const eigene = [...new Set(pflicht.map((x) => x.art))];
     for (const a of eigene) zaehle(arten, a);
-    const kunde = txt(d.kunde);
+    const kunde = kundeVon(d);
     if (eigene.includes("lnwTyp") && kunde) kunden.set(kunde, (kunden.get(kunde) || 0) + 1);
     if (art && !eigene.includes(art)) continue;
     n += 1;

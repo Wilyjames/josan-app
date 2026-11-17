@@ -29,7 +29,7 @@ Au LN-Management, onglet « LNW-Vorbereitung », une section « PFLICHTANGABEN N
   confirmé vaut pour tous les LN du Kunde au passage suivant du plan).
 
 ## Ce qui n'est PAS dans ce lot
-La saisie en ligne du LNW-Typ par Kunde (une écriture qui touche plusieurs LN) : sous-clé séparée, lot suivant.
+La saisie en ligne du LNW-Typ par Kunde : sous-clé séparée `ln:pflicht_liste_typ` (HF16, sa propre fiche).
 Les LN « Entwurf » prêts et les LN nés avant le 12.11 ne sont ni listés ni touchés.
 
 ## Preuve
