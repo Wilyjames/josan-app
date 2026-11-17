@@ -123,3 +123,28 @@ describe("HF9 · ce qui ne change pas", () => {
     expect(belegFehlt(await sicht(a.id))).toBe(false);
   });
 });
+
+// ============================================================
+//  HF9 · LA CARTE DE LA NOTFALL-TANKUNG AU LEITSTAND (vue au navigateur, 1440 px) : elle disait « Berechnung
+//  folgt (offline eingereicht) » (faux : une Notfall-Tankung n'a pas de trajet, et elle n'est pas hors ligne),
+//  montrait la date du plein en ISO brut (« 2026-11-17 ») et ne montrait pas le Grund choisi par le Mitarbeiter.
+// ============================================================
+const LT = (await import("node:fs")).readFileSync("src/modules/kraftstoff/components/LeitstandAnfragen.jsx", "utf8");
+describe("HF9 · la carte du Leitstand dit vrai pour une Notfall-Tankung", () => {
+  it("la date du plein est écrite à l'allemande", async () => {
+    const { datumKurz } = await import("../../modules/kraftstoff/maNachtraeglich.js");
+    expect(datumKurz("2026-11-17")).toBe("17.11.2026");
+    expect(datumKurz("")).toBe("");
+    expect(datumKurz("gestern")).toBe("gestern");
+    expect(LT).toContain('a.nachtraeglich.getanktAm ? " · " + datumKurz(a.nachtraeglich.getanktAm) : ""');
+  });
+  it("le Grund choisi par le Mitarbeiter se lit dans la pastille", () => {
+    expect(LT).toContain('{motivInfo(a.motiv) ? " · " + tt(motivInfo(a.motiv).wort) : ""}');
+  });
+  it("plus de « Berechnung folgt (offline eingereicht) » sur une Notfall-Tankung ; les autres demandes le gardent", () => {
+    expect(LT).toContain(': a.nachtraeglich ? null : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}');
+  });
+  it("la pastille garde ses mots et son ancre", () => {
+    expect(LT).toContain('data-anker="kraftstoff.anfrage-nachtraeglich">⚠ {tt("Nachträglich, zu prüfen")}: {euro(a.nachtraeglich.betrag)}');
+  });
+});
