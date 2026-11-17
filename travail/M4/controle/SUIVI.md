@@ -2044,3 +2044,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 08:09:10Z · b5c8ff8487 : 16 bancs de 9379 verts seuls, passe styles 336 : 0 neuf ; audit-knopf toujours rouge (11 title absents) ; globaux en cours.
 - 08:11:42Z · b5c8ff8487 CONFORME (16 verts seuls, styles 0 neuf, globaux 0 neuf, Projektierung 73/73) ; réserve audit-knopf hérité (11 title absents).
 - 08:18:40Z · hf/1119 5a8bbc4a9a CONFORME prod (fusion refaite, globaux 0 neuf vs b4d6, carte 842 62ca inchangée) ; réserve audit-knopf.
+- 08:36:15Z · PROD hf/1119 5a8bbc4a9a : carte lue prod-apres-HF1119-M6.json = attendue HF1118 octet par octet (842, 62ca571b00d8). Passe styles 5a8b vs b4d6 : 0 neuf.
