@@ -41,7 +41,6 @@ describe("Messwerkzeug Schalter-Vergleich (erfundene Welt)", () => {
     expect(okt.grundlohn).toBe(0);
     expect(okt.zuschlaege).toBeGreaterThan(0);
     expect(okt.brutto).toBe(okt.zuschlaege);
-    expect(okt.groessterEinzelBrutto).toBe(okt.brutto);
   });
   it("ein Schalter ohne Fall in dieser Welt ändert nichts ; « alle zusammen » = hier der NZ allein", () => {
     for (const s of RECHEN_SCHALTER.filter((x) => x !== NZ)) for (const m of MONATE) expect([s, m, erg.je[s][m].betroffen]).toEqual([s, m, 0]);
@@ -55,7 +54,8 @@ describe("Messwerkzeug Schalter-Vergleich (erfundene Welt)", () => {
   it("die Tafel als Text trägt keinen Namen und nennt ihre Grenzen", () => {
     const csv = schalterVergleichCsv(erg);
     expect(csv).not.toMatch(/SV-Nacht|SV-Tag/);
-    expect(csv.split("\n")[0]).toBe("schalter;monat;personen;betroffen;stunden;grundlohn;zuschlaege;abwesenheiten;brutto;vma;bruttoVorher;groessterEinzelBrutto");
+    expect(csv.split("\n")[0]).toBe("schalter;monat;personen;betroffen;stunden;grundlohn;zuschlaege;abwesenheiten;brutto;vma;bruttoVorher");
+    expect(csv).not.toMatch(/groesster|Einzel/i);
     expect(erg.grenzen.length).toBe(3);
   });
 });
