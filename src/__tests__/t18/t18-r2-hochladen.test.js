@@ -14,7 +14,7 @@
 //  ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import fs, { readFileSync } from "node:fs";
+import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { signieren, hochladen, imFach, schluesselFuer } from "../../../scripts/sicherung/hochladen.mjs";
 import { aufbewahrung } from "../../../scripts/sicherung/aufbewahrung.mjs";

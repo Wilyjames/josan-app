@@ -32,7 +32,7 @@ export async function weltAufbauen({ ohne = [] } = {}) {
   }
   for (const [f, p] of alle) {
     try { await db.exec(ohneSupabaseExtension(fs.readFileSync(p, "utf8"))); }
-    catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`); }
+    catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
   }
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);

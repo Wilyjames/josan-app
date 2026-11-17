@@ -1,5 +1,4 @@
 // ROUGE VOULU : hors ligne, chaque lecture du magasin est retentée 3 fois (1 s, 2 s, 4 s) par postgrest-js — « Speichern » d'une pièce reste grisé ~14 s sans retour — à verdir par la correction dans src/supabase.js (l.60, le `fetch` du client)
-/* global Buffer */
 // ============================================================
 //  PARCOURS 046 (11.11.2026) — Verwaltung · Dokumente, Speichern HORS LIGNE.
 //

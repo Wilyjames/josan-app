@@ -101,7 +101,7 @@ function neuAus(teil, spec, r, voll) {
         const e = wahl(r, neu[f]); if (e && typeof e === "object") for (const g of Object.keys(t.fremd_aenderbar || {})) e[g] = wahl(r, ["anna-a", "carl-c", null]);
       }
     } else if (neu[f] && typeof neu[f] === "object" && t.form === "objekt") {
-      if (r() < 0.5) neu[f]["anna-a"] = { anspruch: 7 }; else if (frei && r() < 0.5) neu[f]["carl-c"] = { anspruch: 1 };
+      const erst = r() < 0.5; if (erst) neu[f]["anna-a"] = { anspruch: 7 }; else if (frei && r() < 0.5) neu[f]["carl-c"] = { anspruch: 1 };   // deux tirages distincts : le premier est nommé
     }
   }
   if (frei && r() < 0.2) return [1, 2];   // valeur illisible

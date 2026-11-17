@@ -224,7 +224,7 @@ describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même questi
     // Elle appartient à Proprietaire ; le banc la GÈLE pour qu'un balayage futur
     // ne la franchisse pas par distraction.
     // 27.10.2026 (R3.2) : plus étroite encore — la porte PIN est éteinte, `onMA` n'ouvre rien.
-    expect(APP, "`onMA` n'ouvre aucune fiche").toMatch(/      onMA=\{\(\)=>\{\n[^\n]*\n        return false;/);
+    expect(APP, "`onMA` n'ouvre aucune fiche").toMatch(/ {6}onMA=\{\(\)=>\{\n[^\n]*\n {8}return false;/);
     expect(APP).not.toMatch(/onMA=\{\(name,pin\)=>/);
   });
 

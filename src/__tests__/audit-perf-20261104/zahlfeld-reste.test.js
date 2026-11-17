@@ -9,7 +9,6 @@
 //     virgule), AUD-D11-403 (« Baustellenkästen »).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { zahlEingabeLesen, zahlAnzeige } from "../../lib/zahlEingabe.js";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 

@@ -14,11 +14,10 @@
 // ============================================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
 import process from "node:process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, MIG, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 const NEU = "20261112402190_t26_wirtschaftsregeln_lesen_statistik.sql";
 const OHNE = process.env.T26_OHNE === "1";

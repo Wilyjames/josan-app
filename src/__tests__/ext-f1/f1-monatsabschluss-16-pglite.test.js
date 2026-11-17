@@ -21,7 +21,6 @@
 //  GEGENPROBE : F1_OHNE=1 spielt alle Migrationen AUSSER 20261031091000 —
 //  dann ist ① ② ④ ⑤ ⑥ rot.
 // ============================================================
-/* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";

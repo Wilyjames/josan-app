@@ -7,7 +7,6 @@
 // (durchfuehrung/differenz.js, n°193): man erklärt nicht „wie geplant“, wozu
 // niemand etwas gesagt hat.
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { MA_IST_NICHT_ERFASST } from "../modules/zeitbefund/maIstAnzeige.js";
 import { quelle } from "./_quelle.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 

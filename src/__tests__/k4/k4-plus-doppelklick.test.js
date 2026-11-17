@@ -30,7 +30,6 @@
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { emptyBlock } from "../../lib/woche.js";
 import { markeSetzen } from "../../lib/tagMarken.js";
 import { naechsteFreieLohnart, mitFestenLohnarten } from "../../lib/lohn.js";

@@ -168,6 +168,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     try {
       if (art === "abgelegt") {
         const pf = await prepFile(ablage.foto, 1600);
+        // eslint-disable-next-line react-hooks/purity -- dans le geste (async, après un clic), jamais au rendu
         const fotoId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matablage-" + Date.now();
         await saveFile(fotoId, pf);
         plan = sammelAusgabePlan(bs, [{ artikelId: z.artikelId, menge }], { ...opts, uebergabe: uebergabeFelder("abgelegt", { ort: ablage.ort, fotoId, fotoName: pf.name }) });

@@ -1,4 +1,4 @@
-// ============================================================
+/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
 //  TRAIN 5 · 23.10.2026 — LA RELANCE, VUE PAR CELUI QUI DÉCIDE.
 //
 //  L'ordre de Proprietaire : le QM « pointe ce qui traîne », et ce pointage

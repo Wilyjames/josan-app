@@ -138,7 +138,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null, maId = nu
         woche: async (faellige) => {
           // 477 : l'identifiant effectif voyage, pour solder les cloches.
           const eigene = faellige.map((e) => ({ name: e.name, schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null }));
-          if (!maeClientAn()) { ({ auswirkungen } = await wocheBefehl({ week, name, faellige: eigene.map(({ name: _n, ...f }) => f) })); return; }
+          if (!maeClientAn()) { ({ auswirkungen } = await wocheBefehl({ week, name, faellige: eigene.map((e) => { const f = { ...e }; delete f.name; return f; }) })); return; }
           // D5 · M3 (sous mae:client) : une écriture par nom de CELLULE, chacune sous sa clé conf2 (befehle.js) ; la projection v1 de chaque clé va à l'hôte.
           await wocheNachZellenBestaetigen({ week, maId, eigene,
             beiProjektion: (gruen, zelle) => onLegacyRef.current && onLegacyRef.current(gruen, zelle) });

@@ -13,6 +13,7 @@ import { statistikRepository } from "../../modules/statistik/repository.js";
 import { useStatistik, AKTION_WARTET_SCHALTER, AKTION_QUELLEN, dreiQuellenNeuLesen } from "../../modules/statistik/hooks.js";
 
 let api = null;
+// eslint-disable-next-line react-hooks/globals -- sonde de banc : le hook se lit hors du composant, c'est l'objet du banc
 function Sonde() { api = useStatistik(); return null; }
 const montiere = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><Sonde /></QueryClientProvider>);
 

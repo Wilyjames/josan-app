@@ -10,7 +10,6 @@
 //   AUD-D01-G1-012  la liste des comptes gardée 60 s, relue après écriture
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
 import { anzeigeTag } from "../../lib/dates.js";
 import { zahlEingabeLesen, zahlAnzeige } from "../../lib/zahlEingabe.js";
 import { kontenAusCache, kontenMerken, kontenVergessen, kontenCacheBinden, KONTEN_CACHE_MS } from "../../lib/kontenCache.js";

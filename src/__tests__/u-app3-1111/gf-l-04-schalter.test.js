@@ -3,7 +3,6 @@
 //   · AUS (banc ÉTEINT) : le comportement d'avant — les trois matrices montées à l'arrivée, aucun bouton « Rechte anzeigen » ;
 //   · EIN : repliées à l'arrivée (≤ 1 000 nœuds, 0 lecture de rechte_katalog), dépliées au clic avec UNE seule lecture.
 // Rouge sur la prod 1627764b56 pour EIN (l'interrupteur n'y existe pas), vert sur a/u-app3-b-1111.
-/* global process */
 import { describe, it, expect, beforeAll } from "vitest";
 import { execFileSync } from "node:child_process";
 import path from "node:path";

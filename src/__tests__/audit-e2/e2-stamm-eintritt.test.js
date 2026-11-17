@@ -8,7 +8,6 @@
 //  d'un an dans le futur ; l'import ne change pas. DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { eintrittFehler, eintrittMax, eintrittInFrappe, EINTRITT_ZU_SPAET, EINTRITT_UNLESBAR } from "../../modules/stammdaten/eintritt.js";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 

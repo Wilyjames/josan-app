@@ -145,6 +145,7 @@ export function VerlustMaBuero({ weeks = [], toast, akteur, daten: datenVorgabe 
         <div className="modal-h"><b>⚠ {tt(VERLUST_MA_TEXTE.buero)}</b><button className="m-x" aria-label="Schließen" onClick={() => setListe(false)}>{tt("×")}</button></div>
         <div className="modal-b">
           {offene.map((m) => <div key={m.id} className="drow" data-anker="material-verlust-ma-meldung">
+            {/* eslint-disable-next-line react-hooks/purity -- repli d'affichage pour une Meldung sans date ; rien n'en dépend */}
             <div><b>{m.artikel}</b> · {m.baustelle} · {m.menge} — {m.gemeldetVon} · {berlinTag(new Date(m.gemeldetAm || Date.now()))}<div className="hint">{m.grund}</div></div>
             <button type="button" className="btn-prim sm" data-anker="material-verlust-ma-uebernehmen" onClick={() => setBlatt(m)}>{tt("Übernehmen")}</button>
             <button type="button" className="btn-ghost sm" data-anker="material-verlust-ma-ablehnen" onClick={() => ablehnen(m)}>{tt("Ablehnen")}</button></div>)}

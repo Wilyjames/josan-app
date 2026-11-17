@@ -8,7 +8,6 @@
 //  ③ ein zweiter Lauf legt ein entzogenes Recht NICHT wieder an.
 //  ROT OHNE DIE MIGRATION : K3_PRUEFUNG_OHNE=1.
 // ============================================================
-/* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";

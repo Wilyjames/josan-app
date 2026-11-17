@@ -4,12 +4,10 @@
 //  raus ». Rouge sur ad11ace5f (ni porte, ni geste, ni repli), vert après.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import * as repo from "../repository.js";
 import * as maAu from "../maAu.js";
 
-const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const K = repo.ABWESENHEIT_KEY;
 const schreibe = async (l) => { await sSet(K, l); return true; };
 const krank = (id, extra = {}) => ({ id, typ: "krank", name: "Anna Arndt", status: "genehmigt",

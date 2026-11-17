@@ -13,7 +13,6 @@
 //  ③ Das MA-Telefon wird nie gezeigt (nur ☎ des Hauses / Vermieters).
 //  ④ Das Ziel des Hakens am Telefon (≤ 560 px) ist ≥ 44 px.
 // ============================================================
-/* global process */
 import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";

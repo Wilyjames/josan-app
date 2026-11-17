@@ -51,7 +51,6 @@ import { quelle } from "../../../__tests__/_quelle.js";
 import { istMeldung, istAbweichung } from "../differenz.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 
-const APP = new URL("../../../legacy/App.jsx", import.meta.url);
 // Les commentaires citent l'ancien état : on ne mesure que le CODE.
 const appCode = () => quelle()   // T36 MaPlan : App.jsx + écrans sortis (APP reste le chemin d’App.jsx)
   .split(/\r?\n/).filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");

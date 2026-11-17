@@ -48,7 +48,6 @@
 //  Il lit la matrice, les vues, la porte (`torWache`) et la SOURCE de l'ecran.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { readFileSync } from "node:fs";
 import {
   SCHREIB_BEREICHE, DISPO_ALLOW, ALLE_PROFILE, DROLE_LABEL,
   darfSchreiben, schreibRollen, unentziehbar, schreibRechteFehler, ansichtenVon,

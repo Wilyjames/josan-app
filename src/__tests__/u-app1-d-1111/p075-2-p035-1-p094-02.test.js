@@ -5,8 +5,8 @@
 //   Attendu : question + motif obligatoire, comme « → stornieren ».
 // P094-02 — Gesamtbestand « 5,5 » devenait 55 (<input type=number step=1> en de-DE). Attendu : ZahlFeld.
 import { describe, it, expect } from "vitest";
-import { zeile, ausfuehren, klammerAb, jsxElement, jsxAusfuehren } from "../lot-c-app-1111/_app.js";
-import { antragZiel } from "../../modules/antraege/logic.js";
+import { zeile, ausfuehren, jsxElement, jsxAusfuehren } from "../lot-c-app-1111/_app.js";
+import "../../modules/antraege/logic.js";
 
 describe("u-app1-d · 075-2 — « abwesend » n'est pas un congé", () => {
   it("ANTRAG_META porte « abwesend » : Abwesenheit", () => {

@@ -2,7 +2,6 @@
 // perdait « 37,5 » (type=number jette la virgule avant zielStundenNormal). Attendu : champ texte décimal.
 // Rouge sur la prod c074bf6fbd. (F-080-6, même commit : déjà couvert en prod par P060-F5.)
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { zielStundenNormal } from "../../modules/stammdaten/stammSchirm.js";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 

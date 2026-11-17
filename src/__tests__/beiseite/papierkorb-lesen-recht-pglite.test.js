@@ -13,7 +13,6 @@
 //  ⑤ ein zweiter Lauf der Migration legt ein entzogenes Recht NICHT wieder an.
 //  ROT OHNE DEN FIX : K3_A5_OHNE=1 (die Basis ohne die Migration).
 // ============================================================
-/* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";

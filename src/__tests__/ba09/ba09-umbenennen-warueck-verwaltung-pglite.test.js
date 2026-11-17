@@ -103,8 +103,8 @@ describe("ba-09 · e23 — la Verwaltung renomme, le retour en attente suit", ()
 
   it("EIN : rien d'autre ne bouge — les autres magasins (planungsfaelle, …) donnent ce qu'ils donnaient AUS", async () => {
     expect((await alle())["state:planungsfaelle"]).toEqual(aus.faelle);
-    const { "state:warueck": _w, ...restEin } = ein.r.zahlen;
-    const { "state:warueck": _a, ...restAus } = aus.r.zahlen;
+    const restEin = { ...ein.r.zahlen }; delete restEin["state:warueck"];
+    const restAus = { ...aus.r.zahlen }; delete restAus["state:warueck"];
     expect(restEin).toEqual(restAus);
     expect((ein.r.verweigert || []).filter((k) => k !== "state:warueck")).toEqual((aus.r.verweigert || []).filter((k) => k !== "state:warueck"));
   });

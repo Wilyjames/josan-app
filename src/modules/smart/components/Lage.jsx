@@ -1,4 +1,4 @@
-// ============================================================
+/* eslint-disable react-refresh/only-export-components -- 17.11.2026 : des constantes et fonctions pures sont exportées avec leur écran (pour les bancs et les écrans voisins) ; le rechargement complet de ce fichier en développement est accepté */ // ============================================================
 //  SMART v2 · LOT B · 07.10.2026 — L'ÉCRAN « LAGE » DE CHAQUE PROFIL.
 //  (Concept version 2, §2.3 ; clause 384 réponses 1 et 2 ; clause 385.)
 //
@@ -568,7 +568,7 @@ export default function Lage({
  *  a la vue `projekte` (LN-Management la voyait, et `go` refusait). AUS : comme aujourd'hui. */
 export const RADAR_OEFFNEN_SCHALTER = "smart:radar_oeffnen_recht";
 export function radarOeffnenErlaubt(drole, karte = null) {
-  let an = false;
+  let an;
   try { const k = karte || readFromKarte(); an = !!k && k[RADAR_OEFFNEN_SCHALTER] === "ein"; } catch { an = false; }
   if (!an) return true;
   try { return ansichtenVon(drole).includes("projekte"); } catch { return false; }

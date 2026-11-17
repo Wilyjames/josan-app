@@ -239,7 +239,6 @@ describe("A13 · la trace des roles", () => {
   });
 
   it("la porte d ECRITURE des droits trace (n158) — la ligne existe au seul endroit qui ecrit la surcharge", async () => {
-    const { readFileSync } = await import("node:fs");
     const APP = quelle();
     expect(APP).toContain('aktion:"schreibrechte_geaendert"');
     expect(APP).toContain("schreibRechteFehler(bereich,liste)");

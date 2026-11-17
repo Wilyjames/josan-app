@@ -102,7 +102,7 @@ describe("LAUF 4 · GS-0 · D3 ⑦ la trace que le Rückweg garde exprès", () =
   });
 
   it("② entscheidungAblehnen → entscheidungAufschubZuruecknehmen : l'inverse réussit, et la ligne garde sa marque de reprise", async () => {
-    const a = await koordinationRepository.entscheidungAblehnen({
+    await koordinationRepository.entscheidungAblehnen({
       id: "ln_fehlt|1|orange", grund: "LAUF 4, essai : refus de mesure", wer: "GS-0 Material",
       baustelle: "VT2609-B02", text: "Mesure GS-0" });
     const liste1 = ((await S.sGet(KOORD_KEY, {})).entscheidungAufschuebe) || [];

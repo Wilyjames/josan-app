@@ -5,7 +5,6 @@
 //  (kommend) »). Sans un montant.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { kommendeAufenthalte } from "../logic.js";
 import { SchichtUnterkunftAnzeige, MaUnterkunftKommendListe } from "../components/MaUnterkunftKommend.jsx";

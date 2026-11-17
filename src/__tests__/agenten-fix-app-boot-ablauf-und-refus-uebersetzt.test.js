@@ -28,7 +28,6 @@
 //     version périmée — l'objet d'erreur est celui de l'app, pas une fiction.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { readFileSync } from "node:fs";
 import { quelle } from "./_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
 const APP = quelle();

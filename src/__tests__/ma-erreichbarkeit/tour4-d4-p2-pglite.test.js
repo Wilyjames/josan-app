@@ -11,7 +11,6 @@
 //  d'une 2 vivante).
 //  DONNÉES INVENTÉES.
 // ============================================================
-/* global process */
 process.env.TZ = "Europe/Berlin";   // m6 (tour 5) : le banc fixe son fuseau, il ne dépend pas de la commande
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";

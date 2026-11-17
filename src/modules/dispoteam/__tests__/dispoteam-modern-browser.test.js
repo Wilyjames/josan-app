@@ -1,4 +1,3 @@
-/* global process */
 // ============================================================
 //  06.11.2026 · DISPO-TEAM TEIL 4 — DER BROWSER-BANC (Chromium, Vite).
 //  Das echte Fenster (browser/bank.jsx), erfundene Daten, KEIN Netz außer

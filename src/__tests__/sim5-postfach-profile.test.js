@@ -352,7 +352,7 @@ describe("SIM5 · Postfach ⑥ — les gestes de mutation ne sont pas OFFERTS", 
     expect(zuweisung, "une Zuweisung à venir QUI PORTE SA CIBLE offre les trois").toContain("bestaetigen");
     expect(zuweisung).toContain("ablehnen");
     expect(zuweisung).toContain("snooze");
-    const { ziel, ...ohneZiel } = mitZiel;
+    const ohneZiel = { ...mitZiel }; delete ohneZiel.ziel;
     const sansCible = arten(aktionenFuer(ohneZiel));
     expect(sansCible, "sans cible, on n'offre pas ce qu'on ne sait pas tenir").not.toContain("bestaetigen");
     expect(sansCible).not.toContain("ablehnen");

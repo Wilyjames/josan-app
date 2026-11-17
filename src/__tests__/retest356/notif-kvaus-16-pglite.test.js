@@ -13,7 +13,6 @@
 //   ⑤ nurVt2609 und der Läufer : fremde Meldung verweigert, Prod → Exit 2 ;
 //   ⑥ ⑦ ohne EXECUTE im Lese-Pfad : „nur als postgres messbar“, kein Exit 1.
 // ============================================================
-/* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
