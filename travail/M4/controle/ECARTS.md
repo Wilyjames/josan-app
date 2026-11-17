@@ -662,3 +662,8 @@ hf15-pflicht-liste-schirm, hf16-pflicht-liste-typ (compteur de lignes LnManageme
 
 ## 2026-11-17T21:38:36Z · libellé « zeitbefund » dans AKTION_LABEL (788b, en prod)
 « zeitbefund » est un domaine récolté par le balayage k1676 à cause de la forme d'appel de zf06Spiegel.js l.111, pas une action. Dette hf/1128 : nommer l'entrée avant journal() (remède M3.ma-a 36m7) et retirer ce libellé ; k1676 doit rester vert.
+
+## 2026-11-17T22:07:42Z · 6dec en prod : 2e garde rouge (umzug-d7 d7-schreib-zeile-pglite)
+state:ln écrit par src/modules/ln/lnDrehen.js (HF22) absent de l'inventaire d'écriture par lignes. ln:drehen AUS : effet 0. Interdit d'allumer ln:drehen avant recalage (inventaire ou chemin) + banc vert + R9.
+## 2026-11-17T22:07:42Z · LOHN ist-schritte : migration 8974c1baeb refusée
+Elle élargirait les droits serveur du rôle lohn (state:erinner, state:planungsfaelle) sans besoin du geste. Voie retenue (hf/1128) : repository propre sur state:conf2, garde durchfuehrung, fiche d3ec réécrite. Le banc josan-v2-001 ⑥ reste rouge d'ici là (dette ci-dessus, 21:36Z).
