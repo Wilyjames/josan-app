@@ -1346,3 +1346,9 @@ Conséquence : V1 à V4 inchangées ; V5 change (−ln:sakra_aendern, ± notify:
 
 ## 17.11 11:03Z — ORDRE PERMANENT Projektierung
 « tu dois tjrs envoyer en production la version la plus recente du projektierung ». DÉCIDÉ M6 : chaque pose suit la TÊTE de m6/projektierung-optimierung au moment du montage ASM ; tout nouveau commit Projektierung entre au train suivant, sans attente de lot. Gardes maintenues : CTRL (clés AUS = identique, clés AN = écrans), R9 pour écriture/envoi/cloche, staging +15, nouvelles clés allumées après R9.
+
+## 17.11 11:40Z — LN préparés seulement sur commande
+Ordre : « les LN vorbereitet doivent être désormais sur commande … tout ce qui traîne dans l'app doit être gelöscht … tous les LN préparés ne se font que sur commande ». DÉCIDÉ : ln:vorbereitet_nur_auf_wunsch reste an (vérifié prod) ; l'agent prouve qu'aucun chemin automatique ne reste ; passage « vorbereitete LN aufräumen » vers Papierkorb (aucun DELETE, réversible), staging puis prod ; pièces envoyées/signées/papier/commandées intactes.
+
+## 17.11 11:47Z — Anträge et Postfach visibles par tous
+Ordre : « tous les profils doivent pouvoir voir les Anträge et le Postfach, mais chacun ne doit pouvoir bearbeiten que ce qui lui revient ». DÉCIDÉ : hotfix DIAG, clé neuve AUS, garde serveur inchangée ; Anträge privés (Krank, Lohn) signalés avant ouverture.
