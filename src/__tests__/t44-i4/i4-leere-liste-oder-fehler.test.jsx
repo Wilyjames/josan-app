@@ -31,7 +31,7 @@ const FEHLER = "Konnte nicht geladen werden";
 const ALT_HINWEIS = "Die gemeldeten Probleme konnten nicht geladen werden";
 
 const mitStand = (stand) => {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, retryOnMount: false, staleTime: Infinity } } });
   const q = client.getQueryCache().build(client, { queryKey: UK_PROBLEM_QK });
   q.setState(stand === "fehler"
     ? { status: "error", error: new Error("503"), fetchStatus: "idle", data: undefined }
