@@ -31,7 +31,7 @@ import { useState, useMemo, useEffect } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { useAbteilungPosteingang } from "../hooks.js";
 import { chatRepository } from "../repository.js";
-import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../logic.js";
+import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../logic.js"; import { abteilungGesteVerboten, abteilungGesteGrund } from "../abteilungGesten.js";   // e19b 17.11 (AUS)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DispoFaden } from "./DispoChatFaeden.jsx";
 
@@ -91,7 +91,7 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
         toast={toast}
         drole={drole}
         schreibRechte={schreibRechte}
-        nurLesen={nurLesen}
+        nurLesen={nurLesen || abteilungGesteVerboten(drole, offen.konvId)}   // e19b : le fil d'une autre Abteilung se lit sans quittance « lu »
         onZurueck={() => { setOffen(null); setMarke((m) => m + 1); }}
       />
     );
@@ -203,9 +203,9 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
               <div className="fns" style={{ marginTop: 4 }}>{f.letzterText || tt("Datei")}</div>
             </button>
             {!nurLesen && (f.archiviert
-              ? <button className="btn-ghost sm" data-anker={"postfach.fil-reaktivieren." + f.konvId} title={tt("Wieder in den Posteingang holen")}
+              ? <button className="btn-ghost sm" data-anker={"postfach.fil-reaktivieren." + f.konvId} disabled={abteilungGesteVerboten(drole, f.konvId)} title={abteilungGesteVerboten(drole, f.konvId) ? tt(abteilungGesteGrund(f.konvId)) : tt("Wieder in den Posteingang holen")}
                   onClick={() => hole(f)}>↩ {tt("Wieder öffnen")}</button>
-              : <button className="btn-ghost sm" data-anker={"postfach.fil-archivieren." + f.konvId} title={tt("Aus dem Posteingang nehmen — die Unterhaltung bleibt lesbar")}
+              : <button className="btn-ghost sm" data-anker={"postfach.fil-archivieren." + f.konvId} disabled={abteilungGesteVerboten(drole, f.konvId)} title={abteilungGesteVerboten(drole, f.konvId) ? tt(abteilungGesteGrund(f.konvId)) : tt("Aus dem Posteingang nehmen — die Unterhaltung bleibt lesbar")}
                   onClick={() => archiviere(f)}>🗃 {tt("Archivieren")}</button>)}
             </div>
           ))}

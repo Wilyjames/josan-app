@@ -1117,9 +1117,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (g.art === "go") nach(g.view);
   };
   const anfArchivieren = (z) => z && z.faden && mit(async () => {
-    await chatRepository.archivieren(z.faden.konvId, { akteur: ich.name || "", drole: ich.drole });
+    const ar = await chatRepository.archivieren(z.faden.konvId, { akteur: ich.name || "", drole: ich.drole });
     queryClient.invalidateQueries({ queryKey: ["chat-abt-buero"] }); setAnfWahl(null); setAnsicht("list");
-    if (toast) toast(tt("Unterhaltung archiviert"));
+    if (toast) toast(ar && ar.nurAnsicht ? tt("Nur Ansicht — archivieren kann nur die Abteilung") : tt("Unterhaltung archiviert"));   // e19b
   }, "Archivieren fehlgeschlagen");
   const mitteilungOeffnen = (z) => {
     if (z.ungelesen) Promise.resolve(glocke.markGelesen(z.id)).catch(() => {});

@@ -29,7 +29,7 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   // 12.10.2026 · n°485 (constat VT2609 n°27) — les AUTRES fils du même
   // chantier, là où dorment les messages écrits avant la fusion.
   baustelleFragmentIds , abteilungChatRolleFehler, vonNameAnzeige } from "./logic.js";
-import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js";
+import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId, abteilungNamensKonflikte } from "./logic.js"; import { abteilungGesteVerboten } from "./abteilungGesten.js";   /* e19b 17.11 (AUS) */
 // 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
 // vit à part : la porte pose exactement la même question que l'écran.
 import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFaden.js";
@@ -1328,7 +1328,7 @@ const _chatRepositoryRoh = {
   // ------------------------------------------------------------
   /** @rueckweg reaktivieren — un fil archivé se rouvre. */
   async archivieren(konvId, { akteur = null, drole = null, grund = "" } = {}) {
-    if (!konvId) return { fehler: "keinFaden" };
+    if (!konvId) return { fehler: "keinFaden" }; if (abteilungGesteVerboten(drole, konvId)) return { nurAnsicht: true };   // e19b (chat:abteilung_gesten_eigene) : rien n'est écrit
     const store = (await sGet(CHAT_KONV_KEY(konvId), null)) || { messages: [] };
     if (store.archiviertAm) return { schon: true, archiviertAm: store.archiviertAm };
     const am = new Date().toISOString();
@@ -1342,7 +1342,7 @@ const _chatRepositoryRoh = {
 
   /** Rouvrir : le bureau y revient, ou un homme réécrit (voir `senden`). */
   async reaktivieren(konvId, { akteur = null, drole = null, automatisch = false } = {}) {
-    if (!konvId) return { fehler: "keinFaden" };
+    if (!konvId) return { fehler: "keinFaden" }; if (!automatisch && abteilungGesteVerboten(drole, konvId)) return { nurAnsicht: true };   // e19b : à la main seulement (un message reçu rouvre toujours)
     const store = await sGet(CHAT_KONV_KEY(konvId), null);
     if (!store || !store.archiviertAm) return { schon: true };
     const rest = { ...store };
