@@ -95,6 +95,38 @@ const ALLE_IDS = new Set(Object.values(OBJEKT_ID));
  *  l'exporte pas : les deux doivent rester identiques. */
 export const KUERZEL = Object.freeze({ handschalter: "HFE", technisch: "TD", posten: "Sipo" });
 
+/**
+ * Les symboles de la feuille de la maison dans le dessin (ordre du propriétaire, 17.11.2026 :
+ * « exactement avec les mêmes symboles ») : hauteur en unités du dessin, largeur par rapport à
+ * la hauteur (les proportions des images de symbolBilder.js — un banc les compare).
+ */
+export const HAUS_SYMBOL = Object.freeze({
+  zfs: Object.freeze({ hoehe: 2.5, verhaeltnis: 87 / 147 }),
+  wg: Object.freeze({ hoehe: 2.05, verhaeltnis: 82 / 128 }),
+  zp: Object.freeze({ hoehe: 1.95, verhaeltnis: 92 / 125 }),
+});
+
+/**
+ * Le symbole de la maison que porte un objet du dessin : le poste avec son émetteur (Beginn
+ * der Annäherungsstrecke tenu par un homme, HFE ou Sipo ; poste libre), le Warngeber, la Zentrale.
+ * null : l'objet garde sa forme tracée (détection technique, Handschalter, point, limite).
+ * `wahl.postenGesetzt` : le dessin porte déjà le poste comme symbole posé (pose automatique ou
+ * palette) — le Beginn garde alors son cercle au sigle, pour que l'homme ne soit pas dessiné deux fois.
+ * @returns {{bild:"zfs"|"wg"|"zp", hoehe:number, breite:number}|null}  en unités du dessin
+ */
+export function hausSymbol(o, wahl = {}) {
+  if (!o) return null;
+  const bild = o.art === OBJEKT_ART.POSTEN_HFE ? "zfs"
+    : o.art === OBJEKT_ART.BEGINN ? (!wahl.postenGesetzt && (o.kuerzel === KUERZEL.handschalter || o.kuerzel === KUERZEL.posten) ? "zfs" : null)
+      : o.art === OBJEKT_ART.WARNGEBER ? "wg" : o.art === OBJEKT_ART.ZENTRALE ? "zp" : null;
+  if (!bild) return null;
+  const m = HAUS_SYMBOL[bild];
+  return { bild, hoehe: m.hoehe, breite: Math.round(m.hoehe * m.verhaeltnis * 1000) / 1000 };
+}
+
+/** Largeur estimée d'une étiquette du dessin (gras, 0,62 unité de haut), en unités du dessin. */
+export const etikettBreite = (text) => String(text || "").length * 0.37;
+
 /** Écart d'échelle (m par pixel) au-delà duquel un tronçon est signalé. */
 export const MASSSTAB_TOLERANZ = 0.15;
 /** Deux points de référence plus proches que cela, en pixels, sont le même. */

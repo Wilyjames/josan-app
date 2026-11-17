@@ -33,15 +33,16 @@
 //  et, en option, `fehler` — le code d'un refus de lageplanSeite(), pour que
 //  sa phrase s'affiche ici plutôt que d'être réécrite ailleurs.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { kmText } from "../schema.js";
 import {
-  LAGEPLAN_CODE as C, OBJEKT_ART, OBJEKT_ID, kmGerundet, kmLesen, leereZeichnung, objektVerschieben, objektZuruecksetzen,
+  LAGEPLAN_CODE as C, OBJEKT_ART, OBJEKT_ID, hausSymbol, kmGerundet, kmLesen, leereZeichnung, objektVerschieben, objektZuruecksetzen,
   referenzAendern, referenzEntfernen, referenzSetzen, zeichnen,
   freieObjekte, freiesObjektEntfernen, freiesObjektSetzen, freiesObjektVerschieben,
 } from "../lageplan.js";
 import { automatischEinzeichnen } from "../lageplanAuto.js";
+import { dessinPlan } from "../lageplanEtiketten.js";
 import { HANDSCHALTER_TEXT } from "../hinweisTextHandschalter.js";
 
 // Chaque code de lageplan.js a sa phrase ici (le banc lageplan.test.js le vérifie).
@@ -91,8 +92,35 @@ const FREI_KURZ = { [OBJEKT_ART.POSTEN_HFE]: "ZFS", [OBJEKT_ART.HANDSCHALTER]: "
 const ORANGE = "#f08a00";
 const hinweisSatz = (h) => { const t = HANDSCHALTER_TEXT[h.code]; return typeof t === "function" ? t(h) : t || null; };
 
+/**
+ * Les images de la maison (poste, Warngeber, Zentrale), chargées une fois, à la demande : le fichier
+ * de données ne voyage pas avec l'écran. Tant qu'elles manquent, les formes tracées restent.
+ */
+let hausGeladen = null;
+function useHausSymbole() {
+  const [haus, setHaus] = useState(hausGeladen);
+  useEffect(() => {
+    if (hausGeladen) return undefined;
+    let lebt = true;
+    import("../symbolBilder.js").then((m) => {
+      hausGeladen = Object.freeze({ zfs: m.symbolUrl("zfs"), wg: m.symbolUrl("wg"), zp: m.symbolUrl("zp") });
+      if (lebt) setHaus(hausGeladen);
+    }).catch(() => {});
+    return () => { lebt = false; };
+  }, []);
+  return haus;
+}
+/** Une image de la maison centrée sur (x, y) ; `hs` vient de hausSymbol(), en unités du dessin. */
+function hausBild(haus, hs, x, y, e) {
+  const b = hs.breite * e;
+  const h = hs.hoehe * e;
+  return <image data-haus={hs.bild} href={haus[hs.bild]} x={zehntel(x - b / 2)} y={zehntel(y - h / 2)} width={zehntel(b)} height={zehntel(h)} preserveAspectRatio="xMidYMid meet" />;
+}
+
 /** Le symbole d'un objet libre, autour de (x, y), de rayon r. Sert au plan et à la légende. */
-function freiSymbol(art, x, y, r, e) {
+function freiSymbol(art, x, y, r, e, haus) {
+  const hs = haus ? hausSymbol({ art }) : null;
+  if (hs && haus[hs.bild]) return hausBild(haus, hs, x, y, e);
   const p = (dx, dy) => `${Math.round((x + dx * r) * 10) / 10},${Math.round((y + dy * r) * 10) / 10}`;
   if (art === OBJEKT_ART.POSTEN_HFE) return (<>
     <circle cx={x} cy={y - r * 0.85} r={r * 0.33} fill="#1a1a1a" />
@@ -164,7 +192,10 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
   const [meldung, setMeldung] = useState(null);
   const zug = useRef(null);
   const zugEnde = useRef(null);
+  const haus = useHausSymbole();
   const stand = useMemo(() => zeichnen(blatt, zeichnung, { breite, hoehe }), [blatt, zeichnung, breite, hoehe]);
+  // Ce qui se peint et où s'écrit chaque étiquette : un symbole par chose, aucune étiquette sur une autre (lageplanEtiketten.js).
+  const dessin = useMemo(() => dessinPlan(stand, { breite, hoehe }, { mitBildern: Boolean(haus) }), [stand, breite, hoehe, haus]);
 
   const z = stand.zeichnung;
   const eich = stand.eichung;
@@ -287,26 +318,34 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
     const y = zehntel(o.y);
     const r = e * 0.72;
     const kurz = o.art === OBJEKT_ART.BEGINN ? o.kuerzel || "" : tt(SYMBOL_KURZ[o.art]);
-    // L'étiquette se met du côté opposé à la voie : le trait fin ne la barre pas.
-    const textY = zehntel(o.anker.y >= o.y ? y - r - e * 0.3 : y + r + e * 0.75);
+    // Le symbole de la maison, s'il y en a un pour cet objet et que les images sont là ; l'étiquette à sa place libre.
+    const key = `o:${o.id}`;
+    const hs = dessin.haus.get(key) || null;
+    const halb = hs ? (hs.hoehe * e) / 2 : r;
+    const lose = Boolean(o.ausserhalb || o.extrapoliert);
+    const pfeilAb = hs ? halb + e * 0.25 : r;
+    const wort = o.art === OBJEKT_ART.BEGINN ? dessin.text.get(key) : kurz;
+    const ort = dessin.ort.get(key) || { x: o.x, y: o.y + halb + e };
     return (
       <g key={o.id} data-objekt={o.id} data-anker={`projektierung-lageplan-objekt-${o.id}`} {...griff({ objekt: o.id, basisX: v.dx, basisY: v.dy })}>
         {/* le trait fin relie le symbole à sa vraie place sur la voie */}
         <line x1={zehntel(o.anker.x)} y1={zehntel(o.anker.y)} x2={x} y2={y} stroke={DUNKEL} strokeWidth={e * 0.06} strokeOpacity="0.7" strokeDasharray={strich(o.verschoben)} />
         <circle cx={zehntel(o.anker.x)} cy={zehntel(o.anker.y)} r={e * 0.15} fill={DUNKEL} />
-        {o.art === OBJEKT_ART.BEGINN && <circle cx={x} cy={y} r={r} fill={WEISS} stroke={o.ausserhalb ? ROT : DUNKEL} strokeWidth={e * 0.1} strokeDasharray={strich(o.ausserhalb || o.extrapoliert)} />}
-        {o.art === OBJEKT_ART.WARNGEBER && <polygon points={`${x},${zehntel(y - r)} ${zehntel(x + r)},${zehntel(y + r * 0.75)} ${zehntel(x - r)},${zehntel(y + r * 0.75)}`}
+        {/* une image ne se met pas en pointillé : un cercle pointillé dit « lage unsicher » autour d'elle */}
+        {hs && lose && <circle cx={x} cy={y} r={zehntel(halb + e * 0.25)} fill="none" stroke={o.ausserhalb ? ROT : DUNKEL} strokeWidth={e * 0.08} strokeDasharray={strich(true)} />}
+        {hs && hausBild(haus, hs, x, y, e)}
+        {!hs && o.art === OBJEKT_ART.BEGINN && <circle cx={x} cy={y} r={r} fill={WEISS} stroke={o.ausserhalb ? ROT : DUNKEL} strokeWidth={e * 0.1} strokeDasharray={strich(o.ausserhalb || o.extrapoliert)} />}
+        {!hs && o.art === OBJEKT_ART.WARNGEBER && <polygon points={`${x},${zehntel(y - r)} ${zehntel(x + r)},${zehntel(y + r * 0.75)} ${zehntel(x - r)},${zehntel(y + r * 0.75)}`}
           fill={GELB} stroke={DUNKEL} strokeWidth={e * 0.1} strokeLinejoin="round" strokeDasharray={strich(o.extrapoliert)} />}
-        {o.art === OBJEKT_ART.ZENTRALE && <rect x={zehntel(x - r)} y={zehntel(y - r * 0.7)} width={zehntel(2 * r)} height={zehntel(1.4 * r)}
+        {!hs && o.art === OBJEKT_ART.ZENTRALE && <rect x={zehntel(x - r)} y={zehntel(y - r * 0.7)} width={zehntel(2 * r)} height={zehntel(1.4 * r)}
           fill={WEISS} stroke={DUNKEL} strokeWidth={e * 0.1} strokeDasharray={strich(o.extrapoliert)} />}
-        {o.art === OBJEKT_ART.BEGINN
-          ? <text x={x} y={zehntel(y + e * 0.2)} fill={DUNKEL} fontSize={e * 0.52} fontWeight="700" textAnchor="middle">{kurz}</text>
-          : <text x={x} y={textY} fill={DUNKEL} {...schrift}>{kurz}</text>}
-        {o.art === OBJEKT_ART.BEGINN && <text x={x} y={textY} fill={o.ausserhalb ? ROT : DUNKEL} {...schrift}>{`km ${kmText(o.km)}`}</text>}
+        {o.art === OBJEKT_ART.BEGINN && !hs && <text x={x} y={zehntel(y + e * 0.2)} fill={DUNKEL} fontSize={e * 0.52} fontWeight="700" textAnchor="middle">{kurz}</text>}
+        {/* sous l'image, le sigle du Beginn n'a plus de cercle où s'écrire : il précède le km */}
+        {wort && <text x={zehntel(ort.x)} y={zehntel(ort.y)} fill={o.ausserhalb ? ROT : DUNKEL} {...schrift}>{wort}</text>}
         {/* hors du plan : la flèche part du symbole vers l'endroit où la voie sort */}
         {o.ausserhalb && o.pfeil && <polygon fill={ROT}
           transform={`translate(${x} ${y}) rotate(${zehntel((o.pfeil.winkel * 180) / Math.PI)})`}
-          points={`${zehntel(r + e * 0.15)},${zehntel(-e * 0.3)} ${zehntel(r + e * 0.8)},0 ${zehntel(r + e * 0.15)},${zehntel(e * 0.3)}`} />}
+          points={`${zehntel(pfeilAb + e * 0.15)},${zehntel(-e * 0.3)} ${zehntel(pfeilAb + e * 0.8)},0 ${zehntel(pfeilAb + e * 0.15)},${zehntel(e * 0.3)}`} />}
       </g>);
   }
 
@@ -314,21 +353,24 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
     const x = zehntel(o.x);
     const y = zehntel(o.y);
     const r = e * 0.72;
+    const hs = haus ? hausSymbol(o) : null;
+    const halb = hs ? (hs.hoehe * e) / 2 : r;
     const text = o.etikett || o.kuerzel || "";
+    const ort = dessin.ort.get(`f:${o.id}`) || { x: o.x, y: o.y + halb + e };
     return (
       <g key={o.id} data-frei={o.id} data-anker={`projektierung-lageplan-frei-${o.id}`} {...griff({ frei: o.id, basisX: o.x, basisY: o.y })}>
         {o.anker && <line x1={zehntel(o.anker.x)} y1={zehntel(o.anker.y)} x2={x} y2={y} stroke={DUNKEL} strokeWidth={e * 0.06} strokeOpacity="0.7" strokeDasharray={strich(o.verschoben || o.schematisch)} />}
-        {freiSymbol(o.art, x, y, r, e)}
-        {text && <text x={zehntel(Math.min(breite - e * 4, Math.max(e * 4, o.x)))} y={zehntel(y + r + e * 1.0)} fill={o.ausserhalb ? ROT : DUNKEL} {...schrift}>{text}</text>}
+        {freiSymbol(o.art, x, y, r, e, haus)}
+        {text && <text x={zehntel(ort.x)} y={zehntel(ort.y)} fill={o.ausserhalb ? ROT : DUNKEL} {...schrift}>{text}</text>}
         {o.ausserhalb && o.pfeil && <polygon fill={ROT} transform={`translate(${x} ${y}) rotate(${zehntel((o.pfeil.winkel * 180) / Math.PI)})`}
-          points={`${zehntel(r + e * 0.45)},${zehntel(-e * 0.3)} ${zehntel(r + e * 1.1)},0 ${zehntel(r + e * 0.45)},${zehntel(e * 0.3)}`} />}
+          points={`${zehntel(halb + e * 0.45)},${zehntel(-e * 0.3)} ${zehntel(halb + e * 1.1)},0 ${zehntel(halb + e * 0.45)},${zehntel(e * 0.3)}`} />}
       </g>);
   }
 
   function autoZeichnen() {
     const r = automatischEinzeichnen(z, handschalter, { breite, hoehe }, { blatt: blattNr ?? 0 });
     setAutoHinweise(r.hinweise);
-    if (r.gesetzt) senden(r.zeichnung);
+    if (r.zeichnung !== z) senden(r.zeichnung);
   }
 
   const frei = freieObjekte(z);
@@ -364,7 +406,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
             onClick={planKlick} onPointerMove={zugBewegen} onPointerUp={zugBeenden} onPointerCancel={zugBeenden}>
             {eich && <polyline points={punkteText(eich.punkte)} fill="none" stroke={BLAU} strokeWidth={e * 0.06} strokeOpacity="0.6" strokeDasharray={`${zehntel(e * 0.3)} ${zehntel(e * 0.3)}`} />}
             {stand.objekte.filter((o) => istLinie(o)).map(linieMalen)}
-            {stand.objekte.filter((o) => !istLinie(o) && o.sichtbar).map(symbolMalen)}
+            {dessin.fest.map(symbolMalen)}
             {frei.map(freiMalen)}
             {referenzen.map((r, i) => (
               <g key={i} data-referenz={i} data-anker={`projektierung-lageplan-referenz-${i}`} {...griff({ referenz: i, basisX: r.x, basisY: r.y })}>
@@ -384,14 +426,14 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
         </div>}
         {hatBild && <div className="table-scroll"><table className="tbl" data-anker="projektierung-lageplan-legende"><thead><tr><th>{tt("Symbol")}</th><th>{tt("Bedeutung")}</th></tr></thead>
           <tbody>{Object.keys(FREI_WORT).map((art) => (
-            <tr key={art}><td><svg viewBox="0 0 40 40" width="28" height="28" role="img" aria-label={tt(FREI_WORT[art])}>{freiSymbol(art, 20, 22, 12, 14)}</svg></td><td>{tt(FREI_WORT[art])}</td></tr>))}</tbody></table></div>}
+            <tr key={art}><td><svg viewBox="0 0 40 40" width="28" height="28" role="img" aria-label={tt(FREI_WORT[art])}>{freiSymbol(art, 20, 20, 12, 14, haus)}</svg></td><td style={{ whiteSpace: "normal" }}>{tt(FREI_WORT[art])}</td></tr>))}</tbody></table></div>}
         {autoHinweise.map((h, i) => (
           <div key={`auto-${h.code}-${i}`} className="hint" data-anker={`projektierung-lageplan-auto-hinweis-${h.code}`}>
             <span className="kf-chip grau">{tt("bitte prüfen")}</span>{" "}{hinweisSatz(h) || (CODE_TEXT[h.code] ? tt(CODE_TEXT[h.code]) : tt("Hinweis ohne Beschreibung"))}</div>))}
         {frei.length > 0 && <div className="table-scroll"><table className="tbl" data-anker="projektierung-lageplan-freie"><thead><tr>
           <th>{tt("Symbol")}</th><th className="r">{`km`}</th><th>{tt("Herkunft")}</th><th /></tr></thead>
           <tbody>{frei.map((o) => (
-            <tr key={o.id}><td>{tt(FREI_WORT[o.art])}{o.etikett ? ` · ${o.etikett}` : ""}</td>
+            <tr key={o.id}><td style={{ whiteSpace: "normal" }}>{tt(FREI_WORT[o.art])}{o.etikett ? ` · ${o.etikett}` : ""}</td>
               <td className="r tnum b">{o.km == null ? "—" : kmText(o.km)}</td>
               <td><span className="kf-chip grau">{o.auto ? tt("automatisch") : tt("von Hand")}</span>
                 {o.schematisch && <>{" "}<span className="kf-chip orange">{tt("schematisch, ohne Eichung")}</span></>}

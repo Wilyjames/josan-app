@@ -12,10 +12,13 @@
 //  AVEC CALAGE (deux points « km connu ») : chaque objet au km exact ; s'il
 //  tombe hors de l'image — le cas courant, l'AS dépasse le plan de gare — il
 //  est posé au bord, là où la voie sort, avec une flèche et son km.
-//  SANS CALAGE : pose SCHÉMATIQUE comme sur la feuille de la maison — poste
-//  de gauche au bord gauche, poste de droite au bord droit, à hauteur de la
-//  voie si un point de référence la donne, sinon à mi-hauteur ; un Hinweis
-//  dit de caler. Tout ce qui sort d'ici est `auto: true`.
+//  SANS CALAGE : RIEN N'EST POSÉ, et un Hinweis dit de caler d'abord. Jusqu'au
+//  17.11.2026 une pose « schématique » alignait les postes aux deux bords, la
+//  Zentrale et les Warngeber en rangée au milieu de l'image. Le propriétaire,
+//  devant cette rangée de 14 Warngeber posée en travers d'un plan dont la voie
+//  monte : « c'est quoi ça ? ». Des symboles à des places inventées se lisent
+//  comme des places réelles ; sans calage, l'app ne sait pas où est la voie.
+//  Tout ce qui sort d'ici est `auto: true`.
 //
 //  Warngeber et Zentrale : avec calage, la couche calculée de lageplan.js les
 //  dessine déjà (limites et milieu) ; ici ils ne sont posés que si leurs km
@@ -27,7 +30,9 @@ import { HS_KUERZEL } from "./handschalter.js";
 const endlich = (z) => typeof z === "number" && Number.isFinite(z);
 const kmWort = (km) => km.toFixed(3).replace(".", ",");
 /** Écart latéral, en unités du dessin (négatif = sous la voie : la couche calculée occupe le dessus). */
-export const AUTO_SEITLICH = Object.freeze({ posten_hfe: -2.6, handschalter: -4.8, einschaltpunkt: 0, warnbereich_grenze: 0, warngeber: 4.4, zentrale: 4.4 });
+// Avec les images de la maison (17.11.2026) le poste est haut de 2,5 unités : le Handschalter s'en écarte
+// assez pour que l'étiquette du poste tienne entre les deux, quel que soit le côté où la voie les met.
+export const AUTO_SEITLICH = Object.freeze({ posten_hfe: -2.6, handschalter: -6.4, einschaltpunkt: 0, warnbereich_grenze: 0, warngeber: 4.4, zentrale: 4.4 });
 
 /**
  * Les objets automatiques d'UNE feuille.
@@ -48,39 +53,13 @@ export function autoObjekte(hs, zeichnung, bild, opt = {}) {
   const e = einheitVon(bild);
   const referenzen = Array.isArray(opt.referenzen) ? opt.referenzen : (zeichnung && Array.isArray(zeichnung.referenzen) ? zeichnung.referenzen : []);
   const eich = eichung(referenzen, bild);
-  const klemmen = (p) => ({ x: Math.min(bild.breite - 2.4 * e, Math.max(2.4 * e, p.x)), y: Math.min(bild.hoehe - 1.8 * e, Math.max(1.8 * e, p.y)) });
   const objekte = [];
 
-  // ── SANS CALAGE : la pose schématique de la feuille de la maison ──
-  if (eich.fehler) {
-    const mitOrt = referenzen.filter((r) => r && endlich(r.x) && endlich(r.y));
-    const y = mitOrt.length ? mitOrt.reduce((s, r) => s + r.y, 0) / mitOrt.length : bild.hoehe / 2;
-    const schema = (id, art, x, dy, mehr) => objekte.push({ id, art, auto: true, schematisch: true, anker: { x, y }, ...klemmen({ x, y: y + dy * e }), ...mehr });
-    const reihe = { links: 0, rechts: 0 };
-    for (const z of zeilen) {
-      const x = z.seite === "links" ? 2.4 * e : bild.breite - 2.4 * e;
-      // Plusieurs itinéraires du même côté : l'un sous l'autre, comme sur la feuille de la maison.
-      const dy = 6 * (reihe[z.seite]++);
-      for (const o of punktObjekte(z)) schema(o.id, o.art, x, o.dy + dy, { km: z.einschaltKm, ...o.mehr });
-    }
-    if (info) {
-      if (info.warngeber && endlich(info.warngeber.gesamt) && info.warngeber.gesamt > 2) hinweise.push({ code: "auto_warngeber_verteilt", blatt, gesamt: info.warngeber.gesamt, abstandM: info.warngeber.abstandM ?? null });
-      schema(`zentrale_${blatt}`, OBJEKT_ART.ZENTRALE, bild.breite / 2, -4.4, { km: info.zentraleKm, kuerzel: HS_KUERZEL.zentrale, etikett: `${HS_KUERZEL.zentrale} km ${kmWort(info.zentraleKm)}`, angenommen: info.zentraleAngenommen });
-      // Warngeber : le compte de la feuille (blatt.warngeber.gesamt), répartis à l'écart de la feuille autour de la Zentrale.
-      const n = info.warngeber && endlich(info.warngeber.gesamt) && info.warngeber.gesamt > 0 ? Math.min(info.warngeber.gesamt, 60) : 2;
-      const schritt = Math.min(2 * e, (bild.breite - 12 * e) / Math.max(1, n));
-      for (let i = 0; i < n; i++) {
-        const x = bild.breite / 2 + (i - (n - 1) / 2) * schritt;
-        const seite = x < bild.breite / 2 ? "links" : "rechts";
-        const id = n === 2 ? `wg_${blatt}_${i === 0 ? "links" : "rechts"}` : `wg_${blatt}_${i + 1}`;
-        schema(id, OBJEKT_ART.WARNGEBER, n === 2 ? bild.breite / 2 + (i === 0 ? -4 : 4) * e : x, -2.2, { km: null, kuerzel: HS_KUERZEL.warngeber, etikett: n > 2 ? `${HS_KUERZEL.warngeber} ${i + 1}` : HS_KUERZEL.warngeber, seite });
-      }
-    }
-    hinweise.push({ code: "auto_eichung_fehlt", grund: eich.fehler });
-    return { objekte, hinweise, schematisch: true };
-  }
+  // ── SANS CALAGE : rien. Où est la voie sur l'image, l'app ne le sait pas ──
+  if (eich.fehler) return { objekte: [], hinweise: [{ code: "auto_eichung_fehlt", grund: eich.fehler }], schematisch: false };
 
   // ── AVEC CALAGE : au km exact, ou au bord avec flèche et km ──
+  const klemmen = (p) => ({ x: Math.min(bild.breite - 2.4 * e, Math.max(2.4 * e, p.x)), y: Math.min(bild.hoehe - 1.8 * e, Math.max(1.8 * e, p.y)) });
   /** `vonKm` : d'où l'on remonte la voie pour trouver l'endroit où elle sort de l'image. */
   function setzen(id, art, km, vonKm, mehr) {
     const abstand = AUTO_SEITLICH[art] * e;
@@ -126,11 +105,11 @@ function punktObjekte(z) {
   const marke = z.vonNach || z.fahrwegName || "";
   const basis = { seite: z.seite, richtung: z.richtung, vonNach: z.vonNach ?? null, fahrweg: z.fahrweg ?? null };
   if (z.einschaltung === "technisch") {
-    return [{ id: `td_${z.id}`, art: OBJEKT_ART.EINSCHALTPUNKT, dy: 2.6, mehr: { ...basis, kuerzel: HS_KUERZEL.detektion, etikett: `${HS_KUERZEL.detektion} ${marke}${km}`.replace(/\s+/g, " ") } }];
+    return [{ id: `td_${z.id}`, art: OBJEKT_ART.EINSCHALTPUNKT, mehr: { ...basis, kuerzel: HS_KUERZEL.detektion, etikett: `${HS_KUERZEL.detektion} ${marke}${km}`.replace(/\s+/g, " ") } }];
   }
   return [
-    { id: `posten_${z.id}`, art: OBJEKT_ART.POSTEN_HFE, dy: 2.6, mehr: { ...basis, kuerzel: HS_KUERZEL.posten, etikett: `${HS_KUERZEL.posten} ${marke}${km}`.replace(/\s+/g, " ") } },
-    { id: `hs_${z.id}`, art: OBJEKT_ART.HANDSCHALTER, dy: 4.8, mehr: { ...basis, kuerzel: HS_KUERZEL.handschalter, etikett: z.etikett } },
+    { id: `posten_${z.id}`, art: OBJEKT_ART.POSTEN_HFE, mehr: { ...basis, kuerzel: HS_KUERZEL.posten, etikett: `${HS_KUERZEL.posten} ${marke}${km}`.replace(/\s+/g, " ") } },
+    { id: `hs_${z.id}`, art: OBJEKT_ART.HANDSCHALTER, mehr: { ...basis, kuerzel: HS_KUERZEL.handschalter, etikett: z.etikett } },
   ];
 }
 
@@ -143,7 +122,13 @@ function punktObjekte(z) {
  */
 export function automatischEinzeichnen(zeichnung, hs, bild, opt = {}) {
   const r = autoObjekte(hs, zeichnung, bild, opt);
-  if (!r.objekte.length) return { zeichnung, gesetzt: 0, schematisch: r.schematisch, hinweise: r.hinweise };
+  if (!r.objekte.length) {
+    // Les symboles d'une ancienne pose schématique (avant le 17.11.2026) ne restent pas : leurs places étaient inventées.
+    const alt = freieObjekte(zeichnung);
+    const bleibt = alt.filter((o) => !(o.auto === true && o.schematisch === true));
+    if (bleibt.length === alt.length) return { zeichnung, gesetzt: 0, schematisch: false, hinweise: r.hinweise };
+    return { zeichnung: { ...zeichnung, objekte: bleibt }, gesetzt: 0, schematisch: false, hinweise: [...r.hinweise, { code: "auto_schematisch_entfernt", anzahl: alt.length - bleibt.length }] };
+  }
   const neu = autoObjekteErsetzen(zeichnung, r.objekte);
   if (neu.fehler) return { zeichnung, gesetzt: 0, schematisch: r.schematisch, hinweise: [...r.hinweise, { code: neu.fehler }] };
   return { zeichnung: neu, gesetzt: freieObjekte(neu).filter((o) => o.auto).length, schematisch: r.schematisch, hinweise: r.hinweise };

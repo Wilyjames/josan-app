@@ -983,6 +983,10 @@ export function elementeZeichnen(pdfLib, page, elemente, schrift, mehr = {}) {
         );
       }
       page.drawText(s, { x, y: y(e.y), size: e.size, font: f, color: farbe(e.farbe) });
+    } else if (e.t === "bild") {
+      // Un symbole de la maison (lageplanPdf.js) : l'image incrustée par l'appelant ; absente, rien ne se trace.
+      const bild = mehr.symbole && mehr.symbole[e.art];
+      if (bild) page.drawImage(bild, { x: e.x, y: y(e.y + e.h), width: e.w, height: e.h });
     } else if (e.t === "hintergrund" && mehr.hintergrund) {
       // La page d'origine, dans le sens où le lecteur de PDF la montre : sa rotation est appliquée ici.
       const { seite, drehung } = mehr.hintergrund;
