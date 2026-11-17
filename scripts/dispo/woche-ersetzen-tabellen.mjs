@@ -73,7 +73,7 @@ import * as XLSX from "xlsx";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
-import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs"; import { historischGesperrt } from "../lib/historisch.mjs";
+import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs"; import { historischGesperrt } from "../lib/historisch.mjs"; import { sicherungZiel } from "../lib/sicherungAblage.mjs";
 import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, alleNamenAufloesen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { artikelZuName, einheitlicherName } from "../../src/modules/material/materialName.js";
 import { planStandStempeln } from "../../src/lib/planStand.js";
@@ -225,7 +225,7 @@ async function main() {
 
   //  SAUVEGARDE FICHIER, écrite puis relue.
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
-  const sicherung = resolve(process.cwd(), `docs/AUTOPILOT/KW44-SAUVEGARDE-${weltKurz}-${ts}.json`);
+  const sicherung = sicherungZiel(`KW44-SAUVEGARDE-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
   mkdirSync(dirname(sicherung), { recursive: true });
   writeFileSync(sicherung, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, tag,
     kv: kvWoche ? { version: kvWoche.version, value: kvWoche.value } : null,
@@ -359,7 +359,7 @@ async function main() {
   const sdNachher = jsonOderNull((await lesen(welt, "app:stammdaten") || {}).value);
   console.log(`  relu au serveur : ${kontrolle.kaesten} Kästen, ${kontrolle.schichten} Schichten, ${kontrolle.personen} affectations, ${kontrolle.material} matériels`);
   console.log(`  fiches mitarbeiter après : ${sdNachher && Array.isArray(sdNachher.mitarbeiter) ? sdNachher.mitarbeiter.length : "?"} (inchangé, l'outil n'y touche pas)`);
-  const rapport = resolve(process.cwd(), `docs/AUTOPILOT/KW44-ERSETZT-${weltKurz}-${ts}.json`);
+  const rapport = sicherungZiel(`KW44-ERSETZT-${weltKurz}-${ts}.json`);   // QCM F8 : hors du dépôt
   writeFileSync(rapport, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, tag, photo: photoKey,
     vorher, nachher, kontrolle, entschieden, namen, verknuepft: aufgeloest.verknuepft, offen, matZu, matOffen, sids, vergleich,
     absenzen: ausKlassor.absenzen || [],
