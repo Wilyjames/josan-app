@@ -28,7 +28,7 @@
 //  vaut `[]` et se dit « aucun ». `null ≠ []` : c'est le n°450, et un « 0
 //  Dokumente » affiché sur une lecture refusée serait le même mensonge.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -538,11 +538,11 @@ export default function AkteAnsicht({
       try {
         await nachweisPaketPdfHerunterladen(m, { erstelltVon: m.erstelltVon || null });
       } catch (e) {
-        setFehler(tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.")
-          + (e && e.message ? ` (${e.message})` : ""));
+        setFehler(klartextBreit(tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.")
+          + (e && e.message ? ` (${e.message})` : "")));
       }
     } catch (e) {
-      setFehler(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden."));
+      setFehler(klartextBreit(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden.")));
     } finally { setLaeuft(""); }
   };
 

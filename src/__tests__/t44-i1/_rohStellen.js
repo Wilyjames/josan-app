@@ -5,8 +5,8 @@
 //  ni par klartextBreit (ni par anmeldeFehlerText, son traducteur propre).
 //  Ignorés : les commentaires, et ce qui est dans toast(…) (déjà traduit par
 //  toastText, App.jsx) ou console.*(…) (la console n'est pas l'écran).
-//  Au gel 8b2c35a640 : 79 sites dans 53 fichiers ; 5 sont des exceptions
-//  déclarées (AUSNAHMEN ci-dessous) ; restent 74 sites dans 50 fichiers.
+//  Au gel 8b2c35a640 : 79 sites dans 53 fichiers ; 6 sont des exceptions
+//  déclarées (AUSNAHMEN ci-dessous) ; restent 73 sites dans 49 fichiers.
 // ============================================================
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -16,6 +16,8 @@ import { join, relative } from "node:path";
 export const AUSNAHMEN = Object.freeze([
   { muster: /^src\/modules\/diagnose\//, grund: "Diagnose : texte brut voulu" },
   { muster: /^src\/modules\/chat\/components\/MaChatSchichten\.jsx$/, grund: "texte brut seulement dans title" },
+  // Le garde ⑥ de ma-chat-sprache-ui gèle l'audio de Team (dispoteam/audio) : 1 site laissé tel quel (signalé au RENDU).
+  { muster: /^src\/modules\/dispoteam\/audio\/AudioAufnahme\.jsx$/, grund: "audio Team gelé (ma-chat-sprache-ui ⑥)" },
 ]);
 export function ohneKommentare(src) {
   let o = "", q = null;
@@ -53,7 +55,7 @@ export function rohStellen(src) {
     if (!/\b[A-Za-z_$][\w$]*\??\.message\b/.test(ohneAufrufe(arg))) continue;
     if (/^\s*(anmeldeFehlerText)\(/.test(arg)) continue;
     if (/^\s*\(\s*\)\s*=>\s*import\(/.test(arg)) continue;
-    out.push({ zeile: s.slice(0, m.index).split("\n").length, text: (m[0] + arg + ")").replace(/\s+/g, " ").slice(0, 160) });
+    out.push({ von: m.index + m[0].length, bis: i - 1, zeile: s.slice(0, m.index).split("\n").length, text: (m[0] + arg + ")").replace(/\s+/g, " ").slice(0, 160) });
   }
   return out;
 }

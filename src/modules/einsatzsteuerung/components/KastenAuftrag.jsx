@@ -22,7 +22,7 @@
 //  CE QU IL N EST PAS. Il n'écrit rien : il rend le Nachweis NEUF par
 //  `onNachweisAendern`, et c'est l'hôte qui passe la porte (`setNachweis`).
 // ============================================================
-import { useState } from "react"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // HOTFIX LN-PAPIER 12.11 : la case « LN vorbereitet » n'existe que sous AN
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // HOTFIX LN-PAPIER 12.11 : la case « LN vorbereitet » n'existe que sous AN
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
@@ -108,7 +108,7 @@ export default function KastenAuftrag({
   const aendern = (fn) => {
     if (lesen) return;
     setFehler("");
-    try { onNachweisAendern(fn()); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    try { onNachweisAendern(fn()); } catch (e) { setFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
   const felder = KOPF_FELDER.filter((f) => f !== "anr");
   // Le choix courant : le gabarit que le NOM donne, sinon « Sonstiges » dès
@@ -119,7 +119,7 @@ export default function KastenAuftrag({
     if (lesen || typeof onKundeAendern !== "function") return;
     setFehler("");
     try { onKundeAendern(String(wert || "").trim()); }
-    catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    catch (e) { setFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
   const nameFuer = (k) => (kundenNamen || []).find((nm) => lnwTypAusName(nm) === k.typ) || k.name;
   const kundeWaehlbar = !lesen && typeof onKundeAendern === "function";
@@ -167,7 +167,7 @@ export default function KastenAuftrag({
           {!lesen && typeof onAnrAendern === "function"
             ? <GeduldigesFeld className="inp" aria-label={tt(KOPF_LABEL.anr)} placeholder={tt("zu ergänzen")}
               ankerName="kasten-auftrag.anr.f" value={anrs[0] || ""}
-              onCommit={(wert) => { setFehler(""); try { onAnrAendern(String(wert || "").trim()); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); } }} />
+              onCommit={(wert) => { setFehler(""); try { onAnrAendern(String(wert || "").trim()); } catch (e) { setFehler(klartextBreit(tt(e && e.message ? e.message : "Unbekannter Fehler"))); } }} />
             : anrs.length
             ? <><span className="kauf-plan">{anrs.join(", ")}</span><span className="wchip slate">{tt("aus dem Plan")}</span></>
             : <span className="kauf-leer">{tt("Im Plan ist keine A-Nummer eingetragen.")}</span>}

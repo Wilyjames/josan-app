@@ -7,7 +7,7 @@
 //  TeamGruppen D8/G7). B1-r3 : Für dich est sur la palette (TeamFuerDich, TS-02) — DÉCIDÉ : la forme maquette du fil ouvert reste à convertir,
 //  le comportement est celui de prod (le plus réversible).
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
+import { klartextBreit } from "../../lib/klartextBreit.js"; import { useCallback, useEffect, useRef, useState } from "react"; import { useWurzelMarke } from "../gemeinsam/wurzelMarke.js";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
@@ -112,7 +112,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
       // FIX-TEAM 09.11 : l'id du fil vient de z.konvId (la ligne porte id « bau:… ») ; le titre de la ligne pour le héros
       const o = schichtZumOeffnen(z, zeilen);
       let konvId;
-      try { konvId = o && await chatRepository.schichtKonvId(o.schicht); } catch (e) { setFehler((e && e.message) || "schichtKonvId"); return; }
+      try { konvId = o && await chatRepository.schichtKonvId(o.schicht); } catch (e) { setFehler(klartextBreit((e && e.message) || "schichtKonvId")); return; }
       if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
       setAktiv(bauAktiv(z, o, konvId));   // LOT M (11.11) : la Schicht du fil porte aussi teamOhneMich — sans lui « Alle Funktionen » (ChatFil) plantait sur un fil de Baustelle
       setAnsicht("fil");

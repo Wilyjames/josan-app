@@ -29,7 +29,7 @@
 //  et c'est le registre qui garde sa porte (`torWache`). L'écran ne recopie
 //  aucune liste de profils.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -167,7 +167,7 @@ export default function AuditParcours({ drole = "", schreibRechte = null, onGehZ
       await Promise.all([qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK }), qc.invalidateQueries({ queryKey: NK_QK })]);
       return r;
     } catch (e) {
-      setMeldung(tt("Nicht gespeichert") + ": " + String((e && e.message) || e));
+      setMeldung(klartextBreit(tt("Nicht gespeichert") + ": " + String((e && e.message) || e)));
       return null;
     } finally { setBusy(false); }
   };

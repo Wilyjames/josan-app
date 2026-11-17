@@ -18,7 +18,7 @@
 //  (« Woche vorschlagen »), et il est jeté dès que la semaine affichée change,
 //  parce qu'une proposition faite pour un autre plan ne vaut plus rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import { medizinVorab, medizinVerdeckt, medizinStand } from "../../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2 tour 2
 import { tt } from "../../../i18n.js";
 import { wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText, ZU_TUN } from "../../../lib/planung/wochenVorschlag.js";
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
@@ -298,7 +298,7 @@ export default function PlanungsPanel({
       setRelaisStand((s0) => ({ ...s0, [g.wer]: lauf.ok
         ? { ok: true, text: `${tt("Gesendet an")}: ${(v.anLabel || []).map((x) => tt(x)).join(", ")}` }
         : { ok: false, text: tt((lauf.refus && lauf.refus.text) || (gef && gef.refus && gef.refus.text) || "Die Tür hat den Schritt abgelehnt.") } }));
-    } catch (e) { setRelaisStand((s0) => ({ ...s0, [g.wer]: { ok: false, text: tt((e && e.message) || "Die Tür hat den Schritt abgelehnt.") } })); } finally { setLaeuftRelais(false); }   // revue 11.11 : un relais qui lève le dit
+    } catch (e) { setRelaisStand((s0) => ({ ...s0, [g.wer]: { ok: false, text: klartextBreit(tt((e && e.message) || "Die Tür hat den Schritt abgelehnt.")) } })); } finally { setLaeuftRelais(false); }   // revue 11.11 : un relais qui lève le dit
   };
 
   // ---- lot G : les adresses qui manquent, comme une file ----

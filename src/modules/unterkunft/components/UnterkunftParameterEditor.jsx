@@ -17,7 +17,7 @@
 //  ANCRES : unterkunft-parameter-editor, .gruppe.<id>, .feld.<feld>,
 //  .grund.<grund>, .nie.hinzufuegen, .nie.entfernen, .speichern, .fehler
 // ============================================================
-import { useMemo, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -60,7 +60,7 @@ export default function UnterkunftParameterEditor({
       if (typeof onGespeichert === "function") await onGespeichert();
       if (toast) toast(tt("Parameter gespeichert."));
     } catch (e) {
-      setAllgemein((e && e.message) || tt("Die Parameter wurden nicht gespeichert."));
+      setAllgemein(klartextBreit((e && e.message) || tt("Die Parameter wurden nicht gespeichert.")));
     } finally { setLaeuft(false); }
   }
 

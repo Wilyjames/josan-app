@@ -16,6 +16,8 @@ export const DESIGN_STAMM_5_TEXT = [
   // F1 · VT2609 #26 (train 41, M2.a2-durch, 14.11.2026) : « startSuche », vide par défaut, sème la recherche des Mitarbeiter
   // (stammdaten:start_suche). Sans lui l'écran est celui d'avant ; les deux endroits, et seulement eux, ramenés ici.
   { neu: 'onZiel=null,startSuche="",toast', alt: "onZiel=null,toast", anzahl: 1 },
+  // T44-I1 (16.11.2026, M6.DIAG) : fehler:klartext_breit enveloppe le motif d'échec de loadKonten ; l'enveloppe, et seulement elle, ramenée ici.
+  { neu: 'setKontenFehler(klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden.")))', alt: 'setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."))', anzahl: 1 },
   { neu: 'const [maSuche,setMaSuche]=useState(startSuche||"");   /* F1 VT2609 #26 (stammdaten:start_suche) : l\'hôte ouvre les Stammdaten sur la personne du Zahlen-Cockpit ; sans elle, "" comme avant */ const', alt: 'const [maSuche,setMaSuche]=useState(""); const', anzahl: 1 },
 ];
 

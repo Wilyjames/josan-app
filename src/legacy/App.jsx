@@ -3,7 +3,7 @@
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
-import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
+import { klartextBreit } from "../lib/klartextBreit.js"; import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
@@ -2770,8 +2770,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
             // repli est la phrase que l'écran emploie déjà pour ce cas, pas
             // une chaîne neuve — et surtout jamais un motif vide, qui se
             // lirait comme un refus sans raison.
-            fehler:String((eLesen&&eLesen.message)||eLesen||"").trim()
-              ||tt("Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen."),
+            fehler:klartextBreit(String((eLesen&&eLesen.message)||eLesen||"").trim()
+              ||tt("Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen.")),
             von,bis,datei:fnameRoh});
         }
         return;}
@@ -17802,7 +17802,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(d&&d.error)throw new Error(d.error);return d;};
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
   const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
-    catch(e){setKonten(k=>k||[]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
+    catch(e){setKonten(k=>k||[]);setKontenFehler(klartextBreit((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden.")));toast&&toast(e.message,"warn");}};
   const kontenAngefragt=useRef(false);const kontenAnfordern=useCallback(()=>{if(kontenAngefragt.current||!(isAdmin||kontenLesen))return;kontenAngefragt.current=true;const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();},[]);   /* 04.11.2026 · AUD-D01-G1-012 (2e moitié) : la liste se lit quand TEAM & ROLLEN arrive à l'écran (SichtAnker), plus au montage de Mein Konto — cache 60 s inchangé */
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
   // 09.10.2026 : « la recherche même dans l'Einladung » — les Zugänge de la
@@ -21962,7 +21962,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts,sd=null}){   // P005
     const f=fRef.current?.files?.[0];
     if((typ==="krank"||typ==="urlaub"||typ==="sonstige")&&f){
       try{fileAtt=await prepFile(f,1400);}
-      catch(err){sendetRef.current=false;setBusy(false);return setFehler(err.message);}}
+      catch(err){sendetRef.current=false;setBusy(false);return setFehler(klartextBreit(err.message));}}
     await onSubmit(typ,{entwurfId:entwurfRef.current,erstellt,
       von:typ==="tausch"?undefined:(von||undefined),bis:typ==="tausch"?undefined:(bis||von||undefined),
       art:typ==="urlaub"?art:undefined,

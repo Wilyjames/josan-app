@@ -7,7 +7,7 @@
 //  AUS (read_from["doku:bautagebuch"] absent) : rien n'est rendu.
 //  Le serveur rejuge : sans baustellen.write, la liste et la case sont refusées (42501).
 // ============================================================
-import { useEffect, useState } from "react";
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { bautagebuchRepository } from "../repository.js";
@@ -26,7 +26,7 @@ export default function BautagebuchBuero({ spanne, an = null, nurLesen = false }
     const k = `${von}|${bis}`;
     bautagebuchRepository.liste(String(von).slice(0, 10), String(bis).slice(0, 10))
       .then((l) => { if (lebt) setStand({ k, liste: l, fehler: "" }); })
-      .catch((e) => { if (lebt) setStand({ k, liste: [], fehler: (e && e.message) || tt("Bautagebuch nicht lesbar") }); });
+      .catch((e) => { if (lebt) setStand({ k, liste: [], fehler: klartextBreit((e && e.message) || tt("Bautagebuch nicht lesbar")) }); });
     return () => { lebt = false; };
   }, [ein, von, bis]);
   const aktuell = stand.k === `${von}|${bis}`;
@@ -40,7 +40,7 @@ export default function BautagebuchBuero({ spanne, an = null, nurLesen = false }
     try {
       const neu = await bautagebuchRepository.freigeben(e.id, k, frei);
       setListe((l) => (l || []).map((x) => (x.id === e.id ? neu : x)));
-    } catch (err) { setFehler((err && err.message) || tt("Nicht gespeichert")); }
+    } catch (err) { setFehler(klartextBreit((err && err.message) || tt("Nicht gespeichert"))); }
     finally { setBusy(""); }
   };
   const gruppen = nachBaustelle(liste);

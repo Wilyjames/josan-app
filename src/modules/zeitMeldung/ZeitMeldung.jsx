@@ -5,7 +5,7 @@
 //  — la porte d'Antrag d'App.jsx (`submit`) : fichier joint, state:antraege,
 //  journal, cloche. Aucune écriture d'heure ici (logic.js, en tête).
 // ============================================================
-import { useRef, useState } from "react";
+import { klartextBreit } from "../../lib/klartextBreit.js"; import { useRef, useState } from "react";
 import { tt } from "../../i18n.js"; import DatumFeld from "../../components/DatumFeld.jsx";   // 37 (ba-21) : le champ de date de la maison (agenten-datumfeld ③)
 import { fmtH } from "../../lib/format.js";
 import { NACHMELDUNG, REKLAMATION, nachmeldungFehler, reklamationFehler, nachmeldungPayload, reklamationPayload, meineZeitMeldungen, zeitMeldungStatus, ZEIT_MELDUNG_META } from "./logic.js";
@@ -23,7 +23,7 @@ export function NachmeldenForm({ heuteIso, vorschlag = null, monatZu = () => fal
     if (e || sendet.current || !onMeldung) return;
     sendet.current = true; setBusy(true);
     try { await onMeldung(NACHMELDUNG, nachmeldungPayload(f, { monatZu: !!monatZu(f.datum), entwurfId: entwurf.current, jetzt: new Date().toISOString() })); onFertig && onFertig(); }
-    catch (err) { setFehler(tt((err && err.message) || "Nicht gespeichert")); }
+    catch (err) { setFehler(klartextBreit(tt((err && err.message) || "Nicht gespeichert"))); }
     finally { sendet.current = false; setBusy(false); }
   };
   return (
@@ -50,7 +50,7 @@ export function ReklamierenForm({ r, datumIso, monatZu = false, onMeldung, onFer
     sendet.current = true; setBusy(true);
     const fileAtt = datei.current && datei.current.files && datei.current.files[0] ? datei.current.files[0] : null;
     try { await onMeldung(REKLAMATION, reklamationPayload(f, { bezug: r, monatZu, fileAtt, entwurfId: entwurf.current, jetzt: new Date().toISOString() })); onFertig && onFertig(); }
-    catch (err) { setFehler(tt((err && err.message) || "Nicht gespeichert")); }
+    catch (err) { setFehler(klartextBreit(tt((err && err.message) || "Nicht gespeichert"))); }
     finally { sendet.current = false; setBusy(false); }
   };
   return (
