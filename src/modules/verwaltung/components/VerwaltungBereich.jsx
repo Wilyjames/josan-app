@@ -17,7 +17,7 @@ import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { anspruchZumSpeichern, anspruchHinweis } from "../urlaubAnspruch.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../urlaubSaisieFest.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js";
+import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { useIstFuerUrlaub } from "../../abwesenheit/useIstFuerUrlaub.js"; import { anspruchZumSpeichern, anspruchHinweis } from "../urlaubAnspruch.js"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST } from "../urlaubSaisieFest.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { kostenArchivAn, archivierteKostenZiele } from "../kostenArchiv.js"; import { istBaustelleArchiviert } from "../../../lib/baustellenArchiv.js";   // T09
 import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
@@ -1759,14 +1759,14 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   // n°235 — pour CHAQUE Mitarbeiter : qu'est devenu chacun de ses jours ?
   // Construit une fois, avec les mêmes sources et le même barème que le
   // Nachweis, puis lu par la ligne du tableau et par la fiche individuelle.
-  const belegtParMa = useMemo(() => {
+  const istU = useIstFuerUrlaub(); const belegtParMa = useMemo(() => {
     const out = {}; const einsaetze = Array.isArray(weeks) ? allEinsaetze({ weeks }) : null;   // audit 10.11 Urlaub B1 (décision A) : un jour avec une Schicht payée n'est pas un jour de congé pris
     for (const m of mitarbeiter) {
       out[m.id] = belegteTageAusFakten({ ma: m, antraege, buero: bueroTage,
-        schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sdU, (vw.urlaubKonto || {})[m.id]), einsaetze });
+        schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sdU, (vw.urlaubKonto || {})[m.id]), einsaetze, ist: istU });
     }
     return out;
-  }, [mitarbeiter, antraege, bueroTage, vw.schulungen, vw.urlaubKonto, sdU, weeks]); const kontoOpts = (maId) => { if (!luAn(LU_SCHALTER.JAHRESWECHSEL)) return {}; const m = mitarbeiter.find((x) => x.id === maId); return { standard: m ? urlaubAnspruchStandardFest(m) : null, belegtDurch: belegtParMa[maId] || {} }; };   // P1 P37 (AN) · 18-H1/H4 : le passage d'année (lu ou écrit) prend le droit du contrat et les jours réellement pris ; AUS = {}
+  }, [mitarbeiter, antraege, bueroTage, vw.schulungen, vw.urlaubKonto, sdU, weeks, istU]); const kontoOpts = (maId) => { if (!luAn(LU_SCHALTER.JAHRESWECHSEL)) return {}; const m = mitarbeiter.find((x) => x.id === maId); return { standard: m ? urlaubAnspruchStandardFest(m) : null, belegtDurch: belegtParMa[maId] || {} }; };   // P1 P37 (AN) · 18-H1/H4 : le passage d'année (lu ou écrit) prend le droit du contrat et les jours réellement pris ; AUS = {}
   const ansicht = useDateiAnsicht({ toast }); //  23.10.2026 — LE FORMULAIRE DEPOSE PAR L HOMME SE LIT : la Verwaltung decide sur lui, et il tombait dans le dossier des telechargements.
   const formularOeffnen = async (a) => {
     if (!a.fileId) return toast && toast(tt("Kein Formular beigefügt"), "err");

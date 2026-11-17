@@ -68,7 +68,7 @@ function rechne(keys, sdRoh, monate, heute, standFuer = null, bueroBezahlt = nul
     if (katCache.has(m)) return katCache.get(m);
     const map = new Map();
     for (const ma of baustellenPersonal(sd.mitarbeiter || [])) {
-      const k = kategorienAusDaten({ monat: m, ma, antraege, schulungen, feiertage, einsaetze: gezaehlt, sd });
+      const k = kategorienAusDaten({ monat: m, ma, antraege, schulungen, feiertage, einsaetze: gezaehlt, sd, ist });
       if (k.length) map.set(namensSchluessel(ma.name), k);
     }
     katCache.set(m, map); return map;
