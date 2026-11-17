@@ -14,7 +14,10 @@
 //  ⑥ la cloche : identifiant stable, cible = le Kasten du Wochenplan, « kritisch » la veille et le jour.
 //  Plan, personnes et semaines inventés (szenarienFixture.js).
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect } from "vitest";
+import fs from "node:fs";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { abgleichMeldenAn } from "../schalter.js";
 import { emptyBlock } from "../../../lib/woche.js";
 import { dossierMit } from "./szenarienFixture.js";
 import { planVon } from "../dossier.js";
@@ -197,5 +200,24 @@ describe("⑥ charger, calculer, montrer", () => {
   it("la fonction est nommée dans « Alle Funktionen »", () => {
     expect(FUNKTIONEN.flatMap((g) => g.segs)).toContain("abgleich");
     expect(FUNKTION_SATZ.abgleich).toMatch(/Besetzung/);
+  });
+});
+
+describe("⑦ la sous-clé projektierung:abgleich_melden retient la cloche", () => {
+  afterEach(() => _readFromFuerBank(null));
+  it("éteinte par défaut ; le module seul ne l'allume pas", () => {
+    expect(abgleichMeldenAn()).toBe(false);
+    _readFromFuerBank({ "projektierung:modul": "an" });
+    expect(abgleichMeldenAn()).toBe(false);
+    _readFromFuerBank({ "projektierung:modul": "an", "projektierung:abgleich_melden": "an" });
+    expect(abgleichMeldenAn()).toBe(true);
+  });
+  it("le raccord de la coque n'envoie une cloche d'Abgleich que derrière la sous-clé ; les rappels n'attendent pas l'Abgleich quand elle est éteinte", () => {
+    const quelle = fs.readFileSync(new URL("../components/SchichtProjektierung.jsx", import.meta.url), "utf8");
+    expect(quelle).toContain("const melden = abgleichMeldenAn();");
+    expect(quelle).toContain("if (melden && (!abgleich || !abgleich.ganz)) return undefined;");
+    expect(quelle).toContain("const besetzung = melden && abgleich.liste.length ? besetzungMeldungen(");
+    // une seule fabrique de cloches d'Abgleich dans le raccord, et elle est gardée
+    expect((quelle.match(/besetzungMeldungen\(/g) || []).length).toBe(1);
   });
 });
