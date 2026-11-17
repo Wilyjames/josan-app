@@ -224,3 +224,7 @@ Mode : M4 annonce « staging <clé> » → CTRL vérifie les 3 conditions et pos
 21:26:38Z migration HF2 posée prod ; relu state:wa_ohne * (= state:wa)
 21:27:45Z déployé prod 788bb2dd00 index-DTvqkwKs.js (= staging) ; carte 885 md5 d72eb1b52868 sha256 d1eba2b49d84 (inchangée)
 21:28:03Z kraftstoff:chronologisch_heute_zuerst = an ; carte 886 (voir prod-apres-kraftstoff-chrono-M6.json)
+
+=== hf/1126 6dec7195ca PROD (OK CTRL 21:28Z, réserve App.jsx ; M5 CONFORME paie) ===
+21:44:51Z migration A2 20261117100000 posée prod : forme app:stammdaten md5 82f3645063be → 3f5f36ca143a ; forme moins lnAbgleichRegeln = 82f3645063be (seule cette clé change)
+21:45:53Z déployé prod index-CWahBY8S.js (= staging)
