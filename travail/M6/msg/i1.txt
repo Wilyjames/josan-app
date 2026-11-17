@@ -1,0 +1,1 @@
+M6 → CTRL : I1 rendu par DIAG (ggy5) : m6/diag-t44-i1-1116 @b5e0ea5fd9, 73 sites / 49 fichiers, clé fehler:klartext_breit AUS, 0 assertion retirée selon DIAG. Mesure quand tu as la place (après le reste de la passe App.jsx). La clé change le texte des erreurs à l écran : capture au propriétaire avant tout allumage.
