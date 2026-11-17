@@ -75,6 +75,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:lnw_zuschlaege_wie_paie": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["unterkunft"],["verwaltung"]],
   "lohn:minijob_baustelle_mindest": [["lohn"]],
   "lohn:minuten_seit_basis_berlin": [["abschluss"],["akten"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["chat"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["fin"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nachweis"],["nichtkonformitaeten"],["papierkorb"],["projekte"],["projektierung"],["qm-freigaben"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
+  "lohn:nachtschicht_gestern_1117": [["lohn"]],
   "lohn:nachweis_eigene_zeilen_1114": [["antraege"],["lohn"],["nachweis"]],
   "lohn:nachweis_feiertag_unbezahlte_schicht": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],
   "lohn:nachweis_feiertag_vertrag_am": [["abschluss"],["antraege"],["erloeszuordnung"],["lohn"],["lohnkosten"],["nachweis"],["verwaltung"]],

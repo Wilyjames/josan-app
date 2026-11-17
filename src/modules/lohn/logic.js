@@ -27,7 +27,7 @@
 // catégories payées du mois, celles du Verlauf) passent par `lohnStamm` —
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
 import { lohnEinstellungWert } from "../../lib/lohnEinstellungenWirkung.js"; /* P1 P49 (lohn:einstellungen, AUS = les constantes) */ import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_TAG_MINUTEN, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen, mitUezTagesVorlauf } from "../../lib/lohn.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
-import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js";
+import { gleicherName, namensSchluessel } from "../../lib/format.js"; import { doppelzeilenVon } from "./doppelzeile.js"; import { refusSignalAn } from "./istGilt.js"; import { tagImEndeFenster } from "./nachtGestern.js";
 import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus, schichtEnde } from "../bestaetigung/logic.js"; import { confKartenDerPaie, zweiRichterAbweichung } from "./bestaetigtRichter.js";   // DÉFAUT 1 (12.11) : deux juges de « bestätigt », lohn:bestaetigt_ein_richter
@@ -190,7 +190,7 @@ export function zaehltMit(e, konfig, statusMap) {
   // 06.11 entrait au Brutto (348,00 € + 23,20 € d'Aufstockung) et à la
   // « voraussichtliche Auszahlung » — le Prüfassistent la dénonçait lui-même
   // (« Schicht nach heute schon gezählt », hoch). Après `bisTag`, rien ne compte.
-  if (K.bisTag && e && e.date && (e.date instanceof Date ? isoDay(e.date) : String(e.date).slice(0, 10)) > K.bisTag) return false; if (K.bisTag && K.bisJetzt && e && e.monday && !istAusfallBezahlt(e) && (e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10)) === K.bisTag) { const ende = schichtEnde(e, e.monday); if (ende && ende.getTime() > K.bisJetzt) return false; }   // audit 10.11 Lohn m6 : même règle que la vue MA (« Gezählt wird erst, wenn die Schicht vorbei ist ») — trois totaux d'heures différents en cours de mois
+  if (K.bisTag && e && e.date && (e.date instanceof Date ? isoDay(e.date) : String(e.date).slice(0, 10)) > K.bisTag) return false; if (K.bisTag && K.bisJetzt && e && e.monday && !istAusfallBezahlt(e) && tagImEndeFenster(e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10), K.bisTag)) { const ende = schichtEnde(e, e.monday);   /* C5 (17.11) : unter lohn:nachtschicht_gestern_1117 auch der Vortag */ if (ende && ende.getTime() > K.bisJetzt) return false; }   // audit 10.11 Lohn m6 : même règle que la vue MA (« Gezählt wird erst, wenn die Schicht vorbei ist ») — trois totaux d'heures différents en cours de mois
   // `bestandGeschuetzt` : la Schicht est antérieure au Stichtag — la porte de
   // la source (woche.js) l'a déjà laissée passer, et re-juger ici retirait de
   // la paie des heures que le Stichtag protège. Mesuré en production le 09.08 :
