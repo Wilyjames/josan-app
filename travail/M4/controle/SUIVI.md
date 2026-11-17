@@ -2025,3 +2025,4 @@ Verdict : retrait OK. Pas de cas pour dire NON. Les remèdes 1-3 de DIAG au 42 s
 - 04:22:25Z · P47b 61db0cc4ac CONFORME : passe App.jsx critère 2, 1955 bancs, 0 rouge neuf (dokumente-seit-pglite rejoué seul vert). P44 fd1a : 7/14 paquets.
 - 04:32:32Z · P44 fd1a7c0aa5 CONFORME App.jsx critère 2 (1954 bancs, 0 rouge neuf ; pglite rejoué seul vert). Job suivant : lot2 5d8ea467cc puis 119255971c8e.
 - 04:53:17Z · lot2 P54 5d8ea467cc et t45 119255971c8e VERTS ; runG lancé (18a7, b5e0, 5d8e).
+- 04:54:20Z · P54 d2 2f2697d2fd = 5d8ea467cc + 1 banc (p1-p54d2-cases) : 32/32 en Berlin ET en UTC ; 4 expect réécrits à date locale (même valeur), 4 ajoutés, 0 affaibli. La passe App.jsx de 5d8e (runG) vaut pour 2f26.
