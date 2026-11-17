@@ -38,6 +38,16 @@ describe("B4 · la chaîne par-dessus le Nouvel An, vue de chaque côté", () =>
     lohnEntscheidSetzen(KRANK_KETTE_FEIERTAG_SCHALTER, true);
     for (const jahr of [2026, 2027, 2028]) expect(krankKetten(WEIHNACHT, NAME, krankKetteFrei(sd, jahr)), String(jahr)).toHaveLength(1);
   });
+  it("AN, vue en JANVIER 2028 : une chaîne tenue par Pâques 2027 (jeu. 25.03 → mar. 30.03 : Karfreitag, week-end, Ostermontag) — les fériés de l'année d'AVANT sont lus, alors que la liste de la maison ne porte que 2026", () => {
+    // demande M5 (18.11.2026, à tenir avant le 01.12.2027) : la mutation « sans l'année d'avant » doit rougir ici
+    expect(((sd.zuschlaege || {}).feiertage || []).some((d) => String(d).startsWith("2027-"))).toBe(false);
+    const OSTERN = [K("o1", "2027-03-01", "2027-03-25"), K("o2", "2027-03-30", "2028-01-14")];
+    lohnEntscheidSetzen(KRANK_KETTE_FEIERTAG_SCHALTER, true);
+    expect(krankKetten(OSTERN, NAME, krankKetteFrei(sd, 2028))).toEqual([{ von: "2027-03-01", bis: "2028-01-14", tage: 320 }]);
+    expect(alarm(OSTERN, "2028-01", "2028-01-31").map((x) => [x.seit, x.siebteWocheAb])).toEqual([["2027-03-01", "2027-04-12"]]);
+    lohnEntscheidSetzen(KRANK_KETTE_FEIERTAG_SCHALTER, false);
+    expect(krankKetten(OSTERN, NAME)).toHaveLength(2);
+  });
   it("AUS (défaut) : en janvier comme en décembre, deux chaînes et aucune alerte", () => {
     expect(alarm(WEIHNACHT, "2027-01", "2027-01-31")).toEqual([]);
     expect(alarm(NEUJAHR, "2027-01", "2027-01-31")).toEqual([]);
