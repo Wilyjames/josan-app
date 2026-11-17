@@ -65,6 +65,7 @@ export const ECHTZEIT_KARTE = {
   "lohn:glocken_nur_lohn": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:grundlohn_je_satz": [["abschluss"],["antraege"],["durchfuehrung"],["erloeszuordnung"],["fin"],["ln"],["lohn"],["nachweis"]],
   "lohn:ist_gilt_bestaetigt_1117": [["abschluss"],["lohn"],["nachweis"],["verwaltung"]],
+  "lohn:ist_schritte_schreiben_1117": [["bestaetigung"],["unbestaetigt"],["zeitbefund"]],
   "lohn:lnw_bis_2400": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "lohn:lnw_zuschlaege_wie_paie": [["abschluss"],["alle-profil"],["anschlaege"],["antraege"],["bestaetigung"],["dokumente"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["nachweis"],["notifications"],["sonstige_antraege"],["unterkunft"],["verwaltung"]],
   "lohn:minijob_baustelle_mindest": [["lohn"]],

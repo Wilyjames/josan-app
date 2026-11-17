@@ -39,7 +39,7 @@ import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag } from ".
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif, abwesenheitMaNotif } from "./absenz.js";
-import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js"; import { istSchrittBestaetigung } from "../zeitbefund/istSchritte.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
 import { tt } from "../../i18n.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
@@ -352,10 +352,12 @@ const _bestaetigungRepositoryRoh = {
 
   /** Réponse unitaire du MA. 'tables' : RPC en plus (best-effort), le
    *  sidecar KV reste le modèle de lecture jusqu'au câblage P3. */
+  /** 17.11.2026 · lohn:ist_schritte_schreiben_1117 — die Bestätigung, die die Istzeit der Lohnbuchhaltung nachholt (zeitbefund/istSchritte.js). Die Wache urteilt hier nach dem Schreibrecht « Durchführung » (das die Rolle lohn hat) ; AUS, andere Rolle oder anderer Stand : abgelehnt. @rueckweg zuruecknehmen */
+  async antwortDurchIstzeit(args) { const a = { ...(args || {}), durchIstzeit: true, stellvertretend: true }; if (!istSchrittBestaetigung(a, (verlaufAkteur() || {}).drole)) throw new Error(tt("Keine Berechtigung: nur die Istzeit der Lohnbuchhaltung bestätigt auf diesem Weg")); return _bestaetigungRepositoryRoh.antwort(a); },
   /** @rueckweg zuruecknehmen — une confirmation posée à la place d'un homme se reprend. */
   async antwort(args) {
     // VT10F-G1-004 — le droit AVANT le magasin, et avant la RPC.
-    const rf = antwortRechtFehler(args && args.name, args && args.maId);
+    const rf = istSchrittBestaetigung(args, (verlaufAkteur() || {}).drole) ? null : antwortRechtFehler(args && args.name, args && args.maId);   // 17.11 : unter lohn:ist_schritte_schreiben_1117 bestätigt die Istzeit der Lohnbuchhaltung stellvertretend
     if (rf) throw new Error(rf);
     // 16.10.2026 · BUGS-947 S098-1 — ET LE MOTIF AUSSI AVANT LA RPC. La
     // garde `ablehnungGrundFehler` vivait dans `kv.antwort`, c'est-à-dire
@@ -607,7 +609,7 @@ export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigu
   // 17.09.2026 — domaine `bestaetigung` : « qui repond A LA PLACE du
   // Mitarbeiter ». Le Mitarbeiter qui repond pour lui-meme n'a pas de profil
   // Dispo — la garde se tait, exactement comme le domaine le dit.
-  wache: torWache("bestaetigung"),
+  wache: torWache("bestaetigung", { je: { antwortDurchIstzeit: "durchfuehrung" } }),   // 17.11 : die nachgeholte Bestätigung urteilt nach « Durchführung »
 });
 // PR-dispo-c-06 : l'instant du geste est frappé UNE fois, avant la file — le rejeu (409) garde le même.
 { const antwortSeriell = bestaetigungRepository.antwort;
