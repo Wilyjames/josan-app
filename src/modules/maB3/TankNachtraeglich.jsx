@@ -13,7 +13,9 @@ import DatumFeld from "../../components/DatumFeld.jsx";
 import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { frage } from "../../lib/frage.js";
-import { notfallEinreichen, notfallFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
+import { notfallEinreichen, notfallFehler, notfallMotivFehler, offenFuerMa, belegVerlustMeldbar, maNachtraeglichRepository } from "../kraftstoff/maNachtraeglich.js";
+import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import { FAHRT_MOTIVE } from "../kraftstoff/verbrauchSchaetzung.js";
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const CLIP = "M21 11.5 12.5 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2L9.9 17.4a1.8 1.8 0 0 1-2.6-2.6L15 7.2";
@@ -26,6 +28,7 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
   const [betrag, setBetrag] = useState("");
   const [liter, setLiter] = useState("");
   const [grund, setGrund] = useState("");
+  const [motiv, setMotiv] = useState("");   // HF7 v2 (17.11) : la liste des motifs de la demande ordinaire, choix obligatoire
   const [getanktAm, setGetanktAm] = useState("");
   const [busy, setBusy] = useState(false);
   const idsRef = useRef(null);
@@ -35,19 +38,19 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
     try { const neue = []; for (const f of files) neue.push(await prepFile(f, 1600)); idsRef.current = null; setFotos((alt) => [...alt, ...neue]); }
     catch (err) { toast && toast(err.message, "err"); }
   };
-  const fehler = notfallFehler({ dateiIds: fotos.map((_, i) => "f" + i), betrag, liter, grund });
+  const fehler = notfallFehler({ dateiIds: fotos.map((_, i) => "f" + i), betrag, liter, grund }) || notfallMotivFehler(motiv);
   const senden = async () => {
     if (fehler) { toast && toast(tt(fehler), "warn"); return; }
     setBusy(true);
     try {
       const d = ids();
       for (let i = 0; i < fotos.length; i++) await saveFile(d[i], fotos[i]);
-      await einreichen({ maId: me && me.id, name: (me && me.name) || name || "", betrag, liter, grund, getanktAm, dateiIds: d, clientRequestId: "ks-notfall:" + d[0] });
+      await einreichen({ maId: me && me.id, name: (me && me.name) || name || "", betrag, liter, grund, motiv, getanktAm, dateiIds: d, clientRequestId: "ks-notfall:" + d[0] });
       toast && toast(tt("Gesendet — der Kraftstoff-Manager prüft die Tankung."));
       idsRef.current = null;
       onFertig && onFertig();
       onClose && onClose();
-    } catch (err) { toast && toast(err.message, "err"); }
+    } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);
   };
   return (
@@ -72,7 +75,12 @@ export function TankBlattNotfall({ me, name, toast, onClose, onFertig, einreiche
         <label className="mx-fld">{tt("Betrag €")}<input inputMode="decimal" value={betrag} onChange={(e) => setBetrag(e.target.value)} data-t04="betrag" /></label>
         <label className="mx-fld">{tt("Liter")}<input inputMode="decimal" value={liter} onChange={(e) => setLiter(e.target.value)} data-t04="liter" /></label>
         <label className="mx-fld">{tt("Getankt am")}<DatumFeld value={getanktAm} onChange={(e) => setGetanktAm(e.target.value)} data-t04="datum" /></label>
-        <label className="mx-fld">{tt("Grund (Pflicht)")}<textarea rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-t04="grund" /></label>
+        <label className="mx-fld">{tt("Grund der Fahrt (Pflicht)")}
+          <JosanWahl className="mx-inp2" value={motiv} data-t04="motiv" aria-label={tt("Grund der Fahrt (Pflicht)")} platzhalter={tt("Bitte wählen")} onChange={(e) => setMotiv(e.target.value)}>
+            <option value="">{tt("Bitte wählen")}</option>
+            {FAHRT_MOTIVE.map((m) => <option key={m.id} value={m.id}>{tt(m.wort)}</option>)}
+          </JosanWahl></label>
+        <label className="mx-fld">{tt("Was ist passiert? (Pflicht)")}<textarea rows={3} value={grund} onChange={(e) => setGrund(e.target.value)} data-t04="grund" /></label>
         {fehler && <p className="mx-nk-h" data-t04="fehlt">{tt(fehler)}</p>}
       </div>
       <div className="mx-sh-f">
