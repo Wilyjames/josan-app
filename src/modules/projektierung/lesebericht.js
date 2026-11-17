@@ -105,6 +105,29 @@ const ART_WORT = { fest: "feste Arbeitsstelle", wandernd: "kontinuierlich wander
 const kmText = (x) => (typeof x === "number" ? x.toFixed(3).replace(".", ",") : null);
 const zeitText = (z) => (z && z.datum ? `${z.datum}${z.uhrzeit ? ` ${z.uhrzeit} Uhr` : ""}` : null);
 
+/** Abschnitt 1, lecture élargie : [champ, libellé]. */
+const ZEILEN_A1_WEITERE = [
+  ["unternehmen", "Ausführendes Unternehmen (1.1)"],
+  ["arbeitsbreite151", "Größte Arbeitsbreite (1.5.1)"],
+  ["arbeitImNachbargleis", "Arbeiten im Nachbargleis (1.5.1)"],
+  ["weitereAngaben", "Weitere Angaben (1.7)"],
+  ["beteiligteUnternehmen", "Weitere beteiligte Unternehmen (1.9)"],
+];
+/** Abschnitte 2, 3 et 5, lecture élargie : [chemin, libellé]. */
+const ZEILEN_FORMULAR_WEITERE = [
+  ["abschnitt2.sakraStaendig", "Ständige Anwesenheit der Sicherungsaufsicht (2.4)"],
+  ["abschnitt2.ueberwachung", "Sicherungsüberwachung (2.5.2)"],
+  ["abschnitt2.ueberwachungAuchBau", "Sicherungsüberwachung nimmt auch die Bauüberwachung wahr (2.5.2)"],
+  ["abschnitt2.koordination", "Sicherungskoordination (2.6)"],
+  ["abschnitt2.fahrdienstleiter", "Zuständiger Fahrdienstleiter (2.7)"],
+  ["abschnitt2.fristunterschreitung", "Fristunterschreitung angekreuzt"],
+  ["abschnitt3.warnbereichsumschaltung", "Warnbereichsumschaltung (3.3)"],
+  ["abschnitt3.absperrposten", "Absperrposten: Anzahl und Standorte (3.7)"],
+  ["abschnitt5.anlagen", "Angekreuzte Anlagen (5.3)"],
+];
+const JA_NEIN_FELDER = ["sakraStaendig", "ueberwachungAuchBau", "fristunterschreitung", "arbeitImNachbargleis"];
+const UMSCHALTUNG_WORT = { automatisch: "automatisch", halbautomatisch: "halbautomatisch", haendisch: "händisch" };
+
 /** Une valeur du modèle, en mots pour l'écran. */
 export function wertText(feld, wert) {
   if (wert == null || wert === "") return null;
@@ -121,6 +144,11 @@ export function wertText(feld, wert) {
   if (feld === "art") return ART_WORT[wert] || String(wert);
   if (feld === "inKraft" || feld === "ausserKraft") return zeitText(wert);
   if (feld === "bezugPlaene") return Array.isArray(wert) ? wert.join(", ") || null : String(wert);
+  if (JA_NEIN_FELDER.includes(feld)) return wert === true ? "Ja" : wert === false ? "Nein" : String(wert);
+  if (feld === "beteiligteUnternehmen") return wert === true ? "zutreffend" : wert === false ? "nicht zutreffend" : String(wert);
+  if (feld === "warnbereichsumschaltung") return UMSCHALTUNG_WORT[wert] || String(wert);
+  if (feld === "arbeitsbreite151") return Array.isArray(wert) ? wert.map((e) => (e.m != null ? `${e.bezeichnung} ${String(e.m.toFixed(2)).replace(".", ",")} m` : e.bezeichnung)).join(" · ") || null : String(wert);
+  if (feld === "anlagen") return Array.isArray(wert) ? (wert.filter((a) => a.an === true).map((a) => `Anlage ${a.nr}`).join(", ") || "keine") : String(wert);
   return String(wert);
 }
 
@@ -153,8 +181,12 @@ function rubriken(modell) {
       [`${p}.betriebsstelle`, "Betriebsstelle", "betriebsstelle", false],
       [`${p}.strecke`, "VzG-Strecke", "strecke", false],
       ...(gelesen[`${p}.nr`] ? [[`${p}.nr`, "Abschnitt 1 Nr.", "nr", false]] : []),
+      ...ZEILEN_A1_WEITERE.filter(([feld]) => gelesen[`${p}.${feld}`]).map(([feld, titel]) => [`${p}.${feld}`, titel, feld, false]),
     ] });
   });
+  // Le reste du formulaire (siplaWeitere.js) : une rubrique à part, seulement pour ce que la lecture élargie a relevé.
+  const weitere = ZEILEN_FORMULAR_WEITERE.filter(([pfad]) => gelesen[pfad]).map(([pfad, titel]) => [pfad, titel, pfad.split(".")[1], false]);
+  if (weitere.length) r.push({ id: "weitere", titel: "Abschnitte 2, 3 und 5: weitere Angaben", zeilen: weitere });
   for (const g of modell.gleise || []) {
     const p = `gleise.${g.art}${g.nr}`;
     r.push({ id: p, titel: gleisTitel(g), gleis: `${g.art}${g.nr}`, zeilen: [
@@ -178,6 +210,7 @@ function wertVon(modell, pfad, plan) {
   const [a, b, c] = pfad.split(".");
   if (a === "kopf") return (modell.kopf || {})[b] ?? null;
   if (a === "abschnitte1") return ((modell.abschnitte1 || [])[Number(b)] || {})[c] ?? null;
+  if (a === "abschnitt2" || a === "abschnitt3" || a === "abschnitt5") return (modell[a] || {})[b] ?? null;
   if (a === "gleise") {
     const i = (modell.gleise || []).findIndex((g) => `${g.art}${g.nr}` === b);
     const g = (modell.gleise || [])[i];
