@@ -1,0 +1,9 @@
+HF13 arriéré des versions dépassées (state:dokumente) — R9 staging, M6, 17.11
+Runbook m6/docs-1117 @32461ba5cd docs/r9/HF13-ARRIERE.sql (fonctions de la migration 20261031124000, déjà en base).
+Staging ⓪ : version 1592, 1 286 777 octets, 166 fiches, veraltet false. Vorschau : auslagerbar 24, gehalten 3 (umlauf 1, ausgabe 1, unterschrift 1).
+② staging-hf13-1 13:12:16Z : ok, ausgelagert 24, geblieben 142, 1 286 777 → 1 059 273 octets.
+③ sicherung_ganz true ; 24 lignes dokumente_versionen ; veraltet false ; zeilen_stand version 1593 laenge 1 059 273 ; kopf_zeile 142 ; kv_zeilen 142 ; wurzeln_ohne_kopf 0.
+④ retour staging : ok, zurueck 24, byte_gleich true ; état ⓪ revenu (166 fiches, kopf 166).
+② rejoué staging-hf13-2 (staging laissé rangé).
+Prod (lecture) 13:12Z : version 7606, 7 642 721 octets, 846 fiches, veraltet false ; Vorschau auslagerbar 529, gehalten 15 (umlauf 9, ausgabe 3, unterschrift 3), après 2 549 715 octets.
+Prod : passage SANS retour (le retour fait un DELETE dans dokumente_versionen : interdit en prod ; en cas de besoin, décision propriétaire).
