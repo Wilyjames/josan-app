@@ -347,8 +347,10 @@ describe("⑤ le cadre d'un plan numérisé, et les symboles", () => {
     for (const art of ["zfs", "wg", "zp"]) {
       const s = SYMBOL_BILD[art]; const b = symbolBytes(art);
       expect(s.breite / s.hoehe, art).toBeCloseTo(SYMBOL_MASS[art].verhaeltnis, 6);
-      if (s.typ === "png") expect([...b.slice(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
-      else expect([...b.slice(0, 2)]).toEqual([0xff, 0xd8]);
+      // Tous détourés : des PNG à fond transparent, pour ne masquer du plan que leur silhouette.
+      expect(s.typ, art).toBe("png");
+      expect([...b.slice(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+      expect(b[25], `${art} : PNG avec canal alpha`).toBe(6);
       expect(symbolUrl(art)).toMatch(/^data:image\/(png|jpeg);base64,/);
     }
     expect(symbolBytes("inconnu")).toBeNull();

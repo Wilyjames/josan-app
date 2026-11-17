@@ -49,7 +49,7 @@ export const LAGEPLAN = Object.freeze({ links: 19, rechts: 823, oben: 109, hoehe
  *  et de la hauteur du plan (postes aux deux bouts, Warngeber de part et d'autre, Zentrale au milieu). */
 export const LAGEPLAN_ORTE = Object.freeze({ zfs_links: { x: 0.07, y: 0.42 }, wg_links: { x: 0.36, y: 0.42 }, zp: { x: 0.5, y: 0.42 }, wg_rechts: { x: 0.64, y: 0.42 }, zfs_rechts: { x: 0.93, y: 0.42 } });
 /** Hauteur d'un symbole sur le plan (points), et sa largeur par rapport à sa hauteur (symbolBilder.js). */
-export const SYMBOL_MASS = Object.freeze({ zfs: { hoehe: 42, verhaeltnis: 87 / 147 }, wg: { hoehe: 32, verhaeltnis: 170 / 256 }, zp: { hoehe: 32, verhaeltnis: 92 / 125 } });
+export const SYMBOL_MASS = Object.freeze({ zfs: { hoehe: 42, verhaeltnis: 87 / 147 }, wg: { hoehe: 34, verhaeltnis: 82 / 128 }, zp: { hoehe: 32, verhaeltnis: 92 / 125 } });
 
 /** La largeur d'une ligne de l'étiquette sous un poste (« ZFS … », « km … »). */
 const PERSON_BREITE = 84;
