@@ -21,7 +21,7 @@
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
-import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht } from "../planSenden.js";
+import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht, letzterVersand, versandWort } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 
@@ -73,7 +73,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
         <span className="fns" data-testid="plan-senden-pruefung">{tt("wird geprüft")}</span>
       </div>
     </DispoFalte>);
-  const n = lage.zuSenden.length;
+  const n = lage.zuSenden.length; const letzter = letzterVersand(week, waState);   // HF10 (17.11) : la ligne dit quand le dernier envoi est parti
   //  URGENCE KW44 (relève, 24.10) : LA LIGNE DIT AUSSI CEUX QU'ELLE NE PEUT
   //  PAS SERVIR. `planSendenLage` rend `alle` ET `mitFiche` ; la ligne ne
   //  montrait que `mitFiche`, et quand la dette était soldée elle affirmait
@@ -98,7 +98,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
         <span className="fns">{n
           ? `${n} / ${lage.mitFiche.length} ${lage.veraltet.length ? tt("haben den aktuellen Plan noch nicht erhalten") : tt("haben den Plan noch nicht erhalten")}`   // revue 11.11 TRANCHÉ : la phrase reste vraie quand le compteur porte aussi les modifications
           : ohneAkte.length ? `${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("haben den Plan erhalten")}`
-            : tt("Alle Eingeplanten haben den Plan erhalten")}</span>
+            : tt("Alle Eingeplanten haben den Plan erhalten")}</span>{letzter && <span className="fns" data-testid="plan-senden-letzter">{tt("Zuletzt gesendet")}: {versandWort(letzter)}</span>}
         {pruefung === "fehler" && <span className="wchip red" data-testid="plan-senden-pruefung">⚠ {tt("Prüfung nicht möglich")}</span>}
         {ohneAkte.length > 0 && <span className="wchip amber"
           title={ohneAkte.join(", ")}>⚠ {ohneAkte.length} {tt("eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan")}</span>}
