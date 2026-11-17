@@ -264,6 +264,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "lohn:azk_vormonat_monat_zu",
   "lohn:brutto_hinweis",
   "lohn:buero_satz_ein_ort",
+  "lohn:ln_versionen_marke_1117",
   "lohn:monat_geteilt",
   "lohn:nachweis_pdf_azk_folgemonat",
   "lohn:sammelruecknahme",
