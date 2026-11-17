@@ -235,9 +235,10 @@ export function gleisabstandPruefung(gleisabstandM, vEinsKmh, vZweiKmh, optionen
 /**
  * Une voie où l'on circule, contrôlée contre ce que la BzS a écrit en 2.9.
  * Les lignes « seitlicher Gleisbereich », « minimaler Gleisabstand »,
- * « Mindestabstand des Sicherheitsraumes » et « Arbeitsbreite » ne sont pas
- * encore lues par le lecteur du SiPla : elles viennent de la voie si elle les
- * porte, sinon des options. Sans valeur, le contrôle reste ouvert (`ok: null`)
+ * « Mindestabstand des Sicherheitsraumes » et « Arbeitsbreite » viennent de la
+ * voie si le lecteur les y a posées (lecture élargie du 17.11.2026, clé
+ * `projektierung:lesung_erweitert`), sinon des options ; une option saisie
+ * l'emporte toujours sur la valeur lue. Sans valeur, le contrôle reste ouvert (`ok: null`)
  * et ne lève aucune alerte : on ne compare pas à une valeur supposée.
  *
  * @param {object} gleis  { art, vArbeitKmh, seitlicherGleisbereichM?, gleisabstandM?, sicherheitsraumAbstandM?, arbeitsbreiteM?, lueAusgeschlossen? }
@@ -253,7 +254,7 @@ export function raumPruefung(gleis, optionen = {}) {
   const hinweise = [];
   const verfahren = String(optionen.verfahren || "");
   const mitFa = verfahren.startsWith("feste_absperrung");
-  const reduzierung = mitFa && optionen.faMitReduzierung === true ? w.faReduzierungM : 0;
+  const reduzierung = mitFa && (optionen.faMitReduzierung ?? gleis.faMitReduzierung) === true ? w.faReduzierungM : 0;
   // Avec des Absperrposten, la règle pose 2,50 m au moins (4.3 [R]).
   const sollM = rund2(verfahren === "absperrposten" ? Math.max(g.bM, w.absperrpostenGleisbereichM) : g.bM - reduzierung);
 
@@ -448,9 +449,11 @@ export function festeAbsperrungPlanung(gleis, optionen = {}) {
 
   const mitAtws = String(optionen.verfahren || "") === "feste_absperrung_atws";
   const einsatzfall = v > w.faVMaxKmh ? "nicht_zulaessig" : v > w.faVMaxOhneWarnungKmh ? "ueber_120" : "regelfall";
-  const reduzierung = einsatzfall === "regelfall" && optionen.faMitReduzierung === true ? w.faReduzierungM : 0;
+  // La saisie du planificateur, sinon ce que le Sicherungsplan a coché (lecture élargie : `gleis.faMitReduzierung`).
+  const mitReduzierung = optionen.faMitReduzierung ?? gleis.faMitReduzierung ?? null;
+  const reduzierung = einsatzfall === "regelfall" && mitReduzierung === true ? w.faReduzierungM : 0;
   const abstandRegelM = rund2(Math.max(w.faAbstandMinM, g.bM - reduzierung));
-  if (einsatzfall === "regelfall" && optionen.faMitReduzierung == null) hinweise.push("fa_reduzierung_angabe_fehlt");
+  if (einsatzfall === "regelfall" && mitReduzierung == null) hinweise.push("fa_reduzierung_angabe_fehlt");
 
   const ist = istZahl(optionen.faAbstandGleismitteM) ? optionen.faAbstandGleismitteM : null;
   let dichter = null;

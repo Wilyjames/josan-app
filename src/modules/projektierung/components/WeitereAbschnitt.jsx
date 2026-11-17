@@ -70,7 +70,7 @@ export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gespe
           {GLEIS_FELDER.map(([k, wort]) => <th key={k} className="r">{tt(wort)}</th>)}<th>{tt("Prüfung")}</th></tr></thead>
           <tbody>{modell.gleise.map((g) => { const k0 = `${g.art}${g.nr}`; const r = raumVon(k0); const je = gleisWerte[k0] || {}; return (
             <tr key={k0}><td>{g.name || k0}</td><td className="r tnum b">{r && !r.fehler ? meter(r.gefahrenbereichM) : "—"}</td>
-              {GLEIS_FELDER.map(([k]) => <td key={k} className="r"><ZahlFeld anker={`projektierung-weitere-${k0}-${k}`} wert={je[k]} gesperrt={gesperrt} onWert={(v) => gleisSetzen(k0, k, v)} /></td>)}
+              {GLEIS_FELDER.map(([k]) => <td key={k} className="r"><ZahlFeld anker={`projektierung-weitere-${k0}-${k}`} wert={je[k]} platzhalter={typeof g[k] === "number" ? meter(g[k]) : undefined} gesperrt={gesperrt} onWert={(v) => gleisSetzen(k0, k, v)} /></td>)}
               <td className="fns">{r && !r.fehler ? <>{tt("Gleisbereich")} {urteil(r.seitlich.ok)}{" · "}{tt("Arbeitsbreite")} {urteil(r.arbeitsbreite.ok)}{" · "}{tt("Sicherheitsraum")} {urteil(r.sicherheitsraum.ok)}</> : "—"}</td></tr>); })}
           </tbody></table></div>
 
@@ -100,9 +100,10 @@ export default function WeitereAbschnitt({ modell, plan, optionen, setzen, gespe
         {w.festeAbsperrungen.length > 0 && <div className="table-scroll" data-anker="projektierung-weitere-fa"><table className="tbl"><thead><tr>
           <th>{tt("Feste Absperrung zum")}</th><th>{tt("Reduzierung des seitlichen Gleisbereichs")}</th><th className="r">{tt("Abstand zur Gleismitte [m]")}</th><th className="r">{tt("Regelabstand [m]")}</th>
           <th className="r">{tt("Mindestabstand [m]")}</th><th>{tt("Gleisbaumaschinen")}</th></tr></thead>
-          <tbody>{w.festeAbsperrungen.map((f) => { const je = gleisWerte[f.gleis] || {}; return (
+          <tbody>{w.festeAbsperrungen.map((f) => { const je = gleisWerte[f.gleis] || {}; const lautPlan = (modell.gleise.find((g) => `${g.art}${g.nr}` === f.gleis) || {}).faMitReduzierung; return (
             <tr key={f.gleis}><td>{f.name || f.gleis}</td>
-              <td><JaNein anker={`projektierung-weitere-${f.gleis}-reduzierung`} wert={je.faMitReduzierung} gesperrt={gesperrt} worte={[tt("mit Reduzierung"), tt("ohne Reduzierung")]} onWert={(v) => gleisSetzen(f.gleis, "faMitReduzierung", v)} /></td>
+              <td><JaNein anker={`projektierung-weitere-${f.gleis}-reduzierung`} wert={je.faMitReduzierung ?? lautPlan} gesperrt={gesperrt} worte={[tt("mit Reduzierung"), tt("ohne Reduzierung")]} onWert={(v) => gleisSetzen(f.gleis, "faMitReduzierung", v)} />
+                {typeof lautPlan === "boolean" && <div className="fns" data-anker={`projektierung-weitere-${f.gleis}-reduzierung-plan`}>{tt("Laut Sicherungsplan")}{": "}{tt(lautPlan ? "mit Reduzierung" : "ohne Reduzierung")}</div>}</td>
               <td className="r"><ZahlFeld anker={`projektierung-weitere-${f.gleis}-fa-abstand`} wert={je.faAbstandGleismitteM} gesperrt={gesperrt} onWert={(v) => gleisSetzen(f.gleis, "faAbstandGleismitteM", v)} /></td>
               <td className="r tnum b">{meter(f.abstandRegelM)}</td><td className="r tnum">{meter(f.abstandMinM)}</td>
               <td><JaNein anker={`projektierung-weitere-${f.gleis}-gbm`} wert={je.gbm} gesperrt={gesperrt} worte={JA_NEIN.map((x) => tt(x))} onWert={(v) => gleisSetzen(f.gleis, "gbm", v)} /></td></tr>); })}
